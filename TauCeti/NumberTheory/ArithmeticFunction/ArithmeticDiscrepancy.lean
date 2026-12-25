@@ -9,75 +9,80 @@ public import Mathlib.NumberTheory.ArithmeticFunction.Defs
 public import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discrepancy of an arithmetic function in an arithmetic progression
 
-For an arithmetic function `f` with values in a division ring `R`, a real cutoff `x`, a modulus
-`q ≥ 1` and an integer `a`, the *arithmetic progression discrepancy* is
+For an arithmetic function $`f` with values in a division ring $`R`, a real cutoff $`x`, a modulus
+$`q \ge 1` and an integer $`a`, the _arithmetic progression discrepancy_ is
 
-`D_f(x; q, a) = ∑_{1 ≤ n ≤ x, n ≡ a mod q} f(n) - φ(q)⁻¹ ∑_{1 ≤ n ≤ x, (n, q) = 1} f(n)`.
+$`D_f(x; q, a) = \sum_{1 \le n \le x,\ n \equiv a \pmod{q}} f(n) - \varphi(q)^{-1} \sum_{1 \le n \le x,\ (n, q) = 1} f(n)`.
 
-When `φ(q)` is nonzero in `R`, in particular in characteristic zero, this is the difference between
-the sum of `f` over the progression and the mean, over the reduced residue classes, of the sum of
-`f` over the integers prime to `q`; the mean is taken over the integers prime to the modulus, not
-over all integers up to `x`. When the characteristic of `R` divides `φ(q)` (for example `R = ZMod 2`
-and `q = 3`) the inverse `φ(q)⁻¹` is `0` in `R` and the definition is the displayed formal
-expression, which is then the sum over the progression and not a deviation from a mean. At the
-modulus `q = 0` the discrepancy is defined to be `0`.
+When $`\varphi(q)` is nonzero in $`R`, in particular in characteristic zero, this is the difference
+between the sum of $`f` over the progression and the mean, over the reduced residue classes, of the
+sum of $`f` over the integers prime to $`q`; the mean is taken over the integers prime to the
+modulus, not over all integers up to $`x`. When the characteristic of $`R` divides $`\varphi(q)`
+(for example {forward_lean}`R = ZMod 2` and $`q = 3`) the inverse $`\varphi(q)^{-1}` is $`0` in $`R`
+and the definition is the displayed formal expression, which is then the sum over the progression
+and not a deviation from a mean. At the modulus $`q = 0` the discrepancy is defined to be $`0`.
 
-The discrepancy is linear in `f`, depends on `a` only through its class modulo `q`, vanishes at
-the modulus `1` and for `x < 1`, and in characteristic zero sums to `0` over the reduced residue
-classes. For complex `f` and `a` prime to `q` it is the contribution of the nonprincipal Dirichlet
-characters to the sum over the progression:
+The discrepancy is linear in $`f`, depends on $`a` only through its class modulo $`q`, vanishes at
+the modulus $`1` and for $`x < 1`, and in characteristic zero sums to $`0` over the reduced residue
+classes. For complex $`f` and $`a` prime to $`q` it is the contribution of the nonprincipal
+Dirichlet characters to the sum over the progression:
 
-`D_f(x; q, a) = φ(q)⁻¹ ∑_{χ ≠ 1} conj (χ a) ∑_{1 ≤ n ≤ x} f(n) χ(n)`.
+$`D_f(x; q, a) = \varphi(q)^{-1} \sum_{\chi \ne 1} \overline{\chi(a)} \sum_{1 \le n \le x} f(n) \chi(n)`.
 
-This is the quantity whose averages over `q` the Bombieri–Vinogradov and
+This is the quantity whose averages over $`q` the Bombieri–Vinogradov and
 Barban–Davenport–Halberstam theorems bound.
 
 ## Main definitions
 
-* `ArithmeticFunction.arithmeticDiscrepancy f x q a`: the discrepancy
-  `D_f(x; q, a)`.
+* {forward}`ArithmeticFunction.arithmeticDiscrepancy` applied to $`f`, $`x`, $`q`, $`a`: the
+  discrepancy $`D_f(x; q, a)`.
 
 ## Main results
 
-* `Finset.sum_filter_coprime_sum_filter_modEq`: for `q ≠ 0` and a finite set `s` of natural
-  numbers, the sums of `f` over the progressions `n ≡ a (mod q)` in `s`, summed over the reduced
-  residues `0 ≤ a < q`, give the sum of `f` over the `n ∈ s` prime to `q`.
-* `ArithmeticFunction.arithmeticDiscrepancy_of_ne_zero`,
-  `ArithmeticFunction.arithmeticDiscrepancy_eq_sum_filter_zmod_sub`: the defining
+* {forward}`Finset.sum_filter_coprime_sum_filter_modEq`: for $`q \ne 0` and a finite set $`s` of
+  natural numbers, the sums of $`f` over the progressions $`n \equiv a(\operatorname{mod}(q))` in
+  $`s`, summed over the reduced residues $`0 \le a < q`, give the sum of $`f` over the $`n \in s`
+  prime to $`q`.
+* {forward}`ArithmeticFunction.arithmeticDiscrepancy_of_ne_zero`,
+  {forward}`ArithmeticFunction.arithmeticDiscrepancy_eq_sum_filter_zmod_sub`: the defining
   formula at a nonzero modulus, with the progression given by an integer congruence or by
-  equality in `ZMod q`.
-* `ArithmeticFunction.arithmeticDiscrepancy_add`,
-  `ArithmeticFunction.arithmeticDiscrepancy_smul`: linearity in `f`.
-* `ArithmeticFunction.arithmeticDiscrepancy_congr`,
-  `ArithmeticFunction.arithmeticDiscrepancy_emod`: congruent residues give the
+  equality in {forward_lean}`ZMod q`.
+* {forward}`ArithmeticFunction.arithmeticDiscrepancy_add`,
+  {forward}`ArithmeticFunction.arithmeticDiscrepancy_smul`: linearity in $`f`.
+* {forward}`ArithmeticFunction.arithmeticDiscrepancy_congr`,
+  {forward}`ArithmeticFunction.arithmeticDiscrepancy_emod`: congruent residues give the
   same discrepancy.
-* `ArithmeticFunction.arithmeticDiscrepancy_one_modulus`,
-  `ArithmeticFunction.arithmeticDiscrepancy_eq_zero_of_lt_one`: the discrepancy vanishes
-  at the modulus `1` and for `x < 1`.
-* `ArithmeticFunction.sum_arithmeticDiscrepancy_eq_zero_of_totient_ne_zero`,
-  `ArithmeticFunction.sum_arithmeticDiscrepancy_eq_zero`: when `φ(q) ≠ 0` in `R`, in particular
-  in characteristic zero, the sum of the discrepancies over the reduced residues `0 ≤ a < q` is
-  `0`.
-* `ArithmeticFunction.arithmeticDiscrepancy_eq_sum_dirichletCharacter`: for
-  complex `f`, the expansion over the nonprincipal characters, for `a` prime to `q`.
+* {forward}`ArithmeticFunction.arithmeticDiscrepancy_one_modulus`,
+  {forward}`ArithmeticFunction.arithmeticDiscrepancy_eq_zero_of_lt_one`: the discrepancy vanishes
+  at the modulus $`1` and for $`x < 1`.
+* {forward}`ArithmeticFunction.sum_arithmeticDiscrepancy_eq_zero_of_totient_ne_zero`,
+  {forward}`ArithmeticFunction.sum_arithmeticDiscrepancy_eq_zero`: when $`\varphi(q) \ne 0` in $`R`,
+  in particular in characteristic zero, the sum of the discrepancies over the reduced residues
+  $`0 \le a < q` is $`0`.
+* {forward}`ArithmeticFunction.arithmeticDiscrepancy_eq_sum_dirichletCharacter`: for
+  complex $`f`, the expansion over the nonprincipal characters, for $`a` prime to $`q`.
 
 ## References
 
-* K. S. Kedlaya, *Notes on analytic number theory*, Chapter 18, Definition 18.1.
+* K. S. Kedlaya, _Notes on analytic number theory_, Chapter 18, Definition 18.1.
 -/
 
 public section
 
 open Finset
 
-/-- **Reduced residues partition the integers prime to the modulus.** For `q ≠ 0` and a finite
-set `s` of natural numbers, summing over the residues `0 ≤ a < q` prime to `q` the sums of `f`
-over the `n ∈ s` with `n ≡ a (mod q)` gives the sum of `f` over the `n ∈ s` prime to `q`: each
-such `n` lies in the progression of exactly one reduced residue, `n % q`. -/
+/-- *Reduced residues partition the integers prime to the modulus.* For $`q \ne 0` and a finite set
+{lean}`s` of natural numbers, summing over the residues $`0 \le a < q` prime to {lean}`q` the sums
+of {lean}`f` over the $`n \in s` with $`n \equiv a(\operatorname{mod}(q))` gives the sum of
+{lean}`f` over the $`n \in s` prime to {lean}`q`: each such $`n` lies in the progression of exactly
+one reduced residue, $`n \bmod q`. -/
 theorem Finset.sum_filter_coprime_sum_filter_modEq {M : Type*} [AddCommMonoid M] (s : Finset ℕ)
     (f : ℕ → M) {q : ℕ} (hq : q ≠ 0) :
     ∑ a ∈ (range q).filter (fun a : ℕ ↦ a.Coprime q),
@@ -106,8 +111,9 @@ namespace ArithmeticFunction
 variable {R : Type*} [DivisionRing R] {f g : ArithmeticFunction R} {x : ℝ} {q : ℕ} {a b : ℤ}
 
 /-- The arithmetic progression discrepancy
-`D_f(x; q, a) = ∑_{1 ≤ n ≤ x, n ≡ a mod q} f(n) - φ(q)⁻¹ ∑_{1 ≤ n ≤ x, (n, q) = 1} f(n)` of an
-arithmetic function `f` with values in a division ring. At the modulus `q = 0` it is `0`. -/
+$`D_f(x; q, a) = \sum_{1 \le n \le x,\ n \equiv a \pmod{q}} f(n) - \varphi(q)^{-1} \sum_{1 \le n \le x,\ (n, q) = 1} f(n)`
+of an arithmetic function {lean}`f` with values in a division ring. At the modulus $`q = 0` it is
+$`0`. -/
 noncomputable def arithmeticDiscrepancy (f : ArithmeticFunction R) (x : ℝ) (q : ℕ) (a : ℤ) : R :=
   if q = 0 then 0 else
     ∑ n ∈ (Icc 1 ⌊x⌋₊).filter (fun n : ℕ ↦ (n : ℤ) ≡ a [ZMOD q]), f n -
@@ -123,8 +129,9 @@ theorem arithmeticDiscrepancy_of_ne_zero (f : ArithmeticFunction R) (x : ℝ) (h
   exact ite_eq_right hq
 
 /-- The discrepancy at a nonzero modulus, with the progression written through residue classes:
-`n ≡ a mod q` exactly when `n` and `a` have the same image in `ZMod q`. This is the form of the
-sums `ψ(x; q, a)` and `θ(x; q, a)` of `TauCeti/NumberTheory/Chebyshev/ResidueClass.lean`. -/
+$`n \equiv a \pmod{q}` exactly when $`n` and {lean}`a` have the same image in {lean}`ZMod q`. This
+is the form of the sums $`\psi(x; q, a)` and $`\theta(x; q, a)` of
+{module -checked}`TauCeti.NumberTheory.Chebyshev.ResidueClass`. -/
 theorem arithmeticDiscrepancy_eq_sum_filter_zmod_sub (f : ArithmeticFunction R) (x : ℝ)
     (hq : q ≠ 0) (a : ℤ) :
     arithmeticDiscrepancy f x q a =
@@ -134,7 +141,7 @@ theorem arithmeticDiscrepancy_eq_sum_filter_zmod_sub (f : ArithmeticFunction R) 
     rw [← Int.cast_natCast (R := ZMod q) n, ZMod.intCast_eq_intCast_iff]
   rw [arithmeticDiscrepancy_of_ne_zero _ _ hq, filter_congr fun n _ ↦ hiff n]
 
-/-- At the modulus `0` the discrepancy is `0`. -/
+/-- At the modulus $`0` the discrepancy is $`0`. -/
 @[simp]
 theorem arithmeticDiscrepancy_zero_modulus (f : ArithmeticFunction R) (x : ℝ) (a : ℤ) :
     arithmeticDiscrepancy f x 0 a = 0 := by
@@ -161,13 +168,13 @@ theorem arithmeticDiscrepancy_smul (c : R) (f : ArithmeticFunction R) (x : ℝ) 
     simp only [arithmeticDiscrepancy_of_ne_zero _ _ hq, smul_apply, smul_eq_mul, ← mul_sum]
     rw [mul_sub, ← mul_assoc, ← mul_assoc, (q.totient.cast_commute c).inv_left₀.eq]
 
-/-- The discrepancy of the zero function is `0`. -/
+/-- The discrepancy of the zero function is $`0`. -/
 @[simp]
 theorem arithmeticDiscrepancy_zero (x : ℝ) (q : ℕ) (a : ℤ) :
     arithmeticDiscrepancy (0 : ArithmeticFunction R) x q a = 0 := by
   rw [← zero_smul R (0 : ArithmeticFunction R), arithmeticDiscrepancy_smul, zero_mul]
 
-/-- The discrepancy of `-f` is the negative of the discrepancy of `f`. -/
+/-- The discrepancy of $`-f` is the negative of the discrepancy of {lean}`f`. -/
 @[simp]
 theorem arithmeticDiscrepancy_neg (f : ArithmeticFunction R) (x : ℝ) (q : ℕ) (a : ℤ) :
     arithmeticDiscrepancy (-f) x q a = -arithmeticDiscrepancy f x q a := by
@@ -188,20 +195,20 @@ theorem arithmeticDiscrepancy_congr (f : ArithmeticFunction R) (x : ℝ) (h : a 
   · rw [arithmeticDiscrepancy_of_ne_zero _ _ hq, arithmeticDiscrepancy_of_ne_zero _ _ hq,
       filter_congr fun n _ ↦ ⟨fun hn ↦ hn.trans h, fun hn ↦ hn.trans h.symm⟩]
 
-/-- The discrepancy at the residue `a % q` is the discrepancy at `a`. -/
+/-- The discrepancy at the residue {lean}`a % q` is the discrepancy at {lean}`a`. -/
 @[simp]
 theorem arithmeticDiscrepancy_emod (f : ArithmeticFunction R) (x : ℝ) (q : ℕ) (a : ℤ) :
     arithmeticDiscrepancy f x q (a % q) = arithmeticDiscrepancy f x q a :=
   arithmeticDiscrepancy_congr f x (Int.mod_modEq a q)
 
-/-- At the modulus `1` every discrepancy vanishes: the progression is all of the integers, every
-integer is prime to `1`, and `φ(1) = 1`. -/
+/-- At the modulus $`1` every discrepancy vanishes: the progression is all of the integers, every
+integer is prime to $`1`, and $`\varphi(1) = 1`. -/
 @[simp]
 theorem arithmeticDiscrepancy_one_modulus (f : ArithmeticFunction R) (x : ℝ) (a : ℤ) :
     arithmeticDiscrepancy f x 1 a = 0 := by
   simp [arithmeticDiscrepancy_of_ne_zero _ _ one_ne_zero, Int.modEq_one]
 
-/-- For `x < 1` the sums are empty and the discrepancy is `0`. -/
+/-- For $`x < 1` the sums are empty and the discrepancy is $`0`. -/
 @[simp]
 theorem arithmeticDiscrepancy_eq_zero_of_lt_one (f : ArithmeticFunction R) (hx : x < 1) (q : ℕ)
     (a : ℤ) : arithmeticDiscrepancy f x q a = 0 := by
@@ -209,8 +216,9 @@ theorem arithmeticDiscrepancy_eq_zero_of_lt_one (f : ArithmeticFunction R) (hx :
   · simp
   · simp [arithmeticDiscrepancy_of_ne_zero _ _ hq, Nat.floor_eq_zero.2 hx]
 
-/-- **The discrepancies sum to zero over the reduced residues.** If `φ(q)` is nonzero in `R`, the
-sum of `D_f(x; q, a)` over the residues `0 ≤ a < q` prime to `q` is `0`. -/
+/-- *The discrepancies sum to zero over the reduced residues.* If $`\varphi(q)` is nonzero in
+{lean}`R`, the sum of $`D_f(x; q, a)` over the residues $`0 \le a < q` prime to {lean}`q` is $`0`.
+-/
 theorem sum_arithmeticDiscrepancy_eq_zero_of_totient_ne_zero (f : ArithmeticFunction R) (x : ℝ)
     (hφ : (q.totient : R) ≠ 0) :
     ∑ a ∈ (range q).filter (fun a : ℕ ↦ a.Coprime q), arithmeticDiscrepancy f x q a = 0 := by
@@ -224,8 +232,8 @@ theorem sum_arithmeticDiscrepancy_eq_zero_of_totient_ne_zero (f : ArithmeticFunc
   rw [(Icc 1 ⌊x⌋₊).sum_filter_coprime_sum_filter_modEq (fun n ↦ f n) hq,
     mul_inv_cancel_left₀ hφ, sub_self]
 
-/-- In characteristic zero, the sum of `D_f(x; q, a)` over the residues `0 ≤ a < q` prime to `q`
-is `0`, for every modulus `q`. -/
+/-- In characteristic zero, the sum of $`D_f(x; q, a)` over the residues $`0 \le a < q` prime to
+{lean}`q` is $`0`, for every modulus {lean}`q`. -/
 theorem sum_arithmeticDiscrepancy_eq_zero [CharZero R] (f : ArithmeticFunction R) (x : ℝ)
     (q : ℕ) :
     ∑ a ∈ (range q).filter (fun a : ℕ ↦ a.Coprime q), arithmeticDiscrepancy f x q a = 0 := by
@@ -235,9 +243,10 @@ theorem sum_arithmeticDiscrepancy_eq_zero [CharZero R] (f : ArithmeticFunction R
       (Nat.cast_ne_zero.2 (Nat.totient_pos.2 (Nat.pos_of_ne_zero hq)).ne')
 
 open scoped Classical in
-/-- **The discrepancy as a sum over the nonprincipal characters.** For `a` prime to `q`,
-`D_f(x; q, a) = φ(q)⁻¹ ∑_{χ ≠ 1} conj (χ a) ∑_{1 ≤ n ≤ x} f(n) χ(n)`, the sum being over the
-nonprincipal Dirichlet characters modulo `q`. At `q = 0` both sides are `0`. -/
+/-- *The discrepancy as a sum over the nonprincipal characters.* For {lean}`a` prime to {lean}`q`,
+$`D_f(x; q, a) = \varphi(q)^{-1} \sum_{\chi \ne 1} \overline{\chi(a)} \sum_{1 \le n \le x} f(n) \chi(n)`,
+the sum being over the nonprincipal Dirichlet characters modulo {lean}`q`. At $`q = 0` both sides
+are $`0`. -/
 theorem arithmeticDiscrepancy_eq_sum_dirichletCharacter (f : ArithmeticFunction ℂ) (x : ℝ)
     (ha : IsCoprime a (q : ℤ)) :
     arithmeticDiscrepancy f x q a =

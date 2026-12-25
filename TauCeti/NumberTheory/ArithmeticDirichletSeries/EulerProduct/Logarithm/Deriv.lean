@@ -10,45 +10,49 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logari
 
 import Mathlib.Analysis.Calculus.SmoothSeries
 import TauCeti.Analysis.Complex.BranchLogRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of ideal Euler factors and logarithmic expansions
 
-For general `TauCeti.EulerProductData`, this file first differentiates each local Euler factor.
-The derivative at a prime `P` is the exact prime-power series
+For general {name}`TauCeti.EulerProductData`, this file first differentiates each local Euler
+factor. The derivative at a prime $`P` is the exact prime-power series
 
-`-∑ e, log N(P ^ e) · D(P ^ e) / N(P ^ e) ^ s`.
+$`-\sum_e \log N(P^e) \cdot D(P^e) / N(P^e)^s`.
 
 This is the local analytic input for expressing the logarithmic derivative of a general ideal
 Euler product in terms of its prime-power data. The second part of the file specializes to a
 completely multiplicative weight, where the logarithm itself has a geometric Taylor expansion and
 can be differentiated after summing over all primes and exponents.
 
-`TauCeti.MultiplicativeIdealWeight.tsum_prime_pow_eq_tsum_neg_log_one_sub` expands the sum of local
-logarithms over the prime powers `(P, e)`.  This file differentiates that expansion in `s`, term by
-term, on the open half-plane where the ideal-indexed series converges absolutely.
+{name}`TauCeti.MultiplicativeIdealWeight.tsum_prime_pow_eq_tsum_neg_log_one_sub` expands the sum of
+local logarithms over the prime powers $`(P, e)`. This file differentiates that expansion in $`s`,
+term by term, on the open half-plane where the ideal-indexed series converges absolutely.
 
-Each term `(χ(P) N(P)⁻ˢ) ^ (e+1) / (e+1)` differentiates to `-log N(P) * (χ(P) N(P)⁻ˢ) ^ (e+1)`, so
-the differentiated family is the undivided one weighted by `-log N(P)`.  Termwise differentiation of
-a sum needs a summable majorant valid across a neighbourhood rather than at the single point, and
-the half-plane supplies it: strictly to the right of a point of absolute convergence the weight
-`log N(P)` is absorbed, which is `summable_log_absNorm_mul_norm_idealTerm_of_re_lt_re`, and the
-exponent direction is geometric, which is `TauCeti.summable_mul_norm_pow_succ`.
+Each term $`(\chi(P) N(P)^{-s})^{e+1} / (e+1)` differentiates to
+$`-\log N(P) \cdot (\chi(P) N(P)^{-s})^{e+1}`, so the differentiated family is the undivided one
+weighted by $`-\log N(P)`. Termwise differentiation of a sum needs a summable majorant valid across
+a neighbourhood rather than at the single point, and the half-plane supplies it: strictly to the
+right of a point of absolute convergence the weight $`\log N(P)` is absorbed, which is
+{name (full := TauCeti.summable_log_absNorm_mul_norm_idealTerm_of_re_lt_re)}`summable_log_absNorm_mul_norm_idealTerm_of_re_lt_re`,
+and the exponent direction is geometric, which is {name}`TauCeti.summable_mul_norm_pow_succ`.
 
-`EulerProduct/Branch.lean` identifies the derivative of a *branch* of the logarithm with the
-logarithmic derivative of the `L`-series.  That is an abstract identification; this file gives the
-prime-power series the derivative is equal to.
+{module -checked}`TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Branch` identifies the
+derivative of a _branch_ of the logarithm with the logarithmic derivative of the $`L`-series. That
+is an abstract identification; this file gives the prime-power series the derivative is equal to.
 
 ## Main results
 
-* `TauCeti.EulerProductData.hasDerivAt_eulerFactor`: a general local Euler factor differentiates
-  termwise into the negative of its log-weighted prime-power series.
-* `TauCeti.EulerProductData.logDeriv_eulerFactor_eq`: the local factor's logarithmic derivative is
-  the negative quotient of that prime-power series by the local factor.
-* `TauCeti.MultiplicativeIdealWeight.hasDerivAt_tsum_prime_pow`: the prime-power expansion
+* {forward}`TauCeti.EulerProductData.hasDerivAt_eulerFactor`: a general local Euler factor
+  differentiates termwise into the negative of its log-weighted prime-power series.
+* {forward}`TauCeti.EulerProductData.logDeriv_eulerFactor_eq`: the local factor's logarithmic
+  derivative is the negative quotient of that prime-power series by the local factor.
+* {forward}`TauCeti.MultiplicativeIdealWeight.hasDerivAt_tsum_prime_pow`: the prime-power expansion
   differentiates termwise, strictly right of the abscissa of absolute convergence.
-* `TauCeti.MultiplicativeIdealWeight.logDeriv_LSeries_eq_tsum_prime_pow`: that derivative **is**
-  the logarithmic derivative of the `L`-series.
+* {forward}`TauCeti.MultiplicativeIdealWeight.logDeriv_LSeries_eq_tsum_prime_pow`: that derivative
+  *is* the logarithmic derivative of the $`L`-series.
 -/
 
 public section
@@ -67,7 +71,7 @@ variable {K : Type*} [Field K] [NumberField K] (D : EulerProductData K)
 
 /-! ### Derivative of a general local Euler factor -/
 
-/-- The `L`-series of the logarithmically weighted local arithmetic factor is the corresponding
+/-- The $`L`-series of the logarithmically weighted local arithmetic factor is the corresponding
 prime-power series. This is an unconditional identity of totalized sums; its useful applications
 are on the half-plane where the local series converges. -/
 theorem LSeries_logMul_localArithmeticFactor_eq_tsum
@@ -111,9 +115,9 @@ theorem summable_log_absNorm_mul_idealTerm_primeIdealPow
   push_cast
   ring
 
-/-- **A general local Euler factor differentiates termwise.** Strictly to the right of its
-abscissa of absolute convergence, the derivative of the factor at `P` is the negative of the
-log-weighted series over the powers of `P`. -/
+/-- *A general local Euler factor differentiates termwise.* Strictly to the right of its
+abscissa of absolute convergence, the derivative of the factor at {lean}`P` is the negative of the
+log-weighted series over the powers of {lean}`P`. -/
 theorem hasDerivAt_eulerFactor (P : HeightOneSpectrum (𝓞 K)) {s : ℂ}
     (hs : LSeries.abscissaOfAbsConv (D.localArithmeticFactor P) < s.re) :
     HasDerivAt (D.eulerFactor P)
@@ -151,8 +155,8 @@ open IdealArithmeticFunction
 
 variable {K : Type*} [Field K] [NumberField K] (χ : MultiplicativeIdealWeight K)
 
-/-- **The Taylor term at `(P, e)` differentiates to `-log N(P)` times the undivided power.**  The
-division by `e + 1` is what makes the derivative the plain power rather than a multiple of it. -/
+/-- *The Taylor term at $`(P, e)` differentiates to $`-\log N(P)` times the undivided power.*  The
+division by $`e + 1` is what makes the derivative the plain power rather than a multiple of it. -/
 theorem hasDerivAt_prime_pow_taylor_term (P : HeightOneSpectrum (𝓞 K)) (e : ℕ) (s : ℂ) :
     HasDerivAt (fun z : ℂ ↦ (χ P.asIdeal / (Ideal.absNorm P.asIdeal : ℂ) ^ z) ^ (e + 1)
         / ((e : ℂ) + 1))
@@ -184,8 +188,9 @@ theorem hasDerivAt_prime_pow_taylor_term (P : HeightOneSpectrum (𝓞 K)) (e : �
   exact (hasDerivAt_idealTerm K χ.toIdealArithmeticFunction
     (P.primeIdealPow (e + 1)) s).div_const ((e : ℂ) + 1)
 
-/-- **The differentiated term is dominated by its value at the edge of the half-plane.**  The bound
-is uniform in `z` across `σ₀ ≤ z.re`, which is what termwise differentiation of a sum requires. -/
+/-- *The differentiated term is dominated by its value at the edge of the half-plane.* The bound is
+uniform in {lean}`z` across {lean}`σ₀ ≤ z.re`, which is what termwise differentiation of a sum
+requires. -/
 theorem norm_log_mul_prime_pow_le (P : HeightOneSpectrum (𝓞 K)) (e : ℕ) {σ₀ : ℝ} {z : ℂ}
     (hz : σ₀ ≤ z.re) :
     ‖-(Complex.log (Ideal.absNorm P.asIdeal : ℂ)
@@ -205,8 +210,8 @@ theorem norm_log_mul_prime_pow_le (P : HeightOneSpectrum (𝓞 K)) (e : ℕ) {σ
   rw [norm_neg, norm_mul, norm_pow, hlog]
   gcongr
 
-/-- **The log-weighted majorant is summable over primes and exponents together.**  Strictly to the
-right of a point of absolute convergence the weight `log N(P)` is absorbed, and the exponent
+/-- *The log-weighted majorant is summable over primes and exponents together.*  Strictly to the
+right of a point of absolute convergence the weight $`\log N(P)` is absorbed, and the exponent
 direction is geometric. -/
 theorem summable_log_absNorm_mul_norm_prime_pow {s s' : ℂ} (h : s.re < s'.re)
     (hs : Summable (idealTerm K χ.toIdealArithmeticFunction s)) :
@@ -233,12 +238,12 @@ theorem summable_log_absNorm_mul_norm_prime_pow {s s' : ℂ} (h : s.re < s'.re)
   · exact ⟨1 / 2, by norm_num, by filter_upwards [hhalf] with P hP _; linarith⟩
   · exact fun P _ ↦ χ.norm_div_lt_one_of_summable_idealTerm hs' P
 
-/-- **The prime-power expansion differentiates termwise.**  Strictly to the right of the abscissa
+/-- *The prime-power expansion differentiates termwise.*  Strictly to the right of the abscissa
 of absolute convergence, the sum over prime powers is differentiable and its derivative is the
-termwise one: the same family weighted by `-log N(P)`, with the division by `e + 1` gone.
+termwise one: the same family weighted by $`-\log N(P)`, with the division by $`e + 1` gone.
 
 The abscissa is all that is needed: convergence propagates rightward from any point to its left,
-which is what supplies the majorant on a neighbourhood of `s`. -/
+which is what supplies the majorant on a neighbourhood of {lean}`s`. -/
 theorem hasDerivAt_tsum_prime_pow {s : ℂ}
     (hs : idealAbscissaOfAbsConv K χ.toIdealArithmeticFunction < s.re) :
     HasDerivAt (fun z : ℂ ↦ ∑' pe : HeightOneSpectrum (𝓞 K) × ℕ,
@@ -274,19 +279,19 @@ theorem hasDerivAt_tsum_prime_pow {s : ℂ}
     (fun pe z hz ↦ χ.norm_log_mul_prime_pow_le pe.1 pe.2 (le_of_lt hz))
     hσ₀s hy₀ hσ₀s
 
-/-- **The logarithmic derivative of the `L`-series, as a prime-power series.**  Strictly to the
+/-- *The logarithmic derivative of the $`L`-series, as a prime-power series.*  Strictly to the
 right of a point of absolute convergence,
 
-`logDeriv L(s) = ∑' (P, e), -log N(P) · (χ(P) N(P)⁻ˢ) ^ (e+1)`
+$`\operatorname{logDeriv} L(s) = \sum_{(P, e)} -\log N(P) \cdot (\chi(P) N(P)^{-s})^{e+1}`
 
 strictly to the right of the abscissa of absolute convergence.
 
-The prime-power expansion is a branch of the logarithm of the `L`-series there — its exponential
-is the `L`-series, by `exp_tsum_prime_pow_eq_LSeries` — and the derivative of any such branch is
+The prime-power expansion is a branch of the logarithm of the $`L`-series there — its exponential is
+the $`L`-series, by {name}`exp_tsum_prime_pow_eq_LSeries` — and the derivative of any such branch is
 the logarithmic derivative, the branch ambiguity being locally constant.
 
 This is what lets a density argument work with the logarithmic derivative termwise over prime
-powers, rather than with the `L`-series itself. -/
+powers, rather than with the $`L`-series itself. -/
 theorem logDeriv_LSeries_eq_tsum_prime_pow {s : ℂ}
     (hs : idealAbscissaOfAbsConv K χ.toIdealArithmeticFunction < s.re) :
     logDeriv (LSeries (normCoeff K χ.toIdealArithmeticFunction)) s

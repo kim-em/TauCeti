@@ -9,46 +9,54 @@ public import TauCeti.Algebra.Star.SelfAdjoint
 public import TauCeti.Analysis.Normed.Operator.Compact.Basic
 public import TauCeti.Analysis.Normed.Operator.Compact.HilbertAdjoint
 public import TauCeti.LinearAlgebra.Complex.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fredholm modules
 
-A *Fredholm module* over a complex `*`-algebra `A` is a Hilbert space `H` with a
-`*`-representation `π : A → B(H)` by bounded operators, which need not be unital, and a
-self-adjoint bounded operator `F` such that for every `a : A` the commutator `[F, π(a)]` and the
-defect `(F² - 1) π(a)` are compact operators. This is Connes' bounded model of an abstract
-elliptic operator over `A`, and the cycle from which the Chern character and the index pairing
-with K-theory are built. An *even* Fredholm module also carries a grading `γ`: a self-adjoint
-involution commuting with `π` and anticommuting with `F`. A module without grading is called odd.
+A _Fredholm module_ over a complex $`*`-algebra $`A` is a Hilbert space $`H` with a
+$`*`-representation $`\pi : A \to B(H)` by bounded operators, which need not be unital, and a
+self-adjoint bounded operator $`F` such that for every $`a : A` the commutator $`[F, \pi(a)]` and
+the defect $`(F^2 - 1) \pi(a)` are compact operators. This is Connes' bounded model of an abstract
+elliptic operator over $`A`, and the cycle from which the Chern character and the index pairing with
+K-theory are built. An _even_ Fredholm module also carries a grading $`\gamma`: a self-adjoint
+involution commuting with $`\pi` and anticommuting with $`F`. A module without grading is called
+odd.
 
 This file develops the basic operations on Fredholm modules that preserve their class:
 
-* `FredholmModule.ofRealPart`: if an operator `F`, not necessarily self-adjoint, has compact
-  commutators `[F, π(a)]` and defects `(F² - 1) π(a)`, and its skew part is compact relative to
-  `π` (that is, `(F - F*) π(a)` is compact), then its real part `(F + F*) / 2` is the operator of
-  a Fredholm module.
-* `FredholmModule.perturb`: replacing `F` by `F + K` for a self-adjoint `K` with `K π(a)`
-  compact for every `a`. In particular every compact self-adjoint perturbation is allowed.
-* `FredholmModule.conj`: transport along a unitary `U : H ≃ H'`, giving unitarily equivalent
-  modules.
-* `FredholmModule.ofFiniteDimensional`: on a finite-dimensional Hilbert space every
-  `*`-representation with every self-adjoint operator is a Fredholm module.
+* {forward (full := TauCeti.FredholmModule.ofRealPart)}`FredholmModule.ofRealPart`: if an operator
+  $`F`, not necessarily self-adjoint, has compact commutators $`[F, \pi(a)]` and defects
+  $`(F^2 - 1) \pi(a)`, and its skew part is compact relative to $`\pi` (that is, $`(F - F^*) \pi(a)`
+  is compact), then its real part $`(F + F^*) / 2` is the operator of a Fredholm module.
+* {forward (full := TauCeti.FredholmModule.perturb)}`FredholmModule.perturb`: replacing $`F` by
+  $`F + K` for a self-adjoint $`K` with $`K \pi(a)` compact for every $`a`. In particular every
+  compact self-adjoint perturbation is allowed.
+* {forward (full := TauCeti.FredholmModule.conj)}`FredholmModule.conj`: transport along a unitary
+  $`U : H \simeq H'`, giving unitarily equivalent modules.
+* {forward (full := TauCeti.FredholmModule.ofFiniteDimensional)}`FredholmModule.ofFiniteDimensional`:
+  on a finite-dimensional Hilbert space every $`*`-representation with every self-adjoint operator
+  is a Fredholm module.
 
-Each construction has its even counterpart in the `EvenFredholmModule` namespace.
+Each construction has its even counterpart in the
+{forward (full := TauCeti.EvenFredholmModule)}`EvenFredholmModule` namespace.
 
-The defining conditions are one-sided, but the compact operators form a two-sided `*`-ideal and
-`π` is a `*`-homomorphism, so they imply their mirror images:
-`FredholmModule.isCompactOperator_rep_mul_mul_self_sub_one` shows that `π(a) (F² - 1)` is compact.
+The defining conditions are one-sided, but the compact operators form a two-sided $`*`-ideal and
+$`\pi` is a $`*`-homomorphism, so they imply their mirror images:
+{forward (full := TauCeti.FredholmModule.isCompactOperator_rep_mul_mul_self_sub_one)}`FredholmModule.isCompactOperator_rep_mul_mul_self_sub_one`
+shows that $`\pi(a) (F^2 - 1)` is compact.
 
 ## Main definitions
 
-* `TauCeti.FredholmModule A H`: an odd Fredholm module over `A` on `H`.
-* `TauCeti.EvenFredholmModule A H`: an even Fredholm module, with grading `γ`.
+* {forward}`TauCeti.FredholmModule` $`A` $`H`: an odd Fredholm module over $`A` on $`H`.
+* {forward}`TauCeti.EvenFredholmModule` $`A` $`H`: an even Fredholm module, with grading $`\gamma`.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Academic Press (1994), Chapter IV, §1.
-* N. Higson, J. Roe, *Analytic K-Homology*, Oxford Mathematical Monographs (2000), Chapter 8.
+* A. Connes, _Noncommutative Geometry_, Academic Press (1994), Chapter IV, §1.
+* N. Higson, J. Roe, _Analytic K-Homology_, Oxford Mathematical Monographs (2000), Chapter 8.
 -/
 
 public section
@@ -66,27 +74,29 @@ section CompleteSpace
 
 variable [CompleteSpace H]
 
-/-- An odd **Fredholm module** over the complex `*`-algebra `A` on the Hilbert space `H`: a
-`*`-representation `rep` of `A` by bounded operators, which need not be unital, and a
-self-adjoint bounded operator `operator` (Connes' `F`) such that `[F, π(a)]` and `(F² - 1) π(a)`
-are compact for every `a`. -/
+/-- An odd *Fredholm module* over the complex $`*`-algebra {lean}`A` on the Hilbert space {lean}`H`:
+a $`*`-representation {forward (full := TauCeti.FredholmModule.rep)}`rep` of {lean}`A` by bounded
+operators, which need not be unital, and a self-adjoint bounded operator
+{forward (full := TauCeti.FredholmModule.operator)}`operator` (Connes' $`F`) such that
+$`[F, \pi(a)]` and $`(F^2 - 1) \pi(a)` are compact for every $`a`. -/
 @[ext]
 structure FredholmModule where
-  /-- The representation `π` of `A` by bounded operators on `H`; it need not be unital. -/
+  /-- The representation $`\pi` of {lean}`A` by bounded operators on {lean}`H`; it need not be
+  unital. -/
   rep : A →⋆ₙₐ[ℂ] H →L[ℂ] H
-  /-- The operator `F` of the Fredholm module. -/
+  /-- The operator $`F` of the Fredholm module. -/
   operator : H →L[ℂ] H
   isSelfAdjoint_operator : IsSelfAdjoint operator
   isCompactOperator_commutator (a : A) : IsCompactOperator ⇑(operator * rep a - rep a * operator)
   isCompactOperator_mul_self_sub_one_mul (a : A) :
     IsCompactOperator ⇑((operator * operator - 1) * rep a)
 
-/-- An **even Fredholm module** over `A` on `H`: a Fredholm module together with a grading
-`γ`, a self-adjoint involution of `H` that commutes with the representation and anticommutes
-with the operator `F`. -/
+/-- An *even Fredholm module* over {lean}`A` on {lean}`H`: a Fredholm module together with a grading
+$`\gamma`, a self-adjoint involution of {lean}`H` that commutes with the representation and
+anticommutes with the operator $`F`. -/
 @[ext]
 structure EvenFredholmModule extends FredholmModule A H where
-  /-- The grading operator `γ`. -/
+  /-- The grading operator $`\gamma`. -/
   grading : H →L[ℂ] H
   isSelfAdjoint_grading : IsSelfAdjoint grading
   grading_mul_grading : grading * grading = 1
@@ -110,16 +120,16 @@ variable [CompleteSpace H] (M : FredholmModule A H)
 theorem star_operator : star M.operator = M.operator :=
   M.isSelfAdjoint_operator.star_eq
 
-/-- **Mirror image of the defect condition.** `π(a) (F² - 1)` is compact for every `a`. -/
+/-- *Mirror image of the defect condition.* $`\pi(a) (F^2 - 1)` is compact for every {lean}`a`. -/
 theorem isCompactOperator_rep_mul_mul_self_sub_one (a : A) :
     IsCompactOperator ⇑(M.rep a * (M.operator * M.operator - 1)) := by
   simpa only [star_mul, map_star, star_star, star_sub, star_one, M.star_operator] using
     (M.isCompactOperator_mul_self_sub_one_mul (star a)).star
 
-/-- **Self-adjoint replacement.** Let `F` be a bounded operator whose skew part is compact
-relative to `π`, i.e. `(F - F*) π(a)` is compact for every `a`. If `[F, π(a)]` and
-`(F² - 1) π(a)` are compact for every `a`, then the real part `ℜ F = (F + F*) / 2` is the operator
-of a Fredholm module with representation `π`. -/
+/-- *Self-adjoint replacement.* Let {lean}`F` be a bounded operator whose skew part is compact
+relative to {lean}`π`, i.e. $`(F - F^*) \pi(a)` is compact for every $`a`. If $`[F, \pi(a)]` and
+$`(F^2 - 1) \pi(a)` are compact for every $`a`, then the real part $`\mathfrak{R} F = (F + F^*) / 2`
+is the operator of a Fredholm module with representation {lean}`π`. -/
 def ofRealPart (π : A →⋆ₙₐ[ℂ] H →L[ℂ] H) (F : H →L[ℂ] H)
     (hc : ∀ a, IsCompactOperator ⇑(F * π a - π a * F))
     (hs : ∀ a, IsCompactOperator ⇑((F * F - 1) * π a))
@@ -152,8 +162,8 @@ theorem ofRealPart_operator (π : A →⋆ₙₐ[ℂ] H →L[ℂ] H) (F : H →L
     (ofRealPart π F hc hs hskew).operator = ℜ F :=
   (rfl)
 
-/-- **Relatively compact perturbation.** Replacing the operator `F` of a Fredholm module by
-`F + K`, for a self-adjoint `K` with `K π(a)` compact for every `a`, gives a Fredholm module with
+/-- *Relatively compact perturbation.* Replacing the operator $`F` of a Fredholm module by $`F + K`,
+for a self-adjoint {lean}`K` with $`K \pi(a)` compact for every $`a`, gives a Fredholm module with
 the same representation. -/
 def perturb (K : H →L[ℂ] H) (hK : IsSelfAdjoint K)
     (hKc : ∀ a, IsCompactOperator ⇑(K * M.rep a)) : FredholmModule A H where
@@ -180,8 +190,9 @@ section Conj
 
 variable {H' : Type*} [NormedAddCommGroup H'] [InnerProductSpace ℂ H'] [CompleteSpace H']
 
-/-- **Unitary equivalence.** The Fredholm module on `H'` obtained by transporting `M` along the
-unitary `U : H ≃ H'`, with representation `U π(a) U*` and operator `U F U*`. -/
+/-- *Unitary equivalence.* The Fredholm module on {lean}`H'` obtained by transporting {lean}`M`
+along the unitary $`U : H \simeq H'`, with representation $`U \pi(a) U^*` and operator $`U F U^*`.
+-/
 def conj (U : H ≃ₗᵢ[ℂ] H') : FredholmModule A H' where
   rep := (NonUnitalStarAlgHom.ofClass U.conjStarAlgEquiv).comp M.rep
   operator := U.conjStarAlgEquiv M.operator
@@ -211,7 +222,7 @@ theorem conj_conj_symm (U : H ≃ₗᵢ[ℂ] H') : (M.conj U).conj U.symm = M :=
     simp [← LinearIsometryEquiv.symm_conjStarAlgEquiv]
   · simp [← LinearIsometryEquiv.symm_conjStarAlgEquiv]
 
-/-- Transporting along the inverse unitary and then along `U` recovers the original module. -/
+/-- Transporting along the inverse unitary and then along {lean}`U` recovers the original module. -/
 @[simp]
 theorem conj_symm_conj (U : H' ≃ₗᵢ[ℂ] H) : (M.conj U.symm).conj U = M := by
   simpa using (M.conj_conj_symm U.symm)
@@ -224,7 +235,7 @@ theorem conj_refl : M.conj (LinearIsometryEquiv.refl ℂ H) = M := by
     simp
   · simp
 
-/-- Transporting along `U` and then along `V` is transporting along their composite. -/
+/-- Transporting along {lean}`U` and then along {lean}`V` is transporting along their composite. -/
 theorem conj_trans {H'' : Type*} [NormedAddCommGroup H''] [InnerProductSpace ℂ H'']
     [CompleteSpace H''] (U : H ≃ₗᵢ[ℂ] H') (V : H' ≃ₗᵢ[ℂ] H'') :
     (M.conj U).conj V = M.conj (U.trans V) :=
@@ -239,7 +250,7 @@ section FiniteDimensional
 variable [FiniteDimensional ℂ H]
 
 /-- On a finite-dimensional Hilbert space every operator is compact, so every
-`*`-representation together with every self-adjoint operator is a Fredholm module. -/
+$`*`-representation together with every self-adjoint operator is a Fredholm module. -/
 def ofFiniteDimensional (π : A →⋆ₙₐ[ℂ] H →L[ℂ] H) (F : H →L[ℂ] H)
     (hF : IsSelfAdjoint F) : FredholmModule A H where
   rep := π
@@ -275,8 +286,8 @@ variable [CompleteSpace H] (M : EvenFredholmModule A H)
 theorem star_grading : star M.grading = M.grading :=
   M.isSelfAdjoint_grading.star_eq
 
-/-- **Self-adjoint replacement**, even version: if `γ` anticommutes with `F`, it anticommutes
-with the real part `ℜ F` used by `FredholmModule.ofRealPart`. -/
+/-- *Self-adjoint replacement*, even version: if {lean}`γ` anticommutes with {lean}`F`, it
+anticommutes with the real part {lean}`ℜ F` used by {name}`FredholmModule.ofRealPart`. -/
 def ofRealPart (π : A →⋆ₙₐ[ℂ] H →L[ℂ] H) (F : H →L[ℂ] H)
     (hc : ∀ a, IsCompactOperator ⇑(F * π a - π a * F))
     (hs : ∀ a, IsCompactOperator ⇑((F * F - 1) * π a))
@@ -304,7 +315,7 @@ theorem ofRealPart_grading (π : A →⋆ₙₐ[ℂ] H →L[ℂ] H) (F : H →L[
     (ofRealPart π F hc hs hskew γ hγ hγγ hγπ hγF).grading = γ :=
   (rfl)
 
-/-- **Relatively compact perturbation**, even version: the perturbing operator `K` must
+/-- *Relatively compact perturbation*, even version: the perturbing operator {lean}`K` must
 anticommute with the grading. -/
 def perturb (K : H →L[ℂ] H) (hK : IsSelfAdjoint K)
     (hKc : ∀ a, IsCompactOperator ⇑(K * M.rep a)) (hγK : M.grading * K = -(K * M.grading)) :
@@ -331,7 +342,7 @@ section Conj
 
 variable {H' : Type*} [NormedAddCommGroup H'] [InnerProductSpace ℂ H'] [CompleteSpace H']
 
-/-- **Unitary equivalence**, even version: the grading is transported to `U γ U*`. -/
+/-- *Unitary equivalence*, even version: the grading is transported to $`U \gamma U^*`. -/
 def conj (U : H ≃ₗᵢ[ℂ] H') : EvenFredholmModule A H' where
   toFredholmModule := M.toFredholmModule.conj U
   grading := U.conjStarAlgEquiv M.grading
@@ -360,7 +371,7 @@ theorem conj_conj_symm (U : H ≃ₗᵢ[ℂ] H') : (M.conj U).conj U.symm = M :=
   · simp
   · simp [← LinearIsometryEquiv.symm_conjStarAlgEquiv]
 
-/-- Transporting along the inverse unitary and then along `U` recovers the original module. -/
+/-- Transporting along the inverse unitary and then along {lean}`U` recovers the original module. -/
 @[simp]
 theorem conj_symm_conj (U : H' ≃ₗᵢ[ℂ] H) : (M.conj U.symm).conj U = M := by
   simpa using (M.conj_conj_symm U.symm)
@@ -373,7 +384,7 @@ theorem conj_refl : M.conj (LinearIsometryEquiv.refl ℂ H) = M := by
   · simp
   · simp
 
-/-- Transporting along `U` and then along `V` is transporting along their composite. -/
+/-- Transporting along {lean}`U` and then along {lean}`V` is transporting along their composite. -/
 theorem conj_trans {H'' : Type*} [NormedAddCommGroup H''] [InnerProductSpace ℂ H'']
     [CompleteSpace H''] (U : H ≃ₗᵢ[ℂ] H') (V : H' ≃ₗᵢ[ℂ] H'') :
     (M.conj U).conj V = M.conj (U.trans V) :=
@@ -387,9 +398,9 @@ section FiniteDimensional
 
 variable [FiniteDimensional ℂ H]
 
-/-- On a finite-dimensional Hilbert space, every `*`-representation, self-adjoint operator `F` and
-grading `γ` commuting with the representation and anticommuting with `F` form an even Fredholm
-module. -/
+/-- On a finite-dimensional Hilbert space, every $`*`-representation, self-adjoint operator
+{lean}`F` and grading {lean}`γ` commuting with the representation and anticommuting with {lean}`F`
+form an even Fredholm module. -/
 def ofFiniteDimensional (π : A →⋆ₙₐ[ℂ] H →L[ℂ] H) (F : H →L[ℂ] H)
     (hF : IsSelfAdjoint F) (γ : H →L[ℂ] H) (hγ : IsSelfAdjoint γ) (hγγ : γ * γ = 1)
     (hγπ : ∀ a, Commute γ (π a)) (hγF : γ * F = -(F * γ)) : EvenFredholmModule A H where

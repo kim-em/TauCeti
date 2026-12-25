@@ -18,66 +18,85 @@ import TauCeti.NumberTheory.ArithmeticDirichletSeries.Convergence
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Counting
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.ResidueDegree
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler products over the primes of a number field with bounded coefficients
 
-Let `K` be a number field and `a` a complex function on the height-one primes `𝔭` of `𝓞 K` with
-`‖a 𝔭‖ ≤ 1`. This file studies the Euler product
+Let $`K` be a number field and $`a` a complex function on the height-one primes $`\mathfrak{p}` of
+$`\mathcal{O} K` with $`\|a \mathfrak{p}\| \le 1`. This file studies the Euler product
 
-`P(a, s) = ∏_𝔭 (1 - a(𝔭) N(𝔭) ^ (-s))⁻¹`,
+$`P(a, s) = \prod_{\mathfrak{p}} (1 - a(\mathfrak{p}) N(\mathfrak{p})^{-s})^{-1}`,
 
-`TauCeti.primeEulerProduct a s`, on the half-plane `Re s > 1`. The coefficients need not come
-from a multiplicative function on ideals, and they may vanish at infinitely many primes, so this
-is more general than the Euler products of `TauCeti.MultiplicativeIdealWeight`.
+{forward}`TauCeti.primeEulerProduct` applied to $`a` and $`s`, on the half-plane
+$`\operatorname{Re} s > 1`. The coefficients need not come from a multiplicative function on ideals,
+and they may vanish at infinitely many primes, so this is more general than the Euler products of
+{name}`TauCeti.MultiplicativeIdealWeight`.
 
-For `Re s > 1` the local ratios `a(𝔭) N(𝔭) ^ (-s)` are absolutely summable and have modulus at
-most `1/2`, so the product converges unconditionally, is the exponential of the convergent sum
-`∑_𝔭 -log (1 - a(𝔭) N(𝔭) ^ (-s))` of principal logarithms, and is nonzero. For `Re s ≥ 2` that
-sum is bounded by `3 [K : ℚ]`, because `‖log (1 + z)‖ ≤ 3/2 ‖z‖` for `‖z‖ ≤ 1/2` and
-`∑_𝔭 N(𝔭) ^ (-2) ≤ [K : ℚ]` (`TauCeti.tsum_absNorm_rpow_neg_two_le`). Setting finitely many
-coefficients to zero divides the product by the corresponding factors. Finally, when `a(𝔭) = χ(𝔭)`
-for a completely multiplicative `χ` on the ideals of `𝓞 K` with `‖χ‖ ≤ 1`, the product is the
-Dirichlet series `∑_I χ(I) N(I) ^ (-s)` over the nonzero ideals; this comes from the analytic
-Euler product `TauCeti.EulerProductData.hasProd_eulerFactor` already in the library.
+For $`\operatorname{Re} s > 1` the local ratios $`a(\mathfrak{p}) N(\mathfrak{p})^{-s}` are
+absolutely summable and have modulus at most $`1/2`, so the product converges unconditionally, is
+the exponential of the convergent sum
+$`\sum_{\mathfrak{p}} -\log (1 - a(\mathfrak{p}) N(\mathfrak{p})^{-s})` of principal logarithms, and
+is nonzero. For $`\operatorname{Re} s \ge 2` that sum is bounded by $`3 [K : \mathbb{Q}]`, because
+$`\|\log (1 + z)\| \le 3/2 \|z\|` for $`\|z\| \le 1/2` and
+$`\sum_{\mathfrak{p}} N(\mathfrak{p})^{-2} \le [K : \mathbb{Q}]`
+({name}`TauCeti.tsum_absNorm_rpow_neg_two_le`). Setting finitely many coefficients to zero divides
+the product by the corresponding factors. Finally, when $`a(\mathfrak{p}) = \chi(\mathfrak{p})` for
+a completely multiplicative $`\chi` on the ideals of $`\mathcal{O} K` with $`\|\chi\| \le 1`, the
+product is the Dirichlet series $`\sum_I \chi(I) N(I)^{-s}` over the nonzero ideals; this comes from
+the analytic Euler product {name}`TauCeti.EulerProductData.hasProd_eulerFactor` already in the
+library.
 
 ## Main definitions
 
-* `TauCeti.primeEulerProduct a s`: the Euler product `∏_𝔭 (1 - a(𝔭) N(𝔭) ^ (-s))⁻¹`.
+* {forward}`TauCeti.primeEulerProduct` applied to $`a` and $`s`: the Euler product
+  $`\prod_{\mathfrak{p}} (1 - a(\mathfrak{p}) N(\mathfrak{p})^{-s})^{-1}`.
 
 ## Main results
 
-* `TauCeti.hasProd_primeEulerProduct`: unconditional convergence for `Re s > 1`.
-* `TauCeti.primeEulerProduct_eq_exp`: the product is `exp (∑_𝔭 -log (1 - a(𝔭) N(𝔭) ^ (-s)))`,
-  and `TauCeti.primeEulerProduct_ne_zero`: it does not vanish.
-* `TauCeti.continuousOn_tsum_neg_log_one_sub_div_absNorm_cpow` and
-  `TauCeti.continuousOn_primeEulerProduct`: the sum of the logarithms and the product are
-  continuous in real `s > 1`.
-* `TauCeti.abs_log_norm_primeEulerProduct_le`: `|log ‖P(a, s)‖| ≤ 3 [K : ℚ]` for `Re s ≥ 2`.
-* `TauCeti.primeEulerProduct_indicator_compl_mul_prod` and
-  `TauCeti.primeEulerProduct_union_compl_mul_sdiff`: deleting finitely many local Euler factors
-  multiplies the partial Euler product by an explicit finite product of inverse local factors.
-* `TauCeti.primeEulerProduct_swap_finset`: for any `s₀` with `Re s₀ > 0`, swapping two excluded
-  finite sets of primes multiplies the partial Euler product by a factor analytic at `s₀` (using
-  analyticity and nonvanishing of each individual local Euler factor,
-  `TauCeti.analyticAt_one_sub_div_absNorm_cpow` and `TauCeti.one_sub_div_absNorm_cpow_ne_zero`).
-* `TauCeti.hasSum_primeEulerProduct`: for a completely multiplicative `χ` with `‖χ‖ ≤ 1`, the
-  Dirichlet series of `χ` over the nonzero ideals sums to `P(χ, s)`.
+* {forward}`TauCeti.hasProd_primeEulerProduct`: unconditional convergence for
+  $`\operatorname{Re} s > 1`.
+* {forward}`TauCeti.primeEulerProduct_eq_exp`: the product is
+  $`\exp (\sum_{\mathfrak{p}} -\log (1 - a(\mathfrak{p}) N(\mathfrak{p})^{-s}))`, and
+  {forward}`TauCeti.primeEulerProduct_ne_zero`: it does not vanish.
+* {forward}`TauCeti.continuousOn_tsum_neg_log_one_sub_div_absNorm_cpow` and
+  {forward}`TauCeti.continuousOn_primeEulerProduct`: the sum of the logarithms and the product are
+  continuous in real $`s > 1`.
+* {forward}`TauCeti.abs_log_norm_primeEulerProduct_le`: $`|\log \|P(a, s)\|| \le 3 [K : \mathbb{Q}]`
+  for $`\operatorname{Re} s \ge 2`.
+* {forward}`TauCeti.primeEulerProduct_indicator_compl_mul_prod` and
+  {forward}`TauCeti.primeEulerProduct_union_compl_mul_sdiff`: deleting finitely many local Euler
+  factors multiplies the partial Euler product by an explicit finite product of inverse local
+  factors.
+* {forward}`TauCeti.primeEulerProduct_swap_finset`: for any $`s_0` with
+  $`\operatorname{Re} s_0 > 0`, swapping two excluded finite sets of primes multiplies the partial
+  Euler product by a factor analytic at $`s_0` (using analyticity and nonvanishing of each
+  individual local Euler factor, {forward}`TauCeti.analyticAt_one_sub_div_absNorm_cpow` and
+  {forward}`TauCeti.one_sub_div_absNorm_cpow_ne_zero`).
+* {forward}`TauCeti.hasSum_primeEulerProduct`: for a completely multiplicative $`\chi` with
+  $`\|\chi\| \le 1`, the Dirichlet series of $`\chi` over the nonzero ideals sums to $`P(\chi, s)`.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic
-PBC), file `src/Lib/ClassField/HeckeL/EulerProduct.lean`: `New.eulerProd`, `New.eulerProd_eq_exp`,
-`New.hasProd_eulerProd`, `New.eulerProd_erase`, `New.eulerProd_ne_zero_and_abs_log_norm_le` and
-`New.hasSum_eulerProd`. Here the product is Mathlib's `tprod` for complex `s`, rather than an
-exponential of a sum extended by continuity from real `s > 1`, and the identification with the
-Dirichlet series reuses the library's ideal Euler product instead of a sieve.
+PBC), file
+[src/Lib/ClassField/HeckeL/EulerProduct.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/ClassField/HeckeL/EulerProduct.lean):
+the source's Euler product definition, the source's lemma writing the Euler product as an
+exponential, the source's lemma that the Euler product converges as a product, the source's lemma on
+erasing a factor from the Euler product, the source's lemma that the Euler product is nonzero, with
+a bound on the absolute value of the logarithm of its norm and the source's lemma expressing the
+Euler product as a convergent sum. Here the product is Mathlib's {name}`tprod` for complex $`s`,
+rather than an exponential of a sum extended by continuity from real $`s > 1`, and the
+identification with the Dirichlet series reuses the library's ideal Euler product instead of a
+sieve.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich (eds.), *Algebraic Number Theory*, Chapter XV.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §8.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich (eds.), _Algebraic Number Theory_, Chapter XV.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §8.
 -/
 
 public section
@@ -87,36 +106,37 @@ open scoped nonZeroDivisors
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The modulus of `x N(𝔭) ^ (-s)` is `‖x‖ N(𝔭) ^ (-Re s)`. -/
+/-- The modulus of $`x N(\mathfrak{p})^{-s}` is $`\|x\| N(\mathfrak{p})^{-\operatorname{Re} s}`. -/
 theorem IsDedekindDomain.HeightOneSpectrum.norm_div_absNorm_cpow (𝔭 : HeightOneSpectrum (𝓞 K))
     (x s : ℂ) :
     ‖x / (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ s‖ = ‖x‖ * (Ideal.absNorm 𝔭.asIdeal : ℝ) ^ (-s.re) := by
   rw [norm_div, norm_natCast_cpow_of_pos (NumberField.HeightOneSpectrum.one_lt_absNorm 𝔭).pos,
     Real.rpow_neg (Nat.cast_nonneg _), div_eq_mul_inv]
 
-/-- The norm power `N(𝔭) ^ s` never vanishes, since `N(𝔭) ≠ 0`. -/
+/-- The norm power $`N(\mathfrak{p})^s` never vanishes, since $`N(\mathfrak{p}) \ne 0`. -/
 theorem IsDedekindDomain.HeightOneSpectrum.natCast_absNorm_cpow_ne_zero
     (𝔭 : HeightOneSpectrum (𝓞 K)) (s : ℂ) : (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ s ≠ 0 :=
   cpow_ne_zero_iff.mpr (Or.inl 𝔭.natCast_absNorm_ne_zero)
 
 namespace TauCeti
 
-/-- **The Euler product with coefficients `a`** over the height-one primes of `𝓞 K`:
-`∏_𝔭 (1 - a(𝔭) N(𝔭) ^ (-s))⁻¹`, as Mathlib's unconditional product `tprod`. For `‖a 𝔭‖ ≤ 1` and
-`Re s > 1` the product converges (`TauCeti.hasProd_primeEulerProduct`); elsewhere `tprod` takes its
-junk value. -/
+/-- *The Euler product with coefficients {lean}`a`* over the height-one primes of {lean}`𝓞 K`:
+$`\prod_{\mathfrak{p}} (1 - a(\mathfrak{p}) N(\mathfrak{p})^{-s})^{-1}`, as Mathlib's unconditional
+product {name}`tprod`. For $`\|a \mathfrak{p}\| \le 1` and $`\operatorname{Re} s > 1` the product
+converges ({forward}`TauCeti.hasProd_primeEulerProduct`); elsewhere {name}`tprod` takes its junk
+value. -/
 noncomputable def primeEulerProduct (a : HeightOneSpectrum (𝓞 K) → ℂ) (s : ℂ) : ℂ :=
   ∏' 𝔭 : HeightOneSpectrum (𝓞 K), (1 - a 𝔭 / (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ s)⁻¹
 
 variable {a : HeightOneSpectrum (𝓞 K) → ℂ} {s : ℂ}
 
-/-- The defining formula of `TauCeti.primeEulerProduct`. -/
+/-- The defining formula of {name}`TauCeti.primeEulerProduct`. -/
 theorem primeEulerProduct_def (a : HeightOneSpectrum (𝓞 K) → ℂ) (s : ℂ) :
     primeEulerProduct a s =
       ∏' 𝔭 : HeightOneSpectrum (𝓞 K), (1 - a 𝔭 / (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ s)⁻¹ := by
   rw [primeEulerProduct]
 
-/-- With zero coefficients every Euler factor is `1`, so the Euler product is `1`. -/
+/-- With zero coefficients every Euler factor is $`1`, so the Euler product is $`1`. -/
 @[simp]
 theorem primeEulerProduct_zero (s : ℂ) :
     primeEulerProduct (0 : HeightOneSpectrum (𝓞 K) → ℂ) s = 1 := by
@@ -124,12 +144,12 @@ theorem primeEulerProduct_zero (s : ℂ) :
 
 /-! ### Bounds for the local ratios
 
-The bounds are stated for a coefficient `x` with `‖x‖ ≤ N(𝔭) ^ c`. Coefficients of modulus at most
-`1` are the case `c = 0`, and the Frobenius eigenvalues of a system pure of weight `w` are the case
-`c = w/2`. -/
+The bounds are stated for a coefficient $`x` with $`\|x\| \le N(\mathfrak{p})^c`. Coefficients of
+modulus at most $`1` are the case $`c = 0`, and the Frobenius eigenvalues of a system pure of weight
+$`w` are the case $`c = w/2`. -/
 
-/-- If `‖x‖ ≤ N(𝔭) ^ c` and `σ + c ≤ Re s`, the local ratio `x N(𝔭) ^ (-s)` has modulus at most
-`N(𝔭) ^ (-σ)`. -/
+/-- If $`\|x\| \le N(\mathfrak{p})^c` and $`\sigma + c \le \operatorname{Re} s`, the local ratio
+$`x N(\mathfrak{p})^{-s}` has modulus at most $`N(\mathfrak{p})^{-\sigma}`. -/
 theorem norm_div_absNorm_cpow_le_rpow_neg {𝔭 : HeightOneSpectrum (𝓞 K)} {x : ℂ} {c σ : ℝ}
     (hx : ‖x‖ ≤ (Ideal.absNorm 𝔭.asIdeal : ℝ) ^ c) (hσ : σ + c ≤ s.re) :
     ‖x / (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ s‖ ≤ (Ideal.absNorm 𝔭.asIdeal : ℝ) ^ (-σ) := by
@@ -141,38 +161,42 @@ theorem norm_div_absNorm_cpow_le_rpow_neg {𝔭 : HeightOneSpectrum (𝓞 K)} {x
     _ ≤ (Ideal.absNorm 𝔭.asIdeal : ℝ) ^ (-σ) :=
         Real.rpow_le_rpow_of_exponent_le hq (by linarith)
 
-/-- If `‖x‖ ≤ N(𝔭) ^ c` and `Re s ≥ 1 + c`, the local ratio `x N(𝔭) ^ (-s)` has modulus at most
-`1/2`, since `N(𝔭) ≥ 2`. -/
+/-- If $`\|x\| \le N(\mathfrak{p})^c` and $`\operatorname{Re} s \ge 1 + c`, the local ratio
+$`x N(\mathfrak{p})^{-s}` has modulus at most $`1/2`, since $`N(\mathfrak{p}) \ge 2`. -/
 theorem norm_div_absNorm_cpow_le_half {𝔭 : HeightOneSpectrum (𝓞 K)} {x : ℂ} {c : ℝ}
     (hx : ‖x‖ ≤ (Ideal.absNorm 𝔭.asIdeal : ℝ) ^ c) (hs : 1 + c ≤ s.re) :
     ‖x / (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ s‖ ≤ 1 / 2 :=
   (norm_div_absNorm_cpow_le_rpow_neg hx hs).trans
     (Real.rpow_neg_le_half (two_le_absNorm_asIdeal_real 𝔭) le_rfl)
 
-/-- For `Re s > 1` and `‖a‖ ≤ 1` the local ratios `a(𝔭) N(𝔭) ^ (-s)` are absolutely summable. -/
+/-- For $`\operatorname{Re} s > 1` and $`\|a\| \le 1` the local ratios
+$`a(\mathfrak{p}) N(\mathfrak{p})^{-s}` are absolutely summable. -/
 theorem summable_norm_div_absNorm_cpow (ha : ∀ 𝔭, ‖a 𝔭‖ ≤ 1) (hs : 1 < s.re) :
     Summable fun 𝔭 : HeightOneSpectrum (𝓞 K) ↦ ‖a 𝔭 / (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ s‖ :=
   (summable_absNorm_rpow_primes_of_one_lt hs).of_nonneg_of_le (fun _ ↦ norm_nonneg _)
     fun 𝔭 ↦ norm_div_absNorm_cpow_le_rpow_neg ((ha 𝔭).trans_eq (Real.rpow_zero _).symm)
       (add_zero _).le
 
-/-- If `‖x‖ ≤ N(𝔭) ^ c` and `Re s ≥ 1 + c`, the Euler factor `1 - x N(𝔭) ^ (-s)` lies in the slit
-plane, where the principal logarithm is continuous. -/
+/-- If $`\|x\| \le N(\mathfrak{p})^c` and $`\operatorname{Re} s \ge 1 + c`, the Euler factor
+$`1 - x N(\mathfrak{p})^{-s}` lies in the slit plane, where the principal logarithm is continuous.
+-/
 theorem one_sub_div_absNorm_cpow_mem_slitPlane {𝔭 : HeightOneSpectrum (𝓞 K)} {x : ℂ} {c : ℝ}
     (hx : ‖x‖ ≤ (Ideal.absNorm 𝔭.asIdeal : ℝ) ^ c) (hs : 1 + c ≤ s.re) :
     1 - x / (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ s ∈ slitPlane :=
   one_sub_mem_slitPlane_of_norm_lt_one
     ((norm_div_absNorm_cpow_le_half hx hs).trans_lt one_half_lt_one)
 
-/-- For `Re s > 1` and `‖a‖ ≤ 1` the logarithms of the Euler factors are summable. -/
+/-- For $`\operatorname{Re} s > 1` and $`\|a\| \le 1` the logarithms of the Euler factors are
+summable. -/
 theorem summable_neg_log_one_sub_div_absNorm_cpow (ha : ∀ 𝔭, ‖a 𝔭‖ ≤ 1) (hs : 1 < s.re) :
     Summable fun 𝔭 : HeightOneSpectrum (𝓞 K) ↦
       -log (1 - a 𝔭 / (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ s) :=
   (summable_norm_div_absNorm_cpow ha hs).of_norm.clog_one_sub.neg
 
-/-- If `‖x‖ ≤ N(𝔭) ^ c`, `Re s ≥ 1 + c` and `Re s ≥ σ + c`, the logarithm of the Euler factor
-`(1 - x N(𝔭) ^ (-s))⁻¹` has modulus at most `3/2 N(𝔭) ^ (-σ)`, since `‖log (1 + z)‖ ≤ 3/2 ‖z‖` for
-`‖z‖ ≤ 1/2`. -/
+/-- If $`\|x\| \le N(\mathfrak{p})^c`, $`\operatorname{Re} s \ge 1 + c` and
+$`\operatorname{Re} s \ge \sigma + c`, the logarithm of the Euler factor
+$`(1 - x N(\mathfrak{p})^{-s})^{-1}` has modulus at most $`3/2 N(\mathfrak{p})^{-\sigma}`, since
+$`\|\log (1 + z)\| \le 3/2 \|z\|` for $`\|z\| \le 1/2`. -/
 theorem norm_neg_log_one_sub_div_absNorm_cpow_le {𝔭 : HeightOneSpectrum (𝓞 K)} {x : ℂ} {c σ : ℝ}
     (hx : ‖x‖ ≤ (Ideal.absNorm 𝔭.asIdeal : ℝ) ^ c) (hs : 1 + c ≤ s.re) (hσ : σ + c ≤ s.re) :
     ‖-log (1 - x / (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ s)‖ ≤
@@ -183,9 +207,9 @@ theorem norm_neg_log_one_sub_div_absNorm_cpow_le {𝔭 : HeightOneSpectrum (𝓞
   rw [norm_neg]
   exact mul_le_mul_of_nonneg_left (norm_div_absNorm_cpow_le_rpow_neg hx hσ) (by norm_num)
 
-/-- **Convergence of the Euler product in exponential form.** For `Re s > 1` and `‖a‖ ≤ 1` the
-product of the factors `(1 - a(𝔭) N(𝔭) ^ (-s))⁻¹` converges unconditionally to the exponential of
-the sum of their principal logarithms. -/
+/-- *Convergence of the Euler product in exponential form.* For $`\operatorname{Re} s > 1` and
+$`\|a\| \le 1` the product of the factors $`(1 - a(\mathfrak{p}) N(\mathfrak{p})^{-s})^{-1}`
+converges unconditionally to the exponential of the sum of their principal logarithms. -/
 theorem hasProd_exp_tsum_neg_log (ha : ∀ 𝔭, ‖a 𝔭‖ ≤ 1) (hs : 1 < s.re) :
     HasProd (fun 𝔭 : HeightOneSpectrum (𝓞 K) ↦ (1 - a 𝔭 / (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ s)⁻¹)
       (exp (∑' 𝔭 : HeightOneSpectrum (𝓞 K),
@@ -198,28 +222,28 @@ theorem hasProd_exp_tsum_neg_log (ha : ∀ 𝔭, ‖a 𝔭‖ ≤ 1) (hs : 1 < s
   rw [tsum_neg, exp_neg]
   exact hprod.inv₀ (exp_ne_zero _)
 
-/-- **The Euler product converges** for `Re s > 1` and `‖a‖ ≤ 1`. -/
+/-- *The Euler product converges* for $`\operatorname{Re} s > 1` and $`\|a\| \le 1`. -/
 theorem hasProd_primeEulerProduct (ha : ∀ 𝔭, ‖a 𝔭‖ ≤ 1) (hs : 1 < s.re) :
     HasProd (fun 𝔭 : HeightOneSpectrum (𝓞 K) ↦ (1 - a 𝔭 / (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ s)⁻¹)
       (primeEulerProduct a s) := by
   rw [primeEulerProduct_def, (hasProd_exp_tsum_neg_log ha hs).tprod_eq]
   exact hasProd_exp_tsum_neg_log ha hs
 
-/-- **The Euler product as an exponential.** For `Re s > 1` and `‖a‖ ≤ 1`,
-`P(a, s) = exp (∑_𝔭 -log (1 - a(𝔭) N(𝔭) ^ (-s)))`. -/
+/-- *The Euler product as an exponential.* For $`\operatorname{Re} s > 1` and $`\|a\| \le 1`,
+$`P(a, s) = \exp (\sum_{\mathfrak{p}} -\log (1 - a(\mathfrak{p}) N(\mathfrak{p})^{-s}))`. -/
 theorem primeEulerProduct_eq_exp (ha : ∀ 𝔭, ‖a 𝔭‖ ≤ 1) (hs : 1 < s.re) :
     primeEulerProduct a s = exp (∑' 𝔭 : HeightOneSpectrum (𝓞 K),
       -log (1 - a 𝔭 / (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ s)) :=
   (hasProd_exp_tsum_neg_log ha hs).tprod_eq
 
-/-- **The Euler product does not vanish** for `Re s > 1` and `‖a‖ ≤ 1`. -/
+/-- *The Euler product does not vanish* for $`\operatorname{Re} s > 1` and $`\|a\| \le 1`. -/
 theorem primeEulerProduct_ne_zero (ha : ∀ 𝔭, ‖a 𝔭‖ ≤ 1) (hs : 1 < s.re) :
     primeEulerProduct a s ≠ 0 := by
   rw [primeEulerProduct_eq_exp ha hs]
   exact exp_ne_zero _
 
-/-- The sum of the logarithms of the Euler factors is continuous in real `s > 1`, by dominated
-convergence against `∑_𝔭 3/2 N(𝔭) ^ (-σ)` for `1 < σ < s`. -/
+/-- The sum of the logarithms of the Euler factors is continuous in real $`s > 1`, by dominated
+convergence against $`\sum_{\mathfrak{p}} 3/2 N(\mathfrak{p})^{-\sigma}` for $`1 < \sigma < s`. -/
 theorem continuousOn_tsum_neg_log_one_sub_div_absNorm_cpow (ha : ∀ 𝔭, ‖a 𝔭‖ ≤ 1) :
     ContinuousOn (fun s : ℝ ↦ ∑' 𝔭 : HeightOneSpectrum (𝓞 K),
       -log (1 - a 𝔭 / (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ (s : ℂ))) (Set.Ioi 1) := by
@@ -243,16 +267,17 @@ theorem continuousOn_tsum_neg_log_one_sub_div_absNorm_cpow (ha : ∀ 𝔭, ‖a 
       ((ha 𝔭).trans_eq (Real.rpow_zero _).symm) (by rw [ofReal_re]; linarith)
       (by rw [ofReal_re]; linarith)
 
-/-- **The Euler product is continuous** in real `s > 1`, as the exponential of the continuous sum
+/-- *The Euler product is continuous* in real $`s > 1`, as the exponential of the continuous sum
 of the logarithms of its factors. -/
 theorem continuousOn_primeEulerProduct (ha : ∀ 𝔭, ‖a 𝔭‖ ≤ 1) :
     ContinuousOn (fun s : ℝ ↦ primeEulerProduct a s) (Set.Ioi 1) :=
   (continuousOn_tsum_neg_log_one_sub_div_absNorm_cpow ha).cexp.congr fun s (hs : 1 < s) ↦
     primeEulerProduct_eq_exp ha (by rwa [ofReal_re])
 
-/-- **A bound for the Euler product depending only on `K`.** For `Re s ≥ 2` and `‖a‖ ≤ 1`,
-`|log ‖P(a, s)‖| ≤ 3 [K : ℚ]`: each logarithm has modulus at most `3/2 N(𝔭) ^ (-2)`, and
-`∑_𝔭 N(𝔭) ^ (-2) ≤ [K : ℚ]`. -/
+/-- *A bound for the Euler product depending only on {lean}`K`.* For $`\operatorname{Re} s \ge 2`
+and $`\|a\| \le 1`, $`|\log \|P(a, s)\|| \le 3 [K : \mathbb{Q}]`: each logarithm has modulus at most
+$`3/2 N(\mathfrak{p})^{-2}`, and $`\sum_{\mathfrak{p}} N(\mathfrak{p})^{-2} \le [K : \mathbb{Q}]`.
+-/
 theorem abs_log_norm_primeEulerProduct_le (ha : ∀ 𝔭, ‖a 𝔭‖ ≤ 1) (hs : 2 ≤ s.re) :
     |Real.log ‖primeEulerProduct a s‖| ≤ 3 * Module.finrank ℚ K := by
   have hs1 : 1 < s.re := one_lt_two.trans_le hs
@@ -273,9 +298,11 @@ theorem abs_log_norm_primeEulerProduct_le (ha : ∀ 𝔭, ‖a 𝔭‖ ≤ 1) (h
         have : (0 : ℝ) ≤ Module.finrank ℚ K := Nat.cast_nonneg _
         linarith
 
-/-- **Deleting finitely many Euler factors.** For `Re s > 1`, `‖a‖ ≤ 1` and a finite set `Q` of
-primes, setting the coefficients at `Q` to zero divides the Euler product by the factors at `Q`:
-`P(a 1_{Qᶜ}, s) · ∏_{𝔭 ∈ Q} (1 - a(𝔭) N(𝔭) ^ (-s))⁻¹ = P(a, s)`. -/
+/-- *Deleting finitely many Euler factors.* For $`\operatorname{Re} s > 1`, $`\|a\| \le 1` and a
+finite set {lean}`Q` of primes, setting the coefficients at {lean}`Q` to zero divides the Euler
+product by the factors at {lean}`Q`:
+$`P(a 1_{Q^c}, s) \cdot \prod_{\mathfrak{p} \in Q} (1 - a(\mathfrak{p}) N(\mathfrak{p})^{-s})^{-1} = P(a, s)`.
+-/
 theorem primeEulerProduct_indicator_compl_mul_prod (ha : ∀ 𝔭, ‖a 𝔭‖ ≤ 1) (hs : 1 < s.re)
     (Q : Finset (HeightOneSpectrum (𝓞 K))) :
     primeEulerProduct ((Q : Set (HeightOneSpectrum (𝓞 K)))ᶜ.indicator a) s *
@@ -300,7 +327,8 @@ theorem primeEulerProduct_indicator_compl_mul_prod (ha : ∀ 𝔭, ‖a 𝔭‖ 
   · simp [g, h𝔭]
   · simp [g, h𝔭]
 
-/-- Every local Euler factor `s ↦ 1 - a N(𝔭) ^ (-s)` is analytic at every complex point `s₀`. -/
+/-- Every local Euler factor $`s \mapsto 1 - a N(\mathfrak{p})^{-s}` is analytic at every complex
+point {lean}`s₀`. -/
 theorem analyticAt_one_sub_div_absNorm_cpow (a : ℂ) (𝔭 : HeightOneSpectrum (𝓞 K)) (s₀ : ℂ) :
     AnalyticAt ℂ (fun s : ℂ ↦ 1 - a / (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ s) s₀ := by
   have hpow : Differentiable ℂ (fun s : ℂ ↦ (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ s) :=
@@ -310,7 +338,8 @@ theorem analyticAt_one_sub_div_absNorm_cpow (a : ℂ) (𝔭 : HeightOneSpectrum 
       ((differentiable_const _).div hpow fun s ↦ 𝔭.natCast_absNorm_cpow_ne_zero s)
   exact hdiff.analyticAt s₀
 
-/-- For `‖a‖ ≤ 1` and `Re s > 0`, the local Euler factor `1 - a N(𝔭) ^ (-s)` is nonzero. -/
+/-- For $`\|a\| \le 1` and $`\operatorname{Re} s > 0`, the local Euler factor
+$`1 - a N(\mathfrak{p})^{-s}` is nonzero. -/
 theorem one_sub_div_absNorm_cpow_ne_zero {a : ℂ} (ha : ‖a‖ ≤ 1) (𝔭 : HeightOneSpectrum (𝓞 K))
     {s : ℂ} (hs : 0 < s.re) : 1 - a / (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ s ≠ 0 := by
   have hnorm_gt : 1 < ‖(Ideal.absNorm 𝔭.asIdeal : ℂ) ^ s‖ := by
@@ -321,8 +350,8 @@ theorem one_sub_div_absNorm_cpow_ne_zero {a : ℂ} (ha : ‖a‖ ≤ 1) (𝔭 : 
     exact (div_lt_one (zero_lt_one.trans hnorm_gt)).mpr (ha.trans_lt hnorm_gt)
   exact sub_ne_zero.mpr fun h ↦ hlt.ne (by rw [← h, norm_one])
 
-/-- Deleting the Euler factors at `B \ A` from the partial Euler product outside `A` yields the
-partial Euler product outside `A ∪ B`. -/
+/-- Deleting the Euler factors at {lean}`B \ A` from the partial Euler product outside {lean}`A`
+yields the partial Euler product outside $`A \cup B`. -/
 theorem primeEulerProduct_union_compl_mul_sdiff [DecidableEq (HeightOneSpectrum (𝓞 K))]
     (ha : ∀ 𝔭, ‖a 𝔭‖ ≤ 1) (hs : 1 < s.re) (A B : Finset (HeightOneSpectrum (𝓞 K))) :
     primeEulerProduct (((A ∪ B : Finset (HeightOneSpectrum (𝓞 K))) : Set _)ᶜ.indicator a) s *
@@ -339,8 +368,8 @@ theorem primeEulerProduct_union_compl_mul_sdiff [DecidableEq (HeightOneSpectrum 
   refine (congrArg _ (Finset.prod_congr rfl fun v hv ↦ ?_)).symm.trans h
   simp [Set.indicator_of_mem (Set.mem_compl (Finset.mem_sdiff.mp hv).2)]
 
-/-- For each complex point `s₀` with `0 < s₀.re`, swapping the excluded finite set of primes in a
-partial Euler product multiplies it by a factor `R` that is analytic at `s₀`. -/
+/-- For each complex point {lean}`s₀` with {lean}`0 < s₀.re`, swapping the excluded finite set of
+primes in a partial Euler product multiplies it by a factor $`R` that is analytic at {lean}`s₀`. -/
 theorem primeEulerProduct_swap_finset (ha : ∀ 𝔭, ‖a 𝔭‖ ≤ 1)
     (T S : Finset (HeightOneSpectrum (𝓞 K))) {s₀ : ℂ} (hs₀ : 0 < s₀.re) :
     ∃ R : ℂ → ℂ, AnalyticAt ℂ R s₀ ∧
@@ -373,7 +402,7 @@ theorem primeEulerProduct_swap_finset (ha : ∀ 𝔭, ‖a 𝔭‖ ≤ 1)
 
 /-! ### Completely multiplicative coefficients -/
 
-/-- The Euler-product data of a completely multiplicative function on the ideals of `𝓞 K`. -/
+/-- The Euler-product data of a completely multiplicative function on the ideals of {lean}`𝓞 K`. -/
 private noncomputable def eulerProductDataOf (χ : Ideal (𝓞 K) →*₀ ℂ) : EulerProductData K where
   toIdealArithmeticFunction := IdealArithmeticFunction.restrict χ
   isMultiplicative := ⟨by rw [IdealArithmeticFunction.restrict_apply, OneMemClass.coe_one, map_one],
@@ -391,10 +420,10 @@ private theorem eulerFactor_eulerProductDataOf (χ : Ideal (𝓞 K) →*₀ ℂ)
   rw [P.absNorm_primeIdealPow, P.coe_primeIdealPow, map_pow, Nat.cast_pow,
     ← natCast_cpow_natCast_mul, cpow_nat_mul, div_pow]
 
-/-- **The Euler product of a completely multiplicative function.** For a completely
-multiplicative `χ` on the ideals of `𝓞 K` with `‖χ‖ ≤ 1` and `Re s > 1`, the Dirichlet series
-`∑_I χ(I) N(I) ^ (-s)` over the nonzero ideals sums to the Euler product with coefficients
-`χ(𝔭)`. -/
+/-- *The Euler product of a completely multiplicative function.* For a completely multiplicative
+{lean}`χ` on the ideals of {lean}`𝓞 K` with $`\|\chi\| \le 1` and $`\operatorname{Re} s > 1`, the
+Dirichlet series $`\sum_I \chi(I) N(I)^{-s}` over the nonzero ideals sums to the Euler product with
+coefficients $`\chi(\mathfrak{p})`. -/
 theorem hasSum_primeEulerProduct (χ : Ideal (𝓞 K) →*₀ ℂ) (hχ : ∀ I, ‖χ I‖ ≤ 1)
     (hs : 1 < s.re) :
     HasSum (fun I : (Ideal (𝓞 K))⁰ ↦ χ I / (Ideal.absNorm (I : Ideal (𝓞 K)) : ℂ) ^ s)

@@ -8,15 +8,20 @@ module
 public import TauCeti.NumberTheory.Bernoulli.Polynomials
 import TauCeti.Algebra.BigOperators.Finset.Range
 
+set_option doc.verso true
+
 /-!
 # Bernoulli approximation of sums of powers in progressions
 
-A power sum along `a, a + N, …, a + (m - 1)N`, after multiplication by `(k + 1)!`, is
-congruent modulo `m²` to `m` times a scaled Bernoulli value at `a / N`. This is the
+A power sum along $`a, a + N, \ldots, a + (m - 1)N`, after multiplication by $`(k + 1)!`, is
+congruent modulo $`m^2` to $`m` times a scaled Bernoulli value at $`a / N`. This is the
 passage from sums of powers to Bernoulli values used in the twisted Voronoi congruence.
-The normalization follows `New.OddPart.voronoi_congruence_bernoulli` in
-`Lib/Cyclotomic/Voronoi.lean` of [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
-at `72fead102f663d5c7a407964a13dc0cf9d977207`.
+The normalization follows the source's theorem New.OddPart.voronoi_congruence_bernoulli in
+[Lib/Cyclotomic/Voronoi.lean][Voronoi] of [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
+at [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1].
+
+[Voronoi]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cyclotomic/Voronoi.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -25,7 +30,7 @@ open Finset Nat
 
 namespace TauCeti
 
-/-- Separate the constant and linear terms in the translation formula for `Bₖ₊₁(x + y)`. -/
+/-- Separate the constant and linear terms in the translation formula for $`B_{k+1}(x + y)`. -/
 private theorem bernoulli_eval_add_eq_add_linear_add_sq_mul_sum (k : ℕ) (x y : ℚ) :
     (Polynomial.bernoulli (k + 1)).eval (x + y) = (Polynomial.bernoulli (k + 1)).eval x +
       ((k + 1 : ℕ) : ℚ) * (Polynomial.bernoulli k).eval x * y +
@@ -39,7 +44,7 @@ private theorem bernoulli_eval_add_eq_add_linear_add_sq_mul_sum (k : ℕ) (x y :
   ring
 
 /-- Each term remaining after removal of the constant and linear terms is integral after
-scaling by `k! N^k` and removing the common factor `m²`. -/
+scaling by $`k! N^k` and removing the common factor $`m^2`. -/
 private theorem exists_intCast_eq_bernoulli_tail_term (k m N : ℕ) (a : ℤ) (i : ℕ) :
     ∃ c : ℤ, (c : ℚ) = (k.factorial : ℚ) * (N : ℚ) ^ k *
       (((k + 1).choose (i + 2) : ℚ) *
@@ -58,10 +63,10 @@ private theorem exists_intCast_eq_bernoulli_tail_term (k m N : ℕ) (a : ℤ) (i
   linear_combination ((k.factorial : ℚ) * (k + 1).choose (i + 2) *
     (Polynomial.bernoulli l).eval ((a : ℚ) / N) * (m : ℚ) ^ i) * hpow
 
-/-- In a stretch of `m` consecutive terms of an arithmetic progression of step `N`, the sum of
-`k`th powers multiplied by `(k + 1)!` differs from `m (k + 1)! N^k Bₖ(a/N)` by an integer multiple
-of `m²`. The integer error allows the identity to be used in congruences without rational
-coefficients. -/
+/-- In a stretch of {lean}`m` consecutive terms of an arithmetic progression of step {lean}`N`, the
+sum of {lean}`k`th powers multiplied by $`(k + 1)!` differs from $`m (k + 1)! N^k B_k(a/N)` by an
+integer multiple of $`m^2`. The integer error allows the identity to be used in congruences without
+rational coefficients. -/
 theorem exists_factorial_mul_sum_range_add_mul_pow_sub_mul_bernoulli_eval_eq_sq_mul
     {N : ℕ} (hN : N ≠ 0) (k m : ℕ) (a : ℤ) :
     ∃ z : ℤ, ((k + 1).factorial : ℚ) * (∑ j ∈ range m, (a + (N : ℚ) * j) ^ k) -
@@ -81,9 +86,10 @@ theorem exists_factorial_mul_sum_range_add_mul_pow_sub_mul_bernoulli_eval_eq_sq_
   rw [hz]
   ring
 
-/-- For `N`-periodic weights, the factorial-scaled power sum at level `N * m` is congruent
-modulo `m²` to `m` times the weighted sum of the integral Bernoulli values at level `N`. The
-integer representatives `b` exist by `exists_intCast_eq_factorial_mul_pow_mul_bernoulli_eval`. -/
+/-- For {lean}`N`-periodic weights, the factorial-scaled power sum at level $`N \cdot m` is
+congruent modulo $`m^2` to {lean}`m` times the weighted sum of the integral Bernoulli values at
+level {lean}`N`. The integer representatives {lean}`b` exist by
+{name}`exists_intCast_eq_factorial_mul_pow_mul_bernoulli_eval`. -/
 theorem sq_dvd_factorial_mul_sum_range_mul_pow_sub_bernoulli {R : Type*} [Ring R]
     {N : ℕ} (k m : ℕ) {w : ℕ → R} (hw : Function.Periodic w N)
     {b : ℕ → ℤ} (hb : ∀ a < N, (b a : ℚ) = (k + 1).factorial * (N : ℚ) ^ k *

@@ -12,64 +12,71 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Weight
 -- `Finset.sum_powerset_neg_one_pow_card_of_nonempty`, is used only inside the proof of the
 -- divisor-sum identity, so downstream importers do not pay for it.
 import Mathlib.Data.Nat.Choose.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ideal Möbius function and Möbius inversion
 
-The Möbius function of a nonzero ideal `A` of the ring of integers of a number field `K` is
-`(-1) ^ k` when `A` is a product of `k` distinct prime ideals and `0` otherwise. This file packages
-it as a `TauCeti.IdealArithmeticFunction K`, computes it on prime powers, and proves that it is the
-inverse of the everywhere-one function for the ideal Dirichlet convolution. That inverse relation is
-the ideal Möbius inversion formula, stated here as an equivalence between the two directions.
+The Möbius function of a nonzero ideal $`A` of the ring of integers of a number field $`K` is
+$`(-1)^k` when $`A` is a product of $`k` distinct prime ideals and $`0` otherwise. This file
+packages it as a {name}`TauCeti.IdealArithmeticFunction` $`K`, computes it on prime powers, and
+proves that it is the inverse of the everywhere-one function for the ideal Dirichlet convolution.
+That inverse relation is the ideal Möbius inversion formula, stated here as an equivalence between
+the two directions.
 
 ## Main definitions
 
-* `TauCeti.IdealArithmeticFunction.moebius` is the ideal Möbius function, the complex-valued
-  restriction of Mathlib's `UniqueFactorizationMonoid.moebius` to the nonzero ideals of `𝓞 K`.
+* {forward}`TauCeti.IdealArithmeticFunction.moebius` is the ideal Möbius function, the
+  complex-valued restriction of Mathlib's {name}`UniqueFactorizationMonoid.moebius` to the nonzero
+  ideals of $`\mathcal{O} K`.
 
 ## Main results
 
-* `TauCeti.Ideal.sum_moebius_divisorsAntidiagonal_of_ne_one`: the Möbius function sums to zero over
-  the factorizations of a nonzero ideal other than the unit ideal. This is the combinatorial heart
-  of the file.
-* `TauCeti.IdealArithmeticFunction.convolution_moebius_one` and
-  `TauCeti.IdealArithmeticFunction.convolution_one_moebius`: the ideal Möbius function is a
+* {forward}`TauCeti.Ideal.sum_moebius_divisorsAntidiagonal_of_ne_one`: the Möbius function sums to
+  zero over the factorizations of a nonzero ideal other than the unit ideal. This is the
+  combinatorial heart of the file.
+* {forward}`TauCeti.IdealArithmeticFunction.convolution_moebius_one` and
+  {forward}`TauCeti.IdealArithmeticFunction.convolution_one_moebius`: the ideal Möbius function is a
   two-sided inverse of the everywhere-one function for ideal convolution.
-* `TauCeti.IdealArithmeticFunction.convolution_one_eq_iff`: **ideal Möbius inversion**, the
-  equivalence between `convolution f 1 = g` and `f = convolution g moebius`.
-* `TauCeti.IdealArithmeticFunction.moebius_apply_prime`,
-  `TauCeti.IdealArithmeticFunction.moebius_apply_prime_pow`, and
-  `TauCeti.IdealArithmeticFunction.moebius_mul_of_isRelPrime`: the prime-power values and
+* {forward}`TauCeti.IdealArithmeticFunction.convolution_one_eq_iff`: *ideal Möbius inversion*, the
+  equivalence between $`\operatorname{convolution}(f, 1) = g` and
+  $`f = \operatorname{convolution}(g, \operatorname{moebius})`.
+* {forward}`TauCeti.IdealArithmeticFunction.moebius_apply_prime`,
+  {forward}`TauCeti.IdealArithmeticFunction.moebius_apply_prime_pow`, and
+  {forward}`TauCeti.IdealArithmeticFunction.moebius_mul_of_isRelPrime`: the prime-power values and
   multiplicativity on coprime ideals.
-* `TauCeti.IdealArithmeticFunction.not_exists_multiplicativeIdealWeight_eq_moebius` and
-  `TauCeti.IdealArithmeticFunction.not_exists_unitaryIdealWeight_eq_moebius`: the **rejection
-  tests**. The ideal Möbius function underlies neither ideal-weight carrier, because those carriers
-  are completely multiplicative while `μ (𝔭 ^ 2) = 0`.
+* {forward}`TauCeti.IdealArithmeticFunction.not_exists_multiplicativeIdealWeight_eq_moebius` and
+  {forward}`TauCeti.IdealArithmeticFunction.not_exists_unitaryIdealWeight_eq_moebius`: the
+  *rejection tests*. The ideal Möbius function underlies neither ideal-weight carrier, because those
+  carriers are completely multiplicative while $`\mu (\mathfrak{p}^2) = 0`.
 
 ## Implementation notes
 
-Mathlib's `UniqueFactorizationMonoid.moebius` already supplies the definition, the squarefree and
-prime values, and multiplicativity on relatively prime elements for an arbitrary unique
-factorization monoid, so `TauCeti.IdealArithmeticFunction.moebius` is its complex-valued
-restriction rather than a fresh definition. What Mathlib does not supply — and what this file
-proves — is the divisor-sum identity, since the divisor sum needs a finite index set, and for
-ideals that is `TauCeti.Ideal.divisorsAntidiagonal`.
+Mathlib's {name}`UniqueFactorizationMonoid.moebius` already supplies the definition, the squarefree
+and prime values, and multiplicativity on relatively prime elements for an arbitrary unique
+factorization monoid, so {forward}`TauCeti.IdealArithmeticFunction.moebius` is its complex-valued
+restriction rather than a fresh definition. What Mathlib does not supply — and what this file proves
+— is the divisor-sum identity, since the divisor sum needs a finite index set, and for ideals that
+is {name}`TauCeti.Ideal.divisorsAntidiagonal`.
 
-The divisor sum is proved over `ℤ` and then cast, so that it can consume Mathlib's
-`Finset.sum_powerset_neg_one_pow_card_of_nonempty` directly. The proof reindexes the squarefree
-factorizations of `A` by the subsets of the finite set of prime ideals dividing `A`: a squarefree
-divisor is the product of the subset of primes it is divisible by, and the Möbius function of that
-divisor is `(-1)` to the size of the subset. The alternating sum over a nonempty powerset vanishes.
+The divisor sum is proved over $`\mathbb{Z}` and then cast, so that it can consume Mathlib's
+{name}`Finset.sum_powerset_neg_one_pow_card_of_nonempty` directly. The proof reindexes the
+squarefree factorizations of $`A` by the subsets of the finite set of prime ideals dividing $`A`: a
+squarefree divisor is the product of the subset of primes it is divisible by, and the Möbius
+function of that divisor is $`(-1)` to the size of the subset. The alternating sum over a nonempty
+powerset vanishes.
 
-The ideal Möbius function is *not* completely multiplicative, so it is not a
-`TauCeti.MultiplicativeIdealWeight`; the two rejection theorems record this rather than leaving it
-to the reader, following
-`TauCeti.MultiplicativeIdealWeight.not_exists_toIdealArithmeticFunction_eq_one`.
+The ideal Möbius function is _not_ completely multiplicative, so it is not a
+{name}`TauCeti.MultiplicativeIdealWeight`; the two rejection theorems record this rather than
+leaving it to the reader, following
+the analogous rejection theorem for the everywhere-one function.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII.
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapter I.2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapter I.2.
 -/
 
 public section
@@ -89,12 +96,12 @@ namespace IdealArithmeticFunction
 
 /-! ### The ideal Möbius function -/
 
-/-- The **ideal Möbius function** of a number field `K`: the value at a nonzero ideal `A` is
-`(-1) ^ k` when `A` is a product of `k` distinct prime ideals, and `0` when `A` is divisible by the
-square of a prime ideal.
+/-- The *ideal Möbius function* of a number field {lean}`K`: the value at a nonzero ideal $`A` is
+$`(-1)^k` when $`A` is a product of $`k` distinct prime ideals, and $`0` when $`A` is divisible by
+the square of a prime ideal.
 
-It is the complex-valued restriction of Mathlib's `UniqueFactorizationMonoid.moebius` for the unique
-factorization monoid `Ideal (𝓞 K)`. -/
+It is the complex-valued restriction of Mathlib's {name}`UniqueFactorizationMonoid.moebius` for the
+unique factorization monoid {lean}`Ideal (𝓞 K)`. -/
 noncomputable def moebius : IdealArithmeticFunction K :=
   fun A ↦ (UniqueFactorizationMonoid.moebius (A : Ideal (𝓞 K)) : ℂ)
 
@@ -112,7 +119,7 @@ theorem moebius_of_not_squarefree {A : (Ideal (𝓞 K))⁰} (hA : ¬ Squarefree 
     (moebius : IdealArithmeticFunction K) A = 0 := by
   simp [moebius_apply, UniqueFactorizationMonoid.moebius_of_not_squarefree hA]
 
-/-- At a squarefree ideal the Möbius function is `(-1)` to the number of prime factors. -/
+/-- At a squarefree ideal the Möbius function is $`(-1)` to the number of prime factors. -/
 theorem moebius_apply_of_squarefree {A : (Ideal (𝓞 K))⁰} (hA : Squarefree (A : Ideal (𝓞 K))) :
     (moebius : IdealArithmeticFunction K) A =
       (-1) ^ Multiset.card (normalizedFactors (A : Ideal (𝓞 K))) := by
@@ -120,7 +127,7 @@ theorem moebius_apply_of_squarefree {A : (Ideal (𝓞 K))⁰} (hA : Squarefree (
   push_cast
   ring
 
-/-- The Möbius function of a prime ideal is `-1`. -/
+/-- The Möbius function of a prime ideal is $`-1`. -/
 theorem moebius_apply_prime {A : (Ideal (𝓞 K))⁰} (hA : Prime (A : Ideal (𝓞 K))) :
     (moebius : IdealArithmeticFunction K) A = -1 := by
   rw [moebius_apply, hA.irreducible.moebius_eq]
@@ -141,8 +148,8 @@ theorem moebius_apply_prime_pow {A : (Ideal (𝓞 K))⁰} (hA : Prime (A : Ideal
   moebius_apply_pow_of_not_isUnit hA.not_isUnit hn
 
 /-- The Möbius function is multiplicative on coprime ideals. Together with
-`TauCeti.IdealArithmeticFunction.moebius_apply_prime_pow` this is the precise sense in which it is
-multiplicative: it is *not* completely multiplicative. -/
+{name}`TauCeti.IdealArithmeticFunction.moebius_apply_prime_pow` this is the precise sense in which
+it is multiplicative: it is _not_ completely multiplicative. -/
 theorem moebius_mul_of_isRelPrime {A B : (Ideal (𝓞 K))⁰}
     (h : IsRelPrime (A : Ideal (𝓞 K)) (B : Ideal (𝓞 K))) :
     (moebius : IdealArithmeticFunction K) (A * B) = moebius A * moebius B := by
@@ -229,13 +236,13 @@ private theorem moebius_eq_neg_one_pow_card_toFinset {B : (Ideal (𝓞 K))⁰}
   rw [hB.moebius_eq, factors_eq_normalizedFactors,
     Multiset.toFinset_card_of_nodup ((squarefree_iff_nodup_normalizedFactors hB0).mp hB)]
 
-/-- **The Möbius function sums to zero over the factorizations of a nonzero ideal that is not the
-unit ideal.**
+/-- *The Möbius function sums to zero over the factorizations of a nonzero ideal that is not the
+unit ideal.*
 
 The squarefree first entries of the antidiagonal are exactly the products of subsets of the finite
-set `P` of prime ideals dividing `A`, and the Möbius function of such a product is `(-1)` to the
-size of the subset; the alternating sum over the powerset of a nonempty `P` vanishes. The entries
-that are not squarefree contribute nothing. -/
+set $`P` of prime ideals dividing {lean}`A`, and the Möbius function of such a product is $`(-1)` to
+the size of the subset; the alternating sum over the powerset of a nonempty $`P` vanishes. The
+entries that are not squarefree contribute nothing. -/
 theorem sum_moebius_divisorsAntidiagonal_of_ne_one {A : (Ideal (𝓞 K))⁰} (hA : A ≠ 1) :
     ∑ p ∈ divisorsAntidiagonal A,
       UniqueFactorizationMonoid.moebius ((p.1 : (Ideal (𝓞 K))⁰) : Ideal (𝓞 K)) = 0 := by
@@ -296,7 +303,7 @@ theorem convolution_one_moebius :
     convolution (1 : IdealArithmeticFunction K) moebius = delta := by
   rw [convolution_comm, convolution_moebius_one]
 
-/-- **Ideal Möbius inversion.** Summing an ideal arithmetic function over the divisors of an ideal
+/-- *Ideal Möbius inversion.* Summing an ideal arithmetic function over the divisors of an ideal
 is inverted by convolving with the ideal Möbius function. -/
 theorem convolution_one_eq_iff {f g : IdealArithmeticFunction K} :
     convolution f 1 = g ↔ f = convolution g moebius := by
@@ -314,9 +321,9 @@ theorem normCoeff_moebius_mul_normCoeff_one :
 
 /-! ### The Möbius function is not an ideal weight -/
 
-/-- **Rejection test.** The ideal Möbius function underlies no multiplicative ideal weight: such a
-weight is completely multiplicative, so it takes the value `1` at the square of a prime at which it
-takes the value `-1`, whereas the Möbius function vanishes there. -/
+/-- *Rejection test.* The ideal Möbius function underlies no multiplicative ideal weight: such a
+weight is completely multiplicative, so it takes the value $`1` at the square of a prime at which it
+takes the value $`-1`, whereas the Möbius function vanishes there. -/
 theorem not_exists_multiplicativeIdealWeight_eq_moebius :
     ¬ ∃ χ : MultiplicativeIdealWeight K,
       χ.toIdealArithmeticFunction = (moebius : IdealArithmeticFunction K) := by
@@ -337,7 +344,7 @@ theorem not_exists_multiplicativeIdealWeight_eq_moebius :
   rw [map_pow, h1] at h2
   norm_num at h2
 
-/-- **Rejection test.** The ideal Möbius function underlies no unitary ideal weight either, since a
+/-- *Rejection test.* The ideal Möbius function underlies no unitary ideal weight either, since a
 unitary weight is in particular a multiplicative one. -/
 theorem not_exists_unitaryIdealWeight_eq_moebius :
     ¬ ∃ χ : UnitaryIdealWeight K,

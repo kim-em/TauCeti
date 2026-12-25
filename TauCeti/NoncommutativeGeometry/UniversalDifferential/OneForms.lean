@@ -9,19 +9,22 @@ public import TauCeti.Algebra.Algebra.Bilinear
 public import TauCeti.Algebra.TensorProduct.Module
 public import TauCeti.RingTheory.Derivation.Bimodule
 public import Mathlib.Algebra.Algebra.Unitization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noncommutative universal one-forms
 
-For a possibly nonunital associative algebra `A` over a commutative ring `k`, this file constructs
-its universal one-forms from the forced unitization `Unitization k A`.  The module of one-forms is
-the kernel of multiplication
+For a possibly nonunital associative algebra $`A` over a commutative ring $`k`, this file constructs
+its universal one-forms from the forced unitization {forward_lean}`Unitization k A`. The module of
+one-forms is the kernel of multiplication
 
-`Unitization k A ⊗[k] Unitization k A → Unitization k A`.
+$`\operatorname{Unitization}(k, A) \otimes_k \operatorname{Unitization}(k, A) \to \operatorname{Unitization}(k, A)`.
 
-It carries the outer bimodule actions.  The universal differential sends `a : A` to
-`1 ⊗ a - a ⊗ 1`, satisfies the nonunital Leibniz rule, and represents derivations from `A`
-into every bimodule over its forced unitization.
+It carries the outer bimodule actions. The universal differential sends $`a : A` to
+$`1 \otimes a - a \otimes 1`, satisfies the nonunital Leibniz rule, and represents derivations from
+$`A` into every bimodule over its forced unitization.
 
 This is the degree-one input for the tensor algebra of universal differential forms and for the
 cycle description of cyclic cocycles.
@@ -231,7 +234,7 @@ theorem d_snd (y : Unitization k A) : d k A y.snd = (derivation k A) y := by
       zero_add, ← d_apply]
     simp [Unitization.algebraMap_eq_inl]
 
-/-- The universal differential is `1 ⊗ a - a ⊗ 1` inside the forced unitization. -/
+/-- The universal differential is $`1 \otimes a - a \otimes 1` inside the forced unitization. -/
 theorem coe_d (a : A) :
     ((d k A a : UniversalOneForms k A) : Unitization k A ⊗[k] Unitization k A) =
       1 ⊗ₜ[k] (a : Unitization k A) - (a : Unitization k A) ⊗ₜ[k] 1 := by
@@ -244,7 +247,7 @@ theorem d_mul (a b : A) :
   rw [d_apply, d_apply, d_apply, Unitization.inr_mul]
   exact (derivation k A).leibniz (a : Unitization k A) (b : Unitization k A)
 
-/-- Right multiplication of a tensor word is determined by the Leibniz rule on `A⁺`. -/
+/-- Right multiplication of a tensor word is determined by the Leibniz rule on $`A^+`. -/
 theorem smul_right_smul_d (x : Unitization k A) (a : A) (y : Unitization k A) :
     op y • (x • d k A a) = x • d k A ((a : Unitization k A) * y).snd -
       (x * (a : Unitization k A)) • d k A y.snd := by
@@ -260,12 +263,12 @@ variable {M : Type w} [AddCommGroup M] [Module k M]
 
 attribute [local instance] TensorProduct.Algebra.module
 
-/-- The linear map on tensors induced by the bilinear map `x, y ↦ x • D y`. -/
+/-- The linear map on tensors induced by the bilinear map $`x, y \mapsto x \cdot D y`. -/
 def tensorLift (D : BimoduleDerivation k (Unitization k A) M) :
     Unitization k A ⊗[k] Unitization k A →ₗ[k] M :=
   TensorProduct.lift ((Algebra.lsmul k k M).toLinearMap.compl₂ D.toLinearMap)
 
-/-- The tensor lift sends a pure tensor `x ⊗ y` to `x • D y`. -/
+/-- The tensor lift sends a pure tensor $`x \otimes y` to {lean}`x • D y`. -/
 @[simp]
 theorem tensorLift_tmul (D : BimoduleDerivation k (Unitization k A) M)
     (x y : Unitization k A) : tensorLift k A D (x ⊗ₜ[k] y) = x • D y := (rfl)
@@ -300,7 +303,7 @@ private def liftLinear (D : BimoduleDerivation k (Unitization k A) M) :
 variable [IsScalarTower k (Unitization k A)ᵐᵒᵖ M]
   [SMulCommClass (Unitization k A) (Unitization k A)ᵐᵒᵖ M]
 
-/-- The bimodule map induced by a derivation; the forward map of `lift`. -/
+/-- The bimodule map induced by a derivation; the forward map of {forward}`lift`. -/
 private def liftAux (D : BimoduleDerivation k (Unitization k A) M) :
     UniversalOneForms k A →ₗ[Unitization k A ⊗[k] (Unitization k A)ᵐᵒᵖ] M :=
   TauCeti.Algebra.TensorProduct.linearMapOfFactors (UniversalOneForms k A) (liftLinear k A D)
@@ -352,7 +355,7 @@ private theorem map_smul_right
   simpa only [TauCeti.Algebra.TensorProduct.smul_moduleRight, TensorProduct.Algebra.smul_def,
     one_smul] using f.map_smul_moduleRight b ω
 
-/-- The derivation induced by a bimodule map; the inverse map of `lift`. -/
+/-- The derivation induced by a bimodule map; the inverse map of {forward}`lift`. -/
 private def liftSymmAux
     (f : UniversalOneForms k A →ₗ[Unitization k A ⊗[k] (Unitization k A)ᵐᵒᵖ] M) :
     BimoduleDerivation k (Unitization k A) M where
@@ -371,9 +374,11 @@ private theorem liftSymmAux_apply
     (a : Unitization k A) : liftSymmAux k A f a = f ((derivation k A) a) := (rfl)
 
 /-- Universal one-forms represent derivations into any bimodule over the forced unitization:
-bimodule derivations correspond to bimodule maps out of `UniversalOneForms k A`, a derivation
-`D` corresponding to the unique map sending `derivation k A a` to `D a`.  This is the
-noncommutative analogue of Mathlib's `KaehlerDifferential.linearMapEquivDerivation`. -/
+bimodule derivations correspond to bimodule maps out of {lean}`UniversalOneForms k A`, a derivation
+$`D` corresponding to the unique map sending $`\operatorname{derivation}(k, A, a)` to $`D(a)`. This
+is the noncommutative analogue of Mathlib's
+{name (scope := "Mathlib.RingTheory.Kaehler.Basic")}`KaehlerDifferential.linearMapEquivDerivation`.
+-/
 def lift : BimoduleDerivation k (Unitization k A) M ≃
     (UniversalOneForms k A →ₗ[Unitization k A ⊗[k] (Unitization k A)ᵐᵒᵖ] M) where
   toFun := liftAux k A

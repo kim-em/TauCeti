@@ -9,14 +9,16 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.NormCoeff
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Counting
 public import TauCeti.NumberTheory.NumberField.ResidueDegree
 
+set_option doc.verso true
+
 /-!
 # Removing composite norms from smoothed prime-power sums
 
-Grouping by rational norm removes both higher ideal powers and primes of higher residue degree
-in a single step. Their total contribution to a bounded weighted sum is at most the field degree
-times the rational Chebyshev difference `ψ - θ`. What remains is supported on residue-degree-one
-primes, and each retained term costs at most the logarithm of the upper endpoint. This transfers
-a lower bound for a smoothed sum to a count of primes in its support interval.
+Grouping by rational norm removes both higher ideal powers and primes of higher residue degree in a
+single step. Their total contribution to a bounded weighted sum is at most the field degree times
+the rational Chebyshev difference $`\psi - \theta`. What remains is supported on residue-degree-one
+primes, and each retained term costs at most the logarithm of the upper endpoint. This transfers a
+lower bound for a smoothed sum to a count of primes in its support interval.
 -/
 
 public section
@@ -103,8 +105,8 @@ private theorem re_primeNormSum_le_log_mul_primeCount (s : Set ((Ideal (𝓞 K))
     simp [hgI]
 
 /-- A smoothed ideal von Mangoldt sum over a set of ideals gives a lower bound for the count of
-its degree-one primes in `(x, y]`: the sum is at most `log y` times that count plus the
-composite-norm error `[K : ℚ] (ψ(y) - θ(y))`. The weight may be signed. -/
+its degree-one primes in $`(x, y]`: the sum is at most $`\log y` times that count plus the
+composite-norm error $`[K : \mathbb{Q}] (\psi(y) - \theta(y))`. The weight may be signed. -/
 theorem re_idealSummatory_indicator_vonMangoldtTransform_mul_le
     (s : Set ((Ideal (𝓞 K))⁰)) {w : ℝ → ℝ} {x y : ℝ}
     (hw : ∀ n : ℕ, |w n| ≤ 1) (hx : ∀ n : ℕ, (n : ℝ) ≤ x → w n = 0) :

@@ -11,53 +11,61 @@ public import Mathlib.NumberTheory.Harmonic.Bounds
 public import Mathlib.NumberTheory.PrimeCounting
 public import TauCeti.Analysis.SpecialFunctions.Integrals.MellinWeight
 import TauCeti.NumberTheory.Chebyshev.Mertens.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted prime sums and their Mellin smoothing
 
-For weights `a : ℕ → E` in a real Banach space `E`, the weighted prime sum is
+For weights $`a : \mathbb{N} \to E` in a real Banach space $`E`, the weighted prime sum is
 
-`weightedPrimeSum a x = Σ_{p ≤ x} (log p / p) • a p`,
+$`\operatorname{weightedPrimeSum}(a, x) = \Sigma_{p \le x} (\log p / p) \cdot a(p)`,
 
-the finite sum over Mathlib's `Nat.primesLE ⌊x⌋₊`. Real, signed and complex weights are all
-instances of this one definition.
+the finite sum over Mathlib's {forward_lean (ns := TauCeti)}`Nat.primesLE ⌊(x : ℝ)⌋₊`. Real, signed
+and complex weights are all instances of this one definition.
 
-For weights bounded by `1` on primes and `η > 0`, the Mellin smoothing of this step function
-recovers the prime series with the exponent shifted by `η`:
+For weights bounded by $`1` on primes and $`\eta > 0`, the Mellin smoothing of this step function
+recovers the prime series with the exponent shifted by $`\eta`:
 
-`Σ_p (log p / p^(1+η)) • a p = η ∫_{t > 1} t^(-1-η) • weightedPrimeSum a t dt`.
+$`\Sigma_p (\log p / p^{1+\eta}) \cdot a(p) = \eta \int_{t > 1} t^{-1-\eta} \cdot \operatorname{weightedPrimeSum}(a, t)\, dt`.
 
-The proof is partial summation at a finite cutoff `N`, followed by the limit `N → ∞`: the
-boundary term `N^(-η) • weightedPrimeSum a N` tends to zero and the truncated integrals converge,
-both by the elementary bound `‖weightedPrimeSum a t‖ ≤ (1 + log t)²`. Mertens' first theorem
-sharpens the growth bound on `weightedPrimeSum a t` to `log t + (log 4 + 4)` for `t ≥ 1`, and
-integrating this bound against the Mellin weight (and applying the Mellin identity) bounds the
-smoothed integral and shifted prime series by `η⁻¹ + (log 4 + 4)` for `η > 0`.
+The proof is partial summation at a finite cutoff $`N`, followed by the limit $`N \to \infty`: the
+boundary term $`N^{-\eta} \cdot \operatorname{weightedPrimeSum}(a, N)` tends to zero and the
+truncated integrals converge, both by the elementary bound
+$`\|\operatorname{weightedPrimeSum}(a, t)\| \le (1 + \log t)^2`. Mertens' first theorem sharpens the
+growth bound on $`\operatorname{weightedPrimeSum}(a, t)` to $`\log t + (\log 4 + 4)` for $`t \ge 1`,
+and integrating this bound against the Mellin weight (and applying the Mellin identity) bounds the
+smoothed integral and shifted prime series by $`\eta^{-1} + (\log 4 + 4)` for $`\eta > 0`.
 
 ## Main results
 
-* `TauCeti.weightedPrimeSum`: the weighted prime sum `Σ_{p ≤ x} (log p / p) • a p`;
-* `TauCeti.weightedPrimeSum_eq_zero_of_lt_two`: it vanishes for `x < 2`;
-* `TauCeti.weightedPrimeSum_congr`: it depends on `a` only through its values at primes;
-* `TauCeti.weightedPrimeSum_add`, `TauCeti.weightedPrimeSum_smul`, `TauCeti.weightedPrimeSum_neg`,
-  `TauCeti.weightedPrimeSum_sub`: linearity in the weights;
-* `TauCeti.norm_weightedPrimeSum_le_sum_primesLE`, `TauCeti.norm_weightedPrimeSum_le`,
-  `TauCeti.norm_weightedPrimeSum_le_log_add`: comparison with `Σ_{p ≤ t} log p / p`, the
-  elementary `(1 + log t)²` bound, and the linear Mertens bound `log t + (log 4 + 4)`;
-* `TauCeti.weightedPrimeSum_le_rpow_mul_sum`: Rankin's comparison
-  `weightedPrimeSum a x ≤ x^(σ-1) Σ_{p ≤ x} log p · a p / p^σ` for nonnegative real weights and
-  `1 ≤ σ`;
-* `TauCeti.smul_intervalIntegral_rpow_smul_weightedPrimeSum`: the finite-cutoff partial summation
-  formula;
-* `TauCeti.integrableOn_rpow_smul_weightedPrimeSum`: Bochner integrability of `t^(-1-η) • A(t)`
-  on `(1, ∞)`;
-* `TauCeti.summable_weightedPrimeSeries`, `TauCeti.summable_primes_log_div_rpow`,
-  `TauCeti.hasSum_weightedPrimeSeries`, `TauCeti.tsum_weightedPrimeSeries`: summability of
-  `Σ_p (log p / p^(1+η)) • a p` and `Σ_p log p / p^(1+η)` over `Nat.Primes` and the Mellin
-  identity;
-* `TauCeti.norm_mellinWeightIntegral_weightedPrimeSum_le`,
-  `TauCeti.tsum_primes_log_div_rpow_le`, `TauCeti.norm_tsum_weightedPrimeSeries_le`: the linear
-  Mertens bound `η⁻¹ + (log 4 + 4)` on the Mellin-smoothed prime sum and shifted prime series.
+* {forward}`TauCeti.weightedPrimeSum`: the weighted prime sum
+  $`\Sigma_{p \le x} (\log p / p) \cdot a p`;
+* {forward}`TauCeti.weightedPrimeSum_eq_zero_of_lt_two`: it vanishes for $`x < 2`;
+* {forward}`TauCeti.weightedPrimeSum_congr`: it depends on $`a` only through its values at primes;
+* {forward}`TauCeti.weightedPrimeSum_add`, {forward}`TauCeti.weightedPrimeSum_smul`,
+  {forward}`TauCeti.weightedPrimeSum_neg`, {forward}`TauCeti.weightedPrimeSum_sub`: linearity in the
+  weights;
+* {forward}`TauCeti.norm_weightedPrimeSum_le_sum_primesLE`,
+  {forward}`TauCeti.norm_weightedPrimeSum_le`, {forward}`TauCeti.norm_weightedPrimeSum_le_log_add`:
+  comparison with $`\Sigma_{p \le t} \log p / p`, the elementary $`(1 + \log t)^2` bound, and the
+  linear Mertens bound $`\log t + (\log 4 + 4)`;
+* {forward}`TauCeti.weightedPrimeSum_le_rpow_mul_sum`: Rankin's comparison
+  $`\operatorname{weightedPrimeSum}(a, x) \le x^{\sigma-1} \Sigma_{p \le x} \log p \cdot a(p) / p^\sigma`
+  for nonnegative real weights and $`1 \le \sigma`;
+* {forward}`TauCeti.smul_intervalIntegral_rpow_smul_weightedPrimeSum`: the finite-cutoff partial
+  summation formula;
+* {forward}`TauCeti.integrableOn_rpow_smul_weightedPrimeSum`: Bochner integrability of
+  $`t^{-1-\eta} \cdot A(t)` on $`(1, \infty)`;
+* {forward}`TauCeti.summable_weightedPrimeSeries`, {forward}`TauCeti.summable_primes_log_div_rpow`,
+  {forward}`TauCeti.hasSum_weightedPrimeSeries`, {forward}`TauCeti.tsum_weightedPrimeSeries`:
+  summability of $`\Sigma_p (\log p / p^{1+\eta}) \cdot a p` and $`\Sigma_p \log p / p^{1+\eta}`
+  over {name}`Nat.Primes` and the Mellin identity;
+* {forward}`TauCeti.norm_mellinWeightIntegral_weightedPrimeSum_le`,
+  {forward}`TauCeti.tsum_primes_log_div_rpow_le`,
+  {forward}`TauCeti.norm_tsum_weightedPrimeSeries_le`: the linear Mertens bound
+  $`\eta^{-1} + (\log 4 + 4)` on the Mellin-smoothed prime sum and shifted prime series.
 -/
 
 public section
@@ -69,8 +77,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The weighted prime sum `Σ_{p ≤ x} (log p / p) • a p`, as a finite sum over the primes in
-`Nat.primesLE ⌊x⌋₊`. -/
+/-- The weighted prime sum $`\Sigma_{p \le x} (\log p / p) \cdot a p`, as a finite sum over the
+primes in {lean}`Nat.primesLE ⌊x⌋₊`. -/
 noncomputable def weightedPrimeSum (a : ℕ → E) (x : ℝ) : E :=
   ∑ p ∈ Nat.primesLE ⌊x⌋₊, (log p / p) • a p
 
@@ -86,7 +94,7 @@ theorem weightedPrimeSum_natFloor (a : ℕ → E) (x : ℝ) :
     weightedPrimeSum a ⌊x⌋₊ = weightedPrimeSum a x := by
   rw [weightedPrimeSum_natCast, weightedPrimeSum_def]
 
-/-- The weighted prime sum is constant on `[n, n + 1)`. -/
+/-- The weighted prime sum is constant on $`[n, n + 1)`. -/
 theorem weightedPrimeSum_of_mem_Ico (a : ℕ → E) {n : ℕ} {x : ℝ} (hx : x ∈ Ico (n : ℝ) (n + 1)) :
     weightedPrimeSum a x = weightedPrimeSum a n := by
   rw [← weightedPrimeSum_natFloor, Nat.floor_eq_on_Ico n x hx]
@@ -138,8 +146,8 @@ theorem weightedPrimeSum_sub (a b : ℕ → E) :
     weightedPrimeSum (a - b) = weightedPrimeSum a - weightedPrimeSum b := by
   rw [sub_eq_add_neg, weightedPrimeSum_add, weightedPrimeSum_neg, sub_eq_add_neg]
 
-/-- Triangle-inequality bound comparing `weightedPrimeSum a t` to the unweighted logarithmic prime
-sum `Σ_{p ≤ t} log p / p` when `‖a p‖ ≤ 1` on primes. -/
+/-- Triangle-inequality bound comparing {lean}`weightedPrimeSum a t` to the unweighted logarithmic
+prime sum $`\Sigma_{p \le t} \log p / p` when $`\|a p\| \le 1` on primes. -/
 theorem norm_weightedPrimeSum_le_sum_primesLE {a : ℕ → E} (ha : ∀ p, p.Prime → ‖a p‖ ≤ 1)
     (t : ℝ) :
     ‖weightedPrimeSum a t‖ ≤ ∑ p ∈ Nat.primesLE ⌊t⌋₊, log p / p := by
@@ -150,8 +158,9 @@ theorem norm_weightedPrimeSum_le_sum_primesLE {a : ℕ → E} (ha : ∀ p, p.Pri
   rw [norm_smul, norm_of_nonneg hlp]
   exact mul_le_of_le_one_right hlp (ha p (Nat.prime_of_mem_primesLE hp))
 
-/-- The elementary bound `‖Σ_{p ≤ t} (log p / p) • a p‖ ≤ (1 + log t)²` for weights bounded by `1`
-on primes, from `log p ≤ log t` and the harmonic bound `Σ_{k ≤ t} 1/k ≤ 1 + log t`. -/
+/-- The elementary bound $`\|\Sigma_{p \le t} (\log p / p) \cdot a p\| \le (1 + \log t)^2` for
+weights bounded by $`1` on primes, from $`\log p \le \log t` and the harmonic bound
+$`\Sigma_{k \le t} 1/k \le 1 + \log t`. -/
 theorem norm_weightedPrimeSum_le {a : ℕ → E} (ha : ∀ p, p.Prime → ‖a p‖ ≤ 1) (t : ℝ) :
     ‖weightedPrimeSum a t‖ ≤ (1 + log t) ^ 2 := by
   rcases lt_or_ge t 2 with ht | ht
@@ -183,16 +192,17 @@ theorem norm_weightedPrimeSum_le {a : ℕ → E} (ha : ∀ p, p.Prime → ‖a p
     _ ≤ log n * (1 + log n) := mul_le_mul_of_nonneg_left (harmonic_le_one_add_log n) hlogn
     _ ≤ (1 + log t) ^ 2 := by nlinarith
 
-/-- Linear Mertens bound for weighted prime sums: for weights bounded by `1` on primes and `t ≥ 1`,
-`‖Σ_{p ≤ t} (log p / p) • a p‖ ≤ log t + (log 4 + 4)`. -/
+/-- Linear Mertens bound for weighted prime sums: for weights bounded by $`1` on primes and
+$`t \ge 1`, $`\|\Sigma_{p \le t} (\log p / p) \cdot a p\| \le \log t + (\log 4 + 4)`. -/
 theorem norm_weightedPrimeSum_le_log_add {a : ℕ → E} (ha : ∀ p, p.Prime → ‖a p‖ ≤ 1)
     {t : ℝ} (ht : 1 ≤ t) :
     ‖weightedPrimeSum a t‖ ≤ log t + (log 4 + 4) :=
   (norm_weightedPrimeSum_le_sum_primesLE ha t).trans (Chebyshev.sum_primesLE_log_div_le ht)
 
-/-- **Rankin's comparison.** For real weights nonnegative on primes and `1 ≤ σ`, the
-weighted prime sum `Σ_{p ≤ x} (log p / p) a p` is at most `x^(σ-1) Σ_{p ≤ x} log p · a p / p^σ`,
-since `p^(σ-1) ≤ x^(σ-1)` for every `p ≤ x`. -/
+/-- *Rankin's comparison.* For real weights nonnegative on primes and $`1 \le \sigma`, the weighted
+prime sum $`\Sigma_{p \le x} (\log p / p) a p` is at most
+$`x^{\sigma-1} \Sigma_{p \le x} \log p \cdot a p / p^{\sigma}`, since
+$`p^{\sigma-1} \le x^{\sigma-1}` for every $`p \le x`. -/
 theorem weightedPrimeSum_le_rpow_mul_sum {a : ℕ → ℝ} (ha : ∀ p, p.Prime → 0 ≤ a p) {σ : ℝ}
     (hσ : 1 ≤ σ) (x : ℝ) :
     weightedPrimeSum a x ≤ x ^ (σ - 1) * ∑ p ∈ Nat.primesLE ⌊x⌋₊, log p * a p / (p : ℝ) ^ σ := by
@@ -215,7 +225,8 @@ theorem weightedPrimeSum_le_rpow_mul_sum {a : ℕ → ℝ} (ha : ∀ p, p.Prime 
 
 /-! ### Partial summation at a finite cutoff -/
 
-/-- On `[n, n + 1]` the weighted integrand agrees almost everywhere with `t^(-1-η) • A(n)`. -/
+/-- On $`[n, n + 1]` the weighted integrand agrees almost everywhere with $`t^{-1-\eta} \cdot A(n)`.
+-/
 private theorem ae_rpow_smul_weightedPrimeSum_eq (a : ℕ → E) (η : ℝ) (n : ℕ) :
     ∀ᵐ t ∂volume, t ∈ Ι (n : ℝ) (n + 1) →
       t ^ (-1 - η) • weightedPrimeSum a t = t ^ (-1 - η) • weightedPrimeSum a n := by
@@ -223,7 +234,7 @@ private theorem ae_rpow_smul_weightedPrimeSum_eq (a : ℕ → E) (η : ℝ) (n :
   rw [uIoc_of_le (by linarith)] at ht
   rw [weightedPrimeSum_of_mem_Ico a ⟨ht.1.le, lt_of_le_of_ne ht.2 hne⟩]
 
-/-- The weighted integrand is interval integrable on each step `[n, n + 1]` with `n ≥ 1`. -/
+/-- The weighted integrand is interval integrable on each step $`[n, n + 1]` with $`n \ge 1`. -/
 theorem intervalIntegrable_rpow_smul_weightedPrimeSum_succ (a : ℕ → E) (η : ℝ) {n : ℕ}
     (hn : 1 ≤ n) :
     IntervalIntegrable (fun t ↦ t ^ (-1 - η) • weightedPrimeSum a t) volume n (n + 1) := by
@@ -235,7 +246,7 @@ theorem intervalIntegrable_rpow_smul_weightedPrimeSum_succ (a : ℕ → E) (η :
   rw [uIcc_of_le (by linarith)] at ht
   exact (hn0.trans_le ht.1).ne'
 
-/-- The weighted integrand is interval integrable on `[1, n]`. -/
+/-- The weighted integrand is interval integrable on $`[1, n]`. -/
 theorem intervalIntegrable_rpow_smul_weightedPrimeSum (a : ℕ → E) (η : ℝ) (n : ℕ) :
     IntervalIntegrable (fun t ↦ t ^ (-1 - η) • weightedPrimeSum a t) volume 1 n := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -249,7 +260,7 @@ theorem intervalIntegrable_rpow_smul_weightedPrimeSum (a : ℕ → E) (η : ℝ)
     push_cast
     exact ih.trans (intervalIntegrable_rpow_smul_weightedPrimeSum_succ a η hn)
 
-/-- The integral over one step `[n, n + 1]`. -/
+/-- The integral over one step $`[n, n + 1]`. -/
 private theorem integral_rpow_smul_weightedPrimeSum_succ [CompleteSpace E] (a : ℕ → E)
     {η : ℝ} (hη : η ≠ 0) {n : ℕ} (hn : 1 ≤ n) :
     ∫ t in (n : ℝ)..(n + 1), t ^ (-1 - η) • weightedPrimeSum a t =
@@ -264,8 +275,9 @@ private theorem integral_rpow_smul_weightedPrimeSum_succ [CompleteSpace E] (a : 
   · rw [uIcc_of_le (by linarith)]
     exact fun h ↦ hn0.not_ge h.1
 
-/-- **Partial summation at a finite cutoff**: for `n ≥ 1`,
-`η ∫_1^n t^(-1-η) • A(t) dt = Σ_{p ≤ n} (log p / p^(1+η)) • a p - n^(-η) • A(n)`. -/
+/-- *Partial summation at a finite cutoff*: for $`n \ge 1`,
+$`\eta \int_1^n t^{-1-\eta} \cdot A(t) dt = \Sigma_{p \le n} (\log p / p^{1+\eta}) \cdot a p - n^{-\eta} \cdot A(n)`.
+-/
 theorem smul_intervalIntegral_rpow_smul_weightedPrimeSum [CompleteSpace E] (a : ℕ → E)
     {η : ℝ} (hη : η ≠ 0) {n : ℕ} (hn : 1 ≤ n) :
     η • ∫ t in (1 : ℝ)..n, t ^ (-1 - η) • weightedPrimeSum a t =
@@ -293,8 +305,8 @@ theorem smul_intervalIntegral_rpow_smul_weightedPrimeSum [CompleteSpace E] (a : 
 
 /-! ### The limit of the cutoff -/
 
-/-- For weights bounded by `1` on primes and `η > 0`, `t ↦ t^(-1-η) • A(t)` is Bochner integrable
-on `(1, ∞)`. -/
+/-- For weights bounded by $`1` on primes and $`\eta > 0`, $`t \mapsto t^{-1-\eta} \cdot A(t)` is
+Bochner integrable on $`(1, \infty)`. -/
 theorem integrableOn_rpow_smul_weightedPrimeSum {a : ℕ → E} (ha : ∀ p, p.Prime → ‖a p‖ ≤ 1)
     {η : ℝ} (hη : 0 < η) :
     IntegrableOn (fun t ↦ t ^ (-1 - η) • weightedPrimeSum a t) (Ioi 1) := by
@@ -326,7 +338,7 @@ theorem integrableOn_rpow_smul_weightedPrimeSum {a : ℕ → E} (ha : ∀ p, p.P
         refine (ae_restrict_iff' measurableSet_Ioi).2 (ae_of_all _ fun t ht ↦ ?_)
         exact mul_nonneg (rpow_nonneg (zero_le_one.trans (le_of_lt ht)) _) (sq_nonneg _)
 
-/-- The boundary term `n^(-η) • A(n)` of the partial summation tends to zero. -/
+/-- The boundary term $`n^{-\eta} \cdot A(n)` of the partial summation tends to zero. -/
 theorem tendsto_rpow_neg_smul_weightedPrimeSum {a : ℕ → E} (ha : ∀ p, p.Prime → ‖a p‖ ≤ 1)
     {η : ℝ} (hη : 0 < η) :
     Tendsto (fun n : ℕ ↦ (n : ℝ) ^ (-η) • weightedPrimeSum a n) atTop (𝓝 0) := by
@@ -347,7 +359,7 @@ theorem tendsto_rpow_neg_smul_weightedPrimeSum {a : ℕ → E} (ha : ∀ p, p.Pr
         rw [mul_left_comm, ← rpow_add hn0]
         ring_nf
 
-/-- The weighted prime series, extended by zero to all of `ℕ`, is summable. -/
+/-- The weighted prime series, extended by zero to all of $`\mathbb{N}`, is summable. -/
 private theorem summable_indicator_weightedPrimeSeries [CompleteSpace E] {a : ℕ → E}
     (ha : ∀ p, p.Prime → ‖a p‖ ≤ 1) {η : ℝ} (hη : 0 < η) :
     Summable ({p : ℕ | p.Prime}.indicator fun n ↦ (log n / (n : ℝ) ^ (1 + η)) • a n) := by
@@ -369,8 +381,8 @@ private theorem summable_indicator_weightedPrimeSeries [CompleteSpace E] {a : �
   · rw [indicator_of_notMem (show n ∉ {p : ℕ | p.Prime} from hn), norm_zero]
     positivity
 
-/-- **The weighted-prime Mellin identity**: for weights bounded by `1` on primes and `η > 0`,
-`Σ_p (log p / p^(1+η)) • a p = η ∫_{t > 1} t^(-1-η) • A(t) dt`. -/
+/-- *The weighted-prime Mellin identity*: for weights bounded by $`1` on primes and $`\eta > 0`,
+$`\Sigma_p (\log p / p^{1+\eta}) \cdot a p = \eta \int_{t > 1} t^{-1-\eta} \cdot A(t) dt`. -/
 theorem hasSum_weightedPrimeSeries [CompleteSpace E] {a : ℕ → E}
     (ha : ∀ p, p.Prime → ‖a p‖ ≤ 1) {η : ℝ} (hη : 0 < η) :
     HasSum (fun p : Nat.Primes ↦ (log p / (p : ℝ) ^ (1 + η)) • a p)
@@ -397,20 +409,20 @@ theorem hasSum_weightedPrimeSeries [CompleteSpace E] {a : ℕ → E}
   rw [← tendsto_nhds_unique h1 h2]
   exact hasSum_subtype_iff_indicator.2 hf.hasSum
 
-/-- For weights bounded by `1` on primes and `η > 0`, `Σ_p (log p / p^(1+η)) • a p` is
-summable. -/
+/-- For weights bounded by $`1` on primes and $`\eta > 0`,
+$`\Sigma_p (\log p / p^{1+\eta}) \cdot a p` is summable. -/
 theorem summable_weightedPrimeSeries [CompleteSpace E] {a : ℕ → E}
     (ha : ∀ p, p.Prime → ‖a p‖ ≤ 1) {η : ℝ} (hη : 0 < η) :
     Summable (fun p : Nat.Primes ↦ (log p / (p : ℝ) ^ (1 + η)) • a p) :=
   summable_subtype_iff_indicator.2 (summable_indicator_weightedPrimeSeries ha hη)
 
-/-- For `η > 0`, the shifted logarithmic prime series `Σ_p log p / p ^ (1 + η)` over `Nat.Primes`
-is summable. -/
+/-- For $`\eta > 0`, the shifted logarithmic prime series $`\Sigma_p \log p / p^{1 + \eta}` over
+{name}`Nat.Primes` is summable. -/
 theorem summable_primes_log_div_rpow {η : ℝ} (hη : 0 < η) :
     Summable fun p : Nat.Primes ↦ log p / (p : ℝ) ^ (1 + η) := by
   simpa using summable_weightedPrimeSeries (a := fun _ ↦ (1 : ℝ)) (fun _ _ ↦ by norm_num) hη
 
-/-- The Mellin identity in `tsum` form. -/
+/-- The Mellin identity in {name}`tsum` form. -/
 theorem tsum_weightedPrimeSeries [CompleteSpace E] {a : ℕ → E}
     (ha : ∀ p, p.Prime → ‖a p‖ ≤ 1) {η : ℝ} (hη : 0 < η) :
     ∑' p : Nat.Primes, (log p / (p : ℝ) ^ (1 + η)) • a p =
@@ -419,8 +431,9 @@ theorem tsum_weightedPrimeSeries [CompleteSpace E] {a : ℕ → E}
 
 /-! ### Smoothed linear Mertens bounds -/
 
-/-- Smoothed Mertens bound: for weights bounded by `1` on primes and `η > 0`,
-`‖η ∫_{t > 1} t^(-1-η) • weightedPrimeSum a t dt‖ ≤ η⁻¹ + (log 4 + 4)`. -/
+/-- Smoothed Mertens bound: for weights bounded by $`1` on primes and $`\eta > 0`,
+$`\left\|\eta \int_{t > 1} t^{-1-\eta} \cdot \operatorname{weightedPrimeSum}(a, t)\, dt\right\| \le \eta^{-1} + (\log 4 + 4)`.
+-/
 theorem norm_mellinWeightIntegral_weightedPrimeSum_le {a : ℕ → E}
     (ha : ∀ p, p.Prime → ‖a p‖ ≤ 1) {η : ℝ} (hη : 0 < η) :
     ‖mellinWeightIntegral η (weightedPrimeSum a)‖ ≤ η⁻¹ + (log 4 + 4) := by
@@ -438,8 +451,8 @@ theorem norm_mellinWeightIntegral_weightedPrimeSum_le {a : ℕ → E}
         rw [mellinWeightIntegral_add hlog hconst, mellinWeightIntegral_log hη,
           mellinWeightIntegral_const hη]
 
-/-- Explicit upper bound on the shifted logarithmic prime series for `η > 0`:
-`∑' p : Nat.Primes, log p / p ^ (1 + η) ≤ η⁻¹ + (log 4 + 4)`. -/
+/-- Explicit upper bound on the shifted logarithmic prime series for $`\eta > 0`:
+{lean}`∑' p : Nat.Primes, log p / p ^ (1 + η) ≤ η⁻¹ + (log 4 + 4)`. -/
 theorem tsum_primes_log_div_rpow_le {η : ℝ} (hη : 0 < η) :
     (∑' p : Nat.Primes, log p / (p : ℝ) ^ (1 + η)) ≤ η⁻¹ + (log 4 + 4) := by
   have h1 : ∀ p : ℕ, p.Prime → ‖(1 : ℝ)‖ ≤ 1 := fun _ _ ↦ by norm_num
@@ -450,8 +463,8 @@ theorem tsum_primes_log_div_rpow_le {η : ℝ} (hη : 0 < η) :
   exact (le_abs_self _).trans
     (by simpa using norm_mellinWeightIntegral_weightedPrimeSum_le (a := fun _ ↦ (1 : ℝ)) h1 hη)
 
-/-- Norm bound on the shifted weighted prime series: for weights bounded by `1` on primes and
-`η > 0`, `‖∑' p : Nat.Primes, (log p / p ^ (1 + η)) • a p‖ ≤ η⁻¹ + (log 4 + 4)`. -/
+/-- Norm bound on the shifted weighted prime series: for weights bounded by $`1` on primes and
+$`\eta > 0`, {lean}`‖∑' p : Nat.Primes, (log p / p ^ (1 + η)) • a p‖ ≤ η⁻¹ + (log 4 + 4)`. -/
 theorem norm_tsum_weightedPrimeSeries_le {a : ℕ → E} (ha : ∀ p, p.Prime → ‖a p‖ ≤ 1)
     {η : ℝ} (hη : 0 < η) :
     ‖∑' p : Nat.Primes, (log p / (p : ℝ) ^ (1 + η)) • a p‖ ≤ η⁻¹ + (log 4 + 4) := by

@@ -10,48 +10,54 @@ import TauCeti.NumberTheory.BinaryQuadraticForm.Split.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized ambiguous forms
 
-A binary quadratic form `f = (a, b, c)` is properly equivalent to its reflection
-`f⁻ = (a, -b, c)` exactly when it has an improper automorph, an integral change of variables of
-determinant `-1` fixing it; its proper class is then called ambiguous. The simplest ambiguous
-forms are the *normalized* ones, with `b = 0` or `b = a`: the reflection fixes `(a, 0, c)`, and the
-translation `(x, y) ↦ (x - y, y)` carries `(a, a, c)` to `(a, -a, c)`.
+A binary quadratic form $`f = (a, b, c)` is properly equivalent to its reflection
+$`f^- = (a, -b, c)` exactly when it has an improper automorph, an integral change of variables of
+determinant $`-1` fixing it; its proper class is then called ambiguous. The simplest ambiguous forms
+are the _normalized_ ones, with $`b = 0` or $`b = a`: the reflection fixes $`(a, 0, c)`, and the
+translation $`(x, y) \mapsto (x - y, y)` carries $`(a, a, c)` to $`(a, -a, c)`.
 
 This file proves that every ambiguous class of integral forms contains a normalized form
-(`exists_smul_b_eq_zero_or_b_eq_a_iff`), with no hypothesis on the discriminant. Over `ℚ` an
-improper automorph `g` of a nonzero form has trace zero, since the Gram matrix of the form
-identifies `g` with its inverse transpose `g⁻ᵀ`, whose trace is `tr g⁻¹ = -tr g` because
-`det g = -1`; hence `g² = 1`, and `g` has a primitive integral eigenvector `v`. In an
-oriented basis `(v, e)` the automorph sends `v` to `±v` and `e` to `∓e + k v`, and invariance of
-the form forces `b = ±k a` with `a = f(v)`; a translation `e ↦ e + m v` then moves `b` to `0` or
-`a`. When the form represents a positive integer, which
-is the case for every positive definite form and every form of positive discriminant
-(`exists_isCoprime_eval_pos`), the normalized form can moreover be chosen with `a > 0`
-(`exists_smul_a_pos_and_b_eq_zero_or_b_eq_a`).
+({forward (full := TauCeti.BinaryQuadraticForm.exists_smul_b_eq_zero_or_b_eq_a_iff)}`exists_smul_b_eq_zero_or_b_eq_a_iff`),
+with no hypothesis on the discriminant. Over $`\mathbb{Q}` an improper automorph $`g` of a nonzero
+form has trace zero, since the Gram matrix of the form identifies $`g` with its inverse transpose
+$`g^{-T}`, whose trace is $`tr g^{-1} = -tr g` because $`\det g = -1`; hence $`g^2 = 1`, and $`g`
+has a primitive integral eigenvector $`v`. In an oriented basis $`(v, e)` the automorph sends $`v`
+to $`\pm v` and $`e` to $`\mp e + k v`, and invariance of the form forces $`b = \pm k a` with
+$`a = f(v)`; a translation $`e \mapsto e + m v` then moves $`b` to $`0` or $`a`. When the form
+represents a positive integer, which is the case for every positive definite form and every form of
+positive discriminant
+({name (scope := "TauCeti.NumberTheory.BinaryQuadraticForm.PositiveRepresentative")}`TauCeti.BinaryQuadraticForm.exists_isCoprime_eval_pos`),
+the normalized form can moreover be chosen with $`a > 0`
+({forward (full := TauCeti.BinaryQuadraticForm.exists_smul_a_pos_and_b_eq_zero_or_b_eq_a)}`exists_smul_a_pos_and_b_eq_zero_or_b_eq_a`).
 
-Normalized ambiguous forms with `a > 0` are the explicit representatives through which the
+Normalized ambiguous forms with $`a > 0` are the explicit representatives through which the
 ambiguous classes, the classes of order at most two in the class group, are counted in genus
 theory.
 
 ## Main results
 
-* `TauCeti.BinaryQuadraticForm.exists_smul_eq_smul_reflected_iff`: being properly equivalent to
-  the reflection is a property of the proper class.
-* `TauCeti.BinaryQuadraticForm.exists_eq_smul_reflected_of_b_eq_zero_or_b_eq_a`: a normalized form
-  is properly equivalent to its reflection, over any commutative ring.
-* `TauCeti.BinaryQuadraticForm.exists_smul_b_eq_zero_or_b_eq_a_iff`: an integral form is properly
-  equivalent to its reflection exactly when its proper class contains a normalized form.
-* `TauCeti.BinaryQuadraticForm.exists_smul_a_pos_and_b_eq_zero_or_b_eq_a`: an ambiguous class
-  representing a positive integer contains a normalized form with positive leading coefficient.
+* {forward}`TauCeti.BinaryQuadraticForm.exists_smul_eq_smul_reflected_iff`: being properly
+  equivalent to the reflection is a property of the proper class.
+* {forward}`TauCeti.BinaryQuadraticForm.exists_eq_smul_reflected_of_b_eq_zero_or_b_eq_a`: a
+  normalized form is properly equivalent to its reflection, over any commutative ring.
+* {forward}`TauCeti.BinaryQuadraticForm.exists_smul_b_eq_zero_or_b_eq_a_iff`: an integral form is
+  properly equivalent to its reflection exactly when its proper class contains a normalized form.
+* {forward}`TauCeti.BinaryQuadraticForm.exists_smul_a_pos_and_b_eq_zero_or_b_eq_a`: an ambiguous
+  class representing a positive integer contains a normalized form with positive leading
+  coefficient.
 
 ## References
 
-* C. F. Gauss, *Disquisitiones Arithmeticae*, art. 163–165, for ambiguous forms.
-* D. A. Cox, *Primes of the Form x² + ny²*, §3, for ambiguous forms and genus theory.
-* D. A. Buell, *Binary Quadratic Forms: Classical Theory and Modern Computations*, Springer,
+* C. F. Gauss, _Disquisitiones Arithmeticae_, art. 163–165, for ambiguous forms.
+* D. A. Cox, _Primes of the Form x² + ny²_, §3, for ambiguous forms and genus theory.
+* D. A. Buell, _Binary Quadratic Forms: Classical Theory and Modern Computations_, Springer,
   1989, for ambiguous forms of either sign of the discriminant.
 -/
 
@@ -66,13 +72,14 @@ section CommRing
 
 variable {R : Type*} [CommRing R] {f : BinaryQuadraticForm R}
 
-/-- If `γ` carries the reflection of `f` to `f`, then `δ γ conjJ(δ)⁻¹` carries the reflection of
-`δ • f` to `δ • f`. -/
+/-- If {lean}`γ` carries the reflection of {lean}`f` to {lean}`f`, then
+{lean}`δ * γ * (SpecialLinearGroup.conjJ δ)⁻¹` carries the reflection of $`\delta \cdot f` to
+$`\delta \cdot f`. -/
 theorem smul_eq_smul_smul_reflected {γ : SL(2, R)} (h : f = γ • f.reflected) (δ : SL(2, R)) :
     δ • f = (δ * γ * (SpecialLinearGroup.conjJ δ)⁻¹) • (δ • f).reflected := by
   rw [reflected_smul, smul_smul, inv_mul_cancel_right, mul_smul, ← h]
 
-/-- **Ambiguity is a class property.** A form is properly equivalent to its reflection exactly
+/-- *Ambiguity is a class property.* A form is properly equivalent to its reflection exactly
 when every properly equivalent form is. -/
 theorem exists_smul_eq_smul_reflected_iff (f : BinaryQuadraticForm R) (δ : SL(2, R)) :
     (∃ γ : SL(2, R), δ • f = γ • (δ • f).reflected) ↔ ∃ γ : SL(2, R), f = γ • f.reflected := by
@@ -81,9 +88,9 @@ theorem exists_smul_eq_smul_reflected_iff (f : BinaryQuadraticForm R) (δ : SL(2
   rw [inv_smul_smul] at h'
   exact ⟨_, h'⟩
 
-/-- **Normalized forms are ambiguous.** A form `(a, b, c)` with `b = 0` or `b = a` is properly
-equivalent to its reflection: `(a, 0, c)` is its own reflection, and `T` carries `(a, a, c)` to
-`(a, -a, c)`. -/
+/-- *Normalized forms are ambiguous.* A form $`(a, b, c)` with $`b = 0` or $`b = a` is properly
+equivalent to its reflection: $`(a, 0, c)` is its own reflection, and $`T` carries $`(a, a, c)` to
+$`(a, -a, c)`. -/
 theorem exists_eq_smul_reflected_of_b_eq_zero_or_b_eq_a (h : f.b = 0 ∨ f.b = f.a) :
     ∃ γ : SL(2, R), f = γ • f.reflected := by
   rcases h with h | h
@@ -95,8 +102,8 @@ end CommRing
 
 variable {f : BinaryQuadraticForm ℤ}
 
-/-- An improper automorph `σ γ⁻¹` of a nonzero integral form has trace zero, where
-`σ = diag(1, -1)`: the diagonal entries of `γ` agree. -/
+/-- An improper automorph $`\sigma \gamma^{-1}` of a nonzero integral form has trace zero, where
+$`\sigma = \operatorname{diag}(1, -1)`: the diagonal entries of {lean}`γ` agree. -/
 private theorem apply_zero_zero_eq_apply_one_one {γ : SL(2, ℤ)} (hf : f ≠ 0)
     (h : f = γ • f.reflected) : γ 0 0 = γ 1 1 := by
   have ha := congrArg BinaryQuadraticForm.a h
@@ -118,7 +125,7 @@ private theorem apply_zero_zero_eq_apply_one_one {γ : SL(2, ℤ)} (hf : f ≠ 0
   exact hf <| BinaryQuadraticForm.ext
     (by simpa [hne'] using h₁) (by simpa [hne'] using h₂) (by simpa [hne'] using h₃)
 
-/-- An ambiguous form whose improper automorph fixes the line of `(1, 0)` has `a ∣ b`. -/
+/-- An ambiguous form whose improper automorph fixes the line of $`(1, 0)` has $`a \mid b`. -/
 private theorem a_dvd_b_of_eq_smul_reflected {γ : SL(2, ℤ)} (h : f = γ • f.reflected)
     (hγ : γ 1 0 = 0) : f.a ∣ f.b := by
   have hb := congrArg BinaryQuadraticForm.b h
@@ -128,7 +135,7 @@ private theorem a_dvd_b_of_eq_smul_reflected {γ : SL(2, ℤ)} (h : f = γ • f
   refine ⟨-(γ 0 1 * γ 1 1), mul_left_cancel₀ two_ne_zero ?_⟩
   linear_combination hb - f.b * hdet
 
-/-- A form with `a ∣ b` is translated by a power of `T` to a form with `b = 0` or `b = a`. -/
+/-- A form with $`a \mid b` is translated by a power of $`T` to a form with $`b = 0` or $`b = a`. -/
 private theorem exists_T_zpow_smul_b_eq_zero_or_b_eq_a (h : f.a ∣ f.b) :
     ∃ k : ℤ, (ModularGroup.T ^ k • f).b = 0 ∨
       (ModularGroup.T ^ k • f).b = (ModularGroup.T ^ k • f).a := by
@@ -142,9 +149,9 @@ private theorem exists_T_zpow_smul_b_eq_zero_or_b_eq_a (h : f.a ∣ f.b) :
   · right
     linear_combination hm - f.a * hdiv + f.a * hm2
 
-/-- **Ambiguous classes contain normalized forms.** An integral binary quadratic form is properly
-equivalent to its reflection `(a, -b, c)` exactly when it is properly equivalent to a form
-`(a, b, c)` with `b = 0` or `b = a`. No hypothesis on the discriminant is needed. -/
+/-- *Ambiguous classes contain normalized forms.* An integral binary quadratic form is properly
+equivalent to its reflection $`(a, -b, c)` exactly when it is properly equivalent to a form
+$`(a, b, c)` with $`b = 0` or $`b = a`. No hypothesis on the discriminant is needed. -/
 theorem exists_smul_b_eq_zero_or_b_eq_a_iff :
     (∃ γ : SL(2, ℤ), (γ • f).b = 0 ∨ (γ • f).b = (γ • f).a) ↔
       ∃ γ : SL(2, ℤ), f = γ • f.reflected := by
@@ -219,11 +226,12 @@ private theorem exists_smul_a_pos_of_b_eq_zero_or_b_eq_a (hpos : ∃ x y, 0 < f.
     by_contra hc
     nlinarith [mul_nonneg_of_nonpos_of_nonpos ha'.le (not_lt.mp hc), sq_nonneg y]
 
-/-- **Ambiguous classes contain normalized forms with positive leading coefficient.** An integral
+/-- *Ambiguous classes contain normalized forms with positive leading coefficient.* An integral
 binary quadratic form that represents a positive integer and is properly equivalent to its
-reflection is properly equivalent to a form `(a, b, c)` with `a > 0` and `b = 0` or `b = a`. The
+reflection is properly equivalent to a form $`(a, b, c)` with $`a > 0` and $`b = 0` or $`b = a`. The
 hypothesis holds for every positive definite form and every form of positive discriminant
-(`exists_isCoprime_eval_pos`); it cannot be dropped, as `-x² - y²` shows. -/
+({name (scope := "TauCeti.NumberTheory.BinaryQuadraticForm.PositiveRepresentative")}`TauCeti.BinaryQuadraticForm.exists_isCoprime_eval_pos`);
+it cannot be dropped, as $`-x^2 - y^2` shows. -/
 theorem exists_smul_a_pos_and_b_eq_zero_or_b_eq_a (hpos : ∃ x y, 0 < f.eval x y)
     (h : ∃ γ : SL(2, ℤ), f = γ • f.reflected) :
     ∃ γ : SL(2, ℤ), 0 < (γ • f).a ∧ ((γ • f).b = 0 ∨ (γ • f).b = (γ • f).a) := by

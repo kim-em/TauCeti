@@ -10,45 +10,52 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Transfer
 public import TauCeti.NumberTheory.LSeries.WienerIkehara.SharpCutoff
 import Mathlib.NumberTheory.LSeries.Linearity
 import TauCeti.NumberTheory.LSeries.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary data for prime-counting Dirichlet series
 
-For a set `S` of prime ideals of a number field, the logarithmically weighted prime-power
-coefficients `TauCeti.primeVonMangoldtCoeff K S` are nonnegative and have partial sums equal to
-Chebyshev's function `TauCeti.primePsi K S`.  This file packages the exact analytic boundary data
-that lets the Wiener--Ikehara theorem act on those coefficients.
+For a set $`S` of prime ideals of a number field, the logarithmically weighted prime-power
+coefficients {name}`TauCeti.primeVonMangoldtCoeff` of $`K` and $`S` are nonnegative and have partial
+sums equal to Chebyshev's function {name}`TauCeti.primePsi` of $`K` and $`S`. This file packages the
+exact analytic boundary data that lets the Wiener--Ikehara theorem act on those coefficients.
 
-`TauCeti.PrimeBoundaryRemainder K S δ` consists of the sum of their Dirichlet series on
-`Re s > 1`, together with a continuous extension to `Re s ≥ 1` of the remainder after subtracting
-the pole `δ / (s - 1)`.  The two functions are defined on these half-plane subtypes rather than on
-all of `ℂ`; values outside the regions used by the hypotheses are therefore not carried as free
-data.  `PrimeBoundaryRemainder.ofFunctions` constructs the package from the whole-plane functions
-that naturally occur in analytic applications.
+The package {forward}`TauCeti.PrimeBoundaryRemainder` of $`K`, $`S` and $`\delta` consists of the
+sum of their Dirichlet series on $`\operatorname{Re} s > 1`, together with a continuous extension
+to $`\operatorname{Re} s \ge 1` of the remainder after subtracting the pole $`\delta / (s - 1)`.
+The two functions are defined on these half-plane subtypes rather than on all of $`\mathbb{C}`;
+values outside the regions used by the hypotheses are therefore not carried as free data.
+{forward (full := TauCeti.PrimeBoundaryRemainder.ofFunctions)}`PrimeBoundaryRemainder.ofFunctions`
+constructs the package from the whole-plane functions that naturally occur in analytic applications.
 
-The main theorem `TauCeti.primeNumberTheoremTransfer` combines Wiener--Ikehara, removal of higher
-prime powers, and Abel summation.  It gives the error-term forms of all three conclusions
-`ψ(x) = δx + o(x)`, `ϑ(x) = δx + o(x)`, and `π(x) = δ Li(x) + o(x / log x)`, including `δ = 0`.
-The conditional specialization `TauCeti.primeIdealTheorem_of_boundary` records the usual prime
-ideal theorem once boundary data with residue one is available.
+The main theorem {forward}`TauCeti.primeNumberTheoremTransfer` combines Wiener--Ikehara, removal of
+higher prime powers, and Abel summation. It gives the error-term forms of all three conclusions
+$`\psi(x) = \delta x + o(x)`, $`\vartheta(x) = \delta x + o(x)`, and
+$`\pi(x) = \delta \operatorname{Li}(x) + o(x / \log x)`, including $`\delta = 0`. The conditional
+specialization {forward}`TauCeti.primeIdealTheorem_of_boundary` records the usual prime ideal
+theorem once boundary data with residue one is available.
 
 ## Main results
 
-* `TauCeti.PrimeBoundaryRemainder`: boundary data with residue `δ` for the prime Dirichlet
-  series of `S`, with the constructor `TauCeti.PrimeBoundaryRemainder.ofFunctions`.
-* `TauCeti.primeNumberTheoremTransfer`: boundary data give the asymptotics of `ψ`, `ϑ`, and `π`.
-* `TauCeti.primeIdealTheorem_of_boundary`: the prime ideal theorem from boundary data with
+* {forward}`TauCeti.PrimeBoundaryRemainder`: boundary data with residue $`\delta` for the prime
+  Dirichlet series of $`S`, with the constructor
+  {forward}`TauCeti.PrimeBoundaryRemainder.ofFunctions`.
+* {forward}`TauCeti.primeNumberTheoremTransfer`: boundary data give the asymptotics of $`\psi`,
+  $`\vartheta`, and $`\pi`.
+* {forward}`TauCeti.primeIdealTheorem_of_boundary`: the prime ideal theorem from boundary data with
   residue one.
-* `TauCeti.primeCount_sub_mul_logIntegral_isLittleO_of_LSeriesSummable_sub`: comparison with a
-  Dirichlet series `L(c, s)`. If `L(c, s) - δ / (s - 1)` extends continuously to `Re s ≥ 1` and the
-  Dirichlet series of the coefficient difference converges absolutely at `s = 1`, then
-  `π_S(x) = δ Li(x) + o(x / log x)`.
+* {forward}`TauCeti.primeCount_sub_mul_logIntegral_isLittleO_of_LSeriesSummable_sub`: comparison
+  with a Dirichlet series $`L(c, s)`. If $`L(c, s) - \delta / (s - 1)` extends continuously to
+  $`\operatorname{Re} s \ge 1` and the Dirichlet series of the coefficient difference converges
+  absolutely at $`s = 1`, then $`\pi_S(x) = \delta \operatorname{Li}(x) + o(x / \log x)`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, Chapters 1 and 17.
-* J. Korevaar, *Tauberian Theory: A Century of Developments*, Chapter III.
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapter II.
+* H. Davenport, _Multiplicative Number Theory_, Chapters 1 and 17.
+* J. Korevaar, _Tauberian Theory: A Century of Developments_, Chapter III.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapter II.
 -/
 
 public section
@@ -62,26 +69,29 @@ open IsDedekindDomain
 variable {K : Type*} [Field K] [NumberField K]
   {S : Set (HeightOneSpectrum (𝓞 K))} {δ : ℝ}
 
-/-- **Boundary data for the prime Dirichlet series of `S`.**  The function `series` is the sum
-of the Dirichlet series of `primeVonMangoldtCoeff K S` on `Re s > 1`.  The function `remainder`
-is continuous on `Re s ≥ 1` and agrees on the open half-plane with
-`series s - δ / (s - 1)`.
+/-- *Boundary data for the prime Dirichlet series of {lean}`S`.* The function
+{forward (full := TauCeti.PrimeBoundaryRemainder.series)}`series` is the sum of the Dirichlet series
+of {lean}`primeVonMangoldtCoeff K S` on $`\operatorname{Re} s > 1`. The function
+{forward (full := TauCeti.PrimeBoundaryRemainder.remainder)}`remainder` is continuous on
+$`\operatorname{Re} s \ge 1` and agrees on the open half-plane with
+$`\operatorname{series}(s) - \delta / (s - 1)`.
 
 The functions have precisely their mathematically relevant domains, so the structure carries no
 arbitrary values elsewhere. -/
 @[ext]
 structure PrimeBoundaryRemainder (K : Type*) [Field K] [NumberField K]
     (S : Set (HeightOneSpectrum (𝓞 K))) (δ : ℝ) where
-  /-- The sum of the von Mangoldt Dirichlet series on `Re s > 1`. -/
+  /-- The sum of the von Mangoldt Dirichlet series on $`\operatorname{Re} s > 1`. -/
   series : {s : ℂ // 1 < s.re} → ℂ
-  /-- The continuous pole-subtracted remainder on `Re s ≥ 1`. -/
+  /-- The continuous pole-subtracted remainder on $`\operatorname{Re} s \ge 1`. -/
   remainder : {s : ℂ // 1 ≤ s.re} → ℂ
-  /-- The named function `series` is the sum of the exact von Mangoldt coefficient series. -/
+  /-- The named function {name (full := TauCeti.PrimeBoundaryRemainder.series)}`series` is the sum
+  of the exact von Mangoldt coefficient series. -/
   hasSum (s : {s : ℂ // 1 < s.re}) :
     LSeriesHasSum (fun n ↦ (primeVonMangoldtCoeff K S n : ℂ)) s (series s)
   /-- The pole-subtracted remainder is continuous on the closed half-plane. -/
   continuous_remainder : Continuous remainder
-  /-- On `Re s > 1`, the remainder is the series with its pole subtracted. -/
+  /-- On $`\operatorname{Re} s > 1`, the remainder is the series with its pole subtracted. -/
   remainder_eq (s : {s : ℂ // 1 < s.re}) :
     remainder ⟨s, s.property.le⟩ = series s - δ / (s - 1)
 
@@ -98,7 +108,7 @@ variable (F G : ℂ → ℂ)
     (hGF : ∀ s : ℂ, 1 < s.re → G s = F s - δ / (s - 1))
 
 /-- Construct prime boundary data from functions on the whole complex plane.  Only their
-restrictions to `Re s > 1` and `Re s ≥ 1` are retained. -/
+restrictions to $`\operatorname{Re} s > 1` and $`\operatorname{Re} s \ge 1` are retained. -/
 def ofFunctions : PrimeBoundaryRemainder K S δ where
   series s := F s
   remainder s := G s
@@ -118,8 +128,8 @@ theorem ofFunctions_remainder (s : {s : ℂ // 1 ≤ s.re}) :
 
 end OfFunctions
 
-/-- Wiener--Ikehara applied to a prime boundary package: the normalized `ψ` function tends to
-the residue `δ`. -/
+/-- Wiener--Ikehara applied to a prime boundary package: the normalized $`\psi` function tends to
+the residue {lean}`δ`. -/
 theorem tendsto_inv_mul_primePsi (B : PrimeBoundaryRemainder K S δ) :
     Tendsto (fun x : ℝ ↦ x⁻¹ * primePsi K S x) atTop (𝓝 δ) := by
   let F : ℂ → ℂ := fun s ↦ if hs : 1 < s.re then B.series ⟨s, hs⟩ else 0
@@ -144,7 +154,7 @@ theorem tendsto_inv_mul_primePsi (B : PrimeBoundaryRemainder K S δ) :
   simp
 
 /-- Boundary data force the residue to be nonnegative; it need not be carried as a redundant
-field because `ψ(x) / x` is eventually nonnegative and tends to `δ`. -/
+field because $`\psi(x) / x` is eventually nonnegative and tends to {lean}`δ`. -/
 theorem nonneg (B : PrimeBoundaryRemainder K S δ) : 0 ≤ δ := by
   refine ge_of_tendsto B.tendsto_inv_mul_primePsi ?_
   filter_upwards [eventually_gt_atTop (0 : ℝ)] with x hx
@@ -152,8 +162,8 @@ theorem nonneg (B : PrimeBoundaryRemainder K S δ) : 0 ≤ δ := by
 
 end PrimeBoundaryRemainder
 
-/-- **The Tauberian asymptotic for Chebyshev's `ψ`.**  Exact prime boundary data with residue `δ`
-imply `ψ(x) = δx + o(x)`. -/
+/-- *The Tauberian asymptotic for Chebyshev's $`\psi`.* Exact prime boundary data with residue
+{lean}`δ` imply $`\psi(x) = \delta x + o(x)`. -/
 theorem primePsi_asymptotic_of_boundary (B : PrimeBoundaryRemainder K S δ) :
     (fun x ↦ primePsi K S x - δ * x) =o[atTop] fun x : ℝ ↦ x := by
   refine (isLittleO_iff_tendsto' ((eventually_ne_atTop (0 : ℝ)).mono fun _ hx hzero ↦
@@ -164,7 +174,7 @@ theorem primePsi_asymptotic_of_boundary (B : PrimeBoundaryRemainder K S δ) :
   filter_upwards [eventually_ne_atTop (0 : ℝ)] with x hx
   field_simp
 
-/-- **Prime-number-theorem transfer from exact boundary data.**  The three conclusions are,
+/-- *Prime-number-theorem transfer from exact boundary data.*  The three conclusions are,
 respectively, the von Mangoldt-weighted prime-power asymptotic, the logarithmically weighted prime
 asymptotic after removing higher powers, and the unweighted prime-counting asymptotic after Abel
 summation.  The error-term formulation includes residue zero. -/
@@ -177,11 +187,12 @@ theorem primeNumberTheoremTransfer (B : PrimeBoundaryRemainder K S δ) :
   have hθ := primeTheta_asymptotic_of_primePsi hψ
   exact ⟨hψ, hθ, primeCount_sub_mul_logIntegral_isLittleO hθ⟩
 
-/-- **Prime counting by comparison with a Dirichlet series.** Let `c` be coefficients whose
-Dirichlet series converges absolutely on `Re s > 1` and such that `L(c, s) - δ / (s - 1)` agrees
-there with a function `G` continuous on `Re s ≥ 1`. If the Dirichlet series of the difference
-between `primeVonMangoldtCoeff K S` and `c` converges absolutely at `s = 1`, then
-`π_S(x) = δ Li(x) + o(x / log x)`. -/
+/-- *Prime counting by comparison with a Dirichlet series.* Let {lean}`c` be coefficients whose
+Dirichlet series converges absolutely on $`\operatorname{Re} s > 1` and such that
+$`L(c, s) - \delta / (s - 1)` agrees there with a function {lean}`G` continuous on
+$`\operatorname{Re} s \ge 1`. If the Dirichlet series of the difference between
+{lean}`primeVonMangoldtCoeff K S` and {lean}`c` converges absolutely at $`s = 1`, then
+$`\pi_S(x) = \delta \operatorname{Li}(x) + o(x / \log x)`. -/
 theorem primeCount_sub_mul_logIntegral_isLittleO_of_LSeriesSummable_sub {c : ℕ → ℂ} {G : ℂ → ℂ}
     (hc : LSeries.abscissaOfAbsConv c ≤ 1) (hG : ContinuousOn G {s | 1 ≤ s.re})
     (hGc : Set.EqOn G (fun s ↦ LSeries c s - δ / (s - 1)) {s | 1 < s.re})
@@ -201,8 +212,8 @@ theorem primeCount_sub_mul_logIntegral_isLittleO_of_LSeriesSummable_sub {c : ℕ
     (hG.add (hd.continuousOn_LSeries.mono fun s hs ↦ by simpa using hs))
     fun s hs ↦ by rw [hGc hs, hcd, LSeries_add (hcs s hs) (hds s hs), sub_add_eq_add_sub]).2.2
 
-/-- **The conditional prime ideal theorem.**  Boundary data for all prime ideals with residue one
-give the standard asymptotic equivalences for `ψ`, `ϑ`, and `π`. -/
+/-- *The conditional prime ideal theorem.*  Boundary data for all prime ideals with residue one
+give the standard asymptotic equivalences for $`\psi`, $`\vartheta`, and $`\pi`. -/
 theorem primeIdealTheorem_of_boundary
     (B : PrimeBoundaryRemainder K (Set.univ : Set (HeightOneSpectrum (𝓞 K))) 1) :
     primePsi K Set.univ ~[atTop] (fun x : ℝ ↦ x) ∧

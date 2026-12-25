@@ -9,37 +9,44 @@ public import Mathlib.Combinatorics.Enumerative.Stirling
 public import Mathlib.NumberTheory.Bernoulli
 import TauCeti.Combinatorics.Enumerative.Stirling.Basic
 import TauCeti.LinearAlgebra.Matrix.Hankel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bernoulli numbers and Stirling numbers
 
-The Bernoulli numbers `Bₙ` (with `B₁ = -1/2`) are related to the Stirling numbers of the second
-kind `S(n, k)` and to the unsigned Stirling numbers of the first kind `[n, k]` by
-`Bₙ = ∑_{k ≤ n} (-1)ᵏ k! / (k + 1) · S(n, k)` and `∑_{k ≤ n} [n + 1, k + 1] Bₖ = n! / (n + 1)`.
+The Bernoulli numbers $`B_n` (with $`B_1 = -1/2`) are related to the Stirling numbers of the second
+kind $`S(n, k)` and to the unsigned Stirling numbers of the first kind $`[n, k]` by
+$`B_n = \sum_{k \le n} (-1)^k k! / (k + 1) \cdot S(n, k)` and
+$`\sum_{k \le n} [n + 1, k + 1] B_k = n! / (n + 1)`.
 
-Both proofs use the linear functional `L` on `ℚ[X]` with `L(Xⁿ) = Bₙ`, the Riesz functional
-`TauCeti.rieszFunctional bernoulli` of the Bernoulli numbers. The recurrence of the
-Bernoulli numbers says that `L(p(X + 1)) = L(p) + p′(0)`, so if `p` vanishes at `0` and
-`p(X + 1) - p(X) = (k + 1) q`, then `L(q) = p′(0) / (k + 1)`. This evaluates `L` at the falling
-factorial `X (X - 1) ⋯ (X - k + 1)` and at `(X + 1) ⋯ (X + n)`. The expansion of `Xⁿ` in falling
-factorials has the coefficients `S(n, k)`, and the coefficients of `(X + 1) ⋯ (X + n)` are the
-`[n + 1, k + 1]`.
+Both proofs use the linear functional $`L` on $`\mathbb{Q}[X]` with $`L(X^n) = B_n`, the Riesz
+functional {lean}`TauCeti.rieszFunctional bernoulli` of the Bernoulli numbers. The recurrence of the
+Bernoulli numbers says that $`L(p(X + 1)) = L(p) + p'(0)`, so if $`p` vanishes at $`0` and
+$`p(X + 1) - p(X) = (k + 1) q`, then $`L(q) = p'(0) / (k + 1)`. This evaluates $`L` at the falling
+factorial $`X (X - 1) \cdots (X - k + 1)` and at $`(X + 1) \cdots (X + n)`. The expansion of $`X^n`
+in falling factorials has the coefficients $`S(n, k)`, and the coefficients of
+$`(X + 1) \cdots (X + n)` are the $`[n + 1, k + 1]`.
 
 ## Main results
 
-* `TauCeti.bernoulli_eq_sum_stirlingSecond`: `Bₙ = ∑_{k ≤ n} (-1)ᵏ k! / (k + 1) · S(n, k)`.
-* `TauCeti.sum_stirlingFirst_mul_bernoulli`: `∑_{k ≤ n} [n + 1, k + 1] Bₖ = n! / (n + 1)`.
+* {forward}`TauCeti.bernoulli_eq_sum_stirlingSecond`:
+  $`B_n = \sum_{k \le n} (-1)^k k! / (k + 1) \cdot S(n, k)`.
+* {forward}`TauCeti.sum_stirlingFirst_mul_bernoulli`:
+  $`\sum_{k \le n} [n + 1, k + 1] B_k = n! / (n + 1)`.
 
 ## References
 
-* [DLMF] K. Dilcher, Bernoulli and Euler Polynomials, Chapter 24 of F. W. J. Olver,
+* \[DLMF\] K. Dilcher, Bernoulli and Euler Polynomials, Chapter 24 of F. W. J. Olver,
   D. W. Lozier, R. F. Boisvert and C. W. Clark (eds.), *NIST Handbook of Mathematical
   Functions*, Cambridge University Press, 2010, 24.15.6 and 24.15.8, p. 596.
-* L. Comtet, *Advanced Combinatorics*, D. Reidel, 1974, Chapter 5, Exercise 4, p. 220.
-* B. Braams, `lean-COMB` (<https://github.com/bjbraams/lean-COMB>), `COMB/Bernoulli/Stirling.lean`:
-  the functional `L` and the proof for the second kind are adapted from there.
-* B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>),
-  `DLMF/BernoulliEuler/RelatedNumbers.lean`: the proof for the first kind is adapted from there.
+* L. Comtet, _Advanced Combinatorics_, D. Reidel, 1974, Chapter 5, Exercise 4, p. 220.
+* B. Braams, lean-COMB ({url}`https://github.com/bjbraams/lean-COMB`), file
+  COMB/Bernoulli/Stirling.lean: the functional $`L` and the proof for the second kind are adapted
+  from there.
+* B. Braams, lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`),
+  file DLMF/BernoulliEuler/RelatedNumbers.lean: the proof for the first kind is adapted from there.
 -/
 
 public section
@@ -49,7 +56,7 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- `L(p(X + 1)) = L(p) + p'(0)`, from the recurrence of the Bernoulli numbers. -/
+/-- $`L(p(X + 1)) = L(p) + p'(0)`, from the recurrence of the Bernoulli numbers. -/
 private theorem rieszFunctional_bernoulli_comp_X_add_one (p : ℚ[X]) :
     rieszFunctional bernoulli (p.comp (X + 1)) =
       rieszFunctional bernoulli p + (derivative p).eval 0 := by
@@ -72,7 +79,7 @@ private theorem rieszFunctional_bernoulli_comp_X_add_one (p : ℚ[X]) :
       ring
     · simp
 
-/-- If the forward difference of `X * s` is `(k + 1) q`, then `L(q) = s(0) / (k + 1)`. -/
+/-- If the forward difference of $`X \cdot s` is $`(k + 1) q`, then $`L(q) = s(0) / (k + 1)`. -/
 private theorem rieszFunctional_bernoulli_eq_div {q s : ℚ[X]} {k : ℕ}
     (h : (X * s).comp (X + 1) = X * s + (k + 1 : ℚ[X]) * q) :
     rieszFunctional bernoulli q = s.eval 0 / (k + 1) := by
@@ -82,7 +89,7 @@ private theorem rieszFunctional_bernoulli_eq_div {q s : ℚ[X]} {k : ℕ}
   rw [eq_div_iff (by positivity), mul_comm]
   simpa using hL
 
-/-- `L((X)_k) = (-1)^k k! / (k + 1)` for the falling factorial `(X)_k`. -/
+/-- $`L((X)_k) = (-1)^k k! / (k + 1)` for the falling factorial $`(X)_k`. -/
 private theorem rieszFunctional_bernoulli_descPochhammer (k : ℕ) :
     rieszFunctional bernoulli (descPochhammer ℚ k) = (-1) ^ k * k ! / (k + 1) := by
   have h0 : ((descPochhammer ℚ k).comp (X - 1)).eval 0 = (-1) ^ k * k ! := by
@@ -91,7 +98,7 @@ private theorem rieszFunctional_bernoulli_descPochhammer (k : ℕ) :
   refine rieszFunctional_bernoulli_eq_div ?_
   rw [← descPochhammer_succ_left, descPochhammer_succ_comp_X_add_one, nsmul_eq_mul, Nat.cast_succ]
 
-/-- `L((X + 1) ⋯ (X + n)) = n! / (n + 1)`. -/
+/-- $`L((X + 1) \cdots (X + n)) = n! / (n + 1)`. -/
 private theorem rieszFunctional_bernoulli_ascPochhammer_comp (n : ℕ) :
     rieszFunctional bernoulli ((ascPochhammer ℚ n).comp (X + 1)) = n ! / (n + 1) := by
   have h0 : ((ascPochhammer ℚ n).comp (X + 1)).eval 0 = n ! := by
@@ -100,9 +107,9 @@ private theorem rieszFunctional_bernoulli_ascPochhammer_comp (n : ℕ) :
   refine rieszFunctional_bernoulli_eq_div ?_
   rw [← ascPochhammer_succ_left, ascPochhammer_succ_comp_X_add_one, nsmul_eq_mul, Nat.cast_succ]
 
-/-- **Bernoulli numbers through Stirling numbers of the second kind**:
-`Bₙ = ∑_{k ≤ n} (-1)ᵏ k! / (k + 1) · S(n, k)`, with `B₁ = -1/2` (DLMF 24.15.6; Comtet, Chapter 5,
-Exercise 4). -/
+/-- *Bernoulli numbers through Stirling numbers of the second kind*:
+$`B_n = \sum_{k \le n} (-1)^k k! / (k + 1) \cdot S(n, k)`, with $`B_1 = -1/2` (DLMF 24.15.6; Comtet,
+Chapter 5, Exercise 4). -/
 theorem bernoulli_eq_sum_stirlingSecond (n : ℕ) :
     bernoulli n = ∑ k ∈ range (n + 1),
       (-1) ^ k * (k ! : ℚ) / (k + 1) * Nat.stirlingSecond n k := by
@@ -114,9 +121,10 @@ theorem bernoulli_eq_sum_stirlingSecond (n : ℕ) :
   rw [← map_natCast C, ← smul_eq_C_mul, map_smul, smul_eq_mul,
     rieszFunctional_bernoulli_descPochhammer, mul_comm]
 
-/-- **Bernoulli numbers and Stirling numbers of the first kind**:
-`∑_{k ≤ n} [n + 1, k + 1] Bₖ = n! / (n + 1)`, where `[n, k]` is the unsigned Stirling number
-`Nat.stirlingFirst n k` and `B₁ = -1/2` (DLMF 24.15.8, there with signed Stirling numbers). -/
+/-- *Bernoulli numbers and Stirling numbers of the first kind*:
+$`\sum_{k \le n} [n + 1, k + 1] B_k = n! / (n + 1)`, where $`[n, k]` is the unsigned Stirling number
+{forward_lean}`Nat.stirlingFirst n k` and $`B_1 = -1/2` (DLMF 24.15.8, there with signed Stirling
+numbers). -/
 theorem sum_stirlingFirst_mul_bernoulli (n : ℕ) :
     ∑ k ∈ range (n + 1), (Nat.stirlingFirst (n + 1) (k + 1) : ℚ) * bernoulli k =
       n ! / (n + 1) := by

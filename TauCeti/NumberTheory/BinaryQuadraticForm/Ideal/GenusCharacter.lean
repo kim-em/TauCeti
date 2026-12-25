@@ -10,29 +10,39 @@ public import TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.Composition
 public import TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.PicEquivalence
 public import TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.Narrow.Composition
 public import TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.Narrow.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Genus characters on the class groups of quadratic orders
 
-A genus character `χ` of discriminant `D` (`IsGenusChar D χ`) takes one value on the values
-prime to its modulus of a primitive form of discriminant `D`, and that value is an invariant of
-the proper class and multiplicative under Dirichlet composition. Through the dictionary between
-proper classes of forms and invertible ideals of the order `𝒪_D` of discriminant `D`, it is
-therefore a homomorphism on the class group of `𝒪_D`, with values squaring to `1`:
+A genus character $`\chi` of discriminant $`D` ($`\operatorname{IsGenusChar}(D, \chi)`) takes one
+value on the values prime to its modulus of a primitive form of discriminant $`D`, and that value is
+an invariant of the proper class and multiplicative under Dirichlet composition. Through the
+dictionary between proper classes of forms and invertible ideals of the order $`\mathcal{O}_D` of
+discriminant $`D`, it is therefore a homomorphism on the class group of $`\mathcal{O}_D`, with
+values squaring to $`1`:
 
-* `TauCeti.BinaryQuadraticForm.picGenusChar` on `Pic 𝒪_D` for `D = -n < 0`, through the proper
-  classes of primitive positive definite forms (`posDefProperClassToPic`);
-* `TauCeti.BinaryQuadraticForm.narrowPicGenusChar` on `NarrowPic 𝒪_D` for nonsquare `D > 0`,
-  through all proper classes of primitive forms (`properClassEquivNarrowPic`).
+* {forward}`TauCeti.BinaryQuadraticForm.picGenusChar` on $`\operatorname{Pic} \mathcal{O}_D` for
+  $`D = -n < 0`, through the proper classes of primitive positive definite forms
+  ({forward_lean (ns := TauCeti.BinaryQuadraticForm)}`posDefProperClassToPic`);
+* {forward}`TauCeti.BinaryQuadraticForm.narrowPicGenusChar` on
+  $`\operatorname{NarrowPic} \mathcal{O}_D` for nonsquare $`D > 0`, through all proper classes of
+  primitive forms ({forward_lean (ns := TauCeti.BinaryQuadraticForm)}`properClassEquivNarrowPic`).
 
-Each sends the class of a form `f` to `genusChar χ f` (`picGenusChar_picClass`,
-`narrowPicGenusChar_narrowPicClass`), and is trivial on squares (`picGenusChar_sq`,
-`narrowPicGenusChar_sq`). They are meant as the coordinates of Gauss's genus map, whose kernel,
-the principal genus, then contains the squares; that map and the genera are not set up here.
+Each sends the class of a form $`f` to $`\operatorname{genusChar}(\chi, f)`
+({forward (full := TauCeti.BinaryQuadraticForm.picGenusChar_picClass)}`picGenusChar_picClass`,
+{forward (full := TauCeti.BinaryQuadraticForm.narrowPicGenusChar_narrowPicClass)}`narrowPicGenusChar_narrowPicClass`),
+and is trivial on squares
+({forward (full := TauCeti.BinaryQuadraticForm.picGenusChar_sq)}`picGenusChar_sq`,
+{forward (full := TauCeti.BinaryQuadraticForm.narrowPicGenusChar_sq)}`narrowPicGenusChar_sq`). They
+are meant as the coordinates of Gauss's genus map, whose kernel, the principal genus, then contains
+the squares; that map and the genera are not set up here.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §3.B, Theorem 3.15.
+* D. A. Cox, _Primes of the Form x² + ny²_, §3.B, Theorem 3.15.
 -/
 
 public section
@@ -62,16 +72,16 @@ private theorem genusChar_out_mk (f : S) :
   obtain ⟨γ, hγ⟩ := Quotient.mk_out (s := orbitRel SL(2, ℤ) S) f
   rw [← hγ, SubMulAction.val_smul, hfχ.genusChar_smul]
 
-/-- `F` sends Dirichlet compositions to products: any two proper classes in `S` have
-representatives `(a, B, a'C)` and `(a', B, aC)` whose composition `(aa', B, C)` lies in `S`, with
-class sent by `F` to the product of their images. -/
+/-- {lean}`F` sends Dirichlet compositions to products: any two proper classes in {lean}`S` have
+representatives $`(a, B, a'C)` and $`(a', B, aC)` whose composition $`(aa', B, C)` lies in
+{lean}`S`, with class sent by {lean}`F` to the product of their images. -/
 private def MapsCompositionToMul : Prop :=
   ∀ q₁ q₂, ∃ (a a' B C : ℤ) (f g h : S), Quotient.mk _ f = q₁ ∧ Quotient.mk _ g = q₂ ∧
       (f : BinaryQuadraticForm ℤ) = ⟨a, B, a' * C⟩ ∧ (g : BinaryQuadraticForm ℤ) = ⟨a', B, a * C⟩ ∧
       (h : BinaryQuadraticForm ℤ) = ⟨a * a', B, C⟩ ∧ F q₁ * F q₂ = F (Quotient.mk _ h)
 
-/-- The genus character transported along a bijection `F` from the proper classes in `S` to a
-monoid, which sends the principal class to `1` and Dirichlet compositions to products. -/
+/-- The genus character transported along a bijection {lean}`F` from the proper classes in {lean}`S`
+to a monoid, which sends the principal class to $`1` and Dirichlet compositions to products. -/
 private noncomputable def genusCharHom (p : S) (hp : (p : BinaryQuadraticForm ℤ) = principalForm D)
     (hFp : F (Quotient.mk _ p) = 1)
     (hF : MapsCompositionToMul F) [NeZero m] : G →* R where
@@ -110,10 +120,11 @@ section Narrow
 
 variable (D : ℤ) (hD : D % 4 = 0 ∨ D % 4 = 1) [Fact (¬ IsSquare D)] (hpos : 0 < D) [NeZero m]
 
-/-- **The genus character on the narrow Picard group.** For nonsquare `D > 0`, a genus character
-`χ` of discriminant `D` with nonzero modulus defines a homomorphism `NarrowPic 𝒪_D →* R`, the
-value at the class of a primitive form `f` of discriminant `D` being `genusChar χ f`
-(`narrowPicGenusChar_narrowPicClass`). -/
+/-- *The genus character on the narrow Picard group.* For nonsquare $`D > 0`, a genus character
+{lean}`χ` of discriminant {lean}`D` with nonzero modulus defines a homomorphism of monoids from
+$`\operatorname{NarrowPic} \mathcal{O}_D` to {lean}`R`, the value at the class of a primitive form
+$`f` of discriminant {lean}`D` being $`\operatorname{genusChar}(\chi, f)`
+({forward}`narrowPicGenusChar_narrowPicClass`). -/
 noncomputable def narrowPicGenusChar (hχ : IsGenusChar D χ) :
     NarrowPic (QuadraticOrder.numberFieldOrder D hD) →* R :=
   genusCharHom (fun f hf ↦ (mem_primitiveForms D f).mp hf) hχ (properClassEquivNarrowPic D hD hpos)
@@ -123,8 +134,8 @@ noncomputable def narrowPicGenusChar (hχ : IsGenusChar D χ) :
       simpa only [properClassEquivNarrowPic_apply] using
         exists_properClassToNarrowPic_mul_properClassToNarrowPic_eq D hD q₁ q₂
 
-/-- The genus character on `NarrowPic 𝒪_D` sends the narrow class of a primitive form `f` of
-discriminant `D` to `genusChar χ f`. -/
+/-- The genus character on $`\operatorname{NarrowPic} \mathcal{O}_D` sends the narrow class of a
+primitive form {lean}`f` of discriminant {lean}`D` to {lean}`genusChar χ f`. -/
 @[simp]
 theorem narrowPicGenusChar_narrowPicClass (hχ : IsGenusChar D χ) {f : BinaryQuadraticForm ℤ}
     (hf : f.discrim = D) (hprim : f.IsPrimitive) :
@@ -133,7 +144,7 @@ theorem narrowPicGenusChar_narrowPicClass (hχ : IsGenusChar D χ) {f : BinaryQu
   rw [← properClassToNarrowPic_mk D hD ⟨f, hmem⟩, ← properClassEquivNarrowPic_apply D hD hpos]
   exact genusCharHom_apply_mk _ hχ ⟨f, hmem⟩
 
-/-- The genus character on `NarrowPic 𝒪_D` is trivial on squares. -/
+/-- The genus character on $`\operatorname{NarrowPic} \mathcal{O}_D` is trivial on squares. -/
 theorem narrowPicGenusChar_sq (hχ : IsGenusChar D χ)
     (c : NarrowPic (QuadraticOrder.numberFieldOrder D hD)) :
     narrowPicGenusChar D hD hpos hχ (c ^ 2) = 1 :=
@@ -145,10 +156,11 @@ section PosDef
 
 variable (n : ℕ) [NeZero n] (hn : (-n : ℤ) % 4 = 0 ∨ (-n : ℤ) % 4 = 1) [NeZero m]
 
-/-- **The genus character on the Picard group.** For `D = -n < 0`, a genus character `χ` of
-discriminant `-n` with nonzero modulus defines a homomorphism `Pic 𝒪_{-n} →* R`, the value at the
-class of a primitive positive definite form `f` of discriminant `-n` being `genusChar χ f`
-(`picGenusChar_picClass`). -/
+/-- *The genus character on the Picard group.* For $`D = -n < 0`, a genus character {lean}`χ` of
+discriminant $`-n` with nonzero modulus defines a homomorphism of monoids from
+$`\operatorname{Pic} \mathcal{O}_{-n}` to {lean}`R`, the value at the class of a primitive positive
+definite form $`f` of discriminant $`-n` being $`\operatorname{genusChar}(\chi, f)`
+({forward}`picGenusChar_picClass`). -/
 noncomputable def picGenusChar (hχ : IsGenusChar (-n) χ) :
     Pic (QuadraticOrder.numberFieldOrder (-n) hn) →* R :=
   genusCharHom (fun _ hf ↦ ⟨((mem_posDef_inf_primitiveForms n).mp hf).1,
@@ -168,8 +180,8 @@ noncomputable def picGenusChar (hχ : IsGenusChar (-n) χ) :
           (posDefProperClassEquivPic_apply n hn q₂)).trans
           (h₆.trans (posDefProperClassEquivPic_apply n hn _).symm)⟩
 
-/-- The genus character on `Pic 𝒪_{-n}` sends the Picard class of a primitive positive definite
-form `f` of discriminant `-n` to `genusChar χ f`. -/
+/-- The genus character on $`\operatorname{Pic} \mathcal{O}_{-n}` sends the Picard class of a
+primitive positive definite form {lean}`f` of discriminant $`-n` to {lean}`genusChar χ f`. -/
 -- Not `@[simp]`: `Rat.intCast_neg` rewrites the field `ℚ(√(-n))` inside the type of the left-hand
 -- side, so it is not in simp normal form.
 theorem picGenusChar_picClass (hχ : IsGenusChar (-n) χ) {f : BinaryQuadraticForm ℤ}
@@ -180,7 +192,7 @@ theorem picGenusChar_picClass (hχ : IsGenusChar (-n) χ) {f : BinaryQuadraticFo
   rw [← posDefProperClassToPic_mk n hn ⟨f, hmem⟩, ← posDefProperClassEquivPic_apply n hn]
   exact genusCharHom_apply_mk _ hχ ⟨f, hmem⟩
 
-/-- The genus character on `Pic 𝒪_{-n}` is trivial on squares. -/
+/-- The genus character on $`\operatorname{Pic} \mathcal{O}_{-n}` is trivial on squares. -/
 theorem picGenusChar_sq (hχ : IsGenusChar (-n) χ)
     (c : Pic (QuadraticOrder.numberFieldOrder (-n) hn)) : picGenusChar n hn hχ (c ^ 2) = 1 :=
   genusCharHom_sq _ hχ c

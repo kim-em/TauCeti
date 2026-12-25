@@ -8,36 +8,39 @@ module
 public import Mathlib.NumberTheory.Chebyshev
 import TauCeti.NumberTheory.Chebyshev.ShortInterval
 import TauCeti.NumberTheory.SelbergSieve.BrunTitchmarsh
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The von Mangoldt weight of short intervals and multiplicative windows
 
-For real `x` and `y ≥ 0`, the von Mangoldt mass `ψ(x + y) - ψ(x)` of the interval `(x, x + y]` is
-at most `log (x + y)` times the number of primes in the interval, plus the contribution
-`ψ(x + y) - θ(x + y) = O(√(x + y))` of the proper prime powers
-(`Chebyshev.exists_psi_add_sub_psi_le`). With the Brun–Titchmarsh bound for the number of primes
-in an interval this gives the mass of a *multiplicative window*: for each `c₀ > 0` there is a
-constant `C` with
+For real $`x` and $`y \ge 0`, the von Mangoldt mass $`\psi(x + y) - \psi(x)` of the interval
+$`(x, x + y]` is at most $`\log (x + y)` times the number of primes in the interval, plus the
+contribution $`\psi(x + y) - \theta(x + y) = O(\sqrt{x + y})` of the proper prime powers
+({name}`Chebyshev.exists_psi_add_sub_psi_le`). With the Brun–Titchmarsh bound for the number of
+primes in an interval this gives the mass of a _multiplicative window_: for each $`c_0 > 0` there is
+a constant $`C` with
 
-`∑_{n ≥ 1, |log (n / m)| ≤ c₀ / T} Λ(n) ≤ C m / T` for all real `T ≥ 1` and `m ≥ T ^ 2`.
+$`\sum_{n \ge 1, |\log (n / m)| \le c_0 / T} \Lambda(n) \le C m / T` for all real $`T \ge 1` and
+$`m \ge T^2`.
 
-The window is the set of `n` with `m e ^ (-c₀ / T) ≤ n ≤ m e ^ (c₀ / T)`, of length comparable to
-`m / T ≥ √m`. The sum is over all prime powers. The condition `m ≥ T ^ 2` cannot be dropped: for
-`c₀ ≥ 0`, `m = 2` and `T` large the window contains `n = 2` of weight `log 2`, while `m / T` tends
-to `0`.
+The window is the set of $`n` with $`m e^{-c_0 / T} \le n \le m e^{c_0 / T}`, of length comparable
+to $`m / T \ge \sqrt{m}`. The sum is over all prime powers. The condition $`m \ge T^2` cannot be
+dropped: for $`c_0 \ge 0`, $`m = 2` and $`T` large the window contains $`n = 2` of weight $`\log 2`,
+while $`m / T` tends to $`0`.
 
-For `m` below a threshold depending on `c₀` the bound follows from Chebyshev's `ψ(x) = O(x)`. Above
-it the interval `(m e ^ (-c₀ / T) - 1, m e ^ (c₀ / T)]`, whose lower endpoint is shifted down by
-one, has length `y = m (e ^ (c₀ / T) - e ^ (-c₀ / T)) + 1 ≥ e² m ^ (1 / 4)`, so
-`log (m e ^ (c₀ / T)) ≤ (4 + c₀) log y` and the
-factor `log` lost on each prime is recovered from the Brun–Titchmarsh bound `O(y / log y)`. A
-window of radius `c₀ ≤ 0` is contained in the window of radius `1`, so the main theorem is stated
-for every real `c₀`.
+For $`m` below a threshold depending on $`c_0` the bound follows from Chebyshev's $`\psi(x) = O(x)`.
+Above it the interval $`(m e^{-c_0 / T} - 1, m e^{c_0 / T}]`, whose lower endpoint is shifted down
+by one, has length $`y = m (e^{c_0 / T} - e^{-c_0 / T}) + 1 \ge e^2 m^{1 / 4}`, so
+$`\log (m e^{c_0 / T}) \le (4 + c_0) \log y` and the factor $`\log` lost on each prime is recovered
+from the Brun–Titchmarsh bound $`O(y / \log y)`. A window of radius $`c_0 \le 0` is contained in the
+window of radius $`1`, so the main theorem is stated for every real $`c_0`.
 
 ## Main results
 
-* `TauCeti.exists_sum_vonMangoldt_window_le`: the bound `C m / T` for the von Mangoldt weight of a
-  multiplicative window.
+* {forward}`TauCeti.exists_sum_vonMangoldt_window_le`: the bound $`C(m) / T` for the von Mangoldt
+  weight of a multiplicative window.
 
 ## References
 
@@ -54,9 +57,9 @@ namespace TauCeti
 
 open Chebyshev
 
-/-- For `δ ≥ 0`, the von Mangoldt weight of the window of the natural numbers
-`1 ≤ n ≤ ⌊m e ^ δ⌋₊` with `|log (n / m)| ≤ δ` is at most the mass `ψ(m e ^ δ) - ψ(m e ^ (-δ) - 1)`
-of an interval containing it. -/
+/-- For $`\delta \ge 0`, the von Mangoldt weight of the window of the natural numbers
+$`1 \le n \le \lfloor m e^{\delta}\rfloor_+` with $`|\log (n / m)| \le \delta` is at most the mass
+$`\psi(m e^{\delta}) - \psi(m e^{-\delta} - 1)` of an interval containing it. -/
 private theorem sum_window_le_psi_sub_psi (m : ℝ) {δ : ℝ} (hδ : 0 ≤ δ) :
     ∑ n ∈ (Icc 1 ⌊m * exp δ⌋₊).filter (fun n : ℕ ↦ |log (n / m)| ≤ δ), Λ n ≤
       ψ (m * exp δ) - ψ (m * exp (-δ) - 1) := by
@@ -81,9 +84,10 @@ private theorem sum_window_le_psi_sub_psi (m : ℝ) {δ : ℝ} (hδ : 0 ≤ δ) 
     (Icc_subset_Icc_right hfloor)) fun _ _ _ ↦ ArithmeticFunction.vonMangoldt_nonneg
   exact mem_Icc.2 ⟨Nat.zero_le _, (mem_Icc.1 (mem_filter.1 hn).1).2⟩
 
-/-- The parameters of a window. For `c₀ > 0`, `T ≥ 1` and `m ≥ T ^ 2`, with `δ = c₀ / T` and
-`y = m (e ^ δ - e ^ (-δ)) + 1`: `m / T ≥ 1`, `√m ≤ m / T`,
-`c₀ (m / T) + 1 ≤ y ≤ (c₀ (e ^ c₀ + 1) + 1) (m / T)`, and `√(m e ^ δ) ≤ e ^ c₀ (m / T)`. -/
+/-- The parameters of a window. For $`c_0 > 0`, $`T \ge 1` and $`m \ge T^2`, with
+$`\delta = c_0 / T` and $`y = m (e^{\delta} - e^{-\delta}) + 1`: $`m / T \ge 1`,
+$`\sqrt{m} \le m / T`, $`c_0 (m / T) + 1 \le y \le (c_0 (e^c_0 + 1) + 1) (m / T)`, and
+$`\sqrt{m e^{\delta}} \le e^c_0 (m / T)`. -/
 private theorem window_params {c₀ T m : ℝ} (hc₀ : 0 < c₀) (hT : 1 ≤ T) (hm : T ^ 2 ≤ m) :
     1 ≤ m / T ∧ √m ≤ m / T ∧
       c₀ * (m / T) + 1 ≤ m * (exp (c₀ / T) - exp (-(c₀ / T))) + 1 ∧
@@ -116,10 +120,10 @@ private theorem window_params {c₀ T m : ℝ} (hc₀ : 0 < c₀) (hT : 1 ≤ T)
   calc √m * √(exp δ) ≤ m / T * exp c₀ := mul_le_mul hRm hsq (sqrt_nonneg _) (by positivity)
     _ = exp c₀ * (m / T) := mul_comm _ _
 
-/-- Let `c₀ > 0`, `T ≥ 1` and `m ≥ T²`, and let `y = m (e ^ (c₀ / T) - e ^ (-c₀ / T)) + 1` be the
-length of the interval `(m e ^ (-c₀ / T) - 1, m e ^ (c₀ / T)]`, whose lower endpoint is shifted
-down by one. If moreover `m ≥ (e² / c₀) ^ 4`, then `y ≥ e²` and
-`log (m e ^ (c₀ / T)) ≤ (4 + c₀) log y`. -/
+/-- Let $`c_0 > 0`, $`T \ge 1` and $`m \ge T^2`, and let $`y = m (e^{c_0 / T} - e^{-c_0 / T}) + 1`
+be the length of the interval $`(m e^{-c_0 / T} - 1, m e^{c_0 / T}]`, whose lower endpoint is
+shifted down by one. If moreover $`m \ge (e^2 / c_0)^4`, then $`y \ge e^2` and
+$`\log (m e^{c_0 / T}) \le (4 + c_0) \log y`. -/
 private theorem window_log_le {c₀ T m : ℝ} (hc₀ : 0 < c₀) (hT : 1 ≤ T) (hm : T ^ 2 ≤ m)
     (hlarge : (exp 2 / c₀) ^ 4 ≤ m) :
     exp 2 ≤ m * (exp (c₀ / T) - exp (-(c₀ / T))) + 1 ∧
@@ -155,10 +159,10 @@ private theorem window_log_le {c₀ T m : ℝ} (hc₀ : 0 < c₀) (hT : 1 ≤ T)
   rw [log_mul hm0.ne' (exp_pos _).ne', log_exp]
   nlinarith [div_le_self hc₀.le hT, log_nonneg hw1]
 
-/-- The mass of an interval containing the window of radius `c₀ > 0`, above the threshold
-`m ≥ (e² / c₀) ^ 4`: there is `K ≥ 0`, depending only on `c₀`, with
-`ψ(m e ^ (c₀ / T)) - ψ(m e ^ (-c₀ / T) - 1) ≤ K m / T` for `T ≥ 1` and `m ≥ T ^ 2` above the
-threshold. -/
+/-- The mass of an interval containing the window of radius $`c_0 > 0`, above the threshold
+$`m \ge (e^2 / c_0)^4`: there is $`K \ge 0`, depending only on {lean}`c₀`, with
+$`\psi(m e^{c_0 / T}) - \psi(m e^{-c_0 / T} - 1) \le K m / T` for $`T \ge 1` and $`m \ge T^2` above
+the threshold. -/
 private theorem exists_psi_sub_psi_window_le {c₀ : ℝ} (hc₀ : 0 < c₀) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ T m : ℝ, 1 ≤ T → T ^ 2 ≤ m → (exp 2 / c₀) ^ 4 ≤ m →
       ψ (m * exp (c₀ / T)) - ψ (m * exp (-(c₀ / T)) - 1) ≤ K * (m / T) := by
@@ -192,7 +196,7 @@ private theorem exists_psi_sub_psi_window_le {c₀ : ℝ} (hc₀ : 0 < c₀) :
         add_le_add_left (mul_le_mul_of_nonneg_left hyup (by positivity)) _
     _ = ((4 + c₀) * C₀ * (c₀ * (exp c₀ + 1) + 1) + C₁ * exp c₀) * (m / T) := by ring
 
-/-- The bound for the von Mangoldt weight of a window of positive radius `c₀`. -/
+/-- The bound for the von Mangoldt weight of a window of positive radius {lean}`c₀`. -/
 private theorem exists_sum_vonMangoldt_window_le_of_pos {c₀ : ℝ} (hc₀ : 0 < c₀) :
     ∃ C : ℝ, 0 < C ∧ ∀ T m : ℝ, 1 ≤ T → T ^ 2 ≤ m →
       ∑ n ∈ (Icc 1 ⌊m * exp (c₀ / T)⌋₊).filter (fun n : ℕ ↦ |log (n / m)| ≤ c₀ / T), Λ n ≤
@@ -223,10 +227,10 @@ private theorem exists_sum_vonMangoldt_window_le_of_pos {c₀ : ℝ} (hc₀ : 0 
       _ ≤ 7 * (exp c₀ * (exp 2 / c₀) ^ 4) * (m / T) := le_mul_of_one_le_right hM hR1
       _ ≤ _ := mul_le_mul_of_nonneg_right (le_add_of_nonneg_left hK) hR0
 
-/-- **The von Mangoldt weight of a multiplicative window.** For each real `c₀` there is a constant
-`C > 0` such that for all real `T ≥ 1` and `m ≥ T ^ 2`,
-`∑_{n ≥ 1, |log (n / m)| ≤ c₀ / T} Λ(n) ≤ C m / T`. The sum is over all prime powers `n` in the
-window `m e ^ (-c₀ / T) ≤ n ≤ m e ^ (c₀ / T)`. -/
+/-- *The von Mangoldt weight of a multiplicative window.* For each real {lean}`c₀` there is a
+constant $`C > 0` such that for all real $`T \ge 1` and $`m \ge T^2`,
+$`\sum_{n \ge 1, |\log (n / m)| \le c_0 / T} \Lambda(n) \le C m / T`. The sum is over all prime
+powers $`n` in the window $`m e^{-c_0 / T} \le n \le m e^{c_0 / T}`. -/
 theorem exists_sum_vonMangoldt_window_le (c₀ : ℝ) :
     ∃ C : ℝ, 0 < C ∧ ∀ T m : ℝ, 1 ≤ T → T ^ 2 ≤ m →
       ∑ n ∈ (Icc 1 ⌊m * exp (c₀ / T)⌋₊).filter (fun n : ℕ ↦ |log (n / m)| ≤ c₀ / T), Λ n ≤

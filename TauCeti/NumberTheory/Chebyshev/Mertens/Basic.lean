@@ -14,76 +14,92 @@ import TauCeti.NumberTheory.Chebyshev.Basic
 import TauCeti.NumberTheory.ArithmeticFunction.VonMangoldt
 import TauCeti.NumberTheory.Chebyshev.LogFactorial
 import TauCeti.NumberTheory.PrimeCounting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mertens' first and second theorems for rational primes
 
-Chebyshev's identity `log ⌊x⌋₊! = ∑_{1 ≤ n ≤ x} Λ(n) ⌊x / n⌋₊`
-(`Chebyshev.log_floor_factorial_eq_sum_vonMangoldt`) sandwiches `log ⌊x⌋₊!` between
-`x ∑_{1 ≤ n ≤ x} Λ(n) / n - ψ(x)` and `x ∑_{1 ≤ n ≤ x} Λ(n) / n`. Chebyshev's bound
-`ψ(x) ≤ x log 4` (`Chebyshev.psi_le_mul_log_four`), together with the Stirling bounds on
-`log ⌊x⌋₊!` (`Real.log_floor_factorial_le`, `Real.le_log_floor_factorial`), gives
-`log x - 3 / 2 ≤ ∑_{1 ≤ n ≤ x} Λ(n) / n ≤ log x + log 4` for `x ≥ 1`.
+Chebyshev's identity
+$`\log \lfloor x\rfloor_+! = \sum_{1 \le n \le x} \Lambda(n) \lfloor x / n\rfloor_+`
+({name}`Chebyshev.log_floor_factorial_eq_sum_vonMangoldt`) sandwiches $`\log \lfloor x\rfloor_+!`
+between $`x \sum_{1 \le n \le x} \Lambda(n) / n - \psi(x)` and
+$`x \sum_{1 \le n \le x} \Lambda(n) / n`. Chebyshev's bound $`\psi(x) \le x \log 4`
+({name}`Chebyshev.psi_le_mul_log_four`), together with the Stirling bounds on
+$`\log \lfloor x\rfloor_+!` ({name}`Real.log_floor_factorial_le`,
+{name}`Real.le_log_floor_factorial`), gives
+$`\log x - 3 / 2 \le \sum_{1 \le n \le x} \Lambda(n) / n \le \log x + \log 4` for $`x \ge 1`.
 
-Subtracting the convergent higher-prime-power contribution (`≤ 2 log 4` by
-`ArithmeticFunction.vonMangoldt.sum_Icc_nonprime_div_le_two_mul_log_four`) transfers the estimate
-to Mathlib's finite set of primes `Nat.primesLE ⌊x⌋₊`:
-`log x - (2 log 4 + 3 / 2) ≤ ∑_{p ≤ x} log p / p ≤ log x + log 4 + 4`, and in particular
-`|∑_{p ≤ x} log p / p - log x| ≤ log 4 + 4` for `x ≥ 1` (since `2 log 4 + 3 / 2 ≤ log 4 + 4`).
+Subtracting the convergent higher-prime-power contribution ($`\le 2 \log 4` by
+{name}`ArithmeticFunction.vonMangoldt.sum_Icc_nonprime_div_le_two_mul_log_four`) transfers the
+estimate to Mathlib's finite set of primes {name}`Nat.primesLE` of $`\lfloor x \rfloor`:
+$`\log x - (2 \log 4 + 3 / 2) \le \sum_{p \le x} \log p / p \le \log x + \log 4 + 4`, and in
+particular $`|\sum_{p \le x} \log p / p - \log x| \le \log 4 + 4` for $`x \ge 1` (since
+$`2 \log 4 + 3 / 2 \le \log 4 + 4`).
 
-Changing from the inclusive cutoff `p ≤ x` to the strict cutoff `p < x` drops at most one prime at
-`x`, costing at most `log x / x ≤ 1 / 2` for `x ≥ 1`, so the same uniform bound `log 4 + 4` holds
-for the strict cutoff and for `Nat.primesBelow n`. Splitting `Nat.primesLE ⌊x⌋₊` at an intermediate
-real cutoff `y ≤ x` (`Nat.sum_primesLE_floor_eq_add_filter_gt`) gives the interval form
-`|∑_{y < p ≤ x} log p / p - log (x / y)| ≤ 2 (log 4 + 4)` for `1 ≤ y ≤ x`. As a consequence,
-`∑_{p ≤ x} log p / p` diverges to `+∞` and neither `∑_p log p / p` nor any tail
-`∑_{p ≥ y} log p / p` or `∑_{p > y} log p / p` is summable, contrasting with the `O(1 / y)` tail
-of `∑_{p ≥ y} log p / p ^ 2`.
+Changing from the inclusive cutoff $`p \le x` to the strict cutoff $`p < x` drops at most one prime
+at $`x`, costing at most $`\log x / x \le 1 / 2` for $`x \ge 1`, so the same uniform bound
+$`\log 4 + 4` holds for the strict cutoff and for {forward_lean}`Nat.primesBelow n`. Splitting
+{name}`Nat.primesLE` of $`\lfloor x \rfloor` at an intermediate real cutoff $`y \le x`
+({name}`Nat.sum_primesLE_floor_eq_add_filter_gt`) gives the interval form
+$`|\sum_{y < p \le x} \log p / p - \log (x / y)| \le 2 (\log 4 + 4)` for $`1 \le y \le x`. As a
+consequence, $`\sum_{p \le x} \log p / p` diverges to $`+\infty` and neither $`\sum_p \log p / p`
+nor any tail $`\sum_{p \ge y} \log p / p` or $`\sum_{p > y} \log p / p` is summable, contrasting
+with the $`O(1 / y)` tail of $`\sum_{p \ge y} \log p / p^2`.
 
-Partial summation against `1 / log t` (`TauCeti.exists_abs_sum_Icc_div_log_sub_log_log_sub_le`)
-turns the uniform bound `log 4 + 4` of the first theorem into Mertens' second theorem with an
-explicit error: there is a constant `B` with `|∑_{p ≤ x} 1 / p - log log x - B| ≤
-2 (log 4 + 4) / log x` for every real `x ≥ 2`. The same argument applied to the von Mangoldt form
-gives `|∑_{2 ≤ n ≤ x} Λ(n) / (n log n) - log log x - B'| ≤ 2 (log 4 + 4) / log x` with another
-constant `B'`. The constant `B` is the Meissel–Mertens constant `mertensConstant ℚ` of
-`TauCeti.NumberTheory.LFunctions.Mertens`, where the bound is restated with it
-(`TauCeti.LFunctions.abs_sum_primesLE_one_div_sub_log_log_sub_mertensConstant_le`).
+Partial summation against $`1 / \log t`
+({name}`TauCeti.exists_abs_sum_Icc_div_log_sub_log_log_sub_le`) turns the uniform bound
+$`\log 4 + 4` of the first theorem into Mertens' second theorem with an explicit error: there is a
+constant $`B` with $`|\sum_{p \le x} 1 / p - \log \log x - B| \le 2 (\log 4 + 4) / \log x` for every
+real $`x \ge 2`. The same argument applied to the von Mangoldt form gives
+$`|\sum_{2 \le n \le x} \Lambda(n) / (n \log n) - \log \log x - B'| \le 2 (\log 4 + 4) / \log x`
+with another constant $`B'`. The constant $`B` is the Meissel–Mertens constant
+$`\operatorname{mertensConstant}(\mathbb{Q})` of
+{module -checked}`TauCeti.NumberTheory.LFunctions.Mertens`, where the bound is restated with it
+({name (scope := "TauCeti.NumberTheory.LFunctions.Mertens")}`TauCeti.LFunctions.abs_sum_primesLE_one_div_sub_log_log_sub_mertensConstant_le`).
 
 ## Main results
 
-* `Chebyshev.log_floor_factorial_le_mul_sum_vonMangoldt_div`,
-  `Chebyshev.mul_sum_vonMangoldt_div_sub_psi_le_log_floor_factorial`: the floor-replacement
-  sandwich for `log ⌊x⌋₊!`.
-* `Chebyshev.sum_vonMangoldt_div_le`, `Chebyshev.log_sub_le_sum_vonMangoldt_div`,
-  `Chebyshev.abs_sum_vonMangoldt_div_sub_log_le`, `Chebyshev.isBigO_sum_vonMangoldt_div_sub_log`:
-  Mertens' first theorem in von Mangoldt form.
-* `Chebyshev.sum_primesLE_log_div_le`, `Chebyshev.log_sub_le_sum_primesLE_log_div`,
-  `Chebyshev.abs_sum_primesLE_log_div_sub_log_le`,
-  `Chebyshev.abs_sum_primesLE_log_div_sub_log_natCast_le`,
-  `Chebyshev.isBigO_sum_primesLE_log_div_sub_log`: Mertens' first theorem on `Nat.primesLE`.
-* `Chebyshev.sum_primesLE_inv_le`: the crude bound `∑_{p ≤ x} 1 / p ≤ (log x + log 4 + 4) / log 2`
-  for `x ≥ 1`.
-* `Chebyshev.sum_primesLE_log_div_sub_filter_lt_le`,
-  `Chebyshev.abs_sum_primesLE_filter_lt_log_div_sub_log_le`,
-  `Chebyshev.abs_sum_primesBelow_log_div_sub_log_le`,
-  `Chebyshev.isBigO_sum_primesLE_filter_lt_log_div_sub_log`: strict-cutoff comparison and Mertens'
-  first theorem for `p < x` and `Nat.primesBelow n`.
-* `Chebyshev.abs_sum_primesLE_filter_gt_log_div_sub_log_div_le`: interval Mertens estimate on
-  `(y, x]`.
-* `Chebyshev.tendsto_sum_primesLE_log_div_atTop`, `Chebyshev.not_summable_prime_log_div`,
-  `Chebyshev.not_summable_prime_log_div_ge`, `Chebyshev.not_summable_prime_log_div_gt`,
-  `Nat.Primes.not_summable_log_div`: divergence of the logarithmic prime sum and non-summability of
-  the full series and its tails.
-* `Chebyshev.exists_abs_sum_primesLE_one_div_sub_log_log_sub_le`: Mertens' second theorem,
-  `∑_{p ≤ x} 1 / p = log log x + B + O(1 / log x)` with an explicit uniform error on `x ≥ 2`.
-* `Chebyshev.exists_abs_sum_vonMangoldt_div_mul_log_sub_log_log_sub_le`: Mertens' second theorem in
-  von Mangoldt form, `∑_{2 ≤ n ≤ x} Λ(n) / (n log n) = log log x + B' + O(1 / log x)`.
+* {forward}`Chebyshev.log_floor_factorial_le_mul_sum_vonMangoldt_div`,
+  {forward}`Chebyshev.mul_sum_vonMangoldt_div_sub_psi_le_log_floor_factorial`: the floor-replacement
+  sandwich for $`\log \lfloor x\rfloor_+!`.
+* {forward}`Chebyshev.sum_vonMangoldt_div_le`, {forward}`Chebyshev.log_sub_le_sum_vonMangoldt_div`,
+  {forward}`Chebyshev.abs_sum_vonMangoldt_div_sub_log_le`,
+  {forward}`Chebyshev.isBigO_sum_vonMangoldt_div_sub_log`: Mertens' first theorem in von Mangoldt
+  form.
+* {forward}`Chebyshev.sum_primesLE_log_div_le`,
+  {forward}`Chebyshev.log_sub_le_sum_primesLE_log_div`,
+  {forward}`Chebyshev.abs_sum_primesLE_log_div_sub_log_le`,
+  {forward}`Chebyshev.abs_sum_primesLE_log_div_sub_log_natCast_le`,
+  {forward}`Chebyshev.isBigO_sum_primesLE_log_div_sub_log`: Mertens' first theorem on
+  {name}`Nat.primesLE`.
+* {forward}`Chebyshev.sum_primesLE_inv_le`: the crude bound
+  $`\sum_{p \le x} 1 / p \le (\log x + \log 4 + 4) / \log 2` for $`x \ge 1`.
+* {forward}`Chebyshev.sum_primesLE_log_div_sub_filter_lt_le`,
+  {forward}`Chebyshev.abs_sum_primesLE_filter_lt_log_div_sub_log_le`,
+  {forward}`Chebyshev.abs_sum_primesBelow_log_div_sub_log_le`,
+  {forward}`Chebyshev.isBigO_sum_primesLE_filter_lt_log_div_sub_log`: strict-cutoff comparison and
+  Mertens' first theorem for $`p < x` and {forward_lean}`Nat.primesBelow n`.
+* {forward}`Chebyshev.abs_sum_primesLE_filter_gt_log_div_sub_log_div_le`: interval Mertens estimate
+  on $`(y, x]`.
+* {forward}`Chebyshev.tendsto_sum_primesLE_log_div_atTop`,
+  {forward}`Chebyshev.not_summable_prime_log_div`,
+  {forward}`Chebyshev.not_summable_prime_log_div_ge`,
+  {forward}`Chebyshev.not_summable_prime_log_div_gt`, {forward}`Nat.Primes.not_summable_log_div`:
+  divergence of the logarithmic prime sum and non-summability of the full series and its tails.
+* {forward}`Chebyshev.exists_abs_sum_primesLE_one_div_sub_log_log_sub_le`: Mertens' second theorem,
+  $`\sum_{p \le x} 1 / p = \log \log x + B + O(1 / \log x)` with an explicit uniform error on
+  $`x \ge 2`.
+* {forward}`Chebyshev.exists_abs_sum_vonMangoldt_div_mul_log_sub_log_log_sub_le`: Mertens' second
+  theorem in von Mangoldt form,
+  $`\sum_{2 \le n \le x} \Lambda(n) / (n \log n) = \log \log x + B' + O(1 / \log x)`.
 
 ## References
 
-* D. Koukoulopoulos, *The Distribution of Prime Numbers*, Theorem 3.4(a), (b) and their proofs,
+* D. Koukoulopoulos, _The Distribution of Prime Numbers_, Theorem 3.4(a), (b) and their proofs,
   pp. 40–41.
-* G. H. Hardy and E. M. Wright, *An Introduction to the Theory of Numbers*, Theorem 425.
+* G. H. Hardy and E. M. Wright, _An Introduction to the Theory of Numbers_, Theorem 425.
 -/
 
 public section
@@ -95,8 +111,8 @@ namespace Chebyshev
 
 /-! ### Floor-replacement bounds and the von Mangoldt sum -/
 
-/-- Upper floor replacement in Chebyshev's identity: `log ⌊x⌋₊! ≤ x ∑_{1 ≤ n ≤ x} Λ(n) / n` for
-every real `x`. -/
+/-- Upper floor replacement in Chebyshev's identity:
+$`\log \lfloor x\rfloor_+! \le x \sum_{1 \le n \le x} \Lambda(n) / n` for every real {lean}`x`. -/
 theorem log_floor_factorial_le_mul_sum_vonMangoldt_div (x : ℝ) :
     Real.log ⌊x⌋₊ ! ≤ x * ∑ n ∈ Ioc 0 ⌊x⌋₊, Λ n / n := by
   rcases lt_or_ge x 0 with hx | hx
@@ -109,7 +125,8 @@ theorem log_floor_factorial_le_mul_sum_vonMangoldt_div (x : ℝ) :
     _ = x * (Λ n / n) := by ring
 
 /-- Lower floor replacement in Chebyshev's identity:
-`x ∑_{1 ≤ n ≤ x} Λ(n) / n - ψ(x) ≤ log ⌊x⌋₊!` for every real `x`. -/
+$`x \sum_{1 \le n \le x} \Lambda(n) / n - \psi(x) \le \log \lfloor x\rfloor_+!` for every real
+{lean}`x`. -/
 theorem mul_sum_vonMangoldt_div_sub_psi_le_log_floor_factorial (x : ℝ) :
     x * (∑ n ∈ Ioc 0 ⌊x⌋₊, Λ n / n) - ψ x ≤ Real.log ⌊x⌋₊ ! := by
   rw [log_floor_factorial_eq_sum_vonMangoldt, psi, mul_sum, ← sum_sub_distrib]
@@ -118,8 +135,8 @@ theorem mul_sum_vonMangoldt_div_sub_psi_le_log_floor_factorial (x : ℝ) :
     _ ≤ Λ n * (⌊x / n⌋₊ : ℝ) :=
         mul_le_mul_of_nonneg_left (Nat.sub_one_lt_floor (x / n)).le vonMangoldt_nonneg
 
-/-- Explicit upper bound in Mertens' first theorem for `Λ`: for `x ≥ 1`,
-`∑_{1 ≤ n ≤ x} Λ(n) / n ≤ log x + log 4`. -/
+/-- Explicit upper bound in Mertens' first theorem for $`\Lambda`: for $`x \ge 1`,
+$`\sum_{1 \le n \le x} \Lambda(n) / n \le \log x + \log 4`. -/
 theorem sum_vonMangoldt_div_le {x : ℝ} (hx : 1 ≤ x) :
     ∑ n ∈ Ioc 0 ⌊x⌋₊, Λ n / n ≤ Real.log x + Real.log 4 := by
   have hx0 : 0 < x := zero_lt_one.trans_le hx
@@ -130,8 +147,8 @@ theorem sum_vonMangoldt_div_le {x : ℝ} (hx : 1 ≤ x) :
   refine le_of_mul_le_mul_left ?_ hx0
   linarith only [h1, h2, h3, hlog, hx]
 
-/-- Explicit lower bound in Mertens' first theorem for `Λ`: for `x ≥ 0`,
-`log x - 3 / 2 ≤ ∑_{1 ≤ n ≤ x} Λ(n) / n`. -/
+/-- Explicit lower bound in Mertens' first theorem for $`\Lambda`: for $`x \ge 0`,
+$`\log x - 3 / 2 \le \sum_{1 \le n \le x} \Lambda(n) / n`. -/
 theorem log_sub_le_sum_vonMangoldt_div {x : ℝ} (hx : 0 ≤ x) :
     Real.log x - 3 / 2 ≤ ∑ n ∈ Ioc 0 ⌊x⌋₊, Λ n / n := by
   rcases lt_or_ge x 1 with hx1 | hx1
@@ -147,8 +164,8 @@ theorem log_sub_le_sum_vonMangoldt_div {x : ℝ} (hx : 0 ≤ x) :
     refine le_of_mul_le_mul_left ?_ hx0
     nlinarith
 
-/-- **Mertens' first theorem, von Mangoldt form.** For every real `x ≥ 1`,
-`|∑_{1 ≤ n ≤ x} Λ(n) / n - log x| ≤ log 4 + 4`. -/
+/-- *Mertens' first theorem, von Mangoldt form.* For every real $`x \ge 1`,
+$`|\sum_{1 \le n \le x} \Lambda(n) / n - \log x| \le \log 4 + 4`. -/
 theorem abs_sum_vonMangoldt_div_sub_log_le {x : ℝ} (hx : 1 ≤ x) :
     |(∑ n ∈ Ioc 0 ⌊x⌋₊, Λ n / n) - Real.log x| ≤ Real.log 4 + 4 := by
   have hlog4 : 0 ≤ Real.log 4 := Real.log_nonneg (by norm_num)
@@ -156,18 +173,18 @@ theorem abs_sum_vonMangoldt_div_sub_log_le {x : ℝ} (hx : 1 ≤ x) :
   exact ⟨by linarith [sum_vonMangoldt_div_le hx],
     by linarith [log_sub_le_sum_vonMangoldt_div (zero_le_one.trans hx)]⟩
 
-/-- Asymptotic form of Mertens' first theorem for `Λ`:
-`∑_{1 ≤ n ≤ x} Λ(n) / n - log x = O(1)` as `x → ∞`. -/
+/-- Asymptotic form of Mertens' first theorem for $`\Lambda`:
+$`\sum_{1 \le n \le x} \Lambda(n) / n - \log x = O(1)` as $`x \to \infty`. -/
 theorem isBigO_sum_vonMangoldt_div_sub_log :
     (fun x : ℝ ↦ (∑ n ∈ Ioc 0 ⌊x⌋₊, Λ n / n) - Real.log x) =O[atTop] (1 : ℝ → ℝ) := by
   refine IsBigO.of_bound (Real.log 4 + 4) ?_
   filter_upwards [eventually_ge_atTop 1] with x hx
   simpa using abs_sum_vonMangoldt_div_sub_log_le hx
 
-/-! ### Passage from `Λ(n) / n` to primes `Nat.primesLE` -/
+/-! ### Passage from $`\Lambda(n) / n` to primes {name}`Nat.primesLE` -/
 
-/-- Decomposition of the finite von Mangoldt sum `∑_{1 ≤ n ≤ N} Λ(n) / n` into its prime part on
-`Nat.primesLE N` and its higher-prime-power remainder. -/
+/-- Decomposition of the finite von Mangoldt sum $`\sum_{1 \le n \le N} \Lambda(n) / n` into its
+prime part on {lean}`Nat.primesLE N` and its higher-prime-power remainder. -/
 theorem sum_Ioc_vonMangoldt_div_eq_sum_primesLE_add (N : ℕ) :
     ∑ n ∈ Ioc 0 N, Λ n / n =
       (∑ p ∈ Nat.primesLE N, Real.log p / p) +
@@ -180,31 +197,33 @@ theorem sum_Ioc_vonMangoldt_div_eq_sum_primesLE_add (N : ℕ) :
     refine sum_congr rfl fun n _ ↦ ?_
     split_ifs <;> simp
 
-/-- The prime sum `∑_{p ≤ N} log p / p` is at most the von Mangoldt sum `∑_{1 ≤ n ≤ N} Λ(n) / n`. -/
+/-- The prime sum $`\sum_{p \le N} \log p / p` is at most the von Mangoldt sum
+$`\sum_{1 \le n \le N} \Lambda(n) / n`. -/
 theorem sum_primesLE_log_div_le_sum_vonMangoldt_div (N : ℕ) :
     ∑ p ∈ Nat.primesLE N, Real.log p / p ≤ ∑ n ∈ Ioc 0 N, Λ n / n := by
   rw [sum_Ioc_vonMangoldt_div_eq_sum_primesLE_add]
   refine le_add_of_nonneg_right (sum_nonneg fun n _ ↦ ?_)
   exact div_nonneg (by split_ifs <;> simp [vonMangoldt_nonneg]) (Nat.cast_nonneg n)
 
-/-- The difference between the von Mangoldt sum and the prime sum up to `N` is at most `2 log 4`. -/
+/-- The difference between the von Mangoldt sum and the prime sum up to {lean}`N` is at most
+$`2 \log 4`. -/
 theorem sum_vonMangoldt_div_sub_sum_primesLE_log_div_le (N : ℕ) :
     (∑ n ∈ Ioc 0 N, Λ n / n) - ∑ p ∈ Nat.primesLE N, Real.log p / p ≤ 2 * Real.log 4 := by
   rw [sum_Ioc_vonMangoldt_div_eq_sum_primesLE_add, add_sub_cancel_left,
     ← Icc_add_one_left_eq_Ioc, zero_add]
   exact vonMangoldt.sum_Icc_nonprime_div_le_two_mul_log_four N
 
-/-! ### Mertens' first theorem on `Nat.primesLE` -/
+/-! ### Mertens' first theorem on {name}`Nat.primesLE` -/
 
-/-- Explicit upper bound in Mertens' first theorem: for `x ≥ 1`,
-`∑_{p ≤ x} log p / p ≤ log x + log 4 + 4`. -/
+/-- Explicit upper bound in Mertens' first theorem: for $`x \ge 1`,
+$`\sum_{p \le x} \log p / p \le \log x + \log 4 + 4`. -/
 theorem sum_primesLE_log_div_le {x : ℝ} (hx : 1 ≤ x) :
     ∑ p ∈ Nat.primesLE ⌊x⌋₊, Real.log p / p ≤ Real.log x + (Real.log 4 + 4) :=
   (sum_primesLE_log_div_le_sum_vonMangoldt_div ⌊x⌋₊).trans
     ((sum_vonMangoldt_div_le hx).trans (by linarith))
 
-/-- `∑_{p ≤ x} 1 / p ≤ (log x + log 4 + 4) / log 2` for `x ≥ 1`, a crude form of Mertens's first
-theorem. -/
+/-- $`\sum_{p \le x} 1 / p \le (\log x + \log 4 + 4) / \log 2` for $`x \ge 1`, a crude form of
+Mertens's first theorem. -/
 theorem sum_primesLE_inv_le {x : ℝ} (hx : 1 ≤ x) :
     ∑ p ∈ Nat.primesLE ⌊x⌋₊, (p : ℝ)⁻¹ ≤ (Real.log x + (Real.log 4 + 4)) / Real.log 2 := by
   have hlog2 : 0 < Real.log 2 := Real.log_pos one_lt_two
@@ -216,22 +235,22 @@ theorem sum_primesLE_inv_le {x : ℝ} (hx : 1 ≤ x) :
   exact div_le_div_of_nonneg_right
     (Real.log_le_log two_pos (by exact_mod_cast hp.two_le)) hp0.le
 
-/-- Explicit lower bound in Mertens' first theorem: for `x ≥ 0`,
-`log x - (2 log 4 + 3 / 2) ≤ ∑_{p ≤ x} log p / p`. -/
+/-- Explicit lower bound in Mertens' first theorem: for $`x \ge 0`,
+$`\log x - (2 \log 4 + 3 / 2) \le \sum_{p \le x} \log p / p`. -/
 theorem log_sub_le_sum_primesLE_log_div {x : ℝ} (hx : 0 ≤ x) :
     Real.log x - (2 * Real.log 4 + 3 / 2) ≤ ∑ p ∈ Nat.primesLE ⌊x⌋₊, Real.log p / p := by
   linarith [log_sub_le_sum_vonMangoldt_div hx, sum_vonMangoldt_div_sub_sum_primesLE_log_div_le ⌊x⌋₊]
 
-/-- **Mertens' first theorem.** For every real `x ≥ 1`,
-`|∑_{p ≤ x} log p / p - log x| ≤ log 4 + 4`. -/
+/-- *Mertens' first theorem.* For every real $`x \ge 1`,
+$`|\sum_{p \le x} \log p / p - \log x| \le \log 4 + 4`. -/
 theorem abs_sum_primesLE_log_div_sub_log_le {x : ℝ} (hx : 1 ≤ x) :
     |(∑ p ∈ Nat.primesLE ⌊x⌋₊, Real.log p / p) - Real.log x| ≤ Real.log 4 + 4 := by
   rw [abs_sub_le_iff]
   exact ⟨by linarith [sum_primesLE_log_div_le hx],
     by linarith [log_sub_le_sum_primesLE_log_div (zero_le_one.trans hx), Real.log_four_le_two]⟩
 
-/-- Natural-cutoff form of Mertens' first theorem: for every `n : ℕ`,
-`|∑_{p ≤ n} log p / p - log n| ≤ log 4 + 4`. -/
+/-- Natural-cutoff form of Mertens' first theorem: for every $`n : \mathbb{N}`,
+$`|\sum_{p \le n} \log p / p - \log n| \le \log 4 + 4`. -/
 theorem abs_sum_primesLE_log_div_sub_log_natCast_le (n : ℕ) :
     |(∑ p ∈ Nat.primesLE n, Real.log p / p) - Real.log n| ≤ Real.log 4 + 4 := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -241,8 +260,8 @@ theorem abs_sum_primesLE_log_div_sub_log_natCast_le (n : ℕ) :
   · simpa [Nat.floor_natCast] using
       abs_sum_primesLE_log_div_sub_log_le (x := n) (mod_cast Nat.one_le_iff_ne_zero.mpr hn)
 
-/-- Asymptotic form of Mertens' first theorem on `Nat.primesLE`:
-`∑_{p ≤ x} log p / p - log x = O(1)` as `x → ∞`. -/
+/-- Asymptotic form of Mertens' first theorem on {name}`Nat.primesLE`:
+$`\sum_{p \le x} \log p / p - \log x = O(1)` as $`x \to \infty`. -/
 theorem isBigO_sum_primesLE_log_div_sub_log :
     (fun x : ℝ ↦ (∑ p ∈ Nat.primesLE ⌊x⌋₊, Real.log p / p) - Real.log x) =O[atTop]
       (1 : ℝ → ℝ) := by
@@ -250,9 +269,9 @@ theorem isBigO_sum_primesLE_log_div_sub_log :
   filter_upwards [eventually_ge_atTop 1] with x hx
   simpa using abs_sum_primesLE_log_div_sub_log_le hx
 
-/-! ### Strict prime cutoffs `p < x`, `Nat.primesBelow`, and intervals `(y, x]` -/
+/-! ### Strict prime cutoffs $`p < x`, {name}`Nat.primesBelow`, and intervals $`(y, x]` -/
 
-/-- Replacing the inclusive cutoff `p ≤ x` by the strict cutoff `p < x` does not increase the
+/-- Replacing the inclusive cutoff $`p \le x` by the strict cutoff $`p < x` does not increase the
 logarithmic prime sum. -/
 theorem sum_primesLE_filter_lt_log_div_le (x : ℝ) :
     ∑ p ∈ (Nat.primesLE ⌊x⌋₊).filter (fun p : ℕ ↦ (p : ℝ) < x), Real.log p / p ≤
@@ -261,8 +280,8 @@ theorem sum_primesLE_filter_lt_log_div_le (x : ℝ) :
     div_nonneg (Real.log_nonneg (mod_cast (Nat.prime_of_mem_primesLE hp).one_lt.le))
       (Nat.cast_nonneg p)
 
-/-- Changing from the inclusive cutoff `p ≤ x` to the strict cutoff `p < x` removes at most a
-single prime at `x`, costing at most `log x / x` for `x ≥ 1`. -/
+/-- Changing from the inclusive cutoff $`p \le x` to the strict cutoff $`p < x` removes at most a
+single prime at {lean}`x`, costing at most $`\log x / x` for $`x \ge 1`. -/
 theorem sum_primesLE_log_div_sub_filter_lt_le {x : ℝ} (hx : 1 ≤ x) :
     (∑ p ∈ Nat.primesLE ⌊x⌋₊, Real.log p / p) -
       (∑ p ∈ (Nat.primesLE ⌊x⌋₊).filter (fun p : ℕ ↦ (p : ℝ) < x), Real.log p / p) ≤
@@ -287,15 +306,15 @@ theorem sum_primesLE_log_div_sub_filter_lt_le {x : ℝ} (hx : 1 ≤ x) :
   · rw [filter_eq_empty_iff.mpr fun p hp hp_ge ↦ hmem ⟨p, hp, hp_ge⟩, sum_empty]
     exact div_nonneg (Real.log_nonneg hx) hx0
 
-/-- Explicit upper bound for the strict-cutoff prime sum: for `x ≥ 1`,
-`∑_{p < x} log p / p ≤ log x + log 4 + 4`. -/
+/-- Explicit upper bound for the strict-cutoff prime sum: for $`x \ge 1`,
+$`\sum_{p < x} \log p / p \le \log x + \log 4 + 4`. -/
 theorem sum_primesLE_filter_lt_log_div_le_log_add {x : ℝ} (hx : 1 ≤ x) :
     ∑ p ∈ (Nat.primesLE ⌊x⌋₊).filter (fun p : ℕ ↦ (p : ℝ) < x), Real.log p / p ≤
       Real.log x + (Real.log 4 + 4) :=
   (sum_primesLE_filter_lt_log_div_le x).trans (sum_primesLE_log_div_le hx)
 
-/-- Explicit lower bound for the strict-cutoff prime sum: for `x ≥ 0`,
-`log x - (2 log 4 + 2) ≤ ∑_{p < x} log p / p`. -/
+/-- Explicit lower bound for the strict-cutoff prime sum: for $`x \ge 0`,
+$`\log x - (2 \log 4 + 2) \le \sum_{p < x} \log p / p`. -/
 theorem log_sub_le_sum_primesLE_filter_lt_log_div {x : ℝ} (hx : 0 ≤ x) :
     Real.log x - (2 * Real.log 4 + 2) ≤
       ∑ p ∈ (Nat.primesLE ⌊x⌋₊).filter (fun p : ℕ ↦ (p : ℝ) < x), Real.log p / p := by
@@ -308,8 +327,8 @@ theorem log_sub_le_sum_primesLE_filter_lt_log_div {x : ℝ} (hx : 0 ≤ x) :
   · linarith [log_sub_le_sum_primesLE_log_div hx, sum_primesLE_log_div_sub_filter_lt_le hx1,
       Real.log_div_self_le_half hx]
 
-/-- **Mertens' first theorem, strict cutoff.** For every real `x ≥ 1`,
-`|∑_{p < x} log p / p - log x| ≤ log 4 + 4`. -/
+/-- *Mertens' first theorem, strict cutoff.* For every real $`x \ge 1`,
+$`|\sum_{p < x} \log p / p - \log x| \le \log 4 + 4`. -/
 theorem abs_sum_primesLE_filter_lt_log_div_sub_log_le {x : ℝ} (hx : 1 ≤ x) :
     |(∑ p ∈ (Nat.primesLE ⌊x⌋₊).filter (fun p : ℕ ↦ (p : ℝ) < x), Real.log p / p) - Real.log x| ≤
       Real.log 4 + 4 := by
@@ -318,8 +337,8 @@ theorem abs_sum_primesLE_filter_lt_log_div_sub_log_le {x : ℝ} (hx : 1 ≤ x) :
     by linarith [log_sub_le_sum_primesLE_filter_lt_log_div (zero_le_one.trans hx),
       Real.log_four_le_two]⟩
 
-/-- Strict natural-cutoff form of Mertens' first theorem: for every `n : ℕ`,
-`|∑_{p ∈ Nat.primesBelow n} log p / p - log n| ≤ log 4 + 4`. -/
+/-- Strict natural-cutoff form of Mertens' first theorem: for every $`n : \mathbb{N}`,
+$`|\sum_{p \in \operatorname{primesBelow}(n)} \log p / p - \log n| \le \log 4 + 4`. -/
 theorem abs_sum_primesBelow_log_div_sub_log_le (n : ℕ) :
     |(∑ p ∈ Nat.primesBelow n, Real.log p / p) - Real.log n| ≤ Real.log 4 + 4 := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -331,7 +350,7 @@ theorem abs_sum_primesBelow_log_div_sub_log_le (n : ℕ) :
         (mod_cast Nat.one_le_iff_ne_zero.mpr hn)
 
 /-- Asymptotic form of Mertens' first theorem with strict cutoff:
-`∑_{p < x} log p / p - log x = O(1)` as `x → ∞`. -/
+$`\sum_{p < x} \log p / p - \log x = O(1)` as $`x \to \infty`. -/
 theorem isBigO_sum_primesLE_filter_lt_log_div_sub_log :
     (fun x : ℝ ↦
       (∑ p ∈ (Nat.primesLE ⌊x⌋₊).filter (fun p : ℕ ↦ (p : ℝ) < x), Real.log p / p) - Real.log x)
@@ -340,8 +359,8 @@ theorem isBigO_sum_primesLE_filter_lt_log_div_sub_log :
   filter_upwards [eventually_ge_atTop 1] with x hx
   simpa using abs_sum_primesLE_filter_lt_log_div_sub_log_le hx
 
-/-- **Interval form of Mertens' first theorem.** For `1 ≤ y ≤ x`,
-`|∑_{y < p ≤ x} log p / p - log (x / y)| ≤ 2 (log 4 + 4)`. -/
+/-- *Interval form of Mertens' first theorem.* For $`1 \le y \le x`,
+$`|\sum_{y < p \le x} \log p / p - \log (x / y)| \le 2 (\log 4 + 4)`. -/
 theorem abs_sum_primesLE_filter_gt_log_div_sub_log_div_le {y x : ℝ} (hy : 1 ≤ y) (hyx : y ≤ x) :
     |(∑ p ∈ (Nat.primesLE ⌊x⌋₊).filter (fun p : ℕ ↦ y < (p : ℝ)), Real.log p / p) -
         Real.log (x / y)| ≤ 2 * (Real.log 4 + 4) := by
@@ -362,7 +381,8 @@ theorem abs_sum_primesLE_filter_gt_log_div_sub_log_div_le {y x : ℝ} (hy : 1 �
 
 /-! ### Divergence of the logarithmic prime sum and its tails -/
 
-/-- The logarithmic prime sum `∑_{p ≤ x} log p / p` diverges to `+∞` as `x → ∞`. -/
+/-- The logarithmic prime sum $`\sum_{p \le x} \log p / p` diverges to $`+\infty` as
+$`x \to \infty`. -/
 theorem tendsto_sum_primesLE_log_div_atTop :
     Tendsto (fun x : ℝ ↦ ∑ p ∈ Nat.primesLE ⌊x⌋₊, Real.log p / p) atTop atTop := by
   refine tendsto_atTop_mono' atTop ?_
@@ -370,7 +390,7 @@ theorem tendsto_sum_primesLE_log_div_atTop :
   filter_upwards [eventually_ge_atTop 0] with x hx
   simpa [sub_eq_add_neg] using log_sub_le_sum_primesLE_log_div hx
 
-/-- The prime-supported logarithmic series `∑_p log p / p` on `ℕ` is not summable. -/
+/-- The prime-supported logarithmic series $`\sum_p \log p / p` on $`\mathbb{N}` is not summable. -/
 theorem not_summable_prime_log_div :
     ¬Summable (fun n : ℕ ↦ if n.Prime then Real.log n / n else 0) := by
   rw [not_summable_iff_tendsto_nat_atTop_of_nonneg fun n ↦ by split_ifs <;> positivity,
@@ -378,15 +398,15 @@ theorem not_summable_prime_log_div :
   refine (tendsto_sum_primesLE_log_div_atTop.comp tendsto_natCast_atTop_atTop).congr fun n ↦ ?_
   simp [Nat.floor_natCast, Nat.primesLE_eq_filter_range, sum_filter]
 
-/-- For every real `y`, the prime tail `∑_{p ≥ y} log p / p` is not summable, contrasting with the
-`O(1 / y)` summability of `∑_{p ≥ y} log p / p ^ 2`. -/
+/-- For every real {lean}`y`, the prime tail $`\sum_{p \ge y} \log p / p` is not summable,
+contrasting with the $`O(1 / y)` summability of $`\sum_{p \ge y} \log p / p^2`. -/
 theorem not_summable_prime_log_div_ge (y : ℝ) :
     ¬Summable (fun n : ℕ ↦ if n.Prime ∧ y ≤ (n : ℝ) then Real.log n / n else 0) := by
   refine mt (summable_congr_atTop ?_).mp not_summable_prime_log_div
   filter_upwards [tendsto_natCast_atTop_atTop.eventually_ge_atTop y] with n hn
   simp [hn]
 
-/-- For every real `y`, the strict prime tail `∑_{p > y} log p / p` is not summable. -/
+/-- For every real {lean}`y`, the strict prime tail $`\sum_{p > y} \log p / p` is not summable. -/
 theorem not_summable_prime_log_div_gt (y : ℝ) :
     ¬Summable (fun n : ℕ ↦ if n.Prime ∧ y < (n : ℝ) then Real.log n / n else 0) := by
   refine mt (summable_congr_atTop ?_).mp not_summable_prime_log_div
@@ -395,10 +415,12 @@ theorem not_summable_prime_log_div_gt (y : ℝ) :
 
 /-! ### Mertens' second theorem -/
 
-/-- **Mertens' second theorem.** There is a constant `B` such that for every real `x ≥ 2`,
-`|∑_{p ≤ x} 1 / p - log log x - B| ≤ 2 (log 4 + 4) / log x`, the sum running over the primes in
-`Nat.primesLE ⌊x⌋₊`. The constant is `TauCeti.LFunctions.mertensConstant ℚ`
-(`TauCeti.LFunctions.abs_sum_primesLE_one_div_sub_log_log_sub_mertensConstant_le`). -/
+/-- *Mertens' second theorem.* There is a constant $`B` such that for every real $`x \ge 2`,
+$`|\sum_{p \le x} 1 / p - \log \log x - B| \le 2 (\log 4 + 4) / \log x`, the sum running over the
+primes in {name}`Nat.primesLE` of $`\lfloor x \rfloor`. The constant is
+$`\operatorname{mertensConstant}(\mathbb{Q})`
+({name (scope := "TauCeti.NumberTheory.LFunctions.Mertens")}`TauCeti.LFunctions.abs_sum_primesLE_one_div_sub_log_log_sub_mertensConstant_le`).
+-/
 theorem exists_abs_sum_primesLE_one_div_sub_log_log_sub_le :
     ∃ B : ℝ, ∀ x : ℝ, 2 ≤ x →
       |∑ p ∈ Nat.primesLE ⌊x⌋₊, 1 / (p : ℝ) - Real.log (Real.log x) - B| ≤
@@ -418,8 +440,9 @@ theorem exists_abs_sum_primesLE_one_div_sub_log_log_sub_le :
     · exact zero_div _
   simpa only [hdiv, hsum] using hB x hx
 
-/-- **Mertens' second theorem in von Mangoldt form.** There is a constant `B` such that for every
-real `x ≥ 2`, `|∑_{2 ≤ n ≤ x} Λ(n) / (n log n) - log log x - B| ≤ 2 (log 4 + 4) / log x`. -/
+/-- *Mertens' second theorem in von Mangoldt form.* There is a constant $`B` such that for every
+real $`x \ge 2`,
+$`|\sum_{2 \le n \le x} \Lambda(n) / (n \log n) - \log \log x - B| \le 2 (\log 4 + 4) / \log x`. -/
 theorem exists_abs_sum_vonMangoldt_div_mul_log_sub_log_log_sub_le :
     ∃ B : ℝ, ∀ x : ℝ, 2 ≤ x →
       |∑ n ∈ Icc 2 ⌊x⌋₊, Λ n / (n * Real.log n) - Real.log (Real.log x) - B| ≤
@@ -440,7 +463,7 @@ theorem exists_abs_sum_vonMangoldt_div_mul_log_sub_log_log_sub_le :
 
 end Chebyshev
 
-/-- The logarithmic prime series `Σ_p log p / p` over `Nat.Primes` is not summable. -/
+/-- The logarithmic prime series $`\Sigma_p \log p / p` over {name}`Nat.Primes` is not summable. -/
 theorem Nat.Primes.not_summable_log_div :
     ¬Summable (fun p : Nat.Primes ↦ Real.log p / p) :=
   mt (Nat.Primes.summable_iff_summable_ite (fun n : ℕ ↦ Real.log n / n)).mp

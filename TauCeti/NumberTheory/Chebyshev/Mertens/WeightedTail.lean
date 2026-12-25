@@ -8,21 +8,23 @@ module
 public import TauCeti.NumberTheory.Chebyshev.WeightedError
 import Mathlib.NumberTheory.LSeries.WeakPNT
 import TauCeti.NumberTheory.Chebyshev.LogPsiAP
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted Chebyshev tails in Mertens' theorem
 
-`Chebyshev.sum_vonMangoldt_div_eq_log_sub_eulerMascheroniConstant_add`
-gives the main term `log x - γ` using the progression transfer
-`Chebyshev.logPsiAP_eq_mul_log_add_sub_integral` and the evaluation
-`Chebyshev.integral_psi_sub_div_sq`. The endpoint
-and tail bounds then control the difference from that main term.
-`Chebyshev.tendsto_sum_vonMangoldt_div_sub_log` gives the limit `-γ` after subtracting
-`log x`, using Mathlib's `Chebyshev.tendsto_psi_div_atTop`.
+{forward}`Chebyshev.sum_vonMangoldt_div_eq_log_sub_eulerMascheroniConstant_add` gives the main term
+$`\log x - \gamma` using the progression transfer
+{name}`Chebyshev.logPsiAP_eq_mul_log_add_sub_integral` and the evaluation
+{name}`Chebyshev.integral_psi_sub_div_sq`. The endpoint and tail bounds then control the difference
+from that main term. {forward}`Chebyshev.tendsto_sum_vonMangoldt_div_sub_log` gives the limit
+$`-\gamma` after subtracting $`\log x`, using Mathlib's {name}`Chebyshev.tendsto_psi_div_atTop`.
 
 ## References
 
-* O. Ramaré, *Explicit estimates for the summatory function of Λ(n)/n from the one of Λ(n)*,
+* O. Ramaré, _Explicit estimates for the summatory function of Λ(n)/n from the one of Λ(n)_,
   Acta Arith. 159 (2013).
 -/
 
@@ -33,9 +35,9 @@ open scoped Chebyshev Topology
 
 namespace Chebyshev
 
-/-- For positive `x`, the inclusive sum of `Λ(n)/n` up to `x` equals `log x - γ` plus
-the endpoint Chebyshev error divided by `x`, less the integral of that error against
-`dt/t²` above `x`. This is the exact remainder used by Ramaré (2013). -/
+/-- For positive {lean}`x`, the inclusive sum of $`\Lambda(n)/n` up to {lean}`x` equals
+$`\log x - \gamma` plus the endpoint Chebyshev error divided by {lean}`x`, less the integral of that
+error against $`dt/t^2` above {lean}`x`. This is the exact remainder used by Ramaré (2013). -/
 theorem sum_vonMangoldt_div_eq_log_sub_eulerMascheroniConstant_add {x : ℝ} (hx : 0 < x) :
     ∑ n ∈ Ioc 0 ⌊x⌋₊, Λ n / n =
       Real.log x - Real.eulerMascheroniConstant + (ψ x - x) / x -
@@ -44,7 +46,7 @@ theorem sum_vonMangoldt_div_eq_log_sub_eulerMascheroniConstant_add {x : ℝ} (hx
   simp only [logPsiAP_one, psiAP_one, one_mul, integral_psi_sub_div_sq] at heq
   linear_combination heq (integrableOn_psi_sub_div_sq zero_lt_one)
 
-/-- The inclusive sum of `Λ(n)/n` up to `x`, less `log x`, tends to Euler's constant
+/-- The inclusive sum of $`\Lambda(n)/n` up to $`x`, less $`\log x`, tends to Euler's constant
 with a negative sign (the constant in Ramaré's 2013 estimates). -/
 theorem tendsto_sum_vonMangoldt_div_sub_log :
     Tendsto (fun x : ℝ ↦ (∑ n ∈ Ioc 0 ⌊x⌋₊, Λ n / n) - Real.log x) atTop

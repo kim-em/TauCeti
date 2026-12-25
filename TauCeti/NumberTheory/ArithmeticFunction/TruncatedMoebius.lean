@@ -7,12 +7,14 @@ module
 
 public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 
+set_option doc.verso true
+
 /-!
 # Truncated Möbius divisor sums
 
-Convolving the constant-one arithmetic function with `μ` truncated at `X` gives the
+Convolving the constant-one arithmetic function with $`\mu` truncated at $`X` gives the
 coefficients of the product of a Dirichlet series with its finite Möbius mollifier.
-At indices up to `X` this is the full Möbius divisor sum: the unit term survives, but
+At indices up to $`X` this is the full Möbius divisor sum: the unit term survives, but
 all other terms cancel. The truncated coefficients are bounded by the divisor count.
 -/
 
@@ -23,15 +25,15 @@ open scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta
 
 namespace ArithmeticFunction
 
-/-- The arithmetic function `n ↦ ∑_{d ∣ n, d ≤ X} μ(d)`. -/
+/-- The arithmetic function $`n \mapsto \sum_{d \mid n, d \le X} \mu(d)`. -/
 def truncatedMoebiusDivisorSum (X : ℕ) : ArithmeticFunction ℤ :=
   ⟨fun n ↦ ∑ d ∈ n.divisors with d ≤ X, μ d, by simp⟩
 
-/-- The defining sum of `truncatedMoebiusDivisorSum`. -/
+/-- The defining sum of {name}`truncatedMoebiusDivisorSum`. -/
 theorem truncatedMoebiusDivisorSum_apply (X n : ℕ) :
     truncatedMoebiusDivisorSum X n = ∑ d ∈ n.divisors with d ≤ X, μ d := (rfl)
 
-/-- The truncated divisor sum agrees with the convolution unit for indices at most `X`. -/
+/-- The truncated divisor sum agrees with the convolution unit for indices at most {lean}`X`. -/
 theorem truncatedMoebiusDivisorSum_apply_of_le {X n : ℕ} (hn : n ≤ X) :
     truncatedMoebiusDivisorSum X n = (1 : ArithmeticFunction ℤ) n := by
   rw [truncatedMoebiusDivisorSum_apply, filter_true_of_mem fun _ hd ↦ (Nat.divisor_le hd).trans hn]

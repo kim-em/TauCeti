@@ -8,36 +8,46 @@ module
 public import TauCeti.NumberTheory.ArithmeticStatistics.ArithmeticFamily.Basic
 public import Mathlib.Topology.Algebra.Order.Field
 public import Mathlib.Topology.Order.LiminfLimsup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative densities in arithmetic families
 
-For subfamilies `S` and `T` of an arithmetic family, `ratio S T X` is the proportion of the
-members of `T` of height at most `X` that lie in `S`, read as `0` when there are none. The
-upper and lower relative densities are its `limsup` and `liminf` as the real cutoff tends to
-infinity, and `HasDensity S T d` says that the proportion tends to `d`. Statements such as
-"density one" or "half of all squarefree integers" in arithmetic statistics are relative
-densities in this sense, with the reference family `T` named explicitly.
+For subfamilies $`S` and $`T` of an arithmetic family,
+{forward_lean (ns := TauCeti.ArithmeticFamily.HasDensity)}`ratio S T X` is the proportion of the
+members of $`T` of height at most $`X` that lie in $`S`, read as $`0` when there are none. The upper
+and lower relative densities are its $`\limsup` and $`\liminf` as the real cutoff tends to infinity,
+and {forward_lean (ns := TauCeti.ArithmeticFamily.HasDensity)}`HasDensity S T d` says that the
+proportion tends to $`d`. Statements such as "density one" or "half of all squarefree integers" in
+arithmetic statistics are relative densities in this sense, with the reference family $`T` named
+explicitly.
 
 ## Main results
 
-* `hasDensity_iff_lowerDensity_eq_and_upperDensity_eq`,
-  `exists_hasDensity_iff_lowerDensity_eq_upperDensity`: a relative density is the common value
-  of the lower and upper relative densities, and exists exactly when they agree.
-* `HasDensity.sdiff`, `HasDensity.union`: complements and disjoint unions.
-* `hasDensity_iUnion_one`: density one in each of finitely many reference families gives
-  density one in their union.
-* `hasDensity_zero_of_finite`, `HasDensity.congr_finite`: finite sets are negligible in an
-  infinite reference family.
-* `hasDensity_iff_tendsto_ratioLT`: the inclusive and the strict cutoffs give the same
-  densities.
-* `hasDensity_rescale_iff`: rescaling the height by a positive constant does not change
-  densities.
-* `HasDensity.of_eqOn`: a density in `T` is unchanged by a second height that is a positive
-  multiple of the first on `T`.
-* `HasDensity.mul`: relative densities multiply in towers.
-* `hasDensity_inter_one_of_lowerDensity_pos`: a density-one subfamily has density one in every
-  subfamily of positive lower density.
+* {forward (full := TauCeti.ArithmeticFamily.hasDensity_iff_lowerDensity_eq_and_upperDensity_eq)}`hasDensity_iff_lowerDensity_eq_and_upperDensity_eq`,
+  {forward (full := TauCeti.ArithmeticFamily.exists_hasDensity_iff_lowerDensity_eq_upperDensity)}`exists_hasDensity_iff_lowerDensity_eq_upperDensity`:
+  a relative density is the common value of the lower and upper relative densities, and exists
+  exactly when they agree.
+* {forward (full := TauCeti.ArithmeticFamily.HasDensity.sdiff)}`HasDensity.sdiff`,
+  {forward (full := TauCeti.ArithmeticFamily.HasDensity.union)}`HasDensity.union`: complements and
+  disjoint unions.
+* {forward (full := TauCeti.ArithmeticFamily.hasDensity_iUnion_one)}`hasDensity_iUnion_one`: density
+  one in each of finitely many reference families gives density one in their union.
+* {forward (full := TauCeti.ArithmeticFamily.hasDensity_zero_of_finite)}`hasDensity_zero_of_finite`,
+  {forward (full := TauCeti.ArithmeticFamily.HasDensity.congr_finite)}`HasDensity.congr_finite`:
+  finite sets are negligible in an infinite reference family.
+* {forward (full := TauCeti.ArithmeticFamily.hasDensity_iff_tendsto_ratioLT)}`hasDensity_iff_tendsto_ratioLT`:
+  the inclusive and the strict cutoffs give the same densities.
+* {forward (full := TauCeti.ArithmeticFamily.hasDensity_rescale_iff)}`hasDensity_rescale_iff`:
+  rescaling the height by a positive constant does not change densities.
+* {forward (full := TauCeti.ArithmeticFamily.HasDensity.of_eqOn)}`HasDensity.of_eqOn`: a density in
+  $`T` is unchanged by a second height that is a positive multiple of the first on $`T`.
+* {forward (full := TauCeti.ArithmeticFamily.HasDensity.mul)}`HasDensity.mul`: relative densities
+  multiply in towers.
+* {forward (full := TauCeti.ArithmeticFamily.hasDensity_inter_one_of_lowerDensity_pos)}`hasDensity_inter_one_of_lowerDensity_pos`:
+  a density-one subfamily has density one in every subfamily of positive lower density.
 
 ## References
 
@@ -57,28 +67,29 @@ open Filter Topology
 
 variable {ι : Type*} (F : ArithmeticFamily ι)
 
-/-- The proportion of the members of `T` of height at most `X` that lie in `S`, read as `0`
-when `T` has no member of height at most `X`. -/
+/-- The proportion of the members of {lean}`T` of height at most {lean}`X` that lie in {lean}`S`,
+read as $`0` when {lean}`T` has no member of height at most {lean}`X`. -/
 noncomputable def ratio (S T : Set ι) (X : ℝ) : ℝ :=
   (F.count (S ∩ T) X : ℝ) / F.count T X
 
-/-- The proportion of the members of `T` of height less than `X` that lie in `S`, read as `0`
-when `T` has no member of height less than `X`. -/
+/-- The proportion of the members of {lean}`T` of height less than {lean}`X` that lie in {lean}`S`,
+read as $`0` when {lean}`T` has no member of height less than {lean}`X`. -/
 noncomputable def ratioLT (S T : Set ι) (X : ℝ) : ℝ :=
   (F.countLT (S ∩ T) X : ℝ) / F.countLT T X
 
-/-- The upper relative density of `S` in `T`: the `limsup` of the proportion `ratio S T X` as
-the cutoff `X` tends to infinity. -/
+/-- The upper relative density of {lean}`S` in {lean}`T`: the {name}`limsup` of the proportion
+{forward_lean}`ratio S T X` as the cutoff $`X` tends to infinity. -/
 noncomputable def upperDensity (S T : Set ι) : ℝ :=
   limsup (F.ratio S T) atTop
 
-/-- The lower relative density of `S` in `T`: the `liminf` of the proportion `ratio S T X` as
-the cutoff `X` tends to infinity. -/
+/-- The lower relative density of {lean}`S` in {lean}`T`: the {name}`liminf` of the proportion
+{forward_lean}`ratio S T X` as the cutoff $`X` tends to infinity. -/
 noncomputable def lowerDensity (S T : Set ι) : ℝ :=
   liminf (F.ratio S T) atTop
 
-/-- `S` has relative density `d` in `T`: the proportion of the members of `T` of height at
-most `X` that lie in `S` tends to `d` as the cutoff `X` tends to infinity. -/
+/-- {lean}`S` has relative density {lean}`d` in {lean}`T`: the proportion of the members of
+{lean}`T` of height at most $`X` that lie in {lean}`S` tends to {lean}`d` as the cutoff $`X` tends
+to infinity. -/
 def HasDensity (S T : Set ι) (d : ℝ) : Prop :=
   Tendsto (F.ratio S T) atTop (𝓝 d)
 
@@ -92,11 +103,11 @@ theorem ratio_apply (S T : Set ι) (X : ℝ) :
 theorem ratioLT_apply (S T : Set ι) (X : ℝ) :
     F.ratioLT S T X = (F.countLT (S ∩ T) X : ℝ) / F.countLT T X := (rfl)
 
-/-- The upper relative density is the `limsup` of the inclusive proportion. -/
+/-- The upper relative density is the {name}`limsup` of the inclusive proportion. -/
 theorem upperDensity_def (S T : Set ι) :
     F.upperDensity S T = limsup (F.ratio S T) atTop := (rfl)
 
-/-- The lower relative density is the `liminf` of the inclusive proportion. -/
+/-- The lower relative density is the {name}`liminf` of the inclusive proportion. -/
 theorem lowerDensity_def (S T : Set ι) :
     F.lowerDensity S T = liminf (F.ratio S T) atTop := (rfl)
 
@@ -209,12 +220,13 @@ theorem ratio_empty_left (T : Set ι) (X : ℝ) : F.ratio ∅ T X = 0 := by
 theorem ratio_empty_right (S : Set ι) (X : ℝ) : F.ratio S ∅ X = 0 := by
   simp [ratio_apply]
 
-/-- A reference family with a member of height at most `X` has proportion one in itself. -/
+/-- A reference family with a member of height at most {lean}`X` has proportion one in itself. -/
 theorem ratio_self {X : ℝ} (hT : 0 < F.count T X) : F.ratio T T X = 1 := by
   rw [ratio_apply, Set.inter_self]
   exact div_self (by positivity)
 
-/-- The members of `T` lying in `S` are counted by the proportion times the count of `T`. -/
+/-- The members of {lean}`T` lying in {lean}`S` are counted by the proportion times the count of
+{lean}`T`. -/
 theorem ratio_mul_count (S T : Set ι) (X : ℝ) :
     F.ratio S T X * F.count T X = F.count (S ∩ T) X := by
   rw [ratio_apply]
@@ -265,30 +277,34 @@ theorem upperDensity_mono_left (h : S ⊆ S') (T : Set ι) :
   limsup_le_limsup (.of_forall (ratio_mono_left h T))
     (F.isBoundedUnder_ge_ratio S T atTop).isCoboundedUnder_le (F.isBoundedUnder_le_ratio S' T atTop)
 
-/-- The proportion of `S` in `T` only depends on the members of `S` lying in `T`. -/
+/-- The proportion of {lean}`S` in {lean}`T` only depends on the members of {lean}`S` lying in
+{lean}`T`. -/
 @[simp]
 theorem ratio_inter_self_right (S T : Set ι) (X : ℝ) : F.ratio (S ∩ T) T X = F.ratio S T X := by
   rw [ratio_apply, ratio_apply, Set.inter_assoc, Set.inter_self]
 
-/-- The lower relative density of `S` in `T` only depends on the members of `S` lying in `T`. -/
+/-- The lower relative density of {lean}`S` in {lean}`T` only depends on the members of {lean}`S`
+lying in {lean}`T`. -/
 @[simp]
 theorem lowerDensity_inter_self_right (S T : Set ι) :
     F.lowerDensity (S ∩ T) T = F.lowerDensity S T := by
   rw [lowerDensity_def, lowerDensity_def, funext (ratio_inter_self_right (F := F) S T)]
 
-/-- The upper relative density of `S` in `T` only depends on the members of `S` lying in `T`. -/
+/-- The upper relative density of {lean}`S` in {lean}`T` only depends on the members of {lean}`S`
+lying in {lean}`T`. -/
 @[simp]
 theorem upperDensity_inter_self_right (S T : Set ι) :
     F.upperDensity (S ∩ T) T = F.upperDensity S T := by
   rw [upperDensity_def, upperDensity_def, funext (ratio_inter_self_right (F := F) S T)]
 
-/-- The relative density of `S` in `T` only depends on the members of `S` lying in `T`. -/
+/-- The relative density of {lean}`S` in {lean}`T` only depends on the members of {lean}`S` lying in
+{lean}`T`. -/
 @[simp]
 theorem hasDensity_inter_self_right_iff : F.HasDensity (S ∩ T) T d ↔ F.HasDensity S T d := by
   rw [hasDensity_iff_tendsto_ratio, hasDensity_iff_tendsto_ratio,
     funext (ratio_inter_self_right (F := F) S T)]
 
-/-- Within a reference family with a member of height at most `X`, the proportion of the
+/-- Within a reference family with a member of height at most {lean}`X`, the proportion of the
 complement is one minus the proportion. -/
 theorem ratio_sdiff {X : ℝ} (hT : 0 < F.count T X) (S : Set ι) :
     F.ratio (T \ S) T X = 1 - F.ratio S T X := by
@@ -299,8 +315,8 @@ theorem ratio_sdiff {X : ℝ} (hT : 0 < F.count T X) (S : Set ι) :
   push_cast
   ring
 
-/-- The complement of a subfamily of density `d` in a nonempty reference family `T` has
-density `1 - d` in `T`. -/
+/-- The complement of a subfamily of density {lean}`d` in a nonempty reference family {lean}`T` has
+density $`1 - d` in {lean}`T`. -/
 theorem HasDensity.sdiff (hT : T.Nonempty) (h : F.HasDensity S T d) :
     F.HasDensity (T \ S) T (1 - d) :=
   (tendsto_const_nhds.sub h).congr' <|
@@ -394,16 +410,16 @@ theorem hasDensity_iff_tendsto_ratioLT :
 
 /-! ### Rescaling the height -/
 
-/-- If a second height is `c > 0` times the first on `T`, then the proportion in `T` for the
-second height is the proportion for the first at the divided cutoff. -/
+/-- If a second height is $`c > 0` times the first on {lean}`T`, then the proportion in {lean}`T`
+for the second height is the proportion for the first at the divided cutoff. -/
 theorem ratio_eq_ratio_div_of_eqOn {G : ArithmeticFamily ι} {c : ℝ} (hc : 0 < c)
     (h : Set.EqOn G.height (fun i ↦ c * F.height i) T) (S : Set ι) (X : ℝ) :
     G.ratio S T X = F.ratio S T (X / c) := by
   rw [ratio_apply, ratio_apply, F.count_eq_count_div_of_eqOn G hc h,
     F.count_eq_count_div_of_eqOn G hc (h.mono Set.inter_subset_right)]
 
-/-- A relative density in `T` is unchanged by passing to a second height that is `c > 0` times
-the first on `T`. -/
+/-- A relative density in {lean}`T` is unchanged by passing to a second height that is $`c > 0`
+times the first on {lean}`T`. -/
 theorem HasDensity.of_eqOn {G : ArithmeticFamily ι} {c : ℝ} (h : F.HasDensity S T d)
     (hc : 0 < c) (hGF : Set.EqOn G.height (fun i ↦ c * F.height i) T) : G.HasDensity S T d :=
   (h.tendsto.comp (tendsto_id.atTop_div_const hc)).congr fun X ↦
@@ -427,22 +443,24 @@ theorem hasDensity_rescale_iff (c : ℝ) (hc : 0 < c) :
 
 /-! ### Towers and restriction -/
 
-/-- In a tower `T ⊆ U`, the proportion of `U` lying in `S ∩ T` is the product of the
-proportion of `T` lying in `S` and the proportion of `U` lying in `T`. -/
+/-- In a tower $`T \subseteq U`, the proportion of {lean}`U` lying in $`S \cap T` is the product of
+the proportion of {lean}`T` lying in {lean}`S` and the proportion of {lean}`U` lying in {lean}`T`.
+-/
 theorem ratio_mul_ratio (hTU : T ⊆ U) (S : Set ι) (X : ℝ) :
     F.ratio S T X * F.ratio T U X = F.ratio (S ∩ T) U X := by
   rw [ratio_apply T, Set.inter_eq_left.mpr hTU, ← mul_div_assoc, ratio_mul_count, ratio_apply,
     Set.inter_eq_left.mpr (Set.inter_subset_right.trans hTU)]
 
-/-- Relative densities multiply in towers: if `S` has density `α` in `T` and `T ⊆ U` has
-density `β` in `U`, then `S ∩ T` has density `α * β` in `U`. -/
+/-- Relative densities multiply in towers: if {lean}`S` has density {lean}`α` in {lean}`T` and
+$`T \subseteq U` has density {lean}`β` in {lean}`U`, then $`S \cap T` has density
+$`\alpha \cdot \beta` in {lean}`U`. -/
 theorem HasDensity.mul {α β : ℝ} (hTU : T ⊆ U) (hS : F.HasDensity S T α)
     (hT : F.HasDensity T U β) : F.HasDensity (S ∩ T) U (α * β) := by
   rw [hasDensity_iff_tendsto_ratio, ← funext (ratio_mul_ratio hTU S)]
   exact hS.tendsto.mul hT.tendsto
 
-/-- A subfamily `A` of density one in `T` has density one in every subfamily `U ⊆ T` of
-positive lower density in `T`. -/
+/-- A subfamily {lean}`A` of density one in {lean}`T` has density one in every subfamily
+$`U \subseteq T` of positive lower density in {lean}`T`. -/
 theorem hasDensity_inter_one_of_lowerDensity_pos {A : Set ι} (hA : F.HasDensity A T 1)
     (hUT : U ⊆ T) (hU : 0 < F.lowerDensity U T) : F.HasDensity (A ∩ U) U 1 := by
   have hpos : ∀ᶠ X in atTop, F.lowerDensity U T / 2 < F.ratio U T X :=

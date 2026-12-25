@@ -15,53 +15,62 @@ import TauCeti.NumberTheory.Chebotarev.PrimeCounting.Partition
 import TauCeti.NumberTheory.Chebotarev.PrimeCounting.Tower
 import TauCeti.NumberTheory.Chebotarev.TaggedFixedField
 import TauCeti.Topology.Algebra.Order.LiminfLimsup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Chebotarev density theorem, for Chebyshev's `ψ`
+# The Chebotarev density theorem, for Chebyshev's $`\psi`
 
-Let `L / K` be a finite Galois extension of number fields with group `G`, and let `C` be a
-conjugacy class of `G`. This file proves the prime-number-theorem form of Chebotarev's theorem,
+Let $`L / K` be a finite Galois extension of number fields with group $`G`, and let $`C` be a
+conjugacy class of $`G`. This file proves the prime-number-theorem form of Chebotarev's theorem,
 
-```text
+```
 ψ_C(x) = (#C / #G) x + o(x),
 ```
 
-where `ψ_C = frobeniusPsi K L C` sums `log N𝔭` over the prime powers `𝔭 ^ j` of `K` with `𝔭`
-unramified in `L` and `Frob(𝔭) ^ j ∈ C`.
+where $`\psi_C = \operatorname{frobeniusPsi}(K, L, C)` sums $`\log N\mathfrak{p}` over the prime
+powers $`\mathfrak{p}^j` of $`K` with $`\mathfrak{p}` unramified in $`L` and
+$`\operatorname{Frob}(\mathfrak{p})^j \in C`.
 
 The proof is the weighted form of the cyclotomic crossing behind
-`NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet`; in particular, the tagged-class
-crossing follows the proof of `NumberField.Chebotarev.hasDirichletDensity_abelianFrobenius`.
+{name (scope := "TauCeti.NumberTheory.Chebotarev.Density.Chebotarev")}`NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet`;
+in particular, the tagged-class crossing follows the proof of
+{name (scope := "TauCeti.NumberTheory.Chebotarev.Density.Abelian")}`NumberField.Chebotarev.hasDirichletDensity_abelianFrobenius`.
 
-* For abelian `G` and `σ ∈ G` of order `f`, pick an auxiliary prime `q` with `f ^ r ∣ q - 1`
-  and cross with `M = L(μ_q)`, so that `Gal(M/K) ≃ G × (ZMod q)ˣ`. For each tag `τ` with
-  `f ∣ orderOf τ`, the field `E_τ` fixed by `(σ, τ)` has `M` as a `q`-th cyclotomic extension,
-  so the cyclotomic weighted theorem over `E_τ` and the contraction across the cyclic fixed field
-  give `ψ_{(σ, τ)}(x) = x / #Gal(M/K) + o(x)` over `K`. The tagged classes are distinct classes
-  over the class of `σ`, so their `ψ` functions add up to at most `ψ_σ`: for a fixed `q`, the
-  limit in `x` gives `liminf ψ_σ(x) / x ≥ (1 - 2 ^ (-r)) ^ #f.primeFactors / #G`, and only then
-  does `r` grow, giving `liminf ψ_σ(x) / x ≥ 1 / #G`.
-* Summing the cyclotomic weighted theorem over the Galois group of `K(μ₃)/K` and restoring
-  its finitely many ramified primes gives `ψ_K(x) = x + o(x)`. The `ψ` functions of all classes
-  of `Gal(L/K)` account for this total up to `O(log x)`, so their lower bounds saturate the
-  total and each of them is the limit.
-* For a general class `C ∋ σ`, the extension `L / L ^ ⟨σ⟩` is cyclic, and the contraction across
-  the cyclic fixed field carries the abelian result down to `C`.
+* For abelian $`G` and $`\sigma \in G` of order $`f`, pick an auxiliary prime $`q` with
+  $`f^r \mid q - 1` and cross with $`M = L(\mu_q)`, so that
+  $`\operatorname{Gal}(M/K) \simeq G \times (\mathbb{Z}/q\mathbb{Z})^\times`. For each tag $`\tau`
+  with $`f \mid \operatorname{orderOf}(\tau)`, the field $`E_{\tau}` fixed by $`(\sigma, \tau)` has
+  $`M` as a $`q`-th cyclotomic extension, so the cyclotomic weighted theorem over $`E_{\tau}` and
+  the contraction across the cyclic fixed field give
+  $`\psi_{(\sigma, \tau)}(x) = x / \#\operatorname{Gal}(M/K) + o(x)` over $`K`. The tagged classes
+  are distinct classes over the class of $`\sigma`, so their $`\psi` functions add up to at most
+  $`\psi_{\sigma}`: for a fixed $`q`, the limit in $`x` gives
+  $`\liminf \psi_{\sigma}(x) / x \ge (1 - 2^{-r})^{\#\operatorname{primeFactors}(f)} / \#G`, and
+  only then does $`r` grow, giving $`\liminf \psi_{\sigma}(x) / x \ge 1 / \#G`.
+* Summing the cyclotomic weighted theorem over the Galois group of $`K(\mu_3)/K` and restoring its
+  finitely many ramified primes gives $`\psi_K(x) = x + o(x)`. The $`\psi` functions of all classes
+  of $`\operatorname{Gal}(L/K)` account for this total up to $`O(\log x)`, so their lower bounds
+  saturate the total and each of them is the limit.
+* For a general class $`C \ni \sigma`, the extension $`L / L^{\langle \sigma \rangle}` is cyclic,
+  and the contraction across the cyclic fixed field carries the abelian result down to $`C`.
 
 ## Main results
 
-* `NumberField.Chebotarev.frobeniusPsi_asymptotic_of_mul_comm`: for abelian `G` and `σ ∈ G`,
-  `ψ_σ(x) = x / #G + o(x)`.
-* `NumberField.Chebotarev.frobeniusPsi_asymptotic`: for every conjugacy class `C` of `G`,
-  `ψ_C(x) = (#C / #G) x + o(x)`.
-* `NumberField.Chebotarev.tendsto_frobeniusPsi`: the same, as `ψ_C(x) / x → #C / #G`.
+* {forward}`NumberField.Chebotarev.frobeniusPsi_asymptotic_of_mul_comm`: for abelian $`G` and
+  $`\sigma \in G`, $`\psi_{\sigma}(x) = x / \#G + o(x)`.
+* {forward}`NumberField.Chebotarev.frobeniusPsi_asymptotic`: for every conjugacy class $`C` of $`G`,
+  $`\psi_C(x) = (\#C / \#G) x + o(x)`.
+* {forward}`NumberField.Chebotarev.tendsto_frobeniusPsi`: the same, as
+  $`\psi_C(x) / x \to \#C / \#G`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §13.
-* S. Lang, *Algebraic Number Theory*, Chapter XV.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §13.
+* S. Lang, _Algebraic Number Theory_, Chapter XV.
 * H. W. Lenstra Jr. and P. Stevenhagen, "Chebotarëv and his density theorem",
-  *Math. Intelligencer* 18 (1996), 26–37, for the cyclotomic crossing.
+  _Math. Intelligencer_ 18 (1996), 26–37, for the cyclotomic crossing.
 -/
 
 open Asymptotics Filter NumberField TauCeti TauCeti.NumberField.Chebotarev
@@ -156,8 +165,9 @@ private theorem _root_.TauCeti.NumberField.Chebotarev.sum_frobeniusPsi_mk
     open scoped IsMulCommutative in ConjClasses.mk_bijective
   exact Fintype.sum_bijective _ hmk _ _ fun _ ↦ rfl
 
-/-- The prime ideal theorem for `ψ`: summing the cyclotomic weighted theorem over
-`Gal(K(μ₃)/K)` and restoring the finitely many ramified primes gives `ψ_K(x) = x + o(x)`. -/
+/-- The prime ideal theorem for $`\psi`: summing the cyclotomic weighted theorem over
+$`\operatorname{Gal}(K(\mu_3)/K)` and restoring the finitely many ramified primes gives
+$`\psi_K(x) = x + o(x)`. -/
 private theorem _root_.TauCeti.NumberField.Chebotarev.primePsi_univ_asymptotic :
     (fun x : ℝ ↦ primePsi K Set.univ x - x) =o[atTop] fun x : ℝ ↦ x := by
   classical
@@ -176,8 +186,9 @@ private theorem _root_.TauCeti.NumberField.Chebotarev.primePsi_univ_asymptotic :
 
 public section
 
-/-- **Weighted Chebotarev for abelian extensions.** If `Gal(L/K)` is abelian, then for every
-`σ ∈ Gal(L/K)` the Frobenius `ψ` function of `σ` satisfies `ψ_σ(x) = x / #Gal(L/K) + o(x)`. -/
+/-- *Weighted Chebotarev for abelian extensions.* If $`\operatorname{Gal}(L/K)` is abelian, then for
+every $`\sigma \in \operatorname{Gal}(L/K)` the Frobenius $`\psi` function of {lean}`σ` satisfies
+$`\psi_{\sigma}(x) = x / \#\operatorname{Gal}(L/K) + o(x)`. -/
 theorem frobeniusPsi_asymptotic_of_mul_comm (hab : ∀ σ τ : L ≃ₐ[K] L, σ * τ = τ * σ)
     (σ : L ≃ₐ[K] L) :
     (fun x : ℝ ↦ frobeniusPsi K L (ConjClasses.mk σ) x -
@@ -205,9 +216,10 @@ theorem frobeniusPsi_asymptotic_of_mul_comm (hab : ∀ σ τ : L ≃ₐ[K] L, σ
     (tendsto_order.1 htotal).2 (Finset.mem_univ σ)
 
 variable (K L) in
-/-- **The Chebotarev density theorem, for Chebyshev's `ψ`.** For a finite Galois extension `L / K`
-of number fields and a conjugacy class `C` of `Gal(L/K)`, the Frobenius `ψ` function of `C`
-satisfies `ψ_C(x) = (#C / #Gal(L/K)) x + o(x)`. -/
+/-- *The Chebotarev density theorem, for Chebyshev's $`\psi`.* For a finite Galois extension
+$`L / K` of number fields and a conjugacy class {lean}`C` of $`\operatorname{Gal}(L/K)`, the
+Frobenius $`\psi` function of {lean}`C` satisfies
+$`\psi_C(x) = (\#C / \#\operatorname{Gal}(L/K)) x + o(x)`. -/
 theorem frobeniusPsi_asymptotic (C : ConjClasses (L ≃ₐ[K] L)) :
     (fun x : ℝ ↦ frobeniusPsi K L C x -
       (Nat.card C.carrier / Nat.card (L ≃ₐ[K] L) : ℝ) * x) =o[atTop] fun x : ℝ ↦ x := by
@@ -217,9 +229,9 @@ theorem frobeniusPsi_asymptotic (C : ConjClasses (L ≃ₐ[K] L)) :
     σ.fixedField_zpowers_mul_comm σ.toFixedFieldAlgEquiv
 
 variable (K L) in
-/-- **The Chebotarev density theorem, for Chebyshev's `ψ`, as a limit.** For a finite Galois
-extension `L / K` of number fields and a conjugacy class `C` of `Gal(L/K)`,
-`ψ_C(x) / x → #C / #Gal(L/K)`. -/
+/-- *The Chebotarev density theorem, for Chebyshev's $`\psi`, as a limit.* For a finite Galois
+extension $`L / K` of number fields and a conjugacy class {lean}`C` of $`\operatorname{Gal}(L/K)`,
+$`\psi_C(x) / x \to \#C / \#\operatorname{Gal}(L/K)`. -/
 theorem tendsto_frobeniusPsi (C : ConjClasses (L ≃ₐ[K] L)) :
     Tendsto (fun x : ℝ ↦ frobeniusPsi K L C x / x) atTop
       (𝓝 ((Nat.card C.carrier : ℝ) / (Nat.card (L ≃ₐ[K] L) : ℝ))) :=

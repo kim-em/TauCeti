@@ -9,18 +9,20 @@ public import TauCeti.NumberTheory.Chebyshev.ExceptionalMainTerm
 public import TauCeti.NumberTheory.DirichletCharacter.LFunction.Basic
 import TauCeti.NumberTheory.LSeries.Quadratic.RealZero
 
+set_option doc.verso true
+
 /-!
 # Absorbing the square-root error in relative prime counts
 
-Partial summation above `√x` leaves an absolute error of order `√x`, from the lower endpoint
-and the removal of higher prime powers. In the polynomial range `q^8 ≤ x` this error is small
-relative to the logarithmic-integral main term, even with an exceptional real zero. The bound
+Partial summation above $`\sqrt{x}` leaves an absolute error of order $`\sqrt{x}`, from the lower
+endpoint and the removal of higher prime powers. In the polynomial range $`q^8 \le x` this error is
+small relative to the logarithmic-integral main term, even with an exceptional real zero. The bound
 specializes the scalar estimate
-`TauCeti.Real.sqrt_le_mul_exp_neg_sqrt_log_mul_logIntegral_sub_mul_logIntegral_rpow_div_totient`
+{name}`TauCeti.Real.sqrt_le_mul_exp_neg_sqrt_log_mul_logIntegral_sub_mul_logIntegral_rpow_div_totient`
 using the effective inverse-level gap for nonprincipal quadratic Dirichlet characters.
 
 For the depleted main term in relative prime-counting estimates, see P. X. Gallagher,
-*A large sieve density estimate near σ = 1*, Invent. Math. 11 (1970), 329–339, after (29).
+_A large sieve density estimate near σ = 1_, Invent. Math. 11 (1970), 329–339, after (29).
 -/
 
 public section
@@ -29,9 +31,9 @@ open Real
 
 namespace Chebyshev
 
-/-- With an actual quadratic real zero `β ≥ 1/2`, the square-root prime-counting error is
-bounded by an absolute constant times `exp (-√(log x))` times the depleted logarithmic-integral
-main term, for every residue class, once `q^8 ≤ x`. -/
+/-- With an actual quadratic real zero $`\beta \ge 1/2`, the square-root prime-counting error is
+bounded by an absolute constant times $`\exp (-\sqrt{\log x})` times the depleted
+logarithmic-integral main term, for every residue class, once $`q^8 \le x`. -/
 theorem exists_sqrt_le_mul_exp_neg_sqrt_log_mul_logIntegral_sub_mul_logIntegral_rpow_div_totient :
     ∃ C > 0, ∀ {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q), χ.IsQuadratic → χ ≠ 1 →
       ∀ {β : ℝ}, χ.LFunction β = 0 → 1 / 2 ≤ β → ∀ (b : ZMod q) {x : ℝ}, (q : ℝ) ^ 8 ≤ x →

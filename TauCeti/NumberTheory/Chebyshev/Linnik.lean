@@ -11,25 +11,29 @@ public import TauCeti.NumberTheory.Chebyshev.ResidueClass
 import TauCeti.Analysis.SpecialFunctions.Exp.Limits
 import TauCeti.NumberTheory.Chebyshev.ExceptionalMainTerm
 import TauCeti.NumberTheory.PrimeCounting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower bounds for progression counts in Linnik's range
 
-Partial summation on `[√x, x]` transfers a relative estimate for `ψ` in a progression into one
-for `π`, via `Chebyshev.abs_primeCountAP_sub_logIntegral_le_of_psiAP`. The lower endpoint and the
-correction for higher prime powers cost `O(√x)`. A polynomial gap for the exceptional zero makes
-this error small even relative to the depleted logarithmic-integral main term.
+Partial summation on $`[\sqrt{x}, x]` transfers a relative estimate for $`\psi` in a progression
+into one for $`\pi`, via {name}`Chebyshev.abs_primeCountAP_sub_logIntegral_le_of_psiAP`. The lower
+endpoint and the correction for higher prime powers cost $`O(\sqrt{x})`. A polynomial gap for the
+exceptional zero makes this error small even relative to the depleted logarithmic-integral main
+term.
 
 A relative error bound for the prime count gives a lower bound even in a residue class depleted
 by an exceptional zero. An effective gap for that zero then gives a polynomial bound on a cutoff
 containing any prescribed number of primes in the class, uniformly in the modulus.
 
 The relative error has the two-exponential shape of Gallagher's prime number theorem in Linnik's
-range; see P. X. Gallagher, *A large sieve density estimate near σ = 1*, Invent. Math. 11 (1970),
-329–339, §4. Here the relative estimate for `ψ` is an input, not a conclusion.
+range; see P. X. Gallagher, _A large sieve density estimate near σ = 1_, Invent. Math. 11 (1970),
+329–339, §4. Here the relative estimate for $`\psi` is an input, not a conclusion.
 
 The passage from a relative error to a polynomial cutoff follows L. Alpöge's
-`exists_prime_modEq_le_rpow_of_primesRel` in his formalization of the Riemann hypothesis for
+the source's auxiliary lemma in his formalization of the Riemann hypothesis for
 Dirichlet L-functions (2026), https://github.com/leanprover-community/riemann-hypothesis.
 These statements separate its depleted lower bound, gap transfer, and prime cutoff.
 -/
@@ -138,11 +142,11 @@ private theorem linnikDecay_le_of_sqrt_le {q x c t : ℝ} (hq : 1 < q) (hx : 1 �
       (log_pos hq).le
   · nlinarith only [hb, mul_le_mul_of_nonneg_left hs hc]
 
-/-- A relative estimate for `ψ` above `q^L` transfers to one for `π` above `q^(max 8 (2L))`,
-with the same exceptional correction and a decay rate of `min 1 (c/2)`. The new prefactor
-is uniform in the modulus, class and zero. The exceptional coefficient `w` is in `[-1,1]`,
-and a gap of at least `d/q` suffices. For the uncorrected estimate take `w = 0` and `β = 1/2`
-(with `d ≤ 1`). -/
+/-- A relative estimate for $`\psi` above $`q^L` transfers to one for $`\pi` above
+$`q^{\max 8 (2L)}`, with the same exceptional correction and a decay rate of {lean}`min 1 (c/2)`.
+The new prefactor is uniform in the modulus, class and zero. The exceptional coefficient $`w` is in
+$`[-1,1]`, and a gap of at least $`d/q` suffices. For the uncorrected estimate take $`w = 0` and
+$`\beta = 1/2` (with $`d \le 1`). -/
 theorem exists_abs_primeCountAP_sub_logIntegral_le_linnik_of_psiAP
     {C c d : ℝ} (hC : 0 ≤ C) (hc : 0 ≤ c) (hd : 0 < d) (L : ℝ) :
     ∃ C' > (0 : ℝ), ∀ {q : ℕ} (a : ZMod q), 2 ≤ q → ∀ {β w : ℝ},
@@ -206,9 +210,9 @@ theorem exists_abs_primeCountAP_sub_logIntegral_le_linnik_of_psiAP
           (mul_le_mul_of_nonneg_left hexp hK.le) hB)
     _ = _ := by ring
 
-/-- In a progression with a relative prime-counting estimate of Linnik type, the lower bound
-retains the depletion factor `min 1 ((1 - β) * log x)` when the exceptional coefficient is positive.
-Take the coefficient `w = 0` if there is no exceptional zero. -/
+/-- In a progression with a relative prime-counting estimate of Linnik type, the lower bound retains
+the depletion factor {forward_lean}`min 1 ((1 - β) * log x)` when the exceptional coefficient is
+positive. Take the coefficient $`w = 0` if there is no exceptional zero. -/
 theorem exists_primeCountAP_ge_of_relative_error {c C : ℝ} (hc : 0 < c) :
     ∃ L : ℝ, 1 ≤ L ∧ ∀ {q : ℕ} (a : ZMod q) {x β w : ℝ}, 2 ≤ q →
       (q : ℝ) ^ L ≤ x → 2 ≤ x ^ β → w ≤ 1 →
@@ -256,8 +260,8 @@ theorem exists_primeCountAP_ge_of_relative_error {c C : ℝ} (hc : 0 < c) :
     μ * x / (4 * q.totient * log x) = (μ * x / (2 * q.totient * log x)) / 2 := by ring
     _ ≤ _ := by linarith
 
-/-- An effective gap `1 - β ≥ d * q ^ (-s)` in the depleted case gives a
-polynomial lower bound for the progression count. When `w ≤ 0`, the same polynomial lower bound
+/-- An effective gap $`1 - \beta \ge d \cdot q^{-s}` in the depleted case gives a
+polynomial lower bound for the progression count. When $`w \le 0`, the same polynomial lower bound
 follows without a gap hypothesis. -/
 theorem primeCountAP_ge_of_depletion_bound {q : ℕ} (a : ZMod q) {x β w d s : ℝ}
     (hx : 2 ≤ x) (hs : 0 ≤ s)
@@ -311,11 +315,11 @@ theorem primeCountAP_ge_of_depletion_bound {q : ℕ} (a : ZMod q) {x β w d s : 
       · have hφq : (q.totient : ℝ) ≤ q := by exact_mod_cast q.totient_le
         gcongr
 
-/-- A lower bound `c * x / (q ^ A * log x)` above the cutoff `q ^ L` puts any prescribed number
-of primes in the class `a` below a (possibly larger) power `q ^ P` of its modulus. The exponent
-`P` depends only on `A`, `L`, `c` and the number of primes, so a lower bound that is uniform
-over moduli and classes gives a uniform polynomial cutoff; the bound is needed only for the
-classes one cares about. -/
+/-- A lower bound $`c \cdot x / (q^A \cdot \log x)` above the cutoff $`q^L` puts any prescribed
+number of primes in the class $`a` below a (possibly larger) power $`q^P` of its modulus. The
+exponent $`P` depends only on {lean}`A`, {lean}`L`, {lean}`c` and the number of primes, so a lower
+bound that is uniform over moduli and classes gives a uniform polynomial cutoff; the bound is needed
+only for the classes one cares about. -/
 theorem exists_le_primeCountAP_rpow {A L c : ℝ} (hc : 0 < c) (r : ℕ) :
     ∃ P : ℝ, 1 ≤ P ∧ ∀ {q : ℕ} (a : ZMod q), 2 ≤ q →
       (∀ {x : ℝ}, (q : ℝ) ^ L ≤ x → c * x / ((q : ℝ) ^ A * log x) ≤ primeCountAP q a x) →

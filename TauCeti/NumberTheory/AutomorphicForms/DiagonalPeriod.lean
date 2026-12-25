@@ -10,24 +10,28 @@ public import Mathlib.Algebra.GroupWithZero.Action.Defs
 public import TauCeti.Data.Fintype.Fiber
 import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 import Mathlib.Data.ZMod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite diagonal period
 
-For a finite correspondence with two maps `a : S → X` and `b : S → Y`, the diagonal period of
-`f : X × Y → A` is `∑ s, f (a s, b s)`. For a graph, take `a = id`; keeping both maps also
-allows the definite correspondences occurring in explicit reciprocity laws. Only the source
-`S` must be finite, and the coefficient type need only be an additive commutative monoid.
+For a finite correspondence with two maps $`a : S \to X` and $`b : S \to Y`, the diagonal period of
+$`f : X \times Y \to A` is $`\sum_{s} f(a(s), b(s))`. For a graph, take $`a = \operatorname{id}`;
+keeping both maps also allows the definite correspondences occurring in explicit reciprocity laws.
+Only the source $`S` must be finite, and the coefficient type need only be an additive commutative
+monoid.
 
-`TauCeti.diagonalPeriod` is an additive homomorphism, so its additivity and its value at zero
-are supplied by the homomorphism API. The period commutes with additive coefficient maps and
-scalar multiplication, is unchanged by a bijective relabelling of the source, and has a
-nonzero summand whenever it is nonzero. When `X` and `Y` are finite,
-`TauCeti.diagonalPeriod_eq_sum_card_fiber_nsmul` expresses it as a sum over `X × Y`, weighted by
-the cardinalities of the actual fibres. These multiplicities can vanish in positive
+{forward}`TauCeti.diagonalPeriod` is an additive homomorphism, so its additivity and its value at
+zero are supplied by the homomorphism API. The period commutes with additive coefficient maps and
+scalar multiplication, is unchanged by a bijective relabelling of the source, and has a nonzero
+summand whenever it is nonzero. When $`X` and $`Y` are finite,
+{forward}`TauCeti.diagonalPeriod_eq_sum_card_fiber_nsmul` expresses it as a sum over $`X \times Y`,
+weighted by the cardinalities of the actual fibres. These multiplicities can vanish in positive
 characteristic; the period is a sum, with no division by the size of the source.
 
-The fibre formula uses `Function.sum_occCount_nsmul`, the existing regrouping theorem for
+The fibre formula uses {name}`Function.sum_occCount_nsmul`, the existing regrouping theorem for
 finite families. No geometric properties of the correspondence are needed for these formulas.
 
 ## References
@@ -45,12 +49,12 @@ namespace TauCeti
 variable {S X Y A : Type*} [Fintype S] [AddCommMonoid A]
 
 /-- The diagonal period along a finite correspondence, counting every source point. For a graph
-`S → Y`, its two maps are `id` and the graph map. -/
+$`S \to Y`, its two maps are {name}`id` and the graph map. -/
 def diagonalPeriod (a : S → X) (b : S → Y) : (X × Y → A) →+ A :=
   ∑ s, Pi.evalAddMonoidHom (fun _ : X × Y ↦ A) (a s, b s)
 
 /-- The diagonal period is the sum of the values along the two correspondence maps. This
-expansion is kept out of `simp` so that the period's scalar and coefficient identities can
+expansion is kept out of {tactic}`simp` so that the period's scalar and coefficient identities can
 simplify it without expanding the sum. -/
 theorem diagonalPeriod_apply (a : S → X) (b : S → Y) (f : X × Y → A) :
     diagonalPeriod a b f = ∑ s, f (a s, b s) := by

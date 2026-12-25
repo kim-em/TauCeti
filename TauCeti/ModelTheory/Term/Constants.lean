@@ -9,26 +9,31 @@ public import Mathlib.ModelTheory.Semantics
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Data.Set.Finite.Lemmas
 import TauCeti.ModelTheory.Syntax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abstracting constants out of terms
 
-A term of the constant expansion `L[[γ]]` mentions only finitely many of the new constants, so it
-is obtained from a term of `L` by substituting a tuple of constants for its bound positions. In an
-expansion of an `L`-structure, such a term evaluates to the value of the term of `L` at the
+A term of the constant expansion $`L[[\gamma]]` mentions only finitely many of the new constants, so
+it is obtained from a term of $`L` by substituting a tuple of constants for its bound positions. In
+an expansion of an $`L`-structure, such a term evaluates to the value of the term of $`L` at the
 values of the constants.
 
 ## Main results
 
-* `FirstOrder.Language.Term.exists_finite_forall_onTerm_subst_eq`: the constants of a term of
-  `L[[γ]]` lie in a finite set, and the term abstracts over every tuple listing that set.
-* `FirstOrder.Language.Term.exists_onTerm_subst_eq`: every term of `L[[γ]]` without bound
-  positions is obtained from a term of `L` by substituting constants for its bound positions.
-* `FirstOrder.Language.Term.realize_onTerm_subst_con`: the value of such a term in an expansion.
-* `FirstOrder.Language.Term.exists_eq_con_of_isRelational`: over a relational language, a closed
-  term of `L[[γ]]` is a constant.
-* `FirstOrder.Language.coe_con_constantsOn_structure`: in the expansion interpreting each
-  constant `c` as `e c`, the constant `L.con c` is interpreted as `e c`.
+* {forward}`FirstOrder.Language.Term.exists_finite_forall_onTerm_subst_eq`: the constants of a term
+  of $`L[[\gamma]]` lie in a finite set, and the term abstracts over every tuple listing that set.
+* {forward}`FirstOrder.Language.Term.exists_onTerm_subst_eq`: every term of $`L[[\gamma]]` without
+  bound positions is obtained from a term of $`L` by substituting constants for its bound positions.
+* {forward}`FirstOrder.Language.Term.realize_onTerm_subst_con`: the value of such a term in an
+  expansion.
+* {forward}`FirstOrder.Language.Term.exists_eq_con_of_isRelational`: over a relational language, a
+  closed term of $`L[[\gamma]]` is a constant.
+* {forward}`FirstOrder.Language.coe_con_constantsOn_structure`: in the expansion interpreting each
+  constant $`c` as $`e(c)`, the constant {name}`FirstOrder.Language.con` $`c` of $`L` is interpreted
+  as $`e(c)`.
 -/
 
 public section
@@ -39,8 +44,9 @@ namespace FirstOrder.Language
 
 variable {L : Language.{u, v}} {α : Type uα} {γ : Type w}
 
-/-- In the expansion of an `L`-structure interpreting each constant `c` of `constantsOn γ` as
-`e c`, the constant `L.con c` of `L[[γ]]` is interpreted as `e c`. -/
+/-- In the expansion of an {lean}`L`-structure interpreting each constant {lean}`c` of
+{lean}`constantsOn γ` as {lean}`e c`, the constant {lean}`L.con c` of $`L[[\gamma]]` is interpreted
+as {lean}`e c`. -/
 @[simp]
 theorem coe_con_constantsOn_structure {M : Type*} [L.Structure M] (e : γ → M) (c : γ) :
     letI := constantsOn.structure e; (L.con c : M) = e c :=
@@ -50,9 +56,10 @@ theorem coe_con_constantsOn_structure {M : Type*} [L.Structure M] (e : γ → M)
 
 namespace Term
 
-/-- Every term of `L[[γ]]` whose variables are free variables abstracts to a term of `L`: there is
-a finite set of constants such that, at every tuple listing them, the term is obtained from a
-term of `L` by substituting the constants of the tuple for its bound positions. -/
+/-- Every term of $`L[[\gamma]]` whose variables are free variables abstracts to a term of
+{lean}`L`: there is a finite set of constants such that, at every tuple listing them, the term is
+obtained from a term of {lean}`L` by substituting the constants of the tuple for its bound
+positions. -/
 theorem exists_finite_forall_onTerm_subst_eq (t : L[[γ]].Term (α ⊕ Fin 0)) :
     ∃ S : Set γ, S.Finite ∧ ∀ {n : ℕ} (c : Fin n → γ), S ⊆ Set.range c →
       ∃ s : L.Term (α ⊕ Fin n), ((L.lhomWithConstants γ).onTerm s).subst
@@ -84,8 +91,8 @@ theorem exists_finite_forall_onTerm_subst_eq (t : L[[γ]].Term (α ⊕ Fin 0)) :
         exact funext fun i => i.elim0
       | succ l => exact isEmptyElim k
 
-/-- **Terms abstract their constants**: a term of `L[[γ]]` whose variables are free variables is
-obtained from a term of `L` by substituting a tuple of constants for its bound positions. -/
+/-- *Terms abstract their constants*: a term of $`L[[\gamma]]` whose variables are free variables is
+obtained from a term of {lean}`L` by substituting a tuple of constants for its bound positions. -/
 theorem exists_onTerm_subst_eq (t : L[[γ]].Term (α ⊕ Fin 0)) :
     ∃ (n : ℕ) (s : L.Term (α ⊕ Fin n)) (c : Fin n → γ), ((L.lhomWithConstants γ).onTerm s).subst
       (Sum.elim (var ∘ Sum.inl) fun i => (L.con (c i)).term) = t := by
@@ -94,15 +101,16 @@ theorem exists_onTerm_subst_eq (t : L[[γ]].Term (α ⊕ Fin 0)) :
   obtain ⟨s, hs⟩ := hs c hc.ge
   exact ⟨n, s, c, hs⟩
 
-/-- Over a relational language, a term of `L[[γ]]` without variables is one of the constants. -/
+/-- Over a relational language, a term of $`L[[\gamma]]` without variables is one of the constants.
+-/
 theorem exists_eq_con_of_isRelational [L.IsRelational] [IsEmpty α]
     (t : L[[γ]].Term (α ⊕ Fin 0)) : ∃ c, t = (L.con c).term := by
   obtain ⟨n, s, c, rfl⟩ := exists_onTerm_subst_eq t
   obtain ⟨i, rfl⟩ := s.exists_eq_var_inr_of_isRelational
   exact ⟨c i, by simp [LHom.onTerm]⟩
 
-/-- The value of a term of `L` with constants substituted for its bound positions, in an expansion
-of an `L`-structure, is its value at the values of the constants. -/
+/-- The value of a term of {lean}`L` with constants substituted for its bound positions, in an
+expansion of an {lean}`L`-structure, is its value at the values of the constants. -/
 theorem realize_onTerm_subst_con {M : Type*} [L.Structure M]
     [L[[γ]].Structure M] [(L.lhomWithConstants γ).IsExpansionOn M] {n : ℕ}
     (s : L.Term (α ⊕ Fin n)) (c : Fin n → γ) (v : α → M) (xs : Fin 0 → M) :

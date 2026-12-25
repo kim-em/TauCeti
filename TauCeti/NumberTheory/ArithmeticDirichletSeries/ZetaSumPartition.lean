@@ -8,58 +8,68 @@ module
 public import Mathlib.NumberTheory.NumberField.DirichletDensity
 import Mathlib.Algebra.Order.Group.Indicator
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partitioning the partial Dirichlet series over a set of primes
 
-Let `K` be a number field. Mathlib's partial Dirichlet series `NumberField.Set.primeIdealZetaSum`
-sums `𝔑𝔭 ^ (-s)` over a set of nonzero prime ideals of `𝓞 K`, and this file cuts that sum along a
-partition of the primes. The sum is additive along a finite pairwise disjoint union, given
-summability on each piece, and subadditive along an arbitrary union of two sets. For a set `S` of
-primes it also compares the sum over the complement `Sᶜ` with the sum over all primes: deleting a
-summable (for instance finite) `S` never increases the sum, and for finite `S` and `s ≥ 0` it
-lowers it by at most the number of primes deleted.
+Let $`K` be a number field. Mathlib's partial Dirichlet series
+{name}`NumberField.Set.primeIdealZetaSum` sums $`\mathfrak{N}\mathfrak{p}^{-s}` over a set of
+nonzero prime ideals of $`\mathcal{O} K`, and this file cuts that sum along a partition of the
+primes. The sum is additive along a finite pairwise disjoint union, given summability on each piece,
+and subadditive along an arbitrary union of two sets. For a set $`S` of primes it also compares the
+sum over the complement $`S^c` with the sum over all primes: deleting a summable (for instance
+finite) $`S` never increases the sum, and for finite $`S` and $`s \ge 0` it lowers it by at most the
+number of primes deleted.
 
 ## Main results
 
-* `NumberField.Set.primeIdealZetaSum_biUnion_of_pairwiseDisjoint`: given summability on each
-  piece, the sum over a finite pairwise disjoint union is the sum of the sums over the pieces.
-* `NumberField.Set.primeIdealZetaSum_union_le`: the sum over a union is at most the sum of the
-  two sums.
-* `NumberField.Set.primeIdealZetaSum_le_add_symmDiff`: given summability over `T`, the sum over
-  `S` exceeds the sum over `T` by at most the sum over `S ∆ T`.
-* `NumberField.Set.primeIdealZetaSum_compl_le_univ`: deleting a summable set of primes does not
-  increase the sum.
-* `NumberField.Set.primeIdealZetaSum_univ_sub_compl_le_ncard_of_finite`: for `s ≥ 0`, deleting a
-  finite set of primes lowers the sum by at most `S.ncard`.
+* {forward}`NumberField.Set.primeIdealZetaSum_biUnion_of_pairwiseDisjoint`: given summability on
+  each piece, the sum over a finite pairwise disjoint union is the sum of the sums over the pieces.
+* {forward}`NumberField.Set.primeIdealZetaSum_union_le`: the sum over a union is at most the sum of
+  the two sums.
+* {forward}`NumberField.Set.primeIdealZetaSum_le_add_symmDiff`: given summability over $`T`, the sum
+  over $`S` exceeds the sum over $`T` by at most the sum over $`S \mathbin{\Delta} T`.
+* {forward}`NumberField.Set.primeIdealZetaSum_compl_le_univ`: deleting a summable set of primes does
+  not increase the sum.
+* {forward}`NumberField.Set.primeIdealZetaSum_univ_sub_compl_le_ncard_of_finite`: for $`s \ge 0`,
+  deleting a finite set of primes lowers the sum by at most {name}`Set.ncard` of $`S`.
 
 ## Implementation notes
 
-`primeIdealZetaSum S s` is a `tsum`, so it takes the value `0` on a family that is not summable.
-That junk value is not additive along a partition, which is why the disjoint-union identity
-carries a summability hypothesis. Since every term is nonnegative, the series over a set of
-primes diverges as soon as the series over some subset does, so its sum is then read as `0`; this
-is why the subadditivity bound needs no hypothesis at all, and the symmetric-difference bound
-needs summability over `T` only.
+$`\operatorname{primeIdealZetaSum}(S, s)` is a {name}`tsum`, so it takes the value $`0` on a family
+that is not summable. That junk value is not additive along a partition, which is why the
+disjoint-union identity carries a summability hypothesis. Since every term is nonnegative, the
+series over a set of primes diverges as soon as the series over some subset does, so its sum is then
+read as $`0`; this is why the subadditivity bound needs no hypothesis at all, and the
+symmetric-difference bound needs summability over $`T` only.
 
-The same junk value, together with `Set.ncard` being `0` on an infinite set, makes a hypothesis
-on `S` essential to the two complement statements, and both fail without it. Take
-`S = {𝔭₀}ᶜ`, which is itself infinite and whose complement `{𝔭₀}` is a single prime. At `s = 0`
-every term is `1`, so the sum over all primes diverges and is read as `0` while the sum over
-`{𝔭₀}` is `1`: the first bound reads `1 ≤ 0`. At `s = 2` both sums converge while `S.ncard` is
-read as `0`, so the second bound reads `(∑' 𝔭, 𝔑𝔭 ^ (-2)) - 𝔑𝔭₀ ^ (-2) ≤ 0`, whose left-hand
-side is the positive sum over the primes other than `𝔭₀`.
+The same junk value, together with {name}`Set.ncard` being $`0` on an infinite set, makes a
+hypothesis on $`S` essential to the two complement statements, and both fail without it. Take
+$`S = \{\mathfrak{p}_0\}^c`, which is itself infinite and whose complement $`\{\mathfrak{p}_0\}` is
+a single prime. At $`s = 0` every term is $`1`, so the sum over all primes diverges and is read as
+$`0` while the sum over $`\{\mathfrak{p}_0\}` is $`1`: the first bound reads $`1 \le 0`. At $`s = 2`
+both sums converge while {name}`Set.ncard` of $`S` is read as $`0`, so the second bound reads
+$`\left(\sum_{\mathfrak{p}} \mathfrak{N}\mathfrak{p}^{-2}\right) - \mathfrak{N}\mathfrak{p}_0^{-2} \le 0`,
+whose left-hand side is the positive sum over the primes other than $`\mathfrak{p}_0`.
 
 ## References
 
-The corresponding statements for a source-local `primeIdealZetaSum` over `Set (Ideal (𝓞 K))` are
-`primeIdealZetaSum_biUnion_of_pairwiseDisjoint`, `primeIdealZetaSum_union_of_disjoint` and
-`primeIdealZetaSum_le_of_subset` in `CebotarevDensity/Density.lean` of
+The corresponding statements for a source-local analogue of
+{name}`NumberField.Set.primeIdealZetaSum` over sets of ideals of $`\mathcal{O} K` are
+{forward (full := NumberField.Set.primeIdealZetaSum_biUnion_of_pairwiseDisjoint)}`primeIdealZetaSum_biUnion_of_pairwiseDisjoint`,
+the source's lemma on the sum over a disjoint union and the source's lemma on monotonicity of the
+sum along subsets in [CebotarevDensity/Density.lean][Density] of
 [CBirkbeck/chebotarev-density](https://github.com/CBirkbeck/chebotarev-density) (Apache-2.0,
-Birkbeck--Brasca) at commit `8575c9df1ae0a61120ab5c964c7911414254bec7`. Those are gated on `1 < s`;
-the statements here take the weaker hypotheses that each proof actually uses — summability on the
-participating pieces for the disjoint-union identity, summability over `S` or finiteness of `S`
-for the two complement bounds.
+Birkbeck--Brasca) at commit [8575c9df1ae0a61120ab5c964c7911414254bec7][chebotarevdensity-8575c9d].
+Those are gated on $`1 < s`; the statements here take the weaker hypotheses that each proof actually
+uses — summability on the participating pieces for the disjoint-union identity, summability over
+$`S` or finiteness of $`S` for the two complement bounds.
+
+[Density]: https://github.com/CBirkbeck/chebotarev-density/blob/8575c9df1ae0a61120ab5c964c7911414254bec7/CebotarevDensity/Density.lean
+[chebotarevdensity-8575c9d]: https://github.com/CBirkbeck/chebotarev-density/tree/8575c9df1ae0a61120ab5c964c7911414254bec7
 -/
 
 public section
@@ -75,11 +85,11 @@ open NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {S : Set (HeightOneSpectrum (𝓞 K))}
 
-/-- **The sum is additive along a finite disjoint union.** The sum over a finite pairwise
+/-- *The sum is additive along a finite disjoint union.* The sum over a finite pairwise
 disjoint union of sets of primes is the sum of the sums over the pieces.
 
 Summability is asked for on each participating piece rather than on all primes at once: a
-finite union of summable pieces is summable even at an `s` where the full prime series
+finite union of summable pieces is summable even at an {lean}`s` where the full prime series
 diverges, and the identity holds there too. -/
 theorem primeIdealZetaSum_biUnion_of_pairwiseDisjoint {ι : Type*} (t : Finset ι)
     (g : ι → Set (HeightOneSpectrum (𝓞 K))) (hg : (t : Set ι).PairwiseDisjoint g) {s : ℝ}
@@ -92,10 +102,10 @@ theorem primeIdealZetaSum_biUnion_of_pairwiseDisjoint {ι : Type*} (t : Finset �
   exact Summable.tsum_finset_bUnion_disjoint (f := fun 𝔭 : HeightOneSpectrum (𝓞 K) ↦
     (Ideal.absNorm 𝔭.asIdeal : ℝ) ^ (-s)) hg hsum
 
-/-- **The sum is subadditive along a union.** The sum over `S ∪ T` is at most the sum over `S`
-plus the sum over `T`.
+/-- *The sum is subadditive along a union.* The sum over $`S \cup T` is at most the sum over
+{lean}`S` plus the sum over {lean}`T`.
 
-No summability is needed: if the series over `S ∪ T` diverges, its sum is read as `0`. -/
+No summability is needed: if the series over $`S \cup T` diverges, its sum is read as $`0`. -/
 theorem primeIdealZetaSum_union_le (S T : Set (HeightOneSpectrum (𝓞 K))) (s : ℝ) :
     (S ∪ T).primeIdealZetaSum s ≤ S.primeIdealZetaSum s + T.primeIdealZetaSum s := by
   set f := fun 𝔭 : HeightOneSpectrum (𝓞 K) ↦ (Ideal.absNorm 𝔭.asIdeal : ℝ) ^ (-s)
@@ -116,10 +126,12 @@ theorem primeIdealZetaSum_union_le (S T : Set (HeightOneSpectrum (𝓞 K))) (s :
   · rw [tsum_eq_zero_of_not_summable h]
     exact add_nonneg (tsum_nonneg (hf S)) (tsum_nonneg (hf T))
 
-/-- **Changing a set by a small symmetric difference changes the sum by little.** Given
-summability over `T`, the sum over `S` is at most the sum over `T` plus the sum over `S ∆ T`.
+/-- *Changing a set by a small symmetric difference changes the sum by little.* Given summability
+over {lean}`T`, the sum over {lean}`S` is at most the sum over {lean}`T` plus the sum over
+{lean}`S ∆ T`.
 
-No summability over `S ∆ T` is needed: if that series diverges, then so does the one over `S`. -/
+No summability over {lean}`S ∆ T` is needed: if that series diverges, then so does the one over
+{lean}`S`. -/
 theorem primeIdealZetaSum_le_add_symmDiff {S T : Set (HeightOneSpectrum (𝓞 K))} {s : ℝ}
     (hT : Summable fun 𝔭 : T ↦ (Ideal.absNorm 𝔭.val.asIdeal : ℝ) ^ (-s)) :
     S.primeIdealZetaSum s ≤ T.primeIdealZetaSum s + (S ∆ T).primeIdealZetaSum s := by
@@ -141,7 +153,7 @@ theorem primeIdealZetaSum_le_add_symmDiff {S T : Set (HeightOneSpectrum (𝓞 K)
   · rw [primeIdealZetaSum_def S, tsum_eq_zero_of_not_summable hS]
     exact add_nonneg (primeIdealZetaSum_nonneg T s) (primeIdealZetaSum_nonneg _ s)
 
-/-- **Deleting a summable set of primes does not increase the sum.** In particular this applies
+/-- *Deleting a summable set of primes does not increase the sum.* In particular this applies
 to a finite set of primes. -/
 theorem primeIdealZetaSum_compl_le_univ {s : ℝ}
     (hS : Summable fun 𝔭 : S ↦ (Ideal.absNorm 𝔭.val.asIdeal : ℝ) ^ (-s)) :
@@ -152,8 +164,8 @@ theorem primeIdealZetaSum_compl_le_univ {s : ℝ}
   · rw [tsum_eq_zero_of_not_summable hsum]
     exact (tsum_eq_zero_of_not_summable (mt hS.summable_compl_iff.mp hsum)).le
 
-/-- **A finite set of primes costs at most its number.** Deleting a finite set `S` of primes from
-the all-prime sum lowers it by at most `S.ncard`, uniformly in `s ≥ 0`. -/
+/-- *A finite set of primes costs at most its number.* Deleting a finite set {lean}`S` of primes
+from the all-prime sum lowers it by at most {lean}`S.ncard`, uniformly in $`s \ge 0`. -/
 theorem primeIdealZetaSum_univ_sub_compl_le_ncard_of_finite (hS : S.Finite) {s : ℝ} (hs : 0 ≤ s) :
     (Set.univ : Set (HeightOneSpectrum (𝓞 K))).primeIdealZetaSum s - Sᶜ.primeIdealZetaSum s ≤
       S.ncard := by

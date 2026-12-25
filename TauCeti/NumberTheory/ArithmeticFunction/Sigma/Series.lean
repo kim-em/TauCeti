@@ -8,16 +8,18 @@ module
 public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 public import Mathlib.RingTheory.PowerSeries.Basic
 
+set_option doc.verso true
+
 /-!
 # Divisor-sum power series
 
-This file defines the generating series `s_k(q) = ∑_{n ≥ 1} σ_k(n) qⁿ` of the divisor-sum
-function `σ k`.
+This file defines the generating series $`s_k(q) = \sum_{n \ge 1} \sigma_k(n) q^n` of the
+divisor-sum function $`\sigma k`.
 
 ## Main definitions
 
-* `TauCeti.divisorSumSeries k`: the power series over a semiring with `n`-th coefficient
-  `σ k n`.
+* {forward}`TauCeti.divisorSumSeries` of $`k`: the power series over a semiring with $`n`-th
+  coefficient $`\sigma k n`.
 -/
 
 public section
@@ -29,10 +31,11 @@ namespace TauCeti
 
 variable {R : Type*} [Semiring R]
 
-/-- The divisor-sum series `s_k(q) = ∑_{n ≥ 1} σ_k(n) qⁿ` in `R⟦q⟧`, which over any semiring
-equals `∑_{n ≥ 1} nᵏ ∑_{m ≥ 1} q^{nm}`; over a ring this is the expansion of the Lambert series
-`∑_{n ≥ 1} nᵏ qⁿ / (1 - qⁿ)`. Its constant coefficient is `σ_k(0) = 0`. The coefficient
-semiring `R` is implicit, determined by the expected type, as for `PowerSeries.X`. -/
+/-- The divisor-sum series $`s_k(q) = \sum_{n \ge 1} \sigma_k(n) q^n` in $`R[\![q]\!]`, which over
+any semiring equals $`\sum_{n \ge 1} n^k \sum_{m \ge 1} q^{nm}`; over a ring this is the expansion
+of the Lambert series $`\sum_{n \ge 1} n^k q^n / (1 - q^n)`. Its constant coefficient is
+$`\sigma_k(0) = 0`. The coefficient semiring {lean}`R` is implicit, determined by the expected type,
+as for {name}`PowerSeries.X`. -/
 noncomputable def divisorSumSeries (k : ℕ) : R⟦X⟧ :=
   PowerSeries.mk fun n ↦ (σ k n : R)
 

@@ -16,51 +16,57 @@ import TauCeti.Analysis.SpecialFunctions.Trigonometric.Arctan
 import TauCeti.Topology.Order.OrderClosed
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The truncated Perron kernel
 
-Perron's formula recovers a summatory function from a Dirichlet series by integrating `x ^ s / s`
+Perron's formula recovers a summatory function from a Dirichlet series by integrating $`x^s / s`
 up a vertical line.  At finite height the integral is not the sharp step function it approximates,
 and this file makes the finite-height object visible before any estimate is applied to it.
 
-`TauCeti.truncatedPerronKernel x c T` is the value of `(2πi)⁻¹ ∫ x ^ s / s ds` over the segment
-from `c - iT` to `c + iT`.  Parameterizing that segment by `s = c + i t` with `t` real turns
-`ds` into `i dt`, so the `i` in `(2πi)⁻¹` cancels and the visible prefactor is `(2π)⁻¹`; the
-integrand along the segment is `TauCeti.perronIntegrand`.
+{forward_lean}`TauCeti.truncatedPerronKernel x c T` is the value of
+$`(2\pi i)^{-1} \int x^s / s \, ds` over the segment from $`c - iT` to $`c + iT`. Parameterizing
+that segment by $`s = c + i t` with $`t` real turns $`ds` into $`i \, dt`, so the $`i` in
+$`(2\pi i)^{-1}` cancels and the visible prefactor is $`(2\pi)^{-1}`; the integrand along the
+segment is {forward}`TauCeti.perronIntegrand`.
 
-Away from the endpoint the kernel is a smoothed step: it is close to `1` for `x > 1` and close to
-`0` for `x < 1`, with an error that is proved here with the explicit constant `π⁻¹`.  Both
+Away from the endpoint the kernel is a smoothed step: it is close to $`1` for $`x > 1` and close to
+$`0` for $`x < 1`, with an error that is proved here with the explicit constant $`\pi^{-1}`.  Both
 estimates come from moving the segment of integration horizontally, towards the side on which
-`x ^ s` decays; for `x > 1` that move crosses the pole of `x ^ s / s` at the origin, and the
+$`x^s` decays; for $`x > 1` that move crosses the pole of $`x^s / s` at the origin, and the
 residue is what produces the step.
 
 ## Main results
 
-* `TauCeti.truncatedPerronKernel_one`: at `x = 1` the kernel is exactly
-  `π⁻¹ * Real.arctan (T / c)`.
-* `TauCeti.truncatedPerronKernel_one_ne_half`: consequently it is never `1 / 2`, at any finite
-  height.  The value `1 / 2` conventionally attached to the endpoint `x = 1` is only a limit.
-* `TauCeti.tendsto_truncatedPerronKernel_one`: that limit, as the height tends to infinity.
-* `TauCeti.truncatedPerronKernel_im`: the kernel is real, because the integrand takes conjugate
-  values at opposite heights.
-* `TauCeti.norm_truncatedPerronKernel_sub_step_le`: the smoothed-step estimate
-  `‖K x c T - perronStep x‖ ≤ x ^ c / (π * T * |log x|)` for `x ≠ 1`, together with its two halves
-  `TauCeti.norm_truncatedPerronKernel_le_of_lt_one` and
-  `TauCeti.norm_truncatedPerronKernel_sub_one_le_of_one_lt`.
-* `TauCeti.norm_truncatedPerronKernel_one_le` and `TauCeti.norm_perronStep_le_one`: the kernel at
-  the endpoint and the sharp step are each bounded by one in modulus, uniformly in the height.
-* `TauCeti.norm_truncatedPerronKernel_one_sub_half_le`: at the endpoint the kernel differs from
-  the half-weight by at most `1 / 2`, uniformly in the height.
-* `TauCeti.tendsto_truncatedPerronKernel`: consequently the kernel tends to the sharp step
-  `TauCeti.perronStep`, which carries the customary half-weight at the endpoint, as the height
-  tends to infinity, at every positive `x`.
+* {forward}`TauCeti.truncatedPerronKernel_one`: at $`x = 1` the kernel is exactly
+  {forward_lean}`π⁻¹ * Real.arctan (T / c)`.
+* {forward}`TauCeti.truncatedPerronKernel_one_ne_half`: consequently it is never $`1 / 2`, at any
+  finite height. The value $`1 / 2` conventionally attached to the endpoint $`x = 1` is only a
+  limit.
+* {forward}`TauCeti.tendsto_truncatedPerronKernel_one`: that limit, as the height tends to infinity.
+* {forward}`TauCeti.truncatedPerronKernel_im`: the kernel is real, because the integrand takes
+  conjugate values at opposite heights.
+* {forward}`TauCeti.norm_truncatedPerronKernel_sub_step_le`: the smoothed-step estimate
+  $`\|K(x, c, T) - \operatorname{perronStep}(x)\| \le x^c / (\pi T |\log x|)` for $`x \ne 1`,
+  together with its two halves {forward}`TauCeti.norm_truncatedPerronKernel_le_of_lt_one` and
+  {forward}`TauCeti.norm_truncatedPerronKernel_sub_one_le_of_one_lt`.
+* {forward}`TauCeti.norm_truncatedPerronKernel_one_le` and
+  {forward}`TauCeti.norm_perronStep_le_one`: the kernel at the endpoint and the sharp step are each
+  bounded by one in modulus, uniformly in the height.
+* {forward}`TauCeti.norm_truncatedPerronKernel_one_sub_half_le`: at the endpoint the kernel differs
+  from the half-weight by at most $`1 / 2`, uniformly in the height.
+* {forward}`TauCeti.tendsto_truncatedPerronKernel`: consequently the kernel tends to the sharp step
+  {forward}`TauCeti.perronStep`, which carries the customary half-weight at the endpoint, as the
+  height tends to infinity, at every positive $`x`.
 
 ## References
 
-* E. C. Titchmarsh, revised by D. R. Heath-Brown, *The Theory of the Riemann Zeta-Function*,
+* E. C. Titchmarsh, revised by D. R. Heath-Brown, _The Theory of the Riemann Zeta-Function_,
   Lemma 3.12.
-* H. Davenport, *Multiplicative Number Theory*, Chapter 17.
+* H. Davenport, _Multiplicative Number Theory_, Chapter 17.
 -/
 
 public section
@@ -73,22 +79,22 @@ open scoped Real
 
 variable {x c : ℝ}
 
-/-- The integrand of the truncated Perron integral: the value of `s ↦ x ^ s / s` at the point
-`s = c + i t` of the vertical line `Re s = c`. -/
+/-- The integrand of the truncated Perron integral: the value of $`s \mapsto x^s / s` at the point
+$`s = c + i t` of the vertical line $`\operatorname{Re} s = c`. -/
 noncomputable def perronIntegrand (x c t : ℝ) : ℂ :=
   (x : ℂ) ^ ((c : ℂ) + t * I) / ((c : ℂ) + t * I)
 
-/-- At the endpoint `x = 1` the Perron integrand is the reciprocal of the point of the line. -/
+/-- At the endpoint $`x = 1` the Perron integrand is the reciprocal of the point of the line. -/
 @[simp]
 theorem perronIntegrand_one (c t : ℝ) : perronIntegrand 1 c t = ((c : ℂ) + t * I)⁻¹ := by
   rw [perronIntegrand, Complex.ofReal_one, Complex.one_cpow, inv_eq_one_div]
 
-/-- **Defining equation of the Perron integrand.**  Its value at height `t` is `x ^ s / s` for
-`s = c + i t`.  Use this rather than unfolding the definition. -/
+/-- *Defining equation of the Perron integrand.*  Its value at height {lean}`t` is $`x^s / s` for
+$`s = c + i t`.  Use this rather than unfolding the definition. -/
 theorem perronIntegrand_def (x c t : ℝ) :
     perronIntegrand x c t = (x : ℂ) ^ ((c : ℂ) + t * I) / ((c : ℂ) + t * I) := (rfl)
 
-/-- The Perron integrand vanishes at the ratio `0`, on every vertical line and at every height.
+/-- The Perron integrand vanishes at the ratio $`0`, on every vertical line and at every height.
 At the origin this uses the convention that division by zero is zero. -/
 @[simp]
 theorem perronIntegrand_zero (c t : ℝ) : perronIntegrand 0 c t = 0 := by
@@ -97,8 +103,8 @@ theorem perronIntegrand_zero (c t : ℝ) : perronIntegrand 0 c t = 0 := by
   · rw [hline, div_zero]
   · rw [Complex.zero_cpow hline, zero_div]
 
-/-- The modulus of the Perron integrand: the numerator contributes `x ^ c`, independently of the
-height, and the denominator the distance from the origin to `c + i t`. -/
+/-- The modulus of the Perron integrand: the numerator contributes $`x^c`, independently of the
+height, and the denominator the distance from the origin to $`c + i t`. -/
 theorem norm_perronIntegrand (hx : 0 < x) (c t : ℝ) :
     ‖perronIntegrand x c t‖ = x ^ c / Real.sqrt (c ^ 2 + t ^ 2) := by
   rw [perronIntegrand, norm_div, Complex.norm_cpow_eq_rpow_re_of_pos hx,
@@ -115,8 +121,8 @@ theorem continuous_perronIntegrand (hx : x ≠ 0) (hc : c ≠ 0) :
     continuous_iff_continuousAt.2 fun _ => continuousAt_const_cpow (mod_cast hx)
   exact (hcpow.comp hline).div hline fun t => Complex.ofReal_add_mul_I_ne_zero hc t
 
-/-- Differentiation in the nonzero cutoff `x` cancels the denominator of the Perron integrand
-at any nonzero point `s = c + it`, leaving `x ^ (s - 1)`. -/
+/-- Differentiation in the nonzero cutoff {lean}`x` cancels the denominator of the Perron integrand
+at any nonzero point $`s = c + it`, leaving $`x^{s - 1}`. -/
 theorem hasDerivAt_perronIntegrand {t : ℝ} (hx : x ≠ 0) (hs : (c : ℂ) + t * I ≠ 0) :
     HasDerivAt (fun y ↦ perronIntegrand y c t) ((x : ℂ) ^ ((c : ℂ) + t * I - 1)) x := by
   simp_rw [perronIntegrand_def]
@@ -141,15 +147,16 @@ theorem conj_perronIntegrand (hx : 0 ≤ x) (c t : ℝ) :
   rw [perronIntegrand, perronIntegrand, map_div₀, hline, Complex.cpow_conj _ _ harg,
     Complex.conj_ofReal]
 
-/-- The **truncated Perron kernel** of height `T` on the vertical line `Re s = c`: the value of
-`(2πi)⁻¹ ∫ x ^ s / s ds` over the segment from `c - iT` to `c + iT`.
+/-- The *truncated Perron kernel* of height {lean}`T` on the vertical line
+$`\operatorname{Re} s = c`: the value of $`(2\pi i)^{-1} \int x^s / s \, ds` over the segment from
+$`c - iT` to $`c + iT`.
 
-The segment is parameterized by `s = c + i t` for `t` in `[-T, T]`, so `ds = i dt` and the
-visible prefactor is `(2π)⁻¹` rather than `(2πi)⁻¹`. -/
+The segment is parameterized by $`s = c + i t` for $`t` in $`[-T, T]`, so $`ds = i \, dt` and the
+visible prefactor is $`(2\pi)^{-1}` rather than $`(2\pi i)^{-1}`. -/
 noncomputable def truncatedPerronKernel (x c T : ℝ) : ℂ :=
   ((2 * π : ℝ) : ℂ)⁻¹ * ∫ t in -T..T, perronIntegrand x c t
 
-/-- **Defining equation of the truncated Perron kernel.**  Use this rather than unfolding the
+/-- *Defining equation of the truncated Perron kernel.*  Use this rather than unfolding the
 definition. -/
 theorem truncatedPerronKernel_def (x c T : ℝ) :
     truncatedPerronKernel x c T = ((2 * π : ℝ) : ℂ)⁻¹ * ∫ t in -T..T, perronIntegrand x c t :=
@@ -160,7 +167,7 @@ theorem truncatedPerronKernel_def (x c T : ℝ) :
 theorem truncatedPerronKernel_height_zero (x c : ℝ) : truncatedPerronKernel x c 0 = 0 := by
   simp [truncatedPerronKernel]
 
-/-- The truncated Perron kernel vanishes at the ratio `0`, on every vertical line and at every
+/-- The truncated Perron kernel vanishes at the ratio $`0`, on every vertical line and at every
 truncation height. -/
 @[simp]
 theorem truncatedPerronKernel_zero (c T : ℝ) : truncatedPerronKernel 0 c T = 0 := by
@@ -177,9 +184,9 @@ theorem truncatedPerronKernel_im (hx : 0 ≤ x) (c T : ℝ) :
   simp_rw [conj_perronIntegrand hx]
   simp
 
-/-- On the line `Re s = c` off the imaginary axis, the map
-`t ↦ arctan (t / c) - (i / 2) * log (c ^ 2 + t ^ 2)` is a primitive of the Perron integrand at
-`x = 1`; its real part contributes the arctangent and its imaginary part cancels over a symmetric
+/-- On the line $`\operatorname{Re} s = c` off the imaginary axis, the map
+$`t \mapsto \arctan(t / c) - (i / 2) \log(c^2 + t^2)` is a primitive of the Perron integrand at
+$`x = 1`; its real part contributes the arctangent and its imaginary part cancels over a symmetric
 interval. -/
 private theorem hasDerivAt_perronPrimitive (hc : c ≠ 0) (t : ℝ) :
     HasDerivAt
@@ -207,7 +214,7 @@ private theorem hasDerivAt_perronPrimitive (hc : c ≠ 0) (t : ℝ) :
   rw [Complex.I_sq]
   ring
 
-/-- The exact value of the truncated Perron kernel at the endpoint `x = 1`. -/
+/-- The exact value of the truncated Perron kernel at the endpoint $`x = 1`. -/
 theorem truncatedPerronKernel_one (hc : c ≠ 0) (T : ℝ) :
     truncatedPerronKernel 1 c T = (π⁻¹ * Real.arctan (T / c) : ℝ) := by
   have hint : (∫ t in -T..T, perronIntegrand 1 c t)
@@ -222,8 +229,8 @@ theorem truncatedPerronKernel_one (hc : c ≠ 0) (T : ℝ) :
   field_simp
   ring
 
-/-- At any finite height the Perron kernel at the endpoint `x = 1` is not `1 / 2`; the customary
-half-weight there is only the limit `TauCeti.tendsto_truncatedPerronKernel_one`. -/
+/-- At any finite height the Perron kernel at the endpoint $`x = 1` is not $`1 / 2`; the customary
+half-weight there is only the limit {forward}`TauCeti.tendsto_truncatedPerronKernel_one`. -/
 theorem truncatedPerronKernel_one_ne_half (hc : 0 < c) (T : ℝ) :
     truncatedPerronKernel 1 c T ≠ 1 / 2 := by
   rw [truncatedPerronKernel_one hc.ne']
@@ -235,7 +242,7 @@ theorem truncatedPerronKernel_one_ne_half (hc : 0 < c) (T : ℝ) :
   have : π⁻¹ * (π / 2) = 1 / 2 := by field_simp
   simp [this] at hlt
 
-/-- As the height tends to infinity the Perron kernel at the endpoint `x = 1` tends to `1 / 2`. -/
+/-- As the height tends to infinity the Perron kernel at the endpoint $`x = 1` tends to $`1 / 2`. -/
 theorem tendsto_truncatedPerronKernel_one (hc : 0 < c) :
     Tendsto (truncatedPerronKernel 1 c) atTop (𝓝 (1 / 2)) := by
   have harctan : Tendsto (fun T : ℝ => Real.arctan (T / c)) atTop (𝓝 (π / 2)) :=
@@ -252,17 +259,17 @@ theorem tendsto_truncatedPerronKernel_one (hc : 0 < c) :
 /-!
 ### Moving the segment sideways
 
-The estimates below all rest on the same device: the integral of `x ^ s / s` over the boundary of
+The estimates below all rest on the same device: the integral of $`x^s / s` over the boundary of
 a rectangle vanishes when the origin is outside it, so the segment of integration may be pushed
 horizontally at the cost of the two horizontal sides.  The material of this section is the book
-keeping that device needs: the integrand as a function of `s`, its size on horizontal and
-vertical sides, and the integral of `x ^ σ` that bounds a horizontal side.
+keeping that device needs: the integrand as a function of $`s`, its size on horizontal and
+vertical sides, and the integral of $`x^{\sigma}` that bounds a horizontal side.
 -/
 
 variable {T a b : ℝ}
 
-/-- The Perron integrand as a function of the complex variable: `s ↦ x ^ s / s`, of which
-`TauCeti.perronIntegrand` is the restriction to a vertical line. -/
+/-- The Perron integrand as a function of the complex variable: $`s \mapsto x^s / s`, of which
+{name}`TauCeti.perronIntegrand` is the restriction to a vertical line. -/
 private noncomputable def perronFn (x : ℝ) (s : ℂ) : ℂ := (x : ℂ) ^ s / s
 
 private theorem perronIntegrand_eq_perronFn (x c t : ℝ) :
@@ -271,7 +278,7 @@ private theorem perronIntegrand_eq_perronFn (x c t : ℝ) :
 private theorem perronFn_one (s : ℂ) : perronFn 1 s = s⁻¹ := by
   rw [perronFn, Complex.ofReal_one, Complex.one_cpow, inv_eq_one_div]
 
-/-- A point of the horizontal line `Im s = T` is nonzero as soon as `T` is. -/
+/-- A point of the horizontal line $`\operatorname{Im} s = T` is nonzero as soon as {lean}`T` is. -/
 private theorem ofReal_add_mul_I_ne_zero_of_im (hT : T ≠ 0) (σ : ℝ) : (σ : ℂ) + T * I ≠ 0 :=
   fun h => hT (by simpa using congrArg Complex.im h)
 
@@ -313,7 +320,7 @@ private theorem continuous_horizontalLine (T : ℝ) : Continuous fun σ : ℝ =>
 private theorem continuous_verticalLine (c : ℝ) : Continuous fun t : ℝ => (c : ℂ) + t * I :=
   continuous_const.add (Complex.continuous_ofReal.mul continuous_const)
 
-/-- The integral of `σ ↦ x ^ σ` along a horizontal side, in closed form. -/
+/-- The integral of $`\sigma \mapsto x^{\sigma}` along a horizontal side, in closed form. -/
 private theorem integral_rpow_const_base (hx : 0 < x) (hx1 : x ≠ 1) (a b : ℝ) :
     (∫ σ in a..b, x ^ σ) = (x ^ b - x ^ a) / Real.log x := by
   have hlog : Real.log x ≠ 0 := Real.log_ne_zero_of_pos_of_ne_one hx hx1
@@ -324,8 +331,8 @@ private theorem integral_rpow_const_base (hx : 0 < x) (hx1 : x ≠ 1) (a b : ℝ
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun σ _ => hderiv σ)
     ((Real.continuous_const_rpow hx.ne').intervalIntegrable a b), sub_div]
 
-/-- A horizontal side of the rectangle contributes at most `|T|⁻¹` times the integral of
-`x ^ σ`. -/
+/-- A horizontal side of the rectangle contributes at most {lean}`|T|⁻¹` times the integral of
+$`x^{\sigma}`. -/
 private theorem norm_integral_perronFn_horizontal_le (hx : 0 < x) (hT : T ≠ 0) (hab : a ≤ b) :
     ‖∫ σ in a..b, perronFn x ((σ : ℂ) + T * I)‖ ≤ (∫ σ in a..b, x ^ σ) / |T| := by
   rw [← intervalIntegral.integral_div]
@@ -333,7 +340,7 @@ private theorem norm_integral_perronFn_horizontal_le (hx : 0 < x) (hT : T ≠ 0)
     (((Real.continuous_const_rpow hx.ne').div_const _).intervalIntegrable a b)
   simpa using norm_perronFn_le_im hx (s := (σ : ℂ) + T * I) (by simpa using hT)
 
-/-- A vertical side of the rectangle contributes at most its length times `x ^ c / |c|`. -/
+/-- A vertical side of the rectangle contributes at most its length times $`x^c / |c|`. -/
 private theorem norm_integral_perronFn_vertical_le (hx : 0 < x) (hc : c ≠ 0) (hT : 0 ≤ T) :
     ‖∫ t in (-T)..T, perronFn x ((c : ℂ) + t * I)‖ ≤ x ^ c / |c| * (2 * T) := by
   have h := intervalIntegral.norm_integral_le_of_norm_le_const
@@ -345,10 +352,10 @@ private theorem norm_integral_perronFn_vertical_le (hx : 0 < x) (hc : c ≠ 0) (
     ring
   rwa [hlen] at h
 
-/-- **The far side of the rectangle.**  At an abscissa `b` at least as far from the origin as the
-near abscissa `c`, the vertical side is at most `x ^ b / c * (2 * T)`.  Stating the hypothesis as
-`c ≤ |b|` covers both endpoint estimates at once: the far side sits at `b = B` below the endpoint
-and at `b = -B` above it. -/
+/-- *The far side of the rectangle.* At an abscissa {lean}`b` at least as far from the origin as the
+near abscissa {lean}`c`, the vertical side is at most $`x^b / c \cdot (2 \cdot T)`. Stating the
+hypothesis as $`c \le |b|` covers both endpoint estimates at once: the far side sits at $`b = B`
+below the endpoint and at $`b = -B` above it. -/
 private theorem norm_integral_perronFn_vertical_le_of_le_abs (hx : 0 < x) (hc : 0 < c)
     (hT : 0 ≤ T) {b : ℝ}
     (hb : c ≤ |b|) : ‖∫ t in (-T)..T, perronFn x ((b : ℂ) + t * I)‖ ≤ x ^ b / c * (2 * T) := by
@@ -359,8 +366,9 @@ private theorem norm_integral_perronFn_vertical_le_of_le_abs (hx : 0 < x) (hc : 
   refine (norm_integral_perronFn_vertical_le (c := b) hx hb0 hT).trans ?_
   gcongr
 
-/-- The Cauchy–Goursat theorem for the rectangle with horizontal sides at heights `±T` and
-vertical sides at abscissae `a` and `b`, in the parameterization used throughout this file. -/
+/-- The Cauchy–Goursat theorem for the rectangle with horizontal sides at heights $`\pm T` and
+vertical sides at abscissae {lean}`a` and {lean}`b`, in the parameterization used throughout this
+file. -/
 private theorem integral_perronRectangle_eq_zero (f : ℂ → ℂ) (a b T : ℝ)
     (hf : DifferentiableOn ℂ f (Set.uIcc a b ×ℂ Set.uIcc (-T) T)) :
     ((∫ σ in a..b, f ((σ : ℂ) + (-T : ℝ) * I)) - ∫ σ in a..b, f ((σ : ℂ) + (T : ℝ) * I))
@@ -384,12 +392,13 @@ private theorem norm_sub_add_I_mul_le (u v w : ℂ) : ‖u - v + I * w‖ ≤ �
 /-!
 ### Below the endpoint
 
-For `x < 1` the function `x ^ s` decays as `Re s` grows, so the segment may be pushed to the line
-`Re s = B` with `B → ∞`.  The far side then vanishes in the limit and only the two horizontal
-sides survive; each of them is at most `x ^ c / (T * |log x|)`.
+For $`x < 1` the function $`x^s` decays as $`\operatorname{Re} s` grows, so the segment may be
+pushed to the line $`\operatorname{Re} s = B` with $`B \to \infty`. The far side then vanishes in
+the limit and only the two horizontal sides survive; each of them is at most
+$`x^c / (T \cdot |\log x|)`.
 -/
 
-/-- On a rectangle whose abscissae stay to the right of `0` the Perron integrand is holomorphic:
+/-- On a rectangle whose abscissae stay to the right of $`0` the Perron integrand is holomorphic:
 the only singularity is at the origin. -/
 private theorem differentiableOn_perronFn_rectangle (hx : x ≠ 0) (hc : 0 < c) {B : ℝ}
     (hcB : c ≤ B) (T : ℝ) :
@@ -401,9 +410,9 @@ private theorem differentiableOn_perronFn_rectangle (hx : x ≠ 0) (hc : 0 < c) 
   have hpos : 0 < s.re := lt_of_lt_of_le hc hre.1
   exact Complex.ne_zero_of_re_pos hpos
 
-/-- Each horizontal side of the rectangle contributes at most `x ^ c / (T * |log x|)`.  Below the
-endpoint `log x` is negative, so passing from `log x` to `|log x|` also swaps the two powers, and
-the surviving one is the near side `x ^ c`. -/
+/-- Each horizontal side of the rectangle contributes at most $`x^c / (T \cdot |\log x|)`. Below the
+endpoint {lean}`log x` is negative, so passing from {lean}`log x` to $`|\log x|` also swaps the two
+powers, and the surviving one is the near side $`x^c`. -/
 private theorem norm_integral_perronFn_horizontal_le_of_lt_one (hx : 0 < x) (hx1 : x < 1)
     (hT : 0 < T) {B : ℝ} (hcB : c ≤ B) {u : ℝ} (habs : |u| = T) :
     ‖∫ σ in c..B, perronFn x ((σ : ℂ) + u * I)‖ ≤ x ^ c / (T * |Real.log x|) := by
@@ -451,8 +460,8 @@ private theorem norm_integral_perronFn_le_of_lt_one (hx : 0 < x) (hx1 : x < 1) (
   filter_upwards [eventually_ge_atTop c] with B hB
   simpa [div_mul_eq_mul_div, mul_div_assoc] using key B hB
 
-/-- **Below the endpoint the truncated Perron kernel is small.**  For `0 < x < 1` it differs from
-`0` by at most `x ^ c / (π * T * |log x|)`. -/
+/-- *Below the endpoint the truncated Perron kernel is small.*  For $`0 < x < 1` it differs from
+$`0` by at most $`x^c / (\pi \cdot T \cdot |\log x|)`. -/
 theorem norm_truncatedPerronKernel_le_of_lt_one (hx : 0 < x) (hx1 : x < 1) (hc : 0 < c)
     (hT : 0 < T) : ‖truncatedPerronKernel x c T‖ ≤ x ^ c / (π * T * |Real.log x|) := by
   have hL : 0 < |Real.log x| := abs_pos.2 (Real.log_neg hx hx1).ne
@@ -473,15 +482,17 @@ theorem norm_truncatedPerronKernel_le_of_lt_one (hx : 0 < x) (hx1 : x < 1) (hc :
 /-!
 ### Above the endpoint
 
-For `x > 1` the function `x ^ s` decays as `Re s` decreases, so the segment is pushed to the left
-instead.  That move crosses the pole of `x ^ s / s` at the origin.  Rather than invoke a residue
-theorem, the integrand is split as `(x ^ s - 1) / s + 1 / s`: the first summand extends across the
-origin as `dslope`, so Cauchy's theorem applies to it verbatim, and the second is integrated in
-closed form, its four sides contributing the four arctangents that add up to `2 π i`.
+For $`x > 1` the function $`x^s` decays as $`\operatorname{Re} s` decreases, so the segment is
+pushed to the left instead. That move crosses the pole of $`x^s / s` at the origin. Rather than
+invoke a residue theorem, the integrand is split as $`(x^s - 1) / s + 1 / s`: the first summand
+extends across the origin as {name}`dslope`, so Cauchy's theorem applies to it verbatim, and the
+second is integrated in closed form, its four sides contributing the four arctangents that add up to
+$`2 \pi i`.
 -/
 
-/-- The Perron integrand with its pole removed: `s ↦ (x ^ s - 1) / s`, given the value `log x` at
-the origin.  Off the origin it is the difference of the integrands at `x` and at `1`. -/
+/-- The Perron integrand with its pole removed: $`s \mapsto (x^s - 1) / s`, given the value
+{lean}`log x` at the origin. Off the origin it is the difference of the integrands at {lean}`x` and
+at $`1`. -/
 private noncomputable def perronDslope (x : ℝ) : ℂ → ℂ := dslope (fun s : ℂ => (x : ℂ) ^ s) 0
 
 private theorem perronDslope_eq_sub {s : ℂ} (hs : s ≠ 0) :
@@ -502,7 +513,7 @@ private theorem integral_perronDslope_comp (hx : 0 < x) {g : ℝ → ℂ} (hg : 
     (intervalIntegrable_perronFn_comp one_ne_zero hg hg0 u v)]
   exact intervalIntegral.integral_congr fun t _ => perronDslope_eq_sub (hg0 t)
 
-/-- A vertical side contributes `2 arctan (T / c)` to the integral of `1 / s`. -/
+/-- A vertical side contributes {lean}`2 * Real.arctan (T / c)` to the integral of $`1 / s`. -/
 private theorem integral_perronFn_one_vertical (hc : c ≠ 0) (T : ℝ) :
     (∫ t in (-T)..T, perronFn 1 ((c : ℂ) + t * I)) = 2 * Real.arctan (T / c) := by
   have h := truncatedPerronKernel_one hc T
@@ -517,7 +528,7 @@ private theorem integral_perronFn_one_vertical (hc : c ≠ 0) (T : ℝ) :
   field_simp
 
 /-- The two horizontal sides contribute the two remaining arctangents to the integral of
-`1 / s`. -/
+$`1 / s`. -/
 private theorem integral_perronFn_one_horizontal_diff (hT : T ≠ 0) (a b : ℝ) :
     ((∫ σ in a..b, perronFn 1 ((σ : ℂ) + (-T : ℝ) * I))
         - ∫ σ in a..b, perronFn 1 ((σ : ℂ) + (T : ℝ) * I))
@@ -553,8 +564,8 @@ private theorem integral_perronFn_one_horizontal_diff (hT : T ≠ 0) (a b : ℝ)
     (((hcont _ (neg_ne_zero.2 hT)).sub (hcont _ hT)))]
   ring
 
-/-- The horizontal side running from `a` to `c` at height `u ≠ 0` contributes at most
-`x ^ c / (|u| * |log x|)`, provided `1 < x` and `a ≤ c`. -/
+/-- The horizontal side running from {lean}`a` to {lean}`c` at height $`u \ne 0` contributes at most
+$`x^c / (|u| \cdot |\log x|)`, provided $`1 < x` and $`a \le c`. -/
 private theorem norm_integral_perronFn_horizontal_le_of_one_lt (hx1 : 1 < x) {a : ℝ}
     (hac : a ≤ c) {u : ℝ} (hu : u ≠ 0) :
     ‖∫ σ in a..c, perronFn x ((σ : ℂ) + u * I)‖ ≤ x ^ c / (|u| * |Real.log x|) := by
@@ -569,9 +580,9 @@ private theorem norm_integral_perronFn_horizontal_le_of_one_lt (hx1 : 1 < x) {a 
         linarith
     _ = x ^ c / (|u| * Real.log x) := by ring
 
-/-- **The uniform bound behind the truncated Perron estimate.** For every abscissa `B ≥ c`,
-shifting the contour to `Re s = -B` bounds the truncated integral by the horizontal contribution
-plus the far vertical side. The far side is what vanishes as `B → ∞`. -/
+/-- *The uniform bound behind the truncated Perron estimate.* For every abscissa $`B \ge c`,
+shifting the contour to $`\operatorname{Re} s = -B` bounds the truncated integral by the horizontal
+contribution plus the far vertical side. The far side is what vanishes as $`B \to \infty`. -/
 private theorem norm_integral_perronFn_sub_two_pi_le_of_le (hx1 : 1 < x) (hc : 0 < c)
     (hT : 0 < T) {B : ℝ} (hcB : c ≤ B) :
     ‖(∫ t in (-T)..T, perronFn x ((c : ℂ) + t * I)) - 2 * π‖
@@ -624,8 +635,8 @@ private theorem norm_integral_perronFn_sub_two_pi_le_of_one_lt (hx1 : 1 < x) (hc
   simpa [div_mul_eq_mul_div, mul_div_assoc] using
     norm_integral_perronFn_sub_two_pi_le_of_le hx1 hc hT hB
 
-/-- **Above the endpoint the truncated Perron kernel is close to one.**  For `1 < x` it differs
-from `1` by at most `x ^ c / (π * T * |log x|)`. -/
+/-- *Above the endpoint the truncated Perron kernel is close to one.*  For $`1 < x` it differs
+from $`1` by at most $`x^c / (\pi \cdot T \cdot |\log x|)`. -/
 theorem norm_truncatedPerronKernel_sub_one_le_of_one_lt (hx1 : 1 < x) (hc : 0 < c) (hT : 0 < T) :
     ‖truncatedPerronKernel x c T - 1‖ ≤ x ^ c / (π * T * |Real.log x|) := by
   have hL : 0 < |Real.log x| := abs_pos.2 (Real.log_pos hx1).ne'
@@ -652,10 +663,10 @@ theorem norm_truncatedPerronKernel_sub_one_le_of_one_lt (hx1 : 1 < x) (hc : 0 < 
         have hL' : |Real.log x| ≠ 0 := hL.ne'
         field_simp
 
-/-- The sharp step that the truncated Perron kernel approximates: `1` above the endpoint, `0`
-below it, and the customary Perron half-weight `1 / 2` at the endpoint `x = 1`, which is the
-value the kernel tends to there (`TauCeti.tendsto_truncatedPerronKernel_one`) even though it
-never attains it at finite height (`TauCeti.truncatedPerronKernel_one_ne_half`). -/
+/-- The sharp step that the truncated Perron kernel approximates: $`1` above the endpoint, $`0`
+below it, and the customary Perron half-weight $`1 / 2` at the endpoint $`x = 1`, which is the
+value the kernel tends to there ({name}`TauCeti.tendsto_truncatedPerronKernel_one`) even though it
+never attains it at finite height ({name}`TauCeti.truncatedPerronKernel_one_ne_half`). -/
 noncomputable def perronStep (x : ℝ) : ℂ := if 1 < x then 1 else if x = 1 then 1 / 2 else 0
 
 @[simp]
@@ -670,12 +681,12 @@ theorem perronStep_one : perronStep 1 = 1 / 2 := by
 theorem perronStep_of_lt_one (hx : x < 1) : perronStep x = 0 := by
   simp [perronStep, not_lt.2 hx.le, hx.ne]
 
-/-- **The truncated Perron kernel is a smoothed step.**  Away from the endpoint `x = 1` it differs
-from `TauCeti.perronStep` by at most `x ^ c / (π * T * |log x|)`.
+/-- *The truncated Perron kernel is a smoothed step.*  Away from the endpoint $`x = 1` it differs
+from {name}`TauCeti.perronStep` by at most $`x^c / (\pi \cdot T \cdot |\log x|)`.
 
-The endpoint `x = 1` is genuinely excluded: there the error is `|π⁻¹ arctan (T / c) - 1 / 2|`,
-which no bound of this shape controls, and the kernel never attains the half-weight
-(`TauCeti.truncatedPerronKernel_one_ne_half`). -/
+The endpoint $`x = 1` is genuinely excluded: there the error is
+$`|\pi^{-1} \arctan(T / c) - 1 / 2|`, which no bound of this shape controls, and the kernel never
+attains the half-weight ({name}`TauCeti.truncatedPerronKernel_one_ne_half`). -/
 theorem norm_truncatedPerronKernel_sub_step_le (hx : 0 < x) (hx1 : x ≠ 1) (hc : 0 < c)
     (hT : 0 < T) :
     ‖truncatedPerronKernel x c T - perronStep x‖ ≤ x ^ c / (π * T * |Real.log x|) := by
@@ -684,8 +695,8 @@ theorem norm_truncatedPerronKernel_sub_step_le (hx : 0 < x) (hx1 : x ≠ 1) (hc 
   · simpa [perronStep_of_one_lt h] using norm_truncatedPerronKernel_sub_one_le_of_one_lt h hc hT
 
 /-- As the height tends to infinity the truncated Perron kernel tends to the sharp step, at every
-positive `x`; at the endpoint `x = 1` this is the half-weight limit
-`TauCeti.tendsto_truncatedPerronKernel_one`. -/
+positive {lean}`x`; at the endpoint $`x = 1` this is the half-weight limit
+{name}`TauCeti.tendsto_truncatedPerronKernel_one`. -/
 theorem tendsto_truncatedPerronKernel (hx : 0 < x) (hc : 0 < c) :
     Tendsto (truncatedPerronKernel x c) atTop (𝓝 (perronStep x)) := by
   rcases eq_or_ne x 1 with rfl | hx1
@@ -699,8 +710,8 @@ theorem tendsto_truncatedPerronKernel (hx : 0 < x) (hc : 0 < c) :
     Filter.Tendsto.atTop_mul_const hL (Filter.Tendsto.const_mul_atTop Real.pi_pos tendsto_id)
   simpa [div_eq_mul_inv] using hbig.inv_tendsto_atTop.const_mul (x ^ c)
 
-/-- At the endpoint the kernel is `π⁻¹ arctan (T / c)`, so it never exceeds one in modulus,
-uniformly in the height.  This is the index the smoothed-step estimate excludes. -/
+/-- At the endpoint the kernel is {lean}`π⁻¹ * Real.arctan (T / c)`, so it never exceeds one in
+modulus, uniformly in the height. This is the index the smoothed-step estimate excludes. -/
 theorem norm_truncatedPerronKernel_one_le (hc : c ≠ 0) (T : ℝ) :
     ‖truncatedPerronKernel 1 c T‖ ≤ 1 := by
   rw [truncatedPerronKernel_one hc, Complex.norm_real, Real.norm_eq_abs, abs_mul, abs_inv,
@@ -711,9 +722,9 @@ theorem norm_truncatedPerronKernel_one_le (hc : c ≠ 0) (T : ℝ) :
   rw [inv_mul_le_iff₀ hpi]
   linarith
 
-/-- At the endpoint the kernel `π⁻¹ arctan (T / c)` lies in `[0, 1 / 2)` for `c > 0` and `T ≥ 0`,
-so it differs from the half-weight `perronStep 1 = 1 / 2` by at most `1 / 2`, uniformly in the
-height. -/
+/-- At the endpoint the kernel {lean}`π⁻¹ * Real.arctan (T / c)` lies in $`[0, 1 / 2)` for $`c > 0`
+and $`T \ge 0`, so it differs from the half-weight {lean}`perronStep 1 = 1 / 2` by at most $`1 / 2`,
+uniformly in the height. -/
 theorem norm_truncatedPerronKernel_one_sub_half_le (hc : 0 < c) (hT : 0 ≤ T) :
     ‖truncatedPerronKernel 1 c T - 1 / 2‖ ≤ 1 / 2 := by
   have h : truncatedPerronKernel 1 c T - 1 / 2 = ((π⁻¹ * Real.arctan (T / c) - 1 / 2 : ℝ) : ℂ) := by

@@ -10,33 +10,47 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Topology.LocallyConstant.Basic
 public import Mathlib.Topology.UnitInterval
 public import TauCeti.NumberTheory.ArithmeticStatistics.LocalConditions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Congruence weights
 
-A `CongruenceWeight` supplies one unit-interval-valued factor at each place. Its `weight`
-is the Euler product along the localization maps. The predicates `ConvergesTo`,
-`IsLocallyConstantAE`, and `IsAcceptable` express pointwise convergence, local constancy
-off closed null sets, and eventual triviality off prescribed bad loci, respectively.
-Convergence of the Euler product (`ConvergesTo`) holds for every congruence weight: an Euler
-product of factors in `[0, 1]` always converges, possibly to zero
-(`CongruenceWeight.convergesTo_weight`).
+A {forward (full := TauCeti.CongruenceWeight)}`CongruenceWeight` supplies one unit-interval-valued
+factor at each place. Its {forward (full := TauCeti.CongruenceWeight.weight)}`weight` is the Euler
+product along the localization maps. The predicates
+{forward (full := TauCeti.CongruenceWeight.ConvergesTo)}`ConvergesTo`,
+{forward (full := TauCeti.CongruenceWeight.IsLocallyConstantAE)}`IsLocallyConstantAE`, and
+{forward (full := TauCeti.CongruenceWeight.IsAcceptable)}`IsAcceptable` express pointwise
+convergence, local constancy off closed null sets, and eventual triviality off prescribed bad loci,
+respectively. Convergence of the Euler product
+({forward (full := TauCeti.CongruenceWeight.ConvergesTo)}`ConvergesTo`) holds for every congruence
+weight: an Euler product of factors in $`[0, 1]` always converges, possibly to zero
+({forward (full := TauCeti.CongruenceWeight.convergesTo_weight)}`CongruenceWeight.convergesTo_weight`).
 Congruence weights form a commutative monoid by pointwise multiplication of their factors.
-`CongruenceWeight.ConvergesTo.mul` multiplies the limits of convergent weights, and
-`CongruenceWeight.weight_one` computes the Euler product of the unit weight.
-`CongruenceWeight.IsAcceptable.mul`, `CongruenceWeight.IsLocallyConstantAE.mul` and their unit
-cases give closure of acceptability and local constancy under these operations.
+{forward (full := TauCeti.CongruenceWeight.ConvergesTo.mul)}`CongruenceWeight.ConvergesTo.mul`
+multiplies the limits of convergent weights, and
+{forward (full := TauCeti.CongruenceWeight.weight_one)}`CongruenceWeight.weight_one` computes the
+Euler product of the unit weight.
+{forward (full := TauCeti.CongruenceWeight.IsAcceptable.mul)}`CongruenceWeight.IsAcceptable.mul`,
+{forward (full := TauCeti.CongruenceWeight.IsLocallyConstantAE.mul)}`CongruenceWeight.IsLocallyConstantAE.mul`
+and their unit cases give closure of acceptability and local constancy under these operations.
 
-The local mass `CongruenceWeight.localMass` of a factor is its integral against the local
-measure. It lies in `[0, 1]` for a probability measure, and for an acceptable weight with
-measurable factors `1 - localMass` is eventually bounded by the measure of the bad locus
-(`CongruenceWeight.IsAcceptable.eventually_one_sub_localMass_le`). This is the tail estimate
-that makes the Euler product of the local masses converge in the sieves of Bhargava and Shankar.
+The local mass {forward (full := TauCeti.CongruenceWeight.localMass)}`CongruenceWeight.localMass` of
+a factor is its integral against the local measure. It lies in $`[0, 1]` for a probability measure,
+and for an acceptable weight with measurable factors
+{forward_lean (ns := TauCeti.CongruenceWeight.IsAcceptable)}`1 - localMass` is eventually bounded by
+the measure of the bad locus
+({forward (full := TauCeti.CongruenceWeight.IsAcceptable.eventually_one_sub_localMass_le)}`CongruenceWeight.IsAcceptable.eventually_one_sub_localMass_le`).
+This is the tail estimate that makes the Euler product of the local masses converge in the sieves of
+Bhargava and Shankar.
 
-The construction `LocalConditions.indicatorWeight` turns allowed local subsets into local
-factors. The conventions follow Bhargava and Shankar, *Binary quartic forms having bounded
-invariants, and the boundedness of the average rank of elliptic curves*, §2.7
-(arXiv:1006.1002v3).
+The construction
+{forward (full := TauCeti.LocalConditions.indicatorWeight)}`LocalConditions.indicatorWeight` turns
+allowed local subsets into local factors. The conventions follow Bhargava and Shankar, *Binary
+quartic forms having bounded invariants, and the boundedness of the average rank of elliptic
+curves*, §2.7 (arXiv:1006.1002v3).
 -/
 
 public section
@@ -46,7 +60,7 @@ open scoped Topology unitInterval
 
 namespace TauCeti
 
-/-- A presentation by unit-interval-valued local factors for the localization maps `loc`. -/
+/-- A presentation by unit-interval-valued local factors for the localization maps {lean}`loc`. -/
 @[ext] structure CongruenceWeight {ι P : Type*} {X : P → Type*} (loc : (p : P) → ι → X p) where
   /-- The factor on the local space at each place. -/
   factor : (p : P) → X p → I
@@ -57,10 +71,10 @@ namespace CongruenceWeight
 
 variable (w : CongruenceWeight loc)
 
-/-- The Euler product of the evaluated local factors, with Mathlib's `tprod` convention. -/
+/-- The Euler product of the evaluated local factors, with Mathlib's {name}`tprod` convention. -/
 noncomputable def weight (i : ι) : ℝ := ∏' p, (w.factor p (loc p i) : ℝ)
 
-/-- The products of the local factors converge pointwise to `φ`. -/
+/-- The products of the local factors converge pointwise to {lean}`φ`. -/
 def ConvergesTo (φ : ι → ℝ) : Prop :=
   ∀ i, HasProd (fun p ↦ (w.factor p (loc p i) : ℝ)) (φ i)
 
@@ -78,8 +92,8 @@ def IsAcceptable (B : (p : P) → Set (X p)) : Prop :=
 @[simp] theorem weight_apply (i : ι) :
     w.weight i = ∏' p, (w.factor p (loc p i) : ℝ) := (rfl)
 
-/-- Pointwise convergence is equivalent to a `HasProd` at each global point.
-This is not a simp lemma so that convergence remains packaged as `ConvergesTo`. -/
+/-- Pointwise convergence is equivalent to a {name}`HasProd` at each global point.
+This is not a simp lemma so that convergence remains packaged as {name}`ConvergesTo`. -/
 theorem convergesTo_iff (φ : ι → ℝ) :
     w.ConvergesTo φ ↔ ∀ i, HasProd (fun p ↦ (w.factor p (loc p i) : ℝ)) (φ i) :=
   (Iff.rfl)
@@ -90,20 +104,21 @@ theorem weight_eq_of_convergesTo {φ : ι → ℝ} (h : w.ConvergesTo φ) (i : �
   exact (h i).tprod_eq
 
 /-- Local constancy is tested on neighborhoods away from closed null sets.
-This is not a simp lemma so that local constancy remains packaged as `IsLocallyConstantAE`. -/
+This is not a simp lemma so that local constancy remains packaged as {name}`IsLocallyConstantAE`. -/
 theorem isLocallyConstantAE_iff [∀ p, TopologicalSpace (X p)]
     [∀ p, MeasurableSpace (X p)] (μ : (p : P) → Measure (X p)) :
     w.IsLocallyConstantAE μ ↔ ∀ p, ∃ S : Set (X p), IsClosed S ∧ μ p S = 0 ∧
       ∀ x ∉ S, ∀ᶠ y in 𝓝 x, w.factor p y = w.factor p x :=
   (Iff.rfl)
 
-/-- Acceptability is tested outside each bad locus for cofinitely many places.
-This is not a simp lemma so that `LocalConditions.indicatorWeight_isAcceptable_iff` can apply. -/
+/-- Acceptability is tested outside each bad locus for cofinitely many places. This is not a simp
+lemma so that {forward}`LocalConditions.indicatorWeight_isAcceptable_iff` can apply. -/
 theorem isAcceptable_iff (B : (p : P) → Set (X p)) :
     w.IsAcceptable B ↔ ∀ᶠ p in cofinite, ∀ x ∉ B p, w.factor p x = 1 :=
   (Iff.rfl)
 
-/-- The Euler-product weight is in `[0, 1]`, including under the fallback value of `tprod`. -/
+/-- The Euler-product weight is in $`[0, 1]`, including under the fallback value of {name}`tprod`.
+-/
 theorem weight_mem_Icc (i : ι) : w.weight i ∈ I := by
   have hClosed : IsClosed (unitInterval.submonoid : Set ℝ) := by
     rw [unitInterval.coe_unitIntervalSubmonoid]
@@ -117,9 +132,9 @@ theorem convergesTo_mem_Icc {φ : ι → ℝ} (h : w.ConvergesTo φ) (i : ι) : 
   rw [← w.weight_eq_of_convergesTo h i]
   exact w.weight_mem_Icc i
 
-/-- **Euler products of unit-interval factors converge.** The finite partial products decrease
-as the set of places grows and are bounded below by `0`, so they converge to their infimum.
-Thus every congruence weight converges (`ConvergesTo`), with limit its `weight`. -/
+/-- *Euler products of unit-interval factors converge.* The finite partial products decrease
+as the set of places grows and are bounded below by $`0`, so they converge to their infimum.
+Thus every congruence weight converges ({name}`ConvergesTo`), with limit its {name}`weight`. -/
 theorem convergesTo_weight : w.ConvergesTo w.weight := by
   intro i
   let coe : I →* ℝ := { toFun := (↑), map_one' := rfl, map_mul' := fun _ _ ↦ rfl }
@@ -128,7 +143,7 @@ theorem convergesTo_weight : w.ConvergesTo w.weight := by
   rw [weight_apply]
   exact (h.map coe continuous_subtypeVal).multipliable.hasProd
 
-/-- A weight converges to `φ` exactly when its Euler product is `φ`. -/
+/-- A weight converges to {lean}`φ` exactly when its Euler product is {lean}`φ`. -/
 theorem convergesTo_iff_weight_eq {φ : ι → ℝ} : w.ConvergesTo φ ↔ w.weight = φ :=
   ⟨fun h ↦ funext (w.weight_eq_of_convergesTo h), fun h ↦ h ▸ w.convergesTo_weight⟩
 
@@ -140,11 +155,11 @@ noncomputable instance : Mul (CongruenceWeight loc) :=
 @[simp] theorem factor_mul (v : CongruenceWeight loc) (p : P) (x : X p) :
     (w * v).factor p x = w.factor p x * v.factor p x := (rfl)
 
-/-- The unit weight has all local factors equal to `1`. -/
+/-- The unit weight has all local factors equal to $`1`. -/
 noncomputable instance : One (CongruenceWeight loc) :=
   ⟨⟨1⟩⟩
 
-/-- The factor of the unit weight at each local point is `1`. -/
+/-- The factor of the unit weight at each local point is $`1`. -/
 @[simp] theorem factor_one (p : P) (x : X p) :
     (1 : CongruenceWeight loc).factor p x = 1 := (rfl)
 
@@ -160,13 +175,13 @@ theorem ConvergesTo.mul {w v : CongruenceWeight loc} {φ ψ : ι → ℝ}
   intro i
   simpa only [factor_mul, Set.Icc.coe_mul, Pi.mul_apply] using (hw i).mul (hv i)
 
-/-- The unit weight converges to the constant function `1`. -/
+/-- The unit weight converges to the constant function $`1`. -/
 theorem convergesTo_one : (1 : CongruenceWeight loc).ConvergesTo 1 := by
   intro i
   simpa only [factor_one, Set.Icc.coe_one, Pi.one_apply] using
     (hasProd_one : HasProd (fun _ : P ↦ (1 : ℝ)) 1)
 
-/-- The Euler product of the unit weight is the constant function `1`. -/
+/-- The Euler product of the unit weight is the constant function $`1`. -/
 @[simp] theorem weight_one : (1 : CongruenceWeight loc).weight = 1 :=
   funext fun i ↦ (1 : CongruenceWeight loc).weight_eq_of_convergesTo convergesTo_one i
 
@@ -224,7 +239,9 @@ section LocalMass
 
 variable (p : P) [MeasurableSpace (X p)] (μ : Measure (X p))
 
-/-- The local mass `∫ φ_p dμ` of the factor at the place `p`, for the local measure `μ`. -/
+/-- The local mass $`\int \varphi_p \, d\mu` of the factor at the place {lean}`p`, for the local
+measure {lean}`μ`.
+-/
 noncomputable def localMass : ℝ := ∫ x, (w.factor p x : ℝ) ∂μ
 
 /-- The local mass is the integral of the factor. -/
@@ -243,7 +260,7 @@ theorem localMass_le_one [IsProbabilityMeasure μ] : w.localMass p μ ≤ 1 := b
           (integrable_const 1) (Eventually.of_forall fun x ↦ unitInterval.le_one (w.factor p x))
     _ = 1 := by simp
 
-/-- For a probability measure the local mass lies in `[0, 1]`. -/
+/-- For a probability measure the local mass lies in $`[0, 1]`. -/
 theorem localMass_mem_Icc [IsProbabilityMeasure μ] : w.localMass p μ ∈ I :=
   ⟨w.localMass_nonneg p μ, w.localMass_le_one p μ⟩
 
@@ -254,9 +271,10 @@ theorem localMass_mem_Icc [IsProbabilityMeasure μ] : w.localMass p μ ∈ I :=
 
 end LocalMass
 
-/-- **Local masses of an acceptable weight.** If the factors are eventually one off measurable
-bad loci `B p` and are almost everywhere strongly measurable, then for all but finitely many
-places, `1 - ∫ φ_p dμ_p ≤ μ_p(B_p)` for the local probability measures `μ_p`. -/
+/-- *Local masses of an acceptable weight.* If the factors are eventually one off measurable bad
+loci {lean}`fun p => B p` and are almost everywhere strongly measurable, then for all but finitely
+many places, $`1 - \int \varphi_p \, d\mu_p \le \mu_p(B_p)` for the local probability measures
+$`\mu_p`. -/
 theorem IsAcceptable.eventually_one_sub_localMass_le [∀ p, MeasurableSpace (X p)]
     {w : CongruenceWeight loc} {B : (p : P) → Set (X p)} (hw : w.IsAcceptable B)
     (hB : ∀ p, MeasurableSet (B p)) (μ : (p : P) → Measure (X p))
@@ -316,7 +334,7 @@ theorem convergesTo_indicatorWeight : C.indicatorWeight.ConvergesTo (C.family.in
   funext (C.indicatorWeight.weight_eq_of_convergesTo C.convergesTo_indicatorWeight)
 
 /-- Evaluating the indicator weight detects membership in the global family.
-Use this before the general product formula `CongruenceWeight.weight_apply` in simp. -/
+Use this before the general product formula {name}`CongruenceWeight.weight_apply` in simp. -/
 @[simp high] theorem weight_indicatorWeight_apply (i : ι) :
     C.indicatorWeight.weight i = C.family.indicator (1 : ι → ℝ) i :=
   congrFun C.weight_indicatorWeight i

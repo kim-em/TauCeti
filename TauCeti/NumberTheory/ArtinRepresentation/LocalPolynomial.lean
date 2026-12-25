@@ -15,6 +15,9 @@ import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 import TauCeti.Algebra.Polynomial.Reverse
 import TauCeti.LinearAlgebra.End.FiniteOrder
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Reverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local polynomials of Artin representations
@@ -24,7 +27,7 @@ inertia invariants. It therefore includes the ramified factors, where the space 
 can be smaller than the original representation. Changing the Frobenius lift has no effect on
 invariants, and changing the prime above the given finite place conjugates the operator.
 
-See J. W. Cogdell, *On Artin L-functions*, p. 12 (local factors and their properties).
+See J. W. Cogdell, _On Artin L-functions_, p. 12 (local factors and their properties).
 -/
 
 public noncomputable section
@@ -39,7 +42,7 @@ variable {F : Type*} [Field F] {V : Type*} [NormedAddCommGroup V] [NormedSpace �
 
 local notation "O" => integralClosure (𝓞 F) (AlgebraicClosure F)
 
-/-- The subspace fixed by inertia at a prime of the integral closure in `F^alg`. -/
+/-- The subspace fixed by inertia at a prime of the integral closure in $`F^{\mathrm{alg}}`. -/
 def inertiaInvariants (ρ : ArtinRep F V) (Q : Ideal O) : Submodule ℂ V :=
   Representation.invariants ((ρ.toRepresentation.comp (decompositionGroup F Q).subtype).comp
     (Q.inertia (decompositionGroup F Q)).subtype)
@@ -153,9 +156,9 @@ theorem isOfFinOrder_frobeniusOnInertiaInvariants (ρ : ArtinRep F V) {Q : Ideal
 
 variable [NumberField F]
 
-/-- The Artin local polynomial `det(1 - T Φ | Vᴵ)` at a finite place, with `Φ` arithmetic
-Frobenius and `I` inertia. The choices in this definition are eliminated by
-`localPolynomial_eq_reverse_charpoly`. -/
+/-- The Artin local polynomial $`\det(1 - T\Phi \mid V^{I})` at a finite place, with $`\Phi`
+arithmetic Frobenius and $`I` inertia. The choices in this definition are eliminated by
+{forward}`localPolynomial_eq_reverse_charpoly`. -/
 def localPolynomial (ρ : ArtinRep F V) (v : HeightOneSpectrum (𝓞 F)) : ℂ[X] := by
   classical
   let hQ := exists_prime_and_isArithFrobAtIntegralPrime v.asIdeal

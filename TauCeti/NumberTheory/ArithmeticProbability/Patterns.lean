@@ -7,40 +7,47 @@ module
 
 public import TauCeti.NumberTheory.ArithmeticProbability.Divisibility
 public import Mathlib.Algebra.GCDMonoid.FinsetLemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisibility patterns of a uniform positive integer
 
-For `m : ℕ` put `N = m + 1` and let `μ_N = empiricalMeasure (· + 1) m` be the uniform probability
-measure on `{1, …, N}`. For finite sets `S` and `T` of moduli, the *divisibility pattern*
-`E(S, T)` is the event that every `p ∈ S` divides the sample and no `q ∈ T` does. When `S` and `T`
-are disjoint sets of primes, the independent Bernoulli model, in which the events `p ∣ n` are
-independent of probability `1 / p`, gives `E(S, T)` the probability
+For $`m : \mathbb{N}` put $`N = m + 1` and let
+$`\mu_N = \operatorname{empiricalMeasure}(\cdot + 1, m)` be the uniform probability measure on
+$`\{1, \ldots, N\}`. For finite sets $`S` and $`T` of moduli, the _divisibility pattern_ $`E(S, T)`
+is the event that every $`p \in S` divides the sample and no $`q \in T` does. When $`S` and $`T` are
+disjoint sets of primes, the independent Bernoulli model, in which the events $`p \mid n` are
+independent of probability $`1 / p`, gives $`E(S, T)` the probability
 
-  `b(S, T) = (∏ p ∈ S, 1 / p) * ∏ q ∈ T, (1 - 1 / q)`.
+  $`b(S, T) = \left(\prod_{p \in S} \frac{1}{p}\right) \prod_{q \in T} \left(1 - \frac{1}{q}\right)`.
 
-This file compares `μ_N(E(S, T))` with `b(S, T)`.
+This file compares $`\mu_N(E(S, T))` with $`b(S, T)`.
 
-* The event that every `d ∈ s` divides the sample is the event that `lcm s` divides it, so its
-  probability is `⌊N / lcm s⌋ / N`; for pairwise coprime moduli, in particular for distinct
-  primes, `lcm s` is the product `∏ d ∈ s, d`, and the probability is at most `∏ d ∈ s, 1 / d`.
+* The event that every $`d \in s` divides the sample is the event that $`\operatorname{lcm}(s)`
+  divides it, so its probability is $`\lfloor N / \operatorname{lcm}(s) \rfloor / N`; for pairwise
+  coprime moduli, in particular for distinct primes, $`\operatorname{lcm}(s)` is the product
+  $`\prod_{d \in s} d`, and the probability is at most {forward_lean}`∏ d ∈ s, 1 / d`.
 * Inclusion–exclusion over the excluded moduli gives the exact signed formula
-  `μ_N(E(S, T)) = ∑ U ⊆ T, (-1) ^ |U| ⌊N / lcm (S ∪ U)⌋ / N` for all finite `S` and `T`.
-* For disjoint `S` and `T` with `S ∪ T` pairwise coprime, `μ_N(E(S, T))` lies within `2 ^ |T| / N`
-  of `b(S, T)`, and equals it over a complete period, when every member of `S ∪ T` divides `N`.
-  Taking `S ⊆ P` and `T = P \ S` covers every Boolean divisibility atom of a finite set `P` of
-  pairwise coprime moduli; on a complete period the atoms have exactly the Bernoulli product law.
-* Summed over all `2 ^ |P|` atoms of `P`, the errors total at most `3 ^ |P| / N`.
+  $`\mu_N(E(S, T)) = \sum_{U \subseteq T} (-1)^{|U|} \lfloor N / \operatorname{lcm}(S \cup U) \rfloor / N`
+  for all finite $`S` and $`T`.
+* For disjoint $`S` and $`T` with $`S \cup T` pairwise coprime, $`\mu_N(E(S, T))` lies within
+  $`2^{|T|} / N` of $`b(S, T)`, and equals it over a complete period, when every member of
+  $`S \cup T` divides $`N`. Taking $`S \subseteq P` and $`T = P \setminus S` covers every Boolean
+  divisibility atom of a finite set $`P` of pairwise coprime moduli; on a complete period the atoms
+  have exactly the Bernoulli product law.
+* Summed over all $`2^{|P|}` atoms of $`P`, the errors total at most $`3^{|P|} / N`.
 
-No independence is assumed: distinct primes need not give independent events under `μ_N` (for
-`N = 5` no sample point is divisible by both `2` and `3`). Each comparison is an exact
+No independence is assumed: distinct primes need not give independent events under $`\mu_N` (for
+$`N = 5` no sample point is divisible by both $`2` and $`3`). Each comparison is an exact
 inclusion–exclusion identity followed by the counting error of a single divisibility event. The
-summed bound is informative only while `3 ^ |P|` is small compared with `N`; it is a finite
+summed bound is informative only while $`3^{|P|}` is small compared with $`N`; it is a finite
 comparison, not a growing-prime theorem.
 
 ## References
 
-* T. Tao, *254A, Supplement 4: Probabilistic models and heuristics for the primes*, lecture
+* T. Tao, _254A, Supplement 4: Probabilistic models and heuristics for the primes_, lecture
   notes (2015), Section 3.
 -/
 
@@ -54,8 +61,8 @@ namespace TauCeti
 
 namespace Probability
 
-/-- Under the uniform probability measure on `{1, …, N}`, the probability that every member of a
-finite set `s` divides the sample is `⌊N / lcm s⌋ / N`. -/
+/-- Under the uniform probability measure on $`\{1, \ldots, N\}`, the probability that every member
+of a finite set {lean}`s` divides the sample is $`\lfloor N / \operatorname{lcm}(s) \rfloor / N`. -/
 theorem empiricalMeasure_add_one_real_forall_dvd (m : ℕ) (s : Finset ℕ) :
     (empiricalMeasure (· + 1) m : Measure ℕ).real {n | ∀ d ∈ s, d ∣ n} =
       ((m + 1) / s.lcm id : ℕ) / (m + 1 : ℝ) := by
@@ -64,9 +71,9 @@ theorem empiricalMeasure_add_one_real_forall_dvd (m : ℕ) (s : Finset ℕ) :
     simp [Finset.lcm_dvd_iff]
   rw [this, empiricalMeasure_add_one_real_dvd]
 
-/-- Under the uniform probability measure on `{1, …, N}`, the probability that every member of a
-finite pairwise coprime set `s`, for instance a set of primes, divides the sample is
-`⌊N / ∏ d ∈ s, d⌋ / N`. -/
+/-- Under the uniform probability measure on $`\{1, \ldots, N\}`, the probability that every member
+of a finite pairwise coprime set {lean}`s`, for instance a set of primes, divides the sample is
+{forward_lean}`⌊N / ∏ d ∈ s, d⌋ / N`. -/
 theorem empiricalMeasure_add_one_real_forall_dvd_of_pairwise_coprime {s : Finset ℕ}
     (hs : (s : Set ℕ).Pairwise Nat.Coprime) (m : ℕ) :
     (empiricalMeasure (· + 1) m : Measure ℕ).real {n | ∀ d ∈ s, d ∣ n} =
@@ -74,9 +81,9 @@ theorem empiricalMeasure_add_one_real_forall_dvd_of_pairwise_coprime {s : Finset
   rw [empiricalMeasure_add_one_real_forall_dvd, Finset.lcm_eq_prod (f := id) hs,
     Function.id_def]
 
-/-- Under the uniform probability measure on `{1, …, N}`, the probability that every member of a
-finite pairwise coprime family `d i`, `i ∈ s`, divides the sample is at most `∏ i ∈ s, 1 / d i`,
-the value of the independent model. -/
+/-- Under the uniform probability measure on $`\{1, \ldots, N\}`, the probability that every member
+of a finite pairwise coprime family $`d(i)`, $`i \in s`, divides the sample is at most
+{lean}`∏ i ∈ s, 1 / d i`, the value of the independent model. -/
 theorem empiricalMeasure_add_one_real_forall_dvd_le_prod_inv {ι : Type*} {s : Finset ι}
     {d : ι → ℕ} (hd : (s : Set ι).Pairwise (Nat.Coprime.onFun d)) (m : ℕ) :
     (empiricalMeasure (· + 1) m : Measure ℕ).real {n | ∀ i ∈ s, d i ∣ n} ≤
@@ -105,8 +112,8 @@ private lemma ite_forall_dvd_and_forall_not_dvd_eq_sum (S T : Finset ℕ) (n : �
   rw [mul_left_comm, ite_zero_mul_ite_zero, one_mul]
 
 /-- Inclusion–exclusion for divisibility patterns: under the uniform probability measure on
-`{1, …, N}`, the probability that every `p ∈ S` divides the sample and no `q ∈ T` does is
-`∑ U ⊆ T, (-1) ^ |U| ⌊N / lcm (S ∪ U)⌋ / N`. -/
+$`\{1, \ldots, N\}`, the probability that every $`p \in S` divides the sample and no $`q \in T` does
+is $`\sum_{U \subseteq T} (-1)^{|U|} \lfloor N / \operatorname{lcm}(S \cup U) \rfloor / N`. -/
 theorem empiricalMeasure_add_one_real_forall_dvd_and_forall_not_dvd (m : ℕ) (S T : Finset ℕ) :
     (empiricalMeasure (· + 1) m : Measure ℕ).real {n | (∀ p ∈ S, p ∣ n) ∧ ∀ q ∈ T, ¬q ∣ n} =
       ∑ U ∈ T.powerset, (-1 : ℝ) ^ #U * (((m + 1) / (S ∪ U).lcm id : ℕ) / (m + 1 : ℝ)) := by
@@ -123,8 +130,9 @@ theorem empiricalMeasure_add_one_real_forall_dvd_and_forall_not_dvd (m : ℕ) (S
 
 /-! ### Comparison with the Bernoulli product -/
 
-/-- For disjoint `S` and `T` with `S ∪ T` pairwise coprime, the Bernoulli product is the
-inclusion–exclusion sum of the reciprocals of `lcm (S ∪ U)`, `U ⊆ T`. -/
+/-- For disjoint {lean}`S` and {lean}`T` with $`S \cup T` pairwise coprime, the Bernoulli product is
+the inclusion–exclusion sum of the reciprocals of $`\operatorname{lcm}(S \cup U)`, $`U \subseteq T`.
+-/
 private lemma prod_inv_mul_prod_one_sub_inv_eq_sum {S T : Finset ℕ} (hST : Disjoint S T)
     (h : ((S ∪ T : Finset ℕ) : Set ℕ).Pairwise Nat.Coprime) :
     (∏ p ∈ S, (p : ℝ)⁻¹) * ∏ q ∈ T, (1 - (q : ℝ)⁻¹) =
@@ -137,9 +145,9 @@ private lemma prod_inv_mul_prod_one_sub_inv_eq_sum {S T : Finset ℕ} (hST : Dis
   simp only [id]
   ring
 
-/-- For disjoint `S` and `T` with `S ∪ T` pairwise coprime, the deviation of the probability of
-the pattern `E(S, T)` from the Bernoulli product is the signed sum of the counting errors of the
-events `lcm (S ∪ U) ∣ n`, `U ⊆ T`. -/
+/-- For disjoint {lean}`S` and {lean}`T` with $`S \cup T` pairwise coprime, the deviation of the
+probability of the pattern $`E(S, T)` from the Bernoulli product is the signed sum of the counting
+errors of the events $`\operatorname{lcm}(S \cup U) \mid n`, $`U \subseteq T`. -/
 private lemma empiricalMeasure_add_one_real_forall_dvd_and_forall_not_dvd_sub_prod_eq_sum
     {S T : Finset ℕ} (hST : Disjoint S T) (h : ((S ∪ T : Finset ℕ) : Set ℕ).Pairwise Nat.Coprime)
     (m : ℕ) :
@@ -152,10 +160,10 @@ private lemma empiricalMeasure_add_one_real_forall_dvd_and_forall_not_dvd_sub_pr
     prod_inv_mul_prod_one_sub_inv_eq_sum hST h, ← sum_sub_distrib]
   simp_rw [mul_sub, empiricalMeasure_add_one_real_dvd]
 
-/-- For disjoint finite sets `S` and `T` whose union is pairwise coprime, for instance disjoint
-sets of primes, the probability under the uniform measure on `{1, …, N}` that every `p ∈ S`
-divides the sample and no `q ∈ T` does is within `2 ^ |T| / N` of the Bernoulli product
-`(∏ p ∈ S, 1 / p) * ∏ q ∈ T, (1 - 1 / q)`. -/
+/-- For disjoint finite sets {lean}`S` and {lean}`T` whose union is pairwise coprime, for instance
+disjoint sets of primes, the probability under the uniform measure on $`\{1, \ldots, N\}` that every
+$`p \in S` divides the sample and no $`q \in T` does is within $`2^{|T|} / N` of the Bernoulli
+product {lean}`(∏ p ∈ S, 1 / p) * ∏ q ∈ T, (1 - 1 / q)`. -/
 theorem abs_empiricalMeasure_add_one_real_forall_dvd_and_forall_not_dvd_sub_prod_le
     {S T : Finset ℕ} (hST : Disjoint S T) (h : ((S ∪ T : Finset ℕ) : Set ℕ).Pairwise Nat.Coprime)
     (m : ℕ) :
@@ -168,10 +176,10 @@ theorem abs_empiricalMeasure_add_one_real_forall_dvd_and_forall_not_dvd_sub_prod
           exact abs_empiricalMeasure_add_one_real_dvd_sub_inv_le m _
     _ = 2 ^ #T / (m + 1 : ℝ) := by simp [div_eq_mul_inv]
 
-/-- Over a complete period, when every member of `S ∪ T` divides `N`, the probability under the
-uniform measure on `{1, …, N}` that every `p ∈ S` divides the sample and no `q ∈ T` does is exactly
-the Bernoulli product `(∏ p ∈ S, 1 / p) * ∏ q ∈ T, (1 - 1 / q)`, for disjoint `S` and `T` whose
-union is pairwise coprime. -/
+/-- Over a complete period, when every member of $`S \cup T` divides $`N`, the probability under the
+uniform measure on $`\{1, \ldots, N\}` that every $`p \in S` divides the sample and no $`q \in T`
+does is exactly the Bernoulli product {lean}`(∏ p ∈ S, 1 / p) * ∏ q ∈ T, (1 - 1 / q)`, for disjoint
+{lean}`S` and {lean}`T` whose union is pairwise coprime. -/
 theorem empiricalMeasure_add_one_real_forall_dvd_and_forall_not_dvd_of_dvd {S T : Finset ℕ}
     (hST : Disjoint S T) (h : ((S ∪ T : Finset ℕ) : Set ℕ).Pairwise Nat.Coprime) {m : ℕ}
     (hm : ∀ d ∈ S ∪ T, d ∣ m + 1) :
@@ -184,11 +192,12 @@ theorem empiricalMeasure_add_one_real_forall_dvd_and_forall_not_dvd_of_dvd {S T 
   exact Finset.lcm_dvd_iff.2 fun d hd =>
     hm d (union_subset_union subset_rfl (mem_powerset.1 hU) hd)
 
-/-- For a finite pairwise coprime set `P`, for instance a set of primes, the errors of the
-`2 ^ |P|` Boolean divisibility atoms of `P` against the Bernoulli product law total at most
-`3 ^ |P| / N`: summed over `S ⊆ P`, the probability under the uniform measure on `{1, …, N}` that
-exactly the members of `S` among those of `P` divide the sample differs from
-`(∏ p ∈ S, 1 / p) * ∏ q ∈ P \ S, (1 - 1 / q)` by at most `3 ^ |P| / N` in total. -/
+/-- For a finite pairwise coprime set {lean}`P`, for instance a set of primes, the errors of the
+$`2^{|P|}` Boolean divisibility atoms of {lean}`P` against the Bernoulli product law total at most
+$`3^{|P|} / N`: summed over $`S \subseteq P`, the probability under the uniform measure on
+$`\{1, \ldots, N\}` that exactly the members of $`S` among those of {lean}`P` divide the sample
+differs from {forward_lean}`(∏ p ∈ S, 1 / p) * ∏ q ∈ P \ S, (1 - 1 / q)` by at most $`3^{|P|} / N`
+in total. -/
 theorem sum_abs_empiricalMeasure_add_one_real_forall_dvd_and_forall_not_dvd_sub_prod_le
     {P : Finset ℕ} (hP : (P : Set ℕ).Pairwise Nat.Coprime) (m : ℕ) :
     ∑ S ∈ P.powerset,

@@ -13,33 +13,37 @@ import Mathlib.Data.Nat.Choose.Bounds
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Tactic.Linarith
 import TauCeti.NumberTheory.Divisors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution powers of the arithmetic zeta function
 
-The Dirichlet-convolution powers of `ArithmeticFunction.zeta` are the fixed-order divisor
+The Dirichlet-convolution powers of {name}`ArithmeticFunction.zeta` are the fixed-order divisor
 functions. Their prime-power coefficients are binomial coefficients, and these coefficients
 are bounded by powers of the ordinary divisor count. The analytic subpower estimate is in
-`TauCeti.NumberTheory.ArithmeticFunction.DivisorBounds`.
+{module -checked}`TauCeti.NumberTheory.ArithmeticFunction.DivisorBounds`.
 
 The distinct-prime-factor powers are bounded by the corresponding divisor coefficients,
-`2 ^ ω n ≤ n` for `n ≠ 0`, and the fourth divisor coefficient dominates the squared ordinary
-divisor count. Since `2 ^ ω n ≤ σ₀ n ≤ 2 √n`, also `2 ^ ω n ≤ 2 * Nat.sqrt n` for `n ≠ 0`.
-More generally `τ(n) ^ j ≤ (ζ ^ (2 ^ j)) n` for `n ≠ 0` and every `j`
-(`ArithmeticFunction.card_divisors_pow_le_zeta_pow`), by induction on `j` from the
-submultiplicativity `τ(d e) ≤ τ(d) τ(e)` (`Nat.card_divisors_mul_le`).
+$`2^{\omega} n \le n` for $`n \ne 0`, and the fourth divisor coefficient dominates the squared
+ordinary divisor count. Since $`2^{\omega} n \le \sigma_0 n \le 2 \sqrt{n}`, also
+$`2^{\omega} n \le 2 \lfloor \sqrt{n} \rfloor` for $`n \ne 0`. More generally
+$`\tau(n)^j \le (\zeta^{2^j}) n` for $`n \ne 0` and every $`j`
+({forward}`ArithmeticFunction.card_divisors_pow_le_zeta_pow`), by induction on $`j` from the
+submultiplicativity $`\tau(d e) \le \tau(d) \tau(e)` ({name}`Nat.card_divisors_mul_le`).
 
-The value `(ζ ^ k) n` is the number of ordered factorizations of `n` into `k` factors
-(`ArithmeticFunction.card_finMulAntidiag`). Summing over `n ≤ N` counts the `k`-tuples of positive
-integers with product at most `N`
-(`ArithmeticFunction.card_piFinset_Icc_filter_prod_le_eq_sum_zeta_pow`).
+The value $`(\zeta^k) n` is the number of ordered factorizations of $`n` into $`k` factors
+({forward}`ArithmeticFunction.card_finMulAntidiag`). Summing over $`n \le N` counts the $`k`-tuples
+of positive integers with product at most $`N`
+({forward}`ArithmeticFunction.card_piFinset_Icc_filter_prod_le_eq_sum_zeta_pow`).
 
-The prime-power argument is adapted from `d_apply_prime_pow` in
-[Alex Kontorovich, Terence Tao and contributors, *Prime Number Theorem and More*][PNT].
+The prime-power argument is adapted from the source's lemma on the divisor coefficients at prime
+powers in [Alex Kontorovich, Terence Tao and contributors, _Prime Number Theorem and More_][PNT].
 
-The squared-divisor comparison is the statement of `ramanujan_tau_sq_le_zeta_pow_four` in
-[Prime Number Theorem and More][PNT-square]; it is proved here as the case `j = 2` of the general
-comparison.
+The squared-divisor comparison is the statement of the source's lemma bounding the squared divisor
+count by the fourth divisor coefficient in [Prime Number Theorem and More][PNT-square]; it is proved
+here as the case $`j = 2` of the general comparison.
 
 [PNT-square]: https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/3d28926f52e7cfcb2f872dcff7c6a5266579f7e5/PrimeNumberTheoremAnd/IwaniecKowalskiCh1.lean#L622-L654
 
@@ -53,7 +57,7 @@ namespace ArithmeticFunction
 open Finset Nat
 open scoped zeta
 
-/-- The prime-power coefficient of the `(k + 1)`-fold divisor function. -/
+/-- The prime-power coefficient of the $`(k + 1)`-fold divisor function. -/
 theorem zeta_pow_succ_apply_prime_pow (k a : ℕ) {p : ℕ} (hp : p.Prime) :
     (ζ ^ (k + 1)) (p ^ a) = (a + k).choose k := by
   induction k generalizing a with
@@ -77,8 +81,8 @@ theorem zeta_pow_succ_apply_le_card_divisors_pow (k n : ℕ) :
   rw [zeta_pow_succ_apply_prime_pow k _ (prime_of_mem_primeFactors hp)]
   exact Nat.choose_add_le_add_one_pow _ _
 
-/-- For every `k` and every `n`, the `k`-fold divisor function is bounded by the `k`-th power of
-the ordinary divisor count: `(ζ ^ k) n ≤ τ(n) ^ k`. -/
+/-- For every {lean}`k` and every {lean}`n`, the {lean}`k`-fold divisor function is bounded by the
+{lean}`k`-th power of the ordinary divisor count: $`(\zeta^k) n \le \tau(n)^k`. -/
 theorem zeta_pow_apply_le_card_divisors_pow (k n : ℕ) :
     (ζ ^ k : ArithmeticFunction ℕ) n ≤ n.divisors.card ^ k := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -105,27 +109,28 @@ theorem pow_cardDistinctFactors_le_zeta_pow (k : ℕ) {n : ℕ} (hn : n ≠ 0) :
   exact Nat.choose_le_choose k
     (Nat.lt_add_of_pos_left (hpp.factorization_pos_of_dvd hn (dvd_of_mem_primeFactors hp)))
 
-/-- A positive integer has at most `log₂ n` distinct prime factors: `2 ^ ω n ≤ n`, since each
-distinct prime factor is at least `2` and their product divides `n`. -/
+/-- A positive integer has at most $`\log_2 n` distinct prime factors: {lean}`2 ^ ω n ≤ n`, since
+each distinct prime factor is at least $`2` and their product divides {lean}`n`. -/
 theorem two_pow_cardDistinctFactors_le {n : ℕ} (hn : n ≠ 0) : 2 ^ ω n ≤ n := by
   rw [cardDistinctFactors_eq_card_primeFactors]
   exact (pow_card_le_prod _ _ _ fun p hp ↦ (prime_of_mem_primeFactors hp).two_le).trans
     (Nat.le_of_dvd (Nat.pos_of_ne_zero hn) (prod_primeFactors_dvd n))
 
-/-- A positive integer has at least `2 ^ ω n` divisors: `2 ^ ω n ≤ σ₀ n`. -/
+/-- A positive integer has at least {lean}`2 ^ ω n` divisors: $`2^{\omega} n \le \sigma_0 n`. -/
 theorem two_pow_cardDistinctFactors_le_sigma_zero {n : ℕ} (hn : n ≠ 0) : 2 ^ ω n ≤ σ 0 n := by
   simpa [sigma_zero_apply] using
     (pow_cardDistinctFactors_le_zeta_pow 2 hn).trans (zeta_pow_succ_apply_le_card_divisors_pow 1 n)
 
-/-- `2 ^ ω n ≤ 2 √n` for `n ≠ 0`, since `n` has at least `2 ^ ω n` and at most `2 √n` divisors. -/
+/-- $`2^{\omega} n \le 2 \sqrt{n}` for $`n \ne 0`, since {lean}`n` has at least {lean}`2 ^ ω n` and
+at most $`2 \sqrt{n}` divisors. -/
 theorem two_pow_cardDistinctFactors_le_two_mul_sqrt {n : ℕ} (hn : n ≠ 0) :
     2 ^ ω n ≤ 2 * n.sqrt :=
   (two_pow_cardDistinctFactors_le_sigma_zero hn).trans <|
     (sigma_zero_apply n).trans_le (Nat.card_divisors_le_two_mul_sqrt n)
 
-/-- For `n ≠ 0`, the `j`-th power of the number of divisors of `n` is at most the value at `n` of
-the `2 ^ j`-fold Dirichlet convolution power of `ζ`. For `j = 1` this is the equality
-`σ₀ = ζ * ζ`. -/
+/-- For $`n \ne 0`, the {lean}`j`-th power of the number of divisors of {lean}`n` is at most the
+value at {lean}`n` of the $`2^j`-fold Dirichlet convolution power of $`\zeta`. For $`j = 1` this is
+the equality $`\sigma_0 = \zeta \cdot \zeta`. -/
 theorem card_divisors_pow_le_zeta_pow (j : ℕ) {n : ℕ} (hn : n ≠ 0) :
     #n.divisors ^ j ≤ (ζ ^ 2 ^ j : ArithmeticFunction ℕ) n := by
   induction j generalizing n with
@@ -143,16 +148,17 @@ theorem card_divisors_pow_le_zeta_pow (j : ℕ) {n : ℕ} (hn : n ≠ 0) :
       (Nat.mul_le_mul (ih (left_ne_zero_of_mul hn)) (ih (right_ne_zero_of_mul hn)))
 
 /-- The fourth fixed-order divisor coefficient dominates the squared divisor count: the case
-`j = 2` of `card_divisors_pow_le_zeta_pow`, valid also at `n = 0`, where both sides are `0`. -/
+$`j = 2` of {name}`card_divisors_pow_le_zeta_pow`, valid also at $`n = 0`, where both sides are
+$`0`. -/
 theorem sigma_zero_sq_le_zeta_pow_four (n : ℕ) :
     (sigma 0 n) ^ 2 ≤ (ζ ^ 4 : ArithmeticFunction ℕ) n := by
   rcases eq_or_ne n 0 with rfl | hn
   · simp
   · simpa [sigma_zero_apply] using card_divisors_pow_le_zeta_pow 2 hn
 
-/-! ### Ordered factorizations -/
+/-! ## Ordered factorizations -/
 
-/-- The number of ordered factorizations of `n` into `k` factors is `(ζ ^ k) n`. -/
+/-- The number of ordered factorizations of {lean}`n` into {lean}`k` factors is $`(\zeta^k) n`. -/
 theorem card_finMulAntidiag (k n : ℕ) : #(Nat.finMulAntidiag k n) = (ζ ^ k) n := by
   induction k generalizing n with
   | zero =>
@@ -180,8 +186,8 @@ theorem card_finMulAntidiag (k n : ℕ) : #(Nat.finMulAntidiag k n) = (ζ ^ k) n
     · rw [← congrArg Prod.fst (mem_filter.mp ha).2]
       exact Fin.cons_self_tail a
 
-/-- The number of `k`-tuples of positive integers with product at most `N` is the sum of
-`(ζ ^ k) n` over `0 < n ≤ N`. -/
+/-- The number of {lean}`k`-tuples of positive integers with product at most {lean}`N` is the sum of
+$`(\zeta^k) n` over $`0 < n \le N`. -/
 theorem card_piFinset_Icc_filter_prod_le_eq_sum_zeta_pow (k N : ℕ) :
     #{a ∈ Fintype.piFinset fun _ : Fin k ↦ Icc 1 N | ∏ i, a i ≤ N} =
       ∑ n ∈ Ioc 0 N, (ζ ^ k) n := by

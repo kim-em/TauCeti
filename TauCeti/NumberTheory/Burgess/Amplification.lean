@@ -9,49 +9,55 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import TauCeti.NumberTheory.Burgess.MultiplicativeEnergy
 public import TauCeti.NumberTheory.DirichletCharacter.IntervalSum
 import TauCeti.Analysis.MeanInequalities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Burgess's amplification inequality
 
-Let `χ` be a Dirichlet character of level `q` with values in `ℝ` or `ℂ` (an `RCLike` field),
-let `𝒜` be a finite set of natural numbers that are units modulo `q` (the multipliers), and let
-`B` be a natural number. Burgess's method bounds an interval sum
-`S_χ(M, N) = ∑_{M < n ≤ M + N} χ n` by averaging it over the shifts `h = a b` with `a ∈ 𝒜` and
-`1 ≤ b ≤ B`:
+Let $`\chi` be a Dirichlet character of level $`q` with values in $`\mathbb{R}` or $`\mathbb{C}` (an
+{name}`RCLike` field), let $`\mathcal{A}` be a finite set of natural numbers that are units modulo
+$`q` (the multipliers), and let $`B` be a natural number. Burgess's method bounds an interval sum
+$`S_{\chi}(M, N) = \sum_{M < n \le M + N} \chi n` by averaging it over the shifts $`h = a b` with
+$`a \in \mathcal{A}` and $`1 \le b \le B`:
 
-* shifting the interval by `h` changes the sum by `S_χ(M, h) - S_χ(M + N, h)`, the sums over the
-  two short intervals the shift moves across;
-* `χ (n + a b) = χ a χ (n a⁻¹ + b)` and `‖χ a‖ ≤ 1`, so the shifted sums average to at most
-  `∑_x v(x) ‖∑_{1 ≤ b ≤ B} χ (x + b)‖`, where `v(x)` is the number of pairs `(a, n)` with
-  `a ∈ 𝒜`, `M < n ≤ M + N` and `n ≡ a x (mod q)` (`TauCeti.burgessCount`);
-* Hölder's inequality with exponents `r / (r - 1)`, `2 r` and `2 r` bounds this by
-  `V₁ ^ (1 - 1 / r) V₂ ^ (1 / (2 r)) W ^ (1 / (2 r))`, where `V₁ = ∑_x v(x) = #𝒜 N`, `V₂` is the
-  multiplicative energy `∑_x v(x)²` (`TauCeti.burgessEnergy`) and
-  `W = ∑_x ‖∑_{1 ≤ b ≤ B} χ (x + b)‖ ^ (2 r)` is the `2 r`-th moment of the short sums.
+* shifting the interval by $`h` changes the sum by $`S_{\chi}(M, h) - S_{\chi}(M + N, h)`, the sums
+  over the two short intervals the shift moves across;
+* $`\chi(n + a b) = \chi(a) \chi(n a^{-1} + b)` and $`\|\chi a\| \le 1`, so the shifted sums average
+  to at most $`\sum_x v(x) \|\sum_{1 \le b \le B} \chi (x + b)\|`, where $`v(x)` is the number of
+  pairs $`(a, n)` with $`a \in \mathcal{A}`, $`M < n \le M + N` and
+  $`n \equiv a(x, \operatorname{mod}(q))` ({name}`TauCeti.burgessCount`);
+* Hölder's inequality with exponents $`r / (r - 1)`, $`2 r` and $`2 r` bounds this by
+  $`V_1^{1 - 1 / r} V_2^{1 / (2 r)} W^{1 / (2 r)}`, where $`V_1 = \sum_x v(x) = \#\mathcal{A} N`,
+  $`V_2` is the multiplicative energy $`\sum_x v(x)^2` ({name}`TauCeti.burgessEnergy`) and
+  $`W = \sum_x \|\sum_{1 \le b \le B} \chi (x + b)\|^{2 r}` is the $`2 r`-th moment of the short
+  sums.
 
-With `H = #𝒜 B` this gives
-`H ‖S_χ(M, N)‖ ≤ V₁ ^ (1 - 1 / r) V₂ ^ (1 / (2 r)) W ^ (1 / (2 r)) + 2 ∑_{a, b} E(a b)` whenever
-`E(h)` bounds every interval sum of length `h`. The energy `V₂` is bounded in
-`TauCeti.NumberTheory.Burgess.MultiplicativeEnergy`; bounding the moment `W` by Weil's bound and
-the error term by induction on the length gives the explicit Burgess inequalities. Nothing here
-needs `χ` to be nonprincipal or `q` to be prime: those hypotheses enter only through the bounds
-for `V₂` and `W`.
+With $`H = \#\mathcal{A} B` this gives
+$`H \|S_{\chi}(M, N)\| \le V_1^{1 - 1 / r} V_2^{1 / (2 r)} W^{1 / (2 r)} + 2 \sum_{a, b} E(a b)`
+whenever $`E(h)` bounds every interval sum of length $`h`. The energy $`V_2` is bounded in
+{module}`TauCeti.NumberTheory.Burgess.MultiplicativeEnergy`; bounding the moment $`W` by Weil's
+bound and the error term by induction on the length gives the explicit Burgess inequalities. Nothing
+here needs $`\chi` to be nonprincipal or $`q` to be prime: those hypotheses enter only through the
+bounds for $`V_2` and $`W`.
 
 ## Main statements
 
-* `DirichletCharacter.card_mul_mul_norm_intervalSum_le`: the inequality multiplied out by `H`,
-  with the error term `∑_{a, b} (‖S_χ(M, a b)‖ + ‖S_χ(M + N, a b)‖)`; it holds also when `H = 0`.
-* `DirichletCharacter.norm_intervalSum_le_of_forall_norm_intervalSum_le`: the bound for
-  `‖S_χ(M, N)‖` itself, for nonempty `𝒜` and `B ≠ 0`, given a bound `E(h)` for the interval sums
-  of each length `h = a b`.
+* {forward}`DirichletCharacter.card_mul_mul_norm_intervalSum_le`: the inequality multiplied out by
+  $`H`, with the error term $`\sum_{a, b} (\|S_{\chi}(M, a b)\| + \|S_{\chi}(M + N, a b)\|)`; it
+  holds also when $`H = 0`.
+* {forward}`DirichletCharacter.norm_intervalSum_le_of_forall_norm_intervalSum_le`: the bound for
+  $`\|S_{\chi}(M, N)\|` itself, for nonempty $`\mathcal{A}` and $`B \ne 0`, given a bound $`E(h)`
+  for the interval sums of each length $`h = a b`.
 
 ## References
 
-* D. A. Burgess, *On character sums and L-series*, Proc. London Math. Soc. (3) 12 (1962),
+* D. A. Burgess, _On character sums and L-series_, Proc. London Math. Soc. (3) 12 (1962),
   193–206.
-* E. Treviño, *The Burgess inequality and the least k-th power non-residue*, Int. J. Number
+* E. Treviño, _The Burgess inequality and the least k-th power non-residue_, Int. J. Number
   Theory 11 (2015), displays (26)–(29).
-* K. McGown, *Norm-Euclidean cyclic fields of prime degree*, Int. J. Number Theory 8 (2012),
+* K. McGown, _Norm-Euclidean cyclic fields of prime degree_, Int. J. Number Theory 8 (2012),
   Lemma A.5.
 -/
 
@@ -63,8 +69,9 @@ namespace DirichletCharacter
 
 variable {F : Type*} [RCLike F] {q : ℕ} [NeZero q] (χ : DirichletCharacter F q) {𝒜 : Finset ℕ}
 
-/-- The shifted interval sums averaged over the multipliers `a ∈ 𝒜` and `1 ≤ b ≤ B` are at most
-`∑_x v(x) ‖∑_{1 ≤ b ≤ B} χ (x + b)‖`, because `χ (n + a b) = χ a χ (n a⁻¹ + b)`. -/
+/-- The shifted interval sums averaged over the multipliers $`a \in \mathcal{A}` and
+$`1 \le b \le B` are at most $`\sum_x v(x) \|\sum_{1 \le b \le B} \chi (x + b)\|`, because
+$`\chi(n + a b) = \chi(a) \chi(n a^{-1} + b)`. -/
 private theorem norm_sum_sum_intervalSum_add_mul_le (h𝒜 : ∀ a ∈ 𝒜, IsUnit (a : ZMod q)) (M : ℤ)
     (N B : ℕ) :
     ‖∑ a ∈ 𝒜, ∑ b ∈ Icc 1 B, χ.intervalSum (M + (a * b : ℕ)) N‖ ≤
@@ -96,11 +103,12 @@ private theorem norm_sum_sum_intervalSum_add_mul_le (h𝒜 : ∀ a ∈ 𝒜, IsU
           ‖∑ b ∈ Icc 1 B, χ (x + b)‖ := by
         simp only [nsmul_eq_mul]
 
-/-- **Burgess's amplification inequality**, multiplied out. Let `𝒜` be a finite set of units
-modulo `q`, `B` a natural number and `r ≥ 1`. With `H = #𝒜 B`, `V₁ = #𝒜 N`, `V₂` the
-multiplicative energy of `𝒜` and `(M, M + N]` and `W = ∑_x ‖∑_{1 ≤ b ≤ B} χ (x + b)‖ ^ (2 r)`,
-`H ‖S_χ(M, N)‖ ≤ V₁ ^ (1 - 1 / r) V₂ ^ (1 / (2 r)) W ^ (1 / (2 r)) +`
-`∑_{a ∈ 𝒜, 1 ≤ b ≤ B} (‖S_χ(M, a b)‖ + ‖S_χ(M + N, a b)‖)`. -/
+/-- *Burgess's amplification inequality*, multiplied out. Let {lean}`𝒜` be a finite set of units
+modulo {lean}`q`, {lean}`B` a natural number and $`r \ge 1`. With $`H = \#\mathcal{A} B`,
+$`V_1 = \#\mathcal{A} N`, $`V_2` the multiplicative energy of {lean}`𝒜` and $`(M, M + N]` and
+$`W = \sum_x \|\sum_{1 \le b \le B} \chi (x + b)\|^{2 r}`,
+$`H \|S_{\chi}(M, N)\| \le V_1^{1 - 1 / r} V_2^{1 / (2 r)} W^{1 / (2 r)} +`
+$`\sum_{a \in \mathcal{A}, 1 \le b \le B} (\|S_{\chi}(M, a b)\| + \|S_{\chi}(M + N, a b)\|)`. -/
 theorem card_mul_mul_norm_intervalSum_le (h𝒜 : ∀ a ∈ 𝒜, IsUnit (a : ZMod q)) (M : ℤ)
     (N B : ℕ) {r : ℕ} (hr : r ≠ 0) :
     (#𝒜 * B : ℝ) * ‖χ.intervalSum M N‖ ≤
@@ -147,11 +155,13 @@ theorem card_mul_mul_norm_intervalSum_le (h𝒜 : ∀ a ∈ 𝒜, IsUnit (a : ZM
         exact (norm_sum_le _ _).trans (sum_le_sum fun a _ ↦ (norm_sum_le _ _).trans
           (sum_le_sum fun b _ ↦ norm_sub_le _ _))
 
-/-- **Burgess's amplification inequality.** Let `𝒜` be a nonempty finite set of units modulo `q`,
-`B ≥ 1` a natural number and `r ≥ 1`, and let `E(h)` bound the norm of every interval sum of
-length `h = a b` with `a ∈ 𝒜` and `1 ≤ b ≤ B`. With `H = #𝒜 B`, `V₁ = #𝒜 N`, `V₂` the
-multiplicative energy of `𝒜` and `(M, M + N]` and `W = ∑_x ‖∑_{1 ≤ b ≤ B} χ (x + b)‖ ^ (2 r)`,
-`‖S_χ(M, N)‖ ≤ H⁻¹ V₁ ^ (1 - 1 / r) V₂ ^ (1 / (2 r)) W ^ (1 / (2 r)) + (2 / H) ∑_{a, b} E(a b)`. -/
+/-- *Burgess's amplification inequality.* Let {lean}`𝒜` be a nonempty finite set of units modulo
+{lean}`q`, $`B \ge 1` a natural number and $`r \ge 1`, and let $`E(h)` bound the norm of every
+interval sum of length $`h = a b` with $`a \in \mathcal{A}` and $`1 \le b \le B`. With
+$`H = \#\mathcal{A} B`, $`V_1 = \#\mathcal{A} N`, $`V_2` the multiplicative energy of {lean}`𝒜` and
+$`(M, M + N]` and $`W = \sum_x \|\sum_{1 \le b \le B} \chi (x + b)\|^{2 r}`,
+$`\|S_{\chi}(M, N)\| \le H^{-1} V_1^{1 - 1 / r} V_2^{1 / (2 r)} W^{1 / (2 r)} + (2 / H) \sum_{a, b} E(a b)`.
+-/
 theorem norm_intervalSum_le_of_forall_norm_intervalSum_le (h𝒜 : ∀ a ∈ 𝒜, IsUnit (a : ZMod q))
     (h𝒜₀ : 𝒜.Nonempty) (M : ℤ) (N : ℕ) {B : ℕ} (hB : B ≠ 0) {r : ℕ} (hr : r ≠ 0) {E : ℕ → ℝ}
     (hE : ∀ a ∈ 𝒜, ∀ b ∈ Icc 1 B, ∀ K : ℤ, ‖χ.intervalSum K (a * b)‖ ≤ E (a * b)) :

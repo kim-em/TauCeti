@@ -17,54 +17,61 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
 import TauCeti.Analysis.SpecialFunctions.Complex.CircleAddChar
 import TauCeti.Data.Nat.Factorial.DoubleFactorial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degenerate tuples in Burgess's moment bound
 
-Expanding the moment `∑_{x mod p} |∑_{1 ≤ b ≤ H} χ(x + b)|^{2r}` of short sums of a character `χ`
-of order `d` modulo a prime `p` gives one complete character sum `∑_x χ(f(x))` for each pair
-`(b, c)` of `r`-tuples of shifts, with `f(X) = ∏_i (X + b_i) ∏_i (X + c_i)^{d - 1}`. The polynomial
-`f` is a constant times a `d`-th power exactly when the pair is *`d`-degenerate*: every value occurs
-in `b` as often as in `c`, modulo `d`. Weil's bound does not apply to these pairs, which are bounded
-trivially, so their number gives the main term `(2r - 1)‼ H^r p` of Burgess's moment bound. This
-file proves that for every `d ≥ 2` (indeed every `d ≠ 1`), and values in any finite type `α` with
-`H` elements, there are at most `(2r - 1)‼ H^r` such pairs.
+Expanding the moment $`\sum_{x \bmod p} \left|\sum_{1 \le b \le H} \chi(x + b)\right|^{2r}` of short
+sums of a character $`\chi` of order $`d` modulo a prime $`p` gives one complete character sum
+$`\sum_x \chi(f(x))` for each pair $`(b, c)` of $`r`-tuples of shifts, with
+$`f(X) = \prod_i (X + b_i) \prod_i (X + c_i)^{d - 1}`. The polynomial $`f` is a constant times a
+$`d`-th power exactly when the pair is _$`d`-degenerate_: every value occurs in $`b` as often as in
+$`c`, modulo $`d`. Weil's bound does not apply to these pairs, which are bounded trivially, so their
+number gives the main term $`(2r - 1)!! \, H^r p` of Burgess's moment bound. This file proves that
+for every $`d \ge 2` (indeed every $`d \ne 1`), and values in any finite type $`\alpha` with $`H`
+elements, there are at most $`(2r - 1)!! \, H^r` such pairs.
 
 ## Main results
 
-* `TauCeti.burgessDegenerateTuples α r d`: the `d`-degenerate pairs of `r`-tuples with values
-  in `α`.
-* `TauCeti.sum_norm_sum_stdAddChar_pow`: the sum of `|∑_{v ∈ α} e(y_v / n)|^{2r}` over all
-  `y : α → ZMod n` is `n^{|α|}` times the number of `n`-degenerate pairs. Equivalently, that number
-  is the `2r`-th moment of a sum of `|α|` independent uniformly distributed `n`-th roots of unity.
-* `TauCeti.card_burgessDegenerateTuples_le_of_even`: for even `d` there are at most
-  `(2r - 1)‼ H^r` such pairs, and `TauCeti.card_burgessDegenerateTuples_le_of_lt`: for `r < d`
-  at most `r! H^r`.
-* `TauCeti.card_burgessDegenerateTuples_le`: for every `d ≠ 1`, at most `(2r - 1)‼ H^r`.
+* {name}`TauCeti.burgessDegenerateTuples` α r d: the $`d`-degenerate pairs of $`r`-tuples with
+  values in $`\alpha`.
+* {forward}`TauCeti.sum_norm_sum_stdAddChar_pow`: the sum of
+  $`|\sum_{v \in \alpha} e(y_v / n)|^{2r}` over all $`y : \alpha \to \operatorname{ZMod}(n)` is
+  $`n^{|\alpha|}` times the number of $`n`-degenerate pairs. Equivalently, that number is the
+  $`2r`-th moment of a sum of $`|\alpha|` independent uniformly distributed $`n`-th roots of unity.
+* {forward}`TauCeti.card_burgessDegenerateTuples_le_of_even`: for even $`d` there are at most
+  $`(2r - 1)!! \, H^r` such pairs, and {forward}`TauCeti.card_burgessDegenerateTuples_le_of_lt`: for
+  $`r < d` at most $`r! H^r`.
+* {forward}`TauCeti.card_burgessDegenerateTuples_le`: for every $`d \ne 1`, at most
+  $`(2r - 1)!! \, H^r`.
 
 ## Implementation notes
 
-For even `d`, every value occurs an even number of times in the concatenation of `b` and `c`,
-which is then constant on the pairs of one of the `(2r - 1)‼` perfect matchings of the `2r`
-positions (`Function.card_filter_forall_even_occCount_le`). For `d > r` the counts agree exactly,
-so `c` is a rearrangement of `b` (`Function.card_filter_forall_occCount_eq_le`).
+For even $`d`, every value occurs an even number of times in the concatenation of $`b` and $`c`,
+which is then constant on the pairs of one of the $`(2r - 1)!!` perfect matchings of the $`2r`
+positions ({name}`Function.card_filter_forall_even_occCount_le`). For $`d > r` the counts agree
+exactly, so $`c` is a rearrangement of $`b` ({name}`Function.card_filter_forall_occCount_eq_le`).
 
-For odd `d` with `3 ≤ d ≤ r`, the moment identity is used twice. Rotating each `d`-th root of unity
-by an independent uniformly distributed `e(k / (d m))`, `0 ≤ k < m`, makes it uniformly distributed
-on the `(d m)`-th roots of unity and multiplies the expected sum by `σ / m`, where
-`σ = ∑_{k < m} e(k / (d m))` has modulus `sin (π / d) / sin (π / (d m))`
-(`ZMod.norm_sum_stdAddChar_mul_two_mul_sin`). By Jensen's inequality
-the number of `d`-degenerate pairs is at most `(m / |σ|)^{2r}` times the number of
-`(d m)`-degenerate pairs, which is at most `r! H^r` once `d m > r`. Taking `m = r`, concavity of
-`sin` gives `|σ|² ≥ (2 / 3) m²`, and `(3 / 2)^r r! ≤ (2r - 1)‼` for `r ≥ 5`. In the remaining cases
-`d = 3`, `r ∈ {3, 4}`, taking `m = 2` gives `|σ|² = 3`, and `(4 / 3)^r r! ≤ (2r - 1)‼`.
+For odd $`d` with $`3 \le d \le r`, the moment identity is used twice. Rotating each $`d`-th root of
+unity by an independent uniformly distributed $`e(k / (d m))`, $`0 \le k < m`, makes it uniformly
+distributed on the $`(d m)`-th roots of unity and multiplies the expected sum by $`\sigma / m`,
+where $`\sigma = \sum_{k < m} e(k / (d m))` has modulus $`\sin (\pi / d) / \sin (\pi / (d m))`
+({name}`ZMod.norm_sum_stdAddChar_mul_two_mul_sin`). By Jensen's inequality the number of
+$`d`-degenerate pairs is at most $`(m / |\sigma|)^{2r}` times the number of $`(d m)`-degenerate
+pairs, which is at most $`r! H^r` once $`d m > r`. Taking $`m = r`, concavity of $`\sin` gives
+$`|\sigma|^2 \ge (2 / 3) m^2`, and $`(3 / 2)^r r! \le (2r - 1)!!` for $`r \ge 5`. In the remaining
+cases $`d = 3`, $`r \in \{3, 4\}`, taking $`m = 2` gives $`|\sigma|^2 = 3`, and
+$`(4 / 3)^r r! \le (2r - 1)!!`.
 
 ## References
 
-* E. Treviño, *The least k-th power non-residue*, J. Number Theory 149 (2015), 201–224,
+* E. Treviño, _The least k-th power non-residue_, J. Number Theory 149 (2015), 201–224,
   Theorem 1.2.
-* A. R. Booker, *Quadratic class numbers and character sums*, Math. Comp. 75 (2006), 1481–1492,
-  for the case `d = 2`.
+* A. R. Booker, _Quadratic class numbers and character sums_, Math. Comp. 75 (2006), 1481–1492,
+  for the case $`d = 2`.
 -/
 
 public section
@@ -76,13 +83,14 @@ namespace TauCeti
 
 variable {α : Type*} [Fintype α]
 
-/-- The pairs `(b, c)` of `r`-tuples with values in `α` that are `d`-degenerate: every value
-occurs in `b` as often as in `c`, modulo `d`. -/
+/-- The pairs $`(b, c)` of {lean}`r`-tuples with values in {lean}`α` that are {lean}`d`-degenerate:
+every value occurs in $`b` as often as in $`c`, modulo {lean}`d`. -/
 noncomputable def burgessDegenerateTuples (α : Type*) [Fintype α] (r d : ℕ) :
     Finset ((Fin r → α) × (Fin r → α)) :=
   {bc | ∀ v, (occCount bc.1 v : ZMod d) = occCount bc.2 v}
 
-/-- A pair is `d`-degenerate when the occurrence counts of every value agree modulo `d`. -/
+/-- A pair is {lean}`d`-degenerate when the occurrence counts of every value agree modulo {lean}`d`.
+-/
 @[simp]
 theorem mem_burgessDegenerateTuples {r d : ℕ} {bc : (Fin r → α) × (Fin r → α)} :
     bc ∈ burgessDegenerateTuples α r d ↔ ∀ v, (occCount bc.1 v : ZMod d) = occCount bc.2 v := by
@@ -90,8 +98,10 @@ theorem mem_burgessDegenerateTuples {r d : ℕ} {bc : (Fin r → α) × (Fin r �
 
 section Degenerate
 
-/-- For even `d`, concatenating a `d`-degenerate pair gives a tuple of length `2r` in which every
-value occurs an even number of times, so there are at most `(2r - 1)‼ |α|ʳ` such pairs. -/
+/-- For even {lean}`d`, concatenating a {lean}`d`-degenerate pair gives a tuple of length $`2r` in
+which every value occurs an even number of times, so there are at most $`(2r - 1)!! \, |\alpha|^r`
+such pairs.
+-/
 theorem card_burgessDegenerateTuples_le_of_even {r d : ℕ} (hd : Even d) :
     #(burgessDegenerateTuples α r d) ≤ (2 * r - 1)‼ * Fintype.card α ^ r := by
   refine le_trans ?_ (card_filter_forall_even_occCount_le α r)
@@ -110,8 +120,9 @@ theorem card_burgessDegenerateTuples_le_of_even {r d : ℕ} (hd : Even d) :
     exact Prod.ext (funext fun i ↦ by simpa only [Fin.append_left] using h' (Fin.castAdd r i))
       (funext fun i ↦ by simpa only [Fin.append_right] using h' (Fin.natAdd r i))
 
-/-- If `r < d`, the counts in a `d`-degenerate pair of `r`-tuples are equal, so the second tuple
-is a rearrangement of the first and there are at most `r! |α|ʳ` such pairs. -/
+/-- If $`r < d`, the counts in a {lean}`d`-degenerate pair of {lean}`r`-tuples are equal, so the
+second tuple is a rearrangement of the first and there are at most $`r! \, |\alpha|^r` such pairs.
+-/
 theorem card_burgessDegenerateTuples_le_of_lt {r d : ℕ} (hrd : r < d) :
     #(burgessDegenerateTuples α r d) ≤ r ! * Fintype.card α ^ r := by
   classical
@@ -129,8 +140,9 @@ section Moment
 
 open ZMod
 
-/-- The `2r`-th moment of `∑_{v ∈ α} Z_v`, for independent uniformly distributed `n`-th roots of
-unity `Z_v`, is the number of `n`-degenerate pairs of `r`-tuples with values in `α`. -/
+/-- The $`2r`-th moment of $`\sum_{v \in \alpha} Z_v`, for independent uniformly distributed
+{lean}`n`-th roots of unity $`Z_v`, is the number of {lean}`n`-degenerate pairs of {lean}`r`-tuples
+with values in {lean}`α`. -/
 theorem sum_norm_sum_stdAddChar_pow (α : Type*) [Fintype α] [DecidableEq α] (r n : ℕ)
     [NeZero n] :
     ∑ y : α → ZMod n, ‖∑ v, stdAddChar (y v)‖ ^ (2 * r) =
@@ -179,8 +191,10 @@ section Rotation
 
 open ZMod
 
-/-- The map `(y, w) ↦ m y + w` from `(ZMod d)^α × (Fin m)^α` to `(ZMod (d m))^α`, which rotates
-each `d`-th root of unity `e(y_v / d)` by the `(d m)`-th root of unity `e(w_v / (d m))`. -/
+/-- The map $`(y, w) \mapsto m y + w` from
+$`(\operatorname{ZMod}(d))^\alpha \times (\operatorname{Fin}(m))^\alpha` to
+$`(\operatorname{ZMod}(d m))^\alpha`, which rotates each {lean}`d`-th root of unity $`e(y_v / d)` by
+the $`(d m)`-th root of unity $`e(w_v / (d m))`. -/
 private def rotate (d m : ℕ) (p : (α → ZMod d) × (α → Fin m)) : α → ZMod (d * m) :=
   fun v ↦ ((m * (p.1 v).val + (p.2 v : ℕ) : ℕ) : ZMod (d * m))
 
@@ -218,8 +232,8 @@ private theorem stdAddChar_rotate (d m : ℕ) [NeZero d] [NeZero m]
   push_cast
   field_simp
 
-/-- Averaging the rotated sums over the rotations multiplies the sum by `σ / m`, where
-`σ = ∑_{k < m} e(k / (d m))`. -/
+/-- Averaging the rotated sums over the rotations multiplies the sum by $`\sigma / m`, where
+$`\sigma = \sum_{k < m} e(k / (d m))`. -/
 private theorem sum_sum_stdAddChar_rotate (d m : ℕ) [NeZero d] [NeZero m] [DecidableEq α]
     (y : α → ZMod d) :
     ∑ w : α → Fin m, ∑ v, stdAddChar (rotate d m (y, w) v) =
@@ -234,8 +248,8 @@ private theorem sum_sum_stdAddChar_rotate (d m : ℕ) [NeZero d] [NeZero m] [Dec
   push_cast
   ring
 
-/-- Jensen's inequality over the rotations: the `2r`-th power of the rotated sum, averaged over the
-`m ^ |α|` rotations, is at least the `2r`-th power of `σ / m` times the sum. -/
+/-- Jensen's inequality over the rotations: the $`2r`-th power of the rotated sum, averaged over the
+$`m^{|\alpha|}` rotations, is at least the $`2r`-th power of $`\sigma / m` times the sum. -/
 private theorem pow_card_mul_norm_pow_le_sum_rotate (d m : ℕ) [NeZero d] [NeZero m]
     [DecidableEq α] (r : ℕ) (y : α → ZMod d) :
     (m : ℝ) ^ Fintype.card α * (‖∑ k : Fin m, stdAddChar ((k : ℕ) : ZMod (d * m))‖ ^ (2 * r + 2) *
@@ -270,11 +284,12 @@ private theorem pow_card_mul_norm_pow_le_sum_rotate (d m : ℕ) [NeZero d] [NeZe
     _ = ((m : ℝ) ^ H) ^ (2 * r + 2) * ((m : ℝ) ^ (2 * r + 2) * ∑ w, A w ^ (2 * r + 2)) := by
         ring
 
-/-- Rotating each `d`-th root of unity by an independent uniformly distributed `(d m)`-th root of
-unity `e(k / (d m))`, `0 ≤ k < m`, makes it uniformly distributed on the `(d m)`-th roots of unity
-and multiplies the expected sum by `σ / m`, where `σ = ∑_{k < m} e(k / (d m))`. Jensen's inequality
-then compares the `2r`-th moments, and so the numbers of degenerate pairs: `|σ|^{2r}` times the
-number of `d`-degenerate pairs is at most `m^{2r}` times the number of `(d m)`-degenerate pairs. -/
+/-- Rotating each {lean}`d`-th root of unity by an independent uniformly distributed $`(d m)`-th
+root of unity $`e(k / (d m))`, $`0 \le k < m`, makes it uniformly distributed on the $`(d m)`-th
+roots of unity and multiplies the expected sum by $`\sigma / m`, where
+$`\sigma = \sum_{k < m} e(k / (d m))`. Jensen's inequality then compares the $`2r`-th moments, and
+so the numbers of degenerate pairs: $`|\sigma|^{2r}` times the number of {lean}`d`-degenerate pairs
+is at most $`m^{2r}` times the number of $`(d m)`-degenerate pairs. -/
 private theorem norm_sum_stdAddChar_pow_mul_card_le (α : Type*) [Fintype α]
     (r : ℕ) {d m : ℕ} [NeZero d] [NeZero m] :
     ‖∑ k : Fin m, stdAddChar ((k : ℕ) : ZMod (d * m))‖ ^ (2 * r) *
@@ -319,8 +334,9 @@ private theorem norm_sum_stdAddChar_pow_mul_card_le (α : Type*) [Fintype α]
         push_cast
         ring
 
-/-- For `d ≥ 3` the rotation sum is large: `2 m² ≤ 3 |σ|²`. This uses
-`sin (π / d) ≥ (3 / d) sin (π / 3)`, by concavity, `sin (π / (d m)) ≤ π / (d m)` and `π² < 10`. -/
+/-- For $`d \ge 3` the rotation sum is large: $`2 m^2 \le 3 |\sigma|^2`. This uses
+$`\sin (\pi / d) \ge (3 / d) \sin (\pi / 3)`, by concavity, $`\sin (\pi / (d m)) \le \pi / (d m)`
+and $`\pi^2 < 10`. -/
 private theorem two_mul_sq_le_three_mul_norm_sum_stdAddChar_sq {d m : ℕ} [NeZero d] [NeZero m]
     (hd : 3 ≤ d) :
     2 * (m : ℝ) ^ 2 ≤ 3 * ‖∑ k : Fin m, stdAddChar ((k : ℕ) : ZMod (d * m))‖ ^ 2 := by
@@ -349,7 +365,8 @@ private theorem two_mul_sq_le_three_mul_norm_sum_stdAddChar_sq {d m : ℕ} [NeZe
   have hπ : Real.pi ^ 2 < 10 := by nlinarith [Real.pi_lt_d2, Real.pi_pos]
   nlinarith [sq_nonneg s, sq_nonneg (m : ℝ)]
 
-/-- For `d = 3` and `m = 2` the rotation sum is `σ = 1 + e(1 / 6)`, with `|σ|² = 3`. -/
+/-- For $`d = 3` and $`m = 2` the rotation sum is $`\sigma = 1 + e(1 / 6)`, with $`|\sigma|^2 = 3`.
+-/
 private theorem norm_sum_stdAddChar_three_two_sq :
     ‖∑ k : Fin 2, stdAddChar ((k : ℕ) : ZMod (3 * 2))‖ ^ 2 = 3 := by
   have h := norm_sum_stdAddChar_mul_two_mul_sin (d := 3) (m := 2)
@@ -365,7 +382,8 @@ section Main
 
 open ZMod
 
-/-- The case `d = 3`, `r ∈ {3, 4}`: rotation by `m = 2`, with `|σ|² = 3 = (3 / 4) m²`. -/
+/-- The case $`d = 3`, $`r \in \{3, 4\}`: rotation by $`m = 2`, with
+$`|\sigma|^2 = 3 = (3 / 4) m^2`. -/
 private theorem card_burgessDegenerateTuples_three_le {r : ℕ} (hr₃ : 3 ≤ r) (hr₄ : r ≤ 4) :
     #(burgessDegenerateTuples α r 3) ≤ (2 * r - 1)‼ * Fintype.card α ^ r := by
   have hrot := norm_sum_stdAddChar_pow_mul_card_le α r (d := 3) (m := 2)
@@ -385,7 +403,7 @@ private theorem card_burgessDegenerateTuples_three_le {r : ℕ} (hr₃ : 3 ≤ r
   rw [← mul_assoc, ← mul_assoc]
   exact Nat.mul_le_mul_right _ hnum
 
-/-- The case `d ≥ 3`, `r ≥ 5`: rotation by `m = r`, with `|σ|² ≥ (2 / 3) m²`. -/
+/-- The case $`d \ge 3`, $`r \ge 5`: rotation by $`m = r`, with $`|\sigma|^2 \ge (2 / 3) m^2`. -/
 private theorem card_burgessDegenerateTuples_le_of_three_le_of_five_le {r d : ℕ} (hd : 3 ≤ d)
     (hr : 5 ≤ r) :
     #(burgessDegenerateTuples α r d) ≤ (2 * r - 1)‼ * Fintype.card α ^ r := by
@@ -411,9 +429,10 @@ private theorem card_burgessDegenerateTuples_le_of_three_le_of_five_le {r d : �
   rw [← mul_assoc, ← mul_assoc]
   exact Nat.mul_le_mul_right _ (Nat.three_pow_mul_factorial_le_two_pow_mul_doubleFactorial hr)
 
-/-- **The number of degenerate tuples in Burgess's moment bound.** For `d ≠ 1`, there are at
-most `(2r - 1)‼ |α|ʳ` pairs `(b, c)` of `r`-tuples with values in `α` such that every value occurs
-in `b` as often as in `c`, modulo `d` (for `d = 0`, exactly as often). -/
+/-- *The number of degenerate tuples in Burgess's moment bound.* For $`d \ne 1`, there are at most
+$`(2r - 1)!! \, |\alpha|^r` pairs $`(b, c)` of {lean}`r`-tuples with values in {lean}`α` such that
+every value occurs in $`b` as often as in $`c`, modulo {lean}`d` (for $`d = 0`, exactly as often).
+-/
 theorem card_burgessDegenerateTuples_le {r d : ℕ} (hd : d ≠ 1) :
     #(burgessDegenerateTuples α r d) ≤ (2 * r - 1)‼ * Fintype.card α ^ r := by
   rcases Nat.even_or_odd d with hde | hdo

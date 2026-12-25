@@ -13,36 +13,41 @@ import TauCeti.NumberTheory.NumberField.Cyclotomic.Frobenius.Basic
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Ramification
 import TauCeti.RingTheory.Ideal.Extended
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclotomic Galois characters as ray class characters
 
-Let `F = K(μ_m)` be an `m`-th cyclotomic extension of a number field `K`, and let `𝔪` be the
-modulus of `K` with finite part `(m)` and every real place in its infinite part. This file
-provides the Artin map of the abelian extension `F / K` as a homomorphism from the ray class group
-of `𝔪` to `Gal(F/K)`. It sends the ray class of a prime `𝔭 ∤ m` to the Frobenius at `𝔭`.
+Let $`F = K(\mu_m)` be an $`m`-th cyclotomic extension of a number field $`K`, and let
+$`\mathfrak{m}` be the modulus of $`K` with finite part $`(m)` and every real place in its infinite
+part. This file provides the Artin map of the abelian extension $`F / K` as a homomorphism from the
+ray class group of $`\mathfrak{m}` to $`\operatorname{Gal}(F/K)`. It sends the ray class of a prime
+$`\mathfrak{p} \nmid m` to the Frobenius at $`\mathfrak{p}`.
 
-Composing with it, every character `χ` of `Gal(F/K)` gives a ray class character of `𝔪`, and on
-the integral ideals prime to `m` the ideal weight `galoisCharacterWeight χ` of `χ` agrees with that
-ray class character.
+Composing with it, every character $`\chi` of $`\operatorname{Gal}(F/K)` gives a ray class character
+of $`\mathfrak{m}`, and on the integral ideals prime to $`m` the ideal weight
+$`\operatorname{galoisCharacterWeight}(\chi)` of $`\chi` agrees with that ray class character.
 
 ## Main definitions
 
-* `NumberField.Chebotarev.cyclotomicModulus`: the modulus of `K` with finite part `(m)` and
-  every real place in its infinite part.
-* `NumberField.Chebotarev.cyclotomicArtin`: the Artin map
-  `RayClassGroup (cyclotomicModulus K m) →* (F ≃ₐ[K] F)`.
+* {forward}`NumberField.Chebotarev.cyclotomicModulus`: the modulus of $`K` with finite part $`(m)`
+  and every real place in its infinite part.
+* {forward}`NumberField.Chebotarev.cyclotomicArtin`: the Artin map a monoid homomorphism from the
+  ray class group of {forward}`NumberField.Chebotarev.cyclotomicModulus` of $`K` and $`m` to the
+  group of $`K`-algebra automorphisms of $`F`.
 
 ## Main results
 
-* `NumberField.Chebotarev.cyclotomicArtin_idealClass_of_isArithFrobAt`: the Artin map sends the
-  ray class of a prime `𝔭 ∤ m` to the Frobenius at `𝔭`.
-* `NumberField.Chebotarev.cyclotomicArtin_comp_classMap_eq`: if `F` is both the `m`-th and the
-  `n`-th cyclotomic extension of `K`, the Artin maps of levels `m` and `n` agree on the ray class
-  group of every common multiple of the two cyclotomic moduli.
-* `MonoidHom.galoisCharacterWeight_eq_onIdeals_cyclotomicArtin`: on the integral ideals prime to
-  `m`, the ideal weight of a character `χ` of `Gal(F/K)` is the ray class character
-  `χ ∘ cyclotomicArtin`.
+* {forward}`NumberField.Chebotarev.cyclotomicArtin_idealClass_of_isArithFrobAt`: the Artin map sends
+  the ray class of a prime $`\mathfrak{p} \nmid m` to the Frobenius at $`\mathfrak{p}`.
+* {forward}`NumberField.Chebotarev.cyclotomicArtin_comp_classMap_eq`: if $`F` is both the $`m`-th
+  and the $`n`-th cyclotomic extension of $`K`, the Artin maps of levels $`m` and $`n` agree on the
+  ray class group of every common multiple of the two cyclotomic moduli.
+* {forward}`MonoidHom.galoisCharacterWeight_eq_onIdeals_cyclotomicArtin`: on the integral ideals
+  prime to $`m`, the ideal weight of a character $`\chi` of $`\operatorname{Gal}(F/K)` is the ray
+  class character $`\chi \circ \operatorname{cyclotomicArtin}`.
 -/
 
 public section
@@ -58,32 +63,33 @@ section Modulus
 
 variable (K : Type*) [Field K] [NumberField K] (m : ℕ) [NeZero m]
 
-/-- **The cyclotomic modulus** of level `m`: finite part the ideal `(m)` of `𝓞 K`, and every real
-place of `K` in the infinite part. The Artin map of `K(μ_m) / K` factors through its ray class
-group (`cyclotomicArtin`). The definition does not unfold outside this file; use
-`cyclotomicModulus_finitePart`, `mem_cyclotomicModulus_infinitePart` and
-`mem_cyclotomicModulus_support_iff`. -/
+/-- *The cyclotomic modulus* of level {lean}`m`: finite part the ideal $`(m)` of {lean}`𝓞 K`, and
+every real place of {lean}`K` in the infinite part. The Artin map of $`K(\mu_m) / K` factors through
+its ray class group ({forward}`cyclotomicArtin`). The definition does not unfold outside this file;
+use {forward}`cyclotomicModulus_finitePart`, {forward}`mem_cyclotomicModulus_infinitePart` and
+{forward}`mem_cyclotomicModulus_support_iff`. -/
 noncomputable def cyclotomicModulus : Modulus K where
   finitePart := Ideal.span {(m : 𝓞 K)}
   finitePart_ne_bot := Ideal.span_singleton_eq_bot.not.mpr (NeZero.ne _)
   infinitePart := (narrowModulus K).infinitePart
 
-/-- The finite part of the cyclotomic modulus of level `m` is the principal ideal `(m)`. -/
+/-- The finite part of the cyclotomic modulus of level {lean}`m` is the principal ideal $`(m)`. -/
 @[simp] theorem cyclotomicModulus_finitePart :
     (cyclotomicModulus K m).finitePart = Ideal.span {(m : 𝓞 K)} := (rfl)
 
-/-- Every real place of `K` lies in the infinite part of the cyclotomic modulus. -/
+/-- Every real place of {lean}`K` lies in the infinite part of the cyclotomic modulus. -/
 @[simp] theorem mem_cyclotomicModulus_infinitePart (w : {w : InfinitePlace K // w.IsReal}) :
     w ∈ (cyclotomicModulus K m).infinitePart := mem_narrowModulus_infinitePart w
 
 variable {K m}
 
-/-- A prime lies in the support of the cyclotomic modulus exactly when it divides `m`. -/
+/-- A prime lies in the support of the cyclotomic modulus exactly when it divides {lean}`m`. -/
 theorem mem_cyclotomicModulus_support_iff {v : HeightOneSpectrum (𝓞 K)} :
     v ∈ (cyclotomicModulus K m).support ↔ (m : 𝓞 K) ∈ v.asIdeal := by
   rw [Modulus.mem_support_iff, cyclotomicModulus_finitePart, Ideal.dvd_span_singleton]
 
-/-- The cyclotomic modulus of level `m` divides that of every multiple `n` of `m`. -/
+/-- The cyclotomic modulus of level {lean}`m` divides that of every multiple {lean}`n` of {lean}`m`.
+-/
 theorem cyclotomicModulus_dvd_cyclotomicModulus {n : ℕ} [NeZero n] (h : m ∣ n) :
     cyclotomicModulus K m ∣ cyclotomicModulus K n :=
   Modulus.dvd_iff.mpr ⟨by
@@ -91,7 +97,8 @@ theorem cyclotomicModulus_dvd_cyclotomicModulus {n : ℕ} [NeZero n] (h : m ∣ 
       Ideal.span_singleton_dvd_span_singleton_iff_dvd]
     exact Nat.cast_dvd_cast h, fun w _ ↦ mem_cyclotomicModulus_infinitePart K n w⟩
 
-/-- A height-one prime is prime to the cyclotomic modulus exactly when it does not divide `m`. -/
+/-- A height-one prime is prime to the cyclotomic modulus exactly when it does not divide {lean}`m`.
+-/
 theorem asIdeal_mem_integralIdealsPrimeTo_cyclotomicModulus_iff {v : HeightOneSpectrum (𝓞 K)} :
     v.asIdeal ∈ integralIdealsPrimeTo (cyclotomicModulus K m) ↔ (m : 𝓞 K) ∉ v.asIdeal :=
   Modulus.mem_integralIdealsPrimeTo.trans <|
@@ -118,8 +125,9 @@ end Auxiliary
 
 section Cyclotomic
 
-/-- For `F = K(μ_m)`, every prime of `𝓞 F` above a prime `v` of `𝓞 K` outside the support of
-`cyclotomicModulus K m` (that is, with `(m : 𝓞 K) ∉ v.asIdeal`) is unramified over `𝓞 K`. -/
+/-- For $`F = K(\mu_m)`, every prime of {lean}`𝓞 F` above a prime {lean}`v` of {lean}`𝓞 K` outside
+the support of {lean}`cyclotomicModulus K m` (that is, with {lean}`(m : 𝓞 K) ∉ v.asIdeal`) is
+unramified over {lean}`𝓞 K`. -/
 theorem isUnramifiedAt_of_notMem_cyclotomicModulus_support {K : Type*} [Field K] [NumberField K]
     (F : Type*) [Field F] [Algebra K F] (m : ℕ) [NeZero m]
     [IsCyclotomicExtension {m} K F]
@@ -225,11 +233,11 @@ private theorem ray_le_ker_cyclotomicArtinAway :
     (by simpa using sub_mem ha hb)
 
 variable (K) in
-/-- **The Artin map of a cyclotomic extension on the ray class group.** For `F = K(μ_m)` the
-Artin map of the abelian extension `F / K` on the fractional ideals prime to `m` is trivial on the
-ray of `cyclotomicModulus K m`, and so factors through its ray class group. The definition does
-not unfold outside this file; it sends the ray class of a prime `𝔭 ∤ m` to the Frobenius at `𝔭`
-(`cyclotomicArtin_idealClass_of_isArithFrobAt`). -/
+/-- *The Artin map of a cyclotomic extension on the ray class group.* For $`F = K(\mu_m)` the Artin
+map of the abelian extension $`F / K` on the fractional ideals prime to {lean}`m` is trivial on the
+ray of {lean}`cyclotomicModulus K m`, and so factors through its ray class group. The definition
+does not unfold outside this file; it sends the ray class of a prime $`\mathfrak{p} \nmid m` to the
+Frobenius at $`\mathfrak{p}` ({forward}`cyclotomicArtin_idealClass_of_isArithFrobAt`). -/
 noncomputable def cyclotomicArtin : RayClassGroup (cyclotomicModulus K m) →* (F ≃ₐ[K] F) :=
   rayClassLift (cyclotomicArtinAway F m) (ray_le_ker_cyclotomicArtinAway F m)
 
@@ -249,9 +257,9 @@ private theorem cyclotomicArtin_idealClass (I : integralIdealsPrimeTo (cyclotomi
     cyclotomicArtin K F m (idealClass _ I) = cyclotomicArtinIntegral F m I := by
   rw [idealClass_apply, cyclotomicArtin, rayClassLift_rayClassMk, cyclotomicArtinIntegral_apply]
 
-/-- **The Artin map sends the ray class of a prime to its Frobenius.** At a height-one prime `𝔭`
-not dividing `m`, every arithmetic Frobenius at every prime of `𝓞 F` above `𝔭` is the image of
-the ray class of `𝔭`. -/
+/-- *The Artin map sends the ray class of a prime to its Frobenius.* At a height-one prime {lean}`𝔭`
+not dividing {lean}`m`, every arithmetic Frobenius at every prime of {lean}`𝓞 F` above {lean}`𝔭` is
+the image of the ray class of {lean}`𝔭`. -/
 theorem cyclotomicArtin_idealClass_of_isArithFrobAt (𝔭 : HeightOneSpectrum (𝓞 K))
     (h𝔭 : 𝔭.asIdeal ∈ integralIdealsPrimeTo (cyclotomicModulus K m)) (Q : Ideal (𝓞 F))
     [Q.LiesOver 𝔭.asIdeal] {σ : F ≃ₐ[K] F} (hσ : IsArithFrobAt (𝓞 K) σ Q) :
@@ -278,9 +286,9 @@ private theorem cyclotomicArtin_classMap_idealClass_of_isArithFrobAt {𝔐 : Mod
   rw [classMap_idealClass, hincl]
   exact cyclotomicArtin_idealClass_of_isArithFrobAt F m 𝔭 _ Q hσ
 
-/-- **The Artin maps of two levels agree.** If `F` is both the `m`-th and the `n`-th cyclotomic
-extension of `K`, the Artin maps of levels `m` and `n` agree on the ray class group of every common
-multiple of the two cyclotomic moduli. -/
+/-- *The Artin maps of two levels agree.* If {lean}`F` is both the {lean}`m`-th and the {lean}`n`-th
+cyclotomic extension of {lean}`K`, the Artin maps of levels {lean}`m` and {lean}`n` agree on the ray
+class group of every common multiple of the two cyclotomic moduli. -/
 theorem cyclotomicArtin_comp_classMap_eq {𝔐 : Modulus K} (hm : cyclotomicModulus K m ∣ 𝔐)
     (hn : cyclotomicModulus K n ∣ 𝔐) :
     (cyclotomicArtin K F m).comp (classMap hm) = (cyclotomicArtin K F n).comp (classMap hn) := by
@@ -324,10 +332,10 @@ private theorem galoisCharacterWeight_asIdeal_eq_cyclotomicArtin (χ : (F ≃ₐ
     isConj_iff_eq.mp (ConjClasses.mk_eq_mk_iff_isConj.mp ((Quotient.out_eq _).trans
       (artinSymbol_eq_mk_of_isArithFrobAt v.asIdeal hur Q σ hσ)))]
 
-/-- **The ideal weight of a cyclotomic Galois character is a ray class character.** For a
-character `χ` of `Gal(F/K)` with `F = K(μ_m)`, the ideal weight `galoisCharacterWeight χ` agrees,
-on the integral ideals prime to `m`, with the ray class character `χ ∘ cyclotomicArtin K F m` of
-`cyclotomicModulus K m`. -/
+/-- *The ideal weight of a cyclotomic Galois character is a ray class character.* For a character
+{lean}`χ` of $`\operatorname{Gal}(F/K)` with $`F = K(\mu_m)`, the ideal weight
+{lean}`galoisCharacterWeight χ` agrees, on the integral ideals prime to {lean}`m`, with the ray
+class character {lean}`χ ∘ cyclotomicArtin K F m` of {lean}`cyclotomicModulus K m`. -/
 theorem galoisCharacterWeight_eq_onIdeals_cyclotomicArtin (χ : (F ≃ₐ[K] F) →* ℂˣ)
     (I : integralIdealsPrimeTo (cyclotomicModulus K m)) :
     galoisCharacterWeight (L := F) χ (I : Ideal (𝓞 K)) =

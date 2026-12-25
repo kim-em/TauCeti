@@ -8,41 +8,48 @@ module
 public import Mathlib.NumberTheory.Chebyshev
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.RightOfCurve
 import TauCeti.NumberTheory.LSeries.SmoothedSum.ZeroFreeRegion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The prime number theorem with de la Vallée Poussin's error term
 
-There is `c > 0` with `ψ(x) = x + O(x exp(-c √(log x)))`, where `ψ` is Chebyshev's function
-`Chebyshev.psi`.
+There is $`c > 0` with $`\psi(x) = x + O(x \exp(-c \sqrt{\log x}))`, where $`\psi` is Chebyshev's
+function {name}`Chebyshev.psi`.
 
-The proof applies Ingham's transfer theorem `TauCeti.LSeries.norm_sum_sub_mul_le_of_zeroFreeRegion`
-to `a = Λ`, with residue `r = 1` and width `η(t) = c / log t`. Its hypotheses on `ζ` come from the
-classical bound for `ζ′/ζ + 1/(s - 1)` right of the curve `Re s = 1 - β / log (|Im s| + 2)`, in the
-shape the transfer theorem consumes: `TauCeti.exists_neg_logDeriv_riemannZeta_eq_add_and_norm_le`
-writes `-ζ′/ζ = G + 1/(s - 1)` with `G` holomorphic on an open set containing
-`1 - c / log (|Im s| + 3) ≤ Re s` and `‖G(s)‖ ≤ C log (|Im s| + 3)` there. For
-`η(t) = c / log t` the Ingham exponent is at least `√c √(log x)`
-(`TauCeti.le_inghamExponent_of_mul_log_rpow_le` at `A = 1`).
+The proof applies Ingham's transfer theorem
+{name}`TauCeti.LSeries.norm_sum_sub_mul_le_of_zeroFreeRegion` to $`a = \Lambda`, with residue
+$`r = 1` and width $`\eta(t) = c / \log t`. Its hypotheses on $`\zeta` come from the classical bound
+for $`\zeta'/\zeta + 1/(s - 1)` right of the curve
+$`\operatorname{Re} s = 1 - \beta / \log (|\operatorname{Im} s| + 2)`, in the shape the transfer
+theorem consumes: {name}`TauCeti.exists_neg_logDeriv_riemannZeta_eq_add_and_norm_le` writes
+$`-\zeta'/\zeta = G + 1/(s - 1)` with $`G` holomorphic on an open set containing
+$`1 - c / \log (|\operatorname{Im} s| + 3) \le \operatorname{Re} s` and
+$`\|G(s)\| \le C \log (|\operatorname{Im} s| + 3)` there. For $`\eta(t) = c / \log t` the Ingham
+exponent is at least $`\sqrt{c} \sqrt{\log x}` ({name}`TauCeti.le_inghamExponent_of_mul_log_rpow_le`
+at $`A = 1`).
 
 ## Main results
 
-* `Chebyshev.exists_abs_psi_sub_le_mul_exp_neg_mul_sqrt_log`: `|ψ(x) - x| ≤ C x exp(-c √(log x))`
-  for `x ≥ 3`.
-* `Chebyshev.exists_abs_psi_sub_le_mul_exp_neg_mul_sqrt_log_one_le`: the same bound, with
-  `C > 0`, for every `x ≥ 1`.
-* `Chebyshev.exists_isBigO_psi_sub_id_mul_exp_neg_mul_sqrt_log`:
-  `ψ(x) - x = O(x exp(-c √(log x)))`.
+* {forward}`Chebyshev.exists_abs_psi_sub_le_mul_exp_neg_mul_sqrt_log`:
+  $`|\psi(x) - x| \le C x \exp(-c \sqrt{\log x})` for $`x \ge 3`.
+* {forward}`Chebyshev.exists_abs_psi_sub_le_mul_exp_neg_mul_sqrt_log_one_le`: the same bound, with
+  $`C > 0`, for every $`x \ge 1`.
+* {forward}`Chebyshev.exists_isBigO_psi_sub_id_mul_exp_neg_mul_sqrt_log`:
+  $`\psi(x) - x = O(x \exp(-c \sqrt{\log x}))`.
 
 ## References
 
 * C.-J. de la Vallée Poussin, *Sur la fonction ζ(s) de Riemann et le nombre des nombres premiers
   inférieurs à une limite donnée*, Mém. Couronnés Acad. Roy. Belgique 59 (1899).
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., §18.
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I. Classical Theory*,
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., §18.
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I. Classical Theory_,
   Theorem 6.9.
-* A. Kontorovich, T. Tao et al., *PrimeNumberTheoremAnd*,
-  <https://github.com/AlexKontorovich/PrimeNumberTheoremAnd>, Theorem `StrongPNT` in
-  `PrimeNumberTheoremAnd/StrongPNT.lean`, which proves the `O`-form below by the same route.
+* A. Kontorovich, T. Tao et al., _PrimeNumberTheoremAnd_,
+  {url}`https://github.com/AlexKontorovich/PrimeNumberTheoremAnd`, Theorem StrongPNT in
+  [PrimeNumberTheoremAnd/StrongPNT.lean](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/main/PrimeNumberTheoremAnd/StrongPNT.lean),
+  which proves the $`O`-form below by the same route.
 -/
 
 public section
@@ -54,8 +61,8 @@ namespace Chebyshev
 
 open TauCeti
 
-/-- **The prime number theorem with de la Vallée Poussin's error term**, explicit form: there are
-`c > 0` and `C` with `|ψ(x) - x| ≤ C x exp(-c √(log x))` for every `x ≥ 3`. -/
+/-- *The prime number theorem with de la Vallée Poussin's error term*, explicit form: there are
+$`c > 0` and $`C` with $`|\psi(x) - x| \le C x \exp(-c \sqrt{\log x})` for every $`x \ge 3`. -/
 theorem exists_abs_psi_sub_le_mul_exp_neg_mul_sqrt_log :
     ∃ c > 0, ∃ C : ℝ, ∀ x : ℝ, 3 ≤ x →
       |ψ x - x| ≤ C * x * Real.exp (-c * √(Real.log x)) := by
@@ -102,7 +109,7 @@ theorem exists_abs_psi_sub_le_mul_exp_neg_mul_sqrt_log :
         refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) (by positivity)
         nlinarith [mul_le_mul_of_nonneg_left hω hc'.le]
 
-/-- The de la Vallée Poussin bound with a positive constant on the whole range `x ≥ 1`. -/
+/-- The de la Vallée Poussin bound with a positive constant on the whole range $`x \ge 1`. -/
 theorem exists_abs_psi_sub_le_mul_exp_neg_mul_sqrt_log_one_le :
     ∃ c > 0, ∃ C > 0, ∀ t : ℝ, 1 ≤ t → |ψ t - t| ≤ C * t * Real.exp (-c * √(Real.log t)) := by
   obtain ⟨c, hc, C, hC⟩ := exists_abs_psi_sub_le_mul_exp_neg_mul_sqrt_log
@@ -124,8 +131,8 @@ theorem exists_abs_psi_sub_le_mul_exp_neg_mul_sqrt_log_one_le :
       mul_le_mul_of_nonneg_left (hexp.trans (le_mul_of_one_le_left (Real.exp_pos _).le ht)) hD.le
     _ ≤ _ := by rw [mul_assoc]; gcongr; exact le_max_right ..
 
-/-- **The prime number theorem with de la Vallée Poussin's error term**: there is `c > 0` with
-`ψ(x) - x = O(x exp(-c √(log x)))`. -/
+/-- *The prime number theorem with de la Vallée Poussin's error term*: there is $`c > 0` with
+$`\psi(x) - x = O(x \exp(-c \sqrt{\log x}))`. -/
 theorem exists_isBigO_psi_sub_id_mul_exp_neg_mul_sqrt_log :
     ∃ c > 0, (fun x ↦ ψ x - x) =O[atTop] fun x ↦ x * Real.exp (-c * √(Real.log x)) := by
   obtain ⟨c, hc, C, hC⟩ := exists_abs_psi_sub_le_mul_exp_neg_mul_sqrt_log

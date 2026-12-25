@@ -14,38 +14,42 @@ import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Analysis.SpecialFunctions.Log.Bounds
 import TauCeti.NumberTheory.ArithmeticFunction.Misc
 import TauCeti.NumberTheory.Harmonic.FloorSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The average order of the divisor function
 
-Write `τ(n) = σ₀(n)` for the number of divisors of `n`. This file proves Dirichlet's theorem that
-`τ(n)` is `log n` on average, in the form
+Write $`\tau(n) = \sigma_0(n)` for the number of divisors of $`n`. This file proves Dirichlet's
+theorem that $`\tau(n)` is $`\log n` on average, in the form
 
-  `∑_{n ≤ x} τ(n) = x log x + (2γ - 1) x + O(√x)`,
+  $`\sum_{n \le x} \tau(n) = x \log x + (2\gamma - 1) x + O(\sqrt{x})`,
 
-where `γ` is the Euler–Mascheroni constant, with the explicit error `6 √x` for every real
-`x ≥ 0`.
+where $`\gamma` is the Euler–Mascheroni constant, with the explicit error $`6 \sqrt{x}` for every
+real $`x \ge 0`.
 
-The proof is Dirichlet's hyperbola method. The sum counts the pairs `(a, b)` of positive integers
-with `a b ≤ N`, and such a pair has `a ≤ M` or `b ≤ M` for `M = ⌊√N⌋`. Counting the pairs with
-`a ≤ M`, those with `b ≤ M`, and the `M²` pairs with both, gives the exact identity
-`∑_{n ≤ N} τ(n) + M² = 2 ∑_{a ≤ M} ⌊N / a⌋`. Replacing `⌊N / a⌋` by `x / a` costs at most `M`, and
-the harmonic sum `∑_{a ≤ M} 1 / a` is `log M + γ` up to `1 / (2M)`
-(`TauCeti.harmonic_sub_log_sub_eulerMascheroniConstant_le`).
+The proof is Dirichlet's hyperbola method. The sum counts the pairs $`(a, b)` of positive integers
+with $`a b \le N`, and such a pair has $`a \le M` or $`b \le M` for $`M = \lfloor\sqrt{N}\rfloor`.
+Counting the pairs with $`a \le M`, those with $`b \le M`, and the $`M^2` pairs with both, gives the
+exact identity $`\sum_{n \le N} \tau(n) + M^2 = 2 \sum_{a \le M} \lfloor N / a\rfloor`. Replacing
+$`\lfloor N / a\rfloor` by $`x / a` costs at most $`M`, and the harmonic sum $`\sum_{a \le M} 1 / a`
+is $`\log M + \gamma` up to $`1 / (2M)`
+({name}`TauCeti.harmonic_sub_log_sub_eulerMascheroniConstant_le`).
 
 ## Main results
 
-* `TauCeti.divisorSummatory` and `TauCeti.divisorError`: the inclusive divisor sum and
-  its difference from the Dirichlet main term.
-* `TauCeti.sum_Ioc_sigma_zero_add_sqrt_sq`: the hyperbola identity
-  `∑_{n ≤ N} τ(n) + ⌊√N⌋² = 2 ∑_{a ≤ ⌊√N⌋} ⌊N / a⌋`, and
-  `TauCeti.sum_Ioc_sigma_zero_natFloor_add_sq`, the same with a real cutoff.
-* `TauCeti.abs_divisorError_le`: `|Δ(x)| ≤ 6 √x` for `x ≥ 0`.
-* `TauCeti.isBigO_divisorError`: the error is `O(√x)` as `x → ∞`.
+* {forward}`TauCeti.divisorSummatory` and {forward}`TauCeti.divisorError`: the inclusive divisor sum
+  and its difference from the Dirichlet main term.
+* {forward}`TauCeti.sum_Ioc_sigma_zero_add_sqrt_sq`: the hyperbola identity
+  $`\sum_{n \le N} \tau(n) + \lfloor\sqrt{N}\rfloor^2 = 2 \sum_{a \le \lfloor\sqrt{N}\rfloor} \lfloor N / a\rfloor`,
+  and {forward}`TauCeti.sum_Ioc_sigma_zero_natFloor_add_sq`, the same with a real cutoff.
+* {forward}`TauCeti.abs_divisorError_le`: $`|\Delta(x)| \le 6 \sqrt{x}` for $`x \ge 0`.
+* {forward}`TauCeti.isBigO_divisorError`: the error is $`O(\sqrt{x})` as $`x \to \infty`.
 
 ## References
 
-* D. Koukoulopoulos, *The Distribution of Prime Numbers*, Graduate Studies in Mathematics 203,
+* D. Koukoulopoulos, _The Distribution of Prime Numbers_, Graduate Studies in Mathematics 203,
   AMS (2019), Theorem 3.3.
 -/
 
@@ -56,15 +60,16 @@ open scoped ArithmeticFunction.sigma ArithmeticFunction.zeta
 
 namespace TauCeti
 
-/-- The inclusive sum `∑_{1 ≤ n ≤ x} τ(n)` at a real cutoff. -/
+/-- The inclusive sum $`\sum_{1 \le n \le x} \tau(n)` at a real cutoff. -/
 noncomputable def divisorSummatory (x : ℝ) : ℝ :=
   summatory (fun n : ℕ ↦ n) (fun n ↦ (σ 0 n : ℝ)) x
 
-/-- The inclusive divisor sum is the generic summatory function with weight `σ 0`. -/
+/-- The inclusive divisor sum is the generic summatory function with weight {lean}`σ 0`. -/
 theorem divisorSummatory_eq_summatory (x : ℝ) :
     divisorSummatory x = summatory (fun n : ℕ ↦ n) (fun n ↦ (σ 0 n : ℝ)) x := (rfl)
 
-/-- The divisor summatory function is the sum of `σ 0` over the positive naturals up to `⌊x⌋₊`. -/
+/-- The divisor summatory function is the sum of {lean}`σ 0` over the positive naturals up to
+$`\lfloor x\rfloor_+`. -/
 theorem divisorSummatory_def (x : ℝ) :
     divisorSummatory x = ∑ n ∈ Ioc 0 ⌊x⌋₊, (σ 0 n : ℝ) := by
   have hinterval : Icc 1 ⌊x⌋₊ = Ioc 0 ⌊x⌋₊ := by
@@ -84,7 +89,7 @@ theorem divisorSummatory_eq_zero_of_lt_one {x : ℝ} (hx : x < 1) : divisorSumma
 @[simp] theorem divisorSummatory_zero : divisorSummatory 0 = 0 :=
   divisorSummatory_eq_zero_of_lt_one zero_lt_one
 
-/-- The Dirichlet divisor remainder `Δ(x) = D(x) - x (log x + 2γ - 1)`. -/
+/-- The Dirichlet divisor remainder $`\Delta(x) = D(x) - x(\log x + 2\gamma - 1)`. -/
 noncomputable def divisorError (x : ℝ) : ℝ :=
   divisorSummatory x - x * (log x + (2 * eulerMascheroniConstant - 1))
 
@@ -96,9 +101,11 @@ theorem divisorError_def (x : ℝ) :
 @[simp] theorem divisorError_zero : divisorError 0 = 0 := by
   simp only [divisorError_def, divisorSummatory_zero, zero_mul, sub_zero]
 
-/-- **Dirichlet's hyperbola identity** for the divisor function:
-`∑_{n ≤ N} τ(n) + M² = 2 ∑_{a ≤ M} ⌊N / a⌋`, where `M = ⌊√N⌋`. This is the hyperbola method
-`ArithmeticFunction.sum_Ioc_mul_add_mul_eq_sum_sum_add_sum_sum` for `τ = ζ * ζ`. -/
+/-- *Dirichlet's hyperbola identity* for the divisor function:
+$`\sum_{n \le N} \tau(n) + M^2 = 2 \sum_{a \le M} \lfloor N / a\rfloor`, where
+$`M = \lfloor\sqrt{N}\rfloor`. This is the hyperbola method
+{name}`ArithmeticFunction.sum_Ioc_mul_add_mul_eq_sum_sum_add_sum_sum` for
+$`\tau = \zeta \cdot \zeta`. -/
 theorem sum_Ioc_sigma_zero_add_sqrt_sq (N : ℕ) :
     ∑ n ∈ Ioc 0 N, σ 0 n + N.sqrt ^ 2 = 2 * ∑ a ∈ Ioc 0 N.sqrt, N / a := by
   have hl : ∑ a ∈ Ioc 0 N.sqrt, ζ a * (N / a) = ∑ a ∈ Ioc 0 N.sqrt, N / a :=
@@ -115,14 +122,16 @@ theorem sum_Ioc_sigma_zero_add_sqrt_sq (N : ℕ) :
 
 /-! ### The average order -/
 
-/-- **Dirichlet's hyperbola identity** for the divisor function, with a real cutoff:
-`∑_{n ≤ x} τ(n) + ⌊√x⌋² = 2 ∑_{a ≤ √x} ⌊x / a⌋`. -/
+/-- *Dirichlet's hyperbola identity* for the divisor function, with a real cutoff:
+$`\sum_{n \le x} \tau(n) + \lfloor\sqrt{x}\rfloor^2 = 2 \sum_{a \le \sqrt{x}} \lfloor x / a\rfloor`.
+-/
 theorem sum_Ioc_sigma_zero_natFloor_add_sq (x : ℝ) :
     ∑ n ∈ Ioc 0 ⌊x⌋₊, σ 0 n + ⌊√x⌋₊ ^ 2 = 2 * ∑ a ∈ Ioc 0 ⌊√x⌋₊, ⌊x / a⌋₊ := by
   simp only [nat_floor_real_sqrt_eq_nat_sqrt_floor, Nat.floor_div_natCast]
   exact sum_Ioc_sigma_zero_add_sqrt_sq _
 
-/-- For `0 ≤ x < 1` the main term `x log x + (2γ - 1) x` is at most `6 √x` in absolute value. -/
+/-- For $`0 \le x < 1` the main term $`x \log x + (2\gamma - 1) x` is at most $`6 \sqrt{x}` in
+absolute value. -/
 private theorem abs_mul_log_add_le_of_lt_one {x : ℝ} (hx : 0 ≤ x) (hx1 : x < 1) :
     |x * log x + (2 * eulerMascheroniConstant - 1) * x| ≤ 6 * √x := by
   rcases hx.eq_or_lt with rfl | hx0
@@ -144,9 +153,9 @@ private theorem abs_mul_log_add_le_of_lt_one {x : ℝ} (hx : 0 ≤ x) (hx1 : x <
   rw [hprod, abs_le]
   constructor <;> nlinarith [mul_nonneg hs.le hs.le, mul_nonpos_of_nonneg_of_nonpos hs.le hlog_le]
 
-/-- **Dirichlet's theorem on the average order of the divisor function**, with an explicit error:
-`|∑_{n ≤ x} τ(n) - (x log x + (2γ - 1) x)| ≤ 6 √x` for every real `x ≥ 0`, where `γ` is the
-Euler–Mascheroni constant. -/
+/-- *Dirichlet's theorem on the average order of the divisor function*, with an explicit error:
+$`|\sum_{n \le x} \tau(n) - (x \log x + (2\gamma - 1) x)| \le 6 \sqrt{x}` for every real $`x \ge 0`,
+where $`\gamma` is the Euler–Mascheroni constant. -/
 theorem abs_divisorError_le {x : ℝ} (hx : 0 ≤ x) : |divisorError x| ≤ 6 * √x := by
   rw [divisorError_def, mul_add, mul_comm x (2 * eulerMascheroniConstant - 1)]
   rcases lt_or_ge x 1 with hx1 | hx1
@@ -190,8 +199,8 @@ theorem abs_divisorError_le {x : ℝ} (hx : 0 ≤ x) : |divisorError x| ≤ 6 * 
   rw [hlogx, abs_le]
   constructor <;> nlinarith [sqrt_nonneg x]
 
-/-- **Dirichlet's theorem on the average order of the divisor function**:
-`∑_{n ≤ x} τ(n) = x log x + (2γ - 1) x + O(√x)` as `x → ∞`. -/
+/-- *Dirichlet's theorem on the average order of the divisor function*:
+$`\sum_{n \le x} \tau(n) = x \log x + (2\gamma - 1) x + O(\sqrt{x})` as $`x \to \infty`. -/
 theorem isBigO_divisorError : divisorError =O[Filter.atTop] fun x ↦ √x :=
   Asymptotics.IsBigO.of_bound 6 <| (Filter.eventually_ge_atTop 0).mono fun x hx ↦ by
     rw [norm_eq_abs, norm_eq_abs, abs_of_nonneg (sqrt_nonneg x)]

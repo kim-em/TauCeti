@@ -11,19 +11,22 @@ import TauCeti.Analysis.Contour.Residue.Germ
 import TauCeti.Analysis.Meromorphic.Basic
 import TauCeti.Analysis.Meromorphic.Order
 
+set_option doc.verso true
+
 /-!
 # Poles of finite sums of Riesz Mellin expressions
 
 A finite linear combination of first Riesz Mellin expressions has at most simple poles
-away from zero. Their residues share the factor `1 / (z * (1 - z))`, so cancellation is
+away from zero. Their residues share the factor $`1 / (z \cdot (1 - z))`, so cancellation is
 exactly cancellation in the weighted sum of the orders of the underlying functions. With
 nonnegative real weights and pole-free summands there is no cancellation, and at real
 points strictly between zero and one the residue is positive.
 
-The residue and no-cancellation argument follows L. Alpöge's `Deduction.poleData` in his
+The residue and no-cancellation argument follows L. Alpöge's pole-data deduction lemma in his
 [Lean formalization](https://github.com/leanprover-community/riemann-hypothesis),
-`src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/poleData.lean`, there
-for families of Dirichlet characters.
+[`poleData.lean`][poleData], there for families of Dirichlet characters.
+
+[poleData]: https://github.com/leanprover-community/riemann-hypothesis/blob/e2d63d253904023ae299743da96a19ea8cd73fce/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/poleData.lean
 -/
 
 public section
@@ -39,13 +42,13 @@ section Scalars
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra 𝕜 ℂ]
 
 /-- A finite weighted sum of Riesz Mellin expressions is meromorphic, for weights in any normed
-field acting on `ℂ` (such as `ℝ` or `ℂ`). -/
+field acting on $`\mathbb{C}` (such as $`\mathbb{R}` or $`\mathbb{C}`). -/
 theorem meromorphic_sum_rieszRemainderMellin (c : ι → 𝕜) :
     Meromorphic (∑ i ∈ t, c i • rieszRemainderMellin (L i)) :=
   Meromorphic.sum fun i _ z ↦ (meromorphicAt_rieszRemainderMellin (L i) z).const_smul (c i)
 
 /-- Away from zero a finite weighted sum of Riesz Mellin expressions has at most simple poles.
-No condition on the weights is needed; they may lie in any normed field acting on `ℂ`. -/
+No condition on the weights is needed; they may lie in any normed field acting on $`\mathbb{C}`. -/
 theorem neg_one_le_meromorphicOrderAt_sum_rieszRemainderMellin (c : ι → 𝕜)
     (hL : ∀ i ∈ t, Meromorphic (L i)) (hz : z ≠ 0) :
     -1 ≤ meromorphicOrderAt (∑ i ∈ t, c i • rieszRemainderMellin (L i)) z := by
@@ -62,7 +65,7 @@ end Scalars
 
 /-- The residue of a finite complex-weighted sum of Riesz Mellin expressions is the
 weighted sum of orders divided by the common Riesz denominator. Infinite orders contribute
-zero; at `z = 1` both sides are zero, by normalization and division by zero respectively. -/
+zero; at $`z = 1` both sides are zero, by normalization and division by zero respectively. -/
 theorem residue_sum_rieszRemainderMellin (c : ι → ℂ)
     (hL : ∀ i ∈ t, Meromorphic (L i)) (hz : z ≠ 0) :
     Contour.residue (∑ i ∈ t, c i • rieszRemainderMellin (L i)) z =
@@ -102,7 +105,7 @@ private theorem residue_sum_rieszRemainderMellin_real (c : ι → ℝ)
   simp only [← Complex.coe_smul, residue_sum_rieszRemainderMellin _ hL hz, ofReal_sum,
     ofReal_mul, ofReal_intCast]
 
-/-- Off zero and one, if the weights are nonnegative and no summand `L i` has a pole, the
+/-- Off zero and one, if the weights are nonnegative and no summand $`L(i)` has a pole, the
 real-weighted Riesz Mellin sum has a pole exactly when some summand with nonzero weight has
 a finite positive order there. Nonnegativity rules out cancellation between residues. -/
 theorem meromorphicOrderAt_sum_rieszRemainderMellin_neg_iff_of_nonneg {c : ι → ℝ}
@@ -125,7 +128,7 @@ theorem meromorphicOrderAt_sum_rieszRemainderMellin_neg_iff_of_nonneg {c : ι �
     exact ⟨fun h' ↦ ⟨h.ne', h'⟩, And.right⟩
 
 /-- At a real pole strictly between zero and one, if the weights are nonnegative and no
-summand `L i` has a pole there, the residue of the real-weighted Riesz Mellin sum is a
+summand $`L(i)` has a pole there, the residue of the real-weighted Riesz Mellin sum is a
 positive real number. -/
 theorem exists_pos_residue_sum_rieszRemainderMellin_of_nonneg {c : ι → ℝ}
     (hc : ∀ i ∈ t, 0 ≤ c i) (hL : ∀ i ∈ t, Meromorphic (L i)) {r : ℝ} (hr : 0 < r)

@@ -7,36 +7,41 @@ module
 
 public import TauCeti.NumberTheory.Chebotarev.RamifiedPrimes
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.Ramification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ramified primes of a cyclotomic compositum
 
-Let `K ⊆ L ⊆ M` be a tower of number fields. A prime of `K` ramifying in `L` ramifies in `M`: an
-unramified prime of `𝓞 M` lies over an unramified prime of `𝓞 L`. When `M = L(μ_m)` is an `m`-th
-cyclotomic extension of `L`, a partial converse holds: every prime of `K` that ramifies in `M` but
-not in `L` divides `m`. Away from `m` the two ramified sets therefore agree.
+Let $`K \subseteq L \subseteq M` be a tower of number fields. A prime of $`K` ramifying in $`L`
+ramifies in $`M`: an unramified prime of $`\mathcal{O} M` lies over an unramified prime of
+$`\mathcal{O} L`. When $`M = L(\mu_m)` is an $`m`-th cyclotomic extension of $`L`, a partial
+converse holds: every prime of $`K` that ramifies in $`M` but not in $`L` divides $`m`. Away from
+$`m` the two ramified sets therefore agree.
 
-This is the ramification half of the compositum step in the cyclotomic crossing for the
-Chebotarev density theorem. The Frobenius compatibility of the compositum,
-`NumberField.Chebotarev.mem_frobeniusPrimeSet_galEquivProd_symm_iff`, is stated for primes
-unramified in `M` and prime to `m`; `notMem_ramifiedPrimes_iff_of_natCast_notMem` turns the first
-hypothesis into unramifiedness in `L`, so the primes discarded on passing from `L` to `M` all lie
-above `m` and form a finite set.
+This is the ramification half of the compositum step in the cyclotomic crossing for the Chebotarev
+density theorem. The Frobenius compatibility of the compositum,
+{name (scope := "TauCeti.NumberTheory.Chebotarev.Crossing.CompositumFrobenius")}`NumberField.Chebotarev.mem_frobeniusPrimeSet_galEquivProd_symm_iff`,
+is stated for primes unramified in $`M` and prime to $`m`;
+{forward (full := NumberField.Chebotarev.notMem_ramifiedPrimes_iff_of_natCast_notMem)}`notMem_ramifiedPrimes_iff_of_natCast_notMem`
+turns the first hypothesis into unramifiedness in $`L`, so the primes discarded on passing from $`L`
+to $`M` all lie above $`m` and form a finite set.
 
 ## Main results
 
-* `NumberField.Chebotarev.mem_ramifiedPrimes_of_mem_ramifiedPrimes_of_natCast_notMem`: for
-  `M = L(μ_m)`, a prime of `K` ramifying in `M` and not dividing `m` ramifies in `L`.
-* `NumberField.Chebotarev.ramifiedPrimes_subset_ramifiedPrimes_union_natCast_mem`: the same
+* {forward}`NumberField.Chebotarev.mem_ramifiedPrimes_of_mem_ramifiedPrimes_of_natCast_notMem`: for
+  $`M = L(\mu_m)`, a prime of $`K` ramifying in $`M` and not dividing $`m` ramifies in $`L`.
+* {forward}`NumberField.Chebotarev.ramifiedPrimes_subset_ramifiedPrimes_union_natCast_mem`: the same
   statement as an inclusion of sets,
-  `ramifiedPrimes K M ⊆ ramifiedPrimes K L ∪ {𝔭 | (m : 𝓞 K) ∈ 𝔭}`.
-* `NumberField.Chebotarev.mem_ramifiedPrimes_iff_of_natCast_notMem` and
-  `NumberField.Chebotarev.notMem_ramifiedPrimes_iff_of_natCast_notMem`: away from `m`, ramifying in
-  `M` and ramifying in `L` are equivalent.
+  $`\operatorname{ramifiedPrimes}(K, M) \subseteq \operatorname{ramifiedPrimes}(K, L) \cup \{\mathfrak{p} \mid (m : \mathcal{O}_K) \in \mathfrak{p}\}`.
+* {forward}`NumberField.Chebotarev.mem_ramifiedPrimes_iff_of_natCast_notMem` and
+  {forward}`NumberField.Chebotarev.notMem_ramifiedPrimes_iff_of_natCast_notMem`: away from $`m`,
+  ramifying in $`M` and ramifying in $`L` are equivalent.
 
 ## References
 
-* R. Sharifi, *Algebraic Number Theory*, the proof of Theorem 7.2.2, where the auxiliary
+* R. Sharifi, _Algebraic Number Theory_, the proof of Theorem 7.2.2, where the auxiliary
   cyclotomic compositum adds ramification only above the auxiliary prime.
 -/
 
@@ -53,9 +58,9 @@ variable {K L M : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Fi
 
 variable (m : ℕ) [IsCyclotomicExtension {m} L M]
 
-/-- **A cyclotomic compositum ramifies newly only above the level.** Let `M = L(μ_m)` for a tower
-`K ⊆ L ⊆ M` of number fields. A prime `𝔭` of `K` that ramifies in `M` and does not divide `m`
-already ramifies in `L`. -/
+/-- *A cyclotomic compositum ramifies newly only above the level.* Let $`M = L(\mu_m)` for a tower
+$`K \subseteq L \subseteq M` of number fields. A prime {lean}`𝔭` of {lean}`K` that ramifies in
+{lean}`M` and does not divide {lean}`m` already ramifies in {lean}`L`. -/
 theorem mem_ramifiedPrimes_of_mem_ramifiedPrimes_of_natCast_notMem {𝔭 : HeightOneSpectrum (𝓞 K)}
     (h𝔭 : 𝔭 ∈ ramifiedPrimes K M) (hm : (m : 𝓞 K) ∉ 𝔭.asIdeal) : 𝔭 ∈ ramifiedPrimes K L := by
   rw [mem_ramifiedPrimes_iff] at h𝔭 ⊢
@@ -81,8 +86,9 @@ theorem mem_ramifiedPrimes_of_mem_ramifiedPrimes_of_natCast_notMem {𝔭 : Heigh
       exact Ideal.map_le_iff_le_comap.mp hLK
     exact ⟨P, inferInstance, this, dvd_differentIdeal_iff.mp hP⟩
 
-/-- **The ramified primes of a cyclotomic compositum.** For `M = L(μ_m)` over a tower
-`K ⊆ L ⊆ M` of number fields, a prime of `K` ramifying in `M` ramifies in `L` or divides `m`. -/
+/-- *The ramified primes of a cyclotomic compositum.* For $`M = L(\mu_m)` over a tower
+$`K \subseteq L \subseteq M` of number fields, a prime of {lean}`K` ramifying in {lean}`M` ramifies
+in {lean}`L` or divides {lean}`m`. -/
 theorem ramifiedPrimes_subset_ramifiedPrimes_union_natCast_mem :
     (ramifiedPrimes K M : Set (HeightOneSpectrum (𝓞 K))) ⊆
       ramifiedPrimes K L ∪ {𝔭 | (m : 𝓞 K) ∈ 𝔭.asIdeal} := by
@@ -91,9 +97,10 @@ theorem ramifiedPrimes_subset_ramifiedPrimes_union_natCast_mem :
   · exact Or.inr hm
   · exact Or.inl (mem_ramifiedPrimes_of_mem_ramifiedPrimes_of_natCast_notMem m h𝔭 hm)
 
-/-- **Away from the level, a cyclotomic compositum ramifies exactly where its base does.** For
-`M = L(μ_m)` over a tower `K ⊆ L ⊆ M` of number fields and a prime `𝔭` of `K` not dividing `m`,
-`𝔭` ramifies in `M` if and only if it ramifies in `L`. -/
+/-- *Away from the level, a cyclotomic compositum ramifies exactly where its base does.* For
+$`M = L(\mu_m)` over a tower $`K \subseteq L \subseteq M` of number fields and a prime {lean}`𝔭` of
+{lean}`K` not dividing {lean}`m`, {lean}`𝔭` ramifies in {lean}`M` if and only if it ramifies in
+{lean}`L`. -/
 -- This is not a simp lemma: `mem_ramifiedPrimes_iff` already normalizes its left-hand side, and
 -- neither the intermediate field `L` nor the level `m` can be inferred from that side alone.
 theorem mem_ramifiedPrimes_iff_of_natCast_notMem {𝔭 : HeightOneSpectrum (𝓞 K)}
@@ -101,9 +108,10 @@ theorem mem_ramifiedPrimes_iff_of_natCast_notMem {𝔭 : HeightOneSpectrum (𝓞
   ⟨fun h ↦ mem_ramifiedPrimes_of_mem_ramifiedPrimes_of_natCast_notMem m h hm,
     fun h ↦ ramifiedPrimes_subset_ramifiedPrimes h⟩
 
-/-- The negated form of `mem_ramifiedPrimes_iff_of_natCast_notMem`: away from `m`, a prime of `K`
-is unramified in `M = L(μ_m)` if and only if it is unramified in `L`. This is the form in which
-the unramifiedness hypothesis of the compositum's Frobenius compatibility is discharged. -/
+/-- The negated form of {name}`mem_ramifiedPrimes_iff_of_natCast_notMem`: away from {lean}`m`, a
+prime of {lean}`K` is unramified in $`M = L(\mu_m)` if and only if it is unramified in {lean}`L`.
+This is the form in which the unramifiedness hypothesis of the compositum's Frobenius compatibility
+is discharged. -/
 theorem notMem_ramifiedPrimes_iff_of_natCast_notMem {𝔭 : HeightOneSpectrum (𝓞 K)}
     (hm : (m : 𝓞 K) ∉ 𝔭.asIdeal) : 𝔭 ∉ ramifiedPrimes K M ↔ 𝔭 ∉ ramifiedPrimes K L :=
   (mem_ramifiedPrimes_iff_of_natCast_notMem m hm).not

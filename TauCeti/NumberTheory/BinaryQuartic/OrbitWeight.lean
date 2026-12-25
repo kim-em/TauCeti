@@ -9,12 +9,15 @@ public import TauCeti.NumberTheory.BinaryQuartic.Projective
 public import TauCeti.GroupTheory.GroupAction.Orbit.Weight
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup.ProjectiveImage
 
+set_option doc.verso true
+
 /-!
 # Integral orbit weights of binary quartics
 
-For a coefficient inclusion such as `ℤ → ℚ` or `ℤ_p → ℚ_p`, the integral orbit weight
-counts right cosets of the integral projective group whose translate has integral coefficients.
-These are the global and local weights in Bhargava and Shankar's count of two-coverings.
+For a coefficient inclusion such as $`\mathbb{Z} \to \mathbb{Q}` or
+$`\mathbb{Z}_p \to \mathbb{Q}_p`, the integral orbit weight counts right cosets of the integral
+projective group whose translate has integral coefficients. These are the global and local weights
+in Bhargava and Shankar's count of two-coverings.
 
 ## References
 
@@ -31,7 +34,7 @@ namespace TauCeti.BinaryQuartic
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- Quartics over `S` that arise by mapping the coefficients of a quartic over `R`. -/
+/-- Quartics over {lean}`S` that arise by mapping the coefficients of a quartic over {lean}`R`. -/
 def coefficientRange (φ : R →+* S) : Set (BinaryQuartic S) :=
   Set.range (Pi.map fun _ : Fin 5 ↦ (φ : R → S))
 
@@ -65,8 +68,9 @@ theorem mem_coefficientRange {φ : R →+* S} {f : BinaryQuartic S} :
     exact comp_mem_coefficientRange _ _
   exact ⟨fun h ↦ by simpa using stable (Subgroup.inv_mem _ hg) h, stable hg⟩
 
-/-- The integral orbit weight relative to a coefficient map. For `ℤ → ℚ` it is the global
-weight, and for `ℤ_p → ℚ_p` it is the local weight. An infinite coset set has weight zero. -/
+/-- The integral orbit weight relative to a coefficient map. For $`\mathbb{Z} \to \mathbb{Q}` it is
+the global weight, and for $`\mathbb{Z}_p \to \mathbb{Q}_p` it is the local weight. An infinite
+coset set has weight zero. -/
 noncomputable def integralOrbitWeight (f : BinaryQuartic S) (φ : R →+* S) : ℕ :=
   (GeneralLinearGroup.map (n := Fin 2) φ).projectiveImage.orbitWeight (coefficientRange φ) f
 

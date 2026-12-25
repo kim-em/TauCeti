@@ -10,100 +10,114 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import TauCeti.Analysis.SpecialFunctions.Log.Base
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.NumberTheory.Chebyshev.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Explicit bounds for the difference `ψ − θ` and `ψ ↔ θ` transfers
+# Explicit bounds for the difference $`\psi - \theta` and $`\psi \leftrightarrow \theta` transfers
 
-For real `x ≥ 0`, Mathlib's `Chebyshev.psi_eq_sum_theta` writes `ψ(x) = ∑_{k ≥ 1} θ(x^{1/k})`, the
-terms with `k > log x / log 2` vanishing. Splitting off `k = 1` and `k = 2`,
+For real $`x \ge 0`, Mathlib's {name}`Chebyshev.psi_eq_sum_theta` writes
+$`\psi(x) = \sum_{k \ge 1} \theta(x^{1/k})`, the terms with $`k > \log x / \log 2` vanishing.
+Splitting off $`k = 1` and $`k = 2`,
 
-`ψ(x) − θ(x) = θ(√x) + ∑_{3 ≤ k ≤ log x / log 2} θ(x^{1/k})`,
+$`\psi(x) - \theta(x) = \theta(\sqrt{x}) + \sum_{3 \le k \le \log x / \log 2} \theta(x^{1/k})`,
 
-and this file turns that decomposition into the explicit two-sided bounds for `ψ − θ` used to pass
-between bounds for `ψ` and for `θ`:
+and this file turns that decomposition into the explicit two-sided bounds for $`\psi - \theta` used
+to pass between bounds for $`\psi` and for $`\theta`:
 
-* from any bound `θ(y) ≤ c y` on `y ≥ 2`,
-  `ψ(x) − θ(x) ≤ c (√x + (log x / log 2 − 2)⁺ x^{1/3})`; at `c = log 4`
-  (`Chebyshev.theta_le_log4_mul_x`) this is unconditional;
-* from `a y ≤ θ(y)` for `y ≥ y₀`, the lower bound `a √x + θ(x^{1/3}) ≤ ψ(x) − θ(x)` for
-  `x ≥ y₀²`; and from `θ(y) ≤ c' y` for `y ≥ y₀` together with the preceding global bound
-  `θ(y) ≤ c y` for `y ≥ 2`, the two-coefficient upper bound
-  `ψ(x) − θ(x) ≤ c' √x + c (log x / log 2 − 2) x^{1/3}` for `x ≥ 4` and `x ≥ y₀²` (which improves
-  the preceding bound when `c' < c`);
+* from any bound $`\theta(y) \le c y` on $`y \ge 2`,
+  $`\psi(x) - \theta(x) \le c (\sqrt{x} + (\log x / \log 2 - 2)^+ x^{1/3})`; at $`c = \log 4`
+  ({name}`Chebyshev.theta_le_log4_mul_x`) this is unconditional;
+* from $`a y \le \theta(y)` for $`y \ge y_0`, the lower bound
+  $`a \sqrt{x} + \theta(x^{1/3}) \le \psi(x) - \theta(x)` for $`x \ge y_0^2`; and from
+  $`\theta(y) \le c' y` for $`y \ge y_0` together with the preceding global bound
+  $`\theta(y) \le c y` for $`y \ge 2`, the two-coefficient upper bound
+  $`\psi(x) - \theta(x) \le c' \sqrt{x} + c (\log x / \log 2 - 2) x^{1/3}` for $`x \ge 4` and
+  $`x \ge y_0^2` (which improves the preceding bound when $`c' < c`);
 * controlling the cube-root tail by the dimensionless coefficient
-  `Chebyshev.psiSubThetaTailCoeff x = ∑ k ∈ Icc 3 ⌊log x / log 2⌋₊, x ^ (1 / k - 1 / 3)`, which
-  vanishes for `0 ≤ x < 8`, is strictly decreasing on `[2 ^ n, 2 ^ (n + 1))` for `n ≥ 4`,
-  satisfies `f (2 ^ (n + 1)) < f (2 ^ n)` for `n ≥ 9`, and is bounded uniformly for `x ≥ X ≥ 2 ^ 8`
-  by the antitone envelope
-  `Chebyshev.psiSubThetaTailBound X = max (f X) (f (2 ^ (⌊log X / log 2⌋₊ + 1)))`, yielding
-  Propositions 3–4, Corollary 3.1, and Theorem 5 of Broadbent, Kadiri, Lumley, Ng, and Wilk
-  (2021);
-* conversely, a bound for `ψ` gives one for `θ` through Costa Pereira's comparison
-  `ψ(x) − θ(x) ≤ ψ(x^{1/2}) + ψ(x^{1/3}) + ψ(x^{1/5})` (Lemma 11 of Broadbent et al.).
+  {forward_lean (ns := Chebyshev)}`psiSubThetaTailCoeff x = ∑ k ∈ Finset.Icc 3 ⌊Real.log x / Real.log 2⌋₊, x ^ ((1 : ℝ) / k - 1 / 3)`,
+  which vanishes for $`0 \le x < 8`, is strictly decreasing on $`[2^n, 2^{n + 1})` for $`n \ge 4`,
+  satisfies $`f (2^{n + 1}) < f (2^n)` for $`n \ge 9`, and is bounded uniformly for
+  $`x \ge X \ge 2^8` by the antitone envelope {forward}`Chebyshev.psiSubThetaTailBound`
+  $`(X) = \max(f(X), f(2^{\lfloor \log X / \log 2 \rfloor_+ + 1}))`, yielding Propositions 3–4,
+  Corollary 3.1, and Theorem 5 of Broadbent, Kadiri, Lumley, Ng, and Wilk (2021);
+* conversely, a bound for $`\psi` gives one for $`\theta` through Costa Pereira's comparison
+  $`\psi(x) - \theta(x) \le \psi(x^{1/2}) + \psi(x^{1/3}) + \psi(x^{1/5})` (Lemma 11 of Broadbent et
+  al.).
 
 ## Main definitions
 
-* `Chebyshev.psiSubThetaTailCoeff`: the cube-root tail coefficient
-  `∑ k ∈ Icc 3 ⌊log x / log 2⌋₊, x ^ (1 / k - 1 / 3)`.
-* `Chebyshev.psiSubThetaTailBound`: the uniform dyadic envelope
-  `max (psiSubThetaTailCoeff X) (psiSubThetaTailCoeff (2 ^ (⌊log X / log 2⌋₊ + 1)))`.
-* `Chebyshev.psiSubThetaSqrtCoeff`: the square-root coefficient in Theorem 5 of Broadbent et al.,
-  `1 + ε (log x₁)` for `b ≤ 2 * log x₁` and `1 + ε (b / 2)` otherwise.
-* `Chebyshev.psiSubThetaCbrtCoeff`: the cube-root coefficient
-  `(1 + ε (log x₁)) * psiSubThetaTailBound (exp b)` in Theorem 5 of Broadbent et al.
+* {forward}`Chebyshev.psiSubThetaTailCoeff`: the cube-root tail coefficient
+  {forward_lean (ns := Chebyshev)}`∑ k ∈ Finset.Icc 3 ⌊Real.log x / Real.log 2⌋₊, x ^ ((1 : ℝ) / k - 1 / 3)`.
+* {forward}`Chebyshev.psiSubThetaTailBound`: the uniform dyadic envelope
+  $`\max(\operatorname{psiSubThetaTailCoeff}(X), \operatorname{psiSubThetaTailCoeff}(2^{\lfloor\log X / \log 2\rfloor_+ + 1}))`.
+* {forward}`Chebyshev.psiSubThetaSqrtCoeff`: the square-root coefficient in Theorem 5 of Broadbent
+  et al., $`1 + \varepsilon(\log x_1)` for $`b \le 2 \cdot \log x_1` and $`1 + \varepsilon (b / 2)`
+  otherwise.
+* {forward}`Chebyshev.psiSubThetaCbrtCoeff`: the cube-root coefficient
+  $`(1 + \varepsilon(\log x_1)) \cdot \operatorname{psiSubThetaTailBound}(\exp b)` in Theorem 5 of
+  Broadbent et al.
 
 ## Main results
 
-* `Chebyshev.psi_eq_theta_add_theta_sqrt_add_sum`, `Chebyshev.psi_sub_theta_eq_theta_sqrt_add_sum`,
-  `Chebyshev.psi_sub_theta_eq_sum_theta`: the exact decompositions of `ψ(x)` and `ψ(x) − θ(x)`.
-* `Chebyshev.theta_sqrt_add_theta_rpow_le_psi_sub_theta`, `Chebyshev.theta_sqrt_le_psi_sub_theta`:
-  unconditional lower bounds on `ψ(x) − θ(x)`.
-* `Chebyshev.psi_sub_theta_sub_theta_sqrt_le_mul_theta_rpow`: pointwise cube-root upper bound on
-  `ψ(x) − θ(x) − θ(√x)`.
-* `Chebyshev.psi_sub_theta_le_mul_sqrt_add_mul_max_mul_rpow`,
-  `Chebyshev.psi_sub_theta_le_of_theta_le`, `Chebyshev.psi_sub_theta_le_log_four_mul`,
-  `Chebyshev.psi_sub_theta_le_mul_sqrt_add_mul_sub_mul_rpow`,
-  `Chebyshev.mul_sqrt_add_theta_rpow_le_psi_sub_theta`,
-  `Chebyshev.psi_sub_theta_le_mul_add_mul_of_theta_le`: unconditional and general-`θ` bounds on
-  `ψ − θ`.
-* `Chebyshev.psi_sub_mul_le_theta`: lower bound for `θ` from a linear upper bound for `ψ`.
-* `Chebyshev.abs_theta_sub_self_le_of_theta_le`, `Chebyshev.abs_psi_sub_self_le_of_theta_le`,
-  `Chebyshev.abs_theta_sub_self_le_mul_of_theta_le_of_abs_psi_sub_self_le`,
-  `Chebyshev.abs_theta_sub_self_le_mul_of_abs_psi_sub_self_le`,
-  `Chebyshev.abs_psi_sub_self_le_mul_of_theta_le_of_abs_theta_sub_self_le`,
-  `Chebyshev.abs_psi_sub_self_le_mul_of_abs_theta_sub_self_le`: additive and relative-error
-  conversions between bounds for `|ψ(x) − x|` and `|θ(x) − x|`.
-* `Chebyshev.psiSubThetaTailCoeff_eq_zero_iff`,
-  `Chebyshev.psiSubThetaTailCoeff_mul_rpow`,
-  `Chebyshev.psiSubThetaTailCoeff_eq_sum_of_mem_Ico`,
-  `Chebyshev.sum_theta_rpow_le_mul_psiSubThetaTailCoeff_mul_rpow`,
-  `Chebyshev.strictAntiOn_psiSubThetaTailCoeff_Ico_two_pow`,
-  `Chebyshev.psiSubThetaTailCoeff_two_pow_succ_lt`,
-  `Chebyshev.psiSubThetaTailCoeff_two_pow_eight_lt_two_pow_nine`,
-  `Chebyshev.psiSubThetaTailCoeff_le_psiSubThetaTailBound`,
-  `Chebyshev.psiSubThetaTailBound_le_iff_forall`,
-  `Chebyshev.antitoneOn_psiSubThetaTailBound`: vanishing, dyadic monotonicity, sharpness, and
-  uniform least-upper-bound envelope for `psiSubThetaTailCoeff`.
-* `Chebyshev.psi_sub_theta_sub_theta_sqrt_le`,
-  `Chebyshev.psi_sub_theta_le_mul_sqrt_add_mul_psiSubThetaTailBound_mul_rpow`,
-  `Chebyshev.theta_le_of_theta_le_self_of_psi_le`,
-  `Chebyshev.psiSubThetaSqrtCoeff_of_le`, `Chebyshev.psiSubThetaSqrtCoeff_of_lt`,
-  `Chebyshev.psiSubThetaSqrtCoeff_eq_one_add_error_max`,
-  `Chebyshev.psi_sub_theta_le_of_exp_le_of_psi_le_mul`,
-  `Chebyshev.psi_sub_theta_le_mul_rpow_sum_mul`,
-  `Chebyshev.mul_le_theta_of_exp_le_of_le_psi`: general-input transfer bounds of Broadbent, Kadiri,
-  Lumley, Ng, and Wilk.
-* `Chebyshev.norm_sum_Ioc_vonMangoldt_smul_sub_le`: for coefficients of norm at most `1` at the
-  proper prime powers of `(y, x]`, replacing `Λ` by `log` at the primes changes a weighted sum by
-  at most the prime-power mass `(ψ(x) − θ(x)) − (ψ(y) − θ(y))`.
+* {forward}`Chebyshev.psi_eq_theta_add_theta_sqrt_add_sum`,
+  {forward}`Chebyshev.psi_sub_theta_eq_theta_sqrt_add_sum`,
+  {forward}`Chebyshev.psi_sub_theta_eq_sum_theta`: the exact decompositions of $`\psi(x)` and
+  $`\psi(x) - \theta(x)`.
+* {forward}`Chebyshev.theta_sqrt_add_theta_rpow_le_psi_sub_theta`,
+  {forward}`Chebyshev.theta_sqrt_le_psi_sub_theta`: unconditional lower bounds on
+  $`\psi(x) - \theta(x)`.
+* {forward}`Chebyshev.psi_sub_theta_sub_theta_sqrt_le_mul_theta_rpow`: pointwise cube-root upper
+  bound on $`\psi(x) - \theta(x) - \theta(\sqrt{x})`.
+* {forward}`Chebyshev.psi_sub_theta_le_mul_sqrt_add_mul_max_mul_rpow`,
+  {forward}`Chebyshev.psi_sub_theta_le_of_theta_le`,
+  {forward}`Chebyshev.psi_sub_theta_le_log_four_mul`,
+  {forward}`Chebyshev.psi_sub_theta_le_mul_sqrt_add_mul_sub_mul_rpow`,
+  {forward}`Chebyshev.mul_sqrt_add_theta_rpow_le_psi_sub_theta`,
+  {forward}`Chebyshev.psi_sub_theta_le_mul_add_mul_of_theta_le`: unconditional and general-$`\theta`
+  bounds on $`\psi - \theta`.
+* {forward}`Chebyshev.psi_sub_mul_le_theta`: lower bound for $`\theta` from a linear upper bound for
+  $`\psi`.
+* {forward}`Chebyshev.abs_theta_sub_self_le_of_theta_le`,
+  {forward}`Chebyshev.abs_psi_sub_self_le_of_theta_le`,
+  {forward}`Chebyshev.abs_theta_sub_self_le_mul_of_theta_le_of_abs_psi_sub_self_le`,
+  {forward}`Chebyshev.abs_theta_sub_self_le_mul_of_abs_psi_sub_self_le`,
+  {forward}`Chebyshev.abs_psi_sub_self_le_mul_of_theta_le_of_abs_theta_sub_self_le`,
+  {forward}`Chebyshev.abs_psi_sub_self_le_mul_of_abs_theta_sub_self_le`: additive and relative-error
+  conversions between bounds for $`|\psi(x) - x|` and $`|\theta(x) - x|`.
+* {forward}`Chebyshev.psiSubThetaTailCoeff_eq_zero_iff`,
+  {forward}`Chebyshev.psiSubThetaTailCoeff_mul_rpow`,
+  {forward}`Chebyshev.psiSubThetaTailCoeff_eq_sum_of_mem_Ico`,
+  {forward}`Chebyshev.sum_theta_rpow_le_mul_psiSubThetaTailCoeff_mul_rpow`,
+  {forward}`Chebyshev.strictAntiOn_psiSubThetaTailCoeff_Ico_two_pow`,
+  {forward}`Chebyshev.psiSubThetaTailCoeff_two_pow_succ_lt`,
+  {forward}`Chebyshev.psiSubThetaTailCoeff_two_pow_eight_lt_two_pow_nine`,
+  {forward}`Chebyshev.psiSubThetaTailCoeff_le_psiSubThetaTailBound`,
+  {forward}`Chebyshev.psiSubThetaTailBound_le_iff_forall`,
+  {forward}`Chebyshev.antitoneOn_psiSubThetaTailBound`: vanishing, dyadic monotonicity, sharpness,
+  and uniform least-upper-bound envelope for
+  {forward (full := Chebyshev.psiSubThetaTailCoeff)}`psiSubThetaTailCoeff`.
+* {forward}`Chebyshev.psi_sub_theta_sub_theta_sqrt_le`,
+  {forward}`Chebyshev.psi_sub_theta_le_mul_sqrt_add_mul_psiSubThetaTailBound_mul_rpow`,
+  {forward}`Chebyshev.theta_le_of_theta_le_self_of_psi_le`,
+  {forward}`Chebyshev.psiSubThetaSqrtCoeff_of_le`, {forward}`Chebyshev.psiSubThetaSqrtCoeff_of_lt`,
+  {forward}`Chebyshev.psiSubThetaSqrtCoeff_eq_one_add_error_max`,
+  {forward}`Chebyshev.psi_sub_theta_le_of_exp_le_of_psi_le_mul`,
+  {forward}`Chebyshev.psi_sub_theta_le_mul_rpow_sum_mul`,
+  {forward}`Chebyshev.mul_le_theta_of_exp_le_of_le_psi`: general-input transfer bounds of Broadbent,
+  Kadiri, Lumley, Ng, and Wilk.
+* {forward}`Chebyshev.norm_sum_Ioc_vonMangoldt_smul_sub_le`: for coefficients of norm at most $`1`
+  at the proper prime powers of $`(y, x]`, replacing $`\Lambda` by $`\log` at the primes changes a
+  weighted sum by at most the prime-power mass $`(\psi(x) - \theta(x)) - (\psi(y) - \theta(y))`.
 
 ## References
 
-* J. B. Rosser and L. Schoenfeld, *Approximate formulas for some functions of prime numbers*,
+* J. B. Rosser and L. Schoenfeld, _Approximate formulas for some functions of prime numbers_,
   Illinois J. Math. 6 (1962), 64–94.
-* L. Schoenfeld, *Sharper bounds for the Chebyshev functions θ(x) and ψ(x). II*, Math. Comp. 30
-  (1976), 337–360, which displays the same decomposition of `ψ − θ`.
-* N. Costa Pereira, *Estimates for the Chebyshev function `ψ(x) - θ(x)`*,
+* L. Schoenfeld, _Sharper bounds for the Chebyshev functions θ(x) and ψ(x). II_, Math. Comp. 30
+  (1976), 337–360, which displays the same decomposition of $`\psi - \theta`.
+* N. Costa Pereira, _Estimates for the Chebyshev function $`\psi(x) - \theta(x)`_,
   Math. Comp. 44 (1985), 211–221.
 * S. Broadbent, H. Kadiri, A. Lumley, N. Ng, K. Wilk, *Sharper bounds for the Chebyshev function
   θ(x)*, Math. Comp. 90 (2021), 2281–2315: (2.4), Propositions 3–4, Corollary 3.1, Theorem 5,
@@ -117,10 +131,10 @@ open scoped Chebyshev
 
 namespace Chebyshev
 
-/-! ### The decomposition of `ψ − θ` -/
+/-! ### The decomposition of $`\psi - \theta` -/
 
-/-- For `x ≥ 0` and every `N : ℕ` with `⌊log x / log 2⌋₊ ≤ N`,
-`ψ(x) = θ(x) + θ(√x) + ∑_{3 ≤ k ≤ N} θ(x^{1/k})`. -/
+/-- For $`x \ge 0` and every $`N : \mathbb{N}` with {lean}`⌊log x / log 2⌋₊ ≤ N`,
+$`\psi(x) = \theta(x) + \theta(\sqrt{x}) + \sum_{3 \le k \le N} \theta(x^{1/k})`. -/
 theorem psi_eq_theta_add_theta_sqrt_add_sum' {x : ℝ} (hx : 0 ≤ x) {N : ℕ}
     (hN : ⌊log x / log 2⌋₊ ≤ N) :
     ψ x = θ x + θ √x + ∑ k ∈ Icc 3 N, θ (x ^ ((1 : ℝ) / k)) := by
@@ -136,24 +150,26 @@ theorem psi_eq_theta_add_theta_sqrt_add_sum' {x : ℝ} (hx : 0 ≤ x) {N : ℕ}
     sum_insert (by simp), hIcc]
   simp [sqrt_eq_rpow, add_assoc]
 
-/-- For `x ≥ 0`, `ψ(x) = θ(x) + θ(√x) + ∑_{3 ≤ k ≤ log x / log 2} θ(x^{1/k})`. -/
+/-- For $`x \ge 0`,
+$`\psi(x) = \theta(x) + \theta(\sqrt{x}) + \sum_{3 \le k \le \log x / \log 2} \theta(x^{1/k})`. -/
 theorem psi_eq_theta_add_theta_sqrt_add_sum {x : ℝ} (hx : 0 ≤ x) :
     ψ x = θ x + θ √x + ∑ k ∈ Icc 3 ⌊log x / log 2⌋₊, θ (x ^ ((1 : ℝ) / k)) :=
   psi_eq_theta_add_theta_sqrt_add_sum' hx le_rfl
 
-/-- For `x ≥ 0` and every `N : ℕ` with `⌊log x / log 2⌋₊ ≤ N`,
-`ψ(x) − θ(x) = θ(√x) + ∑_{3 ≤ k ≤ N} θ(x^{1/k})`. -/
+/-- For $`x \ge 0` and every $`N : \mathbb{N}` with {lean}`⌊log x / log 2⌋₊ ≤ N`,
+$`\psi(x) - \theta(x) = \theta(\sqrt{x}) + \sum_{3 \le k \le N} \theta(x^{1/k})`. -/
 theorem psi_sub_theta_eq_theta_sqrt_add_sum' {x : ℝ} (hx : 0 ≤ x) {N : ℕ}
     (hN : ⌊log x / log 2⌋₊ ≤ N) :
     ψ x - θ x = θ √x + ∑ k ∈ Icc 3 N, θ (x ^ ((1 : ℝ) / k)) := by
   rw [psi_eq_theta_add_theta_sqrt_add_sum' hx hN, add_assoc, add_sub_cancel_left]
 
-/-- For `x ≥ 0`, `ψ(x) − θ(x) = θ(√x) + ∑_{3 ≤ k ≤ log x / log 2} θ(x^{1/k})`. -/
+/-- For $`x \ge 0`,
+$`\psi(x) - \theta(x) = \theta(\sqrt{x}) + \sum_{3 \le k \le \log x / \log 2} \theta(x^{1/k})`. -/
 theorem psi_sub_theta_eq_theta_sqrt_add_sum {x : ℝ} (hx : 0 ≤ x) :
     ψ x - θ x = θ √x + ∑ k ∈ Icc 3 ⌊log x / log 2⌋₊, θ (x ^ ((1 : ℝ) / k)) :=
   psi_sub_theta_eq_theta_sqrt_add_sum' hx le_rfl
 
-/-- For every `x ≥ 0`, `ψ x - θ x = ∑ k ∈ Icc 2 ⌊log x / log 2⌋₊, θ (x ^ (1 / k))`. -/
+/-- For every $`x \ge 0`, {lean}`ψ x - θ x = ∑ k ∈ Icc 2 ⌊log x / log 2⌋₊, θ (x ^ (1 / k))`. -/
 theorem psi_sub_theta_eq_sum_theta {x : ℝ} (hx : 0 ≤ x) :
     ψ x - θ x = ∑ k ∈ Icc 2 ⌊log x / log 2⌋₊, θ (x ^ ((1 : ℝ) / k)) := by
   rcases lt_or_ge x 2 with hx2 | hx2
@@ -164,8 +180,8 @@ theorem psi_sub_theta_eq_sum_theta {x : ℝ} (hx : 0 ≤ x) :
     rw [Icc_eq_empty (by omega), sum_empty]
   · rw [psi_eq_theta_add_sum_theta hx2, add_sub_cancel_left]
 
-/-- The square-root and cube-root terms of the decomposition bound `ψ − θ` from below:
-`θ(√x) + θ(x^{1/3}) ≤ ψ(x) − θ(x)` for `x ≥ 0`. -/
+/-- The square-root and cube-root terms of the decomposition bound $`\psi - \theta` from below:
+$`\theta(\sqrt{x}) + \theta(x^{1/3}) \le \psi(x) - \theta(x)` for $`x \ge 0`. -/
 theorem theta_sqrt_add_theta_rpow_le_psi_sub_theta {x : ℝ} (hx : 0 ≤ x) :
     θ √x + θ (x ^ ((1 : ℝ) / 3)) ≤ ψ x - θ x := by
   rw [psi_sub_theta_eq_theta_sqrt_add_sum' hx (le_max_left _ 3)]
@@ -174,7 +190,7 @@ theorem theta_sqrt_add_theta_rpow_le_psi_sub_theta {x : ℝ} (hx : 0 ≤ x) :
   simp only [Nat.cast_ofNat] at h3
   linarith
 
-/-- Unconditional square-root lower bound: `θ √x ≤ ψ x - θ x` for every real `x`. -/
+/-- Unconditional square-root lower bound: {lean}`θ √x ≤ ψ x - θ x` for every real {lean}`x`. -/
 theorem theta_sqrt_le_psi_sub_theta (x : ℝ) : θ √x ≤ ψ x - θ x := by
   rcases le_or_gt 0 x with hx | hx
   · exact (le_add_of_nonneg_right (theta_nonneg _)).trans
@@ -183,8 +199,8 @@ theorem theta_sqrt_le_psi_sub_theta (x : ℝ) : θ √x ≤ ψ x - θ x := by
       theta_eq_zero_of_lt_two (x := x) (by linarith), psi_eq_zero_of_lt_two (by linarith),
       sub_zero, le_refl]
 
-/-- Unconditional pointwise cube-root tail bound: for every `x ≥ 0`,
-`ψ x - θ x - θ √x ≤ ((⌊log x / log 2⌋₊ - 2 : ℕ) : ℝ) * θ (x ^ (1 / 3))`. -/
+/-- Unconditional pointwise cube-root tail bound: for every $`x \ge 0`,
+{lean}`ψ x - θ x - θ √x ≤ ((⌊log x / log 2⌋₊ - 2 : ℕ) : ℝ) * θ (x ^ (1 / 3))`. -/
 theorem psi_sub_theta_sub_theta_sqrt_le_mul_theta_rpow {x : ℝ} (hx : 0 ≤ x) :
     ψ x - θ x - θ √x ≤ ((⌊log x / log 2⌋₊ - 2 : ℕ) : ℝ) * θ (x ^ ((1 : ℝ) / 3)) := by
   rcases lt_or_ge x 8 with hx8 | hx8
@@ -200,8 +216,8 @@ theorem psi_sub_theta_sub_theta_sqrt_le_mul_theta_rpow {x : ℝ} (hx : 0 ≤ x) 
     · rw [nsmul_eq_mul, Nat.card_Icc]
       congr 2
 
-/-- The terms with `k ≥ 3` of the decomposition: if `θ(y) ≤ c y` for every `y ≥ 2`, then
-`∑_{3 ≤ k ≤ N} θ(x^{1/k}) ≤ c ∑_{3 ≤ k ≤ N} x^{1/k}` for `x ≥ 0`. -/
+/-- The terms with $`k \ge 3` of the decomposition: if $`\theta(y) \le c y` for every $`y \ge 2`,
+then $`\sum_{3 \le k \le N} \theta(x^{1/k}) \le c \sum_{3 \le k \le N} x^{1/k}` for $`x \ge 0`. -/
 theorem sum_theta_rpow_le_mul_sum_rpow {c x : ℝ} (hc : ∀ y, 2 ≤ y → θ y ≤ c * y) (hx : 0 ≤ x)
     (N : ℕ) :
     ∑ k ∈ Icc 3 N, θ (x ^ ((1 : ℝ) / k)) ≤ c * ∑ k ∈ Icc 3 N, x ^ ((1 : ℝ) / k) := by
@@ -217,11 +233,12 @@ private lemma sum_rpow_one_div_le {x : ℝ} (hx : 0 ≤ x) :
   push_cast
   ring
 
-/-! ### Upper and lower bounds for `ψ − θ` and `ψ ↔ θ` conversions -/
+/-! ### Upper and lower bounds for $`\psi - \theta` and $`\psi \leftrightarrow \theta` conversions
+-/
 
-/-- Upper transfer from a global `θ`-bound `θ y ≤ c * y` on `[2, ∞)` and a bound
-`θ y ≤ c' * y` on `[y₀, ∞)`: for `y₀ ^ 2 ≤ x`,
-`ψ x - θ x ≤ c' * √x + c * max (log x / log 2 - 2) 0 * x ^ (1 / 3)`. -/
+/-- Upper transfer from a global $`\theta`-bound {forward_lean}`θ y ≤ c * y` on $`[2, \infty)` and a
+bound {forward_lean}`θ y ≤ c' * y` on $`[y_0, \infty)`: for $`y_0^2 \le x`,
+{lean}`ψ x - θ x ≤ c' * √x + c * max (log x / log 2 - 2) 0 * x ^ (1 / 3)`. -/
 theorem psi_sub_theta_le_mul_sqrt_add_mul_max_mul_rpow {c c' y₀ x : ℝ} (hyx : y₀ ^ 2 ≤ x)
     (hθ : ∀ y, 2 ≤ y → θ y ≤ c * y) (hθ' : ∀ y, y₀ ≤ y → θ y ≤ c' * y) :
     ψ x - θ x ≤ c' * √x + c * max (log x / log 2 - 2) 0 * x ^ ((1 : ℝ) / 3) := by
@@ -233,8 +250,9 @@ theorem psi_sub_theta_le_mul_sqrt_add_mul_max_mul_rpow {c c' y₀ x : ℝ} (hyx 
   rw [psi_sub_theta_eq_theta_sqrt_add_sum hx]
   linarith
 
-/-- General upper bound for `ψ - θ`: if `θ y ≤ c * y` for all `y ≥ 2`, then for every `x ≥ 0`,
-`ψ x - θ x ≤ c * (√x + max (log x / log 2 - 2) 0 * x ^ (1 / 3))`. -/
+/-- General upper bound for $`\psi - \theta`: if {forward_lean}`θ y ≤ c * y` for all $`y \ge 2`,
+then for every $`x \ge 0`, {lean}`ψ x - θ x ≤ c * (√x + max (log x / log 2 - 2) 0 * x ^ (1 / 3))`.
+-/
 theorem psi_sub_theta_le_of_theta_le {c x : ℝ} (hx : 0 ≤ x)
     (hθ : ∀ y, 2 ≤ y → θ y ≤ c * y) :
     ψ x - θ x ≤ c * (√x + max (log x / log 2 - 2) 0 * x ^ ((1 : ℝ) / 3)) :=
@@ -242,14 +260,14 @@ theorem psi_sub_theta_le_of_theta_le {c x : ℝ} (hx : 0 ≤ x)
     fun _ hy ↦ theta_le_mul_of_nonneg hy hθ).trans_eq (by ring)
 
 /-- The unconditional bound
-`0 ≤ ψ(x) − θ(x) ≤ (log 4) (√x + (log x / log 2 − 2)⁺ x^{1/3})` for `x ≥ 0`; the lower bound is
-`Chebyshev.theta_le_psi`. -/
+$`0 \le \psi(x) - \theta(x) \le (\log 4) (\sqrt{x} + (\log x / \log 2 - 2)^+ x^{1/3})` for
+$`x \ge 0`; the lower bound is {name}`Chebyshev.theta_le_psi`. -/
 theorem psi_sub_theta_le_log_four_mul {x : ℝ} (hx : 0 ≤ x) :
     ψ x - θ x ≤ log 4 * (√x + max (log x / log 2 - 2) 0 * x ^ ((1 : ℝ) / 3)) :=
   psi_sub_theta_le_of_theta_le hx fun _ hy ↦ theta_le_log4_mul_x (by linarith)
 
-/-- Upper transfer from `θ`-bounds for `x ≥ max 4 (y₀ ^ 2)`:
-`ψ x - θ x ≤ c' * √x + c * (log x / log 2 - 2) * x ^ (1 / 3)`. -/
+/-- Upper transfer from $`\theta`-bounds for {lean}`x ≥ max 4 (y₀ ^ 2)`:
+{lean}`ψ x - θ x ≤ c' * √x + c * (log x / log 2 - 2) * x ^ (1 / 3)`. -/
 theorem psi_sub_theta_le_mul_sqrt_add_mul_sub_mul_rpow {c c' y₀ x : ℝ} (hx : 4 ≤ x)
     (hyx : y₀ ^ 2 ≤ x) (hθ : ∀ y, 2 ≤ y → θ y ≤ c * y) (hθ' : ∀ y, y₀ ≤ y → θ y ≤ c' * y) :
     ψ x - θ x ≤ c' * √x + c * (log x / log 2 - 2) * x ^ ((1 : ℝ) / 3) := by
@@ -259,8 +277,8 @@ theorem psi_sub_theta_le_mul_sqrt_add_mul_sub_mul_rpow {c c' y₀ x : ℝ} (hx :
   simpa only [max_eq_left (sub_nonneg.mpr h2)] using
     psi_sub_theta_le_mul_sqrt_add_mul_max_mul_rpow hyx hθ hθ'
 
-/-- Lower transfer from a `θ`-bound on `[y₀, ∞)`: if `y₀ ^ 2 ≤ x` and `a * y ≤ θ y` for `y ≥ y₀`,
-then `a * √x + θ (x ^ (1 / 3)) ≤ ψ x - θ x`. -/
+/-- Lower transfer from a $`\theta`-bound on $`[y_0, \infty)`: if $`y_0^2 \le x` and
+{forward_lean}`a * y ≤ θ y` for $`y \ge y_0`, then {lean}`a * √x + θ (x ^ (1 / 3)) ≤ ψ x - θ x`. -/
 theorem mul_sqrt_add_theta_rpow_le_psi_sub_theta {a y₀ x : ℝ} (hyx : y₀ ^ 2 ≤ x)
     (hθ : ∀ y, y₀ ≤ y → a * y ≤ θ y) :
     a * √x + θ (x ^ ((1 : ℝ) / 3)) ≤ ψ x - θ x := by
@@ -283,9 +301,10 @@ private lemma mul_sqrt_add_max_rpow_eq {c x : ℝ} (hx : 0 ≤ x) :
     rw [← h1, ← h2]
     ring
 
-/-- Relative-error form of `psi_sub_theta_le_of_theta_le`: if `θ y ≤ c * y` for all `y ≥ 2`, then
-for every `x ≥ 0`,
-`ψ x - θ x ≤ c * (x ^ (-1 / 2) + max (log x / log 2 - 2) 0 * x ^ (-2 / 3)) * x`. -/
+/-- Relative-error form of {name}`psi_sub_theta_le_of_theta_le`: if {forward_lean}`θ y ≤ c * y` for
+all $`y \ge 2`, then for every $`x \ge 0`,
+$`\psi(x) - \theta(x) \le c \cdot (x^{-1 / 2} + \max(\log x / \log 2 - 2, 0) \cdot x^{-2 / 3}) \cdot x`.
+-/
 theorem psi_sub_theta_le_mul_add_mul_of_theta_le {c x : ℝ} (hx : 0 ≤ x)
     (hθ : ∀ y, 2 ≤ y → θ y ≤ c * y) :
     ψ x - θ x ≤
@@ -293,9 +312,10 @@ theorem psi_sub_theta_le_mul_add_mul_of_theta_le {c x : ℝ} (hx : 0 ≤ x)
         max (log x / log 2 - 2) 0 * x ^ (-(2 : ℝ) / 3)) * x :=
   (psi_sub_theta_le_of_theta_le hx hθ).trans_eq (mul_sqrt_add_max_rpow_eq hx)
 
-/-- A linear upper bound for `ψ` gives a lower bound for `θ` through Costa Pereira's comparison
-`ψ(x) − θ(x) ≤ ψ(x^{1/2}) + ψ(x^{1/3}) + ψ(x^{1/5})`: if `ψ(y) ≤ c₀ y` for every `y ≥ 2`, then
-`ψ(x) − c₀ (√x + x^{1/3} + x^{1/5}) ≤ θ(x)` for `x ≥ 0`. -/
+/-- A linear upper bound for $`\psi` gives a lower bound for $`\theta` through Costa Pereira's
+comparison $`\psi(x) - \theta(x) \le \psi(x^{1/2}) + \psi(x^{1/3}) + \psi(x^{1/5})`: if
+$`\psi(y) \le c_0 y` for every $`y \ge 2`, then
+$`\psi(x) - c_0 (\sqrt{x} + x^{1/3} + x^{1/5}) \le \theta(x)` for $`x \ge 0`. -/
 theorem psi_sub_mul_le_theta {c₀ x : ℝ} (hc₀ : ∀ y, 2 ≤ y → ψ y ≤ c₀ * y) (hx : 0 ≤ x) :
     ψ x - c₀ * (√x + x ^ ((1 : ℝ) / 3) + x ^ ((1 : ℝ) / 5)) ≤ θ x := by
   have := psi_sub_theta_le_psi_add_psi_add_psi x
@@ -312,8 +332,8 @@ private lemma abs_psi_sub_theta_le_of_theta_le {c x : ℝ} (hx : 0 ≤ x)
   rw [abs_of_nonneg (sub_nonneg.mpr (theta_le_psi x))]
   exact psi_sub_theta_le_of_theta_le hx hθ
 
-/-- Additive transfer from `|ψ x - x|` to `|θ x - x|` using a linear bound `θ y ≤ c * y`
-on `[2, ∞)`. -/
+/-- Additive transfer from {lean}`|ψ x - x|` to {lean}`|θ x - x|` using a linear bound
+{forward_lean}`θ y ≤ c * y` on $`[2, \infty)`. -/
 theorem abs_theta_sub_self_le_of_theta_le {c x : ℝ} (hx : 0 ≤ x)
     (hθ : ∀ y, 2 ≤ y → θ y ≤ c * y) :
     |θ x - x| ≤
@@ -323,8 +343,8 @@ theorem abs_theta_sub_self_le_of_theta_le {c x : ℝ} (hx : 0 ≤ x)
     _ = |ψ x - x| + |ψ x - θ x| := by rw [sub_sub_sub_cancel_right, abs_sub_comm (θ x) (ψ x)]
     _ ≤ _ := add_le_add le_rfl (abs_psi_sub_theta_le_of_theta_le hx hθ)
 
-/-- Additive transfer from `|θ x - x|` to `|ψ x - x|` using a linear bound `θ y ≤ c * y`
-on `[2, ∞)`. -/
+/-- Additive transfer from {lean}`|θ x - x|` to {lean}`|ψ x - x|` using a linear bound
+{forward_lean}`θ y ≤ c * y` on $`[2, \infty)`. -/
 theorem abs_psi_sub_self_le_of_theta_le {c x : ℝ} (hx : 0 ≤ x)
     (hθ : ∀ y, 2 ≤ y → θ y ≤ c * y) :
     |ψ x - x| ≤
@@ -334,13 +354,13 @@ theorem abs_psi_sub_self_le_of_theta_le {c x : ℝ} (hx : 0 ≤ x)
     _ = |θ x - x| + |ψ x - θ x| := by rw [sub_sub_sub_cancel_right]
     _ ≤ _ := add_le_add le_rfl (abs_psi_sub_theta_le_of_theta_le hx hθ)
 
-/-- Unconditional additive transfer from `|ψ x - x|` to `|θ x - x|`. -/
+/-- Unconditional additive transfer from {lean}`|ψ x - x|` to {lean}`|θ x - x|`. -/
 theorem abs_theta_sub_self_le_abs_psi_sub_self_add {x : ℝ} (hx : 0 ≤ x) :
     |θ x - x| ≤
       |ψ x - x| + log 4 * (√x + max (log x / log 2 - 2) 0 * x ^ ((1 : ℝ) / 3)) :=
   abs_theta_sub_self_le_of_theta_le hx fun _ hy ↦ theta_le_log4_mul_x (by linarith)
 
-/-- Unconditional additive transfer from `|θ x - x|` to `|ψ x - x|`. -/
+/-- Unconditional additive transfer from {lean}`|θ x - x|` to {lean}`|ψ x - x|`. -/
 theorem abs_psi_sub_self_le_abs_theta_sub_self_add {x : ℝ} (hx : 0 ≤ x) :
     |ψ x - x| ≤
       |θ x - x| + log 4 * (√x + max (log x / log 2 - 2) 0 * x ^ ((1 : ℝ) / 3)) :=
@@ -360,8 +380,8 @@ private lemma le_mul_of_le_add_mul_sqrt_add_max_rpow {a b c ε x : ℝ} (hx : 0 
         add_le_add hb le_rfl
     _ = _ := by ring
 
-/-- Relative-error transfer from `|ψ x - x| ≤ ε * x` to `|θ x - x|` using `θ y ≤ c * y`
-on `[2, ∞)`. -/
+/-- Relative-error transfer from {lean}`|ψ x - x| ≤ ε * x` to {lean}`|θ x - x|` using
+{forward_lean}`θ y ≤ c * y` on $`[2, \infty)`. -/
 theorem abs_theta_sub_self_le_mul_of_theta_le_of_abs_psi_sub_self_le {c ε x : ℝ} (hx : 0 ≤ x)
     (hθ : ∀ y, 2 ≤ y → θ y ≤ c * y) (hψ : |ψ x - x| ≤ ε * x) :
     |θ x - x| ≤
@@ -369,7 +389,7 @@ theorem abs_theta_sub_self_le_mul_of_theta_le_of_abs_psi_sub_self_le {c ε x : �
         max (log x / log 2 - 2) 0 * x ^ (-(2 : ℝ) / 3))) * x :=
   le_mul_of_le_add_mul_sqrt_add_max_rpow hx (abs_theta_sub_self_le_of_theta_le hx hθ) hψ
 
-/-- Unconditional relative-error transfer from `|ψ x - x| ≤ ε * x` to `|θ x - x|`. -/
+/-- Unconditional relative-error transfer from {lean}`|ψ x - x| ≤ ε * x` to {lean}`|θ x - x|`. -/
 theorem abs_theta_sub_self_le_mul_of_abs_psi_sub_self_le {ε x : ℝ} (hx : 0 ≤ x)
     (hψ : |ψ x - x| ≤ ε * x) :
     |θ x - x| ≤
@@ -378,8 +398,8 @@ theorem abs_theta_sub_self_le_mul_of_abs_psi_sub_self_le {ε x : ℝ} (hx : 0 �
   abs_theta_sub_self_le_mul_of_theta_le_of_abs_psi_sub_self_le hx
     (fun _ hy ↦ theta_le_log4_mul_x (by linarith)) hψ
 
-/-- Relative-error transfer from `|θ x - x| ≤ ε * x` to `|ψ x - x|` using `θ y ≤ c * y`
-on `[2, ∞)`. -/
+/-- Relative-error transfer from {lean}`|θ x - x| ≤ ε * x` to {lean}`|ψ x - x|` using
+{forward_lean}`θ y ≤ c * y` on $`[2, \infty)`. -/
 theorem abs_psi_sub_self_le_mul_of_theta_le_of_abs_theta_sub_self_le {c ε x : ℝ} (hx : 0 ≤ x)
     (hθ : ∀ y, 2 ≤ y → θ y ≤ c * y) (hθx : |θ x - x| ≤ ε * x) :
     |ψ x - x| ≤
@@ -387,7 +407,7 @@ theorem abs_psi_sub_self_le_mul_of_theta_le_of_abs_theta_sub_self_le {c ε x : �
         max (log x / log 2 - 2) 0 * x ^ (-(2 : ℝ) / 3))) * x :=
   le_mul_of_le_add_mul_sqrt_add_max_rpow hx (abs_psi_sub_self_le_of_theta_le hx hθ) hθx
 
-/-- Unconditional relative-error transfer from `|θ x - x| ≤ ε * x` to `|ψ x - x|`. -/
+/-- Unconditional relative-error transfer from {lean}`|θ x - x| ≤ ε * x` to {lean}`|ψ x - x|`. -/
 theorem abs_psi_sub_self_le_mul_of_abs_theta_sub_self_le {ε x : ℝ} (hx : 0 ≤ x)
     (hθx : |θ x - x| ≤ ε * x) :
     |ψ x - x| ≤
@@ -398,17 +418,18 @@ theorem abs_psi_sub_self_le_mul_of_abs_theta_sub_self_le {ε x : ℝ} (hx : 0 �
 
 /-! ### The cube-root tail coefficient and its dyadic envelope -/
 
-/-- The dimensionless coefficient `f(x) = ∑ k ∈ Icc 3 ⌊log x / log 2⌋₊, x ^ (1 / k - 1 / 3)`
-controlling the cube-root tail `∑ k ≥ 3, θ (x ^ (1 / k))` of `ψ x - θ x` (Broadbent, Kadiri,
-Lumley, Ng, and Wilk 2021). -/
+/-- The dimensionless coefficient $`f(x) =`
+{lean}`∑ k ∈ Icc 3 ⌊log x / log 2⌋₊, x ^ ((1 : ℝ) / k - 1 / 3)` controlling the cube-root tail
+$`\sum_{k \ge 3} \theta(x^{1/k})` of {lean}`ψ x - θ x` (Broadbent, Kadiri, Lumley, Ng, and Wilk
+2021). -/
 noncomputable def psiSubThetaTailCoeff (x : ℝ) : ℝ :=
   ∑ k ∈ Icc 3 ⌊log x / log 2⌋₊, x ^ ((1 : ℝ) / k - 1 / 3)
 
-/-- Definitional equation for `psiSubThetaTailCoeff`. -/
+/-- Definitional equation for {name}`psiSubThetaTailCoeff`. -/
 theorem psiSubThetaTailCoeff_def (x : ℝ) :
     psiSubThetaTailCoeff x = ∑ k ∈ Icc 3 ⌊log x / log 2⌋₊, x ^ ((1 : ℝ) / k - 1 / 3) := (rfl)
 
-/-- `psiSubThetaTailCoeff x = 0` for `0 ≤ x < 8`. -/
+/-- {lean}`psiSubThetaTailCoeff x = 0` for $`0 \le x < 8`. -/
 theorem psiSubThetaTailCoeff_eq_zero_of_lt_eight {x : ℝ} (hx0 : 0 ≤ x) (hx8 : x < 8) :
     psiSubThetaTailCoeff x = 0 := by
   rw [psiSubThetaTailCoeff_def]
@@ -417,7 +438,7 @@ theorem psiSubThetaTailCoeff_eq_zero_of_lt_eight {x : ℝ} (hx0 : 0 ≤ x) (hx8 
     linarith
   rw [Icc_eq_empty (by omega), sum_empty]
 
-/-- For `x ≥ 0`, `psiSubThetaTailCoeff x = 0` if and only if `x < 8`. -/
+/-- For $`x \ge 0`, {lean}`psiSubThetaTailCoeff x = 0` if and only if $`x < 8`. -/
 @[simp]
 theorem psiSubThetaTailCoeff_eq_zero_iff {x : ℝ} (hx : 0 ≤ x) :
     psiSubThetaTailCoeff x = 0 ↔ x < 8 := by
@@ -433,24 +454,24 @@ theorem psiSubThetaTailCoeff_eq_zero_iff {x : ℝ} (hx : 0 ≤ x) :
       (fun _ _ ↦ rpow_nonneg hx _) hmem
   linarith
 
-/-- `psiSubThetaTailCoeff 0 = 0`. -/
+/-- {lean}`psiSubThetaTailCoeff 0 = 0`. -/
 @[simp]
 theorem psiSubThetaTailCoeff_zero : psiSubThetaTailCoeff 0 = 0 :=
   psiSubThetaTailCoeff_eq_zero_of_lt_eight le_rfl (by norm_num)
 
-/-- `psiSubThetaTailCoeff 1 = 0`. -/
+/-- {lean}`psiSubThetaTailCoeff 1 = 0`. -/
 @[simp]
 theorem psiSubThetaTailCoeff_one : psiSubThetaTailCoeff 1 = 0 :=
   psiSubThetaTailCoeff_eq_zero_of_lt_eight zero_le_one (by norm_num)
 
-/-- `psiSubThetaTailCoeff x ≥ 0` for every `x ≥ 0`. -/
+/-- {lean}`psiSubThetaTailCoeff x ≥ 0` for every $`x \ge 0`. -/
 @[simp]
 theorem psiSubThetaTailCoeff_nonneg {x : ℝ} (hx : 0 ≤ x) : 0 ≤ psiSubThetaTailCoeff x := by
   rw [psiSubThetaTailCoeff_def]
   exact sum_nonneg fun _ _ ↦ rpow_nonneg hx _
 
-/-- Multiplying `psiSubThetaTailCoeff x` by `x ^ (1 / 3)` recovers the tail power sum
-`∑ k ∈ Icc 3 ⌊log x / log 2⌋₊, x ^ (1 / k)` for every `x ≥ 0`. -/
+/-- Multiplying {lean}`psiSubThetaTailCoeff x` by $`x^{1 / 3}` recovers the tail power sum
+{lean}`∑ k ∈ Icc 3 ⌊log x / log 2⌋₊, x ^ (1 / k)` for every $`x \ge 0`. -/
 theorem psiSubThetaTailCoeff_mul_rpow {x : ℝ} (hx : 0 ≤ x) :
     psiSubThetaTailCoeff x * x ^ ((1 : ℝ) / 3) =
       ∑ k ∈ Icc 3 ⌊log x / log 2⌋₊, x ^ ((1 : ℝ) / k) := by
@@ -460,7 +481,8 @@ theorem psiSubThetaTailCoeff_mul_rpow {x : ℝ} (hx : 0 ≤ x) :
     refine sum_congr rfl fun k _ ↦ ?_
     rw [← rpow_add hx0, sub_add_cancel]
 
-/-- Crude upper bound `psiSubThetaTailCoeff x ≤ max (log x / log 2 - 2) 0` for every `x ≥ 0`. -/
+/-- Crude upper bound {lean}`psiSubThetaTailCoeff x ≤ max (log x / log 2 - 2) 0` for every
+$`x \ge 0`. -/
 theorem psiSubThetaTailCoeff_le_max_sub_two {x : ℝ} (hx : 0 ≤ x) :
     psiSubThetaTailCoeff x ≤ max (log x / log 2 - 2) 0 := by
   rcases hx.eq_or_lt with rfl | hx0
@@ -468,8 +490,8 @@ theorem psiSubThetaTailCoeff_le_max_sub_two {x : ℝ} (hx : 0 ≤ x) :
   · refine le_of_mul_le_mul_right ?_ (rpow_pos_of_pos hx0 ((1 : ℝ) / 3))
     exact (psiSubThetaTailCoeff_mul_rpow hx).trans_le (sum_rpow_one_div_le hx)
 
-/-- Exponential evaluation of `psiSubThetaTailCoeff`:
-`psiSubThetaTailCoeff (exp b) = ∑ k ∈ Icc 3 ⌊b / log 2⌋₊, exp (b * (1 / k - 1 / 3))`. -/
+/-- Exponential evaluation of {name}`psiSubThetaTailCoeff`:
+{lean}`psiSubThetaTailCoeff (exp b) = ∑ k ∈ Icc 3 ⌊b / log 2⌋₊, exp (b * (1 / k - 1 / 3))`. -/
 theorem psiSubThetaTailCoeff_exp (b : ℝ) :
     psiSubThetaTailCoeff (exp b) =
       ∑ k ∈ Icc 3 ⌊b / log 2⌋₊, exp (b * ((1 : ℝ) / k - 1 / 3)) := by
@@ -477,16 +499,17 @@ theorem psiSubThetaTailCoeff_exp (b : ℝ) :
   refine sum_congr rfl fun k _ ↦ ?_
   rw [← exp_mul]
 
-/-- On the dyadic interval `[2 ^ n, 2 ^ (n + 1))`, `psiSubThetaTailCoeff` has the fixed upper
-summation limit `n`. -/
+/-- On the dyadic interval $`[2^n, 2^{n + 1})`, {name}`psiSubThetaTailCoeff` has the fixed upper
+summation limit {lean}`n`. -/
 theorem psiSubThetaTailCoeff_eq_sum_of_mem_Ico {n : ℕ} {x : ℝ}
     (hx : x ∈ Set.Ico ((2 : ℝ) ^ n) ((2 : ℝ) ^ (n + 1))) :
     psiSubThetaTailCoeff x = ∑ k ∈ Icc 3 n, x ^ ((1 : ℝ) / k - 1 / 3) := by
   rw [psiSubThetaTailCoeff_def, ← Real.logb, Real.natFloor_logb_eq_of_mem_Ico one_lt_two hx]
 
-/-- Bound on the cube-root tail `∑ k ≥ 3, θ (x ^ (1 / k))` in terms of `psiSubThetaTailCoeff`:
-if `θ y ≤ c * y` for all `y ≥ 2`, then for every `x ≥ 0`,
-`∑ k ∈ Icc 3 ⌊log x / log 2⌋₊, θ (x ^ (1 / k)) ≤ c * psiSubThetaTailCoeff x * x ^ (1 / 3)`. -/
+/-- Bound on the cube-root tail $`\sum_{k \ge 3} \theta(x^{1/k})` in terms of
+{name}`psiSubThetaTailCoeff`: if {forward_lean}`θ y ≤ c * y` for all $`y \ge 2`, then for every
+$`x \ge 0`,
+{lean}`∑ k ∈ Icc 3 ⌊log x / log 2⌋₊, θ (x ^ (1 / k)) ≤ c * psiSubThetaTailCoeff x * x ^ (1 / 3)`. -/
 theorem sum_theta_rpow_le_mul_psiSubThetaTailCoeff_mul_rpow {c x : ℝ} (hx : 0 ≤ x)
     (hθ : ∀ y, 2 ≤ y → θ y ≤ c * y) :
     ∑ k ∈ Icc 3 ⌊log x / log 2⌋₊, θ (x ^ ((1 : ℝ) / k)) ≤
@@ -494,8 +517,8 @@ theorem sum_theta_rpow_le_mul_psiSubThetaTailCoeff_mul_rpow {c x : ℝ} (hx : 0 
   (sum_theta_rpow_le_mul_sum_rpow hθ hx _).trans_eq <| by
     rw [mul_assoc, psiSubThetaTailCoeff_mul_rpow hx]
 
-/-- Exact value of `psiSubThetaTailCoeff` at powers of `2`: for `n ≥ 3`,
-`psiSubThetaTailCoeff (2 ^ n) = 1 + ∑ k ∈ Icc 4 n, 2 ^ (n / k - n / 3)`. -/
+/-- Exact value of {name}`psiSubThetaTailCoeff` at powers of $`2`: for $`n \ge 3`,
+{lean}`psiSubThetaTailCoeff (2 ^ n) = 1 + ∑ k ∈ Icc 4 n, 2 ^ (n / k - n / 3)`. -/
 theorem psiSubThetaTailCoeff_two_pow {n : ℕ} (hn : 3 ≤ n) :
     psiSubThetaTailCoeff ((2 : ℝ) ^ n) =
       1 + ∑ k ∈ Icc 4 n, (2 : ℝ) ^ ((n : ℝ) / k - (n : ℝ) / 3) := by
@@ -508,7 +531,7 @@ theorem psiSubThetaTailCoeff_two_pow {n : ℕ} (hn : 3 ≤ n) :
     congr 1
     ring
 
-/-- On every dyadic interval `[2 ^ n, 2 ^ (n + 1))`, `psiSubThetaTailCoeff` is antitone. -/
+/-- On every dyadic interval $`[2^n, 2^{n + 1})`, {name}`psiSubThetaTailCoeff` is antitone. -/
 theorem antitoneOn_psiSubThetaTailCoeff_Ico_two_pow (n : ℕ) :
     AntitoneOn psiSubThetaTailCoeff (Set.Ico ((2 : ℝ) ^ n) ((2 : ℝ) ^ (n + 1))) := by
   intro x hx y hy hxy
@@ -519,7 +542,7 @@ theorem antitoneOn_psiSubThetaTailCoeff_Ico_two_pow (n : ℕ) :
       (sub_nonpos.mpr
         (one_div_le_one_div_of_le (by norm_num) (by exact_mod_cast (mem_Icc.mp hk).1)))
 
-/-- On every dyadic interval `[2 ^ n, 2 ^ (n + 1))` with `n ≥ 4`, `psiSubThetaTailCoeff` is
+/-- On every dyadic interval $`[2^n, 2^{n + 1})` with $`n \ge 4`, {name}`psiSubThetaTailCoeff` is
 strictly decreasing. -/
 theorem strictAntiOn_psiSubThetaTailCoeff_Ico_two_pow {n : ℕ} (hn : 4 ≤ n) :
     StrictAntiOn psiSubThetaTailCoeff (Set.Ico ((2 : ℝ) ^ n) ((2 : ℝ) ^ (n + 1))) := by
@@ -600,9 +623,9 @@ private lemma two_lt_sum_Icc_four_nine_term :
     norm_num [L]
   exact hnum.trans_le (sum_le_sum hterm)
 
-/-- Strict decrease of `psiSubThetaTailCoeff` at powers of `2` starting at `n = 9`:
-`psiSubThetaTailCoeff (2 ^ (n + 1)) < psiSubThetaTailCoeff (2 ^ n)` for every `n ≥ 9`.
-The threshold `9` is sharp since `f (2 ^ 8) < f (2 ^ 9)`. -/
+/-- Strict decrease of {name}`psiSubThetaTailCoeff` at powers of $`2` starting at $`n = 9`:
+{lean}`psiSubThetaTailCoeff (2 ^ (n + 1)) < psiSubThetaTailCoeff (2 ^ n)` for every $`n \ge 9`.
+The threshold $`9` is sharp since $`f (2^8) < f (2^9)`. -/
 theorem psiSubThetaTailCoeff_two_pow_succ_lt {n : ℕ} (hn : 9 ≤ n) :
     psiSubThetaTailCoeff ((2 : ℝ) ^ (n + 1)) < psiSubThetaTailCoeff ((2 : ℝ) ^ n) := by
   have hpos : 0 < (2 : ℝ) ^ (((n : ℝ) + 1) / 3) := by positivity
@@ -630,7 +653,7 @@ theorem psiSubThetaTailCoeff_two_pow_succ_lt {n : ℕ} (hn : 9 ≤ n) :
             mul_nonneg (by positivity) (hfac (mem_Icc.mp hk).1)
   linarith [two_lt_sum_Icc_four_nine_term]
 
-/-- Monotonicity of `psiSubThetaTailCoeff` along powers of `2` for `9 ≤ m ≤ n`. -/
+/-- Monotonicity of {name}`psiSubThetaTailCoeff` along powers of $`2` for $`9 \le m \le n`. -/
 theorem psiSubThetaTailCoeff_two_pow_anti {m n : ℕ} (hm : 9 ≤ m) (hmn : m ≤ n) :
     psiSubThetaTailCoeff ((2 : ℝ) ^ n) ≤ psiSubThetaTailCoeff ((2 : ℝ) ^ m) := by
   induction hmn with
@@ -688,46 +711,47 @@ private lemma lt_psiSubThetaTailCoeff_two_pow_nine :
     bound (p := 15) (q := 8) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   linarith
 
-/-- Sharpness of the threshold `n = 9` in `psiSubThetaTailCoeff_two_pow_succ_lt`:
-at `n = 8`, `psiSubThetaTailCoeff (2 ^ 8) < psiSubThetaTailCoeff (2 ^ 9)`. -/
+/-- Sharpness of the threshold $`n = 9` in {name}`psiSubThetaTailCoeff_two_pow_succ_lt`:
+at $`n = 8`, {lean}`psiSubThetaTailCoeff (2 ^ 8) < psiSubThetaTailCoeff (2 ^ 9)`. -/
 theorem psiSubThetaTailCoeff_two_pow_eight_lt_two_pow_nine :
     psiSubThetaTailCoeff ((2 : ℝ) ^ 8) < psiSubThetaTailCoeff ((2 : ℝ) ^ 9) :=
   psiSubThetaTailCoeff_two_pow_eight_lt.trans lt_psiSubThetaTailCoeff_two_pow_nine
 
 /-- The uniform dyadic upper envelope
-`F(X) = max (f X) (f (2 ^ (⌊log X / log 2⌋₊ + 1)))` bounding `psiSubThetaTailCoeff x`
-for all `x ≥ X` once `X ≥ 2 ^ 8`. -/
+$`F(X) = \max(f(X), f(2^{\lfloor\log X / \log 2\rfloor_+ + 1}))` bounding
+{forward_lean}`psiSubThetaTailCoeff x` for all $`x \ge X` once $`X \ge 2^8`. -/
 noncomputable def psiSubThetaTailBound (X : ℝ) : ℝ :=
   max (psiSubThetaTailCoeff X) (psiSubThetaTailCoeff ((2 : ℝ) ^ (⌊log X / log 2⌋₊ + 1)))
 
-/-- Definitional equation for `psiSubThetaTailBound`. -/
+/-- Definitional equation for {name}`psiSubThetaTailBound`. -/
 theorem psiSubThetaTailBound_def (X : ℝ) :
     psiSubThetaTailBound X =
       max (psiSubThetaTailCoeff X) (psiSubThetaTailCoeff ((2 : ℝ) ^ (⌊log X / log 2⌋₊ + 1))) :=
   (rfl)
 
-/-- Exponential evaluation of `psiSubThetaTailBound`:
-`psiSubThetaTailBound (exp b) = max (f (exp b)) (f (2 ^ (⌊b / log 2⌋₊ + 1)))`. -/
+/-- Exponential evaluation of {name}`psiSubThetaTailBound`:
+$`\operatorname{psiSubThetaTailBound}(\exp b) = \max(f(\exp b), f(2^{\lfloor b / \log 2 \rfloor_+ + 1}))`.
+-/
 theorem psiSubThetaTailBound_exp (b : ℝ) :
     psiSubThetaTailBound (exp b) =
       max (psiSubThetaTailCoeff (exp b))
         (psiSubThetaTailCoeff ((2 : ℝ) ^ (⌊b / log 2⌋₊ + 1))) := by
   rw [psiSubThetaTailBound_def, log_exp]
 
-/-- `psiSubThetaTailBound X ≥ 0` for every real `X`. -/
+/-- {lean}`psiSubThetaTailBound X ≥ 0` for every real {lean}`X`. -/
 @[simp]
 theorem psiSubThetaTailBound_nonneg (X : ℝ) : 0 ≤ psiSubThetaTailBound X := by
   rw [psiSubThetaTailBound_def]
   exact le_max_of_le_right (psiSubThetaTailCoeff_nonneg (by positivity))
 
-/-- `psiSubThetaTailCoeff X ≤ psiSubThetaTailBound X` for every real `X`. -/
+/-- {lean}`psiSubThetaTailCoeff X ≤ psiSubThetaTailBound X` for every real {lean}`X`. -/
 theorem psiSubThetaTailCoeff_le_psiSubThetaTailBound_self (X : ℝ) :
     psiSubThetaTailCoeff X ≤ psiSubThetaTailBound X := by
   rw [psiSubThetaTailBound_def]
   exact le_max_left _ _
 
-/-- Uniform bound on `psiSubThetaTailCoeff`: for every `X ≥ 2 ^ 8` and every `x ≥ X`,
-`psiSubThetaTailCoeff x ≤ psiSubThetaTailBound X`. -/
+/-- Uniform bound on {name}`psiSubThetaTailCoeff`: for every $`X \ge 2^8` and every $`x \ge X`,
+{lean}`psiSubThetaTailCoeff x ≤ psiSubThetaTailBound X`. -/
 theorem psiSubThetaTailCoeff_le_psiSubThetaTailBound {X x : ℝ} (hX : (2 : ℝ) ^ 8 ≤ X)
     (hXx : X ≤ x) :
     psiSubThetaTailCoeff x ≤ psiSubThetaTailBound X := by
@@ -756,8 +780,9 @@ theorem psiSubThetaTailCoeff_le_psiSubThetaTailBound {X x : ℝ} (hX : (2 : ℝ)
       _ ≤ psiSubThetaTailCoeff ((2 : ℝ) ^ (m + 1)) :=
           psiSubThetaTailCoeff_two_pow_anti (by omega) hLt
 
-/-- Least-bound characterization of `psiSubThetaTailBound`: for every `X ≥ 2 ^ 8`,
-`psiSubThetaTailBound X` is the least upper bound of `psiSubThetaTailCoeff` on `[X, ∞)`. -/
+/-- Least-bound characterization of {name}`psiSubThetaTailBound`: for every $`X \ge 2^8`,
+{lean}`psiSubThetaTailBound X` is the least upper bound of {name}`psiSubThetaTailCoeff` on
+$`[X, \infty)`. -/
 theorem psiSubThetaTailBound_le_iff_forall {X u : ℝ} (hX : (2 : ℝ) ^ 8 ≤ X) :
     psiSubThetaTailBound X ≤ u ↔ ∀ x, X ≤ x → psiSubThetaTailCoeff x ≤ u := by
   refine ⟨fun h x hx ↦ (psiSubThetaTailCoeff_le_psiSubThetaTailBound hX hx).trans h, fun h ↦ ?_⟩
@@ -767,7 +792,7 @@ theorem psiSubThetaTailBound_le_iff_forall {X u : ℝ} (hX : (2 : ℝ) ^ 8 ≤ X
   rw [← Real.logb]
   exact (Real.lt_pow_natFloor_logb_add_one one_lt_two hXpos).le
 
-/-- The uniform envelope `psiSubThetaTailBound` is antitone on `[2 ^ 8, ∞)`. -/
+/-- The uniform envelope {name}`psiSubThetaTailBound` is antitone on $`[2^8, \infty)`. -/
 theorem antitoneOn_psiSubThetaTailBound :
     AntitoneOn psiSubThetaTailBound (Set.Ici ((2 : ℝ) ^ 8)) :=
   fun _ hX₁ _ hX₂ hle ↦ (psiSubThetaTailBound_le_iff_forall hX₂).mpr fun _ hx ↦
@@ -776,8 +801,8 @@ theorem antitoneOn_psiSubThetaTailBound :
 /-! ### General-input transfer bounds of Broadbent, Kadiri, Lumley, Ng, and Wilk -/
 
 /-- Cube-root tail bound of Broadbent, Kadiri, Lumley, Ng, and Wilk (Proposition 3 / Corollary 3.1):
-if `θ y ≤ c * y` for all `y ≥ 2`, then for every `X ≥ 2 ^ 8` and `x ≥ X`,
-`ψ x - θ x - θ √x ≤ c * psiSubThetaTailBound X * x ^ (1 / 3)`. -/
+if {forward_lean}`θ y ≤ c * y` for all $`y \ge 2`, then for every $`X \ge 2^8` and $`x \ge X`,
+{lean}`ψ x - θ x - θ √x ≤ c * psiSubThetaTailBound X * x ^ (1 / 3)`. -/
 theorem psi_sub_theta_sub_theta_sqrt_le {c X x : ℝ} (hX : (2 : ℝ) ^ 8 ≤ X) (hXx : X ≤ x)
     (hθ : ∀ y, 2 ≤ y → θ y ≤ c * y) :
     ψ x - θ x - θ √x ≤ c * psiSubThetaTailBound X * x ^ ((1 : ℝ) / 3) := by
@@ -788,10 +813,10 @@ theorem psi_sub_theta_sub_theta_sqrt_le {c X x : ℝ} (hX : (2 : ℝ) ^ 8 ≤ X)
     gcongr
     exact psiSubThetaTailCoeff_le_psiSubThetaTailBound hX hXx)
 
-/-- General-input upper bound on `ψ - θ` (Broadbent, Kadiri, Lumley, Ng, and Wilk,
-Proposition 4, upper half): if `θ y ≤ c * y` for `y ≥ 2` and `θ y ≤ c' * y` for `y ≥ √X`, then
-for every `X ≥ 2 ^ 8` and `x ≥ X`,
-`ψ x - θ x ≤ c' * √x + c * psiSubThetaTailBound X * x ^ (1 / 3)`. -/
+/-- General-input upper bound on $`\psi - \theta` (Broadbent, Kadiri, Lumley, Ng, and Wilk,
+Proposition 4, upper half): if {forward_lean}`θ y ≤ c * y` for $`y \ge 2` and
+{forward_lean}`θ y ≤ c' * y` for $`y \ge \sqrt{X}`, then for every $`X \ge 2^8` and $`x \ge X`,
+{lean}`ψ x - θ x ≤ c' * √x + c * psiSubThetaTailBound X * x ^ (1 / 3)`. -/
 theorem psi_sub_theta_le_mul_sqrt_add_mul_psiSubThetaTailBound_mul_rpow {c c' X x : ℝ}
     (hX : (2 : ℝ) ^ 8 ≤ X) (hXx : X ≤ x) (hθ : ∀ y, 2 ≤ y → θ y ≤ c * y)
     (hθ' : ∀ y, √X ≤ y → θ y ≤ c' * y) :
@@ -800,9 +825,9 @@ theorem psi_sub_theta_le_mul_sqrt_add_mul_psiSubThetaTailBound_mul_rpow {c c' X 
   have h2 := psi_sub_theta_sub_theta_sqrt_le hX hXx hθ
   linarith
 
-/-- Global linear upper bound on `θ` from a finite-range verification `θ y ≤ y` on `[2, x₁]`
-and a `ψ`-bound `ψ y ≤ c * y` on `[x₁, ∞)` with `1 ≤ c` (Broadbent, Kadiri, Lumley, Ng, and Wilk,
-Lemma 11, upper half). -/
+/-- Global linear upper bound on $`\theta` from a finite-range verification $`\theta y \le y` on
+$`[2, x_1]` and a $`\psi`-bound {forward_lean}`ψ y ≤ c * y` on $`[x_1, \infty)` with $`1 \le c`
+(Broadbent, Kadiri, Lumley, Ng, and Wilk, Lemma 11, upper half). -/
 theorem theta_le_of_theta_le_self_of_psi_le {c x₁ x : ℝ} (hc : 1 ≤ c) (hx : 0 ≤ x)
     (hθ : ∀ y, 2 ≤ y → y ≤ x₁ → θ y ≤ y) (hψ : ∀ y, x₁ ≤ y → ψ y ≤ c * y) :
     θ x ≤ c * x := by
@@ -814,52 +839,55 @@ theorem theta_le_of_theta_le_self_of_psi_le {c x₁ x : ℝ} (hc : 1 ≤ c) (hx 
   · exact (theta_le_psi x).trans (hψ x hx₁x.le)
 
 /-- The square-root coefficient in Theorem 5 of Broadbent, Kadiri, Lumley, Ng, and Wilk:
-`1 + ε (log x₁)` for `b ≤ 2 * log x₁` and `1 + ε (b / 2)` otherwise. -/
+{lean}`1 + ε (log x₁)` for {lean}`b ≤ 2 * log x₁` and {lean}`1 + ε (b / 2)` otherwise. -/
 noncomputable def psiSubThetaSqrtCoeff (ε : ℝ → ℝ) (x₁ b : ℝ) : ℝ :=
   if b ≤ 2 * log x₁ then 1 + ε (log x₁) else 1 + ε (b / 2)
 
-/-- Evaluation of `psiSubThetaSqrtCoeff` in the small-`b` regime `b ≤ 2 * log x₁`. -/
+/-- Evaluation of {name}`psiSubThetaSqrtCoeff` in the small-{lean}`b` regime {lean}`b ≤ 2 * log x₁`.
+-/
 @[simp]
 theorem psiSubThetaSqrtCoeff_of_le {ε : ℝ → ℝ} {x₁ b : ℝ} (h : b ≤ 2 * log x₁) :
     psiSubThetaSqrtCoeff ε x₁ b = 1 + ε (log x₁) := by
   simp [psiSubThetaSqrtCoeff, h]
 
-/-- Evaluation of `psiSubThetaSqrtCoeff` in the large-`b` regime `2 * log x₁ < b`. -/
+/-- Evaluation of {name}`psiSubThetaSqrtCoeff` in the large-{lean}`b` regime {lean}`2 * log x₁ < b`.
+-/
 @[simp]
 theorem psiSubThetaSqrtCoeff_of_lt {ε : ℝ → ℝ} {x₁ b : ℝ} (h : 2 * log x₁ < b) :
     psiSubThetaSqrtCoeff ε x₁ b = 1 + ε (b / 2) := by
   simp [psiSubThetaSqrtCoeff, h.not_ge]
 
-/-- Maximum-argument evaluation of `psiSubThetaSqrtCoeff`:
-`psiSubThetaSqrtCoeff ε x₁ b = 1 + ε (max (log x₁) (b / 2))`. -/
+/-- Maximum-argument evaluation of {name}`psiSubThetaSqrtCoeff`:
+{lean}`psiSubThetaSqrtCoeff ε x₁ b = 1 + ε (max (log x₁) (b / 2))`. -/
 theorem psiSubThetaSqrtCoeff_eq_one_add_error_max (ε : ℝ → ℝ) (x₁ b : ℝ) :
     psiSubThetaSqrtCoeff ε x₁ b = 1 + ε (max (log x₁) (b / 2)) := by
   rcases le_or_gt b (2 * log x₁) with h | h
   · rw [psiSubThetaSqrtCoeff_of_le h, max_eq_left (by linarith)]
   · rw [psiSubThetaSqrtCoeff_of_lt h, max_eq_right (by linarith)]
 
-/-- The cube-root coefficient `(1 + ε (log x₁)) * psiSubThetaTailBound (exp b)` in Theorem 5 of
-Broadbent, Kadiri, Lumley, Ng, and Wilk. -/
+/-- The cube-root coefficient {lean}`(1 + ε (log x₁)) * psiSubThetaTailBound (exp b)` in Theorem 5
+of Broadbent, Kadiri, Lumley, Ng, and Wilk. -/
 noncomputable def psiSubThetaCbrtCoeff (ε : ℝ → ℝ) (x₁ b : ℝ) : ℝ :=
   (1 + ε (log x₁)) * psiSubThetaTailBound (exp b)
 
-/-- Definitional equation for `psiSubThetaCbrtCoeff`. -/
+/-- Definitional equation for {name}`psiSubThetaCbrtCoeff`. -/
 theorem psiSubThetaCbrtCoeff_def (ε : ℝ → ℝ) (x₁ b : ℝ) :
     psiSubThetaCbrtCoeff ε x₁ b = (1 + ε (log x₁)) * psiSubThetaTailBound (exp b) := (rfl)
 
-/-- Nonnegativity of `psiSubThetaCbrtCoeff` when `0 ≤ 1 + ε (log x₁)`. -/
+/-- Nonnegativity of {name}`psiSubThetaCbrtCoeff` when {lean}`0 ≤ 1 + ε (log x₁)`. -/
 theorem psiSubThetaCbrtCoeff_nonneg {ε : ℝ → ℝ} {x₁ : ℝ}
     (hε : 0 ≤ 1 + ε (log x₁)) (b : ℝ) :
     0 ≤ psiSubThetaCbrtCoeff ε x₁ b := by
   rw [psiSubThetaCbrtCoeff_def]
   exact mul_nonneg hε (psiSubThetaTailBound_nonneg _)
 
-/-- General-input `ψ - θ` upper bound from a `ψ`-table and a finite verification on `[2, x₁]`
-(Broadbent, Kadiri, Lumley, Ng, and Wilk, Theorem 5): given `8 * log 2 ≤ b`
-(for which `b ≥ 6` suffices), `ε (log x₁) ≥ 0`, the finite verification `θ y ≤ y` on `[2, x₁]`,
-the `ψ`-bound `ψ y ≤ (1 + ε (log x₁)) * y` on `[x₁, ∞)`, and (when `2 * log x₁ < b`)
-`ψ y ≤ (1 + ε (b / 2)) * y` on `[exp (b / 2), ∞)`, every `x ≥ exp b` satisfies
-`ψ x - θ x ≤ psiSubThetaSqrtCoeff ε x₁ b * √x + psiSubThetaCbrtCoeff ε x₁ b * x ^ (1 / 3)`. -/
+/-- General-input $`\psi - \theta` upper bound from a $`\psi`-table and a finite verification on
+$`[2, x_1]` (Broadbent, Kadiri, Lumley, Ng, and Wilk, Theorem 5): given {lean}`8 * log 2 ≤ b` (for
+which $`b \ge 6` suffices), {lean}`ε (log x₁) ≥ 0`, the finite verification $`\theta y \le y` on
+$`[2, x_1]`, the $`\psi`-bound $`\psi(y) \le (1 + \varepsilon(\log x_1)) \cdot y` on
+$`[x_1, \infty)`, and (when {lean}`2 * log x₁ < b`) $`\psi(y) \le (1 + \varepsilon(b / 2)) \cdot y`
+on $`[\exp (b / 2), \infty)`, every {lean}`x ≥ exp b` satisfies
+{lean}`ψ x - θ x ≤ psiSubThetaSqrtCoeff ε x₁ b * √x + psiSubThetaCbrtCoeff ε x₁ b * x ^ (1 / 3)`. -/
 theorem psi_sub_theta_le_of_exp_le_of_psi_le_mul {ε : ℝ → ℝ} {x₁ b x : ℝ}
     (hb : 8 * log 2 ≤ b) (hbx : exp b ≤ x)
     (hε : 0 ≤ ε (log x₁))
@@ -884,9 +912,10 @@ theorem psi_sub_theta_le_of_exp_le_of_psi_le_mul {ε : ℝ → ℝ} {x₁ b x : 
     rw [← exp_half] at hy
     exact (theta_le_psi y).trans (hψ₂ hblt y hy)
 
-/-- Upper bound on `ψ x - θ x` from Costa Pereira's inequality
-`Chebyshev.psi_sub_theta_le_psi_add_psi_add_psi` and a global bound `ψ y ≤ c₀ * y` on `[2, ∞)`:
-for `0 < X ≤ x`, `ψ x - θ x ≤ c₀ * (X ^ (-1 / 2) + X ^ (-2 / 3) + X ^ (-4 / 5)) * x`. -/
+/-- Upper bound on {lean}`ψ x - θ x` from Costa Pereira's inequality
+{name}`Chebyshev.psi_sub_theta_le_psi_add_psi_add_psi` and a global bound
+{forward_lean}`ψ y ≤ c₀ * y` on $`[2, \infty)`: for $`0 < X \le x`,
+$`\psi(x) - \theta(x) \le c_0 \cdot (X^{-1 / 2} + X^{-2 / 3} + X^{-4 / 5}) \cdot x`. -/
 theorem psi_sub_theta_le_mul_rpow_sum_mul {c₀ X x : ℝ} (hX : 0 < X) (hXx : X ≤ x)
     (hψ : ∀ y, 2 ≤ y → ψ y ≤ c₀ * y) :
     ψ x - θ x ≤
@@ -902,9 +931,11 @@ theorem psi_sub_theta_le_mul_rpow_sum_mul {c₀ X x : ℝ} (hX : 0 < X) (hXx : X
   linarith [psi_sub_mul_le_theta hψ hx,
     mul_le_mul_of_nonneg_left (add_le_add (add_le_add h2 h3) h5) hc₀.le]
 
-/-- Lower transfer from `ψ` to `θ` at an exponential cutoff `exp b` (Broadbent, Kadiri, Lumley,
-Ng, and Wilk, Lemma 11, lower half): from `a * x ≤ ψ x` and `ψ y ≤ c₀ * y` on `[2, ∞)`,
-`(a - c₀ * (exp (-b / 2) + exp (-2 * b / 3) + exp (-4 * b / 5))) * x ≤ θ x` for `exp b ≤ x`. -/
+/-- Lower transfer from $`\psi` to $`\theta` at an exponential cutoff {lean}`exp b` (Broadbent,
+Kadiri, Lumley, Ng, and Wilk, Lemma 11, lower half): from {lean}`a * x ≤ ψ x` and
+{forward_lean}`ψ y ≤ c₀ * y` on $`[2, \infty)`,
+{lean}`(a - c₀ * (exp (-b / 2) + exp (-2 * b / 3) + exp (-4 * b / 5))) * x ≤ θ x` for
+{lean}`exp b ≤ x`. -/
 theorem mul_le_theta_of_exp_le_of_le_psi {a c₀ b x : ℝ} (hbx : exp b ≤ x)
     (hψ : ∀ y, 2 ≤ y → ψ y ≤ c₀ * y) (hψx : a * x ≤ ψ x) :
     (a - c₀ * (exp (-b / 2) + exp (-(2 * b) / 3) + exp (-(4 * b) / 5))) * x ≤ θ x := by
@@ -920,11 +951,12 @@ section Interval
 
 open scoped ArithmeticFunction.vonMangoldt
 
-/-- **Replacing `Λ` by `log` at the primes costs the prime-power mass.** For `y ≤ x` and
-coefficients `b` of norm at most `1` at the proper prime powers `y < n ≤ x`, the sum of
-`Λ(n) b(n)` over the integers `y < n ≤ x` differs from the sum of `(log p) b(p)` over the primes
-`y < p ≤ x` by at most `(ψ(x) - θ(x)) - (ψ(y) - θ(y))`, the von Mangoldt mass of the proper prime
-powers in `(y, x]`. Nothing is assumed about `b` at the primes, where the two sums agree. -/
+/-- *Replacing $`\Lambda` by {name}`log` at the primes costs the prime-power mass.* For $`y \le x`
+and coefficients {lean}`b` of norm at most $`1` at the proper prime powers $`y < n \le x`, the sum
+of $`\Lambda(n) b(n)` over the integers $`y < n \le x` differs from the sum of $`(\log p) b(p)` over
+the primes $`y < p \le x` by at most $`(\psi(x) - \theta(x)) - (\psi(y) - \theta(y))`, the von
+Mangoldt mass of the proper prime powers in $`(y, x]`. Nothing is assumed about {lean}`b` at the
+primes, where the two sums agree. -/
 theorem norm_sum_Ioc_vonMangoldt_smul_sub_le {E : Type*} [SeminormedAddCommGroup E]
     [NormedSpace ℝ E] {b : ℕ → E} {y x : ℝ} (hyx : y ≤ x)
     (hb : ∀ n ∈ Ioc ⌊y⌋₊ ⌊x⌋₊, ¬n.Prime → IsPrimePow n → ‖b n‖ ≤ 1) :

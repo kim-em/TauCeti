@@ -10,67 +10,72 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.IdealZetaSum
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.ResidueDegree.NaturalDensity
 import TauCeti.Analysis.SpecialFunctions.Log.OneDivSub
 import TauCeti.Data.Set.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contracting prime sums, prime counts and densities along a fibre count
 
-Let `K` and `E` be number fields, `T` a set of height-one primes of `𝓞 E` and `S` one of `𝓞 K`,
-and let `π` send each prime of `E` to a prime of `K`. Suppose that `π` maps `T` into `S`, that it
-preserves absolute norms on `T`, and that every `𝔭 ∈ S` has exactly `c` preimages in `T`.
-Then, for every real `s`,
+Let $`K` and $`E` be number fields, $`T` a set of height-one primes of $`\mathcal{O} E` and $`S` one
+of $`\mathcal{O} K`, and let $`\pi` send each prime of $`E` to a prime of $`K`. Suppose that $`\pi`
+maps $`T` into $`S`, that it preserves absolute norms on $`T`, and that every $`\mathfrak{p} \in S`
+has exactly $`c` preimages in $`T`. Then, for every real $`s`,
 
-```text
+```
 ∑_{𝔓 ∈ T} N𝔓 ^ (-s) = c * ∑_{𝔭 ∈ S} N𝔭 ^ (-s),
 ```
 
-and, if `c ≠ 0`, `T` has Dirichlet density `δ` exactly when `S` has Dirichlet density
-`δ / c`.
+and, if $`c \ne 0`, $`T` has Dirichlet density $`\delta` exactly when $`S` has Dirichlet density
+$`\delta / c`.
 
-The fibre count only matters away from a set of density zero. If `π` does not increase norms and
-has boundedly many preimages in `T` over each prime of `S`, the prime sum over `T` is bounded by a
-multiple of the prime sum over `S`, so preimages of a density-zero set have density zero. Hence the
-exact count `c` is needed only for the primes of `S` outside a density-zero set `Z`, with a
-uniform bound over `Z`.
+The fibre count only matters away from a set of density zero. If $`\pi` does not increase norms and
+has boundedly many preimages in $`T` over each prime of $`S`, the prime sum over $`T` is bounded by
+a multiple of the prime sum over $`S`, so preimages of a density-zero set have density zero. Hence
+the exact count $`c` is needed only for the primes of $`S` outside a density-zero set $`Z`, with a
+uniform bound over $`Z`.
 
-The typical `π` is contraction `𝔓 ↦ 𝔓 ∩ 𝓞 K` for an extension `E / K`. It preserves norms exactly
-on the primes of residue degree one over `K`, and the others have density zero, so only primes of
-residue degree one need to be counted in the fibres; at most `[E : K]` primes of `E` lie over a
-given prime of `K`, which supplies the uniform bound over `Z`. This is how a density computed over
-an extension field is transported down to the base, as in the proof of the Chebotarev density
-theorem, where a relative Frobenius fibre over the fixed field of a cyclic subgroup is counted
-over the primes of the base field.
+The typical $`\pi` is contraction $`\mathfrak{P} \mapsto \mathfrak{P} \cap \mathcal{O} K` for an
+extension $`E / K`. It preserves norms exactly on the primes of residue degree one over $`K`, and
+the others have density zero, so only primes of residue degree one need to be counted in the fibres;
+at most $`[E : K]` primes of $`E` lie over a given prime of $`K`, which supplies the uniform bound
+over $`Z`. This is how a density computed over an extension field is transported down to the base,
+as in the proof of the Chebotarev density theorem, where a relative Frobenius fibre over the fixed
+field of a cyclic subgroup is counted over the primes of the base field.
 
-The same fibre count multiplies the prime counts: for every cutoff `x`, `π_T(x) = c π_S(x)` and
-`ϑ_T(x) = c ϑ_S(x)`, with no error term, for every `c`, as for the prime-sum identity. By the
-prime ideal theorem the ordinary prime counts of both fields are asymptotic to `x / log x` (and
-the weighted counts `ϑ` to `x`), so the transfer, its bounded-fibre variant, and the contraction
-form hold for natural density as well.
+The same fibre count multiplies the prime counts: for every cutoff $`x`, $`\pi_T(x) = c \pi_S(x)`
+and $`\vartheta_T(x) = c \vartheta_S(x)`, with no error term, for every $`c`, as for the prime-sum
+identity. By the prime ideal theorem the ordinary prime counts of both fields are asymptotic to
+$`x / \log x` (and the weighted counts $`\vartheta` to $`x`), so the transfer, its bounded-fibre
+variant, and the contraction form hold for natural density as well.
 
 ## Main results
 
-* `NumberField.Set.primeIdealZetaSum_eq_mul_of_card_fiber`: the exact identity of prime sums.
-* `NumberField.Set.hasDirichletDensity_iff_of_card_fiber`: the transfer of Dirichlet densities.
-* `NumberField.Set.primeIdealZetaSum_le_mul_of_encard_fiber_le`: the prime-sum inequality for a
-  bounded fibre count.
-* `NumberField.Set.HasDirichletDensity.zero_of_encard_fiber_le`: density zero pulls back along a
-  bounded fibre count.
-* `NumberField.Set.hasDirichletDensity_iff_of_card_fiber_of_negligible`: the transfer of
+* {forward}`NumberField.Set.primeIdealZetaSum_eq_mul_of_card_fiber`: the exact identity of prime
+  sums.
+* {forward}`NumberField.Set.hasDirichletDensity_iff_of_card_fiber`: the transfer of Dirichlet
+  densities.
+* {forward}`NumberField.Set.primeIdealZetaSum_le_mul_of_encard_fiber_le`: the prime-sum inequality
+  for a bounded fibre count.
+* {forward}`NumberField.Set.HasDirichletDensity.zero_of_encard_fiber_le`: density zero pulls back
+  along a bounded fibre count.
+* {forward}`NumberField.Set.hasDirichletDensity_iff_of_card_fiber_of_negligible`: the transfer of
   Dirichlet densities when the fibre count is exact only off a set of density zero.
-* `NumberField.Set.hasDirichletDensity_contraction`: the transfer along contraction, counting only
-  primes of residue degree one and only off a set of density zero.
-* `NumberField.Set.primeCount_eq_mul_of_card_fiber` and
-  `NumberField.Set.primeTheta_eq_mul_of_card_fiber`: the exact identities of prime counts.
-* `NumberField.Set.primeCount_le_mul_of_encard_fiber_le` and
-  `NumberField.Set.HasNaturalDensity.zero_of_encard_fiber_le`: the bounded fibre count for prime
-  counts and natural density zero.
-* `NumberField.Set.hasNaturalDensity_iff_of_card_fiber`,
-  `NumberField.Set.hasNaturalDensity_iff_of_card_fiber_of_negligible` and
-  `NumberField.Set.hasNaturalDensity_contraction`: the three transfers for natural density.
+* {forward}`NumberField.Set.hasDirichletDensity_contraction`: the transfer along contraction,
+  counting only primes of residue degree one and only off a set of density zero.
+* {forward}`NumberField.Set.primeCount_eq_mul_of_card_fiber` and
+  {forward}`NumberField.Set.primeTheta_eq_mul_of_card_fiber`: the exact identities of prime counts.
+* {forward}`NumberField.Set.primeCount_le_mul_of_encard_fiber_le` and
+  {forward}`NumberField.Set.HasNaturalDensity.zero_of_encard_fiber_le`: the bounded fibre count for
+  prime counts and natural density zero.
+* {forward}`NumberField.Set.hasNaturalDensity_iff_of_card_fiber`,
+  {forward}`NumberField.Set.hasNaturalDensity_iff_of_card_fiber_of_negligible` and
+  {forward}`NumberField.Set.hasNaturalDensity_contraction`: the three transfers for natural density.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §13.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter VI, §4.1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §13.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter VI, §4.1.
 -/
 
 public section
@@ -84,9 +89,10 @@ variable {K E : Type*} [Field K] [NumberField K] [Field E] [NumberField E]
   {T : Set (HeightOneSpectrum (𝓞 E))} {S : Set (HeightOneSpectrum (𝓞 K))}
   {π : HeightOneSpectrum (𝓞 E) → HeightOneSpectrum (𝓞 K)} {c : ℕ}
 
-/-- **Prime sums along a fibre count.** If `π` maps `T` into `S`, preserves absolute norms on `T`,
-and every prime of `S` has exactly `c` preimages in `T`, then the prime sum over `T` is `c`
-times the prime sum over `S`, at every real `s`. -/
+/-- *Prime sums along a fibre count.* If {lean}`π` maps {lean}`T` into {lean}`S`, preserves absolute
+norms on {lean}`T`, and every prime of {lean}`S` has exactly {lean}`c` preimages in {lean}`T`, then
+the prime sum over {lean}`T` is {lean}`c` times the prime sum over {lean}`S`, at every real
+{lean}`s`. -/
 theorem primeIdealZetaSum_eq_mul_of_card_fiber (hmaps : Set.MapsTo π T S)
     (hnorm : ∀ 𝔓 ∈ T, Ideal.absNorm 𝔓.asIdeal = Ideal.absNorm (π 𝔓).asIdeal)
     (hfiber : ∀ 𝔭 ∈ S, Nat.card {𝔓 // π 𝔓 = 𝔭 ∧ 𝔓 ∈ T} = c) (s : ℝ) :
@@ -142,9 +148,10 @@ theorem primeIdealZetaSum_eq_mul_of_card_fiber (hmaps : Set.MapsTo π T S)
         ⟨fun _ ↦ .of_finite, by simpa only [hinner] using hg.mul_left (c : ℝ)⟩
     rw [tsum_eq_zero_of_not_summable hsum, tsum_eq_zero_of_not_summable hg, mul_zero]
 
-/-- **Dirichlet densities along a fibre count.** If `π` maps `T` into `S`, preserves absolute
-norms on `T`, and every prime of `S` has exactly `c ≠ 0` preimages in `T`, then `T` has Dirichlet
-density `δ` exactly when `S` has Dirichlet density `δ / c`. -/
+/-- *Dirichlet densities along a fibre count.* If {lean}`π` maps {lean}`T` into {lean}`S`, preserves
+absolute norms on {lean}`T`, and every prime of {lean}`S` has exactly $`c \ne 0` preimages in
+{lean}`T`, then {lean}`T` has Dirichlet density {lean}`δ` exactly when {lean}`S` has Dirichlet
+density $`\delta / c`. -/
 theorem hasDirichletDensity_iff_of_card_fiber (hmaps : Set.MapsTo π T S)
     (hnorm : ∀ 𝔓 ∈ T, Ideal.absNorm 𝔓.asIdeal = Ideal.absNorm (π 𝔓).asIdeal) (hc : c ≠ 0)
     (hfiber : ∀ 𝔭 ∈ S, Nat.card {𝔓 // π 𝔓 = 𝔭 ∧ 𝔓 ∈ T} = c) {δ : ℝ} :
@@ -158,9 +165,10 @@ theorem hasDirichletDensity_iff_of_card_fiber (hmaps : Set.MapsTo π T S)
   · simpa [div_eq_inv_mul, hc'] using h.const_mul (c : ℝ)⁻¹
   · simpa [mul_div_cancel₀ δ hc'] using h.const_mul (c : ℝ)
 
-/-- **Prime sums along a bounded fibre count.** If `π` maps `T` into `S`, does not increase
-absolute norms on `T`, and every prime of `S` has at most `m` preimages in `T`, then for `s ≥ 0` the
-prime sum over `T` is at most `m` times the prime sum over `S`, provided the latter converges. -/
+/-- *Prime sums along a bounded fibre count.* If {lean}`π` maps {lean}`T` into {lean}`S`, does not
+increase absolute norms on {lean}`T`, and every prime of {lean}`S` has at most {lean}`m` preimages
+in {lean}`T`, then for $`s \ge 0` the prime sum over {lean}`T` is at most {lean}`m` times the prime
+sum over {lean}`S`, provided the latter converges. -/
 theorem primeIdealZetaSum_le_mul_of_encard_fiber_le (hmaps : Set.MapsTo π T S)
     (hnorm : ∀ 𝔓 ∈ T, Ideal.absNorm (π 𝔓).asIdeal ≤ Ideal.absNorm 𝔓.asIdeal) {m : ℕ}
     (hfiber : ∀ 𝔭 ∈ S, (T ∩ π ⁻¹' {𝔭}).encard ≤ m) {s : ℝ} (hs : 0 ≤ s)
@@ -198,9 +206,10 @@ theorem primeIdealZetaSum_le_mul_of_encard_fiber_le (hmaps : Set.MapsTo π T S)
         exact mul_le_mul_of_nonneg_left (hS.sum_le_tsum _ fun _ _ ↦ by positivity)
           (by positivity)
 
-/-- **Density zero pulls back along a bounded fibre count.** If `S` has Dirichlet density zero, and
-`π` maps `T` into `S`, does not increase absolute norms on `T`, and has at most `m` preimages in
-`T` over each prime of `S`, then `T` has Dirichlet density zero. -/
+/-- *Density zero pulls back along a bounded fibre count.* If {lean}`S` has Dirichlet density zero,
+and {lean}`π` maps {lean}`T` into {lean}`S`, does not increase absolute norms on {lean}`T`, and has
+at most {lean}`m` preimages in {lean}`T` over each prime of {lean}`S`, then {lean}`T` has Dirichlet
+density zero. -/
 theorem HasDirichletDensity.zero_of_encard_fiber_le (hS : S.HasDirichletDensity 0)
     (hmaps : Set.MapsTo π T S)
     (hnorm : ∀ 𝔓 ∈ T, Ideal.absNorm (π 𝔓).asIdeal ≤ Ideal.absNorm 𝔓.asIdeal) {m : ℕ}
@@ -219,11 +228,12 @@ theorem HasDirichletDensity.zero_of_encard_fiber_le (hS : S.HasDirichletDensity 
     exact div_le_div_of_nonneg_right (primeIdealZetaSum_le_mul_of_encard_fiber_le hmaps hnorm
       hfiber (by linarith) (TauCeti.summable_absNorm_rpow_subtype_of_one_lt S hs1)) hs.le
 
-/-- **Dirichlet densities along a fibre count off a negligible set.** Let `π` map the part of `T`
-away from the preimage of `Z` into `S \ Z`, preserve absolute norms there, and not increase norms
-over `Z`. Suppose that every prime of `S` outside the density-zero set `Z` has exactly `c ≠ 0`
-preimages in `T`, and every prime in `Z` has at most `m`. Then `T` has Dirichlet density `δ`
-exactly when `S` has Dirichlet density `δ / c`. -/
+/-- *Dirichlet densities along a fibre count off a negligible set.* Let {lean}`π` map the part of
+{lean}`T` away from the preimage of {lean}`Z` into {lean}`S \ Z`, preserve absolute norms there, and
+not increase norms over {lean}`Z`. Suppose that every prime of {lean}`S` outside the density-zero
+set {lean}`Z` has exactly $`c \ne 0` preimages in {lean}`T`, and every prime in {lean}`Z` has at
+most {lean}`m`. Then {lean}`T` has Dirichlet density {lean}`δ` exactly when {lean}`S` has Dirichlet
+density $`\delta / c`. -/
 theorem hasDirichletDensity_iff_of_card_fiber_of_negligible {Z : Set (HeightOneSpectrum (𝓞 K))}
     (hZ : Z.HasDirichletDensity 0) (hmaps : Set.MapsTo π (T \ π ⁻¹' Z) (S \ Z))
     (hnorm : ∀ 𝔓 ∈ T \ π ⁻¹' Z, Ideal.absNorm 𝔓.asIdeal = Ideal.absNorm (π 𝔓).asIdeal)
@@ -251,8 +261,9 @@ theorem hasDirichletDensity_iff_of_card_fiber_of_negligible {Z : Set (HeightOneS
       tauto
   rw [← hasDirichletDensity_iff_of_symmDiff hT, hcore, hasDirichletDensity_iff_of_symmDiff hS]
 
-/-- The members of `T` of residue degree above one over `K` have residue degree above one over
-`ℚ`, so they lie in `TauCeti.higherDegreePrimes E`, which has density zero. -/
+/-- The members of {lean}`T` of residue degree above one over {lean}`K` have residue degree above
+one over $`\mathbb{Q}`, so they lie in {lean}`TauCeti.higherDegreePrimes E`, which has density zero.
+-/
 private theorem symmDiff_setOf_inertiaDeg_eq_one_subset [Algebra K E]
     (T : Set (HeightOneSpectrum (𝓞 E))) :
     {𝔓 | 𝔓 ∈ T ∧ 𝔓.asIdeal.inertiaDeg (𝓞 K) = 1} ∆ T ⊆ TauCeti.higherDegreePrimes E := by
@@ -262,14 +273,15 @@ private theorem symmDiff_setOf_inertiaDeg_eq_one_subset [Algebra K E]
   have hne : 𝔓.asIdeal.inertiaDeg (𝓞 K) ≠ 1 := by tauto
   exact TauCeti.mem_higherDegreePrimes_of_one_lt_inertiaDeg (K := K) (by omega)
 
-/-- **Dirichlet densities along contraction.** Let `E / K` be an extension of number fields, `T` a
-set of primes of `E` whose residue-degree-one members outside the preimage of `Z` contract into a
-set `S` of primes of `K`, and `Z` a set of primes of `K` of Dirichlet density zero. If every prime
-of `S` outside `Z` lies below exactly `c ≠ 0` members of `T` of residue degree one over `K`, then
-`T` has Dirichlet density `δ` exactly when `S` has Dirichlet density `δ / c`.
+/-- *Dirichlet densities along contraction.* Let $`E / K` be an extension of number fields,
+{lean}`T` a set of primes of {lean}`E` whose residue-degree-one members outside the preimage of
+{lean}`Z` contract into a set {lean}`S` of primes of {lean}`K`, and {lean}`Z` a set of primes of
+{lean}`K` of Dirichlet density zero. If every prime of {lean}`S` outside {lean}`Z` lies below
+exactly $`c \ne 0` members of {lean}`T` of residue degree one over {lean}`K`, then {lean}`T` has
+Dirichlet density {lean}`δ` exactly when {lean}`S` has Dirichlet density $`\delta / c`.
 
-Neither the primes of `T` of residue degree above one over `K` nor those over `Z` need to be
-counted: both form sets of density zero. -/
+Neither the primes of {lean}`T` of residue degree above one over {lean}`K` nor those over {lean}`Z`
+need to be counted: both form sets of density zero. -/
 theorem hasDirichletDensity_contraction [Algebra K E] {Z : Set (HeightOneSpectrum (𝓞 K))}
     (hZ : Z.HasDirichletDensity 0)
     (hmaps : ∀ 𝔓 ∈ T, 𝔓.asIdeal.inertiaDeg (𝓞 K) = 1 → 𝔓.under (𝓞 K) ∉ Z →
@@ -292,9 +304,10 @@ theorem hasDirichletDensity_contraction [Algebra K E] {Z : Set (HeightOneSpectru
 /-! ### Prime counts and natural density along a fibre count -/
 
 open TauCeti in
-/-- Summing over the primes of `T` of norm at most `x` a weight that factors through `π` gives `c`
-times the sum of the weight over the primes of `S` of norm at most `x`, when `π` preserves norms on
-`T` and has exactly `c` preimages in `T` over each prime of `S`. -/
+/-- Summing over the primes of {lean}`T` of norm at most {lean}`x` a weight that factors through
+{lean}`π` gives {lean}`c` times the sum of the weight over the primes of {lean}`S` of norm at most
+{lean}`x`, when {lean}`π` preserves norms on {lean}`T` and has exactly {lean}`c` preimages in
+{lean}`T` over each prime of {lean}`S`. -/
 private theorem sum_primesLE_indicator_eq_mul (hmaps : Set.MapsTo π T S)
     (hnorm : ∀ 𝔓 ∈ T, Ideal.absNorm 𝔓.asIdeal = Ideal.absNorm (π 𝔓).asIdeal)
     (hfiber : ∀ 𝔭 ∈ S, Nat.card {𝔓 // π 𝔓 = 𝔭 ∧ 𝔓 ∈ T} = c)
@@ -322,9 +335,10 @@ private theorem sum_primesLE_indicator_eq_mul (hmaps : Set.MapsTo π T S)
   rw [hnorm 𝔓 h.2, h.1]
   exact h𝔭.1
 
-/-- **Prime counts along a fibre count.** If `π` maps `T` into `S`, preserves absolute norms on
-`T`, and every prime of `S` has exactly `c` preimages in `T`, then for every cutoff `x` there are
-`c` times as many primes of `T` as primes of `S` of norm at most `x`. -/
+/-- *Prime counts along a fibre count.* If {lean}`π` maps {lean}`T` into {lean}`S`, preserves
+absolute norms on {lean}`T`, and every prime of {lean}`S` has exactly {lean}`c` preimages in
+{lean}`T`, then for every cutoff {lean}`x` there are {lean}`c` times as many primes of {lean}`T` as
+primes of {lean}`S` of norm at most {lean}`x`. -/
 theorem primeCount_eq_mul_of_card_fiber (hmaps : Set.MapsTo π T S)
     (hnorm : ∀ 𝔓 ∈ T, Ideal.absNorm 𝔓.asIdeal = Ideal.absNorm (π 𝔓).asIdeal)
     (hfiber : ∀ 𝔭 ∈ S, Nat.card {𝔓 // π 𝔓 = 𝔭 ∧ 𝔓 ∈ T} = c) (x : ℝ) :
@@ -332,9 +346,9 @@ theorem primeCount_eq_mul_of_card_fiber (hmaps : Set.MapsTo π T S)
   rw [TauCeti.primeCount_apply, TauCeti.primeCount_apply]
   exact sum_primesLE_indicator_eq_mul hmaps hnorm hfiber (w := 1) (g := 1) (fun _ _ ↦ rfl) x
 
-/-- **Logarithmically weighted prime counts along a fibre count.** If `π` maps `T` into `S`,
-preserves absolute norms on `T`, and every prime of `S` has exactly `c` preimages in `T`, then
-`ϑ_T(x) = c ϑ_S(x)` for every cutoff `x`. -/
+/-- *Logarithmically weighted prime counts along a fibre count.* If {lean}`π` maps {lean}`T` into
+{lean}`S`, preserves absolute norms on {lean}`T`, and every prime of {lean}`S` has exactly {lean}`c`
+preimages in {lean}`T`, then $`\vartheta_T(x) = c \vartheta_S(x)` for every cutoff {lean}`x`. -/
 theorem primeTheta_eq_mul_of_card_fiber (hmaps : Set.MapsTo π T S)
     (hnorm : ∀ 𝔓 ∈ T, Ideal.absNorm 𝔓.asIdeal = Ideal.absNorm (π 𝔓).asIdeal)
     (hfiber : ∀ 𝔭 ∈ S, Nat.card {𝔓 // π 𝔓 = 𝔭 ∧ 𝔓 ∈ T} = c) (x : ℝ) :
@@ -343,9 +357,10 @@ theorem primeTheta_eq_mul_of_card_fiber (hmaps : Set.MapsTo π T S)
   exact sum_primesLE_indicator_eq_mul hmaps hnorm hfiber
     (fun 𝔓 h𝔓 ↦ by simp only [hnorm 𝔓 h𝔓]) x
 
-/-- **Natural densities along a fibre count.** If `π` maps `T` into `S`, preserves absolute norms
-on `T`, and every prime of `S` has exactly `c ≠ 0` preimages in `T`, then `T` has natural density
-`δ` exactly when `S` has natural density `δ / c`. -/
+/-- *Natural densities along a fibre count.* If {lean}`π` maps {lean}`T` into {lean}`S`, preserves
+absolute norms on {lean}`T`, and every prime of {lean}`S` has exactly $`c \ne 0` preimages in
+{lean}`T`, then {lean}`T` has natural density {lean}`δ` exactly when {lean}`S` has natural density
+$`\delta / c`. -/
 theorem hasNaturalDensity_iff_of_card_fiber (hmaps : Set.MapsTo π T S)
     (hnorm : ∀ 𝔓 ∈ T, Ideal.absNorm 𝔓.asIdeal = Ideal.absNorm (π 𝔓).asIdeal) (hc : c ≠ 0)
     (hfiber : ∀ 𝔭 ∈ S, Nat.card {𝔓 // π 𝔓 = 𝔭 ∧ 𝔓 ∈ T} = c) {δ : ℝ} :
@@ -359,10 +374,10 @@ theorem hasNaturalDensity_iff_of_card_fiber (hmaps : Set.MapsTo π T S)
   · simpa [div_eq_inv_mul, hc'] using h.const_mul (c : ℝ)⁻¹
   · simpa [mul_div_cancel₀ δ hc'] using h.const_mul (c : ℝ)
 
-/-- **Prime counts along a bounded fibre count.** If `π` maps `T` into `S`, does not increase
-absolute norms on `T`, and every prime of `S` has at most `m` preimages in `T`, then for every
-cutoff `x` there are at most `m` times as many primes of `T` as primes of `S` of norm at most
-`x`. -/
+/-- *Prime counts along a bounded fibre count.* If {lean}`π` maps {lean}`T` into {lean}`S`, does not
+increase absolute norms on {lean}`T`, and every prime of {lean}`S` has at most {lean}`m` preimages
+in {lean}`T`, then for every cutoff {lean}`x` there are at most {lean}`m` times as many primes of
+{lean}`T` as primes of {lean}`S` of norm at most {lean}`x`. -/
 theorem primeCount_le_mul_of_encard_fiber_le (hmaps : Set.MapsTo π T S)
     (hnorm : ∀ 𝔓 ∈ T, Ideal.absNorm (π 𝔓).asIdeal ≤ Ideal.absNorm 𝔓.asIdeal) {m : ℕ}
     (hfiber : ∀ 𝔭 ∈ S, (T ∩ π ⁻¹' {𝔭}).encard ≤ m) (x : ℝ) :
@@ -385,9 +400,10 @@ theorem primeCount_le_mul_of_encard_fiber_le (hmaps : Set.MapsTo π T S)
       rwa [Set.encard_coe_eq_coe_finsetCard, Nat.cast_le] at this
   exact_mod_cast key
 
-/-- **Natural density zero pulls back along a bounded fibre count.** If `S` has natural density
-zero, and `π` maps `T` into `S`, does not increase absolute norms on `T`, and has at most `m`
-preimages in `T` over each prime of `S`, then `T` has natural density zero. -/
+/-- *Natural density zero pulls back along a bounded fibre count.* If {lean}`S` has natural density
+zero, and {lean}`π` maps {lean}`T` into {lean}`S`, does not increase absolute norms on {lean}`T`,
+and has at most {lean}`m` preimages in {lean}`T` over each prime of {lean}`S`, then {lean}`T` has
+natural density zero. -/
 theorem HasNaturalDensity.zero_of_encard_fiber_le (hS : HasNaturalDensity S 0)
     (hmaps : Set.MapsTo π T S)
     (hnorm : ∀ 𝔓 ∈ T, Ideal.absNorm (π 𝔓).asIdeal ≤ Ideal.absNorm 𝔓.asIdeal) {m : ℕ}
@@ -399,11 +415,12 @@ theorem HasNaturalDensity.zero_of_encard_fiber_le (hS : HasNaturalDensity S 0)
     Real.norm_of_nonneg (TauCeti.primeCount_nonneg S x)]
   exact primeCount_le_mul_of_encard_fiber_le hmaps hnorm hfiber x
 
-/-- **Natural densities along a fibre count off a negligible set.** Let `π` map the part of `T`
-away from the preimage of `Z` into `S \ Z`, preserve absolute norms there, and not increase norms
-over `Z`. Suppose that every prime of `S` outside the natural-density-zero set `Z` has exactly
-`c ≠ 0` preimages in `T`, and every prime in `Z` has at most `m`. Then `T` has natural density `δ`
-exactly when `S` has natural density `δ / c`. -/
+/-- *Natural densities along a fibre count off a negligible set.* Let {lean}`π` map the part of
+{lean}`T` away from the preimage of {lean}`Z` into {lean}`S \ Z`, preserve absolute norms there, and
+not increase norms over {lean}`Z`. Suppose that every prime of {lean}`S` outside the
+natural-density-zero set {lean}`Z` has exactly $`c \ne 0` preimages in {lean}`T`, and every prime in
+{lean}`Z` has at most {lean}`m`. Then {lean}`T` has natural density {lean}`δ` exactly when {lean}`S`
+has natural density $`\delta / c`. -/
 theorem hasNaturalDensity_iff_of_card_fiber_of_negligible {Z : Set (HeightOneSpectrum (𝓞 K))}
     (hZ : HasNaturalDensity Z 0) (hmaps : Set.MapsTo π (T \ π ⁻¹' Z) (S \ Z))
     (hnorm : ∀ 𝔓 ∈ T \ π ⁻¹' Z, Ideal.absNorm 𝔓.asIdeal = Ideal.absNorm (π 𝔓).asIdeal)
@@ -430,14 +447,15 @@ theorem hasNaturalDensity_iff_of_card_fiber_of_negligible {Z : Set (HeightOneSpe
       fun 𝔭 h𝔭 ↦ (Set.natCard_fiber_sdiff_preimage π h𝔭.2).trans (hfiber 𝔭 h𝔭),
     hasNaturalDensity_iff_of_symmDiff hS]
 
-/-- **Natural densities along contraction.** Let `E / K` be an extension of number fields, `T` a
-set of primes of `E` whose residue-degree-one members outside the preimage of `Z` contract into a
-set `S` of primes of `K`, and `Z` a set of primes of `K` of natural density zero. If every prime of
-`S` outside `Z` lies below exactly `c ≠ 0` members of `T` of residue degree one over `K`, then `T`
-has natural density `δ` exactly when `S` has natural density `δ / c`.
+/-- *Natural densities along contraction.* Let $`E / K` be an extension of number fields, {lean}`T`
+a set of primes of {lean}`E` whose residue-degree-one members outside the preimage of {lean}`Z`
+contract into a set {lean}`S` of primes of {lean}`K`, and {lean}`Z` a set of primes of {lean}`K` of
+natural density zero. If every prime of {lean}`S` outside {lean}`Z` lies below exactly $`c \ne 0`
+members of {lean}`T` of residue degree one over {lean}`K`, then {lean}`T` has natural density
+{lean}`δ` exactly when {lean}`S` has natural density $`\delta / c`.
 
-As for `NumberField.Set.hasDirichletDensity_contraction`, neither the primes of `T` of residue
-degree above one over `K` nor those over `Z` need to be counted. -/
+As for {name}`NumberField.Set.hasDirichletDensity_contraction`, neither the primes of {lean}`T` of
+residue degree above one over {lean}`K` nor those over {lean}`Z` need to be counted. -/
 theorem hasNaturalDensity_contraction [Algebra K E] {Z : Set (HeightOneSpectrum (𝓞 K))}
     (hZ : HasNaturalDensity Z 0)
     (hmaps : ∀ 𝔓 ∈ T, 𝔓.asIdeal.inertiaDeg (𝓞 K) = 1 → 𝔓.under (𝓞 K) ∉ Z →

@@ -8,77 +8,112 @@ module
 public import TauCeti.ModelTheory.Basic
 public import TauCeti.ModelTheory.LanguageMap
 public import TauCeti.ModelTheory.Term.Symbols
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symbol sublanguages and structure expansions
 
-For a set `F` of function symbols and a set `R` of relation symbols of a language `L`, each
-tagged by its arity, `symbSublang F R` is the sublanguage of `L` whose symbols are the members of
-`F` and `R`, and `symbSublangIncl F R` is its inclusion into `L`. The inclusion is injective, the
-sublanguage has countably many symbols of each sort when `F` and `R` are countable, and it is
-relational whenever `L` is relational or `F` is empty. Nested symbol sets `F₁ ⊆ F₂` and `R₁ ⊆ R₂`
-induce an injective inclusion `symbSublangInclusion hF hR` commuting with the inclusions into `L`.
+For a set $`F` of function symbols and a set $`R` of relation symbols of a language $`L`, each
+tagged by its arity, {forward_lean (ns := FirstOrder.Language.Term)}`symbSublang F R` is the
+sublanguage of $`L` whose symbols are the members of $`F` and $`R`, and
+{forward_lean (ns := FirstOrder.Language.Term)}`symbSublangIncl F R` is its inclusion into $`L`. The
+inclusion is injective, the sublanguage has countably many symbols of each sort when $`F` and $`R`
+are countable, and it is relational whenever $`L` is relational or $`F` is empty. Nested symbol sets
+$`F_1 \subseteq F_2` and $`R_1 \subseteq R_2` induce an injective inclusion
+{forward}`FirstOrder.Language.symbSublangInclusion` built from the inclusions $`hF` and $`hR`
+commuting with the inclusions into $`L`.
 
-Given a `(symbSublang F R)`-structure on `M` and `[Nonempty (L.Structure M)]`—which holds
-automatically on every nonempty carrier (`nonempty_structure_of_nonempty`) and on arbitrary,
-possibly empty carriers when `L` is relational (`nonempty_structure_of_isRelational`)—
-`expandSymbStructure F R M` expands it to an `L`-structure on `M` by interpreting symbols outside
-`F` using a chosen `L`-structure on `M` and relation symbols outside `R` as empty. The inclusion
-`symbSublangIncl F R` is an expansion on `expandSymbStructure F R M`, and taking the reduct back
-along `symbSublangIncl F R` recovers the given sublanguage structure.
+Given a {forward_lean (ns := FirstOrder.Language.Term)}`(symbSublang F R)`-structure on $`M` and an
+instance
+{forward_lean (ns := FirstOrder.Language)}`Nonempty ((L : FirstOrder.Language).Structure M)`—which
+holds automatically on every nonempty carrier
+({name (full := FirstOrder.Language.nonempty_structure_of_nonempty)}`nonempty_structure_of_nonempty`)
+and on arbitrary, possibly empty carriers when $`L` is relational
+({name}`FirstOrder.Language.nonempty_structure_of_isRelational`)—
+{forward}`FirstOrder.Language.expandSymbStructure` applied to $`F`, $`R` and $`M` expands it to an
+$`L`-structure on $`M` by interpreting symbols outside $`F` using a chosen $`L`-structure on $`M`
+and relation symbols outside $`R` as empty. The inclusion
+{forward_lean (ns := FirstOrder.Language.Term)}`symbSublangIncl F R` is an expansion on
+{forward}`FirstOrder.Language.expandSymbStructure` applied to $`F`, $`R` and $`M`, and taking the
+reduct back along {forward_lean (ns := FirstOrder.Language.Term)}`symbSublangIncl F R` recovers the
+given sublanguage structure.
 
-A term of `L` whose function symbols lie in `F` restricts to the sublanguage
-(`Term.restrictSymbols`), translating the restriction back along `symbSublangIncl F R` recovers the
-term, and on any expansion along `symbSublangIncl F R` the restriction evaluates to the same
-element as the term. If every symbol of `F` and `R` lies in the range of a language map
-`g : L →ᴸ L'`, the inclusion factors through `g`; no injectivity of `g` is needed, since a preimage
-is chosen for each symbol. The restriction of infinitary formulas and the generated symbol
-sublanguages of formulas and sets of formulas live in `TauCeti.ModelTheory.Infinitary.Sublanguage`.
+A term of $`L` whose function symbols lie in $`F` restricts to the sublanguage
+({forward (full := FirstOrder.Language.Term.restrictSymbols)}`Term.restrictSymbols`), translating
+the restriction back along {forward_lean (ns := FirstOrder.Language.Term)}`symbSublangIncl F R`
+recovers the term, and on any expansion along
+{forward_lean (ns := FirstOrder.Language.Term)}`symbSublangIncl F R` the restriction evaluates to
+the same element as the term. If every symbol of $`F` and $`R` lies in the range of a language map
+{forward_lean (ns := FirstOrder.Language)}`(g : L →ᴸ L')`, the inclusion factors through $`g`; no
+injectivity of $`g` is needed, since a preimage is chosen for each symbol. The restriction of
+infinitary formulas and the generated symbol sublanguages of formulas and sets of formulas live in
+{module -checked}`TauCeti.ModelTheory.Infinitary.Sublanguage`.
 
 ## Main definitions
 
-* `FirstOrder.Language.symbSublang`: the sublanguage with the given symbols.
-* `FirstOrder.Language.symbSublangIncl`: its inclusion into `L`, which is injective.
-* `FirstOrder.Language.symbSublangInclusion`: the inclusion between nested symbol sublanguages.
-* `FirstOrder.Language.expandSymbStructure`: expansion of a `(symbSublang F R)`-structure to an
-  `L`-structure under `[Nonempty (L.Structure M)]`.
-* `FirstOrder.Language.Term.restrictSymbols`: the restriction of a term to a sublanguage
+* {forward}`FirstOrder.Language.symbSublang`: the sublanguage with the given symbols.
+* {forward}`FirstOrder.Language.symbSublangIncl`: its inclusion into $`L`, which is injective.
+* {forward}`FirstOrder.Language.symbSublangInclusion`: the inclusion between nested symbol
+  sublanguages.
+* {forward}`FirstOrder.Language.expandSymbStructure`: expansion of a
+  {forward_lean (ns := FirstOrder.Language.Term)}`(symbSublang F R)`-structure to an $`L`-structure
+  under an instance
+  {forward_lean (ns := FirstOrder.Language)}`Nonempty ((L : FirstOrder.Language).Structure M)`.
+* {forward}`FirstOrder.Language.Term.restrictSymbols`: the restriction of a term to a sublanguage
   containing its function symbols.
 
 ## Main results
 
-* `FirstOrder.Language.isExpansionOn_expandSymbStructure`: `symbSublangIncl F R` is an expansion on
-  `expandSymbStructure F R M`.
-* `FirstOrder.Language.reduct_expandSymbStructure`: the reduct of `expandSymbStructure F R M` along
-  `symbSublangIncl F R` is the original `(symbSublang F R)`-structure.
-* `FirstOrder.Language.Term.onTerm_restrictSymbols` and
-  `FirstOrder.Language.Term.realize_restrictSymbols`: `symbSublangIncl F R` sends the restriction
-  back to the term, preserving term evaluation in any expansion.
-* `FirstOrder.Language.BoundedFormula.exists_finite_forall_mem_range_onBoundedFormula`: a
+* {forward}`FirstOrder.Language.isExpansionOn_expandSymbStructure`:
+  {forward_lean (ns := FirstOrder.Language.Term)}`symbSublangIncl F R` is an expansion on
+  {forward}`FirstOrder.Language.expandSymbStructure` applied to $`F`, $`R` and $`M`.
+* {forward}`FirstOrder.Language.reduct_expandSymbStructure`: the reduct of
+  {forward}`FirstOrder.Language.expandSymbStructure` applied to $`F`, $`R` and $`M` along
+  {forward_lean (ns := FirstOrder.Language.Term)}`symbSublangIncl F R` is the original
+  {forward_lean (ns := FirstOrder.Language.Term)}`(symbSublang F R)`-structure.
+* {forward}`FirstOrder.Language.Term.onTerm_restrictSymbols` and
+  {forward}`FirstOrder.Language.Term.realize_restrictSymbols`:
+  {forward_lean (ns := FirstOrder.Language.Term)}`symbSublangIncl F R` sends the restriction back to
+  the term, preserving term evaluation in any expansion.
+* {forward}`FirstOrder.Language.BoundedFormula.exists_finite_forall_mem_range_onBoundedFormula`: a
   first-order formula is the image of a formula of every symbol sublanguage containing some finite
   sets of symbols.
-* `FirstOrder.Language.LHom.exists_comp_eq_symbSublangIncl`: the inclusion factors through any
-  language map whose range contains the symbols.
+* {forward}`FirstOrder.Language.LHom.exists_comp_eq_symbSublangIncl`: the inclusion factors through
+  any language map whose range contains the symbols.
 
 ## References
 
-* `symbSublang`, `symbSublangIncl`, their countability and the restriction of terms follow
-  `symbSublang`, `symbSublangIncl` and `Term.restrictSymbols` of `cameronfreer/infinitary-logic`
-  at commit `518a366cba97b1ae8c4dc64a297a396939bc3e0b`, in
-  `InfinitaryLogic/Methods/GeneratedSublanguage.lean`.
-  Divergences from that source: the sublanguage lives in the universes of `L` rather than in
-  `Language.{0, 0}`, and `symbSublangInclusion` and the factorization through a language map are
-  new.
-* `expandSymbStructure` and `isExpansionOn_expandSymbStructure` play the role of
-  `InfinitaryLogic/Methods/SymbSublangExpansion.lean` in `cameronfreer/infinitary-logic` at commit
-  `518a366cba97b1ae8c4dc64a297a396939bc3e0b` and parallel Mathlib's
-  `FirstOrder.Language.LHom.defaultExpansion` and
-  `FirstOrder.Language.LHom.Injective.isExpansionOn_default` in
-  `Mathlib/ModelTheory/LanguageMap.lean`. Divergences: `expandSymbStructure` works for
-  `L : Language.{u, v}` and `M : Type w` in arbitrary universes under `[Nonempty (L.Structure M)]`
+* {forward (full := FirstOrder.Language.symbSublang)}`symbSublang`,
+  {forward (full := FirstOrder.Language.symbSublangIncl)}`symbSublangIncl`, their countability and
+  the restriction of terms follow {forward (full := FirstOrder.Language.symbSublang)}`symbSublang`,
+  {forward (full := FirstOrder.Language.symbSublangIncl)}`symbSublangIncl` and
+  {forward (full := FirstOrder.Language.Term.restrictSymbols)}`Term.restrictSymbols` of
+  [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) at commit
+  518a366cba97b1ae8c4dc64a297a396939bc3e0b, in
+  [InfinitaryLogic/Methods/GeneratedSublanguage.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Methods/GeneratedSublanguage.lean).
+  Divergences from that source: the sublanguage lives in the universes of $`L` rather than in
+  {forward_lean (ns := FirstOrder.Language.Term)}`Language.{0, 0}`, and
+  {forward (full := FirstOrder.Language.symbSublangInclusion)}`symbSublangInclusion` and the
+  factorization through a language map are new.
+* {forward (full := FirstOrder.Language.expandSymbStructure)}`expandSymbStructure` and
+  {forward (full := FirstOrder.Language.isExpansionOn_expandSymbStructure)}`isExpansionOn_expandSymbStructure`
+  play the role of
+  [InfinitaryLogic/Methods/SymbSublangExpansion.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Methods/SymbSublangExpansion.lean)
+  in [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) at commit
+  518a366cba97b1ae8c4dc64a297a396939bc3e0b and parallel Mathlib's
+  {name}`FirstOrder.Language.LHom.defaultExpansion` and
+  {name}`FirstOrder.Language.LHom.Injective.isExpansionOn_default` in
+  {module}`Mathlib.ModelTheory.LanguageMap`. Divergences:
+  {forward (full := FirstOrder.Language.expandSymbStructure)}`expandSymbStructure` works for
+  {forward_lean (ns := FirstOrder.Language)}`(L : Language.{u, v})` and
+  {forward_lean (ns := FirstOrder.Language)}`(M : Type w)` in arbitrary universes under an instance
+  {forward_lean (ns := FirstOrder.Language)}`Nonempty ((L : FirstOrder.Language).Structure M)`
   (covering both nonempty carriers and relational languages on possibly empty carriers without
-  `Inhabited M` or decidability instances), interprets relation symbols outside `R` as empty
-  without choice, and satisfies the exact round-trip `reduct_expandSymbStructure`.
+  {forward_lean}`Inhabited M` or decidability instances), interprets relation symbols outside $`R`
+  as empty without choice, and satisfies the exact round-trip
+  {forward (full := FirstOrder.Language.reduct_expandSymbStructure)}`reduct_expandSymbStructure`.
 -/
 
 public section
@@ -91,9 +126,9 @@ namespace Language
 
 variable {L : Language.{u, v}}
 
-/-- The **symbol sublanguage** of `L` whose function and relation symbols of each arity are the
-members of `F` and `R`. The definition is reducible: a symbol of the sublanguage is a symbol of `L`
-together with a proof of membership, and is built and taken apart as such. -/
+/-- The *symbol sublanguage* of {lean}`L` whose function and relation symbols of each arity are the
+members of {lean}`F` and {lean}`R`. The definition is reducible: a symbol of the sublanguage is a
+symbol of {lean}`L` together with a proof of membership, and is built and taken apart as such. -/
 abbrev symbSublang (F : Set (Σ n, L.Functions n)) (R : Set (Σ n, L.Relations n)) :
     Language.{u, v} where
   Functions n := {f : L.Functions n // ⟨n, f⟩ ∈ F}
@@ -102,18 +137,20 @@ abbrev symbSublang (F : Set (Σ n, L.Functions n)) (R : Set (Σ n, L.Relations n
 variable {F : Set (Σ n, L.Functions n)} {R : Set (Σ n, L.Relations n)}
 
 variable (F R) in
-/-- The inclusion of a symbol sublanguage into `L`. -/
+/-- The inclusion of a symbol sublanguage into {lean}`L`. -/
 def symbSublangIncl : symbSublang F R →ᴸ L where
   onFunction _ f := f.val
   onRelation _ r := r.val
 
-/-- The inclusion sends a function symbol of the sublanguage to the underlying symbol of `L`. -/
+/-- The inclusion sends a function symbol of the sublanguage to the underlying symbol of {lean}`L`.
+-/
 @[simp]
 theorem symbSublangIncl_onFunction {n : ℕ} (f : (symbSublang F R).Functions n) :
     (symbSublangIncl F R).onFunction f = f.val :=
   (rfl)
 
-/-- The inclusion sends a relation symbol of the sublanguage to the underlying symbol of `L`. -/
+/-- The inclusion sends a relation symbol of the sublanguage to the underlying symbol of {lean}`L`.
+-/
 @[simp]
 theorem symbSublangIncl_onRelation {n : ℕ} (r : (symbSublang F R).Relations n) :
     (symbSublangIncl F R).onRelation r = r.val :=
@@ -170,16 +207,16 @@ def symbSublangInclusion (hF : F₁ ⊆ F₂) (hR : R₁ ⊆ R₂) :
   onFunction _ f := ⟨f.val, hF f.property⟩
   onRelation _ r := ⟨r.val, hR r.property⟩
 
-/-- `symbSublangInclusion` sends a function symbol to the same symbol of `L` with widened
-membership. -/
+/-- {name}`symbSublangInclusion` sends a function symbol to the same symbol of {lean}`L` with
+widened membership. -/
 @[simp]
 theorem symbSublangInclusion_onFunction (hF : F₁ ⊆ F₂) (hR : R₁ ⊆ R₂) {n : ℕ}
     (f : (symbSublang F₁ R₁).Functions n) :
     (symbSublangInclusion hF hR).onFunction f = ⟨f.val, hF f.property⟩ :=
   (rfl)
 
-/-- `symbSublangInclusion` sends a relation symbol to the same symbol of `L` with widened
-membership. -/
+/-- {name}`symbSublangInclusion` sends a relation symbol to the same symbol of {lean}`L` with
+widened membership. -/
 @[simp]
 theorem symbSublangInclusion_onRelation (hF : F₁ ⊆ F₂) (hR : R₁ ⊆ R₂) {n : ℕ}
     (r : (symbSublang F₁ R₁).Relations n) :
@@ -191,13 +228,14 @@ theorem symbSublangInclusion_injective (hF : F₁ ⊆ F₂) (hR : R₁ ⊆ R₂)
     (symbSublangInclusion hF hR).Injective :=
   ⟨fun h => Subtype.ext (Subtype.mk.inj h), fun h => Subtype.ext (Subtype.mk.inj h)⟩
 
-/-- Composing the outer inclusion into `L` with `symbSublangInclusion` gives the inner inclusion. -/
+/-- Composing the outer inclusion into {lean}`L` with {name}`symbSublangInclusion` gives the inner
+inclusion. -/
 @[simp]
 theorem symbSublangIncl_comp_symbSublangInclusion (hF : F₁ ⊆ F₂) (hR : R₁ ⊆ R₂) :
     (symbSublangIncl F₂ R₂).comp (symbSublangInclusion hF hR) = symbSublangIncl F₁ R₁ :=
   LHom.funext (funext fun _ => rfl) (funext fun _ => rfl)
 
-/-- Along reflexive subset proofs, `symbSublangInclusion` is the identity language map. -/
+/-- Along reflexive subset proofs, {name}`symbSublangInclusion` is the identity language map. -/
 @[simp]
 theorem symbSublangInclusion_refl (hF : F ⊆ F) (hR : R ⊆ R) :
     symbSublangInclusion hF hR = LHom.id (symbSublang F R) :=
@@ -218,13 +256,14 @@ section Expand
 
 variable (F R) (M : Type w) [Nonempty (L.Structure M)] [(symbSublang F R).Structure M]
 
-/-- **Expanding a symbol-sublanguage structure to `L`.** Given a `(symbSublang F R)`-structure on
-`M` and a witness that `M` carries at least one `L`-structure (automatic on any nonempty carrier
-via `nonempty_structure_of_nonempty`, and on arbitrary—possibly empty—carriers when `L` is
-relational via `nonempty_structure_of_isRelational`), `expandSymbStructure F R M` interprets
-function and relation symbols in `F` and `R` as the sublanguage structure does, interprets function
-symbols outside `F` using a chosen `L`-structure on `M`, and interprets relation symbols outside
-`R` as empty. -/
+/-- *Expanding a symbol-sublanguage structure to {lean}`L`.* Given a
+{lean}`(symbSublang F R)`-structure on {lean}`M` and a witness that {lean}`M` carries at least one
+{lean}`L`-structure (automatic on any nonempty carrier via {name}`nonempty_structure_of_nonempty`,
+and on arbitrary—possibly empty—carriers when {lean}`L` is relational via
+{name}`nonempty_structure_of_isRelational`), {lean}`expandSymbStructure F R M` interprets function
+and relation symbols in {lean}`F` and {lean}`R` as the sublanguage structure does, interprets
+function symbols outside {lean}`F` using a chosen {lean}`L`-structure on {lean}`M`, and interprets
+relation symbols outside {lean}`R` as empty. -/
 @[instance_reducible]
 noncomputable def expandSymbStructure : L.Structure M where
   funMap {n} f xs :=
@@ -237,8 +276,8 @@ noncomputable def expandSymbStructure : L.Structure M where
 
 variable {F R M}
 
-/-- `expandSymbStructure` interprets each function symbol in `F` as the sublanguage structure
-does. -/
+/-- {name}`expandSymbStructure` interprets each function symbol in {lean}`F` as the sublanguage
+structure does. -/
 @[simp]
 theorem expandSymbStructure_funMap_of_mem {n : ℕ} {f : L.Functions n} (hf : ⟨n, f⟩ ∈ F)
     (xs : Fin n → M) :
@@ -246,23 +285,23 @@ theorem expandSymbStructure_funMap_of_mem {n : ℕ} {f : L.Functions n} (hf : �
       Structure.funMap (L := symbSublang F R) ⟨f, hf⟩ xs :=
   dite_eq_left hf
 
-/-- In `expandSymbStructure`, a relation symbol holds of a tuple iff it lies in `R` and holds in
-the sublanguage structure. -/
+/-- In {name}`expandSymbStructure`, a relation symbol holds of a tuple iff it lies in {lean}`R` and
+holds in the sublanguage structure. -/
 @[simp]
 theorem expandSymbStructure_relMap_iff {n : ℕ} (r : L.Relations n) (xs : Fin n → M) :
     (expandSymbStructure F R M).RelMap r xs ↔
       ∃ hr : ⟨n, r⟩ ∈ R, Structure.RelMap (L := symbSublang F R) ⟨r, hr⟩ xs :=
   Iff.rfl
 
-/-- `expandSymbStructure` interprets each relation symbol in `R` as the sublanguage structure
-does. -/
+/-- {name}`expandSymbStructure` interprets each relation symbol in {lean}`R` as the sublanguage
+structure does. -/
 theorem expandSymbStructure_relMap_of_mem {n : ℕ} {r : L.Relations n} (hr : ⟨n, r⟩ ∈ R)
     (xs : Fin n → M) :
     (expandSymbStructure F R M).RelMap r xs ↔
       Structure.RelMap (L := symbSublang F R) ⟨r, hr⟩ xs := by
   simp [hr]
 
-/-- `expandSymbStructure` interprets every relation symbol outside `R` as empty. -/
+/-- {name}`expandSymbStructure` interprets every relation symbol outside {lean}`R` as empty. -/
 theorem not_expandSymbStructure_relMap_of_notMem {n : ℕ} {r : L.Relations n} (hr : ⟨n, r⟩ ∉ R)
     (xs : Fin n → M) :
     ¬ (expandSymbStructure F R M).RelMap r xs := by
@@ -270,7 +309,8 @@ theorem not_expandSymbStructure_relMap_of_notMem {n : ℕ} {r : L.Relations n} (
 
 variable (F R M)
 
-/-- The inclusion `symbSublangIncl F R` is an expansion on `expandSymbStructure F R M`. -/
+/-- The inclusion {lean}`symbSublangIncl F R` is an expansion on {lean}`expandSymbStructure F R M`.
+-/
 instance isExpansionOn_expandSymbStructure :
     @LHom.IsExpansionOn (symbSublang F R) L (symbSublangIncl F R) M _
       (expandSymbStructure F R M) :=
@@ -279,8 +319,8 @@ instance isExpansionOn_expandSymbStructure :
     (fun f xs => expandSymbStructure_funMap_of_mem f.property xs)
     (fun r xs => propext (expandSymbStructure_relMap_of_mem r.property xs))
 
-/-- Restricting `expandSymbStructure F R M` back along `symbSublangIncl F R` recovers the original
-`(symbSublang F R)`-structure. -/
+/-- Restricting {lean}`expandSymbStructure F R M` back along {lean}`symbSublangIncl F R` recovers
+the original {lean}`(symbSublang F R)`-structure. -/
 @[simp]
 theorem reduct_expandSymbStructure :
     @LHom.reduct (symbSublang F R) L (symbSublangIncl F R) M (expandSymbStructure F R M) =
@@ -340,7 +380,8 @@ theorem restrictSymbols_onTerm (t : (symbSublang F R).Term α)
   | var => rfl
   | func f ts ih => simp [LHom.onTerm, ih]
 
-/-- Translating a restricted term along `symbSublangInclusion` widens its symbol-set bounds. -/
+/-- Translating a restricted term along {name}`symbSublangInclusion` widens its symbol-set bounds.
+-/
 @[simp]
 theorem onTerm_symbSublangInclusion_restrictSymbols {F₁ F₂ : Set (Σ n, L.Functions n)}
     {R₁ R₂ : Set (Σ n, L.Relations n)} (hF : F₁ ⊆ F₂) (hR : R₁ ⊆ R₂) (t : L.Term α)
@@ -351,8 +392,8 @@ theorem onTerm_symbSublangInclusion_restrictSymbols {F₁ F₂ : Set (Σ n, L.Fu
   | var => rfl
   | func f ts ih => simp [LHom.onTerm, ih]
 
-/-- A symbol of `symbSublang F R` occurs in `t.restrictSymbols h` iff its underlying symbol of `L`
-occurs in `t`. -/
+/-- A symbol of {lean}`symbSublang F R` occurs in {lean}`t.restrictSymbols h` iff its underlying
+symbol of {lean}`L` occurs in {lean}`t`. -/
 @[simp]
 theorem mem_functionsIn_restrictSymbols (t : L.Term α) (h : t.functionsIn ⊆ F)
     {s : Σ n, (symbSublang F R).Functions n} :
@@ -362,24 +403,26 @@ theorem mem_functionsIn_restrictSymbols (t : L.Term α) (h : t.functionsIn ⊆ F
   exact (Function.injective_id.sigma_map fun _ =>
     (symbSublangIncl_injective F R).onFunction).mem_set_image.symm
 
-/-- On a carrier where the `L`-structure expands the `(symbSublang F R)`-structure along
-`symbSublangIncl F R`, the restriction of a term evaluates to the same element as the term. -/
+/-- On a carrier where the {lean}`L`-structure expands the {lean}`(symbSublang F R)`-structure along
+{lean}`symbSublangIncl F R`, the restriction of a term evaluates to the same element as the term. -/
 @[simp]
 theorem realize_restrictSymbols {M : Type w} [L.Structure M] [(symbSublang F R).Structure M]
     [(symbSublangIncl F R).IsExpansionOn M] (t : L.Term α) (h : t.functionsIn ⊆ F) (v : α → M) :
     (t.restrictSymbols (R := R) h).realize v = t.realize v := by
   rw [← LHom.realize_onTerm (symbSublangIncl F R), onTerm_restrictSymbols]
 
-/-- Evaluating a term whose function symbols lie in `F` inside `expandSymbStructure F R M` agrees
-with evaluating its restriction in the `(symbSublang F R)`-structure. -/
+/-- Evaluating a term whose function symbols lie in {lean}`F` inside
+{lean}`expandSymbStructure F R M` agrees with evaluating its restriction in the
+{lean}`(symbSublang F R)`-structure. -/
 theorem realize_expandSymbStructure {M : Type w} [Nonempty (L.Structure M)]
     [(symbSublang F R).Structure M] (t : L.Term α) (h : t.functionsIn ⊆ F) (v : α → M) :
     @realize L M (expandSymbStructure F R M) α v t = (t.restrictSymbols (R := R) h).realize v := by
   let := expandSymbStructure F R M
   exact (t.realize_restrictSymbols (R := R) h v).symm
 
-/-- Two `L`-structures on `M` that both expand a common `(symbSublang F R)`-structure along
-`symbSublangIncl F R` agree on every term whose occurring function symbols lie in `F`. -/
+/-- Two {lean}`L`-structures on {lean}`M` that both expand a common
+{lean}`(symbSublang F R)`-structure along {lean}`symbSublangIncl F R` agree on every term whose
+occurring function symbols lie in {lean}`F`. -/
 theorem realize_congr_of_isExpansionOn_symbSublangIncl {M : Type w}
     [S₀ : (symbSublang F R).Structure M] (S₁ S₂ : L.Structure M)
     [@LHom.IsExpansionOn (symbSublang F R) L (symbSublangIncl F R) M S₀ S₁]
@@ -389,9 +432,9 @@ theorem realize_congr_of_isExpansionOn_symbSublangIncl {M : Type w}
   (@realize_restrictSymbols L F R α M S₁ S₀ _ t h v).symm.trans
     (@realize_restrictSymbols L F R α M S₂ S₀ _ t h v)
 
-/-- Restricting an `L`-structure on `M` to `symbSublang F R` and re-expanding via
-`expandSymbStructure F R M` preserves the value of every term whose occurring function symbols lie
-in `F`. -/
+/-- Restricting an {lean}`L`-structure on {lean}`M` to {lean}`symbSublang F R` and re-expanding via
+{forward}`FirstOrder.Language.expandSymbStructure` applied to $`F`, $`R` and $`M` preserves the
+value of every term whose occurring function symbols lie in {lean}`F`. -/
 theorem realize_expandSymbStructure_reduct {M : Type w} [S : L.Structure M]
     (t : L.Term α) (h : t.functionsIn ⊆ F) (v : α → M) :
     @realize L M (@expandSymbStructure L F R M ⟨S⟩ ((symbSublangIncl F R).reduct M)) α v t =
@@ -408,8 +451,8 @@ namespace BoundedFormula
 
 variable {α : Type uα}
 
-/-- A first-order formula mentions only finitely many symbols: there are finite sets `F₀` of
-function symbols and `R₀` of relation symbols such that the formula is the image of a formula of
+/-- A first-order formula mentions only finitely many symbols: there are finite sets $`F_0` of
+function symbols and $`R_0` of relation symbols such that the formula is the image of a formula of
 every symbol sublanguage containing them. -/
 theorem exists_finite_forall_mem_range_onBoundedFormula {n : ℕ} (φ : L.BoundedFormula α n) :
     ∃ F₀ : Set (Σ k, L.Functions k), F₀.Finite ∧ ∃ R₀ : Set (Σ k, L.Relations k), R₀.Finite ∧
@@ -447,8 +490,8 @@ namespace LHom
 
 variable {L' : Language.{u', v'}}
 
-/-- If every symbol of `F` and `R` is the image of a symbol under `g`, the inclusion of the
-symbol sublanguage factors through `g`. -/
+/-- If every symbol of {lean}`F` and {lean}`R` is the image of a symbol under {lean}`g`, the
+inclusion of the symbol sublanguage factors through {lean}`g`. -/
 theorem exists_comp_eq_symbSublangIncl (g : L →ᴸ L') {F : Set (Σ n, L'.Functions n)}
     {R : Set (Σ n, L'.Relations n)}
     (hF : F ⊆

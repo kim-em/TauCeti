@@ -16,64 +16,74 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import TauCeti.LinearAlgebra.End.FiniteOrder
 import TauCeti.RepresentationTheory.Continuous.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Artin representations of a field
 
-An *Artin representation* of a field `F` is a finite-dimensional complex representation of the
-absolute Galois group `G_F = Field.absoluteGaloisGroup F` which is continuous for the Krull
-topology on `G_F` and the operator-norm topology on `V →L[ℂ] V`. This file introduces the carrier
-`TauCeti.ArtinRep F V`, Mathlib's `ContRepresentation ℂ G_F V` together with continuity of the
-action, and develops the basic consequences of continuity.
+An _Artin representation_ of a field $`F` is a finite-dimensional complex representation of the
+absolute Galois group $`G_F` ({name}`Field.absoluteGaloisGroup` $`F`) which is continuous for the
+Krull topology on $`G_F` and the operator-norm topology on the space of continuous
+$`\mathbb{C}`-linear maps from $`V` to $`V`. This file introduces the carrier
+{forward}`TauCeti.ArtinRep` $`F` $`V`, Mathlib's {name}`ContRepresentation` of $`G_F` on $`V`
+over $`\mathbb{C}` together with continuity of the action, and develops the basic consequences of
+continuity.
 
-Since `G_F` is profinite and the group of invertible operators on a normed space has no small
+Since $`G_F` is profinite and the group of invertible operators on a normed space has no small
 subgroups, continuity is equivalent to openness of the kernel
-(`ContRepresentation.continuous_iff_isOpen_ker`). Hence the kernel `ρ.ker` is an open normal
-subgroup of finite index, and the image `ρ.range ≅ G_F ⧸ ρ.ker` is a finite subgroup of
-`(V →L[ℂ] V)ˣ`. These facts are the starting point of the reduction of every statement about an
-Artin representation to a representation of the Galois group of a finite Galois extension, the
-fixed field of `ρ.ker`.
+({name}`ContRepresentation.continuous_iff_isOpen_ker`). Hence the kernel $`\ker \rho` is an open
+normal subgroup of finite index, and the image $`\operatorname{range}(\rho) \cong G_F / \ker \rho`
+is a finite subgroup of the units $`(V \to_{L[\mathbb{C}]} V)^\times`. These facts are the
+starting point of the reduction of every statement about an Artin representation to a
+representation of the Galois group of a finite Galois extension, the fixed field of $`\ker \rho`.
 
-On a finite-dimensional space continuity of the operators `g ↦ ρ g` is the same as joint
-continuity of the action `G_F × V → V`, so Artin representations are the same as Tau Ceti's
-jointly continuous representations `TauCeti.ContinuousRep G_F ℂ V`
-(`TauCeti.ArtinRep.toContinuousRep`, `TauCeti.ArtinRep.ofContinuousRep`). The character of an
-Artin representation is the continuous character `ContRepresentation.character` of the underlying
-continuous representation, so the class-function identities `ContRepresentation.character_one`,
-`ContRepresentation.character_mul_comm`, `ContRepresentation.character_conj`, the constancy on the
-cosets of the kernel `ContRepresentation.character_mul_of_mem_ker` and the vanishing on a zero space
-`ContRepresentation.character_eq_zero_of_subsingleton` apply to it directly.
-Isomorphisms of Artin representations are Mathlib's `Representation.Equiv` of the underlying
-representations; in finite dimension their linear equivalences are automatically continuous
-(`ContRepresentation.equivOfEquiv`), and they preserve characters
-(`ContRepresentation.character_eq_of_equiv`).
+On a finite-dimensional space continuity of the operators $`g \mapsto \rho g` is the same as joint
+continuity of the action $`G_F \times V \to V`, so Artin representations are the same as Tau Ceti's
+jointly continuous representations {name}`TauCeti.ContinuousRep` of $`G_F` on $`V` over
+$`\mathbb{C}` ({forward}`TauCeti.ArtinRep.toContinuousRep`,
+{forward}`TauCeti.ArtinRep.ofContinuousRep`). The character of an Artin representation is the
+continuous character {name}`ContRepresentation.character` of the underlying continuous
+representation, so the class-function identities {name}`ContRepresentation.character_one`,
+{name}`ContRepresentation.character_mul_comm`, {name}`ContRepresentation.character_conj`, the
+constancy on the cosets of the kernel {name}`ContRepresentation.character_mul_of_mem_ker` and the
+vanishing on a zero space {name}`ContRepresentation.character_eq_zero_of_subsingleton` apply to it
+directly. Isomorphisms of Artin representations are Mathlib's {name}`Representation.Equiv` of the
+underlying representations; in finite dimension their linear equivalences are automatically
+continuous
+({name (scope := "TauCeti.RepresentationTheory.Continuous.Intertwining")}`ContRepresentation.equivOfEquiv`),
+and they preserve characters ({name}`ContRepresentation.character_eq_of_equiv`).
 
 ## Main definitions
 
-* `TauCeti.ArtinRep F V`: Artin representations of `F` on `V`.
-* `TauCeti.ArtinRep.ker`, `TauCeti.ArtinRep.range`: the kernel, a subgroup of `G_F`, and the image,
-  a subgroup of `(V →L[ℂ] V)ˣ`.
-* `TauCeti.ArtinRep.quotientKerEquivRange`: the first isomorphism theorem `G_F ⧸ ρ.ker ≃* ρ.range`.
-* `TauCeti.ArtinRep.trivial`, `TauCeti.ArtinRep.ofLinearCharacter`: the trivial representation and
-  the one-dimensional representation of a continuous linear character `G_F →ₜ* ℂˣ`.
-* `TauCeti.ArtinRep.toContinuousRep`, `TauCeti.ArtinRep.ofContinuousRep`: the comparison with
-  jointly continuous representations.
-* `TauCeti.ArtinRep.character`: the character of an Artin representation, a continuous function
-  on `G_F`.
+* {forward}`TauCeti.ArtinRep` $`F` $`V`: Artin representations of $`F` on $`V`.
+* {forward}`TauCeti.ArtinRep.ker`, {forward}`TauCeti.ArtinRep.range`: the kernel, a subgroup of
+  $`G_F`, and the image, a subgroup of $`(V \to_{L[\mathbb{C}]} V)^\times`.
+* {forward}`TauCeti.ArtinRep.quotientKerEquivRange`: the first isomorphism theorem
+  $`G_F / \ker \rho \simeq_{*} \operatorname{range}(\rho)`, a multiplicative isomorphism.
+* {forward}`TauCeti.ArtinRep.trivial`, {forward}`TauCeti.ArtinRep.ofLinearCharacter`: the trivial
+  representation and the one-dimensional representation of a continuous linear character
+  $`G_F \to \mathbb{C}^\times` (a continuous group homomorphism).
+* {forward}`TauCeti.ArtinRep.toContinuousRep`, {forward}`TauCeti.ArtinRep.ofContinuousRep`: the
+  comparison with jointly continuous representations.
+* {forward}`TauCeti.ArtinRep.character`: the character of an Artin representation, a continuous
+  function on $`G_F`.
 
 ## Main results
 
-* `TauCeti.ArtinRep.isOpen_ker`: the kernel of an Artin representation is open, hence closed
-  (`TauCeti.ArtinRep.isClosed_ker`) and of finite index.
-* `TauCeti.ArtinRep.finite_range`: an Artin representation has finitely many distinct operators.
-* `TauCeti.ArtinRep.mem_ker_iff_character_eq`: the kernel is read off the character.
+* {forward}`TauCeti.ArtinRep.isOpen_ker`: the kernel of an Artin representation is open, hence
+  closed ({forward}`TauCeti.ArtinRep.isClosed_ker`) and of finite index.
+* {forward}`TauCeti.ArtinRep.finite_range`: an Artin representation has finitely many distinct
+  operators.
+* {forward}`TauCeti.ArtinRep.mem_ker_iff_character_eq`: the kernel is read off the character.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §10.
-* J.-P. Serre, *Linear Representations of Finite Groups*, §2.1.
-* H. Darmon, F. Diamond and R. Taylor, *Fermat's Last Theorem*, §2.1, p. 53.
-* I. M. Isaacs, *Character Theory of Finite Groups*, Chapter 2 (the kernel of a representation
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §10.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §2.1.
+* H. Darmon, F. Diamond and R. Taylor, _Fermat's Last Theorem_, §2.1, p. 53.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Chapter 2 (the kernel of a representation
   is read off its character).
 -/
 
@@ -83,15 +93,16 @@ noncomputable section
 
 namespace TauCeti
 
-/-- An **Artin representation** of the field `F` on the finite-dimensional complex normed space
-`V`: a representation of the absolute Galois group `Field.absoluteGaloisGroup F` by continuous
-linear operators on `V`, continuous for the Krull topology on the Galois group and the
-operator-norm topology on `V →L[ℂ] V`. Continuity forces the kernel to be open
-(`TauCeti.ArtinRep.isOpen_ker`), so the representation factors through the Galois group of a finite
-Galois extension of `F`. -/
+/-- An *Artin representation* of the field {lean}`F` on the finite-dimensional complex normed space
+{lean}`V`: a representation of the absolute Galois group {lean}`Field.absoluteGaloisGroup F` by
+continuous linear operators on {lean}`V`, continuous for the Krull topology on the Galois group and
+the operator-norm topology on {lean}`V →L[ℂ] V`. Continuity forces the kernel to be open
+({forward}`TauCeti.ArtinRep.isOpen_ker`), so the representation factors through the Galois group of
+a finite Galois extension of {lean}`F`. -/
 structure ArtinRep (F : Type*) [Field F] (V : Type*) [NormedAddCommGroup V] [NormedSpace ℂ V]
     [FiniteDimensional ℂ V] extends ContRepresentation ℂ (Field.absoluteGaloisGroup F) V where
-  /-- The action `g ↦ ρ g` is continuous for the Krull topology and the operator-norm topology. -/
+  /-- The action $`g \mapsto \rho g` is continuous for the Krull topology and the operator-norm
+  topology. -/
   continuous_toFun : Continuous (toMonoidHom : Field.absoluteGaloisGroup F → V →L[ℂ] V)
 
 namespace ArtinRep
@@ -124,7 +135,7 @@ theorem coe_toMonoidHom (ρ : ArtinRep F V) : ⇑ρ.toMonoidHom = ρ :=
 theorem ext {ρ σ : ArtinRep F V} (h : ∀ g, ρ g = σ g) : ρ = σ :=
   DFunLike.ext _ _ h
 
-/-- An Artin representation is determined by its underlying `ContRepresentation`. -/
+/-- An Artin representation is determined by its underlying {name}`ContRepresentation`. -/
 theorem toContRepresentation_injective :
     Function.Injective (toContRepresentation : ArtinRep F V → _) :=
   fun ρ σ h ↦ ext fun g ↦ by rw [← coe_toContRepresentation, h, coe_toContRepresentation]
@@ -151,7 +162,7 @@ theorem toRepresentation_injective :
 /-! ### The kernel and the image -/
 
 /-- The kernel of an Artin representation: the elements of the absolute Galois group acting as the
-identity. It is an open normal subgroup (`TauCeti.ArtinRep.isOpen_ker`). -/
+identity. It is an open normal subgroup ({forward}`TauCeti.ArtinRep.isOpen_ker`). -/
 def ker (ρ : ArtinRep F V) : Subgroup (Field.absoluteGaloisGroup F) :=
   ρ.toMonoidHom.ker
 
@@ -170,8 +181,8 @@ theorem ker_toRepresentation (ρ : ArtinRep F V) : ρ.toRepresentation.ker = ρ.
   simp only [MonoidHom.mem_ker, mem_ker, LinearMap.ext_iff, ContinuousLinearMap.ext_iff,
     toRepresentation_apply, one_apply_eq_self]
 
-/-- **The kernel of an Artin representation is open.** The absolute Galois group is profinite and
-the invertible operators on `V` have no small subgroups. -/
+/-- *The kernel of an Artin representation is open.* The absolute Galois group is profinite and
+the invertible operators on {lean}`V` have no small subgroups. -/
 theorem isOpen_ker (ρ : ArtinRep F V) : IsOpen (ρ.ker : Set (Field.absoluteGaloisGroup F)) :=
   (ContRepresentation.continuous_iff_isOpen_ker ρ.toContRepresentation).mp ρ.continuous
 
@@ -194,8 +205,8 @@ theorem toRepresentation_pow_index_ker (ρ : ArtinRep F V) (g : Field.absoluteGa
   rw [← map_pow, ← MonoidHom.mem_ker, ρ.ker_toRepresentation]
   exact Subgroup.pow_index_mem ρ.ker g
 
-/-- The image of an Artin representation, as a subgroup of the invertible operators on `V`. It is
-finite, of order the index of the kernel (`TauCeti.ArtinRep.quotientKerEquivRange`). -/
+/-- The image of an Artin representation, as a subgroup of the invertible operators on {lean}`V`. It
+is finite, of order the index of the kernel ({forward}`TauCeti.ArtinRep.quotientKerEquivRange`). -/
 def range (ρ : ArtinRep F V) : Subgroup (V →L[ℂ] V)ˣ :=
   ρ.toMonoidHom.toHomUnits.range
 
@@ -205,7 +216,7 @@ theorem mem_range {ρ : ArtinRep F V} {u : (V →L[ℂ] V)ˣ} :
   simp only [range, MonoidHom.mem_range, Units.ext_iff, MonoidHom.coe_toHomUnits,
     coe_toMonoidHom]
 
-/-- **The first isomorphism theorem for an Artin representation**: the quotient of the absolute
+/-- *The first isomorphism theorem for an Artin representation*: the quotient of the absolute
 Galois group by the kernel is isomorphic to the image. -/
 def quotientKerEquivRange (ρ : ArtinRep F V) :
     Field.absoluteGaloisGroup F ⧸ ρ.ker ≃* ρ.range :=
@@ -221,7 +232,7 @@ theorem coe_quotientKerEquivRange_mk (ρ : ArtinRep F V) (g : Field.absoluteGalo
   -- `toHomUnits` is `ρ g` (`MonoidHom.coe_toHomUnits`, itself `rfl`).
   (rfl)
 
-/-- **The image of an Artin representation is finite.** -/
+/-- *The image of an Artin representation is finite.* -/
 instance finite_range (ρ : ArtinRep F V) : Finite ρ.range :=
   .of_equiv _ ρ.quotientKerEquivRange.toEquiv
 
@@ -236,14 +247,14 @@ theorem natCard_range (ρ : ArtinRep F V) : Nat.card ρ.range = ρ.ker.index := 
   rw [Subgroup.index, Nat.card_congr ρ.quotientKerEquivRange.toEquiv]
 
 /-- On a zero space every element of the absolute Galois group acts trivially. This is
-`ContRepresentation.ker_eq_top_of_subsingleton` for the kernel `ρ.ker`. -/
+{name}`ContRepresentation.ker_eq_top_of_subsingleton` for the kernel {lean}`ρ.ker`. -/
 theorem ker_eq_top_of_subsingleton [Subsingleton V] (ρ : ArtinRep F V) : ρ.ker = ⊤ :=
   ρ.toContRepresentation.ker_eq_top_of_subsingleton
 
 /-! ### Comparison with jointly continuous representations -/
 
 /-- An Artin representation as a jointly continuous representation: the action map
-`G_F × V → V` is continuous because evaluation `(V →L[ℂ] V) × V → V` is. -/
+$`G_F \times V \to V` is continuous because evaluation {lean}`(V →L[ℂ] V) × V → V` is. -/
 def toContinuousRep (ρ : ArtinRep F V) : ContinuousRep (Field.absoluteGaloisGroup F) ℂ V :=
   .ofContRepresentation ρ.toContRepresentation <|
     (ρ.continuous.comp continuous_fst).clm_apply continuous_snd
@@ -255,7 +266,7 @@ theorem toContinuousRep_apply (ρ : ArtinRep F V) (g : Field.absoluteGaloisGroup
 
 /-- A jointly continuous representation of the absolute Galois group on a finite-dimensional
 complex normed space is an Artin representation: in finite dimension, continuity of the orbit maps
-`g ↦ σ g v` is continuity of `g ↦ σ g` for the operator norm. -/
+$`g \mapsto \sigma g v` is continuity of $`g \mapsto \sigma g` for the operator norm. -/
 def ofContinuousRep (σ : ContinuousRep (Field.absoluteGaloisGroup F) ℂ V) : ArtinRep F V where
   toContRepresentation := σ.toContRepresentation
   continuous_toFun := continuous_clm_apply.mpr fun v ↦ by
@@ -300,7 +311,7 @@ theorem toContinuousRep_ofContinuousRep (σ : ContinuousRep (Field.absoluteGaloi
 
 /-! ### Constructions -/
 
-/-- The trivial Artin representation of `F` on `V`, in which every element acts as the
+/-- The trivial Artin representation of {lean}`F` on {lean}`V`, in which every element acts as the
 identity. -/
 def trivial (F V : Type*) [Field F] [NormedAddCommGroup V] [NormedSpace ℂ V]
     [FiniteDimensional ℂ V] : ArtinRep F V :=
@@ -334,8 +345,9 @@ theorem toRepresentation_trivial :
     (trivial F V).toRepresentation = Representation.trivial ℂ (Field.absoluteGaloisGroup F) V :=
   (toRepresentation_ofContinuousRep _).trans ContinuousRep.toRepresentation_trivial
 
-/-- The one-dimensional Artin representation of a continuous linear character
-`χ : G_F →ₜ* ℂˣ`, in which `g` acts on `ℂ` as multiplication by `χ g`. -/
+/-- The one-dimensional Artin representation of a continuous linear character $`\chi`, a continuous
+homomorphism $`G_F \to \mathbb{C}^\times`, in which $`g` acts on $`\mathbb{C}` as multiplication by
+$`\chi g`. -/
 def ofLinearCharacter (χ : Field.absoluteGaloisGroup F →ₜ* ℂˣ) : ArtinRep F ℂ :=
   ofContinuousRep (ContinuousRep.ofCharacter χ)
 
@@ -360,13 +372,13 @@ theorem ker_ofLinearCharacter (χ : Field.absoluteGaloisGroup F →ₜ* ℂˣ) :
 
 /-! ### The character -/
 
-/-- The character of an Artin representation: the continuous function `g ↦ trace (ρ g)` on the
-absolute Galois group, which is `ContRepresentation.character` of the underlying continuous
-representation. The lemmas `ContRepresentation.character_one`,
-`ContRepresentation.character_mul_comm`, `ContRepresentation.character_conj`,
-`ContRepresentation.character_mul_of_mem_ker`,
-`ContRepresentation.character_eq_zero_of_subsingleton` and
-`ContRepresentation.character_eq_of_equiv` apply to it directly. -/
+/-- The character of an Artin representation: the continuous function
+$`g \mapsto \operatorname{trace}(\rho(g))` on the absolute Galois group, which is
+{name}`ContRepresentation.character` of the underlying continuous representation. The lemmas
+{name}`ContRepresentation.character_one`, {name}`ContRepresentation.character_mul_comm`,
+{name}`ContRepresentation.character_conj`, {name}`ContRepresentation.character_mul_of_mem_ker`,
+{name}`ContRepresentation.character_eq_zero_of_subsingleton` and
+{name}`ContRepresentation.character_eq_of_equiv` apply to it directly. -/
 abbrev character (ρ : ArtinRep F V) : C(Field.absoluteGaloisGroup F, ℂ) :=
   ρ.toContRepresentation.character ρ.continuous
 
@@ -374,9 +386,10 @@ theorem character_apply (ρ : ArtinRep F V) (g : Field.absoluteGaloisGroup F) :
     ρ.character g = LinearMap.trace ℂ V (ρ g : V →ₗ[ℂ] V) :=
   ContRepresentation.character_apply _ _ g
 
-/-- **The kernel of an Artin representation is read off its character**: `g` acts trivially
-exactly when the character takes at `g` its value at the identity, the dimension. The operator
-`ρ g` has finite order, a power of it being `ρ` of an element of the finite-index kernel. -/
+/-- *The kernel of an Artin representation is read off its character*: {lean}`g` acts trivially
+exactly when the character takes at {lean}`g` its value at the identity, the dimension. The operator
+{lean}`ρ g` has finite order, a power of it being {lean}`ρ` of an element of the finite-index
+kernel. -/
 theorem mem_ker_iff_character_eq (ρ : ArtinRep F V) {g : Field.absoluteGaloisGroup F} :
     g ∈ ρ.ker ↔ ρ.character g = ρ.character 1 := by
   have hpow : (ρ g : V →ₗ[ℂ] V) ^ ρ.ker.index = 1 := ρ.toRepresentation_pow_index_ker g
@@ -385,15 +398,16 @@ theorem mem_ker_iff_character_eq (ρ : ArtinRep F V) {g : Field.absoluteGaloisGr
     ← ContinuousLinearMap.toLinearMap_one, ContinuousLinearMap.coe_inj]
 
 /-- The character of the trivial Artin representation is the constant function at the dimension
-of `V`. -/
+of {lean}`V`. -/
 @[simp]
 theorem character_trivial :
     (trivial F V).character = ContinuousMap.const _ (Module.finrank ℂ V : ℂ) := by
   ext g
   simp
 
-/-- The character of the one-dimensional Artin representation of a linear character `χ` is `χ`,
-viewed as a continuous complex-valued function through the coercion `ℂˣ → ℂ`. -/
+/-- The character of the one-dimensional Artin representation of a linear character {lean}`χ` is
+{lean}`χ`, viewed as a continuous complex-valued function through the coercion
+$`\mathbb{C}^x \to \mathbb{C}`. -/
 @[simp]
 theorem character_ofLinearCharacter (χ : Field.absoluteGaloisGroup F →ₜ* ℂˣ) :
     (ofLinearCharacter χ).character =
@@ -404,7 +418,7 @@ theorem character_ofLinearCharacter (χ : Field.absoluteGaloisGroup F →ₜ* �
       ContinuousMap.coe_mk]
     rfl
 
-/-- The value of the character of `ofLinearCharacter χ` at `g` is `χ g`. -/
+/-- The value of the character of {lean}`ofLinearCharacter χ` at {lean}`g` is {lean}`χ g`. -/
 theorem character_ofLinearCharacter_apply (χ : Field.absoluteGaloisGroup F →ₜ* ℂˣ)
     (g : Field.absoluteGaloisGroup F) : (ofLinearCharacter χ).character g = χ g := by
   simp

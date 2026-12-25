@@ -10,15 +10,17 @@ public import TauCeti.NumberTheory.Chebyshev.ResidueClass
 import Mathlib.Analysis.Asymptotics.Arith
 import Mathlib.Analysis.Asymptotics.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Summatory errors for twisted von Mangoldt weights
 
-A prime number theorem in reduced residue classes gives a summatory estimate for any
-periodic weight supported on those classes. For a nonprincipal twist of coprime modulus,
-the Chinese remainder theorem makes the weighted main term zero. In particular, the
-signed weight `Λ(n) * (1 - χ(n))` restricted to a reduced progression has the same main
-term as the untwisted weight. This is the summatory-error input for partial summation
-of the corresponding normalized Riesz remainder.
+A prime number theorem in reduced residue classes gives a summatory estimate for any periodic weight
+supported on those classes. For a nonprincipal twist of coprime modulus, the Chinese remainder
+theorem makes the weighted main term zero. In particular, the signed weight
+$`\Lambda(n) \cdot (1 - \chi(n))` restricted to a reduced progression has the same main term as the
+untwisted weight. This is the summatory-error input for partial summation of the corresponding
+normalized Riesz remainder.
 
 For the prime number theorem in progressions, see Davenport, *Multiplicative Number
 Theory*, 3rd ed., Chapter 20.
@@ -85,9 +87,9 @@ theorem isBigO_sum_residueClass_smul_char {q d : ℕ}
   have hn : e (n : ZMod (q * d)) = ((n : ZMod q), (n : ZMod d)) := map_natCast e n
   simp [w, hn, vonMangoldt.residueClass, Set.indicator_apply, smul_ite]
 
-/-- If the progression estimates hold at `q` and `q * d`, multiplying the progression
-weight by `1 - χ(n)` preserves its main term when `χ` is nonprincipal modulo `d` and
-`q` and `d` are coprime. -/
+/-- If the progression estimates hold at {lean}`q` and $`q \cdot d`, multiplying the progression
+weight by $`1 - \chi(n)` preserves its main term when {lean}`χ` is nonprincipal modulo {lean}`d` and
+{lean}`q` and {lean}`d` are coprime. -/
 theorem isBigO_sum_residueClass_smul_one_sub_char {q d : ℕ}
     {R : Type*} [SeminormedCommRing R] [NormedSpace ℝ R] [IsDomain R]
     {a : ZMod q} (ha : IsUnit a) (hqd : q.Coprime d) (χ : DirichletCharacter R d) (hχ : χ ≠ 1)

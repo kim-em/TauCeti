@@ -7,37 +7,43 @@ module
 
 public import TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.Basic
 public import TauCeti.NumberTheory.QuadraticOrder.CyclicQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Form ideals of cyclic quotient
 
-Let `O` be the order of discriminant `D` in `ℚ(√D)` (`TauCeti.QuadraticOrder.toSubalgebra`). The
-ideals `𝔫` of `O` with residue ring `O ⧸ 𝔫 ≃+* ℤ/N` are exactly the form ideals
-`Nℤ + ((-b + √D)/2)ℤ` (`TauCeti.BinaryQuadraticForm.orderIdeal`) of the forms `(N, b, c)` of
-discriminant `D`
-(`TauCeti.BinaryQuadraticForm.nonempty_quotient_ringEquiv_zmod_iff_exists_orderIdeal`). A form
-`(N, b, c)` of discriminant `D` exists exactly when `b² ≡ D (mod 4 N)`. The primitive ones are the
-Heegner forms of Gross: their ideals are invertible, and they are the level ideals of the Heegner
-points of discriminant `D` on `X₀(N)`. A non-primitive form `(N, b, c)` gives an ideal that also has
-residue ring `ℤ/N` but is not invertible.
+Let $`O` be the order of discriminant $`D` in $`\mathbb{Q}(\sqrt{D})`
+({name}`TauCeti.QuadraticOrder.toSubalgebra`). The ideals $`\mathfrak{n}` of $`O` with residue ring
+$`O / \mathfrak{n} \simeq_{+*} \mathbb{Z}/N` are exactly the form ideals
+$`N\mathbb{Z} + ((-b + \sqrt{D})/2)\mathbb{Z}` ({name}`TauCeti.BinaryQuadraticForm.orderIdeal`) of
+the forms $`(N, b, c)` of discriminant $`D`
+({forward}`TauCeti.BinaryQuadraticForm.nonempty_quotient_ringEquiv_zmod_iff_exists_orderIdeal`). A
+form $`(N, b, c)` of discriminant $`D` exists exactly when
+$`b^2 \equiv D(\operatorname{mod}(4, N))`. The primitive ones are the Heegner forms of Gross: their
+ideals are invertible, and they are the level ideals of the Heegner points of discriminant $`D` on
+$`X_0(N)`. A non-primitive form $`(N, b, c)` gives an ideal that also has residue ring
+$`\mathbb{Z}/N` but is not invertible.
 
-In the integral model `ℤ[ω]`, `ω = (D + √D)/2`, the form ideal of `(N, b, c)` is `(N, ω - r)` with
-`r = (D + b)/2`, a root of the minimal polynomial of `ω` modulo `N`; this reduces the statement to
-`QuadraticAlgebra.nonempty_quotient_ringEquiv_zmod_iff`. Through the form ideal, results about
+In the integral model $`\mathbb{Z}[\omega]`, $`\omega = (D + \sqrt{D})/2`, the form ideal of
+$`(N, b, c)` is $`(N, \omega - r)` with $`r = (D + b)/2`, a root of the minimal polynomial of
+$`\omega` modulo $`N`; this reduces the statement to
+{name}`QuadraticAlgebra.nonempty_quotient_ringEquiv_zmod_iff`. Through the form ideal, results about
 forms apply to these ideals: for a primitive form the ideal is proper and invertible
-(`TauCeti.BinaryQuadraticForm.IsPrimitive.fractionalIdeal_isUnit`).
+({name (scope := "TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.Proper")}`TauCeti.BinaryQuadraticForm.IsPrimitive.fractionalIdeal_isUnit`).
 
 ## Main results
 
-* `TauCeti.BinaryQuadraticForm.nonempty_quotient_ringEquiv_zmod_iff_exists_orderIdeal`: an ideal
-  of the order of discriminant `D` has residue ring `ℤ/N` if and only if it is the form ideal of a
-  form of discriminant `D` with leading coefficient `N`.
+* {forward}`TauCeti.BinaryQuadraticForm.nonempty_quotient_ringEquiv_zmod_iff_exists_orderIdeal`: an
+  ideal of the order of discriminant $`D` has residue ring $`\mathbb{Z}/N` if and only if it is the
+  form ideal of a form of discriminant $`D` with leading coefficient $`N`.
 
 ## References
 
-* B. H. Gross, *Heegner points on X₀(N)*, in *Modular forms (Durham, 1983)*, Ellis Horwood, 1984,
+* B. H. Gross, _Heegner points on X₀(N)_, in _Modular forms (Durham, 1983)_, Ellis Horwood, 1984,
   §§I.1–I.2.
-* D. A. Cox, *Primes of the Form x² + ny²*, §7.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7.
 -/
 
 public section
@@ -49,7 +55,7 @@ namespace TauCeti.BinaryQuadraticForm
 variable {D : ℤ}
 
 /-- Membership in a form ideal of an element of the order, in the coordinates of its preimage in the
-integral model `ℤ[ω]`, `ω = (D + √D)/2`. -/
+integral model $`\mathbb{Z}[\omega]`, $`\omega = (D + \sqrt{D})/2`. -/
 private theorem coe_equivToSubalgebra_mem_orderIdeal_iff (hD : D % 4 = 0 ∨ D % 4 = 1)
     (f : BinaryQuadraticForm ℤ) (hf : f.discrim = D)
     (x : QuadraticAlgebra ℤ ((D - D ^ 2) / 4) D) :
@@ -59,8 +65,8 @@ private theorem coe_equivToSubalgebra_mem_orderIdeal_iff (hD : D % 4 = 0 ∨ D %
   rw [QuadraticOrder.coe_equivToSubalgebra_apply, QuadraticOrder.lift_apply,
     smul_one_add_smul_generator_mem_orderIdeal_iff]
 
-/-- An ideal `I` of the order is the form ideal of `f` exactly when its preimage in the integral
-model is `(N, ω - r)`, for `N = f.a` and `r = (D + f.b)/2`. -/
+/-- An ideal {lean}`I` of the order is the form ideal of {lean}`f` exactly when its preimage in the
+integral model is $`(N, \omega - r)`, for {lean}`N = f.a` and {lean}`r = (D + f.b)/2`. -/
 private theorem forall_mem_iff_coe_mem_orderIdeal_iff (hD : D % 4 = 0 ∨ D % 4 = 1) {N : ℕ}
     {I : Ideal (QuadraticOrder.toSubalgebra D hD)} (f : BinaryQuadraticForm ℤ)
     (hf : f.discrim = D) (ha : f.a = N) {r : ℤ} (hrf : (D + f.b) / 2 = r)
@@ -74,9 +80,10 @@ private theorem forall_mem_iff_coe_mem_orderIdeal_iff (hD : D % 4 = 0 ∨ D % 4 
   simp only [Ideal.mem_comap, RingHom.coe_coe, mem_span_natCast_omega_sub_iff hr,
     coe_equivToSubalgebra_mem_orderIdeal_iff hD f hf, ha, hrf]
 
-/-- **The ideals of cyclic quotient are the form ideals with leading coefficient `N`.** An ideal
-`I` of the order of discriminant `D` has residue ring `ℤ/N` if and only if it is the form ideal
-`Nℤ + ((-b + √D)/2)ℤ` of a form `(N, b, c)` of discriminant `D`. -/
+/-- *The ideals of cyclic quotient are the form ideals with leading coefficient {lean}`N`.* An ideal
+{lean}`I` of the order of discriminant {lean}`D` has residue ring $`\mathbb{Z}/N` if and only if it
+is the form ideal $`N\mathbb{Z} + ((-b + \sqrt{D})/2)\mathbb{Z}` of a form $`(N, b, c)` of
+discriminant {lean}`D`. -/
 theorem nonempty_quotient_ringEquiv_zmod_iff_exists_orderIdeal (hD : D % 4 = 0 ∨ D % 4 = 1)
     {N : ℕ} {I : Ideal (QuadraticOrder.toSubalgebra D hD)} :
     Nonempty (QuadraticOrder.toSubalgebra D hD ⧸ I ≃+* ZMod N) ↔

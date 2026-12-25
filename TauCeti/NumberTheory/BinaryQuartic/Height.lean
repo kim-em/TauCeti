@@ -8,35 +8,41 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Order.Northcott
 import Mathlib.Data.Int.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The height of a pair of binary quartic invariants
 
 Bhargava and Shankar order integral binary quartic forms, and through them elliptic curves over
-`ℚ`, by the height `H(I, J) = max (|I|³, J²/4)` of their pair of invariants `(I, J)`
-(`TauCeti.BinaryQuartic.invI`, `TauCeti.BinaryQuartic.invJ`). The two terms have the same weight:
-under `(I, J) ↦ (t²I, t³J)`, the scaling of the invariants of `t f`, the height is multiplied by
-`t⁶`. The factor `1/4` on `J²` is a normalisation on which the constants of their counting
-theorems depend.
+$`\mathbb{Q}`, by the height $`H(I, J) = \max(|I|^3, J^2/4)` of their pair of invariants $`(I, J)`
+({name (scope := "TauCeti.NumberTheory.BinaryQuartic.Basic")}`TauCeti.BinaryQuartic.invI`,
+{name (scope := "TauCeti.NumberTheory.BinaryQuartic.Basic")}`TauCeti.BinaryQuartic.invJ`). The two
+terms have the same weight: under $`(I, J) \mapsto (t^2I, t^3J)`, the scaling of the invariants of
+$`t f`, the height is multiplied by $`t^6`. The factor $`1/4` on $`J^2` is a normalisation on which
+the constants of their counting theorems depend.
 
-The height is defined for real `I`, `J`. On integer pairs `4 H` is the natural number
-`max (4|I|³, J²)`, and only finitely many integer pairs have bounded height.
+The height is defined for real $`I`, $`J`. On integer pairs $`4 H` is the natural number
+$`\max(4|I|^3, J^2)`, and only finitely many integer pairs have bounded height.
 
 ## Main definitions
 
-* `TauCeti.BinaryQuartic.pairHeight I J`: the height `max (|I|³, J²/4)`.
+* {forward_lean}`TauCeti.BinaryQuartic.pairHeight I J`: the height $`\max(|I|^3, J^2/4)`.
 
 ## Main results
 
-* `TauCeti.BinaryQuartic.pairHeight_eq_zero_iff`: the height vanishes only at `(0, 0)`.
-* `TauCeti.BinaryQuartic.pairHeight_sq_mul_pow_three_mul`: `H(t²I, t³J) = t⁶ H(I, J)`.
-* `TauCeti.BinaryQuartic.setOf_pairHeight_lt_one_eq_prod`: the pairs with `H(I, J) < 1` form the
-  box `|I| < 1`, `|J| < 2`.
-* `TauCeti.BinaryQuartic.abs_le_rpow_of_pairHeight_le` and
-  `TauCeti.BinaryQuartic.abs_le_two_mul_sqrt_of_pairHeight_le`: `H(I, J) ≤ X` bounds
-  `|I| ≤ X^(1/3)` and `|J| ≤ 2 √X`.
-* `TauCeti.BinaryQuartic.four_mul_pairHeight_intCast`: `4 H(I, J) = max (4|I|³, J²)` on integers.
-* `TauCeti.BinaryQuartic.instNorthcottPairHeight`: the height is Northcott on `ℤ × ℤ`.
+* {forward}`TauCeti.BinaryQuartic.pairHeight_eq_zero_iff`: the height vanishes only at $`(0, 0)`.
+* {forward}`TauCeti.BinaryQuartic.pairHeight_sq_mul_pow_three_mul`: $`H(t^2I, t^3J) = t^6 H(I, J)`.
+* {forward}`TauCeti.BinaryQuartic.setOf_pairHeight_lt_one_eq_prod`: the pairs with $`H(I, J) < 1`
+  form the box $`|I| < 1`, $`|J| < 2`.
+* {forward}`TauCeti.BinaryQuartic.abs_le_rpow_of_pairHeight_le` and
+  {forward}`TauCeti.BinaryQuartic.abs_le_two_mul_sqrt_of_pairHeight_le`: $`H(I, J) \le X` bounds
+  $`|I| \le X^{1/3}` and $`|J| \le 2 \sqrt{X}`.
+* {forward}`TauCeti.BinaryQuartic.four_mul_pairHeight_intCast`: $`4 H(I, J) = \max(4|I|^3, J^2)` on
+  integers.
+* {forward}`TauCeti.BinaryQuartic.instNorthcottPairHeight`: the height is Northcott on
+  $`\mathbb{Z} \times \mathbb{Z}`.
 
 ## References
 
@@ -51,20 +57,20 @@ namespace TauCeti
 
 namespace BinaryQuartic
 
-/-- **The height of a pair of binary quartic invariants**, `H(I, J) = max (|I|³, J²/4)`. Evaluated
-at the invariants `(I(f), J(f))` it orders integral binary quartic forms `f`, and at `(-3A, -27B)`
-the elliptic curves `y² = x³ + Ax + B`. -/
+/-- *The height of a pair of binary quartic invariants*, $`H(I, J) = \max(|I|^3, J^2/4)`. Evaluated
+at the invariants $`(I(f), J(f))` it orders integral binary quartic forms $`f`, and at
+$`(-3A, -27B)` the elliptic curves $`y^2 = x^3 + Ax + B`. -/
 noncomputable def pairHeight (I J : ℝ) : ℝ :=
   max (|I| ^ 3) (J ^ 2 / 4)
 
-/-- `BinaryQuartic.pairHeight`, unfolded. -/
+/-- {name}`BinaryQuartic.pairHeight`, unfolded. -/
 theorem pairHeight_def (I J : ℝ) : pairHeight I J = max (|I| ^ 3) (J ^ 2 / 4) := (rfl)
 
 /-- The height is nonnegative. -/
 theorem pairHeight_nonneg (I J : ℝ) : 0 ≤ pairHeight I J :=
   le_max_of_le_left (by positivity)
 
-/-- The height vanishes exactly at the pair `(0, 0)`. -/
+/-- The height vanishes exactly at the pair $`(0, 0)`. -/
 @[simp]
 theorem pairHeight_eq_zero_iff {I J : ℝ} : pairHeight I J = 0 ↔ I = 0 ∧ J = 0 := by
   rw [pairHeight_def]
@@ -79,21 +85,21 @@ theorem pairHeight_eq_zero_iff {I J : ℝ} : pairHeight I J = 0 ↔ I = 0 ∧ J 
   · rintro ⟨rfl, rfl⟩
     simp
 
-/-- **Weighted homogeneity**: `H(t²I, t³J) = t⁶ H(I, J)`. Scaling a form by `t` scales its
-invariants this way, so `H(t f) = t⁶ H(f)`. -/
+/-- *Weighted homogeneity*: $`H(t^2I, t^3J) = t^6 H(I, J)`. Scaling a form by {lean}`t` scales its
+invariants this way, so $`H(t f) = t^6 H(f)`. -/
 theorem pairHeight_sq_mul_pow_three_mul (t I J : ℝ) :
     pairHeight (t ^ 2 * I) (t ^ 3 * J) = t ^ 6 * pairHeight I J := by
   rw [pairHeight_def, pairHeight_def, mul_max_of_nonneg _ _ (by positivity), abs_mul,
     abs_of_nonneg (sq_nonneg t)]
   congr 1 <;> ring
 
-/-- The height is a continuous function of the pair `(I, J)`. -/
+/-- The height is a continuous function of the pair $`(I, J)`. -/
 @[fun_prop]
 theorem continuous_pairHeight : Continuous fun p : ℝ × ℝ ↦ pairHeight p.1 p.2 := by
   simp only [pairHeight_def]
   fun_prop
 
-/-- The pairs of height below one form the box `|I| < 1`, `|J| < 2`. -/
+/-- The pairs of height below one form the box $`|I| < 1`, $`|J| < 2`. -/
 theorem setOf_pairHeight_lt_one_eq_prod :
     {p : ℝ × ℝ | pairHeight p.1 p.2 < 1} = Set.Ioo (-1) 1 ×ˢ Set.Ioo (-2) 2 := by
   ext ⟨I, J⟩
@@ -101,7 +107,7 @@ theorem setOf_pairHeight_lt_one_eq_prod :
   refine and_congr (pow_lt_one_iff_of_nonneg (abs_nonneg I) three_ne_zero) ?_
   rw [div_lt_one four_pos, show (4 : ℝ) = 2 ^ 2 by norm_num, sq_lt_sq, abs_two]
 
-/-- A bound `H(I, J) ≤ X` bounds the first invariant: `|I| ≤ X^(1/3)`. -/
+/-- A bound $`H(I, J) \le X` bounds the first invariant: $`|I| \le X^{1/3}`. -/
 theorem abs_le_rpow_of_pairHeight_le {I J X : ℝ} (h : pairHeight I J ≤ X) :
     |I| ≤ X ^ (1 / 3 : ℝ) := by
   have hX : 0 ≤ X := (pairHeight_nonneg I J).trans h
@@ -110,7 +116,7 @@ theorem abs_le_rpow_of_pairHeight_le {I J X : ℝ} (h : pairHeight I J ≤ X) :
     exact (le_max_left _ _).trans h
   exact (pow_le_pow_iff_left₀ (abs_nonneg I) (by positivity) three_ne_zero).mp hI
 
-/-- A bound `H(I, J) ≤ X` bounds the second invariant: `|J| ≤ 2 √X`. -/
+/-- A bound $`H(I, J) \le X` bounds the second invariant: $`|J| \le 2 \sqrt{X}`. -/
 theorem abs_le_two_mul_sqrt_of_pairHeight_le {I J X : ℝ} (h : pairHeight I J ≤ X) :
     |J| ≤ 2 * √X := by
   have hJ : (J / 2) ^ 2 ≤ X := by
@@ -121,12 +127,12 @@ theorem abs_le_two_mul_sqrt_of_pairHeight_le {I J X : ℝ} (h : pairHeight I J �
   rw [abs_div, abs_two] at this
   linarith
 
-/-- On integer pairs `4 H(I, J)` is the natural number `max (4|I|³, J²)`. -/
+/-- On integer pairs $`4 H(I, J)` is the natural number $`\max(4|I|^3, J^2)`. -/
 theorem four_mul_pairHeight_intCast (I J : ℤ) :
     4 * pairHeight I J = (max (4 * I.natAbs ^ 3) (J.natAbs ^ 2) : ℕ) := by
   simp [pairHeight_def, mul_max_of_nonneg, mul_div_cancel₀, Nat.cast_natAbs, sq_abs]
 
-/-- **Northcott property**: only finitely many integer pairs `(I, J)` have `H(I, J) ≤ X`. -/
+/-- *Northcott property*: only finitely many integer pairs $`(I, J)` have $`H(I, J) \le X`. -/
 instance instNorthcottPairHeight :
     Northcott fun p : ℤ × ℤ ↦ pairHeight (p.1 : ℝ) (p.2 : ℝ) where
   finite_le X := by

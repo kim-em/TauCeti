@@ -11,27 +11,31 @@ public import Mathlib.Data.Nat.Totient
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.NumberTheory.Chebyshev.ExceptionalMainTerm
 
+set_option doc.verso true
+
 /-!
 # Relative explicit-formula errors in Linnik's range
 
-At height `T = q² exp (√(log x))`, four errors in the truncated explicit formula fit inside
+At height $`T = q^2 \exp (\sqrt{\log x})`, four errors in the truncated explicit formula fit inside
 the depleted Chebyshev main term. In the bounded sum
 
-`x / T * log (q * x) ^ 2 + T * log (q * x) ^ 3 + √x * log x * log (q * (T + 2)) ^ 2 + log q * log x`
+$`x / T \cdot \log (q \cdot x)^2 + T \cdot \log (q \cdot x)^3 + \sqrt{x} \cdot \log x \cdot \log (q \cdot (T + 2))^2 + \log q \cdot \log x`
 
 the summands are, in order:
-* `x / T * log (q * x) ^ 2`, the truncation error;
-* `T * log (q * x) ^ 3`, the endpoint error;
-* `√x * log x * log (q * (T + 2)) ^ 2`, the error from zeros with small real part;
-* `log q * log x`, the change-of-level error.
+* $`x / T \cdot \log (q \cdot x)^2`, the truncation error;
+* $`T \cdot \log (q \cdot x)^3`, the endpoint error;
+* $`\sqrt{x} \cdot \log x \cdot \log (q \cdot (T + 2))^2`, the error from zeros with small real
+  part;
+* $`\log q \cdot \log x`, the change-of-level error.
 
-The factor `q²` in `T` compensates for dividing by a main term which can be as small as a
-constant times `x / q^(7/4)`. In fact it works down to the scale `x / q²`, giving a relative bound
-even with an exceptional gap of order `1/q`. The bound still saves an exponential in `√(log x)`.
+The factor $`q^2` in $`T` compensates for dividing by a main term which can be as small as a
+constant times $`x / q^{7/4}`. In fact it works down to the scale $`x / q^2`, giving a relative
+bound even with an exceptional gap of order $`1/q`. The bound still saves an exponential in
+$`\sqrt{\log x}`.
 
 For the use of relative errors and the exceptional main term, see P. X. Gallagher,
-*A large sieve density estimate near σ = 1*, Invent. Math. 11 (1970), 329–339, §4,
-and Iwaniec–Kowalski, *Analytic Number Theory*, Chapter 18.
+_A large sieve density estimate near σ = 1_, Invent. Math. 11 (1970), 329–339, §4,
+and Iwaniec–Kowalski, _Analytic Number Theory_, Chapter 18.
 -/
 
 public section
@@ -47,8 +51,8 @@ private theorem sq_mul_exp_sqrt_log_le_sqrt_iff {q x : ℝ} (hq : 0 < q) (hx : 0
     log_mul (pow_ne_zero 2 hq.ne') (exp_ne_zero _), log_pow, log_exp, log_sqrt hx.le,
     Nat.cast_ofNat]
 
-/-- In the range `q^16 ≤ x` and `exp 16 ≤ x`, the height `q² exp (√(log x))` is between
-`2` and `√x`. -/
+/-- In the range $`q^{16} \le x` and {lean}`exp 16 ≤ x`, the height $`q^2 \exp (\sqrt{\log x})` is
+between $`2` and $`\sqrt{x}`. -/
 theorem sq_mul_exp_sqrt_log_mem_Icc {q x : ℝ} (hq : 1 ≤ q) (hx : exp 16 ≤ x)
     (hqx : q ^ (16 : ℕ) ≤ x) : q ^ 2 * exp (√(log x)) ∈ Set.Icc 2 (√x) := by
   have hx₀ := (exp_pos _).trans_le hx
@@ -113,8 +117,8 @@ private theorem perron_errors_le_envelope {q x T : ℝ} (hq : 1 ≤ q) (hx : exp
   linarith only [h₁, h₂, h₃, h₄]
 
 /-- The four explicit-formula errors listed in the module docstring (truncation, endpoint, zeros
-with small real part, change of level) at height `T = q² exp (√(log x))` decay uniformly on the
-scale `x / q²` when `T ≤ √x`. -/
+with small real part, change of level) at height $`T = q^2 \exp (\sqrt{\log x})` decay uniformly on
+the scale $`x / q^2` when $`T \le \sqrt{x}`. -/
 theorem perron_errors_le_mul_exp_neg_sqrt_log {q x : ℝ} (hq : 1 ≤ q)
     (hT : q ^ 2 * exp (√(log x)) ≤ √x) :
     let T := q ^ 2 * exp (√(log x))
@@ -164,11 +168,11 @@ theorem perron_errors_le_mul_exp_neg_sqrt_log {q x : ℝ} (hq : 1 ≤ q)
           gcongr
         _ = _ := by ring
 
-/-- Relative to the Chebyshev main term `(x - a * x^β/β) / φ(q)`, the four explicit-formula errors
-listed in the module docstring (truncation, endpoint, zeros with small real part, change of level)
-at height `q² exp (√(log x))` save `exp (-√(log x)/2)`. The constant is uniform in the level and
-in the possible exceptional zero, given a polynomial gap of size `d / q`. Take `a = 0`
-and `β = d = 1/2` to use the estimate with no exceptional term. -/
+/-- Relative to the Chebyshev main term $`(x - a \cdot x^{\beta}/\beta) / \varphi(q)`, the four
+explicit-formula errors listed in the module docstring (truncation, endpoint, zeros with small real
+part, change of level) at height $`q^2 \exp (\sqrt{\log x})` save $`\exp (-\sqrt{\log x}/2)`. The
+constant is uniform in the level and in the possible exceptional zero, given a polynomial gap of
+size $`d / q`. Take $`a = 0` and $`\beta = d = 1/2` to use the estimate with no exceptional term. -/
 theorem exists_perron_errors_le_mul_sub_mul_rpow_div {d : ℝ} (hd : 0 < d) :
     ∃ C > 0, ∀ {q : ℕ} {x β a : ℝ}, 1 ≤ q → exp 16 ≤ x → (q : ℝ) ^ (16 : ℕ) ≤ x →
       1 / 2 ≤ β → d / (q : ℝ) ≤ 1 - β → a ≤ 1 →

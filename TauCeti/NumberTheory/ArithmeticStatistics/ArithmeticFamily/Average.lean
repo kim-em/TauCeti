@@ -9,36 +9,45 @@ public import TauCeti.NumberTheory.ArithmeticStatistics.ArithmeticFamily.Basic
 public import Mathlib.Algebra.Order.BigOperators.Expect
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 public import Mathlib.Topology.Algebra.Ring.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Averages over a height-ordered family
 
-For an arithmetic family `F` with height `h` and a real function `φ` on its members, the
+For an arithmetic family $`F` with height $`h` and a real function $`\varphi` on its members, the
 finite-cutoff average
 
-`Avg_F(φ; X) = (∑_{h(i) < X} φ(i)) / #{i : h(i) < X}`
+$`\operatorname{Avg}_F(\varphi; X) = \frac{\sum_{h(i) < X} \varphi(i)}{\#\{i : h(i) < X\}}`
 
-is the mean of `φ` over the members of height strictly below `X`, read as `0` when there are
-none. The function `φ` *has average `c`* when `Avg_F(φ; X) → c` as `X → ∞`, and its *upper
-average* is `limsup_{X → ∞} Avg_F(φ; X)`. These are the averages in which statements such as
-"the average size of the `2`-Selmer group of an elliptic curve over `ℚ`, ordered by height, is
-`3`" are made, and upper averages carry statements such as rank bounds that assert no limit.
-The strict cutoff follows the convention of Bhargava and Shankar.
+is the mean of $`\varphi` over the members of height strictly below $`X`, read as $`0` when there
+are none. The function $`\varphi` _has average $`c`_ when $`\operatorname{Avg}_F(\varphi; X) \to c`
+as $`X \to \infty`, and its *upper average* is
+$`\limsup_{X \to \infty} \operatorname{Avg}_F(\varphi; X)`. These are the averages in which
+statements such as "the average size of the $`2`-Selmer group of an elliptic curve over
+$`\mathbb{Q}`, ordered by height, is $`3`" are made, and upper averages carry statements such as
+rank bounds that assert no limit. The strict cutoff follows the convention of Bhargava and Shankar.
 
 Averages are linear, constants average to themselves over any nonempty family, and a limiting
-average is its own upper average. Upper averages are monotone in the function, given the
-boundedness that a real `limsup` needs to be meaningful (`upperAverage_le_upperAverage`).
-Multiplying the height by a positive constant `c` moves every finite-cutoff average from `X` to
-`X / c`, so it changes neither limiting nor upper averages (`hasAverage_rescale_iff`,
-`upperAverage_rescale`): for elliptic curves the orderings by `max(4|A|³, 27B²)` and by
-`max(|I|³, J²/4)`, which differ by the factor `27/4`, have the same averages. Finite-cutoff
-averages at the same `X` do differ.
+average is its own upper average. Upper averages are monotone in the function, given the boundedness
+that a real $`\limsup` needs to be meaningful
+({forward (full := TauCeti.ArithmeticFamily.upperAverage_le_upperAverage)}`upperAverage_le_upperAverage`).
+Multiplying the height by a positive constant $`c` moves every finite-cutoff average from $`X` to
+$`X / c`, so it changes neither limiting nor upper averages
+({forward (full := TauCeti.ArithmeticFamily.hasAverage_rescale_iff)}`hasAverage_rescale_iff`,
+{forward (full := TauCeti.ArithmeticFamily.upperAverage_rescale)}`upperAverage_rescale`): for
+elliptic curves the orderings by $`\max(4|A|^3, 27B^2)` and by $`\max(|I|^3, J^2/4)`, which differ
+by the factor $`27/4`, have the same averages. Finite-cutoff averages at the same $`X` do differ.
 
 ## Main definitions
 
-* `TauCeti.ArithmeticFamily.average`: the finite-cutoff average `Avg_F(φ; X)`.
-* `TauCeti.ArithmeticFamily.HasAverage`: `Avg_F(φ; X) → c` as `X → ∞`.
-* `TauCeti.ArithmeticFamily.upperAverage`: `limsup_{X → ∞} Avg_F(φ; X)`.
+* {forward}`TauCeti.ArithmeticFamily.average`: the finite-cutoff average
+  $`\operatorname{Avg}_F(\varphi; X)`.
+* {forward}`TauCeti.ArithmeticFamily.HasAverage`: $`\operatorname{Avg}_F(\varphi; X) \to c` as
+  $`X \to \infty`.
+* {forward}`TauCeti.ArithmeticFamily.upperAverage`:
+  $`\limsup_{X \to \infty} \operatorname{Avg}_F(\varphi; X)`.
 
 ## References
 
@@ -60,8 +69,8 @@ variable {ι : Type*} (F : ArithmeticFamily ι)
 
 /-! ### Finite-cutoff averages -/
 
-/-- The average of `φ` over the members of height strictly below `X`: the expectation
-`𝔼 i ∈ F.heightLT X, φ i` over the strict carrier, which is `0` when the carrier is empty. -/
+/-- The average of {lean}`φ` over the members of height strictly below {lean}`X`: the expectation
+{lean}`𝔼 i ∈ F.heightLT X, φ i` over the strict carrier, which is $`0` when the carrier is empty. -/
 noncomputable def average (φ : ι → ℝ) (X : ℝ) : ℝ :=
   𝔼 i ∈ F.heightLT X, φ i
 
@@ -81,14 +90,14 @@ theorem average_mul_countLT (φ : ι → ℝ) (X : ℝ) :
     F.average φ X * F.countLT Set.univ X = ∑ i ∈ F.heightLT X, φ i := by
   rw [mul_comm, ← card_heightLT, average, Finset.card_mul_expect]
 
-/-- At a cutoff below every height the average is `0`. -/
+/-- At a cutoff below every height the average is $`0`. -/
 theorem average_eq_zero_of_forall_le (φ : ι → ℝ) {X : ℝ} (hX : ∀ i, X ≤ F.height i) :
     F.average φ X = 0 := by
   have : F.heightLT X = ∅ :=
     Finset.eq_empty_of_forall_notMem fun i hi ↦ ((mem_heightLT F).mp hi).not_ge (hX i)
   rw [average, this, Finset.expect_empty]
 
-/-- The zero function has average `0` at every cutoff. -/
+/-- The zero function has average $`0` at every cutoff. -/
 @[simp]
 theorem average_zero (X : ℝ) : F.average 0 X = 0 :=
   Finset.expect_const_zero _
@@ -125,7 +134,7 @@ theorem average_mono {φ ψ : ι → ℝ} (h : φ ≤ ψ) (X : ℝ) : F.average 
 theorem average_nonneg {φ : ι → ℝ} (h : 0 ≤ φ) (X : ℝ) : 0 ≤ F.average φ X :=
   Finset.expect_nonneg fun i _ ↦ h i
 
-/-- A finite-cutoff average of a function bounded above by `M ≥ 0` is at most `M`. -/
+/-- A finite-cutoff average of a function bounded above by $`M \ge 0` is at most {lean}`M`. -/
 theorem average_le_of_forall_le {φ : ι → ℝ} {M : ℝ} (hM : 0 ≤ M) (h : ∀ i, φ i ≤ M) (X : ℝ) :
     F.average φ X ≤ M := by
   rcases (F.heightLT X).eq_empty_or_nonempty with hX | hX
@@ -138,8 +147,8 @@ theorem eventually_average_const [Nonempty ι] (c : ℝ) :
   filter_upwards [F.eventually_heightLT_nonempty] with X hX
   exact F.average_const c (card_heightLT F X ▸ hX.card_pos)
 
-/-- Rescaling the height by a positive constant moves the finite-cutoff average from `X` to
-`X / c`. -/
+/-- Rescaling the height by a positive constant moves the finite-cutoff average from {lean}`X` to
+$`X / c`. -/
 theorem average_rescale (c : ℝ) (hc : 0 < c) (φ : ι → ℝ) (X : ℝ) :
     (F.rescale c hc).average φ X = F.average φ (X / c) := by
   rw [average_eq_sum_div_card, average_eq_sum_div_card, heightLT_rescale]
@@ -153,12 +162,12 @@ private theorem average_rescale_eq_comp (c : ℝ) (hc : 0 < c) (φ : ι → ℝ)
 
 /-! ### Limiting averages -/
 
-/-- The function `φ` has average `c` over the family: its finite-cutoff averages tend to `c` as
-the cutoff tends to infinity. -/
+/-- The function {lean}`φ` has average {lean}`c` over the family: its finite-cutoff averages tend to
+{lean}`c` as the cutoff tends to infinity. -/
 def HasAverage (φ : ι → ℝ) (c : ℝ) : Prop :=
   Tendsto (F.average φ) atTop (𝓝 c)
 
-/-- Having average `c` is convergence of the finite-cutoff averages to `c`. -/
+/-- Having average {lean}`c` is convergence of the finite-cutoff averages to {lean}`c`. -/
 theorem hasAverage_iff_tendsto {φ : ι → ℝ} {c : ℝ} :
     F.HasAverage φ c ↔ Tendsto (F.average φ) atTop (𝓝 c) := Iff.rfl
 
@@ -203,8 +212,8 @@ variable (F) in
 theorem hasAverage_const [Nonempty ι] (c : ℝ) : F.HasAverage (fun _ ↦ c) c :=
   tendsto_const_nhds.congr' (F.eventually_average_const c).symm
 
-/-- For `c > 0`, a function has the same averages for the height `h` and for the height
-`c · h`. -/
+/-- For $`c > 0`, a function has the same averages for the height $`h` and for the height
+$`c \cdot h`. -/
 theorem hasAverage_rescale_iff {c : ℝ} (hc : 0 < c) {φ : ι → ℝ} {d : ℝ} :
     (F.rescale c hc).HasAverage φ d ↔ F.HasAverage φ d := by
   rw [hasAverage_iff_tendsto, hasAverage_iff_tendsto, average_rescale_eq_comp,
@@ -213,14 +222,14 @@ theorem hasAverage_rescale_iff {c : ℝ} (hc : 0 < c) {φ : ι → ℝ} {d : ℝ
 /-! ### Upper averages -/
 
 variable (F) in
-/-- The upper average of `φ` over the family: the `limsup` of its finite-cutoff averages as the
-cutoff tends to infinity. As a real `limsup` it is meaningful only when those averages are
-bounded above and below along the cutoff; the comparison lemmas carry these hypotheses. -/
+/-- The upper average of {lean}`φ` over the family: the {name}`limsup` of its finite-cutoff averages
+as the cutoff tends to infinity. As a real {name}`limsup` it is meaningful only when those averages
+are bounded above and below along the cutoff; the comparison lemmas carry these hypotheses. -/
 noncomputable def upperAverage (φ : ι → ℝ) : ℝ :=
   limsup (F.average φ) atTop
 
 variable (F) in
-/-- The upper average is the `limsup` of the finite-cutoff averages. -/
+/-- The upper average is the {name}`limsup` of the finite-cutoff averages. -/
 theorem upperAverage_apply (φ : ι → ℝ) : F.upperAverage φ = limsup (F.average φ) atTop := by
   rw [upperAverage]
 
@@ -234,26 +243,27 @@ variable (F) in
 theorem upperAverage_const [Nonempty ι] (c : ℝ) : F.upperAverage (fun _ ↦ c) = c :=
   (hasAverage_const F c).upperAverage_eq
 
-/-- **Upper averages are monotone.** If `φ ≤ ψ`, the averages of `ψ` are eventually bounded
-above and those of `φ` are cobounded below, then the upper average of `φ` is at most that of `ψ`.
-The hypotheses cannot be dropped, because a real `limsup` takes a junk value on an unbounded
-sequence. -/
+/-- *Upper averages are monotone.* If $`\varphi \le \psi`, the averages of {lean}`ψ` are eventually
+bounded above and those of {lean}`φ` are cobounded below, then the upper average of {lean}`φ` is at
+most that of {lean}`ψ`. The hypotheses cannot be dropped, because a real {name}`limsup` takes a junk
+value on an unbounded sequence. -/
 theorem upperAverage_le_upperAverage {φ ψ : ι → ℝ} (h : φ ≤ ψ)
     (hφ : IsCoboundedUnder (· ≤ ·) atTop (F.average φ))
     (hψ : IsBoundedUnder (· ≤ ·) atTop (F.average ψ)) :
     F.upperAverage φ ≤ F.upperAverage ψ :=
   limsup_le_limsup (Eventually.of_forall (F.average_mono h)) hφ hψ
 
-/-- Upper averages are monotone on nonnegative functions: if `0 ≤ φ ≤ ψ` and the averages of `ψ`
-are eventually bounded above, then the upper average of `φ` is at most that of `ψ`. -/
+/-- Upper averages are monotone on nonnegative functions: if $`0 \le \varphi \le \psi` and the
+averages of {lean}`ψ` are eventually bounded above, then the upper average of {lean}`φ` is at most
+that of {lean}`ψ`. -/
 theorem upperAverage_le_upperAverage_of_nonneg {φ ψ : ι → ℝ} (h₀ : 0 ≤ φ) (h : φ ≤ ψ)
     (hψ : IsBoundedUnder (· ≤ ·) atTop (F.average ψ)) :
     F.upperAverage φ ≤ F.upperAverage ψ :=
   upperAverage_le_upperAverage h
     (isCoboundedUnder_le_of_le atTop (F.average_nonneg h₀)) hψ
 
-/-- For `c > 0`, a function has the same upper average for the height `h` and for the height
-`c · h`. -/
+/-- For $`c > 0`, a function has the same upper average for the height $`h` and for the height
+$`c \cdot h`. -/
 theorem upperAverage_rescale {c : ℝ} (hc : 0 < c) (φ : ι → ℝ) :
     (F.rescale c hc).upperAverage φ = F.upperAverage φ := by
   rw [upperAverage_apply, upperAverage_apply, average_rescale_eq_comp, limsup_comp,

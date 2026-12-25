@@ -21,98 +21,113 @@ import TauCeti.Analysis.SpecialFunctions.LogIntegral.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Indicator
 import TauCeti.Topology.Algebra.Order.Floor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Consequences of Abel summation for partial sums
 
-Mathlib's `Mathlib/NumberTheory/AbelSummation.lean` proves the summation-by-parts identity
-`∑_{k ≤ x} f k c k = f x ∑_{k ≤ x} c k - ∫ f' (t) ∑_{k ≤ t} c k dt` and derives convergence
-criteria from it. This file records the elementary properties of the partial-sum step function
-`t ↦ ∑_{1 ≤ k ≤ t} c k` that such arguments need, and draws further consequences from growth
-hypotheses on partial sums; those at the end of the file, for the weight `1 / log t` and for the
-tilted weight `t ^ (1 / log z) / log t`, start their partial sums at `k = 2`, where `log k > 0`.
+Mathlib's {module}`Mathlib.NumberTheory.AbelSummation` proves the summation-by-parts identity
+$`\sum_{k \le x} f(k) c(k) = f(x) \sum_{k \le x} c(k) - \int f'(t) \sum_{k \le t} c(k) \, dt` and
+derives convergence criteria from it. This file records the elementary properties of the partial-sum
+step function $`t \mapsto \sum_{1 \le k \le t} c k` that such arguments need, and draws further
+consequences from growth hypotheses on partial sums; those at the end of the file, for the weight
+$`1 / \log t` and for the tilted weight $`t^{1 / \log z} / \log t`, start their partial sums at
+$`k = 2`, where $`\log k > 0`.
 
-* **The step function.** It vanishes for `t < 1`, hence is `O(g)` near `0` for every `g`, and it
-  is locally integrable on `[0, ∞)`. Together with a bound `O(t ^ r)` at infinity (see
-  `Asymptotics.IsBigO.comp_natFloor_rpow`) these are the hypotheses of Mathlib's Mellin-transform
-  criteria, through which the partial-summation integral of an `L`-series is studied.
-* **Left limits.** Just to the left of `x` the integer part is `⌈x⌉₊ - 1`, so the step function
-  `y ↦ ∑_{0 < n ≤ y} f n` is eventually constant there and its left limit at `x`, in any
-  topological additive monoid, is the sum over `0 < n < x`.
-* **Bounded partial sums.** For a weight that tends to zero with integrable derivative, the
+* *The step function.* It vanishes for $`t < 1`, hence is $`O(g)` near $`0` for every $`g`, and it
+  is locally integrable on $`[0, \infty)`. Together with a bound $`O(t^r)` at infinity (see
+  {name}`Asymptotics.IsBigO.comp_natFloor_rpow`) these are the hypotheses of Mathlib's
+  Mellin-transform criteria, through which the partial-summation integral of an $`L`-series is
+  studied.
+* *Left limits.* Just to the left of $`x` the integer part is $`\lceil x\rceil_+ - 1`, so the step
+  function $`y \mapsto \sum_{0 < n \le y} f n` is eventually constant there and its left limit at
+  $`x`, in any topological additive monoid, is the sum over $`0 < n < x`.
+* *Bounded partial sums.* For a weight that tends to zero with integrable derivative, the
   norm of the weighted sum is at most the partial-sum bound times the integral of the absolute
   derivative. The weight need not be monotone.
-* **A logarithmic weight.** Mathlib's `summable_mul_of_bigO_atTop'` converts a bound on the partial
-  sums of a sequence into the convergence of a weighted series, provided the weight is
+* *A logarithmic weight.* Mathlib's {name}`summable_mul_of_bigO_atTop'` converts a bound on the
+  partial sums of a sequence into the convergence of a weighted series, provided the weight is
   differentiable and the derivative of the weight against the partial sums admits an integrable
-  majorant. This file performs that conversion once, for the weight `(t (1 + log t) ^ 3)⁻¹` and
-  partial sums growing like `t log t`. The weight is written with `1 + log t` rather than `log t`
-  so that it stays positive and smooth at `t = 1`, where Abel summation starts. Its derivative
-  against an `O(t log t)` partial sum is `O((t (1 + log t) ^ 2)⁻¹)`, which is integrable at
-  infinity by comparison with Mathlib's log-Cauchy density
-  `integrableOn_Ioi_zero_inv_mul_one_add_log_sq`.
-* **A power weight.** If the partial sums grow like `κ x`, then the partial sums weighted by
-  `n ^ τ`, for an exponent `τ > -1`, grow like `κ x ^ (τ + 1) / (τ + 1)`. This is the step that
-  moves a Tauberian conclusion for the coefficients `a n n ^ (1 - σ)` back to the coefficients
-  `a n`.
-* **The weight `1 / log t`.** If the partial sums `∑_{2 ≤ k ≤ t} c k` are `log t + O(1)`, with
-  error at most `C` on `t ≥ 2`, then `∑_{2 ≤ k ≤ x} c k / log k = log log x + B + O(1 / log x)` for
-  a constant `B`, with error at most `2 C / log x` on `x ≥ 2`. This is the partial-summation step
-  from Mertens' first theorem to his second, for the coefficients `log p / p` on the primes as for
-  the von Mangoldt coefficients `Λ(n) / n`. Writing `S(t) = log t + R(t)`, the main part `log t`
-  integrates against `1 / (t log² t)` to `log log x`, the integral of `R(t) / (t log² t)` over
-  `[2, ∞)` converges absolutely and enters `B`, and its tail beyond `x` is at most `C / log x`.
-  This estimate is stated for an arbitrary measurable `S`, so that the same argument serves the
-  partial sums over `ℕ` here and those over the prime ideals of a number field in
-  `TauCeti.NumberTheory.LFunctions.Mertens`.
-* **One-sided bounds for the weight `1 / log t`.** If the partial sums `∑_{2 ≤ k ≤ t} c k` are
-  only bounded above, by `κ log t + C`, then `∑_{2 ≤ k ≤ x} c k / log k ≤ κ log log x + O(1)`, with
-  an explicit constant and no sign condition on `c`, `κ` or `C`. The same holds for the tilted
-  weight `t ^ (1 / log z) / log t` on `2 ≤ t ≤ z`, which is the weight of Rankin's trick at the
-  exponent `1 / log z`: it is nonnegative and antitone, so Abel's inequality compares the sum with
-  that of a model sequence whose partial sums are exactly `κ log n + C`, and it exceeds `1 / log t`
-  by at most `2 / log z`.
+  majorant. This file performs that conversion once, for the weight $`(t (1 + \log t)^3)^{-1}` and
+  partial sums growing like $`t \log t`. The weight is written with $`1 + \log t` rather than
+  $`\log t` so that it stays positive and smooth at $`t = 1`, where Abel summation starts. Its
+  derivative against an $`O(t \log t)` partial sum is $`O((t (1 + \log t)^2)^{-1})`, which is
+  integrable at infinity by comparison with Mathlib's log-Cauchy density
+  {name}`integrableOn_Ioi_zero_inv_mul_one_add_log_sq`.
+* *A power weight.* If the partial sums grow like $`\kappa x`, then the partial sums weighted by
+  $`n^{\tau}`, for an exponent $`\tau > -1`, grow like $`\kappa x^{\tau + 1} / (\tau + 1)`. This is
+  the step that moves a Tauberian conclusion for the coefficients $`a n n^{1 - \sigma}` back to the
+  coefficients $`a(n)`.
+* *The weight $`1 / \log t`.* If the partial sums $`\sum_{2 \le k \le t} c k` are $`\log t + O(1)`,
+  with error at most $`C` on $`t \ge 2`, then
+  $`\sum_{2 \le k \le x} c k / \log k = \log \log x + B + O(1 / \log x)` for a constant $`B`, with
+  error at most $`2 C / \log x` on $`x \ge 2`. This is the partial-summation step from Mertens'
+  first theorem to his second, for the coefficients $`\log p / p` on the primes as for the von
+  Mangoldt coefficients $`\Lambda(n) / n`. Writing $`S(t) = \log t + R(t)`, the main part $`\log t`
+  integrates against $`1 / (t \log^2 t)` to $`\log \log x`, the integral of $`R(t) / (t \log^2 t)`
+  over $`[2, \infty)` converges absolutely and enters $`B`, and its tail beyond $`x` is at most
+  $`C / \log x`. This estimate is stated for an arbitrary measurable $`S`, so that the same argument
+  serves the partial sums over $`\mathbb{N}` here and those over the prime ideals of a number field
+  in {module -checked}`TauCeti.NumberTheory.LFunctions.Mertens`.
+* *One-sided bounds for the weight $`1 / \log t`.* If the partial sums $`\sum_{2 \le k \le t} c k`
+  are only bounded above, by $`\kappa \log t + C`, then
+  $`\sum_{2 \le k \le x} c k / \log k \le \kappa \log \log x + O(1)`, with an explicit constant and
+  no sign condition on $`c`, $`\kappa` or $`C`. The same holds for the tilted weight
+  $`t^{1 / \log z} / \log t` on $`2 \le t \le z`, which is the weight of Rankin's trick at the
+  exponent $`1 / \log z`: it is nonnegative and antitone, so Abel's inequality compares the sum with
+  that of a model sequence whose partial sums are exactly $`\kappa \log n + C`, and it exceeds
+  $`1 / \log t` by at most $`2 / \log z`.
 
 ## Main declarations
 
-* `TauCeti.sum_Icc_one_natFloor_eq_zero`: `∑_{1 ≤ k ≤ t} c k = 0` for `t < 1`.
-* `TauCeti.tendsto_sum_Ioc_floor_nhdsLT`, `TauCeti.leftLim_sum_Ioc_floor`: the left limit of
-  `y ↦ ∑_{0 < n ≤ y} f n` at `x` is the sum over `0 < n < x`.
-* `TauCeti.abs_sum_Icc_one_natFloor_le`: the trivial bound `|∑_{1 ≤ k ≤ t} c k| ≤ t` for
-  `t ≥ 0` when `|c k| ≤ 1`.
-* `TauCeti.isBigO_sum_Icc_natFloor_nhdsGT_zero`: the step function is `O(g)` as `t → 0⁺`.
-* `TauCeti.locallyIntegrableOn_sum_Icc_natFloor`: the step function is locally integrable on
-  `[0, ∞)`.
-* `TauCeti.intervalIntegrable_mul_sum_Icc`: weighted by a function locally integrable on
-  `[1, ∞)`, the step function is interval integrable between any two reals.
-* `TauCeti.exists_tendsto_sum_mul_and_norm_le`: the limit and norm bound for a decaying weight
-  with integrable derivative against bounded coefficient partial sums.
-* `TauCeti.sum_mul_eq_sub_sub_integral_mul_of_hasDerivAt`: Abel summation for weights that are
-  continuous on the closed interval and have an integrable derivative in its interior.
-* `TauCeti.summable_div_mul_one_add_log_cube`: if the partial sums `∑_{1 ≤ k ≤ t} u k` of a
-  nonnegative sequence are `O(t log t)`, then `∑ u n / (n (1 + log n) ^ 3)` converges.
-* `TauCeti.sum_Icc_rpow_mul_eq`: the exact Abel-summation identity for the weight `t ^ τ`.
-* `TauCeti.tendsto_rpow_inv_mul_sum_Icc_rpow_mul`: if `x⁻¹ ∑_{1 ≤ n ≤ x} c n → κ`, then
-  `(x ^ (τ + 1))⁻¹ ∑_{1 ≤ n ≤ x} n ^ τ c n → κ / (τ + 1)` for `τ > -1`.
-* `TauCeti.sum_Icc_div_log_eq`: the exact Abel-summation identity for the weight `1 / log t`.
-* `TauCeti.exists_abs_div_log_add_integral_sub_log_log_sub_le`: if a measurable `S` satisfies
-  `S(t) = log t + O(1)`, then `S(x) / log x + ∫_2^x S(t) / (t log² t) dt` is
-  `log log x + B + O(1 / log x)`.
-* `TauCeti.exists_abs_sum_Icc_div_log_sub_log_log_sub_le`: if `∑_{2 ≤ k ≤ t} c k = log t + O(1)`,
-  then `∑_{2 ≤ k ≤ x} c k / log k = log log x + B + O(1 / log x)`.
-* `TauCeti.sum_Icc_div_log_le_of_forall_sum_Icc_le`: the one-sided form, for a real `x ≥ 2`: if
-  `∑_{2 ≤ k ≤ t} c k ≤ κ log t + C` for all real `2 ≤ t ≤ x`, then
-  `∑_{2 ≤ k ≤ x} c k / log k ≤ κ log log x + (κ - κ log log 2 + C / log 2)`, with no sign
-  condition on `c`, `κ` or `C`.
-* `TauCeti.sum_Icc_mul_rpow_div_log_le_of_forall_sum_Icc_le`: the one-sided form for the tilted
-  weight, for a real `z ≥ 2`: if `∑_{2 ≤ k ≤ n} c k ≤ κ log n + C` for all natural `2 ≤ n ≤ z`,
-  then `∑_{2 ≤ k ≤ z} c k k ^ (1 / log z) / log k ≤ κ log log z + A` with
-  `A = κ - κ log log 2 + C / log 2 + 2 (|κ| + max C 0 / log 2)`, with no sign condition on `c`,
-  `κ` or `C`.
+* {forward}`TauCeti.sum_Icc_one_natFloor_eq_zero`: $`\sum_{1 \le k \le t} c k = 0` for $`t < 1`.
+* {forward}`TauCeti.tendsto_sum_Ioc_floor_nhdsLT`, {forward}`TauCeti.leftLim_sum_Ioc_floor`: the
+  left limit of $`y \mapsto \sum_{0 < n \le y} f n` at $`x` is the sum over $`0 < n < x`.
+* {forward}`TauCeti.abs_sum_Icc_one_natFloor_le`: the trivial bound
+  $`|\sum_{1 \le k \le t} c k| \le t` for $`t \ge 0` when $`|c k| \le 1`.
+* {forward}`TauCeti.isBigO_sum_Icc_natFloor_nhdsGT_zero`: the step function is $`O(g)` as
+  $`t \to 0^+`.
+* {forward}`TauCeti.locallyIntegrableOn_sum_Icc_natFloor`: the step function is locally integrable
+  on $`[0, \infty)`.
+* {forward}`TauCeti.intervalIntegrable_mul_sum_Icc`: weighted by a function locally integrable on
+  $`[1, \infty)`, the step function is interval integrable between any two reals.
+* {forward}`TauCeti.exists_tendsto_sum_mul_and_norm_le`: the limit and norm bound for a decaying
+  weight with integrable derivative against bounded coefficient partial sums.
+* {forward}`TauCeti.sum_mul_eq_sub_sub_integral_mul_of_hasDerivAt`: Abel summation for weights that
+  are continuous on the closed interval and have an integrable derivative in its interior.
+* {forward}`TauCeti.summable_div_mul_one_add_log_cube`: if the partial sums
+  $`\sum_{1 \le k \le t} u k` of a nonnegative sequence are $`O(t \log t)`, then
+  $`\sum u(n) / (n (1 + \log n)^3)` converges.
+* {forward}`TauCeti.sum_Icc_rpow_mul_eq`: the exact Abel-summation identity for the weight
+  $`t^{\tau}`.
+* {forward}`TauCeti.tendsto_rpow_inv_mul_sum_Icc_rpow_mul`: if
+  $`x^{-1} \sum_{1 \le n \le x} c n \to \kappa`, then
+  $`(x^{\tau + 1})^{-1} \sum_{1 \le n \le x} n^{\tau} c n \to \kappa / (\tau + 1)` for $`\tau > -1`.
+* {forward}`TauCeti.sum_Icc_div_log_eq`: the exact Abel-summation identity for the weight
+  $`1 / \log t`.
+* {forward}`TauCeti.exists_abs_div_log_add_integral_sub_log_log_sub_le`: if a measurable $`S`
+  satisfies $`S(t) = \log t + O(1)`, then $`S(x) / \log x + \int_2^x S(t) / (t \log^2 t) dt` is
+  $`\log \log x + B + O(1 / \log x)`.
+* {forward}`TauCeti.exists_abs_sum_Icc_div_log_sub_log_log_sub_le`: if
+  $`\sum_{2 \le k \le t} c k = \log t + O(1)`, then
+  $`\sum_{2 \le k \le x} c k / \log k = \log \log x + B + O(1 / \log x)`.
+* {forward}`TauCeti.sum_Icc_div_log_le_of_forall_sum_Icc_le`: the one-sided form, for a real
+  $`x \ge 2`: if $`\sum_{2 \le k \le t} c k \le \kappa \log t + C` for all real $`2 \le t \le x`,
+  then
+  $`\sum_{2 \le k \le x} c k / \log k \le \kappa \log \log x + (\kappa - \kappa \log \log 2 + C / \log 2)`,
+  with no sign condition on $`c`, $`\kappa` or $`C`.
+* {forward}`TauCeti.sum_Icc_mul_rpow_div_log_le_of_forall_sum_Icc_le`: the one-sided form for the
+  tilted weight, for a real $`z \ge 2`: if $`\sum_{2 \le k \le n} c k \le \kappa \log n + C` for all
+  natural $`2 \le n \le z`, then
+  $`\sum_{2 \le k \le z} c k k^{1 / \log z} / \log k \le \kappa \log \log z + A` with
+  $`A = \kappa - \kappa \log \log 2 + C / \log 2 + 2 (|\kappa| + \max C 0 / \log 2)`, with no sign
+  condition on $`c`, $`\kappa` or $`C`.
 
 ## References
 
-* D. Koukoulopoulos, *The Distribution of Prime Numbers*, proof of Theorem 3.4(b), pp. 40–41.
+* D. Koukoulopoulos, _The Distribution of Prime Numbers_, proof of Theorem 3.4(b), pp. 40–41.
 -/
 
 public section
@@ -126,13 +141,14 @@ variable {t : ℝ}
 
 /-! ### The partial-sum step function -/
 
-/-- The partial-sum step function `t ↦ ∑ k ∈ Icc 1 ⌊t⌋₊, c k` vanishes below `1`. -/
+/-- The partial-sum step function {lean}`fun t : ℝ ↦ ∑ k ∈ Finset.Icc 1 ⌊t⌋₊, c k` vanishes below
+$`1`. -/
 theorem sum_Icc_one_natFloor_eq_zero {M : Type*} [AddCommMonoid M] (c : ℕ → M) (ht : t < 1) :
     ∑ k ∈ Finset.Icc 1 ⌊t⌋₊, c k = 0 := by
   simp [Nat.floor_eq_zero.mpr ht]
 
-/-- The summatory function `y ↦ ∑_{0 < n ≤ y} f(n)` tends, from the left of `x`, to the sum over
-`0 < n < x`. -/
+/-- The summatory function $`y \mapsto \sum_{0 < n \le y} f(n)` tends, from the left of {lean}`x`,
+to the sum over $`0 < n < x`. -/
 theorem tendsto_sum_Ioc_floor_nhdsLT {M : Type*} [AddCommMonoid M] [TopologicalSpace M]
     (f : ℕ → M) (x : ℝ) :
     Tendsto (fun y : ℝ ↦ ∑ n ∈ Finset.Ioc 0 ⌊y⌋₊, f n) (𝓝[<] x)
@@ -141,16 +157,16 @@ theorem tendsto_sum_Ioc_floor_nhdsLT {M : Type*} [AddCommMonoid M] [TopologicalS
   exact tendsto_const_nhds.congr'
     ((Nat.eventually_floor_eq_ceil_sub_one_nhdsLT x).mono fun y hy ↦ by simp only [hy])
 
-/-- The left limit at `x` of the summatory function `y ↦ ∑_{0 < n ≤ y} f(n)` is the sum over
-`0 < n < x`. -/
+/-- The left limit at {lean}`x` of the summatory function $`y \mapsto \sum_{0 < n \le y} f(n)` is
+the sum over $`0 < n < x`. -/
 theorem leftLim_sum_Ioc_floor {M : Type*} [AddCommMonoid M] [TopologicalSpace M] [T2Space M]
     (f : ℕ → M) (x : ℝ) :
     Function.leftLim (fun y : ℝ ↦ ∑ n ∈ Finset.Ioc 0 ⌊y⌋₊, f n) x =
       ∑ n ∈ Finset.Ioc 0 ⌊x⌋₊ with ((n : ℕ) : ℝ) < x, f n :=
   leftLim_eq_of_tendsto (tendsto_sum_Ioc_floor_nhdsLT f x)
 
-/-- The trivial bound on the partial-sum step function: if `|c k| ≤ 1` for every `k`, then
-`|∑ k ∈ Icc 1 ⌊t⌋₊, c k| ≤ t` for `t ≥ 0`. -/
+/-- The trivial bound on the partial-sum step function: if $`|c k| \le 1` for every $`k`, then
+{lean}`|∑ k ∈ Icc 1 ⌊t⌋₊, c k| ≤ t` for $`t \ge 0`. -/
 theorem abs_sum_Icc_one_natFloor_le {c : ℕ → ℝ} (hc : ∀ k, |c k| ≤ 1) (ht : 0 ≤ t) :
     |∑ k ∈ Finset.Icc 1 ⌊t⌋₊, c k| ≤ t := by
   calc |∑ k ∈ Finset.Icc 1 ⌊t⌋₊, c k| ≤ ∑ k ∈ Finset.Icc 1 ⌊t⌋₊, |c k| :=
@@ -158,8 +174,8 @@ theorem abs_sum_Icc_one_natFloor_le {c : ℕ → ℝ} (hc : ∀ k, |c k| ≤ 1) 
     _ ≤ ∑ _k ∈ Finset.Icc 1 ⌊t⌋₊, (1 : ℝ) := Finset.sum_le_sum fun k _ ↦ hc k
     _ ≤ t := by simpa using Nat.floor_le ht
 
-/-- The partial-sum step function `t ↦ ∑ k ∈ Icc 1 ⌊t⌋₊, c k` vanishes near `0`, so it is `O(g)`
-as `t → 0⁺` for every `g`. -/
+/-- The partial-sum step function {lean}`fun t : ℝ ↦ ∑ k ∈ Finset.Icc 1 ⌊t⌋₊, c k` vanishes near
+$`0`, so it is $`O(g)` as $`t \to 0^+` for every {lean}`g`. -/
 theorem isBigO_sum_Icc_natFloor_nhdsGT_zero {E F : Type*} [SeminormedAddCommGroup E] [Norm F]
     (c : ℕ → E) (g : ℝ → F) :
     (fun t : ℝ ↦ ∑ k ∈ Finset.Icc 1 ⌊t⌋₊, c k) =O[𝓝[>] 0] g := by
@@ -167,14 +183,16 @@ theorem isBigO_sum_Icc_natFloor_nhdsGT_zero {E F : Type*} [SeminormedAddCommGrou
   filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with t ht
   exact (sum_Icc_one_natFloor_eq_zero c ht.2).symm
 
-/-- The partial-sum step function `t ↦ ∑ k ∈ Icc m ⌊t⌋₊, c k` is locally integrable on
-`[0, ∞)`. -/
+/-- The partial-sum step function {lean}`fun t : ℝ ↦ ∑ k ∈ Finset.Icc m ⌊t⌋₊, c k` is locally
+integrable on $`[0, \infty)`. -/
 theorem locallyIntegrableOn_sum_Icc_natFloor {𝕜 : Type*} [RCLike 𝕜] (c : ℕ → 𝕜) (m : ℕ) :
     LocallyIntegrableOn (fun t : ℝ ↦ ∑ k ∈ Finset.Icc m ⌊t⌋₊, c k) (Ici 0) := by
   simpa using locallyIntegrableOn_mul_sum_Icc c le_rfl (m := m) (locallyIntegrableOn_const 1)
 
-/-- The partial-sum step function `t ↦ ∑ k ∈ Icc 1 ⌊t⌋₊, c k`, weighted by a function locally
-integrable on `[1, ∞)`, is interval integrable between any two reals: it vanishes below `1`. -/
+/-- The partial-sum step function {lean}`fun t : ℝ ↦ ∑ k ∈ Finset.Icc 1 ⌊t⌋₊, c k`, weighted by a
+function locally integrable on $`[1, \infty)`, is interval integrable between any two reals: it
+vanishes below $`1`.
+-/
 theorem intervalIntegrable_mul_sum_Icc {𝕜 : Type*} [RCLike 𝕜] (c : ℕ → 𝕜) {f : ℝ → 𝕜}
     (hf : LocallyIntegrableOn f (Ici 1)) (a b : ℝ) :
     IntervalIntegrable (fun t ↦ f t * ∑ k ∈ Finset.Icc 1 ⌊t⌋₊, c k) volume a b := by
@@ -220,9 +238,9 @@ theorem exists_tendsto_sum_mul_and_norm_le {𝕜 : Type*} [RCLike 𝕜] {c : ℕ
 /-! ### Abel summation with interior derivatives -/
 
 open Finset in
-/-- Abel summation for arbitrary coefficients and a weight that is continuous on `[a, b]`
+/-- Abel summation for arbitrary coefficients and a weight that is continuous on $`[a, b]`
 with an integrable derivative on its interior. This version of Mathlib's
-`sum_mul_eq_sub_sub_integral_mul` allows the derivative to be singular at either endpoint. -/
+{name}`sum_mul_eq_sub_sub_integral_mul` allows the derivative to be singular at either endpoint. -/
 theorem sum_mul_eq_sub_sub_integral_mul_of_hasDerivAt {𝕜 : Type*} [RCLike 𝕜]
     (c : ℕ → 𝕜) {g g' : ℝ → 𝕜} {a b : ℝ} (hab : a ≤ b)
     (hc : ContinuousOn g (Set.Icc a b)) (hg : ∀ t ∈ Set.Ioo a b, HasDerivAt g (g' t) t)
@@ -278,11 +296,11 @@ theorem sum_mul_eq_sub_sub_integral_mul_of_hasDerivAt {𝕜 : Type*} [RCLike �
 
 /-! ### The comparison weight -/
 
-/-- The weight `(t (1 + log t) ^ 3)⁻¹` against which a partial-sum bound is summed. -/
+/-- The weight $`(t (1 + \log t)^3)^{-1}` against which a partial-sum bound is summed. -/
 private noncomputable def decayWeight (t : ℝ) : ℝ := (t * (1 + Real.log t) ^ 3)⁻¹
 
-/-- `1 + log t` is positive to the right of `exp (-1)`, so the comparison weight is positive on a
-neighbourhood of `Ici 1`. -/
+/-- $`1 + \log t` is positive to the right of $`\exp (-1)`, so the comparison weight is positive on
+a neighbourhood of {lean}`Ici 1`. -/
 private lemma one_add_log_pos (ht : Real.exp (-1) < t) : 0 < 1 + Real.log t := by
   have h := Real.log_lt_log (Real.exp_pos _) ht
   rw [Real.log_exp] at h
@@ -311,8 +329,8 @@ private lemma hasDerivAt_decayWeight (ht : Real.exp (-1) < t) :
   push_cast
   field_simp
 
-/-- On a neighbourhood of `Ici 1` the comparison weight is positive, so taking its norm changes
-nothing. -/
+/-- On a neighbourhood of {lean}`Ici 1` the comparison weight is positive, so taking its norm
+changes nothing. -/
 private lemma norm_decayWeight_eventuallyEq (ht : 1 ≤ t) :
     (fun u : ℝ ↦ ‖decayWeight u‖) =ᶠ[𝓝 t] decayWeight := by
   have hmem : t ∈ Ioi (Real.exp (-1)) := lt_of_lt_of_le exp_neg_one_lt_one ht
@@ -352,8 +370,8 @@ private lemma locallyIntegrableOn_deriv_norm_decayWeight :
 
 /-! ### The hypotheses of Abel summation -/
 
-/-- The boundedness hypothesis of Abel summation: an `O(t log t)` partial sum times the comparison
-weight is bounded, because `log t ≤ (1 + log t) ^ 3` for `t ≥ 1`. -/
+/-- The boundedness hypothesis of Abel summation: an $`O(t \log t)` partial sum times the comparison
+weight is bounded, because $`\log t \le (1 + \log t)^3` for $`t \ge 1`. -/
 private lemma decayWeight_mul_le {C S : ℝ} (ht : 1 ≤ t) (hC : 0 ≤ C)
     (hS : S ≤ C * t * Real.log t) : decayWeight t * S ≤ C := by
   have hL : (0 : ℝ) ≤ Real.log t := Real.log_nonneg ht
@@ -372,8 +390,8 @@ private lemma decayWeight_mul_le {C S : ℝ} (ht : 1 ≤ t) (hC : 0 ≤ C)
     _ ≤ C := by nlinarith
 
 /-- The majorant hypothesis of Abel summation: the derivative of the comparison weight times an
-`O(t log t)` partial sum is `O((t (1 + log t) ^ 2)⁻¹)`, because
-`log t (4 + log t) ≤ 4 (1 + log t) ^ 2`. -/
+$`O(t \log t)` partial sum is $`O((t (1 + \log t)^2)^{-1})`, because
+$`\log t (4 + \log t) \le 4 (1 + \log t)^2`. -/
 private lemma norm_deriv_decayWeight_mul_le {C S : ℝ} (ht : 1 ≤ t) (hC : 0 ≤ C) (hS0 : 0 ≤ S)
     (hS : S ≤ C * t * Real.log t) :
     ‖-(((1 + Real.log t) ^ 3 + 3 * (1 + Real.log t) ^ 2) /
@@ -413,10 +431,10 @@ private lemma norm_deriv_decayWeight_mul_le {C S : ℝ} (ht : 1 ≤ t) (hC : 0 �
 
 /-! ### The weighted series -/
 
-/-- **Abel summation turns an `O(t log t)` growth bound into a convergent series.** If the partial
-sums of a nonnegative sequence `u` satisfy `∑_{1 ≤ k ≤ t} u k = O(t log t)`, then
-`∑ u n / (n (1 + log n) ^ 3)` converges: summation by parts against the weight
-`(t (1 + log t) ^ 3)⁻¹` leaves the integrable majorant `(t (1 + log t) ^ 2)⁻¹`. -/
+/-- *Abel summation turns an $`O(t \log t)` growth bound into a convergent series.* If the partial
+sums of a nonnegative sequence {lean}`u` satisfy $`\sum_{1 \le k \le t} u k = O(t \log t)`, then
+$`\sum u(n) / (n (1 + \log n)^3)` converges: summation by parts against the weight
+$`(t (1 + \log t)^3)^{-1}` leaves the integrable majorant $`(t (1 + \log t)^2)^{-1}`. -/
 theorem summable_div_mul_one_add_log_cube {u : ℕ → ℝ} (hu : ∀ n, 0 ≤ u n)
     (hgrowth : (fun t : ℝ ↦ ∑ k ∈ Finset.Icc 1 ⌊t⌋₊, u k) =O[atTop] fun t : ℝ ↦ t * Real.log t) :
     Summable fun n : ℕ ↦ u n / (n * (1 + Real.log n) ^ 3) := by
@@ -463,8 +481,8 @@ theorem summable_div_mul_one_add_log_cube {u : ℕ → ℝ} (hu : ∀ n, 0 ≤ u
 
 /-! ### Partial sums against a power weight -/
 
-/-- Restricting a sequence to `n ≥ 1` does not change its sums over `Icc 0 m` against a weight,
-provided the weight is read from `Icc 1 m`. -/
+/-- Restricting a sequence to $`n \ge 1` does not change its sums over {lean}`Icc 0 m` against a
+weight, provided the weight is read from {lean}`Icc 1 m`. -/
 private lemma sum_Icc_zero_mul_ite (g c : ℕ → ℝ) (m : ℕ) :
     ∑ k ∈ Finset.Icc 0 m, g k * (if k = 0 then 0 else c k) =
       ∑ n ∈ Finset.Icc 1 m, g n * c n := by
@@ -473,9 +491,9 @@ private lemma sum_Icc_zero_mul_ite (g c : ℕ → ℝ) (m : ℕ) :
   have hn0 : n ≠ 0 := by have := (Finset.mem_Icc.mp hn).1; omega
   simp [hn0]
 
-/-- The Abel-summation identity `sum_mul_eq_sub_integral_mul₀` for the weight `t ^ τ`:
-`∑_{1 ≤ n ≤ x} n ^ τ c n = x ^ τ S(x) - τ ∫ t in 1..x, t ^ (τ - 1) S(t)`, where
-`S(t) = ∑_{1 ≤ n ≤ t} c n`. For `x < 1` both sides are `0`. -/
+/-- The Abel-summation identity {name}`sum_mul_eq_sub_integral_mul₀` for the weight $`t^{\tau}`:
+$`\sum_{1 \le n \le x} n^{\tau} c(n) = x^{\tau} S(x) - \tau \int_1^x t^{\tau - 1} S(t) \, dt`, where
+$`S(t) = \sum_{1 \le n \le t} c n`. For $`x < 1` both sides are $`0`. -/
 theorem sum_Icc_rpow_mul_eq (c : ℕ → ℝ) (τ : ℝ) (x : ℝ) :
     ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, (n : ℝ) ^ τ * c n =
       x ^ τ * ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, c n -
@@ -510,8 +528,8 @@ theorem sum_Icc_rpow_mul_eq (c : ℕ → ℝ) (τ : ℝ) (x : ℝ) :
   funext t
   ring
 
-/-- The partial sums of `c`, minus a linear function, are interval integrable from `1` to any
-`x`, being a step function minus a continuous function. -/
+/-- The partial sums of {lean}`c`, minus a linear function, are interval integrable from $`1` to any
+{lean}`x`, being a step function minus a continuous function. -/
 theorem intervalIntegrable_sum_Icc_sub_mul (c : ℕ → ℝ) (κ x : ℝ) :
     IntervalIntegrable (fun t : ℝ ↦ ∑ n ∈ Finset.Icc 1 ⌊t⌋₊, c n - κ * t) volume 1 x := by
   have hS_int : IntervalIntegrable (fun t : ℝ ↦ ∑ n ∈ Finset.Icc 1 ⌊t⌋₊, c n) volume 1 x := by
@@ -519,9 +537,9 @@ theorem intervalIntegrable_sum_Icc_sub_mul (c : ℕ → ℝ) (κ x : ℝ) :
       (locallyIntegrableOn_const 1) 1 x
   exact hS_int.sub ((continuous_const.mul continuous_id).intervalIntegrable 1 x)
 
-/-- The Abel-summation identity `sum_Icc_rpow_mul_eq`, with the partial sums `S t` split as
-`(S t - κ t) + κ t` inside the integral and everything divided by `x ^ (τ + 1)`. It holds for
-every exponent `τ ≠ -1`. -/
+/-- The Abel-summation identity {name}`sum_Icc_rpow_mul_eq`, with the partial sums $`S(t)` split as
+$`(S t - \kappa t) + \kappa t` inside the integral and everything divided by $`x^{\tau + 1}`. It
+holds for every exponent $`\tau \ne -1`. -/
 theorem sum_Icc_rpow_mul_eq_div_add_integral_sub_mul {c : ℕ → ℝ} {κ τ : ℝ} (hτ : τ ≠ -1)
     {x : ℝ} (hx : 1 ≤ x) :
     x⁻¹ * ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, c n -
@@ -558,10 +576,11 @@ theorem sum_Icc_rpow_mul_eq_div_add_integral_sub_mul {c : ℕ → ℝ} {κ τ : 
   field_simp
   ring
 
-/-- **Partial sums weighted by a power.** If the partial sums of `c` grow like `κ x`, that is
-`x⁻¹ ∑_{1 ≤ n ≤ x} c n → κ`, then for every exponent `τ > -1` the partial sums weighted by `n ^ τ`
-grow like `κ x ^ (τ + 1) / (τ + 1)`:
-`(x ^ (τ + 1))⁻¹ ∑_{1 ≤ n ≤ x} n ^ τ c n → κ / (τ + 1)`. No sign condition on `c` is needed. -/
+/-- *Partial sums weighted by a power.* If the partial sums of {lean}`c` grow like $`\kappa x`, that
+is $`x^{-1} \sum_{1 \le n \le x} c n \to \kappa`, then for every exponent $`\tau > -1` the partial
+sums weighted by $`n^{\tau}` grow like $`\kappa x^{\tau + 1} / (\tau + 1)`:
+$`(x^{\tau + 1})^{-1} \sum_{1 \le n \le x} n^{\tau} c n \to \kappa / (\tau + 1)`. No sign condition
+on {lean}`c` is needed. -/
 theorem tendsto_rpow_inv_mul_sum_Icc_rpow_mul {c : ℕ → ℝ} {κ τ : ℝ} (hτ : -1 < τ)
     (h : Tendsto (fun x : ℝ ↦ x⁻¹ * ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, c n) atTop (𝓝 κ)) :
     Tendsto (fun x : ℝ ↦ (x ^ (τ + 1))⁻¹ * ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, (n : ℝ) ^ τ * c n) atTop
@@ -590,9 +609,10 @@ theorem tendsto_rpow_inv_mul_sum_Icc_rpow_mul {c : ℕ → ℝ} {κ τ : ℝ} (h
   filter_upwards [eventually_ge_atTop (1 : ℝ)] with x hx
   exact sum_Icc_rpow_mul_eq_div_add_integral_sub_mul hτ.ne' hx
 
-/-! ### The weight `1 / log t` -/
+/-! ### The weight $`1 / \log t` -/
 
-/-- Restricting a sequence to `k ≥ 2` turns sums over `Icc 0 n` into sums over `Icc 2 n`. -/
+/-- Restricting a sequence to $`k \ge 2` turns sums over {lean}`Icc 0 n` into sums over
+{lean}`Icc 2 n`. -/
 private lemma sum_Icc_zero_ite_two_le (g : ℕ → ℝ) (n : ℕ) :
     ∑ k ∈ Finset.Icc 0 n, (if 2 ≤ k then g k else 0) = ∑ k ∈ Finset.Icc 2 n, g k := by
   rw [← Finset.sum_filter]
@@ -601,9 +621,9 @@ private lemma sum_Icc_zero_ite_two_le (g : ℕ → ℝ) (n : ℕ) :
   simp only [Finset.mem_filter, Finset.mem_Icc]
   omega
 
-/-- The Abel-summation identity `sum_mul_eq_sub_integral_mul₁` for the weight `1 / log t`:
-`∑_{2 ≤ k ≤ x} c k / log k = S(x) / log x + ∫_2^x S(t) / (t log² t) dt`, where
-`S(t) = ∑_{2 ≤ k ≤ t} c k`. For `x < 2` both sides are `0`. -/
+/-- The Abel-summation identity {name}`sum_mul_eq_sub_integral_mul₁` for the weight $`1 / \log t`:
+$`\sum_{2 \le k \le x} c k / \log k = S(x) / \log x + \int_2^x S(t) / (t \log^2 t) dt`, where
+$`S(t) = \sum_{2 \le k \le t} c k`. For $`x < 2` both sides are $`0`. -/
 theorem sum_Icc_div_log_eq (c : ℕ → ℝ) (x : ℝ) :
     ∑ k ∈ Finset.Icc 2 ⌊x⌋₊, c k / Real.log k =
       (∑ k ∈ Finset.Icc 2 ⌊x⌋₊, c k) / Real.log x +
@@ -626,9 +646,9 @@ theorem sum_Icc_div_log_eq (c : ℕ → ℝ) (x : ℝ) :
   · refine setIntegral_congr_fun measurableSet_Ioc fun t _ ↦ ?_
     ring
 
-/-- If `S` differs from `log t` by at most `C` for `t ≥ 2`, then the error weighted by
-`1 / (t log² t)` is integrable on `(a, ∞)` for `a ≥ 2`, and its integral there is at most
-`C / log a`. -/
+/-- If {lean}`S` differs from $`\log t` by at most {lean}`C` for $`t \ge 2`, then the error weighted
+by $`1 / (t \log^2 t)` is integrable on $`(a, \infty)` for $`a \ge 2`, and its integral there is at
+most $`C / \log a`. -/
 private lemma integrableOn_Ioi_sub_log_mul {S : ℝ → ℝ} {C a : ℝ} (hS : Measurable S)
     (h : ∀ t : ℝ, 2 ≤ t → |S t - Real.log t| ≤ C) (ha : 2 ≤ a) :
     IntegrableOn (fun t ↦ (S t - Real.log t) * (t⁻¹ / Real.log t ^ 2)) (Ioi a) ∧
@@ -648,12 +668,14 @@ private lemma integrableOn_Ioi_sub_log_mul {S : ℝ → ℝ} {C a : ℝ} (hS : M
     ← Real.norm_eq_abs]
   exact norm_integral_le_of_norm_le ((integrableOn_inv_div_log_sq_Ioi ha1).const_mul C) hle
 
-/-- **The right-hand side of partial summation against `1 / log`.** If a measurable `S` differs
-from `log t` by at most `C` for every `t ≥ 2`, then there is a constant `B` with
-`|S(x) / log x + ∫_2^x S(t) / (t log² t) dt - log log x - B| ≤ 2 C / log x` for every `x ≥ 2`.
-When `S` is the partial-sum function of a sequence `c`, the left-hand expression is
-`∑_{2 ≤ k ≤ x} c k / log k` by Abel summation (`sum_Icc_div_log_eq` over `ℕ`,
-`primeSummatory_div_log_eq_div_log_add_integral` over the prime ideals of a number field). -/
+/-- *The right-hand side of partial summation against $`1 / \log`.* If a measurable {lean}`S`
+differs from $`\log t` by at most {lean}`C` for every $`t \ge 2`, then there is a constant $`B` with
+$`|S(x) / \log x + \int_2^x S(t) / (t \log^2 t) dt - \log \log x - B| \le 2 C / \log x` for every
+$`x \ge 2`. When {lean}`S` is the partial-sum function of a sequence $`c`, the left-hand expression
+is $`\sum_{2 \le k \le x} c k / \log k` by Abel summation ({name}`sum_Icc_div_log_eq` over
+$`\mathbb{N}`,
+{name (scope := "TauCeti.NumberTheory.ArithmeticDirichletSeries.AbelSummation")}`TauCeti.primeSummatory_div_log_eq_div_log_add_integral`
+over the prime ideals of a number field). -/
 theorem exists_abs_div_log_add_integral_sub_log_log_sub_le {S : ℝ → ℝ} {C : ℝ}
     (hS : Measurable S) (h : ∀ t : ℝ, 2 ≤ t → |S t - Real.log t| ≤ C) :
     ∃ B, ∀ x : ℝ, 2 ≤ x →
@@ -690,10 +712,11 @@ theorem exists_abs_div_log_add_integral_sub_log_log_sub_le {S : ℝ → ℝ} {C 
     _ ≤ |S x / Real.log x - 1| + |∫ t in Ioi x, R t| := abs_sub _ _
     _ ≤ 2 * C / Real.log x := by rw [mul_div_assoc]; linarith [(hRint hx).2]
 
-/-- **Partial sums weighted by `1 / log`.** If the partial sums `∑_{2 ≤ k ≤ t} c k` differ from
-`log t` by at most `C` for every `t ≥ 2`, then there is a constant `B` with
-`|∑_{2 ≤ k ≤ x} c k / log k - log log x - B| ≤ 2 C / log x` for every `x ≥ 2`. Applied to the
-coefficients `log p / p` on the primes, this turns Mertens' first theorem into his second. -/
+/-- *Partial sums weighted by $`1 / \log`.* If the partial sums $`\sum_{2 \le k \le t} c k` differ
+from $`\log t` by at most {lean}`C` for every $`t \ge 2`, then there is a constant $`B` with
+$`|\sum_{2 \le k \le x} c k / \log k - \log \log x - B| \le 2 C / \log x` for every $`x \ge 2`.
+Applied to the coefficients $`\log p / p` on the primes, this turns Mertens' first theorem into his
+second. -/
 theorem exists_abs_sum_Icc_div_log_sub_log_log_sub_le {c : ℕ → ℝ} {C : ℝ}
     (h : ∀ t : ℝ, 2 ≤ t → |∑ k ∈ Finset.Icc 2 ⌊t⌋₊, c k - Real.log t| ≤ C) :
     ∃ B, ∀ x : ℝ, 2 ≤ x →
@@ -704,10 +727,11 @@ theorem exists_abs_sum_Icc_div_log_sub_log_log_sub_le {c : ℕ → ℝ} {C : ℝ
     ((measurable_from_nat (f := fun n ↦ ∑ k ∈ Finset.Icc 2 n, c k)).comp Nat.measurable_floor) h
   exact ⟨B, fun x hx ↦ by simpa only [← sum_Icc_div_log_eq] using hB x hx⟩
 
-/-- **A one-sided bound for partial sums weighted by `1 / log`.** If `x ≥ 2` and the partial sums
-`∑_{2 ≤ k ≤ t} c k` are at most `κ log t + C` for every real `2 ≤ t ≤ x`, then
-`∑_{2 ≤ k ≤ x} c k / log k ≤ κ log log x + (κ - κ log log 2 + C / log 2)`. No sign condition on
-`c`, `κ` or `C` and no lower bound on the partial sums is needed. -/
+/-- *A one-sided bound for partial sums weighted by $`1 / \log`.* If $`x \ge 2` and the partial sums
+$`\sum_{2 \le k \le t} c k` are at most $`\kappa \log t + C` for every real $`2 \le t \le x`, then
+$`\sum_{2 \le k \le x} c k / \log k \le \kappa \log \log x + (\kappa - \kappa \log \log 2 + C / \log 2)`.
+No sign condition on {lean}`c`, {lean}`κ` or {lean}`C` and no lower bound on the partial sums is
+needed. -/
 theorem sum_Icc_div_log_le_of_forall_sum_Icc_le {c : ℕ → ℝ} {κ C x : ℝ} (hx : 2 ≤ x)
     (h : ∀ t : ℝ, 2 ≤ t → t ≤ x → ∑ k ∈ Finset.Icc 2 ⌊t⌋₊, c k ≤ κ * Real.log t + C) :
     ∑ k ∈ Finset.Icc 2 ⌊x⌋₊, c k / Real.log k ≤
@@ -758,9 +782,9 @@ theorem sum_Icc_div_log_le_of_forall_sum_Icc_le {c : ℕ → ℝ} {κ C x : ℝ}
   rw [sum_Icc_div_log_eq, div_eq_mul_inv C]
   linarith
 
-/-! ### The tilted weight `t ^ (1 / log z) / log t` -/
+/-! ### The tilted weight $`t^{1 / \log z} / \log t` -/
 
-/-- For `1 < t ≤ z`, the tilted weight exceeds `1 / log t` by at most `2 / log z`. -/
+/-- For $`1 < t \le z`, the tilted weight exceeds $`1 / \log t` by at most $`2 / \log z`. -/
 private theorem rpow_inv_log_div_log_sub_mem {t z : ℝ} (ht : 1 < t) (htz : t ≤ z) :
     0 ≤ t ^ (1 / Real.log z) / Real.log t - 1 / Real.log t ∧
       t ^ (1 / Real.log z) / Real.log t - 1 / Real.log t ≤ 2 / Real.log z := by
@@ -780,8 +804,8 @@ private theorem rpow_inv_log_div_log_sub_mem {t z : ℝ} (ht : 1 < t) (htz : t �
         (le_abs_self _).trans hpow
     _ = 2 / Real.log z * Real.log t := by ring
 
-/-- The sequence with partial sums `a log n + b` from `2`: its value at `2` is `a log 2 + b` and
-its value at `k ≥ 3` is `a (log k - log (k - 1))`. -/
+/-- The sequence with partial sums $`a \log n + b` from $`2`: its value at $`2` is
+{lean}`a * Real.log 2 + b` and its value at $`k \ge 3` is $`a(\log k - \log(k - 1))`. -/
 private noncomputable def logModel (a b : ℝ) (k : ℕ) : ℝ :=
   if k = 2 then a * Real.log 2 + b else a * (Real.log k - Real.log ((k - 1 : ℕ) : ℝ))
 
@@ -794,8 +818,8 @@ private theorem sum_Icc_logModel (a b : ℝ) {n : ℕ} (hn : 2 ≤ n) :
       Nat.add_sub_cancel]
     ring
 
-/-- The model with parameters `max a 0` and `max b 0` is nonnegative and dominates the model with
-parameters `a` and `b`. -/
+/-- The model with parameters {lean}`max a 0` and {lean}`max b 0` is nonnegative and dominates the
+model with parameters {lean}`a` and {lean}`b`. -/
 private theorem logModel_le_logModel_max (a b : ℝ) (k : ℕ) :
     0 ≤ logModel (max a 0) (max b 0) k ∧ logModel a b k ≤ logModel (max a 0) (max b 0) k := by
   have hl2 : 0 ≤ Real.log 2 := Real.log_nonneg one_le_two
@@ -811,9 +835,9 @@ private theorem logModel_le_logModel_max (a b : ℝ) (k : ℕ) :
       add_le_add (mul_le_mul_of_nonneg_right (le_max_left a 0) hl2) (le_max_left b 0)⟩
   · exact ⟨mul_nonneg (le_max_right a 0) hΔ, mul_le_mul_of_nonneg_right (le_max_left a 0) hΔ⟩
 
-/-- The model sequence weighted by `1 / log`: for `z ≥ 2`,
-`∑_{2 ≤ k ≤ z} logModel κ C k / log k ≤ κ log log z + B` with
-`B = κ - κ log log 2 + (C + max (-κ) 0 * log (3 / 2)) / log 2`. -/
+/-- The model sequence weighted by $`1 / \log`: for $`z \ge 2`,
+$`\sum_{2 \le k \le z} \operatorname{logModel}(\kappa, C, k) / \log k \le \kappa \log \log z + B`
+with $`B = \kappa - \kappa \log \log 2 + (C + \max(-\kappa, 0) \log(3 / 2)) / \log 2`. -/
 private theorem sum_Icc_logModel_div_log_le {κ C z : ℝ} (hz : 2 ≤ z) :
     ∑ k ∈ Finset.Icc 2 ⌊z⌋₊, logModel κ C k / Real.log k ≤
       κ * Real.log (Real.log z) + (κ - κ * Real.log (Real.log 2) +
@@ -832,9 +856,9 @@ private theorem sum_Icc_logModel_div_log_le {κ C z : ℝ} (hz : 2 ≤ z) :
   nlinarith [mul_le_mul_of_nonneg_right (le_max_left (-κ) 0) hδ0,
     mul_le_mul_of_nonneg_left hδ (le_max_right (-κ) 0)]
 
-/-- The model sequence weighted by the excess of the tilted weight over `1 / log`:
-`∑_{2 ≤ k ≤ z} logModel κ C k (k ^ (1 / log z) / log k - 1 / log k) ≤
-2 (max κ 0 + max C 0 / log 2)`. -/
+/-- The model sequence weighted by the excess of the tilted weight over $`1 / \log`:
+$`\sum_{2 \le k \le z} \operatorname{logModel}(\kappa, C, k) (k^{1 / \log z} / \log k - 1 / \log k) \le 2 (\max(\kappa, 0) + \max(C, 0) / \log 2)`.
+-/
 private theorem sum_Icc_logModel_mul_sub_le (κ C z : ℝ) :
     ∑ k ∈ Finset.Icc 2 ⌊z⌋₊, logModel κ C k *
         ((k : ℝ) ^ (1 / Real.log z) / Real.log k - 1 / Real.log k) ≤
@@ -873,9 +897,9 @@ private theorem sum_Icc_logModel_mul_sub_le (κ C z : ℝ) :
       (Real.log_le_log two_pos hz)
   linarith
 
-/-- **Abel's inequality for the tilted weight.** If the partial sums of `c` from `2` are at most
-those of `d` up to `N ≤ z`, then the same holds after weighting both by
-`k ^ (1 / log z) / log k`, which is nonnegative and antitone on `[2, z]`. -/
+/-- *Abel's inequality for the tilted weight.* If the partial sums of {lean}`c` from $`2` are at
+most those of {lean}`d` up to $`N \le z`, then the same holds after weighting both by
+$`k^{1 / \log z} / \log k`, which is nonnegative and antitone on $`[2, z]`. -/
 private theorem sum_Icc_mul_rpow_div_log_le_sum_Icc_mul {c d : ℕ → ℝ} {z : ℝ} {N : ℕ}
     (hN : (N : ℝ) ≤ z)
     (h : ∀ n : ℕ, 2 ≤ n → n ≤ N → ∑ k ∈ Finset.Icc 2 n, c k ≤ ∑ k ∈ Finset.Icc 2 n, d k) :
@@ -906,11 +930,12 @@ private theorem sum_Icc_mul_rpow_div_log_le_sum_Icc_mul {c d : ℕ → ℝ} {z :
   rw [hshift, hshift]
   simpa only [smul_eq_mul, mul_comm] using key
 
-/-- **A one-sided bound for partial sums with the tilted weight.** If `z ≥ 2` and the partial
-sums `∑_{2 ≤ k ≤ n} c k` are at most `κ log n + C` for every natural number `2 ≤ n ≤ z`, then
-`∑_{2 ≤ k ≤ z} c k k ^ (1 / log z) / log k ≤ κ log log z + A`, where
-`A = κ - κ log log 2 + C / log 2 + 2 (|κ| + max C 0 / log 2)`. No sign condition on `c`, `κ` or
-`C` and no lower bound on the partial sums is needed. -/
+/-- *A one-sided bound for partial sums with the tilted weight.* If $`z \ge 2` and the partial sums
+$`\sum_{2 \le k \le n} c k` are at most $`\kappa \log n + C` for every natural number
+$`2 \le n \le z`, then
+$`\sum_{2 \le k \le z} c k k^{1 / \log z} / \log k \le \kappa \log \log z + A`, where
+$`A = \kappa - \kappa \log \log 2 + C / \log 2 + 2 (|\kappa| + \max C 0 / \log 2)`. No sign
+condition on {lean}`c`, {lean}`κ` or {lean}`C` and no lower bound on the partial sums is needed. -/
 theorem sum_Icc_mul_rpow_div_log_le_of_forall_sum_Icc_le {c : ℕ → ℝ} {κ C z : ℝ} (hz : 2 ≤ z)
     (h : ∀ n : ℕ, 2 ≤ n → (n : ℝ) ≤ z → ∑ k ∈ Finset.Icc 2 n, c k ≤ κ * Real.log n + C) :
     ∑ k ∈ Finset.Icc 2 ⌊z⌋₊, c k * ((k : ℝ) ^ (1 / Real.log z) / Real.log k) ≤

@@ -10,39 +10,44 @@ public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic
 public import TauCeti.NumberTheory.BinaryQuadraticForm.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 import TauCeti.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The binary form of a quadratic map in a basis
 
-Let `Q` be a quadratic map on a module `M` over a commutative ring `R`, and let `e` be a basis of
-`M` indexed by `Fin 2`. Then `Q(x e₀ + y e₁) = a x² + b x y + c y²` with `a = Q(e₀)`, `c = Q(e₁)`
-and `b` the polar form `Q(e₀ + e₁) - Q(e₀) - Q(e₁)`. This binary quadratic form is
-`QuadraticMap.toBinaryQuadraticForm Q e`. No hypothesis on `2` is needed, since the middle
-coefficient is the polar form and not twice an associated bilinear form.
+Let $`Q` be a quadratic map on a module $`M` over a commutative ring $`R`, and let $`e` be a basis
+of $`M` indexed by {lean}`Fin 2`. Then $`Q(x e_0 + y e_1) = a x^2 + b x y + c y^2` with
+$`a = Q(e_0)`, $`c = Q(e_1)` and $`b` the polar form $`Q(e_0 + e_1) - Q(e_0) - Q(e_1)`. This binary
+quadratic form is {forward}`QuadraticMap.toBinaryQuadraticForm` applied to $`Q` and $`e`. No
+hypothesis on $`2` is needed, since the middle coefficient is the polar form and not twice an
+associated bilinear form.
 
-Writing a linear automorphism of `M` as its matrix in `e` identifies the special orthogonal group
-of `Q` with the stabilizer in `SL(2, R)` of this binary form under the action `γ • f = f ∘ γ⁻¹`
-(`QuadraticMap.specialOrthogonalGroupEquivStabilizer`). Combined with the description of the
-automorphs of a binary form by norm-one elements of a quadratic order
-(`TauCeti.BinaryQuadraticForm.stabilizerEquivUnitary`), this computes the special orthogonal
-group of `Q` whenever its binary form is read from an integral form whose coefficients generate
-the unit ideal of `R`, and `2` is not a zero divisor in `R`. The first identification alone holds
-over any commutative ring.
+Writing a linear automorphism of $`M` as its matrix in $`e` identifies the special orthogonal group
+of $`Q` with the stabilizer in $`\operatorname{SL}(2, R)` of this binary form under the action
+$`\gamma \cdot f = f \circ \gamma^{-1}`
+({forward}`QuadraticMap.specialOrthogonalGroupEquivStabilizer`). Combined with the description of
+the automorphs of a binary form by norm-one elements of a quadratic order
+({name (scope := "TauCeti.NumberTheory.BinaryQuadraticForm.Stabilizer")}`TauCeti.BinaryQuadraticForm.stabilizerEquivUnitary`),
+this computes the special orthogonal group of $`Q` whenever its binary form is read from an integral
+form whose coefficients generate the unit ideal of $`R`, and $`2` is not a zero divisor in $`R`. The
+first identification alone holds over any commutative ring.
 
 ## Main definitions
 
-* `QuadraticMap.toBinaryQuadraticForm`: the binary quadratic form of `Q` in a basis indexed by
-  `Fin 2`.
-* `TauCeti.BinaryQuadraticForm.toQuadraticMap`: the quadratic map given by evaluating a binary
-  form in the standard coordinates.
-* `QuadraticMap.specialOrthogonalGroupEquivStabilizer`: `SO(Q)` is the stabilizer of this form
-  in `SL(2, R)`.
+* {forward}`QuadraticMap.toBinaryQuadraticForm`: the binary quadratic form of $`Q` in a basis
+  indexed by {lean}`Fin 2`.
+* {forward}`TauCeti.BinaryQuadraticForm.toQuadraticMap`: the quadratic map given by evaluating a
+  binary form in the standard coordinates.
+* {forward}`QuadraticMap.specialOrthogonalGroupEquivStabilizer`: $`\operatorname{SO}(Q)` is the
+  stabilizer of this form in $`\operatorname{SL}(2, R)`.
 
 ## Main results
 
-* `QuadraticMap.eval_toBinaryQuadraticForm`: the binary form evaluates `Q` in coordinates.
-* `QuadraticMap.toLin_equiv_mem_orthogonalGroup_iff`: a matrix of determinant one is the matrix
-  of an isometry exactly when it fixes the binary form.
+* {forward}`QuadraticMap.eval_toBinaryQuadraticForm`: the binary form evaluates $`Q` in coordinates.
+* {forward}`QuadraticMap.toLin_equiv_mem_orthogonalGroup_iff`: a matrix of determinant one is the
+  matrix of an isometry exactly when it fixes the binary form.
 -/
 
 public section
@@ -72,9 +77,9 @@ namespace QuadraticMap
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 variable (Q : QuadraticMap R M R) (e : Basis (Fin 2) R M)
 
-/-- The binary quadratic form `Q(e₀) x² + B(e₀, e₁) x y + Q(e₁) y²` of `Q` in a basis `e` of a
-rank-two module, where `B` is the polar form of `Q`. Its value at `(x, y)` is `Q(x e₀ + y e₁)`
-(`QuadraticMap.eval_toBinaryQuadraticForm`). -/
+/-- The binary quadratic form $`Q(e_0) x^2 + B(e_0, e_1) x y + Q(e_1) y^2` of {lean}`Q` in a basis
+{lean}`e` of a rank-two module, where $`B` is the polar form of {lean}`Q`. Its value at $`(x, y)` is
+$`Q(x e_0 + y e_1)` ({forward}`QuadraticMap.eval_toBinaryQuadraticForm`). -/
 noncomputable def toBinaryQuadraticForm : TauCeti.BinaryQuadraticForm R :=
   ⟨Q (e 0), polar Q (e 0) (e 1), Q (e 1)⟩
 
@@ -87,7 +92,8 @@ theorem toBinaryQuadraticForm_b : (Q.toBinaryQuadraticForm e).b = polar Q (e 0) 
 @[simp]
 theorem toBinaryQuadraticForm_c : (Q.toBinaryQuadraticForm e).c = Q (e 1) := (rfl)
 
-/-- The binary form of `Q` in `e` evaluates `Q` in the coordinates of `e`. -/
+/-- The binary form of {lean}`Q` in {lean}`e` evaluates {lean}`Q` in the coordinates of {lean}`e`.
+-/
 @[simp]
 theorem eval_toBinaryQuadraticForm (x y : R) :
     (Q.toBinaryQuadraticForm e).eval x y = Q (x • e 0 + y • e 1) := by
@@ -97,9 +103,9 @@ theorem eval_toBinaryQuadraticForm (x y : R) :
   simp only [smul_eq_mul]
   ring
 
-/-- **Isometries of a rank-two module are automorphs of its binary form.** A matrix `γ` of
-determinant one is the matrix in `e` of an isometry of `Q` exactly when it fixes the binary form of
-`Q` in `e`. -/
+/-- *Isometries of a rank-two module are automorphs of its binary form.* A matrix {lean}`γ` of
+determinant one is the matrix in {lean}`e` of an isometry of {lean}`Q` exactly when it fixes the
+binary form of {lean}`Q` in {lean}`e`. -/
 theorem toLin_equiv_mem_orthogonalGroup_iff (γ : SL(2, R)) :
     (SpecialLinearGroup.toLin_equiv e γ : M ≃ₗ[R] M) ∈ TauCeti.QuadraticMap.orthogonalGroup Q ↔
       γ ∈ stabilizer SL(2, R) (Q.toBinaryQuadraticForm e) := by
@@ -131,9 +137,9 @@ theorem toLin_equiv_mem_orthogonalGroup_iff (γ : SL(2, R)) :
       ← eval_toBinaryQuadraticForm,
       ← TauCeti.BinaryQuadraticForm.eval_smul_apply γ (Q.toBinaryQuadraticForm e) x y, h]
 
-/-- **The special orthogonal group of a rank-two module.** Writing a proper isometry of `Q` as its
-matrix in a basis `e` identifies the special orthogonal group of `Q` with the stabilizer in
-`SL(2, R)` of the binary form of `Q` in `e`. -/
+/-- *The special orthogonal group of a rank-two module.* Writing a proper isometry of {lean}`Q` as
+its matrix in a basis {lean}`e` identifies the special orthogonal group of {lean}`Q` with the
+stabilizer in $`\operatorname{SL}(2, R)` of the binary form of {lean}`Q` in {lean}`e`. -/
 noncomputable def specialOrthogonalGroupEquivStabilizer :
     TauCeti.QuadraticMap.specialOrthogonalGroup Q ≃*
       stabilizer SL(2, R) (Q.toBinaryQuadraticForm e) where
@@ -158,7 +164,7 @@ noncomputable def specialOrthogonalGroupEquivStabilizer :
     refine congrArg _ (Subtype.ext ?_)
     rw [_root_.SpecialLinearGroup.coe_mul]
 
-/-- The automorph attached to a proper isometry is its matrix in `e`. -/
+/-- The automorph attached to a proper isometry is its matrix in {lean}`e`. -/
 @[simp]
 theorem coe_specialOrthogonalGroupEquivStabilizer_apply
     (g : TauCeti.QuadraticMap.specialOrthogonalGroup Q) :
@@ -166,7 +172,8 @@ theorem coe_specialOrthogonalGroupEquivStabilizer_apply
       LinearMap.toMatrix e e (g : M ≃ₗ[R] M).toLinearMap :=
   SpecialLinearGroup.toLin_equiv.symm_toLinearMap_eq e _
 
-/-- The proper isometry attached to an automorph `γ` is the linear map with matrix `γ` in `e`. -/
+/-- The proper isometry attached to an automorph {lean}`γ` is the linear map with matrix {lean}`γ`
+in {lean}`e`. -/
 @[simp]
 theorem coe_specialOrthogonalGroupEquivStabilizer_symm_apply
     (γ : stabilizer SL(2, R) (Q.toBinaryQuadraticForm e)) :

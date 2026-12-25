@@ -7,32 +7,37 @@ module
 
 public import Mathlib.NumberTheory.ArithmeticFunction.Defs
 import TauCeti.Data.Nat.Factorization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Casts, zero divisors and supports of arithmetic functions
 
-Mathlib's `ArithmeticFunction.natCoe_one` and `ArithmeticFunction.natCoe_mul` say that the cast
-`ArithmeticFunction ℕ → ArithmeticFunction R` into a semiring preserves the Dirichlet unit and
-Dirichlet convolution. This file adds the consequence for convolution powers. It also shows that
-over a semiring without zero divisors, arithmetic functions have no zero divisors either: if `m`
-and `n` are the least indices at which `f` and `g` do not vanish, then `(f * g)(m n) = f(m) g(n)`.
-Finally, Dirichlet convolution keeps the support in a set of indices closed under multiplication,
-such as the numbers coprime to a given one.
+Mathlib's {name}`ArithmeticFunction.natCoe_one` and {name}`ArithmeticFunction.natCoe_mul` say that
+the cast $`\operatorname{ArithmeticFunction}(\mathbb{N}) \to \operatorname{ArithmeticFunction}(R)`
+into a semiring preserves the Dirichlet unit and Dirichlet convolution. This file adds the
+consequence for convolution powers. It also shows that over a semiring without zero divisors,
+arithmetic functions have no zero divisors either: if $`m` and $`n` are the least indices at which
+$`f` and $`g` do not vanish, then $`(f * g)(m n) = f(m)\, g(n)`. Finally, Dirichlet convolution
+keeps the support in a set of indices closed under multiplication, such as the numbers coprime to a
+given one.
 
 ## Main results
 
-* `ArithmeticFunction.natCoe_pow`: the cast `ArithmeticFunction ℕ → ArithmeticFunction R`
-  commutes with convolution powers.
-* `ArithmeticFunction.instNoZeroDivisors`: arithmetic functions over a semiring without zero
-  divisors have no zero divisors.
-* `ArithmeticFunction.support_mul_subset`: if `F` and `G` are supported on a set of indices closed
-  under multiplication, so is `F * G`.
-* `ArithmeticFunction.IsMultiplicative.of_factorization_prod`: an arithmetic function that is a
-  product of local factors over the factorization of each `n ≠ 0` is multiplicative.
+* {forward}`ArithmeticFunction.natCoe_pow`: the cast
+  $`\operatorname{ArithmeticFunction}(\mathbb{N}) \to \operatorname{ArithmeticFunction}(R)` commutes
+  with convolution powers.
+* {forward}`ArithmeticFunction.instNoZeroDivisors`: arithmetic functions over a semiring without
+  zero divisors have no zero divisors.
+* {forward}`ArithmeticFunction.support_mul_subset`: if $`F` and $`G` are supported on a set of
+  indices closed under multiplication, so is $`F \cdot G`.
+* {forward}`ArithmeticFunction.IsMultiplicative.of_factorization_prod`: an arithmetic function that
+  is a product of local factors over the factorization of each $`n \ne 0` is multiplicative.
 
 ## References
 
-* T. M. Apostol, *Introduction to analytic number theory*, Chapter 2, for the
+* T. M. Apostol, _Introduction to analytic number theory_, Chapter 2, for the
   ring of arithmetic functions.
 -/
 
@@ -42,7 +47,8 @@ open Finset
 
 namespace ArithmeticFunction
 
-/-- The cast of an `ℕ`-valued arithmetic function commutes with Dirichlet-convolution powers. -/
+/-- The cast of an $`\mathbb{N}`-valued arithmetic function commutes with Dirichlet-convolution
+powers. -/
 @[simp, norm_cast]
 theorem natCoe_pow {R : Type*} [Semiring R] (f : ArithmeticFunction ℕ) (k : ℕ) :
     (↑(f ^ k) : ArithmeticFunction R) = (f : ArithmeticFunction R) ^ k := by
@@ -50,10 +56,10 @@ theorem natCoe_pow {R : Type*} [Semiring R] (f : ArithmeticFunction ℕ) (k : �
   | zero => rw [pow_zero, pow_zero, natCoe_one]
   | succ k ih => rw [pow_succ, pow_succ, natCoe_mul, ih]
 
-/-- **Arithmetic functions over a semiring without zero divisors have no zero divisors.** If `f`
-and `g` are nonzero and `m`, `n` are the least indices with `f m ≠ 0` and `g n ≠ 0`, then
-`(f * g)(m n) = f(m) g(n) ≠ 0`, since every other factorization `m n = a b` has `a < m` or
-`b < n`. -/
+/-- *Arithmetic functions over a semiring without zero divisors have no zero divisors.* If $`f`
+and $`g` are nonzero and $`m`, $`n` are the least indices with $`f m \ne 0` and $`g n \ne 0`, then
+$`(f * g)(m n) = f(m)\, g(n) \ne 0`, since every other factorization $`m n = a b` has $`a < m` or
+$`b < n`. -/
 instance instNoZeroDivisors {R : Type*} [Semiring R] [NoZeroDivisors R] :
     NoZeroDivisors (ArithmeticFunction R) where
   eq_zero_or_eq_zero_of_mul_eq_zero {f g} h := by
@@ -86,9 +92,9 @@ instance instNoZeroDivisors {R : Type*} [Semiring R] [NoZeroDivisors R] :
       rw [Nat.mul_left_cancel (Nat.pos_of_ne_zero hm0) hab.1]
     · exact fun h ↦ absurd (Nat.mem_divisorsAntidiagonal.mpr ⟨rfl, mul_ne_zero hm0 hn0⟩) h
 
-/-- **Dirichlet convolution keeps supports closed under multiplication.** If `F` and `G` are
-supported on a set `T` of indices closed under multiplication, so is `F * G`: a nonzero value
-`(F * G)(n)` has a nonzero summand `F(d) G(e)` with `d e = n`. -/
+/-- *Dirichlet convolution keeps supports closed under multiplication.* If {lean}`F` and {lean}`G`
+are supported on a set {lean}`T` of indices closed under multiplication, so is $`F \cdot G`: a
+nonzero value $`(F \cdot G)(n)` has a nonzero summand $`F(d)\, G(e)` with $`d e = n`. -/
 theorem support_mul_subset {R : Type*} [Semiring R] {T : Set ℕ}
     (hT : ∀ a ∈ T, ∀ b ∈ T, a * b ∈ T) {F G : ArithmeticFunction R}
     (hF : Function.support F ⊆ T) (hG : Function.support G ⊆ T) :
@@ -98,8 +104,9 @@ theorem support_mul_subset {R : Type*} [Semiring R] {T : Set ℕ}
   rw [← (Nat.mem_divisorsAntidiagonal.mp hde).1]
   exact hT d (hF (left_ne_zero_of_mul hne)) e (hG (right_ne_zero_of_mul hne))
 
-/-- **A product of local factors over the factorization is multiplicative**: if
-`f n = ∏ p ∈ n.primeFactors, g p (v_p(n))` for each `n ≠ 0`, then `f` is multiplicative. -/
+/-- *A product of local factors over the factorization is multiplicative*: if
+$`f(n) = \prod_{p \in \operatorname{primeFactors}(n)} g(p, v_p(n))` for each $`n \ne 0`, then
+{lean}`f` is multiplicative. -/
 theorem IsMultiplicative.of_factorization_prod {R : Type*} [CommMonoidWithZero R]
     {f : ArithmeticFunction R} (g : ℕ → ℕ → R)
     (hf : ∀ n, n ≠ 0 → f n = n.factorization.prod g) : f.IsMultiplicative := by

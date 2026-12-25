@@ -7,43 +7,48 @@ module
 
 public import TauCeti.NumberTheory.ArithmeticProbability.Divisibility
 public import Mathlib.Algebra.GCDMonoid.FinsetLemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed moments of centered divisibility indicators
 
-For `m : ℕ` put `N = m + 1` and let `μ_N = empiricalMeasure (· + 1) m` be the uniform probability
-measure on `{1, …, N}`. For a modulus `p` write `u_p = 1 / p` and
-`f_p(n) = 1_{p ∣ n} - u_p` for the centered divisibility indicator. This file computes the
-*mixed moments* `∫ ∏ p ∈ P, f_p(n) ^ α p ∂μ_N` of a finite set `P` of moduli, with arbitrary
-natural exponents `α`, and compares them with the independent Bernoulli model, in which the
-events `p ∣ n` are independent of probability `u_p`. In that model the centered indicator `f_p`
-has `e`-th moment
+For $`m : \mathbb{N}` put $`N = m + 1` and let
+$`\mu_N = \operatorname{empiricalMeasure}(\cdot + 1, m)` be the uniform probability measure on
+$`\{1, \ldots, N\}`. For a modulus $`p` write $`u_p = 1 / p` and $`f_p(n) = 1_{p \mid n} - u_p` for
+the centered divisibility indicator. This file computes the _mixed moments_
+$`\int \prod_{p \in P} f_p(n)^{\alpha(p)} \, d\mu_N` of a finite set $`P` of moduli, with arbitrary
+natural exponents $`\alpha`, and compares them with the independent Bernoulli model, in which the
+events $`p \mid n` are independent of probability $`u_p`. In that model the centered indicator
+$`f_p` has $`e`-th moment
 
-  `ν_p(e) = u_p (1 - u_p) ^ e + (1 - u_p) (-u_p) ^ e`,
+  $`\nu_p(e) = u_p (1 - u_p)^e + (1 - u_p) (-u_p)^e`,
 
-so the model value of the mixed moment is `∏ p ∈ P, ν_p(α p)`.
+so the model value of the mixed moment is $`\prod_{p \in P} \nu_p(\alpha(p))`.
 
-Write `v_p = (-u_p) ^ α p` and `w_p = (1 - u_p) ^ α p - (-u_p) ^ α p`, so that
-`f_p(n) ^ α p = v_p + w_p 1_{p ∣ n}` at every `n`.
+Write $`v_p = (-u_p)^{\alpha} p` and $`w_p = (1 - u_p)^{\alpha} p - (-u_p)^{\alpha} p`, so that
+$`f_p(n)^{\alpha} p = v_p + w_p 1_{p \mid n}` at every $`n`.
 
-* For every finite `P` the mixed moment is exactly
-  `∑ D ⊆ P, (∏ p ∈ D, w_p) (∏ p ∈ P \ D, v_p) ⌊N / lcm D⌋ / N`
-  (`integral_empiricalMeasure_add_one_prod_centered_dvd_pow`).
-* For pairwise coprime `P`, for instance a set of primes, it differs from `∏ p ∈ P, ν_p(α p)` by
-  at most `(∏ p ∈ P, (|w_p| + |v_p|) - ∏ p ∈ P, |v_p|) / N`, and, when moreover `1 ∉ P`, by at
-  most `(3 / 2) ^ |P| / N`, uniformly in the exponents.
-* For pairwise coprime `P`, over a complete period, when every member of `P` divides `N`, it
-  equals `∏ p ∈ P, ν_p(α p)`.
+* For every finite $`P` the mixed moment is exactly
+  $`\sum_{D \subseteq P} \left(\prod_{p \in D} w_p\right) \left(\prod_{p \in P \setminus D} v_p\right) \lfloor N / \operatorname{lcm} D \rfloor / N`
+  ({forward (full := TauCeti.Probability.integral_empiricalMeasure_add_one_prod_centered_dvd_pow)}`integral_empiricalMeasure_add_one_prod_centered_dvd_pow`).
+* For pairwise coprime $`P`, for instance a set of primes, it differs from
+  $`\prod_{p \in P} \nu_p(\alpha(p))` by at most
+  $`\left(\prod_{p \in P} (|w_p| + |v_p|) - \prod_{p \in P} |v_p|\right) / N`, and, when moreover
+  $`1 \notin P`, by at most $`(3 / 2)^{|P|} / N`, uniformly in the exponents.
+* For pairwise coprime $`P`, over a complete period, when every member of $`P` divides $`N`, it
+  equals $`\prod_{p \in P} \nu_p(\alpha(p))`.
 
-Repeated coordinates must be merged into exponents before comparing: `f_2 ^ 2` has average `1 / 4`
-for every `N`, while the product of two copies of the model mean `ν_2(1) = 0` is `0`. No
-independence is assumed: for `N = 5` the mixed moment of `f_2 f_3` is `-1 / 15`, not the model
-value `0`. These comparisons are the input to the method of moments for sums of divisibility
+Repeated coordinates must be merged into exponents before comparing: $`f_2^2` has average $`1 / 4`
+for every $`N`, while the product of two copies of the model mean $`\nu_2(1) = 0` is $`0`. No
+independence is assumed: for $`N = 5` the mixed moment of $`f_2 f_3` is $`-1 / 15`, not the model
+value $`0`. These comparisons are the input to the method of moments for sums of divisibility
 indicators, as in the Erdős–Kac theorem.
 
 ## References
 
-* A. Granville and K. Soundararajan, *Sieving and the Erdős–Kac theorem*, in Equidistribution in
+* A. Granville and K. Soundararajan, _Sieving and the Erdős–Kac theorem_, in Equidistribution in
   Number Theory, An Introduction, Springer (2007), 15–27, proof of Proposition 2.
 -/
 
@@ -64,7 +69,7 @@ private lemma centered_dvd_pow_eq (p n e : ℕ) :
         (-(p : ℝ)⁻¹) ^ e := by
   split_ifs <;> ring
 
-/-- A product of powers of centered divisibility indicators, expanded over the subsets `D` of
+/-- A product of powers of centered divisibility indicators, expanded over the subsets $`D` of
 moduli whose indicators are kept. -/
 private lemma prod_centered_dvd_pow_eq_sum (P : Finset ℕ) (α : ℕ → ℕ) (n : ℕ) :
     ∏ p ∈ P, ((if p ∣ n then 1 else 0) - (p : ℝ)⁻¹) ^ α p =
@@ -76,10 +81,11 @@ private lemma prod_centered_dvd_pow_eq_sum (P : Finset ℕ) (α : ℕ → ℕ) (
   simp only [Finset.lcm_dvd_iff, id]
   ring
 
-/-- Under the uniform probability measure on `{1, …, N}`, the mixed moment
-`∫ ∏ p ∈ P, (1_{p ∣ n} - 1 / p) ^ α p` of the centered divisibility indicators of a finite set `P`
-is `∑ D ⊆ P, (∏ p ∈ D, w_p) (∏ p ∈ P \ D, v_p) ⌊N / lcm D⌋ / N`, where
-`v_p = (-1 / p) ^ α p` and `w_p = (1 - 1 / p) ^ α p - (-1 / p) ^ α p`. -/
+/-- Under the uniform probability measure on $`\{1, \ldots, N\}`, the mixed moment
+$`\int \prod_{p \in P} (1_{p \mid n} - 1 / p)^{\alpha(p)}` of the centered divisibility indicators
+of a finite set {lean}`P` is
+$`\sum_{D \subseteq P} \left(\prod_{p \in D} w_p\right) \left(\prod_{p \in P \setminus D} v_p\right) \lfloor N / \operatorname{lcm} D \rfloor / N`,
+where $`v_p = (-1 / p)^{\alpha} p` and $`w_p = (1 - 1 / p)^{\alpha} p - (-1 / p)^{\alpha} p`. -/
 theorem integral_empiricalMeasure_add_one_prod_centered_dvd_pow (m : ℕ) (P : Finset ℕ)
     (α : ℕ → ℕ) :
     ∫ n, ∏ p ∈ P, ((if p ∣ n then 1 else 0) - (p : ℝ)⁻¹) ^ α p
@@ -95,8 +101,9 @@ theorem integral_empiricalMeasure_add_one_prod_centered_dvd_pow (m : ℕ) (P : F
 
 /-! ### Comparison with the Bernoulli model -/
 
-/-- For pairwise coprime `P`, the model value `∏ p ∈ P, ν_p(α p)` of a mixed moment, expanded over
-the subsets `D` of `P` with the reciprocal of `lcm D` in place of its divisibility frequency. -/
+/-- For pairwise coprime {lean}`P`, the model value $`\prod_{p \in P} \nu_p(\alpha(p))` of a mixed
+moment, expanded over the subsets $`D` of {lean}`P` with the reciprocal of $`\operatorname{lcm} D`
+in place of its divisibility frequency. -/
 private lemma prod_centered_moment_eq_sum {P : Finset ℕ} (hP : (P : Set ℕ).Pairwise Nat.Coprime)
     (α : ℕ → ℕ) :
     ∏ p ∈ P, ((p : ℝ)⁻¹ * (1 - (p : ℝ)⁻¹) ^ α p + (1 - (p : ℝ)⁻¹) * (-(p : ℝ)⁻¹) ^ α p) =
@@ -113,9 +120,9 @@ private lemma prod_centered_moment_eq_sum {P : Finset ℕ} (hP : (P : Set ℕ).P
   simp only [id]
   ring
 
-/-- For pairwise coprime `P`, the deviation of a mixed moment from its model value is the sum of
-the counting errors of the events `lcm D ∣ n`, `D ⊆ P`, weighted by the coefficients of the
-expansion. -/
+/-- For pairwise coprime {lean}`P`, the deviation of a mixed moment from its model value is the sum
+of the counting errors of the events $`\operatorname{lcm} D \mid n`, $`D \subseteq P`, weighted by
+the coefficients of the expansion. -/
 private lemma integral_empiricalMeasure_add_one_prod_centered_dvd_pow_sub_prod_eq_sum
     {P : Finset ℕ} (hP : (P : Set ℕ).Pairwise Nat.Coprime) (m : ℕ) (α : ℕ → ℕ) :
     ∫ n, ∏ p ∈ P, ((if p ∣ n then 1 else 0) - (p : ℝ)⁻¹) ^ α p
@@ -129,12 +136,12 @@ private lemma integral_empiricalMeasure_add_one_prod_centered_dvd_pow_sub_prod_e
     ← sum_sub_distrib]
   simp_rw [mul_sub, empiricalMeasure_add_one_real_dvd]
 
-/-- For a finite pairwise coprime set `P`, for instance a set of primes, the mixed moment
-`∫ ∏ p ∈ P, (1_{p ∣ n} - 1 / p) ^ α p` under the uniform probability measure on `{1, …, N}`
-differs from the Bernoulli model value `∏ p ∈ P, ν_p(α p)`, where
-`ν_p(e) = (1 / p) (1 - 1 / p) ^ e + (1 - 1 / p) (-1 / p) ^ e`, by at most
-`(∏ p ∈ P, (|w_p| + |v_p|) - ∏ p ∈ P, |v_p|) / N`, where `v_p = (-1 / p) ^ α p` and
-`w_p = (1 - 1 / p) ^ α p - (-1 / p) ^ α p`. -/
+/-- For a finite pairwise coprime set {lean}`P`, for instance a set of primes, the mixed moment
+$`\int \prod_{p \in P} (1_{p \mid n} - 1 / p)^{\alpha(p)}` under the uniform probability measure on
+$`\{1, \ldots, N\}` differs from the Bernoulli model value $`\prod_{p \in P} \nu_p(\alpha(p))`,
+where $`\nu_p(e) = (1 / p) (1 - 1 / p)^e + (1 - 1 / p) (-1 / p)^e`, by at most
+$`\left(\prod_{p \in P} (|w_p| + |v_p|) - \prod_{p \in P} |v_p|\right) / N`, where
+$`v_p = (-1 / p)^{\alpha} p` and $`w_p = (1 - 1 / p)^{\alpha} p - (-1 / p)^{\alpha} p`. -/
 theorem abs_integral_empiricalMeasure_add_one_prod_centered_dvd_pow_sub_prod_le_prod_sub_prod
     {P : Finset ℕ} (hP : (P : Set ℕ).Pairwise Nat.Coprime) (m : ℕ) (α : ℕ → ℕ) :
     |∫ n, ∏ p ∈ P, ((if p ∣ n then 1 else 0) - (p : ℝ)⁻¹) ^ α p
@@ -156,10 +163,12 @@ theorem abs_integral_empiricalMeasure_add_one_prod_centered_dvd_pow_sub_prod_le_
   gcongr
   exact abs_empiricalMeasure_add_one_real_dvd_sub_inv_le m _
 
-/-- For a finite pairwise coprime set `P` not containing `1`, for instance a set of primes, the
-mixed moment `∫ ∏ p ∈ P, (1_{p ∣ n} - 1 / p) ^ α p` under the uniform probability measure on
-`{1, …, N}` is within `(3 / 2) ^ |P| / N` of the Bernoulli model value `∏ p ∈ P, ν_p(α p)`, where
-`ν_p(e) = (1 / p) (1 - 1 / p) ^ e + (1 - 1 / p) (-1 / p) ^ e`, for all natural exponents `α`. -/
+/-- For a finite pairwise coprime set {lean}`P` not containing $`1`, for instance a set of primes,
+the mixed moment $`\int \prod_{p \in P} (1_{p \mid n} - 1 / p)^{\alpha(p)}` under the uniform
+probability measure on $`\{1, \ldots, N\}` is within $`(3 / 2)^{|P|} / N` of the Bernoulli model
+value $`\prod_{p \in P} \nu_p(\alpha(p))`, where
+$`\nu_p(e) = (1 / p) (1 - 1 / p)^e + (1 - 1 / p) (-1 / p)^e`, for all natural exponents {lean}`α`.
+-/
 theorem abs_integral_empiricalMeasure_add_one_prod_centered_dvd_pow_sub_prod_le {P : Finset ℕ}
     (hP : (P : Set ℕ).Pairwise Nat.Coprime) (h1 : 1 ∉ P) (m : ℕ) (α : ℕ → ℕ) :
     |∫ n, ∏ p ∈ P, ((if p ∣ n then 1 else 0) - (p : ℝ)⁻¹) ^ α p
@@ -195,10 +204,11 @@ theorem abs_integral_empiricalMeasure_add_one_prod_centered_dvd_pow_sub_prod_le 
   have h₂ := pow_le_of_le_one h1u (by linarith) h0
   linarith
 
-/-- Over a complete period, when every member of a finite pairwise coprime set `P` divides `N`,
-the mixed moment `∫ ∏ p ∈ P, (1_{p ∣ n} - 1 / p) ^ α p` under the uniform probability measure on
-`{1, …, N}` is exactly the Bernoulli model value `∏ p ∈ P, ν_p(α p)`, where
-`ν_p(e) = (1 / p) (1 - 1 / p) ^ e + (1 - 1 / p) (-1 / p) ^ e`. -/
+/-- Over a complete period, when every member of a finite pairwise coprime set {lean}`P` divides
+$`N`, the mixed moment $`\int \prod_{p \in P} (1_{p \mid n} - 1 / p)^{\alpha(p)}` under the uniform
+probability measure on $`\{1, \ldots, N\}` is exactly the Bernoulli model value
+$`\prod_{p \in P} \nu_p(\alpha(p))`, where
+$`\nu_p(e) = (1 / p) (1 - 1 / p)^e + (1 - 1 / p) (-1 / p)^e`. -/
 theorem integral_empiricalMeasure_add_one_prod_centered_dvd_pow_of_dvd {P : Finset ℕ}
     (hP : (P : Set ℕ).Pairwise Nat.Coprime) {m : ℕ} (hm : ∀ p ∈ P, p ∣ m + 1) (α : ℕ → ℕ) :
     ∫ n, ∏ p ∈ P, ((if p ∣ n then 1 else 0) - (p : ℝ)⁻¹) ^ α p

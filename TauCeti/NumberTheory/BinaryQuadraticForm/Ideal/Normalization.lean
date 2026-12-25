@@ -13,6 +13,8 @@ import TauCeti.Data.Rat.PrimitiveDenominator
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Normalizing quadratic-order ideals to form ideals
 
@@ -23,7 +25,7 @@ normalization supplies the inverse direction of the binary form/ideal correspond
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7, Theorem 7.7.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7, Theorem 7.7.
 -/
 
 public section
@@ -66,8 +68,8 @@ private theorem fractionalIdeal_eq_of_generators (D : ℤ) [Fact (¬ IsSquare D)
     linear_combination -(m : QuadraticAlgebra ℚ (D : ℚ) 0) * ht_a -
       (n : QuadraticAlgebra ℚ (D : ℚ) 0) * ht_gen
 
-/-- A rational axis normalization of a lattice: after rescaling the second generator to `τ`,
-the quadratic relation of `τ` has a positive primitive integral denominator `a`. -/
+/-- A rational axis normalization of a lattice: after rescaling the second generator to $`\tau`,
+the quadratic relation of $`\tau` has a positive primitive integral denominator {name}`a`. -/
 private theorem exists_primitive_relation_of_axis (D : ℤ) [Fact (¬ IsSquare D)] (q : ℚ)
     (β : QuadraticAlgebra ℚ (D : ℚ) 0) (hq : 0 < q) (hβ : 0 < β.im) :
     ∃ (τ : QuadraticAlgebra ℚ (D : ℚ) 0) (a b e : ℤ), 0 < τ.im ∧
@@ -100,8 +102,8 @@ private theorem exists_primitive_relation_of_axis (D : ℤ) [Fact (¬ IsSquare D
   rw [hτrel]
   linear_combination τ * hbK + heK
 
-/-- Properness of the ideal forces the imaginary coordinate of the normalized generator `τ`
-to satisfy `a * τ.im = 1 / 2`. -/
+/-- Properness of the ideal forces the imaginary coordinate of the normalized generator {lean}`τ`
+to satisfy {lean}`a * τ.im = 1 / 2`. -/
 private theorem mul_im_eq_half_of_proper (D : ℤ) [Fact (¬ IsSquare D)]
     (hD : D % 4 = 0 ∨ D % 4 = 1)
     (I : FractionalIdeal (nonZeroDivisors (QuadraticOrder.numberFieldOrder D hD).toSubalgebra)

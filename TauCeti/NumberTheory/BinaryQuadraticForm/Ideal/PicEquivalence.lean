@@ -7,18 +7,22 @@ module
 
 public import TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.Class
 public import TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.Normalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive definite proper classes and the Picard group
 
-Normalization expresses an invertible ideal as a positive rational multiple of the
-ideal of a primitive form with positive leading coefficient. At negative discriminant
-this gives a positive definite form. The principal factor vanishes in the Picard group,
-so `posDefProperClassToPic` is surjective. Its injectivity then gives the equivalence.
+Normalization expresses an invertible ideal as a positive rational multiple of the ideal of a
+primitive form with positive leading coefficient. At negative discriminant this gives a positive
+definite form. The principal factor vanishes in the Picard group, so
+{forward_lean (ns := TauCeti.BinaryQuadraticForm)}`posDefProperClassToPic` is surjective. Its
+injectivity then gives the equivalence.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7, Theorem 7.7.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7, Theorem 7.7.
 -/
 
 public section
@@ -31,7 +35,7 @@ namespace TauCeti.BinaryQuadraticForm
 
 open GlobalNumberFields
 
-/-- Every Picard class of the order of discriminant `-n` has a primitive positive
+/-- Every Picard class of the order of discriminant $`-n` has a primitive positive
 definite form representative. -/
 theorem posDefProperClassToPic_surjective (n : ℕ) [NeZero n]
     (hn : (-n : ℤ) % 4 = 0 ∨ (-n : ℤ) % 4 = 1) :
@@ -50,8 +54,8 @@ theorem posDefProperClassToPic_surjective (n : ℕ) [NeZero n]
   rw [posDefProperClassToPic_mk, picClass_def]
   exact hmap.symm.trans hIc
 
-/-- Proper classes of primitive positive definite forms of discriminant `-n` are in
-bijection with the Picard group of the quadratic order of discriminant `-n`. -/
+/-- Proper classes of primitive positive definite forms of discriminant $`-n` are in
+bijection with the Picard group of the quadratic order of discriminant $`-n`. -/
 def posDefProperClassEquivPic (n : ℕ) [NeZero n]
     (hn : (-n : ℤ) % 4 = 0 ∨ (-n : ℤ) % 4 = 1) :
     PosDefProperClass n ≃ @Pic (QuadraticAlgebra ℚ (-((n : ℤ) : ℚ)) 0)

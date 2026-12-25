@@ -17,16 +17,18 @@ import TauCeti.GroupTheory.Perm.Inversion
 import TauCeti.LinearAlgebra.Matrix.Trace.Alternating
 import TauCeti.LinearAlgebra.Matrix.Trace.Basic
 
+set_option doc.verso true
+
 /-!
 # The relative trace representative of the Borel class
 
 The representative in Burgos Gil, Proposition 9.25, is the alternated trace of the ordered
-product of the Hermitian sums `X + Xᴴ`, multiplied by
-`(-1)^k k! / (2k + 1)!`. Its degree is `2k + 1`, and its weight is `k + 1`.
+product of the Hermitian sums $`X + X^{\mathsf{H}}`, multiplied by
+$`(-1)^k k! / (2k + 1)!`. Its degree is $`2k + 1`, and its weight is $`k + 1`.
 
 ## References
 
-* J. I. Burgos Gil, *The Regulators of Beilinson and Borel*, CRM Monograph 15 (2002),
+* J. I. Burgos Gil, _The Regulators of Beilinson and Borel_, CRM Monograph 15 (2002),
   §9.7, Proposition 9.25, p. 87.
 -/
 
@@ -50,7 +52,7 @@ omit [Fintype ι] [DecidableEq ι] in
 @[simp]
 private theorem hermitianSum_apply (X : Matrix ι ι ℂ) : hermitianSum ι X = X + Xᴴ := by rfl
 
-/-- The relative Borel trace form of weight `k + 1`, with the suspended Chern normalization
+/-- The relative Borel trace form of weight $`k + 1`, with the suspended Chern normalization
 of Burgos Gil, Proposition 9.25. -/
 def borelRelativeForm (k : ℕ) : Matrix ι ι ℂ [⋀^Fin (2 * k + 1)]→ₗ[ℝ] ℂ :=
   (((-1 : ℝ) ^ k * k.factorial / (2 * k + 1).factorial) •
@@ -78,7 +80,7 @@ private theorem hermitianSum_lie {Y : Matrix ι ι ℂ} (hY : Y ∈ unitaryLieAl
     Matrix.conjTranspose_mul, mem_unitaryLieAlgebra_iff.mp hY]
   noncomm_ring
 
-/-- Complex conjugation multiplies the relative form by the Tate sign `(-1)^k`. -/
+/-- Complex conjugation multiplies the relative form by the Tate sign $`(-1)^k`. -/
 theorem star_borelRelativeForm (k : ℕ) (v : Fin (2 * k + 1) → Matrix ι ι ℂ) :
     star (borelRelativeForm ι k v) = (-1 : ℝ) ^ k • borelRelativeForm ι k v := by
   have hsign : Equiv.Perm.sign (Fin.revPerm : Equiv.Perm (Fin (2 * k + 1))) =
@@ -95,7 +97,7 @@ theorem star_borelRelativeForm (k : ℕ) (v : Fin (2 * k + 1) → Matrix ι ι �
   simp only [Units.smul_def, Units.val_pow_eq_pow_val, Units.coe_neg_one,
     ← Int.cast_smul_eq_zsmul ℝ, Int.cast_pow, Int.cast_neg, Int.cast_one]
 
-/-- Every value lies in the exact real Tate line `(2πi)^k ℝ`. -/
+/-- Every value lies in the exact real Tate line $`(2\pi i)^k \mathbb{R}`. -/
 theorem borelRelativeForm_mem_tateLine (k : ℕ) (v : Fin (2 * k + 1) → Matrix ι ι ℂ) :
     borelRelativeForm ι k v ∈ Complex.realTateLine k := by
   rw [Complex.mem_realTateLine_iff_conj_eq]
@@ -140,7 +142,8 @@ theorem lie_borelRelativeCochain (k : ℕ) {Y : Matrix ι ι ℂ}
   simp only [hupdate, Matrix.sum_alternatingTrace_update_lie, smul_zero]
 
 /-- The exact Borel cochain belongs to the relative Chevalley–Eilenberg cochains of
-`(𝔤𝔩(ℂ), 𝔲)`, with both horizontality and infinitesimal invariance proved. -/
+$`(\mathfrak{gl}(\mathbb{C}), \mathfrak{u})`, with both horizontality and infinitesimal invariance
+proved. -/
 theorem borelRelativeCochain_mem (k : ℕ) :
     borelRelativeCochain ι k ∈ LieModule.Cohomology.relativeCochains ℝ
       (TrivialLieModule ℝ (Matrix ι ι ℂ) (Complex.realTateLine k))
@@ -282,8 +285,9 @@ theorem borelRelativeCochain_fromBlocks_zero (κ : Type*) [Fintype κ] [Decidabl
   apply Subtype.ext
   simpa only [borelRelativeCochain_apply] using borelRelativeForm_fromBlocks_zero ι κ k v
 
-/-- The relative Chevalley–Eilenberg complex of the real Lie algebra of `GL(ℂ)` and its unitary
-subgroup, with the trivial coefficient module `ℝ(k)`. -/
+/-- The relative Chevalley–Eilenberg complex of the real Lie algebra of
+$`\operatorname{GL}(\mathbb{C})` and its unitary subgroup, with the trivial coefficient module
+$`\mathbb{R}(k)`. -/
 abbrev borelRelativeComplex (k : ℕ) : CochainComplex (ModuleCat ℝ) ℕ :=
   equivariantRelativeCochainComplex ℝ
     (TrivialLieModule ℝ (Matrix ι ι ℂ) (Complex.realTateLine k))
@@ -295,7 +299,7 @@ private theorem borelRelativeComplex_d (k : ℕ) :
   rw [cochainSubcomplex_d_succ]
   exact Subtype.ext ((coe_cochainSubcomplexD _ _ _).trans (d_borelRelativeCochain ι k))
 
-/-- The normalized weight `k + 1` Borel representative as a cycle of the unitary-equivariant
+/-- The normalized weight $`k + 1` Borel representative as a cycle of the unitary-equivariant
 relative Chevalley–Eilenberg complex. -/
 def borelRelativeCocycle (k : ℕ) : (borelRelativeComplex ι k).cycles (2 * k + 1) :=
   (borelRelativeComplex ι k).moduleCatCyclesMk
@@ -312,7 +316,7 @@ theorem iCycles_borelRelativeCocycle (k : ℕ) :
     (n := 2 * k + 1) ⟨borelRelativeCochain ι k, borelRelativeCochain_mem_equivariant ι k⟩
     _ (CochainComplex.next ℕ _) (borelRelativeComplex_d ι k)
 
-/-- The weight `k + 1` relative Borel class with Tate coefficients, represented by the
+/-- The weight $`k + 1` relative Borel class with Tate coefficients, represented by the
 normalized trace cocycle. -/
 def borelRelativeClass (k : ℕ) : (borelRelativeComplex ι k).homology (2 * k + 1) :=
   (borelRelativeComplex ι k).homologyπ _ (borelRelativeCocycle ι k)

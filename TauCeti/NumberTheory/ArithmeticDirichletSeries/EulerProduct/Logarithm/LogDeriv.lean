@@ -9,50 +9,53 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logari
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logarithm.Deriv
 
 import Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic derivative of an ideal Euler product
 
-Where the Dirichlet series indexed by the nonzero ideals converges absolutely, the `L`-series of
-the norm coefficients of a `TauCeti.EulerProductData` is the unrestricted product of its local
-Euler factors, by `TauCeti.EulerProductData.hasProd_eulerFactor`.  A *finite* product has for
-logarithmic derivative the sum of the logarithmic derivatives of its factors.  This file proves
-that the same holds for the infinite product: at every point strictly to the right of the
-ideal-indexed abscissa of absolute convergence at which no local factor vanishes,
-`logDeriv` of the `L`-series is the sum over the height-one primes of `logDeriv` of the local
-factors.  Each summand is the negative quotient of a log-weighted prime-power series by its local
-factor, by
-`TauCeti.EulerProductData.logDeriv_eulerFactor_eq`.
+Where the Dirichlet series indexed by the nonzero ideals converges absolutely, the $`L`-series of
+the norm coefficients of a {name}`TauCeti.EulerProductData` is the unrestricted product of its local
+Euler factors, by {name}`TauCeti.EulerProductData.hasProd_eulerFactor`. A _finite_ product has for
+logarithmic derivative the sum of the logarithmic derivatives of its factors. This file proves that
+the same holds for the infinite product: at every point strictly to the right of the ideal-indexed
+abscissa of absolute convergence at which no local factor vanishes, {name}`logDeriv` of the
+$`L`-series is the sum over the height-one primes of {name}`logDeriv` of the local factors. Each
+summand is the negative quotient of a log-weighted prime-power series by its local factor, by
+{name}`TauCeti.EulerProductData.logDeriv_eulerFactor_eq`.
 
-Differentiating an infinite product is not a formal consequence of the pointwise product formula:
-it needs the convergence to be locally uniform, and that is what absolute convergence at a real
-point `σ` further left supplies.  On the half-plane `Re z > σ` the deviation of the local factor at
-`P` from `1` is bounded, uniformly in `z`, by the prime-power tail
-`∑_{e ≥ 1} ‖D(P ^ e)‖ N(P) ^ (-e σ)`, and those tails are summable over the primes.  That majorant
-is exactly what `Summable.hasProdLocallyUniformlyOn_one_add` asks for, so the partial Euler
-products converge to the `L`-series locally uniformly on the half-plane, and
-`Complex.logDeriv_tendsto` carries their logarithmic derivatives to that of the limit.  The
+Differentiating an infinite product is not a formal consequence of the pointwise product formula: it
+needs the convergence to be locally uniform, and that is what absolute convergence at a real point
+$`\sigma` further left supplies. On the half-plane $`\operatorname{Re} z > \sigma` the deviation of
+the local factor at $`P` from $`1` is bounded, uniformly in $`z`, by the prime-power tail
+$`\sum_{e \ge 1} \|D(P^e)\| N(P)^{-e \sigma}`, and those tails are summable over the primes. That
+majorant is exactly what {name}`Summable.hasProdLocallyUniformlyOn_one_add` asks for, so the partial
+Euler products converge to the $`L`-series locally uniformly on the half-plane, and
+{name}`Complex.logDeriv_tendsto` carries their logarithmic derivatives to that of the limit. The
 logarithmic derivative of a partial product is the corresponding finite sum, by
-`logDeriv_fun_prod`, so the limit is the asserted infinite sum.
+{name}`logDeriv_fun_prod`, so the limit is the asserted infinite sum.
 
 The nonvanishing hypothesis is stated on the local factors, as for the logarithm itself in
-`TauCeti/NumberTheory/ArithmeticDirichletSeries/EulerProduct/Logarithm/Data.lean`; by
-`TauCeti.EulerProductData.LSeries_eq_zero_iff_exists_eulerFactor_eq_zero` it is equivalent to
-nonvanishing of the `L`-series, and for a completely multiplicative weight it is automatic.
+{module}`TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logarithm.Data`; by
+{name}`TauCeti.EulerProductData.LSeries_eq_zero_iff_exists_eulerFactor_eq_zero` it is equivalent to
+nonvanishing of the $`L`-series, and for a completely multiplicative weight it is automatic.
 
 ## Main results
 
-* `TauCeti.EulerProductData.hasSum_logDeriv_eulerFactor` and
-  `TauCeti.EulerProductData.logDeriv_LSeries_eq_tsum_logDeriv_eulerFactor`: the logarithmic
-  derivative of the `L`-series is the sum of the local logarithmic derivatives.
-* `TauCeti.MultiplicativeIdealWeight.hasSum_logDeriv_eulerFactor` and
-  `TauCeti.MultiplicativeIdealWeight.logDeriv_LSeries_eq_tsum_logDeriv_eulerFactor`: the same for a
-  completely multiplicative weight, where absolute convergence alone supplies the nonvanishing.
+* {forward}`TauCeti.EulerProductData.hasSum_logDeriv_eulerFactor` and
+  {forward}`TauCeti.EulerProductData.logDeriv_LSeries_eq_tsum_logDeriv_eulerFactor`: the logarithmic
+  derivative of the $`L`-series is the sum of the local logarithmic derivatives.
+* {forward}`TauCeti.MultiplicativeIdealWeight.hasSum_logDeriv_eulerFactor` and
+  {forward}`TauCeti.MultiplicativeIdealWeight.logDeriv_LSeries_eq_tsum_logDeriv_eulerFactor`: the
+  same for a completely multiplicative weight, where absolute convergence alone supplies the
+  nonvanishing.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII.
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapter II.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapter II.
 -/
 
 public section
@@ -71,11 +74,11 @@ open IdealArithmeticFunction
 
 variable (D : EulerProductData K)
 
-/-- **The logarithmic derivative of an ideal Euler product is the sum of the local logarithmic
-derivatives.**  Strictly to the right of the ideal-indexed abscissa of absolute convergence, and at
+/-- *The logarithmic derivative of an ideal Euler product is the sum of the local logarithmic
+derivatives.*  Strictly to the right of the ideal-indexed abscissa of absolute convergence, and at
 a point where no local Euler factor vanishes, the family of logarithmic derivatives of the local
 factors is summable over the height-one primes, with sum the logarithmic derivative of the
-`L`-series of the norm coefficients. -/
+$`L`-series of the norm coefficients. -/
 theorem hasSum_logDeriv_eulerFactor {s : ℂ}
     (hs : idealAbscissaOfAbsConv K D.toIdealArithmeticFunction < s.re)
     (hne : ∀ P : HeightOneSpectrum (𝓞 K), D.eulerFactor P s ≠ 0) :
@@ -137,8 +140,8 @@ theorem hasSum_logDeriv_eulerFactor {s : ℂ}
   rw [HasSum]
   exact key.congr fun t ↦ logDeriv_fun_prod (fun P _ ↦ hne P) fun P _ ↦ hdiffF P s hsU
 
-/-- **The logarithmic derivative of an ideal Euler product, as a sum over the primes.**  The
-`tsum` form of `TauCeti.EulerProductData.hasSum_logDeriv_eulerFactor`. -/
+/-- *The logarithmic derivative of an ideal Euler product, as a sum over the primes.*  The
+{name}`tsum` form of {name}`TauCeti.EulerProductData.hasSum_logDeriv_eulerFactor`. -/
 theorem logDeriv_LSeries_eq_tsum_logDeriv_eulerFactor {s : ℂ}
     (hs : idealAbscissaOfAbsConv K D.toIdealArithmeticFunction < s.re)
     (hne : ∀ P : HeightOneSpectrum (𝓞 K), D.eulerFactor P s ≠ 0) :
@@ -152,9 +155,9 @@ namespace MultiplicativeIdealWeight
 
 open IdealArithmeticFunction
 
-/-- **The logarithmic derivative of the Euler product of a completely multiplicative weight.**  A
-degree-one weight has local factors `(1 - χ(P) N(P) ^ (-s))⁻¹`, which absolute convergence already
-keeps away from `0`, so no nonvanishing hypothesis is needed here. -/
+/-- *The logarithmic derivative of the Euler product of a completely multiplicative weight.* A
+degree-one weight has local factors $`(1 - \chi(P) N(P)^{-s})^{-1}`, which absolute convergence
+already keeps away from $`0`, so no nonvanishing hypothesis is needed here. -/
 theorem hasSum_logDeriv_eulerFactor (χ : MultiplicativeIdealWeight K) {s : ℂ}
     (hs : idealAbscissaOfAbsConv K χ.toIdealArithmeticFunction < s.re) :
     HasSum (fun P : HeightOneSpectrum (𝓞 K) ↦
@@ -175,9 +178,9 @@ theorem hasSum_logDeriv_eulerFactor (χ : MultiplicativeIdealWeight K) {s : ℂ}
     (EulerProductData.ofMultiplicativeIdealWeight χ).hasSum_logDeriv_eulerFactor
       (by simpa only [hcoe] using hs) hne
 
-/-- **The logarithmic derivative of a completely multiplicative Euler product, as a sum over the
-primes.**  The `tsum` form of
-`TauCeti.MultiplicativeIdealWeight.hasSum_logDeriv_eulerFactor`. -/
+/-- *The logarithmic derivative of a completely multiplicative Euler product, as a sum over the
+primes.*  The {name}`tsum` form of
+{name}`TauCeti.MultiplicativeIdealWeight.hasSum_logDeriv_eulerFactor`. -/
 theorem logDeriv_LSeries_eq_tsum_logDeriv_eulerFactor (χ : MultiplicativeIdealWeight K) {s : ℂ}
     (hs : idealAbscissaOfAbsConv K χ.toIdealArithmeticFunction < s.re) :
     logDeriv (LSeries (normCoeff K χ.toIdealArithmeticFunction)) s =

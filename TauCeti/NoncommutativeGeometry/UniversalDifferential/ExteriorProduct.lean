@@ -8,49 +8,57 @@ module
 public import TauCeti.NoncommutativeGeometry.UniversalDifferential.Cycle
 public import TauCeti.RingTheory.CyclicCohomology.TensorCycle
 import TauCeti.Data.List.ProdOfFn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exterior product of cyclic cocycles
 
-Every cyclic cocycle `φ` of degree `p` on an algebra `A` is the character of the universal-form
-cycle `(⨁ m, Ωᵐ A, d, ∫_φ, ι)` (`TauCeti.UniversalForms.cycleCocycle_trace`). The exterior product
-`φ # ψ` of `φ` with a cyclic cocycle `ψ` of degree `q` on an algebra `B` is the character of the
+Every cyclic cocycle $`\varphi` of degree $`p` on an algebra $`A` is the character of the
+universal-form cycle $`(\bigoplus m, \Omega^m A, d, \int_{\varphi}, \iota)`
+({name}`TauCeti.UniversalForms.cycleCocycle_trace`). The exterior product $`\varphi \# \psi` of
+$`\varphi` with a cyclic cocycle $`\psi` of degree $`q` on an algebra $`B` is the character of the
 tensor product of their universal-form cycles: the differential graded algebra
-`(⨁ m, Ωᵐ A) ᵍ⊗ (⨁ m, Ωᵐ B)` with the Koszul-signed product and differential, the trace
-`∫_φ ⊗ ∫_ψ` on forms of bidegree `(p, q)`, and the homomorphism `a ⊗ b ↦ ι(a) ⊗ ι(b)`. It is a
-cyclic cocycle of degree `p + q` on `A ⊗ B` with values in `M ⊗ N`.
+$`(\bigoplus m, \Omega^m A) \hat{\otimes} (\bigoplus m, \Omega^m B)` with the Koszul-signed product
+and differential, the trace $`\int_{\varphi} \otimes \int_{\psi}` on forms of bidegree $`(p, q)`,
+and the homomorphism $`a \otimes b \mapsto \iota(a) \otimes \iota(b)`. It is a cyclic cocycle of
+degree $`p + q` on $`A \otimes B` with values in $`M \otimes N`.
 
 Both algebras may be nonunital, and the universal forms are built on the forced unitizations, so
 the construction applies to every pair of cyclic cocycles.
 
 The exterior product is bilinear in the two cocycles. Interchanging the algebra factors
-and the coefficient factors gives the graded-commutativity sign `(-1)^(p*q)`, already
-on cocycle representatives (`TauCeti.exteriorProductCocycle_comm`).
+and the coefficient factors gives the graded-commutativity sign $`(-1)^{p\cdot q}`, already
+on cocycle representatives ({forward}`TauCeti.exteriorProductCocycle_comm`).
 
-When `ψ` has degree zero it is a trace, and the exterior product is computed explicitly:
+When $`\psi` has degree zero it is a trace, and the exterior product is computed explicitly:
 
-`(φ # ψ)(a₀ ⊗ b₀, …, aₚ ⊗ bₚ) = φ(a₀, …, aₚ) ⊗ ψ(b₀ b₁ ⋯ bₚ)`.
+$`(\varphi \# \psi)(a_0 \otimes b_0, \ldots, a_p \otimes b_p) = \varphi(a_0, \ldots, a_p) \otimes \psi(b_0 b_1 \cdots b_p)`.
 
-In particular two traces multiply: `(φ # ψ)(a ⊗ b) = φ(a) ⊗ ψ(b)`.
+In particular two traces multiply: $`(\varphi \# \psi)(a \otimes b) = \varphi(a) \otimes \psi(b)`.
 
 ## Main definitions
 
-* `TauCeti.exteriorProductCocycle`: the exterior product `φ # ψ` of two cyclic cocycles.
+* {forward}`TauCeti.exteriorProductCocycle`: the exterior product $`\varphi \# \psi` of two cyclic
+  cocycles.
 
 ## Main results
 
-* `TauCeti.exteriorProductCocycle_comm`: graded commutativity under the algebra and coefficient
-  flips, for arbitrary possibly nonunital algebras.
-* `TauCeti.exteriorProductCocycle_add_left`, `TauCeti.exteriorProductCocycle_smul_left` and their
-  right-hand counterparts: the exterior product is bilinear.
-* `TauCeti.exteriorProductCocycle_apply_tmul_of_zero_foldl`: the exterior product with a trace;
-  `TauCeti.exteriorProductCocycle_apply_tmul_of_zero` is its form for a unital algebra.
-* `TauCeti.exteriorProductCocycle_zero_apply_tmul`: the exterior product of two traces.
+* {forward}`TauCeti.exteriorProductCocycle_comm`: graded commutativity under the algebra and
+  coefficient flips, for arbitrary possibly nonunital algebras.
+* {forward}`TauCeti.exteriorProductCocycle_add_left`,
+  {forward}`TauCeti.exteriorProductCocycle_smul_left` and their right-hand counterparts: the
+  exterior product is bilinear.
+* {forward}`TauCeti.exteriorProductCocycle_apply_tmul_of_zero_foldl`: the exterior product with a
+  trace; {forward}`TauCeti.exteriorProductCocycle_apply_tmul_of_zero` is its form for a unital
+  algebra.
+* {forward}`TauCeti.exteriorProductCocycle_zero_apply_tmul`: the exterior product of two traces.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1, for cycles and their tensor products.
-* A. Connes, *Noncommutative differential geometry*, Publ. Math. IHÉS 62 (1985), Part II, §1.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1, for cycles and their tensor products.
+* A. Connes, _Noncommutative differential geometry_, Publ. Math. IHÉS 62 (1985), Part II, §1.
 -/
 
 public section
@@ -68,9 +76,10 @@ section NonUnital
 
 variable [NonUnitalRing B] [Module k B] [IsScalarTower k B B] [SMulCommClass k B B]
 
-/-- The **exterior product** `φ # ψ` of a cyclic cocycle `φ` of degree `p` on `A` and a cyclic
-cocycle `ψ` of degree `q` on `B`: the character of the tensor product of the universal-form cycles
-of `φ` and `ψ`, a cyclic cocycle of degree `p + q` on `A ⊗ B`. -/
+/-- The *exterior product* $`\varphi \# \psi` of a cyclic cocycle {lean}`φ` of degree {lean}`p` on
+{lean}`A` and a cyclic cocycle {lean}`ψ` of degree {lean}`q` on {lean}`B`: the character of the
+tensor product of the universal-form cycles of {lean}`φ` and {lean}`ψ`, a cyclic cocycle of degree
+$`p + q` on $`A \otimes B`. -/
 noncomputable def exteriorProductCocycle (φ : cyclicCocycles k A M p)
     (ψ : cyclicCocycles k B N q) : cyclicCocycles k (A ⊗[k] B) (M ⊗[k] N) (p + q) :=
   cycleCocycle
@@ -104,8 +113,8 @@ theorem exteriorProductCocycle_apply (φ : cyclicCocycles k A M p) (ψ : cyclicC
   rw [exteriorProductCocycle, coe_cycleCocycle]
 
 /-- Interchanging the two cyclic cocycles, the algebra factors, and the coefficient factors
-contributes the graded-commutativity sign `(-1)^(pq)`. The finite cast only identifies the
-equal arities `q + p + 1` and `p + q + 1`. -/
+contributes the graded-commutativity sign $`(-1)^{pq}`. The finite cast only identifies the
+equal arities $`q + p + 1` and $`p + q + 1`. -/
 theorem exteriorProductCocycle_comm (φ : cyclicCocycles k A M p)
     (ψ : cyclicCocycles k B N q) (x : Fin (p + q + 1) → A ⊗[k] B) :
     (exteriorProductCocycle ψ φ).val.val
@@ -180,9 +189,10 @@ theorem exteriorProductCocycle_zero_right (φ : cyclicCocycles k A M p) :
     exteriorProductCocycle φ (0 : cyclicCocycles k B N q) = 0 := by
   simpa using exteriorProductCocycle_smul_right (0 : k) φ (0 : cyclicCocycles k B N q)
 
-/-- **The exterior product with a trace**: if `ψ` is a cyclic cocycle of degree zero, then
-`(φ # ψ)(a₀ ⊗ b₀, …, aₚ ⊗ bₚ) = φ(a₀, …, aₚ) ⊗ ψ(b₀ b₁ ⋯ bₚ)`. Since `B` need not be unital, the
-nonempty product `b₀ b₁ ⋯ bₚ` is written as a left fold starting from `b₀`. -/
+/-- *The exterior product with a trace*: if {lean}`ψ` is a cyclic cocycle of degree zero, then
+$`(\varphi \# \psi)(a_0 \otimes b_0, \ldots, a_p \otimes b_p) = \varphi(a_0, \ldots, a_p) \otimes \psi(b_0 b_1 \cdots b_p)`.
+Since {lean}`B` need not be unital, the nonempty product $`b_0 b_1 \cdots b_p` is written as a left
+fold starting from $`b_0`. -/
 theorem exteriorProductCocycle_apply_tmul_of_zero_foldl (φ : cyclicCocycles k A M p)
     (ψ : cyclicCocycles k B N 0) (a : Fin (p + 1) → A) (b : Fin (p + 1) → B) :
     ((exteriorProductCocycle φ ψ : cyclicCochains k (A ⊗[k] B) (M ⊗[k] N) (p + 0)) :
@@ -198,8 +208,8 @@ theorem exteriorProductCocycle_apply_tmul_of_zero_foldl (φ : cyclicCocycles k A
   rw [UniversalForms.cycleCharacter_trace, List.prod_ofFn_eq_foldl, ← List.map_foldl_ofFn_mul,
     UniversalForms.trace_ι]
 
-/-- **The exterior product of two traces** is their tensor product:
-`(φ # ψ)(a ⊗ b) = φ(a) ⊗ ψ(b)`. -/
+/-- *The exterior product of two traces* is their tensor product:
+$`(\varphi \# \psi)(a \otimes b) = \varphi(a) \otimes \psi(b)`. -/
 theorem exteriorProductCocycle_zero_apply_tmul (φ : cyclicCocycles k A M 0)
     (ψ : cyclicCocycles k B N 0) (a : A) (b : B) :
     ((exteriorProductCocycle φ ψ : cyclicCochains k (A ⊗[k] B) (M ⊗[k] N) (0 + 0)) :
@@ -213,9 +223,10 @@ theorem exteriorProductCocycle_zero_apply_tmul (φ : cyclicCocycles k A M 0)
 
 end NonUnital
 
-/-- **The exterior product with a trace on a unital algebra**: if `ψ` is a cyclic cocycle of
-degree zero on a unital algebra `B`, then
-`(φ # ψ)(a₀ ⊗ b₀, …, aₚ ⊗ bₚ) = φ(a₀, …, aₚ) ⊗ ψ(b₀ b₁ ⋯ bₚ)`. -/
+/-- *The exterior product with a trace on a unital algebra*: if {lean}`ψ` is a cyclic cocycle of
+degree zero on a unital algebra {lean}`B`, then
+$`(\varphi \# \psi)(a_0 \otimes b_0, \ldots, a_p \otimes b_p) = \varphi(a_0, \ldots, a_p) \otimes \psi(b_0 b_1 \cdots b_p)`.
+-/
 theorem exteriorProductCocycle_apply_tmul_of_zero [Ring B] [Algebra k B]
     (φ : cyclicCocycles k A M p) (ψ : cyclicCocycles k B N 0) (a : Fin (p + 1) → A)
     (b : Fin (p + 1) → B) :

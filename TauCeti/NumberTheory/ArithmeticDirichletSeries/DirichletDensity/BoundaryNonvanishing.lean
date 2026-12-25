@@ -9,22 +9,27 @@ public import Mathlib.Analysis.Analytic.Order
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.PrimeDensity
 import TauCeti.NumberTheory.LSeries.ThreeFourOne
 
+set_option doc.verso true
+
 /-!
 # Density and nonvanishing at the boundary of an Euler product
 
-A real-analytic continuation at `1` of a prime Euler product with coefficients of modulus at
+A real-analytic continuation at $`1` of a prime Euler product with coefficients of modulus at
 most one has finite order of vanishing. Its negative is the density of the coefficients at
-primes of degree one, with a bounded error in the prime sum. The classical `3-4-1` inequality
-then forces nonvanishing at `1` if the squared coefficients also give an analytic continuation.
+primes of degree one, with a bounded error in the prime sum. The classical 3-4-1 inequality
+then forces nonvanishing at $`1` if the squared coefficients also give an analytic continuation.
 This applies to partial Euler products (omitted primes have coefficient zero) and does not
 require a cancellation estimate for the ideal coefficients.
 
 The vanishing-order comparison and density proof of nonvanishing follow
-`New.IsHeckeOfType.exists_hasPrimeDensity_neg_natCast` and `New.IsHeckeOfType.eulerProd_ne_zero` in
-[grh-lean, `Lib/ClassField/HeckeL/ContinuationAtOne.lean`][source], using the classical
-`3-4-1` inequality (see Davenport, *Multiplicative Number Theory*, Chapter 4).
+[New.IsHeckeOfType.exists\_hasPrimeDensity\_neg\_natCast][ContinuationAtOne-869] and
+[New.IsHeckeOfType.eulerProd\_ne\_zero][ContinuationAtOne-923] in
+[grh-lean, file Lib/ClassField/HeckeL/ContinuationAtOne.lean][source], using the classical
+3-4-1 inequality (see Davenport, _Multiplicative Number Theory_, Chapter 4).
 
 [source]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeL/ContinuationAtOne.lean
+[ContinuationAtOne-869]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeL/ContinuationAtOne.lean#L869
+[ContinuationAtOne-923]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeL/ContinuationAtOne.lean#L923
 -/
 
 public section
@@ -37,7 +42,7 @@ variable {K : Type*} [Field K] [NumberField K]
 variable {a : HeightOneSpectrum (𝓞 K) → ℂ}
 
 /-- An extension of the prime Euler product from the right cannot vanish on a neighborhood
-of `1`, since the convergent Euler product is nonzero there. -/
+of $`1`, since the convergent Euler product is nonzero there. -/
 private theorem analyticOrderAt_ne_top_of_primeEulerProduct (ha : ∀ 𝔭, ‖a 𝔭‖ ≤ 1)
     {F : ℝ → ℂ} (hEq : (fun s : ℝ ↦ primeEulerProduct a s) =ᶠ[𝓝[>] 1] F) :
     analyticOrderAt F 1 ≠ ⊤ := by
@@ -47,7 +52,7 @@ private theorem analyticOrderAt_ne_top_of_primeEulerProduct (ha : ∀ 𝔭, ‖a
   exact primeEulerProduct_ne_zero ha (by simpa using hs) (hEq'.trans hzero)
 
 /-- The coefficients of a prime Euler product have prime density equal to minus the vanishing
-order of a real-analytic continuation of the product at `1`. -/
+order of a real-analytic continuation of the product at $`1`. -/
 theorem hasPrimeDensity_of_analyticAt_primeEulerProduct (ha : ∀ 𝔭, ‖a 𝔭‖ ≤ 1)
     {F : ℝ → ℂ} (hF : AnalyticAt ℝ F 1)
     (hEq : (fun s : ℝ ↦ primeEulerProduct a s) =ᶠ[𝓝[>] 1] F) :
@@ -64,7 +69,7 @@ theorem hasPrimeDensity_of_analyticAt_primeEulerProduct (ha : ∀ 𝔭, ‖a �
   simp only [Real.rpow_natCast, Complex.real_smul, ofReal_inv]
   rw [mul_right_comm, mul_inv_cancel₀ hpow, one_mul]
 
-/-- The densities of the coefficients and of their pointwise squares satisfy the `3-4-1`
+/-- The densities of the coefficients and of their pointwise squares satisfy the $`3-4-1`
 inequality if almost all degree-one coefficients lie in the closed unit disk. -/
 theorem HasPrimeDensity.threeFourOne_nonneg {l l₂ : ℂ} (h : HasPrimeDensity a l)
     (h₂ : HasPrimeDensity (a ^ 2) l₂)
@@ -77,8 +82,8 @@ theorem HasPrimeDensity.threeFourOne_nonneg {l l₂ : ℂ} (h : HasPrimeDensity 
         (hnorm hp))
   simpa using hle
 
-/-- If the Euler products of `a` and of its pointwise square continue real-analytically at `1`,
-the boundary value of the first product is nonzero. -/
+/-- If the Euler products of {lean}`a` and of its pointwise square continue real-analytically at
+$`1`, the boundary value of the first product is nonzero. -/
 theorem primeEulerProduct_boundary_ne_zero (ha : ∀ 𝔭, ‖a 𝔭‖ ≤ 1)
     {F G : ℝ → ℂ} (hF : AnalyticAt ℝ F 1) (hG : AnalyticAt ℝ G 1)
     (hEqF : (fun s : ℝ ↦ primeEulerProduct a s) =ᶠ[𝓝[>] 1] F)

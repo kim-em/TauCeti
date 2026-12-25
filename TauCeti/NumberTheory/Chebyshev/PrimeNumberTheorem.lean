@@ -8,13 +8,16 @@ module
 public import Mathlib.Analysis.Asymptotics.Defs
 public import TauCeti.NumberTheory.Chebyshev.ResidueClass
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.PrimeNumberTheorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The prime number theorem in fixed arithmetic progressions
 
-In a reduced residue class modulo a fixed `q`, the von Mangoldt sum `ψ(x; q, a)` has main
-term `x / φ(q)` with an error saving every prescribed power of `log x`. The constants may
-be taken simultaneously over all reduced classes of `q`. Orthogonality expresses the sum
+In a reduced residue class modulo a fixed $`q`, the von Mangoldt sum $`\psi(x; q, a)` has main
+term $`x / \varphi(q)` with an error saving every prescribed power of $`\log x`. The constants may
+be taken simultaneously over all reduced classes of $`q`. Orthogonality expresses the sum
 in terms of the fixed-character prime number theorem.
 -/
 
@@ -25,9 +28,9 @@ open scoped ArithmeticFunction.vonMangoldt Nat Topology
 
 namespace Chebyshev
 
-/-- For each fixed modulus `q`, the error in the von Mangoldt sum `psiAP q a x` relative to
-`x / q.totient` saves any prescribed power of `log x`, with the same constant for all reduced
-residue classes `a`. -/
+/-- For each fixed modulus {lean}`q`, the error in the von Mangoldt sum {forward_lean}`psiAP q a x`
+relative to $`x / \varphi(q)` saves any prescribed power of $`\log x`, with the same constant for
+all reduced residue classes $`a`. -/
 theorem exists_abs_psiAP_sub_div_totient_le_div_log_pow (q k : ℕ) :
     ∃ C > (0 : ℝ), ∀ (a : ZMod q), IsUnit a → ∀ x : ℝ, 3 ≤ x →
       |psiAP q a x - x / q.totient| ≤ C * x / Real.log x ^ k := by
@@ -81,7 +84,7 @@ theorem exists_abs_psiAP_sub_div_totient_le_div_log_pow (q k : ℕ) :
     _ = _ := by rw [← Finset.sum_div, ← Finset.sum_mul]; ring
 
 /-- The prime number theorem in a fixed reduced residue class has error
-`O(x / (log x) ^ p)` for every real exponent `p`. -/
+$`O(x / (\log x)^p)` for every real exponent {lean}`p`. -/
 theorem isBigO_psiAP_sub_div_totient_div_log_rpow {q : ℕ} {a : ZMod q} (ha : IsUnit a) (p : ℝ) :
     (fun x ↦ psiAP q a x - x / q.totient) =O[atTop] fun x ↦ x / log x ^ p := by
   obtain ⟨C, hC, h⟩ := exists_abs_psiAP_sub_div_totient_le_div_log_pow q ⌈p⌉₊
@@ -97,8 +100,8 @@ theorem isBigO_psiAP_sub_div_totient_div_log_rpow {q : ℕ} {a : ZMod q} (ha : I
     (div_le_div_of_nonneg_left hx₀ (rpow_pos_of_pos (by linarith) p)
       (rpow_le_rpow_of_exponent_le hl (Nat.le_ceil p))) hC.le
 
-/-- **The prime number theorem in a fixed arithmetic progression.** In a reduced residue class
-modulo `q`, `ψ(x; q, a) / x` tends to `1 / φ(q)`. -/
+/-- *The prime number theorem in a fixed arithmetic progression.* In a reduced residue class
+modulo {lean}`q`, $`\psi(x; q, a) / x` tends to $`1 / \varphi(q)`. -/
 theorem tendsto_psiAP_div_atTop {q : ℕ} {a : ZMod q} (ha : IsUnit a) :
     Tendsto (fun x ↦ psiAP q a x / x) atTop (𝓝 (q.totient : ℝ)⁻¹) := by
   obtain ⟨C, -, hC⟩ := exists_abs_psiAP_sub_div_totient_le_div_log_pow q 1

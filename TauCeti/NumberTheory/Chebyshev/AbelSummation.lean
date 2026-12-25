@@ -9,17 +9,19 @@ public import TauCeti.Analysis.SpecialFunctions.LogIntegral.Basic
 public import TauCeti.NumberTheory.Chebyshev.ResidueClass
 import TauCeti.NumberTheory.AbelSummation
 
+set_option doc.verso true
+
 /-!
 # From weighted to unweighted prime counts in progressions
 
-Partial summation against `1 / log t` relates the ordinary prime count in a residue class to
+Partial summation against $`1 / \log t` relates the ordinary prime count in a residue class to
 its Chebyshev sum. In Gallagher's prime number theorem in Linnik's range, the main term for
 the Chebyshev sum can be depleted by an exceptional real zero. Transferring both parts of that
 main term together preserves the relative error, up to terms from the lower cutoff and from
 higher prime powers.
 
-The partial summation specializes `TauCeti.sum_Icc_div_log_eq` to primes in a residue class.
-For the exceptional main term, see P. X. Gallagher, *A large sieve density estimate near σ = 1*,
+The partial summation specializes {name}`TauCeti.sum_Icc_div_log_eq` to primes in a residue class.
+For the exceptional main term, see P. X. Gallagher, _A large sieve density estimate near σ = 1_,
 Invent. Math. 11 (1970), 329–339.
 -/
 
@@ -34,7 +36,7 @@ open Real (log sqrt)
 open TauCeti.Real (logIntegral intervalIntegrable_div_mul_log_sq)
 
 /-- Abel summation between two real cutoffs for primes in a residue class. The count and the
-integrand vanish below `2`, so the endpoints need not lie above the logarithmic singularity. -/
+integrand vanish below $`2`, so the endpoints need not lie above the logarithmic singularity. -/
 theorem primeCountAP_sub_eq_thetaAP_div_log_add_integral (q : ℕ) (a : ZMod q) (u x : ℝ) :
     (primeCountAP q a x : ℝ) - primeCountAP q a u =
       thetaAP q a x / log x - thetaAP q a u / log u +
@@ -84,10 +86,10 @@ theorem primeCountAP_sub_eq_thetaAP_div_log_add_integral (q : ℕ) (a : ZMod q) 
   dsimp only [f] at hsub
   linarith
 
-/-- **Exact error identity.** If `A` and `B` are primitives of the same density before and
-after division by `log`, the error `π(x; q, a) - B x` is the error at `u` plus the boundary terms
-and the integral of the Chebyshev error `θ(t; q, a) - A t` against `1 / (t log² t)`. The cutoffs
-may come in either order. -/
+/-- *Exact error identity.* If {lean}`A` and {lean}`B` are primitives of the same density before and
+after division by {name}`log`, the error $`\pi(x; q, a) - B(x)` is the error at {lean}`u` plus the
+boundary terms and the integral of the Chebyshev error $`\theta(t; q, a) - A(t)` against
+$`1 / (t \log^2 t)`. The cutoffs may come in either order. -/
 theorem primeCountAP_sub_eq_of_thetaAP (q : ℕ) (a : ZMod q) {A B D : ℝ → ℝ} {u x : ℝ}
     (hu : 1 < u) (hx : 1 < x) (hAc : ContinuousOn A (uIcc u x))
     (hBc : ContinuousOn B (uIcc u x)) (hA : ∀ t ∈ Ioo (min u x) (max u x), HasDerivAt A (D t) t)
@@ -103,9 +105,10 @@ theorem primeCountAP_sub_eq_of_thetaAP (q : ℕ) (a : ZMod q) {A B D : ℝ → �
     (intervalIntegrable_div_mul_log_sq hu hx hAc.intervalIntegrable)]
   linarith
 
-/-- Transfer a Chebyshev error majorized by `ε A + δ` to an error for the prime count.
-If `A` and `B` are primitives of the same density before and after division by `log`, the
-weighted error on the interval contributes `ε (B(x) - B(u))` plus a lower-endpoint term. -/
+/-- Transfer a Chebyshev error majorized by $`\varepsilon A + \delta` to an error for the prime
+count. If {lean}`A` and {lean}`B` are primitives of the same density before and after division by
+{name}`log`, the weighted error on the interval contributes $`\varepsilon (B(x) - B(u))` plus a
+lower-endpoint term. -/
 theorem abs_primeCountAP_sub_le_of_thetaAP (q : ℕ) (a : ZMod q) {A B D : ℝ → ℝ}
     {u x ε δ : ℝ} (hu : 1 < u) (hux : u ≤ x) (hAc : ContinuousOn A (Set.Icc u x))
     (hBc : ContinuousOn B (Set.Icc u x)) (hA : ∀ t ∈ Set.Ioo u x, HasDerivAt A (D t) t)
@@ -158,12 +161,13 @@ theorem abs_primeCountAP_sub_le_of_thetaAP (q : ℕ) (a : ZMod q) {A B D : ℝ �
       rw [mul_div_assoc]
       linear_combination -hg
 
-/-- Transfer a relative `ψ(x; q, a)` estimate to an estimate for `π(x; q, a)`.
+/-- Transfer a relative $`\psi(x; q, a)` estimate to an estimate for $`\pi(x; q, a)`.
 
-The models are `A(t) = α t - c t^β / β` and `B(t) = α Li(t) - c Li(t^β)`. For a depleted
-progression one takes `α = c = 1 / φ(q)`; `c = 0` gives the case with no exceptional term.
-A uniform relative error `ε` on `[u, x]` costs `ε (B(x) - B(u))`, plus the lower-cutoff
-boundary errors and the displayed contribution of higher prime powers. -/
+The models are $`A(t) = \alpha t - c t^{\beta} / \beta` and
+$`B(t) = \alpha \operatorname{Li}(t) - c \operatorname{Li}(t^{\beta})`. For a depleted progression
+one takes $`\alpha = c = 1 / \varphi(q)`; $`c = 0` gives the case with no exceptional term. A
+uniform relative error {lean}`ε` on $`[u, x]` costs $`\varepsilon (B(x) - B(u))`, plus the
+lower-cutoff boundary errors and the displayed contribution of higher prime powers. -/
 theorem abs_primeCountAP_sub_logIntegral_le_of_psiAP (q : ℕ) (a : ZMod q)
     {u x α c β ε : ℝ} (hu : 1 < u) (hux : u ≤ x) (hβ : 0 < β)
     (h : ∀ t ∈ Set.Icc u x, |psiAP q a t - (α * t - c * (t ^ β / β))| ≤

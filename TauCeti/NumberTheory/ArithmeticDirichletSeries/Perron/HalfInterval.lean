@@ -15,18 +15,20 @@ import TauCeti.NumberTheory.LSeries.Continuity
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.NearOne
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.VonMangoldt
 
+set_option doc.verso true
+
 /-!
 # Truncated Perron bounds on half intervals
 
 For coefficients dominated by the von Mangoldt function, truncating the Perron integral for
-the sum over `[k/2, k]`, with weight `1/2` at `n = k/2` (when `k` is even) and at `n = k` and
-weight `1` strictly inside, on the line `c = 1 + 1/log k` incurs an error of order
-`k log² k / T + log k`. The two endpoints use the same line of integration, so their kernels can
-be subtracted before shifting the contour. The `log k` term covers the half weights at the
-endpoints. Converting to the sharp sum over `(k/2, k]` costs at most another `log k`.
+the sum over $`[k/2, k]`, with weight $`1/2` at $`n = k/2` (when $`k` is even) and at $`n = k` and
+weight $`1` strictly inside, on the line $`c = 1 + 1/\log k` incurs an error of order
+$`k \log^2 k / T + \log k`. The two endpoints use the same line of integration, so their kernels can
+be subtracted before shifting the contour. The $`\log k` term covers the half weights at the
+endpoints. Converting to the sharp sum over $`(k/2, k]` costs at most another $`\log k`.
 
 The split into indices near and far from a cutoff is the finite Perron argument of
-Davenport, *Multiplicative Number Theory*, Chapter 17.
+Davenport, _Multiplicative Number Theory_, Chapter 17.
 -/
 
 public section
@@ -150,7 +152,7 @@ private theorem perron_error_series_le {m : ℕ} (hm : 0 < m) {c T : ℝ} (hc : 
   exact (sum_congr rfl fun n hn ↦ ite_eq_left hn).le.trans (sum_inv_half_grid_le m)
 
 /-- Truncated Perron at a positive half-integer for coefficients bounded by von Mangoldt. The
-`log(max 1 (m/2))/2` term pays for the integer endpoint, if there is one. -/
+$`\log(\max(1, m/2))/2` term pays for the integer endpoint, if there is one. -/
 theorem norm_truncatedPerron_LSeries_sub_tsum_step_halfNat_le {m : ℕ} (hm : 0 < m) {c T : ℝ}
     (hc : 1 < c) (hT : 0 < T) {f : ℕ → ℂ} (hf : ∀ n, ‖f n‖ ≤ Λ n) :
     let x : ℝ := m / 2
@@ -225,10 +227,10 @@ private theorem half_grid_bound_at_perron_line {D T : ℝ} (hD : 0 ≤ D) (hT : 
           Real.log k / 2 := by gcongr
     _ = _ := by ring
 
-/-- The sum over `[k/2, k]`, with weight `1/2` at `n = k/2` (when `k` is even) and at `n = k` and
-weight `1` strictly inside, differs from its truncated Perron integral on
-`c = 1 + 1/log k` by `O(k log² k / T) + log k`. Both cutoffs use the same line, and the
-constant is independent of the coefficients provided their norms are bounded by von Mangoldt. -/
+/-- The sum over $`[k/2, k]`, with weight $`1/2` at $`n = k/2` (when $`k` is even) and at $`n = k`
+and weight $`1` strictly inside, differs from its truncated Perron integral on $`c = 1 + 1/\log k`
+by $`O(k \log^2 k / T) + \log k`. Both cutoffs use the same line, and the constant is independent of
+the coefficients provided their norms are bounded by von Mangoldt. -/
 theorem exists_norm_truncatedPerron_LSeries_halfInterval_sub_le :
     ∃ C > (0 : ℝ), ∀ {k : ℕ}, 4 ≤ k → ∀ {T : ℝ}, 0 < T →
       ∀ {f : ℕ → ℂ}, (∀ n, ‖f n‖ ≤ Λ n) →
@@ -267,8 +269,8 @@ theorem exists_norm_truncatedPerron_LSeries_halfInterval_sub_le :
   · dsimp only [A]
     ring
 
-/-- The truncated Perron integral on `c = 1 + 1/log k` differs from the sharp sum on
-`(k/2, k]` by at most `C * k * (log k)^2 / T + 2 * log k`. The constant is uniform
+/-- The truncated Perron integral on $`c = 1 + 1/\log k` differs from the sharp sum on
+$`(k/2, k]` by at most $`C \cdot k \cdot (\log k)^2 / T + 2 \cdot \log k`. The constant is uniform
 for coefficients bounded in norm by von Mangoldt at positive indices. -/
 theorem exists_norm_truncatedPerron_LSeries_halfInterval_sub_sum_Ioc_le :
     ∃ C > (0 : ℝ), ∀ {k : ℕ}, 4 ≤ k → ∀ {T : ℝ}, 0 < T →

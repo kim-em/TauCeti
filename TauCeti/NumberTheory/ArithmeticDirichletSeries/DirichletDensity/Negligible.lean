@@ -8,16 +8,21 @@ module
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.Basic
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.ResidueDegree
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.IdealZetaSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sets of primes of Dirichlet density zero
 
-For a number field `K`, Mathlib's `NumberField.Set.HasDirichletDensity S δ` says that
-`P_S(s) / P(s) → δ` as `s → 1⁺`, where `P_S(s) = ∑_{𝔭 ∈ S} N(𝔭) ^ (-s)` and `P` is the sum over
-all height-one primes. Since `P(s) → ∞` as `s → 1⁺`
-(`TauCeti.tendsto_primeIdealZetaSum_univ_atTop`), any set whose partial sum stays bounded near
-`1` has Dirichlet density zero. This covers every finite set of primes, and every set whose
-series `∑_{𝔭 ∈ S} N(𝔭)⁻¹` converges, such as the primes of residue degree greater than one.
+For a number field $`K`, Mathlib's {name}`NumberField.Set.HasDirichletDensity` S δ says that
+$`P_S(s) / P(s) \to \delta` as $`s \to 1^+`, where
+$`P_S(s) = \sum_{\mathfrak{p} \in S} N(\mathfrak{p})^{-s}` and $`P` is the sum over all height-one
+primes. Since $`P(s) \to \infty` as $`s \to 1^+`
+({name}`TauCeti.tendsto_primeIdealZetaSum_univ_atTop`), any set whose partial sum stays bounded near
+$`1` has Dirichlet density zero. This covers every finite set of primes, and every set whose series
+$`\sum_{\mathfrak{p} \in S} N(\mathfrak{p})^{-1}` converges, such as the primes of residue degree
+greater than one.
 
 A set of density zero is negligible: two sets whose symmetric difference has density zero have
 the same Dirichlet density, or neither has one. In particular the Dirichlet density of a set of
@@ -26,34 +31,35 @@ restricted to the primes of residue degree one.
 
 ## Main results
 
-* `NumberField.Set.hasDirichletDensity_zero_of_eventually_le`: a set whose partial sum is bounded
-  as `s → 1⁺` has Dirichlet density zero.
-* `NumberField.Set.hasDirichletDensity_zero_of_summable`: a set of primes with
-  `∑_{𝔭 ∈ S} N(𝔭)⁻¹ < ∞` has Dirichlet density zero.
-* `NumberField.Set.hasDirichletDensity_of_finite`: a finite set of primes has Dirichlet density
-  zero, so a set of nonzero Dirichlet density is infinite
-  (`NumberField.Set.HasDirichletDensity.infinite`).
-* `NumberField.Set.hasDirichletDensity_one_of_finite_compl`: a set of primes with finite
+* {forward}`NumberField.Set.hasDirichletDensity_zero_of_eventually_le`: a set whose partial sum is
+  bounded as $`s \to 1^+` has Dirichlet density zero.
+* {forward}`NumberField.Set.hasDirichletDensity_zero_of_summable`: a set of primes with
+  $`\sum_{\mathfrak{p} \in S} N(\mathfrak{p})^{-1} < \infty` has Dirichlet density zero.
+* {forward}`NumberField.Set.hasDirichletDensity_of_finite`: a finite set of primes has Dirichlet
+  density zero, so a set of nonzero Dirichlet density is infinite
+  ({forward}`NumberField.Set.HasDirichletDensity.infinite`).
+* {forward}`NumberField.Set.hasDirichletDensity_one_of_finite_compl`: a set of primes with finite
   complement has Dirichlet density one.
-* `NumberField.Set.hasDirichletDensity_iff_of_symmDiff`: sets whose symmetric difference has
-  density zero have the same densities; `NumberField.Set.hasDirichletDensity_iff_of_finite_symmDiff`
-  is the case of a finite symmetric difference.
-* `NumberField.Set.HasDirichletDensity.inter_of_hasDirichletDensity_one`: intersecting with a set
-  of density one does not change the Dirichlet density.
-* `NumberField.Set.isLowerDirichletDensityBound_iff_of_symmDiff` and
-  `NumberField.Set.isUpperDirichletDensityBound_iff_of_symmDiff`: the same for one-sided bounds,
-  assuming only an upper density bound of zero on the symmetric difference, with the finite cases
-  `NumberField.Set.isLowerDirichletDensityBound_iff_of_finite_symmDiff` and
-  `NumberField.Set.isUpperDirichletDensityBound_iff_of_finite_symmDiff`.
-* `TauCeti.hasDirichletDensity_higherDegreePrimes`: the primes of residue degree greater than one
-  have Dirichlet density zero, and
-  `TauCeti.hasDirichletDensity_inter_compl_higherDegreePrimes_iff` lets a density be computed on
-  the primes of residue degree one alone.
+* {forward}`NumberField.Set.hasDirichletDensity_iff_of_symmDiff`: sets whose symmetric difference
+  has density zero have the same densities;
+  {forward}`NumberField.Set.hasDirichletDensity_iff_of_finite_symmDiff` is the case of a finite
+  symmetric difference.
+* {forward}`NumberField.Set.HasDirichletDensity.inter_of_hasDirichletDensity_one`: intersecting with
+  a set of density one does not change the Dirichlet density.
+* {forward}`NumberField.Set.isLowerDirichletDensityBound_iff_of_symmDiff` and
+  {forward}`NumberField.Set.isUpperDirichletDensityBound_iff_of_symmDiff`: the same for one-sided
+  bounds, assuming only an upper density bound of zero on the symmetric difference, with the finite
+  cases {forward}`NumberField.Set.isLowerDirichletDensityBound_iff_of_finite_symmDiff` and
+  {forward}`NumberField.Set.isUpperDirichletDensityBound_iff_of_finite_symmDiff`.
+* {forward}`TauCeti.hasDirichletDensity_higherDegreePrimes`: the primes of residue degree greater
+  than one have Dirichlet density zero, and
+  {forward}`TauCeti.hasDirichletDensity_inter_compl_higherDegreePrimes_iff` lets a density be
+  computed on the primes of residue degree one alone.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Chapter VI, §4.1.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §13.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter VI, §4.1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §13.
 -/
 
 public section
@@ -66,9 +72,9 @@ open scoped NumberField symmDiff Topology
 variable {K : Type*} [Field K] [NumberField K]
 variable {S T : Set (HeightOneSpectrum (𝓞 K))} {δ : ℝ}
 
-/-- **A bounded partial sum gives density zero.** If `P_S(s) ≤ C` for all `s` close enough to `1`
-from the right, then `S` has Dirichlet density zero, because the all-prime denominator tends to
-infinity. -/
+/-- *A bounded partial sum gives density zero.* If $`P_S(s) \le C` for all $`s` close enough to $`1`
+from the right, then {lean}`S` has Dirichlet density zero, because the all-prime denominator tends
+to infinity. -/
 theorem hasDirichletDensity_zero_of_eventually_le {C : ℝ}
     (h : ∀ᶠ s in 𝓝[>] (1 : ℝ), S.primeIdealZetaSum s ≤ C) : S.HasDirichletDensity 0 := by
   have hP := tendsto_primeIdealZetaSum_univ_atTop (K := K)
@@ -79,9 +85,10 @@ theorem hasDirichletDensity_zero_of_eventually_le {C : ℝ}
   · filter_upwards [h, hP.eventually_gt_atTop 0] with s hs hpos
     exact div_le_div_of_nonneg_right hs hpos.le
 
-/-- **A convergent reciprocal-norm series gives density zero.** If `∑_{𝔭 ∈ S} N(𝔭)⁻¹` converges,
-then `S` has Dirichlet density zero: for `s ≥ 1` every term `N(𝔭) ^ (-s)` is at most `N(𝔭)⁻¹`,
-so the partial sums stay bounded as `s → 1⁺`. -/
+/-- *A convergent reciprocal-norm series gives density zero.* If
+$`\sum_{\mathfrak{p} \in S} N(\mathfrak{p})^{-1}` converges, then {lean}`S` has Dirichlet density
+zero: for $`s \ge 1` every term $`N(\mathfrak{p})^{-s}` is at most $`N(\mathfrak{p})^{-1}`, so the
+partial sums stay bounded as $`s \to 1^+`. -/
 theorem hasDirichletDensity_zero_of_summable
     (h : Summable fun 𝔭 : S ↦ (Ideal.absNorm 𝔭.val.asIdeal : ℝ) ^ (-1 : ℝ)) :
     S.HasDirichletDensity 0 := by
@@ -94,29 +101,30 @@ theorem hasDirichletDensity_zero_of_summable
   rw [primeIdealZetaSum_def, primeIdealZetaSum_def]
   exact (h.of_nonneg_of_le (fun _ ↦ by positivity) hle).tsum_le_tsum hle h
 
-/-- **Finite sets of primes have Dirichlet density zero.** -/
+/-- *Finite sets of primes have Dirichlet density zero.* -/
 theorem hasDirichletDensity_of_finite (hS : S.Finite) : S.HasDirichletDensity 0 := by
   refine hasDirichletDensity_zero_of_eventually_le (C := S.ncard) ?_
   filter_upwards [self_mem_nhdsWithin] with s (hs : 1 < s)
   exact primeIdealZetaSum_le_card_of_finite hS (by linarith)
 
-/-- **Cofinite sets have density one.** A set of primes whose complement is finite has Dirichlet
+/-- *Cofinite sets have density one.* A set of primes whose complement is finite has Dirichlet
 density one. -/
 theorem hasDirichletDensity_one_of_finite_compl (hS : Sᶜ.Finite) : S.HasDirichletDensity 1 := by
   simpa using (hasDirichletDensity_of_finite hS).compl
 
-/-- **Sets of nonzero density are infinite.** A set of primes with a nonzero Dirichlet density
+/-- *Sets of nonzero density are infinite.* A set of primes with a nonzero Dirichlet density
 is infinite, because a finite set of primes has Dirichlet density zero. -/
 theorem HasDirichletDensity.infinite (hS : S.HasDirichletDensity δ) (hδ : δ ≠ 0) : S.Infinite :=
   fun hfin ↦ hδ (hS.unique (hasDirichletDensity_of_finite hfin))
 
-/-- **Subsets of sets of density zero have density zero.** -/
+/-- *Subsets of sets of density zero have density zero.* -/
 theorem HasDirichletDensity.zero_of_subset (hT : T.HasDirichletDensity 0) (hST : S ⊆ T) :
     S.HasDirichletDensity 0 :=
   hasDirichletDensity_of_subset_of_subset (Set.empty_subset S) hST hasDirichletDensity_empty hT
 
-/-- **Sets of density zero are negligible.** If `T` has Dirichlet density `δ` and the symmetric
-difference `S ∆ T` has Dirichlet density zero, then `S` has Dirichlet density `δ`. -/
+/-- *Sets of density zero are negligible.* If {lean}`T` has Dirichlet density {lean}`δ` and the
+symmetric difference {lean}`S ∆ T` has Dirichlet density zero, then {lean}`S` has Dirichlet density
+{lean}`δ`. -/
 theorem HasDirichletDensity.of_symmDiff (hT : T.HasDirichletDensity δ)
     (h : (S ∆ T).HasDirichletDensity 0) : S.HasDirichletDensity δ := by
   have hT' := hasDirichletDensity_iff.1 hT
@@ -145,7 +153,7 @@ theorem hasDirichletDensity_iff_of_symmDiff (h : (S ∆ T).HasDirichletDensity 0
   ⟨fun hS ↦ hS.of_symmDiff (symmDiff_comm S T ▸ h), fun hT ↦ hT.of_symmDiff h⟩
 
 /-- Two sets of primes whose symmetric difference has Dirichlet density zero have the same value
-of `NumberField.Set.dirichletDensity`, including when neither has a Dirichlet density. -/
+of {name}`NumberField.Set.dirichletDensity`, including when neither has a Dirichlet density. -/
 theorem dirichletDensity_eq_of_symmDiff (h : (S ∆ T).HasDirichletDensity 0) :
     S.dirichletDensity = T.dirichletDensity := by
   by_cases hT : ∃ δ, T.HasDirichletDensity δ
@@ -156,15 +164,17 @@ theorem dirichletDensity_eq_of_symmDiff (h : (S ∆ T).HasDirichletDensity 0) :
       dirichletDensity_eq_zero_of_not_hasDirichletDensity
         fun δ hS ↦ hT δ ((hasDirichletDensity_iff_of_symmDiff h).1 hS)]
 
-/-- **Finite changes do not affect Dirichlet density.** If `T` has Dirichlet density `δ` and `S`
-differs from `T` in finitely many primes, then `S` has Dirichlet density `δ`. -/
+/-- *Finite changes do not affect Dirichlet density.* If {lean}`T` has Dirichlet density {lean}`δ`
+and {lean}`S` differs from {lean}`T` in finitely many primes, then {lean}`S` has Dirichlet density
+{lean}`δ`. -/
 theorem HasDirichletDensity.of_finite_symmDiff (hT : T.HasDirichletDensity δ)
     (hST : (S ∆ T).Finite) : S.HasDirichletDensity δ :=
   hT.of_symmDiff (hasDirichletDensity_of_finite hST)
 
-/-- **Intersecting with a set of density one preserves Dirichlet density.** If `S` has Dirichlet
-density `δ` and `T` has Dirichlet density one, then `S ∩ T` has Dirichlet density `δ`: it differs
-from `S` by a subset of the complement of `T`, which has density zero. -/
+/-- *Intersecting with a set of density one preserves Dirichlet density.* If {lean}`S` has Dirichlet
+density {lean}`δ` and {lean}`T` has Dirichlet density one, then $`S \cap T` has Dirichlet density
+{lean}`δ`: it differs from {lean}`S` by a subset of the complement of {lean}`T`, which has density
+zero. -/
 theorem HasDirichletDensity.inter_of_hasDirichletDensity_one (hS : S.HasDirichletDensity δ)
     (hT : T.HasDirichletDensity 1) : (S ∩ T).HasDirichletDensity δ :=
   hS.of_symmDiff <| (sub_self (1 : ℝ) ▸ hT.compl).zero_of_subset fun _ h ↦ by
@@ -176,9 +186,9 @@ theorem hasDirichletDensity_iff_of_finite_symmDiff (hST : (S ∆ T).Finite) :
     S.HasDirichletDensity δ ↔ T.HasDirichletDensity δ :=
   hasDirichletDensity_iff_of_symmDiff (hasDirichletDensity_of_finite hST)
 
-/-- **An upper density bound of zero is negligible for lower bounds.** If `δ` is a lower
-Dirichlet-density bound for `T` and `0` is an upper bound for `S ∆ T`, then `δ` is a lower bound
-for `S`. -/
+/-- *An upper density bound of zero is negligible for lower bounds.* If {lean}`δ` is a lower
+Dirichlet-density bound for {lean}`T` and $`0` is an upper bound for {lean}`S ∆ T`, then {lean}`δ`
+is a lower bound for {lean}`S`. -/
 theorem IsLowerDirichletDensityBound.of_symmDiff (hT : IsLowerDirichletDensityBound T δ)
     (h : IsUpperDirichletDensityBound (S ∆ T) 0) : IsLowerDirichletDensityBound S δ := by
   refine isLowerDirichletDensityBound_iff.2 fun ε hε ↦ ?_
@@ -194,9 +204,9 @@ theorem IsLowerDirichletDensityBound.of_symmDiff (hT : IsLowerDirichletDensityBo
   rw [add_div] at this
   linarith
 
-/-- **An upper density bound of zero is negligible for upper bounds.** If `δ` is an upper
-Dirichlet-density bound for `T` and `0` is an upper bound for `S ∆ T`, then `δ` is an upper bound
-for `S`. -/
+/-- *An upper density bound of zero is negligible for upper bounds.* If {lean}`δ` is an upper
+Dirichlet-density bound for {lean}`T` and $`0` is an upper bound for {lean}`S ∆ T`, then {lean}`δ`
+is an upper bound for {lean}`S`. -/
 theorem IsUpperDirichletDensityBound.of_symmDiff (hT : IsUpperDirichletDensityBound T δ)
     (h : IsUpperDirichletDensityBound (S ∆ T) 0) : IsUpperDirichletDensityBound S δ := by
   refine isUpperDirichletDensityBound_iff.2 fun ε hε ↦ ?_
@@ -221,25 +231,25 @@ theorem isUpperDirichletDensityBound_iff_of_symmDiff (h : IsUpperDirichletDensit
     IsUpperDirichletDensityBound S δ ↔ IsUpperDirichletDensityBound T δ :=
   ⟨fun hS ↦ hS.of_symmDiff (symmDiff_comm S T ▸ h), fun hT ↦ hT.of_symmDiff h⟩
 
-/-- If `δ` is a lower Dirichlet-density bound for `T` and `S` differs from `T` in finitely many
-primes, then `δ` is a lower bound for `S`. -/
+/-- If {lean}`δ` is a lower Dirichlet-density bound for {lean}`T` and {lean}`S` differs from
+{lean}`T` in finitely many primes, then {lean}`δ` is a lower bound for {lean}`S`. -/
 theorem IsLowerDirichletDensityBound.of_finite_symmDiff (hT : IsLowerDirichletDensityBound T δ)
     (hST : (S ∆ T).Finite) : IsLowerDirichletDensityBound S δ :=
   hT.of_symmDiff (hasDirichletDensity_of_finite hST).isUpperDirichletDensityBound
 
-/-- If `δ` is an upper Dirichlet-density bound for `T` and `S` differs from `T` in finitely many
-primes, then `δ` is an upper bound for `S`. -/
+/-- If {lean}`δ` is an upper Dirichlet-density bound for {lean}`T` and {lean}`S` differs from
+{lean}`T` in finitely many primes, then {lean}`δ` is an upper bound for {lean}`S`. -/
 theorem IsUpperDirichletDensityBound.of_finite_symmDiff (hT : IsUpperDirichletDensityBound T δ)
     (hST : (S ∆ T).Finite) : IsUpperDirichletDensityBound S δ :=
   hT.of_symmDiff (hasDirichletDensity_of_finite hST).isUpperDirichletDensityBound
 
-/-- **Finite changes do not affect lower Dirichlet-density bounds.** -/
+/-- *Finite changes do not affect lower Dirichlet-density bounds.* -/
 theorem isLowerDirichletDensityBound_iff_of_finite_symmDiff (hST : (S ∆ T).Finite) :
     IsLowerDirichletDensityBound S δ ↔ IsLowerDirichletDensityBound T δ :=
   isLowerDirichletDensityBound_iff_of_symmDiff
     (hasDirichletDensity_of_finite hST).isUpperDirichletDensityBound
 
-/-- **Finite changes do not affect upper Dirichlet-density bounds.** -/
+/-- *Finite changes do not affect upper Dirichlet-density bounds.* -/
 theorem isUpperDirichletDensityBound_iff_of_finite_symmDiff (hST : (S ∆ T).Finite) :
     IsUpperDirichletDensityBound S δ ↔ IsUpperDirichletDensityBound T δ :=
   isUpperDirichletDensityBound_iff_of_symmDiff
@@ -253,18 +263,18 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **The primes of residue degree greater than one have Dirichlet density zero**, because their
+/-- *The primes of residue degree greater than one have Dirichlet density zero*, because their
 reciprocal-norm series converges. -/
 theorem hasDirichletDensity_higherDegreePrimes : (higherDegreePrimes K).HasDirichletDensity 0 :=
   hasDirichletDensity_zero_of_summable (summable_absNorm_rpow_higherDegreePrimes (by norm_num))
 
-/-- **The primes of residue degree one have Dirichlet density one.** -/
+/-- *The primes of residue degree one have Dirichlet density one.* -/
 theorem hasDirichletDensity_compl_higherDegreePrimes :
     (higherDegreePrimes K)ᶜ.HasDirichletDensity 1 := by
   simpa using hasDirichletDensity_higherDegreePrimes.compl
 
-/-- **Dirichlet density only sees primes of residue degree one.** A set `S` of primes has
-Dirichlet density `δ` if and only if its primes of residue degree one do. -/
+/-- *Dirichlet density only sees primes of residue degree one.* A set {lean}`S` of primes has
+Dirichlet density {lean}`δ` if and only if its primes of residue degree one do. -/
 theorem hasDirichletDensity_inter_compl_higherDegreePrimes_iff
     {S : Set (HeightOneSpectrum (𝓞 K))} {δ : ℝ} :
     (S ∩ (higherDegreePrimes K)ᶜ).HasDirichletDensity δ ↔ S.HasDirichletDensity δ := by

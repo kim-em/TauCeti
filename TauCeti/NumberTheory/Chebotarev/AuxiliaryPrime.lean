@@ -8,18 +8,21 @@ module
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.IrreducibleOfUnramified
 public import TauCeti.NumberTheory.NumberField.RamifiedPrimes
 public import Mathlib.NumberTheory.PrimesCongruentOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The auxiliary prime
 
 The Chebotarev density argument repeatedly needs a rational prime that is simultaneously large,
-congruent to `1` modulo a prescribed level, unramified in two number fields, and such that the
+congruent to $`1` modulo a prescribed level, unramified in two number fields, and such that the
 cyclotomic polynomial stays irreducible over the base. This file produces one, with all of those
 conditions as conclusions rather than as obligations left to the caller.
 
 ## Main results
 
-* `NumberField.exists_auxiliaryPrime`
+* {forward}`NumberField.exists_auxiliaryPrime`
 
 ## Implementation notes
 
@@ -35,13 +38,13 @@ open scoped NumberField
 
 namespace NumberField
 
-/-- **The auxiliary prime.** Given number fields `K` and `L`, a level `n ≠ 0` and a bound `N`,
-there is a rational prime `q` with `N < q`, congruent to `1` modulo `n`, unramified in both `K`
-and `L`, and with `Φ_q` irreducible over `K`.
+/-- *The auxiliary prime.* Given number fields {lean}`K` and {lean}`L`, a level $`n \ne 0` and a
+bound {lean}`N`, there is a rational prime $`q` with $`N < q`, congruent to $`1` modulo {lean}`n`,
+unramified in both {lean}`K` and {lean}`L`, and with $`\Phi_q` irreducible over {lean}`K`.
 
-`n ∣ q - 1` is recorded alongside `q ≡ 1 [MOD n]` because the two are used in different forms
-downstream and the translation needs `1 ≤ q`, which is not available to a caller holding only the
-congruence. -/
+$`n \mid q - 1` is recorded alongside {forward_lean}`q ≡ 1 [MOD n]` because the two are used in
+different forms downstream and the translation needs $`1 \le q`, which is not available to a caller
+holding only the congruence. -/
 theorem exists_auxiliaryPrime (K L : Type*) [Field K] [NumberField K] [Field L] [NumberField L]
     (n N : ℕ) (hn : n ≠ 0) :
     ∃ q : ℕ, q.Prime ∧ N < q ∧ q ≡ 1 [MOD n] ∧ n ∣ q - 1 ∧

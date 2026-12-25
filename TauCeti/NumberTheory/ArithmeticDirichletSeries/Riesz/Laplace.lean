@@ -11,6 +11,8 @@ import TauCeti.Analysis.LaplaceTransform.Elementary
 import TauCeti.Analysis.LaplaceTransform.Mellin
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Mellin
 
+set_option doc.verso true
+
 /-!
 # Laplace transforms of first Riesz sums
 
@@ -19,9 +21,11 @@ Laplace transform. Dividing the Riesz sum by its length and subtracting an affin
 the logarithmic variable shifts the transform by one and subtracts two rational terms. This
 normalization is the one used with one-sided bounds for smoothed prime-power counts.
 
-The normalization follows the transform identity `New.integral_primeRemainder` in
-`New/Reduction/Zeros/PrimeError` of the shorter GRH formalization
-(<https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh>).
+The normalization follows the transform identity the source's lemma on the integral of the prime
+remainder in
+[New/Reduction/Zeros/PrimeError](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/New/Reduction/Zeros/PrimeError.lean)
+of the shorter GRH formalization
+({url}`https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh`).
 -/
 
 public section
@@ -29,7 +33,7 @@ public section
 namespace TauCeti
 
 /-- In the logarithmic variable, the first Riesz sum has one-sided Laplace transform
-`LSeries a s / (s * (s - 1))` on the intersection of the half-plane `1 < s.re` and its
+{lean}`LSeries a s / (s * (s - 1))` on the intersection of the half-plane {lean}`1 < s.re` and its
 Dirichlet series' region of absolute convergence. -/
 theorem hasLaplace_rieszSum_comp_exp {a : ℕ → ℂ} {s : ℂ} (hs : 1 < s.re)
     (ha : LSeriesSummable a s) :
@@ -40,7 +44,7 @@ theorem hasLaplace_rieszSum_comp_exp {a : ℕ → ℂ} {s : ℂ} (hs : 1 < s.re)
     And.intro (integrableOn_rieszSum_mul_cpow hs ha) (integral_rieszSum_mul_cpow hs ha)
 
 /-- Divide a first Riesz sum by its length and subtract a linear term and a constant in the
-logarithmic variable. Its Laplace transform at `s - 1` uses the Dirichlet series at `s` and
+logarithmic variable. Its Laplace transform at $`s - 1` uses the Dirichlet series at {lean}`s` and
 subtracts the transforms of the two main terms. -/
 theorem hasLaplace_normalized_riesz_remainder {a : ℕ → ℂ} {s : ℂ} (hs : 1 < s.re)
     (ha : LSeriesSummable a s) (α c : ℂ) :

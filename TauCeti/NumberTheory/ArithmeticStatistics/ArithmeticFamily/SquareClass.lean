@@ -7,27 +7,34 @@ module
 
 public import TauCeti.FieldTheory.SquareClassGroup.Height.Basic
 public import TauCeti.NumberTheory.ArithmeticStatistics.ArithmeticFamily.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The square classes of a number field as an arithmetic family
 
-For a number field `F`, the square-class group `Fˣ ⧸ (Fˣ)²` ordered by the square-class height
-`H(t) = ∏_{v : ord_v t odd} N v` is an arithmetic family: only finitely many classes have height at
-most any bound (`TauCeti.SquareClassGroup.instNorthcottHeightRingOfIntegers`). This is the family
-that indexes the quadratic twists of an elliptic curve over `F` (the twist map is
-`WeierstrassCurve.twistClass`), each square class counted once; proportions of twists ordered by
-`H` are relative densities in it. Over `ℚ` the class of a squarefree integer `n` has height `|n|`,
-so this is the ordering of quadratic twists by `|n|`.
+For a number field $`F`, the square-class group $`F^x / (F^x)^2` ordered by the square-class height
+$`H(t) = \prod_{v \,:\, \operatorname{ord}_v(t) \text{ odd}} N(v)` is an arithmetic family: only
+finitely many classes have height at most any bound
+({name}`TauCeti.SquareClassGroup.instNorthcottHeightRingOfIntegers`). This is the family that
+indexes the quadratic twists of an elliptic curve over $`F` (the twist map is
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Short")}`WeierstrassCurve.twistClass`),
+each square class counted once; proportions of twists ordered by $`H` are relative densities in it.
+Over $`\mathbb{Q}` the class of a squarefree integer $`n` has height $`|n|`, so this is the ordering
+of quadratic twists by $`|n|`.
 
 ## Main definitions
 
-* `TauCeti.ArithmeticFamily.ofSquareClassHeight F`: the square classes of `F` ordered by height.
+* {forward}`TauCeti.ArithmeticFamily.ofSquareClassHeight` $`F`: the square classes of $`F` ordered
+  by height.
 
 ## Main results
 
-* `TauCeti.ArithmeticFamily.height_ofSquareClassHeight`: its height is the square-class height.
-* `TauCeti.ArithmeticFamily.count_ofSquareClassHeight_eq_zero_of_lt_one`: below `1` every count
-  vanishes, since every square class has height at least `1`.
+* {forward}`TauCeti.ArithmeticFamily.height_ofSquareClassHeight`: its height is the square-class
+  height.
+* {forward}`TauCeti.ArithmeticFamily.count_ofSquareClassHeight_eq_zero_of_lt_one`: below $`1` every
+  count vanishes, since every square class has height at least $`1`.
 
 ## References
 
@@ -46,9 +53,10 @@ open NumberField
 
 variable (F : Type*) [Field F] [NumberField F]
 
-/-- **The square classes of a number field ordered by height**, the arithmetic family indexing the
-quadratic twists of an elliptic curve over `F`: its members are the classes `t ∈ Fˣ ⧸ (Fˣ)²`, each
-counted once, and its height is `H(t) = ∏_{v : ord_v t odd} N v`. -/
+/-- *The square classes of a number field ordered by height*, the arithmetic family indexing the
+quadratic twists of an elliptic curve over {lean}`F`: its members are the classes
+$`t \in F^x / (F^x)^2`, each counted once, and its height is
+$`H(t) = \prod_{v \,:\, \operatorname{ord}_v(t) \text{ odd}} N(v)`. -/
 noncomputable def ofSquareClassHeight : ArithmeticFamily (SquareClassGroup F) :=
   ofNat (SquareClassGroup.height (𝓞 F))
 
@@ -58,8 +66,8 @@ theorem height_ofSquareClassHeight (t : SquareClassGroup F) :
     (ofSquareClassHeight F).height t = (SquareClassGroup.height (𝓞 F) t : ℝ) :=
   height_ofNat _ t
 
-/-- Every square class has height at least `1`, so below `1` every count in the square-class family
-vanishes. -/
+/-- Every square class has height at least $`1`, so below $`1` every count in the square-class
+family vanishes. -/
 theorem count_ofSquareClassHeight_eq_zero_of_lt_one {X : ℝ} (hX : X < 1)
     (S : Set (SquareClassGroup F)) :
     (ofSquareClassHeight F).count S X = 0 :=

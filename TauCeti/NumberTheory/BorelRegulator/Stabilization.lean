@@ -11,12 +11,14 @@ import TauCeti.Algebra.Homology.ModuleCat.Basic
 import TauCeti.Data.Matrix.Block
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Block
 
+set_option doc.verso true
+
 /-!
 # Block restriction of the relative Borel class
 
 The inclusion of complex general linear groups by a trailing identity block acts on Lie
 algebras by a trailing zero block. Pullback along this map on the unitary-equivariant relative
-complex carries the trace cocycle of Burgos Gil (*The Regulators of Beilinson and Borel*,
+complex carries the trace cocycle of Burgos Gil (_The Regulators of Beilinson and Borel_,
 §9.7, Proposition 9.25) to the trace cocycle in the smaller matrix algebra. Consequently the
 relative classes are compatible with stabilization in every weight.
 -/

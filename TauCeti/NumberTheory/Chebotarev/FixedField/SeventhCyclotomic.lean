@@ -13,19 +13,21 @@ import TauCeti.NumberTheory.NumberField.Cyclotomic.Frobenius.Basic
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Ramification
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 
+set_option doc.verso true
+
 /-!
 # Frobenius at three in the seventh cyclotomic field
 
-The residue of three generates the units modulo seven. Its square generates the subgroup fixing
-the quadratic intermediate field, identified by its Gaussian-period generator with `ℚ(√-7)`.
-At a prime above three, restriction to that field has residue degree two, and the relative
-Frobenius is the square of the absolute Frobenius. In particular the
-relative Frobenius has order three, not six. This gives a concrete check on the power in the
-Frobenius tower law.
+The residue of three generates the units modulo seven. Its square generates the subgroup fixing the
+quadratic intermediate field, identified by its Gaussian-period generator with
+$`\mathbb{Q}(\sqrt{-}7)`. At a prime above three, restriction to that field has residue degree two,
+and the relative Frobenius is the square of the absolute Frobenius. In particular the relative
+Frobenius has order three, not six. This gives a concrete check on the power in the Frobenius tower
+law.
 
 ## Reference
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Chapter 2.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Chapter 2.
 -/
 
 public section
@@ -71,9 +73,9 @@ theorem isArithFrobAt_frobeniusThreeSeven
     ZMod.unitsMap_self, MonoidHom.id_apply] using
       (autToPow_frobeniusThreeSeven (L := L))
 
-/-- At a prime above three, the unpowered restriction of the absolute Frobenius is an
-arithmetic Frobenius of `ℚ(√-7)/ℚ`. Its action on the square-root generator is negation,
-by `restrictNormal_frobeniusThreeSeven_apply_sqrtNegSeven`. -/
+/-- At a prime above three, the unpowered restriction of the absolute Frobenius is an arithmetic
+Frobenius of $`\mathbb{Q}(\sqrt{-}7)/\mathbb{Q}`. Its action on the square-root generator is
+negation, by {name}`restrictNormal_frobeniusThreeSeven_apply_sqrtNegSeven`. -/
 theorem isArithFrobAt_restrictNormal_frobeniusThreeSeven
     (𝔭 : IsDedekindDomain.HeightOneSpectrum (𝓞 ℚ))
     (h𝔭 : Ideal.absNorm 𝔭.asIdeal = 3)
@@ -85,7 +87,7 @@ theorem isArithFrobAt_restrictNormal_frobeniusThreeSeven
   (isArithFrobAt_frobeniusThreeSeven 𝔭 h𝔭 Q).restrictNormal
 
 /-- At a prime above three, the prime below it in the quadratic fixed field has residue degree
-two over `ℚ`. -/
+two over $`\mathbb{Q}`. -/
 theorem inertiaDeg_under_seventhCyclotomicQuadraticSubfield
     (𝔭 : IsDedekindDomain.HeightOneSpectrum (𝓞 ℚ))
     (h𝔭 : Ideal.absNorm 𝔭.asIdeal = 3)

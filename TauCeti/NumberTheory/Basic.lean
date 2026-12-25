@@ -10,13 +10,15 @@ public import Mathlib.RingTheory.Ideal.Span
 
 import Mathlib.Algebra.Ring.GeomSum
 
+set_option doc.verso true
+
 /-!
 # Powers of congruent elements
 
-If `a ≡ b` modulo `p` in a commutative ring, then raising to an exponent `m` divisible by `p ^ k`
-improves the congruence to `a ^ m ≡ b ^ m` modulo `p ^ (k + 1)`. Mathlib's
-`dvd_sub_pow_of_dvd_sub` is the case `m = p ^ k`; the general case follows since `a ^ c - b ^ c`
-is again divisible by `p` for every `c`. This is the congruence behind Dwork's lemma on ghost
+If $`a \equiv b` modulo $`p` in a commutative ring, then raising to an exponent $`m` divisible by
+$`p^k` improves the congruence to $`a^m \equiv b^m` modulo $`p^{k + 1}`. Mathlib's
+{name}`dvd_sub_pow_of_dvd_sub` is the case $`m = p^k`; the general case follows since $`a^c - b^c`
+is again divisible by $`p` for every $`c`. This is the congruence behind Dwork's lemma on ghost
 components of Witt vectors.
 -/
 
@@ -24,7 +26,8 @@ public section
 
 namespace TauCeti
 
-/-- If `p` divides `a - b` and `p ^ k` divides `m`, then `p ^ (k + 1)` divides `a ^ m - b ^ m`. -/
+/-- If {lean}`p` divides $`a - b` and $`p^k` divides {lean}`m`, then $`p^{k + 1}` divides
+$`a^m - b^m`. -/
 theorem dvd_sub_pow_of_dvd_sub_of_pow_dvd {R : Type*} [CommRing R] {p k m : ℕ} {a b : R}
     (h : (p : R) ∣ a - b) (hm : p ^ k ∣ m) : (p : R) ^ (k + 1) ∣ a ^ m - b ^ m := by
   obtain ⟨c, rfl⟩ := hm

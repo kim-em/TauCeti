@@ -11,21 +11,27 @@ import TauCeti.Analysis.SpecialFunctions.Integrals.ExponentialSqrt
 import TauCeti.NumberTheory.LSeries.Summatory.CompensatedMellin
 import TauCeti.NumberTheory.Chebyshev.DeLaValleePoussin
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.VonMangoldt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Chebyshev error weighted by `t⁻²`
+# The Chebyshev error weighted by $`t^{-2}`
 
-The weighted error `(ψ(t) - t) / t²` of Chebyshev's function is integrable on every ray
-`(y, ∞)` with `y > 0`. Its integral over `(1, ∞)` is `-1 - γ`, read off from the finite part of
-`ζ′/ζ` at one, and by the de la Vallée Poussin bound its tail above `y ≥ 1` is
-`O(exp(-c √(log y)))`.
+The weighted error $`(\psi(t) - t) / t^2` of Chebyshev's function is integrable on every ray
+$`(y, \infty)` with $`y > 0`. Its integral over $`(1, \infty)` is $`-1 - \gamma`, read off from the
+finite part of $`\zeta'/\zeta` at one, and by the de la Vallée Poussin bound its tail above
+$`y \ge 1` is $`O(\exp(-c \sqrt{\log y}))`.
 
 ## Main results
 
-* `Chebyshev.psi_sub_div_sq_eq_neg_inv_of_le_one`: `(ψ t - t) / t² = -t⁻¹` for `t ≤ 1`.
-* `Chebyshev.exists_abs_integral_psi_sub_div_sq_le`: integrability above one and the tail bound.
-* `Chebyshev.integrableOn_psi_sub_div_sq`: integrability above every positive cutoff.
-* `Chebyshev.integral_psi_sub_div_sq`: `∫_{1}^{∞} (ψ(t) - t) / t² dt = -1 - γ`.
+* {forward}`Chebyshev.psi_sub_div_sq_eq_neg_inv_of_le_one`: $`(\psi t - t) / t^2 = -t^{-1}` for
+  $`t \le 1`.
+* {forward}`Chebyshev.exists_abs_integral_psi_sub_div_sq_le`: integrability above one and the tail
+  bound.
+* {forward}`Chebyshev.integrableOn_psi_sub_div_sq`: integrability above every positive cutoff.
+* {forward}`Chebyshev.integral_psi_sub_div_sq`:
+  $`\int_1^{\infty} (\psi(t) - t) / t^2 dt = -1 - \gamma`.
 -/
 
 public section
@@ -35,8 +41,8 @@ open scoped Chebyshev Topology
 
 namespace Chebyshev
 
-/-- The weighted Chebyshev error `(ψ t - t) / t²` is integrable above one, and its tail above
-`y ≥ 1` decays like `exp (-c √(log y))`. -/
+/-- The weighted Chebyshev error $`(\psi t - t) / t^2` is integrable above one, and its tail above
+$`y \ge 1` decays like $`\exp (-c \sqrt{\log y})`. -/
 theorem exists_abs_integral_psi_sub_div_sq_le :
     ∃ c > 0, ∃ C > 0, IntegrableOn (fun t : ℝ ↦ (ψ t - t) / t ^ 2) (Ioi 1) ∧
       ∀ y : ℝ, 1 ≤ y → |∫ t in Ioi y, (ψ t - t) / t ^ 2| ≤ C * Real.exp (-c * √(Real.log y)) := by
@@ -65,7 +71,7 @@ theorem exists_abs_integral_psi_sub_div_sq_le :
       exact TauCeti.integral_Ioi_inv_mul_exp_neg_mul_sqrt_log_le hc hy
     _ = _ := by ring
 
-/-- Below one the Chebyshev function vanishes, so the weighted error is `-t⁻¹`. -/
+/-- Below one the Chebyshev function vanishes, so the weighted error is $`-t^{-1}`. -/
 theorem psi_sub_div_sq_eq_neg_inv_of_le_one {t : ℝ} (ht : t ≤ 1) :
     (ψ t - t) / t ^ 2 = -t⁻¹ := by
   rw [psi_eq_zero_of_le_one ht, zero_sub]
@@ -93,7 +99,7 @@ theorem sum_vonMangoldt_sub_div_sq (t : ℝ) :
       (((ψ t - t) / t ^ 2 : ℝ) : ℂ) := by
   simp [psi, ← Finset.Icc_add_one_left_eq_Ioc]
 
-/-- The integral of the Chebyshev error against `dt/t²` from one to infinity is `-1 - γ`. -/
+/-- The integral of the Chebyshev error against $`dt/t^2` from one to infinity is $`-1 - \gamma`. -/
 theorem integral_psi_sub_div_sq :
     (∫ t in Ioi (1 : ℝ), (ψ t - t) / t ^ 2) = -Real.eulerMascheroniConstant - 1 := by
   have hsum : ∀ᶠ σ : ℝ in 𝓝[>] 1, LSeriesSummable (fun n ↦ (Λ n : ℂ)) (σ : ℂ) := by

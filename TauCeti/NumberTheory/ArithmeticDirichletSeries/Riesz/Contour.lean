@@ -12,21 +12,25 @@ import TauCeti.Analysis.Contour.Residue.Rectangle
 import TauCeti.Analysis.Contour.Residue.SimplePole
 import TauCeti.Analysis.MellinTransform.EdgeBounds
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-height contour shift for first Riesz sums
 
 The Perron–Riesz kernel has a simple pole at one. Moving the finite part of the line of
-integration to the left of one yields the main term `y F(1)` plus the tail, shifted-edge and two
+integration to the left of one yields the main term $`y F(1)` plus the tail, shifted-edge and two
 horizontal-edge integrals, without imposing any growth condition outside the rectangle on the
-continued Dirichlet series (`TauCeti.rieszSum_eq_residue_add_contour`).
+continued Dirichlet series ({forward}`TauCeti.rieszSum_eq_residue_add_contour`).
 
-The file also bounds the Riesz increment `rieszSum a (z(1+η)) - rieszSum a z - zη F(1)` from a
-bound on the continuation in the rectangle and a bound on the tails of the line `Re s = 2`,
-keeping the factor `η` on the shifted edge
-(`TauCeti.norm_rieszSum_sub_sub_mul_le_of_box_bound`).
+The file also bounds the Riesz increment
+$`\operatorname{rieszSum}(a, z(1+\eta)) - \operatorname{rieszSum}(a, z) - z\eta F(1)` from a bound
+on the continuation in the rectangle and a bound on the tails of the line
+$`\operatorname{Re} s = 2`, keeping the factor $`\eta` on the shifted edge
+({forward}`TauCeti.norm_rieszSum_sub_sub_mul_le_of_box_bound`).
 
-See Montgomery and Vaughan, *Multiplicative Number Theory I*, Chapter 5, for the use of
+See Montgomery and Vaughan, _Multiplicative Number Theory I_, Chapter 5, for the use of
 Perron inversion and contour shifts.
 -/
 
@@ -52,9 +56,10 @@ private lemma perronRiesz_integrand_residue {F : ℂ → ℂ} {y : ℝ} (hy : 0 
   simpa [g, cpow_one] using
     Contour.residue_eq_of_eventuallyEq_div_sub hg (Filter.Eventually.of_forall heq)
 
-/-- **Finite-height Perron–Riesz shift.** If a Dirichlet series on `Re s = c` has a holomorphic
-continuation `F` to the rectangle down to `Re s = σ`, with `0 < σ < 1 < c`, its first Riesz sum
-is `y F(1)` plus the integral on the shifted edge, the two horizontal edges and the tails. -/
+/-- *Finite-height Perron–Riesz shift.* If a Dirichlet series on $`\operatorname{Re} s = c` has a
+holomorphic continuation {lean}`F` to the rectangle down to $`\operatorname{Re} s = \sigma`, with
+$`0 < \sigma < 1 < c`, its first Riesz sum is $`y F(1)` plus the integral on the shifted edge, the
+two horizontal edges and the tails. -/
 theorem rieszSum_eq_residue_add_contour {a : ℕ → ℂ} {F : ℂ → ℂ} {y σ c T : ℝ}
     (hy : 0 ≤ y) (hσ : 0 < σ) (hσ₁ : σ < 1) (hc : 1 < c) (hT : 0 < T)
     (ha : LSeriesSummable a c) (hFc : ContinuousOn F (Icc σ c ×ℂ Icc (-T) T))
@@ -237,11 +242,12 @@ private lemma rieszSum_sub_sub_mul_eq_contour {a : ℕ → ℂ} {F : ℂ → ℂ
   rw [integral_sub ((hR w hw).integrableOn (s := {t | T < |t|})) (hR z hz).integrableOn]
   ring
 
-/-- **First Riesz increments with a finite-height bound.** A Dirichlet series on `Re s = 2`
-continued to `[σ,2] × [-T,T]` has a Riesz increment from `z` to `z(1+η)` with main term
-`zη F(1)`. If `A` bounds the continuation on the rectangle and `B` on the two tails, the
-shifted edge costs `O(A η z^σ log(1 + T/(1-σ)))` and the other edges and tails cost
-`O((A+B) z²/T)` for `T ≥ 1`. -/
+/-- *First Riesz increments with a finite-height bound.* A Dirichlet series on
+$`\operatorname{Re} s = 2` continued to $`[\sigma,2] \times [-T,T]` has a Riesz increment from
+{lean}`z` to $`z(1+\eta)` with main term $`z\eta F(1)`. If {lean}`A` bounds the continuation on the
+rectangle and {lean}`B` on the two tails, the shifted edge costs
+$`O(A \eta z^{\sigma} \log(1 + T/(1-\sigma)))` and the other edges and tails cost $`O((A+B) z^2/T)`
+for $`T \ge 1`. -/
 theorem norm_rieszSum_sub_sub_mul_le_of_box_bound {a : ℕ → ℂ} {F : ℂ → ℂ} {z η σ T A B : ℝ}
     (hz : 1 ≤ z) (hη : 0 ≤ η) (hη₁ : η ≤ 1) (hσ : 0 < σ) (hσ₁ : σ < 1) (hT : 1 ≤ T)
     (ha : LSeriesSummable a 2) (hFc : ContinuousOn F (Icc σ 2 ×ℂ Icc (-T) T))

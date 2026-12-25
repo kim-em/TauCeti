@@ -11,19 +11,21 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.NumberTheory.AbelSummation
 import TauCeti.Algebra.BigOperators.Intervals
 
+set_option doc.verso true
+
 /-!
 # The normalized first Riesz sum and the summatory error
 
-If the summatory function of `a` has main term `A * x`, its error divided by `x²`
+If the summatory function of $`a` has main term $`A \cdot x`, its error divided by $`x^2`
 controls the first Riesz sum divided by its length. When that weighted error is
 integrable, its integral is the constant term of the normalized sum. If the Dirichlet
-series also converges for real `s` sufficiently close to `1` from above, this constant is
-its right-hand limit at `1` after subtracting `A * s / (s - 1)`.
+series also converges for real $`s` sufficiently close to $`1` from above, this constant is
+its right-hand limit at $`1` after subtracting $`A \cdot s / (s - 1)`.
 The remaining error is exactly minus the integral over the tail, so a bound for the
 unsmoothed error yields one for the smoothed error by integration.
 
-The normalization for signed prime sums is the one in L. Sernau's `grh-lean`,
-`grh/src/New/Reduction/Zeros/PrimeError` (revision `72fead1`).
+The normalization for signed prime sums is the one in L. Sernau's grh-lean,
+the file grh/src/New/Reduction/Zeros/PrimeError (revision 72fead1).
 -/
 
 public section
@@ -34,7 +36,7 @@ open scoped Topology
 namespace TauCeti
 
 /-- The first Riesz sum divided by its length is the integral of the summatory function
-against `t⁻²` on `(1, y]`, where `y` is the length. Both sides vanish for `y ≤ 1`. -/
+against $`t^{-2}` on $`(1, y]`, where {lean}`y` is the length. Both sides vanish for $`y \le 1`. -/
 theorem rieszSum_div_eq_integral_summatory (a : ℕ → ℂ) (y : ℝ) :
     rieszSum a y / (y : ℂ) =
       ∫ t in Ioc (1 : ℝ) y, (∑ n ∈ Finset.Icc 1 ⌊t⌋₊, a n) / (t : ℂ) ^ 2 := by
@@ -71,7 +73,7 @@ theorem rieszSum_div_eq_integral_summatory (a : ℕ → ℂ) (y : ℝ) :
     ring
 
 /-- Subtracting the logarithmic main term from the normalized first Riesz sum leaves
-the integral of the summatory error against `t⁻²`. -/
+the integral of the summatory error against $`t^{-2}`. -/
 theorem rieszSum_div_sub_log_eq_integral (a : ℕ → ℂ) (A : ℂ) {y : ℝ} (hy : 1 ≤ y) :
     rieszSum a y / (y : ℂ) - A * (Real.log y : ℂ) =
       ∫ t in Ioc (1 : ℝ) y, ((∑ n ∈ Finset.Icc 1 ⌊t⌋₊, a n) - A * t) / (t : ℂ) ^ 2 := by
@@ -98,7 +100,7 @@ theorem rieszSum_div_sub_log_eq_integral (a : ℕ → ℂ) (A : ℂ) {y : ℝ} (
   field_simp [hpos (Ioc_subset_Icc_self ht)]
 
 /-- The constant term of the normalized first Riesz sum is the integral of the summatory
-error against `t⁻²`, provided this weighted error is absolutely integrable. -/
+error against $`t^{-2}`, provided this weighted error is absolutely integrable. -/
 theorem tendsto_rieszSum_div_sub_log (a : ℕ → ℂ) (A : ℂ)
     (hE : IntegrableOn (fun t : ℝ ↦ ((∑ n ∈ Finset.Icc 1 ⌊t⌋₊, a n) - A * t) / (t : ℂ) ^ 2)
       (Ioi 1)) :
@@ -119,10 +121,10 @@ theorem rieszSum_div_sub_log_sub_integral_eq_neg_integral (a : ℕ → ℂ) (A :
   rw [rieszSum_div_sub_log_eq_integral a A hy, ← intervalIntegral.integral_of_le hy,
     ← intervalIntegral.integral_Ioi_sub_Ioi hE hy, sub_sub_cancel_left]
 
-/-- Suppose the weighted summatory error is integrable on `(1, ∞)` and the Dirichlet series
-converges just to the right of `1`, where its compensated version tends to `c`. For `y ≥ 1`,
-subtracting `c` and the logarithmic main term from the normalized first Riesz sum leaves the
-negative tail integral of the weighted summatory error. -/
+/-- Suppose the weighted summatory error is integrable on $`(1, \infty)` and the Dirichlet series
+converges just to the right of $`1`, where its compensated version tends to {lean}`c`. For
+$`y \ge 1`, subtracting {lean}`c` and the logarithmic main term from the normalized first Riesz sum
+leaves the negative tail integral of the weighted summatory error. -/
 theorem rieszSum_div_sub_log_sub_eq_neg_integral_of_tendsto {a : ℕ → ℂ} {A c : ℂ}
     (ha : ∀ᶠ σ : ℝ in 𝓝[>] 1, LSeriesSummable a (σ : ℂ))
     (hE : IntegrableOn (fun t : ℝ ↦ ((∑ n ∈ Finset.Icc 1 ⌊t⌋₊, a n) - A * t) / (t : ℂ) ^ 2)

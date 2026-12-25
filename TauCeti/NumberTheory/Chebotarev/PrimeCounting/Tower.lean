@@ -6,50 +6,59 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.Chebotarev.PrimeCounting.VonMangoldt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Frobenius `ψ` along a normal subextension
+# Frobenius $`\psi` along a normal subextension
 
-Let `K ⊆ M ⊆ L` be number fields with `L / K` and `M / K` Galois. Restriction to `M` is a group
-homomorphism `Gal(L/K) → Gal(M/K)`, it carries the Artin class of a prime `𝔭` of `𝓞 K` to the
-Artin class of `𝔭` for `M / K` with no power taken
-(`NumberField.artinSymbol_map_restrictNormalHom`), and it commutes with powers of conjugacy
-classes. So a prime power `𝔭 ^ j` counted by `frobeniusPsi K L D` for a class `D` of `Gal(L/K)` is
-counted by `frobeniusPsi K M C` for the single class `C = ConjClasses.map _ D`, and the classes `D`
-lying over a fixed `C` contribute to it disjointly.
+Let $`K \subseteq M \subseteq L` be number fields with $`L / K` and $`M / K` Galois. Restriction to
+$`M` is a group homomorphism $`\operatorname{Gal}(L/K) \to \operatorname{Gal}(M/K)`, it carries the
+Artin class of a prime $`\mathfrak{p}` of $`\mathcal{O} K` to the Artin class of $`\mathfrak{p}` for
+$`M / K` with no power taken ({name}`NumberField.artinSymbol_map_restrictNormalHom`), and it
+commutes with powers of conjugacy classes. So a prime power $`\mathfrak{p}^j` counted by
+$`\operatorname{frobeniusPsi}(K, L, D)` for a class $`D` of $`\operatorname{Gal}(L/K)` is counted by
+$`\operatorname{frobeniusPsi}(K, M, C)` for the single class $`C` equal to {name}`ConjClasses.map`
+of $`D` under the restriction map, and the classes $`D` lying over a fixed $`C` contribute to it
+disjointly.
 
-This file records that refinement. Pointwise, the Frobenius weights of the classes over `C` add up
-to the Frobenius weight of `C` itself, except at prime powers based at a prime ramifying in `L`,
+This file records that refinement. Pointwise, the Frobenius weights of the classes over $`C` add up
+to the Frobenius weight of $`C` itself, except at prime powers based at a prime ramifying in $`L`,
 where the upper weights all vanish while the lower one need not. Summing over prime powers, any
-family of distinct classes over `C` gives a lower bound for `frobeniusPsi K M C`, and the full
-family misses only the finitely many primes of `ramifiedPrimes K L`, hence accounts for
-`frobeniusPsi K M C` up to `O(log x)`.
+family of distinct classes over $`C` gives a lower bound for
+$`\operatorname{frobeniusPsi}(K, M, C)`, and the full family misses only the finitely many primes of
+$`\operatorname{ramifiedPrimes}(K, L)`, hence accounts for $`\operatorname{frobeniusPsi}(K, M, C)`
+up to $`O(\log x)`.
 
-The lower bound is the shape the cyclotomic crossing consumes: over the compositum `M(μ_q)` of `M`
-with an auxiliary cyclotomic field, the classes of the tagged elements `(σ, τ)` for distinct `τ`
-are distinct classes over the class of `σ`, so the weighted asymptotics of their fibres add up to a
-lower bound for the weighted asymptotics of the fibre of `σ`.
+The lower bound is the shape the cyclotomic crossing consumes: over the compositum $`M(\mu_q)` of
+$`M` with an auxiliary cyclotomic field, the classes of the tagged elements $`(\sigma, \tau)` for
+distinct $`\tau` are distinct classes over the class of $`\sigma`, so the weighted asymptotics of
+their fibres add up to a lower bound for the weighted asymptotics of the fibre of $`\sigma`.
 
-There is no companion upper bound for a proper subfamily, and none is needed: the crossing closes
-by summing the lower bounds over all of `Gal(M/K)` against `ψ_M`, which
-`NumberField.Chebotarev.primePsi_univ_sub_sum_frobeniusPsi_isBigO_log` supplies.
+There is no companion upper bound for a proper subfamily, and none is needed: the crossing closes by
+summing the lower bounds over all of $`\operatorname{Gal}(M/K)` against $`\psi_M`, which
+{name (scope := "TauCeti.NumberTheory.Chebotarev.PrimeCounting.Partition")}`NumberField.Chebotarev.primePsi_univ_sub_sum_frobeniusPsi_isBigO_log`
+supplies.
 
 ## Main results
 
-* `NumberField.Chebotarev.sum_frobeniusPrimePowerWeight_map_restrictNormalHom`: at a single prime
-  power, the Frobenius weights of the classes of `Gal(L/K)` over `C` add up to the Frobenius weight
-  of `C`, unless the base ramifies in `L`, in which case they add up to `0`.
-* `NumberField.Chebotarev.sum_frobeniusPsi_le_frobeniusPsi`: the Frobenius `ψ` functions of any
-  finite family of distinct classes over `C` add up to at most `frobeniusPsi K M C`.
-* `NumberField.Chebotarev.frobeniusPsi_sub_sum_frobeniusPsi_le_primePsi`: over the full family,
-  the defect is at most `ψ` of the finite set `ramifiedPrimes K L`.
-* `NumberField.Chebotarev.frobeniusPsi_sub_sum_frobeniusPsi_isBigO_log`: hence the defect is
-  `O(log x)`.
+* {forward}`NumberField.Chebotarev.sum_frobeniusPrimePowerWeight_map_restrictNormalHom`: at a single
+  prime power, the Frobenius weights of the classes of $`\operatorname{Gal}(L/K)` over $`C` add up
+  to the Frobenius weight of $`C`, unless the base ramifies in $`L`, in which case they add up to
+  $`0`.
+* {forward}`NumberField.Chebotarev.sum_frobeniusPsi_le_frobeniusPsi`: the Frobenius $`\psi`
+  functions of any finite family of distinct classes over $`C` add up to at most
+  $`\operatorname{frobeniusPsi}(K, M, C)`.
+* {forward}`NumberField.Chebotarev.frobeniusPsi_sub_sum_frobeniusPsi_le_primePsi`: over the full
+  family, the defect is at most $`\psi` of the finite set $`\operatorname{ramifiedPrimes}(K, L)`.
+* {forward}`NumberField.Chebotarev.frobeniusPsi_sub_sum_frobeniusPsi_isBigO_log`: hence the defect
+  is $`O(\log x)`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §9 and Chapter VII, §13.
-* R. Sharifi, *Algebraic Number Theory*, the proof of Theorem 7.2.2, where the weighted count over
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §9 and Chapter VII, §13.
+* R. Sharifi, _Algebraic Number Theory_, the proof of Theorem 7.2.2, where the weighted count over
   an auxiliary compositum is bounded by the weighted count downstairs.
 -/
 
@@ -66,15 +75,16 @@ variable {K L M : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Fi
   [IsGalois K M]
 
 open scoped Classical in
-/-- **The Frobenius weights over a class add up to its own weight.** For a tower `K ⊆ M ⊆ L` with
-both `L / K` and `M / K` Galois and a conjugacy class `C` of `Gal(M/K)`, the powered Frobenius
-weights at a prime power `𝔭 ^ j` of the classes of `Gal(L/K)` restricting to `C` add up to the
-powered Frobenius weight of `C`, provided `𝔭` is unramified in `L`; if `𝔭` ramifies in `L` they add
-up to `0`, whatever the weight of `C` is.
+/-- *The Frobenius weights over a class add up to its own weight.* For a tower
+$`K \subseteq M \subseteq L` with both $`L / K` and $`M / K` Galois and a conjugacy class {lean}`C`
+of $`\operatorname{Gal}(M/K)`, the powered Frobenius weights at a prime power $`\mathfrak{p}^j` of
+the classes of $`\operatorname{Gal}(L/K)` restricting to {lean}`C` add up to the powered Frobenius
+weight of {lean}`C`, provided $`\mathfrak{p}` is unramified in {lean}`L`; if $`\mathfrak{p}`
+ramifies in {lean}`L` they add up to $`0`, whatever the weight of {lean}`C` is.
 
-At most one summand is ever nonzero, namely the one indexed by the `j`-th power of the Artin class
-of `𝔭` in `L / K`; restriction carries it to the `j`-th power of the Artin class of `𝔭` in
-`M / K`. -/
+At most one summand is ever nonzero, namely the one indexed by the $`j`-th power of the Artin class
+of $`\mathfrak{p}` in $`L / K`; restriction carries it to the $`j`-th power of the Artin class of
+$`\mathfrak{p}` in $`M / K`. -/
 theorem sum_frobeniusPrimePowerWeight_map_restrictNormalHom (C : ConjClasses (M ≃ₐ[K] M))
     (A : IdealPrimePower K) :
     ∑ D ∈ {D : ConjClasses (L ≃ₐ[K] L) |
@@ -117,10 +127,10 @@ theorem sum_frobeniusPrimePowerWeight_map_restrictNormalHom (C : ConjClasses (M 
       exact (mem_frobeniusPrimePowerSet_iff_artinSymbol_pow_eq hurM C).mp h
 
 open scoped Classical in
-/-- **Distinct classes over `C` give a lower bound for its Frobenius `ψ`.** For a tower
-`K ⊆ M ⊆ L` with both `L / K` and `M / K` Galois, the Frobenius `ψ` functions of a finite family of
-distinct conjugacy classes of `Gal(L/K)`, each restricting to `C`, add up to at most the Frobenius
-`ψ` function of `C`.
+/-- *Distinct classes over {lean}`C` give a lower bound for its Frobenius $`\psi`.* For a tower
+$`K \subseteq M \subseteq L` with both $`L / K` and $`M / K` Galois, the Frobenius $`\psi` functions
+of a finite family of distinct conjugacy classes of $`\operatorname{Gal}(L/K)`, each restricting to
+{lean}`C`, add up to at most the Frobenius $`\psi` function of {lean}`C`.
 
 This is the form the cyclotomic crossing uses: the tagged classes over an auxiliary compositum are
 distinct and all restrict to the class being counted, so their weighted contributions add. -/
@@ -143,9 +153,10 @@ theorem sum_frobeniusPsi_le_frobeniusPsi (C : ConjClasses (M ≃ₐ[K] M))
           fun _ ↦ frobeniusPrimePowerWeight_nonneg C A
 
 open scoped Classical in
-/-- **The classes over `C` account for its Frobenius `ψ` up to the ramified primes.** The prime
-powers counted by `frobeniusPsi K M C` and by no class of `Gal(L/K)` over `C` can only be based at
-a prime of `ramifiedPrimes K L`, so the resulting defect is at most `ψ` of that finite set. -/
+/-- *The classes over {lean}`C` account for its Frobenius $`\psi` up to the ramified primes.* The
+prime powers counted by {lean}`frobeniusPsi K M C` and by no class of $`\operatorname{Gal}(L/K)`
+over {lean}`C` can only be based at a prime of {lean}`ramifiedPrimes K L`, so the resulting defect
+is at most $`\psi` of that finite set. -/
 theorem frobeniusPsi_sub_sum_frobeniusPsi_le_primePsi (C : ConjClasses (M ≃ₐ[K] M)) (x : ℝ) :
     frobeniusPsi K M C x - ∑ D ∈ {D : ConjClasses (L ≃ₐ[K] L) |
         ConjClasses.map (AlgEquiv.restrictNormalHom M) D = C}, frobeniusPsi K L D x ≤
@@ -169,8 +180,8 @@ theorem frobeniusPsi_sub_sum_frobeniusPsi_le_primePsi (C : ConjClasses (M ≃ₐ
       Set.indicator_of_notMem (by simpa using hA)]
 
 open scoped Classical in
-/-- **The classes over `C` account for its Frobenius `ψ` up to `O(log x)`.** Only the prime powers
-based at the finitely many primes of `ramifiedPrimes K L` are missed. -/
+/-- *The classes over {lean}`C` account for its Frobenius $`\psi` up to $`O(\log x)`.* Only the
+prime powers based at the finitely many primes of {lean}`ramifiedPrimes K L` are missed. -/
 theorem frobeniusPsi_sub_sum_frobeniusPsi_isBigO_log (C : ConjClasses (M ≃ₐ[K] M)) :
     (fun x : ℝ ↦ frobeniusPsi K M C x - ∑ D ∈ {D : ConjClasses (L ≃ₐ[K] L) |
         ConjClasses.map (AlgEquiv.restrictNormalHom M) D = C}, frobeniusPsi K L D x) =O[atTop]

@@ -9,48 +9,58 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.ThreeF
 public import TauCeti.NumberTheory.Chebotarev.GaloisCharacter.Weight
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Restrict
 import TauCeti.NumberTheory.NumberField.DedekindZeta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Nonvanishing of Galois character series on the line `Re s = 1`
+# Nonvanishing of Galois character series on the line $`\operatorname{Re} s = 1`
 
-Let `F / K` be a finite Galois extension of number fields and `χ` a character of `Gal(F/K)`. On
-`Re s > 1` the `L`-series of `galoisCharacterWeight χ` does not vanish, by its Euler product. This
-file gives criteria for a function agreeing on `Re s > 1` with the `L`-series of
-`galoisCharacterWeight χ` to be nonzero at a point `s` of the line `Re s = 1`. In particular the
-series of the trivial character, which is the Dedekind zeta function of `K` with the Euler factors
-at the primes ramified in `F` deleted, does not vanish at any `s ≠ 1` with `Re s = 1`.
+Let $`F / K` be a finite Galois extension of number fields and $`\chi` a character of
+$`\operatorname{Gal}(F/K)`. On $`\operatorname{Re} s > 1` the $`L`-series of
+$`\operatorname{galoisCharacterWeight}(\chi)` does not vanish, by its Euler product. This file gives
+criteria for a function agreeing on $`\operatorname{Re} s > 1` with the $`L`-series of
+$`\operatorname{galoisCharacterWeight}(\chi)` to be nonzero at a point $`s` of the line
+$`\operatorname{Re} s = 1`. In particular the series of the trivial character, which is the Dedekind
+zeta function of $`K` with the Euler factors at the primes ramified in $`F` deleted, does not vanish
+at any $`s \ne 1` with $`\operatorname{Re} s = 1`.
 
-Together with the continuation across `Re s = 1`, this is what makes the logarithmic derivatives
-of these series, with the pole of the trivial one subtracted, continuous on `Re s ≥ 1`: the
-boundary behaviour required to apply a Tauberian theorem to the Frobenius von Mangoldt series.
+Together with the continuation across $`\operatorname{Re} s = 1`, this is what makes the logarithmic
+derivatives of these series, with the pole of the trivial one subtracted, continuous on
+$`\operatorname{Re} s \ge 1`: the boundary behaviour required to apply a Tauberian theorem to the
+Frobenius von Mangoldt series.
 
-The criterion is the `3-4-1` criterion `TauCeti.UnitaryIdealWeight.ne_zero_of_eqOn_LSeries` for
-the unitary weight `galoisCharacterUnitaryWeight χ`, whose pointwise square is the unitary weight
-of `χ²`. The remaining results handle the square: for `χ² = 1` its series is the trivial one, which
-continues across `Re s = 1` away from `s = 1` by
-`TauCeti.exists_differentiableOn_eq_LSeries_ofBadPrimes_sub`.
+The criterion is the $`3-4-1` criterion {name}`TauCeti.UnitaryIdealWeight.ne_zero_of_eqOn_LSeries`
+for the unitary weight $`\operatorname{galoisCharacterUnitaryWeight}(\chi)`, whose pointwise square
+is the unitary weight of $`\chi^2`. The remaining results handle the square: for $`\chi^2 = 1` its
+series is the trivial one, which continues across $`\operatorname{Re} s = 1` away from $`s = 1` by
+{name}`TauCeti.exists_differentiableOn_eq_LSeries_ofBadPrimes_sub`.
 
 ## Main results
 
-* `MonoidHom.LSeries_galoisCharacterWeight_ne_zero`: the series of `χ` is nonzero on `Re s > 1`.
-* `NumberField.Chebotarev.ne_zero_of_eqOn_LSeries_galoisCharacterWeight`: a continuation of the
-  series of `χ`, differentiable at `s = 1 + it`, is nonzero at `s` provided some continuation of
-  the series of `χ²` is continuous at `1 + 2it`.
-* `NumberField.Chebotarev.ne_zero_of_eqOn_LSeries_galoisCharacterWeight_of_sq_eq_one`: for
-  `χ² = 1`, a continuation of the series of `χ` is nonzero on `Re s = 1` away from `s = 1`.
-* `NumberField.Chebotarev.ne_zero_of_eqOn_LSeries_galoisCharacterWeight_one`: a continuation of
-  the trivial-character series is nonzero at every point of `Re s = 1` where it is differentiable
-  (there is none at the pole `s = 1`).
-* `NumberField.Chebotarev.exists_continuousOn_eq_neg_logDeriv_galoisCharacterWeight_one_sub`:
+* {forward}`MonoidHom.LSeries_galoisCharacterWeight_ne_zero`: the series of $`\chi` is nonzero on
+  $`\operatorname{Re} s > 1`.
+* {forward}`NumberField.Chebotarev.ne_zero_of_eqOn_LSeries_galoisCharacterWeight`: a continuation of
+  the series of $`\chi`, differentiable at $`s = 1 + it`, is nonzero at $`s` provided some
+  continuation of the series of $`\chi^2` is continuous at $`1 + 2it`.
+* {forward}`NumberField.Chebotarev.ne_zero_of_eqOn_LSeries_galoisCharacterWeight_of_sq_eq_one`: for
+  $`\chi^2 = 1`, a continuation of the series of $`\chi` is nonzero on $`\operatorname{Re} s = 1`
+  away from $`s = 1`.
+* {forward}`NumberField.Chebotarev.ne_zero_of_eqOn_LSeries_galoisCharacterWeight_one`: a
+  continuation of the trivial-character series is nonzero at every point of
+  $`\operatorname{Re} s = 1` where it is differentiable (there is none at the pole $`s = 1`).
+* {forward}`NumberField.Chebotarev.exists_continuousOn_eq_neg_logDeriv_galoisCharacterWeight_one_sub`:
   the regularized logarithmic derivative of the trivial character extends continuously to
-  `Re s ≥ 1`.
+  $`\operatorname{Re} s \ge 1`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, Chapter 4.
-* The case analysis on `χ²` follows Mathlib's `Mathlib/NumberTheory/LSeries/Nonvanishing.lean`
-  (Michael Stoll and David Loeffler), where `DirichletCharacter.LFunction_ne_zero_of_re_eq_one`
-  proves the analogous statement for Dirichlet `L`-functions.
+* H. Davenport, _Multiplicative Number Theory_, Chapter 4.
+* The case analysis on $`\chi^2` follows Mathlib's
+  {module -checked}`Mathlib.NumberTheory.LSeries.Nonvanishing` (Michael Stoll and David Loeffler),
+  where
+  {name (scope := "Mathlib.NumberTheory.LSeries.Nonvanishing")}`DirichletCharacter.LFunction_ne_zero_of_re_eq_one`
+  proves the analogous statement for Dirichlet $`L`-functions.
 -/
 
 public section
@@ -61,9 +71,10 @@ open scoped Topology
 variable {K F : Type*} [Field K] [NumberField K] [Field F] [NumberField F] [Algebra K F]
   [IsGalois K F]
 
-/-- **Nonvanishing on `Re s > 1`.** For a finite Galois extension `F / K` and a character `χ` of
-`Gal(F/K)`, the `L`-series of `galoisCharacterWeight χ` is nonzero at every `s` with `1 < Re s`,
-where its Euler product converges absolutely. -/
+/-- *Nonvanishing on $`\operatorname{Re} s > 1`.* For a finite Galois extension $`F / K` and a
+character {lean}`χ` of $`\operatorname{Gal}(F/K)`, the $`L`-series of
+$`\operatorname{galoisCharacterWeight}(\chi)` is nonzero at every {lean}`s` with
+$`1 < \operatorname{Re} s`, where its Euler product converges absolutely. -/
 theorem MonoidHom.LSeries_galoisCharacterWeight_ne_zero (χ : (F ≃ₐ[K] F) →* ℂˣ) {s : ℂ}
     (hs : 1 < s.re) :
     LSeries (normCoeff K χ.galoisCharacterWeight.toIdealArithmeticFunction) s ≠ 0 :=
@@ -95,10 +106,11 @@ private theorem exists_differentiableAt_eqOn_LSeries_galoisCharacterWeight_one :
   · dsimp only
     rw [hGL s hs, MonoidHom.galoisCharacterWeight_one, sub_add_cancel]
 
-/-- **The `3-4-1` criterion for a Galois character.** Let `F / K` be a finite Galois extension,
-`χ` a character of `Gal(F/K)`, and `s = 1 + it`. If `f` is complex differentiable at `s` and `f₂`
-is continuous at `1 + 2it = 2s - 1`, and they agree on `Re s > 1` with the `L`-series of `χ` and of
-`χ²` respectively, then `f s ≠ 0`. -/
+/-- *The $`3-4-1` criterion for a Galois character.* Let $`F / K` be a finite Galois extension,
+{lean}`χ` a character of $`\operatorname{Gal}(F/K)`, and $`s = 1 + it`. If {lean}`f` is complex
+differentiable at {lean}`s` and {lean}`f₂` is continuous at $`1 + 2it = 2s - 1`, and they agree on
+$`\operatorname{Re} s > 1` with the $`L`-series of {lean}`χ` and of $`\chi^2` respectively, then
+{lean}`f s ≠ 0`. -/
 theorem ne_zero_of_eqOn_LSeries_galoisCharacterWeight (χ : (F ≃ₐ[K] F) →* ℂˣ) {s : ℂ}
     (hs : s.re = 1) {f f₂ : ℂ → ℂ} (hf : DifferentiableAt ℂ f s)
     (hfL : Set.EqOn f (LSeries (normCoeff K χ.galoisCharacterWeight.toIdealArithmeticFunction))
@@ -121,10 +133,11 @@ theorem ne_zero_of_eqOn_LSeries_galoisCharacterWeight (χ : (F ≃ₐ[K] F) →*
   exact χ.galoisCharacterUnitaryWeight.ne_zero_of_eqOn_LSeries hs hf (by rwa [h₁]) hf₂
     (by rwa [h₂])
 
-/-- **Nonvanishing on `Re s = 1` for a character of order at most two.** Let `F / K` be a finite
-Galois extension and `χ` a character of `Gal(F/K)` with `χ² = 1`. If `f` agrees on `Re s > 1` with
-the `L`-series of `χ` and is complex differentiable at a point `s ≠ 1` with `Re s = 1`, then
-`f s ≠ 0`. -/
+/-- *Nonvanishing on $`\operatorname{Re} s = 1` for a character of order at most two.* Let $`F / K`
+be a finite Galois extension and {lean}`χ` a character of $`\operatorname{Gal}(F/K)` with
+$`\chi^2 = 1`. If {lean}`f` agrees on $`\operatorname{Re} s > 1` with the $`L`-series of {lean}`χ`
+and is complex differentiable at a point $`s \ne 1` with $`\operatorname{Re} s = 1`, then
+{lean}`f s ≠ 0`. -/
 theorem ne_zero_of_eqOn_LSeries_galoisCharacterWeight_of_sq_eq_one (χ : (F ≃ₐ[K] F) →* ℂˣ)
     (hχ : χ ^ 2 = 1) {f : ℂ → ℂ} {s : ℂ} (hs : s.re = 1) (hs1 : s ≠ 1)
     (hf : DifferentiableAt ℂ f s)
@@ -138,11 +151,12 @@ theorem ne_zero_of_eqOn_LSeries_galoisCharacterWeight_of_sq_eq_one (χ : (F ≃�
   exact ne_zero_of_eqOn_LSeries_galoisCharacterWeight χ hs hf hfL (hT _ hs₂ hs₂1).continuousAt
     (by rwa [hχ])
 
-/-- **The trivial-character series has no zeros on `Re s = 1`.** Let `F / K` be a finite Galois
-extension. If `f` agrees on `Re s > 1` with the `L`-series of the trivial character of `Gal(F/K)`,
-which is the Dedekind zeta function of `K` with the Euler factors at the ramified primes deleted,
-and `f` is complex differentiable at a point `s` with `Re s = 1`, then `f s ≠ 0`. At the pole
-`s = 1` there is no such `f`, so the statement is only of interest for `s ≠ 1`. -/
+/-- *The trivial-character series has no zeros on $`\operatorname{Re} s = 1`.* Let $`F / K` be a
+finite Galois extension. If {lean}`f` agrees on $`\operatorname{Re} s > 1` with the $`L`-series of
+the trivial character of $`\operatorname{Gal}(F/K)`, which is the Dedekind zeta function of
+{lean}`K` with the Euler factors at the ramified primes deleted, and {lean}`f` is complex
+differentiable at a point {lean}`s` with $`\operatorname{Re} s = 1`, then {lean}`f s ≠ 0`. At the
+pole $`s = 1` there is no such {lean}`f`, so the statement is only of interest for $`s \ne 1`. -/
 theorem ne_zero_of_eqOn_LSeries_galoisCharacterWeight_one {f : ℂ → ℂ} {s : ℂ} (hs : s.re = 1)
     (hf : DifferentiableAt ℂ f s)
     (hfL : Set.EqOn f (LSeries (normCoeff K
@@ -170,11 +184,11 @@ theorem ne_zero_of_eqOn_LSeries_galoisCharacterWeight_one {f : ℂ → ℂ} {s :
   rw [hfL (by simpa using ht)]
 
 variable (K F) in
-/-- **The regularized boundary function of the trivial character.** Let `F / K` be a finite
-Galois extension and `L_1` the `L`-series of the trivial character of `Gal(F/K)`, that is the
-Dedekind zeta function of `K` with the Euler factors at the primes ramified in `F` deleted. Then
-`-L_1'(s) / L_1(s) - 1 / (s - 1)` extends from `Re s > 1` to a function continuous on
-`Re s ≥ 1`. -/
+/-- *The regularized boundary function of the trivial character.* Let $`F / K` be a finite Galois
+extension and $`L_1` the $`L`-series of the trivial character of $`\operatorname{Gal}(F/K)`, that is
+the Dedekind zeta function of {lean}`K` with the Euler factors at the primes ramified in {lean}`F`
+deleted. Then $`-L_1'(s) / L_1(s) - 1 / (s - 1)` extends from $`\operatorname{Re} s > 1` to a
+function continuous on $`\operatorname{Re} s \ge 1`. -/
 theorem exists_continuousOn_eq_neg_logDeriv_galoisCharacterWeight_one_sub : ∃ G : ℂ → ℂ,
     ContinuousOn G {s | 1 ≤ s.re} ∧ ∀ s : ℂ, 1 < s.re →
       G s = -logDeriv (LSeries (normCoeff K

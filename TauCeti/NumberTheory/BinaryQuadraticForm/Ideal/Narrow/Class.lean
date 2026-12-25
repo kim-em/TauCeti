@@ -12,35 +12,41 @@ public import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.NarrowPic
 import TauCeti.Algebra.QuadraticAlgebra.Discriminant
 import Mathlib.RingTheory.Norm.Basic
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Oriented form ideals and narrow classes
 
-The primitive form ideal is corrected by `√D` when its leading coefficient is negative.
-For every nonsquare discriminant, this correction makes proper changes of variables
-scale the ideal by a positive-norm element (for negative discriminant every nonzero element
-has positive norm). The resulting class in the existing narrow Picard group is therefore
-invariant under the left special-linear action, and the oriented ideal descends to proper
-classes; forgetting positivity maps `narrowPicClass` to the wide Picard class `picClass`
-(`narrowToPic_narrowPicClass`). The dictionary with the narrow Picard group, in
-`Narrow/Equivalence.lean`, is for positive discriminant; for negative discriminant the positive
-definite classes map to the Picard group instead (`posDefProperClassToPic`).
+The primitive form ideal is corrected by $`\sqrt{D}` when its leading coefficient is negative. For
+every nonsquare discriminant, this correction makes proper changes of variables scale the ideal by a
+positive-norm element (for negative discriminant every nonzero element has positive norm). The
+resulting class in the existing narrow Picard group is therefore invariant under the left
+special-linear action, and the oriented ideal descends to proper classes; forgetting positivity maps
+{forward (full := TauCeti.BinaryQuadraticForm.narrowPicClass)}`narrowPicClass` to the wide Picard
+class {forward_lean (ns := TauCeti.BinaryQuadraticForm)}`picClass`
+({forward (full := TauCeti.BinaryQuadraticForm.narrowToPic_narrowPicClass)}`narrowToPic_narrowPicClass`).
+The dictionary with the narrow Picard group, in
+{module -checked}`TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.Narrow.Equivalence`, is for
+positive discriminant; for negative discriminant the positive definite classes map to the Picard
+group instead ({forward_lean (ns := TauCeti.BinaryQuadraticForm)}`posDefProperClassToPic`).
 
 ## Main definitions and results
 
-* `TauCeti.BinaryQuadraticForm.idealSignFactor`: the sign correction, `1` for a positive
-  leading coefficient and `√D` otherwise.
-* `TauCeti.BinaryQuadraticForm.orientedInvertibleFractionalIdeal`: the form ideal corrected by
-  `idealSignFactor`.
-* `TauCeti.BinaryQuadraticForm.narrowPicClass`: the class of the oriented ideal in the narrow
-  Picard group, with `TauCeti.BinaryQuadraticForm.narrowPicClass_smul` showing that it is
-  invariant under `SL(2, ℤ)`.
-* `TauCeti.BinaryQuadraticForm.properClassToNarrowPic`: the resulting map from proper classes of
-  primitive forms of a nonsquare discriminant to the narrow Picard group.
+* {forward}`TauCeti.BinaryQuadraticForm.idealSignFactor`: the sign correction, $`1` for a positive
+  leading coefficient and $`\sqrt{D}` otherwise.
+* {forward}`TauCeti.BinaryQuadraticForm.orientedInvertibleFractionalIdeal`: the form ideal corrected
+  by {forward (full := TauCeti.BinaryQuadraticForm.idealSignFactor)}`idealSignFactor`.
+* {forward}`TauCeti.BinaryQuadraticForm.narrowPicClass`: the class of the oriented ideal in the
+  narrow Picard group, with {forward}`TauCeti.BinaryQuadraticForm.narrowPicClass_smul` showing that
+  it is invariant under $`\operatorname{SL}(2, \mathbb{Z})`.
+* {forward}`TauCeti.BinaryQuadraticForm.properClassToNarrowPic`: the resulting map from proper
+  classes of primitive forms of a nonsquare discriminant to the narrow Picard group.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7, Theorem 7.7 and the narrow analogue.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7, Theorem 7.7 and the narrow analogue.
 -/
 
 public section
@@ -54,7 +60,7 @@ namespace TauCeti.BinaryQuadraticForm
 variable (f : BinaryQuadraticForm ℤ) (D : ℤ) [Fact (¬ IsSquare D)]
 
 -- The nonsquare hypothesis supplies the field structure used by Units.mk0.
-/-- The orientation correction: one for positive leading coefficient, and `√D` otherwise.
+/-- The orientation correction: one for positive leading coefficient, and $`\sqrt{D}` otherwise.
 For nonsquare discriminant the leading coefficient cannot vanish. -/
 def idealSignFactor : (QuadraticAlgebra ℚ (D : ℚ) 0)ˣ :=
   if 0 < f.a then 1 else Units.mk0 omega (by
@@ -71,7 +77,7 @@ def idealSignFactor : (QuadraticAlgebra ℚ (D : ℚ) 0)ˣ :=
     (f.idealSignFactor D : QuadraticAlgebra ℚ (D : ℚ) 0) = omega := by
   simp only [idealSignFactor, ite_eq_right ha, Units.val_mk0]
 
-/-- The norm of the orientation correction is one or `-D`, according to the leading sign. -/
+/-- The norm of the orientation correction is one or $`-D`, according to the leading sign. -/
 theorem norm_idealSignFactor :
     Algebra.norm ℚ (f.idealSignFactor D : QuadraticAlgebra ℚ (D : ℚ) 0) =
       if 0 < f.a then 1 else -(D : ℚ) := by
@@ -100,7 +106,7 @@ theorem orientedInvertibleFractionalIdeal_of_a_pos (hf : f.discrim = D)
   rw [orientedInvertibleFractionalIdeal_def, idealSignFactor_of_a_pos f D ha,
     map_one, one_mul]
 
-/-- Negative-leading representatives use the original ideal scaled by `√D`. -/
+/-- Negative-leading representatives use the original ideal scaled by $`\sqrt{D}`. -/
 theorem coe_orientedInvertibleFractionalIdeal_of_a_neg (hf : f.discrim = D)
     (hprim : f.IsPrimitive) (ha : f.a < 0) :
     (f.orientedInvertibleFractionalIdeal D hf hprim).val =
@@ -227,7 +233,7 @@ theorem narrowPicClass_eq_mk_of_smul_a_pos (hf : f.discrim = D) (hprim : f.IsPri
     orientedInvertibleFractionalIdeal_of_a_pos _ _ _ _ ha]
 
 /-- Forgetting positivity maps the oriented narrow class of a primitive form to its wide Picard
-class, because the orientation factor `idealSignFactor` generates a principal ideal. -/
+class, because the orientation factor {name}`idealSignFactor` generates a principal ideal. -/
 @[simp] theorem narrowToPic_narrowPicClass (D : ℤ) (hD : D % 4 = 0 ∨ D % 4 = 1)
     [Fact (¬ IsSquare D)] {f : BinaryQuadraticForm ℤ} (hf : f.discrim = D)
     (hprim : f.IsPrimitive) :
@@ -238,9 +244,11 @@ class, because the orientation factor `idealSignFactor` generates a principal id
     picClass_def]
 
 /-- The oriented ideal construction descends to proper classes of primitive forms of nonsquare
-discriminant, with values in the supplier's narrow Picard group. For positive discriminant this
-is the bijection of `Narrow/Equivalence.lean`; for negative discriminant the dictionary is instead
-`posDefProperClassToPic`, from the positive definite classes to the Picard group. -/
+discriminant, with values in the supplier's narrow Picard group. For positive discriminant this is
+the bijection of
+{module -checked}`TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.Narrow.Equivalence`; for negative
+discriminant the dictionary is instead {name}`posDefProperClassToPic`, from the positive definite
+classes to the Picard group. -/
 def properClassToNarrowPic (D : ℤ) (hD : D % 4 = 0 ∨ D % 4 = 1) [Fact (¬ IsSquare D)] :
     MulAction.orbitRel.Quotient SL(2, ℤ) (primitiveForms D) →
       GlobalNumberFields.NarrowPic (QuadraticOrder.numberFieldOrder D hD) :=

@@ -8,22 +8,28 @@ module
 public import TauCeti.NumberTheory.Chebotarev.RamifiedPrimes
 public import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 public import TauCeti.NumberTheory.NumberField.RamifiedPrimes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Ramified primes of a number field over `ℚ`, as places and as rational primes
+# Ramified primes of a number field over $`\mathbb{Q}`, as places and as rational primes
 
-A number field `L` has two descriptions of the primes of `ℚ` that ramify in it. The Chebotarev
-API records them as height-one primes of `𝓞 ℚ`, `NumberField.Chebotarev.ramifiedPrimes ℚ L`, with
-unramifiedness over the base ring `𝓞 ℚ`. The quadratic and multiquadratic API records them as
-natural numbers, `NumberField.ramifiedPrimes L`, with unramifiedness over `ℤ`. The two agree under
-the bijection `v ↦ N(v)` between the places of `ℚ` and the rational primes, because `ℤ → 𝓞 ℚ` is
-an isomorphism, so unramifiedness over `ℤ` and over `𝓞 ℚ` coincide
-(`Ideal.isUnramifiedAt_ringOfIntegers_rat_iff`).
+A number field $`L` has two descriptions of the primes of $`\mathbb{Q}` that ramify in it. The
+Chebotarev API records them as height-one primes of $`\mathcal{O} \mathbb{Q}`,
+{name}`NumberField.Chebotarev.ramifiedPrimes` of $`L` over $`\mathbb{Q}`, with unramifiedness
+over the base ring $`\mathcal{O} \mathbb{Q}`. The quadratic and multiquadratic API records them
+as natural numbers,
+{name}`NumberField.ramifiedPrimes` of $`L`, with unramifiedness over $`\mathbb{Z}`. The two agree
+under the bijection $`v \mapsto N(v)` between the places of $`\mathbb{Q}` and the rational primes,
+because $`\mathbb{Z} \to \mathcal{O} \mathbb{Q}` is an isomorphism, so unramifiedness over
+$`\mathbb{Z}` and over $`\mathcal{O} \mathbb{Q}` coincide
+({name}`Ideal.isUnramifiedAt_ringOfIntegers_rat_iff`).
 
 ## Main results
 
-* `NumberField.Chebotarev.mem_ramifiedPrimes_rat_iff`: a place `v` of `ℚ` ramifies in `L` exactly
-  when its rational prime `N(v)` does.
+* {forward}`NumberField.Chebotarev.mem_ramifiedPrimes_rat_iff`: a place $`v` of $`\mathbb{Q}`
+  ramifies in $`L` exactly when its rational prime $`N(v)` does.
 -/
 
 public section
@@ -35,8 +41,8 @@ variable {L : Type*} [Field L] [NumberField L]
 
 namespace NumberField.Chebotarev
 
-/-- **Ramified places of `ℚ` and ramified rational primes.** A place `v` of `ℚ` ramifies in `L`
-exactly when the rational prime `N(v)` below it does. -/
+/-- *Ramified places of $`\mathbb{Q}` and ramified rational primes.* A place {lean}`v` of
+$`\mathbb{Q}` ramifies in {lean}`L` exactly when the rational prime $`N(v)` below it does. -/
 theorem mem_ramifiedPrimes_rat_iff (v : HeightOneSpectrum (𝓞 ℚ)) :
     v ∈ ramifiedPrimes ℚ L ↔ Ideal.absNorm v.asIdeal ∈ NumberField.ramifiedPrimes L := by
   rw [← not_iff_not, notMem_ramifiedPrimes_iff_isUnramifiedIn, NumberField.mem_ramifiedPrimes_iff,

@@ -13,21 +13,26 @@ import Mathlib.Tactic.Positivity
 import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.Algebra.Polynomial.Card.BoundedCoeff
 import TauCeti.Data.Int.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monic integer polynomials in a weighted coefficient box
 
-For a degree `n` and a real cutoff `X`, `TauCeti.monicWeightedBox n X` is the set of monic
-integer polynomials `x^n + a₁ x^(n-1) + ⋯ + aₙ` of degree `n` with `|aᵢ| < X^i` for every `i`.
-Giving the coefficient `aᵢ` weight `i` makes the discriminant of a monic polynomial weighted
-homogeneous of weight `n(n-1)`, so this box is the natural height ball over which monic
-polynomials with local or Galois conditions are counted. Indexed by the power of `x`, the
-coefficient of `x^i` is bounded by `X^(n-i)`; `TauCeti.mem_monicWeightedBox_iff_descending`
-lists the coefficients from `x^(n-1)` down instead.
+For a degree $`n` and a real cutoff $`X`, {forward_lean}`TauCeti.monicWeightedBox n X` is the set of
+monic integer polynomials $`x^n + a_1 x^{n-1} + \cdots + a_n` of degree $`n` with $`|a_i| < X^i` for
+every $`i`. Giving the coefficient $`a_i` weight $`i` makes the discriminant of a monic polynomial
+weighted homogeneous of weight $`n(n-1)`, so this box is the natural height ball over which monic
+polynomials with local or Galois conditions are counted. Indexed by the power of $`x`, the
+coefficient of $`x^i` is bounded by $`X^{n-i}`;
+{forward}`TauCeti.mem_monicWeightedBox_iff_descending` lists the coefficients from $`x^{n-1}` down
+instead.
 
-Removing the constant term, `Polynomial.divX` maps the degree `n + 1` box into the degree `n`
-box. The box lies in the coefficient box of `TauCeti.Polynomial.ncard_natDegree_le_coeff_mem_pi`,
-so it is finite, with at most `3^n X^(n(n+1)/2)` elements once `X ≥ 1`.
+Removing the constant term, {name}`Polynomial.divX` maps the degree $`n + 1` box into the degree
+$`n` box. The box lies in the coefficient box of
+{name}`TauCeti.Polynomial.ncard_natDegree_le_coeff_mem_pi`, so it is finite, with at most
+$`3^n X^{n(n+1)/2}` elements once $`X \ge 1`.
 -/
 
 public section
@@ -36,8 +41,8 @@ open Polynomial
 
 namespace TauCeti
 
-/-- The monic integer polynomials of degree `n` whose coefficient of `x^i` has absolute value
-less than `X^(n-i)`, for every `i < n`. -/
+/-- The monic integer polynomials of degree {lean}`n` whose coefficient of $`x^i` has absolute value
+less than $`X^{n-i}`, for every $`i < n`. -/
 def monicWeightedBox (n : ℕ) (X : ℝ) : Set ℤ[X] :=
   {f | f.Monic ∧ f.natDegree = n ∧ ∀ i < n, |(f.coeff i : ℝ)| < X ^ (n - i)}
 
@@ -47,9 +52,9 @@ theorem mem_monicWeightedBox {n : ℕ} {X : ℝ} {f : ℤ[X]} :
       f.Monic ∧ f.natDegree = n ∧ ∀ i < n, |(f.coeff i : ℝ)| < X ^ (n - i) :=
   Iff.rfl
 
-/-- Membership in the weighted box with the coefficients listed from `x^(n-1)` down, as
-`x^n + a₁ x^(n-1) + ⋯ + aₙ` with `|aᵢ| < X^i`: the coefficient of `x^(n-1-i)` has absolute value
-less than `X^(i+1)` for every `i < n`. -/
+/-- Membership in the weighted box with the coefficients listed from $`x^{n-1}` down, as
+$`x^n + a_1 x^{n-1} + \cdots + a_n` with $`|a_i| < X^i`: the coefficient of $`x^{n-1-i}` has
+absolute value less than $`X^{i+1}` for every $`i < n`. -/
 theorem mem_monicWeightedBox_iff_descending {n : ℕ} {X : ℝ} {f : ℤ[X]} :
     f ∈ monicWeightedBox n X ↔
       f.Monic ∧ f.natDegree = n ∧ ∀ i : Fin n, |(f.coeff (n - 1 - i) : ℝ)| < X ^ ((i : ℕ) + 1) := by
@@ -60,7 +65,7 @@ theorem mem_monicWeightedBox_iff_descending {n : ℕ} {X : ℝ} {f : ℤ[X]} :
   · have := h ⟨n - 1 - i, by omega⟩
     rwa [show n - 1 - (n - 1 - i) = i by omega, show n - 1 - i + 1 = n - i by omega] at this
 
-/-- The only monic polynomial of degree zero is `1`. -/
+/-- The only monic polynomial of degree zero is $`1`. -/
 @[simp]
 theorem monicWeightedBox_zero (X : ℝ) : monicWeightedBox 0 X = {1} := by
   ext f
@@ -69,7 +74,7 @@ theorem monicWeightedBox_zero (X : ℝ) : monicWeightedBox 0 X = {1} := by
   exact ⟨fun ⟨hf, hd⟩ ↦ hf.natDegree_eq_zero.mp hd,
     fun h ↦ h ▸ ⟨monic_one, natDegree_one⟩⟩
 
-/-- Dropping the constant term maps the degree `n + 1` box into the degree `n` box. -/
+/-- Dropping the constant term maps the degree $`n + 1` box into the degree {lean}`n` box. -/
 theorem divX_mem_monicWeightedBox {n : ℕ} {X : ℝ} {f : ℤ[X]}
     (hf : f ∈ monicWeightedBox (n + 1) X) : f.divX ∈ monicWeightedBox n X := by
   obtain ⟨hm, hd, hc⟩ := mem_monicWeightedBox.mp hf
@@ -81,14 +86,15 @@ theorem divX_mem_monicWeightedBox {n : ℕ} {X : ℝ} {f : ℤ[X]}
   · rw [coeff_divX]
     simpa using hc (i + 1) (by omega)
 
-/-- The allowed values of the coefficient of `x^i` in the degree `n` box: the integers in
-`(-⌈X^(n-i)⌉, ⌈X^(n-i)⌉)` for `i < n`, and `1` for the leading coefficient. -/
+/-- The allowed values of the coefficient of $`x^i` in the degree {lean}`n` box: the integers in
+$`(-\lceil X^{n-i}\rceil, \lceil X^{n-i}\rceil)` for $`i < n`, and $`1` for the leading coefficient.
+-/
 private noncomputable def coeffBox (n : ℕ) (X : ℝ) (i : Fin (n + 1)) : Finset ℤ :=
   if (i : ℕ) < n then Finset.Ioo (-⌈X ^ (n - i)⌉) ⌈X ^ (n - i)⌉ else {1}
 
-/-- The weighted box lies among the polynomials of degree at most `n` whose coefficient of `x^i`
-lies in `coeffBox n X i`, the family counted by
-`TauCeti.Polynomial.ncard_natDegree_le_coeff_mem_pi`. -/
+/-- The weighted box lies among the polynomials of degree at most {lean}`n` whose coefficient of
+$`x^i` lies in $`\operatorname{coeffBox}(n, X, i)`, the family counted by
+{name}`TauCeti.Polynomial.ncard_natDegree_le_coeff_mem_pi`. -/
 private theorem monicWeightedBox_subset (n : ℕ) (X : ℝ) :
     monicWeightedBox n X ⊆
       {f : ℤ[X] | f.natDegree ≤ n ∧ ∀ i : Fin (n + 1), f.coeff i ∈ coeffBox n X i} := by
@@ -106,7 +112,7 @@ theorem finite_monicWeightedBox (n : ℕ) (X : ℝ) : (monicWeightedBox n X).Fin
   (TauCeti.Polynomial.finite_setOf_natDegree_le_coeff_mem_pi n
     fun i ↦ (coeffBox n X i).finite_toSet).subset (monicWeightedBox_subset n X)
 
-/-- For `X ≥ 1`, the degree `n` weighted box has at most `3^n X^(n(n+1)/2)` elements. -/
+/-- For $`X \ge 1`, the degree {lean}`n` weighted box has at most $`3^n X^{n(n+1)/2}` elements. -/
 theorem ncard_monicWeightedBox_le (n : ℕ) {X : ℝ} (hX : 1 ≤ X) :
     ((monicWeightedBox n X).ncard : ℝ) ≤ 3 ^ n * X ^ (n * (n + 1) / 2) := by
   have hcard (i : Fin n) : ((coeffBox n X i.castSucc).card : ℝ) ≤ 3 * X ^ (n - i) := by

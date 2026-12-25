@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.AlgebraicWeight.Representation
 import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Dual
 
+set_option doc.verso true
+
 /-!
 # Contragredients of labelled coefficient representations
 
@@ -19,7 +21,7 @@ of general linear groups.
 
 ## References
 
-* P. Allen et al., *Potential automorphy over CM fields*, Ann. of Math. 197 (2023), §2.2.
+* P. Allen et al., _Potential automorphy over CM fields_, Ann. of Math. 197 (2023), §2.2.
 -/
 
 public section
@@ -57,8 +59,8 @@ theorem nonempty_equiv_dual_coefficientRep [Finite ι] (a : EmbeddingWeight ι n
 
 open WithConv TauCeti.Algebra TauCeti.Algebra.WeilRestriction
 
-/-- On the complex points of the Weil restriction of `GLₙ`, the dual of `Ξ_a` is equivalent
-to `Ξ_{a.dual}`. -/
+/-- On the complex points of the Weil restriction of $`\operatorname{GL}_n`, the dual of $`\Xi_a` is
+equivalent to $`\Xi_{a^\vee}` (the representation {lean}`a.dual.weilRestrictionRep`). -/
 theorem nonempty_equiv_dual_weilRestrictionRep {F : Type*} [Field F] [NumberField F]
     (a : EmbeddingWeight (F →+* ℂ) n) :
     Nonempty (a.weilRestrictionRep.dual.Equiv a.dual.weilRestrictionRep) := by

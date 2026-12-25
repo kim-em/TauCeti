@@ -13,39 +13,44 @@ import TauCeti.Data.Int.CardIntervalMod
 import TauCeti.Data.Int.Interval
 import TauCeti.RingTheory.Polynomial.Monic.OfCoeff.Basic
 import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square-divisor tails of monic quadratics
 
-The monic quadratics `x^2 + a x + b` in the weighted box `TauCeti.monicWeightedBox 2 X` have
-`|a| < X` and `|b| < X^2`, and discriminant `a^2 - 4 b`. Summing, over this box, the number of
-squarefree `m > M` with `m^2` dividing a nonzero discriminant gives at most
-`72 X^3 / (M + 1) + 12 X^2` for `X ≥ 1`
-(`TauCeti.sum_squareDivisorMultiplicity_monicWeightedBox_two_le`). In particular at most that many
-quadratics in the box have a nonzero discriminant divisible by `m^2` for some squarefree `m > M`
-(`TauCeti.ncard_monicWeightedBox_two_inter_squareDivisorTail_le`).
+The monic quadratics $`x^2 + a x + b` in the weighted box
+{forward_lean}`TauCeti.monicWeightedBox 2 X` have $`|a| < X` and $`|b| < X^2`, and discriminant
+$`a^2 - 4 b`. Summing, over this box, the number of squarefree $`m > M` with $`m^2` dividing a
+nonzero discriminant gives at most $`72 X^3 / (M + 1) + 12 X^2` for $`X \ge 1`
+({forward}`TauCeti.sum_squareDivisorMultiplicity_monicWeightedBox_two_le`). In particular at most
+that many quadratics in the box have a nonzero discriminant divisible by $`m^2` for some squarefree
+$`m > M` ({forward}`TauCeti.ncard_monicWeightedBox_two_inter_squareDivisorTail_le`).
 
-Both moduli whose square divides the discriminant strongly or only weakly at every prime factor
-are counted. These are elementary degree-two analogues of the tail estimates of Bhargava, Shankar
-and Wang, *Squarefree values of polynomial discriminants I*, Invent. Math. 228 (2022). The second
+Both moduli whose square divides the discriminant strongly or only weakly at every prime factor are
+counted. These are elementary degree-two analogues of the tail estimates of Bhargava, Shankar and
+Wang, _Squarefree values of polynomial discriminants I_, Invent. Math. 228 (2022). The second
 theorem bounds the weak union tail on the nonzero-discriminant locus, the quadratic case of their
-Theorem 1.5(b), which in degree two has the shape `X^(3 + ε) / M + X^(14/5 + ε)`. The first theorem
-is the quadratic case of the summed tail of their Theorem 4.4: the bound displayed in (39) saves
-`1 / √M`, while the union bounds of their Theorem 1.5 save `1 / M`. In degree two the elementary
-count gives a saving of `1 / M` for the summed multiplicity itself, with the explicit constants
-`72` and `12`, no `ε`-loss, and an `O(X^2)` remainder.
+Theorem 1.5(b), which in degree two has the shape
+$`X^{3 + \varepsilon} / M + X^{14/5 + \varepsilon}`. The first theorem is the quadratic case of the
+summed tail of their Theorem 4.4: the bound displayed in (39) saves $`1 / \sqrt{M}`, while the union
+bounds of their Theorem 1.5 save $`1 / M`. In degree two the elementary count gives a saving of
+$`1 / M` for the summed multiplicity itself, with the explicit constants $`72` and $`12`, no
+$`\varepsilon`-loss, and an $`O(X^2)` remainder.
 
-The argument is elementary. A discriminant in the box has absolute value below `5 X^2`
-(`TauCeti.abs_discr_lt_of_mem_monicWeightedBox_two`), so every counted `m` is at most `⌈3 X⌉`.
-A monic quadratic is determined by `(a, b)` (`TauCeti.Polynomial.monicOfCoeff_coeff`), and its
-discriminant is `discrim 1 a b` (`Polynomial.Monic.discr_eq_discrim_of_natDegree_eq_two`). For
-fixed `a` and `m`, the `b` with `m^2 ∣ a^2 - 4 b` lie in one residue class modulo
-`m^2 / gcd(m^2, 4) ≥ m^2 / 4` (`Int.card_Ico_filter_dvd_sub_mul_le`). There are at most `3 X^2`
-values of `b` with `|b| < X^2` (`TauCeti.ncard_setOf_abs_intCast_lt_le`), so at most
-`12 X^2 / m^2 + 1` of them are admissible. There are at most `3 X` choices of `a` and at most
-`4 X` moduli `m ∈ (M, ⌈3 X⌉]`. Summing the first term over `m > M` with
-`∑_{m > M} m⁻² ≤ 2 / (M + 1)` gives `72 X^3 / (M + 1)`, and summing the `+1` term over the moduli
-and the choices of `a` gives `12 X^2`.
+The argument is elementary. A discriminant in the box has absolute value below $`5 X^2`
+({name}`TauCeti.abs_discr_lt_of_mem_monicWeightedBox_two`), so every counted $`m` is at most
+$`\lceil3 X\rceil`. A monic quadratic is determined by $`(a, b)`
+({name}`TauCeti.Polynomial.monicOfCoeff_coeff`), and its discriminant is
+$`\operatorname{discrim}(1, a, b)` ({name}`Polynomial.Monic.discr_eq_discrim_of_natDegree_eq_two`).
+For fixed $`a` and $`m`, the $`b` with $`m^2 \mid a^2 - 4 b` lie in one residue class modulo
+$`m^2 / \gcd(m^2, 4) \ge m^2 / 4` ({name}`Int.card_Ico_filter_dvd_sub_mul_le`). There are at most
+$`3 X^2` values of $`b` with $`|b| < X^2` ({name}`TauCeti.ncard_setOf_abs_intCast_lt_le`), so at
+most $`12 X^2 / m^2 + 1` of them are admissible. There are at most $`3 X` choices of $`a` and at
+most $`4 X` moduli $`m \in (M, \lceil3 X\rceil]`. Summing the first term over $`m > M` with
+$`\sum_{m > M} m^{-2} \le 2 / (M + 1)` gives $`72 X^3 / (M + 1)`, and summing the $`+1` term over
+the moduli and the choices of $`a` gives $`12 X^2`.
 -/
 
 public section
@@ -56,8 +61,8 @@ namespace TauCeti
 
 variable {X : ℝ}
 
-/-- For fixed `a` and `m > 0`, at most `12 X^2 / m^2 + 1` integers `b` with `|b| < X^2` have
-`m^2 ∣ a^2 - 4 b`, for `X ≥ 1`. -/
+/-- For fixed {lean}`a` and $`m > 0`, at most $`12 X^2 / m^2 + 1` integers $`b` with $`|b| < X^2`
+have $`m^2 \mid a^2 - 4 b`, for $`X \ge 1`. -/
 private theorem card_filter_sq_dvd_discrim_le (hX : 1 ≤ X) (a : ℤ) {m : ℕ} (hm : 0 < m) :
     (#{b ∈ Ioo (-⌈X ^ 2⌉) ⌈X ^ 2⌉ | ((m : ℤ) ^ 2) ∣ discrim 1 a b} : ℝ) ≤
       12 * X ^ 2 * ((m : ℝ) ^ 2)⁻¹ + 1 := by
@@ -81,8 +86,9 @@ private theorem card_filter_sq_dvd_discrim_le (hX : 1 ≤ X) (a : ℤ) {m : ℕ}
   gcongr ?_ * _ + _
   nlinarith [(#B).cast_nonneg (α := ℝ)]
 
-/-- The pairs `(a, b)` with `|a| < X` and `|b| < X^2`, counted with the `m ∈ (M, ⌈3 X⌉]` such that
-`m^2 ∣ a^2 - 4 b`, number at most `72 X^3 / (M + 1) + 12 X^2`. -/
+/-- The pairs $`(a, b)` with $`|a| < X` and $`|b| < X^2`, counted with the
+$`m \in (M, \lceil3 X\rceil]` such that $`m^2 \mid a^2 - 4 b`, number at most
+$`72 X^3 / (M + 1) + 12 X^2`. -/
 private theorem sum_card_filter_sq_dvd_discrim_le (M : ℕ) (hX : 1 ≤ X) :
     ∑ p ∈ Ioo (-⌈X⌉) ⌈X⌉ ×ˢ Ioo (-⌈X ^ 2⌉) ⌈X ^ 2⌉,
       (#{m ∈ Ioc M ⌈3 * X⌉₊ | ((m : ℕ) : ℤ) ^ 2 ∣ discrim 1 p.1 p.2} : ℝ) ≤
@@ -118,9 +124,9 @@ private theorem sum_card_filter_sq_dvd_discrim_le (M : ℕ) (hX : 1 ≤ X) :
         gcongr
     _ = 72 * X ^ 3 / (M + 1) + 12 * X ^ 2 := by ring
 
-/-- Over the monic quadratics `x^2 + a x + b` with `|a| < X` and `|b| < X^2`, the number of
-squarefree `m > M` with `m^2` dividing a nonzero discriminant sums to at most
-`72 X^3 / (M + 1) + 12 X^2`, for `X ≥ 1`. -/
+/-- Over the monic quadratics $`x^2 + a x + b` with $`|a| < X` and $`|b| < X^2`, the number of
+squarefree $`m > M` with $`m^2` dividing a nonzero discriminant sums to at most
+$`72 X^3 / (M + 1) + 12 X^2`, for $`X \ge 1`. -/
 theorem sum_squareDivisorMultiplicity_monicWeightedBox_two_le (M : ℕ) (hX : 1 ≤ X) :
     ∑ f ∈ (finite_monicWeightedBox 2 X).toFinset, (squareDivisorMultiplicity discr M f : ℝ) ≤
       72 * X ^ 3 / (M + 1) + 12 * X ^ 2 := by
@@ -160,9 +166,9 @@ theorem sum_squareDivisorMultiplicity_monicWeightedBox_two_le (M : ℕ) (hX : 1 
           rw [hm.discr_eq_discrim_of_natDegree_eq_two hd]
     _ ≤ 72 * X ^ 3 / (M + 1) + 12 * X ^ 2 := sum_card_filter_sq_dvd_discrim_le M hX
 
-/-- At most `72 X^3 / (M + 1) + 12 X^2` monic quadratics `x^2 + a x + b` with `|a| < X` and
-`|b| < X^2` have a nonzero discriminant divisible by `m^2` for some squarefree `m > M`,
-for `X ≥ 1`. -/
+/-- At most $`72 X^3 / (M + 1) + 12 X^2` monic quadratics $`x^2 + a x + b` with $`|a| < X` and
+$`|b| < X^2` have a nonzero discriminant divisible by $`m^2` for some squarefree $`m > M`,
+for $`X \ge 1`. -/
 theorem ncard_monicWeightedBox_two_inter_squareDivisorTail_le (M : ℕ) (hX : 1 ≤ X) :
     ((monicWeightedBox 2 X ∩ squareDivisorTail discr M).ncard : ℝ) ≤
       72 * X ^ 3 / (M + 1) + 12 * X ^ 2 := by

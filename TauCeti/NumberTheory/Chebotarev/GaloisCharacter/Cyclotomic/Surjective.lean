@@ -7,21 +7,25 @@ module
 
 public import TauCeti.NumberTheory.Chebotarev.GaloisCharacter.Cyclotomic.Basic
 import TauCeti.NumberTheory.Chebotarev.Density.SplitsCompletely
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjectivity of the cyclotomic Artin map
 
-Let `F = K(μ_m)` be an `m`-th cyclotomic extension of a number field `K`. This file proves that
-the Artin map `cyclotomicArtin K F m` from the ray class group of `cyclotomicModulus K m` to
-`Gal(F/K)` is surjective.
+Let $`F = K(\mu_m)` be an $`m`-th cyclotomic extension of a number field $`K`. This file proves that
+the Artin map $`\operatorname{cyclotomicArtin}(K, F, m)` from the ray class group of
+$`\operatorname{cyclotomicModulus}(K, m)` to $`\operatorname{Gal}(F/K)` is surjective.
 
 ## Main results
 
-* `NumberField.Chebotarev.cyclotomicArtin_surjective`: the cyclotomic Artin map is surjective.
+* {forward}`NumberField.Chebotarev.cyclotomicArtin_surjective`: the cyclotomic Artin map is
+  surjective.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §13.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §13.
 -/
 
 public section
@@ -52,8 +56,8 @@ private theorem mem_frobeniusPrimeSet_fixedField_range_cyclotomicArtin
         isUnramifiedAt_of_notMem_cyclotomicModulus_support F m
           (mem_cyclotomicModulus_support_iff.not.mpr h𝔭) Q) Q hσ)
 
-/-- **The cyclotomic Artin map is surjective.** For `F = K(μ_m)`, every automorphism of `F / K` is
-the Artin automorphism of a ray class of `cyclotomicModulus K m`. -/
+/-- *The cyclotomic Artin map is surjective.* For $`F = K(\mu_m)`, every automorphism of $`F / K` is
+the Artin automorphism of a ray class of {lean}`cyclotomicModulus K m`. -/
 theorem cyclotomicArtin_surjective : Function.Surjective (cyclotomicArtin K F m) := by
   have := IsCyclotomicExtension.isMulCommutative {m} K F
   rw [← MonoidHom.range_eq_top]

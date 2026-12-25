@@ -14,26 +14,39 @@ public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Projective
 import TauCeti.Algebra.Group.Subgroup.Ker
 import TauCeti.Algebra.Group.Subgroup.ZPowers
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bianchi groups and their principal congruence subgroups
 
-For a field `F` embedded in `ℂ`, `bianchi F ι` is the image of `SL(2, 𝓞 F)` in `PSL(2, ℂ)`.
-For an ideal `I` of `𝓞 F`, `bianchiGamma F ι I` is the image of the kernel of reduction
-`SL(2, 𝓞 F) → SL(2, 𝓞 F ⧸ I)`. It is normal in the Bianchi group by
-`bianchiGamma_normal_subgroupOf_bianchi`, and its preimage in `SL(2, 𝓞 F)` consists of the
-matrices reducing to `±1` modulo `I` (`comap_bianchiMap_bianchiGamma`).
+For a field $`F` embedded in $`\mathbb{C}`, $`\operatorname{bianchi}(F, \iota)` is the image of
+$`\operatorname{SL}(2, \mathcal{O} F)` in $`\operatorname{PSL}(2, \mathbb{C})`. For an ideal $`I` of
+$`\mathcal{O} F`, $`\operatorname{bianchiGamma}(F, \iota, I)` is the image of the kernel of
+reduction $`\operatorname{SL}(2, \mathcal{O} F) \to \operatorname{SL}(2, \mathcal{O} F / I)`. It is
+normal in the Bianchi group by
+{forward (full := TauCeti.bianchiGamma_normal_subgroupOf_bianchi)}`bianchiGamma_normal_subgroupOf_bianchi`,
+and its preimage in $`\operatorname{SL}(2, \mathcal{O} F)` consists of the matrices reducing to
+$`\pm1` modulo $`I`
+({forward (full := TauCeti.comap_bianchiMap_bianchiGamma)}`comap_bianchiMap_bianchiGamma`).
 
-These algebraic constructions require no degree or signature assumption. Their classical
-geometric application is to imaginary quadratic fields. For `e : K ≃+* F`, the embedding
-`ι.comp e.toRingHom` of `K` gives the same Bianchi group as `ι` on `F`. The corresponding levels
-are related by `RingOfIntegers.mapRingEquiv e`. Postcomposition of the embedding is compatible
-with `bianchiMap` (`projectiveMap_comp_bianchiMap`) and sends `bianchi` and `bianchiGamma` to
-the corresponding subgroups (`bianchi_map` and `bianchiGamma_map`). In particular, entrywise
-complex conjugation leaves the level ideal unchanged (`bianchiGamma_map_conj`).
+These algebraic constructions require no degree or signature assumption. Their classical geometric
+application is to imaginary quadratic fields. For a ring isomorphism $`e : K \simeq_{+*} F`, the
+embedding $`\iota \circ e` of $`K` gives the same Bianchi group as $`\iota` on $`F`. The
+corresponding levels are related by {name}`NumberField.RingOfIntegers.mapRingEquiv` applied to e.
+Postcomposition of the embedding is compatible with
+{forward (full := TauCeti.bianchiMap)}`bianchiMap`
+({forward (full := TauCeti.projectiveMap_comp_bianchiMap)}`projectiveMap_comp_bianchiMap`) and sends
+{forward (full := TauCeti.bianchi)}`bianchi` and
+{forward (full := TauCeti.bianchiGamma)}`bianchiGamma` to the corresponding subgroups
+({forward (full := TauCeti.bianchi_map)}`bianchi_map` and
+{forward (full := TauCeti.bianchiGamma_map)}`bianchiGamma_map`). In particular, entrywise complex
+conjugation leaves the level ideal unchanged
+({forward (full := TauCeti.bianchiGamma_map_conj)}`bianchiGamma_map_conj`).
 
 The congruence subgroup is defined using reduction in the special linear group. Over a quotient
-ring the centre can contain scalars other than `±1`, so reduction in the projective special
+ring the centre can contain scalars other than $`\pm1`, so reduction in the projective special
 linear group can have a larger kernel.
 -/
 
@@ -47,7 +60,7 @@ namespace TauCeti
 variable (F : Type*) [Field F] (ι : F →+* ℂ)
 
 /-- The homomorphism sending an integral special linear matrix to its complex projective class
-via `SpecialLinear.projectiveMap`. -/
+via {name}`SpecialLinear.projectiveMap`. -/
 noncomputable def bianchiMap : SL(2, 𝓞 F) →* PSL(2, ℂ) :=
   (SpecialLinear.projectiveMap 2 (ι.comp (algebraMap (𝓞 F) F))).comp
     (QuotientGroup.mk' (Subgroup.center SL(2, 𝓞 F)))
@@ -73,7 +86,8 @@ theorem bianchiMap_def :
   rw [bianchiMap_def, ← MonoidHom.comap_ker, QuotientGroup.ker_mk']
   exact SpecialLinear.comap_center_map 2 _ hι
 
-/-- The Bianchi group for the embedding `ι`: the image of `SL(2, 𝓞 F)` in `PSL(2, ℂ)`. -/
+/-- The Bianchi group for the embedding {lean}`ι`: the image of {lean}`SL(2, 𝓞 F)` in
+$`\operatorname{PSL}(2, \mathbb{C})`. -/
 noncomputable def bianchi : Subgroup PSL(2, ℂ) :=
   (bianchiMap F ι).range
 
@@ -86,7 +100,7 @@ theorem bianchi_def : bianchi F ι = (bianchiMap F ι).range := (rfl)
   rw [bianchi_def, MonoidHom.mem_range]
 
 /-- The principal congruence subgroup of a Bianchi group, obtained from the kernel of reduction
-in `SL(2, 𝓞 F)`. This definition also includes the zero and unit levels. -/
+in {lean}`SL(2, 𝓞 F)`. This definition also includes the zero and unit levels. -/
 noncomputable def bianchiGamma (I : Ideal (𝓞 F)) : Subgroup PSL(2, ℂ) :=
   (Matrix.SpecialLinearGroup.map (n := Fin 2) (Ideal.Quotient.mk I)).ker.map (bianchiMap F ι)
 
@@ -133,8 +147,8 @@ theorem bianchiMap_mem_bianchiGamma_iff (I : Ideal (𝓞 F)) (A : SL(2, 𝓞 F))
       · rw [MonoidHom.mem_ker, Matrix.SpecialLinearGroup.map_neg, h, neg_neg]
       · rw [mul_neg_one, neg_neg]
 
-/-- An integral matrix maps into the principal congruence subgroup of level `I` exactly when its
-reduction modulo `I` lies in `{±1}`. -/
+/-- An integral matrix maps into the principal congruence subgroup of level {lean}`I` exactly when
+its reduction modulo {lean}`I` lies in $`\{\pm 1\}`. -/
 theorem comap_bianchiMap_bianchiGamma (I : Ideal (𝓞 F)) :
     (bianchiGamma F ι I).comap (bianchiMap F ι) =
       (Subgroup.zpowers (-1)).comap
@@ -168,28 +182,29 @@ section ChangeOfEmbedding
 
 variable {F}
 
-/-- Postcomposing the embedding `ι` with `σ` postcomposes `bianchiMap` with the projective
-map induced by `σ`. -/
+/-- Postcomposing the embedding {lean}`ι` with {lean}`σ` postcomposes {name}`bianchiMap` with the
+projective map induced by {lean}`σ`. -/
 theorem projectiveMap_comp_bianchiMap (σ : ℂ →+* ℂ) :
     (SpecialLinear.projectiveMap 2 σ).comp (bianchiMap F ι) = bianchiMap F (σ.comp ι) := by
   simp only [bianchiMap_def, ← SpecialLinear.projectiveMap_comp_mk', ← MonoidHom.comp_assoc,
     SpecialLinear.projectiveMap_comp, RingHom.comp_assoc]
 
-/-- The projective map induced by `σ` sends the Bianchi group for `ι` to that for
-`σ.comp ι`. -/
+/-- The projective map induced by {lean}`σ` sends the Bianchi group for {lean}`ι` to that for
+{lean}`σ.comp ι`. -/
 theorem bianchi_map (σ : ℂ →+* ℂ) :
     (bianchi F ι).map (SpecialLinear.projectiveMap 2 σ) = bianchi F (σ.comp ι) := by
   rw [bianchi_def, bianchi_def, MonoidHom.map_range, projectiveMap_comp_bianchiMap]
 
-/-- The projective map induced by `σ` sends the principal congruence subgroup for `ι` to
-the subgroup for `σ.comp ι` at the same level ideal `I`. -/
+/-- The projective map induced by {lean}`σ` sends the principal congruence subgroup for {lean}`ι` to
+the subgroup for {lean}`σ.comp ι` at the same level ideal {lean}`I`. -/
 theorem bianchiGamma_map (σ : ℂ →+* ℂ) {I : Ideal (𝓞 F)} :
     (bianchiGamma F ι I).map (SpecialLinear.projectiveMap 2 σ) =
       bianchiGamma F (σ.comp ι) I := by
   rw [bianchiGamma_def, bianchiGamma_def, Subgroup.map_map, projectiveMap_comp_bianchiMap]
 
-/-- Entrywise complex conjugation on `PSL(2, ℂ)` sends `bianchiGamma F ι I` to the principal
-congruence subgroup for `ComplexEmbedding.conjugate ι` at the same ideal `I`. -/
+/-- Entrywise complex conjugation on $`\operatorname{PSL}(2, \mathbb{C})` sends
+{lean}`bianchiGamma F ι I` to the principal congruence subgroup for
+{lean}`ComplexEmbedding.conjugate ι` at the same ideal {lean}`I`. -/
 theorem bianchiGamma_map_conj {I : Ideal (𝓞 F)} :
     (bianchiGamma F ι I).map (SpecialLinear.projectiveMap 2 (starRingEnd ℂ)) =
       bianchiGamma F (ComplexEmbedding.conjugate ι) I :=
@@ -204,7 +219,7 @@ section ChangeOfField
 variable {F} {K : Type*} [Field K]
 
 /-- The Bianchi homomorphism for the composite embedding factors through the map on integral
-special linear groups induced by `RingOfIntegers.mapRingHom`. -/
+special linear groups induced by {name}`RingOfIntegers.mapRingHom`. -/
 theorem bianchiMap_comp_ringHom (f : K →+* F) :
     bianchiMap K (ι.comp f) = (bianchiMap F ι).comp
       (Matrix.SpecialLinearGroup.map (RingOfIntegers.mapRingHom f)) := by
@@ -220,9 +235,10 @@ theorem bianchi_comp_ringEquiv (e : K ≃+* F) :
   -- The forward map of this equivalence is scalar extension along `RingOfIntegers.mapRingHom e`.
   exact (Matrix.SpecialLinearGroup.mapEquiv (Fin 2) (RingOfIntegers.mapRingEquiv e)).surjective
 
-/-- For `e : K ≃+* F`, the congruence subgroup at `I` for the embedding `ι.comp e.toRingHom`
-equals the one for `ι` at the ideal mapped along `RingOfIntegers.mapRingEquiv e`.
-For an automorphism this is the change-of-embedding formula. -/
+/-- For {lean}`e : K ≃+* F`, the congruence subgroup at {lean}`I` for the embedding
+{lean}`ι.comp e.toRingHom` equals the one for {lean}`ι` at the ideal mapped along
+{lean}`RingOfIntegers.mapRingEquiv e`. For an automorphism this is the change-of-embedding formula.
+-/
 theorem bianchiGamma_comp_ringEquiv (e : K ≃+* F) (I : Ideal (𝓞 K)) :
     bianchiGamma K (ι.comp e.toRingHom) I =
       bianchiGamma F ι (I.map (RingOfIntegers.mapRingEquiv e)) := by

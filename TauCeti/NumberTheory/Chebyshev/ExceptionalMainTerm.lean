@@ -9,24 +9,28 @@ public import TauCeti.Analysis.SpecialFunctions.LogIntegral.Basic
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Analysis.SpecialFunctions.Integrals.InvLog
 import TauCeti.Analysis.SpecialFunctions.LogIntegral.Rpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower bounds for prime-counting main terms with an exceptional zero
 
-An exceptional zero at `β` can reduce the main term for primes in an arithmetic progression.
-These estimates quantify how much of the main term remains, even when `β` is very close to `1`.
-The retained factor is proportional to `min 1 ((1 - β) * log x)`, both for the Chebyshev main term
-and for the logarithmic-integral main term. There is no dependence on the modulus before division
-by its totient. Over a window `[a, b]` the corrected main term keeps the fraction
-`1 - a^(β - 1)` of the ordinary increment, and over the square-root window `(√x, x]` this gives
-the same `min 1 ((1 - β) * log x)` depletion factor. A scaled gap factor
-`min 1 ((1 - β) * ℒ / κ)` with `ℒ ≤ log x`, as produced by Deuring–Heilbronn repulsion, is
-dominated by the same remaining main term. In the polynomial range `q^8 ≤ x`, with an
-inverse-level gap `d / q ≤ 1 - β`, the logarithmic-integral bound absorbs a square-root error:
-`√x` is at most a constant times `exp (-√(log x))` times the main term divided by `φ(q)`.
+An exceptional zero at $`\beta` can reduce the main term for primes in an arithmetic progression.
+These estimates quantify how much of the main term remains, even when $`\beta` is very close to
+$`1`. The retained factor is proportional to $`\min(1, (1 - \beta) \cdot \log x)`, both for the
+Chebyshev main term and for the logarithmic-integral main term. There is no dependence on the
+modulus before division by its totient. Over a window $`[a, b]` the corrected main term keeps the
+fraction $`1 - a^{\beta - 1}` of the ordinary increment, and over the square-root window
+$`(\sqrt{x}, x]` this gives the same $`\min(1, (1 - \beta) \cdot \log x)` depletion factor. A scaled
+gap factor {forward_lean}`min 1 ((1 - β) * ℒ / κ)` with $`\mathcal{L} \le \log x`, as produced by
+Deuring–Heilbronn repulsion, is dominated by the same remaining main term. In the polynomial range
+$`q^8 \le x`, with an inverse-level gap $`d / q \le 1 - \beta`, the logarithmic-integral bound
+absorbs a square-root error: $`\sqrt{x}` is at most a constant times $`\exp (-\sqrt{\log x})` times
+the main term divided by $`\varphi(q)`.
 
 For the role of this depletion factor in relative prime-counting errors, see P. X. Gallagher,
-*A large sieve density estimate near σ = 1*, Invent. Math. 11 (1970), 329–339, after (29).
+_A large sieve density estimate near σ = 1_, Invent. Math. 11 (1970), 329–339, after (29).
 -/
 
 public section
@@ -35,7 +39,7 @@ namespace TauCeti
 
 open _root_.Real
 
-/-- Attenuating `x` by `exp (-((1 - β) * log x))` gives the real power `x ^ β`. -/
+/-- Attenuating {lean}`x` by {lean}`exp (-((1 - β) * log x))` gives the real power $`x^{\beta}`. -/
 private theorem mul_exp_neg_sub_mul_log_eq_rpow {x : ℝ} (hx : 0 < x) (β : ℝ) :
     x * exp (-((1 - β) * log x)) = x ^ β := by
   rw [rpow_def_of_pos hx]
@@ -43,9 +47,9 @@ private theorem mul_exp_neg_sub_mul_log_eq_rpow {x : ℝ} (hx : 0 < x) (β : ℝ
   rw [← exp_add]
   ring_nf
 
-/-- The Chebyshev main term with exceptional coefficient `a ≤ 1` is bounded below by
-`x / 4` times `min 1 ((1 - β) * log x)`, provided `x ≥ exp (2 / β)`. In particular,
-`log x ≥ 4` suffices for `β ≥ 1/2`. -/
+/-- The Chebyshev main term with exceptional coefficient $`a \le 1` is bounded below by
+$`x / 4` times {lean}`min 1 ((1 - β) * log x)`, provided {lean}`x ≥ exp (2 / β)`. In particular,
+{lean}`log x ≥ 4` suffices for $`\beta \ge 1/2`. -/
 theorem mul_min_one_le_sub_mul_rpow_div {x β a : ℝ} (hβ₀ : 0 < β) (hβ₁ : β ≤ 1)
     (hx : exp (2 / β) ≤ x) (ha : a ≤ 1) :
     x * (min 1 ((1 - β) * log x) / 4) ≤ x - a * (x ^ β / β) := by
@@ -74,11 +78,12 @@ theorem mul_min_one_le_sub_mul_rpow_div {x β a : ℝ} (hβ₀ : 0 < β) (hβ₁
     _ ≤ x * (1 - exp (-(u / 2))) := mul_le_mul_of_nonneg_left hgap hx₀.le
     _ ≤ _ := by linarith only [hdecay, mul_sub x 1 (exp (-(u / 2))), mul_one x]
 
-/-- A scaled exceptional-gap factor `min 1 ((1 - β) * ℒ / κ)`, with `ℒ ≤ log x`, is dominated by
-the Chebyshev main term left after subtracting the exceptional term, up to the factor
-`4 * max 1 κ⁻¹`. Here `β = none` means there is no exceptional zero: then the factor is `1`, the
-main term is `x`, and the coefficient `a` is irrelevant. This turns an error carrying the gap
-factor, such as a zero sum under Deuring–Heilbronn repulsion, into a relative error. -/
+/-- A scaled exceptional-gap factor {forward_lean}`min 1 ((1 - β) * ℒ / κ)`, with {lean}`ℒ ≤ log x`,
+is dominated by the Chebyshev main term left after subtracting the exceptional term, up to the
+factor {lean}`4 * max 1 κ⁻¹`. Here {lean}`β = none` means there is no exceptional zero: then the
+factor is $`1`, the main term is {lean}`x`, and the coefficient {lean}`a` is irrelevant. This turns
+an error carrying the gap factor, such as a zero sum under Deuring–Heilbronn repulsion, into a
+relative error. -/
 theorem mul_min_one_gap_div_le_mul_sub_mul_rpow_div {x ℒ κ a : ℝ} (hx : 0 < x)
     (hV : 4 ≤ log x) (hLV : ℒ ≤ log x) (hκ : 0 < κ) (β : Option ℝ) (ha : β.isSome → a ≤ 1)
     (hβ : ∀ b ∈ β, b ∈ Set.Ico (1 / 2 : ℝ) 1) :
@@ -114,8 +119,9 @@ theorem mul_min_one_gap_div_le_mul_sub_mul_rpow_div {x ℒ κ a : ℝ} (hx : 0 <
 
 namespace Real
 
-/-- The logarithmic-integral main term with exceptional coefficient `a ≤ 1` is bounded below by
-`x / (2 log x)` times `min 1 ((1 - β) * log x)` as soon as `x^β ≥ 2` and `x > 1`. -/
+/-- The logarithmic-integral main term with exceptional coefficient $`a \le 1` is bounded below by
+{lean}`x / (2 * log x)` times {lean}`min 1 ((1 - β) * log x)` as soon as $`x^{\beta} \ge 2` and
+$`x > 1`. -/
 theorem mul_min_one_le_logIntegral_sub_mul_logIntegral_rpow {x β a : ℝ} (hx : 1 < x)
     (hβ : β ≤ 1) (h₂ : 2 ≤ x ^ β) (ha : a ≤ 1) :
     x * (min 1 ((1 - β) * log x) / 2) / log x ≤ logIntegral x - a * logIntegral (x ^ β) := by
@@ -133,8 +139,8 @@ theorem mul_min_one_le_logIntegral_sub_mul_logIntegral_rpow {x β a : ℝ} (hx :
       simpa only [pow_one] using le_integral_inv_log_pow 1 hβx hle
     _ ≤ _ := sub_le_sub_left (mul_le_of_le_one_left (logIntegral_nonneg h₂) ha) _
 
-/-- Subtracting an exceptional contribution with coefficient `c ≤ 1` from the ordinary
-main term on `[a,b]` leaves at least the fraction `1 - a^(β - 1)` of the ordinary term. -/
+/-- Subtracting an exceptional contribution with coefficient $`c \le 1` from the ordinary
+main term on $`[a,b]` leaves at least the fraction $`1 - a^{\beta - 1}` of the ordinary term. -/
 theorem mul_logIntegral_sub_le_logIntegral_sub_mul_rpow_increment {a b β c : ℝ}
     (ha : 1 < a) (hab : a ≤ b) (hβ₀ : 0 ≤ β) (hβ₁ : β ≤ 1) (hc : c ≤ 1) :
     (1 - a ^ (β - 1)) * (logIntegral b - logIntegral a) ≤
@@ -151,8 +157,8 @@ theorem mul_logIntegral_sub_le_logIntegral_sub_mul_rpow_increment {a b β c : �
     (logIntegral_rpow_sub_logIntegral_rpow_le ha hab hβ₀ hβ₁)) _
 
 /-- Over a square-root window the logarithmic-integral main term with exceptional coefficient
-`c ≤ 1` retains at least `min(1, (1 - β) log x) / 8` times `x / log x`. The estimate is uniform
-as `β` approaches `1`. -/
+$`c \le 1` retains at least $`\min(1, (1 - \beta) \log x) / 8` times {lean}`x / log x`. The estimate
+is uniform as {lean}`β` approaches $`1`. -/
 theorem mul_min_one_le_logIntegral_sub_logIntegral_sqrt_sub_mul_rpow_increment {x β c : ℝ}
     (hx : 4 ≤ x) (hβ₀ : 0 ≤ β) (hβ₁ : β ≤ 1) (hc : c ≤ 1) :
     x / (8 * log x) * min 1 ((1 - β) * log x) ≤
@@ -187,9 +193,9 @@ theorem mul_min_one_le_logIntegral_sub_logIntegral_sqrt_sub_mul_rpow_increment {
         ((div_nonneg hm (by norm_num)).trans hgap)
     _ ≤ _ := mul_logIntegral_sub_le_logIntegral_sub_mul_rpow_increment hs hsx hβ₀ hβ₁ hc
 
-/-- A square-root error is bounded by a constant times `exp (-√(log x))` times the
-prime-counting main term, uniformly when `q^8 ≤ x` and the exceptional zero has a gap at least
-`d / q`. The coefficient `a = 0` gives the estimate without an exceptional term. -/
+/-- A square-root error is bounded by a constant times {lean}`exp (-√(log x))` times the
+prime-counting main term, uniformly when $`q^8 \le x` and the exceptional zero has a gap at least
+$`d / q`. The coefficient $`a = 0` gives the estimate without an exceptional term. -/
 theorem sqrt_le_mul_exp_neg_sqrt_log_mul_logIntegral_sub_mul_logIntegral_rpow_div_totient
     {d : ℝ} (hd : 0 < d) {q : ℕ} (hq : 0 < q) {x β a : ℝ} (hqx : (q : ℝ) ^ 8 ≤ x)
     (hβx : 2 ≤ x ^ β) (hgap : d / q ≤ 1 - β) (ha : a ≤ 1) :
@@ -243,9 +249,11 @@ theorem sqrt_le_mul_exp_neg_sqrt_log_mul_logIntegral_sub_mul_logIntegral_rpow_di
       nlinarith only [hscaled]
     _ ≤ _ := by gcongr; exact (by gcongr : _ ≤ _).trans hmain
 
-/-- The logarithmic-integral main term with exceptional coefficient `a ≤ 1` is bounded below by
-`x / (2 log x)` times the depletion factor, which is `min 1 ((1 - β) * log x)` when `a > 0` and `1`
-when `a ≤ 0`, as soon as `x ≥ 4`, `x^β ≥ 2` and the factor is nonnegative. -/
+/-- The logarithmic-integral main term with exceptional coefficient $`a \le 1` is bounded below by
+{lean}`x / (2 * log x)` times the depletion factor, which is {lean}`min 1 ((1 - β) * log x)` when
+$`a > 0` and $`1` when $`a \le 0`, as soon as $`x \ge 4`, $`x^{\beta} \ge 2` and the factor is
+nonnegative.
+-/
 theorem ite_mul_div_le_logIntegral_sub_mul_logIntegral_rpow {x β a : ℝ} (hx : 4 ≤ x)
     (h₂ : 2 ≤ x ^ β) (ha : a ≤ 1) (hμ : 0 ≤ if 0 < a then min 1 ((1 - β) * log x) else 1) :
     (if 0 < a then min 1 ((1 - β) * log x) else 1) * x / (2 * log x) ≤

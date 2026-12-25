@@ -13,34 +13,38 @@ public import Mathlib.NumberTheory.ArithmeticFunction.Zeta
 public import Mathlib.NumberTheory.NumberField.DedekindZeta
 import TauCeti.NumberTheory.LSeries.Conjugate
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trivial ideal weight and Dedekind zeta coefficients
 
-This file identifies the norm coefficients of the trivial ideal weight with the coefficients of
-the Dedekind zeta function.  There is one necessary exception: Mathlib's coefficient counts all
-integral ideals and therefore has value `1` at index zero, contributed by the zero ideal, whereas
-an `ArithmeticFunction` has value zero there.  Since `LSeries` ignores its zero coefficient, the
-two coefficient systems define the same series.
-The natural-valued coefficients also show that the totalized series is real at every real
-argument (`TauCeti.dedekindZeta_ofReal_re`), whether or not it converges.
+This file identifies the norm coefficients of the trivial ideal weight with the coefficients of the
+Dedekind zeta function. There is one necessary exception: Mathlib's coefficient counts all integral
+ideals and therefore has value $`1` at index zero, contributed by the zero ideal, whereas an
+{name}`ArithmeticFunction` has value zero there. Since {name}`LSeries` ignores its zero coefficient,
+the two coefficient systems define the same series. The natural-valued coefficients also show that
+the totalized series is real at every real argument ({forward}`TauCeti.dedekindZeta_ofReal_re`),
+whether or not it converges.
 
-Since `1 * 1 = 1` pointwise, the same identification shows that regrouping has no
+Since $`1 \cdot 1 = 1` pointwise, the same identification shows that regrouping has no
 pointwise-product formula as soon as some norm is attained by two ideals
-(`TauCeti.not_forall_normCoeff_mul_eq_pmul`): the coefficient of the product is the ideal count,
-not its square. `ℚ(i)`, with its two ideals of norm `5`, is such a field.
+({forward}`TauCeti.not_forall_normCoeff_mul_eq_pmul`): the coefficient of the product is the ideal
+count, not its square. $`\mathbb{Q}(i)`, with its two ideals of norm $`5`, is such a field.
 
-For the rational field the ring of integers is isomorphic to `ℤ`, so every ideal is spanned by its
-absolute norm (`Rat.RingOfIntegers.ideal_span_absNorm_eq_self`, obtained from
-`Int.ideal_span_absNorm_eq_self` through the isomorphism). Hence the absolute norm is injective on
-ideals (`Rat.RingOfIntegers.absNorm_injective`) and there is exactly one ideal of each positive
-norm.  Thus the trivial ideal weight over `ℚ` regroups to the constant coefficient
-`1` at every positive index, so `dedekindZeta ℚ` is `LSeries 1` (`TauCeti.dedekindZeta_rat`) and
-its residue at `s = 1` is `1` (`TauCeti.dedekindZeta_residue_rat`).
+For the rational field the ring of integers is isomorphic to $`\mathbb{Z}`, so every ideal is
+spanned by its absolute norm ({name}`Rat.RingOfIntegers.ideal_span_absNorm_eq_self`, obtained from
+{name}`Int.ideal_span_absNorm_eq_self` through the isomorphism). Hence the absolute norm is
+injective on ideals ({name}`Rat.RingOfIntegers.absNorm_injective`) and there is exactly one ideal of
+each positive norm. Thus the trivial ideal weight over $`\mathbb{Q}` regroups to the constant
+coefficient $`1` at every positive index, so {forward_lean (ns := NumberField)}`dedekindZeta ℚ` is
+{lean}`LSeries 1` ({forward}`TauCeti.dedekindZeta_rat`) and its residue at $`s = 1` is $`1`
+({forward}`TauCeti.dedekindZeta_residue_rat`).
 
 The exact abscissa of convergence of the trivial weight is not asserted here; it is
-`TauCeti.abscissaOfAbsConv_normCoeff_one` in
-`TauCeti/NumberTheory/ArithmeticDirichletSeries/Estimates.lean`.
+{name (scope := "TauCeti.NumberTheory.ArithmeticDirichletSeries.Estimates")}`TauCeti.abscissaOfAbsConv_normCoeff_one`
+in {module -checked}`TauCeti.NumberTheory.ArithmeticDirichletSeries.Estimates`.
 -/
 
 public section
@@ -52,15 +56,15 @@ open scoped nonZeroDivisors NumberField
 variable (K : Type*) [Field K] [NumberField K]
 
 /-- The coefficient used in Mathlib's definition of the Dedekind zeta function: the number of
-integral ideals of absolute norm `n`.
+integral ideals of absolute norm {lean}`n`.
 
-Unlike an `ArithmeticFunction`, this function has value `1` at zero, contributed by the zero
+Unlike an {name}`ArithmeticFunction`, this function has value $`1` at zero, contributed by the zero
 ideal. -/
 noncomputable def dedekindZetaCoeff (n : ℕ) : ℕ :=
   Nat.card {I : _root_.Ideal (𝓞 K) // _root_.Ideal.absNorm I = n}
 
-/-- `dedekindZetaCoeff K n` is the cardinality of the set of integral ideals of absolute norm
-`n`. -/
+/-- {lean}`dedekindZetaCoeff K n` is the cardinality of the set of integral ideals of absolute norm
+{lean}`n`. -/
 theorem dedekindZetaCoeff_eq_ncard (n : ℕ) :
     dedekindZetaCoeff K n = {I : _root_.Ideal (𝓞 K) | _root_.Ideal.absNorm I = n}.ncard := by
   rw [dedekindZetaCoeff, Set.ncard_ofPred]
@@ -75,7 +79,7 @@ theorem dedekindZetaCoeff_zero : dedekindZetaCoeff K 0 = 1 := by
 theorem dedekindZetaCoeff_one : dedekindZetaCoeff K 1 = 1 := by
   simp [dedekindZetaCoeff, Ideal.absNorm_eq_one_iff]
 
-/-- The Dedekind zeta function is the `LSeries` of `dedekindZetaCoeff`. -/
+/-- The Dedekind zeta function is the {name}`LSeries` of {name}`dedekindZetaCoeff`. -/
 theorem dedekindZeta_eq_LSeries_dedekindZetaCoeff (s : ℂ) :
     NumberField.dedekindZeta K s = LSeries (fun n ↦ (dedekindZetaCoeff K n : ℂ)) s := by
   simp [NumberField.dedekindZeta, dedekindZetaCoeff]
@@ -119,8 +123,8 @@ theorem card_absNormFiber_eq_dedekindZetaCoeff {n : ℕ} (hn : n ≠ 0) :
     (Equiv.subtypeEquivRight fun I ↦ Ideal.mem_absNormFiber).trans
       (normFiberSubtypeEquiv K hn)
 
-/-- The trivial ideal arithmetic function regroups to the Dedekind zeta coefficients away from
-zero.  At zero its norm coefficient is forced to vanish by the `ArithmeticFunction` carrier. -/
+/-- The trivial ideal arithmetic function regroups to the Dedekind zeta coefficients away from zero.
+At zero its norm coefficient is forced to vanish by the {name}`ArithmeticFunction` carrier. -/
 @[simp]
 theorem normCoeff_one_apply (n : ℕ) :
     normCoeff K (1 : IdealArithmeticFunction K) n =
@@ -130,8 +134,8 @@ theorem normCoeff_one_apply (n : ℕ) :
   · rw [ite_eq_right hn, normCoeff_eq_sum_absNormFiber]
     simp [card_absNormFiber_eq_dedekindZetaCoeff K hn]
 
-/-- The number of nonzero ideals of norm at most `x` is the partial sum of the coefficients
-`dedekindZetaCoeff K n` over `1 ≤ n ≤ x`. -/
+/-- The number of nonzero ideals of norm at most {lean}`x` is the partial sum of the coefficients
+{lean}`dedekindZetaCoeff K` at $`n` over $`1 \le n \le x`. -/
 theorem card_idealsLE_eq_sum_Icc_dedekindZetaCoeff (x : ℝ) :
     (idealsLE K x).card = ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, dedekindZetaCoeff K n := by
   have h := idealSummatory_eq_sum_Icc_normCoeff K (1 : IdealArithmeticFunction K) x
@@ -159,10 +163,11 @@ theorem dedekindZeta_eq_LSeries_normCoeff_one (s : ℂ) :
   intro n hn
   rw [normCoeff_one_apply, ite_eq_right hn]
 
-/-- **Regrouping does not turn pointwise products into pointwise products.** If two or more
-integral ideals share the absolute norm `n`, then no formula
-`normCoeff (f * g) = (normCoeff f).pmul (normCoeff g)` holds: already for `f = g = 1` the
-`n`-th coefficient of `1 * 1 = 1` is the ideal count `dedekindZetaCoeff K n`, not its square. -/
+/-- *Regrouping does not turn pointwise products into pointwise products.* If two or more integral
+ideals share the absolute norm {lean}`n`, then no formula
+{lean}`∀ f g : IdealArithmeticFunction K, normCoeff K (f * g) = (normCoeff K f).pmul (normCoeff K g)`
+holds: already for $`f = g = 1` the {lean}`n`-th coefficient of $`1 \cdot 1 = 1` is the ideal count
+{lean}`dedekindZetaCoeff K n`, not its square. -/
 theorem not_forall_normCoeff_mul_eq_pmul {n : ℕ} (hn : 1 < dedekindZetaCoeff K n) :
     ¬ ∀ f g : IdealArithmeticFunction K,
       normCoeff K (f * g) = (normCoeff K f).pmul (normCoeff K g) := by
@@ -186,7 +191,7 @@ private theorem rat_normFiber_nonempty (n : ℕ) :
   rw [Ideal.absNorm_map_of_ringEquiv, Ideal.absNorm_span_singleton]
   simp
 
-/-- There is exactly one integral ideal of `ℚ` of each absolute norm. -/
+/-- There is exactly one integral ideal of $`\mathbb{Q}` of each absolute norm. -/
 @[simp]
 theorem dedekindZetaCoeff_rat (n : ℕ) :
     dedekindZetaCoeff ℚ n = 1 := by
@@ -195,7 +200,7 @@ theorem dedekindZetaCoeff_rat (n : ℕ) :
   let _ : Nonempty {I : Ideal (𝓞 ℚ) // Ideal.absNorm I = n} := rat_normFiber_nonempty n
   exact Nat.card_unique
 
-/-- Over `ℚ`, a nonzero integral ideal is the only one of its absolute norm. -/
+/-- Over $`\mathbb{Q}`, a nonzero integral ideal is the only one of its absolute norm. -/
 @[simp]
 theorem absNormFiber_rat_absNorm (I : (Ideal (𝓞 ℚ))⁰) :
     Ideal.absNormFiber (𝓞 ℚ) (Ideal.absNorm (I : Ideal (𝓞 ℚ))) = {I} := by
@@ -206,26 +211,27 @@ theorem absNormFiber_rat_absNorm (I : (Ideal (𝓞 ℚ))⁰) :
     ⟨J, Ideal.mem_absNormFiber.mp hJ⟩ ⟨I, rfl⟩
   exact Subtype.ext (Subtype.mk.inj hJI)
 
-/-- Over `ℚ`, the trivial ideal weight has coefficient `1` at every positive integer. -/
+/-- Over $`\mathbb{Q}`, the trivial ideal weight has coefficient $`1` at every positive integer. -/
 theorem normCoeff_one_rat_apply {n : ℕ} (hn : 0 < n) :
     normCoeff ℚ (1 : IdealArithmeticFunction ℚ) n = 1 := by
   rw [normCoeff_one_apply, ite_eq_right hn.ne', dedekindZetaCoeff_rat]
   norm_num
 
-/-- Over `ℚ`, the trivial unitary ideal weight has coefficient `1` at every positive integer. -/
+/-- Over $`\mathbb{Q}`, the trivial unitary ideal weight has coefficient $`1` at every positive
+integer. -/
 theorem normCoeff_toIdealArithmeticFunction_one_rat_apply {n : ℕ} (hn : 0 < n) :
     normCoeff ℚ (1 : UnitaryIdealWeight ℚ).toIdealArithmeticFunction n = 1 := by
   rw [normCoeff_toIdealArithmeticFunction_one_apply, ite_eq_right hn.ne', dedekindZetaCoeff_rat]
   norm_num
 
-/-- Over `ℚ`, the Dedekind zeta function is `LSeries 1`, the Dirichlet series with constant
-coefficient `1`. -/
+/-- Over $`\mathbb{Q}`, the Dedekind zeta function is {lean}`LSeries 1`, the Dirichlet series with
+constant coefficient $`1`. -/
 @[simp]
 theorem dedekindZeta_rat (s : ℂ) : NumberField.dedekindZeta ℚ s = LSeries 1 s := by
   rw [dedekindZeta_eq_LSeries_dedekindZetaCoeff]
   exact congrArg (LSeries · s) (funext fun n ↦ by simp)
 
-/-- The Dedekind zeta function of `ℚ` has residue `1` at `s = 1`. -/
+/-- The Dedekind zeta function of $`\mathbb{Q}` has residue $`1` at $`s = 1`. -/
 @[simp]
 theorem dedekindZeta_residue_rat : NumberField.dedekindZeta_residue ℚ = 1 := by
   have hsum : Filter.Tendsto (fun n : ℕ ↦ (∑ _k ∈ Finset.Icc 1 n, (1 : ℝ)) / (n : ℝ))

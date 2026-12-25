@@ -9,38 +9,47 @@ public import TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.Change
 public import TauCeti.NumberTheory.NumberField.Global.Orders.Picard
 import TauCeti.Algebra.QuadraticAlgebra.Discriminant
 import Mathlib.RingTheory.Norm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Picard classes of primitive binary quadratic forms
 
-A primitive integral form `f = (a, b, c)` of nonsquare discriminant `D` has the invertible
-fractional ideal `aℤ + ((-b + √D)/2)ℤ` of the quadratic order `O_D` of discriminant `D`
-(`TauCeti.BinaryQuadraticForm.invertibleFractionalIdeal`). Its class in the Picard group
-`Pic(O_D)` is `TauCeti.BinaryQuadraticForm.picClass`. Properly equivalent forms have ideals
-differing by an explicit principal factor (`invertibleFractionalIdeal_smul`), so the class is
-constant on proper equivalence classes.
+A primitive integral form $`f = (a, b, c)` of nonsquare discriminant $`D` has the invertible
+fractional ideal $`a\mathbb{Z} + \left(\frac{-b + \sqrt{D}}{2}\right)\mathbb{Z}` of the quadratic
+order $`O_D` of discriminant $`D` ({name}`TauCeti.BinaryQuadraticForm.invertibleFractionalIdeal`).
+Its class in the Picard group $`\operatorname{Pic}(O_D)` is
+{forward}`TauCeti.BinaryQuadraticForm.picClass`. Properly equivalent forms have ideals differing by
+an explicit principal factor
+({name (full := TauCeti.BinaryQuadraticForm.invertibleFractionalIdeal_smul)}`invertibleFractionalIdeal_smul`),
+so the class is constant on proper equivalence classes.
 
-For negative `D` the converse holds on positive definite forms: two primitive forms with positive
+For negative $`D` the converse holds on positive definite forms: two primitive forms with positive
 leading coefficients and the same Picard class are properly equivalent. Nonzero norms are positive,
-so `exists_smul_eq_of_fractionalIdeal_eq_of_norm_pos` turns equal Picard classes into proper
-equivalence. The general norm-positive comparison is proved in `Ideal.Change`.
+so
+{name (full := TauCeti.BinaryQuadraticForm.exists_smul_eq_of_fractionalIdeal_eq_of_norm_pos)}`exists_smul_eq_of_fractionalIdeal_eq_of_norm_pos`
+turns equal Picard classes into proper equivalence. The general norm-positive comparison is proved
+in {module}`TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.Change`.
 
 Consequently the proper equivalence classes of primitive positive definite forms of discriminant
-`-n` inject into `Pic(O_{-n})` (`posDefProperClassToPic_injective`). This is the injective half
-of the form-ideal correspondence of Cox, Theorem 7.7.
+$`-n` inject into $`\operatorname{Pic}(O_{-n})`
+({forward (full := TauCeti.BinaryQuadraticForm.posDefProperClassToPic_injective)}`posDefProperClassToPic_injective`).
+This is the injective half of the form-ideal correspondence of Cox, Theorem 7.7.
 
 ## Main definitions and results
 
-* `TauCeti.BinaryQuadraticForm.picClass`: the Picard class of a primitive form.
-* `TauCeti.BinaryQuadraticForm.picClass_smul`: it is invariant under proper equivalence.
-* `TauCeti.BinaryQuadraticForm.picClass_eq_picClass_iff_of_neg`: for `D < 0` and positive
+* {forward}`TauCeti.BinaryQuadraticForm.picClass`: the Picard class of a primitive form.
+* {forward}`TauCeti.BinaryQuadraticForm.picClass_smul`: it is invariant under proper equivalence.
+* {forward}`TauCeti.BinaryQuadraticForm.picClass_eq_picClass_iff_of_neg`: for $`D < 0` and positive
   leading coefficients, equal Picard classes are exactly proper equivalence.
-* `TauCeti.BinaryQuadraticForm.posDefProperClassToPic`: the induced map on proper classes of
-  primitive positive definite forms, and `posDefProperClassToPic_injective`.
+* {forward}`TauCeti.BinaryQuadraticForm.posDefProperClassToPic`: the induced map on proper classes
+  of primitive positive definite forms, and
+  {forward (full := TauCeti.BinaryQuadraticForm.posDefProperClassToPic_injective)}`posDefProperClassToPic_injective`.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7, Theorem 7.7.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7, Theorem 7.7.
 -/
 
 public section
@@ -56,9 +65,10 @@ section NonSquare
 
 variable (D : ℤ) (hD : D % 4 = 0 ∨ D % 4 = 1) [Fact (¬ IsSquare D)]
 
-/-- **The Picard class of a primitive form.** For a primitive form `(a, b, c)` of nonsquare
-discriminant `D`, the class of the invertible ideal `aℤ + ((-b + √D)/2)ℤ` in the Picard group of
-the quadratic order of discriminant `D`. -/
+/-- *The Picard class of a primitive form.* For a primitive form $`(a, b, c)` of nonsquare
+discriminant {lean}`D`, the class of the invertible ideal
+$`a\mathbb{Z} + \left(\frac{-b + \sqrt{D}}{2}\right)\mathbb{Z}` in the Picard group of the quadratic
+order of discriminant {lean}`D`. -/
 noncomputable def picClass (f : primitiveForms D) : Pic (QuadraticOrder.numberFieldOrder D hD) :=
   (QuadraticOrder.numberFieldOrder D hD).mkPic
     ((f : BinaryQuadraticForm ℤ).invertibleFractionalIdeal D
@@ -71,12 +81,12 @@ theorem picClass_def (f : primitiveForms D) :
         ((mem_primitiveForms D f).mp f.property).1 ((mem_primitiveForms D f).mp f.property).2) :=
             (rfl)
 
-/-- **A form whose leading coefficient is a unit has trivial Picard class.** -/
+/-- *A form whose leading coefficient is a unit has trivial Picard class.* -/
 theorem picClass_eq_one_of_isUnit_a {f : primitiveForms D}
     (ha : IsUnit (f : BinaryQuadraticForm ℤ).a) : picClass D hD f = 1 := by
   rw [picClass_def, invertibleFractionalIdeal_eq_one_of_isUnit_a _ D _ _ ha, map_one]
 
-/-- **Properly equivalent forms have the same Picard class.** -/
+/-- *Properly equivalent forms have the same Picard class.* -/
 @[simp] theorem picClass_smul (γ : SL(2, ℤ)) (f : primitiveForms D) :
     picClass D hD (γ • f) = picClass D hD f := by
   obtain ⟨f, hf⟩ := f
@@ -85,9 +95,9 @@ theorem picClass_eq_one_of_isUnit_a {f : primitiveForms D}
   simp only [picClass_def, SubMulAction.val_smul]
   rw [h, map_mul, ClassGroup.mk_toPrincipalIdeal, one_mul]
 
-/-- **Equal Picard classes of positive definite forms.** For negative `D`, two primitive forms of
-discriminant `D` with positive leading coefficients have the same Picard class exactly when they
-are properly equivalent. -/
+/-- *Equal Picard classes of positive definite forms.* For negative {lean}`D`, two primitive forms
+of discriminant {lean}`D` with positive leading coefficients have the same Picard class exactly when
+they are properly equivalent. -/
 theorem picClass_eq_picClass_iff_of_neg (hneg : D < 0) {f g : primitiveForms D}
     (hf : 0 < (f : BinaryQuadraticForm ℤ).a) (hg : 0 < (g : BinaryQuadraticForm ℤ).a) :
     picClass D hD f = picClass D hD g ↔ ∃ γ : SL(2, ℤ), γ • f = g := by
@@ -125,15 +135,16 @@ variable (n : ℕ) [NeZero n]
 
 variable (hn : (-n : ℤ) % 4 = 0 ∨ (-n : ℤ) % 4 = 1)
 
-/-- A primitive positive definite form, as a primitive form of discriminant `-n`. -/
+/-- A primitive positive definite form, as a primitive form of discriminant $`-n`. -/
 private def toPrimitiveForms (f : ↥(posDef n ⊓ primitiveForms (-n))) : primitiveForms (-n) :=
   ⟨f, inf_le_right (a := posDef n) f.property⟩
 
 private theorem coe_toPrimitiveForms (f : ↥(posDef n ⊓ primitiveForms (-n))) :
     (toPrimitiveForms n f : BinaryQuadraticForm ℤ) = f := (rfl)
 
-/-- **The Picard class of a proper class of primitive positive definite forms**, the class of
-`aℤ + ((-b + √(-n))/2)ℤ` in the Picard group of the quadratic order of discriminant `-n`. -/
+/-- *The Picard class of a proper class of primitive positive definite forms*, the class of
+$`a\mathbb{Z} + \left(\frac{-b + \sqrt{-n}}{2}\right)\mathbb{Z}` in the Picard group of the
+quadratic order of discriminant $`-n`. -/
 noncomputable def posDefProperClassToPic :
     PosDefProperClass n → Pic (QuadraticOrder.numberFieldOrder (-n) hn) :=
   Quotient.lift (fun f ↦ picClass (-n) hn (toPrimitiveForms n f)) fun f g hfg ↦ by
@@ -145,9 +156,9 @@ noncomputable def posDefProperClassToPic :
     posDefProperClassToPic n hn (Quotient.mk _ f) =
       picClass (-n) hn ⟨f, inf_le_right (a := posDef n) f.property⟩ := (rfl)
 
-/-- **Distinct proper classes of primitive positive definite forms have distinct Picard classes.**
+/-- *Distinct proper classes of primitive positive definite forms have distinct Picard classes.*
 This is the injective half of the correspondence between proper classes of primitive positive
-definite forms of discriminant `-n` and the Picard group of the order of discriminant `-n`. -/
+definite forms of discriminant $`-n` and the Picard group of the order of discriminant $`-n`. -/
 theorem posDefProperClassToPic_injective : Function.Injective (posDefProperClassToPic n hn) := by
   intro p q
   refine Quotient.inductionOn₂ p q fun f g h ↦ ?_

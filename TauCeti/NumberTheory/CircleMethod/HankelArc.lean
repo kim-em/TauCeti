@@ -12,70 +12,75 @@ import Mathlib.Algebra.Polynomial.OfFn
 import TauCeti.Algebra.Polynomial.Degree.Operations
 import TauCeti.FieldTheory.RatFunc.Valuation
 import TauCeti.LinearAlgebra.Matrix.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hankel-rank arcs and Padé approximation at infinity
 
-In the geometric circle method over `K(T)` of Browning and Sawin, a frequency is a truncated
-Laurent tail `α = ∑_{r=1}^{L} b_r T^(-r)` with coefficient vector `b ∈ K^L`. For `m ≤ L` the
-rectangular Hankel matrix `H_m(b) = (b_(i+j-1))`, with `L - m` rows and `m + 1` columns, measures
-how well `α` is approximated by rational functions with denominator of degree at most `m`. The
-*Hankel-rank arc* `A_m` is the set of `b` for which `H_m(b)` has rank at most `m`; these are the
-major arcs of the method, stratified by `m`.
+In the geometric circle method over $`K(T)` of Browning and Sawin, a frequency is a truncated
+Laurent tail $`\alpha = \sum_{r=1}^L b_r T^{-r}` with coefficient vector $`b \in K^L`. For
+$`m \le L` the rectangular Hankel matrix $`H_m(b) = (b_{i+j-1})`, with $`L - m` rows and $`m + 1`
+columns, measures how well $`\alpha` is approximated by rational functions with denominator of
+degree at most $`m`. The _Hankel-rank arc_ $`A_m` is the set of $`b` for which $`H_m(b)` has rank at
+most $`m`; these are the major arcs of the method, stratified by $`m`.
 
-The main result identifies `A_m` with the frequencies that admit a Padé approximant: `b ∈ A_m`
-exactly when there are a monic `h₂` of degree `m' ≤ m` and an `h₁` of degree `< m'` such that
-`α - h₁ / h₂` has valuation at infinity at most `-L - 1 + m - m'`, that is
-`α = h₁ / h₂ + O(T^(-L-1+m-m'))`. A nonzero kernel vector of `H_m(b)` is the coefficient vector of a
-denominator, and the vanishing of `H_m(b)` on it says that the coefficients of `T^(-1), …,
-T^(-(L-m))` in `h₂ α` vanish. Valuations are those of `RatFunc.inftyValuation`, so that `T` has
-valuation `exp 1`.
+The main result identifies $`A_m` with the frequencies that admit a Padé approximant: $`b \in A_m`
+exactly when there are a monic $`h_2` of degree $`m' \le m` and an $`h_1` of degree $`< m'` such
+that $`\alpha - h_1 / h_2` has valuation at infinity at most $`-L - 1 + m - m'`, that is
+$`\alpha = h_1 / h_2 + O(T^{-L-1+m-m'})`. A nonzero kernel vector of $`H_m(b)` is the coefficient
+vector of a denominator, and the vanishing of $`H_m(b)` on it says that the coefficients of
+`T^(-1), …, T^(-(L-m))` in $`h_2 \alpha` vanish. Valuations are those of
+{name}`RatFunc.inftyValuation`, so that $`T` has valuation $`\exp 1`.
 
-On the stratum `A_m ∖ A_(m-1)` the approximants are reduced: `h₁` and `h₂` are coprime, and when
-`m' < m` the error has valuation exactly `-L - 1 + m - m'`. When moreover `2 m ≤ L` the approximant
-is unique: for two approximants `h₁ / h₂` and `g₁ / g₂`, clearing denominators in their errors
-shows that `T^L (h₁ g₂ - g₁ h₂)` has degree `< 2 m ≤ L`, so the cross numerator `h₁ g₂ - g₁ h₂`
-vanishes, and then coprimality and monicity identify the pairs. This makes the approximant a
-well-defined function on each stratum, the input for charting the major arcs by pairs of
-polynomials.
+On the stratum $`A_m \setminus A_{m-1}` the approximants are reduced: $`h_1` and $`h_2` are coprime,
+and when $`m' < m` the error has valuation exactly $`-L - 1 + m - m'`. When moreover $`2 m \le L`
+the approximant is unique: for two approximants $`h_1 / h_2` and $`g_1 / g_2`, clearing denominators
+in their errors shows that `T^L (h₁ g₂ - g₁ h₂)` has degree $`< 2 m \le L`, so the cross numerator
+$`h_1 g_2 - g_1 h_2` vanishes, and then coprimality and monicity identify the pairs. This makes the
+approximant a well-defined function on each stratum, the input for charting the major arcs by pairs
+of polynomials.
 
-The zero-based conventions are: `b : Fin L → K` with `b r` the coefficient of `T^(-(r+1))`, and
-`frequencyHankelMatrix L m b` has entry `b (i + j)` in row `i` and column `j`. Stages `m ≥ L` are
-covered too: their matrix has no rows, and the arc is everything.
+The zero-based conventions are: `b : Fin L → K` with `b r` the coefficient of $`T^{-(r+1)}`, and
+{forward_lean (ns := TauCeti.IsFrequencyPadeApproximant)}`frequencyHankelMatrix L m b` has entry
+$`b(i + j)` in row $`i` and column $`j`. Stages $`m \ge L` are covered too: their matrix has no
+rows, and the arc is everything.
 
 ## Main definitions
 
-* `TauCeti.frequencyHankelMatrix L m b`: the `(L - m) × (m + 1)` Hankel matrix `H_m(b)`.
-* `TauCeti.hankelArc K L m`: the vectors `b` with `rank H_m(b) ≤ m`.
-* `TauCeti.frequencyRatFunc b`: the frequency `∑_{r<L} b_r T^(-(r+1))` as a rational function.
-* `TauCeti.frequencyNumerator b`: the numerator `T^L α` of the frequency, a polynomial.
-* `TauCeti.IsFrequencyPadeApproximant m b h₁ h₂`: `h₂` is monic of degree `m' ≤ m`,
-  `deg h₁ < m'`, and `α - h₁ / h₂ = O(T^(-L-1+m-m'))`.
+* {forward_lean}`TauCeti.frequencyHankelMatrix L m b`: the $`(L - m) \times (m + 1)` Hankel matrix
+  $`H_m(b)`.
+* `TauCeti.hankelArc K L m`: the vectors $`b` with $`\operatorname{rank} H_m(b) \le m`.
+* `TauCeti.frequencyRatFunc b`: the frequency $`\sum_{r<L} b_r T^{-(r+1)}` as a rational function.
+* `TauCeti.frequencyNumerator b`: the numerator $`T^L \alpha` of the frequency, a polynomial.
+* `TauCeti.IsFrequencyPadeApproximant m b h₁ h₂`: $`h_2` is monic of degree $`m' \le m`,
+  $`\deg h_1 < m'`, and $`\alpha - h_1 / h_2 = O(T^{-L-1+m-m'})`.
 
 ## Main results
 
-* `TauCeti.mem_hankelArc_iff_exists_mulVec_eq_zero`: `b ∈ A_m` iff `H_m(b)` has a nonzero kernel
-  vector.
-* `TauCeti.mem_hankelArc_iff_exists_isFrequencyPadeApproximant`: `b ∈ A_m` iff `α` has a Padé
-  approximant of level `m`.
-* `TauCeti.mem_hankelArc_iff_exists_monic`, `TauCeti.isFrequencyPadeApproximant_iff_degree_lt`:
-  the polynomial forms of arc membership and of a Padé approximant, in terms of the numerator
-  `T^L α`.
-* `TauCeti.IsFrequencyPadeApproximant.isCoprime`,
-  `TauCeti.IsFrequencyPadeApproximant.inftyValuation_eq`: on `A_m ∖ A_(m-1)` an approximant is
-  reduced, and its error is exact when `m' < m`.
-* `TauCeti.IsFrequencyPadeApproximant.unique`,
-  `TauCeti.existsUnique_isFrequencyPadeApproximant`: for `2 m ≤ L` the approximant on
-  `A_m ∖ A_(m-1)` exists and is unique.
-* `TauCeti.hankelArc_mono`: the arcs are nested, `A_m ⊆ A_(m+1)`.
-* `TauCeti.hankelArc_zero`: `A_0` is the zero vector.
-* `TauCeti.hankelArc_eq_univ_iff`: `A_m` is everything exactly when `L ≤ 2 m`;
-  `TauCeti.pi_single_notMem_hankelArc` is the witness for `2 m < L`.
-* `TauCeti.comp_mem_hankelArc_iff`: membership is unchanged by a field homomorphism.
+* {forward}`TauCeti.mem_hankelArc_iff_exists_mulVec_eq_zero`: $`b \in A_m` iff $`H_m(b)` has a
+  nonzero kernel vector.
+* {forward}`TauCeti.mem_hankelArc_iff_exists_isFrequencyPadeApproximant`: $`b \in A_m` iff $`\alpha`
+  has a Padé approximant of level $`m`.
+* {forward}`TauCeti.mem_hankelArc_iff_exists_monic`,
+  {forward}`TauCeti.isFrequencyPadeApproximant_iff_degree_lt`: the polynomial forms of arc
+  membership and of a Padé approximant, in terms of the numerator $`T^L \alpha`.
+* {forward}`TauCeti.IsFrequencyPadeApproximant.isCoprime`,
+  {forward}`TauCeti.IsFrequencyPadeApproximant.inftyValuation_eq`: on $`A_m \setminus A_{m-1}` an
+  approximant is reduced, and its error is exact when $`m' < m`.
+* {forward}`TauCeti.IsFrequencyPadeApproximant.unique`,
+  {forward}`TauCeti.existsUnique_isFrequencyPadeApproximant`: for $`2 m \le L` the approximant on
+  $`A_m \setminus A_{m-1}` exists and is unique.
+* {forward}`TauCeti.hankelArc_mono`: the arcs are nested, $`A_m \subseteq A_{m+1}`.
+* {forward}`TauCeti.hankelArc_zero`: $`A_0` is the zero vector.
+* {forward}`TauCeti.hankelArc_eq_univ_iff`: $`A_m` is everything exactly when $`L \le 2 m`;
+  {forward}`TauCeti.pi_single_notMem_hankelArc` is the witness for `2 m < L`.
+* {forward}`TauCeti.comp_mem_hankelArc_iff`: membership is unchanged by a field homomorphism.
 
 ## References
 
-* T. D. Browning and W. Sawin, *A geometric version of the circle method*, Ann. of Math. (2) 191
+* T. D. Browning and W. Sawin, _A geometric version of the circle method_, Ann. of Math. (2) 191
   (2020), 893–948, §2, Definition 2.3 and Lemma 2.4 with its proof.
 -/
 
@@ -89,9 +94,9 @@ section Matrix
 
 variable {K : Type*}
 
-/-- The rectangular Hankel matrix `H_m(b) = (b_(i+j-1))` of a frequency vector `b`, with `L - m`
-rows and `m + 1` columns. In zero-based indexing its entry in row `i` and column `j` is
-`b (i + j)`. For `m ≥ L` it has no rows. -/
+/-- The rectangular Hankel matrix $`H_m(b) = (b_{i+j-1})` of a frequency vector {lean}`b`, with
+$`L - m` rows and $`m + 1` columns. In zero-based indexing its entry in row $`i` and column $`j` is
+$`b(i + j)`. For $`m \ge L` it has no rows. -/
 def frequencyHankelMatrix (L m : ℕ) (b : Fin L → K) : Matrix (Fin (L - m)) (Fin (m + 1)) K :=
   Matrix.of fun i j => b ⟨i + j, by omega⟩
 
@@ -111,8 +116,9 @@ section Arc
 
 variable (K : Type*) [Field K]
 
-/-- The Hankel-rank arc `A_m`: the frequency vectors `b ∈ K^L` whose Hankel matrix `H_m(b)` has
-rank at most `m`. These are the `K`-points of the major arc of Browning–Sawin of level `m`. -/
+/-- The Hankel-rank arc $`A_m`: the frequency vectors $`b \in K^L` whose Hankel matrix $`H_m(b)` has
+rank at most {lean}`m`. These are the {lean}`K`-points of the major arc of Browning–Sawin of level
+{lean}`m`. -/
 def hankelArc (L m : ℕ) : Set (Fin L → K) :=
   {b | (frequencyHankelMatrix L m b).rank ≤ m}
 
@@ -121,20 +127,21 @@ variable {K} {L m : ℕ} {b : Fin L → K}
 theorem mem_hankelArc_iff : b ∈ hankelArc K L m ↔ (frequencyHankelMatrix L m b).rank ≤ m :=
   Iff.rfl
 
-/-- A frequency vector lies in `A_m` exactly when its Hankel matrix `H_m(b)` has a nonzero
+/-- A frequency vector lies in $`A_m` exactly when its Hankel matrix $`H_m(b)` has a nonzero
 kernel vector. -/
 theorem mem_hankelArc_iff_exists_mulVec_eq_zero :
     b ∈ hankelArc K L m ↔ ∃ c ≠ 0, frequencyHankelMatrix L m b *ᵥ c = 0 := by
   have h := (frequencyHankelMatrix L m b).rank_lt_card_iff_exists_mulVec_eq_zero
   rwa [Fintype.card_fin, Nat.lt_add_one_iff] at h
 
-/-! ### The numerator of the frequency and coefficients of `h * α` -/
+/-! ### The numerator of the frequency and coefficients of $`h \cdot \alpha` -/
 
-/-- The numerator `T^L α = ∑_{r<L} b_r T^(L-1-r)` of the frequency `α` of `b`. -/
+/-- The numerator $`T^L \alpha = \sum_{r<L} b_r T^{L-1-r}` of the frequency $`\alpha` of {lean}`b`.
+-/
 noncomputable def frequencyNumerator (b : Fin L → K) : K[X] :=
   ∑ r : Fin L, monomial (L - 1 - r) (b r)
 
-/-- The numerator `T^L α` is the polynomial whose coefficient vector is `b` reversed. -/
+/-- The numerator $`T^L \alpha` is the polynomial whose coefficient vector is {lean}`b` reversed. -/
 private theorem frequencyNumerator_eq_ofFn [DecidableEq K] (b : Fin L → K) :
     frequencyNumerator b = ofFn L (b ∘ Fin.rev) := by
   rw [ofFn_eq_sum_monomial, frequencyNumerator, ← Equiv.sum_comp Fin.revPerm]
@@ -142,7 +149,7 @@ private theorem frequencyNumerator_eq_ofFn [DecidableEq K] (b : Fin L → K) :
   simp only [Fin.revPerm_apply, Function.comp_apply, Fin.val_rev]
   rw [show L - 1 - (L - ((r : ℕ) + 1)) = r by omega]
 
-/-- The coefficient of `T^(L-1-r)` in the numerator `T^L α` is `b r`. -/
+/-- The coefficient of $`T^{L-1-r}` in the numerator $`T^L \alpha` is {lean}`b r`. -/
 @[simp]
 theorem coeff_frequencyNumerator (b : Fin L → K) (r : Fin L) :
     (frequencyNumerator b).coeff (L - 1 - r) = b r := by
@@ -150,14 +157,14 @@ theorem coeff_frequencyNumerator (b : Fin L → K) (r : Fin L) :
   rw [frequencyNumerator_eq_ofFn, ofFn_coeff_eq_val_of_lt _ (by omega), Function.comp_apply]
   exact congrArg b (Fin.ext (by simp only [Fin.val_rev]; omega))
 
-/-- The numerator `T^L α` has degree `< L`. -/
+/-- The numerator $`T^L \alpha` has degree $`< L`. -/
 theorem degree_frequencyNumerator_lt (b : Fin L → K) :
     (frequencyNumerator b).degree < L := by
   classical
   exact frequencyNumerator_eq_ofFn b ▸ ofFn_degree_lt _
 
-/-- The entries of `H_m(b) c` are the coefficients of `T^(L-1-i)` in `p_c · T^L α`, where
-`p_c = ∑_j c_j T^j`. -/
+/-- The entries of $`H_m(b) c` are the coefficients of $`T^{L-1-i}` in $`p_c \cdot T^L \alpha`,
+where $`p_c = \sum_j c_j T^j`. -/
 private theorem mulVec_apply_eq_coeff [DecidableEq K] (b : Fin L → K) (c : Fin (m + 1) → K)
     (i : Fin (L - m)) :
     (frequencyHankelMatrix L m b *ᵥ c) i =
@@ -173,8 +180,8 @@ private theorem mulVec_apply_eq_coeff [DecidableEq K] (b : Fin L → K) (c : Fin
     omega
   · rw [coeff_monomial_apply, ite_eq_left (by simp only; omega), mul_comm]
 
-/-- The polynomial form of membership in `A_m`: there is a monic `h` of degree at most `m` such
-that the coefficients of `T^m, …, T^(L-1)` in `h · T^L α` vanish. -/
+/-- The polynomial form of membership in $`A_m`: there is a monic $`h` of degree at most {lean}`m`
+such that the coefficients of $`T^m, \ldots, T^{L-1}` in $`h \cdot T^L \alpha` vanish. -/
 theorem mem_hankelArc_iff_exists_monic :
     b ∈ hankelArc K L m ↔ ∃ h : K[X], h.Monic ∧ h.natDegree ≤ m ∧
       ∀ t, m ≤ t → t < L → (h * frequencyNumerator b).coeff t = 0 := by
@@ -201,8 +208,8 @@ theorem mem_hankelArc_iff_exists_monic :
 /-! ### Nesting and the extreme stages -/
 
 variable (L) in
-/-- The Hankel-rank arcs are nested: `A_m ⊆ A_(m+1)`, and more generally `A_m ⊆ A_m'` for
-`m ≤ m'`. -/
+/-- The Hankel-rank arcs are nested: $`A_m \subseteq A_{m+1}`, and more generally
+$`A_m \subseteq A_m'` for $`m \le m'`. -/
 theorem hankelArc_mono : Monotone (hankelArc K L) := by
   refine monotone_nat_of_le_succ fun m b hb => ?_
   obtain ⟨h, hmon, hdeg, hcoeff⟩ := mem_hankelArc_iff_exists_monic.mp hb
@@ -210,7 +217,7 @@ theorem hankelArc_mono : Monotone (hankelArc K L) := by
     ⟨h, hmon, hdeg.trans m.le_succ, fun t ht htL => hcoeff t (by omega) htL⟩
 
 variable (L) in
-/-- The arc `A_0` consists of the zero frequency vector alone. -/
+/-- The arc $`A_0` consists of the zero frequency vector alone. -/
 @[simp]
 theorem hankelArc_zero : hankelArc K L 0 = {0} := by
   ext b
@@ -224,8 +231,8 @@ theorem hankelArc_zero : hankelArc K L 0 = {0} := by
   · rintro rfl
     exact ⟨1, one_ne_zero, funext fun i => by simp [Matrix.mulVec, dotProduct]⟩
 
-/-- Below the threshold `L ≤ 2 m` the arc `A_m` is proper: the frequency vector with a single
-`1` in position `m`, the frequency `T^(-(m+1))`, has `H_m` of full rank `m + 1`. -/
+/-- Below the threshold $`L \le 2 m` the arc $`A_m` is proper: the frequency vector with a single
+$`1` in position {lean}`m`, the frequency $`T^{-(m+1)}`, has $`H_m` of full rank $`m + 1`. -/
 theorem pi_single_notMem_hankelArc (hmL : 2 * m < L) :
     Pi.single (⟨m, by omega⟩ : Fin L) (1 : K) ∉ hankelArc K L m := by
   rw [mem_hankelArc_iff_exists_mulVec_eq_zero]
@@ -238,8 +245,8 @@ theorem pi_single_notMem_hankelArc (hmL : 2 * m < L) :
     (by simp), ite_eq_left (by omega)] at h
   exact h
 
-/-- **Automatic-full range.** The arc `A_m` is all of `K^L` exactly when `L ≤ 2 m`, that is when
-`m ≥ ⌈L / 2⌉`. -/
+/-- *Automatic-full range.* The arc $`A_m` is all of $`K^L` exactly when $`L \le 2 m`, that is when
+$`m \ge \lceil L / 2\rceil`. -/
 theorem hankelArc_eq_univ_iff : hankelArc K L m = Set.univ ↔ L ≤ 2 * m := by
   refine ⟨fun h => ?_, fun h => Set.eq_univ_of_forall fun b => ?_⟩
   · by_contra hlt
@@ -257,28 +264,28 @@ theorem comp_mem_hankelArc_iff (b : Fin L → K) {K' : Type*} [Field K'] (φ : K
 
 /-! ### Padé approximation -/
 
-/-- The frequency `α = ∑_{r<L} b_r T^(-(r+1))` of a coefficient vector `b ∈ K^L`, as a rational
-function. -/
+/-- The frequency $`\alpha = \sum_{r<L} b_r T^{-(r+1)}` of a coefficient vector $`b \in K^L`, as a
+rational function. -/
 noncomputable def frequencyRatFunc (b : Fin L → K) : RatFunc K :=
   ∑ r : Fin L, RatFunc.C (b r) / RatFunc.X ^ ((r : ℕ) + 1)
 
-/-- A *Padé approximant of level `m`* of the frequency `α` of `b`: a pair `(h₁, h₂)` with `h₂`
-monic of degree `m' ≤ m`, `deg h₁ < m'`, and `α - h₁ / h₂ = O(T^(-L-1+m-m'))` at infinity. For
-`m' = 0` the numerator is `0`. -/
+/-- A _Padé approximant of level {lean}`m`_ of the frequency $`\alpha` of {lean}`b`: a pair
+$`(h_1, h_2)` with {lean}`h₂` monic of degree $`m' \le m`, $`\deg h_1 < m'`, and
+$`\alpha - h_1 / h_2 = O(T^{-L-1+m-m'})` at infinity. For $`m' = 0` the numerator is $`0`. -/
 structure IsFrequencyPadeApproximant [DecidableEq (RatFunc K)] (m : ℕ) (b : Fin L → K)
     (h₁ h₂ : K[X]) : Prop where
   /-- The denominator is monic. -/
   monic : h₂.Monic
-  /-- The denominator has degree `m' ≤ m`. -/
+  /-- The denominator has degree $`m' \le m`. -/
   natDegree_le : h₂.natDegree ≤ m
-  /-- The numerator has degree `< m'`. -/
+  /-- The numerator has degree $`< m'`. -/
   degree_lt : h₁.degree < h₂.natDegree
-  /-- The error `α - h₁ / h₂` is `O(T^(-L-1+m-m'))` at infinity. -/
+  /-- The error $`\alpha - h_1 / h_2` is $`O(T^{-L-1+m-m'})` at infinity. -/
   inftyValuation_le : RatFunc.inftyValuation K (frequencyRatFunc b -
       algebraMap K[X] (RatFunc K) h₁ / algebraMap K[X] (RatFunc K) h₂) ≤
     WithZero.exp ((m : ℤ) - h₂.natDegree - L - 1)
 
-/-- The frequency is its numerator divided by `T^L`: `α = (T^L α) / T^L`. -/
+/-- The frequency is its numerator divided by $`T^L`: $`\alpha = (T^L \alpha) / T^L`. -/
 theorem frequencyRatFunc_eq_div (b : Fin L → K) :
     frequencyRatFunc b =
       algebraMap K[X] (RatFunc K) (frequencyNumerator b) / algebraMap K[X] (RatFunc K) (X ^ L) := by
@@ -288,7 +295,8 @@ theorem frequencyRatFunc_eq_div (b : Fin L → K) :
   rw [div_eq_div_iff (pow_ne_zero _ RatFunc.X_ne_zero) (pow_ne_zero _ RatFunc.X_ne_zero),
     mul_assoc, ← pow_add, show L - 1 - r + (r + 1) = L by omega]
 
-/-- Clearing the denominators `T^L` and `h₂` in the error `α - h₁ / h₂` of a Padé approximant. -/
+/-- Clearing the denominators $`T^L` and {lean}`h₂` in the error $`\alpha - h_1 / h_2` of a Padé
+approximant. -/
 private theorem inftyValuation_frequencyRatFunc_sub [DecidableEq (RatFunc K)] (b : Fin L → K)
     {h₁ h₂ : K[X]} (hmon : h₂.Monic) :
     RatFunc.inftyValuation K (frequencyRatFunc b -
@@ -316,8 +324,8 @@ private theorem inftyValuation_frequencyRatFunc_sub_le_iff [DecidableEq (RatFunc
     show (m : ℤ) - h₂.natDegree - L - 1 + (L + h₂.natDegree) + 1 = m by ring,
     RatFunc.inftyValuation_algebraMap_lt_exp_iff]
 
-/-- The polynomial form of a Padé approximant: the error `h₂ · T^L α - T^L h₁` has degree
-`< m`. -/
+/-- The polynomial form of a Padé approximant: the error $`h_2 \cdot T^L \alpha - T^L h_1` has
+degree $`< m`. -/
 theorem isFrequencyPadeApproximant_iff_degree_lt [DecidableEq (RatFunc K)] {h₁ h₂ : K[X]} :
     IsFrequencyPadeApproximant m b h₁ h₂ ↔
       h₂.Monic ∧ h₂.natDegree ≤ m ∧ h₁.degree < h₂.natDegree ∧
@@ -327,9 +335,10 @@ theorem isFrequencyPadeApproximant_iff_degree_lt [DecidableEq (RatFunc K)] {h₁
     fun ⟨hmon, hdeg, h₁deg, hE⟩ =>
       ⟨hmon, hdeg, h₁deg, (inftyValuation_frequencyRatFunc_sub_le_iff b hmon).mpr hE⟩⟩
 
-/-- **Hankel rank and Padé approximation.** A frequency vector `b` lies in the Hankel-rank arc
-`A_m` exactly when its frequency `α` has a Padé approximant of level `m`: a monic `h₂` of degree
-`m' ≤ m` and an `h₁` of degree `< m'` with `α - h₁ / h₂ = O(T^(-L-1+m-m'))`. -/
+/-- *Hankel rank and Padé approximation.* A frequency vector {lean}`b` lies in the Hankel-rank arc
+$`A_m` exactly when its frequency $`\alpha` has a Padé approximant of level {lean}`m`: a monic
+$`h_2` of degree $`m' \le m` and an $`h_1` of degree $`< m'` with
+$`\alpha - h_1 / h_2 = O(T^{-L-1+m-m'})`. -/
 theorem mem_hankelArc_iff_exists_isFrequencyPadeApproximant [DecidableEq (RatFunc K)] :
     b ∈ hankelArc K L m ↔ ∃ h₁ h₂ : K[X], IsFrequencyPadeApproximant m b h₁ h₂ := by
   simp only [isFrequencyPadeApproximant_iff_degree_lt]
@@ -371,8 +380,9 @@ theorem mem_hankelArc_iff_exists_isFrequencyPadeApproximant [DecidableEq (RatFun
 
 variable [DecidableEq (RatFunc K)] {h₁ h₂ g₁ g₂ : K[X]}
 
-/-- On the stratum `A_m ∖ A_(m-1)`, every Padé approximant of level `m` is reduced: a common factor
-of `h₁` and `h₂` could be cancelled to give an approximant of level `m - 1`. -/
+/-- On the stratum $`A_m \setminus A_{m-1}`, every Padé approximant of level {lean}`m` is reduced: a
+common factor of {lean}`h₁` and {lean}`h₂` could be cancelled to give an approximant of level
+$`m - 1`. -/
 theorem IsFrequencyPadeApproximant.isCoprime (h : IsFrequencyPadeApproximant m b h₁ h₂)
     (hb : ∀ k < m, b ∉ hankelArc K L k) : IsCoprime h₁ h₂ := by
   obtain ⟨hmon, hdeg, h₁deg, hE⟩ := isFrequencyPadeApproximant_iff_degree_lt.mp h
@@ -402,9 +412,9 @@ theorem IsFrequencyPadeApproximant.isCoprime (h : IsFrequencyPadeApproximant m b
       e * (q₂ * frequencyNumerator b - X ^ L * q₁) by ring] at hE
     exact (he.degree_lt_of_mul_lt hE).trans_le (by exact_mod_cast (by omega))
 
-/-- On the stratum `A_m ∖ A_(m-1)`, a Padé approximant of level `m` whose denominator has degree
-`m' < m` has error of valuation exactly `-L-1+m-m'`: the coefficient of `T^(-L-1+m-m')` in
-`α - h₁ / h₂` is nonzero. -/
+/-- On the stratum $`A_m \setminus A_{m-1}`, a Padé approximant of level {lean}`m` whose denominator
+has degree $`m' < m` has error of valuation exactly $`-L-1+m-m'`: the coefficient of
+$`T^{-L-1+m-m'}` in $`\alpha - h_1 / h_2` is nonzero. -/
 theorem IsFrequencyPadeApproximant.inftyValuation_eq (h : IsFrequencyPadeApproximant m b h₁ h₂)
     (hb : ∀ k < m, b ∉ hankelArc K L k) (hlt : h₂.natDegree < m) :
     RatFunc.inftyValuation K (frequencyRatFunc b -
@@ -424,8 +434,8 @@ theorem IsFrequencyPadeApproximant.inftyValuation_eq (h : IsFrequencyPadeApproxi
   congr 1
   omega
 
-/-- **Uniqueness of the reduced Padé approximant.** For `2 m ≤ L`, on the stratum
-`A_m ∖ A_(m-1)` two Padé approximants of level `m` coincide. -/
+/-- *Uniqueness of the reduced Padé approximant.* For $`2 m \le L`, on the stratum
+$`A_m \setminus A_{m-1}` two Padé approximants of level {lean}`m` coincide. -/
 theorem IsFrequencyPadeApproximant.unique (h : IsFrequencyPadeApproximant m b h₁ h₂)
     (h' : IsFrequencyPadeApproximant m b g₁ g₂) (hmL : 2 * m ≤ L)
     (hb : ∀ k < m, b ∉ hankelArc K L k) : h₁ = g₁ ∧ h₂ = g₂ := by
@@ -452,8 +462,8 @@ theorem IsFrequencyPadeApproximant.unique (h : IsFrequencyPadeApproximant m b h�
   subst h₂g₂
   exact ⟨mul_right_cancel₀ hmon.ne_zero hcross, rfl⟩
 
-/-- For `2 m ≤ L`, every frequency vector on the stratum `A_m ∖ A_(m-1)` has exactly one Padé
-approximant of level `m`. -/
+/-- For $`2 m \le L`, every frequency vector on the stratum $`A_m \setminus A_{m-1}` has exactly one
+Padé approximant of level {lean}`m`. -/
 theorem existsUnique_isFrequencyPadeApproximant (hmL : 2 * m ≤ L) (hbm : b ∈ hankelArc K L m)
     (hb : ∀ k < m, b ∉ hankelArc K L k) :
     ∃! p : K[X] × K[X], IsFrequencyPadeApproximant m b p.1 p.2 := by

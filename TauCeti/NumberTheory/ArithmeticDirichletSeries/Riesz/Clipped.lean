@@ -8,25 +8,28 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corrected first Riesz sums and clipped weights
 
-A first Riesz sum with ramp `max (y / n - 1) 0` is the difference of a truncated
-linear sum and the sum with clipped weights `min 1 (y / n)`. A correction linear
-in `y` goes into the coefficient of the truncated linear sum. The truncation can
-be fixed even while the scale `y` varies
-(`TauCeti.rieszSum_add_mul_eq_sub_sum_min`).
+A first Riesz sum with ramp {forward_lean}`max (y / n - 1) 0` is the difference of a truncated
+linear sum and the sum with clipped weights {forward_lean}`min 1 (y / n)`. A correction linear
+in $`y` goes into the coefficient of the truncated linear sum. The truncation can
+be fixed even while the scale $`y` varies
+({forward}`TauCeti.rieszSum_add_mul_eq_sub_sum_min`).
 
-Consequently, on a window `[Y, Y^K]` a bound `y^(1/2+τ)/2` for the clipped sum transfers to a
-bound `y^(1/2+τ)` for the corrected Riesz sum, for any truncation index `N ≥ ⌊y⌋₊` whose
-truncation error is at most `C (Y^K)^(-1+d) ℓ^2` with `|ℓ| ≤ Y^b`, provided
-`2b + Kd < 1/2 + τ`. The threshold on `Y` depends only on the exponents and `C`
-(`TauCeti.eventually_norm_rieszSum_add_mul_le_of_sum_min`).
+Consequently, on a window $`[Y, Y^K]` a bound $`y^{1/2+\tau}/2` for the clipped sum transfers to a
+bound $`y^{1/2+\tau}` for the corrected Riesz sum, for any truncation index
+$`N \ge \lfloor y\rfloor_+` whose truncation error is at most $`C (Y^K)^{-1+d} \mathcal{l}^2` with
+$`|\mathcal{l}| \le Y^b`, provided $`2b + Kd < 1/2 + \tau`. The threshold on $`Y` depends only on
+the exponents and $`C` ({forward}`TauCeti.eventually_norm_rieszSum_add_mul_le_of_sum_min`).
 
 The decomposition into a clipped sum and a truncated linear sum, and its use with a single
 truncation across the window, follow the twist-selection argument in L. Alpöge's
-formalization of Dirichlet GRH (<https://github.com/leanprover-community/riemann-hypothesis>).
+formalization of Dirichlet GRH ({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -35,8 +38,8 @@ open Filter Finset Real
 
 namespace TauCeti
 
-/-- The first Riesz sum with linear correction `y * c` is the negative of the
-clipped sum plus `y` times the discrepancy between `-c` and the truncated sum of `a(n)/n`. -/
+/-- The first Riesz sum with linear correction $`y \cdot c` is the negative of the clipped sum plus
+{lean}`y` times the discrepancy between $`-c` and the truncated sum of $`a(n)/n`. -/
 theorem rieszSum_add_mul_eq_sub_sum_min (a : ℕ → ℂ) (c : ℂ) {y : ℝ} {N : ℕ} (hyN : ⌊y⌋₊ ≤ N) :
     rieszSum a y + (y : ℂ) * c = (y : ℂ) * (c + ∑ n ∈ Icc 1 N, a n / n) -
       ∑ n ∈ Icc 1 N, a n * (min 1 (y / n) : ℝ) := by
@@ -51,11 +54,12 @@ theorem rieszSum_add_mul_eq_sub_sum_min (a : ℕ → ℂ) (c : ℂ) {y : ℝ} {N
   rw [hsum, mul_add]
   abel
 
-/-- Let `2b + Kd < 1/2 + τ` with `0 ≤ 1/2 + τ`. For all large `Y`, uniformly in the coefficients
-`a`, the correction `c`, the truncation index `N`, the scale `y ∈ [Y, Y^K]` with `⌊y⌋₊ ≤ N` and
-the parameter `ℓ` with `|ℓ| ≤ Y^b`: if `‖c + ∑_{n ≤ N} a(n)/n‖ ≤ C (Y^K)^(-1+d) ℓ^2` and the
-clipped sum `∑_{n ≤ N} a(n) min(1, y/n)` has norm at most `y^(1/2+τ)/2`, then the corrected
-Riesz sum `rieszSum a y + y c` has norm at most `y^(1/2+τ)`. -/
+/-- Let $`2b + Kd < 1/2 + \tau` with $`0 \le 1/2 + \tau`. For all large $`Y`, uniformly in the
+coefficients $`a`, the correction $`c`, the truncation index $`N`, the scale $`y \in [Y, Y^K]` with
+$`\lfloor y\rfloor_+ \le N` and the parameter $`\mathcal{l}` with $`|\mathcal{l}| \le Y^b`: if
+$`\|c + \sum_{n \le N} a(n)/n\| \le C (Y^K)^{-1+d} \mathcal{l}^2` and the clipped sum
+$`\sum_{n \le N} a(n) \min(1, y/n)` has norm at most $`y^{1/2+\tau}/2`, then the corrected Riesz sum
+$`\operatorname{rieszSum}(a, y) + y(c)` has norm at most $`y^{1/2+\tau}`. -/
 theorem eventually_norm_rieszSum_add_mul_le_of_sum_min {C K b d τ : ℝ}
     (hgap : 2 * b + K * d < 1 / 2 + τ) (hτ : 0 ≤ 1 / 2 + τ) :
     ∀ᶠ Y : ℝ in atTop, ∀ (a : ℕ → ℂ) (c : ℂ) {N : ℕ} {y ℓ : ℝ}, Y ≤ y → y ≤ Y ^ K →

@@ -12,26 +12,31 @@ import TauCeti.Algebra.Polynomial.Cubic.ZMod
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Diagonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Davenport–Heilbronn sieve for binary cubics
 
-For a prime `p`, the integral Davenport–Heilbronn set `Uₚ` consists of the binary cubics
-that are nonzero modulo `p` and have no twisted `GL₂(ℤ)`-translate with `p² ∣ a` and `p ∣ b`.
-It is invariant under the twisted action and contains every cubic whose discriminant is
-not divisible by `p²`.
+For a prime $`p`, the integral Davenport–Heilbronn set $`U_p` consists of the binary cubics that are
+nonzero modulo $`p` and have no twisted $`\operatorname{GL}_2(\mathbb{Z})`-translate with
+$`p^2 \mid a` and $`p \mid b`. It is invariant under the twisted action and contains every cubic
+whose discriminant is not divisible by $`p^2`.
 
-The sieve is the pullback of `davenportHeilbronnResidues` modulo `p²`. Whenever a residue
-matrix witnesses both coefficient vanishings, the reduction of a determinant-one integral
-matrix witnesses the same two vanishings. Thus allowing all invertible residue matrices
-does not exclude any more integral forms. The comparison holds for any natural number `p`.
+The sieve is the pullback of
+{forward (full := TauCeti.Cubic.davenportHeilbronnResidues)}`davenportHeilbronnResidues` modulo
+$`p^2`. Whenever a residue matrix witnesses both coefficient vanishings, the reduction of a
+determinant-one integral matrix witnesses the same two vanishings. Thus allowing all invertible
+residue matrices does not exclude any more integral forms. The comparison holds for any natural
+number $`p`.
 
 ## References
 
-* H. Davenport and H. Heilbronn, *On the density of discriminants of cubic fields. II*,
-  Proc. Roy. Soc. London Ser. A **322** (1971), 405–420.
+* H. Davenport and H. Heilbronn, _On the density of discriminants of cubic fields. II_,
+  Proc. Roy. Soc. London Ser. A *322* (1971), 405–420.
 * M. Bhargava, A. Shankar and J. Tsimerman, *On the Davenport–Heilbronn theorems and second
-  order terms*, §3, the set `Uₚ` after Lemma 13 and Theorem 14.
+  order terms*, §3, the set $`U_p` after Lemma 13 and Theorem 14.
 -/
 
 public section
@@ -41,17 +46,17 @@ open scoped MatrixGroups Pointwise
 
 namespace TauCeti.Cubic
 
-/-- An integral binary cubic form lies in the Davenport–Heilbronn set at `p` if its
-reduction modulo `p` is nonzero and no integral `GL₂`-translate has its first two
-coefficients divisible by `p²` and `p`, respectively. -/
+/-- An integral binary cubic form lies in the Davenport–Heilbronn set at {lean}`p` if its reduction
+modulo {lean}`p` is nonzero and no integral $`\operatorname{GL}_2`-translate has its first two
+coefficients divisible by $`p^2` and {lean}`p`, respectively. -/
 def davenportHeilbronnSet (p : ℕ) : Set (Cubic ℤ) :=
   {P | P.map (Int.castRingHom (ZMod p)) ≠ 0 ∧
     ∀ g : GL (Fin 2) ℤ, ¬ ((p : ℤ) ^ 2 ∣ (g • P).a ∧ (p : ℤ) ∣ (g • P).b)}
 
-/-- Membership in `davenportHeilbronnSet p` excludes simultaneous divisibility of the
-four coefficients by `p`, and the two leading-coefficient divisibilities on every translate.
-Use this lemma explicitly to expand membership; `simp` instead removes translates with
-`smul_mem_davenportHeilbronnSet_iff` without expanding the coefficients. -/
+/-- Membership in {lean}`davenportHeilbronnSet p` excludes simultaneous divisibility of the
+four coefficients by {lean}`p`, and the two leading-coefficient divisibilities on every translate.
+Use this lemma explicitly to expand membership; {tactic}`simp` instead removes translates with
+{forward}`smul_mem_davenportHeilbronnSet_iff` without expanding the coefficients. -/
 theorem mem_davenportHeilbronnSet_iff {p : ℕ} {P : Cubic ℤ} :
     P ∈ davenportHeilbronnSet p ↔
       (¬ ((p : ℤ) ∣ P.a ∧ (p : ℤ) ∣ P.b ∧ (p : ℤ) ∣ P.c ∧ (p : ℤ) ∣ P.d)) ∧
@@ -60,15 +65,15 @@ theorem mem_davenportHeilbronnSet_iff {p : ℕ} {P : Cubic ℤ} :
 
 variable {p : ℕ}
 
-/-- A binary cubic class modulo `p²` is allowed if it is nonzero modulo `p` and no twisted
-`GL₂(ℤ/p²ℤ)`-translate has both leading coefficient zero modulo `p²` and second coefficient
-zero modulo `p`. -/
+/-- A binary cubic class modulo $`p^2` is allowed if it is nonzero modulo {lean}`p` and no twisted
+$`\operatorname{GL}_2(\mathbb{Z}/p^2\mathbb{Z})`-translate has both leading coefficient zero modulo
+$`p^2` and second coefficient zero modulo {lean}`p`. -/
 def davenportHeilbronnResidues (p : ℕ) : Set (Cubic (ZMod (p ^ 2))) :=
   {P | P.map (ZMod.castHom (dvd_pow_self p (by decide : 2 ≠ 0)) (ZMod p)) ≠ 0 ∧
     ∀ g : GL (Fin 2) (ZMod (p ^ 2)), ¬ ((g • P).a = 0 ∧ (ZMod.cast (g • P).b : ZMod p) = 0)}
 
-/-- Membership in `davenportHeilbronnResidues p` requires nonzero reduction modulo `p`
-and excludes simultaneous vanishing of the first two coefficients modulo `p²` and `p`,
+/-- Membership in {lean}`davenportHeilbronnResidues p` requires nonzero reduction modulo {lean}`p`
+and excludes simultaneous vanishing of the first two coefficients modulo $`p^2` and {lean}`p`,
 respectively, on every twisted translate. -/
 theorem mem_davenportHeilbronnResidues_iff {P : Cubic (ZMod (p ^ 2))} :
     P ∈ davenportHeilbronnResidues p ↔
@@ -95,7 +100,7 @@ theorem mem_davenportHeilbronnResidues_iff {P : Cubic (ZMod (p ^ 2))} :
   ext P
   simp only [Set.mem_smul_set_iff_inv_smul_mem, smul_mem_davenportHeilbronnResidues_iff]
 
-/-- If a residue matrix makes the first two coefficients vanish modulo `p²` and `p`,
+/-- If a residue matrix makes the first two coefficients vanish modulo $`p^2` and {lean}`p`,
 respectively, the reduction of some determinant-one integral matrix does so too. -/
 private theorem exists_bad_int_translate {P : Cubic (ZMod (p ^ 2))}
     (g : GL (Fin 2) (ZMod (p ^ 2))) (ha : (g • P).a = 0)
@@ -114,7 +119,8 @@ private theorem exists_bad_int_translate {P : Cubic (ZMod (p ^ 2))}
   rw [h₁, h₂, ha, mul_zero]
   exact ⟨rfl, hb⟩
 
-/-- For any reduction to `ℤ/p²ℤ`, the translate test can be performed before reduction. -/
+/-- For any reduction to $`\mathbb{Z}/p^2\mathbb{Z}`, the translate test can be performed before
+reduction. -/
 theorem _root_.Cubic.map_mem_davenportHeilbronnResidues_iff {R : Type*} [CommRing R]
     (P : Cubic R) (φ : R →+* ZMod (p ^ 2)) :
     P.map φ ∈ davenportHeilbronnResidues p ↔
@@ -138,48 +144,48 @@ moduli. In particular testing all residue matrices introduces no extra obstructi
   simp only [Int.coe_castRingHom, ZMod.cast_intCast (dvd_pow_self p (by decide : 2 ≠ 0)),
     ZMod.intCast_zmod_eq_zero_iff_dvd, Int.natCast_pow]
 
-/-- The integral sieve is the preimage of the allowed residue classes modulo `p²`. -/
+/-- The integral sieve is the preimage of the allowed residue classes modulo $`p^2`. -/
 theorem davenportHeilbronnSet_eq_preimage_residues (p : ℕ) :
     davenportHeilbronnSet p =
       Cubic.map (Int.castRingHom (ZMod (p ^ 2))) ⁻¹' davenportHeilbronnResidues p := by
   ext P
   exact map_intCast_mem_davenportHeilbronnResidues_iff.symm
 
-/-- Two integral binary cubics with the same reduction modulo `p²` have equivalent membership
-in `davenportHeilbronnSet p`. No primality assumption on `p` is needed.
+/-- Two integral binary cubics with the same reduction modulo $`p^2` have equivalent membership
+in {lean}`davenportHeilbronnSet p`. No primality assumption on {lean}`p` is needed.
 This is not a simp lemma: neither form is a canonical representative of the reduction. -/
 theorem mem_davenportHeilbronnSet_iff_of_map_eq {p : ℕ} {P Q : Cubic ℤ}
     (h : P.map (Int.castRingHom (ZMod (p ^ 2))) = Q.map (Int.castRingHom (ZMod (p ^ 2)))) :
     P ∈ davenportHeilbronnSet p ↔ Q ∈ davenportHeilbronnSet p := by
   rw [davenportHeilbronnSet_eq_preimage_residues, Set.mem_preimage, Set.mem_preimage, h]
 
-/-- An integral matrix translate belongs to the Davenport–Heilbronn set at `p` exactly when
+/-- An integral matrix translate belongs to the Davenport–Heilbronn set at {lean}`p` exactly when
 the original form does. -/
 @[simp] theorem smul_mem_davenportHeilbronnSet_iff {p : ℕ} (g : GL (Fin 2) ℤ) {P : Cubic ℤ} :
     g • P ∈ davenportHeilbronnSet p ↔ P ∈ davenportHeilbronnSet p := by
   simp only [davenportHeilbronnSet_eq_preimage_residues, Set.mem_preimage, ← Cubic.smul_map,
     smul_mem_davenportHeilbronnResidues_iff]
 
-/-- The Davenport–Heilbronn set at `p` is fixed under the pointwise action of every
-integral `GL₂` matrix. -/
+/-- The Davenport–Heilbronn set at {lean}`p` is fixed under the pointwise action of every
+integral $`\operatorname{GL}_2` matrix. -/
 @[simp] theorem smul_davenportHeilbronnSet (p : ℕ) (g : GL (Fin 2) ℤ) :
     g • davenportHeilbronnSet p = davenportHeilbronnSet p := by
   ext P
   simp only [Set.mem_smul_set_iff_inv_smul_mem, smul_mem_davenportHeilbronnSet_iff]
 
-/-- The zero form is not in the Davenport–Heilbronn set at any `p`. -/
+/-- The zero form is not in the Davenport–Heilbronn set at any {lean}`p`. -/
 @[simp]
 theorem zero_notMem_davenportHeilbronnSet (p : ℕ) : (0 : Cubic ℤ) ∉ davenportHeilbronnSet p :=
   fun h ↦ (mem_davenportHeilbronnSet_iff.mp h).1 ⟨dvd_zero _, dvd_zero _, dvd_zero _, dvd_zero _⟩
 
-/-- A form with `p² ∣ a` and `p ∣ b` is not in the Davenport–Heilbronn set at `p`: the identity
-matrix is a witness. -/
+/-- A form with $`p^2 \mid a` and $`p \mid b` is not in the Davenport–Heilbronn set at {lean}`p`:
+the identity matrix is a witness. -/
 theorem notMem_davenportHeilbronnSet_of_sq_dvd_a_of_dvd_b {p : ℕ} {P : Cubic ℤ}
     (ha : (p : ℤ) ^ 2 ∣ P.a) (hb : (p : ℤ) ∣ P.b) : P ∉ davenportHeilbronnSet p := fun h ↦
   (mem_davenportHeilbronnSet_iff.mp h).2 1 (by rw [one_smul]; exact ⟨ha, hb⟩)
 
-/-- An integral cubic `P` lies in `davenportHeilbronnSet p` if `p²` does not divide its
-discriminant. No primality assumption on `p` is needed. -/
+/-- An integral cubic {lean}`P` lies in {lean}`davenportHeilbronnSet p` if $`p^2` does not divide
+its discriminant. No primality assumption on {lean}`p` is needed. -/
 theorem mem_davenportHeilbronnSet_of_not_sq_dvd_discr {p : ℕ} {P : Cubic ℤ}
     (h : ¬ (p : ℤ) ^ 2 ∣ P.discr) : P ∈ davenportHeilbronnSet p := by
   have discr_regroup (Q : Cubic ℤ) :

@@ -11,31 +11,34 @@ public import Mathlib.RingTheory.ClassGroup.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 import Mathlib.RingTheory.Norm.Basic
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Form ideals under proper changes of variables
 
-For the left action `γ • f = f ∘ γ⁻¹`, write `γ = !![p,q;r,s]` and
-`β = (-b + √D)/2`. The transformed ideal is the original ideal multiplied by
-`star (a s + r β) / a`. This factor has norm `a'/a`, where `a'` is the transformed
-leading coefficient. The two basis-vector identities require a nonzero original leading
-coefficient and also cover square discriminants and a zero transformed leading coefficient.
-The norm formula holds even when the original leading coefficient is zero, when both sides vanish.
-Positivity of the norm is equivalent to positivity of `a * a'`, the comparison needed for
-the oriented narrow class. The canonical norm statements use `QuadraticAlgebra.norm`;
-the existing algebra-norm bridge also simplifies `Algebra.norm` expressions. The factor is
-nonzero whenever the original leading coefficient is nonzero, at any quadratic parameter.
-The native fractional-ideal statements use the nonsquare hypothesis.
+For the left action $`\gamma \cdot f = f \circ \gamma^{-1}`, write {forward_lean}`γ = !![p,q;r,s]`
+and $`\beta = (-b + \sqrt{D})/2`. The transformed ideal is the original ideal multiplied by
+$`\operatorname{star}(a(s) + r(\beta)) / a`. This factor has norm $`a'/a`, where $`a'` is the
+transformed leading coefficient. The two basis-vector identities require a nonzero original leading
+coefficient and also cover square discriminants and a zero transformed leading coefficient. The norm
+formula holds even when the original leading coefficient is zero, when both sides vanish. Positivity
+of the norm is equivalent to positivity of $`a \cdot a'`, the comparison needed for the oriented
+narrow class. The canonical norm statements use {name}`QuadraticAlgebra.norm`; the existing
+algebra-norm bridge also simplifies {name}`Algebra.norm` expressions. The factor is nonzero whenever
+the original leading coefficient is nonzero, at any quadratic parameter. The native fractional-ideal
+statements use the nonsquare hypothesis.
 
-Conversely, a positive-norm homothety between the fractional ideals of positive-leading
-forms gives a proper equivalence, for either sign of nonsquare discriminant
-(`exists_smul_eq_of_fractionalIdeal_eq_of_norm_pos`). The orientation of their two ideal
-bases determines the sign of the integral change-of-basis determinant, independently of
-any Picard-class construction.
+Conversely, a positive-norm homothety between the fractional ideals of positive-leading forms gives
+a proper equivalence, for either sign of nonsquare discriminant
+({forward (full := TauCeti.BinaryQuadraticForm.exists_smul_eq_of_fractionalIdeal_eq_of_norm_pos)}`exists_smul_eq_of_fractionalIdeal_eq_of_norm_pos`).
+The orientation of their two ideal bases determines the sign of the integral change-of-basis
+determinant, independently of any Picard-class construction.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7, Theorem 7.7.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7, Theorem 7.7.
 -/
 
 public section
@@ -52,7 +55,7 @@ def idealChangeFactor (f : BinaryQuadraticForm ℤ) (D : ℤ)
   ((f.a : ℚ)⁻¹) •
     star (γ 1 1 • (f.a : QuadraticAlgebra ℚ (D : ℚ) 0) + γ 1 0 • f.idealGenerator D)
 
-/-- Definitional expansion of `idealChangeFactor`. -/
+/-- Definitional expansion of {name}`idealChangeFactor`. -/
 theorem idealChangeFactor_def (f : BinaryQuadraticForm ℤ) (D : ℤ) (γ : SL(2, ℤ)) :
     f.idealChangeFactor D γ =
       ((f.a : ℚ)⁻¹) •
@@ -142,7 +145,7 @@ theorem idealChangeFactor_ne_zero (f : BinaryQuadraticForm ℤ) (D : ℤ)
   simp [hs, hr] at hdet
 
 /-- Properly equivalent forms with nonzero original leading coefficient have order modules
-differing by left multiplication by `idealChangeFactor`. -/
+differing by left multiplication by {name}`idealChangeFactor`. -/
 theorem orderIdeal_smul (f : BinaryQuadraticForm ℤ) (D : ℤ) (hf : f.discrim = D)
     (hfa : f.a ≠ 0) (γ : SL(2, ℤ)) :
     (γ • f).orderIdeal D ((discrim_smul γ f).trans hf) =
@@ -199,8 +202,9 @@ theorem invertibleFractionalIdeal_smul (f : BinaryQuadraticForm ℤ) (D : ℤ)
 
 /-! ### The orientation of a pair of ideal elements -/
 
-/-- The square-root coordinate of `u · star v`, for integral combinations `u = x a + y β` and
-`v = z a + w β` of the generators `a, β = (-b + √D)/2`, is `-(x w - y z) a / 2`. -/
+/-- The square-root coordinate of $`u \cdot \operatorname{star}(v)`, for integral combinations
+$`u = x a + y \beta` and $`v = z a + w \beta` of the generators $`a, \beta = (-b + \sqrt{D})/2`, is
+$`-(x w - y z) a / 2`. -/
 private theorem im_mul_star_idealGenerators (f : BinaryQuadraticForm ℤ) (D : ℤ) (x y z w : ℤ) :
     ((x • (f.a : QuadraticAlgebra ℚ (D : ℚ) 0) + y • f.idealGenerator D) *
         star (z • (f.a : QuadraticAlgebra ℚ (D : ℚ) 0) + w • f.idealGenerator D)).im =
@@ -209,8 +213,9 @@ private theorem im_mul_star_idealGenerators (f : BinaryQuadraticForm ℤ) (D : �
     im_intCast, idealGenerator_re, idealGenerator_im, Int.cast_sub, Int.cast_mul]
   ring
 
-/-- If `μ` sends the ideal generators of `f` to the integral combinations `x a' + y β'` and
-`z a' + w β'` of the ideal generators of `g`, then `N(μ) a = (x w - y z) a'`. -/
+/-- If {lean}`μ` sends the ideal generators of {lean}`f` to the integral combinations
+$`x a' + y \beta'` and $`z a' + w \beta'` of the ideal generators of {lean}`g`, then
+$`N(\mu) a = (x w - y z) a'`. -/
 private theorem norm_mul_a_eq (f g : BinaryQuadraticForm ℤ) (D : ℤ)
     (μ : QuadraticAlgebra ℚ (D : ℚ) 0) (x y z w : ℤ)
     (h₁ : μ * f.a = x • (g.a : QuadraticAlgebra ℚ (D : ℚ) 0) + y • g.idealGenerator D)
@@ -232,8 +237,8 @@ private theorem norm_mul_a_eq (f g : BinaryQuadraticForm ℤ) (D : ℤ)
   push_cast at h ⊢
   linarith
 
-/-- If `μ` carries the ideal basis `a, β` of `f` to the ideal basis of `g` by a matrix of
-determinant `1`, then `g` is the corresponding proper transform of `f`. -/
+/-- If {lean}`μ` carries the ideal basis $`a, \beta` of {lean}`f` to the ideal basis of {lean}`g` by
+a matrix of determinant $`1`, then {lean}`g` is the corresponding proper transform of {lean}`f`. -/
 private theorem exists_smul_eq_of_mul_eq {D : ℤ} {f g : BinaryQuadraticForm ℤ}
     (hfD : f.discrim = D) (hgD : g.discrim = D) (hfa : f.a ≠ 0) (hga : g.a ≠ 0)
     (μ : QuadraticAlgebra ℚ (D : ℚ) 0) {x y z w : ℤ} (hdet : x * w - y * z = 1)

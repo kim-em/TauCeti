@@ -12,38 +12,41 @@ public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 import Mathlib.NumberTheory.Harmonic.Bounds
 import TauCeti.Data.Nat.Totient
 import TauCeti.NumberTheory.SmoothNumbers.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The squarefree reciprocal-totient sum over integers coprime to a modulus
 
-For every natural number `k` and real `z ≥ 0`,
-`∑_{1 ≤ d < z, (d, k) = 1} μ(d)² / φ(d) ≥ (φ(k) / k) log z`,
-with constant one and uniformly in `k`. This sum bounds from below the denominator of Selberg's
-upper bound for a sieve over the primes not dividing `k` (those dividing `k` are omitted), for
-instance to count primes in a progression modulo `k`
-(see `TauCeti.NumberTheory.SelbergSieve.CoprimeDiagonal`).
+For every natural number $`k` and real $`z \ge 0`,
+$`\sum_{1 \le d < z, (d, k) = 1} \mu(d)^2 / \varphi(d) \ge (\varphi(k) / k) \log z`,
+with constant one and uniformly in $`k`. This sum bounds from below the denominator of Selberg's
+upper bound for a sieve over the primes not dividing $`k` (those dividing $`k` are omitted), for
+instance to count primes in a progression modulo $`k`
+(see {module -checked}`TauCeti.NumberTheory.SelbergSieve.CoprimeDiagonal`).
 
 ## Main results
 
-* `ArithmeticFunction.sum_Ico_inv_le_mul_sum_moebius_sq_div_totient`: for `k ≠ 0`,
-  `∑_{1 ≤ n < N} 1 / n ≤ (k / φ(k)) ∑_{1 ≤ d < N, (d, k) = 1} μ(d)² / φ(d)`.
-* `ArithmeticFunction.totient_div_mul_log_le_sum_moebius_sq_div_totient`: the logarithmic
+* {forward}`ArithmeticFunction.sum_Ico_inv_le_mul_sum_moebius_sq_div_totient`: for $`k \ne 0`,
+  $`\sum_{1 \le n < N} 1 / n \le (k / \varphi(k)) \sum_{1 \le d < N, (d, k) = 1} \mu(d)^2 / \varphi(d)`.
+* {forward}`ArithmeticFunction.totient_div_mul_log_le_sum_moebius_sq_div_totient`: the logarithmic
   lower bound above.
-* `TauCeti.log_lt_sum_Icc_moebius_sq_div_totient`: for `k = 1`, the strict bound
-  `log u < ∑_{1 ≤ q ≤ u} μ(q)² / φ(q)` for every real `u > 0`, the trivial half of
-  Montgomery–Vaughan's diagonal bound.
+* {forward}`TauCeti.log_lt_sum_Icc_moebius_sq_div_totient`: for $`k = 1`, the strict bound
+  $`\log u < \sum_{1 \le q \le u} \mu(q)^2 / \varphi(q)` for every real $`u > 0`, the trivial half
+  of Montgomery–Vaughan's diagonal bound.
 
 ## Implementation notes
 
-Each `n < z` is grouped by the product `e` of its prime factors not dividing `k`. The reciprocals
-of the `n` with a given `e` sum to at most `(k / φ(k)) / φ(e)`, by the Euler product over the
-primes of `e k` (`TauCeti.hasSum_inv_factoredNumbers`). Summing over `e` compares the harmonic
-sum `∑_{n < z} 1 / n ≥ log z` with `k / φ(k)` times the coprime sum.
+Each $`n < z` is grouped by the product $`e` of its prime factors not dividing $`k`. The reciprocals
+of the $`n` with a given $`e` sum to at most $`(k / \varphi(k)) / \varphi(e)`, by the Euler product
+over the primes of $`e k` ({name}`TauCeti.hasSum_inv_factoredNumbers`). Summing over $`e` compares
+the harmonic sum $`\sum_{n < z} 1 / n \ge \log z` with $`k / \varphi(k)` times the coprime sum.
 
 ## References
 
-* D. R. Heath-Brown, *Lectures on sieves*, §3, proof of Corollary 3.1, display (3.2).
-* H. L. Montgomery and R. C. Vaughan, *The large sieve*, Mathematika 20 (1973), Lemma 7.
+* D. R. Heath-Brown, _Lectures on sieves_, §3, proof of Corollary 3.1, display (3.2).
+* H. L. Montgomery and R. C. Vaughan, _The large sieve_, Mathematika 20 (1973), Lemma 7.
 -/
 
 public section
@@ -53,7 +56,7 @@ open scoped ArithmeticFunction.Moebius Nat
 
 namespace ArithmeticFunction
 
-/-- The product of the prime factors of `n` that do not divide `k`. -/
+/-- The product of the prime factors of {lean}`n` that do not divide {lean}`k`. -/
 private def coprimePart (k n : ℕ) : ℕ := ∏ p ∈ n.primeFactors with ¬p ∣ k, p
 
 private theorem primeFactors_coprimePart (k n : ℕ) :
@@ -72,8 +75,8 @@ private theorem coprime_coprimePart (k n : ℕ) : (coprimePart k n).Coprime k :=
     (Nat.Prime.coprime_iff_not_dvd (Nat.prime_of_mem_primeFactors (mem_filter.mp hp).1)).2
       (mem_filter.mp hp).2
 
-/-- The reciprocals of the `n < N` whose prime factors off `k` multiply to `e` sum to at most
-`(k / φ(k)) μ(e)² / φ(e)`. -/
+/-- The reciprocals of the $`n < N` whose prime factors off {lean}`k` multiply to {lean}`e` sum to
+at most $`(k / \varphi(k)) \mu(e)^2 / \varphi(e)`. -/
 private theorem sum_inv_filter_coprimePart_le {k : ℕ} (hk : k ≠ 0) (N e : ℕ) :
     ∑ n ∈ Ico 1 N with coprimePart k n = e, (n : ℝ)⁻¹ ≤ k / φ k * ((μ e : ℝ) ^ 2 / φ e) := by
   set F := (Ico 1 N).filter (coprimePart k · = e)
@@ -118,7 +121,9 @@ private theorem sum_inv_filter_coprimePart_le {k : ℕ} (hk : k ≠ 0) (N e : �
         push_cast
         field_simp
 
-/-- For `k ≠ 0`, `∑_{1 ≤ n < N} 1 / n ≤ (k / φ(k)) ∑_{1 ≤ d < N, (d, k) = 1} μ(d)² / φ(d)`. -/
+/-- For $`k \ne 0`,
+$`\sum_{1 \le n < N} 1 / n \le (k / \varphi(k)) \sum_{1 \le d < N, (d, k) = 1} \mu(d)^2 / \varphi(d)`.
+-/
 theorem sum_Ico_inv_le_mul_sum_moebius_sq_div_totient {k : ℕ} (hk : k ≠ 0) (N : ℕ) :
     ∑ n ∈ Ico 1 N, (n : ℝ)⁻¹ ≤
       k / φ k * ∑ d ∈ Ico 1 N with d.Coprime k, (μ d : ℝ) ^ 2 / φ d := by
@@ -131,9 +136,9 @@ theorem sum_Ico_inv_le_mul_sum_moebius_sq_div_totient {k : ℕ} (hk : k ≠ 0) (
   rw [mul_sum, ← sum_fiberwise_of_maps_to hmaps]
   exact sum_le_sum fun e _ ↦ sum_inv_filter_coprimePart_le hk N e
 
-/-- For every natural number `k` and real `z ≥ 0`,
-`∑_{1 ≤ d < z, (d, k) = 1} μ(d)² / φ(d) ≥ (φ(k) / k) log z`, with constant one uniformly
-in `k`. -/
+/-- For every natural number {lean}`k` and real $`z \ge 0`,
+$`\sum_{1 \le d < z, (d, k) = 1} \mu(d)^2 / \varphi(d) \ge (\varphi(k) / k) \log z`, with constant
+one uniformly in {lean}`k`. -/
 theorem totient_div_mul_log_le_sum_moebius_sq_div_totient (k : ℕ) {z : ℝ} (hz : 0 ≤ z) :
     φ k / k * Real.log z ≤ ∑ d ∈ Ico 1 ⌈z⌉₊ with d.Coprime k, (μ d : ℝ) ^ 2 / φ d := by
   have hnonneg : 0 ≤ ∑ d ∈ Ico 1 ⌈z⌉₊ with d.Coprime k, (μ d : ℝ) ^ 2 / φ d :=
@@ -165,8 +170,8 @@ namespace TauCeti
 
 open ArithmeticFunction
 
-/-- For every real `u > 0`, `log u < ∑_{1 ≤ q ≤ u} μ(q)² / φ(q)`: the sum is at least the harmonic
-number `H(⌊u⌋) ≥ log (⌊u⌋ + 1)`. -/
+/-- For every real $`u > 0`, $`\log u < \sum_{1 \le q \le u} \mu(q)^2 / \varphi(q)`: the sum is at
+least the harmonic number $`H(\lfloor u\rfloor) \ge \log (\lfloor u\rfloor + 1)`. -/
 theorem log_lt_sum_Icc_moebius_sq_div_totient {u : ℝ} (hu : 0 < u) :
     Real.log u < ∑ q ∈ Icc 1 ⌊u⌋₊, (μ q : ℝ) ^ 2 / φ q := by
   have hcomp := sum_Ico_inv_le_mul_sum_moebius_sq_div_totient one_ne_zero (⌊u⌋₊ + 1)

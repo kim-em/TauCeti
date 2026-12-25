@@ -7,35 +7,42 @@ module
 
 public import TauCeti.Probability.Process.EmpiricalMeasure
 public import Mathlib.Data.Nat.Factorization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisibility probabilities for a uniform positive integer
 
-For `m : ℕ` put `N = m + 1`. The empirical measure `empiricalMeasure (· + 1) m` of the sequence
-`k ↦ k + 1` is the uniform probability measure on `{1, …, N}`; it is the arithmetic sample of
-probabilistic number theory, where statements such as "a typical integer `n ≤ N` has about
-`log log N` prime factors" are statements about this measure.
+For $`m : \mathbb{N}` put $`N = m + 1`. The empirical measure
+{forward_lean (ns := TauCeti.Probability)}`empiricalMeasure (· + 1) m` of the sequence
+$`k \mapsto k + 1` is the uniform probability measure on $`\{1, \ldots, N\}`; it is the arithmetic
+sample of probabilistic number theory, where statements such as "a typical integer $`n \le N` has
+about $`\log \log N` prime factors" are statements about this measure.
 
-Counting positive multiples gives the exact probability that a fixed `d` divides the sample:
-`⌊N / d⌋ / N` (`empiricalMeasure_add_one_real_dvd`). It differs from the model value `1 / d`
-by the signed error `-(N % d) / (N d)`, which lies in `(-1 / N, 0]` and vanishes exactly over a
-complete period `d ∣ N`. The joint event that `d` and `e` both divide the sample is the event that
-their `lcm` divides it, so its probability is `⌊N / lcm d e⌋ / N`; for two distinct primes this is
-`⌊N / (p q)⌋ / N`, for a repeated prime it is `⌊N / p⌋ / N`, and in general it is not the product
-of the two marginal probabilities.
+Counting positive multiples gives the exact probability that a fixed $`d` divides the sample:
+$`\lfloor N / d\rfloor / N`
+({forward (full := TauCeti.Probability.empiricalMeasure_add_one_real_dvd)}`empiricalMeasure_add_one_real_dvd`).
+It differs from the model value $`1 / d` by the signed error $`-(N \bmod d) / (N d)`, which lies in
+$`(-1 / N, 0]` and vanishes exactly over a complete period $`d \mid N`. The joint event that $`d`
+and $`e` both divide the sample is the event that their {name}`lcm` divides it, so its probability
+is {forward_lean}`⌊N / lcm d e⌋ / N`; for two distinct primes this is
+$`\lfloor N / (p q)\rfloor / N`, for a repeated prime it is $`\lfloor N / p\rfloor / N`, and in
+general it is not the product of the two marginal probabilities.
 
-For the centered divisibility indicators `1_{p ∣ n} - 1 / p` the same counting gives the exact
-average of a product of two of them, and its distance at most `2 / N` from the model value
-`1 / lcm p q - 1 / (p q)`. For primes the model value is `1 / p - 1 / p ^ 2` on the diagonal and
-`0` off it. These are the inputs to second-moment (Turán–Kubilius type) comparisons of sums of
-divisibility indicators with independent Bernoulli models.
+For the centered divisibility indicators $`1_{p \mid n} - 1 / p` the same counting gives the exact
+average of a product of two of them, and its distance at most $`2 / N` from the model value
+$`1 / \operatorname{lcm}(p, q) - 1 / (p q)`. For primes the model value is $`1 / p - 1 / p^2` on the
+diagonal and $`0` off it. These are the inputs to second-moment (Turán–Kubilius type) comparisons of
+sums of divisibility indicators with independent Bernoulli models.
 
-All statements hold for every natural `d`, `p` and `q`, including `0`: the sample avoids `0`, so
-the event `0 ∣ n` has probability `0`, matching `⌊N / 0⌋ = 0` and `1 / 0 = 0` in `ℝ`.
+All statements hold for every natural $`d`, $`p` and $`q`, including $`0`: the sample avoids $`0`,
+so the event $`0 \mid n` has probability $`0`, matching $`\lfloor N / 0\rfloor = 0` and $`1 / 0 = 0`
+in $`\mathbb{R}`.
 
 ## References
 
-* T. Tao, *254A, Supplement 4: Probabilistic models and heuristics for the primes*, lecture
+* T. Tao, _254A, Supplement 4: Probabilistic models and heuristics for the primes_, lecture
   notes (2015), Section 3.
 -/
 
@@ -49,14 +56,14 @@ namespace TauCeti
 
 namespace Probability
 
-/-- The number of `k < n` with `d ∣ k + 1`, as a sum of indicators in any additive monoid with
-one, is `⌊n / d⌋`. -/
+/-- The number of $`k < n` with $`d \mid k + 1`, as a sum of indicators in any additive monoid with
+one, is $`\lfloor n / d\rfloor`. -/
 theorem sum_range_ite_dvd_add_one {R : Type*} [AddCommMonoidWithOne R] (n d : ℕ) :
     ∑ k ∈ range n, (if d ∣ k + 1 then (1 : R) else 0) = (n / d : ℕ) := by
   rw [sum_boole, Nat.card_multiples]
 
-/-- Under the uniform probability measure on `{1, …, N}`, the probability that `d` divides the
-sample is `⌊N / d⌋ / N`. -/
+/-- Under the uniform probability measure on $`\{1, \ldots, N\}`, the probability that {lean}`d`
+divides the sample is $`\lfloor N / d\rfloor / N`. -/
 theorem empiricalMeasure_add_one_real_dvd (m d : ℕ) :
     (empiricalMeasure (· + 1) m : Measure ℕ).real {n | d ∣ n} =
       ((m + 1) / d : ℕ) / (m + 1 : ℝ) := by
@@ -66,8 +73,8 @@ theorem empiricalMeasure_add_one_real_dvd (m d : ℕ) :
   rw [← sum_range_ite_dvd_add_one]
   exact sum_congr rfl fun k _ => by simp [Set.indicator_apply]
 
-/-- The signed error of the divisibility probability against the model value `1 / d` is
-`-(N % d) / (N d)`. -/
+/-- The signed error of the divisibility probability against the model value $`1 / d` is
+$`-(N \bmod d) / (N d)`. -/
 theorem empiricalMeasure_add_one_real_dvd_sub_inv (m d : ℕ) :
     (empiricalMeasure (· + 1) m : Measure ℕ).real {n | d ∣ n} - (d : ℝ)⁻¹ =
       -(((m + 1) % d : ℕ) : ℝ) / ((m + 1) * d) := by
@@ -82,7 +89,7 @@ theorem empiricalMeasure_add_one_real_dvd_sub_inv (m d : ℕ) :
   field_simp
   linear_combination hdiv
 
-/-- The divisibility probability never exceeds the model value `1 / d`. -/
+/-- The divisibility probability never exceeds the model value $`1 / d`. -/
 theorem empiricalMeasure_add_one_real_dvd_le_inv (m d : ℕ) :
     (empiricalMeasure (· + 1) m : Measure ℕ).real {n | d ∣ n} ≤ (d : ℝ)⁻¹ := by
   have h := empiricalMeasure_add_one_real_dvd_sub_inv m d
@@ -90,7 +97,7 @@ theorem empiricalMeasure_add_one_real_dvd_le_inv (m d : ℕ) :
     div_nonpos_of_nonpos_of_nonneg (by simp) (by positivity)
   linarith
 
-/-- The divisibility probability falls short of the model value `1 / d` by less than `1 / N`. -/
+/-- The divisibility probability falls short of the model value $`1 / d` by less than $`1 / N`. -/
 theorem neg_inv_lt_empiricalMeasure_add_one_real_dvd_sub_inv (m d : ℕ) :
     -(m + 1 : ℝ)⁻¹ < (empiricalMeasure (· + 1) m : Measure ℕ).real {n | d ∣ n} - (d : ℝ)⁻¹ := by
   rw [empiricalMeasure_add_one_real_dvd_sub_inv]
@@ -101,28 +108,29 @@ theorem neg_inv_lt_empiricalMeasure_add_one_real_dvd_sub_inv (m d : ℕ) :
   field_simp
   exact hmod
 
-/-- The divisibility probability is within `1 / N` of the model value `1 / d`. -/
+/-- The divisibility probability is within $`1 / N` of the model value $`1 / d`. -/
 theorem abs_empiricalMeasure_add_one_real_dvd_sub_inv_le (m d : ℕ) :
     |(empiricalMeasure (· + 1) m : Measure ℕ).real {n | d ∣ n} - (d : ℝ)⁻¹| ≤ (m + 1 : ℝ)⁻¹ := by
   rw [abs_le]
   exact ⟨(neg_inv_lt_empiricalMeasure_add_one_real_dvd_sub_inv m d).le,
     (sub_nonpos.2 (empiricalMeasure_add_one_real_dvd_le_inv m d)).trans (by positivity)⟩
 
-/-- Over a complete period, `d ∣ N`, the divisibility probability is exactly `1 / d`. -/
+/-- Over a complete period, $`d \mid N`, the divisibility probability is exactly $`1 / d`. -/
 theorem empiricalMeasure_add_one_real_dvd_of_dvd {m d : ℕ} (h : d ∣ m + 1) :
     (empiricalMeasure (· + 1) m : Measure ℕ).real {n | d ∣ n} = (d : ℝ)⁻¹ := by
   have := empiricalMeasure_add_one_real_dvd_sub_inv m d
   rwa [Nat.mod_eq_zero_of_dvd h, Nat.cast_zero, neg_zero, zero_div, sub_eq_zero] at this
 
-/-- The probability that both `d` and `e` divide the sample is `⌊N / lcm d e⌋ / N`. -/
+/-- The probability that both {lean}`d` and {lean}`e` divide the sample is
+$`\lfloor N / \operatorname{lcm}(d, e)\rfloor / N`. -/
 theorem empiricalMeasure_add_one_real_dvd_and_dvd (m d e : ℕ) :
     (empiricalMeasure (· + 1) m : Measure ℕ).real {n | d ∣ n ∧ e ∣ n} =
       ((m + 1) / d.lcm e : ℕ) / (m + 1 : ℝ) := by
   simp_rw [← Nat.lcm_dvd_iff]
   exact empiricalMeasure_add_one_real_dvd m _
 
-/-- For coprime `d` and `e`, in particular for distinct primes, the probability that both divide
-the sample is `⌊N / (d e)⌋ / N`. -/
+/-- For coprime {lean}`d` and {lean}`e`, in particular for distinct primes, the probability that
+both divide the sample is $`\lfloor N / (d e)\rfloor / N`. -/
 theorem empiricalMeasure_add_one_real_dvd_and_dvd_of_coprime {d e : ℕ} (h : d.Coprime e)
     (m : ℕ) :
     (empiricalMeasure (· + 1) m : Measure ℕ).real {n | d ∣ n ∧ e ∣ n} =
@@ -131,9 +139,10 @@ theorem empiricalMeasure_add_one_real_dvd_and_dvd_of_coprime {d e : ℕ} (h : d.
 
 /-! ### Products of two centered divisibility indicators -/
 
-/-- The average over `{1, …, N}` of the product of the centered divisibility indicators
-`1_{p ∣ n} - 1 / p` and `1_{q ∣ n} - 1 / q` is
-`⌊N / lcm p q⌋ / N - ⌊N / p⌋ / (N q) - ⌊N / q⌋ / (N p) + 1 / (p q)`. -/
+/-- The average over $`\{1, \ldots, N\}` of the product of the centered divisibility indicators
+$`1_{p \mid n} - 1 / p` and $`1_{q \mid n} - 1 / q` is
+$`\lfloor N / \operatorname{lcm}(p, q)\rfloor / N - \lfloor N / p\rfloor / (N q) - \lfloor N / q\rfloor / (N p) + 1 / (p q)`.
+-/
 theorem integral_empiricalMeasure_add_one_centered_dvd_mul (m p q : ℕ) :
     ∫ n, ((if p ∣ n then 1 else 0) - (p : ℝ)⁻¹) * ((if q ∣ n then 1 else 0) - (q : ℝ)⁻¹)
         ∂(empiricalMeasure (· + 1) m : Measure ℕ) =
@@ -152,7 +161,7 @@ theorem integral_empiricalMeasure_add_one_centered_dvd_mul (m p q : ℕ) :
   push_cast
   field_simp
 
-/-- The signed divisibility error at `0` and at `1` vanishes. -/
+/-- The signed divisibility error at $`0` and at $`1` vanishes. -/
 private lemma empiricalMeasure_add_one_real_dvd_sub_inv_eq_zero (m : ℕ) {d : ℕ}
     (hd : d ≤ 1) : (empiricalMeasure (· + 1) m : Measure ℕ).real {n | d ∣ n} - (d : ℝ)⁻¹ = 0 := by
   interval_cases d
@@ -160,7 +169,7 @@ private lemma empiricalMeasure_add_one_real_dvd_sub_inv_eq_zero (m : ℕ) {d : �
     simp
   · rw [empiricalMeasure_add_one_real_dvd_of_dvd (one_dvd _), sub_self]
 
-/-- The two cross errors in a centered divisibility product weigh at most `1 / N` together. -/
+/-- The two cross errors in a centered divisibility product weigh at most $`1 / N` together. -/
 private lemma abs_sub_inv_mul_inv_add_le (m p q : ℕ) :
     |(empiricalMeasure (· + 1) m : Measure ℕ).real {n | p ∣ n} - (p : ℝ)⁻¹| * (q : ℝ)⁻¹ +
       |(empiricalMeasure (· + 1) m : Measure ℕ).real {n | q ∣ n} - (q : ℝ)⁻¹| * (p : ℝ)⁻¹ ≤
@@ -197,8 +206,9 @@ private lemma integral_empiricalMeasure_add_one_centered_dvd_mul_sub_eq (m p q :
     ← empiricalMeasure_add_one_real_dvd, mul_inv]
   ring
 
-/-- The average over `{1, …, N}` of the product of the centered divisibility indicators of `p` and
-`q` is within `2 / N` of the model value `1 / lcm p q - 1 / (p q)`. -/
+/-- The average over $`\{1, \ldots, N\}` of the product of the centered divisibility indicators of
+{lean}`p` and {lean}`q` is within $`2 / N` of the model value
+$`1 / \operatorname{lcm}(p, q) - 1 / (p q)`. -/
 theorem abs_integral_empiricalMeasure_add_one_centered_dvd_mul_sub_le (m p q : ℕ) :
     |∫ n, ((if p ∣ n then 1 else 0) - (p : ℝ)⁻¹) * ((if q ∣ n then 1 else 0) - (q : ℝ)⁻¹)
         ∂(empiricalMeasure (· + 1) m : Measure ℕ) -
@@ -211,8 +221,9 @@ theorem abs_integral_empiricalMeasure_add_one_centered_dvd_mul_sub_le (m p q : �
   grw [abs_sub, abs_mul, abs_inv, Nat.abs_cast]
   linarith [div_eq_mul_inv (2 : ℝ) (m + 1)]
 
-/-- Over a complete period, `p ∣ N` and `q ∣ N`, the average of the product of the centered
-divisibility indicators of `p` and `q` is exactly the model value `1 / lcm p q - 1 / (p q)`. -/
+/-- Over a complete period, $`p \mid N` and $`q \mid N`, the average of the product of the centered
+divisibility indicators of {lean}`p` and {lean}`q` is exactly the model value
+$`1 / \operatorname{lcm}(p, q) - 1 / (p q)`. -/
 theorem integral_empiricalMeasure_add_one_centered_dvd_mul_of_dvd {m p q : ℕ} (hp : p ∣ m + 1)
     (hq : q ∣ m + 1) :
     ∫ n, ((if p ∣ n then 1 else 0) - (p : ℝ)⁻¹) * ((if q ∣ n then 1 else 0) - (q : ℝ)⁻¹)
@@ -223,8 +234,8 @@ theorem integral_empiricalMeasure_add_one_centered_dvd_mul_of_dvd {m p q : ℕ} 
     empiricalMeasure_add_one_real_dvd_of_dvd (Nat.lcm_dvd hp hq)]
   simp
 
-/-- For primes `p` and `q` the model value `1 / lcm p q - 1 / (p q)` is `1 / p - 1 / p ^ 2` when
-`p = q` and `0` otherwise. -/
+/-- For primes {lean}`p` and {lean}`q` the model value $`1 / \operatorname{lcm}(p, q) - 1 / (p q)`
+is $`1 / p - 1 / p^2` when $`p = q` and $`0` otherwise. -/
 private lemma inv_lcm_sub_inv_mul_of_prime {p q : ℕ} (hp : p.Prime) (hq : q.Prime) :
     ((p.lcm q : ℕ) : ℝ)⁻¹ - ((p : ℝ) * q)⁻¹ =
       if p = q then (p : ℝ)⁻¹ - ((p : ℝ) ^ 2)⁻¹ else 0 := by
@@ -233,10 +244,10 @@ private lemma inv_lcm_sub_inv_mul_of_prime {p q : ℕ} (hp : p.Prime) (hq : q.Pr
     rw [Nat.lcm_self, sq]
   · rw [((Nat.coprime_primes hp hq).2 h).lcm_eq_mul, Nat.cast_mul, sub_self]
 
-/-- For primes `p` and `q`, the average over `{1, …, N}` of the product of their centered
-divisibility indicators is within `2 / N` of `1 / p - 1 / p ^ 2` when `p = q`, and of `0`
-otherwise. Divisibility by distinct primes need not be independent under this measure; the
-error term absorbs the dependence. -/
+/-- For primes {lean}`p` and {lean}`q`, the average over $`\{1, \ldots, N\}` of the product of their
+centered divisibility indicators is within $`2 / N` of $`1 / p - 1 / p^2` when $`p = q`, and of $`0`
+otherwise. Divisibility by distinct primes need not be independent under this measure; the error
+term absorbs the dependence. -/
 theorem abs_integral_empiricalMeasure_add_one_centered_dvd_mul_sub_ite_le {p q : ℕ} (hp : p.Prime)
     (hq : q.Prime) (m : ℕ) :
     |∫ n, ((if p ∣ n then 1 else 0) - (p : ℝ)⁻¹) * ((if q ∣ n then 1 else 0) - (q : ℝ)⁻¹)
@@ -245,9 +256,9 @@ theorem abs_integral_empiricalMeasure_add_one_centered_dvd_mul_sub_ite_le {p q :
   rw [← inv_lcm_sub_inv_mul_of_prime hp hq]
   exact abs_integral_empiricalMeasure_add_one_centered_dvd_mul_sub_le m p q
 
-/-- For primes `p` and `q` dividing `N`, the average over `{1, …, N}` of the product of their
-centered divisibility indicators is exactly `1 / p - 1 / p ^ 2` when `p = q`, and `0` otherwise:
-over a complete period, divisibility by distinct primes is independent. -/
+/-- For primes {lean}`p` and {lean}`q` dividing $`N`, the average over $`\{1, \ldots, N\}` of the
+product of their centered divisibility indicators is exactly $`1 / p - 1 / p^2` when $`p = q`, and
+$`0` otherwise: over a complete period, divisibility by distinct primes is independent. -/
 theorem integral_empiricalMeasure_add_one_centered_dvd_mul_of_prime_of_dvd {m p q : ℕ}
     (hp : p.Prime) (hq : q.Prime) (hpm : p ∣ m + 1) (hqm : q ∣ m + 1) :
     ∫ n, ((if p ∣ n then 1 else 0) - (p : ℝ)⁻¹) * ((if q ∣ n then 1 else 0) - (q : ℝ)⁻¹)

@@ -6,32 +6,38 @@ Authors: Arend Mellendijk, The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.ArithmeticFunction.Additive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completely additive arithmetic functions and powers of additive functions
 
-`ArithmeticFunction.IsCompletelyAdditive f` says that `f 1 = 0` and `f (m * n) = f m + f n` for
-all positive `m` and `n`. The value at one is part of the definition, since `f 1 = f 1 + f 1` does
-not force `f 1 = 0` in an additive monoid without cancellation. The positive-input guards are
-needed because the value at zero is zero in Mathlib's `ArithmeticFunction`. A completely additive
-function is additive, satisfies `f (n ^ k) = k • f n` for positive `n`, and is determined by its
-values at primes through the factorization formula
-`f n = ∑ p ∈ n.primeFactors, n.factorization p • f p`. Mathlib's `Ω` is completely additive.
-Pointwise multiplication by a completely additive function is a derivation of the Dirichlet
-ring (`ArithmeticFunction.IsCompletelyAdditive.mul_pmul`), the rule behind identities such as
+{forward}`ArithmeticFunction.IsCompletelyAdditive` of $`f` says that $`f(1) = 0` and
+$`f(m \cdot n) = f(m) + f(n)` for all positive $`m` and $`n`. The value at one is part of the
+definition, since $`f(1) = f(1) + f(1)` does not force $`f(1) = 0` in an additive monoid without
+cancellation. The positive-input guards are needed because the value at zero is zero in Mathlib's
+{name}`ArithmeticFunction`. A completely additive function is additive, satisfies
+$`f (n^k) = k \cdot f n` for positive $`n`, and is determined by its values at primes through the
+factorization formula
+$`f(n) = \sum_{p \in \operatorname{primeFactors}(n)} \operatorname{factorization}(n, p) \cdot f(p)`.
+Mathlib's $`\Omega` is completely additive. Pointwise multiplication by a completely additive
+function is a derivation of the Dirichlet ring
+({forward}`ArithmeticFunction.IsCompletelyAdditive.mul_pmul`), the rule behind identities such as
 Selberg's.
 
-`ArithmeticFunction.powOfAdditive k f`, the arithmetic function with value `k ^ f n` at every
-positive `n`, is defined in `TauCeti.NumberTheory.ArithmeticFunction.Additive`, where it is shown
-to be multiplicative when `f` is additive, together with the case `n ↦ k ^ ω n`. Here it is
-multiplicative on all pairs of inputs when `f` is completely additive, as for `n ↦ k ^ Ω n`; the
+{name}`ArithmeticFunction.powOfAdditive` of $`k` and $`f`, the arithmetic function with value
+$`k^f n` at every positive $`n`, is defined in
+{module}`TauCeti.NumberTheory.ArithmeticFunction.Additive`, where it is shown to be multiplicative
+when $`f` is additive, together with the case $`n \mapsto k^{\omega} n`. Here it is multiplicative
+on all pairs of inputs when $`f` is completely additive, as for $`n \mapsto k^{\Omega} n`; the
 statement as a completely multiplicative function is
-`ArithmeticFunction.IsCompletelyAdditive.isCompletelyMultiplicative_powOfAdditive` in
-`TauCeti.NumberTheory.ArithmeticFunction.CompletelyMultiplicative`.
+{name (scope := "TauCeti.NumberTheory.ArithmeticFunction.CompletelyMultiplicative")}`ArithmeticFunction.IsCompletelyAdditive.isCompletelyMultiplicative_powOfAdditive`
+in {module -checked}`TauCeti.NumberTheory.ArithmeticFunction.CompletelyMultiplicative`.
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, Chapter 1.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, Chapter 1.
 -/
 
 public section
@@ -59,7 +65,7 @@ theorem isAdditive [Zero A] [Add A] {f : ArithmeticFunction A} (hf : IsCompletel
   map_one := hf.map_one
   map_mul hm hn _ := hf.map_mul hm hn
 
-/-- A completely additive function sends a positive power `n ^ k` to `k • f n`. -/
+/-- A completely additive function sends a positive power $`n^k` to {lean}`k • f n`. -/
 theorem map_pow [AddMonoid A] {f : ArithmeticFunction A} (hf : IsCompletelyAdditive f) {n : ℕ}
     (hn : n ≠ 0) (k : ℕ) : f (n ^ k) = k • f n := by
   induction k with
@@ -79,8 +85,8 @@ theorem map_prod {ι : Type*} [AddCommMonoid A] {f : ArithmeticFunction A}
     rw [Finset.prod_insert hi, Finset.sum_insert hi,
       hf.map_mul (hg i (Finset.mem_insert_self i s)) (Finset.prod_ne_zero_iff.2 hs), ih hs]
 
-/-- **Factorization formula**: a completely additive function is the sum of its values at the
-prime factors of its argument, weighted by their multiplicities. At `n = 0` and `n = 1` both
+/-- *Factorization formula*: a completely additive function is the sum of its values at the
+prime factors of its argument, weighted by their multiplicities. At $`n = 0` and $`n = 1` both
 sides vanish. -/
 theorem apply_eq_sum_primeFactors [AddCommMonoid A] {f : ArithmeticFunction A}
     (hf : IsCompletelyAdditive f) (n : ℕ) :
@@ -106,9 +112,9 @@ theorem add [AddCommMonoid A] {f g : ArithmeticFunction A} (hf : IsCompletelyAdd
   map_one := by simp [hf, hg]
   map_mul hm hn := by simp [hf.map_mul hm hn, hg.map_mul hm hn, add_add_add_comm]
 
-/-- **Leibniz rule**: multiplying pointwise by a completely additive `L` is a derivation of the
-Dirichlet ring, `(f * g) · L = (f · L) * g + f * (g · L)`. For `L = log` this is the
-arithmetic form of differentiating a product of Dirichlet series. -/
+/-- *Leibniz rule*: multiplying pointwise by a completely additive {lean}`L` is a derivation of the
+Dirichlet ring, $`(f \cdot g) \cdot L = (f \cdot L) \cdot g + f \cdot (g \cdot L)`. For $`L = \log`
+this is the arithmetic form of differentiating a product of Dirichlet series. -/
 theorem mul_pmul {R : Type*} [CommSemiring R] {L : ArithmeticFunction R}
     (hL : IsCompletelyAdditive L) (f g : ArithmeticFunction R) :
     (f * g).pmul L = f.pmul L * g + f * g.pmul L := by
@@ -134,7 +140,7 @@ theorem isCompletelyAdditive_zero {A : Type*} [AddZeroClass A] :
   map_one := by simp
   map_mul _ _ := by simp
 
-/-- Mathlib's `Ω`, the number of prime factors counted with multiplicity, is completely
+/-- Mathlib's $`\Omega`, the number of prime factors counted with multiplicity, is completely
 additive. -/
 theorem isCompletelyAdditive_cardFactors : IsCompletelyAdditive cardFactors where
   map_one := cardFactors_one

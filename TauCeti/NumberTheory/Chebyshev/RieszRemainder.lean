@@ -15,51 +15,61 @@ import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.FiniteDifference
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Lipschitz
 import TauCeti.NumberTheory.Chebyshev.Basic
 import TauCeti.NumberTheory.Chebyshev.Mertens.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lipschitz and size bounds for the Riesz remainder
 
-For coefficients `c : ℕ → ℂ` with `‖c(n)‖ ≤ Λ(n)` and a constant `D ∈ ℂ` put
-`G(y) = ∑_{1 ≤ n ≤ y} c(n) (y / n - 1) + y D = TauCeti.rieszSum c y + y D`;
-for `c(n) = χ(n) Λ(n)` and `D = (L′/L)(1, χ)` this is the *Riesz remainder* `G_χ` of a Dirichlet
-character (see `TauCeti.NumberTheory.DirichletCharacter.LFunction.Riesz.Remainder`). For the
-trivial character the Riesz remainder is `G_1(y) = ∑_{1 ≤ n ≤ y} Λ(n) (y / n - 1) - y log y +
-(1 + γ) y`, with the real sum written as `∑ n ∈ Ioc 0 ⌊y⌋₊, …`, the index set of `Chebyshev.psi`.
-The Lipschitz bounds for Riesz sums (`TauCeti.norm_rieszSum_sub_rieszSum_le`,
-`TauCeti.norm_mul_rieszSum_div_sub_mul_rieszSum_div_le`), Chebyshev's bound `ψ(y) ≤ y log 4 ≤ 3 y`
-(`Chebyshev.psi_le_mul_log_four`) and the bounds from Mertens' first theorem
-(`Chebyshev.sum_vonMangoldt_div_le`, `Chebyshev.abs_sum_vonMangoldt_div_sub_log_le`)
-give, for `a ≥ 0`, `w, w' > 0` and `y, z ≥ 1`,
-* `|w G(a / w) - w' G(a / w')| ≤ 3 (a / min w w') |w - w'|`, also for `G_1`;
-* `|G(y) - G(z)| ≤ |y - z| (log (max y z) + log 4 + ‖D‖)` and
-  `|G_1(y) - G_1(z)| ≤ (log 4 + 4 + γ) |y - z|`;
-* `|G(y)| ≤ y (log y + log 4 + ‖D‖)` and `|G_1(y)| ≤ (log 4 + 6 + γ) y`.
+For coefficients $`c : \mathbb{N} \to \mathbb{C}` with $`\|c(n)\| \le \Lambda(n)` and a constant
+$`D \in \mathbb{C}` put
+$`G(y) = \sum_{1 \le n \le y} c(n) (y / n - 1) + y D = \operatorname{rieszSum}(c, y) + y D` (with
+{name}`TauCeti.rieszSum`); for $`c(n) = \chi(n) \Lambda(n)` and $`D = (L'/L)(1, \chi)` this is the
+_Riesz remainder_ $`G_{\chi}` of a Dirichlet character (see
+{module -checked}`TauCeti.NumberTheory.DirichletCharacter.LFunction.Riesz.Remainder`). For the
+trivial character the Riesz remainder is
+$`G_1(y) = \sum_{1 \le n \le y} \Lambda(n) (y / n - 1) - y \log y + (1 + \gamma) y`, with the real
+sum written as $`\sum_{n \in \operatorname{Ioc}(0, \lfloor y \rfloor_+)} \ldots` (using
+{name}`Finset.Ioc`), the index set of {name}`Chebyshev.psi`. The Lipschitz bounds for Riesz sums
+({name}`TauCeti.norm_rieszSum_sub_rieszSum_le`,
+{name}`TauCeti.norm_mul_rieszSum_div_sub_mul_rieszSum_div_le`), Chebyshev's bound
+$`\psi(y) \le y \log 4 \le 3 y` ({name}`Chebyshev.psi_le_mul_log_four`) and the bounds from Mertens'
+first theorem ({name}`Chebyshev.sum_vonMangoldt_div_le`,
+{name}`Chebyshev.abs_sum_vonMangoldt_div_sub_log_le`) give, for $`a \ge 0`, $`w, w' > 0` and
+$`y, z \ge 1`,
+* $`|w G(a / w) - w' G(a / w')| \le 3 (a / \min w w') |w - w'|`, also for $`G_1`;
+* $`|G(y) - G(z)| \le |y - z| (\log (\max y z) + \log 4 + \|D\|)` and
+  $`|G_1(y) - G_1(z)| \le (\log 4 + 4 + \gamma) |y - z|`;
+* $`|G(y)| \le y (\log y + \log 4 + \|D\|)` and $`|G_1(y)| \le (\log 4 + 6 + \gamma) y`.
 
-The numerical constants above (`3`, `log 4`, `log 4 + 4 + γ` and `log 4 + 6 + γ`) are all at most
-`2 + γ + (log 4 + 4)`, so this one absolute constant serves in the bounds for `G_χ` and `G_1`. The
-bounds for `G` still carry the terms `log (max y z)`, `log y` and `‖D‖`, which no absolute constant
-controls.
+The numerical constants above ($`3`, $`\log 4`, $`\log 4 + 4 + \gamma` and $`\log 4 + 6 + \gamma`)
+are all at most $`2 + \gamma + (\log 4 + 4)`, so this one absolute constant serves in the bounds for
+$`G_{\chi}` and $`G_1`. The bounds for $`G` still carry the terms $`\log(\max(y, z))`, $`\log y` and
+$`\|D\|`, which no absolute constant controls.
 
-A bound on an increment `G(y) - G(z)` over `(z, y]` also controls the sharp truncation
-`D + ∑_{1 ≤ n ≤ z} c(n) / n`: the forward difference of `TauCeti.rieszSum c` differs from
-`(y - z) ∑_{1 ≤ n ≤ z} c(n) / n` only by the terms with `z < n ≤ y`.
+A bound on an increment $`G(y) - G(z)` over $`(z, y]` also controls the sharp truncation
+$`D + \sum_{1 \le n \le z} c(n) / n`: the forward difference of {forward_lean}`TauCeti.rieszSum c`
+differs from $`(y - z) \sum_{1 \le n \le z} c(n) / n` only by the terms with $`z < n \le y`.
 
 ## Main results
 
-* `Chebyshev.norm_mul_rieszSum_div_add_mul_sub_le`, `Chebyshev.norm_rieszSum_add_mul_sub_le`,
-  `Chebyshev.norm_rieszSum_add_mul_le`: the three bounds for `G` with `‖c(n)‖ ≤ Λ(n)`.
-* `Chebyshev.norm_add_sum_div_le_of_norm_rieszSum_sub_add_le`,
-  `Chebyshev.norm_add_sum_div_le_at_rpow`: a bound on an increment `G(y) - G(z)` controls the
-  sharp truncation `D + ∑_{1 ≤ n ≤ z} c(n) / n`, in general and at `z = x^(1/δ₀)`,
-  `y = z (1 + x⁻²)`.
-* `Chebyshev.abs_mul_sum_Ioc_floor_div_sub_mul_log_add_sub_le`,
-  `Chebyshev.abs_sum_Ioc_floor_mul_div_sub_one_sub_mul_log_add_sub_le`,
-  `Chebyshev.abs_sum_Ioc_floor_mul_div_sub_one_sub_mul_log_add_le`: the three bounds for `G_1`.
+* {forward}`Chebyshev.norm_mul_rieszSum_div_add_mul_sub_le`,
+  {forward}`Chebyshev.norm_rieszSum_add_mul_sub_le`, {forward}`Chebyshev.norm_rieszSum_add_mul_le`:
+  the three bounds for $`G` with $`\|c(n)\| \le \Lambda(n)`.
+* {forward}`Chebyshev.norm_add_sum_div_le_of_norm_rieszSum_sub_add_le`,
+  {forward}`Chebyshev.norm_add_sum_div_le_at_rpow`: a bound on an increment $`G(y) - G(z)` controls
+  the sharp truncation $`D + \sum_{1 \le n \le z} c(n) / n`, in general and at
+  $`z = x^{1/\delta_0}`, $`y = z (1 + x^{-2})`.
+* {forward}`Chebyshev.abs_mul_sum_Ioc_floor_div_sub_mul_log_add_sub_le`,
+  {forward}`Chebyshev.abs_sum_Ioc_floor_mul_div_sub_one_sub_mul_log_add_sub_le`,
+  {forward}`Chebyshev.abs_sum_Ioc_floor_mul_div_sub_one_sub_mul_log_add_le`: the three bounds for
+  $`G_1`.
 
 ## References
 
 * The Riesz remainder and these bounds, in the form with an absolute constant, are those of the
-  formal proof of the Riemann hypothesis for Dirichlet `L`-functions,
+  formal proof of the Riemann hypothesis for Dirichlet $`L`-functions,
   https://github.com/leanprover-community/riemann-hypothesis.
 -/
 
@@ -73,10 +83,11 @@ namespace Chebyshev
 
 open TauCeti
 
-/-! ### The Riesz remainder of coefficients bounded by `Λ` -/
+/-! ### The Riesz remainder of coefficients bounded by $`\Lambda` -/
 
-/-- `ψ` bounds the partial sums of coefficients dominated by `Λ`, over the index set
-`Icc 1 ⌊y⌋₊` of `TauCeti.rieszSum`: `∑_{1 ≤ n ≤ y} ‖c(n)‖ ≤ ψ(y) ≤ 3 y` for `y ≥ 0`. -/
+/-- $`\psi` bounds the partial sums of coefficients dominated by $`\Lambda`, over the index set
+{lean}`Icc 1 ⌊y⌋₊` of {name}`TauCeti.rieszSum`: $`\sum_{1 \le n \le y} \|c(n)\| \le \psi(y) \le 3 y`
+for $`y \ge 0`. -/
 private theorem sum_Icc_norm_le_three_mul {c : ℕ → ℂ} (hc : ∀ n, ‖c n‖ ≤ Λ n) {y : ℝ}
     (hy : 0 ≤ y) : ∑ n ∈ Icc 1 ⌊y⌋₊, ‖c n‖ ≤ 3 * y := by
   have h : ψ y ≤ 3 * y := by
@@ -85,7 +96,7 @@ private theorem sum_Icc_norm_le_three_mul {c : ℕ → ℂ} (hc : ∀ n, ‖c n�
   rw [psi, ← Icc_add_one_left_eq_Ioc, zero_add] at h
   exact (sum_le_sum fun n _ ↦ hc n).trans h
 
-/-- Ordered case of `Chebyshev.norm_mul_rieszSum_div_add_mul_sub_le`. -/
+/-- Ordered case of {forward}`Chebyshev.norm_mul_rieszSum_div_add_mul_sub_le`. -/
 private theorem norm_mul_rieszSum_div_add_mul_sub_le_of_le {c : ℕ → ℂ}
     (hc : ∀ n, ‖c n‖ ≤ Λ n) (D : ℂ) {a w w' : ℝ} (ha : 0 ≤ a) (hw : 0 < w) (hww' : w ≤ w') :
     ‖(w : ℂ) * (rieszSum c (a / w) + ((a / w : ℝ) : ℂ) * D) -
@@ -98,9 +109,9 @@ private theorem norm_mul_rieszSum_div_add_mul_sub_le_of_le {c : ℕ → ℂ}
     (mul_le_mul_of_nonneg_right (sum_Icc_norm_le_three_mul hc (by positivity))
       (sub_nonneg.2 hww'))
 
-/-- **Lipschitz bound in the weight for the Riesz remainder.** Let
-`‖c(n)‖ ≤ Λ(n)` for all `n`, let `D ∈ ℂ` and `G(y) = TauCeti.rieszSum c y + y D`. For
-`a ≥ 0` and `w, w' > 0`, `‖w G(a / w) - w' G(a / w')‖ ≤ 3 (a / min w w') |w - w'|`. -/
+/-- *Lipschitz bound in the weight for the Riesz remainder.* Let $`\|c(n)\| \le \Lambda(n)` for all
+$`n`, let $`D \in \mathbb{C}` and $`G` given by {lean}`fun y : ℝ => TauCeti.rieszSum c y + y * D`.
+For $`a \ge 0` and $`w, w' > 0`, $`\|w G(a / w) - w' G(a / w')\| \le 3 (a / \min w w') |w - w'|`. -/
 theorem norm_mul_rieszSum_div_add_mul_sub_le {c : ℕ → ℂ} (hc : ∀ n, ‖c n‖ ≤ Λ n) (D : ℂ)
     {a w w' : ℝ} (ha : 0 ≤ a) (hw : 0 < w) (hw' : 0 < w') :
     ‖(w : ℂ) * (rieszSum c (a / w) + ((a / w : ℝ) : ℂ) * D) -
@@ -112,9 +123,9 @@ theorem norm_mul_rieszSum_div_add_mul_sub_le {c : ℕ → ℂ} (hc : ∀ n, ‖c
   · rw [min_eq_right h, abs_of_nonneg (sub_nonneg.2 h), norm_sub_rev]
     exact norm_mul_rieszSum_div_add_mul_sub_le_of_le hc D ha hw' h
 
-/-- **Lipschitz bound for the Riesz remainder.** Let `‖c(n)‖ ≤ Λ(n)` for all
-`n`, let `D ∈ ℂ` and `G(y) = TauCeti.rieszSum c y + y D`. If `max y z ≥ 1`, then
-`‖G(y) - G(z)‖ ≤ |y - z| (log (max y z) + log 4 + ‖D‖)`. -/
+/-- *Lipschitz bound for the Riesz remainder.* Let $`\|c(n)\| \le \Lambda(n)` for all $`n`, let
+$`D \in \mathbb{C}` and $`G` given by {lean}`fun y : ℝ => TauCeti.rieszSum c y + y * D`. If
+{lean}`max y z ≥ 1`, then $`\|G(y) - G(z)\| \le |y - z| (\log (\max y z) + \log 4 + \|D\|)`. -/
 theorem norm_rieszSum_add_mul_sub_le {c : ℕ → ℂ} (hc : ∀ n, ‖c n‖ ≤ Λ n) (D : ℂ) {y z : ℝ}
     (h : 1 ≤ max y z) :
     ‖(rieszSum c y + y * D) - (rieszSum c z + z * D)‖ ≤
@@ -135,8 +146,9 @@ theorem norm_rieszSum_add_mul_sub_le {c : ℕ → ℂ} (hc : ∀ n, ‖c n‖ �
   · simp only [← Complex.ofReal_sub, norm_mul, Complex.norm_real,
       Real.norm_of_nonneg (sub_nonneg.2 hzy), le_refl]
 
-/-- **Size bound for the Riesz remainder.** Let `‖c(n)‖ ≤ Λ(n)` for all `n` and
-`D ∈ ℂ`. For `y ≥ 1`, `‖TauCeti.rieszSum c y + y D‖ ≤ y (log y + log 4 + ‖D‖)`. -/
+/-- *Size bound for the Riesz remainder.* Let $`\|c(n)\| \le \Lambda(n)` for all $`n` and
+$`D \in \mathbb{C}`. For $`y \ge 1`,
+{lean}`‖TauCeti.rieszSum c y + y * D‖ ≤ y * (Real.log y + Real.log 4 + ‖D‖)`. -/
 theorem norm_rieszSum_add_mul_le {c : ℕ → ℂ} (hc : ∀ n, ‖c n‖ ≤ Λ n) (D : ℂ) {y : ℝ}
     (hy : 1 ≤ y) :
     ‖rieszSum c y + y * D‖ ≤ y * (Real.log y + Real.log 4 + ‖D‖) := by
@@ -146,10 +158,11 @@ theorem norm_rieszSum_add_mul_le {c : ℕ → ℂ} (hc : ∀ n, ‖c n‖ ≤ Λ
 
 /-! ### Sharp truncations from Riesz increments -/
 
-/-- **Sharp truncation from a Riesz increment.** Let `‖c(n)‖ ≤ Λ(n)` for all `n`, let `D ∈ ℂ`
-and `G(y) = TauCeti.rieszSum c y + y D`. A bound `B` on the increment `G(y) - G(z)` over `(z, y]`
-bounds the error in truncating `D + ∑_{1 ≤ n ≤ z} c(n) / n` at `z`, up to an additional error
-due to the integers in `(z, y]`. -/
+/-- *Sharp truncation from a Riesz increment.* Let $`\|c(n)\| \le \Lambda(n)` for all $`n`, let
+$`D \in \mathbb{C}` and $`G` given by {lean}`fun y : ℝ => TauCeti.rieszSum c y + y * D`. A bound
+{lean}`B` on the increment $`G(y) - G(z)` over $`(z, y]` bounds the error in truncating
+$`D + \sum_{1 \le n \le z} c(n) / n` at {lean}`z`, up to an additional error due to the integers in
+$`(z, y]`. -/
 theorem norm_add_sum_div_le_of_norm_rieszSum_sub_add_le {c : ℕ → ℂ} (hc : ∀ n, ‖c n‖ ≤ Λ n)
     (D : ℂ) {z y B : ℝ} (hz : 0 < z) (hzy : z < y) (hy : 1 ≤ y)
     (hinc : ‖rieszSum c y - rieszSum c z + ((y - z : ℝ) : ℂ) * D‖ ≤ B) :
@@ -181,7 +194,7 @@ section rpow
 
 open Real
 
-/-- The contour part of the error at `z = x ^ r` with relative width `η = x⁻²`. -/
+/-- The contour part of the error at $`z = x^r` with relative width $`\eta = x^{-2}`. -/
 private theorem rpow_box_error_div_le {x Q r σ K z η : ℝ} (hx : 1 ≤ x) (hz_eq : z = x ^ r)
     (hη_eq : η = x ^ (-2 : ℝ)) (hQ : z * x ^ (3 : ℝ) ≤ Q) (hlogQ : 1 ≤ log Q) (hK : 0 ≤ K)
     (hσ : -1 ≤ r * (σ - 1)) :
@@ -214,7 +227,7 @@ private theorem rpow_box_error_div_le {x Q r σ K z η : ℝ} (hx : 1 ≤ x) (hz
           gcongr
         _ = _ := by ring
 
-/-- The smoothing part of the error at `z = x ^ r` with relative width `η = x⁻²`. -/
+/-- The smoothing part of the error at $`z = x^r` with relative width $`\eta = x^{-2}`. -/
 private theorem rpow_smoothing_error_le {x Q r e z η : ℝ} (hx : 2 ≤ x) (hr : 1 ≤ r)
     (he : -1 ≤ e) (hz_eq : z = x ^ r) (hη_eq : η = x ^ (-2 : ℝ)) (hQ : z * x ^ (3 : ℝ) ≤ Q)
     (hlogQ : 1 ≤ log Q) :
@@ -247,11 +260,11 @@ private theorem rpow_smoothing_error_le {x Q r e z η : ℝ} (hx : 2 ≤ x) (hr 
       apply mul_le_mul_of_nonneg_left _ (by positivity)
       nlinarith
 
-/-- **Sharp truncation at a power cutoff.** Let `‖c(n)‖ ≤ Λ(n)` for all `n` and `D ∈ ℂ`. With
-`z = x^(1/δ₀)` and relative width `η = x⁻²`, a bound
-`K log Q (η z^(1 - δ₀ + δ) log Q + z² / Q)` for the increment of `TauCeti.rieszSum c y + y D`
-over `(z, z (1 + η)]` gives the truncation error
-`‖D + ∑_{1 ≤ n ≤ z} c(n) / n‖ ≤ (2K + 2) x^(-1 + δ/δ₀) (log Q)²`. -/
+/-- *Sharp truncation at a power cutoff.* Let $`\|c(n)\| \le \Lambda(n)` for all $`n` and
+$`D \in \mathbb{C}`. With $`z = x^{1/\delta_0}` and relative width $`\eta = x^{-2}`, a bound
+$`K \log Q (\eta z^{1 - \delta_0 + \delta} \log Q + z^2 / Q)` for the increment of
+{lean}`fun y : ℝ => TauCeti.rieszSum c y + y * D` over $`(z, z (1 + \eta)]` gives the truncation
+error $`\|D + \sum_{1 \le n \le z} c(n) / n\| \le (2K + 2) x^{-1 + \delta/\delta_0} (\log Q)^2`. -/
 theorem norm_add_sum_div_le_at_rpow {c : ℕ → ℂ} (hc : ∀ n, ‖c n‖ ≤ Λ n) (D : ℂ)
     {x Q δ₀ δ K : ℝ} (hx : 2 ≤ x) (hδ₀ : 0 < δ₀) (hδ₀' : δ₀ ≤ 1) (hδ : 0 ≤ δ)
     (hQ : x ^ (1 / δ₀ + 3) ≤ Q)
@@ -308,7 +321,7 @@ end rpow
 
 /-! ### The Riesz remainder of the trivial character -/
 
-/-- Ordered case of `Chebyshev.abs_mul_sum_Ioc_floor_div_sub_mul_log_add_sub_le`. -/
+/-- Ordered case of {forward}`Chebyshev.abs_mul_sum_Ioc_floor_div_sub_mul_log_add_sub_le`. -/
 private theorem abs_mul_sum_Ioc_floor_div_sub_mul_log_add_sub_le_of_le {a w w' : ℝ} (ha : 0 ≤ a)
     (hw : 0 < w) (hww' : w ≤ w') :
     |w * (∑ n ∈ Ioc 0 ⌊a / w⌋₊, Λ n * (a / w / n - 1) - a / w * Real.log (a / w) +
@@ -346,9 +359,9 @@ private theorem abs_mul_sum_Ioc_floor_div_sub_mul_log_add_sub_le_of_le {a w w' :
   rw [e w hw, e w' hw', abs_le]
   constructor <;> linarith [abs_le.1 hY]
 
-/-- **Lipschitz bound in the weight for the trivial Riesz remainder.** Let
-`G₁(y) = ∑_{1 ≤ n ≤ y} Λ(n) (y / n - 1) - y log y + (1 + γ) y`. For `a ≥ 0` and `w, w' > 0`,
-`|w G₁(a / w) - w' G₁(a / w')| ≤ 3 (a / min w w') |w - w'|`. -/
+/-- *Lipschitz bound in the weight for the trivial Riesz remainder.* Let
+$`G_1(y) = \sum_{1 \le n \le y} \Lambda(n) (y / n - 1) - y \log y + (1 + \gamma) y`. For $`a \ge 0`
+and $`w, w' > 0`, $`|w G_1(a / w) - w' G_1(a / w')| \le 3 (a / \min w w') |w - w'|`. -/
 theorem abs_mul_sum_Ioc_floor_div_sub_mul_log_add_sub_le {a w w' : ℝ} (ha : 0 ≤ a) (hw : 0 < w)
     (hw' : 0 < w') :
     |w * (∑ n ∈ Ioc 0 ⌊a / w⌋₊, Λ n * (a / w / n - 1) - a / w * Real.log (a / w) +
@@ -361,7 +374,8 @@ theorem abs_mul_sum_Ioc_floor_div_sub_mul_log_add_sub_le {a w w' : ℝ} (ha : 0 
   · rw [min_eq_right h, abs_of_nonneg (sub_nonneg.2 h), abs_sub_comm]
     exact abs_mul_sum_Ioc_floor_div_sub_mul_log_add_sub_le_of_le ha hw' h
 
-/-- Ordered case of `Chebyshev.abs_sum_Ioc_floor_mul_div_sub_one_sub_mul_log_add_sub_le`. -/
+/-- Ordered case of {forward}`Chebyshev.abs_sum_Ioc_floor_mul_div_sub_one_sub_mul_log_add_sub_le`.
+-/
 private theorem abs_sum_Ioc_floor_mul_div_sub_one_sub_mul_log_add_sub_le_of_le {y z : ℝ}
     (hz : 1 ≤ z) (hzy : z ≤ y) :
     |(∑ n ∈ Ioc 0 ⌊y⌋₊, Λ n * (y / n - 1) - y * Real.log y + (1 + eulerMascheroniConstant) * y) -
@@ -388,9 +402,9 @@ private theorem abs_sum_Ioc_floor_mul_div_sub_one_sub_mul_log_add_sub_le_of_le {
   have key := norm_image_sub_le_of_norm_deriv_right_le_segment hf hd hb y ⟨hzy, le_rfl⟩
   rwa [Real.norm_eq_abs] at key
 
-/-- **Lipschitz bound for the trivial Riesz remainder.** Let
-`G₁(y) = ∑_{1 ≤ n ≤ y} Λ(n) (y / n - 1) - y log y + (1 + γ) y`. For `y, z ≥ 1`,
-`|G₁(y) - G₁(z)| ≤ (log 4 + 4 + γ) |y - z|`. -/
+/-- *Lipschitz bound for the trivial Riesz remainder.* Let
+$`G_1(y) = \sum_{1 \le n \le y} \Lambda(n) (y / n - 1) - y \log y + (1 + \gamma) y`. For
+$`y, z \ge 1`, $`|G_1(y) - G_1(z)| \le (\log 4 + 4 + \gamma) |y - z|`. -/
 theorem abs_sum_Ioc_floor_mul_div_sub_one_sub_mul_log_add_sub_le {y z : ℝ} (hy : 1 ≤ y)
     (hz : 1 ≤ z) :
     |(∑ n ∈ Ioc 0 ⌊y⌋₊, Λ n * (y / n - 1) - y * Real.log y + (1 + eulerMascheroniConstant) * y) -
@@ -403,8 +417,9 @@ theorem abs_sum_Ioc_floor_mul_div_sub_one_sub_mul_log_add_sub_le {y z : ℝ} (hy
   · rw [abs_sub_comm y z, abs_of_nonneg (sub_nonneg.2 h), abs_sub_comm]
     exact abs_sum_Ioc_floor_mul_div_sub_one_sub_mul_log_add_sub_le_of_le hy h
 
-/-- **Size bound for the trivial Riesz remainder.** For `y ≥ 1`,
-`|∑_{1 ≤ n ≤ y} Λ(n) (y / n - 1) - y log y + (1 + γ) y| ≤ (log 4 + 6 + γ) y`. -/
+/-- *Size bound for the trivial Riesz remainder.* For $`y \ge 1`,
+$`|\sum_{1 \le n \le y} \Lambda(n) (y / n - 1) - y \log y + (1 + \gamma) y| \le (\log 4 + 6 + \gamma) y`.
+-/
 theorem abs_sum_Ioc_floor_mul_div_sub_one_sub_mul_log_add_le {y : ℝ} (hy : 1 ≤ y) :
     |∑ n ∈ Ioc 0 ⌊y⌋₊, Λ n * (y / n - 1) - y * Real.log y + (1 + eulerMascheroniConstant) * y| ≤
       (Real.log 4 + 6 + eulerMascheroniConstant) * y := by

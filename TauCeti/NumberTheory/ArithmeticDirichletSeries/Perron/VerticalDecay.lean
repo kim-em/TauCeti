@@ -10,16 +10,18 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Log.NormDiv
 
+set_option doc.verso true
+
 /-!
 # Decay on the left edge of a subtracted Perron contour
 
 When shifting a finite-height contour for a difference of two Perron sums, the left edge can
-be taken to `−∞` along a sequence of lines avoiding poles. On these lines the denominator
-of `(b ^ s - a ^ s) / s` absorbs the growth of the logarithmic derivative, and both powers decay
-uniformly in the ordinate. The statements use the interval-integral parameterization `s = c + it`,
-so the contour factor `I` is not included.
+be taken to $`-\infty` along a sequence of lines avoiding poles. On these lines the denominator
+of $`(b^s - a^s) / s` absorbs the growth of the logarithmic derivative, and both powers decay
+uniformly in the ordinate. The statements use the interval-integral parameterization $`s = c + it`,
+so the contour factor $`I` is not included.
 
-For the contour method see D. Koukoulopoulos, *The Distribution of Prime Numbers*, Chapter 8,
+For the contour method see D. Koukoulopoulos, _The Distribution of Prime Numbers_, Chapter 8,
 proof of Theorem 5.1.
 -/
 
@@ -30,7 +32,7 @@ open scoped Interval Real Topology
 
 namespace TauCeti
 
-/-- On a vertical segment, a bound on the norm of the multiplier divided by `s` bounds the
+/-- On a vertical segment, a bound on the norm of the multiplier divided by $`s` bounds the
 subtracted Perron integral by the sum of the two real powers times the segment length. -/
 theorem norm_integral_subtractedPerron_vertical_le {g : ℂ → ℂ} {a b c u v B : ℝ}
     (ha : 0 ≤ a) (hb : 0 ≤ b)
@@ -50,8 +52,9 @@ theorem norm_integral_subtractedPerron_vertical_le {g : ℂ → ℂ} {a b c u v 
   simpa only [z, ← norm_mul, div_mul_eq_mul_div, ← mul_div_assoc] using h
 
 /-- A logarithmic bound for the multiplier on a family of vertical lines suffices to discard the
-left edge as their abscissae tend to `−∞`. The bound is only needed on those lines, not between
-them, so it can be used with the half-integer edges in a contour shift past trivial zeros. -/
+left edge as their abscissae tend to $`-\infty`. The bound is only needed on those lines, not
+between them, so it can be used with the half-integer edges in a contour shift past trivial zeros.
+-/
 theorem tendsto_integral_subtractedPerron_vertical_of_log_bound {ι : Type*} {l : Filter ι}
     {c : ι → ℝ} {g : ℂ → ℂ} {a b u v C q : ℝ} (ha : 1 < a) (hb : 1 < b)
     (hc : Tendsto c l atBot)

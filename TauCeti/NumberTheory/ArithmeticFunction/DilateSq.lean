@@ -8,34 +8,40 @@ module
 public import Mathlib.Algebra.Order.Floor.Semiring
 public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import TauCeti.Data.Nat.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dilating an arithmetic function by squares
 
-For an arithmetic function `f`, its dilation by squares `f_□` takes the value `f(m)` at `m²` and
-vanishes off the perfect squares. Dilation is multiplicative for the Dirichlet product,
-`(f * g)_□ = f_□ * g_□`, and fixes the unit `1`, because `n ↦ n²` is an injective monoid map
-under which a pair of squares `(a², b²)` has product `m²` exactly when `ab = m`. Thus `ζ_□` is the
-indicator of the positive squares and `μ_□` is its Dirichlet inverse.
+For an arithmetic function $`f`, its dilation by squares $`f_\square` takes the value $`f(m)` at
+$`m^2` and vanishes off the perfect squares. Dilation is multiplicative for the Dirichlet product,
+$`(f * g)_\square = f_\square * g_\square`, and fixes the unit $`1`, because $`n \mapsto n^2` is an
+injective monoid map under which a pair of squares $`(a^2, b^2)` has product $`m^2` exactly when
+$`ab = m`. Thus $`\zeta_\square` is the indicator of the positive squares and $`\mu_\square` is its
+Dirichlet inverse.
 
-A convolution with a dilated function is a sum over the square divisors `d² ∣ n`, and its summatory
-function is a sum over `d ≤ √N`. These are the identities behind the relation between the
-summatory functions of the Liouville and Möbius functions.
+A convolution with a dilated function is a sum over the square divisors $`d^2 \mid n`, and its
+summatory function is a sum over $`d \le \sqrt{N}`. These are the identities behind the relation
+between the summatory functions of the Liouville and Möbius functions.
 
 ## Main declarations
 
-* `ArithmeticFunction.dilateSq`: the dilation `f_□` of `f` by squares.
-* `ArithmeticFunction.dilateSq_mul`, `ArithmeticFunction.dilateSq_one`: dilation respects the
-  Dirichlet product and fixes `1`.
-* `ArithmeticFunction.support_dilateSq_subset`: dilation keeps the support in a set of indices
-  closed under squaring.
-* `ArithmeticFunction.mul_dilateSq_apply`: `(f * g_□)(n) = ∑_{d² ∣ n} f(n / d²) g(d)`.
-* `ArithmeticFunction.sum_Ioc_dilateSq_mul`:
-  `∑_{0 < n ≤ N} (g_□ * f)(n) = ∑_{0 < d ≤ √N} g(d) ∑_{0 < k ≤ N / d²} f(k)`.
-* `ArithmeticFunction.sum_Ioc_dilateSq`: `∑_{0 < m ≤ N} g_□(m) = ∑_{0 < d ≤ √N} g(d)`.
-* `ArithmeticFunction.sum_Icc_natFloor_mul_dilateSq`: the same grouping up to a bound `x` in a
-  linearly ordered division ring with a floor,
-  `∑_{n ≤ x} (f * g_□)(n) = ∑_{w ≤ √x} g(w) ∑_{k ≤ x / w²} f(k)`.
+* {forward}`ArithmeticFunction.dilateSq`: the dilation $`f_\square` of $`f` by squares.
+* {forward}`ArithmeticFunction.dilateSq_mul`, {forward}`ArithmeticFunction.dilateSq_one`: dilation
+  respects the Dirichlet product and fixes $`1`.
+* {forward}`ArithmeticFunction.support_dilateSq_subset`: dilation keeps the support in a set of
+  indices closed under squaring.
+* {forward}`ArithmeticFunction.mul_dilateSq_apply`:
+  $`(f * g_\square)(n) = \sum_{d^2 \mid n} f(n / d^2)\, g(d)`.
+* {forward}`ArithmeticFunction.sum_Ioc_dilateSq_mul`:
+  $`\sum_{0 < n \le N} (g_\square * f)(n) = \sum_{0 < d \le \sqrt{N}} g(d) \sum_{0 < k \le N / d^2} f(k)`.
+* {forward}`ArithmeticFunction.sum_Ioc_dilateSq`:
+  $`\sum_{0 < m \le N} g_\square(m) = \sum_{0 < d \le \sqrt{N}} g(d)`.
+* {forward}`ArithmeticFunction.sum_Icc_natFloor_mul_dilateSq`: the same grouping up to a bound $`x`
+  in a linearly ordered division ring with a floor,
+  $`\sum_{n \le x} (f * g_\square)(n) = \sum_{w \le \sqrt{x}} g(w) \sum_{k \le x / w^2} f(k)`.
 -/
 
 public section
@@ -50,8 +56,8 @@ section Zero
 
 variable [Zero R] (f : ArithmeticFunction R)
 
-/-- The dilation of `f` by squares: the arithmetic function with value `f m` at `m ^ 2` and `0` off
-the perfect squares. -/
+/-- The dilation of {lean}`f` by squares: the arithmetic function with value $`f(m)` at $`m^2` and
+$`0` off the perfect squares. -/
 def dilateSq : ArithmeticFunction R where
   toFun n := if IsSquare n then f n.sqrt else 0
   map_zero' := by simp
@@ -62,7 +68,7 @@ theorem dilateSq_apply (n : ℕ) : f.dilateSq n = if IsSquare n then f n.sqrt el
 theorem dilateSq_apply_sq (m : ℕ) : f.dilateSq (m ^ 2) = f m := by
   simp [dilateSq_apply, sq, Nat.sqrt_eq]
 
-/-- The dilation keeps the value at `1 = 1²`. -/
+/-- The dilation keeps the value at $`1 = 1^2`. -/
 @[simp]
 theorem dilateSq_apply_one : f.dilateSq 1 = f 1 := by
   simpa only [one_pow] using f.dilateSq_apply_sq 1
@@ -79,8 +85,8 @@ theorem exists_eq_sq_of_dilateSq_apply_ne_zero {n : ℕ} (hn : f.dilateSq n ≠ 
   exact h ⟨m, (sq m).symm⟩
 
 variable {f} in
-/-- **Dilation by squares keeps supports closed under squaring.** The dilation `f_□` vanishes off
-the squares `m²` of the indices `m` with `f(m) ≠ 0`. -/
+/-- *Dilation by squares keeps supports closed under squaring.* The dilation $`f_\square` vanishes
+off the squares $`m^2` of the indices $`m` with $`f(m) \ne 0`. -/
 theorem support_dilateSq_subset {T : Set ℕ} (hT : ∀ m ∈ T, m ^ 2 ∈ T)
     (hf : Function.support f ⊆ T) : Function.support f.dilateSq ⊆ T := fun n hn ↦ by
   obtain ⟨m, rfl⟩ := f.exists_eq_sq_of_dilateSq_apply_ne_zero hn
@@ -89,8 +95,8 @@ theorem support_dilateSq_subset {T : Set ℕ} (hT : ∀ m ∈ T, m ^ 2 ∈ T)
 
 end Zero
 
-/-- The summatory function of a dilated function is a sum over `d ≤ √N`:
-`∑_{0 < m ≤ N} g_□(m) = ∑_{0 < d ≤ √N} g(d)`. -/
+/-- The summatory function of a dilated function is a sum over $`d \le \sqrt{N}`:
+$`\sum_{0 < m \le N} g_\square(m) = \sum_{0 < d \le \sqrt{N}} g(d)`. -/
 theorem sum_Ioc_dilateSq [AddCommMonoid R] (g : ArithmeticFunction R) (N : ℕ) :
     ∑ m ∈ Ioc 0 N, g.dilateSq m = ∑ d ∈ Ioc 0 N.sqrt, g d := by
   simp only [← Icc_add_one_left_eq_Ioc, zero_add]
@@ -113,8 +119,8 @@ theorem dilateSq_one : (1 : ArithmeticFunction R).dilateSq = 1 := by
     rintro rfl
     exact hn ⟨1, rfl⟩
 
-/-- A pair `x` with `x.1 * x.2 = n` on which `f_□(x.1) g_□(x.2) ≠ 0` is a pair of squares
-`(a², b²)`, and then `n = (ab)²`. -/
+/-- A pair {lean}`x` with {lean}`x.1 * x.2 = n` on which $`f_\square(x_1)\, g_\square(x_2) \ne 0` is
+a pair of squares $`(a^2, b^2)`, and then $`n = (ab)^2`. -/
 private theorem exists_eq_sq_of_dilateSq_mul_ne_zero {f g : ArithmeticFunction R} {n : ℕ}
     {x : ℕ × ℕ} (hx : x ∈ n.divisorsAntidiagonal) (hne : f.dilateSq x.1 * g.dilateSq x.2 ≠ 0) :
     ∃ a b, x = (a ^ 2, b ^ 2) ∧ n = (a * b) ^ 2 := by
@@ -124,7 +130,7 @@ private theorem exists_eq_sq_of_dilateSq_mul_ne_zero {f g : ArithmeticFunction R
   exact ⟨a, b, Prod.ext ha hb, hx.1.symm⟩
 
 /-- Dilation by squares is multiplicative for the Dirichlet product:
-`(f * g)_□ = f_□ * g_□`. -/
+$`(f * g)_\square = f_\square * g_\square`. -/
 theorem dilateSq_mul (f g : ArithmeticFunction R) :
     (f * g).dilateSq = f.dilateSq * g.dilateSq := by
   ext n
@@ -156,7 +162,7 @@ theorem dilateSq_mul (f g : ArithmeticFunction R) :
     exact hn ⟨a * b, by rw [hab, sq]⟩
 
 /-- A convolution with a dilated function is a sum over the square divisors:
-`(f * g_□)(n) = ∑_{d² ∣ n} f(n / d²) g(d)`. -/
+$`(f * g_\square)(n) = \sum_{d^2 \mid n} f(n / d^2)\, g(d)`. -/
 theorem mul_dilateSq_apply (f g : ArithmeticFunction R) (n : ℕ) :
     (f * g.dilateSq) n = ∑ d ∈ n.divisors with d ^ 2 ∣ n, f (n / d ^ 2) * g d := by
   rw [ArithmeticFunction.mul_apply, Nat.sum_divisorsAntidiagonal' fun a b ↦ f a * g.dilateSq b]
@@ -176,8 +182,9 @@ theorem mul_dilateSq_apply (f g : ArithmeticFunction R) (n : ℕ) :
   · intro d _ _
     rw [dilateSq_apply_sq]
 
-/-- The summatory function of a convolution with a dilated function is a sum over `d ≤ √N`:
-`∑_{0 < n ≤ N} (g_□ * f)(n) = ∑_{0 < d ≤ √N} g(d) ∑_{0 < k ≤ N / d²} f(k)`. -/
+/-- The summatory function of a convolution with a dilated function is a sum over $`d \le \sqrt{N}`:
+$`\sum_{0 < n \le N} (g_\square * f)(n) = \sum_{0 < d \le \sqrt{N}} g(d) \sum_{0 < k \le N / d^2} f(k)`.
+-/
 theorem sum_Ioc_dilateSq_mul (f g : ArithmeticFunction R) (N : ℕ) :
     ∑ n ∈ Ioc 0 N, (g.dilateSq * f) n =
       ∑ d ∈ Ioc 0 N.sqrt, g d * ∑ k ∈ Ioc 0 (N / d ^ 2), f k := by
@@ -201,9 +208,10 @@ theorem sum_Ioc_dilateSq_mul (f g : ArithmeticFunction R) (N : ℕ) :
 
 end Semiring
 
-/-- Summing `f * g_□` over `n ≤ x` and grouping by the square divisor `w²`:
-`∑_{n ≤ x} (f * g_□)(n) = ∑_{w ≤ √x} g(w) ∑_{k ≤ x / w²} f(k)`, for integer-valued `f` and `g`
-and `x` in a linearly ordered division ring with a floor. -/
+/-- Summing $`f * g_\square` over $`n \le x` and grouping by the square divisor $`w^2`:
+$`\sum_{n \le x} (f * g_\square)(n) = \sum_{w \le \sqrt{x}} g(w) \sum_{k \le x / w^2} f(k)`, for
+integer-valued {lean}`f` and {lean}`g` and {lean}`x` in a linearly ordered division ring with a
+floor. -/
 theorem sum_Icc_natFloor_mul_dilateSq {K : Type*} [DivisionRing K] [LinearOrder K]
     [IsStrictOrderedRing K] [FloorSemiring K] (f g : ArithmeticFunction ℤ) (x : K) :
     ∑ n ∈ Icc 1 ⌊x⌋₊, ((f * g.dilateSq) n : K) =

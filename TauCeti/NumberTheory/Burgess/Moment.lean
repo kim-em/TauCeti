@@ -16,43 +16,49 @@ import TauCeti.NumberTheory.MulChar.Lemmas
 import TauCeti.NumberTheory.MulChar.Real
 import TauCeti.NumberTheory.MulChar.WeilBound
 import TauCeti.RingTheory.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Burgess's moment bound for character sums
 
-Let `F` be a finite field with `q` elements, `χ ≠ 1` a complex multiplicative character on `F`
-of order `d`, `S` a finite set of elements of `F` and `r ≥ 1`. Burgess's moment bound is
+Let $`F` be a finite field with $`q` elements, $`\chi \ne 1` a complex multiplicative character on
+$`F` of order $`d`, $`S` a finite set of elements of $`F` and $`r \ge 1`. Burgess's moment bound is
 
-`∑_x ‖∑_{s ∈ S} χ (x + s)‖ ^ (2r) ≤ (2r - 1)‼ |S|^r q + (2r - 1) |S|^(2r) √q`.
+$`\sum_x \|\sum_{s \in S} \chi(x + s)\|^{2r} \le (2r - 1)!! \, |S|^r q + (2r - 1) |S|^{2r} \sqrt{q}`.
 
-Since `conj (χ y) = χ y ^ (d - 1)`, expanding the `2r`-th power gives, for each pair `(b, c)` of
-`r`-tuples in `S`, the complete sum `∑_x χ (f (x))` with
-`f = ∏_i (X + b_i) (∏_i (X + c_i))^(d - 1)`.
-The multiplicity of the root `-v` of `f` is `#{i | b_i = v} + (d - 1) #{i | c_i = v}`, so `f` is a
-constant times a `d`-th power only if the pair is `d`-degenerate. Those pairs are bounded trivially
-and number at most `(2r - 1)‼ |S|^r` (`TauCeti.card_burgessDegenerateTuples_le`); every other
-pair is bounded by Weil's bound `MulChar.norm_sum_apply_eval_le`, as `f` has at most `2r` distinct
-roots. For a Dirichlet character modulo a prime `p` and the shifts `1 ≤ b ≤ ⌊B⌋₊`, complete periods
-of `χ` sum to zero, so only the `⌊B⌋₊ % p ≤ ⌊B⌋₊` distinct shifts `1 ≤ b ≤ ⌊B⌋₊ % p` remain.
+Since $`\operatorname{conj}(\chi(y)) = \chi(y)^{d - 1}`, expanding the $`2r`-th power gives, for
+each pair $`(b, c)` of $`r`-tuples in $`S`, the complete sum $`\sum_x \chi (f (x))` with
+$`f = \prod_i (X + b_i) (\prod_i (X + c_i))^{d - 1}`. The multiplicity of the root $`-v` of $`f` is
+$`\#\{i \mid b_i = v\} + (d - 1) \#\{i \mid c_i = v\}`, so $`f` is a constant times a $`d`-th power
+only if the pair is $`d`-degenerate. Those pairs are bounded trivially and number at most
+$`(2r - 1)!! \, |S|^r` ({name}`TauCeti.card_burgessDegenerateTuples_le`); every other pair is
+bounded by Weil's bound {name}`MulChar.norm_sum_apply_eval_le`, as $`f` has at most $`2r` distinct
+roots. For a Dirichlet character modulo a prime $`p` and the shifts
+$`1 \le b \le \lfloor B\rfloor_+`, complete periods of $`\chi` sum to zero, so only the
+$`\lfloor B\rfloor_+ \bmod p \le \lfloor B\rfloor_+` distinct shifts
+$`1 \le b \le \lfloor B\rfloor_+ \bmod p` remain.
 
 ## Main results
 
-* `MulChar.norm_sum_apply_add_pow_eq`: the expansion of `‖∑_{s ∈ S} χ (x + s)‖ ^ (2r)`.
-* `MulChar.norm_sum_apply_prod_add_mul_prod_add_pow_le`: Weil's bound for the polynomials `f`
-  attached to non-degenerate pairs.
-* `MulChar.sum_norm_sum_apply_add_pow_le`: Burgess's moment bound over a finite field for an
-  arbitrary set `S` of shifts.
-* `DirichletCharacter.burgess_moment_bound`: the bound modulo a prime `p` for the shifts
-  `1 ≤ b ≤ ⌊B⌋₊`, with `|S|` replaced by any real `B ≥ 0`.
+* {forward}`MulChar.norm_sum_apply_add_pow_eq`: the expansion of
+  $`\|\sum_{s \in S} \chi (x + s)\|^{2r}`.
+* {forward}`MulChar.norm_sum_apply_prod_add_mul_prod_add_pow_le`: Weil's bound for the polynomials
+  $`f` attached to non-degenerate pairs.
+* {forward}`MulChar.sum_norm_sum_apply_add_pow_le`: Burgess's moment bound over a finite field for
+  an arbitrary set $`S` of shifts.
+* {forward}`DirichletCharacter.burgess_moment_bound`: the bound modulo a prime $`p` for the shifts
+  $`1 \le b \le \lfloor B\rfloor_+`, with $`|S|` replaced by any real $`B \ge 0`.
 
 ## References
 
-* D. A. Burgess, *On character sums and L-series*, Proc. London Math. Soc. (3) 12 (1962), 193–206.
-* E. Treviño, *The least k-th power non-residue*, J. Number Theory 149 (2015), 201–224,
+* D. A. Burgess, _On character sums and L-series_, Proc. London Math. Soc. (3) 12 (1962), 193–206.
+* E. Treviño, _The least k-th power non-residue_, J. Number Theory 149 (2015), 201–224,
   Theorem 1.2 (the proof of the moment bound followed here).
-* E. Treviño, *The Burgess inequality and the least k-th power non-residue*, Int. J. Number Theory
-  11 (2015), 1653–1678, Theorem A (stated there under the additional hypothesis `r ≤ 9 B`).
-* A. R. Booker, *Quadratic class numbers and character sums*, Math. Comp. 75 (2006), 1481–1492,
+* E. Treviño, _The Burgess inequality and the least k-th power non-residue_, Int. J. Number Theory
+  11 (2015), 1653–1678, Theorem A (stated there under the additional hypothesis $`r \le 9 B`).
+* A. R. Booker, _Quadratic class numbers and character sums_, Math. Comp. 75 (2006), 1481–1492,
   displays (28)–(30), for quadratic characters.
 -/
 
@@ -69,9 +75,10 @@ section CommRing
 
 variable {R : Type*} [CommRing R] [Finite Rˣ] {χ : MulChar R ℂ}
 
-/-- Expanding `‖∑_{s ∈ S} χ (x + s)‖ ^ (2r)` over the pairs `(b, c)` of `r`-tuples in `S` gives
-`∑_{(b, c)} χ (∏_i (x + b_i) (∏_i (x + c_i)) ^ (d - 1))`, where `d` is the order of the
-nontrivial complex character `χ` on a commutative ring with finitely many units. -/
+/-- Expanding $`\|\sum_{s \in S} \chi (x + s)\|^{2r}` over the pairs $`(b, c)` of {lean}`r`-tuples
+in {lean}`S` gives $`\sum_{(b, c)} \chi (\prod_i (x + b_i) (\prod_i (x + c_i))^{d - 1})`, where $`d`
+is the order of the nontrivial complex character {lean}`χ` on a commutative ring with finitely many
+units. -/
 theorem norm_sum_apply_add_pow_eq (hχ : χ ≠ 1) (S : Finset R) (r : ℕ) (x : R) :
     ((‖∑ s ∈ S, χ (x + s)‖ ^ (2 * r) : ℝ) : ℂ) =
       ∑ bc : (Fin r → S) × (Fin r → S),
@@ -90,9 +97,10 @@ section Field
 
 variable {F : Type u} [Field F] [Fintype F] {χ : MulChar F ℂ}
 
-/-- **Weil's bound for Burgess's polynomials.** Let `χ` be a complex character of order `d` on a
-finite field `F` with `q` elements. If some value occurs in the `r`-tuples `b` and `c` with counts
-that differ modulo `d`, then `‖∑_x χ (∏_i (x + b_i) (∏_i (x + c_i)) ^ (d - 1))‖ ≤ (2r - 1) √q`. -/
+/-- *Weil's bound for Burgess's polynomials.* Let {lean}`χ` be a complex character of order $`d` on
+a finite field {lean}`F` with $`q` elements. If some value occurs in the {lean}`r`-tuples {lean}`b`
+and {lean}`c` with counts that differ modulo $`d`, then
+$`\|\sum_x \chi (\prod_i (x + b_i) (\prod_i (x + c_i))^{d - 1})\| \le (2r - 1) \sqrt{q}`. -/
 theorem norm_sum_apply_prod_add_mul_prod_add_pow_le {r : ℕ} {b c : Fin r → F}
     (h : ∃ v, (occCount b v : ZMod (orderOf χ)) ≠ occCount c v) :
     ‖∑ x : F, χ ((∏ i, (x + b i)) * (∏ i, (x + c i)) ^ (orderOf χ - 1))‖ ≤
@@ -140,9 +148,11 @@ theorem norm_sum_apply_prod_add_mul_prod_add_pow_le {r : ℕ} {b c : Fin r → F
   push_cast [Nat.cast_sub (by omega : 1 ≤ orderOf χ), ZMod.natCast_self] at hc'
   linear_combination hc'
 
-/-- **Burgess's moment bound** for an arbitrary set of shifts. For a nontrivial complex character
-`χ` on a finite field `F` with `q` elements, a finite set `S ⊆ F` and `r ≥ 1`,
-`∑_x ‖∑_{s ∈ S} χ (x + s)‖ ^ (2r) ≤ (2r - 1)‼ |S|^r q + (2r - 1) |S|^(2r) √q`. -/
+/-- *Burgess's moment bound* for an arbitrary set of shifts. For a nontrivial complex character
+{lean}`χ` on a finite field {lean}`F` with $`q` elements, a finite set $`S \subseteq F` and
+$`r \ge 1`,
+$`\sum_x \|\sum_{s \in S} \chi(x + s)\|^{2r} \le (2r - 1)!! \, |S|^r q + (2r - 1) |S|^{2r} \sqrt{q}`.
+-/
 theorem sum_norm_sum_apply_add_pow_le (hχ : χ ≠ 1) (S : Finset F) {r : ℕ} (hr : 1 ≤ r) :
     ∑ x : F, ‖∑ s ∈ S, χ (x + s)‖ ^ (2 * r) ≤
       (2 * r - 1)‼ * #S ^ r * Nat.card F + (2 * r - 1) * #S ^ (2 * r) * √(Nat.card F) := by
@@ -192,9 +202,11 @@ namespace DirichletCharacter
 
 variable {p : ℕ} [Fact p.Prime] {χ : DirichletCharacter ℂ p}
 
-/-- **Burgess's moment bound** (Treviño 2015, Theorem A, without its hypothesis `r ≤ 9 B`). For a
-nonprincipal character `χ` modulo a prime `p`, every integer `r ≥ 1` and every real `B ≥ 0`,
-`∑_x ‖∑_{1 ≤ b ≤ ⌊B⌋₊} χ (x + b)‖ ^ (2r) ≤ (2r - 1)‼ B^r p + (2r - 1) B^(2r) √p`. -/
+/-- *Burgess's moment bound* (Treviño 2015, Theorem A, without its hypothesis $`r \le 9 B`). For a
+nonprincipal character {lean}`χ` modulo a prime {lean}`p`, every integer $`r \ge 1` and every real
+$`B \ge 0`,
+$`\sum_x \|\sum_{1 \le b \le \lfloor B\rfloor_+} \chi(x + b)\|^{2r} \le (2r - 1)!! \, B^r p + (2r - 1) B^{2r} \sqrt{p}`.
+-/
 theorem burgess_moment_bound (hχ : χ ≠ 1) {r : ℕ} (hr : 1 ≤ r) {B : ℝ} (hB : 0 ≤ B) :
     ∑ x : ZMod p, ‖∑ b ∈ Icc 1 ⌊B⌋₊, χ (x + b)‖ ^ (2 * r) ≤
       (2 * r - 1)‼ * B ^ r * p + (2 * r - 1) * B ^ (2 * r) * √p := by

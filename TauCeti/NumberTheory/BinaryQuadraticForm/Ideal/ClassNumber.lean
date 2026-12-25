@@ -18,62 +18,77 @@ import TauCeti.NumberTheory.NumberField.ClassNumber.RingEquiv
 import TauCeti.NumberTheory.NumberField.Global.Orders.Maximal
 import TauCeti.NumberTheory.QuadraticOrder.Embedding
 import TauCeti.NumberTheory.QuadraticOrder.NormOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Class numbers of imaginary quadratic orders from reduced forms
 
-Proper classes of primitive positive definite forms of discriminant `-n` are in bijection with the
-Picard group of the quadratic order of discriminant `-n` (`posDefProperClassEquivPic`), and each
-such class contains exactly one primitive reduced form
-(`posDefProperClass_mk_primitiveReducedForms_bijective`). Composing the two, the ideals
-`aℤ + ((-b + √(-n))/2)ℤ` of the primitive reduced forms `(a, b, c)` represent every Picard class
-exactly once, and the order of the Picard group is the number of primitive reduced forms.
-Weighting each primitive reduced form as in the Hurwitz class number gives `2 h / w`, for `h` the
-order of the Picard group and `w` the number of units of the order, so that `w` accounts for the
-exceptional weights at the discriminants `-3` and `-4`.
+Proper classes of primitive positive definite forms of discriminant $`-n` are in bijection with the
+Picard group of the quadratic order of discriminant $`-n`
+({forward_lean (ns := TauCeti.BinaryQuadraticForm)}`posDefProperClassEquivPic`), and each such class
+contains exactly one primitive reduced form
+({name (full := TauCeti.BinaryQuadraticForm.posDefProperClass_mk_primitiveReducedForms_bijective)}`posDefProperClass_mk_primitiveReducedForms_bijective`).
+Composing the two, the ideals $`a\mathbb{Z} + \frac{-b + \sqrt{-n}}{2}\mathbb{Z}` of the primitive
+reduced forms $`(a, b, c)` represent every Picard class exactly once, and the order of the Picard
+group is the number of primitive reduced forms. Weighting each primitive reduced form as in the
+Hurwitz class number gives $`2 h / w`, for $`h` the order of the Picard group and $`w` the number of
+units of the order, so that $`w` accounts for the exceptional weights at the discriminants $`-3` and
+$`-4`.
 
-When `-n` is a fundamental discriminant the order is the maximal order of `ℚ(√(-n))`
-(`QuadraticOrder.numberFieldOrder_eq_maximal_iff`), whose Picard group is the ideal class group
-(`GlobalNumberFields.maximalOrderPicEquiv`). The class number of
-`ℚ(√(-n))` is then the number of primitive reduced forms of discriminant `-n`, a finite set the
-kernel can enumerate.
+When $`-n` is a fundamental discriminant the order is the maximal order of $`\mathbb{Q}(\sqrt{-n})`
+({name (full := TauCeti.QuadraticOrder.numberFieldOrder_eq_maximal_iff)}`QuadraticOrder.numberFieldOrder_eq_maximal_iff`),
+whose Picard group is the ideal class group
+({name (full := TauCeti.GlobalNumberFields.maximalOrderPicEquiv)}`GlobalNumberFields.maximalOrderPicEquiv`).
+The class number of $`\mathbb{Q}(\sqrt{-n})` is then the number of primitive reduced forms of
+discriminant $`-n`, a finite set the kernel can enumerate.
 
-The same count applies to the order `ℤ + f 𝓞 K` of conductor `f` in any quadratic field `K` of
-discriminant `D` with `f² D = -n`. Evaluation at `f √D` identifies the order of discriminant `-n`
-of `ℚ(√(-n))` with the canonical order of discriminant `-n` in `K`
-(`QuadraticOrder.equivNumberFieldOrderOfSqrt`), and that order is `ℤ + f 𝓞 K`
-(`QuadraticOrder.numberFieldOrderOfSqrt_eq_intAddMulOrder`). So `#Pic(ℤ + f 𝓞 K)` is the
-number of primitive reduced forms of discriminant `f² D`. At `f = 1` this is the class number of
-`K`. As a certified example, `ℚ(√(-20)) = ℚ(√(-5))` has class number two, so its ring of integers
-is not a unique factorization domain.
+The same count applies to the order $`\mathbb{Z} + f \mathcal{O} K` of conductor $`f` in any
+quadratic field $`K` of discriminant $`D` with $`f^2 D = -n`. Evaluation at $`f \sqrt{D}` identifies
+the order of discriminant $`-n` of $`\mathbb{Q}(\sqrt{-n})` with the canonical order of discriminant
+$`-n` in $`K`
+({name (full := TauCeti.QuadraticOrder.equivNumberFieldOrderOfSqrt)}`QuadraticOrder.equivNumberFieldOrderOfSqrt`),
+and that order is $`\mathbb{Z} + f \mathcal{O} K`
+({name (full := TauCeti.QuadraticOrder.numberFieldOrderOfSqrt_eq_intAddMulOrder)}`QuadraticOrder.numberFieldOrderOfSqrt_eq_intAddMulOrder`).
+So $`\#\operatorname{Pic}(\mathbb{Z} + f \mathcal{O} K)` is the number of primitive reduced forms of
+discriminant $`f^2 D`. At $`f = 1` this is the class number of $`K`. As a certified example,
+$`\mathbb{Q}(\sqrt{-20}) = \mathbb{Q}(\sqrt{-5})` has class number two, so its ring of integers is
+not a unique factorization domain.
 
 ## Main definitions and results
 
-* `TauCeti.BinaryQuadraticForm.picClass_primitiveReducedForms_bijective`: the Picard classes of
-  the primitive reduced forms of discriminant `-n` enumerate the Picard group of the order of
-  discriminant `-n` without repetition.
-* `TauCeti.BinaryQuadraticForm.nat_card_pic`: that Picard group has
-  `#(primitiveReducedForms n)` elements.
-* `sum_reducedFormWeight_primitiveReducedForms_eq_card_pic_div_card_units`: the weighted count of
-  the primitive reduced forms of discriminant `-n`, their contribution to the Hurwitz class
-  number, is twice the order of that Picard group divided by the number of units of the order.
-* `TauCeti.BinaryQuadraticForm.classNumber_eq_card_primitiveReducedForms`: for fundamental `-n`,
-  the class number of `ℚ(√(-n))` is `#(primitiveReducedForms n)`.
-* `TauCeti.BinaryQuadraticForm.card_pic_intAddMulOrder_eq_card_primitiveReducedForms`: if
-  `f² D = -n`, the Picard group of the order `ℤ + f 𝓞 K` of conductor `f` in a quadratic field of
-  discriminant `D` has `#(primitiveReducedForms n)` elements.
-* `TauCeti.BinaryQuadraticForm.classNumber_eq_card_primitiveReducedForms_of_discr_eq`: the class
-  number of any quadratic field of discriminant `-n` is `#(primitiveReducedForms n)`.
-* `TauCeti.BinaryQuadraticForm.classNumber_neg_twenty_eq_two`: the class number of `ℚ(√(-20))` is
-  `2`; `not_uniqueFactorizationMonoid_neg_twenty` records the failure of unique factorization there.
-* `TauCeti.BinaryQuadraticForm.classNumber_neg_fifteen_eq_two` and
-  `TauCeti.BinaryQuadraticForm.classNumber_neg_thirty_one_eq_three`: the class numbers of
-  `ℚ(√(-15))` and `ℚ(√(-31))` are `2` and `3`.
+* {forward}`TauCeti.BinaryQuadraticForm.picClass_primitiveReducedForms_bijective`: the Picard
+  classes of the primitive reduced forms of discriminant $`-n` enumerate the Picard group of the
+  order of discriminant $`-n` without repetition.
+* {forward}`TauCeti.BinaryQuadraticForm.nat_card_pic`: that Picard group has
+  {forward_lean (ns := TauCeti.BinaryQuadraticForm)}`(primitiveReducedForms n).card` elements.
+* {forward (full := TauCeti.BinaryQuadraticForm.sum_reducedFormWeight_primitiveReducedForms_eq_card_pic_div_card_units)}`sum_reducedFormWeight_primitiveReducedForms_eq_card_pic_div_card_units`:
+  the weighted count of the primitive reduced forms of discriminant $`-n`, their contribution to the
+  Hurwitz class number, is twice the order of that Picard group divided by the number of units of
+  the order.
+* {forward}`TauCeti.BinaryQuadraticForm.classNumber_eq_card_primitiveReducedForms`: for fundamental
+  $`-n`, the class number of $`\mathbb{Q}(\sqrt{-n})` is
+  {forward_lean (ns := TauCeti.BinaryQuadraticForm)}`(primitiveReducedForms n).card`.
+* {forward}`TauCeti.BinaryQuadraticForm.card_pic_intAddMulOrder_eq_card_primitiveReducedForms`: if
+  $`f^2 D = -n`, the Picard group of the order $`\mathbb{Z} + f \mathcal{O} K` of conductor $`f` in
+  a quadratic field of discriminant $`D` has
+  {forward_lean (ns := TauCeti.BinaryQuadraticForm)}`(primitiveReducedForms n).card` elements.
+* {forward}`TauCeti.BinaryQuadraticForm.classNumber_eq_card_primitiveReducedForms_of_discr_eq`: the
+  class number of any quadratic field of discriminant $`-n` is
+  {forward_lean (ns := TauCeti.BinaryQuadraticForm)}`(primitiveReducedForms n).card`.
+* {forward}`TauCeti.BinaryQuadraticForm.classNumber_neg_twenty_eq_two`: the class number of
+  $`\mathbb{Q}(\sqrt{-20})` is $`2`;
+  {forward (full := TauCeti.BinaryQuadraticForm.not_uniqueFactorizationMonoid_neg_twenty)}`not_uniqueFactorizationMonoid_neg_twenty`
+  records the failure of unique factorization there.
+* {forward}`TauCeti.BinaryQuadraticForm.classNumber_neg_fifteen_eq_two` and
+  {forward}`TauCeti.BinaryQuadraticForm.classNumber_neg_thirty_one_eq_three`: the class numbers of
+  $`\mathbb{Q}(\sqrt{-15})` and $`\mathbb{Q}(\sqrt{-31})` are $`2` and $`3`.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §2, Theorem 2.8, and §7, Theorem 7.7.
-* H. Cohen, *A Course in Computational Algebraic Number Theory*, GTM 138, §5.3.
+* D. A. Cox, _Primes of the Form x² + ny²_, §2, Theorem 2.8, and §7, Theorem 7.7.
+* H. Cohen, _A Course in Computational Algebraic Number Theory_, GTM 138, §5.3.
 -/
 
 public section
@@ -90,9 +105,10 @@ section Order
 
 variable (n : ℕ) [NeZero n] (hn : (-n : ℤ) % 4 = 0 ∨ (-n : ℤ) % 4 = 1)
 
-/-- **Ideal representatives of the Picard group.** The Picard classes of the ideals
-`aℤ + ((-b + √(-n))/2)ℤ` of the primitive reduced forms `(a, b, c)` of discriminant `-n` are all
-the elements of the Picard group of the order of discriminant `-n`, each exactly once. -/
+/-- *Ideal representatives of the Picard group.* The Picard classes of the ideals
+$`a\mathbb{Z} + \frac{-b + \sqrt{-n}}{2}\mathbb{Z}` of the primitive reduced forms $`(a, b, c)` of
+discriminant $`-n` are all the elements of the Picard group of the order of discriminant $`-n`, each
+exactly once. -/
 theorem picClass_primitiveReducedForms_bijective :
     Function.Bijective fun f : primitiveReducedForms n ↦
       picClass (-n) hn ⟨f, inf_le_right (a := posDef n)
@@ -102,19 +118,19 @@ theorem picClass_primitiveReducedForms_bijective :
     posDefProperClass_mk_primitiveReducedForms_bijective
   simpa only [Function.comp_def, Quotient.mk''_eq_mk, posDefProperClassToPic_mk] using h
 
-/-- **The order of the Picard group** of the quadratic order of discriminant `-n` is the number of
-primitive reduced forms of discriminant `-n`. -/
+/-- *The order of the Picard group* of the quadratic order of discriminant $`-n` is the number of
+primitive reduced forms of discriminant $`-n`. -/
 theorem nat_card_pic :
     Nat.card (Pic (QuadraticOrder.numberFieldOrder (-n) hn)) = #(primitiveReducedForms n) :=
   (Nat.card_eq_of_bijective _ (picClass_primitiveReducedForms_bijective n hn)).symm.trans
     (Nat.card_eq_finsetCard _)
 
-/-- **The weighted count of the primitive reduced forms as class number over units.** The
-weighted count of the primitive reduced forms of discriminant `-n` is `2 h / w`, for `h` the order
-of the Picard group and `w` the number of units of the quadratic order of discriminant `-n`: the
-weights `1/3` of `x² + x y + y²` and `1/2` of `x² + y²` are the exceptional unit counts `6` and `4`
-at `n = 3` and `n = 4`. This is the term of discriminant `-n` in
-`TauCeti.hurwitzClassNumber_eq_sum_card_primitiveReducedForms`. -/
+/-- *The weighted count of the primitive reduced forms as class number over units.* The weighted
+count of the primitive reduced forms of discriminant $`-n` is $`2 h / w`, for $`h` the order of the
+Picard group and $`w` the number of units of the quadratic order of discriminant $`-n`: the weights
+$`1/3` of $`x^2 + x y + y^2` and $`1/2` of $`x^2 + y^2` are the exceptional unit counts $`6` and
+$`4` at $`n = 3` and $`n = 4`. This is the term of discriminant $`-n` in
+{name}`TauCeti.hurwitzClassNumber_eq_sum_card_primitiveReducedForms`. -/
 theorem sum_reducedFormWeight_primitiveReducedForms_eq_card_pic_div_card_units :
     ∑ f ∈ primitiveReducedForms n, reducedFormWeight f =
       2 * Nat.card (Pic (QuadraticOrder.numberFieldOrder (-n) hn)) /
@@ -131,9 +147,9 @@ section Fundamental
 
 variable (n : ℕ) [NeZero n]
 
-/-- **The class number of an imaginary quadratic field counts primitive reduced forms.** For a
-fundamental discriminant `-n`, the class number of `ℚ(√(-n))` is the number of primitive reduced
-forms of discriminant `-n`. -/
+/-- *The class number of an imaginary quadratic field counts primitive reduced forms.* For a
+fundamental discriminant $`-n`, the class number of $`\mathbb{Q}(\sqrt{-n})` is the number of
+primitive reduced forms of discriminant $`-n`. -/
 theorem classNumber_eq_card_primitiveReducedForms (hfund : Int.IsFundamentalDiscr (-n)) :
     NumberField.classNumber (QuadraticAlgebra ℚ ((-n : ℤ) : ℚ) 0) =
       #(primitiveReducedForms n) := by
@@ -148,9 +164,10 @@ section Conductor
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Class numbers of imaginary quadratic orders from reduced forms.** Let `K` be a quadratic
-field of discriminant `D` and `f ≥ 1` with `f² D = -n`. The Picard group of the order
-`ℤ + f 𝓞 K` of conductor `f` has `#(primitiveReducedForms n)` elements. -/
+/-- *Class numbers of imaginary quadratic orders from reduced forms.* Let {lean}`K` be a quadratic
+field of discriminant $`D` and $`f \ge 1` with $`f^2 D = -n`. The Picard group of the order
+$`\mathbb{Z} + f \mathcal{O} K` of conductor {lean}`f` has {lean}`#(primitiveReducedForms n)`
+elements. -/
 theorem card_pic_intAddMulOrder_eq_card_primitiveReducedForms (hK : Module.finrank ℚ K = 2)
     {f : ℕ} [NeZero f] {n : ℕ} (hn : (f : ℤ) ^ 2 * NumberField.discr K = -n) :
     Nat.card (Pic (intAddMulOrder K f)) = #(primitiveReducedForms n) := by
@@ -174,9 +191,9 @@ theorem card_pic_intAddMulOrder_eq_card_primitiveReducedForms (hK : Module.finra
     (QuadraticOrder.numberFieldOrder_toSubalgebra (-n) hn4)).trans
       (QuadraticOrder.equivNumberFieldOrderOfSqrt (-n) hn4 _ hfδ hK)).toRingEquiv).toEquiv.symm
 
-/-- **Class numbers of quadratic fields of negative discriminant from reduced forms.** A
-quadratic number field of discriminant `-n` has class number `#(primitiveReducedForms n)`, the
-count for its model `ℚ(√(-n))`. -/
+/-- *Class numbers of quadratic fields of negative discriminant from reduced forms.* A quadratic
+number field of discriminant $`-n` has class number {lean}`#(primitiveReducedForms n)`, the count
+for its model $`\mathbb{Q}(\sqrt{-n})`. -/
 theorem classNumber_eq_card_primitiveReducedForms_of_discr_eq (hK : Module.finrank ℚ K = 2)
     {n : ℕ} (hn : NumberField.discr K = -n) :
     NumberField.classNumber K = #(primitiveReducedForms n) := by
@@ -188,30 +205,30 @@ end Conductor
 
 section Examples
 
-/-- **`ℚ(√(-5))` has class number two**, certified by its two primitive reduced forms
-`x² + 5 y²` and `2 x² + 2 x y + 3 y²` of discriminant `-20`. -/
+/-- *$`\mathbb{Q}(\sqrt{-5})` has class number two*, certified by its two primitive reduced forms
+$`x^2 + 5 y^2` and $`2 x^2 + 2 x y + 3 y^2` of discriminant $`-20`. -/
 theorem classNumber_neg_twenty_eq_two :
     NumberField.classNumber (QuadraticAlgebra ℚ ((-(20 : ℕ) : ℤ) : ℚ) 0) = 2 := by
   rw [classNumber_eq_card_primitiveReducedForms 20
     (by simpa using Multiquadratic.isFundamentalDiscr_neg_twenty)]
   decide +kernel
 
-/-- **`ℚ(√(-15))` has class number two**, certified by its two primitive reduced forms
-`x² + x y + 4 y²` and `2 x² + x y + 2 y²` of discriminant `-15`. -/
+/-- *$`\mathbb{Q}(\sqrt{-15})` has class number two*, certified by its two primitive reduced forms
+$`x^2 + x y + 4 y^2` and $`2 x^2 + x y + 2 y^2` of discriminant $`-15`. -/
 theorem classNumber_neg_fifteen_eq_two :
     NumberField.classNumber (QuadraticAlgebra ℚ ((-(15 : ℕ) : ℤ) : ℚ) 0) = 2 := by
   rw [classNumber_eq_card_primitiveReducedForms 15 (by decide +kernel)]
   decide +kernel
 
-/-- **`ℚ(√(-31))` has class number three**, certified by its three primitive reduced forms
-`x² + x y + 8 y²` and `2 x² ± x y + 4 y²` of discriminant `-31`. -/
+/-- *$`\mathbb{Q}(\sqrt{-31})` has class number three*, certified by its three primitive reduced
+forms $`x^2 + x y + 8 y^2` and $`2 x^2 \pm x y + 4 y^2` of discriminant $`-31`. -/
 theorem classNumber_neg_thirty_one_eq_three :
     NumberField.classNumber (QuadraticAlgebra ℚ ((-(31 : ℕ) : ℤ) : ℚ) 0) = 3 := by
   rw [classNumber_eq_card_primitiveReducedForms 31 (by decide +kernel)]
   decide +kernel
 
-/-- **Unique factorization fails in `ℚ(√(-5))`**: its ring of integers, of class number two, is
-not a unique factorization domain. -/
+/-- *Unique factorization fails in $`\mathbb{Q}(\sqrt{-5})`*: its ring of integers, of class number
+two, is not a unique factorization domain. -/
 theorem not_uniqueFactorizationMonoid_neg_twenty :
     ¬ UniqueFactorizationMonoid (𝓞 (QuadraticAlgebra ℚ ((-(20 : ℕ) : ℤ) : ℚ) 0)) := by
   rw [← NumberField.classNumber_eq_one_iff_uniqueFactorizationMonoid,

@@ -10,47 +10,53 @@ public import Mathlib.NumberTheory.PrimeCounting
 import TauCeti.Analysis.SpecificLimits.ReciprocalSeries
 import TauCeti.NumberTheory.Chebyshev.PrimeTail
 import TauCeti.NumberTheory.SumPrimePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The von Mangoldt function at the higher prime powers
 
-The weights `Λ(n) / n` at the non-prime `n` are supported on the prime powers `p ^ k` with
-`k ≥ 2`, and their sum `∑ₚ ∑_{k ≥ 2} log p / p ^ k = ∑ₚ log p / (p (p - 1))` is finite and at
-most `2 log 4`. This explicit absolute constant bounds the higher-prime-power part of every
-twisted von Mangoldt series on `1 ≤ re s` and separates the prime and von Mangoldt forms of
-Mertens' first theorem.
+The weights $`\Lambda(n) / n` at the non-prime $`n` are supported on the prime powers $`p^k` with
+$`k \ge 2`, and their sum $`\sum_p \sum_{k \ge 2} \log p / p^k = \sum_p \log p / (p (p - 1))` is
+finite and at most $`2 \log 4`. This explicit absolute constant bounds the higher-prime-power part
+of every twisted von Mangoldt series on $`1 \le re s` and separates the prime and von Mangoldt forms
+of Mertens' first theorem.
 
 The real-exponent regrouping argument adapts Mathlib's
-`ArithmeticFunction.vonMangoldt.summable_residueClass_non_primes_div` and its private
-`summable_F''` argument in `Mathlib/NumberTheory/LSeries/PrimesInAP.lean` to `σ > 1/2`.
-Summability at exponent one specializes that result. The explicit bound regroups by the prime base
-(`Nat.sum_Icc_eq_sum_primesLE_sum_Icc_log`), sums each geometric tail to
-`1 / (p (p - 1)) ≤ 2 / p ^ 2`, and applies Chebyshev's reciprocal-square prime tail bound
-(`TauCeti.sum_log_div_sq_le_of_prime`).
+{name}`ArithmeticFunction.vonMangoldt.summable_residueClass_non_primes_div` and its private
+{name (scope := "Mathlib.NumberTheory.LSeries.PrimesInAP")}`ArithmeticFunction.vonMangoldt.summable_F''`
+argument in {module}`Mathlib.NumberTheory.LSeries.PrimesInAP` to $`\sigma > 1/2`. Summability at
+exponent one specializes that result. The explicit bound regroups by the prime base
+({name}`Nat.sum_Icc_eq_sum_primesLE_sum_Icc_log`), sums each geometric tail to
+$`1 / (p (p - 1)) \le 2 / p^2`, and applies Chebyshev's reciprocal-square prime tail bound
+({name}`TauCeti.sum_log_div_sq_le_of_prime`).
 
-The higher-prime-power series is summable for every real exponent `σ > 1/2`, with exact
-geometric expansion `∑ₚ log p / (p ^ σ * (p ^ σ - 1))`. For `σ ≥ 1`, a finite family of
-prime divisors of any level is bounded by the endpoint prime series, uniformly in the level.
+The higher-prime-power series is summable for every real exponent $`\sigma > 1/2`, with exact
+geometric expansion $`\sum_p \log p / (p^\sigma (p^\sigma - 1))`. For $`\sigma \ge 1`, a finite
+family of prime divisors of any level is bounded by the endpoint prime series, uniformly in the
+level.
 
 ## Main results
 
-* `ArithmeticFunction.vonMangoldt.summable_nonprime_div`: `∑ₙ (if n is prime then 0 else Λ(n)) / n`
-  converges by specializing the real-exponent result at one.
-* `ArithmeticFunction.vonMangoldt.summable_nonprime_div_rpow` and
-  `ArithmeticFunction.vonMangoldt.hasSum_prime_log_div_rpow_mul_sub_one`: convergence and the
-  exact geometric expansion for `σ > 1/2`.
-* `Nat.sum_primeFactors_log_div_rpow_mul_sub_one_le`: the level's
-  finite geometric correction is bounded by the endpoint majorant for `σ ≥ 1`.
-* `ArithmeticFunction.vonMangoldt.sum_Icc_nonprime_div_le`: for every `N`, the finite sum over
-  `1 ≤ n ≤ N` is at most `∑_{p ≤ N} log p / (p (p - 1))`.
-* `ArithmeticFunction.vonMangoldt.sum_Icc_nonprime_div_le_two_mul_log_four` and
-  `ArithmeticFunction.vonMangoldt.tsum_nonprime_div_le`: the finite and infinite sums are at most
-  `2 log 4`.
-* `ArithmeticFunction.vonMangoldt.div_mul_log_prime_pow`: at any prime power `p ^ k`,
-  `Λ(p ^ k) / (p ^ k * log (p ^ k)) = (p⁻¹) ^ k / k`.
-* `ArithmeticFunction.vonMangoldt.div_log_prime_pow` and
-  `ArithmeticFunction.vonMangoldt.div_log_le_one`: `Λ(p ^ k) / log (p ^ k) = 1 / k`, so
-  `0 ≤ Λ(n) / log n ≤ 1`.
+* {forward}`ArithmeticFunction.vonMangoldt.summable_nonprime_div`:
+  $`\sum_n (\text{if } n \text{ is prime then } 0 \text{ else } \Lambda(n)) / n` converges by
+  specializing the real-exponent result at one.
+* {forward}`ArithmeticFunction.vonMangoldt.summable_nonprime_div_rpow` and
+  {forward}`ArithmeticFunction.vonMangoldt.hasSum_prime_log_div_rpow_mul_sub_one`: convergence and
+  the exact geometric expansion for $`\sigma > 1/2`.
+* {forward}`Nat.sum_primeFactors_log_div_rpow_mul_sub_one_le`: the level's
+  finite geometric correction is bounded by the endpoint majorant for $`\sigma \ge 1`.
+* {forward}`ArithmeticFunction.vonMangoldt.sum_Icc_nonprime_div_le`: for every $`N`, the finite sum
+  over $`1 \le n \le N` is at most $`\sum_{p \le N} \log p / (p (p - 1))`.
+* {forward}`ArithmeticFunction.vonMangoldt.sum_Icc_nonprime_div_le_two_mul_log_four` and
+  {forward}`ArithmeticFunction.vonMangoldt.tsum_nonprime_div_le`: the finite and infinite sums are
+  at most $`2 \log 4`.
+* {forward}`ArithmeticFunction.vonMangoldt.div_mul_log_prime_pow`: at any prime power $`p^k`,
+  $`\Lambda(p^k) / (p^k \cdot \log (p^k)) = (p^{-1})^k / k`.
+* {forward}`ArithmeticFunction.vonMangoldt.div_log_prime_pow` and
+  {forward}`ArithmeticFunction.vonMangoldt.div_log_le_one`: $`\Lambda(p^k) / \log (p^k) = 1 / k`, so
+  $`0 \le \Lambda(n) / \log n \le 1`.
 -/
 
 public section
@@ -115,10 +121,11 @@ private theorem hasSum_nonprime_prime_pow_div_rpow (p : Nat.Primes) {σ : ℝ} (
     Nat.cast_pow, ← Real.rpow_pow_comm p.val.cast_nonneg σ (k + 2)]
   simp only [div_eq_mul_inv, pow_add, mul_inv, inv_pow]
 
-/-- The nonprime von Mangoldt series is summable for every real exponent greater than one half.
-The prime-power regrouping adapts Mathlib's
-`ArithmeticFunction.vonMangoldt.summable_residueClass_non_primes_div` and the private
-`summable_F''` argument in `Mathlib/NumberTheory/LSeries/PrimesInAP.lean`. -/
+/-- The nonprime von Mangoldt series is summable for every real exponent greater than one half. The
+prime-power regrouping adapts Mathlib's
+{name}`ArithmeticFunction.vonMangoldt.summable_residueClass_non_primes_div` and the private
+{name (scope := "Mathlib.NumberTheory.LSeries.PrimesInAP")}`ArithmeticFunction.vonMangoldt.summable_F''`
+argument in {module}`Mathlib.NumberTheory.LSeries.PrimesInAP`. -/
 theorem summable_nonprime_div_rpow {σ : ℝ} (hσ : 1 / 2 < σ) :
     Summable fun n : ℕ ↦ (if n.Prime then 0 else vonMangoldt n) / (n : ℝ) ^ σ := by
   let f (n : ℕ) : ℝ := (if n.Prime then 0 else vonMangoldt n) / (n : ℝ) ^ σ
@@ -149,7 +156,7 @@ theorem summable_nonprime_div_rpow {σ : ℝ} (hσ : 1 / 2 < σ) :
     | succ k => exact False.elim (hn ⟨(⟨p, Nat.prime_iff.mpr hprime⟩, k), heq⟩)
   · simp only [f, vonMangoldt_eq_zero_iff.mpr hpp, ite_self, zero_div]
 
-/-- The von Mangoldt weights at non-primes divided by `n` are summable, as the exponent-one
+/-- The von Mangoldt weights at non-primes divided by $`n` are summable, as the exponent-one
 case of convergence for every exponent greater than one half. -/
 theorem summable_nonprime_div :
     Summable fun n : ℕ ↦ (if n.Prime then 0 else vonMangoldt n) / n := by
@@ -211,8 +218,8 @@ theorem _root_.Nat.sum_primeFactors_log_div_rpow_mul_sub_one_le (N : ℕ) {σ : 
         (N.primeFactors.subtype Nat.Prime : Finset Nat.Primes)
         (fun p _ ↦ hnonneg p) hg.summable.hasSum
 
-/-- Regrouping by the prime base bounds the non-prime von Mangoldt sum up to `N` by the
-prime-indexed geometric majorant `∑_{p ≤ N} log p / (p (p - 1))`. -/
+/-- Regrouping by the prime base bounds the non-prime von Mangoldt sum up to {lean}`N` by the
+prime-indexed geometric majorant $`\sum_{p \le N} \log p / (p (p - 1))`. -/
 theorem sum_Icc_nonprime_div_le (N : ℕ) :
     ∑ n ∈ Icc 1 N, (if n.Prime then 0 else vonMangoldt n) / n ≤
       ∑ p ∈ Nat.primesLE N, Real.log p / ((p : ℝ) * ((p : ℝ) - 1)) := by
@@ -240,7 +247,8 @@ theorem sum_Icc_nonprime_div_le (N : ℕ) :
         mul_le_mul_of_nonneg_left (TauCeti.sum_Icc_inv_pow_le hp_prime.ne_one (p.log N)) hlog
     _ = Real.log p / ((p : ℝ) * ((p : ℝ) - 1)) := mul_one_div _ _
 
-/-- For every `N`, the finite sum of `Λ(n) / n` over non-prime `1 ≤ n ≤ N` is at most `2 log 4`. -/
+/-- For every {lean}`N`, the finite sum of $`\Lambda(n) / n` over non-prime $`1 \le n \le N` is at
+most $`2 \log 4`. -/
 theorem sum_Icc_nonprime_div_le_two_mul_log_four (N : ℕ) :
     ∑ n ∈ Icc 1 N, (if n.Prime then 0 else vonMangoldt n) / n ≤ 2 * Real.log 4 := by
   calc ∑ n ∈ Icc 1 N, (if n.Prime then 0 else vonMangoldt n) / n
@@ -262,7 +270,9 @@ theorem sum_Icc_nonprime_div_le_two_mul_log_four (N : ℕ) :
           (fun p hp ↦ mod_cast (Nat.prime_of_mem_primesLE hp).two_le)
     _ = 2 * Real.log 4 := by ring
 
-/-- The infinite sum of `Λ(n) / n` over all non-prime `n : ℕ` is at most `2 log 4`. -/
+/-- The infinite sum of $`\Lambda(n) / n` over all non-prime $`n : \mathbb{N}` is at most
+$`2 \log 4`.
+-/
 theorem tsum_nonprime_div_le :
     (∑' n : ℕ, (if n.Prime then 0 else vonMangoldt n) / n) ≤ 2 * Real.log 4 := by
   refine summable_nonprime_div.tsum_le_of_sum_le fun s ↦ ?_
@@ -273,8 +283,8 @@ theorem tsum_nonprime_div_le :
   exact mem_Icc.mpr ⟨Nat.one_le_iff_ne_zero.mpr (ne_of_mem_erase hn),
     le_sup (f := id) (mem_of_mem_erase hn)⟩
 
-/-- At any prime power `p ^ k` (including `k = 0`, where both sides vanish by division by zero),
-`Λ(p ^ k) / (p ^ k * log (p ^ k)) = (p⁻¹) ^ k / k`. -/
+/-- At any prime power $`p^k` (including $`k = 0`, where both sides vanish by division by zero),
+$`\Lambda(p^k) / (p^k \cdot \log (p^k)) = (p^{-1})^k / k`. -/
 theorem div_mul_log_prime_pow {p : ℕ} (hp : p.Prime) (k : ℕ) :
     vonMangoldt (p ^ k) / (((p ^ k : ℕ) : ℝ) * Real.log ((p ^ k : ℕ) : ℝ)) =
       ((p : ℝ)⁻¹) ^ k / (k : ℝ) := by
@@ -286,8 +296,8 @@ theorem div_mul_log_prime_pow {p : ℕ} (hp : p.Prime) (k : ℕ) :
   rw [vonMangoldt_apply_pow hk, vonMangoldt_apply_prime hp, Nat.cast_pow, Real.log_pow, inv_pow]
   field_simp
 
-/-- At any prime power `p ^ k`, `Λ(p ^ k) / log (p ^ k) = 1 / k` (for `k = 0` both sides vanish,
-the right side by division by zero): the weight of `p ^ k` in Riemann's prime count. -/
+/-- At any prime power $`p^k`, $`\Lambda(p^k) / \log (p^k) = 1 / k` (for $`k = 0` both sides vanish,
+the right side by division by zero): the weight of $`p^k` in Riemann's prime count. -/
 theorem div_log_prime_pow {p : ℕ} (hp : p.Prime) (k : ℕ) :
     vonMangoldt (p ^ k) / Real.log ((p ^ k : ℕ) : ℝ) = 1 / (k : ℝ) := by
   rcases eq_or_ne k 0 with rfl | hk
@@ -299,7 +309,7 @@ theorem div_log_prime_pow {p : ℕ} (hp : p.Prime) (k : ℕ) :
 theorem div_log_nonneg (n : ℕ) : 0 ≤ vonMangoldt n / Real.log n :=
   div_nonneg vonMangoldt_nonneg (Real.log_natCast_nonneg n)
 
-/-- `Λ(n) / log n ≤ 1` for every `n`. -/
+/-- $`\Lambda(n) / \log n \le 1` for every {lean}`n`. -/
 theorem div_log_le_one (n : ℕ) : vonMangoldt n / Real.log n ≤ 1 := by
   rcases (Real.log_natCast_nonneg n).eq_or_lt with h | h
   · rw [← h, div_zero]

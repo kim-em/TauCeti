@@ -9,49 +9,58 @@ public import TauCeti.NumberTheory.Chebotarev.FrobeniusPrimeSet
 import TauCeti.NumberTheory.NumberField.Frobenius.FiberCount
 import TauCeti.RingTheory.DedekindDomain.PrimesAbove
 public import TauCeti.NumberTheory.NumberField.Frobenius.FixedField.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius fibers over cyclic fixed fields
 
-Let `L / K` be a finite Galois extension, let `C` be a conjugacy class in `Gal(L/K)`, and choose
-`sigma` in `C`.  Put `E = L ^ <sigma>`.  This file counts the primes of `E` over a prime in the
-Frobenius class `C` whose relative Frobenius in `L / E` is the automorphism induced by `sigma`:
+Let $`L / K` be a finite Galois extension, let $`C` be a conjugacy class in
+$`\operatorname{Gal}(L/K)`, and choose $`\sigma` in $`C`. Put $`E = L^{\langle\sigma\rangle}`. This
+file counts the primes of $`E` over a prime in the Frobenius class $`C` whose relative Frobenius in
+$`L / E` is the automorphism induced by $`\sigma`:
 
-```text
+```
 #G / (#C * orderOf sigma).
 ```
 
-Contraction identifies these primes with the primes of `L` at which `sigma` itself is an
-arithmetic Frobenius.  The count is proved for any `tau` in `Gal(L/E)` that lies in `C` when read
-over `K`, among the primes of `E` of residue degree one over `K`: the primes of `L` above `p` at
-which `tau` is the arithmetic Frobenius form one orbit under the centralizer of `tau`, and since
-`Gal(L/E)` is abelian of order `orderOf sigma`, each of their contractions to `E` lies below
-`orderOf sigma / orderOf tau` of them.  For `tau = sigma` the residue-degree condition is
-automatic.  The resulting count is the fixed-field multiplicity used when transferring prime
-sums and densities between `E` and `K`.
+Contraction identifies these primes with the primes of $`L` at which $`\sigma` itself is an
+arithmetic Frobenius. The count is proved for any $`\tau` in $`\operatorname{Gal}(L/E)` that lies in
+$`C` when read over $`K`, among the primes of $`E` of residue degree one over $`K`: the primes of
+$`L` above $`p` at which $`\tau` is the arithmetic Frobenius form one orbit under the centralizer of
+$`\tau`, and since $`\operatorname{Gal}(L/E)` is abelian of order $`\operatorname{orderOf}(\sigma)`,
+each of their contractions to $`E` lies below
+$`\operatorname{orderOf}(\sigma) / \operatorname{orderOf}(\tau)` of them. For $`\tau = \sigma` the
+residue-degree condition is automatic. The resulting count is the fixed-field multiplicity used when
+transferring prime sums and densities between $`E` and $`K`.
 
 ## Main results
 
-* `NumberField.Chebotarev.fixedField_frobenius_fiber_eq_image`: contraction identifies the
+* {forward}`NumberField.Chebotarev.fixedField_frobenius_fiber_eq_image`: contraction identifies the
   relative fiber with the image of the corresponding absolute Frobenius fiber.
-* `NumberField.Chebotarev.inertiaDeg_eq_one_iff_under_mem_frobeniusPrimeSet`: away from the
-  ramified primes, a prime of the relative fiber has residue degree one over `K` exactly when the
-  prime below it lies in the Frobenius fiber of `sigma`.
-* `NumberField.Chebotarev.fixedField_frobenius_fiber_card`: the exact cardinality of the relative
-  Frobenius fiber over one prime of `K`.
-* `NumberField.Chebotarev.fixedField_frobenius_fiber_inertiaDeg_eq_one_card_mul`: the same count
-  for the residue-degree-one primes whose relative Frobenius is any given element of `⟨sigma⟩`.
-* `NumberField.Chebotarev.fixedField_frobenius_pow_fiber_card`: the powered fibre count, of the
-  residue-degree-one primes whose relative Frobenius has `m`-th power `sigma`.
+* {forward}`NumberField.Chebotarev.inertiaDeg_eq_one_iff_under_mem_frobeniusPrimeSet`: away from the
+  ramified primes, a prime of the relative fiber has residue degree one over $`K` exactly when the
+  prime below it lies in the Frobenius fiber of $`\sigma`.
+* {forward}`NumberField.Chebotarev.fixedField_frobenius_fiber_card`: the exact cardinality of the
+  relative Frobenius fiber over one prime of $`K`.
+* {forward}`NumberField.Chebotarev.fixedField_frobenius_fiber_inertiaDeg_eq_one_card_mul`: the same
+  count for the residue-degree-one primes whose relative Frobenius is any given element of
+  $`\langle\sigma\rangle`.
+* {forward}`NumberField.Chebotarev.fixedField_frobenius_pow_fiber_card`: the powered fibre count, of
+  the residue-degree-one primes whose relative Frobenius has $`m`-th power $`\sigma`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, Section 9.
-* R. Sharifi, *Algebraic Number Theory*, Theorem 7.2.2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, Section 9.
+* R. Sharifi, _Algebraic Number Theory_, Theorem 7.2.2.
 * C. Birkbeck and R. Brasca,
-  [*Chebotarev density*](https://github.com/CBirkbeck/chebotarev-density),
-  `CebotarevDensity/FixedFieldDensity.lean` at commit
-  `55a89985d47a3befcf6069aca1da250ff088b5c7` (Apache-2.0).
+  [_Chebotarev density_](https://github.com/CBirkbeck/chebotarev-density),
+  [CebotarevDensity/FixedFieldDensity.lean][FixedFieldDensity] at commit
+  [55a89985d47a3befcf6069aca1da250ff088b5c7][chebotarevdensity-55a8998] (Apache-2.0).
+
+[FixedFieldDensity]: https://github.com/CBirkbeck/chebotarev-density/blob/55a89985d47a3befcf6069aca1da250ff088b5c7/CebotarevDensity/FixedFieldDensity.lean
+[chebotarevdensity-55a8998]: https://github.com/CBirkbeck/chebotarev-density/tree/55a89985d47a3befcf6069aca1da250ff088b5c7
 -/
 
 public section
@@ -101,9 +110,9 @@ private theorem isArithFrobAt_of_fixedField_isArithFrobAt
   rw [AlgEquiv.restrictScalars_toFixedFieldAlgEquiv] at habs
   exact habs
 
-/-- **The forward inclusion.** A prime of the fixed field lying over `p`, whose relative Artin
-class is represented by `sigma.toFixedFieldAlgEquiv`, is the contraction of a prime of `L` that
-lies over `p` and at which `sigma` is the arithmetic Frobenius. -/
+/-- *The forward inclusion.* A prime of the fixed field lying over {lean}`p`, whose relative Artin
+class is represented by {lean}`sigma.toFixedFieldAlgEquiv`, is the contraction of a prime of
+{lean}`L` that lies over {lean}`p` and at which {lean}`sigma` is the arithmetic Frobenius. -/
 private theorem exists_under_eq_and_isArithFrobAt
     (sigma : L ≃ₐ[K] L) (p : HeightOneSpectrum (𝓞 K))
     (hp : p ∈ frobeniusPrimeSet K L (ConjClasses.mk sigma))
@@ -134,9 +143,10 @@ private theorem exists_under_eq_and_isArithFrobAt
     exact ⟨Q', ⟨hQK, habs⟩, hQE⟩
 
 omit [NumberField K] [NumberField L] [IsGalois K L] in
-/-- **Unramifiedness passes down to the fixed field.** Suppose every prime of `𝓞 L` over `p` is
-unramified over `𝓞 K`, and `Q` lies over `p`. Then a prime of `𝓞 L` over the fixed-field prime
-beneath `Q` also lies over `p`, so it is unramified over the fixed field by restriction. -/
+/-- *Unramifiedness passes down to the fixed field.* Suppose every prime of {lean}`𝓞 L` over
+{lean}`p` is unramified over {lean}`𝓞 K`, and {lean}`Q` lies over {lean}`p`. Then a prime of
+{lean}`𝓞 L` over the fixed-field prime beneath {lean}`Q` also lies over {lean}`p`, so it is
+unramified over the fixed field by restriction. -/
 private theorem isUnramifiedAt_fixedField_of_under_eq
     (sigma : L ≃ₐ[K] L) (p : HeightOneSpectrum (𝓞 K))
     (hur : ∀ (R : Ideal (𝓞 L)) [R.IsPrime] [R.LiesOver p.asIdeal],
@@ -160,10 +170,10 @@ private theorem isUnramifiedAt_fixedField_of_under_eq
   have : R.LiesOver p.asIdeal := ⟨hover.symm⟩
   exact Algebra.IsUnramifiedAt.of_restrictScalars (𝓞 K) R
 
-/-- **Contraction identifies the fixed-field and absolute Frobenius fibers.** Over a prime `p`
-with Artin class represented by `sigma`, contraction from `L` to `L ^ <sigma>` carries exactly the
-primes whose absolute Frobenius is `sigma` onto the primes whose relative Artin class is represented
-by `sigma.toFixedFieldAlgEquiv`. -/
+/-- *Contraction identifies the fixed-field and absolute Frobenius fibers.* Over a prime {lean}`p`
+with Artin class represented by {lean}`sigma`, contraction from {lean}`L` to
+$`L^{\langle\sigma\rangle}` carries exactly the primes whose absolute Frobenius is {lean}`sigma`
+onto the primes whose relative Artin class is represented by {lean}`sigma.toFixedFieldAlgEquiv`. -/
 theorem fixedField_frobenius_fiber_eq_image
     (sigma : L ≃ₐ[K] L) (p : HeightOneSpectrum (𝓞 K))
     (hp : p ∈ frobeniusPrimeSet K L (ConjClasses.mk sigma)) :
@@ -197,22 +207,25 @@ theorem fixedField_frobenius_fiber_eq_image
     exact (HeightOneSpectrum.under_under
       (𝓞 ↥(fixedField (Subgroup.zpowers sigma))) Q).trans hQp
 
-/-- **Residue degree one detects the absolute Frobenius class below a relative fiber.** Let `P`
-be a prime of `L ^ <sigma>` whose relative Artin class in `L / L ^ <sigma>` is represented by
-`sigma.toFixedFieldAlgEquiv`, and suppose that the prime of `K` below `P` is unramified in `L`.
-Then `P` has residue degree one over `K` exactly when the prime below it has Artin class `[sigma]`.
+/-- *Residue degree one detects the absolute Frobenius class below a relative fiber.* Let {lean}`P`
+be a prime of $`L^{\langle\sigma\rangle}` whose relative Artin class in
+$`L / L^{\langle\sigma\rangle}` is represented by {lean}`sigma.toFixedFieldAlgEquiv`, and suppose
+that the prime of {lean}`K` below {lean}`P` is unramified in {lean}`L`. Then {lean}`P` has residue
+degree one over {lean}`K` exactly when the prime below it has Artin class {lean}`[sigma]`.
 
-Membership of `P` in the relative fiber does not by itself fix the class below.  If `L / K` is
-cyclic of degree four with generator `g` and `sigma = g ^ 2`, a prime of `K` with Frobenius `g` is
-inert in `L ^ <g ^ 2>`, and the prime above it has relative Frobenius `g ^ 2`.
+Membership of {lean}`P` in the relative fiber does not by itself fix the class below. If $`L / K` is
+cyclic of degree four with generator $`g` and $`\sigma = g^2`, a prime of {lean}`K` with Frobenius
+$`g` is inert in $`L^{\langle g^2\rangle}`, and the prime above it has relative Frobenius $`g^2`.
 
-The unramifiedness hypothesis cannot be dropped.  For `K = ℚ`, `L = ℚ(∛2, ζ₃)` and `sigma` a
-transposition, the prime `𝔓` of `ℚ(∛2)` above `2` has residue degree one and relative Frobenius
-`sigma`, although `2` ramifies in `L` and so has no Artin class.
+The unramifiedness hypothesis cannot be dropped. For $`K = \mathbb{Q}`,
+$`L = \mathbb{Q}(\sqrt[3]{2}, \zeta_3)` and {lean}`sigma` a transposition, the prime $`\mathfrak{P}`
+of $`\mathbb{Q}(\sqrt[3]{2})` above $`2` has residue degree one and relative Frobenius
+{lean}`sigma`, although $`2` ramifies in {lean}`L` and so has no Artin class.
 
-Conversely, a prime of `K` in the class of `sigma` can have primes of residue degree one above it
-whose relative Frobenius is another generator of `<sigma>`; `fixedField_frobenius_fiber_card`
-counts those whose relative Frobenius is `sigma`. -/
+Conversely, a prime of {lean}`K` in the class of {lean}`sigma` can have primes of residue degree one
+above it whose relative Frobenius is another generator of $`\langle\sigma\rangle`;
+{forward}`fixedField_frobenius_fiber_card` counts those whose relative Frobenius is {lean}`sigma`.
+-/
 theorem inertiaDeg_eq_one_iff_under_mem_frobeniusPrimeSet (sigma : L ≃ₐ[K] L)
     {P : HeightOneSpectrum (𝓞 ↥(fixedField (Subgroup.zpowers sigma)))}
     (hP : P ∈ frobeniusPrimeSet ↥(fixedField (Subgroup.zpowers sigma)) L
@@ -241,13 +254,14 @@ theorem inertiaDeg_eq_one_iff_under_mem_frobeniusPrimeSet (sigma : L ≃ₐ[K] L
     rw [← hQE]
     exact Ideal.inertiaDeg_under_fixedField_eq_one_of_isArithFrobAt Q.val habs
 
-/-! ### Residue-degree-one fibres of the elements of `⟨σ⟩` -/
+/-! ### Residue-degree-one fibres of the elements of $`\langle\sigma\rangle` -/
 
 omit [IsGalois K L] in
-/-- **The relative Frobenius fibre above one prime of the fixed field.** `Gal(L / L ^ ⟨σ⟩)` is
-abelian of order `orderOf σ`, so the centralizer of `τ` is the whole group, and the primes of `L`
-above a prime `P` of `L ^ ⟨σ⟩` in the fibre of `τ` at which `τ` is the arithmetic Frobenius number
-`orderOf σ / orderOf τ`. -/
+/-- *The relative Frobenius fibre above one prime of the fixed field.*
+$`\operatorname{Gal}(L / L^{\langle\sigma\rangle})` is abelian of order {lean}`orderOf σ`, so the
+centralizer of {lean}`τ` is the whole group, and the primes of {lean}`L` above a prime {lean}`P` of
+$`L^{\langle\sigma\rangle}` in the fibre of {lean}`τ` at which {lean}`τ` is the arithmetic Frobenius
+number {lean}`orderOf σ / orderOf τ`. -/
 private theorem card_fixedField_frobenius_fiber_mul_orderOf (σ : L ≃ₐ[K] L)
     (τ : L ≃ₐ[↥(fixedField (Subgroup.zpowers σ))] L)
     {P : HeightOneSpectrum (𝓞 ↥(fixedField (Subgroup.zpowers σ)))}
@@ -266,8 +280,9 @@ private theorem card_fixedField_frobenius_fiber_mul_orderOf (σ : L ≃ₐ[K] L)
     Ideal.frobenius_fiber_card_mul_orderOf_eq_card_centralizer P.asIdeal R0.val hR0, hcent,
     Subgroup.card_top, AlgEquiv.card_algEquiv_fixedField_zpowers]
 
-/-- Below a prime `Q` of `L` over `p` at which `τ`, read over `K`, is an arithmetic Frobenius lies a
-prime of `E = L ^ ⟨σ⟩` in the Frobenius set of the class of `τ`. -/
+/-- Below a prime {lean}`Q` of {lean}`L` over {lean}`p` at which {lean}`τ`, read over {lean}`K`, is
+an arithmetic Frobenius lies a prime of $`E = L^{\langle\sigma\rangle}` in the Frobenius set of the
+class of {lean}`τ`. -/
 private theorem under_mem_frobeniusPrimeSet_fixedField (σ : L ≃ₐ[K] L)
     (τ : L ≃ₐ[↥(fixedField (Subgroup.zpowers σ))] L) (p : HeightOneSpectrum (𝓞 K))
     (hur : ∀ (R : Ideal (𝓞 L)) [R.IsPrime] [R.LiesOver p.asIdeal],
@@ -281,9 +296,10 @@ private theorem under_mem_frobeniusPrimeSet_fixedField (σ : L ≃ₐ[K] L)
     (fun R _ _ ↦ isUnramifiedAt_fixedField_of_under_eq σ p hur Q hQp R) Q.asIdeal
     (Ideal.inertiaDeg_under_eq_one_and_isArithFrobAt_fixedField Q.asIdeal σ τ hQ).2
 
-/-- The primes of `L` above `p` at which `τ`, read over `K`, is an arithmetic Frobenius and which
-lie over a residue-degree-one prime `P` of `E = L ^ ⟨σ⟩` in the relative fibre of `τ` number
-`orderOf σ / orderOf τ`. -/
+/-- The primes of {lean}`L` above {lean}`p` at which {lean}`τ`, read over {lean}`K`, is an
+arithmetic Frobenius and which lie over a residue-degree-one prime {lean}`P` of
+$`E = L^{\langle\sigma\rangle}` in the relative fibre of {lean}`τ` number
+{lean}`orderOf σ / orderOf τ`. -/
 private theorem card_fiber_under_fixedField_mul_orderOf (σ : L ≃ₐ[K] L)
     (τ : L ≃ₐ[↥(fixedField (Subgroup.zpowers σ))] L) (p : HeightOneSpectrum (𝓞 K))
     (hur : ∀ (R : Ideal (𝓞 L)) [R.IsPrime] [R.LiesOver p.asIdeal],
@@ -325,14 +341,16 @@ private theorem card_fiber_under_fixedField_mul_orderOf (σ : L ≃ₐ[K] L)
   exact card_fixedField_frobenius_fiber_mul_orderOf σ τ hP
 
 -- The orbit count follows Birkbeck--Brasca, `CebotarevDensity/FixedFieldDensity.lean`.
-/-- **The residue-degree-one fibre of one element of `⟨σ⟩`, counted.** Let `p` be a prime of `K`
-with Artin class `C`, and let `τ` be an automorphism of `L` over `E = L ^ ⟨σ⟩` that, read over
-`K`, lies in `C`. Then the primes `P` of `E` above `p` with residue degree one over `K` and
-relative Frobenius `τ` in `L / E` number `#Gal(L/K) / (#C * orderOf σ)`; this is stated
+/-- *The residue-degree-one fibre of one element of $`\langle\sigma\rangle`, counted.* Let {lean}`p`
+be a prime of {lean}`K` with Artin class {lean}`C`, and let {lean}`τ` be an automorphism of
+{lean}`L` over $`E = L^{\langle\sigma\rangle}` that, read over {lean}`K`, lies in {lean}`C`. Then
+the primes $`P` of $`E` above {lean}`p` with residue degree one over {lean}`K` and relative
+Frobenius {lean}`τ` in $`L / E` number
+$`\#\operatorname{Gal}(L/K) / (\#C \cdot \operatorname{orderOf}(\sigma))`; this is stated
 division-free.
 
-For `τ = σ.toFixedFieldAlgEquiv` the residue-degree condition is automatic, and the quotient form
-is `fixedField_frobenius_fiber_card`. -/
+For {lean}`τ = σ.toFixedFieldAlgEquiv` the residue-degree condition is automatic, and the quotient
+form is {forward}`fixedField_frobenius_fiber_card`. -/
 theorem fixedField_frobenius_fiber_inertiaDeg_eq_one_card_mul
     (C : ConjClasses (L ≃ₐ[K] L)) (σ : L ≃ₐ[K] L)
     (τ : L ≃ₐ[↥(fixedField (Subgroup.zpowers σ))] L)
@@ -395,16 +413,16 @@ theorem fixedField_frobenius_fiber_inertiaDeg_eq_one_card_mul
   rw [← hclass, ← hU, hsum]
   ring
 
-/-- **The fixed-field Frobenius fiber count.** Let `sigma` represent the conjugacy class `C`, and
-let `p` be an unramified prime with Artin class `C`.  The number of primes of
-`L ^ <sigma>` above `p` whose relative Artin class in `L / L ^ <sigma>` is represented by
-`sigma.toFixedFieldAlgEquiv` is
+/-- *The fixed-field Frobenius fiber count.* Let {lean}`sigma` represent the conjugacy class
+{lean}`C`, and let {lean}`p` be an unramified prime with Artin class {lean}`C`. The number of primes
+of $`L^{\langle\sigma\rangle}` above {lean}`p` whose relative Artin class in
+$`L / L^{\langle\sigma\rangle}` is represented by {lean}`sigma.toFixedFieldAlgEquiv` is
 
-```text
+```
 #Gal(L/K) / (#C * orderOf sigma).
 ```
 
-The division is exact by `ConjClasses.card_carrier_mul_orderOf_dvd`. -/
+The division is exact by {name}`ConjClasses.card_carrier_mul_orderOf_dvd`. -/
 theorem fixedField_frobenius_fiber_card
     (C : ConjClasses (L ≃ₐ[K] L)) (sigma : L ≃ₐ[K] L) (hsigma : sigma ∈ C.carrier)
     (p : HeightOneSpectrum (𝓞 K)) (hp : p ∈ frobeniusPrimeSet K L C) :
@@ -438,9 +456,10 @@ theorem fixedField_frobenius_fiber_card
 
 /-! ### Powered fibres -/
 
-/-- The residue-degree-one primes of `L ^ ⟨σ⟩` over `p` whose relative Frobenius is an `m`-th root
-of `σ` are the disjoint union, over the `m`-th roots `τ` of `σ` that lie in `C` when read over `K`,
-of the residue-degree-one primes of the relative fibre of `τ`. -/
+/-- The residue-degree-one primes of $`L^{\langle\sigma\rangle}` over {lean}`p` whose relative
+Frobenius is an {lean}`m`-th root of {lean}`σ` are the disjoint union, over the {lean}`m`-th roots
+$`\tau` of {lean}`σ` that lie in {lean}`C` when read over {lean}`K`, of the residue-degree-one
+primes of the relative fibre of $`\tau`. -/
 private theorem card_sigma_fixedField_pow_eq (C : ConjClasses (L ≃ₐ[K] L)) (σ : L ≃ₐ[K] L)
     (m : ℕ) (p : HeightOneSpectrum (𝓞 K)) (hp : p ∈ frobeniusPrimeSet K L C) :
     Nat.card (Σ τ : {τ : L ≃ₐ[↥(fixedField (Subgroup.zpowers σ))] L //
@@ -486,25 +505,27 @@ private theorem card_sigma_fixedField_pow_eq (C : ConjClasses (L ≃ₐ[K] L)) (
       exact (artinSymbol_eq_mk_of_isArithFrobAt p.asIdeal hur R.val _ habs).symm
     exact ⟨⟨⟨τ, hτm, ConjClasses.mem_carrier_iff_mk_eq.mpr hmk⟩, ⟨P, hPp, hPdeg, hPτ⟩⟩, rfl⟩
 
-/-- **The powered fibre count of the fixed-field contraction.** Let `p` be a prime of `K` with
-Artin class `C`, let `σ ∈ Gal(L/K)` and `E = L ^ ⟨σ⟩`, and let `m` be a natural number. The primes
-`P` of `E` above `p` of residue degree one over `K` whose relative Frobenius `Frob_{L/E}(P)`
-satisfies `Frob_{L/E}(P) ^ m = σ` number
+/-- *The powered fibre count of the fixed-field contraction.* Let {lean}`p` be a prime of {lean}`K`
+with Artin class {lean}`C`, let $`\sigma \in \operatorname{Gal}(L/K)` and
+$`E = L^{\langle\sigma\rangle}`, and let {lean}`m` be a natural number. The primes $`P` of $`E`
+above {lean}`p` of residue degree one over {lean}`K` whose relative Frobenius
+$`\operatorname{Frob}_{L/E}(P)` satisfies $`\operatorname{Frob}_{L/E}(P)^m = \sigma` number
 
-```text
+```
 #{w ∈ C ∩ ⟨σ⟩ | w ^ m = σ} * #Gal(L/K) / (#C * orderOf σ).
 ```
 
-This is stated division-free; `fixedField_frobenius_pow_fiber_card` is the quotient form.
+This is stated division-free; {forward}`fixedField_frobenius_pow_fiber_card` is the quotient form.
 
-For `m ≥ 2` the count is supported on the classes `C` containing an `m`-th root of `σ` in `⟨σ⟩`,
-which in general are not the class of `σ`: in a cyclic extension of degree five with generator
-`g`, a prime with Frobenius `g ^ 3` contributes to the fibre of `g` at `m = 2`, since
-`(g ^ 3) ^ 2 = g`. This is why the `ψ`-transfer of the Chebotarev density theorem goes through
-`ϑ`, with the prime powers removed on both sides first.
+For $`m \ge 2` the count is supported on the classes {lean}`C` containing an {lean}`m`-th root of
+{lean}`σ` in $`\langle\sigma\rangle`, which in general are not the class of {lean}`σ`: in a cyclic
+extension of degree five with generator $`g`, a prime with Frobenius $`g^3` contributes to the fibre
+of $`g` at $`m = 2`, since $`(g^3)^2 = g`. This is why the $`\psi`-transfer of the Chebotarev
+density theorem goes through $`\vartheta`, with the prime powers removed on both sides first.
 
-The relative Galois group `Gal(L/E)` is cyclic, so the relative Frobenius of `P` is a single
-element, recorded as the `τ` with `P ∈ frobeniusPrimeSet E L [τ]`. -/
+The relative Galois group $`\operatorname{Gal}(L/E)` is cyclic, so the relative Frobenius of $`P` is
+a single element, recorded as the $`\tau` with $`P` lies in {name}`frobeniusPrimeSet` applied to
+$`E`, $`L` and the class $`[\tau]`. -/
 theorem fixedField_frobenius_pow_fiber_card_mul
     (C : ConjClasses (L ≃ₐ[K] L)) (σ : L ≃ₐ[K] L) (m : ℕ)
     (p : HeightOneSpectrum (𝓞 K)) (hp : p ∈ frobeniusPrimeSet K L C) :
@@ -534,10 +555,12 @@ theorem fixedField_frobenius_pow_fiber_card_mul
     Finset.sum_congr rfl fun τ _ ↦ hS τ, Finset.sum_const, Finset.card_univ,
     ← Nat.card_eq_fintype_card, σ.card_fixedField_pow_roots C.carrier m, smul_eq_mul]
 
-/-- **The powered fibre count, as a quotient.** The number of primes of `L ^ ⟨σ⟩` above `p`, of
-residue degree one over `K`, whose relative Frobenius has `m`-th power `σ`, is
-`#{w ∈ C ∩ ⟨σ⟩ | w ^ m = σ} * #Gal(L/K) / (#C * orderOf σ)` for the Artin class `C` of `p`. The
-division is exact by `fixedField_frobenius_pow_fiber_card_mul`. -/
+/-- *The powered fibre count, as a quotient.* The number of primes of $`L^{\langle\sigma\rangle}`
+above {lean}`p`, of residue degree one over {lean}`K`, whose relative Frobenius has {lean}`m`-th
+power {lean}`σ`, is
+$`\#\{w \in C \cap \langle\sigma\rangle \mid w^m = \sigma\} \cdot \#\operatorname{Gal}(L/K) / (\#C \cdot \operatorname{orderOf}(\sigma))`
+for the Artin class {lean}`C` of {lean}`p`. The division is exact by
+{name}`fixedField_frobenius_pow_fiber_card_mul`. -/
 theorem fixedField_frobenius_pow_fiber_card
     (C : ConjClasses (L ≃ₐ[K] L)) (σ : L ≃ₐ[K] L) (m : ℕ)
     (p : HeightOneSpectrum (𝓞 K)) (hp : p ∈ frobeniusPrimeSet K L C) :

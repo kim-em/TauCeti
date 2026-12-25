@@ -7,30 +7,37 @@ module
 
 public import TauCeti.NoncommutativeGeometry.SmoothTorus.Derivation
 public import TauCeti.RingTheory.Connection.Right.CurvatureTrace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curvature of connections on projective modules over the smooth noncommutative torus
 
-A connection on a finite projective right module over `𝒜_θ` is a pair of covariant derivatives
-`∇₁, ∇₂` along the basic derivations `δ₁, δ₂`, and its curvature is the module endomorphism
-`[∇₁, ∇₂]`. For the module cut out of the free module `𝒜_θⁿ` by an idempotent matrix `e`, the
-normalized curvature trace `(2πi)⁻¹ τ(Tr [∇₁, ∇₂])` does not depend on the connection, and it is
-the value `(φ#Tr)(e, e, e)` of the matrix extension of the fundamental cyclic two-cocycle
-`φ (a₀, a₁, a₂) = (2πi)⁻¹ τ (a₀ (δ₁a₁ δ₂a₂ - δ₂a₁ δ₁a₂))`. This is Connes' description of the
-pairing of `φ` with the class of `e` as the first Chern number of the module, computed from the
-curvature of any connection, for instance the Grassmann connection `e ∘ δⱼ`.
+A connection on a finite projective right module over $`\mathcal{A}_{\theta}` is a pair of covariant
+derivatives $`\nabla_1, \nabla_2` along the basic derivations $`\delta_1, \delta_2`, and its
+curvature is the module endomorphism $`[\nabla_1, \nabla_2]`. For the module cut out of the free
+module $`\mathcal{A}_{\theta}^n` by an idempotent matrix $`e`, the normalized curvature trace
+$`(2\pi i)^{-1} \tau(\operatorname{Tr} [\nabla_1, \nabla_2])` does not depend on the connection, and
+it is the value $`(\varphi \# \operatorname{Tr})(e, e, e)` of the matrix extension of the
+fundamental cyclic two-cocycle
+$`\varphi(a_0, a_1, a_2) = (2\pi i)^{-1} \tau(a_0 (\delta_1 a_1 \, \delta_2 a_2 - \delta_2 a_1 \, \delta_1 a_2))`.
+This is Connes' description of the pairing of $`\varphi` with the class of $`e` as the first Chern
+number of the module, computed from the curvature of any connection, for instance the Grassmann
+connection $`e \circ \delta_j`.
 
 ## Main results
 
-* `TauCeti.SmoothNoncommutativeTorus.matrixCochainExtension_fundamentalCocycle_eq_rangeEndTrace`:
-  `(φ#Tr)(e, e, e) = (2πi)⁻¹ τ(Tr [∇₁, ∇₂])` for every idempotent matrix `e` over `𝒜_θ` and all
-  connections along `δ₁` and `δ₂` on the range of `e`.
+* {forward}`TauCeti.SmoothNoncommutativeTorus.matrixCochainExtension_fundamentalCocycle_eq_rangeEndTrace`:
+  $`(\varphi \# \operatorname{Tr})(e, e, e) = (2\pi i)^{-1} \tau(\operatorname{Tr} [\nabla_1, \nabla_2])`
+  for every idempotent matrix $`e` over $`\mathcal{A}_{\theta}` and all connections along
+  $`\delta_1` and $`\delta_2` on the range of $`e`.
 
 ## References
 
 * A. Connes, *C\*-algèbres et géométrie différentielle*, C. R. Acad. Sci. Paris Sér. A-B 290
   (1980), A599–A604.
-* A. Connes, *Noncommutative Geometry*, Academic Press, 1994, Chapter III, §3, and Chapter IV,
+* A. Connes, _Noncommutative Geometry_, Academic Press, 1994, Chapter III, §3, and Chapter IV,
   §6.
 -/
 
@@ -42,10 +49,11 @@ open RightConnection Complex Real
 
 variable {θ : ℝ} {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The curvature-trace formula on the smooth noncommutative torus.** For an idempotent matrix
-`e` over `𝒜_θ` and connections `∇₁, ∇₂` along the basic derivations `δ₁, δ₂` on the range of
-`e` acting on `𝒜_θ^ι`, the matrix extension of the fundamental cocycle at `(e, e, e)` is the
-normalized curvature trace `(2πi)⁻¹ τ(Tr [∇₁, ∇₂])`. -/
+/-- *The curvature-trace formula on the smooth noncommutative torus.* For an idempotent matrix
+{lean}`e` over $`\mathcal{A}_{\theta}` and connections $`\nabla_1, \nabla_2` along the basic
+derivations $`\delta_1, \delta_2` on the range of {lean}`e` acting on
+$`\mathcal{A}_{\theta}^{\iota}`, the matrix extension of the fundamental cocycle at $`(e, e, e)` is
+the normalized curvature trace $`(2\pi i)^{-1} \tau(\operatorname{Tr} [\nabla_1, \nabla_2])`. -/
 theorem matrixCochainExtension_fundamentalCocycle_eq_rangeEndTrace
     {e : Matrix ι ι (SmoothNoncommutativeTorus θ)} (he : IsIdempotentElem e)
     (c₁ : RightConnection (E := LinearMap.range

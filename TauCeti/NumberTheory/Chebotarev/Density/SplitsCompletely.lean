@@ -8,30 +8,33 @@ module
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Contraction
 public import TauCeti.NumberTheory.Chebotarev.SplitsCompletely
 public import TauCeti.NumberTheory.NumberField.SplitsCompletely.GaloisClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The completely split primes have density `1 / [L : K]`
+# The completely split primes have density $`1 / [L : K]`
 
-Let `L / K` be a finite Galois extension of number fields. The primes of `𝓞 K` that split
-completely in `L` — the identity fibre `frobeniusPrimeSet K L 1` of the Artin class — have
-Dirichlet density `1 / [L : K]`.
+Let $`L / K` be a finite Galois extension of number fields. The primes of $`\mathcal{O} K` that
+split completely in $`L` — the identity fibre $`\operatorname{frobeniusPrimeSet}(K, L, 1)` of the
+Artin class — have Dirichlet density $`1 / [L : K]`.
 
-For an extension `E / K` that need not be Galois, a prime of `𝓞 K` splits completely in `E` exactly
-when it splits completely in the Galois closure `N` of `E / K`, so the primes splitting completely
-in `E` have Dirichlet density `1 / [N : K]`. Here `E` is an intermediate field of a finite Galois
-extension `M / K`, and `N` is its normal closure in `M`.
+For an extension $`E / K` that need not be Galois, a prime of $`\mathcal{O} K` splits completely in
+$`E` exactly when it splits completely in the Galois closure $`N` of $`E / K`, so the primes
+splitting completely in $`E` have Dirichlet density $`1 / [N : K]`. Here $`E` is an intermediate
+field of a finite Galois extension $`M / K`, and $`N` is its normal closure in $`M`.
 
 ## Main results
 
-* `NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet_one`: the completely split primes
-  have Dirichlet density `1 / [L : K]`.
-* `NumberField.Chebotarev.hasDirichletDensity_setOf_ncard_primesOver_eq_finrank`: the primes
-  splitting completely in an intermediate field `E` of `M / K` have Dirichlet density `1 / [N : K]`,
-  for `N` the normal closure of `E` in `M`.
+* {forward}`NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet_one`: the completely split
+  primes have Dirichlet density $`1 / [L : K]`.
+* {forward}`NumberField.Chebotarev.hasDirichletDensity_setOf_ncard_primesOver_eq_finrank`: the
+  primes splitting completely in an intermediate field $`E` of $`M / K` have Dirichlet density
+  $`1 / [N : K]`, for $`N` the normal closure of $`E` in $`M`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §13.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §13.
 -/
 
 public section
@@ -69,10 +72,11 @@ private theorem card_inertiaDeg_eq_one_fiber_of_mem_frobeniusPrimeSet_one
   exact mem_frobeniusPrimeSet_one_iff_ncard_primesOver_eq_finrank.mp h𝔭
 
 variable (K L) in
-/-- **The completely split primes have density `1 / [L : K]`.** The primes of `𝓞 K` that split
-completely in the finite Galois extension `L` have Dirichlet density `1 / [L : K]`. The
-Chebotarev density theorem gives the same density as `1 / #Gal(L/K)`
-(`hasDirichletDensity_splitCompletely`). -/
+/-- *The completely split primes have density $`1 / [L : K]`.* The primes of {lean}`𝓞 K` that split
+completely in the finite Galois extension {lean}`L` have Dirichlet density $`1 / [L : K]`. The
+Chebotarev density theorem gives the same density as $`1 / \#\operatorname{Gal}(L/K)`
+({name (scope := "TauCeti.NumberTheory.Chebotarev.Density.Chebotarev")}`NumberField.Chebotarev.hasDirichletDensity_splitCompletely`).
+-/
 theorem hasDirichletDensity_frobeniusPrimeSet_one :
     (frobeniusPrimeSet K L 1).HasDirichletDensity (1 / Module.finrank K L) :=
   -- Contract all the primes of `𝓞 L`, which have density one: away from the ramified primes, a
@@ -85,10 +89,11 @@ theorem hasDirichletDensity_frobeniusPrimeSet_one :
       Set.hasDirichletDensity_univ
 
 variable {M : Type*} [Field M] [NumberField M] [Algebra K M] [IsGalois K M] in
-/-- **The completely split primes of a non-Galois extension.** Let `E` be an intermediate field
-of a finite Galois extension `M / K` of number fields, and let `N` be the normal closure of `E` in
-`M`, the Galois closure of `E / K`. The primes of `𝓞 K` that split completely in `E`, those with
-`[E : K]` primes of `𝓞 E` above them, have Dirichlet density `1 / [N : K]`. -/
+/-- *The completely split primes of a non-Galois extension.* Let {lean}`E` be an intermediate field
+of a finite Galois extension $`M / K` of number fields, and let $`N` be the normal closure of
+{lean}`E` in {lean}`M`, the Galois closure of $`E / K`. The primes of {lean}`𝓞 K` that split
+completely in {lean}`E`, those with $`[E : K]` primes of {lean}`𝓞 E` above them, have Dirichlet
+density $`1 / [N : K]`. -/
 theorem hasDirichletDensity_setOf_ncard_primesOver_eq_finrank (E : IntermediateField K M) :
     {𝔭 : HeightOneSpectrum (𝓞 K) |
       (𝔭.asIdeal.primesOver (𝓞 E)).ncard = Module.finrank K E}.HasDirichletDensity

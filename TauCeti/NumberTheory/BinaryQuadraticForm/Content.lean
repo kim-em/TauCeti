@@ -12,6 +12,9 @@ public import Mathlib.RingTheory.Coprime.Lemmas
 public import Mathlib.RingTheory.Ideal.Span
 import Mathlib.Data.Int.GCD
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Content and primitive forms of fixed discriminant
@@ -24,28 +27,34 @@ absolute value of the scalar and its discriminant by the scalar's square.
 Dividing a nonzero integer vector by its gcd gives coprime coordinates and divides
 every represented value by the square of that gcd.
 
-The condition `IsPPrimitive` excludes simultaneous divisibility of the coefficients by `p`.
-The criterion `isPPrimitive_iff_map_ne_zero` uses the coefficient map into `ZMod p`;
-it needs no primality assumption.
+The condition {forward (full := TauCeti.BinaryQuadraticForm.IsPPrimitive)}`IsPPrimitive` excludes
+simultaneous divisibility of the coefficients by $`p`. The criterion
+{forward (full := TauCeti.BinaryQuadraticForm.isPPrimitive_iff_map_ne_zero)}`isPPrimitive_iff_map_ne_zero`
+uses the coefficient map into {forward_lean}`ZMod p`; it needs no primality assumption.
 
-The invariance of discriminant and primitivity packages primitive forms of a fixed
-discriminant in the subaction `primitiveForms D`, stable under `SL(2, ℤ)`. This gives the
-carrier for proper-equivalence and orbit constructions among forms of that discriminant.
-Intersecting with the positive definite forms gives `PosDefProperClass n`, the proper
-equivalence classes of primitive positive definite forms of discriminant `-n`.
+The invariance of discriminant and primitivity packages primitive forms of a fixed discriminant in
+the subaction {forward_lean (ns := TauCeti.BinaryQuadraticForm.IsPrimitive)}`primitiveForms D`,
+stable under $`\operatorname{SL}(2, \mathbb{Z})`. This gives the carrier for proper-equivalence and
+orbit constructions among forms of that discriminant. Intersecting with the positive definite forms
+gives {forward}`TauCeti.BinaryQuadraticForm.PosDefProperClass` of $`n`, the proper equivalence
+classes of primitive positive definite forms of discriminant $`-n`.
 
-Two forms `(a, B, a'C)` and `(a', B, aC)` sharing the middle coefficient have Dirichlet
-composition `(aa', B, C)`, of the same discriminant `B² - 4aa'C`; if both are primitive so is
-the composition (`isPrimitive_mk_mul_of_isPrimitive`), and the composition represents the
-products of their values (`eval_mul_eval_eq_eval_mk_mul`). The principal form of discriminant
-`D ≡ 0, 1 mod 4` is `x² + δxy + ((δ - D)/4)y²` with `δ = D mod 2` (`principalForm`); it is
-primitive of discriminant `D`, and positive definite when `D < 0`. The product of two values of
-any form of discriminant `D` is a value of the principal form
-(`exists_eval_mul_eval_eq_eval_principalForm`).
+Two forms $`(a, B, a'C)` and $`(a', B, aC)` sharing the middle coefficient have Dirichlet
+composition $`(aa', B, C)`, of the same discriminant $`B^2 - 4aa'C`; if both are primitive so is the
+composition
+({forward (full := TauCeti.BinaryQuadraticForm.isPrimitive_mk_mul_of_isPrimitive)}`isPrimitive_mk_mul_of_isPrimitive`),
+and the composition represents the products of their values
+({forward (full := TauCeti.BinaryQuadraticForm.eval_mul_eval_eq_eval_mk_mul)}`eval_mul_eval_eq_eval_mk_mul`).
+The principal form of discriminant $`D \equiv 0, 1 \pmod 4` is
+$`x^2 + \delta xy + \frac{\delta - D}{4} y^2` with $`\delta = D \bmod 2`
+({forward (full := TauCeti.BinaryQuadraticForm.principalForm)}`principalForm`); it is primitive of
+discriminant $`D`, and positive definite when $`D < 0`. The product of two values of any form of
+discriminant $`D` is a value of the principal form
+({forward (full := TauCeti.BinaryQuadraticForm.exists_eval_mul_eval_eq_eval_principalForm)}`exists_eval_mul_eval_eq_eval_principalForm`).
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §2, and §3 for Dirichlet composition.
+* D. A. Cox, _Primes of the Form x² + ny²_, §2, and §3 for Dirichlet composition.
 -/
 
 public section
@@ -90,13 +99,13 @@ def IsPrimitive (f : BinaryQuadraticForm ℤ) : Prop := f.content = 1
 /-- Primitivity is equivalent to content one. -/
 theorem isPrimitive_iff (f : BinaryQuadraticForm ℤ) : f.IsPrimitive ↔ f.content = 1 := Iff.rfl
 
-/-- An integral binary quadratic form is `p`-primitive if `p` does not divide all three
-coefficients. The modulus `p` need not be prime. -/
+/-- An integral binary quadratic form is {lean}`p`-primitive if {lean}`p` does not divide all three
+coefficients. The modulus {lean}`p` need not be prime. -/
 def IsPPrimitive (f : BinaryQuadraticForm ℤ) (p : ℕ) : Prop :=
   ¬ ((p : ℤ) ∣ f.a ∧ (p : ℤ) ∣ f.b ∧ (p : ℤ) ∣ f.c)
 
 -- This is not a `@[simp]` lemma: `isPPrimitive_iff_not_dvd_content` gives the simp normal form.
-/-- An integral form is `p`-primitive exactly when `p` does not divide all three
+/-- An integral form is {lean}`p`-primitive exactly when {lean}`p` does not divide all three
 coefficients. -/
 theorem isPPrimitive_iff (f : BinaryQuadraticForm ℤ) (p : ℕ) :
     f.IsPPrimitive p ↔ ¬ ((p : ℤ) ∣ f.a ∧ (p : ℤ) ∣ f.b ∧ (p : ℤ) ∣ f.c) := Iff.rfl
@@ -127,7 +136,8 @@ theorem IsPrimitive.exists_linearCombination_eq_one {f : BinaryQuadraticForm ℤ
   simpa only [(isPrimitive_iff f).mp hf, Nat.cast_one] using
     exists_linearCombination_eq_content f
 
-/-- The coefficients of a primitive form generate the unit ideal of every commutative ring `R`. -/
+/-- The coefficients of a primitive form generate the unit ideal of every commutative ring
+{lean}`R`. -/
 theorem IsPrimitive.span_intCast_eq_top {R : Type*} [CommRing R] {f : BinaryQuadraticForm ℤ}
     (hf : f.IsPrimitive) : Ideal.span {(f.a : R), (f.b : R), (f.c : R)} = ⊤ := by
   obtain ⟨u, v, w, h⟩ := hf.exists_linearCombination_eq_one
@@ -139,12 +149,12 @@ theorem dvd_content_iff (f : BinaryQuadraticForm ℤ) (n : ℕ) :
     n ∣ f.content ↔ (n : ℤ) ∣ f.a ∧ (n : ℤ) ∣ f.b ∧ (n : ℤ) ∣ f.c := by
   rw [content_def, Int.dvd_gcd_iff, Int.natCast_dvd_natCast, Int.dvd_gcd_iff]
 
-/-- An integral form is `p`-primitive exactly when `p` does not divide its content. -/
+/-- An integral form is {lean}`p`-primitive exactly when {lean}`p` does not divide its content. -/
 @[simp] theorem isPPrimitive_iff_not_dvd_content (f : BinaryQuadraticForm ℤ) (p : ℕ) :
     f.IsPPrimitive p ↔ ¬ p ∣ f.content := by
   rw [isPPrimitive_iff, dvd_content_iff]
 
-/-- The coefficientwise reduction of an integral form vanishes exactly when `p` divides
+/-- The coefficientwise reduction of an integral form vanishes exactly when {lean}`p` divides
 its content. -/
 theorem map_eq_zero_iff_dvd_content (f : BinaryQuadraticForm ℤ) (p : ℕ) :
     f.map (Int.castRingHom (ZMod p)) = 0 ↔ p ∣ f.content := by
@@ -152,8 +162,8 @@ theorem map_eq_zero_iff_dvd_content (f : BinaryQuadraticForm ℤ) (p : ℕ) :
     simp only [BinaryQuadraticForm.ext_iff, map_a, map_b, map_c, zero_a, zero_b, zero_c,
       Int.coe_castRingHom, ZMod.intCast_zmod_eq_zero_iff_dvd]
 
-/-- An integral form is `p`-primitive exactly when its coefficientwise reduction in
-`ZMod p` is nonzero. -/
+/-- An integral form is {lean}`p`-primitive exactly when its coefficientwise reduction in
+{lean}`ZMod p` is nonzero. -/
 theorem isPPrimitive_iff_map_ne_zero (f : BinaryQuadraticForm ℤ) (p : ℕ) :
     f.IsPPrimitive p ↔ f.map (Int.castRingHom (ZMod p)) ≠ 0 := by
   exact (isPPrimitive_iff_not_dvd_content f p).trans
@@ -392,8 +402,8 @@ def primitiveForms (D : ℤ) :
     f ∈ primitiveForms D ↔ f.discrim = D ∧ f.IsPrimitive := by
   rfl
 
-/-- A form is primitive positive definite of discriminant `-n` exactly when it has discriminant
-`-n`, positive leading coefficient and coprime coefficients. -/
+/-- A form is primitive positive definite of discriminant $`-n` exactly when it has discriminant
+$`-n`, positive leading coefficient and coprime coefficients. -/
 theorem mem_posDef_inf_primitiveForms (n : ℕ) [NeZero n] {f : BinaryQuadraticForm ℤ} :
     f ∈ posDef n ⊓ primitiveForms (-n) ↔ f.discrim = -n ∧ 0 < f.a ∧ f.IsPrimitive :=
   calc f ∈ posDef n ⊓ primitiveForms (-n) ↔ f ∈ posDef n ∧ f ∈ primitiveForms (-n) := Iff.rfl
@@ -405,7 +415,7 @@ theorem discrim_primPart_neg_of_posDef {n : ℕ} [NeZero n] (f : posDef n) :
   (discrim_primPart_lt_zero_iff f.val).mpr
     ((mem_posDef.mp f.property).1 ▸ Int.neg_neg_of_pos (Nat.cast_pos.mpr (NeZero.pos n)))
 
-/-- The proper equivalence classes of primitive positive definite forms of discriminant `-n`. -/
+/-- The proper equivalence classes of primitive positive definite forms of discriminant $`-n`. -/
 abbrev PosDefProperClass (n : ℕ) [NeZero n] :=
   MulAction.orbitRel.Quotient SL(2, ℤ) ↥(posDef n ⊓ primitiveForms (-n))
 
@@ -450,22 +460,22 @@ section Composition
 
 variable {a a' B C : ℤ}
 
-/-- The forms `(a, B, a'C)` and `(aa', B, C)` have the same discriminant `B² - 4aa'C`. -/
+/-- The forms $`(a, B, a'C)` and $`(aa', B, C)` have the same discriminant $`B^2 - 4aa'C`. -/
 theorem discrim_mk_mul_left (a a' B C : ℤ) :
     (⟨a, B, a' * C⟩ : BinaryQuadraticForm ℤ).discrim =
       (⟨a * a', B, C⟩ : BinaryQuadraticForm ℤ).discrim := by
   simp only [discrim_def, discrim]
   ring
 
-/-- The forms `(a', B, aC)` and `(aa', B, C)` have the same discriminant `B² - 4aa'C`. -/
+/-- The forms $`(a', B, aC)` and $`(aa', B, C)` have the same discriminant $`B^2 - 4aa'C`. -/
 theorem discrim_mk_mul_right (a a' B C : ℤ) :
     (⟨a', B, a * C⟩ : BinaryQuadraticForm ℤ).discrim =
       (⟨a * a', B, C⟩ : BinaryQuadraticForm ℤ).discrim := by
   simp only [discrim_def, discrim]
   ring
 
-/-- **The Dirichlet composition of primitive united forms is primitive.** If `(a, B, a'C)` and
-`(a', B, aC)` are primitive, then so is `(aa', B, C)`. -/
+/-- *The Dirichlet composition of primitive united forms is primitive.* If $`(a, B, a'C)` and
+$`(a', B, aC)` are primitive, then so is $`(aa', B, C)`. -/
 theorem isPrimitive_mk_mul_of_isPrimitive
     (hf : (⟨a, B, a' * C⟩ : BinaryQuadraticForm ℤ).IsPrimitive)
     (hg : (⟨a', B, a * C⟩ : BinaryQuadraticForm ℤ).IsPrimitive) :
@@ -478,9 +488,9 @@ theorem isPrimitive_mk_mul_of_isPrimitive
     (u * w' * a ^ 2 + w * u' * a' ^ 2) ?_
   linear_combination (u' * a' + v' * B + w' * (a * C)) * huvw + huvw'
 
-/-- **Dirichlet's composition identity** (Cox, Lemma 3.2). The composition `(aa', B, C)` of
-`(a, B, a'C)` and `(a', B, aC)` represents the product of their values:
-`f(x, y) g(z, w) = h(xz - Cyw, axw + a'yz + Byw)`. -/
+/-- *Dirichlet's composition identity* (Cox, Lemma 3.2). The composition $`(aa', B, C)` of
+$`(a, B, a'C)` and $`(a', B, aC)` represents the product of their values:
+$`f(x, y)\, g(z, w) = h(xz - Cyw, axw + a'yz + Byw)`. -/
 theorem eval_mul_eval_eq_eval_mk_mul {R : Type*} [CommRing R] (a a' B C x y z w : R) :
     (⟨a, B, a' * C⟩ : BinaryQuadraticForm R).eval x y *
         (⟨a', B, a * C⟩ : BinaryQuadraticForm R).eval z w =
@@ -495,18 +505,19 @@ end Composition
 
 section Principal
 
-/-- **The principal form** of discriminant `D`, `x² + δxy + ((δ - D)/4)y²` with `δ = D mod 2`.
-For `D ≡ 0, 1 mod 4` it has discriminant `D` (`discrim_principalForm`). -/
+/-- *The principal form* of discriminant {lean}`D`, $`x^2 + \delta xy + \frac{\delta - D}{4} y^2`
+with $`\delta = D \bmod 2`. For $`D \equiv 0, 1 \pmod 4` it has discriminant {lean}`D`
+({forward}`discrim_principalForm`). -/
 def principalForm (D : ℤ) : BinaryQuadraticForm ℤ :=
   ⟨1, D % 2, (D % 2 - D) / 4⟩
 
-/-- The leading coefficient of the principal form is `1`. -/
+/-- The leading coefficient of the principal form is $`1`. -/
 @[simp] theorem principalForm_a (D : ℤ) : (principalForm D).a = 1 := (rfl)
 
-/-- The middle coefficient of the principal form is `D mod 2`. -/
+/-- The middle coefficient of the principal form is $`D \bmod 2`. -/
 @[simp] theorem principalForm_b (D : ℤ) : (principalForm D).b = D % 2 := (rfl)
 
-/-- The last coefficient of the principal form is `(D mod 2 - D) / 4`. -/
+/-- The last coefficient of the principal form is $`(D \bmod 2 - D) / 4`. -/
 @[simp] theorem principalForm_c (D : ℤ) : (principalForm D).c = (D % 2 - D) / 4 := (rfl)
 
 private theorem four_mul_principalForm_c {D : ℤ} (hD : D % 4 = 0 ∨ D % 4 = 1) :
@@ -515,29 +526,29 @@ private theorem four_mul_principalForm_c {D : ℤ} (hD : D % 4 = 0 ∨ D % 4 = 1
     Int.mul_ediv_cancel' (Int.dvd_iff_emod_eq_zero.mpr (by omega))
   rcases Int.emod_two_eq_zero_or_one D with h | h <;> rw [h4, h] <;> norm_num
 
-/-- The principal form of discriminant `4N` is `x² - N y²`. -/
+/-- The principal form of discriminant $`4N` is $`x^2 - N y^2`. -/
 @[simp]
 theorem principalForm_four_mul (N : ℤ) : principalForm (4 * N) = ⟨1, 0, -N⟩ := by
   ext <;> simp <;> omega
 
-/-- The principal form of discriminant `D ≡ 0, 1 mod 4` has discriminant `D`. -/
+/-- The principal form of discriminant $`D \equiv 0, 1 \pmod 4` has discriminant {lean}`D`. -/
 theorem discrim_principalForm {D : ℤ} (hD : D % 4 = 0 ∨ D % 4 = 1) :
     (principalForm D).discrim = D := by
   rw [discrim_def, discrim, principalForm_a, principalForm_b]
   linear_combination -four_mul_principalForm_c hD
 
-/-- Four times a value of the principal form of discriminant `D ≡ 0, 1 mod 4` is
-`(2x + δy)² - D y²`, with `δ = D mod 2`. -/
+/-- Four times a value of the principal form of discriminant $`D \equiv 0, 1 \pmod 4` is
+$`(2x + \delta y)^2 - D y^2`, with $`\delta = D \bmod 2`. -/
 theorem four_mul_eval_principalForm {D : ℤ} (hD : D % 4 = 0 ∨ D % 4 = 1) (x y : ℤ) :
     4 * (principalForm D).eval x y = (2 * x + D % 2 * y) ^ 2 - D * y ^ 2 := by
   rw [eval_def, principalForm_a, principalForm_b]
   linear_combination y ^ 2 * four_mul_principalForm_c hD
 
-/-- **The product of two values of a form is a value of the principal form.** For an integral
-form `f` of discriminant `D`, `f(x, y) f(z, w)` is represented by the principal form of
-discriminant `D`: with `b = 2k + δ` and `δ = D mod 2`, it is its value at
-`(axz + cyw + k(xw + yz) + δxw, yz - xw)`. On values, this is the relation `[f][f⁻] = 1` in the
-class group. -/
+/-- *The product of two values of a form is a value of the principal form.* For an integral form
+{lean}`f` of discriminant $`D`, $`f(x, y)\, f(z, w)` is represented by the principal form of
+discriminant $`D`: with $`b = 2k + \delta` and $`\delta = D \bmod 2`, it is its value at
+$`(axz + cyw + k(xw + yz) + \delta xw, yz - xw)`. On values, this is the relation $`[f][f^-] = 1` in
+the class group. -/
 theorem exists_eval_mul_eval_eq_eval_principalForm (f : BinaryQuadraticForm ℤ) (x y z w : ℤ) :
     ∃ u v, f.eval x y * f.eval z w = (principalForm f.discrim).eval u v := by
   have hD := discrim_emod_four_eq_zero_or_one f
@@ -559,12 +570,12 @@ theorem exists_eval_mul_eval_eq_eval_principalForm (f : BinaryQuadraticForm ℤ)
 theorem isPrimitive_principalForm (D : ℤ) : (principalForm D).IsPrimitive :=
   isPrimitive_of_linearCombination_eq_one _ 1 0 0 (by simp)
 
-/-- The principal form is a primitive form of discriminant `D ≡ 0, 1 mod 4`. -/
+/-- The principal form is a primitive form of discriminant $`D \equiv 0, 1 \pmod 4`. -/
 theorem principalForm_mem_primitiveForms {D : ℤ} (hD : D % 4 = 0 ∨ D % 4 = 1) :
     principalForm D ∈ primitiveForms D :=
   (mem_primitiveForms D _).mpr ⟨discrim_principalForm hD, isPrimitive_principalForm D⟩
 
-/-- The principal form of discriminant `-n` is primitive positive definite. -/
+/-- The principal form of discriminant $`-n` is primitive positive definite. -/
 theorem principalForm_mem_posDef_inf_primitiveForms (n : ℕ) [NeZero n]
     (hn : (-n : ℤ) % 4 = 0 ∨ (-n : ℤ) % 4 = 1) :
     principalForm (-n) ∈ posDef n ⊓ primitiveForms (-n) :=

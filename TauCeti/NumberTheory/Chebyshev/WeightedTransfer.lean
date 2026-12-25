@@ -8,35 +8,39 @@ module
 public import Mathlib.NumberTheory.Chebyshev
 import TauCeti.NumberTheory.Chebyshev.WeightedAbelSummation
 import TauCeti.NumberTheory.Chebyshev.Integrability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted prime sums and the Chebyshev remainder
 
-Partial summation expresses a weighted prime sum as its integral main term, the lower
-boundary contribution `2 * g 2 = 2 * f 2 / log 2`, a boundary term involving `θ(x) - x`,
-and an integral of the same Chebyshev remainder. For a weight `f`, the function
-differentiated in this formula is `g(t) = f(t) / log t`. The base point is `2`, and
-primes at the upper endpoint are included.
+Partial summation expresses a weighted prime sum as its integral main term, the lower boundary
+contribution $`2 \cdot g(2) = 2 \cdot f(2) / \log 2`, a boundary term involving $`\theta(x) - x`,
+and an integral of the same Chebyshev remainder. For a weight $`f`, the function differentiated in
+this formula is $`g(t) = f(t) / \log t`. The base point is $`2`, and primes at the upper endpoint
+are included.
 
-The underlying Abel identity `TauCeti.sum_primesLE_mul_log_eq_sub_integral` requires
+The underlying Abel identity {name}`TauCeti.sum_primesLE_mul_log_eq_sub_integral` requires
 continuity at the endpoints and an integrable interior derivative.
 
-If `(θ(t) - t) g'(t)` is absolutely integrable on `(2, ∞)`, its full integral enters the
+If $`(\theta(t) - t) g'(t)` is absolutely integrable on $`(2, \infty)`, its full integral enters the
 constant term and its tail enters the remaining error. This identity underlies the
-explicit transfer of bounds for `θ` to Mertens sums, by taking `f(t) = 1/t` or
-`f(t) = log t/t`.
+explicit transfer of bounds for $`\theta` to Mertens sums, by taking $`f(t) = 1/t` or
+$`f(t) = \log t/t`.
 
 ## Main results
 
-* `TauCeti.sum_primesLE_mul_log_eq_integral_add`: the finite remainder identity in terms of `g`.
-* `TauCeti.sum_primesLE_eq_integral_div_log_add`: the identity for a weight `f`.
-* `TauCeti.sum_primesLE_eq_integral_div_log_add_integral_Ioi`: the exact tail identity.
-* `TauCeti.tendsto_sum_primesLE_sub_integral_div_log`: identification of the constant when
+* {forward}`TauCeti.sum_primesLE_mul_log_eq_integral_add`: the finite remainder identity in terms of
+  $`g`.
+* {forward}`TauCeti.sum_primesLE_eq_integral_div_log_add`: the identity for a weight $`f`.
+* {forward}`TauCeti.sum_primesLE_eq_integral_div_log_add_integral_Ioi`: the exact tail identity.
+* {forward}`TauCeti.tendsto_sum_primesLE_sub_integral_div_log`: identification of the constant when
   the boundary remainder tends to zero.
 
 ## References
 
-* J. B. Rosser and L. Schoenfeld, *Approximate formulas for some functions of prime numbers*,
+* J. B. Rosser and L. Schoenfeld, _Approximate formulas for some functions of prime numbers_,
   Illinois J. Math. 6 (1962), (4.13)–(4.16).
 -/
 
@@ -47,9 +51,9 @@ namespace TauCeti
 open Finset MeasureTheory Set Filter
 open scoped Topology
 
-/-- Partial summation with the Chebyshev main term removed. The sum includes the prime `2`
-and any prime at `x`. The term `2 * g 2` is the lower boundary contribution from
-integrating `t * g' t` by parts. -/
+/-- Partial summation with the Chebyshev main term removed. The sum includes the prime $`2`
+and any prime at {lean}`x`. The term {lean}`2 * g 2` is the lower boundary contribution from
+integrating $`t \cdot g'(t)` by parts. -/
 theorem sum_primesLE_mul_log_eq_integral_add {g g' : ℝ → ℝ} {x : ℝ} (hx : 2 ≤ x)
     (hc : ContinuousOn g (Icc 2 x)) (hg : ∀ t ∈ Ioo 2 x, HasDerivAt g (g' t) t)
     (hg' : IntervalIntegrable g' volume 2 x) :
@@ -70,8 +74,8 @@ theorem sum_primesLE_mul_log_eq_integral_add {g g' : ℝ → ℝ} {x : ℝ} (hx 
   rw [sum_primesLE_mul_log_eq_sub_integral hx hc hg hg', hsplit]
   linarith
 
-/-- The exact remainder for a weighted prime sum. Differentiation is applied to `f / log`,
-so both the main integral and the boundary term retain the source's weight `f`. -/
+/-- The exact remainder for a weighted prime sum. Differentiation is applied to $`f / \log`,
+so both the main integral and the boundary term retain the source's weight {lean}`f`. -/
 theorem sum_primesLE_eq_integral_div_log_add {f g' : ℝ → ℝ} {x : ℝ} (hx : 2 ≤ x)
     (hc : ContinuousOn (fun t ↦ f t / Real.log t) (Icc 2 x))
     (hg : ∀ t ∈ Ioo 2 x, HasDerivAt (fun u ↦ f u / Real.log u) (g' t) t)
@@ -88,10 +92,10 @@ theorem sum_primesLE_eq_integral_div_log_add {f g' : ℝ → ℝ} {x : ℝ} (hx 
       (Nat.prime_of_mem_primesLE hp).one_lt)).ne'
   simpa only [hs, mul_div_assoc] using h
 
-/-- The tail form of `sum_primesLE_eq_integral_div_log_add`, with `g = f / log`.
-In addition to the finite-interval hypotheses, it assumes `(θ(t) - t) g'(t)` is
-absolutely integrable on `(2, ∞)`. The constant is
-`2 f(2) / log 2 - ∫₂^∞ (θ(t) - t) g'(t) dt`. -/
+/-- The tail form of {name}`sum_primesLE_eq_integral_div_log_add`, with $`g = f / \log`.
+In addition to the finite-interval hypotheses, it assumes $`(\theta(t) - t) g'(t)` is
+absolutely integrable on $`(2, \infty)`. The constant is
+$`2 f(2) / \log 2 - \int_2^\infty (\theta(t) - t) g'(t) \, dt`. -/
 theorem sum_primesLE_eq_integral_div_log_add_integral_Ioi {f g' : ℝ → ℝ} {x : ℝ}
     (hx : 2 ≤ x)
     (hc : ContinuousOn (fun t ↦ f t / Real.log t) (Icc 2 x))
@@ -107,10 +111,10 @@ theorem sum_primesLE_eq_integral_div_log_add_integral_Ioi {f g' : ℝ → ℝ} {
     ← intervalIntegral.integral_Ioi_sub_Ioi hE hx]
   ring
 
-/-- Assume `g = f / log` is continuous on `[2, ∞)` and has derivative `g'` on `(2, ∞)`,
-with `g'` interval integrable on every `[2, x]`. If `(θ(t) - t) g'(t)` is absolutely
-integrable on `(2, ∞)` and the boundary remainder tends to zero, then the centered prime
-sum tends to the full-integral constant. -/
+/-- Assume $`g = f / \log` is continuous on $`[2, \infty)` and has derivative {lean}`g'` on
+$`(2, \infty)`, with {lean}`g'` interval integrable on every $`[2, x]`. If $`(\theta(t) - t) g'(t)`
+is absolutely integrable on $`(2, \infty)` and the boundary remainder tends to zero, then the
+centered prime sum tends to the full-integral constant. -/
 theorem tendsto_sum_primesLE_sub_integral_div_log {f g' : ℝ → ℝ}
     (hc : ContinuousOn (fun t ↦ f t / Real.log t) (Ici 2))
     (hg : ∀ t ∈ Ioi (2 : ℝ), HasDerivAt (fun u ↦ f u / Real.log u) (g' t) t)

@@ -12,46 +12,51 @@ import Mathlib.Algebra.Order.Field.GeomSum
 import TauCeti.Data.ZMod.Ideal
 import TauCeti.Data.ZMod.LocalRing
 import TauCeti.LinearAlgebra.Unimodular.MinorsIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The second moment and the variance of local densities modulo `pʳ`
+# The second moment and the variance of local densities modulo $`p^r`
 
-Let `p` be a prime and `σ(a; pʳ)` the local density modulo `pʳ` of the form `f_a` of degree
-`d ≥ 1` in `n + 1 ≥ 3` variables with primitive coefficient vector `a`. This file shows that `σ`
-concentrates about one, uniformly in `r`:
+Let $`p` be a prime and $`\sigma(a; p^r)` the local density modulo $`p^r` of the form $`f_a` of
+degree $`d \ge 1` in $`n + 1 \ge 3` variables with primitive coefficient vector $`a`. This file
+shows that $`\sigma` concentrates about one, uniformly in $`r`:
 
-`(1 / #R_N) ∑_{a ∈ R_N} (σ(a; pʳ) - 1)² ≤ 4 p^{1-n}`,
+$`\frac{1}{\#R_N} \sum_{a \in R_N} (\sigma(a; p^r) - 1)^2 \le 4 p^{1-n}`,
 
-where `R_N` is the set of primitive coefficient vectors modulo `pʳ` and `N = binom(n + d, d)` is
-the number of monomials.
+where $`R_N` is the set of primitive coefficient vectors modulo $`p^r` and
+$`N = \operatorname{binom}(n + d, d)` is the number of monomials.
 
-The second moment `∑_a σ(a; pʳ)²` is at most `#Rᴺ / #R^(2n+1)` times the sum over pairs of
-primitive points `b₁, b₂` of `#J(b₁, b₂)⁻¹`, where `J(b₁, b₂)` is the ideal of `2 × 2` minors of
-`(b₁, b₂)` (`FormDensity.sum_localDensity_sq_le`). Modulo `pʳ` this ideal is `(pᵛ)` for some
-`v ≤ r` (`ZMod.exists_dvd_and_eq_span`), so `pʳ / #J = pᵛ ≤ 1 + ∑_{1 ≤ j ≤ r, J ≤ (pʲ)} pʲ`.
-For a primitive `b₁` the points `b₂` with `J(b₁, b₂) ≤ (pʲ)` are those congruent modulo `pʲ` to a
-multiple of `b₁`, and there are `pʲ · p^((r - j)(n + 1))` of them
-(`Module.IsUnimodular.natCard_minorsIdeal_span_pair_le_eq_mul`). Summing the resulting geometric
-series in `p^{1-n} ≤ 1/2` bounds the second moment by `p^{rN} ((1 - p^{-(n+1)})² + 2 p^{1-n})`.
-Together with the exact first moment
-`FormDensity.sum_localDensity_div_card_primitiveVectors_zmod_prime_pow` this gives the variance
-bound.
+The second moment $`\sum_a \sigma(a; p^r)^2` is at most $`\#R^N / \#R^{2n+1}` times the sum over
+pairs of primitive points $`b_1, b_2` of $`\#J(b_1, b_2)^{-1}`, where $`J(b_1, b_2)` is the ideal of
+$`2 \times 2` minors of $`(b_1, b_2)`
+({name (full := TauCeti.FormDensity.sum_localDensity_sq_le)}`FormDensity.sum_localDensity_sq_le`).
+Modulo $`p^r` this ideal is $`(p^v)` for some $`v \le r` ({name}`ZMod.exists_dvd_and_eq_span`), so
+$`p^r / \#J = p^v \le 1 + \sum_{1 \le j \le r, J \le (p^j)} p^j`. For a primitive $`b_1` the points
+$`b_2` with $`J(b_1, b_2) \le (p^j)` are those congruent modulo $`p^j` to a multiple of $`b_1`, and
+there are $`p^j \cdot p^{(r - j)(n + 1)}` of them
+({name}`Module.IsUnimodular.natCard_minorsIdeal_span_pair_le_eq_mul`). Summing the resulting
+geometric series in $`p^{1-n} \le 1/2` bounds the second moment by
+$`p^{rN} ((1 - p^{-(n+1)})^2 + 2 p^{1-n})`. Together with the exact first moment
+{name (full := TauCeti.FormDensity.sum_localDensity_div_card_primitiveVectors_zmod_prime_pow)}`FormDensity.sum_localDensity_div_card_primitiveVectors_zmod_prime_pow`
+this gives the variance bound.
 
 ## Main results
 
-* `FormDensity.sum_inv_natCard_minorsIdeal_span_pair_le_zmod_prime_pow`: for `n ≥ 2`, the sum
-  over pairs of primitive points of `#J(b₁, b₂)⁻¹` is at most
-  `p^{r(2n+1)} ((1 - p^{-(n+1)})² + 2 p^{1-n})`; as `#J(b₁, b₂)⁻¹ = gcd(G(b₁, b₂), pʳ) / pʳ` for
-  integral lifts with minors `G(b₁, b₂)`, this is the sum of the capped greatest common divisors
-  of the minors.
-* `FormDensity.sum_localDensity_sq_le_zmod_prime_pow`: the second moment
-  `∑_a σ(a; pʳ)² ≤ p^{rN} ((1 - p^{-(n+1)})² + 2 p^{1-n})`.
-* `FormDensity.sum_localDensity_sub_one_sq_div_card_primitiveVectors_le_zmod_prime_pow`: the
-  variance bound `(1 / #R_N) ∑_a (σ(a; pʳ) - 1)² ≤ 4 p^{1-n}`.
+* {forward (full := TauCeti.FormDensity.sum_inv_natCard_minorsIdeal_span_pair_le_zmod_prime_pow)}`FormDensity.sum_inv_natCard_minorsIdeal_span_pair_le_zmod_prime_pow`:
+  for $`n \ge 2`, the sum over pairs of primitive points of $`\#J(b_1, b_2)^{-1}` is at most
+  $`p^{r(2n+1)} ((1 - p^{-(n+1)})^2 + 2 p^{1-n})`; as
+  $`\#J(b_1, b_2)^{-1} = \gcd(G(b_1, b_2), p^r) / p^r` for integral lifts with minors
+  $`G(b_1, b_2)`, this is the sum of the capped greatest common divisors of the minors.
+* {forward (full := TauCeti.FormDensity.sum_localDensity_sq_le_zmod_prime_pow)}`FormDensity.sum_localDensity_sq_le_zmod_prime_pow`:
+  the second moment $`\sum_a \sigma(a; p^r)^2 \le p^{rN} ((1 - p^{-(n+1)})^2 + 2 p^{1-n})`.
+* {forward (full := TauCeti.FormDensity.sum_localDensity_sub_one_sq_div_card_primitiveVectors_le_zmod_prime_pow)}`FormDensity.sum_localDensity_sub_one_sq_div_card_primitiveVectors_le_zmod_prime_pow`:
+  the variance bound $`\frac{1}{\#R_N} \sum_a (\sigma(a; p^r) - 1)^2 \le 4 p^{1-n}`.
 
 ## References
 
-* T. Browning, P. Le Boudec, W. Sawin, *The Hasse principle for random Fano hypersurfaces*,
+* T. Browning, P. Le Boudec, W. Sawin, _The Hasse principle for random Fano hypersurfaces_,
   arXiv:2006.02356v1, Lemma 5.5 and its proof, (5.12)–(5.15).
 -/
 
@@ -63,8 +68,8 @@ namespace TauCeti.FormDensity
 
 variable {n d : ℕ} {p r : ℕ} [Fact p.Prime]
 
-/-- The bound `(1 - p^{-(n+1)})² + 2 p^{1-n}` is at least one, so that it also bounds the
-moments modulo `p⁰ = 1`, where every local density is one. -/
+/-- The bound $`(1 - p^{-(n+1)})^2 + 2 p^{1-n}` is at least one, so that it also bounds the
+moments modulo $`p^0 = 1`, where every local density is one. -/
 private theorem one_le_one_sub_inv_pow_sq_add :
     1 ≤ (1 - ((p : ℝ) ^ (n + 1))⁻¹) ^ 2 + 2 / (p : ℝ) ^ (n - 1) := by
   have hp : (1 : ℝ) ≤ p := Nat.one_le_cast.mpr (Fact.out : p.Prime).one_le
@@ -75,8 +80,8 @@ private theorem one_le_one_sub_inv_pow_sq_add :
   nlinarith
 
 open scoped Classical in
-/-- For an ideal `J = (pᵛ)` of `ZMod (p ^ r)`, the ratio `pʳ / #J = pᵛ` is at most
-`1 + ∑_{1 ≤ j ≤ r, J ≤ (pʲ)} pʲ`. -/
+/-- For an ideal $`J = (p^v)` of {lean}`ZMod (p ^ r)`, the ratio $`p^r / \#J = p^v` is at most
+$`1 + \sum_{1 \le j \le r, J \le (p^j)} p^j`. -/
 private theorem pow_mul_inv_natCard_le (J : Ideal (ZMod (p ^ r))) :
     (p : ℝ) ^ r * (Nat.card J : ℝ)⁻¹ ≤
       1 + ∑ j ∈ Ico 1 (r + 1),
@@ -102,8 +107,9 @@ private theorem pow_mul_inv_natCard_le (J : Ideal (ZMod (p ^ r))) :
     linarith
 
 open scoped Classical in
-/-- For a primitive `b₁` modulo `pʳ` and `j ≤ r`, at most `pʲ · p^((r - j)(n + 1))` primitive
-points `b₂` have `J(b₁, b₂) ≤ (pʲ)`: these are congruent modulo `pʲ` to a multiple of `b₁`. -/
+/-- For a primitive {lean}`b₁` modulo $`p^r` and $`j \le r`, at most $`p^j \cdot p^{(r - j)(n + 1)}`
+primitive points $`b_2` have $`J(b_1, b_2) \le (p^j)`: these are congruent modulo $`p^j` to a
+multiple of {lean}`b₁`. -/
 private theorem card_filter_minorsIdeal_le_span_pow_le {b₁ : Fin (n + 1) → ZMod (p ^ r)}
     (hb₁ : Module.IsUnimodular (ZMod (p ^ r)) b₁) {j : ℕ} (hj : j ≤ r) :
     (#{b₂ ∈ primitiveVectors (Fin (n + 1)) (ZMod (p ^ r)) |
@@ -121,7 +127,8 @@ private theorem card_filter_minorsIdeal_le_span_pow_le {b₁ : Fin (n + 1) → Z
   rw [h] at hle
   exact_mod_cast hle
 
-/-- For `j ≤ r` and `n ≥ 2`, `pʲ · pʲ · p^((r - j)(n + 1)) = p^(r(n + 1)) · (p^(n - 1))⁻ʲ`. -/
+/-- For $`j \le r` and $`n \ge 2`,
+$`p^j \cdot p^j \cdot p^{(r - j)(n + 1)} = p^{r(n + 1)} \cdot (p^{n - 1})^{-j}`. -/
 private theorem pow_mul_pow_mul_pow_eq (hn : 2 ≤ n) {j : ℕ} (hj : j ≤ r) :
     (p : ℝ) ^ j * ((p : ℝ) ^ j * (p : ℝ) ^ ((r - j) * (n + 1))) =
       (p : ℝ) ^ (r * (n + 1)) * (((p : ℝ) ^ (n - 1))⁻¹) ^ j := by
@@ -135,9 +142,9 @@ private theorem pow_mul_pow_mul_pow_eq (hn : 2 ≤ n) {j : ℕ} (hj : j ≤ r) :
   simp only [pow_add, pow_mul, inv_pow]
   field_simp
 
-/-- For a primitive `b₁` modulo `pʳ` and `n ≥ 2`, the sum over the primitive points `b₂` of
-`#J(b₁, b₂)⁻¹` is at most `p^{-r} (#R_{n+1} + 2 p^{r(n+1)} p^{1-n})`, where `R_{n+1}` is the set of
-primitive points. -/
+/-- For a primitive {lean}`b₁` modulo $`p^r` and $`n \ge 2`, the sum over the primitive points
+$`b_2` of $`\#J(b_1, b_2)^{-1}` is at most $`p^{-r} (\#R_{n+1} + 2 p^{r(n+1)} p^{1-n})`, where
+$`R_{n+1}` is the set of primitive points. -/
 private theorem sum_inv_natCard_minorsIdeal_span_pair_le_of_isUnimodular (hn : 2 ≤ n)
     {b₁ : Fin (n + 1) → ZMod (p ^ r)} (hb₁ : Module.IsUnimodular (ZMod (p ^ r)) b₁) :
     ∑ b₂ ∈ primitiveVectors (Fin (n + 1)) (ZMod (p ^ r)),
@@ -184,12 +191,13 @@ private theorem sum_inv_natCard_minorsIdeal_span_pair_le_of_isUnimodular (hn : 2
         exact sum_congr rfl fun j hj ↦ pow_mul_pow_mul_pow_eq hn (by grind)
     _ ≤ ((p : ℝ) ^ r)⁻¹ * (#R + (p : ℝ) ^ (r * (n + 1)) * (2 * w)) := by gcongr
 
-/-- **The sum of the minors over pairs of primitive points.** For a prime `p`, `r ≥ 0` and
-`n ≥ 2`, the sum over pairs `b₁, b₂` of primitive points modulo `pʳ` in `n + 1` coordinates of
-`#J(b₁, b₂)⁻¹`, where `J(b₁, b₂)` is the ideal of `2 × 2` minors of `(b₁, b₂)`, is at most
-`p^{r(2n+1)} ((1 - p^{-(n+1)})² + 2 p^{1-n})`. For integral lifts with minors `G(b₁, b₂)` one has
-`pʳ #J(b₁, b₂)⁻¹ = gcd(G(b₁, b₂), pʳ)`, so the sum of these capped greatest common divisors is
-at most `p^{2r(n+1)} (1 + O(p^{1-n}))`, uniformly in `r`. -/
+/-- *The sum of the minors over pairs of primitive points.* For a prime {lean}`p`, $`r \ge 0` and
+$`n \ge 2`, the sum over pairs $`b_1, b_2` of primitive points modulo $`p^r` in $`n + 1` coordinates
+of $`\#J(b_1, b_2)^{-1}`, where $`J(b_1, b_2)` is the ideal of $`2 \times 2` minors of
+$`(b_1, b_2)`, is at most $`p^{r(2n+1)} ((1 - p^{-(n+1)})^2 + 2 p^{1-n})`. For integral lifts with
+minors $`G(b_1, b_2)` one has $`p^r \#J(b_1, b_2)^{-1} = \gcd(G(b_1, b_2), p^r)`, so the sum of
+these capped greatest common divisors is at most $`p^{2r(n+1)} (1 + O(p^{1-n}))`, uniformly in
+{lean}`r`. -/
 theorem sum_inv_natCard_minorsIdeal_span_pair_le_zmod_prime_pow (p r : ℕ) [Fact p.Prime]
     (hn : 2 ≤ n) :
     ∑ b₁ ∈ primitiveVectors (Fin (n + 1)) (ZMod (p ^ r)),
@@ -229,12 +237,12 @@ theorem sum_inv_natCard_minorsIdeal_span_pair_le_zmod_prime_pow (p r : ℕ) [Fac
         exact mul_le_mul_of_nonneg_left (by nlinarith) (by positivity)
     _ = _ := by rw [div_eq_mul_inv, mul_comm 2]
 
-/-- **The second moment of local densities modulo `pʳ`.** For a prime `p`, `d ≠ 0` and `n ≥ 2`,
-the sum over the primitive coefficient vectors `a` modulo `pʳ` of the forms of degree `d` in
-`n + 1` variables of the squared local density `σ(a; pʳ) ^ 2` is at most
-`p^{rN} ((1 - p^{-(n+1)})² + 2 p^{1-n})`, where `N = binom(n + d, d)` is the number of monomials.
-For `r ≥ 1` there are `p^{rN} (1 - p^{-N})` such vectors, so the mean of `σ²` is at most
-`1 + O(p^{1-n})`, uniformly in `r`. -/
+/-- *The second moment of local densities modulo $`p^r`.* For a prime {lean}`p`, $`d \ne 0` and
+$`n \ge 2`, the sum over the primitive coefficient vectors $`a` modulo $`p^r` of the forms of degree
+{lean}`d` in $`n + 1` variables of the squared local density $`\sigma(a; p^r)^2` is at most
+$`p^{rN} ((1 - p^{-(n+1)})^2 + 2 p^{1-n})`, where $`N = \operatorname{binom}(n + d, d)` is the
+number of monomials. For $`r \ge 1` there are $`p^{rN} (1 - p^{-N})` such vectors, so the mean of
+$`\sigma^2` is at most $`1 + O(p^{1-n})`, uniformly in {lean}`r`. -/
 theorem sum_localDensity_sq_le_zmod_prime_pow (p r : ℕ) [Fact p.Prime] (hd : d ≠ 0)
     (hn : 2 ≤ n) :
     ∑ a ∈ primitiveVectors (Monomials (Fin (n + 1)) d) (ZMod (p ^ r)), localDensity a ^ 2 ≤
@@ -259,9 +267,9 @@ theorem sum_localDensity_sq_le_zmod_prime_pow (p r : ℕ) [Fact p.Prime] (hd : d
         rw [card_monomials_fin, Nat.cast_pow, ← pow_mul, ← pow_mul]
         field_simp
 
-/-- The elementary inequality behind the variance bound: for `0 ≤ t ≤ 1/2`, `n ≥ 2` and
-`N ≥ n + 1`, with `x = t^(n+1)`, `y = t^(N-1)`, `z = t^N` and `w = t^(n-1)`,
-`(1 - x)² + 2w - 2(1 - x)(1 - y) + (1 - z) ≤ 4w(1 - z)`. -/
+/-- The elementary inequality behind the variance bound: for $`0 \le t \le 1/2`, $`n \ge 2` and
+$`N \ge n + 1`, with $`x = t^{n+1}`, $`y = t^{N-1}`, $`z = t^N` and $`w = t^{n-1}`,
+$`(1 - x)^2 + 2w - 2(1 - x)(1 - y) + (1 - z) \le 4w(1 - z)`. -/
 private theorem one_sub_pow_sq_add_sub_le {t : ℝ} (ht₀ : 0 ≤ t) (ht : t ≤ 1 / 2) {N : ℕ}
     (hn : 2 ≤ n) (hN : n + 1 ≤ N) :
     (1 - t ^ (n + 1)) ^ 2 + t ^ (n - 1) * 2 - 2 * ((1 - t ^ (n + 1)) * (1 - t ^ (N - 1))) +
@@ -285,9 +293,9 @@ private theorem one_sub_pow_sq_add_sub_le {t : ℝ} (ht₀ : 0 ≤ t) (ht : t �
     mul_le_mul_of_nonneg_left (hcube (show 3 ≤ N by omega)) hw₀,
     mul_nonneg (pow_nonneg ht₀ (n + 1)) hy₀]
 
-/-- **Local densities concentrate about one.** For a prime `p`, `d ≠ 0` and `n ≥ 2`, the mean of
-`(σ(a; pʳ) - 1) ^ 2` over the primitive coefficient vectors `a` modulo `pʳ` of the forms of degree
-`d` in `n + 1` variables is at most `4 p^{1-n}`, uniformly in `r`. -/
+/-- *Local densities concentrate about one.* For a prime {lean}`p`, $`d \ne 0` and $`n \ge 2`, the
+mean of $`(\sigma(a; p^r) - 1)^2` over the primitive coefficient vectors $`a` modulo $`p^r` of the
+forms of degree {lean}`d` in $`n + 1` variables is at most $`4 p^{1-n}`, uniformly in {lean}`r`. -/
 theorem sum_localDensity_sub_one_sq_div_card_primitiveVectors_le_zmod_prime_pow (p r : ℕ)
     [Fact p.Prime] (hd : d ≠ 0) (hn : 2 ≤ n) :
     (∑ a ∈ primitiveVectors (Monomials (Fin (n + 1)) d) (ZMod (p ^ r)), (localDensity a - 1) ^ 2) /

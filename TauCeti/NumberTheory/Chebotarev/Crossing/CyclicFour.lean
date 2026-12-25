@@ -7,12 +7,15 @@ module
 
 public import Mathlib.Algebra.Group.TypeTags.Finite
 public import TauCeti.NumberTheory.Chebotarev.Crossing.CrossingConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The four-element cyclic crossing test
 
 For an auxiliary cyclic group of order four, exactly three elements have order divisible by
-two. This identifies the tag proportion as `3 / 4`, rather than the `1 / 4` that results from
+two. This identifies the tag proportion as $`3 / 4`, rather than the $`1 / 4` that results from
 counting only a chosen generator. The same count determines the crossing constant after the
 automorphism-group factor is included.
 -/
@@ -28,14 +31,14 @@ theorem card_taggedElements_two_of_card_four {H : Type*} [Group H] [Fintype H]
   rw [card_taggedElements_eq_sum_totient, ← Nat.card_eq_fintype_card, hH]
   decide
 
-/-- In the standard model `C₄ = Multiplicative (ZMod 4)`, three elements are tagged for
-`f = 2`. -/
+/-- In the standard model {forward_lean}`C₄ = Multiplicative (ZMod 4)`, three elements are tagged
+for $`f = 2`. -/
 theorem card_taggedElements_two_zmod_four :
     (taggedElements (H := Multiplicative (ZMod 4)) 2).card = 3 :=
   card_taggedElements_two_of_card_four (by rw [Nat.card_eq_fintype_card]; decide)
 
 /-- A four-element cyclic auxiliary group contributes three tags, so its crossing constant is
-`3 / (4 * #Aut_K(L))`. -/
+$`3 / (4 \cdot \#\operatorname{Aut}_K(L))`. -/
 theorem crossingConstant_two_of_card_four
     (K L : Type*) [CommSemiring K] [Semiring L] [Algebra K L]
     {H : Type*} [Group H] [Fintype H] [IsCyclic H]

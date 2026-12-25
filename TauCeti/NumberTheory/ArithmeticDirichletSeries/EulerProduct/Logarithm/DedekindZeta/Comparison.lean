@@ -8,28 +8,35 @@ module
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.BoundedCoefficients
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logarithm.DedekindZeta.Basic
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logarithm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler products compared with the Dedekind zeta function
 
-On the half-plane of absolute convergence, the logarithm of the modulus of an Euler product
-with local coefficients of modulus at most one is bounded in absolute value by the logarithm
-of the Dedekind zeta function on the real axis; with
-`TauCeti.log_dedekindZeta_re_le_two_rpow_mul_finrank` this gives exponential decay in the real
-part, in particular for unitary ideal L-series.
+On the half-plane of absolute convergence, the logarithm of the modulus of an Euler product with
+local coefficients of modulus at most one is bounded in absolute value by the logarithm of the
+Dedekind zeta function on the real axis; with
+{name (scope := "TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logarithm.DedekindZeta.ExpBound")}`TauCeti.log_dedekindZeta_re_le_two_rpow_mul_finrank`
+this gives exponential decay in the real part, in particular for unitary ideal L-series.
 
 ## Main results
 
-* `TauCeti.abs_log_norm_primeEulerProduct_le_log_dedekindZeta_re`: `|log ‖P(a, s)‖| ≤ log ζ_K(Re s)`
-  for `‖a‖ ≤ 1` and `Re s > 1`.
-* `TauCeti.UnitaryIdealWeight.abs_log_norm_LSeries_le_log_dedekindZeta_re`: the same for unitary
-  ideal L-series.
+* {forward}`TauCeti.abs_log_norm_primeEulerProduct_le_log_dedekindZeta_re`:
+  $`|\log \|P(a, s)\|| \le \log \zeta_K(\operatorname{Re} s)` for $`\|a\| \le 1` and
+  $`\operatorname{Re} s > 1`.
+* {forward}`TauCeti.UnitaryIdealWeight.abs_log_norm_LSeries_le_log_dedekindZeta_re`: the same for
+  unitary ideal L-series.
 
 ## Provenance
 
-The comparison follows `New.abs_log_mass_ratio_sub_le` in
-`grh/src/Lib/SiegelWeil/OneVector/SiegelClassSum.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead1` (Apache 2.0).
+The comparison follows the source's lemma on the absolute logarithm of the mass ratio in
+[grh/src/Lib/SiegelWeil/OneVector/SiegelClassSum.lean][SiegelClassSum] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1] (Apache 2.0).
+
+[SiegelClassSum]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/OneVector/SiegelClassSum.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -41,7 +48,7 @@ namespace TauCeti
 variable {K : Type*} [Field K] [NumberField K]
 
 /-- The Dedekind zeta function bounds the absolute logarithm of the modulus of any Euler
-product with coefficients of modulus at most one, on the half-plane `Re s > 1`. -/
+product with coefficients of modulus at most one, on the half-plane $`\operatorname{Re} s > 1`. -/
 theorem abs_log_norm_primeEulerProduct_le_log_dedekindZeta_re
     {a : HeightOneSpectrum (𝓞 K) → ℂ} (ha : ∀ P, ‖a P‖ ≤ 1) {s : ℂ} (hs : 1 < s.re) :
     |Real.log ‖primeEulerProduct a s‖| ≤ Real.log (dedekindZeta K s.re).re := by
@@ -67,7 +74,7 @@ theorem abs_log_norm_primeEulerProduct_le_log_dedekindZeta_re
 namespace UnitaryIdealWeight
 
 /-- The logarithm of the modulus of a unitary ideal L-series is bounded in absolute value by
-`log ζ_K(Re s)` on `Re s > 1`. -/
+$`\log \zeta_K(\operatorname{Re} s)` on $`\operatorname{Re} s > 1`. -/
 theorem abs_log_norm_LSeries_le_log_dedekindZeta_re (χ : UnitaryIdealWeight K) {s : ℂ}
     (hs : 1 < s.re) :
     |Real.log ‖LSeries (normCoeff K χ.toIdealArithmeticFunction) s‖| ≤

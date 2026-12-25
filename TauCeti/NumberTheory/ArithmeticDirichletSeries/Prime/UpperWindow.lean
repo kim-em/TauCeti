@@ -15,13 +15,15 @@ import TauCeti.NumberTheory.LFunctions.DedekindZeta.Rat
 import TauCeti.NumberTheory.LFunctions.Zeros.RiemannHypotheses.HalfPlane
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Basic
 
+set_option doc.verso true
+
 /-!
 # Upper Chebyshev bounds on scale windows
 
-An upper bound for the prime ideal counting error `ψ_K(x) - x` on arbitrarily far-out
+An upper bound for the prime ideal counting error $`\psi_K(x) - x` on arbitrarily far-out
 power windows leaves at most the obstruction of a rightmost real zero of Dedekind zeta.
 For the rational field there are no real zeros in the relevant interval. The proof uses
-windowed Landau for the continued Laplace transform of the error in the variable `log x`.
+windowed Landau for the continued Laplace transform of the error in the variable $`\log x`.
 -/
 
 public section
@@ -35,8 +37,9 @@ open LFunctions
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- An upper bound of order `x ^ θ` for `ψ_K(x) - x` on arbitrarily far-out power windows
-implies either zero-freeness in `Re s > θ` or a rightmost real zero of `ζ_K` in `(θ, 1)`. -/
+/-- An upper bound of order $`x^{\theta}` for $`\psi_K(x) - x` on arbitrarily far-out power windows
+implies either zero-freeness in $`\operatorname{Re} s > \theta` or a rightmost real zero of
+$`\zeta_K` in $`(\theta, 1)`. -/
 theorem zeroFreeRightOf_or_exists_rightmost_real_zero_of_hasWindows_primePsi_sub_le_rpow
     {θ C L : ℝ} (hθ : 0 ≤ θ) (hL : 1 < L)
     (hwin : HasWindows {x | primePsi K univ x - x ≤ C * x ^ θ} L) :
@@ -72,8 +75,8 @@ theorem zeroFreeRightOf_or_exists_rightmost_real_zero_of_hasWindows_primePsi_sub
         K hβ₀.le).mpr hmax⟩
   · exact .inl fun ρ hρ ↦ le_of_not_gt fun h ↦ hp ⟨ρ, hρ, h⟩
 
-/-- For the rational field, an upper bound of order `x ^ θ` for `ψ(x) - x` on arbitrarily
-far-out power windows excludes zeros of Riemann zeta to the right of `θ`. -/
+/-- For the rational field, an upper bound of order $`x^{\theta}` for $`\psi(x) - x` on arbitrarily
+far-out power windows excludes zeros of Riemann zeta to the right of {lean}`θ`. -/
 theorem zeroFreeRightOf_riemannZeta_of_hasWindows_psi_sub_le_rpow {θ C L : ℝ}
     (hθ : 0 ≤ θ) (hL : 1 < L) (hwin : HasWindows {x | Chebyshev.psi x - x ≤ C * x ^ θ} L) :
     ZeroFreeRightOf θ riemannZeta := by

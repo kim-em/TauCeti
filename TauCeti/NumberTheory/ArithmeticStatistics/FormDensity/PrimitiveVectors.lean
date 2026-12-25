@@ -17,38 +17,47 @@ import TauCeti.Data.ZMod.LocalRing
 import TauCeti.LinearAlgebra.Unimodular.Card
 import TauCeti.LinearAlgebra.Unimodular.Extension
 import TauCeti.RingTheory.LocalRing.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive vectors over finite rings
 
-A vector `v : ι → R` over a finite commutative ring is *primitive* when its coordinates generate
-the unit ideal, that is when it is unimodular in the sense of `Module.IsUnimodular`. Over
-`R = ZMod Q` these are the residue vectors `b` with `gcd(Q, b₀, …, bₙ) = 1`, the points over which
-the local density of a form modulo `Q` counts zeros. This file defines the finite set
-`FormDensity.primitiveVectors ι R` and computes it:
+A vector $`v : \iota \to R` over a finite commutative ring is _primitive_ when its coordinates
+generate the unit ideal, that is when it is unimodular in the sense of {name}`Module.IsUnimodular`.
+Over {forward_lean}`R = ZMod Q` these are the residue vectors $`b` with
+$`\gcd(Q, b_0, \ldots, b_n) = 1`, the points over which the local density of a form modulo $`Q`
+counts zeros. This file defines the finite set
+{forward (full := TauCeti.FormDensity.primitiveVectors)}`FormDensity.primitiveVectors` ι R and
+computes it:
 
-* membership is unimodularity (`FormDensity.mem_primitiveVectors`), and modulo `Q` it is the
-  condition `gcd(Q, b₀, …, bₙ) = 1` on integer lifts
-  (`FormDensity.mem_primitiveVectors_zmod_iff_gcd`);
+* membership is unimodularity
+  ({forward (full := TauCeti.FormDensity.mem_primitiveVectors)}`FormDensity.mem_primitiveVectors`),
+  and modulo $`Q` it is the condition $`\gcd(Q, b_0, \ldots, b_n) = 1` on integer lifts
+  ({forward (full := TauCeti.FormDensity.mem_primitiveVectors_zmod_iff_gcd)}`FormDensity.mem_primitiveVectors_zmod_iff_gcd`);
 * by the Chinese remainder theorem the count is multiplicative in coprime moduli
-  (`FormDensity.card_primitiveVectors_zmod_mul`);
-* modulo a positive prime power there are `p ^ (r m) - p ^ ((r - 1) m)` primitive vectors of length
-  `m` (`FormDensity.card_primitiveVectors_zmod_prime_pow`);
-* over a finite local ring whose residue field has `q` elements there are `#Rᵐ (1 - q⁻ᵐ)`
-  primitive vectors of length `m`, as a real number (`FormDensity.cast_card_primitiveVectors`),
-  which modulo a positive prime power is `p^(r m) (1 - p⁻ᵐ)`
-  (`FormDensity.cast_card_primitiveVectors_zmod_prime_pow`);
-* over a finite local ring with maximal ideal `𝔪`, the primitive vectors of length `m` orthogonal
-  to a fixed primitive vector number `#Rᵐ⁻¹ - #𝔪ᵐ⁻¹`, whichever primitive vector is fixed
-  (`FormDensity.card_primitiveVectors_filter_dotProduct_eq_zero`).
+  ({forward (full := TauCeti.FormDensity.card_primitiveVectors_zmod_mul)}`FormDensity.card_primitiveVectors_zmod_mul`);
+* modulo a positive prime power there are $`p^{r m} - p^{(r - 1) m}` primitive vectors of length
+  $`m`
+  ({forward (full := TauCeti.FormDensity.card_primitiveVectors_zmod_prime_pow)}`FormDensity.card_primitiveVectors_zmod_prime_pow`);
+* over a finite local ring whose residue field has $`q` elements there are $`\#R^m (1 - q^{-m})`
+  primitive vectors of length $`m`, as a real number
+  ({forward (full := TauCeti.FormDensity.cast_card_primitiveVectors)}`FormDensity.cast_card_primitiveVectors`),
+  which modulo a positive prime power is $`p^{r m} (1 - p^{-m})`
+  ({forward (full := TauCeti.FormDensity.cast_card_primitiveVectors_zmod_prime_pow)}`FormDensity.cast_card_primitiveVectors_zmod_prime_pow`);
+* over a finite local ring with maximal ideal $`\mathfrak{m}`, the primitive vectors of length $`m`
+  orthogonal to a fixed primitive vector number $`\#R^{m-1} - \#\mathfrak{m}^{m-1}`, whichever
+  primitive vector is fixed
+  ({forward (full := TauCeti.FormDensity.card_primitiveVectors_filter_dotProduct_eq_zero)}`FormDensity.card_primitiveVectors_filter_dotProduct_eq_zero`).
 
 The general facts about unimodular vectors that these rest on are in
-`TauCeti.LinearAlgebra.Unimodular`, `TauCeti.LinearAlgebra.Unimodular.Card` and
-`TauCeti.RingTheory.LocalRing.Card`.
+{module}`TauCeti.LinearAlgebra.Unimodular`, {module}`TauCeti.LinearAlgebra.Unimodular.Card` and
+{module}`TauCeti.RingTheory.LocalRing.Card`.
 
 ## References
 
-* T. Browning, P. Le Boudec, W. Sawin, *The Hasse principle for random Fano hypersurfaces*,
+* T. Browning, P. Le Boudec, W. Sawin, _The Hasse principle for random Fano hypersurfaces_,
   arXiv:2006.02356v1, §5.1 and (5.10).
 -/
 
@@ -74,8 +83,8 @@ theorem mem_primitiveVectors {v : ι → R} :
     v ∈ primitiveVectors ι R ↔ Module.IsUnimodular R v := by
   simp [primitiveVectors]
 
-/-- **Primitivity modulo `Q` as a gcd condition.** The reduction modulo `Q` of an integral vector
-`b` is primitive exactly when `gcd(Q, b₀, …, bₙ) = 1`. -/
+/-- *Primitivity modulo {lean}`Q` as a gcd condition.* The reduction modulo {lean}`Q` of an integral
+vector {lean}`b` is primitive exactly when $`\gcd(Q, b_0, \ldots, b_n) = 1`. -/
 theorem mem_primitiveVectors_zmod_iff_gcd {Q : ℕ} [NeZero Q] {b : ι → ℤ} :
     (fun i ↦ (b i : ZMod Q)) ∈ primitiveVectors ι (ZMod Q) ↔ Int.gcd Q (univ.gcd b) = 1 := by
   rw [mem_primitiveVectors]
@@ -110,8 +119,8 @@ theorem card_primitiveVectors :
   rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
   congr 1
 
-/-- **Chinese remainder theorem for primitive vectors.** For coprime moduli, the number of
-primitive vectors modulo `Q₁ Q₂` is the product of the numbers modulo `Q₁` and modulo `Q₂`. -/
+/-- *Chinese remainder theorem for primitive vectors.* For coprime moduli, the number of primitive
+vectors modulo $`Q_1 Q_2` is the product of the numbers modulo {lean}`Q₁` and modulo {lean}`Q₂`. -/
 theorem card_primitiveVectors_zmod_mul {Q₁ Q₂ : ℕ} [NeZero Q₁] [NeZero Q₂]
     (h : Q₁.Coprime Q₂) :
     #(primitiveVectors ι (ZMod (Q₁ * Q₂))) =
@@ -127,8 +136,8 @@ theorem card_primitiveVectors_of_subsingleton [Subsingleton R] : #(primitiveVect
   rw [this, card_univ, Fintype.card_eq_one_iff]
   exact ⟨0, fun _ ↦ Subsingleton.elim _ _⟩
 
-/-- **Counting primitive vectors modulo a prime power.** For a prime `p` and `r ≠ 0` there are
-`p ^ (r m) - p ^ ((r - 1) m)` primitive vectors of length `m` modulo `p ^ r`; for `m = 0` both
+/-- *Counting primitive vectors modulo a prime power.* For a prime {lean}`p` and $`r \ne 0` there
+are $`p^{r m} - p^{(r - 1) m}` primitive vectors of length $`m` modulo $`p^r`; for $`m = 0` both
 sides vanish. -/
 theorem card_primitiveVectors_zmod_prime_pow (p r : ℕ) [Fact p.Prime] (hr : r ≠ 0) :
     #(primitiveVectors ι (ZMod (p ^ r))) =
@@ -143,8 +152,8 @@ theorem card_primitiveVectors_zmod_prime_pow (p r : ℕ) [Fact p.Prime] (hr : r 
     pow_mul, pow_mul]
 
 variable (ι) in
-/-- Over a finite local ring with residue field of size `q`, there are `#Rᵐ (1 - q⁻ᵐ)` primitive
-vectors of length `m`, as a real number. -/
+/-- Over a finite local ring with residue field of size $`q`, there are $`\#R^m (1 - q^{-m})`
+primitive vectors of length $`m`, as a real number. -/
 theorem cast_card_primitiveVectors [IsLocalRing R] :
     (#(primitiveVectors ι R) : ℝ) =
       (Nat.card R : ℝ) ^ Fintype.card ι *
@@ -158,8 +167,8 @@ theorem cast_card_primitiveVectors [IsLocalRing R] :
   field_simp
   linarith
 
-/-- **Counting primitive vectors modulo a prime power, as a real number.** For a prime `p` and
-`r ≠ 0` there are `p^(r m) (1 - p⁻ᵐ)` primitive vectors of length `m` modulo `p ^ r`. -/
+/-- *Counting primitive vectors modulo a prime power, as a real number.* For a prime {lean}`p` and
+$`r \ne 0` there are $`p^{r m} (1 - p^{-m})` primitive vectors of length $`m` modulo $`p^r`. -/
 theorem cast_card_primitiveVectors_zmod_prime_pow (p r : ℕ) [Fact p.Prime] (hr : r ≠ 0) :
     (#(primitiveVectors ι (ZMod (p ^ r))) : ℝ) =
       (p : ℝ) ^ (r * Fintype.card ι) * (1 - ((p : ℝ) ^ Fintype.card ι)⁻¹) := by
@@ -171,8 +180,9 @@ section LocalRing
 
 variable [IsLocalRing R] [DecidableEq R]
 
-/-- Over a finite local ring, the primitive vectors of length `m` with a prescribed zero coordinate
-are the primitive vectors of length `m - 1`: there are `#Rᵐ⁻¹ - #𝔪ᵐ⁻¹` of them. -/
+/-- Over a finite local ring, the primitive vectors of length $`m` with a prescribed zero coordinate
+are the primitive vectors of length $`m - 1`: there are $`\#R^{m-1} - \#\mathfrak{m}^{m-1}` of them.
+-/
 theorem card_primitiveVectors_filter_apply_eq_zero (j : ι) :
     #{a ∈ primitiveVectors ι R | a j = 0} =
       Nat.card R ^ (Fintype.card ι - 1) - Nat.card (maximalIdeal R) ^ (Fintype.card ι - 1) := by
@@ -205,9 +215,9 @@ theorem card_primitiveVectors_filter_apply_eq_zero (j : ι) :
     funext i
     simp [i.property]
 
-/-- **Primitive vectors orthogonal to a primitive vector.** Over a finite local ring, for a
-primitive vector `w` of length `m`, there are `#Rᵐ⁻¹ - #𝔪ᵐ⁻¹` primitive vectors `a` with
-`a ⬝ᵥ w = 0`, independently of `w`. -/
+/-- *Primitive vectors orthogonal to a primitive vector.* Over a finite local ring, for a primitive
+vector {lean}`w` of length $`m`, there are $`\#R^{m-1} - \#\mathfrak{m}^{m-1}` primitive vectors
+$`a` with $`a \cdot w = 0`, independently of {lean}`w`. -/
 theorem card_primitiveVectors_filter_dotProduct_eq_zero {w : ι → R}
     (hw : Module.IsUnimodular R w) :
     #{a ∈ primitiveVectors ι R | a ⬝ᵥ w = 0} =

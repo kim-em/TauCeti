@@ -9,57 +9,66 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.NumberTheory.AbelSummation
 import TauCeti.Analysis.SpecialFunctions.LogIntegral.Basic
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Counting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abel summation for norm-indexed summatory functions
 
-Mathlib's `sum_mul_eq_sub_sub_integral_mul` is Abel summation for a sequence indexed by the natural
-numbers.  The counting arguments for ideal-indexed Dirichlet series instead sum a weight over a
-carrier indexed by ideals or by height-one primes, cut off inclusively by the absolute norm.
-This file supplies the bridge: the weight is regrouped into its norm fibres, Mathlib's identity is
+Mathlib's {name}`sum_mul_eq_sub_sub_integral_mul` is Abel summation for a sequence indexed by the
+natural numbers. The counting arguments for ideal-indexed Dirichlet series instead sum a weight over
+a carrier indexed by ideals or by height-one primes, cut off inclusively by the absolute norm. This
+file supplies the bridge: the weight is regrouped into its norm fibres, Mathlib's identity is
 applied to the resulting sequence, and the answer is read back as an equation between
-`TauCeti.summatory` functions.
+{name}`TauCeti.summatory` functions.
 
-The bridge is stated for a general Northcott index `N : ι → ℕ`, so that it applies to both the
-ideal carrier and the prime carrier.  The integral runs over the half-open interval `Set.Ioc`,
-so each boundary term is counted exactly once.
+The bridge is stated for a general Northcott index $`N : \iota \to \mathbb{N}`, so that it applies
+to both the ideal carrier and the prime carrier. The integral runs over the half-open interval
+{name}`Set.Ioc`, so each boundary term is counted exactly once.
 
 Mathlib's exact finite identity is consumed, not restated; only the norm-indexed bridges are added.
-The two prime identities below are the finite input to the transfer `ϑ(x) ∼ δx ⟹ π(x) ∼ δ Li(x)`
-of `TauCeti/NumberTheory/ArithmeticDirichletSeries/Transfer.lean`, which estimates the integrals
-appearing here.
+The two prime identities below are the finite input to the transfer
+$`\vartheta(x) \sim \delta x \implies \pi(x) \sim \delta \operatorname{Li}(x)` of
+{module -checked}`TauCeti.NumberTheory.ArithmeticDirichletSeries.Transfer`, which estimates the
+integrals appearing here.
 
 ## Main results
 
-* `TauCeti.summatory_mul_eq_sub_sub_integral_mul`: Abel summation between two real
-  cutoffs for a weight of the form `i ↦ w i * g (N i)`.
-* `TauCeti.summatory_mul_eq_sub_integral_mul_of_le`: Abel summation from a real lower bound.
-* `TauCeti.idealSummatory_mul_eq_sub_integral_mul`: the cutoff-`1` form for nonzero ideals.
-* `TauCeti.primeSummatory_mul_eq_sub_integral_mul`: the cutoff-`2` form for the height-one primes
-  of a number field.
-* `TauCeti.primeSummatory_div_log_eq_div_log_add_integral`: its instance against `1 / log`,
-  `∑_{N𝔭 ≤ x} w(𝔭) / log N𝔭 = A(x) / log x + ∫_2^x A(t) / (t log² t) dt`.
-* `TauCeti.norm_summatory_mul_cpow_le_of_summatory_le`: an imaginary-power twist preserves a
-  positive power bound for partial sums, with an explicit constant.
-* `TauCeti.summatory_mul_rpow_neg_le`: a partial-sum bound `C t ^ β` gives an explicit bound for
-  the partial sums twisted by `(N i) ^ (-α)`, `α ≥ 0`.
-* `TauCeti.integrableOn_mul_summatory`: a summatory function times an integrable factor is
+* {forward}`TauCeti.summatory_mul_eq_sub_sub_integral_mul`: Abel summation between two real
+  cutoffs for a weight of the form $`i \mapsto w(i) \cdot g(N(i))`.
+* {forward}`TauCeti.summatory_mul_eq_sub_integral_mul_of_le`: Abel summation from a real lower
+  bound.
+* {forward}`TauCeti.idealSummatory_mul_eq_sub_integral_mul`: the cutoff-$`1` form for nonzero
+  ideals.
+* {forward}`TauCeti.primeSummatory_mul_eq_sub_integral_mul`: the cutoff-$`2` form for the height-one
+  primes of a number field.
+* {forward}`TauCeti.primeSummatory_div_log_eq_div_log_add_integral`: its instance against
+  $`1 / \log`,
+  $`\sum_{N\mathfrak{p} \le x} w(\mathfrak{p}) / \log N\mathfrak{p} = A(x) / \log x + \int_2^x A(t) / (t \log^2 t)\, dt`.
+* {forward}`TauCeti.norm_summatory_mul_cpow_le_of_summatory_le`: an imaginary-power twist preserves
+  a positive power bound for partial sums, with an explicit constant.
+* {forward}`TauCeti.summatory_mul_rpow_neg_le`: a partial-sum bound $`C t^{\beta}` gives an explicit
+  bound for the partial sums twisted by $`(N i)^{-\alpha}`, $`\alpha \ge 0`.
+* {forward}`TauCeti.integrableOn_mul_summatory`: a summatory function times an integrable factor is
   integrable on a compact interval, so the integrals above are genuine.
-* `TauCeti.summatory_mul_le_of_summatory_le` and `TauCeti.tsum_mul_le_of_summatory_le`: for a
-  nonnegative nonincreasing `g` and a carrier whose indices all have `N`-value at least `a`,
-  an upper bound `C` on the partial sums of `w` gives the upper bound `C * g a` for the twisted
-  partial sums and series.  This is how an eventual comparison of
-  counting functions becomes a comparison of Dirichlet series uniform in `s`.
-* `TauCeti.primeTheta_eq_log_mul_primeCount_sub_integral` and
-  `TauCeti.primeCount_eq_primeTheta_div_log_add_integral`: the two exact Abel identities relating
-  the weighted and unweighted prime counts,
-  `ϑ(x) = π(x) log x - ∫_2^x π(t)/t dt` and `π(x) = ϑ(x)/log x + ∫_2^x ϑ(t)/(t log²t) dt`.
-  Both hold for every real cutoff; below `2` all three terms vanish.
+* {forward}`TauCeti.summatory_mul_le_of_summatory_le` and
+  {forward}`TauCeti.tsum_mul_le_of_summatory_le`: for a nonnegative nonincreasing $`g` and a carrier
+  whose indices all have $`N`-value at least $`a`, an upper bound $`C` on the partial sums of $`w`
+  gives the upper bound $`C \cdot g(a)` for the twisted partial sums and series. This is how an
+  eventual comparison of counting functions becomes a comparison of Dirichlet series uniform in
+  $`s`.
+* {forward}`TauCeti.primeTheta_eq_log_mul_primeCount_sub_integral` and
+  {forward}`TauCeti.primeCount_eq_primeTheta_div_log_add_integral`: the two exact Abel identities
+  relating the weighted and unweighted prime counts,
+  $`\vartheta(x) = \pi(x) \log x - \int_2^x \pi(t)/t dt` and
+  $`\pi(x) = \vartheta(x)/\log x + \int_2^x \vartheta(t)/(t \log^2t) dt`. Both hold for every real
+  cutoff; below $`2` all three terms vanish.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, Chapter 1.
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapter I.2.
+* H. Davenport, _Multiplicative Number Theory_, Chapter 1.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapter I.2.
 -/
 
 public section
@@ -75,7 +84,7 @@ variable {ι : Type*} (N : ι → ℕ) [Northcott N] {𝕜 : Type*} [RCLike 𝕜
 /-! ### Regrouping a weight into its norm fibres -/
 
 /-- The sequence of fibre sums attached to a weight: the total weight of the indices of
-`N`-value exactly `n`.  This is the sequence handed to Mathlib's Abel summation. -/
+{lean}`N`-value exactly {lean}`n`.  This is the sequence handed to Mathlib's Abel summation. -/
 private noncomputable def normFiberSum (w : ι → 𝕜) (n : ℕ) : 𝕜 :=
   ∑ i ∈ normLE N (n : ℝ) with N i = n, w i
 
@@ -120,8 +129,8 @@ private theorem sum_Ioc_normFiberSum (w : ι → 𝕜) {a b : ℝ} (ha : 0 ≤ a
 
 /-! ### Abel summation over a Northcott carrier -/
 
-/-- The nonnegative-cutoff case of `summatory_mul_eq_sub_sub_integral_mul`: Mathlib's
-`sum_mul_eq_sub_sub_integral_mul` read through the norm fibres of `N`. -/
+/-- The nonnegative-cutoff case of {forward}`summatory_mul_eq_sub_sub_integral_mul`: Mathlib's
+{name}`sum_mul_eq_sub_sub_integral_mul` read through the norm fibres of {lean}`N`. -/
 private theorem summatory_mul_eq_sub_sub_integral_mul_of_nonneg (w : ι → 𝕜) {g : ℝ → 𝕜} {a b : ℝ}
     (ha : 0 ≤ a) (hab : a ≤ b) (hg_diff : ∀ t ∈ Set.Icc a b, DifferentiableAt ℝ g t)
     (hg_int : IntegrableOn (deriv g) (Set.Icc a b)) :
@@ -141,9 +150,9 @@ private theorem summatory_mul_eq_sub_sub_integral_mul_of_nonneg (w : ι → 𝕜
     ← summatory_eq_sum_Icc_normFiberSum N w ha, hI] at key
   exact key
 
-/-- **Integrability against a summatory function.**  A summatory function, multiplied by a factor
-integrable on a compact interval, is integrable there.  Below the cutoff `0` the summatory function
-vanishes, since `N` takes natural values. -/
+/-- *Integrability against a summatory function.*  A summatory function, multiplied by a factor
+integrable on a compact interval, is integrable there.  Below the cutoff $`0` the summatory function
+vanishes, since {lean}`N` takes natural values. -/
 theorem integrableOn_mul_summatory (w : ι → 𝕜) {f : ℝ → 𝕜} {a b : ℝ}
     (hf : IntegrableOn f (Set.Icc a b)) :
     IntegrableOn (fun t ↦ f t * summatory N w t) (Set.Icc a b) := by
@@ -163,13 +172,15 @@ theorem integrableOn_mul_summatory (w : ι → 𝕜) {f : ℝ → 𝕜} {a b : �
     · exact Or.inl ⟨ht.1, h⟩
     · exact Or.inr ⟨h, ht.2⟩
 
-/-- **Abel summation for a norm-indexed summatory function.**  For a weight `w` on the index type
-and a function `g` differentiable on `[a, b]`, the summatory function of the twisted weight
-`i ↦ w i * g (N i)` between the inclusive cutoffs `a` and `b` is the boundary term
-`g b · A(b) - g a · A(a)` minus the integral of `g' · A`, where `A = summatory N w`.
+/-- *Abel summation for a norm-indexed summatory function.* For a weight {lean}`w` on the index type
+and a function {lean}`g` differentiable on $`[a, b]`, the summatory function of the twisted weight
+$`i \mapsto w(i) \cdot g(N(i))` between the inclusive cutoffs {lean}`a` and {lean}`b` is the
+boundary term $`g b \cdot A(b) - g a \cdot A(a)` minus the integral of $`g' \cdot A`, where
+$`A = \operatorname{summatory}(N, w)`.
 
-This is Mathlib's `sum_mul_eq_sub_sub_integral_mul` read through the norm fibres of `N`.  Below the
-cutoff `0` every summatory function vanishes, so no sign condition on `a` is needed. -/
+This is Mathlib's {name}`sum_mul_eq_sub_sub_integral_mul` read through the norm fibres of {lean}`N`.
+Below the cutoff $`0` every summatory function vanishes, so no sign condition on {lean}`a` is
+needed. -/
 theorem summatory_mul_eq_sub_sub_integral_mul (w : ι → 𝕜) {g : ℝ → 𝕜} {a b : ℝ}
     (hab : a ≤ b) (hg_diff : ∀ t ∈ Set.Icc a b, DifferentiableAt ℝ g t)
     (hg_int : IntegrableOn (deriv g) (Set.Icc a b)) :
@@ -203,11 +214,11 @@ theorem summatory_mul_eq_sub_sub_integral_mul (w : ι → 𝕜) {g : ℝ → �
     rw [hz ha (fun i ↦ w i * g (N i)), hz ha w, hsplit]
     linear_combination key
 
-/-- Abel summation from a real cutoff `a` for a carrier all of whose indices have `N`-value at
-least `a`. The boundary term at `a` cancels, because there the twisted weight is `g a` times the
-untwisted one.
+/-- Abel summation from a real cutoff {lean}`a` for a carrier all of whose indices have
+{lean}`N`-value at least {lean}`a`. The boundary term at {lean}`a` cancels, because there the
+twisted weight is {lean}`g a` times the untwisted one.
 
-The identity holds for every cutoff `b`: below `a` all three terms vanish. -/
+The identity holds for every cutoff {lean}`b`: below {lean}`a` all three terms vanish. -/
 theorem summatory_mul_eq_sub_integral_mul_of_le {a : ℝ}
     (hN : ∀ i, a ≤ (N i : ℝ)) (w : ι → 𝕜) {g : ℝ → 𝕜} (b : ℝ)
     (hg_diff : ∀ t ∈ Set.Icc a b, DifferentiableAt ℝ g t)
@@ -245,9 +256,10 @@ private theorem norm_deriv_ofReal_cpow_neg (z : ℂ) (hz : z.re = 0)
     Complex.norm_cpow_eq_rpow_re_of_pos ht, Complex.sub_re, Complex.neg_re, Complex.one_re, hneg,
     Real.rpow_neg_one]
 
-/-- **The integral term of the Abel decomposition of an imaginary-power twist.** On `[1, x]` the
-derivative of `t ↦ t ^ (-z)` has norm `‖z‖ / t`, so a partial-sum bound `C t ^ θ` integrates to
-`(‖z‖ C / θ) x ^ θ`. The exponent is unchanged; the `1 / t` is what the integration absorbs. -/
+/-- *The integral term of the Abel decomposition of an imaginary-power twist.* On $`[1, x]` the
+derivative of $`t \mapsto t^{-z}` has norm $`\|z\| / t`, so a partial-sum bound $`C t^{\theta}`
+integrates to $`(\|z\| C / \theta) x^{\theta}`. The exponent is unchanged; the $`1 / t` is what the
+integration absorbs. -/
 private theorem norm_integral_deriv_ofReal_cpow_neg_mul_summatory_le (w : ι → ℂ)
     {C θ x : ℝ} (hx : 1 ≤ x) (hθ : 0 < θ) (z : ℂ) (hz : z.re = 0) (hC0 : 0 ≤ C)
     (hC : ∀ t ∈ Set.Icc 1 x, ‖summatory N w t‖ ≤ C * t ^ θ) :
@@ -284,10 +296,10 @@ private theorem norm_integral_deriv_ofReal_cpow_neg_mul_summatory_le (w : ι →
             (div_le_div_of_nonneg_right (sub_le_self _ zero_le_one) hθ.le) hzC
         _ = (‖z‖ * C / θ) * x ^ θ := by ring
 
-/-- **An imaginary-power Abel bound.** Suppose every index has `N`-value at least `1`, and the
-partial sums of `w` are bounded by `C * t ^ θ` on `[1, x]` for a positive exponent `θ`. Twisting
-the weight by `(N i) ^ (-z)` with `Re z = 0` preserves that exponent, at the cost of the explicit
-factor `1 + ‖z‖ / θ`. -/
+/-- *An imaginary-power Abel bound.* Suppose every index has {lean}`N`-value at least $`1`, and the
+partial sums of {lean}`w` are bounded by $`C \cdot t^{\theta}` on $`[1, x]` for a positive exponent
+{lean}`θ`. Twisting the weight by $`(N i)^{-z}` with $`\operatorname{Re} z = 0` preserves that
+exponent, at the cost of the explicit factor $`1 + \|z\| / \theta`. -/
 theorem norm_summatory_mul_cpow_le_of_summatory_le (hN : ∀ i, 1 ≤ (N i : ℝ)) (w : ι → ℂ)
     {C θ x : ℝ} (hx : 1 ≤ x) (hθ : 0 < θ) (z : ℂ) (hz : z.re = 0)
     (hC : ∀ t ∈ Set.Icc 1 x, ‖summatory N w t‖ ≤ C * t ^ θ) :
@@ -328,13 +340,14 @@ theorem norm_summatory_mul_cpow_le_of_summatory_le (hN : ∀ i, 1 ≤ (N i : ℝ
 
 /-! ### Negative real-power twists -/
 
-/-- **A negative-power Abel bound.** Suppose every index has `N`-value at least `1`, and the
-partial sums of a real weight `w` are at most `C * t ^ β` on `[1, x]`. Twisting the weight by
-`(N i) ^ (-α)` with `α ≥ 0` gives partial sums at most
-`C x ^ (β - α) + α C (x ^ (β - α) - 1) / (β - α)`.
+/-- *A negative-power Abel bound.* Suppose every index has {lean}`N`-value at least $`1`, and the
+partial sums of a real weight {lean}`w` are at most $`C \cdot t^{\beta}` on $`[1, x]`. Twisting the
+weight by $`(N i)^{-\alpha}` with $`\alpha \ge 0` gives partial sums at most
+$`C x^{\beta - \alpha} + \alpha C (x^{\beta - \alpha} - 1) / (\beta - \alpha)`.
 
-For `β > α` this is `O(x ^ (β - α))`, and for `β < α` it is bounded uniformly in `x`. No sign
-condition is imposed on `w`: only its partial sums are controlled. -/
+For $`\beta > \alpha` this is $`O(x^{\beta - \alpha})`, and for $`\beta < \alpha` it is bounded
+uniformly in {lean}`x`. No sign condition is imposed on {lean}`w`: only its partial sums are
+controlled. -/
 theorem summatory_mul_rpow_neg_le (hN : ∀ i, 1 ≤ (N i : ℝ)) (w : ι → ℝ) {C α β x : ℝ}
     (hα : 0 ≤ α) (hβα : β ≠ α) (hx : 1 ≤ x)
     (hC : ∀ t ∈ Set.Icc 1 x, summatory N w t ≤ C * t ^ β) :
@@ -386,12 +399,13 @@ theorem summatory_mul_rpow_neg_le (hN : ∀ i, 1 ≤ (N i : ℝ)) (w : ι → �
 
 /-! ### One-sided bounds for twisted sums -/
 
-/-- **A one-sided Abel bound.**  Let every index have `N`-value at least the cutoff `a`, and
-let `g` be nonincreasing on `[a, x]` with `0 ≤ g x`.  If the summatory function of a real weight `w`
-is at most `C` at every cutoff in `[a, x]`, then the summatory function at `x` of the twisted weight
-`i ↦ w i * g (N i)` is at most `C * g a`.
+/-- *A one-sided Abel bound.* Let every index have {lean}`N`-value at least the cutoff {lean}`a`,
+and let {lean}`g` be nonincreasing on $`[a, x]` with {lean}`0 ≤ g x`. If the summatory function of a
+real weight {lean}`w` is at most {lean}`C` at every cutoff in $`[a, x]`, then the summatory function
+at {lean}`x` of the twisted weight $`i \mapsto w(i) \cdot g(N(i))` is at most {lean}`C * g a`.
 
-No sign condition is imposed on `w` or on `C`: only the partial sums of `w` are controlled. -/
+No sign condition is imposed on {lean}`w` or on {lean}`C`: only the partial sums of {lean}`w` are
+controlled. -/
 theorem summatory_mul_le_of_summatory_le {a : ℝ} (hN : ∀ i, a ≤ N i) (w : ι → ℝ)
     {g : ℝ → ℝ} {C x : ℝ} (hx : a ≤ x) (hC : ∀ t ∈ Set.Icc a x, summatory N w t ≤ C)
     (hg_diff : ∀ t ∈ Set.Icc a x, DifferentiableAt ℝ g t)
@@ -423,11 +437,11 @@ theorem summatory_mul_le_of_summatory_le {a : ℝ} (hN : ∀ i, a ≤ N i) (w : 
   rw [integral_mul_const, hftc] at hmono
   nlinarith [mul_le_mul_of_nonneg_left (hC x ⟨hx, le_rfl⟩) hg_nonneg]
 
-/-- **A one-sided Abel bound for the full series.**  Let every index have `N`-value at least the
-cutoff `a`.  If the summatory function of a real weight `w` is at most `C` at every cutoff
-`t ≥ a`, and `g` is nonnegative and nonincreasing on `[a, ∞)`, then the sum of the summable twisted
-family `i ↦ w i * g (N i)` is at most `C * g a`. No integrability of `deriv g` is assumed: it
-follows from the monotonicity of `g`. -/
+/-- *A one-sided Abel bound for the full series.* Let every index have {lean}`N`-value at least the
+cutoff {lean}`a`. If the summatory function of a real weight {lean}`w` is at most {lean}`C` at every
+cutoff $`t \ge a`, and {lean}`g` is nonnegative and nonincreasing on $`[a, \infty)`, then the sum of
+the summable twisted family $`i \mapsto w(i) \cdot g(N(i))` is at most {lean}`C * g a`. No
+integrability of {lean}`deriv g` is assumed: it follows from the monotonicity of {lean}`g`. -/
 theorem tsum_mul_le_of_summatory_le {a : ℝ} (hN : ∀ i, a ≤ N i) (w : ι → ℝ)
     {g : ℝ → ℝ} {C : ℝ} (hC : ∀ t, a ≤ t → summatory N w t ≤ C)
     (hg_diff : ∀ t, a ≤ t → DifferentiableAt ℝ g t)
@@ -444,7 +458,7 @@ theorem tsum_mul_le_of_summatory_le {a : ℝ} (hN : ∀ i, a ≤ N i) (w : ι �
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- Abel summation over the nonzero ideals of `𝓞 K`, from the cutoff `1`. -/
+/-- Abel summation over the nonzero ideals of {lean}`𝓞 K`, from the cutoff $`1`. -/
 theorem idealSummatory_mul_eq_sub_integral_mul (w : (Ideal (𝓞 K))⁰ → 𝕜) {g : ℝ → 𝕜}
     (x : ℝ) (hg_diff : ∀ t ∈ Set.Icc 1 x, DifferentiableAt ℝ g t)
     (hg_int : IntegrableOn (deriv g) (Set.Icc 1 x)) :
@@ -467,7 +481,7 @@ theorem norm_idealSummatory_mul_cpow_le_of_summatory_le
       (fun I : (Ideal (𝓞 K))⁰ ↦ Ideal.absNorm (I : Ideal (𝓞 K)))
       one_le_absNorm_real_of_nonZeroDivisors w hx hθ z hz hC
 
-/-- Abel summation over the height-one primes of `𝓞 K`, from the cutoff `2`. -/
+/-- Abel summation over the height-one primes of {lean}`𝓞 K`, from the cutoff $`2`. -/
 theorem primeSummatory_mul_eq_sub_integral_mul (w : HeightOneSpectrum (𝓞 K) → ℝ) {g : ℝ → ℝ}
     (x : ℝ) (hg_diff : ∀ t ∈ Set.Icc 2 x, DifferentiableAt ℝ g t)
     (hg_int : IntegrableOn (deriv g) (Set.Icc 2 x)) :
@@ -476,10 +490,10 @@ theorem primeSummatory_mul_eq_sub_integral_mul (w : HeightOneSpectrum (𝓞 K) �
   summatory_mul_eq_sub_integral_mul_of_le _ two_le_absNorm_asIdeal_real w x
     hg_diff hg_int
 
-/-- **Abel summation against `1 / log`.**  For a weight `w` on the height-one primes with
-summatory function `A = primeSummatory K w`,
-`∑_{N𝔭 ≤ x} w(𝔭) / log N𝔭 = A(x) / log x + ∫_2^x A(t) / (t log² t) dt`.
-The identity holds for every real cutoff; below `2` all three terms vanish. -/
+/-- *Abel summation against $`1 / \log`.* For a weight {lean}`w` on the height-one primes with
+summatory function $`A = \operatorname{primeSummatory}(K, w)`,
+$`\sum_{N\mathfrak{p} \le x} w(\mathfrak{p}) / \log N\mathfrak{p} = A(x) / \log x + \int_2^x A(t) / (t \log^2 t)\, dt`.
+The identity holds for every real cutoff; below $`2` all three terms vanish. -/
 theorem primeSummatory_div_log_eq_div_log_add_integral (w : HeightOneSpectrum (𝓞 K) → ℝ)
     (x : ℝ) :
     primeSummatory K (fun v ↦ w v / Real.log (Ideal.absNorm v.asIdeal : ℝ)) x =
@@ -516,9 +530,9 @@ private theorem primeCount_eq_primeSummatory (S : Set (HeightOneSpectrum (𝓞 K
     primeCount K S x = primeSummatory K (S.indicator 1) x := by
   rw [primeCount_apply, primeSummatory_apply]
 
-/-- **Chebyshev's `ϑ` from `π`.**  The logarithmically weighted prime count is recovered from the
-unweighted one by Abel summation, with the inclusive cutoff `N𝔭 ≤ x` and the half-open
-integration range `Set.Ioc 2 x`. -/
+/-- *Chebyshev's $`\vartheta` from $`\pi`.* The logarithmically weighted prime count is recovered
+from the unweighted one by Abel summation, with the inclusive cutoff $`N\mathfrak{p} \le x` and the
+half-open integration range {lean}`Set.Ioc 2 x`. -/
 theorem primeTheta_eq_log_mul_primeCount_sub_integral (S : Set (HeightOneSpectrum (𝓞 K)))
     (x : ℝ) :
     primeTheta K S x =
@@ -546,10 +560,10 @@ theorem primeTheta_eq_log_mul_primeCount_sub_integral (S : Set (HeightOneSpectru
     setIntegral_congr_fun measurableSet_Ioc fun t _ ↦ by rw [Real.deriv_log, inv_mul_eq_div]
   rw [key, hI]
 
-/-- **Chebyshev's `π` from `ϑ`.**  The unweighted prime count is recovered from the logarithmically
-weighted one by Abel summation.  This is the finite identity whose two terms
-`TauCeti/NumberTheory/ArithmeticDirichletSeries/Transfer.lean` estimates in order to turn
-`ϑ(x) ∼ δx` into `π(x) ∼ δ Li(x)`. -/
+/-- *Chebyshev's $`\pi` from $`\vartheta`.* The unweighted prime count is recovered from the
+logarithmically weighted one by Abel summation. This is the finite identity whose two terms
+{module -checked}`TauCeti.NumberTheory.ArithmeticDirichletSeries.Transfer` estimates in order to
+turn $`\vartheta(x) \sim \delta x` into $`\pi(x) \sim \delta \operatorname{Li}(x)`. -/
 theorem primeCount_eq_primeTheta_div_log_add_integral (S : Set (HeightOneSpectrum (𝓞 K)))
     (x : ℝ) :
     primeCount K S x = primeTheta K S x / Real.log x +

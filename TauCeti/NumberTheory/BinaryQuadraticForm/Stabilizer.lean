@@ -10,64 +10,73 @@ public import TauCeti.NumberTheory.QuadraticOrder.NormOne
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
 import TauCeti.NumberTheory.BinaryQuadraticForm.OfMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automorphs of a binary quadratic form and norm-one units
 
-The stabilizer of an integral binary quadratic form `f = (a, b, c)` in `SL(2, ℤ)` is its group of
-proper automorphs. For primitive `f` of discriminant `D = b² - 4ac` it is isomorphic to the group
-of norm-one units of the quadratic order `𝒪_D = ℤ[(D + √D)/2]` of discriminant `D`. The unit
-`x + y√D` corresponds to the automorph
+The stabilizer of an integral binary quadratic form $`f = (a, b, c)` in
+$`\operatorname{SL}(2, \mathbb{Z})` is its group of proper automorphs. For primitive $`f` of
+discriminant $`D = b^2 - 4ac` it is isomorphic to the group of norm-one units of the quadratic order
+$`\mathcal{O}_D = \mathbb{Z}[(D + \sqrt{D})/2]` of discriminant $`D`. The unit $`x + y\sqrt{D}`
+corresponds to the automorph
 ```
 !![x - b y, -2 c y; 2 a y, x + b y],
 ```
-classically written `!![(t - b u)/2, -c u; a u, (t + b u)/2]` with `t² - D u² = 4`. The assignment
-is the regular representation of the order on `ℤ²`: the generator `(D + √D)/2` acts by the integral
-matrix `M = !![(D - b)/2, -c; a, (D + b)/2]` of trace `D`, which satisfies
-`M² = (D - D²)/4 + D M` and whose form `Q_M` (`TauCeti.BinaryQuadraticForm.ofMatrix`) is `f`.
-The determinant of the representation is the norm. Matrices commuting with `M` fix `Q_M = f`;
-conversely an automorph of `f` commutes with `M`, because `Q_M` and the trace determine `M`, and
-primitivity of `f` makes its coordinates against `M` integral.
+classically written
+{forward_lean (ns := TauCeti.BinaryQuadraticForm)}`!![(t - b u)/2, -c u; a u, (t + b u)/2]` with
+$`t^2 - D u^2 = 4`. The assignment is the regular representation of the order on $`\mathbb{Z}^2`:
+the generator $`(D + \sqrt{D})/2` acts by the integral matrix
+{forward_lean}`M = !![(D - b)/2, -c; a, (D + b)/2]` of trace $`D`, which satisfies
+$`M^2 = (D - D^2)/4 + D M` and whose form $`Q_M` ({name}`TauCeti.BinaryQuadraticForm.ofMatrix`) is
+$`f`. The determinant of the representation is the norm. Matrices commuting with $`M` fix
+$`Q_M = f`; conversely an automorph of $`f` commutes with $`M`, because $`Q_M` and the trace
+determine $`M`, and primitivity of $`f` makes its coordinates against $`M` integral.
 
-The same argument works with coefficients in any commutative ring `R` in which `2` is not a zero
-divisor, such as `ℤ_p`, `ℚ_p`, `ℝ` or `ℚ`, for every form whose coefficients `a`, `b`, `c`
-generate the unit ideal of `R`. This holds for every primitive form, over a field of
-characteristic zero for every nonzero form (such as the non-primitive `2 x² + 2 y²` over `ℚ`), and
-over `ℤ_p` for every form whose content is prime to `p`; over `ℤ` it is primitivity. Reading `f`
-over `R`, its automorphs in `SL(2, R)` are the norm-one elements of `R ⊗ 𝒪_D`, in the integral model
-`R[ω]/(ω² - D ω + (D² - D)/4)` of `𝒪_D` with coefficients in `R`. This is the group of `R`-points of
-the norm-one group scheme of `𝒪_D`. This group scheme is a torus over `R` only when `D` is
-invertible in `R`: for `f = x²`, of discriminant `0`, it is `μ₂ × 𝔾ₐ` over `ℚ`. The identification
-is natural in `R`: a ring homomorphism `R →+* S` maps automorphs entrywise exactly as it maps the
-coordinates of norm-one elements. The hypothesis on `2` cannot be dropped: over `𝔽₂` the coordinate
-swap is an automorph of `x y` of determinant one, but `x y` corresponds to the order `𝔽₂ × 𝔽₂`,
-whose only norm-one element is `1`.
+The same argument works with coefficients in any commutative ring $`R` in which $`2` is not a zero
+divisor, such as $`\mathbb{Z}_p`, $`\mathbb{Q}_p`, $`\mathbb{R}` or $`\mathbb{Q}`, for every form
+whose coefficients $`a`, $`b`, $`c` generate the unit ideal of $`R`. This holds for every primitive
+form, over a field of characteristic zero for every nonzero form (such as the non-primitive
+$`2 x^2 + 2 y^2` over $`\mathbb{Q}`), and over $`\mathbb{Z}_p` for every form whose content is prime
+to $`p`; over $`\mathbb{Z}` it is primitivity. Reading $`f` over $`R`, its automorphs in
+$`\operatorname{SL}(2, R)` are the norm-one elements of $`R \otimes \mathcal{O}_D`, in the integral
+model $`R[\omega]/(\omega^2 - D \omega + (D^2 - D)/4)` of $`\mathcal{O}_D` with coefficients in
+$`R`. This is the group of $`R`-points of the norm-one group scheme of $`\mathcal{O}_D`. This group
+scheme is a torus over $`R` only when $`D` is invertible in $`R`: for $`f = x^2`, of discriminant
+$`0`, it is $`\mu_2 \times \mathbb{G}_a` over $`\mathbb{Q}`. The identification is natural in $`R`:
+a ring homomorphism $`R \to S` maps automorphs entrywise exactly as it maps the coordinates of
+norm-one elements. The hypothesis on $`2` cannot be dropped: over $`\mathbb{F}_2` the coordinate
+swap is an automorph of $`x y` of determinant one, but $`x y` corresponds to the order
+$`\mathbb{F}_2 \times \mathbb{F}_2`, whose only norm-one element is $`1`.
 
-The isomorphism holds for all such forms, including those of square or zero discriminant.
-The discriminant is a parameter `D` with a proof of `f.discrim = D`, so that the target needs no
-transport along an equality of discriminants.
+The isomorphism holds for all such forms, including those of square or zero discriminant. The
+discriminant is a parameter $`D` with a proof of $`\operatorname{discrim}(f) = D`, so that the
+target needs no transport along an equality of discriminants.
 
 ## Main results
 
-* `TauCeti.BinaryQuadraticForm.stabilizerEquivUnitary`: for `f` of discriminant `D` whose
-  coefficients generate the unit ideal of `R`, and `R` without `2`-torsion, the automorphs of `f`
-  over `R` are the norm-one elements of the order of discriminant `D` with coefficients in `R`.
-* `TauCeti.BinaryQuadraticForm.coe_stabilizerEquivUnitary_symm_apply`: the automorph attached to a
-  norm-one element `x + y ω`.
-* `TauCeti.BinaryQuadraticForm.map_stabilizerEquivUnitary_symm_apply`: naturality in the
+* {forward}`TauCeti.BinaryQuadraticForm.stabilizerEquivUnitary`: for $`f` of discriminant $`D` whose
+  coefficients generate the unit ideal of $`R`, and $`R` without $`2`-torsion, the automorphs of
+  $`f` over $`R` are the norm-one elements of the order of discriminant $`D` with coefficients in
+  $`R`.
+* {forward}`TauCeti.BinaryQuadraticForm.coe_stabilizerEquivUnitary_symm_apply`: the automorph
+  attached to a norm-one element $`x + y \omega`.
+* {forward}`TauCeti.BinaryQuadraticForm.map_stabilizerEquivUnitary_symm_apply`: naturality in the
   coefficient ring.
-* `TauCeti.BinaryQuadraticForm.forall_coe_stabilizerEquivUnitary_symm_apply_mem_iff`: for primitive
-  `f`, the automorph of a norm-one element has entries in a subring exactly when its coordinates
-  do.
-* `TauCeti.BinaryQuadraticForm.stabilizerEquivNormOneUnits`: over `ℤ`, the automorphs of `f` are
-  the norm-one units of the order of discriminant `D`.
-* `TauCeti.BinaryQuadraticForm.map_stabilizerEquivNormOneUnits_symm_apply`: the automorph attached
-  to the unit `x + y√D`.
+* {forward}`TauCeti.BinaryQuadraticForm.forall_coe_stabilizerEquivUnitary_symm_apply_mem_iff`: for
+  primitive $`f`, the automorph of a norm-one element has entries in a subring exactly when its
+  coordinates do.
+* {forward}`TauCeti.BinaryQuadraticForm.stabilizerEquivNormOneUnits`: over $`\mathbb{Z}`, the
+  automorphs of $`f` are the norm-one units of the order of discriminant $`D`.
+* {forward}`TauCeti.BinaryQuadraticForm.map_stabilizerEquivNormOneUnits_symm_apply`: the automorph
+  attached to the unit $`x + y\sqrt{D}`.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §2 and §7.
-* L. E. Dickson, *Introduction to the Theory of Numbers*, Chapter VII.
+* D. A. Cox, _Primes of the Form x² + ny²_, §2 and §7.
+* L. E. Dickson, _Introduction to the Theory of Numbers_, Chapter VII.
 -/
 
 public section
@@ -81,15 +90,16 @@ variable {R : Type*} [CommRing R] (f : BinaryQuadraticForm ℤ) {D : ℤ}
 
 /-! ### The integral generator matrix -/
 
-/-- `f` has discriminant `D² - 4 n` for the norm `n = -(D - D²)/4` of `(D + √D)/2`. -/
+/-- {lean}`f` has discriminant $`D^2 - 4 n` for the norm $`n = -(D - D^2)/4` of $`(D + \sqrt{D})/2`.
+-/
 private theorem discrim_eq_sq_sub_four_mul (hfD : f.discrim = D) :
     f.discrim = D ^ 2 - 4 * -((D - D ^ 2) / 4) := by
   have h := QuadraticOrder.parameter_discr D (hfD ▸ f.discrim_emod_four_eq_zero_or_one)
   rw [QuadraticAlgebra.discr_def] at h
   linear_combination hfD - h
 
-/-- The integral matrix of trace `D` and determinant `-(D - D²)/4` whose form `Q_M` is `f`. The
-generator `(D + √D)/2` of the order acts on `ℤ²` by this matrix. -/
+/-- The integral matrix of trace {lean}`D` and determinant $`-(D - D^2)/4` whose form $`Q_M` is
+{lean}`f`. The generator $`(D + \sqrt{D})/2` of the order acts on $`\mathbb{Z}^2` by this matrix. -/
 private def generatorMatrix (hfD : f.discrim = D) : Matrix (Fin 2) (Fin 2) ℤ :=
   (ofMatrixEquiv D (-((D - D ^ 2) / 4))).symm ⟨f, discrim_eq_sq_sub_four_mul f hfD⟩
 
@@ -104,7 +114,7 @@ private theorem det_generatorMatrix (hfD : f.discrim = D) :
 /-! ### The regular representation over a coefficient ring -/
 
 variable (R) in
-/-- The generator matrix with its entries read in `R`. -/
+/-- The generator matrix with its entries read in {lean}`R`. -/
 private def castGeneratorMatrix (hfD : f.discrim = D) : Matrix (Fin 2) (Fin 2) R :=
   (generatorMatrix f hfD).map (Int.cast : ℤ → R)
 
@@ -115,7 +125,7 @@ private theorem castGeneratorMatrix_eq (hfD : f.discrim = D) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
-/-- The form `Q_M` of the generator matrix over `R` is `f` read over `R`. -/
+/-- The form $`Q_M` of the generator matrix over {lean}`R` is {lean}`f` read over {lean}`R`. -/
 private theorem ofMatrix_castGeneratorMatrix (hfD : f.discrim = D) :
     ofMatrix (castGeneratorMatrix R f hfD) = f.map (Int.castRingHom R) := by
   have he := two_mul_ediv_two_of_discrim_eq (discrim_eq_sq_sub_four_mul f hfD)
@@ -147,8 +157,8 @@ private theorem castGeneratorMatrix_mul_self (hfD : f.discrim = D) :
     det_castGeneratorMatrix, neg_smul, sub_neg_eq_add, add_comm]
 
 variable (R) in
-/-- The regular representation of the order of discriminant `D`, with coefficients in `R`, in the
-coordinates of `f`. -/
+/-- The regular representation of the order of discriminant {lean}`D`, with coefficients in
+{lean}`R`, in the coordinates of {lean}`f`. -/
 private def regularRep (hfD : f.discrim = D) :
     QuadraticAlgebra R (((D - D ^ 2) / 4 : ℤ) : R) D →ₐ[R] Matrix (Fin 2) (Fin 2) R :=
   QuadraticAlgebra.lift ⟨castGeneratorMatrix R f hfD, castGeneratorMatrix_mul_self f hfD⟩
@@ -177,7 +187,7 @@ private theorem det_regularRep (hfD : f.discrim = D)
   linear_combination z.im ^ 2 * hW
 
 /-- An element of the order acts by a matrix commuting with the generator matrix, hence by an
-automorph of `f = Q_M` for the generator matrix `M`. -/
+automorph of $`f = Q_M` for the generator matrix $`M`. -/
 private theorem regularRep_smul_eq (hfD : f.discrim = D)
     {z : QuadraticAlgebra R (((D - D ^ 2) / 4 : ℤ) : R) D} {γ : SL(2, R)}
     (hγ : (γ : Matrix (Fin 2) (Fin 2) R) = regularRep R f hfD z) :
@@ -186,7 +196,7 @@ private theorem regularRep_smul_eq (hfD : f.discrim = D)
   rw [← ofMatrix_castGeneratorMatrix f hfD, ← hω]
   exact smul_ofMatrix_eq_self_of_commute (hγ ▸ (Commute.all z ω).map (regularRep R f hfD))
 
-/-- The norm-one elements of the order act on `R²` by automorphs of `f`. -/
+/-- The norm-one elements of the order act on $`R^2` by automorphs of {lean}`f`. -/
 private def unitaryToStabilizer (hfD : f.discrim = D) :
     unitary (QuadraticAlgebra R (((D - D ^ 2) / 4 : ℤ) : R) D) →*
       stabilizer SL(2, R) (f.map (Int.castRingHom R)) where
@@ -201,9 +211,10 @@ private theorem coe_unitaryToStabilizer (hfD : f.discrim = D)
     ((unitaryToStabilizer f hfD z : SL(2, R)) : Matrix (Fin 2) (Fin 2) R) =
       regularRep R f hfD z := (rfl)
 
-/-- When the coefficients of `f` generate the unit ideal of `R`, distinct elements of the order
-act differently on `R²`: the off-diagonal entries and the difference of the diagonal entries of
-the action of `z` are `z.im` times the coefficients `a`, `-c` and `b` of `f`. -/
+/-- When the coefficients of {lean}`f` generate the unit ideal of {lean}`R`, distinct elements of
+the order act differently on $`R^2`: the off-diagonal entries and the difference of the diagonal
+entries of the action of $`z` are {name}`QuadraticAlgebra.im` $`z` times the coefficients {name}`a`,
+$`-c` and {name}`b` of {lean}`f`. -/
 private theorem regularRep_injective (hfD : f.discrim = D)
     (hf : Ideal.span {(f.a : R), (f.b : R), (f.c : R)} = ⊤) :
     Function.Injective (regularRep R f hfD) := by
@@ -228,8 +239,9 @@ private theorem regularRep_injective (hfD : f.discrim = D)
   · linear_combination h₀₀ - (((D - f.b) / 2 : ℤ) : R) * him
   · exact him
 
-/-- When `2` is not a zero divisor and the coefficients of `f` generate the unit ideal of `R`,
-every automorph of `f` over `R` is the image of a norm-one element of the order. -/
+/-- When $`2` is not a zero divisor and the coefficients of {lean}`f` generate the unit ideal of
+{lean}`R`, every automorph of {lean}`f` over {lean}`R` is the image of a norm-one element of the
+order. -/
 private theorem unitaryToStabilizer_surjective (hfD : f.discrim = D)
     (hf : Ideal.span {(f.a : R), (f.b : R), (f.c : R)} = ⊤) (h2 : IsLeftRegular (2 : R)) :
     Function.Surjective (unitaryToStabilizer (R := R) f hfD) := by
@@ -278,8 +290,8 @@ private theorem unitaryToStabilizer_surjective (hfD : f.discrim = D)
   ext : 2
   rw [coe_unitaryToStabilizer, hz]
 
-/-- When the coefficients of `f` generate the unit ideal of `R`, the norm-one elements of the
-order with coefficients in `R` are the automorphs of `f` over `R`. -/
+/-- When the coefficients of {lean}`f` generate the unit ideal of {lean}`R`, the norm-one elements
+of the order with coefficients in {lean}`R` are the automorphs of {lean}`f` over {lean}`R`. -/
 private noncomputable def unitaryEquivStabilizer (hfD : f.discrim = D)
     (hf : Ideal.span {(f.a : R), (f.b : R), (f.c : R)} = ⊤) (h2 : IsLeftRegular (2 : R)) :
     unitary (QuadraticAlgebra R (((D - D ^ 2) / 4 : ℤ) : R) D) ≃*
@@ -301,21 +313,23 @@ private theorem unitaryEquivStabilizer_apply (hfD : f.discrim = D)
 
 variable {f}
 
-/-- **Automorphs are norm-one elements of the order.** Let `f` be an integral binary quadratic
-form of discriminant `D`, and let `R` be a commutative ring in which `2` is not a zero divisor and
-the coefficients `a`, `b`, `c` of `f` generate the unit ideal, for instance any `R` when `f` is
-primitive (`IsPrimitive.span_intCast_eq_top`). The proper automorphs of `f` with coefficients in
-`R` form a group isomorphic to the norm-one elements of `R[ω]/(ω² - D ω + (D² - D)/4)`, the
-quadratic order `ℤ[(D + √D)/2]` of discriminant `D` with coefficients in `R`. The inverse is
-described by `coe_stabilizerEquivUnitary_symm_apply`. -/
+/-- *Automorphs are norm-one elements of the order.* Let {lean}`f` be an integral binary quadratic
+form of discriminant {lean}`D`, and let {lean}`R` be a commutative ring in which $`2` is not a zero
+divisor and the coefficients {name}`a`, {name}`b`, {name}`c` of {lean}`f` generate the unit ideal,
+for instance any {lean}`R` when {lean}`f` is primitive ({name}`IsPrimitive.span_intCast_eq_top`).
+The proper automorphs of {lean}`f` with coefficients in {lean}`R` form a group isomorphic to the
+norm-one elements of $`R[\omega]/(\omega^2 - D \omega + (D^2 - D)/4)`, the quadratic order
+$`\mathbb{Z}[(D + \sqrt{D})/2]` of discriminant {lean}`D` with coefficients in {lean}`R`. The
+inverse is described by {forward}`coe_stabilizerEquivUnitary_symm_apply`. -/
 noncomputable def stabilizerEquivUnitary (hf : Ideal.span {(f.a : R), (f.b : R), (f.c : R)} = ⊤)
     (hfD : f.discrim = D) (h2 : IsLeftRegular (2 : R)) :
     stabilizer SL(2, R) (f.map (Int.castRingHom R)) ≃*
       unitary (QuadraticAlgebra R (((D - D ^ 2) / 4 : ℤ) : R) D) :=
   (unitaryEquivStabilizer f hfD hf h2).symm
 
-/-- The automorph attached to the norm-one element `x + y ω`, where `ω` is the image of
-`(D + √D)/2`, is `!![x + y (D - b)/2, -c y; a y, x + y (D + b)/2]`. -/
+/-- The automorph attached to the norm-one element $`x + y \omega`, where $`\omega` is the image of
+$`(D + \sqrt{D})/2`, is
+$`\begin{pmatrix} x + y (D - b)/2 & -c y \\ a y & x + y (D + b)/2 \end{pmatrix}`. -/
 theorem coe_stabilizerEquivUnitary_symm_apply
     (hf : Ideal.span {(f.a : R), (f.b : R), (f.c : R)} = ⊤) (hfD : f.discrim = D)
     (h2 : IsLeftRegular (2 : R))
@@ -330,9 +344,9 @@ theorem coe_stabilizerEquivUnitary_symm_apply
   rw [stabilizerEquivUnitary, MulEquiv.symm_symm, unitaryEquivStabilizer_apply,
     coe_unitaryToStabilizer, regularRep_eq, hD]
 
-/-- **Naturality in the coefficient ring.** A ring homomorphism `φ : R →+* S` maps the automorph
-attached to a norm-one element `z` over `R` entrywise to the automorph attached to the norm-one
-element over `S` whose coordinates are the images of those of `z`. -/
+/-- *Naturality in the coefficient ring.* A ring homomorphism {lean}`φ : R →+* S` maps the automorph
+attached to a norm-one element {lean}`z` over {lean}`R` entrywise to the automorph attached to the
+norm-one element over {lean}`S` whose coordinates are the images of those of {lean}`z`. -/
 theorem map_stabilizerEquivUnitary_symm_apply {S : Type*} [CommRing S] (φ : R →+* S)
     (hf : Ideal.span {(f.a : R), (f.b : R), (f.c : R)} = ⊤) (hfD : f.discrim = D)
     (hR : IsLeftRegular (2 : R)) (hS : IsLeftRegular (2 : S))
@@ -351,12 +365,13 @@ theorem map_stabilizerEquivUnitary_symm_apply {S : Type*} [CommRing S] (φ : R �
     coe_stabilizerEquivUnitary_symm_apply, coe_stabilizerEquivUnitary_symm_apply]
   fin_cases i <;> fin_cases j <;> simp [hre, him]
 
-/-- **Integral automorphs are integral norm-one elements.** For a primitive form `f`, the automorph
-attached to a norm-one element `z` has all its entries in a subring `S` of `R` exactly when both
-coordinates of `z` lie in `S`. The entries `a y`, `b y` and `c y` recover `y` through a Bézout
-relation among the coefficients, which is where primitivity enters. For instance, over `R = ℚ_p`
-and `S = ℤ_p`, the automorphs in `SL(2, ℤ_p)` are the norm-one elements of the order with
-coefficients in `ℤ_p`. -/
+/-- *Integral automorphs are integral norm-one elements.* For a primitive form {lean}`f`, the
+automorph attached to a norm-one element {lean}`z` has all its entries in a subring {lean}`S` of
+{lean}`R` exactly when both coordinates of {lean}`z` lie in {lean}`S`. The entries
+{forward_lean}`a y`, {forward_lean}`b y` and {forward_lean}`c y` recover $`y` through a Bézout
+relation among the coefficients, which is where primitivity enters. For instance, over
+$`R = \mathbb{Q}_p` and $`S = \mathbb{Z}_p`, the automorphs in $`\operatorname{SL}(2, \mathbb{Z}_p)`
+are the norm-one elements of the order with coefficients in $`\mathbb{Z}_p`. -/
 theorem forall_coe_stabilizerEquivUnitary_symm_apply_mem_iff (hf : f.IsPrimitive)
     (hfD : f.discrim = D) (h2 : IsLeftRegular (2 : R)) (S : Subring R)
     (z : unitary (QuadraticAlgebra R (((D - D ^ 2) / 4 : ℤ) : R) D)) :
@@ -407,11 +422,11 @@ theorem forall_coe_stabilizerEquivUnitary_symm_apply_mem_iff (hf : f.IsPrimitive
 
 /-! ### Integral automorphs and norm-one units -/
 
-/-- **Automorphs are norm-one units.** For a primitive integral binary quadratic form `f` of
-discriminant `D`, the proper automorphs of `f` form a group isomorphic to the norm-one units of the
-quadratic order `ℤ[(D + √D)/2]` of discriminant `D`. This is the case `R = ℤ` of
-`stabilizerEquivUnitary`, read in the embedded order. The inverse is described by
-`map_stabilizerEquivNormOneUnits_symm_apply`. -/
+/-- *Automorphs are norm-one units.* For a primitive integral binary quadratic form {lean}`f` of
+discriminant {lean}`D`, the proper automorphs of {lean}`f` form a group isomorphic to the norm-one
+units of the quadratic order $`\mathbb{Z}[(D + \sqrt{D})/2]` of discriminant {lean}`D`. This is the
+case $`R = \mathbb{Z}` of {name}`stabilizerEquivUnitary`, read in the embedded order. The inverse is
+described by {forward}`map_stabilizerEquivNormOneUnits_symm_apply`. -/
 noncomputable def stabilizerEquivNormOneUnits (hf : f.IsPrimitive) (hfD : f.discrim = D) :
     stabilizer SL(2, ℤ) f ≃*
       QuadraticOrder.normOneUnits D (hfD ▸ f.discrim_emod_four_eq_zero_or_one) :=
@@ -422,8 +437,8 @@ noncomputable def stabilizerEquivNormOneUnits (hf : f.IsPrimitive) (hfD : f.disc
       (IsRegular.of_ne_zero two_ne_zero).left).trans
         (QuadraticOrder.normOneUnitsEquivUnitary D _).symm
 
-/-- The automorph attached to the norm-one unit `x + y√D` of the order is
-`!![x - b y, -2 c y; 2 a y, x + b y]`, read over `ℚ`. -/
+/-- The automorph attached to the norm-one unit $`x + y\sqrt{D}` of the order is
+$`\begin{pmatrix} x - b y & -2 c y \\ 2 a y & x + b y \end{pmatrix}`, read over $`\mathbb{Q}`. -/
 theorem map_stabilizerEquivNormOneUnits_symm_apply (hf : f.IsPrimitive) (hfD : f.discrim = D)
     (u : QuadraticOrder.normOneUnits D (hfD ▸ f.discrim_emod_four_eq_zero_or_one)) :
     (((stabilizerEquivNormOneUnits hf hfD).symm u : SL(2, ℤ)) :

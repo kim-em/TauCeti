@@ -8,43 +8,49 @@ module
 public import TauCeti.NumberTheory.Chebotarev.Crossing.TaggedCount
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.NumberTheory.PrimesCongruentOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The crossing constant of an auxiliary cyclic group
 
-The cyclotomic crossing bounds the density of a Frobenius fibre from below by a quantity built
-from one auxiliary prime: the proportion of the auxiliary cyclic group `H` taken up by the tags —
-the elements whose order is divisible by the residue degree `f` — divided in addition by the order
-of `Aut_K(L)`.  Equivalently it is the proportion of `Aut_K(L) × H` represented by one
-automorphism paired with the tags.  This file defines that quantity, `crossingConstant`, and
-bounds it below.
+The cyclotomic crossing bounds the density of a Frobenius fibre from below by a quantity built from
+one auxiliary prime: the proportion of the auxiliary cyclic group $`H` taken up by the tags — the
+elements whose order is divisible by the residue degree $`f` — divided in addition by the order of
+$`\operatorname{Aut}_K(L)`. Equivalently it is the proportion of $`\operatorname{Aut}_K(L) \times H`
+represented by one automorphism paired with the tags. This file defines that quantity,
+{forward (full := TauCeti.NumberField.Chebotarev.crossingConstant)}`crossingConstant`, and bounds it
+below.
 
-What the bound provides is uniformity: it depends on `f` only through the number of primes
-dividing `f`, and on the auxiliary group only through the level `r` in `f ^ r ∣ #H`. Raising `r`
+What the bound provides is uniformity: it depends on $`f` only through the number of primes dividing
+$`f`, and on the auxiliary group only through the level $`r` in $`f^r \mid \#H`. Raising $`r`
 therefore pushes the crossing constant of every cyclic group of that level towards
-`1 / #Aut_K(L)`, uniformly in the group; the file closes with this limit, in the form a consumer
-choosing one auxiliary group per target value needs.
+$`1 / \#\operatorname{Aut}_K(L)`, uniformly in the group; the file closes with this limit, in the
+form a consumer choosing one auxiliary group per target value needs.
 
 ## Main definitions
 
-* `TauCeti.NumberField.Chebotarev.crossingConstant`: the tag proportion in `H`, divided by the
-  order of `Aut_K(L)`.
+* {forward}`TauCeti.NumberField.Chebotarev.crossingConstant`: the tag proportion in $`H`, divided by
+  the order of $`\operatorname{Aut}_K(L)`.
 
 ## Main results
 
-* `TauCeti.NumberField.Chebotarev.crossingConstant_nonneg`: the constant is nonnegative.
-* `TauCeti.NumberField.Chebotarev.le_crossingConstant`: once `f ^ r` divides `#H`, the crossing
-  constant is at least `(1 - 2 ^ (-r)) ^ #f.primeFactors` divided by the order of `Aut_K(L)`.
-* `TauCeti.NumberField.Chebotarev.exists_forall_lt_crossingConstant`: as the level `r` grows, that
-  bound tends to `1 / #Aut_K(L)`, so every `δ < 1 / #Aut_K(L)` lies below the crossing constant of
-  every cyclic group whose order is divisible by `f ^ r`, for a single `r`.
-* `TauCeti.NumberField.Chebotarev.exists_prime_coprime_lt_crossingConstant`: that level is
-  realised by `(ZMod q)ˣ` for a prime `q` coprime to any given nonzero `N`; the cyclotomic
-  crossing takes `N` to be the discriminant of `L`.
+* {forward}`TauCeti.NumberField.Chebotarev.crossingConstant_nonneg`: the constant is nonnegative.
+* {forward}`TauCeti.NumberField.Chebotarev.le_crossingConstant`: once $`f^r` divides $`\#H`, the
+  crossing constant is at least $`(1 - 2^{-r})^{\#\operatorname{primeFactors}(f)}` divided by the
+  order of $`\operatorname{Aut}_K(L)`.
+* {forward}`TauCeti.NumberField.Chebotarev.exists_forall_lt_crossingConstant`: as the level $`r`
+  grows, that bound tends to $`1 / \#\operatorname{Aut}_K(L)`, so every
+  $`\delta < 1 / \#\operatorname{Aut}_K(L)` lies below the crossing constant of every cyclic group
+  whose order is divisible by $`f^r`, for a single $`r`.
+* {forward}`TauCeti.NumberField.Chebotarev.exists_prime_coprime_lt_crossingConstant`: that level is
+  realised by {forward_lean}`(ZMod q)ˣ` for a prime $`q` coprime to any given nonzero $`N`; the
+  cyclotomic crossing takes $`N` to be the discriminant of $`L`.
 
 ## References
 
-The crossing construction follows R. Sharifi, *Algebraic Number Theory*, Theorem 7.2.2.
+The crossing construction follows R. Sharifi, _Algebraic Number Theory_, Theorem 7.2.2.
 -/
 
 public section
@@ -57,39 +63,40 @@ open scoped Topology
 variable (K L : Type*) [CommSemiring K] [Semiring L] [Algebra K L]
 variable {H : Type*} [Group H] [Fintype H]
 
-/-- **The crossing constant.**  The number of tagged elements of the auxiliary cyclic group `H` —
-those whose order is divisible by `f` — divided by `#Aut_K(L) * #H`.
+/-- *The crossing constant.* The number of tagged elements of the auxiliary cyclic group {lean}`H` —
+those whose order is divisible by {lean}`f` — divided by $`\#\operatorname{Aut}_K(L) \cdot \#H`.
 
-That is the tag proportion within `H`, divided in addition by the order of `Aut_K(L)`, which
-enters only through its order: the denominator that turns a count of tags into the density
-contributed by one auxiliary prime. -/
+That is the tag proportion within {lean}`H`, divided in addition by the order of
+$`\operatorname{Aut}_K(L)`, which enters only through its order: the denominator that turns a count
+of tags into the density contributed by one auxiliary prime. -/
 noncomputable def crossingConstant (f : ℕ) : ℝ :=
   ((taggedElements (H := H) f).card : ℝ) /
     ((Nat.card (L ≃ₐ[K] L) : ℝ) * (Nat.card H : ℝ))
 
-/-- **The crossing constant, written out.**  The characteristic rewrite: a consumer uses this
+/-- *The crossing constant, written out.*  The characteristic rewrite: a consumer uses this
 rather than unfolding the definition.
 
-Deliberately not a `simp` lemma.  `crossingConstant` is itself the normal form — the bound
-`le_crossingConstant` is stated in terms of it, so unfolding it on sight would dissolve the
-conclusion a consumer is trying to apply. -/
+Deliberately not a {tactic}`simp` lemma. {name}`crossingConstant` is itself the normal form — the
+bound {forward}`le_crossingConstant` is stated in terms of it, so unfolding it on sight would
+dissolve the conclusion a consumer is trying to apply. -/
 theorem crossingConstant_def (f : ℕ) : crossingConstant K L (H := H) f =
     ((taggedElements (H := H) f).card : ℝ) /
       ((Nat.card (L ≃ₐ[K] L) : ℝ) * (Nat.card H : ℝ)) :=
   (rfl)
 
-/-- **The crossing constant is nonnegative.**  It is a ratio of cardinalities, so a consumer
+/-- *The crossing constant is nonnegative.*  It is a ratio of cardinalities, so a consumer
 squeezing a density between bounds gets this without unfolding the definition. -/
 theorem crossingConstant_nonneg (f : ℕ) : 0 ≤ crossingConstant K L (H := H) f := by
   rw [crossingConstant_def]
   positivity
 
-/-- **The lower bound for the crossing constant.**  When `f ^ r` divides the order of the cyclic
-auxiliary group `H`, the crossing constant is at least `(1 - 2 ^ (-r)) ^ #f.primeFactors` divided
-by the order of `Aut_K(L)`.  The bound no longer mentions `#H`: the auxiliary group enters only
-through the level `r`.
+/-- *The lower bound for the crossing constant.* When $`f^r` divides the order of the cyclic
+auxiliary group {lean}`H`, the crossing constant is at least
+$`(1 - 2^{-r})^{\#\operatorname{primeFactors}(f)}` divided by the order of
+$`\operatorname{Aut}_K(L)`. The bound no longer mentions {forward_lean}`#H`: the auxiliary group
+enters only through the level {lean}`r`.
 
-`Aut_K(L)` is not assumed finite; when it is infinite both sides are `0`. -/
+$`\operatorname{Aut}_K(L)` is not assumed finite; when it is infinite both sides are $`0`. -/
 theorem le_crossingConstant [IsCyclic H] (f r : ℕ) (hrpos : 0 < r) (hf : f ^ r ∣ Nat.card H) :
     (1 - (2 : ℝ) ^ (-(r : ℤ))) ^ f.primeFactors.card / (Nat.card (L ≃ₐ[K] L) : ℝ) ≤
       crossingConstant K L (H := H) f := by
@@ -97,13 +104,13 @@ theorem le_crossingConstant [IsCyclic H] (f r : ℕ) (hrpos : 0 < r) (hf : f ^ r
   gcongr
   exact (le_div_iff₀ (mod_cast Nat.card_pos)).mpr <| le_card_taggedElements_cyclic f r hrpos hf
 
-/-- **The crossing constant approaches `1 / #Aut_K(L)`.**  For every `δ < 1 / #Aut_K(L)` there is
-a level `r` such that the crossing constant of every cyclic group whose order is divisible by
-`f ^ r` exceeds `δ`.
+/-- *The crossing constant approaches $`1 / \#\operatorname{Aut}_K(L)`.* For every
+$`\delta < 1 / \#\operatorname{Aut}_K(L)` there is a level $`r` such that the crossing constant of
+every cyclic group whose order is divisible by $`f^r` exceeds {lean}`δ`.
 
-The level depends only on `δ`, `f` and the order of `Aut_K(L)`, not on the cyclic group, so a
-consumer that can choose an auxiliary group of any level pushes the crossing bound arbitrarily
-close to `1 / #Aut_K(L)`. -/
+The level depends only on {lean}`δ`, {lean}`f` and the order of $`\operatorname{Aut}_K(L)`, not on
+the cyclic group, so a consumer that can choose an auxiliary group of any level pushes the crossing
+bound arbitrarily close to $`1 / \#\operatorname{Aut}_K(L)`. -/
 theorem exists_forall_lt_crossingConstant (f : ℕ) {δ : ℝ}
     (hδ : δ < 1 / (Nat.card (L ≃ₐ[K] L) : ℝ)) :
     ∃ r : ℕ, ∀ (H : Type*) [Group H] [Fintype H] [IsCyclic H], f ^ r ∣ Nat.card H →
@@ -118,13 +125,16 @@ theorem exists_forall_lt_crossingConstant (f : ℕ) {δ : ℝ}
   obtain ⟨r, hr, hδr⟩ := ((eventually_gt_atTop 0).and (hlim.eventually (lt_mem_nhds hδ))).exists
   exact ⟨r, fun H _ _ _ hf ↦ hδr.trans_le (le_crossingConstant K L f r hr hf)⟩
 
-/-- **An auxiliary prime with a large crossing constant.**  For every `δ < 1 / #Aut_K(L)`, every
-`f ≠ 0` and every `N ≠ 0` there is a prime `q`, coprime to `N`, such that the crossing constant of
-`(ZMod q)ˣ` at `f` exceeds `δ`.
+/-- *An auxiliary prime with a large crossing constant.* For every
+$`\delta < 1 / \#\operatorname{Aut}_K(L)`, every $`f \ne 0` and every $`N \ne 0` there is a prime
+$`q`, coprime to {lean}`N`, such that the crossing constant of {forward_lean}`(ZMod q)ˣ` at
+{lean}`f` exceeds {lean}`δ`.
 
-The cyclotomic crossing takes `N` to be the absolute discriminant of `L`: coprimality to it is
-what the joint restriction `IsCyclotomicExtension.galEquivProd` needs to split the Galois group of
-`L(μ_q) / K` as `Aut_K(L) × (ZMod q)ˣ`. -/
+The cyclotomic crossing takes {lean}`N` to be the absolute discriminant of {lean}`L`: coprimality to
+it is what the joint restriction
+{name (scope := "TauCeti.NumberTheory.NumberField.Cyclotomic.Compositum")}`IsCyclotomicExtension.galEquivProd`
+needs to split the Galois group of $`L(\mu_q) / K` as
+$`\operatorname{Aut}_K(L) \times \operatorname{ZMod}(q)^\times`. -/
 theorem exists_prime_coprime_lt_crossingConstant {f N : ℕ} (hf : f ≠ 0) (hN : N ≠ 0) {δ : ℝ}
     (hδ : δ < 1 / (Nat.card (L ≃ₐ[K] L) : ℝ)) :
     ∃ q : ℕ, ∃ _ : Fact q.Prime, N.Coprime q ∧ δ < crossingConstant K L (H := (ZMod q)ˣ) f := by

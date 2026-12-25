@@ -14,14 +14,16 @@ import TauCeti.Analysis.LaplaceTransform.Elementary
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.SummatoryTail
 import TauCeti.NumberTheory.LSeries.Newman.Tauberian
 
+set_option doc.verso true
+
 /-!
 # Boundary values of first Riesz sums
 
-Newman's Tauberian theorem gives convergence of a normalized first Riesz sum after subtracting
-its logarithmic main term, when the summatory function has linear growth and the compensated
-Dirichlet series continues holomorphically across `Re s = 1`. The use of the bounded summatory
-error in logarithmic coordinates follows Newman's prime number theorem argument
-(D. J. Newman, *Simple analytic proof of the prime number theorem*, 1980).
+Newman's Tauberian theorem gives convergence of a normalized first Riesz sum after subtracting its
+logarithmic main term, when the summatory function has linear growth and the compensated Dirichlet
+series continues holomorphically across $`\operatorname{Re} s = 1`. The use of the bounded summatory
+error in logarithmic coordinates follows Newman's prime number theorem argument (D. J. Newman,
+_Simple analytic proof of the prime number theorem_, 1980).
 -/
 
 public section
@@ -31,9 +33,9 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- With summatory function of at most linear growth, the normalized first Riesz sum minus
-its logarithmic main term tends to the value at `1` of the compensated Dirichlet series.
-The compensation subtracts `A * s / (s - 1)`; `F` must be analytic on the boundary line. -/
+/-- With summatory function of at most linear growth, the normalized first Riesz sum minus its
+logarithmic main term tends to the value at $`1` of the compensated Dirichlet series. The
+compensation subtracts $`A \cdot s / (s - 1)`; {lean}`F` must be analytic on the boundary line. -/
 theorem tendsto_rieszSum_div_sub_log_of_analyticAt {a : ℕ → ℂ} {A : ℂ} {F : ℂ → ℂ} {M : ℝ}
     (hbound : ∀ x : ℝ, 1 ≤ x → ‖∑ n ∈ Finset.Icc 1 ⌊x⌋₊, a n‖ ≤ M * x)
     (hF : ∀ s : ℂ, s.re = 1 → AnalyticAt ℂ F s)

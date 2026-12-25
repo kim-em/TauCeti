@@ -7,51 +7,59 @@ module
 
 public import TauCeti.NoncommutativeGeometry.UniversalDifferential.DGAlgebra
 public import TauCeti.RingTheory.CyclicCohomology.Cycle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic cocycles are characters of universal-form cycles
 
-Every cycle `(Ω, d, ∫, ρ)` over an algebra `A` has a character
-`(a₀, …, aₙ) ↦ ∫ ρ(a₀) dρ(a₁) ⋯ dρ(aₙ)`, which is a cyclic cocycle
-(`TauCeti.cycleCocycle`). This file proves the converse: every cyclic cocycle is the character of
-a cycle on the universal forms of `A`.
+Every cycle $`(\Omega, d, \int, \rho)` over an algebra $`A` has a character
+$`(a_0, \ldots, a_n) \mapsto \int \rho(a_0)\, d\rho(a_1) \cdots d\rho(a_n)`, which is a cyclic
+cocycle ({name}`TauCeti.cycleCocycle`). This file proves the converse: every cyclic cocycle is the
+character of a cycle on the universal forms of $`A`.
 
-An `n`-cochain `φ` defines a functional `∫_φ` (`TauCeti.UniversalForms.trace`) on the
-differential graded algebra `⨁ m, Ωᵐ` of universal forms. It vanishes outside degree `n`, and on
-a word of degree `n` it reads
+An $`n`-cochain $`\varphi` defines a functional $`\int_{\varphi}`
+({forward}`TauCeti.UniversalForms.trace`) on the differential graded algebra
+$`\bigoplus m, \Omega^m` of universal forms. It vanishes outside degree $`n`, and on a word of
+degree $`n` it reads
 
-`∫_φ (x da₁ ⋯ daₙ) = φ(x₊, a₁, …, aₙ)`,
+$`\int_{\varphi} (x\, da_1 \cdots da_n) = \varphi(x_+, a_1, \ldots, a_n)`,
 
-where `x₊ ∈ A` is the part of the coefficient `x ∈ A⁺` in `A`. In particular `∫_φ` vanishes on
-words with scalar coefficient, hence on every exact form. Its character along the inclusion
-`ι : A → Ω⁰` is `φ` itself, and `∫_φ` is a closed graded trace exactly when `φ` is a cyclic
-cocycle (`TauCeti.UniversalForms.isClosedGradedTrace_trace_iff`).
+where $`x_+ \in A` is the part of the coefficient $`x \in A^+` in $`A`. In particular
+$`\int_{\varphi}` vanishes on words with scalar coefficient, hence on every exact form. Its
+character along the inclusion $`\iota : A \to \Omega^0` is $`\varphi` itself, and $`\int_{\varphi}`
+is a closed graded trace exactly when $`\varphi` is a cyclic cocycle
+({forward}`TauCeti.UniversalForms.isClosedGradedTrace_trace_iff`).
 
-Since `ι` does not preserve an existing unit of `A`, this realizes cocycles such as
-`(a, b, c) ↦ abc` on `ℂ`, which are nonzero on `(1, 1, 1)`.
+Since $`\iota` does not preserve an existing unit of $`A`, this realizes cocycles such as
+$`(a, b, c) \mapsto abc` on $`\mathbb{C}`, which are nonzero on $`(1, 1, 1)`.
 
-The graded trace property of `∫_φ` against the generators of `⨁ m, Ωᵐ` encodes the two conditions
-on `φ`. Commutation with a zero-form `ι(a)` amounts to the cocycle identity `bφ = 0` on words with
-coefficient in `A`, and to cyclicity of `φ` on words with scalar coefficient. The forms of
-positive degree `q` are sums of products `ω dι(a)` with `ω` of degree `q - 1`, while the
-zero-forms are the scalar multiples of `1` plus the images `ι(a)`.
+The graded trace property of $`\int_{\varphi}` against the generators of $`\bigoplus m, \Omega^m`
+encodes the two conditions on $`\varphi`. Commutation with a zero-form $`\iota(a)` amounts to the
+cocycle identity $`b\varphi = 0` on words with coefficient in $`A`, and to cyclicity of $`\varphi`
+on words with scalar coefficient. The forms of positive degree $`q` are sums of products
+$`\omega\, d\iota(a)` with $`\omega` of degree $`q - 1`, while the zero-forms are the scalar
+multiples of $`1` plus the images $`\iota(a)`.
 
 ## Main definitions
 
-* `TauCeti.UniversalForms.trace`: the functional `∫_φ` on universal forms defined by a cochain.
+* {forward}`TauCeti.UniversalForms.trace`: the functional $`\int_{\varphi}` on universal forms
+  defined by a cochain.
 
 ## Main results
 
-* `TauCeti.UniversalForms.cycleCharacter_trace`: the character of `∫_φ` is `φ`.
-* `TauCeti.UniversalForms.isClosedGradedTrace_trace_iff`: `∫_φ` is a closed graded trace if and
-  only if `φ` is a cyclic cocycle.
-* `TauCeti.UniversalForms.cycleCocycle_trace`: every cyclic cocycle is the cyclic cocycle of the
-  universal-form cycle it defines.
+* {forward}`TauCeti.UniversalForms.cycleCharacter_trace`: the character of $`\int_{\varphi}` is
+  $`\varphi`.
+* {forward}`TauCeti.UniversalForms.isClosedGradedTrace_trace_iff`: $`\int_{\varphi}` is a closed
+  graded trace if and only if $`\varphi` is a cyclic cocycle.
+* {forward}`TauCeti.UniversalForms.cycleCocycle_trace`: every cyclic cocycle is the cyclic cocycle
+  of the universal-form cycle it defines.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1, Proposition 4, p. 191.
-* A. Connes, *Noncommutative differential geometry*, Publ. Math. IHÉS 62 (1985), Part II, §1,
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1, Proposition 4, p. 191.
+* A. Connes, _Noncommutative differential geometry_, Publ. Math. IHÉS 62 (1985), Part II, §1,
   Proposition 1.
 -/
 
@@ -70,16 +78,17 @@ variable {k A M : Type*} [CommRing k] [NonUnitalRing A] [Module k A] [AddCommGro
 
 /-! ### The functional defined by a cochain -/
 
-/-- The functional `∫_φ` on universal forms defined by an `n`-cochain `φ`: it vanishes outside
-degree `n`, and sends the word `x da₁ ⋯ daₙ` to `φ(x₊, a₁, …, aₙ)`, where `x₊` is the part of the
-coefficient `x ∈ A⁺` in `A`. -/
+/-- The functional $`\int_{\varphi}` on universal forms defined by an {lean}`n`-cochain {lean}`φ`:
+it vanishes outside degree {lean}`n`, and sends the word $`x da_1 \cdots da_n` to
+$`\varphi(x_+, a_1, \ldots, a_n)`, where $`x_+` is the part of the coefficient $`x \in A^+` in
+{lean}`A`. -/
 def trace (φ : MultilinearMap (RingHom.id k) (fun _ : Fin (n + 1) ↦ A) M) :
     (⨁ m, UniversalForms k A m) →ₗ[k] M :=
   TensorProduct.lift (PiTensorProduct.lift.toLinearMap ∘ₗ φ.curryLeft ∘ₗ
     Unitization.sndHom k k A) ∘ₗ DirectSum.component k ℕ (UniversalForms k A) n
 
-/-- On a word of degree `n`, the functional `∫_φ` evaluates `φ` on the part of the coefficient in
-`A` followed by the letters. -/
+/-- On a word of degree {lean}`n`, the functional $`\int_{\varphi}` evaluates {lean}`φ` on the part
+of the coefficient in {lean}`A` followed by the letters. -/
 @[simp]
 theorem trace_of_word (φ : MultilinearMap (RingHom.id k) (fun _ : Fin (n + 1) ↦ A) M) (x :
     Unitization k A)
@@ -89,14 +98,15 @@ theorem trace_of_word (φ : MultilinearMap (RingHom.id k) (fun _ : Fin (n + 1) �
     word_def, TensorProduct.lift.tmul]
   simp
 
-/-- The functional `∫_φ` vanishes on forms of degree other than `n`. -/
+/-- The functional $`\int_{\varphi}` vanishes on forms of degree other than {lean}`n`. -/
 @[simp]
 theorem trace_of_of_ne (φ : MultilinearMap (RingHom.id k) (fun _ : Fin (n + 1) ↦ A) M) {m : ℕ} (h :
     m ≠ n)
     (ω : UniversalForms k A m) : trace φ (DirectSum.of _ m ω) = 0 := by
   simp [trace, ← DirectSum.lof_eq_of k, DirectSum.component.of, h]
 
-/-- The functional `∫_φ` vanishes on exact forms, since exact words have scalar coefficient. -/
+/-- The functional $`\int_{\varphi}` vanishes on exact forms, since exact words have scalar
+coefficient. -/
 @[simp]
 theorem trace_differential (φ : MultilinearMap (RingHom.id k) (fun _ : Fin (n + 1) ↦ A) M)
     (x : ⨁ m, UniversalForms k A m) : trace φ (differential k A x) = 0 := by
@@ -114,7 +124,7 @@ theorem trace_differential (φ : MultilinearMap (RingHom.id k) (fun _ : Fin (n +
     · exact trace_of_of_ne φ h _
   | add x y hx hy => rw [map_add, map_add, hx, hy, add_zero]
 
-/-- The functional `∫_φ` is additive in the cochain `φ`. -/
+/-- The functional $`\int_{\varphi}` is additive in the cochain {lean}`φ`. -/
 @[simp]
 theorem trace_add (φ ψ : MultilinearMap (RingHom.id k) (fun _ : Fin (n + 1) ↦ A) M) :
     trace (φ + ψ) = trace φ + trace ψ := by
@@ -127,7 +137,7 @@ theorem trace_add (φ ψ : MultilinearMap (RingHom.id k) (fun _ : Fin (n + 1) �
     | hadd ω η hω hη => simp only [map_add, hω, hη]; abel
   · simp [h]
 
-/-- The functional `∫_φ` is homogeneous in the cochain `φ`. -/
+/-- The functional $`\int_{\varphi}` is homogeneous in the cochain {lean}`φ`. -/
 @[simp]
 theorem trace_smul (c : k) (φ : MultilinearMap (RingHom.id k) (fun _ : Fin (n + 1) ↦ A) M) :
     trace (c • φ) = c • trace φ := by
@@ -142,7 +152,8 @@ theorem trace_smul (c : k) (φ : MultilinearMap (RingHom.id k) (fun _ : Fin (n +
 
 variable [IsScalarTower k A A] [SMulCommClass k A A]
 
-/-- On a zero-form `ι(a)`, the functional `∫_φ` of a `0`-cochain `φ` is `φ(a)`. -/
+/-- On a zero-form $`\iota(a)`, the functional $`\int_{\varphi}` of a $`0`-cochain {lean}`φ` is
+$`\varphi(a)`. -/
 @[simp]
 theorem trace_ι (φ : MultilinearMap (RingHom.id k) (fun _ : Fin 1 ↦ A) M) (a : A) :
     trace φ (ι k A a) = φ fun _ ↦ a := by
@@ -151,7 +162,8 @@ theorem trace_ι (φ : MultilinearMap (RingHom.id k) (fun _ : Fin 1 ↦ A) M) (a
   ext i
   rw [Subsingleton.elim (α := Fin 1) i 0, Fin.cons_zero]
 
-/-- The form `ι(a₀) dι(a₁) ⋯ dι(aₙ)` of the universal-form cycle is the word `a₀ da₁ ⋯ daₙ`. -/
+/-- The form $`\iota(a_0)\, d\iota(a_1) \cdots d\iota(a_n)` of the universal-form cycle is the word
+$`a_0 da_1 \cdots da_n`. -/
 theorem cycleForm_ι (a : Fin (n + 1) → A) :
     cycleForm (differential k A) (ι k A) n a =
       DirectSum.of _ n (word k A (a 0 : Unitization k A) (Fin.tail a)) := by
@@ -166,7 +178,7 @@ theorem cycleForm_ι (a : Fin (n + 1) → A) :
     rw [cycleForm_succ_apply, ih, ← of_snoc, snoc_word, Fin.tail_init_eq_init_tail, hlast,
       Fin.snoc_init_self, Fin.init, Fin.castSucc_zero]
 
-/-- **The character of the universal-form cycle defined by `φ` is `φ`.** -/
+/-- *The character of the universal-form cycle defined by {lean}`φ` is {lean}`φ`.* -/
 @[simp]
 theorem cycleCharacter_trace (φ : MultilinearMap (RingHom.id k) (fun _ : Fin (n + 1) ↦ A) M) :
     cycleCharacter (R := k) (Ω := ⨁ m, UniversalForms k A m) (differential k A) (trace φ)
@@ -180,7 +192,8 @@ section Trace
 
 variable {φ : MultilinearMap (RingHom.id k) (fun _ : Fin (n + 1) ↦ A) M}
 
-/-- For a cyclic cocycle `φ`, the functional `∫_φ` commutes with the image of a letter. -/
+/-- For a cyclic cocycle {lean}`φ`, the functional $`\int_{\varphi}` commutes with the image of a
+letter. -/
 private theorem trace_mul_ι (hφ : φ ∈ cyclicCochains k A M n)
     (hb : hochschildCoboundary k A M n φ = 0) (a : A) {x : ⨁ m, UniversalForms k A m}
     (hx : x ∈ grading k A n) : trace φ (x * ι k A a) = trace φ (ι k A a * x) := by
@@ -221,8 +234,8 @@ private theorem trace_mul_ι (hφ : φ ∈ cyclicCochains k A M n)
         cycleForm_ι, Fin.cons_zero, Fin.tail_cons] at key
       exact (sub_eq_zero.1 (((isUnit_neg_one (α := ℤ)).pow n).smul_eq_zero.1 key.symm))
 
-/-- For a cyclic cocycle `φ` of degree `n`, the functional `∫_φ` moves a differential `dι(b)`
-past a form of degree `p = n - 1` with the sign `(-1)ᵖ`. -/
+/-- For a cyclic cocycle {lean}`φ` of degree {lean}`n`, the functional $`\int_{\varphi}` moves a
+differential $`d\iota(b)` past a form of degree $`p = n - 1` with the sign $`(-1)^p`. -/
 private theorem trace_mul_differential_ι (hφ : φ ∈ cyclicCochains k A M n)
     (hb : hochschildCoboundary k A M n φ = 0) (b : A) {p : ℤ} {z : ⨁ m, UniversalForms k A m}
     (hz : z ∈ grading k A p) (hp : p + 1 = n) :
@@ -239,7 +252,8 @@ private theorem trace_mul_differential_ι (hφ : φ ∈ cyclicCochains k A M n)
       eq_neg_of_add_eq_zero_right h₂.symm, neg_neg]
   rw [← h₃, smul_smul, Int.units_mul_self, one_smul]
 
-/-- The graded trace property of `∫_φ` against a form of degree `m`, by induction on `m`. -/
+/-- The graded trace property of $`\int_{\varphi}` against a form of degree {lean}`m`, by induction
+on {lean}`m`. -/
 private theorem trace_mul_comm_of_mem_natCast (hφ : φ ∈ cyclicCochains k A M n)
     (hb : hochschildCoboundary k A M n φ = 0) (m : ℕ) {y : ⨁ i, UniversalForms k A i}
     (hy : y ∈ grading k A m) {p : ℤ} {x : ⨁ i, UniversalForms k A i} (hx : x ∈ grading k A p)
@@ -275,7 +289,8 @@ end Trace
 
 /-! ### Cyclic cocycles as characters -/
 
-/-- **The functional `∫_φ` is a closed graded trace exactly when `φ` is a cyclic cocycle.** -/
+/-- *The functional $`\int_{\varphi}` is a closed graded trace exactly when {lean}`φ` is a cyclic
+cocycle.* -/
 theorem isClosedGradedTrace_trace_iff (φ : MultilinearMap (RingHom.id k) (fun _ : Fin (n + 1) ↦ A)
     M) :
     IsClosedGradedTrace (R := k) (Ω := ⨁ m, UniversalForms k A m) (grading k A)
@@ -295,7 +310,7 @@ theorem isClosedGradedTrace_trace_iff (φ : MultilinearMap (RingHom.id k) (fun _
     · obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le hq
       exact trace_mul_comm_of_mem_natCast hφ hb m hy hx hpq
 
-/-- The functional `∫_φ` of a cyclic cocycle is a closed graded trace. -/
+/-- The functional $`\int_{\varphi}` of a cyclic cocycle is a closed graded trace. -/
 theorem isClosedGradedTrace_trace (φ : cyclicCocycles k A M n) :
     IsClosedGradedTrace (R := k) (Ω := ⨁ m, UniversalForms k A m) (grading k A)
       (differential k A) n
@@ -304,8 +319,8 @@ theorem isClosedGradedTrace_trace (φ : cyclicCocycles k A M n) :
   (isClosedGradedTrace_trace_iff _).2
     ⟨(φ : cyclicCochains k A M n).property, (mem_cyclicCocycles_iff k A M).1 φ.property⟩
 
-/-- **Every cyclic cocycle is the character of a universal-form cycle**: the cyclic cocycle of the
-cycle `(⨁ m, Ωᵐ, d, ∫_φ, ι)` is `φ`. -/
+/-- *Every cyclic cocycle is the character of a universal-form cycle*: the cyclic cocycle of the
+cycle $`(\bigoplus m, \Omega^m, d, \int_{\varphi}, \iota)` is {lean}`φ`. -/
 theorem cycleCocycle_trace (φ : cyclicCocycles k A M n) :
     cycleCocycle (isDGAlgebra k A) ι_mem_grading (isClosedGradedTrace_trace φ) = φ :=
   Subtype.ext <| Subtype.ext <| (coe_cycleCocycle _ _ _).trans (cycleCharacter_trace _)

@@ -8,58 +8,67 @@ module
 public import Mathlib.Algebra.BigOperators.Intervals
 public import TauCeti.RepresentationTheory.ClassicalGroups.WeylDimension.Basic
 import TauCeti.Data.Fin.Rev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hodge–Tate numbers of a dominant `GL n` weight
+# The Hodge–Tate numbers of a dominant $`\operatorname{GL} n` weight
 
-A regular algebraic automorphic representation of `GL n` over a number field has, at each
-embedding `τ`, a dominant weight `a_τ = (a_{τ,1} ≥ ⋯ ≥ a_{τ,n})`, possibly with repeated entries.
-The Galois representation attached to it is expected to have, at `τ`, the Hodge–Tate numbers
+A regular algebraic automorphic representation of $`\operatorname{GL} n` over a number field has, at
+each embedding $`\tau`, a dominant weight $`a_{\tau} = (a_{\tau,1} \ge \cdots \ge a_{\tau,n})`,
+possibly with repeated entries. The Galois representation attached to it is expected to have, at
+$`\tau`, the Hodge–Tate numbers
 
-`HT_τ(a) = {a_{τ,i} + n - i : 1 ≤ i ≤ n}`,
+$`\operatorname{HT}_\tau(a) = \{a_{\tau,i} + n - i : 1 \le i \le n\}`,
 
-in the convention where the cyclotomic character has Hodge–Tate number `-1`.  This file builds
-that dictionary from a single dominant weight to a multiset of integers, before any Galois
-representation is attached: in `Fin n` coordinates the shifted entries are
-`TauCeti.DominantWeight.hodgeShift`, `i ↦ λᵢ + (n - 1 - i)`, and the multiset of its values is
-`TauCeti.DominantWeight.hodgeMultiset`.
+in the convention where the cyclotomic character has Hodge–Tate number $`-1`. This file builds that
+dictionary from a single dominant weight to a multiset of integers, before any Galois representation
+is attached: in {forward_lean}`Fin n` coordinates the shifted entries are
+{forward}`TauCeti.DominantWeight.hodgeShift`, $`i \mapsto \lambda_i + (n - 1 - i)`, and the multiset
+of its values is {forward}`TauCeti.DominantWeight.hodgeMultiset`.
 
-The shift is the point.  The entries of a dominant weight may repeat, but the shifted ones never
-do, so the Hodge–Tate numbers are always distinct
-(`TauCeti.DominantWeight.nodup_hodgeMultiset`): a Galois representation with these Hodge–Tate
-numbers is regular.  The shift is the classical `λ + ρ` up to translation, and is
-`TauCeti.DominantWeight.rhoShift` translated by `n - 1`.
+The shift is the point. The entries of a dominant weight may repeat, but the shifted ones never do,
+so the Hodge–Tate numbers are always distinct
+({forward}`TauCeti.DominantWeight.nodup_hodgeMultiset`): a Galois representation with these
+Hodge–Tate numbers is regular. The shift is the classical $`\lambda + \rho` up to translation, and
+is {name}`TauCeti.DominantWeight.rhoShift` translated by $`n - 1`.
 
-The multiset records more than its sum: the sum `∑ λᵢ + n(n - 1)/2` is the Hodge–Tate number of
-the determinant, but different weights can share it.  A determinant twist `λ ↦ λ + m` translates
-every Hodge–Tate number by `m`, and the contragredient weight reflects them,
-`h ↦ n - 1 - h`.  These two rules are what makes the Hodge–Tate numbers at conjugate embeddings
-of a CM field pair off to sum to `w + n - 1` for a weight in `(ℤⁿ)_w`; this sum `w + n - 1` is the
-purity weight.
+The multiset records more than its sum: the sum $`\sum \lambda_i + n(n - 1)/2` is the Hodge–Tate
+number of the determinant, but different weights can share it. A determinant twist
+$`\lambda \mapsto \lambda + m` translates every Hodge–Tate number by $`m`, and the contragredient
+weight reflects them, $`h \mapsto n - 1 - h`. These two rules are what makes the Hodge–Tate numbers
+at conjugate embeddings of a CM field pair off to sum to $`w + n - 1` for a weight in
+$`(\mathbb{Z}^n)_w`; this sum $`w + n - 1` is the purity weight.
 
-Finally, a weight is **extremely regular** when equal-sized subsets of its shifted entries are
-determined by their sums (`TauCeti.DominantWeight.IsExtremelyRegular`).  This is stronger than the
-distinctness of the entries: for `λ = 0` and `n = 4` the shifted entries `3, 2, 1, 0` already
-have `3 + 0 = 2 + 1`.  Barnet-Lamb, Gee, Geraghty and Taylor use this condition in their
-irreducibility results for the Galois representations attached to such weights.
+Finally, a weight is *extremely regular* when equal-sized subsets of its shifted entries are
+determined by their sums ({forward}`TauCeti.DominantWeight.IsExtremelyRegular`). This is stronger
+than the distinctness of the entries: for $`\lambda = 0` and $`n = 4` the shifted entries
+$`3, 2, 1, 0` already have $`3 + 0 = 2 + 1`. Barnet-Lamb, Gee, Geraghty and Taylor use this
+condition in their irreducibility results for the Galois representations attached to such weights.
 
 ## Main definitions
 
-* `TauCeti.DominantWeight.hodgeShift`: the strictly decreasing sequence `λᵢ + (n - 1 - i)`.
-* `TauCeti.DominantWeight.hodgeMultiset`: the multiset of its values, the Hodge–Tate numbers.
-* `TauCeti.DominantWeight.IsExtremelyRegular`: equal-sized subsets of shifted entries with equal
-  sums are equal.
+* {forward}`TauCeti.DominantWeight.hodgeShift`: the strictly decreasing sequence
+  $`\lambda_i + (n - 1 - i)`.
+* {forward}`TauCeti.DominantWeight.hodgeMultiset`: the multiset of its values, the Hodge–Tate
+  numbers.
+* {forward}`TauCeti.DominantWeight.IsExtremelyRegular`: equal-sized subsets of shifted entries with
+  equal sums are equal.
 
 ## Main results
 
-* `TauCeti.DominantWeight.nodup_hodgeMultiset`, `TauCeti.DominantWeight.card_hodgeMultiset`:
-  the Hodge–Tate multiset consists of `n` distinct integers.
-* `TauCeti.DominantWeight.sum_hodgeMultiset`: its sum is `∑ λᵢ + n(n - 1)/2`.
-* `TauCeti.DominantWeight.hodgeMultiset_shift`, `TauCeti.DominantWeight.hodgeMultiset_dual`:
-  the effect of a determinant twist and of the contragredient.
-* `TauCeti.DominantWeight.hodgeMultiset_zero`: the zero weight gives `{0, 1, …, n - 1}`.
-* `TauCeti.DominantWeight.isExtremelyRegular_shift_iff`: extreme regularity is invariant under
-  determinant twists.
+* {forward}`TauCeti.DominantWeight.nodup_hodgeMultiset`,
+  {forward}`TauCeti.DominantWeight.card_hodgeMultiset`: the Hodge–Tate multiset consists of $`n`
+  distinct integers.
+* {forward}`TauCeti.DominantWeight.sum_hodgeMultiset`: its sum is $`\sum \lambda_i + n(n - 1)/2`.
+* {forward}`TauCeti.DominantWeight.hodgeMultiset_shift`,
+  {forward}`TauCeti.DominantWeight.hodgeMultiset_dual`: the effect of a determinant twist and of the
+  contragredient.
+* {forward}`TauCeti.DominantWeight.hodgeMultiset_zero`: the zero weight gives
+  $`\{0, 1, \ldots, n - 1\}`.
+* {forward}`TauCeti.DominantWeight.isExtremelyRegular_shift_iff`: extreme regularity is invariant
+  under determinant twists.
 
 ## References
 
@@ -77,8 +86,9 @@ namespace DominantWeight
 
 variable {n : ℕ}
 
-/-- The **Hodge shift** `λᵢ + (n - 1 - i)` of a dominant weight, in `Fin n` coordinates: the
-classical `λ + ρ` up to translation.  Its values are the Hodge–Tate numbers attached to `λ`. -/
+/-- The *Hodge shift* $`\lambda_i + (n - 1 - i)` of a dominant weight, in {lean}`Fin n` coordinates:
+the classical $`\lambda + \rho` up to translation. Its values are the Hodge–Tate numbers attached to
+$`\lambda`. -/
 def hodgeShift (l : DominantWeight n) (i : Fin n) : ℤ := l.rhoShift i + ((n : ℤ) - 1)
 
 theorem hodgeShift_apply (l : DominantWeight n) (i : Fin n) :
@@ -92,13 +102,14 @@ theorem hodgeShift_strictAnti (l : DominantWeight n) : StrictAnti l.hodgeShift :
 theorem hodgeShift_injective (l : DominantWeight n) : Function.Injective l.hodgeShift :=
   l.hodgeShift_strictAnti.injective
 
-/-- A determinant twist `λ ↦ λ + m·(1, …, 1)` translates the Hodge shift by `m`. -/
+/-- A determinant twist $`\lambda \mapsto \lambda + m \cdot (1, \ldots, 1)` translates the Hodge
+shift by {lean}`m`. -/
 @[simp]
 theorem hodgeShift_shift_apply (l : DominantWeight n) (m : ℤ) (i : Fin n) :
     (l.shift m).hodgeShift i = l.hodgeShift i + m := by
   simp only [hodgeShift_apply, shift_apply]; ring
 
-/-- The contragredient weight reflects the Hodge shift: `h ↦ n - 1 - h`, with the index
+/-- The contragredient weight reflects the Hodge shift: $`h \mapsto n - 1 - h`, with the index
 reversed. -/
 @[simp]
 theorem hodgeShift_dual_apply (l : DominantWeight n) (i : Fin n) :
@@ -106,8 +117,8 @@ theorem hodgeShift_dual_apply (l : DominantWeight n) (i : Fin n) :
   simp only [hodgeShift_apply, dual_apply, Fin.natCast_val_rev]
   ring
 
-/-- The **Hodge–Tate multiset** `{λᵢ + n - i : 1 ≤ i ≤ n}` of a dominant weight: the multiset of
-values of `TauCeti.DominantWeight.hodgeShift`. -/
+/-- The *Hodge–Tate multiset* $`\{\lambda_i + n - i : 1 \le i \le n\}` of a dominant weight: the
+multiset of values of {name}`TauCeti.DominantWeight.hodgeShift`. -/
 def hodgeMultiset (l : DominantWeight n) : Multiset ℤ :=
   (univ : Finset (Fin n)).val.map l.hodgeShift
 
@@ -124,20 +135,21 @@ theorem nodup_hodgeMultiset (l : DominantWeight n) : l.hodgeMultiset.Nodup :=
 theorem card_hodgeMultiset (l : DominantWeight n) : l.hodgeMultiset.card = n := by
   simp [hodgeMultiset]
 
-/-- The Hodge–Tate multiset as the image of `Finset.univ`, a `Finset` of cardinality `n`. -/
+/-- The Hodge–Tate multiset as the image of {name}`Finset.univ`, a {name}`Finset` of cardinality
+{lean}`n`. -/
 theorem hodgeMultiset_eq_image_val (l : DominantWeight n) :
     l.hodgeMultiset = (univ.image l.hodgeShift).val := by
   rw [image_val_of_injOn l.hodgeShift_injective.injOn]
   rfl
 
-/-- The Hodge–Tate multiset read along the reversed indices `Fin.rev`. -/
+/-- The Hodge–Tate multiset read along the reversed indices {name}`Fin.rev`. -/
 theorem hodgeMultiset_eq_map_rev (l : DominantWeight n) :
     l.hodgeMultiset = (univ : Finset (Fin n)).val.map (fun i => l.hodgeShift i.rev) := by
   conv_lhs => rw [hodgeMultiset, ← Multiset.map_univ_val_equiv Fin.revPerm, Multiset.map_map]
   simp only [Function.comp_def, Fin.revPerm_apply]
 
-/-- The sum of the Hodge–Tate numbers is `∑ λᵢ + n(n - 1)/2`, the Hodge–Tate number of the
-determinant.  It does not determine the multiset. -/
+/-- The sum of the Hodge–Tate numbers is $`\sum \lambda_i + n(n - 1)/2`, the Hodge–Tate number of
+the determinant. It does not determine the multiset. -/
 theorem sum_hodgeMultiset (l : DominantWeight n) :
     l.hodgeMultiset.sum = ∑ i, l.val i + (n * (n - 1) / 2 : ℕ) := by
   have hrev : ∑ i : Fin n, (((n : ℤ) - 1) - i) = ∑ i : Fin n, ((i : ℕ) : ℤ) := by
@@ -148,21 +160,22 @@ theorem sum_hodgeMultiset (l : DominantWeight n) :
   rw [hodgeMultiset, ← Finset.sum_eq_multiset_sum]
   simp only [hodgeShift_apply, Finset.sum_add_distrib, hrev, hgauss]
 
-/-- A determinant twist `λ ↦ λ + m·(1, …, 1)` translates every Hodge–Tate number by `m`. -/
+/-- A determinant twist $`\lambda \mapsto \lambda + m \cdot (1, \ldots, 1)` translates every
+Hodge–Tate number by {lean}`m`. -/
 @[simp]
 theorem hodgeMultiset_shift (l : DominantWeight n) (m : ℤ) :
     (l.shift m).hodgeMultiset = l.hodgeMultiset.map (· + m) := by
   simp only [hodgeMultiset, Multiset.map_map, Function.comp_def, hodgeShift_shift_apply]
 
-/-- The contragredient weight reflects the Hodge–Tate numbers, `h ↦ n - 1 - h`. -/
+/-- The contragredient weight reflects the Hodge–Tate numbers, $`h \mapsto n - 1 - h`. -/
 @[simp]
 theorem hodgeMultiset_dual (l : DominantWeight n) :
     l.dual.hodgeMultiset = l.hodgeMultiset.map (((n : ℤ) - 1) - ·) := by
   rw [l.hodgeMultiset_eq_map_rev, Multiset.map_map]
   simp [hodgeMultiset]
 
-/-- The zero weight has Hodge–Tate numbers `{0, 1, …, n - 1}`: the Hodge–Tate numbers of the
-`(n - 1)`-st symmetric power of the dual Tate module of an elliptic curve. -/
+/-- The zero weight has Hodge–Tate numbers $`\{0, 1, \ldots, n - 1\}`: the Hodge–Tate numbers of the
+$`(n - 1)`-st symmetric power of the dual Tate module of an elliptic curve. -/
 @[simp]
 theorem hodgeMultiset_zero :
     (0 : DominantWeight n).hodgeMultiset = (Multiset.range n).map (↑) := by
@@ -173,20 +186,22 @@ theorem hodgeMultiset_zero :
     fun x => ?_
   simp [hodgeMultiset_eq_map_rev, h, Fin.exists_iff]
 
-/-- For `GL 1` the Hodge–Tate multiset of `λ` is the singleton `{λ₀}`. -/
+/-- For $`\operatorname{GL} 1` the Hodge–Tate multiset of $`\lambda` is the singleton
+$`\{\lambda_0\}`. -/
 theorem hodgeMultiset_fin_one (l : DominantWeight 1) :
     l.hodgeMultiset = {l.val 0} := by
   simp [hodgeMultiset, hodgeShift_apply]
 
-/-- For `GL 2` the Hodge–Tate multiset of `(λ₁, λ₂)` is `{λ₁ + 1, λ₂}`; for the weight
-`(k - 2, 0)` of a classical eigenform of weight `k` it is `{k - 1, 0}`. -/
+/-- For $`\operatorname{GL} 2` the Hodge–Tate multiset of $`(\lambda_1, \lambda_2)` is
+$`\{\lambda_1 + 1, \lambda_2\}`; for the weight $`(k - 2, 0)` of a classical eigenform of weight
+$`k` it is $`\{k - 1, 0\}`. -/
 theorem hodgeMultiset_fin_two (l : DominantWeight 2) :
     l.hodgeMultiset = {l.val 0 + 1, l.val 1} := by
   simp [hodgeMultiset, Fin.univ_val_map, List.ofFn_succ, hodgeShift_apply, ← Multiset.cons_coe]
 
-/-- A dominant weight is **extremely regular** when equal-sized sets of its shifted entries
-`λᵢ + (n - 1 - i)` are determined by their sums.  Since the shifted entries are distinct, this
-says that two distinct sets of `k` Hodge–Tate numbers never have the same sum. -/
+/-- A dominant weight is *extremely regular* when equal-sized sets of its shifted entries
+$`\lambda_i + (n - 1 - i)` are determined by their sums. Since the shifted entries are distinct,
+this says that two distinct sets of $`k` Hodge–Tate numbers never have the same sum. -/
 def IsExtremelyRegular (l : DominantWeight n) : Prop :=
   ∀ ⦃S T : Finset (Fin n)⦄, S.card = T.card →
     ∑ i ∈ S, l.hodgeShift i = ∑ i ∈ T, l.hodgeShift i → S = T

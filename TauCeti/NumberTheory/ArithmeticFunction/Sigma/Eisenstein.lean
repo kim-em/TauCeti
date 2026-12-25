@@ -7,23 +7,28 @@ module
 
 public import Mathlib.NumberTheory.Bernoulli
 public import TauCeti.NumberTheory.ArithmeticFunction.Sigma.Series
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bernoulli-normalized Eisenstein series
 
-This file defines the formal `q`-series `Gₖ(q) = -Bₖ / (2k) + ∑_{n ≥ 1} σₖ₋₁(n) qⁿ` over a
-`ℚ`-algebra, built from the divisor-sum series `TauCeti.divisorSumSeries`. Thus
-`G₂(0) = -1/24` and `G₄(0) = 1/240`.
+This file defines the formal $`q`-series
+$`G_k(q) = -B_k / (2k) + \sum_{n \ge 1} \sigma_{k-1}(n) q^n` over a $`\mathbb{Q}`-algebra, built
+from the divisor-sum series {name}`TauCeti.divisorSumSeries`. Thus $`G_2(0) = -1/24` and
+$`G_4(0) = 1/240`.
 
 ## Main definitions
 
-* `TauCeti.eisensteinGSeries A k`: `-Bₖ / (2k) + ∑_{n ≥ 1} σₖ₋₁(n) qⁿ`.
+* {forward}`TauCeti.eisensteinGSeries` $`A` $`k`:
+  $`-B_k / (2k) + \sum_{n \ge 1} \sigma_{k-1}(n) q^n`.
 
 ## Main results
 
-* `TauCeti.constantCoeff_eisensteinGSeries`: the constant term of `Gₖ` is `-Bₖ / (2k)`.
-* `TauCeti.constantCoeff_eisensteinGSeries_two`, `TauCeti.constantCoeff_eisensteinGSeries_four`:
-  `G₂(0) = -1/24` and `G₄(0) = 1/240`.
+* {forward}`TauCeti.constantCoeff_eisensteinGSeries`: the constant term of $`G_k` is $`-B_k / (2k)`.
+* {forward}`TauCeti.constantCoeff_eisensteinGSeries_two`,
+  {forward}`TauCeti.constantCoeff_eisensteinGSeries_four`: $`G_2(0) = -1/24` and $`G_4(0) = 1/240`.
 -/
 
 public section
@@ -35,10 +40,11 @@ namespace TauCeti
 
 variable (A : Type*) [CommRing A] [Algebra ℚ A]
 
-/-- The **Bernoulli-normalized Eisenstein series** `Gₖ(q) = -Bₖ / (2k) + ∑_{n ≥ 1} σₖ₋₁(n) qⁿ`,
-as a formal power series. For even `k ≥ 4` it is the `q`-expansion of the level-one Eisenstein
-series of weight `k`, normalized so that `Eₖ = -(2k / Bₖ) Gₖ`; for `k = 2` it is the
-quasimodular `G₂ = -1/24 + q + 3q² + …`. -/
+/-- The *Bernoulli-normalized Eisenstein series*
+$`G_k(q) = -B_k / (2k) + \sum_{n \ge 1} \sigma_{k-1}(n) q^n`, as a formal power series. For even
+$`k \ge 4` it is the $`q`-expansion of the level-one Eisenstein series of weight {lean}`k`,
+normalized so that $`E_k = -(2k / B_k) G_k`; for $`k = 2` it is the quasimodular
+$`G_2 = -1/24 + q + 3q^2 + \ldots`. -/
 noncomputable def eisensteinGSeries (k : ℕ) : A⟦X⟧ :=
   C (algebraMap ℚ A (-bernoulli k / (2 * k))) + divisorSumSeries (k - 1)
 
@@ -59,14 +65,14 @@ theorem constantCoeff_eisensteinGSeries (k : ℕ) :
     constantCoeff (eisensteinGSeries A k) = algebraMap ℚ A (-bernoulli k / (2 * k)) := by
   simp [eisensteinGSeries_def]
 
-/-- The constant coefficient of `G₂` is `-1/24`. -/
+/-- The constant coefficient of $`G_2` is $`-1/24`. -/
 @[simp high]
 theorem constantCoeff_eisensteinGSeries_two :
     constantCoeff (eisensteinGSeries A 2) = algebraMap ℚ A (-1 / 24) := by
   rw [constantCoeff_eisensteinGSeries, bernoulli_two]
   norm_num
 
-/-- The constant coefficient of `G₄` is `1/240`. -/
+/-- The constant coefficient of $`G_4` is $`1/240`. -/
 @[simp high]
 theorem constantCoeff_eisensteinGSeries_four :
     constantCoeff (eisensteinGSeries A 4) = algebraMap ℚ A (1 / 240) := by

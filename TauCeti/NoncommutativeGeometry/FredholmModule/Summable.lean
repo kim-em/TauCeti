@@ -9,71 +9,82 @@ public import Mathlib.Algebra.Star.NonUnitalSubalgebra
 public import TauCeti.Analysis.OperatorIdeal.Family.Schatten.Block
 public import TauCeti.NoncommutativeGeometry.FredholmModule.DirectSum
 public import TauCeti.NoncommutativeGeometry.FredholmModule.Normalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely summable Fredholm modules
 
-A Fredholm module `(H, π, F)` over `A` is **`p`-summable**, for an exponent `1 ≤ p ≤ ∞`, when
-every commutator `[F, π(a)]` lies in the Schatten class `S_p` rather than merely being compact
-(`FredholmModule.IsSummable`). For a module with `F² = 1` this is Connes' finite summability, the
-hypothesis under which the conditional trace of `π(a₀) [F, π(a₁)] ⋯ [F, π(aₙ)]`, for `n + 1 ≥ p`
-of the parity of the module, defines the Chern character in cyclic cohomology.
+A Fredholm module $`(H, \pi, F)` over $`A` is *$`p`-summable*, for an exponent
+$`1 \le p \le \infty`, when every commutator $`[F, \pi(a)]` lies in the Schatten class $`S_p` rather
+than merely being compact
+({forward (full := TauCeti.FredholmModule.IsSummable)}`FredholmModule.IsSummable`). For a module
+with $`F^2 = 1` this is Connes' finite summability, the hypothesis under which the conditional trace
+of $`\pi(a_0) [F, \pi(a_1)] \cdots [F, \pi(a_n)]`, for $`n + 1 \ge p` of the parity of the module,
+defines the Chern character in cyclic cohomology.
 
 Summability is in general a condition on a dense subalgebra, not on the whole algebra: on a
-C⋆-algebra the commutators are typically only compact. The elements `a` with `[F, π(a)] ∈ S_p`
-form a `*`-subalgebra, `FredholmModule.summableSubalgebra M p`: it is closed under sums and
-scalars because `S_p` is a subspace, under products by the Leibniz rule
-`[F, π(ab)] = [F, π(a)] π(b) + π(a) [F, π(b)]` and the ideal property of `S_p`, and under adjoints
-because `[F, π(a*)] = -[F, π(a)]*` for self-adjoint `F`. The module is `p`-summable exactly when
-this subalgebra is everything, and `p`-summable on a subalgebra `𝒜` when `𝒜` is contained in it.
-Since `S_p ⊆ S_q` for `p ≤ q`, the subalgebra grows with `p`, and at `p = ∞` it is all of `A`,
-the commutators of a Fredholm module being compact.
+C⋆-algebra the commutators are typically only compact. The elements $`a` with $`[F, \pi(a)] \in S_p`
+form a $`*`-subalgebra, {forward}`TauCeti.FredholmModule.summableSubalgebra` of $`M` and $`p`: it is
+closed under sums and scalars because $`S_p` is a subspace, under products by the Leibniz rule
+$`[F, \pi(ab)] = [F, \pi(a)] \pi(b) + \pi(a) [F, \pi(b)]` and the ideal property of $`S_p`, and
+under adjoints because $`[F, \pi(a^*)] = -[F, \pi(a)]^*` for self-adjoint $`F`. The module is
+$`p`-summable exactly when this subalgebra is everything, and $`p`-summable on a subalgebra
+$`\mathcal{A}` when $`\mathcal{A}` is contained in it. Since $`S_p \subseteq S_q` for $`p \le q`,
+the subalgebra grows with $`p`, and at $`p = \infty` it is all of $`A`, the commutators of a
+Fredholm module being compact.
 
-The subalgebra is unchanged by relatively `p`-summable perturbations of `F`, by unitary
+The subalgebra is unchanged by relatively $`p`-summable perturbations of $`F`, by unitary
 equivalence, and it is an intersection on direct sums. On a finite-dimensional Hilbert space every
-module is `p`-summable for every `p`.
+module is $`p`-summable for every $`p`.
 
-**Summability of the doubling.** For a self-adjoint contraction `F` with `S = √(1 - F²)`, the
-doubled module on `H ⊕ H` (`FredholmModule.double`) has operator `[[F, S], [S, -F]]` with
-`F'² = 1`, and its commutator with `π(a) ⊕ 0` is the block operator
-`[[[F, π(a)], -π(a) S], [S π(a), 0]]`. So the doubled module is `p`-summable exactly when `M` is
-and every `S π(a)` lies in `S_p` (`FredholmModule.isSummable_double_iff`); the mirror condition on
-`π(a) S` follows by taking adjoints. These are summability hypotheses on the defect of `F`, not
-consequences of the compact defects of an arbitrary Fredholm module. When instead the defects
-`(F² - 1) π(a)` lie in `S_p`, the Gram operator `(S π(a))* (S π(a)) = -π(a*) (F² - 1) π(a)` lies in
-`S_p`, hence `S π(a)` lies in `S_{2p}`, and the doubled module is `q`-summable for every `q ≥ 2p`
-(`FredholmModule.IsSummable.double_of_mul_self_sub_one_mul`). If `F² = 1` already, normalization
-preserves `p`-summability (`FredholmModule.isSummable_normalize_iff`).
+*Summability of the doubling.* For a self-adjoint contraction $`F` with $`S = \sqrt{1 - F^2}`, the
+doubled module on $`H \oplus H`
+({name (full := TauCeti.FredholmModule.double)}`FredholmModule.double`) has operator
+$`[[F, S], [S, -F]]` with $`F'^2 = 1`, and its commutator with $`\pi(a) \oplus 0` is the block
+operator $`[[[F, \pi(a)], -\pi(a) S], [S \pi(a), 0]]`. So the doubled module is $`p`-summable
+exactly when $`M` is and every $`S \pi(a)` lies in $`S_p`
+({forward (full := TauCeti.FredholmModule.isSummable_double_iff)}`FredholmModule.isSummable_double_iff`);
+the mirror condition on $`\pi(a) S` follows by taking adjoints. These are summability hypotheses on
+the defect of $`F`, not consequences of the compact defects of an arbitrary Fredholm module. When
+instead the defects $`(F^2 - 1) \pi(a)` lie in $`S_p`, the Gram operator
+$`(S \pi(a))^* (S \pi(a)) = -\pi(a^*) (F^2 - 1) \pi(a)` lies in $`S_p`, hence $`S \pi(a)` lies in
+$`S_{2p}`, and the doubled module is $`q`-summable for every $`q \ge 2p`
+({forward (full := TauCeti.FredholmModule.IsSummable.double_of_mul_self_sub_one_mul)}`FredholmModule.IsSummable.double_of_mul_self_sub_one_mul`).
+If $`F^2 = 1` already, normalization preserves $`p`-summability
+({forward (full := TauCeti.FredholmModule.isSummable_normalize_iff)}`FredholmModule.isSummable_normalize_iff`).
 
 ## Main definitions
 
-* `TauCeti.FredholmModule.summableSubalgebra M p`: the `*`-subalgebra of `a` with
-  `[F, π(a)] ∈ S_p`.
-* `TauCeti.FredholmModule.IsSummable M p`: the module is `p`-summable.
+* {forward}`TauCeti.FredholmModule.summableSubalgebra` of $`M` and $`p`: the $`*`-subalgebra of $`a`
+  with $`[F, \pi(a)] \in S_p`.
+* {forward}`TauCeti.FredholmModule.IsSummable` of $`M` and $`p`: the module is $`p`-summable.
 
 ## Main results
 
-* `TauCeti.FredholmModule.summableSubalgebra_mono`, `TauCeti.FredholmModule.isSummable_top`:
-  monotonicity in `p`, and every Fredholm module is `∞`-summable.
-* `TauCeti.FredholmModule.summableSubalgebra_perturb`,
-  `TauCeti.FredholmModule.summableSubalgebra_conj`,
-  `TauCeti.FredholmModule.mem_summableSubalgebra_prod`: invariance under perturbation and unitary
-  equivalence, and direct sums.
-* `TauCeti.FredholmModule.isSummable_of_finiteDimensional`: modules on finite-dimensional Hilbert
-  spaces are `p`-summable.
-* `TauCeti.FredholmModule.mem_summableSubalgebra_double_iff`,
-  `TauCeti.FredholmModule.isSummable_double_iff`,
-  `TauCeti.EvenFredholmModule.isSummable_double_iff`: summability of the doubled module.
-* `TauCeti.FredholmModule.IsSummable.double_of_mul_self_sub_one_mul`: `S_p` defects give an
-  `S_{2p}`-summable doubled module.
-* `TauCeti.FredholmModule.isSummable_normalize_iff`: if `F² = 1`, the normalized module is
-  `p`-summable exactly when `M` is.
+* {forward}`TauCeti.FredholmModule.summableSubalgebra_mono`,
+  {forward}`TauCeti.FredholmModule.isSummable_top`: monotonicity in $`p`, and every Fredholm module
+  is $`\infty`-summable.
+* {forward}`TauCeti.FredholmModule.summableSubalgebra_perturb`,
+  {forward}`TauCeti.FredholmModule.summableSubalgebra_conj`,
+  {forward}`TauCeti.FredholmModule.mem_summableSubalgebra_prod`: invariance under perturbation and
+  unitary equivalence, and direct sums.
+* {forward}`TauCeti.FredholmModule.isSummable_of_finiteDimensional`: modules on finite-dimensional
+  Hilbert spaces are $`p`-summable.
+* {forward}`TauCeti.FredholmModule.mem_summableSubalgebra_double_iff`,
+  {forward}`TauCeti.FredholmModule.isSummable_double_iff`,
+  {forward}`TauCeti.EvenFredholmModule.isSummable_double_iff`: summability of the doubled module.
+* {forward}`TauCeti.FredholmModule.IsSummable.double_of_mul_self_sub_one_mul`: $`S_p` defects give
+  an $`S_{2p}`-summable doubled module.
+* {forward}`TauCeti.FredholmModule.isSummable_normalize_iff`: if $`F^2 = 1`, the normalized module
+  is $`p`-summable exactly when $`M` is.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Academic Press (1994), Chapter IV, introduction,
-  Definition 3 (`p`-summable Fredholm modules), and §1.
-* N. Higson, J. Roe, *Analytic K-Homology*, Oxford Mathematical Monographs (2000), §8.3
+* A. Connes, _Noncommutative Geometry_, Academic Press (1994), Chapter IV, introduction,
+  Definition 3 ($`p`-summable Fredholm modules), and §1.
+* N. Higson, J. Roe, _Analytic K-Homology_, Oxford Mathematical Monographs (2000), §8.3
   (Lemma 8.3.8 for the doubling).
 -/
 
@@ -97,8 +108,8 @@ section NonUnital
 variable [NonUnitalNonAssocSemiring A] [Module ℂ A] [Star A]
   (M : FredholmModule A H) (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- The **`p`-summable subalgebra** of a Fredholm module: the `*`-subalgebra of the `a : A`
-whose commutator `[F, π(a)]` lies in the Schatten class `S_p`. -/
+/-- The *{lean}`p`-summable subalgebra* of a Fredholm module: the $`*`-subalgebra of the $`a : A`
+whose commutator $`[F, \pi(a)]` lies in the Schatten class $`S_p`. -/
 def summableSubalgebra : NonUnitalStarSubalgebra ℂ A where
   carrier := {a | M.operator * M.rep a - M.rep a * M.operator ∈
     (schattenOperatorGauge p H H).finiteSubmodule}
@@ -137,55 +148,57 @@ def summableSubalgebra : NonUnitalStarSubalgebra ℂ A where
     simpa only [Set.mem_ofPred_eq, h] using Submodule.neg_mem _ ha'
 
 variable {M p} in
-/-- An element lies in the `p`-summable subalgebra exactly when `[F, π(a)] ∈ S_p`. This is not a
-`simp` lemma, so that the structural lemmas about the subalgebra stay in simp normal form. -/
+/-- An element lies in the {lean}`p`-summable subalgebra exactly when $`[F, \pi(a)] \in S_p`. This
+is not a {tactic}`simp` lemma, so that the structural lemmas about the subalgebra stay in simp
+normal form. -/
 theorem mem_summableSubalgebra {a : A} :
     a ∈ M.summableSubalgebra p ↔
       M.operator * M.rep a - M.rep a * M.operator ∈
         (schattenOperatorGauge p H H).finiteSubmodule :=
   Iff.rfl
 
-/-- A Fredholm module `(H, π, F)` is **`p`-summable**, for `1 ≤ p ≤ ∞`, when every commutator
-`[F, π(a)]` lies in the Schatten class `S_p`. For modules with `F² = 1` this is Connes' finite
-summability. -/
+/-- A Fredholm module $`(H, \pi, F)` is *{lean}`p`-summable*, for $`1 \le p \le \infty`, when every
+commutator $`[F, \pi(a)]` lies in the Schatten class $`S_p`. For modules with $`F^2 = 1` this is
+Connes' finite summability. -/
 def IsSummable : Prop :=
   ∀ a, M.operator * M.rep a - M.rep a * M.operator ∈ (schattenOperatorGauge p H H).finiteSubmodule
 
-/-- Unfolding `FredholmModule.IsSummable`. -/
+/-- Unfolding {name}`FredholmModule.IsSummable`. -/
 theorem isSummable_iff :
     M.IsSummable p ↔ ∀ a, M.operator * M.rep a - M.rep a * M.operator ∈
       (schattenOperatorGauge p H H).finiteSubmodule :=
   Iff.rfl
 
-/-- A Fredholm module is `p`-summable exactly when its `p`-summable subalgebra is everything. -/
+/-- A Fredholm module is {lean}`p`-summable exactly when its {lean}`p`-summable subalgebra is
+everything. -/
 theorem isSummable_iff_forall_mem_summableSubalgebra :
     M.IsSummable p ↔ ∀ a, a ∈ M.summableSubalgebra p :=
   Iff.rfl
 
-/-- The summable subalgebra grows with the exponent, since `S_p ⊆ S_q` for `p ≤ q`. -/
+/-- The summable subalgebra grows with the exponent, since $`S_p \subseteq S_q` for $`p \le q`. -/
 theorem summableSubalgebra_mono {q : ℝ≥0∞} [Fact (1 ≤ q)] (hpq : p ≤ q) :
     M.summableSubalgebra p ≤ M.summableSubalgebra q := fun _ ha ↦
   finiteSubmodule_schattenOperatorGauge_le_of_le ℂ p H H hpq ha
 
 variable {M p} in
-/-- A `p`-summable module is `q`-summable for every `q ≥ p`. -/
+/-- A {lean}`p`-summable module is {lean}`q`-summable for every $`q \ge p`. -/
 theorem IsSummable.mono (h : M.IsSummable p) {q : ℝ≥0∞} [Fact (1 ≤ q)] (hpq : p ≤ q) :
     M.IsSummable q := fun a ↦
   M.summableSubalgebra_mono p hpq (h a)
 
-/-- Every element lies in the `∞`-summable subalgebra: `S_∞` consists of the compact operators,
-and the commutators of a Fredholm module are compact. -/
+/-- Every element lies in the $`\infty`-summable subalgebra: $`S_{\infty}` consists of the compact
+operators, and the commutators of a Fredholm module are compact. -/
 @[simp]
 theorem mem_summableSubalgebra_top (a : A) : a ∈ M.summableSubalgebra ∞ :=
   (mem_finiteSubmodule_schattenOperatorGauge_top_iff _).2 (M.isCompactOperator_commutator a)
 
-/-- Every Fredholm module is `∞`-summable. -/
+/-- Every Fredholm module is $`\infty`-summable. -/
 @[simp]
 theorem isSummable_top : M.IsSummable ∞ :=
   M.mem_summableSubalgebra_top
 
-/-- **Relatively summable perturbations.** If every commutator `[K, π(a)]` lies in `S_p`, the
-perturbation of `F` by `K` has the same `p`-summable subalgebra. -/
+/-- *Relatively summable perturbations.* If every commutator $`[K, \pi(a)]` lies in $`S_p`, the
+perturbation of $`F` by {lean}`K` has the same {lean}`p`-summable subalgebra. -/
 theorem summableSubalgebra_perturb {K : H →L[ℂ] H} (hK hKc)
     (hK' : ∀ a, K * M.rep a - M.rep a * K ∈ (schattenOperatorGauge p H H).finiteSubmodule) :
     (M.perturb K hK hKc).summableSubalgebra p = M.summableSubalgebra p := by
@@ -196,8 +209,8 @@ theorem summableSubalgebra_perturb {K : H →L[ℂ] H} (hK hKc)
   rw [mem_summableSubalgebra, mem_summableSubalgebra, perturb_rep, perturb_operator, h]
   exact Submodule.add_mem_iff_left _ (hK' a)
 
-/-- A relatively `p`-summable perturbation of a module is `p`-summable exactly when the module
-is. -/
+/-- A relatively {lean}`p`-summable perturbation of a module is {lean}`p`-summable exactly when the
+module is. -/
 theorem isSummable_perturb_iff {K : H →L[ℂ] H} (hK hKc)
     (hK' : ∀ a, K * M.rep a - M.rep a * K ∈ (schattenOperatorGauge p H H).finiteSubmodule) :
     (M.perturb K hK hKc).IsSummable p ↔ M.IsSummable p := by
@@ -208,14 +221,14 @@ section Conj
 
 variable {H' : Type*} [NormedAddCommGroup H'] [InnerProductSpace ℂ H'] [CompleteSpace H']
 
-/-- One inclusion of `FredholmModule.summableSubalgebra_conj`. -/
+/-- One inclusion of {forward}`FredholmModule.summableSubalgebra_conj`. -/
 private theorem summableSubalgebra_le_summableSubalgebra_conj (U : H ≃ₗᵢ[ℂ] H') :
     M.summableSubalgebra p ≤ (M.conj U).summableSubalgebra p := fun a ha ↦ by
   rw [mem_summableSubalgebra, conj_rep_apply, conj_operator, ← map_mul, ← map_mul, ← map_sub,
     LinearIsometryEquiv.conjStarAlgEquiv_apply]
   exact comp_comp_mem_finiteSubmodule_schattenOperatorGauge p _ ha _
 
-/-- **Unitary invariance.** Unitarily equivalent modules have the same `p`-summable
+/-- *Unitary invariance.* Unitarily equivalent modules have the same {lean}`p`-summable
 subalgebra. -/
 @[simp]
 theorem summableSubalgebra_conj (U : H ≃ₗᵢ[ℂ] H') :
@@ -223,7 +236,7 @@ theorem summableSubalgebra_conj (U : H ≃ₗᵢ[ℂ] H') :
   refine le_antisymm ?_ (M.summableSubalgebra_le_summableSubalgebra_conj p U)
   simpa using (M.conj U).summableSubalgebra_le_summableSubalgebra_conj p U.symm
 
-/-- Unitarily equivalent modules are `p`-summable together. -/
+/-- Unitarily equivalent modules are {lean}`p`-summable together. -/
 @[simp]
 theorem isSummable_conj_iff (U : H ≃ₗᵢ[ℂ] H') : (M.conj U).IsSummable p ↔ M.IsSummable p := by
   simp only [isSummable_iff_forall_mem_summableSubalgebra, summableSubalgebra_conj]
@@ -234,8 +247,8 @@ section Prod
 
 variable {H' : Type*} [NormedAddCommGroup H'] [InnerProductSpace ℂ H'] [CompleteSpace H']
 
-/-- **Direct sums.** An element lies in the `p`-summable subalgebra of `M ⊕ M'` exactly when it
-lies in those of `M` and `M'`. -/
+/-- *Direct sums.* An element lies in the {lean}`p`-summable subalgebra of $`M \oplus M'` exactly
+when it lies in those of {lean}`M` and {lean}`M'`. -/
 @[simp]
 theorem mem_summableSubalgebra_prod (M' : FredholmModule A H') {a : A} :
     a ∈ (M.prod M').summableSubalgebra p ↔
@@ -244,7 +257,7 @@ theorem mem_summableSubalgebra_prod (M' : FredholmModule A H') {a : A} :
     prod_operator, ← withLpProdMap_mul, ← withLpProdMap_mul, ← withLpProdMap_sub,
     withLpProdMap_mem_finiteSubmodule_schattenOperatorGauge_iff]
 
-/-- A direct sum of Fredholm modules is `p`-summable exactly when both summands are. -/
+/-- A direct sum of Fredholm modules is {lean}`p`-summable exactly when both summands are. -/
 @[simp]
 theorem isSummable_prod_iff (M' : FredholmModule A H') :
     (M.prod M').IsSummable p ↔ M.IsSummable p ∧ M'.IsSummable p := by
@@ -253,8 +266,8 @@ theorem isSummable_prod_iff (M' : FredholmModule A H') :
 
 end Prod
 
-/-- On a finite-dimensional Hilbert space every Fredholm module is `p`-summable for every
-`p`. -/
+/-- On a finite-dimensional Hilbert space every Fredholm module is {lean}`p`-summable for every
+{lean}`p`. -/
 theorem isSummable_of_finiteDimensional [FiniteDimensional ℂ H] : M.IsSummable p := fun _ ↦
   -- Every operator on a finite-dimensional space has finite rank.
   mem_finiteSubmodule_schattenOperatorGauge_of_rank_le p (k := Module.finrank ℂ H)
@@ -266,9 +279,9 @@ section Double
 
 variable {M}
 
-/-- **The summable subalgebra of the doubling.** For a self-adjoint contraction `F` with
-`S = √(1 - F²)`, an element `a` lies in the `p`-summable subalgebra of the doubled module exactly
-when `[F, π(a)]`, `π(a) S` and `S π(a)` lie in `S_p`. -/
+/-- *The summable subalgebra of the doubling.* For a self-adjoint contraction $`F` with
+$`S = \sqrt{1 - F^2}`, an element {lean}`a` lies in the {lean}`p`-summable subalgebra of the doubled
+module exactly when $`[F, \pi(a)]`, $`\pi(a) S` and $`S \pi(a)` lie in $`S_p`. -/
 theorem mem_summableSubalgebra_double_iff (hF₁ : ‖M.operator‖ ≤ 1) {a : A} :
     a ∈ (M.double hF₁).summableSubalgebra p ↔
       a ∈ M.summableSubalgebra p ∧
@@ -282,8 +295,9 @@ theorem mem_summableSubalgebra_double_iff (hF₁ : ‖M.operator‖ ≤ 1) {a : 
     mem_summableSubalgebra]
   simp only [Submodule.zero_mem, and_true]
 
-/-- **Summability of the doubling.** For a self-adjoint contraction `F` with `S = √(1 - F²)`, the
-doubled module is `p`-summable exactly when `M` is and every `S π(a)` lies in `S_p`. -/
+/-- *Summability of the doubling.* For a self-adjoint contraction $`F` with $`S = \sqrt{1 - F^2}`,
+the doubled module is {lean}`p`-summable exactly when {lean}`M` is and every $`S \pi(a)` lies in
+$`S_p`. -/
 theorem isSummable_double_iff (hF₁ : ‖M.operator‖ ≤ 1) :
     (M.double hF₁).IsSummable p ↔
       M.IsSummable p ∧ ∀ a, CFC.sqrt (1 - M.operator * M.operator) * M.rep a ∈
@@ -299,9 +313,9 @@ theorem isSummable_double_iff (hF₁ : ‖M.operator‖ ≤ 1) :
   rw [h, adjoint_mem_finiteSubmodule_schattenOperatorGauge_iff]
   exact h₂ (star a)
 
-/-- **Summability of the doubling from summable defects.** If `M` is `p`-summable, `F` is a
-contraction and every defect `(F² - 1) π(a)` lies in `S_p`, then `√(1 - F²) π(a)` lies in
-`S_{2p}`, and the doubled module is `q`-summable for every `q ≥ 2p`. -/
+/-- *Summability of the doubling from summable defects.* If {lean}`M` is {lean}`p`-summable, $`F` is
+a contraction and every defect $`(F^2 - 1) \pi(a)` lies in $`S_p`, then $`\sqrt{1 - F^2} \pi(a)`
+lies in $`S_{2p}`, and the doubled module is {lean}`q`-summable for every $`q \ge 2p`. -/
 theorem IsSummable.double_of_mul_self_sub_one_mul (h : M.IsSummable p) (hF₁ : ‖M.operator‖ ≤ 1)
     (hD : ∀ a, (M.operator * M.operator - 1) * M.rep a ∈
       (schattenOperatorGauge p H H).finiteSubmodule)
@@ -327,8 +341,8 @@ theorem IsSummable.double_of_mul_self_sub_one_mul (h : M.IsSummable p) (hF₁ : 
 
 end Double
 
-/-- **Normalization of a module with `F² = 1`.** If `F² = 1`, the normalized module on `H ⊕ H` is
-`p`-summable exactly when `M` is. -/
+/-- *Normalization of a module with $`F^2 = 1`.* If $`F^2 = 1`, the normalized module on
+$`H \oplus H` is {lean}`p`-summable exactly when {lean}`M` is. -/
 theorem isSummable_normalize_iff (hF : M.operator * M.operator = 1) :
     M.normalize.IsSummable p ↔ M.IsSummable p := by
   -- The sine replacement does nothing and the off-diagonal blocks of the doubling vanish.
@@ -347,9 +361,9 @@ namespace EvenFredholmModule
 variable [NonUnitalNonAssocSemiring A] [Module ℂ A] [Star A]
   {M : EvenFredholmModule A H} (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- **Summability of the even doubling.** For a self-adjoint contraction `F` with
-`S = √(1 - F²)`, the doubled even module is `p`-summable exactly when `M` is and every `S π(a)`
-lies in `S_p`. -/
+/-- *Summability of the even doubling.* For a self-adjoint contraction $`F` with
+$`S = \sqrt{1 - F^2}`, the doubled even module is {lean}`p`-summable exactly when {lean}`M` is and
+every $`S \pi(a)` lies in $`S_p`. -/
 theorem isSummable_double_iff (hF₁ : ‖M.operator‖ ≤ 1) :
     (M.double hF₁).toFredholmModule.IsSummable p ↔
       M.toFredholmModule.IsSummable p ∧ ∀ a, CFC.sqrt (1 - M.operator * M.operator) * M.rep a ∈

@@ -7,39 +7,45 @@ module
 
 public import TauCeti.NoncommutativeGeometry.UniversalDifferential.ExteriorProduct
 public import TauCeti.RingTheory.CyclicCohomology.GroundRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalization of Connes' periodicity operator via the exterior product
 
-On a commutative ground ring `k`, the calibrated scalar cyclic `2m`-cocycle
-`σₘ(a₀, …, a₂ₘ) = m! a₀ ⋯ a₂ₘ` (`TauCeti.scalarCocycle`) satisfies `σ₀(a₀) = a₀`,
-`σ₁(a₀, a₁, a₂) = a₀ a₁ a₂`, and `S(σₘ) = σₘ₊₁` (`TauCeti.cyclicCocyclesPeriodicity_scalarCocycle`).
+On a commutative ground ring $`k`, the calibrated scalar cyclic $`2m`-cocycle
+$`\sigma_m(a_0, \ldots, a_{2m}) = m! a_0 \cdots a_{2m}` ({name}`TauCeti.scalarCocycle`) satisfies
+$`\sigma_0(a_0) = a_0`, $`\sigma_1(a_0, a_1, a_2) = a_0 a_1 a_2`, and $`S(\sigma_m) = \sigma_{m+1}`
+({name}`TauCeti.cyclicCocyclesPeriodicity_scalarCocycle`).
 
-For any (possibly nonunital) `k`-algebra `A` and any cyclic `p`-cocycle `φ` on `A` with values in a
-`k`-module `M`, taking the exterior product `φ # σ₁` (`TauCeti.exteriorProductCocycle`) and
-restricting along `a ↦ a ⊗ 1 : A → A ⊗[k] k` recovers `TauCeti.cyclicCocyclesPeriodicity` on the
-nose:
+For any (possibly nonunital) $`k`-algebra $`A` and any cyclic $`p`-cocycle $`\varphi` on $`A` with
+values in a $`k`-module $`M`, taking the exterior product $`\varphi \# \sigma_1`
+({name}`TauCeti.exteriorProductCocycle`) and restricting along
+$`a \mapsto a \otimes 1 : A \to A \otimes_{k} k` recovers {name}`TauCeti.cyclicCocyclesPeriodicity`
+on the nose:
 
-`(φ # σ₁)(a₀ ⊗ 1, …, aₚ₊₂ ⊗ 1) = (S φ)(a₀, …, aₚ₊₂) ⊗ 1`.
+$`(\varphi \# \sigma_1)(a_0 \otimes 1, \ldots, a_{p+2} \otimes 1) = (S \varphi)(a_0, \ldots, a_{p+2}) \otimes 1`.
 
-Likewise `(φ # σ₀)(a₀ ⊗ 1, …, aₚ ⊗ 1) = φ(a₀, …, aₚ) ⊗ 1`. Together with `S(σₘ) = σₘ₊₁`, this pins
-down the normalization of Connes' periodicity operator `S` by `φ ↦ φ # σ₁` with
-`σ₁(1, 1, 1) = 1`.
+Likewise
+$`(\varphi \# \sigma_0)(a_0 \otimes 1, \ldots, a_p \otimes 1) = \varphi(a_0, \ldots, a_p) \otimes 1`.
+Together with $`S(\sigma_m) = \sigma_{m+1}`, this pins down the normalization of Connes' periodicity
+operator $`S` by $`\varphi \mapsto \varphi \# \sigma_1` with $`\sigma_1(1, 1, 1) = 1`.
 
 ## Main results
 
-* `TauCeti.exteriorProductCocycle_scalarCocycle_zero_apply_tmul_one`:
-  `(φ # σ₀)(a₀ ⊗ 1, …, aₚ ⊗ 1) = φ(a₀, …, aₚ) ⊗ 1`.
-* `TauCeti.exteriorProductCocycle_scalarCocycle_one_apply_tmul_one` and
-  `TauCeti.rid_comp_exteriorProductCocycle_scalarCocycle_one`: `φ # σ₁` restricted along
-  `a ↦ a ⊗ 1` equals `S φ`.
+* {forward}`TauCeti.exteriorProductCocycle_scalarCocycle_zero_apply_tmul_one`:
+  $`(\varphi \# \sigma_0)(a_0 \otimes 1, \ldots, a_p \otimes 1) = \varphi(a_0, \ldots, a_p) \otimes 1`.
+* {forward}`TauCeti.exteriorProductCocycle_scalarCocycle_one_apply_tmul_one` and
+  {forward}`TauCeti.rid_comp_exteriorProductCocycle_scalarCocycle_one`: $`\varphi \# \sigma_1`
+  restricted along $`a \mapsto a \otimes 1` equals $`S \varphi`.
 
 ## References
 
-* A. Connes, *Noncommutative differential geometry*, Publ. Math. IHÉS 62 (1985), Part II, §1,
+* A. Connes, _Noncommutative differential geometry_, Publ. Math. IHÉS 62 (1985), Part II, §1,
   Corollary 15.
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1.γ.
-* J.-L. Loday, *Cyclic Homology*, §2.2.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1.γ.
+* J.-L. Loday, _Cyclic Homology_, §2.2.
 -/
 
 public section
@@ -53,7 +59,8 @@ section ExteriorProduct
 variable {k A M : Type*} [CommRing k] [NonUnitalRing A] [Module k A] [IsScalarTower k A A]
   [SMulCommClass k A A] [AddCommGroup M] [Module k M] {p : ℕ}
 
-/-- **Exterior product with `σ₀`**: evaluating `φ # σ₀` on `(a₀ ⊗ 1, …, aₚ ⊗ 1)` recovers `φ`. -/
+/-- *Exterior product with $`\sigma_0`*: evaluating $`\varphi \# \sigma_0` on
+$`(a_0 \otimes 1, \ldots, a_p \otimes 1)` recovers {lean}`φ`. -/
 theorem exteriorProductCocycle_scalarCocycle_zero_apply_tmul_one
     (φ : cyclicCocycles k A M p) (a : Fin (p + 1) → A) :
     ((exteriorProductCocycle φ (scalarCocycle k 0) :
@@ -66,9 +73,10 @@ theorem exteriorProductCocycle_scalarCocycle_zero_apply_tmul_one
   rw [exteriorProductCocycle_apply_tmul_of_zero, scalarCocycle_zero_apply, List.ofFn_const,
     List.prod_replicate, one_pow]
 
-/-- **Normalization of Connes' periodicity operator via the exterior product**: for any cyclic
-`p`-cocycle `φ` on a (possibly nonunital) `k`-algebra `A`, evaluating the exterior product
-`φ # σ₁` on `(a₀ ⊗ 1, …, aₚ₊₂ ⊗ 1)` yields `(S φ)(a₀, …, aₚ₊₂) ⊗ 1`. -/
+/-- *Normalization of Connes' periodicity operator via the exterior product*: for any cyclic
+{lean}`p`-cocycle {lean}`φ` on a (possibly nonunital) {lean}`k`-algebra {lean}`A`, evaluating the
+exterior product $`\varphi \# \sigma_1` on $`(a_0 \otimes 1, \ldots, a_{p+2} \otimes 1)` yields
+$`(S \varphi)(a_0, \ldots, a_{p+2}) \otimes 1`. -/
 theorem exteriorProductCocycle_scalarCocycle_one_apply_tmul_one
     (φ : cyclicCocycles k A M p) (a : Fin (p + 3) → A) :
     ((exteriorProductCocycle φ (scalarCocycle k 1) :
@@ -83,8 +91,9 @@ theorem exteriorProductCocycle_scalarCocycle_one_apply_tmul_one
   rw [UniversalForms.cycleCharacter_trace, UniversalForms.cycleCharacter_trace,
     scalarCocycle_one_apply, mul_one, mul_one, coe_cyclicCocyclesPeriodicity_apply]
 
-/-- Composing `φ # σ₁` with `(TensorProduct.rid k A).symm` (`a ↦ a ⊗ 1`) on inputs and
-`TensorProduct.rid k M` on outputs recovers `TauCeti.cyclicCocyclesPeriodicity` on the nose. -/
+/-- Composing $`\varphi \# \sigma_1` with {lean}`(TensorProduct.rid k A).symm`
+($`a \mapsto a \otimes 1`) on inputs and {lean}`TensorProduct.rid k M` on outputs recovers
+{name}`TauCeti.cyclicCocyclesPeriodicity` on the nose. -/
 theorem rid_comp_exteriorProductCocycle_scalarCocycle_one (φ : cyclicCocycles k A M p) :
     (TensorProduct.rid k M).toLinearMap.compMultilinearMap
         ((((exteriorProductCocycle φ (scalarCocycle k 1) :

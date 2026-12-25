@@ -8,11 +8,13 @@ module
 public import Mathlib.Data.Nat.Choose.Lucas
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 
-/-!
-# Binomial coefficients modulo a prime and `p`-adic valuation
+set_option doc.verso true
 
-The binomial coefficient at `p ^ v_p(e)` stays nonzero modulo `p` when its upper argument is
-any natural number congruent to nonzero `e` modulo a sufficiently large power of `p`.
+/-!
+# Binomial coefficients modulo a prime and $`p`-adic valuation
+
+The binomial coefficient at $`p^v_p(e)` stays nonzero modulo $`p` when its upper argument is
+any natural number congruent to nonzero $`e` modulo a sufficiently large power of $`p`.
 -/
 
 public section
@@ -23,8 +25,9 @@ section Binomial
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- If `K` exceeds `v_p(e)` for nonzero `e`, then for every natural number `n` congruent to
-`e` modulo `p ^ K`, the binomial coefficient `n.choose (p ^ v_p(e))` is nonzero modulo `p`. -/
+/-- If {lean}`K` exceeds $`v_p(e)` for nonzero {lean}`e`, then for every natural number {lean}`n`
+congruent to {lean}`e` modulo $`p^K`, the binomial coefficient $`\binom{n}{p^{v_p(e)}}` is nonzero
+modulo {lean}`p`. -/
 theorem natCast_choose_pow_padicValInt_ne_zero_of_modEq {e : ℤ} (he : e ≠ 0) {K : ℕ}
     (hK : padicValInt p e < K) {n : ℕ} (hn : (n : ℤ) ≡ e [ZMOD (p : ℤ) ^ K]) :
     ((n.choose (p ^ padicValInt p e) : ℕ) : ZMod p) ≠ 0 := by

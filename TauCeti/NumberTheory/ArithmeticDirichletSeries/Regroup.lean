@@ -10,61 +10,68 @@ public import Mathlib.NumberTheory.LSeries.Convergence
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Weight
 public import TauCeti.NumberTheory.LSeries.Conjugate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regrouping an ideal-indexed Dirichlet series by absolute norm
 
-An `TauCeti.IdealArithmeticFunction K` has two Dirichlet series attached to it: the series indexed
-by the nonzero integral ideals of `𝓞 K`, whose terms are `TauCeti.idealTerm`, and the Mathlib
-`LSeries` of the regrouped coefficients `TauCeti.normCoeff`. This file proves that the second is
-obtained from the first by summing over the finite absolute-norm fibres, so that absolute
-convergence of the ideal-indexed series transfers to the `LSeries` together with the value of the
-sum.
+An {name}`TauCeti.IdealArithmeticFunction` of $`K` has two Dirichlet series attached to it: the
+series indexed by the nonzero integral ideals of $`\mathcal{O} K`, whose terms are
+{forward}`TauCeti.idealTerm`, and the Mathlib {name}`LSeries` of the regrouped coefficients
+{name}`TauCeti.normCoeff`. This file proves that the second is obtained from the first by summing
+over the finite absolute-norm fibres, so that absolute convergence of the ideal-indexed series
+transfers to the {name}`LSeries` together with the value of the sum.
 
 ## Main definitions
 
-* `TauCeti.idealTerm f s I` is the term `f I / N(I) ^ s` of the ideal-indexed Dirichlet series.
-* `TauCeti.idealAbscissaOfAbsConv f` is the abscissa of absolute convergence of that series, the
-  ideal-indexed analogue of Mathlib's `LSeries.abscissaOfAbsConv`.
+* {forward}`TauCeti.idealTerm` applied to $`f`, $`s` and $`I` is the term $`f I / N(I)^s` of the
+  ideal-indexed Dirichlet series.
+* {forward}`TauCeti.idealAbscissaOfAbsConv` of $`f` is the abscissa of absolute convergence of that
+  series, the ideal-indexed analogue of Mathlib's {name}`LSeries.abscissaOfAbsConv`.
 
 ## Main results
 
-* `TauCeti.regroupByNorm`: if the ideal-indexed series has sum `L` at `s`, then so does the
-  `LSeries` of `TauCeti.normCoeff f`; `TauCeti.LSeriesSummable_normCoeff` and
-  `TauCeti.LSeries_normCoeff` are the summability and value statements it packages.
-* `TauCeti.summable_log_absNorm_mul_norm_idealTerm_of_re_lt_re`: weighting the ideal terms
-  by `log N(I)` keeps them summable strictly to the right of a point of absolute convergence.
-* `TauCeti.abscissaOfAbsConv_normCoeff_le`: consequently the grouped abscissa of absolute
+* {forward}`TauCeti.regroupByNorm`: if the ideal-indexed series has sum $`L` at $`s`, then so does
+  the {name}`LSeries` of {name}`TauCeti.normCoeff` applied to $`f`;
+  {forward}`TauCeti.LSeriesSummable_normCoeff` and {forward}`TauCeti.LSeries_normCoeff`
+  are the summability and value statements it packages.
+* {forward}`TauCeti.summable_log_absNorm_mul_norm_idealTerm_of_re_lt_re`: weighting the ideal terms
+  by $`\log N(I)` keeps them summable strictly to the right of a point of absolute convergence.
+* {forward}`TauCeti.abscissaOfAbsConv_normCoeff_le`: consequently the grouped abscissa of absolute
   convergence is at most the ideal-indexed one.
-* `TauCeti.summable_idealTerm_of_norm_normCoeff_eq_sum_norm`: the converse holds whenever no
-  cancellation occurs inside a norm fibre. `TauCeti.summable_idealTerm_of_nonneg` and
-  `TauCeti.idealAbscissaOfAbsConv_eq_abscissaOfAbsConv` specialize it to the case where every
-  *individual ideal summand* is nonnegative, where moreover the two abscissae agree.
+* {forward}`TauCeti.summable_idealTerm_of_norm_normCoeff_eq_sum_norm`: the converse holds whenever
+  no cancellation occurs inside a norm fibre. {forward}`TauCeti.summable_idealTerm_of_nonneg` and
+  {forward}`TauCeti.idealAbscissaOfAbsConv_eq_abscissaOfAbsConv` specialize it to the case where
+  every _individual ideal summand_ is nonnegative, where moreover the two abscissae agree.
 
 ## Implementation notes
 
-The regrouping is an instance of Mathlib's `HasSum.tsum_fiberwise` along the absolute norm
-`fun I ↦ Ideal.absNorm (I : Ideal (𝓞 K))`, whose fibres are the finite sets
-`Ideal.absNormFiber (𝓞 K) n`. Absolute convergence of the ideal-indexed series is expressed as plain
-`Summable`, which for a complex-valued family is unconditional convergence and hence absolute
-convergence; no rearrangement hypothesis is therefore needed for the transfer.
+The regrouping is an instance of Mathlib's {name}`HasSum.tsum_fiberwise` along the absolute norm
+$`I \mapsto` {name}`Ideal.absNorm` $`(I)` on the ideals of $`\mathcal{O} K`, whose fibres are the
+finite sets $`\operatorname{absNormFiber}(\mathcal{O} K, n)`. Absolute convergence of the
+ideal-indexed series is expressed as plain {name}`Summable`, which for a complex-valued family is
+unconditional convergence and hence absolute convergence; no rearrangement hypothesis is therefore
+needed for the transfer.
 
-The converse is proved through `summable_partition` applied to the norms of the terms. All it
-needs about `f` is that the norm of each grouped coefficient is the sum of the norms over its
-fibre — the absence of cancellation inside the fibre. Nonnegativity of every ideal summand is one
-way to secure that, through `TauCeti.norm_normCoeff_eq_sum_norm_of_nonneg`; it is the step that
-fails under cancellation, as the rejection test
-`TauCeti.exists_forall_normCoeff_nonneg_not_forall_nonneg` records. That test is a statement about
-`TauCeti.normCoeff` alone, so it lives with that definition rather than here.
+The converse is proved through {name}`summable_partition` applied to the norms of the terms. All it
+needs about $`f` is that the norm of each grouped coefficient is the sum of the norms over its fibre
+— the absence of cancellation inside the fibre. Nonnegativity of every ideal summand is one way to
+secure that, through {name}`TauCeti.norm_normCoeff_eq_sum_norm_of_nonneg`; it is the step that fails
+under cancellation, as the rejection test
+{name}`TauCeti.exists_forall_normCoeff_nonneg_not_forall_nonneg` records. That test is a statement
+about {name}`TauCeti.normCoeff` alone, so it lives with that definition rather than here.
 
 The exact value of the abscissa for the trivial weight is not proved here: its divergence input is
-the linear ideal count of `TauCeti/NumberTheory/ArithmeticDirichletSeries/Estimates.lean`, where
-it is `TauCeti.abscissaOfAbsConv_normCoeff_one`.
+the linear ideal count of
+{module -checked}`TauCeti.NumberTheory.ArithmeticDirichletSeries.Estimates`, where it is
+{name (scope := "TauCeti.NumberTheory.ArithmeticDirichletSeries.Estimates")}`TauCeti.abscissaOfAbsConv_normCoeff_one`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII.
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapters II--III.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapters II--III.
 -/
 
 public section
@@ -77,27 +84,27 @@ variable (K : Type*) [Field K] [NumberField K]
 
 /-! ### The ideal-indexed term -/
 
-/-- The term of the ideal-indexed Dirichlet series of `f` at the nonzero integral ideal `I`: the
-value `f I` divided by the `s`-th complex power of the absolute norm of `I`. The zero ideal is
-absent from the carrier `(Ideal (𝓞 K))⁰`, so no `n = 0` convention is needed here, in contrast
-with Mathlib's `LSeries.term`. -/
+/-- The term of the ideal-indexed Dirichlet series of {lean}`f` at the nonzero integral ideal
+{lean}`I`: the value {lean}`f I` divided by the {lean}`s`-th complex power of the absolute norm of
+{lean}`I`. The zero ideal is absent from the carrier {lean}`(Ideal (𝓞 K))⁰`, so no $`n = 0`
+convention is needed here, in contrast with Mathlib's {name}`LSeries.term`. -/
 noncomputable def idealTerm (f : IdealArithmeticFunction K) (s : ℂ) (I : (Ideal (𝓞 K))⁰) : ℂ :=
   f I / (Ideal.absNorm (I : Ideal (𝓞 K)) : ℂ) ^ s
 
-/-- Defining equation of `TauCeti.idealTerm`. -/
+/-- Defining equation of {name}`TauCeti.idealTerm`. -/
 theorem idealTerm_def (f : IdealArithmeticFunction K) (s : ℂ) (I : (Ideal (𝓞 K))⁰) :
     idealTerm K f s I = f I / (Ideal.absNorm (I : Ideal (𝓞 K)) : ℂ) ^ s :=
   (rfl)
 
-/-- The absolute value of an ideal term depends on `s` only through its real part. -/
+/-- The absolute value of an ideal term depends on {lean}`s` only through its real part. -/
 @[simp]
 theorem norm_idealTerm (f : IdealArithmeticFunction K) (s : ℂ) (I : (Ideal (𝓞 K))⁰) :
     ‖idealTerm K f s I‖ = ‖f I‖ / (Ideal.absNorm (I : Ideal (𝓞 K)) : ℝ) ^ s.re := by
   rw [idealTerm_def, norm_div,
     Complex.norm_natCast_cpow_of_pos (Ideal.absNorm_pos_of_nonZeroDivisors I)]
 
-/-- Ideal terms decrease in absolute value as the real part of `s` grows, because every nonzero
-integral ideal has absolute norm at least one. -/
+/-- Ideal terms decrease in absolute value as the real part of {lean}`s` grows, because every
+nonzero integral ideal has absolute norm at least one. -/
 theorem norm_idealTerm_le_of_re_le_re (f : IdealArithmeticFunction K) {s s' : ℂ}
     (h : s.re ≤ s'.re) (I : (Ideal (𝓞 K))⁰) :
     ‖idealTerm K f s' I‖ ≤ ‖idealTerm K f s I‖ := by
@@ -114,20 +121,22 @@ theorem summable_idealTerm_of_re_le_re {f : IdealArithmeticFunction K} {s s' : �
   rw [← summable_norm_iff] at hf ⊢
   exact hf.of_nonneg_of_le (fun _ ↦ norm_nonneg _) (norm_idealTerm_le_of_re_le_re K f h)
 
-/-- Absolute convergence of the ideal-indexed series depends on `s` only through its real part. -/
+/-- Absolute convergence of the ideal-indexed series depends on {lean}`s` only through its real
+part. -/
 theorem summable_idealTerm_iff_of_re_eq_re {f : IdealArithmeticFunction K} {s s' : ℂ}
     (h : s.re = s'.re) : Summable (idealTerm K f s) ↔ Summable (idealTerm K f s') :=
   ⟨summable_idealTerm_of_re_le_re K h.le, summable_idealTerm_of_re_le_re K h.ge⟩
 
-/-- **Log-weighted ideal terms stay summable strictly to the right.**  If the ideal-indexed
-Dirichlet series of `f` converges absolutely at `s`, then weighting each term by `log N(I)` leaves
-it summable at every `s'` with `Re s < Re s'`.
+/-- *Log-weighted ideal terms stay summable strictly to the right.* If the ideal-indexed Dirichlet
+series of {lean}`f` converges absolutely at {lean}`s`, then weighting each term by $`\log N(I)`
+leaves it summable at every {lean}`s'` with $`\operatorname{Re} s < \operatorname{Re} s'`.
 
-The strict inequality is what separates this from `summable_idealTerm_of_re_le_re`, which
-propagates unweighted convergence along `Re s ≤ Re s'`: the logarithmic weight can destroy
-summability at `Re s' = Re s`.  This is the ideal-indexed counterpart of Mathlib's
-`LSeriesSummable_logMul_of_lt_re`, and the logarithmic weight is what appears when the terms are
-differentiated in `s`. -/
+The strict inequality is what separates this from {name}`summable_idealTerm_of_re_le_re`, which
+propagates unweighted convergence along $`\operatorname{Re} s \le \operatorname{Re} s'`: the
+logarithmic weight can destroy summability at $`\operatorname{Re} s' = \operatorname{Re} s`. This is
+the ideal-indexed counterpart of Mathlib's
+{name (scope := "Mathlib.NumberTheory.LSeries.Deriv")}`LSeriesSummable_logMul_of_lt_re`, and the
+logarithmic weight is what appears when the terms are differentiated in {lean}`s`. -/
 theorem summable_log_absNorm_mul_norm_idealTerm_of_re_lt_re
     {f : IdealArithmeticFunction K} {s s' : ℂ}
     (h : s.re < s'.re) (hs : Summable (idealTerm K f s)) :
@@ -157,8 +166,8 @@ theorem summable_log_absNorm_mul_norm_idealTerm_of_re_lt_re
 
 /-! ### Regrouping -/
 
-/-- The `n`-th term of the regrouped `LSeries` is the finite sum of the ideal terms over the
-absolute-norm fibre of `n`. -/
+/-- The {lean}`n`-th term of the regrouped {name}`LSeries` is the finite sum of the ideal terms over
+the absolute-norm fibre of {lean}`n`. -/
 theorem term_normCoeff_eq_sum_absNormFiber (f : IdealArithmeticFunction K) (s : ℂ) (n : ℕ) :
     LSeries.term (normCoeff K f) s n = ∑ I ∈ Ideal.absNormFiber (𝓞 K) n, idealTerm K f s I := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -167,9 +176,9 @@ theorem term_normCoeff_eq_sum_absNormFiber (f : IdealArithmeticFunction K) (s : 
   refine Finset.sum_congr rfl fun I hI ↦ ?_
   rw [idealTerm_def, Ideal.mem_absNormFiber.mp hI]
 
-/-- The regrouped `LSeries` terms as the fibrewise sums of the ideal terms along the absolute
-norm. This is the form consumed by `HasSum.tsum_fiberwise`; `term_normCoeff_eq_sum_absNormFiber` is
-the usable finite-fibre formula. -/
+/-- The regrouped {name}`LSeries` terms as the fibrewise sums of the ideal terms along the absolute
+norm. This is the form consumed by {name}`HasSum.tsum_fiberwise`;
+{name}`term_normCoeff_eq_sum_absNormFiber` is the usable finite-fibre formula. -/
 private theorem term_normCoeff (f : IdealArithmeticFunction K) (s : ℂ) :
     LSeries.term (normCoeff K f) s = fun n ↦
       ∑' I : (fun I : (Ideal (𝓞 K))⁰ ↦ Ideal.absNorm (I : Ideal (𝓞 K))) ⁻¹' {n},
@@ -178,26 +187,27 @@ private theorem term_normCoeff (f : IdealArithmeticFunction K) (s : ℂ) :
   rw [← Ideal.coe_absNormFiber, Finset.tsum_subtype' (Ideal.absNormFiber (𝓞 K) n) (idealTerm K f s)]
   exact term_normCoeff_eq_sum_absNormFiber K f s n
 
-/-- **Regrouping by absolute norm.** If the Dirichlet series indexed by the nonzero integral ideals
-converges absolutely at `s` with sum `L`, then the Mathlib `LSeries` of the regrouped coefficients
-`TauCeti.normCoeff f` converges absolutely at `s` with the same sum.
+/-- *Regrouping by absolute norm.* If the Dirichlet series indexed by the nonzero integral ideals
+converges absolutely at {lean}`s` with sum {lean}`L`, then the Mathlib {name}`LSeries` of the
+regrouped coefficients {name}`TauCeti.normCoeff` of $`f` converges absolutely at {lean}`s` with the
+same sum.
 
-Absolute convergence of the ideal-indexed series is the hypothesis `HasSum`, which for a
+Absolute convergence of the ideal-indexed series is the hypothesis {name}`HasSum`, which for a
 complex-valued family is unconditional. No hypothesis on the individual ideal summands is needed;
-compare `TauCeti.summable_idealTerm_of_nonneg` for the converse, which does need one. -/
+compare {forward}`TauCeti.summable_idealTerm_of_nonneg` for the converse, which does need one. -/
 theorem regroupByNorm {f : IdealArithmeticFunction K} {s L : ℂ} (h : HasSum (idealTerm K f s) L) :
     LSeriesHasSum (normCoeff K f) s L := by
   simpa only [LSeriesHasSum, term_normCoeff] using
     h.tsum_fiberwise fun I : (Ideal (𝓞 K))⁰ ↦ Ideal.absNorm (I : Ideal (𝓞 K))
 
 /-- Absolute convergence of the ideal-indexed Dirichlet series implies that of the regrouped
-`LSeries`. -/
+{name}`LSeries`. -/
 theorem LSeriesSummable_normCoeff {f : IdealArithmeticFunction K} {s : ℂ}
     (h : Summable (idealTerm K f s)) : LSeriesSummable (normCoeff K f) s :=
   LSeriesHasSum.LSeriesSummable (regroupByNorm K h.hasSum)
 
-/-- Where the ideal-indexed Dirichlet series converges absolutely, the regrouped `LSeries` has the
-same value. -/
+/-- Where the ideal-indexed Dirichlet series converges absolutely, the regrouped {name}`LSeries` has
+the same value. -/
 theorem LSeries_normCoeff {f : IdealArithmeticFunction K} {s : ℂ}
     (h : Summable (idealTerm K f s)) :
     LSeries (normCoeff K f) s = ∑' I, idealTerm K f s I :=
@@ -235,16 +245,16 @@ theorem UnitaryIdealWeight.LSeries_normCoeff_conj {K : Type*} [Field K] [NumberF
 /-! ### The ideal-indexed abscissa of absolute convergence -/
 
 /-- The abscissa of absolute convergence of the Dirichlet series indexed by the nonzero integral
-ideals: the ideal-indexed analogue of Mathlib's `LSeries.abscissaOfAbsConv`. -/
+ideals: the ideal-indexed analogue of Mathlib's {name}`LSeries.abscissaOfAbsConv`. -/
 noncomputable def idealAbscissaOfAbsConv (f : IdealArithmeticFunction K) : EReal :=
   sInf <| Real.toEReal '' {x : ℝ | Summable (idealTerm K f x)}
 
-/-- Defining equation of `TauCeti.idealAbscissaOfAbsConv`. -/
+/-- Defining equation of {name}`TauCeti.idealAbscissaOfAbsConv`. -/
 theorem idealAbscissaOfAbsConv_def (f : IdealArithmeticFunction K) :
     idealAbscissaOfAbsConv K f = sInf (Real.toEReal '' {x : ℝ | Summable (idealTerm K f x)}) :=
   (rfl)
 
-/-- **A point of absolute convergence strictly to the left.**  Strictly to the right of the
+/-- *A point of absolute convergence strictly to the left.*  Strictly to the right of the
 ideal-indexed abscissa of absolute convergence there is a real point, still strictly to the left,
 at which the ideal-indexed series converges absolutely.
 
@@ -266,7 +276,7 @@ theorem idealAbscissaOfAbsConv_le {f : IdealArithmeticFunction K} {s : ℂ}
     (h : Summable (idealTerm K f s)) : idealAbscissaOfAbsConv K f ≤ s.re :=
   sInf_le ⟨s.re, summable_idealTerm_of_re_le_re K (by simp) h, rfl⟩
 
-/-- **The grouped abscissa is at most the ideal-indexed one.** Regrouping can only improve
+/-- *The grouped abscissa is at most the ideal-indexed one.* Regrouping can only improve
 convergence, since cancellation inside a norm fibre is never undone. -/
 theorem abscissaOfAbsConv_normCoeff_le (f : IdealArithmeticFunction K) :
     LSeries.abscissaOfAbsConv (normCoeff K f) ≤ idealAbscissaOfAbsConv K f :=
@@ -282,8 +292,8 @@ theorem idealTerm_nonneg {f : IdealArithmeticFunction K} {I : (Ideal (𝓞 K))�
     (Complex.inv_natCast_cpow_ofReal_pos (Ideal.absNorm_ne_zero_of_nonZeroDivisors I) x).le
 
 /-- In the absence of cancellation inside norm fibres, the sum over an absolute-norm fibre of the
-absolute values of the ideal terms at a real `x` is the absolute value of the corresponding
-`LSeries` term. This is the step of the converse regrouping that cancellation destroys. -/
+absolute values of the ideal terms at a real {lean}`x` is the absolute value of the corresponding
+{name}`LSeries` term. This is the step of the converse regrouping that cancellation destroys. -/
 private theorem tsum_norm_idealTerm_fiber (f : IdealArithmeticFunction K)
     (hf : ∀ n, ‖normCoeff K f n‖ = ∑ I ∈ Ideal.absNormFiber (𝓞 K) n, ‖f I‖) (x : ℝ) (n : ℕ) :
     ∑' I : (fun I : (Ideal (𝓞 K))⁰ ↦ Ideal.absNorm (I : Ideal (𝓞 K))) ⁻¹' {n},
@@ -297,16 +307,17 @@ private theorem tsum_norm_idealTerm_fiber (f : IdealArithmeticFunction K)
   refine Finset.sum_congr rfl fun I hI ↦ ?_
   rw [norm_idealTerm, Ideal.mem_absNormFiber.mp hI]
 
-/-- **The converse regrouping, in the absence of cancellation inside norm fibres.** If the
-absolute value of every grouped coefficient is the sum of the absolute values of `f` over the
+/-- *The converse regrouping, in the absence of cancellation inside norm fibres.* If the absolute
+value of every grouped coefficient is the sum of the absolute values of {lean}`f` over the
 corresponding fibre — that is, if adding up a fibre loses no absolute value — then absolute
-convergence of the regrouped `LSeries` implies absolute convergence of the ideal-indexed series.
+convergence of the regrouped {name}`LSeries` implies absolute convergence of the ideal-indexed
+series.
 
-This is the hypothesis the proof actually uses: it holds for a nonnegative `f`, by
-`TauCeti.norm_normCoeff_eq_sum_norm_of_nonneg`, but equally for a uniformly negative one or, more
-generally, whenever the values of `f` over each fibre share a common phase. Nonnegativity of the
-*grouped* coefficients `TauCeti.normCoeff f` does not suffice; see
-`TauCeti.exists_forall_normCoeff_nonneg_not_forall_nonneg`. -/
+This is the hypothesis the proof actually uses: it holds for a nonnegative {lean}`f`, by
+{name}`TauCeti.norm_normCoeff_eq_sum_norm_of_nonneg`, but equally for a uniformly negative one or,
+more generally, whenever the values of {lean}`f` over each fibre share a common phase. Nonnegativity
+of the _grouped_ coefficients {name}`TauCeti.normCoeff` of $`f` does not suffice; see
+{name}`TauCeti.exists_forall_normCoeff_nonneg_not_forall_nonneg`. -/
 theorem summable_idealTerm_of_norm_normCoeff_eq_sum_norm (f : IdealArithmeticFunction K)
     (hf : ∀ n, ‖normCoeff K f n‖ = ∑ I ∈ Ideal.absNormFiber (𝓞 K) n, ‖f I‖) {s : ℂ}
     (h : LSeriesSummable (normCoeff K f) s) : Summable (idealTerm K f s) := by
@@ -323,14 +334,14 @@ theorem summable_idealTerm_of_norm_normCoeff_eq_sum_norm (f : IdealArithmeticFun
   · exact (summable_norm_iff.mpr h).congr fun n ↦
       (tsum_norm_idealTerm_fiber K f hf s.re n).symm
 
-/-- **The converse regrouping, under nonnegativity of every ideal summand.** If every value of `f`
-is a nonnegative real number, then absolute convergence of the regrouped `LSeries` implies absolute
-convergence of the ideal-indexed series.
+/-- *The converse regrouping, under nonnegativity of every ideal summand.* If every value of
+{lean}`f` is a nonnegative real number, then absolute convergence of the regrouped {name}`LSeries`
+implies absolute convergence of the ideal-indexed series.
 
-This is the special case of `TauCeti.summable_idealTerm_of_norm_normCoeff_eq_sum_norm` in which
-nonnegativity rules out cancellation. Nonnegativity of the *grouped* coefficients
-`TauCeti.normCoeff f` does not suffice; see
-`TauCeti.exists_forall_normCoeff_nonneg_not_forall_nonneg`. -/
+This is the special case of {name}`TauCeti.summable_idealTerm_of_norm_normCoeff_eq_sum_norm` in
+which nonnegativity rules out cancellation. Nonnegativity of the _grouped_ coefficients
+{name}`TauCeti.normCoeff` of $`f` does not suffice; see
+{name}`TauCeti.exists_forall_normCoeff_nonneg_not_forall_nonneg`. -/
 theorem summable_idealTerm_of_nonneg (f : IdealArithmeticFunction K) (hf : ∀ I, 0 ≤ f I) {s : ℂ}
     (h : LSeriesSummable (normCoeff K f) s) : Summable (idealTerm K f s) :=
   summable_idealTerm_of_norm_normCoeff_eq_sum_norm K f

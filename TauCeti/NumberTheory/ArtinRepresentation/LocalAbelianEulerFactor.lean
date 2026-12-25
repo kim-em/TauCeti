@@ -9,16 +9,18 @@ public import Mathlib.FieldTheory.Galois.Abelian
 public import TauCeti.GroupTheory.FiniteAbelian.EulerFactor
 public import TauCeti.NumberTheory.NumberField.Frobenius.DecompositionGroup
 
+set_option doc.verso true
+
 /-!
 # Local Euler factors of finite abelian extensions
 
-At a prime `p` of the base number field, choose a prime `W` above `p` and an arithmetic
-Frobenius `σ` at `W`. For each character `χ` trivial on the inertia subgroup of `W`, take the
-linear Euler polynomial `1 - C (χ σ) * X`. Their product equals the product of the Dedekind
-zeta Euler polynomials over the primes above `p`.
+At a prime $`p` of the base number field, choose a prime $`W` above $`p` and an arithmetic Frobenius
+$`\sigma` at $`W`. For each character $`\chi` trivial on the inertia subgroup of $`W`, take the
+linear Euler polynomial $`1 - C(\chi(\sigma)) \cdot X`. Their product equals the product of the
+Dedekind zeta Euler polynomials over the primes above $`p`.
 
-The proof adapts Axiom Math's `localEulerPolynomial` in *DedekindZetaZeroFree* to the native
-Frobenius relation and proves the comparison as a polynomial identity.
+The proof adapts Axiom Math's local Euler polynomial construction in _DedekindZetaZeroFree_ to the
+native Frobenius relation and proves the comparison as a polynomial identity.
 -/
 
 public section

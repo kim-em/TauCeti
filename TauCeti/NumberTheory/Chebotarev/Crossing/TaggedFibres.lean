@@ -7,46 +7,54 @@ module
 
 public import TauCeti.NumberTheory.Chebotarev.FrobeniusPrimeSet
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.Compositum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tagged Frobenius fibres in a cyclotomic compositum
 
-Let `L / K` be Galois and let `M = L(μ_m)`. When `m` is coprime to the discriminant of `L`, the
-joint restriction isomorphism
+Let $`L / K` be Galois and let $`M = L(\mu_m)`. When $`m` is coprime to the discriminant of $`L`,
+the joint restriction isomorphism
 
-`Gal(M/K) ≃ Gal(L/K) × (ZMod m)ˣ`
+$`\operatorname{Gal}(M/K) \simeq \operatorname{Gal}(L/K) \times (\mathbb{Z}/m\mathbb{Z})^\times`
 
-allows a Frobenius condition over `M / K` to carry both a prescribed element `σ : Gal(L/K)` and
-a cyclotomic tag `τ : (ZMod m)ˣ`. This file packages the resulting prime fibre and proves that
-distinct tags give disjoint fibres, whatever the base elements.
+allows a Frobenius condition over $`M / K` to carry both a prescribed element
+$`\sigma : \operatorname{Gal}(L/K)` and a cyclotomic tag $`\tau : (\mathbb{Z}/m\mathbb{Z})^\times`.
+This file packages the resulting prime fibre and proves that distinct tags give disjoint fibres,
+whatever the base elements.
 
 The point is slightly stronger than injectivity of the product equivalence. Equality of Frobenius
-fibres is indexed by *conjugacy classes*, so one must show that two elements whose cyclotomic
+fibres is indexed by _conjugacy classes_, so one must show that two elements whose cyclotomic
 coordinates differ cannot be conjugate. Applying the cyclotomic character reduces conjugacy to
-equality because `(ZMod m)ˣ` is commutative.
+equality because {forward_lean}`(ZMod m)ˣ` is commutative.
 
 ## Main definitions
 
-* `NumberField.Chebotarev.taggedFrobeniusPrimeSet`: the primes whose Artin class over `M / K` is
-  represented by the tag `(σ, τ)`.
+* {forward}`NumberField.Chebotarev.taggedFrobeniusPrimeSet`: the primes whose Artin class over
+  $`M / K` is represented by the tag $`(\sigma, \tau)`.
 
 ## Main results
 
-* `NumberField.Chebotarev.disjoint_taggedFrobeniusPrimeSet`: the fibres of `(σ₁, τ)` and
-  `(σ₂, υ)` are disjoint whenever `τ ≠ υ`.
-* `NumberField.Chebotarev.pairwise_disjoint_taggedFrobeniusPrimeSet`: the tagged fibres for a
-  fixed `σ` are pairwise disjoint as `τ` varies.
+* {forward}`NumberField.Chebotarev.disjoint_taggedFrobeniusPrimeSet`: the fibres of
+  $`(\sigma_1, \tau)` and $`(\sigma_2, \upsilon)` are disjoint whenever $`\tau \ne \upsilon`.
+* {forward}`NumberField.Chebotarev.pairwise_disjoint_taggedFrobeniusPrimeSet`: the tagged fibres for
+  a fixed $`\sigma` are pairwise disjoint as $`\tau` varies.
 
 ## References
 
-The tagged fibres and their disjointness for distinct `τ` belong to the cyclotomic-crossing step
-of the proof of the Chebotarev density theorem in Sharifi, *Algebraic Number Theory*,
-Theorem 7.2.2, Step 2. The Birkbeck--Brasca development
+The tagged fibres and their disjointness for distinct $`\tau` belong to the cyclotomic-crossing step
+of the proof of the Chebotarev density theorem in Sharifi, _Algebraic Number Theory_, Theorem 7.2.2,
+Step 2. The Birkbeck--Brasca development
 [CBirkbeck/chebotarev-density](https://github.com/CBirkbeck/chebotarev-density) (Apache-2.0), at
-commit `55a89985d47a3befcf6069aca1da250ff088b5c7`, records the same disjointness inside the
-private `exists_cyclotomicCrossing_fibres` in `CebotarevDensity/Abelian.lean`, where it follows
-from a global tag recording the cyclotomic component of each prime's Frobenius; here it is proved
-instead by passing conjugacy through the cyclotomic character.
+commit [55a89985d47a3befcf6069aca1da250ff088b5c7][chebotarevdensity-55a8998], records the same
+disjointness inside the private auxiliary lemma on the cyclotomic-crossing fibres in
+[CebotarevDensity/Abelian.lean][Abelian], where it follows from a global tag recording the
+cyclotomic component of each prime's Frobenius; here it is proved instead by passing conjugacy
+through the cyclotomic character.
+
+[chebotarevdensity-55a8998]: https://github.com/CBirkbeck/chebotarev-density/tree/55a89985d47a3befcf6069aca1da250ff088b5c7
+[Abelian]: https://github.com/CBirkbeck/chebotarev-density/blob/55a89985d47a3befcf6069aca1da250ff088b5c7/CebotarevDensity/Abelian.lean
 -/
 
 public section
@@ -59,12 +67,12 @@ variable (K L M : Type*) [Field K] [NumberField K] [Field L] [NumberField L] [Fi
   [Algebra K L] [Algebra K M] [Algebra L M] [IsScalarTower K L M] [IsGalois K L]
   (m : ℕ) [NeZero m] [IsCyclotomicExtension {m} L M]
 
-/-- **The Frobenius fibre carrying a fixed base element and cyclotomic tag.** Under the joint
-restriction isomorphism `Gal(M/K) ≃ Gal(L/K) × (ZMod m)ˣ`, this is the prime fibre of the
-conjugacy class represented by the inverse image of `(σ, τ)`.
+/-- *The Frobenius fibre carrying a fixed base element and cyclotomic tag.* Under the joint
+restriction isomorphism {lean}`Gal(M/K) ≃ Gal(L/K) × (ZMod m)ˣ`, this is the prime fibre of the
+conjugacy class represented by the inverse image of $`(\sigma, \tau)`.
 
-The number-field and Galois structures on `M` are consequences of the cyclotomic tower, so they
-are installed internally rather than required from callers. -/
+The number-field and Galois structures on {lean}`M` are consequences of the cyclotomic tower, so
+they are installed internally rather than required from callers. -/
 noncomputable def taggedFrobeniusPrimeSet
     (hcop : ((NumberField.discr L).natAbs).Coprime m) {ζ : M} (hζ : IsPrimitiveRoot ζ m)
     (σ : Gal(L/K)) (τ : (ZMod m)ˣ) : Set (IsDedekindDomain.HeightOneSpectrum (𝓞 K)) := by
@@ -76,8 +84,9 @@ noncomputable def taggedFrobeniusPrimeSet
     (ConjClasses.mk ((IsCyclotomicExtension.galEquivProd K L M m hcop hζ).symm (σ, τ)))
 
 /-- The tagged fibre is the ordinary Frobenius fibre of the conjugacy class represented by the
-corresponding element of `Gal(M/K)`. This is the unfolding interface for applying results about
-`frobeniusPrimeSet`; the instances on `M` are precisely those that its right-hand side requires. -/
+corresponding element of $`\operatorname{Gal}(M/K)`. This is the unfolding interface for applying
+results about {name}`frobeniusPrimeSet`; the instances on {lean}`M` are precisely those that its
+right-hand side requires. -/
 @[simp]
 theorem taggedFrobeniusPrimeSet_def [NumberField M] [IsGalois K M]
     (hcop : ((NumberField.discr L).natAbs).Coprime m) {ζ : M} (hζ : IsPrimitiveRoot ζ m)
@@ -112,8 +121,9 @@ theorem mem_taggedFrobeniusPrimeSet_iff
   intro 𝔭
   rw [taggedFrobeniusPrimeSet_def, mem_frobeniusPrimeSet_iff]
 
-/-- **Distinct cyclotomic tags give disjoint Frobenius fibres.** The fibres indexed by
-`(σ₁, τ)` and `(σ₂, υ)` are disjoint whenever `τ ≠ υ`, whatever `σ₁ σ₂ : Gal(L/K)`.
+/-- *Distinct cyclotomic tags give disjoint Frobenius fibres.* The fibres indexed by
+$`(\sigma_1, \tau)` and $`(\sigma_2, \upsilon)` are disjoint whenever $`\tau \ne \upsilon`, whatever
+$`\sigma_1 \sigma_2 : \operatorname{Gal}(L/K)`.
 
 Disjointness is what allows the densities of the separate tagged fibres to be added, so this is
 the form consumed by lower-bound density estimates over the compositum. -/
@@ -135,8 +145,9 @@ theorem disjoint_taggedFrobeniusPrimeSet
     (ConjClasses.mk_eq_mk_iff_isConj.mp hclasses)
   simpa using hconj
 
-/-- **Tagged fibres over a fixed base element are pairwise disjoint.** For a fixed
-`σ : Gal(L/K)`, the fibres indexed by `(σ, τ)` are pairwise disjoint as `τ : (ZMod m)ˣ` varies. -/
+/-- *Tagged fibres over a fixed base element are pairwise disjoint.* For a fixed
+$`\sigma : \operatorname{Gal}(L/K)`, the fibres indexed by $`(\sigma, \tau)` are pairwise disjoint
+as $`\tau : (\mathbb{Z}/m\mathbb{Z})^\times` varies. -/
 theorem pairwise_disjoint_taggedFrobeniusPrimeSet
     (hcop : ((NumberField.discr L).natAbs).Coprime m) {ζ : M} (hζ : IsPrimitiveRoot ζ m)
     (σ : Gal(L/K)) :

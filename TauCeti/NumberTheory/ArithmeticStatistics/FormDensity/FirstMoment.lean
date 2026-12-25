@@ -13,38 +13,46 @@ import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import TauCeti.Data.Nat.Choose.Bounds
 import TauCeti.Data.ZMod.LocalRing
 import TauCeti.RingTheory.LocalRing.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first moment of local densities
 
-Let `R` be a finite local ring whose residue field has `q` elements, such as `ℤ/pʳ` with `q = p`.
-For a form `f_a` of degree `d` in `n + 1` variables with primitive coefficient vector `a`, the local
-density `σ(a; R)` counts the primitive zeros of `f_a`, normalized by `(#R)ⁿ`. This file computes
-its average over all primitive coefficient vectors exactly: with `N = binom(n + d, d)` monomials,
+Let $`R` be a finite local ring whose residue field has $`q` elements, such as $`\mathbb{Z}/p^r`
+with $`q = p`. For a form $`f_a` of degree $`d` in $`n + 1` variables with primitive coefficient
+vector $`a`, the local density $`\sigma(a; R)` counts the primitive zeros of $`f_a`, normalized by
+$`(\#R)^n`. This file computes its average over all primitive coefficient vectors exactly: with
+$`N = \operatorname{binom}(n + d, d)` monomials,
 
-`(1 / #R_N) ∑_{a ∈ R_N} σ(a; R) = (1 - q^{-(n+1)}) (1 - q^{-(N-1)}) / (1 - q^{-N})`.
+$`\frac{1}{\#R_N} \sum_{a \in R_N} \sigma(a; R) = (1 - q^{-(n+1)}) (1 - q^{-(N-1)}) / (1 - q^{-N})`.
 
-The proof swaps the two sums. By the coefficient evaluation identity `f_a(b) = a ⬝ᵥ ν(b)`, the
-coefficient vectors vanishing at a primitive point `b` are those orthogonal to its Veronese vector
-`ν(b)`, which is again primitive (`FormDensity.isUnimodular_veronese`). Over a local ring the
-number of primitive vectors orthogonal to a fixed primitive vector does not depend on it
-(`FormDensity.card_primitiveVectors_filter_dotProduct_eq_zero`), so every point `b` contributes
-the same count.
+The proof swaps the two sums. By the coefficient evaluation identity $`f_a(b) = a \cdot \nu(b)`, the
+coefficient vectors vanishing at a primitive point $`b` are those orthogonal to its Veronese vector
+$`\nu(b)`, which is again primitive
+({name (full := TauCeti.FormDensity.isUnimodular_veronese)}`FormDensity.isUnimodular_veronese`).
+Over a local ring the number of primitive vectors orthogonal to a fixed primitive vector does not
+depend on it
+({name (full := TauCeti.FormDensity.card_primitiveVectors_filter_dotProduct_eq_zero)}`FormDensity.card_primitiveVectors_filter_dotProduct_eq_zero`),
+so every point $`b` contributes the same count.
 
 ## Main results
 
-* `FormDensity.sum_card_primitiveZeros`: the total number of primitive zeros of all primitive
-  forms.
-* `FormDensity.sum_localDensity_div_card_primitiveVectors`: the exact first moment over a finite
-  local ring, and `FormDensity.sum_localDensity_div_card_primitiveVectors_zmod_prime_pow` modulo
-  `pʳ`.
-* `FormDensity.sum_localDensity_div_card_primitiveVectors_le_one`: the first moment is at most one;
-* `FormDensity.one_sub_two_mul_le_sum_localDensity_div_card_primitiveVectors`: for `d ≥ 2` and
-  `n ≥ 1` it is at least `1 - 2 q^{-(n+1)}`.
+* {forward (full := TauCeti.FormDensity.sum_card_primitiveZeros)}`FormDensity.sum_card_primitiveZeros`:
+  the total number of primitive zeros of all primitive forms.
+* {forward (full := TauCeti.FormDensity.sum_localDensity_div_card_primitiveVectors)}`FormDensity.sum_localDensity_div_card_primitiveVectors`:
+  the exact first moment over a finite local ring, and
+  {forward (full := TauCeti.FormDensity.sum_localDensity_div_card_primitiveVectors_zmod_prime_pow)}`FormDensity.sum_localDensity_div_card_primitiveVectors_zmod_prime_pow`
+  modulo $`p^r`.
+* {forward (full := TauCeti.FormDensity.sum_localDensity_div_card_primitiveVectors_le_one)}`FormDensity.sum_localDensity_div_card_primitiveVectors_le_one`:
+  the first moment is at most one;
+* {forward (full := TauCeti.FormDensity.one_sub_two_mul_le_sum_localDensity_div_card_primitiveVectors)}`FormDensity.one_sub_two_mul_le_sum_localDensity_div_card_primitiveVectors`:
+  for $`d \ge 2` and $`n \ge 1` it is at least $`1 - 2 q^{-(n+1)}`.
 
 ## References
 
-* T. Browning, P. Le Boudec, W. Sawin, *The Hasse principle for random Fano hypersurfaces*,
+* T. Browning, P. Le Boudec, W. Sawin, _The Hasse principle for random Fano hypersurfaces_,
   arXiv:2006.02356v1, §5.2, Lemma 5.4 and its proof.
 -/
 
@@ -60,10 +68,11 @@ section FirstMoment
 
 variable {R : Type*} [CommRing R] [IsLocalRing R] [Fintype R] {d n : ℕ}
 
-/-- **Counting the primitive zeros of all primitive forms.** Over a finite local ring, the primitive
-forms of degree `d` in `n + 1` variables have together `#R_{n+1} · (#R^{N-1} - #𝔪^{N-1})` primitive
-zeros, where `R_{n+1}` is the set of primitive points and `N = binom(n + d, d)`: each primitive
-point is a zero of the same number of primitive forms. -/
+/-- *Counting the primitive zeros of all primitive forms.* Over a finite local ring, the primitive
+forms of degree {lean}`d` in $`n + 1` variables have together
+$`\#R_{n+1} \cdot (\#R^{N-1} - \#\mathfrak{m}^{N-1})` primitive zeros, where $`R_{n+1}` is the set
+of primitive points and $`N = \operatorname{binom}(n + d, d)`: each primitive point is a zero of the
+same number of primitive forms. -/
 theorem sum_card_primitiveZeros :
     ∑ a ∈ primitiveVectors (Monomials (Fin (n + 1)) d) R, #(primitiveZeros a) =
       #(primitiveVectors (Fin (n + 1)) R) *
@@ -87,8 +96,9 @@ private theorem one_lt_card_residueField_real [Finite R] :
     (1 : ℝ) < Nat.card (ResidueField R) :=
   Nat.one_lt_cast.mpr (TauCeti.IsLocalRing.one_lt_card_residueField R)
 
-/-- The first moment of local densities in terms of `M = N - 1`, where `N = binom(n + d, d)` is the
-number of monomials: it is `(1 - q^{-(n+1)}) (1 - q^{-M}) / (1 - q^{-(M+1)})`. -/
+/-- The first moment of local densities in terms of $`M = N - 1`, where
+$`N = \operatorname{binom}(n + d, d)` is the number of monomials: it is
+$`(1 - q^{-(n+1)}) (1 - q^{-M}) / (1 - q^{-(M+1)})`. -/
 private theorem sum_localDensity_div_card_primitiveVectors_eq_sub_one :
     (∑ a ∈ primitiveVectors (Monomials (Fin (n + 1)) d) R, localDensity a) /
         #(primitiveVectors (Monomials (Fin (n + 1)) d) R) =
@@ -116,11 +126,11 @@ private theorem sum_localDensity_div_card_primitiveVectors_eq_sub_one :
   field_simp
   ring
 
-/-- **The first moment of local densities.** Over a finite local ring whose residue field has `q`
-elements, the average of the local density `σ(a; R)` over the primitive coefficient vectors `a`
-of the forms of degree `d` in `n + 1` variables is
-`(1 - q^{-(n+1)}) (1 - q^{-(N-1)}) / (1 - q^{-N})`, where `N = binom(n + d, d)` is the number of
-monomials. -/
+/-- *The first moment of local densities.* Over a finite local ring whose residue field has $`q`
+elements, the average of the local density $`\sigma(a; R)` over the primitive coefficient vectors
+$`a` of the forms of degree {lean}`d` in $`n + 1` variables is
+$`(1 - q^{-(n+1)}) (1 - q^{-(N-1)}) / (1 - q^{-N})`, where $`N = \operatorname{binom}(n + d, d)` is
+the number of monomials. -/
 theorem sum_localDensity_div_card_primitiveVectors :
     (∑ a ∈ primitiveVectors (Monomials (Fin (n + 1)) d) R, localDensity a) /
         #(primitiveVectors (Monomials (Fin (n + 1)) d) R) =
@@ -130,10 +140,11 @@ theorem sum_localDensity_div_card_primitiveVectors :
   rw [sum_localDensity_div_card_primitiveVectors_eq_sub_one,
     Nat.sub_add_cancel (Nat.choose_pos (Nat.le_add_left d n))]
 
-/-- **The first moment of local densities modulo `pʳ`.** For a prime `p` and `r ≠ 0`, the average
-of the local density `σ(a; pʳ)` over the primitive coefficient vectors `a` modulo `pʳ` of the forms
-of degree `d` in `n + 1` variables is `(1 - p^{-(n+1)}) (1 - p^{-(N-1)}) / (1 - p^{-N})`, where
-`N = binom(n + d, d)`. It does not depend on `r`. -/
+/-- *The first moment of local densities modulo $`p^r`.* For a prime {lean}`p` and $`r \ne 0`, the
+average of the local density $`\sigma(a; p^r)` over the primitive coefficient vectors $`a` modulo
+$`p^r` of the forms of degree {lean}`d` in $`n + 1` variables is
+$`(1 - p^{-(n+1)}) (1 - p^{-(N-1)}) / (1 - p^{-N})`, where $`N = \operatorname{binom}(n + d, d)`. It
+does not depend on {lean}`r`. -/
 theorem sum_localDensity_div_card_primitiveVectors_zmod_prime_pow (p r : ℕ) [Fact p.Prime]
     (hr : r ≠ 0) :
     (∑ a ∈ primitiveVectors (Monomials (Fin (n + 1)) d) (ZMod (p ^ r)), localDensity a) /
@@ -160,8 +171,8 @@ theorem sum_localDensity_div_card_primitiveVectors_le_one :
   rw [div_le_one (sub_pos.mpr hz)]
   nlinarith
 
-/-- For `d ≥ 2` and `n ≥ 1`, the first moment of local densities over a finite local ring whose
-residue field has `q` elements is at least `1 - 2 q^{-(n+1)}`. -/
+/-- For $`d \ge 2` and $`n \ge 1`, the first moment of local densities over a finite local ring
+whose residue field has $`q` elements is at least $`1 - 2 q^{-(n+1)}`. -/
 theorem one_sub_two_mul_le_sum_localDensity_div_card_primitiveVectors (hd : 2 ≤ d) (hn : 1 ≤ n) :
     1 - 2 * ((Nat.card (ResidueField R) : ℝ) ^ (n + 1))⁻¹ ≤
       (∑ a ∈ primitiveVectors (Monomials (Fin (n + 1)) d) R, localDensity a) /

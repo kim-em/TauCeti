@@ -13,33 +13,40 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.RemainderMell
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.LaplaceTransform.Mellin
 import TauCeti.Analysis.MellinTransform.UpperTail
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mellin transforms of first Riesz sums
 
-When `LSeriesSummable a s` holds at `s : ℂ` with `1 < s.re`, the Mellin integrand
-`y ↦ TauCeti.rieszSum a y * y ^ (-s - 1)` is integrable on `(1, ∞)` with integral
-`LSeries a s / (s * (s - 1))`.
+When {forward_lean}`LSeriesSummable a s` holds at $`s : \mathbb{C}` with
+{forward_lean}`1 < (s : ℂ).re`, the Mellin integrand
+$`y \mapsto \operatorname{rieszSum}(a, y) \cdot y^{-s-1}` is integrable on $`(1, \infty)` with
+integral {forward_lean}`LSeries a s / (s * (s - 1))`.
 
-The proof decomposes `TauCeti.rieszSum a y` as a countable sum of individual ramp terms and
-interchanges summation with Lebesgue and Bochner integration using
-`TauCeti.integrableOn_ramp_mul_cpow` and `TauCeti.integral_ramp_mul_cpow`.
+The proof decomposes {forward_lean}`TauCeti.rieszSum a y` as a countable sum of individual ramp
+terms and interchanges summation with Lebesgue and Bochner integration using
+{name}`TauCeti.integrableOn_ramp_mul_cpow` and {name}`TauCeti.integral_ramp_mul_cpow`.
 
 ## Main results
 
-* `TauCeti.integrableOn_rieszSum_mul_cpow`: integrability of `y ↦ rieszSum a y * y ^ (-s - 1)` on
-  `(1, ∞)` for `1 < s.re` and `LSeriesSummable a s`.
-* `TauCeti.integral_rieszSum_mul_cpow`: evaluation
-  `∫ y in Set.Ioi 1, rieszSum a y * y ^ (-s - 1) = LSeries a s / (s * (s - 1))`.
-* `Meromorphic.integrableOn_and_integral_rieszSum_add_mul_cpow_eq_rieszRemainderMellin`: when
-  `LSeries a = -L′/L` at `s`, the Riesz sum corrected by the main term read off from the order
-  and finite part of `L′/L` at `1` has Mellin transform `TauCeti.rieszRemainderMellin L s`.
+* {forward}`TauCeti.integrableOn_rieszSum_mul_cpow`: integrability of
+  $`y \mapsto \operatorname{rieszSum}(a, y) \cdot y^{-s-1}` on $`(1, \infty)` for
+  {forward_lean}`1 < (s : ℂ).re` and {forward_lean}`LSeriesSummable a s`.
+* {forward}`TauCeti.integral_rieszSum_mul_cpow`: evaluation
+  {forward_lean (ns := TauCeti)}`∫ y in Set.Ioi (1 : ℝ), rieszSum a y * (y : ℂ) ^ (-s - 1) = LSeries a s / (s * (s - 1))`.
+* {forward}`Meromorphic.integrableOn_and_integral_rieszSum_add_mul_cpow_eq_rieszRemainderMellin`:
+  when $`\operatorname{LSeries}(a) = -L'/L` at $`s`, the Riesz sum corrected by the main term read
+  off from the order and finite part of $`L'/L` at $`1` has Mellin transform
+  {forward_lean}`TauCeti.rieszRemainderMellin L s`.
 
 ## References
 
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I*, Chapter 5.
-* E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, §3.12 and §9.
-* L. Alpöge's formalization of the generalized Riemann hypothesis (`Deduction.mellin_ramp`).
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I_, Chapter 5.
+* E. C. Titchmarsh, _The Theory of the Riemann Zeta-Function_, §3.12 and §9.
+* L. Alpöge's formalization of the generalized Riemann hypothesis (its lemma on the Mellin transform
+  of a ramp).
 -/
 
 public section
@@ -141,8 +148,8 @@ private theorem tsum_lintegral_norm_rampTerm_ne_top {a : ℕ → ℂ} {s : ℂ} 
   rw [← ENNReal.ofReal_tsum_of_nonneg (fun _ ↦ div_nonneg (norm_nonneg _) (by positivity)) hsum]
   exact ENNReal.ofReal_lt_top
 
-/-- **Mellin integrability of Riesz sums**: if `1 < s.re` and `LSeriesSummable a s`,
-then `y ↦ rieszSum a y * y ^ (-s - 1)` is integrable on `(1, ∞)`. -/
+/-- *Mellin integrability of Riesz sums*: if {lean}`1 < s.re` and {lean}`LSeriesSummable a s`,
+then $`y \mapsto \operatorname{rieszSum}(a, y) \cdot y^{-s-1}` is integrable on $`(1, \infty)`. -/
 theorem integrableOn_rieszSum_mul_cpow {a : ℕ → ℂ} {s : ℂ} (hs : 1 < s.re)
     (h : LSeriesSummable a s) :
     IntegrableOn (fun y : ℝ ↦ rieszSum a y * (y : ℂ) ^ (-s - 1)) (Set.Ioi 1) := by
@@ -171,8 +178,8 @@ theorem integrableOn_rieszSum_mul_cpow {a : ℕ → ℂ} {s : ℂ} (hs : 1 < s.r
         lintegral_tsum fun n ↦ (integrableOn_rampTerm_mul_cpow a n hs).1.eNorm
     _ < ⊤ := (tsum_lintegral_norm_rampTerm_ne_top hs h).lt_top
 
-/-- **Mellin transform of Riesz sums**: if `1 < s.re` and `LSeriesSummable a s`,
-then `∫ y in Set.Ioi 1, rieszSum a y * y ^ (-s - 1) = LSeries a s / (s * (s - 1))`. -/
+/-- *Mellin transform of Riesz sums*: if {lean}`1 < s.re` and {lean}`LSeriesSummable a s`,
+then {lean}`∫ y in Set.Ioi 1, rieszSum a y * y ^ (-s - 1) = LSeries a s / (s * (s - 1))`. -/
 theorem integral_rieszSum_mul_cpow {a : ℕ → ℂ} {s : ℂ} (hs : 1 < s.re)
     (h : LSeriesSummable a s) :
     ∫ y in Set.Ioi (1 : ℝ), rieszSum a y * (y : ℂ) ^ (-s - 1) =
@@ -205,11 +212,11 @@ theorem integral_rieszSum_mul_cpow {a : ℕ → ℂ} {s : ℂ} (hs : 1 < s.re)
   simp_rw [hterm]
   rw [tsum_div_const, LSeries]
 
-/-- **Mellin transform of a first Riesz remainder.** Let `L` be meromorphic, analytic and
-nonzero at `s` with `1 < s.re`, and let `LSeries a s = -logDeriv L s`. Write `m` for the order
-of `L` at `1` and `c` for the finite part of `L′/L` there. Then the first Riesz sum of `a`
-plus the main term `(c - m) y + m y log y` has absolutely convergent upper Mellin transform
-`rieszRemainderMellin L s`. -/
+/-- *Mellin transform of a first Riesz remainder.* Let {lean}`L` be meromorphic, analytic and
+nonzero at {lean}`s` with {lean}`1 < s.re`, and let {lean}`LSeries a s = -logDeriv L s`. Write $`m`
+for the order of {lean}`L` at $`1` and $`c` for the finite part of $`L'/L` there. Then the first
+Riesz sum of {lean}`a` plus the main term $`(c - m) y + m y \log y` has absolutely convergent upper
+Mellin transform {lean}`rieszRemainderMellin L s`. -/
 theorem _root_.Meromorphic.integrableOn_and_integral_rieszSum_add_mul_cpow_eq_rieszRemainderMellin
     {a : ℕ → ℂ} {L : ℂ → ℂ} (hL : Meromorphic L) {s : ℂ} (hs : 1 < s.re)
     (hsum : LSeriesSummable a s) (hLS : LSeries a s = -logDeriv L s) (ha : AnalyticAt ℂ L s)

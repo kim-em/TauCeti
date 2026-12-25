@@ -16,41 +16,47 @@ import TauCeti.NumberTheory.Cyclotomic.Irreducible
 import TauCeti.NumberTheory.NumberField.AutomorphismAction
 import TauCeti.NumberTheory.NumberField.LocalGlobal.DecompositionGroup
 import TauCeti.RingTheory.RootsOfUnity.PrimitiveRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local non-`p`-th power places via Chebotarev density
+# Local non-$`p`-th power places via Chebotarev density
 
-Let `K` be a number field, `p` a prime, `T` a finite set of finite places of `K`, and `x ∈ Kˣ` an
-element that is not a `p`-th power in `Kˣ`. This file shows that there is a finite place `w ∉ T`
-of prime absolute norm (residue degree one) such that `x` is not a `p`-th power in `K_wˣ`.
+Let $`K` be a number field, $`p` a prime, $`T` a finite set of finite places of $`K`, and
+$`x \in K^x` an element that is not a $`p`-th power in $`K^x`. This file shows that there is a
+finite place $`w \notin T` of prime absolute norm (residue degree one) such that $`x` is not a
+$`p`-th power in $`K_w^x`.
 
 ## Proof
 
-Work inside the splitting field `M` of `X ^ p - x` over `K`, which also splits `X ^ p - 1`
-(`splits_X_pow_sub_one_of_X_pow_sub_C`). Adjoining a primitive `p`-th root of unity `ζ ∈ M` gives a
-cyclotomic subextension `L = K(ζ)` with `[L : K] ≤ φ(p) = p - 1 < p`
-(`IsCyclotomicExtension.finrank_le_totient`), hence coprime to `p` (`Nat.coprime_of_lt_prime`), so
-`x` remains a non-`p`-th power in `L` (`TauCeti.exists_pow_eq_of_coprime_finrank`). Consequently a
-`p`-th root `r ∈ M` of `x` (`Units.exists_pow_eq_of_splits`) lies outside `L`, so some
-`τ ∈ Gal(M/L)` moves `r` (`IsGalois.mem_range_algebraMap_iff_fixed`). By Chebotarev density for
-degree-one primes (`NumberField.Chebotarev.exists_notMem_prime_absNorm_mem_frobeniusPrimeSet`),
-there is a prime `w ∉ T` of prime absolute norm whose Frobenius class in `Gal(M/K)` is that of
-`τ`. At a prime `Q` of `M` over `w` where `τ` is Frobenius, `τ` lies in the decomposition group of
-`Q` over `L`, so
-`IsDedekindDomain.HeightOneSpectrum.forall_pow_ne_algebraMap_adicCompletion_of_apply_ne` rules out
-`x` being a `p`-th power in `K_wˣ`.
+Work inside the splitting field $`M` of $`X^p - x` over $`K`, which also splits $`X^p - 1`
+({name}`splits_X_pow_sub_one_of_X_pow_sub_C`). Adjoining a primitive $`p`-th root of unity
+$`\zeta \in M` gives a cyclotomic subextension $`L = K(\zeta)` with
+$`[L : K] \le \varphi(p) = p - 1 < p` ({name}`IsCyclotomicExtension.finrank_le_totient`), hence
+coprime to $`p` ({name}`Nat.coprime_of_lt_prime`), so $`x` remains a non-$`p`-th power in $`L`
+({name}`TauCeti.exists_pow_eq_of_coprime_finrank`). Consequently a $`p`-th root $`r \in M` of $`x`
+({name}`Units.exists_pow_eq_of_splits`) lies outside $`L`, so some
+$`\tau \in \operatorname{Gal}(M/L)` moves $`r` ({name}`IsGalois.mem_range_algebraMap_iff_fixed`). By
+Chebotarev density for degree-one primes
+({name}`NumberField.Chebotarev.exists_notMem_prime_absNorm_mem_frobeniusPrimeSet`), there is a prime
+$`w \notin T` of prime absolute norm whose Frobenius class in $`\operatorname{Gal}(M/K)` is that of
+$`\tau`. At a prime $`Q` of $`M` over $`w` where $`\tau` is Frobenius, $`\tau` lies in the
+decomposition group of $`Q` over $`L`, so
+{name}`IsDedekindDomain.HeightOneSpectrum.forall_pow_ne_algebraMap_adicCompletion_of_apply_ne` rules
+out $`x` being a $`p`-th power in $`K_w^x`.
 
 ## Main results
 
-* `exists_notMem_range_powMonoidHom_adicCompletion_of_notMem_range_powMonoidHom` (in
-  `NumberField.Chebotarev`): a unit `x ∈ Kˣ` that is not a `p`-th power in `Kˣ` fails to be a
-  `p`-th power in `K_wˣ` for some finite place `w` outside any given finite set `T` and having
-  prime absolute norm.
+* {forward (full := NumberField.Chebotarev.exists_notMem_range_powMonoidHom_adicCompletion_of_notMem_range_powMonoidHom)}`exists_notMem_range_powMonoidHom_adicCompletion_of_notMem_range_powMonoidHom`
+  (in the namespace NumberField.Chebotarev): a unit $`x \in K^x` that is not a $`p`-th power in
+  $`K^x` fails to be a $`p`-th power in $`K_w^x` for some finite place $`w` outside any given finite
+  set $`T` and having prime absolute norm.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory* (1968), Chapter X.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §13.
+* E. Artin and J. Tate, _Class Field Theory_ (1968), Chapter X.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §13.
 -/
 
 public noncomputable section
@@ -62,10 +68,11 @@ namespace NumberField.Chebotarev
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **A non-`p`-th power in `Kˣ` fails to be a local `p`-th power at a degree-one prime outside
-any finite set.** Let `p` be prime, `T` a finite set of finite places of a number field `K`, and
-`x ∈ Kˣ` not a `p`-th power in `Kˣ`. Then there is a finite place `w ∉ T` of prime absolute norm
-such that the image of `x` in `K_wˣ` is not a `p`-th power. -/
+/-- *A non-{lean}`p`-th power in $`K^x` fails to be a local {lean}`p`-th power at a degree-one prime
+outside any finite set.* Let {lean}`p` be prime, {lean}`T` a finite set of finite places of a number
+field {lean}`K`, and $`x \in K^x` not a {lean}`p`-th power in $`K^x`. Then there is a finite place
+$`w \notin T` of prime absolute norm such that the image of {lean}`x` in $`K_w^x` is not a
+{lean}`p`-th power. -/
 theorem exists_notMem_range_powMonoidHom_adicCompletion_of_notMem_range_powMonoidHom
     {p : ℕ} (hp : p.Prime)
     {T : Set (HeightOneSpectrum (𝓞 K))} (hT : T.Finite) {x : Kˣ}

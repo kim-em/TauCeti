@@ -10,33 +10,36 @@ public import TauCeti.NumberTheory.Chebotarev.FrobeniusPrimeSet
 import TauCeti.NumberTheory.Chebotarev.Density.Abelian
 import TauCeti.Algebra.Group.ConjFinite
 import TauCeti.NumberTheory.Chebotarev.Density.FixedField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Chebotarev density theorem
 
-Let `L / K` be a finite Galois extension of number fields with group `G`, and let `C` be a
-conjugacy class of `G`. The primes of `𝓞 K` whose Frobenius in `L` lies in `C` have Dirichlet
-density `#C / #G`.
+Let $`L / K` be a finite Galois extension of number fields with group $`G`, and let $`C` be a
+conjugacy class of $`G`. The primes of $`\mathcal{O} K` whose Frobenius in $`L` lies in $`C` have
+Dirichlet density $`\#C / \#G`.
 
 ## Main results
 
-* `NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet`: the Chebotarev density theorem,
-  for Dirichlet density.
-* `NumberField.Chebotarev.hasDirichletDensity_splitCompletely`: the primes that split completely in
-  `L` have Dirichlet density `1 / #Gal(L/K)`.
-* `NumberField.Chebotarev.infinite_frobeniusPrimeSet`: every conjugacy class of `Gal(L/K)` is the
-  Frobenius class of infinitely many primes of `𝓞 K`.
-* `NumberField.Chebotarev.hasDirichletDensity_biUnion_frobeniusPrimeSet_mk`: for a subset `X` of
-  `Gal(L/K)` closed under conjugation, the primes whose Frobenius lies in `X` have Dirichlet density
-  `#X / #G`.
-* `NumberField.Chebotarev.hasDirichletDensity_iff_of_finite_symmDiff_frobeniusPrimeSet`: a set of
-  primes differing from a Frobenius fibre in finitely many primes has Dirichlet density `δ` exactly
-  when `δ = #C / #G`.
+* {forward}`NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet`: the Chebotarev density
+  theorem, for Dirichlet density.
+* {forward}`NumberField.Chebotarev.hasDirichletDensity_splitCompletely`: the primes that split
+  completely in $`L` have Dirichlet density $`1 / \#\operatorname{Gal}(L/K)`.
+* {forward}`NumberField.Chebotarev.infinite_frobeniusPrimeSet`: every conjugacy class of
+  $`\operatorname{Gal}(L/K)` is the Frobenius class of infinitely many primes of $`\mathcal{O} K`.
+* {forward}`NumberField.Chebotarev.hasDirichletDensity_biUnion_frobeniusPrimeSet_mk`: for a subset
+  $`X` of $`\operatorname{Gal}(L/K)` closed under conjugation, the primes whose Frobenius lies in
+  $`X` have Dirichlet density $`\#X / \#G`.
+* {forward}`NumberField.Chebotarev.hasDirichletDensity_iff_of_finite_symmDiff_frobeniusPrimeSet`: a
+  set of primes differing from a Frobenius fibre in finitely many primes has Dirichlet density
+  $`\delta` exactly when $`\delta = \#C / \#G`.
 
 ## References
 
-* R. Sharifi, *Algebraic Number Theory*, Theorem 7.2.2.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §13.
+* R. Sharifi, _Algebraic Number Theory_, Theorem 7.2.2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §13.
 -/
 
 public section
@@ -48,9 +51,9 @@ namespace NumberField.Chebotarev
 variable (K L : Type*) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
   [IsGalois K L]
 
-/-- **The Chebotarev density theorem.** For a finite Galois extension `L / K` of number fields
-and a conjugacy class `C` of `Gal(L/K)`, the primes of `𝓞 K` whose Frobenius in `L` lies in `C`
-have Dirichlet density `#C / #Gal(L/K)`. -/
+/-- *The Chebotarev density theorem.* For a finite Galois extension $`L / K` of number fields and a
+conjugacy class {lean}`C` of $`\operatorname{Gal}(L/K)`, the primes of {lean}`𝓞 K` whose Frobenius
+in {lean}`L` lies in {lean}`C` have Dirichlet density $`\#C / \#\operatorname{Gal}(L/K)`. -/
 theorem hasDirichletDensity_frobeniusPrimeSet (C : ConjClasses (L ≃ₐ[K] L)) :
     NumberField.Set.HasDirichletDensity (frobeniusPrimeSet K L C)
       ((Nat.card C.carrier : ℝ) / (Nat.card (L ≃ₐ[K] L) : ℝ)) := by
@@ -59,18 +62,20 @@ theorem hasDirichletDensity_frobeniusPrimeSet (C : ConjClasses (L ≃ₐ[K] L)) 
   exact AlgEquiv.card_algEquiv_fixedField_zpowers σ ▸ hasDirichletDensity_abelianFrobenius _ L
     σ.fixedField_zpowers_mul_comm σ.toFixedFieldAlgEquiv
 
-/-- **The completely split primes have density `1 / #Gal(L/K)`.** The primes of `𝓞 K` that split
-completely in `L`, whose Frobenius class is trivial, have Dirichlet density `1 / #Gal(L/K)`. This
-is `hasDirichletDensity_frobeniusPrimeSet` for the class of the identity. The same density, in the
-form `1 / [L : K]`, is `hasDirichletDensity_frobeniusPrimeSet_one`, which is proved directly by
-counting primes and is used before this theorem is available. -/
+/-- *The completely split primes have density $`1 / \#\operatorname{Gal}(L/K)`.* The primes of
+{lean}`𝓞 K` that split completely in {lean}`L`, whose Frobenius class is trivial, have Dirichlet
+density $`1 / \#\operatorname{Gal}(L/K)`. This is {name}`hasDirichletDensity_frobeniusPrimeSet` for
+the class of the identity. The same density, in the form $`1 / [L : K]`, is
+{name (scope := "TauCeti.NumberTheory.Chebotarev.Density.SplitsCompletely")}`NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet_one`,
+which is proved directly by counting primes and is used before this theorem is available. -/
 theorem hasDirichletDensity_splitCompletely :
     NumberField.Set.HasDirichletDensity (frobeniusPrimeSet K L 1)
       (1 / (Nat.card (L ≃ₐ[K] L) : ℝ)) := by
   simpa [ConjClasses.one_eq_mk_one] using hasDirichletDensity_frobeniusPrimeSet K L 1
 
-/-- **Every Frobenius class occurs infinitely often.** For every conjugacy class `C` of
-`Gal(L/K)`, infinitely many primes of `𝓞 K` are unramified in `L` with Frobenius class `C`. -/
+/-- *Every Frobenius class occurs infinitely often.* For every conjugacy class {lean}`C` of
+$`\operatorname{Gal}(L/K)`, infinitely many primes of {lean}`𝓞 K` are unramified in {lean}`L` with
+Frobenius class {lean}`C`. -/
 theorem infinite_frobeniusPrimeSet (C : ConjClasses (L ≃ₐ[K] L)) :
     (frobeniusPrimeSet K L C).Infinite :=
   (hasDirichletDensity_frobeniusPrimeSet K L C).infinite
@@ -78,9 +83,9 @@ theorem infinite_frobeniusPrimeSet (C : ConjClasses (L ≃ₐ[K] L)) :
 
 variable {K L} in
 open scoped Classical in
-/-- **The Chebotarev density theorem for a union of classes.** For a subset `X` of `Gal(L/K)`
-closed under conjugation, the primes of `𝓞 K` whose Frobenius in `L` lies in `X` have Dirichlet
-density `#X / #Gal(L/K)`. -/
+/-- *The Chebotarev density theorem for a union of classes.* For a subset {lean}`X` of
+$`\operatorname{Gal}(L/K)` closed under conjugation, the primes of {lean}`𝓞 K` whose Frobenius in
+{lean}`L` lies in {lean}`X` have Dirichlet density $`\#X / \#\operatorname{Gal}(L/K)`. -/
 theorem hasDirichletDensity_biUnion_frobeniusPrimeSet_mk {X : Set (L ≃ₐ[K] L)}
     (hX : ∀ σ ∈ X, ∀ τ, IsConj σ τ → τ ∈ X) :
     NumberField.Set.HasDirichletDensity (⋃ σ ∈ X, frobeniusPrimeSet K L (ConjClasses.mk σ))
@@ -100,9 +105,10 @@ theorem hasDirichletDensity_biUnion_frobeniusPrimeSet_mk {X : Set (L ≃ₐ[K] L
     exact ⟨σ, hC ConjClasses.mem_carrier_mk, h𝔭⟩
 
 variable {K L} in
-/-- **Chebotarev density up to finitely many primes.** A set `S` of primes of `𝓞 K` that differs
-from the Frobenius fibre of a conjugacy class `C` of `Gal(L/K)` in only finitely many primes has
-Dirichlet density `δ` if and only if `δ = #C / #Gal(L/K)`. -/
+/-- *Chebotarev density up to finitely many primes.* A set {lean}`S` of primes of {lean}`𝓞 K` that
+differs from the Frobenius fibre of a conjugacy class {lean}`C` of $`\operatorname{Gal}(L/K)` in
+only finitely many primes has Dirichlet density {lean}`δ` if and only if
+$`\delta = \#C / \#\operatorname{Gal}(L/K)`. -/
 theorem hasDirichletDensity_iff_of_finite_symmDiff_frobeniusPrimeSet
     {S : Set (IsDedekindDomain.HeightOneSpectrum (𝓞 K))} {C : ConjClasses (L ≃ₐ[K] L)} {δ : ℝ}
     (hS : (S ∆ frobeniusPrimeSet K L C).Finite) :

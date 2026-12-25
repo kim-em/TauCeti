@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.ModelTheory.Ultraproducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Łoś's theorem at chosen representatives
 
-Mathlib's `FirstOrder.Language.Ultraproduct.realize_formula_cast` reads a formula in an
+Mathlib's {name}`FirstOrder.Language.Ultraproduct.realize_formula_cast` reads a formula in an
 ultraproduct on an assignment given by families. This file reads it on an assignment that mixes
-elements of the ultraproduct, read at their chosen representatives `Quotient.out`, with
+elements of the ultraproduct, read at their chosen representatives {name}`Quotient.out`, with
 families: the formula holds when it holds at almost every index
-(`FirstOrder.Language.Ultraproduct.realize_sum_elim_iff`). This is the form used to keep the
-parameters of a type fixed while its variables vary over families.
+({forward}`FirstOrder.Language.Ultraproduct.realize_sum_elim_iff`). This is the form used to keep
+the parameters of a type fixed while its variables vary over families.
 -/
 
 public section
@@ -27,7 +30,7 @@ namespace FirstOrder.Language.Ultraproduct
 variable {L : Language} {ι : Type*} {M : ι → Type*} [∀ i, L.Structure (M i)]
   {U : Ultrafilter ι}
 
-/-- Łoś's theorem for a formula whose parameters `a` are given in the ultraproduct and whose
+/-- Łoś's theorem for a formula whose parameters {lean}`a` are given in the ultraproduct and whose
 variables are given by families: it holds when it holds at almost every index, at the chosen
 representatives of the parameters. -/
 theorem realize_sum_elim_iff [∀ i, Nonempty (M i)] {α β : Type*}

@@ -14,73 +14,90 @@ import TauCeti.Analysis.SpecialFunctions.Log.OneDivSub
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Convergence
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.Negligible
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.ResidueDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Densities of functions on the primes of degree one
 
-Let `K` be a number field. For a complex function `a` on the height-one primes of `𝓞 K`, write
-`∑_{N𝔭 prime} a(𝔭) N(𝔭) ^ (-s)` for its Dirichlet series over the primes of degree one, the primes
-whose absolute norm is a prime number (`TauCeti.degreeOnePrimeSum`; the other primes form
-`TauCeti.higherDegreePrimes K`). The function `a` has **prime density** `l ∈ ℂ`
-(`TauCeti.HasPrimeDensity a l`) if this series converges for real `s > 1` near `1` and
+Let $`K` be a number field. For a complex function $`a` on the height-one primes of
+$`\mathcal{O} K`, write $`\sum_{N\mathfrak{p} \text{ prime}} a(\mathfrak{p}) N(\mathfrak{p})^{-s}`
+for its Dirichlet series over the primes of degree one, the primes whose absolute norm is a prime
+number ({forward}`TauCeti.degreeOnePrimeSum`; the other primes form
+{name}`TauCeti.higherDegreePrimes` of $`K`). The function $`a` has *prime density*
+$`l \in \mathbb{C}` ({forward}`TauCeti.HasPrimeDensity` of $`a` and $`l`) if this series converges
+for real $`s > 1` near $`1` and
 
-`∑_{N𝔭 prime} a(𝔭) N(𝔭) ^ (-s) = l · log (1 / (s - 1)) + O(1)`  as `s → 1⁺`.
+$`\sum_{N\mathfrak{p} \text{ prime}} a(\mathfrak{p}) N(\mathfrak{p})^{-s} = l \cdot \log(1 / (s - 1)) + O(1)`
+as $`s \to 1^+`.
 
 This is the density at primes of degree one up to a bounded term. For the indicator function of a
-set `S` of primes it implies that `S` has Dirichlet density `l` in Mathlib's sense
-(`TauCeti.HasPrimeDensity.hasDirichletDensity`); Mathlib's `NumberField.Set.HasDirichletDensity`
-asks only for the ratio with the all-prime sum to converge, so it allows an error `o(log (1/(s-1)))`
-where the prime density allows `O(1)`, and it says nothing about complex-valued functions.
+set $`S` of primes it implies that $`S` has Dirichlet density $`l` in Mathlib's sense
+({forward}`TauCeti.HasPrimeDensity.hasDirichletDensity`); Mathlib's
+{name}`NumberField.Set.HasDirichletDensity` asks only for the ratio with the all-prime sum to
+converge, so it allows an error $`o(\log (1/(s-1)))` where the prime density allows $`O(1)`, and it
+says nothing about complex-valued functions.
 
-The prime density is read off from the Euler product `TauCeti.primeEulerProduct a s`: if `‖a‖ ≤ 1`
-and `(s - 1) ^ (-l) P(a, s)` tends to a nonzero limit as `s → 1⁺`, then `a` has prime density `-l`
-(`TauCeti.hasPrimeDensity_of_tendsto`). Indeed `log P(a, s)` and the sum over the primes of degree
-one differ by the terms of order at least two of the logarithms and by the terms at the primes of
-higher degree, and these are at most `5 [K : ℚ]` uniformly in `s`
-(`TauCeti.norm_tsum_neg_log_sub_degreeOnePrimeSum_le`); a factor `(s - 1) ^ l` contributes
-`-l log (1 / (s - 1))`; and a continuous logarithm of a function with a nonzero limit stays bounded.
+The prime density is read off from the Euler product {name}`TauCeti.primeEulerProduct` of $`a` and
+$`s`: if $`\|a\| \le 1` and $`(s - 1)^{-l} P(a, s)` tends to a nonzero limit as $`s \to 1^+`, then
+$`a` has prime density $`-l` ({forward}`TauCeti.hasPrimeDensity_of_tendsto`). Indeed $`\log P(a, s)`
+and the sum over the primes of degree one differ by the terms of order at least two of the
+logarithms and by the terms at the primes of higher degree, and these are at most
+$`5 [K : \mathbb{Q}]` uniformly in $`s`
+({forward}`TauCeti.norm_tsum_neg_log_sub_degreeOnePrimeSum_le`); a factor $`(s - 1)^l` contributes
+$`-l \log(1 / (s - 1))`; and a continuous logarithm of a function with a nonzero limit stays
+bounded.
 
 ## Main definitions
 
-* `TauCeti.degreeOnePrimeSum a s`: `∑_{N𝔭 prime} a(𝔭) N(𝔭) ^ (-s)`.
-* `TauCeti.HasPrimeDensity a l`: `a` has prime density `l` at the primes of degree one.
+* {forward}`TauCeti.degreeOnePrimeSum` of $`a` and $`s`:
+  $`\sum_{N\mathfrak{p} \text{ prime}} a(\mathfrak{p}) N(\mathfrak{p})^{-s}`.
+* {forward}`TauCeti.HasPrimeDensity` of $`a` and $`l`: $`a` has prime density $`l` at the primes of
+  degree one.
 
 ## Main results
 
-* `TauCeti.degreeOnePrimeSum_add`, `TauCeti.degreeOnePrimeSum_const_mul`: the series over the
-  primes of degree one is linear in the coefficients.
-* `TauCeti.hasPrimeDensity_of_tendsto`: the density from the order of the Euler product at `1`.
-* `TauCeti.HasPrimeDensity.add`, `TauCeti.HasPrimeDensity.const_mul`,
-  `TauCeti.HasPrimeDensity.sum`: densities are linear.
-* `TauCeti.HasPrimeDensity.re_le_re`: densities are monotone in real parts, and
-  `TauCeti.HasPrimeDensity.unique`: a function has at most one density.
-* `TauCeti.HasPrimeDensity.congr_cofinite`: changing a function at finitely many primes of degree
-  one does not change its density.
-* `TauCeti.hasPrimeDensity_const`: the constant `c` has density `c`.
-* `TauCeti.infinite_setOf_prime_absNorm`: infinitely many primes have prime norm.
-* `TauCeti.hasPrimeDensity_mul_ncard_setOf_under_eq_and_absNorm_eq`: for a finite extension
-  `L/K`, the number of primes of `L` of relative degree one above `𝔭`, times `c`, has density
-  `c`.
-* `TauCeti.HasPrimeDensity.hasDirichletDensity`: comparison with Mathlib's Dirichlet density.
+* {forward}`TauCeti.degreeOnePrimeSum_add`, {forward}`TauCeti.degreeOnePrimeSum_const_mul`: the
+  series over the primes of degree one is linear in the coefficients.
+* {forward}`TauCeti.hasPrimeDensity_of_tendsto`: the density from the order of the Euler product at
+  $`1`.
+* {forward}`TauCeti.HasPrimeDensity.add`, {forward}`TauCeti.HasPrimeDensity.const_mul`,
+  {forward}`TauCeti.HasPrimeDensity.sum`: densities are linear.
+* {forward}`TauCeti.HasPrimeDensity.re_le_re`: densities are monotone in real parts, and
+  {forward}`TauCeti.HasPrimeDensity.unique`: a function has at most one density.
+* {forward}`TauCeti.HasPrimeDensity.congr_cofinite`: changing a function at finitely many primes of
+  degree one does not change its density.
+* {forward}`TauCeti.hasPrimeDensity_const`: the constant $`c` has density $`c`.
+* {forward}`TauCeti.infinite_setOf_prime_absNorm`: infinitely many primes have prime norm.
+* {forward}`TauCeti.hasPrimeDensity_mul_ncard_setOf_under_eq_and_absNorm_eq`: for a finite extension
+  $`L/K`, the number of primes of $`L` of relative degree one above $`\mathfrak{p}`, times $`c`, has
+  density $`c`.
+* {forward}`TauCeti.HasPrimeDensity.hasDirichletDensity`: comparison with Mathlib's Dirichlet
+  density.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic
-PBC), file `src/Lib/ClassField/HeckeL/EulerProduct.lean`: `New.HasPrimeDensity`,
-`New.norm_log_one_add_neg_mul_cpow_sub_ite_le_of_norm_le_one`, `New.hasPrimeDensity_of_tendsto`,
-`New.HasPrimeDensity.sum`, `New.HasPrimeDensity.re_le_re`, `New.hasPrimeDensity_const`,
-`New.frequently_prime_q` and `New.hasPrimeDensity_card_degree_one`. The density of the constants
-and the bounded contribution of the primes of higher degree are taken from the library
-(`TauCeti.primeIdealZetaSum_univ_sub_log_one_div_sub_one_isBigO`,
-`TauCeti.primeIdealZetaSum_higherDegreePrimes_le`) instead of being reproved from the Dedekind zeta
-function.
+PBC), file
+[src/Lib/ClassField/HeckeL/EulerProduct.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/ClassField/HeckeL/EulerProduct.lean):
+its version of {forward}`TauCeti.HasPrimeDensity`, its bound on the logarithm of an Euler factor
+minus its term at the primes of degree one, its version of
+{forward}`TauCeti.hasPrimeDensity_of_tendsto`, its version of
+{forward}`TauCeti.HasPrimeDensity.sum`, its version of {forward}`TauCeti.HasPrimeDensity.re_le_re`,
+its version of {forward}`TauCeti.hasPrimeDensity_const`, its lemma that prime numbers $`q` occur
+frequently and its version of {forward}`TauCeti.hasPrimeDensity_card_degree_one`. The density of the
+constants and the bounded contribution of the primes of higher degree are taken from the library
+({name}`TauCeti.primeIdealZetaSum_univ_sub_log_one_div_sub_one_isBigO`,
+{name}`TauCeti.primeIdealZetaSum_higherDegreePrimes_le`) instead of being reproved from the Dedekind
+zeta function.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich (eds.), *Algebraic Number Theory*, Chapter XV.
-* J. S. Milne, *Class Field Theory*, Chapter VI.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter VI, §4.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich (eds.), _Algebraic Number Theory_, Chapter XV.
+* J. S. Milne, _Class Field Theory_, Chapter VI.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter VI, §4.
 -/
 
 public section
@@ -94,17 +111,18 @@ variable {K : Type*} [Field K] [NumberField K]
 
 /-! ### The Dirichlet series over the primes of degree one -/
 
-/-- **The Dirichlet series of `a` over the primes of degree one**,
-`∑_{N𝔭 prime} a(𝔭) N(𝔭) ^ (-s)`: the primes of degree one are those outside
-`TauCeti.higherDegreePrimes K`, that is, of prime absolute norm
-(`TauCeti.mem_higherDegreePrimes_iff_not_prime_absNorm`). -/
+/-- *The Dirichlet series of {lean}`a` over the primes of degree one*,
+$`\sum_{N\mathfrak{p} \text{ prime}} a(\mathfrak{p}) N(\mathfrak{p})^{-s}`: the primes of degree one
+are those outside {lean}`TauCeti.higherDegreePrimes K`, that is, of prime absolute norm
+({name}`TauCeti.mem_higherDegreePrimes_iff_not_prime_absNorm`). -/
 noncomputable def degreeOnePrimeSum (a : HeightOneSpectrum (𝓞 K) → ℂ) (s : ℂ) : ℂ :=
   ∑' 𝔭 : HeightOneSpectrum (𝓞 K),
     (higherDegreePrimes K)ᶜ.indicator a 𝔭 / (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ s
 
-/-- **Prime density at the primes of degree one, up to a bounded term.** The function `a` has
-prime density `l` if for real `s → 1⁺` the series `∑_{N𝔭 prime} a(𝔭) N(𝔭) ^ (-s)` converges and
-equals `l · log (1 / (s - 1)) + O(1)`. -/
+/-- *Prime density at the primes of degree one, up to a bounded term.* The function {lean}`a` has
+prime density {lean}`l` if for real $`s \to 1^+` the series
+$`\sum_{N\mathfrak{p} \text{ prime}} a(\mathfrak{p}) N(\mathfrak{p})^{-s}` converges and equals
+$`l \cdot \log (1 / (s - 1)) + O(1)`. -/
 def HasPrimeDensity (a : HeightOneSpectrum (𝓞 K) → ℂ) (l : ℂ) : Prop :=
   (∀ᶠ s : ℝ in 𝓝[>] 1, Summable fun 𝔭 : HeightOneSpectrum (𝓞 K) ↦
       (higherDegreePrimes K)ᶜ.indicator a 𝔭 / (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ (s : ℂ)) ∧
@@ -113,13 +131,13 @@ def HasPrimeDensity (a : HeightOneSpectrum (𝓞 K) → ℂ) (l : ℂ) : Prop :=
 
 variable {a b : HeightOneSpectrum (𝓞 K) → ℂ} {l l' : ℂ}
 
-/-- The defining formula of `TauCeti.degreeOnePrimeSum`. -/
+/-- The defining formula of {name}`TauCeti.degreeOnePrimeSum`. -/
 theorem degreeOnePrimeSum_def (a : HeightOneSpectrum (𝓞 K) → ℂ) (s : ℂ) :
     degreeOnePrimeSum a s = ∑' 𝔭 : HeightOneSpectrum (𝓞 K),
       (higherDegreePrimes K)ᶜ.indicator a 𝔭 / (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ s := by
   rw [degreeOnePrimeSum]
 
-/-- The definition of `TauCeti.HasPrimeDensity`, unfolded. -/
+/-- The definition of {name}`TauCeti.HasPrimeDensity`, unfolded. -/
 theorem hasPrimeDensity_iff :
     HasPrimeDensity a l ↔
       (∀ᶠ s : ℝ in 𝓝[>] 1, Summable fun 𝔭 : HeightOneSpectrum (𝓞 K) ↦
@@ -152,8 +170,8 @@ theorem degreeOnePrimeSum_const_mul (c : ℂ) (a : HeightOneSpectrum (𝓞 K) �
   simp only [degreeOnePrimeSum_def, Set.indicator_mul_right _ (fun _ ↦ c) a, mul_div_assoc,
     tsum_mul_left]
 
-/-- For a bounded function and `Re s > 1` the Dirichlet series over any set of primes converges
-absolutely. -/
+/-- For a bounded function and $`\operatorname{Re} s > 1` the Dirichlet series over any set of
+primes converges absolutely. -/
 theorem summable_indicator_div_absNorm_cpow {C : ℝ} (hC : ∀ 𝔭, ‖a 𝔭‖ ≤ C)
     (S : Set (HeightOneSpectrum (𝓞 K))) {s : ℂ} (hs : 1 < s.re) :
     Summable fun 𝔭 : HeightOneSpectrum (𝓞 K) ↦
@@ -164,7 +182,7 @@ theorem summable_indicator_div_absNorm_cpow {C : ℝ} (hC : ∀ 𝔭, ‖a 𝔭�
   exact mul_le_mul_of_nonneg_right ((norm_indicator_le_norm_self a 𝔭).trans (hC 𝔭))
     (by positivity)
 
-/-- For a bounded function the summability condition of `TauCeti.HasPrimeDensity` holds. -/
+/-- For a bounded function the summability condition of {name}`TauCeti.HasPrimeDensity` holds. -/
 theorem eventually_summable_indicator_div_absNorm_cpow {C : ℝ} (hC : ∀ 𝔭, ‖a 𝔭‖ ≤ C) :
     ∀ᶠ s : ℝ in 𝓝[>] 1, Summable fun 𝔭 : HeightOneSpectrum (𝓞 K) ↦
       (higherDegreePrimes K)ᶜ.indicator a 𝔭 / (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ (s : ℂ) :=
@@ -226,8 +244,8 @@ private theorem eventually_cofinite_of_notMem_toFinset {α : Type*} {p : α → 
   by_contra hp
   exact h𝔭 ((eventually_cofinite.mp h).mem_toFinset.mpr hp)
 
-/-- A lower bound for the real part of the series over the primes of degree one, when the real
-part of the coefficients is nonnegative at the primes of degree one outside a finite set `E`. -/
+/-- A lower bound for the real part of the series over the primes of degree one, when the real part
+of the coefficients is nonnegative at the primes of degree one outside a finite set {lean}`E`. -/
 private theorem neg_sum_le_re_degreeOnePrimeSum {E : Finset (HeightOneSpectrum (𝓞 K))}
     (hE : ∀ 𝔭 ∉ E, 𝔭 ∉ higherDegreePrimes K → 0 ≤ (a 𝔭).re) {s : ℝ} (hs : 1 ≤ s)
     (hsum : Summable fun 𝔭 : HeightOneSpectrum (𝓞 K) ↦
@@ -264,8 +282,10 @@ private theorem neg_sum_le_re_degreeOnePrimeSum {E : Finset (HeightOneSpectrum (
   rw [degreeOnePrimeSum_def]
   exact hasSum_le hterm hfin (hasSum_re hsum.hasSum)
 
-/-- **Densities are monotone in real parts.** If `a` has density `l`, `b` has density `l'`, and
-`Re a(𝔭) ≤ Re b(𝔭)` at all but finitely many primes of degree one, then `Re l ≤ Re l'`. -/
+/-- *Densities are monotone in real parts.* If {lean}`a` has density {lean}`l`, {lean}`b` has
+density {lean}`l'`, and $`\operatorname{Re} a(\mathfrak{p}) \le \operatorname{Re} b(\mathfrak{p})`
+at all but finitely many primes of degree one, then $`\operatorname{Re} l \le \operatorname{Re} l'`.
+-/
 theorem HasPrimeDensity.re_le_re (ha : HasPrimeDensity a l) (hb : HasPrimeDensity b l')
     (h : ∀ᶠ 𝔭 : HeightOneSpectrum (𝓞 K) in cofinite,
       (Ideal.absNorm 𝔭.asIdeal).Prime → (a 𝔭).re ≤ (b 𝔭).re) :
@@ -292,8 +312,8 @@ theorem HasPrimeDensity.re_le_re (ha : HasPrimeDensity a l) (hb : HasPrimeDensit
   simp only [sub_re, mul_re, ofReal_re, ofReal_im, mul_zero, sub_zero] at hre
   linarith
 
-/-- **Densities are unique.** Compare the real parts of the densities of `a` and of `I a` with
-`TauCeti.HasPrimeDensity.re_le_re`. -/
+/-- *Densities are unique.* Compare the real parts of the densities of {lean}`a` and of
+{lean}`I • a` with {name}`TauCeti.HasPrimeDensity.re_le_re`. -/
 theorem HasPrimeDensity.unique (ha : HasPrimeDensity a l) (ha' : HasPrimeDensity a l') :
     l = l' := by
   have hre {f : HeightOneSpectrum (𝓞 K) → ℂ} {l₁ l₂ : ℂ} (h₁ : HasPrimeDensity f l₁)
@@ -304,8 +324,8 @@ theorem HasPrimeDensity.unique (ha : HasPrimeDensity a l) (ha' : HasPrimeDensity
     simpa using hre (h₁.const_mul I) (h₂.const_mul I)
   exact Complex.ext (le_antisymm (hre ha ha') (hre ha' ha)) (le_antisymm (him ha' ha) (him ha ha'))
 
-/-- A function vanishing at all but finitely many primes of degree one has prime density `0`: its
-series over the primes of degree one is a finite sum, bounded for real `s ≥ 0`. -/
+/-- A function vanishing at all but finitely many primes of degree one has prime density $`0`: its
+series over the primes of degree one is a finite sum, bounded for real $`s \ge 0`. -/
 theorem hasPrimeDensity_zero_of_eventually_eq_zero
     (h : ∀ᶠ 𝔭 : HeightOneSpectrum (𝓞 K) in cofinite, (Ideal.absNorm 𝔭.asIdeal).Prime → a 𝔭 = 0) :
     HasPrimeDensity a 0 := by
@@ -328,7 +348,7 @@ theorem hasPrimeDensity_zero_of_eventually_eq_zero
     (one_le_two.trans (two_le_absNorm_asIdeal_real 𝔭)) (by linarith))).trans
     (norm_indicator_le_norm_self a 𝔭)
 
-/-- **Changing a function at finitely many primes of degree one keeps its density.** -/
+/-- *Changing a function at finitely many primes of degree one keeps its density.* -/
 theorem HasPrimeDensity.congr_cofinite (ha : HasPrimeDensity a l)
     (h : ∀ᶠ 𝔭 : HeightOneSpectrum (𝓞 K) in cofinite,
       (Ideal.absNorm 𝔭.asIdeal).Prime → a 𝔭 = b 𝔭) :
@@ -338,8 +358,8 @@ theorem HasPrimeDensity.congr_cofinite (ha : HasPrimeDensity a l)
 
 /-! ### Constants, primes of degree one, and comparison with Dirichlet density -/
 
-/-- For a set `S` of primes, the series of the indicator of `S` over the primes of degree one is
-the prime zeta sum of `S` minus that of its primes of higher degree. -/
+/-- For a set {lean}`S` of primes, the series of the indicator of {lean}`S` over the primes of
+degree one is the prime zeta sum of {lean}`S` minus that of its primes of higher degree. -/
 private theorem degreeOnePrimeSum_indicator_one_eq (S : Set (HeightOneSpectrum (𝓞 K))) {s : ℝ}
     (hs : 1 < s) :
     degreeOnePrimeSum (S.indicator 1) s =
@@ -351,7 +371,7 @@ private theorem degreeOnePrimeSum_indicator_one_eq (S : Set (HeightOneSpectrum (
   refine tsum_congr fun 𝔭 ↦ ?_
   by_cases h𝔭 : 𝔭 ∈ higherDegreePrimes K <;> by_cases hS : 𝔭 ∈ S <;> simp [h𝔭, hS]
 
-/-- The prime zeta sum of a set of primes of higher degree is bounded near `1`. -/
+/-- The prime zeta sum of a set of primes of higher degree is bounded near $`1`. -/
 private theorem isBigO_primeIdealZetaSum_of_subset {T : Set (HeightOneSpectrum (𝓞 K))}
     (hT : T ⊆ higherDegreePrimes K) :
     (fun s : ℝ ↦ (T.primeIdealZetaSum s : ℂ)) =O[𝓝[>] 1] fun _ ↦ (1 : ℝ) := by
@@ -362,9 +382,9 @@ private theorem isBigO_primeIdealZetaSum_of_subset {T : Set (HeightOneSpectrum (
   exact (NumberField.Set.primeIdealZetaSum_mono_set_of_one_lt hT hs).trans
     (primeIdealZetaSum_higherDegreePrimes_le hs.le)
 
-/-- **Constants have prime density equal to their value.** This is the asymptotic
-`∑_𝔭 N(𝔭) ^ (-s) = log (1 / (s - 1)) + O(1)` of the library
-(`TauCeti.primeIdealZetaSum_univ_sub_log_one_div_sub_one_isBigO`), with the primes of higher
+/-- *Constants have prime density equal to their value.* This is the asymptotic
+$`\sum_{\mathfrak{p}} N(\mathfrak{p})^{-s} = \log (1 / (s - 1)) + O(1)` of the library
+({name}`TauCeti.primeIdealZetaSum_univ_sub_log_one_div_sub_one_isBigO`), with the primes of higher
 degree contributing a bounded amount. -/
 theorem hasPrimeDensity_const (c : ℂ) :
     HasPrimeDensity (fun _ : HeightOneSpectrum (𝓞 K) ↦ c) c := by
@@ -380,10 +400,10 @@ theorem hasPrimeDensity_const (c : ℂ) :
   push_cast
   ring
 
-/-- **Comparison with Mathlib's Dirichlet density.** If the indicator function of a set `S` of
-primes has prime density `δ`, then `S` has Dirichlet density `δ` in the sense of
-`NumberField.Set.HasDirichletDensity`. The prime density asks for more: the error is `O(1)`, not
-merely `o(log (1 / (s - 1)))`. -/
+/-- *Comparison with Mathlib's Dirichlet density.* If the indicator function of a set {lean}`S` of
+primes has prime density {lean}`δ`, then {lean}`S` has Dirichlet density {lean}`δ` in the sense of
+{name}`NumberField.Set.HasDirichletDensity`. The prime density asks for more: the error is $`O(1)`,
+not merely $`o(\log (1 / (s - 1)))`. -/
 theorem HasPrimeDensity.hasDirichletDensity {S : Set (HeightOneSpectrum (𝓞 K))} {δ : ℝ}
     (h : HasPrimeDensity (S.indicator 1) δ) : S.HasDirichletDensity δ := by
   rw [NumberField.Set.hasDirichletDensity_iff_tendsto_div_log_one_div_sub_one]
@@ -405,8 +425,8 @@ theorem HasPrimeDensity.hasDirichletDensity {S : Set (HeightOneSpectrum (𝓞 K)
   field_simp
   ring
 
-/-- **Infinitely many primes have prime norm**: the primes of degree one have Dirichlet
-density one (`TauCeti.hasDirichletDensity_compl_higherDegreePrimes`). -/
+/-- *Infinitely many primes have prime norm*: the primes of degree one have Dirichlet
+density one ({name}`TauCeti.hasDirichletDensity_compl_higherDegreePrimes`). -/
 theorem infinite_setOf_prime_absNorm :
     {𝔭 : HeightOneSpectrum (𝓞 K) | (Ideal.absNorm 𝔭.asIdeal).Prime}.Infinite := by
   exact compl_higherDegreePrimes (K := K) ▸
@@ -414,9 +434,9 @@ theorem infinite_setOf_prime_absNorm :
 
 /-! ### The density from the Euler product -/
 
-/-- The bound for one term of `TauCeti.norm_tsum_neg_log_sub_degreeOnePrimeSum_le`: at a prime of
-degree one `-log (1 - z) - z` has modulus at most `N(𝔭) ^ (-2)`, and at a prime of higher degree
-`-log (1 - z)` has modulus at most `3/2 N(𝔭) ^ (-1)`. -/
+/-- The bound for one term of {forward}`TauCeti.norm_tsum_neg_log_sub_degreeOnePrimeSum_le`: at a
+prime of degree one $`-\log (1 - z) - z` has modulus at most $`N(\mathfrak{p})^{-2}`, and at a prime
+of higher degree $`-\log (1 - z)` has modulus at most $`3/2 N(\mathfrak{p})^{-1}`. -/
 private theorem norm_neg_log_sub_indicator_le (ha : ∀ 𝔭, ‖a 𝔭‖ ≤ 1) {s : ℂ} (hs : 1 ≤ s.re)
     (𝔭 : HeightOneSpectrum (𝓞 K)) :
     ‖-log (1 - a 𝔭 / (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ s) -
@@ -443,11 +463,13 @@ private theorem norm_neg_log_sub_indicator_le (ha : ∀ 𝔭, ‖a 𝔭‖ ≤ 1
         rw [← Real.rpow_natCast, ← Real.rpow_mul (by positivity)]
         norm_num
 
-/-- **The logarithm of the Euler product differs from the sum over the primes of degree one by at
-most `5 [K : ℚ]`.** For `‖a‖ ≤ 1` and `Re s > 1`, the difference consists of the terms of order at
-least two of the logarithms, at most `∑_𝔭 N(𝔭) ^ (-2) ≤ 2 [K : ℚ]` in total, and of the
-logarithms at the primes of higher degree, at most `3/2 ∑_{𝔭 of higher degree} N(𝔭) ^ (-1) ≤
-3 [K : ℚ]` (`TauCeti.primeIdealZetaSum_higherDegreePrimes_le`). -/
+/-- *The logarithm of the Euler product differs from the sum over the primes of degree one by at
+most $`5 [K : \mathbb{Q}]`.* For $`\|a\| \le 1` and $`\operatorname{Re} s > 1`, the difference
+consists of the terms of order at least two of the logarithms, at most
+$`\sum_{\mathfrak{p}} N(\mathfrak{p})^{-2} \le 2 [K : \mathbb{Q}]` in total, and of the logarithms
+at the primes of higher degree, at most
+$`\frac{3}{2} \sum_{\mathfrak{p} \text{ of higher degree}} N(\mathfrak{p})^{-1} \le 3 [K : \mathbb{Q}]`
+({name}`TauCeti.primeIdealZetaSum_higherDegreePrimes_le`). -/
 theorem norm_tsum_neg_log_sub_degreeOnePrimeSum_le (ha : ∀ 𝔭, ‖a 𝔭‖ ≤ 1) {s : ℂ}
     (hs : 1 < s.re) :
     ‖(∑' 𝔭 : HeightOneSpectrum (𝓞 K), -log (1 - a 𝔭 / (Ideal.absNorm 𝔭.asIdeal : ℂ) ^ s)) -
@@ -467,9 +489,10 @@ theorem norm_tsum_neg_log_sub_degreeOnePrimeSum_le (ha : ∀ 𝔭, ‖a 𝔭‖ 
   have h2 := primeIdealZetaSum_higherDegreePrimes_le (K := K) le_rfl
   linarith
 
-/-- **The prime density from the Euler product.** Let `‖a‖ ≤ 1`. If `P(a, s) (s - 1) ^ (-l)` tends
-to a nonzero limit as real `s → 1⁺`, for some real `l`, then `a` has prime density `-l`. For example
-`P(1, s) = ζ_K(s)` has a simple pole, `l = -1`, and the constant `1` has density `1`. -/
+/-- *The prime density from the Euler product.* Let $`\|a\| \le 1`. If $`P(a, s) (s - 1)^{-l}` tends
+to a nonzero limit as real $`s \to 1^+`, for some real {lean}`l`, then {lean}`a` has prime density
+$`-l`. For example $`P(1, s) = \zeta_K(s)` has a simple pole, $`l = -1`, and the constant $`1` has
+density $`1`. -/
 theorem hasPrimeDensity_of_tendsto (ha : ∀ 𝔭, ‖a 𝔭‖ ≤ 1) {l : ℝ} {c : ℂ} (hc : c ≠ 0)
     (h : Tendsto (fun s : ℝ ↦ primeEulerProduct a s * ((s - 1) ^ (-l) : ℝ)) (𝓝[>] 1) (𝓝 c)) :
     HasPrimeDensity a (-(l : ℂ)) := by
@@ -509,8 +532,9 @@ section Extension
 
 variable (L : Type*) [Field L] [NumberField L] [Algebra K L]
 
-/-- The terms of the series over the primes of degree one of `L` above a prime `𝔭` of `K` add up
-to the term at `𝔭` of the series of the count of the primes of relative degree one. -/
+/-- The terms of the series over the primes of degree one of {lean}`L` above a prime {lean}`𝔭` of
+{lean}`K` add up to the term at {lean}`𝔭` of the series of the count of the primes of relative
+degree one. -/
 private theorem tsum_fiber_under_eq (c : ℂ) (𝔭 : HeightOneSpectrum (𝓞 K)) (s : ℂ) :
     ∑' 𝔓 : (fun 𝔓 : HeightOneSpectrum (𝓞 L) ↦ 𝔓.under (𝓞 K)) ⁻¹' {𝔭},
         (higherDegreePrimes L)ᶜ.indicator (fun _ ↦ c) 𝔓 /
@@ -547,11 +571,12 @@ private theorem tsum_fiber_under_eq (c : ℂ) (𝔭 : HeightOneSpectrum (𝓞 K)
     Set.inter_eq_right.mpr hAsub, ← tsum_subtype, tsum_const, Nat.card_coe_set_eq, nsmul_eq_mul]
   ring
 
-/-- **Primes of relative degree one in a finite extension.** For an extension `L/K` of number
-fields and `c ∈ ℂ`, the function sending a prime `𝔭` of `K` to `c` times the number of primes `𝔓`
-of `L` above `𝔭` with `N(𝔓) = N(𝔭)` (those of relative degree one) has prime density `c`. Its
-series over the primes of degree one of `K` is, term by term, the series of the constant `c` over
-the primes of degree one of `L`, grouped by the prime below. -/
+/-- *Primes of relative degree one in a finite extension.* For an extension $`L/K` of number fields
+and $`c \in \mathbb{C}`, the function sending a prime $`\mathfrak{p}` of {lean}`K` to {lean}`c`
+times the number of primes $`\mathfrak{P}` of {lean}`L` above $`\mathfrak{p}` with
+$`N(\mathfrak{P}) = N(\mathfrak{p})` (those of relative degree one) has prime density {lean}`c`. Its
+series over the primes of degree one of {lean}`K` is, term by term, the series of the constant
+{lean}`c` over the primes of degree one of {lean}`L`, grouped by the prime below. -/
 theorem hasPrimeDensity_mul_ncard_setOf_under_eq_and_absNorm_eq (c : ℂ) :
     HasPrimeDensity (fun 𝔭 : HeightOneSpectrum (𝓞 K) ↦ c *
       ({𝔓 : HeightOneSpectrum (𝓞 L) | 𝔓.under (𝓞 K) = 𝔭 ∧

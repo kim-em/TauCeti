@@ -11,48 +11,56 @@ import TauCeti.Analysis.Asymptotics.Lemmas
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Estimates
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logarithm.VonMangoldtCoeff
 import TauCeti.NumberTheory.LSeries.Nonvanishing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The 3-4-1 bound for the Euler products of unitary ideal weights
 
-Let `χ` be a unitary ideal weight of a number field `K`, and let `χ₀` be a weight that is trivial
-on its good ideals and whose bad primes are among those of `χ` — for instance the trivial weight,
-whose `L`-series is the Dedekind zeta function `ζ_K`. For real `σ > 1` and real `t`, this file
-proves the classical `3-4-1` inequality
+Let $`\chi` be a unitary ideal weight of a number field $`K`, and let $`\chi_0` be a weight that is
+trivial on its good ideals and whose bad primes are among those of $`\chi` — for instance the
+trivial weight, whose $`L`-series is the Dedekind zeta function $`\zeta_K`. For real $`\sigma > 1`
+and real $`t`, this file proves the classical $`3-4-1` inequality
 
-```text
+```
 1 ≤ ‖L(χ₀, σ) ^ 3 * L(χ, σ + it) ^ 4 * L(χ², σ + 2it)‖,
 ```
 
-where each `L`-series is the `LSeries` of the norm coefficients of the weight. It is the
-positivity input for nonvanishing on the line `Re s = 1`, and is exactly the bound hypothesis of
-the analytic criterion `TauCeti.LSeries.ne_zero_of_threeFourOne`: a continuation of `L(χ, ·)`
-that is differentiable at `1 + it` does not vanish there, provided `L(χ₀, σ) = O((σ - 1)⁻¹)` as
-`σ → 1⁺` and `L(χ², ·)` continues continuously to `1 + 2it`.
+where each $`L`-series is the {name}`LSeries` of the norm coefficients of the weight. It is the
+positivity input for nonvanishing on the line $`\operatorname{Re} s = 1`, and is exactly the bound
+hypothesis of the analytic criterion {name}`TauCeti.LSeries.ne_zero_of_threeFourOne`: a continuation
+of $`L(\chi, \cdot)` that is differentiable at $`1 + it` does not vanish there, provided
+$`L(\chi_0, \sigma) = O((\sigma - 1)^{-1})` as $`\sigma \to 1^+` and $`L(\chi^2, \cdot)` continues
+continuously to $`1 + 2it`.
 
-The same weights satisfy the `3-4-1` inequality for the real parts of the negative logarithmic
-derivatives `-L'/L`, whose coefficients are `χ(A) Λ_K(A)`. At each ideal good for `χ₀` the three
-terms share the nonnegative factor `Λ_K(A) / N(A) ^ σ`, leaving `3 + 4 Re z + Re (z ^ 2)` for
-`z = χ(A) / N(A) ^ (it)`; at every other ideal all three terms vanish.
+The same weights satisfy the $`3-4-1` inequality for the real parts of the negative logarithmic
+derivatives $`-L'/L`, whose coefficients are $`\chi(A) \Lambda_K(A)`. At each ideal good for
+$`\chi_0` the three terms share the nonnegative factor $`\Lambda_K(A) / N(A)^{\sigma}`, leaving
+$`3 + 4 \operatorname{Re} z + \operatorname{Re} (z^2)` for $`z = \chi(A) / N(A)^{it}`; at every
+other ideal all three terms vanish.
 
 ## Main results
 
-* `TauCeti.UnitaryIdealWeight.norm_LSeries_threeFourOne_ge_one`: the `3-4-1` bound for a unitary
-  weight `χ` against a weight `χ₀` trivial on its good ideals, with bad primes among those of `χ`.
-* `TauCeti.UnitaryIdealWeight.norm_dedekindZeta_threeFourOne_ge_one`: the case `χ₀ = 1`, where the
-  first factor is the Dedekind zeta function.
-* `TauCeti.UnitaryIdealWeight.threeFourOne_re_neg_logDeriv_LSeries_nonneg`: the `3-4-1`
-  inequality for the negative logarithmic derivatives, with the same hypotheses on `χ₀`.
-* `TauCeti.UnitaryIdealWeight.ne_zero_of_eqOn_LSeries`: the resulting nonvanishing criterion on
-  the line `Re s = 1`, for continuations of the `L`-series of `χ` and of `χ²`.
+* {forward}`TauCeti.UnitaryIdealWeight.norm_LSeries_threeFourOne_ge_one`: the $`3-4-1` bound for a
+  unitary weight $`\chi` against a weight $`\chi_0` trivial on its good ideals, with bad primes
+  among those of $`\chi`.
+* {forward}`TauCeti.UnitaryIdealWeight.norm_dedekindZeta_threeFourOne_ge_one`: the case
+  $`\chi_0 = 1`, where the first factor is the Dedekind zeta function.
+* {forward}`TauCeti.UnitaryIdealWeight.threeFourOne_re_neg_logDeriv_LSeries_nonneg`: the $`3-4-1`
+  inequality for the negative logarithmic derivatives, with the same hypotheses on $`\chi_0`.
+* {forward}`TauCeti.UnitaryIdealWeight.ne_zero_of_eqOn_LSeries`: the resulting nonvanishing
+  criterion on the line $`\operatorname{Re} s = 1`, for continuations of the $`L`-series of $`\chi`
+  and of $`\chi^2`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, Chapter 4, and §14 for the logarithmic
+* H. Davenport, _Multiplicative Number Theory_, Chapter 4, and §14 for the logarithmic
   derivative argument.
-* The global argument is that of Mathlib's `DirichletCharacter.norm_LSeries_product_ge_one` in
-  `Mathlib/NumberTheory/LSeries/Nonvanishing.lean`, by Michael Stoll and David Loeffler, with
-  unitary ideal weights of a number field in place of Dirichlet characters.
+* The global argument is that of Mathlib's
+  {name (scope := "Mathlib.NumberTheory.LSeries.Nonvanishing")}`DirichletCharacter.norm_LSeries_product_ge_one`
+  in {module -checked}`Mathlib.NumberTheory.LSeries.Nonvanishing`, by Michael Stoll and David
+  Loeffler, with unitary ideal weights of a number field in place of Dirichlet characters.
 -/
 
 public section
@@ -67,8 +75,8 @@ namespace UnitaryIdealWeight
 
 variable {χ₀ : MultiplicativeIdealWeight K}
 
-/-- The local `3-4-1` inequality at a single prime. It needs only `σ > 0`, which puts
-`N(𝔭) ^ (-σ)` in the open unit interval. -/
+/-- The local $`3-4-1` inequality at a single prime. It needs only $`\sigma > 0`, which puts
+$`N(\mathfrak{p})^{-\sigma}` in the open unit interval. -/
 private theorem threeFourOne_local_nonneg {χ : UnitaryIdealWeight K}
     (h₀ : χ₀.IsTrivialOnGood) (hbad : χ₀.badPrimes ⊆ χ.val.badPrimes)
     (P : HeightOneSpectrum (𝓞 K)) {σ : ℝ} (hσ : 0 < σ) (t : ℝ) :
@@ -111,10 +119,11 @@ private theorem threeFourOne_local_nonneg {χ : UnitaryIdealWeight K}
     rw [e₀, e₁, e₂]
     exact LSeries.threeFourOne_re_neg_log_one_sub_nonneg (by positivity) ha1 hnz
 
-/-- **The `3-4-1` bound for unitary ideal weights.** Let `χ` be a unitary weight and `χ₀` a
-weight that is trivial on its good ideals, with every bad prime of `χ₀` a bad prime of `χ`. For
-real `σ > 1` and real `t`, the `L`-series of `χ₀` at `σ` cubed, times that of `χ` at `σ + it` to
-the fourth power, times that of `χ²` at `σ + 2it`, has norm at least one. -/
+/-- *The $`3-4-1` bound for unitary ideal weights.* Let {lean}`χ` be a unitary weight and {lean}`χ₀`
+a weight that is trivial on its good ideals, with every bad prime of {lean}`χ₀` a bad prime of
+{lean}`χ`. For real $`\sigma > 1` and real {lean}`t`, the $`L`-series of {lean}`χ₀` at {lean}`σ`
+cubed, times that of {lean}`χ` at $`\sigma + it` to the fourth power, times that of $`\chi^2` at
+$`\sigma + 2it`, has norm at least one. -/
 theorem norm_LSeries_threeFourOne_ge_one (χ : UnitaryIdealWeight K)
     (h₀ : χ₀.IsTrivialOnGood) (hbad : χ₀.badPrimes ⊆ χ.val.badPrimes) {σ : ℝ} (hσ : 1 < σ)
     (t : ℝ) :
@@ -150,8 +159,9 @@ theorem norm_LSeries_threeFourOne_ge_one (χ : UnitaryIdealWeight K)
   refine hsum.nonneg fun P ↦ ?_
   simpa [mul_re] using threeFourOne_local_nonneg h₀ hbad P (zero_lt_one.trans hσ) t
 
-/-- **The `3-4-1` bound against the Dedekind zeta function.** For every unitary weight `χ`, real
-`σ > 1` and real `t`, `1 ≤ ‖ζ_K(σ) ^ 3 * L(χ, σ + it) ^ 4 * L(χ², σ + 2it)‖`. -/
+/-- *The $`3-4-1` bound against the Dedekind zeta function.* For every unitary weight {lean}`χ`,
+real $`\sigma > 1` and real {lean}`t`,
+$`1 \le \|\zeta_K(\sigma)^3 \cdot L(\chi, \sigma + it)^4 \cdot L(\chi^2, \sigma + 2it)\|`. -/
 theorem norm_dedekindZeta_threeFourOne_ge_one (χ : UnitaryIdealWeight K) {σ : ℝ} (hσ : 1 < σ)
     (t : ℝ) :
     1 ≤ ‖dedekindZeta K σ ^ 3 *
@@ -162,7 +172,7 @@ theorem norm_dedekindZeta_threeFourOne_ge_one (χ : UnitaryIdealWeight K) {σ : 
       hσ t
 
 open scoped nonZeroDivisors in
-/-- The `3-4-1` combination of the von Mangoldt weighted ideal terms at a single ideal is
+/-- The $`3-4-1` combination of the von Mangoldt weighted ideal terms at a single ideal is
 nonnegative. -/
 private theorem threeFourOne_idealTerm_vonMangoldtTransform_nonneg {χ : UnitaryIdealWeight K}
     (h₀ : χ₀.IsTrivialOnGood) (hbad : χ₀.badPrimes ⊆ χ.val.badPrimes)
@@ -212,11 +222,12 @@ private theorem threeFourOne_idealTerm_vonMangoldtTransform_nonneg {χ : Unitary
       (χ.val.apply_eq_zero_iff_not_isGood _).mpr fun h ↦ hA (h.mono hbad)
     simp [(χ₀.apply_eq_zero_iff_not_isGood _).mpr hA, hχ]
 
-/-- **The logarithmic derivative `3-4-1` inequality for unitary ideal weights.** Let `χ` be a
-unitary weight and `χ₀` a weight that is trivial on its good ideals, with every bad prime of `χ₀`
-a bad prime of `χ`. For real `σ > 1` and real `t`, the real parts of the negative logarithmic
-derivatives of the `L`-series of `χ₀` at `σ`, of `χ` at `σ + it` and of `χ²` at `σ + 2it` have
-nonnegative weighted sum with weights `3`, `4` and `1`. -/
+/-- *The logarithmic derivative $`3-4-1` inequality for unitary ideal weights.* Let {lean}`χ` be a
+unitary weight and {lean}`χ₀` a weight that is trivial on its good ideals, with every bad prime of
+{lean}`χ₀` a bad prime of {lean}`χ`. For real $`\sigma > 1` and real {lean}`t`, the real parts of
+the negative logarithmic derivatives of the $`L`-series of {lean}`χ₀` at {lean}`σ`, of {lean}`χ` at
+$`\sigma + it` and of $`\chi^2` at $`\sigma + 2it` have nonnegative weighted sum with weights $`3`,
+$`4` and $`1`. -/
 theorem threeFourOne_re_neg_logDeriv_LSeries_nonneg (χ : UnitaryIdealWeight K)
     (h₀ : χ₀.IsTrivialOnGood) (hbad : χ₀.badPrimes ⊆ χ.val.badPrimes) {σ : ℝ} (hσ : 1 < σ)
     (t : ℝ) :
@@ -247,10 +258,11 @@ theorem threeFourOne_re_neg_logDeriv_LSeries_nonneg (χ : UnitaryIdealWeight K)
   simpa only [toIdealArithmeticFunction_eq_val] using
     threeFourOne_idealTerm_vonMangoldtTransform_nonneg h₀ hbad A σ t
 
-/-- **The `3-4-1` nonvanishing criterion for a unitary weight.** Let `χ` be a unitary weight and
-`s` a point with `Re s = 1`. If `f` is complex differentiable at `s` and `f₂` is continuous at
-`2s - 1`, and they agree on `Re z > 1` with the `L`-series of `χ` and of its pointwise square
-`χ²` respectively, then `f s ≠ 0`. -/
+/-- *The $`3-4-1` nonvanishing criterion for a unitary weight.* Let {lean}`χ` be a unitary weight
+and {lean}`s` a point with $`\operatorname{Re} s = 1`. If {lean}`f` is complex differentiable at
+{lean}`s` and {lean}`f₂` is continuous at $`2s - 1`, and they agree on $`\operatorname{Re} z > 1`
+with the $`L`-series of {lean}`χ` and of its pointwise square $`\chi^2` respectively, then
+{lean}`f s ≠ 0`. -/
 theorem ne_zero_of_eqOn_LSeries (χ : UnitaryIdealWeight K) {s : ℂ} (hs : s.re = 1)
     {f f₂ : ℂ → ℂ} (hf : DifferentiableAt ℂ f s)
     (hfL : Set.EqOn f (LSeries (normCoeff K χ.toIdealArithmeticFunction)) {z | 1 < z.re})

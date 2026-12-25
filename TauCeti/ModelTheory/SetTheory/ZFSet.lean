@@ -71,7 +71,8 @@ set exactly when it holds in the universe at the same elements.
   {forward}`ZFSet.realize_extensionality_substructure`: Foundation, Empty Set and Extensionality in
   substructures of the universe of sets.
 * {forward}`ZFSet.IsTransitive.exists_mem_of_realize_infinity`: a transitive set satisfying Infinity
-  has an element containing `∅` and closed under `y ↦ y ∪ {y}`.
+  has an element containing {lean}`(∅ : ZFSet)` and closed under
+  {lean}`fun y : ZFSet => insert y y`.
 * {forward}`ZFSet.IsTransitive.realize_infinity_substructure`: a substructure of the universe of
   sets containing a transitive set that satisfies Infinity satisfies Infinity.
 
@@ -294,8 +295,8 @@ theorem realize_extensionality_substructure (hS : ∀ x : ZFSet.{u}, x ∈ S →
   · simpa using (h ⟨z, hS _ x.prop z hz⟩).1 (by simpa using hz)
   · simpa using (h ⟨z, hS _ y.prop z hz⟩).2 (by simpa using hz)
 
-/-- A transitive set {lean}`M` satisfying Infinity has an element containing `∅` and closed under
-`y ↦ y ∪ {y}`. -/
+/-- A transitive set {lean}`M` satisfying Infinity has an element containing {lean}`(∅ : ZFSet)` and
+closed under {lean}`fun y : ZFSet => insert y y`. -/
 theorem IsTransitive.exists_mem_of_realize_infinity {M : ZFSet.{u}} (hM : M.IsTransitive)
     (h : M ⊨ set.infinity) : ∃ I ∈ M, ∅ ∈ I ∧ ∀ y ∈ I, insert y y ∈ I := by
   simp only [set.realize_infinity, relMap_mem_coe, Matrix.cons_val_zero, Matrix.cons_val_one] at h

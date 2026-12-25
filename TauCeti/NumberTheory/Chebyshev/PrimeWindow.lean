@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.Chebyshev.ResidueClass
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
+set_option doc.verso true
+
 /-!
 # Prime windows from progression estimates
 
@@ -17,7 +19,7 @@ power of the logarithm of the left endpoint. Subtract the two endpoint estimates
 the higher prime powers using the unrestricted Chebyshev bound.
 
 For the classical progression estimate, see Montgomery–Vaughan,
-*Multiplicative Number Theory I*, Corollary 11.19. The transfer below uses only the stated
+_Multiplicative Number Theory I_, Corollary 11.19. The transfer below uses only the stated
 error bound, with one more logarithmic power of saving than the modulus exponent.
 -/
 
@@ -28,8 +30,8 @@ open scoped Topology Chebyshev
 
 namespace Chebyshev
 
-/-- Higher prime powers cost at most `exp u / u^k` in each progression up to `exp u`, for all
-large `u`. The threshold depends only on `k`, not on the progression. -/
+/-- Higher prime powers cost at most $`\exp u / u^k` in each progression up to $`\exp u`, for all
+large $`u`. The threshold depends only on {lean}`k`, not on the progression. -/
 theorem eventually_psiAP_sub_thetaAP_exp_le (k : ℕ) :
     ∀ᶠ u : ℝ in atTop, ∀ (q : ℕ) (a : ZMod q),
       psiAP q a (exp u) - thetaAP q a (exp u) ≤ exp u / u ^ k := by
@@ -42,9 +44,9 @@ theorem eventually_psiAP_sub_thetaAP_exp_le (k : ℕ) :
   exact (psiAP_sub_thetaAP_le q a (exp u)).trans
     ((le_div_iff₀ (pow_pos hu _)).mpr ((le_abs_self _).trans h))
 
-/-- A uniform progression estimate for `ψ` with a saving of `A + 1` logarithmic powers implies
-prime existence in every window `(U, U + W]` of logarithms, for all `W` at least a fixed
-positive width. The threshold for `U` is independent of `q ≤ U^A` and of its reduced class. -/
+/-- A uniform progression estimate for $`\psi` with a saving of $`A + 1` logarithmic powers implies
+prime existence in every window $`(U, U + W]` of logarithms, for all $`W` at least a fixed
+positive width. The threshold for $`U` is independent of $`q \le U^A` and of its reduced class. -/
 theorem eventually_exists_prime_log_mem_Ioc_of_psiAP_error (A : ℕ) {w C : ℝ} (hw : 0 < w)
     (hψ : ∀ᶠ x : ℝ in atTop, ∀ (q : ℕ) (a : (ZMod q)ˣ), q ≠ 0 → (q : ℝ) ≤ log x ^ A →
       |psiAP q a x - x / q.totient| ≤ C * x / log x ^ (A + 1)) :

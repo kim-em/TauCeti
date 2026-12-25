@@ -8,35 +8,36 @@ module
 public import Mathlib.Data.Nat.GCD.Basic
 public import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Data.Nat.Factorization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sequences with a Hecke-type recurrence at the primes
 
-A sequence `a : ℕ → R` satisfying, at every prime `p` coprime to an auxiliary `L` and every
-`m ≠ 0` coprime to `L`, a recurrence `a_{pm} = c · a_m − d · a_{m/p}` (the last term present
-only when `p ∣ m`) for some scalars `c`, `d`, vanishes at every `n ≠ 0` coprime to `L` as soon as
-`a₁ = 0`.
-This is the combinatorial content of the vanishing of the Fourier coefficients of a Hecke
-eigenform with `a₁ = 0` at the good indices, where `c` is the eigenvalue at `p` and
-`d = χ(p) p^{k−1}`.
+A sequence $`a : \mathbb{N} \to R` satisfying, at every prime $`p` coprime to an auxiliary $`L` and
+every $`m \ne 0` coprime to $`L`, a recurrence $`a_{pm} = c \cdot a_m - d \cdot a_{m/p}` (the last
+term present only when $`p \mid m`) for some scalars $`c`, $`d`, vanishes at every $`n \ne 0`
+coprime to $`L` as soon as $`a_1 = 0`. This is the combinatorial content of the vanishing of the
+Fourier coefficients of a Hecke eigenform with $`a_1 = 0` at the good indices, where $`c` is the
+eigenvalue at $`p` and $`d = \chi(p) p^{k-1}`.
 
 ## Main results
 
-* `TauCeti.eq_zero_of_forall_prime_mul_eq_of_one_eq_zero_of_ne_zero_of_coprime`: the vanishing
-  at the indices coprime to `L`.
-* `TauCeti.prime_mul_eq_of_prime_pow_recurrence_of_coprime_mul_eq`: conversely, a sequence that
-  is multiplicative at coprime indices away from `L` and satisfies the recurrence **along the
-  powers of a single prime `p`** satisfies it at every nonzero index coprime to `L`. Its
-  hypotheses are the fixed-prime and `L`-restricted instances of conditions (2) and (3) of
-  Diamond–Shurman's Proposition 5.8.5, and its conclusion is the fixed-prime instance of the
-  recurrence the first lemma consumes — and, on a nebentypus space, the coefficient side of the
-  eigen-relation at `p`.
+* {forward}`TauCeti.eq_zero_of_forall_prime_mul_eq_of_one_eq_zero_of_ne_zero_of_coprime`: the
+  vanishing at the indices coprime to $`L`.
+* {forward}`TauCeti.prime_mul_eq_of_prime_pow_recurrence_of_coprime_mul_eq`: conversely, a sequence
+  that is multiplicative at coprime indices away from $`L` and satisfies the recurrence *along the
+  powers of a single prime $`p`* satisfies it at every nonzero index coprime to $`L`. Its hypotheses
+  are the fixed-prime and $`L`-restricted instances of conditions (2) and (3) of Diamond–Shurman's
+  Proposition 5.8.5, and its conclusion is the fixed-prime instance of the recurrence the first
+  lemma consumes — and, on a nebentypus space, the coefficient side of the eigen-relation at $`p`.
 
 ## References
 
-* [T. Miyake, *Modular forms*][miyake1989], §4.6 — the vanishing induction this lemma is the
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], §4.6 — the vanishing induction this lemma is the
   arithmetic core of.
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §5.8 —
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §5.8 —
   in particular Proposition 5.8.5, whose conditions (2) and (3) are the hypotheses of the second
   lemma below.
 -/
@@ -47,10 +48,10 @@ namespace TauCeti
 
 variable {R : Type*} [NonUnitalNonAssocRing R]
 
-/-- **A sequence with a Hecke-type prime recurrence and `a₁ = 0` vanishes at the indices
-coprime to `L`.** If at every prime `p` coprime to `L` there are scalars `c`, `d` with
-`a_{pm} = c · a_m − d · a_{m/p}` (the last term only when `p ∣ m`) for every `m ≠ 0` coprime to
-`L`, and `a₁ = 0`, then `a_n = 0` for every `n ≠ 0` coprime to `L`. -/
+/-- *A sequence with a Hecke-type prime recurrence and $`a_1 = 0` vanishes at the indices coprime to
+{lean}`L`.* If at every prime $`p` coprime to {lean}`L` there are scalars $`c`, $`d` with
+$`a_{pm} = c \cdot a_m - d \cdot a_{m/p}` (the last term only when $`p \mid m`) for every $`m \ne 0`
+coprime to {lean}`L`, and $`a_1 = 0`, then $`a_n = 0` for every $`n \ne 0` coprime to {lean}`L`. -/
 theorem eq_zero_of_forall_prime_mul_eq_of_one_eq_zero_of_ne_zero_of_coprime {a : ℕ → R} {L : ℕ}
     (ha : ∀ p : ℕ, p.Prime → Nat.Coprime p L → ∃ c d : R, ∀ m : ℕ, m ≠ 0 → Nat.Coprime m L →
       a (p * m) = c * a m - if p ∣ m then d * a (m / p) else 0)
@@ -78,18 +79,19 @@ section NonUnitalRing
 
 variable {R : Type*} [NonUnitalRing R]
 
-/-- **The recurrence along the powers of `p`, plus multiplicativity, gives it at every index.**
-Let `a : ℕ → R` be multiplicative at coprime indices away from `L`, and suppose that along the
-powers of a prime `p ∤ L` it satisfies `a_{p^{r+2}} = a_p · a_{p^{r+1}} − d · a_{p^r}`. Then it
-satisfies the full Hecke recurrence `a_{pm} = a_p · a_m − d · a_{m/p}` at every `m ≠ 0` coprime
-to `L`, the last term present only when `p ∣ m`.
+/-- *The recurrence along the powers of {lean}`p`, plus multiplicativity, gives it at every index.*
+Let $`a : \mathbb{N} \to R` be multiplicative at coprime indices away from {lean}`L`, and suppose
+that along the powers of a prime $`p \nmid L` it satisfies
+$`a_{p^{r+2}} = a_p \cdot a_{p^{r+1}} - d \cdot a_{p^r}`. Then it satisfies the full Hecke
+recurrence $`a_{pm} = a_p \cdot a_m - d \cdot a_{m/p}` at every $`m \ne 0` coprime to {lean}`L`, the
+last term present only when $`p \mid m`.
 
-The hypotheses are the fixed-prime and `L`-restricted instances of conditions (3) and (2) of
+The hypotheses are the fixed-prime and {lean}`L`-restricted instances of conditions (3) and (2) of
 Diamond–Shurman's Proposition 5.8.5, whose own statements are global; the conclusion is the
-**fixed-prime instance** of the recurrence hypothesis of
-`eq_zero_of_forall_prime_mul_eq_of_one_eq_zero_of_ne_zero_of_coprime` above, which asks for it at
-every prime coprime to `L` — and, on a nebentypus space, the coefficient side of the
-`Tₚ`-eigen-relation. -/
+*fixed-prime instance* of the recurrence hypothesis of
+{name}`eq_zero_of_forall_prime_mul_eq_of_one_eq_zero_of_ne_zero_of_coprime` above, which asks for it
+at every prime coprime to {lean}`L` — and, on a nebentypus space, the coefficient side of the
+$`T_p`-eigen-relation. -/
 theorem prime_mul_eq_of_prime_pow_recurrence_of_coprime_mul_eq {a : ℕ → R} {L p : ℕ} {d : R}
     (hp : p.Prime) (hpL : Nat.Coprime p L)
     (hmul : ∀ u v : ℕ, Nat.Coprime u v → Nat.Coprime u L → Nat.Coprime v L →

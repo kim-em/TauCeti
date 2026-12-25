@@ -9,62 +9,68 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logari
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logarithm.FormalLog
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import TauCeti.Analysis.Complex.BranchLogRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The prime-power expansion of the logarithm of an ideal Euler product
 
-For `D : TauCeti.EulerProductData K`, the local Euler factor at a height-one prime `P` is the
-evaluation at `N(P) ^ (-s)` of the local power series `F_P(X) = ∑ e, D(P ^ e) X ^ e`, and
-`TauCeti.EulerProductData.localLogSeries` is its formal logarithm. Evaluating that logarithm gives
-the local prime-power sum
+For $`D` of type {name}`TauCeti.EulerProductData` $`K`, the local Euler factor at a height-one prime
+$`P` is the evaluation at $`N(P)^{-s}` of the local power series $`F_P(X) = \sum_e D(P^e) X^e`, and
+{name}`TauCeti.EulerProductData.localLogSeries` is its formal logarithm. Evaluating that logarithm
+gives the local prime-power sum
 
-`ℓ_P(s) = ∑ e, [X ^ e] log F_P(X) · N(P) ^ (-e s)`,
+$`\ell_P(s) = \sum_e [X^e] \log F_P(X) \cdot N(P)^{-e s}`,
 
 which exponentiates to the local factor inside a zero-free disk
-(`TauCeti.EulerProductData.exp_tsum_coeff_localLogSeries_eq_eulerFactor_of_zeroFree`). This file
-sums these local logarithms over all primes.
+({name}`TauCeti.EulerProductData.exp_tsum_coeff_localLogSeries_eq_eulerFactor_of_zeroFree`). This
+file sums these local logarithms over all primes.
 
-`exp` determines `ℓ_P(s)` only modulo `2πi ℤ`, so summability over `P` does not follow from the
-local identity alone. It comes from comparing with the principal logarithm: when the prime-power
-tail of `D` at `P`, measured at `σ`, has norm sum less than `1`, the local power series maps the
-whole disk of radius `N(P) ^ (-σ)` into the slit plane, and `ℓ_P(s)` is then exactly
-`Complex.log` of the local factor for `Re(s) > σ`. Absolute convergence of the ideal-indexed series
-at `σ` makes those tails summable over `P`, so this holds for all but finitely many primes,
-uniformly on the half-plane. The principal logarithms of the local factors are summable. At
-primes whose tail is at most `1 / 2`, the local logarithm is bounded by `3 / 2` times that tail;
-the finitely many exceptional local logarithms are bounded on smaller half-planes by their
-absolutely convergent norm sums. These bounds give convergence of `∑ P, ℓ_P(s)` and holomorphy.
+$`\exp` determines $`\mathcal{l}_P(s)` only modulo $`2\pi i \mathbb{Z}`, so summability over $`P`
+does not follow from the local identity alone. It comes from comparing with the principal logarithm:
+when the prime-power tail of $`D` at $`P`, measured at $`\sigma`, has norm sum less than $`1`, the
+local power series maps the whole disk of radius $`N(P)^{-\sigma}` into the slit plane, and
+$`\mathcal{l}_P(s)` is then exactly {name}`Complex.log` of the local factor for
+$`\operatorname{Re}(s) > \sigma`. Absolute convergence of the ideal-indexed series at $`\sigma`
+makes those tails summable over $`P`, so this holds for all but finitely many primes, uniformly on
+the half-plane. The principal logarithms of the local factors are summable. At primes whose tail is
+at most $`1 / 2`, the local logarithm is bounded by $`3 / 2` times that tail; the finitely many
+exceptional local logarithms are bounded on smaller half-planes by their absolutely convergent norm
+sums. These bounds give convergence of $`\sum_P \ell_P(s)` and holomorphy.
 
-The result is a holomorphic logarithm of the `L`-series on the whole half-plane `Re(s) > σ`, given
-by an explicit prime-power series, not merely chosen on a simply connected region. Its derivative is
-the logarithmic derivative of the `L`-series, whose own prime-power expansion is
-`TauCeti.EulerProductData.hasSum_tsum_coeff_localLogDerivSeries_of_zeroFree`.
+The result is a holomorphic logarithm of the $`L`-series on the whole half-plane
+$`\operatorname{Re}(s) > \sigma`, given by an explicit prime-power series, not merely chosen on a
+simply connected region. Its derivative is the logarithmic derivative of the $`L`-series, whose own
+prime-power expansion is
+{name (scope := "TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logarithm.Convergence")}`TauCeti.EulerProductData.hasSum_tsum_coeff_localLogDerivSeries_of_zeroFree`.
 
-The summability theorem proves that the outer family of values expressed by the local `tsum`s is
-summable; it does not assume that every inner series converges. The zero-free hypothesis in the
+The summability theorem proves that the outer family of values expressed by the local {name}`tsum`s
+is summable; it does not assume that every inner series converges. The zero-free hypothesis in the
 later statements supplies convergence of every inner series: for the finitely many primes with a
 large tail, the local power series may vanish inside the disk, and then its formal logarithm need
 not converge.
 
 ## Main results
 
-* `TauCeti.EulerProductData.tsum_coeff_localLogSeries_eq_log_eulerFactor`: a local prime-power
-  logarithm with a small tail converges to the principal logarithm of the local factor.
-* `TauCeti.EulerProductData.differentiableOn_tsum_coeff_localLogSeries_of_zeroFree`: each local
-  prime-power logarithm is holomorphic on the half-plane of its zero-free disk.
-* `TauCeti.EulerProductData.summable_tsum_coeff_localLogSeries`: the outer family of values
-  expressed by the local `tsum`s is summable over the primes.
-* `TauCeti.EulerProductData.exp_tsum_tsum_coeff_localLogSeries_eq_LSeries_of_zeroFree`: their sum
-  is a logarithm of the `L`-series of the norm coefficients.
-* `TauCeti.EulerProductData.differentiableOn_tsum_tsum_coeff_localLogSeries_of_zeroFree` and
-  `TauCeti.EulerProductData.deriv_tsum_tsum_coeff_localLogSeries_eq_logDeriv_LSeries_of_zeroFree`:
+* {forward}`TauCeti.EulerProductData.tsum_coeff_localLogSeries_eq_log_eulerFactor`: a local
+  prime-power logarithm with a small tail converges to the principal logarithm of the local factor.
+* {forward}`TauCeti.EulerProductData.differentiableOn_tsum_coeff_localLogSeries_of_zeroFree`: each
+  local prime-power logarithm is holomorphic on the half-plane of its zero-free disk.
+* {forward}`TauCeti.EulerProductData.summable_tsum_coeff_localLogSeries`: the outer family of values
+  expressed by the local {name}`tsum`s is summable over the primes.
+* {forward}`TauCeti.EulerProductData.exp_tsum_tsum_coeff_localLogSeries_eq_LSeries_of_zeroFree`:
+  their sum is a logarithm of the $`L`-series of the norm coefficients.
+* {forward}`TauCeti.EulerProductData.differentiableOn_tsum_tsum_coeff_localLogSeries_of_zeroFree`
+  and
+  {forward}`TauCeti.EulerProductData.deriv_tsum_tsum_coeff_localLogSeries_eq_logDeriv_LSeries_of_zeroFree`:
   the sum is holomorphic on the half-plane, with derivative the logarithmic derivative of the
-  `L`-series.
+  $`L`-series.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII.
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapter I.2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapter I.2.
 -/
 
 public section
@@ -78,12 +84,12 @@ variable {K : Type*} [Field K] [NumberField K]
 
 /-! ### One prime -/
 
-/-- **A local prime-power logarithm with a small tail is the principal logarithm.** Suppose the
-local series at `P` converges absolutely at the real point `σ`, and its prime-power tail there has
-norm sum less than `1`. Then for `Re(s) > σ` the evaluated formal logarithm of the local factor is
-`Complex.log` of the local factor, and the logarithm series converges. No zero-free hypothesis is
-needed: the small tail keeps the local power series in the slit plane on the whole disk of radius
-`N(P) ^ (-σ)`. -/
+/-- *A local prime-power logarithm with a small tail is the principal logarithm.* Suppose the local
+series at {lean}`P` converges absolutely at the real point {lean}`σ`, and its prime-power tail there
+has norm sum less than $`1`. Then for $`\operatorname{Re}(s) > \sigma` the evaluated formal
+logarithm of the local factor is {name}`Complex.log` of the local factor, and the logarithm series
+converges. No zero-free hypothesis is needed: the small tail keeps the local power series in the
+slit plane on the whole disk of radius $`N(P)^{-\sigma}`. -/
 theorem tsum_coeff_localLogSeries_eq_log_eulerFactor (D : EulerProductData K)
     (P : HeightOneSpectrum (𝓞 K)) {σ : ℝ} {s : ℂ}
     (hσ : Summable fun e : ℕ ↦
@@ -136,9 +142,9 @@ theorem tsum_coeff_localLogSeries_eq_log_eulerFactor (D : EulerProductData K)
   · rw [D.localLogSeries_def, h.tsum_eq]
     simp only [D.coeff_localPowerSeries, D.localPowerSeries_eval_eq_eulerFactor]
 
-/-- **Each local prime-power logarithm is holomorphic.** If the local power series at `P` has no
-zero in the disk of radius `N(P) ^ (-σ)`, then the evaluated formal logarithm of the local factor
-is holomorphic in `s` on the half-plane `Re(s) > σ`. -/
+/-- *Each local prime-power logarithm is holomorphic.* If the local power series at {lean}`P` has no
+zero in the disk of radius $`N(P)^{-\sigma}`, then the evaluated formal logarithm of the local
+factor is holomorphic in $`s` on the half-plane $`\operatorname{Re}(s) > \sigma`. -/
 theorem differentiableOn_tsum_coeff_localLogSeries_of_zeroFree (D : EulerProductData K)
     (P : HeightOneSpectrum (𝓞 K)) {σ : ℝ}
     (hne : ∀ z : ℂ,
@@ -161,7 +167,7 @@ theorem differentiableOn_tsum_coeff_localLogSeries_of_zeroFree (D : EulerProduct
 
 /-! ### All primes -/
 
-/-- The prime-power tails at `σ` are summable over the primes. -/
+/-- The prime-power tails at {lean}`σ` are summable over the primes. -/
 private theorem summable_tsum_norm_idealTerm_primeIdealPow_succ (D : EulerProductData K)
     {σ : ℝ} (hσ : Summable (idealTerm K D.toIdealArithmeticFunction σ)) :
     Summable fun P : HeightOneSpectrum (𝓞 K) ↦ ∑' e : ℕ,
@@ -169,7 +175,7 @@ private theorem summable_tsum_norm_idealTerm_primeIdealPow_succ (D : EulerProduc
   (summable_tsum_norm_idealPrimePowerOf hσ.norm).congr fun P ↦
     tsum_congr fun e ↦ congrArg _ (congrArg _ (Subtype.ext (by simp)))
 
-/-- All but finitely many prime-power tails at `σ` have norm sum less than `1 / 2`. -/
+/-- All but finitely many prime-power tails at {lean}`σ` have norm sum less than $`1 / 2`. -/
 private theorem eventually_tsum_norm_idealTerm_primeIdealPow_succ_lt (D : EulerProductData K)
     {σ : ℝ} (hσ : Summable (idealTerm K D.toIdealArithmeticFunction σ)) :
     ∀ᶠ P : HeightOneSpectrum (𝓞 K) in cofinite, ∑' e : ℕ,
@@ -177,8 +183,9 @@ private theorem eventually_tsum_norm_idealTerm_primeIdealPow_succ_lt (D : EulerP
   (D.summable_tsum_norm_idealTerm_primeIdealPow_succ hσ).tendsto_cofinite_zero.eventually
     (eventually_lt_nhds (by norm_num))
 
-/-- For all but finitely many primes, the local prime-power logarithm is the principal logarithm
-of the local factor, simultaneously at every point of the half-plane `Re(s) > σ`. -/
+/-- For all but finitely many primes, the local prime-power logarithm is the principal logarithm of
+the local factor, simultaneously at every point of the half-plane $`\operatorname{Re}(s) > \sigma`.
+-/
 private theorem eventually_tsum_coeff_localLogSeries_eq_log_eulerFactor (D : EulerProductData K)
     {σ : ℝ} (hσ : Summable (idealTerm K D.toIdealArithmeticFunction σ)) :
     ∀ᶠ P : HeightOneSpectrum (𝓞 K) in cofinite, ∀ s : ℂ, σ < s.re →
@@ -189,9 +196,9 @@ private theorem eventually_tsum_coeff_localLogSeries_eq_log_eulerFactor (D : Eul
     (D.tsum_coeff_localLogSeries_eq_log_eulerFactor P
       (hσ.comp_injective P.primeIdealPow_injective) (hP.trans (by norm_num)) hs).2
 
-/-- **The local prime-power logarithms are summable over the primes.** If the ideal-indexed series
-converges absolutely at the real point `σ`, then for `Re(s) > σ` the local logarithm sums form a
-summable family over the height-one primes. -/
+/-- *The local prime-power logarithms are summable over the primes.* If the ideal-indexed series
+converges absolutely at the real point {lean}`σ`, then for $`\operatorname{Re}(s) > \sigma` the
+local logarithm sums form a summable family over the height-one primes. -/
 theorem summable_tsum_coeff_localLogSeries (D : EulerProductData K) {σ : ℝ} {s : ℂ}
     (hσ : Summable (idealTerm K D.toIdealArithmeticFunction σ))
     (hs : σ < s.re) :
@@ -203,10 +210,11 @@ theorem summable_tsum_coeff_localLogSeries (D : EulerProductData K) {σ : ℝ} {
     (D.eventually_tsum_coeff_localLogSeries_eq_log_eulerFactor hσ).mono
       fun _ hP ↦ (hP s hs).symm
 
-/-- **The prime-power expansion of the logarithm.** Suppose the ideal-indexed series converges
-absolutely at the real point `σ` and every local power series is zero-free on the disk of radius
-`N(P) ^ (-σ)`. Then for `Re(s) > σ` the sum over all primes of the evaluated formal logarithms of
-the local factors is a logarithm of the `L`-series of the norm coefficients. -/
+/-- *The prime-power expansion of the logarithm.* Suppose the ideal-indexed series converges
+absolutely at the real point {lean}`σ` and every local power series is zero-free on the disk of
+radius $`N(P)^{-\sigma}`. Then for $`\operatorname{Re}(s) > \sigma` the sum over all primes of the
+evaluated formal logarithms of the local factors is a logarithm of the $`L`-series of the norm
+coefficients. -/
 theorem exp_tsum_tsum_coeff_localLogSeries_eq_LSeries_of_zeroFree (D : EulerProductData K)
     {σ : ℝ} {s : ℂ}
     (hσ : Summable (idealTerm K D.toIdealArithmeticFunction σ))
@@ -224,8 +232,8 @@ theorem exp_tsum_tsum_coeff_localLogSeries_eq_LSeries_of_zeroFree (D : EulerProd
     (summable_idealTerm_of_re_le_re K (by simpa using hs.le) hσ)).congr_fun fun P ↦ ?_)
   exact D.exp_tsum_coeff_localLogSeries_eq_eulerFactor_of_zeroFree P (hne P) hs
 
-/-- A local prime-power logarithm whose tail at `σ` has norm sum at most `1 / 2` is bounded on
-`Re(s) > σ` by `3 / 2` times that tail. -/
+/-- A local prime-power logarithm whose tail at {lean}`σ` has norm sum at most $`1 / 2` is bounded
+on $`\operatorname{Re}(s) > \sigma` by $`3 / 2` times that tail. -/
 private theorem norm_tsum_coeff_localLogSeries_le_of_tsum_norm_le (D : EulerProductData K)
     (P : HeightOneSpectrum (𝓞 K)) {σ : ℝ} {s : ℂ}
     (hσ : Summable fun e : ℕ ↦
@@ -244,8 +252,8 @@ private theorem norm_tsum_coeff_localLogSeries_le_of_tsum_norm_le (D : EulerProd
     ← add_sub_cancel 1 (D.eulerFactor P s)]
   exact (Complex.norm_log_one_add_half_le_self (hdev.trans hP)).trans (by gcongr)
 
-/-- To the right of a real point `σ'` inside the zero-free half-plane, a local prime-power
-logarithm is bounded by its absolutely convergent norm sum at `σ'`. -/
+/-- To the right of a real point {lean}`σ'` inside the zero-free half-plane, a local prime-power
+logarithm is bounded by its absolutely convergent norm sum at {lean}`σ'`. -/
 private theorem norm_tsum_coeff_localLogSeries_le_tsum_norm (D : EulerProductData K)
     (P : HeightOneSpectrum (𝓞 K)) {σ σ' : ℝ} {s : ℂ}
     (hne : ∀ z : ℂ,
@@ -265,9 +273,10 @@ private theorem norm_tsum_coeff_localLogSeries_le_tsum_norm (D : EulerProductDat
   rw [norm_mul, norm_mul, norm_pow, norm_pow]
   gcongr
 
-/-- **The prime-power expansion of the logarithm is holomorphic.** Under the hypotheses of
-`TauCeti.EulerProductData.exp_tsum_tsum_coeff_localLogSeries_eq_LSeries_of_zeroFree`, the sum over
-all primes of the evaluated local formal logarithms is holomorphic on the half-plane `Re(s) > σ`. -/
+/-- *The prime-power expansion of the logarithm is holomorphic.* Under the hypotheses of
+{name}`TauCeti.EulerProductData.exp_tsum_tsum_coeff_localLogSeries_eq_LSeries_of_zeroFree`, the sum
+over all primes of the evaluated local formal logarithms is holomorphic on the half-plane
+$`\operatorname{Re}(s) > \sigma`. -/
 theorem differentiableOn_tsum_tsum_coeff_localLogSeries_of_zeroFree (D : EulerProductData K) {σ : ℝ}
     (hσ : Summable (idealTerm K D.toIdealArithmeticFunction σ))
     (hne : ∀ (P : HeightOneSpectrum (𝓞 K)) (z : ℂ),
@@ -314,10 +323,10 @@ theorem differentiableOn_tsum_tsum_coeff_localLogSeries_of_zeroFree (D : EulerPr
     differentiableOn_tsum_of_summable_norm hu (fun P ↦ (hℓd P).mono hVsub) hVo hbound
   exact (hdiff.differentiableAt (hVo.mem_nhds hσ's₀)).differentiableWithinAt
 
-/-- **The derivative of the prime-power expansion of the logarithm.** Under the hypotheses of
-`TauCeti.EulerProductData.exp_tsum_tsum_coeff_localLogSeries_eq_LSeries_of_zeroFree`, the
+/-- *The derivative of the prime-power expansion of the logarithm.* Under the hypotheses of
+{name}`TauCeti.EulerProductData.exp_tsum_tsum_coeff_localLogSeries_eq_LSeries_of_zeroFree`, the
 derivative of the sum over all primes of the evaluated local formal logarithms is the logarithmic
-derivative of the `L`-series of the norm coefficients. -/
+derivative of the $`L`-series of the norm coefficients. -/
 theorem deriv_tsum_tsum_coeff_localLogSeries_eq_logDeriv_LSeries_of_zeroFree
     (D : EulerProductData K) {σ : ℝ} {s : ℂ}
     (hσ : Summable (idealTerm K D.toIdealArithmeticFunction σ))

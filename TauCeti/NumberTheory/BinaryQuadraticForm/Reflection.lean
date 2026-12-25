@@ -7,15 +7,19 @@ module
 
 public import TauCeti.NumberTheory.BinaryQuadraticForm.Content
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ConjJ.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflection of binary quadratic forms
 
-Reflection is the substitution `(x, y) ↦ (x, -y)`, sending `(a, b, c)` to `(a, -b, c)`.
-It is an involution, preserves content and discriminant, commutes with primitive normalization,
-and carries properly equivalent forms to properly equivalent forms, so it descends to the
-involution `reflectedClass` of the proper classes of primitive positive definite forms. These are
-the form-side operations needed by the improper-automorphism criterion for binary integral lattices.
+Reflection is the substitution $`(x, y) \mapsto (x, -y)`, sending $`(a, b, c)` to $`(a, -b, c)`. It
+is an involution, preserves content and discriminant, commutes with primitive normalization, and
+carries properly equivalent forms to properly equivalent forms, so it descends to the involution
+{forward (full := TauCeti.BinaryQuadraticForm.reflectedClass)}`reflectedClass` of the proper classes
+of primitive positive definite forms. These are the form-side operations needed by the
+improper-automorphism criterion for binary integral lattices.
 -/
 
 public section
@@ -68,7 +72,7 @@ def reflected [Neg R] (f : BinaryQuadraticForm R) : BinaryQuadraticForm R :=
     f.reflected.IsPrimitive ↔ f.IsPrimitive := by
   rw [isPrimitive_iff, isPrimitive_iff, content_reflected]
 
-/-- Reflection preserves the primitive positive definite forms of discriminant `-n`. -/
+/-- Reflection preserves the primitive positive definite forms of discriminant $`-n`. -/
 theorem reflected_mem_posDef_inf_primitiveForms_iff {n : ℕ} [NeZero n]
     {f : BinaryQuadraticForm ℤ} :
     f.reflected ∈ posDef n ⊓ primitiveForms (-n) ↔ f ∈ posDef n ⊓ primitiveForms (-n) := by
@@ -93,9 +97,9 @@ theorem reflected_mem_posDef_inf_primitiveForms_iff {n : ℕ} [NeZero n]
     Matrix.cons_val_zero, Matrix.cons_val_one]
   all_goals ring
 
-/-- The reflection `(a, b, c) ↦ (a, -b, c)` on proper classes of primitive positive definite
-forms of discriminant `-n`; it is well defined since `reflected_smul` carries properly equivalent
-forms to properly equivalent forms. -/
+/-- The reflection $`(a, b, c) \mapsto (a, -b, c)` on proper classes of primitive positive definite
+forms of discriminant $`-n`; it is well defined since {name}`reflected_smul` carries properly
+equivalent forms to properly equivalent forms. -/
 def reflectedClass (n : ℕ) [NeZero n] : PosDefProperClass n → PosDefProperClass n :=
   Quotient.map (fun f ↦ ⟨(f : BinaryQuadraticForm ℤ).reflected,
       reflected_mem_posDef_inf_primitiveForms_iff.2 f.property⟩)

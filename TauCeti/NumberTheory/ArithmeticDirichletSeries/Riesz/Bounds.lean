@@ -8,19 +8,24 @@ module
 public import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
 import TauCeti.NumberTheory.Chebyshev.LogFactorial
 
+set_option doc.verso true
+
 /-!
 # Bounds for prime sums with varying cutoffs
 
-A first Riesz weight of the form `(y / n - w n)₊` lets the cutoff depend on the prime power `n`.
-If every one of these cutoffs is at most `X`, the increment from `z` to `y` with coefficients
-between `0` and `2Λ` is at most `4(y - z) log X`, regardless of the outer summation limit.
-Taking `z = 0` bounds the sum itself. This applies in particular when `w n` is read at the
-place reached by the Frobenius of `n`.
+A first Riesz weight of the form $`(y / n - w n)_+` lets the cutoff depend on the prime power $`n`.
+If every one of these cutoffs is at most $`X`, the increment from $`z` to $`y` with coefficients
+between $`0` and $`2\Lambda` is at most $`4(y - z) \log X`, regardless of the outer summation limit.
+Taking $`z = 0` bounds the sum itself. This applies in particular when $`w(n)` is read at the
+place reached by the Frobenius of $`n`.
 
 ## References
 
-* `New.Data.primeSum_mem_Icc` in `New/Reduction/PrimeSums.lean` of `lsernau/grh-lean`
-  (commit `72fead1`) gives the bound for the prime sums at infinite places.
+* [`New.Data.primeSum_mem_Icc`][PrimeSums-223] in the source's prime-sum reduction file of
+  [lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit 72fead1) gives the bound for the
+  prime sums at infinite places.
+
+[PrimeSums-223]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean#L223
 -/
 
 public section
@@ -30,9 +35,9 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- For nonnegative coefficients bounded by twice von Mangoldt, increasing the order from
-`z` to `y` changes the sum of the ramps by at most `4 (y - z) log X` if all cutoffs are at most
-`X` at the larger order. -/
+/-- For nonnegative coefficients bounded by twice von Mangoldt, increasing the order from {lean}`z`
+to {lean}`y` changes the sum of the ramps by at most {lean}`4 * (y - z) * Real.log X` if all cutoffs
+are at most {lean}`X` at the larger order. -/
 theorem sum_prime_weight_mul_max_sub_mem_Icc {a w : ℕ → ℝ} {N : ℕ} {y z X : ℝ}
     (hzy : z ≤ y) (hX : 1 ≤ X)
     (ha : ∀ n ∈ Ioc 0 N, a n ∈ Set.Icc 0 (2 * Λ n))
@@ -86,7 +91,7 @@ theorem sum_mul_max_zero_order_eq_zero {s : Finset ℕ} {a w : ℕ → ℝ}
   sum_eq_zero fun n hn ↦ by simp [max_eq_right (neg_nonpos.mpr (hw n hn))]
 
 /-- Nonnegative prime weights bounded by twice von Mangoldt give a capped sum in
-`[0, 4y log X]` when `X * w n ≥ y` at each summation index. -/
+{lean}`Set.Icc 0 (4 * y * Real.log X)` when $`X \cdot w(n) \ge y` at each summation index. -/
 theorem sum_prime_weight_mul_max_mem_Icc {a w : ℕ → ℝ} {N : ℕ} {y X : ℝ}
     (hy : 0 ≤ y) (hX : 1 ≤ X)
     (ha : ∀ n ∈ Ioc 0 N, a n ∈ Set.Icc 0 (2 * Λ n))

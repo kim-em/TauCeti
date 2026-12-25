@@ -7,15 +7,17 @@ module
 
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Perron.Basic
 
+set_option doc.verso true
+
 /-!
 # Distant vertical integrals in Perron inversion
 
-In the subtracted Perron contour for an interval `(a, b]`, the distant left edge vanishes
+In the subtracted Perron contour for an interval $`(a, b]`, the distant left edge vanishes
 when both endpoints are at least one and the multiplier is sublinear on the edge.
 In particular, logarithmic growth suffices.
-The left abscissae can approach `−∞` through a sequence avoiding poles; the bound need
+The left abscissae can approach $`-\infty` through a sequence avoiding poles; the bound need
 not hold in the whole left half-plane. The contour method is from Koukoulopoulos,
-*The Distribution of Prime Numbers*, Chapter 8, proof of Theorem 5.1.
+_The Distribution of Prime Numbers_, Chapter 8, proof of Theorem 5.1.
 -/
 
 public section
@@ -25,7 +27,7 @@ open scoped Interval NNReal Topology
 
 namespace TauCeti
 
-/-- An almost-everywhere linear growth bound in `‖s‖` for the multiplier cancels the divisor `s`
+/-- An almost-everywhere linear growth bound in $`\|s\|` for the multiplier cancels the divisor $`s`
 on a vertical segment. The bound is the segment length times the sum of the two endpoint powers,
 scaled by the growth constant. -/
 theorem norm_integral_mul_sub_perronIntegrand_le {F : ℂ → ℂ} {a b c u v : ℝ} {C : ℝ≥0}
@@ -55,8 +57,8 @@ theorem norm_integral_mul_sub_perronIntegrand_le {F : ℂ → ℂ} {a b c u v : 
       mul_le_mul_of_nonneg_left
         ((norm_sub_le _ _).trans (add_le_add (hpow b hb) (hpow a ha))) C.coe_nonneg
 
-/-- Along any family of vertical segments whose abscissae tend to `−∞`, the subtracted
-Perron integral tends to zero if the multiplier grows at most linearly in `‖s‖` almost everywhere
+/-- Along any family of vertical segments whose abscissae tend to $`-\infty`, the subtracted
+Perron integral tends to zero if the multiplier grows at most linearly in $`\|s\|` almost everywhere
 on each segment. The counting endpoints exceed one, and the ordinate interval is fixed. -/
 theorem tendsto_integral_mul_sub_perronIntegrand {ι : Type*} {l : Filter ι} {c : ι → ℝ}
     {F : ℂ → ℂ} {a b u v : ℝ} {C : ℝ≥0} (ha : 1 < a) (hb : 1 < b) (hc : Tendsto c l atBot)
@@ -73,9 +75,10 @@ theorem tendsto_integral_mul_sub_perronIntegrand {ι : Type*} {l : Filter ι} {c
   exact norm_integral_mul_sub_perronIntegrand_le (zero_le_one.trans ha.le)
     (zero_le_one.trans hb.le) hj
 
-/-- On a family of vertical segments with eventually nonpositive abscissae, the subtracted
-Perron integral tends to zero under uniform sublinear growth: for every `ε > 0`, eventually
-`‖F s‖ ≤ ε * ‖s‖` almost everywhere on the segment. The counting endpoints can equal one. -/
+/-- On a family of vertical segments with eventually nonpositive abscissae, the subtracted Perron
+integral tends to zero under uniform sublinear growth: for every $`\varepsilon > 0`, eventually
+$`\|F(s)\| \le \varepsilon \|s\|` almost everywhere on the segment. The counting endpoints can equal
+one. -/
 theorem tendsto_integral_mul_sub_perronIntegrand_of_sublinear_bound
     {ι : Type*} {l : Filter ι} {c : ι → ℝ} {F : ℂ → ℂ} {a b u v : ℝ}
     (ha : 1 ≤ a) (hb : 1 ≤ b) (hc : ∀ᶠ j in l, c j ≤ 0)

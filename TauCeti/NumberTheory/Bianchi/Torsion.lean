@@ -9,12 +9,16 @@ public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 public import TauCeti.NumberTheory.Bianchi.Basic
 import TauCeti.NumberTheory.NumberField.Ideal.Norm
 import TauCeti.NumberTheory.NumberField.ProjectiveCongruence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion-freeness of Bianchi principal congruence subgroups
 
-The integral projective torsion-freeness criterion passes to `bianchiGamma` by injective
-scalar extension. In degree at most two it applies when the level contains neither `2` nor `3`.
+The integral projective torsion-freeness criterion passes to
+{forward_lean (ns := TauCeti)}`bianchiGamma` by injective scalar extension. In degree at most two it
+applies when the level contains neither $`2` nor $`3`.
 -/
 
 public section
@@ -27,7 +31,7 @@ namespace TauCeti
 variable {K : Type*} [Field K] [NumberField K]
 
 /-- The Bianchi principal congruence subgroup is torsion-free at level zero or when the
-absolute level norm is at least `2 ^ [K : ℚ]`. -/
+absolute level norm is at least {lean}`2 ^ Module.finrank ℚ K`. -/
 theorem isMulTorsionFree_bianchiGamma_of_absNorm (ι : K →+* ℂ) {I : Ideal (𝓞 K)}
     (hI : I.absNorm = 0 ∨ 2 ^ Module.finrank ℚ K ≤ I.absNorm) :
     IsMulTorsionFree (bianchiGamma K ι I) := by
@@ -41,7 +45,7 @@ theorem isMulTorsionFree_bianchiGamma_of_absNorm (ι : K →+* ℂ) {I : Ideal (
   exact e.symm.injective.isMulTorsionFree e.symm.toMonoidHom
 
 /-- In degree at most two, the Bianchi principal congruence subgroup is torsion-free if
-the level contains neither `2` nor `3`. -/
+the level contains neither $`2` nor $`3`. -/
 theorem isMulTorsionFree_bianchiGamma_of_finrank_le_two (ι : K →+* ℂ)
     (hK : Module.finrank ℚ K ≤ 2) {I : Ideal (𝓞 K)} (h₂ : (2 : 𝓞 K) ∉ I) (h₃ : (3 : 𝓞 K) ∉ I) :
     IsMulTorsionFree (bianchiGamma K ι I) :=

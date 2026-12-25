@@ -8,12 +8,14 @@ module
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Analytic
 public import TauCeti.NumberTheory.LSeries.Conjugate
 
+set_option doc.verso true
+
 /-!
 # Conjugation of local Euler factors
 
 Conjugating an ideal coefficient system conjugates its prime-power power series and reflects its
 local Euler factors across the real axis. Absolute convergence is preserved, both locally and
-for the norm-regrouped series. Thus the algebraic conjugation on `TauCeti.EulerProductData`
+for the norm-regrouped series. Thus the algebraic conjugation on {name}`TauCeti.EulerProductData`
 agrees with complex conjugation of the evaluated local Euler factors.
 
 The identities for the totalized series hold at every complex argument, without a convergence
@@ -22,8 +24,10 @@ convergent series rather than junk values.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII.
-* The local coefficient constructions in `EulerProduct/Basic.lean` and Mathlib's `LSeries.term`.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII.
+* The local coefficient constructions in
+  {module}`TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Basic` and Mathlib's
+  {name}`LSeries.term`.
 -/
 
 public section

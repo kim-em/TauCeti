@@ -13,36 +13,41 @@ import Mathlib.Algebra.Order.Floor.Semifield
 import Mathlib.Topology.Algebra.InfiniteSum.Module
 import TauCeti.Analysis.Normed.Module.InfiniteSum
 import TauCeti.NumberTheory.Divisors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wintner's mean value estimate for divisor sums
 
-Let `g` be a function on the natural numbers with values in a real Banach space, and put
-`a(t) = ∑_{d ∣ t} g(d)`. If `∑_d ‖g(d)‖ / √d` converges, then `a` has the mean value
-`C = ∑_d g(d) / d` (the series converges by
-`TauCeti.summable_inv_smul_of_summable_norm_div_sqrt`), with a square-root error term:
+Let $`g` be a function on the natural numbers with values in a real Banach space, and put
+$`a(t) = \sum_{d \mid t} g(d)`. If $`\sum_d \|g(d)\| / \sqrt{d}` converges, then $`a` has the mean
+value $`C = \sum_d g(d) / d` (the series converges by
+{name}`TauCeti.summable_inv_smul_of_summable_norm_div_sqrt`), with a square-root error term:
 
-`‖∑_{1 ≤ t ≤ x} a(t) - x C‖ ≤ √x ∑_d ‖g(d)‖ / √d` for every real `x ≥ 0`.
+$`\|\sum_{1 \le t \le x} a(t) - x C\| \le \sqrt{x} \sum_d \|g(d)\| / \sqrt{d}` for every real
+$`x \ge 0`.
 
 This is the first-order form of Wintner's mean value theorem with an explicit remainder. Regrouping
-the sum by divisor gives `∑_{t ≤ x} a(t) = ∑_{d ≤ x} ⌊x / d⌋ g(d)`. A divisor `d ≤ x` contributes
-`(⌊x / d⌋ - x / d) g(d)` to the difference, of norm at most `‖g(d)‖ ≤ √(x / d) ‖g(d)‖`, and a
-divisor `d > x` contributes `-(x / d) g(d)`, of norm at most `√(x / d) ‖g(d)‖`.
+the sum by divisor gives $`\sum_{t \le x} a(t) = \sum_{d \le x} \lfloor x / d\rfloor g(d)`. A
+divisor $`d \le x` contributes $`(\lfloor x / d\rfloor - x / d) g(d)` to the difference, of norm at
+most $`\|g(d)\| \le \sqrt{x / d} \|g(d)\|`, and a divisor $`d > x` contributes $`-(x / d) g(d)`, of
+norm at most $`\sqrt{x / d} \|g(d)\|`.
 
 ## Main results
 
-* `TauCeti.norm_sum_Ioc_sum_divisors_sub_smul_tsum_le`: the mean value estimate above.
-* `TauCeti.isBigO_sum_Ioc_sum_divisors_sub_smul_tsum`: `∑_{t ≤ x} a(t) - x C = O(√x)`.
-* `TauCeti.norm_sum_Ioc_mul_zeta_sub_mul_tsum_le`: the estimate for the Dirichlet convolution
-  `g * ζ` of an arithmetic function with real or complex values.
+* {forward}`TauCeti.norm_sum_Ioc_sum_divisors_sub_smul_tsum_le`: the mean value estimate above.
+* {forward}`TauCeti.isBigO_sum_Ioc_sum_divisors_sub_smul_tsum`:
+  $`\sum_{t \le x} a(t) - x C = O(\sqrt{x})`.
+* {forward}`TauCeti.norm_sum_Ioc_mul_zeta_sub_mul_tsum_le`: the estimate for the Dirichlet
+  convolution $`g \cdot \zeta` of an arithmetic function with real or complex values.
 
 ## References
 
-* A. N. Skorobogatov and E. Sofos, *Schinzel Hypothesis on average and rational points*,
-  Invent. Math. 231 (2023), proof of Lemma 4.3, pp. 705–706. There Wintner's theorem is quoted
-  in a general form, equation (4.2), and applied with
-  `g(d) = |μ(d)| ∏_{p ∣ d} ((1 + f(p)) ^ n - 1)`; the estimate of this file is the case of (4.2)
-  used there, with the two error terms combined.
+* A. N. Skorobogatov and E. Sofos, _Schinzel Hypothesis on average and rational points_, Invent.
+  Math. 231 (2023), proof of Lemma 4.3, pp. 705–706. There Wintner's theorem is quoted in a general
+  form, equation (4.2), and applied with $`g(d) = |\mu(d)| \prod_{p \mid d} ((1 + f(p))^n - 1)`; the
+  estimate of this file is the case of (4.2) used there, with the two error terms combined.
 -/
 
 public section
@@ -54,8 +59,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The coefficient of `g(d)` in `∑_{d ≤ x} ⌊x / d⌋ g(d) - x ∑_d g(d) / d` has absolute value at
-most `√x / √d`. -/
+/-- The coefficient of $`g(d)` in $`\sum_{d \le x} \lfloor x / d\rfloor g(d) - x \sum_d g(d) / d`
+has absolute value at most $`\sqrt{x} / \sqrt{d}`. -/
 private theorem abs_ite_natFloor_div_sub_mul_inv_le {x : ℝ} (hx : 0 ≤ x) (d : ℕ) :
     |(if d ∈ Ioc 0 ⌊x⌋₊ then ((⌊x⌋₊ / d : ℕ) : ℝ) else 0) - x * (d : ℝ)⁻¹| ≤ √x / √d := by
   rcases d.eq_zero_or_pos with rfl | hd
@@ -77,9 +82,10 @@ private theorem abs_ite_natFloor_div_sub_mul_inv_le {x : ℝ} (hx : 0 ≤ x) (d 
           mul_le_mul_of_nonneg_left hs (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
       _ = √x * d := by rw [mul_assoc, Real.mul_self_sqrt hd'.le]
 
-/-- **The mean value of a divisor sum.** If `∑_d ‖g(d)‖ / √d` converges, then for every real
-`x ≥ 0`,
-`‖∑_{1 ≤ t ≤ x} ∑_{d ∣ t} g(d) - x ∑_d g(d) / d‖ ≤ √x ∑_d ‖g(d)‖ / √d`. -/
+/-- *The mean value of a divisor sum.* If $`\sum_d \|g(d)\| / \sqrt{d}` converges, then for every
+real $`x \ge 0`,
+$`\|\sum_{1 \le t \le x} \sum_{d \mid t} g(d) - x \sum_d g(d) / d\| \le \sqrt{x} \sum_d \|g(d)\| / \sqrt{d}`.
+-/
 theorem norm_sum_Ioc_sum_divisors_sub_smul_tsum_le [CompleteSpace E] {g : ℕ → E}
     (hg : Summable fun d : ℕ ↦ ‖g d‖ / √d) {x : ℝ} (hx : 0 ≤ x) :
     ‖∑ t ∈ Ioc 0 ⌊x⌋₊, ∑ d ∈ t.divisors, g d - x • ∑' d : ℕ, (d : ℝ)⁻¹ • g d‖ ≤
@@ -104,8 +110,9 @@ theorem norm_sum_Ioc_sum_divisors_sub_smul_tsum_le [CompleteSpace E] {g : ℕ �
         mul_le_mul_of_nonneg_right (abs_ite_natFloor_div_sub_mul_inv_le hx d) (norm_nonneg _)
     _ = √x * (‖g d‖ / √d) := by ring
 
-/-- If `∑_d ‖g(d)‖ / √d` converges, then
-`∑_{1 ≤ t ≤ x} ∑_{d ∣ t} g(d) - x ∑_d g(d) / d = O(√x)` as `x → ∞`. -/
+/-- If $`\sum_d \|g(d)\| / \sqrt{d}` converges, then
+$`\sum_{1 \le t \le x} \sum_{d \mid t} g(d) - x \sum_d g(d) / d = O(\sqrt{x})` as $`x \to \infty`.
+-/
 theorem isBigO_sum_Ioc_sum_divisors_sub_smul_tsum [CompleteSpace E] {g : ℕ → E}
     (hg : Summable fun d : ℕ ↦ ‖g d‖ / √d) :
     (fun x : ℝ ↦ ∑ t ∈ Ioc 0 ⌊x⌋₊, ∑ d ∈ t.divisors, g d - x • ∑' d : ℕ, (d : ℝ)⁻¹ • g d)
@@ -115,9 +122,11 @@ theorem isBigO_sum_Ioc_sum_divisors_sub_smul_tsum [CompleteSpace E] {g : ℕ →
   rw [Real.norm_of_nonneg (Real.sqrt_nonneg x), mul_comm]
   exact norm_sum_Ioc_sum_divisors_sub_smul_tsum_le hg hx
 
-/-- **The mean value of a Dirichlet convolution with `ζ`.** For an arithmetic function `g` with
-real or complex values such that `∑_d ‖g(d)‖ / √d` converges, and every real `x ≥ 0`,
-`‖∑_{1 ≤ n ≤ x} (g * ζ)(n) - x ∑_d g(d) / d‖ ≤ √x ∑_d ‖g(d)‖ / √d`. -/
+/-- *The mean value of a Dirichlet convolution with $`\zeta`.* For an arithmetic function {lean}`g`
+with real or complex values such that $`\sum_d \|g(d)\| / \sqrt{d}` converges, and every real
+$`x \ge 0`,
+$`\left\|\sum_{1 \le n \le x} (g * \zeta)(n) - x \sum_d g(d) / d\right\| \le \sqrt{x} \sum_d \|g(d)\| / \sqrt{d}`.
+-/
 theorem norm_sum_Ioc_mul_zeta_sub_mul_tsum_le {𝕜 : Type*} [RCLike 𝕜] {g : ArithmeticFunction 𝕜}
     (hg : Summable fun d : ℕ ↦ ‖g d‖ / √d) {x : ℝ} (hx : 0 ≤ x) :
     ‖∑ n ∈ Ioc 0 ⌊x⌋₊, (g * ζ) n - x * ∑' d : ℕ, g d / d‖ ≤ √x * ∑' d : ℕ, ‖g d‖ / √d := by

@@ -8,72 +8,91 @@ module
 public import Mathlib.Data.Finset.Sort
 public import TauCeti.ModelTheory.Syntax
 import TauCeti.Order.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Substitution in first-order terms
 
-Mathlib's `FirstOrder.Language.Term.subst` replaces each variable of a term by a term. This file
-records its algebra: substituting variables for themselves is the identity, two substitutions
-compose to one, relabelling is the substitution of variables, and both relabelling and
-language maps commute with substitution. These are the term cases of the corresponding laws for
-substitution into formulas. Relabelling the right summand of the variables of a term over a sum
-commutes with substituting for the left summand. Relabelling along an injective map is injective,
-and a term is a relabelling along `g` exactly when its variables lie in the range of `g`; in
-particular every finite tuple of terms over a linear order `J` is the relabelling of terms in `k`
-bound positions along an increasing `k`-tuple of `J`, for instance along the increasing enumeration
-of the variables of the tuple. Reading
-the bound-variable slots `Fin k` of a term as natural numbers turns the shift `Term.liftAt` and the
-relabelling `BoundedFormula.relabelAux`, which `BoundedFormula.relabel` performs on terms, into
-relabellings.
-The inverse of Mathlib's `Term.constantsVarsEquivLeft`, which reads variables of a left summand as
-constants, commutes with substituting for and relabelling the bound-variable slots.
+Mathlib's {name}`FirstOrder.Language.Term.subst` replaces each variable of a term by a term. This
+file records its algebra: substituting variables for themselves is the identity, two substitutions
+compose to one, relabelling is the substitution of variables, and both relabelling and language maps
+commute with substitution. These are the term cases of the corresponding laws for substitution into
+formulas. Relabelling the right summand of the variables of a term over a sum commutes with
+substituting for the left summand. Relabelling along an injective map is injective, and a term is a
+relabelling along $`g` exactly when its variables lie in the range of $`g`; in particular every
+finite tuple of terms over a linear order $`J` is the relabelling of terms in $`k` bound positions
+along an increasing $`k`-tuple of $`J`, for instance along the increasing enumeration of the
+variables of the tuple. Reading the bound-variable slots {forward_lean}`Fin k` of a term as natural
+numbers turns the shift {name (full := FirstOrder.Language.Term.liftAt)}`Term.liftAt` and the
+relabelling
+{name (full := FirstOrder.Language.BoundedFormula.relabelAux)}`BoundedFormula.relabelAux`, which
+{name (full := FirstOrder.Language.BoundedFormula.relabel)}`BoundedFormula.relabel` performs on
+terms, into relabellings. The inverse of Mathlib's
+{name (full := FirstOrder.Language.Term.constantsVarsEquivLeft)}`Term.constantsVarsEquivLeft`, which
+reads variables of a left summand as constants, commutes with substituting for and relabelling the
+bound-variable slots.
 
 ## Main results
 
-* `FirstOrder.Language.Term.subst_var`: substituting each variable by itself.
-* `FirstOrder.Language.Term.subst_subst`: two substitutions compose to one.
-* `FirstOrder.Language.Term.varFinset_subst`: the variables of a substituted term.
-* `FirstOrder.Language.Term.subst_congr`: substitutions agreeing on the variables of a term agree
-  on the term.
-* `FirstOrder.Language.Term.relabel_eq_subst`: relabelling is substitution of variables.
-* `FirstOrder.Language.Term.relabel_subst`, `FirstOrder.Language.Term.subst_relabel`:
-  relabelling after and before a substitution.
-* `FirstOrder.Language.Term.relabel_sumMap_subst`: relabelling the right summand of the
+* {forward}`FirstOrder.Language.Term.subst_var`: substituting each variable by itself.
+* {forward}`FirstOrder.Language.Term.subst_subst`: two substitutions compose to one.
+* {forward}`FirstOrder.Language.Term.varFinset_subst`: the variables of a substituted term.
+* {forward}`FirstOrder.Language.Term.subst_congr`: substitutions agreeing on the variables of a term
+  agree on the term.
+* {forward}`FirstOrder.Language.Term.relabel_eq_subst`: relabelling is substitution of variables.
+* {forward}`FirstOrder.Language.Term.relabel_subst`,
+  {forward}`FirstOrder.Language.Term.subst_relabel`: relabelling after and before a substitution.
+* {forward}`FirstOrder.Language.Term.relabel_sumMap_subst`: relabelling the right summand of the
   variables commutes with substituting for the left summand.
-* `FirstOrder.Language.Term.liftSubst`, `FirstOrder.Language.Term.liftSubst_castSucc`,
-  `FirstOrder.Language.Term.liftSubst_last`, `FirstOrder.Language.Term.liftSubst_var`:
-  lifting a bound-variable substitution past a binder.
-* `FirstOrder.Language.Term.liftAt_self`, `FirstOrder.Language.Term.liftAt_one_self`,
-  `FirstOrder.Language.Term.exists_liftAt_self_var_inr_iff`,
-  `FirstOrder.Language.Term.exists_liftAt_func_iff`,
-  `FirstOrder.Language.Term.subst_liftAt`,
-  `FirstOrder.Language.Term.subst_liftAt_one_self_liftSubst`:
-  expressing `Term.liftAt` at the boundary as relabelling, characterizing its image on variables
-  and function applications, and commuting it with substitution.
-* `FirstOrder.Language.Term.subst_sumElim_var_eq_relabel`: substituting variables for the left
-  summand of the variables is relabelling it.
-* `FirstOrder.Language.Term.relabel_injective`: relabelling along an injective map is injective.
-* `FirstOrder.Language.Term.exists_relabel_eq_iff`: the relabellings along `g` are the terms whose
-  variables lie in the range of `g`; `FirstOrder.Language.Term.exists_relabel_var_iff` and
-  `FirstOrder.Language.Term.exists_relabel_func_iff` give the `[DecidableEq]`-free variable and
-  function-application characterizations.
-* `FirstOrder.Language.Term.exists_forall_relabel_eq`: every finite tuple of terms over a linear
-  order is presented along an increasing tuple; `exists_forall_relabel_eq_orderEmbOfFin` presents
-  it along the increasing enumeration of its variables.
-* `FirstOrder.Language.Term.exists_trans_eq_orderEmbOfFin`: the increasing enumeration of the
-  variables of a tuple of terms factors through every increasing tuple along which it is presented.
-* `FirstOrder.Language.BoundedFormula.relabelAux_inl`: `BoundedFormula.relabelAux` on a free
-  variable.
-* `FirstOrder.Language.Term.relabel_subst_eq_subst_relabel`: in a term under bound positions,
-  substitution commutes with relabelling along `BoundedFormula.relabelAux` when the two agree on
-  each variable.
-* `FirstOrder.Language.Term.relabel_val_liftAt`, `FirstOrder.Language.Term.relabel_val_relabelAux`:
-  reading bound-variable slots `Fin k` as numbers turns the shift `Term.liftAt` and the
-  relabelling `BoundedFormula.relabelAux` into relabellings of terms over `α ⊕ ℕ`.
-* `FirstOrder.Language.Term.constantsVarsEquivLeft_symm_subst`,
-  `FirstOrder.Language.Term.constantsVarsEquivLeft_symm_relabel`: restoring constants commutes
-  with substituting for and relabelling the bound-variable slots.
-* `FirstOrder.Language.LHom.onTerm_subst`: language maps commute with substitution.
+* {forward}`FirstOrder.Language.Term.liftSubst`,
+  {forward}`FirstOrder.Language.Term.liftSubst_castSucc`,
+  {forward}`FirstOrder.Language.Term.liftSubst_last`,
+  {forward}`FirstOrder.Language.Term.liftSubst_var`: lifting a bound-variable substitution past a
+  binder.
+* {forward}`FirstOrder.Language.Term.liftAt_self`,
+  {forward}`FirstOrder.Language.Term.liftAt_one_self`,
+  {forward}`FirstOrder.Language.Term.exists_liftAt_self_var_inr_iff`,
+  {forward}`FirstOrder.Language.Term.exists_liftAt_func_iff`,
+  {forward}`FirstOrder.Language.Term.subst_liftAt`,
+  {forward}`FirstOrder.Language.Term.subst_liftAt_one_self_liftSubst`: expressing
+  {name (full := FirstOrder.Language.Term.liftAt)}`Term.liftAt` at the boundary as relabelling,
+  characterizing its image on variables and function applications, and commuting it with
+  substitution.
+* {forward}`FirstOrder.Language.Term.subst_sumElim_var_eq_relabel`: substituting variables for the
+  left summand of the variables is relabelling it.
+* {forward}`FirstOrder.Language.Term.relabel_injective`: relabelling along an injective map is
+  injective.
+* {forward}`FirstOrder.Language.Term.exists_relabel_eq_iff`: the relabellings along $`g` are the
+  terms whose variables lie in the range of $`g`;
+  {forward}`FirstOrder.Language.Term.exists_relabel_var_iff` and
+  {forward}`FirstOrder.Language.Term.exists_relabel_func_iff` give the {lean}`[DecidableEq]`-free
+  variable and function-application characterizations.
+* {forward}`FirstOrder.Language.Term.exists_forall_relabel_eq`: every finite tuple of terms over a
+  linear order is presented along an increasing tuple;
+  {forward (full := FirstOrder.Language.Term.exists_forall_relabel_eq_orderEmbOfFin)}`exists_forall_relabel_eq_orderEmbOfFin`
+  presents it along the increasing enumeration of its variables.
+* {forward}`FirstOrder.Language.Term.exists_trans_eq_orderEmbOfFin`: the increasing enumeration of
+  the variables of a tuple of terms factors through every increasing tuple along which it is
+  presented.
+* {forward}`FirstOrder.Language.BoundedFormula.relabelAux_inl`:
+  {name (full := FirstOrder.Language.BoundedFormula.relabelAux)}`BoundedFormula.relabelAux` on a
+  free variable.
+* {forward}`FirstOrder.Language.Term.relabel_subst_eq_subst_relabel`: in a term under bound
+  positions, substitution commutes with relabelling along
+  {name (full := FirstOrder.Language.BoundedFormula.relabelAux)}`BoundedFormula.relabelAux` when the
+  two agree on each variable.
+* {forward}`FirstOrder.Language.Term.relabel_val_liftAt`,
+  {forward}`FirstOrder.Language.Term.relabel_val_relabelAux`: reading bound-variable slots
+  {forward_lean}`Fin k` as numbers turns the shift
+  {name (full := FirstOrder.Language.Term.liftAt)}`Term.liftAt` and the relabelling
+  {name (full := FirstOrder.Language.BoundedFormula.relabelAux)}`BoundedFormula.relabelAux` into
+  relabellings of terms over $`\alpha \oplus \mathbb{N}`.
+* {forward}`FirstOrder.Language.Term.constantsVarsEquivLeft_symm_subst`,
+  {forward}`FirstOrder.Language.Term.constantsVarsEquivLeft_symm_relabel`: restoring constants
+  commutes with substituting for and relabelling the bound-variable slots.
+* {forward}`FirstOrder.Language.LHom.onTerm_subst`: language maps commute with substitution.
 -/
 
 public section
@@ -84,8 +103,8 @@ namespace FirstOrder.Language
 
 variable {L : Language.{u, v}} {α : Type uα} {β : Type uβ} {γ : Type uγ}
 
-/-- `BoundedFormula.relabelAux` sends a free variable `x` where `g` sends it, with the old bound
-positions placed after the new ones. -/
+/-- {name}`BoundedFormula.relabelAux` sends a free variable {lean}`x` where {lean}`g` sends it, with
+the old bound positions placed after the new ones. -/
 @[simp]
 theorem BoundedFormula.relabelAux_inl {n : ℕ} (g : α → β ⊕ Fin n) (k : ℕ) (x : α) :
     BoundedFormula.relabelAux g k (Sum.inl x) = Sum.map id (Fin.castAdd k) (g x) := by
@@ -151,8 +170,8 @@ theorem subst_relabel (t : L.Term α) (f : α → β) (g : β → L.Term γ) :
   | var => rfl
   | func F ts ih => simp [ih]
 
-/-- Relabelling the right summand of the variables commutes with substituting terms over `β` for
-the left summand and keeping the right summand. -/
+/-- Relabelling the right summand of the variables commutes with substituting terms over {lean}`β`
+for the left summand and keeping the right summand. -/
 theorem relabel_sumMap_subst {δ : Type*} (f : α → L.Term β) (g : γ → δ)
     (t : L.Term (α ⊕ γ)) :
     (t.subst (Sum.elim (relabel Sum.inl ∘ f) (var ∘ Sum.inr))).relabel (Sum.map id g) =
@@ -162,8 +181,8 @@ theorem relabel_sumMap_subst {δ : Type*} (f : α → L.Term β) (g : γ → δ)
   funext x
   rcases x with a | i <;> simp [Function.comp_def]
 
-/-- Substituting, for each variable `a` of the left summand, the variable `f a` moved to the left
-summand, and keeping the right summand, is relabelling the left summand along `f`. -/
+/-- Substituting, for each variable $`a` of the left summand, the variable $`f(a)` moved to the left
+summand, and keeping the right summand, is relabelling the left summand along {lean}`f`. -/
 theorem subst_sumElim_var_eq_relabel (f : α → β) (t : L.Term (α ⊕ γ)) :
     t.subst (Sum.elim (relabel Sum.inl ∘ fun a => var (f a)) (var ∘ Sum.inr)) =
       t.relabel (Sum.map f id) := by
@@ -174,8 +193,8 @@ theorem subst_sumElim_var_eq_relabel (f : α → β) (t : L.Term (α ⊕ γ)) :
   -- and `relabel` on a variable.
   rcases x with a | i <;> rfl
 
-/-- Reading bound-variable slots as numbers after `Term.liftAt n' m` raises the numbers `≥ m` by
-`n'`. -/
+/-- Reading bound-variable slots as numbers after {lean}`Term.liftAt n' m` raises the numbers
+$`\ge m` by {lean}`n'`. -/
 theorem relabel_val_liftAt {k : ℕ} (n' m : ℕ) (t : L.Term (α ⊕ Fin k)) :
     (t.liftAt n' m).relabel (Sum.map id Fin.val) =
       (t.relabel (Sum.map id Fin.val)).relabel
@@ -188,10 +207,10 @@ theorem relabel_val_liftAt {k : ℕ} (n' m : ℕ) (t : L.Term (α ⊕ Fin k)) :
   · simp only [Function.comp_apply, Sum.map_inr]
     split_ifs <;> simp
 
-/-- Reading bound-variable slots as numbers after `BoundedFormula.relabelAux g k` sends a free
-variable `a` to `g a` with its slot, if any, read as a number: to the free variable `b` when
-`g a = Sum.inl b`, and to the number `i` when `g a = Sum.inr i`. It sends the slot `j` to the
-number `n + j`. -/
+/-- Reading bound-variable slots as numbers after {lean}`BoundedFormula.relabelAux g k` sends a free
+variable $`a` to $`g(a)` with its slot, if any, read as a number: to the free variable $`b` when
+$`g(a) = \operatorname{inl}(b)`, and to the number $`i` when $`g(a) = \operatorname{inr}(i)`.
+It sends the slot $`j` to the number $`n + j`. -/
 theorem relabel_val_relabelAux {n k : ℕ} (g : α → β ⊕ Fin n) (t : L.Term (α ⊕ Fin k)) :
     (t.relabel (BoundedFormula.relabelAux g k)).relabel (Sum.map id Fin.val) =
       (t.relabel (Sum.map id Fin.val)).relabel
@@ -203,10 +222,12 @@ theorem relabel_val_relabelAux {n k : ℕ} (g : α → β ⊕ Fin n) (t : L.Term
   · rcases h : g a with b | j <;> simp [BoundedFormula.relabelAux, h]
   · simp [BoundedFormula.relabelAux]
 
-/-- In a term under `k` bound positions, substituting `F` for the free variables and then
-relabelling along `BoundedFormula.relabelAux g k` is relabelling along
-`BoundedFormula.relabelAux g' k` and then substituting `F'`, provided the two agree on each
-variable. This is the term step of `BoundedFormula.relabel_subst_eq_subst_relabel`. -/
+/-- In a term under {lean}`k` bound positions, substituting {lean}`F` for the free variables and
+then relabelling along {lean}`BoundedFormula.relabelAux g k` is relabelling along
+{lean}`BoundedFormula.relabelAux g' k` and then substituting {lean}`F'`, provided the two agree on
+each variable. This is the term step of
+{name (scope := "TauCeti.ModelTheory.Substitution")}`FirstOrder.Language.BoundedFormula.relabel_subst_eq_subst_relabel`.
+-/
 theorem relabel_subst_eq_subst_relabel {δ ε γ' : Type*} {m : ℕ} (F : γ → L.Term δ)
     (g : δ → ε ⊕ Fin m) (g' : γ → γ' ⊕ Fin m) (F' : γ' → L.Term ε)
     (h : ∀ c, (F c).relabel g =
@@ -274,8 +295,8 @@ theorem relabel_injective {g : α → β} (hg : Function.Injective g) :
       cases hf
       exact congrArg (func f) (funext fun i ↦ ih i (congrFun (eq_of_heq hts) i))
 
-/-- A term is a relabelling along `g` exactly when all of its variables lie in the range of
-`g`. -/
+/-- A term is a relabelling along {lean}`g` exactly when all of its variables lie in the range of
+{lean}`g`. -/
 theorem exists_relabel_eq_iff [DecidableEq β] {g : α → β} {t : L.Term β} :
     (∃ s : L.Term α, s.relabel g = t) ↔ ∀ b ∈ t.varFinset, b ∈ Set.range g := by
   constructor
@@ -297,7 +318,8 @@ theorem exists_relabel_eq_iff [DecidableEq β] {g : α → β} {t : L.Term β} :
         exact ⟨i, hb⟩
       exact ⟨func f s, by simp [hs]⟩
 
-/-- A variable `var b` is a relabelling along `g` exactly when `b` lies in the range of `g`. -/
+/-- A variable {lean}`var b` is a relabelling along {lean}`g` exactly when {lean}`b` lies in the
+range of {lean}`g`. -/
 theorem exists_relabel_var_iff {g : α → β} {b : β} :
     (∃ s : L.Term α, s.relabel g = var b) ↔ b ∈ Set.range g := by
   constructor
@@ -308,8 +330,8 @@ theorem exists_relabel_var_iff {g : α → β} {b : β} :
   · rintro ⟨a, rfl⟩
     exact ⟨var a, rfl⟩
 
-/-- A function application `func f ts` is a relabelling along `g` exactly when each argument
-`ts i` is a relabelling along `g`. -/
+/-- A function application {lean}`func f ts` is a relabelling along {lean}`g` exactly when each
+argument $`\operatorname{ts}(i)` is a relabelling along {lean}`g`. -/
 theorem exists_relabel_func_iff {g : α → β} {l : ℕ} (f : L.Functions l)
     (ts : Fin l → L.Term β) :
     (∃ s : L.Term α, s.relabel g = func f ts) ↔
@@ -330,8 +352,8 @@ section Presentation
 
 variable {J : Type*} [LinearOrder J] {n : ℕ}
 
-/-- A finite tuple `ts` of terms over a linear order `J` is the relabelling of terms in bound
-positions along the increasing enumeration of the variables of `ts`. -/
+/-- A finite tuple {lean}`ts` of terms over a linear order {lean}`J` is the relabelling of terms in
+bound positions along the increasing enumeration of the variables of {lean}`ts`. -/
 theorem exists_forall_relabel_eq_orderEmbOfFin (ts : Fin n → L.Term J) :
     ∃ σ : Fin n → L.Term (Empty ⊕ Fin (Finset.univ.biUnion fun i ↦ (ts i).varFinset).card),
       ∀ i, (σ i).relabel
@@ -347,16 +369,16 @@ theorem exists_forall_relabel_eq_orderEmbOfFin (ts : Fin n → L.Term J) :
     exact ⟨Sum.inr l, hl⟩
   exact ⟨σ, hσ⟩
 
-/-- **Presentations.** Every finite tuple of terms over a linear order `J` is the relabelling of a
-tuple of terms in `k` bound positions along an increasing `k`-tuple of `J`. -/
+/-- *Presentations.* Every finite tuple of terms over a linear order {lean}`J` is the relabelling of
+a tuple of terms in $`k` bound positions along an increasing $`k`-tuple of {lean}`J`. -/
 theorem exists_forall_relabel_eq (ts : Fin n → L.Term J) :
     ∃ (k : ℕ) (u : Fin k ↪o J) (σ : Fin n → L.Term (Empty ⊕ Fin k)),
       ∀ i, (σ i).relabel (Sum.elim Empty.elim u) = ts i :=
   let ⟨σ, hσ⟩ := exists_forall_relabel_eq_orderEmbOfFin ts
   ⟨_, _, σ, hσ⟩
 
-/-- The increasing enumeration of the variables of `ts` factors through every increasing tuple
-along which `ts` is presented. -/
+/-- The increasing enumeration of the variables of {lean}`ts` factors through every increasing tuple
+along which {lean}`ts` is presented. -/
 theorem exists_trans_eq_orderEmbOfFin {ts : Fin n → L.Term J} {k : ℕ} {u : Fin k ↪o J}
     {σ : Fin n → L.Term (Empty ⊕ Fin k)}
     (hσ : ∀ i, (σ i).relabel (Sum.elim Empty.elim u) = ts i) :
@@ -372,8 +394,8 @@ theorem exists_trans_eq_orderEmbOfFin {ts : Fin n → L.Term J} {k : ℕ} {u : F
 
 end Presentation
 
-/-- Lift a substitution for bound positions past a quantifier: each substituted term has its
-bound positions shifted by `Fin.castSucc`, and the newly quantified position goes to the new last
+/-- Lift a substitution for bound positions past a quantifier: each substituted term has its bound
+positions shifted by {name}`Fin.castSucc`, and the newly quantified position goes to the new last
 position. -/
 def liftSubst {m k : ℕ} (σ : Fin m → L.Term (α ⊕ Fin k)) :
     Fin (m + 1) → L.Term (α ⊕ Fin (k + 1)) :=
@@ -400,8 +422,8 @@ theorem liftSubst_var {m : ℕ} :
   simpa [liftSubst, Fin.init_def] using
     Fin.snoc_init_self (fun i : Fin (m + 1) => (var (Sum.inr i) : L.Term (α ⊕ Fin (m + 1))))
 
-/-- Lifting a term over `α ⊕ Fin n` by `k` at position `n` is relabelling its bound positions
-along `Fin.castAdd k`. -/
+/-- Lifting a term over {lean}`α ⊕ Fin n` by {lean}`k` at position {lean}`n` is relabelling its
+bound positions along {lean}`Fin.castAdd k`. -/
 theorem liftAt_self {n : ℕ} (k : ℕ) (t : L.Term (α ⊕ Fin n)) :
     t.liftAt k n = t.relabel (Sum.map id (Fin.castAdd k)) := by
   rw [liftAt]
@@ -409,16 +431,16 @@ theorem liftAt_self {n : ℕ} (k : ℕ) (t : L.Term (α ⊕ Fin n)) :
   funext x
   rcases x with a | i <;> simp
 
-/-- Lifting a term over `α ⊕ Fin n` by `1` at position `n` is relabelling its bound positions
-along `Fin.castSucc`. -/
+/-- Lifting a term over {lean}`α ⊕ Fin n` by $`1` at position {lean}`n` is relabelling its bound
+positions along {name}`Fin.castSucc`. -/
 theorem liftAt_one_self {n : ℕ} (t : L.Term (α ⊕ Fin n)) :
     t.liftAt 1 n = t.relabel (Sum.map id Fin.castSucc) := by
   have h : (Fin.castAdd 1 : Fin n → Fin (n + 1)) = Fin.castSucc :=
     funext fun i => Fin.ext (by simp)
   rw [liftAt_self, h]
 
-/-- A bound variable `var (Sum.inr i)` is in the image of `Term.liftAt k n` exactly when
-`i.val < n`. -/
+/-- A bound variable {lean}`var (Sum.inr i)` is in the image of {lean}`Term.liftAt k n` exactly when
+{lean}`i.val < n`. -/
 theorem exists_liftAt_self_var_inr_iff {n k : ℕ} (i : Fin (n + k)) :
     (∃ t : L.Term (α ⊕ Fin n), t.liftAt k n = var (Sum.inr i)) ↔ i.val < n := by
   simp only [liftAt_self, exists_relabel_var_iff]
@@ -430,23 +452,24 @@ theorem exists_liftAt_self_var_inr_iff {n k : ℕ} (i : Fin (n + k)) :
   · intro hlt
     exact ⟨Sum.inr ⟨i.val, hlt⟩, by simp⟩
 
-/-- A function application `func f ts` is in the image of `Term.liftAt n' m` exactly when each
-argument `ts i` is. -/
+/-- A function application {lean}`func f ts` is in the image of {lean}`Term.liftAt n' m` exactly
+when each argument $`\operatorname{ts}(i)` is. -/
 theorem exists_liftAt_func_iff {n n' m l : ℕ} (f : L.Functions l)
     (ts : Fin l → L.Term (α ⊕ Fin (n + n'))) :
     (∃ t : L.Term (α ⊕ Fin n), t.liftAt n' m = func f ts) ↔
       ∀ i : Fin l, ∃ t : L.Term (α ⊕ Fin n), t.liftAt n' m = ts i := by
   simpa only [liftAt] using exists_relabel_func_iff f ts
 
-/-- Substituting terms over `β` for the free variables and keeping the bound positions commutes
-with `Term.liftAt`. -/
+/-- Substituting terms over {lean}`β` for the free variables and keeping the bound positions
+commutes with {name}`Term.liftAt`. -/
 theorem subst_liftAt {n : ℕ} (n' m : ℕ) (f : α → L.Term β) (t : L.Term (α ⊕ Fin n)) :
     (t.liftAt n' m).subst (Sum.elim (relabel Sum.inl ∘ f) (var ∘ Sum.inr)) =
       (t.subst (Sum.elim (relabel Sum.inl ∘ f) (var ∘ Sum.inr))).liftAt n' m := by
   rw [liftAt, liftAt, relabel_sumMap_subst]
 
-/-- Substituting a lifted bound substitution `liftSubst σ` into `t.liftAt 1 m` is the same as
-substituting `σ` into `t` and lifting the result by `1` at position `k`. -/
+/-- Substituting a lifted bound substitution {lean}`liftSubst σ` into {lean}`t.liftAt 1 m` is the
+same as substituting {lean}`σ` into {lean}`t` and lifting the result by $`1` at position {lean}`k`.
+-/
 theorem subst_liftAt_one_self_liftSubst {m k : ℕ} (σ : Fin m → L.Term (α ⊕ Fin k))
     (t : L.Term (α ⊕ Fin m)) :
     (t.liftAt 1 m).subst (Sum.elim (var ∘ Sum.inl) (liftSubst σ)) =

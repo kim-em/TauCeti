@@ -13,57 +13,63 @@ import Mathlib.Analysis.SpecialFunctions.Log.Summable
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Analysis.Analytic.OfScalars
 import TauCeti.Analysis.SpecialFunctions.Pow.EulerFactor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The analytic Euler product of an ideal arithmetic function
 
-`TauCeti.EulerProductData.normCoeff_eq_eulerProduct` identifies the norm coefficients of bundled
-Euler-product data with a formal Euler product, coefficient by coefficient. This file supplies the
-analytic statement it does not: where the Dirichlet series indexed by the nonzero ideals converges
-absolutely, the infinite product of the local Euler factors converges, in the unrestricted sense
-of `HasProd` over the height-one primes, to the `LSeries` of the norm coefficients.
+{name}`TauCeti.EulerProductData.normCoeff_eq_eulerProduct` identifies the norm coefficients of
+bundled Euler-product data with a formal Euler product, coefficient by coefficient. This file
+supplies the analytic statement it does not: where the Dirichlet series indexed by the nonzero
+ideals converges absolutely, the infinite product of the local Euler factors converges, in the
+unrestricted sense of {name}`HasProd` over the height-one primes, to the {name}`LSeries` of the norm
+coefficients.
 
-The local factor at a height-one prime `P` is the `LSeries` of the canonical local arithmetic
-factor, equivalently the prime-power Dirichlet series `∑' e, f (P ^ e) / N(P ^ e) ^ s`. For a
+The local factor at a height-one prime $`P` is the {name}`LSeries` of the canonical local arithmetic
+factor, equivalently the prime-power Dirichlet series $`\sum'_{e} f(P^e) / N(P^e)^s`. For a
 completely multiplicative weight that series is geometric, and the factor takes the familiar
-closed form `(1 - χ(P) N(P) ^ (-s))⁻¹`; specializing to the trivial weight gives the Euler
+closed form $`(1 - \chi(P) N(P)^{-s})^{-1}`; specializing to the trivial weight gives the Euler
 product of the Dedekind zeta function.
 
 ## Main definitions
 
-* `TauCeti.EulerProductData.eulerFactor`: the local Euler factor at a height-one prime.
+* {forward}`TauCeti.EulerProductData.eulerFactor`: the local Euler factor at a height-one prime.
 
 ## Main results
 
-* `TauCeti.EulerProductData.hasProd_eulerFactor`: the **analytic Euler product**, when the
-  ideal-indexed Dirichlet series converges absolutely at `s`.
-* `TauCeti.EulerProductData.norm_absNorm_cpow_neg_le_radius_localPowerSeries`: a lower bound for
-  the convergence radius of a local power series from absolute convergence at a real point.
-* `TauCeti.EulerProductData.abscissaOfAbsConv_localArithmeticFactor_le_of_zeroFree`: a zero-free
-  disk of the local power series bounds the abscissa of absolute convergence of the local factor.
-* `TauCeti.MultiplicativeIdealWeight.hasProd_eulerFactor`: the same product, with the local factors
-  in the closed geometric form available for a completely multiplicative weight.
-* `TauCeti.MultiplicativeIdealWeight.LSeries_ne_zero_of_summable_idealTerm`: the `L`-series is
-  **nonzero** wherever the ideal-indexed series converges absolutely.
-* `TauCeti.dedekindZeta_eulerProduct_hasProd`: the **Euler product of the Dedekind zeta
-  function**, valid on `Re s > 1`.
-* `TauCeti.dedekindZeta_ne_zero_of_one_lt_re`: the Dedekind zeta function is **nonzero** on
-  `Re s > 1`.
-* `IsDedekindDomain.HeightOneSpectrum.one_lt_norm_absNorm_cpow` and
-  `IsDedekindDomain.HeightOneSpectrum.absNorm_cpow_sub_one_ne_zero`: analytic bounds for the
-  complex powers of prime-ideal norms on the right half-plane.
-* `IsDedekindDomain.HeightOneSpectrum.logDeriv_one_sub_absNorm_cpow_neg`: the logarithmic
+* {forward}`TauCeti.EulerProductData.hasProd_eulerFactor`: the *analytic Euler product*, when the
+  ideal-indexed Dirichlet series converges absolutely at $`s`.
+* {forward}`TauCeti.EulerProductData.norm_absNorm_cpow_neg_le_radius_localPowerSeries`: a lower
+  bound for the convergence radius of a local power series from absolute convergence at a real
+  point.
+* {forward}`TauCeti.EulerProductData.abscissaOfAbsConv_localArithmeticFactor_le_of_zeroFree`: a
+  zero-free disk of the local power series bounds the abscissa of absolute convergence of the local
+  factor.
+* {forward}`TauCeti.MultiplicativeIdealWeight.hasProd_eulerFactor`: the same product, with the local
+  factors in the closed geometric form available for a completely multiplicative weight.
+* {forward}`TauCeti.MultiplicativeIdealWeight.LSeries_ne_zero_of_summable_idealTerm`: the
+  $`L`-series is *nonzero* wherever the ideal-indexed series converges absolutely.
+* {forward}`TauCeti.dedekindZeta_eulerProduct_hasProd`: the *Euler product of the Dedekind zeta
+  function*, valid on $`\operatorname{Re} s > 1`.
+* {forward}`TauCeti.dedekindZeta_ne_zero_of_one_lt_re`: the Dedekind zeta function is *nonzero* on
+  $`\operatorname{Re} s > 1`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.one_lt_norm_absNorm_cpow` and
+  {forward}`IsDedekindDomain.HeightOneSpectrum.absNorm_cpow_sub_one_ne_zero`: analytic bounds for
+  the complex powers of prime-ideal norms on the right half-plane.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.logDeriv_one_sub_absNorm_cpow_neg`: the logarithmic
   derivative of a deleted Euler factor.
 
-The nonvanishing is pointwise, at each `s` where the ideal-indexed series converges absolutely, and
+The nonvanishing is pointwise, at each $`s` where the ideal-indexed series converges absolutely, and
 nothing is claimed off that region. It is not a formality: an unconditionally convergent product of
 nonzero factors may still vanish.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII.
-* Mathlib's `EulerProduct` API, whose `Nat.Primes`-indexed statements this file mirrors for the
-  height-one primes of a number field.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII.
+* Mathlib's Euler product API, whose {name}`Nat.Primes`-indexed statements this file mirrors for
+  the height-one primes of a number field.
 -/
 
 public section
@@ -75,26 +81,27 @@ namespace IsDedekindDomain.HeightOneSpectrum
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- On `Re s > 0`, `N(𝔭) ^ s` lies outside the closed unit disc. -/
+/-- On $`\operatorname{Re} s > 0`, $`N(\mathfrak{p})^s` lies outside the closed unit disc. -/
 theorem one_lt_norm_absNorm_cpow (P : HeightOneSpectrum (𝓞 K)) {s : ℂ}
     (hs : 0 < s.re) : 1 < ‖(Ideal.absNorm P.asIdeal : ℂ) ^ s‖ := by
   have hP := NumberField.HeightOneSpectrum.one_lt_absNorm P
   rw [Complex.norm_natCast_cpow_of_pos (by omega)]
   exact Real.one_lt_rpow (by exact_mod_cast hP) hs
 
-/-- The parameter `N(𝔭) ^ (-s)` strictly decreases in norm as `Re s` increases. -/
+/-- The parameter $`N(\mathfrak{p})^{-s}` strictly decreases in norm as $`\operatorname{Re} s`
+increases. -/
 theorem norm_absNorm_cpow_neg_lt (P : HeightOneSpectrum (𝓞 K)) {s t : ℂ} (h : s.re < t.re) :
     ‖(Ideal.absNorm P.asIdeal : ℂ) ^ (-t)‖ < ‖(Ideal.absNorm P.asIdeal : ℂ) ^ (-s)‖ := by
   have hP := NumberField.HeightOneSpectrum.one_lt_absNorm P
   rw [Complex.norm_natCast_cpow_of_pos (by omega), Complex.norm_natCast_cpow_of_pos (by omega)]
   exact Real.rpow_lt_rpow_of_exponent_lt (by exact_mod_cast hP) (by simpa using h)
 
-/-- On `Re s > 0`, `N(𝔭) ^ s - 1` is nonzero. -/
+/-- On $`\operatorname{Re} s > 0`, $`N(\mathfrak{p})^s - 1` is nonzero. -/
 theorem absNorm_cpow_sub_one_ne_zero (P : HeightOneSpectrum (𝓞 K)) {s : ℂ}
     (hs : 0 < s.re) : (Ideal.absNorm P.asIdeal : ℂ) ^ s - 1 ≠ 0 := fun h ↦ by
   simpa [sub_eq_zero.mp h] using P.one_lt_norm_absNorm_cpow hs
 
-/-- The logarithmic derivative of a deleted Euler factor `1 - N(𝔭) ^ (-s)`. -/
+/-- The logarithmic derivative of a deleted Euler factor $`1 - N(\mathfrak{p})^{-s}`. -/
 theorem logDeriv_one_sub_absNorm_cpow_neg (P : HeightOneSpectrum (𝓞 K)) {s : ℂ} :
     logDeriv (fun z : ℂ ↦ 1 - (Ideal.absNorm P.asIdeal : ℂ) ^ (-z)) s =
       Complex.log (Ideal.absNorm P.asIdeal) / ((Ideal.absNorm P.asIdeal : ℂ) ^ s - 1) := by
@@ -116,16 +123,17 @@ variable (D : EulerProductData K) {s : ℂ}
 
 /-! ### The local Euler factor -/
 
-/-- The **local Euler factor** of `D` at a height-one prime `P`, evaluated at `s`. -/
+/-- The *local Euler factor* of {lean}`D` at a height-one prime {lean}`P`, evaluated at {lean}`s`.
+-/
 noncomputable def eulerFactor (D : EulerProductData K) (P : HeightOneSpectrum (𝓞 K)) (s : ℂ) : ℂ :=
   LSeries (D.localArithmeticFactor P) s
 
-/-- The local Euler factor is the `LSeries` of the canonical local arithmetic factor. -/
+/-- The local Euler factor is the {name}`LSeries` of the canonical local arithmetic factor. -/
 theorem eulerFactor_def (D : EulerProductData K) (P : HeightOneSpectrum (𝓞 K)) (s : ℂ) :
     D.eulerFactor P s = LSeries (D.localArithmeticFactor P) s := by
   rw [eulerFactor]
 
-/-- The local Euler factor is the Dirichlet series over the powers of `P`. -/
+/-- The local Euler factor is the Dirichlet series over the powers of {lean}`P`. -/
 theorem eulerFactor_eq_tsum (D : EulerProductData K) (P : HeightOneSpectrum (𝓞 K)) (s : ℂ) :
     D.eulerFactor P s =
       ∑' e : ℕ, idealTerm K D.toIdealArithmeticFunction s
@@ -152,8 +160,8 @@ variable {f : IdealArithmeticFunction K} {s : ℂ}
 
 /-! ### Restriction to a set of primes, analytically -/
 
-/-- The ideal terms of a restriction of `f` are the ideal terms of `f`, cut off outside the ideals
-supported on the prescribed set of primes. -/
+/-- The ideal terms of a restriction of {lean}`f` are the ideal terms of {lean}`f`, cut off outside
+the ideals supported on the prescribed set of primes. -/
 theorem idealTerm_supportedPart (f : IdealArithmeticFunction K)
     (S : Set (HeightOneSpectrum (𝓞 K))) (s : ℂ) :
     idealTerm K (supportedPart f S) s =
@@ -182,22 +190,23 @@ theorem summable_idealTerm_supportedPart (hs : Summable (idealTerm K f s))
   exact hs.indicator _
 
 /-- Absolute convergence of the ideal-indexed Dirichlet series makes every local Euler factor an
-absolutely convergent `LSeries`. -/
+absolutely convergent {name}`LSeries`. -/
 theorem LSeriesSummable_localArithmeticFactor (hs : Summable (idealTerm K f s))
     (P : HeightOneSpectrum (𝓞 K)) :
     LSeriesSummable (localArithmeticFactor f P) s := by
   rw [← normCoeff_supportedPart_singleton f P]
   exact LSeriesSummable_normCoeff K (summable_idealTerm_supportedPart hs _)
 
-/-- The norm coefficients of the restriction of `f` to no primes are Mathlib's Kronecker delta. -/
+/-- The norm coefficients of the restriction of {lean}`f` to no primes are Mathlib's Kronecker
+delta. -/
 theorem coe_normCoeff_supportedPart_empty (hf : f 1 = 1) :
     ⇑(normCoeff K (supportedPart f (∅ : Set (HeightOneSpectrum (𝓞 K))))) = LSeries.delta := by
   rw [supportedPart_empty, hf, one_smul, normCoeff_delta]
   funext n
   simp [ArithmeticFunction.one_apply, LSeries.delta]
 
-/-- An ideal term at a power of `P` is the corresponding coefficient times the matching power of
-`N(P) ^ (-s)`. -/
+/-- An ideal term at a power of {lean}`P` is the corresponding coefficient times the matching power
+of $`N(P)^{-s}`. -/
 theorem idealTerm_primeIdealPow_eq_mul_cpow_neg (f : IdealArithmeticFunction K)
     (P : HeightOneSpectrum (𝓞 K)) (s : ℂ) (e : ℕ) :
     idealTerm K f s (P.primeIdealPow e) =
@@ -206,9 +215,9 @@ theorem idealTerm_primeIdealPow_eq_mul_cpow_neg (f : IdealArithmeticFunction K)
     ← Complex.natCast_cpow_natCast_mul, Complex.cpow_nat_mul, Complex.cpow_neg]
   ring
 
-/-- The Dirichlet series of the local arithmetic factor at `P` converges absolutely at `s` exactly
-when the series over the prime powers of `P` is summable: the local factor vanishes away from the
-powers of `N(P)`, and its term at `N(P) ^ e` is the ideal term at `P ^ e`. -/
+/-- The Dirichlet series of the local arithmetic factor at {lean}`P` converges absolutely at
+{lean}`s` exactly when the series over the prime powers of {lean}`P` is summable: the local factor
+vanishes away from the powers of $`N(P)`, and its term at $`N(P)^e` is the ideal term at $`P^e`. -/
 theorem LSeriesSummable_localArithmeticFactor_iff_summable_idealTerm_primeIdealPow
     (f : IdealArithmeticFunction K) (P : HeightOneSpectrum (𝓞 K)) {s : ℂ} :
     LSeriesSummable (localArithmeticFactor f P) s ↔
@@ -222,8 +231,8 @@ theorem LSeriesSummable_localArithmeticFactor_iff_summable_idealTerm_primeIdealP
   · rw [LSeries.term_def, localArithmeticFactor_apply_eq_zero_of_not_exists_pow_eq f P hn,
       zero_div, ite_self]
 
-/-- Multiplying a weighted prime-power term by `log N(P)` gives the term of the logarithmic
-derivative series at `P ^ n`. -/
+/-- Multiplying a weighted prime-power term by $`\log N(P)` gives the term of the logarithmic
+derivative series at $`P^n`. -/
 theorem log_absNorm_mul_natCast_mul_pow_eq (f : IdealArithmeticFunction K)
     (P : HeightOneSpectrum (𝓞 K)) (s : ℂ) (n : ℕ) :
     Complex.log (Ideal.absNorm P.asIdeal : ℂ) *
@@ -235,8 +244,8 @@ theorem log_absNorm_mul_natCast_mul_pow_eq (f : IdealArithmeticFunction K)
   push_cast [Real.log_pow]
   ring
 
-/-- **The prime terms are a subseries of the ideal terms.** Each height-one prime contributes its
-own ideal as the `e = 1` member of its power series, and distinct primes give distinct ideals, so
+/-- *The prime terms are a subseries of the ideal terms.* Each height-one prime contributes its
+own ideal as the $`e = 1` member of its power series, and distinct primes give distinct ideals, so
 absolute convergence over ideals restricts to the primes. Multiplicativity plays no part. -/
 theorem summable_idealTerm_primeIdealPow_one (hs : Summable (idealTerm K f s)) :
     Summable fun P : HeightOneSpectrum (𝓞 K) ↦ idealTerm K f s (P.primeIdealPow 1) :=
@@ -251,7 +260,7 @@ open IdealArithmeticFunction
 variable (D : EulerProductData K) {s : ℂ}
 
 /-- Absolute convergence of the ideal-indexed Dirichlet series makes every bundled local Euler
-factor an absolutely convergent `LSeries`. -/
+factor an absolutely convergent {name}`LSeries`. -/
 theorem LSeriesSummable_localArithmeticFactor
     (hs : Summable (idealTerm K D.toIdealArithmeticFunction s))
     (P : HeightOneSpectrum (𝓞 K)) :
@@ -294,10 +303,10 @@ theorem norm_absNorm_cpow_neg_le_radius_localPowerSeries
   apply FormalMultilinearSeries.le_radius_of_summable
   simpa [q, FormalMultilinearSeries.ofScalars_norm] using hlocal.norm
 
-/-- **Zero-freeness bounds the abscissa of a local Euler factor.** If the local power series at
-`P` has no zero in the disk of radius `‖N(P) ^ (-σ)‖` for a real point `σ`, then the local factor
-converges absolutely at every real point to the right of `σ`, so its abscissa of absolute
-convergence is at most `σ`. -/
+/-- *Zero-freeness bounds the abscissa of a local Euler factor.* If the local power series at
+{lean}`P` has no zero in the disk of radius $`\|N(P)^{-\sigma}\|` for a real point {lean}`σ`, then
+the local factor converges absolutely at every real point to the right of {lean}`σ`, so its abscissa
+of absolute convergence is at most {lean}`σ`. -/
 theorem abscissaOfAbsConv_localArithmeticFactor_le_of_zeroFree
     (P : HeightOneSpectrum (𝓞 K)) {σ : ℝ}
     (hne : ∀ z : ℂ,
@@ -322,9 +331,9 @@ theorem abscissaOfAbsConv_localArithmeticFactor_le_of_zeroFree
   rw [idealTerm_primeIdealPow_eq_mul_cpow_neg, norm_mul, norm_pow,
     FormalMultilinearSeries.ofScalars_norm, D.coeff_localPowerSeries, coe_nnNorm]
 
-/-- **Convergence of the finite Euler product.** Where the local Euler factors over a finite set
-`S` of primes are absolutely convergent `LSeries`, so are the norm coefficients of the restriction
-of `D` to `S`. -/
+/-- *Convergence of the finite Euler product.* Where the local Euler factors over a finite set
+{lean}`S` of primes are absolutely convergent {name}`LSeries`, so are the norm coefficients of the
+restriction of {lean}`D` to {lean}`S`. -/
 theorem LSeriesSummable_normCoeff_supportedPart (S : Finset (HeightOneSpectrum (𝓞 K)))
     (hS : ∀ P ∈ S, LSeriesSummable (D.localArithmeticFactor P) s) :
     LSeriesSummable (normCoeff K (supportedPart D.toIdealArithmeticFunction
@@ -344,9 +353,9 @@ theorem LSeriesSummable_normCoeff_supportedPart (S : Finset (HeightOneSpectrum (
       rw [← D.localArithmeticFactor_eq P]
       exact hS P (Finset.mem_insert_self P S)
 
-/-- **The finite Euler product, analytically.** Where the local Euler factors over a finite set `S`
-of primes are absolutely convergent `LSeries`, the `LSeries` of the norm coefficients of the
-restriction of `D` to `S` is their finite product over `S`. -/
+/-- *The finite Euler product, analytically.* Where the local Euler factors over a finite set
+{lean}`S` of primes are absolutely convergent {name}`LSeries`, the {name}`LSeries` of the norm
+coefficients of the restriction of {lean}`D` to {lean}`S` is their finite product over {lean}`S`. -/
 theorem LSeries_normCoeff_supportedPart (S : Finset (HeightOneSpectrum (𝓞 K)))
     (hS : ∀ P ∈ S, LSeriesSummable (D.localArithmeticFactor P) s) :
     LSeries (normCoeff K (supportedPart D.toIdealArithmeticFunction
@@ -373,12 +382,12 @@ theorem LSeries_normCoeff_supportedPart (S : Finset (HeightOneSpectrum (𝓞 K))
 
 /-! ### The infinite Euler product -/
 
-/-- **The analytic Euler product.** If the ideal-indexed Dirichlet series of `D` converges
-absolutely at `s`, then its local Euler factors have an unrestricted
-infinite product over the height-one primes, and that product is the `LSeries` of the norm
-coefficients of `D`.
+/-- *The analytic Euler product.* If the ideal-indexed Dirichlet series of {lean}`D` converges
+absolutely at {lean}`s`, then its local Euler factors have an unrestricted
+infinite product over the height-one primes, and that product is the {name}`LSeries` of the norm
+coefficients of {lean}`D`.
 
-The hypothesis is absolute convergence of the *ideal-indexed* series, not of the regrouped one:
+The hypothesis is absolute convergence of the _ideal-indexed_ series, not of the regrouped one:
 regrouping can only improve convergence, and the finite partial products of the local factors are
 sums over ideals, not over norms. -/
 theorem hasProd_eulerFactor (hs : Summable (idealTerm K D.toIdealArithmeticFunction s)) :
@@ -408,7 +417,8 @@ theorem multipliable_eulerFactor (hs : Summable (idealTerm K D.toIdealArithmetic
     Multipliable fun P ↦ D.eulerFactor P s :=
   (D.hasProd_eulerFactor hs).multipliable
 
-/-- The analytic Euler product, as an equality of the unrestricted product with the `LSeries`. -/
+/-- The analytic Euler product, as an equality of the unrestricted product with the {name}`LSeries`.
+-/
 theorem tprod_eulerFactor (hs : Summable (idealTerm K D.toIdealArithmeticFunction s)) :
     ∏' P, D.eulerFactor P s = LSeries (normCoeff K D.toIdealArithmeticFunction) s :=
   (D.hasProd_eulerFactor hs).tprod_eq
@@ -435,7 +445,7 @@ theorem idealTerm_toIdealArithmeticFunction_primeIdealPow (P : HeightOneSpectrum
     map_pow, Nat.cast_pow, ← Complex.natCast_cpow_natCast_mul,
     Complex.cpow_nat_mul, div_pow]
 
-/-- **The local ratio of a convergent weight is a contraction.** Absolute convergence of the
+/-- *The local ratio of a convergent weight is a contraction.* Absolute convergence of the
 ideal-indexed Dirichlet series forces the geometric ratio at each prime to have modulus less than
 one, because the powers of that prime already contribute a geometric subseries. -/
 theorem norm_div_lt_one_of_summable_idealTerm
@@ -446,9 +456,9 @@ theorem norm_div_lt_one_of_summable_idealTerm
   exact (hs.comp_injective P.primeIdealPow_injective).congr fun e ↦
     idealTerm_toIdealArithmeticFunction_primeIdealPow χ P e s
 
-/-- **The local ratios are summable over the primes.** The multiplicative specialisation of
-`IdealArithmeticFunction.summable_idealTerm_primeIdealPow_one`: at a prime the ideal term *is* the
-ratio `χ(P) N(P)⁻ˢ`. -/
+/-- *The local ratios are summable over the primes.* The multiplicative specialisation of
+{name}`IdealArithmeticFunction.summable_idealTerm_primeIdealPow_one`: at a prime the ideal term _is_
+the ratio $`\chi(P) N(P)^{-s}`. -/
 theorem summable_div_of_summable_idealTerm
     (hs : Summable (idealTerm K χ.toIdealArithmeticFunction s)) :
     Summable fun P : HeightOneSpectrum (𝓞 K) ↦
@@ -456,8 +466,8 @@ theorem summable_div_of_summable_idealTerm
   (IdealArithmeticFunction.summable_idealTerm_primeIdealPow_one hs).congr fun P ↦ by
     simp [idealTerm_toIdealArithmeticFunction_primeIdealPow χ P 1 s]
 
-/-- Absolute convergence puts every local ratio `χ(P) N(P)⁻ˢ` strictly inside the unit disc, so no
-local Euler factor has a vanishing denominator. -/
+/-- Absolute convergence puts every local ratio $`\chi(P) N(P)^{-s}` strictly inside the unit disc,
+so no local Euler factor has a vanishing denominator. -/
 theorem one_sub_div_ne_zero_of_summable_idealTerm
     (hs : Summable (idealTerm K χ.toIdealArithmeticFunction s)) (P : HeightOneSpectrum (𝓞 K)) :
     1 - χ P.asIdeal / (Ideal.absNorm P.asIdeal : ℂ) ^ s ≠ 0 := fun h ↦ by
@@ -467,7 +477,7 @@ theorem one_sub_div_ne_zero_of_summable_idealTerm
   simp at hlt
 
 /-- The local Euler factor of a completely multiplicative weight is the geometric closed form
-`(1 - χ(P) N(P)⁻ˢ)⁻¹`. -/
+$`(1 - \chi(P) N(P)^{-s})^{-1}`. -/
 theorem eulerFactor_ofMultiplicativeIdealWeight
     (P : HeightOneSpectrum (𝓞 K))
     (hP : ‖χ P.asIdeal / (Ideal.absNorm P.asIdeal : ℂ) ^ s‖ < 1) :
@@ -478,7 +488,7 @@ theorem eulerFactor_ofMultiplicativeIdealWeight
     tsum_congr fun e ↦ idealTerm_toIdealArithmeticFunction_primeIdealPow χ P e s]
   exact tsum_geometric_of_norm_lt_one hP
 
-/-- **The Euler product of a completely multiplicative ideal weight.** -/
+/-- *The Euler product of a completely multiplicative ideal weight.* -/
 theorem hasProd_eulerFactor (hs : Summable (idealTerm K χ.toIdealArithmeticFunction s)) :
     HasProd (fun P : HeightOneSpectrum (𝓞 K) ↦
         (1 - χ P.asIdeal / (Ideal.absNorm P.asIdeal : ℂ) ^ s)⁻¹)
@@ -494,11 +504,11 @@ theorem hasProd_eulerFactor (hs : Summable (idealTerm K χ.toIdealArithmeticFunc
       simpa only [EulerProductData.toIdealArithmeticFunction_ofMultiplicativeIdealWeight] using hs)
   simpa only [EulerProductData.toIdealArithmeticFunction_ofMultiplicativeIdealWeight] using hprod
 
-/-- **The Euler product does not vanish.** Where the ideal-indexed Dirichlet series converges
-absolutely, the `L`-series of the norm coefficients is nonzero.
+/-- *The Euler product does not vanish.* Where the ideal-indexed Dirichlet series converges
+absolutely, the $`L`-series of the norm coefficients is nonzero.
 
-This is pointwise nonvanishing at such an `s` and no more: it says nothing where the series does not
-converge absolutely, and does not by itself furnish a holomorphic logarithm on a region. -/
+This is pointwise nonvanishing at such an {lean}`s` and no more: it says nothing where the series
+does not converge absolutely, and does not by itself furnish a holomorphic logarithm on a region. -/
 theorem LSeries_ne_zero_of_summable_idealTerm
     (hs : Summable (idealTerm K χ.toIdealArithmeticFunction s)) :
     LSeries (normCoeff K χ.toIdealArithmeticFunction) s ≠ 0 := by
@@ -517,19 +527,20 @@ end MultiplicativeIdealWeight
 
 /-! ### The Dedekind zeta function -/
 
-/-- The trivial weight's ideal-indexed series converges absolutely on `Re s > 1`. -/
+/-- The trivial weight's ideal-indexed series converges absolutely on $`\operatorname{Re} s > 1`. -/
 private theorem summable_idealTerm_one_of_one_lt_re {s : ℂ} (hs : 1 < s.re) :
     Summable (idealTerm K (1 : MultiplicativeIdealWeight K).toIdealArithmeticFunction s) := by
   rw [MultiplicativeIdealWeight.toIdealArithmeticFunction_one]
   exact summable_idealTerm_one_iff.mpr hs
 
-/-- **The Euler product of the Dedekind zeta function.** For `Re s > 1` the Dedekind zeta function
-of `K` is the unrestricted product over the height-one primes of `𝓞 K` of the local factors
-`(1 - N(𝔭) ^ (-s))⁻¹`.
+/-- *The Euler product of the Dedekind zeta function.* For $`\operatorname{Re} s > 1` the Dedekind
+zeta function of {lean}`K` is the unrestricted product over the height-one primes of {lean}`𝓞 K` of
+the local factors $`(1 - N(\mathfrak{p})^{-s})^{-1}`.
 
-This is the ideal-theoretic counterpart of Mathlib's `riemannZeta_eulerProduct_hasProd`, and it
-is not obtained from it: the product is indexed by the primes of `𝓞 K`, whose norms repeat and
-whose count above a rational prime is the splitting behaviour of `K`. -/
+This is the ideal-theoretic counterpart of Mathlib's
+{name (scope := "Mathlib.NumberTheory.EulerProduct.DirichletLSeries")}`riemannZeta_eulerProduct_hasProd`,
+and it is not obtained from it: the product is indexed by the primes of {lean}`𝓞 K`, whose norms
+repeat and whose count above a rational prime is the splitting behaviour of {lean}`K`. -/
 theorem dedekindZeta_eulerProduct_hasProd {s : ℂ} (hs : 1 < s.re) :
     HasProd (fun P : HeightOneSpectrum (𝓞 K) ↦ (1 - (Ideal.absNorm P.asIdeal : ℂ) ^ (-s))⁻¹)
       (NumberField.dedekindZeta K s) := by
@@ -547,11 +558,11 @@ theorem dedekindZeta_eulerProduct_hasProd {s : ℂ} (hs : 1 < s.re) :
   rw [hfun]
   exact hprod
 
-/-- **The Dedekind zeta function does not vanish on `Re s > 1`.** For every `s` with `1 < s.re`,
-`NumberField.dedekindZeta K s ≠ 0`.
+/-- *The Dedekind zeta function does not vanish on $`\operatorname{Re} s > 1`.* For every {lean}`s`
+with {lean}`1 < s.re`, {lean}`NumberField.dedekindZeta K s ≠ 0`.
 
-Nothing is claimed on `Re s ≤ 1`; in particular this says nothing about the line
-`Re s = 1`. -/
+Nothing is claimed on $`\operatorname{Re} s \le 1`; in particular this says nothing about the line
+$`\operatorname{Re} s = 1`. -/
 theorem dedekindZeta_ne_zero_of_one_lt_re {s : ℂ} (hs : 1 < s.re) :
     NumberField.dedekindZeta K s ≠ 0 := by
   have h := MultiplicativeIdealWeight.LSeries_ne_zero_of_summable_idealTerm

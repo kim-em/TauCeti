@@ -8,40 +8,47 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Basic
 import Mathlib.Analysis.Calculus.Deriv.Add
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lipschitz bounds for first Riesz sums
 
-For coefficients `c : ℕ → ℂ` the first Riesz sum `S(y) = TauCeti.rieszSum c y` is the sum of the
-ramps `c(n) max (y / n - 1) 0` (`TauCeti.rieszSum_eq_sum_max_of_floor_le`), so it is Lipschitz in
-`y` with constant `∑_{n ≤ y} ‖c(n)‖ / n`. Its weighted form
-`w · S(a / w) = ∑_n c(n) max (a / n - w) 0` is Lipschitz in the weight `w` with constant
-`∑_{n ≤ a / w} ‖c(n)‖`.
+For coefficients $`c : \mathbb{N} \to \mathbb{C}` the first Riesz sum $`S(y)` =
+{forward_lean (ns := TauCeti)}`TauCeti.rieszSum c y` is the sum of the ramps
+$`c(n) \max(y / n - 1, 0)` ({name}`TauCeti.rieszSum_eq_sum_max_of_floor_le`), so it is Lipschitz in
+$`y` with constant $`\sum_{n \le y} \|c(n)\| / n`. Its weighted form
+$`w \cdot S(a / w) = \sum_n c(n) \max (a / n - w) 0` is Lipschitz in the weight $`w` with constant
+$`\sum_{n \le a / w} \|c(n)\|`.
 
-For real coefficients the sum `∑ n ∈ Ioc 0 ⌊y⌋₊, c n * (y / n - 1)`, on the index set of
-Mathlib's `Chebyshev.psi`, is the real form of `TauCeti.rieszSum`
-(`TauCeti.ofReal_sum_Ioc_floor_mul_div_sub_one`). Its weighted form is antitone in the weight when
-the coefficients are nonnegative, it is continuous, and it has right derivative
-`∑_{n ≤ y} c(n) / n`.
+For real coefficients the sum
+{forward_lean}`∑ n ∈ Finset.Ioc 0 ⌊(y : ℝ)⌋₊, (c : ℕ → ℝ) n * (y / n - 1)`, on the index set of
+Mathlib's {name (scope := "Mathlib.NumberTheory.Chebyshev")}`Chebyshev.psi`, is the real form of
+{name}`TauCeti.rieszSum` ({forward}`TauCeti.ofReal_sum_Ioc_floor_mul_div_sub_one`). Its weighted
+form is antitone in the weight when the coefficients are nonnegative, it is continuous, and it has
+right derivative $`\sum_{n \le y} c(n) / n`.
 
 ## Main results
 
-* `TauCeti.mul_rieszSum_div_eq_sum_max_of_floor_le`: the weighted Riesz sum as a sum of ramps up
-  to any cutoff `N ≥ ⌊a / w⌋₊`.
-* `TauCeti.mul_rieszSum_div_eq_sum_max`: the weighted Riesz sum as a sum of ramps in the weight.
-* `TauCeti.norm_rieszSum_sub_rieszSum_le`: Lipschitz bound in `y`.
-* `TauCeti.norm_mul_rieszSum_div_sub_mul_rieszSum_div_le`: Lipschitz bound in the weight.
-* `TauCeti.ofReal_sum_Ioc_floor_mul_div_sub_one`: the real form of the Riesz sum.
-* `TauCeti.mul_sum_Ioc_floor_div_le_mul_sum`: antitonicity in the weight.
-* `TauCeti.continuous_sum_Ioc_floor_mul_div_sub_one`,
-  `TauCeti.hasDerivWithinAt_sum_Ioc_floor_mul_div_sub_one`: continuity and the right derivative of
-  the real form.
+* {forward}`TauCeti.mul_rieszSum_div_eq_sum_max_of_floor_le`: the weighted Riesz sum as a sum of
+  ramps up to any cutoff $`N \ge \lfloor a / w\rfloor_+`.
+* {forward}`TauCeti.mul_rieszSum_div_eq_sum_max`: the weighted Riesz sum as a sum of ramps in the
+  weight.
+* {forward}`TauCeti.norm_rieszSum_sub_rieszSum_le`: Lipschitz bound in $`y`.
+* {forward}`TauCeti.norm_mul_rieszSum_div_sub_mul_rieszSum_div_le`: Lipschitz bound in the weight.
+* {forward}`TauCeti.ofReal_sum_Ioc_floor_mul_div_sub_one`: the real form of the Riesz sum.
+* {forward}`TauCeti.mul_sum_Ioc_floor_div_le_mul_sum`: antitonicity in the weight.
+* {forward}`TauCeti.continuous_sum_Ioc_floor_mul_div_sub_one`,
+  {forward}`TauCeti.hasDerivWithinAt_sum_Ioc_floor_mul_div_sub_one`: continuity and the right
+  derivative of the real form.
 
 ## References
 
-* These bounds feed the Riesz-remainder bounds of `TauCeti.NumberTheory.Chebyshev.RieszRemainder`,
-  whose Riesz remainder and absolute-constant form are those of the formal proof of the Riemann
-  hypothesis for Dirichlet `L`-functions, https://github.com/leanprover-community/riemann-hypothesis.
+* These bounds feed the Riesz-remainder bounds of
+  {module -checked}`TauCeti.NumberTheory.Chebyshev.RieszRemainder`, whose Riesz remainder and
+  absolute-constant form are those of the formal proof of the Riemann hypothesis for Dirichlet
+  $`L`-functions, https://github.com/leanprover-community/riemann-hypothesis.
 -/
 
 public section
@@ -50,8 +57,9 @@ open Finset
 
 namespace TauCeti
 
-/-- The weighted Riesz sum `w · S(a / w)`, `S = TauCeti.rieszSum c`, as a sum of ramps: for
-`0 < w` and every `N ≥ ⌊a / w⌋₊` it equals `∑_{1 ≤ n ≤ N} c(n) max (a / n - w) 0`. -/
+/-- The weighted Riesz sum $`w \cdot S(a / w)`, {forward_lean}`S = TauCeti.rieszSum c`, as a sum of
+ramps: for $`0 < w` and every $`N \ge \lfloor a / w\rfloor_+` it equals
+$`\sum_{1 \le n \le N} c(n) \max (a / n - w) 0`. -/
 theorem mul_rieszSum_div_eq_sum_max_of_floor_le (c : ℕ → ℂ) {a w : ℝ} {N : ℕ} (hw : 0 < w)
     (hN : ⌊a / w⌋₊ ≤ N) :
     (w : ℂ) * rieszSum c (a / w) = ∑ n ∈ Icc 1 N, c n * ((max (a / n - w) 0 : ℝ) : ℂ) := by
@@ -63,8 +71,9 @@ theorem mul_rieszSum_div_eq_sum_max_of_floor_le (c : ℕ → ℂ) {a w : ℝ} {N
   have h : w * (a / w / n - 1) = a / n - w := by field_simp
   rw [mul_left_comm, ← Complex.ofReal_mul, mul_max_of_nonneg _ _ hw.le, mul_zero, h]
 
-/-- The weighted Riesz sum `w' · S(a / w')`, `S = TauCeti.rieszSum c`, as a sum of ramps in the
-weight: for `0 < w ≤ w'` it equals `∑_{1 ≤ n ≤ a / w} c(n) max (a / n - w') 0`. -/
+/-- The weighted Riesz sum $`w' \cdot S(a / w')`, {forward_lean}`S = TauCeti.rieszSum c`, as a sum
+of ramps in the weight: for $`0 < w \le w'` it equals
+$`\sum_{1 \le n \le a / w} c(n) \max (a / n - w') 0`. -/
 theorem mul_rieszSum_div_eq_sum_max (c : ℕ → ℂ) {a w w' : ℝ} (hw : 0 < w) (hww' : w ≤ w') :
     (w' : ℂ) * rieszSum c (a / w') =
       ∑ n ∈ Icc 1 ⌊a / w⌋₊, c n * ((max (a / n - w') 0 : ℝ) : ℂ) := by
@@ -75,8 +84,9 @@ theorem mul_rieszSum_div_eq_sum_max (c : ℕ → ℂ) {a w w' : ℝ} (hw : 0 < w
     · exact Nat.floor_le_floor (div_le_div_of_nonneg_left ha hw hww')
   exact mul_rieszSum_div_eq_sum_max_of_floor_le c hw' hN
 
-/-- **Lipschitz bound for a Riesz sum.** For `z ≤ y`,
-`‖S(y) - S(z)‖ ≤ (∑_{1 ≤ n ≤ y} ‖c(n)‖ / n) (y - z)`, where `S = TauCeti.rieszSum c`. -/
+/-- *Lipschitz bound for a Riesz sum.* For $`z \le y`,
+$`\|S(y) - S(z)\| \le (\sum_{1 \le n \le y} \|c(n)\| / n) (y - z)`, where
+{forward_lean}`S = TauCeti.rieszSum c`. -/
 theorem norm_rieszSum_sub_rieszSum_le (c : ℕ → ℂ) {y z : ℝ} (hzy : z ≤ y) :
     ‖rieszSum c y - rieszSum c z‖ ≤ (∑ n ∈ Icc 1 ⌊y⌋₊, ‖c n‖ / n) * (y - z) := by
   rw [rieszSum_eq_sum_max_of_floor_le c le_rfl,
@@ -90,9 +100,9 @@ theorem norm_rieszSum_sub_rieszSum_le (c : ℕ → ℂ) {y z : ℝ} (hzy : z ≤
   calc _ ≤ ‖c n‖ * ((y - z) / n) := by gcongr
     _ = ‖c n‖ / n * (y - z) := by ring
 
-/-- **Lipschitz bound for a weighted Riesz sum in the weight.** For `0 < w ≤ w'`,
-`‖w S(a / w) - w' S(a / w')‖ ≤ (∑_{1 ≤ n ≤ a / w} ‖c(n)‖) (w' - w)`, where
-`S = TauCeti.rieszSum c`. -/
+/-- *Lipschitz bound for a weighted Riesz sum in the weight.* For $`0 < w \le w'`,
+$`\|w S(a / w) - w' S(a / w')\| \le (\sum_{1 \le n \le a / w} \|c(n)\|) (w' - w)`, where
+{forward_lean}`S = TauCeti.rieszSum c`. -/
 theorem norm_mul_rieszSum_div_sub_mul_rieszSum_div_le (c : ℕ → ℂ) {a w w' : ℝ} (hw : 0 < w)
     (hww' : w ≤ w') :
     ‖(w : ℂ) * rieszSum c (a / w) - (w' : ℂ) * rieszSum c (a / w')‖ ≤
@@ -107,15 +117,16 @@ theorem norm_mul_rieszSum_div_sub_mul_rieszSum_div_le (c : ℕ → ℂ) {a w w' 
 
 /-! ### Real coefficients -/
 
-/-- **The real form of the Riesz sum.** For real coefficients, the sum
-`∑_{1 ≤ n ≤ y} c(n) (y / n - 1)` over Mathlib's index set `Ioc 0 ⌊y⌋₊` is
-`TauCeti.rieszSum` of the coefficients cast to `ℂ`. -/
+/-- *The real form of the Riesz sum.* For real coefficients, the sum
+$`\sum_{1 \le n \le y} c(n) (y / n - 1)` over Mathlib's index set {lean}`Ioc 0 ⌊y⌋₊` is
+{name}`TauCeti.rieszSum` of the coefficients cast to $`\mathbb{C}`. -/
 theorem ofReal_sum_Ioc_floor_mul_div_sub_one (c : ℕ → ℝ) (y : ℝ) :
     ((∑ n ∈ Ioc 0 ⌊y⌋₊, c n * (y / n - 1) : ℝ) : ℂ) = rieszSum (fun n ↦ (c n : ℂ)) y := by
   simp [rieszSum_def, ← Icc_add_one_left_eq_Ioc]
 
-/-- **The weighted Riesz sum is antitone in the weight** for nonnegative coefficients: for
-`0 < w ≤ w'`, `w' S(a / w') ≤ w S(a / w)`, where `S(y) = ∑_{1 ≤ n ≤ y} c(n) (y / n - 1)`. -/
+/-- *The weighted Riesz sum is antitone in the weight* for nonnegative coefficients: for
+$`0 < w \le w'`, $`w' S(a / w') \le w S(a / w)`, where
+$`S(y) = \sum_{1 \le n \le y} c(n) (y / n - 1)`. -/
 theorem mul_sum_Ioc_floor_div_le_mul_sum {c : ℕ → ℝ} (hc : ∀ n, 0 ≤ c n) {a w w' : ℝ} (hw : 0 < w)
     (hww' : w ≤ w') :
     w' * ∑ n ∈ Ioc 0 ⌊a / w'⌋₊, c n * (a / w' / n - 1) ≤
@@ -128,15 +139,16 @@ theorem mul_sum_Ioc_floor_div_le_mul_sum {c : ℕ → ℝ} (hc : ∀ n, 0 ≤ c 
   rw [key hww', key le_rfl]
   exact sum_le_sum fun n _ ↦ mul_le_mul_of_nonneg_left (by gcongr) (hc n)
 
-/-- **The Riesz sum is continuous**: `y ↦ ∑_{1 ≤ n ≤ y} c(n) (y / n - 1)` is continuous on `ℝ`. It
-is the real part of `TauCeti.rieszSum`, continuous by `TauCeti.continuous_rieszSum`. -/
+/-- *The Riesz sum is continuous*: $`y \mapsto \sum_{1 \le n \le y} c(n) (y / n - 1)` is continuous
+on $`\mathbb{R}`. It is the real part of {name}`TauCeti.rieszSum`, continuous by
+{name}`TauCeti.continuous_rieszSum`. -/
 theorem continuous_sum_Ioc_floor_mul_div_sub_one (c : ℕ → ℝ) :
     Continuous fun t : ℝ ↦ ∑ n ∈ Ioc 0 ⌊t⌋₊, c n * (t / n - 1) := by
   refine (Complex.continuous_re.comp (continuous_rieszSum fun n ↦ (c n : ℂ))).congr fun t ↦ ?_
   rw [Function.comp_apply, ← ofReal_sum_Ioc_floor_mul_div_sub_one, Complex.ofReal_re]
 
-/-- **Right derivative of the Riesz sum.** `y ↦ ∑_{1 ≤ n ≤ y} c(n) (y / n - 1)` has right
-derivative `∑_{1 ≤ n ≤ x} c(n) / n` at every `x`. -/
+/-- *Right derivative of the Riesz sum.* $`y \mapsto \sum_{1 \le n \le y} c(n) (y / n - 1)` has
+right derivative $`\sum_{1 \le n \le x} c(n) / n` at every {lean}`x`. -/
 theorem hasDerivWithinAt_sum_Ioc_floor_mul_div_sub_one (c : ℕ → ℝ) (x : ℝ) :
     HasDerivWithinAt (fun t ↦ ∑ n ∈ Ioc 0 ⌊t⌋₊, c n * (t / n - 1))
       (∑ n ∈ Ioc 0 ⌊x⌋₊, c n * (1 / n)) (Set.Ici x) x := by

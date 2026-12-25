@@ -7,48 +7,53 @@ module
 
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Counting
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Perron.Formula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Perron formula for sums over ideals
 
-Let `f` be an arithmetic function on the nonzero ideals of the ring of integers of a number field
-`K`, and let the `L`-series of its norm coefficients `TauCeti.normCoeff K f` converge absolutely on
-the line `Re s = c > 0`.  This file reads the arithmetic Perron formula of
-`TauCeti/NumberTheory/ArithmeticDirichletSeries/Perron/Formula.lean` as a statement about the
-ideal sums `∑_{N(I) ≤ x} f(I)` themselves.
+Let $`f` be an arithmetic function on the nonzero ideals of the ring of integers of a number field
+$`K`, and let the $`L`-series of its norm coefficients {name}`TauCeti.normCoeff` applied to $`K` and
+$`f` converge absolutely on the line $`\operatorname{Re} s = c > 0`. This file reads the arithmetic
+Perron formula of {module}`TauCeti.NumberTheory.ArithmeticDirichletSeries.Perron.Formula` as a
+statement about the ideal sums $`\sum_{N(I) \le x} f(I)` themselves.
 
-The sharp step `TauCeti.perronStep` gives an ideal `I` with `N(I) ≤ x` the weight `1` when
-`N(I) < x` and the weight `1 / 2` when `N(I) = x`, so the limit of the truncated Perron integral
-is the finite ideal sum `∑_{N(I) ≤ x} f(I) perronStep (x / N(I))`
-(`TauCeti.tsum_normCoeff_mul_perronStep`).  It is the inclusive summatory function
-`TauCeti.idealSummatory K f x` exactly when `x` is not the norm of a nonzero ideal, and at an
-integer endpoint `x = N` every ideal of norm `N` enters with half weight, so that the limit is
-`∑_{N(I) ≤ N} f(I) - normCoeff K f N / 2`.
+The sharp step {name}`TauCeti.perronStep` gives an ideal $`I` with $`N(I) \le x` the weight $`1`
+when $`N(I) < x` and the weight $`1 / 2` when $`N(I) = x`, so the limit of the truncated Perron
+integral is the finite ideal sum $`\sum_{N(I) \le x} f(I) \operatorname{perronStep}(x / N(I))`
+({forward}`TauCeti.tsum_normCoeff_mul_perronStep`). It is the inclusive summatory function
+{name}`TauCeti.idealSummatory` applied to $`K`, $`f` and $`x` exactly when $`x` is not the norm of a
+nonzero ideal, and at an integer endpoint $`x = N` every ideal of norm $`N` enters with half weight,
+so that the limit is $`\sum_{N(I) \le N} f(I) - \operatorname{normCoeff}(K, f, N) / 2`.
 
-Only nonzero norm coefficients matter at endpoints. An integer `x` for which `normCoeff K f x = 0`
-behaves like a non-integer, even when ideals of norm `x` exist. The off-norm statements are
-corollaries for endpoints that are not norms of nonzero ideals.
+Only nonzero norm coefficients matter at endpoints. An integer $`x` for which
+$`\operatorname{normCoeff}(K, f, x) = 0` behaves like a non-integer, even when ideals of norm $`x`
+exist. The off-norm statements are corollaries for endpoints that are not norms of nonzero ideals.
 
 ## Main results
 
-* `TauCeti.perronFormula`: the truncated Perron integral of the `L`-series of the norm
-  coefficients tends to the step-weighted ideal sum `∑_{N(I) ≤ x} f(I) perronStep (x / N(I))`.
-* `TauCeti.perronFormula_of_forall_normCoeff_ne`: when the norm coefficient at any possible
-  endpoint vanishes, the limit is `TauCeti.idealSummatory K f x`.
-* `TauCeti.perronFormula_of_forall_absNorm_ne`: off the norms the limit is
-  `TauCeti.idealSummatory K f x`.
-* `TauCeti.perronFormula_natCast`: at an integer endpoint `N` the limit is
-  `TauCeti.idealSummatory K f N - normCoeff K f N / 2`, the ideals of norm `N` entering with half
-  weight.
-* `TauCeti.norm_truncatedPerron_LSeries_normCoeff_sub_idealSummatory_le`: off the norms, the
-  truncated integral at finite height differs from `TauCeti.idealSummatory K f x` by at most the
-  series of the smoothed-step kernel errors. Its `_of_forall_normCoeff_ne` variant only requires
-  nonzero norm coefficients to avoid the endpoint.
+* {forward}`TauCeti.perronFormula`: the truncated Perron integral of the $`L`-series of the norm
+  coefficients tends to the step-weighted ideal sum
+  $`\sum_{N(I) \le x} f(I) \operatorname{perronStep}(x / N(I))`.
+* {forward}`TauCeti.perronFormula_of_forall_normCoeff_ne`: when the norm coefficient at any possible
+  endpoint vanishes, the limit is {name}`TauCeti.idealSummatory` applied to $`K`, $`f` and $`x`.
+* {forward}`TauCeti.perronFormula_of_forall_absNorm_ne`: off the norms the limit is
+  {name}`TauCeti.idealSummatory` applied to $`K`, $`f` and $`x`.
+* {forward}`TauCeti.perronFormula_natCast`: at an integer endpoint $`N` the limit is
+  $`\operatorname{idealSummatory}(K, f, N) - \operatorname{normCoeff}(K, f, N) / 2`, the ideals of
+  norm $`N` entering with half weight.
+* {forward}`TauCeti.norm_truncatedPerron_LSeries_normCoeff_sub_idealSummatory_le`: off the norms,
+  the truncated integral at finite height differs from {name}`TauCeti.idealSummatory` applied to
+  $`K`, $`f` and $`x` by at most the series of the smoothed-step kernel errors. Its variant
+  {forward}`TauCeti.norm_truncatedPerron_LSeries_normCoeff_sub_idealSummatory_le_of_forall_normCoeff_ne`
+  only requires nonzero norm coefficients to avoid the endpoint.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, chapter 17.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII.
+* H. Davenport, _Multiplicative Number Theory_, chapter 17.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII.
 -/
 
 public section
@@ -60,9 +65,9 @@ open scoped Real nonZeroDivisors NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {f : IdealArithmeticFunction K} {x c T : ℝ}
 
-/-- **The Perron step series of the norm coefficients is a finite ideal sum.**  Every index above
-`x` has step weight `0`, and the norm fibre at each index below it redistributes the weight over
-the ideals of that norm. -/
+/-- *The Perron step series of the norm coefficients is a finite ideal sum.* Every index above
+{lean}`x` has step weight $`0`, and the norm fibre at each index below it redistributes the weight
+over the ideals of that norm. -/
 theorem tsum_normCoeff_mul_perronStep (f : IdealArithmeticFunction K) (x : ℝ) :
     ∑' n : ℕ, normCoeff K f n * perronStep (x / n) =
       ∑ I ∈ idealsLE K x, f I * perronStep (x / Ideal.absNorm (I : Ideal (𝓞 K))) := by
@@ -80,8 +85,9 @@ theorem tsum_normCoeff_mul_perronStep (f : IdealArithmeticFunction K) (x : ℝ) 
   refine Finset.sum_congr rfl fun I hI ↦ ?_
   rw [Ideal.mem_absNormFiber.mp hI]
 
-/-- **Off the norms the step weights are sharp.**  If `x` is not the absolute norm of any nonzero
-ideal, every ideal counted up to `x` has norm strictly below `x`, and so step weight `1`. -/
+/-- *Off the norms the step weights are sharp.* If {lean}`x` is not the absolute norm of any nonzero
+ideal, every ideal counted up to {lean}`x` has norm strictly below {lean}`x`, and so step weight
+$`1`. -/
 @[simp] theorem sum_idealsLE_mul_perronStep_of_forall_absNorm_ne
     (hoff : ∀ I : (Ideal (𝓞 K))⁰, (Ideal.absNorm (I : Ideal (𝓞 K)) : ℝ) ≠ x)
     (f : IdealArithmeticFunction K) :
@@ -96,9 +102,9 @@ ideal, every ideal counted up to `x` has norm strictly below `x`, and so step we
       ((mem_normLE fun I : (Ideal (𝓞 K))⁰ ↦ Ideal.absNorm (I : Ideal (𝓞 K))).mp hI) (hoff I)
   rw [perronStep_of_one_lt ((one_lt_div hpos).2 hlt), mul_one]
 
-/-- **The half weight at an integer endpoint.**  At `x = N` the ideals of norm `N` receive step
-weight `1 / 2` and all others counted up to `N` receive `1`, so the step-weighted sum is the
-inclusive ideal sum less half of the norm coefficient at `N`. -/
+/-- *The half weight at an integer endpoint.*  At $`x = N` the ideals of norm {lean}`N` receive step
+weight $`1 / 2` and all others counted up to {lean}`N` receive $`1`, so the step-weighted sum is the
+inclusive ideal sum less half of the norm coefficient at {lean}`N`. -/
 @[simp] theorem sum_idealsLE_mul_perronStep_natCast (f : IdealArithmeticFunction K) (N : ℕ) :
     ∑ I ∈ idealsLE K N, f I * perronStep ((N : ℝ) / Ideal.absNorm (I : Ideal (𝓞 K))) =
       idealSummatory K f N - normCoeff K f N / 2 := by
@@ -153,11 +159,12 @@ private theorem normCoeff_ne_imp_ne_of_forall_absNorm_ne
     exact hn rfl
   exact hoff I (by rw [Ideal.mem_absNormFiber.mp hI])
 
-/-- **The arithmetic Perron formula for ideal sums.**  Where the `L`-series of the norm
-coefficients of `f` converges absolutely on the line `Re s = c`, the truncated Perron integral
-tends, as the height grows, to the ideal sum `∑_{N(I) ≤ x} f(I)` in which each ideal of norm
-exactly `x` carries half weight.  The two readings of this limit are
-`TauCeti.perronFormula_of_forall_absNorm_ne` and `TauCeti.perronFormula_natCast`. -/
+/-- *The arithmetic Perron formula for ideal sums.* Where the $`L`-series of the norm coefficients
+of {lean}`f` converges absolutely on the line $`\operatorname{Re} s = c`, the truncated Perron
+integral tends, as the height grows, to the ideal sum $`\sum_{N(I) \le x} f(I)` in which each ideal
+of norm exactly {lean}`x` carries half weight. The two readings of this limit are
+{forward}`TauCeti.perronFormula_of_forall_absNorm_ne` and {forward}`TauCeti.perronFormula_natCast`.
+-/
 theorem perronFormula (hx : 0 < x) (hc : 0 < c) (h : LSeriesSummable (normCoeff K f) c) :
     Tendsto (fun T : ℝ ↦ ((2 * π : ℝ) : ℂ)⁻¹ *
         ∫ t in -T..T, LSeries (normCoeff K f) ((c : ℂ) + t * Complex.I) * perronIntegrand x c t)
@@ -175,8 +182,8 @@ theorem perronFormula_of_forall_normCoeff_ne (hx : 0 < x) (hc : 0 < c)
   rw [← sum_idealsLE_mul_perronStep_of_forall_normCoeff_ne f hoff]
   exact perronFormula hx hc h
 
-/-- **The Perron formula off the norms.**  If `x > 0` is not the absolute norm of a nonzero ideal,
-the truncated Perron integral tends to the inclusive ideal sum `∑_{N(I) ≤ x} f(I)`. -/
+/-- *The Perron formula off the norms.*  If $`x > 0` is not the absolute norm of a nonzero ideal,
+the truncated Perron integral tends to the inclusive ideal sum $`\sum_{N(I) \le x} f(I)`. -/
 theorem perronFormula_of_forall_absNorm_ne (hx : 0 < x) (hc : 0 < c)
     (hoff : ∀ I : (Ideal (𝓞 K))⁰, (Ideal.absNorm (I : Ideal (𝓞 K)) : ℝ) ≠ x)
     (h : LSeriesSummable (normCoeff K f) c) :
@@ -186,9 +193,9 @@ theorem perronFormula_of_forall_absNorm_ne (hx : 0 < x) (hc : 0 < c)
   exact perronFormula_of_forall_normCoeff_ne hx hc
     (normCoeff_ne_imp_ne_of_forall_absNorm_ne hoff) h
 
-/-- **The Perron formula at an integer endpoint.**  At `x = N` the truncated Perron integral tends
-to the inclusive ideal sum `∑_{N(I) ≤ N} f(I)` less half of the norm coefficient at `N`: every
-ideal of norm exactly `N` enters with half weight. -/
+/-- *The Perron formula at an integer endpoint.* At $`x = N` the truncated Perron integral tends to
+the inclusive ideal sum $`\sum_{N(I) \le N} f(I)` less half of the norm coefficient at {lean}`N`:
+every ideal of norm exactly {lean}`N` enters with half weight. -/
 theorem perronFormula_natCast {N : ℕ} (hN : 0 < N) (hc : 0 < c)
     (h : LSeriesSummable (normCoeff K f) c) :
     Tendsto (fun T : ℝ ↦ ((2 * π : ℝ) : ℂ)⁻¹ *
@@ -214,10 +221,10 @@ theorem norm_truncatedPerron_LSeries_normCoeff_sub_idealSummatory_le_of_forall_n
   rw [← hsum]
   exact norm_truncatedPerron_LSeries_sub_sum_le hx hc hT hoff h
 
-/-- **The truncated Perron formula off the norms.**  If `x > 0` is not the absolute norm of a
-nonzero ideal, then at every positive height `T` the truncated Perron integral differs from the
-inclusive ideal sum `∑_{N(I) ≤ x} f(I)` by at most the series of the smoothed-step kernel errors at
-the ratios `x / n`. -/
+/-- *The truncated Perron formula off the norms.* If $`x > 0` is not the absolute norm of a nonzero
+ideal, then at every positive height {lean}`T` the truncated Perron integral differs from the
+inclusive ideal sum $`\sum_{N(I) \le x} f(I)` by at most the series of the smoothed-step kernel
+errors at the ratios $`x / n`. -/
 theorem norm_truncatedPerron_LSeries_normCoeff_sub_idealSummatory_le (hx : 0 < x) (hc : 0 < c)
     (hT : 0 < T)
     (hoff : ∀ I : (Ideal (𝓞 K))⁰, (Ideal.absNorm (I : Ideal (𝓞 K)) : ℝ) ≠ x)

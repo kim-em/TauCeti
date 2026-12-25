@@ -9,62 +9,77 @@ public import TauCeti.NumberTheory.BinaryQuadraticForm.ComplexMultiplication
 public import TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.ComplexLattice
 public import TauCeti.NumberTheory.QuadraticOrder.ComplexFractionalIdeal
 import TauCeti.Algebra.Algebra.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ideal-class action on CM lattices
 
-Let `n > 0` with `-n ≡ 0, 1 mod 4`, let `K = ℚ(√(-n))`, let `O` be the quadratic order of
-discriminant `-n` and let `ι : K → ℂ` be the complex embedding `QuadraticAlgebra.complexEmbedding`
-sending `√(-n)` to `i √n`. A fractional ideal `𝔞` of `O` gives the `ℤ`-submodule `ι(𝔞)` of `ℂ`
-(`TauCeti.QuadraticOrder.complexFractionalIdeal`), which sends the ideal of a form to its complex
-submodule (`complexFractionalIdeal_fractionalIdeal`).
+Let $`n > 0` with $`-n \equiv 0, 1 \pmod 4`, let $`K = \mathbb{Q}(\sqrt{-n})`, let $`O` be the
+quadratic order of discriminant $`-n` and let $`\iota : K \to \mathbb{C}` be the complex embedding
+{name}`QuadraticAlgebra.complexEmbedding` sending $`\sqrt{-n}` to $`i \sqrt{n}`. A fractional ideal
+$`\mathfrak{a}` of $`O` gives the $`\mathbb{Z}`-submodule $`\iota(\mathfrak{a})` of $`\mathbb{C}`
+({name}`TauCeti.QuadraticOrder.complexFractionalIdeal`), which sends the ideal of a form to its
+complex submodule
+({forward (full := TauCeti.BinaryQuadraticForm.complexFractionalIdeal_fractionalIdeal)}`complexFractionalIdeal_fractionalIdeal`).
 
-For an invertible ideal `𝔞`, `ι(𝔞)` is a period lattice
-(`exists_periodPair_lattice_eq_complexFractionalIdeal`) with multiplier order `O`
-(`leftOrder_lattice_eq_complexOrder_of_lattice_eq`), whose homothety class is the CM class attached
-to the Picard class `[𝔞]` by the dictionary `cmHomothetyClassEquivPic`
-(`mk_eq_posDefProperClassToHomothetyClass_of_lattice_eq`,
-`cmHomothetyClassEquivPic_mk_of_lattice_eq`). So `Pic(O)` acts on the homothety classes of
-lattices with multiplier order `O` by multiplication of lattices,
+For an invertible ideal $`\mathfrak{a}`, $`\iota(\mathfrak{a})` is a period lattice
+({forward (full := TauCeti.BinaryQuadraticForm.exists_periodPair_lattice_eq_complexFractionalIdeal)}`exists_periodPair_lattice_eq_complexFractionalIdeal`)
+with multiplier order $`O`
+({forward (full := TauCeti.BinaryQuadraticForm.leftOrder_lattice_eq_complexOrder_of_lattice_eq)}`leftOrder_lattice_eq_complexOrder_of_lattice_eq`),
+whose homothety class is the CM class attached to the Picard class $`[\mathfrak{a}]` by the
+dictionary {forward_lean (ns := TauCeti.BinaryQuadraticForm)}`cmHomothetyClassEquivPic`
+({forward (full := TauCeti.BinaryQuadraticForm.mk_eq_posDefProperClassToHomothetyClass_of_lattice_eq)}`mk_eq_posDefProperClassToHomothetyClass_of_lattice_eq`,
+{forward (full := TauCeti.BinaryQuadraticForm.cmHomothetyClassEquivPic_mk_of_lattice_eq)}`cmHomothetyClassEquivPic_mk_of_lattice_eq`).
+So $`\operatorname{Pic}(O)` acts on the homothety classes of lattices with multiplier order $`O` by
+multiplication of lattices,
 
-```text
+```
 [𝔞] • [Λ] = [ι(𝔞) Λ]
 ```
 
-(`coe_smul_of_lattice_eq_mul`, the product being a period lattice by
-`exists_periodPair_lattice_eq_complexFractionalIdeal_mul`), and this action is simply transitive
-(`instIsPretransitivePicCMHomothetyClass`, `stabilizer_pic_eq_bot`). Since `j` determines the
-homothety class, the CM `j`-values of discriminant `-n`, the roots of the Hilbert class polynomial,
-are exactly the `j`-invariants of the lattices `ι(𝔞)` of the invertible ideals `𝔞` of `O`
-(`isRoot_hilbertClassPolynomial_iff_exists_lattice_eq`), and `[𝔞]` sends `j(Λ)` to `j(ι(𝔞) Λ)`.
+({forward (full := TauCeti.BinaryQuadraticForm.coe_smul_of_lattice_eq_mul)}`coe_smul_of_lattice_eq_mul`,
+the product being a period lattice by
+{forward (full := TauCeti.BinaryQuadraticForm.exists_periodPair_lattice_eq_complexFractionalIdeal_mul)}`exists_periodPair_lattice_eq_complexFractionalIdeal_mul`),
+and this action is simply transitive
+({forward (full := TauCeti.BinaryQuadraticForm.instIsPretransitivePicCMHomothetyClass)}`instIsPretransitivePicCMHomothetyClass`,
+{forward (full := TauCeti.BinaryQuadraticForm.stabilizer_pic_eq_bot)}`stabilizer_pic_eq_bot`). Since
+$`j` determines the homothety class, the CM $`j`-values of discriminant $`-n`, the roots of the
+Hilbert class polynomial, are exactly the $`j`-invariants of the lattices $`\iota(\mathfrak{a})` of
+the invertible ideals $`\mathfrak{a}` of $`O`
+({forward (full := TauCeti.BinaryQuadraticForm.isRoot_hilbertClassPolynomial_iff_exists_lattice_eq)}`isRoot_hilbertClassPolynomial_iff_exists_lattice_eq`),
+and $`[\mathfrak{a}]` sends $`j(\Lambda)` to $`j(\iota(\mathfrak{a}) \Lambda)`.
 
 The action is the one through which the reciprocity law of complex multiplication describes the
 Artin action on the ring class field; that comparison is not made here.
 
 ## Main definitions
 
-* `TauCeti.BinaryQuadraticForm.instMulActionPicCMHomothetyClass`: the action of `Pic(O)` on
-  homothety classes of lattices with multiplier order `O`.
+* {forward}`TauCeti.BinaryQuadraticForm.instMulActionPicCMHomothetyClass`: the action of
+  $`\operatorname{Pic}(O)` on homothety classes of lattices with multiplier order $`O`.
 
 ## Main results
 
-* `TauCeti.BinaryQuadraticForm.mk_eq_posDefProperClassToHomothetyClass_of_lattice_eq`,
-  `TauCeti.BinaryQuadraticForm.cmHomothetyClassEquivPic_mk_of_lattice_eq`: the homothety class of
-  `ι(𝔞)` corresponds to `[𝔞]`.
-* `TauCeti.BinaryQuadraticForm.exists_lattice_eq_map_mulLeft_complexFractionalIdeal`: a lattice
-  with multiplier order `O` is `c ι(𝔍)` for an invertible ideal `𝔍` whose class corresponds to its
-  homothety class.
-* `TauCeti.BinaryQuadraticForm.coe_smul_of_lattice_eq_mul`: `[𝔞] • [Λ] = [ι(𝔞) Λ]`.
-* `TauCeti.BinaryQuadraticForm.instIsPretransitivePicCMHomothetyClass`,
-  `TauCeti.BinaryQuadraticForm.stabilizer_pic_eq_bot`: the action is simply transitive.
-* `TauCeti.BinaryQuadraticForm.isRoot_hilbertClassPolynomial_iff_exists_lattice_eq`: the CM
-  `j`-values are the `j`-invariants of the lattices of invertible ideals.
+* {forward}`TauCeti.BinaryQuadraticForm.mk_eq_posDefProperClassToHomothetyClass_of_lattice_eq`,
+  {forward}`TauCeti.BinaryQuadraticForm.cmHomothetyClassEquivPic_mk_of_lattice_eq`: the homothety
+  class of $`\iota(\mathfrak{a})` corresponds to $`[\mathfrak{a}]`.
+* {forward}`TauCeti.BinaryQuadraticForm.exists_lattice_eq_map_mulLeft_complexFractionalIdeal`: a
+  lattice with multiplier order $`O` is $`c \iota(\mathfrak{J})` for an invertible ideal
+  $`\mathfrak{J}` whose class corresponds to its homothety class.
+* {forward}`TauCeti.BinaryQuadraticForm.coe_smul_of_lattice_eq_mul`:
+  $`[\mathfrak{a}] \cdot [\Lambda] = [\iota(\mathfrak{a}) \Lambda]`.
+* {forward}`TauCeti.BinaryQuadraticForm.instIsPretransitivePicCMHomothetyClass`,
+  {forward}`TauCeti.BinaryQuadraticForm.stabilizer_pic_eq_bot`: the action is simply transitive.
+* {forward}`TauCeti.BinaryQuadraticForm.isRoot_hilbertClassPolynomial_iff_exists_lattice_eq`: the CM
+  $`j`-values are the $`j`-invariants of the lattices of invertible ideals.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §10 and §11.
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, Chapter II, §1,
-  Proposition 1.2 (stated there with the inverse convention `[𝔞] • [Λ] = [𝔞⁻¹ Λ]`).
+* D. A. Cox, _Primes of the Form x² + ny²_, §10 and §11.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, Chapter II, §1,
+  Proposition 1.2 (stated there with the inverse convention
+  $`[\mathfrak{a}] \cdot [\Lambda] = [\mathfrak{a}^{-1} \Lambda]`).
 -/
 
 public section
@@ -87,9 +102,10 @@ section PicAction
 
 variable (n : ℕ) [NeZero n] (hn : (-n : ℤ) % 4 = 0 ∨ (-n : ℤ) % 4 = 1)
 
-/-- Every invertible ideal of the order of discriminant `-n` has, up to a positive rational factor,
-the ideal of a primitive positive definite form `g`, so its complex lattice is a rescaling of
-`ℤ · root g + ℤ`, and its Picard class is the class of `g`. -/
+/-- Every invertible ideal of the order of discriminant $`-n` has, up to a positive rational factor,
+the ideal of a primitive positive definite form $`g`, so its complex lattice is a rescaling of
+$`\mathbb{Z} \cdot \operatorname{root}(g) + \mathbb{Z}`, and its Picard class is the class of $`g`.
+-/
 private theorem exists_complexFractionalIdeal_eq_lattice_smul
     (I : (numberFieldOrder (-n : ℤ) hn).invertibleProperFractionalIdeals) :
     ∃ (g : ↥(posDef n ⊓ primitiveForms (-n))) (c : ℂˣ),
@@ -115,7 +131,7 @@ private theorem exists_complexFractionalIdeal_eq_lattice_smul
   · rw [hI, map_mul, ClassGroup.mk_toPrincipalIdeal, one_mul, posDefProperClassToPic_mk,
       picClass_def]
 
-/-- **The complex lattice of an invertible ideal is a period lattice.** -/
+/-- *The complex lattice of an invertible ideal is a period lattice.* -/
 theorem exists_periodPair_lattice_eq_complexFractionalIdeal
     (I : (numberFieldOrder (-n : ℤ) hn).invertibleProperFractionalIdeals) :
     ∃ L : PeriodPair, L.lattice = complexFractionalIdeal
@@ -124,9 +140,10 @@ theorem exists_periodPair_lattice_eq_complexFractionalIdeal
   obtain ⟨g, c, h, -⟩ := exists_complexFractionalIdeal_eq_lattice_smul n hn I
   exact ⟨_, h.symm⟩
 
-/-- **The CM class of an invertible ideal.** If `L` has the complex lattice `ι(𝔞)` of an
-invertible ideal `𝔞` of the order of discriminant `-n`, and `q` is the proper class of forms with
-Picard class `[𝔞]`, then the homothety class of `L` is the CM class of `q`. -/
+/-- *The CM class of an invertible ideal.* If {lean}`L` has the complex lattice
+$`\iota(\mathfrak{a})` of an invertible ideal $`\mathfrak{a}` of the order of discriminant $`-n`,
+and {lean}`q` is the proper class of forms with Picard class $`[\mathfrak{a}]`, then the homothety
+class of {lean}`L` is the CM class of {lean}`q`. -/
 theorem mk_eq_posDefProperClassToHomothetyClass_of_lattice_eq
     {I : (numberFieldOrder (-n : ℤ) hn).invertibleProperFractionalIdeals} {L : PeriodPair}
     (hL : L.lattice = complexFractionalIdeal (Int.neg_nonpos_of_nonneg (Nat.cast_nonneg n))
@@ -138,8 +155,8 @@ theorem mk_eq_posDefProperClassToHomothetyClass_of_lattice_eq
   rw [posDefProperClassToPic_injective n hn (hq.trans hc), posDefProperClassToHomothetyClass_mk,
     PeriodPairHomothetyClass.mk_eq_of_lattice_eq (hL.trans h), PeriodPairHomothetyClass.mk_smul]
 
-/-- The lattice of an invertible ideal of the order of discriminant `-n` has multiplier order
-`complexOrder (-n)`. -/
+/-- The lattice of an invertible ideal of the order of discriminant $`-n` has multiplier order
+{lean}`complexOrder (-n)`. -/
 theorem leftOrder_lattice_eq_complexOrder_of_lattice_eq
     {I : (numberFieldOrder (-n : ℤ) hn).invertibleProperFractionalIdeals} {L : PeriodPair}
     (hL : L.lattice = complexFractionalIdeal (Int.neg_nonpos_of_nonneg (Nat.cast_nonneg n))
@@ -150,8 +167,9 @@ theorem leftOrder_lattice_eq_complexOrder_of_lattice_eq
     mk_eq_posDefProperClassToHomothetyClass_of_lattice_eq n hn hL hq]
   exact leftOrder_posDefProperClassToHomothetyClass n hn q
 
-/-- **The CM dictionary on ideal lattices**: `cmHomothetyClassEquivPic` sends the homothety class
-of the complex lattice `ι(𝔞)` of an invertible ideal `𝔞` to the Picard class `[𝔞]`. -/
+/-- *The CM dictionary on ideal lattices*: {name}`cmHomothetyClassEquivPic` sends the homothety
+class of the complex lattice $`\iota(\mathfrak{a})` of an invertible ideal $`\mathfrak{a}` to the
+Picard class $`[\mathfrak{a}]`. -/
 theorem cmHomothetyClassEquivPic_mk_of_lattice_eq
     {I : (numberFieldOrder (-n : ℤ) hn).invertibleProperFractionalIdeals} {L : PeriodPair}
     (hL : L.lattice = complexFractionalIdeal (Int.neg_nonpos_of_nonneg (Nat.cast_nonneg n))
@@ -167,10 +185,11 @@ theorem cmHomothetyClassEquivPic_mk_of_lattice_eq
     (leftOrder_posDefProperClassToHomothetyClass n hn q)]
   exact congrArg _ (Subtype.ext (mk_eq_posDefProperClassToHomothetyClass_of_lattice_eq n hn hL hq))
 
-/-- **The ideal-class action on CM lattices.** `Pic(O)` acts on the homothety classes of period
-lattices with multiplier order `O = complexOrder (-n)`, transported from its regular action through
-the dictionary `cmHomothetyClassEquivPic`. The class `[𝔞]` sends `[Λ]` to `[ι(𝔞) Λ]`
-(`coe_smul_of_lattice_eq_mul`). -/
+/-- *The ideal-class action on CM lattices.* $`\operatorname{Pic}(O)` acts on the homothety classes
+of period lattices with multiplier order $`O = \operatorname{complexOrder}(-n)`, transported from
+its regular action through the dictionary {name}`cmHomothetyClassEquivPic`. The class
+$`[\mathfrak{a}]` sends $`[\Lambda]` to $`[\iota(\mathfrak{a}) \Lambda]`
+({forward}`coe_smul_of_lattice_eq_mul`). -/
 instance instMulActionPicCMHomothetyClass :
     MulAction (Pic (numberFieldOrder (-n : ℤ) hn))
       {x : PeriodPairHomothetyClass // x.leftOrder =
@@ -179,8 +198,8 @@ instance instMulActionPicCMHomothetyClass :
   -- in the definitionally equal form `((-n : ℤ) : ℚ)` that carries the group structure used here
   Equiv.mulAction (β := Pic (numberFieldOrder (-n : ℤ) hn)) _ (cmHomothetyClassEquivPic n hn)
 
-/-- The CM dictionary is equivariant for the ideal-class action: the Picard class of `c • x` is
-`c` times the Picard class of `x`. -/
+/-- The CM dictionary is equivariant for the ideal-class action: the Picard class of $`c \cdot x` is
+{name}`c` times the Picard class of {lean}`x`. -/
 @[simp] theorem posDefProperClassToPic_cmHomothetyClassEquivPosDefProperClass_smul
     (c : Pic (numberFieldOrder (-n : ℤ) hn))
     (x : {x : PeriodPairHomothetyClass // x.leftOrder =
@@ -199,7 +218,7 @@ private theorem eq_of_posDefProperClassToPic_eq
       posDefProperClassToPic n hn (cmHomothetyClassEquivPosDefProperClass n hn y)) : x = y :=
   (cmHomothetyClassEquivPosDefProperClass n hn).injective (posDefProperClassToPic_injective n hn h)
 
-/-- **The ideal-class action is transitive.** -/
+/-- *The ideal-class action is transitive.* -/
 instance instIsPretransitivePicCMHomothetyClass :
     MulAction.IsPretransitive (Pic (numberFieldOrder (-n : ℤ) hn))
       {x : PeriodPairHomothetyClass // x.leftOrder =
@@ -209,7 +228,7 @@ instance instIsPretransitivePicCMHomothetyClass :
     eq_of_posDefProperClassToPic_eq n hn ?_⟩⟩
   rw [posDefProperClassToPic_cmHomothetyClassEquivPosDefProperClass_smul, inv_mul_cancel_right]
 
-/-- **The ideal-class action is free**: every stabilizer is trivial. -/
+/-- *The ideal-class action is free*: every stabilizer is trivial. -/
 theorem stabilizer_pic_eq_bot
     (x : {x : PeriodPairHomothetyClass // x.leftOrder =
       complexOrder (-n) (Int.neg_nonpos_of_nonneg (Nat.cast_nonneg n)) hn}) :
@@ -221,9 +240,10 @@ theorem stabilizer_pic_eq_bot
   simp only [posDefProperClassToPic_cmHomothetyClassEquivPosDefProperClass_smul] at h
   exact mul_eq_right.mp h
 
-/-- **An ideal representative of a CM lattice.** A lattice `Λ` with multiplier order `O` is a
-rescaling `c ι(𝔍)` of the complex lattice of an invertible ideal `𝔍` of `O` whose Picard class is
-the image of the homothety class of `Λ` under the dictionary `cmHomothetyClassEquivPic`. -/
+/-- *An ideal representative of a CM lattice.* A lattice $`\Lambda` with multiplier order $`O` is a
+rescaling $`c \iota(\mathfrak{J})` of the complex lattice of an invertible ideal $`\mathfrak{J}` of
+$`O` whose Picard class is the image of the homothety class of $`\Lambda` under the dictionary
+{name}`cmHomothetyClassEquivPic`. -/
 theorem exists_lattice_eq_map_mulLeft_complexFractionalIdeal {L : PeriodPair}
     (hL : L.lattice.leftOrder =
       complexOrder (-n) (Int.neg_nonpos_of_nonneg (Nat.cast_nonneg n)) hn) :
@@ -242,9 +262,10 @@ theorem exists_lattice_eq_map_mulLeft_complexFractionalIdeal {L : PeriodPair}
   obtain ⟨c, hc⟩ := PeriodPair.homothetic_def.mp (PeriodPairHomothetyClass.mk_eq_mk_iff.mp hmk)
   exact ⟨J, c, hJ.symm, by rw [hc, PeriodPair.lattice_smul, hLJ]⟩
 
-/-- If the lattice `Λ` lies in the CM class `x`, then for every invertible ideal `𝔞` of `O` there
-are an invertible ideal `𝔍` with Picard class corresponding to `x` and a period lattice of lattice
-`ι(𝔞𝔍)` whose rescaling by some `c` is `ι(𝔞) Λ`. -/
+/-- If the lattice $`\Lambda` lies in the CM class {lean}`x`, then for every invertible ideal
+$`\mathfrak{a}` of $`O` there are an invertible ideal $`\mathfrak{J}` with Picard class
+corresponding to {lean}`x` and a period lattice of lattice $`\iota(\mathfrak{a}\mathfrak{J})` whose
+rescaling by some {name}`c` is $`\iota(\mathfrak{a}) \Lambda`. -/
 private theorem exists_lattice_smul_eq_complexFractionalIdeal_mul
     (I : (numberFieldOrder (-n : ℤ) hn).invertibleProperFractionalIdeals)
     {x : {x : PeriodPairHomothetyClass // x.leftOrder =
@@ -268,8 +289,9 @@ private theorem exists_lattice_smul_eq_complexFractionalIdeal_mul
   rw [PeriodPair.lattice_smul, hLIJ, hc, Submodule.mul_map_mulLeft, Units.val_mul,
     complexFractionalIdeal_mul]
 
-/-- **The product of an ideal lattice and a CM lattice is a period lattice**: if `Λ` has multiplier
-order `O`, then `ι(𝔞) Λ` is a period lattice for every invertible ideal `𝔞` of `O`. -/
+/-- *The product of an ideal lattice and a CM lattice is a period lattice*: if $`\Lambda` has
+multiplier order $`O`, then $`\iota(\mathfrak{a}) \Lambda` is a period lattice for every invertible
+ideal $`\mathfrak{a}` of $`O`. -/
 theorem exists_periodPair_lattice_eq_complexFractionalIdeal_mul
     (I : (numberFieldOrder (-n : ℤ) hn).invertibleProperFractionalIdeals) {L : PeriodPair}
     (hL : L.lattice.leftOrder =
@@ -281,8 +303,9 @@ theorem exists_periodPair_lattice_eq_complexFractionalIdeal_mul
     (x := ⟨PeriodPairHomothetyClass.mk L, (PeriodPairHomothetyClass.leftOrder_mk L).trans hL⟩) rfl
   exact ⟨c • LIJ, h⟩
 
-/-- **The ideal-class action is multiplication of lattices**: if `x = [Λ]` and `Λ'` is the product
-`ι(𝔞) Λ` of the complex lattice of an invertible ideal `𝔞` with `Λ`, then `[𝔞] • x = [Λ']`. -/
+/-- *The ideal-class action is multiplication of lattices*: if $`x = [\Lambda]` and $`\Lambda'` is
+the product $`\iota(\mathfrak{a}) \Lambda` of the complex lattice of an invertible ideal
+$`\mathfrak{a}` with $`\Lambda`, then $`[\mathfrak{a}] \cdot x = [\Lambda']`. -/
 theorem coe_smul_of_lattice_eq_mul
     {I : (numberFieldOrder (-n : ℤ) hn).invertibleProperFractionalIdeals}
     {x : {x : PeriodPairHomothetyClass // x.leftOrder =
@@ -303,9 +326,10 @@ theorem coe_smul_of_lattice_eq_mul
     mk_eq_posDefProperClassToHomothetyClass_of_lattice_eq n hn hLIJ hq,
     posDefProperClassToHomothetyClass_cmHomothetyClassEquivPosDefProperClass]
 
-/-- **CM `j`-values are `j`-invariants of ideal lattices.** A complex number is a root of the
-Hilbert class polynomial of discriminant `-n` if and only if it is the `j`-invariant of the complex
-lattice `ι(𝔞)` of an invertible ideal `𝔞` of the order of discriminant `-n`. -/
+/-- *CM $`j`-values are $`j`-invariants of ideal lattices.* A complex number is a root of the
+Hilbert class polynomial of discriminant $`-n` if and only if it is the $`j`-invariant of the
+complex lattice $`\iota(\mathfrak{a})` of an invertible ideal $`\mathfrak{a}` of the order of
+discriminant $`-n`. -/
 theorem isRoot_hilbertClassPolynomial_iff_exists_lattice_eq {z : ℂ} :
     (hilbertClassPolynomial n).IsRoot z ↔
       ∃ (I : (numberFieldOrder (-n : ℤ) hn).invertibleProperFractionalIdeals) (L : PeriodPair),

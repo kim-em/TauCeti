@@ -17,112 +17,134 @@ import TauCeti.Data.Nat.Totient
 import TauCeti.NumberTheory.ArithmeticFunction.JordanTotient
 import TauCeti.NumberTheory.ArithmeticFunction.Misc
 import TauCeti.NumberTheory.ArithmeticFunction.Sigma.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The square of the Möbius function, divisor-count Möbius inversion and upper-divisor sums
 
-In the Dirichlet ring of arithmetic functions, `ζ * ζ = σ 0` is the divisor-count function
-`n ↦ #n.divisors`, and its Dirichlet inverse is the convolution square `μ * μ` of the Möbius
-function: `(μ * μ) * σ 0 = 1`. At a prime power `p ^ k`, `(μ * μ) (p ^ k)` takes the values
-`1`, `-2`, `1`, and `0` for `k = 0`, `1`, `2`, and `k ≥ 3` respectively.
+In the Dirichlet ring of arithmetic functions, $`\zeta \cdot \zeta = \sigma(0)` is the divisor-count
+function {lean}`fun n : ℕ ↦ n.divisors.card`, and its Dirichlet inverse is the convolution square
+$`\mu \cdot \mu` of the Möbius function: $`(\mu \cdot \mu) \cdot \sigma(0) = 1`. At a prime power
+$`p^k`, $`(\mu \cdot \mu)(p^k)` takes the values $`1`, $`-2`, $`1`, and $`0` for $`k = 0`, $`1`,
+$`2`, and $`k \ge 3` respectively.
 
-Convolutions weighted by `#(N / M).divisors` arise whenever an ambient invariant at level `N`
-decomposes over pairs `(M, d)` with `d * M ∣ N` whose contribution depends only on `M` — most
-notably in the Atkin–Lehner–Li decomposition of spaces of cusp forms by level-raising operators,
-where each divisor level `M ∣ N` contributes `#(N / M).divisors` isomorphic copies of its new
-subspace. Inverting `g(n) = ∑_{d ∣ n} #(n / d).divisors • f(d)` yields
-`f(n) = ∑_{d ∣ n} (μ * μ)(n / d) • g(d)`, turning ambient dimension formulas into newspace
-dimension formulas. Because `μ * μ` takes negative values (such as `-2` at primes), the target must
-admit subtraction (`AddCommGroup` or `NonAssocRing`), and natural-valued dimensions are cast to `ℤ`
-before inverting. The `_on` and `_of_dvd` variants handle quantities (such as fixed-nebentypus
-dimensions along raised characters) defined or obeying the convolution identity only on the
-divisors of a fixed nonzero level `N`.
+Convolutions weighted by $`\#\operatorname{divisors}(N / M)` arise whenever an ambient invariant at
+level $`N` decomposes over pairs $`(M, d)` with $`d \cdot M \mid N` whose contribution depends only
+on $`M` — most notably in the Atkin–Lehner–Li decomposition of spaces of cusp forms by level-raising
+operators, where each divisor level $`M \mid N` contributes $`\#\operatorname{divisors}(N / M)`
+isomorphic copies of its new subspace. Inverting
+$`g(n) = \sum_{d \mid n} \#\operatorname{divisors}(n / d) \cdot f(d)` yields
+$`f(n) = \sum_{d \mid n} (\mu \cdot \mu)(n / d) \cdot g(d)`, turning ambient dimension formulas into
+newspace dimension formulas. Because $`\mu \cdot \mu` takes negative values (such as $`-2` at
+primes), the target must admit subtraction ({name}`AddCommGroup` or {name}`NonAssocRing`), and
+natural-valued dimensions are cast to $`\mathbb{Z}` before inverting. The variants
+{forward}`ArithmeticFunction.sum_card_divisors_smul_eq_iff_sum_moebius_mul_moebius_smul_eq_on`,
+{forward}`ArithmeticFunction.sum_card_divisors_mul_eq_iff_sum_moebius_mul_moebius_mul_eq_on`,
+{forward}`ArithmeticFunction.eq_sum_divisors_moebius_mul_moebius_smul_of_dvd` and
+{forward}`ArithmeticFunction.eq_sum_divisors_moebius_mul_moebius_mul_of_dvd` handle quantities
+(such as fixed-nebentypus dimensions along raised characters) defined or obeying the convolution
+identity only on the divisors of a fixed nonzero level $`N`.
 
-The four Dirichlet-inverse lemmas for `μ * μ` and `σ 0` and the four global / divisor-closed
-divisor-count inversion equivalences closely adapt the statement pattern and proof plan of
-`ArithmeticFunction.moebius_mul_coe_zeta`..`ArithmeticFunction.coe_zeta_mul_coe_moebius` and
-`ArithmeticFunction.sum_eq_iff_sum_smul_moebius_eq`..`sum_eq_iff_sum_mul_moebius_eq_on` in
-`Mathlib.NumberTheory.ArithmeticFunction.Moebius`.
+The four Dirichlet-inverse lemmas for $`\mu \cdot \mu` and $`\sigma 0` and the four global /
+divisor-closed divisor-count inversion equivalences closely adapt the statement pattern and proof
+plan of
+{name}`ArithmeticFunction.moebius_mul_coe_zeta`..{name}`ArithmeticFunction.coe_zeta_mul_coe_moebius`
+and
+{name}`ArithmeticFunction.sum_eq_iff_sum_smul_moebius_eq` through
+{name}`ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq_on`
+in {module}`Mathlib.NumberTheory.ArithmeticFunction.Moebius`.
 
-For squarefree `n`, `μ(n) = (-1) ^ #n.primeFactors`
-(`ArithmeticFunction.moebius_eq_neg_one_pow_card_primeFactors`).
+For squarefree $`n`, $`\mu(n) = (-1)^{\#\operatorname{primeFactors}(n)}`
+({forward}`ArithmeticFunction.moebius_eq_neg_one_pow_card_primeFactors`).
 
-For squarefree `m`, the Möbius function summed over the divisors of `m` that are multiples
-of `l` vanishes unless `l = m`, when the sum is `μ l` (`ArithmeticFunction.sum_moebius_upper`).
+For squarefree $`m`, the Möbius function summed over the divisors of $`m` that are multiples of $`l`
+vanishes unless $`l = m`, when the sum is $`\mu l`
+({forward}`ArithmeticFunction.sum_moebius_upper`).
 
-Summing `μ²` over the divisors of `n ≠ 0` counts its squarefree divisors, giving `2 ^ ω(n)`
-(`ArithmeticFunction.sum_divisors_moebius_sq`); this is the convolution identity `μ² * ζ = 2 ^ ω`
-behind the Dirichlet series `ζ(s)² / ζ(2s)` of `2 ^ ω`. Over an interval `L < m ≤ M` the same
-squares sum to at most `M - L` (`ArithmeticFunction.sum_Ioc_moebius_sq_le`), the Möbius coefficient
-energy of bilinear estimates. Since `|μ(n)| ≤ 1`, multiplying by `μ(n)` never increases an
-absolute value (`ArithmeticFunction.abs_moebius_mul_le`) or norm
-(`ArithmeticFunction.norm_mul_moebius_le`). The norm bound also holds for integer scalar
-multiplication in a seminormed additive group (`ArithmeticFunction.norm_moebius_smul_le`).
+Summing $`\mu^2` over the divisors of $`n \ne 0` counts its squarefree divisors, giving
+$`2^{\omega}(n)` ({forward}`ArithmeticFunction.sum_divisors_moebius_sq`); this is the convolution
+identity $`\mu^2 \cdot \zeta = 2^{\omega}` behind the Dirichlet series $`\zeta(s)^2 / \zeta(2s)` of
+$`2^{\omega}`. Over an interval $`L < m \le M` the same squares sum to at most $`M - L`
+({forward}`ArithmeticFunction.sum_Ioc_moebius_sq_le`), the Möbius coefficient energy of bilinear
+estimates. Since $`|\mu(n)| \le 1`, multiplying by $`\mu(n)` never increases an absolute value
+({forward}`ArithmeticFunction.abs_moebius_mul_le`) or norm
+({forward}`ArithmeticFunction.norm_mul_moebius_le`). The norm bound also holds for integer scalar
+multiplication in a seminormed additive group ({forward}`ArithmeticFunction.norm_moebius_smul_le`).
 
-Summed over the divisors `d` with `d² ∣ n`, the Möbius function gives back its own square:
-`μ(n)² = ∑_{d² ∣ n} μ(d)` (`ArithmeticFunction.sum_divisors_filter_sq_dvd_moebius`). The right side
-is multiplicative in `n` (`ArithmeticFunction.IsMultiplicative.sum_divisors_filter_pow_dvd_mul`),
-so the identity reduces to prime powers, where both sides are `1` for exponents at most `1` and
-`0` beyond. This identity and its proof by multiplicativity are adapted from `moebius_sq_eq` in
-[Alex Kontorovich, Terence Tao and contributors, *Prime Number Theorem and More*][PNT-moebius-sq].
+Summed over the divisors $`d` with $`d^2 \mid n`, the Möbius function gives back its own square:
+$`\mu(n)^2 = \sum_{d^2 \mid n} \mu(d)`
+({forward}`ArithmeticFunction.sum_divisors_filter_sq_dvd_moebius`). The right side is multiplicative
+in $`n` ({name}`ArithmeticFunction.IsMultiplicative.sum_divisors_filter_pow_dvd_mul`), so the
+identity reduces to prime powers, where both sides are $`1` for exponents at most $`1` and $`0`
+beyond. This identity and its proof by multiplicativity are adapted from the source's lemma on the
+square of the Möbius function in [Alex Kontorovich, Terence Tao and contributors, _Prime Number
+Theorem and More_][PNT-moebius-sq].
 
-The quotient `n / φ(n)` is the sum of `μ(d)² / φ(d)` over the divisors `d` of `n`
-(`Nat.div_totient_eq_sum_divisors_moebius_sq_div_totient`): by Mathlib's
-`ArithmeticFunction.IsMultiplicative.prodPrimeFactors_one_sub` applied to `f = μ / φ`, the sum is
-the product over the primes `p` of `n` of `1 - f(p) = (1 - 1 / p)⁻¹`, which is `n / φ(n)` by
-`TauCeti.Nat.prod_inv_one_sub_inv_eq_div_totient`.
+The quotient $`n / \varphi(n)` is the sum of $`\mu(d)^2 / \varphi(d)` over the divisors $`d` of $`n`
+({forward}`Nat.div_totient_eq_sum_divisors_moebius_sq_div_totient`): by Mathlib's
+{name}`ArithmeticFunction.IsMultiplicative.prodPrimeFactors_one_sub` applied to
+$`f = \mu / \varphi`, the sum is the product over the primes $`p` of $`n` of
+$`1 - f(p) = (1 - 1 / p)^{-1}`, which is $`n / \varphi(n)` by
+{name}`TauCeti.Nat.prod_inv_one_sub_inv_eq_div_totient`.
 
-The multiplicative functions `n ↦ μ(n)² / φ(n)` (`ArithmeticFunction.moebiusSqDivTotient`),
-`n ↦ 1 / n` (`ArithmeticFunction.invId`) and `n ↦ μ(n) / n` (`ArithmeticFunction.moebiusDivId`)
-are bundled as arithmetic functions over a field, with their values at prime powers; `μ(n) / n` is
-the Dirichlet inverse of `1 / n` (`ArithmeticFunction.moebiusDivId_mul_invId`).
+The multiplicative functions $`n \mapsto \mu(n)^2 / \varphi(n)`
+({forward}`ArithmeticFunction.moebiusSqDivTotient`), $`n \mapsto 1 / n`
+({forward}`ArithmeticFunction.invId`) and $`n \mapsto \mu(n) / n`
+({forward}`ArithmeticFunction.moebiusDivId`) are bundled as arithmetic functions over a field, with
+their values at prime powers; $`\mu(n) / n` is the Dirichlet inverse of $`1 / n`
+({forward}`ArithmeticFunction.moebiusDivId_mul_invId`).
 
 ## Main results
 
-* `ArithmeticFunction.moebius_mul_moebius_mul_coe_sigma_zero`,
-  `ArithmeticFunction.coe_sigma_zero_mul_moebius_mul_moebius`,
-  `ArithmeticFunction.coe_moebius_mul_coe_moebius_mul_coe_sigma_zero`,
-  `ArithmeticFunction.coe_sigma_zero_mul_coe_moebius_mul_coe_moebius`: `μ * μ` and `σ 0` are
-  Dirichlet inverses.
-* `ArithmeticFunction.moebius_mul_moebius_apply_prime_pow`,
-  `ArithmeticFunction.moebius_mul_moebius_apply_prime`,
-  `ArithmeticFunction.moebius_mul_moebius_apply_mul_of_prime`: values of `μ * μ` at prime powers,
-  at primes and at products of two distinct primes.
-* `ArithmeticFunction.sum_card_divisors_smul_eq_iff_sum_moebius_mul_moebius_smul_eq`,
-  `ArithmeticFunction.sum_card_divisors_smul_eq_iff_sum_moebius_mul_moebius_smul_eq_on`,
-  `ArithmeticFunction.sum_card_divisors_mul_eq_iff_sum_moebius_mul_moebius_mul_eq`,
-  `ArithmeticFunction.sum_card_divisors_mul_eq_iff_sum_moebius_mul_moebius_mul_eq_on`: Möbius
-  inversion for convolution against `#(n / d).divisors`.
-* `ArithmeticFunction.eq_sum_divisors_moebius_mul_moebius_smul_of_dvd`,
-  `ArithmeticFunction.eq_sum_divisors_moebius_mul_moebius_mul_of_dvd`: specialization to the
-  divisors of a fixed nonzero integer `N`.
-* `ArithmeticFunction.sum_filter_natAbs_coprime_eq_sum_divisors_smul`: expand a sum over integers
-  coprime to a modulus into sums over multiples of its divisors.
-* `ArithmeticFunction.sum_divisors_moebius_sq`: `∑_{d ∣ n} μ(d)² = 2 ^ ω(n)` for `n ≠ 0`.
-* `ArithmeticFunction.sum_divisors_filter_dvd_moebius`: `∑_{d ∣ r, d ∣ k} μ(d)` is `1` if
-  `gcd(k, r) = 1` and `0` otherwise, for `r ≠ 0`.
-* `ArithmeticFunction.sum_Ioc_moebius_sq_le`: `∑_{L<m≤M} μ(m)² ≤ M - L`.
-* `ArithmeticFunction.abs_moebius_mul_le`: `|μ(n) a| ≤ |a|` in a ring whose linear order is
-  compatible with addition.
-* `ArithmeticFunction.IsMultiplicative.moebius_sq_mul_nonneg`: `μ(n)² f(n) ≥ 0` for a
-  multiplicative `f` with nonnegative prime values.
-* `ArithmeticFunction.moebius_sq_apply_prime_pow`,
-  `ArithmeticFunction.sum_divisors_filter_sq_dvd_moebius_prime_pow`: both sides of
-  `μ(n)² = ∑_{d² ∣ n} μ(d)` at prime powers.
-* `ArithmeticFunction.sum_divisors_filter_sq_dvd_moebius`: `∑_{d² ∣ n} μ(d) = μ(n)²`.
-* `ArithmeticFunction.coe_zeta_mul_dilateSq_moebius_apply`: the convolution form
-  `(ζ * μ_□)(n) = μ(n)²`, with `μ_□` the dilation `ArithmeticFunction.dilateSq` of `μ` by squares.
-* `Nat.div_totient_eq_sum_divisors_moebius_sq_div_totient`:
-  `n / φ(n) = ∑_{d ∈ n.divisors} μ(d)² / φ(d)` for every `n`, in a division ring of
-  characteristic zero.
-* `Nat.Coprime.moebius_sq_div_totient_mul`: `μ(n)² / φ(n)` is multiplicative on coprime
-  arguments.
+* {forward}`ArithmeticFunction.moebius_mul_moebius_mul_coe_sigma_zero`,
+  {forward}`ArithmeticFunction.coe_sigma_zero_mul_moebius_mul_moebius`,
+  {forward}`ArithmeticFunction.coe_moebius_mul_coe_moebius_mul_coe_sigma_zero`,
+  {forward}`ArithmeticFunction.coe_sigma_zero_mul_coe_moebius_mul_coe_moebius`: $`\mu \cdot \mu` and
+  $`\sigma 0` are Dirichlet inverses.
+* {forward}`ArithmeticFunction.moebius_mul_moebius_apply_prime_pow`,
+  {forward}`ArithmeticFunction.moebius_mul_moebius_apply_prime`,
+  {forward}`ArithmeticFunction.moebius_mul_moebius_apply_mul_of_prime`: values of $`\mu \cdot \mu`
+  at prime powers, at primes and at products of two distinct primes.
+* {forward}`ArithmeticFunction.sum_card_divisors_smul_eq_iff_sum_moebius_mul_moebius_smul_eq`,
+  {forward}`ArithmeticFunction.sum_card_divisors_smul_eq_iff_sum_moebius_mul_moebius_smul_eq_on`,
+  {forward}`ArithmeticFunction.sum_card_divisors_mul_eq_iff_sum_moebius_mul_moebius_mul_eq`,
+  {forward}`ArithmeticFunction.sum_card_divisors_mul_eq_iff_sum_moebius_mul_moebius_mul_eq_on`:
+  Möbius inversion for convolution against $`\#\operatorname{divisors}(n / d)`.
+* {forward}`ArithmeticFunction.eq_sum_divisors_moebius_mul_moebius_smul_of_dvd`,
+  {forward}`ArithmeticFunction.eq_sum_divisors_moebius_mul_moebius_mul_of_dvd`: specialization to
+  the divisors of a fixed nonzero integer $`N`.
+* {forward}`ArithmeticFunction.sum_filter_natAbs_coprime_eq_sum_divisors_smul`: expand a sum over
+  integers coprime to a modulus into sums over multiples of its divisors.
+* {forward}`ArithmeticFunction.sum_divisors_moebius_sq`: $`\sum_{d \mid n} \mu(d)^2 = 2^{\omega}(n)`
+  for $`n \ne 0`.
+* {forward}`ArithmeticFunction.sum_divisors_filter_dvd_moebius`: $`\sum_{d \mid r, d \mid k} \mu(d)`
+  is $`1` if $`\gcd(k, r) = 1` and $`0` otherwise, for $`r \ne 0`.
+* {forward}`ArithmeticFunction.sum_Ioc_moebius_sq_le`: $`\sum_{L<m\le M} \mu(m)^2 \le M - L`.
+* {forward}`ArithmeticFunction.abs_moebius_mul_le`: $`|\mu(n) a| \le |a|` in a ring whose linear
+  order is compatible with addition.
+* {forward}`ArithmeticFunction.IsMultiplicative.moebius_sq_mul_nonneg`: $`\mu(n)^2 f(n) \ge 0` for a
+  multiplicative $`f` with nonnegative prime values.
+* {forward}`ArithmeticFunction.moebius_sq_apply_prime_pow`,
+  {forward}`ArithmeticFunction.sum_divisors_filter_sq_dvd_moebius_prime_pow`: both sides of
+  $`\mu(n)^2 = \sum_{d^2 \mid n} \mu(d)` at prime powers.
+* {forward}`ArithmeticFunction.sum_divisors_filter_sq_dvd_moebius`:
+  $`\sum_{d^2 \mid n} \mu(d) = \mu(n)^2`.
+* {forward}`ArithmeticFunction.coe_zeta_mul_dilateSq_moebius_apply`: the convolution form
+  $`(\zeta \cdot \mu_{\square})(n) = \mu(n)^2`, with $`\mu_{\square}` the dilation
+  {name}`ArithmeticFunction.dilateSq` of $`\mu` by squares.
+* {forward}`Nat.div_totient_eq_sum_divisors_moebius_sq_div_totient`:
+  $`n / \varphi(n) = \sum_{d \in \operatorname{divisors}(n)} \mu(d)^2 / \varphi(d)` for every $`n`,
+  in a division ring of characteristic zero.
+* {forward}`Nat.Coprime.moebius_sq_div_totient_mul`: $`\mu(n)^2 / \varphi(n)` is multiplicative on
+  coprime arguments.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Theorem 5.8.3.
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, AMS Colloquium Publications 53 (2004),
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, AMS Colloquium Publications 53 (2004),
   (1.33).
 
 [PNT-moebius-sq]: https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/bfce4045596606d2495e00701eaec933d8893910/PrimeNumberTheoremAnd/IwaniecKowalskiCh1.lean#L1295-L1420
@@ -136,8 +158,8 @@ namespace ArithmeticFunction
 
 open scoped Moebius zeta ArithmeticFunction.sigma
 
-/-- Möbius inversion for a finite sum over integers prime to `r`. The sum at divisor `d`
-is over the multiples of `d` in the original finset, including zero if present. -/
+/-- Möbius inversion for a finite sum over integers prime to {lean}`r`. The sum at divisor $`d`
+is over the multiples of $`d` in the original finset, including zero if present. -/
 theorem sum_filter_natAbs_coprime_eq_sum_divisors_smul {A : Type*} [AddCommGroup A]
     (s : Finset ℤ) (f : ℤ → A) {r : ℕ} (hr : r ≠ 0) :
     ∑ n ∈ s with n.natAbs.Coprime r, f n =
@@ -156,9 +178,9 @@ theorem sum_filter_natAbs_coprime_eq_sum_divisors_smul {A : Type*} [AddCommGroup
 
 variable {G R : Type*}
 
-/-! ### Dirichlet inverse `μ * μ` of `σ 0` -/
+/-! ### Dirichlet inverse $`\mu \cdot \mu` of {lean}`σ 0` -/
 
-/-- `μ * μ` is the left Dirichlet inverse of `σ 0` over `ℤ`. -/
+/-- $`\mu \cdot \mu` is the left Dirichlet inverse of {lean}`σ 0` over $`\mathbb{Z}`. -/
 @[simp]
 theorem moebius_mul_moebius_mul_coe_sigma_zero :
     (μ * μ * σ 0 : ArithmeticFunction ℤ) = 1 :=
@@ -166,28 +188,28 @@ theorem moebius_mul_moebius_mul_coe_sigma_zero :
       = μ * (μ * ζ) * ζ := by rw [← coe_zeta_mul_coe_zeta, ← mul_assoc (μ * μ), mul_assoc μ μ]
     _ = 1 := by rw [moebius_mul_coe_zeta, mul_one, moebius_mul_coe_zeta]
 
-/-- `μ * μ` is the right Dirichlet inverse of `σ 0` over `ℤ`. -/
+/-- $`\mu \cdot \mu` is the right Dirichlet inverse of {lean}`σ 0` over $`\mathbb{Z}`. -/
 @[simp]
 theorem coe_sigma_zero_mul_moebius_mul_moebius :
     ((σ 0 : ArithmeticFunction ℤ) * (μ * μ) : ArithmeticFunction ℤ) = 1 := by
   rw [mul_comm, moebius_mul_moebius_mul_coe_sigma_zero]
 
-/-- `μ * μ` is the left Dirichlet inverse of `σ 0` over any ring. -/
+/-- $`\mu \cdot \mu` is the left Dirichlet inverse of {lean}`σ 0` over any ring. -/
 @[simp]
 theorem coe_moebius_mul_coe_moebius_mul_coe_sigma_zero [Ring R] :
     (μ * μ * σ 0 : ArithmeticFunction R) = 1 := by
   rw [← coe_coe, ← intCoe_mul, ← intCoe_mul, moebius_mul_moebius_mul_coe_sigma_zero, intCoe_one]
 
-/-- `μ * μ` is the right Dirichlet inverse of `σ 0` over any ring. -/
+/-- $`\mu \cdot \mu` is the right Dirichlet inverse of {lean}`σ 0` over any ring. -/
 @[simp]
 theorem coe_sigma_zero_mul_coe_moebius_mul_coe_moebius [Ring R] :
     ((σ 0 : ArithmeticFunction R) * (μ * μ) : ArithmeticFunction R) = 1 := by
   rw [← coe_coe, ← intCoe_mul, ← intCoe_mul, coe_sigma_zero_mul_moebius_mul_moebius, intCoe_one]
 
-/-! ### Prime-power values of `μ * μ` -/
+/-! ### Prime-power values of $`\mu \cdot \mu` -/
 
-/-- At a prime power `p ^ k`, `(μ * μ) (p ^ k)` is `1` at `k = 0`, `-2` at `k = 1`, `1` at `k = 2`,
-and `0` for `k ≥ 3`. -/
+/-- At a prime power $`p^k`, {lean}`(μ * μ) (p ^ k)` is $`1` at $`k = 0`, $`-2` at $`k = 1`, $`1` at
+$`k = 2`, and $`0` for $`k \ge 3`. -/
 theorem moebius_mul_moebius_apply_prime_pow {p : ℕ} (hp : p.Prime) (k : ℕ) :
     (μ * μ) (p ^ k) =
       if k = 0 then 1 else if k = 1 then -2 else if k = 2 then 1 else 0 := by
@@ -217,12 +239,12 @@ theorem moebius_mul_moebius_apply_prime_pow {p : ℕ} (hp : p.Prime) (k : ℕ) :
       have hsub1 : k + 3 - j ≠ 1 := by omega
       simp [moebius_apply_prime_pow hp hsub0, hsub1]
 
-/-- At a prime `p`, `(μ * μ) p = -2`. -/
+/-- At a prime {lean}`p`, {lean}`(μ * μ) p = -2`. -/
 theorem moebius_mul_moebius_apply_prime {p : ℕ} (hp : p.Prime) : (μ * μ) p = -2 := by
   simpa using moebius_mul_moebius_apply_prime_pow hp 1
 
-/-- At a product `p * q` of distinct primes, `(μ * μ) (p * q) = 4`: `μ * μ` is multiplicative and
-takes the value `-2` at primes. -/
+/-- At a product $`p \cdot q` of distinct primes, {lean}`(μ * μ) (p * q) = 4`: $`\mu \cdot \mu` is
+multiplicative and takes the value $`-2` at primes. -/
 theorem moebius_mul_moebius_apply_mul_of_prime {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
     (hpq : p ≠ q) : (μ * μ) (p * q) = 4 := by
   rw [(isMultiplicative_moebius.mul isMultiplicative_moebius).map_mul_of_coprime
@@ -232,7 +254,7 @@ theorem moebius_mul_moebius_apply_mul_of_prime {p q : ℕ} (hp : p.Prime) (hq : 
 
 /-! ### Möbius inversion for divisor-count convolutions -/
 
-/-- **Divisor-count Möbius inversion** for functions to an `AddCommGroup`. -/
+/-- *Divisor-count Möbius inversion* for functions to an {name}`AddCommGroup`. -/
 theorem sum_card_divisors_smul_eq_iff_sum_moebius_mul_moebius_smul_eq
     [AddCommGroup G] {f g : ℕ → G} :
     (∀ n > 0, ∑ d ∈ n.divisors, #(n / d).divisors • f d = g n) ↔
@@ -272,8 +294,8 @@ theorem sum_card_divisors_smul_eq_iff_sum_moebius_mul_moebius_smul_eq
     · have hpos : 0 < n := Nat.pos_of_ne_zero hn
       simp [hpos, hμ n, f', hn]
 
-/-- **Divisor-count Möbius inversion on a divisor-closed set**, for functions to an
-`AddCommGroup`. -/
+/-- *Divisor-count Möbius inversion on a divisor-closed set*, for functions to an
+{name}`AddCommGroup`. -/
 theorem sum_card_divisors_smul_eq_iff_sum_moebius_mul_moebius_smul_eq_on
     [AddCommGroup G] {f g : ℕ → G} (s : Set ℕ) (hs : ∀ m n, m ∣ n → n ∈ s → m ∈ s) :
     (∀ n > 0, n ∈ s → ∑ d ∈ n.divisors, #(n / d).divisors • f d = g n) ↔
@@ -290,7 +312,7 @@ theorem sum_card_divisors_smul_eq_iff_sum_moebius_mul_moebius_smul_eq_on
     exact Finset.sum_congr rfl fun d hd ↦ by
       rw [h d (Nat.pos_of_mem_divisors hd) (hs d n (Nat.dvd_of_mem_divisors hd) hns)]
 
-/-- **Divisor-count Möbius inversion** for functions to a ring. -/
+/-- *Divisor-count Möbius inversion* for functions to a ring. -/
 theorem sum_card_divisors_mul_eq_iff_sum_moebius_mul_moebius_mul_eq
     [NonAssocRing R] {f g : ℕ → R} :
     (∀ n > 0, ∑ d ∈ n.divisors, (#(n / d).divisors : R) * f d = g n) ↔
@@ -298,7 +320,7 @@ theorem sum_card_divisors_mul_eq_iff_sum_moebius_mul_moebius_mul_eq
   simpa only [nsmul_eq_mul, zsmul_eq_mul] using
     sum_card_divisors_smul_eq_iff_sum_moebius_mul_moebius_smul_eq (f := f) (g := g)
 
-/-- **Divisor-count Möbius inversion on a divisor-closed set**, for functions to a ring. -/
+/-- *Divisor-count Möbius inversion on a divisor-closed set*, for functions to a ring. -/
 theorem sum_card_divisors_mul_eq_iff_sum_moebius_mul_moebius_mul_eq_on
     [NonAssocRing R] {f g : ℕ → R} (s : Set ℕ) (hs : ∀ m n, m ∣ n → n ∈ s → m ∈ s) :
     (∀ n > 0, n ∈ s → ∑ d ∈ n.divisors, (#(n / d).divisors : R) * f d = g n) ↔
@@ -306,9 +328,9 @@ theorem sum_card_divisors_mul_eq_iff_sum_moebius_mul_moebius_mul_eq_on
   simpa only [nsmul_eq_mul, zsmul_eq_mul] using
     sum_card_divisors_smul_eq_iff_sum_moebius_mul_moebius_smul_eq_on (f := f) (g := g) s hs
 
-/-- **Divisor-count Möbius inversion at a fixed nonzero level**, for functions to an
-`AddCommGroup`: if `∑_{d ∣ m} #(m / d).divisors • f d = g m` holds for every divisor `m ∣ N`,
-then `f N = ∑_{d ∣ N} (μ * μ) (N / d) • g d`. -/
+/-- *Divisor-count Möbius inversion at a fixed nonzero level*, for functions to an
+{name}`AddCommGroup`: if $`\sum_{d \mid m} \#\operatorname{divisors}(m / d) \cdot f(d) = g(m)` holds
+for every divisor $`m \mid N`, then $`f(N) = \sum_{d \mid N} (\mu \cdot \mu)(N / d) \cdot g(d)`. -/
 theorem eq_sum_divisors_moebius_mul_moebius_smul_of_dvd [AddCommGroup G] {N : ℕ} (hN : N ≠ 0)
     {f g : ℕ → G} (h : ∀ m, m ∣ N → ∑ d ∈ m.divisors, #(m / d).divisors • f d = g m) :
     f N = ∑ d ∈ N.divisors, (μ * μ) (N / d) • g d :=
@@ -316,9 +338,9 @@ theorem eq_sum_divisors_moebius_mul_moebius_smul_of_dvd [AddCommGroup G] {N : �
     fun _ _ hmn hmN ↦ hmn.trans hmN).mp (fun m _ hmN ↦ h m hmN) N (Nat.pos_of_ne_zero hN)
       dvd_rfl).symm
 
-/-- **Divisor-count Möbius inversion at a fixed nonzero level**, for functions to a ring: if
-`∑_{d ∣ m} #(m / d).divisors * f d = g m` holds for every divisor `m ∣ N`, then
-`f N = ∑_{d ∣ N} (μ * μ) (N / d) * g d`. -/
+/-- *Divisor-count Möbius inversion at a fixed nonzero level*, for functions to a ring: if
+$`\sum_{d \mid m} \#\operatorname{divisors}(m / d) \cdot f(d) = g(m)` holds for every divisor
+$`m \mid N`, then $`f(N) = \sum_{d \mid N} (\mu \cdot \mu)(N / d) \cdot g(d)`. -/
 theorem eq_sum_divisors_moebius_mul_moebius_mul_of_dvd [NonAssocRing R] {N : ℕ} (hN : N ≠ 0)
     {f g : ℕ → R} (h : ∀ m, m ∣ N → ∑ d ∈ m.divisors, (#(m / d).divisors : R) * f d = g m) :
     f N = ∑ d ∈ N.divisors, ((μ * μ) (N / d) : R) * g d :=
@@ -328,7 +350,8 @@ theorem eq_sum_divisors_moebius_mul_moebius_mul_of_dvd [NonAssocRing R] {N : ℕ
 
 /-! ### Squarefree values -/
 
-/-- For squarefree `n`, `μ(n)` is `-1` raised to the number of prime factors of `n`. -/
+/-- For squarefree {lean}`n`, $`\mu(n)` is $`-1` raised to the number of prime factors of {lean}`n`.
+-/
 theorem moebius_eq_neg_one_pow_card_primeFactors {n : ℕ} (h : Squarefree n) :
     μ n = (-1) ^ #n.primeFactors := by
   rw [moebius_apply_of_squarefree h, ← cardDistinctFactors_eq_card_primeFactors,
@@ -336,7 +359,7 @@ theorem moebius_eq_neg_one_pow_card_primeFactors {n : ℕ} (h : Squarefree n) :
 
 /-! ### Upper-divisor sums -/
 
-/-- The Möbius sum over divisors of a squarefree number that are multiples of `l`. -/
+/-- The Möbius sum over divisors of a squarefree number that are multiples of {lean}`l`. -/
 theorem sum_moebius_upper (l m : ℕ) (hm : Squarefree m) :
     (∑ d ∈ m.divisors, if l ∣ d then (μ d : ℤ) else 0) =
       if l = m then (μ l : ℤ) else 0 := by
@@ -364,9 +387,9 @@ theorem sum_moebius_upper (l m : ℕ) (hm : Squarefree m) :
 /-! ### Squares of the Möbius function over divisors -/
 
 open scoped omega in
-/-- The squares of the Möbius function summed over the divisors of a nonzero `n` count its
+/-- The squares of the Möbius function summed over the divisors of a nonzero {lean}`n` count its
 squarefree divisors, which are the products of subsets of its distinct prime factors:
-`∑_{d ∣ n} μ(d)² = 2 ^ ω(n)`. -/
+$`\sum_{d \mid n} \mu(d)^2 = 2^{\omega}(n)`. -/
 theorem sum_divisors_moebius_sq [Ring R] {n : ℕ} (hn : n ≠ 0) :
     ∑ d ∈ n.divisors, (μ d : R) ^ 2 = 2 ^ ω n := by
   have hsq (d : ℕ) : (μ d : R) ^ 2 = if Squarefree d then 1 else 0 := by
@@ -377,8 +400,8 @@ theorem sum_divisors_moebius_sq [Ring R] {n : ℕ} (hn : n ≠ 0) :
     factors_eq]
   simp [cardDistinctFactors_eq_card_primeFactors]
 
-/-- The squares of the Möbius function over an interval `L < m ≤ M` sum to at most its length
-`M - L`: each `μ(m)²` is `0` or `1`. -/
+/-- The squares of the Möbius function over an interval $`L < m \le M` sum to at most its length
+$`M - L`: each $`\mu(m)^2` is $`0` or $`1`. -/
 theorem sum_Ioc_moebius_sq_le [Ring R] [PartialOrder R] [IsOrderedRing R] (L M : ℕ) :
     ∑ m ∈ Ioc L M, (μ m : R) ^ 2 ≤ ((M - L : ℕ) : R) := by
   rw [← Nat.card_Ioc, ← nsmul_one]
@@ -400,7 +423,7 @@ theorem norm_mul_moebius_le [SeminormedRing R] (n : ℕ) (a : R) :
   exact norm_moebius_smul_le n a
 
 /-- Multiplying by a value of the Möbius function does not increase the absolute value:
-`|μ(n) a| ≤ |a|`, as `μ(n)` is `0` or `±1`. -/
+$`|\mu(n) a| \le |a|`, as $`\mu(n)` is $`0` or $`\pm1`. -/
 theorem abs_moebius_mul_le [NonAssocRing R] [LinearOrder R] [AddLeftMono R] (n : ℕ) (a : R) :
     |(μ n : R) * a| ≤ |a| := by
   obtain h | h | h : μ n = 0 ∨ μ n = 1 ∨ μ n = -1 := by
@@ -411,7 +434,7 @@ theorem abs_moebius_mul_le [NonAssocRing R] [LinearOrder R] [AddLeftMono R] (n :
 /-! ### Nonnegativity on squarefree integers -/
 
 /-- A multiplicative function with nonnegative prime values is nonnegative on squarefree
-integers, so `μ(n)² f(n) ≥ 0` for every `n`. -/
+integers, so $`\mu(n)^2 f(n) \ge 0` for every {lean}`n`. -/
 theorem IsMultiplicative.moebius_sq_mul_nonneg [CommRing R] [PartialOrder R]
     [IsOrderedRing R] {f : ArithmeticFunction R} (hf : f.IsMultiplicative)
     (hf0 : ∀ p : ℕ, p.Prime → 0 ≤ f p) (n : ℕ) : 0 ≤ (μ n : R) ^ 2 * f n := by
@@ -421,8 +444,8 @@ theorem IsMultiplicative.moebius_sq_mul_nonneg [CommRing R] [PartialOrder R]
     exact prod_nonneg fun p hp ↦ hf0 p (prime_of_mem_primeFactors hp)
   · simp [moebius_eq_zero_of_not_squarefree hn]
 
-/-- The Möbius function summed over the divisors `d` of `r ≠ 0` that divide `k` is `1` if `k` is
-prime to `r` and `0` otherwise. -/
+/-- The Möbius function summed over the divisors $`d` of $`r \ne 0` that divide {lean}`k` is $`1` if
+{lean}`k` is prime to {lean}`r` and $`0` otherwise. -/
 theorem sum_divisors_filter_dvd_moebius [AddCommGroupWithOne R] {r : ℕ} (hr : r ≠ 0) (k : ℕ) :
     ∑ d ∈ r.divisors with d ∣ k, (μ d : R) = if k.Coprime r then 1 else 0 := by
   -- The divisors of `r` that divide `k` are the divisors of `gcd(k, r)`.
@@ -437,8 +460,8 @@ theorem sum_divisors_filter_dvd_moebius [AddCommGroupWithOne R] {r : ℕ} (hr : 
   · rw [ite_eq_left hk, ite_eq_left (Nat.coprime_iff_gcd_eq_one.mpr hk), Int.cast_one]
   · rw [ite_eq_right hk, ite_eq_right (mt Nat.coprime_iff_gcd_eq_one.mp hk), Int.cast_zero]
 
-/-- For `n` positive, the sum of `μ(d / m)` over the multiples `d` of `m` that divide `n` is
-`1` if `m = n` and `0` otherwise. -/
+/-- For {lean}`n` positive, the sum of $`\mu(d / m)` over the multiples $`d` of {lean}`m` that
+divide {lean}`n` is $`1` if $`m = n` and $`0` otherwise. -/
 theorem sum_divisors_ite_moebius [AddCommGroupWithOne R] (m : ℕ) {n : ℕ} (hn : 0 < n) :
     ∑ d ∈ n.divisors, (if m ∣ d then (μ (d / m) : R) else 0) =
       if m = n then 1 else 0 := by
@@ -463,7 +486,7 @@ theorem sum_divisors_ite_moebius [AddCommGroupWithOne R] (m : ℕ) {n : ℕ} (hn
 
 /-! ### The Möbius function over square divisors -/
 
-/-- At a prime power, `μ(p ^ k)²` is `1` for `k ≤ 1` and `0` for `k ≥ 2`. -/
+/-- At a prime power, $`\mu(p^k)^2` is $`1` for $`k \le 1` and $`0` for $`k \ge 2`. -/
 theorem moebius_sq_apply_prime_pow [Ring R] {p : ℕ} (hp : p.Prime) (k : ℕ) :
     (μ (p ^ k) : R) ^ 2 = if k ≤ 1 then 1 else 0 := by
   rcases k with _ | _ | k
@@ -471,8 +494,8 @@ theorem moebius_sq_apply_prime_pow [Ring R] {p : ℕ} (hp : p.Prime) (k : ℕ) :
   · simp [moebius_apply_prime hp]
   · simp [moebius_apply_prime_pow hp]
 
-/-- At a prime power, `∑_{d² ∣ p ^ k} μ(d)` is `1` for `k ≤ 1` and `μ(1) + μ(p) = 0` for
-`k ≥ 2`. -/
+/-- At a prime power, $`\sum_{d^2 \mid p^k} \mu(d)` is $`1` for $`k \le 1` and
+$`\mu(1) + \mu(p) = 0` for $`k \ge 2`. -/
 theorem sum_divisors_filter_sq_dvd_moebius_prime_pow [Ring R] {p : ℕ} (hp : p.Prime) (k : ℕ) :
     ∑ d ∈ (p ^ k).divisors with d ^ 2 ∣ p ^ k, (μ d : R) = if k ≤ 1 then 1 else 0 := by
   rw [sum_filter, Nat.sum_divisors_prime_pow hp]
@@ -483,9 +506,9 @@ theorem sum_divisors_filter_sq_dvd_moebius_prime_pow [Ring R] {p : ℕ} (hp : p.
   · rw [sum_range_succ', sum_range_succ']
     simp [moebius_apply_prime hp, moebius_apply_prime_pow hp]
 
-/-- **`μ²` as a sum over square divisors** (Iwaniec–Kowalski (1.33)):
-`μ(n)² = ∑_{d² ∣ n} μ(d)`. Both sides are `1` when `n` is squarefree and `0` otherwise
-(`ArithmeticFunction.moebius_sq`). -/
+/-- *$`\mu^2` as a sum over square divisors* (Iwaniec–Kowalski (1.33)):
+$`\mu(n)^2 = \sum_{d^2 \mid n} \mu(d)`. Both sides are $`1` when {lean}`n` is squarefree and $`0`
+otherwise ({name}`ArithmeticFunction.moebius_sq`). -/
 theorem sum_divisors_filter_sq_dvd_moebius [Ring R] (n : ℕ) :
     ∑ d ∈ n.divisors with d ^ 2 ∣ n, (μ d : R) = (μ n : R) ^ 2 := by
   induction n using Nat.recOnPosPrimePosCoprime with
@@ -499,8 +522,9 @@ theorem sum_divisors_filter_sq_dvd_moebius [Ring R] (n : ℕ) :
     rw [hf, hm, hn, isMultiplicative_moebius.map_mul_of_coprime hmn, Int.cast_mul,
       (Int.cast_commute _ _).mul_pow]
 
-/-- **`μ² = ζ * μ_□`**: the convolution of `ζ` with the dilation of `μ` by squares is `μ²`,
-`(ζ * μ_□)(n) = ∑_{d² ∣ n} μ(d) = μ(n)²`, in any ring. -/
+/-- *$`\mu^2 = \zeta \cdot \mu_{\square}`*: the convolution of $`\zeta` with the dilation of $`\mu`
+by squares is $`\mu^2`, $`(\zeta \cdot \mu_{\square})(n) = \sum_{d^2 \mid n} \mu(d) = \mu(n)^2`, in
+any ring. -/
 theorem coe_zeta_mul_dilateSq_moebius_apply [Ring R] (n : ℕ) :
     ((ζ : ArithmeticFunction R) * (μ : ArithmeticFunction R).dilateSq) n = (μ n : R) ^ 2 := by
   rw [mul_dilateSq_apply, ← sum_divisors_filter_sq_dvd_moebius]
@@ -516,14 +540,15 @@ section Totient
 
 variable {K : Type*}
 
-/-- For coprime `m` and `n`, `μ(m n)² / φ(m n) = (μ(m)² / φ(m)) (μ(n)² / φ(n))` in a field. -/
+/-- For coprime {lean}`m` and {lean}`n`,
+$`\mu(m n)^2 / \varphi(m n) = (\mu(m)^2 / \varphi(m)) (\mu(n)^2 / \varphi(n))` in a field. -/
 theorem _root_.Nat.Coprime.moebius_sq_div_totient_mul [Field K] {m n : ℕ} (h : m.Coprime n) :
     (μ (m * n) : K) ^ 2 / (m * n).totient =
       (μ m : K) ^ 2 / m.totient * ((μ n : K) ^ 2 / n.totient) := by
   rw [isMultiplicative_moebius.map_mul_of_coprime h, Nat.totient_mul h, Int.cast_mul,
     Nat.cast_mul, mul_pow, mul_div_mul_comm]
 
-/-- The arithmetic function `n ↦ μ(n)² / φ(n)` with values in a field `K`. -/
+/-- The arithmetic function $`n \mapsto \mu(n)^2 / \varphi(n)` with values in a field {lean}`K`. -/
 noncomputable def moebiusSqDivTotient (K : Type*) [Field K] : ArithmeticFunction K :=
   ⟨fun n ↦ (μ n : K) ^ 2 / n.totient, by simp⟩
 
@@ -531,19 +556,19 @@ noncomputable def moebiusSqDivTotient (K : Type*) [Field K] : ArithmeticFunction
 theorem moebiusSqDivTotient_apply [Field K] (n : ℕ) :
     moebiusSqDivTotient K n = (μ n : K) ^ 2 / n.totient := (rfl)
 
-/-- `n ↦ μ(n)² / φ(n)` is multiplicative. -/
+/-- $`n \mapsto \mu(n)^2 / \varphi(n)` is multiplicative. -/
 theorem isMultiplicative_moebiusSqDivTotient [Field K] :
     (moebiusSqDivTotient K).IsMultiplicative :=
   ⟨by simp, fun h ↦ by simpa only [moebiusSqDivTotient_apply] using h.moebius_sq_div_totient_mul⟩
 
-/-- `μ(n)² / φ(n)` is nonnegative in an ordered field. -/
+/-- $`\mu(n)^2 / \varphi(n)` is nonnegative in an ordered field. -/
 theorem moebiusSqDivTotient_nonneg [Field K] [LinearOrder K] [IsStrictOrderedRing K] (n : ℕ) :
     0 ≤ moebiusSqDivTotient K n := by
   rw [moebiusSqDivTotient_apply]
   positivity
 
-/-- At a prime power, `μ(p ^ k)² / φ(p ^ k)` is `1` for `k = 0`, `1 / (p - 1)` for `k = 1` and
-`0` for `k ≥ 2`. -/
+/-- At a prime power, $`\mu(p^k)^2 / \varphi(p^k)` is $`1` for $`k = 0`, $`1 / (p - 1)` for $`k = 1`
+and $`0` for $`k \ge 2`. -/
 theorem moebiusSqDivTotient_apply_prime_pow [Field K] {p : ℕ} (hp : p.Prime) (k : ℕ) :
     moebiusSqDivTotient K (p ^ k) =
       if k = 0 then 1 else if k = 1 then ((p : K) - 1)⁻¹ else 0 := by
@@ -553,8 +578,8 @@ theorem moebiusSqDivTotient_apply_prime_pow [Field K] {p : ℕ} (hp : p.Prime) (
   · simp [Nat.totient_prime hp, Nat.cast_sub hp.one_le]
   · simp
 
-/-- The arithmetic function `n ↦ μ(n) / φ(n)`, with the totient bundled as
-`ArithmeticFunction.jordanTotient 1`. -/
+/-- The arithmetic function $`n \mapsto \mu(n) / \varphi(n)`, with the totient bundled as
+{lean}`ArithmeticFunction.jordanTotient 1`. -/
 private noncomputable def moebiusDivTotient (K : Type*) [Field K] : ArithmeticFunction K :=
   ((μ : ArithmeticFunction ℤ) : ArithmeticFunction K).pdiv ↑(jordanTotient 1)
 
@@ -567,10 +592,10 @@ private theorem isMultiplicative_moebiusDivTotient [Field K] :
     (moebiusDivTotient K).IsMultiplicative :=
   isMultiplicative_moebius.intCast.pdiv (isMultiplicative_jordanTotient 1).intCast
 
-/-- **The totient quotient as a sum over squarefree divisors.** For every natural number `n`,
-`n / φ(n) = ∑_{d ∈ n.divisors} μ(d)² / φ(d)` in a division ring of characteristic zero. At `n = 0`
-both sides are `0`: the finite set `Nat.divisors 0` is empty, and division by `φ(0) = 0` gives
-`0`. -/
+/-- *The totient quotient as a sum over squarefree divisors.* For every natural number {lean}`n`,
+$`n / \varphi(n) = \sum_{d \in \operatorname{divisors}(n)} \mu(d)^2 / \varphi(d)` in a division ring
+of characteristic zero. At $`n = 0` both sides are $`0`: the finite set {lean}`Nat.divisors 0` is
+empty, and division by $`\varphi(0) = 0` gives $`0`. -/
 theorem _root_.Nat.div_totient_eq_sum_divisors_moebius_sq_div_totient [DivisionRing K]
     [CharZero K] (n : ℕ) :
     (n : K) / n.totient = ∑ d ∈ n.divisors, (μ d : K) ^ 2 / d.totient := by
@@ -606,33 +631,34 @@ section InvId
 
 variable {K : Type*} [Field K]
 
-/-- The arithmetic function `n ↦ 1 / n` with values in a field `K`. -/
+/-- The arithmetic function $`n \mapsto 1 / n` with values in a field {lean}`K`. -/
 noncomputable def invId (K : Type*) [Field K] : ArithmeticFunction K :=
   ⟨fun n ↦ (n : K)⁻¹, by simp⟩
 
 @[simp]
 theorem invId_apply (n : ℕ) : invId K n = (n : K)⁻¹ := (rfl)
 
-/-- `n ↦ 1 / n` is multiplicative. -/
+/-- $`n \mapsto 1 / n` is multiplicative. -/
 theorem isMultiplicative_invId : (invId K).IsMultiplicative :=
   ⟨by simp, fun {m n} _ ↦ by simp only [invId_apply, Nat.cast_mul, mul_inv]⟩
 
-/-- The arithmetic function `n ↦ μ(n) / n` with values in a field `K`, the Dirichlet inverse of
-`ArithmeticFunction.invId` (`ArithmeticFunction.moebiusDivId_mul_invId`). -/
+/-- The arithmetic function $`n \mapsto \mu(n) / n` with values in a field {lean}`K`, the Dirichlet
+inverse of {name}`ArithmeticFunction.invId` ({forward}`ArithmeticFunction.moebiusDivId_mul_invId`).
+-/
 noncomputable def moebiusDivId (K : Type*) [Field K] : ArithmeticFunction K :=
   ⟨fun n ↦ (μ n : K) / n, by simp⟩
 
 @[simp]
 theorem moebiusDivId_apply (n : ℕ) : moebiusDivId K n = (μ n : K) / n := (rfl)
 
-/-- `n ↦ μ(n) / n` is multiplicative. -/
+/-- $`n \mapsto \mu(n) / n` is multiplicative. -/
 theorem isMultiplicative_moebiusDivId : (moebiusDivId K).IsMultiplicative :=
   ⟨by simp, fun {m n} h ↦ by
     simp only [moebiusDivId_apply, isMultiplicative_moebius.map_mul_of_coprime h, Int.cast_mul,
       Nat.cast_mul, mul_div_mul_comm]⟩
 
-/-- At a prime power, `μ(p ^ k) / p ^ k` is `1` for `k = 0`, `-1 / p` for `k = 1` and `0` for
-`k ≥ 2`. -/
+/-- At a prime power, $`\mu(p^k) / p^k` is $`1` for $`k = 0`, $`-1 / p` for $`k = 1` and $`0` for
+$`k \ge 2`. -/
 theorem moebiusDivId_apply_prime_pow {p : ℕ} (hp : p.Prime) (k : ℕ) :
     moebiusDivId K (p ^ k) = if k = 0 then 1 else if k = 1 then -(p : K)⁻¹ else 0 := by
   rw [moebiusDivId_apply]
@@ -641,7 +667,7 @@ theorem moebiusDivId_apply_prime_pow {p : ℕ} (hp : p.Prime) (k : ℕ) :
   · simp [moebius_apply_prime hp, neg_div]
   · simp [moebius_apply_prime_pow hp]
 
-/-- `n ↦ μ(n) / n` is the Dirichlet inverse of `n ↦ 1 / n`. -/
+/-- $`n \mapsto \mu(n) / n` is the Dirichlet inverse of $`n \mapsto 1 / n`. -/
 theorem moebiusDivId_mul_invId : moebiusDivId K * invId K = 1 := by
   ext n
   rw [ArithmeticFunction.mul_apply, ArithmeticFunction.one_apply]

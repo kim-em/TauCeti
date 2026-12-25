@@ -13,83 +13,95 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Counting
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Regroup
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Trivial
 public import TauCeti.LinearAlgebra.Submodule.Zeta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear ideal counts and the exact abscissa of the trivial ideal weight
 
-Mathlib's `NumberField.Ideal.tendsto_norm_le_div_atTop₀` says that the number of nonzero integral
-ideals of `𝓞 K` of absolute norm at most `x` is asymptotic to `ρ x`, with `ρ` the positive residue
-of the Dedekind zeta function.  This file turns that single asymptotic into the *two-sided* linear
-bounds that later ideal-counting estimates are measured against, and then spends them on the exact
-abscissa of absolute convergence of the trivial ideal weight.
+Mathlib's {name}`NumberField.Ideal.tendsto_norm_le_div_atTop₀` says that the number of nonzero
+integral ideals of $`\mathcal{O} K` of absolute norm at most $`x` is asymptotic to $`\rho x`, with
+$`\rho` the positive residue of the Dedekind zeta function. This file turns that single asymptotic
+into the _two-sided_ linear bounds that later ideal-counting estimates are measured against, and
+then spends them on the exact abscissa of absolute convergence of the trivial ideal weight.
 
-Both directions are needed.  Convergence uses the upper bound alone: it makes the partial sums of
-the norm coefficients `O(n)`, so Mathlib's `LSeriesSummable_of_sum_norm_bigO` gives absolute
-convergence on `Re s > 1`.  Divergence at `s = 1` uses both bounds together, to estimate the mass
-of a block `N < n ≤ m N` of fixed ratio `m` as a difference of endpoint counts: the lower bound at
-the right endpoint `m N` and the upper bound at the left endpoint `N` leave the block at least
-`lower * m N - upper * N` of coefficient mass, so the terms `‖a n‖ / n` add up to at least
-`lower - upper / m`, which is at least `lower / 2` once `m ≥ 2 * upper / lower`, while the blocks
-of a convergent series of nonnegative terms must become arbitrarily small.
+Both directions are needed. Convergence uses the upper bound alone: it makes the partial sums of the
+norm coefficients $`O(n)`, so Mathlib's {name}`LSeriesSummable_of_sum_norm_bigO` gives absolute
+convergence on $`\operatorname{Re} s > 1`. Divergence at $`s = 1` uses both bounds together, to
+estimate the mass of a block $`N < n \le m N` of fixed ratio $`m` as a difference of endpoint
+counts: the lower bound at the right endpoint $`m N` and the upper bound at the left endpoint $`N`
+leave the block at least $`\operatorname{lower} \cdot m N - \operatorname{upper} \cdot N` of
+coefficient mass, so the terms $`\|a n\| / n` add up to at least
+$`\operatorname{lower} - \operatorname{upper} / m`, which is at least $`\operatorname{lower} / 2`
+once $`m \ge 2 \cdot \operatorname{upper} / \operatorname{lower}`, while the blocks of a convergent
+series of nonnegative terms must become arbitrarily small.
 
 ## Main definitions
 
-* `TauCeti.IdealCountingLinearBounds K` packages positive constants `lower` and `upper` with the
-  two-sided bound `lower * x ≤ #{I ≠ 0 | N(I) ≤ x} ≤ upper * x`, valid from cutoff `1` on.
-* `TauCeti.card_primePowersLE_isBigO` transfers the upper ideal-count bound to the number of
-  prime-power ideals at most `x`.
+* {forward}`TauCeti.IdealCountingLinearBounds` for $`K` packages positive constants
+  {forward (full := TauCeti.IdealCountingLinearBounds.lower)}`lower` and
+  {forward (full := TauCeti.IdealCountingLinearBounds.upper)}`upper` with the two-sided bound
+  $`\operatorname{lower} \cdot x \le \#\{I \ne 0 \mid N(I) \le x\} \le \operatorname{upper} \cdot x`,
+  valid from cutoff $`1` on.
+* {forward}`TauCeti.card_primePowersLE_isBigO` transfers the upper ideal-count bound to the number
+  of prime-power ideals at most $`x`.
 
 ## Main results
 
-* `TauCeti.idealCount_linearBounds`: such a package exists for every number field.
-* `TauCeti.abscissaOfAbsConv_normCoeff_one`: the abscissa of absolute convergence of the trivial
-  ideal weight is exactly `1`; `TauCeti.LSeriesSummable_normCoeff_one_iff` is the sharp
-  convergence criterion.
-* `TauCeti.abscissaOfAbsConv_dedekindZetaCoeff` and `TauCeti.LSeriesSummable_dedekindZetaCoeff_iff`
-  are the same two statements for `TauCeti.dedekindZetaCoeff`, the coefficient system Mathlib's
-  `NumberField.dedekindZeta` is the `LSeries` of.  That system counts *all* integral ideals, so it
-  differs from the trivial norm coefficients at `n = 0` and the two statements are related only
-  through the `n ≠ 0` congruence `LSeries.abscissaOfAbsConv_congr`.
-* `TauCeti.analyticOnNhd_dedekindZeta`: Mathlib's `NumberField.dedekindZeta` is holomorphic on
-  `Re s > 1`.
-* `TauCeti.hasSum_absNorm_rpow_neg_dedekindZeta_re`: for real `s > 1`, the sum of `N(𝔟) ^ (-s)`
-  over the nonzero integral ideals is `ζ_K(s)`.
-* `TauCeti.sum_absNorm_rpow_neg_le_dedekindZeta_re`: for real `s > 1`, a finite sum of
-  `N(𝔟) ^ (-s)` over integral ideals is at most `ζ_K(s)`.
-* `TauCeti.submoduleZeta_eq_ofReal_dedekindZeta_re`: for natural `s ≥ 2`, the ideal zeta sum
-  `∑_𝔟 [𝓞 K : 𝔟] ^ (-s)` over the ideals of finite index (`Module.submoduleZeta`) is `ζ_K(s)`.
-* `TauCeti.summable_idealTerm_of_bounded_of_one_lt_re`: a uniformly bounded weight has an
-  absolutely convergent ideal-indexed Dirichlet series on `Re s > 1`, and
-  `TauCeti.summable_idealTerm_of_unitary_of_one_lt_re` is its unitary specialization.
-* `TauCeti.analyticOnNhd_LSeries_of_bounded`: the L-series of a uniformly bounded weight is
-  holomorphic on `Re s > 1`, and `TauCeti.analyticOnNhd_LSeries_of_unitary` is its unitary
-  specialization.
-* `TauCeti.idealAbscissaOfAbsConv_lt_re_of_bounded`: the same hypothesis places the ideal-indexed
-  abscissa of absolute convergence strictly below every `Re s > 1`.
+* {forward}`TauCeti.idealCount_linearBounds`: such a package exists for every number field.
+* {forward}`TauCeti.abscissaOfAbsConv_normCoeff_one`: the abscissa of absolute convergence of the
+  trivial ideal weight is exactly $`1`; {forward}`TauCeti.LSeriesSummable_normCoeff_one_iff` is the
+  sharp convergence criterion.
+* {forward}`TauCeti.abscissaOfAbsConv_dedekindZetaCoeff` and
+  {forward}`TauCeti.LSeriesSummable_dedekindZetaCoeff_iff` are the same two statements for
+  {name}`TauCeti.dedekindZetaCoeff`, the coefficient system Mathlib's
+  {name}`NumberField.dedekindZeta` is the {name}`LSeries` of. That system counts _all_ integral
+  ideals, so it differs from the trivial norm coefficients at $`n = 0` and the two statements are
+  related only through the $`n \ne 0` congruence {name}`LSeries.abscissaOfAbsConv_congr`.
+* {forward}`TauCeti.analyticOnNhd_dedekindZeta`: Mathlib's {name}`NumberField.dedekindZeta` is
+  holomorphic on $`\operatorname{Re} s > 1`.
+* {forward}`TauCeti.hasSum_absNorm_rpow_neg_dedekindZeta_re`: for real $`s > 1`, the sum of
+  $`N(\mathfrak{b})^{-s}` over the nonzero integral ideals is $`\zeta_K(s)`.
+* {forward}`TauCeti.sum_absNorm_rpow_neg_le_dedekindZeta_re`: for real $`s > 1`, a finite sum of
+  $`N(\mathfrak{b})^{-s}` over integral ideals is at most $`\zeta_K(s)`.
+* {forward}`TauCeti.submoduleZeta_eq_ofReal_dedekindZeta_re`: for natural $`s \ge 2`, the ideal zeta
+  sum $`\sum_{\mathfrak{b}} [\mathcal{O} K : \mathfrak{b}]^{-s}` over the ideals of finite index
+  ({name}`Module.submoduleZeta`) is $`\zeta_K(s)`.
+* {forward}`TauCeti.summable_idealTerm_of_bounded_of_one_lt_re`: a uniformly bounded weight has an
+  absolutely convergent ideal-indexed Dirichlet series on $`\operatorname{Re} s > 1`, and
+  {forward}`TauCeti.summable_idealTerm_of_unitary_of_one_lt_re` is its unitary specialization.
+* {forward}`TauCeti.analyticOnNhd_LSeries_of_bounded`: the L-series of a uniformly bounded weight is
+  holomorphic on $`\operatorname{Re} s > 1`, and {forward}`TauCeti.analyticOnNhd_LSeries_of_unitary`
+  is its unitary specialization.
+* {forward}`TauCeti.idealAbscissaOfAbsConv_lt_re_of_bounded`: the same hypothesis places the
+  ideal-indexed abscissa of absolute convergence strictly below every $`\operatorname{Re} s > 1`.
 
 ## Implementation notes
 
-The counting function is Mathlib's own
-`Nat.card {I : (Ideal (𝓞 K))⁰ // (Ideal.absNorm (I : Ideal (𝓞 K)) : ℝ) ≤ x}`, written out rather
-than abbreviated, so that the bounds apply to `NumberField.Ideal.tendsto_norm_le_div_atTop₀`
-without a translation lemma.  The cutoff `N(I) ≤ x` is real and inclusive, matching the
-summatory functions of `TauCeti/NumberTheory/ArithmeticDirichletSeries/AbelSummation.lean`.
+The counting function is Mathlib's own {forward_lean (ns := TauCeti)}`Nat.card
+{I : nonZeroDivisors (Ideal (NumberField.RingOfIntegers K)) //
+(Ideal.absNorm (I : Ideal (NumberField.RingOfIntegers K)) : ℝ) ≤ x}`, written out rather
+than abbreviated, so that the bounds apply to {name}`NumberField.Ideal.tendsto_norm_le_div_atTop₀`
+without a translation lemma. The cutoff $`N(I) \le x` is real and inclusive, matching the summatory
+functions of {module -checked}`TauCeti.NumberTheory.ArithmeticDirichletSeries.AbelSummation`.
 
-`TauCeti.NumberTheory.EffectiveBounds.IdealCount` proves the *effective* bound
-`#{I ≠ 0 | N(I) ≤ x} ≤ x² 2^[K:ℚ]`, with an explicit constant but the wrong exponent; it cannot
-prove convergence at `Re s > 1`, and it has no lower bound at all.
+{module -checked}`TauCeti.NumberTheory.EffectiveBounds.IdealCount` proves the _effective_ bound
+$`\#\{I \ne 0 \mid N(I) \le x\} \le x^2 \, 2^{[K:\mathbb{Q}]}`, with an explicit constant but the
+wrong exponent; it cannot prove convergence at $`\operatorname{Re} s > 1`, and it has no lower bound
+at all.
 
 ## Relationship to other estimates
 
 The unweighted prime-power cardinality estimate is separate from the weighted higher-prime-power
-estimates in `HigherPrimePowers.lean`.  The abscissa results above depend only on the two-sided
-linear ideal counts, not on the analytic continuation of the Dedekind zeta function or its pole at
-`s = 1`.
+estimates in {module -checked}`TauCeti.NumberTheory.ArithmeticDirichletSeries.HigherPrimePowers`.
+The abscissa results above depend only on the two-sided linear ideal counts, not on the analytic
+continuation of the Dedekind zeta function or its pole at $`s = 1`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII.
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapters II--III.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapters II--III.
 -/
 
 public section
@@ -118,7 +130,7 @@ theorem card_absNorm_real_le_mono {x y : ℝ} (h : x ≤ y) :
   injection hab with hab'
   exact Subtype.ext hab'
 
-/-- From cutoff `1` on there is at least one nonzero integral ideal of bounded absolute norm,
+/-- From cutoff $`1` on there is at least one nonzero integral ideal of bounded absolute norm,
 namely the unit ideal. -/
 theorem one_le_card_absNorm_real_le {x : ℝ} (hx : 1 ≤ x) :
     1 ≤ Nat.card {I : (Ideal (𝓞 K))⁰ // (Ideal.absNorm (I : Ideal (𝓞 K)) : ℝ) ≤ x} := by
@@ -130,14 +142,16 @@ theorem one_le_card_absNorm_real_le {x : ℝ} (hx : 1 ≤ x) :
 
 /-! ### Two-sided linear bounds -/
 
-/-- **Two-sided positive linear bounds for the ideal-counting function** of a number field `K`:
-constants `lower` and `upper`, both positive, with
-`lower * x ≤ #{I ≠ 0 | N(I) ≤ x} ≤ upper * x` for every cutoff `x ≥ 1`.
+/-- *Two-sided positive linear bounds for the ideal-counting function* of a number field {lean}`K`:
+constants {forward (full := TauCeti.IdealCountingLinearBounds.lower)}`lower` and
+{forward (full := TauCeti.IdealCountingLinearBounds.upper)}`upper`, both positive, with
+$`\operatorname{lower} \cdot x \le \#\{I \ne 0 \mid N(I) \le x\} \le \operatorname{upper} \cdot x`
+for every cutoff $`x \ge 1`.
 
-Only the existence of such a package matters; `TauCeti.idealCount_linearBounds` provides it from
-Mathlib's asymptotic `NumberField.Ideal.tendsto_norm_le_div_atTop₀`. Both inequalities are used:
-the upper one alone gives absolute convergence to the right of `1`, and the two together give
-divergence at `1`. -/
+Only the existence of such a package matters; {forward}`TauCeti.idealCount_linearBounds` provides it
+from Mathlib's asymptotic {name}`NumberField.Ideal.tendsto_norm_le_div_atTop₀`. Both inequalities
+are used: the upper one alone gives absolute convergence to the right of $`1`, and the two together
+give divergence at $`1`. -/
 structure IdealCountingLinearBounds where
   /-- The constant in the lower bound. -/
   lower : ℝ
@@ -147,19 +161,20 @@ structure IdealCountingLinearBounds where
   lower_pos : 0 < lower
   /-- The constant in the upper bound is positive. -/
   upper_pos : 0 < upper
-  /-- The lower bound, valid from cutoff `1` on. -/
+  /-- The lower bound, valid from cutoff $`1` on. -/
   le_card (x : ℝ) (hx : 1 ≤ x) :
     lower * x ≤ Nat.card {I : (Ideal (𝓞 K))⁰ // (Ideal.absNorm (I : Ideal (𝓞 K)) : ℝ) ≤ x}
-  /-- The upper bound, valid from cutoff `1` on. -/
+  /-- The upper bound, valid from cutoff $`1` on. -/
   card_le (x : ℝ) (hx : 1 ≤ x) :
     (Nat.card {I : (Ideal (𝓞 K))⁰ // (Ideal.absNorm (I : Ideal (𝓞 K)) : ℝ) ≤ x} : ℝ) ≤ upper * x
 
-/-- **Beyond a threshold the count lies between two multiples of `x`.**  There is a cutoff
-`X ≥ 1` such that every `x ≥ X` has at least `r / 2 * x` and at most `(r + 1) * x` nonzero integral
-ideals of absolute norm at most `x`, where `r` is `NumberField.dedekindZeta_residue K`.
+/-- *Beyond a threshold the count lies between two multiples of $`x`.* There is a cutoff $`X \ge 1`
+such that every $`x \ge X` has at least $`r / 2 \cdot x` and at most $`(r + 1) \cdot x` nonzero
+integral ideals of absolute norm at most $`x`, where $`r` is
+{lean}`NumberField.dedekindZeta_residue K`.
 
-The constants are not optimal and are not meant to be: `idealCount_linearBounds` needs only that
-some positive multiples of `x` sandwich the count above the cutoff. -/
+The constants are not optimal and are not meant to be: {forward}`idealCount_linearBounds` needs only
+that some positive multiples of $`x` sandwich the count above the cutoff. -/
 private theorem exists_le_card_and_card_le_of_le :
     ∃ X : ℝ, 1 ≤ X ∧ ∀ x : ℝ, X ≤ x →
       NumberField.dedekindZeta_residue K / 2 * x ≤
@@ -181,21 +196,21 @@ private theorem exists_le_card_and_card_le_of_le :
   have hxpos : 0 < x := lt_of_lt_of_le zero_lt_one h₃
   exact ⟨(le_div_iff₀ hxpos).mp h₁.le, (div_le_iff₀ hxpos).mp h₂.le⟩
 
-/-- **Below the threshold, `X⁻¹` serves as the lower constant.**  For `1 ≤ x ≤ X` there are at
-least `X⁻¹ * x` nonzero integral ideals of absolute norm at most `x`.  This is the half of
-`idealCount_linearBounds`'s lower bound that the asymptotic does not reach, and it asks for nothing
-beyond `1 ≤ x ≤ X`. -/
+/-- *Below the threshold, $`X^{-1}` serves as the lower constant.* For $`1 \le x \le X` there are at
+least $`X^{-1} \cdot x` nonzero integral ideals of absolute norm at most {lean}`x`. This is the half
+of {forward}`idealCount_linearBounds`'s lower bound that the asymptotic does not reach, and it asks
+for nothing beyond $`1 \le x \le X`. -/
 private theorem inv_mul_le_card_of_le_of_le {X x : ℝ} (hx : 1 ≤ x) (hxX : x ≤ X) :
     X⁻¹ * x ≤ Nat.card {I : (Ideal (𝓞 K))⁰ // (Ideal.absNorm (I : Ideal (𝓞 K)) : ℝ) ≤ x} :=
   le_trans (inv_mul_le_one_of_le₀ hxX (zero_le_one.trans (hx.trans hxX)))
     (by exact_mod_cast one_le_card_absNorm_real_le K hx)
 
-/-- **Two-sided linear ideal counts.** The number of nonzero integral ideals of absolute norm at
-most `x` is bounded above and below by positive multiples of `x`, for every cutoff `x ≥ 1`.
+/-- *Two-sided linear ideal counts.* The number of nonzero integral ideals of absolute norm at
+most $`x` is bounded above and below by positive multiples of $`x`, for every cutoff $`x \ge 1`.
 
-Both constants come from Mathlib's asymptotic `NumberField.Ideal.tendsto_norm_le_div_atTop₀`,
-whose limit is positive by `NumberField.dedekindZeta_residue_pos`; below the threshold produced by
-that limit the bounds are secured by the unit ideal and by monotonicity of the count. -/
+Both constants come from Mathlib's asymptotic {name}`NumberField.Ideal.tendsto_norm_le_div_atTop₀`,
+whose limit is positive by {name}`NumberField.dedekindZeta_residue_pos`; below the threshold
+produced by that limit the bounds are secured by the unit ideal and by monotonicity of the count. -/
 theorem idealCount_linearBounds : Nonempty (IdealCountingLinearBounds K) := by
   set r : ℝ := NumberField.dedekindZeta_residue K
   have hpos : 0 < r := NumberField.dedekindZeta_residue_pos K
@@ -225,7 +240,7 @@ theorem idealCount_linearBounds : Nonempty (IdealCountingLinearBounds K) := by
           ≤ M := by rw [hM]; exact_mod_cast card_absNorm_real_le_mono K hxX.le
       exact h1.trans ((le_max_right _ _).trans (le_mul_of_one_le_right hupos.le hx))
 
-/-- The number of prime-power ideals with absolute norm at most `x` is `O(x)`. -/
+/-- The number of prime-power ideals with absolute norm at most $`x` is $`O(x)`. -/
 theorem card_primePowersLE_isBigO (K : Type*) [Field K] [NumberField K] :
     (fun x : ℝ ↦ ((primePowersLE K x).card : ℝ)) =O[atTop] fun x : ℝ ↦ x := by
   obtain ⟨b⟩ := idealCount_linearBounds K
@@ -261,9 +276,9 @@ theorem UnitaryIdealWeight.norm_normCoeff_le_norm_normCoeff_one (χ : UnitaryIde
   simpa using Finset.sum_le_sum fun I (_ : I ∈ Ideal.absNormFiber (𝓞 K) n) ↦
     χ.norm_le_one (I : Ideal (𝓞 K))
 
-/-- **The partial sums of the trivial norm coefficients are the ideal counts.** Summing the norm
-coefficients of the trivial ideal weight over `1 ≤ k ≤ n` counts the nonzero integral ideals of
-absolute norm at most `n`, because the absolute-norm fibres partition them. -/
+/-- *The partial sums of the trivial norm coefficients are the ideal counts.* Summing the norm
+coefficients of the trivial ideal weight over $`1 \le k \le n` counts the nonzero integral ideals of
+absolute norm at most {lean}`n`, because the absolute-norm fibres partition them. -/
 theorem sum_norm_normCoeff_one (n : ℕ) :
     ∑ k ∈ Finset.Icc 1 n, ‖normCoeff K (1 : IdealArithmeticFunction K) k‖
       = Nat.card {I : (Ideal (𝓞 K))⁰ // (Ideal.absNorm (I : Ideal (𝓞 K)) : ℝ) ≤ (n : ℝ)} := by
@@ -290,7 +305,7 @@ theorem sum_norm_normCoeff_one (n : ℕ) :
 
 /-! ### The exact abscissa of the trivial ideal weight -/
 
-/-- The upper linear ideal count makes the partial sums of the trivial norm coefficients `O(n)`. -/
+/-- The upper linear ideal count makes the partial sums of the trivial norm coefficients $`O(n)`. -/
 theorem isBigO_sum_norm_normCoeff_one :
     (fun n : ℕ ↦ ∑ k ∈ Finset.Icc 1 n, ‖normCoeff K (1 : IdealArithmeticFunction K) k‖)
       =O[atTop] fun n : ℕ ↦ (n : ℝ) ^ (1 : ℝ) := by
@@ -301,7 +316,8 @@ theorem isBigO_sum_norm_normCoeff_one :
   rw [sum_norm_normCoeff_one, Real.rpow_one, Real.norm_natCast, Real.norm_natCast]
   exact b.card_le n h1
 
-/-- The Dirichlet series of the trivial ideal weight converges absolutely on `Re s > 1`. -/
+/-- The Dirichlet series of the trivial ideal weight converges absolutely on
+$`\operatorname{Re} s > 1`. -/
 theorem abscissaOfAbsConv_normCoeff_one_le :
     LSeries.abscissaOfAbsConv (normCoeff K (1 : IdealArithmeticFunction K)) ≤ 1 := by
   refine LSeries.abscissaOfAbsConv_le_of_forall_lt_LSeriesSummable (x := 1) fun y hy ↦ ?_
@@ -338,7 +354,7 @@ private theorem lower_mul_sub_upper_mul_le_sum_Ioc_norm_normCoeff_one
   linarith
 
 /-- Dividing all coefficients in a positive block by its right endpoint underestimates the
-corresponding Dirichlet-series terms at `s = 1`. -/
+corresponding Dirichlet-series terms at $`s = 1`. -/
 private theorem sum_Ioc_norm_normCoeff_one_div_le_sum_Ioc_norm_term {m N : ℕ} (hN : 1 ≤ N) :
     (∑ k ∈ Finset.Ioc N (m * N), ‖normCoeff K (1 : IdealArithmeticFunction K) k‖) /
         ((m * N : ℕ) : ℝ) ≤
@@ -354,14 +370,15 @@ private theorem sum_Ioc_norm_normCoeff_one_div_le_sum_Ioc_norm_term {m N : ℕ} 
   refine div_le_div_of_nonneg_left (norm_nonneg _) hkpos ?_
   exact_mod_cast hk2
 
-/-- **The fixed-ratio block lower bound.** Once the block ratio `m` is at least
-`2 * upper / lower`, the terms of the Dirichlet series of the trivial ideal weight at `s = 1` over
-a block `N < k ≤ m N` add up to at least `lower / 2`, uniformly in `N ≥ 1`.
+/-- *The fixed-ratio block lower bound.* Once the block ratio {lean}`m` is at least
+{lean}`2 * b.upper / b.lower`, the terms of the Dirichlet series of the trivial ideal weight at
+$`s = 1` over a block $`N < k \le m N` add up to at least $`\operatorname{lower} / 2`, uniformly in
+$`N \ge 1`.
 
 Both linear ideal counts enter, as a difference of endpoint counts: the lower bound at the right
-endpoint `m N` and the upper bound at the left endpoint `N` leave the block at least
-`lower * m N - upper * N` of coefficient mass, and every term of the block is divided by at most
-`m N`. -/
+endpoint $`m N` and the upper bound at the left endpoint {lean}`N` leave the block at least
+$`\operatorname{lower} \cdot m N - \operatorname{upper} \cdot N` of coefficient mass, and every term
+of the block is divided by at most $`m N`. -/
 private theorem lower_div_two_le_sum_Ioc_norm_term (b : IdealCountingLinearBounds K) {m N : ℕ}
     (hm : 2 * b.upper / b.lower ≤ (m : ℝ)) (hN : 1 ≤ N) :
     b.lower / 2 ≤ ∑ k ∈ Finset.Ioc N (m * N),
@@ -390,13 +407,14 @@ private theorem lower_div_two_le_sum_Ioc_norm_term (b : IdealCountingLinearBound
     _ ≤ ∑ k ∈ Finset.Ioc N (m * N), ‖normCoeff K (1 : IdealArithmeticFunction K) k‖ :=
       lower_mul_sub_upper_mul_le_sum_Ioc_norm_normCoeff_one K b hm1 hN
 
-/-- **Divergence at `s = 1`.** The Dirichlet series of the trivial ideal weight does not converge
-at `s = 1`.
+/-- *Divergence at $`s = 1`.* The Dirichlet series of the trivial ideal weight does not converge
+at $`s = 1`.
 
 The two-sided linear ideal counts are what force this: by
-`TauCeti.lower_div_two_le_sum_Ioc_norm_term` every block `N < n ≤ m N` of fixed ratio
-`m ≥ 2 * upper / lower` carries mass at least `lower / 2`, whereas the blocks of a convergent
-series of nonnegative terms become arbitrarily small. -/
+{name}`TauCeti.lower_div_two_le_sum_Ioc_norm_term` every block $`N < n \le m N` of fixed ratio
+$`m \ge 2 \cdot \operatorname{upper} / \operatorname{lower}` carries mass at least
+$`\operatorname{lower} / 2`, whereas the blocks of a convergent series of nonnegative terms become
+arbitrarily small. -/
 theorem not_LSeriesSummable_normCoeff_one :
     ¬ LSeriesSummable (normCoeff K (1 : IdealArithmeticFunction K)) 1 := by
   intro hsum
@@ -436,11 +454,11 @@ theorem not_LSeriesSummable_normCoeff_one :
 
 /-! ### The exact abscissa, and its Dedekind zeta form -/
 
-/-- **The exact abscissa of absolute convergence of the trivial ideal weight is `1`.**
+/-- *The exact abscissa of absolute convergence of the trivial ideal weight is $`1`.*
 
-The upper linear ideal count on its own supplies convergence on `Re s > 1`, and the two counts
-together supply divergence at `s = 1`; no analytic continuation of the Dedekind zeta function, and
-no knowledge of its pole, is involved. -/
+The upper linear ideal count on its own supplies convergence on $`\operatorname{Re} s > 1`, and the
+two counts together supply divergence at $`s = 1`; no analytic continuation of the Dedekind zeta
+function, and no knowledge of its pole, is involved. -/
 @[simp]
 theorem abscissaOfAbsConv_normCoeff_one :
     LSeries.abscissaOfAbsConv (normCoeff K (1 : IdealArithmeticFunction K)) = 1 := by
@@ -450,7 +468,7 @@ theorem abscissaOfAbsConv_normCoeff_one :
     (LSeriesSummable_of_abscissaOfAbsConv_lt_re (s := 1) (by simpa using not_le.mp h))
 
 /-- The Dirichlet series of the trivial ideal weight converges exactly on the open half-plane
-`Re s > 1`; on the line `Re s = 1` it diverges. -/
+$`\operatorname{Re} s > 1`; on the line $`\operatorname{Re} s = 1` it diverges. -/
 @[simp]
 theorem LSeriesSummable_normCoeff_one_iff {s : ℂ} :
     LSeriesSummable (normCoeff K (1 : IdealArithmeticFunction K)) s ↔ 1 < s.re := by
@@ -468,7 +486,7 @@ theorem LSeriesSummable_normCoeff_one_iff {s : ℂ} :
     exact_mod_cast h
 
 /-- The ideal-indexed Dirichlet series of the trivial ideal weight converges absolutely exactly on
-`Re s > 1`. -/
+$`\operatorname{Re} s > 1`. -/
 theorem summable_idealTerm_one_iff {K : Type*} [Field K] [NumberField K] {s : ℂ} :
     Summable (idealTerm K (1 : IdealArithmeticFunction K) s) ↔ 1 < s.re := by
   refine ⟨fun h ↦ (LSeriesSummable_normCoeff_one_iff K).mp (LSeriesSummable_normCoeff K h),
@@ -476,19 +494,20 @@ theorem summable_idealTerm_one_iff {K : Type*} [Field K] [NumberField K] {s : �
   exact summable_idealTerm_of_nonneg K 1 (fun _ ↦ zero_le_one)
     ((LSeriesSummable_normCoeff_one_iff K).mpr h)
 
-/-- **A uniformly bounded weight converges wherever the trivial weight does.** If every value of
-`f` on a nonzero integral ideal has modulus at most `C`, its ideal-indexed Dirichlet series
-converges absolutely on `Re s > 1`.
+/-- *A uniformly bounded weight converges wherever the trivial weight does.* If every value of
+{lean}`f` on a nonzero integral ideal has modulus at most {lean}`C`, its ideal-indexed Dirichlet
+series converges absolutely on $`\operatorname{Re} s > 1`.
 
-The bound may be any nonnegative real — a negative `C` makes the hypothesis unsatisfiable, since
-`‖f I‖` is a norm — and no `C = 1` normalisation is wanted, since a weight is often bounded by
-something other than `1` without being rescaled. The unitary case — a Dirichlet or Galois
-character, of modulus `1` at the good primes and `0` at the bad ones — is `C = 1`, and is packaged
-as `summable_idealTerm_of_unitary_of_one_lt_re`. Stating the hypothesis here as a bound rather than
-as unitarity is what lets the vanishing at the bad primes pass without a special case.
+The bound may be any nonnegative real — a negative {lean}`C` makes the hypothesis unsatisfiable,
+since $`\|f I\|` is a norm — and no $`C = 1` normalisation is wanted, since a weight is often
+bounded by something other than $`1` without being rescaled. The unitary case — a Dirichlet or
+Galois character, of modulus $`1` at the good primes and $`0` at the bad ones — is $`C = 1`, and is
+packaged as {forward}`summable_idealTerm_of_unitary_of_one_lt_re`. Stating the hypothesis here as a
+bound rather than as unitarity is what lets the vanishing at the bad primes pass without a special
+case.
 
-Only one direction holds, unlike `summable_idealTerm_one_iff`: a weight that vanishes identically
-is bounded by every nonnegative `C` and converges everywhere. -/
+Only one direction holds, unlike {name}`summable_idealTerm_one_iff`: a weight that vanishes
+identically is bounded by every nonnegative {lean}`C` and converges everywhere. -/
 theorem summable_idealTerm_of_bounded_of_one_lt_re {K : Type*} [Field K] [NumberField K]
     {f : IdealArithmeticFunction K} {C : ℝ} (hf : ∀ I : (Ideal (𝓞 K))⁰, ‖f I‖ ≤ C) {s : ℂ}
     (hs : 1 < s.re) : Summable (idealTerm K f s) := by
@@ -503,13 +522,16 @@ theorem summable_idealTerm_of_bounded_of_one_lt_re {K : Type*} [Field K] [Number
   gcongr
   exact hf I
 
-/-- **A unitary weight converges on `Re s > 1`.** The specialization of
-`summable_idealTerm_of_bounded_of_one_lt_re` at `C = 1`, through
-`TauCeti.UnitaryIdealWeight.norm_le_one`: a unitary weight has modulus `1` on the good ideals and
-vanishes on the rest, so it is bounded by `1` on all of them and the caller is left no case split.
+/-- *A unitary weight converges on $`\operatorname{Re} s > 1`.* The specialization of
+{name}`summable_idealTerm_of_bounded_of_one_lt_re` at $`C = 1`, through
+{name}`TauCeti.UnitaryIdealWeight.norm_le_one`: a unitary weight has modulus $`1` on the good ideals
+and vanishes on the rest, so it is bounded by $`1` on all of them and the caller is left no case
+split.
 
-This is the form the Euler-product code consumes, its `hasProd_eulerFactor` asking for exactly a
-`Summable (idealTerm K · s)` hypothesis on the weight's passage to `IdealArithmeticFunction`. -/
+This is the form the Euler-product code consumes, its
+{name (scope := "TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Analytic")}`TauCeti.UnitaryIdealWeight.hasProd_eulerFactor`
+asking for exactly a {lean}`Summable (idealTerm K · s)` hypothesis on the weight's passage to
+{name}`IdealArithmeticFunction`. -/
 theorem summable_idealTerm_of_unitary_of_one_lt_re {K : Type*} [Field K] [NumberField K]
     (χ : UnitaryIdealWeight K) {s : ℂ} (hs : 1 < s.re) :
     Summable (idealTerm K χ.toIdealArithmeticFunction s) := by
@@ -517,8 +539,9 @@ theorem summable_idealTerm_of_unitary_of_one_lt_re {K : Type*} [Field K] [Number
   rw [UnitaryIdealWeight.toIdealArithmeticFunction_apply]
   exact χ.norm_le_one _
 
-/-- **The L-series of a uniformly bounded weight is holomorphic on `Re s > 1`**, the half-plane
-on which it converges absolutely by `summable_idealTerm_of_bounded_of_one_lt_re`. -/
+/-- *The L-series of a uniformly bounded weight is holomorphic on $`\operatorname{Re} s > 1`*, the
+half-plane on which it converges absolutely by {name}`summable_idealTerm_of_bounded_of_one_lt_re`.
+-/
 theorem analyticOnNhd_LSeries_of_bounded {K : Type*} [Field K] [NumberField K]
     {f : IdealArithmeticFunction K} {C : ℝ} (hf : ∀ I : (Ideal (𝓞 K))⁰, ‖f I‖ ≤ C) :
     AnalyticOnNhd ℂ (LSeries (normCoeff K f)) {s | 1 < s.re} :=
@@ -527,8 +550,9 @@ theorem analyticOnNhd_LSeries_of_bounded {K : Type*} [Field K] [NumberField K]
       LSeriesSummable_normCoeff K (summable_idealTerm_of_bounded_of_one_lt_re hf
         (by simpa using hy))).trans_lt (mod_cast hs)
 
-/-- **The L-series of a unitary weight is holomorphic on `Re s > 1`.** The specialization of
-`analyticOnNhd_LSeries_of_bounded` at `C = 1`, through `TauCeti.UnitaryIdealWeight.norm_le_one`. -/
+/-- *The L-series of a unitary weight is holomorphic on $`\operatorname{Re} s > 1`.* The
+specialization of {name}`analyticOnNhd_LSeries_of_bounded` at $`C = 1`, through
+{name}`TauCeti.UnitaryIdealWeight.norm_le_one`. -/
 theorem analyticOnNhd_LSeries_of_unitary {K : Type*} [Field K] [NumberField K]
     (χ : UnitaryIdealWeight K) :
     AnalyticOnNhd ℂ (LSeries (normCoeff K χ.toIdealArithmeticFunction)) {s | 1 < s.re} :=
@@ -536,10 +560,11 @@ theorem analyticOnNhd_LSeries_of_unitary {K : Type*} [Field K] [NumberField K]
     rw [UnitaryIdealWeight.toIdealArithmeticFunction_apply]
     exact χ.norm_le_one _
 
-/-- **A uniformly bounded weight has ideal-indexed abscissa below every `Re s > 1`.** This is the
-form in which `summable_idealTerm_of_bounded_of_one_lt_re` feeds results stated strictly to the
-right of `TauCeti.idealAbscissaOfAbsConv`, such as the termwise differentiation of the Euler
-logarithm: absolute convergence at a point between `1` and `Re s` bounds the abscissa. -/
+/-- *A uniformly bounded weight has ideal-indexed abscissa below every $`\operatorname{Re} s > 1`.*
+This is the form in which {name}`summable_idealTerm_of_bounded_of_one_lt_re` feeds results stated
+strictly to the right of {name}`TauCeti.idealAbscissaOfAbsConv`, such as the termwise
+differentiation of the Euler logarithm: absolute convergence at a point between $`1` and
+$`\operatorname{Re} s` bounds the abscissa. -/
 theorem idealAbscissaOfAbsConv_lt_re_of_bounded {K : Type*} [Field K] [NumberField K]
     {f : IdealArithmeticFunction K} {C : ℝ} (hf : ∀ I : (Ideal (𝓞 K))⁰, ‖f I‖ ≤ C) {s : ℂ}
     (hs : 1 < s.re) : idealAbscissaOfAbsConv K f < s.re := by
@@ -548,7 +573,7 @@ theorem idealAbscissaOfAbsConv_lt_re_of_bounded {K : Type*} [Field K] [NumberFie
     (summable_idealTerm_of_bounded_of_one_lt_re hf (by simpa using hy1))) ?_
   simpa using hys
 
-/-- **The Dedekind zeta series has abscissa of absolute convergence `1`.** -/
+/-- *The Dedekind zeta series has abscissa of absolute convergence $`1`.* -/
 @[simp]
 theorem abscissaOfAbsConv_dedekindZetaCoeff :
     LSeries.abscissaOfAbsConv (fun n ↦ (dedekindZetaCoeff K n : ℂ)) = 1 := by
@@ -556,23 +581,23 @@ theorem abscissaOfAbsConv_dedekindZetaCoeff :
   refine LSeries.abscissaOfAbsConv_congr fun {n} hn ↦ ?_
   rw [normCoeff_one_apply, ite_eq_right hn]
 
-/-- The Dedekind zeta series converges exactly on the open half-plane `Re s > 1`. -/
+/-- The Dedekind zeta series converges exactly on the open half-plane $`\operatorname{Re} s > 1`. -/
 @[simp]
 theorem LSeriesSummable_dedekindZetaCoeff_iff {s : ℂ} :
     LSeriesSummable (fun n ↦ (dedekindZetaCoeff K n : ℂ)) s ↔ 1 < s.re := by
   rw [← LSeriesSummable_normCoeff_one_iff K]
   exact LSeriesSummable_congr s fun {n} hn ↦ by rw [normCoeff_one_apply, ite_eq_right hn]
 
-/-- **The Dedekind zeta function is holomorphic on `Re s > 1`**, the half-plane on which it is the
-sum of its Dirichlet series. -/
+/-- *The Dedekind zeta function is holomorphic on $`\operatorname{Re} s > 1`*, the half-plane on
+which it is the sum of its Dirichlet series. -/
 theorem analyticOnNhd_dedekindZeta :
     AnalyticOnNhd ℂ (NumberField.dedekindZeta K) {s | 1 < s.re} := by
   rw [funext (dedekindZeta_eq_LSeries_dedekindZetaCoeff K)]
   exact (LSeries_analyticOnNhd _).mono fun s (hs : 1 < s.re) ↦ by
     simpa [abscissaOfAbsConv_dedekindZetaCoeff] using EReal.coe_lt_coe_iff.mpr hs
 
-/-- **The Dedekind zeta series at real `s > 1`.** The sum of `N(𝔟) ^ (-s)` over the nonzero
-integral ideals `𝔟` of `𝓞 K` is `ζ_K(s)`. -/
+/-- *The Dedekind zeta series at real $`s > 1`.* The sum of $`N(\mathfrak{b})^{-s}` over the nonzero
+integral ideals $`\mathfrak{b}` of $`\mathcal{O} K` is $`\zeta_K(s)`. -/
 theorem hasSum_absNorm_rpow_neg_dedekindZeta_re {K : Type*} [Field K] [NumberField K] {s : ℝ}
     (hs : 1 < s) :
     HasSum (fun I : (Ideal (𝓞 K))⁰ ↦ (Ideal.absNorm (I : Ideal (𝓞 K)) : ℝ) ^ (-s))
@@ -588,9 +613,10 @@ theorem hasSum_absNorm_rpow_neg_dedekindZeta_re {K : Type*} [Field K] [NumberFie
   rw [dedekindZeta_eq_LSeries_normCoeff_one, LSeries_normCoeff K hsum]
   exact (Complex.hasSum_re hsum.hasSum).congr_fun fun I ↦ (h_re I).symm
 
-/-- **A finite partial sum of the Dedekind zeta series is at most `ζ_K(s)`.** For real `s > 1`
-and every finite set `S` of integral ideals, `∑_{𝔟 ∈ S} N(𝔟) ^ (-s) ≤ ζ_K(s)`. The zero ideal, of
-norm `0`, contributes `0 ^ (-s) = 0`. -/
+/-- *A finite partial sum of the Dedekind zeta series is at most $`\zeta_K(s)`.* For real $`s > 1`
+and every finite set {lean}`S` of integral ideals,
+$`\sum_{\mathfrak{b} \in S} N(\mathfrak{b})^{-s} \le \zeta_K(s)`. The zero ideal, of norm $`0`,
+contributes $`0^{-s} = 0`. -/
 theorem sum_absNorm_rpow_neg_le_dedekindZeta_re {K : Type*} [Field K] [NumberField K] {s : ℝ}
     (hs : 1 < s) (S : Finset (Ideal (𝓞 K))) :
     ∑ 𝔟 ∈ S, (Ideal.absNorm 𝔟 : ℝ) ^ (-s) ≤ (NumberField.dedekindZeta K s).re := by
@@ -609,9 +635,9 @@ theorem sum_absNorm_rpow_neg_le_dedekindZeta_re {K : Type*} [Field K] [NumberFie
     _ = (NumberField.dedekindZeta K s).re := h_zeta.tsum_eq
 
 open scoped ENNReal in
-/-- **The ideal zeta sum of `𝓞 K` is the Dedekind zeta function.** For `s ≥ 2`,
-`∑_𝔟 [𝓞 K : 𝔟]^(-s) = ζ_K(s)`, the sum running over the ideals of finite index, that is the nonzero
-ideals, of `𝓞 K`. -/
+/-- *The ideal zeta sum of $`\mathcal{O} K` is the Dedekind zeta function.* For $`s \ge 2`,
+$`\sum_{\mathfrak{b}} [\mathcal{O} K : \mathfrak{b}]^{-s} = \zeta_K(s)`, the sum running over the
+ideals of finite index, that is the nonzero ideals, of $`\mathcal{O} K`. -/
 theorem submoduleZeta_eq_ofReal_dedekindZeta_re {K : Type*} [Field K] [NumberField K] {s : ℕ}
     (hs : 2 ≤ s) :
     Module.submoduleZeta (𝓞 K) (𝓞 K) s = ENNReal.ofReal (NumberField.dedekindZeta K s).re := by

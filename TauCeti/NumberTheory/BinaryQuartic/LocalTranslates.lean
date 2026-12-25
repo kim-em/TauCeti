@@ -10,13 +10,15 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup.Ca
 public import TauCeti.NumberTheory.Padics.RingHoms
 import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
 
+set_option doc.verso true
+
 /-!
 # Integral translates of binary quartics over a discrete valuation ring
 
 If an integral quartic has an integral translate in the Cartan double coset of
-`diag(1, ϖᵏ)`, then `ϖ²ᵏ` divides its discriminant. This bounds the possible double cosets
-for a nonsingular quartic, and shows that its local orbit weight is one whenever the
-discriminant is not divisible by the square of the uniformizer.
+$`\operatorname{diag}(1, \varpi^k)`, then $`\varpi^{2k}` divides its discriminant. This bounds the
+possible double cosets for a nonsingular quartic, and shows that its local orbit weight is one
+whenever the discriminant is not divisible by the square of the uniformizer.
 
 ## References
 
@@ -35,8 +37,8 @@ namespace TauCeti.BinaryQuartic
 variable {R : Type*} [CommRing R]
 
 /-- For a diagonal translate to have coefficients in the source ring, it is necessary
-and sufficient that `r²` divide the leading coefficient and `r` divide the next coefficient,
-where `r` maps to the unit `u` defining the diagonal. -/
+and sufficient that $`r^2` divide the leading coefficient and {lean}`r` divide the next coefficient,
+where {lean}`r` maps to the unit {lean}`u` defining the diagonal. -/
 theorem mk_diagGL_smul_mem_coefficientRange_iff {S : Type*} [CommRing S]
     {φ : R →+* S} (hφ : Function.Injective φ) {r : R} {u : Sˣ}
     (hu : φ r = u) (f : BinaryQuartic R) :
@@ -62,9 +64,9 @@ theorem mk_diagGL_smul_mem_coefficientRange_iff {S : Type*} [CommRing S]
     rw [hcoeff i]
     fin_cases i <;> simp [ha, hb, hu, Function.comp_apply] <;> ring
 
-/-- If a projective translate of an integral quartic is integral and the translating element
-lies in the double coset of `diag(1, π ^ k)`, then `ϖ ^ (k * 2)` divides the discriminant,
-where the coefficient map sends `ϖ` to the unit `π`. -/
+/-- If a projective translate of an integral quartic is integral and the translating element lies in
+the double coset of $`\operatorname{diag}(1, \pi^k)`, then $`\varpi^{k \cdot 2}` divides the
+discriminant, where the coefficient map sends {lean}`ϖ` to the unit {lean}`π`. -/
 theorem pow_mul_two_dvd_disc_of_mem_doubleCoset {S : Type*} [CommRing S]
     {φ : R →+* S} (hφ : Function.Injective φ) {ϖ : R} {π : Sˣ}
     (hπ : φ ϖ = π) {k : ℕ} {g : PGL(2, S)} (f : BinaryQuartic R)
@@ -145,7 +147,7 @@ theorem integralOrbitWeight_eq_one_of_not_sq_dvd_disc {ϖ : R} (hϖ : Irreducibl
 
 end FractionField
 
-/-- At any prime `p`, a nonsingular integral quartic has only finitely many local
+/-- At any prime {lean}`p`, a nonsingular integral quartic has only finitely many local
 right cosets of integral translates. -/
 theorem finite_padic_orbitWeightCosets_of_disc_ne_zero {p : ℕ} [Fact p.Prime]
     (f : BinaryQuartic ℤ_[p]) (hf : f.disc ≠ 0) :
@@ -154,7 +156,8 @@ theorem finite_padic_orbitWeightCosets_of_disc_ne_zero {p : ℕ} [Fact p.Prime]
       (coefficientRange (algebraMap ℤ_[p] ℚ_[p])) (algebraMap ℤ_[p] ℚ_[p] ∘ f)).Finite :=
   finite_orbitWeightCosets_of_disc_ne_zero PadicInt.irreducible_p f hf
 
-/-- At any prime `p`, the local orbit weight is one if `p²` does not divide the discriminant. -/
+/-- At any prime {lean}`p`, the local orbit weight is one if $`p^2` does not divide the
+discriminant. -/
 theorem integralOrbitWeight_padic_eq_one_of_not_sq_dvd_disc {p : ℕ} [Fact p.Prime]
     (f : BinaryQuartic ℤ_[p]) (hf : ¬(p : ℤ_[p]) ^ 2 ∣ f.disc) :
     integralOrbitWeight (algebraMap ℤ_[p] ℚ_[p] ∘ f) (algebraMap ℤ_[p] ℚ_[p]) = 1 :=

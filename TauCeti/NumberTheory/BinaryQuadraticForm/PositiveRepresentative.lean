@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.BinaryQuadraticForm.Content
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Positive-leading representatives of indefinite binary forms
 
@@ -19,7 +21,7 @@ existing special-linear action. This applies to both square and nonsquare discri
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7, Theorem 7.7 and the narrow analogue.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7, Theorem 7.7 and the narrow analogue.
 -/
 
 public section
@@ -60,8 +62,8 @@ theorem exists_isCoprime_eval_pos (f : BinaryQuadraticForm ℤ) (hD : 0 < f.disc
   rw [hscale] at hval
   exact pos_of_mul_pos_right hval (sq_nonneg _)
 
-/-- An indefinite integral form representing an integer coprime to a nonzero `M` also represents a
-positive integer coprime to `M`. -/
+/-- An indefinite integral form representing an integer coprime to a nonzero {lean}`M` also
+represents a positive integer coprime to {lean}`M`. -/
 theorem exists_eval_pos_and_isCoprime (f : BinaryQuadraticForm ℤ) (hD : 0 < f.discrim) {M : ℤ}
     (hM : M ≠ 0) {x y : ℤ} (hxy : IsCoprime (f.eval x y) M) :
     ∃ u v : ℤ, 0 < f.eval u v ∧ IsCoprime (f.eval u v) M := by

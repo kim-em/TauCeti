@@ -9,29 +9,36 @@ public import TauCeti.NumberTheory.Chebotarev.GaloisCharacter.Cyclotomic.Series
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Restrict
 import TauCeti.NumberTheory.Chebotarev.GaloisCharacter.Nonvanishing
 import TauCeti.NumberTheory.NumberField.DedekindZeta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Nonvanishing of cyclotomic character series on the line `Re s = 1`
+# Nonvanishing of cyclotomic character series on the line $`\operatorname{Re} s = 1`
 
-For a cyclotomic extension `F = K(μ_m)` of a number field `K` and a nontrivial character `χ` of
-`Gal(F/K)`, the continued `L`-series `cyclotomicCharacterSeriesC K F χ` does not vanish anywhere
-on the line `Re s = 1`. The series of the trivial character, which has a pole at `s = 1`, is
+For a cyclotomic extension $`F = K(\mu_m)` of a number field $`K` and a nontrivial character $`\chi`
+of $`\operatorname{Gal}(F/K)`, the continued $`L`-series
+$`\operatorname{cyclotomicCharacterSeriesC}(K, F, \chi)` does not vanish anywhere on the line
+$`\operatorname{Re} s = 1`. The series of the trivial character, which has a pole at $`s = 1`, is
 treated for every finite Galois extension in
-`TauCeti.NumberTheory.Chebotarev.GaloisCharacter.Nonvanishing`.
+{module}`TauCeti.NumberTheory.Chebotarev.GaloisCharacter.Nonvanishing`.
 
 ## Main results
 
-* `NumberField.Chebotarev.cyclotomicCharacterSeriesC_ne_zero_of_re_eq_one`: for `F = K(μ_m)`
-  and `χ ≠ 1`, the continued series of `χ` is nonzero on `Re s = 1`.
-* `NumberField.Chebotarev.continuousOn_logDeriv_cyclotomicCharacterSeriesC`: for nontrivial
-  characters, the logarithmic derivative is continuous on `Re s ≥ 1`.
+* {forward}`NumberField.Chebotarev.cyclotomicCharacterSeriesC_ne_zero_of_re_eq_one`: for
+  $`F = K(\mu_m)` and $`\chi \ne 1`, the continued series of $`\chi` is nonzero on
+  $`\operatorname{Re} s = 1`.
+* {forward}`NumberField.Chebotarev.continuousOn_logDeriv_cyclotomicCharacterSeriesC`: for nontrivial
+  characters, the logarithmic derivative is continuous on $`\operatorname{Re} s \ge 1`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, Chapter 4.
-* The case analysis on `χ²` follows Mathlib's `Mathlib/NumberTheory/LSeries/Nonvanishing.lean`
-  (Michael Stoll and David Loeffler), where `DirichletCharacter.LFunction_ne_zero_of_re_eq_one`
-  proves the analogous statement for Dirichlet `L`-functions.
+* H. Davenport, _Multiplicative Number Theory_, Chapter 4.
+* The case analysis on $`\chi^2` follows Mathlib's
+  {module -checked}`Mathlib.NumberTheory.LSeries.Nonvanishing` (Michael Stoll and David Loeffler),
+  where
+  {name (scope := "Mathlib.NumberTheory.LSeries.Nonvanishing")}`DirichletCharacter.LFunction_ne_zero_of_re_eq_one`
+  proves the analogous statement for Dirichlet $`L`-functions.
 -/
 
 public section
@@ -44,8 +51,9 @@ namespace NumberField.Chebotarev
 variable {K F : Type*} [Field K] [NumberField K] [Field F] [NumberField F] [Algebra K F]
   [IsGalois K F]
 
-/-- **Nonvanishing on `Re s = 1`.** For `F = K(μ_m)` and a nontrivial character `χ` of
-`Gal(F/K)`, the continued `L`-series of `χ` does not vanish at any `s` with `Re s = 1`. -/
+/-- *Nonvanishing on $`\operatorname{Re} s = 1`.* For $`F = K(\mu_m)` and a nontrivial character
+{lean}`χ` of $`\operatorname{Gal}(F/K)`, the continued $`L`-series of {lean}`χ` does not vanish at
+any {lean}`s` with $`\operatorname{Re} s = 1`. -/
 theorem cyclotomicCharacterSeriesC_ne_zero_of_re_eq_one (m : ℕ)
     [IsCyclotomicExtension {m} K F] (χ : (F ≃ₐ[K] F) →* ℂˣ) (hχ : χ ≠ 1) {s : ℂ}
     (hs : s.re = 1) : cyclotomicCharacterSeriesC K F χ s ≠ 0 := by
@@ -72,10 +80,11 @@ theorem cyclotomicCharacterSeriesC_ne_zero_of_re_eq_one (m : ℕ)
       (hdiff (χ ^ 2) hχ2 (by norm_num [hs])).continuousAt (hL (χ ^ 2))
 
 variable (K F) in
-/-- **Continuity of the logarithmic derivative on `Re s ≥ 1`.** For `F = K(μ_m)` and a nontrivial
-character `χ` of `Gal(F/K)`, the logarithmic derivative of the continued series of `χ` is
-continuous on the closed half-plane `Re s ≥ 1`: the series is holomorphic on a neighbourhood of it
-and does not vanish on it. -/
+/-- *Continuity of the logarithmic derivative on $`\operatorname{Re} s \ge 1`.* For $`F = K(\mu_m)`
+and a nontrivial character {lean}`χ` of $`\operatorname{Gal}(F/K)`, the logarithmic derivative of
+the continued series of {lean}`χ` is continuous on the closed half-plane
+$`\operatorname{Re} s \ge 1`: the series is holomorphic on a neighbourhood of it and does not vanish
+on it. -/
 theorem continuousOn_logDeriv_cyclotomicCharacterSeriesC (m : ℕ)
     [IsCyclotomicExtension {m} K F] (χ : (F ≃ₐ[K] F) →* ℂˣ) (hχ : χ ≠ 1) :
     ContinuousOn (logDeriv (cyclotomicCharacterSeriesC K F χ)) {s | 1 ≤ s.re} := by

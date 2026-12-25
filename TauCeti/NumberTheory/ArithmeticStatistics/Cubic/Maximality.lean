@@ -9,43 +9,49 @@ public import TauCeti.Algebra.CubicAlgebra.Index.Form
 public import TauCeti.NumberTheory.ArithmeticStatistics.DavenportHeilbronn.Basic
 public import TauCeti.RingTheory.IntegralOrder.LocalMaximality
 import TauCeti.LinearAlgebra.Basis.ExtendedIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Davenport–Heilbronn sets and local cubic maximality
 
-The integral sieve `Uₚ` (`TauCeti.Cubic.davenportHeilbronnSet p`) is defined in
-`TauCeti.NumberTheory.ArithmeticStatistics.DavenportHeilbronn.Basic`.
+The integral sieve $`U_p` ({forward_lean}`TauCeti.Cubic.davenportHeilbronnSet p`) is defined in
+{module}`TauCeti.NumberTheory.ArithmeticStatistics.DavenportHeilbronn.Basic`.
 
-The main result is the **Davenport–Heilbronn criterion**: the cubic ring `R(f)` of an integral
-binary cubic form `f` is maximal at a prime `p` exactly when `f ∈ Uₚ`. More generally, a
-commutative ring `A` with a `ℤ`-basis `⟨1, c 1, c 2⟩` is maximal at `p` exactly when the index
-form of the basis lies in `Uₚ`. Maximality at `p` is tested on ideals
-(`TauCeti.IntegralOrder.isMaximalAt_iff_forall_ideal`): `A` fails to be maximal at `p` exactly
-when an ideal `J ⊋ p A` has `J * J ⊆ p J`, that is when `p⁻¹ J` is an overring. If `f ∉ Uₚ`, such
-an ideal is `(p, ω, θ)` when `p ∣ f` and `(p, ω)` in a basis with `p² ∣ a` and `p ∣ b`; these
-give the overrings `ℤ + ℤ (ω / p) + ℤ (θ / p)` and `ℤ + ℤ (ω / p) + ℤ θ`. Conversely an element
-of such a `J` outside `p A` can be moved to the second vector of a basis, and the multiplication
-table in that basis puts the index form outside `Uₚ`.
+The main result is the *Davenport–Heilbronn criterion*: the cubic ring $`R(f)` of an integral binary
+cubic form $`f` is maximal at a prime $`p` exactly when $`f \in U_p`. More generally, a commutative
+ring $`A` with a $`\mathbb{Z}`-basis $`\langle1, c 1, c 2\rangle` is maximal at $`p` exactly when
+the index form of the basis lies in $`U_p`. Maximality at $`p` is tested on ideals
+({name}`TauCeti.IntegralOrder.isMaximalAt_iff_forall_ideal`): $`A` fails to be maximal at $`p`
+exactly when an ideal $`J \supsetneq p A` has $`J \cdot J \subseteq p(J)`, that is when $`p^{-1} J`
+is an overring. If $`f \notin U_p`, such an ideal is $`(p, \omega, \theta)` when $`p \mid f` and
+$`(p, \omega)` in a basis with $`p^2 \mid a` and $`p \mid b`; these give the overrings
+$`\mathbb{Z} + \mathbb{Z} (\omega / p) + \mathbb{Z} (\theta / p)` and
+$`\mathbb{Z} + \mathbb{Z} (\omega / p) + \mathbb{Z} \theta`. Conversely an element of such a $`J`
+outside $`p A` can be moved to the second vector of a basis, and the multiplication table in that
+basis puts the index form outside $`U_p`.
 
 ## Main results
 
-* `Module.Basis.isMaximalAt_iff_indexForm_mem_davenportHeilbronnSet`: a ring with a `ℤ`-basis
-  `⟨1, c 1, c 2⟩` is maximal at `p` iff the index form of the basis lies in `Uₚ`.
-* `Cubic.CubicAlgebra.isMaximalAt_iff_mem_davenportHeilbronnSet`: `R(f)` is maximal at `p` iff
-  `f ∈ Uₚ`.
-* `Module.Basis.exists_basis_indexForm_dvd_of_not_isMaximalAt`: nonmaximal cubic rings have small
-  overrings; if `A` is not maximal at `p`, some basis `⟨1, c' 1, c' 2⟩` has index form divisible
-  by `p`, or with `p ^ 2 ∣ a` and `p ∣ b`.
-* `Cubic.CubicAlgebra.exists_ideal_mul_self_le_span_mul_of_dvd_coeffs`,
-  `Cubic.CubicAlgebra.exists_ideal_mul_self_le_span_mul_of_sq_dvd_a_of_dvd_b`: the ideals
-  `(p, ω, θ)` and `(p, ω)` of `R(f)` giving those overrings.
+* {forward}`Module.Basis.isMaximalAt_iff_indexForm_mem_davenportHeilbronnSet`: a ring with a
+  $`\mathbb{Z}`-basis $`\langle1, c 1, c 2\rangle` is maximal at $`p` iff the index form of the
+  basis lies in $`U_p`.
+* {forward}`Cubic.CubicAlgebra.isMaximalAt_iff_mem_davenportHeilbronnSet`: $`R(f)` is maximal at
+  $`p` iff $`f \in U_p`.
+* {forward}`Module.Basis.exists_basis_indexForm_dvd_of_not_isMaximalAt`: nonmaximal cubic rings have
+  small overrings; if $`A` is not maximal at $`p`, some basis $`\langle1, c' 1, c' 2\rangle` has
+  index form divisible by $`p`, or with $`p^2 \mid a` and $`p \mid b`.
+* {forward}`Cubic.CubicAlgebra.exists_ideal_mul_self_le_span_mul_of_dvd_coeffs`,
+  {forward}`Cubic.CubicAlgebra.exists_ideal_mul_self_le_span_mul_of_sq_dvd_a_of_dvd_b`: the ideals
+  $`(p, \omega, \theta)` and $`(p, \omega)` of $`R(f)` giving those overrings.
 
 ## References
 
-* H. Davenport and H. Heilbronn, *On the density of discriminants of cubic fields. II*, Proc. Roy.
-  Soc. London Ser. A **322** (1971), 405–420.
+* H. Davenport and H. Heilbronn, _On the density of discriminants of cubic fields. II_, Proc. Roy.
+  Soc. London Ser. A *322* (1971), 405–420.
 * M. Bhargava, A. Shankar and J. Tsimerman, *On the Davenport–Heilbronn theorems and second order
-  terms*, Invent. Math. **193** (2013), 439–499, §3: Lemma 13 and Theorem 14.
+  terms*, Invent. Math. *193* (2013), 439–499, §3: Lemma 13 and Theorem 14.
 -/
 public section
 
@@ -57,7 +63,8 @@ namespace Module.Basis
 
 variable {A : Type*} [CommRing A] (c : Basis (Fin 3) ℤ A) {p : ℕ} {J : Ideal A}
 
-/-- If `J * J ⊆ p J`, the product of two elements of `J` is `p t`, coordinatewise. -/
+/-- If $`J \cdot J \subseteq p(J)`, the product of two elements of {lean}`J` is $`p t`,
+coordinatewise. -/
 private theorem exists_repr_mul_eq (hmul : J * J ≤ Ideal.span {(p : A)} * J) {x y : A}
     (hx : x ∈ J) (hy : y ∈ J) : ∃ t : A, ∀ i, c.repr (x * y) i = p * c.repr t i := by
   obtain ⟨t, -, ht⟩ := Ideal.mem_span_singleton_mul.1 (hmul (Ideal.mul_mem_mul hx hy))
@@ -66,8 +73,9 @@ private theorem exists_repr_mul_eq (hmul : J * J ≤ Ideal.span {(p : A)} * J) {
 variable {c} (hc : c 0 = 1)
 include hc
 
-/-- If `J * J ⊆ p J` and `J` contains `c 1` and `c 2`, then `p` divides the index form of `c`:
-every product of `c 1` and `c 2` lies in `p A`. -/
+/-- If $`J \cdot J \subseteq p(J)` and {lean}`J` contains {lean}`c 1` and {lean}`c 2`, then
+{lean}`p` divides the index form of {lean}`c`: every product of {lean}`c 1` and {lean}`c 2` lies in
+$`p A`. -/
 private theorem dvd_indexForm_of_mem (hmul : J * J ≤ Ideal.span {(p : A)} * J) (h1 : c 1 ∈ J)
     (h2 : c 2 ∈ J) :
     (p : ℤ) ∣ c.indexForm.a ∧ (p : ℤ) ∣ c.indexForm.b ∧ (p : ℤ) ∣ c.indexForm.c ∧
@@ -80,8 +88,9 @@ private theorem dvd_indexForm_of_mem (hmul : J * J ≤ Ideal.span {(p : A)} * J)
   exact ⟨key h1 h1 2, (key h1 h1 1).sub ((key h1 h2 2).mul_left 2),
     ((key h1 h2 1).mul_left 2).sub (key h2 h2 2), key h2 h2 1⟩
 
-/-- If `J ∋ p` satisfies `J * J ⊆ p J` and contains `c 1` and an element whose coordinate along
-`c 2` is prime to `p`, then `p` divides the index form of `c`. -/
+/-- If $`J \ni p` satisfies $`J \cdot J \subseteq p(J)` and contains {lean}`c 1` and an element
+whose coordinate along {lean}`c 2` is prime to {lean}`p`, then {lean}`p` divides the index form of
+{lean}`c`. -/
 private theorem dvd_indexForm_of_not_dvd (hp : p.Prime) (hpJ : (p : A) ∈ J)
     (hmul : J * J ≤ Ideal.span {(p : A)} * J) (h1 : c 1 ∈ J) {y : A} (hy : y ∈ J)
     (hy2 : ¬ (p : ℤ) ∣ c.repr y 2) :
@@ -105,8 +114,9 @@ private theorem dvd_indexForm_of_not_dvd (hp : p.Prime) (hpJ : (p : A) ∈ J)
   rw [hc'2]
   simpa [add_comm] using h2
 
-/-- If `J ∋ p` satisfies `J * J ⊆ p J` and contains `c 1`, then either `p` divides the index form
-of `c`, or `p ^ 2 ∣ a` and `p ∣ b` for its first two coefficients. -/
+/-- If $`J \ni p` satisfies $`J \cdot J \subseteq p(J)` and contains {lean}`c 1`, then either
+{lean}`p` divides the index form of {lean}`c`, or $`p^2 \mid a` and $`p \mid b` for its first two
+coefficients. -/
 private theorem dvd_indexForm_or (hp : p.Prime) (hpJ : (p : A) ∈ J)
     (hmul : J * J ≤ Ideal.span {(p : A)} * J) (h1 : c 1 ∈ J) :
     ((p : ℤ) ∣ c.indexForm.a ∧ (p : ℤ) ∣ c.indexForm.b ∧ (p : ℤ) ∣ c.indexForm.c ∧
@@ -122,8 +132,9 @@ private theorem dvd_indexForm_or (hp : p.Prime) (hpJ : (p : A) ∈ J)
   · exact .inl (dvd_indexForm_of_not_dvd hc hp hpJ hmul h1 hq hq2)
   exact .inr (sq_dvd_indexForm_a_and_dvd_b_of_mul_self_eq hc htJ ht2 hq2)
 
-/-- An ideal `J ⊋ p A` with `J * J ⊆ p J` forces the index form of `c` out of `Uₚ`: a vector of `J`
-outside `p A` becomes the second vector of a new basis, to which `dvd_indexForm_or` applies. -/
+/-- An ideal $`J \supsetneq p A` with $`J \cdot J \subseteq p(J)` forces the index form of {lean}`c`
+out of $`U_p`: a vector of {lean}`J` outside $`p A` becomes the second vector of a new basis, to
+which {name}`dvd_indexForm_or` applies. -/
 private theorem indexForm_notMem_davenportHeilbronnSet (hp : p.Prime)
     (hJ : Ideal.span {(p : A)} ≤ J) (hmul : J * J ≤ Ideal.span {(p : A)} * J)
     (hne : J ≠ Ideal.span {(p : A)}) : c.indexForm ∉ davenportHeilbronnSet p := by
@@ -144,8 +155,9 @@ namespace Cubic.CubicAlgebra
 variable {p : ℕ}
 
 open Module.Basis in
-/-- If `p ^ 2 ∣ a` and `p ∣ b`, the ideal `(p, ω)` of `R(f)` lies strictly above `p R(f)` and has
-`J * J ⊆ p J`: the lattice `ℤ + ℤ (ω / p) + ℤ θ` is an overring. -/
+/-- If $`p^2 \mid a` and $`p \mid b`, the ideal $`(p, \omega)` of $`R(f)` lies strictly above
+$`p R(f)` and has $`J \cdot J \subseteq p(J)`: the lattice
+$`\mathbb{Z} + \mathbb{Z} (\omega / p) + \mathbb{Z} \theta` is an overring. -/
 theorem exists_ideal_mul_self_le_span_mul_of_sq_dvd_a_of_dvd_b (Q : Cubic ℤ) (hp : p.Prime)
     (ha : (p : ℤ) ^ 2 ∣ Q.a) (hb : (p : ℤ) ∣ Q.b) :
     ∃ J : Ideal Q.CubicAlgebra, Ideal.span {(p : Q.CubicAlgebra)} ≤ J ∧
@@ -157,8 +169,9 @@ theorem exists_ideal_mul_self_le_span_mul_of_sq_dvd_a_of_dvd_b (Q : Cubic ℤ) (
   rw [← hrel, h, AddSubgroup.relIndex_self]
 
 open Module.Basis in
-/-- If `p` divides every coefficient, the ideal `(p, ω, θ)` of `R(f)` lies strictly above `p R(f)`
-and has `J * J ⊆ p J`: the lattice `ℤ + ℤ (ω / p) + ℤ (θ / p)` is an overring. -/
+/-- If {lean}`p` divides every coefficient, the ideal $`(p, \omega, \theta)` of $`R(f)` lies
+strictly above $`p R(f)` and has $`J \cdot J \subseteq p(J)`: the lattice
+$`\mathbb{Z} + \mathbb{Z} (\omega / p) + \mathbb{Z} (\theta / p)` is an overring. -/
 theorem exists_ideal_mul_self_le_span_mul_of_dvd_coeffs (Q : Cubic ℤ) (hp : p.Prime)
     (ha : (p : ℤ) ∣ Q.a) (hb : (p : ℤ) ∣ Q.b) (hc : (p : ℤ) ∣ Q.c) (hd : (p : ℤ) ∣ Q.d) :
     ∃ J : Ideal Q.CubicAlgebra, Ideal.span {(p : Q.CubicAlgebra)} ≤ J ∧
@@ -210,8 +223,8 @@ theorem exists_ideal_mul_self_le_span_mul_of_dvd_coeffs (Q : Cubic ℤ) (hp : p.
     rw [map_natCast, ← h]
     exact Ideal.subset_span (by simp)
 
-/-- If `p` divides every coefficient of `f`, or `p ^ 2 ∣ a` and `p ∣ b`, then `R(f)` is not maximal
-at `p`. -/
+/-- If {lean}`p` divides every coefficient of $`f`, or $`p^2 \mid a` and $`p \mid b`, then $`R(f)`
+is not maximal at {lean}`p`. -/
 private theorem not_isMaximalAt_of_dvd (Q : Cubic ℤ) (hp : p.Prime)
     (h : ((p : ℤ) ∣ Q.a ∧ (p : ℤ) ∣ Q.b ∧ (p : ℤ) ∣ Q.c ∧ (p : ℤ) ∣ Q.d) ∨
       ((p : ℤ) ^ 2 ∣ Q.a ∧ (p : ℤ) ∣ Q.b)) :
@@ -229,9 +242,10 @@ namespace Module.Basis
 variable {A : Type*} [CommRing A] {c : Basis (Fin 3) ℤ A} (hc : c 0 = 1) {p : ℕ}
 include hc
 
-/-- If the index form of a basis `c` with first vector `1` lies outside `davenportHeilbronnSet p`,
-some basis with first vector `1` has index form divisible by `p`, or with `p ^ 2 ∣ a` and `p ∣ b`:
-either `c` itself, or a basis realising a `GL₂(ℤ)`-translate of its index form. -/
+/-- If the index form of a basis {lean}`c` with first vector $`1` lies outside
+{lean}`davenportHeilbronnSet p`, some basis with first vector $`1` has index form divisible by
+{lean}`p`, or with $`p^2 \mid a` and $`p \mid b`: either {lean}`c` itself, or a basis realising a
+$`\operatorname{GL}_2(\mathbb{Z})`-translate of its index form. -/
 private theorem exists_basis_of_indexForm_notMem (h : c.indexForm ∉ davenportHeilbronnSet p) :
     ∃ c' : Basis (Fin 3) ℤ A, c' 0 = 1 ∧
       (((p : ℤ) ∣ c'.indexForm.a ∧ (p : ℤ) ∣ c'.indexForm.b ∧ (p : ℤ) ∣ c'.indexForm.c ∧
@@ -248,8 +262,8 @@ private theorem exists_basis_of_indexForm_notMem (h : c.indexForm ∉ davenportH
   obtain ⟨c', hc'0, -, -, hI⟩ := c.exists_basis_indexForm_eq_smul hc g 0 0
   exact ⟨c', hc'0, .inr (hI ▸ hg)⟩
 
-/-- If the index form of a basis with first vector `1` lies outside `davenportHeilbronnSet p`,
-then `A` is not maximal at `p`. -/
+/-- If the index form of a basis with first vector $`1` lies outside
+{lean}`davenportHeilbronnSet p`, then {lean}`A` is not maximal at {lean}`p`. -/
 private theorem not_isMaximalAt_of_indexForm_notMem (hp : p.Prime)
     (h : c.indexForm ∉ davenportHeilbronnSet p) : ¬ IsMaximalAt (p : ℤ) A := by
   -- a basis `c'` with first vector `1` whose index form has `p ∣ f` or `p ^ 2 ∣ a`, `p ∣ b`
@@ -263,10 +277,11 @@ private theorem not_isMaximalAt_of_indexForm_notMem (hp : p.Prime)
   rw [c'.indexForm_eq_neg_cubicForm hc'0] at hI
   simpa only [dvd_neg] using hI
 
-/-- **The Davenport–Heilbronn criterion.** Let `A` be a commutative ring with a `ℤ`-basis `c`
-whose first vector is `1`, and `p` a prime. Then `A` is maximal at `p` exactly when the index
-form of `c` lies in the Davenport–Heilbronn set `Uₚ`: it is nonzero modulo `p`, and no
-`GL₂(ℤ)`-translate has `p ^ 2 ∣ a` and `p ∣ b`. -/
+/-- *The Davenport–Heilbronn criterion.* Let {lean}`A` be a commutative ring with a
+$`\mathbb{Z}`-basis {lean}`c` whose first vector is $`1`, and {lean}`p` a prime. Then {lean}`A` is
+maximal at {lean}`p` exactly when the index form of {lean}`c` lies in the Davenport–Heilbronn set
+$`U_p`: it is nonzero modulo {lean}`p`, and no $`\operatorname{GL}_2(\mathbb{Z})`-translate has
+$`p^2 \mid a` and $`p \mid b`. -/
 theorem isMaximalAt_iff_indexForm_mem_davenportHeilbronnSet (hp : p.Prime) :
     IsMaximalAt (p : ℤ) A ↔ c.indexForm ∈ davenportHeilbronnSet p := by
   refine ⟨fun h ↦ by_contra fun h' ↦ not_isMaximalAt_of_indexForm_notMem hc hp h' h,
@@ -277,13 +292,15 @@ theorem isMaximalAt_iff_indexForm_mem_davenportHeilbronnSet (hp : p.Prime) :
   exact fun J hJ hmul ↦ by_contra fun hne ↦
     indexForm_notMem_davenportHeilbronnSet hc hp hJ hmul hne h
 
-/-- **Nonmaximal cubic rings have small overrings.** Let `A` be a commutative ring with a `ℤ`-basis
-`c` whose first vector is `1`, and `p` a prime. If `A` is not maximal at `p`, then `A` has a
-`ℤ`-basis `⟨1, c' 1, c' 2⟩` whose index form either has every coefficient divisible by `p`, or has
-`p ^ 2 ∣ a` and `p ∣ b`. In the cubic ring of that form, the ideals of
-`Cubic.CubicAlgebra.exists_ideal_mul_self_le_span_mul_of_dvd_coeffs` and
-`Cubic.CubicAlgebra.exists_ideal_mul_self_le_span_mul_of_sq_dvd_a_of_dvd_b` give the overrings
-`ℤ + ℤ (ω / p) + ℤ (θ / p)` and `ℤ + ℤ (ω / p) + ℤ θ`. -/
+/-- *Nonmaximal cubic rings have small overrings.* Let {lean}`A` be a commutative ring with a
+$`\mathbb{Z}`-basis {lean}`c` whose first vector is $`1`, and {lean}`p` a prime. If {lean}`A` is not
+maximal at {lean}`p`, then {lean}`A` has a $`\mathbb{Z}`-basis $`\langle1, c' 1, c' 2\rangle` whose
+index form either has every coefficient divisible by {lean}`p`, or has $`p^2 \mid a` and
+$`p \mid b`. In the cubic ring of that form, the ideals of
+{name}`Cubic.CubicAlgebra.exists_ideal_mul_self_le_span_mul_of_dvd_coeffs` and
+{name}`Cubic.CubicAlgebra.exists_ideal_mul_self_le_span_mul_of_sq_dvd_a_of_dvd_b` give the overrings
+$`\mathbb{Z} + \mathbb{Z} (\omega / p) + \mathbb{Z} (\theta / p)` and
+$`\mathbb{Z} + \mathbb{Z} (\omega / p) + \mathbb{Z} \theta`. -/
 theorem exists_basis_indexForm_dvd_of_not_isMaximalAt (hp : p.Prime)
     (h : ¬ IsMaximalAt (p : ℤ) A) :
     ∃ c' : Basis (Fin 3) ℤ A, c' 0 = 1 ∧
@@ -297,8 +314,8 @@ end Module.Basis
 
 namespace Cubic.CubicAlgebra
 
-/-- **The Davenport–Heilbronn criterion for `R(f)`.** For an integral binary cubic form `f` and a
-prime `p`, the cubic ring `R(f)` is maximal at `p` exactly when `f` lies in `Uₚ`. -/
+/-- *The Davenport–Heilbronn criterion for $`R(f)`.* For an integral binary cubic form $`f` and a
+prime {lean}`p`, the cubic ring $`R(f)` is maximal at {lean}`p` exactly when $`f` lies in $`U_p`. -/
 theorem isMaximalAt_iff_mem_davenportHeilbronnSet {p : ℕ} (P : Cubic ℤ) (hp : p.Prime) :
     IsMaximalAt (p : ℤ) P.CubicAlgebra ↔ P ∈ davenportHeilbronnSet p := by
   rw [(negBasis P).isMaximalAt_iff_indexForm_mem_davenportHeilbronnSet negBasis_zero hp,

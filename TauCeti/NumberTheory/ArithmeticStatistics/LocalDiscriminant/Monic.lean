@@ -16,66 +16,71 @@ import TauCeti.RingTheory.Polynomial.Monic.OfCoeff.Discriminant
 import TauCeti.RingTheory.Polynomial.Monic.Squarefree
 import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
 import TauCeti.RingTheory.Polynomial.Resultant.Stickelberger
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local discriminant proportions of monic polynomials
 
-For a prime `p`, the `p`-adic valuation of the discriminant of a monic integer polynomial
-`x ^ n + a₁ x ^ (n - 1) + ⋯ + aₙ` is, as far as the values `0, …, j` are concerned, a function of
-the coefficients modulo `p ^ (j + 1)`. The proportion `ν_j(n, p)` of coefficient tuples modulo
-`p ^ (j + 1)` whose discriminant has valuation exactly `j` is therefore the normalized `p`-adic
-Haar measure of the set of monic polynomials over `ℤ_p` with discriminant of valuation `j`. These
-are the local factors of the densities of monic polynomials with squarefree, or nearly squarefree,
-discriminant: `ν₀(n, p) + ν₁(n, p)` is the probability that `p ^ 2` does not divide the
-discriminant.
+For a prime $`p`, the $`p`-adic valuation of the discriminant of a monic integer polynomial
+$`x^n + a_1 x^{n - 1} + \cdots + a_n` is, as far as the values $`0, \ldots, j` are concerned, a
+function of the coefficients modulo $`p^{j + 1}`. The proportion $`\nu_j(n, p)` of coefficient
+tuples modulo $`p^{j + 1}` whose discriminant has valuation exactly $`j` is therefore the normalized
+$`p`-adic Haar measure of the set of monic polynomials over $`\mathbb{Z}_p` with discriminant of
+valuation $`j`. These are the local factors of the densities of monic polynomials with squarefree,
+or nearly squarefree, discriminant: $`\nu_0(n, p) + \nu_1(n, p)` is the probability that $`p^2` does
+not divide the discriminant.
 
-This file defines `ν_j(n, p)` as an exact finite proportion and computes it in valuation zero.
-A discriminant is prime to `p` exactly when the reduction modulo `p` is separable, that is,
-squarefree over the perfect field `𝔽_p`. Counting monic squarefree polynomials over `𝔽_p`
-(`Polynomial.ncard_monicSquarefreePolysOfDegree`) gives `ν₀(n, p) = 1 - 1/p` in every degree
-`n ≥ 2`. In degrees `0` and `1` the discriminant is `1`, so `ν₀ = 1` and `ν_j = 0` for `j ≥ 1`.
+This file defines $`\nu_j(n, p)` as an exact finite proportion and computes it in valuation zero. A
+discriminant is prime to $`p` exactly when the reduction modulo $`p` is separable, that is,
+squarefree over the perfect field $`\mathbb{F}_p`. Counting monic squarefree polynomials over
+$`\mathbb{F}_p` ({name}`Polynomial.ncard_monicSquarefreePolysOfDegree`) gives
+$`\nu_0(n, p) = 1 - 1/p` in every degree $`n \ge 2`. In degrees $`0` and $`1` the discriminant is
+$`1`, so $`\nu_0 = 1` and $`\nu_j = 0` for $`j \ge 1`.
 
-It also computes `ν₁` at the prime `2` and `ν_j` in degree two at odd `p`. By Stickelberger's
-congruence every discriminant is a square modulo four, so an even discriminant is divisible by
-four and `ν₁(n, 2) = 0` in every degree. For odd `p` the discriminant `b ^ 2 - 4c` of
-`x ^ 2 + b x + c` is, for each fixed `b`, a bijective function of `c` modulo `p ^ (j + 1)`, so
-`ν_j(2, p)` is the proportion `(p - 1) / p ^ (j + 1)` of residues modulo `p ^ (j + 1)` of
-valuation exactly `j`.
+It also computes $`\nu_1` at the prime $`2` and $`\nu_j` in degree two at odd $`p`. By
+Stickelberger's congruence every discriminant is a square modulo four, so an even discriminant is
+divisible by four and $`\nu_1(n, 2) = 0` in every degree. For odd $`p` the discriminant $`b^2 - 4c`
+of $`x^2 + b x + c` is, for each fixed $`b`, a bijective function of $`c` modulo $`p^{j + 1}`, so
+$`\nu_j(2, p)` is the proportion $`(p - 1) / p^{j + 1}` of residues modulo $`p^{j + 1}` of valuation
+exactly $`j`.
 
 ## Main definitions
 
-* `TauCeti.monicProportion n p j`: the proportion `ν_j(n, p)` of tuples `c` of `n` residues
-  modulo `p ^ (j + 1)` such that `p ^ j` divides the discriminant of the monic polynomial with
-  lower coefficients the canonical lifts of `c`, and `p ^ (j + 1)` does not.
+* {forward_lean}`TauCeti.monicProportion n p j`: the proportion $`\nu_j(n, p)` of tuples $`c` of
+  $`n` residues modulo $`p^{j + 1}` such that $`p^j` divides the discriminant of the monic
+  polynomial with lower coefficients the canonical lifts of $`c`, and $`p^{j + 1}` does not.
 
 ## Main results
 
-* `TauCeti.monicProportion_nonneg`, `TauCeti.monicProportion_le_one`: it is a proportion.
-* `TauCeti.monicProportion_of_le_one`: in degrees `0` and `1` it is `1` for `j = 0` and `0` for
-  `j ≥ 1`, at every modulus `p > 1`.
-* `TauCeti.monicProportion_zero_eq_one_sub_one_div`: for a prime `p` and `n ≥ 2`,
-  `ν₀(n, p) = 1 - 1/p`.
-* `TauCeti.monicProportion_one_eq_zero_of_eq_two`: `ν₁(n, 2) = 0` in every degree `n`.
-* `TauCeti.monicProportion_quadratic_eq_one_sub_one_div_div_pow`: for odd `p` and every `j`,
-  `ν_j(2, p) = (1 - 1/p) / p ^ j`; in particular `ν₁(2, p) = p⁻¹ (1 - p⁻¹)`.
+* {forward}`TauCeti.monicProportion_nonneg`, {forward}`TauCeti.monicProportion_le_one`: it is a
+  proportion.
+* {forward}`TauCeti.monicProportion_of_le_one`: in degrees $`0` and $`1` it is $`1` for $`j = 0` and
+  $`0` for $`j \ge 1`, at every modulus $`p > 1`.
+* {forward}`TauCeti.monicProportion_zero_eq_one_sub_one_div`: for a prime $`p` and $`n \ge 2`,
+  $`\nu_0(n, p) = 1 - 1/p`.
+* {forward}`TauCeti.monicProportion_one_eq_zero_of_eq_two`: $`\nu_1(n, 2) = 0` in every degree $`n`.
+* {forward}`TauCeti.monicProportion_quadratic_eq_one_sub_one_div_div_pow`: for odd $`p` and every
+  $`j`, $`\nu_j(2, p) = (1 - 1/p) / p^j`; in particular $`\nu_1(2, p) = p^{-1} (1 - p^{-1})`.
 
 ## Implementation notes
 
-The coefficient tuple `c : Fin n → ZMod (p ^ (j + 1))` is read through
-`TauCeti.Polynomial.monicOfCoeff`, which indexes coefficients by the power of `x`. A proportion
-does not depend on how the coefficient slots are ordered, so this agrees with the descending
-convention `x ^ n + a₁ x ^ (n - 1) + ⋯ + aₙ`. Congruent integral coefficient tuples have
-congruent discriminants (`TauCeti.Polynomial.discr_monicOfCoeff_modEq`), so by
-`TauCeti.Polynomial.dvd_discr_monicOfCoeff_val_iff` any integral lift of the residues, not only the
-canonical one, computes the condition defining `ν_j(n, p)`.
+The coefficient tuple $`c : \operatorname{Fin}(n) \to \operatorname{ZMod}(p^{j + 1})` is read
+through {name}`TauCeti.Polynomial.monicOfCoeff`, which indexes coefficients by the power of $`x`. A
+proportion does not depend on how the coefficient slots are ordered, so this agrees with the
+descending convention $`x^n + a_1 x^{n - 1} + \cdots + a_n`. Congruent integral coefficient tuples
+have congruent discriminants ({name}`TauCeti.Polynomial.discr_monicOfCoeff_modEq`), so by
+{name}`TauCeti.Polynomial.dvd_discr_monicOfCoeff_val_iff` any integral lift of the residues, not
+only the canonical one, computes the condition defining $`\nu_j(n, p)`.
 
 ## References
 
-* A. Ash, J. Brakenhoff and T. Zarrabi, *Equality of polynomial and field discriminants*,
+* A. Ash, J. Brakenhoff and T. Zarrabi, _Equality of polynomial and field discriminants_,
   Experiment. Math. 16 (2007), §2 and §6 (Propositions 6.4 and 6.7).
-* M. Bhargava, A. Shankar and X. Wang, *Squarefree values of polynomial discriminants I*,
+* M. Bhargava, A. Shankar and X. Wang, _Squarefree values of polynomial discriminants I_,
   Invent. Math. 228 (2022), §1.
-* M. Bhargava, A. Shankar and X. Wang, *Squarefree values of polynomial discriminants II*,
+* M. Bhargava, A. Shankar and X. Wang, _Squarefree values of polynomial discriminants II_,
   Forum Math. Pi 13 (2025), e17, §1 and Appendix A.
 -/
 
@@ -85,19 +90,20 @@ open Polynomial
 
 namespace TauCeti
 
-/-- The proportion `ν_j(n, p)` of tuples `c` of `n` residues modulo `p ^ (j + 1)` for which the
-discriminant of the monic integer polynomial with lower coefficients the canonical lifts
-`(c i).val` is divisible by `p ^ j` but not by `p ^ (j + 1)`. For a prime `p` it is the
-probability that a monic polynomial of degree `n` over `ℤ_p` has discriminant of valuation
-exactly `j`. -/
+/-- The proportion $`\nu_j(n, p)` of tuples $`c` of {lean}`n` residues modulo $`p^{j + 1}` for which
+the discriminant of the monic integer polynomial with lower coefficients the canonical lifts
+{name}`ZMod.val` of $`c(i)` is divisible by $`p^j` but not by $`p^{j + 1}`. For a prime {lean}`p` it
+is the probability that a monic polynomial of degree {lean}`n` over $`\mathbb{Z}_p` has discriminant
+of valuation exactly {lean}`j`. -/
 noncomputable def monicProportion (n : ℕ) (p : ℕ+) (j : ℕ) : ℝ :=
   Nat.card {c : Fin n → ZMod ((p : ℕ) ^ (j + 1)) //
       (p : ℤ) ^ j ∣ (Polynomial.monicOfCoeff fun i ↦ ((c i).val : ℤ)).discr ∧
         ¬ (p : ℤ) ^ (j + 1) ∣ (Polynomial.monicOfCoeff fun i ↦ ((c i).val : ℤ)).discr} /
     (p : ℝ) ^ ((j + 1) * n)
 
-/-- `ν_j(n, p)` is the number of residue tuples modulo `p ^ (j + 1)` whose canonically lifted
-discriminant has valuation exactly `j`, divided by the number `p ^ ((j + 1) * n)` of all tuples. -/
+/-- $`\nu_j(n, p)` is the number of residue tuples modulo $`p^{j + 1}` whose canonically lifted
+discriminant has valuation exactly {lean}`j`, divided by the number $`p^{(j + 1) \cdot n}` of all
+tuples. -/
 theorem monicProportion_def (n : ℕ) (p : ℕ+) (j : ℕ) :
     monicProportion n p j =
       Nat.card {c : Fin n → ZMod ((p : ℕ) ^ (j + 1)) //
@@ -108,13 +114,13 @@ theorem monicProportion_def (n : ℕ) (p : ℕ+) (j : ℕ) :
 
 variable {n : ℕ}
 
-/-- The proportion `ν_j(n, p)` is nonnegative. -/
+/-- The proportion $`\nu_j(n, p)` is nonnegative. -/
 theorem monicProportion_nonneg (n : ℕ) (p : ℕ+) (j : ℕ) : 0 ≤ monicProportion n p j := by
   rw [monicProportion_def]
   positivity
 
-/-- The proportion `ν_j(n, p)` is at most one: there are `p ^ ((j + 1) * n)` tuples of `n` residues
-modulo `p ^ (j + 1)`. -/
+/-- The proportion $`\nu_j(n, p)` is at most one: there are $`p^{(j + 1) \cdot n}` tuples of
+{lean}`n` residues modulo $`p^{j + 1}`. -/
 theorem monicProportion_le_one (n : ℕ) (p : ℕ+) (j : ℕ) : monicProportion n p j ≤ 1 := by
   rw [monicProportion_def]
   refine div_le_one_of_le₀ ?_ (by positivity)
@@ -126,8 +132,8 @@ theorem monicProportion_le_one (n : ℕ) (p : ℕ+) (j : ℕ) : monicProportion 
         push_cast
         ring
 
-/-- In degrees `0` and `1` the discriminant is `1`, so at every modulus `p > 1` the proportion
-`ν_j(n, p)` is `1` in valuation `j = 0` and `0` in every valuation `j ≥ 1`. -/
+/-- In degrees $`0` and $`1` the discriminant is $`1`, so at every modulus $`p > 1` the proportion
+$`\nu_j(n, p)` is $`1` in valuation $`j = 0` and $`0` in every valuation $`j \ge 1`. -/
 theorem monicProportion_of_le_one (hn : n ≤ 1) {p : ℕ+} (hp : p ≠ 1) (j : ℕ) :
     monicProportion n p j = if j = 0 then 1 else 0 := by
   -- A monic polynomial of degree at most one has discriminant `1`.
@@ -149,10 +155,11 @@ theorem monicProportion_of_le_one (hn : n ≤ 1) {p : ℕ+} (hp : p ≠ 1) (j : 
     simp
   · simp [hj]
 
-/-- **The unit-discriminant proportion.** For a prime `p` and `n ≥ 2`, a proportion
-`ν₀(n, p) = 1 - 1/p` of the monic polynomials of degree `n` over `ℤ_p` have discriminant prime to
-`p`: these are the polynomials whose reduction modulo `p` is squarefree, and over `𝔽_p` there are
-`p ^ n - p ^ (n - 1)` monic squarefree polynomials of degree `n`. -/
+/-- *The unit-discriminant proportion.* For a prime {lean}`p` and $`n \ge 2`, a proportion
+$`\nu_0(n, p) = 1 - 1/p` of the monic polynomials of degree {lean}`n` over $`\mathbb{Z}_p` have
+discriminant prime to {lean}`p`: these are the polynomials whose reduction modulo {lean}`p` is
+squarefree, and over $`\mathbb{F}_p` there are $`p^n - p^{n - 1}` monic squarefree polynomials of
+degree {lean}`n`. -/
 theorem monicProportion_zero_eq_one_sub_one_div (hn : 2 ≤ n) {p : ℕ+} (hp : (p : ℕ).Prime) :
     monicProportion n p 0 = 1 - 1 / (p : ℝ) := by
   have := Fact.mk hp
@@ -183,7 +190,7 @@ theorem monicProportion_zero_eq_one_sub_one_div (hn : 2 ≤ n) {p : ℕ+} (hp : 
   field_simp
   ring
 
-/-- **No discriminant has valuation one at two.** In every degree `n`, `ν₁(n, 2) = 0`: by
+/-- *No discriminant has valuation one at two.* In every degree {lean}`n`, $`\nu_1(n, 2) = 0`: by
 Stickelberger's congruence the discriminant of an integral polynomial is a square minus four
 times an integer, so it is divisible by four as soon as it is even. -/
 theorem monicProportion_one_eq_zero_of_eq_two {p : ℕ+} (hp : (p : ℕ) = 2) (n : ℕ) :
@@ -200,9 +207,10 @@ theorem monicProportion_one_eq_zero_of_eq_two {p : ℕ+} (hp : (p : ℕ) = 2) (n
   rw [monicProportion_def, Nat.card_eq_zero.mpr (.inl ⟨fun c ↦ hempty c.val c.property⟩),
     Nat.cast_zero, zero_div]
 
-/-- **The quadratic local proportions.** For odd `p` and every `j`,
-`ν_j(2, p) = (1 - 1/p) / p ^ j`. For a prime `p` this is the proportion of monic quadratics over
-`ℤ_p` whose discriminant has valuation exactly `j`; in particular `ν₁(2, p) = p⁻¹ (1 - p⁻¹)`. -/
+/-- *The quadratic local proportions.* For odd {lean}`p` and every {lean}`j`,
+$`\nu_j(2, p) = (1 - 1/p) / p^j`. For a prime {lean}`p` this is the proportion of monic quadratics
+over $`\mathbb{Z}_p` whose discriminant has valuation exactly {lean}`j`; in particular
+$`\nu_1(2, p) = p^{-1} (1 - p^{-1})`. -/
 theorem monicProportion_quadratic_eq_one_sub_one_div_div_pow {p : ℕ+} (hp : Odd (p : ℕ)) (j : ℕ) :
     monicProportion 2 p j = (1 - 1 / (p : ℝ)) / (p : ℝ) ^ j := by
   set M := (p : ℕ) ^ (j + 1)

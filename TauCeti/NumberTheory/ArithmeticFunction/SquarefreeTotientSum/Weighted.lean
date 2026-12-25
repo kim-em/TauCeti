@@ -6,29 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.ArithmeticFunction.Moebius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removing the prime factors of a modulus from a weighted diagonal sum
 
-For a nonnegative decreasing weight `w` on the positive integers up to `Q`, removing the
-integers not coprime to a nonzero modulus `k` from `∑ μ(q)² w(q) / φ(q)` loses at most a factor
-`k / φ(k)`. In particular this applies to Montgomery–Vaughan's weight
-`w(q) = 1 / (N + (3 / 2) q Q)` in the weighted large sieve.
+For a nonnegative decreasing weight $`w` on the positive integers up to $`Q`, removing the integers
+not coprime to a nonzero modulus $`k` from $`\sum \mu(q)^2 w(q) / \varphi(q)` loses at most a factor
+$`k / \varphi(k)`. In particular this applies to Montgomery–Vaughan's weight
+$`w(q) = 1 / (N + (3/2) q Q)` in the weighted large sieve.
 
-The comparison groups a squarefree integer `q` by `d = gcd(q, k)` and `m = q / d`.
-Then `d ∣ k`, `m` is coprime to `k`, and the reciprocal-totient coefficient factors.
-Decreasing the argument of the weight from `d m` to `m` leaves a product of the coprime
-diagonal sum and `∑_{d ∣ k} μ(d)² / φ(d) = k / φ(k)`.
+The comparison groups a squarefree integer $`q` by $`d = \gcd(q, k)` and $`m = q / d`.
+Then $`d \mid k`, $`m` is coprime to $`k`, and the reciprocal-totient coefficient factors.
+Decreasing the argument of the weight from $`d m` to $`m` leaves a product of the coprime
+diagonal sum and $`\sum_{d \mid k} \mu(d)^2 / \varphi(d) = k / \varphi(k)`.
 
-`weightedSieveDiagonal k Q N` is the diagonal sum with denominators at most `Q`, coprime to
-`k`, and interval length `N`. The main comparison `weightedSieveDiagonal_one_le_mul` bounds
-the unrestricted sum in terms of this coprime sum. The reciprocal comparison
-`inv_weightedSieveDiagonal_le` is the form used to bound the mass of a sifted sequence.
+{forward_lean (ns := TauCeti)}`weightedSieveDiagonal k Q N` is the diagonal sum with denominators at
+most $`Q`, coprime to $`k`, and interval length $`N`. The main comparison
+{forward (full := TauCeti.weightedSieveDiagonal_one_le_mul)}`weightedSieveDiagonal_one_le_mul`
+bounds the unrestricted sum in terms of this coprime sum. The reciprocal comparison
+{forward (full := TauCeti.inv_weightedSieveDiagonal_le)}`inv_weightedSieveDiagonal_le` is the form
+used to bound the mass of a sifted sequence.
 
 ## References
 
-* H. L. Montgomery and R. C. Vaughan, *The large sieve*, Mathematika 20 (1973), Theorem 2.
-* H. L. Montgomery, *The analytic principle of the large sieve*, Bull. Amer. Math. Soc.
+* H. L. Montgomery and R. C. Vaughan, _The large sieve_, Mathematika 20 (1973), Theorem 2.
+* H. L. Montgomery, _The analytic principle of the large sieve_, Bull. Amer. Math. Soc.
   84 (1978), §8.
 -/
 
@@ -72,9 +77,9 @@ private theorem sum_squarefree_div_totient_mul_le {k Q : ℕ} (hk : k ≠ 0)
       (hw (mem_Icc.mp hm.1) (mem_Icc.mp (mem_filter.mp hn).1) (Nat.div_le_self _ _))
       (by positivity)
 
-/-- Restricting a squarefree reciprocal-totient sum with a nonnegative decreasing weight to
-integers coprime to `k ≠ 0` loses at most the factor `k / φ(k)`. Only the values of the weight
-on `1, …, Q` need to be nonnegative and decreasing. -/
+/-- Restricting a squarefree reciprocal-totient sum with a nonnegative decreasing weight to integers
+coprime to $`k \ne 0` loses at most the factor $`k / \varphi(k)`. Only the values of the weight on
+$`1, \ldots, Q` need to be nonnegative and decreasing. -/
 theorem sum_moebius_sq_div_totient_mul_le_coprime {k Q : ℕ} (hk : k ≠ 0)
     {w : ℕ → ℝ} (hw : AntitoneOn w (Set.Icc 1 Q))
     (hw₀ : ∀ n ∈ Icc 1 Q, 0 ≤ w n) :
@@ -93,8 +98,8 @@ theorem sum_moebius_sq_div_totient_mul_le_coprime {k Q : ℕ} (hk : k ≠ 0)
     sum_mul]
   exact sum_congr rfl fun d _ ↦ by rw [mul_sum]; congr 1; funext n; ring
 
-/-- Montgomery–Vaughan's weighted diagonal sum over squarefree denominators coprime to `k`:
-`∑_{1 ≤ q ≤ Q, (q, k) = 1} μ(q)² / (φ(q) (N + (3 / 2) q Q))`.
+/-- Montgomery–Vaughan's weighted diagonal sum over squarefree denominators coprime to {lean}`k`:
+$`\sum_{1 \le q \le Q, (q, k) = 1} \mu(q)^2 / (\varphi(q) (N + (3 / 2) q Q))`.
 The factor involving the interval length is written as an inverse. -/
 noncomputable def weightedSieveDiagonal (k Q N : ℕ) : ℝ :=
   ∑ q ∈ Icc 1 Q with q.Coprime k,
@@ -148,8 +153,8 @@ theorem antitone_weightedSieveDiagonal (k Q : ℕ) : Antitone (weightedSieveDiag
     (inv_anti₀ (by positivity) (by gcongr))
     (by positivity)
 
-/-- Removing the denominators that share a prime factor with `k ≠ 0` costs at most
-`k / φ(k)` in Montgomery–Vaughan's weighted diagonal sum. -/
+/-- Removing the denominators that share a prime factor with $`k \ne 0` costs at most
+$`k / \varphi(k)` in Montgomery–Vaughan's weighted diagonal sum. -/
 theorem weightedSieveDiagonal_one_le_mul {k : ℕ} (hk : k ≠ 0) (Q N : ℕ) :
     weightedSieveDiagonal 1 Q N ≤ (k : ℝ) / φ k * weightedSieveDiagonal k Q N := by
   rw [weightedSieveDiagonal_one, weightedSieveDiagonal_def]
@@ -161,7 +166,7 @@ theorem weightedSieveDiagonal_one_le_mul {k : ℕ} (hk : k ≠ 0) (Q N : ℕ) :
   · intro q _
     positivity
 
-/-- The reciprocal coprime diagonal is at most `k / φ(k)` times the unrestricted reciprocal
+/-- The reciprocal coprime diagonal is at most $`k / \varphi(k)` times the unrestricted reciprocal
 diagonal. This turns the diagonal comparison into a sieve upper bound. -/
 theorem inv_weightedSieveDiagonal_le {k : ℕ} (hk : k ≠ 0) (Q N : ℕ) :
     (weightedSieveDiagonal k Q N)⁻¹ ≤

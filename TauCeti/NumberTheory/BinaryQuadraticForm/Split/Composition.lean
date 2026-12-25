@@ -10,19 +10,22 @@ public import TauCeti.NumberTheory.QuadraticOrder.Split.Lattice
 public import Mathlib.Data.ZMod.Units
 import Mathlib.Algebra.Group.TransferInstance
 import TauCeti.Algebra.Group.Even
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of split proper classes
 
-Primitive forms of nonzero square discriminant `s²` have triangular proper representatives
-`sxy + cy²`. Their coefficients `c` classify the proper classes by the units of `ZMod s`.
-Multiplication of these residues defines composition, and agrees with multiplication of
-the explicit modules over the actual congruence product order. The canonical forgetful map
-embeds these classes into the existing proper-class quotient of all integral forms.
+Primitive forms of nonzero square discriminant $`s^2` have triangular proper representatives
+$`sxy + cy^2`. Their coefficients $`c` classify the proper classes by the units of
+{forward_lean}`ZMod s`. Multiplication of these residues defines composition, and agrees with
+multiplication of the explicit modules over the actual congruence product order. The canonical
+forgetful map embeds these classes into the existing proper-class quotient of all integral forms.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7 (proper-equivalence conventions).
+* D. A. Cox, _Primes of the Form x² + ny²_, §7 (proper-equivalence conventions).
 -/
 
 public section
@@ -61,7 +64,7 @@ theorem splitProperClassToProperClass_injective (s : ℕ) :
   apply Quotient.sound
   exact SubMulAction.mem_orbit_subMul_iff.mpr (Quotient.exact h)
 
-/-- The proper class of the triangular representative with coefficient `c`. -/
+/-- The proper class of the triangular representative with coefficient {name}`c`. -/
 def splitProperClassMk (s : ℕ) (c : ℤ) (hc : IsCoprime (s : ℤ) c) : SplitProperClass s :=
   Quotient.mk _ ⟨splitTriangularForm s c,
     (mem_primitiveForms _ _).mpr
@@ -144,7 +147,7 @@ def splitProperClassEquivUnits (s : ℕ) [NeZero s] : SplitProperClass s ≃* (Z
     (splitProperClassEquivUnits s).symm u = splitUnitToProperClass s u := by
   rfl
 
-/-- The class of `sxy + cy²` corresponds to the residue of `c`. -/
+/-- The class of $`sxy + cy^2` corresponds to the residue of {name}`c`. -/
 @[simp] theorem splitProperClassEquivUnits_mk (s : ℕ) [NeZero s] (c : ℤ)
     (hc : IsCoprime (s : ℤ) c) :
     splitProperClassEquivUnits s (splitProperClassMk s c hc) =

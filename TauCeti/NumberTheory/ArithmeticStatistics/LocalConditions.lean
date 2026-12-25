@@ -8,12 +8,14 @@ module
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.Order.Filter.Cofinite
 
+set_option doc.verso true
+
 /-!
 # Families defined by local conditions
 
 A specification chooses an allowed subset in each local space. The resulting global family
 is the intersection of their inverse images. Finiteness concerns the number of nontrivial
-conditions, whereas largeness concerns the closures of the images of the *global* family.
+conditions, whereas largeness concerns the closures of the images of the _global_ family.
 Local masses use supplied measures and do not require those closures to equal the allowed sets.
 
 The conventions for regularity and largeness follow Bhargava and Shankar,

@@ -9,15 +9,18 @@ public import Mathlib.NumberTheory.ArithmeticFunction.LFunction
 import TauCeti.NumberTheory.Divisors
 import TauCeti.RingTheory.PowerSeries.Geometric.Basic
 import TauCeti.RingTheory.PowerSeries.ProdOneSubXPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bell series of arithmetic functions
 
-The Bell series of an arithmetic function `f : ArithmeticFunction R` at a prime `p` is the formal
-power series `∑' k, f (p ^ k) X ^ k` in `PowerSeries R`. Because the divisors of `p ^ k` are
-precisely the prime powers `p ^ i` (`0 ≤ i ≤ k`), taking Bell series at `p` is an `R`-algebra
-homomorphism from Dirichlet convolution to formal power series multiplication, and is a left
-inverse to Mathlib's `ArithmeticFunction.ofPowerSeries p`.
+The Bell series of an arithmetic function $`f` in {forward_lean}`ArithmeticFunction R` at a prime
+$`p` is the formal power series $`\sum_{k} f(p^k) X^k` in {forward_lean}`PowerSeries R`. Because the
+divisors of $`p^k` are precisely the prime powers $`p^i` ($`0 \le i \le k`), taking Bell series at
+$`p` is an $`R`-algebra homomorphism from Dirichlet convolution to formal power series
+multiplication, and is a left inverse to Mathlib's {name}`ArithmeticFunction.ofPowerSeries` at $`p`.
 
 Two multiplicative arithmetic functions coincide if and only if they have the same Bell series at
 every prime. This reduces coefficient-level identities between products of multiplicative
@@ -26,24 +29,27 @@ identities at each prime.
 
 ## Main definitions
 
-* `ArithmeticFunction.bellSeries`: the Bell series algebra homomorphism
-  `ArithmeticFunction R →ₐ[R] PowerSeries R` at a prime `p`.
+* {forward}`ArithmeticFunction.bellSeries`: the Bell series algebra homomorphism
+  {forward_lean}`ArithmeticFunction ℤ →ₐ[ℤ] PowerSeries ℤ` (here with $`R = \mathbb{Z}`) at a prime
+  $`p`.
 
 ## Main results
 
-* `ArithmeticFunction.bellSeries_ofPowerSeries`: `bellSeries p hp (ofPowerSeries p F) = F`.
-* `ArithmeticFunction.bellSeries_ofPowerSeries_pow`:
-  `bellSeries p hp (ofPowerSeries (p ^ m) F) = F.subst (PowerSeries.X ^ m)`.
-* `ArithmeticFunction.IsMultiplicative.eq_iff_forall_bellSeries_eq`: two multiplicative arithmetic
-  functions are equal if and only if their Bell series agree at every prime.
-* `ArithmeticFunction.bellSeries_mul_one_sub_C_mul_X`: if `f (p ^ k) = c ^ k` for all `k`, then
-  `bellSeries p hp f * (1 - PowerSeries.C c * PowerSeries.X) = 1`.
-* `ArithmeticFunction.bellSeries_ofPowerSeries_mk_one_mul_one_sub_X_pow`:
-  `bellSeries p hp (ofPowerSeries (p ^ m) (PowerSeries.mk 1)) * (1 - PowerSeries.X ^ m) = 1`.
+* {forward}`ArithmeticFunction.bellSeries_ofPowerSeries`:
+  {forward_lean (ns := ArithmeticFunction)}`∀ {R : Type} [CommSemiring R] (p : ℕ) (hp : p.Prime) (F : PowerSeries R), bellSeries p hp (ofPowerSeries p F) = F`.
+* {forward}`ArithmeticFunction.bellSeries_ofPowerSeries_pow`:
+  $`\operatorname{bellSeries}(p, hp, \operatorname{ofPowerSeries}(p^m, F)) = F(X^m)`.
+* {forward}`ArithmeticFunction.IsMultiplicative.eq_iff_forall_bellSeries_eq`: two multiplicative
+  arithmetic functions are equal if and only if their Bell series agree at every prime.
+* {forward}`ArithmeticFunction.bellSeries_mul_one_sub_C_mul_X`: if $`f (p^k) = c^k` for all $`k`,
+  then
+  {forward_lean (ns := ArithmeticFunction)}`∀ {R : Type} [CommRing R] (p : ℕ) (hp : p.Prime) (f : ArithmeticFunction R) (c : R), bellSeries p hp f * (1 - PowerSeries.C c * PowerSeries.X) = 1`.
+* {forward}`ArithmeticFunction.bellSeries_ofPowerSeries_mk_one_mul_one_sub_X_pow`:
+  {forward_lean (ns := ArithmeticFunction)}`∀ {R : Type} [CommRing R] (p m : ℕ) (hp : p.Prime), bellSeries p hp (ofPowerSeries (p ^ m) (PowerSeries.mk (1 : ℕ → R))) * (1 - PowerSeries.X ^ m) = 1`.
 
 ## References
 
-* T. M. Apostol, *Introduction to Analytic Number Theory*, §2.16.
+* T. M. Apostol, _Introduction to Analytic Number Theory_, §2.16.
 -/
 
 public section
@@ -54,9 +60,9 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R]
 
-/-- The **Bell series** of an arithmetic function at a prime `p`, sending `f` to the formal power
-series `∑ k, f (p ^ k) X ^ k`. This is an `R`-algebra homomorphism from Dirichlet convolution to
-multiplication of formal power series. -/
+/-- The *Bell series* of an arithmetic function at a prime {lean}`p`, sending $`f` to the formal
+power series $`\sum_{k} f(p^k) X^k`. This is an {lean}`R`-algebra homomorphism from Dirichlet
+convolution to multiplication of formal power series. -/
 noncomputable def bellSeries (p : ℕ) (hp : p.Prime) : ArithmeticFunction R →ₐ[R] PowerSeries R where
   toFun f := PowerSeries.mk fun k ↦ f (p ^ k)
   map_one' := PowerSeries.ext fun k ↦ by
@@ -75,19 +81,22 @@ noncomputable def bellSeries (p : ℕ) (hp : p.Prime) : ArithmeticFunction R →
     | succ k =>
       simp [Algebra.algebraMap_eq_smul_one, ArithmeticFunction.one_apply, hp.ne_one]
 
-/-- The `k`-th coefficient of the Bell series of `f` at `p` is `f (p ^ k)`. -/
+/-- The {lean}`k`-th coefficient of the Bell series of {lean}`f` at {lean}`p` is {lean}`f (p ^ k)`.
+-/
 @[simp]
 theorem coeff_bellSeries {p : ℕ} (hp : p.Prime) (f : ArithmeticFunction R) (k : ℕ) :
     PowerSeries.coeff k (bellSeries p hp f) = f (p ^ k) := by
   simp [bellSeries]
 
-/-- The constant coefficient of the Bell series of `f` at any prime is `f 1`. -/
+/-- The constant coefficient of the Bell series of {lean}`f` at any prime is {lean}`f 1`. -/
 @[simp]
 theorem constantCoeff_bellSeries {p : ℕ} (hp : p.Prime) (f : ArithmeticFunction R) :
     PowerSeries.constantCoeff (bellSeries p hp f) = f 1 := by
   rw [← PowerSeries.coeff_zero_eq_constantCoeff, coeff_bellSeries, pow_zero]
 
-/-- Taking the Bell series at `p` is a left inverse to `ArithmeticFunction.ofPowerSeries p`. -/
+/-- Taking the Bell series at {lean}`p` is a left inverse to
+{name}`ArithmeticFunction.ofPowerSeries` at $`p`.
+-/
 @[simp]
 theorem bellSeries_ofPowerSeries {p : ℕ} (hp : p.Prime) (F : PowerSeries R) :
     bellSeries p hp (ofPowerSeries p F) = F :=
@@ -108,14 +117,14 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- The Bell series at `p` of `ofPowerSeries (p ^ m) F` is obtained by substituting `X ^ m` into
-`F`. -/
+/-- The Bell series at {lean}`p` of {lean}`ofPowerSeries (p ^ m) F` is obtained by substituting
+$`X^m` into {lean}`F`. -/
 theorem bellSeries_ofPowerSeries_pow {p m : ℕ} (hp : p.Prime) (hm : m ≠ 0) (F : PowerSeries R) :
     bellSeries p hp (ofPowerSeries (p ^ m) F) = F.subst (PowerSeries.X ^ m) := by
   rw [ofPowerSeries_pow p hm, bellSeries_ofPowerSeries]
 
-/-- If an arithmetic function is geometric on powers of `p` with ratio `c`, then its Bell series at
-`p` is the formal reciprocal of `1 - c X`. -/
+/-- If an arithmetic function is geometric on powers of {lean}`p` with ratio {lean}`c`, then its
+Bell series at {lean}`p` is the formal reciprocal of $`1 - cX`. -/
 theorem bellSeries_mul_one_sub_C_mul_X {p : ℕ} (hp : p.Prime) {f : ArithmeticFunction R} {c : R}
     (hf : ∀ k : ℕ, f (p ^ k) = c ^ k) :
     bellSeries p hp f * (1 - PowerSeries.C c * PowerSeries.X) = 1 := by
@@ -124,8 +133,8 @@ theorem bellSeries_mul_one_sub_C_mul_X {p : ℕ} (hp : p.Prime) {f : ArithmeticF
   rw [hbell]
   exact TauCeti.powerSeries_mk_pow_mul_one_sub_C_mul_X_eq_one c
 
-/-- The Bell series at `p` of the geometric local factor supported on powers of `p ^ m` (`m ≠ 0`)
-is the formal reciprocal of `1 - X ^ m`. -/
+/-- The Bell series at {lean}`p` of the geometric local factor supported on powers of $`p^m`
+($`m \ne 0`) is the formal reciprocal of $`1 - X^m`. -/
 theorem bellSeries_ofPowerSeries_mk_one_mul_one_sub_X_pow {p m : ℕ} (hp : p.Prime) (hm : m ≠ 0) :
     bellSeries p hp (ofPowerSeries (p ^ m) (PowerSeries.mk 1 : PowerSeries R)) *
       (1 - PowerSeries.X ^ m) = 1 := by

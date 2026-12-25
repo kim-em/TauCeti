@@ -9,19 +9,24 @@ public import TauCeti.NumberTheory.BinaryQuartic.Basic
 public import TauCeti.RingTheory.MvPolynomial.LinearSubst
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changes of variables in binary quartics
 
-The ordinary left action of `GL₂(R)` on binary quartics substitutes the row vector
-`(x, y) M` into the form. `subst` also accepts singular matrices. The coefficient formulas
-are identified with the existing `TauCeti.polynomialAction` on multivariate polynomials,
-so equality of forms is formal polynomial equality, even over finite rings.
+The ordinary left action of $`\operatorname{GL}_2(R)` on binary quartics substitutes the row vector
+$`(x, y) M` into the form. {forward (full := TauCeti.BinaryQuartic.subst)}`subst` also accepts
+singular matrices. The coefficient formulas are identified with the existing
+{name}`TauCeti.polynomialAction` on multivariate polynomials, so equality of forms is formal
+polynomial equality, even over finite rings.
 
-The invariants `I`, `J` and the discriminant have determinant weights four, six and twelve.
-The determinant-to-the-minus-two substitution `twistedSMul` fixes all three invariants,
-and scalar matrices act trivially under it.
-These identities hold over arbitrary commutative rings, including characteristics two and three.
+The invariants $`I`, $`J` and the discriminant have determinant weights four, six and twelve. The
+determinant-to-the-minus-two substitution
+{forward (full := TauCeti.BinaryQuartic.twistedSMul)}`twistedSMul` fixes all three invariants, and
+scalar matrices act trivially under it. These identities hold over arbitrary commutative rings,
+including characteristics two and three.
 
 ## References
 
@@ -40,7 +45,7 @@ section Substitution
 
 variable {R S : Type*} [CommSemiring R] [CommSemiring S]
 
-/-- Evaluation of a binary quartic at `(x, y)`. -/
+/-- Evaluation of a binary quartic at $`(x, y)`. -/
 def eval (f : BinaryQuartic R) (x y : R) : R :=
   f 0 * x ^ 4 + f 1 * x ^ 3 * y + f 2 * x ^ 2 * y ^ 2 + f 3 * x * y ^ 3 + f 4 * y ^ 4
 
@@ -107,7 +112,7 @@ theorem toMvPolynomial_def (f : BinaryQuartic R) :
     MvPolynomial.eval x (toMvPolynomial f) = eval f (x 0) (x 1) := by
   simp [toMvPolynomial, eval]
 
-/-- Recover the coefficient of `x^(4-i) y^i` from the formal polynomial of a quartic. -/
+/-- Recover the coefficient of $`x^{4-i} y^i` from the formal polynomial of a quartic. -/
 @[simp] theorem coeff_toMvPolynomial (f : BinaryQuartic R) (i : Fin 5) :
     (toMvPolynomial f).coeff
       (Finsupp.single 0 4 - Finsupp.single 0 i.val + Finsupp.single 1 i.val) = f i := by
@@ -143,7 +148,7 @@ theorem toMvPolynomial_isHomogeneous (f : BinaryQuartic R) :
         (MvPolynomial.isHomogeneous_X_pow _ _)
   · exact MvPolynomial.isHomogeneous_C_mul_X_pow _ _ _
 
-/-- Row-vector linear substitution: `subst M f` represents `f ((x, y) M)`. -/
+/-- Row-vector linear substitution: {lean}`subst M f` represents $`f((x, y) M)`. -/
 def subst (M : Matrix (Fin 2) (Fin 2) R) (f : BinaryQuartic R) : BinaryQuartic R :=
   ![eval f (M 0 0) (M 0 1),
     4 * f 0 * M 0 0 ^ 3 * M 1 0 + f 1 * M 0 0 ^ 3 * M 1 1 +
@@ -236,7 +241,7 @@ theorem subst_mul (M N : Matrix (Fin 2) (Fin 2) R) (f : BinaryQuartic R) :
   fin_cases i <;> simp [subst, eval, Matrix.diagonal, Pi.smul_apply,
     smul_eq_mul] <;> ring
 
-/-- The ordinary action of `GL₂` by row-vector substitution. -/
+/-- The ordinary action of $`\operatorname{GL}_2` by row-vector substitution. -/
 instance : DistribMulAction (GL (Fin 2) R) (BinaryQuartic R) where
   smul g f := subst (g : Matrix (Fin 2) (Fin 2) R) f
   one_smul := subst_one
@@ -254,7 +259,7 @@ theorem smul_eq_subst (g : GL (Fin 2) R) (f : BinaryQuartic R) :
     eval (g • f) x y = eval f (g 0 0 * x + g 1 0 * y) (g 0 1 * x + g 1 1 * y) := by
   rw [smul_eq_subst, eval_subst]
 
-/-- Base change of coefficients commutes with the ordinary `GL₂` action. -/
+/-- Base change of coefficients commutes with the ordinary $`\operatorname{GL}_2` action. -/
 @[simp] theorem smul_comp (f : BinaryQuartic R) (φ : R →+* S) (g : GL (Fin 2) R) :
     Units.map (φ.mapMatrix (m := Fin 2) : Matrix (Fin 2) (Fin 2) R →*
       Matrix (Fin 2) (Fin 2) S) g • (φ ∘ f) = φ ∘ (g • f) := by
@@ -272,13 +277,13 @@ section Invariants
 
 variable {R : Type*} [CommRing R]
 
-/-- `I` has determinant weight four under every matrix substitution. -/
+/-- $`I` has determinant weight four under every matrix substitution. -/
 @[simp] theorem invI_subst (M : Matrix (Fin 2) (Fin 2) R) (f : BinaryQuartic R) :
     invI (subst M f) = M.det ^ 4 * invI f := by
   simp [invI_def, subst, eval, Matrix.det_fin_two]
   ring
 
-/-- `J` has determinant weight six under every matrix substitution. -/
+/-- $`J` has determinant weight six under every matrix substitution. -/
 @[simp] theorem invJ_subst (M : Matrix (Fin 2) (Fin 2) R) (f : BinaryQuartic R) :
     invJ (subst M f) = M.det ^ 6 * invJ f := by
   simp [invJ_def, subst, eval, Matrix.det_fin_two]
@@ -312,17 +317,17 @@ two and three and for singular substitution matrices. -/
   have h' := congrArg φ h
   simpa only [map_mul, map_pow, ← disc_comp, ← subst_comp, hF, hN, hdet] using h'
 
-/-- Relative invariance of `I` for the ordinary `GL₂` action. -/
+/-- Relative invariance of $`I` for the ordinary $`\operatorname{GL}_2` action. -/
 @[simp] theorem invI_smul_generalLinearGroup (g : GL (Fin 2) R) (f : BinaryQuartic R) :
     invI (g • f) = (GeneralLinearGroup.det g : R) ^ 4 * invI f := by
   rw [smul_eq_subst, invI_subst, GeneralLinearGroup.val_det_apply]
 
-/-- Relative invariance of `J` for the ordinary `GL₂` action. -/
+/-- Relative invariance of $`J` for the ordinary $`\operatorname{GL}_2` action. -/
 @[simp] theorem invJ_smul_generalLinearGroup (g : GL (Fin 2) R) (f : BinaryQuartic R) :
     invJ (g • f) = (GeneralLinearGroup.det g : R) ^ 6 * invJ f := by
   rw [smul_eq_subst, invJ_subst, GeneralLinearGroup.val_det_apply]
 
-/-- Relative invariance of the discriminant for the ordinary `GL₂` action. -/
+/-- Relative invariance of the discriminant for the ordinary $`\operatorname{GL}_2` action. -/
 @[simp] theorem disc_smul_generalLinearGroup (g : GL (Fin 2) R) (f : BinaryQuartic R) :
     disc (g • f) = (GeneralLinearGroup.det g : R) ^ 12 * disc f := by
   rw [smul_eq_subst, disc_subst, GeneralLinearGroup.val_det_apply]
@@ -365,13 +370,13 @@ theorem twistedSMul_mul (g h : GL (Fin 2) R) (f : BinaryQuartic R) :
   simp [twistedSMul_def, GeneralLinearGroup.det_scalar, scalar_smul, smul_smul,
     ← pow_mul, ← mul_pow]
 
-/-- The twisted action fixes `I`. -/
+/-- The twisted action fixes $`I`. -/
 @[simp] theorem invI_twistedSMul (g : GL (Fin 2) R) (f : BinaryQuartic R) :
     invI (twistedSMul g f) = invI f := by
   rw [twistedSMul_def, invI_smul, invI_smul_generalLinearGroup, ← mul_assoc, ← pow_mul]
   simp only [← mul_pow, Units.inv_mul, one_pow, one_mul]
 
-/-- The twisted action fixes `J`. -/
+/-- The twisted action fixes $`J`. -/
 @[simp] theorem invJ_twistedSMul (g : GL (Fin 2) R) (f : BinaryQuartic R) :
     invJ (twistedSMul g f) = invJ f := by
   rw [twistedSMul_def, invJ_smul, invJ_smul_generalLinearGroup, ← mul_assoc, ← pow_mul]

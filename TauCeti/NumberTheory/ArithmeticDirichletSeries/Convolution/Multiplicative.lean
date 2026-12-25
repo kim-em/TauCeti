@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Convolution.Basic
 import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Multiplicativity of ideal Dirichlet convolution
 
@@ -18,9 +20,9 @@ products of ideal Euler products.
 
 ## References
 
-* The factorization reindexing follows Mathlib’s `ArithmeticFunction.IsMultiplicative.mul`,
+* The factorization reindexing follows Mathlib’s {name}`ArithmeticFunction.IsMultiplicative.mul`,
   with divisor decomposition in the ideal monoid replacing the natural-number gcd argument.
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapter I.2.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapter I.2.
 -/
 
 public section

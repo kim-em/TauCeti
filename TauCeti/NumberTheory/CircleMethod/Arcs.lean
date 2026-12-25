@@ -7,43 +7,48 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 public import TauCeti.NumberTheory.DiophantineApproximation.Dirichlet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Major and minor arcs
 
-The circle method for a problem of size `N` integrates a `1`-periodic function over a unit
-interval and splits that interval into *major arcs*, short intervals around the rationals
-`a / q` of small denominator `q ≤ Q`, and the complementary *minor arcs*. On the major arcs the
+The circle method for a problem of size $`N` integrates a $`1`-periodic function over a unit
+interval and splits that interval into _major arcs_, short intervals around the rationals
+$`a / q` of small denominator $`q \le Q`, and the complementary _minor arcs_. On the major arcs the
 exponential sums are evaluated asymptotically; on the minor arcs they are bounded using a rational
-approximation `a / q` of `α` whose denominator `q` is neither small nor large.
+approximation $`a / q` of $`\alpha` whose denominator $`q` is neither small nor large.
 
-Following Davenport, we integrate over `[Q/N, 1 + Q/N]` rather than `[0, 1]`, so that, once
-`2 Q² ≤ N`, every major arc `{α : |α - a/q| ≤ Q/N}` with `1 ≤ a ≤ q ≤ Q` and `gcd(a, q) = 1` lies
-inside the interval without wrapping around. The parameters are a natural number `N` and a real
-`Q`; in applications `Q = (log N)^B`.
+Following Davenport, we integrate over $`[Q/N, 1 + Q/N]` rather than $`[0, 1]`, so that, once
+$`2 Q^2 \le N`, every major arc $`\{\alpha : |\alpha - a/q| \le Q/N\}` with $`1 \le a \le q \le Q` and
+$`\gcd(a, q) = 1` lies inside the interval without wrapping around. The parameters are a natural
+number $`N` and a real $`Q`; in applications $`Q = (\log N)^B`.
 
 ## Main definitions
 
-* `TauCeti.arcInterval N Q`: the interval `[Q/N, 1 + Q/N]`.
-* `TauCeti.majorArcIndex Q`: the pairs `(q, a)` with `1 ≤ a ≤ q ≤ Q` and `gcd(a, q) = 1`.
-* `TauCeti.majorArc N Q q a`: the points `α` of the interval with `|α - a/q| ≤ Q/N`.
-* `TauCeti.majorArcs N Q` and `TauCeti.minorArcs N Q`: the union of the major arcs, and its
-  complement in the interval.
+* {forward_lean}`TauCeti.arcInterval N Q`: the interval $`[Q/N, 1 + Q/N]`.
+* {forward_lean}`TauCeti.majorArcIndex Q`: the pairs $`(q, a)` with $`1 \le a \le q \le Q` and
+  $`\gcd(a, q) = 1`.
+* {forward_lean}`TauCeti.majorArc N Q q a`: the points $`\alpha` of the interval with
+  $`|\alpha - a/q| \le Q/N`.
+* {forward_lean}`TauCeti.majorArcs N Q` and {forward_lean}`TauCeti.minorArcs N Q`: the union of the
+  major arcs, and its complement in the interval.
 
 ## Main results
 
-* `TauCeti.majorArc_eq_Icc`: when `2 Q² ≤ N`, each major arc is the full interval
-  `[a/q - Q/N, a/q + Q/N]`.
-* `TauCeti.pairwiseDisjoint_majorArc`: when `2 Q³ < N`, the major arcs are pairwise disjoint,
-  since distinct fractions with denominators at most `Q` differ by at least `Q⁻²`.
-* `TauCeti.exists_abs_sub_div_le_of_mem_minorArcs`: when `1 ≤ Q` and `2 Q² ≤ N`, every `α` on
-  the minor arcs has a reduced approximation `|α - a/q| ≤ q⁻²` with `Q < q ≤ N/Q`. This is the
-  input to the minor-arc bound for exponential sums over primes.
+* {forward}`TauCeti.majorArc_eq_Icc`: when $`2 Q^2 \le N`, each major arc is the full interval
+  $`[a/q - Q/N, a/q + Q/N]`.
+* {forward}`TauCeti.pairwiseDisjoint_majorArc`: when $`2 Q^3 < N`, the major arcs are pairwise
+  disjoint, since distinct fractions with denominators at most $`Q` differ by at least $`Q^{-2}`.
+* {forward}`TauCeti.exists_abs_sub_div_le_of_mem_minorArcs`: when $`1 \le Q` and $`2 Q^2 \le N`,
+  every $`\alpha` on the minor arcs has a reduced approximation $`|\alpha - a/q| \le q^{-2}` with
+  $`Q < q \le N/Q`. This is the input to the minor-arc bound for exponential sums over primes.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., GTM 74, Chapter 26.
-* R. C. Vaughan, *The Hardy–Littlewood Method*, 2nd ed., Chapter 3.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., GTM 74, Chapter 26.
+* R. C. Vaughan, _The Hardy–Littlewood Method_, 2nd ed., Chapter 3.
 -/
 
 public section
@@ -54,24 +59,27 @@ open Set
 
 namespace TauCeti
 
-/-- The interval `[Q/N, 1 + Q/N]` of length one over which the circle method integrates. -/
+/-- The interval $`[Q/N, 1 + Q/N]` of length one over which the circle method integrates. -/
 def arcInterval (N : ℕ) (Q : ℝ) : Set ℝ :=
   Icc (Q / N) (1 + Q / N)
 
-/-- The pairs `(q, a)` indexing the major arcs: `1 ≤ q ≤ Q`, `1 ≤ a ≤ q` and `gcd(a, q) = 1`. -/
+/-- The pairs $`(q, a)` indexing the major arcs: $`1 \le q \le Q`, $`1 \le a \le q` and
+$`\gcd(a, q) = 1`. -/
 def majorArcIndex (Q : ℝ) : Finset (ℕ × ℤ) :=
   (Finset.Icc 1 ⌊Q⌋₊ ×ˢ Finset.Icc (1 : ℤ) ⌊Q⌋₊).filter
     fun p => p.2 ≤ p.1 ∧ Int.gcd p.2 p.1 = 1
 
-/-- The major arc `𝔐(q, a)`: the points `α ∈ [Q/N, 1 + Q/N]` with `|α - a/q| ≤ Q/N`. -/
+/-- The major arc $`\mathfrak{M}(q, a)`: the points $`\alpha \in [Q/N, 1 + Q/N]` with
+$`|\alpha - a/q| \le Q/N`. -/
 def majorArc (N : ℕ) (Q : ℝ) (q : ℕ) (a : ℤ) : Set ℝ :=
   arcInterval N Q ∩ Icc (a / q - Q / N) (a / q + Q / N)
 
-/-- The union `𝔐` of the major arcs `𝔐(q, a)` over the pairs of `majorArcIndex Q`. -/
+/-- The union $`\mathfrak{M}` of the major arcs $`\mathfrak{M}(q, a)` over the pairs of
+{lean}`majorArcIndex Q`. -/
 def majorArcs (N : ℕ) (Q : ℝ) : Set ℝ :=
   ⋃ p ∈ majorArcIndex Q, majorArc N Q p.1 p.2
 
-/-- The minor arcs `𝔪`: the points of `[Q/N, 1 + Q/N]` on no major arc. -/
+/-- The minor arcs $`\mathfrak{m}`: the points of $`[Q/N, 1 + Q/N]` on no major arc. -/
 def minorArcs (N : ℕ) (Q : ℝ) : Set ℝ :=
   arcInterval N Q \ majorArcs N Q
 
@@ -139,7 +147,7 @@ theorem measurableSet_majorArcs : MeasurableSet (majorArcs N Q) :=
 theorem measurableSet_minorArcs : MeasurableSet (minorArcs N Q) :=
   measurableSet_arcInterval.diff measurableSet_majorArcs
 
-/-- If `2 Q² ≤ N`, then `2 Q/N ≤ 1/Q`: a fraction at distance `1/Q` from the boundary of the
+/-- If $`2 Q^2 \le N`, then $`2 Q/N \le 1/Q`: a fraction at distance $`1/Q` from the boundary of the
 interval keeps its whole major arc inside it. -/
 private theorem two_mul_div_le_one_div (hQ : 0 < Q) (hN : 2 * Q ^ 2 ≤ N) :
     2 * (Q / N) ≤ 1 / Q := by
@@ -147,8 +155,8 @@ private theorem two_mul_div_le_one_div (hQ : 0 < Q) (hN : 2 * Q ^ 2 ≤ N) :
   rw [mul_div_assoc', div_le_div_iff₀ hN0 hQ]
   nlinarith
 
-/-- When `2 Q² ≤ N`, a major arc lies inside `[Q/N, 1 + Q/N]` without truncation: it is the full
-interval `[a/q - Q/N, a/q + Q/N]`. -/
+/-- When $`2 Q^2 \le N`, a major arc lies inside $`[Q/N, 1 + Q/N]` without truncation: it is the
+full interval $`[a/q - Q/N, a/q + Q/N]`. -/
 theorem majorArc_eq_Icc (hN : 2 * Q ^ 2 ≤ N) {q : ℕ} {a : ℤ} (hp : (q, a) ∈ majorArcIndex Q) :
     majorArc N Q q a = Icc (a / q - Q / N) (a / q + Q / N) := by
   obtain ⟨hq1, hqQ, ha1, haq, -⟩ := mem_majorArcIndex.1 hp
@@ -164,7 +172,7 @@ theorem majorArc_eq_Icc (hN : 2 * Q ^ 2 ≤ N) {q : ℕ} {a : ℤ} (hp : (q, a) 
   · have : (a : ℝ) / q ≤ 1 := (div_le_one (by linarith)).2 haq'
     linarith
 
-/-- The fraction `a/q` determines a pair `(q, a)` of `majorArcIndex Q`. -/
+/-- The fraction $`a/q` determines a pair $`(q, a)` of {lean}`majorArcIndex Q`. -/
 private theorem eq_of_div_eq_div {p p' : ℕ × ℤ} (hp : p ∈ majorArcIndex Q)
     (hp' : p' ∈ majorArcIndex Q) (h : (p.2 : ℝ) / p.1 = p'.2 / p'.1) : p = p' := by
   obtain ⟨hq1, -, -, -, hgcd⟩ := mem_majorArcIndex.1 hp
@@ -175,8 +183,9 @@ private theorem eq_of_div_eq_div {p p' : ℕ × ℤ} (hp : p ∈ majorArcIndex Q
   obtain ⟨hnum, hden⟩ := Rat.div_int_inj (by omega) (by omega) hgcd hgcd' hQ
   exact Prod.ext (by exact_mod_cast hden) hnum
 
-/-- When `2 Q³ < N`, the major arcs `𝔐(q, a)` are pairwise disjoint: distinct fractions with
-denominators at most `Q` are at distance at least `Q⁻²`, which exceeds `2Q/N`. -/
+/-- When $`2 Q^3 < N`, the major arcs $`\mathfrak{M}(q, a)` are pairwise disjoint: distinct
+fractions with denominators at most {lean}`Q` are at distance at least $`Q^{-2}`, which exceeds
+$`2Q/N`. -/
 theorem pairwiseDisjoint_majorArc (hN : 2 * Q ^ 3 < N) :
     (majorArcIndex Q : Set (ℕ × ℤ)).PairwiseDisjoint fun p => majorArc N Q p.1 p.2 := by
   intro p hp p' hp' hne
@@ -204,8 +213,8 @@ theorem pairwiseDisjoint_majorArc (hN : 2 * Q ^ 3 < N) :
     nlinarith
   linarith
 
-/-- **Minor arcs.** When `1 ≤ Q` and `2 Q² ≤ N`, every `α` on the minor arcs has a reduced rational
-approximation `|α - a/q| ≤ q⁻²` with `Q < q ≤ N/Q`. -/
+/-- *Minor arcs.* When $`1 \le Q` and $`2 Q^2 \le N`, every {lean}`α` on the minor arcs has a
+reduced rational approximation $`|\alpha - a/q| \le q^{-2}` with $`Q < q \le N/Q`. -/
 theorem exists_abs_sub_div_le_of_mem_minorArcs (hQ : 1 ≤ Q) (hN : 2 * Q ^ 2 ≤ N)
     (hα : α ∈ minorArcs N Q) :
     ∃ (q : ℕ) (a : ℤ), Q < q ∧ (q : ℝ) ≤ N / Q ∧ Int.gcd a q = 1 ∧

@@ -6,65 +6,92 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.ModelTheory.Syntax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First-order syntax under relabelling, substitution and language maps
 
-Mathlib's `FirstOrder.Language.Term.varFinsetLeft` collects the variables of a term over `α ⊕ β`
-that come from the left summand `α`. This file characterizes it through the full variable set
-`Term.varFinset`, and computes it after `Term.relabel` and `Term.subst`. It also records that a
-language map commutes with relabelling the variables of a term, and a language map that is
-injective on function symbols acts injectively on terms. Constructor equations for
-`BoundedFormula.constantsVarsEquiv` describe abstraction of constants in finitary formulas, and
-defining equations unfold Mathlib's `⊤`, `⊓` and `⊔` on finitary formulas.
-`BoundedFormula.toFormula` commutes with negation and existential quantification, and the
-reindexing of bound variables by `BoundedFormula.liftAt` commutes with adding a bound variable.
+Mathlib's {name}`FirstOrder.Language.Term.varFinsetLeft` collects the variables of a term over
+$`\alpha \oplus \beta` that come from the left summand $`\alpha`. This file characterizes it through
+the full variable set {name (full := FirstOrder.Language.Term.varFinset)}`Term.varFinset`, and
+computes it after {name (full := FirstOrder.Language.Term.relabel)}`Term.relabel` and
+{forward_lean (ns := FirstOrder.Language.LHom.Injective)}`Term.subst`. It also records that a
+language map commutes with relabelling the variables of a term, and a language map that is injective
+on function symbols acts injectively on terms. Constructor equations for
+{name (full := FirstOrder.Language.BoundedFormula.constantsVarsEquiv)}`BoundedFormula.constantsVarsEquiv`
+describe abstraction of constants in finitary formulas, and defining equations unfold Mathlib's
+$`\top`, $`\sqcap` and $`\sqcup` on finitary formulas.
+{name (full := FirstOrder.Language.BoundedFormula.toFormula)}`BoundedFormula.toFormula` commutes
+with negation and existential quantification, and the reindexing of bound variables by
+{name (full := FirstOrder.Language.BoundedFormula.liftAt)}`BoundedFormula.liftAt` commutes with
+adding a bound variable.
 
 ## Main results
 
-* `FirstOrder.Language.Term.mem_varFinsetLeft_iff`: `a` is a left variable of `t` exactly when
-  `Sum.inl a` is a variable of `t`.
-* `FirstOrder.Language.Term.mem_varFinsetLeft_relabel`: the left variables of a relabelled term.
-* `FirstOrder.Language.Term.mem_varFinsetLeft_subst`: the left variables of a substituted term.
-* `FirstOrder.Language.Term.toVar`: in a relational language every term is a variable, and
-  `Term.toVar` is that variable (`FirstOrder.Language.Term.var_toVar`); it commutes with
-  relabelling and substitution.
-* `FirstOrder.Language.Term.exists_eq_var_of_isRelational`: in a relational language, every term
-  is a variable.
-* `FirstOrder.Language.Term.exists_eq_var_inr_of_isRelational`: in a relational language, a term
-  over `α ⊕ β` with `α` empty is a variable `Sum.inr b`.
-* `FirstOrder.Language.LHom.onTerm_relabel`, `FirstOrder.Language.LHom.varFinset_onTerm` and
-  `FirstOrder.Language.LHom.varFinsetLeft_onTerm`: a language map commutes with relabelling the
-  variables of a term and preserves its occurring variables and left variables.
-* `FirstOrder.Language.LHom.onTerm_injective`: a language map that is injective on function
-  symbols acts injectively on terms; `FirstOrder.Language.LHom.Injective.onTerm_injective`
+* {forward}`FirstOrder.Language.Term.mem_varFinsetLeft_iff`: $`a` is a left variable of $`t` exactly
+  when {forward_lean}`Sum.inl a` is a variable of $`t`.
+* {forward}`FirstOrder.Language.Term.mem_varFinsetLeft_relabel`: the left variables of a relabelled
+  term.
+* {forward}`FirstOrder.Language.Term.mem_varFinsetLeft_subst`: the left variables of a substituted
+  term.
+* {forward}`FirstOrder.Language.Term.toVar`: in a relational language every term is a variable, and
+  {forward (full := FirstOrder.Language.Term.toVar)}`Term.toVar` is that variable
+  ({forward}`FirstOrder.Language.Term.var_toVar`); it commutes with relabelling and substitution.
+* {forward}`FirstOrder.Language.Term.exists_eq_var_of_isRelational`: in a relational language, every
+  term is a variable.
+* {forward}`FirstOrder.Language.Term.exists_eq_var_inr_of_isRelational`: in a relational language, a
+  term over $`\alpha \oplus \beta` with $`\alpha` empty is a variable {forward_lean}`Sum.inr b`.
+* {forward}`FirstOrder.Language.LHom.onTerm_relabel`,
+  {forward}`FirstOrder.Language.LHom.varFinset_onTerm` and
+  {forward}`FirstOrder.Language.LHom.varFinsetLeft_onTerm`: a language map commutes with relabelling
+  the variables of a term and preserves its occurring variables and left variables.
+* {forward}`FirstOrder.Language.LHom.onTerm_injective`: a language map that is injective on function
+  symbols acts injectively on terms; {forward}`FirstOrder.Language.LHom.Injective.onTerm_injective`
   specializes it to injective language maps.
-* `FirstOrder.Language.LHom.constantsToVars_addConstants_onTerm`,
-  `FirstOrder.Language.LHom.addConstants_onTerm_varsToConstants`,
-  `FirstOrder.Language.Term.constantsToVars_lhomWithConstants_onTerm` and
-  `FirstOrder.Language.Term.constantsToVars_lhomWithConstantsMap_onTerm` (with matching forms for
-  `Term.constantsVarsEquivLeft`): constant abstraction on terms commutes with `LHom.addConstants`
-  and translates `lhomWithConstants` and `lhomWithConstantsMap` into variable relabellings.
-* `FirstOrder.Language.LHom.onBoundedFormula_not`, `FirstOrder.Language.LHom.onFormula_not`,
-  `FirstOrder.Language.LHom.onSentence_not`, `FirstOrder.Language.LHom.id_onSentence`,
-  `FirstOrder.Language.LHom.comp_onSentence`: language maps commute with negation and act
+* {forward}`FirstOrder.Language.LHom.constantsToVars_addConstants_onTerm`,
+  {forward}`FirstOrder.Language.LHom.addConstants_onTerm_varsToConstants`,
+  {forward}`FirstOrder.Language.Term.constantsToVars_lhomWithConstants_onTerm` and
+  {forward}`FirstOrder.Language.Term.constantsToVars_lhomWithConstantsMap_onTerm` (with matching
+  forms for
+  {name (full := FirstOrder.Language.Term.constantsVarsEquivLeft)}`Term.constantsVarsEquivLeft`):
+  constant abstraction on terms commutes with
+  {name (full := FirstOrder.Language.LHom.addConstants)}`LHom.addConstants` and translates
+  {forward_lean (ns := FirstOrder.Language.LHom.Injective)}`lhomWithConstants` and
+  {forward_lean (ns := FirstOrder.Language.LHom.Injective)}`lhomWithConstantsMap` into variable
+  relabellings.
+* {forward}`FirstOrder.Language.LHom.onBoundedFormula_not`,
+  {forward}`FirstOrder.Language.LHom.onFormula_not`,
+  {forward}`FirstOrder.Language.LHom.onSentence_not`,
+  {forward}`FirstOrder.Language.LHom.id_onSentence`,
+  {forward}`FirstOrder.Language.LHom.comp_onSentence`: language maps commute with negation and act
   functorially on sentences.
-* `FirstOrder.Language.LHom.onFormula_equal`: a language map sends an equation of terms to the
-  equation of the mapped terms.
-* `FirstOrder.Language.LHom.onTheory_empty`, `FirstOrder.Language.LHom.onTheory_singleton`,
-  `FirstOrder.Language.LHom.onTheory_insert`, `FirstOrder.Language.LHom.onTheory_union`,
-  `FirstOrder.Language.LHom.onTheory_mono`, `FirstOrder.Language.LHom.id_onTheory`,
-  `FirstOrder.Language.LHom.comp_onTheory`: set-operation and functoriality laws for
-  `LHom.onTheory`.
-* `FirstOrder.Language.BoundedFormula.top_def`, `FirstOrder.Language.BoundedFormula.inf_def`,
-  `FirstOrder.Language.BoundedFormula.sup_def`: `⊤` is `⊥.not`, `φ ⊓ ψ` is `(φ.imp ψ.not).not`
-  and `φ ⊔ ψ` is `φ.not.imp ψ`.
-* `FirstOrder.Language.BoundedFormula.toFormula_not`,
-  `FirstOrder.Language.BoundedFormula.toFormula_ex`: turning bound positions into free variables
-  commutes with negation and existential quantification.
-* `FirstOrder.Language.BoundedFormula.snoc_comp_liftAt_index`: the reindexing of bound variables
-  by `BoundedFormula.liftAt` commutes with appending a new last bound variable, the step used
-  under a quantifier when evaluating a lifted formula.
+* {forward}`FirstOrder.Language.LHom.onFormula_equal`: a language map sends an equation of terms to
+  the equation of the mapped terms.
+* {forward}`FirstOrder.Language.LHom.onTheory_empty`,
+  {forward}`FirstOrder.Language.LHom.onTheory_singleton`,
+  {forward}`FirstOrder.Language.LHom.onTheory_insert`,
+  {forward}`FirstOrder.Language.LHom.onTheory_union`,
+  {forward}`FirstOrder.Language.LHom.onTheory_mono`,
+  {forward}`FirstOrder.Language.LHom.id_onTheory`,
+  {forward}`FirstOrder.Language.LHom.comp_onTheory`: set-operation and functoriality laws for
+  {name (full := FirstOrder.Language.LHom.onTheory)}`LHom.onTheory`.
+* {forward}`FirstOrder.Language.BoundedFormula.top_def`,
+  {forward}`FirstOrder.Language.BoundedFormula.inf_def`,
+  {forward}`FirstOrder.Language.BoundedFormula.sup_def`: $`\top` is
+  {forward_lean (ns := FirstOrder.Language)}`BoundedFormula.not (⊥ : BoundedFormula L α n)`,
+  $`\varphi \sqcap \psi` is
+  {forward_lean (ns := FirstOrder.Language)}`BoundedFormula.not (BoundedFormula.imp (φ : BoundedFormula L α n) (BoundedFormula.not ψ))`
+  and $`\varphi \sqcup \psi` is
+  {forward_lean (ns := FirstOrder.Language)}`BoundedFormula.imp (BoundedFormula.not (φ : BoundedFormula L α n)) ψ`.
+* {forward}`FirstOrder.Language.BoundedFormula.toFormula_not`,
+  {forward}`FirstOrder.Language.BoundedFormula.toFormula_ex`: turning bound positions into free
+  variables commutes with negation and existential quantification.
+* {forward}`FirstOrder.Language.BoundedFormula.snoc_comp_liftAt_index`: the reindexing of bound
+  variables by {name (full := FirstOrder.Language.BoundedFormula.liftAt)}`BoundedFormula.liftAt`
+  commutes with appending a new last bound variable, the step used under a quantifier when
+  evaluating a lifted formula.
 -/
 
 public section
@@ -77,14 +104,16 @@ namespace Term
 
 variable {L : Language} {α β γ δ : Type*}
 
-/-- A left variable of a term over `α ⊕ β` is a variable `Sum.inl a` of the term. -/
+/-- A left variable of a term over $`\alpha \oplus \beta` is a variable {lean}`Sum.inl a` of the
+term. -/
 theorem mem_varFinsetLeft_iff [DecidableEq α] [DecidableEq β] {t : L.Term (α ⊕ β)} {a : α} :
     a ∈ t.varFinsetLeft ↔ Sum.inl a ∈ t.varFinset := by
   induction t with
   | var x => cases x <;> simp
   | func f ts ih => simp [ih]
 
-/-- The left variables of `t.relabel f` are the left values of `f` on the variables of `t`. -/
+/-- The left variables of {lean}`t.relabel f` are the left values of {lean}`f` on the variables of
+{lean}`t`. -/
 theorem mem_varFinsetLeft_relabel [DecidableEq α] [DecidableEq β] (f : α → β ⊕ γ)
     {t : L.Term α} {b : β} :
     b ∈ (t.relabel f).varFinsetLeft ↔ ∃ x ∈ t.varFinset, f x = Sum.inl b := by
@@ -96,8 +125,8 @@ theorem mem_varFinsetLeft_relabel [DecidableEq α] [DecidableEq β] (f : α → 
       ih]
     grind
 
-/-- The left variables of `t.subst σ` are the left variables of `σ x` for the variables `x`
-of `t`. -/
+/-- The left variables of {lean}`t.subst σ` are the left variables of $`\sigma x` for the variables
+$`x` of {lean}`t`. -/
 theorem mem_varFinsetLeft_subst [DecidableEq α] [DecidableEq β] (σ : α → L.Term (β ⊕ γ))
     {t : L.Term α} {b : β} :
     b ∈ (t.subst σ).varFinsetLeft ↔ ∃ x ∈ t.varFinset, b ∈ (σ x).varFinsetLeft := by
@@ -108,7 +137,7 @@ theorem mem_varFinsetLeft_subst [DecidableEq α] [DecidableEq β] (σ : α → L
       ih]
     grind
 
-/-- In a relational language every term is a variable (`Term.var_toVar`): this is that
+/-- In a relational language every term is a variable ({forward}`Term.var_toVar`): this is that
 variable. -/
 def toVar [L.IsRelational] : L.Term α → α
   | var a => a
@@ -202,7 +231,8 @@ theorem Injective.onTerm_injective {g : L →ᴸ L'} (hg : g.Injective) {β : Ty
     Function.Injective (g.onTerm : L.Term β → L'.Term β) :=
   LHom.onTerm_injective fun {_} => hg.onFunction
 
-/-- Turning constants into variables commutes with extending a language map by `addConstants`. -/
+/-- Turning constants into variables commutes with extending a language map by {name}`addConstants`.
+-/
 @[simp]
 theorem constantsToVars_addConstants_onTerm (g : L →ᴸ L') {γ α : Type*} (t : L[[γ]].Term α) :
     ((g.addConstants γ).onTerm t).constantsToVars = g.onTerm t.constantsToVars := by
@@ -215,7 +245,8 @@ theorem constantsToVars_addConstants_onTerm (g : L →ᴸ L') {γ α : Type*} (t
     · simp only [LHom.onTerm, Term.constantsToVars, ih]; simp [LHom.addConstants]
     · exact isEmptyElim c
 
-/-- Restoring constants from variables commutes with extending a language map by `addConstants`. -/
+/-- Restoring constants from variables commutes with extending a language map by
+{name}`addConstants`. -/
 @[simp]
 theorem addConstants_onTerm_varsToConstants (g : L →ᴸ L') {γ α : Type*}
     (t : L.Term (γ ⊕ α)) :
@@ -231,14 +262,14 @@ theorem addConstants_onTerm_varsToConstants (g : L →ᴸ L') {γ α : Type*}
     simp only [LHom.onTerm, Term.varsToConstants, ih]
     simp [LHom.addConstants]
 
-/-- Left constant abstraction on terms commutes with `LHom.addConstants`. -/
+/-- Left constant abstraction on terms commutes with {name}`LHom.addConstants`. -/
 theorem constantsVarsEquivLeft_addConstants_onTerm (g : L →ᴸ L') {γ α β : Type*}
     (t : L[[γ]].Term (α ⊕ β)) :
     Term.constantsVarsEquivLeft ((g.addConstants γ).onTerm t) =
       g.onTerm (Term.constantsVarsEquivLeft t) := by
   simp only [Term.constantsVarsEquivLeft_apply, constantsToVars_addConstants_onTerm, onTerm_relabel]
 
-/-- Inverse left constant abstraction on terms commutes with `LHom.addConstants`. -/
+/-- Inverse left constant abstraction on terms commutes with {name}`LHom.addConstants`. -/
 theorem addConstants_onTerm_constantsVarsEquivLeft_symm (g : L →ᴸ L') {γ α β : Type*}
     (t : L.Term ((γ ⊕ α) ⊕ β)) :
     (g.addConstants γ).onTerm (Term.constantsVarsEquivLeft.symm t) =
@@ -295,8 +326,8 @@ theorem onTheory_singleton (g : L →ᴸ L') (φ : L.Sentence) :
     g.onTheory {φ} = {g.onSentence φ} :=
   Set.image_singleton
 
-/-- Mapping `insert φ T` along a language homomorphism inserts `g.onSentence φ` into
-`g.onTheory T`. -/
+/-- Mapping {lean}`insert φ T` along a language homomorphism inserts {lean}`g.onSentence φ` into
+{lean}`g.onTheory T`. -/
 @[simp]
 theorem onTheory_insert (g : L →ᴸ L') (φ : L.Sentence) (T : L.Theory) :
     g.onTheory (insert φ T) = insert (g.onSentence φ) (g.onTheory T) :=
@@ -308,7 +339,7 @@ theorem onTheory_union (g : L →ᴸ L') (T₁ T₂ : L.Theory) :
     g.onTheory (T₁ ∪ T₂) = g.onTheory T₁ ∪ g.onTheory T₂ :=
   Set.image_union _ _ _
 
-/-- `LHom.onTheory` is monotone with respect to inclusion of theories. -/
+/-- {name}`LHom.onTheory` is monotone with respect to inclusion of theories. -/
 theorem onTheory_mono (g : L →ᴸ L') {T₁ T₂ : L.Theory} (h : T₁ ⊆ T₂) :
     g.onTheory T₁ ⊆ g.onTheory T₂ :=
   Set.image_mono h
@@ -331,7 +362,7 @@ end LHom
 
 namespace Term
 
-/-- Turning constants into variables on a term coming from `L` relabels its variables into the
+/-- Turning constants into variables on a term coming from {lean}`L` relabels its variables into the
 right summand. -/
 @[simp]
 theorem constantsToVars_lhomWithConstants_onTerm {L : Language} {γ α : Type*} (t : L.Term α) :
@@ -341,8 +372,8 @@ theorem constantsToVars_lhomWithConstants_onTerm {L : Language} {γ α : Type*} 
   | @func n F ts ih =>
     cases n <;> simp [LHom.onTerm, Term.constantsToVars, Term.relabel, ih]
 
-/-- Left constant abstraction on a term coming from `L` relabels its left variables into the right
-part of the left summand. -/
+/-- Left constant abstraction on a term coming from {lean}`L` relabels its left variables into the
+right part of the left summand. -/
 theorem constantsVarsEquivLeft_lhomWithConstants_onTerm {L : Language} {γ α β : Type*}
     (t : L.Term (α ⊕ β)) :
     constantsVarsEquivLeft ((L.lhomWithConstants γ).onTerm t) =
@@ -351,8 +382,8 @@ theorem constantsVarsEquivLeft_lhomWithConstants_onTerm {L : Language} {γ α β
   refine congrArg (fun h => t.relabel h) (funext fun x => ?_)
   cases x <;> rfl
 
-/-- Turning constants into variables after mapping constants along `f` relabels the constant
-summand by `f`. -/
+/-- Turning constants into variables after mapping constants along {lean}`f` relabels the constant
+summand by {lean}`f`. -/
 @[simp]
 theorem constantsToVars_lhomWithConstantsMap_onTerm {L : Language} {γ δ α : Type*}
     (t : L[[γ]].Term α) (f : γ → δ) :
@@ -367,8 +398,8 @@ theorem constantsToVars_lhomWithConstantsMap_onTerm {L : Language} {γ δ α : T
     · simp only [LHom.onTerm, Term.constantsToVars, Term.relabel, ih]; simp [lhomWithConstantsMap]
     · exact isEmptyElim c
 
-/-- Left constant abstraction after mapping constants along `f` relabels the constant summand by
-`f`. -/
+/-- Left constant abstraction after mapping constants along {lean}`f` relabels the constant summand
+by {lean}`f`. -/
 theorem constantsVarsEquivLeft_lhomWithConstantsMap_onTerm {L : Language} {γ δ α β : Type*}
     (t : L[[γ]].Term (α ⊕ β)) (f : γ → δ) :
     constantsVarsEquivLeft ((L.lhomWithConstantsMap f).onTerm t) =
@@ -384,16 +415,16 @@ namespace BoundedFormula
 
 variable {L : Language} {α γ : Type*} {n : ℕ}
 
-/-- `⊤` is the negation of `⊥`. -/
+/-- $`\top` is the negation of $`\bot`. -/
 theorem top_def : (⊤ : L.BoundedFormula α n) = (⊥ : L.BoundedFormula α n).not := (rfl)
 
-/-- The conjunction `φ ⊓ ψ` is `(φ.imp ψ.not).not`. -/
+/-- The conjunction $`\varphi \sqcap \psi` is {lean}`(φ.imp ψ.not).not`. -/
 theorem inf_def (φ ψ : L.BoundedFormula α n) : φ ⊓ ψ = (φ.imp ψ.not).not := (rfl)
 
-/-- The disjunction `φ ⊔ ψ` is `φ.not.imp ψ`. -/
+/-- The disjunction $`\varphi \sqcup \psi` is {lean}`φ.not.imp ψ`. -/
 theorem sup_def (φ ψ : L.BoundedFormula α n) : φ ⊔ ψ = φ.not.imp ψ := (rfl)
 
-/-- Constant abstraction sends `⊥` to `⊥`. -/
+/-- Constant abstraction sends $`\bot` to $`\bot`. -/
 @[simp]
 theorem constantsVarsEquiv_falsum :
     constantsVarsEquiv (.falsum : L[[γ]].BoundedFormula α n) = .falsum := (rfl)
@@ -404,8 +435,8 @@ theorem constantsVarsEquiv_equal (t₁ t₂ : L[[γ]].Term (α ⊕ Fin n)) :
     constantsVarsEquiv (.equal t₁ t₂ : L[[γ]].BoundedFormula α n) =
       .equal (Term.constantsVarsEquivLeft t₁) (Term.constantsVarsEquivLeft t₂) := (rfl)
 
-/-- Constant abstraction of a relation atom keeps the relation symbol, now in `L`, and abstracts
-the constants of each argument. -/
+/-- Constant abstraction of a relation atom keeps the relation symbol, now in {lean}`L`, and
+abstracts the constants of each argument. -/
 @[simp]
 theorem constantsVarsEquiv_rel {l : ℕ} (R : L[[γ]].Relations l)
     (ts : Fin l → L[[γ]].Term (α ⊕ Fin n)) :
@@ -427,7 +458,8 @@ theorem constantsVarsEquiv_all (φ : L[[γ]].BoundedFormula α (n + 1)) :
 theorem toFormula_not (φ : L.BoundedFormula α n) : φ.not.toFormula = φ.toFormula.not := (rfl)
 
 /-- Turning bound positions into free variables keeps the variable of an existential quantifier
-bound: the opened body is relabelled exactly as for `BoundedFormula.toFormula` on `∀`. -/
+bound: the opened body is relabelled exactly as for {name}`BoundedFormula.toFormula` on
+{name (full := FirstOrder.Language.BoundedFormula.all)}`BoundedFormula.all` ($`\forall`). -/
 theorem toFormula_ex (φ : L.BoundedFormula α (n + 1)) :
     φ.ex.toFormula =
       (relabel (Sum.elim (Sum.inl ∘ Sum.inl) (Sum.map Sum.inr id ∘ finSumFinEquiv.symm))
@@ -435,10 +467,11 @@ theorem toFormula_ex (φ : L.BoundedFormula α (n + 1)) :
   rw [BoundedFormula.ex, toFormula_not, toFormula, toFormula_not, relabel_not]
   rfl
 
-/-- The reindexing of bound variables done by `BoundedFormula.liftAt n' m` under a quantifier:
-when `m ≤ k`, extending an assignment of the `k + n'` lifted bound variables by a value `x` for
-the new last variable and then reading it through the reindexing of `k + 1` variables agrees
-with reading it through the reindexing of `k` variables and then appending `x`. -/
+/-- The reindexing of bound variables done by {lean}`BoundedFormula.liftAt n' m` under a quantifier:
+when $`m \le k`, extending an assignment of the $`k + n'` lifted bound variables by a value
+{lean}`x` for the new last variable and then reading it through the reindexing of $`k + 1` variables
+agrees with reading it through the reindexing of {lean}`k` variables and then appending {lean}`x`.
+-/
 theorem snoc_comp_liftAt_index {X : Type*} {k n' m : ℕ} (hmk : m ≤ k) (xs : Fin (k + n') → X)
     (x : X) :
     (Fin.snoc (α := fun _ ↦ X) xs x ∘ Fin.cast (Nat.add_right_comm k 1 n')) ∘

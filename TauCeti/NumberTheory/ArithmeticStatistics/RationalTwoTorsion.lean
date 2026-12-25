@@ -11,36 +11,39 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalPairModel
 import Mathlib.Data.Int.Interval
 import Mathlib.RingTheory.Polynomial.RationalRoot
 import Mathlib.Tactic.ComputeDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short equations with rational two-torsion are rare
 
-Among the integral pairs `(A, B)` with `max (4|A|³, 27B²) < X`, those for which `x³ + Ax + B`
-has a rational root number at most `15 √X` once `X ≥ 1`
-(`TauCeti.ncard_shortCurve_rat_root_le`). When `E_{A,B} : y² = x³ + Ax + B` is nonsingular, the
-rational roots of the cubic are the `x`-coordinates of its rational points of order two
-(`WeierstrassCurve.torsionBy_two_shortCurve_ne_bot_iff`), and in every case a rational point of
-order two lies over a rational root, so the same bound holds for the pairs with
-`E_{A,B}(ℚ)[2] ≠ 0` (`TauCeti.ncard_shortCurve_torsionBy_two_ne_bot_le`). The pairs of height
-below `X` number on the order of `X^(5/6)`, so this bound is the numerator of the statement that
-elliptic curves with a rational point of order two have density zero among all curves ordered by
-height. That statement is how the contribution of these curves to the average size of the
-`2`-Selmer group, and to the average `2`-rank of `E(ℚ)[2]`, is shown to vanish; the lower bound
-for the number of pairs in the denominator is a separate count.
+Among the integral pairs $`(A, B)` with $`\max(4|A|^3, 27B^2) < X`, those for which $`x^3 + Ax + B`
+has a rational root number at most $`15 \sqrt{X}` once $`X \ge 1`
+({forward}`TauCeti.ncard_shortCurve_rat_root_le`). When $`E_{A,B} : y^2 = x^3 + Ax + B` is
+nonsingular, the rational roots of the cubic are the $`x`-coordinates of its rational points of
+order two ({name}`WeierstrassCurve.torsionBy_two_shortCurve_ne_bot_iff`), and in every case a
+rational point of order two lies over a rational root, so the same bound holds for the pairs with
+$`E_{A,B}(\mathbb{Q})[2] \ne 0` ({forward}`TauCeti.ncard_shortCurve_torsionBy_two_ne_bot_le`). The
+pairs of height below $`X` number on the order of $`X^{5/6}`, so this bound is the numerator of the
+statement that elliptic curves with a rational point of order two have density zero among all curves
+ordered by height. That statement is how the contribution of these curves to the average size of the
+$`2`-Selmer group, and to the average $`2`-rank of $`E(\mathbb{Q})[2]`, is shown to vanish; the
+lower bound for the number of pairs in the denominator is a separate count.
 
 The argument is that of Bhargava and Shankar. A rational root of the monic integral cubic is an
-integer `r`, and then `B = -r³ - Ar` is determined by `A` and `r`. The height bounds `|A|` by
-`X^(1/3)`, and it bounds the root as well: `r⁶ ≤ 16 · max (4|A|³, 27B²)`
-(`WeierstrassCurve.natAbs_pow_six_le_mul_shortEquationHeight`), so `|r| ≤ 2 X^(1/6)`. The pairs
-`(A, r)` number at most `(2X^(1/3) + 1)(4X^(1/6) + 1) ≤ 15 X^(1/2)`.
+integer $`r`, and then $`B = -r^3 - Ar` is determined by $`A` and $`r`. The height bounds $`|A|` by
+$`X^{1/3}`, and it bounds the root as well: $`r^6 \le 16 \cdot \max(4|A|^3, 27B^2)`
+({name}`WeierstrassCurve.natAbs_pow_six_le_mul_shortEquationHeight`), so $`|r| \le 2 X^{1/6}`. The
+pairs $`(A, r)` number at most $`(2X^{1/3} + 1)(4X^{1/6} + 1) \le 15 X^{1/2}`.
 
 ## Main results
 
-* `TauCeti.finite_shortCurve_rat_root` and `TauCeti.ncard_shortCurve_rat_root_le`: the pairs
-  `(A, B)` of height below `X` for which `x³ + Ax + B` has a rational root form a finite set, of at
-  most `15 √X` elements for `X ≥ 1`.
-* `TauCeti.ncard_shortCurve_torsionBy_two_ne_bot_le`: the same bound for the pairs with
-  `E_{A,B}(ℚ)[2] ≠ 0`.
+* {forward}`TauCeti.finite_shortCurve_rat_root` and {forward}`TauCeti.ncard_shortCurve_rat_root_le`:
+  the pairs $`(A, B)` of height below $`X` for which $`x^3 + Ax + B` has a rational root form a
+  finite set, of at most $`15 \sqrt{X}` elements for $`X \ge 1`.
+* {forward}`TauCeti.ncard_shortCurve_torsionBy_two_ne_bot_le`: the same bound for the pairs with
+  $`E_{A,B}(\mathbb{Q})[2] \ne 0`.
 
 ## References
 
@@ -54,8 +57,9 @@ open Polynomial WeierstrassCurve
 
 namespace TauCeti
 
-/-- The pairs of height below `X` whose cubic has a rational root are, for `X = u⁶ ≥ 0`, images
-of pairs `(A, r)` with `|A| ≤ u²` and `|r| ≤ 2u` under `(A, r) ↦ (A, -r³ - Ar)`. -/
+/-- The pairs of height below {name}`X` whose cubic has a rational root are, for $`X = u^6 \ge 0`,
+images of pairs $`(A, r)` with $`|A| \le u^2` and $`|r| \le 2u` under
+$`(A, r) \mapsto (A, -r^3 - Ar)`. -/
 private theorem setOf_shortCurve_rat_root_subset {u : ℝ} (hu : 0 ≤ u) :
     {ab : ℤ × ℤ | ((shortCurve ab.1 ab.2).shortEquationHeight : ℝ) < u ^ 6 ∧
         ∃ r : ℚ, r ^ 3 + ab.1 * r + ab.2 = 0} ⊆
@@ -92,8 +96,8 @@ private theorem setOf_shortCurve_rat_root_subset {u : ℝ} (hu : 0 ≤ u) :
   · simp only [Prod.mk.injEq, true_and]
     linear_combination -hz
 
-/-- **Finiteness of the short equations with a rational two-torsion root**: for every `X` only
-finitely many pairs `(A, B)` of integers have `max (4|A|³, 27B²) < X` and `x³ + Ax + B` with a
+/-- *Finiteness of the short equations with a rational two-torsion root*: for every {name}`X` only
+finitely many pairs $`(A, B)` of integers have $`\max(4|A|^3, 27B^2) < X` and $`x^3 + Ax + B` with a
 rational root. -/
 theorem finite_shortCurve_rat_root (X : ℝ) :
     {ab : ℤ × ℤ | ((shortCurve ab.1 ab.2).shortEquationHeight : ℝ) < X ∧
@@ -105,9 +109,9 @@ theorem finite_shortCurve_rat_root (X : ℝ) :
   rintro ab ⟨hH, hr⟩
   exact ⟨hH.trans_le (hu6 ▸ le_abs_self X), hr⟩
 
-/-- **Short equations with a rational two-torsion root are rare**: for `X ≥ 1` at most `15 √X`
-pairs `(A, B)` of integers have `max (4|A|³, 27B²) < X` and `x³ + Ax + B` with a rational root,
-while the pairs of height below `X` number on the order of `X^(5/6)`. -/
+/-- *Short equations with a rational two-torsion root are rare*: for $`X \ge 1` at most
+$`15 \sqrt{X}` pairs $`(A, B)` of integers have $`\max(4|A|^3, 27B^2) < X` and $`x^3 + Ax + B` with
+a rational root, while the pairs of height below {name}`X` number on the order of $`X^{5/6}`. -/
 theorem ncard_shortCurve_rat_root_le {X : ℝ} (hX : 1 ≤ X) :
     ({ab : ℤ × ℤ | ((shortCurve ab.1 ab.2).shortEquationHeight : ℝ) < X ∧
       ∃ r : ℚ, r ^ 3 + ab.1 * r + ab.2 = 0}.ncard : ℝ) ≤ 15 * √X := by
@@ -133,9 +137,9 @@ theorem ncard_shortCurve_rat_root_le {X : ℝ} (hX : 1 ≤ X) :
         gcongr
     _ ≤ 15 * u ^ 3 := by nlinarith [pow_le_pow_left₀ zero_le_one hu 3]
 
-/-- **Elliptic curves with a rational point of order two are rare**: for `X ≥ 1` at most `15 √X`
-pairs `(A, B)` of integers have `max (4|A|³, 27B²) < X` and a point of order two on
-`y² = x³ + Ax + B` over `ℚ`. -/
+/-- *Elliptic curves with a rational point of order two are rare*: for $`X \ge 1` at most
+$`15 \sqrt{X}` pairs $`(A, B)` of integers have $`\max(4|A|^3, 27B^2) < X` and a point of order two
+on $`y^2 = x^3 + Ax + B` over $`\mathbb{Q}`. -/
 theorem ncard_shortCurve_torsionBy_two_ne_bot_le {X : ℝ} (hX : 1 ≤ X) :
     ({ab : ℤ × ℤ | ((shortCurve ab.1 ab.2).shortEquationHeight : ℝ) < X ∧
       AddSubgroup.torsionBy (shortCurve (ab.1 : ℚ) ab.2).toAffine.Point 2 ≠ ⊥}.ncard : ℝ) ≤

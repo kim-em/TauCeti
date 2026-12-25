@@ -7,17 +7,19 @@ module
 
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Estimates
 
+set_option doc.verso true
+
 /-!
 # Bounds for individual norm fibres
 
-The linear bound for the number of nonzero integral ideals of norm at most `x` also bounds
+The linear bound for the number of nonzero integral ideals of norm at most $`x` also bounds
 each individual norm fibre. Consequently the norm coefficient of any ideal arithmetic function
 bounded by one grows at most linearly in its index, including unitary ideal weights. These
 pointwise bounds complement the partial-sum estimates used
 to locate the abscissa of convergence.
 
-The counting input is `TauCeti.idealCount_linearBounds`, which follows from Mathlib's
-`NumberField.Ideal.tendsto_norm_le_div_atTop₀`.
+The counting input is {name}`TauCeti.idealCount_linearBounds`, which follows from Mathlib's
+{name}`NumberField.Ideal.tendsto_norm_le_div_atTop₀`.
 -/
 
 public section

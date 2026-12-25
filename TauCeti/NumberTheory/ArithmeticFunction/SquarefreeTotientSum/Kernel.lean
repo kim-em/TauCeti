@@ -17,50 +17,60 @@ import Mathlib.NumberTheory.SumPrimeReciprocals
 import TauCeti.NumberTheory.ArithmeticFunction.Moebius
 import TauCeti.NumberTheory.ArithmeticFunction.VonMangoldt
 import TauCeti.NumberTheory.EulerProduct.Summable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Möbius kernel of the squarefree reciprocal-totient sum
 
-Write `S(u) = ∑_{1 ≤ q ≤ u} μ(q)² / φ(q)`. Since `μ(n)² / φ(n) = (1 / n) ∑_{d ∣ n} g(d)` for the
-multiplicative function `g = (n ↦ n μ(n)² / φ(n)) * μ`, the sum `S(u)` is a weighted sum of
-harmonic numbers, `S(u) = ∑_{d ≤ u} (g(d) / d) H(⌊u / d⌋)`. The weight `h(d) = g(d) / d` is the
-multiplicative function `TauCeti.squarefreeTotientKernel` with
-`h(p) = 1 / (p (p - 1))`, `h(p²) = -1 / (p (p - 1))` and `h(p ^ k) = 0` for `k ≥ 3`; it is
+Write $`S(u) = \sum_{1 \le q \le u} \mu(q)^2 / \varphi(q)`. Since
+$`\mu(n)^2 / \varphi(n) = (1 / n) \sum_{d \mid n} g(d)` for the multiplicative function
+$`g = (n \mapsto n \mu(n)^2 / \varphi(n)) * \mu`, the sum $`S(u)` is a weighted sum of harmonic
+numbers, $`S(u) = \sum_{d \le u} (g(d) / d) H(\lfloor u / d\rfloor)`. The weight $`h(d) = g(d) / d`
+is the multiplicative function {forward}`TauCeti.squarefreeTotientKernel` with
+$`h(p) = 1 / (p(p - 1))`, $`h(p^2) = -1 / (p (p - 1))` and $`h(p^k) = 0` for $`k \ge 3`; it is
 supported on the cubefree integers and its series converge absolutely.
 
-Its Euler factors are `1 + h(p) + h(p²) = 1`, so `∑ h(d) = 1`, and differentiating the factors at
-`p` gives `∑ h(d) log d = -∑_p log p / (p (p - 1))`. Writing `H(y) = log y + γ + (H(y) - log y - γ)`
-therefore gives the exact form of Montgomery–Vaughan's diagonal sum
-`S(u) = log u + γ + ∑_p log p / (p (p - 1)) + R₁(u) + R₂(u)`, where
-`R₁(u) = ∑_{d > u} h(d) (log (d / u) - γ)` is the tail of the kernel series and
-`R₂(u) = ∑_{d ≤ u} h(d) (H(⌊u / d⌋) - log (u / d) - γ)` collects the errors of the harmonic numbers.
-An explicit bound on `|R₁(u) + R₂(u)|` of order `1 / √u` gives Büthe's explicit asymptotic for
-`S(u)`; together with a check of the finitely many remaining values, this yields the lower bound
-`S(u) ≥ log u + 1.07` for `u ≥ 6` behind Montgomery–Vaughan's Brun–Titchmarsh inequality.
+Its Euler factors are $`1 + h(p) + h(p^2) = 1`, so $`\sum h(d) = 1`, and differentiating the factors
+at $`p` gives $`\sum h(d) \log d = -\sum_p \log p / (p (p - 1))`. Writing
+$`H(y) = \log y + \gamma + (H(y) - \log y - \gamma)` therefore gives the exact form of
+Montgomery–Vaughan's diagonal sum
+$`S(u) = \log u + \gamma + \sum_p \log p / (p (p - 1)) + R_1(u) + R_2(u)`, where
+$`R_1(u) = \sum_{d > u} h(d) (\log (d / u) - \gamma)` is the tail of the kernel series and
+$`R_2(u) = \sum_{d \le u} h(d) (H(\lfloor u / d\rfloor) - \log (u / d) - \gamma)` collects the
+errors of the harmonic numbers. An explicit bound on $`|R_1(u) + R_2(u)|` of order $`1 / \sqrt{u}`
+gives Büthe's explicit asymptotic for $`S(u)`; together with a check of the finitely many remaining
+values, this yields the lower bound $`S(u) \ge \log u + 1.07` for $`u \ge 6` behind
+Montgomery–Vaughan's Brun–Titchmarsh inequality.
 
 ## Main definitions
 
-* `TauCeti.squarefreeTotientKernel`: the kernel `h(d) = g(d) / d`.
+* {forward}`TauCeti.squarefreeTotientKernel`: the kernel $`h(d) = g(d) / d`.
 
 ## Main results
 
-* `TauCeti.sum_divisorsAntidiagonal_squarefreeTotientKernel_div`:
-  `∑_{d m = n} h(d) / m = μ(n)² / φ(n)`, which characterizes `h`.
-* `TauCeti.squarefreeTotientKernel_apply_prime`, `TauCeti.squarefreeTotientKernel_apply_prime_sq`,
-  `TauCeti.squarefreeTotientKernel_apply_prime_pow_of_three_le`: the values at prime powers.
-* `TauCeti.sum_Icc_moebius_sq_div_totient_eq_sum_mul_harmonic`:
-  `∑_{q ≤ N} μ(q)² / φ(q) = ∑_{d ≤ N} h(d) H(N / d)`.
-* `TauCeti.summable_abs_squarefreeTotientKernel_mul_rpow`: `∑ |h(d)| d ^ σ` converges for
-  `σ < 1 / 2`.
-* `TauCeti.tsum_squarefreeTotientKernel`: `∑ h(d) = 1`.
-* `TauCeti.tsum_squarefreeTotientKernel_mul_log`: `∑ h(d) log d = -∑_p log p / (p (p - 1))`.
-* `TauCeti.sum_Icc_moebius_sq_div_totient_eq`: the exact form of `S(u)` above, for `u > 0`.
+* {forward}`TauCeti.sum_divisorsAntidiagonal_squarefreeTotientKernel_div`:
+  $`\sum_{d m = n} h(d) / m = \mu(n)^2 / \varphi(n)`, which characterizes $`h`.
+* {forward}`TauCeti.squarefreeTotientKernel_apply_prime`,
+  {forward}`TauCeti.squarefreeTotientKernel_apply_prime_sq`,
+  {forward}`TauCeti.squarefreeTotientKernel_apply_prime_pow_of_three_le`: the values at prime
+  powers.
+* {forward}`TauCeti.sum_Icc_moebius_sq_div_totient_eq_sum_mul_harmonic`:
+  $`\sum_{q \le N} \mu(q)^2 / \varphi(q) = \sum_{d \le N} h(d) H(N / d)`.
+* {forward}`TauCeti.summable_abs_squarefreeTotientKernel_mul_rpow`: $`\sum |h(d)| d^{\sigma}`
+  converges for $`\sigma < 1 / 2`.
+* {forward}`TauCeti.tsum_squarefreeTotientKernel`: $`\sum h(d) = 1`.
+* {forward}`TauCeti.tsum_squarefreeTotientKernel_mul_log`:
+  $`\sum h(d) \log d = -\sum_p \log p / (p (p - 1))`.
+* {forward}`TauCeti.sum_Icc_moebius_sq_div_totient_eq`: the exact form of $`S(u)` above, for
+  $`u > 0`.
 
 ## References
 
-* J. Büthe, *A Brun–Titchmarsh inequality for weighted sums over prime numbers*, Acta Arith.
+* J. Büthe, _A Brun–Titchmarsh inequality for weighted sums over prime numbers_, Acta Arith.
   166 (2014), Lemma 4.5 and its proof.
-* H. L. Montgomery and R. C. Vaughan, *The large sieve*, Mathematika 20 (1973), Lemma 7.
+* H. L. Montgomery and R. C. Vaughan, _The large sieve_, Mathematika 20 (1973), Lemma 7.
 -/
 
 public section
@@ -72,15 +82,15 @@ namespace TauCeti
 
 /-! ### The kernel and its values at prime powers -/
 
-/-- The kernel `h(d) = g(d) / d` of the squarefree reciprocal-totient sum, where
-`g = (n ↦ n μ(n)² / φ(n)) * μ`: the multiplicative function with
-`∑_{d m = n} h(d) / m = μ(n)² / φ(n)`
-(`TauCeti.sum_divisorsAntidiagonal_squarefreeTotientKernel_div`). Its values are
-`h(p) = 1 / (p (p - 1))`, `h(p²) = -1 / (p (p - 1))` and `h(p ^ k) = 0` for `k ≥ 3`. -/
+/-- The kernel $`h(d) = g(d) / d` of the squarefree reciprocal-totient sum, where
+$`g = (n \mapsto n \mu(n)^2 / \varphi(n)) * \mu`: the multiplicative function with
+$`\sum_{d m = n} h(d) / m = \mu(n)^2 / \varphi(n)`
+({forward}`TauCeti.sum_divisorsAntidiagonal_squarefreeTotientKernel_div`). Its values are
+$`h(p) = 1 / (p(p - 1))`, $`h(p^2) = -1 / (p (p - 1))` and $`h(p^k) = 0` for $`k \ge 3`. -/
 noncomputable def squarefreeTotientKernel : ArithmeticFunction ℝ :=
   moebiusSqDivTotient ℝ * moebiusDivId ℝ
 
-/-- The defining convolution `h(n) = ∑_{a b = n} (μ(a)² / φ(a)) (μ(b) / b)`. -/
+/-- The defining convolution $`h(n) = \sum_{a b = n} (\mu(a)^2 / \varphi(a)) (\mu(b) / b)`. -/
 theorem squarefreeTotientKernel_apply (n : ℕ) :
     squarefreeTotientKernel n =
       ∑ x ∈ n.divisorsAntidiagonal, (μ x.1 : ℝ) ^ 2 / φ x.1 * ((μ x.2 : ℝ) / x.2) := by
@@ -92,8 +102,8 @@ theorem isMultiplicative_squarefreeTotientKernel :
     squarefreeTotientKernel.IsMultiplicative :=
   isMultiplicative_moebiusSqDivTotient.mul isMultiplicative_moebiusDivId
 
-/-- The kernel convolved with `n ↦ 1 / n` is `n ↦ μ(n)² / φ(n)`:
-`∑_{d m = n} h(d) / m = μ(n)² / φ(n)`. -/
+/-- The kernel convolved with $`n \mapsto 1 / n` is $`n \mapsto \mu(n)^2 / \varphi(n)`:
+$`\sum_{d m = n} h(d) / m = \mu(n)^2 / \varphi(n)`. -/
 theorem sum_divisorsAntidiagonal_squarefreeTotientKernel_div (n : ℕ) :
     ∑ x ∈ n.divisorsAntidiagonal, squarefreeTotientKernel x.1 / x.2 = (μ n : ℝ) ^ 2 / φ n := by
   have h := congrArg (fun f : ArithmeticFunction ℝ ↦ f n)
@@ -112,7 +122,7 @@ private theorem squarefreeTotientKernel_apply_prime_pow_eq_sum {p : ℕ} (hp : p
   exact sum_congr rfl fun i hi ↦ by
     rw [Nat.pow_div (Nat.lt_succ_iff.mp (mem_range.mp hi)) hp.pos]
 
-/-- `h(p) = 1 / (p (p - 1))`. -/
+/-- $`h(p) = 1 / (p(p - 1))`. -/
 theorem squarefreeTotientKernel_apply_prime {p : ℕ} (hp : p.Prime) :
     squarefreeTotientKernel p = 1 / ((p : ℝ) * (p - 1)) := by
   have hp1 : (p : ℝ) - 1 ≠ 0 := sub_ne_zero.mpr (by exact_mod_cast hp.one_lt.ne')
@@ -126,14 +136,14 @@ theorem squarefreeTotientKernel_apply_prime {p : ℕ} (hp : p.Prime) :
   field_simp
   ring
 
-/-- `h(p²) = -1 / (p (p - 1))`. -/
+/-- $`h(p^2) = -1 / (p (p - 1))`. -/
 theorem squarefreeTotientKernel_apply_prime_sq {p : ℕ} (hp : p.Prime) :
     squarefreeTotientKernel (p ^ 2) = -(1 / ((p : ℝ) * (p - 1))) := by
   rw [squarefreeTotientKernel_apply_prime_pow_eq_sum hp]
   simp [sum_range_succ, moebiusSqDivTotient_apply_prime_pow hp, moebiusDivId_apply_prime_pow hp,
     mul_comm]
 
-/-- `h(p ^ k) = 0` for `k ≥ 3`: the kernel is supported on the cubefree integers. -/
+/-- $`h(p^k) = 0` for $`k \ge 3`: the kernel is supported on the cubefree integers. -/
 theorem squarefreeTotientKernel_apply_prime_pow_of_three_le {p k : ℕ} (hp : p.Prime)
     (hk : 3 ≤ k) : squarefreeTotientKernel (p ^ k) = 0 := by
   rw [squarefreeTotientKernel_apply_prime_pow_eq_sum hp]
@@ -142,12 +152,12 @@ theorem squarefreeTotientKernel_apply_prime_pow_of_three_le {p k : ℕ} (hp : p.
   have := mem_range.mp hi
   split_ifs <;> first | omega | simp
 
-/-- `h(p ^ e) = 0` for `e ∉ range 3`, the form used to truncate the local series. -/
+/-- $`h(p^e) = 0` for {lean}`e ∉ range 3`, the form used to truncate the local series. -/
 private theorem squarefreeTotientKernel_apply_prime_pow_of_notMem_range {p e : ℕ} (hp : p.Prime)
     (he : e ∉ range 3) : squarefreeTotientKernel (p ^ e) = 0 :=
   squarefreeTotientKernel_apply_prime_pow_of_three_le hp (by simp at he; omega)
 
-/-- The local factor `∑ₑ h(p ^ e) = 1 + h(p) + h(p²)` is `1`. -/
+/-- The local factor $`\sum_e h(p^e) = 1 + h(p) + h(p^2)` is $`1`. -/
 private theorem tsum_squarefreeTotientKernel_prime_pow {p : ℕ} (hp : p.Prime) :
     ∑' e, squarefreeTotientKernel (p ^ e) = 1 := by
   rw [tsum_eq_sum (s := range 3) fun e he ↦
@@ -155,7 +165,7 @@ private theorem tsum_squarefreeTotientKernel_prime_pow {p : ℕ} (hp : p.Prime) 
   simp [sum_range_succ, squarefreeTotientKernel_apply_prime hp,
     squarefreeTotientKernel_apply_prime_sq hp, isMultiplicative_squarefreeTotientKernel.map_one]
 
-/-- The derivative of the local factor: `∑ₑ e h(p ^ e) log p = -log p / (p (p - 1))`. -/
+/-- The derivative of the local factor: $`\sum_e e \, h(p^e) \log p = -\log p / (p (p - 1))`. -/
 private theorem hasSum_squarefreeTotientKernel_prime_pow_mul_log {p : ℕ} (hp : p.Prime) :
     HasSum (fun e : ℕ ↦ squarefreeTotientKernel (p ^ e) * (e * Real.log p))
       (-(Real.log p / ((p : ℝ) * (p - 1)))) := by
@@ -173,7 +183,8 @@ private theorem hasSum_squarefreeTotientKernel_prime_pow_mul_log {p : ℕ} (hp :
 
 /-! ### The sum as a weighted sum of harmonic numbers -/
 
-/-- `∑_{q ≤ N} μ(q)² / φ(q) = ∑_{d ≤ N} h(d) H(⌊N / d⌋)`, with `H` the harmonic numbers. -/
+/-- $`\sum_{q \le N} \mu(q)^2 / \varphi(q) = \sum_{d \le N} h(d) H(\lfloor N / d\rfloor)`, with $`H`
+the harmonic numbers. -/
 theorem sum_Icc_moebius_sq_div_totient_eq_sum_mul_harmonic (N : ℕ) :
     ∑ q ∈ Icc 1 N, (μ q : ℝ) ^ 2 / φ q =
       ∑ d ∈ Icc 1 N, squarefreeTotientKernel d * harmonic (N / d) := by
@@ -186,8 +197,8 @@ theorem sum_Icc_moebius_sq_div_totient_eq_sum_mul_harmonic (N : ℕ) :
 
 /-! ### Absolute convergence -/
 
-/-- `∑ |h(d)| d ^ σ` converges for every `σ < 1 / 2`. The square-supported values
-`|h(p²)| p ^ (2σ) = p ^ (2σ) / (p (p - 1))` limit the range to `σ < 1 / 2`. -/
+/-- $`\sum |h(d)| d^{\sigma}` converges for every $`\sigma < 1 / 2`. The square-supported values
+$`|h(p^2)| p^{2\sigma} = p^{2\sigma} / (p (p - 1))` limit the range to $`\sigma < 1 / 2`. -/
 theorem summable_abs_squarefreeTotientKernel_mul_rpow {σ : ℝ} (hσ : σ < 1 / 2) :
     Summable fun d : ℕ ↦ |squarefreeTotientKernel d| * (d : ℝ) ^ σ := by
   set h := squarefreeTotientKernel
@@ -249,7 +260,7 @@ private theorem summable_norm_squarefreeTotientKernel_mul_log :
 
 /-! ### The kernel series -/
 
-/-- `∑ h(d) = 1`: every Euler factor `1 + h(p) + h(p²)` equals `1`. -/
+/-- $`\sum h(d) = 1`: every Euler factor $`1 + h(p) + h(p^2)` equals $`1`. -/
 theorem tsum_squarefreeTotientKernel : ∑' d, squarefreeTotientKernel d = 1 := by
   rw [← isMultiplicative_squarefreeTotientKernel.eulerProduct_tprod
     summable_norm_squarefreeTotientKernel]
@@ -261,8 +272,8 @@ private theorem summable_norm_squarefreeTotientKernel_prime_pow {p : ℕ} (hp : 
   summable_of_ne_finset_zero (s := range 3) fun e he ↦ by
     rw [squarefreeTotientKernel_apply_prime_pow_of_notMem_range hp he, norm_zero]
 
-/-- Adjoining a prime `p ∉ s` to the set of allowed prime factors adds `-log p / (p (p - 1))` to
-`∑ h(m) log m`: write `m = p ^ e m'` and `log m = e log p + log m'`. -/
+/-- Adjoining a prime $`p \notin s` to the set of allowed prime factors adds $`-\log p / (p(p - 1))`
+to $`\sum h(m) \log m`: write $`m = p^e m'` and $`\log m = e \log p + \log m'`. -/
 private theorem hasSum_factoredNumbers_insert_squarefreeTotientKernel_mul_log {s : Finset ℕ}
     {p : ℕ} (hpp : p.Prime) (hp : p ∉ s) {L : ℝ}
     (ih : HasSum (fun m : Nat.factoredNumbers s ↦ squarefreeTotientKernel m * Real.log m) L) :
@@ -310,8 +321,8 @@ private theorem hasSum_factoredNumbers_insert_squarefreeTotientKernel_mul_log {s
     Nat.cast_mul, Nat.cast_pow, Real.log_mul hp0 hm0, Real.log_pow]
   ring
 
-/-- Over the integers whose prime factors lie in a finite set `s`, `∑ h(m) log m` is
-`-∑_{p ∈ s} log p / (p (p - 1))`. -/
+/-- Over the integers whose prime factors lie in a finite set {lean}`s`, $`\sum h(m) \log m` is
+$`-\sum_{p \in s} \log p / (p (p - 1))`. -/
 private theorem hasSum_factoredNumbers_squarefreeTotientKernel_mul_log (s : Finset ℕ) :
     HasSum (fun m : Nat.factoredNumbers s ↦ squarefreeTotientKernel m * Real.log m)
       (∑ p ∈ s with p.Prime, -(Real.log p / ((p : ℝ) * (p - 1)))) := by
@@ -327,8 +338,8 @@ private theorem hasSum_factoredNumbers_squarefreeTotientKernel_mul_log (s : Fins
       exact hasSum_factoredNumbers_insert_squarefreeTotientKernel_mul_log hpp hp ih
     · rwa [Nat.factoredNumbers_insert s hpp]
 
-/-- `∑ h(d) log d = -∑_p log p / (p (p - 1))`: the derivative of the Euler factors of
-`∑ h(d) d ^ s` at `s = 0`. -/
+/-- $`\sum h(d) \log d = -\sum_p \log p / (p (p - 1))`: the derivative of the Euler factors of
+$`\sum h(d) d^s` at $`s = 0`. -/
 theorem tsum_squarefreeTotientKernel_mul_log :
     ∑' d, squarefreeTotientKernel d * Real.log d =
       -∑' p : Nat.Primes, Real.log p / ((p : ℝ) * (p - 1)) := by
@@ -362,11 +373,13 @@ theorem tsum_squarefreeTotientKernel_mul_log :
 
 /-! ### The exact form of the diagonal sum -/
 
-/-- **The exact form of the squarefree reciprocal-totient sum.** For every real `u > 0`,
-`∑_{1 ≤ q ≤ u} μ(q)² / φ(q) = log u + γ + ∑_p log p / (p (p - 1)) + R₁(u) + R₂(u)`, with the tail
-`R₁(u) = ∑_{d > u} h(d) (log (d / u) - γ)` of the kernel series, written here with
-`d = n + ⌊u⌋ + 1`, and `R₂(u) = ∑_{d ≤ u} h(d) (H(⌊u / d⌋) - log (u / d) - γ)`, where `h` is
-`TauCeti.squarefreeTotientKernel`, `H` the harmonic numbers and `γ` Euler's constant. -/
+/-- *The exact form of the squarefree reciprocal-totient sum.* For every real $`u > 0`,
+$`\sum_{1 \le q \le u} \mu(q)^2 / \varphi(q) = \log u + \gamma + \sum_p \log p / (p (p - 1)) + R_1(u) + R_2(u)`,
+with the tail $`R_1(u) = \sum_{d > u} h(d) (\log (d / u) - \gamma)` of the kernel series, written
+here with $`d = n + \lfloor u\rfloor + 1`, and
+$`R_2(u) = \sum_{d \le u} h(d) (H(\lfloor u / d\rfloor) - \log (u / d) - \gamma)`, where $`h` is
+{name}`TauCeti.squarefreeTotientKernel`, $`H` the harmonic numbers and $`\gamma` Euler's constant.
+-/
 theorem sum_Icc_moebius_sq_div_totient_eq {u : ℝ} (hu : 0 < u) :
     ∑ q ∈ Icc 1 ⌊u⌋₊, (μ q : ℝ) ^ 2 / φ q =
       Real.log u + Real.eulerMascheroniConstant +

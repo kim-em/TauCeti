@@ -11,45 +11,52 @@ public import Mathlib.NumberTheory.Primorial
 import Mathlib.NumberTheory.Multiplicity
 import TauCeti.NumberTheory.Bernoulli.Basic
 import TauCeti.NumberTheory.Bernoulli.Polynomials
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Voronoi's congruence for Bernoulli polynomials
 
-Let `k ≥ 1` and `M ≥ 1`, and let `a, x, y, J` be integers with `a y = x + M J`. Then
-`Mᵏ⁻¹ / k · (Bₖ(x / M) - aᵏ Bₖ(y / M))` is `xᵏ⁻¹ ((a - 1) / 2 - J)` up to an integer multiple of
-`M / (k Pₖ₊₁)`, where `Pₖ₊₁ = primorial (k + 1)` is the product of the primes `≤ k + 1`. This is
-Voronoi's congruence for a single residue. Taken at a residue `b` modulo `M` prime to `a`, with
-`y` the representative of `b' = a⁻¹ b`, it compares the twisted Bernoulli values at `b` and `b'`
-with the rational number `ε_a(b) = (a - 1) / 2 - (a ⟨b'⟩ - ⟨b⟩) / M`. For `k = 1` the congruence
-is the equality `B₁(⟨b⟩ / M) - a B₁(⟨b'⟩ / M) = ε_a(b)`.
+Let $`k \ge 1` and $`M \ge 1`, and let $`a, x, y, J` be integers with $`a y = x + M J`. Then
+$`M^{k-1} / k \cdot (B_k(x / M) - a^k B_k(y / M))` is $`x^{k-1} ((a - 1) / 2 - J)` up to an integer
+multiple of $`M / (k P_{k+1})`, where $`P_{k+1} = \operatorname{primorial}(k + 1)` is the product of
+the primes $`\le k + 1`. This is Voronoi's congruence for a single residue. Taken at a residue $`b`
+modulo $`M` prime to $`a`, with $`y` the representative of $`b' = a^{-1} b`, it compares the twisted
+Bernoulli values at $`b` and $`b'` with the rational number
+$`\varepsilon_a(b) = (a - 1) / 2 - (a \langle b'\rangle - \langle b\rangle) / M`. For $`k = 1` the
+congruence is the equality
+$`B_1(\langle b\rangle / M) - a B_1(\langle b'\rangle / M) = \varepsilon_a(b)`.
 
-The proof expands `Mᵏ Bₖ(x / M) = ∑ᵢ (k choose i) Bᵢ xᵏ⁻ⁱ Mⁱ` and the same for
-`a y = x + M J`. Every term with `i ≥ 2` is divisible by `M²`, up to the denominator of `Bᵢ`,
-which divides `Pₖ₊₁` by the theorem of von Staudt and Clausen (Mathlib's
-`Bernoulli.vonStaudt_clausen`). The terms with `i ≤ 1` are compared to first order in `M J`.
+The proof expands $`M^k B_k(x / M) = \sum_i \binom{k}{i} B_i x^{k-i} M^i` and the same for
+$`a y = x + M J`. Every term with $`i \ge 2` is divisible by $`M^2`, up to the denominator of
+$`B_i`, which divides $`P_{k+1}` by the theorem of von Staudt and Clausen (Mathlib's
+{name}`Bernoulli.vonStaudt_clausen`). The terms with $`i \le 1` are compared to first order in
+$`M J`.
 
-The expansion is `TauCeti.pow_mul_bernoulli_eval_div` and the integrality of `Pₖ₊₁ Bᵢ` for
-`i ≤ k` is `TauCeti.exists_intCast_eq_primorial_mul_bernoulli`.
+The expansion is {name}`TauCeti.pow_mul_bernoulli_eval_div` and the integrality of $`P_{k+1} B_i`
+for $`i \le k` is {name}`TauCeti.exists_intCast_eq_primorial_mul_bernoulli`.
 
 ## Main results
 
-* `TauCeti.exists_pow_div_mul_bernoulli_eval_sub_eq`: Voronoi's congruence for one residue.
-* `TauCeti.exists_pow_div_mul_bernoulli_eval_val_sub_eq`: the same at the residues `b = a b'`
-  modulo `M`, with `ε_a(b) = (a - 1) / 2 - ⌊a ⟨b'⟩ / M⌋`.
+* {forward}`TauCeti.exists_pow_div_mul_bernoulli_eval_sub_eq`: Voronoi's congruence for one residue.
+* {forward}`TauCeti.exists_pow_div_mul_bernoulli_eval_val_sub_eq`: the same at the residues
+  $`b = a b'` modulo $`M`, with
+  $`\varepsilon_a(b) = (a - 1) / 2 - \lfloor a \langle b'\rangle / M\rfloor`.
 
 ## References
 
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, 2nd ed.,
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, 2nd ed.,
   Chapter 15 (von Staudt–Clausen and Voronoi's congruence).
-* L. C. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., Chapter 5.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, 2nd ed., Chapter 5.
 
 ## Provenance
 
-The comparison to first order in `M J` (through Mathlib's `sq_dvd_add_pow_sub_sub`) follows
+The comparison to first order in $`M J` (through Mathlib's {name}`sq_dvd_add_pow_sub_sub`) follows
 grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/Cyclotomic/Voronoi.lean`, declaration `New.OddPart.voronoi_congruence`. There the
-denominators are cleared with `(k + 1)!`; here they are cleared with the primorial, through von
-Staudt–Clausen, and the congruence is stated for one residue.
+src/Lib/Cyclotomic/Voronoi.lean, declaration for Voronoi's congruence in the namespace New.OddPart.
+There the denominators are cleared with $`(k + 1)!`; here they are cleared with the primorial,
+through von Staudt–Clausen, and the congruence is stated for one residue.
 -/
 
 public section
@@ -58,9 +65,10 @@ open Finset Nat
 
 namespace TauCeti
 
-/-- The integer congruence behind Voronoi's congruence. With `c i = primorial (k + 1) Bᵢ`, the
-integer `∑ᵢ (k choose i) cᵢ Mⁱ (xᵏ⁻ⁱ - aⁱ (x + M J)ᵏ⁻ⁱ)` is `k M xᵏ⁻¹ (c₁ (1 - a) - c₀ J)`
-modulo `M²`. -/
+/-- The integer congruence behind Voronoi's congruence. With
+$`c(i) = \operatorname{primorial}(k + 1, B_i)`, the integer
+$`\sum_i \binom{k}{i} c_i M^i (x^{k-i} - a^i (x + M J)^{k-i})` is
+$`k M x^{k-1} (c_1 (1 - a) - c_0 J)` modulo $`M^2`. -/
 private theorem sq_dvd_sum_sub {k : ℕ} (hk : k ≠ 0) (c : ℕ → ℤ) (M a x J : ℤ) :
     M ^ 2 ∣ ∑ i ∈ range (k + 1), (k.choose i : ℤ) * c i * M ^ i *
         (x ^ (k - i) - a ^ i * (x + M * J) ^ (k - i)) -
@@ -87,9 +95,10 @@ private theorem sq_dvd_sum_sub {k : ℕ} (hk : k ≠ 0) (c : ℕ → ℤ) (M a x
     Nat.add_sub_add_right] at hu hw ⊢
   linear_combination hw - c 0 * hu - (k + 1) * c 1 * a * M * hv
 
-/-- **Voronoi's congruence for one residue.** Let `k ≥ 1`, `M ≠ 0`, and let `a, x, y, J` be integers
-with `a y = x + M J`. Then for some integer `z`,
-`Mᵏ⁻¹ / k · (Bₖ(x / M) - aᵏ Bₖ(y / M)) = xᵏ⁻¹ ((a - 1) / 2 - J) + M / (k primorial (k + 1)) · z`. -/
+/-- *Voronoi's congruence for one residue.* Let $`k \ge 1`, $`M \ne 0`, and let $`a, x, y, J` be
+integers with $`a y = x + M J`. Then for some integer $`z`,
+$`M^{k-1} / k \cdot (B_k(x / M) - a^k B_k(y / M)) = x^{k-1} ((a - 1) / 2 - J) + M / (k \operatorname{primorial}(k + 1)) \cdot z`.
+-/
 theorem exists_pow_div_mul_bernoulli_eval_sub_eq {k : ℕ} (hk : k ≠ 0) {M : ℕ} (hM : M ≠ 0)
     {a x y J : ℤ} (h : a * y = x + M * J) :
     ∃ z : ℤ, (M : ℚ) ^ (k - 1) / k *
@@ -146,12 +155,14 @@ theorem exists_pow_div_mul_bernoulli_eval_sub_eq {k : ℕ} (hk : k ≠ 0) {M : �
   field_simp
   linear_combination 2 * hzq'
 
-/-- **Voronoi's congruence at the residues modulo `M`.** Let `k ≥ 1`, `M ≥ 1`, `a ≥ 0`, and let
-`b'` be a residue modulo `M` and `b = a b'`, with representatives `⟨b⟩, ⟨b'⟩ ∈ [0, M)`. Then for
-some integer `z`,
-`Mᵏ⁻¹ / k · (Bₖ(⟨b⟩ / M) - aᵏ Bₖ(⟨b'⟩ / M)) = ⟨b⟩ᵏ⁻¹ ε_a(b) + M / (k Pₖ₊₁) · z`,
-where `Pₖ₊₁ = primorial (k + 1)` and `ε_a(b) = (a - 1) / 2 - ⌊a ⟨b'⟩ / M⌋`. When `a` is prime to
-`M`, `b' = a⁻¹ b` and `⌊a ⟨b'⟩ / M⌋ = (a ⟨b'⟩ - ⟨b⟩) / M`. -/
+/-- *Voronoi's congruence at the residues modulo {lean}`M`.* Let $`k \ge 1`, $`M \ge 1`, $`a \ge 0`,
+and let {lean}`b'` be a residue modulo {lean}`M` and $`b = a b'`, with representatives
+$`\langle b\rangle, \langle b'\rangle \in [0, M)`. Then for some integer $`z`,
+$`M^{k-1} / k \cdot (B_k(\langle b\rangle / M) - a^k B_k(\langle b'\rangle / M)) = \langle b\rangle^{k-1} \varepsilon_a(b) + M / (k P_{k+1}) \cdot z`,
+where $`P_{k+1} = \operatorname{primorial}(k + 1)` and
+$`\varepsilon_a(b) = (a - 1) / 2 - \lfloor a \langle b'\rangle / M\rfloor`. When {lean}`a` is prime
+to {lean}`M`, $`b' = a^{-1} b` and
+$`\lfloor a \langle b'\rangle / M\rfloor = (a \langle b'\rangle - \langle b\rangle) / M`. -/
 theorem exists_pow_div_mul_bernoulli_eval_val_sub_eq {k : ℕ} (hk : k ≠ 0) {M : ℕ} [NeZero M]
     (a : ℕ) (b' : ZMod M) :
     ∃ z : ℤ, (M : ℚ) ^ (k - 1) / k *

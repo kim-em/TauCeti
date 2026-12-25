@@ -14,6 +14,8 @@ import TauCeti.NumberTheory.ArithmeticDirichletSeries.Perron.Increment
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.NearOne
 import Mathlib.Analysis.Real.Pi.Bounds
 
+set_option doc.verso true
+
 /-!
 # Sharp Perron truncation at real cutoffs
 
@@ -22,7 +24,7 @@ truncated Perron integral at the actual real cutoff, with the right edge held fi
 a contour shift at the original cutoff: the residue terms need no change of argument. The sum
 is inclusive even at an integer cutoff.
 
-The truncation scale is the one used in Davenport, *Multiplicative Number Theory*, 3rd ed., §17.
+The truncation scale is the one used in Davenport, _Multiplicative Number Theory_, 3rd ed., §17.
 -/
 
 public section
@@ -125,9 +127,10 @@ private theorem norm_midpoint_perron_sub_sum_le {B T : ℝ} (hB : 0 ≤ B) (hT :
   refine hmid.trans (le_trans ?_ (midpoint_perron_budget hB hT m))
   exact add_le_add (add_le_add (mul_le_mul_of_nonneg_left hζ (by positivity)) le_rfl) le_rfl
 
-/-- The truncated Perron integral at `x` approximates the inclusive sum up to `⌊x⌋₊`, uniformly
-for coefficients bounded by von Mangoldt. The line uses the midpoint of the unit interval
-containing `x`. The estimate holds through heights `T ≤ x`, and includes integer cutoffs. -/
+/-- The truncated Perron integral at $`x` approximates the inclusive sum up to
+$`\lfloor x\rfloor_+`, uniformly for coefficients bounded by von Mangoldt. The line uses the
+midpoint of the unit interval containing $`x`. The estimate holds through heights $`T \le x`, and
+includes integer cutoffs. -/
 theorem exists_norm_truncatedPerron_LSeries_sub_sum_Ioc_floor_le :
     ∃ C > (0 : ℝ), ∀ (f : ℕ → ℂ), (∀ n, 0 < n → ‖f n‖ ≤ Λ n) →
       ∀ {x T : ℝ}, 1 ≤ x → 0 < T → T ≤ x →

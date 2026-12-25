@@ -11,58 +11,68 @@ public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Analysis.Normed.Ring.InfiniteSum
 import TauCeti.Analysis.PSeries.Shifted
 
+set_option doc.verso true
+
 /-!
 # The smooth noncommutative two-torus
 
-For a real parameter `θ`, the smooth noncommutative torus `𝒜_θ` is the algebra of rapidly
-decreasing Fourier series `∑ a_(m,n) U₁ ^ m U₂ ^ n` in two unitaries subject to
-`U₂ U₁ = exp(2πiθ) U₁ U₂`. We model it by its coefficient functions `a : ℤ × ℤ → ℂ`, rapidly
-decreasing in the sense that `‖a (m, n)‖ ((1 + |m|) (1 + |n|)) ^ k` is bounded for every `k`. Since
-`1 + |m| + |n| ≤ (1 + |m|) (1 + |n|) ≤ (1 + |m| + |n|) ^ 2`, this is the usual rapid decay on
-the lattice `ℤ²`.
+For a real parameter $`\theta`, the smooth noncommutative torus $`\mathcal{A}_\theta` is the
+algebra of rapidly decreasing Fourier series $`\sum a_{(m,n)} U_1^m U_2^n` in two unitaries subject
+to $`U_2 U_1 = e^{2\pi i\theta} U_1 U_2`. We model it by its coefficient functions
+$`a : \mathbb{Z} \times \mathbb{Z} \to \mathbb{C}`, rapidly decreasing in the sense that
+$`\|a(m, n)\| \left((1 + |m|)(1 + |n|)\right)^k` is bounded for every $`k`. Since
+$`1 + |m| + |n| \le (1 + |m|)(1 + |n|) \le (1 + |m| + |n|)^2`, this is the usual rapid decay on
+the lattice $`\mathbb{Z}^2`.
 
-The relation gives `U₁ ^ m U₂ ^ n U₁ ^ m' U₂ ^ n' = exp(2πiθ n m') U₁ ^ (m + m') U₂ ^ (n + n')`,
+The relation gives
+$`U_1^m U_2^n U_1^{m'} U_2^{n'} = e^{2\pi i\theta n m'} U_1^{m + m'} U_2^{n + n'}`,
 so the product is the twisted convolution
 
-`(a * b) x = ∑' y, a y * b (x - y) * exp(2πiθ y₂ (x - y)₁)`,
+$`(a * b)(x) = \sum_y a(y)\, b(x - y)\, e^{2\pi i\theta y_2 (x - y)_1}`,
 
-and reversing the word `U₁ ^ m U₂ ^ n` gives the involution
-`(star a) x = conj (a (-x)) * exp(2πiθ x₁ x₂)`. The phase `(y, z) ↦ exp(2πiθ y₂ z₁)` is the
-exponential of a biadditive form, hence a normalized two-cocycle on `ℤ²`; this is what makes the
-product associative. The rapid-decay weights are submultiplicative, so the twisted convolution of
-two rapidly decreasing functions is again rapidly decreasing.
+and reversing the word $`U_1^m U_2^n` gives the involution
+$`(\operatorname{star} a)(x) = \overline{a(-x)}\, e^{2\pi i\theta x_1 x_2}`. The phase
+$`(y, z) \mapsto e^{2\pi i\theta y_2 z_1}` is the exponential of a biadditive form, hence a
+normalized two-cocycle on $`\mathbb{Z}^2`; this is what makes the product associative. The
+rapid-decay weights are submultiplicative, so the twisted convolution of two rapidly decreasing
+functions is again rapidly decreasing.
 
-On finitely supported coefficients this is the twisted group algebra of `ℤ²` for the factor set
-`(y, z) ↦ exp(2πiθ y₂ z₁)`, as in `TauCeti.twistedMonoidAlgebra`; rapidly decreasing coefficients
-give infinite sums, so the product here is a convergent series rather than a finite one.
+On finitely supported coefficients this is the twisted group algebra of $`\mathbb{Z}^2` for the
+factor set $`(y, z) \mapsto e^{2\pi i\theta y_2 z_1}`, as in
+{name (scope := "TauCeti.Algebra.MonoidAlgebra.Twisted.Basic")}`TauCeti.twistedMonoidAlgebra`;
+rapidly decreasing coefficients give infinite sums, so the product here is a convergent series
+rather than a finite one.
 
-The coefficient at the origin is the canonical trace `τ`. It is tracial, and
-`τ (star a * a) = ∑' x, ‖a x‖ ^ 2`, so it is faithful.
+The coefficient at the origin is the canonical trace $`\tau`. It is tracial, and
+$`\tau(\operatorname{star} a * a) = \sum_x \|a(x)\|^2`, so it is faithful.
 
 ## Main definitions
 
-* `TauCeti.SmoothNoncommutativeTorus θ`: the smooth noncommutative torus `𝒜_θ`, a `ℂ`-algebra
-  with a star structure, implemented by rapidly decreasing coefficient functions on `ℤ × ℤ`.
-* `TauCeti.SmoothNoncommutativeTorus.single x c`: the monomial `c U₁ ^ x₁ U₂ ^ x₂`.
-* `TauCeti.SmoothNoncommutativeTorus.U₁`, `TauCeti.SmoothNoncommutativeTorus.U₂`: the two unitary
-  generators.
-* `TauCeti.SmoothNoncommutativeTorus.trace`: the canonical trace `τ a = a (0, 0)`.
+* {forward}`TauCeti.SmoothNoncommutativeTorus` $`\theta`: the smooth noncommutative torus
+  $`\mathcal{A}_\theta`, a $`\mathbb{C}`-algebra with a star structure, implemented by rapidly
+  decreasing coefficient functions on $`\mathbb{Z} \times \mathbb{Z}`.
+* {forward}`TauCeti.SmoothNoncommutativeTorus.single` $`x\ c`: the monomial
+  $`c\, U_1^{x_1} U_2^{x_2}`.
+* {forward}`TauCeti.SmoothNoncommutativeTorus.U₁`, {forward}`TauCeti.SmoothNoncommutativeTorus.U₂`:
+  the two unitary generators.
+* {forward}`TauCeti.SmoothNoncommutativeTorus.trace`: the canonical trace $`\tau(a) = a(0, 0)`.
 
 ## Main statements
 
-* `TauCeti.SmoothNoncommutativeTorus.single_mul_single`: the multiplication rule for monomials,
-  with multiplier `exp(2πiθ n m')`.
-* `TauCeti.SmoothNoncommutativeTorus.U₂_mul_U₁`: the defining relation
-  `U₂ U₁ = exp(2πiθ) U₁ U₂`.
-* `TauCeti.SmoothNoncommutativeTorus.U₁_zpow_mul_U₂_zpow`: `U₁ ^ m U₂ ^ n` is the monomial with
-  coefficient `1` at `(m, n)`.
-* `TauCeti.SmoothNoncommutativeTorus.trace_mul_comm`: `τ (a * b) = τ (b * a)`.
-* `TauCeti.SmoothNoncommutativeTorus.trace_star_mul_self_eq_zero_iff`: `τ` is faithful.
+* {forward}`TauCeti.SmoothNoncommutativeTorus.single_mul_single`: the multiplication rule for
+  monomials, with multiplier $`e^{2\pi i\theta n m'}`.
+* {forward}`TauCeti.SmoothNoncommutativeTorus.U₂_mul_U₁`: the defining relation
+  $`U_2 U_1 = e^{2\pi i\theta} U_1 U_2`.
+* {forward}`TauCeti.SmoothNoncommutativeTorus.U₁_zpow_mul_U₂_zpow`: $`U_1^m U_2^n` is the monomial
+  with coefficient $`1` at $`(m, n)`.
+* {forward}`TauCeti.SmoothNoncommutativeTorus.trace_mul_comm`: $`\tau(a * b) = \tau(b * a)`.
+* {forward}`TauCeti.SmoothNoncommutativeTorus.trace_star_mul_self_eq_zero_iff`: $`\tau` is
+  faithful.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Academic Press, 1994, Chapter IV, §6.
-* M. A. Rieffel, *C*-algebras associated with irrational rotations*, Pacific J. Math. 93 (1981).
+* A. Connes, _Noncommutative Geometry_, Academic Press, 1994, Chapter IV, §6.
+* M. A. Rieffel, _C\*-algebras associated with irrational rotations_, Pacific J. Math. 93 (1981).
 -/
 
 public section
@@ -76,9 +86,9 @@ namespace TauCeti
 
 namespace SmoothNoncommutativeTorus
 
-/-! ### Rapid decay on the lattice -/
+/-! # Rapid decay on the lattice -/
 
-/-- The weight `(1 + |m|) (1 + |n|)` on the lattice `ℤ × ℤ`. -/
+/-- The weight $`(1 + |m|)(1 + |n|)` on the lattice $`\mathbb{Z} \times \mathbb{Z}`. -/
 def weight (x : ℤ × ℤ) : ℝ :=
   (1 + |(x.1 : ℝ)|) * (1 + |(x.2 : ℝ)|)
 
@@ -145,15 +155,15 @@ theorem norm_addMonoidHom_apply_le_mul_weight (ℓ : ℤ × ℤ →+ ℂ) (x : �
     _ ≤ weight x * ‖ℓ (1, 0)‖ + weight x * ‖ℓ (0, 1)‖ := by gcongr
     _ = (‖ℓ (1, 0)‖ + ‖ℓ (0, 1)‖) * weight x := by ring
 
-/-- The inverse square of the weight is summable over `ℤ × ℤ`. -/
+/-- The inverse square of the weight is summable over $`\mathbb{Z} \times \mathbb{Z}`. -/
 theorem summable_inv_weight_sq : Summable fun x : ℤ × ℤ ↦ (weight x ^ 2)⁻¹ := by
   have h := summable_one_add_abs_int_rpow (r := -2) (by norm_num)
   convert h.mul_of_nonneg h (fun _ ↦ by positivity) (fun _ ↦ by positivity) using 2 with x
   rw [weight, mul_pow, mul_inv, Real.rpow_neg (by positivity), Real.rpow_neg (by positivity)]
   norm_cast
 
-/-- A function on `ℤ × ℤ` is **rapidly decreasing** if `‖a x‖ * weight x ^ k` is bounded for
-every `k`. -/
+/-- A function on $`\mathbb{Z} \times \mathbb{Z}` is *rapidly decreasing* if
+$`\|a(x)\| \cdot \operatorname{weight}(x)^k` is bounded for every $`k`. -/
 def IsRapidDecay (a : ℤ × ℤ → ℂ) : Prop :=
   ∀ k : ℕ, ∃ C, ∀ x, ‖a x‖ * weight x ^ k ≤ C
 
@@ -231,9 +241,10 @@ theorem bddAbove_norm (ha : IsRapidDecay a) : ∃ C, ∀ x, ‖a x‖ ≤ C := b
 
 end IsRapidDecay
 
-/-! ### The twisting phase -/
+/-! # The twisting phase -/
 
-/-- The phase `exp(2πiθ y₂ z₁)` of the product `U₁ ^ y₁ U₂ ^ y₂ U₁ ^ z₁ U₂ ^ z₂`. -/
+/-- The phase $`\exp(2\pi i\theta y_2 z_1)` of the product
+$`U_1^{y_1} U_2^{y_2} U_1^{z_1} U_2^{z_2}`. -/
 def twist (θ : ℝ) (y z : ℤ × ℤ) : Circle :=
   𝐞 (θ * (y.2 * z.1 : ℤ))
 
@@ -276,16 +287,17 @@ theorem twist_neg_right (y z : ℤ × ℤ) : twist θ y (-z) = (twist θ y z)⁻
   push_cast [Prod.fst_neg]
   ring
 
-/-! ### The algebra -/
+/-! # The algebra -/
 
 end SmoothNoncommutativeTorus
 
 open SmoothNoncommutativeTorus in
-/-- The **smooth noncommutative torus** `𝒜_θ`, the algebra of rapidly decreasing Fourier series
-`∑ a_(m,n) U₁ ^ m U₂ ^ n` with `U₂ U₁ = exp(2πiθ) U₁ U₂`, represented by its coefficients. -/
+/-- The *smooth noncommutative torus* $`\mathcal{A}_{\theta}`, the algebra of rapidly decreasing
+Fourier series $`\sum a_{(m,n)} U_1^m U_2^n` with $`U_2 U_1 = \exp(2\pi i\theta) U_1 U_2`,
+represented by its coefficients. -/
 @[ext]
 structure SmoothNoncommutativeTorus (θ : ℝ) where
-  /-- The coefficient of the monomial `U₁ ^ m U₂ ^ n` at `(m, n)`. -/
+  /-- The coefficient of the monomial $`U_1^m U_2^n` at $`(m, n)`. -/
   coeff : ℤ × ℤ → ℂ
   isRapidDecay_coeff : IsRapidDecay coeff
 
@@ -346,7 +358,7 @@ theorem coeff_sum {ι : Type*} (s : Finset ι) (f : ι → SmoothNoncommutativeT
 instance : Module ℂ (SmoothNoncommutativeTorus θ) :=
   coeff_injective.module ℂ ⟨⟨coeff, coeff_zero⟩, coeff_add⟩ coeff_smul
 
-/-- The monomial `c U₁ ^ x₁ U₂ ^ x₂`. -/
+/-- The monomial $`c\, U_1^{x_1} U_2^{x_2}`. -/
 def single (x : ℤ × ℤ) (c : ℂ) : SmoothNoncommutativeTorus θ :=
   ⟨Pi.single x c, .single x c⟩
 
@@ -366,7 +378,7 @@ theorem smul_single (x : ℤ × ℤ) (c d : ℂ) :
   ext y
   simp [Pi.single_apply]
 
-/-! ### The twisted product -/
+/-! # The twisted product -/
 
 /-- The terms of the twisted convolution are absolutely summable. -/
 theorem summable_norm_mul_coeff (a b : SmoothNoncommutativeTorus θ) (x : ℤ × ℤ) :
@@ -443,7 +455,8 @@ theorem coeff_one : (1 : SmoothNoncommutativeTorus θ).coeff = Pi.single 0 1 :=
   (rfl)
 
 /-- The multiplication rule for monomials:
-`U₁ ^ y₁ U₂ ^ y₂ U₁ ^ z₁ U₂ ^ z₂ = exp(2πiθ y₂ z₁) U₁ ^ (y₁ + z₁) U₂ ^ (y₂ + z₂)`. -/
+$`U_1^{y_1} U_2^{y_2} U_1^{z_1} U_2^{z_2} = \exp(2\pi i\theta y_2 z_1) U_1^{y_1 + z_1} U_2^{y_2 + z_2}`.
+-/
 theorem single_mul_single (y z : ℤ × ℤ) (c d : ℂ) :
     (single y c * single z d : SmoothNoncommutativeTorus θ) =
       single (y + z) (c * d * twist θ y z) := by
@@ -542,10 +555,10 @@ theorem algebraMap_eq_single (c : ℂ) :
     algebraMap ℂ (SmoothNoncommutativeTorus θ) c = single 0 c := by
   rw [Algebra.algebraMap_eq_smul_one, one_def, smul_single, mul_one]
 
-/-! ### The involution -/
+/-! # The involution -/
 
-/-- The coefficients of the adjoint: reversing `U₁ ^ m U₂ ^ n` gives
-`U₂ ^ (-n) U₁ ^ (-m) = exp(2πiθ m n) U₁ ^ (-m) U₂ ^ (-n)`. -/
+/-- The coefficients of the adjoint: reversing $`U_1^m U_2^n` gives
+$`U_2^{-n} U_1^{-m} = \exp(2\pi i\theta m n) U_1^{-m} U_2^{-n}`. -/
 theorem isRapidDecay_star (a : SmoothNoncommutativeTorus θ) :
     IsRapidDecay fun x ↦ conj (a.coeff (-x)) * twist θ x x := by
   intro k
@@ -604,7 +617,7 @@ theorem star_single (x : ℤ × ℤ) (c : ℂ) :
   · have : -y ≠ x := fun h ↦ hy (by rw [← h, neg_neg])
     simp [this, hy]
 
-/-! ### The unitary generators -/
+/-! # The unitary generators -/
 
 private theorem single_mem_unitary {x : ℤ × ℤ} (hx : twist θ x x = 1)
     (h₁ : twist θ (-x) x = 1) (h₂ : twist θ x (-x) = 1) :
@@ -613,13 +626,13 @@ private theorem single_mem_unitary {x : ℤ × ℤ} (hx : twist θ x x = 1)
   simp [hx, h₁, h₂, one_def]
 
 variable (θ) in
-/-- The unitary generator `U₁`, the monomial at `(1, 0)`. -/
+/-- The unitary generator {name}`U₁`, the monomial at $`(1, 0)`. -/
 def U₁ : unitary (SmoothNoncommutativeTorus θ) :=
   ⟨single (1, 0) 1, single_mem_unitary (by simp [twist_apply]) (by simp [twist_apply])
     (by simp [twist_apply])⟩
 
 variable (θ) in
-/-- The unitary generator `U₂`, the monomial at `(0, 1)`. -/
+/-- The unitary generator {name}`U₂`, the monomial at $`(0, 1)`. -/
 def U₂ : unitary (SmoothNoncommutativeTorus θ) :=
   ⟨single (0, 1) 1, single_mem_unitary (by simp [twist_apply]) (by simp [twist_apply])
     (by simp [twist_apply])⟩
@@ -632,7 +645,7 @@ theorem coe_U₁ : (U₁ θ : SmoothNoncommutativeTorus θ) = single (1, 0) 1 :=
 theorem coe_U₂ : (U₂ θ : SmoothNoncommutativeTorus θ) = single (0, 1) 1 :=
   (rfl)
 
-/-- The defining relation of the noncommutative torus: `U₂ U₁ = exp(2πiθ) U₁ U₂`. -/
+/-- The defining relation of the noncommutative torus: $`U_2 U_1 = \exp(2\pi i\theta) U_1 U_2`. -/
 theorem U₂_mul_U₁ :
     (U₂ θ * U₁ θ : SmoothNoncommutativeTorus θ) = (𝐞 θ : ℂ) • (U₁ θ * U₂ θ) := by
   simp [single_mul_single, twist_apply]
@@ -663,17 +676,17 @@ theorem coe_U₂_zpow (n : ℤ) : ((U₂ θ ^ n : unitary _) : SmoothNoncommutat
       star_single, single_mul_single]
     simp [twist_apply, sub_eq_add_neg]
 
-/-- The ordered monomial `U₁ ^ m U₂ ^ n` is the function with value `1` at `(m, n)`. -/
+/-- The ordered monomial $`U_1^m U_2^n` is the function with value $`1` at $`(m, n)`. -/
 theorem U₁_zpow_mul_U₂_zpow (m n : ℤ) :
     ((U₁ θ ^ m : unitary _) * (U₂ θ ^ n : unitary _) : SmoothNoncommutativeTorus θ) =
       single (m, n) 1 := by
   rw [coe_U₁_zpow, coe_U₂_zpow, single_mul_single]
   simp [twist_apply]
 
-/-! ### The canonical trace -/
+/-! # The canonical trace -/
 
 variable (θ) in
-/-- The **canonical trace** `τ a = a (0, 0)`, the coefficient of the identity monomial. -/
+/-- The *canonical trace* $`\tau a = a (0, 0)`, the coefficient of the identity monomial. -/
 def trace : SmoothNoncommutativeTorus θ →ₗ[ℂ] ℂ where
   toFun a := a.coeff 0
   map_add' _ _ := rfl
@@ -701,7 +714,8 @@ theorem trace_mul_comm (a b : SmoothNoncommutativeTorus θ) :
   simp only [Equiv.neg_apply, zero_sub, neg_neg]
   rw [mul_comm (a.coeff (-y)) (b.coeff y), twist_neg_left, twist_neg_right]
 
-/-- `τ (star a * a)` is the sum of the squared moduli of the coefficients of `a`. -/
+/-- $`\tau(\operatorname{star}(a) \cdot a)` is the sum of the squared moduli of the coefficients of
+{lean}`a`. -/
 theorem trace_star_mul_self (a : SmoothNoncommutativeTorus θ) :
     trace θ (star a * a) = ((∑' x, ‖a.coeff x‖ ^ 2 : ℝ) : ℂ) := by
   rw [trace_apply, coeff_mul, ofReal_tsum, ← (Equiv.neg (ℤ × ℤ)).tsum_eq]

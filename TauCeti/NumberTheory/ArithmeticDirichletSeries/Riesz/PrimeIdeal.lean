@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Psi
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Ideal
 
+set_option doc.verso true
+
 /-!
 # First Riesz sums of the ideal von Mangoldt function
 
@@ -21,7 +23,7 @@ open scoped NumberField nonZeroDivisors
 
 namespace TauCeti
 
-/-- The first Riesz sum of the ideal von Mangoldt coefficients is `y` times their harmonic
+/-- The first Riesz sum of the ideal von Mangoldt coefficients is {lean}`y` times their harmonic
 sum, minus the inclusive Chebyshev count. In particular, this Riesz sum is real. -/
 theorem rieszSum_normCoeff_vonMangoldt_eq (K : Type*) [Field K] [NumberField K] (y : ℝ) :
     rieszSum (normCoeff K IdealArithmeticFunction.vonMangoldt) y =

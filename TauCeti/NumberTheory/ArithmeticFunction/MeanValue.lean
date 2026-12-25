@@ -13,44 +13,49 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.NumberTheory.ArithmeticFunction.Moebius
 import TauCeti.NumberTheory.Chebyshev.Mertens.Basic
 import TauCeti.NumberTheory.Mertens.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler-product lower bounds for squarefree logarithmic sums
 
-Let `f` be a real multiplicative function whose prime values lie in `[0, k]`. This file proves
-that the squarefree logarithmic sum `∑_{n ≤ z} μ(n)² f(n) / n` is bounded below by a constant
-multiple of its Euler product `∏_{p ≤ z} (1 + f(p) / p)`, with a constant depending only on `k`,
-uniformly in `f` and in `z ≥ 1`.
+Let $`f` be a real multiplicative function whose prime values lie in $`[0, k]`. This file proves
+that the squarefree logarithmic sum $`\sum_{n \le z} \mu(n)^2 f(n) / n` is bounded below by a
+constant multiple of its Euler product $`\prod_{p \le z} (1 + f(p) / p)`, with a constant depending
+only on $`k`, uniformly in $`f` and in $`z \ge 1`.
 
-The proof uses Rankin's trick. Expanding `∏_{p ≤ y} (1 + f(p) / p)` over the subsets of the primes
-up to `y` writes it as the sum of `f(n) / n` over squarefree `n` with prime factors at most `y`.
-The terms with `n > z` are at most `z^{-σ}` times the product with `f(p)` replaced by `f(p) p^σ`
-(`TauCeti.sum_powerset_filter_lt_prod_le_exp_mul_prod`). With `σ = 1 / log y` and
-`y = z^{1/B}`, Mertens's first theorem shows that this tail is at most half of the product once
-`B` is large in terms of `k`. Mertens's second theorem bounds the primes in `(y, z]`.
+The proof uses Rankin's trick. Expanding $`\prod_{p \le y} (1 + f(p) / p)` over the subsets of the
+primes up to $`y` writes it as the sum of $`f(n) / n` over squarefree $`n` with prime factors at
+most $`y`. The terms with $`n > z` are at most $`z^{-\sigma}` times the product with $`f(p)`
+replaced by $`f(p) p^{\sigma}` ({forward}`TauCeti.sum_powerset_filter_lt_prod_le_exp_mul_prod`).
+With $`\sigma = 1 / \log y` and $`y = z^{1/B}`, Mertens's first theorem shows that this tail is at
+most half of the product once $`B` is large in terms of $`k`. Mertens's second theorem bounds the
+primes in $`(y, z]`.
 
-The form needed for Selberg's sieve with several excluded residue classes compares the sum with
-the reciprocal local densities instead: if `0 ≤ g(p) ≤ d`, then
-`∑_{n ≤ z} μ(n)² g(n) / n ≥ c_d ∏_{d < p ≤ z} (1 - g(p) / p)⁻¹`
-(`TauCeti.exists_pos_mul_prod_one_sub_div_inv_le_sum_moebius_sq_mul_div`). With `g(p) ≤ 2` (the
-local densities of the twin-prime and Goldbach sieves) this is their denominator estimate.
+The form needed for Selberg's sieve with several excluded residue classes compares the sum with the
+reciprocal local densities instead: if $`0 \le g(p) \le d`, then
+$`\sum_{n \le z} \mu(n)^2 g(n) / n \ge c_d \prod_{d < p \le z} (1 - g(p) / p)^{-1}`
+({forward}`TauCeti.exists_pos_mul_prod_one_sub_div_inv_le_sum_moebius_sq_mul_div`). With
+$`g(p) \le 2` (the local densities of the twin-prime and Goldbach sieves) this is their denominator
+estimate.
 
 ## Main results
 
-* `TauCeti.sum_powerset_filter_lt_prod_le_exp_mul_prod`: Rankin's bound for the subsets of a
-  finite set of naturals whose product exceeds `z`.
-* `TauCeti.exists_pos_mul_prod_one_add_div_le_sum_moebius_sq_mul_div`: for every `k` there is
-  `c > 0` with `c ∏_{p ≤ z} (1 + f(p) / p) ≤ ∑_{n ≤ z} μ(n)² f(n) / n` for every multiplicative `f`
-  with prime values in `[0, k]` and every `z ≥ 1`.
-* `TauCeti.exists_pos_mul_prod_one_sub_div_inv_le_sum_moebius_sq_mul_div`: the same lower bound
-  against `∏_{d < p ≤ z} (1 - g(p) / p)⁻¹` for prime values in `[0, d]`.
+* {forward}`TauCeti.sum_powerset_filter_lt_prod_le_exp_mul_prod`: Rankin's bound for the subsets of
+  a finite set of naturals whose product exceeds $`z`.
+* {forward}`TauCeti.exists_pos_mul_prod_one_add_div_le_sum_moebius_sq_mul_div`: for every $`k` there
+  is $`c > 0` with $`c \prod_{p \le z} (1 + f(p) / p) \le \sum_{n \le z} \mu(n)^2 f(n) / n` for
+  every multiplicative $`f` with prime values in $`[0, k]` and every $`z \ge 1`.
+* {forward}`TauCeti.exists_pos_mul_prod_one_sub_div_inv_le_sum_moebius_sq_mul_div`: the same lower
+  bound against $`\prod_{d < p \le z} (1 - g(p) / p)^{-1}` for prime values in $`[0, d]`.
 
 ## References
 
-* A. Khayutin, *Joint equidistribution of CM points*, Ann. of Math. 189 (2019), Lemma 9.8.
-* R. A. Rankin, *The difference between consecutive prime numbers*, J. London Math. Soc. 13
+* A. Khayutin, _Joint equidistribution of CM points_, Ann. of Math. 189 (2019), Lemma 9.8.
+* R. A. Rankin, _The difference between consecutive prime numbers_, J. London Math. Soc. 13
   (1938), 242–247.
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapter III.5.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapter III.5.
 -/
 
 public section
@@ -60,9 +65,10 @@ open scoped ArithmeticFunction.Moebius
 
 namespace TauCeti
 
-/-- **Rankin's trick.** For a finite set `S` of naturals, nonnegative weights `a`, `z ≥ 0` and
-`σ ≥ 0`, the sum of `∏_{p ∈ T} a p` over the subsets `T ⊆ S` whose product exceeds `z` is at most
-`z^{-σ} ∏_{p ∈ S} (1 + a p p^σ)`, with the powers written through `exp` and `log`. -/
+/-- *Rankin's trick.* For a finite set {lean}`S` of naturals, nonnegative weights {lean}`a`,
+$`z \ge 0` and $`\sigma \ge 0`, the sum of $`\prod_{p \in T} a p` over the subsets $`T \subseteq S`
+whose product exceeds {lean}`z` is at most $`z^{-\sigma} \prod_{p \in S} (1 + a p p^{\sigma})`, with
+the powers written through $`\exp` and $`\log`. -/
 theorem sum_powerset_filter_lt_prod_le_exp_mul_prod (S : Finset ℕ) {a : ℕ → ℝ}
     (ha : ∀ p ∈ S, 0 ≤ a p) {z σ : ℝ} (hz : 0 ≤ z) (hσ : 0 ≤ σ) :
     ∑ T ∈ S.powerset with z < ((∏ p ∈ T, p : ℕ) : ℝ), ∏ p ∈ T, a p ≤
@@ -88,8 +94,8 @@ theorem sum_powerset_filter_lt_prod_le_exp_mul_prod (S : Finset ℕ) {a : ℕ �
   · exact mul_nonneg (Real.exp_pos _).le
       (prod_nonneg fun p hp ↦ mul_nonneg (ha p (mem_powerset.1 hT hp)) (Real.exp_pos _).le)
 
-/-- The subsets of a finite set of primes whose product is at most `z` contribute at most the
-squarefree logarithmic sum `∑_{n ≤ z} μ(n)² f(n) / n`. -/
+/-- The subsets of a finite set of primes whose product is at most {lean}`z` contribute at most the
+squarefree logarithmic sum $`\sum_{n \le z} \mu(n)^2 f(n) / n`. -/
 private theorem sum_powerset_filter_le_sum_moebius_sq_mul_div {f : ArithmeticFunction ℝ}
     (hf : f.IsMultiplicative) (hf0 : ∀ p : ℕ, p.Prime → 0 ≤ f p) {S : Finset ℕ}
     (hS : ∀ p ∈ S, p.Prime) (z : ℝ) :
@@ -119,9 +125,9 @@ private theorem sum_powerset_filter_le_sum_moebius_sq_mul_div {f : ArithmeticFun
   exact mem_Ioc.2 ⟨prod_pos fun p hp ↦ (hprime T hTS p hp).pos,
     Nat.le_floor hTz⟩
 
-/-- With `σ = 1 / log y` for `y ≥ 2`, the perturbation `∑_{p ≤ y} (f(p) / p) (p^σ - 1)` caused by
-the Rankin weight is at most `k e (1 + (log 4 + 4) / log 2)` when `f(p) ≤ k`, by Mertens's first
-theorem. -/
+/-- With $`\sigma = 1 / \log y` for $`y \ge 2`, the perturbation
+$`\sum_{p \le y} (f(p) / p) (p^{\sigma} - 1)` caused by the Rankin weight is at most
+$`k e (1 + (\log 4 + 4) / \log 2)` when $`f(p) \le k`, by Mertens's first theorem. -/
 private theorem sum_primesLE_div_mul_exp_sub_one_le {f : ℕ → ℝ} {k : ℝ}
     (hk : 0 ≤ k) (hfk : ∀ p : ℕ, p.Prime → f p ≤ k) {y : ℝ} (hy : 2 ≤ y) :
     ∑ p ∈ Nat.primesLE ⌊y⌋₊, f p / p * (Real.exp ((Real.log y)⁻¹ * Real.log p) - 1) ≤
@@ -159,9 +165,10 @@ private theorem sum_primesLE_div_mul_exp_sub_one_le {f : ℕ → ℝ} {k : ℝ}
     _ ≤ k * Real.exp 1 * (1 + (Real.log 4 + 4) / Real.log 2) :=
         mul_le_mul_of_nonneg_left hfrac (by positivity)
 
-/-- The tail half of Rankin's argument: if `f` has prime values in `[0, k]` with `k ≥ 0`, then
-for `y ≥ 2` and `z = y^B` with `B = k e (1 + (log 4 + 4) / log 2) + 1`, the subsets of the
-primes up to `y` with product exceeding `z` carry at most half of `∏_{p ≤ y} (1 + f(p) / p)`. -/
+/-- The tail half of Rankin's argument: if {lean}`f` has prime values in $`[0, k]` with $`k \ge 0`,
+then for $`y \ge 2` and $`z = y^B` with $`B = k e (1 + (\log 4 + 4) / \log 2) + 1`, the subsets of
+the primes up to {lean}`y` with product exceeding {lean}`z` carry at most half of
+$`\prod_{p \le y} (1 + f(p) / p)`. -/
 private theorem sum_powerset_filter_lt_le_half_mul_prod {f : ArithmeticFunction ℝ} {k : ℝ}
     (hk : 0 ≤ k) (hf0 : ∀ p : ℕ, p.Prime → 0 ≤ f p) (hfk : ∀ p : ℕ, p.Prime → f p ≤ k)
     {y z : ℝ} (hy : 2 ≤ y) (hz : 0 < z)
@@ -201,9 +208,9 @@ private theorem sum_powerset_filter_lt_le_half_mul_prod {f : ArithmeticFunction 
         rw [Real.exp_neg]
         exact inv_anti₀ two_pos (by linarith [Real.add_one_le_exp (1 : ℝ)])
 
-/-- The head half of Rankin's argument: with `B` as in `sum_powerset_filter_lt_le_half_mul_prod`
-and `y = z^{1/B}`, the squarefree sum up to `z` is at least half of
-`∏_{p ≤ y} (1 + f(p) / p)`. -/
+/-- The head half of Rankin's argument: with $`B` as in
+{name}`sum_powerset_filter_lt_le_half_mul_prod` and $`y = z^{1/B}`, the squarefree sum up to
+{lean}`z` is at least half of $`\prod_{p \le y} (1 + f(p) / p)`. -/
 private theorem half_mul_prod_le_sum_moebius_sq_mul_div {f : ArithmeticFunction ℝ} {k : ℝ}
     (hk : 0 ≤ k) (hf : f.IsMultiplicative) (hf0 : ∀ p : ℕ, p.Prime → 0 ≤ f p)
     (hfk : ∀ p : ℕ, p.Prime → f p ≤ k) {z : ℝ} (hz : 1 ≤ z) :
@@ -237,8 +244,8 @@ private theorem half_mul_prod_le_sum_moebius_sq_mul_div {f : ArithmeticFunction 
     rw [hempty]
     linarith
 
-/-- The primes in `(y, z]` change the Euler product by at most the factor
-`exp (k ∑_{y < p ≤ z} 1 / p)`. -/
+/-- The primes in $`(y, z]` change the Euler product by at most the factor
+$`\exp (k \sum_{y < p \le z} 1 / p)`. -/
 private theorem prod_primesLE_one_add_div_le {f : ArithmeticFunction ℝ} {k : ℝ}
     (hf0 : ∀ p : ℕ, p.Prime → 0 ≤ f p) (hfk : ∀ p : ℕ, p.Prime → f p ≤ k) {y z : ℝ}
     (hyz : y ≤ z) :
@@ -255,9 +262,9 @@ private theorem prod_primesLE_one_add_div_le {f : ArithmeticFunction ℝ} {k : �
   exact (Real.add_one_le_exp _).trans (Real.exp_le_exp.2
     (div_le_div_of_nonneg_right (hfk p hp) (by exact_mod_cast hp.pos.le)))
 
-/-- **Euler-product lower bound for squarefree logarithmic sums.** For every real `k` there is
-`c > 0` such that for every multiplicative `f` with `0 ≤ f p ≤ k` at all primes `p` and every real
-`z ≥ 1`, `c ∏_{p ≤ z} (1 + f(p) / p) ≤ ∑_{n ≤ z} μ(n)² f(n) / n`. -/
+/-- *Euler-product lower bound for squarefree logarithmic sums.* For every real {lean}`k` there is
+$`c > 0` such that for every multiplicative $`f` with $`0 \le f p \le k` at all primes $`p` and
+every real $`z \ge 1`, $`c \prod_{p \le z} (1 + f(p) / p) \le \sum_{n \le z} \mu(n)^2 f(n) / n`. -/
 theorem exists_pos_mul_prod_one_add_div_le_sum_moebius_sq_mul_div (k : ℝ) :
     ∃ c : ℝ, 0 < c ∧ ∀ f : ArithmeticFunction ℝ, f.IsMultiplicative →
       (∀ p : ℕ, p.Prime → 0 ≤ f p) → (∀ p : ℕ, p.Prime → f p ≤ k) → ∀ z : ℝ, 1 ≤ z →
@@ -290,7 +297,7 @@ theorem exists_pos_mul_prod_one_add_div_le_sum_moebius_sq_mul_div (k : ℝ) :
     _ ≤ ∑ n ∈ Ioc 0 ⌊z⌋₊, (μ n : ℝ) ^ 2 * f n / n :=
         half_mul_prod_le_sum_moebius_sq_mul_div hk' hf hf0 hfk' hz
 
-/-- The quadratic local corrections `(d / n)² / (1 - (d / n)²)` over `n > d` form a summable
+/-- The quadratic local corrections $`(d / n)^2 / (1 - (d / n)^2)` over $`n > d` form a summable
 sequence. -/
 private theorem summable_ite_div_sq_div_one_sub (d : ℝ) :
     Summable fun n : ℕ ↦ if d < n then (d / n) ^ 2 / (1 - (d / n) ^ 2) else 0 := by
@@ -314,9 +321,9 @@ private theorem summable_ite_div_sq_div_one_sub (d : ℝ) :
   rw [this]
   nlinarith [sq_nonneg (d / n)]
 
-/-- Removing the quadratic local corrections: if `0 ≤ g p ≤ d` on a finite set `s` of primes,
-then `∏_{p ∈ s, d < p} (1 - g(p) / p)⁻¹` is at most `∏_{p ∈ s} (1 + g(p) / p)` times a constant
-depending only on `d`. -/
+/-- Removing the quadratic local corrections: if $`0 \le g p \le d` on a finite set {lean}`s` of
+primes, then $`\prod_{p \in s, d < p} (1 - g(p) / p)^{-1}` is at most
+$`\prod_{p \in s} (1 + g(p) / p)` times a constant depending only on {lean}`d`. -/
 private theorem prod_filter_inv_one_sub_div_le {g : ArithmeticFunction ℝ} {d : ℝ} (hd : 0 ≤ d)
     (hg0 : ∀ p : ℕ, p.Prime → 0 ≤ g p) (hgd : ∀ p : ℕ, p.Prime → g p ≤ d) {s : Finset ℕ}
     (hs : ∀ p ∈ s, p.Prime) :
@@ -352,9 +359,9 @@ private theorem prod_filter_inv_one_sub_div_le {g : ArithmeticFunction ℝ} {d :
             fun n _ ↦ hφ0 n)) (Real.exp_pos _).le
           (prod_nonneg fun p hp ↦ by have := hx p hp; positivity)
 
-/-- **Euler denominator of the binary sieve.** For every real `d` there is `c > 0` such that for
-every multiplicative `g` with `0 ≤ g p ≤ d` at all primes `p` and every real `z ≥ 1`,
-`c ∏_{d < p ≤ z} (1 - g(p) / p)⁻¹ ≤ ∑_{n ≤ z} μ(n)² g(n) / n`. -/
+/-- *Euler denominator of the binary sieve.* For every real {lean}`d` there is $`c > 0` such that
+for every multiplicative $`g` with $`0 \le g p \le d` at all primes $`p` and every real $`z \ge 1`,
+$`c \prod_{d < p \le z} (1 - g(p) / p)^{-1} \le \sum_{n \le z} \mu(n)^2 g(n) / n`. -/
 theorem exists_pos_mul_prod_one_sub_div_inv_le_sum_moebius_sq_mul_div (d : ℝ) :
     ∃ c : ℝ, 0 < c ∧ ∀ g : ArithmeticFunction ℝ, g.IsMultiplicative →
       (∀ p : ℕ, p.Prime → 0 ≤ g p) → (∀ p : ℕ, p.Prime → g p ≤ d) → ∀ z : ℝ, 1 ≤ z →

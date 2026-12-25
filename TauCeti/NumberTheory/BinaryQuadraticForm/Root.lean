@@ -9,54 +9,70 @@ public import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
 public import TauCeti.NumberTheory.BinaryQuadraticForm.Basic
 public import TauCeti.NumberTheory.BinaryQuadraticForm.Reflection
 import TauCeti.Analysis.Complex.UpperHalfPlane.MoebiusAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The root of a positive definite binary quadratic form
 
-A positive definite integral form `f = a x² + b x y + c y²` of discriminant `-D < 0` has exactly
-one root `τ` in the upper half-plane, `τ = (-b + i √D) / (2 a)`: the quadratic `a z² + b z + c` has
-the two conjugate roots `(-b ± i √D) / (2 a)`, and `a > 0` puts the one with `+` in `ℍ`. This file
-defines `τ` as `TauCeti.BinaryQuadraticForm.root` and shows that it is compatible with the actions
-of `SL(2, ℤ)`: `root (γ • f) = γ • root f`, where `γ • f = f ∘ γ⁻¹` is the action of
-`TauCeti.BinaryQuadraticForm.Basic` and `γ • τ` is the Möbius action. Since `root` is moreover
-injective for fixed `D`, it identifies the stabiliser of `f` with that of `τ`.
+A positive definite integral form $`f = a x^2 + b x y + c y^2` of discriminant $`-D < 0` has exactly
+one root $`\tau` in the upper half-plane, $`\tau = (-b + i \sqrt{D}) / (2 a)`: the quadratic
+$`a z^2 + b z + c` has the two conjugate roots $`(-b \pm i \sqrt{D}) / (2 a)`, and $`a > 0` puts the
+one with $`+` in $`\mathbb{H}`. This file defines $`\tau` as
+{forward}`TauCeti.BinaryQuadraticForm.root` and shows that it is compatible with the actions of
+$`\operatorname{SL}(2, \mathbb{Z})`:
+$`\operatorname{root}(\gamma \cdot f) = \gamma \cdot \operatorname{root}(f)`, where
+$`\gamma \cdot f = f \circ \gamma^{-1}` is the action of the basic file on binary quadratic forms
+and $`\gamma \cdot \tau` is the Möbius action. Since
+{forward (full := TauCeti.BinaryQuadraticForm.root)}`root` is moreover injective for fixed $`D`, it
+identifies the stabiliser of $`f` with that of $`\tau`.
 
 This is how the reduction theory of positive definite forms is transported to the upper half-plane:
-`f` is reduced exactly when `τ` lies in the standard fundamental domain (up to the boundary
-identifications), and the automorphism group of `f` is the stabiliser of `τ`, of order `4` when `τ`
-lies in the `SL(2, ℤ)`-orbit of `i`, `6` when it lies in that of `ρ`, and `2` otherwise
-(`TauCeti.ModularGroup.card_stabilizer_of_orbit_eq_I`, `card_stabilizer_of_orbit_eq_ρ` and
-`card_stabilizer_eq_two_of_orbit_ne_I_of_orbit_ne_ρ`).
+$`f` is reduced exactly when $`\tau` lies in the standard fundamental domain (up to the boundary
+identifications), and the automorphism group of $`f` is the stabiliser of $`\tau`, of order $`4`
+when $`\tau` lies in the $`\operatorname{SL}(2, \mathbb{Z})`-orbit of $`i`, $`6` when it lies in
+that of $`\rho`, and $`2` otherwise
+({name (scope := "TauCeti.NumberTheory.Modular.Stabilizer")}`TauCeti.ModularGroup.card_stabilizer_of_orbit_eq_I`,
+{name (scope := "TauCeti.NumberTheory.Modular.Stabilizer")}`TauCeti.ModularGroup.card_stabilizer_of_orbit_eq_ρ`
+and
+{name (scope := "TauCeti.NumberTheory.Modular.Stabilizer")}`TauCeti.ModularGroup.card_stabilizer_eq_two_of_orbit_ne_I_of_orbit_ne_ρ`).
 
 ## Main definitions
 
-* `TauCeti.BinaryQuadraticForm.root`: the root `(-b + i √D) / (2 a)` in `ℍ` of a form in
-  `posDef D`.
+* {forward}`TauCeti.BinaryQuadraticForm.root`: the root $`(-b + i \sqrt{D}) / (2 a)` in
+  $`\mathbb{H}` of a form in $`\operatorname{posDef}(D)`.
 
 ## Main results
 
-* `TauCeti.BinaryQuadraticForm.eq_root_iff`: `root f` is the only point of `ℍ` at which
-  `a z² + b z + c` vanishes.
-* `TauCeti.BinaryQuadraticForm.discrim_neg_of_quadratic_upperHalfPlane`: an integral quadratic
-  relation `a τ² + b τ + c = 0` satisfied by `τ ∈ ℍ` with `a ≠ 0` has negative discriminant.
-* `TauCeti.BinaryQuadraticForm.root_smul`: `root (γ • f) = γ • root f`.
-* `TauCeti.BinaryQuadraticForm.root_injective`: for fixed `D`, a form is determined by its root.
-* `TauCeti.BinaryQuadraticForm.normSq_root`: `|root f|² = c / a`.
-* `TauCeti.BinaryQuadraticForm.conj_denom_mul_denom_root`:
-  `conj (denom γ (root f)) * denom γ (root f) = (γ • f).a / f.a`.
-* `TauCeti.BinaryQuadraticForm.stabilizer_root`: the stabiliser of `root f` in `SL(2, ℤ)` is
-  the stabiliser of `f`.
-* `TauCeti.BinaryQuadraticForm.root_of_eq_reflected`: the root of the reflected form
-  `a x² - b x y + c y²` is the reflection `-conj τ` of the root `τ` of `a x² + b x y + c y²`.
-* `TauCeti.BinaryQuadraticForm.root_of_eq_smul`,
-  `TauCeti.BinaryQuadraticForm.root_eq_root_of_eq_primPart`: positive definite forms related by
-  scalar multiplication (in particular, a form and its primitive part) have the same root in `ℍ`.
+* {forward}`TauCeti.BinaryQuadraticForm.eq_root_iff`: $`\operatorname{root}(f)` is the only point of
+  $`\mathbb{H}` at which $`a z^2 + b z + c` vanishes.
+* {forward}`TauCeti.BinaryQuadraticForm.discrim_neg_of_quadratic_upperHalfPlane`: an integral
+  quadratic relation $`a \tau^2 + b \tau + c = 0` satisfied by $`\tau \in \mathbb{H}` with
+  $`a \ne 0` has negative discriminant.
+* {forward}`TauCeti.BinaryQuadraticForm.root_smul`:
+  $`\operatorname{root}(\gamma \cdot f) = \gamma \cdot \operatorname{root}(f)`.
+* {forward}`TauCeti.BinaryQuadraticForm.root_injective`: for fixed $`D`, a form is determined by its
+  root.
+* {forward}`TauCeti.BinaryQuadraticForm.normSq_root`: $`|\operatorname{root}(f)|^2 = c / a`.
+* {forward}`TauCeti.BinaryQuadraticForm.conj_denom_mul_denom_root`:
+  $`\operatorname{conj}(\operatorname{denom}(\gamma, \operatorname{root}(f))) \cdot
+  \operatorname{denom}(\gamma, \operatorname{root}(f)) = (\gamma \cdot f).a / f.a`.
+* {forward}`TauCeti.BinaryQuadraticForm.stabilizer_root`: the stabiliser of
+  $`\operatorname{root}(f)` in $`\operatorname{SL}(2, \mathbb{Z})` is the stabiliser of $`f`.
+* {forward}`TauCeti.BinaryQuadraticForm.root_of_eq_reflected`: the root of the reflected form
+  $`a x^2 - b x y + c y^2` is the reflection $`-\operatorname{conj}(\tau)` of the root $`\tau` of
+  $`a x^2 + b x y + c y^2`.
+* {forward}`TauCeti.BinaryQuadraticForm.root_of_eq_smul`,
+  {forward}`TauCeti.BinaryQuadraticForm.root_eq_root_of_eq_primPart`: positive definite forms
+  related by scalar multiplication (in particular, a form and its primitive part) have the same root
+  in $`\mathbb{H}`.
 
 ## References
 
-* H. Cohen, *A Course in Computational Algebraic Number Theory*, Graduate Texts in Mathematics
+* H. Cohen, _A Course in Computational Algebraic Number Theory_, Graduate Texts in Mathematics
   138, Springer, 1993, §5.3.
-* D. Zagier, *Zetafunktionen und quadratische Körper*, Springer, 1981, §8.
+* D. Zagier, _Zetafunktionen und quadratische Körper_, Springer, 1981, §8.
 -/
 
 public section
@@ -71,29 +87,29 @@ namespace BinaryQuadraticForm
 
 variable {D : ℕ} [NeZero D]
 
-/-- The root `(-b + i √D) / (2 a)` in the upper half-plane of a positive definite form
-`a x² + b x y + c y²` of discriminant `-D`. -/
+/-- The root $`(-b + i \sqrt{D}) / (2 a)` in the upper half-plane of a positive definite form
+$`a x^2 + b x y + c y^2` of discriminant $`-D`. -/
 noncomputable def root (f : posDef D) : ℍ :=
   ⟨⟨-(f.val.b : ℝ) / (2 * f.val.a), √(D : ℝ) / (2 * f.val.a)⟩,
     by have := NeZero.pos D; have := (mem_posDef.1 f.property).2; positivity⟩
 
-/-- The real part of the root of `a x² + b x y + c y²` is `-b / (2 a)`. -/
+/-- The real part of the root of $`a x^2 + b x y + c y^2` is $`-b / (2 a)`. -/
 @[simp]
 theorem re_root (f : posDef D) : (root f).re = -(f.val.b : ℝ) / (2 * f.val.a) :=
   (rfl)
 
-/-- The imaginary part of the root of `a x² + b x y + c y²` is `√D / (2 a)`. -/
+/-- The imaginary part of the root of $`a x^2 + b x y + c y^2` is $`\sqrt{D} / (2 a)`. -/
 @[simp]
 theorem im_root (f : posDef D) : (root f).im = √(D : ℝ) / (2 * f.val.a) :=
   (rfl)
 
-/-- As a complex number, the root of `a x² + b x y + c y²` is `(-b + i √D) / (2 a)`. -/
+/-- As a complex number, the root of $`a x^2 + b x y + c y^2` is $`(-b + i \sqrt{D}) / (2 a)`. -/
 theorem coe_root (f : posDef D) : (root f : ℂ) = (-(f.val.b : ℂ) + √(D : ℝ) * I) / (2 * f.val.a)
     := by
   simp [← (root f).re_add_im, add_div, mul_div_right_comm]
 
-/-- `root f` is the only point of the upper half-plane at which `a z² + b z + c` vanishes: the
-other root `(-b - i √D) / (2 a)` lies in the lower half-plane. -/
+/-- {lean}`root f` is the only point of the upper half-plane at which $`a z^2 + b z + c` vanishes:
+the other root $`(-b - i \sqrt{D}) / (2 a)` lies in the lower half-plane. -/
 theorem eq_root_iff (f : posDef D) (z : ℍ) :
     z = root f ↔ (f.val.a : ℂ) * z ^ 2 + f.val.b * z + f.val.c = 0 := by
   obtain ⟨hD, ha⟩ := mem_posDef.1 f.property
@@ -105,8 +121,8 @@ theorem eq_root_iff (f : posDef D) (z : ℍ) :
     or_iff_left fun h ↦ z.coe_im_pos.not_ge ?_]
   simp [h, div_im, div_nonpos_iff, ha.le, mul_nonneg]
 
-/-- An integral quadratic relation `a τ² + b τ + c = 0` satisfied by `τ ∈ ℍ` with `a ≠ 0` has
-strictly negative discriminant `b² - 4 a c < 0`. -/
+/-- An integral quadratic relation $`a \tau^2 + b \tau + c = 0` satisfied by $`\tau \in \mathbb{H}`
+with $`a \ne 0` has strictly negative discriminant $`b^2 - 4 a c < 0`. -/
 theorem discrim_neg_of_quadratic_upperHalfPlane {τ : ℍ} {a b c : ℤ} (ha : a ≠ 0)
     (hrel : (a : ℂ) * (τ : ℂ) ^ 2 + b * (τ : ℂ) + c = 0) :
     (⟨a, b, c⟩ : BinaryQuadraticForm ℤ).discrim < 0 := by
@@ -122,8 +138,9 @@ theorem discrim_neg_of_quadratic_upperHalfPlane {τ : ℍ} {a b c : ℤ} (ha : a
   rw [discrim_def, discrim]
   exact_mod_cast hdiscR.trans_lt (neg_lt_zero.mpr (by positivity))
 
-/-- The root map is `SL(2, ℤ)`-equivariant: `root (γ • f) = γ • root f`, with the action
-`γ • f = f ∘ γ⁻¹` on forms and the Möbius action on `ℍ`. -/
+/-- The root map is $`\operatorname{SL}(2, \mathbb{Z})`-equivariant:
+{lean}`root (γ • f) = γ • root f`, with the action $`\gamma \cdot f = f \circ \gamma^{-1}` on forms
+and the Möbius action on $`\mathbb{H}`. -/
 @[simp]
 theorem root_smul (γ : SL(2, ℤ)) (f : posDef D) : root (γ • f) = γ • root f := by
   have hden : (γ 1 0 : ℂ) * root f + γ 1 1 ≠ 0 := denom_ne_zero γ (root f)
@@ -132,7 +149,7 @@ theorem root_smul (γ : SL(2, ℤ)) (f : posDef D) : root (γ • f) = γ • ro
   -- `(γ • f)(γ • τ, 1) (r τ + s)² = (det γ)² f(τ, 1)` for `γ = !![p, q; r, s]` and `τ = root f`
   grind [(eq_root_iff f _).1 rfl]
 
-/-- For fixed `D`, a positive definite form is determined by its root. -/
+/-- For fixed {lean}`D`, a positive definite form is determined by its root. -/
 theorem root_injective : Function.Injective (root (D := D)) := by
   rintro ⟨⟨a, b, c⟩, hf⟩ ⟨⟨a', b', c'⟩, hg⟩ h
   obtain ⟨hdf, ha : 0 < a⟩ := mem_posDef.1 hf
@@ -145,7 +162,7 @@ theorem root_injective : Function.Injective (root (D := D)) := by
   obtain rfl : c = c' := by simpa [discrim_def, discrim, ha.ne'] using hdf.trans hdg.symm
   rfl
 
-/-- The squared absolute value of the root of `a x² + b x y + c y²` is `c / a`. -/
+/-- The squared absolute value of the root of $`a x^2 + b x y + c y^2` is $`c / a`. -/
 @[simp]
 theorem normSq_root (f : posDef D) : Complex.normSq (root f) = f.val.c / f.val.a := by
   obtain ⟨hdf, hfa⟩ := mem_posDef.1 f.property
@@ -154,8 +171,9 @@ theorem normSq_root (f : posDef D) : Complex.normSq (root f) = f.val.c / f.val.a
   field_simp
   linear_combination hD + Real.sq_sqrt D.cast_nonneg
 
-/-- The product `conj (denom γ (root f)) · denom γ (root f)` equals the ratio `(γ • f).a / f.a` of
-leading coefficients. -/
+/-- The product
+$`\operatorname{conj}(\operatorname{denom}(\gamma, \operatorname{root}(f))) \cdot \operatorname{denom}(\gamma, \operatorname{root}(f))`
+equals the ratio {lean}`((γ • f).val.a : ℂ) / (f.val.a : ℂ)` of leading coefficients. -/
 theorem conj_denom_mul_denom_root (f : posDef D) (γ : SL(2, ℤ)) :
     conj (denom γ (root f)) * denom γ (root f) = ((γ • f).val.a : ℂ) / (f.val.a : ℂ) := by
   have hfa : (f.val.a : ℝ) ≠ 0 := Int.cast_ne_zero.mpr (mem_posDef.mp f.property).2.ne'
@@ -169,15 +187,16 @@ theorem conj_denom_mul_denom_root (f : posDef D) (γ : SL(2, ℤ)) :
     field_simp at him ⊢; linarith
   rw [mul_comm, Complex.mul_conj, hnorm]; push_cast; rfl
 
-/-- The stabiliser of the root of `f` in `SL(2, ℤ)` is the stabiliser of `f`. -/
+/-- The stabiliser of the root of {lean}`f` in $`\operatorname{SL}(2, \mathbb{Z})` is the stabiliser
+of {lean}`f`. -/
 @[simp]
 theorem stabilizer_root (f : posDef D) :
     MulAction.stabilizer SL(2, ℤ) (root f) = MulAction.stabilizer SL(2, ℤ) f := by
   ext γ
   simp only [MulAction.mem_stabilizer_iff, ← root_smul, root_injective.eq_iff]
 
-/-- The root of the reflected form `a x² - b x y + c y²` is the reflection `J • τ = -conj τ` of
-the root `τ` of `a x² + b x y + c y²`. -/
+/-- The root of the reflected form $`a x^2 - b x y + c y^2` is the reflection
+$`J \cdot \tau = -\operatorname{conj}(\tau)` of the root $`\tau` of $`a x^2 + b x y + c y^2`. -/
 theorem root_of_eq_reflected {f g : posDef D} (hg : g.val = f.val.reflected) :
     root g = J • root f := by
   refine UpperHalfPlane.ext_re_im ?_ ?_

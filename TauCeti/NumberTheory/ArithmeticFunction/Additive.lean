@@ -8,50 +8,56 @@ module
 public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 public import Mathlib.Algebra.Group.TypeTags.Basic
 import Mathlib.Basic.Real.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive arithmetic functions and normalization
 
-`ArithmeticFunction.IsAdditiveOnCoprime` is the positive coprime-product law alone. It does not
-require the value at one to vanish: with a noncancellative target, that value may be a nonzero
-additive idempotent. `ArithmeticFunction.IsAdditive` includes the normalization at one. With the
-usual additive zero laws, left cancellation makes the two conditions agree. The predicates need
-only zero and addition; no associativity or commutativity is imposed.
+{forward}`ArithmeticFunction.IsAdditiveOnCoprime` is the positive coprime-product law alone. It does
+not require the value at one to vanish: with a noncancellative target, that value may be a nonzero
+additive idempotent. {forward}`ArithmeticFunction.IsAdditive` includes the normalization at one.
+With the usual additive zero laws, left cancellation makes the two conditions agree. The predicates
+need only zero and addition; no associativity or commutativity is imposed.
 
-Both predicates use Mathlib's `ArithmeticFunction`, so the value at zero is zero. The weak coprime
-law retains positive-input guards. For `AddZeroClass` targets, its instance at zero and one would
-force normalization, and an unrestricted complete product-to-sum law at zero would force every
-value to zero.
-The weak relation and the motivating exponentiation consequence come from Arend Mellendijk's
-PNT+ Iwaniec–Kowalski Chapter 1 formalization.
+Both predicates use Mathlib's {name}`ArithmeticFunction`, so the value at zero is zero. The weak
+coprime law retains positive-input guards. For {name}`AddZeroClass` targets, its instance at zero
+and one would force normalization, and an unrestricted complete product-to-sum law at zero would
+force every value to zero. The weak relation and the motivating exponentiation consequence come from
+Arend Mellendijk's PNT+ Iwaniec–Kowalski Chapter 1 formalization.
 
-`ArithmeticFunction.IsAdditive.isMultiplicative_of_eq_monoidHom` sends a normalized additive
-function through a monoid homomorphism from `Multiplicative A`. Its conclusion uses Mathlib's
-multiplicative predicate, including the cases of zero inputs. Natural powers are a specialization
-through Mathlib's `powersHom`: `ArithmeticFunction.powOfAdditive k f` has value `k ^ f n` at every
-positive `n`, for `k` in a monoid with zero and a natural-valued `f`, and
-`IsAdditive.isMultiplicative_powOfAdditive` shows it is multiplicative when `f` is additive.
-In particular `n ↦ k ^ ω n` is multiplicative, and for a commutative base it is Mathlib's
-`prodPrimeFactors` of the constant function `k`.
+{forward}`ArithmeticFunction.IsAdditive.isMultiplicative_of_eq_monoidHom` sends a normalized
+additive function through a monoid homomorphism from {forward_lean}`Multiplicative A`. Its
+conclusion uses Mathlib's multiplicative predicate, including the cases of zero inputs. Natural
+powers are a specialization through Mathlib's {name}`powersHom`:
+{forward}`ArithmeticFunction.powOfAdditive` applied to $`k` and $`f` has value $`k^f n` at every
+positive $`n`, for $`k` in a monoid with zero and a natural-valued $`f`, and
+{forward (full := ArithmeticFunction.IsAdditive.isMultiplicative_powOfAdditive)}`IsAdditive.isMultiplicative_powOfAdditive`
+shows it is multiplicative when $`f` is additive. In particular $`n \mapsto k^{\omega} n` is
+multiplicative, and for a commutative base it is Mathlib's
+{name (full := ArithmeticFunction.prodPrimeFactors)}`prodPrimeFactors` of the constant function
+$`k`.
 
-Complete additivity is in `TauCeti.NumberTheory.ArithmeticFunction.CompletelyAdditive`.
+Complete additivity is in
+{module -checked}`TauCeti.NumberTheory.ArithmeticFunction.CompletelyAdditive`.
 
 With the normalization at one, the coprime law also holds when a factor is zero
-(`ArithmeticFunction.IsAdditive.map_mul_of_coprime`), so additive functions turn pairwise coprime
-finite products into sums (`ArithmeticFunction.IsAdditive.map_prod`). Mathlib's
-`Nat.multiplicative_factorization'`, applied through `Multiplicative A`, gives the prime-power
-representation
-`f n = ∑ p ∈ n.primeFactors, f (p ^ n.factorization p)`
-(`ArithmeticFunction.IsAdditive.apply_eq_sum_primeFactors_pow`), which holds at zero as an empty
-sum.
+({forward}`ArithmeticFunction.IsAdditive.map_mul_of_coprime`), so additive functions turn pairwise
+coprime finite products into sums ({forward}`ArithmeticFunction.IsAdditive.map_prod`). Mathlib's
+{name}`Nat.multiplicative_factorization'`, applied through {forward_lean}`Multiplicative A`, gives
+the prime-power representation
+{lean}`∀ (f : ℕ → ℕ) (n : ℕ), f n = ∑ p ∈ n.primeFactors, f (p ^ n.factorization p)`
+({forward}`ArithmeticFunction.IsAdditive.apply_eq_sum_primeFactors_pow`), which holds at zero as an
+empty sum.
 
-`ArithmeticFunction.IsStronglyAdditive` adds the clause `f (p ^ k) = f p` for primes `p` and
-`k ≠ 0`. A strongly additive function is the distinct-prime sum
-`f n = ∑ p ∈ n.primeFactors, f p`
-(`ArithmeticFunction.IsStronglyAdditive.apply_eq_sum_primeFactors`).
-Native `ω` is strongly additive and native `Ω` is additive but not strongly additive. Casting a
-natural-valued function into an additive monoid with one preserves additivity and strong
-additivity, so the real casts of `ω` and `Ω` inherit these properties.
+{forward}`ArithmeticFunction.IsStronglyAdditive` adds the clause $`f (p^k) = f p` for primes $`p`
+and $`k \ne 0`. A strongly additive function is the distinct-prime sum
+{lean}`∀ (f : ℕ → ℕ) (n : ℕ), f n = ∑ p ∈ n.primeFactors, f p`
+({forward}`ArithmeticFunction.IsStronglyAdditive.apply_eq_sum_primeFactors`). Native $`\omega` is
+strongly additive and native $`\Omega` is additive but not strongly additive. Casting a
+natural-valued function into an additive monoid with one preserves additivity and strong additivity,
+so the real casts of $`\omega` and $`\Omega` inherit these properties.
 
 ## References
 
@@ -59,8 +65,8 @@ additivity, so the real casts of `ω` and `Ω` inherit these properties.
   unit fractions*, J. Aust. Math. Soc. 94 (2013), 50–105, Appendix A, Lemmas A.2 and A.3
   (additive and strongly additive functions).
 
-The induction in `ArithmeticFunction.IsAdditive.map_prod` follows Mathlib's
-`ArithmeticFunction.IsMultiplicative.map_prod`.
+The induction in {forward}`ArithmeticFunction.IsAdditive.map_prod` follows Mathlib's
+{name}`ArithmeticFunction.IsMultiplicative.map_prod`.
 -/
 
 public section
@@ -110,8 +116,8 @@ section powOfAdditive
 
 variable {R : Type*} [MonoidWithZero R]
 
-/-- The arithmetic function with value `k ^ f n` at every positive `n`. Its value at zero is zero,
-as for every arithmetic function, rather than `k ^ f 0 = 1`. -/
+/-- The arithmetic function with value $`k^f n` at every positive $`n`. Its value at zero is zero,
+as for every arithmetic function, rather than {lean}`k ^ f 0 = 1`. -/
 def powOfAdditive (k : R) (f : ArithmeticFunction ℕ) : ArithmeticFunction R where
   toFun n := if n = 0 then 0 else k ^ f n
   map_zero' := ite_eq_left rfl
@@ -133,14 +139,14 @@ theorem IsAdditive.isMultiplicative_powOfAdditive {f : ArithmeticFunction ℕ} (
     (k : R) : (powOfAdditive k f).IsMultiplicative :=
   hf.isMultiplicative_of_eq_monoidHom (powersHom R k) fun n hn => by simp [hn]
 
-/-- The arithmetic function `n ↦ k ^ ω n` is multiplicative. -/
+/-- The arithmetic function $`n \mapsto k^{\omega} n` is multiplicative. -/
 theorem isMultiplicative_powOfAdditive_cardDistinctFactors (k : R) :
     (powOfAdditive k cardDistinctFactors).IsMultiplicative :=
   IsAdditive.isMultiplicative_powOfAdditive
     { map_one := cardDistinctFactors_one, map_mul := fun _ _ h => cardDistinctFactors_mul h } k
 
-/-- The arithmetic function `n ↦ k ^ ω n` is Mathlib's product over prime factors of the constant
-function `k`, for a commutative base. -/
+/-- The arithmetic function $`n \mapsto k^{\omega} n` is Mathlib's product over prime factors of the
+constant function {lean}`k`, for a commutative base. -/
 theorem powOfAdditive_cardDistinctFactors_eq_prodPrimeFactors {S : Type*} [CommMonoidWithZero S]
     (k : S) : powOfAdditive k cardDistinctFactors = prodPrimeFactors fun _ => k := by
   ext n
@@ -158,9 +164,9 @@ variable {A : Type*} [AddZeroClass A] {f : ArithmeticFunction A}
 theorem isAdditive_zero : IsAdditive (0 : ArithmeticFunction A) :=
   ⟨⟨fun _ _ _ => by simp⟩, by simp⟩
 
-/-- An additive function adds on every coprime product. The positivity guards of the defining
-law are unnecessary: a coprime product with a zero factor is `0 * 1` or `1 * 0`, and both sides
-vanish there. -/
+/-- An additive function adds on every coprime product. The positivity guards of the defining law
+are unnecessary: a coprime product with a zero factor is $`0 \cdot 1` or $`1 \cdot 0`, and both
+sides vanish there. -/
 theorem IsAdditive.map_mul_of_coprime (hf : IsAdditive f) {m n : ℕ} (h : m.Coprime n) :
     f (m * n) = f m + f n := by
   rcases eq_or_ne m 0 with rfl | hm
@@ -199,8 +205,8 @@ theorem IsAdditive.map_prod {ι : Type*} (g : ι → ℕ) (hf : IsAdditive f) (s
     rw [Finset.prod_insert has, Finset.sum_insert has, hf.map_mul_of_coprime, ih hs.1]
     exact Nat.Coprime.prod_right fun i hi => hs.2 _ hi (ne_of_mem_of_not_mem hi has).symm
 
-/-- **Prime-power representation**: an additive function is the sum of its values at the prime
-powers exactly dividing the input. At `n = 0` and `n = 1` both sides vanish. -/
+/-- *Prime-power representation*: an additive function is the sum of its values at the prime
+powers exactly dividing the input. At $`n = 0` and $`n = 1` both sides vanish. -/
 theorem IsAdditive.apply_eq_sum_primeFactors_pow (hf : IsAdditive f) (n : ℕ) :
     f n = ∑ p ∈ n.primeFactors, f (p ^ n.factorization p) := by
   have := Nat.multiplicative_factorization' (n := n) (β := Multiplicative A)
@@ -210,17 +216,17 @@ theorem IsAdditive.apply_eq_sum_primeFactors_pow (hf : IsAdditive f) (n : ℕ) :
 
 end AddCommMonoid
 
-/-- Casting a natural-valued additive function into an additive monoid with one, such as `ℝ`,
-preserves additivity. -/
+/-- Casting a natural-valued additive function into an additive monoid with one, such as
+$`\mathbb{R}`, preserves additivity. -/
 theorem IsAdditive.natCast {R : Type*} [AddMonoidWithOne R] {f : ArithmeticFunction ℕ}
     (hf : IsAdditive f) : IsAdditive (f : ArithmeticFunction R) :=
   ⟨⟨fun hm hn hmn => by simp [hf.map_mul hm hn hmn]⟩, by simp [hf.map_one]⟩
 
-/-- Native `ω`, the number of distinct prime factors, is additive. -/
+/-- Native $`\omega`, the number of distinct prime factors, is additive. -/
 theorem isAdditive_cardDistinctFactors : IsAdditive ω :=
   ⟨⟨fun _ _ h => cardDistinctFactors_mul h⟩, cardDistinctFactors_one⟩
 
-/-- Native `Ω`, the number of prime factors counted with multiplicity, is additive. -/
+/-- Native $`\Omega`, the number of prime factors counted with multiplicity, is additive. -/
 theorem isAdditive_cardFactors : IsAdditive Ω :=
   ⟨⟨fun hm hn _ => cardFactors_mul hm hn⟩, cardFactors_one⟩
 
@@ -245,8 +251,8 @@ theorem IsStronglyAdditive.add [AddCommMonoid A] {f g : ArithmeticFunction A}
   ⟨hf.toIsAdditive.add hg.toIsAdditive, fun hp hk => by
     simp [hf.map_prime_pow hp hk, hg.map_prime_pow hp hk]⟩
 
-/-- **Distinct-prime representation**: a strongly additive function is the sum of its values at
-the distinct prime divisors of the input. At `n = 0` and `n = 1` both sides vanish. -/
+/-- *Distinct-prime representation*: a strongly additive function is the sum of its values at
+the distinct prime divisors of the input. At $`n = 0` and $`n = 1` both sides vanish. -/
 theorem IsStronglyAdditive.apply_eq_sum_primeFactors [AddCommMonoid A] {f : ArithmeticFunction A}
     (hf : IsStronglyAdditive f) (n : ℕ) : f n = ∑ p ∈ n.primeFactors, f p := by
   rw [hf.toIsAdditive.apply_eq_sum_primeFactors_pow]
@@ -254,14 +260,15 @@ theorem IsStronglyAdditive.apply_eq_sum_primeFactors [AddCommMonoid A] {f : Arit
   exact (Finsupp.mem_support_iff.1 (Nat.support_factorization n ▸ hp))
 
 /-- Casting a natural-valued strongly additive function into an additive monoid with one, such as
-`ℝ`, preserves strong additivity. -/
+$`\mathbb{R}`, preserves strong additivity. -/
 theorem IsStronglyAdditive.natCast {R : Type*} [AddMonoidWithOne R] {f : ArithmeticFunction ℕ}
     (hf : IsStronglyAdditive f) : IsStronglyAdditive (f : ArithmeticFunction R) :=
   ⟨hf.toIsAdditive.natCast, fun hp hk => by simp [hf.map_prime_pow hp hk]⟩
 
 end StronglyAdditive
 
-/-- Native `ω` is strongly additive: every positive prime power has exactly one prime factor. -/
+/-- Native $`\omega` is strongly additive: every positive prime power has exactly one prime factor.
+-/
 theorem isStronglyAdditive_cardDistinctFactors : IsStronglyAdditive ω :=
   ⟨isAdditive_cardDistinctFactors, fun hp hk => by
     rw [cardDistinctFactors_apply_prime_pow hp hk, cardDistinctFactors_apply_prime hp]⟩

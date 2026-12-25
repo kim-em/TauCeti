@@ -6,23 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.ModelTheory.Complexity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Truth assignments and tautologies of first-order formulas
 
-A first-order formula built from `⊥`, atoms, implication and the universal quantifier can be read
-propositionally: give every atomic formula and every universal formula a truth value, let `⊥` be
-false and let implication be material. A *truth assignment* `τ` gives every formula a truth value,
-and `φ.PropRealize τ` is the truth value this reading assigns to `φ`; the values `τ` gives to
-`⊥` and to implications are ignored. A formula is a *tautology* when it is true under every truth
-assignment.
+A first-order formula built from $`\bot`, atoms, implication and the universal quantifier can be
+read propositionally: give every atomic formula and every universal formula a truth value, let
+$`\bot` be false and let implication be material. A _truth assignment_ $`\tau` gives every formula a
+truth value, and {forward}`FirstOrder.Language.BoundedFormula.PropRealize` of φ under τ is the truth
+value this reading assigns to $`\varphi`; the values $`\tau` gives to $`\bot` and to implications
+are ignored. A formula is a _tautology_ when it is true under every truth assignment.
 
 Every tautology holds in every structure under every assignment, since the actual truth values of
 the atomic and universal formulas form a truth assignment. For a quantifier-free formula without
 equations the converse holds as well: given a truth assignment, the structure on the terms in
 which function symbols build terms and relation atoms take their values from the truth assignment
 realizes such a formula exactly when the truth assignment makes it true. Equations must be
-excluded, because a structure interprets an equation `t = t` as true while a truth assignment may
+excluded, because a structure interprets an equation $`t = t` as true while a truth assignment may
 make it false.
 
 This propositional reading is what turns Herbrand's theorem, which speaks of a valid disjunction
@@ -31,27 +34,29 @@ no equations. Finite disjunctions of formulas, given by a list, are defined here
 
 ## Main definitions
 
-* `FirstOrder.Language.BoundedFormula.PropRealize`: the truth value of a formula under a truth
+* {forward}`FirstOrder.Language.BoundedFormula.PropRealize`: the truth value of a formula under a
+  truth assignment.
+* {forward}`FirstOrder.Language.BoundedFormula.IsTautology`: a formula true under every truth
   assignment.
-* `FirstOrder.Language.BoundedFormula.IsTautology`: a formula true under every truth assignment.
-* `FirstOrder.Language.BoundedFormula.disjunction`: the disjunction of a list of formulas.
-* `FirstOrder.Language.Term.freeStructure`: the structure on the terms, lifted to any universe, in
-  which function symbols build terms and relations are given by a predicate on tuples of terms.
+* {forward}`FirstOrder.Language.BoundedFormula.disjunction`: the disjunction of a list of formulas.
+* {forward}`FirstOrder.Language.Term.freeStructure`: the structure on the terms, lifted to any
+  universe, in which function symbols build terms and relations are given by a predicate on tuples
+  of terms.
 
 ## Main results
 
-* `FirstOrder.Language.BoundedFormula.IsTautology.realize`: a tautology holds in every structure
-  under every assignment.
-* `FirstOrder.Language.BoundedFormula.IsQF.realize_freeStructure_iff`: a quantifier-free,
+* {forward}`FirstOrder.Language.BoundedFormula.IsTautology.realize`: a tautology holds in every
+  structure under every assignment.
+* {forward}`FirstOrder.Language.BoundedFormula.IsQF.realize_freeStructure_iff`: a quantifier-free,
   equality-free formula holds in the free structure of a truth assignment, at the assignment
   sending each variable to itself, exactly when the truth assignment makes it true.
-* `FirstOrder.Language.BoundedFormula.IsQF.isTautology_iff_forall_realize`: a quantifier-free,
-  equality-free formula is a tautology exactly when it holds in every structure under every
-  assignment.
+* {forward}`FirstOrder.Language.BoundedFormula.IsQF.isTautology_iff_forall_realize`: a
+  quantifier-free, equality-free formula is a tautology exactly when it holds in every structure
+  under every assignment.
 
 ## References
 
-* Samuel R. Buss, *An introduction to proof theory*, in *Handbook of Proof Theory*, Elsevier,
+* Samuel R. Buss, _An introduction to proof theory_, in _Handbook of Proof Theory_, Elsevier,
   1998, the paragraph after the proof of Theorem 2.5.1: a quantifier-free consequence that does
   not involve equality is tautologically valid.
 -/
@@ -68,9 +73,9 @@ namespace BoundedFormula
 
 /-! ### Truth assignments -/
 
-/-- The truth value of a formula under a truth assignment `τ`, which gives every formula with `m`
-bound positions a truth value `τ m`: `⊥` is false, an implication is material implication, and an
-atomic or universal formula takes the value `τ` gives it. -/
+/-- The truth value of a formula under a truth assignment $`\tau`, which gives every formula with
+$`m` bound positions a truth value $`\tau m`: $`\bot` is false, an implication is material
+implication, and an atomic or universal formula takes the value $`\tau` gives it. -/
 def PropRealize : ∀ {n : ℕ}, L.BoundedFormula α n → ((m : ℕ) → L.BoundedFormula α m → Prop) →
     Prop
   | _, falsum, _ => False
@@ -138,8 +143,8 @@ theorem propRealize_sup : (φ ⊔ ψ).PropRealize τ ↔ φ.PropRealize τ ∨ �
 theorem propRealize_inf : (φ ⊓ ψ).PropRealize τ ↔ φ.PropRealize τ ∧ ψ.PropRealize τ :=
   propRealize_not.trans <| by rw [propRealize_imp, propRealize_not, Classical.not_imp, not_not]
 
-/-- When a truth assignment gives each formula with `n` bound positions its actual truth value
-under an assignment, every formula with `n` bound positions has its actual truth value. -/
+/-- When a truth assignment gives each formula with {lean}`n` bound positions its actual truth value
+under an assignment, every formula with {lean}`n` bound positions has its actual truth value. -/
 theorem propRealize_iff_realize {M : Type w} [L.Structure M] {v : α → M} {xs : Fin n → M}
     (hτ : ∀ ψ : L.BoundedFormula α n, τ n ψ ↔ ψ.Realize v xs) (φ : L.BoundedFormula α n) :
     φ.PropRealize τ ↔ φ.Realize v xs := by
@@ -171,8 +176,8 @@ theorem IsTautology.realize (h : φ.IsTautology) {M : Type w} [L.Structure M] (v
 
 /-! ### Disjunctions of lists -/
 
-/-- The disjunction `φ₁ ⊔ (φ₂ ⊔ ⋯ ⊔ (φₘ ⊔ ⊥))` of a list of formulas; the empty disjunction is
-`⊥`. -/
+/-- The disjunction $`\varphi_1 \sqcup (\varphi_2 \sqcup \cdots \sqcup (\varphi_m \sqcup \bot))` of
+a list of formulas; the empty disjunction is $`\bot`. -/
 def disjunction (l : List (L.BoundedFormula α n)) : L.BoundedFormula α n :=
   l.foldr (· ⊔ ·) ⊥
 
@@ -230,8 +235,9 @@ theorem Formula.realize_disjunction {M : Type w} [L.Structure M] {v : α → M}
 
 namespace Term
 
-/-- The structure on the terms `L.Term β`, lifted to the universe `max u uβ w`, in which each
-function symbol builds terms and the relations hold of the tuples of terms selected by `r`. -/
+/-- The structure on the terms {lean}`L.Term β`, lifted to the universe {lean}`Type (max u uβ w)`,
+in which each function symbol builds terms and the relations hold of the tuples of terms selected by
+{lean}`r`. -/
 @[instance_reducible]
 def freeStructure (r : ∀ ⦃l : ℕ⦄, L.Relations l → (Fin l → L.Term β) → Prop) :
     L.Structure (ULift.{w} (L.Term β)) where
@@ -267,9 +273,9 @@ namespace BoundedFormula
 variable {φ : L.BoundedFormula α n}
 
 /-- A quantifier-free, equality-free formula holds in the free structure of a truth assignment
-`τ`, under the assignment sending every free and every bound variable to itself, exactly when `τ`
-makes it true. The relations of the free structure hold of the tuples whose relation atoms `τ`
-makes true. -/
+{lean}`τ`, under the assignment sending every free and every bound variable to itself, exactly when
+{lean}`τ` makes it true. The relations of the free structure hold of the tuples whose relation atoms
+{lean}`τ` makes true. -/
 theorem IsQF.realize_freeStructure_iff (hφ : φ.IsQF) (he : φ.IsEqualityFree)
     (τ : (m : ℕ) → L.BoundedFormula α m → Prop) :
     letI := Term.freeStructure.{u, v, w} fun _ R ts => τ n (R.boundedFormula ts)
@@ -293,7 +299,7 @@ theorem IsQF.realize_freeStructure_iff (hφ : φ.IsQF) (he : φ.IsEqualityFree)
     exact imp_congr (ih₁ he.1) (ih₂ he.2)
 
 /-- A quantifier-free, equality-free formula is a tautology exactly when it holds in every
-structure, on a carrier in the universe `max u uα w`, under every assignment. -/
+structure, on a carrier in the universe {lean}`Type (max u uα w)`, under every assignment. -/
 theorem IsQF.isTautology_iff_forall_realize (hφ : φ.IsQF) (he : φ.IsEqualityFree) :
     φ.IsTautology ↔ ∀ (M : Type (max u uα w)) [L.Structure M] (v : α → M) (xs : Fin n → M),
       φ.Realize v xs :=

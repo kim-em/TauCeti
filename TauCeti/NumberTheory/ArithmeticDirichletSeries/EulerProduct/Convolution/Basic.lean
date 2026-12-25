@@ -10,21 +10,23 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Data
 import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Norm
 import TauCeti.NumberTheory.ArithmeticFunction.LFunction
 
+set_option doc.verso true
+
 /-!
 # Convolution of ideal Euler-product data
 
 Ideal Dirichlet convolution multiplies the local power series, in contrast to pointwise
 multiplication of ideal coefficients. This file lifts convolution to Euler-product data and
-identifies its local series with products in `PowerSeries ℂ`. Together with the existing
-`TauCeti.normCoeff_convolution`, this also identifies the regrouped coefficients with products
-in Mathlib's Dirichlet-convolution ring `ArithmeticFunction ℂ`. The local arithmetic factors
+identifies its local series with products in {lean}`PowerSeries ℂ`. Together with the existing
+{name}`TauCeti.normCoeff_convolution`, this also identifies the regrouped coefficients with products
+in Mathlib's Dirichlet-convolution ring {lean}`ArithmeticFunction ℂ`. The local arithmetic factors
 also multiply in that ring, giving the algebraic input for multiplication of evaluated factors.
 
 ## References
 
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapter I.2.
-* Mathlib's `PowerSeries.coeff_mul` and `dvd_prime_pow`.
-* Mathlib's algebra homomorphism `ArithmeticFunction.ofPowerSeries`.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapter I.2.
+* Mathlib's {name}`PowerSeries.coeff_mul` and {name}`dvd_prime_pow`.
+* Mathlib's algebra homomorphism {name}`ArithmeticFunction.ofPowerSeries`.
 -/
 
 public section
@@ -95,10 +97,10 @@ theorem localArithmeticFactor_convolution (f g : IdealArithmeticFunction K)
   exact (ArithmeticFunction.ofPowerSeries _).map_mul _ _
 
 open ArithmeticFunction in
-/-- The real factors `(1 - N(P)⁻ˢ)⁻²` of the squared Dedekind zeta function have Euler
-product with coefficients `∑_{N(I) = n} d_K(I)`, the norm coefficients of the ideal convolution
-`convolution 1 1`. The factors are written directly as power series for use in coefficient
-bounds. -/
+/-- The real factors $`(1 - N(P)^{-s})^{-2}` of the squared Dedekind zeta function have Euler
+product with coefficients $`\sum_{N(I) = n} d_K(I)`, the norm coefficients of the ideal convolution
+{lean}`convolution (K := K) 1 1`. The factors are written directly as power series for use in
+coefficient bounds. -/
 theorem ofReal_eulerProduct_ofPowerSeries_eq_normCoeff_convolution (n : ℕ) :
     ((eulerProduct fun P : HeightOneSpectrum (𝓞 K) ↦
       ofPowerSeries (Ideal.absNorm P.asIdeal) (PowerSeries.mk fun m ↦ (m + 1 : ℝ))) n : ℂ) =
@@ -133,7 +135,7 @@ theorem toIdealArithmeticFunction_delta :
   (rfl)
 
 /-- Convolve two ideal coefficient systems. This operation multiplies local series and is
-distinct from the pointwise multiplication instance on `EulerProductData`. -/
+distinct from the pointwise multiplication instance on {name}`EulerProductData`. -/
 noncomputable def convolution (D E : EulerProductData K) : EulerProductData K where
   toIdealArithmeticFunction := D.toIdealArithmeticFunction.convolution E.toIdealArithmeticFunction
   isMultiplicative := D.isMultiplicative.convolution E.isMultiplicative

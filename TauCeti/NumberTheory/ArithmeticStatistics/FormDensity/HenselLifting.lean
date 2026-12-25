@@ -18,45 +18,57 @@ import TauCeti.Data.ZMod.Divisibility
 import TauCeti.Data.ZMod.Ideal
 import TauCeti.Data.ZMod.MulCastHom.Sum
 import TauCeti.GroupTheory.Coset.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hensel lifting at a fixed gradient valuation
 
-For a prime `p`, a polynomial `F ∈ ℤ[t_i : i ∈ σ]` in `s = #σ` variables, a target value `A ∈ ℤ`, a
-centre `a ∈ ℤ^σ` and exponents `δ, ℓ`, consider the residues `t` modulo `p ^ m` with
+For a prime $`p`, a polynomial $`F \in \mathbb{Z}[t_i : i \in \sigma]` in $`s = \#\sigma` variables,
+a target value $`A \in \mathbb{Z}`, a centre $`a \in \mathbb{Z}^{\sigma}` and exponents
+$`\delta, \mathcal{l}`, consider the residues $`t` modulo $`p^m` with
 
-* `F(t) ≡ A mod p ^ m`,
-* gradient `∇F(t)` of capped valuation exactly `δ` (`TauCeti.ZMod.cappedValuation`), and
-* `t ≡ a mod p ^ ℓ`.
+* $`F(t) \equiv A \bmod p^m`,
+* gradient $`\nabla F(t)` of capped valuation exactly $`\delta`
+  ({name}`TauCeti.ZMod.cappedValuation`), and
+* $`t \equiv a \bmod p^\ell`.
 
-This is the finite set `FormDensity.gradientValuationSolutions p m F A δ a ℓ`, written
-`R_δ(p ^ m, A; p ^ ℓ)` below. When `m ≥ 2δ + 1` and `ℓ + δ ≤ m`, the first-order Taylor expansion
-of `F` shows that `R_δ(p ^ m, A; p ^ ℓ)` is a union of cosets modulo `p ^ (m - δ)`
-(`FormDensity.add_smul_mem_gradientValuationSolutions`), and that over each such coset the
-condition `F ≡ A + k p ^ m mod p ^ (m + 1)` is a nonzero affine condition modulo `p` on the lift.
-Hence the normalized count `#R_δ(p ^ m, A; p ^ ℓ) / p ^ (m (s - 1))` does not depend on `m`
-(`FormDensity.card_gradientValuationSolutions_succ`, iterated in
-`FormDensity.pow_mul_card_gradientValuationSolutions_add`). For `δ = 0` this is the total count
-implied by the classical statement that every nonsingular solution modulo `p ^ m` has `p ^ (s - 1)`
-lifts modulo `p ^ (m + 1)`: on average, each such solution has `p ^ (s - 1)` lifts.
+This is the finite set
+{forward_lean (ns := TauCeti)}`FormDensity.gradientValuationSolutions p m F A δ a ℓ`, written
+$`R_\delta(p^m, A; p^\ell)` below. When $`m \ge 2\delta + 1` and $`\mathcal{l} + \delta \le m`, the
+first-order Taylor expansion of $`F` shows that $`R_\delta(p^m, A; p^\ell)` is a union of cosets
+modulo $`p^{m - \delta}`
+({forward (full := TauCeti.FormDensity.add_smul_mem_gradientValuationSolutions)}`FormDensity.add_smul_mem_gradientValuationSolutions`),
+and that over each such coset the condition $`F \equiv A + k p^m \bmod p^{m + 1}` is a nonzero
+affine condition modulo $`p` on the lift. Hence the normalized count
+$`\#R_\delta(p^m, A; p^\ell) / p^{m (s - 1)}` does not depend on $`m`
+({forward (full := TauCeti.FormDensity.card_gradientValuationSolutions_succ)}`FormDensity.card_gradientValuationSolutions_succ`,
+iterated in
+{forward (full := TauCeti.FormDensity.pow_mul_card_gradientValuationSolutions_add)}`FormDensity.pow_mul_card_gradientValuationSolutions_add`).
+For $`\delta = 0` this is the total count implied by the classical statement that every nonsingular
+solution modulo $`p^m` has $`p^{s - 1}` lifts modulo $`p^{m + 1}`: on average, each such solution
+has $`p^{s - 1}` lifts.
 
-The hypothesis `m ≥ 2δ + 1` cannot be dropped: for odd `p`, `F = t²`, `A = 0`, `δ = 1` and `ℓ = 0`
-(no congruence condition) there are `p - 1` solutions modulo `p ^ 2` and none modulo `p ^ 3`.
+The hypothesis $`m \ge 2\delta + 1` cannot be dropped: for odd $`p`, $`F = t^2`, $`A = 0`,
+$`\delta = 1` and $`\mathcal{l} = 0` (no congruence condition) there are $`p - 1` solutions modulo
+$`p^2` and none modulo $`p^3`.
 
-In the form used for local densities of hypersurfaces, `F` has a zero `x ∈ ℤ^σ` whose gradient has
-`p`-adic valuation exactly `e`. Moving a residue by multiples of `p ^ k`, for `k` beyond the capped
-valuation of its gradient, leaves that valuation unchanged
-(`FormDensity.cappedValuation_aeval_pderiv_eq_of_dvd_sub`). Hence every residue congruent to `x`
-modulo `p ^ (e + 1)` has gradient valuation `e` again, so `R_e(p ^ M, A; p ^ (e + 1))` with centre
-`x` is the set of all solutions of `F ≡ A` congruent to `x` modulo `p ^ (e + 1)`
-(`FormDensity.mem_gradientValuationSolutions_iff_of_dvd_of_not_dvd`), and their number divided by
-`p ^ (M (s - 1))` is the same at every level `M ≥ 2e + 1`.
+In the form used for local densities of hypersurfaces, $`F` has a zero $`x \in \mathbb{Z}^{\sigma}`
+whose gradient has $`p`-adic valuation exactly $`e`. Moving a residue by multiples of $`p^k`, for
+$`k` beyond the capped valuation of its gradient, leaves that valuation unchanged
+({forward (full := TauCeti.FormDensity.cappedValuation_aeval_pderiv_eq_of_dvd_sub)}`FormDensity.cappedValuation_aeval_pderiv_eq_of_dvd_sub`).
+Hence every residue congruent to $`x` modulo $`p^{e + 1}` has gradient valuation $`e` again, so
+$`R_e(p^M, A; p^{e + 1})` with centre $`x` is the set of all solutions of $`F \equiv A` congruent to
+$`x` modulo $`p^{e + 1}`
+({forward (full := TauCeti.FormDensity.mem_gradientValuationSolutions_iff_of_dvd_of_not_dvd)}`FormDensity.mem_gradientValuationSolutions_iff_of_dvd_of_not_dvd`),
+and their number divided by $`p^{M (s - 1)}` is the same at every level $`M \ge 2e + 1`.
 
 ## References
 
 * T. D. Browning, L. Matthiesen, *Norm forms for arbitrary number fields as products of linear
   polynomials*, arXiv:1307.7641v4, Lemma 3.3.
-* T. Browning, P. Le Boudec, W. Sawin, *The Hasse principle for random Fano hypersurfaces*,
+* T. Browning, P. Le Boudec, W. Sawin, _The Hasse principle for random Fano hypersurfaces_,
   arXiv:2006.02356v1, proof of Lemma 5.7.
 -/
 
@@ -69,8 +81,8 @@ namespace TauCeti.FormDensity
 variable {σ : Type*} [Fintype σ] {p m δ ℓ : ℕ}
 
 variable (p m) in
-/-- The residues `t` modulo `p ^ m` with `F(t) = A`, gradient `(∂F/∂tᵢ(t))ᵢ` of capped valuation
-`δ`, and `t ≡ a` modulo `p ^ ℓ`. -/
+/-- The residues $`t` modulo $`p^m` with $`F(t) = A`, gradient $`(\partial F/\partial t_i(t))_i` of
+capped valuation {lean}`δ`, and $`t \equiv a` modulo $`p^{\mathcal{l}}`. -/
 noncomputable def gradientValuationSolutions [NeZero p] (F : MvPolynomial σ ℤ) (A : ℤ) (δ : ℕ)
     (a : σ → ℤ) (ℓ : ℕ) : Finset (σ → ZMod (p ^ m)) := by
   classical
@@ -86,9 +98,9 @@ theorem mem_gradientValuationSolutions [NeZero p] {F : MvPolynomial σ ℤ} {A :
   simp [gradientValuationSolutions]
 
 omit [Fintype σ] in
-/-- **Stability of the gradient valuation.** Moving a residue `t` by multiples of `p ^ k`, for an
-exponent `k` beyond the capped valuation of the gradient `∇F(t)`, does not change that capped
-valuation. -/
+/-- *Stability of the gradient valuation.* Moving a residue {lean}`t` by multiples of $`p^k`, for an
+exponent {lean}`k` beyond the capped valuation of the gradient $`\nabla F(t)`, does not change that
+capped valuation. -/
 theorem cappedValuation_aeval_pderiv_eq_of_dvd_sub {r k : ℕ} {F : MvPolynomial σ ℤ}
     {t t' : σ → ZMod (p ^ r)} (hk : ZMod.cappedValuation (fun i ↦ aeval t (pderiv i F)) < k)
     (h : ∀ i, (p : ZMod (p ^ r)) ^ k ∣ t' i - t i) :
@@ -101,8 +113,8 @@ theorem cappedValuation_aeval_pderiv_eq_of_dvd_sub {r k : ℕ} {F : MvPolynomial
   rw [hsplit, ZMod.cappedValuation_add_of_lt hk fun i ↦ Ideal.mem_span_singleton.mp <|
     aeval_sub_aeval_mem (pderiv i F) fun j ↦ Ideal.mem_span_singleton.mpr (h j)]
 
-/-- Modulo `p ^ r`, the value of `F` is affine along translations by multiples of `p ^ k`, when
-`r ≤ 2k`. -/
+/-- Modulo $`p^r`, the value of {lean}`F` is affine along translations by multiples of $`p^k`, when
+$`r \le 2k`. -/
 private theorem aeval_add_smul_eq (F : MvPolynomial σ ℤ) {r k : ℕ} (hk : r ≤ 2 * k)
     (T u : σ → ZMod (p ^ r)) :
     aeval (T + (p : ZMod (p ^ r)) ^ k • u) F =
@@ -110,8 +122,8 @@ private theorem aeval_add_smul_eq (F : MvPolynomial σ ℤ) {r k : ℕ} (hk : r 
   aeval_add_smul_of_sq_eq_zero F (by rw [← pow_mul, ZMod.natCast_pow_eq_zero_of_le p (by omega)])
     T u
 
-/-- **Translation invariance.** If `2δ < m` and `ℓ + δ ≤ m`, the set `R_δ(p ^ m, A; p ^ ℓ)` is a
-union of cosets modulo `p ^ (m - δ)`. -/
+/-- *Translation invariance.* If $`2\delta < m` and $`\mathcal{l} + \delta \le m`, the set
+$`R_\delta(p^m, A; p^\ell)` is a union of cosets modulo $`p^{m - \delta}`. -/
 theorem add_smul_mem_gradientValuationSolutions [NeZero p] {F : MvPolynomial σ ℤ} {A : ℤ}
     {a : σ → ℤ} (hδ : 2 * δ < m) (hℓ : ℓ + δ ≤ m) {t : σ → ZMod (p ^ m)}
     (ht : t ∈ gradientValuationSolutions p m F A δ a ℓ) (u : σ → ZMod (p ^ m)) :
@@ -141,19 +153,20 @@ theorem add_smul_mem_gradientValuationSolutions [NeZero p] {F : MvPolynomial σ 
 
 section Lift
 
-/-- The reduction from `ZMod (p ^ (m + 1))` to `ZMod (p ^ m)`. -/
+/-- The reduction from {lean}`ZMod (p ^ (m + 1))` to {lean}`ZMod (p ^ m)`. -/
 private noncomputable abbrev red (p m : ℕ) : ZMod (p ^ (m + 1)) →+* ZMod (p ^ m) :=
   ZMod.castHom (pow_dvd_pow p m.le_succ) (ZMod (p ^ m))
 
 omit [Fintype σ] in
-/-- Reducing a residue modulo `p ^ (m + 1)` to `p ^ m` commutes with evaluating the gradient. -/
+/-- Reducing a residue modulo $`p^{m + 1}` to $`p^m` commutes with evaluating the gradient. -/
 private theorem aeval_pderiv_red_comp (F : MvPolynomial σ ℤ) (T : σ → ZMod (p ^ (m + 1))) :
     (fun i ↦ aeval (red p m ∘ T) (pderiv i F)) = red p m ∘ fun i ↦ aeval T (pderiv i F) := by
   funext i
   exact aeval_ringHom_comp (red p m) T _
 
-/-- A residue modulo `p ^ (m + 1)` lies in `R_δ(p ^ (m + 1), A'; p ^ ℓ)` exactly when its reduction
-lies in `R_δ(p ^ m, A; p ^ ℓ)` and it solves `F = A'`, provided `A' ≡ A` and `δ < m`, `ℓ ≤ m`. -/
+/-- A residue modulo $`p^{m + 1}` lies in $`R_\delta(p^{m + 1}, A'; p^\ell)` exactly when its
+reduction lies in $`R_\delta(p^m, A; p^\ell)` and it solves $`F = A'`, provided $`A' \equiv A` and
+$`\delta < m`, $`\mathcal{l} \le m`. -/
 private theorem mem_gradientValuationSolutions_succ_iff [NeZero p] {F : MvPolynomial σ ℤ} {A A' : ℤ}
     {a : σ → ℤ} (hδ : δ < m) (hℓ : ℓ ≤ m) (hA : (A' : ZMod (p ^ m)) = A)
     (T : σ → ZMod (p ^ (m + 1))) :
@@ -171,15 +184,16 @@ private theorem mem_gradientValuationSolutions_succ_iff [NeZero p] {F : MvPolyno
   · rintro ⟨⟨-, hv, hc⟩, hF⟩
     exact ⟨hF, by omega, hc⟩
 
-/-- The kernel of the reduction `ZMod (p ^ (m + 1)) → ZMod (p ^ m)` has `p` elements. -/
+/-- The kernel of the reduction {lean}`ZMod (p ^ (m + 1)) → ZMod (p ^ m)` has {lean}`p` elements. -/
 private theorem natCard_ker_red [NeZero p] :
     Nat.card (red p m : ZMod (p ^ (m + 1)) →+ ZMod (p ^ m)).ker = p :=
   (Nat.card_congr (Equiv.subtypeEquivRight fun _ ↦ by
     rw [AddMonoidHom.mem_ker, RingHom.mem_ker, AddMonoidHom.coe_ofClass])).trans
     (ZMod.natCard_ker_castHom (p ^ m) (pow_succ' p m).symm (pow_ne_zero m (NeZero.ne p)))
 
-/-- For a vector `g` modulo `p ^ (m + 1)` whose reduction modulo `p ^ m` has capped valuation
-`δ < m`, the values of `u ↦ p ^ (m - δ) Σᵢ gᵢ uᵢ` are exactly the multiples of `p ^ m`. -/
+/-- For a vector {lean}`g` modulo $`p^{m + 1}` whose reduction modulo $`p^m` has capped valuation
+$`\delta < m`, the values of $`u \mapsto p^{m - \delta} \Sigma_i g_i u_i` are exactly the multiples
+of $`p^m`. -/
 private theorem range_mulLeft_dotProduct_eq_ker_red [hp : Fact p.Prime] (hδ : δ < m)
     {g : σ → ZMod (p ^ (m + 1))} (hg : ZMod.cappedValuation (red p m ∘ g) = δ) :
     ((AddMonoidHom.mulLeft ((p : ZMod (p ^ (m + 1))) ^ (m - δ))).comp
@@ -220,9 +234,9 @@ private theorem range_mulLeft_dotProduct_eq_ker_red [hp : Fact p.Prime] (hδ : �
   · exact absurd (AddSubgroup.card_eq_one.mp h1) hne
   · exact h1.ge
 
-/-- The linear form `u ↦ p ^ (m - δ) Σᵢ gᵢ uᵢ` modulo `p ^ (m + 1)`, for a vector `g` whose
-reduction modulo `p ^ m` has capped valuation `δ < m`, takes each multiple of `p ^ m` exactly
-`p ^ ((m + 1) #σ - 1)` times. -/
+/-- The linear form $`u \mapsto p^{m - \delta} \Sigma_i g_i u_i` modulo $`p^{m + 1}`, for a vector
+{lean}`g` whose reduction modulo $`p^m` has capped valuation $`\delta < m`, takes each multiple of
+$`p^m` exactly $`p^{(m + 1) \#\sigma - 1}` times. -/
 private theorem card_filter_mul_sum_eq [DecidableEq σ] [Fact p.Prime] (hδ : δ < m)
     {g : σ → ZMod (p ^ (m + 1))} (hg : ZMod.cappedValuation (red p m ∘ g) = δ)
     {y : ZMod (p ^ (m + 1))} (hy : red p m y = 0) :
@@ -237,8 +251,9 @@ private theorem card_filter_mul_sum_eq [DecidableEq σ] [Fact p.Prime] (hδ : δ
   rw [AddSubgroup.index_ker, hrange, natCard_ker_red, ← φ.card_fiber_eq_card_ker hu₀] at hidx
   simpa [Nat.card_eq_fintype_card, Fintype.card_subtype, φ, dotProduct, ← pow_mul] using hidx
 
-/-- Above a point of `R_δ(p ^ m, A; p ^ ℓ)`, a proportion `1 / p` of the translations by multiples
-of `p ^ (m - δ)` solve `F = A'` modulo `p ^ (m + 1)`, for every `A' ≡ A` modulo `p ^ m`. -/
+/-- Above a point of $`R_\delta(p^m, A; p^\ell)`, a proportion $`1 / p` of the translations by
+multiples of $`p^{m - \delta}` solve $`F = A'` modulo $`p^{m + 1}`, for every $`A' \equiv A` modulo
+$`p^m`. -/
 private theorem card_filter_aeval_add_smul_eq [DecidableEq σ] [Fact p.Prime] {F : MvPolynomial σ ℤ}
     {A A' : ℤ} {a : σ → ℤ} (hδ : 2 * δ < m) (hA : (A' : ZMod (p ^ m)) = A)
     {T : σ → ZMod (p ^ (m + 1))} (hT : red p m ∘ T ∈ gradientValuationSolutions p m F A δ a ℓ) :
@@ -256,11 +271,11 @@ private theorem card_filter_aeval_add_smul_eq [DecidableEq σ] [Fact p.Prime] {F
   simp only [mem_filter, mem_univ, true_and,
     aeval_add_smul_eq F (show m + 1 ≤ 2 * (m - δ) by omega), eq_sub_iff_add_eq']
 
-/-- **Hensel lifting at a fixed gradient valuation.** Let `p` be prime, `2δ < m` and `ℓ + δ ≤ m`.
-Then for every `k ∈ ℤ`,
-`p · #R_δ(p ^ (m + 1), A + k p ^ m; p ^ ℓ) = p ^ #σ · #R_δ(p ^ m, A; p ^ ℓ)`.
-For nonempty `σ` this is the statement that `#R_δ(p ^ m, A; p ^ ℓ) / p ^ (m (#σ - 1))` does not
-change from `m` to `m + 1`. -/
+/-- *Hensel lifting at a fixed gradient valuation.* Let {lean}`p` be prime, $`2\delta < m` and
+$`\mathcal{l} + \delta \le m`. Then for every $`k \in \mathbb{Z}`,
+$`p \cdot \#R_\delta(p^{m + 1}, A + k p^m; p^\ell) = p^{\#\sigma} \cdot \#R_\delta(p^m, A; p^\ell)`.
+For nonempty {lean}`σ` this is the statement that
+$`\#R_\delta(p^m, A; p^\ell) / p^{m (\#\sigma - 1)}` does not change from {lean}`m` to $`m + 1`. -/
 theorem card_gradientValuationSolutions_succ [Fact p.Prime] (F : MvPolynomial σ ℤ) (A k : ℤ)
     (a : σ → ℤ) (hδ : 2 * δ < m) (hℓ : ℓ + δ ≤ m) :
     p * #(gradientValuationSolutions p (m + 1) F (A + k * p ^ m) δ a ℓ) =
@@ -312,8 +327,9 @@ theorem card_gradientValuationSolutions_succ [Fact p.Prime] (F : MvPolynomial σ
 
 end Lift
 
-/-- **Hensel lifting at a fixed gradient valuation, iterated.** For `p` prime, `2δ < m` and
-`ℓ + δ ≤ m`, `p ^ j · #R_δ(p ^ (m + j), A; p ^ ℓ) = p ^ (j #σ) · #R_δ(p ^ m, A; p ^ ℓ)`. -/
+/-- *Hensel lifting at a fixed gradient valuation, iterated.* For {lean}`p` prime, $`2\delta < m`
+and $`\mathcal{l} + \delta \le m`,
+$`p^j \cdot \#R_\delta(p^{m + j}, A; p^\ell) = p^{j \#\sigma} \cdot \#R_\delta(p^m, A; p^\ell)`. -/
 theorem pow_mul_card_gradientValuationSolutions_add [Fact p.Prime] (F : MvPolynomial σ ℤ)
     (A : ℤ) (a : σ → ℤ) (hδ : 2 * δ < m) (hℓ : ℓ + δ ≤ m) (j : ℕ) :
     p ^ j * #(gradientValuationSolutions p (m + j) F A δ a ℓ) =
@@ -333,12 +349,13 @@ theorem pow_mul_card_gradientValuationSolutions_add [Fact p.Prime] (F : MvPolyno
           rw [ih]
           ring
 
-/-- **Residues near a zero of exact gradient valuation.** Let `x ∈ ℤ^σ` be such that `p ^ e`
-divides every partial derivative `∂F/∂tᵢ(x)` but `p ^ (e + 1)` does not divide one of them. If
-`e < M`, every residue modulo `p ^ M` congruent to `x` modulo `p ^ (e + 1)` has gradient of capped
-valuation `e`, so `R_e(p ^ M, A; p ^ (e + 1))` consists of all solutions of `F = A` congruent to `x`
-modulo `p ^ (e + 1)`. Combined with `FormDensity.pow_mul_card_gradientValuationSolutions_add`, the
-number of these solutions divided by `p ^ (M (#σ - 1))` is the same for all `M ≥ 2e + 1`. -/
+/-- *Residues near a zero of exact gradient valuation.* Let $`x \in \mathbb{Z}^{\sigma}` be such
+that $`p^e` divides every partial derivative $`\partial F/\partial t_i(x)` but $`p^{e + 1}` does not
+divide one of them. If $`e < M`, every residue modulo $`p^M` congruent to {lean}`x` modulo
+$`p^{e + 1}` has gradient of capped valuation {lean}`e`, so $`R_e(p^M, A; p^{e + 1})` consists of
+all solutions of $`F = A` congruent to {lean}`x` modulo $`p^{e + 1}`. Combined with
+{name}`FormDensity.pow_mul_card_gradientValuationSolutions_add`, the number of these solutions
+divided by $`p^{M (\#\sigma - 1)}` is the same for all $`M \ge 2e + 1`. -/
 theorem mem_gradientValuationSolutions_iff_of_dvd_of_not_dvd [NeZero p] {F : MvPolynomial σ ℤ}
     {x : σ → ℤ} {e M : ℕ} (he : e < M) (hdvd : ∀ i, (p : ℤ) ^ e ∣ eval x (pderiv i F))
     (hndvd : ∃ i, ¬ (p : ℤ) ^ (e + 1) ∣ eval x (pderiv i F)) {A : ℤ} {b : σ → ZMod (p ^ M)} :

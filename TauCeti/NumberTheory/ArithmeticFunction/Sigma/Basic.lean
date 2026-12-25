@@ -9,15 +9,19 @@ public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import Mathlib.Algebra.Order.Group.Nat
 import Mathlib.Algebra.Ring.GeomSum
 import TauCeti.NumberTheory.Divisors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The divisor power sums and `ζ * ζ = σ 0`
+# The divisor power sums and $`\zeta \cdot \zeta = \sigma(0)`
 
-* `ArithmeticFunction.zeta_mul_zeta`, `ArithmeticFunction.coe_zeta_mul_coe_zeta`: the Dirichlet
-  square of `ζ` is the divisor-count function `σ 0`.
-* `ArithmeticFunction.sigma_prime_pow_succ`: the recurrence `σ_j(p^{m+1}) = p^j σ_j(p^m) + 1`.
-* `ArithmeticFunction.sigma_one_eq_sum_odd_divisors_add`: `σ(n)` is the sum of the odd divisors of
-  `n` plus `2 σ(n / 2)` when `n` is even.
+* {forward}`ArithmeticFunction.zeta_mul_zeta`, {forward}`ArithmeticFunction.coe_zeta_mul_coe_zeta`:
+  the Dirichlet square of $`\zeta` is the divisor-count function $`\sigma 0`.
+* {forward}`ArithmeticFunction.sigma_prime_pow_succ`: the recurrence
+  $`\sigma_j(p^{m+1}) = p^j \sigma_j(p^m) + 1`.
+* {forward}`ArithmeticFunction.sigma_one_eq_sum_odd_divisors_add`: $`\sigma(n)` is the sum of the
+  odd divisors of $`n` plus $`2 \sigma(n / 2)` when $`n` is even.
 -/
 
 public section
@@ -27,15 +31,16 @@ open scoped ArithmeticFunction.sigma ArithmeticFunction.zeta
 
 namespace ArithmeticFunction
 
-/-- The Dirichlet square of `ζ` is the divisor-count function `σ 0`. -/
+/-- The Dirichlet square of $`\zeta` is the divisor-count function {lean}`σ 0`. -/
 theorem zeta_mul_zeta : (ζ * ζ : ArithmeticFunction ℕ) = σ 0 :=
   pow_zero_eq_zeta ▸ zeta_mul_pow_eq_sigma
 
-/-- The Dirichlet square of `ζ` in `ArithmeticFunction R` is `σ 0`. -/
+/-- The Dirichlet square of $`\zeta` in {lean}`ArithmeticFunction R` is {lean}`σ 0`. -/
 theorem coe_zeta_mul_coe_zeta {R : Type*} [Semiring R] : (ζ * ζ : ArithmeticFunction R) = σ 0 := by
   rw [← natCoe_mul, zeta_mul_zeta]
 
-/-- The prime-power recurrence for the divisor power sum: `σ_j(p^{m+1}) = p^j σ_j(p^m) + 1`. -/
+/-- The prime-power recurrence for the divisor power sum:
+$`\sigma_j(p^{m+1}) = p^j \sigma_j(p^m) + 1`. -/
 theorem sigma_prime_pow_succ {j p : ℕ} (hp : p.Prime) (m : ℕ) :
     σ j (p ^ (m + 1)) = p ^ j * σ j (p ^ m) + 1 := by
   have hsum (n : ℕ) : σ j (p ^ n) = ∑ i ∈ range (n + 1), (p ^ j) ^ i := by
@@ -44,8 +49,8 @@ theorem sigma_prime_pow_succ {j p : ℕ} (hp : p.Prime) (m : ℕ) :
   rw [hsum, hsum]
   exact geom_sum_succ
 
-/-- The divisor sum `σ(n)` splits into the sum of the odd divisors of `n` and the sum of the even
-ones, which is `2 σ(n / 2)` when `n` is even and empty otherwise. -/
+/-- The divisor sum $`\sigma(n)` splits into the sum of the odd divisors of {lean}`n` and the sum of
+the even ones, which is $`2 \sigma(n / 2)` when {lean}`n` is even and empty otherwise. -/
 theorem sigma_one_eq_sum_odd_divisors_add (n : ℕ) :
     σ 1 n = (∑ d ∈ n.divisors with Odd d, d) + if 2 ∣ n then 2 * σ 1 (n / 2) else 0 := by
   have heven : (∑ d ∈ n.divisors with 2 ∣ d, d) = if 2 ∣ n then 2 * σ 1 (n / 2) else 0 := by

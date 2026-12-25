@@ -11,16 +11,18 @@ import Mathlib.MeasureTheory.Function.Floor
 import Mathlib.NumberTheory.AbelSummation
 import TauCeti.Analysis.SpecialFunctions.Integrals.Log.Tail
 
+set_option doc.verso true
+
 /-!
 # Logarithmic decay of the first Riesz remainder
 
-A summatory error of order `t / (log t)^p` with `p > 1` is absolutely integrable against
-`t⁻²`, including at the lower endpoint `1`. Its tail integral controls the rate of
+A summatory error of order $`t / (\log t)^p` with $`p > 1` is absolutely integrable against
+$`t^{-2}`, including at the lower endpoint $`1`. Its tail integral controls the rate of
 convergence of the centered normalized first Riesz sum.
 
-The signed-prime application is `New.eventually_abs_primeRemainder_le` in L. Sernau's
-`grh-lean`, `grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean` (revision `72fead1`).
-Here the rate is transferred by partial summation, rather than by a Tauberian theorem.
+The signed-prime application is the source's lemma bounding the absolute prime remainder eventually
+in L. Sernau's grh-lean, file grh/src/New/Reduction/Zeros/PrimeNumberTheorem.lean (revision
+72fead1). Here the rate is transferred by partial summation, rather than by a Tauberian theorem.
 -/
 
 public section
@@ -47,8 +49,8 @@ private theorem inv_sq_smul_complex_eq_div (t : ℝ) (z : ℂ) :
     (t ^ 2)⁻¹ • z = z / (t : ℂ) ^ 2 := by
   rw [Complex.real_smul, Complex.ofReal_inv, Complex.ofReal_pow, ← div_eq_inv_mul]
 
-/-- A logarithmic saving of exponent `p > 1` makes the summatory error against
-`dt/t²` absolutely integrable on `(1, ∞)`. -/
+/-- A logarithmic saving of exponent $`p > 1` makes the summatory error against
+$`dt/t^2` absolutely integrable on $`(1, \infty)`. -/
 theorem integrableOn_summatoryError_div_sq_of_isBigO {a : ℕ → ℂ} {A : ℂ} {p : ℝ}
     (hp : 1 < p)
     (hE : (fun t : ℝ ↦ (∑ n ∈ Finset.Icc 1 ⌊t⌋₊, a n) - A * t) =O[atTop]
@@ -75,9 +77,9 @@ theorem integrableOn_summatoryError_div_sq_of_isBigO {a : ℕ → ℂ} {A : ℂ}
   exact (hfin.union htail).mono_set fun t ht ↦
     if ht' : t ≤ U then Or.inl ⟨ht.le, ht'⟩ else Or.inr (lt_of_not_ge ht')
 
-/-- If the summatory error is `O(y / (log y)^p)`, then the normalized first Riesz sum
-minus its logarithmic main term and its limiting constant is `O((log y)^(1 - p))`.
-This is a decay estimate when `p > 1`; otherwise boundedness suffices. -/
+/-- If the summatory error is $`O(y / (\log y)^p)`, then the normalized first Riesz sum
+minus its logarithmic main term and its limiting constant is $`O((\log y)^{1 - p})`.
+This is a decay estimate when $`p > 1`; otherwise boundedness suffices. -/
 theorem isBigO_rieszSum_div_sub_log_sub {a : ℕ → ℂ} {A c : ℂ} {p : ℝ}
     (hE : (fun t : ℝ ↦ (∑ n ∈ Finset.Icc 1 ⌊t⌋₊, a n) - A * t) =O[atTop]
       fun t ↦ t / log t ^ p)

@@ -10,58 +10,68 @@ public import Mathlib.NumberTheory.LSeries.PrimesInAP
 import Mathlib.Data.Finset.CastCard
 import TauCeti.NumberTheory.PrimeCounting
 import TauCeti.NumberTheory.SumPrimePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chebyshev functions in a residue class
 
-For a modulus `q : ℕ`, a residue `a : ZMod q` and a real cutoff `x`, this file defines
+For a modulus $`q : \mathbb{N}`, a residue $`a : \operatorname{ZMod}(q)` and a real cutoff $`x`,
+this file defines
 
 * `Chebyshev.psiAP q a x = ψ(x; q, a) = ∑_{n ≤ x, n ≡ a (mod q)} Λ(n)`,
 * `Chebyshev.thetaAP q a x = θ(x; q, a) = ∑_{p ≤ x prime, p ≡ a (mod q)} log p`,
-* `Chebyshev.primeCountAP q a x = π(x; q, a)`, the number of primes `p ≤ x` with `p ≡ a (mod q)`,
+* `Chebyshev.primeCountAP q a x = π(x; q, a)`, the number of primes $`p \le x` with
+  $`p \equiv a(\operatorname{mod}(q))`,
 
-with the cutoffs of Mathlib's `Chebyshev.psi`, `Chebyshev.theta` and `Nat.primeCounting`: the
-index runs over `1 ≤ n ≤ ⌊x⌋₊`. These finite sums need no coprimality of `a` and `q`; the
-asymptotic theorems about them (Dirichlet's theorem, Siegel–Walfisz) concern the classes with
-`IsUnit a`, in which a prime power `n ≤ x` lies according to the class of `n` itself, not of its
-prime.
+with the cutoffs of Mathlib's {name}`Chebyshev.psi`, {name}`Chebyshev.theta` and
+{name}`Nat.primeCounting`: the index runs over $`1 \le n \le \lfloor x\rfloor_+`. These finite sums
+need no coprimality of $`a` and $`q`; the asymptotic theorems about them (Dirichlet's theorem,
+Siegel–Walfisz) concern the classes with {name}`IsUnit` $`a`, in which a prime power $`n \le x` lies
+according to the class of $`n` itself, not of its prime.
 
-Besides the basic API (nonnegativity, monotonicity, dependence on `⌊x⌋₊` only, vanishing below
-`2`, comparison with the unrestricted functions, the trivial modulus `q = 1`, and summation over
-all residue classes), the file proves the two facts that let exponential sums over primes be
-evaluated class by class:
+Besides the basic API (nonnegativity, monotonicity, dependence on $`\lfloor x\rfloor_+` only,
+vanishing below $`2`, comparison with the unrestricted functions, the trivial modulus $`q = 1`, and
+summation over all residue classes), the file proves the two facts that let exponential sums over
+primes be evaluated class by class:
 
-* the decomposition `∑_{n ≤ x} Λ(n) f(n) = ∑_a ψ(x; q, a) f(a)` for any weight `f` on `ZMod q`;
-* the bound `∑_{a not a unit} ψ(x; q, a) ≤ ω(q) log x` for `x ≥ 1`, since a prime power `pᵏ` is
-  not coprime to `q` exactly when `p ∣ q`, and `ψ(x; p, 0) = ⌊log_p x⌋ log p ≤ log x` for a prime
-  `p` and `x ≥ 1`.
+* the decomposition $`\sum_{n \le x} \Lambda(n) f(n) = \sum_a \psi(x; q, a) f(a)` for any weight
+  $`f` on {forward_lean}`ZMod q`;
+* the bound $`\sum_{a \text{ not a unit}} \psi(x; q, a) \le \omega(q) \log x` for $`x \ge 1`, since
+  a prime power $`p^k` is not coprime to $`q` exactly when $`p \mid q`, and
+  $`\psi(x; p, 0) = \lfloor \log_p x \rfloor \log p \le \log x` for a prime $`p` and $`x \ge 1`.
 
-Together they reduce `∑_{n ≤ x} Λ(n) f(n)` to the reduced classes with an error at most
-`ω(q) log x` for `x ≥ 1` when `|f| ≤ 1`, which is how the major arcs of the circle method pass
-from the exponential sum `∑_{n ≤ x} Λ(n) e(an/q)` to `ψ(x; q, b)` for units `b`.
+Together they reduce $`\sum_{n \le x} \Lambda(n) f(n)` to the reduced classes with an error at most
+$`\omega(q) \log x` for $`x \ge 1` when $`|f| \le 1`, which is how the major arcs of the circle
+method pass from the exponential sum $`\sum_{n \le x} \Lambda(n) e(an/q)` to $`\psi(x; q, b)` for
+units $`b`.
 
 ## Main definitions
 
-* `Chebyshev.psiAP`, `Chebyshev.thetaAP`, `Chebyshev.primeCountAP`.
+* {forward}`Chebyshev.psiAP`, {forward}`Chebyshev.thetaAP`, {forward}`Chebyshev.primeCountAP`.
 
 ## Main results
 
-* `Chebyshev.sum_psiAP`, `Chebyshev.sum_thetaAP`, `Chebyshev.sum_primeCountAP`: summing over all
-  residue classes modulo `q ≠ 0` recovers `ψ`, `θ` and `π`.
-* `Chebyshev.sum_primeCountAP_le_of_castHom_eq`: the counts in distinct classes modulo `M` that
-  reduce to `a` modulo `m ∣ M` add up to at most `π(x; m, a)`.
-* `Chebyshev.sum_psiAP_smul`: `∑_a ψ(x; q, a) • f(a) = ∑_{n ≤ x} Λ(n) • f(n)`.
-* `Chebyshev.psiAP_zero_of_prime`, `Chebyshev.thetaAP_zero_of_prime`,
-  `Chebyshev.primeCountAP_zero_of_prime`: the zero class modulo a prime `p`.
-* `Chebyshev.sum_psiAP_not_isUnit_le_card_mul_log`: the non-reduced classes carry at most
-  `ω(q) log x` for `x ≥ 1`.
-* `Chebyshev.norm_sum_vonMangoldt_smul_sub_sum_psiAP_smul_le`: restricting the decomposition to
-  the reduced classes costs at most `ω(q) log x` for `x ≥ 1` and a weight bounded by `1`.
+* {forward}`Chebyshev.sum_psiAP`, {forward}`Chebyshev.sum_thetaAP`,
+  {forward}`Chebyshev.sum_primeCountAP`: summing over all residue classes modulo $`q \ne 0` recovers
+  $`\psi`, $`\theta` and $`\pi`.
+* {forward}`Chebyshev.sum_primeCountAP_le_of_castHom_eq`: the counts in distinct classes modulo $`M`
+  that reduce to $`a` modulo $`m \mid M` add up to at most $`\pi(x; m, a)`.
+* {forward}`Chebyshev.sum_psiAP_smul`:
+  $`\sum_a \psi(x; q, a) \bullet f(a) = \sum_{n \le x} \Lambda(n) \bullet f(n)`.
+* {forward}`Chebyshev.psiAP_zero_of_prime`, {forward}`Chebyshev.thetaAP_zero_of_prime`,
+  {forward}`Chebyshev.primeCountAP_zero_of_prime`: the zero class modulo a prime $`p`.
+* {forward}`Chebyshev.sum_psiAP_not_isUnit_le_card_mul_log`: the non-reduced classes carry at most
+  $`\omega(q) \log x` for $`x \ge 1`.
+* {forward}`Chebyshev.norm_sum_vonMangoldt_smul_sub_sum_psiAP_smul_le`: restricting the
+  decomposition to the reduced classes costs at most $`\omega(q) \log x` for $`x \ge 1` and a weight
+  bounded by $`1`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., GTM 74, Chapter 20 (the functions
-  `ψ(x; q, a)`) and Chapter 26 (their use on the major arcs).
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., GTM 74, Chapter 20 (the functions
+  $`\psi(x; q, a)`) and Chapter 26 (their use on the major arcs).
 -/
 
 public section
@@ -71,15 +81,19 @@ open scoped Chebyshev Nat.Prime
 
 namespace Chebyshev
 
-/-- The von Mangoldt sum `ψ(x; q, a) = ∑_{1 ≤ n ≤ x, n ≡ a (mod q)} Λ(n)` over a residue class. -/
+/-- The von Mangoldt sum
+$`\psi(x; q, a) = \sum_{1 \le n \le x,\ n \equiv a (\operatorname{mod} q)} \Lambda(n)` over a
+residue class. -/
 noncomputable def psiAP (q : ℕ) (a : ZMod q) (x : ℝ) : ℝ :=
   ∑ n ∈ Ioc 0 ⌊x⌋₊ with ((n : ℕ) : ZMod q) = a, Λ n
 
-/-- The Chebyshev sum `θ(x; q, a) = ∑_{p ≤ x prime, p ≡ a (mod q)} log p` over a residue class. -/
+/-- The Chebyshev sum
+$`\theta(x; q, a) = \sum_{p \le x \text{ prime},\ p \equiv a (\operatorname{mod} q)} \log p` over a
+residue class. -/
 noncomputable def thetaAP (q : ℕ) (a : ZMod q) (x : ℝ) : ℝ :=
   ∑ p ∈ Nat.primesLE ⌊x⌋₊ with ((p : ℕ) : ZMod q) = a, Real.log p
 
-/-- The number `π(x; q, a)` of primes `p ≤ x` with `p ≡ a (mod q)`. -/
+/-- The number $`\pi(x; q, a)` of primes $`p \le x` with $`p \equiv a(\operatorname{mod}(q))`. -/
 noncomputable def primeCountAP (q : ℕ) (a : ZMod q) (x : ℝ) : ℕ :=
   #{p ∈ Nat.primesLE ⌊x⌋₊ | ((p : ℕ) : ZMod q) = a}
 
@@ -94,8 +108,8 @@ theorem thetaAP_def (q : ℕ) (a : ZMod q) (x : ℝ) :
 theorem primeCountAP_def (q : ℕ) (a : ZMod q) (x : ℝ) :
     primeCountAP q a x = #{p ∈ Nat.primesLE ⌊x⌋₊ | ((p : ℕ) : ZMod q) = a} := (rfl)
 
-/-- For the residue class of a natural number `a`, `π(x; q, a)` counts the primes `p ≤ x` with
-`p ≡ a (mod q)`. -/
+/-- For the residue class of a natural number {lean}`a`, $`\pi(x; q, a)` counts the primes
+$`p \le x` with $`p \equiv a(\operatorname{mod}(q))`. -/
 theorem primeCountAP_natCast (q a : ℕ) (x : ℝ) :
     primeCountAP q (a : ZMod q) x = #{p ∈ Nat.primesLE ⌊x⌋₊ | p ≡ a [MOD q]} := by
   rw [primeCountAP_def]
@@ -109,8 +123,9 @@ theorem psiAP_nonneg (q : ℕ) (a : ZMod q) (x : ℝ) : 0 ≤ psiAP q a x :=
 theorem thetaAP_nonneg (q : ℕ) (a : ZMod q) (x : ℝ) : 0 ≤ thetaAP q a x :=
   sum_nonneg fun p _ ↦ Real.log_natCast_nonneg p
 
-/-- `ψ(x; q, a)` agrees with Mathlib's restriction `ArithmeticFunction.vonMangoldt.residueClass`
-of `Λ` to the class `a`, summed over `1 ≤ n ≤ x`. -/
+/-- $`\psi(x; q, a)` agrees with Mathlib's restriction
+{name}`ArithmeticFunction.vonMangoldt.residueClass` of $`\Lambda` to the class {lean}`a`, summed
+over $`1 \le n \le x`. -/
 theorem psiAP_eq_sum_residueClass (q : ℕ) (a : ZMod q) (x : ℝ) :
     psiAP q a x = ∑ n ∈ Ioc 0 ⌊x⌋₊, vonMangoldt.residueClass a n := by
   simp [psiAP, sum_filter, Set.indicator_apply]
@@ -152,8 +167,8 @@ theorem exists_prime_of_thetaAP_lt {q : ℕ} {a : ZMod q} {x y : ℝ}
 theorem primeCountAP_mono (q : ℕ) (a : ZMod q) : Monotone (primeCountAP q a) := fun _ _ hxy ↦
   card_le_card <| filter_subset_filter _ <| Nat.primesLE_mono <| Nat.floor_mono hxy
 
-/-- Counting the primes in a residue class in `(x, y]` amounts to subtracting the endpoint
-counts. The cutoffs are rounded down, as in `primeCountAP`. -/
+/-- Counting the primes in a residue class in $`(x, y]` amounts to subtracting the endpoint
+counts. The cutoffs are rounded down, as in {name}`primeCountAP`. -/
 theorem card_filter_primesLE_sdiff_eq_primeCountAP_sub (q : ℕ) (a : ZMod q) {x y : ℝ}
     (hxy : x ≤ y) :
     (#{p ∈ Nat.primesLE ⌊y⌋₊ \ Nat.primesLE ⌊x⌋₊ | ((p : ℕ) : ZMod q) = a} : ℝ) =
@@ -181,7 +196,8 @@ theorem primeCountAP_le_primeCounting (q : ℕ) (a : ZMod q) (x : ℝ) :
     primeCountAP q a x ≤ π ⌊x⌋₊ :=
   (card_le_card (filter_subset _ _)).trans_eq (Nat.primesLE_card_eq_primeCounting _)
 
-/-- In each residue class the primes contribute at most the prime powers: `θ(x; q, a) ≤ ψ(x; q, a)`.
+/-- In each residue class the primes contribute at most the prime powers:
+$`\theta(x; q, a) \le \psi(x; q, a)`.
 -/
 theorem thetaAP_le_psiAP (q : ℕ) (a : ZMod q) (x : ℝ) : thetaAP q a x ≤ psiAP q a x := by
   rw [thetaAP, psiAP]
@@ -232,30 +248,31 @@ theorem primeCountAP_one (a : ZMod 1) (x : ℝ) : primeCountAP 1 a x = π ⌊x�
   rw [primeCountAP, filter_true_of_mem fun _ _ ↦ Subsingleton.elim _ _,
     Nat.primesLE_card_eq_primeCounting]
 
-/-- Decomposition of a weighted von Mangoldt sum along the residue classes modulo `q ≠ 0`:
-`∑_a ψ(x; q, a) • f(a) = ∑_{1 ≤ n ≤ x} Λ(n) • f(n)` for any weight `f` on `ZMod q`. -/
+/-- Decomposition of a weighted von Mangoldt sum along the residue classes modulo $`q \ne 0`:
+$`\sum_a \psi(x; q, a) \bullet f(a) = \sum_{1 \le n \le x} \Lambda(n) \bullet f(n)` for any weight
+{lean}`f` on {lean}`ZMod q`. -/
 theorem sum_psiAP_smul [NeZero q] {M : Type*} [AddCommMonoid M] [Module ℝ M] (f : ZMod q → M)
     (x : ℝ) : ∑ a, psiAP q a x • f a = ∑ n ∈ Ioc 0 ⌊x⌋₊, Λ n • f n := by
   simp_rw [psiAP, sum_smul]
   rw [← sum_fiberwise (Ioc 0 ⌊x⌋₊) (fun n : ℕ ↦ (n : ZMod q))]
   exact sum_congr rfl fun a _ ↦ sum_congr rfl fun n hn ↦ by rw [(mem_filter.1 hn).2]
 
-/-- Summing `ψ(x; q, a)` over all residue classes modulo `q ≠ 0` gives `ψ(x)`. -/
+/-- Summing $`\psi(x; q, a)` over all residue classes modulo $`q \ne 0` gives $`\psi(x)`. -/
 theorem sum_psiAP [NeZero q] (x : ℝ) : ∑ a : ZMod q, psiAP q a x = ψ x :=
   sum_fiberwise _ _ _
 
-/-- Summing `θ(x; q, a)` over all residue classes modulo `q ≠ 0` gives `θ(x)`. -/
+/-- Summing $`\theta(x; q, a)` over all residue classes modulo $`q \ne 0` gives $`\theta(x)`. -/
 theorem sum_thetaAP [NeZero q] (x : ℝ) : ∑ a : ZMod q, thetaAP q a x = θ x := by
   rw [theta_eq_sum_primesLE]
   exact sum_fiberwise _ _ _
 
-/-- Summing `π(x; q, a)` over all residue classes modulo `q ≠ 0` gives `π(x)`. -/
+/-- Summing $`\pi(x; q, a)` over all residue classes modulo $`q \ne 0` gives $`\pi(x)`. -/
 theorem sum_primeCountAP [NeZero q] (x : ℝ) : ∑ a : ZMod q, primeCountAP q a x = π ⌊x⌋₊ := by
   simp_rw [primeCountAP, card_eq_sum_ones]
   rw [sum_fiberwise, ← card_eq_sum_ones, Nat.primesLE_card_eq_primeCounting]
 
-/-- Counts in any collection of distinct finer classes reducing to `a` add up to at most the
-count in `a`. This allows restriction to reduced finer classes even if the coarse count
+/-- Counts in any collection of distinct finer classes reducing to {lean}`a` add up to at most the
+count in {lean}`a`. This allows restriction to reduced finer classes even if the coarse count
 includes primes dividing the finer modulus. -/
 theorem sum_primeCountAP_le_of_castHom_eq {m M : ℕ} (hmM : m ∣ M) {a : ZMod m}
     {S : Finset (ZMod M)} (hS : ∀ b ∈ S, ZMod.castHom hmM (ZMod m) b = a) (x : ℝ) :
@@ -270,23 +287,23 @@ theorem sum_primeCountAP_le_of_castHom_eq {m M : ℕ} (hmM : m ∣ M) {a : ZMod 
 
 /-! ### The zero class modulo a prime -/
 
-/-- Modulo a prime `p`, the zero class contains the single prime `p`:
-`θ(x; p, 0) = log p` for `x ≥ p` and `0` otherwise. -/
+/-- Modulo a prime {lean}`p`, the zero class contains the single prime {lean}`p`:
+$`\theta(x; p, 0) = \log p` for $`x \ge p` and $`0` otherwise. -/
 theorem thetaAP_zero_of_prime {p : ℕ} (hp : p.Prime) (x : ℝ) :
     thetaAP p 0 x = if (p : ℝ) ≤ x then Real.log p else 0 := by
   simp_rw [thetaAP, ZMod.natCast_eq_zero_iff, hp.filter_dvd_primesLE]
   by_cases h : (p : ℝ) ≤ x <;> simp [h, Nat.le_floor_iff' hp.ne_zero]
 
-/-- Modulo a prime `p`, the zero class contains the single prime `p`:
-`π(x; p, 0) = 1` for `x ≥ p` and `0` otherwise. -/
+/-- Modulo a prime {lean}`p`, the zero class contains the single prime {lean}`p`:
+$`\pi(x; p, 0) = 1` for $`x \ge p` and $`0` otherwise. -/
 theorem primeCountAP_zero_of_prime {p : ℕ} (hp : p.Prime) (x : ℝ) :
     primeCountAP p 0 x = if (p : ℝ) ≤ x then 1 else 0 := by
   simp_rw [primeCountAP, ZMod.natCast_eq_zero_iff, hp.filter_dvd_primesLE]
   by_cases h : (p : ℝ) ≤ x <;> simp [h, Nat.le_floor_iff' hp.ne_zero]
 
-/-- Modulo a prime `p`, the zero class of `ψ` consists of the powers `pᵏ ≤ x` with `k ≥ 1`:
-`ψ(x; p, 0) = ⌊log_p x⌋ log p` for `x ≥ 1`, with `Nat.log p ⌊x⌋₊` the number of these powers
-(and `0` for `x < 1`). -/
+/-- Modulo a prime {lean}`p`, the zero class of $`\psi` consists of the powers $`p^k \le x` with
+$`k \ge 1`: $`\psi(x; p, 0) = \lfloor \log_p x \rfloor \log p` for $`x \ge 1`, with
+{lean}`Nat.log p ⌊x⌋₊` the number of these powers (and $`0` for $`x < 1`). -/
 theorem psiAP_zero_of_prime {p : ℕ} (hp : p.Prime) (x : ℝ) :
     psiAP p 0 x = p.log ⌊x⌋₊ * Real.log p := by
   rw [psiAP, sum_filter, ← Icc_add_one_left_eq_Ioc, zero_add,
@@ -302,8 +319,8 @@ theorem psiAP_zero_of_prime {p : ℕ} (hp : p.Prime) (x : ℝ) :
   · rw [Nat.log_of_lt (not_le.1 fun h ↦ hp' (Nat.mem_primesLE.2 ⟨h, hp⟩))]
     simp
 
-/-- The zero class modulo a prime carries at most a logarithm: `ψ(x; p, 0) ≤ log x` for
-`x ≥ 1`. -/
+/-- The zero class modulo a prime carries at most a logarithm: $`\psi(x; p, 0) \le \log x` for
+$`x \ge 1`. -/
 theorem psiAP_zero_le_log {p : ℕ} (hp : p.Prime) (hx : 1 ≤ x) : psiAP p 0 x ≤ Real.log x := by
   have hN : 0 < ⌊x⌋₊ := (Nat.one_le_floor_iff x).2 hx
   rw [psiAP_zero_of_prime hp, ← Real.log_pow]
@@ -313,8 +330,8 @@ theorem psiAP_zero_le_log {p : ℕ} (hp : p.Prime) (hx : 1 ≤ x) : psiAP p 0 x 
 
 /-! ### The non-reduced residue classes -/
 
-/-- The residue classes modulo `q ≠ 0` that are not units carry no more von Mangoldt mass than
-the zero classes modulo the primes dividing `q`. -/
+/-- The residue classes modulo $`q \ne 0` that are not units carry no more von Mangoldt mass than
+the zero classes modulo the primes dividing {lean}`q`. -/
 theorem sum_psiAP_not_isUnit_le [NeZero q] (x : ℝ) :
     ∑ a with ¬IsUnit a, psiAP q a x ≤ ∑ p ∈ q.primeFactors, psiAP p 0 x := by
   have hΛ : ∀ n, 0 ≤ Λ n := fun _ ↦ vonMangoldt_nonneg
@@ -339,17 +356,19 @@ theorem sum_psiAP_not_isUnit_le [NeZero q] (x : ℝ) :
         rw [sum_comm]
         simp only [psiAP, sum_filter]
 
-/-- The residue classes modulo `q ≠ 0` that are not units carry at most `ω(q) log x` of the von
-Mangoldt mass up to `x ≥ 1`: a prime power `pᵏ` fails to be coprime to `q` only when `p ∣ q`. -/
+/-- The residue classes modulo $`q \ne 0` that are not units carry at most $`\omega(q) \log x` of
+the von Mangoldt mass up to $`x \ge 1`: a prime power $`p^k` fails to be coprime to {lean}`q` only
+when $`p \mid q`. -/
 theorem sum_psiAP_not_isUnit_le_card_mul_log [NeZero q] (hx : 1 ≤ x) :
     ∑ a with ¬IsUnit a, psiAP q a x ≤ #q.primeFactors * Real.log x := by
   refine (sum_psiAP_not_isUnit_le x).trans ?_
   rw [← nsmul_eq_mul, ← sum_const]
   exact sum_le_sum fun p hp ↦ psiAP_zero_le_log (Nat.prime_of_mem_primeFactors hp) hx
 
-/-- Restricting the residue-class decomposition `∑_{n ≤ x} Λ(n) • f(n) = ∑_a ψ(x; q, a) • f(a)` to
-the reduced classes costs at most `ω(q) log x` for `x ≥ 1` when `‖f(a)‖ ≤ 1` on the non-reduced
-classes. -/
+/-- Restricting the residue-class decomposition
+$`\sum_{n \le x} \Lambda(n) \bullet f(n) = \sum_a \psi(x; q, a) \bullet f(a)` to the reduced classes
+costs at most $`\omega(q) \log x` for $`x \ge 1` when $`\|f(a)\| \le 1` on the non-reduced classes.
+-/
 theorem norm_sum_vonMangoldt_smul_sub_sum_psiAP_smul_le [NeZero q] {E : Type*}
     [SeminormedAddCommGroup E] [NormedSpace ℝ E] {f : ZMod q → E}
     (hf : ∀ a, ¬IsUnit a → ‖f a‖ ≤ 1) (hx : 1 ≤ x) :
@@ -363,9 +382,10 @@ theorem norm_sum_vonMangoldt_smul_sub_sum_psiAP_smul_le [NeZero q] {E : Type*}
 
 /-! ### Examples
 
-A prime power is filed under its own class, not under the class of its prime: `9 ≡ 1 (mod 4)`
-enters `ψ(10; 4, 1)`, while `3 ≡ 3 (mod 4)` does not enter `θ(10; 4, 1)`. A non-reduced class
-holds only boundedly many primes. -/
+A prime power is filed under its own class, not under the class of its prime:
+$`9 \equiv 1 (\operatorname{mod}(4))` enters $`\psi(10; 4, 1)`, while
+$`3 \equiv 3 (\operatorname{mod}(4))` does not enter $`\theta(10; 4, 1)`. A non-reduced class holds
+only boundedly many primes. -/
 
 example : thetaAP 4 1 10 = Real.log 5 := by
   have : {p ∈ Nat.primesLE ⌊(10 : ℝ)⌋₊ | ((p : ℕ) : ZMod 4) = 1} = {5} := by

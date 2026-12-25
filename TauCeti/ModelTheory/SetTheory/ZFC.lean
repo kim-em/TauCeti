@@ -19,19 +19,22 @@ This file states the axioms of Zermelo–Fraenkel set theory as sentences, and s
 of the first-order language of set theory {name}`FirstOrder.Language.set`, using Mathlib's syntax of
 bounded formulas, and collects them into the theories ZF and ZFC. Each axiom comes with a
 realization lemma characterizing its satisfaction in an arbitrary structure for the language, in
-terms of the interpretation `RelMap mem ![x, y]` of membership, in the way Mathlib's
-`Theory.simpleGraph_model_iff` characterizes models of the theory of simple graphs through
-`RelMap adj ![x, y]`. These lemmas are the interface for verifying the axioms in a concrete
-structure: Mathlib's universe of sets `ZFSet`, a transitive set with its inherited membership, a
-generic extension, or a quotient of a Boolean-valued model.
+terms of the interpretation $`\operatorname{RelMap}(\operatorname{mem}, [x, y])` of membership, in
+the way Mathlib's
+{name (scope := "Mathlib.ModelTheory.Graph")}`FirstOrder.Language.Theory.simpleGraph_model_iff`
+characterizes models of the theory of simple graphs through
+$`\operatorname{RelMap}(\operatorname{adj}, [x, y])`. These lemmas are the interface for verifying
+the axioms in a concrete structure: Mathlib's universe of sets
+{name (scope := "Mathlib.SetTheory.ZFC.Basic")}`ZFSet`, a transitive set with its inherited
+membership, a generic extension, or a quotient of a Boolean-valued model.
 
 The axioms follow Kunen's formulation. Pairing, Union and Power Set assert the existence of a set
 containing the required elements, rather than consisting exactly of them; Infinity asserts a set
-containing an empty set and closed under the successor operation `y ↦ y ∪ {y}`; Replacement asserts
-that the image of a set under a definable function on it is contained in a set. Choice is stated in
-Zermelo's form, which needs no ordered pairs: every set of nonempty pairwise disjoint sets has a
-set meeting each of them in exactly one element. Over the remaining axioms, which include
-Separation, these formulations are equivalent to the stronger ones.
+containing an empty set and closed under the successor operation $`y \mapsto y \cup \{y\}`;
+Replacement asserts that the image of a set under a definable function on it is contained in a set.
+Choice is stated in Zermelo's form, which needs no ordered pairs: every set of nonempty pairwise
+disjoint sets has a set meeting each of them in exactly one element. Over the remaining axioms,
+which include Separation, these formulations are equivalent to the stronger ones.
 
 In the schemas, a formula has its parameters as free variables of a finite type $`\alpha`, besides
 its distinguished free variables indexed by {lean}`Fin 1` or {lean}`Fin 2`. The schema instance
@@ -100,26 +103,28 @@ namespace set
 variable {α : Type*}
 
 /-- The Axiom of Extensionality: two sets with the same elements are equal,
-`∀ x y, (∀ z, z ∈ x ↔ z ∈ y) → x = y`. -/
+$`\forall x\, y, (\forall z, z \in x \leftrightarrow z \in y) \to x = y`. -/
 def extensionality : Language.set.Sentence :=
   ∀' ∀' ((∀' (mem.boundedFormula₂ &2 &0 ⇔ mem.boundedFormula₂ &2 &1)) ⟹ (&0 =' &1))
 
-/-- The Empty Set Axiom: some set has no elements, `∃ x, ∀ y, y ∉ x`. -/
+/-- The Empty Set Axiom: some set has no elements, $`\exists x, \forall y, y \notin x`. -/
 def emptySet : Language.set.Sentence :=
   ∃' ∀' ∼(mem.boundedFormula₂ &1 &0)
 
-/-- The Axiom of Pairing: any two sets belong to a common set, `∀ x y, ∃ z, x ∈ z ∧ y ∈ z`. -/
+/-- The Axiom of Pairing: any two sets belong to a common set,
+$`\forall x\, y, \exists z, x \in z \land y \in z`. -/
 def pairing : Language.set.Sentence :=
   ∀' ∀' ∃' (mem.boundedFormula₂ &0 &2 ⊓ mem.boundedFormula₂ &1 &2)
 
 /-- The Axiom of Union: the elements of the elements of a set $`F` belong to a common set,
-`∀ F, ∃ A, ∀ Y x, x ∈ Y → Y ∈ F → x ∈ A`. -/
+$`\forall F, \exists A, \forall Y\, x, x \in Y \to Y \in F \to x \in A`. -/
 def union : Language.set.Sentence :=
   ∀' ∃' ∀' ∀' ((mem.boundedFormula₂ &3 &2 ⊓ mem.boundedFormula₂ &2 &0) ⟹
     mem.boundedFormula₂ &3 &1)
 
 /-- The Power Set Axiom: the subsets of a set $`x` belong to a common set,
-`∀ x, ∃ y, ∀ z, z ⊆ x → z ∈ y`, where $`z \subseteq x` abbreviates `∀ u, u ∈ z → u ∈ x`. -/
+$`\forall x, \exists y, \forall z, z \subseteq x \to z \in y`, where $`z \subseteq x` abbreviates
+$`\forall u, u \in z \to u \in x`. -/
 def powerSet : Language.set.Sentence :=
   ∀' ∃' ∀' ((∀' (mem.boundedFormula₂ &3 &2 ⟹ mem.boundedFormula₂ &3 &0)) ⟹
     mem.boundedFormula₂ &2 &1)
@@ -132,7 +137,8 @@ def infinity : Language.set.Sentence :=
       ∀' (mem.boundedFormula₂ &3 &2 ⇔ (mem.boundedFormula₂ &3 &1 ⊔ &3 =' &1)))))
 
 /-- The Axiom of Foundation: every nonempty set $`x` has an element $`y` disjoint from $`x`,
-`∀ x, (∃ y, y ∈ x) → ∃ y, y ∈ x ∧ ∀ z, z ∈ y → z ∉ x`. -/
+$`\forall x, (\exists y, y \in x) \to \exists y, y \in x \land \forall z, z \in y \to z \notin x`.
+-/
 def foundation : Language.set.Sentence :=
   ∀' ((∃' mem.boundedFormula₂ &1 &0) ⟹
     ∃' (mem.boundedFormula₂ &1 &0 ⊓ ∀' (mem.boundedFormula₂ &2 &1 ⟹ ∼(mem.boundedFormula₂ &2 &0))))
@@ -149,7 +155,7 @@ def choice : Language.set.Sentence :=
 /-- The instance of the Separation schema for a formula {lean}`φ` with parameters {lean}`α` and one
 distinguished variable $`x`: for all values of the parameters and every set $`z`, some set $`y`
 consists of the elements $`x` of $`z` satisfying {lean}`φ`,
-`∀ z, ∃ y, ∀ x, x ∈ y ↔ x ∈ z ∧ φ(x)`. -/
+$`\forall z, \exists y, \forall x, x \in y \leftrightarrow x \in z \land \varphi(x)`. -/
 def separation [Finite α] (φ : Language.set.Formula (α ⊕ Fin 1)) : Language.set.Sentence :=
   Formula.iAlls α <| Formula.relabel Sum.inr <|
     ∀' ∃' ∀' (mem.boundedFormula₂ &2 &1 ⇔
@@ -159,7 +165,8 @@ def separation [Finite α] (φ : Language.set.Formula (α ⊕ Fin 1)) : Language
 distinguished variables $`x` and $`y`: for all values of the parameters and every set $`A`, if
 {lean}`φ` defines a function on $`A`, so that each $`x \in A` has exactly one $`y` with
 $`\varphi(x, y)`, then its values belong to a common set $`B`,
-`∀ A, (∀ x, x ∈ A → ∃! y, φ(x, y)) → ∃ B, ∀ x, x ∈ A → ∃ y, y ∈ B ∧ φ(x, y)`. -/
+$`\forall A, (\forall x, x \in A \to \exists! y, \varphi(x, y)) \to \exists B, \forall x, x \in A \to \exists y, y \in B \land \varphi(x, y)`.
+-/
 def replacement [Finite α] (φ : Language.set.Formula (α ⊕ Fin 2)) : Language.set.Sentence :=
   Formula.iAlls α <| Formula.relabel Sum.inr <|
     ∀' ((∀' (mem.boundedFormula₂ &1 &0 ⟹

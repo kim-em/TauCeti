@@ -13,39 +13,46 @@ public import TauCeti.NumberTheory.Chebyshev.PowerTail
 import TauCeti.NumberTheory.Chebyshev.WeightedAbelSummation
 import TauCeti.NumberTheory.Chebyshev.Integrability
 import TauCeti.NumberTheory.PrimeCounting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prime tails from Chebyshev's bounds
 
 Partial summation and Chebyshev's elementary bound give an absolute tail estimate
-for the convergent series with prime terms `log p / p²`. We use `Nat.primesLE`
+for the convergent series with prime terms $`\log p / p^2`. We use {name}`Nat.primesLE`
 for finite sums and prime-filtered natural-number sums for infinite tails.
 Both strict and inclusive lower cutoffs are available; in particular the inclusive
-tail at `2` contains the prime `2`.
+tail at $`2` contains the prime $`2`.
 
-The argument is the usual Stieltjes integration by parts against `t⁻²`:
-`θ(t) ≤ (log 4) t` gives a tail bounded by `2 log 4 / y`. Dividing by `log 2` then bounds the
-unweighted reciprocal-square prime tail `∑_{p > y} 1 / p²` by `4 / y`.
+The argument is the usual Stieltjes integration by parts against $`t^{-2}`:
+$`\theta(t) \le (\log 4) t` gives a tail bounded by $`2 \log 4 / y`. Dividing by $`\log 2` then
+bounds the unweighted reciprocal-square prime tail $`\sum_{p > y} 1 / p^2` by $`4 / y`.
 
 The second half keeps the logarithm in the unweighted tails. Chebyshev's bound
-`π(x) ≤ (2 log 4 + 2) x / log x` for every `x > 1` (`primeCounting_floor_le`) and partial
-summation against `t ^ (-s)` (`sum_primesLE_rpow_neg_eq`) bound the sum of `p ^ (-s)` over primes
-`y < p ≤ b` by `s / (s - 1) · (2 log 4 + 2) · y ^ (1 - s) / log y`, for real `s > 1` and `y > 1`
-(`sum_primesLE_rpow_neg_le`); the whole tail, with the sharper constant `s log 4 / (s - 1)`, is
-`tsum_prime_rpow_neg_gt_le`. For an integer exponent `k ≥ 2` the constant
-`s / (s - 1)` is at most `2`, so `∑_{y < p ≤ b} 1 / p ^ k ≤ 2 (2 log 4 + 2) / (y ^ (k - 1) log y)`
-uniformly in `k` (`sum_primesLE_inv_pow_le`). Compared with the elementary bound
-`∑_{p > y} 1 / p² ≤ 4 / y`, these save the factor `log y`, which is what the large-prime parts
-of geometric sieves need.
+$`\pi(x) \le (2 \log 4 + 2) x / \log x` for every $`x > 1`
+({name (full := TauCeti.primeCounting_floor_le)}`primeCounting_floor_le`) and partial summation
+against $`t^{-s}` ({forward (full := TauCeti.sum_primesLE_rpow_neg_eq)}`sum_primesLE_rpow_neg_eq`)
+bound the sum of $`p^{-s}` over primes $`y < p \le b` by
+$`s / (s - 1) \cdot (2 \log 4 + 2) \cdot y^{1 - s} / \log y`, for real $`s > 1` and $`y > 1`
+({forward (full := TauCeti.sum_primesLE_rpow_neg_le)}`sum_primesLE_rpow_neg_le`); the whole tail,
+with the sharper constant $`s \log 4 / (s - 1)`, is
+{name (full := TauCeti.tsum_prime_rpow_neg_gt_le)}`tsum_prime_rpow_neg_gt_le`. For an integer
+exponent $`k \ge 2` the constant $`s / (s - 1)` is at most $`2`, so
+$`\sum_{y < p \le b} 1 / p^k \le 2 (2 \log 4 + 2) / (y^{k - 1} \log y)` uniformly in $`k`
+({forward (full := TauCeti.sum_primesLE_inv_pow_le)}`sum_primesLE_inv_pow_le`). Compared with the
+elementary bound $`\sum_{p > y} 1 / p^2 \le 4 / y`, these save the factor $`\log y`, which is what
+the large-prime parts of geometric sieves need.
 
 ## References
 
 * M. Bhargava and A. Shankar, *Binary quartic forms having bounded invariants, and the
   boundedness of the average rank of elliptic curves*, Ann. of Math. 181 (2015), proof of
-  Theorem 2.20, where the prime count and the tail of `1 / p²` with its logarithm are used.
+  Theorem 2.20, where the prime count and the tail of $`1 / p^2` with its logarithm are used.
 * M. Bhargava, *The geometric sieve and the density of squarefree values of invariant
   polynomials*, arXiv:1402.0031, proof of Theorem 3.3, display (16), where the tail of
-  `1 / p ^ k` is used.
+  $`1 / p^k` is used.
 -/
 
 public section
@@ -74,7 +81,7 @@ private theorem intervalIntegrable_two_div_cube {a b : ℝ} (ha : 0 < a) (hab : 
     (intervalIntegral.intervalIntegrable_zpow (n := -3)
       (Or.inr (Set.notMem_uIcc_of_lt ha (ha.trans_le hab)))).const_mul (2 : ℝ)
 
-/-- Partial summation for the logarithmic prime sum on `(a, b]`. -/
+/-- Partial summation for the logarithmic prime sum on $`(a, b]`. -/
 theorem sum_primesLE_log_div_sq_eq {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
     ∑ p ∈ (Nat.primesLE ⌊b⌋₊).filter (fun p : ℕ ↦ a < (p : ℝ)),
         Real.log p / (p : ℝ) ^ 2 =
@@ -127,8 +134,8 @@ private theorem integral_two_mul_theta_div_cube_le {a b : ℝ}
       norm_num
       ring
 
-/-- For `a > 0`, the sum of `log p / p²` over primes `a < p ≤ b` is at most
-`2 log 4 / a`. -/
+/-- For $`a > 0`, the sum of $`\log p / p^2` over primes $`a < p \le b` is at most
+{lean}`2 * Real.log 4 / a`. -/
 theorem sum_primesLE_log_div_sq_le {a b : ℝ} (ha : 0 < a) :
     ∑ p ∈ (Nat.primesLE ⌊b⌋₊).filter (fun p : ℕ ↦ a < (p : ℝ)),
         Real.log p / (p : ℝ) ^ 2 ≤ 2 * Real.log 4 / a := by
@@ -153,8 +160,8 @@ theorem sum_primesLE_log_div_sq_le {a b : ℝ} (ha : 0 < a) :
   · rw [filter_primesLE_floor_gt_eq_empty hab, sum_empty]
     positivity
 
-/-- For `y > 0`, the sum of `log p / p²` over any finite set of primes `p ≥ y`
-is at most `2 log 4 / y`. -/
+/-- For $`y > 0`, the sum of $`\log p / p^2` over any finite set of primes $`p \ge y`
+is at most $`2 \log 4 / y`. -/
 theorem sum_log_div_sq_le_of_prime {s : Finset ℕ} {y : ℝ} (hy : 0 < y)
     (hs : ∀ p ∈ s, p.Prime) (hys : ∀ p ∈ s, y ≤ (p : ℝ)) :
     ∑ p ∈ s, Real.log p / (p : ℝ) ^ 2 ≤ 2 * Real.log 4 / y := by
@@ -174,7 +181,7 @@ theorem sum_log_div_sq_le_of_prime {s : Finset ℕ} {y : ℝ} (hy : 0 < y)
   filter_upwards [Ioo_mem_nhdsLT hy] with a ha
   exact hstrict a ha.1 ha.2
 
-/-- The prime-supported series with terms `log p / p²` is summable. -/
+/-- The prime-supported series with terms $`\log p / p^2` is summable. -/
 theorem summable_prime_log_div_sq :
     Summable (fun n : ℕ ↦ if n.Prime then Real.log n / (n : ℝ) ^ 2 else 0) := by
   apply summable_of_sum_le (c := Real.log 4)
@@ -188,7 +195,7 @@ theorem summable_prime_log_div_sq :
         exact_mod_cast (mem_filter.mp hp).2.two_le) using 1
     norm_num
 
-/-- The series with terms `log p / p²` over primes satisfying a decidable predicate `P`
+/-- The series with terms $`\log p / p^2` over primes satisfying a decidable predicate {lean}`P`
 is summable. -/
 theorem summable_prime_log_div_sq_of_pred (P : ℕ → Prop) [DecidablePred P] :
     Summable (fun n : ℕ ↦ if n.Prime ∧ P n then Real.log n / (n : ℝ) ^ 2 else 0) := by
@@ -196,18 +203,18 @@ theorem summable_prime_log_div_sq_of_pred (P : ℕ → Prop) [DecidablePred P] :
   simp only [Set.indicator_apply, Set.mem_ofPred_eq]
   split_ifs <;> tauto
 
-/-- The series with terms `log p / p²` over primes `p ≥ y` is summable. -/
+/-- The series with terms $`\log p / p^2` over primes $`p \ge y` is summable. -/
 theorem summable_prime_log_div_sq_ge (y : ℝ) :
     Summable (fun n : ℕ ↦ if n.Prime ∧ y ≤ (n : ℝ) then Real.log n / (n : ℝ) ^ 2 else 0) :=
   summable_prime_log_div_sq_of_pred (fun n ↦ y ≤ (n : ℝ))
 
-/-- The series with terms `log p / p²` over primes `p > y` is summable. -/
+/-- The series with terms $`\log p / p^2` over primes $`p > y` is summable. -/
 theorem summable_prime_log_div_sq_gt (y : ℝ) :
     Summable (fun n : ℕ ↦ if n.Prime ∧ y < (n : ℝ) then Real.log n / (n : ℝ) ^ 2 else 0) :=
   summable_prime_log_div_sq_of_pred (fun n ↦ y < (n : ℝ))
 
-/-- For `y > 0`, the sum of `log p / p²` over primes `p ≥ y` is at most
-`2 log 4 / y`, including a prime at the lower endpoint. -/
+/-- For $`y > 0`, the sum of $`\log p / p^2` over primes $`p \ge y` is at most
+$`2 \log 4 / y`, including a prime at the lower endpoint. -/
 theorem tsum_prime_log_div_sq_ge_le {y : ℝ} (hy : 0 < y) :
     (∑' n : ℕ, if n.Prime ∧ y ≤ (n : ℝ) then Real.log n / (n : ℝ) ^ 2 else 0) ≤
       2 * Real.log 4 / y := by
@@ -219,8 +226,8 @@ theorem tsum_prime_log_div_sq_ge_le {y : ℝ} (hy : 0 < y) :
     exact sum_log_div_sq_le_of_prime hy
       (fun p hp ↦ (mem_filter.mp hp).2.1) (fun p hp ↦ (mem_filter.mp hp).2.2)
 
-/-- For `y > 0`, the sum of `log p / p²` over primes `p > y` is at most
-`2 log 4 / y`. -/
+/-- For $`y > 0`, the sum of $`\log p / p^2` over primes $`p > y` is at most
+$`2 \log 4 / y`. -/
 theorem tsum_prime_log_div_sq_gt_le {y : ℝ} (hy : 0 < y) :
     (∑' n : ℕ, if n.Prime ∧ y < (n : ℝ) then Real.log n / (n : ℝ) ^ 2 else 0) ≤
       2 * Real.log 4 / y := by
@@ -244,7 +251,7 @@ theorem tsum_prime_log_div_sq_ge_eq {p : ℕ} (hp : p.Prime) :
   intro n
   split_ifs <;> simp_all <;> grind
 
-/-- Removing `(a, b]` from a strict tail leaves the strict tail at `b`.
+/-- Removing $`(a, b]` from a strict tail leaves the strict tail at {lean}`b`.
 The upper endpoint occurs only in the finite interval sum. -/
 theorem sum_primesLE_log_div_sq_add_tsum_gt {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) :
     (∑ p ∈ (Nat.primesLE ⌊b⌋₊).filter (fun p : ℕ ↦ a < (p : ℝ)),
@@ -282,13 +289,13 @@ private theorem prime_inv_sq_gt_le_mul_log_div_sq (y : ℝ) (n : ℕ) :
       _ = (Real.log 2)⁻¹ * (Real.log n / (n : ℝ) ^ 2) := by ring
   · simp
 
-/-- The series with terms `1 / p²` over primes `p > y` is summable. -/
+/-- The series with terms $`1 / p^2` over primes $`p > y` is summable. -/
 theorem summable_prime_inv_sq_gt (y : ℝ) :
     Summable (fun n : ℕ ↦ if n.Prime ∧ y < (n : ℝ) then ((n : ℝ) ^ 2)⁻¹ else 0) :=
   ((summable_prime_log_div_sq_gt y).mul_left (Real.log 2)⁻¹).of_nonneg_of_le
     (fun n ↦ by split_ifs <;> positivity) (prime_inv_sq_gt_le_mul_log_div_sq y)
 
-/-- For `y > 0`, the sum of `1 / p²` over primes `p > y` is at most `4 / y`. -/
+/-- For $`y > 0`, the sum of $`1 / p^2` over primes $`p > y` is at most $`4 / y`. -/
 theorem tsum_prime_inv_sq_gt_le {y : ℝ} (hy : 0 < y) :
     (∑' n : ℕ, if n.Prime ∧ y < (n : ℝ) then ((n : ℝ) ^ 2)⁻¹ else 0) ≤ 4 / y := by
   have hlog2 : 0 < Real.log 2 := Real.log_pos one_lt_two
@@ -310,9 +317,9 @@ theorem tsum_prime_inv_sq_gt_le {y : ℝ} (hy : 0 < y) :
         field_simp [hlog2.ne']
         ring
 
-/-! ### Chebyshev's bound for `π(x)` and prime tails of `p ^ (-s)` -/
+/-! ### Chebyshev's bound for $`\pi(x)` and prime tails of $`p^{-s}` -/
 
-/-- Partial summation for the sum of `p ^ (-s)` over primes `a < p ≤ b`, against the
+/-- Partial summation for the sum of $`p^{-s}` over primes $`a < p \le b`, against the
 prime-counting function. -/
 theorem sum_primesLE_rpow_neg_eq (s : ℝ) {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
     ∑ p ∈ (Nat.primesLE ⌊b⌋₊).filter (fun p : ℕ ↦ a < (p : ℝ)), (p : ℝ) ^ (-s) =
@@ -390,8 +397,8 @@ private theorem integral_rpow_sub_one_mul_primeCounting_le {s a b : ℝ} (hs : 1
         rw [div_eq_div_iff (by linarith) (by linarith)]
         ring
 
-/-- For `s > 1` and `a > 1`, the sum of `p ^ (-s)` over primes `a < p ≤ b` is at most
-`s / (s - 1) · (2 log 4 + 2) · a ^ (1 - s) / log a`, uniformly in `b`. -/
+/-- For $`s > 1` and $`a > 1`, the sum of $`p^{-s}` over primes $`a < p \le b` is at most
+$`s / (s - 1) \cdot (2 \log 4 + 2) \cdot a^{1 - s} / \log a`, uniformly in {lean}`b`. -/
 theorem sum_primesLE_rpow_neg_le {s a : ℝ} (hs : 1 < s) (ha : 1 < a) (b : ℝ) :
     ∑ p ∈ (Nat.primesLE ⌊b⌋₊).filter (fun p : ℕ ↦ a < (p : ℝ)), (p : ℝ) ^ (-s) ≤
       s / (s - 1) * (2 * Real.log 4 + 2) * a ^ (1 - s) / Real.log a := by
@@ -427,15 +434,15 @@ theorem sum_primesLE_rpow_neg_le {s a : ℝ} (hs : 1 < s) (ha : 1 < a) (b : ℝ)
     rw [filter_primesLE_floor_gt_eq_empty hab, sum_empty]
     positivity
 
-/-- For `s > 1`, the series with terms `p ^ (-s)` over primes `p > y` is summable. -/
+/-- For $`s > 1`, the series with terms $`p^{-s}` over primes $`p > y` is summable. -/
 theorem summable_prime_rpow_neg_gt {s : ℝ} (hs : 1 < s) (y : ℝ) :
     Summable (fun n : ℕ ↦ if n.Prime ∧ y < (n : ℝ) then (n : ℝ) ^ (-s) else 0) :=
   (Real.summable_nat_rpow.mpr (neg_lt_neg hs)).of_nonneg_of_le
     (fun n ↦ by split_ifs <;> positivity) (fun n ↦ by split_ifs <;> simp [Real.rpow_nonneg])
 
-/-- For an integer exponent `k ≥ 2` and `a > 1`, the sum of `1 / p ^ k` over primes
-`a < p ≤ b` is at most `2 (2 log 4 + 2) / (a ^ (k - 1) log a)`, with a constant independent of
-`k`, `a` and `b`. -/
+/-- For an integer exponent $`k \ge 2` and $`a > 1`, the sum of $`1 / p^k` over primes
+$`a < p \le b` is at most $`2 (2 \log 4 + 2) / (a^{k - 1} \log a)`, with a constant independent of
+{lean}`k`, {lean}`a` and {lean}`b`. -/
 theorem sum_primesLE_inv_pow_le {k : ℕ} (hk : 2 ≤ k) {a : ℝ} (ha : 1 < a) (b : ℝ) :
     ∑ p ∈ (Nat.primesLE ⌊b⌋₊).filter (fun p : ℕ ↦ a < (p : ℝ)), ((p : ℝ) ^ k)⁻¹ ≤
       2 * (2 * Real.log 4 + 2) / (a ^ (k - 1) * Real.log a) := by

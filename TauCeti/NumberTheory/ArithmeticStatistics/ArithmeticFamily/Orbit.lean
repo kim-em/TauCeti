@@ -9,19 +9,23 @@ public import TauCeti.NumberTheory.ArithmeticStatistics.ArithmeticFamily.Density
 public import TauCeti.GroupTheory.GroupAction.Orbit.Card
 public import TauCeti.GroupTheory.GroupAction.Orbit.Mass
 public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilizer-weighted counts in arithmetic families
 
-Given a Northcott height on an orbit space, `ArithmeticFamily.weightedOrbitCount` sums
-reciprocal stabilizer orders at an inclusive height cutoff. For a finite acting group
-this is the number of representatives below the cutoff divided by the order of the group.
+Given a Northcott height on an orbit space,
+{forward (full := TauCeti.ArithmeticFamily.weightedOrbitCount)}`ArithmeticFamily.weightedOrbitCount`
+sums reciprocal stabilizer orders at an inclusive height cutoff. For a finite acting group this is
+the number of representatives below the cutoff divided by the order of the group.
 
 For any acting group, the difference between the ordinary and weighted counts lies
 between half and all of the number of orbits with nontrivial stabilizer. Consequently
 the counts are asymptotically equivalent exactly when those exceptional orbits have
 relative density zero. In applying this criterion to binary quartics one uses projective
-stabilizers, since the scalar matrices `±1` already fix every integral quartic.
+stabilizers, since the scalar matrices $`\pm1` already fix every integral quartic.
 
 ## References
 
@@ -39,7 +43,7 @@ namespace TauCeti.ArithmeticFamily
 variable {G V : Type*} [Group G] [MulAction G V]
   (F : ArithmeticFamily (orbitRel.Quotient G V)) (S : Set (orbitRel.Quotient G V))
 
-/-- Count orbits in `S` of height at most `X`, weighting each by the reciprocal of its
+/-- Count orbits in {lean}`S` of height at most {lean}`X`, weighting each by the reciprocal of its
 stabilizer order. Infinite stabilizers contribute zero. -/
 noncomputable def weightedOrbitCount (X : ℝ) : ℝ :=
   F.weightedCount (S.indicator stabilizerWeight) X
@@ -48,7 +52,7 @@ theorem weightedOrbitCount_def (X : ℝ) :
     F.weightedOrbitCount S X = F.weightedCount (S.indicator stabilizerWeight) X :=
   (rfl)
 
-/-- The weighted count is the sum of the orbit weights on the bounded part of `S`. -/
+/-- The weighted count is the sum of the orbit weights on the bounded part of {lean}`S`. -/
 theorem weightedOrbitCount_apply [DecidablePred (· ∈ S)] (X : ℝ) :
     F.weightedOrbitCount S X =
       ∑ q ∈ (F.heightLE X).filter (· ∈ S), q.stabilizerWeight := by
@@ -98,7 +102,7 @@ theorem count_comap_orbitRel_mk [Finite G] (X : ℝ) :
   · simp only [Set.indicator_of_notMem hq, Nat.cast_zero, mul_zero]
 
 /-- Only exceptional orbits contribute to the discrepancy between the counts, with
-contribution `1 - 1/r` at a finite stabilizer of order `r > 1` and `1` at an infinite one. -/
+contribution $`1 - 1/r` at a finite stabilizer of order $`r > 1` and $`1` at an infinite one. -/
 theorem count_sub_weightedOrbitCount_eq_sum [DecidablePred (· ∈ S)] (X : ℝ) :
     F.count S X - F.weightedOrbitCount S X =
       ∑ q ∈ (F.heightLE X).filter (fun q ↦ cardStabilizerOnOrbit q ≠ 1 ∧ q ∈ S),
@@ -170,7 +174,7 @@ theorem weightedOrbitCount_sub_count_isTheta (l : Filter ℝ) :
     linarith [F.half_count_le_count_sub_weightedOrbitCount S X]
 
 /-- The weighted and unweighted orbit counts are asymptotically equivalent exactly
-when the orbits with nontrivial stabilizer have relative density zero in `S`.
+when the orbits with nontrivial stabilizer have relative density zero in {lean}`S`.
 This includes the empty subfamily, for which both counts vanish identically. -/
 theorem weightedOrbitCount_isEquivalent_count_iff :
     F.weightedOrbitCount S ~[atTop] (fun X ↦ (F.count S X : ℝ)) ↔

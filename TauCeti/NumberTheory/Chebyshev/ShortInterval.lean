@@ -7,23 +7,26 @@ module
 
 public import Mathlib.NumberTheory.Chebyshev
 import TauCeti.NumberTheory.PrimeCounting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chebyshev's functions on a short interval
 
-For real `x` and `y ≥ 0`, the mass `θ(x + y) - θ(x)` of the primes in `(x, x + y]` is at most
-`log (x + y)` times their number `π(x + y) - π(x)`, and the von Mangoldt mass `ψ(x + y) - ψ(x)`
-is at most this bound for the primes plus the contribution
-`ψ(x + y) - θ(x + y) = O(√(x + y))` of the proper prime powers up to `x + y`. These reduce an
-upper bound for `ψ` or `θ` on an interval to a count of its primes.
+For real $`x` and $`y \ge 0`, the mass $`\theta(x + y) - \theta(x)` of the primes in $`(x, x + y]`
+is at most $`\log (x + y)` times their number $`\pi(x + y) - \pi(x)`, and the von Mangoldt mass
+$`\psi(x + y) - \psi(x)` is at most this bound for the primes plus the contribution
+$`\psi(x + y) - \theta(x + y) = O(\sqrt{x + y})` of the proper prime powers up to $`x + y`. These
+reduce an upper bound for $`\psi` or $`\theta` on an interval to a count of its primes.
 
 ## Main results
 
-* `Chebyshev.theta_add_sub_theta_le_log_mul`:
-  `θ(x + y) - θ(x) ≤ log (x + y) (π(x + y) - π(x))` for `y ≥ 0`.
-* `Chebyshev.exists_psi_add_sub_psi_le`:
-  `ψ(x + y) - ψ(x) ≤ log (x + y) (π(x + y) - π(x)) + C √(x + y)` for `y ≥ 0`, with an absolute
-  constant `C`.
+* {forward}`Chebyshev.theta_add_sub_theta_le_log_mul`:
+  $`\theta(x + y) - \theta(x) \le \log (x + y) (\pi(x + y) - \pi(x))` for $`y \ge 0`.
+* {forward}`Chebyshev.exists_psi_add_sub_psi_le`:
+  $`\psi(x + y) - \psi(x) \le \log (x + y) (\pi(x + y) - \pi(x)) + C \sqrt{x + y}` for $`y \ge 0`,
+  with an absolute constant $`C`.
 -/
 
 public section
@@ -33,8 +36,9 @@ open scoped Chebyshev
 
 namespace Chebyshev
 
-/-- For `y ≥ 0`, the sum of `log p` over the primes in `(x, x + y]` is at most `log (x + y)` times
-their number: `θ(x + y) - θ(x) ≤ log (x + y) (π(x + y) - π(x))`. -/
+/-- For $`y \ge 0`, the sum of $`\log p` over the primes in $`(x, x + y]` is at most
+{lean}`log (x + y)` times their number:
+$`\theta(x + y) - \theta(x) \le \log (x + y) (\pi(x + y) - \pi(x))`. -/
 theorem theta_add_sub_theta_le_log_mul (x : ℝ) {y : ℝ} (hy : 0 ≤ y) :
     θ (x + y) - θ x ≤
       log (x + y) * ((Nat.primeCounting ⌊x + y⌋₊ : ℝ) - Nat.primeCounting ⌊x⌋₊) := by
@@ -52,9 +56,9 @@ theorem theta_add_sub_theta_le_log_mul (x : ℝ) {y : ℝ} (hy : 0 ≤ y) :
     _ = log (x + y) * #((Nat.primesLE ⌊x + y⌋₊).filter fun p : ℕ ↦ x < (p : ℝ)) := by
         rw [sum_const, nsmul_eq_mul, mul_comm]
 
-/-- **The von Mangoldt mass of an interval.** There is an absolute constant `C ≥ 0` such that for
-every real `x` and every `y ≥ 0`,
-`ψ(x + y) - ψ(x) ≤ log (x + y) (π(x + y) - π(x)) + C √(x + y)`. -/
+/-- *The von Mangoldt mass of an interval.* There is an absolute constant $`C \ge 0` such that for
+every real $`x` and every $`y \ge 0`,
+$`\psi(x + y) - \psi(x) \le \log (x + y) (\pi(x + y) - \pi(x)) + C \sqrt{x + y}`. -/
 theorem exists_psi_add_sub_psi_le :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ x y : ℝ, 0 ≤ y →
       ψ (x + y) - ψ x ≤

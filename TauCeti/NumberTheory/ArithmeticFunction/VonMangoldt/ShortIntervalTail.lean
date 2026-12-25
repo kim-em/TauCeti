@@ -9,13 +9,15 @@ public import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
 import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.Order.Interval.Finset.Nat
 
+set_option doc.verso true
+
 /-!
 # Von Mangoldt sums of capped excesses beyond a cutoff
 
-A cap of at least `w` makes the excess `max (a / n - cap n) 0` vanish beyond `X` when
-`a ≤ w * X`. If `a` is increased by a relative amount at most `θ`, the new terms are
-supported on an interval of length at most `X * θ` and each excess is at most
-`w * θ`. The resulting bound keeps both the quadratic cost and the integer rounding term.
+A cap of at least $`w` makes the excess $`\max(a / n - \operatorname{cap}(n), 0)` vanish beyond $`X`
+when $`a \le w \cdot X`. If $`a` is increased by a relative amount at most $`\theta`, the new terms
+are supported on an interval of length at most $`X \cdot \theta` and each excess is at most
+$`w \cdot \theta`. The resulting bound keeps both the quadratic cost and the integer rounding term.
 -/
 
 public section
@@ -25,9 +27,9 @@ open scoped BigOperators
 
 namespace Finset
 
-/-- A von Mangoldt sum of capped excesses `max (a / n - cap n) 0` beyond `X`, where `a`
-exceeds `w * X` by at most a relative amount `θ`. The caps may vary with the summation
-index. -/
+/-- A von Mangoldt sum of capped excesses $`\max(a / n - \operatorname{cap}(n), 0)` beyond
+{lean}`X`, where {lean}`a` exceeds $`w \cdot X` by at most a relative amount {lean}`θ`. The caps may
+vary with the summation index. -/
 theorem sum_vonMangoldt_mul_max_div_sub_zero_tail_le (s : Finset ℕ) (cap : ℕ → ℝ) {X w a θ : ℝ}
     (hw : 0 ≤ w) (hθ : 0 ≤ θ) (ha : a ≤ w * (X * (1 + θ)))
     (hs : ∀ n ∈ s, X < (n : ℝ)) (hc : ∀ n ∈ s, w ≤ cap n) :

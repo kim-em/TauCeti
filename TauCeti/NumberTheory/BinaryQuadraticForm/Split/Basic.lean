@@ -11,28 +11,31 @@ public import Mathlib.GroupTheory.GroupAction.Quotient
 import TauCeti.RingTheory.NormTrace.Prod
 import Mathlib.RingTheory.Norm.Basic
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal split proper class at discriminant one
 
-The principal form is `xy`, the norm of the full integer product order. An integral
-form of discriminant one has a primitive isotropic vector. Completing it to an oriented
-basis, then using a unipotent change and possibly `S`, puts the form in this normal form.
-Thus all such forms have one proper class under the existing left `SL(2, ℤ)` action.
+The principal form is $`xy`, the norm of the full integer product order. An integral form of
+discriminant one has a primitive isotropic vector. Completing it to an oriented basis, then using a
+unipotent change and possibly $`S`, puts the form in this normal form. Thus all such forms have one
+proper class under the existing left $`\operatorname{SL}(2, \mathbb{Z})` action.
 
 The order and its norm are the existing split product order. The proof is elementary
 and does not use a field ideal-class carrier.
 
 ## Main results
 
-* `exists_isCoprime_eval_eq_zero_of_discrim_eq_sq` gives a primitive isotropic vector
-  for every square discriminant.
-* `exists_smul_a_eq_zero_of_discrim_eq_sq` moves it to a zero leading coefficient by a
-  proper change of variables.
+* {forward (full := TauCeti.BinaryQuadraticForm.exists_isCoprime_eval_eq_zero_of_discrim_eq_sq)}`exists_isCoprime_eval_eq_zero_of_discrim_eq_sq`
+  gives a primitive isotropic vector for every square discriminant.
+* {forward (full := TauCeti.BinaryQuadraticForm.exists_smul_a_eq_zero_of_discrim_eq_sq)}`exists_smul_a_eq_zero_of_discrim_eq_sq`
+  moves it to a zero leading coefficient by a proper change of variables.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7 (proper-equivalence conventions).
+* D. A. Cox, _Primes of the Form x² + ny²_, §7 (proper-equivalence conventions).
 -/
 
 public section
@@ -41,10 +44,10 @@ open scoped MatrixGroups
 
 namespace TauCeti.BinaryQuadraticForm
 
-/-- The principal form of the integer product order, `xy`. -/
+/-- The principal form of the integer product order, $`xy`. -/
 def splitPrincipalForm : BinaryQuadraticForm ℤ := ⟨0, 1, 0⟩
 
-/-- The principal split form has coefficients `(0, 1, 0)`. -/
+/-- The principal split form has coefficients $`(0, 1, 0)`. -/
 theorem splitPrincipalForm_def : splitPrincipalForm = ⟨0, 1, 0⟩ := by
   rfl
 

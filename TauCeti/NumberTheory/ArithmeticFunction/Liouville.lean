@@ -10,35 +10,42 @@ public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 public import TauCeti.NumberTheory.ArithmeticFunction.DilateSq
 import Mathlib.Algebra.Ring.GeomSum
 import TauCeti.Data.Nat.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Liouville function, the squares and the Möbius function
 
-Write `λ` for the Liouville function, `1_□ = ζ_□` for the indicator of the positive squares and
-`μ_□` for the dilation of the Möbius function by squares (`ArithmeticFunction.dilateSq`). This file
-proves the three convolution identities
+Write $`\lambda` for the Liouville function, $`1_\square = \zeta_\square` for the indicator of the
+positive squares and $`\mu_\square` for the dilation of the Möbius function by squares
+({name}`ArithmeticFunction.dilateSq`). This file proves the three convolution identities
 
-* `λ * ζ = 1_□`, that is `∑_{d ∣ n} λ(d) = 1` if `n ≥ 1` is a square and `0` otherwise;
-* `λ = μ * 1_□`, that is `λ(n) = ∑_{d² ∣ n} μ(n / d²)`;
-* `μ = λ * μ_□`, that is `μ(n) = ∑_{d² ∣ n} μ(d) λ(n / d²)`.
+* $`\lambda * \zeta = 1_\square`, that is $`\sum_{d \mid n} \lambda(d) = 1` if $`n \ge 1` is a
+  square and $`0` otherwise;
+* $`\lambda = \mu * 1_\square`, that is $`\lambda(n) = \sum_{d^2 \mid n} \mu(n / d^2)`;
+* $`\mu = \lambda * \mu_\square`, that is $`\mu(n) = \sum_{d^2 \mid n} \mu(d) \lambda(n / d^2)`.
 
-The first holds because both sides are multiplicative and at `p ^ a` the left side is
-`∑_{j ≤ a} (-1) ^ j`, which is `1` for even `a` and `0` for odd `a`. The other two follow from it,
-from `μ * ζ = 1` and from its dilation `1_□ * μ_□ = 1`.
+The first holds because both sides are multiplicative and at $`p^a` the left side is
+$`\sum_{j \le a} (-1)^j`, which is $`1` for even $`a` and $`0` for odd $`a`. The other two follow
+from it, from $`\mu \cdot \zeta = 1` and from its dilation $`1_\square * \mu_\square = 1`.
 
-The first and second identities, with the proof of the first through the factorization of `n` and
-the reindexing of the square divisors, are adapted from `PrimeNumberTheoremAnd/Consequences.lean`
-(`sum_divisors_liouville`, `lambda_eq_sum_sq_dvd_mu`) in the PrimeNumberTheoremAnd project
-(https://github.com/AlexKontorovich/PrimeNumberTheoremAnd, revision `2e6b7fe`).
+The first and second identities, with the proof of the first through the factorization of $`n` and
+the reindexing of the square divisors, are adapted from
+[PrimeNumberTheoremAnd/Consequences.lean](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/2e6b7fe/PrimeNumberTheoremAnd/Consequences.lean)
+({forward (full := ArithmeticFunction.sum_divisors_liouville)}`sum_divisors_liouville`, the source's
+lemma expressing $`\lambda` as a sum of $`\mu` over the square divisors) in the
+PrimeNumberTheoremAnd project (https://github.com/AlexKontorovich/PrimeNumberTheoremAnd, revision
+[2e6b7fe](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/commit/2e6b7fe)).
 
 ## Main declarations
 
-* `ArithmeticFunction.sum_divisors_liouville`, `ArithmeticFunction.liouville_mul_coe_zeta`:
-  `λ * ζ = 1_□`.
-* `ArithmeticFunction.liouville_eq_moebius_mul_dilateSq`,
-  `ArithmeticFunction.liouville_apply_eq_sum`: `λ = μ * 1_□`.
-* `ArithmeticFunction.liouville_mul_dilateSq_moebius`, `ArithmeticFunction.moebius_apply_eq_sum`:
-  `μ = λ * μ_□`.
+* {forward}`ArithmeticFunction.sum_divisors_liouville`,
+  {forward}`ArithmeticFunction.liouville_mul_coe_zeta`: $`\lambda * \zeta = 1_\square`.
+* {forward}`ArithmeticFunction.liouville_eq_moebius_mul_dilateSq`,
+  {forward}`ArithmeticFunction.liouville_apply_eq_sum`: $`\lambda = \mu * 1_\square`.
+* {forward}`ArithmeticFunction.liouville_mul_dilateSq_moebius`,
+  {forward}`ArithmeticFunction.moebius_apply_eq_sum`: $`\mu = \lambda * \mu_\square`.
 -/
 
 public section
@@ -48,8 +55,8 @@ open scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta ArithmeticFunctio
 
 namespace ArithmeticFunction
 
-/-- The sum of the Liouville function over the divisors of `n ≠ 0` is `1` if `n` is a square
-and `0` otherwise. -/
+/-- The sum of the Liouville function over the divisors of $`n \ne 0` is $`1` if {lean}`n` is a
+square and $`0` otherwise. -/
 theorem sum_divisors_liouville {n : ℕ} (hn : n ≠ 0) :
     ∑ d ∈ n.divisors, liouville d = if IsSquare n then 1 else 0 := by
   have hmul : (liouville * (ζ : ArithmeticFunction ℤ)).IsMultiplicative :=
@@ -70,8 +77,8 @@ theorem sum_divisors_liouville {n : ℕ} (hn : n ≠ 0) :
   · rw [Finsupp.notMem_support_iff.1 hp]
     exact ⟨0, rfl⟩
 
-/-- `λ * ζ = 1_□`: the convolution of the Liouville function with `ζ` is the indicator of the
-positive squares. -/
+/-- $`\lambda * \zeta = 1_\square`: the convolution of the Liouville function with $`\zeta` is the
+indicator of the positive squares. -/
 theorem liouville_mul_coe_zeta :
     (liouville * ζ : ArithmeticFunction ℤ) = (ζ : ArithmeticFunction ℤ).dilateSq := by
   ext n
@@ -81,12 +88,12 @@ theorem liouville_mul_coe_zeta :
   refine if_congr Iff.rfl ?_ rfl
   rw [natCoe_apply, zeta_apply_ne (Nat.sqrt_pos.2 (Nat.pos_of_ne_zero hn)).ne', Nat.cast_one]
 
-/-- `λ = μ * 1_□`. -/
+/-- $`\lambda = \mu * 1_\square`. -/
 theorem liouville_eq_moebius_mul_dilateSq :
     (liouville : ArithmeticFunction ℤ) = μ * (ζ : ArithmeticFunction ℤ).dilateSq := by
   rw [← liouville_mul_coe_zeta, mul_comm, mul_assoc, coe_zeta_mul_moebius, mul_one]
 
-/-- `λ(n) = ∑_{d² ∣ n} μ(n / d²)`. -/
+/-- $`\lambda(n) = \sum_{d^2 \mid n} \mu(n / d^2)`. -/
 theorem liouville_apply_eq_sum (n : ℕ) :
     liouville n = ∑ d ∈ n.divisors with d ^ 2 ∣ n, μ (n / d ^ 2) := by
   rw [liouville_eq_moebius_mul_dilateSq, mul_dilateSq_apply]
@@ -94,21 +101,21 @@ theorem liouville_apply_eq_sum (n : ℕ) :
   rw [natCoe_apply, zeta_apply_ne (Nat.pos_of_mem_divisors (mem_filter.1 hd).1).ne',
     Nat.cast_one, mul_one]
 
-/-- `μ = λ * μ_□`. -/
+/-- $`\mu = \lambda * \mu_\square`. -/
 theorem liouville_mul_dilateSq_moebius : liouville * (μ : ArithmeticFunction ℤ).dilateSq = μ := by
   rw [liouville_eq_moebius_mul_dilateSq, mul_assoc, ← dilateSq_mul, coe_zeta_mul_moebius,
     dilateSq_one, mul_one]
 
-/-- `μ(n) = ∑_{d² ∣ n} μ(d) λ(n / d²)`. -/
+/-- $`\mu(n) = \sum_{d^2 \mid n} \mu(d) \lambda(n / d^2)`. -/
 theorem moebius_apply_eq_sum (n : ℕ) :
     μ n = ∑ d ∈ n.divisors with d ^ 2 ∣ n, μ d * liouville (n / d ^ 2) := by
   have h := mul_dilateSq_apply liouville (μ : ArithmeticFunction ℤ) n
   rw [liouville_mul_dilateSq_moebius] at h
   exact h.trans (sum_congr rfl fun d _ ↦ mul_comm _ _)
 
-/-- **The Liouville sum over the multiples of `d`.** For all `d` and `N`,
-`∑_{1 ≤ n ≤ N, d ∣ n} λ(n) = λ(d) ∑_{1 ≤ m ≤ N / d} λ(m)`, by complete multiplicativity. For
-`d = 0` both sides are `0`. -/
+/-- *The Liouville sum over the multiples of {lean}`d`.* For all {lean}`d` and {lean}`N`,
+$`\sum_{1 \le n \le N,\ d \mid n} \lambda(n) = \lambda(d) \sum_{1 \le m \le N / d} \lambda(m)`, by
+complete multiplicativity. For $`d = 0` both sides are $`0`. -/
 theorem sum_Icc_filter_dvd_liouville (d N : ℕ) :
     ∑ n ∈ Finset.Icc 1 N with d ∣ n, liouville n =
       liouville d * ∑ m ∈ Finset.Icc 1 (N / d), liouville m := by

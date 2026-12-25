@@ -10,59 +10,70 @@ public import TauCeti.NumberTheory.Chebotarev.PrimeCounting.VonMangoldt
 public import TauCeti.NumberTheory.Chebotarev.PrimesAboveRamifiedPrimes
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Contraction
 import TauCeti.NumberTheory.Chebotarev.PrimeCounting.Discard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Contracting Frobenius `ϑ` and `ψ` from a cyclic fixed field
+# Contracting Frobenius $`\vartheta` and $`\psi` from a cyclic fixed field
 
-Let `L / K` be a finite Galois extension of number fields, let `C` be a conjugacy class of
-`Gal(L/K)`, choose `sigma ∈ C`, and put `E = L ^ <sigma>`.  This file proves the exact identity
+Let $`L / K` be a finite Galois extension of number fields, let $`C` be a conjugacy class of
+$`\operatorname{Gal}(L/K)`, choose $`\sigma \in C`, and put $`E = L^{\langle \sigma \rangle}`. This
+file proves the exact identity
 
-```text
+```
 ∑_{𝔓 ∈ S_E, N 𝔓 ≤ x} log N 𝔓 = (#G / (#C * orderOf sigma)) * ϑ_C(x),
 ```
 
-where `S_E` is the set of primes `𝔓` of `E` whose relative Artin class in `L / E` is represented by
-`sigma`, that do not lie above `ramifiedPrimes K L`, and that have residue degree one over `K`.
+where $`S_E` is the set of primes $`\mathfrak{P}` of $`E` whose relative Artin class in $`L / E` is
+represented by $`\sigma`, that do not lie above $`\operatorname{ramifiedPrimes}(K, L)`, and that
+have residue degree one over $`K`.
 
-There is no error term.  Away from the ramified primes, a prime `𝔓` of the relative fibre has
-residue degree one over `K` exactly when the prime `𝔭` of `K` below it lies in the Frobenius fibre
-of `C` (`NumberField.Chebotarev.inertiaDeg_eq_one_iff_under_mem_frobeniusPrimeSet`); then
-`N 𝔓 = N 𝔭`, and over each such `𝔭` there are exactly `#G / (#C * orderOf sigma)` of them
-(`NumberField.Chebotarev.fixedField_frobenius_fiber_card`).
+There is no error term. Away from the ramified primes, a prime $`\mathfrak{P}` of the relative fibre
+has residue degree one over $`K` exactly when the prime $`\mathfrak{p}` of $`K` below it lies in the
+Frobenius fibre of $`C`
+({name}`NumberField.Chebotarev.inertiaDeg_eq_one_iff_under_mem_frobeniusPrimeSet`); then
+$`N \mathfrak{P} = N \mathfrak{p}`, and over each such $`\mathfrak{p}` there are exactly
+$`\#G / (\#C \cdot \operatorname{orderOf}(\sigma))` of them
+({name}`NumberField.Chebotarev.fixedField_frobenius_fiber_card`).
 
-The identity concerns `ϑ` at residue degree one only.  The other primes of the relative fibre have
-residue degree at least two over `ℚ` or lie above `ramifiedPrimes K L`, so they are majorized by
-the unrestricted sums appearing in `NumberField.Chebotarev.frobeniusDiscard_isLittleO` over
-`L ^ <sigma>`.  In general there is no such identity for `ψ`: a prime power `𝔓 ^ m` with `m ≥ 2`
-is selected by the `m`-th power of its Frobenius, and the prime of `K` below it need not have
-class `C`.  So the transfer of `ψ` is only asymptotic,
+The identity concerns $`\vartheta` at residue degree one only. The other primes of the relative
+fibre have residue degree at least two over $`\mathbb{Q}` or lie above
+$`\operatorname{ramifiedPrimes}(K, L)`, so they are majorized by the unrestricted sums appearing in
+{name}`NumberField.Chebotarev.frobeniusDiscard_isLittleO` over $`L^{\langle \sigma \rangle}`. In
+general there is no such identity for $`\psi`: a prime power $`\mathfrak{P}^m` with $`m \ge 2` is
+selected by the $`m`-th power of its Frobenius, and the prime of $`K` below it need not have class
+$`C`. So the transfer of $`\psi` is only asymptotic,
 
-```text
+```
 ψ_sigma^{L/E}(x) = (#G / (#C * orderOf sigma)) * ψ_C^{L/K}(x) + o(x),
 ```
 
-obtained by removing the prime powers with `m ≥ 2` on both sides, applying the exact identity to
+obtained by removing the prime powers with $`m \ge 2` on both sides, applying the exact identity to
 what remains, and discarding the relative primes of higher residue degree or above
-`ramifiedPrimes K L`.
+$`\operatorname{ramifiedPrimes}(K, L)`.
 
 ## Main results
 
-* `NumberField.Chebotarev.primeTheta_fixedField_eq_mul_frobeniusTheta`: the residue-degree-one
-  part of the relative Frobenius `ϑ` over `L ^ <sigma>`, away from the primes above
-  `ramifiedPrimes K L`, is the fixed-field multiplicity times `frobeniusTheta K L C`.
-* `NumberField.Chebotarev.frobeniusPsi_fixedField_sub_mul_frobeniusPsi_isLittleO`: the relative
-  Frobenius `ψ` of `sigma` over `L ^ <sigma>` is the fixed-field multiplicity times
-  `frobeniusPsi K L C`, up to `o(x)`.
-* `NumberField.Chebotarev.frobeniusPsi_fixedField_asymptotic_iff`: hence the relative Frobenius
-  `ψ` of `sigma` is `δ x + o(x)` exactly when `frobeniusPsi K L C` is `δ x + o(x)` divided by
-  the fixed-field multiplicity.
-* `NumberField.Chebotarev.frobeniusPsi_asymptotic_of_fixedField`: its specialisation at the cyclic
-  value `δ = 1 / orderOf sigma`, which lands the Chebotarev value `#C / #G` over `K`.
+* {forward}`NumberField.Chebotarev.primeTheta_fixedField_eq_mul_frobeniusTheta`: the
+  residue-degree-one part of the relative Frobenius $`\vartheta` over $`L^{\langle \sigma \rangle}`,
+  away from the primes above $`\operatorname{ramifiedPrimes}(K, L)`, is the fixed-field multiplicity
+  times $`\operatorname{frobeniusTheta}(K, L, C)`.
+* {forward}`NumberField.Chebotarev.frobeniusPsi_fixedField_sub_mul_frobeniusPsi_isLittleO`: the
+  relative Frobenius $`\psi` of $`\sigma` over $`L^{\langle \sigma \rangle}` is the fixed-field
+  multiplicity times $`\operatorname{frobeniusPsi}(K, L, C)`, up to $`o(x)`.
+* {forward}`NumberField.Chebotarev.frobeniusPsi_fixedField_asymptotic_iff`: hence the relative
+  Frobenius $`\psi` of $`\sigma` is $`\delta x + o(x)` exactly when
+  $`\operatorname{frobeniusPsi}(K, L, C)` is $`\delta x + o(x)` divided by the fixed-field
+  multiplicity.
+* {forward}`NumberField.Chebotarev.frobeniusPsi_asymptotic_of_fixedField`: its specialisation at the
+  cyclic value $`\delta = 1 / \operatorname{orderOf}(\sigma)`, which lands the Chebotarev value
+  $`\#C / \#G` over $`K`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §13.
-* S. Lang, *Algebraic Number Theory*, Chapter I, §5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §13.
+* S. Lang, _Algebraic Number Theory_, Chapter I, §5.
 -/
 
 public section
@@ -78,9 +89,10 @@ open TauCeti
 variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L]
   [Algebra K L] [IsGalois K L]
 
-/-- Grouping by the prime below: a set of primes of `L ^ <sigma>` consisting exactly of the
-members of the relative fiber of `sigma` lying over the Frobenius fiber of `sigma` has
-`primeTheta` equal to the fixed-field multiplicity times `frobeniusTheta`. -/
+/-- Grouping by the prime below: a set of primes of $`L^{\langle \sigma \rangle}` consisting exactly
+of the members of the relative fiber of {lean}`sigma` lying over the Frobenius fiber of
+{lean}`sigma` has {name}`primeTheta` equal to the fixed-field multiplicity times
+{name}`frobeniusTheta`. -/
 private theorem primeTheta_eq_mul_frobeniusTheta_of_forall_mem_iff (sigma : L ≃ₐ[K] L)
     {S : Set (HeightOneSpectrum (𝓞 ↥(fixedField (Subgroup.zpowers sigma))))}
     (hS : ∀ P, P ∈ S ↔
@@ -107,16 +119,17 @@ private theorem primeTheta_eq_mul_frobeniusTheta_of_forall_mem_iff (sigma : L �
   rw [hS P]
   exact ⟨fun h ↦ ⟨h.1, h.2.1⟩, fun h ↦ ⟨h.1, h.2, h.1 ▸ hp⟩⟩
 
-/-- **The exact residue-degree-one contraction of Frobenius `ϑ`.** Let `sigma` represent `C` and
-let `E = L ^ <sigma>`.  Sum `log N 𝔓` over the primes `𝔓` of `E` of norm at most `x` whose relative
-Artin class in `L / E` is represented by `sigma.toFixedFieldAlgEquiv`, that do not lie above a prime
-of `K` ramified in `L`, and that have residue degree one over `K`.  The result is exactly
+/-- *The exact residue-degree-one contraction of Frobenius $`\vartheta`.* Let {lean}`sigma`
+represent {lean}`C` and let $`E = L^{\langle \sigma \rangle}`. Sum $`\log N \mathfrak{P}` over the
+primes $`\mathfrak{P}` of $`E` of norm at most {lean}`x` whose relative Artin class in $`L / E` is
+represented by {lean}`sigma.toFixedFieldAlgEquiv`, that do not lie above a prime of {lean}`K`
+ramified in {lean}`L`, and that have residue degree one over {lean}`K`. The result is exactly
 
-```text
+```
 (#Gal(L/K) / (#C * orderOf sigma)) * frobeniusTheta K L C x.
 ```
 
-The natural-number division is exact by `ConjClasses.card_carrier_mul_orderOf_dvd`. -/
+The natural-number division is exact by {name}`ConjClasses.card_carrier_mul_orderOf_dvd`. -/
 theorem primeTheta_fixedField_eq_mul_frobeniusTheta (C : ConjClasses (L ≃ₐ[K] L))
     (sigma : L ≃ₐ[K] L) (hsigma : sigma ∈ C.carrier) (x : ℝ) :
     primeTheta ↥(fixedField (Subgroup.zpowers sigma))
@@ -137,12 +150,12 @@ theorem primeTheta_fixedField_eq_mul_frobeniusTheta (C : ConjClasses (L ≃ₐ[K
   exact ⟨hP, hram, (inertiaDeg_eq_one_iff_under_mem_frobeniusPrimeSet sigma hP hram).mpr hp⟩
 
 omit [NumberField L] [IsGalois K L] in
-/-- **What the exact contraction discards.** Removing from `S` the primes that avoid `T` and have
-residue degree one over `K` leaves only primes of higher degree together with primes of `T`: a
-prime not in `T` and not of degree one has degree at least two.
+/-- *What the exact contraction discards.* Removing from {lean}`S` the primes that avoid {lean}`T`
+and have residue degree one over {lean}`K` leaves only primes of higher degree together with primes
+of {lean}`T`: a prime not in {lean}`T` and not of degree one has degree at least two.
 
-Nothing here is about fixed fields: `E` is any number field over `K`. The contraction below
-instantiates it at `L ^ <sigma>`. -/
+Nothing here is about fixed fields: {lean}`E` is any number field over {lean}`K`. The contraction
+below instantiates it at $`L^{\langle \sigma \rangle}`. -/
 private theorem sdiff_setOf_inertiaDeg_eq_one_subset {E : Type*} [Field E] [NumberField E]
     [Algebra K E] (S T : Set (HeightOneSpectrum (𝓞 E))) :
     S \ {P | P ∈ S ∧ P ∉ T ∧ P.asIdeal.inertiaDeg (𝓞 K) = 1} ⊆
@@ -155,13 +168,15 @@ private theorem sdiff_setOf_inertiaDeg_eq_one_subset {E : Type*} [Field E] [Numb
       (lt_of_le_of_ne (Ideal.inertiaDeg_pos P.asIdeal (𝓞 K))
         fun h ↦ hPA ⟨hPS, hPT, h.symm⟩))
 
-/-- **The weighted contraction of Frobenius `ψ`.** Let `sigma` represent `C` and let
-`E = L ^ <sigma>`.  The relative Frobenius `ψ` of `sigma` in `L / E` is the fixed-field
-multiplicity `#Gal(L/K) / (#C * orderOf sigma)` times `frobeniusPsi K L C`, up to `o(x)`.
+/-- *The weighted contraction of Frobenius $`\psi`.* Let {lean}`sigma` represent {lean}`C` and let
+$`E = L^{\langle \sigma \rangle}`. The relative Frobenius $`\psi` of {lean}`sigma` in $`L / E` is
+the fixed-field multiplicity
+$`\#\operatorname{Gal}(L/K) / (\#C \cdot \operatorname{orderOf}(\sigma))` times
+{lean}`frobeniusPsi K L C`, up to $`o(x)`.
 
-Unlike `primeTheta_fixedField_eq_mul_frobeniusTheta`, this is not an identity: the error collects
-the prime powers with exponent at least two on both sides, the relative primes of residue degree
-above one over `K`, and the relative primes above `ramifiedPrimes K L`. -/
+Unlike {name}`primeTheta_fixedField_eq_mul_frobeniusTheta`, this is not an identity: the error
+collects the prime powers with exponent at least two on both sides, the relative primes of residue
+degree above one over {lean}`K`, and the relative primes above {lean}`ramifiedPrimes K L`. -/
 theorem frobeniusPsi_fixedField_sub_mul_frobeniusPsi_isLittleO (C : ConjClasses (L ≃ₐ[K] L))
     (sigma : L ≃ₐ[K] L) (hsigma : sigma ∈ C.carrier) :
     (fun x : ℝ ↦
@@ -206,13 +221,16 @@ theorem frobeniusPsi_fixedField_sub_mul_frobeniusPsi_isLittleO (C : ConjClasses 
   simp only [u, hsplit]
   ring
 
-/-- **Linear asymptotics of Frobenius `ψ` across the cyclic fixed field.** Let `sigma` represent
-`C` and put `E = L ^ <sigma>`.  The relative Frobenius `ψ` of `sigma.toFixedFieldAlgEquiv` over `E`
-is `δ x + o(x)` exactly when `frobeniusPsi K L C` is `(δ / (#G / (#C * orderOf sigma))) x + o(x)`.
+/-- *Linear asymptotics of Frobenius $`\psi` across the cyclic fixed field.* Let {lean}`sigma`
+represent {lean}`C` and put $`E = L^{\langle \sigma \rangle}`. The relative Frobenius $`\psi` of
+{lean}`sigma.toFixedFieldAlgEquiv` over $`E` is $`\delta x + o(x)` exactly when
+{lean}`frobeniusPsi K L C` is
+$`(\delta / (\#G / (\#C \cdot \operatorname{orderOf}(\sigma)))) x + o(x)`.
 
-This is the weighted counterpart of `hasDirichletDensity_frobeniusPrimeSet_fixedField_iff`.  It
-carries an asymptotic for the fibre of `sigma` in the **cyclic** extension `L / E` down to the
-class `C` over `K`, and conversely. -/
+This is the weighted counterpart of
+{name (scope := "TauCeti.NumberTheory.Chebotarev.Density.FixedField")}`NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet_fixedField_iff`.
+It carries an asymptotic for the fibre of {lean}`sigma` in the *cyclic* extension $`L / E` down to
+the class {lean}`C` over {lean}`K`, and conversely. -/
 theorem frobeniusPsi_fixedField_asymptotic_iff (C : ConjClasses (L ≃ₐ[K] L))
     (sigma : L ≃ₐ[K] L) (hsigma : sigma ∈ C.carrier) {δ : ℝ} :
     (fun x : ℝ ↦ frobeniusPsi ↥(fixedField (Subgroup.zpowers sigma)) L
@@ -234,13 +252,16 @@ theorem frobeniusPsi_fixedField_asymptotic_iff (C : ConjClasses (L ≃ₐ[K] L))
   simp_rw [key]
   rw [h.add_iff_right, Asymptotics.isLittleO_const_mul_left_iff hd]
 
-/-- **Chebotarev's weighted value, from the cyclic fibre.** If the relative Frobenius `ψ` of
-`sigma` over `E = L ^ <sigma>` is `x / orderOf sigma + o(x)`, the value for a fibre of the cyclic
-extension `L / E` of degree `orderOf sigma`, then `frobeniusPsi K L C x = (#C / #G) x + o(x)`.
+/-- *Chebotarev's weighted value, from the cyclic fibre.* If the relative Frobenius $`\psi` of
+{lean}`sigma` over $`E = L^{\langle \sigma \rangle}` is
+$`x / \operatorname{orderOf}(\sigma) + o(x)`, the value for a fibre of the cyclic extension $`L / E`
+of degree {lean}`orderOf sigma`, then
+$`\operatorname{frobeniusPsi}(K, L, C, x) = (\#C / \#G) x + o(x)`.
 
-This is the weighted counterpart of `hasDirichletDensity_frobeniusPrimeSet_of_fixedField`: it
-reduces the prime-number-theorem form of Chebotarev for an arbitrary class to the cyclic
-extension `L / E`. -/
+This is the weighted counterpart of
+{name (scope := "TauCeti.NumberTheory.Chebotarev.Density.FixedField")}`NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet_of_fixedField`:
+it reduces the prime-number-theorem form of Chebotarev for an arbitrary class to the cyclic
+extension $`L / E`. -/
 theorem frobeniusPsi_asymptotic_of_fixedField (C : ConjClasses (L ≃ₐ[K] L))
     (sigma : L ≃ₐ[K] L) (hsigma : sigma ∈ C.carrier)
     (h : (fun x : ℝ ↦ frobeniusPsi ↥(fixedField (Subgroup.zpowers sigma)) L

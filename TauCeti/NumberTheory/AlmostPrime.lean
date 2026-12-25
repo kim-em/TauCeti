@@ -7,25 +7,29 @@ module
 
 public import Mathlib.NumberTheory.AlmostPrime
 public import TauCeti.NumberTheory.ArithmeticFunction.Misc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rough numbers are almost prime
 
-A positive integer all of whose prime factors are at least `z` is called `z`-rough. Such an `n`
-is at least `z ^ Ω(n)`, where `Ω(n)` is the number of prime factors of `n` counted with
-multiplicity (`ArithmeticFunction.pow_cardFactors_le`), so a `z`-rough number below `z ^ (k + 1)`
-has at most `k` prime factors. This is
-how a sieve that removes the multiples of the primes below `z` produces almost primes: what
-survives in `[1, z ^ (k + 1))` is `Nat.IsAtMostAlmostPrime k`.
+A positive integer all of whose prime factors are at least $`z` is called $`z`-rough. Such an $`n`
+is at least $`z^{\Omega}(n)`, where $`\Omega(n)` is the number of prime factors of $`n` counted with
+multiplicity ({name}`ArithmeticFunction.pow_cardFactors_le`), so a $`z`-rough number below
+$`z^{k + 1}` has at most $`k` prime factors. This is how a sieve that removes the multiples of the
+primes below $`z` produces almost primes: what survives in $`[1, z^{k + 1})` is
+{forward_lean}`Nat.IsAtMostAlmostPrime k`.
 
 ## Main results
 
-* `Nat.isAtMostAlmostPrime_of_lt_pow`: if `n ≠ 0`, every prime factor of `n` is at least `z` and
-  `n < z ^ (k + 1)`, then `n` has at most `k` prime factors counted with multiplicity.
+* {forward}`Nat.isAtMostAlmostPrime_of_lt_pow`: if $`n \ne 0`, every prime factor of $`n` is at
+  least $`z` and $`n < z^{k + 1}`, then $`n` has at most $`k` prime factors counted with
+  multiplicity.
 
 ## References
 
-* K. S. Kedlaya, *Notes on analytic number theory*, Chapter 11 (Revisiting the sieve of
+* K. S. Kedlaya, _Notes on analytic number theory_, Chapter 11 (Revisiting the sieve of
   Eratosthenes), §11.1.
 -/
 
@@ -37,9 +41,9 @@ namespace Nat
 
 variable {z n k : ℕ}
 
-/-- A number `n ≠ 0` all of whose prime factors are at least `z` and with `n < z ^ (k + 1)` has
-at most `k` prime factors, counted with multiplicity. The bound `n < z ^ (k + 1)` is strict:
-`8 = 2 ^ 3` has three prime factors. -/
+/-- A number $`n \ne 0` all of whose prime factors are at least {lean}`z` and with $`n < z^{k + 1}`
+has at most {lean}`k` prime factors, counted with multiplicity. The bound $`n < z^{k + 1}` is
+strict: $`8 = 2^3` has three prime factors. -/
 theorem isAtMostAlmostPrime_of_lt_pow (hn : n ≠ 0) (h : ∀ p ∈ n.primeFactors, z ≤ p)
     (hlt : n < z ^ (k + 1)) : IsAtMostAlmostPrime k n := by
   refine ⟨hn, ?_⟩

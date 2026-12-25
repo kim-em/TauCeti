@@ -6,42 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Counting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Indexing the prime-power ideals by a prime and an exponent
 
-Every prime-power ideal of `𝓞 K` is `𝔭 ^ (k + 1)` for a unique height-one prime `𝔭` and a unique
-`k : ℕ`. This file records that bijection and what it does to an infinite sum: a *summable* family
-on the prime-power ideals has the same sum as the iterated sum over primes and exponents, and a
-*summable* family on *all* nonzero ideals collapses to that same iterated sum whenever it is
-supported on prime powers. Both statements assume summability; neither asserts it.
+Every prime-power ideal of $`\mathcal{O} K` is $`\mathfrak{p}^{k + 1}` for a unique height-one prime
+$`\mathfrak{p}` and a unique $`k : \mathbb{N}`. This file records that bijection and what it does to
+an infinite sum: a _summable_ family on the prime-power ideals has the same sum as the iterated sum
+over primes and exponents, and a _summable_ family on _all_ nonzero ideals collapses to that same
+iterated sum whenever it is supported on prime powers. Both statements assume summability; neither
+asserts it.
 
-This is the ideal analogue of Mathlib's `Nat.Primes.prodNatEquiv` and the two summation lemmas
-built on it, `tsum_primes_pow_eq` and `tsum_eq_tsum_primes_of_support_subset_prime_powers`. Those
-are what turns an Euler-product logarithm, which is naturally indexed by `(𝔭, k)`, into a Dirichlet
-series indexed by ideals — the shape a von Mangoldt coefficient identity needs.
+This is the ideal analogue of Mathlib's
+{name (scope := "Mathlib.Data.Nat.Factorization.PrimePow")}`Nat.Primes.prodNatEquiv` and the two
+summation lemmas built on it,
+{name (scope := "Mathlib.NumberTheory.EulerProduct.Basic")}`tsum_primes_pow_eq` and
+{name (scope := "Mathlib.NumberTheory.EulerProduct.Basic")}`tsum_eq_tsum_primes_of_support_subset_prime_powers`.
+Those are what turns an Euler-product
+logarithm, which is naturally indexed by $`(\mathfrak{p}, k)`, into a Dirichlet series indexed by
+ideals — the shape a von Mangoldt coefficient identity needs.
 
 ## Main definitions
 
-* `IsDedekindDomain.HeightOneSpectrum.idealPrimePowerOf`: the prime-power ideal `𝔭 ^ (k + 1)`.
-* `TauCeti.idealPrimePowerEquiv`: the bijection `(𝔭, k) ↦ 𝔭 ^ (k + 1)` onto the prime-power ideals.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.idealPrimePowerOf`: the prime-power ideal
+  $`\mathfrak{p}^{k + 1}`.
+* {forward}`TauCeti.idealPrimePowerEquiv`: the bijection
+  $`(\mathfrak{p}, k) \mapsto \mathfrak{p}^{k + 1}` onto the prime-power ideals.
 
 ## Main results
 
-* `TauCeti.summable_comp_idealPrimePowerOf`: a summable family on all nonzero ideals remains
-  summable after restriction to the positive prime powers.
-* `TauCeti.summable_tsum_norm_idealPrimePowerOf`: the prime-power tails of an absolutely
+* {forward}`TauCeti.summable_comp_idealPrimePowerOf`: a summable family on all nonzero ideals
+  remains summable after restriction to the positive prime powers.
+* {forward}`TauCeti.summable_tsum_norm_idealPrimePowerOf`: the prime-power tails of an absolutely
   summable ideal-indexed family are summable over the primes.
-* `TauCeti.tsum_idealPrimePower_eq`: a summable family on the prime-power ideals has the same sum
-  as the iterated sum over primes and exponents.
-* `TauCeti.tsum_eq_tsum_idealPrimePower_of_support_subset`: a summable family on the nonzero
-  ideals supported on prime powers has the same sum as that iterated sum.
+* {forward}`TauCeti.tsum_idealPrimePower_eq`: a summable family on the prime-power ideals has the
+  same sum as the iterated sum over primes and exponents.
+* {forward}`TauCeti.tsum_eq_tsum_idealPrimePower_of_support_subset`: a summable family on the
+  nonzero ideals supported on prime powers has the same sum as that iterated sum.
 
 ## Implementation notes
 
-The inverse sends `A` to `(primePowerBase A, primePowerExponent A - 1)`. The truncated subtraction
-is harmless because `primePowerExponent A` is positive, and the `+ 1` in the forward map is what
-keeps the exponent positive without carrying a hypothesis.
+The inverse sends $`A` to
+$`(\operatorname{primePowerBase}(A), \operatorname{primePowerExponent}(A) - 1)`. The truncated
+subtraction is harmless because $`\operatorname{primePowerExponent}(A)` is positive, and the $`+ 1`
+in the forward map is what keeps the exponent positive without carrying a hypothesis.
 -/
 
 public section
@@ -53,7 +64,7 @@ variable {K : Type*} [Field K] [NumberField K]
 
 namespace IsDedekindDomain.HeightOneSpectrum
 
-/-- The prime-power ideal `𝔭 ^ (k + 1)`. -/
+/-- The prime-power ideal $`\mathfrak{p}^{k + 1}`. -/
 def idealPrimePowerOf (P : HeightOneSpectrum (𝓞 K)) (k : ℕ) : IdealPrimePower K :=
   ⟨⟨P.asIdeal ^ (k + 1), pow_mem (mem_nonZeroDivisors_of_ne_zero P.ne_bot) _⟩,
     ⟨P.asIdeal, k + 1, Ideal.prime_of_isPrime P.ne_bot P.isPrime, k.succ_pos, rfl⟩⟩
@@ -63,7 +74,7 @@ theorem coe_idealPrimePowerOf (P : HeightOneSpectrum (𝓞 K)) (k : ℕ) :
     ((P.idealPrimePowerOf k : (Ideal (𝓞 K))⁰) : Ideal (𝓞 K)) = P.asIdeal ^ (k + 1) :=
   (rfl)
 
-/-- The two representations of the positive power `P ^ (e + 1)` as a nonzero ideal agree. -/
+/-- The two representations of the positive power $`P^{e + 1}` as a nonzero ideal agree. -/
 theorem coe_idealPrimePowerOf_eq_primeIdealPow (P : HeightOneSpectrum (𝓞 K)) (e : ℕ) :
     (P.idealPrimePowerOf e : (Ideal (𝓞 K))⁰) = P.primeIdealPow (e + 1) :=
   Subtype.ext (by simp)
@@ -85,10 +96,12 @@ end IsDedekindDomain.HeightOneSpectrum
 
 namespace TauCeti
 
-/-- **A prime-power ideal is a prime and an exponent.** The bijection `(𝔭, k) ↦ 𝔭 ^ (k + 1)` from
-height-one primes and natural numbers onto the prime-power ideals of `𝓞 K`.
+/-- *A prime-power ideal is a prime and an exponent.* The bijection
+$`(\mathfrak{p}, k) \mapsto \mathfrak{p}^{k + 1}` from height-one primes and natural numbers onto
+the prime-power ideals of {lean}`𝓞 K`.
 
-This is the ideal analogue of `Nat.Primes.prodNatEquiv`. -/
+This is the ideal analogue of
+{name (scope := "Mathlib.Data.Nat.Factorization.PrimePow")}`Nat.Primes.prodNatEquiv`. -/
 noncomputable def idealPrimePowerEquiv :
     HeightOneSpectrum (𝓞 K) × ℕ ≃ IdealPrimePower K where
   toFun Pk := Pk.1.idealPrimePowerOf Pk.2
@@ -135,8 +148,8 @@ section Norm
 
 variable {β : Type*} [NormedAddCommGroup β] {g : (Ideal (𝓞 K))⁰ → β}
 
-/-- **The prime-power tails of an absolutely summable ideal-indexed family are summable over the
-primes.**  Restricting the norms to the pairs `(P, e)` and then summing out the exponent leaves a
+/-- *The prime-power tails of an absolutely summable ideal-indexed family are summable over the
+primes.*  Restricting the norms to the pairs $`(P, e)` and then summing out the exponent leaves a
 summable family on the height-one primes. -/
 theorem summable_tsum_norm_idealPrimePowerOf (hg : Summable fun I ↦ ‖g I‖) :
     Summable fun P : HeightOneSpectrum (𝓞 K) ↦
@@ -147,7 +160,7 @@ end Norm
 
 variable [T0Space α]
 
-/-- **Summing over prime-power ideals is summing over primes and exponents.**  Stated for an
+/-- *Summing over prime-power ideals is summing over primes and exponents.*  Stated for an
 arbitrary family on the prime-power ideals, not only for one restricted from the nonzero
 ideals. -/
 theorem tsum_idealPrimePower_eq {g : IdealPrimePower K → α} (hg : Summable g) :
@@ -157,7 +170,7 @@ theorem tsum_idealPrimePower_eq {g : IdealPrimePower K → α} (hg : Summable g)
     simpa using (hg.comp_injective idealPrimePowerEquiv.injective).tsum_prod.symm
   _ = _ := by rw [← Equiv.tsum_eq idealPrimePowerEquiv]
 
-/-- **A sum supported on prime powers is a sum over primes and exponents.** -/
+/-- *A sum supported on prime powers is a sum over primes and exponents.* -/
 theorem tsum_eq_tsum_idealPrimePower_of_support_subset (hfm : Summable f)
     (hf : Function.support f ⊆ {A : (Ideal (𝓞 K))⁰ | IsPrimePow (A : Ideal (𝓞 K))}) :
     ∑' A : (Ideal (𝓞 K))⁰, f A

@@ -10,26 +10,30 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 import Mathlib.RingTheory.Polynomial.RationalRoot
 import TauCeti.NumberTheory.ArithmeticFunction.DivisorBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monic polynomials with a rational root
 
-Among the monic integer polynomials `x^n + a₁ x^(n-1) + ⋯ + aₙ` with `|aᵢ| < X^i`, those with
-a rational root number at most `3^n (n + 2) X^(D-n+1) log X` for every `X ≥ 2`, where
-`D = n(n+1)/2` is the total weight of the box
-(`TauCeti.ncard_monicWeightedBox_rat_root_le`). The box itself has about `2^n X^D`
-elements, so a rational root saves a factor `X^(n-1)`, up to the logarithm. In degree at least
-`2`, polynomials with a rational root are reducible, and this bound controls part of the
-reducible locus that is discarded when monic polynomials are sieved by their discriminants.
+Among the monic integer polynomials $`x^n + a_1 x^{n-1} + \cdots + a_n` with $`|a_i| < X^i`, those
+with a rational root number at most $`3^n (n + 2) X^{D-n+1} \log X` for every $`X \ge 2`, where
+$`D = n(n+1)/2` is the total weight of the box
+({forward}`TauCeti.ncard_monicWeightedBox_rat_root_le`). The box itself has about $`2^n X^D`
+elements, so a rational root saves a factor $`X^{n-1}`, up to the logarithm. In degree at least
+$`2`, polynomials with a rational root are reducible, and this bound controls part of the reducible
+locus that is discarded when monic polynomials are sieved by their discriminants.
 
-By the rational root theorem a rational root is an integer `r` dividing the constant term
-`aₙ`. If `aₙ = 0`, the polynomial is `x` times a polynomial of the degree `n - 1` box. Otherwise
-`r ≠ 0`, and `aₙ₋₁` is determined by `a₁, …, aₙ₋₂`, by `aₙ` and by `r`. The pairs `(aₙ, r)`
-number `O(X^n log X)` by the average order of the divisor function, which supplies the logarithm.
+By the rational root theorem a rational root is an integer $`r` dividing the constant term $`a_n`.
+If $`a_n = 0`, the polynomial is $`x` times a polynomial of the degree $`n - 1` box. Otherwise
+$`r \ne 0`, and $`a_{n-1}` is determined by $`a_1, \ldots, a_{n-2}`, by $`a_n` and by $`r`. The
+pairs $`(a_n, r)` number $`O(X^n \log X)` by the average order of the divisor function, which
+supplies the logarithm.
 
 ## References
 
-* M. Bhargava, A. Shankar and X. Wang, *Squarefree values of polynomial discriminants I*,
+* M. Bhargava, A. Shankar and X. Wang, _Squarefree values of polynomial discriminants I_,
   arXiv:1611.09806v3, Lemma 4.2.
 -/
 
@@ -62,8 +66,8 @@ private theorem ncard_coeff_zero_eq_zero_le (n : ℕ) (X : ℝ) :
   intro f hf g hg h
   rw [← divX_mul_X_add f, ← divX_mul_X_add g, hf.2, hg.2, h]
 
-/-- A nonzero integer root `z`, the constant term `c` and the second quotient by `X` determine
-a polynomial of the degree `n + 2` box, and `z ∣ c` with `0 < |c| < X^(n+2)`. -/
+/-- A nonzero integer root $`z`, the constant term $`c` and the second quotient by {name}`X`
+determine a polynomial of the degree $`n + 2` box, and $`z \mid c` with $`0 < |c| < X^{n+2}`. -/
 private theorem ncard_coeff_zero_ne_zero_root_le (n : ℕ) (X : ℝ) :
     {f ∈ monicWeightedBox (n + 2) X | f.coeff 0 ≠ 0 ∧ ∃ z : ℤ, f.eval z = 0}.ncard ≤
       (monicWeightedBox n X).ncard *
@@ -106,8 +110,8 @@ private theorem ncard_coeff_zero_ne_zero_root_le (n : ℕ) (X : ℝ) :
     · exact h1
     · simpa [coeff_divX] using congrArg (fun p : ℤ[X] ↦ p.coeff k) h2
 
-/-- In degree `n + 2`, splitting by the constant term bounds the polynomials with a rational root
-by `3^(n+1) X^(T+n+1) + 4 · 3^n X^(T+n+2) (1 + (n + 2) log X)`, where `T = n(n+1)/2`. -/
+/-- In degree $`n + 2`, splitting by the constant term bounds the polynomials with a rational root
+by $`3^{n+1} X^{T+n+1} + 4 \cdot 3^n X^{T+n+2} (1 + (n + 2) \log X)`, where $`T = n(n+1)/2`. -/
 private theorem ncard_rat_root_le_add (n : ℕ) {X : ℝ} (hX : 1 ≤ X) :
     ({f ∈ monicWeightedBox (n + 2) X | ∃ r : ℚ, aeval r f = 0}.ncard : ℝ) ≤
       3 ^ (n + 1) * X ^ (n * (n + 1) / 2 + (n + 1)) +
@@ -136,9 +140,9 @@ private theorem ncard_rat_root_le_add (n : ℕ) {X : ℝ} (hX : 1 ≤ X) :
   push_cast at this
   linarith
 
-/-- **Monic rational root bound.** Among the monic integer polynomials
-`x^n + a₁ x^(n-1) + ⋯ + aₙ` with `|aᵢ| < X^i`, at most `3^n (n + 2) X^(D-n+1) log X` have a
-rational root, where `D = n(n+1)/2` and `X ≥ 2`. -/
+/-- *Monic rational root bound.* Among the monic integer polynomials
+$`x^n + a_1 x^{n-1} + \cdots + a_n` with $`|a_i| < X^i`, at most $`3^n (n + 2) X^{D-n+1} \log X`
+have a rational root, where $`D = n(n+1)/2` and $`X \ge 2`. -/
 theorem ncard_monicWeightedBox_rat_root_le (n : ℕ) {X : ℝ} (hX : 2 ≤ X) :
     ({f ∈ monicWeightedBox n X | ∃ r : ℚ, aeval r f = 0}.ncard : ℝ) ≤
       3 ^ n * (n + 2) * X ^ (n * (n + 1) / 2 - n + 1) * Real.log X := by

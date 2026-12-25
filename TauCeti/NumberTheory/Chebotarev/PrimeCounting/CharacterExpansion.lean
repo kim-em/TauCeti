@@ -9,59 +9,71 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Estimates
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logarithm.VonMangoldtCoeff
 public import TauCeti.NumberTheory.Chebotarev.GaloisCharacter.Orthogonality
 public import TauCeti.NumberTheory.Chebotarev.PrimeCounting.VonMangoldt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frobenius von Mangoldt series as a character sum of logarithmic derivatives
 
-Let `L / K` be a finite **abelian** Galois extension of number fields with group `G`, and fix
-`σ ∈ G`. For each character `χ : G →* ℂˣ` let `L_χ` be the `L`-series of the Galois character
-weight `MonoidHom.galoisCharacterWeight χ`, whose Euler product omits the primes ramified in `L`.
-This file proves, for `Re s > 1`,
+Let $`L / K` be a finite *abelian* Galois extension of number fields with group $`G`, and fix
+$`\sigma \in G`. For each character $`\chi`, a monoid homomorphism from $`G` to
+$`\mathbb{C}^{\times}`, let $`L_{\chi}` be the $`L`-series of the Galois character weight
+{name}`MonoidHom.galoisCharacterWeight` applied to χ, whose Euler product omits the primes ramified
+in $`L`. This file proves, for $`\operatorname{Re} s > 1`,
 
-```text
+```
 ∑_{𝔭 unramified, m ≥ 1, Frob(𝔭)^m = σ} log N𝔭 · N𝔭^{-ms}
   = (1 / #G) ∑_χ χ(σ)⁻¹ · (-L_χ'(s) / L_χ(s)).
 ```
 
-The left-hand side is the `LSeries` of the canonical coefficient
-`NumberField.Chebotarev.frobeniusVonMangoldtCoeff`, so the identity is a theorem about that
+The left-hand side is the {name}`LSeries` of the canonical coefficient
+{name}`NumberField.Chebotarev.frobeniusVonMangoldtCoeff`, so the identity is a theorem about that
 coefficient rather than a hypothesis on an arbitrary sequence. It reduces the
 Frobenius-restricted von Mangoldt series to the logarithmic derivatives of the one-dimensional
 character series, which is the form the Tauberian step of the Chebotarev argument consumes.
 
 The proof is termwise. By
-`TauCeti.MultiplicativeIdealWeight.logDeriv_LSeries_eq_neg_tsum_vonMangoldtTransform` each
-`-L_χ'/L_χ` is the ideal-indexed series of `χ(A) Λ(A)`. At a prime power `A = 𝔭 ^ m` the
-weight is `χ(Frob 𝔭) ^ m = χ(Frob(𝔭) ^ m)` when `𝔭` is unramified and `0` otherwise, and
-character orthogonality
-(`AlgEquiv.sum_inv_mul_galoisCharacterWeight_pow_apply_of_unramified`) collapses the character
-sum at `A` to `#G` times the indicator of `Frob(𝔭) ^ m = σ`. That indicator is exactly the powered
-filter of `frobeniusVonMangoldtWeight`, since in an abelian group the class of `Frob(𝔭) ^ m` is
-`{σ}` precisely when `Frob(𝔭) ^ m = σ`.
+{name}`TauCeti.MultiplicativeIdealWeight.logDeriv_LSeries_eq_neg_tsum_vonMangoldtTransform` each
+$`-L_{\chi}'/L_{\chi}` is the ideal-indexed series of $`\chi(A) \Lambda(A)`. At a prime power
+$`A = \mathfrak{p}^m` the weight is
+$`\chi(\operatorname{Frob} \mathfrak{p})^m = \chi(\operatorname{Frob}(\mathfrak{p})^m)` when
+$`\mathfrak{p}` is unramified and $`0` otherwise, and character orthogonality
+({name}`AlgEquiv.sum_inv_mul_galoisCharacterWeight_pow_apply_of_unramified`) collapses the character
+sum at $`A` to $`\#G` times the indicator of $`\operatorname{Frob}(\mathfrak{p})^m = \sigma`. That
+indicator is exactly the powered filter of
+{forward_lean (ns := NumberField.Chebotarev)}`frobeniusVonMangoldtWeight`, since in an abelian group
+the class of $`\operatorname{Frob}(\mathfrak{p})^m` is $`\{\sigma\}` precisely when
+$`\operatorname{Frob}(\mathfrak{p})^m = \sigma`.
 
 ## Main results
 
-* `NumberField.Chebotarev.sum_inv_mul_vonMangoldtTransform_galoisCharacterWeight_apply`: the
-  character sum of the von Mangoldt transforms at one nonzero ideal is `#G` times the Frobenius
-  von Mangoldt weight of `σ` there.
-* `NumberField.Chebotarev.LSeriesSummable_frobeniusVonMangoldtCoeff`: the Frobenius von Mangoldt
-  series converges absolutely on `Re s > 1`, for an arbitrary conjugacy class.
-* `NumberField.Chebotarev.LSeries_frobeniusVonMangoldtCoeff_eq_sum_logDeriv`: the character
+* {forward}`NumberField.Chebotarev.sum_inv_mul_vonMangoldtTransform_galoisCharacterWeight_apply`:
+  the character sum of the von Mangoldt transforms at one nonzero ideal is $`\#G` times the
+  Frobenius von Mangoldt weight of $`\sigma` there.
+* {forward}`NumberField.Chebotarev.LSeriesSummable_frobeniusVonMangoldtCoeff`: the Frobenius von
+  Mangoldt series converges absolutely on $`\operatorname{Re} s > 1`, for an arbitrary conjugacy
+  class.
+* {forward}`NumberField.Chebotarev.LSeries_frobeniusVonMangoldtCoeff_eq_sum_logDeriv`: the character
   expansion of the Frobenius von Mangoldt series.
 
 ## Implementation notes
 
-The inverse sits on the tag `σ`, never on the Frobenius argument. Writing `χ σ` for `(χ σ)⁻¹`, or
-`χ (Frob 𝔭)⁻¹` for `χ (Frob 𝔭)`, replaces the fibre of `σ` by the fibre of `σ⁻¹`.
+The inverse sits on the tag $`\sigma`, never on the Frobenius argument. Writing $`\chi \sigma` for
+$`(\chi \sigma)^{-1}`, or $`\chi((\operatorname{Frob} \mathfrak{p})^{-1})` for
+$`\chi(\operatorname{Frob} \mathfrak{p})`, replaces the fibre of $`\sigma` by the fibre of
+$`\sigma^{-1}`.
 
 The prime-power filter uses the power of the Frobenius, not the Frobenius itself: the term at
-`𝔭 ^ m` is counted when `Frob(𝔭) ^ m = σ`, even if `Frob 𝔭 ≠ σ`. This is what
-`frobeniusVonMangoldtWeight` records and what the orthogonality at the `m`-th power of the weight
-produces, so no separate bookkeeping of the higher prime powers is needed here.
+$`\mathfrak{p}^m` is counted when $`\operatorname{Frob}(\mathfrak{p})^m = \sigma`, even if
+$`\operatorname{Frob} \mathfrak{p} \ne \sigma`. This is what
+{forward_lean (ns := NumberField.Chebotarev)}`frobeniusVonMangoldtWeight` records and what the
+orthogonality at the $`m`-th power of the weight produces, so no separate bookkeeping of the higher
+prime powers is needed here.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §13.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §13.
 -/
 
 public section
@@ -76,12 +88,15 @@ variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Alge
   [IsGalois K L]
 
 open scoped Classical IsMulCommutative in
-/-- **Character orthogonality for the von Mangoldt transforms.** For `L / K` abelian and `σ` in its
-Galois group, summing `(χ σ)⁻¹` against the von Mangoldt transform of the Galois character weight
-at a nonzero ideal `I` gives `#Gal(L/K)` times the Frobenius von Mangoldt weight of `σ` at `I`.
+/-- *Character orthogonality for the von Mangoldt transforms.* For $`L / K` abelian and {lean}`σ` in
+its Galois group, summing $`(\chi \sigma)^{-1}` against the von Mangoldt transform of the Galois
+character weight at a nonzero ideal {lean}`I` gives $`\#\operatorname{Gal}(L/K)` times the Frobenius
+von Mangoldt weight of {lean}`σ` at {lean}`I`.
 
-At `I = 𝔭 ^ m` with `𝔭` unramified this is `#Gal(L/K) · log N𝔭` when `Frob(𝔭) ^ m = σ` and `0`
-otherwise; at a ramified prime power, and away from the prime powers, both sides vanish. -/
+At $`I = \mathfrak{p}^m` with $`\mathfrak{p}` unramified this is
+$`\#\operatorname{Gal}(L/K) \cdot \log N\mathfrak{p}` when
+$`\operatorname{Frob}(\mathfrak{p})^m = \sigma` and $`0` otherwise; at a ramified prime power, and
+away from the prime powers, both sides vanish. -/
 theorem sum_inv_mul_vonMangoldtTransform_galoisCharacterWeight_apply
     [IsMulCommutative (L ≃ₐ[K] L)] (σ : L ≃ₐ[K] L) (I : (Ideal (𝓞 K))⁰) :
     ∑ χ : (L ≃ₐ[K] L) →* ℂˣ, (((χ σ)⁻¹ : ℂˣ) : ℂ) *
@@ -154,7 +169,7 @@ private theorem norm_frobeniusVonMangoldtWeight_le (C : ConjClasses (L ≃ₐ[K]
     exact norm_nonneg _
 
 /-- The ideal-indexed Dirichlet series of the Frobenius von Mangoldt weight converges absolutely
-on `Re s > 1`. -/
+on $`\operatorname{Re} s > 1`. -/
 private theorem summable_idealTerm_frobeniusVonMangoldtWeight (C : ConjClasses (L ≃ₐ[K] L))
     {s : ℂ} (hs : 1 < s.re) :
     Summable (idealTerm K (fun I ↦ (frobeniusVonMangoldtWeight K L C I : ℂ)) s) := by
@@ -167,8 +182,8 @@ private theorem summable_idealTerm_frobeniusVonMangoldtWeight (C : ConjClasses (
   gcongr
   exact norm_frobeniusVonMangoldtWeight_le C I
 
-/-- **The Frobenius von Mangoldt series converges absolutely on `Re s > 1`.** Its coefficients are
-dominated termwise, ideal by ideal, by the von Mangoldt function of `K`. -/
+/-- *The Frobenius von Mangoldt series converges absolutely on $`\operatorname{Re} s > 1`.* Its
+coefficients are dominated termwise, ideal by ideal, by the von Mangoldt function of {lean}`K`. -/
 theorem LSeriesSummable_frobeniusVonMangoldtCoeff (C : ConjClasses (L ≃ₐ[K] L)) {s : ℂ}
     (hs : 1 < s.re) :
     LSeriesSummable (fun n ↦ (frobeniusVonMangoldtCoeff K L C n : ℂ)) s := by
@@ -176,18 +191,19 @@ theorem LSeriesSummable_frobeniusVonMangoldtCoeff (C : ConjClasses (L ≃ₐ[K] 
   rwa [funext (normCoeff_frobeniusVonMangoldtWeight C)] at h
 
 open scoped IsMulCommutative in
-/-- **The character expansion of the Frobenius von Mangoldt series.** For `L / K` abelian with
-group `G`, `σ ∈ G` and `Re s > 1`,
+/-- *The character expansion of the Frobenius von Mangoldt series.* For $`L / K` abelian with
+group $`G`, $`\sigma \in G` and $`\operatorname{Re} s > 1`,
 
-```text
+```
 ∑ n, Λ_σ(n) n^{-s} = (1 / #G) ∑_χ χ(σ)⁻¹ · (-L_χ'(s) / L_χ(s)),
 ```
 
-where `Λ_σ` is `frobeniusVonMangoldtCoeff K L (ConjClasses.mk σ)` and `L_χ` is the `L`-series of
-`MonoidHom.galoisCharacterWeight χ`, whose Euler product omits the ramified primes.
+where $`\Lambda_{\sigma}` is {lean}`frobeniusVonMangoldtCoeff K L (ConjClasses.mk σ)` and
+$`L_{\chi}` is the {lean}`L`-series of {name}`MonoidHom.galoisCharacterWeight` applied to χ, whose
+Euler product omits the ramified primes.
 
-The inverse sits on the tag `σ`: with `χ σ` in its place the left-hand side would be the series of
-the fibre of `σ⁻¹`. -/
+The inverse sits on the tag {lean}`σ`: with $`\chi \sigma` in its place the left-hand side would be
+the series of the fibre of $`\sigma^{-1}`. -/
 theorem LSeries_frobeniusVonMangoldtCoeff_eq_sum_logDeriv [IsMulCommutative (L ≃ₐ[K] L)]
     (σ : L ≃ₐ[K] L) {s : ℂ} (hs : 1 < s.re) :
     LSeries (fun n ↦ (frobeniusVonMangoldtCoeff K L (ConjClasses.mk σ) n : ℂ)) s =

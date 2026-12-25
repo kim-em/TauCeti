@@ -15,68 +15,76 @@ import TauCeti.Algebra.QuadraticDiscriminant
 import TauCeti.Analysis.SpecialFunctions.Integrals.OneSubSqMulSqrt
 import TauCeti.Analysis.SpecialFunctions.Integrals.ParabolaMidpointSum
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nonaxial lattice-point count of a binary quadratic form
 
-For an integral binary quadratic form `q = a x² + b x y + c y²` and a real `t`, the nonaxial count
-`N_q(t)` is the number of lattice points `(m, n)` with `n ≥ 1` and `q(m, n) ≤ t`. For a positive
-definite form of discriminant `-d < 0`, `N_q(t) = π t / √d + O(√t)`, where `π t / √d` is the area
-of the half-ellipse `q ≤ t, y > 0`; in particular `N_q(t) ∼ π t / √d` as `t → ∞`. For a reduced
-form every counted value is moreover at least `c ≥ √d / 2`, and Oesterlé's integrated
-lattice-point estimate compares `N_q(t)` with `π t / √d` after one integration:
+For an integral binary quadratic form $`q = a x^2 + b x y + c y^2` and a real $`t`, the nonaxial
+count $`N_q(t)` is the number of lattice points $`(m, n)` with $`n \ge 1` and $`q(m, n) \le t`. For
+a positive definite form of discriminant $`-d < 0`, $`N_q(t) = \pi t / \sqrt{d} + O(\sqrt{t})`,
+where $`\pi t / \sqrt{d}` is the area of the half-ellipse $`q \le t, y > 0`; in particular
+$`N_q(t) \sim \pi t / \sqrt{d}` as $`t \to \infty`. For a reduced form every counted value is
+moreover at least $`c \ge \sqrt{d} / 2`, and Oesterlé's integrated lattice-point estimate compares
+$`N_q(t)` with $`\pi t / \sqrt{d}` after one integration:
 ```
 ∫₀^A N_q(t) dt ≤ ∫₀^A (π t / √d) · 1_{[√d/2, ∞)}(t) dt.
 ```
-In terms of measures, the cumulative masses of `ν_q = ∑_{n ≥ 1} δ_{q(m, n)}` and of
-`(π / 2) δ_{√d/2} + (π / √d) · 1_{[√d/2, ∞)} dt` are compared after integration; this is the input
-that a positive Mellin comparison turns into a bound for the Epstein sums of `q`.
+In terms of measures, the cumulative masses of $`\nu_q = \sum_{n \ge 1} \delta_{q(m, n)}` and of
+$`(\pi / 2) \delta_{\sqrt{d}/2} + (\pi / \sqrt{d}) \cdot 1_{[\sqrt{d}/2, \infty)} dt` are compared
+after integration; this is the input that a positive Mellin comparison turns into a bound for the
+Epstein sums of $`q`.
 
 ## Main definitions
 
-* `TauCeti.BinaryQuadraticForm.nonaxialCount q t`: the number `N_q(t)` of `(m, n) ∈ ℤ × ℤ` with
-  `n ≥ 1` and `q(m, n) ≤ t`, as a natural cardinality.
+* {forward_lean}`TauCeti.BinaryQuadraticForm.nonaxialCount q t`: the number $`N_q(t)` of
+  $`(m, n) \in \mathbb{Z} \times \mathbb{Z}` with $`n \ge 1` and $`q(m, n) \le t`, as a natural
+  cardinality.
 
 ## Main results
 
-* `TauCeti.BinaryQuadraticForm.finite_setOf_nonaxial`,
-  `TauCeti.BinaryQuadraticForm.nonaxialCount_mono` and
-  `TauCeti.BinaryQuadraticForm.intervalIntegrable_nonaxialCount`: for a positive definite form the
-  counted set is finite, and `N_q` is monotone and integrable on bounded intervals.
-* `TauCeti.BinaryQuadraticForm.nonaxialCount_eq_zero_of_lt` and
-  `TauCeti.BinaryQuadraticForm.nonaxialCount_eq_zero_of_lt_sqrt_div_two`: for a reduced form,
-  `N_q(t) = 0` when `t < c`, in particular when `t < √d / 2`.
-* `TauCeti.BinaryQuadraticForm.integral_nonaxialCount_le`: Oesterlé's integrated estimate.
-* `TauCeti.BinaryQuadraticForm.abs_nonaxialCount_sub_le`: for a positive definite form and
-  `t ≥ 0`, `|N_q(t) - π t / √d| ≤ 2 (√(a / d) + 1 / √a) √t`.
-* `TauCeti.BinaryQuadraticForm.isEquivalent_nonaxialCount`: the asymptotic
-  `N_q(t) ∼ π t / √d` as `t → ∞`.
+* {forward}`TauCeti.BinaryQuadraticForm.finite_setOf_nonaxial`,
+  {forward}`TauCeti.BinaryQuadraticForm.nonaxialCount_mono` and
+  {forward}`TauCeti.BinaryQuadraticForm.intervalIntegrable_nonaxialCount`: for a positive definite
+  form the counted set is finite, and $`N_q` is monotone and integrable on bounded intervals.
+* {forward}`TauCeti.BinaryQuadraticForm.nonaxialCount_eq_zero_of_lt` and
+  {forward}`TauCeti.BinaryQuadraticForm.nonaxialCount_eq_zero_of_lt_sqrt_div_two`: for a reduced
+  form, $`N_q(t) = 0` when $`t < c`, in particular when $`t < \sqrt{d} / 2`.
+* {forward}`TauCeti.BinaryQuadraticForm.integral_nonaxialCount_le`: Oesterlé's integrated estimate.
+* {forward}`TauCeti.BinaryQuadraticForm.abs_nonaxialCount_sub_le`: for a positive definite form and
+  $`t \ge 0`, $`|N_q(t) - \pi t / \sqrt{d}| \le 2 (\sqrt{a / d} + 1 / \sqrt{a}) \sqrt{t}`.
+* {forward}`TauCeti.BinaryQuadraticForm.isEquivalent_nonaxialCount`: the asymptotic
+  $`N_q(t) \sim \pi t / \sqrt{d}` as $`t \to \infty`.
 
 ## Proof of the integrated estimate
 
-The integral of `N_q` over `[0, A]` is `∑ (A - q(m, n))` over the counted points. Writing
-`q(m, n) = a u² + κ n²` with `u = m + b n / (2 a)` and `κ = d / (4 a)`, the point `(m, n)` is
-given the cell `[u - 1/2, u + 1/2] × [n - 1, n]` in the coordinates `(u, y)`, in which the cells
-of distinct points do not overlap and all lie in the half-plane `y ≥ 0`. The mean of the concave
-function `A - a u² - κ y²` over the cell is `A - q(m, n) + δ_n`, where
-`δ_n = κ (n - 1/3) - a / 12 ≥ π √d / 16` because `3 a² ≤ d`. Integrating row by row
-(`TauCeti.sum_sub_mul_sq_add_le` in `u`, then over `y ∈ [0, √(A / κ)]`) bounds the sum of these
-means by `π A² / (2 √d)`, the integral of `(A - q)₊` over the half-plane. With at least two points
-the gains `δ_n` pay for the correction `π √d / 8`; with at most one point the estimate is
-elementary, as `q(m, n) ≥ c ≥ √d / 2`.
+The integral of $`N_q` over $`[0, A]` is $`\sum (A - q(m, n))` over the counted points. Writing
+$`q(m, n) = a u^2 + \kappa n^2` with $`u = m + b n / (2 a)` and $`\kappa = d / (4 a)`, the point
+$`(m, n)` is given the cell $`[u - 1/2, u + 1/2] \times [n - 1, n]` in the coordinates $`(u, y)`, in
+which the cells of distinct points do not overlap and all lie in the half-plane $`y \ge 0`. The mean
+of the concave function $`A - a u^2 - \kappa y^2` over the cell is $`A - q(m, n) + \delta_n`, where
+$`\delta_n = \kappa (n - 1/3) - a / 12 \ge \pi \sqrt{d} / 16` because $`3 a^2 \le d`. Integrating
+row by row ({name}`TauCeti.sum_sub_mul_sq_add_le` in $`u`, then over
+$`y \in [0, \sqrt{A / \kappa}]`) bounds the sum of these means by $`\pi A^2 / (2 \sqrt{d})`, the
+integral of $`(A - q)_+` over the half-plane. With at least two points the gains $`\delta_n` pay for
+the correction $`\pi \sqrt{d} / 8`; with at most one point the estimate is elementary, as
+$`q(m, n) \ge c \ge \sqrt{d} / 2`.
 
 ## Proof of the asymptotic
 
-The points of `N_q(t)` in the row `n ≥ 1` are the integers of an interval of length
-`2 √((t - κ n²) / a)`, so they number that length up to one, and the rows with `κ n² > t` are
-empty. As the row length is decreasing in `n`, the sum over the `N ≤ √(t / κ)` nonempty rows is
-within the first row length `2 √(t / a)` of the integral `π t / √d` of the row lengths
-(`AntitoneOn.abs_sum_range_sub_integral_le`). Both errors are `O(√t)`.
+The points of $`N_q(t)` in the row $`n \ge 1` are the integers of an interval of length
+$`2 \sqrt{(t - \kappa n^2) / a}`, so they number that length up to one, and the rows with
+$`\kappa n^2 > t` are empty. As the row length is decreasing in $`n`, the sum over the
+$`N \le \sqrt{t / \kappa}` nonempty rows is within the first row length $`2 \sqrt{t / a}` of the
+integral $`\pi t / \sqrt{d}` of the row lengths ({name}`AntitoneOn.abs_sum_range_sub_integral_le`).
+Both errors are $`O(\sqrt{t})`.
 
 ## References
 
-* J. Oesterlé, *Nombres de classes des corps quadratiques imaginaires*, Séminaire Bourbaki
-  1983/84, exposé 631, Astérisque **121–122** (1985), 309–323, §1.3.
+* J. Oesterlé, _Nombres de classes des corps quadratiques imaginaires_, Séminaire Bourbaki
+  1983/84, exposé 631, Astérisque *121–122* (1985), 309–323, §1.3.
 -/
 
 public section
@@ -85,9 +93,10 @@ open MeasureTheory Set Real
 
 namespace TauCeti
 
-/-- One row of cells: if the points `x v`, `v ∈ Q`, are pairwise at least `1` apart, then the
-integrals over `y ∈ [k, k + 1]` of `A - κ y² - a (x v² + 1/12)` sum to at most the integral of
-the area function `(4 / 3) (A - κ y²) √((A - κ y²) / a)` of `sum_sub_mul_sq_add_le`. -/
+/-- One row of cells: if the points $`x(v)`, $`v \in Q`, are pairwise at least $`1` apart, then the
+integrals over $`y \in [k, k + 1]` of $`A - \kappa y^2 - a (x(v)^2 + 1/12)` sum to at most the
+integral of the area function $`(4 / 3) (A - \kappa y^2) \sqrt{(A - \kappa y^2) / a}` of
+{name}`sum_sub_mul_sq_add_le`. -/
 private theorem sum_integral_row_le {ι : Type*} {a κ A : ℝ} (ha : 0 < a) (k : ℝ) (Q : Finset ι)
     (x : ι → ℝ) (hx : (Q : Set ι).Pairwise fun v w ↦ 1 ≤ |x v - x w|) :
     ∑ v ∈ Q, ∫ y in k..(k + 1), (A - κ * y ^ 2 - a * (x v ^ 2 + 1 / 12)) ≤
@@ -101,10 +110,11 @@ private theorem sum_integral_row_le {ι : Type*} {a κ A : ℝ} (ha : 0 < a) (k 
       4 / 3 * (A - κ * y ^ 2) * √((A - κ * y ^ 2) / a)).intervalIntegrable _ _)
     fun y _ ↦ sum_sub_mul_sq_add_le Q x hx ha _
 
-/-- **The cells of a set of lattice points.** Let the points `v ∈ P` lie in rows `v.2 ≥ 1` with
-`κ v.2² ≤ A`, and let the points `x v` of each row be pairwise at least `1` apart. Then the
-integrals over `y ∈ [v.2 - 1, v.2]` of `A - κ y² - a (x v² + 1/12)` sum to at most
-`π A² / (4 √(a κ))`, the integral of `(A - a u² - κ y²)₊` over the half-plane `y ≥ 0`. -/
+/-- *The cells of a set of lattice points.* Let the points $`v \in P` lie in rows $`v_2 \ge 1` with
+$`\kappa v_2^2 \le A`, and let the points $`x(v)` of each row be pairwise at least $`1` apart. Then
+the integrals over $`y \in [v_2 - 1, v_2]` of $`A - \kappa y^2 - a (x(v)^2 + 1/12)` sum to at most
+$`\pi A^2 / (4 \sqrt{a \kappa})`, the integral of $`(A - a u^2 - \kappa y^2)_+` over the half-plane
+$`y \ge 0`. -/
 private theorem sum_integral_cell_le {a κ A : ℝ} (ha : 0 < a) (hκ : 0 < κ) (hA : 0 ≤ A)
     (P : Finset (ℤ × ℤ)) (x : ℤ × ℤ → ℝ) (hP : ∀ v ∈ P, 1 ≤ v.2 ∧ κ * (v.2 : ℝ) ^ 2 ≤ A)
     (hx : ∀ v ∈ P, ∀ w ∈ P, v.2 = w.2 → v ≠ w → 1 ≤ |x v - x w|) :
@@ -153,8 +163,9 @@ private theorem sum_integral_cell_le {a κ A : ℝ} (ha : 0 < a) (hκ : 0 < κ) 
           (hfc.intervalIntegrable _ _)
     _ = π * A ^ 2 / (4 * √(a * κ)) := integral_mul_sqrt_sub_mul_sq ha hA
 
-/-- For `0 < d` and `√d / 2 ≤ A`, `∫₀^A (π t / √d) · 1_{[√d/2, ∞)}(t) dt` is
-`π (A² - (√d / 2)²) / (2 √d)`. -/
+/-- For $`0 < d` and $`\sqrt{d} / 2 \le A`,
+$`\int_0^A (\pi t / \sqrt{d}) \cdot 1_{[\sqrt{d}/2, \infty)}(t) \, dt` is
+$`\pi (A^2 - (\sqrt{d} / 2)^2) / (2 \sqrt{d})`. -/
 private theorem integral_ite_sqrt_div_two_le {d : ℕ} (hd : 0 < d) {A : ℝ} (hA : √d / 2 ≤ A) :
     ∫ t in (0 : ℝ)..A, (if √d / 2 ≤ t then π * t / √d else 0) =
       π * (A ^ 2 - (√d / 2) ^ 2) / (2 * √d) := by
@@ -165,16 +176,18 @@ private theorem integral_ite_sqrt_div_two_le {d : ℕ} (hd : 0 < d) {A : ℝ} (h
     intervalIntegral.integral_const_mul, integral_id]
   field_simp
 
-/-- For `0 < √d / 2 ≤ A`, `A - √d / 2 ≤ π (A² - (√d / 2)²) / (2 √d)`, as `A + √d / 2 ≥ √d`
-and `π ≥ 2`. -/
+/-- For $`0 < \sqrt{d} / 2 \le A`,
+$`A - \sqrt{d} / 2 \le \pi (A^2 - (\sqrt{d} / 2)^2) / (2 \sqrt{d})`, as
+$`A + \sqrt{d} / 2 \ge \sqrt{d}` and $`\pi \ge 2`. -/
 private theorem sub_le_pi_mul_sq_sub_sq_div {s A : ℝ} (hs : 0 < s) (hA : s / 2 ≤ A) :
     A - s / 2 ≤ π * (A ^ 2 - (s / 2) ^ 2) / (2 * s) := by
   rw [le_div_iff₀ (by positivity)]
   nlinarith [pi_gt_three, mul_nonneg (sub_nonneg.2 hA) hs.le,
     mul_nonneg (mul_nonneg (sub_nonneg.2 hA) hs.le) (sub_nonneg.2 pi_gt_three.le)]
 
-/-- If `0 < a`, `3 a² ≤ d` and `1 ≤ n`, then `π √d / 16 ≤ (d / (4 a)) (n - 1/3) - a / 12`: the gain
-of a cell in row `n` over the value of `A - q` at its lattice point. -/
+/-- If $`0 < a`, $`3 a^2 \le d` and $`1 \le n`, then
+$`\pi \sqrt{d} / 16 \le (d / (4 a)) (n - 1/3) - a / 12`: the gain of a cell in row {lean}`n` over
+the value of $`A - q` at its lattice point. -/
 private theorem pi_mul_sqrt_div_sixteen_le {a d n : ℝ} (ha : 0 < a) (h3a : 3 * a ^ 2 ≤ d)
     (hn : 1 ≤ n) : π * √d / 16 ≤ d / (4 * a) * (n - 1 / 3) - a / 12 := by
   have hd : 0 ≤ d := le_trans (by positivity) h3a
@@ -200,19 +213,20 @@ namespace BinaryQuadraticForm
 
 variable {q : BinaryQuadraticForm ℤ}
 
-/-- The **nonaxial count** `N_q(t)` of an integral binary quadratic form `q`: the number of
-lattice points `(m, n)` with `n ≥ 1` and `q(m, n) ≤ t`. For a positive definite form the set is
-finite (`finite_setOf_nonaxial`); otherwise the natural cardinality may be the junk value `0`. -/
+/-- The *nonaxial count* $`N_q(t)` of an integral binary quadratic form {lean}`q`: the number of
+lattice points $`(m, n)` with $`n \ge 1` and $`q(m, n) \le t`. For a positive definite form the set
+is finite ({forward}`finite_setOf_nonaxial`); otherwise the natural cardinality may be the junk
+value $`0`. -/
 noncomputable def nonaxialCount (q : BinaryQuadraticForm ℤ) (t : ℝ) : ℕ :=
   {v : ℤ × ℤ | 1 ≤ v.2 ∧ (q.eval v.1 v.2 : ℝ) ≤ t}.ncard
 
-/-- `N_q(t)` is the natural cardinality of `{(m, n) | 1 ≤ n ∧ q(m, n) ≤ t}`. -/
+/-- $`N_q(t)` is the natural cardinality of $`\{(m, n) \mid 1 \le n \land q(m, n) \le t\}`. -/
 theorem nonaxialCount_def (q : BinaryQuadraticForm ℤ) (t : ℝ) :
     q.nonaxialCount t = {v : ℤ × ℤ | 1 ≤ v.2 ∧ (q.eval v.1 v.2 : ℝ) ≤ t}.ncard :=
   (rfl)
 
-/-- For a positive definite form there are finitely many `(m, n)` with `n ≥ 1` and
-`q(m, n) ≤ t`. -/
+/-- For a positive definite form there are finitely many $`(m, n)` with $`n \ge 1` and
+$`q(m, n) \le t`. -/
 theorem finite_setOf_nonaxial (ha : 0 < q.a) (hD : q.discrim < 0) (t : ℝ) :
     {v : ℤ × ℤ | 1 ≤ v.2 ∧ (q.eval v.1 v.2 : ℝ) ≤ t}.Finite := by
   have hD' : q.b ^ 2 - 4 * q.a * q.c ≤ -1 := by
@@ -245,37 +259,39 @@ theorem finite_setOf_nonaxial (ha : 0 < q.a) (hD : q.discrim < 0) (t : ℝ) :
   simp only [Set.mem_prod, Set.mem_Icc]
   refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> nlinarith
 
-/-- For a positive definite form, `N_q` is monotone. -/
+/-- For a positive definite form, $`N_q` is monotone. -/
 theorem nonaxialCount_mono (ha : 0 < q.a) (hD : q.discrim < 0) : Monotone q.nonaxialCount :=
   fun _ t hst ↦ Set.ncard_le_ncard (fun _ hv ↦ ⟨hv.1, hv.2.trans hst⟩)
     (finite_setOf_nonaxial ha hD t)
 
-/-- For a positive definite form, `N_q` is integrable on every bounded interval, being
+/-- For a positive definite form, $`N_q` is integrable on every bounded interval, being
 monotone. -/
 theorem intervalIntegrable_nonaxialCount (ha : 0 < q.a) (hD : q.discrim < 0) (s t : ℝ) :
     IntervalIntegrable (fun t ↦ (q.nonaxialCount t : ℝ)) volume s t :=
   (Nat.mono_cast.comp (nonaxialCount_mono ha hD)).intervalIntegrable
 
-/-- The values of a reduced form at the counted points are at least `c`, as reals. -/
+/-- The values of a reduced form at the counted points are at least {name}`c`, as reals. -/
 private theorem c_le_eval_of_one_le (hq : IsReducedForm q) {v : ℤ × ℤ} (hv : 1 ≤ v.2) :
     (q.c : ℝ) ≤ q.eval v.1 v.2 := by
   exact_mod_cast hq.c_le_eval v.1 (by lia : v.2 ≠ 0)
 
-/-- For a reduced form, `N_q(t) = 0` when `t < c`: every value `q(m, n)` with `n ≠ 0` is at
-least `c` (`IsReducedForm.c_le_eval`). -/
+/-- For a reduced form, $`N_q(t) = 0` when $`t < c`: every value $`q(m, n)` with $`n \ne 0` is at
+least {name}`c` ({name}`IsReducedForm.c_le_eval`). -/
 theorem nonaxialCount_eq_zero_of_lt (hq : IsReducedForm q) {t : ℝ} (ht : t < q.c) :
     q.nonaxialCount t = 0 := by
   refine (congrArg Set.ncard (Set.eq_empty_of_forall_notMem fun v hv ↦ ?_)).trans
     (Set.ncard_empty _)
   exact ((c_le_eval_of_one_le hq hv.1).trans hv.2).not_gt ht
 
-/-- For a reduced form of discriminant `-d`, `N_q(t) = 0` when `t < √d / 2`, as `√d / 2 ≤ c`. -/
+/-- For a reduced form of discriminant $`-d`, $`N_q(t) = 0` when $`t < \sqrt{d} / 2`, as
+$`\sqrt{d} / 2 \le c`. -/
 theorem nonaxialCount_eq_zero_of_lt_sqrt_div_two (hq : IsReducedForm q) {d : ℕ}
     (hdiscr : q.discrim = -d) {t : ℝ} (ht : t < √d / 2) : q.nonaxialCount t = 0 :=
   nonaxialCount_eq_zero_of_lt hq (ht.trans_le (hq.sqrt_div_two_le_c hdiscr))
 
-/-- Completing the square (`eval_eq_mul_add_sq_sub`) for an integral form of discriminant `-d`
-with `a ≠ 0`, read over `ℝ`: `q(m, n) = a (m + b n / (2 a))² + (d / (4 a)) n²`. -/
+/-- Completing the square ({name}`eval_eq_mul_add_sq_sub`) for an integral form of discriminant
+$`-d` with $`a \ne 0`, read over $`\mathbb{R}`:
+$`q(m, n) = a (m + b n / (2 a))^2 + (d / (4 a)) n^2`. -/
 private theorem cast_eval_eq (ha : q.a ≠ 0) {d : ℕ} (hdiscr : q.discrim = -d) (m n : ℤ) :
     (q.eval m n : ℝ) = q.a * (m + q.b * n / (2 * q.a)) ^ 2 + d / (4 * q.a) * n ^ 2 := by
   have h := (q.map (Int.castRingHom ℝ)).eval_eq_mul_add_sq_sub (by simpa using ha) (m : ℝ) n
@@ -286,7 +302,8 @@ private theorem cast_eval_eq (ha : q.a ≠ 0) {d : ℕ} (hdiscr : q.discrim = -d
   rw [h]
   ring
 
-/-- `∫₀^A N_q(t) dt = ∑ (A - q(m, n))`, the sum over the counted points with `q(m, n) ≤ A`. -/
+/-- $`\int_0^A N_q(t) \, dt = \sum (A - q(m, n))`, the sum over the counted points with
+$`q(m, n) \le A`. -/
 private theorem integral_nonaxialCount_eq_sum (hq : IsReducedForm q) (ha : 0 < q.a)
     (hD : q.discrim < 0) {A : ℝ} (hA : 0 ≤ A) :
     ∫ t in (0 : ℝ)..A, (q.nonaxialCount t : ℝ) =
@@ -312,10 +329,11 @@ private theorem integral_nonaxialCount_eq_sum (hq : IsReducedForm q) (ha : 0 < q
     simp
   · exact fun v _ ↦ intervalIntegrable_indicator_one measurableSet_Ici.nullMeasurableSet _ _
 
-/-- The lattice estimate behind `integral_nonaxialCount_le`: for counted points `(m, n)` with
-`q(m, n) ≤ A`, the sum of `A - q(m, n) + δ_n`, where `δ_n = (d / (4 a)) (n - 1/3) - a / 12`, is at
-most `π A² / (2 √d)`. Each summand is the integral of `A - a u² - κ y²` over the cell
-`[u - 1/2, u + 1/2] × [n - 1, n]` of the point, in coordinates where `q = a u² + κ y²`. -/
+/-- The lattice estimate behind {forward}`integral_nonaxialCount_le`: for counted points $`(m, n)`
+with $`q(m, n) \le A`, the sum of $`A - q(m, n) + \delta_n`, where
+$`\delta_n = (d / (4 a)) (n - 1/3) - a / 12`, is at most $`\pi A^2 / (2 \sqrt{d})`. Each summand is
+the integral of $`A - a u^2 - \kappa y^2` over the cell $`[u - 1/2, u + 1/2] \times [n - 1, n]` of
+the point, in coordinates where $`q = a u^2 + \kappa y^2`. -/
 private theorem sum_sub_eval_add_le (hqa : 0 < q.a) {d : ℕ} (hd : 0 < d)
     (hdiscr : q.discrim = -d) {A : ℝ} (P : Finset (ℤ × ℤ))
     (hP : ∀ v ∈ P, 1 ≤ v.2 ∧ (q.eval v.1 v.2 : ℝ) ≤ A) :
@@ -356,14 +374,15 @@ private theorem sum_sub_eval_add_le (hqa : 0 < q.a) {d : ℕ} (hd : 0 < d)
   rw [hak]
   ring
 
-/-- **Oesterlé's integrated nonaxial lattice-point estimate.** For a reduced integral form `q` of
-discriminant `-d < 0` and every real `A`,
+/-- *Oesterlé's integrated nonaxial lattice-point estimate.* For a reduced integral form {lean}`q`
+of discriminant $`-d < 0` and every real {lean}`A`,
 ```
 ∫₀^A N_q(t) dt ≤ ∫₀^A (π t / √d) · 1_{[√d/2, ∞)}(t) dt.
 ```
-The right side is the integrated cumulative mass of `(π / 2) δ_{√d/2} + (π / √d) dt` on
-`[√d/2, ∞)`, so this compares the measure `∑_{n ≥ 1} δ_{q(m, n)}` with that comparison measure
-after one integration (Oesterlé, §1.3). -/
+The right side is the integrated cumulative mass of
+$`(\pi / 2) \delta_{\sqrt{d}/2} + (\pi / \sqrt{d}) dt` on $`[\sqrt{d}/2, \infty)`, so this compares
+the measure $`\sum_{n \ge 1} \delta_{q(m, n)}` with that comparison measure after one integration
+(Oesterlé, §1.3). -/
 theorem integral_nonaxialCount_le (hq : IsReducedForm q) {d : ℕ} (hd : 0 < d)
     (hdiscr : q.discrim = -d) (A : ℝ) :
     ∫ t in (0 : ℝ)..A, (q.nonaxialCount t : ℝ) ≤
@@ -415,10 +434,11 @@ theorem integral_nonaxialCount_le (hq : IsReducedForm q) {d : ℕ} (hd : 0 < d)
     rw [hfinal]
     nlinarith [mul_le_mul_of_nonneg_right hcard (by positivity : (0 : ℝ) ≤ π * √d / 16)]
 
-/-! ### The asymptotic `N_q(t) ∼ π t / √d` -/
+/-! ### The asymptotic $`N_q(t) \sim \pi t / \sqrt{d}` -/
 
-/-- The row `n` of the count: the integers `m` with `q(m, n) ≤ t` fill the integer points of an
-interval of length `2 √((t - κ n²) / a)`, `κ = d / (4 a)`, so they number that length up to one.
+/-- The row {lean}`n` of the count: the integers $`m` with $`q(m, n) \le t` fill the integer points
+of an interval of length $`2 \sqrt{(t - \kappa n^2) / a}`, $`\kappa = d / (4 a)`, so they number
+that length up to one.
 -/
 private theorem ncard_row_bounds (ha : 0 < q.a) {d : ℕ} (hdiscr : q.discrim = -d) (n : ℤ)
     (t : ℝ) :
@@ -452,8 +472,9 @@ private theorem ncard_row_bounds (ha : 0 < q.a) {d : ℕ} (hdiscr : q.discrim = 
   refine le_max_of_le_left ?_
   linarith [Int.lt_floor_add_one (c + √s), Int.ceil_lt_add_one (c - √s)]
 
-/-- `N_q(t)` is the sum over the rows `n = 1, …, ⌊√(t / κ)⌋`, `κ = d / (4 a)`, of the number of
-`m` with `q(m, n) ≤ t`: the higher rows are empty, as `q(m, n) ≥ κ n²`. -/
+/-- $`N_q(t)` is the sum over the rows $`n = 1, \ldots, \lfloor\sqrt{t / \kappa}\rfloor`,
+$`\kappa = d / (4 a)`, of the number of $`m` with $`q(m, n) \le t`: the higher rows are empty, as
+$`q(m, n) \ge \kappa n^2`. -/
 private theorem nonaxialCount_eq_sum_ncard_row (ha : 0 < q.a) {d : ℕ} (hd : 0 < d)
     (hdiscr : q.discrim = -d) (t : ℝ) :
     q.nonaxialCount t = ∑ k ∈ Finset.range ⌊√(t / (d / (4 * q.a)))⌋₊,
@@ -496,8 +517,9 @@ private theorem nonaxialCount_eq_sum_ncard_row (ha : 0 < q.a) {d : ℕ} (hd : 0 
     have := Nat.le_floor (hcast.trans_le hv2)
     omega
 
-/-- Summing the rows: `N_q(t)` is `∑_{n = 1}^{N} 2 √((t - κ n²) / a)`, `κ = d / (4 a)`, up to the
-number `N = ⌊√(t / κ)⌋` of rows that can be nonempty. -/
+/-- Summing the rows: $`N_q(t)` is $`\sum_{n = 1}^{N} 2 \sqrt{(t - \kappa n^2) / a}`,
+$`\kappa = d / (4 a)`, up to the number $`N = \lfloor\sqrt{t / \kappa}\rfloor` of rows that can be
+nonempty. -/
 private theorem abs_nonaxialCount_sub_sum_le (ha : 0 < q.a) {d : ℕ} (hd : 0 < d)
     (hdiscr : q.discrim = -d) (t : ℝ) :
     |(q.nonaxialCount t : ℝ) - ∑ k ∈ Finset.range ⌊√(t / (d / (4 * q.a)))⌋₊,
@@ -511,8 +533,9 @@ private theorem abs_nonaxialCount_sub_sum_le (ha : 0 < q.a) {d : ℕ} (hd : 0 < 
   rw [abs_le]
   constructor <;> linarith [h.1, h.2]
 
-/-- The lengths `2 √((t - κ y²) / a)` of the rows, `κ = d / (4 a)`, integrate over
-`0 ≤ y ≤ √(t / κ)` to the area `π t / √d` of the half-ellipse `a u² + κ y² ≤ t`, `y ≥ 0`. -/
+/-- The lengths $`2 \sqrt{(t - \kappa y^2) / a}` of the rows, $`\kappa = d / (4 a)`, integrate over
+$`0 \le y \le \sqrt{t / \kappa}` to the area $`\pi t / \sqrt{d}` of the half-ellipse
+$`a u^2 + \kappa y^2 \le t`, $`y \ge 0`. -/
 private theorem integral_two_mul_sqrt_eq {a : ℝ} (ha : 0 < a) {d : ℕ} (hd : 0 < d) {t : ℝ}
     (ht : 0 ≤ t) :
     ∫ y in (0 : ℝ)..√(t / (d / (4 * a))), 2 * √((t - d / (4 * a) * y ^ 2) / a) =
@@ -525,12 +548,12 @@ private theorem integral_two_mul_sqrt_eq {a : ℝ} (ha : 0 < a) {d : ℕ} (hd : 
   field_simp
   ring
 
-/-- **The nonaxial lattice-point count with an explicit error.** For a positive definite integral
-form `q` of discriminant `-d < 0` and `t ≥ 0`,
+/-- *The nonaxial lattice-point count with an explicit error.* For a positive definite integral
+form {lean}`q` of discriminant $`-d < 0` and $`t \ge 0`,
 ```
 |N_q(t) - π t / √d| ≤ 2 (√(a / d) + 1 / √a) √t,
 ```
-where `π t / √d` is the area of the half-ellipse `q ≤ t`, `y > 0`. -/
+where $`\pi t / \sqrt{d}` is the area of the half-ellipse $`q \le t`, $`y > 0`. -/
 theorem abs_nonaxialCount_sub_le (ha : 0 < q.a) {d : ℕ} (hd : 0 < d) (hdiscr : q.discrim = -d)
     {t : ℝ} (ht : 0 ≤ t) :
     |(q.nonaxialCount t : ℝ) - π * t / √d| ≤ 2 * (√(q.a / d) + 1 / √q.a) * √t := by
@@ -579,9 +602,9 @@ theorem abs_nonaxialCount_sub_le (ha : 0 < q.a) {d : ℕ} (hd : 0 < d) (hdiscr :
   constructor <;> linarith
 
 open Asymptotics Filter in
-/-- **The nonaxial asymptotic.** For a positive definite integral form `q` of discriminant
-`-d < 0`, `N_q(t) ∼ π t / √d` as `t → ∞`: the count is asymptotic to the area of the
-half-ellipse `q ≤ t`, `y > 0`. -/
+/-- *The nonaxial asymptotic.* For a positive definite integral form {lean}`q` of discriminant
+$`-d < 0`, $`N_q(t) \sim \pi t / \sqrt{d}` as $`t \to \infty`: the count is asymptotic to the area
+of the half-ellipse $`q \le t`, $`y > 0`. -/
 theorem isEquivalent_nonaxialCount (ha : 0 < q.a) {d : ℕ} (hd : 0 < d)
     (hdiscr : q.discrim = -d) :
     (fun t ↦ (q.nonaxialCount t : ℝ)) ~[atTop] fun t ↦ π * t / √d := by

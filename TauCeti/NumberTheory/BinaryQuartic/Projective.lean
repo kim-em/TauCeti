@@ -9,11 +9,13 @@ public import TauCeti.NumberTheory.BinaryQuartic.Action
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
 
+set_option doc.verso true
+
 /-!
 # Projective changes of variables in binary quartics
 
-The determinant-twisted substitution descends to an action of `PGL₂` and commutes with
-base change. This is the action on binary quartics used in two-descent.
+The determinant-twisted substitution descends to an action of $`\operatorname{PGL}_2` and commutes
+with base change. This is the action on binary quartics used in two-descent.
 
 ## References
 
@@ -75,8 +77,8 @@ def projectiveOrbitEquiv :
 @[simp] theorem projectiveOrbitEquiv_symm_mk (f : BinaryQuartic ℤ) :
     projectiveOrbitEquiv.symm ⟦f⟧ = ⟦f⟧ := (rfl)
 
-/-- The coefficient of `x^(4-i) y^i` under the twisted action of `diag(1,u)` is
-scaled by `u^(i-2)`. Multiplying by `u²` writes the formula with natural powers. -/
+/-- The coefficient of $`x^{4-i} y^i` under the twisted action of $`\operatorname{diag}(1,u)` is
+scaled by $`u^{i-2}`. Multiplying by $`u^2` writes the formula with natural powers. -/
 theorem sq_mul_mk_diagGL_smul_apply (u : Rˣ) (f : BinaryQuartic R) (i : Fin 5) :
     (u : R) ^ 2 * (ProjGenLinGroup.mk (GeneralLinearGroup.diagonal ![1, u]) • f) i =
       (u : R) ^ i.val * f i := by

@@ -7,25 +7,28 @@ module
 
 public import TauCeti.NumberTheory.ArithmeticFunction.SquarefreeTotientSum.Weighted
 public import TauCeti.NumberTheory.AbelSummation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower bounds for the weighted sieve diagonal
 
-Abel summation converts a lower bound `S(t) ≥ log t + A` for the squarefree
-reciprocal-totient sum into a lower bound for Montgomery–Vaughan's weighted diagonal
-`weightedSieveDiagonal 1 Q N`. The lower bound is needed only between a positive
-cutoff `z` and `Q`; the nonnegative contribution below `z` is retained in the Abel
+Abel summation converts a lower bound $`S(t) \ge \log t + A` for the squarefree reciprocal-totient
+sum into a lower bound for Montgomery–Vaughan's weighted diagonal
+{forward_lean (ns := TauCeti)}`weightedSieveDiagonal 1 Q N`. The lower bound is needed only between
+a positive cutoff $`z` and $`Q`; the nonnegative contribution below $`z` is retained in the Abel
 identity and then discarded.
 
-The resulting expression is explicit in `z`, `Q`, `N`, and `A`. At `z = 6`,
-`A = 1.07`, and `3 Q² ≤ 2 N`, it has the form used in the large-range proof of
+The resulting expression is explicit in $`z`, $`Q`, $`N`, and $`A`. At $`z = 6`,
+$`A = 1.07`, and $`3 Q^2 \le 2 N`, it has the form used in the large-range proof of
 the Brun–Titchmarsh inequality.
 
 ## References
 
-* H. L. Montgomery and R. C. Vaughan, *The large sieve*, Mathematika 20 (1973),
+* H. L. Montgomery and R. C. Vaughan, _The large sieve_, Mathematika 20 (1973),
   Theorem 2 and Lemma 7.
-* H. L. Montgomery, *The analytic principle of the large sieve*, Bull. Amer.
+* H. L. Montgomery, _The analytic principle of the large sieve_, Bull. Amer.
   Math. Soc. 84 (1978), §8.
 -/
 
@@ -117,8 +120,8 @@ private theorem diagonal_log_model (Q N : ℕ) {z : ℝ}
   linarith
 
 /-- A logarithmic lower bound for the unweighted squarefree reciprocal-totient sum
-on `[z, Q]` gives an explicit lower bound for the weighted sieve diagonal.
-No sign assumption on the additive constant `A` is required. -/
+on $`[z, Q]` gives an explicit lower bound for the weighted sieve diagonal.
+No sign assumption on the additive constant {lean}`A` is required. -/
 theorem le_mul_weightedSieveDiagonal_of_log_le {Q N : ℕ} {z A : ℝ}
     (hz : 0 < z) (hzQ : z ≤ Q)
     (hS : ∀ t ∈ Set.Icc z (Q : ℝ), log t + A ≤
@@ -164,10 +167,10 @@ theorem le_mul_weightedSieveDiagonal_of_log_le {Q N : ℕ} {z A : ℝ}
   dsimp [K, S] at hInt hzero hsplit
   linarith
 
-/-- The weighted diagonal estimate at cutoff `6`, with an arbitrary additive
-constant in the unweighted bound. At `A = 1.07` this is Montgomery–Vaughan's
-estimate. The restriction `3 Q² ≤ 2 N` allows any integral cutoff at or below
-`√(2 N / 3)`. -/
+/-- The weighted diagonal estimate at cutoff $`6`, with an arbitrary additive
+constant in the unweighted bound. At $`A = 1.07` this is Montgomery–Vaughan's
+estimate. The restriction $`3 Q^2 \le 2 N` allows any integral cutoff at or below
+$`\sqrt{2 N / 3}`. -/
 theorem le_mul_weightedSieveDiagonal_six_of_log_le {Q N : ℕ} {A : ℝ} (hQ : 6 ≤ Q)
     (hQN : 3 * (Q : ℝ) ^ 2 ≤ 2 * N)
     (hS : ∀ t ∈ Set.Icc (6 : ℝ) Q, log t + A ≤

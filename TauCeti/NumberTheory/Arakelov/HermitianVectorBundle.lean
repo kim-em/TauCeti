@@ -14,44 +14,55 @@ public import TauCeti.NumberTheory.Arakelov.SectionDegree
 
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.RingTheory.Flat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hermitian vector bundles over the ring of integers
 
-Let `K` be a number field. A hermitian vector bundle over `Spec 𝓞 K` is a finitely generated
-projective `𝓞 K`-module `E` together with, for every field embedding `σ : K →+* ℂ`, a positive
-definite hermitian inner product `h_σ` on the complex vector space `E_σ = ℂ ⊗[𝓞 K, σ] E`, such
-that `h_{conj σ}(1 ⊗ x, 1 ⊗ y)` is the complex conjugate of `h_σ(1 ⊗ x, 1 ⊗ y)` for `x y : E`.
+Let $`K` be a number field. A hermitian vector bundle over $`\operatorname{Spec} \mathcal{O} K` is a
+finitely generated projective $`\mathcal{O} K`-module $`E` together with, for every field embedding
+$`\sigma : K \to \mathbb{C}`, a positive definite hermitian inner product $`h_{\sigma}` on the
+complex vector space $`E_{\sigma} = \mathbb{C} \otimes_{\mathcal{O} K, \sigma} E`, such that
+$`h_{\operatorname{conj}(\sigma)}(1 \otimes x, 1 \otimes y)` is the complex conjugate of
+$`h_{\sigma}(1 \otimes x, 1 \otimes y)` for $`x, y \in E`.
 
-The complex fibre `ComplexFiber σ E` is `ComplexAlong σ ⊗[𝓞 K] E`, where `ComplexAlong σ` is a
-type synonym of `ℂ` carrying the `𝓞 K`-algebra structure given by `σ`; it is a complex vector
-space through the left factor.
+The complex fibre $`\operatorname{ComplexFiber}(\sigma, E)` is
+$`\operatorname{ComplexAlong}(\sigma) \otimes_{\mathcal{O} K} E`, where
+$`\operatorname{ComplexAlong}(\sigma)` is a type synonym of $`\mathbb{C}` carrying the
+$`\mathcal{O} K`-algebra structure given by $`\sigma`; it is a complex vector space through the left
+factor.
 
 ## Main definitions
 
-The structure is `TauCeti.HermitianVectorBundle`; the other names are in its namespace.
+The structure is {forward}`TauCeti.HermitianVectorBundle`; the other names are in its namespace.
 
-* `ComplexAlong σ`: the complex numbers as an `𝓞 K`-algebra through `σ : K →+* ℂ`.
-* `Metric K E`: a family of positive definite hermitian inner products on the complex fibres
-  of `E`, compatible with complex conjugation of embeddings.
-* `HermitianVectorBundle K`: a finitely generated projective `𝓞 K`-module with a
-  hermitian metric.
-* `rank`: the rank `finrank K (K ⊗[𝓞 K] E)`.
-* `trivial`: the trivial bundle `Ō_K`, with `h_σ(1, 1) = 1`.
-* `rescale`: the bundle `Ē(c)` with norms `e^{-c} ‖·‖_σ`.
-* `Isometry`: `𝓞 K`-linear isomorphisms whose complexifications
+* $`\operatorname{ComplexAlong}(\sigma)`: the complex numbers as an $`\mathcal{O} K`-algebra through
+  $`\sigma : K \to \mathbb{C}`.
+* {forward}`TauCeti.HermitianVectorBundle.Metric` $`K` $`E`: a family of positive definite hermitian
+  inner products on the complex fibres of $`E`, compatible with complex conjugation of embeddings.
+* {forward}`TauCeti.HermitianVectorBundle` $`K`: a finitely generated projective
+  $`\mathcal{O} K`-module with a hermitian metric.
+* {forward (full := TauCeti.HermitianVectorBundle.rank)}`rank`: the rank
+  $`\operatorname{finrank}_K(K \otimes_{\mathcal{O} K} E)`.
+* {name}`trivial`: the trivial bundle $`\bar{O}_K`, with $`h_{\sigma}(1, 1) = 1`.
+* {forward (full := TauCeti.HermitianVectorBundle.rescale)}`rescale`: the bundle $`\bar{E}(c)` with
+  norms $`e^{-c} \|\cdot\|_{\sigma}`.
+* {name}`Isometry`: $`\mathcal{O} K`-linear isomorphisms whose complexifications
   are unitary at every embedding.
-* `sectionDegree`: the expression `log #(E / 𝓞 K • s) - Σ_σ log ‖s‖_σ` attached to a section `s`,
-  `TauCeti.sectionDegreeOfNorms` for the norms of the bundle. For a nonzero section of a bundle
-  of rank one it is the Arakelov degree of the bundle; for other bundles or sections it is only
-  this expression, not a degree of the bundle.
+* {forward (full := TauCeti.HermitianVectorBundle.sectionDegree)}`sectionDegree`: the expression
+  $`\log \#(E / \mathcal{O} K \cdot s) - \sum_{\sigma} \log \|s\|_{\sigma}` attached to a section
+  $`s`, {name}`TauCeti.sectionDegreeOfNorms` for the norms of the bundle. For a nonzero section of a
+  bundle of rank one it is the Arakelov degree of the bundle; for other bundles or sections it is
+  only this expression, not a degree of the bundle.
 
 ## References
 
-* P. Deligne, *Preuve des conjectures de Tate et de Shafarevitch*, Séminaire Bourbaki 616
+* P. Deligne, _Preuve des conjectures de Tate et de Shafarevitch_, Séminaire Bourbaki 616
   (1983/84), §1.1, pp. 25–26.
-* L. Szpiro, *Degrés, intersections, hauteurs*, Astérisque 127 (1985), §1.2, p. 13.
-* J.-B. Bost, *Périodes et isogénies des variétés abéliennes sur les corps de nombres*,
+* L. Szpiro, _Degrés, intersections, hauteurs_, Astérisque 127 (1985), §1.2, p. 13.
+* J.-B. Bost, _Périodes et isogénies des variétés abéliennes sur les corps de nombres_,
   Séminaire Bourbaki 795 (1994/95), Appendice A.1–A.2.
 -/
 
@@ -65,40 +76,43 @@ variable {K : Type*} [Field K]
 
 namespace HermitianVectorBundle
 
-/-- The complex numbers, viewed as an algebra over `𝓞 K` through the field embedding
-`σ : K →+* ℂ`. The complex fibre of an `𝓞 K`-module `E` at `σ` is
-`ComplexAlong σ ⊗[𝓞 K] E`. -/
+/-- The complex numbers, viewed as an algebra over {lean}`𝓞 K` through the field embedding
+$`\sigma : K \to \mathbb{C}`. The complex fibre of an {lean}`𝓞 K`-module $`E` at $`\sigma` is
+$`\operatorname{ComplexAlong}(\sigma) \otimes_{\mathcal{O} K} E`. -/
 @[expose] def ComplexAlong (_σ : K →+* ℂ) : Type := ℂ
 
 namespace ComplexAlong
 
 variable (σ : K →+* ℂ)
 
-/-- The commutative ring structure of `ℂ` on `ComplexAlong σ`. -/
+/-- The commutative ring structure of $`\mathbb{C}` on {lean}`ComplexAlong σ`. -/
 instance instCommRing : CommRing (ComplexAlong σ) := inferInstanceAs (CommRing ℂ)
 
-/-- The `ℂ`-algebra structure of `ℂ` on `ComplexAlong σ`. -/
+/-- The $`\mathbb{C}`-algebra structure of $`\mathbb{C}` on {lean}`ComplexAlong σ`. -/
 instance instAlgebraComplex : Algebra ℂ (ComplexAlong σ) := inferInstanceAs (Algebra ℂ ℂ)
 
-/-- The `𝓞 K`-algebra structure on `ComplexAlong σ` given by the embedding `σ`. -/
+/-- The {lean}`𝓞 K`-algebra structure on {lean}`ComplexAlong σ` given by the embedding {lean}`σ`. -/
 instance instAlgebraRingOfIntegers : Algebra (𝓞 K) (ComplexAlong σ) :=
   RingHom.toAlgebra ((σ.comp (algebraMap (𝓞 K) K) : 𝓞 K →+* ℂ) : 𝓞 K →+* ComplexAlong σ)
 
-/-- Integers of `K` and complex numbers act on `ComplexAlong σ` by commuting multiplications. -/
+/-- Integers of {lean}`K` and complex numbers act on {lean}`ComplexAlong σ` by commuting
+multiplications. -/
 instance instSMulCommClass : SMulCommClass (𝓞 K) ℂ (ComplexAlong σ) where
   smul_comm a c z := by
     rw [Algebra.smul_def a, Algebra.smul_def a]
     exact mul_smul_comm c _ z
 
-/-- The identification of `ComplexAlong σ` with `ℂ`. -/
+/-- The identification of {lean}`ComplexAlong σ` with $`\mathbb{C}`. -/
 @[expose] def toComplex : ComplexAlong σ ≃ₗ[ℂ] ℂ := LinearEquiv.refl ℂ ℂ
 
-/-- An integer `a` of `K` acts on `ComplexAlong σ` as the complex number `σ(a)`. -/
+/-- An integer {lean}`a` of {lean}`K` acts on {lean}`ComplexAlong σ` as the complex number
+$`\sigma(a)`. -/
 theorem toComplex_algebraMap (a : 𝓞 K) :
     toComplex σ (algebraMap (𝓞 K) (ComplexAlong σ) a) = σ (algebraMap (𝓞 K) K a) :=
   (rfl)
 
-/-- The image of an integer `a` of `K` in `ComplexAlong σ` is that of the complex number `σ(a)`. -/
+/-- The image of an integer {lean}`a` of {lean}`K` in {lean}`ComplexAlong σ` is that of the complex
+number $`\sigma(a)`. -/
 theorem algebraMap_ringOfIntegers_eq (a : 𝓞 K) :
     algebraMap (𝓞 K) (ComplexAlong σ) a =
       algebraMap ℂ (ComplexAlong σ) (σ (algebraMap (𝓞 K) K a)) :=
@@ -106,18 +120,20 @@ theorem algebraMap_ringOfIntegers_eq (a : 𝓞 K) :
 
 end ComplexAlong
 
-/-- The complex fibre `E_σ = ℂ ⊗[𝓞 K, σ] E` of an `𝓞 K`-module at a field embedding `σ`. -/
+/-- The complex fibre $`E_{\sigma} = \mathbb{C} \otimes_{\mathcal{O} K, \sigma} E` of an
+{lean}`𝓞 K`-module at a field embedding {lean}`σ`. -/
 abbrev ComplexFiber (σ : K →+* ℂ) (E : Type*) [AddCommGroup E] [Module (𝓞 K) E] : Type _ :=
   ComplexAlong σ ⊗[𝓞 K] E
 
 variable (K) in
-/-- A hermitian metric on an `𝓞 K`-module `E`: for every embedding `σ : K →+* ℂ` a positive
-definite hermitian inner product on the complex fibre `E_σ`, such that
-`h_{conj σ}(1 ⊗ x, 1 ⊗ y) = conj (h_σ(1 ⊗ x, 1 ⊗ y))` for `x y : E`. Inner products are conjugate
-linear in the first argument, as in Mathlib. -/
+/-- A hermitian metric on an {lean}`𝓞 K`-module {lean}`E`: for every embedding
+$`\sigma : K \to \mathbb{C}` a positive definite hermitian inner product on the complex fibre
+$`E_{\sigma}`, such that
+$`h_{\operatorname{conj}(\sigma)}(1 \otimes x, 1 \otimes y) = \operatorname{conj}(h_{\sigma}(1 \otimes x, 1 \otimes y))`
+for $`x, y \in E`. Inner products are conjugate linear in the first argument, as in Mathlib. -/
 @[ext]
 structure Metric (E : Type*) [AddCommGroup E] [Module (𝓞 K) E] where
-  /-- The inner product on the complex fibre at `σ`. -/
+  /-- The inner product on the complex fibre at {lean}`σ`. -/
   core (σ : K →+* ℂ) : InnerProductSpace.Core ℂ (ComplexFiber σ E)
   /-- The inner products at conjugate embeddings are conjugate on the integral elements. -/
   inner_conjugate (σ : K →+* ℂ) (x y : E) :
@@ -128,10 +144,11 @@ end HermitianVectorBundle
 
 open HermitianVectorBundle in
 variable (K) in
-/-- A hermitian vector bundle over `Spec 𝓞 K`: a finitely generated projective `𝓞 K`-module
-with a hermitian metric. A hermitian line bundle is one of rank one. -/
+/-- A hermitian vector bundle over $`\operatorname{Spec} \mathcal{O} K`: a finitely generated
+projective {lean}`𝓞 K`-module with a hermitian metric. A hermitian line bundle is one of rank one.
+-/
 structure HermitianVectorBundle where
-  /-- The underlying `𝓞 K`-module. -/
+  /-- The underlying {lean}`𝓞 K`-module. -/
   carrier : Type*
   [addCommGroup : AddCommGroup carrier]
   [module : Module (𝓞 K) carrier]
@@ -148,27 +165,28 @@ instance instCoeSort : CoeSort (HermitianVectorBundle K) (Type _) := ⟨carrier�
 
 variable (E F : HermitianVectorBundle K)
 
-/-- The inner product `h_σ` on the complex fibre `E_σ`. -/
+/-- The inner product $`h_{\sigma}` on the complex fibre $`E_{\sigma}`. -/
 def inner (σ : K →+* ℂ) (v w : ComplexFiber σ E) : ℂ := (E.metric.core σ).inner v w
 
-/-- The norm `‖x‖_σ = h_σ(1 ⊗ x, 1 ⊗ x) ^ (1 / 2)` of an element `x : E` at an embedding `σ`. -/
+/-- The norm $`\|x\|_{\sigma} = h_{\sigma}(1 \otimes x, 1 \otimes x)^{1 / 2}` of an element $`x : E`
+at an embedding {lean}`σ`. -/
 def norm (σ : K →+* ℂ) (x : E) : ℝ :=
   Real.sqrt (RCLike.re (E.inner σ (1 ⊗ₜ x) (1 ⊗ₜ x)))
 
-/-- The rank of a hermitian vector bundle: the dimension of its generic fibre `K ⊗[𝓞 K] E`. -/
+/-- The rank of a hermitian vector bundle: the dimension of its generic fibre {lean}`K ⊗[𝓞 K] E`. -/
 def rank : ℕ := finrank K (K ⊗[𝓞 K] E)
 
-/-- The inner product of `E` at `σ` is the one of its metric. -/
+/-- The inner product of {lean}`E` at {lean}`σ` is the one of its metric. -/
 theorem inner_def (σ : K →+* ℂ) (v w : ComplexFiber σ E) :
     E.inner σ v w = (E.metric.core σ).inner v w :=
   (rfl)
 
-/-- The norm of `x : E` at `σ` is `h_σ(1 ⊗ x, 1 ⊗ x) ^ (1 / 2)`. -/
+/-- The norm of $`x : E` at {lean}`σ` is $`h_{\sigma}(1 \otimes x, 1 \otimes x)^{1 / 2}`. -/
 theorem norm_def (σ : K →+* ℂ) (x : E) :
     E.norm σ x = Real.sqrt (RCLike.re (E.inner σ (1 ⊗ₜ x) (1 ⊗ₜ x))) :=
   (rfl)
 
-/-- The rank of `E` is the dimension of its generic fibre `K ⊗[𝓞 K] E`. -/
+/-- The rank of {lean}`E` is the dimension of its generic fibre {lean}`K ⊗[𝓞 K] E`. -/
 theorem rank_def : E.rank = finrank K (K ⊗[𝓞 K] E) :=
   (rfl)
 
@@ -178,12 +196,12 @@ theorem inner_conjugate (σ : K →+* ℂ) (x y : E) :
       conj (E.inner σ (1 ⊗ₜ x) (1 ⊗ₜ y)) :=
   E.metric.inner_conjugate σ x y
 
-/-- The norm of an element of `E` is the same at conjugate embeddings. -/
+/-- The norm of an element of {lean}`E` is the same at conjugate embeddings. -/
 theorem norm_conjugate (σ : K →+* ℂ) (x : E) :
     E.norm (ComplexEmbedding.conjugate σ) x = E.norm σ x := by
   simp only [norm, inner_conjugate, RCLike.conj_re]
 
-/-- An isometry of hermitian vector bundles: an `𝓞 K`-linear isomorphism whose
+/-- An isometry of hermitian vector bundles: an {lean}`𝓞 K`-linear isomorphism whose
 complexification is unitary at every embedding. -/
 structure Isometry extends E ≃ₗ[𝓞 K] F where
   /-- The complexification at every embedding preserves the inner products. -/
@@ -194,7 +212,7 @@ structure Isometry extends E ≃ₗ[𝓞 K] F where
 
 variable {E F}
 
-/-- Two isometries with the same underlying `𝓞 K`-linear map are equal. -/
+/-- Two isometries with the same underlying {lean}`𝓞 K`-linear map are equal. -/
 theorem Isometry.toLinearEquiv_injective :
     Function.Injective (Isometry.toLinearEquiv : Isometry E F → E ≃ₗ[𝓞 K] F) := by
   rintro ⟨f, hf⟩ ⟨g, hg⟩ (rfl : f = g)
@@ -221,7 +239,7 @@ theorem Isometry.norm_apply (f : Isometry E F) (σ : K →+* ℂ) (x : E) :
 
 variable (E) in
 /-- A nonzero element of a hermitian vector bundle stays nonzero in every complex fibre, since
-`E` is flat and `𝓞 K → ℂ` is injective. -/
+{lean}`E` is flat and {lean}`𝓞 K → ℂ` is injective. -/
 theorem one_tmul_ne_zero (σ : K →+* ℂ) {x : E} (hx : x ≠ 0) :
     (1 : ComplexAlong σ) ⊗ₜ[𝓞 K] x ≠ 0 := by
   have : FaithfulSMul (𝓞 K) (ComplexAlong σ) :=
@@ -239,7 +257,8 @@ theorem norm_pos (σ : K →+* ℂ) {x : E} (hx : x ≠ 0) : 0 < E.norm σ x := 
   exact fun h => E.one_tmul_ne_zero σ hx (InnerProductSpace.Core.normSq_eq_zero.1 h)
 
 variable (E) in
-/-- An integer `a` of `K` scales the norm at `σ` by `|σ(a)|`: `‖a • x‖_σ = |σ(a)| ‖x‖_σ`. -/
+/-- An integer {lean}`a` of {lean}`K` scales the norm at {lean}`σ` by $`|\sigma(a)|`:
+$`\|a \cdot x\|_{\sigma} = |\sigma(a)| \|x\|_{\sigma}`. -/
 theorem norm_smul (σ : K →+* ℂ) (a : 𝓞 K) (x : E) :
     E.norm σ (a • x) = ‖σ (algebraMap (𝓞 K) K a)‖ * E.norm σ x := by
   set z := σ (algebraMap (𝓞 K) K a)
@@ -266,33 +285,36 @@ section Trivial
 
 variable (σ : K →+* ℂ)
 
-/-- The identification `z ⊗ a ↦ σ(a) z` of the complex fibre of `𝓞 K` at `σ` with `ℂ`. -/
+/-- The identification $`z \otimes a \mapsto \sigma(a) z` of the complex fibre of {lean}`𝓞 K` at
+{lean}`σ` with $`\mathbb{C}`. -/
 def trivialFiberEquiv : ComplexFiber σ (𝓞 K) ≃ₗ[ℂ] ℂ :=
   ((AlgebraTensorModule.rid (𝓞 K) (ComplexAlong σ) (ComplexAlong σ)).restrictScalars ℂ).trans
     (ComplexAlong.toComplex σ)
 
-/-- `trivialFiberEquiv σ` sends `1 ⊗ a` to `σ(a)`. -/
+/-- {lean}`trivialFiberEquiv σ` sends $`1 \otimes a` to $`\sigma(a)`. -/
 @[simp]
 theorem trivialFiberEquiv_one_tmul (a : 𝓞 K) :
     trivialFiberEquiv σ ((1 : ComplexAlong σ) ⊗ₜ a) = σ (algebraMap (𝓞 K) K a) :=
   mul_one _
 
-/-- The standard inner product `h_σ(v, w) = conj (v) * w` on the complex fibre of `𝓞 K`: the
-inner product of `ℂ` pulled back along `trivialFiberEquiv σ`. -/
+/-- The standard inner product $`h_{\sigma}(v, w) = \operatorname{conj}(v) \cdot w` on the complex
+fibre of {lean}`𝓞 K`: the inner product of $`\mathbb{C}` pulled back along
+{lean}`trivialFiberEquiv σ`. -/
 @[instance_reducible]
 def trivialCore : InnerProductSpace.Core ℂ (ComplexFiber σ (𝓞 K)) :=
   letI := NormedAddCommGroup.induced _ ℂ (trivialFiberEquiv σ) (trivialFiberEquiv σ).injective
   letI := InnerProductSpace.induced (𝕜 := ℂ) (trivialFiberEquiv σ)
   InnerProductSpace.toCore
 
-/-- The standard inner product on the complex fibre of `𝓞 K` is `conj (v) * w`. -/
+/-- The standard inner product on the complex fibre of {lean}`𝓞 K` is
+$`\operatorname{conj}(v) \cdot w`. -/
 theorem trivialCore_inner (v w : ComplexFiber σ (𝓞 K)) :
     (trivialCore σ).inner v w = conj (trivialFiberEquiv σ v) * trivialFiberEquiv σ w :=
   RCLike.inner_apply' _ _
 
 variable (K) in
-/-- The trivial hermitian line bundle `Ō_K = (𝓞 K, |·|_σ)`, with `h_σ(1, 1) = 1` for every
-embedding `σ`. -/
+/-- The trivial hermitian line bundle $`\bar{O}_K = (\mathcal{O} K, |\cdot|_{\sigma})`, with
+$`h_{\sigma}(1, 1) = 1` for every embedding $`\sigma`. -/
 abbrev trivial : HermitianVectorBundle K where
   carrier := 𝓞 K
   metric :=
@@ -300,20 +322,21 @@ abbrev trivial : HermitianVectorBundle K where
       inner_conjugate σ x y := by
         simp [trivialCore_inner, ComplexEmbedding.conjugate_coe_eq] }
 
-/-- The inner product of `Ō_K` at `σ` on integral elements is `conj (σ x) * σ y`. -/
+/-- The inner product of $`\bar{O}_K` at {lean}`σ` on integral elements is {lean}`conj (σ x) * σ y`.
+-/
 @[simp]
 theorem trivial_inner (x y : 𝓞 K) :
     (trivial K).inner σ ((1 : ComplexAlong σ) ⊗ₜ[𝓞 K] x) (1 ⊗ₜ y) =
       conj (σ (algebraMap (𝓞 K) K x)) * σ (algebraMap (𝓞 K) K y) := by
   rw [inner, trivialCore_inner, trivialFiberEquiv_one_tmul, trivialFiberEquiv_one_tmul]
 
-/-- The norm on `Ō_K` at `σ` is the absolute value `|σ(x)|`. -/
+/-- The norm on $`\bar{O}_K` at {lean}`σ` is the absolute value $`|\sigma(x)|`. -/
 @[simp]
 theorem trivial_norm (x : 𝓞 K) : (trivial K).norm σ x = ‖σ (algebraMap (𝓞 K) K x)‖ := by
   rw [norm, trivial_inner, RCLike.conj_mul, ← RCLike.ofReal_pow, RCLike.ofReal_re,
     Real.sqrt_sq (norm_nonneg _)]
 
-/-- The section `1` of `Ō_K` has norm one at every embedding. -/
+/-- The section $`1` of $`\bar{O}_K` has norm one at every embedding. -/
 theorem trivial_norm_one : (trivial K).norm σ 1 = 1 := by
   simp [trivial_norm]
 
@@ -326,8 +349,8 @@ end Trivial
 
 section Rescale
 
-/-- The inner products of `Ē(c)`: those of `Ē` pulled back along multiplication by `e^{-c}`,
-that is, multiplied by `e^{-2c}`. -/
+/-- The inner products of $`\bar{E}(c)`: those of {forward_lean}`Ē` pulled back along multiplication
+by $`e^{-c}`, that is, multiplied by $`e^{-2c}`. -/
 @[instance_reducible]
 def rescaleCore (c : ℝ) (σ : K →+* ℂ) : InnerProductSpace.Core ℂ (ComplexFiber σ E) :=
   let f := LinearEquiv.smulOfNeZero ℂ (ComplexFiber σ E) (Real.exp (-c) : ℂ)
@@ -337,7 +360,7 @@ def rescaleCore (c : ℝ) (σ : K →+* ℂ) : InnerProductSpace.Core ℂ (Compl
   @InnerProductSpace.toCore ℂ _ _ (NormedAddCommGroup.induced _ _ f f.injective)
     (InnerProductSpace.induced (𝕜 := ℂ) f)
 
-/-- The inner products of `Ē(c)` are those of `Ē` multiplied by `e^{-2c}`. -/
+/-- The inner products of $`\bar{E}(c)` are those of {forward_lean}`Ē` multiplied by $`e^{-2c}`. -/
 theorem rescaleCore_inner (c : ℝ) (σ : K →+* ℂ) (v w : ComplexFiber σ E) :
     (E.rescaleCore c σ).inner v w = ((Real.exp (-c) ^ 2 : ℝ) : ℂ) * E.inner σ v w := by
   set a : ℂ := ((Real.exp (-c) : ℝ) : ℂ)
@@ -347,8 +370,8 @@ theorem rescaleCore_inner (c : ℝ) (σ : K →+* ℂ) (v w : ComplexFiber σ E)
   rw [h, (E.metric.core σ).smul_left, hr, Complex.conj_ofReal, ← mul_assoc, ← Complex.ofReal_mul,
     ← sq, inner]
 
-/-- The rescaled bundle `Ē(c)`: the same module, with every norm multiplied by `e^{-c}`, so
-that every inner product is multiplied by `e^{-2c}`. -/
+/-- The rescaled bundle $`\bar{E}(c)`: the same module, with every norm multiplied by $`e^{-c}`, so
+that every inner product is multiplied by $`e^{-2c}`. -/
 @[expose]
 def rescale (c : ℝ) : HermitianVectorBundle K where
   carrier := E
@@ -358,13 +381,13 @@ def rescale (c : ℝ) : HermitianVectorBundle K where
         rw [rescaleCore_inner, rescaleCore_inner, map_mul, Complex.conj_ofReal,
           E.inner_conjugate] }
 
-/-- The inner products of `Ē(c)` are those of `Ē` multiplied by `e^{-2c}`. -/
+/-- The inner products of $`\bar{E}(c)` are those of {forward_lean}`Ē` multiplied by $`e^{-2c}`. -/
 @[simp]
 theorem rescale_inner (c : ℝ) (σ : K →+* ℂ) (v w : ComplexFiber σ E) :
     (E.rescale c).inner σ v w = ((Real.exp (-c) ^ 2 : ℝ) : ℂ) * E.inner σ v w :=
   E.rescaleCore_inner c σ v w
 
-/-- Rescaling multiplies every norm by `e^{-c}`. -/
+/-- Rescaling multiplies every norm by $`e^{-c}`. -/
 @[simp]
 theorem rescale_norm (c : ℝ) (σ : K →+* ℂ) (x : E) :
     (E.rescale c).norm σ x = Real.exp (-c) * E.norm σ x := by
@@ -387,32 +410,35 @@ section SectionDegree
 
 variable [NumberField K]
 
-/-- The expression `log #(E / 𝓞 K • s) - Σ_σ log ‖s‖_σ` attached to a section `s`, the sum
-running over all field embeddings `σ : K →+* ℂ`: `TauCeti.sectionDegreeOfNorms` for the norms of
-`E`. For a nonzero section of a hermitian vector bundle of rank one this is the Arakelov degree of
-the bundle; its independence of the section is the product formula. For other bundles or sections
-it is only this expression. -/
+/-- The expression $`\log \#(E / \mathcal{O} K \cdot s) - \sum_{\sigma} \log \|s\|_{\sigma}`
+attached to a section {lean}`s`, the sum running over all field embeddings
+$`\sigma : K \to \mathbb{C}`: {name}`TauCeti.sectionDegreeOfNorms` for the norms of {lean}`E`. For a
+nonzero section of a hermitian vector bundle of rank one this is the Arakelov degree of the bundle;
+its independence of the section is the product formula. For other bundles or sections it is only
+this expression. -/
 def sectionDegree (s : E) : ℝ :=
   sectionDegreeOfNorms E.norm s
 
-/-- The degree computed with `s` is `log #(E / 𝓞 K • s) - Σ_σ log ‖s‖_σ`. -/
+/-- The degree computed with {lean}`s` is
+$`\log \#(E / \mathcal{O} K \cdot s) - \sum_{\sigma} \log \|s\|_{\sigma}`. -/
 theorem sectionDegree_def (s : E) :
     E.sectionDegree s =
       Real.log (Submodule.span (𝓞 K) {s}).cardQuot - ∑ σ : K →+* ℂ, Real.log (E.norm σ s) :=
   sectionDegreeOfNorms_def _ _
 
-/-- The degree computed with `s` is `TauCeti.sectionDegreeOfNorms` for the norms of `E`. -/
+/-- The degree computed with {lean}`s` is {name}`TauCeti.sectionDegreeOfNorms` for the norms of
+{lean}`E`. -/
 theorem sectionDegree_eq_sectionDegreeOfNorms (s : E) :
     E.sectionDegree s = sectionDegreeOfNorms E.norm s :=
   (rfl)
 
-/-- The degree of `Ō_K` computed with the section `1` is zero. -/
+/-- The degree of $`\bar{O}_K` computed with the section $`1` is zero. -/
 @[simp]
 theorem sectionDegree_trivial_one : (trivial K).sectionDegree 1 = 0 :=
   sectionDegreeOfNorms_eq_zero Ideal.span_singleton_one trivial_norm_one
 
-/-- Rescaling the metric by `e^{-c}` adds `[K : ℚ] c` to the degree computed with a nonzero
-section. -/
+/-- Rescaling the metric by $`e^{-c}` adds $`[K : \mathbb{Q}] c` to the degree computed with a
+nonzero section. -/
 theorem sectionDegree_rescale (c : ℝ) {s : E} (hs : s ≠ 0) :
     (E.rescale c).sectionDegree s = E.sectionDegree s + finrank ℚ K * c := by
   have h := sectionDegreeOfNorms_exp_neg_mul E.norm c fun σ => (E.norm_pos σ hs).ne'

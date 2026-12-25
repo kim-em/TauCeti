@@ -9,31 +9,37 @@ public import TauCeti.NumberTheory.ArithmeticFunction.JordanTotient
 import Mathlib.Data.Finset.NatDivisors
 import Mathlib.Tactic.FieldSimp
 import TauCeti.Data.Nat.Totient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dedekind ψ function
 
-The Dedekind ψ function `ψ = μ² * id`, so `ψ n = ∑_{d ∣ n} μ d ^ 2 * (n / d)`, has the Euler
-product `ψ n = n * ∏_{p ∣ n} (1 + p⁻¹)`, and it is the factor of Jordan's totient function `J₂`
-complementary to Euler's totient function: `ψ n * φ n = J₂ n`.
+The Dedekind ψ function $`\psi = \mu^2 \cdot id`, so
+$`\psi(n) = \sum_{d \mid n} \mu(d)^2 \cdot (n / d)`, has the Euler product
+$`\psi(n) = n \cdot \prod_{p \mid n} (1 + p^{-1})`, and it is the factor of Jordan's totient
+function $`J_2` complementary to Euler's totient function: $`\psi(n) \cdot \varphi(n) = J_2(n)`.
 
 ## Main definitions and results
 
-* `ArithmeticFunction.dedekindPsi`: the Dedekind ψ function `ψ = μ² * id`, with integer values.
-* `ArithmeticFunction.dedekindPsi_eq_prod`: the Euler product `ψ n = n * ∏_{p ∣ n} (1 + p⁻¹)`.
-* `ArithmeticFunction.dedekindPsi_apply_prime_pow`: `ψ (p ^ k) = p ^ (k - 1) * (p + 1)`.
-* `ArithmeticFunction.dedekindPsi_mul_totient`: `ψ n * φ n = J₂ n`.
-* `ArithmeticFunction.dedekindPsi_eq_sum_gcd_totient`: a divisor sum weighted by the totient of
-  the gcd of each factor pair.
+* {forward}`ArithmeticFunction.dedekindPsi`: the Dedekind ψ function $`\psi = \mu^2 \cdot id`, with
+  integer values.
+* {forward}`ArithmeticFunction.dedekindPsi_eq_prod`: the Euler product
+  $`\psi(n) = n \cdot \prod_{p \mid n} (1 + p^{-1})`.
+* {forward}`ArithmeticFunction.dedekindPsi_apply_prime_pow`: $`\psi(p^k) = p^{k - 1} \cdot (p + 1)`.
+* {forward}`ArithmeticFunction.dedekindPsi_mul_totient`: $`\psi(n) \cdot \varphi(n) = J_2(n)`.
+* {forward}`ArithmeticFunction.dedekindPsi_eq_sum_gcd_totient`: a divisor sum weighted by the
+  totient of the gcd of each factor pair.
 
 ## Provenance
 
-The gcd–totient divisor sum adapts the arithmetic identity in Xiangmiao Yin’s
-[count of Cox representatives](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/CoxMatrices/Cardinality.lean#L1-L257).
+The gcd–totient divisor sum adapts the arithmetic identity in Xiangmiao Yin’s [count of Cox
+representatives](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/CoxMatrices/Cardinality.lean#L1-L257).
 
 ## References
 
-* L. E. Dickson, *History of the theory of numbers*, Vol. I, Chapter V.
+* L. E. Dickson, _History of the theory of numbers_, Vol. I, Chapter V.
 -/
 
 public section
@@ -44,10 +50,13 @@ namespace ArithmeticFunction
 
 open scoped ArithmeticFunction.Moebius
 
-/-- The Dedekind ψ function `ψ = μ² * id`, so that `ψ n = ∑_{d ∣ n} μ d ^ 2 * (n / d)`
-(`dedekindPsi_apply`) and `ψ n = n * ∏_{p ∣ n} (1 + p⁻¹)` for `n ≠ 0` (`dedekindPsi_eq_prod`).
-For `N ≠ 0`, `ψ N` is the index of the congruence subgroup `Γ₀(N)` in `SL₂(ℤ)`, compare
-`CongruenceSubgroup.Gamma0_index_mul_prod_primeFactors`. -/
+/-- The Dedekind ψ function $`\psi = \mu^2 \cdot id`, so that
+$`\psi(n) = \sum_{d \mid n} \mu(d)^2 \cdot (n / d)` ({forward}`dedekindPsi_apply`) and
+$`\psi(n) = n \cdot \prod_{p \mid n} (1 + p^{-1})` for $`n \ne 0` ({forward}`dedekindPsi_eq_prod`).
+For $`N \ne 0`, $`\psi N` is the index of the congruence subgroup $`\Gamma_0(N)` in
+$`\operatorname{SL}_2(\mathbb{Z})`, compare
+{name (scope := "TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Index")}`CongruenceSubgroup.Gamma0_index_mul_prod_primeFactors`.
+-/
 def dedekindPsi : ArithmeticFunction ℤ :=
   pmul μ μ * (ArithmeticFunction.id : ArithmeticFunction ℤ)
 
@@ -61,18 +70,18 @@ theorem dedekindPsi_apply (n : ℕ) :
       (fun a b ↦ pmul μ μ a * (ArithmeticFunction.id : ArithmeticFunction ℤ) b)]
   simp [pmul_apply, natCoe_apply, sq]
 
-/-- `ψ` is multiplicative. -/
+/-- $`\psi` is multiplicative. -/
 @[arith_mult]
 theorem isMultiplicative_dedekindPsi : dedekindPsi.IsMultiplicative :=
   (isMultiplicative_moebius.pmul isMultiplicative_moebius).mul isMultiplicative_id.natCast
 
-/-- `ψ 1 = 1`. -/
+/-- $`\psi 1 = 1`. -/
 @[simp]
 theorem dedekindPsi_apply_one : dedekindPsi 1 = 1 :=
   isMultiplicative_dedekindPsi.map_one
 
-/-- The Euler product of the Dedekind ψ function: `ψ n = n * ∏_{p ∣ n} (1 + p⁻¹)` for
-`n ≠ 0`. -/
+/-- The Euler product of the Dedekind ψ function: $`\psi(n) = n \cdot \prod_{p \mid n} (1 + p^{-1})`
+for $`n \ne 0`. -/
 theorem dedekindPsi_eq_prod {R : Type*} [Field R] [CharZero R] {n : ℕ} (hn : n ≠ 0) :
     (dedekindPsi n : R) = n * ∏ p ∈ n.primeFactors, (1 + (p : R)⁻¹) := by
   -- the multiplicative function `d ↦ μ d * d⁻¹`, made zero at `0`
@@ -95,7 +104,7 @@ theorem dedekindPsi_eq_prod {R : Type*} [Field R] [CharZero R] {n : ℕ} (hn : n
     Nat.cast_div (Nat.dvd_of_mem_divisors hd) hdR]
   field_simp
 
-/-- At a prime power, `ψ (p ^ k) = p ^ (k - 1) * (p + 1)` for `k ≠ 0`. -/
+/-- At a prime power, $`\psi(p^k) = p^{k - 1} \cdot (p + 1)` for $`k \ne 0`. -/
 theorem dedekindPsi_apply_prime_pow {p k : ℕ} (hp : p.Prime) (hk : k ≠ 0) :
     dedekindPsi (p ^ k) = (p : ℤ) ^ (k - 1) * (p + 1) := by
   have h := dedekindPsi_eq_prod (R := ℚ) (pow_ne_zero k hp.ne_zero)
@@ -107,12 +116,13 @@ theorem dedekindPsi_apply_prime_pow {p k : ℕ} (hp : p.Prime) (hk : k ≠ 0) :
   field_simp
   ring
 
-/-- At a prime `p`, `ψ p = p + 1`. -/
+/-- At a prime {lean}`p`, $`\psi p = p + 1`. -/
 @[simp]
 theorem dedekindPsi_apply_prime {p : ℕ} (hp : p.Prime) : dedekindPsi p = p + 1 := by
   simpa using dedekindPsi_apply_prime_pow hp one_ne_zero
 
-/-- `ψ` and Euler's totient function multiply to `J₂`: `ψ n * φ n = J₂ n`. -/
+/-- $`\psi` and Euler's totient function multiply to $`J_2`: $`\psi(n) \cdot \varphi(n) = J_2(n)`.
+-/
 theorem dedekindPsi_mul_totient (n : ℕ) : dedekindPsi n * n.totient = jordanTotient 2 n := by
   rcases eq_or_ne n 0 with rfl | hn
   · simp
@@ -124,7 +134,7 @@ theorem dedekindPsi_mul_totient (n : ℕ) : dedekindPsi n * n.totient = jordanTo
   refine Finset.prod_congr rfl fun p _ ↦ ?_
   ring
 
-/-- The Dedekind ψ function is positive away from `0`. -/
+/-- The Dedekind ψ function is positive away from $`0`. -/
 theorem dedekindPsi_pos {n : ℕ} (hn : n ≠ 0) : 0 < dedekindPsi n := by
   have h := dedekindPsi_eq_prod (R := ℚ) hn
   have hpos : (0 : ℚ) < n * ∏ p ∈ n.primeFactors, (1 + (p : ℚ)⁻¹) :=

@@ -7,43 +7,51 @@ module
 
 public import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
 public import Mathlib.RingTheory.Trace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting additive characters through the trace
 
-For an extension `E/F` of commutative rings and an additive character `ψ` of `F`, the character
-`ψ.liftTrace E` of `E` is `ψ ∘ Tr_{E/F}`, where `Tr_{E/F} = Algebra.trace F E` is the trace. For a
-finite extension of finite fields it is the additive character against which the Gauss sum of a
-norm-lifted multiplicative character is taken in the Hasse–Davenport relation, and it carries the
-canonical additive character of `F` to that of `E` (`TauCeti.FiniteField.liftTrace_stdAddChar`).
+For an extension $`E/F` of commutative rings and an additive character $`\psi` of $`F`, the
+character $`\operatorname{liftTrace}_E(\psi)` of $`E` is $`\psi \circ \operatorname{Tr}_{E/F}`,
+where $`\operatorname{Tr}_{E/F}` = {name}`Algebra.trace` F E is the trace. For a finite extension of
+finite fields it is the additive character against which the Gauss sum of a norm-lifted
+multiplicative character is taken in the Hasse–Davenport relation, and it carries the canonical
+additive character of $`F` to that of $`E`
+({name (scope := "TauCeti.NumberTheory.AddCharacter.FiniteField")}`TauCeti.FiniteField.liftTrace_stdAddChar`).
 
 Lifting is compatible with the group structure of the characters and with shifts, and it is
 transitive in a tower of finite free extensions, by the transitivity of the trace
-(`Algebra.trace_trace`). On the image of `F` in a free extension of rank `n`, the trace is
-multiplication by `n` (`Algebra.trace_algebraMap`), so the lift restricts to `ψⁿ`: for an
-extension `𝔽_{q^n}/𝔽_q` the canonical character of `𝔽_{q^n}` restricts to the `n`-th power of
-that of `𝔽_q`, which is trivial exactly when the characteristic divides `n`. For a finite
-separable extension of fields the trace is surjective (`Algebra.trace_surjective`), so lifting is
-injective and preserves primitivity.
+({name}`Algebra.trace_trace`). On the image of $`F` in a free extension of rank $`n`, the trace is
+multiplication by $`n` ({name}`Algebra.trace_algebraMap`), so the lift restricts to $`\psi^n`: for
+an extension $`\mathbb{F}_{q^n}/\mathbb{F}_q` the canonical character of $`\mathbb{F}_{q^n}`
+restricts to the $`n`-th power of that of $`\mathbb{F}_q`, which is trivial exactly when the
+characteristic divides $`n`. For a finite separable extension of fields the trace is surjective
+({name}`Algebra.trace_surjective`), so lifting is injective and preserves primitivity.
 
 ## Main definitions
 
-* `AddChar.liftTrace`: the lift `ψ ∘ Tr_{E/F}` of an additive character of `F` to `E`.
+* {forward}`AddChar.liftTrace`: the lift $`\psi \circ \operatorname{Tr}_{E/F}` of an additive
+  character of $`F` to $`E`.
 
 ## Main results
 
-* `AddChar.liftTrace_mulShift`: the lift of the shift of `ψ` by `a ∈ F` is the shift of the lift
-  by the image of `a` in `E`.
-* `AddChar.liftTrace_liftTrace`: lifting is transitive in a tower `F ⊆ E ⊆ K`.
-* `AddChar.liftTrace_algebraMap`: for a free extension of rank `n`, the lift restricts to `F` as
-  the `n`-th power `ψⁿ`.
-* `AddChar.liftTrace_injective`: for a finite separable extension of fields, lifting is injective.
-* `AddChar.IsPrimitive.liftTrace`: for a finite separable extension of fields, the lift of a
-  primitive character is primitive.
+* {forward}`AddChar.liftTrace_mulShift`: the lift of the shift of $`\psi` by $`a \in F` is the shift
+  of the lift by the image of $`a` in $`E`.
+* {forward}`AddChar.liftTrace_liftTrace`: lifting is transitive in a tower
+  $`F \subseteq E \subseteq K`.
+* {forward}`AddChar.liftTrace_algebraMap`: for a free extension of rank $`n`, the lift restricts to
+  $`F` as the $`n`-th power $`\psi^n`.
+* {forward}`AddChar.liftTrace_injective`: for a finite separable extension of fields, lifting is
+  injective.
+* {forward}`AddChar.IsPrimitive.liftTrace`: for a finite separable extension of fields, the lift of
+  a primitive character is primitive.
 
 ## References
 
-* R. Lidl and H. Niederreiter, *Finite Fields*, Chapter 5, §1 and §5.2.
+* R. Lidl and H. Niederreiter, _Finite Fields_, Chapter 5, §1 and §5.2.
 -/
 
 public section
@@ -55,14 +63,15 @@ section CommRing
 variable {F : Type*} [CommRing F] (E : Type*) [CommRing E] [Algebra F E]
   {R : Type*} [CommMonoid R]
 
-/-- The **lift of an additive character through the trace**: for an extension `E/F` and an
-additive character `ψ` of `F`, the character `ψ ∘ Tr_{E/F}` of `E`. -/
+/-- The *lift of an additive character through the trace*: for an extension $`E/F` and an additive
+character {lean}`ψ` of {lean}`F`, the character $`\psi \circ \operatorname{Tr}_{E/F}` of {lean}`E`.
+-/
 noncomputable def liftTrace (ψ : AddChar F R) : AddChar E R :=
   ψ.compAddMonoidHom (Algebra.trace F E).toAddMonoidHom
 
 variable {E}
 
-/-- The lift of `ψ` takes the value `ψ (Tr_{E/F} x)` at `x`. -/
+/-- The lift of {lean}`ψ` takes the value $`\psi (\operatorname{Tr}_{E/F} x)` at {lean}`x`. -/
 @[simp]
 theorem liftTrace_apply (ψ : AddChar F R) (x : E) : ψ.liftTrace E x = ψ (Algebra.trace F E x) :=
   (rfl)
@@ -88,7 +97,8 @@ theorem liftTrace_inv (ψ : AddChar F R) : ψ⁻¹.liftTrace E = (ψ.liftTrace E
   ext x
   simp only [liftTrace_apply, inv_apply, map_neg]
 
-/-- The lift of the shift `x ↦ ψ (a x)` is the shift of the lift by the image of `a` in `E`. -/
+/-- The lift of the shift {lean}`fun x : F => ψ (a * x)` is the shift of the lift by the image of
+{lean}`a` in {lean}`E`. -/
 @[simp]
 theorem liftTrace_mulShift (ψ : AddChar F R) (a : F) :
     (ψ.mulShift a).liftTrace E = (ψ.liftTrace E).mulShift (algebraMap F E a) := by
@@ -96,8 +106,8 @@ theorem liftTrace_mulShift (ψ : AddChar F R) (a : F) :
   rw [liftTrace_apply, mulShift_apply, mulShift_apply, liftTrace_apply, ← Algebra.smul_def,
     map_smul, smul_eq_mul]
 
-/-- **Transitivity of lifting.** In a tower `F ⊆ E ⊆ K` of finite free extensions, lifting from
-`F` to `E` and then to `K` is lifting from `F` to `K`. -/
+/-- *Transitivity of lifting.* In a tower $`F \subseteq E \subseteq K` of finite free extensions,
+lifting from {lean}`F` to {lean}`E` and then to {lean}`K` is lifting from {lean}`F` to {lean}`K`. -/
 @[simp]
 theorem liftTrace_liftTrace (K : Type*) [CommRing K] [Algebra F K] [Algebra E K]
     [IsScalarTower F E K] [Module.Free F E] [Module.Finite F E] [Module.Free E K]
@@ -106,9 +116,9 @@ theorem liftTrace_liftTrace (K : Type*) [CommRing K] [Algebra F K] [Algebra E K]
   ext x
   simp only [liftTrace_apply, Algebra.trace_trace]
 
-/-- On the image of `F`, the lift of `ψ` to a free extension `E` of rank `n` is `ψⁿ`, as
-`Tr_{E/F}(a) = n a` for `a ∈ F`. In particular the restriction of the lift to `F` is trivial when
-`n` kills `F`. -/
+/-- On the image of {lean}`F`, the lift of {lean}`ψ` to a free extension {lean}`E` of rank $`n` is
+$`\psi^n`, as $`\operatorname{Tr}_{E/F}(a) = n a` for $`a \in F`. In particular the restriction of
+the lift to {lean}`F` is trivial when $`n` kills {lean}`F`. -/
 theorem liftTrace_algebraMap [StrongRankCondition F] [Module.Free F E] (ψ : AddChar F R) (a : F) :
     ψ.liftTrace E (algebraMap F E a) = ψ a ^ Module.finrank F E := by
   rw [liftTrace_apply, Algebra.trace_algebraMap, map_nsmul_eq_pow]

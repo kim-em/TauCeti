@@ -9,19 +9,22 @@ public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Analysis.PSeries
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 public import Mathlib.NumberTheory.Chebyshev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power tails over primes
 
-Chebyshev's bound gives `π(x) ≪ x / log x` for every `x ≥ 2`, hence `π(n) = o(n)`
-(`Nat.primeCounting_isLittleO_id`), and
-`∑_{p ≥ a} p⁻ˢ ≪ₛ a^(1-s) / log a` for `s > 1` and `a > 1`.
+Chebyshev's bound gives $`\pi(x) \ll x / \log x` for every $`x \ge 2`, hence $`\pi(n) = o(n)`
+({forward}`Nat.primeCounting_isLittleO_id`), and
+$`\sum_{p \ge a} p^{-s} \ll_s a^{1-s} / \log a` for $`s > 1` and $`a > 1`.
 The finite-set estimate includes a prime at the lower endpoint, so it also bounds
 prime sums over arbitrary bounded intervals. Summability is established before bounding
-the infinite tail, independently of the totalized value of `tsum`.
+the infinite tail, independently of the totalized value of {name}`tsum`.
 
-The proof integrates the finite logarithmic prime sum against `s * t^(-s-1)` and
-uses `θ(t) ≤ (log 4) * t`. Removing `log p` costs at most `1 / log a`.
+The proof integrates the finite logarithmic prime sum against $`s \cdot t^{-s-1}` and
+uses $`\theta(t) \le (\log 4) \cdot t`. Removing $`\log p` costs at most $`1 / \log a`.
 These estimates supply the logarithmic saving in the small-prime geometric sieve.
 
 ## References
@@ -58,7 +61,7 @@ end TauCeti
 
 namespace Nat
 
-/-- The prime counting function is sublinear: `π(n) = o(n)` as `n → ∞`. -/
+/-- The prime counting function is sublinear: $`\pi(n) = o(n)` as $`n \to \infty`. -/
 theorem primeCounting_isLittleO_id :
     (fun n : ℕ ↦ (Nat.primeCounting n : ℝ)) =o[Filter.atTop] fun n : ℕ ↦ (n : ℝ) := by
   have hO : (fun x : ℝ ↦ (Nat.primeCounting ⌊x⌋₊ : ℝ)) =O[Filter.atTop]
@@ -116,8 +119,8 @@ private theorem sum_prime_power_kernel_le {P : Finset ℕ} {s t : ℝ}
       congr 2
       ring
 
-/-- For any finite set of primes at least `a > 0`, the logarithmic power sum is
-at most `(s log 4 / (s-1)) a^(1-s)`, uniformly in the set. -/
+/-- For any finite set of primes at least $`a > 0`, the logarithmic power sum is
+at most $`(s \log 4 / (s-1)) a^{1-s}`, uniformly in the set. -/
 theorem sum_prime_log_mul_rpow_le {P : Finset ℕ} {a s : ℝ} (ha : 0 < a) (hs : 1 < s)
     (hP : ∀ p ∈ P, p.Prime) (haP : ∀ p ∈ P, a ≤ (p : ℝ)) :
     ∑ p ∈ P, Real.log p * (p : ℝ) ^ (-s) ≤
@@ -170,8 +173,8 @@ theorem sum_prime_rpow_neg_le {P : Finset ℕ} {a s : ℝ} (ha : 1 < a) (hs : 1 
       exact haP p hp
     _ ≤ _ := sum_prime_log_mul_rpow_le (by linarith) hs hP haP
 
-/-- The strict prime tail has the bound `Cₛ a^(1-s) / log a` for every real `s > 1`
-and `a > 1`, with `Cₛ = s log 4 / (s-1)`. -/
+/-- The strict prime tail has the bound $`C_s a^{1-s} / \log a` for every real $`s > 1`
+and $`a > 1`, with $`C_s = s \log 4 / (s-1)`. -/
 theorem tsum_prime_rpow_neg_gt_le {a s : ℝ} (ha : 1 < a) (hs : 1 < s) :
     (∑' p : ℕ, if p.Prime ∧ a < (p : ℝ) then (p : ℝ) ^ (-s) else 0) ≤
       (s * Real.log 4 / (s - 1)) * a ^ (1 - s) / Real.log a := by
@@ -186,8 +189,8 @@ theorem tsum_prime_rpow_neg_gt_le {a s : ℝ} (ha : 1 < a) (hs : 1 < s) :
   exact sum_prime_rpow_neg_le ha hs
     (fun p hp ↦ (mem_filter.mp hp).2.1) (fun p hp ↦ (mem_filter.mp hp).2.2.le)
 
-/-- The weighted finite prime sum used in the small-prime geometric sieve.
-The constant depends on `k` alone, independently of both endpoints and the dimension `n`. -/
+/-- The weighted finite prime sum used in the small-prime geometric sieve. The constant depends on
+{lean}`k` alone, independently of both endpoints and the dimension {lean}`n`. -/
 theorem sum_primesLE_filter_gt_div_pow_le {M r : ℝ} (hM : 1 < M) (hr : 0 ≤ r)
     {k : ℕ} (hk : 2 ≤ k) (n : ℕ) :
     ∑ p ∈ (Nat.primesLE ⌊r⌋₊).filter (fun p : ℕ ↦ M < (p : ℝ)),

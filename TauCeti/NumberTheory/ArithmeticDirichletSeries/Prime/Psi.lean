@@ -10,79 +10,91 @@ public import Mathlib.NumberTheory.Padics.HeightOneSpectrum
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.HigherPrimePowers
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Trivial
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Chebyshev's `ψ` for a set of prime ideals, and the removal of the higher prime powers
+# Chebyshev's $`\psi` for a set of prime ideals, and the removal of the higher prime powers
 
-For a set `S` of height-one primes of the ring of integers of a number field `K`, Chebyshev's
-`ψ` weights *every* prime power `𝔭 ^ k` with `𝔭 ∈ S` and `k ≥ 1` by `log N(𝔭)`, while `ϑ` weights
-only the primes themselves.  This file defines `ψ`, proves that the difference `ψ - ϑ` is exactly
-the higher-prime-power sum estimated in
-`TauCeti/NumberTheory/ArithmeticDirichletSeries/HigherPrimePowers.lean`, and spends that estimate
-on the transfer of an asymptotic `ψ(x) = δ x + o(x)` to `ϑ(x) = δ x + o(x)`.
+For a set $`S` of height-one primes of the ring of integers of a number field $`K`, Chebyshev's
+$`\psi` weights _every_ prime power $`\mathfrak{p}^k` with $`\mathfrak{p} \in S` and $`k \ge 1` by
+$`\log N(\mathfrak{p})`, while $`\vartheta` weights only the primes themselves. This file defines
+$`\psi`, proves that the difference $`\psi - \vartheta` is exactly the higher-prime-power sum
+estimated in {module}`TauCeti.NumberTheory.ArithmeticDirichletSeries.HigherPrimePowers`, and spends
+that estimate on the transfer of an asymptotic $`\psi(x) = \delta x + o(x)` to
+$`\vartheta(x) = \delta x + o(x)`.
 
-Prime powers with `k ≥ 2` are kept visible throughout: `ψ` is *defined* with all of them present,
-and their removal is a named hypothesis, `TauCeti.HasNegligibleHigherPrimePowers`, discharged for
-the standard logarithmic weight by `TauCeti.standardPrimePowerRemoval`.  A different coefficient
-system does not get that hypothesis for free; what it has to supply is the domination bound of
-`TauCeti.primePowerSummatory_isLittleO_of_le_higherPrimePowerWeight`.
+Prime powers with $`k \ge 2` are kept visible throughout: $`\psi` is _defined_ with all of them
+present, and their removal is a named hypothesis, {forward}`TauCeti.HasNegligibleHigherPrimePowers`,
+discharged for the standard logarithmic weight by {forward}`TauCeti.standardPrimePowerRemoval`. A
+different coefficient system does not get that hypothesis for free; what it has to supply is the
+domination bound of {name}`TauCeti.primePowerSummatory_isLittleO_of_le_higherPrimePowerWeight`.
 
 ## Main definitions
 
-* `TauCeti.primePowerWeight` is the standard logarithmic prime-power weight, the value `log N(𝔭)`
-  at `𝔭 ^ k` for every `k ≥ 1`.  It is the real form of the ideal von Mangoldt function
-  `TauCeti.IdealArithmeticFunction.vonMangoldt` on the prime powers.
-* `TauCeti.primePsi` is its inclusive summatory function over the prime powers whose base lies in
-  `S`: the number-field analogue of Chebyshev's `ψ`.
-* `TauCeti.HasNegligibleHigherPrimePowers K S` says that `ψ - ϑ` is `o(x)`.
-* `TauCeti.primeVonMangoldtWeight` is the same weight spread over *all* nonzero ideals, zero away
-  from the prime powers with base in `S`, and `TauCeti.primeVonMangoldtCoeff` is its regrouping by
-  absolute norm, an `ArithmeticFunction ℝ`.
+* {forward}`TauCeti.primePowerWeight` is the standard logarithmic prime-power weight, the value
+  $`\log N(\mathfrak{p})` at $`\mathfrak{p}^k` for every $`k \ge 1`. It is the real form of the
+  ideal von Mangoldt function {name}`TauCeti.IdealArithmeticFunction.vonMangoldt` on the prime
+  powers.
+* {forward}`TauCeti.primePsi` is its inclusive summatory function over the prime powers whose base
+  lies in $`S`: the number-field analogue of Chebyshev's $`\psi`.
+* {forward}`TauCeti.HasNegligibleHigherPrimePowers` of $`K` and $`S` says that $`\psi - \vartheta`
+  is $`o(x)`.
+* {forward}`TauCeti.primeVonMangoldtWeight` is the same weight spread over _all_ nonzero ideals,
+  zero away from the prime powers with base in $`S`, and {forward}`TauCeti.primeVonMangoldtCoeff` is
+  its regrouping by absolute norm, an {lean}`ArithmeticFunction ℝ`.
 
 ## Main results
 
-* `TauCeti.primePowerSummatory_indicator_sub_primeTheta` splits the exponent-one part off the
-  standard weight restricted to any set of prime powers containing exactly the primes of `S`.
-* `TauCeti.primePsi_sub_primeTheta` identifies `ψ - ϑ` with the higher-prime-power sum.
-* `TauCeti.primePsi_le_ncard_mul_log`: for `x ≥ 1`, a finite set of primes contributes at most
-  `#S · log x` to `ψ`, with `TauCeti.primePsi_isBigO_log_of_finite` and
-  `TauCeti.primePsi_isLittleO_of_finite` its asymptotic forms.
-* `TauCeti.standardPrimePowerRemoval` proves `HasNegligibleHigherPrimePowers K S` for every `S`,
-  from the estimate `ψ(x) - ϑ(x) = O(√x log² x)` of `HigherPrimePowers.lean`.
-* `TauCeti.primeTheta_asymptotic_of_primePsi` and
-  `TauCeti.primePsi_asymptotic_of_primeTheta` transfer a linear asymptotic across that difference,
-  with `TauCeti.primeTheta_isEquivalent_of_primePsi` the equivalence form.
-* `TauCeti.primePsi_eq_sum_range` presents `ψ(x)` as the inclusive partial sum
-  `∑_{n ≤ ⌊x⌋₊} a n` of the coefficient system, whose coefficients are nonnegative
-  (`TauCeti.primeVonMangoldtCoeff_nonneg`) and supported on the prime powers
-  (`TauCeti.primeVonMangoldtCoeff_eq_zero_of_not_isPrimePow`).
-* `TauCeti.normCoeff_vonMangoldt` identifies the coefficient system of the full prime carrier with
-  the norm regrouping `TauCeti.normCoeff` of the ideal von Mangoldt function.
-* `TauCeti.primeVonMangoldtCoeff_rat_natGenerator_pow` evaluates the coefficient system of any set
-  of primes of `𝓞 ℚ` at a prime power, and `TauCeti.primeVonMangoldtCoeff_rat_le` bounds it by
-  Mathlib's von Mangoldt function `Λ`.
-* `TauCeti.primeVonMangoldtCoeff_rat_univ`: for the set of all primes of `𝓞 ℚ` the coefficient
-  system is Mathlib's von Mangoldt function `Λ`.
+* {forward}`TauCeti.primePowerSummatory_indicator_sub_primeTheta` splits the exponent-one part off
+  the standard weight restricted to any set of prime powers containing exactly the primes of $`S`.
+* {forward}`TauCeti.primePsi_sub_primeTheta` identifies $`\psi - \vartheta` with the
+  higher-prime-power sum.
+* {forward}`TauCeti.primePsi_le_ncard_mul_log`: for $`x \ge 1`, a finite set of primes contributes
+  at most $`\#S \cdot \log x` to $`\psi`, with {forward}`TauCeti.primePsi_isBigO_log_of_finite` and
+  {forward}`TauCeti.primePsi_isLittleO_of_finite` its asymptotic forms.
+* {forward}`TauCeti.standardPrimePowerRemoval` proves
+  {forward}`TauCeti.HasNegligibleHigherPrimePowers` of $`K` and $`S` for every $`S`, from the
+  estimate $`\psi(x) - \vartheta(x) = O(\sqrt{x} \log^2 x)` of
+  {module}`TauCeti.NumberTheory.ArithmeticDirichletSeries.HigherPrimePowers`.
+* {forward}`TauCeti.primeTheta_asymptotic_of_primePsi` and
+  {forward}`TauCeti.primePsi_asymptotic_of_primeTheta` transfer a linear asymptotic across that
+  difference, with {forward}`TauCeti.primeTheta_isEquivalent_of_primePsi` the equivalence form.
+* {forward}`TauCeti.primePsi_eq_sum_range` presents $`\psi(x)` as the inclusive partial sum
+  $`\sum_{n \le \lfloor x\rfloor_+} a n` of the coefficient system, whose coefficients are
+  nonnegative ({forward}`TauCeti.primeVonMangoldtCoeff_nonneg`) and supported on the prime powers
+  ({forward}`TauCeti.primeVonMangoldtCoeff_eq_zero_of_not_isPrimePow`).
+* {forward}`TauCeti.normCoeff_vonMangoldt` identifies the coefficient system of the full prime
+  carrier with the norm regrouping {name}`TauCeti.normCoeff` of the ideal von Mangoldt function.
+* {forward}`TauCeti.primeVonMangoldtCoeff_rat_natGenerator_pow` evaluates the coefficient system of
+  any set of primes of $`\mathcal{O} \mathbb{Q}` at a prime power, and
+  {forward}`TauCeti.primeVonMangoldtCoeff_rat_le` bounds it by Mathlib's von Mangoldt function
+  $`\Lambda`.
+* {forward}`TauCeti.primeVonMangoldtCoeff_rat_univ`: for the set of all primes of
+  $`\mathcal{O} \mathbb{Q}` the coefficient system is Mathlib's von Mangoldt function $`\Lambda`.
 
 ## Use
 
-The exact nonnegative von Mangoldt coefficient system and the identity presenting `ψ` as its
+The exact nonnegative von Mangoldt coefficient system and the identity presenting $`\psi` as its
 partial sum are the shape in which a Tauberian theorem delivers its conclusion. The analytic
 boundary package and the resulting prime-number-theorem transfer are in
-`TauCeti/NumberTheory/ArithmeticDirichletSeries/Prime/Boundary.lean`.
+{module -checked}`TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Boundary`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, Chapter 7.
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapter I.2.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII.
+* H. Davenport, _Multiplicative Number Theory_, Chapter 7.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapter I.2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII.
 
-The rational-prime case of `ψ`, `ϑ` and their difference is Mathlib's
-`Mathlib/NumberTheory/Chebyshev.lean`, whose `Chebyshev.theta_le_psi` and
-`Chebyshev.abs_psi_sub_theta_le_sqrt_mul_log` are the analogues of
-`TauCeti.primeTheta_le_primePsi` and `TauCeti.standardPrimePowerRemoval`; nothing is transported
-from there, since the estimate consumed here is proved over prime ideals in
-`TauCeti/NumberTheory/ArithmeticDirichletSeries/HigherPrimePowers.lean`.
+The rational-prime case of $`\psi`, $`\vartheta` and their difference is Mathlib's
+{module -checked}`Mathlib.NumberTheory.Chebyshev`, whose
+{name (scope := "Mathlib.NumberTheory.Chebyshev")}`Chebyshev.theta_le_psi` and
+{name (scope := "Mathlib.NumberTheory.Chebyshev")}`Chebyshev.abs_psi_sub_theta_le_sqrt_mul_log` are
+the analogues of {forward}`TauCeti.primeTheta_le_primePsi` and
+{forward}`TauCeti.standardPrimePowerRemoval`; nothing is transported from there, since the estimate
+consumed here is proved over prime ideals in
+{module}`TauCeti.NumberTheory.ArithmeticDirichletSeries.HigherPrimePowers`.
 -/
 
 public section
@@ -97,9 +109,10 @@ variable {K : Type*} [Field K] [NumberField K]
 
 /-! ### The standard logarithmic prime-power weight -/
 
-/-- The **standard logarithmic prime-power weight**: the value `log N(𝔭)` at the prime power
-`𝔭 ^ k`, for every `k ≥ 1`.  Unlike `TauCeti.higherPrimePowerWeight` it does not vanish on the
-primes themselves, so its summatory function is Chebyshev's `ψ` rather than `ψ - ϑ`. -/
+/-- The *standard logarithmic prime-power weight*: the value $`\log N(\mathfrak{p})` at the prime
+power $`\mathfrak{p}^k`, for every $`k \ge 1`. Unlike {name}`TauCeti.higherPrimePowerWeight` it does
+not vanish on the primes themselves, so its summatory function is Chebyshev's $`\psi` rather than
+$`\psi - \vartheta`. -/
 noncomputable def primePowerWeight (A : IdealPrimePower K) : ℝ :=
   Real.log (Ideal.absNorm (primePowerBase A).asIdeal)
 
@@ -134,56 +147,57 @@ theorem primePowerWeight_ofPrime (v : HeightOneSpectrum (𝓞 K)) :
     primePowerWeight (IdealPrimePower.ofPrime v) = Real.log (Ideal.absNorm v.asIdeal) := by
   rw [primePowerWeight, primePowerBase_ofPrime]
 
-/-- Away from the primes the two prime-power weights agree: `TauCeti.higherPrimePowerWeight` is
-the standard weight with its exponent-one part deleted. -/
+/-- Away from the primes the two prime-power weights agree: {name}`TauCeti.higherPrimePowerWeight`
+is the standard weight with its exponent-one part deleted. -/
 theorem higherPrimePowerWeight_of_not_prime {A : IdealPrimePower K}
     (hA : ¬ Prime (A : Ideal (𝓞 K))) :
     higherPrimePowerWeight A = primePowerWeight A :=
   higherPrimePowerWeight_of_two_le_primePowerExponent (two_le_primePowerExponent hA)
 
-/-! ### Chebyshev's `ψ` -/
+/-! ### Chebyshev's $`\psi` -/
 
 variable (K) in
-/-- **Chebyshev's `ψ` for a set of prime ideals**: the inclusive sum of `log N(𝔭)` over the prime
-powers `𝔭 ^ k` of absolute norm at most `x` whose base `𝔭` lies in `S`, with every exponent
-`k ≥ 1` present. -/
+/-- *Chebyshev's $`\psi` for a set of prime ideals*: the inclusive sum of $`\log N(\mathfrak{p})`
+over the prime powers $`\mathfrak{p}^k` of absolute norm at most {lean}`x` whose base
+$`\mathfrak{p}` lies in {lean}`S`, with every exponent $`k \ge 1` present. -/
 noncomputable def primePsi (S : Set (HeightOneSpectrum (𝓞 K))) (x : ℝ) : ℝ :=
   primePowerSummatory K
     ({A : IdealPrimePower K | primePowerBase A ∈ S}.indicator primePowerWeight) x
 
 variable {S : Set (HeightOneSpectrum (𝓞 K))} {x δ : ℝ}
 
-/-- Chebyshev's `ψ` as an explicit sum over the inclusive prime-power carrier. -/
+/-- Chebyshev's $`\psi` as an explicit sum over the inclusive prime-power carrier. -/
 theorem primePsi_apply (S : Set (HeightOneSpectrum (𝓞 K))) (x : ℝ) :
     primePsi K S x = ∑ A ∈ primePowersLE K x,
       {A : IdealPrimePower K | primePowerBase A ∈ S}.indicator primePowerWeight A := by
   rw [primePsi, primePowerSummatory_apply]
 
-/-- The empty set of primes contributes nothing to `ψ`. -/
+/-- The empty set of primes contributes nothing to $`\psi`. -/
 @[simp]
 theorem primePsi_empty (x : ℝ) : primePsi K (∅ : Set (HeightOneSpectrum (𝓞 K))) x = 0 := by
   simp [primePsi_apply]
 
-/-- Chebyshev's `ψ` is nonnegative. -/
+/-- Chebyshev's $`\psi` is nonnegative. -/
 theorem primePsi_nonneg (S : Set (HeightOneSpectrum (𝓞 K))) (x : ℝ) : 0 ≤ primePsi K S x :=
   primePowerSummatory_nonneg K _
     (fun A ↦ Set.indicator_nonneg (fun A _ ↦ primePowerWeight_nonneg A) A) x
 
-/-- Chebyshev's `ψ` is monotone in the inclusive cutoff. -/
+/-- Chebyshev's $`\psi` is monotone in the inclusive cutoff. -/
 theorem primePsi_mono (S : Set (HeightOneSpectrum (𝓞 K))) : Monotone (primePsi K S) :=
   primePowerSummatory_mono K _
     fun A ↦ Set.indicator_nonneg (fun A _ ↦ primePowerWeight_nonneg A) A
 
-/-- Below the cutoff `2` there is no prime power to weight. -/
+/-- Below the cutoff $`2` there is no prime power to weight. -/
 theorem primePsi_eq_zero_of_lt_two (S : Set (HeightOneSpectrum (𝓞 K))) (hx : x < 2) :
     primePsi K S x = 0 := by
   rw [primePsi_apply, primePowersLE_eq_empty_of_lt_two hx, Finset.sum_empty]
 
-/-! ### The higher prime powers as the gap between `ψ` and `ϑ` -/
+/-! ### The higher prime powers as the gap between $`\psi` and $`\vartheta` -/
 
-/-- **Splitting the exponent-one part off a restricted prime-power sum.**  For a set `T` of prime
-powers containing exactly the primes of `S`, the summatory function of the standard logarithmic
-weight restricted to `T` exceeds `ϑ` by the higher-prime-power sum over `T`. -/
+/-- *Splitting the exponent-one part off a restricted prime-power sum.* For a set {lean}`T` of prime
+powers containing exactly the primes of {lean}`S`, the summatory function of the standard
+logarithmic weight restricted to {lean}`T` exceeds $`\vartheta` by the higher-prime-power sum over
+{lean}`T`. -/
 theorem primePowerSummatory_indicator_sub_primeTheta (T : Set (IdealPrimePower K))
     (S : Set (HeightOneSpectrum (𝓞 K)))
     (hTS : ∀ v : HeightOneSpectrum (𝓞 K), IdealPrimePower.ofPrime v ∈ T ↔ v ∈ S) (x : ℝ) :
@@ -207,8 +221,9 @@ theorem primePowerSummatory_indicator_sub_primeTheta (T : Set (IdealPrimePower K
     · rw [Set.indicator_of_notMem (fun h ↦ hv ((hTS v).mp h)), Set.indicator_of_notMem hv]
   rw [hsplit, primePowerSummatory_add, hexp, add_sub_cancel_left]
 
-/-- **The difference between `ψ` and `ϑ` is the higher-prime-power sum.**  Both sides run over the
-prime powers whose base lies in `S`; the exponent-one part of `ψ` is exactly `ϑ`. -/
+/-- *The difference between $`\psi` and $`\vartheta` is the higher-prime-power sum.* Both sides run
+over the prime powers whose base lies in {lean}`S`; the exponent-one part of $`\psi` is exactly
+$`\vartheta`. -/
 theorem primePsi_sub_primeTheta (S : Set (HeightOneSpectrum (𝓞 K))) (x : ℝ) :
     primePsi K S x - primeTheta K S x =
       primePowerSummatory K
@@ -216,7 +231,7 @@ theorem primePsi_sub_primeTheta (S : Set (HeightOneSpectrum (𝓞 K))) (x : ℝ)
   rw [primePsi]
   exact primePowerSummatory_indicator_sub_primeTheta _ S (fun v ↦ by simp) x
 
-/-- Chebyshev's `ϑ` never exceeds `ψ`. -/
+/-- Chebyshev's $`\vartheta` never exceeds $`\psi`. -/
 theorem primeTheta_le_primePsi (S : Set (HeightOneSpectrum (𝓞 K))) (x : ℝ) :
     primeTheta K S x ≤ primePsi K S x := by
   rw [← sub_nonneg, primePsi_sub_primeTheta]
@@ -226,34 +241,35 @@ theorem primeTheta_le_primePsi (S : Set (HeightOneSpectrum (𝓞 K))) (x : ℝ) 
 /-! ### Removing the higher prime powers -/
 
 variable (K) in
-/-- **The higher prime powers of `S` are negligible**: `ψ - ϑ` is `o(x)`.  Naming the hypothesis
-keeps the estimate an input to the prime-number-theorem transfer instead of a definitional
-simplification of `ψ`. -/
+/-- *The higher prime powers of {lean}`S` are negligible*: $`\psi - \vartheta` is $`o(x)`. Naming
+the hypothesis keeps the estimate an input to the prime-number-theorem transfer instead of a
+definitional simplification of $`\psi`. -/
 def HasNegligibleHigherPrimePowers (S : Set (HeightOneSpectrum (𝓞 K))) : Prop :=
   (fun x ↦ primePsi K S x - primeTheta K S x) =o[atTop] fun x : ℝ ↦ x
 
-/-- The defining little-o estimate behind `TauCeti.HasNegligibleHigherPrimePowers`. -/
+/-- The defining little-o estimate behind {name}`TauCeti.HasNegligibleHigherPrimePowers`. -/
 theorem hasNegligibleHigherPrimePowers_iff :
     HasNegligibleHigherPrimePowers K S ↔
       (fun x ↦ primePsi K S x - primeTheta K S x) =o[atTop] fun x : ℝ ↦ x :=
   Iff.rfl
 
-/-- **Removal of the higher prime powers** for the standard logarithmic weight.  This is the
-`o(x)` corollary of the Layer 5 bound `ψ(x) - ϑ(x) ≤ [K:ℚ] / (2 log 2) · √x log² x`. -/
+/-- *Removal of the higher prime powers* for the standard logarithmic weight. This is the $`o(x)`
+corollary of the Layer 5 bound
+$`\psi(x) - \vartheta(x) \le [K:\mathbb{Q}] / (2 \log 2) \cdot \sqrt{x} \log^2 x`. -/
 theorem standardPrimePowerRemoval (K : Type*) [Field K] [NumberField K]
     (S : Set (HeightOneSpectrum (𝓞 K))) : HasNegligibleHigherPrimePowers K S := by
   rw [hasNegligibleHigherPrimePowers_iff]
   simpa only [primePsi_sub_primeTheta] using primePowerSummatory_indicator_isLittleO K S
 
-/-- **For `x ≥ 1`, a finite set of primes contributes at most `#S · log x` to `ψ`.** Fibring over
-the prime base, the exponents `k ≥ 1` with `N(𝔭) ^ k ≤ x` contribute at most `log x` in total for
-each of the finitely many `𝔭`.
+/-- *For $`x \ge 1`, a finite set of primes contributes at most $`\#S \cdot \log x` to $`\psi`.*
+Fibring over the prime base, the exponents $`k \ge 1` with $`N(\mathfrak{p})^k \le x` contribute at
+most $`\log x` in total for each of the finitely many $`\mathfrak{p}`.
 
 A counting argument can therefore discard a finite exceptional set of primes — those ramifying in
-an extension, say, or lying above such — at a cost of `O(log x)`.
+an extension, say, or lying above such — at a cost of $`O(\log x)`.
 
-The fibre step is `TauCeti.card_mul_log_absNorm_le_of_pow_le_of_base_eq`, which bounds the total
-weight of the prime powers over a single base by `log x`. -/
+The fibre step is {name}`TauCeti.card_mul_log_absNorm_le_of_pow_le_of_base_eq`, which bounds the
+total weight of the prime powers over a single base by $`\log x`. -/
 theorem primePsi_le_ncard_mul_log (hS : S.Finite) (hx : 1 ≤ x) :
     primePsi K S x ≤ S.ncard * Real.log x := by
   classical
@@ -288,7 +304,7 @@ theorem primePsi_le_ncard_mul_log (hS : S.Finite) (hx : 1 ≤ x) :
   · rw [nsmul_eq_mul, Set.ncard_eq_toFinset_card S hS]
 
 open Asymptotics in
-/-- **A finite set of primes is `O(log x)` for `ψ`**, the asymptotic form of the bound above. -/
+/-- *A finite set of primes is $`O(\log x)` for $`\psi`*, the asymptotic form of the bound above. -/
 theorem primePsi_isBigO_log_of_finite (hS : S.Finite) :
     primePsi K S =O[atTop] Real.log := by
   refine IsBigO.of_bound S.ncard ?_
@@ -298,29 +314,29 @@ theorem primePsi_isBigO_log_of_finite (hS : S.Finite) :
   exact primePsi_le_ncard_mul_log hS hx
 
 open Asymptotics in
-/-- **A finite set of primes is negligible for `ψ`**, the form the total discard estimate sums. -/
+/-- *A finite set of primes is negligible for $`\psi`*, the form the total discard estimate sums. -/
 theorem primePsi_isLittleO_of_finite (hS : S.Finite) :
     primePsi K S =o[atTop] fun x : ℝ ↦ x :=
   (primePsi_isBigO_log_of_finite hS).trans_isLittleO Real.isLittleO_log_id_atTop
 
-/-- **Transfer of a linear asymptotic from `ψ` to `ϑ`.**  If `ψ(x) = δ x + o(x)`, then
-`ϑ(x) = δ x + o(x)`, since the higher prime powers of `S` are negligible
-(`TauCeti.standardPrimePowerRemoval`). -/
+/-- *Transfer of a linear asymptotic from $`\psi` to $`\vartheta`.* If $`\psi(x) = \delta x + o(x)`,
+then $`\vartheta(x) = \delta x + o(x)`, since the higher prime powers of {lean}`S` are negligible
+({name}`TauCeti.standardPrimePowerRemoval`). -/
 theorem primeTheta_asymptotic_of_primePsi
     (hψ : (fun x ↦ primePsi K S x - δ * x) =o[atTop] fun x : ℝ ↦ x) :
     (fun x ↦ primeTheta K S x - δ * x) =o[atTop] fun x : ℝ ↦ x :=
   (hψ.sub (standardPrimePowerRemoval K S)).congr'
     (Eventually.of_forall fun x ↦ by ring) EventuallyEq.rfl
 
-/-- **Transfer of a linear asymptotic from `ϑ` to `ψ`**, the converse direction. -/
+/-- *Transfer of a linear asymptotic from $`\vartheta` to $`\psi`*, the converse direction. -/
 theorem primePsi_asymptotic_of_primeTheta
     (hϑ : (fun x ↦ primeTheta K S x - δ * x) =o[atTop] fun x : ℝ ↦ x) :
     (fun x ↦ primePsi K S x - δ * x) =o[atTop] fun x : ℝ ↦ x :=
   (hϑ.add (standardPrimePowerRemoval K S)).congr'
     (Eventually.of_forall fun x ↦ by ring) EventuallyEq.rfl
 
-/-- The asymptotic-equivalence form of `TauCeti.primeTheta_asymptotic_of_primePsi`.  At `δ = 0`
-an equivalence forces `ψ`, hence `ϑ ≤ ψ`, to vanish eventually. -/
+/-- The asymptotic-equivalence form of {name}`TauCeti.primeTheta_asymptotic_of_primePsi`. At
+$`\delta = 0` an equivalence forces $`\psi`, hence $`\vartheta \le \psi`, to vanish eventually. -/
 theorem primeTheta_isEquivalent_of_primePsi
     (hψ : primePsi K S ~[atTop] fun x ↦ δ * x) :
     primeTheta K S ~[atTop] fun x ↦ δ * x := by
@@ -339,29 +355,29 @@ theorem primeTheta_isEquivalent_of_primePsi
 /-! ### The von Mangoldt coefficient system of a set of primes -/
 
 variable (K) in
-/-- The **von Mangoldt weight of a set `S` of height-one primes**, as a real weight on the nonzero
-integral ideals of `𝓞 K`: the value `log N(𝔭)` at `𝔭 ^ k` for `𝔭 ∈ S` and `k ≥ 1`, and `0` at every
-other nonzero ideal.
+/-- The *von Mangoldt weight of a set {lean}`S` of height-one primes*, as a real weight on the
+nonzero integral ideals of $`\mathcal{O} K`: the value $`\log N(\mathfrak{p})` at $`\mathfrak{p}^k`
+for $`\mathfrak{p} \in S` and $`k \ge 1`, and $`0` at every other nonzero ideal.
 
 It is the ideal von Mangoldt function of Layer 2 cut down to the prime powers whose base lies in
-`S`, taken in its real form, because the Tauberian input of Layer 9 is a nonnegative *real*
-coefficient system.  Cutting down by "some prime of `S` divides `A`" rather than by the prime base
-of `A` avoids naming that base at ideals which are not prime powers, where the ideal von Mangoldt
-function vanishes anyway. -/
+{lean}`S`, taken in its real form, because the Tauberian input of Layer 9 is a nonnegative _real_
+coefficient system. Cutting down by "some prime of {lean}`S` divides {lean}`A`" rather than by the
+prime base of {lean}`A` avoids naming that base at ideals which are not prime powers, where the
+ideal von Mangoldt function vanishes anyway. -/
 noncomputable def primeVonMangoldtWeight (S : Set (HeightOneSpectrum (𝓞 K)))
     (A : (Ideal (𝓞 K))⁰) : ℝ :=
   {I : (Ideal (𝓞 K))⁰ | ∃ 𝔭 ∈ S, 𝔭.asIdeal ∣ (I : Ideal (𝓞 K))}.indicator
     (fun I ↦ (IdealArithmeticFunction.vonMangoldt I).re) A
 
-/-- At an ideal divisible by a prime of `S`, the von Mangoldt weight of `S` is the ideal von
-Mangoldt value. -/
+/-- At an ideal divisible by a prime of {lean}`S`, the von Mangoldt weight of {lean}`S` is the ideal
+von Mangoldt value. -/
 theorem primeVonMangoldtWeight_of_exists_dvd {A : (Ideal (𝓞 K))⁰}
     (h : ∃ 𝔭 ∈ S, 𝔭.asIdeal ∣ (A : Ideal (𝓞 K))) :
     primeVonMangoldtWeight K S A = (IdealArithmeticFunction.vonMangoldt A).re :=
   Set.indicator_of_mem
     (s := {I : (Ideal (𝓞 K))⁰ | ∃ 𝔭 ∈ S, 𝔭.asIdeal ∣ (I : Ideal (𝓞 K))}) h _
 
-/-- The von Mangoldt weight of `S` vanishes at an ideal with no prime factor in `S`. -/
+/-- The von Mangoldt weight of {lean}`S` vanishes at an ideal with no prime factor in {lean}`S`. -/
 theorem primeVonMangoldtWeight_of_not_exists_dvd {A : (Ideal (𝓞 K))⁰}
     (h : ¬ ∃ 𝔭 ∈ S, 𝔭.asIdeal ∣ (A : Ideal (𝓞 K))) :
     primeVonMangoldtWeight K S A = 0 :=
@@ -374,19 +390,19 @@ theorem primeVonMangoldtWeight_empty (A : (Ideal (𝓞 K))⁰) :
     primeVonMangoldtWeight K (∅ : Set (HeightOneSpectrum (𝓞 K))) A = 0 :=
   primeVonMangoldtWeight_of_not_exists_dvd (by simp)
 
-/-- The von Mangoldt weight of `S` vanishes away from the prime-power ideals. -/
+/-- The von Mangoldt weight of {lean}`S` vanishes away from the prime-power ideals. -/
 @[simp]
 theorem primeVonMangoldtWeight_eq_zero_of_not_isPrimePow {A : (Ideal (𝓞 K))⁰}
     (hA : ¬ IsPrimePow (A : Ideal (𝓞 K))) : primeVonMangoldtWeight K S A = 0 :=
   Set.indicator_apply_eq_zero.mpr fun _ ↦ by
     rw [IdealArithmeticFunction.vonMangoldt_eq_zero_of_not_isPrimePow hA, Complex.zero_re]
 
-/-- The von Mangoldt weight of `S` is nonnegative. -/
+/-- The von Mangoldt weight of {lean}`S` is nonnegative. -/
 theorem primeVonMangoldtWeight_nonneg (S : Set (HeightOneSpectrum (𝓞 K)))
     (A : (Ideal (𝓞 K))⁰) : 0 ≤ primeVonMangoldtWeight K S A :=
   Set.indicator_nonneg (fun _ _ ↦ IdealArithmeticFunction.vonMangoldt_re_nonneg) A
 
-/-- The von Mangoldt weight of `S` at a positive power of a prime of `S`. -/
+/-- The von Mangoldt weight of {lean}`S` at a positive power of a prime of {lean}`S`. -/
 theorem primeVonMangoldtWeight_of_pow_of_mem {𝔭 : HeightOneSpectrum (𝓞 K)} (h𝔭 : 𝔭 ∈ S) {k : ℕ}
     (hk : 0 < k) {A : (Ideal (𝓞 K))⁰} (hA : 𝔭.asIdeal ^ k = (A : Ideal (𝓞 K))) :
     primeVonMangoldtWeight K S A = Real.log (Ideal.absNorm 𝔭.asIdeal) := by
@@ -394,8 +410,8 @@ theorem primeVonMangoldtWeight_of_pow_of_mem {𝔭 : HeightOneSpectrum (𝓞 K)}
     IdealArithmeticFunction.vonMangoldt_apply_of_eq_prime_pow
       (Ideal.prime_of_isPrime 𝔭.ne_bot 𝔭.isPrime) hk hA, Complex.ofReal_re]
 
-/-- The von Mangoldt weight of `S` vanishes at every power of a prime outside `S`, including the
-zeroth power. -/
+/-- The von Mangoldt weight of {lean}`S` vanishes at every power of a prime outside {lean}`S`,
+including the zeroth power. -/
 theorem primeVonMangoldtWeight_of_pow_of_notMem {𝔭 : HeightOneSpectrum (𝓞 K)} (h𝔭 : 𝔭 ∉ S) {k : ℕ}
     {A : (Ideal (𝓞 K))⁰} (hA : 𝔭.asIdeal ^ k = (A : Ideal (𝓞 K))) :
     primeVonMangoldtWeight K S A = 0 := by
@@ -423,9 +439,9 @@ theorem primeVonMangoldtWeight_mono_set {T : Set (HeightOneSpectrum (𝓞 K))} (
   · rw [primeVonMangoldtWeight_of_not_exists_dvd h]
     exact primeVonMangoldtWeight_nonneg T A
 
-/-- **The von Mangoldt weight of `S` on the prime-power carrier** is exactly the summand of
-Chebyshev's `ψ`: the standard logarithmic weight at the prime powers with base in `S`, and `0`
-elsewhere. -/
+/-- *The von Mangoldt weight of {lean}`S` on the prime-power carrier* is exactly the summand of
+Chebyshev's $`\psi`: the standard logarithmic weight at the prime powers with base in {lean}`S`, and
+$`0` elsewhere. -/
 theorem primeVonMangoldtWeight_idealPrimePower (S : Set (HeightOneSpectrum (𝓞 K)))
     (A : IdealPrimePower K) :
     primeVonMangoldtWeight K S (A : (Ideal (𝓞 K))⁰) =
@@ -440,7 +456,7 @@ theorem primeVonMangoldtWeight_idealPrimePower (S : Set (HeightOneSpectrum (𝓞
     rintro ⟨𝔭, h𝔭, hdvd⟩
     exact h (dvd_iff_eq_primePowerBase.mp hdvd ▸ h𝔭)
 
-/-- Over *all* height-one primes the weight is the real form of the ideal von Mangoldt function of
+/-- Over _all_ height-one primes the weight is the real form of the ideal von Mangoldt function of
 Layer 2. -/
 @[simp]
 theorem primeVonMangoldtWeight_univ (A : (Ideal (𝓞 K))⁰) :
@@ -453,18 +469,20 @@ theorem primeVonMangoldtWeight_univ (A : (Ideal (𝓞 K))⁰) :
       IdealArithmeticFunction.vonMangoldt_eq_zero_of_not_isPrimePow hA, Complex.zero_re]
 
 variable (K) in
-/-- The **von Mangoldt coefficient system of a set `S` of height-one primes**: its value at `n` is
-the sum of `log N(𝔭)` over the prime powers `𝔭 ^ k` of absolute norm exactly `n` whose base `𝔭` lies
-in `S`.
+/-- The *von Mangoldt coefficient system of a set {lean}`S` of height-one primes*: its value at $`n`
+is the sum of $`\log N(\mathfrak{p})` over the prime powers $`\mathfrak{p}^k` of absolute norm
+exactly $`n` whose base $`\mathfrak{p}` lies in {lean}`S`.
 
-This is the nonnegative arithmetic function whose inclusive partial sums are Chebyshev's `ψ`, by
-`TauCeti.primePsi_eq_sum_range`, and whose Dirichlet series is the one a Tauberian theorem sees. -/
+This is the nonnegative arithmetic function whose inclusive partial sums are Chebyshev's $`\psi`, by
+{forward}`TauCeti.primePsi_eq_sum_range`, and whose Dirichlet series is the one a Tauberian theorem
+sees. -/
 noncomputable def primeVonMangoldtCoeff (S : Set (HeightOneSpectrum (𝓞 K))) :
     ArithmeticFunction ℝ where
   toFun n := ∑ I ∈ Ideal.absNormFiber (𝓞 K) n, primeVonMangoldtWeight K S I
   map_zero' := by rw [Ideal.absNormFiber_zero, Finset.sum_empty]
 
-/-- The von Mangoldt coefficient at `n` is the total weight of the absolute-norm fibre at `n`. -/
+/-- The von Mangoldt coefficient at {lean}`n` is the total weight of the absolute-norm fibre at
+{lean}`n`. -/
 theorem primeVonMangoldtCoeff_apply (S : Set (HeightOneSpectrum (𝓞 K))) (n : ℕ) :
     primeVonMangoldtCoeff K S n = ∑ I ∈ Ideal.absNormFiber (𝓞 K) n, primeVonMangoldtWeight K S I :=
   (rfl)
@@ -482,7 +500,7 @@ theorem primeVonMangoldtCoeff_empty (n : ℕ) :
   rw [primeVonMangoldtCoeff_apply]
   exact Finset.sum_eq_zero fun I _ ↦ primeVonMangoldtWeight_empty I
 
-/-- The von Mangoldt coefficient at `1` vanishes: the unit ideal is the only ideal of absolute
+/-- The von Mangoldt coefficient at $`1` vanishes: the unit ideal is the only ideal of absolute
 norm one, and it is not a prime power. -/
 @[simp]
 theorem primeVonMangoldtCoeff_apply_one (S : Set (HeightOneSpectrum (𝓞 K))) :
@@ -497,7 +515,7 @@ theorem primeVonMangoldtCoeff_mono_set {T : Set (HeightOneSpectrum (𝓞 K))} (h
   rw [primeVonMangoldtCoeff_apply, primeVonMangoldtCoeff_apply]
   exact Finset.sum_le_sum fun I _ ↦ primeVonMangoldtWeight_mono_set hST I
 
-/-- **The support of the coefficient system**: a von Mangoldt coefficient vanishes unless its index
+/-- *The support of the coefficient system*: a von Mangoldt coefficient vanishes unless its index
 is a prime power, since the absolute norm of a prime-power ideal is again a prime power. -/
 theorem primeVonMangoldtCoeff_eq_zero_of_not_isPrimePow (S : Set (HeightOneSpectrum (𝓞 K)))
     {n : ℕ} (hn : ¬ IsPrimePow n) : primeVonMangoldtCoeff K S n = 0 := by
@@ -507,14 +525,14 @@ theorem primeVonMangoldtCoeff_eq_zero_of_not_isPrimePow (S : Set (HeightOneSpect
   rw [← Ideal.mem_absNormFiber.mp hI]
   exact isPrimePow_absNorm ⟨I, h⟩
 
-/-- **The coefficient system is the Layer 1 norm regrouping of the von Mangoldt weight of `S`**,
-read in `ℂ`. -/
+/-- *The coefficient system is the Layer 1 norm regrouping of the von Mangoldt weight of {lean}`S`*,
+read in $`\mathbb{C}`. -/
 theorem normCoeff_ofReal_primeVonMangoldtWeight (S : Set (HeightOneSpectrum (𝓞 K))) (n : ℕ) :
     normCoeff K (fun I ↦ ((primeVonMangoldtWeight K S I : ℝ) : ℂ)) n =
       ((primeVonMangoldtCoeff K S n : ℝ) : ℂ) := by
   rw [normCoeff_eq_sum_absNormFiber, primeVonMangoldtCoeff_apply, Complex.ofReal_sum]
 
-/-- **Over all height-one primes the coefficient system regroups the ideal von Mangoldt function**
+/-- *Over all height-one primes the coefficient system regroups the ideal von Mangoldt function*
 of Layer 2 by absolute norm. -/
 theorem normCoeff_vonMangoldt (n : ℕ) :
     normCoeff K (IdealArithmeticFunction.vonMangoldt : IdealArithmeticFunction K) n =
@@ -524,10 +542,11 @@ theorem normCoeff_vonMangoldt (n : ℕ) :
   rw [primeVonMangoldtWeight_univ]
   exact (Complex.ext (by simp) (by simp [IdealArithmeticFunction.vonMangoldt_im])).symm
 
-/-- **Chebyshev's `ψ` is the inclusive partial sum of the von Mangoldt coefficient system.**
+/-- *Chebyshev's $`\psi` is the inclusive partial sum of the von Mangoldt coefficient system.*
 
-This is what lets a Tauberian theorem stated for `x⁻¹ ∑_{n ≤ x} a n` speak about `ψ(x) / x`:
-Layer 9's conclusion is about the left-hand side, and Layer 10 needs it about the right. -/
+This is what lets a Tauberian theorem stated for $`x^{-1} \sum_{n \le x} a n` speak about
+$`\psi(x) / x`: Layer 9's conclusion is about the left-hand side, and Layer 10 needs it about the
+right. -/
 theorem primePsi_eq_sum_range (S : Set (HeightOneSpectrum (𝓞 K))) (x : ℝ) :
     primePsi K S x = ∑ n ∈ Finset.range (⌊x⌋₊ + 1), primeVonMangoldtCoeff K S n := by
   rw [primePsi, ← idealSummatory_eq_primePowerSummatory K (primeVonMangoldtWeight K S) _
@@ -536,21 +555,22 @@ theorem primePsi_eq_sum_range (S : Set (HeightOneSpectrum (𝓞 K))) (x : ℝ) :
     idealSummatory_eq_sum_range_absNormFiber]
   exact Finset.sum_congr rfl fun n _ ↦ (primeVonMangoldtCoeff_apply S n).symm
 
-/-- Chebyshev's `ψ` at a natural cutoff, the form in which the coefficient system is summed. -/
+/-- Chebyshev's $`\psi` at a natural cutoff, the form in which the coefficient system is summed. -/
 theorem primePsi_natCast_eq_sum_range (S : Set (HeightOneSpectrum (𝓞 K))) (n : ℕ) :
     primePsi K S (n : ℝ) = ∑ m ∈ Finset.range (n + 1), primeVonMangoldtCoeff K S m := by
   rw [primePsi_eq_sum_range, Nat.floor_natCast]
 
-/-- Chebyshev's `ψ` as the partial sum of the coefficient system over `1 ≤ n ≤ ⌊x⌋₊`, the
-indexing used by Mathlib's `LSeries` partial-summation API. The coefficient at `0` vanishes. -/
+/-- Chebyshev's $`\psi` as the partial sum of the coefficient system over
+$`1 \le n \le \lfloor x\rfloor_+`, the indexing used by Mathlib's {name}`LSeries` partial-summation
+API. The coefficient at $`0` vanishes. -/
 theorem primePsi_eq_sum_Icc (S : Set (HeightOneSpectrum (𝓞 K))) (x : ℝ) :
     primePsi K S x = ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, primeVonMangoldtCoeff K S n := by
   rw [primePsi_eq_sum_range, Finset.range_eq_Ico, Finset.sum_eq_sum_Ico_succ_bot (by omega),
     ArithmeticFunction.map_zero, zero_add, Finset.Ico_add_one_right_eq_Icc]
 
 open scoped Classical in
-/-- Over `ℚ`, the coefficient at `p ^ k`, for `p` the rational prime under `v`, is `log p` if
-`v ∈ S` and `0` otherwise. -/
+/-- Over $`\mathbb{Q}`, the coefficient at $`p^k`, for $`p` the rational prime under {lean}`v`, is
+$`\log p` if $`v \in S` and $`0` otherwise. -/
 @[simp]
 theorem primeVonMangoldtCoeff_rat_natGenerator_pow (S : Set (HeightOneSpectrum (𝓞 ℚ)))
     (v : HeightOneSpectrum (𝓞 ℚ)) {k : ℕ} (hk : 0 < k) :
@@ -565,7 +585,8 @@ theorem primeVonMangoldtCoeff_rat_natGenerator_pow (S : Set (HeightOneSpectrum (
   · exact primeVonMangoldtWeight_of_pow_of_notMem h rfl
 
 open ArithmeticFunction in
-/-- Over `ℚ`, the von Mangoldt coefficients of any set of primes are bounded by `Λ`. -/
+/-- Over $`\mathbb{Q}`, the von Mangoldt coefficients of any set of primes are bounded by
+$`\Lambda`. -/
 theorem primeVonMangoldtCoeff_rat_le (S : Set (HeightOneSpectrum (𝓞 ℚ))) (n : ℕ) :
     primeVonMangoldtCoeff ℚ S n ≤ Λ n := by
   by_cases hn : IsPrimePow n
@@ -580,7 +601,7 @@ theorem primeVonMangoldtCoeff_rat_le (S : Set (HeightOneSpectrum (𝓞 ℚ))) (n
     exact vonMangoldt_nonneg
 
 open ArithmeticFunction in
-/-- The norm coefficients of the ideal von Mangoldt function over `ℚ` are the classical
+/-- The norm coefficients of the ideal von Mangoldt function over $`\mathbb{Q}` are the classical
 von Mangoldt coefficients. -/
 @[simp] theorem primeVonMangoldtCoeff_rat_univ (n : ℕ) :
     primeVonMangoldtCoeff ℚ Set.univ n = Λ n := by

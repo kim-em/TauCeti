@@ -10,64 +10,75 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Convergence
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.ZetaSumPartition
 public import TauCeti.NumberTheory.NumberField.DirichletDensityBounds
 import Mathlib.Algebra.BigOperators.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Boolean calculus of Dirichlet density
 
-For a number field `K`, Mathlib's `NumberField.Set.HasDirichletDensity S δ` says that
+For a number field $`K`, Mathlib's $`\operatorname{HasDirichletDensity}(S, \delta)` says that
 
-`S.primeIdealZetaSum s / Set.univ.primeIdealZetaSum s → δ` as `s → 1⁺`.
+$`\operatorname{primeIdealZetaSum}(S, s) / \operatorname{primeIdealZetaSum}(\operatorname{univ}, s) \to \delta`
+as $`s \to 1^+`.
 
-This file proves the elementary calculus of this predicate: uniqueness, the value `1` on all
+This file proves the elementary calculus of this predicate: uniqueness, the value $`1` on all
 primes, monotonicity, additivity on finite disjoint unions, complements, and two squeezes. The first
 squeezes a set between two sets of the same density. The second is the finite-partition squeeze:
-given a finite pairwise disjoint family whose union has `δ` as an *upper* density bound, lower
-bounds on every member that already sum to `δ` leave no room, so each member's density is exactly
-its bound. It also shows that one-sided density bounds move along inclusions of sets, which is
-what makes the first squeeze work; the second rests instead on splitting the union's ratio exactly
-and spending the summed lower bounds against it.
+given a finite pairwise disjoint family whose union has $`\delta` as an _upper_ density bound, lower
+bounds on every member that already sum to $`\delta` leave no room, so each member's density is
+exactly its bound. It also shows that one-sided density bounds move along inclusions of sets, which
+is what makes the first squeeze work; the second rests instead on splitting the union's ratio
+exactly and spending the summed lower bounds against it.
 
-All of these are statements about the ratio for `s` close to `1` from the right, and on that
-side both inputs they need are available: for `1 < s` each partial sum is a genuine sum rather
-than the `tsum` junk value (`TauCeti.summable_absNorm_rpow_subtype_of_one_lt`), and the all-prime
-denominator is positive (`NumberField.Set.primeIdealZetaSum_univ_pos_of_one_lt`). In particular
-nothing here uses the divergence of the all-prime sum at `s = 1`. That divergence is what makes a
-finite set of primes have density zero; the finite-error statements that use it are in
-`TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.Negligible`.
+All of these are statements about the ratio for $`s` close to $`1` from the right, and on that side
+both inputs they need are available: for $`1 < s` each partial sum is a genuine sum rather than the
+{name}`tsum` junk value ({name}`TauCeti.summable_absNorm_rpow_subtype_of_one_lt`), and the all-prime
+denominator is positive ({name}`NumberField.Set.primeIdealZetaSum_univ_pos_of_one_lt`). In
+particular nothing here uses the divergence of the all-prime sum at $`s = 1`. That divergence is
+what makes a finite set of primes have density zero; the finite-error statements that use it are in
+{module -checked}`TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.Negligible`.
 
 ## Main results
 
-* `NumberField.Set.hasDirichletDensity_univ`: all primes have Dirichlet density `1`.
-* `NumberField.Set.HasDirichletDensity.mono`: inclusion of prime sets orders their densities.
-* `NumberField.Set.HasDirichletDensity.union` and
-  `NumberField.Set.hasDirichletDensity_biUnion_finset`: Dirichlet density is additive on finite
-  disjoint unions.
-* `NumberField.Set.HasDirichletDensity.compl`: the complement of a set of density `δ` has
-  density `1 - δ`.
-* `NumberField.Set.IsLowerDirichletDensityBound.mono_set` and
-  `NumberField.Set.IsUpperDirichletDensityBound.mono_set`: lower bounds pass to supersets and
-  upper bounds to subsets.
-* `NumberField.Set.hasDirichletDensity_of_subset_of_subset`: a set squeezed between two sets of
-  density `δ` has density `δ`.
-* `NumberField.Set.isUpperDirichletDensityBound_of_forall_isLowerDirichletDensityBound`: in a
-  finite disjoint family whose union has `δ` as an upper density bound, lower bounds summing to
-  `δ` bound each member from above as well.
-* `NumberField.Set.hasDirichletDensity_of_squeeze`: hence each such
+* {forward}`NumberField.Set.hasDirichletDensity_univ`: all primes have Dirichlet density $`1`.
+* {forward}`NumberField.Set.HasDirichletDensity.mono`: inclusion of prime sets orders their
+  densities.
+* {forward}`NumberField.Set.HasDirichletDensity.union` and
+  {forward}`NumberField.Set.hasDirichletDensity_biUnion_finset`: Dirichlet density is additive on
+  finite disjoint unions.
+* {forward}`NumberField.Set.HasDirichletDensity.compl`: the complement of a set of density $`\delta`
+  has density $`1 - \delta`.
+* {forward}`NumberField.Set.IsLowerDirichletDensityBound.mono_set` and
+  {forward}`NumberField.Set.IsUpperDirichletDensityBound.mono_set`: lower bounds pass to supersets
+  and upper bounds to subsets.
+* {forward}`NumberField.Set.hasDirichletDensity_of_subset_of_subset`: a set squeezed between two
+  sets of density $`\delta` has density $`\delta`.
+* {forward}`NumberField.Set.isUpperDirichletDensityBound_of_forall_isLowerDirichletDensityBound`: in
+  a finite disjoint family whose union has $`\delta` as an upper density bound, lower bounds summing
+  to $`\delta` bound each member from above as well.
+* {forward}`NumberField.Set.hasDirichletDensity_of_squeeze`: hence each such
   member has density exactly its lower bound.
 
 ## References
 
-* The declarations and proof structure are adapted from the `HasNaturalDensity` calculus in
-  `TauCeti.NumberTheory.ArithmeticDirichletSeries.NaturalDensity`.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter VI, §4.1.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §13.
+* The declarations and proof structure are adapted from the
+  {name (scope := "TauCeti.NumberTheory.ArithmeticDirichletSeries.NaturalDensity")}`Set.HasNaturalDensity`
+  calculus in {module -checked}`TauCeti.NumberTheory.ArithmeticDirichletSeries.NaturalDensity`.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter VI, §4.1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §13.
 * The finite-partition squeeze is adapted from C. Birkbeck,
-  [*AINTLIB*](https://github.com/CBirkbeck/AINTLIB) at commit
-  `db14b34cc5e3d79603e67c205dfa86b7b989000c` (Apache-2.0),
-  `projects/Chebotarev/CebotarevDensity/Abelian.lean`, whose
-  `tendsto_inv_card_of_liminf_ge_of_sum_tendsto_one` and `ratioSum_frobeniusFibres_tendsto_one`
-  are the corresponding steps: the member-sum identity divided by the all-prime sum, and the
-  `#s * ε` budget that turns the other members' lower bounds into this one's upper bound.
+  [_AINTLIB_](https://github.com/CBirkbeck/AINTLIB) at commit
+  [db14b34cc5e3d79603e67c205dfa86b7b989000c][AINTLIB-db14b34] (Apache-2.0),
+  [projects/Chebotarev/CebotarevDensity/Abelian.lean][Abelian], whose
+  [tendsto\_inv\_card\_of\_liminf\_ge\_of\_sum\_tendsto\_one][Abelian-1504] and lemma on the
+  ratio sums over Frobenius fibres tending to one are the corresponding steps: the member-sum
+  identity divided by the all-prime sum, and the $`\#s \cdot \varepsilon` budget that turns the
+  other members' lower bounds into this one's upper bound.
+
+[AINTLIB-db14b34]: https://github.com/CBirkbeck/AINTLIB/tree/db14b34cc5e3d79603e67c205dfa86b7b989000c
+[Abelian]: https://github.com/CBirkbeck/AINTLIB/blob/db14b34cc5e3d79603e67c205dfa86b7b989000c/projects/Chebotarev/CebotarevDensity/Abelian.lean
+[Abelian-1504]: https://github.com/CBirkbeck/AINTLIB/blob/db14b34cc5e3d79603e67c205dfa86b7b989000c/projects/Chebotarev/CebotarevDensity/Abelian.lean#L1504
 -/
 
 public section
@@ -141,7 +152,7 @@ theorem HasDirichletDensity.union (hS : HasDirichletDensity S δ)
   rw [hsets] at hfinite
   simpa [add_comm] using hfinite
 
-/-- The complement of a set of Dirichlet density `δ` has Dirichlet density `1 - δ`. -/
+/-- The complement of a set of Dirichlet density {lean}`δ` has Dirichlet density $`1 - \delta`. -/
 theorem HasDirichletDensity.compl (hS : HasDirichletDensity S δ) :
     HasDirichletDensity Sᶜ (1 - δ) := by
   refine hasDirichletDensity_iff.2 <|
@@ -173,7 +184,7 @@ theorem HasDirichletDensity.compl (hS : HasDirichletDensity S δ) :
   rw [div_self hne, eq_div_iff hne, sub_mul, one_mul, div_mul_cancel₀ _ hne]
   linarith
 
-/-- **Lower Dirichlet-density bounds pass to supersets.** -/
+/-- *Lower Dirichlet-density bounds pass to supersets.* -/
 theorem IsLowerDirichletDensityBound.mono_set (hST : S ⊆ T)
     (hS : IsLowerDirichletDensityBound S δ) : IsLowerDirichletDensityBound T δ := by
   refine isLowerDirichletDensityBound_iff.2 fun η hη ↦ ?_
@@ -182,7 +193,7 @@ theorem IsLowerDirichletDensityBound.mono_set (hST : S ⊆ T)
   exact hs.trans_le <| div_le_div_of_nonneg_right (primeIdealZetaSum_mono_set_of_one_lt hST hs1)
     (primeIdealZetaSum_nonneg _ s)
 
-/-- **Upper Dirichlet-density bounds pass to subsets.** -/
+/-- *Upper Dirichlet-density bounds pass to subsets.* -/
 theorem IsUpperDirichletDensityBound.mono_set (hST : S ⊆ T)
     (hT : IsUpperDirichletDensityBound T δ) : IsUpperDirichletDensityBound S δ := by
   refine isUpperDirichletDensityBound_iff.2 fun η hη ↦ ?_
@@ -191,8 +202,8 @@ theorem IsUpperDirichletDensityBound.mono_set (hST : S ⊆ T)
   exact (div_le_div_of_nonneg_right (primeIdealZetaSum_mono_set_of_one_lt hST hs1)
     (primeIdealZetaSum_nonneg _ s)).trans_lt hs
 
-/-- **Squeeze.** A set of primes lying between two sets of Dirichlet density `δ` has Dirichlet
-density `δ`. -/
+/-- *Squeeze.* A set of primes lying between two sets of Dirichlet density {lean}`δ` has Dirichlet
+density {lean}`δ`. -/
 theorem hasDirichletDensity_of_subset_of_subset (hST : S ⊆ T) (hTU : T ⊆ U)
     (hS : HasDirichletDensity S δ) (hU : HasDirichletDensity U δ) :
     HasDirichletDensity T δ :=
@@ -200,7 +211,7 @@ theorem hasDirichletDensity_of_subset_of_subset (hST : S ⊆ T) (hTU : T ⊆ U)
     (hU.isUpperDirichletDensityBound.mono_set hTU)
     (hS.isLowerDirichletDensityBound.mono_set hST)
 
-/-- **One member's ratio, read off from the others.** For `t > 1` every member's series converges,
+/-- *One member's ratio, read off from the others.* For $`t > 1` every member's series converges,
 so a pairwise disjoint family splits the union sum exactly; dividing by the all-prime sum
 expresses one member's ratio as the union's ratio minus the ratios of the rest. -/
 private theorem primeIdealZetaSum_div_univ_eq_sub_sum_erase {ι : Type*} [DecidableEq ι]
@@ -215,8 +226,8 @@ private theorem primeIdealZetaSum_div_univ_eq_sub_sum_erase {ι : Type*} [Decida
     fun i _ ↦ summable_absNorm_rpow_subtype_of_one_lt (f i) ht,
     ← Finset.add_sum_erase _ _ hi₀, add_sub_cancel_right]
 
-/-- **Every other member is eventually above its bound.** A finite conjunction of eventual
-statements is eventually true, so all members but `i₀` clear `d i - η` simultaneously. -/
+/-- *Every other member is eventually above its bound.* A finite conjunction of eventual
+statements is eventually true, so all members but {lean}`i₀` clear $`d i - \eta` simultaneously. -/
 private theorem eventually_forall_mem_erase_sub_lt {ι : Type*} [DecidableEq ι] {s : Finset ι}
     {f : ι → Set (HeightOneSpectrum (𝓞 K))} {d : ι → ℝ}
     {i₀ : ι} (hlow : ∀ i ∈ s.erase i₀, IsLowerDirichletDensityBound (f i) (d i)) {η : ℝ}
@@ -226,13 +237,13 @@ private theorem eventually_forall_mem_erase_sub_lt {ι : Type*} [DecidableEq ι]
         (Set.univ : Set (HeightOneSpectrum (𝓞 K))).primeIdealZetaSum t :=
   eventually_all_finset _ |>.2 fun i hi ↦ isLowerDirichletDensityBound_iff.mp (hlow i hi) η hη
 
-/-- **Lower bounds on the other members bound this one from above.** A finite pairwise disjoint
-family splits the union's ratio exactly, so one member's ratio is what the others leave behind; if
-the lower bounds `d` already sum to `δ`, and `δ` bounds the union from above, what they leave
-behind is `d i₀`.
+/-- *Lower bounds on the other members bound this one from above.* A finite pairwise disjoint family
+splits the union's ratio exactly, so one member's ratio is what the others leave behind; if the
+lower bounds {lean}`d` already sum to {lean}`δ`, and {lean}`δ` bounds the union from above, what
+they leave behind is {lean}`d i₀`.
 
 Only an upper bound on the union is needed, which is what the proof consumes; a caller holding the
-full density passes `.isUpperDirichletDensityBound`. -/
+full density passes {name}`NumberField.Set.HasDirichletDensity.isUpperDirichletDensityBound`. -/
 theorem isUpperDirichletDensityBound_of_forall_isLowerDirichletDensityBound {ι : Type*}
     {s : Finset ι} {f : ι → Set (HeightOneSpectrum (𝓞 K))} {d : ι → ℝ} {i₀ : ι}
     (hi₀ : i₀ ∈ s) (hdisj : (s : Set ι).PairwiseDisjoint f)
@@ -260,12 +271,12 @@ theorem isUpperDirichletDensityBound_of_forall_isLowerDirichletDensityBound {ι 
   linarith [Finset.sum_sub_le_sum_of_forall_sub_le (fun i hi ↦ (ht_oth i hi).le) hbudget,
     Finset.sum_erase_eq_sub (f := d) hi₀]
 
-/-- **A lower bound on every member of a finite disjoint family is exact once the bounds saturate
-the union's upper bound.**
+/-- *A lower bound on every member of a finite disjoint family is exact once the bounds saturate
+the union's upper bound.*
 
-Distinct from `hasDirichletDensity_of_subset_of_subset`, which squeezes a single set between two
-sets of the same density. Here nothing is sandwiched: the upper bound on one member is
-*manufactured* from the other members' lower bounds, because the total is pinned. This is how a
+Distinct from {name}`hasDirichletDensity_of_subset_of_subset`, which squeezes a single set between
+two sets of the same density. Here nothing is sandwiched: the upper bound on one member is
+_manufactured_ from the other members' lower bounds, because the total is pinned. This is how a
 one-sided estimate becomes a density — an argument that exhibits enough primes in each class, and
 cannot see that there are no more, still determines every class exactly. -/
 theorem hasDirichletDensity_of_squeeze {ι : Type*} {s : Finset ι}

@@ -10,81 +10,100 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Weight
 public import TauCeti.NumberTheory.Chebotarev.RamifiedPrimes
 public import TauCeti.NumberTheory.NumberField.ArtinSymbol
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Estimates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ideal weight of a Galois character
 
-For a finite Galois extension `L / K` of number fields and a character `χ : Gal(L/K) →* ℂˣ`, this
-file builds the *canonical ideal weight* `galoisCharacterWeight χ`: the completely multiplicative
-function on the ideals of `𝓞 K` whose value at a height-one prime `𝔭` is `χ (Frob 𝔭)` when `𝔭` is
-unramified in `L`, and `0` when `𝔭` ramifies. Since `Gal(L/K)` is finite those unramified values
-are roots of unity, so the same weight is packaged a second time as a
-`TauCeti.UnitaryIdealWeight K`.
+For a finite Galois extension $`L / K` of number fields and a character
+$`\chi \colon \operatorname{Gal}(L/K) \to \mathbb{C}^\times`, this file builds the _canonical ideal
+weight_ {forward (full := MonoidHom.galoisCharacterWeight)}`galoisCharacterWeight` of $`\chi`: the
+completely multiplicative function on the ideals of $`\mathcal{O} K` whose value at a height-one
+prime $`\mathfrak{p}` is $`\chi(\operatorname{Frob}(\mathfrak{p}))` when $`\mathfrak{p}` is
+unramified in $`L`, and $`0` when $`\mathfrak{p}` ramifies. Since $`\operatorname{Gal}(L/K)` is
+finite those unramified values are roots of unity, so the same weight is packaged a second time as
+a {name}`TauCeti.UnitaryIdealWeight` over $`K`.
 
-Nothing here assumes that `L / K` is cyclotomic: the construction needs only `[IsGalois K L]`, and
-the character is an arbitrary degree-one complex character of the Galois group. The Dirichlet
-weight is the specialisation `L / K = ℚ(ζ_m) / ℚ`, where the cyclotomic character identifies
-`Gal(ℚ(ζ_m)/ℚ)` with `(ZMod m)ˣ` and `χ` is a Dirichlet character mod `m`. Over a general base `K`
+Nothing here assumes that $`L / K` is cyclotomic: the construction needs only {name}`IsGalois` for
+$`L / K`, and the character is an arbitrary degree-one complex character of the Galois group. The
+Dirichlet weight is the specialisation $`L / K = \mathbb{Q}(\zeta_m) / \mathbb{Q}`, where the
+cyclotomic character identifies $`\operatorname{Gal}(\mathbb{Q}(\zeta_m)/\mathbb{Q})` with
+{forward_lean}`(ZMod m)ˣ` and $`\chi` is a Dirichlet character mod $`m`. Over a general base $`K`
 that character is still injective but need not be surjective: restriction identifies
-`Gal(K(ζ_m)/K)` with the subgroup of `(ZMod m)ˣ` fixing `K ∩ ℚ(ζ_m)`, and that subgroup is all of
-`(ZMod m)ˣ` exactly when `K ∩ ℚ(ζ_m) = ℚ`. The declarations are named for the generality they
+$`\operatorname{Gal}(K(\zeta_m)/K)` with the subgroup of {forward_lean}`(ZMod m)ˣ` fixing
+$`K \cap \mathbb{Q}(\zeta_m)`, and that subgroup is all of {forward_lean}`(ZMod m)ˣ` exactly when
+$`K \cap \mathbb{Q}(\zeta_m) = \mathbb{Q}`. The declarations are named for the generality they
 actually have.
 
-The weight is **total**, and that is a design constraint rather than a convenience: a weight
+The weight is *total*, and that is a design constraint rather than a convenience: a weight
 specified only away from ramification leaves its values at the bad primes unconstrained, so the
 Euler product and the orthogonality identities would not pin it down. Vanishing at the ramified
-primes is what makes the ramified Euler factors drop out as `(1 - 0)⁻¹ = 1`.
+primes is what makes the ramified Euler factors drop out as $`(1 - 0)^{-1} = 1`.
 
 ## Main definitions
 
-* `MonoidHom.galoisCharacterWeight`: the weight of `χ`, packaged as a
-  `TauCeti.MultiplicativeIdealWeight K`.
-* `MonoidHom.galoisCharacterUnitaryWeight`: the same weight packaged as a
-  `TauCeti.UnitaryIdealWeight K`, its values having modulus `1` away from the ramified primes.
+* {forward}`MonoidHom.galoisCharacterWeight`: the weight of $`\chi`, packaged as a
+  {name}`TauCeti.MultiplicativeIdealWeight` over $`K`.
+* {forward}`MonoidHom.galoisCharacterUnitaryWeight`: the same weight packaged as a
+  {name}`TauCeti.UnitaryIdealWeight` over $`K`, its values having modulus $`1` away from the
+  ramified primes.
 
 ## Main results
 
-* `MonoidHom.galoisCharacterWeight_apply_of_unramified`: at an unramified height-one prime the
-  weight is `χ` of the Artin symbol.
-* `MonoidHom.galoisCharacterWeight_apply_eq_zero_iff`: the weight vanishes at a height-one prime
-  exactly when that prime ramifies in `L`.
-* `MonoidHom.badPrimes_galoisCharacterWeight`: the bad primes of the weight are exactly the
+* {forward}`MonoidHom.galoisCharacterWeight_apply_of_unramified`: at an unramified height-one prime
+  the weight is $`\chi` of the Artin symbol.
+* {forward}`MonoidHom.galoisCharacterWeight_apply_eq_zero_iff`: the weight vanishes at a height-one
+  prime exactly when that prime ramifies in $`L`.
+* {forward}`MonoidHom.badPrimes_galoisCharacterWeight`: the bad primes of the weight are exactly the
   ramified primes.
-* `MonoidHom.galoisCharacterWeight_one`: the weight of the trivial character is the indicator of
-  the ideals prime to the ramified primes, so its `L`-series is the Dedekind zeta function with the
-  ramified Euler factors deleted.
-* `MonoidHom.galoisCharacterWeight_mul`: the weight of a product of characters is the product of
-  their weights.
-* `MonoidHom.val_galoisCharacterUnitaryWeight`: the unitary packaging has the same underlying
-  weight.
-* `MonoidHom.norm_galoisCharacterWeight_le_one`: the weight of a Galois character is bounded by
-  `1`.
-* `MonoidHom.summable_idealTerm_galoisCharacterWeight`: the ideal series of a Galois character
-  converges absolutely on `Re s > 1`.
+* {forward}`MonoidHom.galoisCharacterWeight_one`: the weight of the trivial character is the
+  indicator of the ideals prime to the ramified primes, so its $`L`-series is the Dedekind zeta
+  function with the ramified Euler factors deleted.
+* {forward}`MonoidHom.galoisCharacterWeight_mul`: the weight of a product of characters is the
+  product of their weights.
+* {forward}`MonoidHom.val_galoisCharacterUnitaryWeight`: the unitary packaging has the same
+  underlying weight.
+* {forward}`MonoidHom.norm_galoisCharacterWeight_le_one`: the weight of a Galois character is
+  bounded by $`1`.
+* {forward}`MonoidHom.summable_idealTerm_galoisCharacterWeight`: the ideal series of a Galois
+  character converges absolutely on $`\operatorname{Re} s > 1`.
 
 ## Implementation notes
 
-The weight is packaged as a `TauCeti.MultiplicativeIdealWeight K` rather than as a bare function
-`Ideal (𝓞 K) → ℂ`, so that the totality above is expressed in the carrier's own `badPrimes` API:
-the bad primes of `χ.galoisCharacterWeight` are exactly `ramifiedPrimes K L`.
+The weight is packaged as a {name}`TauCeti.MultiplicativeIdealWeight` over $`K` rather than as a
+bare function $`\operatorname{Ideal}(\mathcal{O} K) \to \mathbb{C}`, so that the totality above is
+expressed in the carrier's own
+{name (full := TauCeti.MultiplicativeIdealWeight.badPrimes)}`badPrimes` API: the bad primes of the
+weight {forward (full := MonoidHom.galoisCharacterWeight)}`galoisCharacterWeight` of $`\chi` are
+exactly $`\operatorname{ramifiedPrimes}(K, L)`.
 
-`TauCeti.UnitaryIdealWeight K` is the subtype of those multiplicative weights whose values have
-modulus `1` away from the bad primes, so the unitary packaging records strictly more than the
-multiplicative one and is not a replacement for it: `galoisCharacterWeight` remains the definition
-everything else is stated about, and `val_galoisCharacterUnitaryWeight` is the bridge. Unitarity is
-a property of the weight rather than of `χ`, so no hypothesis constrains `χ` itself to the unit
-circle.
+{name}`TauCeti.UnitaryIdealWeight` over $`K` is the subtype of those multiplicative weights whose
+values have modulus $`1` away from the bad primes, so the unitary packaging records strictly more
+than the multiplicative one and is not a replacement for it:
+{forward (full := MonoidHom.galoisCharacterWeight)}`galoisCharacterWeight` remains the definition
+everything else is stated about, and
+{forward (full := MonoidHom.val_galoisCharacterUnitaryWeight)}`val_galoisCharacterUnitaryWeight` is
+the bridge. Unitarity is a property of the weight rather than of $`\chi`, so no hypothesis
+constrains $`\chi` itself to the unit circle.
 
 ## References
 
-Adapted from `galoisCharacterOnIdeal`, `galoisCharacterOnIdeal_mul` and
-`norm_galoisCharacterOnIdeal_le_one` in `CebotarevDensity/ZetaProduct.lean` of
+Adapted from the source's definition of a Galois character on ideals, its multiplicativity lemma and
+its lemma bounding the norm of that character by one in
+[CebotarevDensity/ZetaProduct.lean][ZetaProduct] of
 [CBirkbeck/chebotarev-density](https://github.com/CBirkbeck/chebotarev-density) (Apache-2.0,
-Birkbeck--Brasca) at commit `8575c9df1ae0a61120ab5c964c7911414254bec7`, following Sharifi,
-*Algebraic Number Theory*, Notation 7.1.17. The factorization-product definition and the
-`Multiset.map_add`/`Multiset.prod_add` multiplicativity argument are the source's; the
-`MultiplicativeIdealWeight` packaging and the `artinSymbol` totalization are not the source's and
-are new here. The source likewise names the construction for a general Galois character.
+Birkbeck--Brasca) at commit [8575c9df1ae0a61120ab5c964c7911414254bec7][chebotarevdensity-8575c9d],
+following Sharifi, _Algebraic Number Theory_, Notation 7.1.17. The factorization-product definition
+and the {name}`Multiset.map_add`/{name}`Multiset.prod_add` multiplicativity argument are the
+source's; the {name (full := TauCeti.MultiplicativeIdealWeight)}`MultiplicativeIdealWeight`
+packaging and the {name (full := NumberField.artinSymbol)}`artinSymbol` totalization are not the
+source's and are new here. The source likewise names the construction for a general Galois
+character.
+
+[ZetaProduct]: https://github.com/CBirkbeck/chebotarev-density/blob/8575c9df1ae0a61120ab5c964c7911414254bec7/CebotarevDensity/ZetaProduct.lean
+[chebotarevdensity-8575c9d]: https://github.com/CBirkbeck/chebotarev-density/tree/8575c9df1ae0a61120ab5c964c7911414254bec7
 -/
 
 public section
@@ -102,8 +121,9 @@ variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Alge
   [IsGalois K L]
 
 open scoped Classical in
-/-- The value of `galoisCharacterWeight χ` at a single prime: `χ (Frob 𝔭)` at an unramified
-maximal `𝔭`, and `0` otherwise. -/
+/-- The value of {forward_lean}`χ.galoisCharacterWeight` at a single prime:
+$`\chi(\operatorname{Frob}(\mathfrak{p}))` at an unramified maximal {lean}`𝔭`, and $`0` otherwise.
+-/
 private noncomputable def galoisCharacterPrimeValue (χ : (L ≃ₐ[K] L) →* ℂˣ) (𝔭 : Ideal (𝓞 K)) :
     ℂ :=
   -- The unramifiedness clause is spelled out rather than named because it is, character for
@@ -116,13 +136,13 @@ private noncomputable def galoisCharacterPrimeValue (χ : (L ≃ₐ[K] L) →* �
 
 open scoped Classical in
 /-- The prime value extended to all ideals completely multiplicatively through the prime
-factorization, with the zero ideal sent to `0`. -/
+factorization, with the zero ideal sent to $`0`. -/
 private noncomputable def galoisCharacterWeightFun (χ : (L ≃ₐ[K] L) →* ℂˣ) (𝔞 : Ideal (𝓞 K)) :
     ℂ :=
   if 𝔞 = ⊥ then 0
   else ((normalizedFactors 𝔞).map (galoisCharacterPrimeValue (L := L) χ)).prod
 
-/-- The zero ideal has weight `0`. -/
+/-- The zero ideal has weight $`0`. -/
 private theorem galoisCharacterWeightFun_bot (χ : (L ≃ₐ[K] L) →* ℂˣ) :
     galoisCharacterWeightFun (L := L) χ ⊥ = 0 := by
   simp [galoisCharacterWeightFun]
@@ -134,13 +154,13 @@ private theorem galoisCharacterWeightFun_of_ne_bot (χ : (L ≃ₐ[K] L) →* �
       ((normalizedFactors 𝔞).map (galoisCharacterPrimeValue (L := L) χ)).prod := by
   simp [galoisCharacterWeightFun, h𝔞]
 
-/-- The unit ideal has weight `1`. -/
+/-- The unit ideal has weight $`1`. -/
 private theorem galoisCharacterWeightFun_top (χ : (L ≃ₐ[K] L) →* ℂˣ) :
     galoisCharacterWeightFun (L := L) χ ⊤ = 1 := by
   rw [galoisCharacterWeightFun_of_ne_bot χ top_ne_bot, ← Ideal.one_eq_top,
     normalizedFactors_one, Multiset.map_zero, Multiset.prod_zero]
 
-/-- **Complete multiplicativity.** The weight of a product of ideals is the product of the
+/-- *Complete multiplicativity.* The weight of a product of ideals is the product of the
 weights. -/
 private theorem galoisCharacterWeightFun_mul (χ : (L ≃ₐ[K] L) →* ℂˣ) (𝔞 𝔟 : Ideal (𝓞 K)) :
     galoisCharacterWeightFun (L := L) χ (𝔞 * 𝔟) =
@@ -168,7 +188,7 @@ private theorem galoisCharacterWeightFun_heightOne (χ : (L ≃ₐ[K] L) →* �
     normalizedFactors_irreducible 𝔭.irreducible, normalize_eq, Multiset.map_singleton,
     Multiset.prod_singleton]
 
-/-- The weight vanishes at a height-one prime exactly when that prime ramifies in `L`. -/
+/-- The weight vanishes at a height-one prime exactly when that prime ramifies in {lean}`L`. -/
 private theorem galoisCharacterWeightFun_heightOne_eq_zero_iff (χ : (L ≃ₐ[K] L) →* ℂˣ)
     (𝔭 : HeightOneSpectrum (𝓞 K)) :
     galoisCharacterWeightFun (L := L) χ 𝔭.asIdeal = 0 ↔ 𝔭 ∈ ramifiedPrimes K L := by
@@ -187,9 +207,10 @@ namespace MonoidHom
 variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
   [IsGalois K L]
 
-/-- **The ideal weight of a Galois character** `χ`, packaged as a `MultiplicativeIdealWeight`. On a
-height-one prime it is `χ (Frob 𝔭)` at the unramified primes and `0` at the ramified ones, extended
-to all ideals completely multiplicatively through the prime factorization. -/
+/-- *The ideal weight of a Galois character* {lean}`χ`, packaged as a
+{name}`MultiplicativeIdealWeight`. On a height-one prime it is
+$`\chi(\operatorname{Frob}(\mathfrak{p}))` at the unramified primes and $`0` at the ramified ones,
+extended to all ideals completely multiplicatively through the prime factorization. -/
 noncomputable def galoisCharacterWeight (χ : (L ≃ₐ[K] L) →* ℂˣ) :
     TauCeti.MultiplicativeIdealWeight K where
   toMonoidWithZeroHom :=
@@ -201,13 +222,13 @@ noncomputable def galoisCharacterWeight (χ : (L ≃ₐ[K] L) →* ℂˣ) :
   finite_setOf_apply_eq_zero := (ramifiedPrimes K L).finite_toSet.subset fun 𝔭 h𝔭 ↦
     (galoisCharacterWeightFun_heightOne_eq_zero_iff χ 𝔭).mp h𝔭
 
-/-- Defining equation of `galoisCharacterWeight`. -/
+/-- Defining equation of {name}`galoisCharacterWeight`. -/
 private theorem galoisCharacterWeight_apply (χ : (L ≃ₐ[K] L) →* ℂˣ) (𝔞 : Ideal (𝓞 K)) :
     galoisCharacterWeight (L := L) χ 𝔞 = galoisCharacterWeightFun (L := L) χ 𝔞 := (rfl)
 
-/-- **Value at an unramified prime.** At a height-one prime unramified in `L` the weight is `χ` of
-the Artin symbol; together with the vanishing at ramified primes and complete multiplicativity this
-determines the weight. -/
+/-- *Value at an unramified prime.* At a height-one prime unramified in {lean}`L` the weight is
+{lean}`χ` of the Artin symbol; together with the vanishing at ramified primes and complete
+multiplicativity this determines the weight. -/
 theorem galoisCharacterWeight_apply_of_unramified (χ : (L ≃ₐ[K] L) →* ℂˣ)
     (𝔭 : HeightOneSpectrum (𝓞 K))
     (hur : ∀ (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver 𝔭.asIdeal],
@@ -222,8 +243,9 @@ theorem galoisCharacterWeight_apply_of_unramified (χ : (L ≃ₐ[K] L) →* ℂ
   · rfl
   · exact absurd ⟨𝔭.isMaximal, hur⟩ h
 
-/-- The weight vanishes at a height-one prime exactly when that prime ramifies in `L`. This is what
-makes the weight *total*: the bad primes are not left unconstrained, they are pinned to `0`. -/
+/-- The weight vanishes at a height-one prime exactly when that prime ramifies in {lean}`L`. This is
+what makes the weight _total_: the bad primes are not left unconstrained, they are pinned to $`0`.
+-/
 @[simp]
 theorem galoisCharacterWeight_apply_eq_zero_iff (χ : (L ≃ₐ[K] L) →* ℂˣ)
     (𝔭 : HeightOneSpectrum (𝓞 K)) :
@@ -239,9 +261,11 @@ theorem badPrimes_galoisCharacterWeight (χ : (L ≃ₐ[K] L) →* ℂˣ) :
   simpa only [TauCeti.MultiplicativeIdealWeight.mem_badPrimes, Finset.mem_coe] using
     galoisCharacterWeight_apply_eq_zero_iff χ 𝔭
 
-/-- **The weight of the trivial character** is the indicator of the ideals prime to the ramified
-primes. Its `L`-series is therefore the Dedekind zeta function of `K` with the Euler factors at the
-ramified primes deleted (`TauCeti.LSeries_ofBadPrimes`). -/
+/-- *The weight of the trivial character* is the indicator of the ideals prime to the ramified
+primes. Its {lean}`L`-series is therefore the Dedekind zeta function of {lean}`K` with the Euler
+factors at the ramified primes deleted
+({name (scope := "TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Restrict")}`TauCeti.LSeries_ofBadPrimes`).
+-/
 @[simp]
 theorem galoisCharacterWeight_one :
     galoisCharacterWeight (L := L) (1 : (L ≃ₐ[K] L) →* ℂˣ) =
@@ -258,9 +282,9 @@ theorem galoisCharacterWeight_one :
     rw [galoisCharacterWeight_apply_of_unramified _ 𝔭
         (not_not.mp (mt (mem_ramifiedPrimes_iff 𝔭).mpr h)), MonoidHom.one_apply, Units.val_one]
 
-/-- **The weight of a product of characters is the product of their weights.** Both sides vanish
-at the ramified primes and agree with `χ ψ` of the Artin symbol at the others. The weight of the
-trivial character is not the trivial weight (`galoisCharacterWeight_one`), so this is
+/-- *The weight of a product of characters is the product of their weights.* Both sides vanish at
+the ramified primes and agree with $`\chi \psi` of the Artin symbol at the others. The weight of the
+trivial character is not the trivial weight ({name}`galoisCharacterWeight_one`), so this is
 multiplicativity without a unit. -/
 @[simp]
 theorem galoisCharacterWeight_mul (χ ψ : (L ≃ₐ[K] L) →* ℂˣ) :
@@ -275,13 +299,14 @@ theorem galoisCharacterWeight_mul (χ ψ : (L ≃ₐ[K] L) →* ℂˣ) :
       galoisCharacterWeight_apply_of_unramified _ 𝔭 hur,
       galoisCharacterWeight_apply_of_unramified _ 𝔭 hur, MonoidHom.mul_apply, Units.val_mul]
 
-/-- **The weight of a Galois character is unitary.** Its values have modulus `1` at every
-unramified prime, and `0` at the ramified ones — which is exactly the `UnitaryIdealWeight`
-contract, `badPrimes` being the ramified set by `badPrimes_galoisCharacterWeight`.
+/-- *The weight of a Galois character is unitary.* Its values have modulus $`1` at every unramified
+prime, and $`0` at the ramified ones — which is exactly the {name}`UnitaryIdealWeight` contract,
+{name (full := TauCeti.MultiplicativeIdealWeight.badPrimes)}`badPrimes` being the ramified set by
+{name}`badPrimes_galoisCharacterWeight`.
 
-The underlying weight is `galoisCharacterWeight χ` itself, by
-`val_galoisCharacterUnitaryWeight`. No hypothesis beyond multiplicativity is placed on `χ`; in
-particular it is not assumed to take values in the unit circle. -/
+The underlying weight is {lean}`galoisCharacterWeight χ` itself, by
+{forward}`val_galoisCharacterUnitaryWeight`. No hypothesis beyond multiplicativity is placed on
+{lean}`χ`; in particular it is not assumed to take values in the unit circle. -/
 noncomputable def galoisCharacterUnitaryWeight (χ : (L ≃ₐ[K] L) →* ℂˣ) :
     TauCeti.UnitaryIdealWeight K :=
   TauCeti.UnitaryIdealWeight.ofPowEqOne (galoisCharacterWeight (L := L) χ)
@@ -300,12 +325,13 @@ theorem val_galoisCharacterUnitaryWeight (χ : (L ≃ₐ[K] L) →* ℂˣ) :
     (galoisCharacterUnitaryWeight (L := L) χ).val = galoisCharacterWeight (L := L) χ := by
   simp [galoisCharacterUnitaryWeight]
 
-/-- The weight of a Galois character is bounded by `1`. -/
+/-- The weight of a Galois character is bounded by $`1`. -/
 theorem norm_galoisCharacterWeight_le_one (χ : (L ≃ₐ[K] L) →* ℂˣ) (I : Ideal (𝓞 K)) :
     ‖galoisCharacterWeight (L := L) χ I‖ ≤ 1 := by
   simpa using χ.galoisCharacterUnitaryWeight.norm_le_one I
 
-/-- The ideal series of a Galois character weight converges absolutely on `Re s > 1`. -/
+/-- The ideal series of a Galois character weight converges absolutely on
+$`\operatorname{Re} s > 1`. -/
 theorem summable_idealTerm_galoisCharacterWeight (χ : (L ≃ₐ[K] L) →* ℂˣ) {s : ℂ}
     (hs : 1 < s.re) :
     Summable (idealTerm K χ.galoisCharacterWeight.toIdealArithmeticFunction s) :=

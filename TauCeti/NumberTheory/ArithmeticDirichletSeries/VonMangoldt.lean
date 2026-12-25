@@ -7,52 +7,58 @@ module
 
 public import Mathlib.Algebra.IsPrimePow
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ideal von Mangoldt function
 
-The von Mangoldt function of a nonzero ideal `A` of the ring of integers of a number field is
-`log N(P)` when `A` is a positive power of a prime ideal `P`, and zero otherwise.  This file
-packages that function as an `IdealArithmeticFunction` and defines its pointwise product with an
-ideal arithmetic function.
+The von Mangoldt function of a nonzero ideal $`A` of the ring of integers of a number field is
+$`\log N(P)` when $`A` is a positive power of a prime ideal $`P`, and zero otherwise. This file
+packages that function as an
+{forward_lean (ns := TauCeti.IdealArithmeticFunction)}`IdealArithmeticFunction` and defines its
+pointwise product with an ideal arithmetic function.
 
 This is the algebraic part of the logarithmic-derivative identity for ideal Dirichlet series: it
 supplies the coefficient and its exact prime-power support. The identity itself needs Euler
 products, and is proved in
-`TauCeti/NumberTheory/ArithmeticDirichletSeries/EulerProduct/Logarithm/VonMangoldtCoeff.lean`.
+{module -checked}`TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logarithm.VonMangoldtCoeff`.
 
 ## Main definitions
 
-* `TauCeti.IdealArithmeticFunction.vonMangoldt` is the complex-valued ideal von Mangoldt
+* {forward}`TauCeti.IdealArithmeticFunction.vonMangoldt` is the complex-valued ideal von Mangoldt
   function.
-* `TauCeti.IdealArithmeticFunction.vonMangoldtTransform` sends `f` to the weighted function
-  `A ↦ f(A) Λ(A)`.
+* {forward}`TauCeti.IdealArithmeticFunction.vonMangoldtTransform` sends $`f` to the weighted
+  function $`A \mapsto f(A) \Lambda(A)`.
 
 ## Main results
 
-* `TauCeti.IdealArithmeticFunction.vonMangoldt_apply_prime_pow` computes the value on a positive
-  power of a prime ideal.
-* `TauCeti.IdealArithmeticFunction.vonMangoldt_ne_zero_iff` says that its support is exactly the
-  prime-power ideals.
-* `TauCeti.IdealArithmeticFunction.vonMangoldtTransform_ne_zero_iff` identifies the support of
-  the transform, and its specialization in `TauCeti.MultiplicativeIdealWeight` describes this as
-  the good prime powers for a completely multiplicative weight.
+* {forward}`TauCeti.IdealArithmeticFunction.vonMangoldt_apply_prime_pow` computes the value on a
+  positive power of a prime ideal.
+* {forward}`TauCeti.IdealArithmeticFunction.vonMangoldt_ne_zero_iff` says that its support is
+  exactly the prime-power ideals.
+* {forward}`TauCeti.IdealArithmeticFunction.vonMangoldtTransform_ne_zero_iff` identifies the support
+  of the transform, and its specialization in {name}`TauCeti.MultiplicativeIdealWeight` describes
+  this as the good prime powers for a completely multiplicative weight.
 
-The definition chooses a prime base from a proof that `A` is a prime power.  Mathlib's
-`eq_of_prime_pow_eq`, applied to ideals, identifies that choice with any prime base supplied by a
-caller.  The public evaluation theorem therefore removes the choice from every computation.
+The definition chooses a prime base from a proof that $`A` is a prime power. Mathlib's
+{name}`eq_of_prime_pow_eq`, applied to ideals, identifies that choice with any prime base supplied
+by a caller. The public evaluation theorem therefore removes the choice from every computation.
 
 ## Implementation notes
 
-This is the ideal analogue of Mathlib's `ArithmeticFunction.vonMangoldt`.  Here the prime base is
-chosen from `IsPrimePow` rather than computed by `Nat.minFac`, its logarithmic weight is
-`Ideal.absNorm P` rather than `p`, and the function is complex-valued to match
-`IdealArithmeticFunction`.
+This is the ideal analogue of Mathlib's
+{name (scope := "Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt")}`ArithmeticFunction.vonMangoldt`.
+Here the prime base is chosen from {name}`IsPrimePow` rather than computed by {name}`Nat.minFac`,
+its logarithmic weight is {name}`Ideal.absNorm` of $`P` rather than $`p`, and the function is
+complex-valued to match
+{forward_lean (ns := TauCeti.IdealArithmeticFunction)}`IdealArithmeticFunction`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII.
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapter I.2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapter I.2.
 -/
 
 public section
@@ -75,10 +81,11 @@ theorem one_lt_absNorm_of_prime {P : Ideal (𝓞 K)} (hP : Prime P) :
 namespace IdealArithmeticFunction
 
 open Classical in
-/-- The **ideal von Mangoldt function**.  It takes the value `log N(P)` on every positive power of
-a prime ideal `P`, and vanishes on ideals which are not prime powers.
+/-- The *ideal von Mangoldt function*.  It takes the value $`\log N(P)` on every positive power of
+a prime ideal $`P`, and vanishes on ideals which are not prime powers.
 
-The codomain is `ℂ`, matching `IdealArithmeticFunction`, although every value is real. -/
+The codomain is $`\mathbb{C}`, matching {name}`IdealArithmeticFunction`, although every value is
+real. -/
 noncomputable def vonMangoldt : IdealArithmeticFunction K := fun A ↦
   if h : IsPrimePow (A : Ideal (𝓞 K)) then
     (Real.log (Ideal.absNorm h.choose) : ℂ)
@@ -91,7 +98,7 @@ theorem vonMangoldt_one : (vonMangoldt : IdealArithmeticFunction K) 1 = 0 := by
   exact isUnit_one.not_isPrimePow
 
 /-- The value of the ideal von Mangoldt function at a positive power of a prime ideal.  This is the
-choice-free characterization of `vonMangoldt` on its support. -/
+choice-free characterization of {name}`vonMangoldt` on its support. -/
 theorem vonMangoldt_apply_of_eq_prime_pow {A : (Ideal (𝓞 K))⁰} {P : Ideal (𝓞 K)}
     (hP : Prime P) {n : ℕ} (hn : 0 < n) (hpow : P ^ n = (A : Ideal (𝓞 K))) :
     (vonMangoldt : IdealArithmeticFunction K) A = Real.log (Ideal.absNorm P) := by
@@ -167,14 +174,17 @@ theorem vonMangoldt_re_nonneg {A : (Ideal (𝓞 K))⁰} :
   rw [hvalue, Complex.ofReal_re]
   exact hr
 
-/-- **The von Mangoldt function is bounded by the logarithm of the norm.** On a power `P ^ n` its
-value is `log N(P)`, and the norm of the ideal is `N(P) ^ n` with `n ≥ 1`, so the bound is the
-inequality `log N(P) ≤ n log N(P)`; off the prime powers the function vanishes and the logarithm is
-still nonnegative.
+/-- *The von Mangoldt function is bounded by the logarithm of the norm.* On a power $`P^n` its value
+is $`\log N(P)`, and the norm of the ideal is $`N(P)^n` with $`n \ge 1`, so the bound is the
+inequality $`\log N(P) \le n \log N(P)`; off the prime powers the function vanishes and the
+logarithm is still nonnegative.
 
-This is the ideal analogue of `ArithmeticFunction.vonMangoldt_le_log`, and it is what compares a
-von Mangoldt weighted ideal term against the `log N(I)` weighted terms of
-`TauCeti.summable_log_absNorm_mul_norm_idealTerm_of_re_lt_re`. -/
+This is the ideal analogue of
+{name (scope := "Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt")}`ArithmeticFunction.vonMangoldt_le_log`,
+and it is what compares a von Mangoldt weighted ideal term against the $`\log N(I)` weighted terms
+of
+{name (scope := "TauCeti.NumberTheory.ArithmeticDirichletSeries.Regroup")}`TauCeti.summable_log_absNorm_mul_norm_idealTerm_of_re_lt_re`.
+-/
 theorem norm_vonMangoldt_le_log (A : (Ideal (𝓞 K))⁰) :
     ‖(vonMangoldt : IdealArithmeticFunction K) A‖
       ≤ Real.log (Ideal.absNorm (A : Ideal (𝓞 K))) := by
@@ -191,8 +201,8 @@ theorem norm_vonMangoldt_le_log (A : (Ideal (𝓞 K))⁰) :
   · rw [vonMangoldt_eq_zero_of_not_isPrimePow hA, norm_zero]
     exact Real.log_nonneg hA1
 
-/-- The **von Mangoldt transform** of an ideal arithmetic function `f`: the pointwise product
-`A ↦ f(A) Λ(A)`. -/
+/-- The *von Mangoldt transform* of an ideal arithmetic function {lean}`f`: the pointwise product
+$`A \mapsto f(A) \Lambda(A)`. -/
 noncomputable def vonMangoldtTransform (f : IdealArithmeticFunction K) :
     IdealArithmeticFunction K :=
   f * vonMangoldt

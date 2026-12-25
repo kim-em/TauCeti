@@ -11,48 +11,54 @@ public import TauCeti.NumberTheory.Admissible.Tuples
 import Mathlib.Data.Nat.ChineseRemainder
 import Mathlib.Tactic.IntervalCases
 import TauCeti.NumberTheory.Primorial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The W-trick
 
-For a real number `D₀`, let `W` be the product of the primes `p ≤ D₀`. If `H` is an admissible set
-then there is a residue `v₀` modulo `W` such that `v₀ + h` is coprime to `W` for every `h ∈ H`:
-for each prime `p ≤ D₀` choose a class `a_p` missed by `H`, and solve `v₀ ≡ -a_p` modulo `p` for
-all these primes at once by the Chinese remainder theorem. The same argument gives such a residue
-modulo every nonzero `m`. Restricting a sieve to the integers
-`n ≡ v₀` modulo `W` removes the small primes from all the numbers `n + h` simultaneously; this is
-the *W-trick* of the Goldston–Pintz–Yıldırım and Maynard sieves.
+For a real number $`D_0`, let $`W` be the product of the primes $`p \le D_0`. If $`H` is an
+admissible set then there is a residue $`v_0` modulo $`W` such that $`v_0 + h` is coprime to $`W`
+for every $`h \in H`: for each prime $`p \le D_0` choose a class $`a_p` missed by $`H`, and solve
+$`v_0 \equiv -a_p` modulo $`p` for all these primes at once by the Chinese remainder theorem. The
+same argument gives such a residue modulo every nonzero $`m`. Restricting a sieve to the integers
+$`n \equiv v_0` modulo $`W` removes the small primes from all the numbers $`n + h` simultaneously;
+this is the _W-trick_ of the Goldston–Pintz–Yıldırım and Maynard sieves.
 
-The modulus depends only on `⌊D₀⌋₊`, is at most `4 ^ D₀` for `D₀ ≥ 0`, and for
-`D₀ = log log log N` is at most `(log log N) ^ 2` as soon as `N ≥ exp (exp 1)`.
+The modulus depends only on $`\lfloor D_0\rfloor_+`, is at most $`4^D_0` for $`D_0 \ge 0`, and for
+$`D_0 = \log \log \log N` is at most $`(\log \log N)^2` as soon as $`N \ge \exp (\exp 1)`.
 
 ## Main definitions
 
-* `TauCeti.SieveMaynard.wModulus D₀`: the product `W` of the primes `p ≤ D₀`, the primorial of
-  `⌊D₀⌋₊`.
-* `TauCeti.SieveMaynard.wResidue H D₀`: the least `v < W` with `v + h` coprime to `W` for every
-  `h ∈ H`, and `0` if there is none.
+* {forward_lean}`TauCeti.SieveMaynard.wModulus D₀`: the product $`W` of the primes $`p \le D_0`, the
+  primorial of $`\lfloor D_0\rfloor_+`.
+* {forward_lean}`TauCeti.SieveMaynard.wResidue H D₀`: the least $`v < W` with $`v + h` coprime to
+  $`W` for every $`h \in H`, and $`0` if there is none.
 
 ## Main results
 
-* `TauCeti.SieveMaynard.coprime_wModulus_iff`: `n` is coprime to `W` exactly when no prime
-  `p ≤ D₀` divides `n`.
-* `TauCeti.SieveMaynard.IsAdmissible.exists_lt_forall_coprime`: for an admissible `H` and any
-  modulus `m ≠ 0` there is `v < m` with `v + h` coprime to `m` for every `h ∈ H`;
-  `TauCeti.SieveMaynard.IsAdmissible.exists_lt_wModulus_forall_coprime` is the case `m = W`.
-* `TauCeti.SieveMaynard.IsAdmissible.coprime_wResidue_add`: for an admissible `H`,
-  `wResidue H D₀ + h` is coprime to `W` for every `h ∈ H`.
-* `TauCeti.SieveMaynard.wResidue_lt_wModulus`, `TauCeti.SieveMaynard.wResidue_le`: the residue is
-  less than `W`, and it is at most every natural number with the coprimality property (the least
-  such number when one exists).
-* `TauCeti.SieveMaynard.wModulus_le_four_rpow`: `W ≤ 4 ^ D₀` for `D₀ ≥ 0`.
-* `TauCeti.SieveMaynard.wModulus_log_log_log_le`: `wModulus (log (log (log N))) ≤ (log (log N)) ^ 2`
-  for `N ≥ exp (exp 1)`; `TauCeti.SieveMaynard.eventually_wModulus_log_log_log_le` is the form for
-  all large `N`.
+* {forward}`TauCeti.SieveMaynard.coprime_wModulus_iff`: $`n` is coprime to $`W` exactly when no
+  prime $`p \le D_0` divides $`n`.
+* {forward}`TauCeti.SieveMaynard.IsAdmissible.exists_lt_forall_coprime`: for an admissible $`H` and
+  any modulus $`m \ne 0` there is $`v < m` with $`v + h` coprime to $`m` for every $`h \in H`;
+  {forward}`TauCeti.SieveMaynard.IsAdmissible.exists_lt_wModulus_forall_coprime` is the case
+  $`m = W`.
+* {forward}`TauCeti.SieveMaynard.IsAdmissible.coprime_wResidue_add`: for an admissible $`H`,
+  {forward_lean (ns := TauCeti.SieveMaynard.IsAdmissible)}`wResidue H D₀ + h` is coprime to $`W` for
+  every $`h \in H`.
+* {forward}`TauCeti.SieveMaynard.wResidue_lt_wModulus`, {forward}`TauCeti.SieveMaynard.wResidue_le`:
+  the residue is less than $`W`, and it is at most every natural number with the coprimality
+  property (the least such number when one exists).
+* {forward}`TauCeti.SieveMaynard.wModulus_le_four_rpow`: $`W \le 4^D_0` for $`D_0 \ge 0`.
+* {forward}`TauCeti.SieveMaynard.wModulus_log_log_log_le`:
+  {forward_lean (ns := TauCeti.SieveMaynard)}`wModulus (Real.log (Real.log (Real.log N))) ≤ (Real.log (Real.log N)) ^ 2`
+  for $`N \ge \exp (\exp 1)`; {forward}`TauCeti.SieveMaynard.eventually_wModulus_log_log_log_le` is
+  the form for all large $`N`.
 
 ## References
 
-* J. Maynard, *Small gaps between primes*, Ann. of Math. 181 (2015), §4, (4.1) and the sentence
+* J. Maynard, _Small gaps between primes_, Ann. of Math. 181 (2015), §4, (4.1) and the sentence
   after it, pp. 388–389.
 -/
 
@@ -66,16 +72,16 @@ variable {H : Finset ℕ} {D₀ : ℝ} {n v : ℕ}
 
 /-! ### Shifts of an admissible set coprime to a modulus -/
 
-/-- For a set `H` and a modulus `m`, whether `v + h` is coprime to `m` for every `h ∈ H` depends
-only on `v` modulo `m`. -/
+/-- For a set {lean}`H` and a modulus {lean}`m`, whether $`v + h` is coprime to {lean}`m` for every
+$`h \in H` depends only on {lean}`v` modulo {lean}`m`. -/
 theorem forall_coprime_mod_add_iff (H : Finset ℕ) (v m : ℕ) :
     (∀ h ∈ H, (v % m + h).Coprime m) ↔ ∀ h ∈ H, (v + h).Coprime m := by
   refine forall₂_congr fun h _ ↦ ?_
   rw [Nat.Coprime, Nat.Coprime, ((Nat.mod_modEq v m).add_right h).gcd_eq]
 
-/-- **An admissible set has a shift coprime to any nonzero modulus.** For an admissible set `H`
-and `m ≠ 0` there is a natural number `v < m` such that `v + h` is coprime to `m` for every
-`h ∈ H`. -/
+/-- *An admissible set has a shift coprime to any nonzero modulus.* For an admissible set {lean}`H`
+and $`m \ne 0` there is a natural number $`v < m` such that $`v + h` is coprime to {lean}`m` for
+every $`h \in H`. -/
 theorem IsAdmissible.exists_lt_forall_coprime (hH : IsAdmissible H) {m : ℕ} (hm : m ≠ 0) :
     ∃ v, v < m ∧ ∀ h ∈ H, (v + h).Coprime m := by
   -- For each prime `p` choose a class `a p` missed by `H`, and solve `k ≡ p - a p % p` modulo
@@ -102,27 +108,27 @@ theorem IsAdmissible.exists_lt_forall_coprime (hH : IsAdmissible H) {m : ℕ} (h
 
 /-! ### The modulus -/
 
-/-- The modulus of the W-trick: the product of the primes `p ≤ D₀`, that is, the primorial of
-`⌊D₀⌋₊`. -/
+/-- The modulus of the W-trick: the product of the primes $`p \le D_0`, that is, the primorial of
+$`\lfloor D_0\rfloor_+`. -/
 noncomputable def wModulus (D₀ : ℝ) : ℕ :=
   primorial ⌊D₀⌋₊
 
-/-- The modulus of the W-trick is the primorial of `⌊D₀⌋₊`. -/
+/-- The modulus of the W-trick is the primorial of $`\lfloor D_0\rfloor_+`. -/
 theorem wModulus_def (D₀ : ℝ) : wModulus D₀ = primorial ⌊D₀⌋₊ :=
   (rfl)
 
-/-- The modulus at a natural number `n` is the primorial of `n`. -/
+/-- The modulus at a natural number {lean}`n` is the primorial of {lean}`n`. -/
 @[simp]
 theorem wModulus_natCast (n : ℕ) : wModulus n = primorial n := by
   rw [wModulus_def, Nat.floor_natCast]
 
-/-- The modulus at a numeral `n ≥ 2` is the primorial of `n`. -/
+/-- The modulus at a numeral $`n \ge 2` is the primorial of {lean}`n`. -/
 @[simp]
 theorem wModulus_ofNat (n : ℕ) [n.AtLeastTwo] :
     wModulus (OfNat.ofNat n) = primorial (OfNat.ofNat n) := by
   rw [wModulus_def, Nat.floor_ofNat]
 
-/-- Only `⌊D₀⌋₊` matters for the modulus. -/
+/-- Only $`\lfloor D_0\rfloor_+` matters for the modulus. -/
 theorem wModulus_natFloor (D₀ : ℝ) : wModulus (⌊D₀⌋₊ : ℝ) = wModulus D₀ := by
   rw [wModulus_natCast, wModulus_def]
 
@@ -134,55 +140,55 @@ theorem wModulus_pos (D₀ : ℝ) : 0 < wModulus D₀ :=
 theorem wModulus_ne_zero (D₀ : ℝ) : wModulus D₀ ≠ 0 :=
   (wModulus_pos D₀).ne'
 
-/-- The modulus is monotone in `D₀`: `W(a) ≤ W(b)` for `a ≤ b`. -/
+/-- The modulus is monotone in $`D_0`: $`W(a) \le W(b)` for $`a \le b`. -/
 theorem wModulus_mono {a b : ℝ} (h : a ≤ b) : wModulus a ≤ wModulus b := by
   rw [wModulus_def, wModulus_def]
   exact primorial_mono (Nat.floor_le_floor h)
 
-/-- The modulus is a monotone function of `D₀`. -/
+/-- The modulus is a monotone function of $`D_0`. -/
 theorem wModulus_monotone : Monotone wModulus := fun _ _ h ↦ wModulus_mono h
 
 /-- The modulus is squarefree. -/
 theorem squarefree_wModulus (D₀ : ℝ) : Squarefree (wModulus D₀) :=
   squarefree_primorial _
 
-/-- For `D₀ < 2` there are no primes `p ≤ D₀`, and the modulus is `1`. -/
+/-- For $`D_0 < 2` there are no primes $`p \le D_0`, and the modulus is $`1`. -/
 theorem wModulus_of_lt_two (h : D₀ < 2) : wModulus D₀ = 1 := by
   have hfl : ⌊D₀⌋₊ < 2 := (Nat.floor_lt' two_ne_zero).2 (by exact_mod_cast h)
   rcases Nat.le_one_iff_eq_zero_or_eq_one.1 (Nat.lt_succ_iff.1 hfl) with h0 | h1
   · rw [wModulus_def, h0, primorial_zero]
   · rw [wModulus_def, h1, primorial_one]
 
-/-- At `D₀ = 0` the modulus is `1`. -/
+/-- At $`D_0 = 0` the modulus is $`1`. -/
 @[simp]
 theorem wModulus_zero : wModulus 0 = 1 :=
   wModulus_of_lt_two zero_lt_two
 
-/-- At `D₀ = 1` the modulus is `1`. -/
+/-- At $`D_0 = 1` the modulus is $`1`. -/
 @[simp]
 theorem wModulus_one : wModulus 1 = 1 :=
   wModulus_of_lt_two one_lt_two
 
-/-- A prime divides the modulus exactly when it is at most `D₀`. -/
+/-- A prime divides the modulus exactly when it is at most {lean}`D₀`. -/
 theorem _root_.Nat.Prime.dvd_wModulus_iff {p : ℕ} (hp : p.Prime) :
     p ∣ wModulus D₀ ↔ (p : ℝ) ≤ D₀ := by
   rw [wModulus_def, hp.dvd_primorial_iff, Nat.le_floor_iff' hp.ne_zero]
 
-/-- A natural number is coprime to the modulus exactly when no prime `p ≤ D₀` divides it. -/
+/-- A natural number is coprime to the modulus exactly when no prime $`p \le D_0` divides it. -/
 theorem coprime_wModulus_iff :
     n.Coprime (wModulus D₀) ↔ ∀ p : ℕ, p.Prime → (p : ℝ) ≤ D₀ → ¬p ∣ n := by
   rw [wModulus_def, Nat.coprime_primorial_iff]
   exact forall₂_congr fun p hp ↦ by rw [Nat.le_floor_iff' hp.ne_zero]
 
-/-- **The modulus of the W-trick is at most `4 ^ D₀`**, for `D₀ ≥ 0`. -/
+/-- *The modulus of the W-trick is at most $`4^D_0`*, for $`D_0 \ge 0`. -/
 theorem wModulus_le_four_rpow (hD : 0 ≤ D₀) : (wModulus D₀ : ℝ) ≤ 4 ^ D₀ :=
   calc (wModulus D₀ : ℝ) ≤ (4 : ℝ) ^ ⌊D₀⌋₊ := by
         exact_mod_cast primorial_le_four_pow ⌊D₀⌋₊
     _ = (4 : ℝ) ^ (⌊D₀⌋₊ : ℝ) := (Real.rpow_natCast 4 ⌊D₀⌋₊).symm
     _ ≤ 4 ^ D₀ := Real.rpow_le_rpow_of_exponent_le (by norm_num) (Nat.floor_le hD)
 
-/-- **Maynard's choice of the modulus.** For `N ≥ exp (exp 1)` and `D₀ = log log log N`, the
-modulus of the W-trick is at most `(log log N) ^ 2`. -/
+/-- *Maynard's choice of the modulus.* For $`N \ge \exp (\exp 1)` and $`D_0 = \log \log \log N`, the
+modulus of the W-trick is at most $`(\log \log N)^2`. -/
 theorem wModulus_log_log_log_le {N : ℝ} (hN : Real.exp (Real.exp 1) ≤ N) :
     (wModulus (Real.log (Real.log (Real.log N))) : ℝ) ≤ Real.log (Real.log N) ^ 2 := by
   have h1 : Real.exp 1 ≤ Real.log N := by
@@ -204,8 +210,8 @@ theorem wModulus_log_log_log_le {N : ℝ} (hN : Real.exp (Real.exp 1) ≤ N) :
     _ ≤ Real.log (Real.log N) ^ (2 : ℝ) := Real.rpow_le_rpow_of_exponent_le h2 hlog4
     _ = Real.log (Real.log N) ^ 2 := Real.rpow_two _
 
-/-- For `D₀ = log log log N`, the modulus of the W-trick is at most `(log log N) ^ 2` for all
-large `N`. -/
+/-- For $`D_0 = \log \log \log N`, the modulus of the W-trick is at most $`(\log \log N)^2` for all
+large $`N`. -/
 theorem eventually_wModulus_log_log_log_le :
     ∀ᶠ N : ℝ in Filter.atTop,
       (wModulus (Real.log (Real.log (Real.log N))) : ℝ) ≤ Real.log (Real.log N) ^ 2 :=
@@ -213,14 +219,15 @@ theorem eventually_wModulus_log_log_log_le :
 
 /-! ### The residue -/
 
-/-- The residue of the W-trick: the least `v < W` such that `v + h` is coprime to
-`W = wModulus D₀` for every `h ∈ H`, and `0` if there is no such `v`. For an admissible `H` such a
-`v` exists (`IsAdmissible.exists_lt_wModulus_forall_coprime`). -/
+/-- The residue of the W-trick: the least $`v < W` such that $`v + h` is coprime to
+{forward_lean}`W = wModulus D₀` for every $`h \in H`, and $`0` if there is no such $`v`. For an
+admissible {lean}`H` such a $`v` exists ({forward}`IsAdmissible.exists_lt_wModulus_forall_coprime`).
+-/
 noncomputable def wResidue (H : Finset ℕ) (D₀ : ℝ) : ℕ :=
   if h : ∃ v, v < wModulus D₀ ∧ ∀ h ∈ H, (v + h).Coprime (wModulus D₀) then Nat.find h else 0
 
 
-/-- Only `⌊D₀⌋₊` matters for the residue. -/
+/-- Only $`\lfloor D_0\rfloor_+` matters for the residue. -/
 @[simp]
 theorem wResidue_natFloor (H : Finset ℕ) (D₀ : ℝ) : wResidue H (⌊D₀⌋₊ : ℝ) = wResidue H D₀ := by
   simp only [wResidue, wModulus_natFloor]
@@ -243,8 +250,8 @@ theorem forall_coprime_wResidue_add_iff :
   rw [wResidue, dite_eq_left hex]
   exact (Nat.find_spec hex).2
 
-/-- **Minimality of the residue.** The residue of the W-trick is at most every natural number `v`
-such that `v + h` is coprime to the modulus for every `h ∈ H`. -/
+/-- *Minimality of the residue.* The residue of the W-trick is at most every natural number
+{lean}`v` such that $`v + h` is coprime to the modulus for every $`h \in H`. -/
 theorem wResidue_le (hv : ∀ h ∈ H, (v + h).Coprime (wModulus D₀)) : wResidue H D₀ ≤ v := by
   have hex : ∃ v, v < wModulus D₀ ∧ ∀ h ∈ H, (v + h).Coprime (wModulus D₀) :=
     ⟨v % wModulus D₀, Nat.mod_lt v (wModulus_pos D₀), (forall_coprime_mod_add_iff H v _).2 hv⟩
@@ -252,37 +259,37 @@ theorem wResidue_le (hv : ∀ h ∈ H, (v + h).Coprime (wModulus D₀)) : wResid
   exact (Nat.find_min' hex ⟨Nat.mod_lt v (wModulus_pos D₀),
     (forall_coprime_mod_add_iff H v _).2 hv⟩).trans (Nat.mod_le v _)
 
-/-- The residue is `v` if `v` has the coprimality property and no smaller natural number has
-it. -/
+/-- The residue is {lean}`v` if {lean}`v` has the coprimality property and no smaller natural number
+has it. -/
 theorem wResidue_eq_of_forall_lt (hv : ∀ h ∈ H, (v + h).Coprime (wModulus D₀))
     (hmin : ∀ u < v, ¬∀ h ∈ H, (u + h).Coprime (wModulus D₀)) : wResidue H D₀ = v :=
   (wResidue_le hv).antisymm <| not_lt.1 fun hlt ↦
     hmin _ hlt (forall_coprime_wResidue_add_iff.2 ⟨v, hv⟩)
 
-/-- If no natural number has the coprimality property, the residue is `0`. -/
+/-- If no natural number has the coprimality property, the residue is $`0`. -/
 theorem wResidue_of_not_exists (h : ¬∃ v, ∀ h ∈ H, (v + h).Coprime (wModulus D₀)) :
     wResidue H D₀ = 0 := by
   rw [wResidue, dite_eq_right fun ⟨v, _, hv⟩ ↦ h ⟨v, hv⟩]
 
-/-- The residue of the empty set is `0`. -/
+/-- The residue of the empty set is $`0`. -/
 @[simp]
 theorem wResidue_empty (D₀ : ℝ) : wResidue ∅ D₀ = 0 :=
   Nat.le_zero.1 (wResidue_le fun _ h ↦ absurd h (notMem_empty _))
 
-/-- For `D₀ < 2` the modulus is `1` and the residue is `0`. -/
+/-- For $`D_0 < 2` the modulus is $`1` and the residue is $`0`. -/
 theorem wResidue_of_lt_two (H : Finset ℕ) (h : D₀ < 2) : wResidue H D₀ = 0 := by
   have hlt := wResidue_lt_wModulus H D₀
   rw [wModulus_of_lt_two h] at hlt
   exact Nat.lt_one_iff.1 hlt
 
-/-- **The W-trick.** For an admissible set `H` there is a natural number `v` below the modulus
-`W = wModulus D₀` such that `v + h` is coprime to `W` for every `h ∈ H`. -/
+/-- *The W-trick.* For an admissible set {lean}`H` there is a natural number $`v` below the modulus
+{forward_lean}`W = wModulus D₀` such that $`v + h` is coprime to $`W` for every $`h \in H`. -/
 theorem IsAdmissible.exists_lt_wModulus_forall_coprime (hH : IsAdmissible H) (D₀ : ℝ) :
     ∃ v, v < wModulus D₀ ∧ ∀ h ∈ H, (v + h).Coprime (wModulus D₀) :=
   hH.exists_lt_forall_coprime (wModulus_ne_zero D₀)
 
-/-- **The residue of the W-trick avoids the small primes.** For an admissible set `H`,
-`wResidue H D₀ + h` is coprime to the modulus `wModulus D₀` for every `h ∈ H`. -/
+/-- *The residue of the W-trick avoids the small primes.* For an admissible set {lean}`H`,
+{lean}`wResidue H D₀ + h` is coprime to the modulus {lean}`wModulus D₀` for every $`h \in H`. -/
 theorem IsAdmissible.coprime_wResidue_add (hH : IsAdmissible H) (D₀ : ℝ) {h : ℕ} (hh : h ∈ H) :
     (wResidue H D₀ + h).Coprime (wModulus D₀) :=
   forall_coprime_wResidue_add_iff.2

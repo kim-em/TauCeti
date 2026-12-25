@@ -11,24 +11,26 @@ import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Triangular representatives of split proper classes
 
-For nonzero square discriminant `s²`, primitive forms admit triangular representatives
-`sxy + cy²`, with the specified integer square root `s` coprime to `c`. These are norm forms
-of explicit integer lattices inside the existing product algebra. Proper equivalence between two
-representatives with the same nonzero `s` is exactly congruence of `c` modulo `s`. Every form
-of discriminant `s²`, primitive or not, is properly equivalent to `sxy + cy²` with `0 ≤ c < |s|`.
-A proper equivalence between two representatives fixes the line `y = 0`, so the only
-automorphisms of `sxy + cy²` are `±1`, and every form of nonzero square discriminant has a
-stabiliser of order `2`.
+For nonzero square discriminant $`s^2`, primitive forms admit triangular representatives
+$`sxy + cy^2`, with the specified integer square root $`s` coprime to $`c`. These are norm forms of
+explicit integer lattices inside the existing product algebra. Proper equivalence between two
+representatives with the same nonzero $`s` is exactly congruence of $`c` modulo $`s`. Every form of
+discriminant $`s^2`, primitive or not, is properly equivalent to $`sxy + cy^2` with
+$`0 \le c < |s|`. A proper equivalence between two representatives fixes the line $`y = 0`, so the
+only automorphisms of $`sxy + cy^2` are $`\pm1`, and every form of nonzero square discriminant has a
+stabiliser of order $`2`.
 
 This is the elementary form-side classification for the separate split branch. Composition
 is constructed from these classes and the actual product-order lattices in subsequent results.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7 (proper-equivalence conventions).
+* D. A. Cox, _Primes of the Form x² + ny²_, §7 (proper-equivalence conventions).
 -/
 
 public section
@@ -37,7 +39,7 @@ open scoped MatrixGroups
 
 namespace TauCeti.BinaryQuadraticForm
 
-/-- The triangular split form `sxy + cy²`. -/
+/-- The triangular split form $`sxy + cy^2`. -/
 def splitTriangularForm (s c : ℤ) : BinaryQuadraticForm ℤ := ⟨0, s, c⟩
 
 /-- The triangular form's coefficients. -/
@@ -60,8 +62,8 @@ theorem splitTriangularForm_def (s c : ℤ) : splitTriangularForm s c = ⟨0, s,
   simp only [splitTriangularForm, eval_def]
   ring
 
-/-- The triangular form is the product-algebra norm on the lattice spanned by `(s, 0)`
-and `(c, 1)`. -/
+/-- The triangular form is the product-algebra norm on the lattice spanned by $`(s, 0)`
+and $`(c, 1)`. -/
 theorem eval_splitTriangularForm_eq_norm (s c x y : ℤ) :
     (splitTriangularForm s c).eval x y =
       Algebra.norm ℤ ((s * x + c * y, y) : ℤ × ℤ) := by
@@ -116,8 +118,8 @@ theorem exists_smul_eq_splitTriangularForm (f : BinaryQuadraticForm ℤ) (s : �
     exact (isPrimitive_splitTriangularForm s d).mp
       (hγ ▸ (isPrimitive_smul_iff f (τ * ρ)).mpr hp)
 
-/-- A proper equivalence between two triangular forms with the same nonzero `s` fixes the
-isotropic line `y = 0` of both: its lower left entry vanishes. -/
+/-- A proper equivalence between two triangular forms with the same nonzero {lean}`s` fixes the
+isotropic line $`y = 0` of both: its lower left entry vanishes. -/
 theorem apply_one_zero_eq_zero_of_smul_splitTriangularForm_eq {s c d : ℤ} (hs : s ≠ 0)
     {γ : SL(2, ℤ)} (hγ : γ • splitTriangularForm s c = splitTriangularForm s d) : γ 1 0 = 0 := by
   have hdet := γ.det_coe
@@ -168,8 +170,8 @@ theorem exists_smul_splitTriangularForm_eq_iff (s c d : ℤ) :
     ext <;> simp [splitTriangularForm]
     linear_combination hn
 
-/-- **The automorphisms of a triangular form are `±1`**: for `s ≠ 0`, the only proper changes of
-variables fixing `s x y + c y²` are `1` and `-1`. -/
+/-- *The automorphisms of a triangular form are $`\pm1`*: for $`s \ne 0`, the only proper changes of
+variables fixing $`s x y + c y^2` are $`1` and $`-1`. -/
 theorem smul_splitTriangularForm_eq_self_iff {s : ℤ} (hs : s ≠ 0) (c : ℤ) {γ : SL(2, ℤ)} :
     γ • splitTriangularForm s c = splitTriangularForm s c ↔ γ = 1 ∨ γ = -1 := by
   refine ⟨fun hγ ↦ ?_, by rintro (rfl | rfl) <;> ext <;> simp [splitTriangularForm]⟩
@@ -190,9 +192,9 @@ theorem smul_splitTriangularForm_eq_self_iff {s : ℤ} (hs : s ≠ 0) (c : ℤ) 
     ext i j
     fin_cases i <;> fin_cases j <;> simp [hp, hq, hb, hr]
 
-/-- **Triangular representatives of every form of square discriminant.** An integral binary
-quadratic form of discriminant `s²`, with `s ≠ 0`, is properly equivalent to the triangular form
-`s x y + c y²` for some `0 ≤ c < |s|`. The form need not be primitive. -/
+/-- *Triangular representatives of every form of square discriminant.* An integral binary quadratic
+form of discriminant $`s^2`, with $`s \ne 0`, is properly equivalent to the triangular form
+$`s x y + c y^2` for some $`0 \le c < |s|`. The form need not be primitive. -/
 theorem exists_smul_eq_splitTriangularForm_of_discrim_eq_sq (f : BinaryQuadraticForm ℤ) {s : ℤ}
     (hs : s ≠ 0) (hf : f.discrim = s ^ 2) :
     ∃ γ : SL(2, ℤ), ∃ c : ℤ, 0 ≤ c ∧ c < |s| ∧ γ • f = splitTriangularForm s c := by
@@ -218,7 +220,8 @@ theorem exists_smul_eq_splitTriangularForm_of_discrim_eq_sq (f : BinaryQuadratic
     Int.dvd_self_sub_emod
   exact ⟨τ * γ, c % s, Int.emod_nonneg c hs, Int.emod_lt_abs c hs, by rw [mul_smul, hγ, hτ]⟩
 
-/-- The triangular form `s x y + c y²` with `s ≠ 0` has exactly the two automorphisms `±1`. -/
+/-- The triangular form $`s x y + c y^2` with $`s \ne 0` has exactly the two automorphisms $`\pm1`.
+-/
 theorem card_stabilizer_splitTriangularForm {s : ℤ} (hs : s ≠ 0) (c : ℤ) :
     Nat.card (MulAction.stabilizer SL(2, ℤ) (splitTriangularForm s c)) = 2 := by
   have h : (MulAction.stabilizer SL(2, ℤ) (splitTriangularForm s c) : Set SL(2, ℤ)) =
@@ -228,8 +231,10 @@ theorem card_stabilizer_splitTriangularForm {s : ℤ} (hs : s ≠ 0) (c : ℤ) :
   rw [← SetLike.coe_sort_coe, h, Nat.card_coe_set_eq, Set.ncard_coe_finset]
   decide
 
-/-- **Forms of nonzero square discriminant have only the automorphisms `±1`**: if
-`f.discrim = s²` with `s ≠ 0`, the stabiliser of `f` in `SL(2, ℤ)` has order `2`. -/
+/-- *Forms of nonzero square discriminant have only the automorphisms $`\pm1`*: if
+$`\operatorname{discrim}(f) = s^2` with $`s \ne 0`, the stabiliser of {lean}`f` in
+$`\operatorname{SL}(2, \mathbb{Z})` has order $`2`.
+-/
 theorem card_stabilizer_of_discrim_eq_sq {f : BinaryQuadraticForm ℤ} {s : ℤ} (hs : s ≠ 0)
     (hf : f.discrim = s ^ 2) : Nat.card (MulAction.stabilizer SL(2, ℤ) f) = 2 := by
   obtain ⟨γ, c, -, -, hγ⟩ := exists_smul_eq_splitTriangularForm_of_discrim_eq_sq f hs hf

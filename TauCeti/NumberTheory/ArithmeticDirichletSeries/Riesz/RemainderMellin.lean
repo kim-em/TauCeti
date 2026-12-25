@@ -17,21 +17,25 @@ import TauCeti.Analysis.Meromorphic.Order
 import TauCeti.Analysis.Contour.Residue.SimplePole
 import TauCeti.Analysis.Calculus.LogDeriv.Symmetry
 import TauCeti.Analysis.Meromorphic.Conj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Meromorphic Mellin expression for a first Riesz remainder
 
-The kernel of the first Riesz sum is `1 / (s * (s - 1))`. Multiplying the negative
-logarithmic derivative by this kernel and subtracting its principal part at `1` gives a
-meromorphic function `TauCeti.rieszRemainderMellin`, the expression that is meant to be
+The kernel of the first Riesz sum is $`1 / (s \cdot (s - 1))`. Multiplying the negative
+logarithmic derivative by this kernel and subtracting its principal part at $`1` gives a
+meromorphic function {forward}`TauCeti.rieszRemainderMellin`, the expression that is meant to be
 identified with the Mellin transform of the corresponding smoothed remainder. That
-identification is not proved here; this file records the function itself, its value at `1`,
+identification is not proved here; this file records the function itself, its value at $`1`,
 and its poles and residues. The normalization matters: the total quotient obtained by
-division by `s - 1` need not take its limiting value at `1`. Off `0` and `1`, each nonzero
-order of the input produces a simple pole with residue `ord / (s * (1 - s))`.
+division by $`s - 1` need not take its limiting value at $`1`. Off $`0` and $`1`, each nonzero
+order of the input produces a simple pole with residue $`\operatorname{ord} / (s \cdot (1 - s))`.
 
-The Dirichlet-character pole formula is used in L. Alpöge's
-`Deduction.poleData_char` (<https://github.com/leanprover-community/riemann-hypothesis>).
+The Dirichlet-character pole formula is used in L. Alpöge's the pole-data lemma for Dirichlet
+characters in its deduction module
+({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -41,8 +45,8 @@ open ComplexConjugate Filter Set Topology
 namespace TauCeti
 
 /-- The meromorphic normal form of the negative logarithmic derivative times the first Riesz
-kernel, with the principal part at `1` subtracted. The subtracted terms are determined by the
-order and the finite part of the logarithmic derivative at `1`. -/
+kernel, with the principal part at $`1` subtracted. The subtracted terms are determined by the
+order and the finite part of the logarithmic derivative at $`1`. -/
 noncomputable def rieszRemainderMellin (L : ℂ → ℂ) : ℂ → ℂ :=
   toMeromorphicNFOn (fun s ↦
     (s * logDerivFinitePart L 1 - (meromorphicOrderAt L 1).untop₀ * (s - 1) -
@@ -85,7 +89,7 @@ theorem _root_.Meromorphic.rieszRemainderMellin_eventuallyEq {L : ℂ → ℂ}
   exact (meromorphicOn_univ.mpr hm).toMeromorphicNFOn_eq_self_on_nhdsNE (mem_univ z)
 
 /-- The Riesz remainder Mellin expression depends only on the punctured germs
-of the input, including at `1` where the subtracted main term is determined. -/
+of the input, including at $`1` where the subtracted main term is determined. -/
 theorem rieszRemainderMellin_congr {L M : ℂ → ℂ}
     (h : ∀ z : ℂ, L =ᶠ[𝓝[≠] z] M) : rieszRemainderMellin L = rieszRemainderMellin M := by
   unfold rieszRemainderMellin
@@ -93,8 +97,8 @@ theorem rieszRemainderMellin_congr {L M : ℂ → ℂ}
   filter_upwards [logDeriv_congr_nhdsNE (h z)] with s hs
   rw [meromorphicOrderAt_congr (h 1), logDerivFinitePart_congr_nhdsNE (h 1), hs]
 
-/-- At a regular nonzero point of `L` other than `0` or `1`, the Mellin expression is analytic
-and its value is given by the defining quotient. -/
+/-- At a regular nonzero point of {lean}`L` other than $`0` or $`1`, the Mellin expression is
+analytic and its value is given by the defining quotient. -/
 theorem _root_.Meromorphic.rieszRemainderMellin_eq_and_analyticAt {L : ℂ → ℂ}
     (hL : Meromorphic L) {s : ℂ} (hs₀ : s ≠ 0) (hs₁ : s ≠ 1) (ha : AnalyticAt ℂ L s)
     (hne : L s ≠ 0) :
@@ -113,12 +117,12 @@ theorem _root_.Meromorphic.rieszRemainderMellin_eq_and_analyticAt {L : ℂ → �
     (hL.rieszRemainderMellin_eventuallyEq s)
   exact ⟨heq.eq_of_nhds, hq.congr heq.symm⟩
 
-/-- The analytic expression for the Mellin germ at `1` in terms of a representative `g`. -/
+/-- The analytic expression for the Mellin germ at $`1` in terms of a representative {lean}`g`. -/
 private theorem analyticAt_sub_dslope_div {g : ℂ → ℂ} (hg : AnalyticAt ℂ g 1) (c : ℂ) :
     AnalyticAt ℂ (fun s ↦ (g 1 - c - dslope g 1 s) / s) 1 :=
   (analyticAt_const.fun_sub (hg.dslope 1)).fun_div analyticAt_id one_ne_zero
 
-/-- The analytic representative of the compensated logarithmic derivative at `1` gives the
+/-- The analytic representative of the compensated logarithmic derivative at $`1` gives the
 value and the analytic germ of the Riesz remainder Mellin expression there. -/
 theorem _root_.Meromorphic.rieszRemainderMellin_eventuallyEq_dslope {L g : ℂ → ℂ}
     (hL : Meromorphic L) (hg : AnalyticAt ℂ g 1) (heq : (fun s ↦
@@ -137,7 +141,7 @@ theorem _root_.Meromorphic.rieszRemainderMellin_eventuallyEq_dslope {L g : ℂ �
   · field_simp [sub_ne_zero.mpr hne]
     ring
 
-/-- The main-term subtraction removes the pole at `1`, including when the input has a pole
+/-- The main-term subtraction removes the pole at $`1`, including when the input has a pole
 there. -/
 theorem _root_.Meromorphic.analyticAt_rieszRemainderMellin_one {L : ℂ → ℂ}
     (hL : Meromorphic L) : AnalyticAt ℂ (rieszRemainderMellin L) 1 := by
@@ -145,8 +149,8 @@ theorem _root_.Meromorphic.analyticAt_rieszRemainderMellin_one {L : ℂ → ℂ}
   exact (analyticAt_sub_dslope_div hg _).congr
     (hL.rieszRemainderMellin_eventuallyEq_dslope hg heq).symm
 
-/-- If `L` is analytic and nonzero at `1`, then with `D = logDeriv L` the Mellin expression
-takes the value `D 1 - D′ 1` at `1`. -/
+/-- If {lean}`L` is analytic and nonzero at $`1`, then with $`D = \operatorname{logDeriv}(L)` the
+Mellin expression takes the value $`D 1 - D' 1` at $`1`. -/
 theorem _root_.Meromorphic.rieszRemainderMellin_one {L : ℂ → ℂ} (hL : Meromorphic L)
     (ha : AnalyticAt ℂ L 1) (h₁ : L 1 ≠ 0) :
     rieszRemainderMellin L 1 = logDeriv L 1 - deriv (logDeriv L) 1 := by
@@ -159,8 +163,8 @@ theorem _root_.Meromorphic.rieszRemainderMellin_one {L : ℂ → ℂ} (hL : Mero
   have h := (hL.rieszRemainderMellin_eventuallyEq_dslope hlog heq).eq_of_nhds
   simpa [hord, dslope_same] using h
 
-/-- Where `L` is analytic and nonzero on `1 < re s`, the Mellin expression is the canonical
-meromorphic continuation of the defining quotient from that half-plane. -/
+/-- Where {lean}`L` is analytic and nonzero on $`1 < \operatorname{re}(s)`, the Mellin expression is
+the canonical meromorphic continuation of the defining quotient from that half-plane. -/
 theorem _root_.Meromorphic.meromorphicContinuation_eq_rieszRemainderMellin {L : ℂ → ℂ}
     (hL : Meromorphic L) (ha : AnalyticOnNhd ℂ L {s | 1 < s.re})
     (hne : ∀ s : ℂ, 1 < s.re → L s ≠ 0) :
@@ -174,8 +178,9 @@ theorem _root_.Meromorphic.meromorphicContinuation_eq_rieszRemainderMellin {L : 
   have hs₁ : s ≠ 1 := by rintro rfl; simp at hs'
   exact (hL.rieszRemainderMellin_eq_and_analyticAt hs₀ hs₁ (ha s hs) (hne s hs')).1
 
-/-- Away from `0` and `1`, multiplying the Mellin germ by `s - z` gives an analytic numerator.
-Its value at `z` is the order of `L` divided by `z * (1 - z)`, taking infinite order as zero. -/
+/-- Away from $`0` and $`1`, multiplying the Mellin germ by $`s - z` gives an analytic numerator.
+Its value at {lean}`z` is the order of {lean}`L` divided by $`z \cdot (1 - z)`, taking infinite
+order as zero. -/
 theorem _root_.Meromorphic.exists_analyticAt_mul_rieszRemainderMellin {L : ℂ → ℂ}
     (hL : Meromorphic L) {z : ℂ} (hz₀ : z ≠ 0) (hz₁ : z ≠ 1) :
     ∃ H : ℂ → ℂ, AnalyticAt ℂ H z ∧
@@ -218,14 +223,14 @@ private theorem tendsto_sub_mul_rieszRemainderMellin {L : ℂ → ℂ} (hL : Mer
     rw [← hval]
     exact (ha.continuousAt.tendsto.mono_left nhdsWithin_le_nhds).congr' heq.symm
 
-/-- Away from `0`, the Riesz remainder Mellin expression has at most a simple pole. -/
+/-- Away from $`0`, the Riesz remainder Mellin expression has at most a simple pole. -/
 theorem _root_.Meromorphic.neg_one_le_meromorphicOrderAt_rieszRemainderMellin {L : ℂ → ℂ}
     (hL : Meromorphic L) {z : ℂ} (hz₀ : z ≠ 0) :
     -1 ≤ meromorphicOrderAt (rieszRemainderMellin L) z :=
   Contour.neg_one_le_meromorphicOrderAt_of_tendsto_sub_mul
     (tendsto_sub_mul_rieszRemainderMellin hL hz₀)
 
-/-- Away from `0`, the difference of two finite sums of Riesz remainder Mellin expressions
+/-- Away from $`0`, the difference of two finite sums of Riesz remainder Mellin expressions
 of meromorphic functions has at most a simple pole. -/
 theorem neg_one_le_meromorphicOrderAt_sum_sub_rieszRemainderMellin {ι κ : Type*}
     {t : Finset ι} {u : Finset κ} {L : ι → ℂ → ℂ} {M : κ → ℂ → ℂ}
@@ -245,8 +250,8 @@ theorem neg_one_le_meromorphicOrderAt_sum_sub_rieszRemainderMellin {ι κ : Type
     exact le_meromorphicOrderAt_sum hmM fun i hi ↦
       (hM i hi).neg_one_le_meromorphicOrderAt_rieszRemainderMellin hz₀
 
-/-- Away from `0`, the residue of the Mellin expression is the order of `L` divided by
-`z * (1 - z)`, taking infinite order as zero. At `1` the expression is analytic, and the
+/-- Away from $`0`, the residue of the Mellin expression is the order of {lean}`L` divided by
+$`z \cdot (1 - z)`, taking infinite order as zero. At $`1` the expression is analytic, and the
 formula gives zero by division by zero. -/
 theorem _root_.Meromorphic.residue_rieszRemainderMellin {L : ℂ → ℂ}
     (hL : Meromorphic L) {z : ℂ} (hz₀ : z ≠ 0) :
@@ -255,8 +260,8 @@ theorem _root_.Meromorphic.residue_rieszRemainderMellin {L : ℂ → ℂ}
   Contour.residue_eq_of_tendsto_sub_mul
     (meromorphicAt_rieszRemainderMellin L z) (tendsto_sub_mul_rieszRemainderMellin hL hz₀)
 
-/-- At a point different from `0` and `1` where `L` has finite nonzero order `n`, the Mellin
-expression has a simple pole with residue `n / (z * (1 - z))`. -/
+/-- At a point different from $`0` and $`1` where {lean}`L` has finite nonzero order {lean}`n`, the
+Mellin expression has a simple pole with residue $`n / (z \cdot (1 - z))`. -/
 theorem _root_.Meromorphic.rieszRemainderMellin_simplePole {L : ℂ → ℂ}
     (hL : Meromorphic L) {z : ℂ} (hz₀ : z ≠ 0) (hz₁ : z ≠ 1) {n : ℤ}
     (hn : meromorphicOrderAt L z = n) (hne : n ≠ 0) :
@@ -274,7 +279,7 @@ theorem _root_.Meromorphic.rieszRemainderMellin_simplePole {L : ℂ → ℂ}
   refine ⟨?_, (ha.meromorphicTrailingCoeffAt_of_ne_zero_of_eq_nhdsNE hH hrepr).trans hval⟩
   exact (meromorphicOrderAt_eq_int_iff hm).mpr ⟨H, ha, hH, hrepr⟩
 
-/-- Away from `0` and `1`, the Mellin expression has a pole exactly where the input has
+/-- Away from $`0` and $`1`, the Mellin expression has a pole exactly where the input has
 nonzero order, provided the order of the input is finite. In particular a regular nonvanishing
 germ does not produce a pole, even if the totalized input is not in normal form. -/
 theorem _root_.Meromorphic.meromorphicOrderAt_rieszRemainderMellin_neg_iff {L : ℂ → ℂ}
@@ -298,8 +303,9 @@ theorem _root_.Meromorphic.meromorphicOrderAt_rieszRemainderMellin_neg_iff {L : 
   · have hneg : (-1 : WithTop ℤ) < 0 := by decide
     simp [(hL.rieszRemainderMellin_simplePole hz₀ hz₁ hn.symm hne).1, hne, hneg]
 
-/-- At a real point `β ∈ (0, 1)` where `L` has finite positive order, the Mellin expression has
-a positive real leading Laurent coefficient, which is its residue since the pole is simple. -/
+/-- At a real point $`\beta \in (0, 1)` where {lean}`L` has finite positive order, the Mellin
+expression has a positive real leading Laurent coefficient, which is its residue since the pole is
+simple. -/
 theorem _root_.Meromorphic.exists_pos_meromorphicTrailingCoeffAt_rieszRemainderMellin
     {L : ℂ → ℂ} (hL : Meromorphic L) {β : ℝ} (hβ₀ : 0 < β) (hβ₁ : β < 1)
     (hfin : meromorphicOrderAt L β ≠ ⊤) (hpos : 0 < meromorphicOrderAt L β) :

@@ -8,14 +8,18 @@ module
 public import Mathlib.RingTheory.Polynomial.Resultant.Basic
 public import TauCeti.NumberTheory.ArithmeticStatistics.MonicWeightedBox.Basic
 import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discriminants of monic quadratics in the weighted box
 
-A monic quadratic `x^2 + a x + b` in `TauCeti.monicWeightedBox 2 X` has discriminant
-`discrim 1 a b = a^2 - 4 b` (`Polynomial.Monic.discr_eq_discrim_of_natDegree_eq_two`). Since
-`|a| < X` and `|b| < X^2`, its absolute value is less than `5 X^2`
-(`TauCeti.abs_discr_lt_of_mem_monicWeightedBox_two`).
+A monic quadratic $`x^2 + a x + b` in {forward_lean}`TauCeti.monicWeightedBox 2 X` has discriminant
+$`\operatorname{discrim}(1, a, b) = a^2 - 4 b`
+({name}`Polynomial.Monic.discr_eq_discrim_of_natDegree_eq_two`). Since $`|a| < X` and $`|b| < X^2`,
+its absolute value is less than $`5 X^2`
+({forward}`TauCeti.abs_discr_lt_of_mem_monicWeightedBox_two`).
 -/
 
 public section
@@ -26,8 +30,8 @@ namespace TauCeti
 
 variable {X : ℝ}
 
-/-- A monic quadratic `x^2 + a x + b` with `|a| < X` and `|b| < X^2` has discriminant of absolute
-value less than `5 X^2`. -/
+/-- A monic quadratic $`x^2 + a x + b` with $`|a| < X` and $`|b| < X^2` has discriminant of absolute
+value less than $`5 X^2`. -/
 theorem abs_discr_lt_of_mem_monicWeightedBox_two {f : ℤ[X]} (hf : f ∈ monicWeightedBox 2 X) :
     |(f.discr : ℝ)| < 5 * X ^ 2 := by
   obtain ⟨hm, hd, hc⟩ := mem_monicWeightedBox.mp hf

@@ -10,10 +10,12 @@ public import TauCeti.Analysis.Contour.Residue.Basic
 import TauCeti.Analysis.Contour.Residue.SimplePole
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Origin
 
+set_option doc.verso true
+
 /-!
 # Residues of the first Riesz Mellin expression
 
-For an explicit formula, the Mellin expression is multiplied by `y ^ s`. Away from the
+For an explicit formula, the Mellin expression is multiplied by $`y^s`. Away from the
 kernel poles, an analytic multiplier simply scales the residue by its value. At zero the
 kernel pole also contributes, so the residue includes a logarithm with coefficient the
 order of the original meromorphic function.
@@ -25,9 +27,10 @@ open Complex Filter Set Topology TauCeti.Contour
 
 namespace TauCeti
 
-/-- Away from `0` and `1`, the residue against an analytic multiplier is the order of `L`
-divided by `z * (1 - z)`, times the multiplier at `z`. This includes points of order zero.
-At `1` the compensated expression is analytic, and the right-hand side is zero by convention. -/
+/-- Away from $`0` and $`1`, the residue against an analytic multiplier is the order of {lean}`L`
+divided by $`z \cdot (1 - z)`, times the multiplier at {lean}`z`. This includes points of order
+zero. At $`1` the compensated expression is analytic, and the right-hand side is zero by convention.
+-/
 theorem _root_.Meromorphic.residue_rieszRemainderMellin_mul {L g : ℂ → ℂ}
     (hL : Meromorphic L) {z : ℂ} (h₀ : z ≠ 0) {m : ℤ}
     (hm : meromorphicOrderAt L z = m) (hg : AnalyticAt ℂ g z) :
@@ -43,8 +46,8 @@ theorem _root_.Meromorphic.residue_rieszRemainderMellin_mul {L g : ℂ → ℂ}
   rw [Pi.mul_apply, ← hs, mul_assoc, mul_comm (s - z),
     mul_div_cancel_right₀ _ (sub_ne_zero.mpr hsz)]
 
-/-- The residue at zero in the first Riesz explicit formula is the finite part of `L′/L` at
-zero plus the order of `L` at zero times `1 + log y`. The compensation at `1` contributes
+/-- The residue at zero in the first Riesz explicit formula is the finite part of $`L'/L` at zero
+plus the order of {lean}`L` at zero times {lean}`1 + log y`. The compensation at $`1` contributes
 nothing to this residue. -/
 theorem _root_.Meromorphic.residue_rieszRemainderMellin_mul_cpow_zero {L : ℂ → ℂ}
     (hL : Meromorphic L) {m : ℤ} (hm : meromorphicOrderAt L 0 = m) {y : ℂ} (hy : y ≠ 0) :

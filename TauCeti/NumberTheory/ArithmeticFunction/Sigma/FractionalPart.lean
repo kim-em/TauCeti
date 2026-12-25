@@ -9,15 +9,19 @@ public import Mathlib.NumberTheory.ZetaValues
 public import TauCeti.NumberTheory.ArithmeticFunction.Sigma.Average
 import TauCeti.Analysis.SpecialFunctions.Log.MulLog
 import TauCeti.NumberTheory.Harmonic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fractional-part form of the Dirichlet divisor remainder
 
-`TauCeti.abs_divisorError_add_two_mul_sum_bernoulliFun_le` reduces bounds on `Δ(x)` for `x ≥ 0`
-to estimates of the oscillatory sum `-2 ∑_{n ≤ √x} B₁({x / n})` with absolute error at most `1/2`.
-`TauCeti.divisorError_add_two_mul_sum_bernoulliFun_eq` computes the correction from `H_{⌊√x⌋}`
-using `TauCeti.sum_Ioc_sigma_zero_natFloor_add_sq` and `bernoulliFun_one`.
-It is smooth on positive intervals where `⌊√x⌋` is constant.
+{forward}`TauCeti.abs_divisorError_add_two_mul_sum_bernoulliFun_le` reduces bounds on $`\Delta(x)`
+for $`x \ge 0` to estimates of the oscillatory sum $`-2 \sum_{n \le \sqrt{x}} B_1(\{x / n\})` with
+absolute error at most $`1/2`. {forward}`TauCeti.divisorError_add_two_mul_sum_bernoulliFun_eq`
+computes the correction from $`H_{\lfloor\sqrt{x}\rfloor}` using
+{name}`TauCeti.sum_Ioc_sigma_zero_natFloor_add_sq` and {name}`bernoulliFun_one`. It is smooth on
+positive intervals where $`\lfloor\sqrt{x}\rfloor` is constant.
 
 ## References
 
@@ -85,9 +89,9 @@ private theorem abs_hyperbola_correction_le {n : ℕ} {x : ℝ}
     dsimp only [c] at hupper
     linarith
 
-/-- The divisor remainder plus twice the sum of periodic first Bernoulli values equals a
-correction involving the harmonic number at `⌊√x⌋`, smooth between positive squares and
-away from zero. -/
+/-- The divisor remainder plus twice the sum of periodic first Bernoulli values equals a correction
+involving the harmonic number at $`\lfloor\sqrt{x}\rfloor`, smooth between positive squares and away
+from zero. -/
 theorem divisorError_add_two_mul_sum_bernoulliFun_eq (x : ℝ) :
     divisorError x + 2 * ∑ n ∈ Ioc 0 ⌊√x⌋₊, bernoulliFun 1 (Int.fract (x / n)) =
     x * (2 * ((harmonic ⌊√x⌋₊ : ℝ) - eulerMascheroniConstant) + 1) -
@@ -111,9 +115,9 @@ theorem divisorError_add_two_mul_sum_bernoulliFun_eq (x : ℝ) :
     simp only [Ioc_self, sum_empty, Nat.cast_zero, harmonic_zero, Rat.cast_zero]
     ring
 
-/-- The Dirichlet divisor remainder at a nonnegative real cutoff is within `1/2` of
-`-2 ∑_{1 ≤ n ≤ √x} B₁({x / n})`, where `B₁({t}) = {t} - 1/2`.
-This is Berkane–Bordellès–Ramaré, Lemma 3.1, with the cutoff extended to `0 ≤ x < 1`. -/
+/-- The Dirichlet divisor remainder at a nonnegative real cutoff is within $`1/2` of
+$`-2 \sum_{1 \le n \le \sqrt{x}} B_1(\{x / n\})`, where $`B_1(\{t\}) = \{t\} - 1/2`.
+This is Berkane–Bordellès–Ramaré, Lemma 3.1, with the cutoff extended to $`0 \le x < 1`. -/
 theorem abs_divisorError_add_two_mul_sum_bernoulliFun_le {x : ℝ} (hx : 0 ≤ x) :
     |divisorError x + 2 * ∑ n ∈ Ioc 0 ⌊√x⌋₊, bernoulliFun 1 (Int.fract (x / n))| ≤ 1 / 2 := by
   rw [divisorError_add_two_mul_sum_bernoulliFun_eq]

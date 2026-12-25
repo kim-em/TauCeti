@@ -9,34 +9,42 @@ public import TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.Class
 public import TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.Narrow.Equivalence
 public import TauCeti.NumberTheory.BinaryQuadraticForm.Reflection
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Opposite forms and inverse ideal classes
 
-The opposite of a binary quadratic form `f = (a, b, c)` is its reflection `f⁻ = (a, -b, c)`
-(`TauCeti.BinaryQuadraticForm.reflected`). On the ideal side it is the conjugate: the ideal
-`aℤ + ((b + √D)/2)ℤ` of `f⁻` is the image of `aℤ + ((-b + √D)/2)ℤ` under `√D ↦ -√D`. For a
-primitive form of nonsquare discriminant `D` the product of the two ideals is the principal
-ideal `(a)` of the quadratic order of discriminant `D` (`fractionalIdeal_reflected_mul`): the
-four products of generators are `a` times `a`, `(-b + √D)/2`, `(b + √D)/2` and `-c`, and these
-generate the unit ideal because `gcd(a, b, c) = 1`.
+The opposite of a binary quadratic form $`f = (a, b, c)` is its reflection $`f^- = (a, -b, c)`
+({name}`TauCeti.BinaryQuadraticForm.reflected`). On the ideal side it is the conjugate: the ideal
+$`a\mathbb{Z} + ((b + \sqrt{D})/2)\mathbb{Z}` of $`f^-` is the image of
+$`a\mathbb{Z} + ((-b + \sqrt{D})/2)\mathbb{Z}` under $`\sqrt{D} \mapsto -\sqrt{D}`. For a primitive
+form of nonsquare discriminant $`D` the product of the two ideals is the principal ideal $`(a)` of
+the quadratic order of discriminant $`D`
+({forward (full := TauCeti.BinaryQuadraticForm.fractionalIdeal_reflected_mul)}`fractionalIdeal_reflected_mul`):
+the four products of generators are $`a` times $`a`, $`(-b + \sqrt{D})/2`, $`(b + \sqrt{D})/2` and
+$`-c`, and these generate the unit ideal because $`\gcd(a, b, c) = 1`.
 
 Consequently the opposite form has the inverse class, both in the Picard group
-(`picClass_reflected`) and, with the sign correction by `√D` for negative leading coefficient,
-in the narrow Picard group (`narrowPicClass_reflected`). Combined with the injectivity of the
-form-ideal correspondence this gives the classical criterion for ambiguous classes: a primitive
-form is properly equivalent to its opposite exactly when its class has order dividing two, in
-`Pic` for positive definite forms (`exists_eq_smul_reflected_iff_picClass_sq_eq_one`) and in
-`NarrowPic` for positive nonsquare discriminant
-(`exists_eq_smul_reflected_iff_narrowPicClass_sq_eq_one`). On proper classes of primitive positive
-definite forms the opposite form represents the inverse class
-(`posDefProperClassToPic_mk_eq_inv_of_eq_reflected`), and likewise on proper classes of positive
-nonsquare discriminant in the narrow Picard group
-(`properClassToNarrowPic_mk_eq_inv_of_eq_reflected`).
+({forward (full := TauCeti.BinaryQuadraticForm.picClass_reflected)}`picClass_reflected`) and, with
+the sign correction by $`\sqrt{D}` for negative leading coefficient, in the narrow Picard group
+({forward (full := TauCeti.BinaryQuadraticForm.narrowPicClass_reflected)}`narrowPicClass_reflected`).
+Combined with the injectivity of the form-ideal correspondence this gives the classical criterion
+for ambiguous classes: a primitive form is properly equivalent to its opposite exactly when its
+class has order dividing two, in $`\operatorname{Pic}` for positive definite forms
+({forward (full := TauCeti.BinaryQuadraticForm.exists_eq_smul_reflected_iff_picClass_sq_eq_one)}`exists_eq_smul_reflected_iff_picClass_sq_eq_one`)
+and in {name}`TauCeti.GlobalNumberFields.NarrowPic` for positive nonsquare discriminant
+({forward (full := TauCeti.BinaryQuadraticForm.exists_eq_smul_reflected_iff_narrowPicClass_sq_eq_one)}`exists_eq_smul_reflected_iff_narrowPicClass_sq_eq_one`).
+On proper classes of primitive positive definite forms the opposite form represents the inverse
+class
+({forward (full := TauCeti.BinaryQuadraticForm.posDefProperClassToPic_mk_eq_inv_of_eq_reflected)}`posDefProperClassToPic_mk_eq_inv_of_eq_reflected`),
+and likewise on proper classes of positive nonsquare discriminant in the narrow Picard group
+({forward (full := TauCeti.BinaryQuadraticForm.properClassToNarrowPic_mk_eq_inv_of_eq_reflected)}`properClassToNarrowPic_mk_eq_inv_of_eq_reflected`).
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §3 (opposite forms and ambiguous forms) and §7,
+* D. A. Cox, _Primes of the Form x² + ny²_, §3 (opposite forms and ambiguous forms) and §7,
   Theorem 7.7 and the narrow analogue.
 -/
 
@@ -49,8 +57,8 @@ namespace TauCeti.BinaryQuadraticForm
 
 variable {f : BinaryQuadraticForm ℤ} {D : ℤ}
 
-/-- The product of the second ideal generators of a form and of its opposite is `-a c`:
-`((b + √D)/2) ((-b + √D)/2) = (D - b²)/4`. -/
+/-- The product of the second ideal generators of a form and of its opposite is $`-a c`:
+$`((b + \sqrt{D})/2) ((-b + \sqrt{D})/2) = (D - b^2)/4`. -/
 theorem idealGenerator_reflected_mul_idealGenerator (hf : f.discrim = D) :
     f.reflected.idealGenerator D * f.idealGenerator D =
       -((f.a : QuadraticAlgebra ℚ (D : ℚ) 0) * f.c) := by
@@ -77,9 +85,10 @@ private theorem exists_algebraMap_eq_of_mem_fractionalIdeal (hf : f.discrim = D)
       algebraMap _ (QuadraticAlgebra ℚ (D : ℚ) 0) y = z :=
   (mem_one_iff _).mp (fractionalIdeal_le_one f D hf hz)
 
-/-- **A form ideal times the ideal of the opposite form is principal.** For a primitive form
-`(a, b, c)` of nonsquare discriminant `D`,
-`(aℤ + ((b + √D)/2)ℤ) (aℤ + ((-b + √D)/2)ℤ) = a O_D`. -/
+/-- *A form ideal times the ideal of the opposite form is principal.* For a primitive form
+$`(a, b, c)` of nonsquare discriminant {lean}`D`,
+$`(a\mathbb{Z} + ((b + \sqrt{D})/2)\mathbb{Z}) (a\mathbb{Z} + ((-b + \sqrt{D})/2)\mathbb{Z}) = a O_D`.
+-/
 theorem fractionalIdeal_reflected_mul (hf : f.discrim = D) (hprim : f.IsPrimitive) :
     f.reflected.fractionalIdeal D (f.discrim_reflected.trans hf) * f.fractionalIdeal D hf =
       spanSingleton _ (f.a : QuadraticAlgebra ℚ (D : ℚ) 0) := by
@@ -130,7 +139,7 @@ theorem fractionalIdeal_reflected_mul (hf : f.discrim = D) (hprim : f.IsPrimitiv
       (zsmul_mem (mem_coeToSubmodule.mpr (mul_mem_mul hβ' hβ)) _)
 
 /-- The invertible ideals of a primitive form and of its opposite multiply to the principal
-ideal `(a)`. -/
+ideal $`(a)`. -/
 private theorem invertibleFractionalIdeal_reflected_mul (hf : f.discrim = D)
     (hprim : f.IsPrimitive) :
     f.reflected.invertibleFractionalIdeal D (f.discrim_reflected.trans hf)
@@ -142,7 +151,7 @@ private theorem invertibleFractionalIdeal_reflected_mul (hf : f.discrim = D)
     coe_toPrincipalIdeal, Units.val_mk0]
   exact fractionalIdeal_reflected_mul hf hprim
 
-/-- **The opposite form has the inverse Picard class.** -/
+/-- *The opposite form has the inverse Picard class.* -/
 @[simp] theorem picClass_reflected (hD : D % 4 = 0 ∨ D % 4 = 1) (hf : f.discrim = D)
     (hprim : f.IsPrimitive) :
     picClass D hD ⟨f.reflected, (mem_primitiveForms D _).mpr
@@ -162,7 +171,7 @@ private theorem idealSignFactor_reflected :
       coe_idealSignFactor_of_not_a_pos f.reflected D (by simpa using ha)])
 
 /-- The sign-corrected ideals of a primitive form and of its opposite multiply to the square of
-the common orientation correction times the principal ideal `(a)`. -/
+the common orientation correction times the principal ideal $`(a)`. -/
 private theorem orientedInvertibleFractionalIdeal_reflected_mul (hf : f.discrim = D)
     (hprim : f.IsPrimitive) :
     f.reflected.orientedInvertibleFractionalIdeal D (f.discrim_reflected.trans hf)
@@ -174,10 +183,9 @@ private theorem orientedInvertibleFractionalIdeal_reflected_mul (hf : f.discrim 
     idealSignFactor_reflected, mul_mul_mul_comm, invertibleFractionalIdeal_reflected_mul hf hprim,
     sq]
 
-/-- **The opposite form has the inverse narrow class.** This holds for every nonsquare
-discriminant: both sign-corrected ideals carry the same correction `1` or `√D`, and the product
-of the two ideals is generated by the square of that correction times `a`, whose norm is
-positive. -/
+/-- *The opposite form has the inverse narrow class.* This holds for every nonsquare discriminant:
+both sign-corrected ideals carry the same correction $`1` or $`\sqrt{D}`, and the product of the two
+ideals is generated by the square of that correction times {name}`a`, whose norm is positive. -/
 @[simp] theorem narrowPicClass_reflected (hf : f.discrim = D) (hprim : f.IsPrimitive) :
     f.reflected.narrowPicClass D (f.discrim_reflected.trans hf)
         (f.isPrimitive_reflected_iff.mpr hprim) = (f.narrowPicClass D hf hprim)⁻¹ := by
@@ -202,7 +210,7 @@ positive. -/
     orientedInvertibleFractionalIdeal_reflected_mul hf hprim, map_mul, map_pow, hsign, hprin,
     one_mul]
 
-/-- **Ambiguous positive definite classes.** For negative nonsquare `D`, a primitive form with
+/-- *Ambiguous positive definite classes.* For negative nonsquare {lean}`D`, a primitive form with
 positive leading coefficient is properly equivalent to its opposite exactly when its Picard
 class has order dividing two. -/
 theorem exists_eq_smul_reflected_iff_picClass_sq_eq_one (hD : D % 4 = 0 ∨ D % 4 = 1)
@@ -213,7 +221,7 @@ theorem exists_eq_smul_reflected_iff_picClass_sq_eq_one (hD : D % 4 = 0 ∨ D % 
     picClass_eq_picClass_iff_of_neg D hD hneg (by simpa) ha]
   simp only [Subtype.ext_iff, SubMulAction.val_smul, eq_comm]
 
-/-- **Ambiguous classes of positive discriminant.** For positive nonsquare `D`, a primitive form
+/-- *Ambiguous classes of positive discriminant.* For positive nonsquare {lean}`D`, a primitive form
 is properly equivalent to its opposite exactly when its oriented narrow class has order dividing
 two. -/
 theorem exists_eq_smul_reflected_iff_narrowPicClass_sq_eq_one (hpos : 0 < D)
@@ -227,7 +235,7 @@ section PosDef
 
 variable (n : ℕ) [NeZero n] (hn : (-n : ℤ) % 4 = 0 ∨ (-n : ℤ) % 4 = 1)
 
-/-- **The opposite form represents the inverse positive definite class.** -/
+/-- *The opposite form represents the inverse positive definite class.* -/
 theorem posDefProperClassToPic_mk_eq_inv_of_eq_reflected
     {f g : ↥(posDef n ⊓ primitiveForms (-n))}
     (hg : (g : BinaryQuadraticForm ℤ) = (f : BinaryQuadraticForm ℤ).reflected) :
@@ -246,7 +254,7 @@ section Narrow
 
 variable (hD : D % 4 = 0 ∨ D % 4 = 1)
 
-/-- **The opposite form represents the inverse narrow class.** -/
+/-- *The opposite form represents the inverse narrow class.* -/
 theorem properClassToNarrowPic_mk_eq_inv_of_eq_reflected {f g : primitiveForms D}
     (hg : (g : BinaryQuadraticForm ℤ) = (f : BinaryQuadraticForm ℤ).reflected) :
     properClassToNarrowPic D hD (Quotient.mk'' g) =

@@ -10,17 +10,19 @@ public import Mathlib.Algebra.Star.StarAlgHom
 import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.Topology.Algebra.Group.ZPow
 
+set_option doc.verso true
+
 /-!
 # The gauge action on the smooth noncommutative torus
 
 The two-torus acts by star-algebra automorphisms, multiplying the Fourier coefficient at
-`(m,n)` by `z₁ ^ m * z₂ ^ n`. This action preserves every defining weighted ℓ¹ seminorm
+$`(m,n)` by $`z_1^m \cdot z_2^n`. This action preserves every defining weighted ℓ¹ seminorm
 and is jointly continuous. It commutes with the lattice derivations and preserves the
 canonical trace and the continuous odd and fundamental cyclic cocycles.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §2 and Chapter IV, §6.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §2 and Chapter IV, §6.
 -/
 
 public section
@@ -67,8 +69,8 @@ private theorem gaugeMap_mul (z w : Circle × Circle) (a : SmoothNoncommutativeT
   ext x
   simp [coeff_gaugeMap, gaugePhase_mul, Circle.coe_mul, mul_assoc]
 
-/-- The gauge automorphism multiplying the `(m,n)` Fourier coefficient by `z₁ ^ m * z₂ ^ n`.
-It sends the two generators to `z₁ U₁` and `z₂ U₂`. -/
+/-- The gauge automorphism multiplying the $`(m,n)` Fourier coefficient by $`z_1^m \cdot z_2^n`.
+It sends the two generators to $`z_1 U_1` and $`z_2 U_2`. -/
 def gauge (z : Circle × Circle) :
     SmoothNoncommutativeTorus θ ≃⋆ₐ[ℂ] SmoothNoncommutativeTorus θ where
   toFun := gaugeMap z
@@ -110,7 +112,7 @@ theorem gauge_symm (z : Circle × Circle) : (gauge (θ := θ) z).symm = gauge z�
   rfl
 
 /-- The genuine action of the two-torus on the smooth algebra, with its coefficient formula
-available through `gauge`. -/
+available through {name}`gauge`. -/
 instance : MulSemiringAction (Circle × Circle) (SmoothNoncommutativeTorus θ) where
   smul z a := gauge z a
   one_smul := gauge_one

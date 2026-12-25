@@ -9,22 +9,26 @@ public import TauCeti.NoncommutativeGeometry.SmoothTorus.Derivation
 public import TauCeti.NoncommutativeGeometry.SmoothTorus.Topology
 public import TauCeti.RingTheory.CyclicCohomology.Continuous.Cohomology
 public import TauCeti.RingTheory.CyclicCohomology.Continuous.Derivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous cyclic cocycles of the smooth noncommutative torus
 
-The lattice derivations are continuous for the weighted ℓ¹ seminorms: applying a derivation
-costs one power of the weight. Consequently the odd cocycles `τ(a₀ δⱼ(a₁))` and the oriented
-fundamental two-cocycle are jointly continuous. This file lifts the existing algebraic
-cocycles to `continuousCyclicCocycles`, so they define classes in continuous cyclic cohomology
-without changing their normalization. All statements allow arbitrary real rotation parameters.
+The lattice derivations are continuous for the weighted ℓ¹ seminorms: applying a derivation costs
+one power of the weight. Consequently the odd cocycles $`\tau(a_0 \delta_j(a_1))` and the oriented
+fundamental two-cocycle are jointly continuous. This file lifts the existing algebraic cocycles to
+{forward_lean (ns := TauCeti.SmoothNoncommutativeTorus)}`continuousCyclicCocycles`, so they define
+classes in continuous cyclic cohomology without changing their normalization. All statements allow
+arbitrary real rotation parameters.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §2.β and Chapter IV, §6.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §2.β and Chapter IV, §6.
 
-The algebraic cocycles are those of `SmoothTorus.Derivation`; the seminorm topology is that
-of `SmoothTorus.Topology`.
+The algebraic cocycles are those of {module}`TauCeti.NoncommutativeGeometry.SmoothTorus.Derivation`;
+the seminorm topology is that of {module}`TauCeti.NoncommutativeGeometry.SmoothTorus.Topology`.
 -/
 
 public section
@@ -97,7 +101,7 @@ theorem continuous_oddCocycle₂ :
   simpa only [coe_oddCocycle₂] using
     continuous_traceDerivationCochain continuous_trace continuous_derivation₂
 
-/-- Joint continuity of the oriented fundamental cocycle, with its `(2πi)⁻¹` factor. -/
+/-- Joint continuity of the oriented fundamental cocycle, with its $`(2\pi i)^{-1}` factor. -/
 @[fun_prop]
 theorem continuous_fundamentalCocycle :
     Continuous ((fundamentalCocycle θ).val :
@@ -108,12 +112,12 @@ theorem continuous_fundamentalCocycle :
       continuous_derivation₁ continuous_derivation₂).const_mul ((2 * π * I)⁻¹)
 
 variable (θ) in
-/-- The continuous cyclic cocycle `τ(a₀ δ₁(a₁))`. -/
+/-- The continuous cyclic cocycle $`\tau(a_0 \delta_1(a_1))`. -/
 def continuousOddCocycle₁ : continuousCyclicCocycles ℂ (SmoothNoncommutativeTorus θ) ℂ 1 :=
   cyclicCocycles.toContinuous (oddCocycle₁ θ) continuous_oddCocycle₁
 
 variable (θ) in
-/-- The continuous cyclic cocycle `τ(a₀ δ₂(a₁))`. -/
+/-- The continuous cyclic cocycle $`\tau(a_0 \delta_2(a_1))`. -/
 def continuousOddCocycle₂ : continuousCyclicCocycles ℂ (SmoothNoncommutativeTorus θ) ℂ 1 :=
   cyclicCocycles.toContinuous (oddCocycle₂ θ) continuous_oddCocycle₂
 

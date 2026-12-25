@@ -14,15 +14,20 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import TauCeti.NumberTheory.LSeries.BoundaryConvergence.RealRegularPart
 
+set_option doc.verso true
+
 /-!
 # Removing the apparent pole in a real Riesz remainder transform
 
-For real coefficients, an analytic regular part `G` of a compensated Dirichlet series has
-`G(1)` real. Thus the real subtraction constant in the Riesz remainder gives the removable
-quotient `(G(s)/s - re G(1))/(s - 1)`, with value `G′(1) - G(1)` at `1`.
+For real coefficients, an analytic regular part $`G` of a compensated Dirichlet series has
+$`G(1)` real. Thus the real subtraction constant in the Riesz remainder gives the removable
+quotient $`(G(s)/s - \operatorname{re} G(1))/(s - 1)`, with value $`G'(1) - G(1)` at $`1`.
 
-The normalization occurs in `New.integral_primeRemainder` in the shorter GRH formalization
-(lsernau/grh-lean, `grh/src/New/Reduction/Zeros/PrimeError.lean`, revision `72fead1`).
+The normalization occurs in the source's prime-remainder integral lemma in the shorter GRH
+formalization (lsernau/grh-lean,
+[grh/src/New/Reduction/Zeros/PrimeError.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean),
+revision
+[72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
 -/
 
 public section
@@ -31,8 +36,8 @@ open Filter Set
 open scoped Topology
 
 /-- The real-part subtraction in the Riesz remainder transform removes the apparent pole at
-`1` when `G` is analytic there and agrees just to the right on the real axis with a real
-Dirichlet series minus a real counterterm. The filled-in value is `G′(1) - G(1)`. -/
+$`1` when {lean}`G` is analytic there and agrees just to the right on the real axis with a real
+Dirichlet series minus a real counterterm. The filled-in value is $`G'(1) - G(1)`. -/
 theorem AnalyticAt.update_riesz_quotient_of_LSeries {a : ℕ → ℝ} {C : ℝ → ℝ} {G : ℂ → ℂ}
     (hG : AnalyticAt ℂ G 1)
     (h : ∀ᶠ x : ℝ in 𝓝[>] 1, G x = _root_.LSeries (fun n ↦ (a n : ℂ)) x - (C x : ℂ)) :

@@ -9,71 +9,90 @@ public import TauCeti.NumberTheory.BinaryQuadraticForm.IndefiniteReduction.Root
 import Mathlib.Tactic.LinearCombination
 import TauCeti.GroupTheory.Perm.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauss's theorem on cycles of reduced indefinite binary quadratic forms
 
-For a nonsquare discriminant `D > 0`, the Gauss reduction step permutes the finite set
-`gaussReducedForms D` of reduced forms of discriminant `D` (`reductionPerm D`), and every form in a
-single cycle lies in the same `SL(2, ℤ)`-orbit (`exists_smul_eq_of_sameCycle`). This file proves the
-converse, **Gauss's theorem**: two Gauss reduced forms of nonsquare discriminant `D` are properly
-equivalent if and only if they lie in the same cycle of `reductionPerm D`
-(`sameCycle_reductionPerm_iff`). Together with `exists_smul_mem_gaussReducedForms`, the cycles of
-`reductionPerm D` are in canonical bijection with the `SL(2, ℤ)`-classes of forms of discriminant
-`D` (`cycleEquivProperClass`), and restricting to primitive forms identifies the cycles of
-`primitiveReductionPerm D` on `primitiveGaussReducedForms D` with the proper equivalence classes of
-primitive forms of discriminant `D` (`primitiveCycleEquivProperClass`).
+For a nonsquare discriminant $`D > 0`, the Gauss reduction step permutes the finite set
+{forward_lean (ns := TauCeti.BinaryQuadraticForm)}`gaussReducedForms D` of reduced forms of
+discriminant $`D` ($`\operatorname{reductionPerm}(D)`), and every form in a single cycle lies in the
+same $`\operatorname{SL}(2, \mathbb{Z})`-orbit
+({name (full := TauCeti.BinaryQuadraticForm.exists_smul_eq_of_sameCycle)}`exists_smul_eq_of_sameCycle`).
+This file proves the converse, *Gauss's theorem*: two Gauss reduced forms of nonsquare discriminant
+$`D` are properly equivalent if and only if they lie in the same cycle of
+$`\operatorname{reductionPerm}(D)`
+({forward (full := TauCeti.BinaryQuadraticForm.sameCycle_reductionPerm_iff)}`sameCycle_reductionPerm_iff`).
+Together with
+{name (full := TauCeti.BinaryQuadraticForm.exists_smul_mem_gaussReducedForms)}`exists_smul_mem_gaussReducedForms`,
+the cycles of $`\operatorname{reductionPerm}(D)` are in canonical bijection with the
+$`\operatorname{SL}(2, \mathbb{Z})`-classes of forms of discriminant $`D`
+({forward (full := TauCeti.BinaryQuadraticForm.cycleEquivProperClass)}`cycleEquivProperClass`), and
+restricting to primitive forms identifies the cycles of $`\operatorname{primitiveReductionPerm}(D)`
+on {forward_lean (ns := TauCeti.BinaryQuadraticForm)}`primitiveGaussReducedForms D` with the proper
+equivalence classes of primitive forms of discriminant $`D`
+({forward (full := TauCeti.BinaryQuadraticForm.primitiveCycleEquivProperClass)}`primitiveCycleEquivProperClass`).
 
 ## Proof sketch
 
-Suppose `f` and `g` are Gauss reduced of nonsquare discriminant `D` and `γ • f = g` for
-`γ ∈ SL(2, ℤ)`. Let `ω₁` and `ω₂` be the first and second real roots (`|ω₁| < 1 < |ω₂|` and
-`ω₁ ω₂ < 0`).
+Suppose $`f` and $`g` are Gauss reduced of nonsquare discriminant $`D` and $`\gamma \cdot f = g` for
+$`\gamma \in \operatorname{SL}(2, \mathbb{Z})`. Let $`\omega_1` and $`\omega_2` be the first and
+second real roots ($`|\omega_1| < 1 < |\omega_2|` and $`\omega_1 \omega_2 < 0`).
 
-1. If `γ 1 0 = 0`, then `γ = ±T ^ k`, so `ω₁(g) = ω₁(f) + k` and `ω₂(g) = ω₂(f) + k`. The bounds
-   `|ω₁(f)| < 1`, `|ω₁(g)| < 1` together with `ω₁ ω₂ < 0` force `k = 0`, hence `f = g` by
-   `firstRoot_injOn`.
-2. If `γ 1 1 = 0`, replacing `(f, γ)` by `(f.reductionStep, γ * γ_f⁻¹)` produces a matrix with
-   bottom-left entry `-γ 1 1 = 0`, reducing to step 1 and giving `g = f.reductionStep`.
+1. If $`\gamma 1 0 = 0`, then $`\gamma = \pm T^k`, so $`\omega_1(g) = \omega_1(f) + k` and
+   $`\omega_2(g) = \omega_2(f) + k`. The bounds $`|\omega_1(f)| < 1`, $`|\omega_1(g)| < 1` together
+   with $`\omega_1 \omega_2 < 0` force $`k = 0`, hence $`f = g` by
+   {name (full := TauCeti.BinaryQuadraticForm.firstRoot_injOn)}`firstRoot_injOn`.
+2. If $`\gamma 1 1 = 0`, replacing $`(f, \gamma)` by
+   $`(\operatorname{reductionStep}(f), \gamma \gamma_f^{-1})` produces a matrix with bottom-left
+   entry $`-\gamma 1 1 = 0`, reducing to step 1 and giving $`g = \operatorname{reductionStep}(f)`.
 3. In general, the automorphy-factor relation
-   `((γ⁻¹ 1 0) ω₁(g) + γ⁻¹ 1 1) ((γ 1 0) ω₁(f) + γ 1 1) = 1`
-   allows us (after swapping `f` and `g` via `γ⁻¹` if needed, since `SameCycle` is symmetric) to
-   assume `|(γ 1 0) ω₁(f) + γ 1 1| < 1`. Whenever `γ 1 1 ≠ 0`, one reduction step transforms
-   `(f, γ)` to `(f', γ') = (f.reductionStep, γ * γ_f⁻¹)`, dividing the denominator magnitude by
-   `|ω₁(f)| < 1` while keeping `|(γ' 1 0) ω₁(f') + γ' 1 1| < 1` (if it exceeded `1`, its inverse
-   denominator on `g` would have magnitude `< 1`, forcing `|(γ 1 1) ω₂(g) - γ 0 1| > 1` and
-   `|(γ 1 0) ω₂(f) + γ 1 1| > |ω₂(f)|`, contradicting their product `|ω₂(f)|`). Since
-   `gaussReducedForms D` is finite, `|ω₁|` is bounded away from `1` on it, so only finitely many
-   steps can occur before `γ_n 1 1 = 0`, landing on `g` in the cycle of `f`.
+   $`((\gamma^{-1} 1 0) \omega_1(g) + \gamma^{-1} 1 1) ((\gamma 1 0) \omega_1(f) + \gamma 1 1) = 1`
+   allows us (after swapping $`f` and $`g` via $`\gamma^{-1}` if needed, since
+   {name}`Equiv.Perm.SameCycle` is symmetric) to assume
+   $`|(\gamma 1 0) \omega_1(f) + \gamma 1 1| < 1`. Whenever $`\gamma 1 1 \ne 0`, one reduction step
+   transforms $`(f, \gamma)` to
+   $`(f', \gamma') = (\operatorname{reductionStep}(f), \gamma \gamma_f^{-1})`, dividing the
+   denominator magnitude by $`|\omega_1(f)| < 1` while keeping
+   $`|(\gamma' 1 0) \omega_1(f') + \gamma' 1 1| < 1` (if it exceeded $`1`, its inverse denominator
+   on $`g` would have magnitude $`< 1`, forcing $`|(\gamma 1 1) \omega_2(g) - \gamma 0 1| > 1` and
+   $`|(\gamma 1 0) \omega_2(f) + \gamma 1 1| > |\omega_2(f)|`, contradicting their product
+   $`|\omega_2(f)|`). Since {forward_lean (ns := TauCeti.BinaryQuadraticForm)}`gaussReducedForms D`
+   is finite, $`|\omega_1|` is bounded away from $`1` on it, so only finitely many steps can occur
+   before $`\gamma_n 1 1 = 0`, landing on $`g` in the cycle of $`f`.
 
 ## Main definitions
 
-* `TauCeti.BinaryQuadraticForm.cycleEquivProperClass`: bijection between cycles of `reductionPerm D`
-  and proper classes of forms of positive nonsquare discriminant `D`.
-* `TauCeti.BinaryQuadraticForm.primitiveGaussReducedForms D`: the finite set of primitive Gauss
-  reduced forms of discriminant `D`.
-* `TauCeti.BinaryQuadraticForm.primitiveReductionPerm D`: `reductionPerm D` restricted to primitive
-  Gauss reduced forms.
-* `TauCeti.BinaryQuadraticForm.primitiveCycleEquivProperClass`: bijection between cycles of
-  `primitiveReductionPerm D` and proper classes of primitive forms of positive nonsquare
-  discriminant `D`.
+* {forward}`TauCeti.BinaryQuadraticForm.cycleEquivProperClass`: bijection between cycles of
+  $`\operatorname{reductionPerm}(D)` and proper classes of forms of positive nonsquare discriminant
+  $`D`.
+* {forward_lean}`TauCeti.BinaryQuadraticForm.primitiveGaussReducedForms D`: the finite set of
+  primitive Gauss reduced forms of discriminant $`D`.
+* {forward}`TauCeti.BinaryQuadraticForm.primitiveReductionPerm` of $`D`:
+  $`\operatorname{reductionPerm}(D)` restricted to primitive Gauss reduced forms.
+* {forward}`TauCeti.BinaryQuadraticForm.primitiveCycleEquivProperClass`: bijection between cycles of
+  $`\operatorname{primitiveReductionPerm}(D)` and proper classes of primitive forms of positive
+  nonsquare discriminant $`D`.
 
 ## Main results
 
-* `TauCeti.BinaryQuadraticForm.sameCycle_reductionPerm_iff`: two Gauss reduced forms of nonsquare
-  discriminant `D` lie in the same cycle of `reductionPerm D` if and only if they are properly
-  equivalent.
-* `TauCeti.BinaryQuadraticForm.sameCycle_primitiveReductionPerm_iff`: the corresponding criterion
-  for `primitiveReductionPerm D`.
-* `TauCeti.BinaryQuadraticForm.nat_card_formsOfDiscrim_quotient` and
-  `TauCeti.BinaryQuadraticForm.nat_card_primitiveForms_quotient`: class counts from cycle counts.
+* {forward}`TauCeti.BinaryQuadraticForm.sameCycle_reductionPerm_iff`: two Gauss reduced forms of
+  nonsquare discriminant $`D` lie in the same cycle of $`\operatorname{reductionPerm}(D)` if and
+  only if they are properly equivalent.
+* {forward}`TauCeti.BinaryQuadraticForm.sameCycle_primitiveReductionPerm_iff`: the corresponding
+  criterion for $`\operatorname{primitiveReductionPerm}(D)`.
+* {forward}`TauCeti.BinaryQuadraticForm.nat_card_formsOfDiscrim_quotient` and
+  {forward}`TauCeti.BinaryQuadraticForm.nat_card_primitiveForms_quotient`: class counts from cycle
+  counts.
 
 ## References
 
-* C. F. Gauss, *Disquisitiones Arithmeticae*, art. 188–195.
-* H. Cohen, *A Course in Computational Algebraic Number Theory*, Graduate Texts in Mathematics
+* C. F. Gauss, _Disquisitiones Arithmeticae_, art. 188–195.
+* H. Cohen, _A Course in Computational Algebraic Number Theory_, Graduate Texts in Mathematics
   138, Springer, 1993, §5.6, Proposition 5.6.6 and Theorem 5.6.11.
-* J. Buchmann and U. Vollmer, *Binary Quadratic Forms: An Algorithmic Approach*, Springer, 2007,
+* J. Buchmann and U. Vollmer, _Binary Quadratic Forms: An Algorithmic Approach_, Springer, 2007,
   §6.3, Theorem 6.3.4.
 -/
 
@@ -86,7 +105,8 @@ namespace TauCeti.BinaryQuadraticForm
 
 /-! ### Matrix step helpers for Gauss's theorem -/
 
-/-- The change-of-variables matrix `T ^ (-((⌊√D⌋ + b) / (2 c))) * S` for `f.reductionStep`. -/
+/-- The change-of-variables matrix $`T^{-((\lfloor\sqrt{D}\rfloor + b) / (2 c))} \cdot S` for
+{lean}`f.reductionStep`. -/
 private def reductionStepMatrix (f : BinaryQuadraticForm ℤ) : SL(2, ℤ) :=
   ModularGroup.T ^ (-((Int.sqrt f.discrim + f.b) / (2 * f.c))) * ModularGroup.S
 
@@ -149,8 +169,8 @@ private theorem mul_inv_reductionStepMatrix_one_one (γ : SL(2, ℤ)) (f : Binar
     simp [Matrix.SpecialLinearGroup.SL2_inv_expl, reductionStepMatrix_zero_zero]
   exact h.trans (by rw [h₀, h₁]; ring)
 
-/-- Base case `γ 1 0 = 0`: an upper-triangular proper equivalence between two Gauss reduced forms of
-nonsquare discriminant must be trivial on forms (`f = g`). -/
+/-- Base case {lean}`γ 1 0 = 0`: an upper-triangular proper equivalence between two Gauss reduced
+forms of nonsquare discriminant must be trivial on forms ($`f = g`). -/
 private theorem eq_of_smul_eq_of_apply_one_zero_eq_zero {f g : BinaryQuadraticForm ℤ}
     (hf : f.IsGaussReduced) (hg : g.IsGaussReduced) (hD : ¬ IsSquare f.discrim)
     {γ : SL(2, ℤ)} (hγ : γ • f = g) (hr : γ 1 0 = 0) : f = g := by
@@ -197,8 +217,8 @@ private theorem eq_of_smul_eq_of_apply_one_zero_eq_zero {f g : BinaryQuadraticFo
   rw [hk0, Int.cast_zero, add_zero] at hk₁
   exact firstRoot_injOn hpos.le hD rfl (hγ ▸ discrim_smul γ f) hk₁.symm
 
-/-- Base case `γ 1 1 = 0`: if `γ • f = g` has `γ 1 1 = 0` for Gauss reduced `f, g` of nonsquare
-discriminant, then `g = f.reductionStep`. -/
+/-- Base case {lean}`γ 1 1 = 0`: if $`\gamma \cdot f = g` has {lean}`γ 1 1 = 0` for Gauss reduced
+$`f, g` of nonsquare discriminant, then {lean}`g = f.reductionStep`. -/
 private theorem eq_reductionStep_of_smul_eq_of_apply_one_one_eq_zero {f g : BinaryQuadraticForm ℤ}
     (hf : f.IsGaussReduced) (hg : g.IsGaussReduced) (hD : ¬ IsSquare f.discrim)
     {γ : SL(2, ℤ)} (hγ : γ • f = g) (hs : γ 1 1 = 0) : f.reductionStep = g :=
@@ -207,9 +227,9 @@ private theorem eq_reductionStep_of_smul_eq_of_apply_one_one_eq_zero {f g : Bina
     ((mul_inv_reductionStepMatrix_smul γ f).trans hγ)
     (by rw [mul_inv_reductionStepMatrix_one_zero, hs, neg_zero])
 
-/-- Root separation bound: if `f` is Gauss reduced, `m ≠ 0`, and `|m ω₁(f) + n| < 1`, then
-`m ω₂(f)` and `n` cannot have opposite signs, so `1 < |m ω₂(f) + n|` (and
-`|ω₂(f)| < |m ω₂(f) + n|` whenever `n ≠ 0`). -/
+/-- Root separation bound: if {lean}`f` is Gauss reduced, $`m \ne 0`, and
+$`|m \omega_1(f) + n| < 1`, then $`m \omega_2(f)` and {lean}`n` cannot have opposite signs, so
+$`1 < |m \omega_2(f) + n|` (and $`|\omega_2(f)| < |m \omega_2(f) + n|` whenever $`n \ne 0`). -/
 private theorem one_lt_abs_secondRoot_linear {f : BinaryQuadraticForm ℤ} (hf : f.IsGaussReduced)
     {m n : ℤ} (hm : m ≠ 0) (h : |(m : ℝ) * f.firstRoot + n| < 1) :
     1 < |(m : ℝ) * f.secondRoot + n| ∧ (n ≠ 0 → |f.secondRoot| < |(m : ℝ) * f.secondRoot + n|) := by
@@ -244,8 +264,9 @@ private theorem one_lt_abs_secondRoot_linear {f : BinaryQuadraticForm ℤ} (hf :
   have hsq2 : f.secondRoot ^ 2 < ((m : ℝ) * f.secondRoot + n) ^ 2 := by nlinarith
   exact sq_lt_sq.mp hsq2
 
-/-- Under a single reduction step `(f, γ) ↦ (f.reductionStep, γ * γ_f⁻¹)`, the Möbius denominator at
-`firstRoot` divides by `f.firstRoot`. -/
+/-- Under a single reduction step
+$`(f, \gamma) \mapsto (\operatorname{reductionStep}(f), \gamma \gamma_f^{-1})`, the Möbius
+denominator at {name}`firstRoot` divides by {lean}`f.firstRoot`. -/
 private theorem firstRoot_mul_denom_reductionStep (γ : SL(2, ℤ)) {f : BinaryQuadraticForm ℤ}
     (hpos : 0 ≤ f.discrim) (hD : ¬ IsSquare f.discrim) :
     f.firstRoot * (((γ * (reductionStepMatrix f)⁻¹) 1 0 : ℝ) * f.reductionStep.firstRoot +
@@ -255,7 +276,8 @@ private theorem firstRoot_mul_denom_reductionStep (γ : SL(2, ℤ)) {f : BinaryQ
   push_cast
   linear_combination -(γ 1 1 : ℝ) * hstep
 
-/-- Auxiliary product identity on `secondRoot` used in `abs_denom_reductionStep_lt_one`. -/
+/-- Auxiliary product identity on {name}`secondRoot` used in
+{forward}`TauCeti.BinaryQuadraticForm.abs_denom_reductionStep_lt_one`. -/
 private theorem secondRoot_denom_mul_eq {f g : BinaryQuadraticForm ℤ} (hpos : 0 ≤ f.discrim)
     (hD : ¬ IsSquare f.discrim) {γ : SL(2, ℤ)} (hγ : γ • f = g) :
     ((γ 1 1 : ℝ) * g.secondRoot + ((-γ 0 1 : ℤ) : ℝ)) *
@@ -266,9 +288,11 @@ private theorem secondRoot_denom_mul_eq {f g : BinaryQuadraticForm ℤ} (hpos : 
   push_cast
   linear_combination (γ 1 1 : ℝ) * hm + f.secondRoot * hdet
 
-/-- Key invariant step: if `γ • f = g` for Gauss reduced `f, g` of nonsquare discriminant,
-`|(γ 1 0) ω₁(f) + γ 1 1| < 1`, and `γ 1 1 ≠ 0`, then after one reduction step on `f` the new
-denominator magnitude `|(γ' 1 0) ω₁(f.reductionStep) + γ' 1 1|` remains strictly less than `1`. -/
+/-- Key invariant step: if $`\gamma \cdot f = g` for Gauss reduced $`f, g` of nonsquare
+discriminant, $`|(\gamma 1 0) \omega_1(f) + \gamma 1 1| < 1`, and {lean}`γ 1 1 ≠ 0`, then after one
+reduction step on {lean}`f` the new denominator magnitude
+$`|(\gamma' 1 0) \omega_1(\operatorname{reductionStep}(f)) + \gamma' 1 1|` remains strictly less
+than $`1`. -/
 private theorem abs_denom_reductionStep_lt_one {f g : BinaryQuadraticForm ℤ}
     (hf : f.IsGaussReduced) (hg : g.IsGaussReduced) (hD : ¬ IsSquare f.discrim)
     {γ : SL(2, ℤ)} (hγ : γ • f = g)
@@ -318,7 +342,8 @@ section Descent
 
 variable {D : ℤ} [Fact (¬ IsSquare D)]
 
-/-- Sequence of matrices `γ_n` satisfying `γ_n • ((reductionPerm D ^ n) f) = γ₀ • f`. -/
+/-- Sequence of matrices $`\gamma_n` satisfying
+$`\gamma_n \cdot ((\operatorname{reductionPerm}(D)^n)(f)) = \gamma_0 \cdot f`. -/
 private noncomputable def iterMatrix (f : gaussReducedForms D) (γ₀ : SL(2, ℤ)) : ℕ → SL(2, ℤ)
   | 0 => γ₀
   | n + 1 =>
@@ -334,12 +359,12 @@ private theorem iterMatrix_smul (f : gaussReducedForms D) (γ₀ : SL(2, ℤ)) (
     rw [pow_succ', Equiv.Perm.mul_apply, coe_reductionPerm_apply, iterMatrix,
       mul_inv_reductionStepMatrix_smul, ih]
 
-/-- Magnitude of the `n`-th Möbius denominator along the reduction orbit of `f`. -/
+/-- Magnitude of the {lean}`n`-th Möbius denominator along the reduction orbit of {lean}`f`. -/
 private noncomputable def iterDenomAbs (f : gaussReducedForms D) (γ₀ : SL(2, ℤ)) (n : ℕ) : ℝ :=
   |(iterMatrix f γ₀ n 1 0 : ℝ) * (((reductionPerm D ^ n) f).val).firstRoot + iterMatrix f γ₀ n 1 1|
 
-/-- If `iterMatrix f γ₀ n 1 1` never vanishes, `iterDenomAbs f γ₀ n` stays `< 1` while growing at
-least geometrically relative to `μ = sup |firstRoot|`. -/
+/-- If {lean}`iterMatrix f γ₀ n 1 1` never vanishes, {lean}`iterDenomAbs f γ₀ n` stays $`< 1` while
+growing at least geometrically relative to $`\mu = \sup |\operatorname{firstRoot}|`. -/
 private theorem iterDenomAbs_lt_one_and_le {f g : gaussReducedForms D} {γ₀ : SL(2, ℤ)}
     (hγ₀ : γ₀ • (f : BinaryQuadraticForm ℤ) = g) (hlt₀ : iterDenomAbs f γ₀ 0 < 1)
     (hne : ∀ n : ℕ, iterMatrix f γ₀ n 1 1 ≠ 0) (n : ℕ) :
@@ -378,8 +403,9 @@ private theorem iterDenomAbs_lt_one_and_le {f g : gaussReducedForms D} {γ₀ : 
           (mul_le_mul_of_nonneg_right hfn_le_μ (abs_nonneg _)) hμ_nonneg
       _ = iterDenomAbs f γ₀ (n + 1) * μ ^ (n + 1) := by rw [pow_succ]; ring
 
-/-- Archimedean cycle descent: if `f, g : gaussReducedForms D` satisfy `γ₀ • f = g` with
-`|(γ₀ 1 0) ω₁(f) + γ₀ 1 1| < 1`, then `f` and `g` lie in the same cycle of `reductionPerm D`. -/
+/-- Archimedean cycle descent: if $`f, g : \operatorname{gaussReducedForms}(D)` satisfy
+$`\gamma_0 \cdot f = g` with $`|(\gamma_0 1 0) \omega_1(f) + \gamma_0 1 1| < 1`, then {lean}`f` and
+{lean}`g` lie in the same cycle of {lean}`reductionPerm D`. -/
 private theorem sameCycle_of_abs_denom_lt_one {f g : gaussReducedForms D} {γ₀ : SL(2, ℤ)}
     (hγ₀ : γ₀ • (f : BinaryQuadraticForm ℤ) = g)
     (hlt₀ : |(γ₀ 1 0 : ℝ) * (f : BinaryQuadraticForm ℤ).firstRoot + γ₀ 1 1| < 1) :
@@ -412,8 +438,9 @@ private theorem sameCycle_of_abs_denom_lt_one {f g : gaussReducedForms D} {γ₀
         (fun h : gaussReducedForms D ↦ |h.val.firstRoot|) (mem_univ f))) n
     nlinarith
 
-/-- **Gauss's theorem on reduced cycles**: if two Gauss reduced forms of nonsquare discriminant `D`
-are properly equivalent (`γ • f = g`), then they lie in the same cycle of `reductionPerm D`. -/
+/-- *Gauss's theorem on reduced cycles*: if two Gauss reduced forms of nonsquare discriminant
+{lean}`D` are properly equivalent ($`\gamma \cdot f = g`), then they lie in the same cycle of
+{lean}`reductionPerm D`. -/
 theorem sameCycle_reductionPerm_of_smul_eq {f g : gaussReducedForms D} {γ : SL(2, ℤ)}
     (hγ : γ • (f : BinaryQuadraticForm ℤ) = g) :
     (reductionPerm D).SameCycle f g := by
@@ -436,21 +463,22 @@ theorem sameCycle_reductionPerm_of_smul_eq {f g : gaussReducedForms D} {γ : SL(
     have hγ_inv : γ⁻¹ • (g : BinaryQuadraticForm ℤ) = f := by rw [← hγ, inv_smul_smul]
     exact (sameCycle_of_abs_denom_lt_one hγ_inv hd₂_lt).symm
 
-/-- **Gauss's theorem**: two Gauss reduced forms of nonsquare discriminant `D` lie in the same cycle
-of `reductionPerm D` if and only if they are properly equivalent. -/
+/-- *Gauss's theorem*: two Gauss reduced forms of nonsquare discriminant {lean}`D` lie in the same
+cycle of {lean}`reductionPerm D` if and only if they are properly equivalent. -/
 theorem sameCycle_reductionPerm_iff {f g : gaussReducedForms D} :
     (reductionPerm D).SameCycle f g ↔ ∃ γ : SL(2, ℤ), γ • (f : BinaryQuadraticForm ℤ) = g :=
   ⟨exists_smul_eq_of_sameCycle, fun ⟨_, hγ⟩ ↦ sameCycle_reductionPerm_of_smul_eq hγ⟩
 
 end Descent
 
-/-! ### Cycle classification of all forms of discriminant `D` -/
+/-! ### Cycle classification of all forms of discriminant $`D` -/
 
 section AllClasses
 
 variable (D : ℤ) [Fact (¬ IsSquare D)]
 
-/-- Send a cycle of `reductionPerm D` to its proper equivalence class in `formsOfDiscrim D`. -/
+/-- Send a cycle of {lean}`reductionPerm D` to its proper equivalence class in
+{lean}`formsOfDiscrim D`. -/
 noncomputable def cycleToProperClass :
     Quotient (Equiv.Perm.SameCycle.setoid (reductionPerm D)) →
       orbitRel.Quotient SL(2, ℤ) (formsOfDiscrim D) :=
@@ -461,13 +489,14 @@ noncomputable def cycleToProperClass :
       obtain ⟨γ, hγ⟩ := exists_smul_eq_of_sameCycle h.symm
       exact ⟨γ, Subtype.ext (by simpa only [SubMulAction.val_smul] using hγ)⟩
 
-/-- On a Gauss reduced representative, `cycleToProperClass` gives its `SL(2, ℤ)`-orbit class. -/
+/-- On a Gauss reduced representative, {name}`cycleToProperClass` gives its
+$`\operatorname{SL}(2, \mathbb{Z})`-orbit class. -/
 @[simp] theorem cycleToProperClass_mk (f : gaussReducedForms D) :
     cycleToProperClass D (Quotient.mk'' f) =
       Quotient.mk'' ⟨f.val, mem_formsOfDiscrim.mpr (mem_gaussReducedForms.mp f.property).1⟩ := by
   rfl
 
-/-- Distinct cycles of `reductionPerm D` give distinct proper equivalence classes. -/
+/-- Distinct cycles of {lean}`reductionPerm D` give distinct proper equivalence classes. -/
 theorem cycleToProperClass_injective : Function.Injective (cycleToProperClass D) := by
   refine fun c₁ c₂ ↦ Quotient.inductionOn₂ c₁ c₂ fun f g h ↦ ?_
   rw [cycleToProperClass_mk, cycleToProperClass_mk] at h
@@ -475,8 +504,8 @@ theorem cycleToProperClass_injective : Function.Injective (cycleToProperClass D)
   exact Quotient.sound' ((sameCycle_reductionPerm_of_smul_eq (D := D)
     (by simpa only [SubMulAction.val_smul] using congrArg Subtype.val hγ)).symm)
 
-/-- For positive nonsquare `D`, every proper class of discriminant `D` comes from a cycle of
-`reductionPerm D`. -/
+/-- For positive nonsquare {lean}`D`, every proper class of discriminant {lean}`D` comes from a
+cycle of {lean}`reductionPerm D`. -/
 theorem cycleToProperClass_surjective (hpos : 0 < D) :
     Function.Surjective (cycleToProperClass D) := by
   refine Quotient.ind fun f ↦ ?_
@@ -488,22 +517,23 @@ theorem cycleToProperClass_surjective (hpos : 0 < D) :
   rw [cycleToProperClass_mk]
   exact Quotient.sound' ⟨γ, Subtype.ext rfl⟩
 
-/-- **Cycles of reduced forms classify proper classes**: for positive nonsquare `D`, the cycles of
-`reductionPerm D` are in bijection with the `SL(2, ℤ)`-orbits on `formsOfDiscrim D`. -/
+/-- *Cycles of reduced forms classify proper classes*: for positive nonsquare {lean}`D`, the cycles
+of {lean}`reductionPerm D` are in bijection with the $`\operatorname{SL}(2, \mathbb{Z})`-orbits on
+{lean}`formsOfDiscrim D`. -/
 noncomputable def cycleEquivProperClass (hpos : 0 < D) :
     Quotient (Equiv.Perm.SameCycle.setoid (reductionPerm D)) ≃
       orbitRel.Quotient SL(2, ℤ) (formsOfDiscrim D) :=
   Equiv.ofBijective (cycleToProperClass D)
     ⟨cycleToProperClass_injective D, cycleToProperClass_surjective D hpos⟩
 
-/-- The forward map of `cycleEquivProperClass` is `cycleToProperClass`. -/
+/-- The forward map of {name}`cycleEquivProperClass` is {name}`cycleToProperClass`. -/
 @[simp] theorem cycleEquivProperClass_apply (hpos : 0 < D)
     (c : Quotient (Equiv.Perm.SameCycle.setoid (reductionPerm D))) :
     cycleEquivProperClass D hpos c = cycleToProperClass D c := by
   rfl
 
-/-- **The number of proper equivalence classes of forms of discriminant `D > 0`** (nonsquare) is the
-number of cycles of `reductionPerm D`. -/
+/-- *The number of proper equivalence classes of forms of discriminant $`D > 0`* (nonsquare) is the
+number of cycles of {lean}`reductionPerm D`. -/
 theorem nat_card_formsOfDiscrim_quotient (hpos : 0 < D) :
     Nat.card (orbitRel.Quotient SL(2, ℤ) (formsOfDiscrim D)) =
       Nat.card (Quotient (Equiv.Perm.SameCycle.setoid (reductionPerm D))) :=
@@ -513,25 +543,25 @@ end AllClasses
 
 /-! ### Primitive Gauss reduced forms and primitive cycles -/
 
-/-- The **primitive Gauss reduced forms** of discriminant `D`: the Gauss reduced forms of
-discriminant `D` whose coefficients have gcd `1`. -/
+/-- The *primitive Gauss reduced forms* of discriminant {lean}`D`: the Gauss reduced forms of
+discriminant {lean}`D` whose coefficients have gcd $`1`. -/
 def primitiveGaussReducedForms (D : ℤ) : Finset (BinaryQuadraticForm ℤ) :=
   {f ∈ gaussReducedForms D | Int.gcd f.a (Int.gcd f.b f.c) = 1}
 
-/-- **Membership in `primitiveGaussReducedForms D`**: `f ∈ primitiveGaussReducedForms D` if and only
-if `f.discrim = D`, `f` is Gauss reduced, and `f` is primitive. -/
+/-- *Membership in {lean}`primitiveGaussReducedForms D`*: {lean}`f ∈ primitiveGaussReducedForms D`
+if and only if {lean}`f.discrim = D`, {lean}`f` is Gauss reduced, and {lean}`f` is primitive. -/
 @[simp] theorem mem_primitiveGaussReducedForms {D : ℤ} {f : BinaryQuadraticForm ℤ} :
     f ∈ primitiveGaussReducedForms D ↔ f.discrim = D ∧ f.IsGaussReduced ∧ f.IsPrimitive := by
   rw [primitiveGaussReducedForms, mem_filter, mem_gaussReducedForms, isPrimitive_iff,
     content_def, and_assoc]
 
-/-- `primitiveGaussReducedForms D` is a subset of `gaussReducedForms D`. -/
+/-- {lean}`primitiveGaussReducedForms D` is a subset of {lean}`gaussReducedForms D`. -/
 theorem primitiveGaussReducedForms_subset_gaussReducedForms (D : ℤ) :
     primitiveGaussReducedForms D ⊆ gaussReducedForms D :=
   filter_subset _ _
 
-/-- Every primitive form of positive nonsquare discriminant `D` is properly equivalent to a member
-of `primitiveGaussReducedForms D`. -/
+/-- Every primitive form of positive nonsquare discriminant $`D` is properly equivalent to a member
+of {forward_lean}`primitiveGaussReducedForms D`. -/
 theorem exists_smul_mem_primitiveGaussReducedForms {f : BinaryQuadraticForm ℤ}
     (hpos : 0 < f.discrim) (hD : ¬ IsSquare f.discrim) (hp : f.IsPrimitive) :
     ∃ γ : SL(2, ℤ), γ • f ∈ primitiveGaussReducedForms f.discrim := by
@@ -543,15 +573,16 @@ section PrimitiveCycles
 
 variable (D : ℤ) [Fact (¬ IsSquare D)]
 
-/-- Equivalence between primitive elements of `gaussReducedForms D` and
-`primitiveGaussReducedForms D`. -/
+/-- Equivalence between primitive elements of {lean}`gaussReducedForms D` and
+{lean}`primitiveGaussReducedForms D`. -/
 private def primitiveGaussReducedFormsEquiv :
     {f : gaussReducedForms D // f.val.IsPrimitive} ≃ primitiveGaussReducedForms D :=
   (Equiv.subtypeSubtypeEquivSubtypeInter (· ∈ gaussReducedForms D) IsPrimitive).trans <|
     Equiv.subtypeEquivRight fun _ ↦ by
       rw [mem_primitiveGaussReducedForms, mem_gaussReducedForms, and_assoc]
 
-/-- For nonsquare `D`, the reduction step as a permutation of `primitiveGaussReducedForms D`. -/
+/-- For nonsquare {lean}`D`, the reduction step as a permutation of
+{lean}`primitiveGaussReducedForms D`. -/
 noncomputable def primitiveReductionPerm : Equiv.Perm (primitiveGaussReducedForms D) :=
   (primitiveGaussReducedFormsEquiv D).permCongr <|
     (reductionPerm D).subtypePerm fun f ↦ by
@@ -559,14 +590,14 @@ noncomputable def primitiveReductionPerm : Equiv.Perm (primitiveGaussReducedForm
 
 variable {D}
 
-/-- `primitiveReductionPerm D` acts as `reductionStep`. -/
+/-- {lean}`primitiveReductionPerm D` acts as {name}`reductionStep`. -/
 @[simp] theorem coe_primitiveReductionPerm_apply (f : primitiveGaussReducedForms D) :
     (primitiveReductionPerm D f : BinaryQuadraticForm ℤ) =
       (f : BinaryQuadraticForm ℤ).reductionStep := by
   simp [primitiveReductionPerm, primitiveGaussReducedFormsEquiv]
 
-/-- Inclusion into `gaussReducedForms D` preserves and reflects cycles of `primitiveReductionPerm D`
-and `reductionPerm D`. -/
+/-- Inclusion into {lean}`gaussReducedForms D` preserves and reflects cycles of
+{lean}`primitiveReductionPerm D` and {lean}`reductionPerm D`. -/
 theorem sameCycle_primitiveReductionPerm_iff_sameCycle_reductionPerm
     {f g : primitiveGaussReducedForms D} :
     (primitiveReductionPerm D).SameCycle f g ↔
@@ -576,9 +607,9 @@ theorem sameCycle_primitiveReductionPerm_iff_sameCycle_reductionPerm
   rw [primitiveReductionPerm, Equiv.Perm.sameCycle_permCongr_iff, Equiv.Perm.sameCycle_subtypePerm]
   rfl
 
-/-- **Gauss's theorem for primitive reduced forms**: two primitive Gauss reduced forms of nonsquare
-discriminant `D` lie in the same cycle of `primitiveReductionPerm D` if and only if they are
-properly equivalent. -/
+/-- *Gauss's theorem for primitive reduced forms*: two primitive Gauss reduced forms of nonsquare
+discriminant {lean}`D` lie in the same cycle of {lean}`primitiveReductionPerm D` if and only if they
+are properly equivalent. -/
 theorem sameCycle_primitiveReductionPerm_iff {f g : primitiveGaussReducedForms D} :
     (primitiveReductionPerm D).SameCycle f g ↔
       ∃ γ : SL(2, ℤ), γ • (f : BinaryQuadraticForm ℤ) = g :=
@@ -586,8 +617,8 @@ theorem sameCycle_primitiveReductionPerm_iff {f g : primitiveGaussReducedForms D
 
 variable (D)
 
-/-- Send a cycle of `primitiveReductionPerm D` to its proper equivalence class in
-`primitiveForms D`. -/
+/-- Send a cycle of {lean}`primitiveReductionPerm D` to its proper equivalence class in
+{lean}`primitiveForms D`. -/
 noncomputable def primitiveCycleToProperClass :
     Quotient (Equiv.Perm.SameCycle.setoid (primitiveReductionPerm D)) →
       orbitRel.Quotient SL(2, ℤ) (primitiveForms D) :=
@@ -600,8 +631,8 @@ noncomputable def primitiveCycleToProperClass :
       obtain ⟨γ, hγ⟩ := sameCycle_primitiveReductionPerm_iff.mp h.symm
       exact ⟨γ, Subtype.ext (by simpa only [SubMulAction.val_smul] using hγ)⟩
 
-/-- On a primitive Gauss reduced representative, `primitiveCycleToProperClass` gives its proper
-class in `primitiveForms D`. -/
+/-- On a primitive Gauss reduced representative, {name}`primitiveCycleToProperClass` gives its
+proper class in {lean}`primitiveForms D`. -/
 @[simp] theorem primitiveCycleToProperClass_mk (f : primitiveGaussReducedForms D) :
     primitiveCycleToProperClass D (Quotient.mk'' f) =
       Quotient.mk'' ⟨f.val, (mem_primitiveForms D f.val).mpr
@@ -609,8 +640,8 @@ class in `primitiveForms D`. -/
           (mem_primitiveGaussReducedForms.mp f.property).2.2⟩⟩ := by
   rfl
 
-/-- Distinct cycles of `primitiveReductionPerm D` give distinct proper classes in
-`primitiveForms D`. -/
+/-- Distinct cycles of {lean}`primitiveReductionPerm D` give distinct proper classes in
+{lean}`primitiveForms D`. -/
 theorem primitiveCycleToProperClass_injective :
     Function.Injective (primitiveCycleToProperClass D) := by
   refine fun c₁ c₂ ↦ Quotient.inductionOn₂ c₁ c₂ fun f g h ↦ ?_
@@ -619,8 +650,8 @@ theorem primitiveCycleToProperClass_injective :
   exact Quotient.sound' ((sameCycle_primitiveReductionPerm_iff.mpr
     ⟨γ, by simpa only [SubMulAction.val_smul] using congrArg Subtype.val hγ⟩).symm)
 
-/-- For positive nonsquare `D`, every proper class of primitive forms of discriminant `D` comes from
-a cycle of `primitiveReductionPerm D`. -/
+/-- For positive nonsquare {lean}`D`, every proper class of primitive forms of discriminant
+{lean}`D` comes from a cycle of {lean}`primitiveReductionPerm D`. -/
 theorem primitiveCycleToProperClass_surjective (hpos : 0 < D) :
     Function.Surjective (primitiveCycleToProperClass D) := by
   refine Quotient.ind fun f ↦ ?_
@@ -632,23 +663,24 @@ theorem primitiveCycleToProperClass_surjective (hpos : 0 < D) :
   rw [primitiveCycleToProperClass_mk]
   exact Quotient.sound' ⟨γ, Subtype.ext rfl⟩
 
-/-- **Cycles of primitive reduced forms classify primitive proper classes**: for positive nonsquare
-`D`, the cycles of `primitiveReductionPerm D` are in bijection with the proper equivalence classes
-of primitive forms of discriminant `D`. -/
+/-- *Cycles of primitive reduced forms classify primitive proper classes*: for positive nonsquare
+{lean}`D`, the cycles of {lean}`primitiveReductionPerm D` are in bijection with the proper
+equivalence classes of primitive forms of discriminant {lean}`D`. -/
 noncomputable def primitiveCycleEquivProperClass (hpos : 0 < D) :
     Quotient (Equiv.Perm.SameCycle.setoid (primitiveReductionPerm D)) ≃
       orbitRel.Quotient SL(2, ℤ) (primitiveForms D) :=
   Equiv.ofBijective (primitiveCycleToProperClass D)
     ⟨primitiveCycleToProperClass_injective D, primitiveCycleToProperClass_surjective D hpos⟩
 
-/-- The forward map of `primitiveCycleEquivProperClass` is `primitiveCycleToProperClass`. -/
+/-- The forward map of {name}`primitiveCycleEquivProperClass` is
+{name}`primitiveCycleToProperClass`. -/
 @[simp] theorem primitiveCycleEquivProperClass_apply (hpos : 0 < D)
     (c : Quotient (Equiv.Perm.SameCycle.setoid (primitiveReductionPerm D))) :
     primitiveCycleEquivProperClass D hpos c = primitiveCycleToProperClass D c := by
   rfl
 
-/-- **The number of proper classes of primitive forms of discriminant `D > 0`** (nonsquare) is the
-number of cycles of `primitiveReductionPerm D`. -/
+/-- *The number of proper classes of primitive forms of discriminant $`D > 0`* (nonsquare) is the
+number of cycles of {lean}`primitiveReductionPerm D`. -/
 theorem nat_card_primitiveForms_quotient (hpos : 0 < D) :
     Nat.card (orbitRel.Quotient SL(2, ℤ) (primitiveForms D)) =
       Nat.card (Quotient (Equiv.Perm.SameCycle.setoid (primitiveReductionPerm D))) :=

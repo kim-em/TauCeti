@@ -7,67 +7,74 @@ module
 
 public import TauCeti.NumberTheory.BinaryQuadraticForm.Content
 public import TauCeti.NumberTheory.BinaryQuadraticForm.Reduction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive reduced forms
 
-Every positive definite integral binary quadratic form of discriminant `-D` is properly
-equivalent to exactly one reduced form
-(`TauCeti.BinaryQuadraticForm.orbit_mk_reducedForms_bijective`).
+Every positive definite integral binary quadratic form of discriminant $`-D` is properly equivalent
+to exactly one reduced form ({name}`TauCeti.BinaryQuadraticForm.orbit_mk_reducedForms_bijective`).
 Primitivity is invariant under proper equivalence, so restricting to primitive forms on both sides
-keeps the bijection: the primitive reduced forms of discriminant `-D` represent the proper
-equivalence classes of primitive positive definite forms, `PosDefProperClass D`, each exactly once.
+keeps the bijection: the primitive reduced forms of discriminant $`-D` represent the proper
+equivalence classes of primitive positive definite forms,
+{name (full := TauCeti.BinaryQuadraticForm.PosDefProperClass)}`PosDefProperClass` $`D`, each exactly
+once.
 
-The finite set `TauCeti.primitiveReducedForms D` is a filter of the decidable set
-`TauCeti.reducedForms D`, so the kernel can evaluate it. Its cardinality is the unweighted number of
-proper classes of primitive positive definite forms, in contrast with the weighted count of all
-classes recorded by `TauCeti.hurwitzClassNumber`.
+The finite set {forward_lean}`TauCeti.primitiveReducedForms D` is a filter of the decidable set
+{forward_lean}`TauCeti.reducedForms D`, so the kernel can evaluate it. Its cardinality is the
+unweighted number of proper classes of primitive positive definite forms, in contrast with the
+weighted count of all classes recorded by {name}`TauCeti.hurwitzClassNumber`.
 
-The two counts are related by splitting off the content. A positive multiple `g • f` is reduced
-exactly when `f` is, so a reduced form of discriminant `-D` is `g • f` for a unique `g ≥ 1` with
-`g² ∣ D` and a unique primitive reduced form `f` of discriminant `-D / g²`. A primitive reduced
-form has weight `1` except for `x² + y²` and `x² + x y + y²`, the only primitive reduced forms
-of discriminant `-4` and `-3`. Hence the weighted count of the primitive reduced forms of
-discriminant `-n` is `2 h / w`, where `h` is their number and `w` is `6`, `4` or `2` as `n = 3`,
-`n = 4` or otherwise, and
+The two counts are related by splitting off the content. A positive multiple $`g \cdot f` is reduced
+exactly when $`f` is, so a reduced form of discriminant $`-D` is $`g \cdot f` for a unique
+$`g \ge 1` with $`g^2 \mid D` and a unique primitive reduced form $`f` of discriminant $`-D / g^2`.
+A primitive reduced form has weight $`1` except for $`x^2 + y^2` and $`x^2 + x y + y^2`, the only
+primitive reduced forms of discriminant $`-4` and $`-3`. Hence the weighted count of the primitive
+reduced forms of discriminant $`-n` is $`2 h / w`, where $`h` is their number and $`w` is $`6`, $`4`
+or $`2` as $`n = 3`, $`n = 4` or otherwise, and
 ```
 H(D) = ∑_{g² ∣ D} 2 h(D / g²) / w(D / g²).
 ```
-For `n ≡ 0, 3 (mod 4)`, `h` and `w` are the orders of the Picard group and of the unit group of
-the quadratic order of discriminant `-n`.
+For $`n \equiv 0, 3 (\operatorname{mod}(4))`, $`h` and $`w` are the orders of the Picard group and
+of the unit group of the quadratic order of discriminant $`-n`.
 
 ## Main definitions and results
 
-* `TauCeti.primitiveReducedForms D`: the primitive reduced forms of discriminant `-D`.
-* `TauCeti.mem_primitiveReducedForms`: membership is being primitive and reduced of discriminant
-  `-D`.
-* `TauCeti.IsReducedForm.neg_discrim_lt_four_mul_c_sq`: a primitive reduced form of discriminant
-  `-D ≠ -4` has `D < 4 c²`.
-* `TauCeti.BinaryQuadraticForm.posDefProperClass_mk_primitiveReducedForms_bijective`: the primitive
-  reduced forms represent the proper classes of primitive positive definite forms, each exactly
-  once.
-* `TauCeti.BinaryQuadraticForm.nat_card_posDefProperClass`: so there are
-  `#(primitiveReducedForms D)` such classes, and finitely many of them.
-* `TauCeti.BinaryQuadraticForm.sum_reducedForms_eq_sum_sum_primitiveReducedForms`: a sum over
-  the reduced forms of discriminant `-D` is a sum over the `g` with `g² ∣ D` and the primitive
-  reduced forms `f` of discriminant `-D / g²` of the summand at `g • f`.
-* `TauCeti.BinaryQuadraticForm.sum_reducedFormWeight_primitiveReducedForms`: the weighted count of
-  the primitive reduced forms of discriminant `-n` is `2 h / w`.
-* `TauCeti.hurwitzClassNumber_eq_sum_card_primitiveReducedForms`: the Hurwitz class number is
-  `∑_{g² ∣ D} 2 h(D / g²) / w(D / g²)`.
+* {forward_lean}`TauCeti.primitiveReducedForms D`: the primitive reduced forms of discriminant
+  $`-D`.
+* {forward}`TauCeti.mem_primitiveReducedForms`: membership is being primitive and reduced of
+  discriminant $`-D`.
+* {forward}`TauCeti.IsReducedForm.neg_discrim_lt_four_mul_c_sq`: a primitive reduced form of
+  discriminant $`-D \ne -4` has $`D < 4 c^2`.
+* {forward}`TauCeti.BinaryQuadraticForm.posDefProperClass_mk_primitiveReducedForms_bijective`: the
+  primitive reduced forms represent the proper classes of primitive positive definite forms, each
+  exactly once.
+* {forward}`TauCeti.BinaryQuadraticForm.nat_card_posDefProperClass`: so there are
+  {forward_lean (ns := TauCeti)}`(primitiveReducedForms D).card` such classes, and finitely many of
+  them.
+* {forward}`TauCeti.BinaryQuadraticForm.sum_reducedForms_eq_sum_sum_primitiveReducedForms`: a sum
+  over the reduced forms of discriminant $`-D` is a sum over the $`g` with $`g^2 \mid D` and the
+  primitive reduced forms $`f` of discriminant $`-D / g^2` of the summand at $`g \cdot f`.
+* {forward}`TauCeti.BinaryQuadraticForm.sum_reducedFormWeight_primitiveReducedForms`: the weighted
+  count of the primitive reduced forms of discriminant $`-n` is $`2 h / w`.
+* {forward}`TauCeti.hurwitzClassNumber_eq_sum_card_primitiveReducedForms`: the Hurwitz class number
+  is $`\sum_{g^2 \mid D} 2 h(D / g^2) / w(D / g^2)`.
 
 ## Implementation notes
 
-`TauCeti.primitiveReducedForms` filters by the gcd of the coefficients rather than by
-`TauCeti.BinaryQuadraticForm.IsPrimitive`, whose definition is not exposed, so that the kernel can
-still evaluate the set. `TauCeti.mem_primitiveReducedForms` restates membership with `IsPrimitive`.
+{forward}`TauCeti.primitiveReducedForms` filters by the gcd of the coefficients rather than by
+{name}`TauCeti.BinaryQuadraticForm.IsPrimitive`, whose definition is not exposed, so that the kernel
+can still evaluate the set. {forward}`TauCeti.mem_primitiveReducedForms` restates membership with
+{forward_lean (ns := TauCeti.BinaryQuadraticForm)}`IsPrimitive`.
 
 ## References
 
-* H. Cohen, *A Course in Computational Algebraic Number Theory*, GTM 138, §5.3.
-* D. A. Cox, *Primes of the Form x² + ny²*, §2, Theorem 2.8.
-* D. Zagier, *Nombres de classes et formes modulaires de poids 3/2*, C. R. Acad. Sci. Paris
-  Sér. A-B **281** (1975), for `H(D) = ∑_{g² ∣ D} 2 h(D / g²) / w(D / g²)`.
+* H. Cohen, _A Course in Computational Algebraic Number Theory_, GTM 138, §5.3.
+* D. A. Cox, _Primes of the Form x² + ny²_, §2, Theorem 2.8.
+* D. Zagier, _Nombres de classes et formes modulaires de poids 3/2_, C. R. Acad. Sci. Paris
+  Sér. A-B *281* (1975), for $`H(D) = \sum_{g^2 \mid D} 2 h(D / g^2) / w(D / g^2)`.
 -/
 
 public section
@@ -77,14 +84,15 @@ open scoped MatrixGroups
 
 namespace TauCeti
 
-/-- The primitive reduced forms `a x² + b x y + c y²` of discriminant `b² - 4 a c = -D`: the reduced
-forms whose coefficients have gcd one. For `D ≠ 0`, `mem_primitiveReducedForms` characterises
-membership by `BinaryQuadraticForm.IsPrimitive`. -/
+/-- The primitive reduced forms $`a x^2 + b x y + c y^2` of discriminant $`b^2 - 4 a c = -D`: the
+reduced forms whose coefficients have gcd one. For $`D \ne 0`, {forward}`mem_primitiveReducedForms`
+characterises membership by {name}`BinaryQuadraticForm.IsPrimitive`. -/
 @[expose] def primitiveReducedForms (D : ℕ) : Finset (BinaryQuadraticForm ℤ) :=
   {f ∈ reducedForms D | Int.gcd f.a (Int.gcd f.b f.c) = 1}
 
-/-- **The primitive reduced forms of discriminant `-D`**: for `D ≠ 0`, `f` lies in
-`primitiveReducedForms D` exactly when `f.discrim = -D`, `f` is reduced, and `f` is primitive. -/
+/-- *The primitive reduced forms of discriminant $`-D`*: for $`D \ne 0`, {lean}`f` lies in
+{lean}`primitiveReducedForms D` exactly when {lean}`f.discrim = -D`, {lean}`f` is reduced, and
+{lean}`f` is primitive. -/
 @[simp] theorem mem_primitiveReducedForms {D : ℕ} (hD : D ≠ 0) {f : BinaryQuadraticForm ℤ} :
     f ∈ primitiveReducedForms D ↔ f.discrim = -D ∧ IsReducedForm f ∧ f.IsPrimitive := by
   rw [primitiveReducedForms, mem_filter, mem_reducedForms hD, BinaryQuadraticForm.isPrimitive_iff,
@@ -95,10 +103,11 @@ theorem primitiveReducedForms_subset_reducedForms (D : ℕ) :
     primitiveReducedForms D ⊆ reducedForms D :=
   filter_subset _ _
 
-/-- **The last coefficient of a primitive reduced form**: if `f = a x² + b x y + c y²` is reduced
-and primitive and `disc f ≠ -4`, then `-disc f < 4 c²`. Equality in
-`IsReducedForm.neg_discrim_le_four_mul_c_sq` holds only for the multiples `a (x² + y²)`, and the
-form `2 x² + 2 y²` of discriminant `-16` shows that primitivity is needed. -/
+/-- *The last coefficient of a primitive reduced form*: if $`f = a x^2 + b x y + c y^2` is reduced
+and primitive and $`\operatorname{disc}(f) \ne -4`, then $`-\operatorname{disc}(f) < 4 c^2`.
+Equality in {name}`IsReducedForm.neg_discrim_le_four_mul_c_sq` holds only for the multiples
+$`a (x^2 + y^2)`, and the form $`2 x^2 + 2 y^2` of discriminant $`-16` shows that primitivity is
+needed. -/
 theorem IsReducedForm.neg_discrim_lt_four_mul_c_sq {f : BinaryQuadraticForm ℤ}
     (hf : IsReducedForm f) (hp : f.IsPrimitive) (hD : f.discrim ≠ -4) :
     -f.discrim < 4 * f.c ^ 2 := by
@@ -122,7 +131,7 @@ namespace BinaryQuadraticForm
 
 variable {D : ℕ} [NeZero D]
 
-/-- A primitive reduced form of discriminant `-D` is a primitive positive definite form. -/
+/-- A primitive reduced form of discriminant $`-D` is a primitive positive definite form. -/
 theorem mem_posDef_inf_primitiveForms_of_mem_primitiveReducedForms {f : BinaryQuadraticForm ℤ}
     (hf : f ∈ primitiveReducedForms D) : f ∈ posDef D ⊓ primitiveForms (-D) := by
   have hpos := mem_posDef.1 <|
@@ -130,9 +139,9 @@ theorem mem_posDef_inf_primitiveForms_of_mem_primitiveReducedForms {f : BinaryQu
   exact (mem_posDef_inf_primitiveForms D).2
     ⟨hpos.1, hpos.2, ((mem_primitiveReducedForms (NeZero.ne D)).1 hf).2.2⟩
 
-/-- **The primitive reduced forms of discriminant `-D` represent the proper classes of primitive
-positive definite forms**: sending a primitive reduced form to its proper equivalence class is a
-bijection from `primitiveReducedForms D` onto `PosDefProperClass D` (Cohen, §5.3). -/
+/-- *The primitive reduced forms of discriminant $`-D` represent the proper classes of primitive
+positive definite forms*: sending a primitive reduced form to its proper equivalence class is a
+bijection from {lean}`primitiveReducedForms D` onto {lean}`PosDefProperClass D` (Cohen, §5.3). -/
 theorem posDefProperClass_mk_primitiveReducedForms_bijective :
     Function.Bijective fun f : primitiveReducedForms D ↦
       (Quotient.mk'' ⟨f, mem_posDef_inf_primitiveForms_of_mem_primitiveReducedForms f.property⟩ :
@@ -159,22 +168,22 @@ theorem posDefProperClass_mk_primitiveReducedForms_bijective :
     exact ⟨⟨_, hmem⟩, Quotient.sound' ⟨γ, rfl⟩⟩
 
 /-- There are finitely many proper classes of primitive positive definite forms of discriminant
-`-D`. -/
+$`-D`. -/
 instance finite_posDefProperClass : Finite (PosDefProperClass D) :=
   .of_surjective _ posDefProperClass_mk_primitiveReducedForms_bijective.2
 
-/-- **The number of proper classes of primitive positive definite forms** of discriminant `-D` is
-the number of primitive reduced forms of discriminant `-D`. -/
+/-- *The number of proper classes of primitive positive definite forms* of discriminant $`-D` is
+the number of primitive reduced forms of discriminant $`-D`. -/
 theorem nat_card_posDefProperClass : Nat.card (PosDefProperClass D) = #(primitiveReducedForms D) :=
   (Nat.card_eq_of_bijective _ posDefProperClass_mk_primitiveReducedForms_bijective).symm.trans
     (Nat.card_eq_finsetCard _)
 
 /-! ### Imprimitive forms and the Hurwitz class number -/
 
-/-- **Reduced forms split by their content**: a sum over the reduced forms of discriminant `-D` is
-the sum, over the `g` with `g² ∣ D` and the primitive reduced forms `f` of discriminant `-D / g²`,
-of the summand at `g • f`. Each reduced form is `g • f` for its content `g` and its primitive part
-`f`, and for no other such pair. -/
+/-- *Reduced forms split by their content*: a sum over the reduced forms of discriminant $`-D` is
+the sum, over the $`g` with $`g^2 \mid D` and the primitive reduced forms $`f` of discriminant
+$`-D / g^2`, of the summand at $`g \cdot f`. Each reduced form is $`g \cdot f` for its content $`g`
+and its primitive part $`f`, and for no other such pair. -/
 theorem sum_reducedForms_eq_sum_sum_primitiveReducedForms {M : Type*} [AddCommMonoid M]
     {D : ℕ} (hD : D ≠ 0) (φ : BinaryQuadraticForm ℤ → M) :
     ∑ f ∈ reducedForms D, φ f = ∑ g ∈ D.divisors with g ^ 2 ∣ D,
@@ -217,16 +226,16 @@ theorem sum_reducedForms_eq_sum_sum_primitiveReducedForms {M : Type*} [AddCommMo
   · intro f _
     rw [natCast_zsmul, content_smul_primPart]
 
-/-- **Reduced forms counted by their content**: the number of reduced forms of discriminant `-D`
-is the sum over the `g` with `g² ∣ D` of the number of primitive reduced forms of discriminant
-`-D / g²`. -/
+/-- *Reduced forms counted by their content*: the number of reduced forms of discriminant $`-D`
+is the sum over the $`g` with $`g^2 \mid D` of the number of primitive reduced forms of discriminant
+$`-D / g^2`. -/
 theorem card_reducedForms {D : ℕ} (hD : D ≠ 0) :
     #(reducedForms D) = ∑ g ∈ D.divisors with g ^ 2 ∣ D, #(primitiveReducedForms (D / g ^ 2)) := by
   simp only [card_eq_sum_ones]
   exact sum_reducedForms_eq_sum_sum_primitiveReducedForms hD fun _ ↦ 1
 
-/-- A primitive form of discriminant neither `-3` nor `-4` has weight `1`: the only primitive forms
-of another weight are `±(x² + y²)` and `±(x² + x y + y²)`. -/
+/-- A primitive form of discriminant neither $`-3` nor $`-4` has weight $`1`: the only primitive
+forms of another weight are $`\pm(x^2 + y^2)` and $`\pm(x^2 + x y + y^2)`. -/
 theorem reducedFormWeight_eq_one_of_isPrimitive {f : BinaryQuadraticForm ℤ} (hf : f.IsPrimitive)
     (h₃ : f.discrim ≠ -3) (h₄ : f.discrim ≠ -4) : reducedFormWeight f = 1 := by
   obtain ⟨a, b, c⟩ := f
@@ -238,11 +247,14 @@ theorem reducedFormWeight_eq_one_of_isPrimitive {f : BinaryQuadraticForm ℤ} (h
     rcases Int.natAbs_eq_iff.1 ha with rfl | rfl <;>
       simp [discrim_def, discrim] at h₃ h₄
 
-/-- **The weighted count of the primitive reduced forms** of discriminant `-n` is `2 h / w`, where
-`h` is their number and `w` is `6` for `n = 3`, `4` for `n = 4` and `2` otherwise: every primitive
-reduced form has weight `1` except `x² + x y + y²` and `x² + y²`, the only primitive reduced forms
-of discriminant `-3` and `-4`. For `n ≡ 0, 3 (mod 4)`, `w` is the number of units of the quadratic
-order of discriminant `-n` (`TauCeti.QuadraticOrder.card_units_of_neg`). -/
+/-- *The weighted count of the primitive reduced forms* of discriminant $`-n` is $`2 h / w`, where
+$`h` is their number and $`w` is $`6` for $`n = 3`, $`4` for $`n = 4` and $`2` otherwise: every
+primitive reduced form has weight $`1` except $`x^2 + x y + y^2` and $`x^2 + y^2`, the only
+primitive reduced forms of discriminant $`-3` and $`-4`. For
+$`n \equiv 0, 3 (\operatorname{mod}(4))`, $`w` is the number of units of the quadratic order of
+discriminant $`-n`
+({name (scope := "TauCeti.NumberTheory.QuadraticOrder.NormOne")}`TauCeti.QuadraticOrder.card_units_of_neg`).
+-/
 theorem sum_reducedFormWeight_primitiveReducedForms (n : ℕ) :
     ∑ f ∈ primitiveReducedForms n, reducedFormWeight f =
       2 * #(primitiveReducedForms n) / (if n = 3 then 6 else if n = 4 then 4 else 2 : ℚ) := by
@@ -264,14 +276,15 @@ end BinaryQuadraticForm
 
 open BinaryQuadraticForm
 
-/-- **The Hurwitz class number from the primitive class numbers**: for `D ≠ 0`,
+/-- *The Hurwitz class number from the primitive class numbers*: for $`D \ne 0`,
 ```
 H(D) = ∑_{g² ∣ D} 2 h(D / g²) / w(D / g²),
 ```
-where `h(n)` is the number of primitive reduced forms of discriminant `-n`, that is of proper
-classes of primitive positive definite forms (`nat_card_posDefProperClass`), and `w(n)` is `6` for
-`n = 3`, `4` for `n = 4` and `2` otherwise. The imprimitive forms `g • f` contribute through the
-terms with `g > 1`, and the exceptional weights `1/3` and `1/2` through `w`. -/
+where $`h(n)` is the number of primitive reduced forms of discriminant $`-n`, that is of proper
+classes of primitive positive definite forms ({name}`nat_card_posDefProperClass`), and $`w(n)` is
+$`6` for $`n = 3`, $`4` for $`n = 4` and $`2` otherwise. The imprimitive forms $`g \cdot f`
+contribute through the terms with $`g > 1`, and the exceptional weights $`1/3` and $`1/2` through
+$`w`. -/
 theorem hurwitzClassNumber_eq_sum_card_primitiveReducedForms {D : ℕ} (hD : D ≠ 0) :
     hurwitzClassNumber D = ∑ g ∈ D.divisors with g ^ 2 ∣ D,
       2 * #(primitiveReducedForms (D / g ^ 2)) /

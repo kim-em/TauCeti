@@ -14,41 +14,48 @@ import TauCeti.Algebra.Order.Floor.Ring
 import TauCeti.Analysis.SumIntegralComparisons
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mertens' count of positive definite binary quadratic forms
 
-Summed over `0 < D < X`, the number of `SL(2, ℤ)`-classes of positive definite integral binary
-quadratic forms `a x² + b x y + c y²` of discriminant `b² - 4 a c = -D` is
-`(π / 18) X^{3/2} + O(X log X)` (Mertens, 1874). Every class is counted once, whether or not the
-form is primitive, and without the stabiliser weights `1/2` and `1/3` of the Hurwitz class number.
-The constant is `1/6` times the hyperbolic area `π / 3` of `SL(2, ℤ) \ ℍ`.
+Summed over $`0 < D < X`, the number of $`\operatorname{SL}(2, \mathbb{Z})`-classes of positive
+definite integral binary quadratic forms $`a x^2 + b x y + c y^2` of discriminant
+$`b^2 - 4 a c = -D` is $`(\pi / 18) X^{3/2} + O(X \log X)` (Mertens, 1874). Every class is counted
+once, whether or not the form is primitive, and without the stabiliser weights $`1/2` and $`1/3` of
+the Hurwitz class number. The constant is $`1/6` times the hyperbolic area $`\pi / 3` of
+$`\operatorname{SL}(2, \mathbb{Z}) \backslash \mathbb{H}`.
 
 Each class contains exactly one reduced form
-(`TauCeti.BinaryQuadraticForm.nat_card_orbitRel_quotient_posDef`), so the count is that of the
-integer triples `(a, b, c)` with `|b| ≤ a ≤ c`, `4 a c - b² < X` and the boundary condition of
-`TauCeti.IsReducedForm`. Dropping the boundary condition adds the triples with `b = -a`, or with
-`b < 0` and `c = a`, which number `O(X log X)`. The remaining triples are counted by slicing:
-for fixed `a` and `b` the `c` range over an interval of length `max ((X + b²) / (4 a) - a) 0` up
-to one; the sum of these lengths over `|b| ≤ a` is twice their integral over `b ∈ [0, a]` up to
-`X / (2 a)`; substituting `b = 2 a u` turns this into `∫₀^{1/2} max (X - 4 (1 - u²) a²) 0 du`;
-and, for each `u`, the sum of `max (X - 4 (1 - u²) a²) 0` over `a ≥ 1` is the integral over
-`a ≥ 0`, namely `X^{3/2} / (3 √(1 - u²))`, up to `X`. Finally
-`∫₀^{1/2} (1 - u²)^{-1/2} du = arcsin (1/2) = π / 6`.
+({name}`TauCeti.BinaryQuadraticForm.nat_card_orbitRel_quotient_posDef`), so the count is that of the
+integer triples $`(a, b, c)` with $`|b| \le a \le c`, $`4 a c - b^2 < X` and the boundary condition
+of {name}`TauCeti.IsReducedForm`. Dropping the boundary condition adds the triples with $`b = -a`,
+or with $`b < 0` and $`c = a`, which number $`O(X \log X)`. The remaining triples are counted by
+slicing: for fixed $`a` and $`b` the $`c` range over an interval of length
+$`\max ((X + b^2) / (4 a) - a) 0` up to one; the sum of these lengths over $`|b| \le a` is twice
+their integral over $`b \in [0, a]` up to $`X / (2 a)`; substituting $`b = 2 a u` turns this into
+$`\int_0^{1/2} \max (X - 4 (1 - u^2) a^2) 0 \, du`; and, for each $`u`, the sum of
+$`\max (X - 4 (1 - u^2) a^2) 0` over $`a \ge 1` is the integral over $`a \ge 0`, namely
+$`X^{3/2} / (3 \sqrt{1 - u^2})`, up to $`X`. Finally
+$`\int_0^{1/2} (1 - u^2)^{-1/2} \, du = \arcsin (1/2) = \pi / 6`.
 
 ## Main results
 
-* `TauCeti.BinaryQuadraticForm.abs_sum_card_reducedForms_sub_le`: the reduced forms of
-  discriminant `-D`, over `0 < D < X`, number `(π / 18) X^{3/2}` up to `48 X log X`, for `X ≥ 2`.
-* `TauCeti.BinaryQuadraticForm.abs_finsum_nat_card_orbitRel_quotient_posDef_sub_le`: the same for
-  the `SL(2, ℤ)`-classes of positive definite forms of discriminant `-D`.
+* {forward}`TauCeti.BinaryQuadraticForm.abs_sum_card_reducedForms_sub_le`: the reduced forms of
+  discriminant $`-D`, over $`0 < D < X`, number $`(\pi / 18) X^{3/2}` up to $`48 X \log X`, for
+  $`X \ge 2`.
+* {forward}`TauCeti.BinaryQuadraticForm.abs_finsum_nat_card_orbitRel_quotient_posDef_sub_le`: the
+  same for the $`\operatorname{SL}(2, \mathbb{Z})`-classes of positive definite forms of
+  discriminant $`-D`.
 
 ## References
 
-* F. Mertens, *Über einige asymptotische Gesetze der Zahlentheorie*, J. Reine Angew. Math. **77**
+* F. Mertens, _Über einige asymptotische Gesetze der Zahlentheorie_, J. Reine Angew. Math. *77*
   (1874), 289–338.
 * M. Bhargava and A. Shankar, *Binary quartic forms having bounded invariants, and the
-  boundedness of the average rank of elliptic curves*, Ann. of Math. **181** (2015), 191–242,
+  boundedness of the average rank of elliptic curves*, Ann. of Math. *181* (2015), 191–242,
   Theorem 1.4(a).
 -/
 
@@ -61,7 +68,8 @@ namespace TauCeti.BinaryQuadraticForm
 
 /-! ### The volume computation -/
 
-/-- `∫₀^R max (X - k a²) 0 da = (2/3) X √(X / k)` once `R` passes the zero `√(X / k)`. -/
+/-- $`\int_0^R \max (X - k a^2) 0 \, da = (2/3) X \sqrt{X / k}` once {lean}`R` passes the zero
+$`\sqrt{X / k}`. -/
 private theorem integral_max_sub_mul_sq {X k R : ℝ} (hX : 0 ≤ X) (hk : 0 < k)
     (hR : √(X / k) ≤ R) :
     ∫ a in (0 : ℝ)..R, max (X - k * a ^ 2) 0 = 2 / 3 * X * √(X / k) := by
@@ -89,8 +97,8 @@ private theorem integral_max_sub_mul_sq {X k R : ℝ} (hX : 0 ≤ X) (hk : 0 < k
   simp only [sub_zero, smul_eq_mul]
   linear_combination (-r / 3) * hkr
 
-/-- The sum `∑_{a=1}^n max (X - k a²) 0` of an antitone function differs from its integral over
-`[0, n]` by at most `X`. -/
+/-- The sum $`\sum_{a=1}^n \max (X - k a^2) 0` of an antitone function differs from its integral
+over $`[0, n]` by at most {lean}`X`. -/
 private theorem abs_sum_max_sub_mul_sq_sub_integral_le {X k : ℝ} (hX : 0 ≤ X) (hk : 0 ≤ k)
     (n : ℕ) :
     |∑ i ∈ range n, max (X - k * ((i + 1 : ℕ) : ℝ) ^ 2) 0 -
@@ -104,7 +112,7 @@ private theorem abs_sum_max_sub_mul_sq_sub_integral_le {X k : ℝ} (hX : 0 ≤ X
   simp only [zero_add] at h
   exact h.trans (by simp [hX])
 
-/-- `∫₀^{1/2} (1 - u²)^{-1/2} du = π / 6`. -/
+/-- $`\int_0^{1/2} (1 - u^2)^{-1/2} \, du = \pi / 6`. -/
 private theorem integral_one_div_sqrt_one_sub_sq_zero_half :
     ∫ u in (0 : ℝ)..1 / 2, 1 / √(1 - u ^ 2) = π / 6 := by
   rw [integral_one_div_sqrt_one_sub_sq, arcsin_zero, sub_zero, ← sin_pi_div_six,
@@ -112,8 +120,9 @@ private theorem integral_one_div_sqrt_one_sub_sq_zero_half :
 
 /-! ### Summing over the middle coefficient -/
 
-/-- For `a = n ≥ 1`, the sum over `|b| ≤ a` of `max ((X + b²) / (4 a) - a) 0`, the real length of
-the range of `c`, is twice the integral over `[0, a]` up to an error of at most `X / (2 a)`. -/
+/-- For $`a = n \ge 1`, the sum over $`|b| \le a` of $`\max ((X + b^2) / (4 a) - a) 0`, the real
+length of the range of {name}`c`, is twice the integral over $`[0, a]` up to an error of at most
+$`X / (2 a)`. -/
 private theorem abs_sum_Icc_sub_two_mul_integral_le {X : ℝ} (hX : 0 ≤ X) {n : ℕ} (hn : 0 < n) :
     |∑ b ∈ Icc (-(n : ℤ)) n, max ((X + (b : ℝ) ^ 2) / (4 * n) - n) 0 -
       2 * ∫ t in (0 : ℝ)..n, max ((X + t ^ 2) / (4 * n) - n) 0| ≤ X / (2 * n) := by
@@ -150,15 +159,17 @@ section Box
 
 variable (X : ℝ)
 
-/-- The integral forms `⟨a, b, c⟩` with `1 ≤ a ≤ ⌈√X⌉₊`, `|b| ≤ a ≤ c` and `4 a c - b² < X`, listed
-by `a = i + 1`, then `b`, then `c`. -/
+/-- The integral forms $`\langle a, b, c\rangle` with $`1 \le a \le \lceil\sqrt{X}\rceil_+`,
+$`|b| \le a \le c` and $`4 a c - b^2 < X`, listed by $`a = i + 1`, then {name}`b`, then {name}`c`.
+-/
 private noncomputable def boxForms : Finset (BinaryQuadraticForm ℤ) :=
   (range ⌈√X⌉₊).biUnion fun i ↦ (Icc (-((i + 1 : ℕ) : ℤ)) (i + 1 : ℕ)).biUnion fun b ↦
     (Ico ((i + 1 : ℕ) : ℤ) ⌈(X + (b : ℝ) ^ 2) / (4 * (i + 1 : ℕ))⌉).image
       fun c ↦ ⟨(i + 1 : ℕ), b, c⟩
 
-/-- A form lies in `boxForms X` exactly when `0 < a`, `|b| ≤ a ≤ c` and `4 a c - b² < X`: the
-bound `a ≤ ⌈√X⌉₊` follows from `3 a² ≤ 4 a c - b²`. -/
+/-- A form lies in {lean}`boxForms X` exactly when $`0 < a`, $`|b| \le a \le c` and
+$`4 a c - b^2 < X`: the bound $`a \le \lceil\sqrt{X}\rceil_+` follows from $`3 a^2 \le 4 a c - b^2`.
+-/
 private theorem mem_boxForms {f : BinaryQuadraticForm ℤ} :
     f ∈ boxForms X ↔
       0 < f.a ∧ |f.b| ≤ f.a ∧ f.a ≤ f.c ∧ ((4 * f.a * f.c - f.b ^ 2 : ℤ) : ℝ) < X := by
@@ -186,7 +197,7 @@ private theorem mem_boxForms {f : BinaryQuadraticForm ℤ} :
     push_cast at hX ⊢
     linarith
 
-/-- The forms of `boxForms X` satisfying `q`, counted column by column. -/
+/-- The forms of {lean}`boxForms X` satisfying {lean}`q`, counted column by column. -/
 private theorem card_filter_boxForms (q : BinaryQuadraticForm ℤ → Prop) [DecidablePred q] :
     #((boxForms X).filter q) = ∑ i ∈ range ⌈√X⌉₊, ∑ b ∈ Icc (-((i + 1 : ℕ) : ℤ)) (i + 1 : ℕ),
       #((Ico ((i + 1 : ℕ) : ℤ) ⌈(X + (b : ℝ) ^ 2) / (4 * (i + 1 : ℕ))⌉).filter
@@ -211,8 +222,8 @@ private theorem card_filter_boxForms (q : BinaryQuadraticForm ℤ → Prop) [Dec
     simp only [BinaryQuadraticForm.mk.injEq] at h
     omega
 
-/-- The reduced forms of discriminant `-D`, over the `D < X`, are the reduced forms of
-`boxForms X`. -/
+/-- The reduced forms of discriminant $`-D`, over the $`D < X`, are the reduced forms of
+{lean}`boxForms X`. -/
 private theorem sum_card_reducedForms_eq_card_filter_boxForms :
     ∑ D ∈ range ⌈X⌉₊, #(reducedForms D) = #((boxForms X).filter IsReducedForm) := by
   have hD0 {D : ℕ} {f : BinaryQuadraticForm ℤ} (hf : f ∈ reducedForms D) : D ≠ 0 := by
@@ -241,8 +252,8 @@ private theorem sum_card_reducedForms_eq_card_filter_boxForms :
     have h' := (mem_reducedForms (hD0 hf')).1 hf'
     exact_mod_cast neg_inj.1 (h.1.symm.trans h'.1)
 
-/-- In a column `a`, `|b| ≤ a`, the forms `⟨a, b, c⟩` with `a ≤ c` that are not reduced are those
-with `b = -a`, and the form with `c = a` if `b < 0`. -/
+/-- In a column {name}`a`, $`|b| \le a`, the forms $`\langle a, b, c\rangle` with $`a \le c` that
+are not reduced are those with $`b = -a`, and the form with $`c = a` if $`b < 0`. -/
 private theorem card_filter_not_isReducedForm_le {a b : ℤ} (hb : |b| ≤ a) (y : ℝ) :
     #((Ico a ⌈y⌉).filter fun c ↦ ¬ IsReducedForm ⟨a, b, c⟩) ≤
       (if b = -a then #(Ico a ⌈y⌉) else 0) + 1 := by
@@ -259,8 +270,8 @@ private theorem card_filter_not_isReducedForm_le {a b : ℤ} (hb : |b| ≤ a) (y
     rcases abs_cases b with h₁ | h₁ <;> omega
   · exact absurd h'.symm hca
 
-/-- In the column `a = n`, at most `#[n, y(-n)) + 2 n + 1` forms `⟨n, b, c⟩`, `|b| ≤ n ≤ c < y(b)`,
-are not reduced. -/
+/-- In the column $`a = n`, at most $`\#[n, y(-n)) + 2 n + 1` forms $`\langle n, b, c\rangle`,
+$`|b| \le n \le c < y(b)`, are not reduced. -/
 private theorem sum_card_filter_not_isReducedForm_le (n : ℕ) (y : ℤ → ℝ) :
     ∑ b ∈ Icc (-(n : ℤ)) n, #((Ico (n : ℤ) ⌈y b⌉).filter fun c ↦ ¬ IsReducedForm ⟨n, b, c⟩) ≤
       #(Ico (n : ℤ) ⌈y (-n)⌉) + (2 * n + 1) :=
@@ -273,8 +284,8 @@ private theorem sum_card_filter_not_isReducedForm_le (n : ℕ) (y : ℤ → ℝ)
       congr 1
       omega
 
-/-- The reduced forms of `boxForms X` fall short of all its forms by at most
-`∑_{1 ≤ a ≤ ⌈√X⌉₊} (X / (4 a) + 2 a + 2)`. -/
+/-- The reduced forms of {lean}`boxForms X` fall short of all its forms by at most
+$`\sum_{1 \le a \le \lceil\sqrt{X}\rceil_+} (X / (4 a) + 2 a + 2)`. -/
 private theorem card_boxForms_sub_card_filter_isReducedForm_le (hX : 0 ≤ X) :
     (#(boxForms X) : ℝ) - #((boxForms X).filter IsReducedForm) ≤
       ∑ i ∈ range ⌈√X⌉₊, (X / (4 * (i + 1 : ℕ)) + 1 + (2 * (i + 1 : ℕ) + 1)) := by
@@ -298,9 +309,10 @@ private theorem card_boxForms_sub_card_filter_isReducedForm_le (hX : 0 ≤ X) :
   push_cast at h
   linarith
 
-/-- The number of forms in `boxForms X` is `∑_{a, |b| ≤ a} max ((X + b²) / (4 a) - a) 0`, the
-lengths of the ranges `[a, (X + b²) / (4 a))` of `c`, up to one for each pair `(a, b)`, so up to
-`∑_{1 ≤ a ≤ ⌈√X⌉₊} (2 a + 1)`. -/
+/-- The number of forms in {lean}`boxForms X` is
+$`\sum_{a, |b| \le a} \max ((X + b^2) / (4 a) - a) 0`, the lengths of the ranges
+$`[a, (X + b^2) / (4 a))` of {name}`c`, up to one for each pair $`(a, b)`, so up to
+$`\sum_{1 \le a \le \lceil\sqrt{X}\rceil_+} (2 a + 1)`. -/
 private theorem abs_card_boxForms_sub_le :
     |(#(boxForms X) : ℝ) - ∑ i ∈ range ⌈√X⌉₊, ∑ b ∈ Icc (-((i + 1 : ℕ) : ℤ)) (i + 1 : ℕ),
       max ((X + (b : ℝ) ^ 2) / (4 * (i + 1 : ℕ)) - (i + 1 : ℕ)) 0| ≤
@@ -317,8 +329,8 @@ private theorem abs_card_boxForms_sub_le :
     norm_cast
     omega
 
-/-- Substituting `t = 2 a u`: twice the integral over `[0, a]` of the length of the range of `c` is
-`∫₀^{1/2} max (X - 4 (1 - u²) a²) 0 du`. -/
+/-- Substituting $`t = 2 a u`: twice the integral over $`[0, a]` of the length of the range of
+{name}`c` is $`\int_0^{1/2} \max (X - 4 (1 - u^2) a^2) 0 \, du`. -/
 private theorem two_mul_integral_eq {a : ℝ} (ha : 0 < a) :
     2 * ∫ t in (0 : ℝ)..a, max ((X + t ^ 2) / (4 * a) - a) 0 =
       ∫ u in (0 : ℝ)..1 / 2, max (X - 4 * (1 - u ^ 2) * a ^ 2) 0 := by
@@ -336,9 +348,10 @@ private theorem two_mul_integral_eq {a : ℝ} (ha : 0 < a) :
   field_simp
   ring
 
-/-- Summing the columns `a ≤ ⌈√X⌉₊` under the integral: for each `u ∈ [0, 1/2]` the sum over `a` is
-`∫₀^∞ max (X - 4 (1 - u²) a²) 0 da = X^{3/2} / (3 √(1 - u²))` up to `X`, and
-`∫₀^{1/2} (1 - u²)^{-1/2} du = π / 6`. -/
+/-- Summing the columns $`a \le \lceil\sqrt{X}\rceil_+` under the integral: for each
+$`u \in [0, 1/2]` the sum over {name}`a` is
+$`\int_0^\infty \max (X - 4 (1 - u^2) a^2) 0 \, da = X^{3/2} / (3 \sqrt{1 - u^2})` up to {lean}`X`,
+and $`\int_0^{1/2} (1 - u^2)^{-1/2} \, du = \pi / 6`. -/
 private theorem abs_integral_sum_sub_le (hX : 0 ≤ X) :
     |(∫ u in (0 : ℝ)..1 / 2, ∑ i ∈ range ⌈√X⌉₊,
       max (X - 4 * (1 - u ^ 2) * ((i + 1 : ℕ) : ℝ) ^ 2) 0) - π / 18 * (X * √X)| ≤ X / 2 := by
@@ -369,7 +382,7 @@ end Box
 
 /-! ### The count -/
 
-/-- The accumulated errors are `O(X log X)`: at most `48 X log X` for `X ≥ 2`. -/
+/-- The accumulated errors are $`O(X \log X)`: at most $`48 X \log X` for $`X \ge 2`. -/
 private theorem error_le {X : ℝ} (hX : 2 ≤ X) :
     ∑ i ∈ range ⌈√X⌉₊, (X / (4 * (i + 1 : ℕ)) + 1 + (2 * (i + 1 : ℕ) + 1)) +
       ∑ i ∈ range ⌈√X⌉₊, (2 * (i + 1 : ℕ) + 1 : ℝ) + ∑ i ∈ range ⌈√X⌉₊, X / (2 * (i + 1 : ℕ)) +
@@ -411,9 +424,10 @@ private theorem error_le {X : ℝ} (hX : 2 ≤ X) :
     mul_le_mul_of_nonneg_left (by linarith) (by positivity)
   nlinarith [mul_le_mul_of_nonneg_left hlog hX0.le]
 
-/-- **Mertens' count of reduced forms**: the reduced positive definite integral binary quadratic
-forms `a x² + b x y + c y²` of discriminant `-D`, over the `0 < D < X`, number
-`(π / 18) X^{3/2} + O(X log X)`; explicitly, the error is at most `48 X log X` for `X ≥ 2`. -/
+/-- *Mertens' count of reduced forms*: the reduced positive definite integral binary quadratic forms
+$`a x^2 + b x y + c y^2` of discriminant $`-D`, over the $`0 < D < X`, number
+$`(\pi / 18) X^{3/2} + O(X \log X)`; explicitly, the error is at most $`48 X \log X` for $`X \ge 2`.
+-/
 theorem abs_sum_card_reducedForms_sub_le {X : ℝ} (hX : 2 ≤ X) :
     |((∑ D ∈ range ⌈X⌉₊, #(reducedForms D) : ℕ) : ℝ) - π / 18 * X ^ (3 / 2 : ℝ)| ≤
       48 * X * log X := by
@@ -439,10 +453,11 @@ theorem abs_sum_card_reducedForms_sub_le {X : ℝ} (hX : 2 ≤ X) :
   rw [abs_le] at h2 h3 h4 ⊢
   constructor <;> linarith
 
-/-- **Mertens' count of classes of positive definite forms**: the number of `SL(2, ℤ)`-classes of
-positive definite integral binary quadratic forms of discriminant `-D`, summed over the `0 < D < X`,
-is `(π / 18) X^{3/2} + O(X log X)`; explicitly, the error is at most `48 X log X` for `X ≥ 2`.
-Every class is counted once, primitive or not, and with no stabiliser weight. -/
+/-- *Mertens' count of classes of positive definite forms*: the number of
+$`\operatorname{SL}(2, \mathbb{Z})`-classes of positive definite integral binary quadratic forms of
+discriminant $`-D`, summed over the $`0 < D < X`, is $`(\pi / 18) X^{3/2} + O(X \log X)`;
+explicitly, the error is at most $`48 X \log X` for $`X \ge 2`. Every class is counted once,
+primitive or not, and with no stabiliser weight. -/
 theorem abs_finsum_nat_card_orbitRel_quotient_posDef_sub_le {X : ℝ} (hX : 2 ≤ X) :
     |(∑ᶠ D : ℕ+, if (D : ℝ) < X then
         (Nat.card (orbitRel.Quotient SL(2, ℤ) (posDef (D : ℕ))) : ℝ) else 0) -

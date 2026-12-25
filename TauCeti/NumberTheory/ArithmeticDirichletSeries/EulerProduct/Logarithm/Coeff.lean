@@ -8,26 +8,30 @@ module
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Data
 public import TauCeti.RingTheory.PowerSeries.Log.Basic
 import Mathlib.RingTheory.PowerSeries.WellKnown
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal logarithmic-derivative coefficients of an ideal Euler product
 
-An `EulerProductData K` has at every height-one prime `P` a canonical local power series
+An {name}`TauCeti.EulerProductData` over $`K` has at every height-one prime $`P` a canonical local
+power series
 
-`F_P(X) = ∑ e, D(P ^ e) X ^ e`.
+$`F_P(X) = \sum_e D(P^e) X^e`.
 
-Its formal logarithm `log F_P` packages the general prime-power logarithmic expansion, including
+Its formal logarithm $`\log F_P` packages the general prime-power logarithmic expansion, including
 coefficient systems whose values at higher prime powers are independent. The series
 
-`X * F_P'(X) / F_P(X)`
+$`X \cdot F_P'(X) / F_P(X)`
 
 then packages the local coefficients of the negative analytic logarithmic derivative: after
-substituting `X = N(P) ^ (-s)`, its coefficient in degree `e` is multiplied by `log N(P)`.
+substituting $`X = N(P)^{-s}`, its coefficient in degree $`e` is multiplied by $`\log N(P)`.
 
-The identity `(X F_P'/F_P) F_P = X F_P'` gives a finite recurrence for every coefficient. In
+The identity $`(X F_P'/F_P) F_P = X F_P'` gives a finite recurrence for every coefficient. In
 degrees one and two the coefficients are respectively
-`D(P)` and `2 D(P ^ 2) - D(P) ^ 2`. For completely multiplicative degree-one data this reduces to
-the familiar geometric family `χ(P) ^ e`, so the general construction agrees with the existing
+$`D(P)` and $`2 D(P^2) - D(P)^2`. For completely multiplicative degree-one data this reduces to
+the familiar geometric family $`\chi(P)^e`, so the general construction agrees with the existing
 prime-power logarithmic derivative rather than defining a parallel specialization.
 
 These are formal identities: evaluating the logarithm series and differentiating it termwise are
@@ -35,20 +39,20 @@ separate analytic questions requiring convergence hypotheses.
 
 ## Main definitions
 
-* `TauCeti.EulerProductData.localLogSeries`: the formal logarithm of a local Euler factor.
-* `TauCeti.EulerProductData.localLogDerivSeries`: the series `X F_P'/F_P`.
+* {forward}`TauCeti.EulerProductData.localLogSeries`: the formal logarithm of a local Euler factor.
+* {forward}`TauCeti.EulerProductData.localLogDerivSeries`: the series $`X F_P'/F_P`.
 
 ## Main results
 
-* `TauCeti.EulerProductData.sum_antidiagonal_coeff_localLogDerivSeries_eq`: the coefficient
+* {forward}`TauCeti.EulerProductData.sum_antidiagonal_coeff_localLogDerivSeries_eq`: the coefficient
   recurrence determining the local logarithmic derivative.
-* `TauCeti.EulerProductData.coeff_localLogDerivSeries_ofMultiplicativeIdealWeight`: the
+* {forward}`TauCeti.EulerProductData.coeff_localLogDerivSeries_ofMultiplicativeIdealWeight`: the
   specialization to completely multiplicative weights.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII.
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapter I.2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapter I.2.
 -/
 
 public section
@@ -62,9 +66,9 @@ namespace EulerProductData
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The formal logarithm of the local power series of `D` at `P`. Its constant coefficient is
-zero because coprime multiplicativity fixes the constant coefficient of the local series to be
-one. -/
+/-- The formal logarithm of the local power series of {lean}`D` at {lean}`P`. Its constant
+coefficient is zero because coprime multiplicativity fixes the constant coefficient of the local
+series to be one. -/
 noncomputable def localLogSeries (D : EulerProductData K)
     (P : HeightOneSpectrum (𝓞 K)) : PowerSeries ℂ :=
   PowerSeries.logOf (D.localPowerSeries P)
@@ -75,15 +79,15 @@ theorem localLogSeries_def (D : EulerProductData K)
     D.localLogSeries P = PowerSeries.logOf (D.localPowerSeries P) := by
   rw [localLogSeries]
 
-/-- The local **formal logarithmic-derivative series** `X F_P'(X) / F_P(X)`. The factor `X`
-aligns degree `e` with the prime power `P ^ e`; after substituting `X = N(P) ^ (-s)`, these are
+/-- The local *formal logarithmic-derivative series* $`X F_P'(X) / F_P(X)`. The factor $`X`
+aligns degree $`e` with the prime power $`P^e`; after substituting $`X = N(P)^{-s}`, these are
 the coefficients of the negative analytic logarithmic derivative before multiplication by
-`log N(P)`. -/
+$`\log N(P)`. -/
 noncomputable def localLogDerivSeries (D : EulerProductData K)
     (P : HeightOneSpectrum (𝓞 K)) : PowerSeries ℂ :=
   PowerSeries.X * PowerSeries.logDeriv (D.localPowerSeries P)
 
-/-- The local logarithmic-derivative series is `X` times the formal logarithmic derivative of
+/-- The local logarithmic-derivative series is $`X` times the formal logarithmic derivative of
 the local power series. -/
 theorem localLogDerivSeries_def (D : EulerProductData K)
     (P : HeightOneSpectrum (𝓞 K)) :
@@ -105,8 +109,8 @@ theorem coeff_zero_localLogDerivSeries (D : EulerProductData K)
     PowerSeries.coeff 0 (D.localLogDerivSeries P) = 0 := by
   simp [localLogDerivSeries]
 
-/-- The coefficient in positive degree of `X (log F_P)'` is the degree times the corresponding
-coefficient of `log F_P`. -/
+/-- The coefficient in positive degree of $`X(\log F_P)'` is the degree times the corresponding
+coefficient of $`\log F_P`. -/
 theorem coeff_succ_localLogDerivSeries (D : EulerProductData K)
     (P : HeightOneSpectrum (𝓞 K)) (n : ℕ) :
     PowerSeries.coeff (n + 1) (D.localLogDerivSeries P) =
@@ -116,7 +120,7 @@ theorem coeff_succ_localLogDerivSeries (D : EulerProductData K)
   ring
 
 /-- The local logarithmic derivative is characterized by
-`(X F_P'/F_P) * F_P = X F_P'`. -/
+$`(X(F_P)'/F_P) \cdot F_P = X(F_P)'`. -/
 theorem localLogDerivSeries_mul_localPowerSeries (D : EulerProductData K)
     (P : HeightOneSpectrum (𝓞 K)) :
     D.localLogDerivSeries P * D.localPowerSeries P =
@@ -124,13 +128,13 @@ theorem localLogDerivSeries_mul_localPowerSeries (D : EulerProductData K)
   rw [localLogDerivSeries, mul_assoc,
     PowerSeries.logDeriv_mul _ (D.constantCoeff_localPowerSeries P)]
 
-/-- **The local logarithmic-derivative recurrence.** If `b e` is the coefficient of
-`X F_P'/F_P` in degree `e`, then
+/-- *The local logarithmic-derivative recurrence.* If $`b(e)` is the coefficient of
+$`X F_P'/F_P` in degree $`e`, then
 
-`sum_(i+j=n) b i * D(P ^ j) = n * D(P ^ n)`.
+$`\sum_{i+j=n} b(i) \cdot D(P^j) = n \cdot D(P^n)`.
 
-Because `b 0 = 0` and `D(P ^ 0) = 1`, this determines `b n` from the preceding coefficients and
-the prime-power data through degree `n`. -/
+Because $`b(0) = 0` and $`D(P^0) = 1`, this determines $`b(n)` from the preceding coefficients and
+the prime-power data through degree {lean}`n`. -/
 theorem sum_antidiagonal_coeff_localLogDerivSeries_eq (D : EulerProductData K)
     (P : HeightOneSpectrum (𝓞 K)) (n : ℕ) :
     ∑ ij ∈ Finset.antidiagonal n,
@@ -147,7 +151,7 @@ theorem sum_antidiagonal_coeff_localLogDerivSeries_eq (D : EulerProductData K)
       simpa [Nat.cast_add, Nat.cast_one, mul_comm] using h
 
 /-- The Cauchy-product terms of the local logarithmic-derivative series against the local Euler
-factor collapse to `n * D(P ^ n) * x ^ n`. -/
+factor collapse to $`n \cdot D(P^n) \cdot x^n`. -/
 theorem sum_antidiagonal_mul_pow_localLogDerivSeries (D : EulerProductData K)
     (P : HeightOneSpectrum (𝓞 K)) (x : ℂ) (n : ℕ) :
     ∑ ij ∈ Finset.antidiagonal n,
@@ -166,7 +170,7 @@ theorem sum_antidiagonal_mul_pow_localLogDerivSeries (D : EulerProductData K)
     _ = (n : ℂ) * D (P.primeIdealPow n) * x ^ n := by
       rw [D.sum_antidiagonal_coeff_localLogDerivSeries_eq P n]
 
-/-- The first local logarithmic-derivative coefficient is the coefficient at `P`. -/
+/-- The first local logarithmic-derivative coefficient is the coefficient at {lean}`P`. -/
 @[simp]
 theorem coeff_one_localLogDerivSeries (D : EulerProductData K)
     (P : HeightOneSpectrum (𝓞 K)) :
@@ -176,7 +180,7 @@ theorem coeff_one_localLogDerivSeries (D : EulerProductData K)
   simpa using h
 
 /-- The second local logarithmic-derivative coefficient records the first genuinely independent
-prime-power datum: it is `2 D(P ^ 2) - D(P) ^ 2`. -/
+prime-power datum: it is $`2 D(P^2) - D(P)^2`. -/
 @[simp]
 theorem coeff_two_localLogDerivSeries (D : EulerProductData K)
     (P : HeightOneSpectrum (𝓞 K)) :
@@ -187,7 +191,7 @@ theorem coeff_two_localLogDerivSeries (D : EulerProductData K)
   linear_combination h
 
 /-- The local power series of completely multiplicative data is the geometric series with
-degree-`n` coefficient `χ(P) ^ n`. -/
+degree-$`n` coefficient $`\chi(P)^n`. -/
 theorem localPowerSeries_ofMultiplicativeIdealWeight (χ : MultiplicativeIdealWeight K)
     (P : HeightOneSpectrum (𝓞 K)) :
     (ofMultiplicativeIdealWeight χ).localPowerSeries P =
@@ -202,7 +206,7 @@ theorem localPowerSeries_ofMultiplicativeIdealWeight (χ : MultiplicativeIdealWe
   simp
 
 /-- For completely multiplicative data, the local formal logarithmic derivative is the geometric
-family `X * χ(P) * F_P(X)`. -/
+family $`X \cdot \chi(P) \cdot F_P(X)`. -/
 theorem localLogDerivSeries_ofMultiplicativeIdealWeight
     (χ : MultiplicativeIdealWeight K) (P : HeightOneSpectrum (𝓞 K)) :
     (ofMultiplicativeIdealWeight χ).localLogDerivSeries P =
@@ -240,8 +244,8 @@ theorem localLogDerivSeries_ofMultiplicativeIdealWeight
   rw [hderiv]
   ring
 
-/-- The degree-`n` local logarithmic-derivative coefficient of a completely multiplicative
-weight is `χ(P) ^ n` for `n > 0`, and zero in degree zero. -/
+/-- The degree-{lean}`n` local logarithmic-derivative coefficient of a completely multiplicative
+weight is $`\chi(P)^n` for $`n > 0`, and zero in degree zero. -/
 @[simp]
 theorem coeff_localLogDerivSeries_ofMultiplicativeIdealWeight
     (χ : MultiplicativeIdealWeight K) (P : HeightOneSpectrum (𝓞 K)) (n : ℕ) :

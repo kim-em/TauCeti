@@ -9,16 +9,18 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import TauCeti.RepresentationTheory.LinearCharacter.QuadraticCoset
 
+set_option doc.verso true
+
 /-!
 # Averaging the main term of a Frobenius-restricted Riesz sum
 
 When a prime sum is restricted to the complement of an index-two subgroup, the Fourier
 expansion of its main term keeps only the trivial and quadratic characters. The cap at a
-place changes the sampling scale to `a / w`; multiplying back by `w` leaves the dependence
-on the caps only through the mean of `log w` over the places.
+place changes the sampling scale to $`a / w`; multiplying back by $`w` leaves the dependence
+on the caps only through the mean of $`\log w` over the places.
 
-The arithmetic application and normalization are from Levent Alpöge's `Deduction.ch_balance`
-(<https://github.com/leanprover-community/riemann-hypothesis>).
+The arithmetic application and normalization are from Levent Alpöge's auxiliary lemma on character
+balance ({url}`https://github.com/leanprover-community/riemann-hypothesis`).
 -/
 
 public section
@@ -27,10 +29,10 @@ open scoped BigOperators ComplexConjugate
 
 namespace MonoidHom
 
-/-- In the main-term correction for a Frobenius-restricted first Riesz sum, the constants `d χ`
-for nontrivial characters cancel except for `d q`, which enters with a positive sign. The
-principal constant is `b` (arithmetically `1 + γ`). Multiplication by `c` and `τ` matches the
-caps off the kernel with those on the kernel. -/
+/-- In the main-term correction for a Frobenius-restricted first Riesz sum, the constants $`d \chi`
+for nontrivial characters cancel except for {lean}`d q`, which enters with a positive sign. The
+principal constant is {lean}`b` (arithmetically $`1 + \gamma`). Multiplication by {lean}`c` and
+{lean}`τ` matches the caps off the kernel with those on the kernel. -/
 theorem expect_filter_apply_ne_one_mul_log_div_sub_sum_conj_mul_eq {G : Type*} [Group G] [Fintype G]
     (q : G →* ℂˣ) [DecidablePred fun g ↦ q g ≠ 1] [DecidablePred fun h ↦ q h = 1]
     (hq : q * q = 1) {c τ : G} (hc : (q c : ℂ) = -1) (hτ : q τ = 1)

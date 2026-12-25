@@ -10,18 +10,21 @@ import TauCeti.NumberTheory.Chebyshev.LinnikError
 import TauCeti.NumberTheory.LFunctions.Zeros.Counting.Linnik
 import TauCeti.NumberTheory.LSeries.Quadratic.RealZero
 import TauCeti.NumberTheory.PrimeFactors.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # From primitive explicit formulas to relative Chebyshev errors
 
 In the power range of Linnik's theorem, one must bound the error relative to the main
-term *with* the exceptional-zero correction, even when that correction nearly cancels
+term _with_ the exceptional-zero correction, even when that correction nearly cancels
 it. Average the primitive-character error bounds using orthogonality. The ordinary
 Perron errors are averaged, but the high zeros are counted collectively so that their
 log-free density bound is used without a loss by the number of characters.
 
 For this use of zero density and repulsion see Iwaniec–Kowalski, *Analytic Number
-Theory*, Chapter 18, and Gallagher, *A large sieve density estimate near σ = 1*,
+Theory*, Chapter 18, and Gallagher, _A large sieve density estimate near σ = 1_,
 Invent. Math. 11 (1970), 329–339, §4.
 -/
 
@@ -143,11 +146,11 @@ private theorem add_le_relative_of_perron_and_high_zero_bounds {q x c K P D B Z 
 
 open Classical in
 /-- Assemble a relative Chebyshev estimate from primitive-character explicit-formula bounds.
-`S χ` lists the retained high zeros for the primitive source of `χ`, and `m` gives their
-multiplicities. Their gap and cumulative count are hypotheses; the error bound for each
-individual character need only include the lower-order Perron terms and the weighted sum
-from `S χ`. If `β` is present, it is a real zero of the nonprincipal quadratic character `χ₁`
-and is omitted from the high-zero lists used to bound those errors. Taking `β = none` gives
+$`S \chi` lists the retained high zeros for the primitive source of $`\chi`, and $`m` gives their
+multiplicities. Their gap and cumulative count are hypotheses; the error bound for each individual
+character need only include the lower-order Perron terms and the weighted sum from $`S \chi`. If
+$`\beta` is present, it is a real zero of the nonprincipal quadratic character $`\chi_1` and is
+omitted from the high-zero lists used to bound those errors. Taking {forward_lean}`β = none` gives
 the estimate without an exceptional term. -/
 theorem exists_abs_psiAP_sub_exceptional_le_of_primitive_errors
     {A κ c C K : ℝ} (hκ : 0 < κ) (hc : 0 < c) :

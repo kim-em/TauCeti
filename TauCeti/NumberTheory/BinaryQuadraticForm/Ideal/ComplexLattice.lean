@@ -9,62 +9,88 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.Quadratic
 public import TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.Change
 public import TauCeti.NumberTheory.BinaryQuadraticForm.Root
 public import TauCeti.NumberTheory.QuadraticOrder.ComplexEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex submodules and lattices attached to binary quadratic forms
 
-For an integral binary quadratic form `f = (a, b, c)` of nonpositive discriminant `D ≤ 0`,
-`QuadraticAlgebra.complexEmbedding` maps `(-b + ω) / 2` to `(-b + √(-D) · i) / 2` and sends the
-order module `f.orderIdeal D` to the `ℤ`-submodule
-`f.complexOrderIdeal D = a ℤ + ((-b + √(-D) · i) / 2) ℤ ⊆ ℂ` (`equivComplexOrderIdeal` for `D < 0`),
-on which `complexOrder D` acts by multiplication (`complexOrder_le_leftOrder_complexOrderIdeal`).
+For an integral binary quadratic form $`f = (a, b, c)` of nonpositive discriminant $`D \le 0`,
+{name}`QuadraticAlgebra.complexEmbedding` maps $`(-b + \omega) / 2` to
+$`(-b + \sqrt{-D} \cdot i) / 2` and sends the order module
+{name}`TauCeti.BinaryQuadraticForm.orderIdeal` of $`f` and $`D` to the $`\mathbb{Z}`-submodule
+$`\operatorname{complexOrderIdeal}(f, D) = a \mathbb{Z} + ((-b + \sqrt{-D} \cdot i) / 2) \mathbb{Z} \subseteq \mathbb{C}`
+({forward (full := TauCeti.BinaryQuadraticForm.equivComplexOrderIdeal)}`equivComplexOrderIdeal` for
+$`D < 0`), on which $`\operatorname{complexOrder}(D)` acts by multiplication
+({forward (full := TauCeti.BinaryQuadraticForm.complexOrder_le_leftOrder_complexOrderIdeal)}`complexOrder_le_leftOrder_complexOrderIdeal`).
 
-When `f ∈ posDef n` (`n > 0`, `D = -n`), the embedded generator equals `a · root f`
-(`complexEmbedding_idealGenerator_posDef`), so `f.complexOrderIdeal (-n)` is the lattice of
-`a • (root f).periodPair` (`complexOrderIdeal_eq_lattice_smul_periodPair_root`), and
-`(ℤ · root f + ℤ).leftOrder` equals `complexOrder f.primPart.discrim`
-(`leftOrder_lattice_periodPair_root_eq_complexOrder_discrim_primPart`), giving primitivity and CM
-upper-half-plane characterizations (`leftOrder_lattice_periodPair_eq_complexOrder_iff`) as well as
-`(f.complexOrderIdeal D).leftOrder = complexOrder f.primPart.discrim` and
-`(f.complexOrderIdeal D).leftOrder = complexOrder D ↔ f.IsPrimitive` for any integral form `f` of
-negative discriminant `D < 0` (`leftOrder_complexOrderIdeal_eq_complexOrder_discrim_primPart`,
-`leftOrder_complexOrderIdeal_eq_complexOrder_iff_isPrimitive`).
-Under `γ ∈ SL(2, ℤ)`, `f.idealChangeFactor (-n) γ` embeds to `conj (denom γ (root f))`
-(`complexEmbedding_idealChangeFactor_posDef`), giving `SL(2, ℤ)`-equivariance
-(`complexOrderIdeal_smul`, `complexOrderIdeal_smul_posDef`).
+When $`f \in \operatorname{posDef}(n)` ($`n > 0`, $`D = -n`), the embedded generator equals
+$`a \cdot \operatorname{root}(f)`
+({forward (full := TauCeti.BinaryQuadraticForm.complexEmbedding_idealGenerator_posDef)}`complexEmbedding_idealGenerator_posDef`),
+so $`\operatorname{complexOrderIdeal}(f, -n)` is the lattice of
+$`a \bullet \operatorname{periodPair}(\operatorname{root}(f))`
+({forward (full := TauCeti.BinaryQuadraticForm.complexOrderIdeal_eq_lattice_smul_periodPair_root)}`complexOrderIdeal_eq_lattice_smul_periodPair_root`),
+and $`\operatorname{leftOrder}(\mathbb{Z} \cdot \operatorname{root}(f) + \mathbb{Z})` equals
+$`\operatorname{complexOrder}(\operatorname{discrim}(\operatorname{primPart}(f)))`
+({forward (full := TauCeti.BinaryQuadraticForm.leftOrder_lattice_periodPair_root_eq_complexOrder_discrim_primPart)}`leftOrder_lattice_periodPair_root_eq_complexOrder_discrim_primPart`),
+giving primitivity and CM upper-half-plane characterizations
+({forward (full := TauCeti.BinaryQuadraticForm.leftOrder_lattice_periodPair_eq_complexOrder_iff)}`leftOrder_lattice_periodPair_eq_complexOrder_iff`)
+as well as
+$`\operatorname{leftOrder}(\operatorname{complexOrderIdeal}(f, D)) = \operatorname{complexOrder}(\operatorname{discrim}(\operatorname{primPart}(f)))`
+and
+$`\operatorname{leftOrder}(\operatorname{complexOrderIdeal}(f, D)) = \operatorname{complexOrder}(D) \iff \operatorname{IsPrimitive}(f)`
+for any integral form $`f` of negative discriminant $`D < 0`
+({forward (full := TauCeti.BinaryQuadraticForm.leftOrder_complexOrderIdeal_eq_complexOrder_discrim_primPart)}`leftOrder_complexOrderIdeal_eq_complexOrder_discrim_primPart`,
+{forward (full := TauCeti.BinaryQuadraticForm.leftOrder_complexOrderIdeal_eq_complexOrder_iff_isPrimitive)}`leftOrder_complexOrderIdeal_eq_complexOrder_iff_isPrimitive`).
+Under $`\gamma \in \operatorname{SL}(2, \mathbb{Z})`,
+$`\operatorname{idealChangeFactor}(f, -n, \gamma)` embeds to
+$`\operatorname{conj}(\operatorname{denom}(\gamma, \operatorname{root}(f)))`
+({forward (full := TauCeti.BinaryQuadraticForm.complexEmbedding_idealChangeFactor_posDef)}`complexEmbedding_idealChangeFactor_posDef`),
+giving $`\operatorname{SL}(2, \mathbb{Z})`-equivariance
+({forward (full := TauCeti.BinaryQuadraticForm.complexOrderIdeal_smul)}`complexOrderIdeal_smul`,
+{forward (full := TauCeti.BinaryQuadraticForm.complexOrderIdeal_smul_posDef)}`complexOrderIdeal_smul_posDef`).
 
 ## Main definitions
 
-* `TauCeti.BinaryQuadraticForm.complexOrderIdeal`: the `ℤ`-submodule
-  `a ℤ + ((-b + √(-D) · i) / 2) ℤ ⊆ ℂ` attached to a form `f` of discriminant `D ≤ 0`.
-* `TauCeti.BinaryQuadraticForm.equivComplexOrderIdeal`: `f.orderIdeal D hf ≃ₗ[ℤ]
-  f.complexOrderIdeal D hD0.le hf` for `D < 0`.
+* {forward}`TauCeti.BinaryQuadraticForm.complexOrderIdeal`: the $`\mathbb{Z}`-submodule
+  $`a \mathbb{Z} + ((-b + \sqrt{-D} \cdot i) / 2) \mathbb{Z} \subseteq \mathbb{C}` attached to a
+  form $`f` of discriminant $`D \le 0`.
+* {forward}`TauCeti.BinaryQuadraticForm.equivComplexOrderIdeal`: a $`\mathbb{Z}`-linear equivalence
+  between $`\operatorname{orderIdeal}(f, D)` and $`\operatorname{complexOrderIdeal}(f, D)` for
+  $`D < 0`.
 
 ## Main results
 
-* `TauCeti.BinaryQuadraticForm.complexOrder_le_leftOrder_complexOrderIdeal`: `complexOrder D` is
-  contained in `(f.complexOrderIdeal D).leftOrder`.
-* `TauCeti.BinaryQuadraticForm.complexOrderIdeal_smul`,
-  `TauCeti.BinaryQuadraticForm.complexOrderIdeal_smul_posDef`: `SL(2, ℤ)`-equivariance of
-  `complexOrderIdeal`.
-* `TauCeti.BinaryQuadraticForm.complexOrderIdeal_eq_lattice_smul_periodPair_root`: for
-  `f : posDef n`, `f.1.complexOrderIdeal (-n)` equals `(a • (root f).periodPair).lattice`.
-* `TauCeti.BinaryQuadraticForm.leftOrder_lattice_periodPair_root_eq_complexOrder_discrim_primPart`,
-  `TauCeti.BinaryQuadraticForm.leftOrder_complexOrderIdeal_eq_complexOrder_discrim_primPart`,
-  `TauCeti.BinaryQuadraticForm.leftOrder_lattice_periodPair_root_eq_complexOrder_iff_isPrimitive`,
-  `TauCeti.BinaryQuadraticForm.leftOrder_lattice_periodPair_eq_complexOrder_iff`,
-  `TauCeti.BinaryQuadraticForm.leftOrder_complexOrderIdeal_eq_complexOrder_iff_isPrimitive`:
-  exact multiplier orders of form roots, CM upper-half-plane points, and `complexOrderIdeal`.
-* `TauCeti.BinaryQuadraticForm.exists_root_eq_of_leftOrder_lattice_periodPair_ne_bot`: a point
-  `τ` whose lattice `ℤ τ + ℤ` has a nontrivial multiplier order is the root of a primitive positive
-  definite form, whose discriminant gives the multiplier order.
-* `TauCeti.BinaryQuadraticForm.complexEmbedding_idealChangeFactor_posDef`: for `f : posDef n` and
-  `γ : SL(2, ℤ)`, `f.1.idealChangeFactor (-n) γ` embeds to `conj (denom γ (root f))`.
+* {forward}`TauCeti.BinaryQuadraticForm.complexOrder_le_leftOrder_complexOrderIdeal`:
+  $`\operatorname{complexOrder}(D)` is contained in
+  $`\operatorname{leftOrder}(\operatorname{complexOrderIdeal}(f, D))`.
+* {forward}`TauCeti.BinaryQuadraticForm.complexOrderIdeal_smul`,
+  {forward}`TauCeti.BinaryQuadraticForm.complexOrderIdeal_smul_posDef`:
+  $`\operatorname{SL}(2, \mathbb{Z})`-equivariance of
+  {forward (full := TauCeti.BinaryQuadraticForm.complexOrderIdeal)}`complexOrderIdeal`.
+* {forward}`TauCeti.BinaryQuadraticForm.complexOrderIdeal_eq_lattice_smul_periodPair_root`: for
+  $`f : \operatorname{posDef}(n)`, $`\operatorname{complexOrderIdeal}(f, -n)` equals
+  $`\operatorname{lattice}(a \bullet \operatorname{periodPair}(\operatorname{root}(f)))`.
+* {forward}`TauCeti.BinaryQuadraticForm.leftOrder_lattice_periodPair_root_eq_complexOrder_discrim_primPart`,
+  {forward}`TauCeti.BinaryQuadraticForm.leftOrder_complexOrderIdeal_eq_complexOrder_discrim_primPart`,
+  {forward}`TauCeti.BinaryQuadraticForm.leftOrder_lattice_periodPair_root_eq_complexOrder_iff_isPrimitive`,
+  {forward}`TauCeti.BinaryQuadraticForm.leftOrder_lattice_periodPair_eq_complexOrder_iff`,
+  {forward}`TauCeti.BinaryQuadraticForm.leftOrder_complexOrderIdeal_eq_complexOrder_iff_isPrimitive`:
+  exact multiplier orders of form roots, CM upper-half-plane points, and
+  {forward (full := TauCeti.BinaryQuadraticForm.complexOrderIdeal)}`complexOrderIdeal`.
+* {forward}`TauCeti.BinaryQuadraticForm.exists_root_eq_of_leftOrder_lattice_periodPair_ne_bot`: a
+  point $`\tau` whose lattice $`\mathbb{Z} \tau + \mathbb{Z}` has a nontrivial multiplier order is
+  the root of a primitive positive definite form, whose discriminant gives the multiplier order.
+* {forward}`TauCeti.BinaryQuadraticForm.complexEmbedding_idealChangeFactor_posDef`: for
+  $`f : \operatorname{posDef}(n)` and $`\gamma : \operatorname{SL}(2, \mathbb{Z})`,
+  $`\operatorname{idealChangeFactor}(f, -n, \gamma)` embeds to
+  $`\operatorname{conj}(\operatorname{denom}(\gamma, \operatorname{root}(f)))`.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7, Theorem 7.7, and §10–11.
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, Chapter II, §1.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7, Theorem 7.7, and §10–11.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, Chapter II, §1.
 -/
 
 public noncomputable section
@@ -77,22 +103,24 @@ namespace TauCeti.BinaryQuadraticForm
 
 section NonposDiscrim
 
-/-- Under `QuadraticAlgebra.complexEmbedding`, `f.idealGenerator D = (-b + ω) / 2` maps to
-`(-b + √(-D) · i) / 2`. -/
+/-- Under {name}`QuadraticAlgebra.complexEmbedding`,
+$`\operatorname{idealGenerator}(f, D) = (-b + \omega) / 2` maps to $`(-b + \sqrt{-D} \cdot i) / 2`.
+-/
 @[simp] theorem complexEmbedding_idealGenerator (f : BinaryQuadraticForm ℤ) {D : ℤ}
     (ha : (D : ℚ) ≤ 0) :
     complexEmbedding ha (f.idealGenerator D) = (-(f.b : ℂ) + (√(-(D : ℝ)) : ℂ) * I) / 2 := by
   rw [complexEmbedding_apply, idealGenerator_re, idealGenerator_im]; push_cast; ring
 
-/-- **The complex `ℤ`-submodule attached to a binary quadratic form** of discriminant `D ≤ 0`: the
-image of the form module `f.orderIdeal D` in `ℂ` under `QuadraticAlgebra.complexEmbedding` (a
-lattice in `ℂ` when `f` is positive definite, `D < 0`). -/
+/-- *The complex $`\mathbb{Z}`-submodule attached to a binary quadratic form* of discriminant
+$`D \le 0`: the image of the form module {lean}`f.orderIdeal D` in $`\mathbb{C}` under
+{name}`QuadraticAlgebra.complexEmbedding` (a lattice in $`\mathbb{C}` when {lean}`f` is positive
+definite, $`D < 0`). -/
 def complexOrderIdeal (f : BinaryQuadraticForm ℤ) (D : ℤ) (hD0 : D ≤ 0)
     (hf : f.discrim = D) : Submodule ℤ ℂ :=
   ((f.orderIdeal D hf).restrictScalars ℤ).map
     ((complexEmbedding (Int.cast_nonpos.mpr hD0)).restrictScalars ℤ).toLinearMap
 
-/-- Definitional expansion of `complexOrderIdeal`. -/
+/-- Definitional expansion of {name}`complexOrderIdeal`. -/
 theorem complexOrderIdeal_def (f : BinaryQuadraticForm ℤ) (D : ℤ) (hD0 : D ≤ 0)
     (hf : f.discrim = D) :
     f.complexOrderIdeal D hD0 hf =
@@ -100,7 +128,8 @@ theorem complexOrderIdeal_def (f : BinaryQuadraticForm ℤ) (D : ℤ) (hD0 : D �
         ((complexEmbedding (Int.cast_nonpos.mpr hD0)).restrictScalars ℤ).toLinearMap :=
   (rfl)
 
-/-- `f.complexOrderIdeal D` is the `ℤ`-span of `f.a` and `(-f.b + √(-D) · i) / 2`. -/
+/-- {lean}`f.complexOrderIdeal D` is the $`\mathbb{Z}`-span of {lean}`f.a` and
+$`(-b + \sqrt{-D} \cdot i) / 2`. -/
 theorem complexOrderIdeal_eq_span (f : BinaryQuadraticForm ℤ) (D : ℤ) (hD0 : D ≤ 0)
     (hf : f.discrim = D) :
     f.complexOrderIdeal D hD0 hf =
@@ -108,27 +137,30 @@ theorem complexOrderIdeal_eq_span (f : BinaryQuadraticForm ℤ) (D : ℤ) (hD0 :
   rw [complexOrderIdeal_def, orderIdeal_restrictScalars, Submodule.map_span]
   congr 1; simp [Set.image_insert_eq]
 
-/-- Membership in `f.complexOrderIdeal D` is an integral combination of `f.a` and
-`(-f.b + √(-D) · i) / 2`. -/
+/-- Membership in {lean}`f.complexOrderIdeal D` is an integral combination of {lean}`f.a` and
+$`(-b + \sqrt{-D} \cdot i) / 2`. -/
 theorem mem_complexOrderIdeal_iff (f : BinaryQuadraticForm ℤ) (D : ℤ) (hD0 : D ≤ 0)
     (hf : f.discrim = D) {z : ℂ} :
     z ∈ f.complexOrderIdeal D hD0 hf ↔
       ∃ m k : ℤ, (m : ℂ) * f.a + k * ((-(f.b : ℂ) + (√(-(D : ℝ)) : ℂ) * I) / 2) = z := by
   rw [complexOrderIdeal_eq_span, Submodule.mem_span_pair]; simp only [zsmul_eq_mul]
 
-/-- The leading coefficient `f.a` belongs to `f.complexOrderIdeal D`. -/
+/-- The leading coefficient {lean}`f.a` belongs to {lean}`f.complexOrderIdeal D`. -/
 @[simp] theorem a_mem_complexOrderIdeal (f : BinaryQuadraticForm ℤ) (D : ℤ) (hD0 : D ≤ 0)
     (hf : f.discrim = D) : (f.a : ℂ) ∈ f.complexOrderIdeal D hD0 hf :=
   (mem_complexOrderIdeal_iff f D hD0 hf).mpr ⟨1, 0, by simp⟩
 
-/-- The embedded second generator `(-f.b + √(-D) · i) / 2` belongs to `f.complexOrderIdeal D`. -/
+/-- The embedded second generator $`(-b + \sqrt{-D} \cdot i) / 2` belongs to
+{lean}`f.complexOrderIdeal D`.
+-/
 @[simp] theorem neg_b_add_sqrt_neg_mul_I_div_two_mem_complexOrderIdeal
     (f : BinaryQuadraticForm ℤ) (D : ℤ) (hD0 : D ≤ 0) (hf : f.discrim = D) :
     (-(f.b : ℂ) + (√(-(D : ℝ)) : ℂ) * I) / 2 ∈ f.complexOrderIdeal D hD0 hf :=
   (mem_complexOrderIdeal_iff f D hD0 hf).mpr ⟨0, 1, by simp⟩
 
-/-- For `D < 0`, an element of `ℚ(√D)` maps into `f.complexOrderIdeal D` under
-`QuadraticAlgebra.complexEmbedding` if and only if it belongs to `f.orderIdeal D`. -/
+/-- For $`D < 0`, an element of $`\mathbb{Q}(\sqrt{D})` maps into {lean}`f.complexOrderIdeal D`
+under {name}`QuadraticAlgebra.complexEmbedding` if and only if it belongs to {lean}`f.orderIdeal D`.
+-/
 @[simp] theorem complexEmbedding_mem_complexOrderIdeal_iff (f : BinaryQuadraticForm ℤ)
     {D : ℤ} {ha : (D : ℚ) ≤ 0} {hD_le : D ≤ 0} (hD0 : D < 0) (hf : f.discrim = D)
     {z : QuadraticAlgebra ℚ (D : ℚ) 0} :
@@ -137,8 +169,8 @@ theorem mem_complexOrderIdeal_iff (f : BinaryQuadraticForm ℤ) (D : ℤ) (hD0 :
   exact ⟨fun ⟨w, hw, hwz⟩ ↦ complexEmbedding_injective (by exact_mod_cast hD0) hwz ▸ hw,
     fun hz ↦ ⟨z, hz, rfl⟩⟩
 
-/-- For `D < 0`, the distinguished complex embedding restricts to a `ℤ`-linear equivalence
-`f.orderIdeal D hf ≃ₗ[ℤ] f.complexOrderIdeal D hD0.le hf`. -/
+/-- For $`D < 0`, the distinguished complex embedding restricts to a $`\mathbb{Z}`-linear
+equivalence {lean}`f.orderIdeal D hf ≃ₗ[ℤ] f.complexOrderIdeal D hD0.le hf`. -/
 def equivComplexOrderIdeal (f : BinaryQuadraticForm ℤ) (D : ℤ) (hD0 : D < 0)
     (hf : f.discrim = D) : f.orderIdeal D hf ≃ₗ[ℤ] f.complexOrderIdeal D hD0.le hf :=
   (((f.orderIdeal D hf).restrictScalarsEquiv ℤ).restrictScalars ℤ).symm.trans
@@ -146,22 +178,23 @@ def equivComplexOrderIdeal (f : BinaryQuadraticForm ℤ) (D : ℤ) (hD0 : D < 0)
       (((complexEmbedding (Int.cast_nonpos.mpr hD0.le)).restrictScalars ℤ).toLinearMap)
       (complexEmbedding_injective (by exact_mod_cast hD0)))
 
-/-- Evaluation of `equivComplexOrderIdeal` agrees with `QuadraticAlgebra.complexEmbedding`. -/
+/-- Evaluation of {name}`equivComplexOrderIdeal` agrees with
+{name}`QuadraticAlgebra.complexEmbedding`. -/
 @[simp] theorem coe_equivComplexOrderIdeal_apply (f : BinaryQuadraticForm ℤ) (D : ℤ) (hD0 : D < 0)
     (hf : f.discrim = D) (z : f.orderIdeal D hf) :
     (equivComplexOrderIdeal f D hD0 hf z : ℂ) =
       complexEmbedding (Int.cast_nonpos.mpr hD0.le) (z : QuadraticAlgebra ℚ (D : ℚ) 0) :=
   (rfl)
 
-/-- Applying `QuadraticAlgebra.complexEmbedding` after `(equivComplexOrderIdeal f D hD0 hf).symm`
-recovers the complex element. -/
+/-- Applying {name}`QuadraticAlgebra.complexEmbedding` after
+{lean}`(equivComplexOrderIdeal f D hD0 hf).symm` recovers the complex element. -/
 @[simp] theorem complexEmbedding_equivComplexOrderIdeal_symm (f : BinaryQuadraticForm ℤ) (D : ℤ)
     (hD0 : D < 0) (hf : f.discrim = D) (z : f.complexOrderIdeal D hD0.le hf) :
     complexEmbedding (Int.cast_nonpos.mpr hD0.le)
         ((equivComplexOrderIdeal f D hD0 hf).symm z : QuadraticAlgebra ℚ (D : ℚ) 0) = z := by
   rw [← coe_equivComplexOrderIdeal_apply f D hD0 hf, LinearEquiv.apply_symm_apply]
 
-/-- Every element of `f.complexOrderIdeal D` lies in `QuadraticOrder.complexOrder D`. -/
+/-- Every element of {lean}`f.complexOrderIdeal D` lies in {lean}`QuadraticOrder.complexOrder D`. -/
 theorem complexOrderIdeal_le_complexOrder (f : BinaryQuadraticForm ℤ) (D : ℤ) (hD0 : D ≤ 0)
     (hf : f.discrim = D) :
     f.complexOrderIdeal D hD0 hf ≤ Subalgebra.toSubmodule
@@ -170,8 +203,8 @@ theorem complexOrderIdeal_le_complexOrder (f : BinaryQuadraticForm ℤ) (D : ℤ
   rw [Subalgebra.mem_toSubmodule, QuadraticOrder.complexOrder_def, Subalgebra.mem_map]
   exact ⟨w, orderIdeal_le_order f D hf hw, rfl⟩
 
-/-- The embedded quadratic order `complexOrder D` is contained in the multiplier order of
-`f.complexOrderIdeal D`. -/
+/-- The embedded quadratic order $`\operatorname{complexOrder}(D)` is contained in the multiplier
+order of {lean}`f.complexOrderIdeal D`. -/
 theorem complexOrder_le_leftOrder_complexOrderIdeal (f : BinaryQuadraticForm ℤ) (D : ℤ)
     (hD0 : D ≤ 0) (hf : f.discrim = D) :
     QuadraticOrder.complexOrder D hD0 (hf ▸ f.discrim_emod_four_eq_zero_or_one) ≤
@@ -186,9 +219,10 @@ theorem complexOrder_le_leftOrder_complexOrderIdeal (f : BinaryQuadraticForm ℤ
   simpa only [Algebra.smul_def, Subalgebra.algebraMap_apply] using
     (f.orderIdeal D hf).smul_mem ⟨r, hr⟩ hw
 
-/-- **Naturality of `complexOrderIdeal` under proper `SL(2, ℤ)`-action**: when `f.a ≠ 0`,
-`(γ • f).complexOrderIdeal D` is obtained from `f.complexOrderIdeal D` by multiplying by the
-embedded `idealChangeFactor`. -/
+/-- *Naturality of {name}`complexOrderIdeal` under proper
+$`\operatorname{SL}(2, \mathbb{Z})`-action*: when {lean}`f.a ≠ 0`,
+{lean}`(γ • f).complexOrderIdeal D` is obtained from {lean}`f.complexOrderIdeal D` by multiplying by
+the embedded {name}`idealChangeFactor`. -/
 theorem complexOrderIdeal_smul (f : BinaryQuadraticForm ℤ) (D : ℤ) (hD0 : D ≤ 0)
     (hf : f.discrim = D) (hfa : f.a ≠ 0) (γ : SL(2, ℤ)) :
     (γ • f).complexOrderIdeal D hD0 ((discrim_smul γ f).trans hf) =
@@ -210,8 +244,8 @@ section PosDef
 
 variable {n : ℕ} [NeZero n]
 
-/-- For a positive definite form `f ∈ posDef n`, the second ideal generator embeds to
-`f.a · root f`. -/
+/-- For a positive definite form $`f \in \operatorname{posDef}(n)`, the second ideal generator
+embeds to {lean}`(f.1.a : ℂ) * (root f : ℂ)`. -/
 theorem complexEmbedding_idealGenerator_posDef (f : posDef n) (ha : ((-(n : ℤ) : ℤ) : ℚ) ≤ 0) :
     complexEmbedding ha (f.val.idealGenerator (-n)) = (f.val.a : ℂ) * (root f : ℂ) := by
   have hfa : (f.val.a : ℂ) ≠ 0 := Int.cast_ne_zero.mpr (mem_posDef.mp f.property).2.ne'
@@ -219,7 +253,8 @@ theorem complexEmbedding_idealGenerator_posDef (f : posDef n) (ha : ((-(n : ℤ)
   simp only [Int.cast_neg, Int.cast_natCast, neg_neg]
   field_simp
 
-/-- For `f ∈ posDef n`, `f.a · root f` belongs to `f.1.complexOrderIdeal (-n)`. -/
+/-- For $`f \in \operatorname{posDef}(n)`, {lean}`(f.1.a : ℂ) * (root f : ℂ)` belongs to
+{lean}`f.1.complexOrderIdeal (-n)`. -/
 @[simp] theorem a_mul_root_mem_complexOrderIdeal (f : posDef n) :
     (f.val.a : ℂ) * (root f : ℂ) ∈ f.val.complexOrderIdeal (-n)
       (Int.neg_nonpos_of_nonneg (Nat.cast_nonneg n)) (mem_posDef.mp f.property).1 := by
@@ -228,9 +263,10 @@ theorem complexEmbedding_idealGenerator_posDef (f : posDef n) (ha : ((-(n : ℤ)
   rw [complexEmbedding_idealGenerator] at hgen
   exact hgen ▸ neg_b_add_sqrt_neg_mul_I_div_two_mem_complexOrderIdeal _ _ _ _
 
-/-- **Complex lattice of `f ∈ posDef n` as a rescaled period lattice**: `f.1.complexOrderIdeal (-n)`
-equals `(a • (root f).periodPair).lattice = ℤ · (a · root f) + ℤ · a`, hence is homothetic to
-`ℤ · root f + ℤ`. -/
+/-- *Complex lattice of $`f \in \operatorname{posDef}(n)` as a rescaled period lattice*:
+{lean}`f.1.complexOrderIdeal (-n)` equals
+$`\operatorname{lattice}(a \bullet \operatorname{periodPair}(\operatorname{root}(f))) = \mathbb{Z} \cdot (a \cdot \operatorname{root}(f)) + \mathbb{Z} \cdot a`,
+hence is homothetic to $`\mathbb{Z} \cdot \operatorname{root}(f) + \mathbb{Z}`. -/
 theorem complexOrderIdeal_eq_lattice_smul_periodPair_root (f : posDef n) :
     f.val.complexOrderIdeal (-n) (Int.neg_nonpos_of_nonneg (Nat.cast_nonneg n))
         (mem_posDef.mp f.property).1 =
@@ -246,15 +282,17 @@ theorem complexOrderIdeal_eq_lattice_smul_periodPair_root (f : posDef n) :
   exact ⟨fun ⟨m, k, h⟩ ↦ ⟨k, m, by linear_combination h⟩,
     fun ⟨k, m, h⟩ ↦ ⟨m, k, by linear_combination h⟩⟩
 
-/-- For `f ∈ posDef n`, the multiplier order of `f.1.complexOrderIdeal (-n)` equals the multiplier
-order of `(root f).periodPair.lattice = ℤ · root f + ℤ`. -/
+/-- For $`f \in \operatorname{posDef}(n)`, the multiplier order of
+{lean}`f.1.complexOrderIdeal (-n)` equals the multiplier order of
+$`\operatorname{lattice}(\operatorname{periodPair}(\operatorname{root}(f))) = \mathbb{Z} \cdot \operatorname{root}(f) + \mathbb{Z}`.
+-/
 theorem leftOrder_complexOrderIdeal_posDef (f : posDef n) :
     (f.val.complexOrderIdeal (-n) (Int.neg_nonpos_of_nonneg (Nat.cast_nonneg n))
         (mem_posDef.mp f.property).1).leftOrder = (root f).periodPair.lattice.leftOrder := by
   rw [complexOrderIdeal_eq_lattice_smul_periodPair_root, PeriodPair.leftOrder_lattice_smul]
 
-/-- For `f ∈ posDef n`, `QuadraticOrder.complexOrder (-n)` is contained in the multiplier order of
-`ℤ · root f + ℤ`. -/
+/-- For $`f \in \operatorname{posDef}(n)`, {lean}`QuadraticOrder.complexOrder (-n)` is contained in
+the multiplier order of $`\mathbb{Z} \cdot \operatorname{root}(f) + \mathbb{Z}`. -/
 theorem complexOrder_le_leftOrder_lattice_periodPair_root (f : posDef n) :
     QuadraticOrder.complexOrder (-n) (Int.neg_nonpos_of_nonneg (Nat.cast_nonneg n))
         ((mem_posDef.mp f.property).1 ▸ f.val.discrim_emod_four_eq_zero_or_one) ≤
@@ -263,8 +301,10 @@ theorem complexOrder_le_leftOrder_lattice_periodPair_root (f : posDef n) :
   exact complexOrder_le_leftOrder_complexOrderIdeal f.val (-n)
     (Int.neg_nonpos_of_nonneg (Nat.cast_nonneg n)) (mem_posDef.mp f.property).1
 
-/-- **Exact multiplier order for a primitive positive definite form**: if `f ∈ posDef n` is
-primitive, the left order of `ℤ · root f + ℤ` is `QuadraticOrder.complexOrder (-n)`. -/
+/-- *Exact multiplier order for a primitive positive definite form*: if
+$`f \in \operatorname{posDef}(n)` is primitive, the left order of
+$`\mathbb{Z} \cdot \operatorname{root}(f) + \mathbb{Z}` is {lean}`QuadraticOrder.complexOrder (-n)`.
+-/
 theorem leftOrder_lattice_periodPair_root_eq_complexOrder_of_isPrimitive (f : posDef n)
     (hfprim : f.val.IsPrimitive) :
     (root f).periodPair.lattice.leftOrder =
@@ -280,8 +320,8 @@ theorem leftOrder_lattice_periodPair_root_eq_complexOrder_of_isPrimitive (f : po
     (complexOrderIdeal_le_complexOrder f.val (-n) (Int.neg_nonpos_of_nonneg (Nat.cast_nonneg n))
       (mem_posDef.mp f.property).1 (a_mul_root_mem_complexOrderIdeal f)))
 
-/-- The primitive part of `f ∈ posDef n` is a primitive positive definite form, of some
-discriminant `-m`, with the same root as `f`. -/
+/-- The primitive part of $`f \in \operatorname{posDef}(n)` is a primitive positive definite form,
+of some discriminant $`-m`, with the same root as {lean}`f`. -/
 private theorem exists_posDef_eq_primPart (f : posDef n) :
     ∃ (m : ℕ) (_ : NeZero m) (g : posDef m), g.val = f.val.primPart ∧ g.val.IsPrimitive ∧
       root g = root f := by
@@ -293,8 +333,9 @@ private theorem exists_posDef_eq_primPart (f : posDef n) :
   exact ⟨_, inferInstance, g, rfl, f.val.isPrimitive_primPart fun h ↦ by simp [h] at hfa,
     root_eq_root_of_eq_primPart rfl⟩
 
-/-- **Exact multiplier order of any positive definite form**: for `f ∈ posDef n` (not necessarily
-primitive), `(root f).periodPair.lattice.leftOrder` is `complexOrder f.1.primPart.discrim`. -/
+/-- *Exact multiplier order of any positive definite form*: for $`f \in \operatorname{posDef}(n)`
+(not necessarily primitive), {lean}`(root f).periodPair.lattice.leftOrder` is
+{name}`QuadraticOrder.complexOrder` of $`\operatorname{discrim}(\operatorname{primPart}(f))`. -/
 theorem leftOrder_lattice_periodPair_root_eq_complexOrder_discrim_primPart (f : posDef n) :
     (root f).periodPair.lattice.leftOrder =
       QuadraticOrder.complexOrder f.val.primPart.discrim (discrim_primPart_neg_of_posDef f).le
@@ -307,7 +348,7 @@ end PosDef
 
 section NegDiscrim
 
-/-- Negating and reflecting an integral form preserves `complexOrderIdeal` on the nose. -/
+/-- Negating and reflecting an integral form preserves {name}`complexOrderIdeal` on the nose. -/
 private theorem complexOrderIdeal_reflected_neg (f : BinaryQuadraticForm ℤ) (D : ℤ) (hD0 : D ≤ 0)
     (hf : f.discrim = D) (hfg : (-f).reflected.discrim = D) :
     (-f).reflected.complexOrderIdeal D hD0 hfg = f.complexOrderIdeal D hD0 hf := by
@@ -317,9 +358,10 @@ private theorem complexOrderIdeal_reflected_neg (f : BinaryQuadraticForm ℤ) (D
   exact ⟨fun ⟨m, k, h⟩ ↦ ⟨-m, k, by push_cast; linear_combination h⟩,
     fun ⟨m, k, h⟩ ↦ ⟨-m, k, by push_cast; linear_combination h⟩⟩
 
-/-- **Exact multiplier order of any negative-discriminant form**: for any integral form `f` of
-negative discriminant `D < 0` (regardless of the sign of `f.a` or primitivity),
-`(f.complexOrderIdeal D).leftOrder` equals `complexOrder f.primPart.discrim`. -/
+/-- *Exact multiplier order of any negative-discriminant form*: for any integral form {lean}`f` of
+negative discriminant $`D < 0` (regardless of the sign of {lean}`f.a` or primitivity),
+$`\operatorname{leftOrder}(\operatorname{complexOrderIdeal}(f, D))` equals
+{name}`QuadraticOrder.complexOrder` of $`\operatorname{discrim}(\operatorname{primPart}(f))`. -/
 theorem leftOrder_complexOrderIdeal_eq_complexOrder_discrim_primPart (f : BinaryQuadraticForm ℤ)
     (D : ℤ) (hD0 : D < 0) (hf : f.discrim = D) :
     (f.complexOrderIdeal D hD0.le hf).leftOrder =
@@ -347,8 +389,9 @@ theorem leftOrder_complexOrderIdeal_eq_complexOrder_discrim_primPart (f : Binary
   · exfalso; rw [discrim_def, discrim, ha0] at hf; nlinarith [sq_nonneg f.b]
   · exact hpos_case hf hpos
 
-/-- For any integral form `f` of negative discriminant `D < 0` (regardless of the sign of `f.a`),
-the left order of `f.complexOrderIdeal D` equals `complexOrder D` iff `f` is primitive. -/
+/-- For any integral form {lean}`f` of negative discriminant $`D < 0` (regardless of the sign of
+{lean}`f.a`), the left order of {lean}`f.complexOrderIdeal D` equals
+$`\operatorname{complexOrder}(D)` iff {lean}`f` is primitive. -/
 theorem leftOrder_complexOrderIdeal_eq_complexOrder_iff_isPrimitive (f : BinaryQuadraticForm ℤ)
     (D : ℤ) (hD0 : D < 0) (hf : f.discrim = D) :
     (f.complexOrderIdeal D hD0.le hf).leftOrder =
@@ -364,8 +407,8 @@ theorem leftOrder_complexOrderIdeal_eq_complexOrder_iff_isPrimitive (f : BinaryQ
   have : f.content ^ 2 = 1 := by exact_mod_cast hc2z
   exact f.isPrimitive_iff.mpr (by nlinarith)
 
-/-- If an integral form `f` of negative discriminant `D < 0` is primitive, the left order of
-`f.complexOrderIdeal D` is `QuadraticOrder.complexOrder D`. -/
+/-- If an integral form {lean}`f` of negative discriminant $`D < 0` is primitive, the left order of
+{lean}`f.complexOrderIdeal D` is {lean}`QuadraticOrder.complexOrder D`. -/
 theorem leftOrder_complexOrderIdeal_of_isPrimitive (f : BinaryQuadraticForm ℤ) (D : ℤ)
     (hD0 : D < 0) (hf : f.discrim = D) (hfprim : f.IsPrimitive) :
     (f.complexOrderIdeal D hD0.le hf).leftOrder =
@@ -378,8 +421,9 @@ section PosDef
 
 variable {n : ℕ} [NeZero n]
 
-/-- **Primitivity criterion via the multiplier order**: for `f ∈ posDef n`, the left order of
-`ℤ · root f + ℤ` equals `complexOrder (-n)` if and only if `f` is primitive. -/
+/-- *Primitivity criterion via the multiplier order*: for $`f \in \operatorname{posDef}(n)`, the
+left order of $`\mathbb{Z} \cdot \operatorname{root}(f) + \mathbb{Z}` equals
+$`\operatorname{complexOrder}(-n)` if and only if {lean}`f` is primitive. -/
 theorem leftOrder_lattice_periodPair_root_eq_complexOrder_iff_isPrimitive (f : posDef n) :
     (root f).periodPair.lattice.leftOrder =
         QuadraticOrder.complexOrder (-n) (Int.neg_nonpos_of_nonneg (Nat.cast_nonneg n))
@@ -389,9 +433,10 @@ theorem leftOrder_lattice_periodPair_root_eq_complexOrder_iff_isPrimitive (f : p
   exact leftOrder_complexOrderIdeal_eq_complexOrder_iff_isPrimitive f.val (-n)
     (Int.neg_neg_of_pos (Nat.cast_pos.mpr (NeZero.pos n))) (mem_posDef.mp f.property).1
 
-/-- **A point with a nontrivial multiplier order is a form root.** If the multiplier order of
-`ℤ τ + ℤ` is nontrivial, then `τ` is the root of a primitive positive definite form `f` of some
-discriminant `-m`, and the multiplier order is `complexOrder (-m)`. -/
+/-- *A point with a nontrivial multiplier order is a form root.* If the multiplier order of
+$`\mathbb{Z} \tau + \mathbb{Z}` is nontrivial, then {lean}`τ` is the root of a primitive positive
+definite form $`f` of some discriminant $`-m`, and the multiplier order is
+$`\operatorname{complexOrder}(-m)`. -/
 theorem exists_root_eq_of_leftOrder_lattice_periodPair_ne_bot {τ : ℍ}
     (hne : τ.periodPair.lattice.leftOrder ≠ ⊥) :
     ∃ (m : ℕ) (_ : NeZero m) (f : posDef m), f.val.IsPrimitive ∧ root f = τ ∧
@@ -410,9 +455,10 @@ theorem exists_root_eq_of_leftOrder_lattice_periodPair_ne_bot {τ : ℍ}
   rw [← hroot]
   exact leftOrder_lattice_periodPair_root_eq_complexOrder_of_isPrimitive g hg
 
-/-- **Analytic-algebraic characterization of CM upper-half-plane points**: for `n > 0` with
-`-n ≡ 0, 1 mod 4`, the multiplier order of `ℤ τ + ℤ` is `complexOrder (-n)` if and only if
-`τ = root f` for a primitive positive definite form `f` of discriminant `-n`. -/
+/-- *Analytic-algebraic characterization of CM upper-half-plane points*: for $`n > 0` with
+$`-n \equiv 0, 1 \pmod 4`, the multiplier order of $`\mathbb{Z} \tau + \mathbb{Z}` is
+$`\operatorname{complexOrder}(-n)` if and only if $`\tau = \operatorname{root}(f)` for a primitive
+positive definite form $`f` of discriminant $`-n`. -/
 theorem leftOrder_lattice_periodPair_eq_complexOrder_iff
     (hn : (-n : ℤ) % 4 = 0 ∨ (-n : ℤ) % 4 = 1) {τ : ℍ} :
     τ.periodPair.lattice.leftOrder =
@@ -436,9 +482,10 @@ theorem leftOrder_lattice_periodPair_eq_complexOrder_iff
       ⟨f, inf_le_left (b := primitiveForms (-n)) f.property⟩
       ((mem_posDef_inf_primitiveForms n).mp f.property).2.2
 
-/-- **Embedded proper-change factor as conjugate automorphy factor**: for `f ∈ posDef n` and
-`γ ∈ SL(2, ℤ)`, `f.1.idealChangeFactor (-n) γ` maps under `QuadraticAlgebra.complexEmbedding` to
-`conj (denom γ (root f))`. -/
+/-- *Embedded proper-change factor as conjugate automorphy factor*: for
+$`f \in \operatorname{posDef}(n)` and $`\gamma \in \operatorname{SL}(2, \mathbb{Z})`,
+{lean}`f.1.idealChangeFactor (-n) γ` maps under {name}`QuadraticAlgebra.complexEmbedding` to
+{lean}`conj (denom γ (root f))`. -/
 theorem complexEmbedding_idealChangeFactor_posDef (f : posDef n) (γ : SL(2, ℤ))
     (ha : ((-(n : ℤ) : ℤ) : ℚ) ≤ 0) :
     complexEmbedding ha (f.val.idealChangeFactor (-n) γ) = conj (denom γ (root f)) := by
@@ -448,8 +495,9 @@ theorem complexEmbedding_idealChangeFactor_posDef (f : posDef n) (γ : SL(2, ℤ
     complexEmbedding_idealGenerator_posDef, map_mul, zsmul_eq_mul, ModularGroup.denom_apply]
   field_simp; ring
 
-/-- **Proper `SL(2, ℤ)`-equivariance of `complexOrderIdeal` on `posDef n`**: acting by
-`γ ∈ SL(2, ℤ)` scales `f.1.complexOrderIdeal (-n)` by `conj (denom γ (root f))`. -/
+/-- *Proper $`\operatorname{SL}(2, \mathbb{Z})`-equivariance of {name}`complexOrderIdeal` on
+{lean}`posDef n`*: acting by $`\gamma \in \operatorname{SL}(2, \mathbb{Z})` scales
+{lean}`f.1.complexOrderIdeal (-n)` by {lean}`conj (denom γ (root f))`. -/
 theorem complexOrderIdeal_smul_posDef (f : posDef n) (γ : SL(2, ℤ)) :
     (γ • f).val.complexOrderIdeal (-n) (Int.neg_nonpos_of_nonneg (Nat.cast_nonneg n))
         (mem_posDef.mp (γ • f).property).1 =

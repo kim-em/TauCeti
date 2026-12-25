@@ -11,54 +11,68 @@ import TauCeti.NumberTheory.Chebotarev.GaloisCharacter.Nonvanishing
 import TauCeti.NumberTheory.Chebotarev.PrimeCounting.CharacterExpansion
 import TauCeti.NumberTheory.Chebotarev.PrimeCounting.Partition
 import TauCeti.NumberTheory.LSeries.WienerIkehara.SharpCutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted Chebotarev for cyclotomic extensions
 
-Let `F = K(μ_m)` be a cyclotomic extension of a number field `K`, with group `G = Gal(F/K)`. This
-file proves the prime-number-theorem form of Chebotarev's theorem for `F / K`: for every `σ ∈ G`,
+Let $`F = K(\mu_m)` be a cyclotomic extension of a number field $`K`, with group
+$`G = \operatorname{Gal}(F/K)`. This file proves the prime-number-theorem form of Chebotarev's
+theorem for $`F / K`: for every $`\sigma \in G`,
 
-```text
+```
 ψ_σ(x) = x / #G + o(x),
 ```
 
-where `ψ_σ = frobeniusPsi K F (ConjClasses.mk σ)` counts the prime powers `𝔭 ^ j` of `K` with
-`𝔭` unramified in `F` and `Frob(𝔭) ^ j = σ`, weighted by `log N𝔭`.
+where $`\psi_{\sigma}` =
+{forward_lean (ns := NumberField.Chebotarev)}`frobeniusPsi K F (ConjClasses.mk σ)` counts the prime
+powers $`\mathfrak{p}^j` of $`K` with $`\mathfrak{p}` unramified in $`F` and
+$`\operatorname{Frob}(\mathfrak{p})^j = \sigma`, weighted by $`\log N\mathfrak{p}`.
 
-The proof applies the Wiener--Ikehara theorem `TauCeti.LSeries.wienerIkehara` to the nonnegative
-coefficients of `ψ_σ`. By the character expansion
-`NumberField.Chebotarev.LSeries_frobeniusVonMangoldtCoeff_eq_sum_logDeriv`, their Dirichlet series
-is `(1 / #G) ∑_χ χ(σ)⁻¹ (-L_χ'(s) / L_χ(s))` on `Re s > 1`, where `L_χ` is the `L`-series of the
-Galois character weight of `χ`. The required boundary behaviour on `Re s ≥ 1` comes term by term:
+The proof applies the Wiener--Ikehara theorem {name}`TauCeti.LSeries.wienerIkehara` to the
+nonnegative coefficients of $`\psi_{\sigma}`. By the character expansion
+{name}`NumberField.Chebotarev.LSeries_frobeniusVonMangoldtCoeff_eq_sum_logDeriv`, their Dirichlet
+series is
+$`\frac{1}{\#G} \sum_{\chi} \chi(\sigma)^{-1} \left(-\frac{L_{\chi}'(s)}{L_{\chi}(s)}\right)` on
+$`\operatorname{Re} s > 1`, where $`L_{\chi}` is the $`L`-series of the Galois character weight of
+$`\chi`. The required boundary behaviour on $`\operatorname{Re} s \ge 1` comes term by term:
 
-* for `χ ≠ 1`, the continued series `cyclotomicCharacterSeriesC K F χ` is holomorphic across
-  `Re s = 1` and nonzero on `Re s ≥ 1`, so `-L_χ'/L_χ` extends continuously to `Re s ≥ 1`;
-* for `χ = 1`, `L_1` is the Dedekind zeta function of `K` with the Euler factors at the ramified
-  primes deleted. The function `H(s) = (s - 1) L_1(s)` continues holomorphically across
-  `Re s = 1`, takes the value `ρ = Res_{s=1} ζ_K · ∏_{𝔭 ramified} (1 - N𝔭⁻¹) ≠ 0` at `s = 1`, and
-  does not vanish elsewhere on `Re s ≥ 1`. Hence `-L_1'/L_1 - 1/(s - 1) = -H'/H` extends
-  continuously to `Re s ≥ 1`.
+* for $`\chi \ne 1`, the continued series $`\operatorname{cyclotomicCharacterSeriesC}(K, F, \chi)`
+  is holomorphic across $`\operatorname{Re} s = 1` and nonzero on $`\operatorname{Re} s \ge 1`, so
+  $`-L_{\chi}'/L_{\chi}` extends continuously to $`\operatorname{Re} s \ge 1`;
+* for $`\chi = 1`, $`L_1` is the Dedekind zeta function of $`K` with the Euler factors at the
+  ramified primes deleted. The function $`H(s) = (s - 1) L_1(s)` continues holomorphically across
+  $`\operatorname{Re} s = 1`, takes the value
+  $`\rho = \operatorname{Res}_{s=1} \zeta_K \cdot \prod_{\mathfrak{p} \text{ ramified}} (1 - N\mathfrak{p}^{-1}) \ne 0`
+  at $`s = 1`, and does not vanish elsewhere on $`\operatorname{Re} s \ge 1`. Hence
+  $`-L_1'/L_1 - 1/(s - 1) = -H'/H` extends continuously to $`\operatorname{Re} s \ge 1`.
 
-So the Frobenius von Mangoldt series of `σ` minus `(1 / #G) / (s - 1)` extends continuously to
-`Re s ≥ 1`, which is exactly the Wiener--Ikehara hypothesis with residue `1 / #G`.
+So the Frobenius von Mangoldt series of $`\sigma` minus $`(1 / \#G) / (s - 1)` extends continuously
+to $`\operatorname{Re} s \ge 1`, which is exactly the Wiener--Ikehara hypothesis with residue
+$`1 / \#G`.
 
 ## Main results
 
-* `NumberField.Chebotarev.frobeniusPsi_asymptotic_of_isCyclotomicExtension`: for `F = K(μ_m)`,
-  `ψ_σ(x) = x / #Gal(F/K) + o(x)`.
+* {forward}`NumberField.Chebotarev.frobeniusPsi_asymptotic_of_isCyclotomicExtension`: for
+  $`F = K(\mu_m)`, $`\psi_{\sigma}(x) = x / \#\operatorname{Gal}(F/K) + o(x)`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §13.
-* S. Lang, *Algebraic Number Theory*, Chapter XV.
-* The regularization `(s - 1) L(s)`, holomorphic near `Re s ≥ 1`, follows
-  Mathlib's `DirichletCharacter.LFunctionTrivChar₁` and
-  `DirichletCharacter.continuousOn_neg_logDeriv_LFunctionTrivChar₁`
-  (`Mathlib/NumberTheory/LSeries/DirichletContinuation.lean`), used there for Dirichlet's theorem
-  on primes in arithmetic progressions.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §13.
+* S. Lang, _Algebraic Number Theory_, Chapter XV.
+* The regularization $`(s - 1) L(s)`, holomorphic near $`\operatorname{Re} s \ge 1`, follows
+  Mathlib's
+  {name (scope := "Mathlib.NumberTheory.LSeries.DirichletContinuation")}`DirichletCharacter.LFunctionTrivChar₁`
+  and
+  {name (scope := "Mathlib.NumberTheory.LSeries.DirichletContinuation")}`DirichletCharacter.continuousOn_neg_logDeriv_LFunctionTrivChar₁`
+  ({module -checked}`Mathlib.NumberTheory.LSeries.DirichletContinuation`), used there for
+  Dirichlet's theorem on primes in arithmetic progressions.
 * The character-sum boundary function follows Mathlib's
-  `ArithmeticFunction.vonMangoldt.LFunctionResidueClassAux` and its continuity and agreement
-  theorems in `Mathlib/NumberTheory/LSeries/PrimesInAP.lean`.
+  {name (scope := "Mathlib.NumberTheory.LSeries.PrimesInAP")}`ArithmeticFunction.vonMangoldt.LFunctionResidueClassAux`
+  and its continuity and agreement theorems in
+  {module -checked}`Mathlib.NumberTheory.LSeries.PrimesInAP`.
 -/
 
 public section
@@ -72,8 +86,9 @@ variable {K F : Type*} [Field K] [NumberField K] [Field F] [NumberField F] [Alge
   [IsGalois K F]
 
 variable (K F) in
-/-- **Weighted Chebotarev for cyclotomic extensions.** For `F = K(μ_m)` and `σ ∈ Gal(F/K)`, the
-Frobenius `ψ` function of `σ` satisfies `ψ_σ(x) = x / #Gal(F/K) + o(x)`. -/
+/-- *Weighted Chebotarev for cyclotomic extensions.* For $`F = K(\mu_m)` and
+$`\sigma \in \operatorname{Gal}(F/K)`, the Frobenius $`\psi` function of {lean}`σ` satisfies
+$`\psi_{\sigma}(x) = x / \#\operatorname{Gal}(F/K) + o(x)`. -/
 theorem frobeniusPsi_asymptotic_of_isCyclotomicExtension (m : ℕ)
     [IsCyclotomicExtension {m} K F] (σ : F ≃ₐ[K] F) :
     (fun x : ℝ ↦ frobeniusPsi K F (ConjClasses.mk σ) x -

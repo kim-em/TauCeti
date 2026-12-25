@@ -10,30 +10,37 @@ public import Mathlib.NumberTheory.PrimeCounting
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Counting
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Psi
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Prime summatory functions and the prime count over `ℚ`
+# Prime summatory functions and the prime count over $`\mathbb{Q}`
 
-The nonzero primes of `𝓞 ℚ` correspond to the rational primes through their absolute norms
-(Mathlib's `Rat.HeightOneSpectrum.primesEquiv`, with `Rat.HeightOneSpectrum.absNorm_asIdeal`
-identifying the norm of `v` with its generator). This file transports a prime summatory function or
-finite product over `ℚ` whose weight depends only on the norm to the corresponding sum or product
-over Mathlib's `Nat.primesLE`, so that results stated for the primes of a number field specialize to
-the classical sums and products over rational primes. The number-field prime count
-`TauCeti.primeCount ℚ Set.univ` is the classical prime counting function, and
-`TauCeti.primePsi ℚ Set.univ` is Mathlib's Chebyshev function `ψ`. These use inclusive cutoffs:
-at `x = 2` the prime counts are `1`.
+The nonzero primes of $`\mathcal{O} \mathbb{Q}` correspond to the rational primes through their
+absolute norms (Mathlib's {name}`Rat.HeightOneSpectrum.primesEquiv`, with
+{name}`Rat.HeightOneSpectrum.absNorm_asIdeal` identifying the norm of $`v` with its generator). This
+file transports a prime summatory function or finite product over $`\mathbb{Q}` whose weight depends
+only on the norm to the corresponding sum or product over Mathlib's {name}`Nat.primesLE`, so that
+results stated for the primes of a number field specialize to the classical sums and products over
+rational primes. The number-field prime count {lean}`TauCeti.primeCount ℚ Set.univ` is the classical
+prime counting function, and {lean}`TauCeti.primePsi ℚ Set.univ` is Mathlib's Chebyshev function
+$`\psi`. These use inclusive cutoffs: at $`x = 2` the prime counts are $`1`.
 
 ## Main results
 
-* `TauCeti.image_absNorm_primesLE_rat`: the image of `primesLE ℚ x` under absolute norm is
-  `Nat.primesLE ⌊x⌋₊`.
-* `TauCeti.prod_primesLE_rat_eq_prod_primesLE`: products over `primesLE ℚ x` depending only on
-  the absolute norm agree with those over `Nat.primesLE ⌊x⌋₊`.
-* `TauCeti.primeSummatory_rat_eq_sum_primesLE`: for a weight `f : ℕ → M`,
-  `∑_{N𝔭 ≤ x} f (N𝔭)` over the primes of `𝓞 ℚ` is `∑_{p ∈ Nat.primesLE ⌊x⌋₊} f p`.
-* `TauCeti.primeCount_rat_univ`: `primeCount ℚ Set.univ x = Nat.primeCounting ⌊x⌋₊` for every real
-  `x`.
+* {forward}`TauCeti.image_absNorm_primesLE_rat`: the image of
+  {forward_lean (ns := TauCeti)}`primesLE ℚ x` under absolute norm is
+  {forward_lean (ns := TauCeti)}`Nat.primesLE ⌊(x : ℝ)⌋₊`.
+* {forward}`TauCeti.prod_primesLE_rat_eq_prod_primesLE`: products over
+  {forward_lean (ns := TauCeti)}`primesLE ℚ x` depending only on the absolute norm agree with those
+  over {forward_lean (ns := TauCeti)}`Nat.primesLE ⌊(x : ℝ)⌋₊`.
+* {forward}`TauCeti.primeSummatory_rat_eq_sum_primesLE`: for a weight $`f : \mathbb{N} \to M`,
+  $`\sum_{N\mathfrak{p} \le x} f(N\mathfrak{p})` over the primes of $`\mathcal{O} \mathbb{Q}` is
+  $`\sum_{p \in \operatorname{primesLE}(\lfloor x \rfloor_+)} f(p)`.
+* {forward}`TauCeti.primeCount_rat_univ`:
+  {forward_lean (ns := TauCeti)}`primeCount ℚ Set.univ x = Nat.primeCounting ⌊x⌋₊` for every real
+  $`x`.
 -/
 
 public section
@@ -42,7 +49,7 @@ namespace TauCeti
 
 open NumberField
 
-/-- The image of `primesLE ℚ x` under absolute norm is `Nat.primesLE ⌊x⌋₊`. -/
+/-- The image of {lean}`primesLE ℚ x` under absolute norm is {lean}`Nat.primesLE ⌊x⌋₊`. -/
 theorem image_absNorm_primesLE_rat (x : ℝ) :
     (primesLE ℚ x).image (fun v ↦ Ideal.absNorm v.asIdeal) = Nat.primesLE ⌊x⌋₊ := by
   ext p
@@ -59,23 +66,23 @@ theorem image_absNorm_primesLE_rat (x : ℝ) :
       omega
     exact ⟨v, hv.symm ▸ (Nat.cast_le.mpr hple).trans (Nat.floor_le hx0), hv⟩
 
-/-- A product over `primesLE ℚ x` depending only on the absolute norm equals the corresponding
-product over `Nat.primesLE ⌊x⌋₊`. -/
-@[to_additive /-- A sum over `primesLE ℚ x` depending only on the
-absolute norm equals the corresponding sum over `Nat.primesLE ⌊x⌋₊`. -/]
+/-- A product over {lean}`primesLE ℚ x` depending only on the absolute norm equals the corresponding
+product over {lean}`Nat.primesLE ⌊x⌋₊`. -/
+@[to_additive /-- A sum over {lean}`primesLE ℚ x` depending only on the
+absolute norm equals the corresponding sum over {lean}`Nat.primesLE ⌊x⌋₊`. -/]
 theorem prod_primesLE_rat_eq_prod_primesLE {M : Type*} [CommMonoid M] (f : ℕ → M) (x : ℝ) :
     (∏ v ∈ primesLE ℚ x, f (Ideal.absNorm v.asIdeal)) = ∏ p ∈ Nat.primesLE ⌊x⌋₊, f p := by
   rw [← image_absNorm_primesLE_rat,
     Finset.prod_image fun _ _ _ _ h ↦ Rat.HeightOneSpectrum.absNorm_asIdeal_injective h]
 
-/-- Over `ℚ`, the sum of a weight depending only on the norm over the primes of norm at most `x` is
-the corresponding sum over the rational primes in `Nat.primesLE ⌊x⌋₊`. -/
+/-- Over $`\mathbb{Q}`, the sum of a weight depending only on the norm over the primes of norm at
+most {lean}`x` is the corresponding sum over the rational primes in {lean}`Nat.primesLE ⌊x⌋₊`. -/
 theorem primeSummatory_rat_eq_sum_primesLE {M : Type*} [AddCommMonoid M] (f : ℕ → M) (x : ℝ) :
     primeSummatory ℚ (fun v ↦ f (Ideal.absNorm v.asIdeal)) x = ∑ p ∈ Nat.primesLE ⌊x⌋₊, f p := by
   rw [primeSummatory_apply, sum_primesLE_rat_eq_sum_primesLE]
 
-/-- The number of primes of `𝓞 ℚ` of absolute norm at most `x` is the number `π(⌊x⌋₊)` of rational
-primes `p ≤ x`. -/
+/-- The number of primes of $`\mathcal{O} \mathbb{Q}` of absolute norm at most {lean}`x` is the
+number $`\pi(\lfloor x\rfloor_+)` of rational primes $`p \le x`. -/
 theorem primeCount_rat_univ (x : ℝ) :
     primeCount ℚ Set.univ x = Nat.primeCounting ⌊x⌋₊ := by
   classical
@@ -83,8 +90,8 @@ theorem primeCount_rat_univ (x : ℝ) :
     ← Nat.primesLE_card_eq_primeCounting, ← image_absNorm_primesLE_rat,
     Finset.card_image_of_injective _ Rat.HeightOneSpectrum.absNorm_asIdeal_injective]
 
-/-- The sum of the von Mangoldt weights of all prime ideal powers over `ℚ` is Mathlib's
-Chebyshev function `ψ`. -/
+/-- The sum of the von Mangoldt weights of all prime ideal powers over $`\mathbb{Q}` is Mathlib's
+Chebyshev function $`\psi`. -/
 @[simp] theorem primePsi_rat_univ (x : ℝ) : primePsi ℚ Set.univ x = Chebyshev.psi x := by
   rw [primePsi_eq_sum_Icc, Chebyshev.psi, ← Finset.Icc_add_one_left_eq_Ioc, zero_add]
   exact Finset.sum_congr rfl fun n _ ↦ primeVonMangoldtCoeff_rat_univ n

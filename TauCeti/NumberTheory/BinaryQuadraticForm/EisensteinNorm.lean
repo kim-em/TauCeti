@@ -11,44 +11,49 @@ public import Mathlib.Data.Rat.Floor
 import TauCeti.Data.Nat.Factorization.Basic
 public import TauCeti.Data.ZMod.CubeRootOfUnity
 public import TauCeti.Data.ZMod.Thue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integers of the form `a² - ab + b²`
+# Integers of the form $`a^2 - ab + b^2`
 
-The quadratic form `a ^ 2 - a * b + b ^ 2` is the norm form of the Eisenstein integers `ℤ[ω]`,
-`ω ^ 2 + ω + 1 = 0`: it is the norm of `a + b ω`. This file proves the analogue of Fermat's
-two-square theorem for it: a natural number `n` is of the form `a ^ 2 - a * b + b ^ 2` with
-integers `a` and `b` exactly when every prime `q ≡ 2 (mod 3)` divides `n` to an even power.
+The quadratic form $`a^2 - a \cdot b + b^2` is the norm form of the Eisenstein integers
+$`\mathbb{Z}[\omega]`, $`\omega^2 + \omega + 1 = 0`: it is the norm of $`a + b \omega`. This file
+proves the analogue of Fermat's two-square theorem for it: a natural number $`n` is of the form
+$`a^2 - a \cdot b + b^2` with integers $`a` and $`b` exactly when every prime
+$`q \equiv 2 (\operatorname{mod}(3))` divides $`n` to an even power.
 
-The proof is elementary and stays in `ℤ` and `ZMod p`.
+The proof is elementary and stays in $`\mathbb{Z}` and {forward_lean}`ZMod p`.
 
-* The form is multiplicative, by the identity expressing the product of the norms of `a + b ω`
-  and `c + d ω`.
-* A prime `q ≡ 2 (mod 3)` dividing `a ^ 2 - a * b + b ^ 2` divides both `a` and `b`: otherwise
-  `-a / b` would be a root of `T ^ 2 + T + 1` in `ZMod q`, and there is none
-  (`ZMod.exists_sq_add_add_one_eq_zero_iff`). Dividing out `q ^ 2` repeatedly shows that such a
-  prime occurs to an even power.
-* A prime `p ≢ 2 (mod 3)` is of this form: `ZMod p` contains a root `t` of `T ^ 2 + T + 1`, and
-  Thue's lemma (`ZMod.exists_abs_le_sqrt_and_intCast_add_mul_eq_zero`) gives integers `a`, `b`,
-  not both zero, of absolute value at most `√p` with `a + t b = 0` in `ZMod p`. Then `p` divides
-  `a ^ 2 - a * b + b ^ 2`, which is positive and less than `3 p`, and the value `2 p` is excluded
-  by the previous point.
-* `q ^ 2` is of this form for every `q`.
+* The form is multiplicative, by the identity expressing the product of the norms of $`a + b \omega`
+  and $`c + d \omega`.
+* A prime $`q \equiv 2 (\operatorname{mod}(3))` dividing $`a^2 - a \cdot b + b^2` divides both $`a`
+  and $`b`: otherwise $`-a / b` would be a root of $`T^2 + T + 1` in {forward_lean}`ZMod q`, and
+  there is none ({name}`ZMod.exists_sq_add_add_one_eq_zero_iff`). Dividing out $`q^2` repeatedly
+  shows that such a prime occurs to an even power.
+* A prime $`p \not\equiv 2 (\operatorname{mod}(3))` is of this form: {forward_lean}`ZMod p` contains
+  a root $`t` of $`T^2 + T + 1`, and Thue's lemma
+  ({name}`ZMod.exists_abs_le_sqrt_and_intCast_add_mul_eq_zero`) gives integers $`a`, $`b`, not both
+  zero, of absolute value at most $`\sqrt{p}` with $`a + t b = 0` in {forward_lean}`ZMod p`. Then
+  $`p` divides $`a^2 - a \cdot b + b^2`, which is positive and less than $`3 p`, and the value
+  $`2 p` is excluded by the previous point.
+* $`q^2` is of this form for every $`q`.
 
 ## Main results
 
-* `TauCeti.sq_sub_mul_add_sq_mul_sq_sub_mul_add_sq`: the form is multiplicative, over any
-  commutative ring; `TauCeti.sq_sub_mul_add_sq_mul`: its values are closed under products.
-* `Int.exists_quotient_remainder_sq_sub_mul_add_sq`: Euclidean division, with a remainder of norm
-  at most `3 / 4` of the norm of the divisor.
-* `Int.exists_four_mul_eq_sq_add_three_mul_sq_iff`: `m` is of the form `a ^ 2 - a * b + b ^ 2`
-  exactly when `4 * m` is of the form `u ^ 2 + 3 * v ^ 2`.
-* `Nat.Prime.dvd_and_dvd_of_dvd_sq_sub_mul_add_sq`: a prime `q ≡ 2 (mod 3)` dividing
-  `a ^ 2 - a * b + b ^ 2` divides `a` and `b`.
-* `Nat.Prime.exists_eq_sq_sub_mul_add_sq_iff`: a prime `p` is of the form
-  `a ^ 2 - a * b + b ^ 2` if and only if `p % 3 ≠ 2`.
-* `Nat.exists_eq_sq_sub_mul_add_sq_iff`: `n` is of the form `a ^ 2 - a * b + b ^ 2` exactly when
-  every prime `q ≡ 2 (mod 3)` has even exponent in `n`.
+* {forward}`TauCeti.sq_sub_mul_add_sq_mul_sq_sub_mul_add_sq`: the form is multiplicative, over any
+  commutative ring; {forward}`TauCeti.sq_sub_mul_add_sq_mul`: its values are closed under products.
+* {forward}`Int.exists_quotient_remainder_sq_sub_mul_add_sq`: Euclidean division, with a remainder
+  of norm at most $`3 / 4` of the norm of the divisor.
+* {forward}`Int.exists_four_mul_eq_sq_add_three_mul_sq_iff`: $`m` is of the form
+  $`a^2 - a \cdot b + b^2` exactly when $`4 \cdot m` is of the form $`u^2 + 3 \cdot v^2`.
+* {forward}`Nat.Prime.dvd_and_dvd_of_dvd_sq_sub_mul_add_sq`: a prime
+  $`q \equiv 2 (\operatorname{mod}(3))` dividing $`a^2 - a \cdot b + b^2` divides $`a` and $`b`.
+* {forward}`Nat.Prime.exists_eq_sq_sub_mul_add_sq_iff`: a prime $`p` is of the form
+  $`a^2 - a \cdot b + b^2` if and only if {forward_lean}`p % 3 ≠ 2`.
+* {forward}`Nat.exists_eq_sq_sub_mul_add_sq_iff`: $`n` is of the form $`a^2 - a \cdot b + b^2`
+  exactly when every prime $`q \equiv 2 (\operatorname{mod}(3))` has even exponent in $`n`.
 -/
 
 public section
@@ -61,21 +66,21 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- The form `a ^ 2 - a * b + b ^ 2` is multiplicative: this is the multiplicativity of the norm
-of `a + b ω` for a primitive cube root of unity `ω`. -/
+/-- The form $`a^2 - a \cdot b + b^2` is multiplicative: this is the multiplicativity of the norm
+of $`a + b \omega` for a primitive cube root of unity $`\omega`. -/
 theorem sq_sub_mul_add_sq_mul_sq_sub_mul_add_sq (a b c d : R) :
     (a ^ 2 - a * b + b ^ 2) * (c ^ 2 - c * d + d ^ 2) =
       (a * c - b * d) ^ 2 - (a * c - b * d) * (a * d + b * c - b * d) +
         (a * d + b * c - b * d) ^ 2 := by
   ring
 
-/-- A product of two elements of the form `x ^ 2 - x * y + y ^ 2` is again of this form. -/
+/-- A product of two elements of the form $`x^2 - x \cdot y + y^2` is again of this form. -/
 theorem sq_sub_mul_add_sq_mul {a b x y u v : R} (ha : a = x ^ 2 - x * y + y ^ 2)
     (hb : b = u ^ 2 - u * v + v ^ 2) : ∃ r s : R, a * b = r ^ 2 - r * s + s ^ 2 :=
   ⟨x * u - y * v, x * v + y * u - y * v, by
     rw [ha, hb, sq_sub_mul_add_sq_mul_sq_sub_mul_add_sq]⟩
 
-/-- A power of an element of the form `x ^ 2 - x * y + y ^ 2` is again of this form. -/
+/-- A power of an element of the form $`x^2 - x \cdot y + y^2` is again of this form. -/
 theorem sq_sub_mul_add_sq_pow {a x y : R} (ha : a = x ^ 2 - x * y + y ^ 2) (k : ℕ) :
     ∃ r s : R, a ^ k = r ^ 2 - r * s + s ^ 2 := by
   induction k with
@@ -85,7 +90,7 @@ theorem sq_sub_mul_add_sq_pow {a x y : R} (ha : a = x ^ 2 - x * y + y ^ 2) (k : 
     rw [pow_succ]
     exact sq_sub_mul_add_sq_mul hrs ha
 
-/-- Completing the square: `4 (a ^ 2 - a * b + b ^ 2) = (2 a - b) ^ 2 + 3 b ^ 2`. -/
+/-- Completing the square: {lean}`4 * (a ^ 2 - a * b + b ^ 2) = (2 * a - b) ^ 2 + 3 * b ^ 2`. -/
 theorem four_mul_sq_sub_mul_add_sq (a b : R) :
     4 * (a ^ 2 - a * b + b ^ 2) = (2 * a - b) ^ 2 + 3 * b ^ 2 := by
   ring
@@ -96,11 +101,11 @@ section LinearOrder
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- The form `a ^ 2 - a * b + b ^ 2` is nonnegative. -/
+/-- The form $`a^2 - a \cdot b + b^2` is nonnegative. -/
 theorem sq_sub_mul_add_sq_nonneg (a b : R) : 0 ≤ a ^ 2 - a * b + b ^ 2 := by
   nlinarith [sq_nonneg (2 * a - b), sq_nonneg b]
 
-/-- The form `a ^ 2 - a * b + b ^ 2` vanishes only at `a = b = 0`. -/
+/-- The form $`a^2 - a \cdot b + b^2` vanishes only at $`a = b = 0`. -/
 @[simp]
 theorem sq_sub_mul_add_sq_eq_zero_iff {a b : R} : a ^ 2 - a * b + b ^ 2 = 0 ↔ a = 0 ∧ b = 0 := by
   constructor
@@ -119,11 +124,11 @@ namespace Int
 
 open TauCeti
 
-/-- **Euclidean division for the form `a ^ 2 - a * b + b ^ 2`.** For integers `a`, `b` and
-`(c, d) ≠ (0, 0)` there are a quotient `(q₁, q₂)` and a remainder `(r₁, r₂)` with
-`a + b ω = (q₁ + q₂ ω) (c + d ω) + (r₁ + r₂ ω)`, written out in coordinates, and
-`4 (r₁ ^ 2 - r₁ * r₂ + r₂ ^ 2) ≤ 3 (c ^ 2 - c * d + d ^ 2)`: the norm of the remainder is at most
-`3 / 4` of the norm of the divisor. -/
+/-- *Euclidean division for the form $`a^2 - a \cdot b + b^2`.* For integers {lean}`a`, {lean}`b`
+and $`(c, d) \ne (0, 0)` there are a quotient $`(q_1, q_2)` and a remainder $`(r_1, r_2)` with
+$`a + b \omega = (q_1 + q_2 \omega) (c + d \omega) + (r_1 + r_2 \omega)`, written out in
+coordinates, and $`4 (r_1^2 - r_1 \cdot r_2 + r_2^2) \le 3 (c^2 - c \cdot d + d^2)`: the norm of the
+remainder is at most $`3 / 4` of the norm of the divisor. -/
 theorem exists_quotient_remainder_sq_sub_mul_add_sq (a b : ℤ) {c d : ℤ} (hcd : c ≠ 0 ∨ d ≠ 0) :
     ∃ q₁ q₂ r₁ r₂ : ℤ, a = q₁ * c - q₂ * d + r₁ ∧ b = q₁ * d + q₂ * c - q₂ * d + r₂ ∧
       4 * (r₁ ^ 2 - r₁ * r₂ + r₂ ^ 2) ≤ 3 * (c ^ 2 - c * d + d ^ 2) := by
@@ -161,9 +166,9 @@ theorem exists_quotient_remainder_sq_sub_mul_add_sq (a b : ℤ) {c d : ℤ} (hcd
     nlinarith [mul_le_mul_of_nonneg_right hnorm hN.le, hmul]
   exact_mod_cast hcast
 
-/-- **The shifted-witness criterion.** An integer `m` is of the form `a ^ 2 - a * b + b ^ 2`
-exactly when `4 * m` is of the form `u ^ 2 + 3 * v ^ 2`: take `u = 2 a - b` and `v = b`, and
-conversely `u` and `v` have the same parity, so `a = (u + v) / 2`, `b = v`. -/
+/-- *The shifted-witness criterion.* An integer {lean}`m` is of the form $`a^2 - a \cdot b + b^2`
+exactly when $`4 \cdot m` is of the form $`u^2 + 3 \cdot v^2`: take $`u = 2 a - b` and $`v = b`, and
+conversely $`u` and $`v` have the same parity, so $`a = (u + v) / 2`, $`b = v`. -/
 theorem exists_four_mul_eq_sq_add_three_mul_sq_iff {m : ℤ} :
     (∃ u v : ℤ, 4 * m = u ^ 2 + 3 * v ^ 2) ↔ ∃ a b : ℤ, m = a ^ 2 - a * b + b ^ 2 := by
   constructor
@@ -185,7 +190,8 @@ namespace Nat
 
 open TauCeti
 
-/-- A prime `q ≡ 2 (mod 3)` dividing `a ^ 2 - a * b + b ^ 2` divides both `a` and `b`. -/
+/-- A prime $`q \equiv 2 (\operatorname{mod}(3))` dividing $`a^2 - a \cdot b + b^2` divides both
+{lean}`a` and {lean}`b`. -/
 theorem Prime.dvd_and_dvd_of_dvd_sq_sub_mul_add_sq {q : ℕ} (hq : q.Prime) (hq3 : q % 3 = 2)
     {a b : ℤ} (h : (q : ℤ) ∣ a ^ 2 - a * b + b ^ 2) : (q : ℤ) ∣ a ∧ (q : ℤ) ∣ b := by
   have : Fact q.Prime := ⟨hq⟩
@@ -209,8 +215,9 @@ theorem Prime.dvd_and_dvd_of_dvd_sq_sub_mul_add_sq {q : ℕ} (hq : q.Prime) (hq3
     rwa [he] at h'
   exact (Nat.prime_iff_prime_int.1 hq).dvd_of_dvd_pow ha2
 
-/-- If `n = a ^ 2 - a * b + b ^ 2`, then every prime `q ≡ 2 (mod 3)` divides `n` to an even
-power. Primality of `q` is not assumed, since `n.factorization q = 0` when `q` is not prime. -/
+/-- If $`n = a^2 - a \cdot b + b^2`, then every prime $`q \equiv 2 (\operatorname{mod}(3))` divides
+{lean}`n` to an even power. Primality of {lean}`q` is not assumed, since
+{lean}`n.factorization q = 0` when {lean}`q` is not prime. -/
 theorem even_factorization_of_eq_sq_sub_mul_add_sq {q : ℕ} (hq3 : q % 3 = 2)
     {n : ℕ} {a b : ℤ} (h : (n : ℤ) = a ^ 2 - a * b + b ^ 2) : Even (n.factorization q) := by
   by_cases hq : q.Prime
@@ -244,7 +251,8 @@ theorem even_factorization_of_eq_sq_sub_mul_add_sq {q : ℕ} (hq3 : q % 3 = 2)
     · rw [Nat.factorization_eq_zero_of_not_dvd hqn]
       exact Even.zero
 
-/-- Every prime `p ≢ 2 (mod 3)` is of the form `a ^ 2 - a * b + b ^ 2`. -/
+/-- Every prime $`p \not\equiv 2 (\operatorname{mod}(3))` is of the form $`a^2 - a \cdot b + b^2`.
+-/
 theorem Prime.exists_eq_sq_sub_mul_add_sq {p : ℕ} (hp : p.Prime) (hp3 : p % 3 ≠ 2) :
     ∃ a b : ℤ, (p : ℤ) = a ^ 2 - a * b + b ^ 2 := by
   have : Fact p.Prime := ⟨hp⟩
@@ -294,8 +302,8 @@ theorem Prime.exists_eq_sq_sub_mul_add_sq {p : ℕ} (hp : p.Prime) (hp3 : p % 3 
     have := (Nat.prime_dvd_prime_iff_eq Nat.prime_two hp).1 h2p'
     omega
 
-/-- A prime `p` is of the form `a ^ 2 - a * b + b ^ 2` if and only if `p` is not congruent to
-`2` modulo `3`. -/
+/-- A prime {lean}`p` is of the form $`a^2 - a \cdot b + b^2` if and only if {lean}`p` is not
+congruent to $`2` modulo $`3`. -/
 theorem Prime.exists_eq_sq_sub_mul_add_sq_iff {p : ℕ} (hp : p.Prime) :
     (∃ a b : ℤ, (p : ℤ) = a ^ 2 - a * b + b ^ 2) ↔ p % 3 ≠ 2 := by
   refine ⟨fun ⟨a, b, h⟩ hp3 ↦ ?_, hp.exists_eq_sq_sub_mul_add_sq⟩
@@ -303,9 +311,9 @@ theorem Prime.exists_eq_sq_sub_mul_add_sq_iff {p : ℕ} (hp : p.Prime) :
   rw [hp.factorization_self] at heven
   exact Nat.not_even_one heven
 
-/-- If every prime `q ≡ 2 (mod 3)` divides `n` to an even power, then `n` is of the form
-`a ^ 2 - a * b + b ^ 2`: each prime power in the factorization of `n` is of this form, and the
-form is closed under products. -/
+/-- If every prime $`q \equiv 2 (\operatorname{mod}(3))` divides {lean}`n` to an even power, then
+{lean}`n` is of the form $`a^2 - a \cdot b + b^2`: each prime power in the factorization of
+{lean}`n` is of this form, and the form is closed under products. -/
 theorem exists_eq_sq_sub_mul_add_sq_of_even_factorization {n : ℕ}
     (h : ∀ q : ℕ, q.Prime → q % 3 = 2 → Even (n.factorization q)) :
     ∃ a b : ℤ, (n : ℤ) = a ^ 2 - a * b + b ^ 2 := by
@@ -329,17 +337,19 @@ theorem exists_eq_sq_sub_mul_add_sq_of_even_factorization {n : ℕ}
   exact Finset.prod_induction _ (fun x : ℤ ↦ ∃ a b : ℤ, x = a ^ 2 - a * b + b ^ 2)
     (fun _ _ ⟨_, _, hx⟩ ⟨_, _, hy⟩ ↦ sq_sub_mul_add_sq_mul hx hy) ⟨1, 0, by ring⟩ hpow
 
-/-- **The Eisenstein norm criterion.** A natural number `n` is of the form
-`a ^ 2 - a * b + b ^ 2` with integers `a` and `b` if and only if every prime `q ≡ 2 (mod 3)`
-divides `n` to an even power. For `n = 0` both sides hold. -/
+/-- *The Eisenstein norm criterion.* A natural number {lean}`n` is of the form
+$`a^2 - a \cdot b + b^2` with integers $`a` and $`b` if and only if every prime
+$`q \equiv 2 (\operatorname{mod}(3))` divides {lean}`n` to an even power. For $`n = 0` both sides
+hold. -/
 theorem exists_eq_sq_sub_mul_add_sq_iff {n : ℕ} :
     (∃ a b : ℤ, (n : ℤ) = a ^ 2 - a * b + b ^ 2) ↔
       ∀ q : ℕ, q.Prime → q % 3 = 2 → Even (n.factorization q) :=
   ⟨fun ⟨_, _, h⟩ _ _ hq3 ↦ even_factorization_of_eq_sq_sub_mul_add_sq hq3 h,
     exists_eq_sq_sub_mul_add_sq_of_even_factorization⟩
 
-/-- The shifted form of the criterion: `4 * n` is of the form `u ^ 2 + 3 * v ^ 2` with integers
-`u` and `v` if and only if every prime `q ≡ 2 (mod 3)` divides `n` to an even power. -/
+/-- The shifted form of the criterion: $`4 \cdot n` is of the form $`u^2 + 3 \cdot v^2` with
+integers $`u` and $`v` if and only if every prime $`q \equiv 2 (\operatorname{mod}(3))` divides
+{lean}`n` to an even power. -/
 theorem exists_four_mul_eq_sq_add_three_mul_sq_iff {n : ℕ} :
     (∃ u v : ℤ, 4 * (n : ℤ) = u ^ 2 + 3 * v ^ 2) ↔
       ∀ q : ℕ, q.Prime → q % 3 = 2 → Even (n.factorization q) :=

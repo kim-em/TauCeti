@@ -12,73 +12,82 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Estimates
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Restrict
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Weight
 public import TauCeti.NumberTheory.LSeries.SumCoeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cancellation in ideal partial sums and the continued L-function of a weight
 
-For a unitary ideal weight `χ` of a number field `K` of degree `d = [K : ℚ]`, the partial sums
-`∑_{N(I) ≤ x} χ(I)` over the nonzero integral ideals are trivially `O(x)`, by the linear ideal
-count. For nontrivial finite-order ray class characters, equidistribution among ray classes gives
-the stronger bound `O(x ^ (1 - 1 / d))`. This file names that bound as a hypothesis and extracts
-its analytic consequence.
+For a unitary ideal weight $`\chi` of a number field $`K` of degree $`d = [K : \mathbb{Q}]`, the
+partial sums $`\sum_{N(I) \le x} \chi(I)` over the nonzero integral ideals are trivially $`O(x)`, by
+the linear ideal count. For nontrivial finite-order ray class characters, equidistribution among ray
+classes gives the stronger bound $`O(x^{1 - 1 / d})`. This file names that bound as a hypothesis and
+extracts its analytic consequence.
 
-* `TauCeti.HasCancellation χ` is the uniform bound
-  `‖∑_{N(I) ≤ x} χ(I)‖ ≤ C * x ^ (1 - 1 / d)` for every real cutoff `x ≥ 1`, with the inclusive
-  summatory function `TauCeti.idealSummatory`.
-  Equivalently (`TauCeti.hasCancellation_iff_isBigO`), the partial sums are
-  `O(x ^ (1 - 1 / d))` as `x → ∞`.
-* `TauCeti.continuedLFunctionOfWeight χ` is the partial-summation integral
-  `s * ∫_{1}^{∞} (∑_{N(I) ≤ t} χ(I)) t ^ (-(s + 1)) dt`.
+* {forward_lean}`TauCeti.HasCancellation χ` is the uniform bound
+  $`\|\sum_{N(I) \le x} \chi(I)\| \le C \cdot x^{1 - 1 / d}` for every real cutoff $`x \ge 1`, with
+  the inclusive summatory function {name}`TauCeti.idealSummatory`. Equivalently
+  ({forward}`TauCeti.hasCancellation_iff_isBigO`), the partial sums are $`O(x^{1 - 1 / d})` as
+  $`x \to \infty`.
+* {forward_lean}`TauCeti.continuedLFunctionOfWeight χ` is the partial-summation integral
+  $`s \int_{1}^{\infty} \Big(\sum_{N(I) \le t} \chi(I)\Big) t^{-(s + 1)} \, dt`.
 
-It agrees with the norm-regrouped L-series of `χ` on `Re s > 1` for *every* unitary weight
-(`TauCeti.continuedLFunctionOfWeight_eq_LSeries`), and under `HasCancellation χ` it is holomorphic
-on `Re s > 1 - 1 / d` (`TauCeti.differentiableOn_continuedLFunctionOfWeight`); so it is an analytic
-continuation of the L-series of `χ` across the line `Re s = 1`.
+It agrees with the norm-regrouped L-series of $`\chi` on $`\operatorname{Re} s > 1` for _every_
+unitary weight ({forward}`TauCeti.continuedLFunctionOfWeight_eq_LSeries`), and under
+{forward_lean (ns := TauCeti)}`HasCancellation χ` it is holomorphic on
+$`\operatorname{Re} s > 1 - 1 / d`
+({forward}`TauCeti.differentiableOn_continuedLFunctionOfWeight`); so it is an analytic continuation
+of the L-series of $`\chi` across the line $`\operatorname{Re} s = 1`.
 
-Both are stable under deleting finitely many Euler factors, the operation a character family
-needs at the bad primes of its modulus. A one-prime recurrence relates the partial sums after
-inserting a forbidden prime to two partial sums before the insertion
-(`TauCeti.MultiplicativeIdealWeight.idealSummatory_restrictAway_insert`). Iterating this recurrence
-shows that cancellation passes to the restriction (`TauCeti.HasCancellation.restrictAway`); on
-`Re s > 1` the two continued
-`L`-functions differ by the entire factor `∏ 𝔭 ∈ S, (1 - χ(𝔭) N(𝔭) ^ (-s))`
-(`TauCeti.continuedLFunctionOfWeight_restrictAway_of_one_lt_re`), and under cancellation that
-identity propagates to the whole half-plane `Re s > 1 - 1 / d`
-(`TauCeti.continuedLFunctionOfWeight_restrictAway`).
+Both are stable under deleting finitely many Euler factors, the operation a character family needs
+at the bad primes of its modulus. A one-prime recurrence relates the partial sums after inserting a
+forbidden prime to two partial sums before the insertion
+({name}`TauCeti.MultiplicativeIdealWeight.idealSummatory_restrictAway_insert`). Iterating this
+recurrence shows that cancellation passes to the restriction
+({forward}`TauCeti.HasCancellation.restrictAway`); on $`\operatorname{Re} s > 1` the two continued
+$`L`-functions differ by the entire factor
+$`\prod_{\mathfrak{p} \in S} (1 - \chi(\mathfrak{p}) N(\mathfrak{p})^{-s})`
+({forward}`TauCeti.continuedLFunctionOfWeight_restrictAway_of_one_lt_re`), and under cancellation
+that identity propagates to the whole half-plane $`\operatorname{Re} s > 1 - 1 / d`
+({forward}`TauCeti.continuedLFunctionOfWeight_restrictAway`).
 
-In number-field degree greater than one, cancellation is also invariant under purely imaginary
-norm twists (`TauCeti.hasCancellation_normTwist_iff`). Abel summation supplies this because the
-cancellation exponent `1 - 1 / [K : ℚ]` is then positive. The degree-one case is deliberately not
-claimed: the defining bound has exponent zero, while the absolute bound for the Abel integral is
-logarithmic.
+In number-field degree greater than one, cancellation is also invariant under purely imaginary norm
+twists ({forward}`TauCeti.hasCancellation_normTwist_iff`). Abel summation supplies this because the
+cancellation exponent $`1 - 1 / [K : \mathbb{Q}]` is then positive. The degree-one case is
+deliberately not claimed: the defining bound has exponent zero, while the absolute bound for the
+Abel integral is logarithmic.
 
-The continued `L`-function itself follows these operations. Conjugating the weight reflects it
-in the real axis, `L(conj χ, conj s) = conj (L(χ, s))`, at every `s`
-(`TauCeti.continuedLFunctionOfWeight_conj`). An imaginary norm twist by `N(I) ^ (-z)` translates
-it by `z`: on `Re s > 1` for every weight
-(`TauCeti.continuedLFunctionOfWeight_normTwist_of_one_lt_re`), and on the whole half-plane
-`Re s > 1 - 1 / d` when both the weight and its twist have cancellation
-(`TauCeti.continuedLFunctionOfWeight_normTwist`).
+The continued $`L`-function itself follows these operations. Conjugating the weight reflects it in
+the real axis,
+$`L(\operatorname{conj}(\chi), \operatorname{conj}(s)) = \operatorname{conj}(L(\chi, s))`, at every
+$`s` ({forward}`TauCeti.continuedLFunctionOfWeight_conj`). An imaginary norm twist by $`N(I)^{-z}`
+translates it by $`z`: on $`\operatorname{Re} s > 1` for every weight
+({forward}`TauCeti.continuedLFunctionOfWeight_normTwist_of_one_lt_re`), and on the whole half-plane
+$`\operatorname{Re} s > 1 - 1 / d` when both the weight and its twist have cancellation
+({forward}`TauCeti.continuedLFunctionOfWeight_normTwist`).
 
 Cancellation is a hypothesis about the partial sums themselves. It cannot be replaced by
-finiteness of the image of `χ` or of a quotient through which it factors: the values of a weight
+finiteness of the image of $`\chi` or of a quotient through which it factors: the values of a weight
 factoring through a finite quotient of the free group on the prime ideals can be prescribed
 arbitrarily prime by prime.
 
-Nor is it automatic, and `TauCeti.not_hasCancellation_of_isNormTwistOnGood` says which weights it
-excludes: those agreeing with a norm twist `I ↦ N(I) ^ (u * I)` on the ideals prime to their bad
-primes. The `L`-series of such a weight is the Dedekind zeta function with finitely many Euler
-factors deleted, read at `s - u * I`, so it has a pole at `s = 1 + u * I`, where cancellation
-would instead make `continuedLFunctionOfWeight χ` holomorphic. The trivial weight
-(`TauCeti.not_hasCancellation_one`) and its purely imaginary norm twists
-(`TauCeti.not_hasCancellation_normTwist_one`) are the cases a character-family argument meets:
-it must not assume cancellation for the degenerate members of its family.
+Nor is it automatic, and {forward}`TauCeti.not_hasCancellation_of_isNormTwistOnGood` says which
+weights it excludes: those agreeing with a norm twist $`I \mapsto N(I)^{u \cdot I}` on the ideals
+prime to their bad primes. The $`L`-series of such a weight is the Dedekind zeta function with
+finitely many Euler factors deleted, read at $`s - u \cdot I`, so it has a pole at
+$`s = 1 + u \cdot I`, where cancellation would instead make
+{forward_lean (ns := TauCeti)}`continuedLFunctionOfWeight χ` holomorphic. The trivial weight
+({forward}`TauCeti.not_hasCancellation_one`) and its purely imaginary norm twists
+({forward}`TauCeti.not_hasCancellation_normTwist_one`) are the cases a
+character-family argument meets: it must not assume cancellation for the degenerate members of its
+family.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, Chapter 1 (partial summation).
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapter II.1.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII §6, for the partial-sum bound of finite-order
+* H. Davenport, _Multiplicative Number Theory_, Chapter 1 (partial summation).
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapter II.1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII §6, for the partial-sum bound of finite-order
   ray class character L-series.
 -/
 
@@ -91,22 +100,22 @@ open scoped ComplexConjugate nonZeroDivisors NumberField Topology
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Cancellation in the ideal partial sums of a unitary weight.** There is a constant `C` with
-`‖∑_{N(I) ≤ x} χ(I)‖ ≤ C * x ^ (1 - 1 / [K : ℚ])` for every real cutoff `x ≥ 1`, the sum running
-over the nonzero integral ideals of absolute norm at most `x`. -/
+/-- *Cancellation in the ideal partial sums of a unitary weight.* There is a constant $`C` with
+$`\|\sum_{N(I) \le x} \chi(I)\| \le C \cdot x^{1 - 1 / [K : \mathbb{Q}]}` for every real cutoff
+$`x \ge 1`, the sum running over the nonzero integral ideals of absolute norm at most $`x`. -/
 def HasCancellation (χ : UnitaryIdealWeight K) : Prop :=
   ∃ C : ℝ, ∀ x : ℝ, 1 ≤ x →
     ‖idealSummatory K χ.toIdealArithmeticFunction x‖ ≤
       C * x ^ (1 - 1 / (Module.finrank ℚ K : ℝ))
 
-/-- The cancellation exponent `1 - 1 / [K : ℚ]` is less than `1`. -/
+/-- The cancellation exponent $`1 - 1 / [K : \mathbb{Q}]` is less than $`1`. -/
 theorem cancellationExponent_lt_one : 1 - 1 / (Module.finrank ℚ K : ℝ) < 1 := by
   have h : (0 : ℝ) < Module.finrank ℚ K := by exact_mod_cast Module.finrank_pos
   linarith [one_div_pos.mpr h]
 
-/-- **Cancellation is an asymptotic bound.** A weight has cancellation exactly when its ideal
-partial sums are `O(x ^ (1 - 1 / [K : ℚ]))` as `x → ∞`: on any bounded range of cutoffs `x ≥ 1`
-the partial sums are bounded by an ideal count, so the eventual bound is uniform. -/
+/-- *Cancellation is an asymptotic bound.* A weight has cancellation exactly when its ideal partial
+sums are $`O(x^{1 - 1 / [K : \mathbb{Q}]})` as $`x \to \infty`: on any bounded range of cutoffs
+$`x \ge 1` the partial sums are bounded by an ideal count, so the eventual bound is uniform. -/
 theorem hasCancellation_iff_isBigO {χ : UnitaryIdealWeight K} :
     HasCancellation χ ↔
       (fun x : ℝ ↦ idealSummatory K χ.toIdealArithmeticFunction x) =O[atTop]
@@ -159,12 +168,13 @@ theorem hasCancellation_conj_iff {χ : UnitaryIdealWeight K} :
     HasCancellation χ.conj ↔ HasCancellation χ := by
   simp only [HasCancellation, idealSummatory_conj, Complex.norm_conj]
 
-/-- **Cancellation survives an imaginary norm twist in number-field degree greater than one.**
-If the ideal partial sums of `χ` are `O(x ^ (1 - 1 / [K : ℚ]))`, then multiplying the value
-at an ideal `I` by `N(I) ^ (-z)` for `Re z = 0` preserves the same bound, provided `[K : ℚ] > 1`.
+/-- *Cancellation survives an imaginary norm twist in number-field degree greater than one.* If the
+ideal partial sums of {lean}`χ` are $`O(x^{1 - 1 / [K : \mathbb{Q}]})`, then multiplying the value
+at an ideal $`I` by $`N(I)^{-z}` for $`\operatorname{Re} z = 0` preserves the same bound, provided
+$`[K : \mathbb{Q}] > 1`.
 
 The degree hypothesis is exactly what makes the cancellation exponent positive: Abel summation
-bounds the integral term by a constant times `x ^ (1 - 1 / [K : ℚ])`. -/
+bounds the integral term by a constant times $`x^{1 - 1 / [K : \mathbb{Q}]}`. -/
 theorem HasCancellation.normTwist {χ : UnitaryIdealWeight K} (hχ : HasCancellation χ)
     (z : ℂ) (hz : z.re = 0) (hK : 1 < Module.finrank ℚ K) :
     HasCancellation (UnitaryIdealWeight.normTwist z hz χ) := by
@@ -191,9 +201,9 @@ theorem HasCancellation.normTwist {χ : UnitaryIdealWeight K} (hχ : HasCancella
     norm_idealSummatory_mul_cpow_le_of_summatory_le K χ.toIdealArithmeticFunction hx hθ z hz
       fun t ht ↦ hC' t ht.1
 
-/-- **Cancellation is invariant under imaginary norm twists in degree greater than one.**
+/-- *Cancellation is invariant under imaginary norm twists in degree greater than one.*
 Cancellation may be transported freely across an imaginary norm twist in either direction, so a
-character-family argument can normalize away such a twist when `[K : ℚ] > 1`. -/
+character-family argument can normalize away such a twist when $`[K : \mathbb{Q}] > 1`. -/
 @[simp]
 theorem hasCancellation_normTwist_iff {χ : UnitaryIdealWeight K} (z : ℂ) (hz : z.re = 0)
     (hK : 1 < Module.finrank ℚ K) :
@@ -210,10 +220,10 @@ theorem hasCancellation_normTwist_iff {χ : UnitaryIdealWeight K} (z : ℂ) (hz 
 ### Deleting finitely many Euler factors
 -/
 
-/-- **Cancellation survives the deletion of finitely many Euler factors.** If the ideal partial
-sums of a unitary weight `χ` are `O(x ^ (1 - 1 / [K : ℚ]))`, so are those of its restriction away
-from a finite set of primes: each prime removed splits the partial sum into two partial sums of
-the same order, at the cutoffs `x` and `x / N(𝔭)`.
+/-- *Cancellation survives the deletion of finitely many Euler factors.* If the ideal partial sums
+of a unitary weight {lean}`χ` are $`O(x^{1 - 1 / [K : \mathbb{Q}]})`, so are those of its
+restriction away from a finite set of primes: each prime removed splits the partial sum into two
+partial sums of the same order, at the cutoffs $`x` and $`x / N(\mathfrak{p})`.
 
 Character-family arguments use this to pass between a weight and the one whose Euler factors at a
 finite set of bad primes have been deleted. -/
@@ -260,8 +270,8 @@ theorem HasCancellation.restrictAway {χ : UnitaryIdealWeight K} (hχ : HasCance
               exact mul_le_mul (χ.norm_le_one _) hsecond (norm_nonneg _) zero_le_one
         _ = 2 * max C 0 * x ^ θ := by ring
 
-/-- **Cancellation bounds the partial sums of the norm coefficients**, in the `O(n ^ r)` form of
-Mathlib's `LSeries_eq_mul_integral`. -/
+/-- *Cancellation bounds the partial sums of the norm coefficients*, in the $`O(n^r)` form of
+Mathlib's {name}`LSeries_eq_mul_integral`. -/
 theorem HasCancellation.isBigO_sum_normCoeff {χ : UnitaryIdealWeight K} (hχ : HasCancellation χ) :
     (fun n : ℕ ↦ ∑ k ∈ Finset.Icc 1 n, normCoeff K χ.toIdealArithmeticFunction k) =O[atTop]
       fun n : ℕ ↦ (n : ℝ) ^ (1 - 1 / (Module.finrank ℚ K : ℝ)) := by
@@ -272,18 +282,19 @@ theorem HasCancellation.isBigO_sum_normCoeff {χ : UnitaryIdealWeight K} (hχ : 
     Real.norm_of_nonneg (by positivity)]
   exact hC n (by exact_mod_cast hn)
 
-/-- **The continued L-function of a unitary weight**, defined by partial summation:
-`s * ∫_{1}^{∞} (∑_{N(I) ≤ t} χ(I)) t ^ (-(s + 1)) dt`.
+/-- *The continued L-function of a unitary weight*, defined by partial summation:
+$`s \int_{1}^{\infty} \Big(\sum_{N(I) \le t} \chi(I)\Big) t^{-(s + 1)} \, dt`.
 
-On `Re s > 1` it is the norm-regrouped L-series of `χ`
-(`TauCeti.continuedLFunctionOfWeight_eq_LSeries`); under `TauCeti.HasCancellation χ` it is
-holomorphic on `Re s > 1 - 1 / [K : ℚ]` (`TauCeti.differentiableOn_continuedLFunctionOfWeight`).
-Where the integral does not converge it takes the junk value of Mathlib's Bochner integral. -/
+On $`\operatorname{Re} s > 1` it is the norm-regrouped L-series of {lean}`χ`
+({forward}`TauCeti.continuedLFunctionOfWeight_eq_LSeries`); under {lean}`TauCeti.HasCancellation χ`
+it is holomorphic on $`\operatorname{Re} s > 1 - 1 / [K : \mathbb{Q}]`
+({forward}`TauCeti.differentiableOn_continuedLFunctionOfWeight`). Where the integral does not
+converge it takes the junk value of Mathlib's Bochner integral. -/
 noncomputable def continuedLFunctionOfWeight (χ : UnitaryIdealWeight K) (s : ℂ) : ℂ :=
   s * ∫ t in Set.Ioi (1 : ℝ),
     idealSummatory K χ.toIdealArithmeticFunction t * (t : ℂ) ^ (-(s + 1))
 
-/-- The continued L-function as the integral of Mathlib's `LSeries_eq_mul_integral`, over the
+/-- The continued L-function as the integral of Mathlib's {name}`LSeries_eq_mul_integral`, over the
 partial sums of the norm coefficients. -/
 theorem continuedLFunctionOfWeight_eq_mul_integral (χ : UnitaryIdealWeight K) (s : ℂ) :
     continuedLFunctionOfWeight χ s = s * ∫ t in Set.Ioi (1 : ℝ),
@@ -291,9 +302,10 @@ theorem continuedLFunctionOfWeight_eq_mul_integral (χ : UnitaryIdealWeight K) (
         (t : ℂ) ^ (-(s + 1)) := by
   simp only [continuedLFunctionOfWeight, idealSummatory_eq_sum_Icc_normCoeff]
 
-/-- **The continued L-function is the L-series on `Re s > 1`.** For every unitary weight, with or
-without cancellation, `continuedLFunctionOfWeight χ` agrees with the `LSeries` of the norm
-coefficients of `χ` to the right of `1`, where that series converges absolutely. -/
+/-- *The continued L-function is the L-series on $`\operatorname{Re} s > 1`.* For every unitary
+weight, with or without cancellation, {lean}`continuedLFunctionOfWeight χ` agrees with the
+{name}`LSeries` of the norm coefficients of {lean}`χ` to the right of $`1`, where that series
+converges absolutely. -/
 theorem continuedLFunctionOfWeight_eq_LSeries (χ : UnitaryIdealWeight K) {s : ℂ}
     (hs : 1 < s.re) :
     continuedLFunctionOfWeight χ s = LSeries (normCoeff K χ.toIdealArithmeticFunction) s := by
@@ -306,9 +318,9 @@ theorem continuedLFunctionOfWeight_eq_LSeries (χ : UnitaryIdealWeight K) {s : �
   exact Finset.sum_le_sum fun k _ ↦
     UnitaryIdealWeight.norm_normCoeff_le_norm_normCoeff_one K χ k
 
-/-- **Cancellation continues the L-series of a weight.** If `χ` has cancellation, its continued
-L-function is holomorphic on the half-plane `Re s > 1 - 1 / [K : ℚ]`, which contains the line
-`Re s = 1`. -/
+/-- *Cancellation continues the L-series of a weight.* If {lean}`χ` has cancellation, its continued
+L-function is holomorphic on the half-plane $`\operatorname{Re} s > 1 - 1 / [K : \mathbb{Q}]`, which
+contains the line $`\operatorname{Re} s = 1`. -/
 theorem differentiableOn_continuedLFunctionOfWeight {χ : UnitaryIdealWeight K}
     (hχ : HasCancellation χ) :
     DifferentiableOn ℂ (continuedLFunctionOfWeight χ)
@@ -316,9 +328,11 @@ theorem differentiableOn_continuedLFunctionOfWeight {χ : UnitaryIdealWeight K}
   rw [funext (continuedLFunctionOfWeight_eq_mul_integral χ)]
   exact LSeries.differentiableOn_mul_integral_of_isBigO _ hχ.isBigO_sum_normCoeff
 
-/-- **Holomorphy on the closed half-plane `Re s ≥ 1`.** Under cancellation the continued
-L-function of `χ` is complex differentiable at every point of `Re s ≥ 1`, which lies inside the
-half-plane `Re s > 1 - 1 / [K : ℚ]` of `TauCeti.differentiableOn_continuedLFunctionOfWeight`. -/
+/-- *Holomorphy on the closed half-plane $`\operatorname{Re} s \ge 1`.* Under cancellation the
+continued L-function of {lean}`χ` is complex differentiable at every point of
+$`\operatorname{Re} s \ge 1`, which lies inside the half-plane
+$`\operatorname{Re} s > 1 - 1 / [K : \mathbb{Q}]` of
+{name}`TauCeti.differentiableOn_continuedLFunctionOfWeight`. -/
 theorem differentiableAt_continuedLFunctionOfWeight {χ : UnitaryIdealWeight K}
     (hχ : HasCancellation χ) {s : ℂ} (hs : 1 ≤ s.re) :
     DifferentiableAt ℂ (continuedLFunctionOfWeight χ) s :=
@@ -326,10 +340,11 @@ theorem differentiableAt_continuedLFunctionOfWeight {χ : UnitaryIdealWeight K}
     ((isOpen_lt continuous_const Complex.continuous_re).mem_nhds
       ((cancellationExponent_lt_one (K := K)).trans_le hs))
 
-/-- **Deleting finitely many Euler factors, to the right of `1`.** Where the norm-regrouped series
-converge absolutely, restricting a unitary weight away from a finite set `S` of primes multiplies
-its continued `L`-function by the reciprocals `∏ 𝔭 ∈ S, (1 - χ(𝔭) N(𝔭) ^ (-s))` of the deleted
-local factors. -/
+/-- *Deleting finitely many Euler factors, to the right of $`1`.* Where the norm-regrouped series
+converge absolutely, restricting a unitary weight away from a finite set {lean}`S` of primes
+multiplies its continued $`L`-function by the reciprocals
+$`\prod_{\mathfrak{p} \in S} (1 - \chi(\mathfrak{p}) N(\mathfrak{p})^{-s})` of the deleted local
+factors. -/
 theorem continuedLFunctionOfWeight_restrictAway_of_one_lt_re (χ : UnitaryIdealWeight K)
     (S : Finset (HeightOneSpectrum (𝓞 K))) {s : ℂ} (hs : 1 < s.re) :
     continuedLFunctionOfWeight
@@ -343,10 +358,11 @@ theorem continuedLFunctionOfWeight_restrictAway_of_one_lt_re (χ : UnitaryIdealW
     rw [← UnitaryIdealWeight.toIdealArithmeticFunction_eq_val]
     exact summable_idealTerm_of_unitary_of_one_lt_re χ hs)
 
-/-- **Deleting finitely many Euler factors, across the line `Re s = 1`.** Under cancellation both
-sides of `TauCeti.continuedLFunctionOfWeight_restrictAway_of_one_lt_re` are holomorphic on the
-half-plane `Re s > 1 - 1 / [K : ℚ]`, which is connected, so the identity propagates there from
-the half-plane `Re s > 1` where it was proved. The correction factor is entire. -/
+/-- *Deleting finitely many Euler factors, across the line $`\operatorname{Re} s = 1`.* Under
+cancellation both sides of {name}`TauCeti.continuedLFunctionOfWeight_restrictAway_of_one_lt_re` are
+holomorphic on the half-plane $`\operatorname{Re} s > 1 - 1 / [K : \mathbb{Q}]`, which is connected,
+so the identity propagates there from the half-plane $`\operatorname{Re} s > 1` where it was proved.
+The correction factor is entire. -/
 theorem continuedLFunctionOfWeight_restrictAway {χ : UnitaryIdealWeight K}
     (hχ : HasCancellation χ) (S : Finset (HeightOneSpectrum (𝓞 K))) {s : ℂ}
     (hs : 1 - 1 / (Module.finrank ℚ K : ℝ) < s.re) :
@@ -372,11 +388,11 @@ theorem continuedLFunctionOfWeight_restrictAway {χ : UnitaryIdealWeight K}
 ### Conjugation and imaginary norm twists
 -/
 
-/-- **The continued L-function of the conjugate weight** is the reflection of the continued
-L-function of the weight in the real axis: `L(conj χ, conj s) = conj (L(χ, s))`.
-This holds at every `s`,
-including the junk values off the region where the defining integral converges, because complex
-conjugation commutes with the Bochner integral. -/
+/-- *The continued L-function of the conjugate weight* is the reflection of the continued L-function
+of the weight in the real axis:
+$`L(\operatorname{conj}(\chi), \operatorname{conj}(s)) = \operatorname{conj}(L(\chi, s))`. This
+holds at every {lean}`s`, including the junk values off the region where the defining integral
+converges, because complex conjugation commutes with the Bochner integral. -/
 @[simp]
 theorem continuedLFunctionOfWeight_conj (χ : UnitaryIdealWeight K) (s : ℂ) :
     continuedLFunctionOfWeight χ.conj (conj s) = conj (continuedLFunctionOfWeight χ s) := by
@@ -390,9 +406,10 @@ theorem continuedLFunctionOfWeight_conj (χ : UnitaryIdealWeight K) (s : ℂ) :
   rw [Complex.conj_ofReal, map_neg, map_add, map_one] at hpow
   rw [idealSummatory_conj, hpow]
 
-/-- **Imaginary norm twists translate the continued L-function, to the right of `1`.** Twisting
-a unitary weight by `N(I) ^ (-z)` with `Re z = 0` translates its continued L-function by `z` on
-the half-plane `Re s > 1`, where both sides are the norm-regrouped L-series. -/
+/-- *Imaginary norm twists translate the continued L-function, to the right of $`1`.* Twisting a
+unitary weight by $`N(I)^{-z}` with $`\operatorname{Re} z = 0` translates its continued L-function
+by {lean}`z` on the half-plane $`\operatorname{Re} s > 1`, where both sides are the norm-regrouped
+L-series. -/
 @[simp]
 theorem continuedLFunctionOfWeight_normTwist_of_one_lt_re (χ : UnitaryIdealWeight K) {z : ℂ}
     (hz : z.re = 0) {s : ℂ} (hs : 1 < s.re) :
@@ -405,13 +422,14 @@ theorem continuedLFunctionOfWeight_normTwist_of_one_lt_re (χ : UnitaryIdealWeig
   rw [funext (MultiplicativeIdealWeight.normCoeff_normTwist z χ.val)]
   exact LSeries.LSeries_mul_natCast_cpow_neg _ z s
 
-/-- **Imaginary norm twists translate the continued L-function, across the line `Re s = 1`.**
-If both a unitary weight and its twist by `N(I) ^ (-z)`, with `Re z = 0`, have cancellation,
-then the continued L-function of the twist at `s` is the continued L-function of the weight at
-`s + z`, throughout the half-plane `Re s > 1 - 1 / [K : ℚ]`.
+/-- *Imaginary norm twists translate the continued L-function, across the line
+$`\operatorname{Re} s = 1`.* If both a unitary weight and its twist by $`N(I)^{-z}`, with
+$`\operatorname{Re} z = 0`, have cancellation, then the continued L-function of the twist at
+{lean}`s` is the continued L-function of the weight at $`s + z`, throughout the half-plane
+$`\operatorname{Re} s > 1 - 1 / [K : \mathbb{Q}]`.
 
-In degree `[K : ℚ] > 1` the second cancellation hypothesis follows from the first, by
-`TauCeti.HasCancellation.normTwist`. -/
+In degree $`[K : \mathbb{Q}] > 1` the second cancellation hypothesis follows from the first, by
+{name}`TauCeti.HasCancellation.normTwist`. -/
 @[simp]
 theorem continuedLFunctionOfWeight_normTwist {χ : UnitaryIdealWeight K} {z : ℂ} (hz : z.re = 0)
     (hχ : HasCancellation χ) (hχz : HasCancellation (UnitaryIdealWeight.normTwist z hz χ))
@@ -430,11 +448,11 @@ theorem continuedLFunctionOfWeight_normTwist {χ : UnitaryIdealWeight K} {z : �
 ### The rejection test: weights that are norm twists on their good ideals
 -/
 
-/-- **A weight that is a norm twist on its good ideals has no cancellation.** Its norm
+/-- *A weight that is a norm twist on its good ideals has no cancellation.* Its norm
 coefficients are those of the indicator of the ideals prime to its bad primes, twisted by
-`n ^ (u * I)`, so its `L`-series is the Dedekind zeta function with finitely many Euler factors
-deleted, read at `s - u * I`. That series has a pole at `s = 1 + u * I`, a point at which
-cancellation would make `TauCeti.continuedLFunctionOfWeight` holomorphic.
+$`n^{u \cdot I}`, so its $`L`-series is the Dedekind zeta function with finitely many Euler factors
+deleted, read at $`s - u \cdot I`. That series has a pole at $`s = 1 + u \cdot I`, a point at which
+cancellation would make {name}`TauCeti.continuedLFunctionOfWeight` holomorphic.
 
 This is a rejection test for character-family arguments: these weights are degenerate examples
 for which cancellation may not be assumed. -/
@@ -476,21 +494,21 @@ theorem not_hasCancellation_of_isNormTwistOnGood {χ : UnitaryIdealWeight K} {u 
     dedekindZeta_residue_mul_prod_one_sub_absNorm_cpow_neg_one_ne_zero S
   exact hne (tendsto_nhds_unique ((hχ.tendsto_sub_one_mul_LSeries hS).congr' heq) hzero)
 
-/-- **A weight that is trivial on its good ideals has no cancellation**: its `L`-series is the
-Dedekind zeta function with finitely many Euler factors deleted, which has a pole at `s = 1`. -/
+/-- *A weight that is trivial on its good ideals has no cancellation*: its $`L`-series is the
+Dedekind zeta function with finitely many Euler factors deleted, which has a pole at $`s = 1`. -/
 theorem not_hasCancellation_of_isTrivialOnGood {χ : UnitaryIdealWeight K}
     (hχ : χ.val.IsTrivialOnGood) : ¬ HasCancellation χ :=
   not_hasCancellation_of_isNormTwistOnGood
     ((MultiplicativeIdealWeight.isNormTwistOnGood_zero_iff _).mpr hχ)
 
-/-- **The trivial weight has no cancellation.** Its `L`-series is the Dedekind zeta function,
-which has a pole at `s = 1`. -/
+/-- *The trivial weight has no cancellation.* Its $`L`-series is the Dedekind zeta function,
+which has a pole at $`s = 1`. -/
 theorem not_hasCancellation_one : ¬ HasCancellation (1 : UnitaryIdealWeight K) :=
   not_hasCancellation_of_isTrivialOnGood
     (by rw [UnitaryIdealWeight.val_one]; exact MultiplicativeIdealWeight.isTrivialOnGood_one)
 
-/-- **No imaginary norm twist of the trivial weight has cancellation.** Its `L`-series is the
-Dedekind zeta function read at `s + z`, which has a pole at `s = 1 - z`. -/
+/-- *No imaginary norm twist of the trivial weight has cancellation.* Its $`L`-series is the
+Dedekind zeta function read at $`s + z`, which has a pole at $`s = 1 - z`. -/
 theorem not_hasCancellation_normTwist_one {z : ℂ} (hz : z.re = 0) :
     ¬ HasCancellation (UnitaryIdealWeight.normTwist z hz (1 : UnitaryIdealWeight K)) := by
   have hzz : -(((-z.im : ℝ) : ℂ) * Complex.I) = z := by

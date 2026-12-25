@@ -14,64 +14,74 @@ import TauCeti.Analysis.MellinInversion
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.NumberTheory.LSeries.Continuity
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perron–Riesz inversion for Dirichlet series
 
-On any pole-free vertical line `Re s = c` (`c ≠ 0` and `c ≠ 1`), for `0 ≤ x`, the Perron–Riesz
-kernel
+On any pole-free vertical line $`\operatorname{Re} s = c` ($`c \ne 0` and $`c \ne 1`), for
+$`0 \le x`, the Perron–Riesz kernel
 
-`TauCeti.perronRieszKernel x c t = x ^ (c + i t) / ((c + i t) * (c + i t - 1))`
+{forward}`TauCeti.perronRieszKernel`$`(x, c, t) = \frac{x^{c + i t}}{(c + i t)(c + i t - 1)}`
 
-is continuous and absolutely integrable over `t ∈ ℝ` (being
-`O((min |c| |c - 1|)² + t²)⁻¹`), and at every non-pole height decomposes by partial fractions as
-`x * perronIntegrand x (c - 1) t - perronIntegrand x c t`. For `0 ≤ x` and `c > 1`, shifting `c` by
-`1` and applying order one of `TauCeti.integral_cpow_div_ascPochhammer` yields
+is continuous and absolutely integrable over $`t \in \mathbb{R}` (being
+$`O((\min |c| |c - 1|)^2 + t^2)^{-1}`), and at every non-pole height decomposes by partial fractions
+as {forward_lean (ns := TauCeti)}`x * perronIntegrand x (c - 1) t - perronIntegrand x c t`. For
+$`0 \le x` and $`c > 1`, shifting $`c` by $`1` and applying order one of
+{name}`TauCeti.integral_cpow_div_ascPochhammer` yields
 
-`((2 * π : ℝ) : ℂ)⁻¹ * ∫ t : ℝ, perronRieszKernel x c t = if 1 ≤ x then x - 1 else 0`.
+{forward_lean (ns := TauCeti)}`((2 * π : ℝ) : ℂ)⁻¹ * ∫ t : ℝ, perronRieszKernel x c t = if 1 ≤ x then x - 1 else 0`.
 
-For `0 ≤ y` and `c > 1`, summing termwise against an absolutely convergent Dirichlet series
-`LSeriesSummable a (c : ℂ)` via `MeasureTheory.integral_tsum` gives the absolutely convergent
-inversion formula for the first Riesz sum:
+For $`0 \le y` and $`c > 1`, summing termwise against an absolutely convergent Dirichlet series
+{forward_lean}`LSeriesSummable a (c : ℂ)` via {name}`MeasureTheory.integral_tsum` gives the
+absolutely convergent inversion formula for the first Riesz sum:
 
-`((2 * π : ℝ) : ℂ)⁻¹ * ∫ t : ℝ, LSeries a (c + i t) * perronRieszKernel y c t =`
-`  TauCeti.rieszSum a y`.
+$`(2\pi)^{-1} \int_{\mathbb{R}} \operatorname{LSeries}(a, c + i t) \cdot \operatorname{perronRieszKernel}(y, c, t) \, dt =`
+{forward_lean}`  TauCeti.rieszSum a y`.
 
 ## Main definitions
 
-* `TauCeti.perronRieszKernel`: the Perron–Riesz kernel
-  `x ^ (c + i t) / ((c + i t) * (c + i t - 1))`.
-* `TauCeti.iteratedPerronKernel`: the order-`j` kernel `x ^ s / (s * (s - 1) * ... * (s - j))`,
-  with `s = c + i t`.
+* {forward}`TauCeti.perronRieszKernel`: the Perron–Riesz kernel
+  $`\frac{x^{c + i t}}{(c + i t)(c + i t - 1)}`.
+* {forward}`TauCeti.iteratedPerronKernel`: the order-$`j` kernel
+  $`\frac{x^s}{s (s - 1) \cdots (s - j)}`, with $`s = c + i t`.
 
 ## Main results
 
-* `TauCeti.perronRieszKernel_eq_sub`: partial-fraction decomposition into `TauCeti.perronIntegrand`.
-* `TauCeti.norm_perronRieszKernel_le`: quadratic decay bound in height `t` for `0 ≤ x`.
-* `TauCeti.norm_perronRieszKernel_mul_one_add_sub_le`: the change of the kernel from ratio `z` to
-  `z * (1 + η)` on a line `Re s = σ` with `0 < σ < 1` is at most `η z ^ σ / |σ + i t - 1|`.
-* `TauCeti.integrable_perronRieszKernel`, `TauCeti.inv_mul_integral_perronRieszKernel`: full-line
-  integrability for `0 ≤ x`, `c ≠ 0`, `c ≠ 1` and evaluation against `if 1 ≤ x then x - 1 else 0`
-  for `0 ≤ x`, `1 < c`.
-* `TauCeti.iteratedPerronKernel_succ`: the shifted-difference recurrence for consecutive orders.
-* `TauCeti.integrable_iteratedPerronKernel`, `TauCeti.inv_mul_integral_iteratedPerronKernel`:
-  full-line integrability for `0 ≤ x`, `1 ≤ j` on lines avoiding `0, ..., j`,
-  and evaluation for `0 ≤ x`, `1 ≤ j < c` as `if 1 ≤ x then (x - 1)^j / j! else 0`.
-* `TauCeti.integrable_LSeries_mul_perronRieszKernel`,
-  `TauCeti.inv_mul_integral_LSeries_mul_perronRieszKernel_eq_rieszSum`:
-  absolute integrability along pole-free lines (`0 ≤ y`, `c ≠ 0`, `c ≠ 1`) and the Perron–Riesz
-  inversion formula (`0 ≤ y`, `1 < c`).
+* {forward}`TauCeti.perronRieszKernel_eq_sub`: partial-fraction decomposition into
+  {name}`TauCeti.perronIntegrand`.
+* {forward}`TauCeti.norm_perronRieszKernel_le`: quadratic decay bound in height $`t` for $`0 \le x`.
+* {forward}`TauCeti.norm_perronRieszKernel_mul_one_add_sub_le`: the change of the kernel from ratio
+  $`z` to $`z \cdot (1 + \eta)` on a line $`\operatorname{Re} s = \sigma` with $`0 < \sigma < 1` is
+  at most $`\eta z^{\sigma} / |\sigma + i t - 1|`.
+* {forward}`TauCeti.integrable_perronRieszKernel`,
+  {forward}`TauCeti.inv_mul_integral_perronRieszKernel`: full-line integrability for $`0 \le x`,
+  $`c \ne 0`, $`c \ne 1` and evaluation against {forward_lean}`if 1 ≤ x then x - 1 else 0` for
+  $`0 \le x`, $`1 < c`.
+* {forward}`TauCeti.iteratedPerronKernel_succ`: the shifted-difference recurrence for consecutive
+  orders.
+* {forward}`TauCeti.integrable_iteratedPerronKernel`,
+  {forward}`TauCeti.inv_mul_integral_iteratedPerronKernel`: full-line integrability for $`0 \le x`,
+  $`1 \le j` on lines avoiding $`0, \ldots, j`, and evaluation for $`0 \le x`, $`1 \le j < c` as
+  $`\begin{cases} (x - 1)^j / j! & \text{if } 1 \le x \\ 0 & \text{otherwise} \end{cases}`.
+* {forward}`TauCeti.integrable_LSeries_mul_perronRieszKernel`,
+  {forward}`TauCeti.inv_mul_integral_LSeries_mul_perronRieszKernel_eq_rieszSum`: absolute
+  integrability along pole-free lines ($`0 \le y`, $`c \ne 0`, $`c \ne 1`) and the Perron–Riesz
+  inversion formula ($`0 \le y`, $`1 < c`).
 
 ## References
 
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I*, Chapter 5.
-* K. S. Kedlaya, *Notes on analytic number theory*, §1.6, Exercise 6.
-* E. Landau, *Handbuch der Lehre von der Verteilung der Primzahlen*, §17.
-* E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, §3.12 and §9.
-* Alex Kontorovich, Terence Tao et al., *Prime Number Theorem and more*,
-  `PrimeNumberTheoremAnd/PerronFormula.lean` (`Perron.formulaLtOne`, `Perron.formulaGtOne`) as
-  the cutoff precedent; order one of `TauCeti.integral_cpow_div_ascPochhammer` gives the
-  first-order cutoff directly via Mellin inversion rather than contour shifts.
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I_, Chapter 5.
+* K. S. Kedlaya, _Notes on analytic number theory_, §1.6, Exercise 6.
+* E. Landau, _Handbuch der Lehre von der Verteilung der Primzahlen_, §17.
+* E. C. Titchmarsh, _The Theory of the Riemann Zeta-Function_, §3.12 and §9.
+* Alex Kontorovich, Terence Tao et al., _Prime Number Theorem and more_,
+  [PrimeNumberTheoremAnd/PerronFormula.lean](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/main/PrimeNumberTheoremAnd/PerronFormula.lean)
+  (Perron.formulaLtOne, Perron.formulaGtOne) as the cutoff precedent; order one of
+  {name}`TauCeti.integral_cpow_div_ascPochhammer` gives the first-order cutoff directly via Mellin
+  inversion rather than contour shifts.
 -/
 
 public section
@@ -81,12 +91,12 @@ open scoped Real Topology
 
 namespace TauCeti
 
-/-- The **Perron–Riesz kernel** at ratio `x`, abscissa `c`, and height `t`:
-`x ^ (c + i t) / ((c + i t) * (c + i t - 1))`. -/
+/-- The *Perron–Riesz kernel* at ratio {lean}`x`, abscissa {lean}`c`, and height {lean}`t`:
+$`\frac{x^{c + i t}}{(c + i t)(c + i t - 1)}`. -/
 noncomputable def perronRieszKernel (x c t : ℝ) : ℂ :=
   (x : ℂ) ^ ((c : ℂ) + t * I) / (((c : ℂ) + t * I) * ((c : ℂ) + t * I - 1))
 
-/-- Defining equation of `TauCeti.perronRieszKernel`. -/
+/-- Defining equation of {name}`TauCeti.perronRieszKernel`. -/
 theorem perronRieszKernel_def (x c t : ℝ) :
     perronRieszKernel x c t =
       (x : ℂ) ^ ((c : ℂ) + t * I) / (((c : ℂ) + t * I) * ((c : ℂ) + t * I - 1)) :=
@@ -99,7 +109,7 @@ theorem perronRieszKernel_zero (c t : ℝ) : perronRieszKernel 0 c t = 0 := by
   · simp [perronRieszKernel_def, hline]
   · rw [perronRieszKernel_def, Complex.ofReal_zero, Complex.zero_cpow hline, zero_div]
 
-/-- At ratio one, the Perron–Riesz kernel equals `((c + i t) * (c + i t - 1))⁻¹`. -/
+/-- At ratio one, the Perron–Riesz kernel equals $`\left((c + i t)(c + i t - 1)\right)^{-1}`. -/
 @[simp]
 theorem perronRieszKernel_one (c t : ℝ) :
     perronRieszKernel 1 c t = (((c : ℂ) + t * I) * ((c : ℂ) + t * I - 1))⁻¹ := by
@@ -115,8 +125,8 @@ private theorem perronRieszKernel_eq_mul_shifted (x c t : ℝ) :
     congr 1
     ring
 
-/-- Partial-fraction decomposition of the Perron–Riesz kernel in terms of `TauCeti.perronIntegrand`
-away from the two poles `0` and `1`. -/
+/-- Partial-fraction decomposition of the Perron–Riesz kernel in terms of
+{name}`TauCeti.perronIntegrand` away from the two poles $`0` and $`1`. -/
 theorem perronRieszKernel_eq_sub (x c t : ℝ) (h0 : (c : ℂ) + t * I ≠ 0)
     (h1 : (c : ℂ) + t * I ≠ 1) :
     perronRieszKernel x c t = (x : ℂ) * perronIntegrand x (c - 1) t - perronIntegrand x c t := by
@@ -129,8 +139,8 @@ theorem perronRieszKernel_eq_sub (x c t : ℝ) (h0 : (c : ℂ) + t * I ≠ 0)
     field_simp
     ring
 
-/-- Pointwise quadratic decay of the Perron–Riesz kernel for `0 ≤ x`:
-`‖perronRieszKernel x c t‖ ≤ x ^ c / ((min |c| |c - 1|) ^ 2 + t ^ 2)`. -/
+/-- Pointwise quadratic decay of the Perron–Riesz kernel for $`0 \le x`:
+{lean}`‖perronRieszKernel x c t‖ ≤ x ^ c / ((min |c| |c - 1|) ^ 2 + t ^ 2)`. -/
 theorem norm_perronRieszKernel_le {x : ℝ} (hx : 0 ≤ x) (c t : ℝ) :
     ‖perronRieszKernel x c t‖ ≤ x ^ c / ((min |c| |c - 1|) ^ 2 + t ^ 2) := by
   set δ : ℝ := min |c| |c - 1|
@@ -166,9 +176,10 @@ theorem norm_perronRieszKernel_le {x : ℝ} (hx : 0 ≤ x) (c t : ℝ) :
       rw [perronRieszKernel_def, norm_div, norm_mul, hnum]
       exact div_le_div_of_nonneg_left (Real.rpow_nonneg hx c) hpos hden
 
-/-- Change of the Perron–Riesz kernel in the ratio, to the left of the pole at one: for `0 < z`,
-`0 ≤ η` and `0 < σ < 1`,
-`‖perronRieszKernel (z * (1 + η)) σ t - perronRieszKernel z σ t‖ ≤ η z ^ σ / |σ + i t - 1|`. -/
+/-- Change of the Perron–Riesz kernel in the ratio, to the left of the pole at one: for $`0 < z`,
+$`0 \le \eta` and $`0 < \sigma < 1`,
+$`\left\| \operatorname{perronRieszKernel}(z (1 + \eta), \sigma, t) - \operatorname{perronRieszKernel}(z, \sigma, t) \right\| \le \eta z^{\sigma} / |\sigma + i t - 1|`.
+-/
 theorem norm_perronRieszKernel_mul_one_add_sub_le {z η σ : ℝ} (hz : 0 < z) (hη : 0 ≤ η)
     (hσ : 0 < σ) (hσ₁ : σ < 1) (t : ℝ) :
     ‖perronRieszKernel (z * (1 + η)) σ t - perronRieszKernel z σ t‖ ≤
@@ -203,7 +214,8 @@ theorem norm_perronRieszKernel_mul_one_add_sub_le {z η σ : ℝ} (hz : 0 < z) (
       rw [Real.mul_rpow hz.le hη.le]; ring
     _ = _ := by rw [hexp, mul_div_mul_right _ _ hs₀]; ring
 
-/-- The Perron–Riesz kernel is continuous in the height `t` on any pole-free line `c ≠ 0, c ≠ 1`. -/
+/-- The Perron–Riesz kernel is continuous in the height $`t` on any pole-free line
+$`c \ne 0, c \ne 1`. -/
 theorem continuous_perronRieszKernel (x : ℝ) {c : ℝ} (hc0 : c ≠ 0) (hc1 : c ≠ 1) :
     Continuous (perronRieszKernel x c) := by
   rcases eq_or_ne x 0 with rfl | hx
@@ -218,8 +230,8 @@ theorem continuous_perronRieszKernel (x : ℝ) {c : ℝ} (hc0 : c ≠ 0) (hc1 : 
     exact (continuous_const.mul (continuous_perronIntegrand hx (sub_ne_zero.mpr hc1))).sub
       (continuous_perronIntegrand hx hc0)
 
-/-- The Perron–Riesz kernel `t ↦ perronRieszKernel x c t` is integrable over `ℝ` for `0 ≤ x` on
-any pole-free line `c ≠ 0, c ≠ 1`. -/
+/-- The Perron–Riesz kernel {lean}`fun t ↦ perronRieszKernel x c t` is integrable over $`\mathbb{R}`
+for $`0 \le x` on any pole-free line $`c \ne 0, c \ne 1`. -/
 theorem integrable_perronRieszKernel {x c : ℝ} (hx : 0 ≤ x) (hc0 : c ≠ 0) (hc1 : c ≠ 1) :
     Integrable (perronRieszKernel x c) := by
   have hc1' : c - 1 ≠ 0 := sub_ne_zero.mpr hc1
@@ -230,8 +242,8 @@ theorem integrable_perronRieszKernel {x c : ℝ} (hx : 0 ≤ x) (hc0 : c ≠ 0) 
   rw [perronRieszKernel_eq_mul_shifted x c t]
   simp [ascPochhammer_succ_eval]
 
-/-- **Evaluation of the Perron–Riesz kernel**: for `0 ≤ x` and `1 < c`,
-`((2 * π)⁻¹) * ∫ t : ℝ, perronRieszKernel x c t = if 1 ≤ x then x - 1 else 0`. -/
+/-- *Evaluation of the Perron–Riesz kernel*: for $`0 \le x` and $`1 < c`,
+{lean}`((2 * π)⁻¹) * ∫ t : ℝ, perronRieszKernel x c t = if 1 ≤ x then x - 1 else 0`. -/
 theorem inv_mul_integral_perronRieszKernel {x c : ℝ} (hx : 0 ≤ x) (hc : 1 < c) :
     ((2 * π : ℝ) : ℂ)⁻¹ * ∫ t : ℝ, perronRieszKernel x c t =
       if 1 ≤ x then (x : ℂ) - 1 else 0 := by
@@ -260,12 +272,12 @@ theorem inv_mul_integral_perronRieszKernel {x c : ℝ} (hx : 0 ≤ x) (hc : 1 < 
     · have hle : 1 - x⁻¹ ≤ 0 := sub_nonpos.mpr ((one_le_inv₀ hxpos).mpr (not_le.mp hx1).le)
       simp [hx1, max_eq_right hle]
 
-/-- The order-`j` Perron kernel at ratio `x` on the line `s = c + it`:
-`x ^ s` divided by the falling factorial `s * (s - 1) * ... * (s - j)`. -/
+/-- The order-{lean}`j` Perron kernel at ratio {lean}`x` on the line $`s = c + it`:
+$`x^s` divided by the falling factorial $`s (s - 1) \cdots (s - j)`. -/
 noncomputable def iteratedPerronKernel (j : ℕ) (x c t : ℝ) : ℂ :=
   (x : ℂ) ^ ((c : ℂ) + t * I) / (descPochhammer ℂ (j + 1)).eval ((c : ℂ) + t * I)
 
-/-- Defining equation of `TauCeti.iteratedPerronKernel`. -/
+/-- Defining equation of {name}`TauCeti.iteratedPerronKernel`. -/
 theorem iteratedPerronKernel_def (j : ℕ) (x c t : ℝ) :
     iteratedPerronKernel j x c t =
       (x : ℂ) ^ ((c : ℂ) + t * I) / (descPochhammer ℂ (j + 1)).eval ((c : ℂ) + t * I) :=
@@ -322,8 +334,8 @@ theorem iteratedPerronKernel_succ (j : ℕ) (x : ℝ) {c : ℝ}
   simp only [s, div_div_eq_mul_div, ← sub_div, ← mul_sub, sub_sub_cancel]
   rw [← mul_div_assoc, mul_left_comm, inv_mul_cancel₀ hn, mul_one]
 
-/-- At a nonnegative ratio, the iterated Perron kernel of order `j ≥ 1` is integrable
-on every line whose abscissa avoids the integers from `0` to `j`. -/
+/-- At a nonnegative ratio, the iterated Perron kernel of order $`j \ge 1` is integrable
+on every line whose abscissa avoids the integers from $`0` to {lean}`j`. -/
 theorem integrable_iteratedPerronKernel {j : ℕ} (hj : 1 ≤ j) {x c : ℝ} (hx : 0 ≤ x)
     (hc : ∀ k : ℕ, k ≤ j → c ≠ k) : Integrable (iteratedPerronKernel j x c) := by
   induction j, hj using Nat.le_induction generalizing c with
@@ -340,9 +352,9 @@ theorem integrable_iteratedPerronKernel {j : ℕ} (hj : 1 ≤ j) {x c : ℝ} (hx
       (by simpa using hc (j + 1) le_rfl)]
     exact ((hshift.const_mul (x : ℂ)).sub hbase).const_mul _
 
-/-- For `1 ≤ j` on a line `j < c`, the normalized integral of the order-`j` Perron
-kernel at a nonnegative ratio is `(x - 1)^j / j!` for `1 ≤ x` and zero otherwise.
-This is the kernel evaluation in Kedlaya, *Notes on analytic number theory*, §1.6, Exercise 6. -/
+/-- For $`1 \le j` on a line $`j < c`, the normalized integral of the order-{lean}`j` Perron
+kernel at a nonnegative ratio is $`(x - 1)^j / j!` for $`1 \le x` and zero otherwise.
+This is the kernel evaluation in Kedlaya, _Notes on analytic number theory_, §1.6, Exercise 6. -/
 theorem inv_mul_integral_iteratedPerronKernel {j : ℕ} (hj : 1 ≤ j) {x c : ℝ}
     (hx : 0 ≤ x) (hc : (j : ℝ) < c) :
     ((2 * π : ℝ) : ℂ)⁻¹ * ∫ t : ℝ, iteratedPerronKernel j x c t =
@@ -372,7 +384,7 @@ theorem inv_mul_integral_iteratedPerronKernel {j : ℕ} (hj : 1 ≤ j) {x c : �
           ring
         · simp
 
-/-- Collecting the `n`-th `L`-series term into `TauCeti.perronRieszKernel`. -/
+/-- Collecting the {lean}`n`-th $`L`-series term into {name}`TauCeti.perronRieszKernel`. -/
 theorem term_mul_perronRieszKernel (y c : ℝ) (a : ℕ → ℂ) (n : ℕ) (t : ℝ) :
     LSeries.term a ((c : ℂ) + t * I) n * perronRieszKernel y c t =
       a n * perronRieszKernel (y / n) c t := by
@@ -411,9 +423,11 @@ private theorem lintegral_norm_term_mul_perronRieszKernel_ne_top {a : ℕ → �
   rw [hfin]
   exact ENNReal.ofReal_lt_top
 
-/-- **Integrability in Perron–Riesz inversion**: for `0 ≤ y` on any pole-free line `c ≠ 0, c ≠ 1`,
-`t ↦ LSeries a (c + i t) * perronRieszKernel y c t` is integrable on `ℝ` (when `LSeriesSummable`
-fails at `c`, `LSeries` vanishes along the line so the integrand is zero). -/
+/-- *Integrability in Perron–Riesz inversion*: for $`0 \le y` on any pole-free line
+$`c \ne 0, c \ne 1`,
+$`t \mapsto \operatorname{LSeries}(a, c + i t) \cdot \operatorname{perronRieszKernel}(y, c, t)` is
+integrable on $`\mathbb{R}` (when {name}`LSeriesSummable` fails at {lean}`c`, {name}`LSeries`
+vanishes along the line so the integrand is zero). -/
 theorem integrable_LSeries_mul_perronRieszKernel (a : ℕ → ℂ) {y c : ℝ} (hy : 0 ≤ y)
     (hc0 : c ≠ 0) (hc1 : c ≠ 1) :
     Integrable fun t : ℝ ↦ LSeries a ((c : ℂ) + t * I) * perronRieszKernel y c t := by
@@ -430,9 +444,10 @@ theorem integrable_LSeries_mul_perronRieszKernel (a : ℕ → ℂ) {y c : ℝ} (
     rw [hzero]
     exact integrable_zero ℝ ℂ volume
 
-/-- **Perron–Riesz inversion formula**: for `1 < c`, `0 ≤ y`, and
-`LSeriesSummable a (c : ℂ)`,
-`((2 * π)⁻¹) * ∫ t : ℝ, LSeries a (c + i t) * perronRieszKernel y c t = TauCeti.rieszSum a y`. -/
+/-- *Perron–Riesz inversion formula*: for $`1 < c`, $`0 \le y`, and
+{lean}`LSeriesSummable a (c : ℂ)`,
+$`(2\pi)^{-1} \int_{\mathbb{R}} \operatorname{LSeries}(a, c + i t) \cdot \operatorname{perronRieszKernel}(y, c, t) \, dt = \operatorname{rieszSum}(a, y)`.
+-/
 theorem inv_mul_integral_LSeries_mul_perronRieszKernel_eq_rieszSum {a : ℕ → ℂ} {y c : ℝ}
     (hy : 0 ≤ y) (hc : 1 < c) (h : LSeriesSummable a (c : ℂ)) :
     ((2 * π : ℝ) : ℂ)⁻¹ * ∫ t : ℝ, LSeries a ((c : ℂ) + t * I) * perronRieszKernel y c t =

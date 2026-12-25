@@ -11,45 +11,50 @@ public import TauCeti.NumberTheory.NumberField.Frobenius.FixedField.Inertia
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.Negligible
 import TauCeti.NumberTheory.NumberField.ResidueDegree
 import TauCeti.RingTheory.DedekindDomain.PrimesAbove
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chebotarev for residue degrees in nonnormal subfields
 
-Let `L/K` be a finite Galois extension of number fields, `H ≤ Gal(L/K)`, and `E = L ^ H`.
-The field `E/K` need not be normal. At a prime of `K` unramified in `L`, there is a prime of
-`E` of residue degree `n` exactly when the Frobenius class contains an element `σ` with
-`H.relIndex (Subgroup.zpowers σ) = n`. This index is the least positive exponent sending
-`σ` into `H`, so for `n = 1` the condition is that the class meets `H`.
+Let $`L/K` be a finite Galois extension of number fields, $`H \le \operatorname{Gal}(L/K)`, and
+$`E = L^H`. The field $`E/K` need not be normal. At a prime of $`K` unramified in $`L`, there is a
+prime of $`E` of residue degree $`n` exactly when the Frobenius class contains an element $`\sigma`
+with $`[\langle\sigma\rangle : \langle\sigma\rangle \cap H] = n` (in Lean, {name}`Subgroup.relIndex`
+of $`H` relative to {name}`Subgroup.zpowers` of $`\sigma` equals $`n`). This index is the least
+positive exponent sending $`\sigma` into $`H`, so for $`n = 1` the condition is that the class meets
+$`H`.
 
-The relevant classes give a disjoint union of Frobenius fibres. Chebotarev computes its
-Dirichlet density as the sum of their class sizes divided by `#Gal(L/K)`. The primes ramified
-in `L` form a finite exceptional set, so the same density holds without an unramifiedness
-restriction. Each base prime is counted once, even if several primes above it have degree `n`.
-Taking `L` to be a Galois closure gives the non-Galois residue-degree form of Chebotarev.
+The relevant classes give a disjoint union of Frobenius fibres. Chebotarev computes its Dirichlet
+density as the sum of their class sizes divided by $`\#\operatorname{Gal}(L/K)`. The primes ramified
+in $`L` form a finite exceptional set, so the same density holds without an unramifiedness
+restriction. Each base prime is counted once, even if several primes above it have degree $`n`.
+Taking $`L` to be a Galois closure gives the non-Galois residue-degree form of Chebotarev.
 
 Since the primes of absolute residue degree greater than one have density zero, every Frobenius
 class also contains infinitely many primes of absolute residue degree one.
 
 ## Main results
 
-* `NumberField.Chebotarev.exists_inertiaDeg_eq_iff_of_mem_frobeniusPrimeSet`: the arithmetic
-  characterization within one Frobenius fibre.
-* `NumberField.Chebotarev.setOf_exists_inertiaDeg_eq_inter_compl_ramifiedPrimes`: the exact
+* {forward}`NumberField.Chebotarev.exists_inertiaDeg_eq_iff_of_mem_frobeniusPrimeSet`: the
+  arithmetic characterization within one Frobenius fibre.
+* {forward}`NumberField.Chebotarev.setOf_exists_inertiaDeg_eq_inter_compl_ramifiedPrimes`: the exact
   union of the selected fibres away from ramification in the Galois extension.
-* `NumberField.Chebotarev.hasDirichletDensity_setOf_exists_inertiaDeg_eq`: the resulting
+* {forward}`NumberField.Chebotarev.hasDirichletDensity_setOf_exists_inertiaDeg_eq`: the resulting
   density, including all base primes.
-* `NumberField.Chebotarev.infinite_frobeniusPrimeSet_inter_setOf_inertiaDeg_eq_one`: every
-  Frobenius class contains infinitely many primes of residue degree one over `ℚ`.
-* `NumberField.Chebotarev.exists_notMem_prime_absNorm_mem_frobeniusPrimeSet`: for any conjugacy
-  class `C` of `Gal(L/K)` and finite set `T`, there exists a prime `w ∉ T` of prime absolute norm
-  whose Frobenius class is `C`.
+* {forward}`NumberField.Chebotarev.infinite_frobeniusPrimeSet_inter_setOf_inertiaDeg_eq_one`: every
+  Frobenius class contains infinitely many primes of residue degree one over $`\mathbb{Q}`.
+* {forward}`NumberField.Chebotarev.exists_notMem_prime_absNorm_mem_frobeniusPrimeSet`: for any
+  conjugacy class $`C` of $`\operatorname{Gal}(L/K)` and finite set $`T`, there exists a prime
+  $`w \notin T` of prime absolute norm whose Frobenius class is $`C`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §9 and Chapter VII, §13.
-* The arithmetic input is `Ideal.inertiaDeg_under_fixedField_eq_relIndex`; the analytic inputs
-  are `NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet` and
-  `TauCeti.hasDirichletDensity_higherDegreePrimes`.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §9 and Chapter VII, §13.
+* The arithmetic input is {name}`Ideal.inertiaDeg_under_fixedField_eq_relIndex`; the analytic inputs
+  are {name}`NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet` and
+  {name}`TauCeti.hasDirichletDensity_higherDegreePrimes`.
 -/
 
 public section
@@ -62,9 +67,9 @@ namespace NumberField.Chebotarev
 variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L]
   [Algebra K L] [IsGalois K L]
 
-/-- Within an unramified Frobenius fibre, a prime admits a prime of residue degree `n` in
-`L ^ H` exactly when some representative of its Frobenius class has cyclic relative index `n`.
-No normality of `H` is required. -/
+/-- Within an unramified Frobenius fibre, a prime admits a prime of residue degree {lean}`n` in
+$`L^H` exactly when some representative of its Frobenius class has cyclic relative index {lean}`n`.
+No normality of {lean}`H` is required. -/
 theorem exists_inertiaDeg_eq_iff_of_mem_frobeniusPrimeSet
     {H : Subgroup (L ≃ₐ[K] L)} {n : ℕ} {𝔭 : HeightOneSpectrum (𝓞 K)}
     {C : ConjClasses (L ≃ₐ[K] L)} (h𝔭 : 𝔭 ∈ frobeniusPrimeSet K L C) :
@@ -115,9 +120,9 @@ theorem exists_inertiaDeg_eq_one_iff_exists_mem_fixingSubgroup_of_mem_frobeniusP
 
 variable (K L) in
 open scoped Classical in
-/-- Away from primes ramified in `L`, the primes admitting residue degree `n` in `L ^ H`
+/-- Away from primes ramified in {lean}`L`, the primes admitting residue degree {lean}`n` in $`L^H`
 are exactly the union of the Frobenius fibres whose class contains an element of cyclic
-relative index `n`. -/
+relative index {lean}`n`. -/
 theorem setOf_exists_inertiaDeg_eq_inter_compl_ramifiedPrimes
     (H : Subgroup (L ≃ₐ[K] L)) (n : ℕ) :
     {𝔭 : HeightOneSpectrum (𝓞 K) | ∃ 𝔓 : HeightOneSpectrum (𝓞 ↥(fixedField H)),
@@ -139,10 +144,11 @@ theorem setOf_exists_inertiaDeg_eq_inter_compl_ramifiedPrimes
 
 variable (K L) in
 open scoped Classical in
-/-- **Non-Galois residue-degree Chebotarev.** The primes of `K` admitting a prime of residue
-degree `n` in `L ^ H` have Dirichlet density the sum of `#C / #Gal(L/K)` over the classes `C`
-containing an element `σ` with `[⟨σ⟩ : ⟨σ⟩ ∩ H] = n`. This includes primes ramified in `L`;
-they can only change the selected union of Frobenius fibres by a finite set. -/
+/-- *Non-Galois residue-degree Chebotarev.* The primes of {lean}`K` admitting a prime of residue
+degree {lean}`n` in $`L^H` have Dirichlet density the sum of $`\#C / \#\operatorname{Gal}(L/K)` over
+the classes $`C` containing an element $`\sigma` with
+$`[\langle\sigma\rangle : \langle\sigma\rangle \cap H] = n`. This includes primes ramified in
+{lean}`L`; they can only change the selected union of Frobenius fibres by a finite set. -/
 theorem hasDirichletDensity_setOf_exists_inertiaDeg_eq
     (H : Subgroup (L ≃ₐ[K] L)) (n : ℕ) :
     NumberField.Set.HasDirichletDensity
@@ -165,8 +171,9 @@ theorem hasDirichletDensity_setOf_exists_inertiaDeg_eq
   tauto
 
 variable (K L) in
-/-- **Frobenius classes of residue degree one.** Every conjugacy class `C` of `Gal(L/K)` is the
-Frobenius class of infinitely many primes of `𝓞 K` of residue degree one over `ℚ`. -/
+/-- *Frobenius classes of residue degree one.* Every conjugacy class {lean}`C` of
+$`\operatorname{Gal}(L/K)` is the Frobenius class of infinitely many primes of {lean}`𝓞 K` of
+residue degree one over $`\mathbb{Q}`. -/
 theorem infinite_frobeniusPrimeSet_inter_setOf_inertiaDeg_eq_one (C : ConjClasses (L ≃ₐ[K] L)) :
     (frobeniusPrimeSet K L C ∩ {𝔭 | 𝔭.asIdeal.inertiaDeg ℤ = 1}).Infinite := by
   have h := (TauCeti.hasDirichletDensity_inter_compl_higherDegreePrimes_iff.mpr
@@ -178,10 +185,10 @@ theorem infinite_frobeniusPrimeSet_inter_setOf_inertiaDeg_eq_one (C : ConjClasse
   have hle := TauCeti.mem_higherDegreePrimes.not.mp hdeg
   exact ⟨hC, by simp only [Set.mem_ofPred_eq]; omega⟩
 
-/-- **Degree-one primes outside a finite set realize every Frobenius class.** For a finite Galois
-extension `L / K` of number fields, a conjugacy class `C` of `Gal(L/K)`, and a finite set `T` of
-finite places of `K`, there exists a prime `w ∉ T` of prime absolute norm whose Frobenius class in
-`L` is `C`. -/
+/-- *Degree-one primes outside a finite set realize every Frobenius class.* For a finite Galois
+extension $`L / K` of number fields, a conjugacy class {lean}`C` of $`\operatorname{Gal}(L/K)`, and
+a finite set {lean}`T` of finite places of {lean}`K`, there exists a prime $`w \notin T` of prime
+absolute norm whose Frobenius class in {lean}`L` is {lean}`C`. -/
 theorem exists_notMem_prime_absNorm_mem_frobeniusPrimeSet
     {T : Set (HeightOneSpectrum (𝓞 K))} (hT : T.Finite)
     (C : ConjClasses (L ≃ₐ[K] L)) :

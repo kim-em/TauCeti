@@ -10,6 +10,9 @@ public import TauCeti.Combinatorics.Tree.HomeomorphicEmbedding
 import TauCeti.Combinatorics.Tree.Kruskal
 import TauCeti.Data.List.Forall2
 import Mathlib.Basic.Finite.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplification orders are well-founded
@@ -27,24 +30,24 @@ and of the rules occur, and Kruskal's theorem applies to plane trees with these 
 
 ## Main definitions
 
-* `FirstOrder.Language.Term.toPlaneTree`: a term as a plane tree labelled by function symbols and
-  variables.
+* {forward}`FirstOrder.Language.Term.toPlaneTree`: a term as a plane tree labelled by function
+  symbols and variables.
 
 ## Main statements
 
-* `TauCeti.eq_or_rel_of_embeds_toPlaneTree`: if the tree of `s` embeds into the
-  tree of `t`, then `s = t` or `s` lies below `t` in every transitive monotone relation with the
+* {forward}`TauCeti.eq_or_rel_of_embeds_toPlaneTree`: if the tree of $`s` embeds into the
+  tree of $`t`, then $`s = t` or $`s` lies below $`t` in every transitive monotone relation with the
   subterm property.
-* `TauCeti.wellFounded_of_isSimplification`: Dershowitz's theorem.
-* `TauCeti.wellFounded_rewrites_of_isSimplification`: Dershowitz's termination theorem for finite
-  sets of rules.
+* {forward}`TauCeti.wellFounded_of_isSimplification`: Dershowitz's theorem.
+* {forward}`TauCeti.wellFounded_rewrites_of_isSimplification`: Dershowitz's termination theorem for
+  finite sets of rules.
 
 ## References
 
 * J. H. Gallier, *What's so special about Kruskal's theorem and the ordinal Γ₀? A survey of some
   results in proof theory*, Annals of Pure and Applied Logic 53 (1991), 199-260: Definition 11.9,
   Theorem 11.11, Definition 11.12 and Corollary 11.13.
-* N. Dershowitz, *Termination of rewriting*, Journal of Symbolic Computation 3 (1987), 69-116:
+* N. Dershowitz, _Termination of rewriting_, Journal of Symbolic Computation 3 (1987), 69-116:
   Lemma 2 and Theorem 8.
 -/
 
@@ -56,19 +59,19 @@ open TauCeti
 
 variable {L : Language} {α : Type*}
 
-/-- A term as a plane tree: a variable `x` is the leaf labelled `x`, and `func f ts` is the node
-labelled by the symbol `f` with the trees of the arguments `ts 0, ..., ts (n - 1)` as children, in
-order. -/
+/-- A term as a plane tree: a variable $`x` is the leaf labelled $`x`, and
+$`\operatorname{func}(f, ts)` is the node labelled by the symbol $`f` with the trees of the
+arguments $`ts(0), \ldots, ts(n - 1)` as children, in order. -/
 def toPlaneTree : L.Term α → PlaneTree ((Σ n, L.Functions n) ⊕ α)
   | var x => .node (.inr x) []
   | func f ts => .node (.inl ⟨_, f⟩) (List.ofFn fun i => toPlaneTree (ts i))
 
-/-- The tree of a variable `x` is the leaf labelled `x`. -/
+/-- The tree of a variable {lean}`x` is the leaf labelled {lean}`x`. -/
 @[simp]
 theorem toPlaneTree_var (x : α) : (var x : L.Term α).toPlaneTree = .node (.inr x) [] := by
   rw [toPlaneTree]
 
-/-- The tree of `func f ts` is the node labelled `f` whose children are the trees of the
+/-- The tree of {lean}`func f ts` is the node labelled {lean}`f` whose children are the trees of the
 arguments, in order. -/
 @[simp]
 theorem toPlaneTree_func {n : ℕ} (f : L.Functions n) (ts : Fin n → L.Term α) :
@@ -99,8 +102,8 @@ open FirstOrder Language Term
 
 variable {L : Language} {α : Type*} {r : L.Term α → L.Term α → Prop}
 
-/-- If the tree of `s` embeds into the tree of `t` with equal labels, then `s = t` or `s` lies below
-`t` in every transitive monotone relation with the subterm property. -/
+/-- If the tree of {lean}`s` embeds into the tree of {lean}`t` with equal labels, then $`s = t` or
+{lean}`s` lies below {lean}`t` in every transitive monotone relation with the subterm property. -/
 theorem eq_or_rel_of_embeds_toPlaneTree [IsTrans (L.Term α) r] (hmono : IsMonotoneTermRel r)
     (hsub : HasSubtermProperty r) {s t : L.Term α}
     (h : PlaneTree.Embeds (· = ·) s.toPlaneTree t.toPlaneTree) : s = t ∨ r s t := by
@@ -140,7 +143,7 @@ theorem not_embeds_toPlaneTree_of_rel [IsStrictOrder (L.Term α) r] (hmono : IsM
   · exact irrefl _ h
   · exact irrefl _ (_root_.trans hst h)
 
-/-- **Dershowitz's theorem.** Over finitely many function symbols and finitely many variables, a
+/-- *Dershowitz's theorem.* Over finitely many function symbols and finitely many variables, a
 strict order on terms that is monotone and has the subterm property is well-founded. -/
 theorem wellFounded_of_isSimplification [Finite (Σ n, L.Functions n)] [Finite α]
     (r : L.Term α → L.Term α → Prop) [IsStrictOrder (L.Term α) r]
@@ -152,7 +155,7 @@ theorem wellFounded_of_isSimplification [Finite (Σ n, L.Functions n)] [Finite �
   exact not_embeds_toPlaneTree_of_rel hmono hsub
     (Nat.rel_of_forall_rel_succ_of_lt (Function.swap r) (f := t) ht hij) he
 
-/-- **Dershowitz's termination theorem.** A finite set of rules terminates if every rule decreases
+/-- *Dershowitz's termination theorem.* A finite set of rules terminates if every rule decreases
 in a stable and monotone strict order with the subterm property. The signature and the type of
 variables are arbitrary. -/
 theorem wellFounded_rewrites_of_isSimplification {R : L.Term α → L.Term α → Prop}

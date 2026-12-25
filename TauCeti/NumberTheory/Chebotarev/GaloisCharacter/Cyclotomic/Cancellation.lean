@@ -8,22 +8,26 @@ module
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Cancellation
 public import TauCeti.NumberTheory.Chebotarev.GaloisCharacter.Cyclotomic.Basic
 import TauCeti.NumberTheory.NumberField.Global.RayClass.Character.Cancellation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cancellation for the ideal weight of a cyclotomic Galois character
 
-Let `F = K(μ_m)` be an `m`-th cyclotomic extension of a number field `K` and `χ` a character of
-`Gal(F/K)` whose ray class character `χ ∘ cyclotomicArtin K F m` of `cyclotomicModulus K m` is
-nontrivial. This file provides cancellation for the ideal weight `galoisCharacterUnitaryWeight χ`
-with its Euler factors at the primes dividing `m` deleted: its ideal partial sums are
-`O(x ^ (1 - 1 / [K : ℚ]))`. At such a prime the weight can be a root of unity rather than `0` (the
-prime may be unramified in `F`), so the restricted weight is the one that agrees with the ray class
-character.
+Let $`F = K(\mu_m)` be an $`m`-th cyclotomic extension of a number field $`K` and $`\chi` a
+character of $`\operatorname{Gal}(F/K)` whose ray class character
+$`\chi \circ \operatorname{cyclotomicArtin}(K, F, m)` of $`\operatorname{cyclotomicModulus}(K, m)`
+is nontrivial. This file provides cancellation for the ideal weight
+$`\operatorname{galoisCharacterUnitaryWeight}(\chi)` with its Euler factors at the primes dividing
+$`m` deleted: its ideal partial sums are $`O(x^{1 - 1 / [K : \mathbb{Q}]})`. At such a prime the
+weight can be a root of unity rather than $`0` (the prime may be unramified in $`F`), so the
+restricted weight is the one that agrees with the ray class character.
 
 ## Main results
 
-* `MonoidHom.hasCancellation_restrictAway_galoisCharacterUnitaryWeight`: the weight restricted away
-  from the primes dividing `m` has cancellation.
+* {forward}`MonoidHom.hasCancellation_restrictAway_galoisCharacterUnitaryWeight`: the weight
+  restricted away from the primes dividing $`m` has cancellation.
 -/
 
 public section
@@ -56,10 +60,10 @@ private theorem restrictAway_galoisCharacterUnitaryWeight (χ : (F ≃ₐ[K] F) 
   · simp only [hI, ite_false]
     rw [RayClassCharacter.toMultiplicativeIdealWeight_apply_of_not_isPrimeTo _ hI]
 
-/-- **Cancellation for a cyclotomic Galois character, away from the level.** For `F = K(μ_m)`
-and a character `χ` of `Gal(F/K)` whose ray class character `χ ∘ cyclotomicArtin K F m` is
-nontrivial, the ideal weight of `χ` with the Euler factors at the primes dividing `m` deleted has
-cancellation. -/
+/-- *Cancellation for a cyclotomic Galois character, away from the level.* For $`F = K(\mu_m)` and a
+character {lean}`χ` of $`\operatorname{Gal}(F/K)` whose ray class character
+{lean}`χ ∘ cyclotomicArtin K F m` is nontrivial, the ideal weight of {lean}`χ` with the Euler
+factors at the primes dividing {lean}`m` deleted has cancellation. -/
 theorem hasCancellation_restrictAway_galoisCharacterUnitaryWeight (χ : (F ≃ₐ[K] F) →* ℂˣ)
     (hχ : χ.comp (cyclotomicArtin K F m) ≠ 1) :
     HasCancellation ((galoisCharacterUnitaryWeight (L := F) χ).restrictAway

@@ -8,58 +8,67 @@ module
 public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 public import Mathlib.NumberTheory.ArithmeticFunction.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative functions with a common prime-power recurrence
 
-A Hecke eigensystem is multiplicative and satisfies, at every prime `p`, the recurrence
+A Hecke eigensystem is multiplicative and satisfies, at every prime $`p`, the recurrence
 
-```text
+```
 a (p ^ (r + 2)) = a p * a (p ^ (r + 1)) - w p * a (p ^ r),
 ```
 
-whose weight `w p` depends on the level and weight but **not** on the eigenform. This file
+whose weight $`w(p)` depends on the level and weight but *not* on the eigenform. This file
 records what that shared recurrence buys: such a function is determined by its values at the
 primes alone, so two of them that agree at every prime are equal.
 
-Distinct such functions are therefore **linearly independent**. That is the arithmetic half of
+Distinct such functions are therefore *linearly independent*. That is the arithmetic half of
 multiplicity one for Hecke eigenforms: eigenforms with different eigenvalue systems cannot cancel
 each other, whatever the coefficients. It is stated twice, because the two forms suit different
-consumers: pointwise, as "a relation `∑ᵢ cᵢ · Gᵢ n = 0` holding for every `n ≥ 1` forces every
-coefficient to vanish", and as `LinearIndependent R G`. The two agree because an
-`ArithmeticFunction` vanishes at `0` by definition, so a module relation is exactly a pointwise
-relation at every `n ≥ 1`.
+consumers: pointwise, as "a relation $`\sum_i c_i \cdot G_i(n) = 0` holding for every $`n \ge 1`
+forces every coefficient to vanish", and as {name}`LinearIndependent` $`R` $`G`. The two agree
+because an {name}`ArithmeticFunction` vanishes at $`0` by definition, so a module relation is
+exactly a pointwise relation at every $`n \ge 1`.
 
 ## Main results
 
-* `ArithmeticFunction.eq_on_prime_pow_of_eq_on_primes_of_rec`: the recurrence alone — no
+* {forward}`ArithmeticFunction.eq_on_prime_pow_of_eq_on_primes_of_rec`: the recurrence alone — no
   multiplicativity — propagates agreement from the primes to the prime powers.
-* `ArithmeticFunction.IsMultiplicative.eq_iff_eq_on_primes_of_rec`: two multiplicative functions
-  obeying the same recurrence are equal if and only if they agree at every prime.
-* `ArithmeticFunction.IsMultiplicative.exists_prime_ne_of_ne_of_rec`: contrapositively, two
+* {forward}`ArithmeticFunction.IsMultiplicative.eq_iff_eq_on_primes_of_rec`: two multiplicative
+  functions obeying the same recurrence are equal if and only if they agree at every prime.
+* {forward}`ArithmeticFunction.IsMultiplicative.exists_prime_ne_of_ne_of_rec`: contrapositively, two
   distinct such functions differ at some prime.
-* `ArithmeticFunction.IsMultiplicative.sum_mul_prime_eq_zero`: multiplying a vanishing relation by
-  the value at a prime leaves it vanishing.
-* `ArithmeticFunction.IsMultiplicative.eq_zero_of_sum_mul_eq_zero`: **the independence theorem**,
-  in its finite-support form, which is the elimination engine.
-* `ArithmeticFunction.IsMultiplicative.linearIndependent_of_rec`: the same as
-  `LinearIndependent R G`.
+* {forward}`ArithmeticFunction.IsMultiplicative.sum_mul_prime_eq_zero`: multiplying a vanishing
+  relation by the value at a prime leaves it vanishing.
+* {forward}`ArithmeticFunction.IsMultiplicative.eq_zero_of_sum_mul_eq_zero`: *the independence
+  theorem*, in its finite-support form, which is the elimination engine.
+* {forward}`ArithmeticFunction.IsMultiplicative.linearIndependent_of_rec`: the same as
+  {name}`LinearIndependent` $`R` $`G`.
 
 ## References
 
-Ported from AINTLIB's `LeanModularForms` project
+Ported from AINTLIB's LeanModularForms project
 ([github.com/CBirkbeck/AINTLIB](https://github.com/CBirkbeck/AINTLIB), commit
-`6d87d596a5372d5b122c47b7082d4c3afa9b7c3b`, Apache 2.0),
-`projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/Newforms/MainLemmaProof.lean`
-(`eq_prime_powers_of_eq_primes_of_rec`, `support_eq_empty_of_pairwise_distinct_rec`). That project
-works over a bare `ℕ → ℂ` with its own multiplicativity predicate; here the statements are over
-Mathlib's `ArithmeticFunction.IsMultiplicative`. The recurrence and its propagation to prime
+[6d87d596a5372d5b122c47b7082d4c3afa9b7c3b][AINTLIB-6d87d59], Apache 2.0),
+file [LeanModularForms/HeckeRIngs/GL2/Newforms/MainLemmaProof.lean][MainLemmaProof] of its
+projects/LeanModularForms directory
+(the source's lemma propagating agreement from primes to prime powers, the source's lemma on
+pairwise distinct functions sharing the recurrence). That project works over a bare
+$`\mathbb{N} \to \mathbb{C}` with its own multiplicativity predicate; here the statements are over
+Mathlib's {name}`ArithmeticFunction.IsMultiplicative`. The recurrence and its propagation to prime
 powers need only a zero, a multiplication and a subtraction; the equality criterion needs a
 commutative monoid with zero carrying a subtraction; and the independence results hold over any
 commutative ring without zero divisors.
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], Theorem 5.8.2.
-* [T. Miyake, *Modular forms*][miyake1989], Theorem 4.6.12.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], Theorem
+  5.8.2.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Theorem 4.6.12.
+
+[AINTLIB-6d87d59]: https://github.com/CBirkbeck/AINTLIB/tree/6d87d596a5372d5b122c47b7082d4c3afa9b7c3b
+[MainLemmaProof]: https://github.com/CBirkbeck/AINTLIB/blob/6d87d596a5372d5b122c47b7082d4c3afa9b7c3b/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/Newforms/MainLemmaProof.lean
 -/
 
 public section
@@ -70,17 +79,17 @@ section Recurrence
 
 variable {R : Type*} [Zero R] [Mul R] [Sub R]
 
-/-- **A common prime-power recurrence**: `f (p ^ (r + 2)) = f p * f (p ^ (r + 1)) - w p * f (p ^ r)`
-at every prime `p`, with the weight `w` a function of the prime alone. For Hecke eigensystems
-`w p = χ p * p ^ (k - 1)`, which is why the weight is shared by every eigenform of a given level
-and weight — and that sharing is what the results here need. -/
+/-- *A common prime-power recurrence*: $`f(p^{r + 2}) = f(p) \cdot f(p^{r + 1}) - w(p) \cdot f(p^r)`
+at every prime $`p`, with the weight {lean}`w` a function of the prime alone. For Hecke eigensystems
+$`w(p) = \chi(p) \cdot p^{k - 1}`, which is why the weight is shared by every eigenform of a given
+level and weight — and that sharing is what the results here need. -/
 def HasPrimePowerRec (f : ArithmeticFunction R) (w : ℕ → R) : Prop :=
   ∀ p : ℕ, p.Prime → ∀ r : ℕ, f (p ^ (r + 2)) = f p * f (p ^ (r + 1)) - w p * f (p ^ r)
 
-/-- **Prime values determine prime-power values, given a shared recurrence.** Two functions
-obeying the same recurrence, agreeing at `1` and at every prime, agree at every prime power: the
-recurrence propagates the agreement upward from `r = 0, 1`. Multiplicativity is not needed —
-only the value at `1`, which is where the induction starts. -/
+/-- *Prime values determine prime-power values, given a shared recurrence.* Two functions
+obeying the same recurrence, agreeing at $`1` and at every prime, agree at every prime power: the
+recurrence propagates the agreement upward from $`r = 0, 1`. Multiplicativity is not needed —
+only the value at $`1`, which is where the induction starts. -/
 theorem eq_on_prime_pow_of_eq_on_primes_of_rec {f g : ArithmeticFunction R} {w : ℕ → R}
     (h1 : f 1 = g 1) (hfr : HasPrimePowerRec f w) (hgr : HasPrimePowerRec g w)
     (hp : ∀ p : ℕ, p.Prime → f p = g p) {p : ℕ} (hprime : p.Prime) (a : ℕ) :
@@ -98,8 +107,8 @@ section CommMonoidWithZero
 
 variable {R : Type*} [CommMonoidWithZero R] [Sub R]
 
-/-- **Two multiplicative functions with a common recurrence are equal iff they agree at the
-primes.** Compare `ArithmeticFunction.IsMultiplicative.eq_iff_eq_on_prime_powers`, which needs
+/-- *Two multiplicative functions with a common recurrence are equal iff they agree at the
+primes.* Compare {name}`ArithmeticFunction.IsMultiplicative.eq_iff_eq_on_prime_powers`, which needs
 agreement at every prime power. -/
 theorem eq_iff_eq_on_primes_of_rec {f g : ArithmeticFunction R} {w : ℕ → R}
     (hf : f.IsMultiplicative) (hg : g.IsMultiplicative)
@@ -109,9 +118,9 @@ theorem eq_iff_eq_on_primes_of_rec {f g : ArithmeticFunction R} {w : ℕ → R}
   ⟨fun h _ _ ↦ h ▸ rfl, fun hp ↦ (eq_iff_eq_on_prime_powers f hf g hg).2 fun _p a hprime ↦
     eq_on_prime_pow_of_eq_on_primes_of_rec (hf.1.trans hg.1.symm) hfr hgr hp hprime a⟩
 
-/-- **Distinct multiplicative functions with a common recurrence differ at a prime.** The
-contrapositive of `eq_iff_eq_on_primes_of_rec`, and the form the independence argument uses: it
-is what lets a relation be cut down at a single prime. -/
+/-- *Distinct multiplicative functions with a common recurrence differ at a prime.* The
+contrapositive of {name}`eq_iff_eq_on_primes_of_rec`, and the form the independence argument uses:
+it is what lets a relation be cut down at a single prime. -/
 theorem exists_prime_ne_of_ne_of_rec {f g : ArithmeticFunction R} {w : ℕ → R}
     (hf : f.IsMultiplicative) (hg : g.IsMultiplicative)
     (hfr : HasPrimePowerRec f w) (hgr : HasPrimePowerRec g w) (hne : f ≠ g) :
@@ -125,10 +134,10 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- **Multiplying a vanishing relation by the value at a prime keeps it vanishing.** If the `Gᵢ`
-are multiplicative and share the recurrence with weight `w`, and `∑ᵢ cᵢ · Gᵢ n = 0` for every
-`n ≥ 1`, then `∑ᵢ cᵢ · Gᵢ p · Gᵢ n = 0` for every prime `p` and every `n`. The weight must be
-the same for every `i`. -/
+/-- *Multiplying a vanishing relation by the value at a prime keeps it vanishing.* If the $`G_i` are
+multiplicative and share the recurrence with weight {lean}`w`, and $`\sum_i c_i \cdot G_i(n) = 0`
+for every $`n \ge 1`, then $`\sum_i c_i \cdot G_i(p) \cdot G_i(n) = 0` for every prime {lean}`p` and
+every {lean}`n`. The weight must be the same for every $`i`. -/
 theorem sum_mul_prime_eq_zero {ι : Type*} {w : ℕ → R} {s : Finset ι}
     {G : ι → ArithmeticFunction R} (hmul : ∀ i ∈ s, (G i).IsMultiplicative)
     (hrec : ∀ i ∈ s, HasPrimePowerRec (G i) w) {c : ι → R}
@@ -162,9 +171,9 @@ theorem sum_mul_prime_eq_zero {ι : Type*} {w : ℕ → R} {s : Finset ι}
     simp [hrel (p ^ (r + 2) * m) (Nat.one_le_iff_ne_zero.2 (by positivity)),
       hrel (p ^ r * m) (Nat.one_le_iff_ne_zero.2 (by positivity))]
 
-/-- **Distinct multiplicative functions with a common prime-power recurrence are independent.**
-If `∑ᵢ cᵢ · Gᵢ n = 0` for every `n ≥ 1`, where the `Gᵢ` are pairwise distinct, multiplicative and
-share the recurrence, then every `cᵢ` vanishes.
+/-- *Distinct multiplicative functions with a common prime-power recurrence are independent.* If
+$`\sum_i c_i \cdot G_i(n) = 0` for every $`n \ge 1`, where the $`G_i` are pairwise distinct,
+multiplicative and share the recurrence, then every $`c_i` vanishes.
 
 See Diamond–Shurman Theorem 5.8.2 and Miyake Theorem 4.6.12. -/
 theorem eq_zero_of_sum_mul_eq_zero {ι : Type*} [NoZeroDivisors R] {w : ℕ → R}
@@ -208,14 +217,14 @@ theorem eq_zero_of_sum_mul_eq_zero {ι : Type*} [NoZeroDivisors R] {w : ℕ → 
       simpa [hmulr.map_one] using h1
     · exact ht i hi
 
-/-- **Distinct multiplicative functions with a common prime-power recurrence are linearly
-independent**, in Mathlib's sense: the family `G` is `LinearIndependent R`.
+/-- *Distinct multiplicative functions with a common prime-power recurrence are linearly
+independent*, in Mathlib's sense: the family {lean}`G` is {lean}`LinearIndependent R`.
 
-This is `eq_zero_of_sum_mul_eq_zero` read through `linearIndependent_iff'`. The two say the same
-thing, because an `ArithmeticFunction` vanishes at `0` by definition: a module relation
-`∑ᵢ gᵢ • Gᵢ = 0` is exactly a pointwise relation at every `n ≥ 1`. Which form is convenient
-depends on the consumer — the finite-support statement is the elimination engine, this one is what
-plugs into the linear-algebra API. -/
+This is {name}`eq_zero_of_sum_mul_eq_zero` read through {name}`linearIndependent_iff'`. The two say
+the same thing, because an {name}`ArithmeticFunction` vanishes at $`0` by definition: a module
+relation $`\sum_i g_i \bullet G_i = 0` is exactly a pointwise relation at every $`n \ge 1`. Which
+form is convenient depends on the consumer — the finite-support statement is the elimination engine,
+this one is what plugs into the linear-algebra API. -/
 theorem linearIndependent_of_rec {ι : Type*} [NoZeroDivisors R] {w : ℕ → R}
     {G : ι → ArithmeticFunction R} (hmul : ∀ i, (G i).IsMultiplicative)
     (hrec : ∀ i, HasPrimePowerRec (G i) w) (hdist : Function.Injective G) :

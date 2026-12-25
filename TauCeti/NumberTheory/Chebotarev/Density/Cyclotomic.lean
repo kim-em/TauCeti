@@ -14,29 +14,37 @@ import TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.IdealZetaSum
 import TauCeti.NumberTheory.Chebotarev.Density.Ramification
 import TauCeti.NumberTheory.Chebotarev.GaloisCharacter.Cyclotomic.Series
 import TauCeti.NumberTheory.Chebotarev.GaloisCharacter.PrimeSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chebotarev density for cyclotomic extensions
 
-Let `F = K(μ_m)` be a cyclotomic extension of the number field `K`. For every `σ ∈ Gal(F/K)`,
-the primes of `𝓞 K` whose Frobenius is `σ` have Dirichlet density `1 / #Gal(F/K)`.
+Let $`F = K(\mu_m)` be a cyclotomic extension of the number field $`K`. For every
+$`\sigma \in \operatorname{Gal}(F/K)`, the primes of $`\mathcal{O} K` whose Frobenius is $`\sigma`
+have Dirichlet density $`1 / \#\operatorname{Gal}(F/K)`.
 
 ## Main results
 
-* `NumberField.Chebotarev.hasDirichletDensity_cyclotomicFrobenius`: the Frobenius fibre of any
-  `σ ∈ Gal(K(μ_m)/K)` has Dirichlet density `1 / #Gal(K(μ_m)/K)`.
-* `NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet_galEquivZMod_symm`: over
-  `ℚ`, the density of the fibre tagged by any unit modulo `m` is `1 / φ(m)`.
-* `NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet_cyclotomic_five`: each fibre
-  of a fifth cyclotomic field has density `1/4`.
+* {forward}`NumberField.Chebotarev.hasDirichletDensity_cyclotomicFrobenius`: the Frobenius fibre of
+  any $`\sigma \in \operatorname{Gal}(K(\mu_m)/K)` has Dirichlet density
+  $`1 / \#\operatorname{Gal}(K(\mu_m)/K)`.
+* {forward}`NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet_galEquivZMod_symm`: over
+  $`\mathbb{Q}`, the density of the fibre tagged by any unit modulo $`m` is $`1 / \varphi(m)`.
+* {forward}`NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet_cyclotomic_five`: each
+  fibre of a fifth cyclotomic field has density $`1/4`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §13.
-* The same character-orthogonality argument is formalized as `Chebotarev.chebotarev_cyclotomic`
-  in AINTLIB, <https://github.com/CBirkbeck/aintlib> (Apache-2.0), commit
-  `8102fa09bbf570f3e991adfdb2d6d70b48cb5b5e`, file
-  `projects/Chebotarev/CebotarevDensity/Cyclotomic.lean`.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §13.
+* The same character-orthogonality argument is formalized as AINTLIB's cyclotomic Chebotarev theorem
+  in AINTLIB, {url}`https://github.com/CBirkbeck/aintlib` (Apache-2.0), commit
+  [8102fa09bbf570f3e991adfdb2d6d70b48cb5b5e][aintlib-8102fa0], file
+  [projects/Chebotarev/CebotarevDensity/Cyclotomic.lean][Cyclotomic].
+
+[aintlib-8102fa0]: https://github.com/CBirkbeck/aintlib/tree/8102fa09bbf570f3e991adfdb2d6d70b48cb5b5e
+[Cyclotomic]: https://github.com/CBirkbeck/aintlib/blob/8102fa09bbf570f3e991adfdb2d6d70b48cb5b5e/projects/Chebotarev/CebotarevDensity/Cyclotomic.lean
 -/
 
 open Filter IsDedekindDomain NumberField TauCeti
@@ -79,8 +87,9 @@ namespace NumberField.Chebotarev
 variable (K F : Type*) [Field K] [NumberField K] [Field F] [NumberField F] [Algebra K F]
   [IsGalois K F]
 
-/-- **Chebotarev density for cyclotomic extensions.** For `F = K(μ_m)` and any `σ ∈ Gal(F/K)`,
-the primes of `𝓞 K` whose Frobenius in `F` is `σ` have Dirichlet density `1 / #Gal(F/K)`. -/
+/-- *Chebotarev density for cyclotomic extensions.* For $`F = K(\mu_m)` and any
+$`\sigma \in \operatorname{Gal}(F/K)`, the primes of {lean}`𝓞 K` whose Frobenius in {lean}`F` is
+{lean}`σ` have Dirichlet density $`1 / \#\operatorname{Gal}(F/K)`. -/
 theorem hasDirichletDensity_cyclotomicFrobenius (m : ℕ)
     [IsCyclotomicExtension {m} K F] (σ : F ≃ₐ[K] F) :
     NumberField.Set.HasDirichletDensity (frobeniusPrimeSet K F (ConjClasses.mk σ))
@@ -98,8 +107,8 @@ theorem hasDirichletDensity_cyclotomicFrobenius (m : ℕ)
     ← σ.natCard_mul_primeIdealZetaSum_frobeniusPrimeSet ht]
   simp
 
-/-- Over `ℚ`, the Frobenius fibre tagged by a unit modulo the cyclotomic level `m` has
-Dirichlet density `1 / φ(m)`. -/
+/-- Over $`\mathbb{Q}`, the Frobenius fibre tagged by a unit modulo the cyclotomic level {lean}`m`
+has Dirichlet density $`1 / \varphi(m)`. -/
 theorem hasDirichletDensity_frobeniusPrimeSet_galEquivZMod_symm
     (F : Type*) [Field F] [NumberField F] (m : ℕ) [NeZero m]
     [IsCyclotomicExtension {m} ℚ F] [IsGalois ℚ F] (a : (ZMod m)ˣ) :
@@ -112,7 +121,7 @@ theorem hasDirichletDensity_frobeniusPrimeSet_galEquivZMod_symm
       ((IsCyclotomicExtension.Rat.galEquivZMod m F).symm a)
 
 /-- Each of the four arithmetic Frobenius fibres of a fifth cyclotomic field has Dirichlet
-density `1/4`. -/
+density $`1/4`. -/
 theorem hasDirichletDensity_frobeniusPrimeSet_cyclotomic_five
     (F : Type*) [Field F] [NumberField F] [IsCyclotomicExtension {5} ℚ F] [IsGalois ℚ F]
     (a : (ZMod 5)ˣ) :

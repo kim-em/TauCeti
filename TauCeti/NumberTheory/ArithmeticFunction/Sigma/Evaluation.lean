@@ -12,19 +12,23 @@ import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.NumberTheory.TsumDivisorsAntidiagonal
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating divisor-sum series
 
 The integral divisor-sum series converges at a parameter of norm less than one in a complete
 seminormed ring, since its coefficients grow polynomially. Its value is the sum of its evaluated
-coefficients; in a non-archimedean ring its norm is at most that of the parameter. In any
-seminormed ring with `‖1‖ = 1`, regrouping the series by divisors as the Lambert series
-`∑ d ^ k qᵈ / (1 - qᵈ)` bounds its norm by `(∑ n ^ k ‖q‖ ^ n) / (1 - ‖q‖)`, a bound that is
-sharp to first order in `‖q‖` and so suited to explicit numerical estimates of Eisenstein series.
-When the target is normed and commutative, `evalIntSeries_divisorSumSeries`
-identifies evaluation of the formal series `divisorSumSeries k` under `evalIntSeries` with its
-analytic value `divisorSumAt k q`.
+coefficients; in a non-archimedean ring its norm is at most that of the parameter. In any seminormed
+ring with $`\|1\| = 1`, regrouping the series by divisors as the Lambert series
+$`\sum_d d^k q^d / (1 - q^d)` bounds its norm by $`(\sum_n n^k \|q\|^n) / (1 - \|q\|)`, a bound that
+is sharp to first order in $`\|q\|` and so suited to explicit numerical estimates of Eisenstein
+series. When the target is normed and commutative,
+{forward (full := TauCeti.evalIntSeries_divisorSumSeries)}`evalIntSeries_divisorSumSeries`
+identifies evaluation of the formal series $`\operatorname{divisorSumSeries}(k)` under
+{forward}`TauCeti.evalIntSeries` with its analytic value $`\operatorname{divisorSumAt}(k, q)`.
 -/
 
 public section
@@ -36,8 +40,8 @@ namespace TauCeti
 
 variable {K : Type*} [SeminormedRing K]
 
-/-- The divisor-sum series `s_k(q) = ∑ σ_k(n) q^n` converges for `‖q‖ < 1`: its coefficients are at
-most `n ^ (k + 1)`. -/
+/-- The divisor-sum series $`s_k(q) = \sum_n \sigma_k(n) q^n` converges for $`\|q\| < 1`: its
+coefficients are at most $`n^{k + 1}`. -/
 theorem summable_divisorSumSeries [CompleteSpace K] (k : ℕ) {q : K} (hq : ‖q‖ < 1) :
     Summable (fun n : ℕ ↦ (((σ k n : ℕ) : ℤ) : K) * q ^ n) := by
   refine .of_norm_bounded ((summable_pow_mul_geometric_of_norm_lt_one (k + 1)
@@ -54,7 +58,7 @@ theorem summable_divisorSumSeries [CompleteSpace K] (k : ℕ) {q : K} (hq : ‖q
         exact_mod_cast sigma_le_pow_succ k n
 
 /-- Evaluation of the integral divisor-sum series in a seminormed ring. In a complete ring it
-converges for `‖q‖ < 1` (`summable_divisorSumSeries`). -/
+converges for $`\|q\| < 1` ({name}`summable_divisorSumSeries`). -/
 noncomputable def divisorSumAt (k : ℕ) (q : K) : K :=
   ∑' n : ℕ, (((σ k n : ℕ) : ℤ) : K) * q ^ n
 
@@ -63,8 +67,9 @@ theorem divisorSumAt_def (k : ℕ) (q : K) :
     divisorSumAt k q = ∑' n : ℕ, (((σ k n : ℕ) : ℤ) : K) * q ^ n := by
   simp only [divisorSumAt]
 
-/-- The divisor-sum series as a sum over positive integers, `s_k(q) = ∑_{n ≥ 1} σ_k(n) qⁿ`, the
-form in which Mathlib states the `q`-expansions of Eisenstein series. -/
+/-- The divisor-sum series as a sum over positive integers,
+$`s_k(q) = \sum_{n \ge 1} \sigma_k(n) q^n`, the form in which Mathlib states the
+{lean}`q`-expansions of Eisenstein series. -/
 theorem divisorSumAt_eq_tsum_pnat (k : ℕ) (q : K) :
     divisorSumAt k q = ∑' n : ℕ+, (σ k n : K) * q ^ (n : ℕ) := by
   rw [divisorSumAt_def, tsum_pnat_eq_tsum_of_eq_zero (f := fun n : ℕ ↦ (σ k n : K) * q ^ n)
@@ -87,8 +92,8 @@ theorem map_divisorSumAt [CompleteSpace K] {L : Type*} [NormedRing L] (f : K →
     evalIntSeries q hq (divisorSumSeries k) = divisorSumAt k q := by
   simp only [evalIntSeries_apply, coeff_divisorSumSeries, divisorSumAt_def]
 
-/-- In a non-archimedean ring the divisor-sum series has no constant term, so `‖s_k(q)‖ ≤ ‖q‖` for
-`‖q‖ < 1`. -/
+/-- In a non-archimedean ring the divisor-sum series has no constant term, so
+$`\|s_k(q)\| \le \|q\|` for $`\|q\| < 1`. -/
 theorem norm_divisorSumAt_le [IsUltrametricDist K] (k : ℕ) {q : K} (hq : ‖q‖ < 1) :
     ‖divisorSumAt k q‖ ≤ ‖q‖ := by
   rw [divisorSumAt_def]
@@ -100,8 +105,8 @@ theorem norm_divisorSumAt_le [IsUltrametricDist K] (k : ℕ) {q : K} (hq : ‖q�
     _ ≤ ‖q‖ ^ n := norm_pow_le' q hn
     _ ≤ ‖q‖ := pow_le_of_le_one (norm_nonneg _) hq.le hn.ne'
 
-/-- **The Lambert bound for the divisor-sum series.** In a seminormed ring with `‖1‖ = 1`,
-`‖s_k(q)‖ ≤ (∑ n ^ k ‖q‖ ^ n) / (1 - ‖q‖)` for `‖q‖ < 1`. -/
+/-- *The Lambert bound for the divisor-sum series.* In a seminormed ring with $`\|1\| = 1`,
+$`\|s_k(q)\| \le (\sum_n n^k \|q\|^n) / (1 - \|q\|)` for $`\|q\| < 1`. -/
 theorem norm_divisorSumAt_le_tsum_div_one_sub [NormOneClass K] (k : ℕ) {q : K} (hq : ‖q‖ < 1) :
     ‖divisorSumAt k q‖ ≤ (∑' n : ℕ, (n : ℝ) ^ k * ‖q‖ ^ n) / (1 - ‖q‖) := by
   set r := ‖q‖

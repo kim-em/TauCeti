@@ -14,98 +14,125 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.QuadraticDiscriminant
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Binary quadratic forms and the action of `SL(2, R)`
+# Binary quadratic forms and the action of $`\operatorname{SL}(2, R)`
 
-A binary quadratic form over a commutative ring `R` is a polynomial `a x² + b x y + c y²`; here it
-is recorded by its three coefficients, as `TauCeti.BinaryQuadraticForm R`. The group `SL(2, R)` acts
-on such forms by linear change of variables, and over `ℤ` the forms that are positive definite of a
-fixed discriminant `-D < 0` form a sub-action. Its orbits are the classes counted, with weights, by
-the Hurwitz class number `H(D)` (`TauCeti.hurwitzClassNumber`). Through the form `v ↦ det(v, M v)`
-attached to an integer matrix `M`, they also describe the `SL(2, ℤ)`-conjugacy classes of integer
-matrices of fixed trace and determinant, which is how they enter the Eichler–Selberg trace formula.
-This file supplies the action on which both descriptions are built.
+A binary quadratic form over a commutative ring $`R` is a polynomial $`a x^2 + b x y + c y^2`; here
+it is recorded by its three coefficients, as {forward_lean}`TauCeti.BinaryQuadraticForm R`. The
+group $`\operatorname{SL}(2, R)` acts on such forms by linear change of variables, and over
+$`\mathbb{Z}` the forms that are positive definite of a fixed discriminant $`-D < 0` form a
+sub-action. Its orbits are the classes counted, with weights, by the Hurwitz class number $`H(D)`
+({name (scope := "TauCeti.NumberTheory.HurwitzClassNumber")}`TauCeti.hurwitzClassNumber`). Through
+the form $`v \mapsto \det(v, M v)` attached to an integer matrix $`M`, they also describe the
+$`\operatorname{SL}(2, \mathbb{Z})`-conjugacy classes of integer matrices of fixed trace and
+determinant, which is how they enter the Eichler–Selberg trace formula. This file supplies the
+action on which both descriptions are built.
 
-The action is on the left, by `γ • f = f ∘ γ⁻¹`. For `γ = !![p, q; r, s]` the inverse is the
-adjugate `!![s, -q; -r, p]` (Mathlib's `Matrix.SpecialLinearGroup.SL2_inv_expl`), so
-`(γ • f)(x, y) = f(s x - q y, -r x + p y)` and the new coefficients are
+The action is on the left, by $`\gamma \cdot f = f \circ \gamma^{-1}`. For
+{forward_lean}`γ = !![p, q; r, s]` the inverse is the adjugate {forward_lean}`!![s, -q; -r, p]`
+(Mathlib's {name}`Matrix.SpecialLinearGroup.SL2_inv_expl`), so
+$`(\gamma \cdot f)(x, y) = f(s x - q y, -r x + p y)` and the new coefficients are
 ```
 a' = a s² - b r s + c r²
 b' = b (p s + q r) - 2 a q s - 2 c p r
 c' = a q² - b p q + c p².
 ```
 Only the entries of the adjugate occur, so the action laws are polynomial identities and need no
-determinant hypothesis. The substitution `f ↦ f ∘ γ` found in much of the classical literature is
-a right action; composing with `γ⁻¹` instead gives the left action that `MulAction` expects, with
-the same orbits. With this convention `T • ⟨a, b, c⟩ = ⟨a, b - 2 a, a - b + c⟩` and
-`S • ⟨a, b, c⟩ = ⟨c, -b, a⟩`, where `S` and `T` are Mathlib's `ModularGroup.S = !![0, -1; 1, 0]`
-and `ModularGroup.T = !![1, 1; 0, 1]` (`T_smul`, `S_smul`).
-It is also the convention for which the root `(-b + √(-D)) / (2 a)` of a positive definite form
-moves by the Möbius action of `γ` on the upper half-plane.
+determinant hypothesis. The substitution $`f \mapsto f \circ \gamma` found in much of the classical
+literature is a right action; composing with $`\gamma^{-1}` instead gives the left action that
+{name}`MulAction` expects, with the same orbits. With this convention
+$`T \cdot \langle a, b, c\rangle = \langle a, b - 2 a, a - b + c\rangle` and
+$`S \cdot \langle a, b, c\rangle = \langle c, -b, a\rangle`, where $`S` and $`T` are Mathlib's
+{lean}`(ModularGroup.S : Matrix (Fin 2) (Fin 2) ℤ) = !![0, -1; 1, 0]` and
+{lean}`(ModularGroup.T : Matrix (Fin 2) (Fin 2) ℤ) = !![1, 1; 0, 1]`
+({forward (full := TauCeti.BinaryQuadraticForm.T_smul)}`T_smul`,
+{forward (full := TauCeti.BinaryQuadraticForm.S_smul)}`S_smul`). It is also the convention for which
+the root $`(-b + \sqrt{-D}) / (2 a)` of a positive definite form moves by the Möbius action of
+$`\gamma` on the upper half-plane.
 
-The discriminant `discrim a b c = b² - 4 a c` changes by the factor `(det γ)² = 1`. Positivity of
-the leading coefficient is then preserved: `(γ • f).a = f(s, -r)` is a value of the non-negative
-form `f`, and a form of negative discriminant with non-negative leading coefficient has positive
-leading coefficient. This needs `D ≠ 0`: the form `⟨1, 2, 1⟩` of discriminant `0` is sent by
-`!![1, 0; 1, 1]` to a form with leading coefficient `0`.
+The discriminant $`\operatorname{discrim}(a, b, c) = b^2 - 4 a c` changes by the factor
+$`(\det \gamma)^2 = 1`. Positivity of the leading coefficient is then preserved:
+$`a(\gamma \cdot f) = f(s, -r)` is a value of the non-negative form $`f`, and a form of negative
+discriminant with non-negative leading coefficient has positive leading coefficient. This needs
+$`D \ne 0`: the form $`\langle1, 2, 1\rangle` of discriminant $`0` is sent by {lean}`!![1, 0; 1, 1]`
+to a form with leading coefficient $`0`.
 
-Mathlib's `QuadraticForm R (Fin 2 → R)` is not used, because its discriminant is built from the
-associated bilinear form and so requires `2` to be invertible in `R`, which fails over `ℤ`.
+Mathlib's {name}`QuadraticForm` over $`R` on $`\operatorname{Fin} 2 \to R` is not used, because its
+discriminant is built from the associated bilinear form and so requires $`2` to be invertible in
+$`R`, which fails over $`\mathbb{Z}`.
 
 ## Main definitions
 
-* `TauCeti.BinaryQuadraticForm R`: the binary quadratic form `a x² + b x y + c y²` over `R`.
-* `TauCeti.BinaryQuadraticForm.equivProd`: a form is its triple of coefficients `(a, b, c)`.
+* {forward_lean}`TauCeti.BinaryQuadraticForm R`: the binary quadratic form $`a x^2 + b x y + c y^2`
+  over $`R`.
+* {forward}`TauCeti.BinaryQuadraticForm.equivProd`: a form is its triple of coefficients
+  $`(a, b, c)`.
 * Binary quadratic forms inherit coefficientwise addition and scalar multiplication, including
-  `Module S (TauCeti.BinaryQuadraticForm R)` whenever `R` is an `S`-module.
-* `TauCeti.BinaryQuadraticForm.discrim`: its discriminant `b² - 4 a c`.
-* `TauCeti.BinaryQuadraticForm.eval`: its value `a x² + b x y + c y²` at `(x, y)`.
-* `TauCeti.BinaryQuadraticForm.map`: the form with coefficients mapped along a ring homomorphism,
-  for instance an integral form read over `ℤ_p` or `ℚ`; `TauCeti.BinaryQuadraticForm.map_val_mk`
-  says that the canonical integral lift of a form modulo `n` reduces back to it.
-* The instance `MulAction SL(2, R) (TauCeti.BinaryQuadraticForm R)`: the action
-  `γ • f = f ∘ γ⁻¹`, for a commutative ring `R`.
-* `TauCeti.BinaryQuadraticForm.formsOfDiscrim D`: the binary quadratic forms over `R` of fixed
-  discriminant `D`, as a sub-action of `SL(2, R)`.
-* `TauCeti.BinaryQuadraticForm.posDef D`: for `D ≠ 0`, the positive definite integral forms of
-  discriminant `-D`, as a sub-action of `SL(2, ℤ)`.
+  {forward_lean}`∀ (S R : Type) [Semiring S] [AddCommMonoid R] [Module S R], Module S (TauCeti.BinaryQuadraticForm R)`
+  whenever $`R` is an $`S`-module.
+* {forward}`TauCeti.BinaryQuadraticForm.discrim`: its discriminant $`b^2 - 4 a c`.
+* {forward}`TauCeti.BinaryQuadraticForm.eval`: its value $`a x^2 + b x y + c y^2` at $`(x, y)`.
+* {forward}`TauCeti.BinaryQuadraticForm.map`: the form with coefficients mapped along a ring
+  homomorphism, for instance an integral form read over $`\mathbb{Z}_p` or $`\mathbb{Q}`;
+  {forward}`TauCeti.BinaryQuadraticForm.map_val_mk` says that the canonical integral lift of a form
+  modulo $`n` reduces back to it.
+* The instance {name}`MulAction` of $`\operatorname{SL}(2, R)` on
+  {forward}`TauCeti.BinaryQuadraticForm` $`R`: the action $`\gamma \cdot f = f \circ \gamma^{-1}`,
+  for a commutative ring $`R`.
+* {forward}`TauCeti.BinaryQuadraticForm.formsOfDiscrim` $`D`: the binary quadratic forms over $`R`
+  of fixed discriminant $`D`, as a sub-action of $`\operatorname{SL}(2, R)`.
+* {forward}`TauCeti.BinaryQuadraticForm.posDef` $`D`: for $`D \ne 0`, the positive definite integral
+  forms of discriminant $`-D`, as a sub-action of $`\operatorname{SL}(2, \mathbb{Z})`.
 
 ## Main results
 
-* `TauCeti.BinaryQuadraticForm.smul_a`, `TauCeti.BinaryQuadraticForm.smul_b` and
-  `TauCeti.BinaryQuadraticForm.smul_c`: the coefficients of `γ • f`.
-* `TauCeti.BinaryQuadraticForm.eval_smul`: `γ • f` is `f ∘ γ⁻¹`.
-* `TauCeti.BinaryQuadraticForm.exists_eval_smul_iff`: `γ • f` and `f` take the same values.
-* `TauCeti.BinaryQuadraticForm.discrim_smul`: the discriminant is invariant under `SL(2, R)`.
-* `TauCeti.BinaryQuadraticForm.smul_map`: mapping coefficients is equivariant for the entrywise
-  map `SL(2, R) →* SL(2, S)`, so automorphs map to automorphs
-  (`TauCeti.BinaryQuadraticForm.map_mem_stabilizer_map`).
-* `TauCeti.BinaryQuadraticForm.T_zpow_smul`, `TauCeti.BinaryQuadraticForm.T_smul` and
-  `TauCeti.BinaryQuadraticForm.S_smul`: the action of `T ^ k`, `T` and `S` on coefficients.
-* `TauCeti.BinaryQuadraticForm.eval_add_mul_add_mul_of_sq_eq_zero`: the first-order coordinate
-  change, which adds `ε * disc(f) * (x u + y v)` to `f(x, y)` when `ε ^ 2 = 0`.
-* `TauCeti.BinaryQuadraticForm.eval_eq_mul_add_sq_sub`: completing the square,
-  `f(x, y) = a (x + b y / (2 a))² - (disc(f) / (4 a)) y²` over a field of characteristic not `2`.
-* `TauCeti.BinaryQuadraticForm.isUnit_det_of_quadratic_identity`: a coordinate change
+* {forward}`TauCeti.BinaryQuadraticForm.smul_a`, {forward}`TauCeti.BinaryQuadraticForm.smul_b` and
+  {forward}`TauCeti.BinaryQuadraticForm.smul_c`: the coefficients of $`\gamma \cdot f`.
+* {forward}`TauCeti.BinaryQuadraticForm.eval_smul`: $`\gamma \cdot f` is $`f \circ \gamma^{-1}`.
+* {forward}`TauCeti.BinaryQuadraticForm.exists_eval_smul_iff`: $`\gamma \cdot f` and $`f` take the
+  same values.
+* {forward}`TauCeti.BinaryQuadraticForm.discrim_smul`: the discriminant is invariant under
+  $`\operatorname{SL}(2, R)`.
+* {forward}`TauCeti.BinaryQuadraticForm.smul_map`: mapping coefficients is equivariant for the
+  entrywise map monoid homomorphism from $`\operatorname{SL}(2, R)` to $`\operatorname{SL}(2, S)`,
+  so automorphs map to automorphs ({forward}`TauCeti.BinaryQuadraticForm.map_mem_stabilizer_map`).
+* {forward}`TauCeti.BinaryQuadraticForm.T_zpow_smul`, {forward}`TauCeti.BinaryQuadraticForm.T_smul`
+  and {forward}`TauCeti.BinaryQuadraticForm.S_smul`: the action of $`T^k`, $`T` and $`S` on
+  coefficients.
+* {forward}`TauCeti.BinaryQuadraticForm.eval_add_mul_add_mul_of_sq_eq_zero`: the first-order
+  coordinate change, which adds $`\varepsilon \cdot \operatorname{disc}(f) \cdot (x(u) + y(v))` to
+  $`f(x, y)` when $`\varepsilon^2 = 0`.
+* {forward}`TauCeti.BinaryQuadraticForm.eval_eq_mul_add_sq_sub`: completing the square,
+  $`f(x, y) = a \left(x + \frac{b y}{2 a}\right)^2 - \frac{\operatorname{disc}(f)}{4 a} y^2` over a
+  field of characteristic not $`2`.
+* {forward}`TauCeti.BinaryQuadraticForm.isUnit_det_of_quadratic_identity`: a coordinate change
   producing a unit discriminant has unit determinant over any commutative ring.
-* `TauCeti.BinaryQuadraticForm.mem_formsOfDiscrim`: membership in `formsOfDiscrim D`.
-* `TauCeti.BinaryQuadraticForm.mem_posDef`: membership in `posDef D`.
+* {forward}`TauCeti.BinaryQuadraticForm.mem_formsOfDiscrim`: membership in
+  {forward (full := TauCeti.BinaryQuadraticForm.formsOfDiscrim)}`formsOfDiscrim` $`D`.
+* {forward}`TauCeti.BinaryQuadraticForm.mem_posDef`: membership in
+  {forward (full := TauCeti.BinaryQuadraticForm.posDef)}`posDef` $`D`.
 
 ## Implementation notes
 
-`discrim` and `equivProd` are exposed, so that the kernel can evaluate them, as `decide` does for
-the values of `TauCeti.hurwitzClassNumber`. The additive coefficient equivalence `addEquivProd`
-is also exposed to transport the module structure.
+{name}`discrim` and {forward (full := TauCeti.BinaryQuadraticForm.equivProd)}`equivProd` are
+exposed, so that the kernel can evaluate them, as {name}`decide` does for the values of
+{name (scope := "TauCeti.NumberTheory.HurwitzClassNumber")}`TauCeti.hurwitzClassNumber`. The
+additive coefficient equivalence
+{forward (full := TauCeti.BinaryQuadraticForm.addEquivProd)}`addEquivProd` is also exposed to
+transport the module structure.
 
 ## References
 
-* H. Cohen, *A Course in Computational Algebraic Number Theory*, Graduate Texts in Mathematics
+* H. Cohen, _A Course in Computational Algebraic Number Theory_, Graduate Texts in Mathematics
   138, Springer, 1993, §5.2–5.3.
-* D. A. Buell, *Binary Quadratic Forms: Classical Theory and Modern Computations*, Springer, 1989.
-* A. Popa and D. Zagier, *An elementary proof of the Eichler–Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105–122, arXiv:1711.00327.
-* F. F. Knudsen, *A closer look at the stacks of stable pointed curves*, arXiv:1106.1588v2
+* D. A. Buell, _Binary Quadratic Forms: Classical Theory and Modern Computations_, Springer, 1989.
+* A. Popa and D. Zagier, _An elementary proof of the Eichler–Selberg trace formula_,
+  J. Reine Angew. Math. *762* (2020), 105–122, arXiv:1711.00327.
+* F. F. Knudsen, _A closer look at the stacks of stable pointed curves_, arXiv:1106.1588v2
   (2012), Lemma 2.6 (the first-order coordinate change).
 -/
 
@@ -116,20 +143,21 @@ open scoped MatrixGroups
 
 namespace TauCeti
 
-/-- A binary quadratic form `a x² + b x y + c y²` over `R`, recorded by its three coefficients. -/
+/-- A binary quadratic form $`a x^2 + b x y + c y^2` over {lean}`R`, recorded by its three
+coefficients. -/
 @[ext]
 structure BinaryQuadraticForm (R : Type*) where
-  /-- The coefficient of `x²`. -/
+  /-- The coefficient of $`x^2`. -/
   a : R
-  /-- The coefficient of `x y`. -/
+  /-- The coefficient of $`x y`. -/
   b : R
-  /-- The coefficient of `y²`. -/
+  /-- The coefficient of $`y^2`. -/
   c : R
   deriving DecidableEq
 
 namespace BinaryQuadraticForm
 
-/-- A binary quadratic form is its triple of coefficients `(a, b, c)`. -/
+/-- A binary quadratic form is its triple of coefficients $`(a, b, c)`. -/
 @[expose, simps]
 def equivProd {R : Type*} : BinaryQuadraticForm R ≃ R × R × R where
   toFun f := (f.a, f.b, f.c)
@@ -260,27 +288,27 @@ section Semiring
 
 variable {R : Type*} [Semiring R]
 
-/-- The value `a x² + b x y + c y²` of the form `f` at `(x, y)`. -/
+/-- The value $`a x^2 + b x y + c y^2` of the form {lean}`f` at $`(x, y)`. -/
 def eval (f : BinaryQuadraticForm R) (x y : R) : R :=
   f.a * x ^ 2 + f.b * x * y + f.c * y ^ 2
 
-/-- The value of `f` at `(x, y)` is `a x² + b x y + c y²`. -/
+/-- The value of {lean}`f` at $`(x, y)` is $`a x^2 + b x y + c y^2`. -/
 theorem eval_def (f : BinaryQuadraticForm R) (x y : R) :
     f.eval x y = f.a * x ^ 2 + f.b * x * y + f.c * y ^ 2 :=
   (rfl)
 
-/-- The value of the form `⟨a, b, c⟩` at `(x, y)` is `a x² + b x y + c y²`. -/
+/-- The value of the form $`\langle a, b, c\rangle` at $`(x, y)` is $`a x^2 + b x y + c y^2`. -/
 @[simp]
 theorem eval_mk (a b c x y : R) :
     (⟨a, b, c⟩ : BinaryQuadraticForm R).eval x y = a * x ^ 2 + b * x * y + c * y ^ 2 :=
   (rfl)
 
-/-- The value of `f` at `(1, 0)` is its first coefficient `a`. -/
+/-- The value of {lean}`f` at $`(1, 0)` is its first coefficient {name}`a`. -/
 @[simp]
 theorem eval_one_zero (f : BinaryQuadraticForm R) : f.eval 1 0 = f.a := by
   simp [eval_def]
 
-/-- The value of `f` at `(0, 1)` is its last coefficient `c`. -/
+/-- The value of {lean}`f` at $`(0, 1)` is its last coefficient {name}`c`. -/
 @[simp]
 theorem eval_zero_one (f : BinaryQuadraticForm R) : f.eval 0 1 = f.c := by
   simp [eval_def]
@@ -319,8 +347,8 @@ section Map
 
 variable {S T : Type*} [Semiring S] [Semiring T]
 
-/-- The form `φ(a) x² + φ(b) x y + φ(c) y²` obtained by applying `φ : R →+* S` to the
-coefficients of `f = a x² + b x y + c y²`. -/
+/-- The form $`\varphi(a) x^2 + \varphi(b) x y + \varphi(c) y^2` obtained by applying
+{lean}`φ : R →+* S` to the coefficients of $`f = a x^2 + b x y + c y^2`. -/
 def map (φ : R →+* S) (f : BinaryQuadraticForm R) : BinaryQuadraticForm S :=
   ⟨φ f.a, φ f.b, φ f.c⟩
 
@@ -345,14 +373,15 @@ theorem map_map (φ : R →+* S) (ψ : S →+* T) (f : BinaryQuadraticForm R) :
     (f.map φ).map ψ = f.map (ψ.comp φ) :=
   (rfl)
 
-/-- Mapping the coefficients maps the values: `(f.map φ)(φ x, φ y) = φ (f(x, y))`. -/
+/-- Mapping the coefficients maps the values: {lean}`(f.map φ).eval (φ x) (φ y) = φ (f.eval x y)`.
+-/
 @[simp]
 theorem eval_map (φ : R →+* S) (f : BinaryQuadraticForm R) (x y : R) :
     (f.map φ).eval (φ x) (φ y) = φ (f.eval x y) := by
   simp [eval_def]
 
-/-- The integral form with the canonical lifts `ZMod.val` of the coefficients of a form modulo
-`n` reduces back to that form. -/
+/-- The integral form with the canonical lifts {name}`ZMod.val` of the coefficients of a form modulo
+{lean}`n` reduces back to that form. -/
 theorem map_val_mk {n : ℕ} [NeZero n] (f : BinaryQuadraticForm (ZMod n)) :
     (⟨f.a.val, f.b.val, f.c.val⟩ : BinaryQuadraticForm ℤ).map (Int.castRingHom _) = f := by
   ext <;> simp
@@ -380,8 +409,8 @@ variable {R : Type*} [Ring R]
     (n • f).eval x y = n • f.eval x y :=
   map_zsmul (evalLinearMap x y) n f
 
-/-- A binary quadratic form is determined by its values: `a` and `c` are the values at `(1, 0)`
-and `(0, 1)`, and `a + b + c` is the value at `(1, 1)`. -/
+/-- A binary quadratic form is determined by its values: {name}`a` and {name}`c` are the values at
+$`(1, 0)` and $`(0, 1)`, and $`a + b + c` is the value at $`(1, 1)`. -/
 theorem eval_injective : Function.Injective (eval : BinaryQuadraticForm R → R → R → R) := by
   intro f g h
   have h₁ := congrFun (congrFun h 1) 0
@@ -400,9 +429,10 @@ end Ring
 
 variable {R : Type*} [CommRing R]
 
-/-- If the binary form `am² + umn + bn²` becomes `Am² + Cmn + Bn²` under the
-coordinate change with matrix `!![e₁, f₁; e₂, f₂]`, and `4AB - C²` is a unit, then that matrix
-has unit determinant: the discriminants satisfy `4AB - C² = (e₁f₂ - f₁e₂)² (4ab - u²)`. -/
+/-- If the binary form $`a m^2 + u m n + b n^2` becomes $`A m^2 + C m n + B n^2` under the
+coordinate change with matrix {lean}`!![e₁, f₁; e₂, f₂]`, and $`4AB - C^2` is a unit, then that
+matrix has unit determinant: the discriminants satisfy
+$`4AB - C^2 = (e_1 f_2 - f_1 e_2)^2 (4ab - u^2)`. -/
 theorem isUnit_det_of_quadratic_identity {a b u e₁ e₂ f₁ f₂ A B C : R}
     (hdisc : IsUnit (4 * A * B - C ^ 2))
     (h : ∀ m n, a * (m * e₁ + n * f₁) ^ 2 + u * (m * e₁ + n * f₁) * (m * e₂ + n * f₂) +
@@ -416,20 +446,22 @@ theorem isUnit_det_of_quadratic_identity {a b u e₁ e₂ f₁ f₂ A B C : R}
   exact (isUnit_pow_iff two_ne_zero).1 (isUnit_of_mul_isUnit_left hdisc)
 
 
-/-- The discriminant `b² - 4 a c` of the form `a x² + b x y + c y²`. -/
+/-- The discriminant $`b^2 - 4 a c` of the form $`a x^2 + b x y + c y^2`. -/
 @[expose]
 protected def discrim (f : BinaryQuadraticForm R) : R :=
   discrim f.a f.b f.c
 
-/-- The discriminant of a form is Mathlib's `discrim` of its coefficients. -/
+/-- The discriminant of a form is Mathlib's {name}`discrim` of its coefficients. -/
 theorem discrim_def (f : BinaryQuadraticForm R) : f.discrim = discrim f.a f.b f.c :=
   rfl
 
-/-- The first-order coordinate change of a binary quadratic form: when `ε ^ 2 = 0`, moving the
-coordinates by `ε * (-2 * c * u + b * v)` and `ε * (b * u - 2 * a * v)` adds
-`ε * (disc(f) * (x * u + y * v))` to `f(x, y)`. No division by `2` is involved. When the
-discriminant is a unit, every first-order perturbation `ε * (α * x + β * y)` linear in `(x, y)` is
-thus absorbed by a coordinate change (Knudsen, arXiv:1106.1588v2, Lemma 2.6). -/
+/-- The first-order coordinate change of a binary quadratic form: when $`\varepsilon^2 = 0`, moving
+the coordinates by $`\varepsilon \cdot (-2 \cdot c \cdot u + b \cdot v)` and
+$`\varepsilon \cdot (b \cdot u - 2 \cdot a \cdot v)` adds
+$`\varepsilon \cdot (\operatorname{disc}(f) \cdot (x \cdot u + y \cdot v))` to $`f(x, y)`. No
+division by $`2` is involved. When the discriminant is a unit, every first-order perturbation
+$`\varepsilon \cdot (\alpha \cdot x + \beta \cdot y)` linear in $`(x, y)` is thus absorbed by a
+coordinate change (Knudsen, arXiv:1106.1588v2, Lemma 2.6). -/
 theorem eval_add_mul_add_mul_of_sq_eq_zero (f : BinaryQuadraticForm R) {ε : R} (hε : ε ^ 2 = 0)
     (x y u v : R) :
     f.eval (x + ε * (-2 * f.c * u + f.b * v)) (y + ε * (f.b * u - 2 * f.a * v)) =
@@ -439,8 +471,8 @@ theorem eval_add_mul_add_mul_of_sq_eq_zero (f : BinaryQuadraticForm R) {ε : R} 
     f.b * (-2 * f.c * u + f.b * v) * (f.b * u - 2 * f.a * v) +
     f.c * (f.b * u - 2 * f.a * v) ^ 2) * hε
 
-/-- Completing the square: over a field of characteristic not `2`, a form with `a ≠ 0` is
-`f(x, y) = a (x + b y / (2 a))² - (disc(f) / (4 a)) y²`. -/
+/-- Completing the square: over a field of characteristic not $`2`, a form with $`a \ne 0` is
+$`f(x, y) = a \left(x + \frac{b y}{2 a}\right)^2 - \frac{\operatorname{disc}(f)}{4 a} y^2`. -/
 theorem eval_eq_mul_add_sq_sub {K : Type*} [Field K] [NeZero (2 : K)]
     (f : BinaryQuadraticForm K) (ha : f.a ≠ 0) (x y : K) :
     f.eval x y = f.a * (x + f.b * y / (2 * f.a)) ^ 2 - f.discrim / (4 * f.a) * y ^ 2 := by
@@ -475,14 +507,15 @@ theorem c_ne_zero_of_not_isSquare_discrim {f : BinaryQuadraticForm ℤ}
   apply hf
   exact ⟨f.b, by simp [discrim_def, _root_.discrim, hc, pow_two]⟩
 
-/-- A nonsquare discriminant is nonzero, since `0 = 0 * 0` is a square. This lets results stated
-under `[NeZero D]` apply under the standing assumption `[Fact (¬ IsSquare D)]`. -/
+/-- A nonsquare discriminant is nonzero, since $`0 = 0 \cdot 0` is a square. This lets results
+stated under {lean}`[NeZero D]` apply under the standing assumption {lean}`[Fact (¬ IsSquare D)]`.
+-/
 instance neZero_of_fact_not_isSquare {D : ℤ} [Fact (¬ IsSquare D)] : NeZero D :=
   ⟨by rintro rfl; exact (Fact.out : ¬ IsSquare (0 : ℤ)) ⟨0, by simp⟩⟩
 
-/-- `γ • f` is the form `f ∘ γ⁻¹` (`eval_smul`). The coefficients are written through the entries
-of the adjugate `γ⁻¹ = !![s, -q; -r, p]` of `γ = !![p, q; r, s]`, so each is a polynomial in the
-entries of `γ`. -/
+/-- $`\gamma \cdot f` is the form $`f \circ \gamma^{-1}` ({forward}`eval_smul`). The coefficients
+are written through the entries of the adjugate {forward_lean}`γ⁻¹ = !![s, -q; -r, p]` of
+{forward_lean}`γ = !![p, q; r, s]`, so each is a polynomial in the entries of $`\gamma`. -/
 instance : SMul SL(2, R) (BinaryQuadraticForm R) where
   smul γ f :=
     { a := f.a * γ 1 1 ^ 2 - f.b * γ 1 0 * γ 1 1 + f.c * γ 1 0 ^ 2
@@ -490,38 +523,38 @@ instance : SMul SL(2, R) (BinaryQuadraticForm R) where
         2 * f.c * γ 0 0 * γ 1 0
       c := f.a * γ 0 1 ^ 2 - f.b * γ 0 0 * γ 0 1 + f.c * γ 0 0 ^ 2 }
 
-/-- The `x²`-coefficient of `γ • f` is `f(s, -r) = a s² - b r s + c r²`, for
-`γ = !![p, q; r, s]`. -/
+/-- The $`x^2`-coefficient of $`\gamma \cdot f` is $`f(s, -r) = a s^2 - b r s + c r^2`, for
+{forward_lean}`γ = !![p, q; r, s]`. -/
 @[simp]
 theorem smul_a (γ : SL(2, R)) (f : BinaryQuadraticForm R) :
     (γ • f).a = f.a * γ 1 1 ^ 2 - f.b * γ 1 0 * γ 1 1 + f.c * γ 1 0 ^ 2 :=
   rfl
 
-/-- The `x y`-coefficient of `γ • f` is `b (p s + q r) - 2 a q s - 2 c p r`, for
-`γ = !![p, q; r, s]`. -/
+/-- The $`x y`-coefficient of $`\gamma \cdot f` is $`b (p s + q r) - 2 a q s - 2 c p r`, for
+{forward_lean}`γ = !![p, q; r, s]`. -/
 @[simp]
 theorem smul_b (γ : SL(2, R)) (f : BinaryQuadraticForm R) :
     (γ • f).b = f.b * (γ 0 0 * γ 1 1 + γ 0 1 * γ 1 0) - 2 * f.a * γ 0 1 * γ 1 1 -
       2 * f.c * γ 0 0 * γ 1 0 :=
   rfl
 
-/-- The `y²`-coefficient of `γ • f` is `f(-q, p) = a q² - b p q + c p²`, for
-`γ = !![p, q; r, s]`. -/
+/-- The $`y^2`-coefficient of $`\gamma \cdot f` is $`f(-q, p) = a q^2 - b p q + c p^2`, for
+{forward_lean}`γ = !![p, q; r, s]`. -/
 @[simp]
 theorem smul_c (γ : SL(2, R)) (f : BinaryQuadraticForm R) :
     (γ • f).c = f.a * γ 0 1 ^ 2 - f.b * γ 0 0 * γ 0 1 + f.c * γ 0 0 ^ 2 :=
   rfl
 
-/-- `γ • f` is `f ∘ γ⁻¹`: its value at `(x, y)` is `f(s x - q y, -r x + p y)`, for
-`γ = !![p, q; r, s]`. -/
+/-- $`\gamma \cdot f` is $`f \circ \gamma^{-1}`: its value at $`(x, y)` is
+$`f(s x - q y, -r x + p y)`, for {forward_lean}`γ = !![p, q; r, s]`. -/
 @[simp]
 theorem eval_smul (γ : SL(2, R)) (f : BinaryQuadraticForm R) (x y : R) :
     (γ • f).eval x y = f.eval (γ 1 1 * x - γ 0 1 * y) (-γ 1 0 * x + γ 0 0 * y) := by
   simp only [eval_def, smul_a, smul_b, smul_c]
   ring
 
-/-- `γ • f` takes at `γ (x, y) = (p x + q y, r x + s y)` the value of `f` at `(x, y)`, for
-`γ = !![p, q; r, s]`. -/
+/-- $`\gamma \cdot f` takes at $`\gamma (x, y) = (p x + q y, r x + s y)` the value of {lean}`f` at
+$`(x, y)`, for {forward_lean}`γ = !![p, q; r, s]`. -/
 theorem eval_smul_apply (γ : SL(2, R)) (f : BinaryQuadraticForm R) (x y : R) :
     (γ • f).eval (γ 0 0 * x + γ 0 1 * y) (γ 1 0 * x + γ 1 1 * y) = f.eval x y := by
   have hdet := γ.fin_two_mul_sub_mul_eq_one
@@ -530,14 +563,15 @@ theorem eval_smul_apply (γ : SL(2, R)) (f : BinaryQuadraticForm R) (x y : R) :
   · linear_combination x * hdet
   · linear_combination y * hdet
 
-/-- A form and its translate `γ • f` take the same values: some value of `γ • f` satisfies `P`
-exactly when some value of `f` does. -/
+/-- A form and its translate $`\gamma \cdot f` take the same values: some value of $`\gamma \cdot f`
+satisfies {lean}`P` exactly when some value of {lean}`f` does. -/
 theorem exists_eval_smul_iff (γ : SL(2, R)) (f : BinaryQuadraticForm R) (P : R → Prop) :
     (∃ x y, P ((γ • f).eval x y)) ↔ ∃ x y, P (f.eval x y) :=
   ⟨fun ⟨_, _, h⟩ ↦ ⟨_, _, by rwa [eval_smul] at h⟩,
     fun ⟨x, y, h⟩ ↦ ⟨_, _, by rwa [eval_smul_apply γ f x y]⟩⟩
 
-/-- `f ↦ f ∘ γ⁻¹` is a left action of `SL(2, R)` on binary quadratic forms. -/
+/-- $`f \mapsto f \circ \gamma^{-1}` is a left action of $`\operatorname{SL}(2, R)` on binary
+quadratic forms. -/
 instance : MulAction SL(2, R) (BinaryQuadraticForm R) where
   one_smul f := by simp [BinaryQuadraticForm.ext_iff]
   mul_smul γ δ f := by
@@ -563,7 +597,8 @@ theorem exists_smul_a_eq_eval (f : BinaryQuadraticForm R) {x y : R} (hxy : IsCop
   rw [← eval_one_zero, eval_smul]
   simp [SpecialLinearGroup.SL2_inv_expl, hρ₀, hρ₁]
 
-/-- The discriminant `b² - 4 a c` of a binary quadratic form is invariant under `SL(2, R)`. -/
+/-- The discriminant $`b^2 - 4 a c` of a binary quadratic form is invariant under
+$`\operatorname{SL}(2, R)`. -/
 @[simp]
 theorem discrim_smul (γ : SL(2, R)) (f : BinaryQuadraticForm R) : (γ • f).discrim = f.discrim := by
   simp only [discrim_def, discrim, smul_a, smul_b, smul_c]
@@ -575,7 +610,8 @@ theorem discrim_smul (γ : SL(2, R)) (f : BinaryQuadraticForm R) : (γ • f).di
   simp only [discrim_def, discrim, smul_a', smul_b', smul_c', smul_eq_mul]
   ring
 
-/-- A form `g • f` has discriminant `-D` exactly when `f` has discriminant `-D / g²`. -/
+/-- A form $`g \cdot f` has discriminant $`-D` exactly when {lean}`f` has discriminant $`-D / g^2`.
+-/
 theorem discrim_natCast_smul_eq_neg_iff {D g : ℕ} (hg : g ^ 2 ∣ D) (hg0 : g ≠ 0)
     (f : BinaryQuadraticForm ℤ) :
     ((g : ℤ) • f).discrim = -D ↔ f.discrim = -(D / g ^ 2 : ℕ) := by
@@ -593,8 +629,8 @@ theorem discrim_map (φ : R →+* S) (f : BinaryQuadraticForm R) :
     (f.map φ).discrim = φ f.discrim := by
   simp [discrim_def, discrim, map_ofNat]
 
-/-- Mapping the coefficients is equivariant for the action of `SL(2, R)` on forms, through the
-entrywise map `SL(2, R) →* SL(2, S)`. -/
+/-- Mapping the coefficients is equivariant for the action of $`\operatorname{SL}(2, R)` on forms,
+through the entrywise map {lean}`SL(2, R) →* SL(2, S)`. -/
 @[simp]
 theorem smul_map (φ : R →+* S) (γ : SL(2, R)) (f : BinaryQuadraticForm R) :
     SpecialLinearGroup.map φ γ • f.map φ = (γ • f).map φ := by
@@ -612,7 +648,8 @@ theorem smul_mem_range_map_iff (φ : R →+* S) (γ : SL(2, R)) (Q : BinaryQuadr
     exact Set.mem_range_self _
   exact ⟨fun h ↦ by simpa using preserve γ⁻¹ h, preserve γ⟩
 
-/-- An automorph of `f` over `R` maps to an automorph of `f.map φ` over `S`. -/
+/-- An automorph of {lean}`f` over {lean}`R` maps to an automorph of {lean}`f.map φ` over {lean}`S`.
+-/
 theorem map_mem_stabilizer_map (φ : R →+* S) {f : BinaryQuadraticForm R} {γ : SL(2, R)}
     (hγ : γ ∈ MulAction.stabilizer SL(2, R) f) :
     SpecialLinearGroup.map φ γ ∈ MulAction.stabilizer SL(2, S) (f.map φ) := by
@@ -621,20 +658,21 @@ theorem map_mem_stabilizer_map (φ : R →+* S) {f : BinaryQuadraticForm R} {γ 
 
 end Map
 
-/-- The binary quadratic forms over `R` of fixed discriminant `D`, as a sub-action of
-`SL(2, R)`. -/
+/-- The binary quadratic forms over {lean}`R` of fixed discriminant {lean}`D`, as a sub-action of
+$`\operatorname{SL}(2, R)`. -/
 def formsOfDiscrim (D : R) : SubMulAction SL(2, R) (BinaryQuadraticForm R) where
   carrier := {f | f.discrim = D}
   smul_mem' γ f hf := (discrim_smul γ f).trans hf
 
-/-- A form lies in `formsOfDiscrim D` exactly when its discriminant is `D`. -/
+/-- A form lies in {lean}`formsOfDiscrim D` exactly when its discriminant is {lean}`D`. -/
 @[simp]
 theorem mem_formsOfDiscrim {D : R} {f : BinaryQuadraticForm R} :
     f ∈ formsOfDiscrim D ↔ f.discrim = D :=
   Iff.rfl
 
-/-- The positive definite integral binary quadratic forms of discriminant `-D`, for `D ≠ 0`, as a
-sub-action of `SL(2, ℤ)`: the forms of discriminant `-D` whose leading coefficient is positive. -/
+/-- The positive definite integral binary quadratic forms of discriminant $`-D`, for $`D \ne 0`, as
+a sub-action of $`\operatorname{SL}(2, \mathbb{Z})`: the forms of discriminant $`-D` whose leading
+coefficient is positive. -/
 def posDef (D : ℕ) [NeZero D] : SubMulAction SL(2, ℤ) (BinaryQuadraticForm ℤ) where
   carrier := {f | f.discrim = -D ∧ 0 < f.a}
   smul_mem' γ f := by
@@ -652,32 +690,33 @@ def posDef (D : ℕ) [NeZero D] : SubMulAction SL(2, ℤ) (BinaryQuadraticForm �
         simp
       _ = (γ • f).a := eval_one_zero _
 
-/-- A form lies in `posDef D` exactly when its discriminant is `-D` and its leading coefficient is
-positive. -/
+/-- A form lies in {lean}`posDef D` exactly when its discriminant is $`-D` and its leading
+coefficient is positive. -/
 @[simp]
 theorem mem_posDef {D : ℕ} [NeZero D] {f : BinaryQuadraticForm ℤ} :
     f ∈ posDef D ↔ f.discrim = -D ∧ 0 < f.a :=
   Iff.rfl
 
-/-- The translation `T ^ k` sends `a x² + b x y + c y²` to
-`a x² + (b - 2 a k) x y + (a k² - b k + c) y²`, the form `f(x - k y, y)`. -/
+/-- The translation $`T^k` sends $`a x^2 + b x y + c y^2` to
+$`a x^2 + (b - 2 a k) x y + (a k^2 - b k + c) y^2`, the form $`f(x - k y, y)`. -/
 @[simp]
 theorem T_zpow_smul (k : ℤ) (f : BinaryQuadraticForm ℤ) :
     ModularGroup.T ^ k • f = ⟨f.a, f.b - 2 * f.a * k, f.a * k ^ 2 - f.b * k + f.c⟩ := by
   ext <;> simp [ModularGroup.coe_T_zpow]
 
-/-- The translation `T` sends `a x² + b x y + c y²` to `a x² + (b - 2 a) x y + (a - b + c) y²`. -/
+/-- The translation $`T` sends $`a x^2 + b x y + c y^2` to
+$`a x^2 + (b - 2 a) x y + (a - b + c) y^2`. -/
 @[simp]
 theorem T_smul (f : BinaryQuadraticForm ℤ) :
     ModularGroup.T • f = ⟨f.a, f.b - 2 * f.a, f.a - f.b + f.c⟩ := by
   ext <;> simp [ModularGroup.coe_T]
 
-/-- The rotation `S` sends `a x² + b x y + c y²` to `c x² - b x y + a y²`. -/
+/-- The rotation $`S` sends $`a x^2 + b x y + c y^2` to $`c x^2 - b x y + a y^2`. -/
 @[simp]
 theorem S_smul (f : BinaryQuadraticForm ℤ) : ModularGroup.S • f = ⟨f.c, -f.b, f.a⟩ := by
   ext <;> simp [ModularGroup.coe_S]
 
-/-- Exchanging the outer coefficients of `a x² + b x y + c y²` preserves the discriminant. -/
+/-- Exchanging the outer coefficients of $`a x^2 + b x y + c y^2` preserves the discriminant. -/
 theorem discrim_swap (f : BinaryQuadraticForm R) :
     (⟨f.c, f.b, f.a⟩ : BinaryQuadraticForm R).discrim = f.discrim := by
   simp only [discrim_def, discrim]

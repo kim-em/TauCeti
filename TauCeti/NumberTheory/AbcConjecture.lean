@@ -8,65 +8,79 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.RingTheory.Int.Basic
 public import Mathlib.RingTheory.Radical.NatInt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The abc conjecture
 
-The **abc conjecture** of Masser and Oesterlé: for every `ε > 0` there is a constant `C` such that
-every triple of coprime integers `a + b = c` satisfies
+The *abc conjecture* of Masser and Oesterlé: for every $`\varepsilon > 0` there is a constant $`C`
+such that every triple of coprime integers $`a + b = c` satisfies
 
-`max(|a|, |b|, |c|) ≤ C · rad(a b c) ^ (1 + ε)`,
+$`\max(|a|, |b|, |c|) \le C \cdot \operatorname{rad}(a b c)^{1 + \varepsilon}`,
 
-where `rad n` is the product of the distinct primes dividing `n`. This file states the conjecture as
-the proposition `TauCeti.AbcConjecture`, and proves that two other common formulations are
-equivalent to it. It does not prove the conjecture.
+where $`\operatorname{rad} n` is the product of the distinct primes dividing $`n`. This file states
+the conjecture as the proposition {forward}`TauCeti.AbcConjecture`, and proves that two other common
+formulations are equivalent to it. It does not prove the conjecture.
 
-The statement allows any signs, and zero. Coprimality of `a` and `b` makes `a`, `b` and `c`
-pairwise coprime. When one of them vanishes the other two are `±1`, and the bound holds once
-`C ≥ 1`. Otherwise two of `a`, `b` and `-c` have the same sign, and their absolute values add up to
-the absolute value of the third. So every such triple is, up to order and signs, a triple of
-coprime positive integers `x + y = z` with the same radical, and `z` is the largest of the three
+The statement allows any signs, and zero. Coprimality of $`a` and $`b` makes $`a`, $`b` and $`c`
+pairwise coprime. When one of them vanishes the other two are $`\pm1`, and the bound holds once
+$`C \ge 1`. Otherwise two of $`a`, $`b` and $`-c` have the same sign, and their absolute values add
+up to the absolute value of the third. So every such triple is, up to order and signs, a triple of
+coprime positive integers $`x + y = z` with the same radical, and $`z` is the largest of the three
 absolute values. The conjecture is therefore equivalent to its form for positive integers
-(`TauCeti.abcConjecture_iff_nat`).
+({forward}`TauCeti.abcConjecture_iff_nat`).
 
-The statement `ABC.abc` of the `formal-conjectures` project has another shape: for every `ε > 0`,
-only finitely many triples of pairwise coprime positive integers `a + b = c` have
-`rad(a b c) ^ (1 + ε) < c`. Its radical `n.primeFactors.prod id` is Mathlib's
-`UniqueFactorizationMonoid.radical` on `ℕ` (`Nat.radical_eq_prod_primeFactors`). That statement is
-equivalent to `TauCeti.AbcConjecture` too (`TauCeti.abcConjecture_iff_forall_finite`). A bound with
-constant `C` at the exponent `1 + ε / 2` leaves as exceptions at the exponent `1 + ε` only triples
-with `rad(a b c) ^ (ε / 2) < C`, and these have bounded `c`. Conversely, the largest `c` among the
-finitely many exceptions at the exponent `1 + ε` is a constant for that exponent.
+The statement ABC.abc of the
+[google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures) project
+has another shape: for every $`\varepsilon > 0`, only finitely many triples of pairwise coprime
+positive integers $`a + b = c` have $`\operatorname{rad}(a b c)^{1 + \varepsilon} < c`. Its radical
+{lean}`fun n : ℕ => n.primeFactors.prod id` is Mathlib's {name}`UniqueFactorizationMonoid.radical`
+on $`\mathbb{N}` ({name}`Nat.radical_eq_prod_primeFactors`). That statement is equivalent to
+{forward}`TauCeti.AbcConjecture` too ({forward}`TauCeti.abcConjecture_iff_forall_finite`). A bound
+with constant $`C` at the exponent $`1 + \varepsilon / 2` leaves as exceptions at the exponent
+$`1 + \varepsilon` only triples with $`\operatorname{rad}(a b c)^{\varepsilon / 2} < C`, and these
+have bounded $`c`. Conversely, the largest $`c` among the finitely many exceptions at the exponent
+$`1 + \varepsilon` is a constant for that exponent.
 
-The weaker statements with `1 + ε` replaced by `κ + ε` for a fixed `κ ≥ 1` are the abc conjecture
-with exponent `κ`, `TauCeti.AbcConjectureWithExponent κ`. Szpiro's conjecture implies the one with
-exponent `3 / 2`, through the Frey curve
-(`TauCeti.AlgorithmicSzpiroConjecture.abcConjectureWithExponent`).
+The weaker statements with $`1 + \varepsilon` replaced by $`\kappa + \varepsilon` for a fixed
+$`\kappa \ge 1` are the abc conjecture with exponent $`\kappa`,
+{forward_lean}`TauCeti.AbcConjectureWithExponent κ`. Szpiro's conjecture implies the one with
+exponent $`3 / 2`, through the Frey curve
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.FreyCurve.Abc")}`TauCeti.AlgorithmicSzpiroConjecture.abcConjectureWithExponent`).
 
 ## Main definitions
 
-* `TauCeti.AbcConjecture`: the abc conjecture.
-* `TauCeti.AbcConjectureWithExponent κ`: the abc conjecture with exponent `κ`.
+* {forward}`TauCeti.AbcConjecture`: the abc conjecture.
+* {forward_lean}`TauCeti.AbcConjectureWithExponent κ`: the abc conjecture with exponent $`\kappa`.
 
 ## Main results
 
-* `TauCeti.abcConjecture_iff_nat`: the conjecture is its form for coprime positive integers
-  `a + b = c`, bounding `c`.
-* `TauCeti.abcConjecture_iff_forall_finite`: the conjecture is the statement that, for every
-  `ε > 0`, only finitely many triples have `rad(a b c) ^ (1 + ε) < c`.
-* `TauCeti.AbcConjectureWithExponent.mono`: a larger exponent gives a weaker statement.
-* `TauCeti.abcConjectureWithExponent_iff_nat`: for every real `κ`, the abc conjecture with
-  exponent `κ` is its form for coprime positive integers, of which
-  `TauCeti.abcConjecture_iff_nat` is the case `κ = 1`.
+* {forward}`TauCeti.abcConjecture_iff_nat`: the conjecture is its form for coprime positive integers
+  $`a + b = c`, bounding $`c`.
+* {forward}`TauCeti.abcConjecture_iff_forall_finite`: the conjecture is the statement that, for
+  every $`\varepsilon > 0`, only finitely many triples have
+  $`\operatorname{rad}(a b c)^{1 + \varepsilon} < c`.
+* {forward}`TauCeti.AbcConjectureWithExponent.mono`: a larger exponent gives a weaker statement.
+* {forward}`TauCeti.abcConjectureWithExponent_iff_nat`: for every real $`\kappa`, the abc conjecture
+  with exponent $`\kappa` is its form for coprime positive integers, of which
+  {forward}`TauCeti.abcConjecture_iff_nat` is the case $`\kappa = 1`.
 
 ## References
 
-* D. W. Masser, *Open problems*, in *Proceedings of the Symposium on Analytic Number Theory*
+* D. W. Masser, _Open problems_, in _Proceedings of the Symposium on Analytic Number Theory_
   (W. W. L. Chen, ed.), Imperial College, London, 1985.
-* J. Oesterlé, *Nouvelles approches du « théorème » de Fermat*, Séminaire Bourbaki, exposé 694
+* J. Oesterlé, _Nouvelles approches du « théorème » de Fermat_, Séminaire Bourbaki, exposé 694
   (1988), Astérisque 161–162, 165–186.
-* The `formal-conjectures` project, `FormalConjectures/Wikipedia/ABC.lean`, theorem `ABC.abc`
-  (`github.com/google-deepmind/formal-conjectures` @ `817d8a74`, Apache-2.0).
+* The [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures)
+  project, [FormalConjectures/Wikipedia/ABC.lean][ABC], theorem ABC.abc
+  ([github.com/google-deepmind/formal-conjectures][formalconjectures] @
+  [817d8a74][formalconjectures-817d8a7], Apache-2.0).
+
+[ABC]: https://github.com/google-deepmind/formal-conjectures/blob/817d8a74e6bcd505ac8407388cc12ac3cfda3d0d/FormalConjectures/Wikipedia/ABC.lean
+[formalconjectures]: https://github.com/google-deepmind/formal-conjectures
+[formalconjectures-817d8a7]: https://github.com/google-deepmind/formal-conjectures/tree/817d8a74e6bcd505ac8407388cc12ac3cfda3d0d
 -/
 
 public section
@@ -75,26 +89,26 @@ open UniqueFactorizationMonoid
 
 namespace TauCeti
 
-/-- **The abc conjecture with exponent `κ`**: for every `ε > 0` there is a constant `C` such that
-`max(|a|, |b|, |c|) ≤ C · rad(a b c) ^ (κ + ε)` for all coprime integers `a` and `b` with
-`a + b = c`. The radical is taken in `ℕ`, of `|a b c|`. The abc conjecture is the case `κ = 1`
-(`TauCeti.AbcConjecture`), and the statement becomes weaker as
-`κ` grows (`TauCeti.AbcConjectureWithExponent.mono`). -/
+/-- *The abc conjecture with exponent {lean}`κ`*: for every $`\varepsilon > 0` there is a constant
+$`C` such that $`\max(|a|, |b|, |c|) \le C \cdot \operatorname{rad}(a b c)^{\kappa + \varepsilon}`
+for all coprime integers $`a` and $`b` with $`a + b = c`. The radical is taken in $`\mathbb{N}`, of
+$`|a b c|`. The abc conjecture is the case $`\kappa = 1` ({forward}`TauCeti.AbcConjecture`), and the
+statement becomes weaker as {lean}`κ` grows ({forward}`TauCeti.AbcConjectureWithExponent.mono`). -/
 def AbcConjectureWithExponent (κ : ℝ) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ a b c : ℤ, IsCoprime a b → a + b = c →
     ((max (max a.natAbs b.natAbs) c.natAbs : ℕ) : ℝ) ≤
       C * ((radical (a * b * c).natAbs : ℕ) : ℝ) ^ (κ + ε)
 
-/-- The abc conjecture with exponent `κ`, unfolded. -/
+/-- The abc conjecture with exponent {lean}`κ`, unfolded. -/
 theorem abcConjectureWithExponent_iff (κ : ℝ) : AbcConjectureWithExponent κ ↔
     ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ a b c : ℤ, IsCoprime a b → a + b = c →
       ((max (max a.natAbs b.natAbs) c.natAbs : ℕ) : ℝ) ≤
         C * ((radical (a * b * c).natAbs : ℕ) : ℝ) ^ (κ + ε) :=
   Iff.rfl
 
-/-- **The abc conjecture** (Masser, Oesterlé): for every `ε > 0` there is a constant `C` such that
-`max(|a|, |b|, |c|) ≤ C · rad(a b c) ^ (1 + ε)` for all coprime integers `a` and `b` with
-`a + b = c`. It is the abc conjecture with exponent `1`. -/
+/-- *The abc conjecture* (Masser, Oesterlé): for every $`\varepsilon > 0` there is a constant $`C`
+such that $`\max(|a|, |b|, |c|) \le C \cdot \operatorname{rad}(a b c)^{1 + \varepsilon}` for all
+coprime integers $`a` and $`b` with $`a + b = c`. It is the abc conjecture with exponent $`1`. -/
 def AbcConjecture : Prop :=
   AbcConjectureWithExponent 1
 
@@ -110,8 +124,9 @@ private theorem one_le_radical_rpow (n : ℕ) {r : ℝ} (hr : 0 ≤ r) :
     1 ≤ ((radical n : ℕ) : ℝ) ^ r :=
   Real.one_le_rpow (by exact_mod_cast Nat.radical_pos n) hr
 
-/-- **The abc conjecture with a larger exponent is weaker**: a bound with exponent `κ + ε` gives
-one with exponent `κ' + ε` for every `κ' ≥ κ`, since the radical is at least `1`. -/
+/-- *The abc conjecture with a larger exponent is weaker*: a bound with exponent
+$`\kappa + \varepsilon` gives one with exponent $`\kappa' + \varepsilon` for every
+$`\kappa' \ge \kappa`, since the radical is at least $`1`. -/
 theorem AbcConjectureWithExponent.mono {κ κ' : ℝ} (h : AbcConjectureWithExponent κ)
     (hκ : κ ≤ κ') : AbcConjectureWithExponent κ' := by
   intro ε hε
@@ -122,9 +137,10 @@ theorem AbcConjectureWithExponent.mono {κ κ' : ℝ} (h : AbcConjectureWithExpo
   gcongr
   exact le_max_left C 0
 
-/-- **The abc conjecture with exponent `κ` for positive integers**: it is equivalent to ask, for
-every `ε > 0`, for a constant `C` with `c ≤ C · rad(a b c) ^ (κ + ε)` for all coprime positive
-integers `a` and `b` with `a + b = c`. -/
+/-- *The abc conjecture with exponent {lean}`κ` for positive integers*: it is equivalent to ask, for
+every $`\varepsilon > 0`, for a constant $`C` with
+$`c \le C \cdot \operatorname{rad}(a b c)^{\kappa + \varepsilon}` for all coprime positive integers
+$`a` and $`b` with $`a + b = c`. -/
 theorem abcConjectureWithExponent_iff_nat (κ : ℝ) : AbcConjectureWithExponent κ ↔
     ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ a b c : ℕ, 0 < a → 0 < b → a.Coprime b → a + b = c →
       (c : ℝ) ≤ C * ((radical (a * b * c) : ℕ) : ℝ) ^ (κ + ε) := by
@@ -167,17 +183,19 @@ theorem abcConjectureWithExponent_iff_nat (κ : ℝ) : AbcConjectureWithExponent
         show a.natAbs * b.natAbs * c.natAbs = b.natAbs * c.natAbs * a.natAbs by ring]
       exact hC _ _ _ (by omega) (by omega) hxy h
 
-/-- **The abc conjecture for positive integers**: it is equivalent to ask, for every `ε > 0`, for
-a constant `C` with `c ≤ C · rad(a b c) ^ (1 + ε)` for all coprime positive integers `a` and `b`
-with `a + b = c`. -/
+/-- *The abc conjecture for positive integers*: it is equivalent to ask, for every
+$`\varepsilon > 0`, for a constant $`C` with
+$`c \le C \cdot \operatorname{rad}(a b c)^{1 + \varepsilon}` for all coprime positive integers $`a`
+and $`b` with $`a + b = c`. -/
 theorem abcConjecture_iff_nat : AbcConjecture ↔
     ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ a b c : ℕ, 0 < a → 0 < b → a.Coprime b → a + b = c →
       (c : ℝ) ≤ C * ((radical (a * b * c) : ℕ) : ℝ) ^ (1 + ε) :=
   abcConjectureWithExponent_iff_nat 1
 
-/-- **The abc conjecture as finitely many exceptions**, the form of `ABC.abc` in the
-`formal-conjectures` project: it is equivalent to ask that, for every `ε > 0`, only finitely many
-triples of pairwise coprime positive integers `a + b = c` have `rad(a b c) ^ (1 + ε) < c`. -/
+/-- *The abc conjecture as finitely many exceptions*, the form of ABC.abc in the
+[google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures) project:
+it is equivalent to ask that, for every $`\varepsilon > 0`, only finitely many triples of pairwise
+coprime positive integers $`a + b = c` have $`\operatorname{rad}(a b c)^{1 + \varepsilon} < c`. -/
 theorem abcConjecture_iff_forall_finite : AbcConjecture ↔
     ∀ ε : ℝ, 0 < ε → {(a, b, c) : ℕ × ℕ × ℕ | 0 < a ∧ 0 < b ∧ 0 < c ∧
       ({a, b, c} : Set ℕ).Pairwise Nat.Coprime ∧ a + b = c ∧

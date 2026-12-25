@@ -17,77 +17,85 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Data.Nat.Factorization.FilterPowDvd
 import TauCeti.NumberTheory.ArithmeticFunction.RepeatedFactors
 import TauCeti.NumberTheory.ArithmeticProbability.Patterns
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Repeated prime factors of a uniform positive integer
 
-For `m : ℕ` put `N = m + 1` and let `μ_N = empiricalMeasure (· + 1) m` be the uniform probability
-measure on `{1, ..., N}`. Put `D(n) = Ω n - ω n`, with casts to `ℝ` before the subtraction. Here
-`D` is a local expression and not a new definition.
+For $`m : \mathbb{N}` put $`N = m + 1` and let
+$`\mu_N = \operatorname{empiricalMeasure}(\cdot + 1, m)` be the uniform probability measure on
+$`\{1, \ldots, N\}`. Put $`D(n) = \Omega n - \omega n`, with casts to $`\mathbb{R}` before the
+subtraction. Here $`D` is a local expression and not a new definition.
 
-The finite prime-power expansion of `D` gives the exact mean
-`∫ D ∂μ_N = ∑_{p ≤ N prime} ∑_{2 ≤ j ≤ N} ⌊N / p ^ j⌋ / N`. Each inner sum is at most
-`1 / (p (p - 1)) = 1 / (p - 1) - 1 / p`, and the telescoping sum over `2 ≤ r ≤ N` gives the
-uniform bound `0 ≤ ∫ D ∂μ_N ≤ 1 - 1 / N`. No infinite series is used.
+The finite prime-power expansion of $`D` gives the exact mean
+$`\int D \, d\mu_N = \sum_{p \le N \text{ prime}} \sum_{2 \le j \le N} \lfloor N / p^j \rfloor / N`.
+Each inner sum is at most $`1 / (p(p - 1)) = 1 / (p - 1) - 1 / p`, and the telescoping sum over
+$`2 \le r \le N` gives the uniform bound $`0 \le \int D \, d\mu_N \le 1 - 1 / N`. No infinite series
+is used.
 
-The mean bound gives a tail bound `μ_N {t ≤ D} ≤ (1 - 1 / N) / t` for `t > 0`, and an `L¹` bound
-`∫ |D / s| ∂μ_N ≤ (1 - 1 / N) / s` for `s ≥ 0`. With the same center `b` and scale `s`, put
-`X = (ω - b) / s` and `Y = (Ω - b) / s`. For `s ≥ 0`, `μ {Y ≤ x} ≤ μ {X ≤ x}` holds for every
-finite measure `μ` on `ℕ`. For `s ≥ 0` and `δ > 0` the tail bound gives the opposite bound
-`μ_N {X ≤ x - δ} - (1 - 1 / N) / (s δ) ≤ μ_N {Y ≤ x}`. Both bounds are finite
-inequalities: they need no continuity assumption and they are not a convergence theorem.
+The mean bound gives a tail bound $`\mu_N \{t \le D\} \le (1 - 1 / N) / t` for $`t > 0`, and an
+$`L^1` bound $`\int |D / s| \, d\mu_N \le (1 - 1 / N) / s` for $`s \ge 0`. With the same center $`b`
+and scale $`s`, put $`X = (\omega - b) / s` and $`Y = (\Omega - b) / s`. For $`s \ge 0`,
+$`\mu \{Y \le x\} \le \mu \{X \le x\}` holds for every finite measure $`\mu` on $`\mathbb{N}`. For
+$`s \ge 0` and $`\delta > 0` the tail bound gives the opposite bound
+$`\mu_N \{X \le x - \delta\} - (1 - 1 / N) / (s \delta) \le \mu_N \{Y \le x\}`. Both bounds are
+finite inequalities: they need no continuity assumption and they are not a convergence theorem.
 
-The second part of this file proves that `D` has an exponential moment under `μ_N` bounded
-independently of `N`: `∫ exp (log (3 / 2) * D) ∂μ_N ≤ exp 2`. The mean bound above only gives
-the Markov tail; the exponential moment gives an exponential tail and bounds every fixed moment
-of `D`, with constants independent of `N`.
+The second part of this file proves that $`D` has an exponential moment under $`\mu_N` bounded
+independently of $`N`: $`\int \exp(\log(3 / 2) \cdot D) \, d\mu_N \le \exp 2`. The mean bound above
+only gives the Markov tail; the exponential moment gives an exponential tail and bounds every fixed
+moment of $`D`, with constants independent of $`N`.
 
-The proof is a finite Euler product bound. For `a ≥ 1` and `0 < n ≤ N`, the weight
-`a ^ D(n)` is the product over the primes `p ≤ N` of `a ^ (v_p(n) - 1)`, and each factor has the
-finite geometric expansion `1 + ∑_{2 ≤ j ≤ N} 1_{p ^ j ∣ n} (a - 1) a ^ (j - 2)` into nonnegative
+The proof is a finite Euler product bound. For $`a \ge 1` and $`0 < n \le N`, the weight $`a^D(n)`
+is the product over the primes $`p \le N` of $`a^{v_p(n) - 1}`, and each factor has the finite
+geometric expansion $`1 + \sum_{2 \le j \le N} 1_{p^j \mid n} (a - 1) a^{j - 2}` into nonnegative
 terms. Multiplying out, each term is a nonnegative weight times the indicator that the product of
-the chosen prime powers divides `n`, and that event has probability at most the reciprocal of the
+the chosen prime powers divides $`n`, and that event has probability at most the reciprocal of the
 product. Reassembling the product gives
-`∫ a ^ D ∂μ_N ≤ ∏_{p ≤ N prime} (1 + ∑_{2 ≤ j ≤ N} (a - 1) a ^ (j - 2) / p ^ j)`.
+$`\int a^D \, d\mu_N \le \prod_{p \le N \text{ prime}} \left(1 + \sum_{2 \le j \le N} (a - 1) a^{j - 2} / p^j\right)`.
 No independence of the divisibility events is used, and no infinite product appears.
 
-For `a = 3 / 2` and `p ≥ 2` the local sum is at most `2 / p ^ 2`, by a geometric series with ratio
-`3 / (2 p) ≤ 3 / 4`. Since `∑_{p ≥ 2} 1 / p ^ 2 ≤ 1`, every such product is at most `exp 2`.
-The base `3 / 2` matters: at base `2` the local ratio at `p = 2` is `1` and the local sums are
-unbounded in `N`.
+For $`a = 3 / 2` and $`p \ge 2` the local sum is at most $`2 / p^2`, by a geometric series with
+ratio $`3 / (2 p) \le 3 / 4`. Since $`\sum_{p \ge 2} 1 / p^2 \le 1`, every such product is at most
+$`\exp 2`. The base $`3 / 2` matters: at base $`2` the local ratio at $`p = 2` is $`1` and the local
+sums are unbounded in $`N`.
 
 ## Main statements
 
-All names are in the namespace `TauCeti.Probability`.
+All names are in the namespace TauCeti.Probability.
 
-* `integral_empiricalMeasure_add_one_cardFactors_sub_cardDistinctFactors`:
-  the exact mean of `D` under `μ_N`.
-* `integral_cardFactors_sub_cardDistinctFactors_nonneg`: `0 ≤ ∫ D ∂μ`.
-* `integral_empiricalMeasure_add_one_cardFactors_sub_cardDistinctFactors_le`:
-  `∫ D ∂μ_N ≤ 1 - 1 / N`.
-* `empiricalMeasure_add_one_real_le_cardFactors_sub_cardDistinctFactors_le`:
-  `μ_N {t ≤ D} ≤ (1 - 1 / N) / t` for `t > 0`.
-* `integral_empiricalMeasure_add_one_abs_cardFactors_sub_cardDistinctFactors_div_le`:
-  `∫ |D / s| ∂μ_N ≤ (1 - 1 / N) / s` for `s ≥ 0`.
-* `measureReal_cardFactors_sub_div_le_le`: `μ {Y ≤ x} ≤ μ {X ≤ x}`.
-* `empiricalMeasure_add_one_real_cardDistinctFactors_sub_div_le_sub_le`:
-  `μ_N {X ≤ x - δ} - (1 - 1 / N) / (s δ) ≤ μ_N {Y ≤ x}`.
-* `integral_empiricalMeasure_add_one_pow_cardFactors_sub_cardDistinctFactors_le_prod`: the finite
-  Euler bound for `∫ a ^ D ∂μ_N`, `a ≥ 1`.
-* `prod_one_add_sum_Icc_two_three_halves_pow_div_pow_le_exp_two`: the Euler products at
-  `a = 3 / 2` over any finite set of primes are at most `exp 2`.
-* `integral_empiricalMeasure_add_one_exp_mul_cardFactors_sub_cardDistinctFactors_le`:
-  `∫ exp (log (3 / 2) * D) ∂μ_N ≤ exp 2`.
-* `integral_empiricalMeasure_add_one_abs_cardFactors_sub_cardDistinctFactors_pow_le`:
-  `∫ |D| ^ k ∂μ_N ≤ exp 2 * k! / log (3 / 2) ^ k`.
-* `empiricalMeasure_add_one_real_le_cardFactors_sub_cardDistinctFactors_le_exp`:
-  `μ_N {u ≤ D} ≤ exp (2 - log (3 / 2) * u)` for every real `u`.
-* `integral_empiricalMeasure_add_one_abs_cardFactors_sub_cardDistinctFactors_div_pow_le`:
-  `∫ |D / s| ^ k ∂μ_N ≤ exp 2 * k! / (log (3 / 2) ^ k * s ^ k)` for `s ≥ 0`.
+* {forward (full := TauCeti.Probability.integral_empiricalMeasure_add_one_cardFactors_sub_cardDistinctFactors)}`integral_empiricalMeasure_add_one_cardFactors_sub_cardDistinctFactors`:
+  the exact mean of $`D` under $`\mu_N`.
+* {forward (full := TauCeti.Probability.integral_cardFactors_sub_cardDistinctFactors_nonneg)}`integral_cardFactors_sub_cardDistinctFactors_nonneg`:
+  $`0 \le \int D \, d\mu`.
+* {forward (full := TauCeti.Probability.integral_empiricalMeasure_add_one_cardFactors_sub_cardDistinctFactors_le)}`integral_empiricalMeasure_add_one_cardFactors_sub_cardDistinctFactors_le`:
+  $`\int D \, d\mu_N \le 1 - 1 / N`.
+* {forward (full := TauCeti.Probability.empiricalMeasure_add_one_real_le_cardFactors_sub_cardDistinctFactors_le)}`empiricalMeasure_add_one_real_le_cardFactors_sub_cardDistinctFactors_le`:
+  $`\mu_N \{t \le D\} \le (1 - 1 / N) / t` for $`t > 0`.
+* {forward (full := TauCeti.Probability.integral_empiricalMeasure_add_one_abs_cardFactors_sub_cardDistinctFactors_div_le)}`integral_empiricalMeasure_add_one_abs_cardFactors_sub_cardDistinctFactors_div_le`:
+  $`\int |D / s| \, d\mu_N \le (1 - 1 / N) / s` for $`s \ge 0`.
+* {forward (full := TauCeti.Probability.measureReal_cardFactors_sub_div_le_le)}`measureReal_cardFactors_sub_div_le_le`:
+  $`\mu \{Y \le x\} \le \mu \{X \le x\}`.
+* {forward (full := TauCeti.Probability.empiricalMeasure_add_one_real_cardDistinctFactors_sub_div_le_sub_le)}`empiricalMeasure_add_one_real_cardDistinctFactors_sub_div_le_sub_le`:
+  $`\mu_N \{X \le x - \delta\} - (1 - 1 / N) / (s \delta) \le \mu_N \{Y \le x\}`.
+* {forward (full := TauCeti.Probability.integral_empiricalMeasure_add_one_pow_cardFactors_sub_cardDistinctFactors_le_prod)}`integral_empiricalMeasure_add_one_pow_cardFactors_sub_cardDistinctFactors_le_prod`:
+  the finite Euler bound for $`\int a^D \, d\mu_N`, $`a \ge 1`.
+* {forward (full := TauCeti.Probability.prod_one_add_sum_Icc_two_three_halves_pow_div_pow_le_exp_two)}`prod_one_add_sum_Icc_two_three_halves_pow_div_pow_le_exp_two`:
+  the Euler products at $`a = 3 / 2` over any finite set of primes are at most $`\exp 2`.
+* {forward (full := TauCeti.Probability.integral_empiricalMeasure_add_one_exp_mul_cardFactors_sub_cardDistinctFactors_le)}`integral_empiricalMeasure_add_one_exp_mul_cardFactors_sub_cardDistinctFactors_le`:
+  $`\int \exp(\log(3 / 2) \cdot D) \, d\mu_N \le \exp 2`.
+* {forward (full := TauCeti.Probability.integral_empiricalMeasure_add_one_abs_cardFactors_sub_cardDistinctFactors_pow_le)}`integral_empiricalMeasure_add_one_abs_cardFactors_sub_cardDistinctFactors_pow_le`:
+  $`\int |D|^k \, d\mu_N \le \exp 2 \cdot k! / \log(3 / 2)^k`.
+* {forward (full := TauCeti.Probability.empiricalMeasure_add_one_real_le_cardFactors_sub_cardDistinctFactors_le_exp)}`empiricalMeasure_add_one_real_le_cardFactors_sub_cardDistinctFactors_le_exp`:
+  $`\mu_N \{u \le D\} \le \exp(2 - \log(3 / 2) \cdot u)` for every real $`u`.
+* {forward (full := TauCeti.Probability.integral_empiricalMeasure_add_one_abs_cardFactors_sub_cardDistinctFactors_div_pow_le)}`integral_empiricalMeasure_add_one_abs_cardFactors_sub_cardDistinctFactors_div_pow_le`:
+  $`\int |D / s|^k \, d\mu_N \le \exp 2 \cdot k! / (\log(3 / 2)^k \cdot s^k)` for $`s \ge 0`.
 
 ## References
 
-* T. Tao, *254A, Notes 1: Elementary multiplicative number theory*, web exposition,
+* T. Tao, _254A, Notes 1: Elementary multiplicative number theory_, web exposition,
   23 November 2014, Section 4, including Exercise 46.
 -/
 
@@ -102,8 +110,8 @@ namespace TauCeti
 
 namespace Probability
 
-/-- The mean of `Ω n - ω n` under the uniform probability measure on `{1, ..., N}` is
-`∑_{p ≤ N prime} ∑_{2 ≤ j ≤ N} ⌊N / p ^ j⌋ / N`. -/
+/-- The mean of $`\Omega n - \omega n` under the uniform probability measure on $`\{1, \ldots, N\}`
+is $`\sum_{p \le N \text{ prime}} \sum_{2 \le j \le N} \lfloor N / p^j \rfloor / N`. -/
 theorem integral_empiricalMeasure_add_one_cardFactors_sub_cardDistinctFactors (m : ℕ) :
     ∫ n, ((Ω n : ℝ) - ω n) ∂(empiricalMeasure (· + 1) m : Measure ℕ) =
       ∑ p ∈ (m + 1).primesLE, ∑ j ∈ Icc 2 (m + 1), ((m + 1) / p ^ j : ℕ) / (m + 1 : ℝ) := by
@@ -117,13 +125,13 @@ theorem integral_empiricalMeasure_add_one_cardFactors_sub_cardDistinctFactors (m
   refine sum_congr rfl fun j _ => ?_
   rw [sum_range_ite_dvd_add_one, inv_mul_eq_div]
 
-/-- The mean of `Ω n - ω n` is nonnegative under every measure on `ℕ`. -/
+/-- The mean of $`\Omega n - \omega n` is nonnegative under every measure on $`\mathbb{N}`. -/
 theorem integral_cardFactors_sub_cardDistinctFactors_nonneg (μ : Measure ℕ) :
     0 ≤ ∫ n, ((Ω n : ℝ) - ω n) ∂μ :=
   integral_nonneg natCast_cardFactors_sub_natCast_cardDistinctFactors_nonneg
 
-/-- For `p ≥ 2`, the sum over `2 ≤ j ≤ N` of the probabilities that `p ^ j` divides the sample is
-at most `1 / (p (p - 1)) = 1 / (p - 1) - 1 / p`. -/
+/-- For $`p \ge 2`, the sum over $`2 \le j \le N` of the probabilities that $`p^j` divides the
+sample is at most $`1 / (p(p - 1)) = 1 / (p - 1) - 1 / p`. -/
 private lemma sum_Icc_two_empiricalMeasure_add_one_real_pow_dvd_le (m : ℕ) {p : ℕ} (hp : 2 ≤ p) :
     ∑ j ∈ Icc 2 (m + 1), (empiricalMeasure (· + 1) m : Measure ℕ).real {n | p ^ j ∣ n} ≤
       ((p : ℝ) - 1)⁻¹ - (p : ℝ)⁻¹ := by
@@ -141,8 +149,8 @@ private lemma sum_Icc_two_empiricalMeasure_add_one_real_pow_dvd_le (m : ℕ) {p 
         field_simp
         ring
 
-/-- The mean of `Ω n - ω n` under the uniform probability measure on `{1, ..., N}` is at most
-`1 - 1 / N`. -/
+/-- The mean of $`\Omega n - \omega n` under the uniform probability measure on $`\{1, \ldots, N\}`
+is at most $`1 - 1 / N`. -/
 theorem integral_empiricalMeasure_add_one_cardFactors_sub_cardDistinctFactors_le (m : ℕ) :
     ∫ n, ((Ω n : ℝ) - ω n) ∂(empiricalMeasure (· + 1) m : Measure ℕ) ≤ 1 - (m + 1 : ℝ)⁻¹ := by
   rw [integral_empiricalMeasure_add_one_cardFactors_sub_cardDistinctFactors]
@@ -167,8 +175,9 @@ theorem integral_empiricalMeasure_add_one_cardFactors_sub_cardDistinctFactors_le
         push_cast
         ring
 
-/-- **Tail bound for repeated prime factors.** Under the uniform probability measure on
-`{1, ..., N}`, the probability of `t ≤ Ω n - ω n` is at most `(1 - 1 / N) / t` for `t > 0`. -/
+/-- *Tail bound for repeated prime factors.* Under the uniform probability measure on
+$`\{1, \ldots, N\}`, the probability of $`t \le \Omega n - \omega n` is at most $`(1 - 1 / N) / t`
+for $`t > 0`. -/
 theorem empiricalMeasure_add_one_real_le_cardFactors_sub_cardDistinctFactors_le (m : ℕ) {t : ℝ}
     (ht : 0 < t) :
     (empiricalMeasure (· + 1) m : Measure ℕ).real {n | t ≤ (Ω n : ℝ) - ω n} ≤
@@ -179,8 +188,8 @@ theorem empiricalMeasure_add_one_real_le_cardFactors_sub_cardDistinctFactors_le 
     (integrable_empiricalMeasure _) t).trans
     (integral_empiricalMeasure_add_one_cardFactors_sub_cardDistinctFactors_le m)
 
-/-- Under the uniform probability measure on `{1, ..., N}`, the mean of `|(Ω n - ω n) / s|` is at
-most `(1 - 1 / N) / s` for `s ≥ 0`. -/
+/-- Under the uniform probability measure on $`\{1, \ldots, N\}`, the mean of
+$`|(\Omega n - \omega n) / s|` is at most $`(1 - 1 / N) / s` for $`s \ge 0`. -/
 theorem integral_empiricalMeasure_add_one_abs_cardFactors_sub_cardDistinctFactors_div_le (m : ℕ)
     {s : ℝ} (hs : 0 ≤ s) :
     ∫ n, |((Ω n : ℝ) - ω n) / s| ∂(empiricalMeasure (· + 1) m : Measure ℕ) ≤
@@ -192,8 +201,9 @@ theorem integral_empiricalMeasure_add_one_abs_cardFactors_sub_cardDistinctFactor
   exact div_le_div_of_nonneg_right
     (integral_empiricalMeasure_add_one_cardFactors_sub_cardDistinctFactors_le m) hs
 
-/-- With the same center `b` and scale `s ≥ 0`, the event `(Ω n - b) / s ≤ x` is at most as
-likely as the event `(ω n - b) / s ≤ x`, under every finite measure on `ℕ`. -/
+/-- With the same center {lean}`b` and scale $`s \ge 0`, the event $`(\Omega n - b) / s \le x` is at
+most as likely as the event $`(\omega n - b) / s \le x`, under every finite measure on
+$`\mathbb{N}`. -/
 theorem measureReal_cardFactors_sub_div_le_le (μ : Measure ℕ) [IsFiniteMeasure μ] {b s : ℝ}
     (hs : 0 ≤ s) (x : ℝ) :
     μ.real {n | ((Ω n : ℝ) - b) / s ≤ x} ≤ μ.real {n | ((ω n : ℝ) - b) / s ≤ x} :=
@@ -201,10 +211,10 @@ theorem measureReal_cardFactors_sub_div_le_le (μ : Measure ℕ) [IsFiniteMeasur
     (div_le_div_of_nonneg_right (sub_le_sub_right
       (Nat.cast_le.2 (cardDistinctFactors_le_cardFactors n)) b) hs).trans hn
 
-/-- **Finite ω-to-Ω distribution comparison.** With the same center `b`, a scale `s ≥ 0` and
-`δ > 0`, under the uniform probability measure on `{1, ..., N}`, the probability of
-`(ω n - b) / s ≤ x - δ`, minus `(1 - 1 / N) / (s δ)`, is at most the probability of
-`(Ω n - b) / s ≤ x`. -/
+/-- *Finite ω-to-Ω distribution comparison.* With the same center {lean}`b`, a scale $`s \ge 0` and
+$`\delta > 0`, under the uniform probability measure on $`\{1, \ldots, N\}`, the probability of
+$`(\omega n - b) / s \le x - \delta`, minus $`(1 - 1 / N) / (s \delta)`, is at most the probability
+of $`(\Omega n - b) / s \le x`. -/
 theorem empiricalMeasure_add_one_real_cardDistinctFactors_sub_div_le_sub_le (m : ℕ) {b s δ : ℝ}
     (hs : 0 ≤ s) (hδ : 0 < δ) (x : ℝ) :
     (empiricalMeasure (· + 1) m : Measure ℕ).real {n | ((ω n : ℝ) - b) / s ≤ x - δ} -
@@ -236,8 +246,8 @@ section ExponentialMoments
 open Real
 open scoped Nat
 
-/-- Splitting off the exponent `0` from a sum over `insert 0 (Icc 2 N)`, where the weight of `0`
-is `1` and the weight of `j ≥ 2` is `g j`. -/
+/-- Splitting off the exponent $`0` from a sum over {lean}`insert 0 (Icc 2 N)`, where the weight of
+$`0` is $`1` and the weight of $`j \ge 2` is $`g(j)`. -/
 private lemma sum_insert_zero_Icc_two_ite (N : ℕ) (g h : ℕ → ℝ) (h0 : h 0 = 1) :
     ∑ j ∈ insert 0 (Icc 2 N), (if j = 0 then 1 else g j) * h j =
       1 + ∑ j ∈ Icc 2 N, g j * h j := by
@@ -246,9 +256,10 @@ private lemma sum_insert_zero_Icc_two_ite (N : ℕ) (g h : ℕ → ℝ) (h0 : h 
   refine sum_congr rfl fun j hj => ?_
   simp [show j ≠ 0 by have := (mem_Icc.1 hj).1; omega]
 
-/-- **Finite Euler bound for the excess exponential.** For `a ≥ 1`, under the uniform probability
-measure on `{1, ..., N}`, the mean of `a ^ (Ω n - ω n)` (natural subtraction) is at most
-`∏_{p ≤ N prime} (1 + ∑_{2 ≤ j ≤ N} (a - 1) a ^ (j - 2) / p ^ j)`. -/
+/-- *Finite Euler bound for the excess exponential.* For $`a \ge 1`, under the uniform probability
+measure on $`\{1, \ldots, N\}`, the mean of $`a^{\Omega n - \omega n}` (natural subtraction) is at
+most $`\prod_{p \le N \text{ prime}} \left(1 + \sum_{2 \le j \le N} (a - 1) a^{j - 2} / p^j\right)`.
+-/
 theorem integral_empiricalMeasure_add_one_pow_cardFactors_sub_cardDistinctFactors_le_prod (m : ℕ)
     {a : ℝ} (ha : 1 ≤ a) :
     ∫ n, a ^ (Ω n - ω n) ∂(empiricalMeasure (· + 1) m : Measure ℕ) ≤
@@ -305,8 +316,9 @@ theorem integral_empiricalMeasure_add_one_pow_cardFactors_sub_cardDistinctFactor
         simp_rw [div_eq_mul_inv]
         exact sum_insert_zero_Icc_two_ite (m + 1) _ (fun j => ((p : ℝ) ^ j)⁻¹) (by simp)
 
-/-- For `p ≠ 1`, the local repeated-factor Euler sum at base `3 / 2` is at most `2 / p ^ 2`, for
-every cutoff `N`. For `p ≥ 2` this is a geometric series with ratio `3 / (2 p) ≤ 3 / 4`. -/
+/-- For $`p \ne 1`, the local repeated-factor Euler sum at base $`3 / 2` is at most $`2 / p^2`, for
+every cutoff {lean}`N`. For $`p \ge 2` this is a geometric series with ratio $`3 / (2 p) \le 3 / 4`.
+-/
 private lemma sum_Icc_two_three_halves_pow_div_pow_le {p : ℕ} (hp : p ≠ 1) (N : ℕ) :
     ∑ j ∈ Icc 2 N, 2⁻¹ * (3 / 2 : ℝ) ^ (j - 2) / (p : ℝ) ^ j ≤ 2 / (p : ℝ) ^ 2 := by
   rcases Nat.eq_zero_or_pos p with rfl | hp0
@@ -342,9 +354,10 @@ private lemma sum_Icc_two_three_halves_pow_div_pow_le {p : ℕ} (hp : p ≠ 1) (
         field_simp
         nlinarith [h2]
 
-/-- **Uniform bound for the excess Euler products.** For every finite set `P` of natural numbers
-not containing `1` (in particular every finite set of primes) and every cutoff `N`, the product
-`∏_{p ∈ P} (1 + ∑_{2 ≤ j ≤ N} (1 / 2) (3 / 2) ^ (j - 2) / p ^ j)` is at most `exp 2`. -/
+/-- *Uniform bound for the excess Euler products.* For every finite set {lean}`P` of natural numbers
+not containing $`1` (in particular every finite set of primes) and every cutoff {lean}`N`, the
+product $`\prod_{p \in P} (1 + \sum_{2 \le j \le N} (1 / 2) (3 / 2)^{j - 2} / p^j)` is at most
+{lean}`exp 2`. -/
 theorem prod_one_add_sum_Icc_two_three_halves_pow_div_pow_le_exp_two {P : Finset ℕ} (hP : 1 ∉ P)
     (N : ℕ) :
     ∏ p ∈ P, (1 + ∑ j ∈ Icc 2 N, 2⁻¹ * (3 / 2 : ℝ) ^ (j - 2) / (p : ℝ) ^ j) ≤ exp 2 := by
@@ -369,9 +382,10 @@ theorem prod_one_add_sum_Icc_two_three_halves_pow_div_pow_le_exp_two {P : Finset
         rw [← mul_sum]
         linarith
 
-/-- **Exponential moment of the excess.** Under the uniform probability measure on
-`{1, ..., N}`, the mean of `exp (log (3 / 2) * (Ω n - ω n))` is at most `exp 2`, uniformly in
-`N`. -/
+/-- *Exponential moment of the excess.* Under the uniform probability measure on
+$`\{1, \ldots, N\}`, the mean of {forward_lean}`exp (log (3 / 2) * (Ω n - ω n))` is at most
+{lean}`exp 2`, uniformly in $`N`.
+-/
 theorem integral_empiricalMeasure_add_one_exp_mul_cardFactors_sub_cardDistinctFactors_le (m : ℕ) :
     ∫ n, exp (log (3 / 2) * ((Ω n : ℝ) - ω n)) ∂(empiricalMeasure (· + 1) m : Measure ℕ) ≤
       exp 2 := by
@@ -386,9 +400,9 @@ theorem integral_empiricalMeasure_add_one_exp_mul_cardFactors_sub_cardDistinctFa
   simp_rw [show (3 / 2 : ℝ) - 1 = 2⁻¹ by norm_num]
   exact this
 
-/-- **Fixed moments of the excess.** Under the uniform probability measure on `{1, ..., N}`, the
-`k`-th absolute moment of `Ω n - ω n` is at most `exp 2 * k! / log (3 / 2) ^ k`, uniformly in
-`N`. -/
+/-- *Fixed moments of the excess.* Under the uniform probability measure on $`\{1, \ldots, N\}`, the
+{lean}`k`-th absolute moment of $`\Omega n - \omega n` is at most
+$`\exp 2 \cdot k! / \log (3 / 2)^k`, uniformly in $`N`. -/
 theorem integral_empiricalMeasure_add_one_abs_cardFactors_sub_cardDistinctFactors_pow_le
     (m k : ℕ) :
     ∫ n, |(Ω n : ℝ) - ω n| ^ k ∂(empiricalMeasure (· + 1) m : Measure ℕ) ≤
@@ -413,8 +427,9 @@ theorem integral_empiricalMeasure_add_one_abs_cardFactors_sub_cardDistinctFactor
         (by positivity)
     _ = exp 2 * k ! / log (3 / 2) ^ k := by ring
 
-/-- **Exponential tail of the excess.** Under the uniform probability measure on `{1, ..., N}`,
-the probability of `u ≤ Ω n - ω n` is at most `exp (2 - log (3 / 2) * u)`, for every real `u`. -/
+/-- *Exponential tail of the excess.* Under the uniform probability measure on $`\{1, \ldots, N\}`,
+the probability of $`u \le \Omega n - \omega n` is at most {lean}`exp (2 - log (3 / 2) * u)`, for
+every real {lean}`u`. -/
 theorem empiricalMeasure_add_one_real_le_cardFactors_sub_cardDistinctFactors_le_exp (m : ℕ)
     (u : ℝ) :
     (empiricalMeasure (· + 1) m : Measure ℕ).real {n | u ≤ (Ω n : ℝ) - ω n} ≤
@@ -426,9 +441,9 @@ theorem empiricalMeasure_add_one_real_le_cardFactors_sub_cardDistinctFactors_le_
     (integral_empiricalMeasure_add_one_exp_mul_cardFactors_sub_cardDistinctFactors_le m)
     (exp_pos _).le
 
-/-- **Scaled moments of the excess.** Under the uniform probability measure on `{1, ..., N}`, for
-`s ≥ 0` the `k`-th absolute moment of `(Ω n - ω n) / s` is at most
-`exp 2 * k! / (log (3 / 2) ^ k * s ^ k)`, uniformly in `N`. -/
+/-- *Scaled moments of the excess.* Under the uniform probability measure on $`\{1, \ldots, N\}`,
+for $`s \ge 0` the {lean}`k`-th absolute moment of $`(\Omega n - \omega n) / s` is at most
+$`\exp 2 \cdot k! / (\log (3 / 2)^k \cdot s^k)`, uniformly in $`N`. -/
 theorem integral_empiricalMeasure_add_one_abs_cardFactors_sub_cardDistinctFactors_div_pow_le
     (m k : ℕ) {s : ℝ} (hs : 0 ≤ s) :
     ∫ n, |((Ω n : ℝ) - ω n) / s| ^ k ∂(empiricalMeasure (· + 1) m : Measure ℕ) ≤

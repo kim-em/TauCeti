@@ -17,6 +17,8 @@ import TauCeti.LinearAlgebra.PiTensorProduct.Dual
 import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Rationality
 import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Weight.HighestWeight
 
+set_option doc.verso true
+
 /-!
 # Algebraic coefficient representations for embedding-indexed weights
 
@@ -27,7 +29,7 @@ of the Weil restriction labels the factors by the complex embeddings of the fiel
 
 ## References
 
-* P. Allen et al., *Potential automorphy over CM fields*, Ann. of Math. 197 (2023), §2.2.
+* P. Allen et al., _Potential automorphy over CM fields_, Ann. of Math. 197 (2023), §2.2.
 -/
 
 public section
@@ -135,8 +137,9 @@ open WithConv TauCeti.Algebra TauCeti.Algebra.WeilRestriction
 
 variable {F : Type*} [Field F] [NumberField F]
 
-/-- The coefficient representation `Ξ_a` of the complex points of
-`Res_{F/ℚ} GLₙ`, using the given weight at each complex embedding of `F`. -/
+/-- The coefficient representation $`\Xi_a` of the complex points of
+$`\operatorname{Res}_{F/\mathbb{Q}} \operatorname{GL}_n`, using the given weight at each complex
+embedding of {lean}`F`. -/
 noncomputable def weilRestrictionRep (a : EmbeddingWeight (F →+* ℂ) n) :
     Representation ℂ
       (WithConv (WeilRestriction ℚ F (GeneralLinear.coordinateHopfAlgebra F n) →ₐ[ℚ] ℂ))

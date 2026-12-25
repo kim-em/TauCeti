@@ -14,34 +14,38 @@ import TauCeti.Analysis.Normed.Ring.InfiniteProd.Basic
 import TauCeti.NumberTheory.ArithmeticFunction.Wintner.Basic
 import TauCeti.NumberTheory.EulerProduct.Summable
 import TauCeti.NumberTheory.PrimeFactors.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mean value of a product over prime divisors
 
-Let `h` be a function on the primes with `‖h(p)‖ ≤ K / p`, and put `a(t) = ∏_{p ∣ t} (1 + h(p))`.
-Then `a` has the mean value `C = ∏_p (1 + h(p) / p)`, with a square-root error term whose constant
-depends only on `K`:
+Let $`h` be a function on the primes with $`\|h(p)\| \le K / p`, and put
+$`a(t) = \prod_{p \mid t} (1 + h(p))`. Then $`a` has the mean value $`C = \prod_p (1 + h(p) / p)`,
+with a square-root error term whose constant depends only on $`K`:
 
-`‖∑_{1 ≤ t ≤ x} a(t) - x C‖ ≤ B √x` for every real `x ≥ 0`.
+$`\|\sum_{1 \le t \le x} a(t) - x C\| \le B \sqrt{x}` for every real $`x \ge 0`.
 
-Taking `h(p) = (1 + f(p)) ^ n - 1` for a function `f` with `‖f(p)‖ ≤ c / p` gives the mean value of
-`∏_{p ∣ t} (1 + f(p)) ^ n`, with a constant depending only on `n` and `c`.
+Taking $`h(p) = (1 + f(p))^n - 1` for a function $`f` with $`\|f(p)\| \le c / p` gives the mean
+value of $`\prod_{p \mid t} (1 + f(p))^n`, with a constant depending only on $`n` and $`c`.
 
 ## Main results
 
-* `TauCeti.summable_norm_div_primes_of_norm_le_div`,
-  `TauCeti.multipliable_one_add_div_primes_of_norm_le_div`: the Euler product
-  `∏_p (1 + h(p) / p)` converges absolutely when `‖h(p)‖ ≤ K / p`; likewise
-  `TauCeti.summable_norm_one_add_pow_sub_one_div_primes` and
-  `TauCeti.multipliable_one_add_pow_sub_one_div_primes` for the constant of the second estimate.
-* `TauCeti.exists_norm_sum_Ioc_prod_primeFactors_one_add_sub_le`: the mean value estimate for
-  `∏_{p ∣ t} (1 + h(p))`.
-* `TauCeti.exists_norm_sum_Ioc_prod_primeFactors_one_add_pow_sub_le`: the mean value estimate for
-  `∏_{p ∣ t} (1 + f(p)) ^ n`.
+* {forward}`TauCeti.summable_norm_div_primes_of_norm_le_div`,
+  {forward}`TauCeti.multipliable_one_add_div_primes_of_norm_le_div`: the Euler product
+  $`\prod_p (1 + h(p) / p)` converges absolutely when $`\|h(p)\| \le K / p`; likewise
+  {forward}`TauCeti.summable_norm_one_add_pow_sub_one_div_primes` and
+  {forward}`TauCeti.multipliable_one_add_pow_sub_one_div_primes` for the constant of the second
+  estimate.
+* {forward}`TauCeti.exists_norm_sum_Ioc_prod_primeFactors_one_add_sub_le`: the mean value estimate
+  for $`\prod_{p \mid t} (1 + h(p))`.
+* {forward}`TauCeti.exists_norm_sum_Ioc_prod_primeFactors_one_add_pow_sub_le`: the mean value
+  estimate for $`\prod_{p \mid t} (1 + f(p))^n`.
 
 ## References
 
-* A. N. Skorobogatov and E. Sofos, *Schinzel Hypothesis on average and rational points*,
+* A. N. Skorobogatov and E. Sofos, _Schinzel Hypothesis on average and rational points_,
   Invent. Math. 231 (2023), Lemma 4.3 and its proof, pp. 705–706.
 -/
 
@@ -55,8 +59,9 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- The arithmetic function `d ↦ μ(d) ∏_{p ∣ d} (-h p)`. It is multiplicative, vanishes off the
-squarefree integers, and its value at a squarefree `d` is `∏_{p ∣ d} h p`. -/
+/-- The arithmetic function $`d \mapsto \mu(d) \prod_{p \mid d} (-h p)`. It is multiplicative,
+vanishes off the squarefree integers, and its value at a squarefree $`d` is $`\prod_{p \mid d} h p`.
+-/
 private noncomputable def primeDivisorWeight (h : ℕ → 𝕜) : ArithmeticFunction 𝕜 :=
   (μ : ArithmeticFunction 𝕜).pmul (prodPrimeFactors fun p ↦ -h p)
 
@@ -89,8 +94,9 @@ private theorem primeDivisorWeight_prime_pow (h : ℕ → 𝕜) {p k : ℕ} (hp 
     have := (Nat.squarefree_pow_iff hp.ne_one (by omega)).1 hsq
     omega
 
-/-- For `t ≠ 0`, the divisor sum of the weight is `∏_{p ∣ t} (1 + h p)`: Mathlib's expansion
-`∏_{p ∣ t} (1 - f p) = ∑_{d ∣ t} μ(d) f(d)` for the multiplicative `f(d) = ∏_{p ∣ d} (-h p)`. -/
+/-- For $`t \ne 0`, the divisor sum of the weight is $`\prod_{p \mid t} (1 + h p)`: Mathlib's
+expansion $`\prod_{p \mid t} (1 - f p) = \sum_{d \mid t} \mu(d) f(d)` for the multiplicative
+$`f(d) = \prod_{p \mid d} (-h p)`. -/
 private theorem primeDivisorWeight_mul_zeta_apply (h : ℕ → 𝕜) {t : ℕ} (ht : t ≠ 0) :
     (primeDivisorWeight h * ζ) t = ∏ p ∈ t.primeFactors, (1 + h p) := by
   have hexp := IsMultiplicative.prodPrimeFactors_one_sub _
@@ -102,15 +108,15 @@ private theorem primeDivisorWeight_mul_zeta_apply (h : ℕ → 𝕜) {t : ℕ} (
   have hpp := Nat.prime_of_mem_primeFactors hp
   rw [prodPrimeFactors_apply hpp.ne_zero, hpp.primeFactors, prod_singleton, sub_neg_eq_add]
 
-/-- A bound `‖h p‖ ≤ K / p` at the primes forces `K ≥ 0`. -/
+/-- A bound $`\|h p\| \le K / p` at the primes forces $`K \ge 0`. -/
 private theorem nonneg_of_forall_prime_norm_le_div {R : Type*} [SeminormedRing R] {h : ℕ → R}
     {K : ℝ} (hh : ∀ p : ℕ, p.Prime → ‖h p‖ ≤ K / p) : 0 ≤ K := by
   have h2 := (norm_nonneg (h 2)).trans (hh 2 Nat.prime_two)
   rw [Nat.cast_ofNat] at h2
   linarith
 
-/-- If `‖h p‖ ≤ K / p` at the primes, the weight at `d` has norm at most `K ^ ω(d) / d`, where
-`ω(d)` is the number of prime divisors of `d`. -/
+/-- If $`\|h p\| \le K / p` at the primes, the weight at {lean}`d` has norm at most
+$`K^{\omega}(d) / d`, where $`\omega(d)` is the number of prime divisors of {lean}`d`. -/
 private theorem norm_primeDivisorWeight_le {h : ℕ → 𝕜} {K : ℝ}
     (hh : ∀ p : ℕ, p.Prime → ‖h p‖ ≤ K / p) (d : ℕ) :
     ‖primeDivisorWeight h d‖ ≤ K ^ #d.primeFactors / d := by
@@ -126,8 +132,9 @@ private theorem norm_primeDivisorWeight_le {h : ℕ → 𝕜} {K : ℝ}
   · rw [primeDivisorWeight_of_not_squarefree h hd, norm_zero]
     positivity
 
-/-- For each `K` there is a bound `B` such that for every `h` with `‖h p‖ ≤ K / p` at the primes,
-the series `∑_d ‖w(d)‖ / √d` of the weight `w` converges, with sum at most `B`. -/
+/-- For each {lean}`K` there is a bound $`B` such that for every $`h` with $`\|h p\| \le K / p` at
+the primes, the series $`\sum_d \|w(d)\| / \sqrt{d}` of the weight $`w` converges, with sum at most
+$`B`. -/
 private theorem exists_summable_norm_primeDivisorWeight_div_sqrt (K : ℝ) :
     ∃ B : ℝ, ∀ h : ℕ → 𝕜, (∀ p : ℕ, p.Prime → ‖h p‖ ≤ K / p) →
       Summable (fun d : ℕ ↦ ‖primeDivisorWeight h d‖ / √d) ∧
@@ -155,8 +162,8 @@ private theorem exists_summable_norm_primeDivisorWeight_div_sqrt (K : ℝ) :
   exact ⟨Summable.of_nonneg_of_le (fun d ↦ by positivity) hle hsum,
     Summable.tsum_le_tsum hle (Summable.of_nonneg_of_le (fun d ↦ by positivity) hle hsum) hsum⟩
 
-/-- The Euler product of the mean value: if `∑_d ‖w(d)‖ / √d` converges for the weight `w`, then
-`∑_d w(d) / d = ∏_p (1 + h p / p)`. -/
+/-- The Euler product of the mean value: if $`\sum_d \|w(d)\| / \sqrt{d}` converges for the weight
+$`w`, then $`\sum_d w(d) / d = \prod_p (1 + h(p) / p)`. -/
 private theorem tsum_primeDivisorWeight_div {h : ℕ → 𝕜}
     (hsum : Summable fun d : ℕ ↦ ‖primeDivisorWeight h d‖ / √d) :
     ∑' d : ℕ, primeDivisorWeight h d / d = ∏' p : Nat.Primes, (1 + h p / p) := by
@@ -175,8 +182,8 @@ private theorem tsum_primeDivisorWeight_div {h : ℕ → 𝕜}
     fun {k} hk ↦ by rw [primeDivisorWeight_prime_pow h p.prop hk, zero_div]
   rw [hlocal, primeDivisorWeight_prime h p.prop]
 
-/-- **Absolute convergence of the Euler product.** If `‖h p‖ ≤ K / p` at the primes, then the
-series `∑_p ‖h p / p‖` over the primes converges. -/
+/-- *Absolute convergence of the Euler product.* If $`\|h p\| \le K / p` at the primes, then the
+series $`\sum_p \|h p / p\|` over the primes converges. -/
 theorem summable_norm_div_primes_of_norm_le_div {h : ℕ → 𝕜} {K : ℝ}
     (hh : ∀ p : ℕ, p.Prime → ‖h p‖ ≤ K / p) :
     Summable fun p : Nat.Primes ↦ ‖h p / (p : 𝕜)‖ := by
@@ -190,15 +197,15 @@ theorem summable_norm_div_primes_of_norm_le_div {h : ℕ → 𝕜} {K : ℝ}
     _ = K * (((p : ℕ) : ℝ) ^ 2)⁻¹ := by
         field_simp
 
-/-- If `‖h p‖ ≤ K / p` at the primes, the Euler product `∏_p (1 + h p / p)` over the primes
-converges. -/
+/-- If $`\|h p\| \le K / p` at the primes, the Euler product $`\prod_p (1 + h(p) / p)` over the
+primes converges. -/
 theorem multipliable_one_add_div_primes_of_norm_le_div {h : ℕ → 𝕜} {K : ℝ}
     (hh : ∀ p : ℕ, p.Prime → ‖h p‖ ≤ K / p) :
     Multipliable fun p : Nat.Primes ↦ 1 + h p / (p : 𝕜) :=
   multipliable_one_add_of_summable (summable_norm_div_primes_of_norm_le_div hh)
 
-/-- If `‖f p‖ ≤ c / p` at the primes, then `‖(1 + f p) ^ n - 1‖ ≤ n c exp (n c) / p` at every
-prime `p`, in any seminormed ring. -/
+/-- If {lean}`‖f p‖ ≤ c / p` at the primes, then $`\|(1 + f p)^n - 1\| \le n c \exp (n c) / p` at
+every prime {lean}`p`, in any seminormed ring. -/
 theorem norm_one_add_pow_sub_one_le_div_of_prime {R : Type*} [SeminormedRing R] (n : ℕ)
     {f : ℕ → R} {c : ℝ} (hf : ∀ p : ℕ, p.Prime → ‖f p‖ ≤ c / p) {p : ℕ} (hp : p.Prime) :
     ‖(1 + f p) ^ n - 1‖ ≤ n * c * Real.exp (n * c) / p := by
@@ -210,24 +217,26 @@ theorem norm_one_add_pow_sub_one_le_div_of_prime {R : Type*} [SeminormedRing R] 
     _ ≤ n * (c / p) * Real.exp (n * c) := by gcongr; exact hf p hp
     _ = n * c * Real.exp (n * c) / p := by ring
 
-/-- If `‖f p‖ ≤ c / p` at the primes, then the series `∑_p ‖((1 + f p) ^ n - 1) / p‖` over the
-primes converges: the Euler product `∏_p (1 + ((1 + f p) ^ n - 1) / p)` converges absolutely. -/
+/-- If $`\|f p\| \le c / p` at the primes, then the series $`\sum_p \|((1 + f p)^n - 1) / p\|` over
+the primes converges: the Euler product $`\prod_p (1 + ((1 + f p)^n - 1) / p)` converges absolutely.
+-/
 theorem summable_norm_one_add_pow_sub_one_div_primes (n : ℕ) {f : ℕ → 𝕜} {c : ℝ}
     (hf : ∀ p : ℕ, p.Prime → ‖f p‖ ≤ c / p) :
     Summable fun p : Nat.Primes ↦ ‖((1 + f p) ^ n - 1) / (p : 𝕜)‖ :=
   summable_norm_div_primes_of_norm_le_div (h := fun p ↦ (1 + f p) ^ n - 1) fun _ hp ↦
     norm_one_add_pow_sub_one_le_div_of_prime n hf hp
 
-/-- If `‖f p‖ ≤ c / p` at the primes, the Euler product `∏_p (1 + ((1 + f p) ^ n - 1) / p)` over
-the primes converges. -/
+/-- If $`\|f p\| \le c / p` at the primes, the Euler product $`\prod_p (1 + ((1 + f p)^n - 1) / p)`
+over the primes converges. -/
 theorem multipliable_one_add_pow_sub_one_div_primes (n : ℕ) {f : ℕ → 𝕜} {c : ℝ}
     (hf : ∀ p : ℕ, p.Prime → ‖f p‖ ≤ c / p) :
     Multipliable fun p : Nat.Primes ↦ 1 + ((1 + f p) ^ n - 1) / (p : 𝕜) :=
   multipliable_one_add_of_summable (summable_norm_one_add_pow_sub_one_div_primes n hf)
 
-/-- **The mean value of a product over prime divisors.** For each `K` there is a constant `B`
-such that for every `h` with `‖h p‖ ≤ K / p` at the primes and every real `x ≥ 0`,
-`‖∑_{1 ≤ t ≤ x} ∏_{p ∣ t} (1 + h p) - x ∏_p (1 + h p / p)‖ ≤ B √x`. -/
+/-- *The mean value of a product over prime divisors.* For each {lean}`K` there is a constant $`B`
+such that for every $`h` with $`\|h p\| \le K / p` at the primes and every real $`x \ge 0`,
+$`\left\|\sum_{1 \le t \le x} \prod_{p \mid t} (1 + h(p)) - x \prod_p (1 + h(p) / p)\right\| \le B \sqrt{x}`.
+-/
 theorem exists_norm_sum_Ioc_prod_primeFactors_one_add_sub_le (K : ℝ) :
     ∃ B : ℝ, ∀ h : ℕ → 𝕜, (∀ p : ℕ, p.Prime → ‖h p‖ ≤ K / p) → ∀ x : ℝ, 0 ≤ x →
       ‖∑ t ∈ Ioc 0 ⌊x⌋₊, ∏ p ∈ t.primeFactors, (1 + h p) -
@@ -243,10 +252,11 @@ theorem exists_norm_sum_Ioc_prod_primeFactors_one_add_sub_le (K : ℝ) :
         rw [mul_comm]
         exact mul_le_mul_of_nonneg_right hle (Real.sqrt_nonneg x)
 
-/-- **The mean value of `∏_{p ∣ t} (1 + f p) ^ n`.** For each natural number `n` and real `c`
-there is a constant `B` such that for every `f` with `‖f p‖ ≤ c / p` at the primes and every
-real `x ≥ 0`,
-`‖∑_{1 ≤ t ≤ x} ∏_{p ∣ t} (1 + f p) ^ n - x ∏_p (1 + ((1 + f p) ^ n - 1) / p)‖ ≤ B √x`. -/
+/-- *The mean value of $`\prod_{p \mid t} (1 + f p)^n`.* For each natural number {lean}`n` and real
+{lean}`c` there is a constant $`B` such that for every $`f` with $`\|f p\| \le c / p` at the primes
+and every real $`x \ge 0`,
+$`\|\sum_{1 \le t \le x} \prod_{p \mid t} (1 + f p)^n - x \prod_p (1 + ((1 + f p)^n - 1) / p)\| \le B \sqrt{x}`.
+-/
 theorem exists_norm_sum_Ioc_prod_primeFactors_one_add_pow_sub_le (n : ℕ) (c : ℝ) :
     ∃ B : ℝ, ∀ f : ℕ → 𝕜, (∀ p : ℕ, p.Prime → ‖f p‖ ≤ c / p) → ∀ x : ℝ, 0 ≤ x →
       ‖∑ t ∈ Ioc 0 ⌊x⌋₊, ∏ p ∈ t.primeFactors, (1 + f p) ^ n -

@@ -9,11 +9,13 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import Mathlib.NumberTheory.Chebyshev
 import TauCeti.NumberTheory.Chebyshev.FinitePrimeSums
 
+set_option doc.verso true
+
 /-!
 # Prime sums of rounded logarithms
 
-Weighting `1 + ⌊log_p A⌋` by `log p` makes the unrounded term independent of `p`.
-Chebyshev's bound absorbs the rounding cost, even when the prime cutoff is larger than `A`.
+Weighting $`1 + \lfloor\log_p A\rfloor` by $`\log p` makes the unrounded term independent of $`p`.
+Chebyshev's bound absorbs the rounding cost, even when the prime cutoff is larger than $`A`.
 -/
 
 public section
@@ -22,9 +24,10 @@ open Finset Real
 
 namespace Chebyshev
 
-/-- Over any subset of the primes at most `X`, the `log p`-weighted sum of `1 + ⌊log_p A⌋` is
-at most `X * (log A + log 4)`. The unrounded term contributes at most `X * log A`, and
-Chebyshev's bound gives the `X * log 4` term for the rounding. -/
+/-- Over any subset of the primes at most {lean}`X`, the $`\log p`-weighted sum of
+$`1 + \lfloor\log_p A\rfloor` is at most {lean}`X * (log A + log 4)`. The unrounded term contributes
+at most {lean}`X * log A`, and Chebyshev's bound gives the {lean}`X * log 4` term for the rounding.
+-/
 theorem sum_log_mul_floor_logb_add_one_le {s : Finset ℕ} {A X : ℝ}
     (hA : 1 ≤ A) (hX : 0 ≤ X) (hs : s ⊆ Nat.primesLE ⌊X⌋₊) :
     ∑ p ∈ s, log p * ((⌊logb p A⌋₊ : ℝ) + 1) ≤ X * (log A + log 4) := by

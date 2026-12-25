@@ -7,64 +7,79 @@ module
 
 public import Mathlib.NumberTheory.NumberField.DirichletDensity
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Estimates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of the ideal- and prime-indexed Dirichlet series
 
-The nonzero integral ideals of `𝓞 K` carry the Dirichlet series `∑ N(I) ^ (-s)`, whose abscissa
-of absolute convergence is exactly `1`: that is `TauCeti.summable_idealTerm_one_iff`, read off
-from the two-sided linear ideal counts.  Distinct height-one primes are distinct nonzero
-integral ideals, so the prime-indexed series `∑ N(𝔭) ^ (-s)` is a subfamily of that one, and
-converges for every `s > 1`.  Only convergence transfers this way, not the abscissa: divergence
-of the all-prime sum at `s = 1` is a separate statement, and is not proved here.
+The nonzero integral ideals of $`\mathcal{O} K` carry the Dirichlet series $`\sum N(I)^{-s}`, whose
+abscissa of absolute convergence is exactly $`1`: that is
+{name}`TauCeti.summable_idealTerm_one_iff`, read off from the two-sided linear ideal counts.
+Distinct height-one primes are distinct nonzero integral ideals, so the prime-indexed series
+$`\sum N(\mathfrak{p})^{-s}` is a subfamily of that one, and converges for every $`s > 1`. Only
+convergence transfers this way, not the abscissa: divergence of the all-prime sum at $`s = 1` is a
+separate statement, and is not proved here.
 
-`NumberField.Set.primeIdealZetaSum S s` is that sum restricted to a set `S` of primes.  It is a
-`tsum`, and a `tsum` takes the junk value `0` on a family that is not summable, so summability
-is what separates a statement about the prime Dirichlet sum from a statement about that junk
-value.  The results below supply it for every `s > 1` and every set of primes.
+{name}`NumberField.Set.primeIdealZetaSum` applied to $`S` and $`s` is that sum restricted to a set
+$`S` of primes. It is a {name}`tsum`, and a {name}`tsum` takes the junk value $`0` on a family that
+is not summable, so summability is what separates a statement about the prime Dirichlet sum from a
+statement about that junk value. The results below supply it for every $`s > 1` and every set of
+primes.
 
 ## Main results
 
-* `TauCeti.summable_absNorm_rpow_ideal_iff`: over the nonzero integral ideals of `𝓞 K`, the
-  series `∑ N(I) ^ (-s)` converges exactly for `1 < s`.  This is the real-variable form of
-  `TauCeti.summable_idealTerm_one_iff`.
-* `TauCeti.summable_indicator_isInteger_abs_norm_rpow_of_one_lt`: over the orbits of the units
-  `(𝓞 K)ˣ` on `Kˣ`, the series `∑ |N(x)| ^ (-s)` restricted to the `x` with `d x` integral
-  converges for `1 < s`; these orbits are the nonzero principal fractional ideals with
-  denominator dividing `d`.
-* `TauCeti.summable_absNorm_rpow_primes_of_one_lt`: over the height-one primes of `𝓞 K`, the
-  series `∑ N(𝔭) ^ (-s)` converges for every `1 < s`.
-* `TauCeti.summable_absNorm_rpow_subtype_of_one_lt`: the same over an arbitrary set of
-  height-one primes.  This is the family `NumberField.Set.primeIdealZetaSum` sums, so it is the
+* {forward}`TauCeti.summable_absNorm_rpow_ideal_iff`: over the nonzero integral ideals of
+  $`\mathcal{O} K`, the series $`\sum N(I)^{-s}` converges exactly for $`1 < s`. This is the
+  real-variable form of {name}`TauCeti.summable_idealTerm_one_iff`.
+* {forward}`TauCeti.summable_indicator_isInteger_abs_norm_rpow_of_one_lt`: over the orbits of the
+  units $`(\mathcal{O} K)^x` on $`K^x`, the series $`\sum |N(x)|^{-s}` restricted to the $`x` with
+  $`d x` integral converges for $`1 < s`; these orbits are the nonzero principal fractional ideals
+  with denominator dividing $`d`.
+* {forward}`TauCeti.summable_absNorm_rpow_primes_of_one_lt`: over the height-one primes of
+  $`\mathcal{O} K`, the series $`\sum N(\mathfrak{p})^{-s}` converges for every $`1 < s`.
+* {forward}`TauCeti.summable_absNorm_rpow_subtype_of_one_lt`: the same over an arbitrary set of
+  height-one primes. This is the family {name}`NumberField.Set.primeIdealZetaSum` sums, so it is the
   form its consumers need.
-* `NumberField.Set.primeIdealZetaSum_univ`: the prime ideal zeta sum over all height-one primes as
-  a sum over the whole height-one spectrum.
-* `NumberField.Set.primeIdealZetaSum_mono_set`: the prime ideal zeta sum is monotone under
+* {forward}`NumberField.Set.primeIdealZetaSum_univ`: the prime ideal zeta sum over all height-one
+  primes as a sum over the whole height-one spectrum.
+* {forward}`NumberField.Set.primeIdealZetaSum_mono_set`: the prime ideal zeta sum is monotone under
   inclusion of sets of primes, given summability over the larger set;
-  `NumberField.Set.primeIdealZetaSum_mono_set_of_one_lt` is its `1 < s` specialization.
-* `NumberField.Set.primeIdealZetaSum_pos`: a summable sum over a nonempty set of primes is
-  positive; `NumberField.Set.primeIdealZetaSum_univ_pos` applies this to all primes. The
-  corresponding `_of_one_lt` lemmas supply summability from `1 < s`.
+  {forward}`NumberField.Set.primeIdealZetaSum_mono_set_of_one_lt` is its $`1 < s` specialization.
+* {forward}`NumberField.Set.primeIdealZetaSum_pos`: a summable sum over a nonempty set of primes is
+  positive; {forward}`NumberField.Set.primeIdealZetaSum_univ_pos` applies this to all primes. The
+  variants {forward}`NumberField.Set.primeIdealZetaSum_pos_of_one_lt` and
+  {forward}`NumberField.Set.primeIdealZetaSum_univ_pos_of_one_lt` supply summability from $`1 < s`.
 
 ## Implementation notes
 
-The prime-indexed statement is obtained by restricting the ideal-indexed one along
-`𝔭 ↦ 𝔭.asIdeal`, which is injective into `(Ideal (𝓞 K))⁰`, rather than by comparing each
-`N(𝔭) = p ^ f` with the rational prime `p` below it and summing over the rational primes.  The
-restriction is the shorter route on the full set of primes, and reuses the exact abscissa already
-established for the trivial ideal weight.  The comparison route is not redundant: on the primes
-of residue degree above one it yields the strictly wider half-line `s > 1/2`, and
-`TauCeti.summable_absNorm_rpow_higherDegreePrimes` takes it for exactly that reason.
+The prime-indexed statement is obtained by restricting the ideal-indexed one along the map sending
+$`\mathfrak{p}` to its underlying ideal, {name}`IsDedekindDomain.HeightOneSpectrum.asIdeal`, which
+is injective into $`(\operatorname{Ideal}(\mathcal{O} K))^0`, rather than by comparing each
+$`N(\mathfrak{p}) = p^f` with the rational prime $`p` below it and summing over the rational primes.
+The restriction is the shorter route on the full set of primes, and reuses the exact abscissa
+already established for the trivial ideal weight. The comparison route is not redundant: on the
+primes of residue degree above one it yields the strictly wider half-line $`s > 1/2`, and
+{name (scope := "TauCeti.NumberTheory.ArithmeticDirichletSeries.ResidueDegree")}`TauCeti.summable_absNorm_rpow_higherDegreePrimes`
+takes it for exactly that reason.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §13.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §13.
 * Adapted from the Birkbeck–Brasca Chebotarev density project,
-  <https://github.com/CBirkbeck/chebotarev-density> (Apache-2.0), commit
-  `8575c9df1ae0a61120ab5c964c7911414254bec7`, file `CebotarevDensity/Density.lean`:
-  `summable_absNorm_rpow_ideal_iff` from `summable_nonzeroIdeal_absNorm_rpow`,
-  `summable_absNorm_rpow_subtype_of_one_lt` from `summable_prime_absNorm_rpow`, and
-  `NumberField.Set.primeIdealZetaSum_mono_set` from `primeIdealZetaSum_le_of_subset`.
+  {url}`https://github.com/CBirkbeck/chebotarev-density` (Apache-2.0), commit
+  [8575c9df1ae0a61120ab5c964c7911414254bec7][chebotarevdensity-8575c9d], file
+  [CebotarevDensity/Density.lean][Density]:
+  {forward (full := TauCeti.summable_absNorm_rpow_ideal_iff)}`summable_absNorm_rpow_ideal_iff` from
+  the source's lemma on summability over nonzero ideals,
+  {forward (full := TauCeti.summable_absNorm_rpow_subtype_of_one_lt)}`summable_absNorm_rpow_subtype_of_one_lt`
+  from the source's lemma on summability over primes, and
+  {forward}`NumberField.Set.primeIdealZetaSum_mono_set` from the source's lemma comparing prime
+  ideal zeta sums over nested sets.
+
+[chebotarevdensity-8575c9d]: https://github.com/CBirkbeck/chebotarev-density/tree/8575c9df1ae0a61120ab5c964c7911414254bec7
+[Density]: https://github.com/CBirkbeck/chebotarev-density/blob/8575c9df1ae0a61120ab5c964c7911414254bec7/CebotarevDensity/Density.lean
 -/
 
 public section
@@ -79,9 +94,10 @@ namespace TauCeti
 
 /-! ### The ideal-indexed series, as a real Dirichlet series -/
 
-/-- **The ideal-indexed Dirichlet series converges exactly on `s > 1`.** The real-variable form
-of `TauCeti.summable_idealTerm_one_iff`, stated for the real power `N(I) ^ (-s)` rather than for
-the complex term `TauCeti.idealTerm`, which is the shape the prime-indexed results below meet. -/
+/-- *The ideal-indexed Dirichlet series converges exactly on $`s > 1`.* The real-variable form of
+{name}`TauCeti.summable_idealTerm_one_iff`, stated for the real power $`N(I)^{-s}` rather than for
+the complex term {name}`TauCeti.idealTerm`, which is the shape the prime-indexed results below meet.
+-/
 @[simp]
 theorem summable_absNorm_rpow_ideal_iff {s : ℝ} :
     (Summable fun I : (Ideal (𝓞 K))⁰ ↦ (Ideal.absNorm (I : Ideal (𝓞 K)) : ℝ) ^ (-s)) ↔ 1 < s := by
@@ -93,11 +109,11 @@ theorem summable_absNorm_rpow_ideal_iff {s : ℝ} :
 
 /-! ### Principal fractional ideals with bounded denominator -/
 
-/-- **Principal fractional ideals with bounded denominator.** For a nonzero `d ∈ 𝓞 K` and
-`1 < σ`, the series `∑ |N(x)| ^ (-σ)` over the orbits of `(𝓞 K)ˣ` on `Kˣ`, that is over the
-nonzero principal fractional ideals `(x)`, restricted to the `x` with `d x` integral, converges.
-The orbit of `x` is determined by the integral ideal `(d x)`, whose absolute norm is
-`|N(d)| |N(x)|`, so this is a subseries of `|N(d)| ^ σ ∑_I N(I) ^ (-σ)`. -/
+/-- *Principal fractional ideals with bounded denominator.* For a nonzero $`d \in \mathcal{O} K` and
+$`1 < \sigma`, the series $`\sum |N(x)|^{-\sigma}` over the orbits of {lean}`(𝓞 K)ˣ` on $`K^x`, that
+is over the nonzero principal fractional ideals $`(x)`, restricted to the $`x` with $`d x` integral,
+converges. The orbit of $`x` is determined by the integral ideal $`(d x)`, whose absolute norm is
+$`|N(d)| |N(x)|`, so this is a subseries of $`|N(d)|^{\sigma} \sum_I N(I)^{-\sigma}`. -/
 theorem summable_indicator_isInteger_abs_norm_rpow_of_one_lt {d : 𝓞 K} (hd : d ≠ 0) {σ : ℝ}
     (hσ : 1 < σ) :
     Summable fun ω : MulAction.orbitRel.Quotient (⊤ : Subgroup (𝓞 K)ˣ) Kˣ ↦
@@ -152,8 +168,8 @@ theorem summable_indicator_isInteger_abs_norm_rpow_of_one_lt {d : 𝓞 K} (hd : 
 
 /-! ### The prime-indexed series -/
 
-/-- **The prime-indexed Dirichlet series converges for `s > 1`.** The height-one-prime analogue of
-`TauCeti.summable_absNorm_rpow_ideal_iff`. -/
+/-- *The prime-indexed Dirichlet series converges for $`s > 1`.* The height-one-prime analogue of
+{name}`TauCeti.summable_absNorm_rpow_ideal_iff`. -/
 theorem summable_absNorm_rpow_primes_of_one_lt {s : ℝ} (hs : 1 < s) :
     Summable fun 𝔭 : HeightOneSpectrum (𝓞 K) ↦ (Ideal.absNorm 𝔭.asIdeal : ℝ) ^ (-s) := by
   -- Every height-one prime is a nonzero integral ideal and is determined by that ideal, so the
@@ -165,11 +181,11 @@ theorem summable_absNorm_rpow_primes_of_one_lt {s : ℝ} (hs : 1 < s) :
     Function.Injective.of_comp (f := Subtype.val) HeightOneSpectrum.asIdeal_injective
   exact ((summable_absNorm_rpow_ideal_iff.mpr hs).comp_injective hinj).congr fun _ ↦ rfl
 
-/-- **Restricted to any set of height-one primes**, the prime-indexed Dirichlet series still
-converges for `s > 1`: a subfamily of a summable family is summable.
+/-- *Restricted to any set of height-one primes*, the prime-indexed Dirichlet series still
+converges for $`s > 1`: a subfamily of a summable family is summable.
 
-This is the family `NumberField.Set.primeIdealZetaSum` sums, so it is the summability its
-consumers need in order to denote a genuine sum rather than the `tsum` junk value. -/
+This is the family {name}`NumberField.Set.primeIdealZetaSum` sums, so it is the summability its
+consumers need in order to denote a genuine sum rather than the {name}`tsum` junk value. -/
 theorem summable_absNorm_rpow_subtype_of_one_lt (S : Set (HeightOneSpectrum (𝓞 K))) {s : ℝ}
     (hs : 1 < s) : Summable fun 𝔭 : S ↦ (Ideal.absNorm 𝔭.val.asIdeal : ℝ) ^ (-s) :=
   (summable_absNorm_rpow_primes_of_one_lt hs).subtype (· ∈ S)
@@ -189,12 +205,12 @@ theorem primeIdealZetaSum_univ (s : ℝ) :
   rw [primeIdealZetaSum_def,
     tsum_univ fun P : HeightOneSpectrum (𝓞 K) ↦ (Ideal.absNorm P.asIdeal : ℝ) ^ (-s)]
 
-/-- **The prime ideal zeta sum is monotone under inclusion of sets of primes.** The hypothesis is
+/-- *The prime ideal zeta sum is monotone under inclusion of sets of primes.* The hypothesis is
 summability over the larger set, which is what the proof actually consumes: a sparse set of primes
 can be summable well outside the half-line on which the all-prime series converges.
-`primeIdealZetaSum_mono_set_of_one_lt` is the specialization to `1 < s`.
+{forward}`primeIdealZetaSum_mono_set_of_one_lt` is the specialization to $`1 < s`.
 
-Summability is not decoration: `tsum` returns `0` on a family that is not summable, so an
+Summability is not decoration: {name}`tsum` returns $`0` on a family that is not summable, so an
 inequality between two such sums can fail with a positive left-hand side and a vanishing right. -/
 theorem primeIdealZetaSum_mono_set {S T : Set (HeightOneSpectrum (𝓞 K))} (hST : S ⊆ T) {s : ℝ}
     (hT : Summable fun 𝔭 : T ↦ (Ideal.absNorm 𝔭.val.asIdeal : ℝ) ^ (-s)) :
@@ -206,14 +222,15 @@ theorem primeIdealZetaSum_mono_set {S T : Set (HeightOneSpectrum (𝓞 K))} (hST
   exact (hT.comp_injective (Set.inclusion_injective hST)).tsum_le_tsum_of_inj (Set.inclusion hST)
     (Set.inclusion_injective hST) (fun _ _ ↦ by positivity) (fun _ ↦ le_rfl) hT
 
-/-- The `1 < s` specialization of `primeIdealZetaSum_mono_set`, where summability over the larger
-set is automatic. -/
+/-- The $`1 < s` specialization of {name}`primeIdealZetaSum_mono_set`, where summability over the
+larger set is automatic. -/
 theorem primeIdealZetaSum_mono_set_of_one_lt {S T : Set (HeightOneSpectrum (𝓞 K))} (hST : S ⊆ T)
     {s : ℝ} (hs : 1 < s) : S.primeIdealZetaSum s ≤ T.primeIdealZetaSum s :=
   primeIdealZetaSum_mono_set hST (summable_absNorm_rpow_subtype_of_one_lt T hs)
 
-/-- **A summable prime ideal zeta sum over a nonempty set of primes is positive.** Every term is
-positive; summability ensures that the sum is genuine rather than the `tsum` junk value `0`. -/
+/-- *A summable prime ideal zeta sum over a nonempty set of primes is positive.* Every term is
+positive; summability ensures that the sum is genuine rather than the {name}`tsum` junk value $`0`.
+-/
 theorem primeIdealZetaSum_pos {S : Set (HeightOneSpectrum (𝓞 K))} (hS : S.Nonempty) {s : ℝ}
     (h : Summable fun 𝔭 : S ↦ (Ideal.absNorm 𝔭.val.asIdeal : ℝ) ^ (-s)) :
     0 < S.primeIdealZetaSum s := by
@@ -223,14 +240,14 @@ theorem primeIdealZetaSum_pos {S : Set (HeightOneSpectrum (𝓞 K))} (hS : S.Non
     (Real.rpow_pos_of_pos (Nat.cast_pos.2 (Ideal.absNorm_pos_of_nonZeroDivisors
       ⟨_, mem_nonZeroDivisors_of_ne_zero 𝔭.ne_bot⟩)) _)
 
-/-- The `1 < s` specialization of `primeIdealZetaSum_pos`, where summability is automatic. -/
+/-- The $`1 < s` specialization of {name}`primeIdealZetaSum_pos`, where summability is automatic. -/
 theorem primeIdealZetaSum_pos_of_one_lt {S : Set (HeightOneSpectrum (𝓞 K))} (hS : S.Nonempty)
     {s : ℝ} (hs : 1 < s) : 0 < S.primeIdealZetaSum s :=
   primeIdealZetaSum_pos hS (summable_absNorm_rpow_subtype_of_one_lt S hs)
 
-/-- **A summable sum over all primes is positive.** This is the denominator of the ratio defining
-`NumberField.Set.HasDirichletDensity`; the ring of integers is not a field, so it has a height-one
-prime. -/
+/-- *A summable sum over all primes is positive.* This is the denominator of the ratio defining
+{name}`NumberField.Set.HasDirichletDensity`; the ring of integers is not a field, so it has a
+height-one prime. -/
 theorem primeIdealZetaSum_univ_pos {s : ℝ}
     (h : Summable fun 𝔭 : (Set.univ : Set (HeightOneSpectrum (𝓞 K))) ↦
       (Ideal.absNorm 𝔭.val.asIdeal : ℝ) ^ (-s)) :
@@ -239,7 +256,8 @@ theorem primeIdealZetaSum_univ_pos {s : ℝ}
     (RingOfIntegers.not_isField K) (⊥ : Ideal (𝓞 K))).1 bot_ne_top
   exact primeIdealZetaSum_pos ⟨𝔭, Set.mem_univ 𝔭⟩ h
 
-/-- The `1 < s` specialization of `primeIdealZetaSum_univ_pos`, where summability is automatic. -/
+/-- The $`1 < s` specialization of {name}`primeIdealZetaSum_univ_pos`, where summability is
+automatic. -/
 theorem primeIdealZetaSum_univ_pos_of_one_lt {s : ℝ} (hs : 1 < s) :
     0 < (Set.univ : Set (HeightOneSpectrum (𝓞 K))).primeIdealZetaSum s :=
   primeIdealZetaSum_univ_pos (summable_absNorm_rpow_subtype_of_one_lt Set.univ hs)

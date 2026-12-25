@@ -13,24 +13,26 @@ import Mathlib.Algebra.Module.ZMod
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import TauCeti.RingTheory.RootsOfUnity.Connected
 
+set_option doc.verso true
+
 /-!
 # Additive characters with connected coefficients
 
-A nondegenerate character of `ℤ/p` identifies the `p`-th roots of unity of a commutative ring
-with connected prime spectrum with the additive group of `ℤ/p`. Consequently every additive
-character on an additive monoid killed by `p` comes from a unique homomorphism to `ℤ/p`.
-Over a finite field the trace pairing identifies these homomorphisms with elements of the field,
-as in Laumon,
-*Transformation de Fourier, constantes d'équations fonctionnelles et conjecture de Weil*, (0.2).
+A nondegenerate character of $`\mathbb{Z}/p` identifies the $`p`-th roots of unity of a commutative
+ring with connected prime spectrum with the additive group of $`\mathbb{Z}/p`. Consequently every
+additive character on an additive monoid killed by $`p` comes from a unique homomorphism to
+$`\mathbb{Z}/p`. Over a finite field the trace pairing identifies these homomorphisms with elements
+of the field, as in Laumon, _Transformation de Fourier, constantes d'équations fonctionnelles et
+conjecture de Weil_, (0.2).
 -/
 
 public section
 
 namespace AddChar
 
-/-- For a ring with connected prime spectrum and a character `ψ` of `ℤ/p` with `ψ 1 - 1` a unit,
-every additive character on an additive monoid killed by `p` is the composite of `ψ` and a
-unique additive homomorphism to `ℤ/p`. -/
+/-- For a ring with connected prime spectrum and a character {lean}`ψ` of $`\mathbb{Z}/p` with
+{lean}`ψ 1 - 1` a unit, every additive character on an additive monoid killed by {lean}`p` is the
+composite of {lean}`ψ` and a unique additive homomorphism to $`\mathbb{Z}/p`. -/
 theorem existsUnique_compAddMonoidHom {p : ℕ} [Fact p.Prime] {R M : Type*} [CommRing R]
     [ConnectedSpace (PrimeSpectrum R)] [AddMonoid M]
     (ψ : AddChar (ZMod p) R) (hψ : IsUnit (ψ 1 - 1)) (χ : AddChar M R)
@@ -75,9 +77,9 @@ theorem existsUnique_compAddMonoidHom {p : ℕ} [Fact p.Prime] {R M : Type*} [Co
   have hf : ψ.compAddMonoidHom f = χ := DFunLike.ext _ _ hl
   exact ⟨f, hf, fun _ hg ↦ ψ.compAddMonoidHom_injective_right hinj (hg.trans hf.symm)⟩
 
-/-- If `ψ` is a nondegenerate additive character of `ℤ/p` into a ring with connected prime
-spectrum, every additive character of the finite field `k` over `ℤ/p` is `x ↦ ψ(Tr(c * x))`
-for exactly one `c : k`. -/
+/-- If {lean}`ψ` is a nondegenerate additive character of $`\mathbb{Z}/p` into a ring with connected
+prime spectrum, every additive character of the finite field {lean}`k` over $`\mathbb{Z}/p` is
+$`x \mapsto \psi(\operatorname{Tr}(c \cdot x))` for exactly one $`c : k`. -/
 theorem existsUnique_apply_trace_mul {p : ℕ} [Fact p.Prime] {R k : Type*} [CommRing R]
     [ConnectedSpace (PrimeSpectrum R)] [Field k] [Finite k] [Algebra (ZMod p) k]
     (ψ : AddChar (ZMod p) R) (hψ : IsUnit (ψ 1 - 1)) (χ : AddChar k R) :

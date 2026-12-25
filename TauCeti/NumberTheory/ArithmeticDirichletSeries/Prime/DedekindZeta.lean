@@ -10,48 +10,55 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Boundary
 import Mathlib.NumberTheory.LSeries.Injectivity
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Estimates
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The von Mangoldt series of all prime ideals is `-ζ_K'/ζ_K`
+# The von Mangoldt series of all prime ideals is $`-\zeta_K'/\zeta_K`
 
-Over all height-one primes of a number field `K`, the coefficient system
-`TauCeti.primeVonMangoldtCoeff K Set.univ` is the norm regrouping of the ideal von Mangoldt
-function `Λ_K`, whose partial sums are Chebyshev's `ψ_K`.  This file identifies its Dirichlet
-series on `Re s > 1` with the negative logarithmic derivative of the Dedekind zeta function:
+Over all height-one primes of a number field $`K`, the coefficient system
+{name}`TauCeti.primeVonMangoldtCoeff` applied to $`K` and {name}`Set.univ` is the norm regrouping of
+the ideal von Mangoldt function $`\Lambda_K`, whose partial sums are Chebyshev's $`\psi_K`. This
+file identifies its Dirichlet series on $`\operatorname{Re} s > 1` with the negative logarithmic
+derivative of the Dedekind zeta function:
 
-```text
+```
 ∑ n, primeVonMangoldtCoeff K Set.univ n · n^{-s} = ∑_A Λ_K(A) N(A)^{-s} = -ζ_K'(s) / ζ_K(s)
 ```
 
 This is the number-field analogue of Mathlib's
-`ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div`. It is the trivial-weight case of
-`TauCeti.MultiplicativeIdealWeight.logDeriv_LSeries_eq_neg_tsum_vonMangoldtTransform`, since the
-trivial weight regroups to `ζ_K` (`TauCeti.dedekindZeta_eq_LSeries_normCoeff_one`) and its von
-Mangoldt transform is `Λ_K`.
+{name (scope := "Mathlib.NumberTheory.LSeries.Dirichlet")}`ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div`.
+It is the trivial-weight case of
+{name}`TauCeti.MultiplicativeIdealWeight.logDeriv_LSeries_eq_neg_tsum_vonMangoldtTransform`, since
+the trivial weight regroups to $`\zeta_K` ({name}`TauCeti.dedekindZeta_eq_LSeries_normCoeff_one`)
+and its von Mangoldt transform is $`\Lambda_K`.
 
-The constructor `TauCeti.PrimeBoundaryRemainder.ofDedekindZeta` obtains the series condition of
-the boundary data `TauCeti.PrimeBoundaryRemainder K Set.univ 1` from this identity, and builds the
-package from a single function `G`, continuous on `Re s ≥ 1`, that agrees with
-`-ζ_K'(s)/ζ_K(s) - 1/(s - 1)` on `Re s > 1`. The unconditional construction of such a
-function belongs to the analytic theory of the Dedekind zeta function.
+The constructor {forward}`TauCeti.PrimeBoundaryRemainder.ofDedekindZeta` obtains the series
+condition of the boundary data {name}`TauCeti.PrimeBoundaryRemainder` for $`K`, {name}`Set.univ` and
+$`1` from this identity, and builds the package from a single function $`G`, continuous on
+$`\operatorname{Re} s \ge 1`, that agrees with $`-\zeta_K'(s)/\zeta_K(s) - 1/(s - 1)` on
+$`\operatorname{Re} s > 1`. The unconditional construction of such a function belongs to the
+analytic theory of the Dedekind zeta function.
 
 ## Main results
 
-* `TauCeti.hasSum_idealTerm_vonMangoldt`: the ideal-indexed series of `Λ_K` sums to
-  `-ζ_K'(s)/ζ_K(s)` on `Re s > 1`.
-* `TauCeti.LSeriesHasSum_primeVonMangoldtCoeff_univ` and
-  `TauCeti.LSeries_primeVonMangoldtCoeff_univ_eq_deriv_dedekindZeta_div`: the same for the
-  norm-regrouped coefficients, in Mathlib's `LSeries` vocabulary.
-* `TauCeti.normCoeff_vonMangoldt_mul_normCoeff_one`: the coefficient identity
-  `Λ_K ⋆ ζ_K = log · ζ_K` behind it, the number-field analogue of Mathlib's
-  `ArithmeticFunction.vonMangoldt_mul_zeta`.
-* `TauCeti.PrimeBoundaryRemainder.ofDedekindZeta`: boundary data with residue one for all primes
-  from a continuous extension of `-ζ_K'/ζ_K - 1/(s - 1)` to `Re s ≥ 1`.
+* {forward}`TauCeti.hasSum_idealTerm_vonMangoldt`: the ideal-indexed series of $`\Lambda_K` sums to
+  $`-\zeta_K'(s)/\zeta_K(s)` on $`\operatorname{Re} s > 1`.
+* {forward}`TauCeti.LSeriesHasSum_primeVonMangoldtCoeff_univ` and
+  {forward}`TauCeti.LSeries_primeVonMangoldtCoeff_univ_eq_deriv_dedekindZeta_div`: the same for the
+  norm-regrouped coefficients, in Mathlib's {name}`LSeries` vocabulary.
+* {forward}`TauCeti.normCoeff_vonMangoldt_mul_normCoeff_one`: the coefficient identity
+  $`\Lambda_K \star \zeta_K = \log \cdot \zeta_K` behind it, the number-field analogue of Mathlib's
+  {name}`ArithmeticFunction.vonMangoldt_mul_zeta`.
+* {forward}`TauCeti.PrimeBoundaryRemainder.ofDedekindZeta`: boundary data with residue one for all
+  primes from a continuous extension of $`-\zeta_K'/\zeta_K - 1/(s - 1)` to
+  $`\operatorname{Re} s \ge 1`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §5.
-* H. Davenport, *Multiplicative Number Theory*, Chapter 17.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §5.
+* H. Davenport, _Multiplicative Number Theory_, Chapter 17.
 -/
 
 public section
@@ -64,8 +71,9 @@ open IsDedekindDomain
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **The von Mangoldt series of `K` is `-ζ_K'/ζ_K`.** On `Re s > 1` the ideal-indexed series
-`∑_A Λ_K(A) N(A)^{-s}` converges absolutely to `-ζ_K'(s) / ζ_K(s)`. -/
+/-- *The von Mangoldt series of {lean}`K` is $`-\zeta_K'/\zeta_K`.* On $`\operatorname{Re} s > 1`
+the ideal-indexed series $`\sum_A \Lambda_K(A) N(A)^{-s}` converges absolutely to
+$`-\zeta_K'(s) / \zeta_K(s)`. -/
 theorem hasSum_idealTerm_vonMangoldt {s : ℂ} (hs : 1 < s.re) :
     HasSum (idealTerm K IdealArithmeticFunction.vonMangoldt s)
       (-deriv (dedekindZeta K) s / dedekindZeta K s) := by
@@ -80,30 +88,30 @@ theorem hasSum_idealTerm_vonMangoldt {s : ℂ} (hs : 1 < s.re) :
   rw [funext (dedekindZeta_eq_LSeries_normCoeff_one K), neg_div, ← logDeriv_apply, hlog, neg_neg]
   exact hsum.hasSum
 
-/-- **The von Mangoldt coefficients of all primes have Dirichlet series `-ζ_K'/ζ_K`.** On
-`Re s > 1` the series of `TauCeti.primeVonMangoldtCoeff K Set.univ` converges absolutely to
-`-ζ_K'(s) / ζ_K(s)`.  This is the `LSeriesHasSum` field of
-`TauCeti.PrimeBoundaryRemainder K Set.univ δ`, with an explicit sum. -/
+/-- *The von Mangoldt coefficients of all primes have Dirichlet series $`-\zeta_K'/\zeta_K`.* On
+$`\operatorname{Re} s > 1` the series of {lean}`TauCeti.primeVonMangoldtCoeff K Set.univ` converges
+absolutely to $`-\zeta_K'(s) / \zeta_K(s)`. This is the {name}`LSeriesHasSum` field of
+{lean}`TauCeti.PrimeBoundaryRemainder K Set.univ` (for any $`\delta`), with an explicit sum. -/
 theorem LSeriesHasSum_primeVonMangoldtCoeff_univ {s : ℂ} (hs : 1 < s.re) :
     LSeriesHasSum (fun n ↦ (primeVonMangoldtCoeff K Set.univ n : ℂ)) s
       (-deriv (dedekindZeta K) s / dedekindZeta K s) := by
   simpa only [← normCoeff_vonMangoldt] using regroupByNorm K (hasSum_idealTerm_vonMangoldt hs)
 
-/-- On `Re s > 1` the `LSeries` of the von Mangoldt coefficients of all primes is
-`-ζ_K'(s) / ζ_K(s)`. -/
+/-- On $`\operatorname{Re} s > 1` the {name}`LSeries` of the von Mangoldt coefficients of all primes
+is $`-\zeta_K'(s) / \zeta_K(s)`. -/
 theorem LSeries_primeVonMangoldtCoeff_univ_eq_deriv_dedekindZeta_div {s : ℂ} (hs : 1 < s.re) :
     LSeries (fun n ↦ (primeVonMangoldtCoeff K Set.univ n : ℂ)) s =
       -deriv (dedekindZeta K) s / dedekindZeta K s :=
   (LSeriesHasSum_primeVonMangoldtCoeff_univ hs).LSeries_eq
 
-/-- **The regrouped identity `Λ_K ⋆ ζ_K = log · ζ_K`.** The Dirichlet convolution of the
-norm-regrouped ideal von Mangoldt function with the Dedekind zeta coefficients is the logarithmic
-weighting of those coefficients: for every `n`,
-`∑_{a b = n} Λ_K(a) #{N𝔞 = b} = log n · #{N𝔞 = n}`.
+/-- *The regrouped identity $`\Lambda_K \star \zeta_K = \log \cdot \zeta_K`.* The Dirichlet
+convolution of the norm-regrouped ideal von Mangoldt function with the Dedekind zeta coefficients is
+the logarithmic weighting of those coefficients: for every $`n`,
+$`\sum_{a b = n} \Lambda_K(a) \#\{N\mathfrak{a} = b\} = \log n \cdot \#\{N\mathfrak{a} = n\}`.
 
-This is the number-field analogue of Mathlib's `ArithmeticFunction.vonMangoldt_mul_zeta`, read
-on norm coefficients. It is the coefficient form of `-ζ_K'/ζ_K · ζ_K = -ζ_K'`, from which it
-follows by the uniqueness of Dirichlet coefficients. -/
+This is the number-field analogue of Mathlib's {name}`ArithmeticFunction.vonMangoldt_mul_zeta`, read
+on norm coefficients. It is the coefficient form of $`-\zeta_K'/\zeta_K \cdot \zeta_K = -\zeta_K'`,
+from which it follows by the uniqueness of Dirichlet coefficients. -/
 theorem normCoeff_vonMangoldt_mul_normCoeff_one :
     normCoeff K IdealArithmeticFunction.vonMangoldt * normCoeff K 1 =
       normCoeff K (1 : IdealArithmeticFunction K).logMul := by
@@ -143,10 +151,11 @@ variable (G : ℂ → ℂ) (hG : ContinuousOn G {s : ℂ | 1 ≤ s.re})
     (hGζ : ∀ s : ℂ, 1 < s.re →
       G s = -deriv (dedekindZeta K) s / dedekindZeta K s - 1 / (s - 1))
 
-/-- **Boundary data for all primes from the Dedekind zeta function.** A function `G`, continuous
-on `Re s ≥ 1`, that agrees on `Re s > 1` with `-ζ_K'(s)/ζ_K(s) - 1/(s - 1)` is the whole of
-the analytic input to `TauCeti.PrimeBoundaryRemainder K Set.univ 1`: the series is
-`-ζ_K'/ζ_K` by `TauCeti.LSeriesHasSum_primeVonMangoldtCoeff_univ`. -/
+/-- *Boundary data for all primes from the Dedekind zeta function.* A function {lean}`G`, continuous
+on $`\operatorname{Re} s \ge 1`, that agrees on $`\operatorname{Re} s > 1` with
+$`-\zeta_K'(s)/\zeta_K(s) - 1/(s - 1)` is the whole of the analytic input to
+{lean}`TauCeti.PrimeBoundaryRemainder K Set.univ 1`: the series is $`-\zeta_K'/\zeta_K` by
+{name}`TauCeti.LSeriesHasSum_primeVonMangoldtCoeff_univ`. -/
 noncomputable def ofDedekindZeta : PrimeBoundaryRemainder K Set.univ 1 :=
   ofFunctions (fun s ↦ -deriv (dedekindZeta K) s / dedekindZeta K s) G
     (fun _ hs ↦ LSeriesHasSum_primeVonMangoldtCoeff_univ hs) hG

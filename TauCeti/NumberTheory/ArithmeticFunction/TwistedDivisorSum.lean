@@ -11,60 +11,65 @@ public import TauCeti.NumberTheory.ArithmeticFunction.HeckeEigensequence
 import Mathlib.NumberTheory.LSeries.PrimesInAP
 import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.MulChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted divisor sums
 
 This file defines the twisted divisor sum
 
-`sigma e psi phi n = sum_{d | n} psi (n / d) * phi d * d ^ e`
+$`\operatorname{sigma}(e, \operatorname{psi}, \operatorname{phi}, n) = \sum_{d \mid n} \operatorname{psi}(n / d) \cdot \operatorname{phi}(d) \cdot d^e`
 
 attached to two Dirichlet characters. These sums are the nonconstant Fourier coefficients of
-Eisenstein series with character: the weight-`k` coefficient uses exponent `e = k - 1`.
+Eisenstein series with character: the weight-$`k` coefficient uses exponent $`e = k - 1`.
 
 The definition is expressed as a Dirichlet convolution of multiplicative arithmetic functions.
 The resulting API includes its divisor-sum formula, multiplicativity, and its values at prime
 powers. For characters of level one it specializes to Mathlib's ordinary divisor sum
-`ArithmeticFunction.sigma`.
+{name}`ArithmeticFunction.sigma`.
 
 ## Main declarations
 
-* `DirichletCharacter.twistedDivisorSum`: the arithmetic function of twisted divisor sums;
-* `DirichletCharacter.isMultiplicative_twistedDivisorSum`: its multiplicativity;
-* `DirichletCharacter.twistedDivisorSum_apply_prime_pow`: its prime-power formula, and
-  `DirichletCharacter.twistedDivisorSum_apply_prime_pow_succ` its recurrence along the powers of
-  a prime;
-* `DirichletCharacter.isHeckeEigensequence_twistedDivisorSum`: it is a normalized Hecke
-  eigensequence for `p ↦ psi(p) phi(p) p ^ e`, the coefficient recurrence of a `T_p` eigenform;
-* `DirichletCharacter.twistedDivisorSum_apply_prime_pow_of_dvd_left_level`: its
+* {forward}`DirichletCharacter.twistedDivisorSum`: the arithmetic function of twisted divisor sums;
+* {forward}`DirichletCharacter.isMultiplicative_twistedDivisorSum`: its multiplicativity;
+* {forward}`DirichletCharacter.twistedDivisorSum_apply_prime_pow`: its prime-power formula, and
+  {forward}`DirichletCharacter.twistedDivisorSum_apply_prime_pow_succ` its recurrence along the
+  powers of a prime;
+* {forward}`DirichletCharacter.isHeckeEigensequence_twistedDivisorSum`: it is a normalized Hecke
+  eigensequence for $`p \mapsto \operatorname{psi}(p) \operatorname{phi}(p) p^e`, the coefficient
+  recurrence of a $`T_p` eigenform;
+* {forward}`DirichletCharacter.twistedDivisorSum_apply_prime_pow_of_dvd_left_level`: its
   bad-level specialization;
-* `DirichletCharacter.twistedDivisorSum_modOne_eq_sigma`: its reduction to the ordinary
+* {forward}`DirichletCharacter.twistedDivisorSum_modOne_eq_sigma`: its reduction to the ordinary
   divisor sum;
-* `DirichletCharacter.twistedDivisorSum_changeLevel_of_coprime`: raising the levels of the
+* {forward}`DirichletCharacter.twistedDivisorSum_changeLevel_of_coprime`: raising the levels of the
   characters does not change the values at integers prime to the new level;
-* `DirichletCharacter.linearIndependent_twistedDivisorSum`: for a positive exponent, the twisted
-  divisor sums of distinct pairs of characters of level `N` are linearly independent as functions
-  on the integers prime to `N`.
-* `DirichletCharacter.linearIndependent_twistedDivisorSum_zero`: at exponent zero, where the
-  sums are symmetric in the two characters, the same holds for pairs that are distinct as
+* {forward}`DirichletCharacter.linearIndependent_twistedDivisorSum`: for a positive exponent, the
+  twisted divisor sums of distinct pairs of characters of level $`N` are linearly independent as
+  functions on the integers prime to $`N`.
+* {forward}`DirichletCharacter.linearIndependent_twistedDivisorSum_zero`: at exponent zero, where
+  the sums are symmetric in the two characters, the same holds for pairs that are distinct as
   unordered pairs.
 
-The independence statement compares values at products `p q` of two distinct primes, which
-Dirichlet's theorem on primes in arithmetic progressions places in arbitrary residue classes
-modulo `N`. Since `p q` has the four divisors `1, p, q, p q`, the value
-`(psi p + phi p p^e) (psi q + phi q q^e)` is an affine function of `p^e` and of `q^e` whose
-coefficient of `p^e` (at `q^e`-degree zero) is `phi p psi q`, the value of a character of
-`(ZMod N)ˣ × (ZMod N)ˣ`;
-independence then follows from Artin's independence of characters
-(`linearIndependent_monoidHom`).
+The independence statement compares values at products $`p q` of two distinct primes, which
+Dirichlet's theorem on primes in arithmetic progressions places in arbitrary residue classes modulo
+$`N`. Since $`p q` has the four divisors $`1, p, q, p q`, the value
+$`(\operatorname{psi}(p) + \operatorname{phi}(p, p)^e)(\operatorname{psi}(q) + \operatorname{phi}(q, q)^e)`
+is an affine function of $`p^e` and of $`q^e` whose coefficient of $`p^e` (at $`q^e`-degree zero) is
+$`\operatorname{phi}(p) \operatorname{psi}(q)`, the value of a character of
+{forward_lean}`(ZMod N)ˣ × (ZMod N)ˣ`; independence then follows from Artin's independence of
+characters ({name}`linearIndependent_monoidHom`).
 
-At exponent zero the value at `p q` is `(psi x + phi x) (psi y + phi y)`, a sum of four
-characters of `(ZMod N)ˣ × (ZMod N)ˣ`. Dedekind's linear independence of characters
-(`TauCeti.linearIndependent_mulChar_apply_units`), applied in each variable, extracts the
-coefficient of `χ ⊗ χ'`; for `χ ≠ χ'` it is the coefficient of the unordered pair `{χ, χ'}`, and
-the pairs `{χ, χ}` follow.
+At exponent zero the value at $`p q` is
+$`(\operatorname{psi}(x) + \operatorname{phi}(x))(\operatorname{psi}(y) + \operatorname{phi}(y))`, a
+sum of four characters of {forward_lean}`(ZMod N)ˣ × (ZMod N)ˣ`. Dedekind's linear independence of
+characters ({name}`TauCeti.linearIndependent_mulChar_apply_units`), applied in each variable,
+extracts the coefficient of $`\chi \otimes \chi'`; for $`\chi \ne \chi'` it is the coefficient of
+the unordered pair $`\{\chi, \chi'\}`, and the pairs $`\{\chi, \chi\}` follow.
 
-The convention follows Diamond--Shurman, *A First Course in Modular Forms*, Chapter 4
+The convention follows Diamond--Shurman, _A First Course in Modular Forms_, Chapter 4
 (especially Sections 4.5--4.8).
 -/
 
@@ -76,18 +81,18 @@ open ArithmeticFunction
 
 variable {R : Type*} [CommSemiring R] {u v : ℕ}
 
-/-- The twisted divisor sum attached to `psi`, `phi`, and the exponent `e`.
+/-- The twisted divisor sum attached to {lean}`psi`, {lean}`phi`, and the exponent {lean}`e`.
 
-At a positive integer `n` its value is
-`sum_{d | n} psi (n / d) * phi d * d ^ e`. It is packaged as an arithmetic function so that
-Dirichlet convolution supplies its multiplicativity. -/
+At a positive integer $`n` its value is
+$`\sum_{d \mid n} \operatorname{psi}(n / d) \cdot \operatorname{phi}(d) \cdot d^e`. It is packaged
+as an arithmetic function so that Dirichlet convolution supplies its multiplicativity. -/
 def twistedDivisorSum (e : ℕ) (psi : DirichletCharacter R u) (phi : DirichletCharacter R v) :
     ArithmeticFunction R :=
   toArithmeticFunction (psi ·) *
     (toArithmeticFunction (phi ·)).pmul
       (ArithmeticFunction.pow e : ArithmeticFunction R)
 
-/-- The defining divisor-sum formula for `twistedDivisorSum`. -/
+/-- The defining divisor-sum formula for {name}`twistedDivisorSum`. -/
 theorem twistedDivisorSum_apply (e : ℕ) (psi : DirichletCharacter R u)
     (phi : DirichletCharacter R v) (n : ℕ) :
     twistedDivisorSum e psi phi n =
@@ -124,7 +129,7 @@ theorem isMultiplicative_twistedDivisorSum (e : ℕ) (psi : DirichletCharacter R
     (phi.isMultiplicative_toArithmeticFunction.pmul
       ArithmeticFunction.isMultiplicative_pow.natCast)
 
-/-- The twisted divisor sum at `1` is `1`. -/
+/-- The twisted divisor sum at $`1` is $`1`. -/
 @[simp]
 theorem twistedDivisorSum_one (e : ℕ) (psi : DirichletCharacter R u)
     (phi : DirichletCharacter R v) : twistedDivisorSum e psi phi 1 = 1 :=
@@ -142,7 +147,7 @@ theorem twistedDivisorSum_apply_prime_pow (e : ℕ) (psi : DirichletCharacter R 
   simp [Nat.pow_div hjr hp.pos, map_pow, Nat.cast_pow, pow_mul]
 
 /-- The twisted divisor sum on prime powers satisfies the recurrence
-`σ(p ^ (r + 1)) = psi(p) σ(p ^ r) + (phi(p) p ^ e) ^ (r + 1)`. -/
+$`\sigma(p^{r + 1}) = \operatorname{psi}(p) \sigma(p^r) + (\operatorname{phi}(p) p^e)^{r + 1}`. -/
 theorem twistedDivisorSum_apply_prime_pow_succ (e : ℕ) (psi : DirichletCharacter R u)
     (phi : DirichletCharacter R v) (r : ℕ) {p : ℕ} (hp : p.Prime) :
     twistedDivisorSum e psi phi (p ^ (r + 1)) =
@@ -165,10 +170,12 @@ theorem twistedDivisorSum_apply_prime (e : ℕ) (psi : DirichletCharacter R u)
   simpa [Finset.sum_range_succ, mul_assoc] using
     twistedDivisorSum_apply_prime_pow e psi phi 1 hp
 
-/-- **Twisted divisor sums are normalized Hecke eigensequences**: `σ(1) = 1` and, for a prime
-`p`, `σ(p m) + psi(p) phi(p) p ^ e σ(m / p) = σ(p) σ(m)` with `σ(p) = psi(p) + phi(p) p ^ e`, where
-the second term on the left is present only when `p ∣ m`. This is the coefficient recurrence of a
-`T_p` eigenform of nebentypus `psi phi`. -/
+/-- *Twisted divisor sums are normalized Hecke eigensequences*: $`\sigma(1) = 1` and, for a prime
+$`p`,
+$`\sigma(p m) + \operatorname{psi}(p) \operatorname{phi}(p) p^e \sigma(m / p) = \sigma(p) \sigma(m)`
+with $`\sigma(p) = \operatorname{psi}(p) + \operatorname{phi}(p) p^e`, where the second term on the
+left is present only when $`p \mid m`. This is the coefficient recurrence of a $`T_p` eigenform of
+nebentypus $`\operatorname{psi} \operatorname{phi}`. -/
 theorem isHeckeEigensequence_twistedDivisorSum (e : ℕ) (psi : DirichletCharacter R u)
     (phi : DirichletCharacter R v) :
     TauCeti.IsHeckeEigensequence (fun ℓ ↦ psi ℓ * phi ℓ * (ℓ : R) ^ e)
@@ -193,8 +200,8 @@ theorem isHeckeEigensequence_twistedDivisorSum (e : ℕ) (psi : DirichletCharact
         twistedDivisorSum_apply_prime_pow_succ e psi phi j hp]
       ring
 
-/-- If `p` divides the level of the left character, only the right-character term remains in
-the value at `p ^ r`. -/
+/-- If {lean}`p` divides the level of the left character, only the right-character term remains in
+the value at $`p^r`. -/
 theorem twistedDivisorSum_apply_prime_pow_of_dvd_left_level (e : ℕ)
     (psi : DirichletCharacter R u) (phi : DirichletCharacter R v) (r : ℕ) {p : ℕ}
     (hp : p.Prime) (hpu : p ∣ u) :
@@ -210,8 +217,8 @@ theorem twistedDivisorSum_apply_prime_pow_of_dvd_left_level (e : ℕ)
     simp [hpsi, Nat.sub_ne_zero_of_lt hjr]
   · simp
 
-/-- If `p` divides the level of the left character, only the right-character term remains in
-the value at `p`. -/
+/-- If {lean}`p` divides the level of the left character, only the right-character term remains in
+the value at {lean}`p`. -/
 theorem twistedDivisorSum_apply_prime_of_dvd_left_level (e : ℕ)
     (psi : DirichletCharacter R u) (phi : DirichletCharacter R v) {p : ℕ} (hp : p.Prime)
     (hpu : p ∣ u) :
@@ -219,8 +226,8 @@ theorem twistedDivisorSum_apply_prime_of_dvd_left_level (e : ℕ)
   simpa using
     twistedDivisorSum_apply_prime_pow_of_dvd_left_level e psi phi 1 hp hpu
 
-/-- If `p` divides the level of the right character, only the left-character term remains in
-the value at `p ^ r`. -/
+/-- If {lean}`p` divides the level of the right character, only the left-character term remains in
+the value at $`p^r`. -/
 theorem twistedDivisorSum_apply_prime_pow_of_dvd_right_level (e : ℕ)
     (psi : DirichletCharacter R u) (phi : DirichletCharacter R v) (r : ℕ) {p : ℕ}
     (hp : p.Prime) (hpv : p ∣ v) : twistedDivisorSum e psi phi (p ^ r) = psi p ^ r := by
@@ -233,8 +240,8 @@ theorem twistedDivisorSum_apply_prime_pow_of_dvd_right_level (e : ℕ)
     simp [hphi, hne]
   · simp
 
-/-- If `p` divides the level of the right character, only the left-character term remains in
-the value at `p`. -/
+/-- If {lean}`p` divides the level of the right character, only the left-character term remains in
+the value at {lean}`p`. -/
 theorem twistedDivisorSum_apply_prime_of_dvd_right_level (e : ℕ)
     (psi : DirichletCharacter R u) (phi : DirichletCharacter R v) {p : ℕ} (hp : p.Prime)
     (hpv : p ∣ v) : twistedDivisorSum e psi phi p = psi p := by
@@ -242,7 +249,7 @@ theorem twistedDivisorSum_apply_prime_of_dvd_right_level (e : ℕ)
     twistedDivisorSum_apply_prime_pow_of_dvd_right_level e psi phi 1 hp hpv
 
 /-- With both characters of level one, the twisted divisor sum is Mathlib's ordinary divisor
-sum `ArithmeticFunction.sigma`. -/
+sum {name}`ArithmeticFunction.sigma`. -/
 @[simp]
 theorem twistedDivisorSum_modOne_eq_sigma (e : ℕ) (psi phi : DirichletCharacter R 1) :
     twistedDivisorSum e psi phi =
@@ -257,8 +264,8 @@ theorem twistedDivisorSum_modOne_eq_sigma (e : ℕ) (psi phi : DirichletCharacte
   simpa using congrArg (fun f : ArithmeticFunction ℕ ↦ (f : ArithmeticFunction R))
     (ArithmeticFunction.zeta_mul_pow_eq_sigma (k := e))
 
-/-- Raising the levels of the two characters to a common multiple `N` does not change the twisted
-divisor sum at an integer prime to `N`. -/
+/-- Raising the levels of the two characters to a common multiple {lean}`N` does not change the
+twisted divisor sum at an integer prime to {lean}`N`. -/
 theorem twistedDivisorSum_changeLevel_of_coprime {N : ℕ} (e : ℕ) (psi : DirichletCharacter R u)
     (phi : DirichletCharacter R v) (hu : u ∣ N) (hv : v ∣ N) {n : ℕ} (hn : n.Coprime N) :
     twistedDivisorSum e (changeLevel hu psi) (changeLevel hv phi) n =
@@ -275,8 +282,8 @@ namespace DirichletCharacter
 
 variable {R : Type*} [CommRing R] [IsDomain R] {ι : Type*} {s : Finset ι}
 
-/-- If `∑ᵢ gᵢ (aᵢ + bᵢ P) (cᵢ + dᵢ Q)` vanishes for two distinct values of `P` and two distinct
-values of `Q`, then the coefficient `∑ᵢ gᵢ bᵢ cᵢ` of `P` vanishes. -/
+/-- If $`\sum_i g_i (a_i + b_i P)(c_i + d_i Q)` vanishes for two distinct values of $`P` and two
+distinct values of $`Q`, then the coefficient $`\sum_i g_i b_i c_i` of $`P` vanishes. -/
 private theorem sum_mul_mul_eq_zero_of_affine {g a b c d : ι → R} {P₁ P₂ Q₁ Q₂ : R}
     (hP : P₁ ≠ P₂) (hQ : Q₁ ≠ Q₂)
     (h : ∀ P ∈ ({P₁, P₂} : Set R), ∀ Q ∈ ({Q₁, Q₂} : Set R),
@@ -302,9 +309,9 @@ private theorem sum_mul_mul_eq_zero_of_affine {g a b c d : ι → R} {P₁ P₂ 
 
 omit [IsDomain R] in
 /-- If the weighted sum of symmetrised character products
-`∑ i ∈ s, g i * ((psi i x + phi i x) * (psi i y + phi i y))` vanishes on every pair of units
-`x, y : Mˣ`, then for every pair of characters `χ, χ' : MulChar M R` the multiplicity-weighted
-coefficient sum indexed by `(χ, χ')` is zero. -/
+{lean}`fun x y : Mˣ ↦ ∑ i ∈ s, g i * ((psi i x + phi i x) * (psi i y + phi i y))` vanishes on every
+pair of units $`x, y : M^x`, then for every pair of characters $`\chi, \chi'` in {lean}`MulChar M R`
+the multiplicity-weighted coefficient sum indexed by $`(\chi, \chi')` is zero. -/
 private theorem sum_mul_eq_zero_of_forall_units {M : Type*} [CommMonoid M] [NoZeroDivisors R]
     [DecidableEq (MulChar M R)] {psi phi : ι → MulChar M R} {g : ι → R}
     (hunits : ∀ x y : Mˣ,
@@ -337,8 +344,8 @@ private theorem sum_mul_eq_zero_of_forall_units {M : Type*} [CommMonoid M] [NoZe
 variable [CharZero R] {N : ℕ} [NeZero N]
 
 omit [IsDomain R] [CharZero R] [NeZero N] in
-/-- A vanishing combination of twisted divisor sums, evaluated at the product `p q` of two
-distinct primes in the unit classes `x` and `y` modulo `N`. -/
+/-- A vanishing combination of twisted divisor sums, evaluated at the product $`p q` of two
+distinct primes in the unit classes {lean}`x` and {lean}`y` modulo {lean}`N`. -/
 private theorem sum_mul_mul_eq_zero_of_prime_mul_prime {e : ℕ}
     {psi phi : ι → DirichletCharacter R N} {g : ι → R}
     (hsum : ∑ i ∈ s, g i • (fun n : {n : ℕ // n.Coprime N} ↦
@@ -357,10 +364,10 @@ private theorem sum_mul_mul_eq_zero_of_prime_mul_prime {e : ℕ}
     ((Nat.coprime_primes hp hq).mpr hpq), twistedDivisorSum_apply_prime _ _ _ hp,
     twistedDivisorSum_apply_prime _ _ _ hq, hpx, hqy]
 
-/-- **Independence of twisted divisor sums.** For a positive exponent `e`, the twisted divisor
-sums `n ↦ ∑_{d ∣ n} psi (n / d) phi d d^e` attached to pairwise distinct pairs `(psi, phi)` of
-Dirichlet characters of level `N` are linearly independent as functions on the positive integers
-prime to `N`. -/
+/-- *Independence of twisted divisor sums.* For a positive exponent {lean}`e`, the twisted divisor
+sums $`n \mapsto \sum_{d \mid n} \operatorname{psi}(n / d) \operatorname{phi}(d) d^e` attached to
+pairwise distinct pairs {lean}`(psi, phi)` of Dirichlet characters of level {lean}`N` are linearly
+independent as functions on the positive integers prime to {lean}`N`. -/
 theorem linearIndependent_twistedDivisorSum {e : ℕ} (he : e ≠ 0)
     {psi phi : ι → DirichletCharacter R N} (h : Function.Injective fun i ↦ (psi i, phi i)) :
     LinearIndependent R fun i (n : {n : ℕ // n.Coprime N}) ↦
@@ -401,11 +408,11 @@ theorem linearIndependent_twistedDivisorSum {e : ℕ} (he : e ≠ 0)
   · exact sum_mul_mul_eq_zero_of_prime_mul_prime hsum hp₂ hq₁ (by omega) hp₂x hq₁y
   · exact sum_mul_mul_eq_zero_of_prime_mul_prime hsum hp₂ hq₂ (by omega) hp₂x hq₂y
 
-/-- **Independence of twisted divisor sums at exponent zero.** The sums
-`n ↦ ∑_{d ∣ n} psi (n / d) phi d` are symmetric in `psi` and `phi`
-(`twistedDivisorSum_zero_comm`); attached to pairs of Dirichlet characters of level `N` that are
-pairwise distinct as unordered pairs, they are linearly independent as functions on the positive
-integers prime to `N`. -/
+/-- *Independence of twisted divisor sums at exponent zero.* The sums
+$`n \mapsto \sum_{d \mid n} \operatorname{psi}(n / d) \operatorname{phi}(d)` are symmetric in
+{lean}`psi` and {lean}`phi` ({name}`twistedDivisorSum_zero_comm`); attached to pairs of Dirichlet
+characters of level {lean}`N` that are pairwise distinct as unordered pairs, they are linearly
+independent as functions on the positive integers prime to {lean}`N`. -/
 theorem linearIndependent_twistedDivisorSum_zero {psi phi : ι → DirichletCharacter R N}
     (h : Function.Injective fun i ↦ s(psi i, phi i)) :
     LinearIndependent R fun i (n : {n : ℕ // n.Coprime N}) ↦

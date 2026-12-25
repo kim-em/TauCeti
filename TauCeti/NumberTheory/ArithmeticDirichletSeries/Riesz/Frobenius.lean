@@ -12,6 +12,8 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Lipschitz
 
+set_option doc.verso true
+
 /-!
 # Character expansion of Frobenius-restricted Riesz sums
 
@@ -21,10 +23,11 @@ of inertia. The coefficients on the character side are then the means of the cha
 these cosets, including at ramified primes. A positive cap depending on the group element becomes
 a change of scale in each Riesz sum.
 
-The change of scale is `TauCeti.mul_rieszSum_div_eq_sum_max_of_floor_le`.
+The change of scale is {name}`TauCeti.mul_rieszSum_div_eq_sum_max_of_floor_le`.
 
-The prime-power application is the character expansion in Levent Alpöge's `Deduction.ch_balance`,
-in `Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChBalance.lean`.
+The prime-power application is the character expansion in Levent Alpöge's the source's
+character-balance lemma, in the file
+Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChBalance.lean.
 -/
 
 public section
@@ -65,12 +68,12 @@ theorem sum_inv_mul_rieszSum_expect_eq_card_mul_rieszSum_expect_ite [DecidableEq
       rw [hinv]
       ring
 
-/-- In a sum of capped ramps averaged over `F n`, constrain the group elements to `S` and give
-`g ∈ S` a positive cap `w g`. The character expansion uses a first Riesz sum at scale `a / w g`
-with coefficient at `n` equal to `b n` times the mean of the character over `F n`.
+/-- In a sum of capped ramps averaged over $`F(n)`, constrain the group elements to {lean}`S` and
+give $`g \in S` a positive cap $`w(g)`. The character expansion uses a first Riesz sum at scale
+$`a / w(g)` with coefficient at $`n` equal to $`b(n)` times the mean of the character over $`F(n)`.
 
-It suffices to truncate the index sum at any common upper bound `N` on the integer parts of the
-rescaled cutoffs. No disjointness or nonemptiness condition on the sets `F n` is required. -/
+It suffices to truncate the index sum at any common upper bound {lean}`N` on the integer parts of
+the rescaled cutoffs. No disjointness or nonemptiness condition on the sets $`F(n)` is required. -/
 theorem sum_mul_expect_max_eq_sum_mul_rieszSum_expect [DecidableEq G]
     (S : Finset G) (F : ℕ → Finset G) (b : ℕ → ℂ) (w : G → ℝ) (a : ℝ) (N : ℕ)
     (hw : ∀ g ∈ S, 0 < w g) (hN : ∀ g ∈ S, ⌊a / w g⌋₊ ≤ N) :

@@ -7,21 +7,26 @@ module
 
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Basic
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler-product coefficient data over a number field
 
-This file bundles the algebraic input for an Euler product over the height-one primes of the ring
-of integers of a number field. An `EulerProductData K` consists of an ideal arithmetic function
-that is multiplicative on relatively prime nonzero ideals. The prime-power series and local
+This file bundles the algebraic input for an Euler product over the height-one primes of the ring of
+integers of a number field. An {forward}`EulerProductData` $`K` consists of an ideal arithmetic
+function that is multiplicative on relatively prime nonzero ideals. The prime-power series and local
 arithmetic factors are canonically derived from the function as defined in
-`EulerProduct/Basic.lean`, so nothing about the local behaviour is stored: the bundle carries
-exactly the one algebraic hypothesis that an Euler product consumes.
+{module}`TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Basic`, so nothing about the
+local behaviour is stored: the bundle carries exactly the one algebraic hypothesis that an Euler
+product consumes.
 
 The formal Euler-product identity follows from
-`IdealArithmeticFunction.normCoeff_eq_eulerProduct`: coprime multiplicativity and unique
-factorization prove that `normCoeff` is Mathlib's `ArithmeticFunction.eulerProduct` of the
-canonical local factors.
+{name (full := TauCeti.IdealArithmeticFunction.normCoeff_eq_eulerProduct)}`IdealArithmeticFunction.normCoeff_eq_eulerProduct`:
+coprime multiplicativity and unique factorization prove that
+{forward_lean (ns := TauCeti.EulerProductData)}`normCoeff` is Mathlib's
+{name}`ArithmeticFunction.eulerProduct` of the canonical local factors.
 
 Two hypotheses of the classical theory are deliberately absent, because the identity proved here
 does not need either. There is no distinguished finite set of exceptional primes: multiplicativity
@@ -32,16 +37,17 @@ product is a separate question.
 
 ## Main definitions
 
-* `TauCeti.EulerProductData` bundles a multiplicative ideal coefficient system.
-* `TauCeti.EulerProductData.ofMultiplicativeIdealWeight` regards a degree-one ideal weight as
-  Euler-product data.
+* {forward}`TauCeti.EulerProductData` bundles a multiplicative ideal coefficient system.
+* {forward}`TauCeti.EulerProductData.ofMultiplicativeIdealWeight` regards a degree-one ideal weight
+  as Euler-product data.
 * Pointwise multiplication, complex conjugation, and restriction away from sets of primes
   preserve the bundle.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII.
-* Mathlib's `ArithmeticFunction.ofPowerSeries` and `ArithmeticFunction.eulerProduct` APIs.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII.
+* Mathlib's {name}`ArithmeticFunction.ofPowerSeries` and {name}`ArithmeticFunction.eulerProduct`
+  APIs.
 -/
 
 public section
@@ -52,7 +58,9 @@ open scoped nonZeroDivisors NumberField
 open IsDedekindDomain (HeightOneSpectrum)
 
 /-- The algebraic coefficient data of an ideal Euler product. The local prime-power series is
-canonically derived from `toIdealArithmeticFunction`. -/
+canonically derived from
+{forward (full := TauCeti.EulerProductData.toIdealArithmeticFunction)}`toIdealArithmeticFunction`.
+-/
 structure EulerProductData (K : Type*) [Field K] [NumberField K] where
   /-- The coefficients indexed by nonzero integral ideals. -/
   toIdealArithmeticFunction : IdealArithmeticFunction K
@@ -120,14 +128,14 @@ theorem localArithmeticFactor_eq (D : EulerProductData K)
   (rfl)
 
 /-- The bundled local arithmetic factor is Mathlib's arithmetic function associated to the
-bundled local power series at `P`. -/
+bundled local power series at {lean}`P`. -/
 theorem localArithmeticFactor_def (D : EulerProductData K)
     (P : HeightOneSpectrum (𝓞 K)) :
     D.localArithmeticFactor P =
       ArithmeticFunction.ofPowerSeries (Ideal.absNorm P.asIdeal) (D.localPowerSeries P) :=
   IdealArithmeticFunction.localArithmeticFactor_def D.toIdealArithmeticFunction P
 
-/-- At a power of `N(P)`, the bundled local arithmetic factor is the corresponding prime-power
+/-- At a power of $`N(P)`, the bundled local arithmetic factor is the corresponding prime-power
 coefficient. -/
 @[simp]
 theorem localArithmeticFactor_apply_pow (D : EulerProductData K)
@@ -136,8 +144,8 @@ theorem localArithmeticFactor_apply_pow (D : EulerProductData K)
       D (P.primeIdealPow n) :=
   IdealArithmeticFunction.localArithmeticFactor_apply_pow D.toIdealArithmeticFunction P n
 
-/-- Away from the powers of `N(P)`, the bundled local arithmetic factor vanishes. Together with
-`localArithmeticFactor_apply_pow` this determines it at every natural number. -/
+/-- Away from the powers of $`N(P)`, the bundled local arithmetic factor vanishes. Together with
+{name}`localArithmeticFactor_apply_pow` this determines it at every natural number. -/
 @[simp]
 theorem localArithmeticFactor_apply_eq_zero_of_not_exists_pow_eq (D : EulerProductData K)
     (P : HeightOneSpectrum (𝓞 K)) {m : ℕ}

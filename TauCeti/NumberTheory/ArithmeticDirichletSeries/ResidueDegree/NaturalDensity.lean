@@ -8,16 +8,18 @@ module
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.NaturalDensity
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.ResidueDegree
 
+set_option doc.verso true
+
 /-!
 # Natural density of primes of residue degree greater than one
 
-The `O(√x)` bound for primes of residue degree greater than one, proved in
-`TauCeti.NumberTheory.ArithmeticDirichletSeries.ResidueDegree`, is `o(x / log x)`.
+The $`O(\sqrt{x})` bound for primes of residue degree greater than one, proved in
+{module}`TauCeti.NumberTheory.ArithmeticDirichletSeries.ResidueDegree`, is $`o(x / \log x)`.
 The prime ideal theorem then shows that these primes have natural density zero.
 Their complement has density one, and removing them preserves any natural density.
 
 For Dirichlet density of prime ideals in number fields, see J. Neukirch,
-*Algebraic Number Theory*, Chapter VII, §13.
+_Algebraic Number Theory_, Chapter VII, §13.
 -/
 
 public section
@@ -28,18 +30,18 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **The primes of residue degree greater than one have natural density zero**: there are
-`O(√x)` of them of norm at most `x`, which is `o(x / log x)`. -/
+/-- *The primes of residue degree greater than one have natural density zero*: there are
+$`O(\sqrt{x})` of them of norm at most $`x`, which is $`o(x / \log x)`. -/
 theorem hasNaturalDensity_higherDegreePrimes : HasNaturalDensity (higherDegreePrimes K) 0 :=
   hasNaturalDensity_zero_iff_isLittleO.2 primeCount_higherDegreePrimes_isLittleO
 
-/-- **The primes of residue degree one have natural density one.** -/
+/-- *The primes of residue degree one have natural density one.* -/
 theorem hasNaturalDensity_compl_higherDegreePrimes :
     HasNaturalDensity (higherDegreePrimes K)ᶜ 1 := by
   simpa using hasNaturalDensity_higherDegreePrimes.compl
 
-/-- **Natural density only sees primes of residue degree one.** A set `S` of primes has natural
-density `δ` if and only if its primes of residue degree one do. -/
+/-- *Natural density only sees primes of residue degree one.* A set {lean}`S` of primes has natural
+density {lean}`δ` if and only if its primes of residue degree one do. -/
 theorem hasNaturalDensity_inter_compl_higherDegreePrimes_iff
     {S : Set (HeightOneSpectrum (𝓞 K))} {δ : ℝ} :
     HasNaturalDensity (S ∩ (higherDegreePrimes K)ᶜ) δ ↔ HasNaturalDensity S δ := by

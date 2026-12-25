@@ -11,74 +11,90 @@ public import Mathlib.GroupTheory.Perm.Cycle.Basic
 public import TauCeti.NumberTheory.BinaryQuadraticForm.LagrangeReduction
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Data.Int.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauss reduction of indefinite binary quadratic forms, and its cycles
 
-An integral binary quadratic form `f = a x² + b x y + c y²` of positive discriminant
-`D = b² - 4 a c` is **reduced** in the sense of Gauss when `|√D - 2 |a|| < b < √D`. In terms of
-the coefficients alone this says `a c < 0` and `|a + c| < b`, and that is the definition used
-here (`TauCeti.BinaryQuadraticForm.IsGaussReduced`); `isGaussReduced_iff_abs_sqrt_sub_lt` proves
-it agrees with the classical inequalities. A reduced form has `0 < b < √D` and
-`|a| + |c| < √D`, so there are only finitely many reduced forms of a given discriminant, collected
-in the explicit finite set `gaussReducedForms D`.
+An integral binary quadratic form $`f = a x^2 + b x y + c y^2` of positive discriminant
+$`D = b^2 - 4 a c` is *reduced* in the sense of Gauss when $`|\sqrt{D} - 2 |a|| < b < \sqrt{D}`. In
+terms of the coefficients alone this says $`a c < 0` and $`|a + c| < b`, and that is the definition
+used here ({forward}`TauCeti.BinaryQuadraticForm.IsGaussReduced`);
+{forward (full := TauCeti.BinaryQuadraticForm.isGaussReduced_iff_abs_sqrt_sub_lt)}`isGaussReduced_iff_abs_sqrt_sub_lt`
+proves it agrees with the classical inequalities. A reduced form has $`0 < b < \sqrt{D}` and
+$`|a| + |c| < \sqrt{D}`, so there are only finitely many reduced forms of a given discriminant,
+collected in the explicit finite set
+{forward_lean (ns := TauCeti.BinaryQuadraticForm.IsGaussReduced)}`gaussReducedForms D`.
 
-For a nonsquare `D > 0` the reduction step `f ↦ f.reductionStep` replaces `(a, b, c)` by the
-properly equivalent form `(c, b', c')`, where `b'` is the integer congruent to `-b` modulo `2 c`
-in the window `√D - 2 |c| < b' < √D` and `c'` is forced by the discriminant. Writing
-`s = ⌊√D⌋ = Int.sqrt D`, this is `b' = s - (s + b) % (2 c)`, and in Lean
-`f.reductionStep = (T ^ k * S) • f` for an explicit `k`. Then:
+For a nonsquare $`D > 0` the reduction step
+{forward_lean (ns := TauCeti.BinaryQuadraticForm)}`fun f : BinaryQuadraticForm ℤ => f.reductionStep`
+replaces $`(a, b, c)` by the properly equivalent form $`(c, b', c')`, where $`b'` is the integer
+congruent to $`-b` modulo $`2 c` in the window $`\sqrt{D} - 2 |c| < b' < \sqrt{D}` and $`c'` is
+forced by the discriminant. Writing $`s = \lfloor \sqrt{D} \rfloor`, i.e.
+{forward_lean}`s = Int.sqrt D`, this is $`b' = s - (s + b) \bmod (2 c)`, and in Lean
+$`\operatorname{reductionStep}(f) = (T^k S) \cdot f` for an explicit $`k`. Then:
 
 * every form of positive nonsquare discriminant is properly equivalent to a reduced form
-  (`exists_smul_isGaussReduced`): a Lagrange reduced representative has `4 a² < D`, and one
-  reduction step applied to its rotation `S • f` lands on a reduced form;
-* the reduction step sends reduced forms to reduced forms (`IsGaussReduced.reductionStep`) and is
-  injective on them (`reductionStep_injOn`), because a reduced form is recovered from its image:
-  its last coefficient is the image's first one, and its middle coefficient is the unique
-  representative of `-b'` modulo `2 c` in the window `(s - 2 |c|, s]`.
+  ({forward (full := TauCeti.BinaryQuadraticForm.exists_smul_isGaussReduced)}`exists_smul_isGaussReduced`):
+  a Lagrange reduced representative has $`4 a^2 < D`, and one reduction step applied to its rotation
+  $`S \cdot f` lands on a reduced form;
+* the reduction step sends reduced forms to reduced forms
+  ({forward (full := TauCeti.BinaryQuadraticForm.IsGaussReduced.reductionStep)}`IsGaussReduced.reductionStep`)
+  and is injective on them
+  ({forward (full := TauCeti.BinaryQuadraticForm.reductionStep_injOn)}`reductionStep_injOn`),
+  because a reduced form is recovered from its image: its last coefficient is the image's first one,
+  and its middle coefficient is the unique representative of $`-b'` modulo $`2 c` in the window
+  $`(s - 2 |c|, s]`.
 
-Hence the reduction step permutes the finite set of reduced forms of discriminant `D`
-(`reductionPerm D`). Its cycles are the **cycles of reduced forms**. Each cycle lies in a single
-proper equivalence class (`exists_smul_eq_of_sameCycle`), and each proper class contains a
-reduced form, so the proper classes of discriminant `D` are the images of the finitely many
-cycles. That two different cycles always give different classes is the classical theorem of
-Gauss that completes the count of classes by cycles, proved in
-`TauCeti.NumberTheory.BinaryQuadraticForm.IndefiniteReduction.Cycles`.
+Hence the reduction step permutes the finite set of reduced forms of discriminant $`D`
+({forward}`TauCeti.BinaryQuadraticForm.reductionPerm` $`D`). Its cycles are the *cycles of reduced
+forms*. Each cycle lies in a single proper equivalence class
+({forward (full := TauCeti.BinaryQuadraticForm.exists_smul_eq_of_sameCycle)}`exists_smul_eq_of_sameCycle`),
+and each proper class contains a reduced form, so the proper classes of discriminant $`D` are the
+images of the finitely many cycles. That two different cycles always give different classes is the
+classical theorem of Gauss that completes the count of classes by cycles, proved in
+{module -checked}`TauCeti.NumberTheory.BinaryQuadraticForm.IndefiniteReduction.Cycles`.
 
-On reduced forms the step agrees with the reduction operator `ρ` of Cohen and of
-Buchmann–Vollmer: a reduced form has `|c| < √D`, which is the case in which their operator uses
-the window `(√D - 2 |c|, √D)`. Off the reduced forms the definition here always uses this
-window; this suffices for the existence of reduced representatives, which needs one step only.
+On reduced forms the step agrees with the reduction operator $`\rho` of Cohen and of
+Buchmann–Vollmer: a reduced form has $`|c| < \sqrt{D}`, which is the case in which their operator
+uses the window $`(\sqrt{D} - 2 |c|, \sqrt{D})`. Off the reduced forms the definition here always
+uses this window; this suffices for the existence of reduced representatives, which needs one step
+only.
 
 ## Main definitions
 
-* `TauCeti.BinaryQuadraticForm.IsGaussReduced`: `a c < 0` and `|a + c| < b`.
-* `TauCeti.BinaryQuadraticForm.gaussReducedForms D`: the finite set of reduced forms of
-  discriminant `D`.
-* `TauCeti.BinaryQuadraticForm.reductionStep`: the reduction step `(a, b, c) ↦ (c, b', c')`.
-* `TauCeti.BinaryQuadraticForm.reductionPerm D`: for nonsquare `D`, the reduction step as a
-  permutation of `gaussReducedForms D`.
+* {forward}`TauCeti.BinaryQuadraticForm.IsGaussReduced`: $`a c < 0` and $`|a + c| < b`.
+* {forward_lean}`TauCeti.BinaryQuadraticForm.gaussReducedForms D`: the finite set of reduced forms
+  of discriminant $`D`.
+* {forward}`TauCeti.BinaryQuadraticForm.reductionStep`: the reduction step
+  $`(a, b, c) \mapsto (c, b', c')`.
+* {forward}`TauCeti.BinaryQuadraticForm.reductionPerm` $`D`: for nonsquare $`D`, the reduction step
+  as a permutation of
+  {forward_lean (ns := TauCeti.BinaryQuadraticForm.IsGaussReduced)}`gaussReducedForms D`.
 
 ## Main results
 
-* `TauCeti.BinaryQuadraticForm.isGaussReduced_iff_abs_sqrt_sub_lt`: the classical inequalities
-  `|√D - 2 |a|| < b < √D`.
-* `TauCeti.BinaryQuadraticForm.isGaussReduced_iff_le_sqrt`: for nonsquare `D`, the equivalent
-  integer conditions `b ≤ s`, `s < b + 2 |a|` and `2 |a| ≤ s + b`, with `s = Int.sqrt D`.
-* `TauCeti.BinaryQuadraticForm.exists_smul_isGaussReduced`: every form of positive nonsquare
-  discriminant is properly equivalent to a reduced form.
-* `TauCeti.BinaryQuadraticForm.IsGaussReduced.reductionStep` and
-  `TauCeti.BinaryQuadraticForm.reductionStep_injOn`: the reduction step preserves reducedness and
-  is injective on reduced forms.
-* `TauCeti.BinaryQuadraticForm.exists_smul_eq_of_sameCycle`: the forms of one cycle are properly
-  equivalent.
+* {forward}`TauCeti.BinaryQuadraticForm.isGaussReduced_iff_abs_sqrt_sub_lt`: the classical
+  inequalities $`|\sqrt{D} - 2 |a|| < b < \sqrt{D}`.
+* {forward}`TauCeti.BinaryQuadraticForm.isGaussReduced_iff_le_sqrt`: for nonsquare $`D`, the
+  equivalent integer conditions $`b \le s`, $`s < b + 2 |a|` and $`2 |a| \le s + b`, with
+  {forward_lean}`s = Int.sqrt D`.
+* {forward}`TauCeti.BinaryQuadraticForm.exists_smul_isGaussReduced`: every form of positive
+  nonsquare discriminant is properly equivalent to a reduced form.
+* {forward}`TauCeti.BinaryQuadraticForm.IsGaussReduced.reductionStep` and
+  {forward}`TauCeti.BinaryQuadraticForm.reductionStep_injOn`: the reduction step preserves
+  reducedness and is injective on reduced forms.
+* {forward}`TauCeti.BinaryQuadraticForm.exists_smul_eq_of_sameCycle`: the forms of one cycle are
+  properly equivalent.
 
 ## References
 
-* C. F. Gauss, *Disquisitiones Arithmeticae*, art. 183–187.
-* H. Cohen, *A Course in Computational Algebraic Number Theory*, Graduate Texts in Mathematics
+* C. F. Gauss, _Disquisitiones Arithmeticae_, art. 183–187.
+* H. Cohen, _A Course in Computational Algebraic Number Theory_, Graduate Texts in Mathematics
   138, Springer, 1993, §5.6, Definitions 5.6.2 and 5.6.4 and Proposition 5.6.6.
-* J. Buchmann and U. Vollmer, *Binary Quadratic Forms: An Algorithmic Approach*, Springer, 2007,
+* J. Buchmann and U. Vollmer, _Binary Quadratic Forms: An Algorithmic Approach_, Springer, 2007,
   Chapter 6.
 -/
 
@@ -89,17 +105,18 @@ open scoped MatrixGroups
 
 namespace TauCeti.BinaryQuadraticForm
 
-/-- The integral binary quadratic form `f = a x² + b x y + c y²` is **reduced** in the sense of
-Gauss: `a c < 0` and `|a + c| < b`.
+/-- The integral binary quadratic form $`f = a x^2 + b x y + c y^2` is *reduced* in the sense of
+Gauss: $`a c < 0` and $`|a + c| < b`.
 
-Such a form has positive discriminant `D`, and the condition is equivalent to the classical
-`|√D - 2 |a|| < b < √D` (`isGaussReduced_iff_abs_sqrt_sub_lt`). It is symmetric in `a` and `c`
-(`isGaussReduced_swap`). -/
+Such a form has positive discriminant $`D`, and the condition is equivalent to the classical
+$`|\sqrt{D} - 2 |a|| < b < \sqrt{D}` ({forward}`isGaussReduced_iff_abs_sqrt_sub_lt`). It is
+symmetric in {name}`a` and {name}`c` ({forward}`isGaussReduced_swap`). -/
 def IsGaussReduced (f : BinaryQuadraticForm ℤ) : Prop :=
   f.a * f.c < 0 ∧ |f.a + f.c| < f.b
 deriving Decidable
 
-/-- The form `a x² + b x y + c y²` is Gauss reduced exactly when `a c < 0` and `|a + c| < b`. -/
+/-- The form $`a x^2 + b x y + c y^2` is Gauss reduced exactly when $`a c < 0` and $`|a + c| < b`.
+-/
 theorem isGaussReduced_iff {f : BinaryQuadraticForm ℤ} :
     f.IsGaussReduced ↔ f.a * f.c < 0 ∧ |f.a + f.c| < f.b :=
   Iff.rfl
@@ -109,8 +126,8 @@ theorem isGaussReduced_swap {f : BinaryQuadraticForm ℤ} :
     (⟨f.c, f.b, f.a⟩ : BinaryQuadraticForm ℤ).IsGaussReduced ↔ f.IsGaussReduced := by
   simp only [isGaussReduced_iff, mul_comm f.c, add_comm f.c]
 
-/-- Reducedness through squares: `a x² + b x y + c y²` of discriminant `D` is Gauss reduced
-exactly when `0 < b`, `b² < D` and `(2 |a| - b)² < D < (2 |a| + b)²`. -/
+/-- Reducedness through squares: $`a x^2 + b x y + c y^2` of discriminant $`D` is Gauss reduced
+exactly when $`0 < b`, $`b^2 < D` and $`(2 |a| - b)^2 < D < (2 |a| + b)^2`. -/
 theorem isGaussReduced_iff_sq_lt {f : BinaryQuadraticForm ℤ} :
     f.IsGaussReduced ↔ 0 < f.b ∧ f.b ^ 2 < f.discrim ∧ (2 * |f.a| - f.b) ^ 2 < f.discrim ∧
       f.discrim < (2 * |f.a| + f.b) ^ 2 := by
@@ -129,8 +146,8 @@ theorem isGaussReduced_iff_sq_lt {f : BinaryQuadraticForm ℤ} :
   · rintro ⟨_, h₁, h₂, h₃⟩
     exact ⟨by nlinarith, abs_lt.mpr ⟨by nlinarith, by nlinarith⟩⟩
 
-/-- **Gauss's reduction condition**: `a x² + b x y + c y²` of discriminant `D` is reduced exactly
-when `|√D - 2 |a|| < b < √D`. -/
+/-- *Gauss's reduction condition*: $`a x^2 + b x y + c y^2` of discriminant $`D` is reduced exactly
+when $`|\sqrt{D} - 2 |a|| < b < \sqrt{D}`. -/
 theorem isGaussReduced_iff_abs_sqrt_sub_lt {f : BinaryQuadraticForm ℤ} :
     f.IsGaussReduced ↔
       |√(f.discrim : ℝ) - 2 * (|f.a| : ℝ)| < f.b ∧ (f.b : ℝ) < √(f.discrim : ℝ) := by
@@ -159,8 +176,9 @@ theorem isGaussReduced_iff_abs_sqrt_sub_lt {f : BinaryQuadraticForm ℤ} :
     exact ⟨by exact_mod_cast hb, by exact_mod_cast key₁, by exact_mod_cast key₂,
       by exact_mod_cast key₃⟩
 
-/-- For a nonsquare discriminant `D`, the form `a x² + b x y + c y²` is Gauss reduced exactly when
-`b ≤ s`, `s < b + 2 |a|` and `2 |a| ≤ s + b`, where `s = Int.sqrt D = ⌊√D⌋`. -/
+/-- For a nonsquare discriminant $`D`, the form $`a x^2 + b x y + c y^2` is Gauss reduced exactly
+when $`b \le s`, $`s < b + 2 |a|` and $`2 |a| \le s + b`, where $`s = \lfloor \sqrt{D} \rfloor`,
+computed as {name}`Int.sqrt` of $`D`. -/
 theorem isGaussReduced_iff_le_sqrt {f : BinaryQuadraticForm ℤ} (hD : ¬ IsSquare f.discrim) :
     f.IsGaussReduced ↔ f.b ≤ Int.sqrt f.discrim ∧ Int.sqrt f.discrim < f.b + 2 * |f.a| ∧
       2 * |f.a| ≤ Int.sqrt f.discrim + f.b := by
@@ -201,7 +219,8 @@ theorem b_pos (hf : f.IsGaussReduced) : 0 < f.b :=
 theorem discrim_pos (hf : f.IsGaussReduced) : 0 < f.discrim :=
   (sq_nonneg _).trans_lt (isGaussReduced_iff_sq_lt.mp hf).2.1
 
-/-- A Gauss reduced form of discriminant `D` has `(|a| + |c|)² < D`, that is `|a| + |c| < √D`. -/
+/-- A Gauss reduced form of discriminant $`D` has $`(|a| + |c|)^2 < D`, that is
+$`|a| + |c| < \sqrt{D}`. -/
 theorem sq_abs_add_abs_lt (hf : f.IsGaussReduced) : (|f.a| + |f.c|) ^ 2 < f.discrim := by
   obtain ⟨hac, habs⟩ := hf
   obtain ⟨h₁, h₂⟩ := abs_lt.mp habs
@@ -216,8 +235,9 @@ theorem sq_abs_add_abs_lt (hf : f.IsGaussReduced) : (|f.a| + |f.c|) ^ 2 < f.disc
 
 end IsGaussReduced
 
-/-- The variant of `isGaussReduced_iff_le_sqrt` with `|c|` in place of `|a|`: for a nonsquare
-discriminant, `f` is Gauss reduced exactly when `b ≤ s`, `s < b + 2 |c|` and `2 |c| ≤ s + b`. -/
+/-- The variant of {name}`isGaussReduced_iff_le_sqrt` with $`|c|` in place of $`|a|`: for a
+nonsquare discriminant, {lean}`f` is Gauss reduced exactly when $`b \le s`, $`s < b + 2 |c|` and
+$`2 |c| \le s + b`. -/
 private theorem isGaussReduced_iff_le_sqrt' {f : BinaryQuadraticForm ℤ}
     (hD : ¬ IsSquare f.discrim) :
     f.IsGaussReduced ↔ f.b ≤ Int.sqrt f.discrim ∧ Int.sqrt f.discrim < f.b + 2 * |f.c| ∧
@@ -227,17 +247,18 @@ private theorem isGaussReduced_iff_le_sqrt' {f : BinaryQuadraticForm ℤ}
 
 /-! ### The finite set of reduced forms -/
 
-/-- The Gauss reduced forms `a x² + b x y + c y²` of discriminant `b² - 4 a c = D`.
+/-- The Gauss reduced forms $`a x^2 + b x y + c y^2` of discriminant $`b^2 - 4 a c = D`.
 
-The definition searches the box `|a| ≤ s`, `1 ≤ b ≤ s`, `|c| ≤ s` with `s = Int.sqrt D`, which
-makes it a finite, decidable set; `mem_gaussReducedForms` shows that the box loses nothing. -/
+The definition searches the box $`|a| \le s`, $`1 \le b \le s`, $`|c| \le s` with
+{forward_lean}`s = Int.sqrt D`, which makes it a finite, decidable set;
+{forward}`mem_gaussReducedForms` shows that the box loses nothing. -/
 def gaussReducedForms (D : ℤ) : Finset (BinaryQuadraticForm ℤ) :=
   {f ∈ (Icc (-Int.sqrt D) (Int.sqrt D) ×ˢ Icc 1 (Int.sqrt D) ×ˢ
       Icc (-Int.sqrt D) (Int.sqrt D)).map equivProd.symm.toEmbedding |
     f.discrim = D ∧ f.IsGaussReduced}
 
-/-- **The Gauss reduced forms of discriminant `D`**: `f ∈ gaussReducedForms D` exactly when
-`f.discrim = D` and `f` is Gauss reduced. -/
+/-- *The Gauss reduced forms of discriminant {lean}`D`*: {lean}`f ∈ gaussReducedForms D` exactly
+when {lean}`f.discrim = D` and {lean}`f` is Gauss reduced. -/
 @[simp] theorem mem_gaussReducedForms {D : ℤ} {f : BinaryQuadraticForm ℤ} :
     f ∈ gaussReducedForms D ↔ f.discrim = D ∧ f.IsGaussReduced := by
   refine mem_filter.trans <| and_iff_right_of_imp fun ⟨hd, hf⟩ ↦ mem_map_equiv.2 ?_
@@ -259,19 +280,20 @@ def gaussReducedForms (D : ℤ) : Finset (BinaryQuadraticForm ℤ) :=
 
 /-! ### The reduction step -/
 
-/-- The **reduction step** `(a, b, c) ↦ (c, b', c')` on integral binary quadratic forms of
-discriminant `D`: with `s = Int.sqrt D`, the new middle coefficient is
-`b' = s - (s + b) % (2 c)`, the representative of `-b` modulo `2 c` with `s - 2 |c| < b' ≤ s`
-(for `c ≠ 0`), and `c'` is forced by the discriminant.
+/-- The *reduction step* $`(a, b, c) \mapsto (c, b', c')` on integral binary quadratic forms of
+discriminant $`D`: with {forward_lean}`s = Int.sqrt D`, the new middle coefficient is
+$`b' = s - (s + b) \bmod (2 c)`, the representative of $`-b` modulo $`2 c` with
+$`s - 2 |c| < b' \le s` (for $`c \ne 0`), and $`c'` is forced by the discriminant.
 
-It is the change of variables `(T ^ k * S) • f` for `k = -((s + b) / (2 c))`, so `f.reductionStep`
-is properly equivalent to `f` (`reductionStep_mem_orbit`). For nonsquare `D` it permutes the Gauss
-reduced forms (`reductionPerm`). -/
+It is the change of variables $`(T^k \cdot S) \cdot f` for $`k = -((s + b) / (2 c))`, so
+{lean}`f.reductionStep` is properly equivalent to {lean}`f` ({forward}`reductionStep_mem_orbit`).
+For nonsquare $`D` it permutes the Gauss reduced forms ({forward}`reductionPerm`). -/
 def reductionStep (f : BinaryQuadraticForm ℤ) : BinaryQuadraticForm ℤ :=
   (ModularGroup.T ^ (-((Int.sqrt f.discrim + f.b) / (2 * f.c))) * ModularGroup.S) • f
 
-/-- Explicit change-of-variables formula for `reductionStep`:
-`f.reductionStep = (T ^ (-((Int.sqrt f.discrim + f.b) / (2 * f.c))) * S) • f`. -/
+/-- Explicit change-of-variables formula for {name}`reductionStep`:
+{lean}`f.reductionStep = (ModularGroup.T ^ (-((Int.sqrt f.discrim + f.b) / (2 * f.c))) * ModularGroup.S) • f`.
+-/
 theorem reductionStep_eq_smul (f : BinaryQuadraticForm ℤ) :
     f.reductionStep =
       (ModularGroup.T ^ (-((Int.sqrt f.discrim + f.b) / (2 * f.c))) * ModularGroup.S) • f := by
@@ -297,20 +319,20 @@ theorem reductionStep_mem_orbit (f : BinaryQuadraticForm ℤ) :
     f.reductionStep.IsPrimitive ↔ f.IsPrimitive :=
   isPrimitive_smul_iff f _
 
-/-- The first coefficient of `f.reductionStep` is the last coefficient of `f`. -/
+/-- The first coefficient of {lean}`f.reductionStep` is the last coefficient of {lean}`f`. -/
 @[simp] theorem reductionStep_a (f : BinaryQuadraticForm ℤ) : f.reductionStep.a = f.c := by
   rw [reductionStep, mul_smul, S_smul, T_zpow_smul]
 
-/-- The middle coefficient of `f.reductionStep` is `s - (s + b) % (2 c)`, for
-`s = Int.sqrt f.discrim`. -/
+/-- The middle coefficient of {lean}`f.reductionStep` is $`s - (s + b) \bmod (2 c)`, for
+$`s` = {lean}`Int.sqrt f.discrim`. -/
 @[simp] theorem reductionStep_b (f : BinaryQuadraticForm ℤ) :
     f.reductionStep.b = Int.sqrt f.discrim - (Int.sqrt f.discrim + f.b) % (2 * f.c) := by
   rw [reductionStep, mul_smul, S_smul, T_zpow_smul]
   dsimp only
   linear_combination Int.mul_ediv_add_emod (Int.sqrt f.discrim + f.b) (2 * f.c)
 
-/-- The last coefficient of `f.reductionStep` is `c q² - b q + a`, for `q = (s + b) / (2 c)` and
-`s = Int.sqrt f.discrim`. -/
+/-- The last coefficient of {lean}`f.reductionStep` is $`c q^2 - b q + a`, for
+$`q = (s + b) / (2 c)` and $`s` = {lean}`Int.sqrt f.discrim`. -/
 @[simp] theorem reductionStep_c (f : BinaryQuadraticForm ℤ) :
     f.reductionStep.c = f.c * ((Int.sqrt f.discrim + f.b) / (2 * f.c)) ^ 2 -
       f.b * ((Int.sqrt f.discrim + f.b) / (2 * f.c)) + f.a := by
@@ -318,16 +340,16 @@ theorem reductionStep_mem_orbit (f : BinaryQuadraticForm ℤ) :
   dsimp only
   ring
 
-/-- The last coefficient `c'` of `f.reductionStep = (c, b', c')` is forced by the discriminant:
-`4 c c' = b'² - D`. -/
+/-- The last coefficient $`c'` of {lean}`f.reductionStep` $`= (c, b', c')` is forced by the
+discriminant: $`4 c c' = b'^2 - D`. -/
 theorem four_mul_c_mul_reductionStep_c (f : BinaryQuadraticForm ℤ) :
     4 * f.c * f.reductionStep.c = f.reductionStep.b ^ 2 - f.discrim := by
   have h := discrim_reductionStep f
   rw [discrim_def, discrim, reductionStep_a] at h
   linarith
 
-/-- For `c ≠ 0`, the middle coefficient of `f.reductionStep` lies in the window `(s - 2 |c|, s]`,
-where `s = Int.sqrt f.discrim`. -/
+/-- For $`c \ne 0`, the middle coefficient of {lean}`f.reductionStep` lies in the window
+$`(s - 2 |c|, s]`, where $`s` = {lean}`Int.sqrt f.discrim`. -/
 theorem reductionStep_b_mem_Ioc {f : BinaryQuadraticForm ℤ} (hc : f.c ≠ 0) :
     f.reductionStep.b ∈ Set.Ioc (Int.sqrt f.discrim - 2 * |f.c|) (Int.sqrt f.discrim) := by
   have h₂c : 2 * f.c ≠ 0 := mul_ne_zero two_ne_zero hc
@@ -337,9 +359,9 @@ theorem reductionStep_b_mem_Ioc {f : BinaryQuadraticForm ℤ} (hc : f.c ≠ 0) :
   rw [reductionStep_b, Set.mem_Ioc]
   constructor <;> linarith
 
-/-- For a nonsquare discriminant, `f.reductionStep` is Gauss reduced exactly when its middle
-coefficient `b'` satisfies `2 |c| ≤ s + b'`, where `s = Int.sqrt f.discrim`; the other two
-inequalities of `isGaussReduced_iff_le_sqrt` hold by construction. -/
+/-- For a nonsquare discriminant, {lean}`f.reductionStep` is Gauss reduced exactly when its middle
+coefficient $`b'` satisfies $`2 |c| \le s + b'`, where $`s` = {lean}`Int.sqrt f.discrim`; the other
+two inequalities of {name}`isGaussReduced_iff_le_sqrt` hold by construction. -/
 theorem isGaussReduced_reductionStep_iff {f : BinaryQuadraticForm ℤ}
     (hD : ¬ IsSquare f.discrim) :
     f.reductionStep.IsGaussReduced ↔ 2 * |f.c| ≤ Int.sqrt f.discrim + f.reductionStep.b := by
@@ -348,8 +370,8 @@ theorem isGaussReduced_reductionStep_iff {f : BinaryQuadraticForm ℤ}
   have h := reductionStep_b_mem_Ioc (c_ne_zero_of_not_isSquare_discrim hD)
   exact ⟨fun h' ↦ h'.2.2, fun h' ↦ ⟨h.2, by linarith [h.1], h'⟩⟩
 
-/-- A form `a x² + b x y + c y²` of nonsquare discriminant `D` with `4 c² < D` is sent to a Gauss
-reduced form by one reduction step. -/
+/-- A form $`a x^2 + b x y + c y^2` of nonsquare discriminant $`D` with $`4 c^2 < D` is sent to a
+Gauss reduced form by one reduction step. -/
 theorem isGaussReduced_reductionStep_of_four_mul_sq_lt {f : BinaryQuadraticForm ℤ}
     (hD : ¬ IsSquare f.discrim) (h : 4 * f.c ^ 2 < f.discrim) :
     f.reductionStep.IsGaussReduced := by
@@ -360,7 +382,7 @@ theorem isGaussReduced_reductionStep_of_four_mul_sq_lt {f : BinaryQuadraticForm 
   have := (reductionStep_b_mem_Ioc (c_ne_zero_of_not_isSquare_discrim hD)).1
   linarith
 
-/-- **The reduction step preserves reducedness**: for a nonsquare discriminant, the reduction step
+/-- *The reduction step preserves reducedness*: for a nonsquare discriminant, the reduction step
 of a Gauss reduced form is Gauss reduced. -/
 theorem IsGaussReduced.reductionStep {f : BinaryQuadraticForm ℤ} (hf : f.IsGaussReduced)
     (hD : ¬ IsSquare f.discrim) : f.reductionStep.IsGaussReduced := by
@@ -377,7 +399,7 @@ theorem IsGaussReduced.reductionStep {f : BinaryQuadraticForm ℤ} (hf : f.IsGau
   have hzero := Int.eq_zero_of_abs_lt_dvd hdvd (abs_lt.mpr ⟨by linarith, by linarith⟩)
   linarith
 
-/-- **The reduction step is injective on reduced forms**: a Gauss reduced form of nonsquare
+/-- *The reduction step is injective on reduced forms*: a Gauss reduced form of nonsquare
 discriminant is determined by its reduction step. -/
 theorem reductionStep_injOn :
     Set.InjOn reductionStep
@@ -412,7 +434,7 @@ theorem reductionStep_injOn :
 
 /-! ### Existence of reduced representatives -/
 
-/-- **Gauss reduction**: every integral binary quadratic form of positive nonsquare discriminant is
+/-- *Gauss reduction*: every integral binary quadratic form of positive nonsquare discriminant is
 properly equivalent to a Gauss reduced form. -/
 theorem exists_smul_isGaussReduced (f : BinaryQuadraticForm ℤ) (hpos : 0 < f.discrim)
     (hD : ¬ IsSquare f.discrim) : ∃ γ : SL(2, ℤ), (γ • f).IsGaussReduced := by
@@ -426,8 +448,8 @@ theorem exists_smul_isGaussReduced (f : BinaryQuadraticForm ℤ) (hpos : 0 < f.d
   have hc : (ModularGroup.S • γ • f).c = (γ • f).a := by rw [S_smul]
   rwa [hc, discrim_smul]
 
-/-- Every form of positive nonsquare discriminant `D` is properly equivalent to a member of the
-finite set `gaussReducedForms D`. -/
+/-- Every form of positive nonsquare discriminant $`D` is properly equivalent to a member of the
+finite set {forward_lean}`gaussReducedForms D`. -/
 theorem exists_smul_mem_gaussReducedForms (f : BinaryQuadraticForm ℤ) (hpos : 0 < f.discrim)
     (hD : ¬ IsSquare f.discrim) : ∃ γ : SL(2, ℤ), γ • f ∈ gaussReducedForms f.discrim := by
   obtain ⟨γ, hγ⟩ := exists_smul_isGaussReduced f hpos hD
@@ -435,8 +457,8 @@ theorem exists_smul_mem_gaussReducedForms (f : BinaryQuadraticForm ℤ) (hpos : 
 
 /-! ### Cycles of reduced forms -/
 
-/-- For a nonsquare discriminant `D`, the reduction step as a permutation of the finite set of
-Gauss reduced forms of discriminant `D`. Its cycles are the cycles of reduced forms. -/
+/-- For a nonsquare discriminant {lean}`D`, the reduction step as a permutation of the finite set of
+Gauss reduced forms of discriminant {lean}`D`. Its cycles are the cycles of reduced forms. -/
 noncomputable def reductionPerm (D : ℤ) [Fact (¬ IsSquare D)] :
     Equiv.Perm (gaussReducedForms D) :=
   Equiv.ofBijective
@@ -452,12 +474,12 @@ noncomputable def reductionPerm (D : ℤ) [Fact (¬ IsSquare D)] :
 
 variable {D : ℤ} [Fact (¬ IsSquare D)]
 
-/-- The permutation `reductionPerm D` is the reduction step. -/
+/-- The permutation {lean}`reductionPerm D` is the reduction step. -/
 @[simp] theorem coe_reductionPerm_apply (f : gaussReducedForms D) :
     (reductionPerm D f : BinaryQuadraticForm ℤ) = (f : BinaryQuadraticForm ℤ).reductionStep := by
   simp only [reductionPerm, Equiv.ofBijective_apply]
 
-/-- **A cycle of reduced forms lies in one proper class**: two Gauss reduced forms in the same
+/-- *A cycle of reduced forms lies in one proper class*: two Gauss reduced forms in the same
 cycle of the reduction step are properly equivalent. -/
 theorem exists_smul_eq_of_sameCycle {f g : gaussReducedForms D}
     (h : (reductionPerm D).SameCycle f g) :
@@ -474,9 +496,10 @@ theorem exists_smul_eq_of_sameCycle {f g : gaussReducedForms D}
     rw [pow_succ', Equiv.Perm.mul_apply, coe_reductionPerm_apply, mul_smul, hγ]
     exact hδ
 
-/-! The Gauss reduced forms of discriminant `12` are `(1, 2, -2)`, `(-2, 2, 1)`, `(-1, 2, 2)` and
-`(2, 2, -1)`. The reduction step exchanges the first two (and likewise the last two), so they form
-two cycles of length two, matching the two proper classes of `x² - 3 y²` and `-x² + 3 y²`. -/
+/-! The Gauss reduced forms of discriminant $`12` are $`(1, 2, -2)`, $`(-2, 2, 1)`, $`(-1, 2, 2)`
+and $`(2, 2, -1)`. The reduction step exchanges the first two (and likewise the last two), so they
+form two cycles of length two, matching the two proper classes of $`x^2 - 3 y^2` and
+$`-x^2 + 3 y^2`. -/
 
 example : (⟨1, 2, -2⟩ : BinaryQuadraticForm ℤ).IsGaussReduced ∧
     (⟨-2, 2, 1⟩ : BinaryQuadraticForm ℤ).IsGaussReduced ∧

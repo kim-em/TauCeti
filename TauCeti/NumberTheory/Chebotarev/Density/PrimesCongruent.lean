@@ -10,40 +10,46 @@ import Mathlib.NumberTheory.LSeries.PrimesInAP
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.NaturalDensity
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Boundary
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Primes in an arithmetic progression have Dirichlet density `1 / φ(m)`
+# Primes in an arithmetic progression have Dirichlet density $`1 / \varphi(m)`
 
-For `m ≠ 0` and `a` a unit modulo `m`, the height-one primes `𝔭` of `𝓞 ℚ` whose absolute norm
-is congruent to `a` modulo `m` have Dirichlet density `1 / φ(m)`, in the ratio-normalized sense of
-Mathlib's `NumberField.Set.HasDirichletDensity`.
+For $`m \ne 0` and $`a` a unit modulo $`m`, the height-one primes $`\mathfrak{p}` of
+$`\mathcal{O} \mathbb{Q}` whose absolute norm is congruent to $`a` modulo $`m` have Dirichlet
+density $`1 / \varphi(m)`, in the ratio-normalized sense of Mathlib's
+{name}`NumberField.Set.HasDirichletDensity`.
 
-Over `ℚ` these primes correspond to the rational primes `p ≡ a (mod m)`, so the result says how
-the rational primes distribute among the invertible residue classes modulo `m`: they are
-equidistributed, each of the `φ(m)` classes receiving the same share `1 / φ(m)` of the primes,
-measured by Dirichlet density. This is the Dirichlet-density form of Dirichlet's theorem on primes
-in arithmetic progressions.
+Over $`\mathbb{Q}` these primes correspond to the rational primes
+$`p \equiv a(\operatorname{mod}(m))`, so the result says how the rational primes distribute among
+the invertible residue classes modulo $`m`: they are equidistributed, each of the $`\varphi(m)`
+classes receiving the same share $`1 / \varphi(m)` of the primes, measured by Dirichlet density.
+This is the Dirichlet-density form of Dirichlet's theorem on primes in arithmetic progressions.
 
 ## Main results
 
-* `NumberField.Chebotarev.primeCount_primesCongruent_sub_mul_logIntegral_isLittleO`: the prime
-  count in an invertible residue class is `φ(m)⁻¹ Li(x) + o(x / log x)`.
-* `NumberField.Chebotarev.hasDirichletDensity_primesCongruent`: the primes of `𝓞 ℚ` of norm
-  congruent to a unit `a` modulo `m` have Dirichlet density `1 / φ(m)`.
+* {forward}`NumberField.Chebotarev.primeCount_primesCongruent_sub_mul_logIntegral_isLittleO`: the
+  prime count in an invertible residue class is
+  $`\varphi(m)^{-1} \operatorname{Li}(x) + o(x / \log x)`.
+* {forward}`NumberField.Chebotarev.hasDirichletDensity_primesCongruent`: the primes of
+  $`\mathcal{O} \mathbb{Q}` of norm congruent to a unit $`a` modulo $`m` have Dirichlet density
+  $`1 / \varphi(m)`.
 
 ## References
 
-The analytic input is Mathlib's `Mathlib.NumberTheory.LSeries.PrimesInAP`, through the von
-Mangoldt function restricted to a residue class, `ArithmeticFunction.vonMangoldt.residueClass`,
-and its boundary results:
+The analytic input is Mathlib's {module}`Mathlib.NumberTheory.LSeries.PrimesInAP`, through the von
+Mangoldt function restricted to a residue class,
+{name}`ArithmeticFunction.vonMangoldt.residueClass`, and its boundary results:
 
-* `ArithmeticFunction.vonMangoldt.abscissaOfAbsConv_residueClass_le_one`: its L-series converges
-  absolutely for `re s > 1`;
-* `ArithmeticFunction.vonMangoldt.eqOn_LFunctionResidueClassAux` and
-  `ArithmeticFunction.vonMangoldt.continuousOn_LFunctionResidueClassAux`: that L-series minus
-  `φ(m)⁻¹ / (s - 1)` extends continuously to `re s ≥ 1`;
-* `ArithmeticFunction.vonMangoldt.summable_residueClass_non_primes_div`: the prime powers that
-  are not primes contribute an absolutely convergent series at `s = 1`.
+* {name}`ArithmeticFunction.vonMangoldt.abscissaOfAbsConv_residueClass_le_one`: its L-series
+  converges absolutely for $`\operatorname{re} s > 1`;
+* {name}`ArithmeticFunction.vonMangoldt.eqOn_LFunctionResidueClassAux` and
+  {name}`ArithmeticFunction.vonMangoldt.continuousOn_LFunctionResidueClassAux`: that L-series minus
+  $`\varphi(m)^{-1} / (s - 1)` extends continuously to $`re s \ge 1`;
+* {name}`ArithmeticFunction.vonMangoldt.summable_residueClass_non_primes_div`: the prime powers that
+  are not primes contribute an absolutely convergent series at $`s = 1`.
 -/
 
 public section
@@ -57,8 +63,8 @@ open TauCeti ArithmeticFunction
 
 variable (m a : ℕ)
 
-/-- At a prime `p`, the von Mangoldt coefficient of the congruence set is Mathlib's von Mangoldt
-function restricted to the residue class of `a`. -/
+/-- At a prime {lean}`p`, the von Mangoldt coefficient of the congruence set is Mathlib's von
+Mangoldt function restricted to the residue class of {lean}`a`. -/
 private theorem primeVonMangoldtCoeff_rat_prime {p : ℕ} (hp : p.Prime) :
     primeVonMangoldtCoeff ℚ
       {𝔭 : HeightOneSpectrum (𝓞 ℚ) | Ideal.absNorm 𝔭.asIdeal % m = a % m} p =
@@ -71,7 +77,7 @@ private theorem primeVonMangoldtCoeff_rat_prime {p : ℕ} (hp : p.Prime) :
   rw [this, vonMangoldt.residueClass, Set.indicator_apply]
   simp [hv, ZMod.natCast_eq_natCast_iff', vonMangoldt_apply_prime hp]
 
-/-- The two coefficient systems agree at the primes, and differ by at most `Λ` elsewhere. -/
+/-- The two coefficient systems agree at the primes, and differ by at most $`\Lambda` elsewhere. -/
 private theorem abs_primeVonMangoldtCoeff_rat_sub_residueClass_le (n : ℕ) :
     |primeVonMangoldtCoeff ℚ
         {𝔭 : HeightOneSpectrum (𝓞 ℚ) | Ideal.absNorm 𝔭.asIdeal % m = a % m} n -
@@ -82,7 +88,7 @@ private theorem abs_primeVonMangoldtCoeff_rat_sub_residueClass_le (n : ℕ) :
       (primeVonMangoldtCoeff_rat_le _ n) (vonMangoldt.residueClass_nonneg _ n)
       (vonMangoldt.residueClass_le _ n)
 
-/-- The L-series of the difference of the two coefficient systems converges absolutely at `1`. -/
+/-- The L-series of the difference of the two coefficient systems converges absolutely at $`1`. -/
 private theorem LSeriesSummable_primeVonMangoldtCoeff_rat_sub_residueClass :
     LSeriesSummable (fun n ↦ ((primeVonMangoldtCoeff ℚ
         {𝔭 : HeightOneSpectrum (𝓞 ℚ) | Ideal.absNorm 𝔭.asIdeal % m = a % m} n -
@@ -99,8 +105,8 @@ private theorem LSeriesSummable_primeVonMangoldtCoeff_rat_sub_residueClass :
   · exact le_rfl
   · simp [vonMangoldt.residueClass, Subsingleton.elim _ (0 : ZMod 1)]
 
-/-- The primes of `𝓞 ℚ` of norm congruent to an invertible residue `a` modulo `m` satisfy
-`π_S = φ(m)⁻¹ Li + o(x / log x)`. -/
+/-- The primes of {lean}`𝓞 ℚ` of norm congruent to an invertible residue {lean}`a` modulo {lean}`m`
+satisfy $`\pi_S = \varphi(m)^{-1} \operatorname{Li} + o(x / \log x)`. -/
 theorem primeCount_primesCongruent_sub_mul_logIntegral_isLittleO [NeZero m]
     (ha : IsUnit (a : ZMod m)) :
     (fun x ↦ primeCount ℚ
@@ -113,9 +119,9 @@ theorem primeCount_primesCongruent_sub_mul_logIntegral_isLittleO [NeZero m]
     (fun _ hs ↦ by simpa using vonMangoldt.eqOn_LFunctionResidueClassAux ha hs)
     (by simpa using LSeriesSummable_primeVonMangoldtCoeff_rat_sub_residueClass m a)
 
-/-- **Dirichlet's theorem on primes in arithmetic progressions, with Dirichlet density.** For
-`m ≠ 0` and `a` a unit modulo `m`, the primes of `𝓞 ℚ` whose absolute norm is congruent to `a`
-modulo `m` have Dirichlet density `1 / φ(m)`. -/
+/-- *Dirichlet's theorem on primes in arithmetic progressions, with Dirichlet density.* For
+$`m \ne 0` and {lean}`a` a unit modulo {lean}`m`, the primes of {lean}`𝓞 ℚ` whose absolute norm is
+congruent to {lean}`a` modulo {lean}`m` have Dirichlet density $`1 / \varphi(m)`. -/
 theorem hasDirichletDensity_primesCongruent (m a : ℕ) [NeZero m]
     (ha : IsUnit (a : ZMod m)) :
     NumberField.Set.HasDirichletDensity

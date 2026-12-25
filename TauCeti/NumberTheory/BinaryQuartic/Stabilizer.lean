@@ -9,12 +9,14 @@ public import TauCeti.NumberTheory.BinaryQuartic.Projective
 public import TauCeti.GroupTheory.GroupAction.Orbit.Mass
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup.Card
 
+set_option doc.verso true
+
 /-!
 # Stabilizer weights of integral binary quartics
 
 Ordinary integral changes of variables and projective changes give the same orbits.
-The scalar kernel `{±1}` doubles the matrix stabilizer order, so Bhargava and Shankar's
-weight `1/r` for an orbit with matrix stabilizer of order `2r` is the projective weight.
+The scalar kernel $`\{\pm 1\}` doubles the matrix stabilizer order, so Bhargava and Shankar's
+weight $`1/r` for an orbit with matrix stabilizer of order $`2r` is the projective weight.
 
 ## References
 

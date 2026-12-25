@@ -7,63 +7,88 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.ConjOperator
 public import TauCeti.NoncommutativeGeometry.SpectralTriple.Iso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real structures on spectral triples
 
-A *real structure of KO-dimension `n ∈ ℤ/8`* on a spectral triple `(A, H, D)` is an antiunitary
-`J : H ≃ₗᵢ⋆[ℂ] H` preserving the domain of `D` with
+A _real structure of KO-dimension $`n \in \mathbb{Z}/8`_ on a spectral triple $`(A, H, D)` is an
+antiunitary $`J`, a conjugate-linear isometric equivalence from $`H` to itself, preserving the
+domain of $`D` with
 
-`J² = ε(n),  JD = ε′(n) DJ,  Jγ = ε′′(n) γJ`,
+$`J^2 = \varepsilon(n), \quad JD = \varepsilon'(n) DJ, \quad J\gamma = \varepsilon''(n) \gamma J`,
 
-the last equation only in even KO-dimension, where the triple carries a grading `γ`. The signs
-are the rows of the *KO sign table*:
+the last equation only in even KO-dimension, where the triple carries a grading $`\gamma`. The signs
+are the rows of the _KO sign table_:
 
-| `n mod 8` | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+```table
+| $`n \bmod 8` | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ε` | +1 | +1 | −1 | −1 | −1 | −1 | +1 | +1 |
-| `ε′` | +1 | −1 | +1 | +1 | +1 | −1 | +1 | +1 |
-| `ε′′` | +1 | | −1 | | +1 | | −1 | |
+| $`\varepsilon` | +1 | +1 | −1 | −1 | −1 | −1 | +1 | +1 |
+| $`\varepsilon'` | +1 | −1 | +1 | +1 | +1 | −1 | +1 | +1 |
+| $`\varepsilon''` | +1 | | −1 | | +1 | | −1 | |
+```
 
-so the signs are determined by `n` and are not chosen separately. In odd KO-dimension the real
+so the signs are determined by $`n` and are not chosen separately. In odd KO-dimension the real
 structure involves no grading, even when the triple happens to carry one; in even KO-dimension
-`n = 2k` its data contain the grading, and `ε′′(2k) = (−1)^k`. The KO-dimension is independent
-of the metric dimension of the triple.
+$`n = 2k` its data contain the grading, and $`\varepsilon''(2k) = (-1)^k`. The KO-dimension is
+independent of the metric dimension of the triple.
 
-For even `n`, the composite `Jγ` is again an antiunitary compatible with `D`, the *alternative
-real structure*; it satisfies the same three equations with the signs `(εε′′, −ε′, ε′′)`. Since
-`ε′(n) = +1` in even KO-dimension, `Jγ` always anticommutes with `D`.
+For even $`n`, the composite $`J\gamma` is again an antiunitary compatible with $`D`, the
+*alternative real structure*; it satisfies the same three equations with the signs
+$`(\varepsilon\varepsilon'', -\varepsilon', \varepsilon'')`. Since $`\varepsilon'(n) = +1` in even
+KO-dimension, $`J\gamma` always anticommutes with $`D`.
 
-Real structures are the input to the opposite action `b ↦ J π(b*) J⁻¹`, the order-zero and
-first-order conditions and the real products of spectral triples.
+Real structures are the input to the opposite action $`b \mapsto J \pi(b^*) J^{-1}`, the order-zero
+and first-order conditions and the real products of spectral triples.
 
 ## Main definitions & results
 
-* `TauCeti.koSignSq`, `TauCeti.koSignOperator`, `TauCeti.koSignGrading`: the rows `ε`, `ε′`
-  and `ε′′` of the KO sign table, with their values (`koSignSq_two`, `koSignOperator_one`,
-  `koSignGrading_two`, …),
-  `koSignOperator_of_even` and `koSignGrading_two_mul`.
-* `TauCeti.SpectralTriple.RealStructure`: an antiunitary `J` preserving `Dom D` with `J² = ε(n)`
-  and `JD = ε′(n) DJ`; for odd `n` this is a real structure of KO-dimension `n`.
-* `TauCeti.EvenSpectralTriple.RealStructure`: a real structure of even KO-dimension `n` on an
-  even triple, adding `Jγ = ε′′(n) γJ`.
-* `SpectralTriple.RealStructure.antiunitary_mem_domain_iff`: `J (Dom D) = Dom D`;
-  `SpectralTriple.RealStructure.antiunitary_symm_apply`: `J⁻¹ = ε(n) J`;
-  `SpectralTriple.RealStructure.operator_antiunitary_symm`: `D J⁻¹ = ε′(n) J⁻¹ D`;
-  `SpectralTriple.RealStructure.conjOperator_conjOperator`: `J (J T J⁻¹) J⁻¹ = T`.
-* `EvenSpectralTriple.RealStructure.alternative`: the alternative real structure `Jγ`, with
-  `alternative_alternative`, `alternative_operator` and `alternative_grading`.
-* `RealStructure.map`, `RealStructure.comap`, `RealStructure.ofFiniteDimensional`: transport
-  along isomorphisms of (even) spectral triples, pullback along algebra maps and
-  finite-dimensional real structures, for both parities; `SpectralTriple.RealStructure.ofOperatorEq`
+* {forward}`TauCeti.koSignSq`, {forward}`TauCeti.koSignOperator`, {forward}`TauCeti.koSignGrading`:
+  the rows $`\varepsilon`, $`\varepsilon'` and $`\varepsilon''` of the KO sign table, with their
+  values ({forward (full := TauCeti.koSignSq_two)}`koSignSq_two`,
+  {forward (full := TauCeti.koSignOperator_one)}`koSignOperator_one`,
+  {forward (full := TauCeti.koSignGrading_two)}`koSignGrading_two`, …),
+  {forward (full := TauCeti.koSignOperator_of_even)}`koSignOperator_of_even` and
+  {forward (full := TauCeti.koSignGrading_two_mul)}`koSignGrading_two_mul`.
+* {forward}`TauCeti.SpectralTriple.RealStructure`: an antiunitary $`J` preserving
+  $`\operatorname{Dom} D` with $`J^2 = \varepsilon(n)` and $`JD = \varepsilon'(n) DJ`; for odd $`n`
+  this is a real structure of KO-dimension $`n`.
+* {forward}`TauCeti.EvenSpectralTriple.RealStructure`: a real structure of even KO-dimension $`n` on
+  an even triple, adding $`J\gamma = \varepsilon''(n) \gamma J`.
+* {forward (full := TauCeti.SpectralTriple.RealStructure.antiunitary_mem_domain_iff)}`SpectralTriple.RealStructure.antiunitary_mem_domain_iff`:
+  $`J(\operatorname{Dom} D) = \operatorname{Dom} D`;
+  {forward (full := TauCeti.SpectralTriple.RealStructure.antiunitary_symm_apply)}`SpectralTriple.RealStructure.antiunitary_symm_apply`:
+  $`J^{-1} = \varepsilon(n) J`;
+  {forward (full := TauCeti.SpectralTriple.RealStructure.operator_antiunitary_symm)}`SpectralTriple.RealStructure.operator_antiunitary_symm`:
+  $`D J^{-1} = \varepsilon'(n) J^{-1} D`;
+  {forward (full := TauCeti.SpectralTriple.RealStructure.conjOperator_conjOperator)}`SpectralTriple.RealStructure.conjOperator_conjOperator`:
+  $`J (J T J^{-1}) J^{-1} = T`.
+* {forward (full := TauCeti.EvenSpectralTriple.RealStructure.alternative)}`EvenSpectralTriple.RealStructure.alternative`:
+  the alternative real structure $`J\gamma`, with
+  {forward (full := TauCeti.EvenSpectralTriple.RealStructure.alternative_alternative)}`alternative_alternative`,
+  {forward (full := TauCeti.EvenSpectralTriple.RealStructure.alternative_operator)}`alternative_operator`
+  and
+  {forward (full := TauCeti.EvenSpectralTriple.RealStructure.alternative_grading)}`alternative_grading`.
+* {forward}`TauCeti.SpectralTriple.RealStructure.map` and
+  {forward}`TauCeti.EvenSpectralTriple.RealStructure.map`,
+  {forward}`TauCeti.SpectralTriple.RealStructure.comap` and
+  {forward}`TauCeti.EvenSpectralTriple.RealStructure.comap`,
+  {forward}`TauCeti.SpectralTriple.RealStructure.ofFiniteDimensional` and
+  {forward}`TauCeti.EvenSpectralTriple.RealStructure.ofFiniteDimensional`: transport along
+  isomorphisms of (even) spectral triples, pullback along algebra maps and finite-dimensional real
+  structures, for both parities;
+  {forward (full := TauCeti.SpectralTriple.RealStructure.ofOperatorEq)}`SpectralTriple.RealStructure.ofOperatorEq`
   records that a real structure depends on the triple only through its Dirac operator.
 
 ## References
 
-* A. Connes, *Noncommutative geometry and reality*, J. Math. Phys. 36 (1995), 6194–6231.
-* L. Dąbrowski, G. Dossena, *Product of real spectral triples*, Int. J. Geom. Methods Mod. Phys.
+* A. Connes, _Noncommutative geometry and reality_, J. Math. Phys. 36 (1995), 6194–6231.
+* L. Dąbrowski, G. Dossena, _Product of real spectral triples_, Int. J. Geom. Methods Mod. Phys.
   8 (2011), 1833–1848, §§2–5.
-* B. Cacic, *Real structures on almost-commutative spectral triples*, Lett. Math. Phys. 103
+* B. Cacic, _Real structures on almost-commutative spectral triples_, Lett. Math. Phys. 103
   (2013), 793–816, Definition 2.5.
 -/
 
@@ -75,24 +100,27 @@ namespace TauCeti
 
 /-! ### The KO sign table -/
 
-/-- The sign `ε(n)` of the KO sign table: a real structure `J` of KO-dimension `n` satisfies
-`J² = ε(n)`. Its values at `n = 0, …, 7` are `+1, +1, −1, −1, −1, −1, +1, +1`. -/
+/-- The sign $`\varepsilon(n)` of the KO sign table: a real structure $`J` of KO-dimension {lean}`n`
+satisfies $`J^2 = \varepsilon(n)`. Its values at $`n = 0, \ldots, 7` are
+$`+1, +1, -1, -1, -1, -1, +1, +1`. -/
 def koSignSq (n : ZMod 8) : ℤˣ :=
   ![1, 1, -1, -1, -1, -1, 1, 1] ⟨n.val, n.val_lt⟩
 
-/-- The sign `ε′(n)` of the KO sign table: a real structure `J` of KO-dimension `n` satisfies
-`JD = ε′(n) DJ`. Its values at `n = 0, …, 7` are `+1, −1, +1, +1, +1, −1, +1, +1`. -/
+/-- The sign $`\varepsilon'(n)` of the KO sign table: a real structure $`J` of KO-dimension
+{lean}`n` satisfies $`JD = \varepsilon'(n) DJ`. Its values at $`n = 0, \ldots, 7` are
+$`+1, -1, +1, +1, +1, -1, +1, +1`. -/
 def koSignOperator (n : ZMod 8) : ℤˣ :=
   ![1, -1, 1, 1, 1, -1, 1, 1] ⟨n.val, n.val_lt⟩
 
-/-- The sign `ε′′(n)` of the KO sign table, used in even KO-dimension `n = 2k`: a real structure
-`J` of KO-dimension `n` satisfies `Jγ = ε′′(n) γJ`. Its values at `n = 0, 2, 4, 6` are
-`+1, −1, +1, −1`, so `ε′′(2k) = (−1)^k` (`koSignGrading_two_mul`); its values at odd `n` are not
-used. -/
+/-- The sign $`\varepsilon''(n)` of the KO sign table, used in even KO-dimension $`n = 2k`: a real
+structure $`J` of KO-dimension {lean}`n` satisfies $`J\gamma = \varepsilon''(n) \gamma J`. Its
+values at $`n = 0, 2, 4, 6` are $`+1, -1, +1, -1`, so $`\varepsilon''(2k) = (-1)^k`
+({forward}`koSignGrading_two_mul`); its values at odd {lean}`n` are not used. -/
 def koSignGrading (n : ZMod 8) : ℤˣ :=
   (-1) ^ (n.val / 2)
 
-/-! The values of `ε` and `ε′` at `n = 0, …, 7`, one row of the KO sign table each. -/
+/-! The values of $`\varepsilon` and $`\varepsilon'` at $`n = 0, \ldots, 7`, one row of the KO sign
+table each. -/
 
 @[simp] theorem koSignSq_zero : koSignSq 0 = 1 := by decide
 @[simp] theorem koSignSq_one : koSignSq 1 = 1 := by decide
@@ -112,20 +140,20 @@ def koSignGrading (n : ZMod 8) : ℤˣ :=
 @[simp] theorem koSignOperator_six : koSignOperator 6 = 1 := by decide
 @[simp] theorem koSignOperator_seven : koSignOperator 7 = 1 := by decide
 
-/-! The values of `ε′′` at the even KO-dimensions `n = 0, 2, 4, 6`. -/
+/-! The values of $`\varepsilon''` at the even KO-dimensions $`n = 0, 2, 4, 6`. -/
 
 @[simp] theorem koSignGrading_zero : koSignGrading 0 = 1 := by decide
 @[simp] theorem koSignGrading_two : koSignGrading 2 = -1 := by decide
 @[simp] theorem koSignGrading_four : koSignGrading 4 = 1 := by decide
 @[simp] theorem koSignGrading_six : koSignGrading 6 = -1 := by decide
 
-/-- In even KO-dimension `J` commutes with `D`: `ε′(n) = +1` for even `n`. -/
+/-- In even KO-dimension $`J` commutes with $`D`: $`\varepsilon'(n) = +1` for even {lean}`n`. -/
 theorem koSignOperator_of_even {n : ZMod 8} (hn : Even n) : koSignOperator n = 1 := by
   obtain ⟨k, rfl⟩ := hn
   revert k
   decide
 
-/-- The sign `ε′′(2k)` is `(−1)^k`. -/
+/-- The sign $`\varepsilon''(2k)` is $`(-1)^k`. -/
 theorem koSignGrading_two_mul (k : ZMod 8) : koSignGrading (2 * k) = (-1) ^ k.val := by
   revert k
   decide
@@ -137,23 +165,26 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 
 namespace SpectralTriple
 
-/-- The relations `J² = ε(n)` and `JD = ε′(n) DJ` of a **real structure of KO-dimension `n`** on a
-spectral triple `S`: an antiunitary `J : H ≃ₗᵢ⋆[ℂ] H` that preserves the domain of `D`, with
-`J (J x) = ε(n) x` for every `x` and `J (D x) = ε′(n) D (J x)` on the domain of `D`.
+/-- The relations $`J^2 = \varepsilon(n)` and $`JD = \varepsilon'(n) DJ` of a *real structure of
+KO-dimension {lean}`n`* on a spectral triple {lean}`S`: an antiunitary $`J`, a conjugate-linear
+isometric equivalence from $`H` to itself, that preserves the domain of $`D`, with
+$`J(J(x)) = \varepsilon(n) x` for every $`x` and $`J(D(x)) = \varepsilon'(n) D(J(x))` on the domain
+of $`D`.
 
-For odd `n` this is a real structure of KO-dimension `n` on `S`: a grading that `S` may carry is
-not part of it. For even `n` a real structure of KO-dimension `n` also involves a grading of `S`;
-it is `EvenSpectralTriple.RealStructure`, which extends this structure. -/
+For odd {lean}`n` this is a real structure of KO-dimension {lean}`n` on {lean}`S`: a grading that
+{lean}`S` may carry is not part of it. For even {lean}`n` a real structure of KO-dimension {lean}`n`
+also involves a grading of {lean}`S`; it is {forward}`EvenSpectralTriple.RealStructure`, which
+extends this structure. -/
 @[ext]
 structure RealStructure (S : SpectralTriple A H) (n : ZMod 8) where
-  /-- The antiunitary `J` of a real structure. -/
+  /-- The antiunitary $`J` of a real structure. -/
   antiunitary : H ≃ₗᵢ⋆[ℂ] H
-  /-- The antiunitary `J` preserves the domain of `D`. -/
+  /-- The antiunitary $`J` preserves the domain of $`D`. -/
   antiunitary_mem_domain {x : H} (hx : x ∈ S.operator.domain) :
     antiunitary x ∈ S.operator.domain
-  /-- `J² = ε(n)`. -/
+  /-- $`J^2 = \varepsilon(n)`. -/
   antiunitary_antiunitary (x : H) : antiunitary (antiunitary x) = koSignSq n • x
-  /-- `JD = ε′(n) DJ` on the domain of `D`. -/
+  /-- $`JD = \varepsilon'(n) DJ` on the domain of $`D`. -/
   antiunitary_operator (x : S.operator.domain) :
     antiunitary (S.operator x) =
       koSignOperator n • S.operator ⟨antiunitary x, antiunitary_mem_domain x.property⟩
@@ -164,7 +195,7 @@ variable {S : SpectralTriple A H} {n : ZMod 8} (R : S.RealStructure n)
 
 attribute [simp] antiunitary_antiunitary
 
-/-- `J⁻¹ = ε(n) J`. -/
+/-- $`J^{-1} = \varepsilon(n) J`. -/
 @[simp]
 theorem antiunitary_symm_apply (x : H) :
     R.antiunitary.symm x = koSignSq n • R.antiunitary x := by
@@ -172,7 +203,8 @@ theorem antiunitary_symm_apply (x : H) :
   rw [LinearIsometryEquiv.apply_symm_apply, map_zsmul_unit, antiunitary_antiunitary,
     smul_smul, Int.units_mul_self, one_smul]
 
-/-- The antiunitary of a real structure maps the domain of `D` onto itself: `J (Dom D) = Dom D`.
+/-- The antiunitary of a real structure maps the domain of $`D` onto itself:
+$`J(\operatorname{Dom} D) = \operatorname{Dom} D`.
 -/
 @[simp]
 theorem antiunitary_mem_domain_iff {x : H} :
@@ -182,26 +214,26 @@ theorem antiunitary_mem_domain_iff {x : H} :
   rw [R.antiunitary_antiunitary, Units.smul_def] at h
   simpa [Units.smul_def, smul_smul] using zsmul_mem h (koSignSq n : ℤ)
 
-/-- `DJ = ε′(n) JD` on the domain of `D`. -/
+/-- $`DJ = \varepsilon'(n) JD` on the domain of $`D`. -/
 theorem operator_antiunitary (x : S.operator.domain) :
     S.operator ⟨R.antiunitary x, R.antiunitary_mem_domain x.property⟩ =
       koSignOperator n • R.antiunitary (S.operator x) := by
   rw [R.antiunitary_operator, smul_smul, Int.units_mul_self, one_smul]
 
 /-- Conjugating an operator twice by the antiunitary of a real structure gives it back:
-`J (J T J⁻¹) J⁻¹ = T`, because `J² = ε(n)` is a sign. -/
+$`J (J T J^{-1}) J^{-1} = T`, because $`J^2 = \varepsilon(n)` is a sign. -/
 @[simp]
 theorem conjOperator_conjOperator (T : H →L[ℂ] H) :
     R.antiunitary.conjOperator (R.antiunitary.conjOperator T) = T := by
   ext x
   simp [map_zsmul_unit, smul_smul]
 
-/-- The inverse `J⁻¹` of the antiunitary of a real structure preserves the domain of `D`. -/
+/-- The inverse $`J^{-1}` of the antiunitary of a real structure preserves the domain of $`D`. -/
 theorem antiunitary_symm_mem_domain {x : H} (hx : x ∈ S.operator.domain) :
     R.antiunitary.symm x ∈ S.operator.domain :=
   R.antiunitary_mem_domain_iff.1 <| by rwa [LinearIsometryEquiv.apply_symm_apply]
 
-/-- `D J⁻¹ = ε′(n) J⁻¹ D` on the domain of `D`. -/
+/-- $`D J^{-1} = \varepsilon'(n) J^{-1} D` on the domain of $`D`. -/
 theorem operator_antiunitary_symm (x : S.operator.domain) :
     S.operator ⟨R.antiunitary.symm x, R.antiunitary_symm_mem_domain x.property⟩ =
       koSignOperator n • R.antiunitary.symm (S.operator x) := by
@@ -216,8 +248,8 @@ section Comap
 variable {B : Type*} [Semiring B] [Algebra ℂ B] [Star B]
 
 /-- A real structure depends on the spectral triple only through its Dirac operator: a real
-structure on `S` is one, with the same antiunitary, on every triple `S'` with the same Dirac
-operator, whatever its algebra and representation. -/
+structure on {lean}`S` is one, with the same antiunitary, on every triple {lean}`S'` with the same
+Dirac operator, whatever its algebra and representation. -/
 def ofOperatorEq {S' : SpectralTriple B H} (h : S'.operator = S.operator) :
     S'.RealStructure n where
   antiunitary := R.antiunitary
@@ -235,8 +267,8 @@ theorem ofOperatorEq_antiunitary {S' : SpectralTriple B H} (h : S'.operator = S.
     (R.ofOperatorEq h).antiunitary = R.antiunitary := by
   rfl
 
-/-- A real structure on `S` is a real structure on its pullback along `φ : B →⋆ₐ[ℂ] A`, with the
-same antiunitary. -/
+/-- A real structure on {lean}`S` is a real structure on its pullback along {lean}`φ : B →⋆ₐ[ℂ] A`,
+with the same antiunitary. -/
 def comap (φ : B →⋆ₐ[ℂ] A) : (S.comap φ).RealStructure n :=
   R.ofOperatorEq (S.comap_operator φ)
 
@@ -252,8 +284,9 @@ variable {A₂ : Type*} [Semiring A₂] [Algebra ℂ A₂] [Star A₂]
   {H₂ : Type*} [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂]
   {S₂ : SpectralTriple A₂ H₂}
 
-/-- **Transport along an isomorphism.** The unitary `U` of an isomorphism `e : S ≅ S₂` carries a
-real structure `J` on `S` to the real structure `U J U*` on `S₂`, of the same KO-dimension. -/
+/-- *Transport along an isomorphism.* The unitary $`U` of an isomorphism $`e : S \cong S_2` carries
+a real structure $`J` on {lean}`S` to the real structure $`U J U^*` on {lean}`S₂`, of the same
+KO-dimension. -/
 def map (e : S.Iso S₂) : S₂.RealStructure n where
   antiunitary := (e.unitary.symm.trans R.antiunitary).trans e.unitary
   antiunitary_mem_domain {x} hx := by
@@ -291,8 +324,10 @@ theorem map_trans {A₃ : Type*} [Semiring A₃] [Algebra ℂ A₃] [Star A₃]
 
 end Map
 
-/-- On a finite-dimensional Hilbert space, an antiunitary `J` with `J² = ε(n)` and
-`JD = ε′(n) DJ` is a real structure on the finite-dimensional triple with Dirac operator `D`. -/
+/-- On a finite-dimensional Hilbert space, an antiunitary {lean}`J` with $`J^2 = \varepsilon(n)` and
+$`JD = \varepsilon'(n) DJ` is a real structure on the finite-dimensional triple with Dirac operator
+{lean}`D`.
+-/
 def ofFiniteDimensional [FiniteDimensional ℂ H] (π : A →⋆ₐ[ℂ] H →L[ℂ] H) (D : H →L[ℂ] H)
     (hD : IsSelfAdjoint D) (J : H ≃ₗᵢ⋆[ℂ] H) (hJJ : ∀ x, J (J x) = koSignSq n • x)
     (hJD : ∀ x, J (D x) = koSignOperator n • D (J x)) :
@@ -320,16 +355,18 @@ end SpectralTriple
 
 namespace EvenSpectralTriple
 
-/-- A **real structure of even KO-dimension `n`** on an even spectral triple `S` with grading
-`γ`: an antiunitary `J` preserving the domain of `D` with `J² = ε(n)`, `JD = ε′(n) DJ` and
-`Jγ = ε′′(n) γJ`. Since `ε′(n) = +1` for even `n`, `J` commutes with `D`
-(`antiunitary_operator_eq`). -/
+/-- A *real structure of even KO-dimension {lean}`n`* on an even spectral triple {lean}`S` with
+grading $`\gamma`: an antiunitary $`J` preserving the domain of $`D` with $`J^2 = \varepsilon(n)`,
+$`JD = \varepsilon'(n) DJ` and $`J\gamma = \varepsilon''(n) \gamma J`. Since $`\varepsilon'(n) = +1`
+for even {lean}`n`, $`J` commutes with $`D`
+({forward (full := TauCeti.EvenSpectralTriple.RealStructure.antiunitary_operator_eq)}`antiunitary_operator_eq`).
+-/
 @[ext]
 structure RealStructure (S : EvenSpectralTriple A H) (n : ZMod 8) extends
     S.toSpectralTriple.RealStructure n where
   /-- The KO-dimension of a real structure on an even triple is even. -/
   even : Even n
-  /-- `Jγ = ε′′(n) γJ`. -/
+  /-- $`J\gamma = \varepsilon''(n) \gamma J`. -/
   antiunitary_grading (x : H) :
     antiunitary (S.grading x) = koSignGrading n • S.grading (antiunitary x)
 
@@ -337,23 +374,25 @@ namespace RealStructure
 
 variable {S : EvenSpectralTriple A H} {n : ZMod 8} (R : S.RealStructure n)
 
-/-- In even KO-dimension `J` commutes with `D`: `JD = DJ` on the domain of `D`. -/
+/-- In even KO-dimension $`J` commutes with $`D`: $`JD = DJ` on the domain of $`D`. -/
 theorem antiunitary_operator_eq (x : S.operator.domain) :
     R.antiunitary (S.operator x) =
       S.operator ⟨R.antiunitary x, R.antiunitary_mem_domain x.property⟩ := by
   rw [R.antiunitary_operator, koSignOperator_of_even R.even, one_smul]
 
-/-- `γJ = ε′′(n) Jγ`. -/
+/-- $`\gamma J = \varepsilon''(n) J\gamma`. -/
 theorem grading_antiunitary (x : H) :
     S.grading (R.antiunitary x) = koSignGrading n • R.antiunitary (S.grading x) := by
   rw [R.antiunitary_grading, smul_smul, Int.units_mul_self, one_smul]
 
-/-! #### The alternative real structure `Jγ` -/
+/-! #### The alternative real structure $`J\gamma` -/
 
-/-- The **alternative real structure** `Jγ` of a real structure `J` of even KO-dimension `n`: the
-antiunitary `x ↦ J (γ x)`. It satisfies the relations of a real structure with the signs
-`(ε(n) ε′′(n), −ε′(n), ε′′(n)) = (ε(n) ε′′(n), −1, ε′′(n))` (`alternative_alternative`,
-`alternative_operator`, `alternative_grading`); in particular it anticommutes with `D`. -/
+/-- The *alternative real structure* $`J\gamma` of a real structure $`J` of even KO-dimension
+{lean}`n`: the antiunitary $`x \mapsto J(\gamma(x))`. It satisfies the relations of a real structure
+with the signs
+$`(\varepsilon(n) \varepsilon''(n), -\varepsilon'(n), \varepsilon''(n)) = (\varepsilon(n) \varepsilon''(n), -1, \varepsilon''(n))`
+({forward}`alternative_alternative`, {forward}`alternative_operator`,
+{forward}`alternative_grading`); in particular it anticommutes with $`D`. -/
 def alternative : H ≃ₗᵢ⋆[ℂ] H :=
   S.gradingUnitary.trans R.antiunitary
 
@@ -361,24 +400,25 @@ def alternative : H ≃ₗᵢ⋆[ℂ] H :=
 theorem alternative_apply (x : H) : R.alternative x = R.antiunitary (S.grading x) := by
   rw [alternative, LinearIsometryEquiv.trans_apply, gradingUnitary_apply]
 
-/-- The alternative real structure `Jγ` preserves the domain of `D`. -/
+/-- The alternative real structure $`J\gamma` preserves the domain of $`D`. -/
 theorem alternative_mem_domain {x : H} (hx : x ∈ S.operator.domain) :
     R.alternative x ∈ S.operator.domain := by
   rw [alternative_apply]
   exact R.antiunitary_mem_domain (S.grading_mem_domain hx)
 
-/-- The alternative real structure maps the domain of `D` onto itself: `Jγ (Dom D) = Dom D`. -/
+/-- The alternative real structure maps the domain of $`D` onto itself:
+$`J\gamma(\operatorname{Dom} D) = \operatorname{Dom} D`. -/
 theorem alternative_mem_domain_iff {x : H} :
     R.alternative x ∈ S.operator.domain ↔ x ∈ S.operator.domain := by
   rw [alternative_apply, R.antiunitary_mem_domain_iff, S.grading_mem_domain_iff]
 
-/-- `(Jγ)² = ε(n) ε′′(n)`. -/
+/-- $`(J\gamma)^2 = \varepsilon(n) \varepsilon''(n)`. -/
 theorem alternative_alternative (x : H) :
     R.alternative (R.alternative x) = (koSignSq n * koSignGrading n) • x := by
   rw [alternative_apply, alternative_apply, R.grading_antiunitary, map_zsmul_unit,
     S.grading_grading, R.antiunitary_antiunitary, smul_smul, mul_comm]
 
-/-- `(Jγ)⁻¹ = ε(n) ε′′(n) Jγ`. -/
+/-- $`(J\gamma)^{-1} = \varepsilon(n) \varepsilon''(n) J\gamma`. -/
 @[simp]
 theorem alternative_symm_apply (x : H) :
     R.alternative.symm x = (koSignSq n * koSignGrading n) • R.alternative x := by
@@ -386,7 +426,7 @@ theorem alternative_symm_apply (x : H) :
   rw [LinearIsometryEquiv.apply_symm_apply, map_zsmul_unit, alternative_alternative,
     smul_smul, Int.units_mul_self, one_smul]
 
-/-- `(Jγ) D = −D (Jγ)` on the domain of `D`. -/
+/-- $`(J\gamma) D = -D (J\gamma)` on the domain of $`D`. -/
 theorem alternative_operator (x : S.operator.domain) :
     R.alternative (S.operator x) =
       -S.operator ⟨R.alternative x, R.alternative_mem_domain x.property⟩ := by
@@ -394,7 +434,7 @@ theorem alternative_operator (x : S.operator.domain) :
     R.antiunitary_operator_eq ⟨_, S.grading_mem_domain x.property⟩]
   exact congrArg (fun y ↦ -S.operator y) (Subtype.ext (R.alternative_apply x).symm)
 
-/-- `(Jγ) γ = ε′′(n) γ (Jγ)`. -/
+/-- $`(J\gamma) \gamma = \varepsilon''(n) \gamma (J\gamma)`. -/
 theorem alternative_grading (x : H) :
     R.alternative (S.grading x) = koSignGrading n • S.grading (R.alternative x) := by
   rw [alternative_apply, alternative_apply, S.grading_grading, R.grading_antiunitary,
@@ -406,8 +446,8 @@ section Comap
 
 variable {B : Type*} [Semiring B] [Algebra ℂ B] [Star B]
 
-/-- A real structure on the even triple `S` is a real structure on its pullback along
-`φ : B →⋆ₐ[ℂ] A`, with the same antiunitary. -/
+/-- A real structure on the even triple {lean}`S` is a real structure on its pullback along
+{lean}`φ : B →⋆ₐ[ℂ] A`, with the same antiunitary. -/
 def comap (φ : B →⋆ₐ[ℂ] A) : (S.comap φ).RealStructure n where
   toRealStructure := R.toRealStructure.ofOperatorEq <| by
     rw [comap_toSpectralTriple, SpectralTriple.comap_operator]
@@ -428,8 +468,9 @@ variable {A₂ : Type*} [Semiring A₂] [Algebra ℂ A₂] [Star A₂]
   {H₂ : Type*} [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂]
   {S₂ : EvenSpectralTriple A₂ H₂}
 
-/-- **Transport along an isomorphism.** The unitary `U` of an isomorphism `e : S ≅ S₂` of even
-spectral triples carries a real structure `J` on `S` to the real structure `U J U*` on `S₂`. -/
+/-- *Transport along an isomorphism.* The unitary $`U` of an isomorphism $`e : S \cong S_2` of even
+spectral triples carries a real structure $`J` on {lean}`S` to the real structure $`U J U^*` on
+{lean}`S₂`. -/
 def map (e : S.Iso S₂) : S₂.RealStructure n where
   toRealStructure := R.toRealStructure.map e.toIso
   even := R.even
@@ -460,9 +501,10 @@ theorem map_trans {A₃ : Type*} [Semiring A₃] [Algebra ℂ A₃] [Star A₃]
 
 end Map
 
-/-- On a finite-dimensional Hilbert space, an antiunitary `J` with `J² = ε(n)`, `JD = ε′(n) DJ`
-and `Jγ = ε′′(n) γJ` for even `n` is a real structure on the finite-dimensional even triple with
-Dirac operator `D` and grading `γ`. -/
+/-- On a finite-dimensional Hilbert space, an antiunitary {lean}`J` with $`J^2 = \varepsilon(n)`,
+$`JD = \varepsilon'(n) DJ` and $`J\gamma = \varepsilon''(n) \gamma J` for even {lean}`n` is a real
+structure on the finite-dimensional even triple with Dirac operator {lean}`D` and grading {lean}`γ`.
+-/
 def ofFiniteDimensional [FiniteDimensional ℂ H] (π : A →⋆ₐ[ℂ] H →L[ℂ] H) (D : H →L[ℂ] H)
     (hD : IsSelfAdjoint D) (γ : H →L[ℂ] H) (hγ : IsSelfAdjoint γ) (hγγ : γ * γ = 1)
     (hγπ : ∀ a, Commute γ (π a)) (hγD : γ * D = -(D * γ)) (J : H ≃ₗᵢ⋆[ℂ] H)

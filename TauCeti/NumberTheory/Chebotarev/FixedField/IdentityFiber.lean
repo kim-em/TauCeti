@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.Chebotarev.FixedField.FiberCount
 public import TauCeti.NumberTheory.Chebotarev.SplitsCompletely
 
+set_option doc.verso true
+
 /-!
 # The identity fibre in a cyclic fixed field
 
@@ -16,7 +18,7 @@ intermediate field. Consequently its relative Frobenius in the extension over th
 an automorphism is the identity. This excludes the relative fibre of every nonidentity
 automorphism, including a generator of a cyclic Galois group.
 
-See J. Neukirch, *Algebraic Number Theory*, Chapter VII, §13.
+See J. Neukirch, _Algebraic Number Theory_, Chapter VII, §13.
 -/
 
 public section
@@ -32,9 +34,9 @@ variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L]
 
 -- `mem_frobeniusPrimeSet_iff` simplifies the fibres below before these equalities can apply,
 -- so tagging them `@[simp]` would violate `simpNF`.
-/-- Above a completely split prime, the relative Frobenius in `L/L ^ ⟨σ⟩` cannot be a
-nonidentity `σ`. The statement uses the actual relative fibre, without identifying the fixed
-field with `K` even when `σ` generates the whole Galois group. -/
+/-- Above a completely split prime, the relative Frobenius in $`L / L^{\langle \sigma \rangle}`
+cannot be a nonidentity {lean}`σ`. The statement uses the actual relative fibre, without identifying
+the fixed field with {lean}`K` even when {lean}`σ` generates the whole Galois group. -/
 theorem fixedField_frobenius_fiber_eq_empty_of_mem_frobeniusPrimeSet_one
     (σ : L ≃ₐ[K] L) (hσ : σ ≠ 1)
     (p : HeightOneSpectrum (𝓞 K)) (hp : p ∈ frobeniusPrimeSet K L 1) :
@@ -71,7 +73,7 @@ theorem fixedField_frobenius_fiber_eq_empty_of_mem_frobeniusPrimeSet_one
   exact Set.disjoint_left.mp (disjoint_frobeniusPrimeSet hne) hp hpσ
 
 /-- The fixed-field relative fibre of a nonidentity element over a completely split prime has
-cardinality zero. When `σ` generates a nontrivial cyclic Galois group, this gives zero
+cardinality zero. When {lean}`σ` generates a nontrivial cyclic Galois group, this gives zero
 cardinality over the identity Frobenius fibre. -/
 theorem fixedField_frobenius_fiber_card_eq_zero_of_mem_frobeniusPrimeSet_one
     (σ : L ≃ₐ[K] L) (hσ : σ ≠ 1)

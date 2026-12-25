@@ -10,42 +10,50 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import TauCeti.Analysis.SpecialFunctions.Log.Bounds
 import TauCeti.Analysis.SpecialFunctions.LogIntegral.Bounds
 import TauCeti.NumberTheory.Chebyshev.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Büthe's positivity transfer: `θ(t) ≤ t` gives `π(x) < li x`
+# Büthe's positivity transfer: $`\theta(t) \le t` gives $`\pi(x) < li x`
 
-If the Chebyshev function `θ` stays below the identity on `[10, x]`, then the prime-counting
-function `π(x) = Nat.primeCounting ⌊x⌋₊` is strictly smaller than the unoffset logarithmic integral
-`li x = TauCeti.Real.li x`. This is how a verification of `θ(t) < t` up to a height turns into the
-inequality `π(t) < li t` up to the same height, the sign of `li - π` that explicit bounds in the
-normalisation of `li` start from.
+If the Chebyshev function $`\theta` stays below the identity on $`[10, x]`, then the prime-counting
+function $`\pi(x)` $`=` {lean}`fun x : ℝ => Nat.primeCounting ⌊x⌋₊` is strictly smaller than the
+unoffset logarithmic integral $`\operatorname{li}(x) = ` {lean}`fun x : ℝ => TauCeti.Real.li x`.
+This is how a verification of $`\theta(t) < t` up to a height turns into the inequality
+$`\pi(t) < li t` up to the same height, the sign of $`li - \pi` that explicit bounds in the
+normalisation of {name (full := TauCeti.Real.li)}`li` start from.
 
-The proof splits at `10`. On `[3 / 2, 10)` no hypothesis is needed: `π` vanishes below `2` while
-`li` is positive from `3 / 2` on, and above `2` `li` is increasing while `π` only jumps at
-`2, 3, 5, 7`, where `li 2 > 1`, `li 3 > 2`, `li 5 > 3` and `li 7 > 4`. From
-`10` on, the difference form of the remainder identity with `li`
-(`Chebyshev.primeCounting_sub_li_sub_primeCounting_sub_li_eq`) reads
-`li x - π(x) = (x - θ(x)) / log x + ∫ t in 10..x, (t - θ(t)) / (t log² t) - A(10)` with
-`A(10) = π(10) - li 10 + (10 - θ(10)) / log 10`. The first two terms are nonnegative under the
-hypothesis, and `A(10) = 4 - li 10 + (10 - log 210) / log 10 < 0`, since `li 10 > 6.15` while
-`4 + (10 - log 210) / log 10 < 6.03`.
+The proof splits at $`10`. On $`[3 / 2, 10)` no hypothesis is needed: $`\pi` vanishes below $`2`
+while {name (full := TauCeti.Real.li)}`li` is positive from $`3 / 2` on, and above $`2`
+{name (full := TauCeti.Real.li)}`li` is increasing while $`\pi` only jumps at $`2, 3, 5, 7`, where
+$`\operatorname{li}(2) > 1`, $`\operatorname{li}(3) > 2`, $`\operatorname{li}(5) > 3` and
+$`\operatorname{li}(7) > 4`. From $`10` on, the difference form of the remainder identity with
+{name (full := TauCeti.Real.li)}`li`
+({name}`Chebyshev.primeCounting_sub_li_sub_primeCounting_sub_li_eq`) reads
+$`\operatorname{li}(x) - \pi(x) = \frac{x - \theta(x)}{\log x} + \int_{10}^{x} \frac{t - \theta(t)}{t \log^2 t}\,dt - A(10)`
+with $`A(10) = \pi(10) - li 10 + (10 - \theta(10)) / \log 10`. The first two terms are nonnegative
+under the hypothesis, and $`A(10) = 4 - \operatorname{li}(10) + (10 - \log 210) / \log 10 < 0`,
+since $`\operatorname{li}(10) > 6.15` while $`4 + (10 - \log 210) / \log 10 < 6.03`.
 
-The decimal values of `li` (`TauCeti.Real.one_lt_li_two`, `TauCeti.Real.two_lt_li_three`,
-`TauCeti.Real.three_lt_li_five`, `TauCeti.Real.four_lt_li_seven`, `TauCeti.Real.lt_li_ten`) come
-from partial sums of its series, with decimal bounds for `log 2`, `log 3`, `log 5`, `log 7`,
-`log 10` and Tau Ceti's `γ > 0.57721` (`TauCeti.eulerMascheroniConstant_gt_d5`).
+The decimal values of {name (full := TauCeti.Real.li)}`li` ({name}`TauCeti.Real.one_lt_li_two`,
+{name}`TauCeti.Real.two_lt_li_three`, {name}`TauCeti.Real.three_lt_li_five`,
+{name}`TauCeti.Real.four_lt_li_seven`, {name}`TauCeti.Real.lt_li_ten`) come from partial sums of its
+series, with decimal bounds for $`\log 2`, $`\log 3`, $`\log 5`, $`\log 7`, $`\log 10` and Tau
+Ceti's $`\gamma > 0.57721`
+({name (scope := "TauCeti.NumberTheory.Harmonic.Remainder")}`TauCeti.eulerMascheroniConstant_gt_d5`).
 
 ## Main results
 
-* `Chebyshev.primeCounting_lt_li_of_theta_le`: if `3 / 2 ≤ x` and `θ(t) ≤ t` for every
-  `t ∈ [10, x]`, then `π(x) < li x`.
+* {forward}`Chebyshev.primeCounting_lt_li_of_theta_le`: if $`3 / 2 \le x` and $`\theta(t) \le t` for
+  every $`t \in [10, x]`, then $`\pi(x) < li x`.
 
 ## References
 
-* J. Büthe, *An analytic method for bounding ψ(x)*, Math. Comp. 87 (2018), §6, Lemma 3 (second
-  part). The source's proof prints `π(10) - li 10 + (10 - θ(10)) / log 10 > 0.1`, which is false
-  for the principal-value `li` (the quantity is `-0.1448…`); its negative `-A(10)` is positive,
-  and that is the inequality used here.
+* J. Büthe, _An analytic method for bounding ψ(x)_, Math. Comp. 87 (2018), §6, Lemma 3 (second
+  part). The source's proof prints $`\pi(10) - li 10 + (10 - \theta(10)) / \log 10 > 0.1`, which is
+  false for the principal-value {name (full := TauCeti.Real.li)}`li` (the quantity is
+  $`-0.1448\ldots`); its negative $`-A(10)` is positive, and that is the inequality used here.
 -/
 
 public section
@@ -59,8 +67,8 @@ open Real (log)
 open TauCeti.Real (li one_lt_li_two two_lt_li_three three_lt_li_five
   four_lt_li_seven lt_li_ten)
 
-/-- **Büthe's constant at `10` is negative**: `π(10) - li 10 + (10 - θ(10)) / log 10 < 0`. Its
-value is `-0.1448…`. -/
+/-- *Büthe's constant at $`10` is negative*: $`\pi(10) - li 10 + (10 - \theta(10)) / \log 10 < 0`.
+Its value is $`-0.1448\ldots`. -/
 private theorem primeCounting_ten_sub_li_ten_add_neg :
     (π ⌊(10 : ℝ)⌋₊ : ℝ) - li 10 + (10 - θ 10) / log 10 < 0 := by
   have hπ : π ⌊(10 : ℝ)⌋₊ = 4 := by
@@ -82,10 +90,10 @@ private theorem primeCounting_ten_sub_li_ten_add_neg :
       Real.log_two_lt_d9]
   nlinarith [mul_le_mul_of_nonneg_left hinv hθ10]
 
-/-- On `[3 / 2, 10)` the prime-counting function lies strictly under `li`, with no hypothesis:
-`π` vanishes below `2` and `li` is positive from `3 / 2` on; above `2`, `li` is increasing, and `π`
-takes the values `1, 2, 3, 4` from `2, 3, 5, 7` on, where `li 2 > 1`, `li 3 > 2`, `li 5 > 3` and
-`li 7 > 4`. -/
+/-- On $`[3 / 2, 10)` the prime-counting function lies strictly under {name}`li`, with no
+hypothesis: $`\pi` vanishes below $`2` and {name}`li` is positive from $`3 / 2` on; above $`2`,
+{name}`li` is increasing, and $`\pi` takes the values $`1, 2, 3, 4` from $`2, 3, 5, 7` on, where
+{lean}`li 2 > 1`, {lean}`li 3 > 2`, {lean}`li 5 > 3` and {lean}`li 7 > 4`. -/
 private theorem primeCounting_lt_li_of_lt_ten {x : ℝ} (hx : 3 / 2 ≤ x) (hx10 : x < 10) :
     (π ⌊x⌋₊ : ℝ) < li x := by
   have hx0 : 0 ≤ x := by linarith
@@ -112,11 +120,11 @@ private theorem primeCounting_lt_li_of_lt_ten {x : ℝ} (hx : 3 / 2 ≤ x) (hx10
   · exact key 7 4 (by norm_num) (by norm_num) (by decide) (by exact_mod_cast four_lt_li_seven)
   · exact key 7 4 (by norm_num) (by norm_num) (by decide) (by exact_mod_cast four_lt_li_seven)
 
-/-- **Büthe's positivity transfer.**  If `3 / 2 ≤ x` and `θ(t) ≤ t` for every `t ∈ [10, x]`, then
-`π(x) < li x`.
+/-- *Büthe's positivity transfer.* If $`3 / 2 \le x` and $`\theta(t) \le t` for every
+$`t \in [10, x]`, then $`\pi(x) < li x`.
 
-In particular, if `θ(t) < t` for every `t ∈ [2, T]`, then `π(t) < li t` for every `t ∈ [2, T]`.
-For `x < 10` the hypothesis is vacuous and the inequality holds outright. -/
+In particular, if $`\theta(t) < t` for every $`t \in [2, T]`, then $`\pi(t) < li t` for every
+$`t \in [2, T]`. For $`x < 10` the hypothesis is vacuous and the inequality holds outright. -/
 theorem primeCounting_lt_li_of_theta_le {x : ℝ} (hx : 3 / 2 ≤ x) (h : ∀ t ∈ Icc 10 x, θ t ≤ t) :
     (π ⌊x⌋₊ : ℝ) < li x := by
   rcases lt_or_ge x 10 with hx10 | hx10

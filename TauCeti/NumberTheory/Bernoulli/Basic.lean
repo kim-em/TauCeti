@@ -7,30 +7,35 @@ module
 
 public import Mathlib.NumberTheory.Bernoulli
 public import Mathlib.NumberTheory.Primorial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Evaluation of `bernoulli 12` and denominators of Bernoulli numbers
+# Evaluation of {lean}`bernoulli 12` and denominators of Bernoulli numbers
 
-Mathlib records `bernoulli 0` through `bernoulli 6` in `Mathlib.NumberTheory.Bernoulli`. This file
-evaluates `B₁₂ = -691 / 2730`, which is used to compute the positive-degree `q`-expansion
-coefficients of the normalised weight-`12` Eisenstein series `E₁₂`.
+Mathlib records {lean}`bernoulli 0` through {lean}`bernoulli 6` in
+{module}`Mathlib.NumberTheory.Bernoulli`. This file evaluates $`B_{12} = -691 / 2730`, which is used
+to compute the positive-degree $`q`-expansion coefficients of the normalised weight-$`12` Eisenstein
+series $`E_{12}`.
 
-It also clears the denominators of `B₀, …, Bₖ` with the primorial `Pₖ₊₁ = primorial (k + 1)`,
-the product of the primes `≤ k + 1`, through Mathlib's theorem of von Staudt and Clausen
-(`Bernoulli.vonStaudt_clausen`).
+It also clears the denominators of $`B_0, \ldots, B_k` with the primorial
+$`P_{k+1} = \operatorname{primorial}(k + 1)`, the product of the primes $`\le k + 1`, through
+Mathlib's theorem of von Staudt and Clausen ({name}`Bernoulli.vonStaudt_clausen`).
 
 ## Main results
 
-* `TauCeti.bernoulli_twelve`: `bernoulli 12 = -691 / 2730`.
-* `TauCeti.exists_intCast_eq_primorial_mul_bernoulli`: for `i ≤ k`, `Pₖ₊₁ Bᵢ` is an integer.
+* {forward}`TauCeti.bernoulli_twelve`: {lean}`bernoulli 12 = -691 / 2730`.
+* {forward}`TauCeti.exists_intCast_eq_primorial_mul_bernoulli`: for $`i \le k`, $`P_{k+1} B_i` is an
+  integer.
 
 ## Provenance
 
-`TauCeti.exists_intCast_eq_primorial_mul_bernoulli` is adapted from grh-lean
+{forward}`TauCeti.exists_intCast_eq_primorial_mul_bernoulli` is adapted from grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/Cyclotomic/Voronoi.lean`, declaration
-`New.OddPart.exists_intCast_eq_factorial_mul_bernoulli`. There the denominators are cleared with
-`(k + 1)!`; here they are cleared with the primorial, through von Staudt–Clausen.
+[src/Lib/Cyclotomic/Voronoi.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Cyclotomic/Voronoi.lean),
+declaration New.OddPart.exists\_intCast\_eq\_factorial\_mul\_bernoulli. There the denominators are
+cleared with $`(k + 1)!`; here they are cleared with the primorial, through von Staudt–Clausen.
 -/
 
 public section
@@ -40,14 +45,14 @@ namespace TauCeti
 /- `bernoulli` is computed through `bernoulli'`, which is defined by well-founded recursion, so
 neither `norm_num` nor elaborator-side `decide` can evaluate it; the kernel can. -/
 
-/-- The twelfth Bernoulli number `B₁₂ = -691 / 2730`. -/
+/-- The twelfth Bernoulli number $`B_{12} = -691 / 2730`. -/
 @[simp]
 theorem bernoulli_twelve : bernoulli 12 = -691 / 2730 := by decide +kernel
 
 open Finset Nat in
-/-- **Denominators of Bernoulli numbers.** For `i ≤ k`, the product `primorial (k + 1)` of the
-primes `≤ k + 1` times the Bernoulli number `Bᵢ` is an integer. This is the theorem of von Staudt
-and Clausen, together with `B₁ = -1 / 2` and `Bᵢ = 0` for odd `i ≥ 3`. -/
+/-- *Denominators of Bernoulli numbers.* For $`i \le k`, the product {lean}`primorial (k + 1)` of
+the primes $`\le k + 1` times the Bernoulli number $`B_i` is an integer. This is the theorem of von
+Staudt and Clausen, together with $`B_1 = -1 / 2` and $`B_i = 0` for odd $`i \ge 3`. -/
 theorem exists_intCast_eq_primorial_mul_bernoulli {i k : ℕ} (hi : i ≤ k) :
     ∃ z : ℤ, (z : ℚ) = primorial (k + 1) * bernoulli i := by
   obtain _ | _ | i := i

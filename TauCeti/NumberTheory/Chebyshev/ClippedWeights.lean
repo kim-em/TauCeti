@@ -11,10 +11,12 @@ import TauCeti.Data.Nat.Prime.Finset
 import TauCeti.NumberTheory.Chebyshev.LogFactorial
 import TauCeti.NumberTheory.Chebyshev.ResidueClass
 
+set_option doc.verso true
+
 /-!
 # Clipped von Mangoldt weights
 
-The weight `Λ(n) min(1, y/n)` arises in truncating the first Riesz remainder. Bounds for its
+The weight $`\Lambda(n) \min(1, y/n)` arises in truncating the first Riesz remainder. Bounds for its
 individual prime-power fibers, its higher prime powers and its squared prime weights control
 quadratic-twist second moments. The estimates are uniform in the truncation cutoff.
 -/
@@ -26,7 +28,7 @@ open scoped ArithmeticFunction.vonMangoldt
 
 namespace Chebyshev
 
-/-- For `y ≥ 4`, its logarithm grows by a factor at most `3/2` on each doubling. -/
+/-- For $`y \ge 4`, its logarithm grows by a factor at most $`3/2` on each doubling. -/
 private theorem log_dyadic_le {y : ℝ} (hy : 4 ≤ y) (k : ℕ) :
     log ((2 : ℝ) ^ k * y) ≤ log y * (3 / 2 : ℝ) ^ k := by
   have hlog : 2 * log 2 ≤ log y := by
@@ -41,13 +43,14 @@ private theorem log_dyadic_le {y : ℝ} (hy : 4 ≤ y) (k : ℕ) :
       exact le_mul_of_one_le_right (log_nonneg (by linarith)) (one_le_pow₀ (by norm_num))
     linarith
 
-/-- The clipped von Mangoldt weight `Λ(n) min(1, y/n)` is nonnegative for `y ≥ 0`. -/
+/-- The clipped von Mangoldt weight $`\Lambda(n) \min(1, y/n)` is nonnegative for $`y \ge 0`. -/
 theorem vonMangoldt_mul_min_div_nonneg {y : ℝ} (hy : 0 ≤ y) (n : ℕ) :
     0 ≤ Λ n * min 1 (y / n) :=
   mul_nonneg ArithmeticFunction.vonMangoldt_nonneg
     (le_min zero_le_one (div_nonneg hy (Nat.cast_nonneg _)))
 
-/-- The von Mangoldt mass up to `t` on the powers of a single prime is at most `log t`. -/
+/-- The von Mangoldt mass up to {lean}`t` on the powers of a single prime is at most {lean}`log t`.
+-/
 theorem sum_vonMangoldt_le_log_of_minFac_eq {S : Finset ℕ} {p : ℕ} (hp : p.Prime)
     {t : ℝ} (ht : 1 ≤ t) (hS : ∀ n ∈ S, (n : ℝ) ≤ t ∧ n.minFac = p ∧ IsPrimePow n) :
     ∑ n ∈ S, Λ n ≤ log t := by
@@ -59,7 +62,7 @@ theorem sum_vonMangoldt_le_log_of_minFac_eq {S : Finset ℕ} {p : ℕ} (hp : p.P
   rw [ZMod.natCast_eq_zero_iff, ← hnp]
   exact Nat.minFac_dvd n
 
-/-- The clipped von Mangoldt mass at a single prime is at most `7 log y`, regardless of the
+/-- The clipped von Mangoldt mass at a single prime is at most {lean}`7 * log y`, regardless of the
 truncation of its powers. -/
 theorem sum_vonMangoldt_mul_min_div_le_of_minFac_eq {S : Finset ℕ} {p : ℕ} (hp : p.Prime)
     {y : ℝ} (hy : 4 ≤ y) (hS : ∀ n ∈ S, n.minFac = p ∧ IsPrimePow n) :
@@ -73,7 +76,7 @@ theorem sum_vonMangoldt_mul_min_div_le_of_minFac_eq {S : Finset ℕ} {p : ℕ} (
   norm_num [pow_one] at h
   linarith
 
-/-- The clipped von Mangoldt mass on higher prime powers is `O(√y)`, uniformly in the finite
+/-- The clipped von Mangoldt mass on higher prime powers is $`O(\sqrt{y})`, uniformly in the finite
 set of non-primes being summed. -/
 theorem exists_sum_vonMangoldt_mul_min_div_nonprime_le :
     ∃ D > (0 : ℝ), ∀ (S : Finset ℕ) (y : ℝ), 0 < y → (∀ n ∈ S, ¬n.Prime) →
@@ -114,7 +117,7 @@ theorem exists_sum_vonMangoldt_mul_min_div_nonprime_le :
       rw [mul_comm ((√2 : ℝ) ^ k), ← mul_assoc]
       gcongr
 
-/-- The squared clipped prime weights sum to at most `13 log 4 · y log y` over any finite set
+/-- The squared clipped prime weights sum to at most $`13 \log 4 \cdot y \log y` over any finite set
 of primes. -/
 theorem sum_sq_log_mul_min_div_prime_le {S : Finset ℕ} {y : ℝ} (hy : 4 ≤ y)
     (hS : ∀ p ∈ S, p.Prime) :
@@ -177,7 +180,7 @@ private theorem sum_clipped_fiber_eq_prime_add_nonprime (N p : ℕ)
   simp only [mem_filter]
   tauto
 
-/-- The squared masses of the prime-power fibers sum to `O(y log y)`, uniformly in the
+/-- The squared masses of the prime-power fibers sum to $`O(y \log y)`, uniformly in the
 truncation. -/
 theorem exists_sum_sq_vonMangoldt_mul_min_div_fiber_le :
     ∃ C > (0 : ℝ), ∀ (N : ℕ) (y : ℝ), 4 ≤ y →
@@ -224,7 +227,8 @@ theorem exists_sum_sq_vonMangoldt_mul_min_div_fiber_le :
       have h' := mul_le_mul_of_nonneg_right h (show 0 ≤ 2 * D ^ 2 * y by positivity)
       linear_combination h'
 
-/-- The total clipped von Mangoldt weight truncated at `N` is at most `2 y log N`. -/
+/-- The total clipped von Mangoldt weight truncated at {lean}`N` is at most {lean}`2 * y * log N`.
+-/
 theorem sum_vonMangoldt_mul_min_div_le (N : ℕ) {y : ℝ} (hy : 0 ≤ y) :
     ∑ n ∈ Icc 1 N, Λ n * min 1 (y / n) ≤ 2 * y * log N := by
   rcases eq_or_ne N 0 with rfl | hN

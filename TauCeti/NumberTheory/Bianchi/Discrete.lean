@@ -14,17 +14,22 @@ import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Projective
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
 import TauCeti.Topology.Algebra.Group.DiscreteSubgroup
 import TauCeti.Topology.Algebra.Matrix.SpecialLinearGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discreteness of Bianchi groups
 
-`discreteTopology_bianchi` proves discreteness of the integral projective image for a number field
-with one infinite place. `discreteTopology_bianchi_of_isTotallyComplex` specializes this to
-imaginary quadratic fields.
-When `F` has one infinite place, `InfinitePlace.one_le_of_lt_one` shows that every nonzero
-algebraic integer has norm at least one under `ι`. The resulting discrete scalar range gives a
-discrete matrix range by `RingHom.discreteTopology_range_specialLinearGroup_map`, before passing
-to the projective quotient.
+{forward (full := TauCeti.discreteTopology_bianchi)}`discreteTopology_bianchi` proves discreteness
+of the integral projective image for a number field with one infinite place.
+{forward (full := TauCeti.discreteTopology_bianchi_of_isTotallyComplex)}`discreteTopology_bianchi_of_isTotallyComplex`
+specializes this to imaginary quadratic fields. When $`F` has one infinite place,
+{name (full := NumberField.InfinitePlace.one_le_of_lt_one)}`InfinitePlace.one_le_of_lt_one` shows
+that every nonzero algebraic integer has norm at least one under $`\iota`. The resulting discrete
+scalar range gives a discrete matrix range by
+{name}`RingHom.discreteTopology_range_specialLinearGroup_map`, before passing to the projective
+quotient.
 -/
 
 public section
@@ -34,7 +39,8 @@ open scoped MatrixGroups
 
 namespace TauCeti
 
-/-- If `F` has only one infinite place, the subgroup `bianchi F ι` of `PSL(2, ℂ)` is discrete. -/
+/-- If {lean}`F` has only one infinite place, the subgroup {lean}`bianchi F ι` of
+$`\operatorname{PSL}(2, \mathbb{C})` is discrete. -/
 theorem discreteTopology_bianchi {F : Type*} [Field F] [NumberField F]
     (ι : F →+* ℂ) (hF : Fintype.card (InfinitePlace F) = 1) :
     DiscreteTopology (bianchi F ι) := by
@@ -64,8 +70,8 @@ theorem discreteTopology_bianchi {F : Type*} [Field F] [NumberField F]
   let : DiscreteTopology ((bianchi F ι).comap q) := hpre ▸ hdiscrete
   exact IsOpenMap.discreteTopology_of_subgroup_comap (f := q) QuotientGroup.isOpenMap_coe
 
-/-- If `F` is totally complex of degree two, the subgroup `bianchi F ι` of
-`PSL(2, ℂ)` is discrete. -/
+/-- If {lean}`F` is totally complex of degree two, the subgroup {lean}`bianchi F ι` of
+$`\operatorname{PSL}(2, \mathbb{C})` is discrete. -/
 theorem discreteTopology_bianchi_of_isTotallyComplex {F : Type*} [Field F] [NumberField F]
     [IsTotallyComplex F] (ι : F →+* ℂ) (hF : Module.finrank ℚ F = 2) :
     DiscreteTopology (bianchi F ι) :=

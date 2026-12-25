@@ -12,31 +12,31 @@ import scripts.DocRoles
 set_option doc.verso true
 
 /-!
-# `∈`-recursion in a transitive model of ZF
+# $`\in`-recursion in a transitive model of ZF
 
 Let $`M` be a transitive set satisfying ZF, and let $`F` be a function on sets defined by
-`∈`-recursion from a step function $`H`: the value of $`F` at $`y` is `H y C`, where $`C` is the set
-of values of $`F` at the elements of $`y`. If $`M` is closed under $`H` and the graph of $`H` is
-definable over $`M`, then $`M` is closed under $`F`, and the graph of $`F` is definable over $`M`
-({forward}`ZFSet.IsTransitive.apply_mem_of_recursion`,
+$`\in`-recursion from a step function $`H`: the value of $`F` at $`y` is $`H(y, C)`, where $`C` is
+the set of values of $`F` at the elements of $`y`. If $`M` is closed under $`H` and the graph of
+$`H` is definable over $`M`, then $`M` is closed under $`F`, and the graph of $`F` is definable over
+$`M` ({forward}`ZFSet.IsTransitive.apply_mem_of_recursion`,
 {forward}`ZFSet.IsTransitive.definable_eq_apply_of_recursion`). This is the internal recursion
 theorem by which constructions such as the canonical names of ground sets, defined by recursion in
 the universe of sets, are shown to belong to a ground model.
 
 The graph of $`F` is defined over $`M` through _approximations_: sets $`R` of ordered pairs
-$`\langle u, a\rangle` satisfying the recursion clause `a = H u C`, $`C` being the set of second
+$`\langle u, a\rangle` satisfying the recursion clause $`a = H(u, C)`, $`C` being the set of second
 entries of the pairs of $`R` whose first entry belongs to $`u`, whose first entries have all their
 elements among the first entries. Over a transitive $`M` this property of $`R` is definable, and an
-approximation in $`M` consists of pairs $`\langle u, F u\rangle`. By `∈`-induction each $`y \in M`
-has an approximation in $`M` containing $`\langle y, F y\rangle`: the least approximations of the
-elements of $`y` are collected by Replacement, their union is an approximation by Union, and the
-pair $`\langle y, F y\rangle` is added to it. So `w = F y` holds exactly when some approximation in
-$`M` contains $`\langle y, w\rangle`.
+approximation in $`M` consists of pairs $`\langle u, F u\rangle`. By $`\in`-induction each
+$`y \in M` has an approximation in $`M` containing $`\langle y, F y\rangle`: the least
+approximations of the elements of $`y` are collected by Replacement, their union is an approximation
+by Union, and the pair $`\langle y, F y\rangle` is added to it. So $`w = F(y)` holds exactly when
+some approximation in $`M` contains $`\langle y, w\rangle`.
 
 ## Main declarations
 
 * {forward}`ZFSet.IsTransitive.apply_mem_of_recursion`: a transitive model of ZF is closed under a
-  function defined by `∈`-recursion from a definable step function under which it is closed.
+  function defined by $`\in`-recursion from a definable step function under which it is closed.
 * {forward}`ZFSet.IsTransitive.definable_eq_apply_of_recursion`: the graph of such a function is
   definable over the model.
 
@@ -59,15 +59,15 @@ variable {M : ZFSet.{u}} {F : ZFSet.{u} → ZFSet.{u}} {H : ZFSet.{u} → ZFSet.
   {α : Type*}
 
 /-- A set {lean}`R` _approximates_ {lean}`F` when each of its ordered pairs $`\langle u, a\rangle`
-has `a = F u`, and every element of such a first entry $`u` is itself the first entry of a pair of
+has $`a = F(u)`, and every element of such a first entry $`u` is itself the first entry of a pair of
 {lean}`R`. -/
 private def IsApprox (F : ZFSet.{u} → ZFSet.{u}) (R : ZFSet.{u}) : Prop :=
   ∀ u a, pair u a ∈ R → a = F u ∧ ∀ x ∈ u, ∃ b, pair x b ∈ R
 
 /-- The property of being an approximation, as {lean}`M` sees it, expressed through the step
 function {lean}`H`: every pair $`\langle u, a\rangle` of {lean}`R` with $`u, a \in M` has
-`a = H u C`, with $`C \in M` the set of second entries of the pairs of {lean}`R` whose first entry
-belongs to $`u`, and every element of $`u` is the first entry of such a pair. -/
+$`a = H(u, C)`, with $`C \in M` the set of second entries of the pairs of {lean}`R` whose first
+entry belongs to $`u`, and every element of $`u` is the first entry of such a pair. -/
 private def IsApproxIn (M : ZFSet.{u}) (H : ZFSet.{u} → ZFSet.{u} → ZFSet.{u}) (R : ZFSet.{u}) :
     Prop :=
   ∀ u a : M, pair (u : ZFSet.{u}) a ∈ R →
@@ -114,8 +114,8 @@ private theorem definable_isApproxIn (hM : M.IsTransitive)
     exact (definable_mem Set.univ _ _).ofPred_iff (Set.Definable.ofPred_exists
       ((definable_mem Set.univ _ _).inter (hM.definable_pair_mem Set.univ _ _ _)))
 
-/-- In a transitive set, the condition that an entry `v j` belongs to every approximation, as the
-set sees it, whose domain contains the entry `v i` is definable over the set. -/
+/-- In a transitive set, the condition that an entry $`v(j)` belongs to every approximation, as the
+set sees it, whose domain contains the entry $`v(i)` is definable over the set. -/
 private theorem definable_forall_isApproxIn_imp_mem (hM : M.IsTransitive)
     (hH : (Set.univ : Set M).Definable Language.set
       {v : Fin 3 → M | (v 2 : ZFSet.{u}) = H (v 0) (v 1)}) (i j : α) :
@@ -157,8 +157,8 @@ private theorem range_mem_of_isApprox {R y : ZFSet.{u}} (hRM : R ∈ M) (hyM : y
     (hM.sUnion_mem (hM.sUnion_mem hRM))
 
 /-- An element of {lean}`M` is an approximation of {lean}`F` exactly when {lean}`M` sees it as an
-approximation: the recursion clause `a = H u C` of a pair $`\langle u, a\rangle` then says
-`a = F u`, by `∈`-induction on $`u`. -/
+approximation: the recursion clause $`a = H(u, C)` of a pair $`\langle u, a\rangle` then says
+$`a = F(u)`, by $`\in`-induction on $`u`. -/
 private theorem isApproxIn_iff (hF : ∀ y, F y = H y (range fun z : y ↦ F z)) {R : ZFSet.{u}}
     (hRM : R ∈ M) : IsApproxIn M H R ↔ IsApprox F R := by
   have hpair {x b : ZFSet.{u}} (h : pair x b ∈ R) : x ∈ M ∧ b ∈ M :=
@@ -300,20 +300,20 @@ private theorem exists_isApprox {y : ZFSet.{u}} (hy : y ∈ M) :
       exact ⟨b, mem_insert_of_mem _ hb⟩
 
 include hHM in
-/-- *`∈`-recursion in a transitive model of ZF.* Let {lean}`F` be defined by `∈`-recursion from
-{lean}`H`: `F y = H y C`, with $`C` the set of values of {lean}`F` at the elements of {lean}`y`. If
-a transitive model {lean}`M` of ZF is closed under {lean}`H` and the graph of {lean}`H` is definable
-over {lean}`M`, then {lean}`M` is closed under {lean}`F`. -/
+/-- *$`\in`-recursion in a transitive model of ZF.* Let {lean}`F` be defined by $`\in`-recursion
+from {lean}`H`: $`F(y) = H(y, C)`, with $`C` the set of values of {lean}`F` at the elements of
+{lean}`y`. If a transitive model {lean}`M` of ZF is closed under {lean}`H` and the graph of
+{lean}`H` is definable over {lean}`M`, then {lean}`M` is closed under {lean}`F`. -/
 theorem IsTransitive.apply_mem_of_recursion {y : ZFSet.{u}} (hy : y ∈ M) : F y ∈ M := by
   obtain ⟨R, hRM, -, hyR⟩ := exists_isApprox hM hF hH hHM hy
   exact hM.mem_of_pair_mem_right (hM.mem_trans hyR hRM)
 
 include hHM in
-/-- *`∈`-recursion in a transitive model of ZF.* Let {lean}`F` be defined by `∈`-recursion from
-{lean}`H`: `F y = H y C`, with $`C` the set of values of {lean}`F` at the elements of $`y`. If a
-transitive model {lean}`M` of ZF is closed under {lean}`H` and the graph of {lean}`H` is definable
-over {lean}`M`, then the graph of {lean}`F` is definable over {lean}`M`: `w = F y` holds exactly
-when some approximation of {lean}`F` in {lean}`M` contains $`\langle y, w\rangle`. -/
+/-- *$`\in`-recursion in a transitive model of ZF.* Let {lean}`F` be defined by $`\in`-recursion
+from {lean}`H`: $`F(y) = H(y, C)`, with $`C` the set of values of {lean}`F` at the elements of $`y`.
+If a transitive model {lean}`M` of ZF is closed under {lean}`H` and the graph of {lean}`H` is
+definable over {lean}`M`, then the graph of {lean}`F` is definable over {lean}`M`: $`w = F(y)` holds
+exactly when some approximation of {lean}`F` in {lean}`M` contains $`\langle y, w\rangle`. -/
 theorem IsTransitive.definable_eq_apply_of_recursion :
     (Set.univ : Set M).Definable Language.set
       {v : Fin 2 → M | (v 1 : ZFSet.{u}) = F (v 0)} := by

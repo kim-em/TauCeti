@@ -9,54 +9,58 @@ public import Mathlib.Logic.Relation
 import TauCeti.ModelTheory.Term.Substitution
 public import TauCeti.ModelTheory.Term.Symbols
 import Mathlib.Data.Finset.Piecewise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Term rewriting and reduction orders
 
-A relation `r` on the terms `L.Term α` is read "`r s t`: `s` lies below `t`". This file defines
-the monotone relations (replacing an argument of a term by a term below it gives a term below the
-original), the relations with the subterm property (every argument of a term lies below the term)
-and the stable relations (preserved by every substitution `σ : α → L.Term α`). It describes how
-the subterm property interacts with variable occurrence. It defines the
-one-step rewrite relation `Rewrites R` of a set of rules `R`, where `R l r` stands for the rule
-`l → r`, and proves that a set of rules terminates exactly when its rules decrease in a
-well-founded, monotone and stable strict order.
+A relation $`r` on the terms $`\operatorname{Term}_L(\alpha)` is read "$`r(s, t)`: $`s` lies below
+$`t`". This file defines the monotone relations (replacing an argument of a term by a term below it
+gives a term below the original), the relations with the subterm property (every argument of a term
+lies below the term) and the stable relations (preserved by every substitution
+$`\sigma : \alpha \to \operatorname{Term}_L(\alpha)`). It describes how the subterm property
+interacts with variable occurrence. It defines the one-step rewrite relation
+{forward_lean (ns := TauCeti.HasSubtermProperty)}`Rewrites R` of a set of rules $`R`, where
+$`R(l, r)` stands for the rule $`l \to r`, and proves that a set of rules terminates exactly when
+its rules decrease in a well-founded, monotone and stable strict order.
 
 ## Main definitions
 
-* `TauCeti.IsMonotoneTermRel`: monotone relations on terms.
-* `TauCeti.HasSubtermProperty`: relations with the subterm property.
-* `TauCeti.IsStableTermRel`: relations preserved by substitution.
-* `TauCeti.Rewrites`: the one-step rewrite relation of a set of rules.
+* {forward}`TauCeti.IsMonotoneTermRel`: monotone relations on terms.
+* {forward}`TauCeti.HasSubtermProperty`: relations with the subterm property.
+* {forward}`TauCeti.IsStableTermRel`: relations preserved by substitution.
+* {forward}`TauCeti.Rewrites`: the one-step rewrite relation of a set of rules.
 
 ## Main statements
 
-* `TauCeti.hasSubtermProperty_varFinset_subset`: every variable in an argument occurs in
+* {forward}`TauCeti.hasSubtermProperty_varFinset_subset`: every variable in an argument occurs in
   the whole term.
-* `TauCeti.rel_var_of_mem_varFinset`: a variable lies below every term that properly
+* {forward}`TauCeti.rel_var_of_mem_varFinset`: a variable lies below every term that properly
   contains it if it lies below its immediate parents and comparisons from it pass from
   arguments to their parent.
-* `TauCeti.rel_var_iff_mem_varFinset_and_ne`: this characterizes comparisons from the
+* {forward}`TauCeti.rel_var_iff_mem_varFinset_and_ne`: this characterizes comparisons from the
   variable if they preserve its occurrence and exclude self-comparison.
-* `TauCeti.IsMonotoneTermRel.func_eq_or_rel`: in a transitive monotone relation, a
+* {forward}`TauCeti.IsMonotoneTermRel.func_eq_or_rel`: in a transitive monotone relation, a
   term whose arguments are equal to or below the arguments of a second term with the same head
   symbol is equal to or below the second term.
-* `TauCeti.IsMonotoneTermRel.transGen`,
-  `TauCeti.IsStableTermRel.transGen`: the transitive closure of a monotone or a
+* {forward}`TauCeti.IsMonotoneTermRel.transGen`,
+  {forward}`TauCeti.IsStableTermRel.transGen`: the transitive closure of a monotone or a
   stable relation is monotone or stable.
-* `TauCeti.isMonotoneTermRel_flip_rewrites`,
-  `TauCeti.isStableTermRel_flip_rewrites`: rewriting is monotone and stable.
-* `TauCeti.IsStableTermRel.varFinset_subset_of_rel`: in a stable strict order with the subterm
-  property, a term below another has no variable outside the other.
-* `TauCeti.Rewrites.varFinset_subset`,
-  `TauCeti.Rewrites.functionsIn_subset`:
+* {forward}`TauCeti.isMonotoneTermRel_flip_rewrites`,
+  {forward}`TauCeti.isStableTermRel_flip_rewrites`: rewriting is monotone and stable.
+* {forward}`TauCeti.IsStableTermRel.varFinset_subset_of_rel`: in a stable strict order with the
+  subterm property, a term below another has no variable outside the other.
+* {forward}`TauCeti.Rewrites.varFinset_subset`,
+  {forward}`TauCeti.Rewrites.functionsIn_subset`:
   when the right side of each rule has no variable outside its left side, a rewrite step creates
   no variable, and its result has only function symbols of the rewritten term or of a rule.
-* `TauCeti.Rewrites.rel`: a rewrite step decreases in every monotone and stable
+* {forward}`TauCeti.Rewrites.rel`: a rewrite step decreases in every monotone and stable
   relation in which the rules decrease.
-* `TauCeti.wellFounded_rewrites_of_wellFounded`: rules decreasing in a well-founded,
+* {forward}`TauCeti.wellFounded_rewrites_of_wellFounded`: rules decreasing in a well-founded,
   monotone and stable relation terminate, without requiring transitivity.
-* `TauCeti.wellFounded_rewrites_iff`: a set of rules terminates if and only if its
+* {forward}`TauCeti.wellFounded_rewrites_iff`: a set of rules terminates if and only if its
   rules decrease in some well-founded, monotone and stable strict order.
 
 ## References
@@ -64,7 +68,7 @@ well-founded, monotone and stable strict order.
 * J. H. Gallier, *What's so special about Kruskal's theorem and the ordinal Γ₀? A survey of some
   results in proof theory*, Annals of Pure and Applied Logic 53 (1991), 199-260: Definitions 11.7
   and 11.9, Lemma 11.10.
-* N. Dershowitz, *Termination of rewriting*, Journal of Symbolic Computation 3 (1987), 69-116:
+* N. Dershowitz, _Termination of rewriting_, Journal of Symbolic Computation 3 (1987), 69-116:
   Lemma 2, Theorem 5 and its Corollary, Theorem 6, Definition 9.
 -/
 
@@ -91,8 +95,8 @@ def HasSubtermProperty (r : L.Term α → L.Term α → Prop) : Prop :=
 def IsStableTermRel (r : L.Term α → L.Term α → Prop) : Prop :=
   ∀ (s t : L.Term α) (σ : α → L.Term α), r s t → r (s.subst σ) (t.subst σ)
 
-/-- The one-step rewrite relation of a set of rules `R` (`R l r` for the rule `l → r`): an
-instance of a rule by a substitution, applied at the root or inside one argument. -/
+/-- The one-step rewrite relation of a set of rules {lean}`R` ($`R(l, r)` for the rule $`l \to r`):
+an instance of a rule by a substitution, applied at the root or inside one argument. -/
 inductive Rewrites (R : L.Term α → L.Term α → Prop) : L.Term α → L.Term α → Prop
   | root {l r : L.Term α} (σ : α → L.Term α) : R l r → Rewrites R (l.subst σ) (r.subst σ)
   | arg {n : ℕ} (f : L.Functions n) (ts : Fin n → L.Term α) (i : Fin n) {t : L.Term α} :
@@ -100,17 +104,17 @@ inductive Rewrites (R : L.Term α → L.Term α → Prop) : L.Term α → L.Term
 
 variable {r : L.Term α → L.Term α → Prop} {R : L.Term α → L.Term α → Prop}
 
-/-- Unfolding lemma for `IsMonotoneTermRel`. -/
+/-- Unfolding lemma for {name}`IsMonotoneTermRel`. -/
 theorem isMonotoneTermRel_iff : IsMonotoneTermRel r ↔
     ∀ {n : ℕ} (f : L.Functions n) (ts : Fin n → L.Term α) (i : Fin n) (s : L.Term α),
       r s (ts i) → r (func f (Function.update ts i s)) (func f ts) := Iff.rfl
 
-/-- Unfolding lemma for `HasSubtermProperty`. -/
+/-- Unfolding lemma for {name}`HasSubtermProperty`. -/
 theorem hasSubtermProperty_iff : HasSubtermProperty r ↔
     ∀ {n : ℕ} (f : L.Functions n) (ts : Fin n → L.Term α) (i : Fin n), r (ts i) (func f ts) :=
   Iff.rfl
 
-/-- Unfolding lemma for `IsStableTermRel`. -/
+/-- Unfolding lemma for {name}`IsStableTermRel`. -/
 theorem isStableTermRel_iff : IsStableTermRel r ↔
     ∀ (s t : L.Term α) (σ : α → L.Term α), r s t → r (s.subst σ) (t.subst σ) := Iff.rfl
 
@@ -170,7 +174,7 @@ variable [DecidableEq α] {x : α} {t : L.Term α}
 
 include arg step
 
-/-- If `var x` lies below its immediate parents and comparisons from it pass from arguments
+/-- If {lean}`var x` lies below its immediate parents and comparisons from it pass from arguments
 to their parent, it lies below every term that properly contains it. -/
 theorem rel_var_of_mem_varFinset
     (hx : x ∈ t.varFinset) (hne : var x ≠ t) : r (var x) t := by
@@ -183,9 +187,9 @@ theorem rel_var_of_mem_varFinset
     · exact arg f ts i he
     · exact step f ts i (ih i hi he)
 
-/-- Suppose `var x` lies below its immediate parents and comparisons from it pass from
-arguments to their parent. If a comparison with `t` implies occurrence and `var x` does
-not lie below itself, it lies below `t` exactly when it occurs properly in `t`. -/
+/-- Suppose {lean}`var x` lies below its immediate parents and comparisons from it pass from
+arguments to their parent. If a comparison with {lean}`t` implies occurrence and {lean}`var x` does
+not lie below itself, it lies below {lean}`t` exactly when it occurs properly in {lean}`t`. -/
 theorem rel_var_iff_mem_varFinset_and_ne
     (hsub : r (var x) t → (var x : L.Term α).varFinset ⊆ t.varFinset)
     (hirr : ¬ r (var x) (var x)) : r (var x) t ↔ x ∈ t.varFinset ∧ var x ≠ t := by

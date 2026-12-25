@@ -7,34 +7,40 @@ module
 
 public import Mathlib.Analysis.Normed.Ring.Basic
 public import Mathlib.NumberTheory.ArithmeticFunction.LFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing formal Euler products coefficientwise
 
-Mathlib's `ArithmeticFunction.eulerProduct f` is the formal product of a family of arithmetic
-functions, and `ArithmeticFunction.tendsTo_eulerProduct_of_tendsTo` and
-`ArithmeticFunction.tendsTo_eulerProduct_ofPowerSeries` say that, at each coefficient, the finite
-partial products are eventually equal to it. This file turns that eventual equality into
+Mathlib's {name}`ArithmeticFunction.eulerProduct` of a family $`f` is the formal product of a family
+of arithmetic functions, and {name}`ArithmeticFunction.tendsTo_eulerProduct_of_tendsTo` and
+{name}`ArithmeticFunction.tendsTo_eulerProduct_ofPowerSeries` say that, at each coefficient, the
+finite partial products are eventually equal to it. This file turns that eventual equality into
 coefficientwise comparisons of Euler products, each obtained from the same comparison of the
 factors.
 
-* **Domination.** If every factor of `f` is bounded by the corresponding factor of a real family
-  `g`, up to a completely multiplicative weight `w`, then the Euler product of `f` is bounded by
-  the Euler product of `g`, up to the same weight. This bounds the coefficients of an
-  `L`-function by those of a simpler one; with `w n = √n` it is how the Hasse bound on local
-  factors gives the coefficient bound of the `L`-function of an elliptic curve.
-* **Ring homomorphisms.** A ring homomorphism carrying every factor of `f` to the corresponding
-  factor of `g` carries the Euler product of `f` to the Euler product of `g`.
+* *Domination.* If every factor of $`f` is bounded by the corresponding factor of a real family
+  $`g`, up to a completely multiplicative weight $`w`, then the Euler product of $`f` is bounded by
+  the Euler product of $`g`, up to the same weight. This bounds the coefficients of an
+  $`L`-function by those of a simpler one; with $`w n = \sqrt{n}` it is how the Hasse bound on local
+  factors gives the coefficient bound of the $`L`-function of an elliptic curve.
+* *Ring homomorphisms.* A ring homomorphism carrying every factor of $`f` to the corresponding
+  factor of $`g` carries the Euler product of $`f` to the Euler product of $`g`.
 
 The domination theorem takes eventual equality of partial products for both families. The mapping
 theorem only needs it for the source family: the mapped partial products already stabilize.
 
 ## Main results
 
-* `ArithmeticFunction.norm_prod_apply_le`, `ArithmeticFunction.norm_eulerProduct_apply_le`:
-  domination of finite and of formal Euler products.
-* `ArithmeticFunction.eulerProduct_eq_of_eventually_prod_eq`: identify a coefficientwise limit.
-* `RingHom.map_arithmeticFunction_eulerProduct_apply`: compatibility with a ring homomorphism.
+* {forward}`ArithmeticFunction.norm_prod_apply_le`,
+  {forward}`ArithmeticFunction.norm_eulerProduct_apply_le`: domination of finite and of formal Euler
+  products.
+* {forward}`ArithmeticFunction.eulerProduct_eq_of_eventually_prod_eq`: identify a coefficientwise
+  limit.
+* {forward}`RingHom.map_arithmeticFunction_eulerProduct_apply`: compatibility with a ring
+  homomorphism.
 -/
 
 public section
@@ -55,9 +61,9 @@ section Norm
 
 variable {R : Type*} [SeminormedCommRing R] [NormOneClass R]
 
-/-- **Domination of finite products.** If `‖f i n‖ ≤ w n * g i n` for every factor, where the
-weight `w` is completely multiplicative and `g` has real coefficients, then the same bound holds
-for the Dirichlet convolution of the factors over any finite set. -/
+/-- *Domination of finite products.* If {lean}`∀ i, ‖f i n‖ ≤ w n * g i n` for every factor, where
+the weight {lean}`w` is completely multiplicative and {lean}`g` has real coefficients, then the same
+bound holds for the Dirichlet convolution of the factors over any finite set. -/
 theorem norm_prod_apply_le {f : ι → ArithmeticFunction R} {g : ι → ArithmeticFunction ℝ}
     {w : ℕ → ℝ} (hw₁ : w 1 = 1) (hw : ∀ m n, w (m * n) = w m * w n)
     (hfg : ∀ i n, ‖f i n‖ ≤ w n * g i n) (s : Finset ι) (n : ℕ) :
@@ -81,11 +87,11 @@ theorem norm_prod_apply_le {f : ι → ArithmeticFunction R} {g : ι → Arithme
             ((norm_nonneg _).trans (hfg i x.1))
       _ = w x.1 * w x.2 * (g i x.1 * (∏ i ∈ s, g i) x.2) := by ring
 
-/-- **Domination of Euler products.** If `‖f i n‖ ≤ w n * g i n` for every factor, where the
-weight `w` is completely multiplicative and `g` has real coefficients, then
-`‖eulerProduct f n‖ ≤ w n * eulerProduct g n`. The hypotheses `hf` and `hg` say that the partial
-products of both families eventually compute their Euler products, as
-`ArithmeticFunction.tendsTo_eulerProduct_ofPowerSeries` provides for local factors. -/
+/-- *Domination of Euler products.* If {lean}`∀ i, ‖f i n‖ ≤ w n * g i n` for every factor, where
+the weight {lean}`w` is completely multiplicative and {lean}`g` has real coefficients, then
+{lean}`‖eulerProduct f n‖ ≤ w n * eulerProduct g n`. The hypotheses {lean}`hf` and {lean}`hg` say
+that the partial products of both families eventually compute their Euler products, as
+{name}`ArithmeticFunction.tendsTo_eulerProduct_ofPowerSeries` provides for local factors. -/
 theorem norm_eulerProduct_apply_le {f : ι → ArithmeticFunction R} {g : ι → ArithmeticFunction ℝ}
     {w : ℕ → ℝ} (hw₁ : w 1 = 1) (hw : ∀ m n, w (m * n) = w m * w n)
     (hfg : ∀ i n, ‖f i n‖ ≤ w n * g i n)
@@ -98,9 +104,9 @@ theorem norm_eulerProduct_apply_le {f : ι → ArithmeticFunction R} {g : ι →
 
 end Norm
 
-/-- If every coefficient of the finite partial products eventually equals that of `F`, then
-`F` is the formal Euler product. Coefficientwise stabilization determines the product without a
-topology on the coefficient semiring. -/
+/-- If every coefficient of the finite partial products eventually equals that of {lean}`F`, then
+{lean}`F` is the formal Euler product. Coefficientwise stabilization determines the product without
+a topology on the coefficient semiring. -/
 theorem eulerProduct_eq_of_eventually_prod_eq {R : Type*} [CommSemiring R]
     {f : ι → ArithmeticFunction R} {F : ArithmeticFunction R}
     (hf : ∀ n, ∀ᶠ s in atTop, (∏ i ∈ s, f i) n = F n) : eulerProduct f = F := by
@@ -127,8 +133,8 @@ open ArithmeticFunction
 
 variable {ι R S : Type*} [CommSemiring R] [CommSemiring S]
 
-/-- A ring homomorphism carrying every factor of `f` to the corresponding factor of `g` carries
-each coefficient of a finite product of the `f i` to that of the `g i`. -/
+/-- A ring homomorphism carrying every factor of {lean}`f` to the corresponding factor of {lean}`g`
+carries each coefficient of a finite product of the $`f(i)` to that of the $`g(i)`. -/
 theorem map_arithmeticFunction_prod_apply (φ : R →+* S)
     {f : ι → ArithmeticFunction R} {g : ι → ArithmeticFunction S}
     (hfg : ∀ i n, φ (f i n) = g i n) (s : Finset ι) (n : ℕ) :
@@ -141,9 +147,10 @@ theorem map_arithmeticFunction_prod_apply (φ : R →+* S)
   | insert i s hi ih =>
     simp only [Finset.prod_insert hi, ArithmeticFunction.mul_apply, map_sum, map_mul, hfg, ih]
 
-/-- **Euler products and ring homomorphisms.** A ring homomorphism carrying every factor of `f` to
-the corresponding factor of `g` carries each coefficient of `eulerProduct f` to that of
-`eulerProduct g`. Only the partial products of the source family need to be known to stabilize. -/
+/-- *Euler products and ring homomorphisms.* A ring homomorphism carrying every factor of {lean}`f`
+to the corresponding factor of {lean}`g` carries each coefficient of {lean}`eulerProduct f` to that
+of {lean}`eulerProduct g`. Only the partial products of the source family need to be known to
+stabilize. -/
 theorem map_arithmeticFunction_eulerProduct_apply (φ : R →+* S)
     {f : ι → ArithmeticFunction R} {g : ι → ArithmeticFunction S}
     (hfg : ∀ i n, φ (f i n) = g i n)

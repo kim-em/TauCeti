@@ -11,6 +11,8 @@ public import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Proper ideals of primitive binary quadratic forms
 
@@ -20,7 +22,7 @@ order itself. These invertible ideals define ideal classes in the form-ideal cor
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7, Theorem 7.7.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7, Theorem 7.7.
 -/
 
 public section

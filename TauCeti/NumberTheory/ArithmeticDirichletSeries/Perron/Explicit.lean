@@ -9,43 +9,51 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Perron.Formula
 public import TauCeti.Analysis.Asymptotics.BigOStar
 import TauCeti.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The explicit truncated Perron formula
 
-For an `L`-series `F(s) = ∑ aₙ n⁻ˢ` converging absolutely on the line `Re s = c > 0`, the
-truncated Perron integral `(2πi)⁻¹ ∫_{c-iT}^{c+iT} F(s) xˢ ds / s` approximates the summatory
-function `∑_{n ≤ x} aₙ`. This file gives the error with explicit constants, in the two forms
-of the explicit literature. They hold at every `x ≥ 0` (every `x > 0` for the form with a free
-cut-off), including an integer `x` carrying a nonzero coefficient, which the smoothed-step
-estimate `TauCeti.norm_truncatedPerron_LSeries_sub_sum_le` excludes.
+For an $`L`-series $`F(s) = \sum a_n n^{-s}` converging absolutely on the line
+$`\operatorname{Re} s = c > 0`, the truncated Perron integral
+$`(2\pi i)^{-1} \int_{c-iT}^{c+iT} F(s) x^s \, ds / s` approximates the summatory function
+$`\sum_{n \le x} a_n`. This file gives the error with explicit constants, in the two forms of the
+explicit literature. They hold at every $`x \ge 0` (every $`x > 0` for the form with a free
+cut-off), including an integer $`x` carrying a nonzero coefficient, which the smoothed-step estimate
+{name}`TauCeti.norm_truncatedPerron_LSeries_sub_sum_le` excludes.
 
-The input is a bound for the truncated Perron kernel `K(y) = TauCeti.truncatedPerronKernel y c T`
-against the right-continuous step `1_{y ≥ 1}`. Besides the smoothed-step estimate
-`|K(y) - 1_{y ≥ 1}| ≤ y ^ c / (π T |log y|)`, valid for `y ≠ 1`, the kernel is compared with
-`y ^ c` times its value `π⁻¹ arctan (T / c)` at `y = 1`, to within `T |log y| y ^ c / π`; this
-uses `|e^{iθ} - 1| ≤ |θ|` on the line of integration. Switching between the two estimates at
-`T |log y| = θ'`, where `θ' = 2 / (√(π ^ 2 + 4) + π)` is the positive root of `θ ^ 2 + π θ = 1`,
-gives the uniform bound `|K(y) - 1_{y ≥ 1}| ≤ y ^ c / (π max(θ', T |log y|))`. Weighting it by
-`|aₙ|` at `y = x / n` and summing gives the explicit formula.
+The input is a bound for the truncated Perron kernel $`K(y)` =
+{forward_lean (ns := TauCeti)}`TauCeti.truncatedPerronKernel y c T` against the right-continuous
+step $`1_{y \ge 1}`. Besides the smoothed-step estimate
+$`|K(y) - 1_{y \ge 1}| \le y^c / (\pi T |\log y|)`, valid for $`y \ne 1`, the kernel is compared
+with $`y^c` times its value $`\pi^{-1} \arctan(T / c)` at $`y = 1`, to within
+$`T |\log y| y^c / \pi`; this uses $`|e^{i\theta} - 1| \le |\theta|` on the line of integration.
+Switching between the two estimates at $`T |\log y| = \theta'`, where
+$`\theta' = 2 / (\sqrt{\pi^2 + 4} + \pi)` is the positive root of $`\theta^2 + \pi \theta = 1`,
+gives the uniform bound $`|K(y) - 1_{y \ge 1}| \le y^c / (\pi \max(\theta', T |\log y|))`. Weighting
+it by $`|a_n|` at $`y = x / n` and summing gives the explicit formula.
 
 ## Main results
 
-* `TauCeti.perronKernelCutoff`: the constant `θ'`, with `θ' ^ 2 + π θ' = 1`.
-* `TauCeti.norm_truncatedPerronKernel_sub_rpow_mul_arctan_le`: the comparison of the kernel with
-  `y ^ c` times its endpoint value.
-* `TauCeti.norm_truncatedPerronKernel_sub_ite_le`: the uniform bound for the kernel against the
-  step `1_{y ≥ 1}` (Cully-Hugill and Johnston, Lemma 2.2).
-* `TauCeti.bigOStar_sum_truncatedPerron_LSeries`: the explicit Perron formula with the error
-  `∑ₙ (|aₙ| / n ^ c) x ^ c / (π max(θ', T |log (x / n)|))`.
-* `TauCeti.bigOStar_sum_truncatedPerron_LSeries_integral_Ioi`: Ramaré's form, with the error
-  `∫_{1/T}^∞ ∑_{|log (x / n)| ≤ u} (|aₙ| / n ^ c) 2 x ^ c du / (T u²)` (Ramaré, Theorem 7.1).
-* `TauCeti.bigOStar_sum_truncatedPerron_LSeries_cutoff`: the form with a free cut-off `L > 0`
-  (Cully-Hugill and Johnston, Theorem 2.1).
+* {forward}`TauCeti.perronKernelCutoff`: the constant $`\theta'`, with
+  $`\theta'^2 + \pi \theta' = 1`.
+* {forward}`TauCeti.norm_truncatedPerronKernel_sub_rpow_mul_arctan_le`: the comparison of the kernel
+  with $`y^c` times its endpoint value.
+* {forward}`TauCeti.norm_truncatedPerronKernel_sub_ite_le`: the uniform bound for the kernel against
+  the step $`1_{y \ge 1}` (Cully-Hugill and Johnston, Lemma 2.2).
+* {forward}`TauCeti.bigOStar_sum_truncatedPerron_LSeries`: the explicit Perron formula with the
+  error $`\sum_n (|a_n| / n^c) x^c / (\pi \max(\theta', T |\log (x / n)|))`.
+* {forward}`TauCeti.bigOStar_sum_truncatedPerron_LSeries_integral_Ioi`: Ramaré's form, with the
+  error $`\int_{1/T}^{\infty} \sum_{|\log (x / n)| \le u} (|a_n| / n^c) 2 x^c du / (T u^2)` (Ramaré,
+  Theorem 7.1).
+* {forward}`TauCeti.bigOStar_sum_truncatedPerron_LSeries_cutoff`: the form with a free cut-off
+  $`L > 0` (Cully-Hugill and Johnston, Theorem 2.1).
 
 ## References
 
-* O. Ramaré, *Eigenvalues in the large sieve inequality*, Funct. Approx. Comment. Math. 37
+* O. Ramaré, _Eigenvalues in the large sieve inequality_, Funct. Approx. Comment. Math. 37
   (2007), Theorem 7.1.
 * M. Cully-Hugill and D. R. Johnston, *On the error term in the explicit formula of Riemann–von
   Mangoldt*, arXiv:2111.10001, Lemma 2.2 and Theorem 2.1.
@@ -61,23 +69,23 @@ open scoped Real
 
 /-! ### The cut-off -/
 
-/-- The cut-off `θ' = 2 / (√(π ^ 2 + 4) + π) = 0.29130…` of Cully-Hugill and Johnston, the
-positive root of `θ ^ 2 + π θ = 1`. The truncated Perron kernel at a ratio `y` is estimated
-through its endpoint value when `T |log y| < θ'` and through the smoothed-step bound otherwise;
-the two estimates agree at `T |log y| = θ'`. -/
+/-- The cut-off $`\theta' = 2 / (\sqrt{\pi^2 + 4} + \pi) = 0.29130\ldots` of Cully-Hugill and
+Johnston, the positive root of $`\theta^2 + \pi \theta = 1`. The truncated Perron kernel at a ratio
+$`y` is estimated through its endpoint value when $`T |\log y| < \theta'` and through the
+smoothed-step bound otherwise; the two estimates agree at $`T |\log y| = \theta'`. -/
 noncomputable def perronKernelCutoff : ℝ :=
   2 / (√(π ^ 2 + 4) + π)
 
-/-- Defining equation of `TauCeti.perronKernelCutoff`. -/
+/-- Defining equation of {name}`TauCeti.perronKernelCutoff`. -/
 theorem perronKernelCutoff_def : perronKernelCutoff = 2 / (√(π ^ 2 + 4) + π) :=
   (rfl)
 
-/-- `θ'` is positive. -/
+/-- $`\theta'` is positive. -/
 theorem perronKernelCutoff_pos : 0 < perronKernelCutoff := by
   rw [perronKernelCutoff_def]
   positivity
 
-/-- `θ'` is a root of `θ ^ 2 + π θ = 1`. -/
+/-- $`\theta'` is a root of $`\theta^2 + \pi \theta = 1`. -/
 theorem perronKernelCutoff_sq_add_pi_mul :
     perronKernelCutoff ^ 2 + π * perronKernelCutoff = 1 := by
   have hs : √(π ^ 2 + 4) ^ 2 = π ^ 2 + 4 := Real.sq_sqrt (by positivity)
@@ -87,8 +95,9 @@ theorem perronKernelCutoff_sq_add_pi_mul :
 
 /-! ### The truncated Perron kernel -/
 
-/-- On the line `Re s = c`, the Perron integrand at a positive ratio `y` differs from `y ^ c`
-times its value at `y = 1` by at most `y ^ c |log y|`, uniformly in the height. -/
+/-- On the line $`\operatorname{Re} s = c`, the Perron integrand at a positive ratio {lean}`y`
+differs from $`y^c` times its value at $`y = 1` by at most $`y^c |\log y|`, uniformly in the height.
+-/
 private theorem norm_perronIntegrand_sub_rpow_mul_le {y c : ℝ} (hy : 0 < y) (t : ℝ) :
     ‖perronIntegrand y c t - ((y ^ c : ℝ) : ℂ) * perronIntegrand 1 c t‖ ≤
       y ^ c * |Real.log y| := by
@@ -116,9 +125,9 @@ private theorem norm_perronIntegrand_sub_rpow_mul_le {y c : ℝ} (hy : 0 < y) (t
     _ ≤ y ^ c * (‖(c : ℂ) + t * I‖ * |Real.log y|) := by gcongr
     _ = y ^ c * |Real.log y| * ‖(c : ℂ) + t * I‖ := by ring
 
-/-- **The truncated Perron kernel against its endpoint value** (Cully-Hugill and Johnston,
-Lemma 2.2, second bound). At a ratio `y ≥ 0` the kernel of height `T ≥ 0` differs from
-`y ^ c` times its value `π⁻¹ arctan (T / c)` at `y = 1` by at most `T |log y| y ^ c / π`. -/
+/-- *The truncated Perron kernel against its endpoint value* (Cully-Hugill and Johnston,
+Lemma 2.2, second bound). At a ratio $`y \ge 0` the kernel of height $`T \ge 0` differs from
+$`y^c` times its value $`\pi^{-1} \arctan(T / c)` at $`y = 1` by at most $`T |\log y| y^c / \pi`. -/
 theorem norm_truncatedPerronKernel_sub_rpow_mul_arctan_le {y c T : ℝ} (hy : 0 ≤ y) (hc : c ≠ 0)
     (hT : 0 ≤ T) :
     ‖truncatedPerronKernel y c T - ((y ^ c * (π⁻¹ * Real.arctan (T / c)) : ℝ) : ℂ)‖ ≤
@@ -143,7 +152,7 @@ theorem norm_truncatedPerronKernel_sub_rpow_mul_arctan_le {y c T : ℝ} (hy : 0 
     _ = T * |Real.log y| * y ^ c / π := by
       field_simp
 
-/-- The real number `y ^ c π⁻¹ arctan (T / c)` lies within `y ^ c` of the step `1_{y ≥ 1}`. -/
+/-- The real number $`y^c \pi^{-1} \arctan(T / c)` lies within $`y^c` of the step $`1_{y \ge 1}`. -/
 private theorem norm_rpow_mul_arctan_sub_ite_le {y c T : ℝ} (hy : 0 ≤ y) (hc : 0 ≤ c)
     (hT : 0 ≤ T) :
     ‖((y ^ c * (π⁻¹ * Real.arctan (T / c)) : ℝ) : ℂ) - (if 1 ≤ y then 1 else 0)‖ ≤ y ^ c := by
@@ -160,11 +169,11 @@ private theorem norm_rpow_mul_arctan_sub_ite_le {y c T : ℝ} (hy : 0 ≤ y) (hc
   · rw [sub_zero, norm_real, Real.norm_of_nonneg (by positivity)]
     nlinarith
 
-/-- **The truncated Perron kernel against the step `1_{y ≥ 1}`** (Cully-Hugill and Johnston,
-Lemma 2.2). For `y ≥ 0`, `c > 0` and `T ≥ 0`,
-`|K(y) - 1_{y ≥ 1}| ≤ y ^ c / (π max(θ', T |log y|))`, where `K` is the truncated Perron kernel
-and `θ'` is `TauCeti.perronKernelCutoff`. Unlike the smoothed-step bound
-`TauCeti.norm_truncatedPerronKernel_sub_step_le`, it also holds at `y = 1`. -/
+/-- *The truncated Perron kernel against the step $`1_{y \ge 1}`* (Cully-Hugill and Johnston, Lemma
+2.2). For $`y \ge 0`, $`c > 0` and $`T \ge 0`,
+$`|K(y) - 1_{y \ge 1}| \le y^c / (\pi \max(\theta', T |\log y|))`, where $`K` is the truncated
+Perron kernel and $`\theta'` is {name}`TauCeti.perronKernelCutoff`. Unlike the smoothed-step bound
+{name}`TauCeti.norm_truncatedPerronKernel_sub_step_le`, it also holds at $`y = 1`. -/
 theorem norm_truncatedPerronKernel_sub_ite_le {y c T : ℝ} (hy : 0 ≤ y) (hc : 0 < c)
     (hT : 0 ≤ T) :
     ‖truncatedPerronKernel y c T - (if 1 ≤ y then 1 else 0)‖ ≤
@@ -201,8 +210,8 @@ theorem norm_truncatedPerronKernel_sub_ite_le {y c T : ℝ} (hy : 0 ≤ y) (hc :
 
 /-! ### The explicit Perron formula -/
 
-/-- At each index the step and the kernel, weighted by `f n`, differ by at most
-`|f n| / n ^ c` times `x ^ c / (π max(θ', T |log (x / n)|))`. The index `0` contributes
+/-- At each index the step and the kernel, weighted by {lean}`f n`, differ by at most
+$`|f n| / n^c` times $`x^c / (\pi \max(\theta', T |\log (x / n)|))`. The index $`0` contributes
 nothing on either side. -/
 private theorem norm_mul_ite_sub_mul_truncatedPerronKernel_le {f : ℕ → ℂ} {x c T : ℝ}
     (hx : 0 ≤ x) (hc : 0 < c) (hT : 0 ≤ T) (n : ℕ) :
@@ -222,8 +231,8 @@ private theorem norm_mul_ite_sub_mul_truncatedPerronKernel_le {f : ℕ → ℂ} 
         rw [Real.div_rpow hx hcast.le]
         ring
 
-/-- The error series of `TauCeti.bigOStar_sum_truncatedPerron_LSeries` converges: its terms are
-at most `(|f n| / n ^ c) x ^ c / (π θ')`. -/
+/-- The error series of {forward}`TauCeti.bigOStar_sum_truncatedPerron_LSeries` converges: its terms
+are at most $`(|f n| / n^c) x^c / (\pi \theta')`. -/
 private theorem summable_perronError {f : ℕ → ℂ} {c : ℝ} (h : LSeriesSummable f c) (x T : ℝ) :
     Summable fun n : ℕ ↦ ‖LSeries.term f c n‖ *
       (x ^ c / (π * max perronKernelCutoff (T * |Real.log (x / n)|))) := by
@@ -236,13 +245,13 @@ private theorem summable_perronError {f : ℕ → ℂ} {c : ℝ} (h : LSeriesSum
   gcongr
   exact le_max_left _ _
 
-/-- **The explicit truncated Perron formula.** Let the `L`-series of `f` converge absolutely on
-the line `Re s = c > 0`, and let `x ≥ 0` and `T ≥ 0`. Then
-`∑_{n ≤ x} f n = (2πi)⁻¹ ∫_{c-iT}^{c+iT} L(f, s) xˢ ds / s + O*(E)` with
-`E = ∑ₙ (|f n| / n ^ c) x ^ c / (π max(θ', T |log (x / n)|))`, where `θ'` is
-`TauCeti.perronKernelCutoff`; the term of index `n` is `‖LSeries.term f c n‖` times the bound
-`TauCeti.norm_truncatedPerronKernel_sub_ite_le` at `y = x / n`. A natural number `x` enters the
-sum with full weight, and its term in `E` is finite. -/
+/-- *The explicit truncated Perron formula.* Let the $`L`-series of {lean}`f` converge absolutely on
+the line $`\operatorname{Re} s = c > 0`, and let $`x \ge 0` and $`T \ge 0`. Then
+$`\sum_{n \le x} f(n) = (2\pi i)^{-1} \int_{c-iT}^{c+iT} L(f, s) x^s \, ds / s + O^*(E)` with
+$`E = \sum_n (|f(n)| / n^c) x^c / (\pi \max(\theta', T |\log (x / n)|))`, where $`\theta'` is
+{name}`TauCeti.perronKernelCutoff`; the term of index $`n` is {forward_lean}`‖LSeries.term f c n‖`
+times the bound {name}`TauCeti.norm_truncatedPerronKernel_sub_ite_le` at $`y = x / n`. A natural
+number {lean}`x` enters the sum with full weight, and its term in $`E` is finite. -/
 theorem bigOStar_sum_truncatedPerron_LSeries {f : ℕ → ℂ} {x c T : ℝ} (hx : 0 ≤ x) (hc : 0 < c)
     (hT : 0 ≤ T) (h : LSeriesSummable f c) :
     BigOStar (∑ n ∈ Finset.Icc 1 ⌊x⌋₊, f n)
@@ -277,7 +286,8 @@ theorem bigOStar_sum_truncatedPerron_LSeries {f : ℕ → ℂ} {x c T : ℝ} (hx
   exact (norm_tsum_le_tsum_norm hDnorm).trans (hDnorm.tsum_le_tsum hstep herr)
 
 /-- The weight of the explicit Perron formula is at most that of Ramaré's form:
-`X / (π max(θ', T ℓ)) ≤ (2 X / T) (max(T⁻¹, ℓ))⁻¹`, because `2 π θ' ≥ 1`. -/
+$`X / (\pi \max(\theta', T \mathcal{l})) \le (2 X / T) (\max(T^{-1}, \mathcal{l}))^{-1}`, because
+$`2 \pi \theta' \ge 1`. -/
 private theorem div_pi_mul_max_perronKernelCutoff_le {X T ℓ : ℝ} (hX : 0 ≤ X) (hT : 0 < T) :
     X / (π * max perronKernelCutoff (T * ℓ)) ≤ 2 * X / T * (max T⁻¹ ℓ)⁻¹ := by
   have hθ := perronKernelCutoff_pos
@@ -295,11 +305,12 @@ private theorem div_pi_mul_max_perronKernelCutoff_le {X T ℓ : ℝ} (hX : 0 ≤
     _ ≤ 2 * X / (T * max T⁻¹ ℓ) := by gcongr
     _ = 2 * X / T * (max T⁻¹ ℓ)⁻¹ := by ring
 
-/-- **Ramaré's explicit truncated Perron formula** (Ramaré, Theorem 7.1). Let the `L`-series of
-`f` converge absolutely on the line `Re s = c > 0`, and let `x ≥ 0` and `T > 0`. Then
-`∑_{n ≤ x} f n = (2πi)⁻¹ ∫_{c-iT}^{c+iT} L(f, s) xˢ ds / s + O*(E)` with
-`E = ∫_{1/T}^∞ ∑_{|log (x / n)| ≤ u} (|f n| / n ^ c) 2 x ^ c du / (T u²)`; here
-`‖LSeries.term f c n‖` is `|f n| / n ^ c`, and is `0` at `n = 0`. -/
+/-- *Ramaré's explicit truncated Perron formula* (Ramaré, Theorem 7.1). Let the $`L`-series of
+{lean}`f` converge absolutely on the line $`\operatorname{Re} s = c > 0`, and let $`x \ge 0` and
+$`T > 0`. Then
+$`\sum_{n \le x} f(n) = (2\pi i)^{-1} \int_{c-iT}^{c+iT} L(f, s) x^s \, ds / s + O^*(E)` with
+$`E = \int_{1/T}^{\infty} \sum_{|\log (x / n)| \le u} (|f n| / n^c) 2 x^c du / (T u^2)`; here
+{forward_lean}`‖LSeries.term f c n‖` is $`|f n| / n^c`, and is $`0` at $`n = 0`. -/
 theorem bigOStar_sum_truncatedPerron_LSeries_integral_Ioi {f : ℕ → ℂ} {x c T : ℝ} (hx : 0 ≤ x)
     (hc : 0 < c) (hT : 0 < T) (h : LSeriesSummable f c) :
     BigOStar (∑ n ∈ Finset.Icc 1 ⌊x⌋₊, f n)
@@ -351,9 +362,9 @@ theorem bigOStar_sum_truncatedPerron_LSeries_integral_Ioi {f : ℕ → ℂ} {x c
   gcongr
   exact div_pi_mul_max_perronKernelCutoff_le hxc hT
 
-/-- The integrand of the cut-off form of the explicit Perron formula is integrable on `(a, L]`
-for `a > 0`: it is the restriction to `u ≥ |log (x / n)|` of the continuous function
-`|f n| e^{c u} / u²`. -/
+/-- The integrand of the cut-off form of the explicit Perron formula is integrable on $`(a, L]`
+for $`a > 0`: it is the restriction to $`u \ge |\log (x / n)|` of the continuous function
+$`|f n| e^{c u} / u^2`. -/
 private theorem integrableOn_Ioc_ite_norm_mul_exp_div_sq {f : ℕ → ℂ} {x c a L : ℝ} (ha : 0 < a)
     (n : ℕ) :
     IntegrableOn (fun u : ℝ ↦ if 0 < n ∧ |Real.log (x / n)| ≤ u then
@@ -369,8 +380,8 @@ private theorem integrableOn_Ioc_ite_norm_mul_exp_div_sq {f : ℕ → ℂ} {x c 
     simp [indicator_apply, hn]
   · simp [hn]
 
-/-- Beyond `n = ⌊x e^L⌋₊` the integrand of the cut-off form vanishes on `u ≤ L`: there
-`|log (x / n)| > L`. -/
+/-- Beyond $`n = \lfloor x e^L\rfloor_+` the integrand of the cut-off form vanishes on $`u \le L`:
+there $`|\log (x / n)| > L`. -/
 private theorem ite_norm_mul_exp_div_sq_eq_zero {f : ℕ → ℂ} {x c L u : ℝ} (hx : 0 < x)
     {n : ℕ} (hn : ⌊x * Real.exp L⌋₊ < n) (hu : u ≤ L) :
     (if 0 < n ∧ |Real.log (x / n)| ≤ u then ‖f n‖ * Real.exp (c * u) / u ^ 2 else 0) = 0 := by
@@ -383,8 +394,8 @@ private theorem ite_norm_mul_exp_div_sq_eq_zero {f : ℕ → ℂ} {x c L u : ℝ
     exact hlt
   linarith [neg_abs_le (Real.log (x / n)), hlog]
 
-/-- Lower bound for the integral of the cut-off form at an index `n > 0`: on `(p, L]`, where
-`u ≥ p ≥ |log (x / n)|`, the integrand is at least `|f n| (x / n) ^ c u⁻²`. -/
+/-- Lower bound for the integral of the cut-off form at an index $`n > 0`: on $`(p, L]`, where
+$`u \ge p \ge |\log (x / n)|`, the integrand is at least $`|f n| (x / n)^c u^{-2}`. -/
 private theorem mul_sub_le_integral_Ioc_ite_norm_mul_exp_div_sq {f : ℕ → ℂ} {x c a p L : ℝ}
     {n : ℕ} (hn : 0 < n) (hx : 0 < x) (hc : 0 ≤ c) (ha : 0 < a) (hap : a ≤ p)
     (hℓp : |Real.log (x / n)| ≤ p) (hpL : p ≤ L) :
@@ -412,8 +423,8 @@ private theorem mul_sub_le_integral_Ioc_ite_norm_mul_exp_div_sq {f : ℕ → ℂ
   · exact le_rfl
 
 /-- At each index the weight of the explicit Perron formula is at most that of the cut-off form:
-when `max(θ', T |log (x / n)|) < T L`, the integral over `u` recovers the difference between the
-two. -/
+when $`\max(\theta', T |\log (x / n)|) < T L`, the integral over $`u` recovers the difference
+between the two. -/
 private theorem perronError_le_cutoff {f : ℕ → ℂ} {x c T L : ℝ} (hx : 0 < x) (hc : 0 < c)
     (hT : 0 < T) (hL : 0 < L) (n : ℕ) :
     ‖LSeries.term f c n‖ * (x ^ c / (π * max perronKernelCutoff (T * |Real.log (x / n)|))) ≤
@@ -459,15 +470,16 @@ private theorem perronError_le_cutoff {f : ℕ → ℂ} {x c T L : ℝ} (hx : 0 
           ring
       _ ≤ _ := by gcongr
 
-/-- **The explicit truncated Perron formula with a free cut-off** (Cully-Hugill and Johnston,
-Theorem 2.1). Let the `L`-series of `f` converge absolutely on the line `Re s = c > 0`, and let
-`x > 0`, `T > 0` and `L > 0`. Then
-`∑_{n ≤ x} f n = (2πi)⁻¹ ∫_{c-iT}^{c+iT} L(f, s) xˢ ds / s + O*(E)` with
-`E = (x ^ c / (π L T)) ∑ₙ |f n| / n ^ c + (π T)⁻¹ ∫_{θ'/T}^{L} S(u) du / u²` and
-`S(u) = ∑_{|log (x / n)| ≤ u} |f n| e^{c u}`, where `θ'` is `TauCeti.perronKernelCutoff` and
-`‖LSeries.term f c n‖` is `|f n| / n ^ c`. The integral is over `(θ'/T, L]`, so that it vanishes
-when `L ≤ θ'/T`; the source assumes `L ≥ θ'/T`. The hypothesis `x > 0` keeps the window
-`|log (x / n)| ≤ u` finite: at `x = 0` it would admit every `n > 0`. -/
+/-- *The explicit truncated Perron formula with a free cut-off* (Cully-Hugill and Johnston, Theorem
+2.1). Let the {lean}`L`-series of {lean}`f` converge absolutely on the line
+$`\operatorname{Re} s = c > 0`, and let $`x > 0`, $`T > 0` and $`L > 0`. Then
+$`\sum_{n \le x} f(n) = (2\pi i)^{-1} \int_{c-iT}^{c+iT} L(f, s) x^s \, ds / s + O^*(E)` with
+$`E = (x^c / (\pi L T)) \sum_n |f(n)| / n^c + (\pi T)^{-1} \int_{\theta'/T}^{L} S(u) \, du / u^2`
+and $`S(u) = \sum_{|\log (x / n)| \le u} |f n| e^{c u}`, where $`\theta'` is
+{name}`TauCeti.perronKernelCutoff` and {forward_lean}`‖LSeries.term f c n‖` is $`|f n| / n^c`. The
+integral is over $`(\theta'/T, L]`, so that it vanishes when $`L \le \theta'/T`; the source assumes
+$`L \ge \theta'/T`. The hypothesis $`x > 0` keeps the window $`|\log (x / n)| \le u` finite: at
+$`x = 0` it would admit every $`n > 0`. -/
 theorem bigOStar_sum_truncatedPerron_LSeries_cutoff {f : ℕ → ℂ} {x c T L : ℝ} (hx : 0 < x)
     (hc : 0 < c) (hT : 0 < T) (hL : 0 < L) (h : LSeriesSummable f c) :
     BigOStar (∑ n ∈ Finset.Icc 1 ⌊x⌋₊, f n)

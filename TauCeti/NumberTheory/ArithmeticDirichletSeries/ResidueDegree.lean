@@ -11,68 +11,81 @@ public import Mathlib.NumberTheory.NumberField.DirichletDensity
 public import TauCeti.Analysis.PSeries
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Counting
 public import TauCeti.NumberTheory.NumberField.ResidueDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The primes of residue degree above one are negligible
 
-A height-one prime `𝔭` of `𝓞 K` lies over a unique rational prime `p`, and its absolute norm is
-`p ^ f` for `f` the residue degree `Ideal.inertiaDeg 𝔭.asIdeal ℤ`.  This file bounds the
-contribution of the primes with `f ≥ 2`, the set `TauCeti.higherDegreePrimes K`: they number
-`O(√x)` up to norm `x`, hence also `o(x / log x)`, and their Dirichlet series `∑ N(𝔭) ^ (-s)`
-converges for every `s > 1/2`, with a bound that is uniform on `s ≥ 1`.
+A height-one prime $`\mathfrak{p}` of $`\mathcal{O} K` lies over a unique rational prime $`p`, and
+its absolute norm is $`p^f` for $`f` the residue degree
+$`\operatorname{inertiaDeg}(\mathfrak{p}, \mathbb{Z})`, that is {name}`Ideal.inertiaDeg` of
+$`\mathfrak{p}` over $`\mathbb{Z}`. This file bounds the contribution of the primes with $`f \ge 2`,
+the set {forward}`TauCeti.higherDegreePrimes` $`K`: they number $`O(\sqrt{x})` up to norm $`x`,
+hence also $`o(x / \log x)`, and their Dirichlet series $`\sum N(\mathfrak{p})^{-s}` converges for
+every $`s > 1/2`, with a bound that is uniform on $`s \ge 1`.
 
 Two elementary inputs carry the whole argument.
 
-* A prime with `f ≥ 2` has `N(𝔭) = p ^ f ≥ p ^ 2`, so it is *not* determined by a rational prime
-  of size `N(𝔭)` but by one of size at most `√(N(𝔭))`.
-* At most `[K : ℚ]` height-one primes lie over one rational prime, by the fundamental identity
-  `∑ e f = [K : ℚ]`; this is the already available
-  `TauCeti.card_filter_rationalPrimeBelow_le_finrank`, itself resting on
-  `TauCeti.NumberField.card_primesOverFinset_le_finrank`.
+* A prime with $`f \ge 2` has $`N(\mathfrak{p}) = p^f \ge p^2`, so it is _not_ determined by a
+  rational prime of size $`N(\mathfrak{p})` but by one of size at most $`\sqrt{N(\mathfrak{p})}`.
+* At most $`[K : \mathbb{Q}]` height-one primes lie over one rational prime, by the fundamental
+  identity $`\sum e f = [K : \mathbb{Q}]`; this is the already available
+  {name}`TauCeti.card_filter_rationalPrimeBelow_le_finrank`, itself resting on
+  {name}`TauCeti.NumberField.card_primesOverFinset_le_finrank`.
 
-Together these compare any finite sum over the degree-above-one primes with `[K : ℚ]` times a sum
-over the rational primes with the exponent doubled, which is
-`TauCeti.sum_absNorm_rpow_higherDegreePrimes_le_finrank_mul_tsum` below.  Counting gives the
-`O(√x)` bound, and summing `m ^ (-2s)` gives convergence for every `s > 1/2` together with a
-bound on the partial Dirichlet series that is *uniform* on `s ≥ 1`.
+Together these compare any finite sum over the degree-above-one primes with $`[K : \mathbb{Q}]`
+times a sum over the rational primes with the exponent doubled, which is
+{forward}`TauCeti.sum_absNorm_rpow_higherDegreePrimes_le_finrank_mul_tsum` below. Counting gives the
+$`O(\sqrt{x})` bound, and summing $`m^{-2s}` gives convergence for every $`s > 1/2` together with a
+bound on the partial Dirichlet series that is _uniform_ on $`s \ge 1`.
 
 ## Main results
 
-* `TauCeti.primeCount_higherDegreePrimes_le`: the explicit count
-  `π_K(x; f ≥ 2) ≤ [K : ℚ] · √x`, with `TauCeti.primeCount_higherDegreePrimes_isBigO` and
-  `TauCeti.primeCount_higherDegreePrimes_isLittleO` its `O(√x)` and `o(x / log x)` forms.
-* `TauCeti.summable_absNorm_rpow_higherDegreePrimes`: `∑ N(𝔭) ^ (-s)` over the degree-above-one
-  primes converges for every `s > 1/2`, in particular at `s = 1`.
-* `TauCeti.primeTheta_higherDegreePrimes_isLittleO`: those primes carry weight `o(x)` in `ϑ_K`.
-* `TauCeti.primeIdealZetaSum_higherDegreePrimes_le`: that sum, in Mathlib's
-  `NumberField.Set.primeIdealZetaSum` vocabulary, is at most `2 [K : ℚ]` for every `s ≥ 1`.
-* `TauCeti.sum_absNorm_rpow_le_finrank_mul_tsum` and
-  `TauCeti.tsum_absNorm_rpow_le_finrank_mul_tsum`: the same fibring over *all* height-one primes,
-  in finite and infinite form, for every `s > 1`.
-* `TauCeti.sum_absNorm_rpow_neg_two_le` and `TauCeti.tsum_absNorm_rpow_neg_two_le`: at `s = 2`
-  the explicit `∑_𝔭 N(𝔭) ^ (-2) ≤ [K : ℚ]`, in finite and infinite form.
+* {forward}`TauCeti.primeCount_higherDegreePrimes_le`: the explicit count
+  $`\pi_K(x; f \ge 2) \le [K : \mathbb{Q}] \cdot \sqrt{x}`, with
+  {forward}`TauCeti.primeCount_higherDegreePrimes_isBigO` and
+  {forward}`TauCeti.primeCount_higherDegreePrimes_isLittleO` its $`O(\sqrt{x})` and $`o(x / \log x)`
+  forms.
+* {forward}`TauCeti.summable_absNorm_rpow_higherDegreePrimes`: $`\sum N(\mathfrak{p})^{-s}` over the
+  degree-above-one primes converges for every $`s > 1/2`, in particular at $`s = 1`.
+* {forward}`TauCeti.primeTheta_higherDegreePrimes_isLittleO`: those primes carry weight $`o(x)` in
+  $`\vartheta_K`.
+* {forward}`TauCeti.primeIdealZetaSum_higherDegreePrimes_le`: that sum, in Mathlib's
+  {name}`NumberField.Set.primeIdealZetaSum` vocabulary, is at most $`2 [K : \mathbb{Q}]` for every
+  $`s \ge 1`.
+* {forward}`TauCeti.sum_absNorm_rpow_le_finrank_mul_tsum` and
+  {forward}`TauCeti.tsum_absNorm_rpow_le_finrank_mul_tsum`: the same fibring over _all_ height-one
+  primes, in finite and infinite form, for every $`s > 1`.
+* {forward}`TauCeti.sum_absNorm_rpow_neg_two_le` and
+  {forward}`TauCeti.tsum_absNorm_rpow_neg_two_le`: at $`s = 2` the explicit
+  $`\sum_{\mathfrak{p}} N(\mathfrak{p})^{-2} \le [K : \mathbb{Q}]`, in finite and infinite form.
 
-No density-zero statement is proved here.  What this file supplies is the numerator half of
-one: `NumberField.Set.HasDirichletDensity (higherDegreePrimes K) 0` asks for
-`primeIdealZetaSum (higherDegreePrimes K) s / primeIdealZetaSum univ s → 0` as `s → 1⁺`, and the
-bound below controls only the numerator.  Together with the divergence of the denominator it gives
-`TauCeti.hasDirichletDensity_higherDegreePrimes` in
-`TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.Negligible`.  By contrast
-`primeCount K (higherDegreePrimes K) =o[atTop] primeCount K univ`
-would need a lower bound on the full prime count, which the prime ideal theorem supplies and
-which is not available here; the `o(x / log x)` statement below is against the explicit
-function `x / log x`, not against `π_K`.
+No density-zero statement is proved here. What this file supplies is the numerator half of one:
+{name}`NumberField.Set.HasDirichletDensity` for {forward}`TauCeti.higherDegreePrimes` $`K` with
+density $`0` asks for
+$`\operatorname{primeIdealZetaSum}(\operatorname{higherDegreePrimes}(K), s) / \operatorname{primeIdealZetaSum}(\operatorname{univ}, s) \to 0`
+as $`s \to 1^+`, and the bound below controls only the numerator. Together with the divergence of
+the denominator it gives
+{name (scope := "TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.Negligible")}`TauCeti.hasDirichletDensity_higherDegreePrimes`
+in {module -checked}`TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.Negligible`. By
+contrast
+$`\operatorname{primeCount}(K, \operatorname{higherDegreePrimes}(K)) = o(\operatorname{primeCount}(K, \operatorname{univ}))`
+as $`x \to \infty` would need a lower bound on the full prime count, which the prime ideal theorem
+supplies and which is not available here; the $`o(x / \log x)` statement below is against the
+explicit function $`x / \log x`, not against $`\pi_K`.
 
 ## Implementation notes
 
-The set `TauCeti.higherDegreePrimes` and the map `TauCeti.rationalPrimeBelow` the estimates fibre
-over, together with their elementary norm and inertia theory, are algebraic rather than analytic
-and live in `TauCeti.NumberTheory.NumberField.ResidueDegree`.
+The set {name}`TauCeti.higherDegreePrimes` and the map {name}`TauCeti.rationalPrimeBelow` the
+estimates fibre over, together with their elementary norm and inertia theory, are algebraic rather
+than analytic and live in {module}`TauCeti.NumberTheory.NumberField.ResidueDegree`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §13.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter VI, and J. Milne, *Algebraic Number Theory*,
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §13.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter VI, and J. Milne, _Algebraic Number Theory_,
   Chapter VIII, for the same estimate in the Dirichlet-density setting.
 -/
 
@@ -88,7 +101,7 @@ variable {K : Type*} [Field K] [NumberField K]
 /-! ### Fibring a sum over the rational primes below the primes -/
 
 /-- Comparison of a finite sum over height-one primes with a sum over the rational primes below
-them: the fibres have at most `[K : ℚ]` elements. -/
+them: the fibres have at most $`[K : \mathbb{Q}]` elements. -/
 theorem sum_comp_rationalPrimeBelow_le {g : ℕ → ℝ} {F : Finset (HeightOneSpectrum (𝓞 K))}
     {T : Finset ℕ} (hg : ∀ m ∈ T, 0 ≤ g m) (hFT : ∀ 𝔭 ∈ F, rationalPrimeBelow 𝔭 ∈ T) :
     ∑ 𝔭 ∈ F, g (rationalPrimeBelow 𝔭) ≤ Module.finrank ℚ K * ∑ m ∈ T, g m := by
@@ -98,10 +111,11 @@ theorem sum_comp_rationalPrimeBelow_le {g : ℕ → ℝ} {F : Finset (HeightOneS
   exact mul_le_mul_of_nonneg_right
     (mod_cast card_filter_rationalPrimeBelow_le_finrank F m) (hg m hm)
 
-/-- Comparison of a finite sum over height-one primes with the *whole* sum over `ℕ`: fibring
-costs a factor `[K : ℚ]`, and completing the finite rational-prime sum to its `tsum` costs
-nothing because the summand is nonnegative. This is the shape both norm-sum bounds below
-take, once each has compared its own summand termwise with `g (rationalPrimeBelow 𝔭)`. -/
+/-- Comparison of a finite sum over height-one primes with the _whole_ sum over $`\mathbb{N}`:
+fibring costs a factor $`[K : \mathbb{Q}]`, and completing the finite rational-prime sum to its
+{name}`tsum` costs nothing because the summand is nonnegative. This is the shape both norm-sum
+bounds below take, once each has compared its own summand termwise with
+$`g(\operatorname{rationalPrimeBelow}(\mathfrak{p}))`. -/
 theorem sum_comp_rationalPrimeBelow_le_finrank_mul_tsum {g : ℕ → ℝ} (hg : ∀ m, 0 ≤ g m)
     (hsum : Summable g) (F : Finset (HeightOneSpectrum (𝓞 K))) :
     ∑ 𝔭 ∈ F, g (rationalPrimeBelow 𝔭) ≤ Module.finrank ℚ K * ∑' m : ℕ, g m :=
@@ -111,9 +125,9 @@ theorem sum_comp_rationalPrimeBelow_le_finrank_mul_tsum {g : ℕ → ℝ} (hg : 
 
 /-! ### Counting the primes of residue degree above one -/
 
-/-- There are at most `[K : ℚ] √x` primes of residue degree above one and norm at most `x`:
-each lies over a rational prime of size at most `√x`, and at most `[K : ℚ]` of them lie over
-the same one. -/
+/-- There are at most $`[K : \mathbb{Q}] \sqrt{x}` primes of residue degree above one and norm at
+most {lean}`x`: each lies over a rational prime of size at most $`\sqrt{x}`, and at most
+$`[K : \mathbb{Q}]` of them lie over the same one. -/
 theorem primeCount_higherDegreePrimes_le (x : ℝ) :
     primeCount K (higherDegreePrimes K) x ≤ Module.finrank ℚ K * √x := by
   classical
@@ -136,7 +150,7 @@ theorem primeCount_higherDegreePrimes_le (x : ℝ) :
   calc ((⌊√x⌋₊ + 1 - 2 : ℕ) : ℝ) ≤ ((⌊√x⌋₊ : ℕ) : ℝ) := Nat.cast_le.mpr (by omega)
     _ ≤ √x := Nat.floor_le hsqrt
 
-/-- The primes of residue degree above one and norm at most `x` number `O(√x)`. -/
+/-- The primes of residue degree above one and norm at most $`x` number $`O(\sqrt{x})`. -/
 theorem primeCount_higherDegreePrimes_isBigO :
     primeCount K (higherDegreePrimes K) =O[atTop] Real.sqrt := by
   refine .of_bound (Module.finrank ℚ K) (.of_forall fun x ↦ ?_)
@@ -161,22 +175,24 @@ private theorem sqrt_isLittleO_div_log : Real.sqrt =o[atTop] fun x ↦ x / Real.
       (isLittleO_log_rpow_atTop (r := 1 / 2) (by norm_num)).tendsto_div_nhds_zero
   exact Tendsto.congr' hquot.symm h0
 
-/-- The primes of residue degree above one and norm at most `x` number `o(x / log x)`.  The
-comparison is with the explicit function `x / log x`, not with the full prime count `π_K(x)`;
-combined with the prime ideal theorem `π_K(x) ~ x / log x` it gives natural density zero,
-`TauCeti.hasNaturalDensity_higherDegreePrimes`. -/
+/-- The primes of residue degree above one and norm at most $`x` number $`o(x / \log x)`. The
+comparison is with the explicit function $`x / \log x`, not with the full prime count $`\pi_K(x)`;
+combined with the prime ideal theorem $`\pi_K(x) \sim x / \log x` it gives natural density zero,
+{name (scope := "TauCeti.NumberTheory.ArithmeticDirichletSeries.ResidueDegree.NaturalDensity")}`TauCeti.hasNaturalDensity_higherDegreePrimes`.
+-/
 theorem primeCount_higherDegreePrimes_isLittleO :
     primeCount K (higherDegreePrimes K) =o[atTop] fun x ↦ x / Real.log x :=
   primeCount_higherDegreePrimes_isBigO.trans_isLittleO sqrt_isLittleO_div_log
 
-/-- **The primes of residue degree above one carry a negligible weight.** Their contribution to
-`ϑ_K` is `o(x)`.
+/-- *The primes of residue degree above one carry a negligible weight.* Their contribution to
+$`\vartheta_K` is $`o(x)`.
 
-This is the count `o(x / log x)` above, weighted by Chebyshev's `log x` per prime. It is the
+This is the count $`o(x / \log x)` above, weighted by Chebyshev's $`\log x` per prime. It is the
 estimate a contraction between two number fields discards: the norms satisfy
-`𝔑_{E/ℚ}𝔓 = (𝔑_{K/ℚ}𝔭)^{f(𝔓/𝔭)}`, so a term of `ϑ` moves to a different value of `n` unless the
-relative residue degree is one, and `f(𝔓/𝔭) ≥ 2` forces `f(𝔓/p) ≥ 2`, which is what this absolute
-statement covers. -/
+$`\mathfrak{N}_{E/\mathbb{Q}}\mathfrak{P} = (\mathfrak{N}_{K/\mathbb{Q}}\mathfrak{p})^{f(\mathfrak{P}/\mathfrak{p})}`,
+so a term of $`\vartheta` moves to a different value of $`n` unless the relative residue degree is
+one, and $`f(\mathfrak{P}/\mathfrak{p}) \ge 2` forces $`f(\mathfrak{P}/p) \ge 2`, which is what this
+absolute statement covers. -/
 theorem primeTheta_higherDegreePrimes_isLittleO (K : Type*) [Field K] [NumberField K] :
     primeTheta K (higherDegreePrimes K) =o[atTop] fun x : ℝ ↦ x :=
   primeTheta_isLittleO_of_primeCount_isLittleO primeCount_higherDegreePrimes_isLittleO
@@ -184,8 +200,8 @@ theorem primeTheta_higherDegreePrimes_isLittleO (K : Type*) [Field K] [NumberFie
 /-! ### Convergence of the prime Dirichlet series over the degree-above-one primes -/
 
 
-/-- The key comparison: a finite sum of `N(𝔭) ^ (-s)` over primes of residue degree above one is
-bounded by `[K : ℚ]` times the full sum of `m ^ (-2s)` over the natural numbers. -/
+/-- The key comparison: a finite sum of $`N(\mathfrak{p})^{-s}` over primes of residue degree above
+one is bounded by $`[K : \mathbb{Q}]` times the full sum of $`m^{-2s}` over the natural numbers. -/
 theorem sum_absNorm_rpow_higherDegreePrimes_le_finrank_mul_tsum {s : ℝ} (hs : 1 / 2 < s)
     {F : Finset (HeightOneSpectrum (𝓞 K))} (hF : ∀ 𝔭 ∈ F, 𝔭 ∈ higherDegreePrimes K) :
     ∑ 𝔭 ∈ F, (Ideal.absNorm 𝔭.asIdeal : ℝ) ^ (-s) ≤
@@ -212,7 +228,7 @@ theorem sum_absNorm_rpow_higherDegreePrimes_le_finrank_mul_tsum {s : ℝ} (hs : 
     (fun m ↦ Real.rpow_nonneg (Nat.cast_nonneg m) _) hsummable F)
 
 /-- The Dirichlet series over the primes of residue degree above one converges for every
-`s > 1/2`, in particular at `s = 1`. -/
+$`s > 1/2`, in particular at $`s = 1`. -/
 theorem summable_absNorm_rpow_higherDegreePrimes {s : ℝ} (hs : 1 / 2 < s) :
     Summable fun 𝔭 : higherDegreePrimes K ↦ (Ideal.absNorm 𝔭.val.asIdeal : ℝ) ^ (-s) := by
   classical
@@ -224,10 +240,10 @@ theorem summable_absNorm_rpow_higherDegreePrimes {s : ℝ} (hs : 1 / 2 < s) :
       exact 𝔮.property)
   rwa [Finset.sum_image fun _ _ _ _ h ↦ Subtype.ext h] at this
 
-/-- Uniformly in `s ≥ 1`, the partial Dirichlet sum over the primes of residue degree above one is
-at most `2 [K : ℚ]`.  This bounds the numerator of `NumberField.Set.HasDirichletDensity` as
-`s → 1⁺`; it is one half of Dirichlet density zero, the other half being the divergence of the
-all-prime denominator. -/
+/-- Uniformly in $`s \ge 1`, the partial Dirichlet sum over the primes of residue degree above one
+is at most $`2 [K : \mathbb{Q}]`. This bounds the numerator of
+{name}`NumberField.Set.HasDirichletDensity` as $`s \to 1^+`; it is one half of Dirichlet density
+zero, the other half being the divergence of the all-prime denominator. -/
 theorem primeIdealZetaSum_higherDegreePrimes_le {s : ℝ} (hs : 1 ≤ s) :
     (higherDegreePrimes K).primeIdealZetaSum s ≤ 2 * Module.finrank ℚ K := by
   classical
@@ -246,12 +262,12 @@ theorem primeIdealZetaSum_higherDegreePrimes_le {s : ℝ} (hs : 1 ≤ s) :
 
 /-! ### All height-one primes -/
 
-/-- **A finite norm sum is at most `[K : ℚ]` times the sum of `m ^ (-s)` over `ℕ`.** Fibring a
-finite sum of `N(𝔭) ^ (-s)` over the rational primes below costs a factor `[K : ℚ]`. Without a
-residue-degree hypothesis only `p ≤ N(𝔭)` is available, so the exponent stays `-s` and the
-argument needs `1 < s`; the degree-above-one analogue
-`TauCeti.sum_absNorm_rpow_higherDegreePrimes_le_finrank_mul_tsum` gains the exponent `-2s` and so
-reaches down to `s > 1/2`. -/
+/-- *A finite norm sum is at most $`[K : \mathbb{Q}]` times the sum of $`m^{-s}` over
+$`\mathbb{N}`.* Fibring a finite sum of $`N(\mathfrak{p})^{-s}` over the rational primes below costs
+a factor $`[K : \mathbb{Q}]`. Without a residue-degree hypothesis only $`p \le N(\mathfrak{p})` is
+available, so the exponent stays $`-s` and the argument needs $`1 < s`; the degree-above-one
+analogue {name}`TauCeti.sum_absNorm_rpow_higherDegreePrimes_le_finrank_mul_tsum` gains the exponent
+$`-2s` and so reaches down to $`s > 1/2`. -/
 theorem sum_absNorm_rpow_le_finrank_mul_tsum {s : ℝ} (hs : 1 < s)
     (F : Finset (HeightOneSpectrum (𝓞 K))) :
     ∑ 𝔭 ∈ F, (Ideal.absNorm 𝔭.asIdeal : ℝ) ^ (-s) ≤ Module.finrank ℚ K * ∑' m : ℕ, (m : ℝ) ^ (-s) :=
@@ -264,17 +280,18 @@ theorem sum_absNorm_rpow_le_finrank_mul_tsum {s : ℝ} (hs : 1 < s)
       (fun m ↦ Real.rpow_nonneg (Nat.cast_nonneg m) _)
       (Real.summable_nat_rpow.mpr (by linarith)) F)
 
-/-- **The prime ideal zeta sum is at most `[K : ℚ]` times the sum of `m ^ (-s)` over `ℕ`.** The
-finite-sum comparison passes to the limit on the whole range `1 < s` where both sides converge.
-At `s = 2` the explicit constant `[K : ℚ]` is `TauCeti.tsum_absNorm_rpow_neg_two_le`. -/
+/-- *The prime ideal zeta sum is at most $`[K : \mathbb{Q}]` times the sum of $`m^{-s}` over
+$`\mathbb{N}`.* The finite-sum comparison passes to the limit on the whole range $`1 < s` where both
+sides converge. At $`s = 2` the explicit constant $`[K : \mathbb{Q}]` is
+{forward}`TauCeti.tsum_absNorm_rpow_neg_two_le`. -/
 theorem tsum_absNorm_rpow_le_finrank_mul_tsum {s : ℝ} (hs : 1 < s) :
     ∑' 𝔭 : HeightOneSpectrum (𝓞 K), (Ideal.absNorm 𝔭.asIdeal : ℝ) ^ (-s) ≤
       Module.finrank ℚ K * ∑' m : ℕ, (m : ℝ) ^ (-s) :=
   Real.tsum_le_of_sum_le (fun _ ↦ Real.rpow_nonneg (Nat.cast_nonneg _) _)
     (sum_absNorm_rpow_le_finrank_mul_tsum hs)
 
-/-- **The prime sum at `s = 2` is at most the degree.** For every finite set `F` of height-one
-primes of `𝓞 K`, `∑_{𝔭 ∈ F} N(𝔭) ^ (-2) ≤ [K : ℚ]`. -/
+/-- *The prime sum at $`s = 2` is at most the degree.* For every finite set {lean}`F` of height-one
+primes of {lean}`𝓞 K`, $`\sum_{\mathfrak{p} \in F} N(\mathfrak{p})^{-2} \le [K : \mathbb{Q}]`. -/
 theorem sum_absNorm_rpow_neg_two_le (F : Finset (HeightOneSpectrum (𝓞 K))) :
     ∑ 𝔭 ∈ F, (Ideal.absNorm 𝔭.asIdeal : ℝ) ^ (-(2 : ℝ)) ≤ Module.finrank ℚ K := by
   -- At most `[K : ℚ]` primes lie over each rational prime `p`, each has norm at least `p`, and
@@ -299,10 +316,11 @@ theorem sum_absNorm_rpow_neg_two_le (F : Finset (HeightOneSpectrum (𝓞 K))) :
         exact (sum_Ioo_inv_sq_le 1 N).trans_eq (by norm_num)
     _ = Module.finrank ℚ K := mul_one _
 
-/-- **The prime ideal zeta sum over all height-one primes at `s = 2` is at most `[K : ℚ]`.**
-The bound `2 [K : ℚ]` also holds for the degree-above-one primes for every `s ≥ 1`:
-`TauCeti.primeIdealZetaSum_higherDegreePrimes_le`. No constant independent of `s` bounds the
-sum over all primes for `s` just above `1`, where the sum diverges as `s → 1⁺`. -/
+/-- *The prime ideal zeta sum over all height-one primes at $`s = 2` is at most
+$`[K : \mathbb{Q}]`.* The bound $`2 [K : \mathbb{Q}]` also holds for the degree-above-one primes for
+every $`s \ge 1`: {name}`TauCeti.primeIdealZetaSum_higherDegreePrimes_le`. No constant independent
+of $`s` bounds the sum over all primes for $`s` just above $`1`, where the sum diverges as
+$`s \to 1^+`. -/
 theorem tsum_absNorm_rpow_neg_two_le :
     ∑' 𝔭 : HeightOneSpectrum (𝓞 K), (Ideal.absNorm 𝔭.asIdeal : ℝ) ^ (-(2 : ℝ)) ≤
       Module.finrank ℚ K :=

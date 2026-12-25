@@ -8,14 +8,17 @@ module
 public import Mathlib.Algebra.Order.Floor.Semiring
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated integrals of partial sums
 
-`TauCeti.iteratedPerronSum` integrates the partial-sum step function repeatedly from zero.
-`TauCeti.iteratedPerronSum_eq_weighted_sum` gives the finite-sum side of Landau's iterated
+{forward}`TauCeti.iteratedPerronSum` integrates the partial-sum step function repeatedly from zero.
+{forward}`TauCeti.iteratedPerronSum_eq_weighted_sum` gives the finite-sum side of Landau's iterated
 Perron identity, using the kernel computation
-`TauCeti.intervalIntegral.integral_indicator_Ici_sub_pow_div_factorial_of_le`.
+{name}`TauCeti.intervalIntegral.integral_indicator_Ici_sub_pow_div_factorial_of_le`.
 -/
 
 public section
@@ -27,23 +30,23 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- At order zero, `iteratedPerronSum` sums `a n` over `1 ≤ n ≤ x`. At each successive
-order it takes the interval integral of the preceding order from `0` to `x`. -/
+/-- At order zero, {name}`iteratedPerronSum` sums {lean}`∀ n, a n = a n` over $`1 \le n \le x`. At
+each successive order it takes the interval integral of the preceding order from $`0` to $`x`. -/
 noncomputable def iteratedPerronSum (a : ℕ → E) : ℕ → ℝ → E
   | 0, x => ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, a n
   | j + 1, x => ∫ t in (0 : ℝ)..x, iteratedPerronSum a j t
 
-/-- At order zero, `iteratedPerronSum` is the ordinary partial sum up to `x`. -/
+/-- At order zero, {name}`iteratedPerronSum` is the ordinary partial sum up to {lean}`x`. -/
 @[simp] theorem iteratedPerronSum_zero (a : ℕ → E) (x : ℝ) :
     iteratedPerronSum a 0 x = ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, a n := by rw [iteratedPerronSum]
 
-/-- At order `j + 1`, integrate `iteratedPerronSum a j` from `0` to `x`. -/
+/-- At order $`j + 1`, integrate {lean}`iteratedPerronSum a j` from $`0` to {lean}`x`. -/
 @[simp] theorem iteratedPerronSum_succ (a : ℕ → E) (j : ℕ) (x : ℝ) :
     iteratedPerronSum a (j + 1) x = ∫ t in (0 : ℝ)..x, iteratedPerronSum a j t := by
   rw [iteratedPerronSum]
 
-/-- The `j`-fold integral of the partial sums of `a` is the sum over `1 ≤ n ≤ x` with
-weights `(x - n)^j / j!`. Order zero recovers the partial sum, including the endpoint. -/
+/-- The {lean}`j`-fold integral of the partial sums of {lean}`a` is the sum over $`1 \le n \le x`
+with weights $`(x - n)^j / j!`. Order zero recovers the partial sum, including the endpoint. -/
 theorem iteratedPerronSum_eq_weighted_sum [CompleteSpace E] (a : ℕ → E) (j : ℕ) (x : ℝ) :
     iteratedPerronSum a j x =
       ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, ((x - n) ^ j / (j.factorial : ℝ)) • a n := by

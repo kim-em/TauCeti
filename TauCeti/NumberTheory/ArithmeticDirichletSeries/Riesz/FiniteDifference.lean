@@ -10,10 +10,12 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Intervals
 import TauCeti.Analysis.Complex.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite differences of first Riesz sums
 
-A forward difference recovers the sum of `a(n)/n` up to the original cutoff, with an error
+A forward difference recovers the sum of $`a(n)/n` up to the original cutoff, with an error
 supported only on the integers between the two cutoffs. This separates the removal of Riesz
 smoothing from the analytic estimate for the smoothed sum. If the new coefficients are bounded,
 the forward difference quotient recovers the sharp sum with an error per crossed integer.
@@ -25,7 +27,7 @@ open Finset
 
 namespace TauCeti
 
-/-- In the forward difference of a first Riesz sum, the old terms have slopes `a(n)/n`,
+/-- In the forward difference of a first Riesz sum, the old terms have slopes $`a(n)/n`,
 while the new terms retain the ramp at the upper cutoff. -/
 theorem rieszSum_sub_eq_mul_sum_div_add_sum_Ioc (a : ℕ → ℂ) {z y : ℝ} (hzy : z ≤ y) :
     rieszSum a y - rieszSum a z =
@@ -42,7 +44,7 @@ theorem rieszSum_sub_eq_mul_sum_div_add_sum_Ioc (a : ℕ → ℂ) {z y : ℝ} (h
   ring
 
 /-- The error in approximating the first Riesz increment by the old slopes times the cutoff
-increment is bounded by the increment times the mass of `‖a(n)‖/n` in the new interval. -/
+increment is bounded by the increment times the mass of $`\|a(n)\|/n` in the new interval. -/
 theorem norm_rieszSum_sub_sub_mul_sum_div_le (a : ℕ → ℂ) {z y : ℝ} (hzy : z ≤ y) :
     ‖rieszSum a y - rieszSum a z - ((y - z : ℝ) : ℂ) * (∑ n ∈ Icc 1 ⌊z⌋₊, a n / n)‖ ≤
       (y - z) * ∑ n ∈ Ioc ⌊z⌋₊ ⌊y⌋₊, ‖a n‖ / n := by
@@ -63,7 +65,7 @@ theorem norm_rieszSum_sub_sub_mul_sum_div_le (a : ℕ → ℂ) {z y : ℝ} (hzy 
     _ = _ := by ring
 
 /-- A forward difference quotient of a first Riesz sum recovers the inclusive sharp sum up to
-an error of at most `M / z` per crossed integer, if those coefficients have norm at most `M`.
+an error of at most $`M / z` per crossed integer, if those coefficients have norm at most {lean}`M`.
 No bound is needed on the coefficients at or below the starting cutoff. -/
 theorem norm_rieszSum_sub_div_sub_sum_div_le (a : ℕ → ℂ) {z y M : ℝ}
     (hz : 0 < z) (hzy : z < y) (hM : ∀ n ∈ Ioc ⌊z⌋₊ ⌊y⌋₊, ‖a n‖ ≤ M) :

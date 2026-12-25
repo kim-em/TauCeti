@@ -10,20 +10,23 @@ import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import TauCeti.NumberTheory.NumberField.Frobenius.FixedField.Inertia
 import TauCeti.RingTheory.RamificationInertia.Bijective
 
+set_option doc.verso true
+
 /-!
 # Detecting Galois extensions by primes of residue degree one
 
-In a Galois closure with group `G`, let `S` fix the field in question. At an unramified
+In a Galois closure with group $`G`, let $`S` fix the field in question. At an unramified
 prime, residue degree one below a chosen prime is equivalent to its Frobenius belonging
-to `S`. Chebotarev realizes every conjugacy class away from any finite set. Thus, if one
-degree-one prime forces every prime in the same fibre to have degree one, `S` contains
+to $`S`. Chebotarev realizes every conjugacy class away from any finite set. Thus, if one
+degree-one prime forces every prime in the same fibre to have degree one, $`S` contains
 every conjugate of each of its elements and the field is Galois.
 
 ## Provenance
 
-* Xiangmiao Yin, [Cox, Theorem 11.1, splitting criteria](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/Splitting.lean#L517-L522).
-  The Frobenius interpretation of degree-one primes is also used there. The criterion for
-  normality proved here uses a fixed field in a Galois closure.
+* Xiangmiao Yin, [Cox, Theorem 11.1, splitting
+  criteria](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/Splitting.lean#L517-L522).
+  The Frobenius interpretation of degree-one primes is also used there. The criterion for normality
+  proved here uses a fixed field in a Galois closure.
 -/
 
 public section

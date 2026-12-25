@@ -9,14 +9,17 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logari
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logarithm.LogDeriv
 
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating logarithmic-derivative coefficients of ideal Euler factors
 
 For a general ideal Euler product, the formal series
-`TauCeti.EulerProductData.localLogDerivSeries` records the prime-power coefficients of the
+{name}`TauCeti.EulerProductData.localLogDerivSeries` records the prime-power coefficients of the
 logarithmic derivative of each local factor. This file evaluates those formal coefficients at
-`N(P) ^ (-s)` and identifies their sum with the analytic logarithmic derivative at `s`.
+$`N(P)^{-s}` and identifies their sum with the analytic logarithmic derivative at $`s`.
 
 Two hypotheses are visible in the result. The coefficient series must converge at the evaluation
 point, and the local Euler factor must be nonzero there. These cannot be replaced by convergence of
@@ -26,21 +29,21 @@ point.
 
 The local identity is also combined with the prime-indexed logarithmic-derivative sum. Thus, once
 coefficient convergence is known at every prime, the logarithmic derivative of the global
-`L`-series is the sum of the evaluated local formal series.
+$`L`-series is the sum of the evaluated local formal series.
 
 ## Main results
 
-* `TauCeti.EulerProductData.localPowerSeries_eval_eq_eulerFactor`: evaluation of the local power
-  series at `N(P) ^ (-s)`.
-* `TauCeti.EulerProductData.logDeriv_eulerFactor_eq_neg_log_mul_tsum_coeff_localLogDerivSeries`:
+* {forward}`TauCeti.EulerProductData.localPowerSeries_eval_eq_eulerFactor`: evaluation of the local
+  power series at $`N(P)^{-s}`.
+* {forward}`TauCeti.EulerProductData.logDeriv_eulerFactor_eq_neg_log_mul_tsum_coeff_localLogDerivSeries`:
   evaluation of one local formal logarithmic derivative.
-* `TauCeti.EulerProductData.hasSum_tsum_coeff_localLogDerivSeries`: the corresponding expansion of
-  the logarithmic derivative of the global `L`-series.
+* {forward}`TauCeti.EulerProductData.hasSum_tsum_coeff_localLogDerivSeries`: the corresponding
+  expansion of the logarithmic derivative of the global $`L`-series.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII.
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapter I.2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapter I.2.
 -/
 
 public section
@@ -57,7 +60,7 @@ open IdealArithmeticFunction
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- Evaluating the local power series at `N(P) ^ (-s)` gives the local Euler factor at `s`. -/
+/-- Evaluating the local power series at $`N(P)^{-s}` gives the local Euler factor at {lean}`s`. -/
 @[simp]
 theorem localPowerSeries_eval_eq_eulerFactor (D : EulerProductData K)
     (P : HeightOneSpectrum (𝓞 K)) (s : ℂ) :
@@ -70,8 +73,8 @@ theorem localPowerSeries_eval_eq_eulerFactor (D : EulerProductData K)
     exact (IdealArithmeticFunction.idealTerm_primeIdealPow_eq_mul_cpow_neg
       D.toIdealArithmeticFunction P s e).symm
 
-/-- A local Euler factor is nonzero at `s` if the corresponding local power series is nonzero at
-`N(P) ^ (-s)`. -/
+/-- A local Euler factor is nonzero at {lean}`s` if the corresponding local power series is nonzero
+at $`N(P)^{-s}`. -/
 theorem eulerFactor_ne_zero_of_localPowerSeries_ne_zero (D : EulerProductData K)
     (P : HeightOneSpectrum (𝓞 K)) {s : ℂ}
     (hne : FormalMultilinearSeries.ofScalarsSum (E := ℂ)
@@ -80,12 +83,12 @@ theorem eulerFactor_ne_zero_of_localPowerSeries_ne_zero (D : EulerProductData K)
     D.eulerFactor P s ≠ 0 := by
   simpa only [D.coeff_localPowerSeries, D.localPowerSeries_eval_eq_eulerFactor] using hne
 
-/-- **Evaluation of a local formal logarithmic derivative.** If the coefficient series of
-`X F_P'(X) / F_P(X)` converges at `X = N(P) ^ (-s)` and the local Euler factor does not vanish at
-`s`, then the analytic logarithmic derivative is `-log N(P)` times that sum.
+/-- *Evaluation of a local formal logarithmic derivative.* If the coefficient series of
+$`X F_P'(X) / F_P(X)` converges at $`X = N(P)^{-s}` and the local Euler factor does not vanish at
+{lean}`s`, then the analytic logarithmic derivative is $`-\log N(P)` times that sum.
 
-The explicit convergence hypothesis is necessary: convergence and nonvanishing of `F_P` at one
-point do not imply convergence there of the Taylor series of `F_P'/F_P` about zero. -/
+The explicit convergence hypothesis is necessary: convergence and nonvanishing of $`F_P` at one
+point do not imply convergence there of the Taylor series of $`F_P'/F_P` about zero. -/
 theorem logDeriv_eulerFactor_eq_neg_log_mul_tsum_coeff_localLogDerivSeries
     (D : EulerProductData K) (P : HeightOneSpectrum (𝓞 K)) {s : ℂ}
     (hs : LSeries.abscissaOfAbsConv (D.localArithmeticFactor P) < s.re)
@@ -144,10 +147,10 @@ theorem logDeriv_eulerFactor_eq_neg_log_mul_tsum_coeff_localLogDerivSeries
   field_simp
   ring
 
-/-- **The logarithmic derivative of a general ideal Euler product, expanded in its local formal
-coefficients.** If every local formal logarithmic-derivative series converges at
-`N(P) ^ (-s)`, the global logarithmic derivative is the sum of their evaluations weighted by
-`-log N(P)`. -/
+/-- *The logarithmic derivative of a general ideal Euler product, expanded in its local formal
+coefficients.* If every local formal logarithmic-derivative series converges at
+$`N(P)^{-s}`, the global logarithmic derivative is the sum of their evaluations weighted by
+$`-\log N(P)`. -/
 theorem hasSum_tsum_coeff_localLogDerivSeries (D : EulerProductData K) {s : ℂ}
     (hs : idealAbscissaOfAbsConv K D.toIdealArithmeticFunction < s.re)
     (hne : ∀ P : HeightOneSpectrum (𝓞 K), D.eulerFactor P s ≠ 0)
@@ -163,8 +166,8 @@ theorem hasSum_tsum_coeff_localLogDerivSeries (D : EulerProductData K) {s : ℂ}
   exact (D.logDeriv_eulerFactor_eq_neg_log_mul_tsum_coeff_localLogDerivSeries P
     ((D.abscissaOfAbsConv_localArithmeticFactor_le P).trans_lt hs) (hne P) (hcoeff P)).symm
 
-/-- The `tsum` form of
-`TauCeti.EulerProductData.hasSum_tsum_coeff_localLogDerivSeries`. -/
+/-- The {name}`tsum` form of
+{name}`TauCeti.EulerProductData.hasSum_tsum_coeff_localLogDerivSeries`. -/
 theorem logDeriv_LSeries_eq_tsum_tsum_coeff_localLogDerivSeries
     (D : EulerProductData K) {s : ℂ}
     (hs : idealAbscissaOfAbsConv K D.toIdealArithmeticFunction < s.re)

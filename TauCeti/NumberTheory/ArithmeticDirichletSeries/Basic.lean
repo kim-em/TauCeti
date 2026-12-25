@@ -10,52 +10,61 @@ public import Mathlib.NumberTheory.NumberField.Basic
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 public import TauCeti.NumberTheory.NumberField.RingOfIntegers.Transport
 public import TauCeti.RingTheory.DedekindDomain.Ideal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arithmetic functions on nonzero ideals
 
 For the intended number-field applications, an ideal-indexed Dirichlet series should not assign an
 arithmetic coefficient to the zero ideal. Excluding it ensures that ideal convolution never
-considers factorizations through the zero ideal. This file introduces the carrier on which the
-norm regrouping, ideal convolution, Euler products, and summatory functions of
-`TauCeti/NumberTheory/ArithmeticDirichletSeries/` are built, parameterized over an arbitrary field:
+considers factorizations through the zero ideal. This file introduces the carrier on which the norm
+regrouping, ideal convolution, Euler products, and summatory functions of the modules under
+TauCeti.NumberTheory.ArithmeticDirichletSeries are built, parameterized over an arbitrary field:
 
-* `TauCeti.IdealArithmeticFunction K` is a complex-valued function on the nonzero ideals of
-  `𝓞 K`;
-* `TauCeti.IdealArithmeticFunction.zeroExtend` is its canonical extension to all integral ideals,
-  with value zero at the zero ideal;
-* `TauCeti.IdealArithmeticFunction.restrict` restricts a function on all ideals to the nonzero
-  ideals;
-* `TauCeti.IdealArithmeticFunction.map`: functoriality under an isomorphism `K ≃+* L` of the
-  ambient fields, as a `ℂ`-algebra isomorphism of the pointwise algebras.
+* {forward}`TauCeti.IdealArithmeticFunction` $`K` is a complex-valued function on the nonzero ideals
+  of $`\mathcal{O} K`;
+* {forward}`TauCeti.IdealArithmeticFunction.zeroExtend` is its canonical extension to all integral
+  ideals, with value zero at the zero ideal;
+* {forward}`TauCeti.IdealArithmeticFunction.restrict` restricts a function on all ideals to the
+  nonzero ideals;
+* {forward}`TauCeti.IdealArithmeticFunction.map`: functoriality under an isomorphism
+  $`K \simeq_{+*} L` of the ambient fields, as a $`\mathbb{C}`-algebra isomorphism of the pointwise
+  algebras.
 
 It also carries the multiplicativity predicate
-`TauCeti.IdealArithmeticFunction.IsMultiplicative` — value `1` at the unit ideal, multiplicative on
-relatively prime nonzero ideals — together with its two factorization consequences:
-`IsMultiplicative.map_prod` for a pairwise relatively prime finite product, and, over a number
-field, `IsMultiplicative.map_prod_pow` for a prime-power factorization of a nonzero ideal, the
-factorizations themselves being supplied by `Ideal.exists_eq_prod_pow`. Its comparison
-principle `IsMultiplicative.eq_of_forall_primeIdealPow` says that multiplicative functions
-agreeing on all prime powers are equal.
+{forward}`TauCeti.IdealArithmeticFunction.IsMultiplicative` — value $`1` at the unit ideal,
+multiplicative on relatively prime nonzero ideals — together with its two factorization
+consequences:
+{forward (full := TauCeti.IdealArithmeticFunction.IsMultiplicative.map_prod)}`IsMultiplicative.map_prod`
+for a pairwise relatively prime finite product, and, over a number field,
+{forward (full := TauCeti.IdealArithmeticFunction.IsMultiplicative.map_prod_pow)}`IsMultiplicative.map_prod_pow`
+for a prime-power factorization of a nonzero ideal, the factorizations themselves being supplied by
+{name}`Ideal.exists_eq_prod_pow`. Its comparison principle
+{forward (full := TauCeti.IdealArithmeticFunction.IsMultiplicative.eq_of_forall_primeIdealPow)}`IsMultiplicative.eq_of_forall_primeIdealPow`
+says that multiplicative functions agreeing on all prime powers are equal.
 
 The two operations are inverse precisely on functions vanishing at the zero ideal. The resulting
-existence-and-uniqueness API is recorded without exposing the implementation of `zeroExtend`:
-`TauCeti.IdealArithmeticFunction.existsUnique_zeroExtend_eq` characterizes its image, while
-`TauCeti.IdealArithmeticFunction.zeroExtend_injective` says that no information is lost.
+existence-and-uniqueness API is recorded without exposing the implementation of
+{forward (full := TauCeti.IdealArithmeticFunction.zeroExtend)}`zeroExtend`:
+{forward}`TauCeti.IdealArithmeticFunction.existsUnique_zeroExtend_eq` characterizes its image, while
+{forward}`TauCeti.IdealArithmeticFunction.zeroExtend_injective` says that no information is lost.
 
 The extension respects the pointwise additive, scalar, and multiplicative operations. It does not
 preserve the pointwise unit: the constant-one function on all ideals takes value one at the zero
 ideal, and therefore cannot be a zero extension. The theorem
-`TauCeti.IdealArithmeticFunction.not_exists_zeroExtend_eq_one` records this as a rejection test.
+{forward}`TauCeti.IdealArithmeticFunction.not_exists_zeroExtend_eq_one` records this as a rejection
+test.
 
 The completely multiplicative and unitary weights of
-`TauCeti/NumberTheory/ArithmeticDirichletSeries/Weight.lean` are special coefficient systems on
-this general carrier, not replacements for it.
+{module -checked}`TauCeti.NumberTheory.ArithmeticDirichletSeries.Weight` are special coefficient
+systems on this general carrier, not replacements for it.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII.
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapters II--III.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapters II--III.
 -/
 
 public section
@@ -66,24 +75,24 @@ open NumberField nonZeroDivisors
 
 variable (K : Type*) [Field K]
 
-/-- An **ideal arithmetic function** over a field `K`: a complex-valued function on the nonzero
-ideals of `𝓞 K`.
+/-- An *ideal arithmetic function* over a field {lean}`K`: a complex-valued function on the nonzero
+ideals of {lean}`𝓞 K`.
 
-The domain is `(Ideal (𝓞 K))⁰`, Mathlib's non-zero-divisor submonoid. Since the ring of integers is
-a domain, its elements are exactly the ideals different from `⊥`. For number fields, keeping `⊥`
-out of the carrier ensures that later divisor sums use only the nonzero-ideal factorization
-theory. -/
+The domain is {lean}`(Ideal (𝓞 K))⁰`, Mathlib's non-zero-divisor submonoid. Since the ring of
+integers is a domain, its elements are exactly the ideals different from {lean}`(⊥ : Ideal (𝓞 K))`.
+For number fields, keeping {lean}`(⊥ : Ideal (𝓞 K))` out of the carrier ensures that later divisor
+sums use only the nonzero-ideal factorization theory. -/
 abbrev IdealArithmeticFunction := (Ideal (𝓞 K))⁰ → ℂ
 
 namespace IdealArithmeticFunction
 
 variable {K}
 
-/-- An ideal arithmetic function is multiplicative when it takes the unit ideal to `1` and
+/-- An ideal arithmetic function is multiplicative when it takes the unit ideal to $`1` and
 respects products of relatively prime nonzero ideals. This is weaker than the complete
-multiplicativity carried by `MultiplicativeIdealWeight`. -/
+multiplicativity carried by the multiplicative ideal weights developed elsewhere. -/
 structure IsMultiplicative (f : IdealArithmeticFunction K) : Prop where
-  /-- A multiplicative ideal arithmetic function takes the unit ideal to `1`. -/
+  /-- A multiplicative ideal arithmetic function takes the unit ideal to $`1`. -/
   map_one : f 1 = 1
   /-- A multiplicative ideal arithmetic function respects products of relatively prime ideals. -/
   map_mul_of_isRelPrime {I J : (Ideal (𝓞 K))⁰}
@@ -113,13 +122,13 @@ open IsDedekindDomain (HeightOneSpectrum)
 
 variable {f : IdealArithmeticFunction K}
 
-/-- **A multiplicative ideal arithmetic function factors over pairwise relatively prime
-products.** This is the ideal analogue of Mathlib's
-`ArithmeticFunction.IsMultiplicative.map_prod`.
+/-- *A multiplicative ideal arithmetic function factors over pairwise relatively prime products.*
+This is the ideal analogue of Mathlib's
+{name (scope := "Mathlib.NumberTheory.ArithmeticFunction.Defs")}`ArithmeticFunction.IsMultiplicative.map_prod`.
 
 Passing from a pairwise hypothesis to relative primality against the whole product is exactly
-Mathlib's `IsRelPrime.prod_right`, which needs `DecompositionMonoid (Ideal (𝓞 K))`; that is all
-the ambient arithmetic this statement uses, and `[NumberField K]` supplies it. -/
+Mathlib's {name}`IsRelPrime.prod_right`, which needs {lean}`DecompositionMonoid (Ideal (𝓞 K))`; that
+is all the ambient arithmetic this statement uses, and {lean}`[NumberField K]` supplies it. -/
 theorem IsMultiplicative.map_prod [DecompositionMonoid (Ideal (𝓞 K))] (hf : f.IsMultiplicative)
     {ι : Type*} (g : ι → (Ideal (𝓞 K))⁰)
     (s : Finset ι) (hs : (s : Set ι).Pairwise fun i j ↦ IsRelPrime (g i : Ideal (𝓞 K)) (g j)) :
@@ -138,10 +147,10 @@ theorem IsMultiplicative.map_prod [DecompositionMonoid (Ideal (𝓞 K))] (hf : f
 
 variable [NumberField K]
 
-/-- **A multiplicative ideal arithmetic function factors over a prime-power factorization.**
-Unique factorization writes every nonzero ideal as a product `∏ P ∈ S, P ^ e P` over a finite set
-of height-one primes (`Ideal.exists_eq_prod_pow`), and a multiplicative `f` takes such a product to
-the product of its values on the prime powers. -/
+/-- *A multiplicative ideal arithmetic function factors over a prime-power factorization.* Unique
+factorization writes every nonzero ideal as a product $`\prod_{P \in S} P^{e(P)}` over a finite set
+of height-one primes ({name}`Ideal.exists_eq_prod_pow`), and a multiplicative {lean}`f` takes such a
+product to the product of its values on the prime powers. -/
 theorem IsMultiplicative.map_prod_pow (hf : f.IsMultiplicative)
     (S : Finset (HeightOneSpectrum (𝓞 K))) (e : HeightOneSpectrum (𝓞 K) → ℕ)
     (A : (Ideal (𝓞 K))⁰) (hA : (A : Ideal (𝓞 K)) = ∏ P ∈ S, P.asIdeal ^ e P) :
@@ -158,8 +167,8 @@ theorem IsMultiplicative.map_prod_pow (hf : f.IsMultiplicative)
   exact ((Ideal.isPrimeTo_asIdeal_iff.mpr (by simpa using hPQ)).pow (e P)).isRelPrime
     (Ideal.isPrimeTo_compl_singleton_iff.mpr ⟨e Q, rfl⟩)
 
-/-- `IsMultiplicative.map_prod_pow` with the prime powers written as
-`IsDedekindDomain.HeightOneSpectrum.primeIdealPow`. -/
+/-- {name}`IsMultiplicative.map_prod_pow` with the prime powers written as
+{name}`IsDedekindDomain.HeightOneSpectrum.primeIdealPow`. -/
 theorem IsMultiplicative.map_prod_primeIdealPow (hf : f.IsMultiplicative)
     (S : Finset (HeightOneSpectrum (𝓞 K))) (e : HeightOneSpectrum (𝓞 K) → ℕ)
     (A : (Ideal (𝓞 K))⁰) (hA : (A : Ideal (𝓞 K)) = ∏ P ∈ S, P.asIdeal ^ e P) :
@@ -169,7 +178,7 @@ theorem IsMultiplicative.map_prod_primeIdealPow (hf : f.IsMultiplicative)
 
 variable {g : IdealArithmeticFunction K}
 
-/-- **Multiplicative functions are determined by their prime-power values.** -/
+/-- *Multiplicative functions are determined by their prime-power values.* -/
 theorem IsMultiplicative.eq_of_forall_primeIdealPow (hf : f.IsMultiplicative)
     (hg : g.IsMultiplicative)
     (h : ∀ (P : HeightOneSpectrum (𝓞 K)) (n : ℕ), f (P.primeIdealPow n) = g (P.primeIdealPow n)) :
@@ -181,10 +190,11 @@ theorem IsMultiplicative.eq_of_forall_primeIdealPow (hf : f.IsMultiplicative)
 
 end Factorization
 
-/-- Extend an ideal arithmetic function to all integral ideals by assigning zero to `⊥`.
+/-- Extend an ideal arithmetic function to all integral ideals by assigning zero to
+{lean}`(⊥ : Ideal (𝓞 K))`.
 
-Use `zeroExtend_bot` and `zeroExtend_coe` to simplify its two characteristic cases, rather than
-unfolding this definition. -/
+Use {forward}`zeroExtend_bot` and {forward}`zeroExtend_coe` to simplify its two characteristic
+cases, rather than unfolding this definition. -/
 noncomputable def zeroExtend (f : IdealArithmeticFunction K) : Ideal (𝓞 K) → ℂ := fun I =>
   Function.extend Subtype.val f 0 I
 
@@ -203,7 +213,8 @@ theorem restrict_apply (g : Ideal (𝓞 K) → ℂ) (I : (Ideal (𝓞 K))⁰) : 
 theorem zeroExtend_bot (f : IdealArithmeticFunction K) : f.zeroExtend ⊥ = 0 := by
   simp [zeroExtend]
 
-/-- Away from `⊥`, the zero extension is the original ideal arithmetic function. -/
+/-- Away from {lean}`(⊥ : Ideal (𝓞 K))`, the zero extension is the original ideal arithmetic
+function. -/
 @[simp]
 theorem zeroExtend_of_ne (f : IdealArithmeticFunction K) {I : Ideal (𝓞 K)} (hI : I ≠ ⊥) :
     f.zeroExtend I = f ⟨I, by simpa using hI⟩ := by
@@ -222,7 +233,8 @@ theorem restrict_zeroExtend (f : IdealArithmeticFunction K) : restrict f.zeroExt
   funext I
   simp
 
-/-- Extending a restriction recovers a function on all ideals exactly when it vanishes at `⊥`. -/
+/-- Extending a restriction recovers a function on all ideals exactly when it vanishes at
+{lean}`(⊥ : Ideal (𝓞 K))`. -/
 @[simp]
 theorem zeroExtend_restrict {g : Ideal (𝓞 K) → ℂ} (hg : g ⊥ = 0) :
     (restrict g).zeroExtend = g := by
@@ -231,7 +243,8 @@ theorem zeroExtend_restrict {g : Ideal (𝓞 K) → ℂ} (hg : g ⊥ = 0) :
   · simpa [hI] using hg.symm
   · simp [hI]
 
-/-- A function on all ideals is a zero extension if and only if it vanishes at `⊥`. -/
+/-- A function on all ideals is a zero extension if and only if it vanishes at
+{lean}`(⊥ : Ideal (𝓞 K))`. -/
 theorem exists_zeroExtend_eq_iff {g : Ideal (𝓞 K) → ℂ} :
     (∃ f : IdealArithmeticFunction K, f.zeroExtend = g) ↔ g ⊥ = 0 := by
   constructor
@@ -252,14 +265,15 @@ theorem zeroExtend_injective :
 theorem zeroExtend_eq_iff {f g : IdealArithmeticFunction K} :
     f.zeroExtend = g.zeroExtend ↔ f = g := zeroExtend_injective.eq_iff
 
-/-- A function on all ideals that vanishes at `⊥` is the zero extension of a unique ideal
-arithmetic function. -/
+/-- A function on all ideals that vanishes at {lean}`(⊥ : Ideal (𝓞 K))` is the zero extension of a
+unique ideal arithmetic function. -/
 theorem existsUnique_zeroExtend_eq {g : Ideal (𝓞 K) → ℂ} (hg : g ⊥ = 0) :
     ∃! f : IdealArithmeticFunction K, f.zeroExtend = g := by
   refine ⟨restrict g, zeroExtend_restrict hg, fun f hf => ?_⟩
   exact zeroExtend_injective (hf.trans (zeroExtend_restrict hg).symm)
 
-/-- The zero extension is zero exactly at `⊥` when the original function has no zero values. -/
+/-- The zero extension is zero exactly at {lean}`(⊥ : Ideal (𝓞 K))` when the original function has
+no zero values. -/
 theorem zeroExtend_eq_zero_iff (f : IdealArithmeticFunction K)
     (hf : ∀ I, f I ≠ 0) {I : Ideal (𝓞 K)} : f.zeroExtend I = 0 ↔ I = ⊥ := by
   constructor
@@ -317,17 +331,18 @@ theorem zeroExtend_mul (f g : IdealArithmeticFunction K) :
   simpa [zeroExtend_eq_extend] using
     (Function.extend_mul (Subtype.val : (Ideal (𝓞 K))⁰ → Ideal (𝓞 K)) f g 0 0)
 
-/-- **The constant `1` on all ideals is not a zero extension.** The everywhere-one function on
-*all* integral ideals is not the zero extension of any ideal arithmetic function, since its value
-at `⊥` is one rather than zero. Compare `TauCeti.IdealArithmeticFunction.zeroExtend_one_apply`,
-which computes the zero extension of the constant function `1` on the *nonzero* ideals. -/
+/-- *The constant $`1` on all ideals is not a zero extension.* The everywhere-one function on _all_
+integral ideals is not the zero extension of any ideal arithmetic function, since its value at
+{lean}`(⊥ : Ideal (𝓞 K))` is one rather than zero. Compare
+{forward}`TauCeti.IdealArithmeticFunction.zeroExtend_one_apply`, which computes the zero extension
+of the constant function $`1` on the _nonzero_ ideals. -/
 theorem not_exists_zeroExtend_eq_one :
     ¬ ∃ f : IdealArithmeticFunction K, f.zeroExtend = (1 : Ideal (𝓞 K) → ℂ) := by
   rw [exists_zeroExtend_eq_iff]
   exact one_ne_zero
 
 /-- The constant-one function on nonzero ideals extends to the indicator of ideals unequal to
-`⊥`. -/
+{lean}`(⊥ : Ideal (𝓞 K))`. -/
 theorem zeroExtend_one_apply (I : Ideal (𝓞 K)) :
     (1 : IdealArithmeticFunction K).zeroExtend I = if I = ⊥ then 0 else 1 := by
   rcases eq_or_ne I ⊥ with rfl | hI
@@ -342,8 +357,9 @@ section Transport
 
 variable {L M : Type*} [Field L] [Field M]
 
-/-- The zero extension of the pulled-back function `J ↦ f.zeroExtend (comap σ J)` is the
-pullback of the zero extension of `f`, at the zero ideal too. -/
+/-- The zero extension of the pulled-back function
+$`J \mapsto \operatorname{zeroExtend}(f)(\operatorname{comap}(\sigma, J))` is the pullback of the
+zero extension of {lean}`f`, at the zero ideal too. -/
 private theorem zeroExtend_comap (e : K ≃+* L) (f : IdealArithmeticFunction K)
     (I : Ideal (𝓞 L)) :
     zeroExtend (fun J : (Ideal (𝓞 L))⁰ ↦
@@ -355,11 +371,13 @@ private theorem zeroExtend_comap (e : K ≃+* L) (f : IdealArithmeticFunction K)
       zeroExtend_bot]
   · rw [zeroExtend_of_ne _ hI]
 
-/-- **Transport along an isomorphism of fields.** An isomorphism `e : K ≃+* L` carries an ideal
-arithmetic function for `K` to one for `L`: the value at a nonzero ideal of `𝓞 L` is the value
-of `f` at its preimage in `𝓞 K` under `NumberField.RingOfIntegers.mapRingEquiv e`. It is an
-isomorphism of the pointwise `ℂ`-algebras, with inverse the transport along `e.symm`, so
-`map_zero`, `map_one`, `map_add`, `map_mul`, `map_sub`, `map_neg` and `map_smul` apply. -/
+/-- *Transport along an isomorphism of fields.* An isomorphism {lean}`e : K ≃+* L` carries an ideal
+arithmetic function for {lean}`K` to one for {lean}`L`: the value at a nonzero ideal of {lean}`𝓞 L`
+is the value of $`f` at its preimage in {lean}`𝓞 K` under
+{lean}`NumberField.RingOfIntegers.mapRingEquiv e`. It is an isomorphism of the pointwise
+$`\mathbb{C}`-algebras, with inverse the transport along {lean}`e.symm`, so {name}`map_zero`,
+{name}`map_one`, {name}`map_add`, {name}`map_mul`, {name}`map_sub`, {name}`map_neg` and
+{name}`map_smul` apply. -/
 noncomputable def map (e : K ≃+* L) :
     IdealArithmeticFunction K ≃ₐ[ℂ] IdealArithmeticFunction L where
   toFun f J := f.zeroExtend (Ideal.comap (RingOfIntegers.mapRingEquiv e) (J : Ideal (𝓞 L)))
@@ -380,20 +398,20 @@ noncomputable def map (e : K ≃+* L) :
     ext J
     simp
 
-/-- Defining equation of `TauCeti.IdealArithmeticFunction.map`: the value at a nonzero ideal
-of `𝓞 L` is the zero extension of `f` at its preimage in `𝓞 K`. -/
+/-- Defining equation of {name}`TauCeti.IdealArithmeticFunction.map`: the value at a nonzero ideal
+of {lean}`𝓞 L` is the zero extension of {lean}`f` at its preimage in {lean}`𝓞 K`. -/
 @[simp]
 theorem map_apply (e : K ≃+* L) (f : IdealArithmeticFunction K) (J : (Ideal (𝓞 L))⁰) :
     map e f J = f.zeroExtend (Ideal.comap (RingOfIntegers.mapRingEquiv e) (J : Ideal (𝓞 L))) :=
   (rfl)
 
-/-- The inverse of transport along `e` is transport along `e.symm`. -/
+/-- The inverse of transport along {lean}`e` is transport along {lean}`e.symm`. -/
 @[simp]
 theorem map_symm (e : K ≃+* L) :
     (map e).symm = map e.symm := (rfl)
 
-/-- **Transport is compatible with extension by zero**: both extensions send an ideal of `𝓞 L`
-to the value of `f` at its preimage in `𝓞 K`, the zero ideal included. -/
+/-- *Transport is compatible with extension by zero*: both extensions send an ideal of {lean}`𝓞 L`
+to the value of {lean}`f` at its preimage in {lean}`𝓞 K`, the zero ideal included. -/
 @[simp]
 theorem zeroExtend_map (e : K ≃+* L) (f : IdealArithmeticFunction K) (I : Ideal (𝓞 L)) :
     (map e f).zeroExtend I =
@@ -406,8 +424,8 @@ theorem map_id (f : IdealArithmeticFunction K) : map (RingEquiv.refl K) f = f :=
   zeroExtend_injective <| funext fun I ↦ by
     rw [zeroExtend_map, Ideal.comap_mapRingEquiv_refl]
 
-/-- **Transport is functorial**: transporting along `e` and then along `e'` is the same as
-transporting along `e.trans e'`. -/
+/-- *Transport is functorial*: transporting along {lean}`e` and then along {lean}`e'` is the same as
+transporting along {lean}`e.trans e'`. -/
 theorem map_map (e : K ≃+* L) (e' : L ≃+* M) (f : IdealArithmeticFunction K) :
     map e' (map e f) = map (e.trans e') f :=
   zeroExtend_injective <| funext fun I ↦ by

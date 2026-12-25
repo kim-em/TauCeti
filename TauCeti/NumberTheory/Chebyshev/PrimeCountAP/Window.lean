@@ -10,17 +10,18 @@ public import TauCeti.NumberTheory.Chebyshev.ResidueClass
 import TauCeti.Analysis.SpecialFunctions.LogIntegral.Squaring
 import TauCeti.NumberTheory.Chebyshev.ExceptionalMainTerm
 
+set_option doc.verso true
+
 /-!
 # Prime counts on square-root windows with an exceptional zero
 
-A relative error in a progression count remains useful when its main term is depleted by a
-real zero near `1`. At the lower endpoint `√U` the corrected main term is uniformly negligible
-relative to the one at `U`, including for a progression that suffers this depletion. Thus
-relative endpoint estimates give a window count retaining the factor
-`min 1 ((1 - β) * log U)`.
+A relative error in a progression count remains useful when its main term is depleted by a real zero
+near $`1`. At the lower endpoint $`\sqrt{U}` the corrected main term is uniformly negligible
+relative to the one at $`U`, including for a progression that suffers this depletion. Thus relative
+endpoint estimates give a window count retaining the factor $`\min(1, (1 - \beta) \cdot \log U)`.
 
 For the relative endpoint estimates and exceptional main term, see P. X. Gallagher,
-*A large sieve density estimate near σ = 1*, Invent. Math. 11 (1970), 329–339.
+_A large sieve density estimate near σ = 1_, Invent. Math. 11 (1970), 329–339.
 -/
 
 public section
@@ -29,9 +30,9 @@ open Filter Finset Real TauCeti.Real
 
 namespace Chebyshev
 
-/-- On a sufficiently large square-root window, the corrected main term at `√U` is at most a
-quarter of the one at `U`. The cutoff is independent of the modulus and of the exceptional
-zero `β ∈ [δ, 1]`, for any fixed `δ > 0`. -/
+/-- On a sufficiently large square-root window, the corrected main term at $`\sqrt{U}` is at most a
+quarter of the one at $`U`. The cutoff is independent of the modulus and of the exceptional
+zero $`\beta \in [\delta, 1]`, for any fixed $`\delta > 0`. -/
 theorem eventually_mainTerm_sqrt_le_quarter_mul {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ U : ℝ in atTop, ∀ q : ℕ, ∀ β ∈ Set.Icc δ 1, ∀ c ≤ 1,
       let E := fun x : ℝ ↦ (logIntegral x - c * logIntegral (x ^ β)) / (q.totient : ℝ)
@@ -42,11 +43,11 @@ theorem eventually_mainTerm_sqrt_le_quarter_mul {δ : ℝ} (hδ : 0 < δ) :
   have hquarter := div_le_div_of_nonneg_right (hratio β hβ c hc) (Nat.cast_nonneg q.totient)
   rwa [sq_sqrt hU, mul_div_assoc] at hquarter
 
-/-- At both endpoints of a sufficiently large square-root window, suppose the prime counts
-are bounded below at `U` and above at `√U` by the same corrected main term with a relative
-error of at most `1/5`. The window then contains at least half the corrected main term at `U`.
-The cutoff is independent of the modulus, the class, and the exceptional zero `β ∈ [δ, 1]`, for
-any fixed `δ > 0`. -/
+/-- At both endpoints of a sufficiently large square-root window, suppose the prime counts are
+bounded below at $`U` and above at $`\sqrt{U}` by the same corrected main term with a relative error
+of at most $`1/5`. The window then contains at least half the corrected main term at $`U`. The
+cutoff is independent of the modulus, the class, and the exceptional zero $`\beta \in [\delta, 1]`,
+for any fixed $`\delta > 0`. -/
 theorem eventually_half_mainTerm_le_primeCountAP_sub_sqrt {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ U : ℝ in atTop, ∀ (q : ℕ) (a : ZMod q), ∀ β ∈ Set.Icc δ 1, ∀ c ≤ 1,
       let E := fun x : ℝ ↦ (logIntegral x - c * logIntegral (x ^ β)) / (q.totient : ℝ)
@@ -58,8 +59,8 @@ theorem eventually_half_mainTerm_le_primeCountAP_sub_sqrt {δ : ℝ} (hδ : 0 < 
   have hquarter' : E √U ≤ 1 / 4 * E U := hquarter q β hβ c hc
   linarith only [hquarter', hhi, hlo]
 
-/-- Under the relative endpoint estimates on a sufficiently large square-root window, the
-count up to `√U` is at most the count on `(√U, U]`. This holds also for a depleted class. -/
+/-- Under the relative endpoint estimates on a sufficiently large square-root window, the count up
+to $`\sqrt{U}` is at most the count on $`(\sqrt{U}, U]`. This holds also for a depleted class. -/
 theorem eventually_two_mul_primeCountAP_sqrt_le_of_relative_error {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ U : ℝ in atTop, ∀ (q : ℕ) (a : ZMod q), ∀ β ∈ Set.Icc δ 1, ∀ c ≤ 1,
       let E := fun x : ℝ ↦ (logIntegral x - c * logIntegral (x ^ β)) / (q.totient : ℝ)
@@ -72,10 +73,10 @@ theorem eventually_two_mul_primeCountAP_sqrt_le_of_relative_error {δ : ℝ} (h�
   -- Nonnegativity of the count at the lower endpoint also gives nonnegativity of its model.
   linarith only [hquarter', hhi, hlo, Nat.cast_nonneg (α := ℝ) (primeCountAP q a √U)]
 
-/-- The prime count on `(√U, U]` retains the depletion factor of the exceptional main term
-when the lower estimate at `U` and the upper estimate at `√U` have relative error at most
-`1/5`. A nonpositive exceptional coefficient causes no depletion. The cutoff is uniform
-over `β ∈ [δ, 1]` for any fixed `δ > 0`. Use `c = 0` without an exceptional term. -/
+/-- The prime count on $`(\sqrt{U}, U]` retains the depletion factor of the exceptional main term
+when the lower estimate at $`U` and the upper estimate at $`\sqrt{U}` have relative error at most
+$`1/5`. A nonpositive exceptional coefficient causes no depletion. The cutoff is uniform over
+$`\beta \in [\delta, 1]` for any fixed $`\delta > 0`. Use $`c = 0` without an exceptional term. -/
 theorem eventually_le_card_primeCountAP_window_of_relative_error {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ U : ℝ in atTop, ∀ (q : ℕ) (a : ZMod q), ∀ β ∈ Set.Icc δ 1, ∀ c ≤ 1,
       let E := fun x : ℝ ↦ (logIntegral x - c * logIntegral (x ^ β)) / (q.totient : ℝ)

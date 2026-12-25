@@ -8,6 +8,9 @@ module
 public import TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.Class
 public import TauCeti.NumberTheory.BinaryQuadraticForm.United
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dirichlet composition and the principal form in the Picard group
@@ -15,34 +18,43 @@ import Mathlib.Tactic.LinearCombination
 This file computes the Picard product of classes of primitive binary quadratic forms presented
 in Dirichlet shape, and the identity via the principal form.
 
-*Composition.* Two forms `f = (a, B, a'C)` and `g = (a', B, aC)` sharing the middle coefficient
-`B` have Dirichlet composition `h = (aa', B, C)`, of the same discriminant `D = B² - 4aa'C`. A
-primitive `f` of this shape forces `gcd(a, a', B) = 1`. Every pair of primitive forms of the same
-discriminant is properly equivalent to a pair of this shape (`exists_smul_eq_united`).
+_Composition._ Two forms $`f = (a, B, a'C)` and $`g = (a', B, aC)` sharing the middle coefficient
+$`B` have Dirichlet composition $`h = (aa', B, C)`, of the same discriminant $`D = B^2 - 4aa'C`. A
+primitive $`f` of this shape forces $`\gcd(a, a', B) = 1`. Every pair of primitive forms of the same
+discriminant is properly equivalent to a pair of this shape
+({name (full := TauCeti.BinaryQuadraticForm.exists_smul_eq_united)}`exists_smul_eq_united`).
 
-All three ideals `aℤ + τℤ`, `a'ℤ + τℤ`, `aa'ℤ + τℤ` share the second generator `τ = (-B + √D)/2`,
-and `τ² = -Bτ - aa'C`. For nonsquare `D` and primitive `f` the product of the first two ideals is
-the third (`fractionalIdeal_mk_mul_fractionalIdeal_mk`): the products of
-generators are `aa'`, `aτ`, `a'τ` and `τ²`, and `gcd(a, a', B) = 1` recovers `τ`. Hence the
-Picard class of `h` is the product of those of `f` and `g` (`picClass_mul_picClass_of_united`).
-Combined with the existence of united representatives, the product of the Picard classes of any
-two primitive forms is the class of a Dirichlet composition (`exists_picClass_mul_picClass_eq`).
+All three ideals $`a\mathbb{Z} + \tau\mathbb{Z}`, $`a'\mathbb{Z} + \tau\mathbb{Z}`,
+$`aa'\mathbb{Z} + \tau\mathbb{Z}` share the second generator $`\tau = (-B + \sqrt{D})/2`, and
+$`\tau^2 = -B\tau - aa'C`. For nonsquare $`D` and primitive $`f` the product of the first two ideals
+is the third
+({forward (full := TauCeti.BinaryQuadraticForm.fractionalIdeal_mk_mul_fractionalIdeal_mk)}`fractionalIdeal_mk_mul_fractionalIdeal_mk`):
+the products of generators are $`aa'`, $`a\tau`, $`a'\tau` and $`\tau^2`, and $`\gcd(a, a', B) = 1`
+recovers $`\tau`. Hence the Picard class of $`h` is the product of those of $`f` and $`g`
+({forward (full := TauCeti.BinaryQuadraticForm.picClass_mul_picClass_of_united)}`picClass_mul_picClass_of_united`).
+Combined with the existence of united representatives, the product of the Picard classes of any two
+primitive forms is the class of a Dirichlet composition
+({forward (full := TauCeti.BinaryQuadraticForm.exists_picClass_mul_picClass_eq)}`exists_picClass_mul_picClass_eq`).
 
-*The principal form.* The principal form (`principalForm`) has leading coefficient `1`, hence
-the unit ideal and the trivial Picard class (`picClass_principalForm`).
+_The principal form._ The principal form
+({forward_lean (ns := TauCeti.BinaryQuadraticForm)}`principalForm`) has leading coefficient $`1`,
+hence the unit ideal and the trivial Picard class
+({forward (full := TauCeti.BinaryQuadraticForm.picClass_principalForm)}`picClass_principalForm`).
 
-On proper classes of primitive positive definite forms of discriminant `-n`, through the
-bijection `posDefProperClassToPic`, the class of a Dirichlet composition maps to the product
-(`posDefProperClassToPic_mk_mul_of_united`), every pair of proper classes has united
-representatives whose composition represents the product
-(`exists_posDefProperClassToPic_mul_posDefProperClassToPic_eq`),
-and a class maps to `1` exactly when it is the class
-of the principal form (`posDefProperClassToPic_eq_one_iff`). The inverse via the opposite form is
-`posDefProperClassToPic_mk_eq_inv_of_eq_reflected`.
+On proper classes of primitive positive definite forms of discriminant $`-n`, through the bijection
+{forward_lean (ns := TauCeti.BinaryQuadraticForm)}`posDefProperClassToPic`, the class of a Dirichlet
+composition maps to the product
+({forward (full := TauCeti.BinaryQuadraticForm.posDefProperClassToPic_mk_mul_of_united)}`posDefProperClassToPic_mk_mul_of_united`),
+every pair of proper classes has united representatives whose composition represents the product
+({forward (full := TauCeti.BinaryQuadraticForm.exists_posDefProperClassToPic_mul_posDefProperClassToPic_eq)}`exists_posDefProperClassToPic_mul_posDefProperClassToPic_eq`),
+and a class maps to $`1` exactly when it is the class of the principal form
+({forward (full := TauCeti.BinaryQuadraticForm.posDefProperClassToPic_eq_one_iff)}`posDefProperClassToPic_eq_one_iff`).
+The inverse via the opposite form is
+{name (scope := "TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.Reflection")}`TauCeti.BinaryQuadraticForm.posDefProperClassToPic_mk_eq_inv_of_eq_reflected`.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §3, Lemma 3.2 and the definition of Dirichlet
+* D. A. Cox, _Primes of the Form x² + ny²_, §3, Lemma 3.2 and the definition of Dirichlet
   composition, and §7, Theorem 7.7.
 -/
 
@@ -61,10 +73,11 @@ section Composition
 
 variable {D : ℤ} {a a' B C : ℤ} [Fact (¬ IsSquare D)]
 
-/-- **Dirichlet composition multiplies form ideals.** For a nonsquare discriminant
-`D = B² - 4aa'C` and a primitive form `(a, B, a'C)`, the ideals of `(a, B, a'C)` and `(a', B, aC)`
-multiply to the ideal of `(aa', B, C)`:
-`(aℤ + τℤ)(a'ℤ + τℤ) = aa'ℤ + τℤ` with `τ = (-B + √D)/2`. -/
+/-- *Dirichlet composition multiplies form ideals.* For a nonsquare discriminant $`D = B^2 - 4aa'C`
+and a primitive form $`(a, B, a'C)`, the ideals of $`(a, B, a'C)` and $`(a', B, aC)` multiply to the
+ideal of $`(aa', B, C)`:
+$`(a\mathbb{Z} + \tau\mathbb{Z})(a'\mathbb{Z} + \tau\mathbb{Z}) = aa'\mathbb{Z} + \tau\mathbb{Z}`
+with $`\tau = (-B + \sqrt{D})/2`. -/
 theorem fractionalIdeal_mk_mul_fractionalIdeal_mk
     (hD : (⟨a * a', B, C⟩ : BinaryQuadraticForm ℤ).discrim = D)
     (hprim : (⟨a, B, a' * C⟩ : BinaryQuadraticForm ℤ).IsPrimitive) :
@@ -122,9 +135,10 @@ section Pic
 
 variable (D : ℤ) (hD : D % 4 = 0 ∨ D % 4 = 1) [Fact (¬ IsSquare D)]
 
-/-- **Dirichlet composition is the Picard group law.** If primitive forms `f = (a, B, a'C)` and
-`g = (a', B, aC)` of nonsquare discriminant `D` have Dirichlet composition `h = (aa', B, C)`, then
-the Picard class of `h` is the product of those of `f` and `g`. -/
+/-- *Dirichlet composition is the Picard group law.* If primitive forms $`f = (a, B, a'C)` and
+$`g = (a', B, aC)` of nonsquare discriminant {lean}`D` have Dirichlet composition
+$`h = (aa', B, C)`, then the Picard class of {lean}`h` is the product of those of {lean}`f` and
+{lean}`g`. -/
 theorem picClass_mul_picClass_of_united {a a' B C : ℤ} {f g h : primitiveForms D}
     (hf : (f : BinaryQuadraticForm ℤ) = ⟨a, B, a' * C⟩)
     (hg : (g : BinaryQuadraticForm ℤ) = ⟨a', B, a * C⟩)
@@ -144,10 +158,10 @@ theorem picClass_mul_picClass_of_united {a a' B C : ℤ} {f g h : primitiveForms
     coe_invertibleFractionalIdeal]
   exact fractionalIdeal_mk_mul_fractionalIdeal_mk hhD hfp
 
-/-- **Every Picard product is the class of a Dirichlet composition.** For primitive forms `f`
-and `g` of nonsquare discriminant `D` there are united representatives `γ • f = (a, B, a'C)` and
-`δ • g = (a', B, aC)`, and the Picard class of their composition `h = (aa', B, C)` is the product
-of those of `f` and `g`. -/
+/-- *Every Picard product is the class of a Dirichlet composition.* For primitive forms {lean}`f`
+and {lean}`g` of nonsquare discriminant {lean}`D` there are united representatives
+$`\gamma \cdot f = (a, B, a'C)` and $`\delta \cdot g = (a', B, aC)`, and the Picard class of their
+composition $`h = (aa', B, C)` is the product of those of {lean}`f` and {lean}`g`. -/
 theorem exists_picClass_mul_picClass_eq (f g : primitiveForms D) :
     ∃ (γ δ : SL(2, ℤ)) (a a' B C : ℤ) (h : primitiveForms D),
       ((γ • f : primitiveForms D) : BinaryQuadraticForm ℤ) = ⟨a, B, a' * C⟩ ∧
@@ -172,7 +186,7 @@ theorem exists_picClass_mul_picClass_eq (f g : primitiveForms D) :
   rw [← picClass_smul D hD γ f, ← picClass_smul D hD δ g]
   exact picClass_mul_picClass_of_united D hD hf hg rfl
 
-/-- **The principal form has trivial Picard class.** -/
+/-- *The principal form has trivial Picard class.* -/
 @[simp] theorem picClass_principalForm :
     picClass D hD ⟨principalForm D, principalForm_mem_primitiveForms hD⟩ = 1 :=
   picClass_eq_one_of_isUnit_a D hD (by simp)
@@ -185,10 +199,10 @@ section PosDef
 
 variable (n : ℕ) [NeZero n] (hn : (-n : ℤ) % 4 = 0 ∨ (-n : ℤ) % 4 = 1)
 
-/-- **Dirichlet composition of positive definite classes.** If primitive positive definite forms
-`f = (a, B, a'C)` and `g = (a', B, aC)` of discriminant `-n` have Dirichlet composition
-`h = (aa', B, C)`, then the Picard class of the proper class of `h` is the product of those of `f`
-and `g`. -/
+/-- *Dirichlet composition of positive definite classes.* If primitive positive definite forms
+$`f = (a, B, a'C)` and $`g = (a', B, aC)` of discriminant $`-n` have Dirichlet composition
+$`h = (aa', B, C)`, then the Picard class of the proper class of {lean}`h` is the product of those
+of {lean}`f` and {lean}`g`. -/
 theorem posDefProperClassToPic_mk_mul_of_united {a a' B C : ℤ}
     {f g h : ↥(posDef n ⊓ primitiveForms (-n))}
     (hf : (f : BinaryQuadraticForm ℤ) = ⟨a, B, a' * C⟩)
@@ -199,9 +213,9 @@ theorem posDefProperClassToPic_mk_mul_of_united {a a' B C : ℤ}
   simp only [posDefProperClassToPic_mk]
   exact picClass_mul_picClass_of_united (-n) hn hf hg hh
 
-/-- **Every product of positive definite proper classes is a Dirichlet composition.** Any two
-proper classes of primitive positive definite forms of discriminant `-n` have representatives
-`f = (a, B, a'C)` and `g = (a', B, aC)`; their composition `h = (aa', B, C)` is again primitive
+/-- *Every product of positive definite proper classes is a Dirichlet composition.* Any two
+proper classes of primitive positive definite forms of discriminant $`-n` have representatives
+$`f = (a, B, a'C)` and $`g = (a', B, aC)`; their composition $`h = (aa', B, C)` is again primitive
 positive definite, and its proper class maps to the product of the Picard classes. -/
 theorem exists_posDefProperClassToPic_mul_posDefProperClassToPic_eq
     (q₁ q₂ : PosDefProperClass n) :
@@ -232,7 +246,7 @@ theorem exists_posDefProperClassToPic_mul_posDefProperClassToPic_eq
     orbitRel.Quotient.quotient_smul_eq, orbitRel.Quotient.quotient_smul_eq, hf', hg', rfl, ?_⟩
   simpa only [posDefProperClassToPic_mk] using hpic
 
-/-- **The principal proper class has trivial Picard class.** -/
+/-- *The principal proper class has trivial Picard class.* -/
 theorem posDefProperClassToPic_principalForm :
     posDefProperClassToPic n hn
       (Quotient.mk _ ⟨principalForm (-n), principalForm_mem_posDef_inf_primitiveForms n hn⟩) =
@@ -240,8 +254,8 @@ theorem posDefProperClassToPic_principalForm :
   rw [posDefProperClassToPic_mk]
   exact picClass_principalForm (-n) hn
 
-/-- **The trivial Picard class is the class of the principal form.** A proper class of primitive
-positive definite forms of discriminant `-n` has trivial Picard class exactly when it is the class
+/-- *The trivial Picard class is the class of the principal form.* A proper class of primitive
+positive definite forms of discriminant $`-n` has trivial Picard class exactly when it is the class
 of the principal form. -/
 theorem posDefProperClassToPic_eq_one_iff (q : PosDefProperClass n) :
     posDefProperClassToPic n hn q = 1 ↔

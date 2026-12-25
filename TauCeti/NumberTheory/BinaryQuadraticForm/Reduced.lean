@@ -9,48 +9,57 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Data.Int.Interval
 public import TauCeti.NumberTheory.BinaryQuadraticForm.Basic
 import TauCeti.Algebra.QuadraticDiscriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced binary quadratic forms
 
-An integral binary quadratic form `a x² + b x y + c y²` is **reduced** when `|b| ≤ a ≤ c`, and
-`0 ≤ b` whenever `|b| = a` or `a = c` (Cohen, Definition 5.3.2). Every positive-definite form is
-`SL₂(ℤ)`-equivalent to exactly one reduced form, the boundary conditions being what removes the
-double count on the edges of the fundamental domain. This file defines the predicate and, for
-`D ≠ 0`, the finite set of reduced forms of discriminant `-D`: a reduced form of discriminant
-`-D < 0` has `|b| ≤ a ≤ √(D / 3)` and `c ≤ D / 3`, so the set is a filter of an explicit box and is
-decidable. Weighted, it counts the Hurwitz class number `TauCeti.hurwitzClassNumber`.
+An integral binary quadratic form $`a x^2 + b x y + c y^2` is *reduced* when $`|b| \le a \le c`, and
+$`0 \le b` whenever $`|b| = a` or $`a = c` (Cohen, Definition 5.3.2). Every positive-definite form
+is $`\operatorname{SL}_2(\mathbb{Z})`-equivalent to exactly one reduced form, the boundary
+conditions being what removes the double count on the edges of the fundamental domain. This file
+defines the predicate and, for $`D \ne 0`, the finite set of reduced forms of discriminant $`-D`: a
+reduced form of discriminant $`-D < 0` has $`|b| \le a \le \sqrt{D / 3}` and $`c \le D / 3`, so the
+set is a filter of an explicit box and is decidable. Weighted, it counts the Hurwitz class number
+{name (scope := "TauCeti.NumberTheory.HurwitzClassNumber")}`TauCeti.hurwitzClassNumber`.
 
 ## Main definitions
 
-* `TauCeti.IsReducedForm f`: the form `f = a x² + b x y + c y²` is reduced.
-* `TauCeti.reducedForms D`: for `D ≠ 0`, the finite set of reduced forms of discriminant `-D`.
+* {forward_lean}`TauCeti.IsReducedForm f`: the form $`f = a x^2 + b x y + c y^2` is reduced.
+* {forward_lean}`TauCeti.reducedForms D`: for $`D \ne 0`, the finite set of reduced forms of
+  discriminant $`-D`.
 
 ## Main results
 
-* `TauCeti.mem_reducedForms`: for `D ≠ 0`, `f ∈ reducedForms D` exactly when `f.discrim = -D` and
-  `f` is reduced, so the box the definition searches is no restriction.
-* `TauCeti.a_pos_of_mem_reducedForms`, `TauCeti.mk_neg_mem_reducedForms`: a reduced form of
-  discriminant `-D` has `0 < a`, and `⟨a, -b, c⟩` is reduced along with `⟨a, b, c⟩` when
-  `|b| < a < c`.
-* `TauCeti.reducedForms_eq_empty_of_mod_four_eq_one_or_two`: there are no reduced forms of
-  discriminant `-D` when `D ≡ 1, 2 (mod 4)`, since a discriminant `b² - 4 a c` is `0` or `1`
-  modulo `4` (`Int.discrim_emod_four`).
-* `TauCeti.IsReducedForm.c_le_eval`: a reduced form takes no value below `c` at `(x, y)` with
-  `y ≠ 0`.
-* `TauCeti.IsReducedForm.three_mul_a_sq_le_neg_discrim` and
-  `TauCeti.IsReducedForm.neg_discrim_le_four_mul_c_sq`: the coefficients of a reduced form of
-  discriminant `-D` satisfy `3 a² ≤ D ≤ 4 c²`.
-* `TauCeti.IsReducedForm.sqrt_div_two_le_c`: the real form `√D / 2 ≤ c` of the last bound.
+* {forward}`TauCeti.mem_reducedForms`: for $`D \ne 0`,
+  {forward_lean (ns := TauCeti.IsReducedForm)}`f ∈ reducedForms D` exactly when
+  $`\operatorname{disc}(f) = -D` and $`f` is reduced, so the box the definition searches is no
+  restriction.
+* {forward}`TauCeti.a_pos_of_mem_reducedForms`, {forward}`TauCeti.mk_neg_mem_reducedForms`: a
+  reduced form of discriminant $`-D` has $`0 < a`, and $`\langle a, -b, c\rangle` is reduced along
+  with $`\langle a, b, c\rangle` when $`|b| < a < c`.
+* {forward}`TauCeti.reducedForms_eq_empty_of_mod_four_eq_one_or_two`: there are no reduced forms of
+  discriminant $`-D` when $`D \equiv 1, 2 (\operatorname{mod}(4))`, since a discriminant
+  $`b^2 - 4 a c` is $`0` or $`1` modulo $`4` ({name}`Int.discrim_emod_four`).
+* {forward}`TauCeti.IsReducedForm.c_le_eval`: a reduced form takes no value below $`c` at $`(x, y)`
+  with $`y \ne 0`.
+* {forward}`TauCeti.IsReducedForm.three_mul_a_sq_le_neg_discrim` and
+  {forward}`TauCeti.IsReducedForm.neg_discrim_le_four_mul_c_sq`: the coefficients of a reduced form
+  of discriminant $`-D` satisfy $`3 a^2 \le D \le 4 c^2`.
+* {forward}`TauCeti.IsReducedForm.sqrt_div_two_le_c`: the real form $`\sqrt{D} / 2 \le c` of the
+  last bound.
 
 ## Implementation notes
 
-The definitions are exposed, so that the kernel can evaluate `reducedForms D`, as `decide` does for
-the values of `TauCeti.hurwitzClassNumber`.
+The definitions are exposed, so that the kernel can evaluate
+{forward_lean (ns := TauCeti.IsReducedForm)}`reducedForms D`, as {name}`decide` does for the values
+of {name (scope := "TauCeti.NumberTheory.HurwitzClassNumber")}`TauCeti.hurwitzClassNumber`.
 
 ## References
 
-* H. Cohen, *A Course in Computational Algebraic Number Theory*, GTM 138, §5.3.
+* H. Cohen, _A Course in Computational Algebraic Number Theory_, GTM 138, §5.3.
 -/
 
 @[expose] public section
@@ -59,44 +68,48 @@ open Finset
 
 namespace TauCeti
 
-/-- The integral binary quadratic form `f = a x² + b x y + c y²` is **reduced**: `|b| ≤ a ≤ c`,
-and `0 ≤ b` whenever `|b| = a` or `a = c` (Cohen, Definition 5.3.2).
+/-- The integral binary quadratic form $`f = a x^2 + b x y + c y^2` is *reduced*:
+$`|b| \le a \le c`, and $`0 \le b` whenever $`|b| = a` or $`a = c` (Cohen, Definition 5.3.2).
 
-For a positive-definite form this picks exactly one representative of each `SL₂(ℤ)`-class: the
-inequalities place the root `τ = (-b + i √(4 a c - b²)) / (2 a)` of `a τ² + b τ + c` in
-`ModularGroup.fd`, and the sign condition chooses one of each pair of boundary points that `SL₂(ℤ)`
-identifies. Definiteness is not part of the predicate (`IsReducedForm ⟨0, 0, 1⟩` holds), but a
-reduced form with `f.discrim < 0` has `0 < f.a` (`pos_of_nonneg_of_discrim_lt_zero`). -/
+For a positive-definite form this picks exactly one representative of each
+$`\operatorname{SL}_2(\mathbb{Z})`-class: the inequalities place the root
+$`\tau = (-b + i \sqrt{4 a c - b^2}) / (2 a)` of $`a \tau^2 + b \tau + c` in
+{name (scope := "Mathlib.NumberTheory.Modular")}`ModularGroup.fd`, and the sign condition chooses
+one of each pair of boundary points that $`\operatorname{SL}_2(\mathbb{Z})` identifies. Definiteness
+is not part of the predicate ({lean}`IsReducedForm ⟨0, 0, 1⟩` holds), but a reduced form with
+{lean}`f.discrim < 0` has {lean}`0 < f.a` ({name}`pos_of_nonneg_of_discrim_lt_zero`). -/
 def IsReducedForm (f : BinaryQuadraticForm ℤ) : Prop :=
   |f.b| ≤ f.a ∧ f.a ≤ f.c ∧ (|f.b| = f.a ∨ f.a = f.c → 0 ≤ f.b)
 deriving Decidable
 
-/-- The form `f = a x² + b x y + c y²` is reduced exactly when `|b| ≤ a ≤ c`, and `0 ≤ b` whenever
-`|b| = a` or `a = c`. -/
+/-- The form $`f = a x^2 + b x y + c y^2` is reduced exactly when $`|b| \le a \le c`, and $`0 \le b`
+whenever $`|b| = a` or $`a = c`. -/
 theorem isReducedForm_iff {f : BinaryQuadraticForm ℤ} :
     IsReducedForm f ↔ |f.b| ≤ f.a ∧ f.a ≤ f.c ∧ (|f.b| = f.a ∨ f.a = f.c → 0 ≤ f.b) :=
   Iff.rfl
 
-/-- Scaling by a positive integer preserves and reflects reducedness: `r • f` is reduced exactly
-when `f` is. -/
+/-- Scaling by a positive integer preserves and reflects reducedness: $`r \cdot f` is reduced
+exactly when {lean}`f` is. -/
 @[simp] theorem isReducedForm_smul_iff {r : ℤ} (hr : 0 < r) {f : BinaryQuadraticForm ℤ} :
     IsReducedForm (r • f) ↔ IsReducedForm f := by
   simp only [isReducedForm_iff, BinaryQuadraticForm.smul_a', BinaryQuadraticForm.smul_b',
     BinaryQuadraticForm.smul_c', smul_eq_mul, abs_mul, abs_of_pos hr, mul_le_mul_iff_right₀ hr,
     mul_right_inj' hr.ne', mul_nonneg_iff_of_pos_left hr]
 
-/-- The reduced forms `a x² + b x y + c y²` of discriminant `b² - 4 a c = -D`.
+/-- The reduced forms $`a x^2 + b x y + c y^2` of discriminant $`b^2 - 4 a c = -D`.
 
-The definition searches the box `1 ≤ a ≤ √(D / 3)`, `|b| ≤ √(D / 3)`, `1 ≤ c ≤ D / 3` (with
-`Nat.sqrt`), which makes it a finite, decidable set; `mem_reducedForms` shows that for `D ≠ 0` this
-box loses nothing. For `D = 0` the box is empty, so `reducedForms 0 = ∅`, although every `c y²`
-with `0 ≤ c` is a reduced form of discriminant `0`. -/
+The definition searches the box $`1 \le a \le \sqrt{D / 3}`, $`|b| \le \sqrt{D / 3}`,
+$`1 \le c \le D / 3` (with {name}`Nat.sqrt`), which makes it a finite, decidable set;
+{forward}`mem_reducedForms` shows that for $`D \ne 0` this box loses nothing. For $`D = 0` the box
+is empty, so {lean}`reducedForms 0 = ∅`, although every $`c y^2` with $`0 \le c` is a reduced form
+of discriminant $`0`. -/
 def reducedForms (D : ℕ) : Finset (BinaryQuadraticForm ℤ) :=
   {f ∈ (Icc 1 ((D / 3).sqrt : ℤ) ×ˢ Icc (-(D / 3).sqrt : ℤ) (D / 3).sqrt ×ˢ Icc 1 (D / 3 : ℤ)).map
     BinaryQuadraticForm.equivProd.symm.toEmbedding | f.discrim = -D ∧ IsReducedForm f}
 
-/-- **The reduced forms of discriminant `-D`**: for `D ≠ 0`, `f ∈ reducedForms D` exactly when
-`f.discrim = -D` and `f` is reduced, so the box that `reducedForms` searches loses nothing. -/
+/-- *The reduced forms of discriminant $`-D`*: for $`D \ne 0`, {lean}`f ∈ reducedForms D` exactly
+when {lean}`f.discrim = -D` and {lean}`f` is reduced, so the box that {name}`reducedForms` searches
+loses nothing. -/
 @[simp] theorem mem_reducedForms {D : ℕ} (hD : D ≠ 0) {f : BinaryQuadraticForm ℤ} :
     f ∈ reducedForms D ↔ f.discrim = -D ∧ IsReducedForm f := by
   refine mem_filter.trans <| and_iff_right_of_imp fun h ↦ mem_map_equiv.2 ?_
@@ -114,10 +127,10 @@ def reducedForms (D : ℕ) : Finset (BinaryQuadraticForm ℤ) :=
   have hn : a ≤ (D / 3).sqrt := Nat.le_sqrt.2 <| by lia
   lia
 
-/-- The search box of `reducedForms 0` is empty. -/
+/-- The search box of {lean}`reducedForms 0` is empty. -/
 @[simp] theorem reducedForms_zero : reducedForms 0 = ∅ := rfl
 
-/-- A reduced form of discriminant `-D` has positive first coefficient. -/
+/-- A reduced form of discriminant $`-D` has positive first coefficient. -/
 theorem a_pos_of_mem_reducedForms {D : ℕ} {f : BinaryQuadraticForm ℤ} (hf : f ∈ reducedForms D) :
     0 < f.a := by
   rcases eq_or_ne D 0 with rfl | hD
@@ -127,8 +140,8 @@ theorem a_pos_of_mem_reducedForms {D : ℕ} {f : BinaryQuadraticForm ℤ} (hf : 
   rw [← BinaryQuadraticForm.discrim_def, hd]
   lia
 
-/-- Changing the sign of the middle coefficient of a reduced form `⟨a, b, c⟩` with `|b| < a < c`
-gives a reduced form `⟨a, -b, c⟩` of the same discriminant. -/
+/-- Changing the sign of the middle coefficient of a reduced form $`\langle a, b, c\rangle` with
+$`|b| < a < c` gives a reduced form $`\langle a, -b, c\rangle` of the same discriminant. -/
 theorem mk_neg_mem_reducedForms {D : ℕ} {f : BinaryQuadraticForm ℤ} (hf : f ∈ reducedForms D)
     (hba : |f.b| < f.a) (hac : f.a < f.c) : ⟨f.a, -f.b, f.c⟩ ∈ reducedForms D := by
   rcases eq_or_ne D 0 with rfl | hD
@@ -140,8 +153,8 @@ theorem mk_neg_mem_reducedForms {D : ℕ} {f : BinaryQuadraticForm ℤ} (hf : f 
   · simp only [isReducedForm_iff, abs_neg]
     exact ⟨hba.le, hac.le, fun h ↦ by lia⟩
 
-/-- There are no reduced forms of discriminant `-D` when `D ≡ 1, 2 (mod 4)`: a discriminant
-`b² - 4 a c` is `0` or `1` modulo `4` (`Int.discrim_emod_four`). -/
+/-- There are no reduced forms of discriminant $`-D` when $`D \equiv 1, 2 (\operatorname{mod}(4))`:
+a discriminant $`b^2 - 4 a c` is $`0` or $`1` modulo $`4` ({name}`Int.discrim_emod_four`). -/
 @[simp]
 theorem reducedForms_eq_empty_of_mod_four_eq_one_or_two {D : ℕ} (hD : D % 4 = 1 ∨ D % 4 = 2) :
     reducedForms D = ∅ :=
@@ -149,16 +162,16 @@ theorem reducedForms_eq_empty_of_mod_four_eq_one_or_two {D : ℕ} (hD : D % 4 = 
     have := f.discrim_def ▸ Int.discrim_emod_four f.a f.b f.c
     lia
 
-/-- The first coefficient of a reduced form is nonnegative: `0 ≤ |b| ≤ a`. -/
+/-- The first coefficient of a reduced form is nonnegative: $`0 \le |b| \le a`. -/
 theorem IsReducedForm.a_nonneg {f : BinaryQuadraticForm ℤ} (hf : IsReducedForm f) : 0 ≤ f.a :=
   (abs_nonneg f.b).trans hf.1
 
-/-- The last coefficient of a reduced form is nonnegative: `0 ≤ a ≤ c`. -/
+/-- The last coefficient of a reduced form is nonnegative: $`0 \le a \le c`. -/
 theorem IsReducedForm.c_nonneg {f : BinaryQuadraticForm ℤ} (hf : IsReducedForm f) : 0 ≤ f.c :=
   hf.a_nonneg.trans hf.2.1
 
-/-- **A reduced form takes no value below `c` off the axis `y = 0`**: if `f = a x² + b x y + c y²`
-is reduced and `y ≠ 0`, then `c ≤ f(x, y)`. -/
+/-- *A reduced form takes no value below $`c` off the axis $`y = 0`*: if
+$`f = a x^2 + b x y + c y^2` is reduced and $`y \ne 0`, then $`c \le f(x, y)`. -/
 theorem IsReducedForm.c_le_eval {f : BinaryQuadraticForm ℤ} (hf : IsReducedForm f) (x : ℤ)
     {y : ℤ} (hy : y ≠ 0) : f.c ≤ f.eval x y := by
   have ha := hf.a_nonneg
@@ -183,26 +196,27 @@ theorem IsReducedForm.c_le_eval {f : BinaryQuadraticForm ℤ} (hf : IsReducedFor
       mul_le_mul_of_nonneg_right hba (mul_nonneg hx0 (by lia))
     nlinarith [mul_nonneg (mul_nonneg ha hx0) (sub_nonneg.2 h.le)]
 
-/-- The first coefficient of a reduced form `f = a x² + b x y + c y²` satisfies
-`3 a² ≤ -disc f`; for discriminant `-d < 0` this says `a ≤ √(d / 3)`. -/
+/-- The first coefficient of a reduced form $`f = a x^2 + b x y + c y^2` satisfies
+$`3 a^2 \le -\operatorname{disc}(f)`; for discriminant $`-d < 0` this says $`a \le \sqrt{d / 3}`. -/
 theorem IsReducedForm.three_mul_a_sq_le_neg_discrim {f : BinaryQuadraticForm ℤ}
     (hf : IsReducedForm f) : 3 * f.a ^ 2 ≤ -f.discrim := by
   obtain ⟨hba, hac, -⟩ := hf
   rw [BinaryQuadraticForm.discrim_def, discrim]
   nlinarith [sq_le_sq' (abs_le.1 hba).1 (abs_le.1 hba).2, abs_nonneg f.b]
 
-/-- **The last coefficient of a reduced form**: if `f = a x² + b x y + c y²` is reduced, then
-`-disc f ≤ 4 c²`; for discriminant `-d < 0` this says `c ≥ √d / 2`
-(`IsReducedForm.sqrt_div_two_le_c`). Equality needs `b = 0` and `a = c`; see
-`IsReducedForm.neg_discrim_lt_four_mul_c_sq` for the strict bound of a primitive form. -/
+/-- *The last coefficient of a reduced form*: if $`f = a x^2 + b x y + c y^2` is reduced, then
+$`-\operatorname{disc}(f) \le 4 c^2`; for discriminant $`-d < 0` this says $`c \ge \sqrt{d} / 2`
+({forward}`IsReducedForm.sqrt_div_two_le_c`). Equality needs $`b = 0` and $`a = c`; see
+{name (scope := "TauCeti.NumberTheory.BinaryQuadraticForm.PrimitiveReduced")}`TauCeti.IsReducedForm.neg_discrim_lt_four_mul_c_sq`
+for the strict bound of a primitive form. -/
 theorem IsReducedForm.neg_discrim_le_four_mul_c_sq {f : BinaryQuadraticForm ℤ}
     (hf : IsReducedForm f) : -f.discrim ≤ 4 * f.c ^ 2 := by
   obtain ⟨hba, hac, -⟩ := hf
   rw [BinaryQuadraticForm.discrim_def, discrim]
   nlinarith [abs_nonneg f.b, sq_nonneg f.b]
 
-/-- For a reduced form `f` of discriminant `-d`, `√d / 2 ≤ c`: the real form of
-`IsReducedForm.neg_discrim_le_four_mul_c_sq`. -/
+/-- For a reduced form {lean}`f` of discriminant $`-d`, $`\sqrt{d} / 2 \le c`: the real form of
+{name}`IsReducedForm.neg_discrim_le_four_mul_c_sq`. -/
 theorem IsReducedForm.sqrt_div_two_le_c {f : BinaryQuadraticForm ℤ} (hf : IsReducedForm f)
     {d : ℕ} (hd : f.discrim = -d) : √d / 2 ≤ f.c := by
   have h := hf.neg_discrim_le_four_mul_c_sq

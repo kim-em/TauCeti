@@ -21,9 +21,10 @@ numbers, while a consistency property
 ({name (scope := "TauCeti.ModelTheory.ModelExistence.ConsistencyProperty")}`FirstOrder.Language.ConsistencyProperty`)
 is a family of sets of $`L_{\omega_1\omega}` sentences of the Henkin expansion $`L[[\mathbb{N}]]`.
 This file matches the two, for an arbitrary type $`\alpha` of variables. The _Henkin sentence_
-`φ.toHenkin` of a formula $`\varphi` in {name}`FirstOrder.Language.BoundedFormula` over $`L`,
-$`\alpha` and $`n` reads each free variable $`c` as the constant `L.con c` of $`L[[\alpha]]` and
-embeds the result into $`L_{\omega_1\omega}`, keeping the $`n` bound positions;
+{forward}`FirstOrder.Language.BoundedFormula.toHenkin` of a formula $`\varphi` in
+{name}`FirstOrder.Language.BoundedFormula` over $`L`, $`\alpha` and $`n` reads each free variable
+$`c` as the constant {name}`FirstOrder.Language.con` $`c` of $`L[[\alpha]]` and embeds the result
+into $`L_{\omega_1\omega}`, keeping the $`n` bound positions;
 {forward}`FirstOrder.Language.Term.toHenkin` of $`t` does the same for a term $`t` in
 {name}`FirstOrder.Language.Term` over $`L` and $`\alpha`.
 
@@ -98,7 +99,7 @@ end BoundedFormula
 namespace Term
 
 /-- The closed term of the constant expansion $`L[[\alpha]]` obtained from a term with variables in
-{lean}`α` by reading each variable $`c` as the Henkin constant `L.con c`. -/
+{lean}`α` by reading each variable $`c` as the Henkin constant {lean}`L.con` $`c`. -/
 def toHenkin (t : L.Term α) : L[[α]].Term (Empty ⊕ Fin 0) :=
   constantsVarsEquivLeft.symm (t.relabel fun c => Sum.inl (Sum.inl c))
 
@@ -122,8 +123,8 @@ theorem toHenkin_func {l : ℕ} (f : L.Functions l) (ts : Fin l → L.Term α) :
   rfl
 
 /-- The Henkin reading of a term with free variables in {lean}`α` and {lean}`n` bound positions:
-each free variable $`c` is read as the Henkin constant `L.con c` of $`L[[\alpha]]`, and the bound
-positions are kept. For $`n = 0` this is {name}`Term.toHenkin`
+each free variable $`c` is read as the Henkin constant {lean}`L.con` $`c` of $`L[[\alpha]]`, and
+the bound positions are kept. For $`n = 0` this is {name}`Term.toHenkin`
 ({forward}`Term.toHenkinBounded_relabel_sumInl`). -/
 def toHenkinBounded {n : ℕ} (t : L.Term (α ⊕ Fin n)) : L[[α]].Term (Empty ⊕ Fin n) :=
   constantsVarsEquivLeft.symm (t.relabel (Sum.map Sum.inl id))
@@ -201,9 +202,9 @@ end Term
 namespace BoundedFormula
 
 /-- The *Henkin sentence* of a first-order formula with free variables in {lean}`α`: each free
-variable $`c` is read as the Henkin constant `L.con c` of $`L[[\alpha]]`, and the result is embedded
-into $`L_{\omega_1\omega}`. Bound positions are kept, so for a formula with {lean}`n` bound
-positions the result has {lean}`n` bound positions. -/
+variable $`c` is read as the Henkin constant {lean}`L.con` $`c` of $`L[[\alpha]]`, and the result
+is embedded into $`L_{\omega_1\omega}`. Bound positions are kept, so for a formula with {lean}`n`
+bound positions the result has {lean}`n` bound positions. -/
 def toHenkin {n : ℕ} (φ : L.BoundedFormula α n) : L[[α]].BoundedFormulaω Empty n :=
   BoundedFormulaInf.constantsVarsEquiv.symm
     (TauCeti.BoundedFormulaInf.subst φ.toInf fun c => Term.var (Sum.inl c))

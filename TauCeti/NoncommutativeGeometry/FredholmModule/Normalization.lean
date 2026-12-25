@@ -17,76 +17,87 @@ import TauCeti.Analysis.SpecialFunctions.Trigonometric.Sinc
 import TauCeti.NoncommutativeGeometry.FredholmModule.Degenerate
 import TauCeti.NoncommutativeGeometry.FredholmModule.DirectSum
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalization of Fredholm modules
 
-The operator `F` of a Fredholm module `(H, π, F)` only satisfies `F² = 1` modulo operators that
-become compact after multiplication by `π(a)`. The odd index pairing, through the projection
-`(1 + F) / 2`, and the Chern character are built from modules with `F² = 1` exactly, and every
+The operator $`F` of a Fredholm module $`(H, \pi, F)` only satisfies $`F^2 = 1` modulo operators
+that become compact after multiplication by $`\pi(a)`. The odd index pairing, through the projection
+$`(1 + F) / 2`, and the Chern character are built from modules with $`F^2 = 1` exactly, and every
 Fredholm module can be brought to that form in two steps.
 
-1. **The sine replacement.** For a self-adjoint `F` the operator `sin (π F / 2)`, defined by the
+1. *The sine replacement.* For a self-adjoint $`F` the operator $`\sin(\pi(F) / 2)`, defined by the
    continuous functional calculus, is a self-adjoint contraction. It still has compact commutators
-   with the representation, because the essential commutant of `π(A)` is closed under the
-   functional calculus, and its defect `sin (π F / 2)² - 1 = -cos (π F / 2)²` is a continuous
-   function of `F` times `F² - 1`, since `cos (π x / 2)` vanishes at `x = ±1`. The function
-   `sin (π x / 2)` fixes the essential values `±1`: a merely rescaled contraction such as `F / ‖F‖`
-   would in general not have a compact defect.
-2. **The doubling.** For a self-adjoint contraction `F`, put `S = √(1 - F²)`. On `H ⊕ H` the
-   operator
-   `F' = [[F, S], [S, -F]]`
-   is a self-adjoint involution, `F'² = 1`, because `S` commutes with `F` and `F² + S² = 1`. With
-   the representation `π ⊕ 0` the pair is again a Fredholm module: the commutator of `F'` with
-   `π(a) ⊕ 0` has the blocks `[F, π(a)]`, `-π(a) S` and `S π(a)`, and `S π(a)` is compact because
-   `(S π(a))* (S π(a)) = π(a*) (1 - F²) π(a)` is. In the even case the grading is `γ ⊕ -γ`.
+   with the representation, because the essential commutant of $`\pi(A)` is closed under the
+   functional calculus, and its defect $`\sin (\pi F / 2)^2 - 1 = -\cos (\pi F / 2)^2` is a
+   continuous function of $`F` times $`F^2 - 1`, since $`\cos(\pi(x) / 2)` vanishes at $`x = \pm1`.
+   The function $`\sin(\pi(x) / 2)` fixes the essential values $`\pm1`: a merely rescaled
+   contraction such as $`F / \|F\|` would in general not have a compact defect.
+2. *The doubling.* For a self-adjoint contraction $`F`, put $`S = \sqrt{1 - F^2}`. On $`H \oplus H`
+   the operator $`F' = [[F, S], [S, -F]]` is a self-adjoint involution, $`F'^2 = 1`, because $`S`
+   commutes with $`F` and $`F^2 + S^2 = 1`. With the representation $`\pi \oplus 0` the pair is
+   again a Fredholm module: the commutator of $`F'` with $`\pi(a) \oplus 0` has the blocks
+   $`[F, \pi(a)]`, $`-\pi(a) S` and $`S \pi(a)`, and $`S \pi(a)` is compact because
+   $`(S \pi(a))^* (S \pi(a)) = \pi(a^*) (1 - F^2) \pi(a)` is. In the even case the grading is
+   $`\gamma \oplus -\gamma`.
 
-Composing the two gives `FredholmModule.normalize` and `EvenFredholmModule.normalize`, Fredholm
-modules over the same algebra on `H ⊕ H` whose operator squares to `1`.
+Composing the two gives
+{forward (full := TauCeti.FredholmModule.normalize)}`FredholmModule.normalize` and
+{forward (full := TauCeti.EvenFredholmModule.normalize)}`EvenFredholmModule.normalize`, Fredholm
+modules over the same algebra on $`H \oplus H` whose operator squares to $`1`.
 
-**The index pairings survive normalization.** The sine replacement is the relatively compact
-perturbation of `M` by `sin (π F / 2) - F`, because `sin (π x / 2) - x` vanishes at `x = ±1` and
-is therefore a continuous function of `x` times `x² - 1`. The doubling is the relatively compact
-perturbation of the direct sum of `M` with the degenerate module `(H, 0, -F)` by its off-diagonal
-blocks. Index pairings are invariant under relatively compact perturbations, additive on direct
-sums and zero on degenerate modules, so the even index pairing of `M.normalize` with an idempotent
-`e` is the index of the original compression `π(e) F π(e) : π(e) H⁺ → π(e) H⁻`, which is Fredholm
-without any normalization. The odd index pairing is the index of a compression by `(1 + F) / 2`,
-which is Fredholm when `F² = 1`; then the sine replacement does nothing, the doubling is the direct
-sum above, and normalization again preserves the pairing.
+*The index pairings survive normalization.* The sine replacement is the relatively compact
+perturbation of $`M` by $`\sin(\pi(F) / 2) - F`, because $`\sin(\pi(x) / 2) - x` vanishes at
+$`x = \pm1` and is therefore a continuous function of $`x` times $`x^2 - 1`. The doubling is the
+relatively compact perturbation of the direct sum of $`M` with the degenerate module $`(H, 0, -F)`
+by its off-diagonal blocks. Index pairings are invariant under relatively compact perturbations,
+additive on direct sums and zero on degenerate modules, so the even index pairing of
+$`\operatorname{normalize}(M)` with an idempotent $`e` is the index of the original compression
+$`\pi(e) F \pi(e) : \pi(e) H^+ \to \pi(e) H^-`, which is Fredholm without any normalization. The odd
+index pairing is the index of a compression by $`(1 + F) / 2`, which is Fredholm when $`F^2 = 1`;
+then the sine replacement does nothing, the doubling is the direct sum above, and normalization
+again preserves the pairing.
 
-The operator `F'` is `ContinuousLinearMap.doublingOperator F`, a self-adjoint involution when `F`
-is a self-adjoint contraction (`ContinuousLinearMap.doublingOperator_mul_self`).
+The operator $`F'` is {name}`ContinuousLinearMap.doublingOperator` applied to $`F`, a self-adjoint
+involution when $`F` is a self-adjoint contraction
+({name}`ContinuousLinearMap.doublingOperator_mul_self`).
 
 ## Main definitions
 
-* `TauCeti.FredholmModule.sineReplacement`: the module with operator `sin (π F / 2)`.
-* `TauCeti.FredholmModule.doubleRep`: the representation `π ⊕ 0` on `H ⊕ H`.
-* `TauCeti.FredholmModule.double`: the doubled module on `H ⊕ H` of a module whose operator is a
-  contraction.
-* `TauCeti.FredholmModule.normalize`: the doubled sine replacement, with `F² = 1`.
-* `TauCeti.EvenFredholmModule.sineReplacement`, `TauCeti.EvenFredholmModule.double`,
-  `TauCeti.EvenFredholmModule.normalize`: the even versions, with grading `γ ⊕ -γ` on `H ⊕ H`.
+* {forward}`TauCeti.FredholmModule.sineReplacement`: the module with operator $`\sin(\pi(F) / 2)`.
+* {forward}`TauCeti.FredholmModule.doubleRep`: the representation $`\pi \oplus 0` on $`H \oplus H`.
+* {forward}`TauCeti.FredholmModule.double`: the doubled module on $`H \oplus H` of a module whose
+  operator is a contraction.
+* {forward}`TauCeti.FredholmModule.normalize`: the doubled sine replacement, with $`F^2 = 1`.
+* {forward}`TauCeti.EvenFredholmModule.sineReplacement`,
+  {forward}`TauCeti.EvenFredholmModule.double`, {forward}`TauCeti.EvenFredholmModule.normalize`: the
+  even versions, with grading $`\gamma \oplus -\gamma` on $`H \oplus H`.
 
 ## Main results
 
-* `TauCeti.FredholmModule.isCompactOperator_cfc_commutator`: `[f(F), π(a)]` is compact for every
-  real function `f`.
-* `TauCeti.FredholmModule.isCompactOperator_sqrt_mul_rep`: `√(1 - F²) π(a)` is compact.
-* `TauCeti.FredholmModule.normalize_operator_mul_self`: the normalized module has `F² = 1`.
-* `TauCeti.FredholmModule.sineReplacement_eq_perturb`,
-  `TauCeti.EvenFredholmModule.sineReplacement_eq_perturb`: the sine replacement is the relatively
-  compact perturbation of the module by `sin (π F / 2) - F`.
-* `TauCeti.FredholmModule.sineReplacement_eq_self`: if `F² = 1`, the sine replacement does nothing.
-* `TauCeti.EvenFredholmModule.indexPairing_normalize`: normalization preserves the even index
-  pairing with every idempotent.
-* `TauCeti.FredholmModule.oddIndexPairing_normalize`: normalization preserves the odd index pairing
-  of a module with `F² = 1`.
+* {forward}`TauCeti.FredholmModule.isCompactOperator_cfc_commutator`: $`[f(F), \pi(a)]` is compact
+  for every real function $`f`.
+* {forward}`TauCeti.FredholmModule.isCompactOperator_sqrt_mul_rep`: $`\sqrt{1 - F^2} \pi(a)` is
+  compact.
+* {forward}`TauCeti.FredholmModule.normalize_operator_mul_self`: the normalized module has
+  $`F^2 = 1`.
+* {forward}`TauCeti.FredholmModule.sineReplacement_eq_perturb`,
+  {forward}`TauCeti.EvenFredholmModule.sineReplacement_eq_perturb`: the sine replacement is the
+  relatively compact perturbation of the module by $`\sin(\pi(F) / 2) - F`.
+* {forward}`TauCeti.FredholmModule.sineReplacement_eq_self`: if $`F^2 = 1`, the sine replacement
+  does nothing.
+* {forward}`TauCeti.EvenFredholmModule.indexPairing_normalize`: normalization preserves the even
+  index pairing with every idempotent.
+* {forward}`TauCeti.FredholmModule.oddIndexPairing_normalize`: normalization preserves the odd index
+  pairing of a module with $`F^2 = 1`.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Academic Press (1994), Chapter IV, §1.
-* N. Higson, J. Roe, *Analytic K-Homology*, Oxford Mathematical Monographs (2000), §8.3
+* A. Connes, _Noncommutative Geometry_, Academic Press (1994), Chapter IV, §1.
+* N. Higson, J. Roe, _Analytic K-Homology_, Oxford Mathematical Monographs (2000), §8.3
   (Lemma 8.3.8 for the doubling).
 -/
 
@@ -117,8 +128,8 @@ theorem operator_mem_essentialCommutant :
     rintro _ ⟨a, rfl⟩
     exact M.isCompactOperator_commutator a
 
-/-- **Functions of `F` have compact commutators.** For every real function `f`, the commutator
-`[f(F), π(a)]` of the continuous functional calculus of `F` with the representation is
+/-- *Functions of $`F` have compact commutators.* For every real function {lean}`f`, the commutator
+$`[f(F), \pi(a)]` of the continuous functional calculus of $`F` with the representation is
 compact. -/
 theorem isCompactOperator_cfc_commutator (f : ℝ → ℝ) (a : A) :
     IsCompactOperator ⇑(cfc f M.operator * M.rep a - M.rep a * cfc f M.operator) :=
@@ -126,8 +137,8 @@ theorem isCompactOperator_cfc_commutator (f : ℝ → ℝ) (a : A) :
     (by rintro _ ⟨b, rfl⟩; exact ⟨star b, map_star M.rep b⟩) f M.operator_mem_essentialCommutant)
     _ ⟨a, rfl⟩
 
-/-- For a continuous `g`, the operator `g(F) (F² - 1)` is the functional calculus of
-`x ↦ g(x) (x² - 1)`. -/
+/-- For a continuous {lean}`g`, the operator $`g(F) (F^2 - 1)` is the functional calculus of
+$`x \mapsto g(x) (x^2 - 1)`. -/
 private theorem cfc_mul_mul_self_sub_one {g : ℝ → ℝ} (hg : Continuous g) :
     cfc (fun x => g x * (x * x - 1)) M.operator =
       cfc g M.operator * (M.operator * M.operator - 1) := by
@@ -137,8 +148,8 @@ private theorem cfc_mul_mul_self_sub_one {g : ℝ → ℝ} (hg : Continuous g) :
     cfc_mul (fun x : ℝ => x) (fun x : ℝ => x) M.operator, cfc_id' ℝ M.operator,
     cfc_const_one ℝ M.operator]
 
-/-- The defect of the sine replacement: `sin (π F / 2)² - 1 = g(F) (F² - 1)` for a continuous
-function `g`. -/
+/-- The defect of the sine replacement: $`\sin (\pi F / 2)^2 - 1 = g(F) (F^2 - 1)` for a continuous
+function $`g`. -/
 private theorem cfc_sin_mul_cfc_sin_sub_one :
     ∃ G : H →L[ℂ] H, cfc (fun x : ℝ => sin (π * x / 2)) M.operator *
       cfc (fun x : ℝ => sin (π * x / 2)) M.operator - 1 = G * (M.operator * M.operator - 1) := by
@@ -157,8 +168,8 @@ private theorem cfc_sin_mul_cfc_sin_sub_one :
   rw [← e₁, ← M.cfc_mul_mul_self_sub_one hg]
   exact cfc_congr fun x _ => mul_self_sin_pi_mul_div_two_sub_one x
 
-/-- **The sine replacement** of a Fredholm module: the operator `F` is replaced by the
-self-adjoint contraction `sin (π F / 2)` (`norm_sineReplacement_operator_le_one`), with the same
+/-- *The sine replacement* of a Fredholm module: the operator $`F` is replaced by the self-adjoint
+contraction $`\sin(\pi(F) / 2)` ({forward}`norm_sineReplacement_operator_le_one`), with the same
 representation. -/
 def sineReplacement : FredholmModule A H where
   rep := M.rep
@@ -183,9 +194,9 @@ theorem sineReplacement_operator :
 theorem norm_sineReplacement_operator_le_one : ‖M.sineReplacement.operator‖ ≤ 1 :=
   norm_cfc_le zero_le_one fun x _ => by simpa using abs_sin_le_one (π * x / 2)
 
-/-- **The sine replacement is a relatively compact perturbation.** `(sin (π F / 2) - F) π(a)` is
-compact for every `a`, because `sin (π x / 2) - x` is a continuous function of `x` times
-`x² - 1`. -/
+/-- *The sine replacement is a relatively compact perturbation.* $`(\sin(\pi(F) / 2) - F) \pi(a)` is
+compact for every {lean}`a`, because $`\sin(\pi(x) / 2) - x` is a continuous function of $`x` times
+$`x^2 - 1`. -/
 theorem isCompactOperator_sineReplacement_operator_sub_operator_mul (a : A) :
     IsCompactOperator ⇑((M.sineReplacement.operator - M.operator) * M.rep a) := by
   have hF := M.isSelfAdjoint_operator
@@ -208,16 +219,17 @@ theorem isCompactOperator_sineReplacement_operator_sub_operator_mul (a : A) :
   rw [h, mul_assoc]
   exact (M.isCompactOperator_mul_self_sub_one_mul a).mul_left _
 
-/-- **The sine replacement as a perturbation.** The sine replacement of `M` is its relatively
-compact perturbation (`FredholmModule.perturb`) by the self-adjoint operator `sin (π F / 2) - F`. -/
+/-- *The sine replacement as a perturbation.* The sine replacement of {lean}`M` is its relatively
+compact perturbation ({name}`FredholmModule.perturb`) by the self-adjoint operator
+$`\sin(\pi(F) / 2) - F`. -/
 theorem sineReplacement_eq_perturb :
     M.sineReplacement = M.perturb (M.sineReplacement.operator - M.operator)
       (M.sineReplacement.isSelfAdjoint_operator.sub M.isSelfAdjoint_operator)
       M.isCompactOperator_sineReplacement_operator_sub_operator_mul := by
   ext1 <;> simp
 
-/-- If `F² = 1`, the sine replacement does nothing: the spectrum of `F` lies in `{-1, 1}`, where
-`sin (π x / 2) = x`. -/
+/-- If $`F^2 = 1`, the sine replacement does nothing: the spectrum of $`F` lies in $`\{-1, 1\}`,
+where $`\sin(\pi(x) / 2) = x`. -/
 theorem sineReplacement_eq_self (hF : M.operator * M.operator = 1) : M.sineReplacement = M := by
   have hsa := M.isSelfAdjoint_operator
   have hσ : (spectrum ℝ M.operator).EqOn (fun x : ℝ => x * x) fun _ => 1 :=
@@ -232,9 +244,9 @@ theorem sineReplacement_eq_self (hF : M.operator * M.operator = 1) : M.sineRepla
     · simp
     · simp [neg_div]
 
-/-- **The off-diagonal blocks of the doubling are compact after multiplication by `π(a)`.**
-`√(1 - F²) π(a)` is compact (with
-`CFC.sqrt` returning `0` when `1 - F²` is not positive). -/
+/-- *The off-diagonal blocks of the doubling are compact after multiplication by $`\pi(a)`.*
+$`\sqrt{1 - F^2} \pi(a)` is compact (with
+{name}`CFC.sqrt` returning $`0` when $`1 - F^2` is not positive). -/
 theorem isCompactOperator_sqrt_mul_rep (a : A) :
     IsCompactOperator ⇑(CFC.sqrt (1 - M.operator * M.operator) * M.rep a) := by
   -- When `1 - F²` is positive, `(√(1 - F²) π(a))* √(1 - F²) π(a) = π(a*) (1 - F²) π(a)` is compact.
@@ -254,7 +266,7 @@ theorem isCompactOperator_sqrt_mul_rep (a : A) :
   rw [h, FunLike.coe_neg]
   exact ((M.isCompactOperator_mul_self_sub_one_mul a).mul_left _).neg
 
-/-- Mirror image of `isCompactOperator_sqrt_mul_rep`: `π(a) √(1 - F²)` is compact. -/
+/-- Mirror image of {name}`isCompactOperator_sqrt_mul_rep`: $`\pi(a) \sqrt{1 - F^2}` is compact. -/
 theorem isCompactOperator_rep_mul_sqrt (a : A) :
     IsCompactOperator ⇑(M.rep a * CFC.sqrt (1 - M.operator * M.operator)) := by
   have hS : IsSelfAdjoint (CFC.sqrt (1 - M.operator * M.operator)) :=
@@ -262,8 +274,8 @@ theorem isCompactOperator_rep_mul_sqrt (a : A) :
   simpa only [star_mul, hS.star_eq, map_star, star_star] using
     (M.isCompactOperator_sqrt_mul_rep (star a)).star
 
-/-- The commutator of the doubling operator with `π(a) ⊕ 0` is compact: it is the block operator
-`[[[F, π(a)], -π(a) S], [S π(a), 0]]` with `S = √(1 - F²)`. -/
+/-- The commutator of the doubling operator with $`\pi(a) \oplus 0` is compact: it is the block
+operator $`[[[F, \pi(a)], -\pi(a) S], [S \pi(a), 0]]` with $`S = \sqrt{1 - F^2}`. -/
 private theorem isCompactOperator_doublingOperator_commutator (a : A) :
     IsCompactOperator ⇑(doublingOperator M.operator * (M.rep a).withLpProdMap 2 (0 : H →L[ℂ] H) -
       (M.rep a).withLpProdMap 2 (0 : H →L[ℂ] H) * doublingOperator M.operator) := by
@@ -272,8 +284,8 @@ private theorem isCompactOperator_doublingOperator_commutator (a : A) :
     (M.isCompactOperator_rep_mul_sqrt a).neg (M.isCompactOperator_sqrt_mul_rep a)
     isCompactOperator_zero
 
-/-- The representation `π ⊕ 0` of `A` on `H ⊕ H`, the representation of the doubled module
-`FredholmModule.double`. -/
+/-- The representation $`\pi \oplus 0` of {lean}`A` on $`H \oplus H`, the representation of the
+doubled module {forward}`FredholmModule.double`. -/
 def doubleRep : A →⋆ₙₐ[ℂ] WithLp 2 (H × H) →L[ℂ] WithLp 2 (H × H) :=
   (withLpProdMapStarAlgHom.toNonUnitalStarAlgHom.comp
     ((NonUnitalStarAlgHom.id ℂ (H →L[ℂ] H)).prod 0)).comp M.rep
@@ -286,10 +298,10 @@ section Double
 
 variable {M}
 
-/-- **The doubling** of a Fredholm module whose operator `F` is a contraction: the Fredholm module
-on `H ⊕ H` with representation `π ⊕ 0` and operator
-`[[F, √(1 - F²)], [√(1 - F²), -F]]`, which squares to `1`
-(`ContinuousLinearMap.doublingOperator_mul_self`). -/
+/-- *The doubling* of a Fredholm module whose operator $`F` is a contraction: the Fredholm module
+on $`H \oplus H` with representation $`\pi \oplus 0` and operator
+$`[[F, \sqrt{1 - F^2}], [\sqrt{1 - F^2}, -F]]`, which squares to $`1`
+({name}`ContinuousLinearMap.doublingOperator_mul_self`). -/
 def double (M : FredholmModule A H) (hF₁ : ‖M.operator‖ ≤ 1) :
     FredholmModule A (WithLp 2 (H × H)) where
   rep := M.doubleRep
@@ -314,8 +326,8 @@ theorem double_operator (hF₁ : ‖M.operator‖ ≤ 1) :
 
 end Double
 
-/-- The degenerate module `(H, 0, -F)` with zero representation. The doubling of `M` is a
-relatively compact perturbation of `M ⊕ (H, 0, -F)`, which drops its off-diagonal blocks. -/
+/-- The degenerate module $`(H, 0, -F)` with zero representation. The doubling of {lean}`M` is a
+relatively compact perturbation of $`M \oplus (H, 0, -F)`, which drops its off-diagonal blocks. -/
 private def negZero : FredholmModule A H where
   rep := (0 : (H →L[ℂ] H) →⋆ₙₐ[ℂ] H →L[ℂ] H).comp M.rep
   operator := -M.operator
@@ -334,8 +346,9 @@ private theorem negZero_rep_apply (a : A) : M.negZero.rep a = 0 :=
 private theorem negZero_operator : M.negZero.operator = -M.operator :=
   (rfl)
 
-/-- The doubling of `M` minus the direct sum `M ⊕ (H, 0, -F)` is the off-diagonal block operator
-`[[0, √(1 - F²)], [√(1 - F²), 0]]`, which is compact after multiplication by `π(a) ⊕ 0`. -/
+/-- The doubling of {lean}`M` minus the direct sum $`M \oplus (H, 0, -F)` is the off-diagonal block
+operator $`[[0, \sqrt{1 - F^2}], [\sqrt{1 - F^2}, 0]]`, which is compact after multiplication by
+$`\pi(a) \oplus 0`. -/
 private theorem isCompactOperator_doublingOperator_sub_prod_negZero_operator_mul (a : A) :
     IsCompactOperator ⇑((doublingOperator M.operator - (M.prod M.negZero).operator) *
       (M.prod M.negZero).rep a) := by
@@ -349,9 +362,9 @@ private theorem isCompactOperator_doublingOperator_sub_prod_negZero_operator_mul
   exact WithLp.isCompactOperator_blockL2 isCompactOperator_zero isCompactOperator_zero
     (M.isCompactOperator_sqrt_mul_rep a) isCompactOperator_zero
 
-/-- **The doubling as a perturbation.** The doubling of `M` is the relatively compact perturbation
-(`FredholmModule.perturb`) of the direct sum `M ⊕ (H, 0, -F)` by the off-diagonal blocks
-`[[0, √(1 - F²)], [√(1 - F²), 0]]` of its operator. -/
+/-- *The doubling as a perturbation.* The doubling of {lean}`M` is the relatively compact
+perturbation ({name}`FredholmModule.perturb`) of the direct sum $`M \oplus (H, 0, -F)` by the
+off-diagonal blocks $`[[0, \sqrt{1 - F^2}], [\sqrt{1 - F^2}, 0]]` of its operator. -/
 private theorem double_eq_perturb (hF₁ : ‖M.operator‖ ≤ 1) :
     M.double hF₁ = (M.prod M.negZero).perturb
       (doublingOperator M.operator - (M.prod M.negZero).operator)
@@ -363,8 +376,8 @@ private theorem double_eq_perturb (hF₁ : ‖M.operator‖ ≤ 1) :
     simp [negZero_rep_apply]
   · simp
 
-/-- If `F² = 1`, the off-diagonal blocks `√(1 - F²)` of the doubling vanish, and the doubling of
-`M` is the direct sum `M ⊕ (H, 0, -F)`. -/
+/-- If $`F^2 = 1`, the off-diagonal blocks $`\sqrt{1 - F^2}` of the doubling vanish, and the
+doubling of {lean}`M` is the direct sum $`M \oplus (H, 0, -F)`. -/
 private theorem double_eq_prod_negZero (hF : M.operator * M.operator = 1)
     (hF₁ : ‖M.operator‖ ≤ 1) : M.double hF₁ = M.prod M.negZero := by
   have hK : doublingOperator M.operator - (M.prod M.negZero).operator = 0 := by
@@ -372,9 +385,9 @@ private theorem double_eq_prod_negZero (hF : M.operator * M.operator = 1)
   rw [M.double_eq_perturb hF₁]
   ext1 <;> simp only [perturb_rep, perturb_operator, hK, add_zero]
 
-/-- **The normalization** of a Fredholm module: the doubling of its sine replacement, a Fredholm
-module on `H ⊕ H` with representation `π ⊕ 0` whose operator squares to `1`
-(`normalize_operator_mul_self`). -/
+/-- *The normalization* of a Fredholm module: the doubling of its sine replacement, a Fredholm
+module on $`H \oplus H` with representation $`\pi \oplus 0` whose operator squares to $`1`
+({forward}`normalize_operator_mul_self`). -/
 def normalize : FredholmModule A (WithLp 2 (H × H)) :=
   M.sineReplacement.double M.norm_sineReplacement_operator_le_one
 
@@ -391,7 +404,7 @@ theorem normalize_operator :
     M.normalize.operator = doublingOperator (cfc (fun x : ℝ => sin (π * x / 2)) M.operator) :=
   (rfl)
 
-/-- The operator of the normalized module is an involution: `F² = 1`. -/
+/-- The operator of the normalized module is an involution: $`F^2 = 1`. -/
 theorem normalize_operator_mul_self : M.normalize.operator * M.normalize.operator = 1 :=
   doublingOperator_mul_self M.sineReplacement.isSelfAdjoint_operator
     M.norm_sineReplacement_operator_le_one
@@ -404,7 +417,7 @@ namespace EvenFredholmModule
 
 variable (M : EvenFredholmModule A H)
 
-/-- **The sine replacement**, even version: the grading anticommutes with `sin (π F / 2)`, since
+/-- *The sine replacement*, even version: the grading anticommutes with $`\sin(\pi(F) / 2)`, since
 the sine is odd. -/
 def sineReplacement : EvenFredholmModule A H where
   toFredholmModule := M.toFredholmModule.sineReplacement
@@ -425,9 +438,9 @@ theorem sineReplacement_toFredholmModule :
 theorem sineReplacement_grading : M.sineReplacement.grading = M.grading :=
   (rfl)
 
-/-- **The doubling**, even version: the grading of the doubled module is `γ ⊕ -γ`, which
-anticommutes with `[[F, √(1 - F²)], [√(1 - F²), -F]]` because `γ` anticommutes with `F` and
-commutes with `F²`. -/
+/-- *The doubling*, even version: the grading of the doubled module is $`\gamma \oplus -\gamma`,
+which anticommutes with $`[[F, \sqrt{1 - F^2}], [\sqrt{1 - F^2}, -F]]` because $`\gamma`
+anticommutes with $`F` and commutes with $`F^2`. -/
 def double (hF₁ : ‖M.operator‖ ≤ 1) : EvenFredholmModule A (WithLp 2 (H × H)) where
   toFredholmModule := M.toFredholmModule.double hF₁
   grading := M.grading.withLpProdMap 2 (-M.grading)
@@ -463,8 +476,8 @@ theorem double_grading (hF₁ : ‖M.operator‖ ≤ 1) :
     (M.double hF₁).grading = M.grading.withLpProdMap 2 (-M.grading) :=
   (rfl)
 
-/-- **The normalization**, even version: the doubling of the sine replacement, with grading
-`γ ⊕ -γ` and an operator that squares to `1`. -/
+/-- *The normalization*, even version: the doubling of the sine replacement, with grading
+$`\gamma \oplus -\gamma` and an operator that squares to $`1`. -/
 def normalize : EvenFredholmModule A (WithLp 2 (H × H)) :=
   M.sineReplacement.double M.toFredholmModule.norm_sineReplacement_operator_le_one
 
@@ -485,7 +498,7 @@ theorem normalize_def :
 
 /-! ### The even index pairing of the normalized module -/
 
-/-- The grading anticommutes with `sin (π F / 2) - F`, since it anticommutes with both terms. -/
+/-- The grading anticommutes with $`\sin(\pi(F) / 2) - F`, since it anticommutes with both terms. -/
 theorem grading_mul_sineReplacement_operator_sub_operator :
     M.grading * (M.toFredholmModule.sineReplacement.operator - M.operator) =
       -((M.toFredholmModule.sineReplacement.operator - M.operator) * M.grading) := by
@@ -494,8 +507,8 @@ theorem grading_mul_sineReplacement_operator_sub_operator :
   rw [mul_sub, sub_mul, h, M.grading_mul_operator]
   abel
 
-/-- **The sine replacement as a perturbation**, even version: the sine replacement of `M` is its
-relatively compact perturbation (`EvenFredholmModule.perturb`) by `sin (π F / 2) - F`. -/
+/-- *The sine replacement as a perturbation*, even version: the sine replacement of {lean}`M` is its
+relatively compact perturbation ({name}`EvenFredholmModule.perturb`) by $`\sin(\pi(F) / 2) - F`. -/
 theorem sineReplacement_eq_perturb :
     M.sineReplacement = M.perturb (M.toFredholmModule.sineReplacement.operator - M.operator)
       (M.toFredholmModule.sineReplacement.isSelfAdjoint_operator.sub M.isSelfAdjoint_operator)
@@ -503,12 +516,12 @@ theorem sineReplacement_eq_perturb :
       M.grading_mul_sineReplacement_operator_sub_operator := by
   ext1 <;> simp
 
-/-- **The sine replacement preserves the even index pairing** with every idempotent. -/
+/-- *The sine replacement preserves the even index pairing* with every idempotent. -/
 theorem indexPairing_sineReplacement {e : A} (he : IsIdempotentElem e) :
     M.sineReplacement.indexPairing e = M.indexPairing e := by
   rw [sineReplacement_eq_perturb, indexPairing_perturb _ _ _ _ _ he]
 
-/-- The degenerate even module `(H, 0, -F, -γ)` with zero representation. -/
+/-- The degenerate even module $`(H, 0, -F, -\gamma)` with zero representation. -/
 private def negZero : EvenFredholmModule A H where
   toFredholmModule := M.toFredholmModule.negZero
   grading := -M.grading
@@ -527,8 +540,9 @@ private theorem negZero_toFredholmModule :
 private theorem negZero_grading : M.negZero.grading = -M.grading :=
   (rfl)
 
-/-- The grading `γ ⊕ -γ` of the doubling anticommutes with its off-diagonal blocks, since it
-anticommutes with the operators of both the doubling and `M ⊕ (H, 0, -F, -γ)`. -/
+/-- The grading $`\gamma \oplus -\gamma` of the doubling anticommutes with its off-diagonal blocks,
+since it anticommutes with the operators of both the doubling and $`M \oplus (H, 0, -F, -\gamma)`.
+-/
 private theorem grading_mul_doublingOperator_sub_prod_negZero_operator (hF₁ : ‖M.operator‖ ≤ 1) :
     (M.prod M.negZero).grading * (doublingOperator M.operator - (M.prod M.negZero).operator) =
       -((doublingOperator M.operator - (M.prod M.negZero).operator) *
@@ -539,17 +553,17 @@ private theorem grading_mul_doublingOperator_sub_prod_negZero_operator (hF₁ : 
   rw [mul_sub, sub_mul, h, (M.prod M.negZero).grading_mul_operator]
   abel
 
-/-- The off-diagonal blocks of the doubling are compact after multiplication by `π(a) ⊕ 0`, even
-version. -/
+/-- The off-diagonal blocks of the doubling are compact after multiplication by $`\pi(a) \oplus 0`,
+even version. -/
 private theorem isCompactOperator_doublingOperator_sub_prod_negZero_operator_mul (a : A) :
     IsCompactOperator ⇑((doublingOperator M.operator - (M.prod M.negZero).operator) *
       (M.prod M.negZero).rep a) := by
   rw [prod_toFredholmModule, negZero_toFredholmModule]
   exact M.toFredholmModule.isCompactOperator_doublingOperator_sub_prod_negZero_operator_mul a
 
-/-- **The doubling as a perturbation**, even version: the doubling of `M` is the relatively
-compact perturbation (`EvenFredholmModule.perturb`) of `M ⊕ (H, 0, -F, -γ)` by the off-diagonal
-blocks of its operator. -/
+/-- *The doubling as a perturbation*, even version: the doubling of {lean}`M` is the relatively
+compact perturbation ({name}`EvenFredholmModule.perturb`) of $`M \oplus (H, 0, -F, -\gamma)` by the
+off-diagonal blocks of its operator. -/
 private theorem double_eq_perturb (hF₁ : ‖M.operator‖ ≤ 1) :
     M.double hF₁ = (M.prod M.negZero).perturb
       (doublingOperator M.operator - (M.prod M.negZero).operator)
@@ -560,7 +574,7 @@ private theorem double_eq_perturb (hF₁ : ‖M.operator‖ ≤ 1) :
   ext1 <;>
     simp [negZero_toFredholmModule, negZero_grading, M.toFredholmModule.double_eq_perturb hF₁]
 
-/-- **The doubling preserves the even index pairing.** For an even Fredholm module whose operator
+/-- *The doubling preserves the even index pairing.* For an even Fredholm module whose operator
 is a contraction, the index pairing of the doubled module with an idempotent is that of the
 module. -/
 theorem indexPairing_double (hF₁ : ‖M.operator‖ ≤ 1) {e : A} (he : IsIdempotentElem e) :
@@ -574,9 +588,9 @@ theorem indexPairing_double (hF₁ : ‖M.operator‖ ≤ 1) {e : A} (he : IsIde
   rw [M.double_eq_perturb hF₁, indexPairing_perturb _ _ _ _ _ he, indexPairing_prod _ _ he, h₀,
     add_zero]
 
-/-- **Normalization preserves the even index pairing.** The index pairing of the normalized
-module `M.normalize`, on `H ⊕ H` with `F² = 1`, with an idempotent `e` is the index of the
-original compression `π(e) F π(e) : π(e) H⁺ → π(e) H⁻`. -/
+/-- *Normalization preserves the even index pairing.* The index pairing of the normalized module
+{lean}`M.normalize`, on $`H \oplus H` with $`F^2 = 1`, with an idempotent {lean}`e` is the index of
+the original compression $`\pi(e) F \pi(e) : \pi(e) H^+ \to \pi(e) H^-`. -/
 theorem indexPairing_normalize {e : A} (he : IsIdempotentElem e) :
     M.normalize.indexPairing e = M.indexPairing e := by
   rw [normalize_def, indexPairing_double _ _ he, indexPairing_sineReplacement _ he]
@@ -591,8 +605,8 @@ namespace FredholmModule
 
 variable [Semiring A] [Module ℂ A] [Star A] (M : FredholmModule A H)
 
-/-- **The doubling preserves the odd index pairing** of a Fredholm module whose operator already
-squares to `1`: the doubling is then the direct sum of `M` with a degenerate module. -/
+/-- *The doubling preserves the odd index pairing* of a Fredholm module whose operator already
+squares to $`1`: the doubling is then the direct sum of {lean}`M` with a degenerate module. -/
 theorem oddIndexPairing_double (hF : M.operator * M.operator = 1) (hF₁ : ‖M.operator‖ ≤ 1)
     (u : Aˣ) : (M.double hF₁).oddIndexPairing u = M.oddIndexPairing u := by
   have hF' : M.negZero.operator * M.negZero.operator = 1 := by
@@ -602,8 +616,8 @@ theorem oddIndexPairing_double (hF : M.operator * M.operator = 1) (hF₁ : ‖M.
       rw [negZero_rep_apply] <;> exact Commute.zero_right _
   rw [M.double_eq_prod_negZero hF hF₁, oddIndexPairing_prod _ _ hF hF', h₀, add_zero]
 
-/-- **Normalization preserves the odd index pairing** of a Fredholm module whose operator already
-squares to `1`, where the compression `P (π(u) + 1 - π(1)) P` defining it is Fredholm. -/
+/-- *Normalization preserves the odd index pairing* of a Fredholm module whose operator already
+squares to $`1`, where the compression $`P (\pi(u) + 1 - \pi(1)) P` defining it is Fredholm. -/
 theorem oddIndexPairing_normalize (hF : M.operator * M.operator = 1) (u : Aˣ) :
     M.normalize.oddIndexPairing u = M.oddIndexPairing u := by
   have hF' : M.sineReplacement.operator * M.sineReplacement.operator = 1 := by

@@ -9,31 +9,44 @@ public import TauCeti.Analysis.InnerProductSpace.LinearPMap.CompactResolvent
 public import TauCeti.Topology.Algebra.Module.LinearPMap.CommutatorDomain
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.CommutatorDomain
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.Eigenbasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral triples
 
-A (unital) *spectral triple* `(A, H, D)` consists of a Hilbert space `H`, a unital
-`*`-representation `π : A → B(H)`, and a self-adjoint operator `D : H →ₗ.[ℂ] H` with compact
-resolvent such that `π(a)` preserves `D(D)` and `[D, π(a)]` extends to a bounded operator on `H`.
-An *even* spectral triple adds a self-adjoint unitary grading `γ` commuting with `π` and
-anticommuting with `D` on `D(D)`.
+A (unital) _spectral triple_ $`(A, H, D)` consists of a Hilbert space $`H`, a unital
+$`*`-representation $`\pi : A \to B(H)`, and a self-adjoint operator $`D`, a partially defined
+$`\mathbb{C}`-linear map ({name}`LinearPMap`) from $`H` to $`H`, with compact resolvent such that
+$`\pi(a)` preserves $`D(D)` and $`[D, \pi(a)]` extends to a bounded operator on $`H`. An _even_
+spectral triple adds a self-adjoint unitary grading $`\gamma` commuting with $`\pi` and
+anticommuting with $`D` on $`D(D)`.
 
 ## Main definitions & results
 
-* `TauCeti.SpectralTriple`, `TauCeti.EvenSpectralTriple`: odd and even spectral triples.
-* `TauCeti.SpectralTriple.separableSpace`: `H` is automatically separable.
-* `TauCeti.SpectralTriple.commutator`, `commutator_mul`, `commutator_star`,
-  `sylvesterEquation_commutator`: the `ℂ`-linear derivation `a ↦ [D, π(a)]`, its Sylvester
-  equation, and graph-norm bounds (`norm_operator_rep_le`). It is the commutator derivation
-  `LinearPMap.commutator` of `D` evaluated at `π(a)` (`operator_commutator_rep`).
-* `SpectralTriple.conj`, `SpectralTriple.comap`, `SpectralTriple.ofFiniteDimensional` (and their
-  even counterparts): unitary transport, algebra pullback, and finite-dimensional triples.
+* {forward}`TauCeti.SpectralTriple`, {forward}`TauCeti.EvenSpectralTriple`: odd and even spectral
+  triples.
+* {forward}`TauCeti.SpectralTriple.separableSpace`: $`H` is automatically separable.
+* {forward}`TauCeti.SpectralTriple.commutator`,
+  {forward (full := TauCeti.SpectralTriple.commutator_mul)}`commutator_mul`,
+  {forward (full := TauCeti.SpectralTriple.commutator_star)}`commutator_star`,
+  {forward (full := TauCeti.SpectralTriple.sylvesterEquation_commutator)}`sylvesterEquation_commutator`:
+  the $`\mathbb{C}`-linear derivation $`a \mapsto [D, \pi(a)]`, its Sylvester equation, and
+  graph-norm bounds
+  ({forward (full := TauCeti.SpectralTriple.norm_operator_rep_le)}`norm_operator_rep_le`). It is the
+  commutator derivation {name}`LinearPMap.commutator` of $`D` evaluated at $`\pi(a)`
+  ({forward (full := TauCeti.SpectralTriple.operator_commutator_rep)}`operator_commutator_rep`).
+* {forward (full := TauCeti.SpectralTriple.conj)}`SpectralTriple.conj`,
+  {forward (full := TauCeti.SpectralTriple.comap)}`SpectralTriple.comap`,
+  {forward (full := TauCeti.SpectralTriple.ofFiniteDimensional)}`SpectralTriple.ofFiniteDimensional`
+  (and their even counterparts): unitary transport, algebra pullback, and finite-dimensional
+  triples.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Academic Press (1994), Chapter IV, §2.
-* J. M. Gracia-Bondía, J. C. Várilly, H. Figueroa, *Elements of Noncommutative Geometry*,
+* A. Connes, _Noncommutative Geometry_, Academic Press (1994), Chapter IV, §2.
+* J. M. Gracia-Bondía, J. C. Várilly, H. Figueroa, _Elements of Noncommutative Geometry_,
   Birkhäuser (2001), Chapter 10.
 -/
 
@@ -48,30 +61,32 @@ namespace TauCeti
 variable (A : Type*) [Semiring A] [Algebra ℂ A] [Star A]
 variable (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- An odd (unital) **spectral triple** over the complex `*`-algebra `A` on the Hilbert space `H`:
-a unital `*`-representation `rep` of `A` by bounded operators on `H` and an unbounded self-adjoint
-operator `operator` (Connes' `D`) with compact resolvent such that every `π(a)` preserves the
-domain of `D` and the commutator `[D, π(a)]` extends from `D(D)` to a bounded operator on `H`.
+/-- An odd (unital) *spectral triple* over the complex $`*`-algebra {lean}`A` on the Hilbert space
+{lean}`H`: a unital $`*`-representation {forward (full := TauCeti.SpectralTriple.rep)}`rep` of
+{lean}`A` by bounded operators on {lean}`H` and an unbounded self-adjoint operator
+{forward (full := TauCeti.SpectralTriple.operator)}`operator` (Connes' $`D`) with compact resolvent
+such that every $`\pi(a)` preserves the domain of $`D` and the commutator $`[D, \pi(a)]` extends
+from $`D(D)` to a bounded operator on {lean}`H`.
 
-Because `D` is self-adjoint with compact resolvent, `H` is automatically separable
-(`SpectralTriple.separableSpace`). -/
+Because $`D` is self-adjoint with compact resolvent, {lean}`H` is automatically separable
+({forward}`SpectralTriple.separableSpace`). -/
 @[ext]
 structure SpectralTriple where
-  /-- The unital `*`-representation `π` of `A` by bounded operators on `H`. -/
+  /-- The unital $`*`-representation $`\pi` of {lean}`A` by bounded operators on {lean}`H`. -/
   rep : A →⋆ₐ[ℂ] H →L[ℂ] H
-  /-- The unbounded Dirac operator `D` of the spectral triple. -/
+  /-- The unbounded Dirac operator $`D` of the spectral triple. -/
   operator : H →ₗ.[ℂ] H
   isSelfAdjoint_operator : IsSelfAdjoint operator
   hasCompactResolvent_operator : operator.HasCompactResolvent
   exists_bounded_commutator (a : A) :
     ∃ C : H →L[ℂ] H, LinearPMap.SylvesterEquation operator operator (rep a) C
 
-/-- An **even spectral triple** over `A` on `H`: a spectral triple together with a grading `γ`, a
-self-adjoint unitary involution of `H` that commutes with the representation `π`, preserves the
-domain of `D`, and anticommutes with `D` on its domain. -/
+/-- An *even spectral triple* over {lean}`A` on {lean}`H`: a spectral triple together with a grading
+$`\gamma`, a self-adjoint unitary involution of {lean}`H` that commutes with the representation
+$`\pi`, preserves the domain of $`D`, and anticommutes with $`D` on its domain. -/
 @[ext]
 structure EvenSpectralTriple extends SpectralTriple A H where
-  /-- The grading operator `γ`. -/
+  /-- The grading operator $`\gamma`. -/
   grading : H →L[ℂ] H
   isSelfAdjoint_grading : IsSelfAdjoint grading
   grading_mul_grading : grading * grading = 1
@@ -88,12 +103,12 @@ namespace SpectralTriple
 
 variable (S : SpectralTriple A H)
 
-/-- Every operator `π(a)` in the representation preserves the domain of `D`. -/
+/-- Every operator $`\pi(a)` in the representation preserves the domain of $`D`. -/
 theorem rep_mem_domain (a : A) {x : H} (hx : x ∈ S.operator.domain) :
     S.rep a x ∈ S.operator.domain :=
   (S.exists_bounded_commutator a).choose_spec.mapsTo_domain ⟨x, hx⟩
 
-/-- The domain of the Dirac operator of a spectral triple is dense in `H`. -/
+/-- The domain of the Dirac operator of a spectral triple is dense in {lean}`H`. -/
 theorem dense_domain : Dense (S.operator.domain : Set H) :=
   S.isSelfAdjoint_operator.dense_domain
 
@@ -101,20 +116,20 @@ theorem dense_domain : Dense (S.operator.domain : Set H) :=
 theorem separableSpace (S : SpectralTriple A H) : TopologicalSpace.SeparableSpace H :=
   S.isSelfAdjoint_operator.separableSpace_of_hasCompactResolvent S.hasCompactResolvent_operator
 
-/-- Two bounded operators from `H` to a normed space that agree on the domain of `S.operator`
-are equal. -/
+/-- Two bounded operators from {lean}`H` to a normed space that agree on the domain of
+{lean}`S.operator` are equal. -/
 theorem ext_of_eqOn_domain {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {T₁ T₂ : H →L[ℂ] E} (h : ∀ x ∈ S.operator.domain, T₁ x = T₂ x) : T₁ = T₂ :=
   ContinuousLinearMap.ext <| congrFun <| Continuous.ext_on S.dense_domain
     T₁.continuous T₂.continuous h
 
-/-- Every `π(a)` lies in the domain of the commutator derivation `δ_D = [D, ·]`. -/
+/-- Every $`\pi(a)` lies in the domain of the commutator derivation $`\delta_D = [D, \cdot]`. -/
 theorem rep_mem_commutatorDomain (a : A) : S.rep a ∈ S.operator.commutatorDomain :=
   LinearPMap.mem_commutatorDomain_iff.2 (S.exists_bounded_commutator a)
 
-/-- The canonical bounded extension `a ↦ [D, π(a)]` of the commutator with `D`, as a `ℂ`-linear
-map `A →ₗ[ℂ] (H →L[ℂ] H)`: the commutator derivation `LinearPMap.commutator` of `D` evaluated at
-`π(a)`. -/
+/-- The canonical bounded extension $`a \mapsto [D, \pi(a)]` of the commutator with $`D`, as a
+$`\mathbb{C}`-linear map {lean}`A →ₗ[ℂ] (H →L[ℂ] H)`: the commutator derivation
+{name}`LinearPMap.commutator` of $`D` evaluated at $`\pi(a)`. -/
 def commutator : A →ₗ[ℂ] (H →L[ℂ] H) where
   toFun a := S.operator.commutator (S.rep a)
   map_add' a b := by
@@ -125,31 +140,32 @@ def commutator : A →ₗ[ℂ] (H →L[ℂ] H) where
     rw [map_smul]
     exact LinearPMap.commutator_smul S.dense_domain c (S.rep_mem_commutatorDomain a)
 
-/-- The commutator derivation of `D` at `π(a)` is the canonical commutator `[D, π(a)]`. -/
+/-- The commutator derivation of $`D` at $`\pi(a)` is the canonical commutator $`[D, \pi(a)]`. -/
 @[simp]
 theorem operator_commutator_rep (a : A) : S.operator.commutator (S.rep a) = S.commutator a := by
   rfl
 
-/-- The canonical commutator `S.commutator a` solves the domain-aware Sylvester equation
-`D π(a) - π(a) D = [D, π(a)]`. -/
+/-- The canonical commutator {lean}`S.commutator a` solves the domain-aware Sylvester equation
+$`D \pi(a) - \pi(a) D = [D, \pi(a)]`. -/
 theorem sylvesterEquation_commutator (a : A) :
     LinearPMap.SylvesterEquation S.operator S.operator (S.rep a) (S.commutator a) :=
   LinearPMap.sylvesterEquation_commutator (S.rep_mem_commutatorDomain a)
 
-/-- On the domain of `D`, `S.commutator a` agrees with `D (π(a) x) - π(a) (D x)`. -/
+/-- On the domain of $`D`, {lean}`S.commutator a` agrees with $`D (\pi(a) x) - \pi(a) (D x)`. -/
 theorem commutator_apply_domain (a : A) (x : S.operator.domain) :
     S.operator ⟨S.rep a x, S.rep_mem_domain a x.property⟩ - S.rep a (S.operator x) =
       S.commutator a x :=
   (S.sylvesterEquation_commutator a).equation x
 
-/-- Rewritten form of `commutator_apply_domain`: `D (π(a) x) = π(a) (D x) + [D, π(a)] x`. -/
+/-- Rewritten form of {name}`commutator_apply_domain`:
+$`D (\pi(a) x) = \pi(a) (D x) + [D, \pi(a)] x`. -/
 theorem operator_rep_apply (a : A) (x : S.operator.domain) :
     S.operator ⟨S.rep a x, S.rep_mem_domain a x.property⟩ =
       S.rep a (S.operator x) + S.commutator a x :=
   eq_add_of_sub_eq' (S.commutator_apply_domain a x)
 
-/-- Uniqueness of the bounded commutator extension: any bounded operator agreeing with `[D, π(a)]`
-on `D(D)` equals `S.commutator a`. -/
+/-- Uniqueness of the bounded commutator extension: any bounded operator agreeing with
+$`[D, \pi(a)]` on $`D(D)` equals {lean}`S.commutator a`. -/
 theorem eq_commutator_of_domain {a : A} {C : H →L[ℂ] H}
     (hC : ∀ x : S.operator.domain,
       S.operator ⟨S.rep a x, S.rep_mem_domain a x.property⟩ - S.rep a (S.operator x) = C x) :
@@ -157,14 +173,14 @@ theorem eq_commutator_of_domain {a : A} {C : H →L[ℂ] H}
   LinearPMap.SylvesterEquation.eq_of_dense ⟨fun x ↦ S.rep_mem_domain a x.property, hC⟩
     (S.sylvesterEquation_commutator a) S.dense_domain
 
-/-- The commutator of `D` with the unit `π(1) = 1` vanishes. -/
+/-- The commutator of $`D` with the unit $`\pi(1) = 1` vanishes. -/
 @[simp]
 theorem commutator_one : S.commutator 1 = 0 := by
   rw [← S.operator_commutator_rep, map_one]
   exact LinearPMap.commutator_one S.dense_domain
 
-/-- **Leibniz rule.** The commutator map satisfies
-`[D, π(a b)] = [D, π(a)] π(b) + π(a) [D, π(b)]`. -/
+/-- *Leibniz rule.* The commutator map satisfies
+$`[D, \pi(a b)] = [D, \pi(a)] \pi(b) + \pi(a) [D, \pi(b)]`. -/
 theorem commutator_mul (a b : A) :
     S.commutator (a * b) = S.commutator a * S.rep b + S.rep a * S.commutator b := by
   rw [← S.operator_commutator_rep, ← S.operator_commutator_rep, ← S.operator_commutator_rep,
@@ -172,13 +188,13 @@ theorem commutator_mul (a b : A) :
   exact LinearPMap.commutator_mul S.dense_domain (S.rep_mem_commutatorDomain a)
     (S.rep_mem_commutatorDomain b)
 
-/-- **Adjoint identity.** For every `a : A`, `[D, π(a*)] = -[D, π(a)]*`. -/
+/-- *Adjoint identity.* For every $`a : A`, $`[D, \pi(a^*)] = -[D, \pi(a)]^*`. -/
 theorem commutator_star (a : A) :
     S.commutator (star a) = -star (S.commutator a) := by
   rw [← S.operator_commutator_rep, ← S.operator_commutator_rep, map_star]
   exact LinearPMap.commutator_star S.isSelfAdjoint_operator _
 
-/-- Taking the adjoint preserves the norm of the commutator `[D, π(a)]`. -/
+/-- Taking the adjoint preserves the norm of the commutator $`[D, \pi(a)]`. -/
 @[simp]
 theorem norm_commutator_star (a : A) : ‖S.commutator (star a)‖ = ‖S.commutator a‖ := by
   rw [S.commutator_star, norm_neg, ContinuousLinearMap.star_eq_adjoint,
@@ -186,7 +202,7 @@ theorem norm_commutator_star (a : A) : ‖S.commutator (star a)‖ = ‖S.commut
 
 /-! #### Graph-norm estimates -/
 
-/-- Pointwise bound on `‖D (π(a) x)‖` in terms of `‖D x‖` and `‖x‖`. -/
+/-- Pointwise bound on $`\|D (\pi(a) x)\|` in terms of $`\|D x\|` and $`\|x\|`. -/
 theorem norm_operator_rep_le (a : A) (x : S.operator.domain) :
     ‖S.operator ⟨S.rep a x, S.rep_mem_domain a x.property⟩‖ ≤
       ‖S.rep a‖ * ‖S.operator x‖ + ‖S.commutator a‖ * ‖(x : H)‖ := by
@@ -194,8 +210,8 @@ theorem norm_operator_rep_le (a : A) (x : S.operator.domain) :
   exact (norm_add_le _ _).trans
     (add_le_add ((S.rep a).le_opNorm _) ((S.commutator a).le_opNorm _))
 
-/-- `ℓ¹` graph-norm bound: `π(a)` acts boundedly on `D(D)` with norm at most
-`‖π(a)‖ + ‖[D, π(a)]‖`. -/
+/-- $`\mathcal{l}^1` graph-norm bound: $`\pi(a)` acts boundedly on $`D(D)` with norm at most
+$`\|\pi(a)\| + \|[D, \pi(a)]\|`. -/
 theorem norm_rep_add_norm_operator_rep_le (a : A) (x : S.operator.domain) :
     ‖S.rep a x‖ + ‖S.operator ⟨S.rep a x, S.rep_mem_domain a x.property⟩‖ ≤
       (‖S.rep a‖ + ‖S.commutator a‖) * (‖(x : H)‖ + ‖S.operator x‖) := by
@@ -205,7 +221,8 @@ theorem norm_rep_add_norm_operator_rep_le (a : A) (x : S.operator.domain) :
   linarith
 
 /-- Hilbert graph-norm bound:
-`‖π(a) x‖² + ‖D (π(a) x)‖² ≤ 2 (‖π(a)‖² + ‖[D, π(a)]‖²) (‖x‖² + ‖D x‖²)`. -/
+$`\|\pi(a) x\|^2 + \|D(\pi(a) x)\|^2 \le 2 (\|\pi(a)\|^2 + \|[D, \pi(a)]\|^2)(\|x\|^2 + \|D x\|^2)`.
+-/
 theorem norm_sq_add_norm_operator_sq_rep_le (a : A) (x : S.operator.domain) :
     ‖S.rep a x‖ ^ 2 + ‖S.operator ⟨S.rep a x, S.rep_mem_domain a x.property⟩‖ ^ 2 ≤
       2 * (‖S.rep a‖ ^ 2 + ‖S.commutator a‖ ^ 2) * (‖(x : H)‖ ^ 2 + ‖S.operator x‖ ^ 2) := by
@@ -231,8 +248,9 @@ private theorem conj_sylvesterEquation (U : H ≃ₗᵢ[ℂ] H') (a : A) :
       LinearPMap.conjStarAlgEquiv_apply_conj U S.operator (S.rep a) y, ← map_sub,
       S.commutator_apply_domain a ⟨U.symm y, _⟩, LinearIsometryEquiv.conjStarAlgEquiv_apply_apply]
 
-/-- **Unitary equivalence.** The spectral triple on `H'` obtained by transporting `S` along the
-unitary `U : H ≃ₗᵢ[ℂ] H'`, with representation `U π(a) U*` and Dirac operator `U D U*`. -/
+/-- *Unitary equivalence.* The spectral triple on {lean}`H'` obtained by transporting {lean}`S`
+along the unitary {lean}`U : H ≃ₗᵢ[ℂ] H'`, with representation $`U \pi(a) U^*` and Dirac operator
+$`U D U^*`. -/
 def conj (U : H ≃ₗᵢ[ℂ] H') : SpectralTriple A H' where
   rep := U.conjStarAlgEquiv.toStarAlgHom.comp S.rep
   operator := S.operator.conj ((U : H ≃L[ℂ] H') : H ≃ₗ[ℂ] H')
@@ -262,7 +280,7 @@ theorem conj_conj_symm (U : H ≃ₗᵢ[ℂ] H') : (S.conj U).conj U.symm = S :=
   · ext1 a; simp [← LinearIsometryEquiv.symm_conjStarAlgEquiv]
   · simp
 
-/-- Transporting along the inverse unitary and then along `U` recovers the original triple. -/
+/-- Transporting along the inverse unitary and then along {lean}`U` recovers the original triple. -/
 @[simp]
 theorem conj_symm_conj (U : H' ≃ₗᵢ[ℂ] H) : (S.conj U.symm).conj U = S := by
   simpa using S.conj_conj_symm U.symm
@@ -277,7 +295,7 @@ theorem conj_refl : S.conj (LinearIsometryEquiv.refl ℂ H) = S := by
   · ext1 a; simp
   · rw [conj_operator, hrefl, LinearPMap.conj_refl]
 
-/-- Transporting along `U` and then along `V` is transporting along their composite. -/
+/-- Transporting along {lean}`U` and then along {lean}`V` is transporting along their composite. -/
 theorem conj_trans {H'' : Type*} [NormedAddCommGroup H''] [InnerProductSpace ℂ H'']
     [CompleteSpace H''] (U : H ≃ₗᵢ[ℂ] H') (V : H' ≃ₗᵢ[ℂ] H'') :
     (S.conj U).conj V = S.conj (U.trans V) := by
@@ -293,9 +311,9 @@ section Comap
 
 variable {B : Type*} [Semiring B] [Algebra ℂ B] [Star B]
 
-/-- **Algebra pullback.** Restricting the representation of a spectral triple along a unital
-`*`-algebra homomorphism `φ : B →⋆ₐ[ℂ] A` yields a spectral triple over `B` with the same Dirac
-operator. -/
+/-- *Algebra pullback.* Restricting the representation of a spectral triple along a unital
+$`*`-algebra homomorphism {lean}`φ : B →⋆ₐ[ℂ] A` yields a spectral triple over {lean}`B` with the
+same Dirac operator. -/
 def comap (φ : B →⋆ₐ[ℂ] A) : SpectralTriple B H where
   rep := S.rep.comp φ
   operator := S.operator
@@ -339,7 +357,7 @@ end Comap
 /-! #### Finite-dimensional spectral triples -/
 
 /-- On a finite-dimensional Hilbert space every self-adjoint bounded operator has compact
-resolvent and bounded commutators, so every unital `*`-representation and self-adjoint operator
+resolvent and bounded commutators, so every unital $`*`-representation and self-adjoint operator
 form a spectral triple. -/
 def ofFiniteDimensional [FiniteDimensional ℂ H] (π : A →⋆ₐ[ℂ] H →L[ℂ] H) (D : H →L[ℂ] H)
     (hD : IsSelfAdjoint D) : SpectralTriple A H where
@@ -359,7 +377,8 @@ theorem ofFiniteDimensional_operator [FiniteDimensional ℂ H] (π : A →⋆ₐ
     (D : H →L[ℂ] H) (hD : IsSelfAdjoint D) :
     (ofFiniteDimensional π D hD).operator = (D : H →ₗ[ℂ] H).toPMap ⊤ := by rfl
 
-/-- The Dirac operator of a finite-dimensional spectral triple acts as the bounded operator `D`. -/
+/-- The Dirac operator of a finite-dimensional spectral triple acts as the bounded operator
+{lean}`D`. -/
 theorem ofFiniteDimensional_operator_apply [FiniteDimensional ℂ H]
     (π : A →⋆ₐ[ℂ] H →L[ℂ] H) (D : H →L[ℂ] H) (hD : IsSelfAdjoint D)
     (x : (ofFiniteDimensional π D hD).operator.domain) :
@@ -387,18 +406,19 @@ variable (S : EvenSpectralTriple A H)
 theorem star_grading : star S.grading = S.grading :=
   S.isSelfAdjoint_grading.star_eq
 
-/-- The grading of an even spectral triple is an involution: `γ (γ x) = x`. -/
+/-- The grading of an even spectral triple is an involution: $`\gamma(\gamma(x)) = x`. -/
 @[simp]
 theorem grading_grading (x : H) : S.grading (S.grading x) = x := by
   simpa [ContinuousLinearMap.mul_def] using DFunLike.congr_fun S.grading_mul_grading x
 
-/-- The grading maps the domain of `D` onto itself: `γ (Dom D) = Dom D`. -/
+/-- The grading maps the domain of $`D` onto itself:
+$`\gamma(\operatorname{Dom} D) = \operatorname{Dom} D`. -/
 @[simp]
 theorem grading_mem_domain_iff {x : H} :
     S.grading x ∈ S.operator.domain ↔ x ∈ S.operator.domain :=
   ⟨fun hx ↦ S.grading_grading x ▸ S.grading_mem_domain hx, S.grading_mem_domain⟩
 
-/-- The grading `γ` of an even spectral triple as a unitary `H ≃ₗᵢ[ℂ] H`. -/
+/-- The grading $`\gamma` of an even spectral triple as a unitary {lean}`H ≃ₗᵢ[ℂ] H`. -/
 def gradingUnitary : H ≃ₗᵢ[ℂ] H :=
   Unitary.linearIsometryEquiv ⟨S.grading, Unitary.mem_iff.2
     ⟨by rw [star_grading, grading_mul_grading], by rw [star_grading, grading_mul_grading]⟩⟩
@@ -412,7 +432,7 @@ theorem gradingUnitary_apply (x : H) : S.gradingUnitary x = S.grading x := by
 theorem symm_gradingUnitary : S.gradingUnitary.symm = S.gradingUnitary :=
   LinearIsometryEquiv.ext fun x ↦ S.gradingUnitary.injective (by simp)
 
-/-- The grading of an even spectral triple anticommutes with every commutator `[D, π(a)]`. -/
+/-- The grading of an even spectral triple anticommutes with every commutator $`[D, \pi(a)]`. -/
 theorem grading_mul_commutator (a : A) :
     S.grading * S.commutator a = -(S.commutator a * S.grading) := by
   refine S.toSpectralTriple.ext_of_eqOn_domain fun y hy ↦ ?_
@@ -443,7 +463,7 @@ private theorem conj_grading_apply_operator (U : H ≃ₗᵢ[ℂ] H')
   rw [LinearPMap.conjStarAlgEquiv_apply_conj, LinearPMap.conj_apply_conjStarAlgEquiv,
     S.grading_apply_operator, map_neg]
 
-/-- **Unitary equivalence**, even version: the grading is transported to `U γ U*`. -/
+/-- *Unitary equivalence*, even version: the grading is transported to $`U \gamma U^*`. -/
 def conj (U : H ≃ₗᵢ[ℂ] H') : EvenSpectralTriple A H' where
   toSpectralTriple := S.toSpectralTriple.conj U
   grading := U.conjStarAlgEquiv S.grading
@@ -472,7 +492,7 @@ theorem conj_conj_symm (U : H ≃ₗᵢ[ℂ] H') : (S.conj U).conj U.symm = S :=
   · simp
   · simp [← LinearIsometryEquiv.symm_conjStarAlgEquiv]
 
-/-- Transporting along the inverse unitary and then along `U` recovers the original triple. -/
+/-- Transporting along the inverse unitary and then along {lean}`U` recovers the original triple. -/
 @[simp]
 theorem conj_symm_conj (U : H' ≃ₗᵢ[ℂ] H) : (S.conj U.symm).conj U = S := by
   simpa using S.conj_conj_symm U.symm
@@ -485,7 +505,7 @@ theorem conj_refl : S.conj (LinearIsometryEquiv.refl ℂ H) = S := by
   · simp
   · simp
 
-/-- Transporting along `U` and then along `V` is transporting along their composite. -/
+/-- Transporting along {lean}`U` and then along {lean}`V` is transporting along their composite. -/
 theorem conj_trans {H'' : Type*} [NormedAddCommGroup H''] [InnerProductSpace ℂ H'']
     [CompleteSpace H''] (U : H ≃ₗᵢ[ℂ] H') (V : H' ≃ₗᵢ[ℂ] H'') :
     (S.conj U).conj V = S.conj (U.trans V) := by
@@ -500,8 +520,8 @@ section Comap
 
 variable {B : Type*} [Semiring B] [Algebra ℂ B] [Star B]
 
-/-- **Algebra pullback**, even version: restricts the representation along `φ : B →⋆ₐ[ℂ] A` while
-keeping the Dirac operator and grading unchanged. -/
+/-- *Algebra pullback*, even version: restricts the representation along {lean}`φ : B →⋆ₐ[ℂ] A`
+while keeping the Dirac operator and grading unchanged. -/
 def comap (φ : B →⋆ₐ[ℂ] A) : EvenSpectralTriple B H where
   toSpectralTriple := S.toSpectralTriple.comap φ
   grading := S.grading
@@ -541,9 +561,9 @@ theorem comap_conj {H' : Type*} [NormedAddCommGroup H'] [InnerProductSpace ℂ H
 
 end Comap
 
-/-- On a finite-dimensional Hilbert space, every unital `*`-representation, self-adjoint operator
-`D`, and grading `γ` commuting with the representation and anticommuting with `D` form an even
-spectral triple. -/
+/-- On a finite-dimensional Hilbert space, every unital $`*`-representation, self-adjoint operator
+{lean}`D`, and grading {lean}`γ` commuting with the representation and anticommuting with {lean}`D`
+form an even spectral triple. -/
 def ofFiniteDimensional [FiniteDimensional ℂ H] (π : A →⋆ₐ[ℂ] H →L[ℂ] H) (D : H →L[ℂ] H)
     (hD : IsSelfAdjoint D) (γ : H →L[ℂ] H) (hγ : IsSelfAdjoint γ) (hγγ : γ * γ = 1)
     (hγπ : ∀ a, Commute γ (π a)) (hγD : γ * D = -(D * γ)) : EvenSpectralTriple A H where

@@ -7,37 +7,41 @@ module
 
 public import Mathlib.NumberTheory.ZetaValues
 public import TauCeti.NumberTheory.Bernoulli.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signs and values of the even Bernoulli numbers
 
-The Bernoulli numbers here are Mathlib's `bernoulli`, with `B₁ = -1/2`. Mathlib evaluates them
-up to `B₆`, and `TauCeti.bernoulli_twelve` in `TauCeti.NumberTheory.Bernoulli.Basic` evaluates
-`B₁₂`. This file continues the list of the even ones up to `B₃₈`, and proves that they
-alternate in sign, `(-1)^(k+1) B_{2k} > 0` for `k ≥ 1`; in particular no even Bernoulli number
-vanishes. Since the odd ones beyond `B₁` vanish, a power sum `∑_{s=1}^{2m} B'ₛ/s · y^s`
-reduces to its even terms and the term `y/2`.
+The Bernoulli numbers here are Mathlib's {name}`bernoulli`, with $`B_1 = -1/2`. Mathlib evaluates
+them up to $`B_6`, and {name}`TauCeti.bernoulli_twelve` in
+{module}`TauCeti.NumberTheory.Bernoulli.Basic` evaluates $`B_{12}`. This file continues the list of
+the even ones up to $`B_{38}`, and proves that they alternate in sign, $`(-1)^{k+1} B_{2k} > 0` for
+$`k \ge 1`; in particular no even Bernoulli number vanishes. Since the odd ones beyond $`B_1`
+vanish, a power sum $`\sum_{s=1}^{2m} B'_s/s \cdot y^s` reduces to its even terms and the term
+$`y/2`.
 
-Each value is obtained from Mathlib's recursion `bernoulli'_def`, after substituting the values
-already proved, by exact rational arithmetic. The sign comes from Euler's evaluation
-`hasSum_zeta_nat` of `ζ(2k)` as a positive series.
+Each value is obtained from Mathlib's recursion {name}`bernoulli'_def`, after substituting the
+values already proved, by exact rational arithmetic. The sign comes from Euler's evaluation
+{name}`hasSum_zeta_nat` of $`\zeta(2k)` as a positive series.
 
 These values are the input of exact evaluations of products of Bernoulli numbers, such as the mass
-of the genus of positive definite even unimodular lattices of rank `n ≤ 40`, whose largest
-Bernoulli index is `n - 2`.
+of the genus of positive definite even unimodular lattices of rank $`n \le 40`, whose largest
+Bernoulli index is $`n - 2`.
 
 ## Main results
 
-* `TauCeti.neg_one_pow_mul_bernoulli_two_mul_pos`: `(-1)^(k+1) B_{2k} > 0` for `k ≠ 0`.
-* `TauCeti.bernoulli_two_mul_ne_zero`: `B_{2k} ≠ 0` for every `k`.
-* `TauCeti.sum_Icc_two_mul_bernoulli'_div_mul_pow`: since the odd `B'ₛ` with `s ≥ 3` vanish,
-  `∑_{s=1}^{2m} B'ₛ/s · y^s = y/2 + ∑_{s=1}^m B_{2s}/(2s) · y^{2s}`.
-* `TauCeti.bernoulli_eight`, …, `TauCeti.bernoulli_thirtyEight`: the values of `B₈, …, B₃₈`
-  other than `B₁₂`.
+* {forward}`TauCeti.neg_one_pow_mul_bernoulli_two_mul_pos`: $`(-1)^{k+1} B_{2k} > 0` for $`k \ne 0`.
+* {forward}`TauCeti.bernoulli_two_mul_ne_zero`: $`B_{2k} \ne 0` for every $`k`.
+* {forward}`TauCeti.sum_Icc_two_mul_bernoulli'_div_mul_pow`: since the odd $`B'_s` with $`s \ge 3`
+  vanish, $`\sum_{s=1}^{2m} B'_s/s \cdot y^s = y/2 + \sum_{s=1}^m B_{2s}/(2s) \cdot y^{2s}`.
+* {forward}`TauCeti.bernoulli_eight`, …, {forward}`TauCeti.bernoulli_thirtyEight`: the values of
+  $`B_8, \ldots, B_{38}` other than $`B_{12}`.
 
 ## References
 
-* M. Abramowitz and I. A. Stegun, *Handbook of Mathematical Functions*, Table 23.2, for the
+* M. Abramowitz and I. A. Stegun, _Handbook of Mathematical Functions_, Table 23.2, for the
   values of the Bernoulli numbers.
 -/
 
@@ -47,9 +51,9 @@ open Finset
 
 namespace TauCeti
 
-/-- **The even Bernoulli numbers alternate in sign**: `(-1)^(k+1) B_{2k} > 0` for `k ≠ 0`, since
-by Euler's formula `(-1)^(k+1) 2^(2k-1) π^(2k) B_{2k} / (2k)!` is the sum `ζ(2k)` of positive
-terms. -/
+/-- *The even Bernoulli numbers alternate in sign*: $`(-1)^{k+1} B_{2k} > 0` for $`k \ne 0`, since
+by Euler's formula $`(-1)^{k+1} 2^{2k-1} \pi^{2k} B_{2k} / (2k)!` is the sum $`\zeta(2k)` of
+positive terms. -/
 theorem neg_one_pow_mul_bernoulli_two_mul_pos {k : ℕ} (hk : k ≠ 0) :
     0 < (-1) ^ (k + 1) * bernoulli (2 * k) := by
   have hsum := hasSum_zeta_nat hk
@@ -64,15 +68,16 @@ theorem neg_one_pow_mul_bernoulli_two_mul_pos {k : ℕ} (hk : k ≠ 0) :
     ring
   exact_mod_cast h
 
-/-- **No even Bernoulli number vanishes.** For `k = 0` this is `B₀ = 1`; for `k ≠ 0` it follows
-from the sign `TauCeti.neg_one_pow_mul_bernoulli_two_mul_pos`. -/
+/-- *No even Bernoulli number vanishes.* For $`k = 0` this is $`B_0 = 1`; for $`k \ne 0` it follows
+from the sign {name}`TauCeti.neg_one_pow_mul_bernoulli_two_mul_pos`. -/
 theorem bernoulli_two_mul_ne_zero (k : ℕ) : bernoulli (2 * k) ≠ 0 := by
   rcases eq_or_ne k 0 with rfl | hk
   · simp
   · exact right_ne_zero_of_mul (neg_one_pow_mul_bernoulli_two_mul_pos hk).ne'
 
-/-- **The odd Bernoulli terms collapse.** The sum `∑_{s=1}^{2m} B'ₛ/s · y^s` equals
-`y/2 + ∑_{s=1}^m B_{2s}/(2s) · y^{2s}`, since `B'₁ = 1/2` and `B'ₛ = 0` for odd `s ≥ 3`. -/
+/-- *The odd Bernoulli terms collapse.* The sum $`\sum_{s=1}^{2m} B'_s/s \cdot y^s` equals
+$`y/2 + \sum_{s=1}^m B_{2s}/(2s) \cdot y^{2s}`, since $`B'_1 = 1/2` and $`B'_s = 0` for odd
+$`s \ge 3`. -/
 theorem sum_Icc_two_mul_bernoulli'_div_mul_pow {K : Type*} [Field K] [CharZero K] {m : ℕ}
     (hm : 1 ≤ m) (y : K) :
     ∑ s ∈ Icc 1 (2 * m), (bernoulli' s / s : K) * y ^ s =
@@ -92,12 +97,12 @@ theorem sum_Icc_two_mul_bernoulli'_div_mul_pow {K : Type*} [Field K] [CharZero K
     push_cast
     ring
 
-/-! ### The values of `B₈, …, B₃₈`
+/-! ### The values of $`B_8, \ldots, B_{38}`
 
-Each value is read off Mathlib's recursion `bernoulli'_def` for `bernoulli' = bernoulli` in
-positive even index. After expanding the sum, the odd values vanish, `bernoulli' 1 = 1/2`, and the
-even values below are the ones already proved, so that the remaining identity is an identity of
-rational numbers with binomial coefficients, which the kernel checks. -/
+Each value is read off Mathlib's recursion {name}`bernoulli'_def` for {lean}`bernoulli' = bernoulli`
+in positive even index. After expanding the sum, the odd values vanish, {lean}`bernoulli' 1 = 1/2`,
+and the even values below are the ones already proved, so that the remaining identity is an identity
+of rational numbers with binomial coefficients, which the kernel checks. -/
 
 @[simp]
 theorem bernoulli_eight : bernoulli 8 = -30⁻¹ := by

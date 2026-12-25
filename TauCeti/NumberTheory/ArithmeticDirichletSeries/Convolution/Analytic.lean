@@ -8,6 +8,9 @@ module
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Convolution.Basic
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Regroup
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute convergence of ideal convolution
@@ -17,18 +20,19 @@ series of their ideal convolution. This statement retains absolute convergence b
 regrouping by norm: convergence of the grouped series alone can conceal cancellation among
 ideals of the same norm, and does not suffice for ideal Euler products.
 
-`TauCeti.hasSum_idealTerm_convolution` gives the product formula with specified sums;
-`TauCeti.summable_idealTerm_convolution` supplies absolute convergence, including at a common
-boundary point when both factors converge there. The ideal-indexed abscissa of the convolution
-is at most the maximum of the two original abscissae, with infinite abscissae allowed.
+{forward}`TauCeti.hasSum_idealTerm_convolution` gives the product formula with specified sums;
+{forward}`TauCeti.summable_idealTerm_convolution` supplies absolute convergence, including at a
+common boundary point when both factors converge there. The ideal-indexed abscissa of the
+convolution is at most the maximum of the two original abscissae, with infinite abscissae allowed.
 
-The argument follows Mathlib's `LSeriesHasSum.convolution`: form the absolutely convergent
-product family and regroup it by multiplication. Here the fibres are the finite factorizations
-of a nonzero ideal, rather than the factorizations of a positive integer.
+The argument follows Mathlib's
+{name (scope := "Mathlib.NumberTheory.LSeries.Convolution")}`LSeriesHasSum.convolution`: form the
+absolutely convergent product family and regroup it by multiplication. Here the fibres are the
+finite factorizations of a nonzero ideal, rather than the factorizations of a positive integer.
 
 ## References
 
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapter II.1.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapter II.1.
 -/
 
 public section
@@ -39,7 +43,7 @@ open scoped nonZeroDivisors NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- Multiplying coefficients by `N(I) ^ (-s)` commutes with ideal convolution. -/
+/-- Multiplying coefficients by $`N(I)^{-s}` commutes with ideal convolution. -/
 @[simp]
 theorem idealTerm_convolution (f g : IdealArithmeticFunction K) (s : ℂ) :
     idealTerm K (f.convolution g) s =
@@ -85,8 +89,8 @@ theorem tsum_idealTerm_convolution {f g : IdealArithmeticFunction K} {s : ℂ}
       (∑' I, idealTerm K f s I) * ∑' I, idealTerm K g s I :=
   (hasSum_idealTerm_convolution hf.hasSum hg.hasSum).tsum_eq
 
-/-- The ideal-indexed abscissa of absolute convergence of a convolution is at most the maximum
-of the two original abscissae. This includes the values `⊥` and `⊤`. -/
+/-- The ideal-indexed abscissa of absolute convergence of a convolution is at most the maximum of
+the two original abscissae. This includes the values {lean}`(⊥ : EReal)` and {lean}`(⊤ : EReal)`. -/
 theorem idealAbscissaOfAbsConv_convolution_le (f g : IdealArithmeticFunction K) :
     idealAbscissaOfAbsConv K (f.convolution g) ≤
       max (idealAbscissaOfAbsConv K f) (idealAbscissaOfAbsConv K g) := by

@@ -12,14 +12,17 @@ import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecialFunctions.Log.Monotone
 import TauCeti.NumberTheory.Harmonic.Progressions
 
+set_option doc.verso true
+
 /-!
 # Logarithmic power sums in the two sign classes
 
-For the classes `±1` modulo `4t`, grouping the integers by the quotient of `p + 1` by `4t`
-exhibits the decay `log t / t³` of the sum with weights `log p / p³`. Primality is not needed.
-This decay bounds the odd conjugate type-prime cost in estimates for chains of theta lifts:
-it absorbs a factor as large as `t^(5/2)`. The type-prime normalization is that of Levent Alpöge's
-`Formalism.MainNotions.LocalQuadraticParts.adm11`.
+For the classes $`\pm1` modulo $`4t`, grouping the integers by the quotient of $`p + 1` by $`4t`
+exhibits the decay $`\log t / t^3` of the sum with weights $`\log p / p^3`. Primality is not needed.
+This decay bounds the odd conjugate type-prime cost in estimates for chains of theta lifts: it
+absorbs a factor as large as $`t^{5/2}`. The type-prime normalization is that of Levent Alpöge's the
+definition adm11 of the module Formalism.MainNotions.LocalQuadraticParts in that external
+formalization.
 -/
 
 public section
@@ -83,8 +86,8 @@ private theorem sum_log_div_cube_le_sign_classes {s : Finset ℕ} {t : ℕ}
     by_contra! h
     interval_cases p <;> simp at hp
 
-/-- The sum of `log p / p³` over a finite set in the sign classes modulo `4t` is bounded
-by `log t / t³`, with no upper cutoff or primality assumption. -/
+/-- The sum of $`\log p / p^3` over a finite set in the sign classes modulo $`4t` is bounded
+by $`\log t / t^3`, with no upper cutoff or primality assumption. -/
 theorem sum_log_div_cube_le_of_natCast_eq_one_or_eq_neg_one {s : Finset ℕ} {t : ℕ} (ht : 2 ≤ t)
     (hs : ∀ p ∈ s, (p : ZMod (4 * t)) = 1 ∨ (p : ZMod (4 * t)) = -1) :
     ∑ p ∈ s, Real.log p / (p : ℝ) ^ 3 ≤ Real.log t / (t : ℝ) ^ 3 := by
@@ -101,7 +104,7 @@ theorem sum_log_div_cube_le_of_natCast_eq_one_or_eq_neg_one {s : Finset ℕ} {t 
     _ ≤ _ := mul_le_of_le_one_left (div_nonneg (Real.log_natCast_nonneg _) (by positivity))
       (by norm_num)
 
-/-- A multiplier at most `t^(5/2)` is absorbed by the decay of the sign-class sum. -/
+/-- A multiplier at most $`t^{5/2}` is absorbed by the decay of the sign-class sum. -/
 theorem mul_sum_log_div_cube_le_of_natCast_eq_one_or_eq_neg_one {s : Finset ℕ} {t : ℕ} {k : ℝ}
     (hs : ∀ p ∈ s, (p : ZMod (4 * t)) = 1 ∨ (p : ZMod (4 * t)) = -1)
     (hk : k ≤ (t : ℝ) ^ (5 / 2 : ℝ)) : k * (∑ p ∈ s, Real.log p / (p : ℝ) ^ 3) ≤ 2 := by

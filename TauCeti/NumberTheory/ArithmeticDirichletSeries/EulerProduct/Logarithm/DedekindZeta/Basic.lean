@@ -11,41 +11,49 @@ import TauCeti.Analysis.SpecialFunctions.Log.NegLogOneSub
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logarithm.Basic
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real Euler product of the Dedekind zeta function in exponential form
 
-For real `s > 1`, every local ratio `x = N(𝔭) ^ (-s)` of a height-one prime lies in `(0, 1/2]`,
-because `N(𝔭) ≥ 2`. The principal logarithm of each Euler factor is then the real number
-`-log (1 - x)`, and the exponential form
-`TauCeti.MultiplicativeIdealWeight.exp_tsum_neg_log_one_sub_eq_LSeries` of the Euler product,
-specialized to the trivial weight, becomes a statement about real numbers: `ζ_K(s)` is the
-exponential of the convergent real sum `∑_𝔭 -log (1 - N(𝔭) ^ (-s))`. In particular `ζ_K(s)` is a
-positive real number, and that sum is its real logarithm.
+For real $`s > 1`, every local ratio $`x = N(\mathfrak{p})^{-s}` of a height-one prime lies in
+$`(0, 1/2]`, because $`N(\mathfrak{p}) \ge 2`. The principal logarithm of each Euler factor is then
+the real number $`-\log (1 - x)`, and the exponential form
+{name}`TauCeti.MultiplicativeIdealWeight.exp_tsum_neg_log_one_sub_eq_LSeries` of the Euler product,
+specialized to the trivial weight, becomes a statement about real numbers: $`\zeta_K(s)` is the
+exponential of the convergent real sum $`\sum_{\mathfrak{p}} -\log (1 - N(\mathfrak{p})^{-s})`. In
+particular $`\zeta_K(s)` is a positive real number, and that sum is its real logarithm.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.absNorm_rpow_neg_le_half`: `N(𝔭) ^ (-s) ≤ 1/2`
-  for `1 ≤ s`.
-* `TauCeti.summable_neg_log_one_sub_absNorm_rpow`: `∑_𝔭 -log (1 - N(𝔭) ^ (-s))` converges for
-  `1 < s`.
-* `TauCeti.dedekindZeta_ofReal_eq_exp_tsum_neg_log_one_sub`: for real `s > 1`, `ζ_K(s)` is the
-  exponential of that real sum.
-* `TauCeti.dedekindZeta_re_eq_exp` and `TauCeti.dedekindZeta_re_pos`: the same for the real part,
-  which is therefore positive.
-* `TauCeti.log_dedekindZeta_re_eq_tsum_neg_log_one_sub`: that real sum is the real logarithm of
-  `ζ_K(s)`.
-* `TauCeti.finprod_one_sub_inv_absNorm_inv_eq_exp_primeSummatory`: the finite Euler product
-  `∏_{N(𝔭) ≤ x} (1 - N(𝔭)⁻¹)⁻¹` equals `exp (∑_{N(𝔭) ≤ x} -log (1 - N(𝔭)⁻¹))`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.absNorm_rpow_neg_le_half`:
+  $`N(\mathfrak{p})^{-s} \le 1/2` for $`1 \le s`.
+* {forward}`TauCeti.summable_neg_log_one_sub_absNorm_rpow`:
+  $`\sum_{\mathfrak{p}} -\log (1 - N(\mathfrak{p})^{-s})` converges for $`1 < s`.
+* {forward}`TauCeti.dedekindZeta_ofReal_eq_exp_tsum_neg_log_one_sub`: for real $`s > 1`,
+  $`\zeta_K(s)` is the exponential of that real sum.
+* {forward}`TauCeti.dedekindZeta_re_eq_exp` and {forward}`TauCeti.dedekindZeta_re_pos`: the same for
+  the real part, which is therefore positive.
+* {forward}`TauCeti.log_dedekindZeta_re_eq_tsum_neg_log_one_sub`: that real sum is the real
+  logarithm of $`\zeta_K(s)`.
+* {forward}`TauCeti.finprod_one_sub_inv_absNorm_inv_eq_exp_primeSummatory`: the finite Euler product
+  $`\prod_{N(\mathfrak{p}) \le x} (1 - N(\mathfrak{p})^{-1})^{-1}` equals
+  $`\exp (\sum_{N(\mathfrak{p}) \le x} -\log (1 - N(\mathfrak{p})^{-1}))`.
 
 ## References
 
-* The real logarithmic identity also appears, under the same name, in the
-  Birkbeck–Brasca Chebotarev density project, <https://github.com/CBirkbeck/chebotarev-density>
-  (Apache-2.0), commit `8575c9df1ae0a61120ab5c964c7911414254bec7`, file
-  `CebotarevDensity/Density.lean`, where it is proved from `Real.hasProd_of_hasSum_log` and the
-  product formula. It is derived here instead from TauCeti's exponential Euler product
-  `TauCeti.MultiplicativeIdealWeight.exp_tsum_neg_log_one_sub_eq_LSeries`.
+* The real logarithmic identity also appears, under the same name, in the Birkbeck–Brasca Chebotarev
+  density project, {url}`https://github.com/CBirkbeck/chebotarev-density` (Apache-2.0), commit
+  [8575c9df1ae0a61120ab5c964c7911414254bec7][chebotarevdensity-8575c9d], file
+  [CebotarevDensity/Density.lean][Density], where it is proved from
+  {name (scope := "Mathlib.Analysis.SpecialFunctions.Log.Summable")}`Real.hasProd_of_hasSum_log` and
+  the product formula. It is derived here instead from TauCeti's exponential Euler product
+  {name}`TauCeti.MultiplicativeIdealWeight.exp_tsum_neg_log_one_sub_eq_LSeries`.
+
+[chebotarevdensity-8575c9d]: https://github.com/CBirkbeck/chebotarev-density/tree/8575c9df1ae0a61120ab5c964c7911414254bec7
+[Density]: https://github.com/CBirkbeck/chebotarev-density/blob/8575c9df1ae0a61120ab5c964c7911414254bec7/CebotarevDensity/Density.lean
 -/
 
 public section
@@ -56,8 +64,8 @@ namespace IsDedekindDomain.HeightOneSpectrum
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- For `1 ≤ s`, the local ratio `N(𝔭) ^ (-s)` of a height-one prime is at most `1/2`, because
-`N(𝔭) ≥ 2`. -/
+/-- For $`1 \le s`, the local ratio $`N(\mathfrak{p})^{-s}` of a height-one prime is at most $`1/2`,
+because $`N(\mathfrak{p}) \ge 2`. -/
 theorem absNorm_rpow_neg_le_half (P : HeightOneSpectrum (𝓞 K)) {s : ℝ} (hs : 1 ≤ s) :
     (Ideal.absNorm P.asIdeal : ℝ) ^ (-s) ≤ 1 / 2 :=
   Real.rpow_neg_le_half (TauCeti.two_le_absNorm_asIdeal_real P) hs
@@ -68,8 +76,8 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- For `1 < s`, the real logarithms `-log (1 - N(𝔭) ^ (-s))` of the Euler factors of the Dedekind
-zeta function are summable over the height-one primes. -/
+/-- For $`1 < s`, the real logarithms $`-\log (1 - N(\mathfrak{p})^{-s})` of the Euler factors of
+the Dedekind zeta function are summable over the height-one primes. -/
 theorem summable_neg_log_one_sub_absNorm_rpow {s : ℝ} (hs : 1 < s) :
     Summable fun P : HeightOneSpectrum (𝓞 K) ↦
       -Real.log (1 - (Ideal.absNorm P.asIdeal : ℝ) ^ (-s)) := by
@@ -80,13 +88,13 @@ theorem summable_neg_log_one_sub_absNorm_rpow {s : ℝ} (hs : 1 < s) :
       linarith [Real.log_le_sub_one_of_pos hpos]))
     fun P ↦ Real.neg_log_one_sub_le_two_mul (by positivity) (P.absNorm_rpow_neg_le_half hs.le)
 
-/-- **The real Euler product of the Dedekind zeta function in exponential form.** For real
-`s > 1`, `ζ_K(s)` is the exponential of the convergent real sum
-`∑_𝔭 -log (1 - N(𝔭) ^ (-s))` over the height-one primes of `𝓞 K`. In particular `ζ_K(s)` is a
-positive real number, and that sum is its real logarithm.
+/-- *The real Euler product of the Dedekind zeta function in exponential form.* For real $`s > 1`,
+$`\zeta_K(s)` is the exponential of the convergent real sum
+$`\sum_{\mathfrak{p}} -\log (1 - N(\mathfrak{p})^{-s})` over the height-one primes of {lean}`𝓞 K`.
+In particular $`\zeta_K(s)` is a positive real number, and that sum is its real logarithm.
 
-This is `TauCeti.MultiplicativeIdealWeight.exp_tsum_neg_log_one_sub_eq_LSeries` for the trivial
-weight, with each principal logarithm identified with a real one. -/
+This is {name}`TauCeti.MultiplicativeIdealWeight.exp_tsum_neg_log_one_sub_eq_LSeries` for the
+trivial weight, with each principal logarithm identified with a real one. -/
 theorem dedekindZeta_ofReal_eq_exp_tsum_neg_log_one_sub {s : ℝ} (hs : 1 < s) :
     dedekindZeta K s = (Real.exp (∑' P : HeightOneSpectrum (𝓞 K),
       -Real.log (1 - (Ideal.absNorm P.asIdeal : ℝ) ^ (-s))) : ℂ) := by
@@ -107,28 +115,30 @@ theorem dedekindZeta_ofReal_eq_exp_tsum_neg_log_one_sub {s : ℝ} (hs : 1 < s) :
   push_cast [Complex.ofReal_cpow (Nat.cast_nonneg _)]
   rw [Complex.cpow_neg, one_div]
 
-/-- For real `s > 1`, the real part of `ζ_K(s)` is the exponential of `∑_𝔭 -log (1 - N(𝔭) ^ (-s))`.
+/-- For real $`s > 1`, the real part of $`\zeta_K(s)` is the exponential of
+$`\sum_{\mathfrak{p}} -\log (1 - N(\mathfrak{p})^{-s})`.
 -/
 theorem dedekindZeta_re_eq_exp {s : ℝ} (hs : 1 < s) :
     (dedekindZeta K s).re = Real.exp (∑' P : HeightOneSpectrum (𝓞 K),
       -Real.log (1 - (Ideal.absNorm P.asIdeal : ℝ) ^ (-s))) := by
   rw [dedekindZeta_ofReal_eq_exp_tsum_neg_log_one_sub hs, Complex.ofReal_re]
 
-/-- **The real logarithm of the Dedekind zeta function.** For real `s > 1`, the real logarithm of
-`ζ_K(s)` is the convergent sum `∑_𝔭 -log (1 - N(𝔭) ^ (-s))` over the height-one primes of `𝓞 K`.
+/-- *The real logarithm of the Dedekind zeta function.* For real $`s > 1`, the real logarithm of
+$`\zeta_K(s)` is the convergent sum $`\sum_{\mathfrak{p}} -\log (1 - N(\mathfrak{p})^{-s})` over the
+height-one primes of {lean}`𝓞 K`.
 -/
 theorem log_dedekindZeta_re_eq_tsum_neg_log_one_sub {s : ℝ} (hs : 1 < s) :
     Real.log (dedekindZeta K s).re = ∑' P : HeightOneSpectrum (𝓞 K),
       -Real.log (1 - (Ideal.absNorm P.asIdeal : ℝ) ^ (-s)) := by
   rw [dedekindZeta_re_eq_exp hs, Real.log_exp]
 
-/-- For real `s > 1`, the real part of `ζ_K(s)` is positive. -/
+/-- For real $`s > 1`, the real part of $`\zeta_K(s)` is positive. -/
 theorem dedekindZeta_re_pos {s : ℝ} (hs : 1 < s) : 0 < (dedekindZeta K s).re := by
   rw [dedekindZeta_re_eq_exp hs]
   exact Real.exp_pos _
 
-/-- The finite Euler product up to `x` is the exponential of the summatory function of
-`-log (1 - N(𝔭)⁻¹)`. -/
+/-- The finite Euler product up to {lean}`x` is the exponential of the summatory function of
+$`-\log (1 - N(\mathfrak{p})^{-1})`. -/
 theorem finprod_one_sub_inv_absNorm_inv_eq_exp_primeSummatory (x : ℝ) :
     (∏ᶠ 𝔭 : HeightOneSpectrum (𝓞 K),
       if (Ideal.absNorm 𝔭.asIdeal : ℝ) ≤ x then (1 - (Ideal.absNorm 𝔭.asIdeal : ℝ)⁻¹)⁻¹

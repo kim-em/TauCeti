@@ -16,19 +16,18 @@ set_option doc.verso true
 This file writes the basic set-forming assertions of set theory as formulas of the first-order
 language of set theory {name}`FirstOrder.Language.set`: that a set is the singleton of a set, that
 it is the unordered pair of two sets, that it is their Kuratowski ordered pair
-`⟨x, y⟩ = {{x}, {x, y}}` (Mathlib's {name}`ZFSet.pair`), and that the ordered pair of two sets
-belongs to a set. Each formula is stated with explicit variables indexed by {lean}`Fin 2` or
-{lean}`Fin 3`, the set being described coming last, so that it can be placed in a larger formula by
-relabelling.
+$`\langle x, y\rangle = \{\{x\}, \{x, y\}\}` (Mathlib's {name}`ZFSet.pair`), and that the ordered
+pair of two sets belongs to a set. Each formula is stated with explicit variables indexed by
+{lean}`Fin 2` or {lean}`Fin 3`, the set being described coming last, so that it can be placed in a
+larger formula by relabelling.
 
-In an arbitrary structure for the language of set theory the singleton and unordered-pair
-formulas are characterized through the interpretation `RelMap mem ![x, y]` of membership. In a
-transitive set $`M` with the inherited membership all four formulas are absolute: they hold of
-elements of $`M` exactly when the assertion they express holds in the universe of sets. The
-ordered-pair formula is written with its witnesses bounded by the pair being described, so that
+In an arbitrary structure for the language of set theory the singleton and unordered-pair formulas
+are characterized through the interpretation $`\operatorname{RelMap}(\operatorname{mem}, [x, y])` of
+membership. In a transitive set $`M` with the inherited membership all four formulas are absolute:
+they hold of elements of $`M` exactly when the assertion they express holds in the universe of sets.
+The ordered-pair formula is written with its witnesses bounded by the pair being described, so that
 its absoluteness needs no closure property of $`M` beyond transitivity: a transitive set need not
-contain the singleton of each of its elements, but it contains the elements of each of its
-elements.
+contain the singleton of each of its elements, but it contains the elements of each of its elements.
 
 These formulas are how a structure coded inside a transitive set by sets of ordered pairs, such as
 a relation or a preorder of forcing conditions, is described in the first-order language of set
@@ -38,7 +37,7 @@ theory.
 
 * {forward}`FirstOrder.Language.set.singletonFormula`,
   {forward}`FirstOrder.Language.set.upairFormula`, {forward}`FirstOrder.Language.set.pairFormula`,
-  {forward}`FirstOrder.Language.set.pairMemFormula`: the formulas `y = {x}`, `z = {x, y}`,
+  {forward}`FirstOrder.Language.set.pairMemFormula`: the formulas $`y = \{x\}`, $`z = \{x, y\}`,
   $`z = \langle x, y\rangle` and $`\langle x, y\rangle \in r`.
 * {forward}`FirstOrder.Language.set.realize_singletonFormula`,
   {forward}`FirstOrder.Language.set.realize_upairFormula`: their satisfaction in any structure.
@@ -66,21 +65,21 @@ open Structure BoundedFormula
 
 namespace set
 
-/-- The formula `y = {x}` in the variables $`x = 0` and $`y = 1`: the elements of $`y` are exactly
-$`x`, `∀ t, t ∈ y ↔ t = x`. -/
+/-- The formula $`y = \{x\}` in the variables $`x = 0` and $`y = 1`: the elements of $`y` are
+exactly $`x`, $`\forall t, t \in y \leftrightarrow t = x`. -/
 def singletonFormula : Language.set.Formula (Fin 2) :=
   ∀' (mem.boundedFormula₂ &0 (var (Sum.inl 1)) ⇔ &0 =' var (Sum.inl 0))
 
-/-- The formula `z = {x, y}` in the variables $`x = 0`, $`y = 1` and $`z = 2`: the elements of $`z`
-are exactly $`x` and $`y`, `∀ t, t ∈ z ↔ t = x ∨ t = y`. -/
+/-- The formula $`z = \{x, y\}` in the variables $`x = 0`, $`y = 1` and $`z = 2`: the elements of
+$`z` are exactly $`x` and $`y`, $`\forall t, t \in z \leftrightarrow t = x \lor t = y`. -/
 def upairFormula : Language.set.Formula (Fin 3) :=
   ∀' (mem.boundedFormula₂ &0 (var (Sum.inl 2)) ⇔
     (&0 =' var (Sum.inl 0) ⊔ &0 =' var (Sum.inl 1)))
 
 /-- The formula $`z = \langle x, y\rangle` in the variables $`x = 0`, $`y = 1` and $`z = 2`, for the
-Kuratowski ordered pair `⟨x, y⟩ = {{x}, {x, y}}`: some element of $`z` is `{x}`, some element of
-$`z` is `{x, y}`, and every element of $`z` is `{x}` or `{x, y}`. The existential witnesses are
-elements of $`z`, which makes the formula absolute for transitive sets
+Kuratowski ordered pair $`\langle x, y\rangle = \{\{x\}, \{x, y\}\}`: some element of $`z` is
+$`\{x\}`, some element of $`z` is $`\{x, y\}`, and every element of $`z` is $`\{x\}` or $`\{x, y\}`.
+The existential witnesses are elements of $`z`, which makes the formula absolute for transitive sets
 ({forward}`ZFSet.IsTransitive.realize_pairFormula`). -/
 def pairFormula : Language.set.Formula (Fin 3) :=
   ∃' (mem.boundedFormula₂ &0 (var (Sum.inl 2)) ⊓
@@ -99,14 +98,14 @@ def pairMemFormula : Language.set.Formula (Fin 3) :=
 
 variable {M : Type*} [Language.set.Structure M]
 
-/-- In any structure for the language of set theory, `y = {x}` holds when the elements of $`y`
+/-- In any structure for the language of set theory, $`y = \{x\}` holds when the elements of $`y`
 are exactly $`x`. -/
 @[simp]
 theorem realize_singletonFormula (v : Fin 2 → M) :
     singletonFormula.Realize v ↔ ∀ t, RelMap mem ![t, v 1] ↔ t = v 0 := by
   simp [singletonFormula, Formula.Realize, Matrix.empty_eq (default : Fin 0 → M)]
 
-/-- In any structure for the language of set theory, `z = {x, y}` holds when the elements of $`z`
+/-- In any structure for the language of set theory, $`z = \{x, y\}` holds when the elements of $`z`
 are exactly $`x` and $`y`. -/
 @[simp]
 theorem realize_upairFormula (v : Fin 3 → M) :
@@ -125,7 +124,7 @@ open FirstOrder Language Structure
 
 variable {M : ZFSet.{u}}
 
-/-- In a transitive set, `y = {x}` holds exactly when $`y` is the singleton of $`x`. -/
+/-- In a transitive set, $`y = \{x\}` holds exactly when $`y` is the singleton of $`x`. -/
 theorem IsTransitive.realize_singletonFormula (hM : M.IsTransitive) (v : Fin 2 → M) :
     set.singletonFormula.Realize v ↔ (v 1 : ZFSet.{u}) = {(v 0 : ZFSet.{u})} := by
   rw [set.realize_singletonFormula,
@@ -133,7 +132,7 @@ theorem IsTransitive.realize_singletonFormula (hM : M.IsTransitive) (v : Fin 2 �
   simp only [relMap_mem_coe, Matrix.cons_val_zero, Matrix.cons_val_one, mem_singleton,
     SetLike.coe_eq_coe]
 
-/-- In a transitive set, `z = {x, y}` holds exactly when $`z` is the unordered pair of $`x` and
+/-- In a transitive set, $`z = \{x, y\}` holds exactly when $`z` is the unordered pair of $`x` and
 $`y`. -/
 theorem IsTransitive.realize_upairFormula (hM : M.IsTransitive) (v : Fin 3 → M) :
     set.upairFormula.Realize v ↔ (v 2 : ZFSet.{u}) = {(v 0 : ZFSet.{u}), (v 1 : ZFSet.{u})} := by
@@ -143,8 +142,8 @@ theorem IsTransitive.realize_upairFormula (hM : M.IsTransitive) (v : Fin 3 → M
     SetLike.coe_eq_coe]
 
 /-- In a transitive set, $`z = \langle x, y\rangle` holds exactly when $`z` is the Kuratowski
-ordered pair of $`x` and $`y`. The witnesses `{x}` and `{x, y}` of the formula are elements of the
-pair, hence of the transitive set. -/
+ordered pair of $`x` and $`y`. The witnesses $`\{x\}` and $`\{x, y\}` of the formula are elements of
+the pair, hence of the transitive set. -/
 theorem IsTransitive.realize_pairFormula (hM : M.IsTransitive) (v : Fin 3 → M) :
     set.pairFormula.Realize v ↔ (v 2 : ZFSet.{u}) = pair (v 0 : ZFSet.{u}) (v 1 : ZFSet.{u}) := by
   have hv (x : ZFSet.{u}) : x ∈ (v 2 : ZFSet.{u}) ∧ x ∈ M ↔ x ∈ (v 2 : ZFSet.{u}) :=

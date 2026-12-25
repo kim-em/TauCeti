@@ -6,28 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.Arakelov.HermitianVectorBundle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lattice index term of the Arakelov degree
 
-Let `E ⊆ F` be hermitian vector bundles over `Spec 𝓞 K` with the same metrics, given by an
-`𝓞 K`-linear map `f : E → F` preserving the norms at every embedding `σ : K →+* ℂ`. For a
-section `s` of `E`, `#(F / 𝓞 K • f s) = #(F / f E) · #(E / 𝓞 K • s)`, so the degree of `F`
-computed with `f s` is the degree of `E` computed with `s` plus `log #(F / f E)`.
+Let $`E \subseteq F` be hermitian vector bundles over $`\operatorname{Spec} \mathcal{O} K` with the
+same metrics, given by an $`\mathcal{O} K`-linear map $`f : E \to F` preserving the norms at every
+embedding $`\sigma`, a ring homomorphism from $`K` to $`\mathbb{C}`. For a section $`s` of $`E`,
+$`\#(F / \mathcal{O} K \cdot f(s)) = \#(F / f(E)) \cdot \#(E / \mathcal{O} K \cdot s)`, so the
+degree of $`F` computed with $`f(s)` is the degree of $`E` computed with $`s` plus
+$`\log \#(F / f(E))`.
 
 ## Main statements
 
-* `TauCeti.HermitianVectorBundle.sectionDegree_map_eq_add_log_cardQuot_range`: the lattice
-  index term `deg F = deg E + log #(F / E)`, computed with a common section.
-* `TauCeti.HermitianVectorBundle.sectionDegree_rescale_trivial_log_two_two`: for `ℤ ⊂ ½ ℤ` with
-  the absolute value metric, the degree of `½ ℤ` is `log 2`.
+* {forward}`TauCeti.HermitianVectorBundle.sectionDegree_map_eq_add_log_cardQuot_range`: the lattice
+  index term $`\deg F = \deg E + \log \#(F / E)`, computed with a common section.
+* {forward}`TauCeti.HermitianVectorBundle.sectionDegree_rescale_trivial_log_two_two`: for
+  $`\mathbb{Z} \subset \tfrac{1}{2} \mathbb{Z}` with the absolute value metric, the degree of
+  $`\tfrac{1}{2} \mathbb{Z}` is $`\log 2`.
 
 ## References
 
-* P. Deligne, *Preuve des conjectures de Tate et de Shafarevitch*, Séminaire Bourbaki 616
+* P. Deligne, _Preuve des conjectures de Tate et de Shafarevitch_, Séminaire Bourbaki 616
   (1983/84), §2.1, p. 36.
-* L. Szpiro, *Degrés, intersections, hauteurs*, Astérisque 127 (1985), §1.2, Corollaire, p. 14.
-* J.-B. Bost, *Périodes et isogénies des variétés abéliennes sur les corps de nombres*,
+* L. Szpiro, _Degrés, intersections, hauteurs_, Astérisque 127 (1985), §1.2, Corollaire, p. 14.
+* J.-B. Bost, _Périodes et isogénies des variétés abéliennes sur les corps de nombres_,
   Séminaire Bourbaki 795 (1994/95), Appendice A.3, p. 147.
 -/
 
@@ -39,10 +45,11 @@ namespace TauCeti.HermitianVectorBundle
 
 variable {K : Type*} [Field K] [NumberField K] {E F : HermitianVectorBundle K}
 
-/-- Lattice index term: let `f : E → F` be an `𝓞 K`-linear map preserving the norms at every
-embedding, so that `E` is a sublattice of `F` with the same metrics. For a section `s` of `E`
-generating a sublattice of finite index, and `F / f E` finite, the degree of `F` computed with
-`f s` is the degree of `E` computed with `s` plus `log #(F / f E)`. -/
+/-- Lattice index term: let $`f : E \to F` be an {lean}`𝓞 K`-linear map preserving the norms at
+every embedding, so that {lean}`E` is a sublattice of {lean}`F` with the same metrics. For a section
+{lean}`s` of {lean}`E` generating a sublattice of finite index, and $`F / f(E)` finite, the degree
+of {lean}`F` computed with {lean}`f s` is the degree of {lean}`E` computed with {lean}`s` plus
+$`\log \#(F / f(E))`. -/
 theorem sectionDegree_map_eq_add_log_cardQuot_range (f : E →ₗ[𝓞 K] F)
     (hnorm : ∀ σ x, F.norm σ (f x) = E.norm σ x) (s : E)
     [Finite (E ⧸ Submodule.span (𝓞 K) {s})] [Finite (F ⧸ LinearMap.range f)] :
@@ -55,9 +62,12 @@ theorem sectionDegree_map_eq_add_log_cardQuot_range (f : E →ₗ[𝓞 K] F)
   rw [sectionDegree_eq_sectionDegreeOfNorms, sectionDegree_eq_sectionDegreeOfNorms]
   exact sectionDegreeOfNorms_map_eq_add_log_cardQuot_range f hf hnorm s
 
-/-- The lattices `ℤ ⊂ ½ ℤ` with the absolute value metric, modelled as multiplication by `2` from
-`Ō_ℚ` to `Ō_ℚ(log 2)`, whose norm is `|x| / 2`: the degree of `½ ℤ` computed with the section `1`
-(the element `2` of `Ō_ℚ(log 2)`) is `log 2 = 0 + log #((½ ℤ) / ℤ)`. -/
+/-- The lattices $`\mathbb{Z} \subset \tfrac{1}{2} \mathbb{Z}` with the absolute value metric,
+modelled as multiplication by $`2` from $`\overline{\mathcal{O}}_{\mathbb{Q}}` to
+$`\overline{\mathcal{O}}_{\mathbb{Q}}(\log 2)`, whose norm is $`|x| / 2`: the degree of
+$`\tfrac{1}{2} \mathbb{Z}` computed with the section $`1` (the element $`2` of
+$`\overline{\mathcal{O}}_{\mathbb{Q}}(\log 2)`) is
+$`\log 2 = 0 + \log \#((\tfrac{1}{2} \mathbb{Z}) / \mathbb{Z})`. -/
 theorem sectionDegree_rescale_trivial_log_two_two :
     ((trivial ℚ).rescale (Real.log 2)).sectionDegree (show 𝓞 ℚ from 2) = Real.log 2 := by
   let g : 𝓞 ℚ →ₗ[𝓞 ℚ] 𝓞 ℚ := (2 : 𝓞 ℚ) • LinearMap.id

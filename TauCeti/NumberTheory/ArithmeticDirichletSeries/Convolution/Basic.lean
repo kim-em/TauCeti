@@ -10,66 +10,74 @@ public import Mathlib.RingTheory.DedekindDomain.Ideal.Basic
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Finite
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.NormCoeff
 public import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideal convolution of ideal arithmetic functions
 
 The Dirichlet convolution of two arithmetic functions on the nonzero ideals of the ring of integers
-of a number field `K` sums over the factorizations `B * C = A` of a nonzero ideal `A`. This file
-constructs that index set, defines the convolution, and proves that it makes
-`TauCeti.IdealArithmeticFunction K` a commutative monoid with identity
-`TauCeti.IdealArithmeticFunction.delta`, bilinear over the pointwise additive structure.
-It also transports this operation through `TauCeti.normCoeff` to Mathlib's Dirichlet convolution
-on `ArithmeticFunction ℂ`.
+of a number field $`K` sums over the factorizations $`B \cdot C = A` of a nonzero ideal $`A`. This
+file constructs that index set, defines the convolution, and proves that it makes
+{name}`TauCeti.IdealArithmeticFunction` of $`K` a commutative monoid with identity
+{forward}`TauCeti.IdealArithmeticFunction.delta`, bilinear over the pointwise additive structure. It
+also transports this operation through {name}`TauCeti.normCoeff` to Mathlib's Dirichlet convolution
+on {lean}`ArithmeticFunction ℂ`.
 
 ## Main definitions
 
-* `TauCeti.IdealArithmeticFunction.delta` is the ideal arithmetic function that is `1` at the unit
-  ideal and `0` elsewhere.
-* `TauCeti.Ideal.divisorsAntidiagonal A` is the finite set of pairs `(B, C)` of nonzero ideals with
-  `B * C = A`; it is the ideal analogue of Mathlib's `Nat.divisorsAntidiagonal`.
-* `TauCeti.IdealArithmeticFunction.convolution f g` is the ideal Dirichlet convolution.
-* `TauCeti.IdealArithmeticFunction.convolutionPow f n` is the `n`-fold convolution power of `f`.
+* {forward}`TauCeti.IdealArithmeticFunction.delta` is the ideal arithmetic function that is $`1` at
+  the unit ideal and $`0` elsewhere.
+* {forward}`TauCeti.Ideal.divisorsAntidiagonal` of $`A` is the finite set of pairs $`(B, C)` of
+  nonzero ideals with $`B \cdot C = A`; it is the ideal analogue of Mathlib's
+  {name}`Nat.divisorsAntidiagonal`.
+* {forward}`TauCeti.IdealArithmeticFunction.convolution` of $`f` and $`g` is the ideal Dirichlet
+  convolution.
+* {forward}`TauCeti.IdealArithmeticFunction.convolutionPow` of $`f` and $`n` is the $`n`-fold
+  convolution power of $`f`.
 
 ## Main results
 
-* `TauCeti.IdealArithmeticFunction.convolution_comm`,
-  `TauCeti.IdealArithmeticFunction.convolution_assoc`,
-  `TauCeti.IdealArithmeticFunction.delta_convolution` and
-  `TauCeti.IdealArithmeticFunction.convolution_delta`: the convolution monoid laws.
-* `TauCeti.IdealArithmeticFunction.convolution_add` and
-  `TauCeti.IdealArithmeticFunction.add_convolution`: bilinearity over pointwise addition.
-* `TauCeti.IdealArithmeticFunction.convolution_one_one_ne_mul`: ideal convolution is not the
-  pointwise product.
-* `TauCeti.normCoeff_delta`, `TauCeti.normCoeff_convolution`, and
-  `TauCeti.normCoeff_convolutionPow`: regrouping by absolute norm transports the convolution
-  identity, convolution, and convolution powers to Mathlib arithmetic functions.
+* {forward}`TauCeti.IdealArithmeticFunction.convolution_comm`,
+  {forward}`TauCeti.IdealArithmeticFunction.convolution_assoc`,
+  {forward}`TauCeti.IdealArithmeticFunction.delta_convolution` and
+  {forward}`TauCeti.IdealArithmeticFunction.convolution_delta`: the convolution monoid laws.
+* {forward}`TauCeti.IdealArithmeticFunction.convolution_add` and
+  {forward}`TauCeti.IdealArithmeticFunction.add_convolution`: bilinearity over pointwise addition.
+* {forward}`TauCeti.IdealArithmeticFunction.convolution_one_one_ne_mul`: ideal convolution is not
+  the pointwise product.
+* {forward}`TauCeti.normCoeff_delta`, {forward}`TauCeti.normCoeff_convolution`, and
+  {forward}`TauCeti.normCoeff_convolutionPow`: regrouping by absolute norm transports the
+  convolution identity, convolution, and convolution powers to Mathlib arithmetic functions.
 
 ## Implementation notes
 
-`TauCeti.IdealArithmeticFunction K` is a `Pi` type, so it already carries Mathlib's *pointwise*
-`CommRing` structure, in which `f * g` is `fun A => f A * g A` and `1` is the everywhere-one
-function. Convolution is therefore deliberately **not** registered as a `Mul` instance and its
-identity is the separate function `TauCeti.IdealArithmeticFunction.delta`, so that pointwise
-multiplication and ideal convolution stay distinct operations on one carrier. The monoid laws are
-stated as ordinary theorems about `TauCeti.IdealArithmeticFunction.convolution`, and
-`TauCeti.IdealArithmeticFunction.convolution_one_one_ne_mul` records that the two products really do
-differ. Consequently iterated convolution is the explicit
-`TauCeti.IdealArithmeticFunction.convolutionPow` rather than a `Monoid.npow`.
+{name}`TauCeti.IdealArithmeticFunction` of $`K` is a Pi type, so it already carries Mathlib's
+_pointwise_ {name}`CommRing` structure, in which $`f \cdot g` is $`A \mapsto f(A) \cdot g(A)` and
+$`1` is the everywhere-one function. Convolution is therefore deliberately *not* registered as a
+{name}`Mul` instance and its identity is the separate function
+{forward}`TauCeti.IdealArithmeticFunction.delta`, so that pointwise multiplication and ideal
+convolution stay distinct operations on one carrier. The monoid laws are stated as ordinary theorems
+about {forward}`TauCeti.IdealArithmeticFunction.convolution`, and
+{forward}`TauCeti.IdealArithmeticFunction.convolution_one_one_ne_mul` records that the two products
+really do differ. Consequently iterated convolution is the explicit
+{forward}`TauCeti.IdealArithmeticFunction.convolutionPow` rather than a {name}`NPow.npow`.
 
-Excluding the zero ideal from the carrier is what makes the index set finite: `⊥ * J = ⊥` for every
-`J`, so the zero ideal has infinitely many factorizations while a nonzero ideal has only finitely
-many, by Mathlib's `UniqueFactorizationMonoid.fintypeSubtypeDvd` for the unique factorization
-monoid `Ideal (𝓞 K)`.
+Excluding the zero ideal from the carrier is what makes the index set finite: $`\bot \cdot J = \bot`
+for every $`J`, so the zero ideal has infinitely many factorizations while a nonzero ideal has only
+finitely many, by Mathlib's {name}`UniqueFactorizationMonoid.fintypeSubtypeDvd` for the unique
+factorization monoid $`\operatorname{Ideal}(\mathcal{O}_K)`.
 
-The ideal Möbius inversion of `TauCeti/NumberTheory/ArithmeticDirichletSeries/Moebius.lean` and
-the Euler products of `TauCeti/NumberTheory/ArithmeticDirichletSeries/EulerProduct/` are built on
-this convolution.
+The ideal Möbius inversion of
+{module -checked}`TauCeti.NumberTheory.ArithmeticDirichletSeries.Moebius` and the Euler products of
+{module -checked}`TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct` are built on this
+convolution.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII.
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapters II--III.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapters II--III.
 -/
 
 public section
@@ -85,12 +93,12 @@ variable {K : Type*} [Field K]
 /-! ### The convolution identity -/
 
 open Classical in
-/-- The **delta function** on nonzero ideals: `1` at the unit ideal and `0` elsewhere. It is the
-identity for ideal convolution. It is *not* the pointwise unit `(1 : IdealArithmeticFunction K)`,
-which is the everywhere-one function. -/
+/-- The *delta function* on nonzero ideals: $`1` at the unit ideal and $`0` elsewhere. It is the
+identity for ideal convolution. It is _not_ the pointwise unit
+{lean}`(1 : IdealArithmeticFunction K)`, which is the everywhere-one function. -/
 noncomputable def delta : IdealArithmeticFunction K := fun A => if A = 1 then 1 else 0
 
-/-- The delta function takes the value `1` at the unit ideal. -/
+/-- The delta function takes the value $`1` at the unit ideal. -/
 @[simp]
 theorem delta_one : delta (1 : (Ideal (𝓞 K))⁰) = 1 := by
   simp [delta]
@@ -122,7 +130,8 @@ namespace Ideal
 /-! ### The antidiagonal of a nonzero ideal -/
 
 /-- A nonzero ideal admits only finitely many factorizations into two nonzero ideals. This is where
-the exclusion of `⊥` from the carrier bites: every ideal `J` satisfies `⊥ * J = ⊥`. -/
+the exclusion of {lean}`(⊥ : Ideal (𝓞 K))` from the carrier bites: every ideal $`J` satisfies
+$`\bot \cdot J = \bot`. -/
 theorem finite_setOf_mul_eq (A : (Ideal (𝓞 K))⁰) :
     {p : (Ideal (𝓞 K))⁰ × (Ideal (𝓞 K))⁰ | p.1 * p.2 = A}.Finite := by
   let hfin : Fintype {I : Ideal (𝓞 K) // I ∣ (A : Ideal (𝓞 K))} :=
@@ -143,14 +152,15 @@ theorem finite_setOf_mul_eq (A : (Ideal (𝓞 K))⁰) :
       rw [hp, ← hq, h1]
     exact Prod.ext h1 h2
 
-/-- The **antidiagonal** of a nonzero ideal `A`: the finite set of pairs `(B, C)` of nonzero ideals
-with `B * C = A`. It is the index set of the ideal Dirichlet convolution, and the ideal analogue of
-Mathlib's `Nat.divisorsAntidiagonal`. -/
+/-- The *antidiagonal* of a nonzero ideal {lean}`A`: the finite set of pairs $`(B, C)` of nonzero
+ideals with $`B \cdot C = A`. It is the index set of the ideal Dirichlet convolution, and the ideal
+analogue of Mathlib's {name}`Nat.divisorsAntidiagonal`. -/
 noncomputable def divisorsAntidiagonal (A : (Ideal (𝓞 K))⁰) :
     Finset ((Ideal (𝓞 K))⁰ × (Ideal (𝓞 K))⁰) :=
   (finite_setOf_mul_eq A).toFinset
 
-/-- A pair lies in the antidiagonal of `A` exactly when its two entries multiply to `A`. -/
+/-- A pair lies in the antidiagonal of {lean}`A` exactly when its two entries multiply to {lean}`A`.
+-/
 @[simp]
 theorem mem_divisorsAntidiagonal {A : (Ideal (𝓞 K))⁰} {p : (Ideal (𝓞 K))⁰ × (Ideal (𝓞 K))⁰} :
     p ∈ divisorsAntidiagonal A ↔ p.1 * p.2 = A := by
@@ -163,21 +173,21 @@ theorem swap_mem_divisorsAntidiagonal {A : (Ideal (𝓞 K))⁰}
   rw [mem_divisorsAntidiagonal] at hp ⊢
   rwa [Prod.fst_swap, Prod.snd_swap, mul_comm]
 
-/-- The first entry of an antidiagonal pair divides `A`. -/
+/-- The first entry of an antidiagonal pair divides {lean}`A`. -/
 theorem fst_dvd_of_mem_divisorsAntidiagonal {A : (Ideal (𝓞 K))⁰}
     {p : (Ideal (𝓞 K))⁰ × (Ideal (𝓞 K))⁰} (hp : p ∈ divisorsAntidiagonal A) :
     (p.1 : Ideal (𝓞 K)) ∣ (A : Ideal (𝓞 K)) :=
   ⟨(p.2 : Ideal (𝓞 K)), by
     simpa using congrArg Subtype.val (mem_divisorsAntidiagonal.mp hp).symm⟩
 
-/-- The second entry of an antidiagonal pair divides `A`. -/
+/-- The second entry of an antidiagonal pair divides {lean}`A`. -/
 theorem snd_dvd_of_mem_divisorsAntidiagonal {A : (Ideal (𝓞 K))⁰}
     {p : (Ideal (𝓞 K))⁰ × (Ideal (𝓞 K))⁰} (hp : p ∈ divisorsAntidiagonal A) :
     (p.2 : Ideal (𝓞 K)) ∣ (A : Ideal (𝓞 K)) := by
   have h := fst_dvd_of_mem_divisorsAntidiagonal (swap_mem_divisorsAntidiagonal hp)
   rwa [Prod.fst_swap] at h
 
-/-- The unit ideal factors only as `1 * 1`. -/
+/-- The unit ideal factors only as $`1 \cdot 1`. -/
 @[simp]
 theorem divisorsAntidiagonal_one :
     divisorsAntidiagonal (1 : (Ideal (𝓞 K))⁰) = {(1, 1)} := by
@@ -192,8 +202,8 @@ theorem divisorsAntidiagonal_one :
   · rintro ⟨h1, h2⟩
     rw [h1, h2, mul_one]
 
-/-- Every nonzero ideal other than the unit ideal has at least the two factorizations `1 * A` and
-`A * 1`. -/
+/-- Every nonzero ideal other than the unit ideal has at least the two factorizations $`1 \cdot A`
+and $`A \cdot 1`. -/
 theorem one_lt_card_divisorsAntidiagonal {A : (Ideal (𝓞 K))⁰} (hA : A ≠ 1) :
     1 < (divisorsAntidiagonal A).card := by
   refine Finset.one_lt_card.mpr ⟨(1, A), by simp, (A, 1), by simp, ?_⟩
@@ -206,8 +216,9 @@ namespace IdealArithmeticFunction
 
 /-! ### Ideal convolution -/
 
-/-- The **ideal Dirichlet convolution** of two ideal arithmetic functions: the value at a nonzero
-ideal `A` is the sum of `f B * g C` over the factorizations `B * C = A` into nonzero ideals. -/
+/-- The *ideal Dirichlet convolution* of two ideal arithmetic functions: the value at a nonzero
+ideal $`A` is the sum of $`f(B) \cdot g(C)` over the factorizations $`B \cdot C = A` into nonzero
+ideals. -/
 noncomputable def convolution (f g : IdealArithmeticFunction K) : IdealArithmeticFunction K :=
   fun A => ∑ p ∈ Ideal.divisorsAntidiagonal A, f p.1 * g p.2
 
@@ -325,7 +336,7 @@ theorem sub_convolution (f g h : IdealArithmeticFunction K) :
 
 /-! ### Iterated convolution -/
 
-/-- The `n`-fold ideal convolution power of `f`, with `convolutionPow f 0 = delta`. -/
+/-- The $`n`-fold ideal convolution power of {lean}`f`, with {lean}`convolutionPow f 0 = delta`. -/
 noncomputable def convolutionPow (f : IdealArithmeticFunction K) :
     ℕ → IdealArithmeticFunction K
   | 0 => delta
@@ -367,8 +378,8 @@ theorem convolution_one_one_apply (A : (Ideal (𝓞 K))⁰) :
     convolution (1 : IdealArithmeticFunction K) 1 A = (Ideal.divisorsAntidiagonal A).card := by
   simp
 
-/-- The **rejection test** against confusing the two products on `IdealArithmeticFunction K`: ideal
-convolution is not the pointwise multiplication carried by the `Pi` ring structure. The
+/-- The *rejection test* against confusing the two products on {lean}`IdealArithmeticFunction K`:
+ideal convolution is not the pointwise multiplication carried by the Pi ring structure. The
 everywhere-one function is a pointwise unit, whereas convolving it with itself counts
 factorizations, and the ring of integers of a number field is not a field, so some nonzero ideal has
 more than one factorization. -/

@@ -7,18 +7,22 @@ module
 
 public import Mathlib.NumberTheory.Chebyshev
 import Mathlib.NumberTheory.LSeries.WeakPNT
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A uniform form of `ψ(x) ∼ x`
+# A uniform form of $`\psi(x) \sim x`
 
-From the prime number theorem `ψ(x) ∼ x` (Mathlib's `Chebyshev.isEquivalent_psi_id`), for every
-`ε > 0` there is a constant `C` with `|ψ(y) - y| ≤ ε y + C` for every `y ≥ 0`, not only for large
-`y`. On `[0, B]`, with `B` beyond which the asymptotic bound holds, both `ψ(y)` and `y` lie in
-`[0, ψ(B) + B]`.
+From the prime number theorem $`\psi(x) \sim x` (Mathlib's {name}`Chebyshev.isEquivalent_psi_id`),
+for every $`\varepsilon > 0` there is a constant $`C` with $`|\psi(y) - y| \le \varepsilon y + C`
+for every $`y \ge 0`, not only for large $`y`. On $`[0, B]`, with $`B` beyond which the asymptotic
+bound holds, both $`\psi(y)` and $`y` lie in $`[0, \psi(B) + B]`.
 
 ## Main results
 
-* `Chebyshev.exists_abs_psi_sub_le`: `∀ ε > 0, ∃ C, ∀ y ≥ 0, |ψ(y) - y| ≤ ε y + C`.
+* {forward}`Chebyshev.exists_abs_psi_sub_le`:
+  $`\forall \varepsilon > 0, \exists C, \forall y \ge 0, |\psi(y) - y| \le \varepsilon y + C`.
 -/
 
 public section
@@ -28,7 +32,8 @@ open scoped Chebyshev
 
 namespace Chebyshev
 
-/-- `|ψ(y) - y| ≤ ε y + C` for every `y ≥ 0`, for some `C` depending on `ε > 0`. -/
+/-- $`|\psi(y) - y| \le \varepsilon y + C` for every $`y \ge 0`, for some $`C` depending on
+$`\varepsilon > 0`. -/
 theorem exists_abs_psi_sub_le {ε : ℝ} (hε : 0 < ε) :
     ∃ C, ∀ y, 0 ≤ y → |ψ y - y| ≤ ε * y + C := by
   obtain ⟨A, hA⟩ := eventually_atTop.mp (isEquivalent_psi_id.isLittleO.def hε)

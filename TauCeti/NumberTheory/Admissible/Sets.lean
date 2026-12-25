@@ -7,35 +7,39 @@ module
 
 public import Mathlib.NumberTheory.PrimeCounting
 public import TauCeti.NumberTheory.Admissible.Tuples
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Explicit admissible sets
 
-Three families of admissible sets used in Maynard's theorems on small gaps between primes: the
-first `k` primes above `k`, the set `{0, 2, 6, 8, 12}` of diameter `12`, and a set of `105`
-numbers of diameter `600`.
+Three families of admissible sets used in Maynard's theorems on small gaps between primes: the first
+$`k` primes above $`k`, the set {lean}`({0, 2, 6, 8, 12} : Finset ℕ)` of diameter $`12`, and a set
+of $`105` numbers of diameter $`600`.
 
 ## Main results
 
-* `TauCeti.SieveMaynard.isAdmissible_image_nth_prime`: for every `k`, the first `k` primes
-  greater than `k` form an admissible set, of `k` elements
-  (`TauCeti.SieveMaynard.card_image_nth_prime`).
-* `TauCeti.SieveMaynard.isAdmissible_zero_two_six_eight_twelve`: `{0, 2, 6, 8, 12}` is
-  admissible.
-* `TauCeti.SieveMaynard.maynardTuple_def`, `TauCeti.SieveMaynard.zero_mem_maynardTuple`,
-  `TauCeti.SieveMaynard.six_hundred_mem_maynardTuple`: the explicit set written out, and its two
-  extreme elements.
-* `TauCeti.SieveMaynard.isAdmissible_maynardTuple`: the explicit set of `105` numbers in
-  `[0, 600]` is admissible.
-* `TauCeti.SieveMaynard.exists_isAdmissible_card_eq_105`: there is an admissible set of `105`
-  natural numbers contained in `[0, 600]`.
+* {forward}`TauCeti.SieveMaynard.isAdmissible_image_nth_prime`: for every $`k`, the first $`k`
+  primes greater than $`k` form an admissible set, of $`k` elements
+  ({forward}`TauCeti.SieveMaynard.card_image_nth_prime`).
+* {forward}`TauCeti.SieveMaynard.isAdmissible_zero_two_six_eight_twelve`:
+  {lean}`({0, 2, 6, 8, 12} : Finset ℕ)` is admissible.
+* {forward}`TauCeti.SieveMaynard.maynardTuple_def`,
+  {forward}`TauCeti.SieveMaynard.zero_mem_maynardTuple`,
+  {forward}`TauCeti.SieveMaynard.six_hundred_mem_maynardTuple`: the explicit set written out, and
+  its two extreme elements.
+* {forward}`TauCeti.SieveMaynard.isAdmissible_maynardTuple`: the explicit set of $`105` numbers in
+  $`[0, 600]` is admissible.
+* {forward}`TauCeti.SieveMaynard.exists_isAdmissible_card_eq_105`: there is an admissible set of
+  $`105` natural numbers contained in $`[0, 600]`.
 
 ## References
 
-* J. Maynard, *Small gaps between primes*, Ann. of Math. 181 (2015), §4: the proof of
-  Theorem 1.1 for the primes above `k`, the proof of Theorem 1.4 for `{0, 2, 6, 8, 12}`, and
-  footnote 2 for the set of `105` numbers, credited there to T. Engelsma and taken from
-  A. Sutherland's tables.
+* J. Maynard, _Small gaps between primes_, Ann. of Math. 181 (2015), §4: the proof of Theorem 1.1
+  for the primes above $`k`, the proof of Theorem 1.4 for {lean}`({0, 2, 6, 8, 12} : Finset ℕ)`, and
+  footnote 2 for the set of $`105` numbers, credited there to T. Engelsma and taken from A.
+  Sutherland's tables.
 -/
 
 public section
@@ -44,9 +48,9 @@ open Finset
 
 namespace TauCeti.SieveMaynard
 
-/-- **The first `k` primes above `k` are admissible.** With the primes indexed from `0`, the set
-`{p_(π(k) + i) : i < k}` consists of primes greater than `k`, so none of its elements is divisible
-by a prime `p ≤ k`, and it has at most `k` elements. -/
+/-- *The first {lean}`k` primes above {lean}`k` are admissible.* With the primes indexed from $`0`,
+the set $`\{p_{\pi(k) + i} : i < k\}` consists of primes greater than {lean}`k`, so none of its
+elements is divisible by a prime $`p \le k`, and it has at most {lean}`k` elements. -/
 theorem isAdmissible_image_nth_prime (k : ℕ) :
     IsAdmissible ((range k).image fun i ↦ Nat.nth Nat.Prime (Nat.primeCounting k + i)) := by
   refine isAdmissible_of_forall_not_dvd fun p hp hpk n hn hpn ↦ ?_
@@ -61,15 +65,15 @@ theorem isAdmissible_image_nth_prime (k : ℕ) :
   have heq := (Nat.prime_dvd_prime_iff_eq hp (Nat.prime_nth_prime _)).1 hpn
   omega
 
-/-- The set of the first `k` primes above `k` has `k` elements. -/
+/-- The set of the first {lean}`k` primes above {lean}`k` has {lean}`k` elements. -/
 theorem card_image_nth_prime (k : ℕ) :
     #((range k).image fun i ↦ Nat.nth Nat.Prime (Nat.primeCounting k + i)) = k := by
   have hinj : Function.Injective fun i ↦ Nat.nth Nat.Prime (Nat.primeCounting k + i) :=
     (Nat.nth_strictMono Nat.infinite_setOfPred_prime).injective.comp (add_right_injective _)
   rw [card_image_of_injective _ hinj, card_range]
 
-/-- Maynard's admissible set of `105` numbers with least element `0` and greatest element
-`600`. -/
+/-- Maynard's admissible set of $`105` numbers with least element $`0` and greatest element
+$`600`. -/
 def maynardTuple : Finset ℕ :=
   {0, 10, 12, 24, 28, 30, 34, 42, 48, 52, 54, 64, 70, 72, 78, 82, 90, 94, 100, 112, 114, 118,
     120, 124, 132, 138, 148, 154, 168, 174, 178, 180, 184, 190, 192, 202, 204, 208, 220, 222,
@@ -78,7 +82,7 @@ def maynardTuple : Finset ℕ :=
     442, 444, 450, 454, 462, 468, 472, 478, 484, 490, 492, 498, 504, 510, 528, 532, 534, 538,
     544, 558, 562, 570, 574, 580, 582, 588, 594, 598, 600}
 
-/-- The explicit set, written out: its `105` elements in increasing order. -/
+/-- The explicit set, written out: its $`105` elements in increasing order. -/
 theorem maynardTuple_def : maynardTuple =
     {0, 10, 12, 24, 28, 30, 34, 42, 48, 52, 54, 64, 70, 72, 78, 82, 90, 94, 100, 112, 114, 118,
       120, 124, 132, 138, 148, 154, 168, 174, 178, 180, 184, 190, 192, 202, 204, 208, 220, 222,
@@ -88,34 +92,35 @@ theorem maynardTuple_def : maynardTuple =
       544, 558, 562, 570, 574, 580, 582, 588, 594, 598, 600} :=
   (rfl)
 
-/-- `0` belongs to the explicit set; it is its least element. -/
+/-- $`0` belongs to the explicit set; it is its least element. -/
 @[simp]
 theorem zero_mem_maynardTuple : 0 ∈ maynardTuple := by decide +kernel
 
-/-- `600` belongs to the explicit set; it is its greatest element
-(`le_of_mem_maynardTuple`). -/
+/-- $`600` belongs to the explicit set; it is its greatest element
+({forward}`le_of_mem_maynardTuple`). -/
 @[simp]
 theorem six_hundred_mem_maynardTuple : 600 ∈ maynardTuple := by decide +kernel
 
-/-- The explicit set has `105` elements. -/
+/-- The explicit set has $`105` elements. -/
 theorem card_maynardTuple : #maynardTuple = 105 := by decide +kernel
 
-/-- Every element of the explicit set is at most `600`. -/
+/-- Every element of the explicit set is at most $`600`. -/
 theorem le_of_mem_maynardTuple {h : ℕ} (hh : h ∈ maynardTuple) : h ≤ 600 := by
   revert h
   decide +kernel
 
-/-- **Maynard's `105`-element set is admissible.** It misses a residue class modulo each of the
-`27` primes up to `103`. -/
+/-- *Maynard's $`105`-element set is admissible.* It misses a residue class modulo each of the
+$`27` primes up to $`103`. -/
 theorem isAdmissible_maynardTuple : IsAdmissible maynardTuple := by decide +kernel
 
-/-- There is an admissible set of `105` natural numbers contained in `[0, 600]`. -/
+/-- There is an admissible set of $`105` natural numbers contained in $`[0, 600]`. -/
 theorem exists_isAdmissible_card_eq_105 :
     ∃ H : Finset ℕ, #H = 105 ∧ IsAdmissible H ∧ ∀ h ∈ H, h ≤ 600 :=
   ⟨maynardTuple, card_maynardTuple, isAdmissible_maynardTuple, fun _ ↦ le_of_mem_maynardTuple⟩
 
-/-- **An admissible set of `5` numbers of diameter `12`.** The set `{0, 2, 6, 8, 12}` is
-admissible: it misses `1` modulo `2`, `1` modulo `3` and `4` modulo `5`. -/
+/-- *An admissible set of $`5` numbers of diameter $`12`.* The set
+{lean}`({0, 2, 6, 8, 12} : Finset ℕ)` is admissible: it misses $`1` modulo $`2`, $`1` modulo $`3`
+and $`4` modulo $`5`. -/
 theorem isAdmissible_zero_two_six_eight_twelve : IsAdmissible {0, 2, 6, 8, 12} := by
   decide +kernel
 

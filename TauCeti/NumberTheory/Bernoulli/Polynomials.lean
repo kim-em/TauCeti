@@ -11,57 +11,64 @@ public import Mathlib.NumberTheory.Primorial
 public import TauCeti.NumberTheory.Bernoulli.Basic
 public import TauCeti.RingTheory.PowerSeries.CharacteristicSeries
 import Mathlib.NumberTheory.Chebyshev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Identities and integrality for Bernoulli polynomials
 
-Over a `ℚ`-algebra `A`, Mathlib's `Polynomial.bernoulli_generating_function` states that
-`(∑ Bₙ(t) Xⁿ / n!) · (e^X - 1) = X e^{tX}`, while `bernoulliPowerSeries_mul_exp_sub_one` states
-`B(X) · (e^X - 1) = X` for the Bernoulli series `B(X) = ∑ Bₙ Xⁿ / n!`. Eliminating `e^X - 1` by
-cross-multiplying the two identities and cancelling `X` avoids dividing by `X` and gives the direct
-factorization
+Over a $`\mathbb{Q}`-algebra $`A`, Mathlib's {name}`Polynomial.bernoulli_generating_function` states
+that $`\left(\sum_n B_n(t) X^n / n!\right) \cdot (e^X - 1) = X e^{tX}`, while
+{name}`bernoulliPowerSeries_mul_exp_sub_one` states $`B(X) \cdot (e^X - 1) = X` for the Bernoulli
+series $`B(X) = \sum_n B_n X^n / n!`. Eliminating $`e^X - 1` by cross-multiplying the two identities
+and cancelling $`X` avoids dividing by $`X` and gives the direct factorization
 
-`∑ Bₙ(t) Xⁿ / n! = B(X) · e^{tX}`.
+$`\sum_n B_n(t) X^n / n! = B(X) \cdot e^{tX}`.
 
-Specializing `t` to `1 / 2 + u` replaces `B(X) · e^{X/2}` by the even characteristic series
-`Â(X) = (X / 2) / sinh (X / 2)` (`TauCeti.aHatSeries`):
+Specializing $`t` to $`1 / 2 + u` replaces $`B(X) \cdot e^{X/2}` by the even characteristic series
+$`\hat{A}(X) = (X / 2) / \sinh(X / 2)` ({name}`TauCeti.aHatSeries`):
 
-`∑ Bₙ(1/2 + u) Xⁿ / n! = Â(X) · e^{uX}`.
+$`\sum_n B_n(1/2 + u) X^n / n! = \hat{A}(X) \cdot e^{uX}`.
 
-At `u = 0` this identifies the exponential generating series of the midpoint values `Bₙ(1/2)` with
-`Â(X)`, yielding the closed rational formula `Bₙ(1/2) = (2 / 2ⁿ - 1) Bₙ`, vanishing at `1/2` in
-odd degree, and the binomial sum `∑_{j ≤ n} C(n, j) 2ʲ Bⱼ = 2ⁿ Bₙ(1/2)`. Both the midpoint
-identities and the shifted `1/2 + u` factorization feed the parity cancellations of single-valued
-polylogarithms.
+At $`u = 0` this identifies the exponential generating series of the midpoint values $`B_n(1/2)`
+with $`\hat{A}(X)`, yielding the closed rational formula $`B_n(1/2) = (2 / 2^n - 1) B_n`, vanishing
+at $`1/2` in odd degree, and the binomial sum $`\sum_{j \le n} C(n, j) 2^j B_j = 2^n B_n(1/2)`. Both
+the midpoint identities and the shifted $`1/2 + u` factorization feed the parity cancellations of
+single-valued polylogarithms.
 
 ## Main results
 
-* `TauCeti.mk_aeval_bernoulli_eq_bernoulliPowerSeries_mul_rescale_exp`:
-  `∑ Bₙ(t) Xⁿ / n! = B(X) · e^{tX}`.
-* `TauCeti.mk_aeval_inv_two_add_bernoulli_eq_aHatSeries_mul_rescale_exp`:
-  `∑ Bₙ(1/2 + u) Xⁿ / n! = Â(X) · e^{uX}`.
-* `TauCeti.mk_aeval_inv_two_bernoulli_eq_aHatSeries`: `∑ Bₙ(1/2) Xⁿ / n! = Â(X)`.
-* `TauCeti.bernoulli_eval_inv_two`, `TauCeti.two_pow_mul_bernoulli_eval_inv_two`:
-  `Bₙ(1/2) = (2 / 2ⁿ - 1) Bₙ` and `2ⁿ Bₙ(1/2) = (2 - 2ⁿ) Bₙ` in `ℚ`.
-* `TauCeti.bernoulli_eval_inv_two_eq_zero_of_odd`: `Bₙ(1/2) = 0` for odd `n`.
-* `TauCeti.sum_choose_mul_two_pow_mul_bernoulli`:
-  `∑_{j ≤ n} C(n, j) 2ʲ Bⱼ = 2ⁿ Bₙ(1/2)`.
-* `Polynomial.bernoulli_two`: `B₂ = X² - X + 1/6`.
-* `Polynomial.coeff_taylor_bernoulli`, `Polynomial.bernoulli_eval_add_eq_sum`: Taylor
-  coefficients and the addition formula for Bernoulli polynomials.
-* `Polynomial.bernoulli_comp_one_add`: `Bₙ(1 + p) = Bₙ(p) + n p^(n - 1)` for `p ∈ ℚ[X]`.
-* `TauCeti.succ_mul_sum_range_add_pow_eq_bernoulli_sub`: Faulhaber's identity for a shifted range.
-* `TauCeti.pow_mul_bernoulli_eval_div`: `Mᵏ Bₖ(x / M) = ∑ᵢ (k choose i) Bᵢ xᵏ⁻ⁱ Mⁱ`.
-  Both the primorial `Pₖ₊₁` and the factorial `(k + 1)!` clear its denominators at integer
-  numerators and natural denominators (with `M ≠ 0` for the primorial result).
-* `TauCeti.factorial_mul_sum_range_add_mul_pow_eq_bernoulli_sub`: the factorial-scaled power sum
-  along an arithmetic progression as a difference of homogenized Bernoulli values.
+* {forward}`TauCeti.mk_aeval_bernoulli_eq_bernoulliPowerSeries_mul_rescale_exp`:
+  $`\sum_n B_n(t) X^n / n! = B(X) \cdot e^{tX}`.
+* {forward}`TauCeti.mk_aeval_inv_two_add_bernoulli_eq_aHatSeries_mul_rescale_exp`:
+  $`\sum_n B_n(1/2 + u) X^n / n! = \hat{A}(X) \cdot e^{uX}`.
+* {forward}`TauCeti.mk_aeval_inv_two_bernoulli_eq_aHatSeries`:
+  $`\sum_n B_n(1/2) X^n / n! = \hat{A}(X)`.
+* {forward}`TauCeti.bernoulli_eval_inv_two`, {forward}`TauCeti.two_pow_mul_bernoulli_eval_inv_two`:
+  $`B_n(1/2) = (2 / 2^n - 1) B_n` and $`2^n B_n(1/2) = (2 - 2^n) B_n` in $`\mathbb{Q}`.
+* {forward}`TauCeti.bernoulli_eval_inv_two_eq_zero_of_odd`: $`B_n(1/2) = 0` for odd $`n`.
+* {forward}`TauCeti.sum_choose_mul_two_pow_mul_bernoulli`:
+  $`\sum_{j \le n} C(n, j) 2^j B_j = 2^n B_n(1/2)`.
+* {forward}`Polynomial.bernoulli_two`: $`B_2 = X^2 - X + 1/6`.
+* {forward}`Polynomial.coeff_taylor_bernoulli`, {forward}`Polynomial.bernoulli_eval_add_eq_sum`:
+  Taylor coefficients and the addition formula for Bernoulli polynomials.
+* {forward}`Polynomial.bernoulli_comp_one_add`: $`B_n(1 + p) = B_n(p) + n p^{n - 1}` for
+  $`p \in \mathbb{Q}[X]`.
+* {forward}`TauCeti.succ_mul_sum_range_add_pow_eq_bernoulli_sub`: Faulhaber's identity for a shifted
+  range.
+* {forward}`TauCeti.pow_mul_bernoulli_eval_div`:
+  $`M^k B_k(x / M) = \sum_i \binom{k}{i} B_i x^{k-i} M^i`. Both the primorial $`P_{k+1}` and the
+  factorial $`(k + 1)!` clear its denominators at integer numerators and natural denominators (with
+  $`M \ne 0` for the primorial result).
+* {forward}`TauCeti.factorial_mul_sum_range_add_mul_pow_eq_bernoulli_sub`: the factorial-scaled
+  power sum along an arithmetic progression as a difference of homogenized Bernoulli values.
 
 ## References
 
-* F. Hirzebruch, *Topological Methods in Algebraic Geometry*, Springer (1966), §1.
-* D. Zagier, *Polylogarithms, Dedekind zeta functions and the algebraic K-theory of fields*,
-  in *Arithmetic Algebraic Geometry* (Texel, 1989), Progress in Mathematics 89,
+* F. Hirzebruch, _Topological Methods in Algebraic Geometry_, Springer (1966), §1.
+* D. Zagier, _Polylogarithms, Dedekind zeta functions and the algebraic K-theory of fields_,
+  in _Arithmetic Algebraic Geometry_ (Texel, 1989), Progress in Mathematics 89,
   Birkhäuser (1991), pp. 391–430, §7, pp. 413–414.
 -/
 
@@ -71,14 +78,14 @@ open Nat Finset
 
 namespace Polynomial
 
-/-- The second Bernoulli polynomial is `B₂ = X² - X + 1/6`. -/
+/-- The second Bernoulli polynomial is $`B_2 = X^2 - X + 1/6`. -/
 @[simp]
 theorem bernoulli_two : bernoulli 2 = X ^ 2 - X + C 6⁻¹ := by
   norm_num [bernoulli, sum_range_succ, monomial_one_right_eq_X_pow, monomial_one_one_eq_X]
   ring
 
-/-- The `k`th derivative of the `n`th Bernoulli polynomial is the `(n - k)`th Bernoulli
-polynomial scaled by the descending factorial `n.descFactorial k`. -/
+/-- The {lean}`k`th derivative of the {lean}`n`th Bernoulli polynomial is the $`(n - k)`th Bernoulli
+polynomial scaled by the descending factorial {lean}`n.descFactorial k`. -/
 theorem iterate_derivative_bernoulli (n k : ℕ) :
     derivative^[k] (bernoulli n) = n.descFactorial k • bernoulli (n - k) := by
   induction k with
@@ -89,8 +96,8 @@ theorem iterate_derivative_bernoulli (n k : ℕ) :
     simp only [nsmul_eq_mul, Nat.cast_mul]
     ring
 
-/-- The coefficients of the Bernoulli polynomial translated by `x` are binomial multiples of
-lower Bernoulli polynomials evaluated at `x`. -/
+/-- The coefficients of the Bernoulli polynomial translated by {lean}`x` are binomial multiples of
+lower Bernoulli polynomials evaluated at {lean}`x`. -/
 theorem coeff_taylor_bernoulli (x : ℚ) (n j : ℕ) :
     (taylor x (bernoulli n)).coeff j = (n.choose j : ℚ) * (bernoulli (n - j)).eval x := by
   have hz := congrFun (factorial_smul_hasseDeriv (R := ℚ) j) (bernoulli n)
@@ -113,7 +120,7 @@ theorem bernoulli_eval_add_eq_sum (n : ℕ) (x y : ℚ) :
   simp only [coeff_taylor_bernoulli]
 
 /-- The difference equation of the Bernoulli polynomials at a polynomial argument:
-`Bₙ(1 + p) = Bₙ(p) + n p^(n - 1)`. At `n = 0` the last term is `0`. -/
+$`B_n(1 + p) = B_n(p) + n p^{n - 1}`. At $`n = 0` the last term is $`0`. -/
 theorem bernoulli_comp_one_add (n : ℕ) (p : ℚ[X]) :
     (bernoulli n).comp (1 + p) = (bernoulli n).comp p + n • p ^ (n - 1) := by
   simpa only [comp_assoc, add_comp, one_comp, X_comp, smul_comp, pow_comp] using
@@ -142,8 +149,8 @@ section GeneratingSeries
 
 variable {A : Type*} [CommRing A] [Algebra ℚ A]
 
-/-- **Exponential generating series of Bernoulli polynomials**: over any `ℚ`-algebra `A`,
-`∑ Bₙ(t) Xⁿ / n! = B(X) · e^{tX}`. -/
+/-- *Exponential generating series of Bernoulli polynomials*: over any $`\mathbb{Q}`-algebra
+{lean}`A`, $`\sum_n B_n(t) X^n / n! = B(X) \cdot e^{tX}`. -/
 theorem mk_aeval_bernoulli_eq_bernoulliPowerSeries_mul_rescale_exp (t : A) :
     (PowerSeries.mk fun n => Polynomial.aeval t ((1 / n ! : ℚ) • Polynomial.bernoulli n)) =
       bernoulliPowerSeries A * PowerSeries.rescale t (PowerSeries.exp A) := by
@@ -153,9 +160,9 @@ theorem mk_aeval_bernoulli_eq_bernoulliPowerSeries_mul_rescale_exp (t : A) :
       (PowerSeries.mk fun n => Polynomial.aeval t ((1 / n ! : ℚ) • Polynomial.bernoulli n)) *
         bernoulliPowerSeries_mul_exp_sub_one A
 
-/-- **Shifted midpoint generating series of Bernoulli polynomials**: shifting around `1 / 2`
-factors out the even series `Â(X) = (X / 2) / sinh (X / 2)`, giving
-`∑ Bₙ(1/2 + u) Xⁿ / n! = Â(X) · e^{uX}`. -/
+/-- *Shifted midpoint generating series of Bernoulli polynomials*: shifting around $`1 / 2`
+factors out the even series $`\hat{A}(X) = (X / 2) / \sinh(X / 2)`, giving
+$`\sum_n B_n(1/2 + u) X^n / n! = \hat{A}(X) \cdot e^{uX}`. -/
 theorem mk_aeval_inv_two_add_bernoulli_eq_aHatSeries_mul_rescale_exp (u : A) :
     (PowerSeries.mk fun n =>
       Polynomial.aeval (algebraMap ℚ A 2⁻¹ + u) ((1 / n ! : ℚ) • Polynomial.bernoulli n)) =
@@ -166,8 +173,8 @@ theorem mk_aeval_inv_two_add_bernoulli_eq_aHatSeries_mul_rescale_exp (u : A) :
 
 end GeneratingSeries
 
-/-- **Midpoint generating series of Bernoulli polynomials**: the exponential generating series of
-`Bₙ(1/2)` is the Â series `Â(X)`. -/
+/-- *Midpoint generating series of Bernoulli polynomials*: the exponential generating series of
+$`B_n(1/2)` is the Â series $`\hat{A}(X)`. -/
 theorem mk_aeval_inv_two_bernoulli_eq_aHatSeries (A : Type*) [CommRing A] [Algebra ℚ A] :
     (PowerSeries.mk fun n =>
       Polynomial.aeval (algebraMap ℚ A 2⁻¹) ((1 / n ! : ℚ) • Polynomial.bernoulli n)) =
@@ -176,7 +183,8 @@ theorem mk_aeval_inv_two_bernoulli_eq_aHatSeries (A : Type*) [CommRing A] [Algeb
 
 section Midpoint
 
-/-- **Midpoint evaluation of Bernoulli polynomials**: `Bₙ(1/2) = (2 / 2ⁿ - 1) Bₙ` in `ℚ`. -/
+/-- *Midpoint evaluation of Bernoulli polynomials*: $`B_n(1/2) = (2 / 2^n - 1) B_n` in
+$`\mathbb{Q}`. -/
 theorem bernoulli_eval_inv_two (n : ℕ) :
     (Polynomial.bernoulli n).eval 2⁻¹ = (2 / 2 ^ n - 1) * bernoulli n := by
   have h := congrArg (PowerSeries.coeff n) (mk_aeval_inv_two_bernoulli_eq_aHatSeries ℚ)
@@ -186,7 +194,7 @@ theorem bernoulli_eval_inv_two (n : ℕ) :
   have hne : (n ! : ℚ) ≠ 0 := mod_cast Nat.factorial_ne_zero n
   exact mul_left_cancel₀ (inv_ne_zero hne) (by linear_combination h)
 
-/-- Odd-degree Bernoulli polynomials vanish at `1 / 2`. -/
+/-- Odd-degree Bernoulli polynomials vanish at $`1 / 2`. -/
 @[simp]
 theorem bernoulli_eval_inv_two_eq_zero_of_odd {n : ℕ} (hn : Odd n) :
     (Polynomial.bernoulli n).eval 2⁻¹ = 0 := by
@@ -195,13 +203,13 @@ theorem bernoulli_eval_inv_two_eq_zero_of_odd {n : ℕ} (hn : Odd n) :
   norm_num at h
   linarith
 
-/-- Scaled midpoint evaluation of Bernoulli polynomials: `2ⁿ Bₙ(1/2) = (2 - 2ⁿ) Bₙ`. -/
+/-- Scaled midpoint evaluation of Bernoulli polynomials: $`2^n B_n(1/2) = (2 - 2^n) B_n`. -/
 theorem two_pow_mul_bernoulli_eval_inv_two (n : ℕ) :
     2 ^ n * (Polynomial.bernoulli n).eval 2⁻¹ = (2 - 2 ^ n) * bernoulli n := by
   rw [bernoulli_eval_inv_two]
   field_simp
 
-/-- Binomial transform of `2ʲ Bⱼ`: `∑_{j ≤ n} C(n, j) 2ʲ Bⱼ = 2ⁿ Bₙ(1/2)`. -/
+/-- Binomial transform of $`2^j B_j`: $`\sum_{j \le n} C(n, j) 2^j B_j = 2^n B_n(1/2)`. -/
 theorem sum_choose_mul_two_pow_mul_bernoulli (n : ℕ) :
     ∑ j ∈ range (n + 1), (n.choose j : ℚ) * 2 ^ j * bernoulli j =
       2 ^ n * (Polynomial.bernoulli n).eval 2⁻¹ := by
@@ -220,8 +228,8 @@ end Midpoint
 
 section Homogenized
 
-/-- **Homogenized Bernoulli polynomials.** For `M ≠ 0`,
-`Mᵏ Bₖ(x / M) = ∑ᵢ (k choose i) Bᵢ xᵏ⁻ⁱ Mⁱ`. -/
+/-- *Homogenized Bernoulli polynomials.* For $`M \ne 0`,
+$`M^k B_k(x / M) = \sum_i \binom{k}{i} B_i x^{k-i} M^i`. -/
 theorem pow_mul_bernoulli_eval_div {M : ℚ} (hM : M ≠ 0) (k : ℕ) (x : ℚ) :
     M ^ k * (Polynomial.bernoulli k).eval (x / M) =
       ∑ i ∈ range (k + 1), (k.choose i : ℚ) * bernoulli i * x ^ (k - i) * M ^ i := by
@@ -232,7 +240,7 @@ theorem pow_mul_bernoulli_eval_div {M : ℚ} (hM : M ≠ 0) (k : ℕ) (x : ℚ) 
   rw [Polynomial.eval_monomial, div_pow, hik]
   field_simp
 
-/-- For a rational arithmetic progression with nonzero step `N`, its factorial-scaled power
+/-- For a rational arithmetic progression with nonzero step {lean}`N`, its factorial-scaled power
 sum is a difference of homogenized Bernoulli values. -/
 theorem factorial_mul_sum_range_add_mul_pow_eq_bernoulli_sub {N : ℚ} (hN : N ≠ 0)
     (k m : ℕ) (a : ℚ) :
@@ -245,8 +253,8 @@ theorem factorial_mul_sum_range_add_mul_pow_eq_bernoulli_sub {N : ℚ} (hN : N �
   rw [← succ_mul_sum_range_add_pow_eq_bernoulli_sub, Nat.factorial_succ, Nat.cast_mul]
   ring
 
-/-- For `M ≠ 0` and an integer `x`, `Pₖ₊₁ Mᵏ Bₖ(x / M)` is an integer, where
-`Pₖ₊₁ = primorial (k + 1)`. -/
+/-- For $`M \ne 0` and an integer {lean}`x`, $`P_{k+1} M^k B_k(x / M)` is an integer, where
+$`P_{k+1} = \operatorname{primorial}(k + 1)`. -/
 theorem exists_intCast_eq_primorial_mul_pow_mul_bernoulli_eval (k : ℕ) {M : ℕ} (hM : M ≠ 0)
     (x : ℤ) :
     ∃ z : ℤ, (z : ℚ) = primorial (k + 1) * M ^ k * (Polynomial.bernoulli k).eval ((x : ℚ) / M) := by
@@ -259,8 +267,8 @@ theorem exists_intCast_eq_primorial_mul_pow_mul_bernoulli_eval (k : ℕ) {M : �
   rw [hc i (mem_range.1 hi)]
   ring
 
-/-- A factorial of index greater than `l` clears the denominators of the homogenized Bernoulli
-polynomial of degree `l` at every integer numerator and natural denominator. -/
+/-- A factorial of index greater than {lean}`l` clears the denominators of the homogenized Bernoulli
+polynomial of degree {lean}`l` at every integer numerator and natural denominator. -/
 theorem exists_intCast_eq_factorial_mul_pow_mul_bernoulli_eval {l k : ℕ} (hl : l < k)
     (N : ℕ) (a : ℤ) :
     ∃ b : ℤ, (b : ℚ) = (k.factorial : ℚ) * (N : ℚ) ^ l *

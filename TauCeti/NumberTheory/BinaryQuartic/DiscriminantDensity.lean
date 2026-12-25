@@ -11,20 +11,25 @@ public import Mathlib.Data.ZMod.Defs
 public import TauCeti.NumberTheory.BinaryQuartic.Basic
 import TauCeti.NumberTheory.BinaryQuartic.DiscriminantLocus
 import TauCeti.NumberTheory.GeometricSieve.SquareDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local density of binary quartic forms with discriminant divisible by `p²`
+# Local density of binary quartic forms with discriminant divisible by $`p^2`
 
-For every prime `p`, the binary quartic forms over `ℤ ⧸ p²` whose discriminant vanishes make up a
-proportion `O(p⁻²)` of all forms, uniformly in `p`. This is the case `n = 5` of the local density of
-values divisible by `p²` (`TauCeti.GeometricSieve.exists_sq_mul_ncard_zmod_sq_points_le`), applied
-to the discriminant polynomial `TauCeti.BinaryQuartic.discPoly`, which is coprime over `ℚ` to its
-derivative in the last coefficient (`TauCeti.BinaryQuartic.isRelPrime_discPoly_pderiv`).
+For every prime $`p`, the binary quartic forms over $`\mathbb{Z} / p^2` whose discriminant vanishes
+make up a proportion $`O(p^{-2})` of all forms, uniformly in $`p`. This is the case $`n = 5` of the
+local density of values divisible by $`p^2`
+({name}`TauCeti.GeometricSieve.exists_sq_mul_ncard_zmod_sq_points_le`), applied to the discriminant
+polynomial {name}`TauCeti.BinaryQuartic.discPoly`, which is coprime over $`\mathbb{Q}` to its
+derivative in the last coefficient ({name}`TauCeti.BinaryQuartic.isRelPrime_discPoly_pderiv`).
 
 ## Main results
 
-* `TauCeti.BinaryQuartic.exists_sq_mul_ncard_disc_eq_zero_le`: the bound
-  `p² · #{f : disc f = 0} ≤ C · p ^ 10` over `ℤ ⧸ p²`, for every prime `p`.
+* {forward}`TauCeti.BinaryQuartic.exists_sq_mul_ncard_disc_eq_zero_le`: the bound
+  $`p^2 \cdot \#\{f : \operatorname{disc}(f) = 0\} \le C \cdot p^{10}` over $`\mathbb{Z} / p^2`, for
+  every prime $`p`.
 
 ## References
 
@@ -39,9 +44,10 @@ open MvPolynomial
 
 namespace TauCeti.BinaryQuartic
 
-/-- **Binary quartic forms with discriminant divisible by `p²`.** There is a constant `C` such
-that for every prime `p`, the binary quartic forms over `ℤ ⧸ p²` with vanishing discriminant
-satisfy `p² · #{f} ≤ C · p ^ 10`: they make up a proportion at most `C / p²` of all forms. -/
+/-- *Binary quartic forms with discriminant divisible by $`p^2`.* There is a constant {name}`C` such
+that for every prime $`p`, the binary quartic forms over $`\mathbb{Z} / p^2` with vanishing
+discriminant satisfy $`p^2 \cdot \#\{f\} \le C \cdot p^{10}`: they make up a proportion at most
+$`C / p^2` of all forms. -/
 theorem exists_sq_mul_ncard_disc_eq_zero_le :
     ∃ C : ℕ, ∀ p : ℕ, p.Prime →
       p ^ 2 * {f : BinaryQuartic (ZMod (p ^ 2)) | disc f = 0}.ncard ≤ C * p ^ 10 := by

@@ -15,50 +15,55 @@ import TauCeti.NumberTheory.ArithmeticFunction.JordanTotient
 import TauCeti.NumberTheory.ArithmeticFunction.Misc
 import TauCeti.NumberTheory.ArithmeticFunction.Moebius
 import TauCeti.NumberTheory.EulerProduct.Summable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisor moments over reciprocal totients
 
-For every fixed `j ≥ 0` there is a constant `C_j > 0` such that, for every real `Q ≥ 1`, the sum
-`∑_{1 ≤ q ≤ Q} τ(q) ^ j / φ(q)` of the `j`-th power of the number-of-divisors function against
-the reciprocal of Euler's totient is at most `C_j (1 + log Q) ^ (2 ^ j)`. Since every term is
-nonnegative, the same bound, with the same constant, holds for the sum restricted to the `q`
-coprime to any fixed `s`. Sieve estimates use this to bound sums over moduli `q` weighted by
-powers of `τ(q)`, such as the remainder terms summed over the moduli of a sieve, uniformly in a
-coprimality restriction on `q`.
+For every fixed $`j \ge 0` there is a constant $`C_j > 0` such that, for every real $`Q \ge 1`, the
+sum $`\sum_{1 \le q \le Q} \tau(q)^j / \varphi(q)` of the $`j`-th power of the number-of-divisors
+function against the reciprocal of Euler's totient is at most $`C_j (1 + \log Q)^{2^j}`. Since every
+term is nonnegative, the same bound, with the same constant, holds for the sum restricted to the
+$`q` coprime to any fixed $`s`. Sieve estimates use this to bound sums over moduli $`q` weighted by
+powers of $`\tau(q)`, such as the remainder terms summed over the moduli of a sieve, uniformly in a
+coprimality restriction on $`q`.
 
 The proof has two parts.
 
-* The sum `∑_{l ≤ N} τ(l) ^ j / l` is at most `H_N ^ (2 ^ j)`, with `H_N` the harmonic number
-  (`ArithmeticFunction.sum_Ioc_card_divisors_pow_div_le_harmonic_pow`, in
-  `TauCeti.NumberTheory.ArithmeticFunction.DivisorBounds`).
-* Writing `q / φ(q) = ∑_{d ∈ q.divisors} μ(d)² / φ(d)`
-  (`Nat.div_totient_eq_sum_divisors_moebius_sq_div_totient`) and `q = d l`, the weighted
-  convolution identity `ArithmeticFunction.sum_Ioc_mul_smul_eq_sum_sum` reindexes the sum over `q`
-  as a double sum over `d` and `l`. Since `τ(d l) ^ j / (d l) ≤ (τ(d) ^ j / d) (τ(l) ^ j / l)`
-  (`Nat.card_divisors_pow_div_mul_le`), the sum against `1 / φ(q)` is at most
-  `K_j ∑_{l ≤ N} τ(l) ^ j / l` with `K_j = ∑_d μ(d)² τ(d) ^ j / (d φ(d))`.
+* The sum $`\sum_{l \le N} \tau(l)^j / l` is at most $`H_N^{2^j}`, with $`H_N` the harmonic number
+  ({name}`ArithmeticFunction.sum_Ioc_card_divisors_pow_div_le_harmonic_pow`, in
+  {module}`TauCeti.NumberTheory.ArithmeticFunction.DivisorBounds`).
+* Writing $`q / \varphi(q) = \sum_{d \mid q} \mu(d)^2 / \varphi(d)`
+  ({name}`Nat.div_totient_eq_sum_divisors_moebius_sq_div_totient`) and $`q = d l`, the weighted
+  convolution identity {name}`ArithmeticFunction.sum_Ioc_mul_smul_eq_sum_sum` reindexes the sum over
+  $`q` as a double sum over $`d` and $`l`. Since
+  $`\tau(d l)^j / (d l) \le (\tau(d)^j / d) (\tau(l)^j / l)`
+  ({name}`Nat.card_divisors_pow_div_mul_le`), the sum against $`1 / \varphi(q)` is at most
+  $`K_j \sum_{l \le N} \tau(l)^j / l` with $`K_j = \sum_d \mu(d)^2 \tau(d)^j / (d \varphi(d))`.
 
-The series `K_j` converges: its terms are nonnegative, multiplicative, zero at the prime powers
-`p ^ k` with `k ≥ 2`, and equal to `2 ^ j / (p (p - 1)) ≤ 2 ^ (j + 1) / p ^ 2` at a prime `p`, so
-`TauCeti.summable_of_summable_primes_of_squarefree` reduces the convergence to that of
-`∑_p 1 / p ^ 2`.
+The series $`K_j` converges: its terms are nonnegative, multiplicative, zero at the prime powers
+$`p^k` with $`k \ge 2`, and equal to $`2^j / (p (p - 1)) \le 2^{j + 1} / p^2` at a prime $`p`, so
+{name}`TauCeti.summable_of_summable_primes_of_squarefree` reduces the convergence to that of
+$`\sum_p 1 / p^2`.
 
 ## Main results
 
-* `TauCeti.summable_moebius_sq_mul_card_divisors_pow_div_mul_totient`: the series `K_j` converges.
-* `TauCeti.sum_Ioc_card_divisors_pow_div_totient_le_tsum_mul_sum`:
-  `∑_{q ≤ N} τ(q) ^ j / φ(q) ≤ K_j ∑_{l ≤ N} τ(l) ^ j / l`.
-* `TauCeti.sum_Ioc_card_divisors_pow_div_totient_le`:
-  `∑_{q ≤ N} τ(q) ^ j / φ(q) ≤ K_j H_N ^ (2 ^ j)`.
-* `TauCeti.exists_sum_Ioc_filter_coprime_card_divisors_pow_div_totient_le_mul_one_add_log_pow`:
-  the bound `C (1 + log Q) ^ (2 ^ j)` with a real cutoff `Q ≥ 1`, for the sum over all `q ≤ Q` and
-  for the sum over the `q ≤ Q` coprime to `s`, with one constant `C`.
+* {forward}`TauCeti.summable_moebius_sq_mul_card_divisors_pow_div_mul_totient`: the series $`K_j`
+  converges.
+* {forward}`TauCeti.sum_Ioc_card_divisors_pow_div_totient_le_tsum_mul_sum`:
+  $`\sum_{q \le N} \tau(q)^j / \varphi(q) \le K_j \sum_{l \le N} \tau(l)^j / l`.
+* {forward}`TauCeti.sum_Ioc_card_divisors_pow_div_totient_le`:
+  $`\sum_{q \le N} \tau(q)^j / \varphi(q) \le K_j H_N^{2^j}`.
+* {forward}`TauCeti.exists_sum_Ioc_filter_coprime_card_divisors_pow_div_totient_le_mul_one_add_log_pow`:
+  the bound $`C (1 + \log Q)^{2^j}` with a real cutoff $`Q \ge 1`, for the sum over all $`q \le Q`
+  and for the sum over the $`q \le Q` coprime to $`s`, with one constant $`C`.
 
 ## References
 
-* K. S. Kedlaya, *Notes on analytic number theory*, Chapter 18, §18.1: the proof of Theorem 18.3
-  uses the case `j = 1`.
+* K. S. Kedlaya, _Notes on analytic number theory_, Chapter 18, §18.1: the proof of Theorem 18.3
+  uses the case $`j = 1`.
 -/
 
 public section
@@ -68,7 +73,7 @@ open scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta ArithmeticFunctio
 
 namespace TauCeti
 
-/-- The arithmetic function `n ↦ τ(n) ^ j / n`. -/
+/-- The arithmetic function $`n \mapsto \tau(n)^j / n`. -/
 private noncomputable def divisorPowDiv (j : ℕ) : ArithmeticFunction ℝ :=
   (((σ 0 : ArithmeticFunction ℕ) : ArithmeticFunction ℝ).ppow j).pdiv ↑ArithmeticFunction.id
 
@@ -89,19 +94,21 @@ private theorem divisorPowDiv_nonneg (j n : ℕ) : 0 ≤ divisorPowDiv j n := by
   rw [divisorPowDiv_apply]
   positivity
 
-/-- `τ(d l) ^ j / (d l) ≤ (τ(d) ^ j / d) (τ(l) ^ j / l)`, for all `d` and `l`. -/
+/-- $`\tau(d l)^j / (d l) \le (\tau(d)^j / d) (\tau(l)^j / l)`, for all {lean}`d` and {lean}`l`. -/
 private theorem divisorPowDiv_mul_le (j d l : ℕ) :
     divisorPowDiv j (d * l) ≤ divisorPowDiv j d * divisorPowDiv j l := by
   simpa only [divisorPowDiv_apply] using Nat.card_divisors_pow_div_mul_le (K := ℝ) j d l
 
-/-- The weight `μ(d)² τ(d) ^ j / (d φ(d))` as a product of the two auxiliary functions. -/
+/-- The weight $`\mu(d)^2 \tau(d)^j / (d \varphi(d))` as a product of the two auxiliary functions.
+-/
 private theorem moebiusSqDivTotient_mul_divisorPowDiv (j d : ℕ) :
     moebiusSqDivTotient ℝ d * divisorPowDiv j d =
       (μ d : ℝ) ^ 2 * (#d.divisors : ℝ) ^ j / (d * d.totient) := by
   rw [moebiusSqDivTotient_apply, divisorPowDiv_apply, div_mul_div_comm, mul_comm (d : ℝ)]
 
-/-- For every `j`, the series `∑_d μ(d)² τ(d) ^ j / (d φ(d))` over the natural numbers `d`
-converges, where `τ(d)` is the number of divisors of `d`. The term at `d = 0` is `0`. -/
+/-- For every {lean}`j`, the series $`\sum_d \mu(d)^2 \tau(d)^j / (d \varphi(d))` over the natural
+numbers $`d` converges, where $`\tau(d)` is the number of divisors of $`d`. The term at $`d = 0` is
+$`0`. -/
 theorem summable_moebius_sq_mul_card_divisors_pow_div_mul_totient (j : ℕ) :
     Summable fun d : ℕ ↦ (μ d : ℝ) ^ 2 * (#d.divisors : ℝ) ^ j / (d * d.totient) := by
   have hmul : ((moebiusSqDivTotient ℝ).pmul (divisorPowDiv j)).IsMultiplicative :=
@@ -134,10 +141,11 @@ theorem summable_moebius_sq_mul_card_divisors_pow_div_mul_totient (j : ℕ) :
       _ = (2 : ℝ) ^ (j + 1) * (((p : ℕ) : ℝ) ^ 2)⁻¹ := by
           rw [div_div_eq_mul_div, div_eq_mul_inv, pow_succ (2 : ℝ) j]
 
-/-- For all `j` and `N`, `∑_{1 ≤ q ≤ N} τ(q) ^ j / φ(q) ≤ K_j ∑_{1 ≤ l ≤ N} τ(l) ^ j / l`, where
-`τ` is the number of divisors and `K_j = ∑_d μ(d)² τ(d) ^ j / (d φ(d))` is a convergent series
-depending only on `j`
-(`TauCeti.summable_moebius_sq_mul_card_divisors_pow_div_mul_totient`). -/
+/-- For all {lean}`j` and {lean}`N`,
+$`\sum_{1 \le q \le N} \tau(q)^j / \varphi(q) \le K_j \sum_{1 \le l \le N} \tau(l)^j / l`, where
+$`\tau` is the number of divisors and $`K_j = \sum_d \mu(d)^2 \tau(d)^j / (d \varphi(d))` is a
+convergent series depending only on {lean}`j`
+({name}`TauCeti.summable_moebius_sq_mul_card_divisors_pow_div_mul_totient`). -/
 theorem sum_Ioc_card_divisors_pow_div_totient_le_tsum_mul_sum (j N : ℕ) :
     ∑ q ∈ Ioc 0 N, (#q.divisors : ℝ) ^ j / q.totient ≤
       (∑' d : ℕ, (μ d : ℝ) ^ 2 * (#d.divisors : ℝ) ^ j / (d * d.totient)) *
@@ -177,10 +185,11 @@ theorem sum_Ioc_card_divisors_pow_div_totient_le_tsum_mul_sum (j N : ℕ) :
         mul_le_mul_of_nonneg_right (hK.sum_le_tsum _ fun d _ ↦ hw d)
           (sum_nonneg fun l _ ↦ by positivity)
 
-/-- **Divisor moments over reciprocal totients.** For all `j` and `N`,
-`∑_{1 ≤ q ≤ N} τ(q) ^ j / φ(q) ≤ K_j H_N ^ (2 ^ j)`, where `τ` is the number of divisors, `H_N` is
-the harmonic number and `K_j = ∑_d μ(d)² τ(d) ^ j / (d φ(d))` is a convergent series depending
-only on `j` (`TauCeti.summable_moebius_sq_mul_card_divisors_pow_div_mul_totient`). -/
+/-- *Divisor moments over reciprocal totients.* For all {lean}`j` and {lean}`N`,
+$`\sum_{1 \le q \le N} \tau(q)^j / \varphi(q) \le K_j H_N^{2^j}`, where $`\tau` is the number of
+divisors, $`H_N` is the harmonic number and $`K_j = \sum_d \mu(d)^2 \tau(d)^j / (d \varphi(d))` is a
+convergent series depending only on {lean}`j`
+({name}`TauCeti.summable_moebius_sq_mul_card_divisors_pow_div_mul_totient`). -/
 theorem sum_Ioc_card_divisors_pow_div_totient_le (j N : ℕ) :
     ∑ q ∈ Ioc 0 N, (#q.divisors : ℝ) ^ j / q.totient ≤
       (∑' d : ℕ, (μ d : ℝ) ^ 2 * (#d.divisors : ℝ) ^ j / (d * d.totient)) *
@@ -189,10 +198,11 @@ theorem sum_Ioc_card_divisors_pow_div_totient_le (j N : ℕ) :
     (mul_le_mul_of_nonneg_left (sum_Ioc_card_divisors_pow_div_le_harmonic_pow j N)
       (tsum_nonneg fun d ↦ by positivity))
 
-/-- **Divisor moments over reciprocal totients, with a real cutoff.** For every `j` there is a
-constant `C > 0` such that, for every real `Q ≥ 1`,
-`∑_{1 ≤ q ≤ Q} τ(q) ^ j / φ(q) ≤ C (1 + log Q) ^ (2 ^ j)`, and the sum restricted to the `q`
-coprime to `s` satisfies the same bound for every `s`. Here `τ` is the number of divisors. -/
+/-- *Divisor moments over reciprocal totients, with a real cutoff.* For every {lean}`j` there is a
+constant $`C > 0` such that, for every real $`Q \ge 1`,
+$`\sum_{1 \le q \le Q} \tau(q)^j / \varphi(q) \le C (1 + \log Q)^{2^j}`, and the sum restricted to
+the $`q` coprime to $`s` satisfies the same bound for every $`s`. Here $`\tau` is the number of
+divisors. -/
 theorem exists_sum_Ioc_filter_coprime_card_divisors_pow_div_totient_le_mul_one_add_log_pow
     (j : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ Q : ℝ, 1 ≤ Q →

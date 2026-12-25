@@ -8,68 +8,77 @@ module
 public import Mathlib.NumberTheory.NumberField.CMField
 public import TauCeti.NumberTheory.AlgebraicWeight.Hodge
 import TauCeti.Data.Fin.Rev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Embedding-indexed weights of `GL n` over a number field
+# Embedding-indexed weights of $`\operatorname{GL} n` over a number field
 
-The weight of a regular algebraic automorphic representation of `GL n` over a number field `F`
-is a family `a = (a_τ)` of dominant `GL n` weights indexed by the embeddings `τ : F → Ω` into an
-algebraically closed field of characteristic zero: one weakly decreasing integer sequence
-`a_{τ,1} ≥ ⋯ ≥ a_{τ,n}` per embedding, repetitions allowed.  This file develops these families as
-`TauCeti.EmbeddingWeight ι n`, the functions from an index type `ι` (in practice `F →+* Ω`) to
-`TauCeti.DominantWeight n`, together with the three operations the arithmetic of such weights
-uses.
+The weight of a regular algebraic automorphic representation of $`\operatorname{GL} n` over a number
+field $`F` is a family $`a = (a_{\tau})` of dominant $`\operatorname{GL} n` weights indexed by the
+embeddings $`\tau : F \to \Omega` into an algebraically closed field of characteristic zero: one
+weakly decreasing integer sequence $`a_{\tau,1} \ge \cdots \ge a_{\tau,n}` per embedding,
+repetitions allowed. This file develops these families as
+{forward_lean}`TauCeti.EmbeddingWeight ι n`, the functions from an index type $`\iota` (in practice
+the ring homomorphisms $`F \to \Omega`) to {forward_lean}`TauCeti.DominantWeight n`, together
+with the three operations the arithmetic of such weights uses.
 
-* **Base change.** A field extension `F'/F` restricts embeddings, and pulling a weight back along
-  restriction gives `TauCeti.EmbeddingWeight.baseChange`, `(a_{F'})_τ = a_{τ|_F}`.
-* **The conjugation condition.** For `F` totally real or CM with complex conjugation `c`, the
+* *Base change.* A field extension $`F'/F` restricts embeddings, and pulling a weight back along
+  restriction gives {forward}`TauCeti.EmbeddingWeight.baseChange`, $`(a_{F'})_{\tau} = a_{\tau|_F}`.
+* *The conjugation condition.* For $`F` totally real or CM with complex conjugation $`c`, the
   weights of polarized representations lie in
-  `(ℤⁿ)_w = {a : a_{τ,i} + a_{τ∘c,n+1-i} = w for all τ, i}`.  The predicate
-  `TauCeti.EmbeddingWeight.IsConjDual c w a` states this for any index map `c`; equivalently,
-  `a_{τ∘c}` is the contragredient of `a_τ` twisted by `w`
-  (`TauCeti.EmbeddingWeight.isConjDual_iff_apply_eq_dual_shift`).
-* **Twists.** Tensoring with an algebraic Hecke character of exponents `(b_τ)` adds `b_τ` to every
-  entry of `a_τ`, `TauCeti.EmbeddingWeight.twist`; the norm character is the constant family.
+  $`(\mathbb{Z}^n)_w = \{a : a_{\tau,i} + a_{\tau\circ c,n+1-i} = w \text{ for all } \tau, i\}`. The
+  predicate {forward_lean}`TauCeti.EmbeddingWeight.IsConjDual c w a` states this for any index map
+  $`c`; equivalently, $`a_{\tau\circ c}` is the contragredient of $`a_{\tau}` twisted by $`w`
+  ({forward}`TauCeti.EmbeddingWeight.isConjDual_iff_apply_eq_dual_shift`).
+* *Twists.* Tensoring with an algebraic Hecke character of exponents $`(b_{\tau})` adds $`b_{\tau}`
+  to every entry of $`a_{\tau}`, {forward}`TauCeti.EmbeddingWeight.twist`; the norm character is the
+  constant family.
 
 The conjugation condition is the one feature of these weights that is arithmetic rather than
 combinatorial, and the file records its interaction with each operation: it is preserved by base
-change along restriction maps commuting with conjugation, it determines `w` once the family is
-nonempty and of positive rank, it moves `w` by `w'` under a twist whose exponents satisfy
-`b_τ + b_{τ∘c} = w'`, and it pairs off the Hodge–Tate numbers at `τ` and `τ∘c` so that they sum to
-`w + n - 1`, a reflection about `(w + n - 1)/2`
-(`TauCeti.EmbeddingWeight.IsConjDual.hodgeMultiset_apply`).  For a CM field and `Ω = ℂ`,
-precomposing with complex conjugation and postcomposing with it are the same index map, so the
-condition can be stated either way (`TauCeti.EmbeddingWeight.isConjDual_comp_complexConj_iff`);
-the postcomposed form commutes with restriction for every extension, so base change preserves it
-without any hypothesis on the extension (`TauCeti.EmbeddingWeight.IsConjDual.baseChange`).
+change along restriction maps commuting with conjugation, it determines $`w` once the family is
+nonempty and of positive rank, it moves $`w` by $`w'` under a twist whose exponents satisfy
+$`b_{\tau} + b_{\tau\circ c} = w'`, and it pairs off the Hodge–Tate numbers at $`\tau` and
+$`\tau\circ c` so that they sum to $`w + n - 1`, a reflection about $`(w + n - 1)/2`
+({forward}`TauCeti.EmbeddingWeight.IsConjDual.hodgeMultiset_apply`). For a CM field and
+$`\Omega = \mathbb{C}`, precomposing with complex conjugation and postcomposing with it are the same
+index map, so the condition can be stated either way
+({forward}`TauCeti.EmbeddingWeight.isConjDual_comp_complexConj_iff`); the postcomposed form commutes
+with restriction for every extension, so base change preserves it without any hypothesis on the
+extension ({forward}`TauCeti.EmbeddingWeight.IsConjDual.baseChange`).
 
-Finally `TauCeti.EmbeddingWeight.IsExtremelyRegular` asks that the weight be extremely regular
-(`TauCeti.DominantWeight.IsExtremelyRegular`) at some embedding.
+Finally {forward}`TauCeti.EmbeddingWeight.IsExtremelyRegular` asks that the weight be extremely
+regular ({name}`TauCeti.DominantWeight.IsExtremelyRegular`) at some embedding.
 
 ## Main definitions
 
-* `TauCeti.EmbeddingWeight`: families of dominant `GL n` weights indexed by `ι`.
-* `TauCeti.EmbeddingWeight.ofAntitone`: the family with prescribed antitone coordinates.
-* `TauCeti.EmbeddingWeight.baseChange`: pullback along restriction of embeddings.
-* `TauCeti.EmbeddingWeight.twist`: adding an integer `b_τ` to every entry of `a_τ`.
-* `TauCeti.EmbeddingWeight.IsConjDual`: membership in `(ℤⁿ)_w` for an index map `c`.
-* `TauCeti.EmbeddingWeight.IsExtremelyRegular`: extreme regularity at some embedding.
+* {forward}`TauCeti.EmbeddingWeight`: families of dominant $`\operatorname{GL} n` weights indexed by
+  $`\iota`.
+* {forward}`TauCeti.EmbeddingWeight.ofAntitone`: the family with prescribed antitone coordinates.
+* {forward}`TauCeti.EmbeddingWeight.baseChange`: pullback along restriction of embeddings.
+* {forward}`TauCeti.EmbeddingWeight.twist`: adding an integer $`b_{\tau}` to every entry of
+  $`a_{\tau}`.
+* {forward}`TauCeti.EmbeddingWeight.IsConjDual`: membership in $`(\mathbb{Z}^n)_w` for an index map
+  $`c`.
+* {forward}`TauCeti.EmbeddingWeight.IsExtremelyRegular`: extreme regularity at some embedding.
 
 ## Main results
 
-* `TauCeti.EmbeddingWeight.baseChange_baseChange`: base change is transitive in a tower.
-* `TauCeti.EmbeddingWeight.IsConjDual.comp`: pullback along maps commuting with the index
+* {forward}`TauCeti.EmbeddingWeight.baseChange_baseChange`: base change is transitive in a tower.
+* {forward}`TauCeti.EmbeddingWeight.IsConjDual.comp`: pullback along maps commuting with the index
   involutions preserves the conjugation condition.
-* `TauCeti.EmbeddingWeight.IsConjDual.unique`: the integer `w` is determined by `a`.
-* `TauCeti.EmbeddingWeight.isConjDual_twist_iff`: the conjugation condition under twists.
-* `TauCeti.EmbeddingWeight.isConjDual_iff_hodgeShift_add`: the conjugation condition in terms of
-  paired Hodge–Tate coordinates.
-* `TauCeti.EmbeddingWeight.IsConjDual.hodgeMultiset_apply`: the Hodge–Tate numbers at conjugate
-  embeddings.
-* `TauCeti.EmbeddingWeight.isConjDual_comp_complexConj_iff`: for a CM field, precomposition and
-  postcomposition with complex conjugation give the same condition.
-* `TauCeti.EmbeddingWeight.IsExtremelyRegular.baseChange`: extreme regularity survives base change
-  along algebraic extensions.
+* {forward}`TauCeti.EmbeddingWeight.IsConjDual.unique`: the integer $`w` is determined by $`a`.
+* {forward}`TauCeti.EmbeddingWeight.isConjDual_twist_iff`: the conjugation condition under twists.
+* {forward}`TauCeti.EmbeddingWeight.isConjDual_iff_hodgeShift_add`: the conjugation condition in
+  terms of paired Hodge–Tate coordinates.
+* {forward}`TauCeti.EmbeddingWeight.IsConjDual.hodgeMultiset_apply`: the Hodge–Tate numbers at
+  conjugate embeddings.
+* {forward}`TauCeti.EmbeddingWeight.isConjDual_comp_complexConj_iff`: for a CM field, precomposition
+  and postcomposition with complex conjugation give the same condition.
+* {forward}`TauCeti.EmbeddingWeight.IsExtremelyRegular.baseChange`: extreme regularity survives base
+  change along algebraic extensions.
 
 ## References
 
@@ -83,18 +92,19 @@ namespace TauCeti
 
 open NumberField
 
-/-- An **embedding-indexed weight** of `GL n`: a dominant weight `a_τ` for each index `τ : ι`.
-For a number field `F` and an algebraically closed field `Ω` of characteristic zero, the index is
-`F →+* Ω`, and these are the weights `(ℤⁿ)^{Hom(F,Ω),+}` of regular algebraic representations of
-`GL n` over `F`. -/
+/-- An *embedding-indexed weight* of $`\operatorname{GL} n`: a dominant weight $`a_{\tau}` for each
+index $`\tau : \iota`. For a number field $`F` and an algebraically closed field $`\Omega` of
+characteristic zero, the index is the type of ring homomorphisms from $`F` to $`\Omega`, and these
+are the weights $`(\mathbb{Z}^n)^{\operatorname{Hom}(F,\Omega),+}` of regular algebraic
+representations of $`\operatorname{GL} n` over $`F`. -/
 abbrev EmbeddingWeight (ι : Type*) (n : ℕ) : Type _ := ι → DominantWeight n
 
 namespace EmbeddingWeight
 
 variable {ι ι' : Type*} {n : ℕ}
 
-/-- The embedding-indexed weight with prescribed coordinates `a τ i`, which must be antitone in
-`i` for each `τ`. -/
+/-- The embedding-indexed weight with prescribed coordinates $`a \tau i`, which must be antitone in
+$`i` for each $`\tau`. -/
 def ofAntitone (a : ι → Fin n → ℤ) (ha : ∀ τ, Antitone (a τ)) : EmbeddingWeight ι n :=
   fun τ => ⟨a τ, ha τ⟩
 
@@ -140,8 +150,8 @@ variable {F F' F'' Ω : Type*} [CommRing F] [CommRing F'] [CommRing F''] [CommRi
   [Algebra F F'] [Algebra F' F''] [Algebra F F''] [IsScalarTower F F' F'']
 
 variable (F') in
-/-- **Base change** of a weight along `F → F'`: the weight at `τ : F' → Ω` is the weight at the
-restriction `τ|_F`. -/
+/-- *Base change* of a weight along $`F \to F'`: the weight at $`\tau : F' \to \Omega` is the weight
+at the restriction $`\tau|_F`. -/
 def baseChange (a : EmbeddingWeight (F →+* Ω) n) : EmbeddingWeight (F' →+* Ω) n :=
   fun τ => a (τ.comp (algebraMap F F'))
 
@@ -172,9 +182,10 @@ end BaseChange
 
 /-! ### Twists -/
 
-/-- The **twist** of a weight by integers `b_τ`, adding `b_τ` to every entry of `a_τ`.  Tensoring
-with an algebraic Hecke character of exponents `(b_τ)` twists the weight in this way; tensoring
-with the `t`-th power of the norm is the twist by the constant `-t`. -/
+/-- The *twist* of a weight by integers $`b_{\tau}`, adding $`b_{\tau}` to every entry of
+$`a_{\tau}`. Tensoring with an algebraic Hecke character of exponents $`(b_{\tau})` twists the
+weight in this way; tensoring with the $`t`-th power of the norm is the twist by the constant $`-t`.
+-/
 def twist (a : EmbeddingWeight ι n) (b : ι → ℤ) : EmbeddingWeight ι n := fun τ => (a τ).shift (b τ)
 
 @[simp]
@@ -208,10 +219,10 @@ theorem baseChange_twist {F F' Ω : Type*} [CommRing F] [CommRing F'] [CommRing 
 
 /-! ### The conjugation condition -/
 
-/-- An embedding-indexed weight **lies in `(ℤⁿ)_w`** for the index map `c` when
-`a_{τ,i} + a_{c τ, n + 1 - i} = w` for every `τ` and `i`: the weight at `c τ` is the
-contragredient of the weight at `τ`, twisted by `w`.  For a totally real or CM field, `c` is
-precomposition with complex conjugation; the condition is stated for any index map. -/
+/-- An embedding-indexed weight *lies in $`(\mathbb{Z}^n)_w`* for the index map {lean}`c` when
+$`a_{\tau,i} + a_{c \tau, n + 1 - i} = w` for every $`\tau` and $`i`: the weight at $`c \tau` is the
+contragredient of the weight at $`\tau`, twisted by {lean}`w`. For a totally real or CM field,
+{lean}`c` is precomposition with complex conjugation; the condition is stated for any index map. -/
 def IsConjDual (a : EmbeddingWeight ι n) (c : ι → ι) (w : ℤ) : Prop :=
   ∀ τ i, (a τ).val i + (a (c τ)).val i.rev = w
 
@@ -219,8 +230,8 @@ theorem isConjDual_iff (a : EmbeddingWeight ι n) (c : ι → ι) (w : ℤ) :
     a.IsConjDual c w ↔ ∀ τ i, (a τ).val i + (a (c τ)).val i.rev = w :=
   Iff.rfl
 
-/-- The conjugation condition says that the weight at `c τ` is the contragredient of the weight
-at `τ`, twisted by `w`. -/
+/-- The conjugation condition says that the weight at $`c \tau` is the contragredient of the weight
+at $`\tau`, twisted by {lean}`w`. -/
 theorem isConjDual_iff_apply_eq_dual_shift (a : EmbeddingWeight ι n) (c : ι → ι) (w : ℤ) :
     a.IsConjDual c w ↔ ∀ τ, a (c τ) = (a τ).dual.shift w := by
   refine forall_congr' fun τ => ⟨fun h => Subtype.ext (funext fun i => ?_), fun h i => ?_⟩
@@ -234,20 +245,20 @@ theorem IsConjDual.apply_eq {a : EmbeddingWeight ι n} {c : ι → ι} {w : ℤ}
     (h : a.IsConjDual c w) (τ : ι) : a (c τ) = (a τ).dual.shift w :=
   (a.isConjDual_iff_apply_eq_dual_shift c w).1 h τ
 
-/-- In rank one the conjugation condition reads `a_τ + a_{c τ} = w`. -/
+/-- In rank one the conjugation condition reads $`a_{\tau} + a_{c \tau} = w`. -/
 theorem isConjDual_iff_of_rank_one (a : EmbeddingWeight ι 1) (c : ι → ι) (w : ℤ) :
     a.IsConjDual c w ↔ ∀ τ, (a τ).val 0 + (a (c τ)).val 0 = w := by
   simp [isConjDual_iff, Fin.forall_fin_one]
 
-/-- The integer `w` with `a ∈ (ℤⁿ)_w` is determined by `a`, as soon as there is an embedding and
-the rank is positive. -/
+/-- The integer {lean}`w` with $`a \in (\mathbb{Z}^n)_w` is determined by {lean}`a`, as soon as
+there is an embedding and the rank is positive. -/
 theorem IsConjDual.unique [Nonempty ι] [NeZero n] {a : EmbeddingWeight ι n} {c : ι → ι}
     {w w' : ℤ} (h : a.IsConjDual c w) (h' : a.IsConjDual c w') : w = w' := by
   inhabit ι
   exact (h default 0).symm.trans (h' default 0)
 
-/-- Pulling back along a map `f` that intertwines the index maps `c'` and `c` preserves the
-conjugation condition. -/
+/-- Pulling back along a map {lean}`f` that intertwines the index maps {lean}`c'` and {lean}`c`
+preserves the conjugation condition. -/
 theorem IsConjDual.comp {a : EmbeddingWeight ι n} {c : ι → ι} {w : ℤ} (h : a.IsConjDual c w)
     {f : ι' → ι} {c' : ι' → ι'} (hf : ∀ τ, f (c' τ) = c (f τ)) :
     IsConjDual (a ∘ f) c' w := fun τ i => by
@@ -262,8 +273,8 @@ theorem IsConjDual.add {a b : EmbeddingWeight ι n} {c : ι → ι} {w w' : ℤ}
     simp only [Pi.add_apply, DominantWeight.add_apply]
     linarith [ha τ i, hb τ i]
 
-/-- Twisting by exponents with `b_τ + b_{c τ} = w'` moves the conjugation condition from `w` to
-`w + w'`; for the `t`-th power of the norm, `b = -t` and `w' = -2t`. -/
+/-- Twisting by exponents with $`b_{\tau} + b_{c \tau} = w'` moves the conjugation condition from
+{lean}`w` to $`w + w'`; for the $`t`-th power of the norm, $`b = -t` and $`w' = -2t`. -/
 theorem isConjDual_twist_iff (a : EmbeddingWeight ι n) {c : ι → ι} {w w' : ℤ} {b : ι → ℤ}
     (hb : ∀ τ, b τ + b (c τ) = w') :
     (a.twist b).IsConjDual c (w + w') ↔ a.IsConjDual c w := by
@@ -273,15 +284,16 @@ theorem isConjDual_twist_iff (a : EmbeddingWeight ι n) {c : ι → ι} {w w' : 
   omega
 
 /-- The conjugation condition holds exactly when the Hodge–Tate coordinates at conjugate labels
-sum to `w + n - 1` in opposite positions. -/
+sum to $`w + n - 1` in opposite positions. -/
 theorem isConjDual_iff_hodgeShift_add (a : EmbeddingWeight ι n) (c : ι → ι) (w : ℤ) :
     a.IsConjDual c w ↔
       ∀ τ i, (a τ).hodgeShift i + (a (c τ)).hodgeShift i.rev = w + (n : ℤ) - 1 := by
   simp only [isConjDual_iff, DominantWeight.hodgeShift_apply, Fin.natCast_val_rev]
   exact forall₂_congr fun τ i => by omega
 
-/-- The Hodge–Tate numbers at conjugate embeddings pair off to sum to `w + n - 1`, so they are
-reflections of each other about `(w + n - 1)/2`: `HT_{c τ}(a) = {w + n - 1 - h : h ∈ HT_τ(a)}`. -/
+/-- The Hodge–Tate numbers at conjugate embeddings pair off to sum to $`w + n - 1`, so they are
+reflections of each other about $`(w + n - 1)/2`:
+$`\operatorname{HT}_{c \tau}(a) = \{w + n - 1 - h : h \in \operatorname{HT}_{\tau}(a)\}`. -/
 theorem IsConjDual.hodgeMultiset_apply {a : EmbeddingWeight ι n} {c : ι → ι} {w : ℤ}
     (h : a.IsConjDual c w) (τ : ι) :
     (a (c τ)).hodgeMultiset = (a τ).hodgeMultiset.map (fun x => w + ((n : ℤ) - 1) - x) := by
@@ -298,8 +310,9 @@ open ComplexEmbedding
 
 variable {F K : Type*} [Field F] [Field K]
 
-/-- Over `ℂ`, conjugating the target of embeddings commutes with restriction, so base change
-preserves the conjugation condition for `ComplexEmbedding.conjugate`, for every extension. -/
+/-- Over $`\mathbb{C}`, conjugating the target of embeddings commutes with restriction, so base
+change preserves the conjugation condition for {name}`ComplexEmbedding.conjugate`, for every
+extension. -/
 theorem IsConjDual.baseChange [Algebra F K] {a : EmbeddingWeight (F →+* ℂ) n} {w : ℤ}
     (h : a.IsConjDual conjugate w) : (a.baseChange K).IsConjDual conjugate w :=
   h.comp fun τ => conjugate_comp τ (algebraMap F K)
@@ -318,8 +331,8 @@ end Complex
 
 /-! ### Extreme regularity -/
 
-/-- An embedding-indexed weight is **extremely regular** when it is extremely regular
-(`TauCeti.DominantWeight.IsExtremelyRegular`) at some embedding. -/
+/-- An embedding-indexed weight is *extremely regular* when it is extremely regular
+({name}`TauCeti.DominantWeight.IsExtremelyRegular`) at some embedding. -/
 def IsExtremelyRegular (a : EmbeddingWeight ι n) : Prop := ∃ τ, (a τ).IsExtremelyRegular
 
 theorem isExtremelyRegular_iff (a : EmbeddingWeight ι n) :
@@ -350,7 +363,7 @@ theorem IsExtremelyRegular.comp {a : EmbeddingWeight ι n} (h : a.IsExtremelyReg
   exact ⟨τ', hτ⟩
 
 /-- A witness to extreme regularity after pullback gives a witness at its image label. Unlike
-preservation by pullback (`IsExtremelyRegular.comp`), this needs no surjectivity. -/
+preservation by pullback ({name}`IsExtremelyRegular.comp`), this needs no surjectivity. -/
 theorem IsExtremelyRegular.of_comp {a : EmbeddingWeight ι n} {f : ι' → ι}
     (h : IsExtremelyRegular (a ∘ f)) : a.IsExtremelyRegular := by
   obtain ⟨τ, hτ⟩ := h

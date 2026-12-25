@@ -14,77 +14,88 @@ import TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.Negligibl
 import TauCeti.NumberTheory.Chebotarev.Crossing.CompositumFrobenius
 import TauCeti.NumberTheory.Cyclotomic.Aut
 import TauCeti.RingTheory.RootsOfUnity.PrimitiveRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius fibres with a prescribed norm residue
 
-Let `L / K` be a finite Galois extension of number fields, let `σ ∈ Gal(L/K)`, let `m` be a
-positive integer and `τ` a unit modulo `m`. This file computes the Dirichlet density of the primes
-`𝔭` of `𝓞 K` whose Artin class in `L` is that of `σ` and whose absolute norm is congruent to `τ`
-modulo `m`.
+Let $`L / K` be a finite Galois extension of number fields, let
+$`\sigma \in \operatorname{Gal}(L/K)`, let $`m` be a positive integer and $`\tau` a unit modulo
+$`m`. This file computes the Dirichlet density of the primes $`\mathfrak{p}` of $`\mathcal{O} K`
+whose Artin class in $`L` is that of $`\sigma` and whose absolute norm is congruent to $`\tau`
+modulo $`m`.
 
-The proof crosses with `M = L(μ_m)`. Away from the primes dividing `m` and those ramified in `M`,
-the Artin class of `𝔭` in `M` is read off from two coordinates, its restriction to `L` and the
-cyclotomic character `𝔑𝔭 mod m`
-(`NumberField.Chebotarev.mem_frobeniusPrimeSet_mk_iff_restrictNormal_autToPow`). So the set above
-is, up to finitely many primes, the set of primes whose Frobenius in `M` lies in the
-conjugation-stable set of automorphisms `ρ` of `M` with `ρ|_L` conjugate to `σ` and cyclotomic
-character `τ`, and the Chebotarev density theorem over `M` gives its density: the proportion of
-such `ρ` in `Gal(M/K)`.
+The proof crosses with $`M = L(\mu_m)`. Away from the primes dividing $`m` and those ramified in
+$`M`, the Artin class of $`\mathfrak{p}` in $`M` is read off from two coordinates, its restriction
+to $`L` and the cyclotomic character $`\mathfrak{N}\mathfrak{p} \bmod m`
+({name}`NumberField.Chebotarev.mem_frobeniusPrimeSet_mk_iff_restrictNormal_autToPow`). So the set
+above is, up to finitely many primes, the set of primes whose Frobenius in $`M` lies in the
+conjugation-stable set of automorphisms $`\rho` of $`M` with $`\rho|_L` conjugate to $`\sigma` and
+cyclotomic character $`\tau`, and the Chebotarev density theorem over $`M` gives its density: the
+proportion of such $`\rho` in $`\operatorname{Gal}(M/K)`.
 
-No disjointness of `L` from `K(μ_m)` is assumed. The density is then positive exactly when some
-such `ρ` exists, and that can fail: for `L = ℚ(i)`, `m = 4` and `σ = 1`, every prime splitting in
-`ℚ(i)` is `≡ 1 (mod 4)`, so no prime `≡ 3 (mod 4)` has trivial Frobenius in `L`. When `Φ_m` is
-irreducible over `K`, a sufficient condition is that `σ` lie in the commutator subgroup and `τ` be
-an `n`-th power, for an `n` whose powers in `Gal(L/K)` lie in the commutator subgroup: then `σ` and
-the restriction to `L` of an automorphism with cyclotomic character `τ` agree modulo commutators,
-so they agree on the part of `L` abelian over `K`, which contains `L ∩ K(μ_m)`
-(`IsCyclotomicExtension.exists_restrictNormal_eq_and_autToPow_eq`). This is how the
-Chebotarev choice of auxiliary primes for a mod `p` representation with non-solvable projective
-image goes, where the projective field may meet the cyclotomic field in a quadratic field and
-`n = 2`.
+No disjointness of $`L` from $`K(\mu_m)` is assumed. The density is then positive exactly when some
+such $`\rho` exists, and that can fail: for $`L = \mathbb{Q}(i)`, $`m = 4` and $`\sigma = 1`, every
+prime splitting in $`\mathbb{Q}(i)` is $`\equiv 1 (\operatorname{mod}(4))`, so no prime
+$`\equiv 3 (\operatorname{mod}(4))` has trivial Frobenius in $`L`. When $`\Phi_m` is irreducible
+over $`K`, a sufficient condition is that $`\sigma` lie in the commutator subgroup and $`\tau` be an
+$`n`-th power, for an $`n` whose powers in $`\operatorname{Gal}(L/K)` lie in the commutator
+subgroup: then $`\sigma` and the restriction to $`L` of an automorphism with cyclotomic character
+$`\tau` agree modulo commutators, so they agree on the part of $`L` abelian over $`K`, which
+contains $`L \cap K(\mu_m)`
+({name}`IsCyclotomicExtension.exists_restrictNormal_eq_and_autToPow_eq`). This is how the Chebotarev
+choice of auxiliary primes for a mod $`p` representation with non-solvable projective image goes,
+where the projective field may meet the cyclotomic field in a quadratic field and $`n = 2`.
 
-When `m` is coprime to the discriminant of `L`, restriction and the cyclotomic character identify
-`Gal(M/K)` with `Gal(L/K) × (ZMod m)ˣ` (`IsCyclotomicExtension.galEquivProd`), and the density is
-`#[σ] / (#Gal(L/K) · φ(m))`; in particular there are infinitely many such primes. So the Frobenius
-class in `L` and the norm residue modulo `m` are independent.
+When $`m` is coprime to the discriminant of $`L`, restriction and the cyclotomic character identify
+$`\operatorname{Gal}(M/K)` with $`\operatorname{Gal}(L/K) \times (\mathbb{Z}/m\mathbb{Z})^\times`
+({name}`IsCyclotomicExtension.galEquivProd`), and the density is
+$`\#[\sigma] / (\#\operatorname{Gal}(L/K) \cdot \varphi(m))`; in particular there are infinitely
+many such primes. So the Frobenius class in $`L` and the norm residue modulo $`m` are independent.
 
-Over `ℚ` the norm of a prime is the rational prime below it, and the statement becomes one about
-rational primes `r ≡ a (mod m)`: infinitely many of them have every arithmetic Frobenius, at every
-prime of `𝓞 L` above `r`, conjugate to `σ`. With `m = p` a prime unramified in `L` and `σ = 1`,
-this is how one chooses an auxiliary prime `r` for a mod `p` Galois representation `ρ` cutting
-out `L` and unramified at `p`: `ρ(Frob_r) = 1`, while `r` lies in a prescribed class `a` modulo
-`p`. Taking `a ≠ 1` makes the eigenvalue ratio `1` of `ρ(Frob_r)` differ from `r` and `r⁻¹`
-modulo `p`, as in the choice of auxiliary level in Calegari–Geraghty, §3.
+Over $`\mathbb{Q}` the norm of a prime is the rational prime below it, and the statement becomes one
+about rational primes $`r \equiv a(\operatorname{mod}(m))`: infinitely many of them have every
+arithmetic Frobenius, at every prime of $`\mathcal{O} L` above $`r`, conjugate to $`\sigma`. With
+$`m = p` a prime unramified in $`L` and $`\sigma = 1`, this is how one chooses an auxiliary prime
+$`r` for a mod $`p` Galois representation $`\rho` cutting out $`L` and unramified at $`p`:
+$`\rho(\operatorname{Frob}_r) = 1`, while $`r` lies in a prescribed class $`a` modulo $`p`. Taking
+$`a \ne 1` makes the eigenvalue ratio $`1` of $`\rho(\operatorname{Frob}_r)` differ from $`r` and
+$`r^{-1}` modulo $`p`, as in the choice of auxiliary level in Calegari–Geraghty, §3.
 
 ## Main results
 
-* `hasDirichletDensity_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq`: for any `M = L(μ_m)`,
-  the primes with Artin class `[σ]` in `L` and norm `≡ τ (mod m)` have Dirichlet density the
-  proportion of `ρ ∈ Gal(M/K)` with `ρ|_L` conjugate to `σ` and cyclotomic character `τ`.
-* `infinite_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq_one`: if `ζ + ζ⁻¹ ∈ K` and `ζ ∉ L`
-  for a primitive `m`-th root of unity `ζ ∈ M`, infinitely many primes have Artin class `[σ]` in
-  `L` and norm `≡ 1 (mod m)`, for every `σ`.
-* `exists_pos_hasDirichletDensity_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq_pow`: when
-  `Φ_m` is irreducible over `K`, `σ` lies in the commutator subgroup and the residue is an `n`-th
-  power as above, that density is positive.
-* `hasDirichletDensity_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq_of_coprime`: when `m` is
-  coprime to the discriminant of `L`, the density is `#[σ] / (#Gal(L/K) · φ(m))`.
-* `infinite_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq_of_coprime`: there are then
-  infinitely many such primes.
-* `infinite_setOf_prime_natCast_eq_forall_isArithFrobAt_isConj`: over `ℚ`, infinitely many
-  rational primes `r ≡ a (mod m)` have all their arithmetic Frobenius elements in `L` conjugate
-  to `σ`.
+* {forward (full := NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq)}`hasDirichletDensity_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq`:
+  for any $`M = L(\mu_m)`, the primes with Artin class $`[\sigma]` in $`L` and norm
+  $`\equiv \tau(\operatorname{mod}(m))` have Dirichlet density the proportion of
+  $`\rho \in \operatorname{Gal}(M/K)` with $`\rho|_L` conjugate to $`\sigma` and cyclotomic
+  character $`\tau`.
+* {forward (full := NumberField.Chebotarev.infinite_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq_one)}`infinite_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq_one`:
+  if $`\zeta + \zeta^{-1} \in K` and $`\zeta \notin L` for a primitive $`m`-th root of unity
+  $`\zeta \in M`, infinitely many primes have Artin class $`[\sigma]` in $`L` and norm
+  $`\equiv 1 (\operatorname{mod}(m))`, for every $`\sigma`.
+* {forward (full := NumberField.Chebotarev.exists_pos_hasDirichletDensity_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq_pow)}`exists_pos_hasDirichletDensity_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq_pow`:
+  when $`\Phi_m` is irreducible over $`K`, $`\sigma` lies in the commutator subgroup and the residue
+  is an $`n`-th power as above, that density is positive.
+* {forward (full := NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq_of_coprime)}`hasDirichletDensity_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq_of_coprime`:
+  when $`m` is coprime to the discriminant of $`L`, the density is
+  $`\#[\sigma] / (\#\operatorname{Gal}(L/K) \cdot \varphi(m))`.
+* {forward (full := NumberField.Chebotarev.infinite_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq_of_coprime)}`infinite_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq_of_coprime`:
+  there are then infinitely many such primes.
+* {forward (full := NumberField.Chebotarev.infinite_setOf_prime_natCast_eq_forall_isArithFrobAt_isConj)}`infinite_setOf_prime_natCast_eq_forall_isArithFrobAt_isConj`:
+  over $`\mathbb{Q}`, infinitely many rational primes $`r \equiv a(\operatorname{mod}(m))` have all
+  their arithmetic Frobenius elements in $`L` conjugate to $`\sigma`.
 
-All of these are in the namespace `NumberField.Chebotarev`.
+All of these are in the namespace NumberField.Chebotarev, as their full names above show.
 
 ## References
 
-* R. Sharifi, *Algebraic Number Theory*, Proposition 7.2.1 and the proof of Theorem 7.2.2, for
+* R. Sharifi, _Algebraic Number Theory_, Proposition 7.2.1 and the proof of Theorem 7.2.2, for
   Frobenius elements in a cyclotomic compositum.
-* F. Calegari and D. Geraghty, *Modularity lifting beyond the Taylor–Wiles method*, Invent. Math.
+* F. Calegari and D. Geraghty, _Modularity lifting beyond the Taylor–Wiles method_, Invent. Math.
   211 (2018), 297–433, §3, for the choice of the auxiliary prime.
-* C. Khare and J.-P. Wintenberger, *Serre's modularity conjecture (I)*, Invent. Math. 178 (2009),
+* C. Khare and J.-P. Wintenberger, _Serre's modularity conjecture (I)_, Invent. Math. 178 (2009),
   485–504, proof of Lemma 8.2, for the commutator criterion in a non-disjoint compositum.
 -/
 
@@ -104,10 +115,10 @@ section Compositum
 variable {M : Type*} [Field M] [NumberField M] [Algebra K M] [Algebra L M] [IsScalarTower K L M]
   [IsCyclotomicExtension {m} L M]
 
-/-- Away from the primes dividing `m` and those ramified in `M = L(μ_m)`, a prime has Artin class
-`[σ]` in `L` and norm `≡ τ (mod m)` exactly when its Frobenius in `M` lies in the set `X` of
-automorphisms restricting into `[σ]` with cyclotomic character `τ`. So the two sets differ in
-finitely many primes. -/
+/-- Away from the primes dividing {lean}`m` and those ramified in $`M = L(\mu_m)`, a prime has Artin
+class $`[\sigma]` in {lean}`L` and norm $`\equiv \tau(\operatorname{mod}(m))` exactly when its
+Frobenius in {lean}`M` lies in the set {lean}`X` of automorphisms restricting into $`[\sigma]` with
+cyclotomic character {lean}`τ`. So the two sets differ in finitely many primes. -/
 private theorem finite_symmDiff_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq_biUnion
     [IsGalois K M] {ζ : M} (hζ : IsPrimitiveRoot ζ m) (σ : Gal(L/K)) (τ : (ZMod m)ˣ)
     {X : Set Gal(M/K)}
@@ -139,15 +150,16 @@ private theorem finite_symmDiff_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq
   rw [Set.mem_symmDiff, hS, hT] at h𝔭
   tauto
 
-/-- **Chebotarev density with a norm congruence, in any cyclotomic compositum.** Let `L / K` be a
-finite Galois extension of number fields, `M = L(μ_m)`, and `ζ ∈ M` a primitive `m`-th root of
-unity. For `σ ∈ Gal(L/K)` and a unit `τ` modulo `m`, the primes of `𝓞 K` with Artin class `[σ]` in
-`L` and absolute norm congruent to `τ` modulo `m` have Dirichlet density the proportion of
-automorphisms `ρ` of `M` over `K` whose restriction to `L` is conjugate to `σ` and whose cyclotomic
-character is `τ`.
+/-- *Chebotarev density with a norm congruence, in any cyclotomic compositum.* Let $`L / K` be a
+finite Galois extension of number fields, $`M = L(\mu_m)`, and $`\zeta \in M` a primitive
+{lean}`m`-th root of unity. For $`\sigma \in \operatorname{Gal}(L/K)` and a unit {lean}`τ` modulo
+{lean}`m`, the primes of {lean}`𝓞 K` with Artin class $`[\sigma]` in {lean}`L` and absolute norm
+congruent to {lean}`τ` modulo {lean}`m` have Dirichlet density the proportion of automorphisms
+$`\rho` of {lean}`M` over {lean}`K` whose restriction to {lean}`L` is conjugate to {lean}`σ` and
+whose cyclotomic character is {lean}`τ`.
 
-No disjointness of `L` and `K(μ_m)` is assumed; the density is then zero exactly when no such `ρ`
-exists. -/
+No disjointness of {lean}`L` and $`K(\mu_m)` is assumed; the density is then zero exactly when no
+such $`\rho` exists. -/
 theorem hasDirichletDensity_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq
     {ζ : M} (hζ : IsPrimitiveRoot ζ m) (σ : Gal(L/K)) (τ : (ZMod m)ˣ) :
     NumberField.Set.HasDirichletDensity
@@ -168,10 +180,11 @@ theorem hasDirichletDensity_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq
     (finite_symmDiff_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq_biUnion hζ σ τ
       (fun _ ↦ .rfl) hXc)
 
-/-- **Norm one modulo `m` is compatible with every Frobenius class over a real cyclotomic base.**
-Let `M = L(μ_m)` and let `ζ ∈ M` be a primitive `m`-th root of unity with `ζ + ζ⁻¹` in `K` and
-`ζ ∉ L`. Then for every `σ ∈ Gal(L/K)` there are infinitely many primes of `𝓞 K` with Artin class
-`[σ]` in `L` and absolute norm `≡ 1 (mod m)`. -/
+/-- *Norm one modulo {lean}`m` is compatible with every Frobenius class over a real cyclotomic
+base.* Let $`M = L(\mu_m)` and let $`\zeta \in M` be a primitive {lean}`m`-th root of unity with
+$`\zeta + \zeta^{-1}` in {lean}`K` and $`\zeta \notin L`. Then for every
+$`\sigma \in \operatorname{Gal}(L/K)` there are infinitely many primes of {lean}`𝓞 K` with Artin
+class $`[\sigma]` in {lean}`L` and absolute norm $`\equiv 1 (\operatorname{mod}(m))`. -/
 theorem infinite_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq_one {ζ : M}
     (hζ : IsPrimitiveRoot ζ m) {a : K} (ha : algebraMap K M a = ζ + ζ⁻¹)
     (hζL : ζ ∉ Set.range (algebraMap L M)) (σ : Gal(L/K)) :
@@ -206,16 +219,17 @@ theorem infinite_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq_one {ζ : M}
 end Compositum
 
 variable (K L) in
-/-- **Positive density for a commutator Frobenius and an `n`-th power residue.** Let `L / K` be a
-finite Galois extension of number fields and let `m` be a positive integer with `Φ_m` irreducible
-over `K`, for instance any `m` when `K = ℚ`. Let `σ` lie in the commutator subgroup of
-`Gal(L/K)`, and let `n` be such that every `n`-th power in `Gal(L/K)` lies in the commutator
-subgroup. Then for every unit `b` modulo `m` the primes of `𝓞 K` with Artin class `[σ]` in `L` and
-absolute norm congruent to `b ^ n` modulo `m` have positive Dirichlet density.
+/-- *Positive density for a commutator Frobenius and an {lean}`n`-th power residue.* Let $`L / K` be
+a finite Galois extension of number fields and let {lean}`m` be a positive integer with $`\Phi_m`
+irreducible over {lean}`K`, for instance any {lean}`m` when $`K = \mathbb{Q}`. Let {lean}`σ` lie in
+the commutator subgroup of $`\operatorname{Gal}(L/K)`, and let {lean}`n` be such that every
+{lean}`n`-th power in $`\operatorname{Gal}(L/K)` lies in the commutator subgroup. Then for every
+unit {lean}`b` modulo {lean}`m` the primes of {lean}`𝓞 K` with Artin class $`[\sigma]` in {lean}`L`
+and absolute norm congruent to $`b^n` modulo {lean}`m` have positive Dirichlet density.
 
-`L` need not be disjoint from `K(μ_m)`: `σ` and every `n`-th power in `Gal(L/K)` act trivially
-on the part of `L` abelian over `K`, which contains `L ∩ K(μ_m)`, so the two conditions are
-compatible there. -/
+{lean}`L` need not be disjoint from $`K(\mu_m)`: {lean}`σ` and every {lean}`n`-th power in
+$`\operatorname{Gal}(L/K)` act trivially on the part of {lean}`L` abelian over {lean}`K`, which
+contains $`L \cap K(\mu_m)`, so the two conditions are compatible there. -/
 theorem exists_pos_hasDirichletDensity_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq_pow
     (hirr : Irreducible (Polynomial.cyclotomic m K)) {σ : Gal(L/K)}
     (hσ : σ ∈ commutator Gal(L/K)) {n : ℕ} (hn : ∀ g : Gal(L/K), g ^ n ∈ commutator Gal(L/K))
@@ -245,10 +259,12 @@ theorem exists_pos_hasDirichletDensity_frobeniusPrimeSet_inter_setOf_natCast_abs
   exact div_pos (Nat.cast_pos.mpr Nat.card_pos) (Nat.cast_pos.mpr Nat.card_pos)
 
 variable (K L) in
-/-- **Chebotarev density with a norm congruence.** Let `L / K` be a finite Galois extension of
-number fields and `m` a positive integer coprime to the discriminant of `L`. For `σ ∈ Gal(L/K)`
-and a unit `τ` modulo `m`, the primes of `𝓞 K` with Artin class `[σ]` in `L` and absolute norm
-congruent to `τ` modulo `m` have Dirichlet density `#[σ] / (#Gal(L/K) · φ(m))`. -/
+/-- *Chebotarev density with a norm congruence.* Let $`L / K` be a finite Galois extension of number
+fields and {lean}`m` a positive integer coprime to the discriminant of {lean}`L`. For
+$`\sigma \in \operatorname{Gal}(L/K)` and a unit {lean}`τ` modulo {lean}`m`, the primes of
+{lean}`𝓞 K` with Artin class $`[\sigma]` in {lean}`L` and absolute norm congruent to {lean}`τ`
+modulo {lean}`m` have Dirichlet density
+$`\#[\sigma] / (\#\operatorname{Gal}(L/K) \cdot \varphi(m))`. -/
 theorem hasDirichletDensity_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq_of_coprime
     (hcop : (discr L).natAbs.Coprime m) (σ : Gal(L/K)) (τ : (ZMod m)ˣ) :
     NumberField.Set.HasDirichletDensity
@@ -279,10 +295,11 @@ theorem hasDirichletDensity_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq_of_
   rwa [Nat.card_congr hX, hcard, Nat.cast_mul] at h
 
 variable (K L) in
-/-- **Infinitely many primes with a prescribed Frobenius class and norm residue.** Under the
-hypotheses of `hasDirichletDensity_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq_of_coprime`,
-infinitely many primes of `𝓞 K` have Artin class `[σ]` in `L` and absolute norm congruent to `τ`
-modulo `m`. -/
+/-- *Infinitely many primes with a prescribed Frobenius class and norm residue.* Under the
+hypotheses of
+{name}`hasDirichletDensity_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq_of_coprime`, infinitely
+many primes of {lean}`𝓞 K` have Artin class $`[\sigma]` in {lean}`L` and absolute norm congruent to
+{lean}`τ` modulo {lean}`m`. -/
 theorem infinite_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq_of_coprime
     (hcop : (discr L).natAbs.Coprime m) (σ : Gal(L/K)) (τ : (ZMod m)ˣ) :
     (frobeniusPrimeSet K L (ConjClasses.mk σ) ∩
@@ -295,14 +312,16 @@ theorem infinite_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq_of_coprime
       (div_ne_zero ((ConjClasses.mk σ).card_carrier_cast_ne_zero hG) (mul_ne_zero hG hφ))
 
 variable (L) in
-/-- **Rational primes in a residue class with prescribed Frobenius.** Let `L / ℚ` be a finite
-Galois extension, `m` a positive integer coprime to the discriminant of `L`, `σ ∈ Gal(L/ℚ)` and
-`a` a unit modulo `m`. Infinitely many rational primes `r ≡ a (mod m)` have every arithmetic
-Frobenius at every prime of `𝓞 L` above `r` conjugate to `σ`.
+/-- *Rational primes in a residue class with prescribed Frobenius.* Let $`L / \mathbb{Q}` be a
+finite Galois extension, {lean}`m` a positive integer coprime to the discriminant of {lean}`L`,
+$`\sigma \in \operatorname{Gal}(L/\mathbb{Q})` and {lean}`a` a unit modulo {lean}`m`. Infinitely
+many rational primes $`r \equiv a(\operatorname{mod}(m))` have every arithmetic Frobenius at every
+prime of {lean}`𝓞 L` above $`r` conjugate to {lean}`σ`.
 
-For `σ = 1` the conclusion says that every such Frobenius is trivial (`isConj_one_left`), so `r`
-splits completely in `L`. Coprimality to the discriminant for a prime `m = p` is unramifiedness
-of `p` in `L`, by `NumberField.coprime_natAbs_discr_iff_isUnramifiedIn`. -/
+For $`\sigma = 1` the conclusion says that every such Frobenius is trivial
+({name}`isConj_one_left`), so $`r` splits completely in {lean}`L`. Coprimality to the discriminant
+for a prime $`m = p` is unramifiedness of $`p` in {lean}`L`, by
+{name}`NumberField.coprime_natAbs_discr_iff_isUnramifiedIn`. -/
 theorem infinite_setOf_prime_natCast_eq_forall_isArithFrobAt_isConj [IsGalois ℚ L]
     (hcop : (discr L).natAbs.Coprime m) (σ : Gal(L/ℚ)) (a : (ZMod m)ˣ) :
     {r : ℕ | r.Prime ∧ (r : ZMod m) = a ∧

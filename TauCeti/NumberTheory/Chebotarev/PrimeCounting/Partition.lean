@@ -6,39 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.Chebotarev.PrimeCounting.VonMangoldt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Frobenius `ψ` fibres partition Chebyshev's `ψ`
+# The Frobenius $`\psi` fibres partition Chebyshev's $`\psi`
 
-Let `L / K` be a finite Galois extension of number fields with group `G`. A prime power `𝔭 ^ j`
-with `𝔭` unramified in `L` lies in the powered Frobenius fibre of exactly one conjugacy class of
-`G`, namely `(artinSymbol 𝔭) ^ j`, and a prime power based at a ramified prime lies in none. So the
-Frobenius `ψ` functions of all conjugacy classes add up to Chebyshev's `ψ` of `K` with the ramified
-primes removed:
+Let $`L / K` be a finite Galois extension of number fields with group $`G`. A prime power
+$`\mathfrak{p}^j` with $`\mathfrak{p}` unramified in $`L` lies in the powered Frobenius fibre of
+exactly one conjugacy class of $`G`, namely $`\operatorname{artinSymbol}(\mathfrak{p})^j`, and a
+prime power based at a ramified prime lies in none. So the Frobenius $`\psi` functions of all
+conjugacy classes add up to Chebyshev's $`\psi` of $`K` with the ramified primes removed:
 
-```text
+```
 ∑_C ψ_C(x) + ψ_{ramifiedPrimes K L}(x) = ψ_K(x),
 ```
 
-and the correction is `O(log x)` because the ramified set is finite.
+and the correction is $`O(\log x)` because the ramified set is finite.
 
 These identities supply the partition input for the weighted crossing. The later squeeze also
-requires the cyclotomic weighted theorem and its consequence `ψ_K(x) / x → 1`.
+requires the cyclotomic weighted theorem and its consequence $`\psi_K(x) / x \to 1`.
 
 ## Main results
 
-* `NumberField.Chebotarev.sum_frobeniusPrimePowerWeight`: at a single prime power, the Frobenius
-  weights of all classes add up to the von Mangoldt weight if the base is unramified, and to `0`
-  otherwise.
-* `NumberField.Chebotarev.sum_frobeniusPsi_add_primePsi_ramifiedPrimes`: the Frobenius `ψ`
-  functions and `ψ` of the ramified primes add up to `ψ_K`.
-* `NumberField.Chebotarev.primePsi_univ_sub_sum_frobeniusPsi_isBigO_log`: the Frobenius `ψ`
-  functions account for `ψ_K` up to `O(log x)`.
+* {forward}`NumberField.Chebotarev.sum_frobeniusPrimePowerWeight`: at a single prime power, the
+  Frobenius weights of all classes add up to the von Mangoldt weight if the base is unramified, and
+  to $`0` otherwise.
+* {forward}`NumberField.Chebotarev.sum_frobeniusPsi_add_primePsi_ramifiedPrimes`: the Frobenius
+  $`\psi` functions and $`\psi` of the ramified primes add up to $`\psi_K`.
+* {forward}`NumberField.Chebotarev.primePsi_univ_sub_sum_frobeniusPsi_isBigO_log`: the Frobenius
+  $`\psi` functions account for $`\psi_K` up to $`O(\log x)`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §13.
-* S. Lang, *Algebraic Number Theory*, Chapter XV.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §13.
+* S. Lang, _Algebraic Number Theory_, Chapter XV.
 -/
 
 public section
@@ -54,9 +57,10 @@ variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Alge
 
 open scoped Classical in
 variable (K L) in
-/-- **The Frobenius weights partition the von Mangoldt weight.** At a prime power `𝔭 ^ j`, the
-powered Frobenius weights of all conjugacy classes add up to `log N𝔭` when `𝔭` is unramified in
-`L`, the only nonzero term being that of `(artinSymbol 𝔭) ^ j`, and to `0` when `𝔭` ramifies. -/
+/-- *The Frobenius weights partition the von Mangoldt weight.* At a prime power $`\mathfrak{p}^j`,
+the powered Frobenius weights of all conjugacy classes add up to $`\log N\mathfrak{p}` when
+$`\mathfrak{p}` is unramified in {lean}`L`, the only nonzero term being that of
+$`\operatorname{artinSymbol}(\mathfrak{p})^j`, and to $`0` when $`\mathfrak{p}` ramifies. -/
 theorem sum_frobeniusPrimePowerWeight (A : IdealPrimePower K) :
     ∑ C : ConjClasses (L ≃ₐ[K] L), frobeniusPrimePowerWeight K L C A =
       {B : IdealPrimePower K | primePowerBase B ∉ ramifiedPrimes K L}.indicator
@@ -77,9 +81,10 @@ theorem sum_frobeniusPrimePowerWeight (A : IdealPrimePower K) :
 
 open scoped Classical in
 variable (K L) in
-/-- **The Frobenius `ψ` fibres partition Chebyshev's `ψ`.** Summed over all conjugacy classes of
-`Gal(L/K)`, the Frobenius `ψ` functions count every prime power based at a prime unramified in `L`
-exactly once; adding `ψ` of the finite set `ramifiedPrimes K L` gives `ψ_K`. -/
+/-- *The Frobenius $`\psi` fibres partition Chebyshev's $`\psi`.* Summed over all conjugacy classes
+of $`\operatorname{Gal}(L/K)`, the Frobenius $`\psi` functions count every prime power based at a
+prime unramified in {lean}`L` exactly once; adding $`\psi` of the finite set
+{lean}`ramifiedPrimes K L` gives $`\psi_K`. -/
 theorem sum_frobeniusPsi_add_primePsi_ramifiedPrimes (x : ℝ) :
     ∑ C : ConjClasses (L ≃ₐ[K] L), frobeniusPsi K L C x +
         primePsi K (ramifiedPrimes K L : Set (HeightOneSpectrum (𝓞 K))) x =
@@ -94,8 +99,9 @@ theorem sum_frobeniusPsi_add_primePsi_ramifiedPrimes (x : ℝ) :
 
 open scoped Classical in
 variable (K L) in
-/-- **The Frobenius `ψ` fibres account for `ψ_K` up to `O(log x)`.** The only prime powers missed by
-all Frobenius fibres are those based at the finitely many primes of `ramifiedPrimes K L`. -/
+/-- *The Frobenius $`\psi` fibres account for $`\psi_K` up to $`O(\log x)`.* The only prime powers
+missed by all Frobenius fibres are those based at the finitely many primes of
+{lean}`ramifiedPrimes K L`. -/
 theorem primePsi_univ_sub_sum_frobeniusPsi_isBigO_log :
     (fun x : ℝ ↦ primePsi K Set.univ x - ∑ C : ConjClasses (L ≃ₐ[K] L), frobeniusPsi K L C x)
       =O[atTop] Real.log := by

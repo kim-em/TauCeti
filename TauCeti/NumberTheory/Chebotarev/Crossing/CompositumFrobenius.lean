@@ -8,42 +8,51 @@ module
 public import TauCeti.NumberTheory.Chebotarev.FrobeniusPrimeSet
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.Compositum
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.Frobenius.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius fibres in a cyclotomic compositum
 
-Let `L / K` be a Galois extension of number fields and let `M = L(μ_m)`, with `M / K` Galois. An
-automorphism `ρ` of `M / K` is determined by two coordinates: its restriction to `L`, and its
-cyclotomic character `IsPrimitiveRoot.autToPow`, which records how it moves the `m`-th roots of
-unity. This file computes both coordinates of the Artin class of a prime `𝔭` of `𝓞 K` that is
-unramified in `M` and does not divide `m`: the first is the Artin class of `𝔭` in `L / K`, with no
-power taken, and the second is `𝔑𝔭 mod m`.
+Let $`L / K` be a Galois extension of number fields and let $`M = L(\mu_m)`, with $`M / K` Galois.
+An automorphism $`\rho` of $`M / K` is determined by two coordinates: its restriction to $`L`, and
+its cyclotomic character {name}`IsPrimitiveRoot.autToPow`, which records how it moves the $`m`-th
+roots of unity. This file computes both coordinates of the Artin class of a prime $`\mathfrak{p}` of
+$`\mathcal{O} K` that is unramified in $`M` and does not divide $`m`: the first is the Artin class
+of $`\mathfrak{p}` in $`L / K`, with no power taken, and the second is
+$`\mathfrak{N}\mathfrak{p} \bmod m`.
 
-So the fibre of `[ρ]` over `M` is cut out of the fibre of `[ρ|_L]` over `L` by the congruence
-`𝔑𝔭 ≡ autToPow ρ (mod m)`. Since the character lands in the commutative group `(ZMod m)ˣ`, its
-value is a single residue even though the Artin class is only a conjugacy class. In the joint
-coordinates `Gal(M/K) ≃ Gal(L/K) × (ZMod m)ˣ` of `IsCyclotomicExtension.galEquivProd`, the fibre
-of the class of `(σ, τ)` consists of the primes in the fibre of `[σ]` over `L` with `𝔑𝔭 ≡ τ`.
+So the fibre of $`[\rho]` over $`M` is cut out of the fibre of $`[\rho|_L]` over $`L` by the
+congruence $`\mathfrak{N}\mathfrak{p} \equiv \operatorname{autToPow}(\rho) \pmod{m}`. Since the
+character lands in the commutative group {forward_lean}`(ZMod m)ˣ`, its value is a single residue
+even though the Artin class is only a conjugacy class. In the joint coordinates
+$`\operatorname{Gal}(M/K) \simeq \operatorname{Gal}(L/K) \times (\mathbb{Z}/m\mathbb{Z})^\times` (an
+equivalence) of {name}`IsCyclotomicExtension.galEquivProd`, the fibre of the class of
+$`(\sigma, \tau)` consists of the primes in the fibre of $`[\sigma]` over $`L` with
+$`\mathfrak{N}\mathfrak{p} \equiv \tau`.
 
 This is the Frobenius compatibility on which the cyclotomic crossing argument for the Chebotarev
-density theorem rests: it identifies which primes of `K` a Frobenius fibre of the compositum
+density theorem rests: it identifies which primes of $`K` a Frobenius fibre of the compositum
 counts.
 
-Unramifiedness in `M` and `𝔭 ∤ m` are hypotheses. The second cannot be dropped: for `m = 2` the
-field `M` is `L`, a prime above `2` may be unramified, and `𝔑𝔭` is then not a unit modulo `m`.
+Unramifiedness in $`M` and $`\mathfrak{p} \nmid m` are hypotheses. The second cannot be dropped: for
+$`m = 2` the field $`M` is $`L`, a prime above $`2` may be unramified, and
+$`\mathfrak{N}\mathfrak{p}` is then not a unit modulo $`m`.
 
 ## Main results
 
-* `NumberField.Chebotarev.mem_frobeniusPrimeSet_mk_iff_restrictNormal_autToPow`: for `𝔭`
-  unramified in `M` with `𝔭 ∤ m`, the prime lies in the fibre of `[ρ]` over `M` exactly when it
-  lies in the fibre of `[ρ|_L]` over `L` and `autToPow ρ = 𝔑𝔭` in `ZMod m`.
-* `NumberField.Chebotarev.mem_frobeniusPrimeSet_galEquivProd_symm_iff`: the same statement in the
-  coordinates of `IsCyclotomicExtension.galEquivProd`.
+* {forward}`NumberField.Chebotarev.mem_frobeniusPrimeSet_mk_iff_restrictNormal_autToPow`: for
+  $`\mathfrak{p}` unramified in $`M` with $`\mathfrak{p} \nmid m`, the prime lies in the fibre of
+  $`[\rho]` over $`M` exactly when it lies in the fibre of $`[\rho|_L]` over $`L` and
+  $`\operatorname{autToPow}(\rho) = \mathfrak{N}\mathfrak{p}` in {forward_lean}`ZMod m`.
+* {forward}`NumberField.Chebotarev.mem_frobeniusPrimeSet_galEquivProd_symm_iff`: the same statement
+  in the coordinates of {name}`IsCyclotomicExtension.galEquivProd`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §9, for Frobenius elements in towers.
-* R. Sharifi, *Algebraic Number Theory*, Proposition 7.2.1 and the proof of Theorem 7.2.2, where
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §9, for Frobenius elements in towers.
+* R. Sharifi, _Algebraic Number Theory_, Proposition 7.2.1 and the proof of Theorem 7.2.2, where
   the Frobenius of a cyclotomic compositum is read off from its restriction and its action on
   roots of unity.
 -/
@@ -60,15 +69,16 @@ variable {K L M : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Fi
   [NumberField M] [Algebra K L] [Algebra K M] [Algebra L M] [IsScalarTower K L M] [IsGalois K L]
   [IsGalois K M] {m : ℕ} [NeZero m] [IsCyclotomicExtension {m} L M]
 
-/-- **The Frobenius fibre of the cyclotomic compositum.** Let `M = L(μ_m)` for a Galois extension
-`L / K`, let `ζ` be a primitive `m`-th root of unity in `M`, and let `𝔭` be a prime of `𝓞 K` that
-is unramified in `M` and does not divide `m`. Then `𝔭` lies in the fibre of the class of
-`ρ : Gal(M/K)` exactly when it lies in the fibre of the class of `ρ|_L` over `L` and the cyclotomic
-character of `ρ` is `𝔑𝔭 mod m`.
+/-- *The Frobenius fibre of the cyclotomic compositum.* Let $`M = L(\mu_m)` for a Galois extension
+$`L / K`, let {lean}`ζ` be a primitive {lean}`m`-th root of unity in {lean}`M`, and let {lean}`𝔭` be
+a prime of {lean}`𝓞 K` that is unramified in {lean}`M` and does not divide {lean}`m`. Then {lean}`𝔭`
+lies in the fibre of the class of $`\rho : \operatorname{Gal}(M/K)` exactly when it lies in the
+fibre of the class of $`\rho|_L` over {lean}`L` and the cyclotomic character of {lean}`ρ` is
+$`\mathfrak{N}\mathfrak{p} \bmod m`.
 
-The class of `ρ` is recovered from those two coordinates although only the first is a conjugacy
-class: the second lives in a commutative group, and an automorphism of `M` is determined by its
-restriction to `L` together with its cyclotomic character. -/
+The class of {lean}`ρ` is recovered from those two coordinates although only the first is a
+conjugacy class: the second lives in a commutative group, and an automorphism of {lean}`M` is
+determined by its restriction to {lean}`L` together with its cyclotomic character. -/
 theorem mem_frobeniusPrimeSet_mk_iff_restrictNormal_autToPow {𝔭 : HeightOneSpectrum (𝓞 K)}
     (hm : (m : 𝓞 K) ∉ 𝔭.asIdeal)
     (hur : ∀ (Q : Ideal (𝓞 M)) [Q.IsPrime] [Q.LiesOver 𝔭.asIdeal],
@@ -112,10 +122,11 @@ theorem mem_frobeniusPrimeSet_mk_iff_restrictNormal_autToPow {𝔭 : HeightOneSp
   rw [← hconj, ← ConjClasses.mk_eq_mk_iff_isConj.mpr (isConj_iff.mpr ⟨g, rfl⟩)]
   exact hφM
 
-/-- **The tagged Frobenius fibre of the cyclotomic compositum.** In the coordinates
-`Gal(M/K) ≃ Gal(L/K) × (ZMod m)ˣ` of `IsCyclotomicExtension.galEquivProd`, a prime `𝔭` of `𝓞 K`
-unramified in `M` and not dividing `m` lies in the fibre of the class of `(σ, τ)` exactly when it
-lies in the fibre of `[σ]` over `L` and `𝔑𝔭 ≡ τ (mod m)`. -/
+/-- *The tagged Frobenius fibre of the cyclotomic compositum.* In the coordinates
+{lean}`Gal(M/K) ≃ Gal(L/K) × (ZMod m)ˣ` of {name}`IsCyclotomicExtension.galEquivProd`, a prime
+{lean}`𝔭` of {lean}`𝓞 K` unramified in {lean}`M` and not dividing {lean}`m` lies in the fibre of the
+class of $`(\sigma, \tau)` exactly when it lies in the fibre of $`[\sigma]` over {lean}`L` and
+$`\mathfrak{N}\mathfrak{p} \equiv \tau \pmod{m}`. -/
 theorem mem_frobeniusPrimeSet_galEquivProd_symm_iff
     (hcop : ((NumberField.discr L).natAbs).Coprime m) {𝔭 : HeightOneSpectrum (𝓞 K)}
     (hm : (m : 𝓞 K) ∉ 𝔭.asIdeal)

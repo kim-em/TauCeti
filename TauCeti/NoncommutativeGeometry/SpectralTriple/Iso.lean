@@ -7,49 +7,66 @@ module
 
 public import TauCeti.NoncommutativeGeometry.SpectralTriple.Basic
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Conj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms of spectral triples
 
-An *isomorphism* of spectral triples `(A₁, H₁, D₁) → (A₂, H₂, D₂)` is a pair consisting of a unital
-`*`-algebra isomorphism `φ : A₁ ≃⋆ₐ[ℂ] A₂` and a unitary `U : H₁ ≃ₗᵢ[ℂ] H₂` such that
-`U π₁(a) U* = π₂(φ a)` for every `a` and `U D₁ U* = D₂` as partial operators; the last equation
-includes the equality of domains `U (Dom D₁) = Dom D₂`. For even triples the unitary must also
-carry the grading, `U γ₁ U* = γ₂`.
+An _isomorphism_ of spectral triples $`(A_1, H_1, D_1) \to (A_2, H_2, D_2)` is a pair consisting of
+a unital $`*`-algebra isomorphism $`\varphi`, a {name}`StarAlgEquiv` over $`\mathbb{C}` from $`A_1`
+to $`A_2` and a unitary $`U`, a {name}`LinearIsometryEquiv` over $`\mathbb{C}` from $`H_1` to $`H_2`
+such that $`U \pi_1(a) U^* = \pi_2(\varphi a)` for every $`a` and $`U D_1 U^* = D_2` as partial
+operators; the last equation includes the equality of domains
+$`U(\operatorname{Dom} D_1) = \operatorname{Dom} D_2`. For even triples the unitary must also carry
+the grading, $`U \gamma_1 U^* = \gamma_2`.
 
-A `*`-algebra isomorphism alone is never asked to intertwine the Dirac operators: the unitary,
-and with it the equality of transported domains, is part of the data. Equivalently, an
-isomorphism is a pair `(φ, U)` for which transporting `S₁` along `U` gives the pullback of `S₂`
-along `φ` (`SpectralTriple.Iso.conj_eq_comap`, `SpectralTriple.Iso.ofConjEqComap`); this
-packages the transport operations `SpectralTriple.conj` and `SpectralTriple.comap` as
-isomorphisms.
+A $`*`-algebra isomorphism alone is never asked to intertwine the Dirac operators: the unitary, and
+with it the equality of transported domains, is part of the data. Equivalently, an isomorphism is a
+pair $`(\varphi, U)` for which transporting $`S_1` along $`U` gives the pullback of $`S_2` along
+$`\varphi`
+({forward (full := TauCeti.SpectralTriple.Iso.conj_eq_comap)}`SpectralTriple.Iso.conj_eq_comap`,
+{forward (full := TauCeti.SpectralTriple.Iso.ofConjEqComap)}`SpectralTriple.Iso.ofConjEqComap`);
+this packages the transport operations
+{name (full := TauCeti.SpectralTriple.conj)}`SpectralTriple.conj` and
+{name (full := TauCeti.SpectralTriple.comap)}`SpectralTriple.comap` as isomorphisms.
 
 Isomorphisms form a groupoid: they have identities, inverses and composites satisfying the
 groupoid laws, and two isomorphisms with the same algebra map and the same unitary are equal; the
 automorphisms of a triple form a group. An isomorphism intertwines the bounded commutators
-`[D, π(a)]`, the domains and the actions of the Dirac operators, and preserves their spectra.
+$`[D, \pi(a)]`, the domains and the actions of the Dirac operators, and preserves their spectra.
 
 ## Main definitions & results
 
-* `TauCeti.SpectralTriple.Iso`: isomorphisms of spectral triples, with `refl`, `symm`, `trans`
-  and the groupoid laws; `Group (S.Iso S)` for the automorphisms.
-* `SpectralTriple.Iso.conj_eq_comap`, `SpectralTriple.Iso.ofConjEqComap`: isomorphisms as
-  coincidences of unitary transport and algebra pullback; `SpectralTriple.Iso.conjIso` and
-  `SpectralTriple.Iso.comapIso` are the isomorphisms given by transport and by pullback.
-* `SpectralTriple.Iso.conjStarAlgEquiv_commutator`: `U [D₁, π₁(a)] U* = [D₂, π₂(φ a)]`.
-* `SpectralTriple.Iso.mem_domain_iff`, `SpectralTriple.Iso.operator_apply_unitary`: transport of
-  domains and of the action of `D`.
-* `SpectralTriple.Iso.spectrum_operator`: isomorphic triples have the same Dirac spectrum.
-* `SpectralTriple.Iso.ofFiniteDimensional`: isomorphisms of finite-dimensional triples from
-  intertwining of bounded operators.
-* `TauCeti.EvenSpectralTriple.Iso`: the even version, carrying the grading, with the same
-  characterisation (`EvenSpectralTriple.Iso.conj_eq_comap`, `EvenSpectralTriple.Iso.ofConjEqComap`).
+* {forward}`TauCeti.SpectralTriple.Iso`: isomorphisms of spectral triples, with {name}`refl`,
+  {name}`symm`, {tactic}`trans` and the groupoid laws; a {name}`Group` instance on
+  {forward}`TauCeti.SpectralTriple.Iso` $`(S, S)` for the automorphisms.
+* {forward (full := TauCeti.SpectralTriple.Iso.conj_eq_comap)}`SpectralTriple.Iso.conj_eq_comap`,
+  {forward (full := TauCeti.SpectralTriple.Iso.ofConjEqComap)}`SpectralTriple.Iso.ofConjEqComap`:
+  isomorphisms as coincidences of unitary transport and algebra pullback;
+  {forward (full := TauCeti.SpectralTriple.Iso.conjIso)}`SpectralTriple.Iso.conjIso` and
+  {forward (full := TauCeti.SpectralTriple.Iso.comapIso)}`SpectralTriple.Iso.comapIso` are the
+  isomorphisms given by transport and by pullback.
+* {forward (full := TauCeti.SpectralTriple.Iso.conjStarAlgEquiv_commutator)}`SpectralTriple.Iso.conjStarAlgEquiv_commutator`:
+  $`U [D_1, \pi_1(a)] U^* = [D_2, \pi_2(\varphi a)]`.
+* {forward (full := TauCeti.SpectralTriple.Iso.mem_domain_iff)}`SpectralTriple.Iso.mem_domain_iff`,
+  {forward (full := TauCeti.SpectralTriple.Iso.operator_apply_unitary)}`SpectralTriple.Iso.operator_apply_unitary`:
+  transport of domains and of the action of $`D`.
+* {forward (full := TauCeti.SpectralTriple.Iso.spectrum_operator)}`SpectralTriple.Iso.spectrum_operator`:
+  isomorphic triples have the same Dirac spectrum.
+* {forward (full := TauCeti.SpectralTriple.Iso.ofFiniteDimensional)}`SpectralTriple.Iso.ofFiniteDimensional`:
+  isomorphisms of finite-dimensional triples from intertwining of bounded operators.
+* {forward}`TauCeti.EvenSpectralTriple.Iso`: the even version, carrying the grading, with the same
+  characterisation
+  ({forward (full := TauCeti.EvenSpectralTriple.Iso.conj_eq_comap)}`EvenSpectralTriple.Iso.conj_eq_comap`,
+  {forward (full := TauCeti.EvenSpectralTriple.Iso.ofConjEqComap)}`EvenSpectralTriple.Iso.ofConjEqComap`).
 
 ## References
 
-* A. Connes, *On the spectral characterization of manifolds*, J. Noncommut. Geom. 7 (2013),
+* A. Connes, _On the spectral characterization of manifolds_, J. Noncommut. Geom. 7 (2013),
   §2 and Appendix 1.
-* J. M. Gracia-Bondía, J. C. Várilly, H. Figueroa, *Elements of Noncommutative Geometry*,
+* J. M. Gracia-Bondía, J. C. Várilly, H. Figueroa, _Elements of Noncommutative Geometry_,
   Birkhäuser (2001), Chapter 10.
 -/
 
@@ -68,18 +85,20 @@ variable {H₁ H₂ H₃ H₄ : Type*} [NormedAddCommGroup H₁] [InnerProductSp
 
 namespace SpectralTriple
 
-/-- An **isomorphism of spectral triples** `S₁ → S₂`: a unital `*`-algebra isomorphism
-`φ : A₁ ≃⋆ₐ[ℂ] A₂` and a unitary `U : H₁ ≃ₗᵢ[ℂ] H₂` with `U π₁(a) U* = π₂(φ a)` for every `a` and
-`U D₁ U* = D₂` as partial operators, so in particular `U (Dom D₁) = Dom D₂`. -/
+/-- An *isomorphism of spectral triples* $`S_1 \to S_2`: a unital $`*`-algebra isomorphism
+$`\varphi`, a {name}`StarAlgEquiv` over $`\mathbb{C}` from $`A_1` to $`A_2` and a unitary $`U`, a
+{name}`LinearIsometryEquiv` over $`\mathbb{C}` from $`H_1` to $`H_2` with
+$`U \pi_1(a) U^* = \pi_2(\varphi a)` for every $`a` and $`U D_1 U^* = D_2` as partial operators, so
+in particular $`U(\operatorname{Dom} D_1) = \operatorname{Dom} D_2`. -/
 @[ext]
 structure Iso (S₁ : SpectralTriple A₁ H₁) (S₂ : SpectralTriple A₂ H₂) where
-  /-- The `*`-algebra isomorphism `φ` of an isomorphism of spectral triples. -/
+  /-- The $`*`-algebra isomorphism $`\varphi` of an isomorphism of spectral triples. -/
   starAlgEquiv : A₁ ≃⋆ₐ[ℂ] A₂
-  /-- The unitary `U` of an isomorphism of spectral triples. -/
+  /-- The unitary $`U` of an isomorphism of spectral triples. -/
   unitary : H₁ ≃ₗᵢ[ℂ] H₂
-  /-- The unitary intertwines the representations: `U π₁(a) U* = π₂(φ a)`. -/
+  /-- The unitary intertwines the representations: $`U \pi_1(a) U^* = \pi_2(\varphi a)`. -/
   conjStarAlgEquiv_rep (a : A₁) : unitary.conjStarAlgEquiv (S₁.rep a) = S₂.rep (starAlgEquiv a)
-  /-- The unitary intertwines the Dirac operators, domains included: `U D₁ U* = D₂`. -/
+  /-- The unitary intertwines the Dirac operators, domains included: $`U D_1 U^* = D_2`. -/
   conj_operator : S₁.operator.conj ((unitary : H₁ ≃L[ℂ] H₂) : H₁ ≃ₗ[ℂ] H₂) = S₂.operator
 
 namespace Iso
@@ -91,8 +110,8 @@ variable {S₁ : SpectralTriple A₁ H₁} {S₂ : SpectralTriple A₂ H₂} {S�
 
 /-! ### Isomorphisms as coincidences of transport and pullback -/
 
-/-- An isomorphism `(φ, U) : S₁ → S₂` says exactly that transporting `S₁` along `U` gives the
-pullback of `S₂` along `φ`. -/
+/-- An isomorphism $`(\varphi, U) : S_1 \to S_2` says exactly that transporting {lean}`S₁` along
+$`U` gives the pullback of {lean}`S₂` along $`\varphi`. -/
 theorem conj_eq_comap (e : S₁.Iso S₂) :
     S₁.conj e.unitary = S₂.comap e.starAlgEquiv.toStarAlgHom := by
   ext1
@@ -100,8 +119,9 @@ theorem conj_eq_comap (e : S₁.Iso S₂) :
     simp
   · simpa using e.conj_operator
 
-/-- The isomorphism of spectral triples given by a `*`-algebra isomorphism `φ` and a unitary `U`
-for which transporting `S₁` along `U` gives the pullback of `S₂` along `φ`. -/
+/-- The isomorphism of spectral triples given by a $`*`-algebra isomorphism {lean}`φ` and a unitary
+{lean}`U` for which transporting {lean}`S₁` along {lean}`U` gives the pullback of {lean}`S₂` along
+{lean}`φ`. -/
 def ofConjEqComap (φ : A₁ ≃⋆ₐ[ℂ] A₂) (U : H₁ ≃ₗᵢ[ℂ] H₂)
     (h : S₁.conj U = S₂.comap φ.toStarAlgHom) : S₁.Iso S₂ where
   starAlgEquiv := φ
@@ -119,7 +139,7 @@ theorem ofConjEqComap_unitary (φ : A₁ ≃⋆ₐ[ℂ] A₂) (U : H₁ ≃ₗ�
     (h : S₁.conj U = S₂.comap φ.toStarAlgHom) : (ofConjEqComap φ U h).unitary = U := by rfl
 
 /-- Two spectral triples are isomorphic exactly when some unitary transport of the first is the
-pullback of the second along some `*`-algebra isomorphism. -/
+pullback of the second along some $`*`-algebra isomorphism. -/
 theorem nonempty_iff_exists_conj_eq_comap :
     Nonempty (S₁.Iso S₂) ↔
       ∃ (φ : A₁ ≃⋆ₐ[ℂ] A₂) (U : H₁ ≃ₗᵢ[ℂ] H₂), S₁.conj U = S₂.comap φ.toStarAlgHom :=
@@ -128,21 +148,21 @@ theorem nonempty_iff_exists_conj_eq_comap :
 
 /-! ### Transport of the representation, the domain and the Dirac operator -/
 
-/-- Pointwise form of `conjStarAlgEquiv_rep`: `U (π₁(a) x) = π₂(φ a) (U x)`. -/
+/-- Pointwise form of {name}`conjStarAlgEquiv_rep`: $`U (\pi_1(a) x) = \pi_2(\varphi a) (U x)`. -/
 theorem unitary_rep_apply (e : S₁.Iso S₂) (a : A₁) (x : H₁) :
     e.unitary (S₁.rep a x) = S₂.rep (e.starAlgEquiv a) (e.unitary x) := by
   rw [← e.conjStarAlgEquiv_rep, LinearIsometryEquiv.conjStarAlgEquiv_apply_apply,
     LinearIsometryEquiv.symm_apply_apply]
 
-/-- The unitary of an isomorphism maps the domain of `D₁` onto the domain of `D₂`. -/
+/-- The unitary of an isomorphism maps the domain of $`D_1` onto the domain of $`D_2`. -/
 @[simp]
 theorem mem_domain_iff (e : S₁.Iso S₂) {x : H₁} :
     e.unitary x ∈ S₂.operator.domain ↔ x ∈ S₁.operator.domain := by
   rw [← e.conj_operator, LinearPMap.mem_conj_domain_iff]
   simp
 
-/-- The unitary of an isomorphism intertwines the Dirac operators: `D₂ (U x) = U (D₁ x)` for
-`x` in the domain of `D₁`. -/
+/-- The unitary of an isomorphism intertwines the Dirac operators: $`D_2(U(x)) = U(D_1(x))` for
+{lean}`x` in the domain of $`D_1`. -/
 theorem operator_apply_unitary (e : S₁.Iso S₂) (x : S₁.operator.domain) :
     S₂.operator ⟨e.unitary x, e.mem_domain_iff.2 x.property⟩ = e.unitary (S₁.operator x) := by
   -- Generalize `D₂` to rewrite it as the conjugate `U D₁ U*` of `D₁`.
@@ -153,13 +173,15 @@ theorem operator_apply_unitary (e : S₁.Iso S₂) (x : S₁.operator.domain) :
   rintro _ rfl hx
   exact LinearPMap.conj_apply_map x
 
-/-- An isomorphism intertwines the bounded commutators: `U [D₁, π₁(a)] U* = [D₂, π₂(φ a)]`. -/
+/-- An isomorphism intertwines the bounded commutators:
+$`U [D_1, \pi_1(a)] U^* = [D_2, \pi_2(\varphi a)]`. -/
 @[simp]
 theorem conjStarAlgEquiv_commutator (e : S₁.Iso S₂) (a : A₁) :
     e.unitary.conjStarAlgEquiv (S₁.commutator a) = S₂.commutator (e.starAlgEquiv a) := by
   rw [← conj_commutator, e.conj_eq_comap, comap_commutator, StarAlgEquiv.toStarAlgHom_apply]
 
-/-- Pointwise form of `conjStarAlgEquiv_commutator`: `U ([D₁, π₁(a)] x) = [D₂, π₂(φ a)] (U x)`. -/
+/-- Pointwise form of {name}`conjStarAlgEquiv_commutator`:
+$`U ([D_1, \pi_1(a)] x) = [D_2, \pi_2(\varphi a)] (U x)`. -/
 theorem unitary_commutator_apply (e : S₁.Iso S₂) (a : A₁) (x : H₁) :
     e.unitary (S₁.commutator a x) = S₂.commutator (e.starAlgEquiv a) (e.unitary x) := by
   rw [← e.conjStarAlgEquiv_commutator, LinearIsometryEquiv.conjStarAlgEquiv_apply_apply,
@@ -265,8 +287,8 @@ theorem symm_trans (e : S₁.Iso S₂) (f : S₂.Iso S₃) : (e.trans f).symm = 
 
 /-! ### Transport and pullback as isomorphisms -/
 
-/-- Transporting a spectral triple along a unitary `U` gives an isomorphic triple, with
-`*`-algebra isomorphism the identity and unitary `U`. -/
+/-- Transporting a spectral triple along a unitary {lean}`U` gives an isomorphic triple, with
+$`*`-algebra isomorphism the identity and unitary {lean}`U`. -/
 def conjIso (S : SpectralTriple A₁ H₁) (U : H₁ ≃ₗᵢ[ℂ] H₂) : S.Iso (S.conj U) where
   starAlgEquiv := StarAlgEquiv.refl ℂ A₁
   unitary := U
@@ -281,8 +303,8 @@ theorem conjIso_starAlgEquiv (S : SpectralTriple A₁ H₁) (U : H₁ ≃ₗᵢ[
 theorem conjIso_unitary (S : SpectralTriple A₁ H₁) (U : H₁ ≃ₗᵢ[ℂ] H₂) :
     (conjIso S U).unitary = U := by rfl
 
-/-- Pulling a spectral triple back along a `*`-algebra isomorphism `φ` gives an isomorphic triple,
-with `*`-algebra isomorphism `φ` and unitary the identity. -/
+/-- Pulling a spectral triple back along a $`*`-algebra isomorphism {lean}`φ` gives an isomorphic
+triple, with $`*`-algebra isomorphism {lean}`φ` and unitary the identity. -/
 def comapIso (S : SpectralTriple A₂ H₁) (φ : A₁ ≃⋆ₐ[ℂ] A₂) : (S.comap φ.toStarAlgHom).Iso S where
   starAlgEquiv := φ
   unitary := LinearIsometryEquiv.refl ℂ H₁
@@ -301,8 +323,9 @@ theorem comapIso_unitary (S : SpectralTriple A₂ H₁) (φ : A₁ ≃⋆ₐ[ℂ
 
 /-! ### The automorphism group -/
 
-/-- The automorphisms of a spectral triple form a group, with multiplication `e * f = f.trans e`
-(first `f`, then `e`), as for `LinearIsometryEquiv`. -/
+/-- The automorphisms of a spectral triple form a group, with multiplication
+{lean}`∀ e f : S.Iso S, e * f = f.trans e` (first $`f`, then $`e`), as for
+{name}`LinearIsometryEquiv`. -/
 instance (S : SpectralTriple A₁ H₁) : Group (S.Iso S) where
   mul e f := f.trans e
   mul_assoc _ _ _ := (trans_assoc _ _ _).symm
@@ -341,8 +364,9 @@ theorem inv_unitary {S : SpectralTriple A₁ H₁} (e : S.Iso S) : e⁻¹.unitar
 
 /-! ### Finite-dimensional spectral triples -/
 
-/-- Two finite-dimensional spectral triples `(π₁, D₁)` and `(π₂, D₂)` are isomorphic through
-`(φ, U)` as soon as `U π₁(a) U* = π₂(φ a)` for every `a` and `U D₁ U* = D₂`. -/
+/-- Two finite-dimensional spectral triples $`(\pi_1, D_1)` and $`(\pi_2, D_2)` are isomorphic
+through $`(\varphi, U)` as soon as $`U \pi_1(a) U^* = \pi_2(\varphi a)` for every $`a` and
+$`U D_1 U^* = D_2`. -/
 def ofFiniteDimensional [FiniteDimensional ℂ H₁] [FiniteDimensional ℂ H₂]
     {π₁ : A₁ →⋆ₐ[ℂ] H₁ →L[ℂ] H₁} {π₂ : A₂ →⋆ₐ[ℂ] H₂ →L[ℂ] H₂} {D₁ : H₁ →L[ℂ] H₁}
     {D₂ : H₂ →L[ℂ] H₂} (hD₁ : IsSelfAdjoint D₁) (hD₂ : IsSelfAdjoint D₂) (φ : A₁ ≃⋆ₐ[ℂ] A₂)
@@ -383,12 +407,12 @@ end SpectralTriple
 
 namespace EvenSpectralTriple
 
-/-- An **isomorphism of even spectral triples** `S₁ → S₂`: an isomorphism `(φ, U)` of the
-underlying spectral triples whose unitary also carries the grading, `U γ₁ U* = γ₂`. -/
+/-- An *isomorphism of even spectral triples* $`S_1 \to S_2`: an isomorphism $`(\varphi, U)` of the
+underlying spectral triples whose unitary also carries the grading, $`U \gamma_1 U^* = \gamma_2`. -/
 @[ext]
 structure Iso (S₁ : EvenSpectralTriple A₁ H₁) (S₂ : EvenSpectralTriple A₂ H₂) extends
     S₁.toSpectralTriple.Iso S₂.toSpectralTriple where
-  /-- The unitary intertwines the gradings: `U γ₁ U* = γ₂`. -/
+  /-- The unitary intertwines the gradings: $`U \gamma_1 U^* = \gamma_2`. -/
   conjStarAlgEquiv_grading : unitary.conjStarAlgEquiv S₁.grading = S₂.grading
 
 namespace Iso
@@ -405,9 +429,9 @@ theorem toIso_injective :
   rintro ⟨e, _⟩ ⟨f, _⟩ rfl
   rfl
 
-/-- Transporting `S₁` along the unitary of an isomorphism of even spectral triples gives the
-pullback of `S₂` along its `*`-algebra isomorphism; `ofConjEqComap` is the converse, so an
-isomorphism is exactly a pair `(φ, U)` for which transport and pullback agree. -/
+/-- Transporting {lean}`S₁` along the unitary of an isomorphism of even spectral triples gives the
+pullback of {lean}`S₂` along its $`*`-algebra isomorphism; {forward}`ofConjEqComap` is the converse,
+so an isomorphism is exactly a pair $`(\varphi, U)` for which transport and pullback agree. -/
 theorem conj_eq_comap (e : S₁.Iso S₂) :
     S₁.conj e.unitary = S₂.comap e.starAlgEquiv.toStarAlgHom := by
   ext1
@@ -415,8 +439,9 @@ theorem conj_eq_comap (e : S₁.Iso S₂) :
   · rw [conj_toSpectralTriple, comap_toSpectralTriple, e.toIso.conj_eq_comap]
   · rw [conj_grading, comap_grading, e.conjStarAlgEquiv_grading]
 
-/-- The isomorphism of even spectral triples given by a `*`-algebra isomorphism `φ` and a unitary
-`U` for which transporting `S₁` along `U` gives the pullback of `S₂` along `φ`. -/
+/-- The isomorphism of even spectral triples given by a $`*`-algebra isomorphism {lean}`φ` and a
+unitary {lean}`U` for which transporting {lean}`S₁` along {lean}`U` gives the pullback of {lean}`S₂`
+along {lean}`φ`. -/
 def ofConjEqComap (φ : A₁ ≃⋆ₐ[ℂ] A₂) (U : H₁ ≃ₗᵢ[ℂ] H₂)
     (h : S₁.conj U = S₂.comap φ.toStarAlgHom) : S₁.Iso S₂ where
   toIso := SpectralTriple.Iso.ofConjEqComap φ U <| by
@@ -432,14 +457,14 @@ theorem ofConjEqComap_unitary (φ : A₁ ≃⋆ₐ[ℂ] A₂) (U : H₁ ≃ₗ�
     (h : S₁.conj U = S₂.comap φ.toStarAlgHom) : (ofConjEqComap φ U h).unitary = U := by rfl
 
 /-- Two even spectral triples are isomorphic exactly when some unitary transport of the first is
-the pullback of the second along some `*`-algebra isomorphism. -/
+the pullback of the second along some $`*`-algebra isomorphism. -/
 theorem nonempty_iff_exists_conj_eq_comap :
     Nonempty (S₁.Iso S₂) ↔
       ∃ (φ : A₁ ≃⋆ₐ[ℂ] A₂) (U : H₁ ≃ₗᵢ[ℂ] H₂), S₁.conj U = S₂.comap φ.toStarAlgHom :=
   ⟨fun ⟨e⟩ ↦ ⟨e.starAlgEquiv, e.unitary, e.conj_eq_comap⟩,
     fun ⟨φ, U, h⟩ ↦ ⟨ofConjEqComap φ U h⟩⟩
 
-/-- Pointwise form of `conjStarAlgEquiv_grading`: `U (γ₁ x) = γ₂ (U x)`. -/
+/-- Pointwise form of {name}`conjStarAlgEquiv_grading`: $`U(\gamma_1(x)) = \gamma_2(U(x))`. -/
 theorem unitary_grading_apply (e : S₁.Iso S₂) (x : H₁) :
     e.unitary (S₁.grading x) = S₂.grading (e.unitary x) := by
   rw [← e.conjStarAlgEquiv_grading, LinearIsometryEquiv.conjStarAlgEquiv_apply_apply,
@@ -506,8 +531,8 @@ theorem symm_trans_self (e : S₁.Iso S₂) : e.symm.trans e = refl S₂ :=
 theorem symm_trans (e : S₁.Iso S₂) (f : S₂.Iso S₃) : (e.trans f).symm = f.symm.trans e.symm :=
   toIso_injective <| by simp [SpectralTriple.Iso.symm_trans]
 
-/-- Transporting an even spectral triple along a unitary `U` gives an isomorphic even triple, with
-`*`-algebra isomorphism the identity and unitary `U`. -/
+/-- Transporting an even spectral triple along a unitary {lean}`U` gives an isomorphic even triple,
+with $`*`-algebra isomorphism the identity and unitary {lean}`U`. -/
 def conjIso (S : EvenSpectralTriple A₁ H₁) (U : H₁ ≃ₗᵢ[ℂ] H₂) : S.Iso (S.conj U) where
   starAlgEquiv := StarAlgEquiv.refl ℂ A₁
   unitary := U
@@ -523,8 +548,8 @@ theorem conjIso_starAlgEquiv (S : EvenSpectralTriple A₁ H₁) (U : H₁ ≃ₗ
 theorem conjIso_unitary (S : EvenSpectralTriple A₁ H₁) (U : H₁ ≃ₗᵢ[ℂ] H₂) :
     (conjIso S U).unitary = U := by rfl
 
-/-- Pulling an even spectral triple back along a `*`-algebra isomorphism `φ` gives an isomorphic
-even triple, with `*`-algebra isomorphism `φ` and unitary the identity. -/
+/-- Pulling an even spectral triple back along a $`*`-algebra isomorphism {lean}`φ` gives an
+isomorphic even triple, with $`*`-algebra isomorphism {lean}`φ` and unitary the identity. -/
 def comapIso (S : EvenSpectralTriple A₂ H₁) (φ : A₁ ≃⋆ₐ[ℂ] A₂) :
     (S.comap φ.toStarAlgHom).Iso S where
   starAlgEquiv := φ
@@ -543,7 +568,7 @@ theorem comapIso_unitary (S : EvenSpectralTriple A₂ H₁) (φ : A₁ ≃⋆ₐ
     (comapIso S φ).unitary = LinearIsometryEquiv.refl ℂ H₁ := by rfl
 
 /-- The automorphisms of an even spectral triple form a group, with multiplication
-`e * f = f.trans e`. -/
+{lean}`∀ e f : S.Iso S, e * f = f.trans e`. -/
 instance (S : EvenSpectralTriple A₁ H₁) : Group (S.Iso S) where
   mul e f := f.trans e
   mul_assoc _ _ _ := (trans_assoc _ _ _).symm

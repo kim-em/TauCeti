@@ -8,55 +8,62 @@ module
 public import TauCeti.NoncommutativeGeometry.UniversalDifferential.Complex
 public import Mathlib.Algebra.DirectSum.Algebra
 public import Mathlib.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded algebra of universal forms and the graded Leibniz rule
 
-The universal forms `Ωⁿ = A⁺ ⊗ A^⊗n` of `TauCeti.UniversalForms` carry Connes' product, under
-which the tensor word `x ⊗ a₁ ⊗ ⋯ ⊗ aₙ` is the product `x da₁ ⋯ daₙ`. Splitting off the last
-letter identifies `Ωⁿ⁺¹` with `Ωⁿ ⊗ A` (`TauCeti.UniversalForms.snocEquiv`), the word `ω ⊗ b`
-standing for `ω db`. The product is determined by three rules:
+The universal forms $`\Omega^n = A^+ \otimes A^{\otimes n}` of {name}`TauCeti.UniversalForms` carry
+Connes' product, under which the tensor word $`x \otimes a_1 \otimes \cdots \otimes a_n` is the
+product $`x da_1 \cdots da_n`. Splitting off the last letter identifies $`\Omega^{n+1}` with
+$`\Omega^n \otimes A` ({forward}`TauCeti.UniversalForms.snocEquiv`), the word $`\omega \otimes b`
+standing for $`\omega db`. The product is determined by three rules:
 
-* zero-forms multiply as elements of `A⁺`;
-* `(ω da) y = ω d(ay) - (ω a) dy`, which is the Leibniz rule `d(a)y = d(ay) - a dy`;
-* `ω (η db) = (ω η) db`.
+* zero-forms multiply as elements of $`A^+`;
+* $`(\omega da) y = \omega d(ay) - (\omega a) dy`, which is the Leibniz rule
+  $`d(a)y = d(ay) - a dy`;
+* $`\omega (\eta db) = (\omega \eta) db`.
 
-The first two give the right action of `A⁺` on `Ωⁿ`, by recursion on `n`; the third then defines
-the product `Ωⁿ × Ωᵐ → Ωⁿ⁺ᵐ` by recursion on `m`. This product is associative and unital, so the
-universal forms are a graded algebra, and `⨁ n, Ωⁿ` is a ring and a `k`-algebra. The differential of
-`TauCeti.UniversalForms.d` satisfies the graded Leibniz rule
-`d(ωη) = dω η + (-1)ⁿ ω dη` for `ω ∈ Ωⁿ`. Left multiplication by a zero-form multiplies the
-coefficient of a word, and appending a letter is right multiplication by its differential, so
-every word `x da₁ ⋯ daₙ` is the product of `x` with the differentials `daᵢ`.
+The first two give the right action of $`A^+` on $`\Omega^n`, by recursion on $`n`; the third then
+defines the product $`\Omega^n \times \Omega^m \to \Omega^{n+m}` by recursion on $`m`. This product
+is associative and unital, so the universal forms are a graded algebra, and $`\bigoplus n, \Omega^n`
+is a ring and a $`k`-algebra. The differential of {name}`TauCeti.UniversalForms.d` satisfies the
+graded Leibniz rule $`d(\omega\eta) = d\omega \eta + (-1)^n \omega d\eta` for
+$`\omega \in \Omega^n`. Left multiplication by a zero-form multiplies the coefficient of a word, and
+appending a letter is right multiplication by its differential, so every word $`x da_1 \cdots da_n`
+is the product of $`x` with the differentials $`da_i`.
 
-The forced unitization is retained even when `A` has a unit, so the degree-zero part is always
-`A⁺`, and nonunital algebra homomorphisms induce maps of graded algebras.
+The forced unitization is retained even when $`A` has a unit, so the degree-zero part is always
+$`A^+`, and nonunital algebra homomorphisms induce maps of graded algebras.
 
 ## Main definitions
 
-* `TauCeti.UniversalForms.cast`: reindexing universal forms along an equality of degrees.
-* `TauCeti.UniversalForms.snocEquiv`, `TauCeti.UniversalForms.snoc`: `Ωⁿ ⊗ A ≃ Ωⁿ⁺¹`,
-  `ω ⊗ b ↦ ω db`.
-* `TauCeti.UniversalForms.mul`: the product `Ωⁿ × Ωᵐ → Ωⁿ⁺ᵐ`.
-* `TauCeti.UniversalForms.gMonoid`, `TauCeti.UniversalForms.gRing`,
-  `TauCeti.UniversalForms.gAlgebra`: the graded algebra structure.
+* {forward}`TauCeti.UniversalForms.cast`: reindexing universal forms along an equality of degrees.
+* {forward}`TauCeti.UniversalForms.snocEquiv`, {forward}`TauCeti.UniversalForms.snoc`:
+  $`\Omega^n \otimes A \simeq \Omega^{n+1}`, $`\omega \otimes b \mapsto \omega db`.
+* {forward}`TauCeti.UniversalForms.mul`: the product $`\Omega^n \times \Omega^m \to \Omega^{n+m}`.
+* {forward}`TauCeti.UniversalForms.gMonoid`, {forward}`TauCeti.UniversalForms.gRing`,
+  {forward}`TauCeti.UniversalForms.gAlgebra`: the graded algebra structure.
 
 ## Main results
 
-* `TauCeti.UniversalForms.mul_snoc`, `TauCeti.UniversalForms.snoc_mul_word`,
-  `TauCeti.UniversalForms.zeroEquiv_mul`: the defining rules of the product.
-* `TauCeti.UniversalForms.mul_assoc`, `TauCeti.UniversalForms.one_mul`,
-  `TauCeti.UniversalForms.mul_one`: associativity and the unit laws.
-* `TauCeti.UniversalForms.map_mul`: nonunital algebra homomorphisms preserve the product.
-* `TauCeti.UniversalForms.d_mul`: the graded Leibniz rule.
-* `TauCeti.UniversalForms.cast_word_mul`, `TauCeti.UniversalForms.mul_d_word`: the tensor-word
-  relations `y (x da₁ ⋯ daₙ) = (yx) da₁ ⋯ daₙ` and `ω d(b) = ω db`.
+* {forward}`TauCeti.UniversalForms.mul_snoc`, {forward}`TauCeti.UniversalForms.snoc_mul_word`,
+  {forward}`TauCeti.UniversalForms.zeroEquiv_mul`: the defining rules of the product.
+* {forward}`TauCeti.UniversalForms.mul_assoc`, {forward}`TauCeti.UniversalForms.one_mul`,
+  {forward}`TauCeti.UniversalForms.mul_one`: associativity and the unit laws.
+* {forward}`TauCeti.UniversalForms.map_mul`: nonunital algebra homomorphisms preserve the product.
+* {forward}`TauCeti.UniversalForms.d_mul`: the graded Leibniz rule.
+* {forward}`TauCeti.UniversalForms.cast_word_mul`, {forward}`TauCeti.UniversalForms.mul_d_word`: the
+  tensor-word relations $`y (x da_1 \cdots da_n) = (yx) da_1 \cdots da_n` and
+  $`\omega d(b) = \omega db`.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1, Proposition 3, p. 190.
-* J. Cuntz and D. Quillen, *Algebra extensions and nonsingularity*, J. Amer. Math. Soc. 8 (1995),
-  §1, for the product on `Ω A = A⁺ ⊗ A^⊗n` given by `d(a)b = d(ab) - a db`.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1, Proposition 3, p. 190.
+* J. Cuntz and D. Quillen, _Algebra extensions and nonsingularity_, J. Amer. Math. Soc. 8 (1995),
+  §1, for the product on $`\Omega A = A^+ \otimes A^{\otimes n}` given by $`d(a)b = d(ab) - a db`.
 -/
 
 public section
@@ -113,18 +120,18 @@ theorem of_cast {n m : ℕ} (h : n = m) (ω : UniversalForms k A n) :
   subst h
   rw [cast_refl]
 
-/-- Splitting off the last letter identifies `Ωⁿ ⊗ A` with `Ωⁿ⁺¹`; the word `ω ⊗ b` stands
-for `ω db`. -/
+/-- Splitting off the last letter identifies $`\Omega^n \otimes A` with $`\Omega^{n+1}`; the word
+$`\omega \otimes b` stands for $`\omega db`. -/
 def snocEquiv (n : ℕ) : UniversalForms k A n ⊗[k] A ≃ₗ[k] UniversalForms k A (n + 1) :=
   (TensorProduct.assoc k _ _ _).trans <| TensorProduct.congr (LinearEquiv.refl k _) <|
     (TensorProduct.congr (LinearEquiv.refl k _) (TauCeti.TensorPower.oneEquiv k A).symm).trans
       TensorPower.mulEquiv
 
-/-- Append the differential `db` of a letter to a form `ω`, giving `ω db`. -/
+/-- Append the differential $`db` of a letter to a form $`\omega`, giving $`\omega db`. -/
 def snoc (n : ℕ) : UniversalForms k A n →ₗ[k] A →ₗ[k] UniversalForms k A (n + 1) :=
   (TensorProduct.mk k _ A).compr₂ (snocEquiv k A n).toLinearMap
 
-/-- The splitting equivalence sends `ω ⊗ b` to `ω db`. -/
+/-- The splitting equivalence sends $`\omega \otimes b` to $`\omega db`. -/
 @[simp]
 theorem snocEquiv_tmul {n : ℕ} (ω : UniversalForms k A n) (b : A) :
     snocEquiv k A n (ω ⊗ₜ b) = snoc k A n ω b := (rfl)
@@ -138,7 +145,7 @@ theorem snoc_word {n : ℕ} (x : Unitization k A) (a : Fin n → A) (b : A) :
     TensorProduct.congr_tmul, LinearEquiv.refl_apply, TauCeti.TensorPower.oneEquiv_symm_apply,
     ← TensorPower.gMul_def, TensorPower.tprod_mul_tprod, Fin.append_right_eq_snoc]
 
-/-- Every form of positive degree is a sum of forms `ω db`. -/
+/-- Every form of positive degree is a sum of forms $`\omega db`. -/
 @[elab_as_elim]
 theorem induction_snoc {n : ℕ} {P : UniversalForms k A (n + 1) → Prop}
     (ω : UniversalForms k A (n + 1)) (hsnoc : ∀ η b, P (snoc k A n η b))
@@ -148,7 +155,7 @@ theorem induction_snoc {n : ℕ} {P : UniversalForms k A (n + 1) → Prop}
   | tmul η b => exact hsnoc η b
   | add s t hs ht => simpa only [map_add] using hadd _ _ hs ht
 
-/-- Linear maps out of forms of positive degree agree when they agree on every `ω db`. -/
+/-- Linear maps out of forms of positive degree agree when they agree on every $`\omega db`. -/
 theorem ext_snoc {M : Type*} [AddCommMonoid M] [Module k M] {n : ℕ}
     {f g : UniversalForms k A (n + 1) →ₗ[k] M}
     (h : ∀ ω b, f (snoc k A n ω b) = g (snoc k A n ω b)) : f = g := by
@@ -163,7 +170,7 @@ theorem cast_snoc {n m : ℕ} (h : n + 1 = m + 1) (ω : UniversalForms k A n) (b
   obtain rfl := Nat.succ_injective h
   simp
 
-/-- The differential commutes with appending a letter: `d(ω db) = dω db`. -/
+/-- The differential commutes with appending a letter: $`d(\omega db) = d\omega db`. -/
 @[simp]
 theorem d_snoc {n : ℕ} (ω : UniversalForms k A n) (b : A) :
     d k A (n + 1) (snoc k A n ω b) = snoc k A (n + 1) (d k A n ω) b := by
@@ -171,7 +178,7 @@ theorem d_snoc {n : ℕ} (ω : UniversalForms k A n) (b : A) :
   | hword x a => simp [Fin.cons_snoc_eq_snoc_cons]
   | hadd ω η hω hη => simp only [map_add, LinearMap.add_apply, hω, hη]
 
-/-- The differential of a zero-form `x` is `1 dx`. -/
+/-- The differential of a zero-form {lean}`x` is $`1 dx`. -/
 theorem d_zeroEquiv_symm (x : Unitization k A) :
     d k A 0 ((zeroEquiv k A).symm x) = snoc k A 0 ((zeroEquiv k A).symm 1) x.snd := by
   rw [zeroEquiv_symm_apply, zeroEquiv_symm_apply, d_word, snoc_word]
@@ -183,11 +190,11 @@ theorem d_zeroEquiv_symm (x : Unitization k A) :
 instance gOne : GradedMonoid.GOne (UniversalForms k A) where
   one := word k A 1 Fin.elim0
 
-/-- The graded unit is the empty word with coefficient `1`. -/
+/-- The graded unit is the empty word with coefficient $`1`. -/
 theorem gOne_def : (GradedMonoid.GOne.one : UniversalForms k A 0) = word k A 1 Fin.elim0 := (rfl)
 
 variable {k A} in
-/-- The unit of `⨁ n, Ωⁿ` is the empty word with coefficient `1`. -/
+/-- The unit of $`\bigoplus n, \Omega^n` is the empty word with coefficient $`1`. -/
 theorem one_def : (1 : ⨁ n, UniversalForms k A n) = DirectSum.of _ 0 (word k A 1 Fin.elim0) := by
   rw [DirectSum.one_def, gOne_def]
 
@@ -195,8 +202,8 @@ theorem one_def : (1 : ⨁ n, UniversalForms k A n) = DirectSum.of _ 0 (word k A
 
 variable [IsScalarTower k A A] [SMulCommClass k A A]
 
-/-- Right multiplication by a letter `b ∈ A`, by recursion on the degree:
-`x b` in degree zero and `(ω da) b = ω d(ab) - (ω a) db`. -/
+/-- Right multiplication by a letter $`b \in A`, by recursion on the degree:
+$`x b` in degree zero and $`(\omega da) b = \omega d(ab) - (\omega a) db`. -/
 private def rightMul : (n : ℕ) → A →ₗ[k] Module.End k (UniversalForms k A n)
   | 0 => (zeroEquiv k A).symm.conj.toLinearMap ∘ₗ (LinearMap.mul k (Unitization k A)).flip ∘ₗ
       Unitization.inrHom k k A
@@ -266,7 +273,7 @@ private theorem d_rightMul (n : ℕ) (b : A) (ω : UniversalForms k A n) :
       simp only [map_add, LinearMap.add_apply, hω, hη, smul_add]
       abel
 
-/-- Right multiplication by a zero-form `y = (r, b) ∈ A⁺`, that is `r ω + ω b`. -/
+/-- Right multiplication by a zero-form $`y = (r, b) \in A^+`, that is $`r \omega + \omega b`. -/
 private def rightMulUnitization (n : ℕ) :
     Unitization k A →ₗ[k] Module.End k (UniversalForms k A n) :=
   (Unitization.fstHom k A).toLinearMap.smulRight LinearMap.id +
@@ -279,8 +286,9 @@ private theorem rightMulUnitization_apply (n : ℕ) (y : Unitization k A)
 
 /-! ### The product -/
 
-/-- Connes' product of universal forms `Ωⁿ × Ωᵐ → Ωⁿ⁺ᵐ`, by recursion on `m`: right
-multiplication by `A⁺` in degree zero, and `ω (η db) = (ω η) db`. -/
+/-- Connes' product of universal forms $`\Omega^n \times \Omega^m \to \Omega^{n+m}`, by recursion on
+{lean}`m`: right multiplication by $`A^+` in degree zero, and
+$`\omega (\eta db) = (\omega \eta) db`. -/
 def mul (n : ℕ) : (m : ℕ) →
     UniversalForms k A n →ₗ[k] UniversalForms k A m →ₗ[k] UniversalForms k A (n + m)
   | 0 => (rightMulUnitization k A n ∘ₗ (zeroEquiv k A).toLinearMap).flip
@@ -292,7 +300,7 @@ private theorem mul_zeroEquiv_symm {n : ℕ} (ω : UniversalForms k A n) (y : Un
     mul k A n 0 ω ((zeroEquiv k A).symm y) = y.fst • ω + rightMul k A n y.snd ω := by
   simp [mul, rightMulUnitization_apply]
 
-/-- Multiplying by a form ending in a differential: `ω (η db) = (ω η) db`. -/
+/-- Multiplying by a form ending in a differential: $`\omega (\eta db) = (\omega \eta) db`. -/
 @[simp]
 theorem mul_snoc {n m : ℕ} (ω : UniversalForms k A n) (η : UniversalForms k A m) (b : A) :
     mul k A n (m + 1) ω (snoc k A m η b) = snoc k A (n + m) (mul k A n m ω η) b := by
@@ -301,7 +309,7 @@ theorem mul_snoc {n m : ℕ} (ω : UniversalForms k A n) (η : UniversalForms k 
   simp only [snocEquiv_tmul]
 
 /-- Right multiplication by a zero-form, on a form ending in a differential:
-`(ω da) y = ω d(ay) - (ω a) dy`. -/
+$`(\omega da) y = \omega d(ay) - (\omega a) dy`. -/
 theorem snoc_mul_word {n : ℕ} (ω : UniversalForms k A n) (a : A) (y : Unitization k A) :
     mul k A (n + 1) 0 (snoc k A n ω a) (word k A y Fin.elim0) =
       snoc k A n ω ((a : Unitization k A) * y).snd -
@@ -328,7 +336,7 @@ theorem mul_one {n : ℕ} (ω : UniversalForms k A n) :
   rw [← zeroEquiv_symm_apply, mul_zeroEquiv_symm]
   simp
 
-/-- Appending a letter is right multiplication by its differential: `ω d(b) = ω db`. -/
+/-- Appending a letter is right multiplication by its differential: $`\omega d(b) = \omega db`. -/
 theorem mul_d_word {n : ℕ} (ω : UniversalForms k A n) (b : A) :
     mul k A n 1 ω (d k A 0 (word k A (b : Unitization k A) Fin.elim0)) = snoc k A n ω b := by
   rw [← zeroEquiv_symm_apply, d_zeroEquiv_symm, mul_snoc, zeroEquiv_symm_apply, mul_one,
@@ -354,7 +362,7 @@ private theorem mul_rightMul {n m : ℕ} (ω : UniversalForms k A n) (b : A)
       exact (rightMul_snoc k A b a _).symm
     | hadd η θ hη hθ => simp only [map_add, hη, hθ]
 
-/-- The product is associative, up to reindexing the degree `n + m + p = n + (m + p)`. -/
+/-- The product is associative, up to reindexing the degree $`n + m + p = n + (m + p)`. -/
 theorem mul_assoc {n m p : ℕ} (ω : UniversalForms k A n) (η : UniversalForms k A m)
     (θ : UniversalForms k A p) :
     cast k A (Nat.add_assoc n m p) (mul k A (n + m) p (mul k A n m ω η) θ) =
@@ -374,7 +382,7 @@ theorem mul_assoc {n m p : ℕ} (ω : UniversalForms k A n) (η : UniversalForms
     | hadd θ θ' hθ hθ' => simp only [map_add, hθ, hθ']
 
 /-- Left multiplication by a zero-form multiplies the coefficient of a word:
-`y (x da₁ ⋯ daₙ) = (yx) da₁ ⋯ daₙ`. -/
+$`y (x da_1 \cdots da_n) = (yx) da_1 \cdots da_n`. -/
 theorem cast_word_mul {n : ℕ} (y x : Unitization k A) (a : Fin n → A) :
     cast k A (Nat.zero_add n) (mul k A 0 n (word k A y Fin.elim0) (word k A x a)) =
       word k A (y * x) a := by
@@ -386,15 +394,15 @@ theorem cast_word_mul {n : ℕ} (y x : Unitization k A) (a : Fin n → A) :
     rw [← Fin.snoc_init_self a, ← snoc_word, ← snoc_word, mul_snoc]
     exact (cast_snoc k A _ _ _).trans (by rw [ih])
 
-/-- The unit is a left unit, up to reindexing the degree `0 + n = n`. -/
+/-- The unit is a left unit, up to reindexing the degree $`0 + n = n`. -/
 theorem one_mul {n : ℕ} (ω : UniversalForms k A n) :
     cast k A (Nat.zero_add n) (mul k A 0 n (word k A 1 Fin.elim0) ω) = ω := by
   induction ω using induction_on k A with
   | hword x a => rw [cast_word_mul, _root_.one_mul]
   | hadd ω η hω hη => rw [map_add, map_add, hω, hη]
 
-/-- The graded Leibniz rule `d(ωη) = dω η + (-1)ⁿ ω dη` for `ω ∈ Ωⁿ`, up to reindexing the
-degree `n + 1 + m = n + m + 1`. -/
+/-- The graded Leibniz rule $`d(\omega\eta) = d\omega \eta + (-1)^n \omega d\eta` for
+$`\omega \in \Omega^n`, up to reindexing the degree $`n + 1 + m = n + m + 1`. -/
 theorem d_mul {n m : ℕ} (ω : UniversalForms k A n) (η : UniversalForms k A m) :
     d k A (n + m) (mul k A n m ω η) =
       cast k A (Nat.add_right_comm n 1 m) (mul k A (n + 1) m (d k A n ω) η) +
@@ -430,7 +438,7 @@ theorem d_mul {n m : ℕ} (ω : UniversalForms k A n) (η : UniversalForms k A m
 instance gMul : GradedMonoid.GMul (UniversalForms k A) where
   mul ω η := mul k A _ _ ω η
 
-/-- The graded multiplication is `TauCeti.UniversalForms.mul`. -/
+/-- The graded multiplication is {name}`TauCeti.UniversalForms.mul`. -/
 theorem gMul_def {n m : ℕ} (ω : UniversalForms k A n) (η : UniversalForms k A m) :
     GradedMonoid.GMul.mul ω η = mul k A n m ω η := (rfl)
 
@@ -443,7 +451,7 @@ instance gMonoid : GradedMonoid.GMonoid (UniversalForms k A) where
   mul_assoc ω η θ := mk_eq_mk_of_cast k A (Nat.add_assoc _ _ _)
     (mul_assoc k A ω.snd η.snd θ.snd)
 
-/-- The universal forms are a graded ring, so `⨁ n, Ωⁿ` is a ring. -/
+/-- The universal forms are a graded ring, so $`\bigoplus n, \Omega^n` is a ring. -/
 instance gRing : DirectSum.GRing (UniversalForms k A) where
   mul_zero _ := map_zero _
   zero_mul _ := LinearMap.map_zero₂ _ _
@@ -459,13 +467,15 @@ instance gRing : DirectSum.GRing (UniversalForms k A) where
   intCast_negSucc_ofNat n := by
     simp only [Int.cast_negSucc, word_def, TensorProduct.neg_tmul]
 
-/-- The graded semiring structure of `TauCeti.UniversalForms.gRing`. Instance search assembles the
-addition of `⨁ n, Ωⁿ` from the additive monoids of the tensor products `Ωⁿ`, and it does not
-recover this structure from `gRing` compatibly with that addition, so it is registered directly. -/
+/-- The graded semiring structure of {name}`TauCeti.UniversalForms.gRing`. Instance search assembles
+the addition of $`\bigoplus n, \Omega^n` from the additive monoids of the tensor products
+$`\Omega^n`, and it does not recover this structure from {name}`gRing` compatibly with that
+addition, so it is registered directly. -/
 instance gSemiring : DirectSum.GSemiring (UniversalForms k A) := DirectSum.GRing.toGSemiring
 
 variable {k A} in
-/-- The product in `⨁ n, Ωⁿ` of two homogeneous forms is their product of universal forms. -/
+/-- The product in $`\bigoplus n, \Omega^n` of two homogeneous forms is their product of universal
+forms. -/
 @[simp]
 theorem of_mul_of {n m : ℕ} (ω : UniversalForms k A n) (η : UniversalForms k A m) :
     DirectSum.of (UniversalForms k A) n ω * DirectSum.of (UniversalForms k A) m η =
@@ -473,20 +483,21 @@ theorem of_mul_of {n m : ℕ} (ω : UniversalForms k A n) (η : UniversalForms k
   DirectSum.of_mul_of ω η
 
 variable {k A} in
-/-- Left multiplication by a zero-form `y` multiplies the coefficient of a word. -/
+/-- Left multiplication by a zero-form {lean}`y` multiplies the coefficient of a word. -/
 theorem of_word_mul_of_word {n : ℕ} (y x : Unitization k A) (a : Fin n → A) :
     DirectSum.of (UniversalForms k A) 0 (word k A y Fin.elim0) *
         DirectSum.of (UniversalForms k A) n (word k A x a) =
       DirectSum.of (UniversalForms k A) n (word k A (y * x) a) := by
   rw [of_mul_of, ← cast_word_mul, of_cast]
 
-/-- Left multiplication by the zero-form `r • 1` is the scalar action of `r`, up to reindexing
-the degree `0 + n = n`. -/
+/-- Left multiplication by the zero-form $`r \cdot 1` is the scalar action of {lean}`r`, up to
+reindexing the degree $`0 + n = n`. -/
 theorem cast_smul_one_mul {n : ℕ} (r : k) (ω : UniversalForms k A n) :
     cast k A (Nat.zero_add n) (mul k A 0 n (r • word k A 1 Fin.elim0) ω) = r • ω := by
   rw [map_smul, LinearMap.smul_apply, map_smul, one_mul]
 
-/-- The universal forms are a graded `k`-algebra, so `⨁ n, Ωⁿ` is a `k`-algebra. -/
+/-- The universal forms are a graded {lean}`k`-algebra, so $`\bigoplus n, \Omega^n` is a
+{lean}`k`-algebra. -/
 instance gAlgebra : DirectSum.GAlgebra k (UniversalForms k A) where
   toFun := (LinearMap.toSpanSingleton k _ (word k A 1 Fin.elim0)).toAddMonoidHom
   map_one := by simp [gOne_def]
@@ -512,7 +523,7 @@ section Map
 variable {A} {B : Type*} [NonUnitalRing B] [Module k B] [IsScalarTower k B B]
   [SMulCommClass k B B]
 
-/-- Algebra homomorphisms commute with appending a letter: `f(ω db) = f(ω) d(f b)`. -/
+/-- Algebra homomorphisms commute with appending a letter: $`f(\omega db) = f(\omega) d(f b)`. -/
 @[simp]
 theorem map_snoc (f : A →ₙₐ[k] B) {n : ℕ} (ω : UniversalForms k A n) (b : A) :
     map k f (n + 1) (snoc k A n ω b) = snoc k B n (map k f n ω) (f b) := by

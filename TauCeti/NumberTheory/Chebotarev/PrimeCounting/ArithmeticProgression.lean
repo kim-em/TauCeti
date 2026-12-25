@@ -8,43 +8,48 @@ module
 public import TauCeti.NumberTheory.Chebotarev.PrimeCounting.VonMangoldt
 public import TauCeti.NumberTheory.Chebotarev.PrimesCongruent
 import TauCeti.NumberTheory.Chebotarev.CyclotomicRamification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclotomic Frobenius von Mangoldt coefficients and arithmetic progressions
 
-Over `ℚ` there is exactly one ideal of each norm, so for a Galois extension `L / ℚ` the Frobenius
-von Mangoldt coefficient at `p ^ (k + 1)` is the powered Frobenius weight of the single prime power
-`𝔭 ^ (k + 1)` of norm `p ^ (k + 1)`. For a cyclotomic field `F = ℚ(ζₙ)` the Artin class of a prime
-`p ∤ n` is the class of the automorphism with cyclotomic character `p mod n`, so `𝔭 ^ (k + 1)` lies
-in the powered fibre tagged by a unit `a` exactly when `p ^ (k + 1) ≡ a (mod n)`. Consequently the
-Frobenius von Mangoldt coefficient of the fibre tagged by `a` is the classical von Mangoldt
-function `Λ` restricted to the progression `m ≡ a (mod n)`. This is the prime-power counterpart of
-`NumberField.Chebotarev.frobeniusPrimeSet_galEquivZMod_symm_eq_setOf_natCast_absNorm_eq`, which
-identifies the unpowered fibres with arithmetic progressions of primes.
+Over $`\mathbb{Q}` there is exactly one ideal of each norm, so for a Galois extension
+$`L / \mathbb{Q}` the Frobenius von Mangoldt coefficient at $`p^{k + 1}` is the powered Frobenius
+weight of the single prime power $`\mathfrak{p}^{k + 1}` of norm $`p^{k + 1}`. For a cyclotomic
+field $`F = \mathbb{Q}(\zeta_n)` the Artin class of a prime $`p \nmid n` is the class of the
+automorphism with cyclotomic character $`p \bmod n`, so $`\mathfrak{p}^{k + 1}` lies in the powered
+fibre tagged by a unit $`a` exactly when $`p^{k + 1} \equiv a(\operatorname{mod}(n))`. Consequently
+the Frobenius von Mangoldt coefficient of the fibre tagged by $`a` is the classical von Mangoldt
+function $`\Lambda` restricted to the progression $`m \equiv a(\operatorname{mod}(n))`. This is the
+prime-power counterpart of
+{name}`NumberField.Chebotarev.frobeniusPrimeSet_galEquivZMod_symm_eq_setOf_natCast_absNorm_eq`,
+which identifies the unpowered fibres with arithmetic progressions of primes.
 
-The fifth cyclotomic field is the smallest test of the power in the coefficient. There `2` has
-order four modulo `5`, so the Frobenius `g` at `2` generates the cyclic Galois group of order
-four. The term `log 2` at `2` lies in the fibre of `g`, while the term `log 2` at `4 = 2 ^ 2` lies
-in the fibre of the class `[g] ^ 2` and not in that of `g`. A coefficient testing only the
-unpowered Frobenius class would put the second term in the fibre of `g`.
+The fifth cyclotomic field is the smallest test of the power in the coefficient. There $`2` has
+order four modulo $`5`, so the Frobenius $`g` at $`2` generates the cyclic Galois group of order
+four. The term $`\log 2` at $`2` lies in the fibre of $`g`, while the term $`\log 2` at $`4 = 2^2`
+lies in the fibre of the class $`[g]^2` and not in that of $`g`. A coefficient testing only the
+unpowered Frobenius class would put the second term in the fibre of $`g`.
 
 ## Main results
 
-* `NumberField.Chebotarev.idealPrimePowerOf_mem_frobeniusPrimePowerSet_galEquivZMod_symm_iff`:
-  away from the level, `𝔭 ^ (k + 1)` lies in the cyclotomic fibre tagged by `a` exactly when
-  `N(𝔭) ^ (k + 1) ≡ a (mod n)`.
-* `NumberField.Chebotarev.frobeniusVonMangoldtCoeff_galEquivZMod_symm_of_coprime`: at every level,
-  the cyclotomic coefficient tagged by `a` agrees with `Λ` on the progression `m ≡ a (mod n)` and
-  vanishes off it, at every `m` prime to the level.
-* `NumberField.Chebotarev.frobeniusVonMangoldtCoeff_galEquivZMod_symm`: when `n % 4 ≠ 2`, this
-  holds at every `m`.
-* `NumberField.Chebotarev.frobeniusVonMangoldtCoeff_cyclotomic_five_of_galEquivZMod_eq_two`: the
-  degree-four test in the fifth cyclotomic field.
+* {forward}`NumberField.Chebotarev.idealPrimePowerOf_mem_frobeniusPrimePowerSet_galEquivZMod_symm_iff`:
+  away from the level, $`\mathfrak{p}^{k + 1}` lies in the cyclotomic fibre tagged by $`a` exactly
+  when $`N(\mathfrak{p})^{k + 1} \equiv a(\operatorname{mod}(n))`.
+* {forward}`NumberField.Chebotarev.frobeniusVonMangoldtCoeff_galEquivZMod_symm_of_coprime`: at every
+  level, the cyclotomic coefficient tagged by $`a` agrees with $`\Lambda` on the progression
+  $`m \equiv a(\operatorname{mod}(n))` and vanishes off it, at every $`m` prime to the level.
+* {forward}`NumberField.Chebotarev.frobeniusVonMangoldtCoeff_galEquivZMod_symm`: when
+  {forward_lean}`n % 4 ≠ 2`, this holds at every $`m`.
+* {forward}`NumberField.Chebotarev.frobeniusVonMangoldtCoeff_cyclotomic_five_of_galEquivZMod_eq_two`:
+  the degree-four test in the fifth cyclotomic field.
 
 ## References
 
-* L. Washington, *Introduction to Cyclotomic Fields*, Chapter 2, for cyclotomic Frobenius.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §13, for the Frobenius von Mangoldt
+* L. Washington, _Introduction to Cyclotomic Fields_, Chapter 2, for cyclotomic Frobenius.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §13, for the Frobenius von Mangoldt
   coefficient.
 -/
 
@@ -58,8 +63,9 @@ namespace NumberField.Chebotarev
 variable (F : Type*) [Field F] [NumberField F] (n : ℕ) [NeZero n]
   [IsCyclotomicExtension {n} ℚ F] [IsGalois ℚ F]
 
-/-- Away from the level, the prime power `𝔭 ^ (k + 1)` of `𝓞 ℚ` lies in the powered cyclotomic
-Frobenius fibre tagged by a unit `a` modulo `n` exactly when `N(𝔭) ^ (k + 1) ≡ a (mod n)`. -/
+/-- Away from the level, the prime power $`\mathfrak{p}^{k + 1}` of {lean}`𝓞 ℚ` lies in the powered
+cyclotomic Frobenius fibre tagged by a unit {lean}`a` modulo {lean}`n` exactly when
+$`N(\mathfrak{p})^{k + 1} \equiv a(\operatorname{mod}(n))`. -/
 theorem idealPrimePowerOf_mem_frobeniusPrimePowerSet_galEquivZMod_symm_iff
     {𝔭 : HeightOneSpectrum (𝓞 ℚ)} (hm : (n : 𝓞 ℚ) ∉ 𝔭.asIdeal) (a : (ZMod n)ˣ) (k : ℕ) :
     𝔭.idealPrimePowerOf k ∈
@@ -86,10 +92,10 @@ theorem idealPrimePowerOf_mem_frobeniusPrimePowerSet_galEquivZMod_symm_iff
     HeightOneSpectrum.primePowerBase_idealPrimePowerOf, ← hpow, ← hart]
   exact ⟨fun ⟨_, h⟩ ↦ h, fun h ↦ ⟨hur, h⟩⟩
 
-/-- **The cyclotomic Frobenius von Mangoldt coefficient on a progression.** At every level `n`,
-the Frobenius von Mangoldt coefficient of the fibre of `ℚ(ζₙ) / ℚ` tagged by a unit `a` agrees,
-at every `m` prime to `n`, with the von Mangoldt function `Λ` restricted to the progression
-`m ≡ a (mod n)`. -/
+/-- *The cyclotomic Frobenius von Mangoldt coefficient on a progression.* At every level {lean}`n`,
+the Frobenius von Mangoldt coefficient of the fibre of $`\mathbb{Q}(\zeta_n) / \mathbb{Q}` tagged by
+a unit {lean}`a` agrees, at every {lean}`m` prime to {lean}`n`, with the von Mangoldt function
+$`\Lambda` restricted to the progression $`m \equiv a(\operatorname{mod}(n))`. -/
 theorem frobeniusVonMangoldtCoeff_galEquivZMod_symm_of_coprime (a : (ZMod n)ˣ) {m : ℕ}
     (hm : m.Coprime n) :
     frobeniusVonMangoldtCoeff ℚ F (ConjClasses.mk ((Rat.galEquivZMod n F).symm a)) m =
@@ -120,14 +126,17 @@ theorem frobeniusVonMangoldtCoeff_galEquivZMod_symm_of_coprime (a : (ZMod n)ˣ) 
   · exact frobeniusPrimePowerWeight_of_notMem fun hmem ↦ ha
       ((idealPrimePowerOf_mem_frobeniusPrimePowerSet_galEquivZMod_symm_iff F n hn a k).mp hmem)
 
-/-- **The cyclotomic Frobenius von Mangoldt coefficient is `Λ` on a progression.** At a level
-`n` with `n % 4 ≠ 2`, the Frobenius von Mangoldt coefficient of the fibre of `ℚ(ζₙ) / ℚ` tagged by
-a unit `a` is the von Mangoldt function `Λ` restricted to the progression `m ≡ a (mod n)`.
+/-- *The cyclotomic Frobenius von Mangoldt coefficient is $`\Lambda` on a progression.* At a level
+{lean}`n` with {lean}`n % 4 ≠ 2`, the Frobenius von Mangoldt coefficient of the fibre of
+$`\mathbb{Q}(\zeta_n) / \mathbb{Q}` tagged by a unit {lean}`a` is the von Mangoldt function
+$`\Lambda` restricted to the progression $`m \equiv a(\operatorname{mod}(n))`.
 
-The primes dividing such a level ramify in `ℚ(ζₙ)`, and their powers are not units modulo `n`, so
-both sides vanish there. Levels `n ≡ 2 (mod 4)` are excluded: there the prime `2` is unramified
-while `2 ^ j` is not a unit modulo `n`, so the identity can fail at powers of `2`. At every level,
-`frobeniusVonMangoldtCoeff_galEquivZMod_symm_of_coprime` covers the inputs `m` coprime to `n`. -/
+The primes dividing such a level ramify in $`\mathbb{Q}(\zeta_n)`, and their powers are not units
+modulo {lean}`n`, so both sides vanish there. Levels $`n \equiv 2 (\operatorname{mod}(4))` are
+excluded: there the prime $`2` is unramified while $`2^j` is not a unit modulo {lean}`n`, so the
+identity can fail at powers of $`2`. At every level,
+{name}`frobeniusVonMangoldtCoeff_galEquivZMod_symm_of_coprime` covers the inputs {lean}`m` coprime
+to {lean}`n`. -/
 theorem frobeniusVonMangoldtCoeff_galEquivZMod_symm (hn : n % 4 ≠ 2) (a : (ZMod n)ˣ) (m : ℕ) :
     frobeniusVonMangoldtCoeff ℚ F (ConjClasses.mk ((Rat.galEquivZMod n F).symm a)) m =
       if (m : ZMod n) = a then Λ m else 0 := by
@@ -158,11 +167,11 @@ theorem frobeniusVonMangoldtCoeff_galEquivZMod_symm (hn : n % 4 ≠ 2) (a : (ZMo
   rw [HeightOneSpectrum.primePowerBase_idealPrimePowerOf] at hur
   exact frobeniusPrimeSet_subset_compl_ramifiedPrimes _ (mem_frobeniusPrimeSet_artinSymbol hur) hram
 
-/-- **The degree-four test of the powered Frobenius filter.** In a fifth cyclotomic field, let `g`
-be the automorphism with cyclotomic character `2`, the arithmetic Frobenius at `2`. It has order
-four, so it generates the Galois group. The term `log 2` at `2` lies in the fibre of `g`, while the
-term `log 2` at `4 = 2 ^ 2` lies in the fibre of the squared class `[g] ^ 2` and not in the fibre
-of `g` itself. -/
+/-- *The degree-four test of the powered Frobenius filter.* In a fifth cyclotomic field, let
+{lean}`g` be the automorphism with cyclotomic character $`2`, the arithmetic Frobenius at $`2`. It
+has order four, so it generates the Galois group. The term $`\log 2` at $`2` lies in the fibre of
+{lean}`g`, while the term $`\log 2` at $`4 = 2^2` lies in the fibre of the squared class $`[g]^2`
+and not in the fibre of {lean}`g` itself. -/
 theorem frobeniusVonMangoldtCoeff_cyclotomic_five_of_galEquivZMod_eq_two
     (F : Type*) [Field F] [NumberField F] [IsCyclotomicExtension {5} ℚ F] [IsGalois ℚ F]
     {g : F ≃ₐ[ℚ] F} (hg : (Rat.galEquivZMod 5 F g : ZMod 5) = 2) :

@@ -13,48 +13,54 @@ import TauCeti.Data.Nat.ModEq
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Data.Nat.PrimeFin
 import Mathlib.Tactic.NormNum.Prime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Admissible tuples and the prime `k`-tuples conjecture
+# Admissible tuples and the prime $`k`-tuples conjecture
 
-A finite set `H` of natural numbers is *admissible* if for every prime `p` some residue class
-modulo `p` contains no element of `H`. This is the obvious necessary condition for the translates
-`n + h`, `h ∈ H`, to be simultaneously prime for infinitely many `n`: if `H` meets every class
-modulo `p`, then for each `n` one of the numbers `n + h` is divisible by `p`, so they can all be
-prime only if one of them equals `p`. The *prime `k`-tuples conjecture* asserts that this
+A finite set $`H` of natural numbers is _admissible_ if for every prime $`p` some residue class
+modulo $`p` contains no element of $`H`. This is the obvious necessary condition for the translates
+$`n + h`, $`h \in H`, to be simultaneously prime for infinitely many $`n`: if $`H` meets every class
+modulo $`p`, then for each $`n` one of the numbers $`n + h` is divisible by $`p`, so they can all be
+prime only if one of them equals $`p`. The _prime $`k`-tuples conjecture_ asserts that this
 condition is also sufficient. It is defined here as a proposition; it is not proved and is not
-introduced as an axiom. Its case `H = {0, 2}` is the twin prime conjecture, and the one result
-that depends on it, `PrimeTuplesConjecture.infinite_setOf_twin_prime`, takes it as an explicit
-hypothesis.
+introduced as an axiom. Its case $`H = \{0, 2\}` is the twin prime conjecture, and the one result
+that depends on it,
+{forward (full := TauCeti.SieveMaynard.PrimeTuplesConjecture.infinite_setOf_twin_prime)}`PrimeTuplesConjecture.infinite_setOf_twin_prime`,
+takes it as an explicit hypothesis.
 
-Only the primes `p ≤ #H` can obstruct admissibility, since `#H` elements meet at most `#H` residue
-classes. This gives a finite criterion, and makes admissibility decidable.
+Only the primes $`p \le \#H` can obstruct admissibility, since $`\#H` elements meet at most $`\#H`
+residue classes. This gives a finite criterion, and makes admissibility decidable.
 
 ## Main definitions
 
-* `TauCeti.SieveMaynard.IsAdmissible H`: for every prime `p`, some residue class modulo `p`
-  contains no element of `H`.
-* `TauCeti.SieveMaynard.primeTranslates H`: the set of `n` such that `n + h` is prime for every
-  `h ∈ H`.
-* `TauCeti.SieveMaynard.PrimeTuplesConjecture`: for every admissible `H`, the set
-  `primeTranslates H` is infinite.
+* {forward_lean}`TauCeti.SieveMaynard.IsAdmissible H`: for every prime $`p`, some residue class
+  modulo $`p` contains no element of $`H`.
+* {forward_lean}`TauCeti.SieveMaynard.primeTranslates H`: the set of $`n` such that $`n + h` is
+  prime for every $`h \in H`.
+* {forward}`TauCeti.SieveMaynard.PrimeTuplesConjecture`: for every admissible $`H`, the set
+  {forward_lean (ns := TauCeti.SieveMaynard.PrimeTuplesConjecture)}`primeTranslates H` is infinite.
 
 ## Main results
 
-* `TauCeti.SieveMaynard.isAdmissible_iff_card_image_mod_lt`: `H` is admissible exactly when, for
-  every prime `p ≤ #H`, the residues of `H` modulo `p` number fewer than `p`.
-* `TauCeti.SieveMaynard.IsAdmissible.mono`, `TauCeti.SieveMaynard.isAdmissible_image_add_right_iff`:
-  subsets and translates of admissible sets are admissible.
-* `TauCeti.SieveMaynard.isAdmissible_of_forall_not_dvd`: if no element of `H` is divisible by a
-  prime `p ≤ #H`, then `H` is admissible.
-* `TauCeti.SieveMaynard.isAdmissible_of_infinite_primeTranslates`: admissibility is necessary for
-  `primeTranslates H` to be infinite.
-* `TauCeti.SieveMaynard.PrimeTuplesConjecture.infinite_setOf_twin_prime`: the conjecture implies
-  that there are infinitely many twin primes.
+* {forward}`TauCeti.SieveMaynard.isAdmissible_iff_card_image_mod_lt`: $`H` is admissible exactly
+  when, for every prime $`p \le \#H`, the residues of $`H` modulo $`p` number fewer than $`p`.
+* {forward}`TauCeti.SieveMaynard.IsAdmissible.mono`,
+  {forward}`TauCeti.SieveMaynard.isAdmissible_image_add_right_iff`: subsets and translates of
+  admissible sets are admissible.
+* {forward}`TauCeti.SieveMaynard.isAdmissible_of_forall_not_dvd`: if no element of $`H` is divisible
+  by a prime $`p \le \#H`, then $`H` is admissible.
+* {forward}`TauCeti.SieveMaynard.isAdmissible_of_infinite_primeTranslates`: admissibility is
+  necessary for {forward_lean (ns := TauCeti.SieveMaynard.PrimeTuplesConjecture)}`primeTranslates H`
+  to be infinite.
+* {forward}`TauCeti.SieveMaynard.PrimeTuplesConjecture.infinite_setOf_twin_prime`: the conjecture
+  implies that there are infinitely many twin primes.
 
 ## References
 
-* J. Maynard, *Small gaps between primes*, Ann. of Math. 181 (2015), 383–413, §1.
+* J. Maynard, _Small gaps between primes_, Ann. of Math. 181 (2015), 383–413, §1.
 -/
 
 public section
@@ -67,8 +73,8 @@ variable {G H : Finset ℕ}
 
 /-! ### Admissible sets -/
 
-/-- A finite set `H` of natural numbers is admissible if for every prime `p` there is a residue
-class `a` modulo `p` that contains no element of `H`. -/
+/-- A finite set {lean}`H` of natural numbers is admissible if for every prime $`p` there is a
+residue class $`a` modulo $`p` that contains no element of {lean}`H`. -/
 def IsAdmissible (H : Finset ℕ) : Prop :=
   ∀ p : ℕ, p.Prime → ∃ a : ℕ, ∀ h ∈ H, ¬h ≡ a [MOD p]
 
@@ -86,9 +92,10 @@ theorem isAdmissible_empty : IsAdmissible ∅ :=
 theorem IsAdmissible.mono (hH : IsAdmissible H) (hGH : G ⊆ H) : IsAdmissible G :=
   fun p hp ↦ (hH p hp).imp fun _ ha h hh ↦ ha h (hGH hh)
 
-/-- **Finite criterion for admissibility.** A finite set `H` is admissible exactly when, for
-every prime `p ≤ #H`, the residues of `H` modulo `p` number fewer than `p`. The primes `p > #H`
-impose no condition, since `#H` elements have at most `#H` residues. -/
+/-- *Finite criterion for admissibility.* A finite set {lean}`H` is admissible exactly when, for
+every prime {forward_lean}`p ≤ #H`, the residues of {lean}`H` modulo $`p` number fewer than $`p`.
+The primes {forward_lean}`p > #H` impose no condition, since {lean}`#H` elements have at most
+{lean}`#H` residues. -/
 theorem isAdmissible_iff_card_image_mod_lt :
     IsAdmissible H ↔ ∀ p : ℕ, p.Prime → p ≤ #H → #(H.image (· % p)) < p := by
   constructor
@@ -100,21 +107,22 @@ theorem isAdmissible_iff_card_image_mod_lt :
     · exact h p hp hle
     · exact card_image_le.trans_lt hlt
 
-/-- The finite criterion for admissibility as a statement bounded over `range (#H + 1)`, the form
-used to decide it. -/
+/-- The finite criterion for admissibility as a statement bounded over {lean}`range (#H + 1)`, the
+form used to decide it. -/
 theorem isAdmissible_iff_forall_mem_range :
     IsAdmissible H ↔ ∀ p ∈ range (#H + 1), p.Prime → #(H.image (· % p)) < p := by
   rw [isAdmissible_iff_card_image_mod_lt]
   exact ⟨fun h p hmem hp ↦ h p hp (Nat.lt_add_one_iff.1 (mem_range.1 hmem)),
     fun h p hp hle ↦ h p (mem_range.2 (Nat.lt_add_one_iff.2 hle)) hp⟩
 
-/-- Admissibility is decidable, by the finite criterion `isAdmissible_iff_forall_mem_range`. -/
+/-- Admissibility is decidable, by the finite criterion {name}`isAdmissible_iff_forall_mem_range`.
+-/
 instance decidableIsAdmissible (H : Finset ℕ) : Decidable (IsAdmissible H) :=
   decidable_of_iff (∀ p ∈ range (#H + 1), p.Prime → #(H.image (· % p)) < p)
     isAdmissible_iff_forall_mem_range.symm
 
-/-- If no element of `H` is divisible by a prime `p ≤ #H`, then `H` is admissible: it misses the
-class of `0` modulo those primes. -/
+/-- If no element of {lean}`H` is divisible by a prime {lean}`p ≤ #H`, then {lean}`H` is admissible:
+it misses the class of $`0` modulo those primes. -/
 theorem isAdmissible_of_forall_not_dvd
     (h : ∀ p : ℕ, p.Prime → p ≤ #H → ∀ n ∈ H, ¬p ∣ n) : IsAdmissible H := by
   intro p hp
@@ -143,13 +151,13 @@ theorem isAdmissible_image_add_right_iff (c : ℕ) :
     rw [add_assoc, ← Nat.add_one_mul, Nat.sub_add_cancel hp.one_le]
   exact (hpc ▸ hmod.add_right c).trans (Nat.add_mul_mod_self_left a p c)
 
-/-! ### Prime translates and the prime `k`-tuples conjecture -/
+/-! ### Prime translates and the prime $`k`-tuples conjecture -/
 
-/-- The set of natural numbers `n` such that `n + h` is prime for every `h ∈ H`. -/
+/-- The set of natural numbers $`n` such that $`n + h` is prime for every $`h \in H`. -/
 def primeTranslates (H : Finset ℕ) : Set ℕ :=
   {n | ∀ h ∈ H, (n + h).Prime}
 
-/-- Membership in `primeTranslates H`. -/
+/-- Membership in {lean}`primeTranslates H`. -/
 @[simp]
 theorem mem_primeTranslates {n : ℕ} : n ∈ primeTranslates H ↔ ∀ h ∈ H, (n + h).Prime :=
   Iff.rfl
@@ -160,19 +168,20 @@ theorem primeTranslates_empty : primeTranslates ∅ = Set.univ := by
   ext n
   simp
 
-/-- The prime translates of `{0}` are the primes. -/
+/-- The prime translates of {lean}`({0} : Finset ℕ)` are the primes. -/
 @[simp]
 theorem primeTranslates_singleton_zero : primeTranslates {0} = {n : ℕ | n.Prime} := by
   ext n
   simp
 
-/-- Enlarging `H` shrinks its set of prime translates. -/
+/-- Enlarging {lean}`H` shrinks its set of prime translates. -/
 theorem primeTranslates_anti (hGH : G ⊆ H) : primeTranslates H ⊆ primeTranslates G :=
   fun _ hn h hh ↦ hn h (hGH hh)
 
-/-- **Admissibility is necessary.** If `n + h` is prime for every `h ∈ H` for infinitely many
-`n`, then `H` is admissible: if `H` met every residue class modulo a prime `p`, then for each such
-`n` some `n + h` would be divisible by `p`, hence equal to `p`, forcing `n ≤ p`. -/
+/-- *Admissibility is necessary.* If $`n + h` is prime for every $`h \in H` for infinitely many
+$`n`, then {lean}`H` is admissible: if {lean}`H` met every residue class modulo a prime {lean}`p`,
+then for each such $`n` some $`n + h` would be divisible by {lean}`p`, hence equal to {lean}`p`,
+forcing $`n \le p`. -/
 theorem isAdmissible_of_infinite_primeTranslates (hH : (primeTranslates H).Infinite) :
     IsAdmissible H := by
   by_contra hna
@@ -190,18 +199,18 @@ theorem isAdmissible_of_infinite_primeTranslates (hH : (primeTranslates H).Infin
   rw [Set.mem_ofPred_eq]
   omega
 
-/-- The **prime `k`-tuples conjecture**: for every admissible finite set `H`, there are
-infinitely many `n` such that `n + h` is prime for every `h ∈ H`. This is the statement of the
+/-- The *prime $`k`-tuples conjecture*: for every admissible finite set $`H`, there are
+infinitely many $`n` such that $`n + h` is prime for every $`h \in H`. This is the statement of the
 conjecture, not a theorem. -/
 def PrimeTuplesConjecture : Prop :=
   ∀ H : Finset ℕ, IsAdmissible H → (primeTranslates H).Infinite
 
-/-- The statement of the prime `k`-tuples conjecture. -/
+/-- The statement of the prime $`k`-tuples conjecture. -/
 theorem primeTuplesConjecture_def :
     PrimeTuplesConjecture ↔ ∀ H : Finset ℕ, IsAdmissible H → (primeTranslates H).Infinite :=
   Iff.rfl
 
-/-- The prime `k`-tuples conjecture implies that there are infinitely many twin primes. -/
+/-- The prime $`k`-tuples conjecture implies that there are infinitely many twin primes. -/
 theorem PrimeTuplesConjecture.infinite_setOf_twin_prime (h : PrimeTuplesConjecture) :
     {n : ℕ | n.Prime ∧ (n + 2).Prime}.Infinite := by
   refine (h {0, 2} (by decide +kernel)).mono fun n hn ↦ ?_

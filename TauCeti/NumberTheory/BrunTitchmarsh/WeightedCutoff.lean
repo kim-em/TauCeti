@@ -10,19 +10,21 @@ public import TauCeti.NumberTheory.PrimeCounting
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Log.Monotone
 
+set_option doc.verso true
+
 /-!
 # Choosing the weighted sieve cutoff for Brun–Titchmarsh
 
-For an interval of relative length `t`, the weighted sieve with `N = ⌊t⌋ + 1` terms
+For an interval of relative length $`t`, the weighted sieve with $`N = \lfloor t\rfloor + 1` terms
 costs the reciprocal of the diagonal plus the primes up to the cutoff. We prove that
-`Q = ⌊√(2N/3)⌋` keeps this cost below `2t/log t` for `t ≥ 20000`, given the
+$`Q = \lfloor\sqrt{2N/3}\rfloor` keeps this cost below $`2t/\log t` for $`t \ge 20000`, given the
 Montgomery–Vaughan lower bound on the unweighted diagonal. The proof allows for
-rounding in both `Q` and `N`. The finite range hypothesis supplies the remaining
-cutoffs down to `t = 25`.
+rounding in both $`Q` and $`N`. The finite range hypothesis supplies the remaining
+cutoffs down to $`t = 25`.
 
 ## Reference
 
-H. L. Montgomery and R. C. Vaughan, *The large sieve*, Mathematika 20 (1973),
+H. L. Montgomery and R. C. Vaughan, _The large sieve_, Mathematika 20 (1973),
 Lemma 7 and Theorem 2.
 -/
 
@@ -85,9 +87,9 @@ private theorem cutoff_correction_lower {x q : ℝ} (hx : 20000 ≤ x)
   rw [sub_div, one_div] at h
   linarith [one_sub_inv_le_log_of_pos hd]
 
-/-- Let `N ≥ 20000` and `Q = ⌊√(2N/3)⌋`. If the unweighted diagonal satisfies
-`log u + 1.07 ≤ ∑_{1 ≤ n ≤ u} μ(n)²/φ(n)` for every real `u ∈ [6, Q]`, then
-`log N / 2 + 0.07 ≤ N · weightedSieveDiagonal 1 Q N`. -/
+/-- Let $`N \ge 20000` and $`Q = \lfloor\sqrt{2N/3}\rfloor`. If the unweighted diagonal satisfies
+$`\log u + 1.07 \le \sum_{1 \le n \le u} \mu(n)^2/\varphi(n)` for every real $`u \in [6, Q]`, then
+$`\log N / 2 + 0.07 \le N \cdot \operatorname{weightedSieveDiagonal}(1, Q, N)`. -/
 theorem log_add_le_mul_weightedSieveDiagonal {Q N : ℕ} (hN : 20000 ≤ N)
     (hQ : Q = ⌊√(2 * (N : ℝ) / 3)⌋₊)
     (hS : ∀ t ∈ Set.Icc (6 : ℝ) Q, log t + 1.07 ≤
@@ -149,9 +151,9 @@ private theorem cutoff_cost_le {x p : ℝ} (hx : 20000 ≤ x) (hp : p ≤ 0.3 * 
   field_simp
   linarith
 
-/-- Let `N ≥ 20000` and `Q = ⌊√(2N/3)⌋`. If the unweighted diagonal satisfies
-`log u + 1.07 ≤ ∑_{1 ≤ n ≤ u} μ(n)²/φ(n)` for every real `u ∈ [6, Q]`, then
-`(weightedSieveDiagonal 1 Q N)⁻¹ + π(Q) ≤ 2(N − 1)/log N`. -/
+/-- Let $`N \ge 20000` and $`Q = \lfloor\sqrt{2N/3}\rfloor`. If the unweighted diagonal satisfies
+$`\log u + 1.07 \le \sum_{1 \le n \le u} \mu(n)^2/\varphi(n)` for every real $`u \in [6, Q]`, then
+$`\operatorname{weightedSieveDiagonal}(1, Q, N)^{-1} + \pi(Q) \le 2(N - 1)/\log N`. -/
 theorem inv_weightedSieveDiagonal_add_primeCounting_le {Q N : ℕ} (hN : 20000 ≤ N)
     (hQ : Q = ⌊√(2 * (N : ℝ) / 3)⌋₊)
     (hS : ∀ t ∈ Set.Icc (6 : ℝ) Q, log t + 1.07 ≤
@@ -170,25 +172,25 @@ theorem inv_weightedSieveDiagonal_add_primeCounting_le {Q N : ℕ} (hN : 20000 �
   linarith
 
 /-- The finite-range hypothesis for Brun–Titchmarsh asserts that for every integer
-`25 ≤ n ≤ 20000` there is an integer `Q ≥ 2` with
-`(weightedSieveDiagonal 1 Q (n + 1))⁻¹ + π(Q) ≤ 2n/log n`. -/
+$`25 \le n \le 20000` there is an integer $`Q \ge 2` with
+$`\operatorname{weightedSieveDiagonal}(1, Q, n + 1)^{-1} + \pi(Q) \le 2n/\log n`. -/
 def BrunTitchmarshFiniteRange : Prop :=
   ∀ n : ℕ, 25 ≤ n → n ≤ 20000 → ∃ Q : ℕ, 2 ≤ Q ∧
     (weightedSieveDiagonal 1 Q (n + 1))⁻¹ + Nat.primeCounting Q ≤ 2 * (n : ℝ) / log n
 
 /-- The finite-range input is equivalent to a cutoff bound at each integer from
-`25` through `20000`. -/
+$`25` through $`20000`. -/
 theorem brunTitchmarshFiniteRange_iff :
     BrunTitchmarshFiniteRange ↔
       ∀ n : ℕ, 25 ≤ n → n ≤ 20000 → ∃ Q : ℕ, 2 ≤ Q ∧
         (weightedSieveDiagonal 1 Q (n + 1))⁻¹ + Nat.primeCounting Q ≤ 2 * (n : ℝ) / log n :=
   Iff.rfl
 
-/-- For a real relative length `t ≥ 25`, let `N = ⌊t⌋ + 1`. Assume
-`BrunTitchmarshFiniteRange` and the unweighted diagonal bound
-`log u + 1.07 ≤ ∑_{1 ≤ n ≤ u} μ(n)²/φ(n)` for every real `u ∈ [6, √(2N/3)]`.
-Then some integer `Q ≥ 2` satisfies
-`(weightedSieveDiagonal 1 Q N)⁻¹ + π(Q) ≤ 2t/log t`. -/
+/-- For a real relative length $`t \ge 25`, let $`N = \lfloor t\rfloor + 1`. Assume
+{name}`BrunTitchmarshFiniteRange` and the unweighted diagonal bound
+$`\log u + 1.07 \le \sum_{1 \le n \le u} \mu(n)^2/\varphi(n)` for every real
+$`u \in [6, \sqrt{2N/3}]`. Then some integer $`Q \ge 2` satisfies
+$`\operatorname{weightedSieveDiagonal}(1, Q, N)^{-1} + \pi(Q) \le 2t/\log t`. -/
 theorem exists_weightedSieveDiagonal_cutoff (hE : BrunTitchmarshFiniteRange)
     {t : ℝ} (ht : 25 ≤ t)
     (hS : ∀ u ∈ Set.Icc (6 : ℝ) (√(2 * ((⌊t⌋₊ : ℝ) + 1) / 3)), log u + 1.07 ≤

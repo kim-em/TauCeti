@@ -18,69 +18,77 @@ import TauCeti.NumberTheory.ArithmeticFunction.Sigma.Basic
 import TauCeti.NumberTheory.ArithmeticFunction.Misc
 import TauCeti.NumberTheory.Divisors
 import TauCeti.NumberTheory.PrimeCounting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds for divisor sums
 
 The absolute value of a complex twisted divisor sum is bounded by the ordinary divisor
-sum. For exponent `e > 1`, exchanging complementary divisors bounds the latter by
-`n^e ∑' d, d^(-e)`. In particular, the twisted sums are `O(n^e)`, uniformly in the
+sum. For exponent $`e > 1`, exchanging complementary divisors bounds the latter by
+$`n^e \sum_d d^{-e}`. In particular, the twisted sums are $`O(n^e)`, uniformly in the
 characters. These estimates control the Fourier coefficients of character Eisenstein series
-of weight at least three. The restriction `e > 1` is essential: the reciprocal series
+of weight at least three. The restriction $`e > 1` is essential: the reciprocal series
 diverges at exponent one.
 
-More generally, `sigma_le_rpow_mul_tsum` bounds `σₖ(n)` by `n^s ∑' d, d^(-s)`
-when `k ≤ s` and `s > 1`. In particular, it bounds `σ₁(n)`
-by `n^s ∑' d, d^(-s)` for every real `s > 1`. Thus `σ₁(n) = O(n^(1+ε))` for
-every `ε > 0`, as needed for the exceptional weight-two Eisenstein series.
+More generally, {forward}`TauCeti.sigma_le_rpow_mul_tsum` bounds $`\sigma_k(n)` by
+$`n^s \sum_d d^{-s}` when $`k \le s` and $`s > 1`. In particular, it bounds $`\sigma_1(n)`
+by $`n^s \sum_d d^{-s}` for every real $`s > 1`. Thus $`\sigma_1(n) = O(n^{1+\varepsilon})`
+for every $`\varepsilon > 0`, as needed for the exceptional weight-two Eisenstein series.
 
-The divisor count also satisfies `d(n) ≤ Cε n^ε` for every `ε > 0`
-(`exists_pos_card_divisors_le_rpow`), and so does every fixed power of it, for `n ≠ 0`
-(`exists_pos_card_divisors_pow_le_rpow`). This controls weight-one Eisenstein coefficients.
-The estimate follows from the prime-factor product for `d(n)`: sufficiently large primes
+The divisor count also satisfies $`d(n) \le C_\varepsilon n^\varepsilon` for every
+$`\varepsilon > 0` ({forward}`TauCeti.exists_pos_card_divisors_le_rpow`), and so does every fixed
+power of it, for $`n \ne 0` ({forward}`TauCeti.exists_pos_card_divisors_pow_le_rpow`). This
+controls weight-one Eisenstein coefficients.
+The estimate follows from the prime-factor product for $`d(n)`: sufficiently large primes
 need no constant, while the finitely many small primes contribute a bounded factor.
-For large `n` the power absorbs the constant: for every `δ > 0`, all sufficiently large `n`
-satisfy `d(n) ≤ n^δ` (`eventually_card_divisors_le_rpow`).
+For large $`n` the power absorbs the constant: for every $`\delta > 0`, all sufficiently large
+$`n` satisfy $`d(n) \le n^\delta` ({forward}`TauCeti.eventually_card_divisors_le_rpow`).
 Comparing every fixed Dirichlet-convolution power of zeta with a power of the divisor count
 gives the same subpolynomial bound for every fixed order, including order zero.
 
-For a real `x ≥ 1` and a natural number `n ≠ 0`, the power `x ^ Ω n` of the number of prime
-factors counted with multiplicity is at most `n ^ log₂ x`
-(`ArithmeticFunction.pow_cardFactors_le_rpow_logb`), from `2 ^ Ω n ≤ n` for `n ≠ 0`
-(`ArithmeticFunction.two_pow_cardFactors_le`).
+For a real $`x \ge 1` and a natural number $`n \ne 0`, the power $`x^{\Omega(n)}` of the number
+of prime factors counted with multiplicity is at most $`n^{\log_2 x}`
+({forward}`ArithmeticFunction.pow_cardFactors_le_rpow_logb`), from $`2^{\Omega(n)} \le n` for
+$`n \ne 0` ({name}`ArithmeticFunction.two_pow_cardFactors_le`).
 
 Wigert's theorem gives the maximal order of the divisor count on the logarithmic scale:
-`limsup (log d(n) * log (log n) / log n) = log 2` (Hardy and Wright, Theorem 317). The upper half
-is formalized as `eventually_card_divisors_le_exp`: for every `ε > 0`, all sufficiently large `n`
-satisfy `d(n) ≤ exp ((log 2 + ε) * log n / log (log n))`. Since
-`log d(n) = ∑_{p ∈ n.primeFactors} log (v_p(n) + 1)` (`Nat.log_card_divisors`), one splits the
-finite set `n.primeFactors` (empty for `n = 0`) at a real cutoff `y > 1`. Each of the at most `y`
-elements `p ≤ y` contributes at most `log (1 + log n / log 2)`, because `2 ^ v_p(n) ≤ n`. For the
-elements `p > y`, the bound `v + 1 ≤ 2 ^ v` and
-`∑_{p ∈ n.primeFactors} v_p(n) * log p = log n` (for `n ≠ 0`) give a total of at most
-`log 2 * log n / log y`. This is `Nat.log_card_divisors_le`, valid for every `n` and `y > 1`.
-With `y = (log n) ^ (1 - δ)` and `δ = ε / (2 * log 2 + ε)`, the bound for the first part is
-negligible and the upper bound for the second part simplifies to
-`(log 2 + ε / 2) * log n / log (log n)`. This splitting of the prime divisors at a power of
-`log n` is the argument of Koukoulopoulos, Exercise 2.9.
+$`\limsup \log d(n) \cdot \log \log n / \log n = \log 2` (Hardy and Wright, Theorem 317). The
+upper half is formalized as {forward}`TauCeti.eventually_card_divisors_le_exp`: for every
+$`\varepsilon > 0`, all sufficiently large $`n` satisfy
+$`d(n) \le \exp((\log 2 + \varepsilon) \log n / \log \log n)`. Since
+$`\log d(n) = \sum_{p \mid n} \log(v_p(n) + 1)` ({name}`Nat.log_card_divisors`), one splits the
+finite set of prime factors of $`n` ({name}`Nat.primeFactors`, empty for $`n = 0`) at a real
+cutoff $`y > 1`. Each of the at
+most $`y` elements $`p \le y` contributes at most $`\log(1 + \log n / \log 2)`, because
+$`2^{v_p(n)} \le n`. For the elements $`p > y`, the bound $`v + 1 \le 2^v` and
+$`\sum_{p \mid n} v_p(n) \log p = \log n` (for $`n \ne 0`) give a total of at most
+$`\log 2 \cdot \log n / \log y`. This is {forward}`Nat.log_card_divisors_le`, valid for every
+$`n` and $`y > 1`. With $`y = (\log n)^{1 - \delta}` and
+$`\delta = \varepsilon / (2 \log 2 + \varepsilon)`, the bound for the first part is negligible and
+the upper bound for the second part simplifies to
+$`(\log 2 + \varepsilon / 2) \log n / \log \log n`. This splitting of the prime divisors at a
+power of $`\log n` is the argument of Koukoulopoulos, Exercise 2.9.
 
 The ordered divisor functions also satisfy coefficient-one harmonic and summatory mean
 bounds, with natural cutoffs including zero and real cutoffs at least one. The pointwise
 coefficient comparisons give explicit mean bounds for three to the number of distinct prime
 factors and for the squared ordinary divisor count. The ordinary divisor count itself satisfies
-`∑_{n ≤ Z} σ₀(n) ≤ Z (1 + log Z)`. Over the integers, the pairs `(c, d)` with `d ∣ c` and
-`0 < |c| < Y` therefore number at most `4 Y (1 + log Y)`, where a pointwise bound for each
-`σ₀(|c|)` would lose a power of `Y`.
+$`\sum_{n \le Z} \sigma_0(n) \le Z (1 + \log Z)`. Over the integers, the pairs $`(c, d)` with
+$`d \mid c` and $`0 < |c| < Y` therefore number at most $`4 Y (1 + \log Y)`, where a pointwise
+bound for each $`\sigma_0(|c|)` would lose a power of $`Y`.
 
-The `j`-th power of the divisor count `τ(n)` satisfies the harmonic bound
-`∑_{n ≤ N} τ(n) ^ j / n ≤ H_N ^ (2 ^ j)`
-(`ArithmeticFunction.sum_Ioc_card_divisors_pow_div_le_harmonic_pow`, from the pointwise
-comparison `ArithmeticFunction.card_divisors_pow_le_zeta_pow`), and the weight `τ(n) ^ j / n` is
-submultiplicative (`Nat.card_divisors_pow_div_mul_le`).
+The $`j`-th power of the divisor count $`\tau(n)` satisfies the harmonic bound
+$`\sum_{n \le N} \tau(n)^j / n \le H_N^{2^j}`
+({forward}`ArithmeticFunction.sum_Ioc_card_divisors_pow_div_le_harmonic_pow`, from the pointwise
+comparison {name}`ArithmeticFunction.card_divisors_pow_le_zeta_pow`), and the weight
+$`\tau(n)^j / n` is submultiplicative ({forward}`Nat.card_divisors_pow_div_mul_le`).
 
-The Nicolas–Tenenbaum bound `ArithmeticFunction.sum_Ioc_zeta_pow_le_div_factorial_mul_log_add_pow`
-bounds `∑_{1 ≤ n ≤ x} τ_{k+1}(n)` by `x (log x + k)^k / k!` for real `x ≥ 1`, where
-`τ_{k+1}(n)` counts ordered factorizations of `n` into `k + 1` positive integers. In
+The Nicolas–Tenenbaum bound
+{forward}`ArithmeticFunction.sum_Ioc_zeta_pow_le_div_factorial_mul_log_add_pow` bounds
+$`\sum_{1 \le n \le x} \tau_{k+1}(n)` by $`x (\log x + k)^k / k!` for real $`x \ge 1`, where
+$`\tau_{k+1}(n)` counts ordered factorizations of $`n` into $`k + 1` positive integers. In
 Bordellès' class-number estimates, one bounds the class number by such a divisor sum, taking
 the order to be the field degree and the cutoff at least the Minkowski bound. The
 Nicolas–Tenenbaum estimate then gives an explicit upper bound without a regulator term.
@@ -94,11 +102,11 @@ exponent; the bounds here sum over all positive integers and improve the summato
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, §5.9, Proposition 5.9.1.
-* O. Bordellès, *Explicit upper bounds for the average order of d_n(m) and application to class
-  number*, J. Inequal. Pure Appl. Math. 3 (2002), Art. 38, equation (1.2).
-* G. H. Hardy and E. M. Wright, *An Introduction to the Theory of Numbers*, Theorem 317.
-* D. Koukoulopoulos, *The Distribution of Prime Numbers*, Graduate Studies in Mathematics 203,
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, §5.9, Proposition 5.9.1.
+* O. Bordellès, _Explicit upper bounds for the average order of $`d_n(m)` and application to
+  class number_, J. Inequal. Pure Appl. Math. 3 (2002), Art. 38, equation (1.2).
+* G. H. Hardy and E. M. Wright, _An Introduction to the Theory of Numbers_, Theorem 317.
+* D. Koukoulopoulos, _The Distribution of Prime Numbers_, Graduate Studies in Mathematics 203,
   AMS (2019), Exercise 2.9(b), (e), (f), pp. 33–34.
 -/
 
@@ -121,8 +129,8 @@ theorem norm_twistedDivisorSum_le (e : ℕ) {u v : ℕ}
       · exact DirichletCharacter.norm_le_one _ _
     _ = (d : ℝ) ^ e := by ring
 
-/-- For `k ≤ s` and `s > 1`, the divisor sum `σₖ(n)` is bounded by `n^s` times the
-convergent reciprocal-power series. This includes `n = 0`, where the divisor sum is zero. -/
+/-- For $`k \le s` and $`s > 1`, the divisor sum $`\sigma_k(n)` is bounded by $`n^s` times the
+convergent reciprocal-power series. This includes $`n = 0`, where the divisor sum is zero. -/
 theorem sigma_le_rpow_mul_tsum (k : ℕ) {s : ℝ} (hk : (k : ℝ) ≤ s) (hs : 1 < s)
     (n : ℕ) :
     (ArithmeticFunction.sigma k n : ℝ) ≤
@@ -148,8 +156,8 @@ theorem sigma_le_rpow_mul_tsum (k : ℕ) {s : ℝ} (hk : (k : ℝ) ≤ s) (hs : 
       gcongr
       exact hsum.sum_le_tsum n.divisors (fun d _ ↦ by positivity)
 
-/-- For exponent greater than one, a divisor sum is bounded by `n^e` times the convergent
-reciprocal-power series. This includes `n = 0`, whose divisor set is empty. -/
+/-- For exponent greater than one, a divisor sum is bounded by $`n^e` times the convergent
+reciprocal-power series. This includes $`n = 0`, whose divisor set is empty. -/
 theorem sum_divisors_pow_le (e : ℕ) (he : 1 < e) (n : ℕ) :
     ∑ d ∈ n.divisors, (d : ℝ) ^ e ≤
       (n : ℝ) ^ e * ∑' d : ℕ, ((d : ℝ) ^ e)⁻¹ := by
@@ -185,8 +193,9 @@ private theorem prime_factor_divisor_count_le {ε : ℝ} (hε : 0 < ε) {P : ℕ
     exact (by exact_mod_cast he : (n.factorization p + 1 : ℝ) ≤
       (2 : ℝ) ^ n.factorization p).trans (pow_le_pow_left₀ (by norm_num) htwo _)
 
-/-- For every positive real `ε`, the number of divisors of `n` is bounded by `C n^ε`
-with a positive constant independent of `n`. This includes `n = 0`, whose divisor set is empty. -/
+/-- For every positive real {lean}`ε`, the number of divisors of $`n` is bounded by
+$`C n^{\varepsilon}` with a positive constant independent of $`n`. This includes $`n = 0`, whose
+divisor set is empty. -/
 theorem exists_pos_card_divisors_le_rpow {ε : ℝ} (hε : 0 < ε) :
     ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, (n.divisors.card : ℝ) ≤ C * (n : ℝ) ^ ε := by
   obtain ⟨P, hP⟩ := Filter.eventually_atTop.mp
@@ -222,9 +231,9 @@ theorem exists_pos_card_divisors_le_rpow {ε : ℝ} (hε : 0 < ε) :
       rw [Finset.prod_mul_distrib, hfactor]
     _ ≤ A ^ P * (n : ℝ) ^ ε := mul_le_mul_of_nonneg_right hprod (by positivity)
 
-/-- For every positive real `δ`, all sufficiently large natural numbers `n` have at most `n^δ`
-divisors: the constant of `exists_pos_card_divisors_le_rpow` at `ε = δ / 2` is eventually at
-most `n^(δ / 2)`. -/
+/-- For every positive real {lean}`δ`, all sufficiently large natural numbers $`n` have at most
+$`n^{\delta}` divisors: the constant of {name}`exists_pos_card_divisors_le_rpow` at
+$`\varepsilon = \delta / 2` is eventually at most $`n^{\delta / 2}`. -/
 theorem eventually_card_divisors_le_rpow {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ n : ℕ in Filter.atTop, (n.divisors.card : ℝ) ≤ (n : ℝ) ^ δ := by
   obtain ⟨C, -, hC⟩ := exists_pos_card_divisors_le_rpow (half_pos hδ)
@@ -232,8 +241,9 @@ theorem eventually_card_divisors_le_rpow {δ : ℝ} (hδ : 0 < δ) :
     (eventually_const_mul_rpow_le_rpow (half_lt_self hδ) C)] with n hn
   exact (hC n).trans hn
 
-/-- Every fixed power of the number of divisors is subpolynomial: for each `k` and each `ε > 0`
-there is a positive constant `C` with `τ(n) ^ k ≤ C n ^ ε` for every `n ≠ 0`. -/
+/-- Every fixed power of the number of divisors is subpolynomial: for each {lean}`k` and each
+$`\varepsilon > 0` there is a positive constant $`C` with $`\tau(n)^k \le C n^{\varepsilon}` for
+every $`n \ne 0`. -/
 theorem exists_pos_card_divisors_pow_le_rpow (k : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, n ≠ 0 → (n.divisors.card : ℝ) ^ k ≤ C * (n : ℝ) ^ ε := by
   obtain ⟨C, hC, hbound⟩ := exists_pos_card_divisors_le_rpow
@@ -277,9 +287,10 @@ theorem exists_pos_zeta_pow_le_rpow (k : ℕ) {ε : ℝ} (hε : 0 < ε) :
       _ ≤ C * (n : ℝ) ^ ε := hbound n hn
 
 open scoped ArithmeticFunction.Omega in
-/-- For a real number `x ≥ 1` and a nonzero natural number `n`, `x ^ Ω n ≤ n ^ log₂ x`, with the
-natural-number exponent `Ω n` on the left and the real exponent `Real.logb 2 x` on the right.
-It follows from `2 ^ Ω n ≤ n` (`ArithmeticFunction.two_pow_cardFactors_le`). -/
+/-- For a real number $`x \ge 1` and a nonzero natural number {lean}`n`,
+$`x^{\Omega(n)} \le n^{\log_2 x}`, with the natural-number exponent {lean}`Ω n` on the left and the
+real exponent {lean}`Real.logb 2 x` on the right. It follows from {lean}`2 ^ Ω n ≤ n`
+({name}`ArithmeticFunction.two_pow_cardFactors_le`). -/
 theorem pow_cardFactors_le_rpow_logb {x : ℝ} (hx : 1 ≤ x) {n : ℕ} (hn : n ≠ 0) :
     x ^ Ω n ≤ (n : ℝ) ^ Real.logb 2 x := by
   calc x ^ Ω n = ((2 : ℝ) ^ (Ω n : ℝ)) ^ Real.logb 2 x := by
@@ -387,24 +398,25 @@ theorem sum_Ioc_zeta_pow_div_le_one_add_log_pow (k : ℕ) {Z : ℝ} (hZ : 1 ≤ 
   exact (sum_Ioc_zeta_pow_div_le_harmonic_pow k ⌊Z⌋₊).trans
     (pow_le_pow_left₀ hH (harmonic_floor_le_one_add_log Z hZ) k)
 
-/-- `τ(n) ^ j / n ≤ (ζ ^ (2 ^ j)) n / n` for every `n`, including `n = 0`, where both sides are
-`0`. -/
+/-- $`\tau(n)^j / n \le (\zeta^{2^j}) n / n` for every {lean}`n`, including $`n = 0`, where both
+sides are $`0`. -/
 private theorem card_divisors_pow_div_le_zeta_pow_div (j n : ℕ) :
     (#n.divisors : ℝ) ^ j / n ≤ ((ζ ^ 2 ^ j) n : ℝ) / n := by
   rcases eq_or_ne n 0 with rfl | hn
   · simp
   · exact div_le_div_of_nonneg_right (mod_cast card_divisors_pow_le_zeta_pow j hn) n.cast_nonneg
 
-/-- For all `j` and `N`, `∑_{1 ≤ n ≤ N} τ(n) ^ j / n ≤ H_N ^ (2 ^ j)`, where `τ(n)` is the number
-of divisors of `n` and `H_N` is the harmonic number. Both sides are `0` at `N = 0`. -/
+/-- For all {lean}`j` and {lean}`N`, $`\sum_{1 \le n \le N} \tau(n)^j / n \le H_N^{2^j}`, where
+$`\tau(n)` is the number of divisors of $`n` and $`H_N` is the harmonic number. Both sides are $`0`
+at $`N = 0`. -/
 theorem sum_Ioc_card_divisors_pow_div_le_harmonic_pow (j N : ℕ) :
     ∑ n ∈ Ioc 0 N, (#n.divisors : ℝ) ^ j / n ≤ (harmonic N : ℝ) ^ 2 ^ j :=
   (sum_le_sum fun n _ ↦ card_divisors_pow_div_le_zeta_pow_div j n).trans
     (sum_Ioc_zeta_pow_div_le_harmonic_pow (2 ^ j) N)
 
-/-- For every `j` and every real `Z ≥ 1`,
-`∑_{1 ≤ n ≤ Z} τ(n) ^ j / n ≤ (1 + log Z) ^ (2 ^ j)`, where `τ(n)` is the number of divisors of
-`n`. -/
+/-- For every {lean}`j` and every real $`Z \ge 1`,
+$`\sum_{1 \le n \le Z} \tau(n)^j / n \le (1 + \log Z)^{2^j}`, where $`\tau(n)` is the number of
+divisors of $`n`. -/
 theorem sum_Ioc_card_divisors_pow_div_le_one_add_log_pow (j : ℕ) {Z : ℝ} (hZ : 1 ≤ Z) :
     ∑ n ∈ Ioc 0 ⌊Z⌋₊, (#n.divisors : ℝ) ^ j / n ≤ (1 + Real.log Z) ^ 2 ^ j :=
   (sum_le_sum fun n _ ↦ card_divisors_pow_div_le_zeta_pow_div j n).trans
@@ -422,7 +434,7 @@ theorem sum_Ioc_zeta_pow_le_mul_one_add_log_pow (k : ℕ) {Z : ℝ} (hZ : 1 ≤ 
       (pow_le_pow_left₀ hH (harmonic_floor_le_one_add_log Z hZ) (k - 1))
       (pow_nonneg hH _) (zero_le_one.trans hZ))
 
-/-- The Nicolas–Tenenbaum bound for the summatory ordered divisor function of order `k + 1`,
+/-- The Nicolas–Tenenbaum bound for the summatory ordered divisor function of order $`k + 1`,
 valid for real cutoffs at least one. See Bordellès (2002), equation (1.2). -/
 theorem sum_Ioc_zeta_pow_le_div_factorial_mul_log_add_pow (k : ℕ) {x : ℝ} (hx : 1 ≤ x) :
     (∑ n ∈ Ioc 0 ⌊x⌋₊, ((ζ ^ (k + 1)) n : ℝ)) ≤
@@ -471,7 +483,8 @@ theorem sum_Ioc_sigma_zero_sq_le_mul_one_add_log_cube {Z : ℝ} (hZ : 1 ≤ Z) :
   refine le_trans (sum_le_sum fun n _ ↦ ?_) (sum_Ioc_zeta_pow_le_mul_one_add_log_pow 4 hZ)
   exact_mod_cast sigma_zero_sq_le_zeta_pow_four n
 
-/-- The summatory divisor function satisfies `∑_{n ≤ Z} σ₀(n) ≤ Z (1 + log Z)` for `Z ≥ 1`. -/
+/-- The summatory divisor function satisfies $`\sum_{n \le Z} \sigma_0(n) \le Z (1 + \log Z)` for
+$`Z \ge 1`. -/
 theorem sum_Ioc_sigma_zero_le_mul_one_add_log {Z : ℝ} (hZ : 1 ≤ Z) :
     (∑ n ∈ Ioc 0 ⌊Z⌋₊, (sigma 0 n : ℝ)) ≤ Z * (1 + Real.log Z) := by
   simpa only [sq, zeta_mul_zeta, Nat.add_one_sub_one, pow_one] using
@@ -483,8 +496,8 @@ namespace TauCeti
 
 open Finset
 
-/-- An integer pair `(c, d)` with `d ∣ c` and `0 < |c| < Y` has `c = ±a` for a natural number
-`0 < a ≤ Y`, and `d` an integer divisor of `a`. -/
+/-- An integer pair $`(c, d)` with $`d \mid c` and $`0 < |c| < Y` has $`c = \pm a` for a natural
+number $`0 < a \le Y`, and $`d` an integer divisor of {lean}`a`. -/
 private theorem setOf_ne_zero_and_abs_lt_and_dvd_subset (Y : ℝ) :
     {p : ℤ × ℤ | p.1 ≠ 0 ∧ |(p.1 : ℝ)| < Y ∧ p.2 ∣ p.1} ⊆
       ↑((Ioc 0 ⌊Y⌋₊).biUnion fun a : ℕ ↦ ({(a : ℤ), -(a : ℤ)} : Finset ℤ) ×ˢ (a : ℤ).divisors) := by
@@ -496,14 +509,14 @@ private theorem setOf_ne_zero_and_abs_lt_and_dvd_subset (Y : ℝ) :
   rw [Nat.cast_natAbs, Int.cast_abs]
   exact hcY.le
 
-/-- There are finitely many integer pairs `(c, d)` with `d ∣ c` and `0 < |c| < Y`. -/
+/-- There are finitely many integer pairs $`(c, d)` with $`d \mid c` and $`0 < |c| < Y`. -/
 theorem finite_setOf_ne_zero_and_abs_lt_and_dvd (Y : ℝ) :
     {p : ℤ × ℤ | p.1 ≠ 0 ∧ |(p.1 : ℝ)| < Y ∧ p.2 ∣ p.1}.Finite :=
   (finite_toSet _).subset (setOf_ne_zero_and_abs_lt_and_dvd_subset Y)
 
-/-- The integer pairs `(c, d)` with `d ∣ c` and `0 < |c| < Y` number at most `4 Y (1 + log Y)`
-for `Y ≥ 1`. This is the summatory divisor bound over the integers, both signs of `c` and of
-`d` being counted. -/
+/-- The integer pairs $`(c, d)` with $`d \mid c` and $`0 < |c| < Y` number at most
+$`4 Y (1 + \log Y)` for $`Y \ge 1`. This is the summatory divisor bound over the integers, both
+signs of $`c` and of $`d` being counted. -/
 theorem ncard_setOf_ne_zero_and_abs_lt_and_dvd_le {Y : ℝ} (hY : 1 ≤ Y) :
     ({p : ℤ × ℤ | p.1 ≠ 0 ∧ |(p.1 : ℝ)| < Y ∧ p.2 ∣ p.1}.ncard : ℝ) ≤
       4 * (Y * (1 + Real.log Y)) := by
@@ -529,15 +542,16 @@ theorem ncard_setOf_ne_zero_and_abs_lt_and_dvd_le {Y : ℝ} (hY : 1 ≤ Y) :
 
 end TauCeti
 
-/-! ### The maximal order of the divisor count: upper bound -/
+/-! # The maximal order of the divisor count: upper bound -/
 
 namespace Nat
 
 open Finset
 
-/-- For all `d` and `l` and every `j`, `τ(d l) ^ j / (d l) ≤ (τ(d) ^ j / d) (τ(l) ^ j / l)` in a
-linearly ordered field, where `τ(n)` is the number of divisors of `n`: the weight `τ(n) ^ j / n`
-is submultiplicative, by `Nat.card_divisors_mul_le`. -/
+/-- For all {lean}`d` and {lean}`l` and every {lean}`j`,
+$`\tau(d l)^j / (d l) \le (\tau(d)^j / d) (\tau(l)^j / l)` in a linearly ordered field, where
+$`\tau(n)` is the number of divisors of $`n`: the weight $`\tau(n)^j / n` is submultiplicative, by
+{name}`Nat.card_divisors_mul_le`. -/
 theorem card_divisors_pow_div_mul_le {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     (j d l : ℕ) :
     (#(d * l).divisors : K) ^ j / (d * l : ℕ) ≤
@@ -549,10 +563,11 @@ theorem card_divisors_pow_div_mul_le {K : Type*} [Field K] [LinearOrder K] [IsSt
 
 variable {y : ℝ}
 
-/-- The elements `p ≤ y` of `n.primeFactors` contribute at most
-`y * log (1 + log n / log 2)` to `log d(n) = ∑_{p ∈ n.primeFactors} log (v_p(n) + 1)`, for every
-real `y ≥ 0`. For `n = 0` the set `n.primeFactors` is empty and the sum is zero. Together with
-the bound for the elements `p > y` this gives `Nat.log_card_divisors_le`. -/
+/-- The elements $`p \le y` of {lean}`n.primeFactors` contribute at most
+$`y \cdot \log(1 + \log n / \log 2)` to
+$`\log d(n) = \sum_{p \in \operatorname{primeFactors}(n)} \log(v_p(n) + 1)`, for every real
+$`y \ge 0`. For $`n = 0` the set {lean}`n.primeFactors` is empty and the sum is zero. Together with
+the bound for the elements $`p > y` this gives {forward}`Nat.log_card_divisors_le`. -/
 theorem sum_primeFactors_filter_le_log_factorization_add_one_le (n : ℕ) (hy : 0 ≤ y) :
     ∑ p ∈ n.primeFactors with ((p : ℕ) : ℝ) ≤ y, Real.log (n.factorization p + 1) ≤
       y * Real.log (1 + Real.log n / Real.log 2) := by
@@ -584,10 +599,11 @@ theorem sum_primeFactors_filter_le_log_factorization_add_one_le (n : ℕ) (hy : 
         nsmul_eq_mul _ _
     _ ≤ y * Real.log (1 + Real.log n / Real.log 2) := mul_le_mul_of_nonneg_right hcard hB
 
-/-- The elements `p > y` of `n.primeFactors` contribute at most `log 2 * log n / log y` to
-`log d(n) = ∑_{p ∈ n.primeFactors} log (v_p(n) + 1)`, for every real `y > 1`. For `n = 0` the set
-`n.primeFactors` is empty and the sum is zero. Together with the bound for the elements `p ≤ y`
-this gives `Nat.log_card_divisors_le`. -/
+/-- The elements $`p > y` of {lean}`n.primeFactors` contribute at most
+$`\log 2 \cdot \log n / \log y` to
+$`\log d(n) = \sum_{p \in \operatorname{primeFactors}(n)} \log(v_p(n) + 1)`, for every real
+$`y > 1`. For $`n = 0` the set {lean}`n.primeFactors` is empty and the sum is zero. Together with
+the bound for the elements $`p \le y` this gives {forward}`Nat.log_card_divisors_le`. -/
 theorem sum_primeFactors_filter_gt_log_factorization_add_one_le (n : ℕ) (hy : 1 < y) :
     ∑ p ∈ n.primeFactors with y < ((p : ℕ) : ℝ), Real.log (n.factorization p + 1) ≤
       Real.log 2 * Real.log n / Real.log y := by
@@ -620,8 +636,9 @@ theorem sum_primeFactors_filter_gt_log_factorization_add_one_le (n : ℕ) (hy : 
         mul_le_mul_of_nonneg_left hsum (div_nonneg (Real.log_pos one_lt_two).le hlogy.le)
     _ = Real.log 2 * Real.log n / Real.log y := by ring
 
-/-- For every natural number `n` and every real cutoff `y > 1`, the logarithm of the number of
-divisors of `n` is at most `y * log (1 + log n / log 2) + log 2 * log n / log y`. -/
+/-- For every natural number {lean}`n` and every real cutoff $`y > 1`, the logarithm of the number
+of divisors of {lean}`n` is at most
+$`y \cdot \log(1 + \log n / \log 2) + \log 2 \cdot \log n / \log y`. -/
 theorem log_card_divisors_le (n : ℕ) (hy : 1 < y) :
     Real.log (#n.divisors) ≤
       y * Real.log (1 + Real.log n / Real.log 2) + Real.log 2 * Real.log n / Real.log y := by
@@ -638,9 +655,9 @@ namespace TauCeti
 
 open Filter Real
 
-/-- **Upper bound for the maximal order of the divisor function** (Wigert). For every `ε > 0`,
-every sufficiently large natural number `n` has at most
-`exp ((log 2 + ε) * log n / log (log n))` divisors. -/
+/-- *Upper bound for the maximal order of the divisor function* (Wigert). For every
+$`\varepsilon > 0`, every sufficiently large natural number $`n` has at most
+{forward_lean}`exp ((log 2 + ε) * log n / log (log n))` divisors. -/
 theorem eventually_card_divisors_le_exp {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ n : ℕ in atTop,
       (n.divisors.card : ℝ) ≤ exp ((log 2 + ε) * log n / log (log n)) := by

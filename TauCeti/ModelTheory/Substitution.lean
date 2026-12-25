@@ -7,54 +7,69 @@ module
 
 public import TauCeti.ModelTheory.Infinitary.FreeVarSupport
 public import TauCeti.ModelTheory.Term.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Substitution in first-order formulas
 
-Mathlib's `FirstOrder.Language.BoundedFormula.subst` replaces the free variables of a bounded
-formula by terms and leaves its bound variables alone. This file records how it composes with
-itself and with `FirstOrder.Language.BoundedFormula.toFormula`, which turns the bound positions in
+Mathlib's {name}`FirstOrder.Language.BoundedFormula.subst` replaces the free variables of a bounded
+formula by terms and leaves its bound variables alone. This file records how it composes with itself
+and with {name}`FirstOrder.Language.BoundedFormula.toFormula`, which turns the bound positions in
 scope into free variables, and computes the free variables of a substituted, relabelled or opened
 formula.
 
-The free-variable computations are transported from the infinitary free-variable support along
-the embedding `FirstOrder.Language.BoundedFormula.toInf`, where substitution and relabelling are
-already computed. Finally, a language map `g : L →ᴸ L'` commutes with relabelling, opening and
-substitution and keeps the free variables of a formula; this is what carries derivations of a proof
-system along `g`.
+The free-variable computations are transported from the infinitary free-variable support along the
+embedding {name}`FirstOrder.Language.BoundedFormula.toInf`, where substitution and relabelling are
+already computed. Finally, a language map $`g` from $`L` to $`L'` commutes with relabelling, opening
+and substitution and keeps the free variables of a formula; this is what carries derivations of a
+proof system along $`g`.
 
 ## Main results
 
-* `FirstOrder.Language.BoundedFormula.subst_falsum`, `subst_equal`, `subst_rel`, `subst_imp` and
-  `subst_all`: substitution on each constructor.
-* `FirstOrder.Language.BoundedFormula.subst_not`, `subst_bot`, `subst_top`, `subst_inf`,
-  `subst_sup` and `subst_ex`: substitution on Mathlib's defined connectives.
-* `FirstOrder.Language.BoundedFormula.subst_var`: substituting each free variable by itself.
-* `FirstOrder.Language.BoundedFormula.subst_congr`: substitutions agreeing on the free variables
-  of a formula agree on the formula; `subst_update_of_notMem` is the case of an update at a
-  variable that is not free.
-* `FirstOrder.Language.Formula.subst_equal`: substitution into an equation of terms.
-* `FirstOrder.Language.BoundedFormula.subst_subst`: two substitutions compose to one.
-* `FirstOrder.Language.BoundedFormula.relabel_subst_eq_subst_relabel`: substitution commutes with
-  relabelling when the two agree on each variable.
-* `FirstOrder.Language.BoundedFormula.toFormula_subst`: opening the bound positions of a
+* {forward}`FirstOrder.Language.BoundedFormula.subst_falsum`,
+  {forward_lean (ns := FirstOrder.Language.Formula)}`subst_equal`,
+  {forward (full := FirstOrder.Language.BoundedFormula.subst_rel)}`subst_rel`,
+  {forward (full := FirstOrder.Language.BoundedFormula.subst_imp)}`subst_imp` and
+  {forward (full := FirstOrder.Language.BoundedFormula.subst_all)}`subst_all`: substitution on each
+  constructor.
+* {forward}`FirstOrder.Language.BoundedFormula.subst_not`,
+  {forward (full := FirstOrder.Language.BoundedFormula.subst_bot)}`subst_bot`,
+  {forward (full := FirstOrder.Language.BoundedFormula.subst_top)}`subst_top`,
+  {forward (full := FirstOrder.Language.BoundedFormula.subst_inf)}`subst_inf`,
+  {forward (full := FirstOrder.Language.BoundedFormula.subst_sup)}`subst_sup` and
+  {forward (full := FirstOrder.Language.BoundedFormula.subst_ex)}`subst_ex`: substitution on
+  Mathlib's defined connectives.
+* {forward}`FirstOrder.Language.BoundedFormula.subst_var`: substituting each free variable by
+  itself.
+* {forward}`FirstOrder.Language.BoundedFormula.subst_congr`: substitutions agreeing on the free
+  variables of a formula agree on the formula;
+  {forward (full := FirstOrder.Language.BoundedFormula.subst_update_of_notMem)}`subst_update_of_notMem`
+  is the case of an update at a variable that is not free.
+* {forward}`FirstOrder.Language.Formula.subst_equal`: substitution into an equation of terms.
+* {forward}`FirstOrder.Language.BoundedFormula.subst_subst`: two substitutions compose to one.
+* {forward}`FirstOrder.Language.BoundedFormula.relabel_subst_eq_subst_relabel`: substitution
+  commutes with relabelling when the two agree on each variable.
+* {forward}`FirstOrder.Language.BoundedFormula.toFormula_subst`: opening the bound positions of a
   substituted formula is substituting in the opened formula.
-* `FirstOrder.Language.BoundedFormula.freeVarFinset_subst`: the free variables after a
+* {forward}`FirstOrder.Language.BoundedFormula.freeVarFinset_subst`: the free variables after a
   substitution are the variables of the terms substituted for the free variables.
-* `FirstOrder.Language.BoundedFormula.mem_freeVarFinset_relabel`: the free variables after a
-  relabelling.
-* `FirstOrder.Language.BoundedFormula.exists_forall_notMem_freeVarFinset`: a finite set of
+* {forward}`FirstOrder.Language.BoundedFormula.mem_freeVarFinset_relabel`: the free variables after
+  a relabelling.
+* {forward}`FirstOrder.Language.BoundedFormula.exists_forall_notMem_freeVarFinset`: a finite set of
   formulas over infinitely many variables leaves a variable free in none of them.
-* `FirstOrder.Language.BoundedFormula.inl_mem_freeVarFinset_toFormula`: opening the bound
+* {forward}`FirstOrder.Language.BoundedFormula.inl_mem_freeVarFinset_toFormula`: opening the bound
   positions keeps the free variables, as the left summand.
-* `FirstOrder.Language.LHom.onBoundedFormula_relabel`,
-  `FirstOrder.Language.LHom.onFormula_relabel`,
-  `FirstOrder.Language.LHom.onFormula_toFormula`,
-  `FirstOrder.Language.LHom.onBoundedFormula_subst` and
-  `FirstOrder.Language.LHom.onFormula_subst`: a language map commutes with relabelling,
+* {forward}`FirstOrder.Language.LHom.onBoundedFormula_relabel`,
+  {forward}`FirstOrder.Language.LHom.onFormula_relabel`,
+  {forward}`FirstOrder.Language.LHom.onFormula_toFormula`,
+  {forward}`FirstOrder.Language.LHom.onBoundedFormula_subst` and
+  {forward}`FirstOrder.Language.LHom.onFormula_subst`: a language map commutes with relabelling,
   opening the bound positions and substitution.
-* `FirstOrder.Language.LHom.freeVarFinset_onBoundedFormula` and
-  `FirstOrder.Language.LHom.freeVarFinset_onFormula`: a language map keeps the free variables.
+* {forward}`FirstOrder.Language.LHom.freeVarFinset_onBoundedFormula` and
+  {forward}`FirstOrder.Language.LHom.freeVarFinset_onFormula`: a language map keeps the free
+  variables.
 -/
 
 public section
@@ -186,10 +201,10 @@ theorem subst_subst (φ : L.BoundedFormula α n) (f : α → L.Term β) (g : β 
   | imp φ ψ ihφ ihψ => simp [ihφ, ihψ]
   | all φ ih => simp [ih]
 
-/-- Substitution commutes with relabelling: substituting `F` and then relabelling along `g` is
-relabelling along `g'` and then substituting `F'`, provided the two agree on each variable. A
-variable that `g'` sends to a new bound position `j` must be sent by `F` to a term that `g`
-relabels to that bound position. -/
+/-- Substitution commutes with relabelling: substituting {lean}`F` and then relabelling along
+{lean}`g` is relabelling along {lean}`g'` and then substituting {lean}`F'`, provided the two agree
+on each variable. A variable that {lean}`g'` sends to a new bound position $`j` must be sent by
+{lean}`F` to a term that {lean}`g` relabels to that bound position. -/
 theorem relabel_subst_eq_subst_relabel {δ ε γ' : Type*} {m : ℕ} (F : γ → L.Term δ)
     (g : δ → ε ⊕ Fin m) (g' : γ → γ' ⊕ Fin m) (F' : γ' → L.Term ε)
     (h : ∀ c, (F c).relabel g =

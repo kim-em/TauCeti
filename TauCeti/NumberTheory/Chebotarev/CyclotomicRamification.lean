@@ -10,18 +10,21 @@ public import Mathlib.NumberTheory.Cyclotomic.Basic
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
 
+set_option doc.verso true
+
 /-!
 # Ramification at primes dividing a cyclotomic level
 
-For a cyclotomic extension of `ℚ`, a prime dividing the level ramifies, provided that a prime
-of norm two divides the level to at least the second power. This excludes primes dividing the
+For a cyclotomic extension of $`\mathbb{Q}`, a prime dividing the level ramifies, provided that a
+prime of norm two divides the level to at least the second power. This excludes primes dividing the
 level from Frobenius fibres when the level is not congruent to two modulo four.
 
 ## References
 
-* L. Washington, *Introduction to Cyclotomic Fields*, Chapter 2.
-* `IsCyclotomicExtension.Rat.ramificationIdx_eq` in
-  `Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal` supplies the ramification-index formula.
+* L. Washington, _Introduction to Cyclotomic Fields_, Chapter 2.
+* {name}`IsCyclotomicExtension.Rat.ramificationIdx_eq` in
+  {module}`Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal` supplies the ramification-index
+  formula.
 -/
 
 public section

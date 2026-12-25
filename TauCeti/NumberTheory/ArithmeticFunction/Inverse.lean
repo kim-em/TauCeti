@@ -7,17 +7,20 @@ module
 
 public import Mathlib.NumberTheory.ArithmeticFunction.Defs
 import TauCeti.NumberTheory.ArithmeticFunction.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dirichlet inverses of multiplicative functions
 
-If `f` is a multiplicative arithmetic function and `f * g = 1` for the Dirichlet convolution, then
-`g` is multiplicative.
+If $`f` is a multiplicative arithmetic function and $`f \cdot g = 1` for the Dirichlet convolution,
+then $`g` is multiplicative.
 
 ## Main results
 
-* `ArithmeticFunction.IsMultiplicative.of_mul_eq_one`: a Dirichlet inverse of a multiplicative
-  function is multiplicative.
+* {forward}`ArithmeticFunction.IsMultiplicative.of_mul_eq_one`: a Dirichlet inverse of a
+  multiplicative function is multiplicative.
 -/
 
 public section
@@ -26,8 +29,8 @@ namespace ArithmeticFunction
 
 variable {R : Type*} [CommSemiring R] {f g : ArithmeticFunction R}
 
-/-- **A Dirichlet inverse of a multiplicative function is multiplicative.** If `f` is
-multiplicative and `f * g = 1`, then `g` is multiplicative. -/
+/-- *A Dirichlet inverse of a multiplicative function is multiplicative.* If {lean}`f` is
+multiplicative and $`f \cdot g = 1`, then {lean}`g` is multiplicative. -/
 theorem IsMultiplicative.of_mul_eq_one (hf : f.IsMultiplicative) (hfg : f * g = 1) :
     g.IsMultiplicative := by
   have hg1 : g 1 = 1 := by

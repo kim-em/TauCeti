@@ -7,20 +7,23 @@ module
 
 public import TauCeti.NumberTheory.BinaryQuadraticForm.QuadraticMap
 import Mathlib.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized change of variables for binary quadratic forms
 
-`TauCeti.BinaryQuadraticForm.normalizedAction` pulls back along the transpose of an
-invertible matrix and divides by its determinant. It uses `QuadraticMap.toBinaryQuadraticForm`
+{forward}`TauCeti.BinaryQuadraticForm.normalizedAction` pulls back along the transpose of an
+invertible matrix and divides by its determinant. It uses {name}`QuadraticMap.toBinaryQuadraticForm`
 to read the coefficients of the resulting quadratic map in the standard basis.
 The changes compose in matrix multiplication order and preserve the discriminant over any
-commutative ring, without a hypothesis on `2`.
+commutative ring, without a hypothesis on $`2`.
 
 ## References
 
-Calegari–Geraghty, *Minimal modularity lifting for nonregular symplectic representations*
-(2020), §8.2, pp. 56–57 (internal pagination), use `M · Q = (det M)⁻¹ M Q Mᵀ` for the
+Calegari–Geraghty, _Minimal modularity lifting for nonregular symplectic representations_
+(2020), §8.2, pp. 56–57 (internal pagination), use $`M \cdot Q = (\det M)^{-1} M Q M^T` for the
 action on Fourier indices.
 -/
 
@@ -33,14 +36,14 @@ namespace TauCeti.BinaryQuadraticForm
 
 variable {R : Type*} [CommRing R]
 
-/-- The normalized pullback of `Q` along `Mᵀ`, scaled by the inverse of `M.det`. -/
+/-- The normalized pullback of {lean}`Q` along $`M^T`, scaled by the inverse of {lean}`M.det`. -/
 noncomputable def normalizedAction (Q : BinaryQuadraticForm R) (M : GL (Fin 2) R) :
     BinaryQuadraticForm R :=
   let t := (M : Matrix (Fin 2) (Fin 2) R)ᵀ.mulVecLin
   (↑(M.det⁻¹) : R) • (Q.toQuadraticMap.comp t).toBinaryQuadraticForm (Pi.basisFun R (Fin 2))
 
-/-- Evaluation after normalized change of variables is evaluation at `Mᵀ v`, divided by
-`M.det`. -/
+/-- Evaluation after normalized change of variables is evaluation at $`M^T v`, divided by
+{lean}`M.det`. -/
 @[simp] theorem eval_normalizedAction (Q : BinaryQuadraticForm R) (M : GL (Fin 2) R) (x y : R) :
     (Q.normalizedAction M).eval x y =
       (↑(M.det⁻¹) : R) * Q.eval (((M : Matrix (Fin 2) (Fin 2) R)ᵀ *ᵥ ![x, y]) 0)
@@ -58,7 +61,7 @@ noncomputable def normalizedAction (Q : BinaryQuadraticForm R) (M : GL (Fin 2) R
   simp only [eval_normalizedAction, map_one, inv_one, Units.val_one, one_mul,
     transpose_one, one_mulVec, cons_val_zero, cons_val_one]
 
-/-- Changing variables first by `N` and then by `M` is the change by `M * N`. -/
+/-- Changing variables first by {lean}`N` and then by {lean}`M` is the change by $`M \cdot N`. -/
 theorem normalizedAction_mul (Q : BinaryQuadraticForm R) (M N : GL (Fin 2) R) :
     Q.normalizedAction (M * N) = (Q.normalizedAction N).normalizedAction M := by
   apply eval_injective
@@ -70,21 +73,21 @@ theorem normalizedAction_mul (Q : BinaryQuadraticForm R) (M N : GL (Fin 2) R) :
   rw [hv]
   ac_rfl
 
-/-- The `x²` coefficient is the form evaluated on the first row, divided by the determinant. -/
+/-- The $`x^2` coefficient is the form evaluated on the first row, divided by the determinant. -/
 @[simp] theorem normalizedAction_a (Q : BinaryQuadraticForm R) (M : GL (Fin 2) R) :
     (Q.normalizedAction M).a = (↑(M.det⁻¹) : R) *
       (Q.a * M 0 0 ^ 2 + Q.b * M 0 0 * M 0 1 + Q.c * M 0 1 ^ 2) := by
   rw [← eval_one_zero, eval_normalizedAction]
   simp [mulVec, dotProduct, Fin.sum_univ_two, eval_def]
 
-/-- The `y²` coefficient is the form evaluated on the second row, divided by the determinant. -/
+/-- The $`y^2` coefficient is the form evaluated on the second row, divided by the determinant. -/
 @[simp] theorem normalizedAction_c (Q : BinaryQuadraticForm R) (M : GL (Fin 2) R) :
     (Q.normalizedAction M).c = (↑(M.det⁻¹) : R) *
       (Q.a * M 1 0 ^ 2 + Q.b * M 1 0 * M 1 1 + Q.c * M 1 1 ^ 2) := by
   rw [← eval_zero_one, eval_normalizedAction]
   simp [mulVec, dotProduct, Fin.sum_univ_two, eval_def]
 
-/-- The `xy` coefficient is the polar form on the two rows, divided by the determinant. -/
+/-- The $`xy` coefficient is the polar form on the two rows, divided by the determinant. -/
 @[simp] theorem normalizedAction_b (Q : BinaryQuadraticForm R) (M : GL (Fin 2) R) :
     (Q.normalizedAction M).b = (↑(M.det⁻¹) : R) *
       (2 * Q.a * M 0 0 * M 1 0 +
@@ -123,7 +126,7 @@ theorem normalizedAction_mapGL {S : Type*} [CommRing S] [Algebra R S]
       Matrix.transpose_map]
   rw [hGL, normalizedAction_coe_specialLinearGroup, htranspose, map_inv]
 
-/-- Normalized change of variables by an invertible matrix preserves `Q.discrim`. -/
+/-- Normalized change of variables by an invertible matrix preserves {lean}`Q.discrim`. -/
 @[simp] theorem discrim_normalizedAction (Q : BinaryQuadraticForm R) (M : GL (Fin 2) R) :
     (Q.normalizedAction M).discrim = Q.discrim := by
   have hdet : (↑(M.det⁻¹) : R) * (M : Matrix (Fin 2) (Fin 2) R).det = 1 := by

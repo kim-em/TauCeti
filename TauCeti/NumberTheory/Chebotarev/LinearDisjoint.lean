@@ -8,32 +8,36 @@ module
 public import TauCeti.NumberTheory.Chebotarev.FrobeniusPrimeSet
 public import TauCeti.NumberTheory.NumberField.SplitsCompletely.LinearDisjoint
 import TauCeti.NumberTheory.Chebotarev.Density.Chebotarev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely many primes whose Frobenius elements exhaust a Galois group
 
-Let `L / K` be a finite Galois extension of number fields and `B` a finite set of primes of `𝓞 K`.
-By the Chebotarev density theorem every conjugacy class of `Gal(L/K)` is the Artin class of
-infinitely many primes, so one prime outside `B` can be chosen in each class. This gives a finite
-set `T` of primes of `𝓞 K`, disjoint from `B` and unramified in `L`, such that every element of
-`Gal(L/K)` is an arithmetic Frobenius at some prime of `𝓞 L` above `T`. In particular these
-Frobenius elements generate `Gal(L/K)`.
+Let $`L / K` be a finite Galois extension of number fields and $`B` a finite set of primes of
+$`\mathcal{O} K`. By the Chebotarev density theorem every conjugacy class of
+$`\operatorname{Gal}(L/K)` is the Artin class of infinitely many primes, so one prime outside $`B`
+can be chosen in each class. This gives a finite set $`T` of primes of $`\mathcal{O} K`, disjoint
+from $`B` and unramified in $`L`, such that every element of $`\operatorname{Gal}(L/K)` is an
+arithmetic Frobenius at some prime of $`\mathcal{O} L` above $`T`. In particular these Frobenius
+elements generate $`\operatorname{Gal}(L/K)`.
 
-Combined with `IntermediateField.linearDisjoint_of_closure_isArithFrobAt_eq_top`, this produces,
-for a finite Galois extension `D / K`, finitely many primes outside any prescribed finite set such
-that every finite extension of `K` in which they all split completely is linearly disjoint from
-`D`. Imposing complete splitting at these primes is how one makes a field constructed with
+Combined with {name}`IntermediateField.linearDisjoint_of_closure_isArithFrobAt_eq_top`, this
+produces, for a finite Galois extension $`D / K`, finitely many primes outside any prescribed finite
+set such that every finite extension of $`K` in which they all split completely is linearly disjoint
+from $`D`. Imposing complete splitting at these primes is how one makes a field constructed with
 prescribed local behaviour linearly disjoint from a given Galois extension, as in the construction
 of soluble extensions with prescribed completions and in Moret-Bailly's theorem.
 
 ## Main results
 
-* `NumberField.Chebotarev.exists_finset_forall_mem_frobeniusPrimeSet`: a finite set of unramified
-  primes outside `B` meeting every Frobenius fibre.
-* `NumberField.Chebotarev.exists_finset_closure_isArithFrobAt_eq_top`: a finite set of unramified
-  primes outside `B` whose Frobenius elements generate `Gal(L/K)`.
-* `IntermediateField.exists_finset_forall_linearDisjoint`: a finite set of primes outside `B`,
-  unramified in `D`, at which complete splitting forces linear disjointness from `D`.
+* {forward}`NumberField.Chebotarev.exists_finset_forall_mem_frobeniusPrimeSet`: a finite set of
+  unramified primes outside $`B` meeting every Frobenius fibre.
+* {forward}`NumberField.Chebotarev.exists_finset_closure_isArithFrobAt_eq_top`: a finite set of
+  unramified primes outside $`B` whose Frobenius elements generate $`\operatorname{Gal}(L/K)`.
+* {forward}`IntermediateField.exists_finset_forall_linearDisjoint`: a finite set of primes outside
+  $`B`, unramified in $`D`, at which complete splitting forces linear disjointness from $`D`.
 
 ## References
 
@@ -50,9 +54,10 @@ namespace NumberField.Chebotarev
 variable (K L : Type*) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
   [IsGalois K L]
 
-/-- **Every Frobenius class is met outside a finite set.** For a finite Galois extension `L / K`
-of number fields and a finite set `B` of primes of `𝓞 K`, there is a finite set `T` of primes of
-`𝓞 K`, disjoint from `B` and unramified in `L`, containing a prime of every Artin class. -/
+/-- *Every Frobenius class is met outside a finite set.* For a finite Galois extension $`L / K` of
+number fields and a finite set {lean}`B` of primes of {lean}`𝓞 K`, there is a finite set $`T` of
+primes of {lean}`𝓞 K`, disjoint from {lean}`B` and unramified in {lean}`L`, containing a prime of
+every Artin class. -/
 theorem exists_finset_forall_mem_frobeniusPrimeSet {B : Set (HeightOneSpectrum (𝓞 K))}
     (hB : B.Finite) :
     ∃ T : Finset (HeightOneSpectrum (𝓞 K)), Disjoint (T : Set (HeightOneSpectrum (𝓞 K))) B ∧
@@ -68,10 +73,10 @@ theorem exists_finset_forall_mem_frobeniusPrimeSet {B : Set (HeightOneSpectrum (
   · simp only [Set.Finite.mem_toFinset, Set.forall_mem_range]
     exact fun C ↦ frobeniusPrimeSet_subset_compl_ramifiedPrimes C (hf C).1
 
-/-- **Frobenius elements outside a finite set generate.** For a finite Galois extension `L / K`
-of number fields and a finite set `B` of primes of `𝓞 K`, there is a finite set `T` of primes of
-`𝓞 K`, disjoint from `B` and unramified in `L`, such that the arithmetic Frobenius elements at the
-primes of `𝓞 L` above `T` generate `Gal(L/K)`. -/
+/-- *Frobenius elements outside a finite set generate.* For a finite Galois extension $`L / K` of
+number fields and a finite set {lean}`B` of primes of {lean}`𝓞 K`, there is a finite set $`T` of
+primes of {lean}`𝓞 K`, disjoint from {lean}`B` and unramified in {lean}`L`, such that the arithmetic
+Frobenius elements at the primes of {lean}`𝓞 L` above $`T` generate $`\operatorname{Gal}(L/K)`. -/
 theorem exists_finset_closure_isArithFrobAt_eq_top {B : Set (HeightOneSpectrum (𝓞 K))}
     (hB : B.Finite) :
     ∃ T : Finset (HeightOneSpectrum (𝓞 K)), Disjoint (T : Set (HeightOneSpectrum (𝓞 K))) B ∧
@@ -91,11 +96,11 @@ namespace IntermediateField
 
 variable {K Ω : Type*} [Field K] [NumberField K] [Field Ω] [Algebra K Ω]
 
-/-- **Complete splitting at finitely many primes forces linear disjointness.** Let `D / K` be a
-finite Galois extension inside `Ω` and `B` a finite set of primes of `𝓞 K`. There is a finite set
-`T` of primes of `𝓞 K`, disjoint from `B` and unramified in `D`, such that every finite extension
-`E / K` inside `Ω` in which every prime of `T` splits completely is linearly disjoint from `D` over
-`K`. -/
+/-- *Complete splitting at finitely many primes forces linear disjointness.* Let $`D / K` be a
+finite Galois extension inside {lean}`Ω` and {lean}`B` a finite set of primes of {lean}`𝓞 K`. There
+is a finite set $`T` of primes of {lean}`𝓞 K`, disjoint from {lean}`B` and unramified in {lean}`D`,
+such that every finite extension $`E / K` inside {lean}`Ω` in which every prime of $`T` splits
+completely is linearly disjoint from {lean}`D` over {lean}`K`. -/
 theorem exists_finset_forall_linearDisjoint (D : IntermediateField K Ω) [FiniteDimensional K D]
     [IsGalois K D] {B : Set (HeightOneSpectrum (𝓞 K))} (hB : B.Finite) :
     ∃ T : Finset (HeightOneSpectrum (𝓞 K)), Disjoint (T : Set (HeightOneSpectrum (𝓞 K))) B ∧

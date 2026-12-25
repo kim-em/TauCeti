@@ -9,41 +9,46 @@ public import TauCeti.NumberTheory.CircleMethod.TypeISum
 import Mathlib.Data.Nat.Dist
 import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.Algebra.BigOperators.Finset.WeightedCauchySchwarz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Type II sums for additive twists
 
-For `α` close to a reduced fraction, `|α - c / q| ≤ q⁻²` with `gcd(c, q) = 1`, this file proves
-the type II (bilinear) bound of the circle method: for all complex coefficients `a`, `b` on `ℕ`,
-the sum `∑_{M < m ≤ 2M} ∑_{n ≤ N / m} a(m) b(n) e(αmn)` has absolute value at most
+For $`\alpha` close to a reduced fraction, $`|\alpha - c / q| \le q^{-2}` with $`\gcd(c, q) = 1`,
+this file proves the type II (bilinear) bound of the circle method: for all complex coefficients
+$`a`, $`b` on $`\mathbb{N}`, the sum `∑_{M < m ≤ 2M} ∑_{n ≤ N / m} a(m) b(n) e(αmn)` has absolute
+value at most
 
 `6 ‖a‖₂ ‖b‖₂ ((N / M + M + N / q + q) log (2Nq))^(1/2)`
 
-(`TauCeti.norm_typeII_le`), where `n ≤ N / m` means `0 < n ≤ ⌊N / m⌋`,
+({forward}`TauCeti.norm_typeII_le`), where $`n \le N / m` means $`0 < n \le \lfloor N / m\rfloor`,
 `‖a‖₂² = ∑_{M < m ≤ 2M} |a(m)|²` and `‖b‖₂² = ∑_{0 < n ≤ N / M} |b(n)|²`. Together with the type I
-bound `TauCeti.sum_min_inv_distInt_le` it is the input for Vinogradov's bound on exponential
+bound {name}`TauCeti.sum_min_inv_distInt_le` it is the input for Vinogradov's bound on exponential
 sums over primes, after Vaughan's identity splits `∑ Λ(n) e(nα)` into sums of type I and type II.
 
 The proof is the standard one (Davenport, Chapter 25). Write `T(m) = ∑_{n ≤ N / m} b(n) e(αmn)`.
 
-* Cauchy–Schwarz in `m` bounds the square of the left side by `‖a‖₂² ∑_m |T(m)|²`.
-* Expanding `|T(m)|²` and summing over `m` first gives
-  `∑_m |T(m)|² = ∑_{n, n'} b(n) conj(b(n')) ∑_m e(mα(n - n'))`, where `m` runs over the integers
-  of `(M, 2M]` with `mn ≤ N` and `mn' ≤ N`, an interval of length at most `M`. The geometric-sum
-  bound `TauCeti.norm_sum_Ioc_expTwoPiI_le` bounds the inner sum by `min(M, 1 / ‖α(n - n')‖)`.
-* With `|b(n) b(n')| ≤ (|b(n)|² + |b(n')|²) / 2` and the symmetry of the weight in `n, n'`,
+* Cauchy–Schwarz in $`m` bounds the square of the left side by `‖a‖₂² ∑_m |T(m)|²`.
+* Expanding `|T(m)|²` and summing over $`m` first gives
+  `∑_m |T(m)|² = ∑_{n, n'} b(n) conj(b(n')) ∑_m e(mα(n - n'))`, where $`m` runs over the integers of
+  $`(M, 2M]` with $`mn \le N` and $`mn' \le N`, an interval of length at most $`M`. The
+  geometric-sum bound {name}`TauCeti.norm_sum_Ioc_expTwoPiI_le` bounds the inner sum by
+  $`\min(M, 1 / \|\alpha(n - n')\|)`.
+* With `|b(n) b(n')| ≤ (|b(n)|² + |b(n')|²) / 2` and the symmetry of the weight in $`n, n'`,
   `∑_m |T(m)|² ≤ ‖b‖₂² (2M + 2 ∑_{1 ≤ h ≤ N / M} min(M, 1 / ‖hα‖))`, since each value
-  `h = |n - n'|` occurs for at most two `n'`.
-* For `h ≤ N / M`, `M ≤ N / h`, so the type I bound with `X = N` bounds the last sum by
+  $`h = |n - n'|` occurs for at most two $`n'`.
+* For $`h \le N / M`, $`M \le N / h`, so the type I bound with $`X = N` bounds the last sum by
   `16 (N / q + N / M + q) log (2Nq)`.
 
-As in `TauCeti.norm_sum_expTwoPiI_le`, the minimum `min(M, 1 / ‖x‖)` takes the value `M` when
-`‖x‖ = 0`.
+As in {name}`TauCeti.norm_sum_expTwoPiI_le`, the minimum $`\min(M, 1 / \|x\|)` takes the value $`M`
+when $`\|x\| = 0`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., GTM 74, Springer, 2000, Chapter 25.
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, AMS Colloquium Publications 53, 2004,
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., GTM 74, Springer, 2000, Chapter 25.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, AMS Colloquium Publications 53, 2004,
   §13.5.
 -/
 
@@ -55,8 +60,9 @@ open Finset
 
 namespace TauCeti
 
-/-- The sum of `e(mα(n - n'))` over the `m ∈ (M, 2M]` with `mn ≤ N` and `mn' ≤ N` is at most
-`min(M, 1 / ‖|n - n'| α‖)`, with the value `M` when `‖|n - n'| α‖ = 0`. -/
+/-- The sum of `e(mα(n - n'))` over the $`m \in (M, 2M]` with $`mn \le N` and $`mn' \le N` is at
+most $`\min(M, 1 / \||n - n'| \alpha\|)`, with the value {lean}`M` when $`\||n - n'| \alpha\| = 0`.
+-/
 private theorem norm_sum_filter_Ioc_expTwoPiI_le (M N : ℕ) {n n' : ℕ} (hn : 0 < n) (hn' : 0 < n')
     (α : ℝ) :
     ‖∑ m ∈ Ioc M (2 * M) with m * n ≤ N ∧ m * n' ≤ N,
@@ -79,8 +85,8 @@ private theorem norm_sum_filter_Ioc_expTwoPiI_le (M N : ℕ) {n n' : ℕ} (hn : 
   rw [hI, ← hdist]
   exact norm_sum_Ioc_expTwoPiI_le_ite_min_inv_distInt hlen _
 
-/-- For `M ≤ m`, the inner sum over `n ≤ N / m` is the sum over `n ≤ N / M` cut off at
-`mn ≤ N`. -/
+/-- For $`M \le m`, the inner sum over $`n \le N / m` is the sum over $`n \le N / M` cut off at
+$`mn \le N`. -/
 private theorem sum_Ioc_div_eq_sum_ite (b : ℕ → ℂ) (α : ℝ) {M N m : ℕ} (hM : 0 < M)
     (hMm : M ≤ m) :
     ∑ n ∈ Ioc 0 (N / m), b n * expTwoPiI (α * m * n) =
@@ -93,7 +99,7 @@ private theorem sum_Ioc_div_eq_sum_ite (b : ℕ → ℂ) (α : ℝ) {M N m : ℕ
   exact ⟨fun h ↦ ⟨⟨h.1, (Nat.mul_le_mul_left n hMm).trans h.2⟩, h.2⟩,
     fun h ↦ ⟨h.1.1, h.2⟩⟩
 
-/-- Expanding `|T(m)|²` and summing over `m` first:
+/-- Expanding `|T(m)|²` and summing over $`m` first:
 `∑_m |T(m)|² = ∑_{n, n'} b(n) conj(b(n')) ∑_{m : mn ≤ N, mn' ≤ N} e(mα(n - n'))`. -/
 private theorem ofReal_sum_norm_sq_eq (M N : ℕ) (b : ℕ → ℂ) (α : ℝ) :
     ((∑ m ∈ Ioc M (2 * M), ‖∑ n ∈ Ioc 0 (N / m), b n * expTwoPiI (α * m * n)‖ ^ 2 : ℝ) : ℂ) =
@@ -155,8 +161,8 @@ private theorem sum_norm_sq_le_mul_sum_ite (M N : ℕ) (b : ℕ → ℂ) (α : �
         rw [← sum_mul]
         simp [hw_def]
 
-/-- For `h ≤ N / M` the cap `M` is at most `N / h`, so the sum of `min(M, 1 / ‖hα‖)` over
-`1 ≤ h ≤ N / M` is a type I sum with `X = N`, at most `16 (N / q + N / M + q) log (2Nq)`. -/
+/-- For $`h \le N / M` the cap {lean}`M` is at most $`N / h`, so the sum of `min(M, 1 / ‖hα‖)` over
+$`1 \le h \le N / M` is a type I sum with $`X = N`, at most `16 (N / q + N / M + q) log (2Nq)`. -/
 private theorem sum_Icc_ite_min_inv_distInt_le {α : ℝ} {c : ℤ} {q : ℕ} (hq : 0 < q)
     (hc : Int.gcd c q = 1) (hα : |α - c / q| ≤ 1 / (q : ℝ) ^ 2) (M N : ℕ) :
     ∑ k ∈ Icc 1 (N / M),
@@ -185,8 +191,8 @@ private theorem sum_Icc_ite_min_inv_distInt_le {α : ℝ} {c : ℤ} {q : ℕ} (h
         gcongr
         exact Nat.cast_div_le
 
-/-- **The mean-square bound** dual to the type II bound: for `α` as in `norm_typeII_le` and
-`T(m) = ∑_{n ≤ N / m} b(n) e(αmn)`,
+/-- *The mean-square bound* dual to the type II bound: for {lean}`α` as in {forward}`norm_typeII_le`
+and `T(m) = ∑_{n ≤ N / m} b(n) e(αmn)`,
 `∑_{M < m ≤ 2M} |T(m)|² ≤ 36 ‖b‖₂² (N / M + M + N / q + q) log (2Nq)`. -/
 private theorem sum_norm_sq_sum_expTwoPiI_le {α : ℝ} {c : ℤ} {q : ℕ} (hq : 0 < q)
     (hc : Int.gcd c q = 1) (hα : |α - c / q| ≤ 1 / (q : ℝ) ^ 2) (M : ℕ) {N : ℕ} (hN : 0 < N)
@@ -210,11 +216,11 @@ private theorem sum_norm_sq_sum_expTwoPiI_le {α : ℝ} {c : ℤ} {q : ℕ} (hq 
     mul_nonneg (Nat.cast_nonneg M : (0 : ℝ) ≤ M)
       (by linarith : (0 : ℝ) ≤ 36 * Real.log (2 * N * q) - 2)]
 
-/-- **The type II bound** for additive twists. If `|α - c / q| ≤ q⁻²` with `gcd(c, q) = 1`, then
-for all complex coefficients `a`, `b` and natural numbers `M`, `N`,
-`|∑_{M < m ≤ 2M} ∑_{n ≤ N / m} a(m) b(n) e(αmn)|` is at most
-`6 ‖a‖₂ ‖b‖₂ ((N / M + M + N / q + q) log (2Nq))^(1/2)`, where
-`‖a‖₂² = ∑_{M < m ≤ 2M} |a(m)|²` and `‖b‖₂² = ∑_{0 < n ≤ N / M} |b(n)|²`. -/
+/-- *The type II bound* for additive twists. If $`|\alpha - c / q| \le q^{-2}` with
+$`\gcd(c, q) = 1`, then for all complex coefficients {lean}`a`, {lean}`b` and natural numbers
+{lean}`M`, {lean}`N`, `|∑_{M < m ≤ 2M} ∑_{n ≤ N / m} a(m) b(n) e(αmn)|` is at most
+`6 ‖a‖₂ ‖b‖₂ ((N / M + M + N / q + q) log (2Nq))^(1/2)`, where `‖a‖₂² = ∑_{M < m ≤ 2M} |a(m)|²` and
+`‖b‖₂² = ∑_{0 < n ≤ N / M} |b(n)|²`. -/
 theorem norm_typeII_le {α : ℝ} {c : ℤ} {q : ℕ} (hq : 0 < q) (hc : Int.gcd c q = 1)
     (hα : |α - c / q| ≤ 1 / (q : ℝ) ^ 2) (M N : ℕ) (a b : ℕ → ℂ) :
     ‖∑ m ∈ Ioc M (2 * M), ∑ n ∈ Ioc 0 (N / m), a m * b n * expTwoPiI (α * m * n)‖ ≤

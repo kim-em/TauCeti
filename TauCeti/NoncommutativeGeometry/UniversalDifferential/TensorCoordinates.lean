@@ -6,24 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NoncommutativeGeometry.UniversalDifferential.OneForms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor coordinates for universal one-forms
 
-Universal one-forms of a possibly nonunital algebra `A` identify with `A⁺ ⊗[k] A`, where
-`A⁺ = Unitization k A` is the forced unitization, even if `A` already has a unit.
-The equivalence `UniversalOneForms.tensorEquiv` sends `x • d a` to `x ⊗ a`; its inverse
-sends `x ⊗ a` to `x • d a`.
+Universal one-forms of a possibly nonunital algebra $`A` identify with $`A^+ \otimes_{k} A`, where
+$`A^+ = \operatorname{Unitization}(k, A)` is the forced unitization, even if $`A` already has a
+unit. The equivalence
+{forward (full := TauCeti.UniversalOneForms.tensorEquiv)}`UniversalOneForms.tensorEquiv` sends
+$`x \cdot d a` to $`x \otimes a`; its inverse sends $`x \otimes a` to $`x \cdot d a`.
 
 These coordinates give the tensor-word model used to construct higher universal forms.
 Left multiplication acts on the first tensor factor, whereas right multiplication obeys the
-Leibniz relation `x (d a) b = x d(ab) - (xa) d b`. In particular the right action is not the
+Leibniz relation $`x (d a) b = x \, d(ab) - (xa) \, d b`. In particular the right action is not the
 naive action on the last tensor factor. An induction principle expresses that every one-form
-is a finite sum of terms `x • d a`.
+is a finite sum of terms $`x \cdot d a`.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1, universal differential forms.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1, universal differential forms.
 -/
 
 public section
@@ -69,38 +73,38 @@ private theorem toTensor_fromTensor (t : Unitization k A ⊗[k] A) :
   | tmul x a => simp [toTensor, coe_smul_left]
   | add t s ht hs => simp only [map_add, ht, hs]
 
-/-- Tensor coordinates on universal one-forms: `x • d a` corresponds to `x ⊗ a`.
-The tensor factor `A` is the original algebra, not its forced unitization. -/
+/-- Tensor coordinates on universal one-forms: $`x \cdot d a` corresponds to $`x \otimes a`.
+The tensor factor {lean}`A` is the original algebra, not its forced unitization. -/
 def tensorEquiv : UniversalOneForms k A ≃ₗ[k] Unitization k A ⊗[k] A :=
   { toTensor k A with
     invFun := fromTensor k A
     left_inv := fromTensor_toTensor k A
     right_inv := toTensor_fromTensor k A }
 
-/-- The coordinate map is the restriction of the second-factor projection onto `A`. -/
+/-- The coordinate map is the restriction of the second-factor projection onto {lean}`A`. -/
 theorem tensorEquiv_apply (ω : UniversalOneForms k A) :
     tensorEquiv k A ω =
       (Unitization.sndHom k k A).lTensor (Unitization k A) ω.val := (rfl)
 
-/-- A pure tensor corresponds to the one-form `x • d a`. -/
+/-- A pure tensor corresponds to the one-form $`x \cdot d a`. -/
 @[simp]
 theorem tensorEquiv_symm_tmul (x : Unitization k A) (a : A) :
     (tensorEquiv k A).symm (x ⊗ₜ[k] a) = x • d k A a := (rfl)
 
-/-- The tensor coordinates of `x • d a`. -/
+/-- The tensor coordinates of $`x \cdot d a`. -/
 -- Simplify before `d_apply` expands the differential to the unitization derivation.
 @[simp↓]
 theorem tensorEquiv_smul_d (x : Unitization k A) (a : A) :
     tensorEquiv k A (x • d k A a) = x ⊗ₜ[k] a := by
   simpa only [tensorEquiv_symm_tmul] using (tensorEquiv k A).apply_symm_apply (x ⊗ₜ[k] a)
 
-/-- In tensor coordinates the universal differential is `a ↦ 1 ⊗ a`. -/
+/-- In tensor coordinates the universal differential is $`a \mapsto 1 \otimes a`. -/
 @[simp↓]
 theorem tensorEquiv_d (a : A) :
     tensorEquiv k A (d k A a) = 1 ⊗ₜ[k] a := by
   simpa only [one_smul] using tensorEquiv_smul_d k A 1 a
 
-/-- Every universal one-form is a finite sum of terms `x • d a`. -/
+/-- Every universal one-form is a finite sum of terms $`x \cdot d a`. -/
 @[elab_as_elim]
 theorem induction_on {P : UniversalOneForms k A → Prop} (ω : UniversalOneForms k A)
     (h : ∀ (x : Unitization k A) (a : A), P (x • d k A a))

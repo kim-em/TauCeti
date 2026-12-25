@@ -17,18 +17,21 @@ import TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.PrimeIdealTheorem
 import TauCeti.NumberTheory.LFunctions.DedekindZeta.Completed
 import TauCeti.NumberTheory.LSeries.SumCoeff
 
+set_option doc.verso true
+
 /-!
 # The transform of the prime ideal counting error
 
-The Laplace transform of `u ↦ ψ_K(exp u) - exp u` is
-`-(ζ_K′/ζ_K)(s) / s - 1/(s - 1)` for `Re s > 1`, by partial summation of the ideal von
-Mangoldt series. Its meromorphic normal form is analytic at `1`. Elsewhere in `Re s > 0`,
-a zero `ρ` of `ζ_K` of multiplicity `m` contributes a simple pole of residue `-m/ρ`,
-and there are no other poles there. This sign is needed for one-sided Landau arguments.
+The Laplace transform of $`u \mapsto \psi_K(\exp u) - \exp u` is
+$`-(\zeta_K'/\zeta_K)(s) / s - 1/(s - 1)` for $`\operatorname{Re} s > 1`, by partial summation of
+the ideal von Mangoldt series. Its meromorphic normal form is analytic at $`1`. Elsewhere in
+$`\operatorname{Re} s > 0`, a zero $`\rho` of $`\zeta_K` of multiplicity $`m` contributes a simple
+pole of residue $`-m/\rho`, and there are no other poles there. This sign is needed for one-sided
+Landau arguments.
 
-The partial summation uses Mathlib's `LSeries_eq_mul_integral`, and the local analysis at
-the poles uses `TauCeti.Contour.logDeriv_eventuallyEq_principalPart` and the residue of
-`logDeriv` in `TauCeti.Contour.residue_logDeriv_eq_meromorphicOrderAt`.
+The partial summation uses Mathlib's {name}`LSeries_eq_mul_integral`, and the local analysis at
+the poles uses {name}`TauCeti.Contour.logDeriv_eventuallyEq_principalPart` and the residue of
+{name}`logDeriv` in {name}`TauCeti.Contour.residue_logDeriv_eq_meromorphicOrderAt`.
 -/
 
 public section
@@ -43,7 +46,7 @@ open LFunctions
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- The meromorphic normal form of the transform of `ψ_K(x) - x` in logarithmic coordinates. -/
+/-- The meromorphic normal form of the transform of $`\psi_K(x) - x` in logarithmic coordinates. -/
 def primePsiErrorTransform : ℂ → ℂ :=
   toMeromorphicNFOn (fun s ↦ -logDeriv (dedekindZetaC K) s / s - (s - 1)⁻¹) univ
 
@@ -77,16 +80,16 @@ private theorem analyticAt_primePsiErrorExpression {s : ℂ} (h₀ : s ≠ 0)
   exact (hlog.neg.div analyticAt_id h₀).sub
     ((analyticAt_id.sub analyticAt_const).inv (sub_ne_zero.mpr h₁))
 
-/-- At a nonzero point where the normal form of `ζ_K` is nonzero, the transform agrees
-pointwise with the logarithmic-derivative expression. This excludes the pole at `1`, where
-`dedekindZetaC K` takes its normal-form value `0`. -/
+/-- At a nonzero point where the normal form of $`\zeta_K` is nonzero, the transform agrees
+pointwise with the logarithmic-derivative expression. This excludes the pole at $`1`, where
+{lean}`dedekindZetaC K` takes its normal-form value $`0`. -/
 theorem primePsiErrorTransform_apply {s : ℂ} (h₀ : s ≠ 0) (hζ : dedekindZetaC K s ≠ 0) :
     primePsiErrorTransform K s = -logDeriv (dedekindZetaC K) s / s - (s - 1)⁻¹ :=
   toMeromorphicNFOn_apply_of_analyticAt (meromorphic_primePsiErrorExpression K)
     (analyticAt_primePsiErrorExpression K h₀ hζ)
 
-/-- On `Re s > 1`, the Laplace transform of `u ↦ ψ_K(exp u)` converges absolutely and is
-`-(ζ_K′/ζ_K)(s) / s`. -/
+/-- On $`\operatorname{Re} s > 1`, the Laplace transform of $`u \mapsto \psi_K(\exp u)` converges
+absolutely and is $`-(\zeta_K'/\zeta_K)(s) / s`. -/
 theorem hasLaplace_primePsi_exp {s : ℂ} (hs : 1 < s.re) :
     HasLaplace (fun u ↦ (primePsi K univ (Real.exp u) : ℂ)) s
       (-logDeriv (dedekindZetaC K) s / s) := by
@@ -124,8 +127,8 @@ theorem hasLaplace_primePsi_exp {s : ℂ} (hs : 1 < s.re) :
     rw [hsum.LSeries_eq, neg_div, ← logDeriv_apply, ← hζ, mul_comm s] at hM
     simpa only [hsub] using (eq_div_iff_mul_eq h₀).2 hM.symm
 
-/-- On `Re s > 1`, the Laplace transform of `u ↦ ψ_K(exp u) - exp u` converges absolutely
-and equals the meromorphic transform. -/
+/-- On $`\operatorname{Re} s > 1`, the Laplace transform of $`u \mapsto \psi_K(\exp u) - \exp u`
+converges absolutely and equals the meromorphic transform. -/
 theorem hasLaplace_primePsi_sub_exp {s : ℂ} (hs : 1 < s.re) :
     HasLaplace (fun u ↦ ((primePsi K univ (Real.exp u) - Real.exp u : ℝ) : ℂ)) s
       (primePsiErrorTransform K s) := by
@@ -137,7 +140,7 @@ theorem hasLaplace_primePsi_sub_exp {s : ℂ} (hs : 1 < s.re) :
     (hasLaplace_cexp_mul (w := 1) (by simpa using hs))).congr_ae ?_
   exact Eventually.of_forall fun u ↦ by simp [Pi.sub_apply, ofReal_exp]
 
-/-- The subtraction of the main term cancels the pole of the transform at `1`. -/
+/-- The subtraction of the main term cancels the pole of the transform at $`1`. -/
 theorem analyticAt_primePsiErrorTransform_one : AnalyticAt ℂ (primePsiErrorTransform K) 1 := by
   have horder : meromorphicOrderAt (dedekindZetaC K) 1 = ((-1 : ℤ) : WithTop ℤ) :=
     meromorphicOrderAt_dedekindZetaC_one K
@@ -174,8 +177,9 @@ private theorem tendsto_sub_mul_primePsiErrorTransform {ρ : ℂ} (h₀ : ρ ≠
   dsimp only [Pi.sub_apply, Pi.div_apply, Pi.neg_apply]
   ring
 
-/-- At a nonzero point `ρ` where `ζ_K` vanishes with multiplicity `m`, the error transform
-has a simple pole with residue `-m/ρ`. The latter is the trailing coefficient at a simple pole. -/
+/-- At a nonzero point {lean}`ρ` where $`\zeta_K` vanishes with multiplicity $`m`, the error
+transform has a simple pole with residue $`-m/\rho`. The latter is the trailing coefficient at a
+simple pole. -/
 theorem primePsiErrorTransform_simplePole {ρ : ℂ} (h₀ : ρ ≠ 0)
     (hz : 0 < meromorphicOrderAt (dedekindZetaC K) ρ) :
     meromorphicOrderAt (primePsiErrorTransform K) ρ = -1 ∧
@@ -196,8 +200,8 @@ theorem primePsiErrorTransform_simplePole {ρ : ℂ} (h₀ : ρ ≠ 0)
     WithTop.untop₀_coe]
   exact Contour.residue_eq_of_tendsto_sub_mul hf ht
 
-/-- Except at `0`, the poles of the prime ideal error transform are exactly the zeros of the
-continued Dedekind zeta function. The pole of `ζ_K` at `1` does not contribute a pole. -/
+/-- Except at $`0`, the poles of the prime ideal error transform are exactly the zeros of the
+continued Dedekind zeta function. The pole of $`\zeta_K` at $`1` does not contribute a pole. -/
 theorem meromorphicOrderAt_primePsiErrorTransform_neg_iff {ρ : ℂ} (h₀ : ρ ≠ 0) :
     meromorphicOrderAt (primePsiErrorTransform K) ρ < 0 ↔
       0 < meromorphicOrderAt (dedekindZetaC K) ρ := by
@@ -213,7 +217,7 @@ theorem meromorphicOrderAt_primePsiErrorTransform_neg_iff {ρ : ℂ} (h₀ : ρ 
   · rw [(primePsiErrorTransform_simplePole K h₀ hz).1]
     exact WithTop.coe_lt_coe.mpr (neg_one_lt_zero : (-1 : ℤ) < 0)
 
-/-- On a right half-plane not containing the origin, zero-freeness of `ζ_K` is equivalent
+/-- On a right half-plane not containing the origin, zero-freeness of $`\zeta_K` is equivalent
 to absence of poles of the prime ideal error transform. -/
 theorem zeroFreeRightOf_dedekindZetaC_iff_forall_meromorphicOrderAt_primePsiErrorTransform_nonneg
     {θ : ℝ} (hθ : 0 ≤ θ) :

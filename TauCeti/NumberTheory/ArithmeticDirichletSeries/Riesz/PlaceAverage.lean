@@ -10,6 +10,8 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.Algebra.BigOperators.Finset.Filter
 import TauCeti.GroupTheory.Coset.Fiber
 
+set_option doc.verso true
+
 /-!
 # Riesz sums with two cutoffs on a group of places
 
@@ -18,8 +20,12 @@ one kernel of a class map, every translate that reaches the prescribed class mee
 same number of exceptional places. After subtraction of the logarithmic main term,
 the short-cutoff correction is a difference of remainders in one residue class.
 
-The prime-sum identity is the one in `New.Data.totalRemainder_eq` of the shorter GRH
-formalization (`lsernau/grh-lean`, `72fead1`, `New/Reduction/PrimeSums.lean`).
+The prime-sum identity is the one in [New.Data.totalRemainder\_eq][PrimeSums-177] of the shorter
+GRH formalization ([lsernau/grh-lean](https://github.com/lsernau/grh-lean), [commit
+72fead1](https://github.com/lsernau/grh-lean/commit/72fead1),
+[New/Reduction/PrimeSums.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/Reduction/PrimeSums.lean)).
+
+[PrimeSums-177]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/PrimeSums.lean#L177
 -/
 
 public section
@@ -30,9 +36,9 @@ namespace MonoidHom
 
 variable {G H : Type*} [Group G] [Fintype G] [DecidableEq G] [DecidableEq H]
 
-/-- Sum capped ramps over the kernel of a class map. The default cutoff is `X`; the
-correction for cutoff `x` occurs `#B` times at each index whose translate has class `c`.
-The coefficients may have either sign, and the two cutoffs need not be ordered. -/
+/-- Sum capped ramps over the kernel of a class map. The default cutoff is {lean}`X`; the correction
+for cutoff {lean}`x` occurs {lean}`#B` times at each index whose translate has class {lean}`c`. The
+coefficients may have either sign, and the two cutoffs need not be ordered. -/
 theorem sum_sum_mul_max_eq_rieszSum [MulOneClass H] (π : G →* H) (B : Finset G) {c : H}
     (hB : ∀ b ∈ B, π b = c) (g : ℕ → G) (w : ℕ → ℝ) {a x X : ℝ} {N : ℕ}
     (ha : 0 ≤ a) (hx : 0 < x) (hX : 0 < X) (hN : ⌊max x X⌋₊ ≤ N) :
@@ -75,10 +81,10 @@ theorem sum_sum_mul_max_eq_rieszSum [MulOneClass H] (π : G →* H) (B : Finset 
   ring
 
 /-- After subtracting the logarithmic main term, the capped sum over the kernel is
-`a` times the sum of the baseline remainder at `X` and the residue-class correction
-`R_c(x) - R_c(X)`, weighted by the sizes of the kernel and `B` respectively.
-Here `C` is the baseline constant. The constant `Cc` for the residue class cancels in
-`R_c(x) - R_c(X)`, so it can be chosen independently. -/
+{lean}`a` times the sum of the baseline remainder at {lean}`X` and the residue-class correction
+$`R_c(x) - R_c(X)`, weighted by the sizes of the kernel and {lean}`B` respectively.
+Here {lean}`C` is the baseline constant. The constant {lean}`Cc` for the residue class cancels in
+$`R_c(x) - R_c(X)`, so it can be chosen independently. -/
 theorem sum_sub_log_eq_rieszSum_sub_log [MulOneClass H] (π : G →* H) [Fintype H]
     (hπ : Function.Surjective π) (B : Finset G) {c : H} (hB : ∀ b ∈ B, π b = c)
     (g : ℕ → G) (w : ℕ → ℝ) (C Cc : ℝ) {a x X : ℝ} {N : ℕ} (ha : 0 ≤ a) (hx : 0 < x) (hX : 0 < X)

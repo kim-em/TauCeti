@@ -12,33 +12,40 @@ import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.RingTheory.Trace.Basic
 import TauCeti.Algebra.Group.AddChar.Basic
 import TauCeti.LinearAlgebra.Trace.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive characters composed with traces along a tower
 
-For a tower `F ⊆ K ⊆ L` and an additive character `ψ` of `F`, the character `ψ ∘ Tr_{L/F}` of `L`
-is obtained in two steps, as `(ψ ∘ Tr_{K/F}) ∘ Tr_{L/K}`. Over finite fields, with `ψ` a character
-of the prime field, this says that the characters `ψ_k = ψ ∘ Tr_{k/𝔽_p}` used by the finite
-Fourier transform are compatible with extension of the base field: `ψ_{k'} = ψ_k ∘ Tr_{k'/k}`.
+For a tower $`F \subseteq K \subseteq L` and an additive character $`\psi` of $`F`, the character
+$`\psi \circ \operatorname{Tr}_{L/F}` of $`L` is obtained in two steps, as
+$`(\psi \circ \operatorname{Tr}_{K/F}) \circ \operatorname{Tr}_{L/K}`. Over finite fields, with
+$`\psi` a character of the prime field, this says that the characters
+$`\psi_k = \psi \circ \operatorname{Tr}_{k/\mathbb{F}_p}` used by the finite Fourier transform are
+compatible with extension of the base field: $`\psi_{k'} = \psi_k \circ \operatorname{Tr}_{k'/k}`.
 
-A character of the form `ψ(x) = ζ ^ Tr(x)` of a finite field `F` of characteristic `p`, with `Tr`
-the trace to `𝔽_p`, forces `ζ ^ p = 1`: the trace is surjective, so `ζ` is a value of `ψ`, and
-`p` kills `F`.
+A character of the form $`\psi(x) = \zeta^{\operatorname{Tr}(x)}` of a finite field $`F` of
+characteristic $`p`, with $`\operatorname{Tr}` the trace to $`\mathbb{F}_p`, forces $`\zeta^p = 1`:
+the trace is surjective, so $`\zeta` is a value of $`\psi`, and $`p` kills $`F`.
 
 ## Main results
 
-* `AddChar.compAddMonoidHom_trace_compAddMonoidHom_trace`: for a tower of free extensions
-  `F ⊆ K ⊆ L`, the character `ψ ∘ Tr_{L/F}` is `(ψ ∘ Tr_{K/F}) ∘ Tr_{L/K}`.
-* `AddChar.pow_eq_one_of_apply_eq_pow_trace`: if `ψ(x) = ζ ^ Tr(x)` for a character `ψ` of a
-  finite field of characteristic `p`, then `ζ ^ p = 1`.
+* {forward}`AddChar.compAddMonoidHom_trace_compAddMonoidHom_trace`: for a tower of free extensions
+  $`F \subseteq K \subseteq L`, the character $`\psi \circ \operatorname{Tr}_{L/F}` is
+  $`(\psi \circ \operatorname{Tr}_{K/F}) \circ \operatorname{Tr}_{L/K}`.
+* {forward}`AddChar.pow_eq_one_of_apply_eq_pow_trace`: if $`\psi(x) = \zeta^{\operatorname{Tr}(x)}`
+  for a character $`\psi` of a finite field of characteristic $`p`, then $`\zeta^p = 1`.
 -/
 
 public section
 
 namespace AddChar
 
-/-- **Transitivity of trace characters.** For a tower `F ⊆ K ⊆ L` of free extensions, the
-character `ψ ∘ Tr_{L/F}` of `L` is `(ψ ∘ Tr_{K/F}) ∘ Tr_{L/K}`. -/
+/-- *Transitivity of trace characters.* For a tower $`F \subseteq K \subseteq L` of free extensions,
+the character $`\psi \circ \operatorname{Tr}_{L/F}` of {lean}`L` is
+$`(\psi \circ \operatorname{Tr}_{K/F}) \circ \operatorname{Tr}_{L/K}`. -/
 @[simp]
 theorem compAddMonoidHom_trace_compAddMonoidHom_trace {F K L M : Type*} [CommRing F] [CommRing K]
     [CommRing L] [Algebra F K] [Algebra K L] [Algebra F L] [IsScalarTower F K L]
@@ -49,8 +56,9 @@ theorem compAddMonoidHom_trace_compAddMonoidHom_trace {F K L M : Type*} [CommRin
   ext x
   simp [TauCeti.Algebra.trace_trace_of_free]
 
-/-- If an additive character `ψ` of a finite field `F` of characteristic `p` is `ψ(x) = ζ ^ Tr(x)`,
-with `Tr` the trace to `𝔽_p`, then `ζ ^ p = 1`. -/
+/-- If an additive character {lean}`ψ` of a finite field {lean}`F` of characteristic {lean}`p` is
+$`\psi(x) = \zeta^{\operatorname{Tr}(x)}`, with $`\operatorname{Tr}` the trace to $`\mathbb{F}_p`,
+then $`\zeta^p = 1`. -/
 theorem pow_eq_one_of_apply_eq_pow_trace {p : ℕ} [Fact p.Prime] {F M : Type*} [Field F]
     [Finite F] [Algebra (ZMod p) F] [Monoid M] {ψ : AddChar F M} {ζ : M}
     (hψ : ∀ x, ψ x = ζ ^ (Algebra.trace (ZMod p) F x).val) : ζ ^ p = 1 := by

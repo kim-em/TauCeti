@@ -19,77 +19,86 @@ import TauCeti.ModelTheory.Infinitary.Theory
 import TauCeti.ModelTheory.Order
 import TauCeti.SetTheory.Cardinal.AlephOne
 import TauCeti.SetTheory.Ordinal.ToType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Boundedness of well-orderings in `L_{ω₁ω}`
+# Boundedness of well-orderings in $`L_{\omega_1\omega}`
 
-Fix a binary relation symbol `lt` of an arbitrary language. An `L_{ω₁ω}` sentence `φ` whose models
-carry `lt`-chains of every countable length also has a countable model carrying an `lt`-chain
-indexed by the rationals (Marker, *Lectures on Infinitary Model Theory*, §4.4). Such a chain is
-not well-founded, so a sentence all of whose models are well-founded for `lt` bounds their chains
-by a countable ordinal. Consequently the order types of the models of a sentence all of whose
-models are well-ordered are bounded by a countable ordinal, and no sentence defines the class of
-well-orders.
+Fix a binary relation symbol $`\mathit{lt}` of an arbitrary language. An $`L_{\omega_1\omega}`
+sentence $`\varphi` whose models carry $`\mathit{lt}`-chains of every countable length also has a
+countable model carrying an $`\mathit{lt}`-chain indexed by the rationals (Marker, _Lectures on
+Infinitary Model Theory_, §4.4). Such a chain is not well-founded, so a sentence all of whose models
+are well-founded for $`\mathit{lt}` bounds their chains by a countable ordinal. Consequently the
+order types of the models of a sentence all of whose models are well-ordered are bounded by a
+countable ordinal, and no sentence defines the class of well-orders.
 
-In the language of orders, whose symbol is `≤`, a sentence that holds in every countable ordinal
+In the language of orders, whose symbol is $`\le`, a sentence that holds in every countable ordinal
 also holds in a countable linear order that is not well-founded, so no sentence defines the
-countable well-orders among the countable nonempty linear orders. This is the `L_{ω₁ω}`
-counterpart of `FirstOrder.Language.exists_countable_elementarilyEquivalent_not_wellFoundedLT` for
-first-order theories. A
-chain for `≤` could be constant, so the chain theorem is applied in the language with a second
-binary symbol read as the strict order.
+countable well-orders among the countable nonempty linear orders. This is the $`L_{\omega_1\omega}`
+counterpart of {name}`FirstOrder.Language.exists_countable_elementarilyEquivalent_not_wellFoundedLT`
+for first-order theories. A chain for $`\le` could be constant, so the chain theorem is applied in
+the language with a second binary symbol read as the strict order.
 
-The proof applies model existence to a consistency property. Name each rational `q` by a Henkin
-constant `d_q`. A member is `{φ} ∪ {d_q < d_r : q < r} ∪ σ` with `σ` finite and mentioning finitely
-many constants, such that for every countable `α` some model of `φ` carries a well-ordered chain
-in which the rational constants of `σ` are placed in order with gaps of length more than `α`:
-before the first, between consecutive ones, and from the last one to the top (each gap measured
-from the position of its left end). The disjunctive clauses hold because `ω₁` is
-regular: countably many choices, each failing below some countable `α`, cannot all fail at the
-supremum of these bounds, and the gap condition is downward closed in `α`. A new rational is placed
-inside a gap of a model chosen for a larger bound. Witnesses are obtained by reinterpreting a
-constant that does not occur in `σ`.
+The proof applies model existence to a consistency property. Name each rational $`q` by a Henkin
+constant $`d_q`. A member is $`\{\varphi\} \cup \{d_q < d_r : q < r\} \cup \sigma` with $`\sigma`
+finite and mentioning finitely many constants, such that for every countable $`\alpha` some model of
+$`\varphi` carries a well-ordered chain in which the rational constants of $`\sigma` are placed in
+order with gaps of length more than $`\alpha`: before the first, between consecutive ones, and from
+the last one to the top (each gap measured from the position of its left end). The disjunctive
+clauses hold because $`\omega_1` is regular: countably many choices, each failing below some
+countable $`\alpha`, cannot all fail at the supremum of these bounds, and the gap condition is
+downward closed in $`\alpha`. A new rational is placed inside a gap of a model chosen for a larger
+bound. Witnesses are obtained by reinterpreting a constant that does not occur in $`\sigma`.
 
 ## Main definitions
 
-* `FirstOrder.Language.RelChain`: a map whose image is an `lt`-chain along the order of its domain.
-* `FirstOrder.Language.Sentenceω.HasWellOrderedChains`: models of a sentence carry `lt`-chains of
-  every countable length.
+* {forward}`FirstOrder.Language.RelChain`: a map whose image is an $`\mathit{lt}`-chain along the
+  order of its domain.
+* {forward}`FirstOrder.Language.Sentenceω.HasWellOrderedChains`: models of a sentence carry
+  $`\mathit{lt}`-chains of every countable length.
 
 ## Main results
 
-* `FirstOrder.Language.RelChain.not_wellFounded`: a chain indexed by a nonempty type in which
-  every element has a smaller one makes `lt` ill-founded.
-* `FirstOrder.Language.RelChain.injective_of_irreflexive`: a chain indexed by a linear
-  order, for an irreflexive `lt`, is injective.
-* `FirstOrder.Language.Sentenceω.exists_model_relChain_rat`: a sentence with well-ordered chains of
-  every countable length has a countable nonempty model with a chain indexed by `ℚ`.
-* `FirstOrder.Language.Sentenceω.wellFounded_boundedness`: if `lt` is well-founded in every
-  countable nonempty model of a sentence, some countable ordinal indexes a chain in no nonempty
-  model.
-* `FirstOrder.Language.Sentenceω.wellOrder_type_boundedness`: if `lt` well-orders every model of a
-  sentence, the order types of its models are bounded by a countable ordinal.
-* `FirstOrder.Language.wellOrdering_undefinable`: no `L_{ω₁ω}` sentence defines the structures in
-  which `lt` is a well-order, not even among the countable nonempty structures.
-* `TauCeti.exists_countable_realize_not_wellFoundedLT`: a sentence of the language of orders true
-  in some ordinal `β ≥ α` for every countable ordinal `α` is true in a countable linear order that
-  is not well-founded.
-* `TauCeti.not_exists_sentenceω_realize_iff_wellFoundedLT`: no sentence defines the countable
-  well-orders among the countable nonempty linear orders.
+* {forward}`FirstOrder.Language.RelChain.not_wellFounded`: a chain indexed by a nonempty type in
+  which every element has a smaller one makes $`\mathit{lt}` ill-founded.
+* {forward}`FirstOrder.Language.RelChain.injective_of_irreflexive`: a chain indexed by a linear
+  order, for an irreflexive $`\mathit{lt}`, is injective.
+* {forward}`FirstOrder.Language.Sentenceω.exists_model_relChain_rat`: a sentence with well-ordered
+  chains of every countable length has a countable nonempty model with a chain indexed by
+  $`\mathbb{Q}`.
+* {forward}`FirstOrder.Language.Sentenceω.wellFounded_boundedness`: if $`\mathit{lt}` is
+  well-founded in every countable nonempty model of a sentence, some countable ordinal indexes a
+  chain in no nonempty model.
+* {forward}`FirstOrder.Language.Sentenceω.wellOrder_type_boundedness`: if $`\mathit{lt}` well-orders
+  every model of a sentence, the order types of its models are bounded by a countable ordinal.
+* {forward}`FirstOrder.Language.wellOrdering_undefinable`: no $`L_{\omega_1\omega}` sentence defines
+  the structures in which $`\mathit{lt}` is a well-order, not even among the countable nonempty
+  structures.
+* {forward}`TauCeti.exists_countable_realize_not_wellFoundedLT`: a sentence of the language of
+  orders true in some ordinal $`\beta \ge \alpha` for every countable ordinal $`\alpha` is true in a
+  countable linear order that is not well-founded.
+* {forward}`TauCeti.not_exists_sentenceω_realize_iff_wellFoundedLT`: no sentence defines the
+  countable well-orders among the countable nonempty linear orders.
 
 ## References
 
-* D. Marker, *Lectures on Infinitary Model Theory*, Lecture Notes in Logic 46, Cambridge University
+* D. Marker, _Lectures on Infinitary Model Theory_, Lecture Notes in Logic 46, Cambridge University
   Press, 2016, §4.4.
-* `cameronfreer/infinitary-logic` at commit `518a366cba97b1ae8c4dc64a297a396939bc3e0b`,
-  `InfinitaryLogic/Methods/WellOrdering/`, formalizes these theorems. Its `StarCondition.lean` has
-  the same member shape: a fixed base with a finite remainder, the atoms `d_q < d_r` being read off
-  the chain rather than realized in full. Divergences from that source: it works over
-  `Language.{0, 0}` with models in `Type`, proves countable relational cores and reaches function
-  symbols through a graph translation, while here the language and the universes are arbitrary and
-  no graph translation is needed, since model existence handles closed terms through its naming
-  clause. The rationals are marked by a `Finset` with ordinal positions rather than by an increasing
-  enumeration, and all closure clauses go through one extension step.
+* [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) at commit
+  [518a366cba97b1ae8c4dc64a297a396939bc3e0b](https://github.com/cameronfreer/infinitary-logic/tree/518a366cba97b1ae8c4dc64a297a396939bc3e0b),
+  [InfinitaryLogic/Methods/WellOrdering/](https://github.com/cameronfreer/infinitary-logic/tree/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Methods/WellOrdering),
+  formalizes these theorems. Its
+  [StarCondition.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Methods/WellOrdering/StarCondition.lean)
+  has the same member shape: a fixed base with a finite remainder, the atoms $`d_q < d_r` being read
+  off the chain rather than realized in full. Divergences from that source: it works over
+  {forward_lean (ns := FirstOrder.Language.Sentenceω.Gapped)}`Language.{0, 0}` with models in
+  {lean}`Type`, proves countable relational cores and reaches function symbols through a graph
+  translation, while here the language and the universes are arbitrary and no graph translation is
+  needed, since model existence handles closed terms through its naming clause. The rationals are
+  marked by a {name}`Finset` with ordinal positions rather than by an increasing enumeration, and
+  all closure clauses go through one extension step.
 -/
 
 public section
@@ -108,7 +117,8 @@ section RelChain
 
 variable {M : Type w} [L.Structure M] {lt : L.Relations 2} {β : Type*}
 
-/-- A map `f` is an `lt`-chain when `lt` holds of `f x` and `f y` whenever `x < y`. -/
+/-- A map {lean}`f` is an {lean}`lt`-chain when {lean}`lt` holds of $`f(x)` and $`f(y)` whenever
+$`x < y`. -/
 def RelChain (lt : L.Relations 2) [LT β] (f : β → M) : Prop :=
   ∀ x y, x < y → RelMap lt ![f x, f y]
 
@@ -118,7 +128,7 @@ theorem relChain_iff [LT β] {f : β → M} :
   Iff.rfl
 
 /-- A chain indexed by a nonempty type in which every element has a smaller one (no minimal
-element) makes `lt` ill-founded. -/
+element) makes {lean}`lt` ill-founded. -/
 theorem RelChain.not_wellFounded [LT β] [NoMinOrder β] [Nonempty β] {f : β → M}
     (h : RelChain lt f) : ¬WellFounded fun x y : M => RelMap lt ![x, y] := by
   intro wf
@@ -137,8 +147,8 @@ end RelChain
 
 namespace Sentenceω
 
-/-- A sentence **has well-ordered chains** when, for every countable ordinal `α`, some nonempty
-model of the sentence in `Type w` carries an `lt`-chain indexed by `α`. -/
+/-- A sentence *has well-ordered chains* when, for every countable ordinal $`\alpha`, some nonempty
+model of the sentence in {lean}`Type w` carries an {lean}`lt`-chain indexed by $`\alpha`. -/
 def HasWellOrderedChains (φ : L.Sentenceω) (lt : L.Relations 2) : Prop :=
   ∀ α : Ordinal.{w}, α < ω₁ → ∃ (M : Type w) (_ : L.Structure M), Nonempty M ∧
     SentenceInf.Realize φ M ∧ ∃ f : α.ToType → M, RelChain lt f
@@ -156,17 +166,20 @@ section Sat
 
 variable {M : Type w} [L.Structure M]
 
-/-- Truth of a sentence of `L[[ℕ]]` in the expansion of `M` interpreting `L.con c` as `e c`. -/
+/-- Truth of a sentence of $`L[[\mathbb{N}]]` in the expansion of {lean}`M` interpreting the
+constant {name}`FirstOrder.Language.con` $`c` of $`L` (written L.con c) as $`e(c)`. -/
 private def Sat (e : ℕ → M) (χ : L[[ℕ]].Sentenceω) : Prop :=
   letI := constantsOn.structure e
   SentenceInf.Realize χ M
 
-/-- The value of a closed term of `L[[ℕ]]` in the expansion of `M` given by `e`. -/
+/-- The value of a closed term of $`L[[\mathbb{N}]]` in the expansion of {lean}`M` given by
+{lean}`e`. -/
 private def val (e : ℕ → M) (t : L[[ℕ]].Term (Empty ⊕ Fin 0)) : M :=
   letI := constantsOn.structure e
   t.realize (Sum.elim Empty.elim default)
 
-/-- Truth of a formula with one bound position at `m`, in the expansion of `M` given by `e`. -/
+/-- Truth of a formula with one bound position at {lean}`m`, in the expansion of {lean}`M` given by
+{lean}`e`. -/
 private def Holds (e : ℕ → M) (ψ : L[[ℕ]].BoundedFormulaω Empty 1) (m : M) : Prop :=
   letI := constantsOn.structure e
   ψ.Realize Empty.elim fun _ => m
@@ -247,9 +260,10 @@ private noncomputable def ratsIn {S : Set ℕ} (hS : S.Finite) : Finset ℚ :=
 private theorem mem_ratsIn {S : Set ℕ} {hS : S.Finite} {q : ℚ} : q ∈ ratsIn hS ↔ ratCon q ∈ S :=
   Set.Finite.mem_toFinset _
 
-/-- The positions `x q`, for `q ∈ Q`, follow the order of `Q` inside the ordinal `γ`, with
-`α < x q` before the first, `x q + α < x r` between consecutive positions `q < r`, and
-`x q + α < γ` after the last (each gap is measured from the position of its left end). -/
+/-- The positions $`x(q)`, for $`q \in Q`, follow the order of {lean}`Q` inside the ordinal
+{lean}`γ`, with $`\alpha < x q` before the first, $`x q + \alpha < x r` between consecutive
+positions $`q < r`, and $`x q + \alpha < \gamma` after the last (each gap is measured from the
+position of its left end). -/
 private structure Gapped (Q : Finset ℚ) (x : ℚ → Ordinal.{w}) (γ α : Ordinal.{w}) : Prop where
   lt_top : α < γ
   lt_position {q : ℚ} : q ∈ Q → α < x q
@@ -260,15 +274,15 @@ namespace Gapped
 
 variable {Q : Finset ℚ} {x : ℚ → Ordinal.{w}} {γ α β : Ordinal.{w}}
 
-/-- The gap condition is downward closed in `α`. -/
+/-- The gap condition is downward closed in {lean}`α`. -/
 private theorem mono (h : Gapped Q x γ β) (hαβ : α ≤ β) : Gapped Q x γ α where
   lt_top := hαβ.trans_lt h.lt_top
   lt_position hq := hαβ.trans_lt (h.lt_position hq)
   add_lt_top hq := lt_of_le_of_lt (by gcongr) (h.add_lt_top hq)
   add_lt_position hq hr hqr := lt_of_le_of_lt (by gcongr) (h.add_lt_position hq hr hqr)
 
-/-- A new rational can be placed inside a gap of length more than `α + 1 + α`: just after the
-positions of the smaller rationals, leaving gaps of length more than `α` on both sides. -/
+/-- A new rational can be placed inside a gap of length more than $`\alpha + 1 + \alpha`: just after
+the positions of the smaller rationals, leaving gaps of length more than {lean}`α` on both sides. -/
 private theorem insert (h : Gapped Q x γ (α + 1 + α)) (s : ℚ) :
     Gapped (insert s Q) (Function.update x s ((Q.filter (· < s)).sup x + α + 1)) γ α := by
   classical
@@ -323,7 +337,7 @@ end Gapped
 
 variable (φ : L.Sentenceω) (lt : L.Relations 2)
 
-/-- The sentence `lt(c, d)` of `L[[ℕ]]`. -/
+/-- The sentence $`\mathit{lt}(c, d)` of $`L[[\mathbb{N}]]`. -/
 private def ltSentence (c d : ℕ) : L[[ℕ]].Sentenceω :=
   .rel ((L.lhomWithConstants ℕ).onRelation lt) ![(L.con c).term, (L.con d).term]
 
@@ -344,13 +358,13 @@ private theorem realize_ltSentence {M : Type w} [L[[ℕ]].Structure M] (c d : �
     | 1 => simp
   simp only [ltSentence, SentenceInf.realize_def, FormulaInf.realize_def, realize_rel, hv]
 
-/-- The sentences common to every member: `φ`, and `d_q < d_r` for all rationals `q < r`. -/
+/-- The sentences common to every member: {lean}`φ`, and $`d_q < d_r` for all rationals $`q < r`. -/
 private def base : L[[ℕ]].Theoryω :=
   insert ((L.lhomWithConstants ℕ).onBoundedFormulaInf φ)
     {χ | ∃ q r : ℚ, q < r ∧ χ = ltSentence lt (ratCon q) (ratCon r)}
 
-/-- The expansion of `M` by `e` satisfies `σ`, and a well-ordered chain of `M` carries the rational
-constants of `Q` with gaps of length more than `α`. -/
+/-- The expansion of {lean}`M` by {lean}`e` satisfies {lean}`σ`, and a well-ordered chain of
+{lean}`M` carries the rational constants of {lean}`Q` with gaps of length more than {lean}`α`. -/
 private def Witness (Q : Finset ℚ) (σ : L[[ℕ]].Theoryω) (α : Ordinal.{w}) (M : Type w)
     [L.Structure M] (e : ℕ → M) : Prop :=
   SentenceInf.Realize φ M ∧ (∀ χ ∈ σ, Sat e χ) ∧
@@ -358,9 +372,9 @@ private def Witness (Q : Finset ℚ) (σ : L[[ℕ]].Theoryω) (α : Ordinal.{w})
       (∀ a b, a < b → b < γ → RelMap lt ![g a, g b]) ∧ Gapped Q x γ α ∧
         ∀ q ∈ Q, e (ratCon q) = g (x q)
 
-/-- The pairs `(Q, σ)` defining the members: `σ` is a finite set of sentences mentioning finitely
-many constants, with its rational constants in `Q`, and it has witnesses for every countable
-ordinal. -/
+/-- The pairs $`(Q, \sigma)` defining the members: {lean}`σ` is a finite set of sentences mentioning
+finitely many constants, with its rational constants in {lean}`Q`, and it has witnesses for every
+countable ordinal. -/
 private structure Member (Q : Finset ℚ) (σ : L[[ℕ]].Theoryω) : Prop where
   finite : σ.Finite
   finite_constantSupport : ∀ χ ∈ σ, χ.constantSupport.Finite
@@ -384,8 +398,8 @@ private theorem Witness.mono (h : Witness φ lt Q σ β M e) (hαβ : α ≤ β)
   obtain ⟨hφ, hσ, g, x, γ, hg, hx, he⟩ := h
   exact ⟨hφ, hσ, g, x, γ, hg, hx.mono hαβ, he⟩
 
-/-- Witnesses survive reinterpreting a constant that is not a rational of `Q` and does not occur
-in `σ`. -/
+/-- Witnesses survive reinterpreting a constant that is not a rational of {lean}`Q` and does not
+occur in {lean}`σ`. -/
 private theorem Witness.update (h : Witness φ lt Q σ α M e) {c : ℕ}
     (hσ : ∀ χ ∈ σ, c ∉ χ.constantSupport) (hQ : ∀ q ∈ Q, c ≠ ratCon q) (m : M) :
     Witness φ lt Q σ α M (Function.update e c m) := by
@@ -395,7 +409,7 @@ private theorem Witness.update (h : Witness φ lt Q σ α M e) {c : ℕ}
   · rw [Function.update_of_ne (ne_of_mem_of_not_mem hd (hσ χ hχ))]
   · rw [Function.update_of_ne (hQ q hq).symm, he q hq]
 
-/-- A sentence of a member holds in a witness as soon as its rational constants lie in `Q`. -/
+/-- A sentence of a member holds in a witness as soon as its rational constants lie in {lean}`Q`. -/
 private theorem Witness.sat_of_mem (h : Witness φ lt Q σ α M e) {P : L[[ℕ]].Sentenceω}
     (hP : P ∈ base φ lt ∪ σ) (hQ : ∀ q, ratCon q ∈ P.constantSupport → q ∈ Q) : Sat e P := by
   obtain ⟨hφ, hσ, g, x, γ, hg, hx, he⟩ := h
@@ -454,7 +468,7 @@ private theorem finite_constantSupport_of_mem (h : Member.{u, v, w} φ lt Q σ)
   · simp [constantSupport_ltSentence]
   · exact h.finite_constantSupport P hP
 
-/-- There is a constant occurring neither in `σ` nor in a given finite set, and naming no
+/-- There is a constant occurring neither in {lean}`σ` nor in a given finite set, and naming no
 rational. -/
 private theorem exists_fresh (h : Member.{u, v, w} φ lt Q σ) {F : Set ℕ} (hF : F.Finite) :
     ∃ c, c ∉ F ∧ (∀ χ ∈ σ, c ∉ χ.constantSupport) ∧ ∀ q, c ≠ ratCon q := by
@@ -467,7 +481,8 @@ private theorem exists_fresh (h : Member.{u, v, w} φ lt Q σ) {F : Set ℕ} (hF
   · simp only [ratCon] at hq
     omega
 
-/-- Some witness satisfies every sentence of a member with its constants in a finite set `S`. -/
+/-- Some witness satisfies every sentence of a member with its constants in a finite set {lean}`S`.
+-/
 private theorem exists_sat (h : Member.{u, v, w} φ lt Q σ) {S : Set ℕ} (hS : S.Finite) :
     ∃ (M : Type w) (_ : L.Structure M) (e : ℕ → M),
       ∀ P ∈ base φ lt ∪ σ, P.constantSupport ⊆ S → Sat e P := by
@@ -475,10 +490,10 @@ private theorem exists_sat (h : Member.{u, v, w} φ lt Q σ) {S : Set ℕ} (hS :
   exact ⟨M, inferInstance, e, fun P hP hPS =>
     hW.sat_of_mem hP fun q hq => Finset.mem_union_right _ (mem_ratsIn.2 (hPS hq))⟩
 
-/-- **The general extension step.** Let the constants of the countably many sentences `ξ k` lie in
-a finite set `S`. If every witness for `(Q, σ)`, with `Q` enlarged by the rationals named in `S`,
-can be made to satisfy some `ξ k`, then adding a suitable `ξ k` gives a member. Countably many
-sentences suffice because `ω₁` is regular. -/
+/-- *The general extension step.* Let the constants of the countably many sentences $`\xi k` lie in
+a finite set {lean}`S`. If every witness for $`(Q, \sigma)`, with {lean}`Q` enlarged by the
+rationals named in {lean}`S`, can be made to satisfy some $`\xi k`, then adding a suitable $`\xi k`
+gives a member. Countably many sentences suffice because $`\omega_1` is regular. -/
 private theorem exists_insert_mem (h : Member.{u, v, w} φ lt Q σ) {κ : Type} [Countable κ]
     {S : Set ℕ} (hS : S.Finite) (ξ : κ → L[[ℕ]].Sentenceω)
     (hξ : ∀ k, (ξ k).constantSupport ⊆ S)
@@ -529,8 +544,9 @@ private theorem insert_mem (h : Member.{u, v, w} φ lt Q σ) {S : Set ℕ} (hS :
 end Member
 
 variable (φ lt) in
-/-- **Marker's consistency property**: its members are the sets `base φ lt ∪ σ` for the pairs
-`(Q, σ)` of `Member`. -/
+/-- *Marker's consistency property*: its members are the sets
+$`\operatorname{base}(\varphi, \mathit{lt}) \cup \sigma` for the pairs $`(Q, \sigma)` of
+{name}`Member`. -/
 private def chainProperty : ConsistencyProperty L where
   sets := chainSets.{u, v, w} φ lt
   no_falsum := by
@@ -645,7 +661,8 @@ private theorem countable_base : (base φ lt).Countable := by
   rintro _ ⟨q, r, -, rfl⟩
   exact ⟨(q, r), rfl⟩
 
-/-- The countable case of `exists_model_relChain_rat`, where model existence applies directly. -/
+/-- The countable case of {forward}`exists_model_relChain_rat`, where model existence applies
+directly. -/
 private theorem exists_model_relChain_rat_of_countable [Countable (Σ n, L.Functions n)]
     [Countable (Σ n, L.Relations n)] (h : HasWellOrderedChains.{u, v, w} φ lt) :
     ∃ (M : Type w') (_ : L.Structure M), Nonempty M ∧ Countable M ∧ SentenceInf.Realize φ M ∧
@@ -660,9 +677,9 @@ private theorem exists_model_relChain_rat_of_countable [Countable (Σ n, L.Funct
   · exact ((L.lhomWithConstants ℕ).map_onRelation lt _).mp ((realize_ltSentence lt _ _).1
       (Theoryω.Model.realize_of_mem hN (Set.mem_insert_of_mem _ ⟨q, r, hqr, rfl⟩)))
 
-/-- **Boundedness of well-ordered chains, positive form** (Marker, §4.4). If models of `φ`
-carry `lt`-chains of every countable length, then `φ` has a countable nonempty model, in any
-universe, carrying an `lt`-chain indexed by the rationals. The language is arbitrary. -/
+/-- *Boundedness of well-ordered chains, positive form* (Marker, §4.4). If models of {lean}`φ` carry
+{lean}`lt`-chains of every countable length, then {lean}`φ` has a countable nonempty model, in any
+universe, carrying an {lean}`lt`-chain indexed by the rationals. The language is arbitrary. -/
 theorem exists_model_relChain_rat (h : HasWellOrderedChains.{u, v, w} φ lt) :
     ∃ (M : Type w') (_ : L.Structure M), Nonempty M ∧ Countable M ∧ SentenceInf.Realize φ M ∧
       ∃ f : ℚ → M, RelChain lt f := by
@@ -689,11 +706,12 @@ theorem exists_model_relChain_rat (h : HasWellOrderedChains.{u, v, w} φ lt) :
 
 /-! ### Boundedness -/
 
-/-- **Boundedness of chains.** If `lt` is well-founded in every countable nonempty model of `φ`
-in `Type w'`, then some countable ordinal indexes an `lt`-chain in no nonempty model of `φ` in
-`Type w`, of any cardinality; the universes `w` and `w'` are independent. Taking `w' = w` and
-forgetting `Countable M` recovers the form of chain boundedness in Marker, §4.4, where `lt` is
-assumed well-founded in every nonempty model of `φ` in `Type w`. -/
+/-- *Boundedness of chains.* If {lean}`lt` is well-founded in every countable nonempty model of
+{lean}`φ` in {lean}`Type w'`, then some countable ordinal indexes an {lean}`lt`-chain in no nonempty
+model of {lean}`φ` in {lean}`Type w`, of any cardinality; the universes $`w` and $`w'` are
+independent. Taking $`w' = w` and forgetting {forward_lean}`Countable M` recovers the form of chain
+boundedness in Marker, §4.4, where {lean}`lt` is assumed well-founded in every nonempty model of
+{lean}`φ` in {lean}`Type w`. -/
 theorem wellFounded_boundedness
     (hwf : ∀ (M : Type w') (_ : L.Structure M), Nonempty M → Countable M →
       SentenceInf.Realize φ M → WellFounded fun x y : M => RelMap lt ![x, y]) :
@@ -704,8 +722,9 @@ theorem wellFounded_boundedness
   obtain ⟨M, _, hne, hc, hφ, f, hf⟩ := exists_model_relChain_rat.{u, v, w, w'} hcon
   exact hf.not_wellFounded (hwf M _ hne hc hφ)
 
-/-- **Boundedness of order types** (Marker, Chapter 4). If `lt` well-orders every model of `φ` in
-`Type w`, of any cardinality, then their order types are bounded by a countable ordinal. -/
+/-- *Boundedness of order types* (Marker, Chapter 4). If {lean}`lt` well-orders every model of
+{lean}`φ` in {lean}`Type w`, of any cardinality, then their order types are bounded by a countable
+ordinal. -/
 theorem wellOrder_type_boundedness
     (hwo : ∀ (M : Type w) (_ : L.Structure M), SentenceInf.Realize φ M →
       IsWellOrder M fun x y : M => RelMap lt ![x, y]) :
@@ -728,10 +747,10 @@ theorem wellOrder_type_boundedness
 
 end Sentenceω
 
-/-- **Undefinability of well-ordering.** Among countable nonempty structures in `Type w`, no
-`L_{ω₁ω}` sentence holds in a structure if and only if `lt` is a well-order. A fortiori no
-sentence has as its models exactly the structures in `Type w` in which `lt` is a well-order, which
-is the statement in Marker, §4.4. -/
+/-- *Undefinability of well-ordering.* Among countable nonempty structures in {lean}`Type w`, no
+$`L_{\omega_1\omega}` sentence holds in a structure if and only if {lean}`lt` is a well-order. A
+fortiori no sentence has as its models exactly the structures in {lean}`Type w` in which {lean}`lt`
+is a well-order, which is the statement in Marker, §4.4. -/
 theorem wellOrdering_undefinable (lt : L.Relations 2) :
     ¬∃ φ : L.Sentenceω, ∀ (M : Type w) (_ : L.Structure M), Nonempty M → Countable M →
       (SentenceInf.Realize φ M ↔ IsWellOrder M fun x y : M => RelMap lt ![x, y]) := by
@@ -760,15 +779,15 @@ open FirstOrder FirstOrder.Language Structure Ordinal
 /-- The language of orders with a second binary symbol, read as the strict order. -/
 private abbrev LtLang : Language := Language.order.sum Language.order
 
-/-- The strict-order symbol of `LtLang`. -/
+/-- The strict-order symbol of {name}`LtLang`. -/
 private noncomputable abbrev ltRel : LtLang.Relations 2 := Sum.inl .le
 
-/-- The structure on an ordered type in `LtLang` reading the first symbol as `<` and the second
-as `≤`. -/
+/-- The structure on an ordered type in {name}`LtLang` reading the first symbol as $`<` and the
+second as $`\le`. -/
 private noncomputable abbrev ltLeStructure (M : Type w) [LE M] [LT M] : LtLang.Structure M :=
   @sumStructure _ _ M (@orderStructure M ⟨fun x y => x < y⟩) (orderStructure M)
 
-/-- `ltLeStructure` reads the strict-order symbol as `<`. -/
+/-- {name}`ltLeStructure` reads the strict-order symbol as $`<`. -/
 private theorem relMap_ltRel_ltLeStructure {M : Type w} [LE M] [LT M] (x : Fin 2 → M) :
     @RelMap LtLang M (ltLeStructure M) _ ltRel x ↔ x 0 < x 1 :=
   Iff.rfl
@@ -777,8 +796,8 @@ private theorem relMap_ltRel_ltLeStructure {M : Type w} [LE M] [LT M] (x : Fin 2
 private noncomputable def ltAxiom : LtLang.Sentence :=
   ∀' ∀' (ltRel.boundedFormula₂ &0 &1).iff ((&0).lt &1)
 
-/-- A structure satisfies `ltAxiom` when its strict-order symbol is the strict part of its order
-symbol. -/
+/-- A structure satisfies {name}`ltAxiom` when its strict-order symbol is the strict part of its
+order symbol. -/
 private theorem realize_ltAxiom {M : Type w} [LtLang.Structure M] :
     M ⊨ ltAxiom ↔ ∀ x y : M, RelMap ltRel ![x, y] ↔
       RelMap (leSymb : LtLang.Relations 2) ![x, y] ∧
@@ -786,16 +805,16 @@ private theorem realize_ltAxiom {M : Type w} [LtLang.Structure M] :
   simp [ltAxiom, Term.lt, Term.le, Sentence.Realize, Formula.Realize,
     BoundedFormula.realize_rel₂, Fin.snoc]
 
-/-- The sentence of `LtLang` saying that `φ` holds of the order symbol, which is a linear order, and
-that the strict-order symbol is its strict part. -/
+/-- The sentence of {name}`LtLang` saying that {lean}`φ` holds of the order symbol, which is a
+linear order, and that the strict-order symbol is its strict part. -/
 private noncomputable def chainSentence (φ : Language.order.Sentenceω) : LtLang.Sentenceω :=
   LHom.sumInr.onBoundedFormulaInf
       (φ ⊓ Theoryω.conjunction _
         (Language.order.finite_linearOrderTheory.countable.image BoundedFormula.toOmega)) ⊓
     ltAxiom.toOmega
 
-/-- An expansion of an order structure satisfies `chainSentence φ` exactly when the order structure
-is a linear order satisfying `φ` and the strict-order symbol is its strict part. -/
+/-- An expansion of an order structure satisfies {lean}`chainSentence φ` exactly when the order
+structure is a linear order satisfying {lean}`φ` and the strict-order symbol is its strict part. -/
 private theorem realize_chainSentence_iff (φ : Language.order.Sentenceω) (M : Type w)
     [Language.order.Structure M] [LtLang.Structure M]
     [(LHom.sumInr : Language.order →ᴸ LtLang).IsExpansionOn M] :
@@ -812,10 +831,10 @@ private theorem realize_chainSentence_iff (φ : Language.order.Sentenceω) (M : 
     Theoryω.realize_conjunction_iff, Theoryω.model_image_toOmega_iff, Sentence.realize_toInf,
     realize_ltAxiom, hle]
 
-/-- **A sentence true in ordinals above every countable ordinal has a non-well-ordered countable
-model.** A sentence of the language of orders that, for every countable ordinal `α`, holds in
-some ordinal `β ≥ α` also holds in a countable linear order, in any universe, that is not
-well-founded. -/
+/-- *A sentence true in ordinals above every countable ordinal has a non-well-ordered countable
+model.* A sentence of the language of orders that, for every countable ordinal $`\alpha`, holds in
+some ordinal $`\beta \ge \alpha` also holds in a countable linear order, in any universe, that is
+not well-founded. -/
 theorem exists_countable_realize_not_wellFoundedLT (φ : Language.order.Sentenceω)
     (hφ : ∀ α : Ordinal.{w}, α < ω₁ → ∃ β ≥ α,
       letI := orderStructure β.ToType
@@ -851,14 +870,17 @@ theorem exists_countable_realize_not_wellFoundedLT (φ : Language.order.Sentence
   simp only [relMap_leSymb, Matrix.cons_val_zero, Matrix.cons_val_one] at h
   exact lt_iff_le_not_ge.2 h
 
-/-- **Undefinability of countable well-orders.** No `L_{ω₁ω}` sentence of the language of orders
-holds in exactly the well-founded ones among the countable nonempty linear orders. It is the
-counterpart of `FirstOrder.Language.wellOrdering_undefinable`, which concerns a symbol interpreted
-as a strict well-order, for the language whose only symbol `≤` is interpreted reflexively.
+/-- *Undefinability of countable well-orders.* No $`L_{\omega_1\omega}` sentence of the language of
+orders holds in exactly the well-founded ones among the countable nonempty linear orders. It is the
+counterpart of {name}`FirstOrder.Language.wellOrdering_undefinable`, which concerns a symbol
+interpreted as a strict well-order, for the language whose only symbol $`\le` is interpreted
+reflexively.
 
-By `TauCeti.WellOrdersOfBoundedType.realize_boundedTypeSentence_iff_type_lt`, the well-orders of
-type below each countable ordinal do form a definable class; so the countable well-orders are a
-union of `ω₁` definable classes, one for each countable ordinal, that is not itself definable. -/
+By
+{name (scope := "TauCeti.Examples.ModelTheory.WellOrdering")}`TauCeti.WellOrdersOfBoundedType.realize_boundedTypeSentence_iff_type_lt`,
+the well-orders of type below each countable ordinal do form a definable class; so the countable
+well-orders are a union of $`\omega_1` definable classes, one for each countable ordinal, that is
+not itself definable. -/
 theorem not_exists_sentenceω_realize_iff_wellFoundedLT :
     ¬∃ φ : Language.order.Sentenceω, ∀ (M : Type w) [Language.order.Structure M] [LinearOrder M]
       [Language.order.OrderedStructure M] [Countable M] [Nonempty M],

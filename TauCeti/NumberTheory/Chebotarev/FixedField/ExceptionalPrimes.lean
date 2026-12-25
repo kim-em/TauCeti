@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.Chebotarev.PrimesAboveRamifiedPrimes
 import TauCeti.NumberTheory.NumberField.Frobenius.FixedField.Inertia
 
+set_option doc.verso true
+
 /-!
 # Ramification below a fixed field
 
@@ -16,12 +18,13 @@ original base. A prime of the fixed field may belong to it even when the extensi
 fixed field is unramified. This occurs when its inertia group in the full Galois extension is
 nontrivial but meets the subgroup defining the fixed field trivially.
 
-For example, in the splitting field `ℚ(∛2, ζ₃)` of `X³ - 2`, inertia above `2` has order three
-and is disjoint from a transposition subgroup whose fixed field is `ℚ(∛2)`.
+For example, in the splitting field $`\mathbb{Q}(\sqrt[3]{2}, \zeta_3)` of $`X^3 - 2`, inertia above
+$`2` has order three and is disjoint from a transposition subgroup whose fixed field is
+$`\mathbb{Q}(\sqrt[3]{2})`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §9, for inertia in a tower of number fields.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §9, for inertia in a tower of number fields.
 -/
 
 public section
@@ -34,11 +37,11 @@ namespace NumberField.Chebotarev
 
 variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
 
-/-- The prime below `Q` in `L ^ H` is unramified in `L` exactly when the inertia group
-at `Q` over `K` is disjoint from `H`. Together with
-`under_mem_primesAboveRamifiedPrimes_iff_inertia_ne_bot`, nontrivial inertia disjoint from `H`
-puts the prime below `Q` in `primesAboveRamifiedPrimes K L (L ^ H)` but not in
-`ramifiedPrimes (L ^ H) L`. -/
+/-- The prime below {lean}`Q` in $`L^H` is unramified in {lean}`L` exactly when the inertia group at
+{lean}`Q` over {lean}`K` is disjoint from {lean}`H`. Together with
+{name}`under_mem_primesAboveRamifiedPrimes_iff_inertia_ne_bot`, nontrivial inertia disjoint from
+{lean}`H` puts the prime below {lean}`Q` in $`\operatorname{primesAboveRamifiedPrimes}(K, L, L^H)`
+but not in $`\operatorname{ramifiedPrimes}(L^H, L)`. -/
 theorem under_notMem_ramifiedPrimes_iff_disjoint_inertia
     (H : Subgroup (L ≃ₐ[K] L)) (Q : HeightOneSpectrum (𝓞 L)) :
     Q.under (𝓞 ↥(fixedField H)) ∉ ramifiedPrimes ↥(fixedField H) L ↔

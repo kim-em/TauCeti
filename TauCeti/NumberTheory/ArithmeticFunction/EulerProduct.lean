@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.Divisors
 public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 public import Mathlib.Algebra.Order.Field.GeomSum
 
+set_option doc.verso true
+
 /-!
 # Finite Euler products over squarefree integers
 

@@ -14,17 +14,19 @@ import Mathlib.Algebra.Module.Submodule.Equiv
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # The ideal attached to an integral binary quadratic form
 
-A form `(a, b, c)` of discriminant `D` gives the two-generator order module
-`aℤ + ((-b + √D)/2)ℤ` in the rational quadratic algebra. The construction first works
-as a module over the actual quadratic order in either the field or split case. In the
+A form $`(a, b, c)` of discriminant $`D` gives the two-generator order module
+$`a\mathbb{Z} + ((-b + \sqrt{D})/2)\mathbb{Z}` in the rational quadratic algebra. The construction
+first works as a module over the actual quadratic order in either the field or split case. In the
 nonsquare case it gives a fractional ideal of the existing number-field order.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7, Theorem 7.7.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7, Theorem 7.7.
 -/
 
 public section
@@ -34,7 +36,7 @@ open scoped nonZeroDivisors
 
 namespace TauCeti.BinaryQuadraticForm
 
-/-- The second ideal generator `(-b + √D)/2`. -/
+/-- The second ideal generator $`(-b + \sqrt{D})/2`. -/
 def idealGenerator (f : BinaryQuadraticForm ℤ) (D : ℤ) : QuadraticAlgebra ℚ (D : ℚ) 0 :=
   ⟨-(f.b : ℚ) / 2, 1 / 2⟩
 
@@ -46,8 +48,8 @@ def idealGenerator (f : BinaryQuadraticForm ℤ) (D : ℤ) : QuadraticAlgebra �
 @[simp] theorem idealGenerator_im (f : BinaryQuadraticForm ℤ) (D : ℤ) :
     (f.idealGenerator D).im = 1 / 2 := (rfl)
 
-/-- A form of discriminant `D` with nonzero leading coefficient is determined by the quotient of
-its two ideal generators: if `β_g a_h = β_h a_g`, then `g = h`. -/
+/-- A form of discriminant {lean}`D` with nonzero leading coefficient is determined by the quotient
+of its two ideal generators: if $`\beta_g a_h = \beta_h a_g`, then $`g = h`. -/
 theorem eq_of_idealGenerator_mul_a_eq {g h : BinaryQuadraticForm ℤ} {D : ℤ}
     (hg : g.discrim = D) (hh : h.discrim = D) (hga : g.a ≠ 0)
     (heq : g.idealGenerator D * (h.a : QuadraticAlgebra ℚ (D : ℚ) 0) =
@@ -122,7 +124,8 @@ private theorem mul_mem_span_idealGenerators (f : BinaryQuadraticForm ℤ) (D : 
   linear_combination -(v : QuadraticAlgebra ℚ (D : ℚ) 0) *
     (n : QuadraticAlgebra ℚ (D : ℚ) 0) * hβ
 
-/-- The order module `aℤ + ((-b + √D)/2)ℤ`, over the actual quadratic order. -/
+/-- The order module $`a\mathbb{Z} + ((-b + \sqrt{D})/2)\mathbb{Z}`, over the actual quadratic
+order. -/
 def orderIdeal (f : BinaryQuadraticForm ℤ) (D : ℤ)
     (hf : f.discrim = D) :
     Submodule (QuadraticOrder.toSubalgebra D (hf ▸ f.discrim_emod_four_eq_zero_or_one))
@@ -148,8 +151,9 @@ theorem mem_orderIdeal_iff (f : BinaryQuadraticForm ℤ) (D : ℤ)
       ∃ m n : ℤ, m • (f.a : QuadraticAlgebra ℚ (D : ℚ) 0) + n • f.idealGenerator D = z :=
   Submodule.mem_span_pair
 
-/-- **Membership in a form ideal in the basis `1, (D + √D)/2`.** The element
-`m + n (D + √D)/2` lies in the form ideal of `f` exactly when `f.a ∣ m + n (D + f.b)/2`. -/
+/-- *Membership in a form ideal in the basis $`1, (D + \sqrt{D})/2`.* The element
+$`m + n (D + \sqrt{D})/2` lies in the form ideal of {lean}`f` exactly when
+{lean}`f.a ∣ m + n * ((D + f.b) / 2)`. -/
 theorem smul_one_add_smul_generator_mem_orderIdeal_iff (f : BinaryQuadraticForm ℤ) (D : ℤ)
     (hf : f.discrim = D) (m n : ℤ) :
     m • (1 : QuadraticAlgebra ℚ (D : ℚ) 0) + n • QuadraticOrder.generator D ∈
@@ -309,7 +313,7 @@ private theorem coe_idealSpanEquiv_apply (f : BinaryQuadraticForm ℤ) (D : ℤ)
     (Submodule.restrictScalarsEquiv_apply ℤ _ _ (f.orderIdeal D hf) _)).trans
       (LinearEquiv.coe_ofEq_apply _ z)
 
-/-- The integral basis `a, (-b + √D)/2` of the form ideal. -/
+/-- The integral basis $`a, (-b + \sqrt{D})/2` of the form ideal. -/
 noncomputable def idealBasis (f : BinaryQuadraticForm ℤ) (D : ℤ)
     (hf : f.discrim = D) (ha : f.a ≠ 0) :
     Module.Basis (Fin 2) ℤ (f.orderIdeal D hf) :=
@@ -328,7 +332,7 @@ theorem coe_idealBasis_apply (f : BinaryQuadraticForm ℤ) (D : ℤ)
     (f.idealBasis D hf ha 0 : QuadraticAlgebra ℚ (D : ℚ) 0) = f.a := by
   simpa only [Matrix.cons_val_zero] using coe_idealBasis_apply f D hf ha 0
 
-/-- The second ideal basis vector is `(-b + √D)/2`. -/
+/-- The second ideal basis vector is $`(-b + \sqrt{D})/2`. -/
 @[simp] theorem coe_idealBasis_one (f : BinaryQuadraticForm ℤ) (D : ℤ)
     (hf : f.discrim = D) (ha : f.a ≠ 0) :
     (f.idealBasis D hf ha 1 : QuadraticAlgebra ℚ (D : ℚ) 0) = f.idealGenerator D := by

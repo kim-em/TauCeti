@@ -11,38 +11,43 @@ public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 public import TauCeti.Algebra.Group.AddChar.Basic
 public import TauCeti.NumberTheory.LegendreSymbol.AddCharacter.Nondegenerate
 public import TauCeti.RingTheory.Idempotents.Connected.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Further properties of nondegenerate additive characters of `ZMod p`
+# Further properties of nondegenerate additive characters of {forward_lean}`ZMod p`
 
-An additive character `ψ : ZMod p → Λ` of the prime field with values in a commutative ring `Λ` is
-*nondegenerate* (`AddChar.IsNondegenerate`, in
-`TauCeti.NumberTheory.LegendreSymbol.AddCharacter.Nondegenerate`) when `ψ 1 - 1` is a unit of `Λ`.
-This file adds the evaluation and orthogonality results that the finite Fourier transform of
-`Λ`-valued functions and the Artin–Schreier sheaves of Deligne, Katz and Laumon use, together with
-the description of the additive characters of a finite field over a ring with connected spectrum.
-That every `p`-th root of unity is a value of `ψ` when `Spec Λ` is preconnected,
-`AddChar.IsNondegenerate.exists_apply_eq`, is proved in the file defining nondegeneracy.
+An additive character $`\psi : \operatorname{ZMod}(p) \to \Lambda` of the prime field with values in
+a commutative ring $`\Lambda` is _nondegenerate_ ({name}`AddChar.IsNondegenerate`, in
+{module}`TauCeti.NumberTheory.LegendreSymbol.AddCharacter.Nondegenerate`) when $`\psi 1 - 1` is a
+unit of $`\Lambda`. This file adds the evaluation and orthogonality results that the finite Fourier
+transform of $`\Lambda`-valued functions and the Artin–Schreier sheaves of Deligne, Katz and Laumon
+use, together with the description of the additive characters of a finite field over a ring with
+connected spectrum. That every $`p`-th root of unity is a value of $`\psi` when
+$`\operatorname{Spec} \Lambda` is preconnected, {name}`AddChar.IsNondegenerate.exists_apply_eq`, is
+proved in the file defining nondegeneracy.
 
 ## Main results
 
-* `AddChar.isNondegenerate_zmodChar_iff`: the character sending `1` to a `p`-th root of unity `ζ`
-  is nondegenerate exactly when `ζ - 1` is a unit.
-* `AddChar.IsNondegenerate.apply_eq_one_iff`, `AddChar.IsNondegenerate.ne_one`,
-  `AddChar.IsNondegenerate.isPrimitiveRoot`: over a nontrivial ring, `ψ` takes the value `1` only
-  at `0`, is nontrivial, and `ψ 1` is a primitive `p`-th root of unity.
-* `AddChar.IsNondegenerate.sum_comp_eq_ite`: for an additive map `f` from a finite group to
-  `ZMod p`, `∑ x, ψ (f x)` is the order of the group if `f = 0` and `0` otherwise.
-* `AddChar.IsNondegenerate.existsUnique_trace_mul`: if `Spec Λ` is connected, every additive
-  character of a finite field `k` of characteristic `p` is `x ↦ ψ (Tr (c * x))` for a unique
-  `c ∈ k`.
+* {forward}`AddChar.isNondegenerate_zmodChar_iff`: the character sending $`1` to a $`p`-th root of
+  unity $`\zeta` is nondegenerate exactly when $`\zeta - 1` is a unit.
+* {forward}`AddChar.IsNondegenerate.apply_eq_one_iff`, {forward}`AddChar.IsNondegenerate.ne_one`,
+  {forward}`AddChar.IsNondegenerate.isPrimitiveRoot`: over a nontrivial ring, $`\psi` takes the
+  value $`1` only at $`0`, is nontrivial, and $`\psi 1` is a primitive $`p`-th root of unity.
+* {forward}`AddChar.IsNondegenerate.sum_comp_eq_ite`: for an additive map $`f` from a finite group
+  to {forward_lean}`ZMod p`, $`\sum_x \psi(f(x))` is the order of the group if $`f = 0` and $`0`
+  otherwise.
+* {forward}`AddChar.IsNondegenerate.existsUnique_trace_mul`: if $`\operatorname{Spec} \Lambda` is
+  connected, every additive character of a finite field $`k` of characteristic $`p` is
+  $`x \mapsto \psi(\operatorname{Tr}(c \cdot x))` for a unique $`c \in k`.
 
 ## References
 
-* [N. Katz, G. Laumon, *Transformation de Fourier et majoration de sommes exponentielles*,
-  Publ. Math. IHÉS 62 (1985)], §2.
-* [G. Laumon, *Transformation de Fourier, constantes d'équations fonctionnelles et conjecture de
-  Weil*, Publ. Math. IHÉS 65 (1987)], (0.2).
+* \[N. Katz, G. Laumon, _Transformation de Fourier et majoration de sommes exponentielles_,
+  Publ. Math. IHÉS 62 (1985)\], §2.
+* \[G. Laumon, *Transformation de Fourier, constantes d'équations fonctionnelles et conjecture de
+  Weil*, Publ. Math. IHÉS 65 (1987)\], (0.2).
 -/
 
 public section
@@ -53,14 +58,14 @@ namespace AddChar
 
 variable {p : ℕ} [Fact p.Prime] {Λ : Type*} [CommRing Λ] {ψ : AddChar (ZMod p) Λ}
 
-/-- The character of `ZMod p` sending `1` to a `p`-th root of unity `ζ` is nondegenerate exactly
-when `ζ - 1` is a unit. -/
+/-- The character of {lean}`ZMod p` sending $`1` to a {lean}`p`-th root of unity {lean}`ζ` is
+nondegenerate exactly when $`\zeta - 1` is a unit. -/
 @[simp]
 theorem isNondegenerate_zmodChar_iff {ζ : Λ} (hζ : ζ ^ p = 1) :
     (zmodChar p hζ).IsNondegenerate ↔ IsUnit (ζ - 1) := by
   rw [isNondegenerate_iff, zmodChar_apply, ZMod.val_one, pow_one]
 
-/-- Over a nontrivial ring, a nondegenerate character takes the value `1` only at `0`. -/
+/-- Over a nontrivial ring, a nondegenerate character takes the value $`1` only at $`0`. -/
 @[simp]
 theorem IsNondegenerate.apply_eq_one_iff [Nontrivial Λ] (hψ : ψ.IsNondegenerate) {a : ZMod p} :
     ψ a = 1 ↔ a = 0 := by
@@ -72,16 +77,16 @@ theorem IsNondegenerate.apply_eq_one_iff [Nontrivial Λ] (hψ : ψ.IsNondegenera
 theorem IsNondegenerate.ne_one [Nontrivial Λ] (hψ : ψ.IsNondegenerate) : ψ ≠ 1 :=
   ne_one_iff.2 ⟨1, by simpa using hψ.apply_eq_one_iff.not.2 one_ne_zero⟩
 
-/-- Over a nontrivial ring, the value at `1` of a nondegenerate character is a primitive `p`-th
-root of unity. -/
+/-- Over a nontrivial ring, the value at $`1` of a nondegenerate character is a primitive
+{lean}`p`-th root of unity. -/
 theorem IsNondegenerate.isPrimitiveRoot [Nontrivial Λ] (hψ : ψ.IsNondegenerate) :
     IsPrimitiveRoot (ψ 1) p where
   pow_eq_one := ψ.pow_char_eq_one p 1
   dvd_of_pow_eq_one l hl := by
     rwa [← map_nsmul_eq_pow, nsmul_one, hψ.apply_eq_one_iff, ZMod.natCast_eq_zero_iff] at hl
 
-/-- Composing a nondegenerate character with the trace of a `ZMod p`-algebra `A` gives Mathlib's
-`AddChar.traceChar` at the primitive root `ψ 1`. -/
+/-- Composing a nondegenerate character with the trace of a {lean}`ZMod p`-algebra {lean}`A` gives
+Mathlib's {name}`AddChar.traceChar` at the primitive root {lean}`ψ 1`. -/
 theorem IsNondegenerate.compAddMonoidHom_trace_eq_traceChar [Nontrivial Λ] (hψ : ψ.IsNondegenerate)
     (A : Type*) [CommRing A] [Algebra (ZMod p) A] :
     ψ.compAddMonoidHom (Algebra.trace (ZMod p) A).toAddMonoidHom =
@@ -93,9 +98,9 @@ theorem IsNondegenerate.compAddMonoidHom_trace_eq_traceChar [Nontrivial Λ] (hψ
 theorem IsNondegenerate.sum_eq_zero (hψ : ψ.IsNondegenerate) : ∑ a, ψ a = 0 :=
   sum_eq_zero_of_isLeftRegular_sub_one (isNondegenerate_iff.1 hψ).isRegular.left
 
-/-- **Orthogonality.** For an additive map `f` from a finite group to `ZMod p`, the sum of a
-nondegenerate character over the values of `f` is the order of the group if `f = 0` and `0`
-otherwise. -/
+/-- *Orthogonality.* For an additive map {lean}`f` from a finite group to {lean}`ZMod p`, the sum of
+a nondegenerate character over the values of {lean}`f` is the order of the group if $`f = 0` and
+$`0` otherwise. -/
 theorem IsNondegenerate.sum_comp_eq_ite (hψ : ψ.IsNondegenerate) {G : Type*} [AddGroup G]
     [Fintype G] (f : G →+ ZMod p) [Decidable (f = 0)] :
     ∑ x, ψ (f x) = if f = 0 then (Fintype.card G : Λ) else 0 := by
@@ -107,9 +112,11 @@ theorem IsNondegenerate.sum_comp_eq_ite (hψ : ψ.IsNondegenerate) {G : Type*} [
 
 section Connected
 
-/-- **Additive characters of a finite field over a connected base.** If `Spec Λ` is connected
-and `ψ` is nondegenerate, every additive character of a finite field `k` of characteristic `p`
-with values in `Λ` is `x ↦ ψ (Tr (c * x))` for a unique `c ∈ k`. -/
+/-- *Additive characters of a finite field over a connected base.* If $`\operatorname{Spec} \Lambda`
+is connected and {lean}`ψ` is nondegenerate, every additive character of a finite field {lean}`k` of
+characteristic {lean}`p` with values in {lean}`Λ` is $`x \mapsto \psi(\operatorname{Tr}(c \cdot x))`
+for a unique $`c \in k`.
+-/
 theorem IsNondegenerate.existsUnique_trace_mul [ConnectedSpace (PrimeSpectrum Λ)]
     (hψ : ψ.IsNondegenerate) {k : Type*} [Field k] [Finite k] [Algebra (ZMod p) k]
     (φ : AddChar k Λ) : ∃! c : k, ∀ x, φ x = ψ (Algebra.trace (ZMod p) k (c * x)) := by

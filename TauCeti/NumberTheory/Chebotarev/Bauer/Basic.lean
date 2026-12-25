@@ -11,19 +11,22 @@ import TauCeti.NumberTheory.NumberField.AlgEquiv
 import TauCeti.NumberTheory.NumberField.NormalClosure
 import TauCeti.RingTheory.Ideal.PrimesOver
 
+set_option doc.verso true
+
 /-!
 # Bauer's splitting criteria for inclusion of number fields
 
-Cox, *Primes of the Form x² + ny²*, Proposition 8.20, compares two subfields by their primes.
+Cox, _Primes of the Form x² + ny²_, Proposition 8.20, compares two subfields by their primes.
 If the larger comparison field is Galois, complete splitting detects inclusion. If the smaller
 comparison field is Galois, it suffices to ask for one prime of residue degree one in the
 larger field. In both statements finitely many exceptions may be discarded.
 
 ## Provenance
 
-Both criteria adapt Xiangmiao Yin’s formalization over `ℚ`. See the proofs of
-[complete splitting](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/Splitting.lean#L825-L836)
-and the [residue-degree-one criterion](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/Splitting.lean#L647-L655).
+Both criteria adapt Xiangmiao Yin’s formalization over $`\mathbb{Q}`. See the proofs of [complete
+splitting](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/Splitting.lean#L825-L836)
+and the [residue-degree-one
+criterion](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/Splitting.lean#L647-L655).
 -/
 
 public section
@@ -38,7 +41,7 @@ section GaloisAmbient
 variable {K N : Type*} [Field K] [Field N] [NumberField N]
   [Algebra K N] [IsGalois K N]
 
-/-- **Bauer's criterion**, Cox Proposition 8.20(i). When the larger comparison field is Galois,
+/-- *Bauer's criterion*, Cox Proposition 8.20(i). When the larger comparison field is Galois,
 inclusion is detected by complete splitting outside a finite set of primes. -/
 private theorem le_iff_eventually_splitCompletely_imp_splitCompletely_of_isGalois
     (E F : IntermediateField K N) [IsGalois K F] :
@@ -56,7 +59,7 @@ private theorem le_iff_eventually_splitCompletely_imp_splitCompletely_of_isGaloi
   intro σ hσ
   exact h (ConjClasses.mk σ) (Group.conjugates_subset_normal hσ) ConjClasses.mem_carrier_mk
 
-/-- **Bauer's degree-one criterion**, Cox Proposition 8.20(ii). When the smaller comparison
+/-- *Bauer's degree-one criterion*, Cox Proposition 8.20(ii). When the smaller comparison
 field is Galois, the existence of one prime of residue degree one in the larger field suffices.
 Primes ramified in the ambient Galois field form a finite exceptional set. -/
 private theorem le_iff_eventually_exists_inertiaDeg_eq_one_imp_splitCompletely_of_isGalois
@@ -83,8 +86,8 @@ end GaloisAmbient
 
 variable {K Ω : Type*} [Field K] [Field Ω] [Algebra K Ω]
 
-/-- **Cox Proposition 8.20(i)** (Bauer's criterion). When `F/K` is Galois, `E ≤ F` precisely
-when almost every prime splitting completely in `F` also splits completely in `E`. -/
+/-- *Cox Proposition 8.20(i)* (Bauer's criterion). When $`F/K` is Galois, $`E \le F` precisely
+when almost every prime splitting completely in {lean}`F` also splits completely in {lean}`E`. -/
 theorem le_iff_eventually_splitCompletely_imp_splitCompletely (E F : IntermediateField K Ω)
     [NumberField E] [NumberField F] [Normal K F] :
     E ≤ F ↔ ∀ᶠ v : HeightOneSpectrum (𝓞 K) in cofinite,
@@ -101,9 +104,9 @@ theorem le_iff_eventually_splitCompletely_imp_splitCompletely (E F : Intermediat
     Ideal.ncard_primesOver_congr (RingOfIntegers.mapAlgEquiv f),
     ← e.toLinearEquiv.finrank_eq, ← f.toLinearEquiv.finrank_eq]
 
-/-- **Cox Proposition 8.20(ii)** (the degree-one criterion). When `E/K` is Galois, `E ≤ F`
-precisely when almost every prime admitting a degree-one prime in `F` splits completely in `E`.
-Excluding primes ramified in `F` gives the same cofinite condition. -/
+/-- *Cox Proposition 8.20(ii)* (the degree-one criterion). When $`E/K` is Galois, $`E \le F`
+precisely when almost every prime admitting a degree-one prime in {lean}`F` splits completely in
+{lean}`E`. Excluding primes ramified in {lean}`F` gives the same cofinite condition. -/
 theorem le_iff_eventually_exists_inertiaDeg_eq_one_imp_splitCompletely (E F : IntermediateField K Ω)
     [NumberField E] [NumberField F] [Normal K E] :
     E ≤ F ↔ ∀ᶠ v : HeightOneSpectrum (𝓞 K) in cofinite,

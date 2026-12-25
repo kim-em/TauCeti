@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Convolution.Basic
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Analytic
 
+set_option doc.verso true
+
 /-!
 # Analytic multiplication of ideal Euler factors
 
@@ -17,14 +19,14 @@ and includes boundary points of convergence. Absolute convergence over all nonze
 then gives an unrestricted product of the convolution's Euler factors, with value the product
 of the two original Dirichlet series.
 
-The algebraic bridge is Mathlib's algebra homomorphism `ArithmeticFunction.ofPowerSeries`;
-evaluation uses `ArithmeticFunction.LSeries_mul'`. Thus the formal Cauchy-product identity
+The algebraic bridge is Mathlib's algebra homomorphism {name}`ArithmeticFunction.ofPowerSeries`;
+evaluation uses {name}`ArithmeticFunction.LSeries_mul'`. Thus the formal Cauchy-product identity
 for the local series is transported through the existing arithmetic-function API.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, for ideal Euler products.
-* Mathlib's `ArithmeticFunction.ofPowerSeries` and `ArithmeticFunction.LSeries_mul'`.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, for ideal Euler products.
+* Mathlib's {name}`ArithmeticFunction.ofPowerSeries` and {name}`ArithmeticFunction.LSeries_mul'`.
 -/
 
 public section

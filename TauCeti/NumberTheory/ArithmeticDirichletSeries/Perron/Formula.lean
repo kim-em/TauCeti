@@ -9,35 +9,40 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Perron.Basic
 public import Mathlib.NumberTheory.LSeries.Basic
 import Mathlib.Analysis.Normed.Group.Tannery
 import TauCeti.NumberTheory.LSeries.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The arithmetic Perron formula
 
-`TauCeti.truncatedPerronKernel` is the Perron kernel of a single ratio `x`.  This file applies it
-to an absolutely convergent `L`-series: the integral over the truncated segment of the series
-against the Perron integrand is the series of the individual kernels, one for each `x / n`.
+{name}`TauCeti.truncatedPerronKernel` is the Perron kernel of a single ratio $`x`. This file applies
+it to an absolutely convergent $`L`-series: the integral over the truncated segment of the series
+against the Perron integrand is the series of the individual kernels, one for each $`x / n`.
 
 ## Main results
 
-* `TauCeti.integral_LSeries_mul_perronIntegrand`: the interchange of the integral with the series.
-* `TauCeti.truncatedPerron_LSeries`: the truncated summatory formula, as a series of truncated
-  Perron kernels at the ratios `x / n`.
-* `TauCeti.summable_mul_truncatedPerronKernel_div`: absolute convergence of that kernel series.
-* `TauCeti.norm_truncatedPerron_LSeries_sub_tsum_step_le`: the finite-height error bound with
-  the half-weighted step, including a possible integer endpoint.
-* `TauCeti.norm_mul_rpow_div_abs_log_le_norm_term`: away from the cutoff, the error at a single
-  index is a fixed multiple of the `L`-series term.
-* `TauCeti.norm_truncatedPerron_LSeries_sub_sum_le`: the off-norm form, comparing the truncated
-  integral with the sharp partial sum `∑_{n < x} f n`.
-* `TauCeti.tendsto_truncatedPerron_LSeries`: the limiting form, at every positive `x`.
-* `TauCeti.tsum_mul_perronStep_natCast`: the limit at an integer endpoint, where the endpoint
-  enters with the customary half weight `f N / 2`.
-* `TauCeti.tendsto_truncatedPerron_LSeries_natCast`: that limit read off directly, as the finite
-  sum below `N` together with `f N / 2`.
+* {forward}`TauCeti.integral_LSeries_mul_perronIntegrand`: the interchange of the integral with the
+  series.
+* {forward}`TauCeti.truncatedPerron_LSeries`: the truncated summatory formula, as a series of
+  truncated Perron kernels at the ratios $`x / n`.
+* {forward}`TauCeti.summable_mul_truncatedPerronKernel_div`: absolute convergence of that kernel
+  series.
+* {forward}`TauCeti.norm_truncatedPerron_LSeries_sub_tsum_step_le`: the finite-height error bound
+  with the half-weighted step, including a possible integer endpoint.
+* {forward}`TauCeti.norm_mul_rpow_div_abs_log_le_norm_term`: away from the cutoff, the error at a
+  single index is a fixed multiple of the $`L`-series term.
+* {forward}`TauCeti.norm_truncatedPerron_LSeries_sub_sum_le`: the off-norm form, comparing the
+  truncated integral with the sharp partial sum $`\sum_{n < x} f n`.
+* {forward}`TauCeti.tendsto_truncatedPerron_LSeries`: the limiting form, at every positive $`x`.
+* {forward}`TauCeti.tsum_mul_perronStep_natCast`: the limit at an integer endpoint, where the
+  endpoint enters with the customary half weight $`f(N) / 2`.
+* {forward}`TauCeti.tendsto_truncatedPerron_LSeries_natCast`: that limit read off directly, as the
+  finite sum below $`N` together with $`f(N) / 2`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, chapter 17, for Perron's formula and the
+* H. Davenport, _Multiplicative Number Theory_, chapter 17, for Perron's formula and the
   half weight at an integer endpoint.
 -/
 
@@ -63,9 +68,11 @@ private theorem norm_term_mul_perronIntegrand_le (hx : 0 < x) (hc : 0 < c) (n : 
       exact LSeries.norm_term_le_of_re_le_re f (by simp) n
     _ ≤ _ := by gcongr
 
-/-- The termwise lower integrals of `‖term f (c + i t) n * perronIntegrand x c t‖` over the
-truncated segment have finite total sum, where the `L`-series converges absolutely on the line
-`Re s = c`.  This is the `L¹` hypothesis of `MeasureTheory.integral_tsum`. -/
+/-- The termwise lower integrals of
+$`\lVert \operatorname{term}(f, c + i t, n) \cdot \operatorname{perronIntegrand}(x, c, t) \rVert`
+over the truncated segment have finite total sum, where the $`L`-series converges absolutely on the
+line $`\operatorname{Re} s = c`. This is the $`L^1` hypothesis of
+{name}`MeasureTheory.integral_tsum`. -/
 private theorem lintegral_norm_term_mul_perronIntegrand_ne_top (hx : 0 < x) (hc : 0 < c)
     (h : LSeriesSummable f (c : ℂ)) :
     ∑' n : ℕ, ∫⁻ t in Set.Ioc (-T) T,
@@ -91,9 +98,9 @@ private theorem lintegral_norm_term_mul_perronIntegrand_ne_top (hx : 0 < x) (hc 
   rw [← ENNReal.ofReal_tsum_of_nonneg (fun n ↦ by positivity) (h.norm.mul_right _)]
   exact ENNReal.ofReal_lt_top
 
-/-- **The interchange.**  Where the `L`-series converges absolutely on the line `Re s = c`, the
-integral over the truncated segment of the series times the Perron integrand is the series of the
-integrals. -/
+/-- *The interchange.* Where the $`L`-series converges absolutely on the line
+$`\operatorname{Re} s = c`, the integral over the truncated segment of the series times the Perron
+integrand is the series of the integrals. -/
 theorem integral_LSeries_mul_perronIntegrand (hx : 0 < x) (hc : 0 < c)
     (h : LSeriesSummable f (c : ℂ)) :
     ∫ t in Set.Ioc (-T) T, (∑' n : ℕ, LSeries.term f ((c : ℂ) + t * I) n) * perronIntegrand x c t
@@ -105,8 +112,9 @@ theorem integral_LSeries_mul_perronIntegrand (hx : 0 < x) (hc : 0 < c)
   · exact ((TauCeti.LSeries.continuous_term_vertical f (c : ℂ) n).mul
       (continuous_perronIntegrand hx.ne' hc.ne')).aestronglyMeasurable
 
-/-- **Collecting a term into the integrand.**  The `n`-th `L`-series term against the Perron
-integrand at `x` is the coefficient `f n` against the Perron integrand at the ratio `x / n`. -/
+/-- *Collecting a term into the integrand.* The {lean}`n`-th $`L`-series term against the Perron
+integrand at {lean}`x` is the coefficient {lean}`f n` against the Perron integrand at the ratio
+$`x / n`. -/
 theorem term_mul_perronIntegrand (hx : 0 ≤ x) (hc : c ≠ 0) (n : ℕ) (t : ℝ) :
     LSeries.term f ((c : ℂ) + t * I) n * perronIntegrand x c t =
       f n * perronIntegrand (x / n) c t := by
@@ -120,7 +128,7 @@ theorem term_mul_perronIntegrand (hx : 0 ≤ x) (hc : c ≠ 0) (n : ℕ) (t : �
     ring
 
 /-- Absolute convergence of the Perron kernel series follows from absolute convergence of the
-`L`-series at the real abscissa `c > 0`. The height `T` may have either sign. -/
+$`L`-series at the real abscissa $`c > 0`. The height {lean}`T` may have either sign. -/
 theorem summable_mul_truncatedPerronKernel_div (hx : 0 ≤ x) (hc : 0 < c)
     (hf : LSeriesSummable f (c : ℂ)) :
     Summable (fun n : ℕ ↦ f n * truncatedPerronKernel (x / n) c T) := by
@@ -139,9 +147,9 @@ theorem summable_mul_truncatedPerronKernel_div (hx : 0 ≤ x) (hc : 0 < c)
         norm_term_mul_perronIntegrand_le hx hc n t
     _ = _ := by ring
 
-/-- **The truncated Perron formula for an `L`-series.**  Where the series converges absolutely on
-the line `Re s = c`, the truncated Perron integral of the series is the series of the truncated
-Perron kernels at the ratios `x / n`. -/
+/-- *The truncated Perron formula for an $`L`-series.* Where the series converges absolutely on the
+line $`\operatorname{Re} s = c`, the truncated Perron integral of the series is the series of the
+truncated Perron kernels at the ratios $`x / n`. -/
 theorem truncatedPerron_LSeries (hx : 0 < x) (hc : 0 < c) (hT : 0 ≤ T)
     (h : LSeriesSummable f (c : ℂ)) :
     ((2 * π : ℝ) : ℂ)⁻¹ * ∫ t in -T..T, LSeries f ((c : ℂ) + t * I) * perronIntegrand x c t
@@ -160,9 +168,9 @@ theorem truncatedPerron_LSeries (hx : 0 < x) (hc : 0 < c) (hT : 0 ≤ T)
     MeasureTheory.integral_const_mul]
   ring
 
-/-- Off the support endpoints the step weight kills every index outside `Finset.Ico 1 ⌈x⌉₊`: the
-index `0` because `x / 0` is `0`, an index above `x` because there `x / n < 1`, and the index `x`
-itself, if it is one, because `f` vanishes there. -/
+/-- Off the support endpoints the step weight kills every index outside {lean}`Finset.Ico 1 ⌈x⌉₊`:
+the index $`0` because $`x / 0` is $`0`, an index above {lean}`x` because there $`x / n < 1`, and
+the index {lean}`x` itself, if it is one, because {lean}`f` vanishes there. -/
 private theorem mul_perronStep_div_eq_zero_of_notMem (f : ℕ → ℂ)
     (hoff : ∀ n : ℕ, f n ≠ 0 → x ≠ n) {n : ℕ} (hn : n ∉ Finset.Ico 1 ⌈x⌉₊) :
     f n * perronStep (x / n) = 0 := by
@@ -177,9 +185,9 @@ private theorem mul_perronStep_div_eq_zero_of_notMem (f : ℕ → ℂ)
     have hxn : x < n := lt_of_le_of_ne (Nat.ceil_le.1 hge) (hoff n hfn)
     rw [perronStep_of_lt_one ((div_lt_one hcast).2 hxn), mul_zero]
 
-/-- **The Perron step series is a sharp partial sum.**  When `x` is not a natural number at which
-`f` is nonzero, the step weights are `1` at the indices below `x` and `0` at those above it, so
-only `n < x` contributes. -/
+/-- *The Perron step series is a sharp partial sum.* When {lean}`x` is not a natural number at which
+{lean}`f` is nonzero, the step weights are $`1` at the indices below {lean}`x` and $`0` at those
+above it, so only $`n < x` contributes. -/
 theorem tsum_mul_perronStep_div (f : ℕ → ℂ) (hoff : ∀ n : ℕ, f n ≠ 0 → x ≠ n) :
     ∑' n : ℕ, f n * perronStep (x / n) = ∑ n ∈ Finset.Ico 1 ⌈x⌉₊, f n := by
   rw [tsum_eq_sum fun n hn ↦ mul_perronStep_div_eq_zero_of_notMem f hoff hn]
@@ -188,9 +196,9 @@ theorem tsum_mul_perronStep_div (f : ℕ → ℂ) (hoff : ∀ n : ℕ, f n ≠ 0
   have hcast : (0 : ℝ) < n := Nat.cast_pos.2 hn.1
   rw [perronStep_of_one_lt ((one_lt_div hcast).2 (Nat.lt_ceil.1 hn.2)), mul_one]
 
-/-- **The smoothed-step error away from the cutoff.**  When `n ≤ x / 2` or `2 x ≤ n`, the ratio
-`x / n` is at least `2` or at most `1 / 2`, so `|log (x / n)| ≥ log 2` and the smoothed-step
-error at index `n` is a fixed multiple of `‖LSeries.term f c n‖`. -/
+/-- *The smoothed-step error away from the cutoff.*  When $`n \le x / 2` or $`2 x \le n`, the ratio
+$`x / n` is at least $`2` or at most $`1 / 2`, so $`|\log (x / n)| \ge \log 2` and the smoothed-step
+error at index {lean}`n` is a fixed multiple of {lean}`‖LSeries.term f c n‖`. -/
 theorem norm_mul_rpow_div_abs_log_le_norm_term (hx : 0 < x) (hT : 0 < T) (f : ℕ → ℂ) {n : ℕ}
     (hn : 0 < n) (h : (n : ℝ) ≤ x / 2 ∨ 2 * x ≤ n) :
     ‖f n‖ * ((x / n) ^ c / (π * T * |Real.log (x / n)|)) ≤
@@ -210,9 +218,9 @@ theorem norm_mul_rpow_div_abs_log_le_norm_term (hx : 0 < x) (hT : 0 < T) (f : �
       simp only [LSeries.norm_term_eq, hn.ne', ite_false, ofReal_re, Real.div_rpow hx.le hcast.le]
       ring
 
-/-- Beyond `2 x` the error at index `n` is bounded by
-`norm_mul_rpow_div_abs_log_le_norm_term`, so absolute convergence of the `L`-series on the line
-makes the error series summable. -/
+/-- Beyond $`2 x` the error at index $`n` is bounded by
+{name}`norm_mul_rpow_div_abs_log_le_norm_term`, so absolute convergence of the $`L`-series on the
+line makes the error series summable. -/
 private theorem summable_norm_mul_kernelError (hx : 0 < x) (hT : 0 < T)
     (h : LSeriesSummable f (c : ℂ)) :
     Summable fun n : ℕ ↦ ‖f n‖ * ((x / n) ^ c / (π * T * |Real.log (x / n)|)) := by
@@ -252,7 +260,8 @@ theorem summable_mul_perronStep_div (f : ℕ → ℂ) (x : ℝ) :
   rw [perronStep_of_lt_one ((div_lt_one hn').2 hxn), mul_zero]
 
 /-- Finite-height Perron error relative to the half-weighted sum. At a natural-number cutoff
-`x`, the endpoint contributes at most `‖f ⌊x⌋₊‖/2` in addition to the off-endpoint error. -/
+{lean}`x`, the endpoint contributes at most $`\|f \lfloor x\rfloor_+\|/2` in addition to the
+off-endpoint error. -/
 theorem norm_truncatedPerron_LSeries_sub_tsum_step_le (hx : 0 < x) (hc : 0 < c) (hT : 0 < T)
     (h : LSeriesSummable f (c : ℂ)) :
     ‖(((2 * π : ℝ) : ℂ)⁻¹ * ∫ t in -T..T, LSeries f ((c : ℂ) + t * I) * perronIntegrand x c t)
@@ -285,10 +294,10 @@ theorem norm_truncatedPerron_LSeries_sub_tsum_step_le (hx : 0 < x) (hc : 0 < c) 
   rw [herr.tsum_add hE]
   exact congrArg (fun v : ℝ ↦ _ + v) ((tsum_congr he).trans (tsum_ite_eq _ _))
 
-/-- **The off-norm arithmetic Perron formula.**  When `x` is not a natural number at which `f` is
-nonzero, the truncated integral differs from the sharp partial sum `∑_{n < x} f n` by at most the
-series of the smoothed-step kernel errors, a series that absolute convergence on the line makes
-summable. -/
+/-- *The off-norm arithmetic Perron formula.* When {lean}`x` is not a natural number at which
+{lean}`f` is nonzero, the truncated integral differs from the sharp partial sum $`\sum_{n < x} f n`
+by at most the series of the smoothed-step kernel errors, a series that absolute convergence on the
+line makes summable. -/
 theorem norm_truncatedPerron_LSeries_sub_sum_le (hx : 0 < x) (hc : 0 < c) (hT : 0 < T)
     (hoff : ∀ n : ℕ, f n ≠ 0 → x ≠ n) (h : LSeriesSummable f (c : ℂ)) :
     ‖(((2 * π : ℝ) : ℂ)⁻¹ * ∫ t in -T..T, LSeries f ((c : ℂ) + t * I) * perronIntegrand x c t)
@@ -302,10 +311,12 @@ theorem norm_truncatedPerron_LSeries_sub_sum_le (hx : 0 < x) (hc : 0 < c) (hT : 
     · rfl
   simpa only [he, add_zero] using norm_truncatedPerron_LSeries_sub_tsum_step_le hx hc hT h
 
-/-- Uniformly in heights `T ≥ 1`, the truncated Perron kernel at a positive ratio `y` is bounded by
-the smoothed-step error at `y`, together with `1` once `y` exceeds `1 / 2`.  Above `1 / 2` the sharp
-step may be nonzero and contributes that `1`; below it the step vanishes and the error alone
-suffices, and at the excluded ratio `y = 1` the kernel is `π⁻¹ arctan (T / c)`. -/
+/-- Uniformly in heights $`T \ge 1`, the truncated Perron kernel at a positive ratio {lean}`y` is
+bounded by the smoothed-step error at {lean}`y`, together with $`1` once {lean}`y` exceeds $`1 / 2`.
+Above $`1 / 2` the sharp step may be nonzero and contributes that $`1`; below it the step vanishes
+and the error alone suffices, and at the excluded ratio $`y = 1` the kernel is
+$`\pi^{-1} \arctan(T / c)`.
+-/
 private theorem norm_truncatedPerronKernel_le_bound (hy : 0 < y) (hc : 0 < c) (hT : 1 ≤ T) :
     ‖truncatedPerronKernel y c T‖
       ≤ y ^ c / (π * 1 * |Real.log y|) + (if 1 / 2 < y then 1 else 0) := by
@@ -328,7 +339,7 @@ private theorem norm_truncatedPerronKernel_le_bound (hy : 0 < y) (hc : 0 < c) (h
       ← perronStep_of_lt_one hy1]
     exact herr
 
-/-- Only the indices below `2 x` have ratio `x / n` above `1 / 2`, so a term supported there is a
+/-- Only the indices below $`2 x` have ratio $`x / n` above $`1 / 2`, so a term supported there is a
 finite sum and trivially summable. -/
 private theorem summable_indicator_norm_of_half_lt (hx : 0 < x) (f : ℕ → ℂ) :
     Summable fun n : ℕ ↦ (if 1 / 2 < x / n then ‖f n‖ else 0) :=
@@ -338,9 +349,10 @@ private theorem summable_indicator_norm_of_half_lt (hx : 0 < x) (f : ℕ → ℂ
     have hle : x / n ≤ 1 / 2 := by rw [div_le_iff₀ hcast]; linarith [Nat.ceil_le.1 hn]
     exact ite_eq_right_iff.2 fun hc ↦ absurd hc (not_lt.2 hle)
 
-/-- **The limiting arithmetic Perron formula.**  As the truncation height grows the integral tends
-to the series of sharp steps `∑' n, f n * perronStep (x / n)`.  This holds at every positive `x`,
-integer endpoints included; `TauCeti.tsum_mul_perronStep_natCast` evaluates the limit there. -/
+/-- *The limiting arithmetic Perron formula.* As the truncation height grows the integral tends to
+the series of sharp steps {lean}`∑' n, f n * perronStep (x / n)`. This holds at every positive
+{lean}`x`, integer endpoints included; {forward}`TauCeti.tsum_mul_perronStep_natCast` evaluates the
+limit there. -/
 theorem tendsto_truncatedPerron_LSeries (hx : 0 < x) (hc : 0 < c)
     (h : LSeriesSummable f (c : ℂ)) :
     Tendsto (fun T : ℝ ↦ ((2 * π : ℝ) : ℂ)⁻¹ *
@@ -374,8 +386,8 @@ theorem tendsto_truncatedPerron_LSeries (hx : 0 < x) (hc : 0 < c)
   filter_upwards [eventually_ge_atTop (0 : ℝ)] with T hT
   exact (truncatedPerron_LSeries hx hc hT h).symm
 
-/-- **The half weight at an integer endpoint.**  At `x = N` the step series is the partial sum
-below `N` together with the customary half of the endpoint term. -/
+/-- *The half weight at an integer endpoint.*  At $`x = N` the step series is the partial sum
+below {lean}`N` together with the customary half of the endpoint term. -/
 theorem tsum_mul_perronStep_natCast {N : ℕ} (hN : 0 < N) (f : ℕ → ℂ) :
     ∑' n : ℕ, f n * perronStep ((N : ℝ) / n) = (∑ n ∈ Finset.Ico 1 N, f n) + f N / 2 := by
   have hzero : ∀ n ∉ Finset.Ico 1 (N + 1), f n * perronStep ((N : ℝ) / n) = 0 := by
@@ -396,8 +408,8 @@ theorem tsum_mul_perronStep_natCast {N : ℕ} (hN : 0 < N) (f : ℕ → ℂ) :
   have hcast : (0 : ℝ) < n := Nat.cast_pos.2 hn.1
   rw [perronStep_of_one_lt ((one_lt_div hcast).2 (Nat.cast_lt.2 hn.2)), mul_one]
 
-/-- **The arithmetic Perron formula at an integer endpoint.**  At `x = N` the truncated integral
-tends to the sum of `f` below `N` together with half of the endpoint term. -/
+/-- *The arithmetic Perron formula at an integer endpoint.*  At $`x = N` the truncated integral
+tends to the sum of {lean}`f` below {lean}`N` together with half of the endpoint term. -/
 theorem tendsto_truncatedPerron_LSeries_natCast {N : ℕ} (hN : 0 < N) (hc : 0 < c)
     (h : LSeriesSummable f (c : ℂ)) :
     Tendsto (fun T : ℝ ↦ ((2 * π : ℝ) : ℂ)⁻¹ *

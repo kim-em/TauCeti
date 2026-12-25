@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.Complex.PowerSeries.Log.Deriv
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logarithm.Eval
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Analytic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of logarithmic-derivative series
@@ -17,27 +20,27 @@ series is zero-free. This removes the independent coefficient-summability hypoth
 evaluation theorem when zero-freeness is known on a disk. Combining the local result over all
 height-one primes gives the prime-power expansion of the global logarithmic derivative.
 
-For a height-one prime `P` and a real parameter `σ`, if the analytic sum of the local power
-series has no zero on the disk of radius `N(P)⁻σ`, then the formal logarithmic derivative converges
-at `N(P) ^ (-s)` for every `s` with `σ < Re(s)`. No separate convergence hypothesis is needed: the
-analytic sum is `0` wherever the local power series diverges, so zero-freeness already places the
-disk inside its disk of convergence.
+For a height-one prime $`P` and a real parameter $`\sigma`, if the analytic sum of the local power
+series has no zero on the disk of radius $`N(P)^-\sigma`, then the formal logarithmic derivative
+converges at $`N(P)^{-s}` for every $`s` with $`\sigma < \operatorname{Re}(s)`. No separate
+convergence hypothesis is needed: the analytic sum is $`0` wherever the local power series diverges,
+so zero-freeness already places the disk inside its disk of convergence.
 
 ## Main results
 
-* `TauCeti.EulerProductData.summable_norm_coeff_localLogDerivSeries_of_zeroFree`: absolute
+* {forward}`TauCeti.EulerProductData.summable_norm_coeff_localLogDerivSeries_of_zeroFree`: absolute
   convergence of the formal local logarithmic derivative in a zero-free disk.
-* `logDeriv_eulerFactor_eq_neg_log_mul_tsum_coeff_localLogDerivSeries_of_zeroFree`:
+* {forward (full := TauCeti.EulerProductData.logDeriv_eulerFactor_eq_neg_log_mul_tsum_coeff_localLogDerivSeries_of_zeroFree)}`logDeriv_eulerFactor_eq_neg_log_mul_tsum_coeff_localLogDerivSeries_of_zeroFree`:
   evaluation of the formal series without a separate summability hypothesis.
-* `TauCeti.EulerProductData.hasSum_tsum_coeff_localLogDerivSeries_of_zeroFree`: the global
+* {forward}`TauCeti.EulerProductData.hasSum_tsum_coeff_localLogDerivSeries_of_zeroFree`: the global
   prime-power expansion under uniform local zero-free disks.
-* `TauCeti.EulerProductData.exists_logarithm_hasSum_localLogDerivSeries`: a holomorphic logarithm
-  whose derivative is given by the global prime-power expansion.
+* {forward}`TauCeti.EulerProductData.exists_logarithm_hasSum_localLogDerivSeries`: a holomorphic
+  logarithm whose derivative is given by the global prime-power expansion.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII.
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapter I.2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapter I.2.
 -/
 
 public section
@@ -49,10 +52,10 @@ open scoped nonZeroDivisors NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Absolute convergence of a local formal logarithmic derivative on a zero-free disk.**
-Suppose the local power series at `P` has no zero in the disk of radius `‖N(P) ^ (-σ)‖` for a real
-point `σ`. Then its formal logarithmic derivative converges absolutely at `N(P) ^ (-s)` whenever
-`σ < Re(s)`. -/
+/-- *Absolute convergence of a local formal logarithmic derivative on a zero-free disk.* Suppose the
+local power series at {lean}`P` has no zero in the disk of radius $`\|N(P)^{-\sigma}\|` for a real
+point {lean}`σ`. Then its formal logarithmic derivative converges absolutely at $`N(P)^{-s}`
+whenever $`\sigma < \operatorname{Re}(s)`. -/
 theorem summable_norm_coeff_localLogDerivSeries_of_zeroFree (D : EulerProductData K)
     (P : HeightOneSpectrum (𝓞 K)) {σ : ℝ} {s : ℂ}
     (hne : ∀ z : ℂ,
@@ -78,9 +81,10 @@ theorem summable_norm_coeff_localLogDerivSeries_of_zeroFree (D : EulerProductDat
   congr 1
   ring
 
-/-- **Convergence of a local formal logarithmic derivative on a zero-free disk.** Suppose the
-local power series at `P` has no zero in the disk of radius `‖N(P) ^ (-σ)‖` for a real point `σ`.
-Then its formal logarithmic derivative converges at `N(P) ^ (-s)` whenever `σ < Re(s)`. -/
+/-- *Convergence of a local formal logarithmic derivative on a zero-free disk.* Suppose the local
+power series at {lean}`P` has no zero in the disk of radius $`\|N(P)^{-\sigma}\|` for a real point
+{lean}`σ`. Then its formal logarithmic derivative converges at $`N(P)^{-s}` whenever
+$`\sigma < \operatorname{Re}(s)`. -/
 theorem summable_coeff_localLogDerivSeries_of_zeroFree (D : EulerProductData K)
     (P : HeightOneSpectrum (𝓞 K)) {σ : ℝ} {s : ℂ}
     (hne : ∀ z : ℂ,
@@ -93,8 +97,9 @@ theorem summable_coeff_localLogDerivSeries_of_zeroFree (D : EulerProductData K)
         ((Ideal.absNorm P.asIdeal : ℂ) ^ (-s)) ^ e :=
   (D.summable_norm_coeff_localLogDerivSeries_of_zeroFree P hne hs).of_norm
 
-/-- A local Euler factor is nonzero at `s` if the corresponding local power series is zero-free
-on the disk bounded by the real parameter `σ`, and `σ < Re(s)`. -/
+/-- A local Euler factor is nonzero at {lean}`s` if the corresponding local power series is
+zero-free on the disk bounded by the real parameter {lean}`σ`, and $`\sigma < \operatorname{Re}(s)`.
+-/
 theorem eulerFactor_ne_zero_of_zeroFree (D : EulerProductData K)
     (P : HeightOneSpectrum (𝓞 K)) {σ : ℝ} {s : ℂ}
     (hne : ∀ z : ℂ,
@@ -107,8 +112,9 @@ theorem eulerFactor_ne_zero_of_zeroFree (D : EulerProductData K)
   exact hne _ (P.norm_absNorm_cpow_neg_lt (by simpa using hs))
 
 /-- The evaluation of a local formal logarithmic derivative inside a zero-free disk. This is
-`logDeriv_eulerFactor_eq_neg_log_mul_tsum_coeff_localLogDerivSeries` with coefficient convergence,
-and absolute convergence of the local factor at `s`, deduced from zero-freeness. -/
+{name}`logDeriv_eulerFactor_eq_neg_log_mul_tsum_coeff_localLogDerivSeries` with coefficient
+convergence, and absolute convergence of the local factor at {lean}`s`, deduced from zero-freeness.
+-/
 theorem logDeriv_eulerFactor_eq_neg_log_mul_tsum_coeff_localLogDerivSeries_of_zeroFree
     (D : EulerProductData K) (P : HeightOneSpectrum (𝓞 K)) {σ : ℝ} {s : ℂ}
     (hne : ∀ z : ℂ,
@@ -126,11 +132,11 @@ theorem logDeriv_eulerFactor_eq_neg_log_mul_tsum_coeff_localLogDerivSeries_of_ze
     (D.eulerFactor_ne_zero_of_zeroFree P hne hs)
     (D.summable_coeff_localLogDerivSeries_of_zeroFree P hne hs)
 
-/-- **The global logarithmic derivative expanded over prime powers.** Suppose `Re(s)` lies strictly
-to the right of the ideal-indexed abscissa of absolute convergence and every local power series
-is zero-free on the disk of radius `N(P)⁻σ`, where `σ < Re(s)`. The local formal logarithmic
-derivatives then converge, and their prime-indexed sum is the logarithmic derivative of the
-global `L`-series. -/
+/-- *The global logarithmic derivative expanded over prime powers.* Suppose $`\operatorname{Re}(s)`
+lies strictly to the right of the ideal-indexed abscissa of absolute convergence and every local
+power series is zero-free on the disk of radius $`N(P)^-\sigma`, where
+$`\sigma < \operatorname{Re}(s)`. The local formal logarithmic derivatives then converge, and their
+prime-indexed sum is the logarithmic derivative of the global $`L`-series. -/
 theorem hasSum_tsum_coeff_localLogDerivSeries_of_zeroFree (D : EulerProductData K)
     {σ : ℝ} {s : ℂ}
     (habs : idealAbscissaOfAbsConv K D.toIdealArithmeticFunction < s.re)
@@ -148,8 +154,8 @@ theorem hasSum_tsum_coeff_localLogDerivSeries_of_zeroFree (D : EulerProductData 
     (fun P ↦ D.eulerFactor_ne_zero_of_zeroFree P (hne P) hs)
     (fun P ↦ D.summable_coeff_localLogDerivSeries_of_zeroFree P (hne P) hs)
 
-/-- The `tsum` form of
-`TauCeti.EulerProductData.hasSum_tsum_coeff_localLogDerivSeries_of_zeroFree`. -/
+/-- The {name}`tsum` form of
+{name}`TauCeti.EulerProductData.hasSum_tsum_coeff_localLogDerivSeries_of_zeroFree`. -/
 theorem logDeriv_LSeries_eq_tsum_tsum_coeff_localLogDerivSeries_of_zeroFree
     (D : EulerProductData K) {σ : ℝ} {s : ℂ}
     (habs : idealAbscissaOfAbsConv K D.toIdealArithmeticFunction < s.re)
@@ -165,12 +171,11 @@ theorem logDeriv_LSeries_eq_tsum_tsum_coeff_localLogDerivSeries_of_zeroFree
             ((Ideal.absNorm P.asIdeal : ℂ) ^ (-s)) ^ e :=
   (D.hasSum_tsum_coeff_localLogDerivSeries_of_zeroFree habs hne hs).tsum_eq.symm
 
-/-- **A holomorphic logarithm with its derivative expanded over prime powers.** On a simply
-connected open set contained in `Re(s) > σ` and to the right of the abscissa of absolute
-convergence, the `L`-series has a holomorphic logarithm, and the
-derivative of that branch is the global sum of the local formal logarithmic-derivative series.
-The local zero-free disk hypothesis is what makes each formal series converge throughout the
-region. -/
+/-- *A holomorphic logarithm with its derivative expanded over prime powers.* On a simply connected
+open set contained in $`\operatorname{Re}(s) > \sigma` and to the right of the abscissa of absolute
+convergence, the $`L`-series has a holomorphic logarithm, and the derivative of that branch is the
+global sum of the local formal logarithmic-derivative series. The local zero-free disk hypothesis is
+what makes each formal series converge throughout the region. -/
 theorem exists_logarithm_hasSum_localLogDerivSeries (D : EulerProductData K)
     {U : Set ℂ} {σ : ℝ} (hUc : IsSimplyConnected U) (hUo : IsOpen U)
     (habs : ∀ s ∈ U, idealAbscissaOfAbsConv K D.toIdealArithmeticFunction < s.re)

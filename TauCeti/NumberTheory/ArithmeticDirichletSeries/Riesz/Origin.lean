@@ -12,15 +12,17 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.NumberTheory.Harmonic.ZetaAsymp
 import TauCeti.Analysis.Contour.Argument.Principle
 
+set_option doc.verso true
+
 /-!
 # The origin term in the first Riesz explicit formula
 
-The factor `1 / (s * (1 - s))` has a simple pole at zero. Applied to a logarithmic
-derivative of the form `m / s + O(1)`, it gives a pole of order at most two whose residue after
-multiplication by `y ^ s` is affine in `log y`, with coefficient `m`. This computation handles
+The factor $`1 / (s \cdot (1 - s))` has a simple pole at zero. Applied to a logarithmic
+derivative of the form $`m / s + O(1)`, it gives a pole of order at most two whose residue after
+multiplication by $`y^s` is affine in $`\log y`, with coefficient $`m`. This computation handles
 an analytic correction to the numerator, including the main-term subtractions used for both
 principal and nonprincipal characters. For the Riemann zeta function the origin contributes
-`log (2π)`, by `riemannZeta_zero` and Loeffler and Tao's `deriv_riemannZeta_zero`.
+$`\log (2\pi)`, by {name}`riemannZeta_zero` and Loeffler and Tao's {name}`deriv_riemannZeta_zero`.
 -/
 
 public section
@@ -31,10 +33,10 @@ namespace TauCeti
 
 open Contour
 
-/-- The residue at zero of the first Riesz kernel times `logDeriv f + h` and `y ^ s`.
-The normal-form value in the answer is the constant Laurent coefficient of `logDeriv f`.
-For a positive real `y`, the logarithm is the ordinary real logarithm, and its coefficient is
-exactly the order of `f` at zero. -/
+/-- The residue at zero of the first Riesz kernel times {lean}`logDeriv f + h` and $`y^s`.
+The normal-form value in the answer is the constant Laurent coefficient of {lean}`logDeriv f`.
+For a positive real {lean}`y`, the logarithm is the ordinary real logarithm, and its coefficient is
+exactly the order of {lean}`f` at zero. -/
 theorem residue_rieszKernel_mul_logDeriv {f h : ℂ → ℂ} {m : ℤ} {y : ℂ}
     (hf : MeromorphicAt f 0) (hm : meromorphicOrderAt f 0 = m)
     (hh : AnalyticAt ℂ h 0) (hy : y ≠ 0) :
@@ -80,8 +82,8 @@ theorem residue_rieszKernel_mul_logDeriv {f h : ℂ → ℂ} {m : ℤ} {y : ℂ}
   rw [residue_congr_nhdsNE hquot, residue_div_sub_pow_of_analyticAt han 1, hvalue]
   simpa using hG.deriv
 
-/-- In the Riemann zeta case the origin term in the Riesz explicit formula is `log (2π)`.
-The coefficient `c` of the linear subtraction (in the remainder transform it is `1 + γ`)
+/-- In the Riemann zeta case the origin term in the Riesz explicit formula is $`\log (2\pi)`.
+The coefficient {lean}`c` of the linear subtraction (in the remainder transform it is $`1 + \gamma`)
 does not affect the origin residue. -/
 theorem residue_rieszKernel_riemannZeta {y : ℂ} (hy : y ≠ 0) (c : ℂ) :
     residue (fun s ↦ (logDeriv riemannZeta s + ((s - 1)⁻¹ + 1 - c * s)) * y ^ s /

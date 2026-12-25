@@ -9,16 +9,18 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Exp.Weight
 
+set_option doc.verso true
+
 /-!
 # Horizontal edges for Perron kernels
 
-Integrate the kernel `(x^s - y^s) / s` on a horizontal segment. Exponential decay in the
+Integrate the kernel $`(x^s - y^s) / s` on a horizontal segment. Exponential decay in the
 real coordinate compensates for linear growth of the multiplier, giving a bound independent
-of how far left the contour is shifted. The half-interval specialization uses `y = x / 2`
-and the Perron abscissa `1 + 1 / log x`. For the single kernel `x^s / s`, a bound on the
-multiplier after division by `s` also gives a uniform edge estimate.
+of how far left the contour is shifted. The half-interval specialization uses $`y = x / 2`
+and the Perron abscissa $`1 + 1 / \log x`. For the single kernel $`x^s / s`, a bound on the
+multiplier after division by $`s` also gives a uniform edge estimate.
 
-For the contour argument see Koukoulopoulos, *The Distribution of Prime Numbers*, Chapter 8,
+For the contour argument see Koukoulopoulos, _The Distribution of Prime Numbers_, Chapter 8,
 proof of Theorem 5.1; the subtracted kernel is the difference of the two endpoint kernels.
 -/
 
@@ -29,8 +31,8 @@ open Real Set
 
 namespace TauCeti
 
-/-- Bound the horizontal integral of `f(s) x^s / s` when `‖f(s) / s‖` grows at most linearly
-with the distance from the right endpoint `c`. The bound is uniform in the left endpoint. -/
+/-- Bound the horizontal integral of $`f(s) x^s / s` when $`\|f(s) / s\|` grows at most linearly
+with the distance from the right endpoint {lean}`c`. The bound is uniform in the left endpoint. -/
 theorem norm_intervalIntegral_mul_cpow_div_le {f : ℂ → ℂ} {x a c t M : ℝ}
     (hx : 1 < x) (hac : a ≤ c)
     (hf : ∀ σ ∈ Icc a c, ‖f (σ + t * I) / (σ + t * I)‖ ≤ M * (1 + c - σ)) :
@@ -57,7 +59,7 @@ theorem norm_intervalIntegral_mul_cpow_div_le {f : ℂ → ℂ} {x a c t M : ℝ
       exact mul_le_mul_of_nonneg_left (Real.intervalIntegral_rpow_mul_one_add_sub_le hx hac) hM
 
 /-- Bound a horizontal integral of a subtracted Perron kernel with an arbitrary multiplier.
-The multiplier may grow linearly with the distance from the right endpoint `c`. -/
+The multiplier may grow linearly with the distance from the right endpoint {lean}`c`. -/
 theorem norm_intervalIntegral_mul_cpow_sub_div_le {f : ℂ → ℂ} {x y a c t M : ℝ}
     (hx : 1 < x) (hy : 1 < y) (hac : a ≤ c) (ht : t ≠ 0)
     (hf : ∀ σ ∈ Icc a c, ‖f (σ + t * I)‖ ≤ M * (1 + c - σ)) :
@@ -99,7 +101,7 @@ theorem norm_intervalIntegral_mul_cpow_sub_div_le {f : ℂ → ℂ} {x y a c t M
           (Real.intervalIntegral_rpow_mul_one_add_sub_le hy hac)) (by positivity)
 
 /-- For the half-interval Perron kernel, a linear multiplier bound on the horizontal edge
-at height `t` gives an error at most `12 e M x / |t|`. The estimate is the same on the top
+at height {lean}`t` gives an error at most $`12 e M x / |t|`. The estimate is the same on the top
 and bottom edges and uniform in the left endpoint. -/
 theorem norm_integral_subtracted_perron_horizontal_le {f : ℂ → ℂ} {x a t M : ℝ}
     (hx : 4 ≤ x) (ha : a ≤ 1 + (log x)⁻¹) (ht : t ≠ 0)
@@ -142,9 +144,10 @@ theorem norm_integral_subtracted_perron_horizontal_le {f : ℂ → ℂ} {x a t M
       exact hyx.trans hxc
     _ = _ := by ring
 
-/-- A half-interval Perron edge with a uniform near-strip bound `A` and a logarithmic
-bound `B log(q (‖s‖ + 2))` to the left of `Re s = -1`. Its integral is bounded uniformly
-in the left endpoint, with the logarithm evaluated at the height rather than the left edge. -/
+/-- A half-interval Perron edge with a uniform near-strip bound {lean}`A` and a logarithmic bound
+$`B \log(q (\|s\| + 2))` to the left of $`\operatorname{Re} s = -1`. Its integral is bounded
+uniformly in the left endpoint, with the logarithm evaluated at the height rather than the left
+edge. -/
 theorem norm_integral_subtracted_perron_horizontal_le_of_log_bound
     {f : ℂ → ℂ} {x a t q A B : ℝ}
     (hx : 4 ≤ x) (ha : a ≤ 1 + (log x)⁻¹) (ht : t ≠ 0) (hq : 1 ≤ q) (hB : 0 ≤ B)

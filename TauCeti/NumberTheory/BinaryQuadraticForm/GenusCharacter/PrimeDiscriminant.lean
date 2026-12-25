@@ -8,20 +8,24 @@ module
 public import TauCeti.NumberTheory.BinaryQuadraticForm.GenusCharacter.Basic
 public import TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Dirichlet.Character
 import TauCeti.Data.ZMod.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prime-discriminant genus characters of binary quadratic forms
 
-An even prime-discriminant character is a genus character of discriminant `P * e` when
-`e` is divisible by four (`IsEvenPrimeDiscriminant.isGenusChar_mul`). This specializes the
-dyadic genus characters to the characters attached to the prime discriminants `-4`, `8`, and
-`-8`.
+An even prime-discriminant character is a genus character of discriminant $`P \cdot e` when $`e` is
+divisible by four
+({forward (full := TauCeti.Multiquadratic.IsEvenPrimeDiscriminant.isGenusChar_mul)}`IsEvenPrimeDiscriminant.isGenusChar_mul`).
+This specializes the dyadic genus characters to the characters attached to the prime discriminants
+$`-4`, $`8`, and $`-8`.
 
 ## Main results
 
-* `TauCeti.Multiquadratic.IsEvenPrimeDiscriminant.isGenusChar_mul`: an even
+* {forward}`TauCeti.Multiquadratic.IsEvenPrimeDiscriminant.isGenusChar_mul`: an even
   prime-discriminant character is a genus character when its cofactor is divisible by four.
-* `TauCeti.Multiquadratic.primeDiscriminantCharFun_principalForm_eq_one`: a
+* {forward}`TauCeti.Multiquadratic.primeDiscriminantCharFun_principalForm_eq_one`: a
   prime-discriminant character is trivial on coprime values of the principal form when the
   complementary factor satisfies the dyadic congruence.
 -/
@@ -32,8 +36,8 @@ namespace TauCeti.Multiquadratic
 
 open BinaryQuadraticForm
 
-/-- An even prime-discriminant character is a genus character of discriminant `P * e`
-when the complementary factor `e` is divisible by four. -/
+/-- An even prime-discriminant character is a genus character of discriminant $`P \cdot e`
+when the complementary factor {lean}`e` is divisible by four. -/
 theorem IsEvenPrimeDiscriminant.isGenusChar_mul {P e : ℤ}
     (hP : IsEvenPrimeDiscriminant P) (he : e % 4 = 0) :
     IsGenusChar (P * e) (primeDiscriminantChar P hP.isPrimeDiscriminant) := by

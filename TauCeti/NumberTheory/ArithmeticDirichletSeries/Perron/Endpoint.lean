@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Perron.Formula
 
+set_option doc.verso true
+
 /-!
 # Endpoint corrections for Perron sums
 
@@ -44,7 +46,7 @@ theorem tsum_mul_perronStep_div_eq_sum_Ioc_sub (f : ℕ → ℂ) {x : ℝ} (hx :
     rw [ite_eq_right he, sub_zero, tsum_mul_perronStep_div f (fun n _ hn ↦ he (by simp [hn])),
       hc, Ico_add_one_right_eq_Icc, hI]
 
-/-- A subtracted Perron step sum gives the sharp sum over `(a, b]` with two
+/-- A subtracted Perron step sum gives the sharp sum over $`(a, b]` with two
 endpoint corrections of opposite sign. -/
 theorem tsum_mul_sub_perronStep_div (f : ℕ → ℂ) {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
     ∑' n : ℕ, f n * (perronStep (b / n) - perronStep (a / n)) =

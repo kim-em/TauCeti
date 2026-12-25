@@ -14,38 +14,43 @@ public import Mathlib.NumberTheory.ArithmeticFunction.Defs
 public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 public import TauCeti.RingTheory.Ideal.Norm.AbsNorm
 import TauCeti.NumberTheory.NumberField.Ideal.DegreeOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regrouping ideal arithmetic functions by absolute norm
 
-This file defines `TauCeti.normCoeff`, the ordinary arithmetic function obtained by summing an
-`IdealArithmeticFunction` over each fibre of the absolute norm.  These fibres are finite by
-`Ring.HasFiniteQuotients.finite_absNorm_eq`,
-  so the coefficients are honest finite sums.  The resulting
-function has value zero at `0`, as required by Mathlib's `ArithmeticFunction` carrier; that value
-is available from `ArithmeticFunction.map_zero`.
+This file defines {forward}`TauCeti.normCoeff`, the ordinary arithmetic function obtained by summing
+an {forward_lean (ns := TauCeti)}`IdealArithmeticFunction` over each fibre of the absolute norm.
+These fibres are finite by {name}`Ring.HasFiniteQuotients.finite_absNorm_eq`, so the coefficients
+are honest finite sums. The resulting function has value zero at $`0`, as required by Mathlib's
+{name}`ArithmeticFunction` carrier; that value is available from
+{name}`ArithmeticFunction.map_zero`.
 
-The construction is bundled as a complex-linear map.  The basic API expresses coefficients as
-sums over `Ideal.absNormFiber`, records the value at one, proves compatibility with
-complex conjugation, and records in `TauCeti.norm_normCoeff_eq_sum_norm_of_nonneg` that no
-cancellation occurs inside a fibre when the values of `f` are nonnegative.  Regrouping is
-compatible with transporting along an isomorphism of number fields: `TauCeti.normCoeff_map` says
-that an isomorphism `e : K ≃+* L` leaves every norm coefficient unchanged.
+The construction is bundled as a complex-linear map. The basic API expresses coefficients as sums
+over {name}`Ideal.absNormFiber`, records the value at one, proves compatibility with complex
+conjugation, and records in {forward}`TauCeti.norm_normCoeff_eq_sum_norm_of_nonneg` that no
+cancellation occurs inside a fibre when the values of $`f` are nonnegative. Regrouping is compatible
+with transporting along an isomorphism of number fields: {forward}`TauCeti.normCoeff_map` says that
+an isomorphism $`e : K \simeq_{+*} L` leaves every norm coefficient unchanged.
 
 Regrouping loses information as soon as a norm fibre has more than one element:
-`TauCeti.exists_forall_normCoeff_nonneg_not_forall_nonneg` produces a nonzero ideal arithmetic
-function, with a negative value, whose norm coefficients all vanish.  The explicit witness, `-1`
-and `1` at two distinct ideals of the same norm, is `TauCeti.normCoeff_ite_eq_zero`.  This is the
-rejection test that forbids weakening the nonnegativity hypothesis of the converse regrouping
-theorem to nonnegativity of the coefficients themselves.
+{forward}`TauCeti.exists_forall_normCoeff_nonneg_not_forall_nonneg` produces a nonzero ideal
+arithmetic function, with a negative value, whose norm coefficients all vanish. The explicit
+witness, $`-1` and $`1` at two distinct ideals of the same norm, is
+{forward}`TauCeti.normCoeff_ite_eq_zero`. This is the rejection test that forbids weakening the
+nonnegativity hypothesis of the converse regrouping theorem to nonnegativity of the coefficients
+themselves.
 
-`TauCeti/NumberTheory/ArithmeticDirichletSeries/Regroup.lean` uses these coefficients to regroup an
-absolutely convergent series over nonzero ideals into a Mathlib `LSeries`.
+{module -checked}`TauCeti.NumberTheory.ArithmeticDirichletSeries.Regroup` uses these coefficients to
+regroup an absolutely convergent series over nonzero ideals into a Mathlib
+{name (scope := "Mathlib.NumberTheory.LSeries.Basic")}`LSeries`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII.
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapters II--III.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapters II--III.
 -/
 
 public section
@@ -58,8 +63,8 @@ variable (K : Type*) [Field K] [NumberField K]
 
 /-- Regroup ideal arithmetic functions by absolute norm as a complex-linear map.
 
-The coefficient at `n` is the finite sum of `f I` over the nonzero integral ideals `I` whose
-absolute norm is `n`.  Use `normCoeff_apply` for this formula. -/
+The coefficient at $`n` is the finite sum of $`f(I)` over the nonzero integral ideals $`I` whose
+absolute norm is $`n`.  Use {forward}`normCoeff_apply` for this formula. -/
 noncomputable def normCoeff : IdealArithmeticFunction K →ₗ[ℂ] ArithmeticFunction ℂ where
   toFun f :=
     { toFun n := ∑ᶠ I ∈ {I : (Ideal (𝓞 K))⁰ | Ideal.absNorm (I : Ideal (𝓞 K)) = n}, f I
@@ -78,14 +83,14 @@ noncomputable def normCoeff : IdealArithmeticFunction K →ₗ[ℂ] ArithmeticFu
     exact ((DistribSMul.toAddMonoidHom ℂ c).map_finsum_mem f
       (Ideal.finite_absNormFiber (𝓞 K) n)).symm
 
-/-- The value of `normCoeff f` is the finite sum of `f` over the corresponding absolute-norm
-fibre. -/
+/-- The value of {lean}`normCoeff K f` is the finite sum of {lean}`f` over the corresponding
+absolute-norm fibre. -/
 theorem normCoeff_apply (f : IdealArithmeticFunction K) (n : ℕ) :
     normCoeff K f n =
       ∑ᶠ I ∈ {I : (Ideal (𝓞 K))⁰ | Ideal.absNorm (I : Ideal (𝓞 K)) = n}, f I :=
   (rfl)
 
-/-- The value of `normCoeff f` as a sum over the finite absolute-norm fibre. -/
+/-- The value of {lean}`normCoeff K f` as a sum over the finite absolute-norm fibre. -/
 theorem normCoeff_eq_sum_absNormFiber (f : IdealArithmeticFunction K) (n : ℕ) :
     normCoeff K f n = ∑ I ∈ Ideal.absNormFiber (𝓞 K) n, f I := by
   have hfiber : (Ideal.absNormFiber (𝓞 K) n : Set _) =
@@ -99,7 +104,7 @@ theorem hasFiniteSupport_normCoeff_summand (f : IdealArithmeticFunction K) (n : 
       {I : (Ideal (𝓞 K))⁰ | Ideal.absNorm (I : Ideal (𝓞 K)) = n} f).HasFiniteSupport :=
   (Ideal.finite_absNormFiber (𝓞 K) n).subset Set.support_indicator_subset
 
-/-- The norm coefficient at `1` is the value at the unit ideal. -/
+/-- The norm coefficient at $`1` is the value at the unit ideal. -/
 @[simp]
 theorem normCoeff_apply_one (f : IdealArithmeticFunction K) : normCoeff K f 1 = f 1 := by
   rw [normCoeff_eq_sum_absNormFiber, Ideal.absNormFiber_one]
@@ -112,17 +117,17 @@ theorem normCoeff_star_apply (f : IdealArithmeticFunction K) (n : ℕ) :
   simp only [normCoeff_apply]
   exact ((starAddEquiv : ℂ ≃+ ℂ).map_finsum_mem f (Ideal.finite_absNormFiber (𝓞 K) n)).symm
 
-/-- **A factor depending on the ideal only through its norm pulls out of the regrouping.** The
-fibre summed over is exactly the ideals of absolute norm `n`, so such a factor is constant on it. -/
+/-- *A factor depending on the ideal only through its norm pulls out of the regrouping.* The fibre
+summed over is exactly the ideals of absolute norm {lean}`n`, so such a factor is constant on it. -/
 @[simp]
 theorem normCoeff_fun_mul_comp_absNorm (f : IdealArithmeticFunction K) (g : ℕ → ℂ) (n : ℕ) :
     normCoeff K (fun I ↦ f I * g (Ideal.absNorm (I : Ideal (𝓞 K)))) n = normCoeff K f n * g n := by
   rw [normCoeff_eq_sum_absNormFiber, normCoeff_eq_sum_absNormFiber, Finset.sum_mul]
   exact Finset.sum_congr rfl fun I hI ↦ by rw [Ideal.mem_absNormFiber.1 hI]
 
-/-- **Regrouping absorbs a norm twist.** Twisting an ideal arithmetic function by `N(I) ^ (-z)`
-twists its `n`-th norm coefficient by `n ^ (-z)`. This is the compatibility of `normCoeff` with the
-norm twists of a weight, general and purely imaginary alike, since the unitary twist is the
+/-- *Regrouping absorbs a norm twist.* Twisting an ideal arithmetic function by $`N(I)^{-z}` twists
+its {lean}`n`-th norm coefficient by $`n^{-z}`. This is the compatibility of {name}`normCoeff` with
+the norm twists of a weight, general and purely imaginary alike, since the unitary twist is the
 multiplicative one. -/
 @[simp]
 theorem normCoeff_mul_absNorm_cpow (f : IdealArithmeticFunction K) (z : ℂ) (n : ℕ) :
@@ -131,9 +136,9 @@ theorem normCoeff_mul_absNorm_cpow (f : IdealArithmeticFunction K) (z : ℂ) (n 
   normCoeff_fun_mul_comp_absNorm K f (fun m ↦ (m : ℂ) ^ (-z)) n
 
 open NumberField in
-/-- **Regrouping is transported by an isomorphism of fields.** An isomorphism `e : K ≃+* L` matches
-the nonzero ideals of `𝓞 L` with those of `𝓞 K` preserving absolute norms, so it matches the norm
-fibres and leaves every norm coefficient unchanged. -/
+/-- *Regrouping is transported by an isomorphism of fields.* An isomorphism {lean}`e : K ≃+* L`
+matches the nonzero ideals of {lean}`𝓞 L` with those of {lean}`𝓞 K` preserving absolute norms, so it
+matches the norm fibres and leaves every norm coefficient unchanged. -/
 @[simp]
 theorem normCoeff_map {L : Type*} [Field L] [NumberField L] (e : K ≃+* L)
     (f : IdealArithmeticFunction K) (n : ℕ) :
@@ -158,7 +163,7 @@ theorem normCoeff_map {L : Type*} [Field L] [NumberField L] (e : K ≃+* L)
       rw [RingEquiv.self_trans_symm, Ideal.comap_mapRingEquiv_refl]
   · rw [IdealArithmeticFunction.map_apply, ← IdealArithmeticFunction.zeroExtend_coe f]
 
-/-- **Absence of cancellation inside norm fibres**, for a nonnegative ideal arithmetic function:
+/-- *Absence of cancellation inside norm fibres*, for a nonnegative ideal arithmetic function:
 the absolute value of a norm coefficient is the sum of the absolute values over the fibre. -/
 theorem norm_normCoeff_eq_sum_norm_of_nonneg (f : IdealArithmeticFunction K) (hf : ∀ I, 0 ≤ f I)
     (n : ℕ) : ‖normCoeff K f n‖ = ∑ I ∈ Ideal.absNormFiber (𝓞 K) n, ‖f I‖ := by
@@ -170,10 +175,10 @@ theorem norm_normCoeff_eq_sum_norm_of_nonneg (f : IdealArithmeticFunction K) (hf
 
 /-! ### The cancellation rejection test -/
 
-/-- **The two-summand witness `-1 + 1 = 0`.** If two distinct nonzero integral ideals `A` and `B`
-share an absolute norm, the ideal arithmetic function taking the value `-1` at `A`, `1` at `B` and
-`0` elsewhere regroups to the zero arithmetic function: the only nonzero fibre sum is
-`-1 + 1 = 0`. -/
+/-- *The two-summand witness $`-1 + 1 = 0`.* If two distinct nonzero integral ideals {lean}`A` and
+{lean}`B` share an absolute norm, the ideal arithmetic function taking the value $`-1` at {lean}`A`,
+$`1` at {lean}`B` and $`0` elsewhere regroups to the zero arithmetic function: the only nonzero
+fibre sum is $`-1 + 1 = 0`. -/
 theorem normCoeff_ite_eq_zero {A B : (Ideal (𝓞 K))⁰} (hAB : A ≠ B)
     (hN : Ideal.absNorm (A : Ideal (𝓞 K)) = Ideal.absNorm (B : Ideal (𝓞 K))) :
     normCoeff K (fun I ↦ if I = A then -1 else if I = B then 1 else 0) = 0 := by
@@ -191,14 +196,16 @@ theorem normCoeff_ite_eq_zero {A B : (Ideal (𝓞 K))⁰} (hAB : A ≠ B)
     · exact fun h ↦ hn (h ▸ Ideal.mem_absNormFiber.mp hI)
     · exact fun h ↦ hn (hN.trans (h ▸ Ideal.mem_absNormFiber.mp hI))
 
-/-- **Rejection test.** A nonnegative sum over an absolute-norm fibre does not force the individual
+/-- *Rejection test.* A nonnegative sum over an absolute-norm fibre does not force the individual
 ideal summands to be nonnegative. As soon as two distinct nonzero integral ideals share an absolute
-norm — for instance the two primes above `5` in `ℚ(i)` — the two-summand witness `-1 + 1 = 0` of
-`TauCeti.normCoeff_ite_eq_zero` is a nonzero ideal arithmetic function with a negative value
-whose regrouping is the zero arithmetic function, hence has nonnegative coefficients.
+norm — for instance the two primes above $`5` in $`\mathbb{Q}(i)` — the two-summand witness
+$`-1 + 1 = 0` of {name}`TauCeti.normCoeff_ite_eq_zero` is a nonzero ideal arithmetic function with a
+negative value whose regrouping is the zero arithmetic function, hence has nonnegative coefficients.
 
-So the hypothesis of `TauCeti.summable_idealTerm_of_nonneg` cannot be weakened to nonnegativity of
-`TauCeti.normCoeff f`, and `TauCeti.normCoeff` is not injective. -/
+So the hypothesis of
+{name (scope := "TauCeti.NumberTheory.ArithmeticDirichletSeries.Regroup")}`TauCeti.summable_idealTerm_of_nonneg`
+cannot be weakened to nonnegativity of {name}`TauCeti.normCoeff` applied to $`f`, and
+{name}`TauCeti.normCoeff` is not injective. -/
 theorem exists_forall_normCoeff_nonneg_not_forall_nonneg {A B : (Ideal (𝓞 K))⁰} (hAB : A ≠ B)
     (hN : Ideal.absNorm (A : Ideal (𝓞 K)) = Ideal.absNorm (B : Ideal (𝓞 K))) :
     ∃ f : IdealArithmeticFunction K, f ≠ 0 ∧ normCoeff K f = 0 ∧ ¬ ∀ I, 0 ≤ f I := by
@@ -215,8 +222,8 @@ open NumberField
 
 variable {K}
 
-/-- In degree one over `ℚ`, the absolute-norm fibre at `n ≠ 0` consists solely of the principal
-ideal `(n : 𝓞 K)`. -/
+/-- In degree one over $`\mathbb{Q}`, the absolute-norm fibre at $`n \ne 0` consists solely of the
+principal ideal {lean}`(n : 𝓞 K)`. -/
 theorem absNormFiber_of_finrank_eq_one (hK : Module.finrank ℚ K = 1) {n : ℕ} (hn : n ≠ 0) :
     Ideal.absNormFiber (𝓞 K) n =
       {⟨Ideal.span {(n : 𝓞 K)},
@@ -233,9 +240,9 @@ theorem absNormFiber_of_finrank_eq_one (hK : Module.finrank ℚ K = 1) {n : ℕ}
     rw [hI]
     exact RingOfIntegers.absNorm_span_natCast_of_finrank_eq_one hK n
 
-/-- **Norm coefficients in degree one.** When `Module.finrank ℚ K = 1`, the `n`-th norm coefficient
-of `f` is `f.zeroExtend (Ideal.span {(n : 𝓞 K)})` for every `n : ℕ` (including `n = 0`, where both
-sides are `0`). -/
+/-- *Norm coefficients in degree one.* When {lean}`Module.finrank ℚ K = 1`, the {lean}`n`-th norm
+coefficient of {lean}`f` is {lean}`f.zeroExtend (Ideal.span {(n : 𝓞 K)})` for every
+$`n : \mathbb{N}` (including $`n = 0`, where both sides are $`0`). -/
 theorem normCoeff_apply_of_finrank_eq_one (hK : Module.finrank ℚ K = 1)
     (f : IdealArithmeticFunction K) (n : ℕ) :
     normCoeff K f n = f.zeroExtend (Ideal.span {(n : 𝓞 K)}) := by

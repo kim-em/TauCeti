@@ -13,25 +13,31 @@ public import Mathlib.Algebra.Field.ZMod
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import TauCeti.LinearAlgebra.Matrix.Adjugate.FinTwo
 import TauCeti.NumberTheory.BinaryQuadraticForm.QuadraticMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integrality of the inverse transform by a determinant-`p` matrix
+# Integrality of the inverse transform by a determinant-$`p` matrix
 
-Let `p` be prime, `M` an integral two-by-two matrix of determinant `p` and `Q` an integral binary
-quadratic form. Over `ℚ`, `M⁻¹ = p⁻¹ adj(M)`, so the normalized inverse transform is
-`M⁻¹ · Q = p⁻¹ (Q ∘ adj(M)ᵀ)`: its value at `(x, y)` is `Q(adj(M)ᵀ (x, y)) / p`. It is therefore
-integral exactly when `Q` vanishes modulo `p` on the image of `adj(M)ᵀ` modulo `p`, which is the
-line `Matrix.adjugateLine` of `Mᵀ` modulo `p`. This is the integrality test for the coefficients
-`a(M⁻¹ · Q)` that a determinant-`p` Hecke coset contributes to a Fourier expansion.
+Let $`p` be prime, $`M` an integral two-by-two matrix of determinant $`p` and $`Q` an integral
+binary quadratic form. Over $`\mathbb{Q}`, $`M^{-1} = p^{-1} \operatorname{adj}(M)`, so the
+normalized inverse transform is $`M^{-1} \cdot Q = p^{-1} (Q \circ \operatorname{adj}(M)^T)`: its
+value at $`(x, y)` is $`Q(\operatorname{adj}(M)^T (x, y)) / p`. It is therefore integral exactly
+when $`Q` vanishes modulo $`p` on the image of $`\operatorname{adj}(M)^T` modulo $`p`, which is the
+line {name}`Matrix.adjugateLine` of $`M^T` modulo $`p`. This is the integrality test for the
+coefficients $`a(M^{-1} \cdot Q)` that a determinant-$`p` Hecke coset contributes to a Fourier
+expansion.
 
 ## Main results
 
-* `TauCeti.BinaryQuadraticForm.exists_map_eq_normalizedAction_inv_iff`: `M⁻¹ · Q` is integral if
-  and only if the adjugate line of `Mᵀ` modulo `p` is a projective zero of `Q` modulo `p`.
+* {forward}`TauCeti.BinaryQuadraticForm.exists_map_eq_normalizedAction_inv_iff`: $`M^{-1} \cdot Q`
+  is integral if and only if the adjugate line of $`M^T` modulo $`p` is a projective zero of $`Q`
+  modulo $`p`.
 
 ## References
 
-Calegari–Geraghty, *Minimal modularity lifting for nonregular symplectic representations*
+Calegari–Geraghty, _Minimal modularity lifting for nonregular symplectic representations_
 (2020), Lemma 8.3 and its proof, p. 58 (internal pagination).
 -/
 
@@ -48,14 +54,15 @@ section CompAdjugate
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- The form `Q ∘ adj(A)ᵀ`, the binary form of the quadratic map `v ↦ Q(adj(A)ᵀ v)` in the
-standard basis. For integral `A` and `Q`, its coefficients are `p` times those of `A⁻¹ · Q` when
-`det A = p`. -/
+/-- The form $`Q \circ \operatorname{adj}(A)^T`, the binary form of the quadratic map
+$`v \mapsto Q(\operatorname{adj}(A)^T v)` in the standard basis. For integral {lean}`A` and
+{lean}`Q`, its coefficients are $`p` times those of $`A^{-1} \cdot Q` when $`\det A = p`. -/
 private noncomputable def compAdjugate (Q : BinaryQuadraticForm R) (A : Matrix (Fin 2) (Fin 2) R) :
     BinaryQuadraticForm R :=
   (Q.toQuadraticMap.comp (adjugate A)ᵀ.mulVecLin).toBinaryQuadraticForm (Pi.basisFun R (Fin 2))
 
-/-- The value of `Q ∘ adj(A)ᵀ` at `(x, y)` is the value of `Q` at `adj(A)ᵀ (x, y)`. -/
+/-- The value of $`Q \circ \operatorname{adj}(A)^T` at $`(x, y)` is the value of {lean}`Q` at
+$`\operatorname{adj}(A)^T (x, y)`. -/
 private theorem eval_compAdjugate (Q : BinaryQuadraticForm R) (A : Matrix (Fin 2) (Fin 2) R)
     (x y : R) : (compAdjugate Q A).eval x y = Q.toQuadraticMap ((adjugate A)ᵀ *ᵥ ![x, y]) := by
   rw [compAdjugate, QuadraticMap.eval_toBinaryQuadraticForm, QuadraticMap.comp_apply,
@@ -64,7 +71,8 @@ private theorem eval_compAdjugate (Q : BinaryQuadraticForm R) (A : Matrix (Fin 2
   ext i
   fin_cases i <;> simp
 
-/-- Forming `Q ∘ adj(A)ᵀ` commutes with mapping the coefficients along a ring homomorphism. -/
+/-- Forming $`Q \circ \operatorname{adj}(A)^T` commutes with mapping the coefficients along a ring
+homomorphism. -/
 private theorem map_compAdjugate (φ : R →+* S) (Q : BinaryQuadraticForm R)
     (A : Matrix (Fin 2) (Fin 2) R) :
     (compAdjugate Q A).map φ = compAdjugate (Q.map φ) (A.map φ) := by
@@ -72,8 +80,10 @@ private theorem map_compAdjugate (φ : R →+* S) (Q : BinaryQuadraticForm R)
 
 end CompAdjugate
 
-/-- Over `ℚ`, `p • (A⁻¹ · Q) = Q ∘ adj(A)ᵀ` for an integral matrix `A` of determinant `p`: as
-`M⁻¹ = p⁻¹ adj(M)`, the value of `M⁻¹ · Q` at `v` is `p Q(p⁻¹ adj(M)ᵀ v) = p⁻¹ Q(adj(M)ᵀ v)`. -/
+/-- Over $`\mathbb{Q}`, $`p \cdot (A^{-1} \cdot Q) = Q \circ \operatorname{adj}(A)^T` for an
+integral matrix {lean}`A` of determinant {lean}`p`: as $`M^{-1} = p^{-1} \operatorname{adj}(M)`, the
+value of $`M^{-1} \cdot Q` at $`v` is
+$`p \, Q(p^{-1} \operatorname{adj}(M)^T v) = p^{-1} Q(\operatorname{adj}(M)^T v)`. -/
 private theorem smul_normalizedAction_inv (Q : BinaryQuadraticForm ℤ)
     {A : Matrix (Fin 2) (Fin 2) ℤ} (hA : A.det = p) (hp : p ≠ 0) {M : GL (Fin 2) ℚ}
     (hM : (M : Matrix (Fin 2) (Fin 2) ℚ) = A.map (Int.castRingHom ℚ)) :
@@ -94,8 +104,8 @@ private theorem smul_normalizedAction_inv (Q : BinaryQuadraticForm ℤ)
   simp [hdet, hinv, smul_mulVec, QuadraticMap.map_smul, -toQuadraticMap_apply]
   field_simp
 
-/-- Reducing `Q ∘ adj(A)ᵀ` modulo `p` and evaluating at `(s, t)` evaluates `Q` modulo `p` at
-`adj(A)ᵀ (s, t)`. -/
+/-- Reducing $`Q \circ \operatorname{adj}(A)^T` modulo {lean}`p` and evaluating at $`(s, t)`
+evaluates {lean}`Q` modulo {lean}`p` at $`\operatorname{adj}(A)^T (s, t)`. -/
 private theorem eval_compAdjugate_map (Q : BinaryQuadraticForm ℤ) (A : Matrix (Fin 2) (Fin 2) ℤ)
     (s t : ZMod p) :
     ((compAdjugate Q A).map (Int.castRingHom (ZMod p))).eval s t =
@@ -104,11 +114,12 @@ private theorem eval_compAdjugate_map (Q : BinaryQuadraticForm ℤ) (A : Matrix 
         ((adjugate (A.map (Int.castRingHom (ZMod p)))ᵀ *ᵥ ![s, t]) 1) := by
   rw [map_compAdjugate, eval_compAdjugate, toQuadraticMap_apply, adjugate_transpose]
 
-/-- **Integrality of `M⁻¹ · Q`.** Let `A` be an integral matrix of prime determinant `p`, `M` its
-image in `GL(2, ℚ)`, and `Q` an integral binary quadratic form. Then the normalized transform
-`M⁻¹ · Q` is integral exactly when `Q` modulo `p` vanishes on the image of `adj(A)ᵀ` modulo `p`,
-the adjugate line of `Aᵀ` modulo `p` (which is defined by `Matrix.map_ne_zero_of_det_eq` and
-`Matrix.det_map_eq_zero_of_det_eq`). -/
+/-- *Integrality of $`M^{-1} \cdot Q`.* Let {lean}`A` be an integral matrix of prime determinant
+{lean}`p`, {lean}`M` its image in $`\operatorname{GL}(2, \mathbb{Q})`, and {lean}`Q` an integral
+binary quadratic form. Then the normalized transform $`M^{-1} \cdot Q` is integral exactly when
+{lean}`Q` modulo {lean}`p` vanishes on the image of $`\operatorname{adj}(A)^T` modulo {lean}`p`, the
+adjugate line of $`A^T` modulo {lean}`p` (which is defined by {name}`Matrix.map_ne_zero_of_det_eq`
+and {name}`Matrix.det_map_eq_zero_of_det_eq`). -/
 theorem exists_map_eq_normalizedAction_inv_iff [Fact p.Prime] (Q : BinaryQuadraticForm ℤ)
     {A : Matrix (Fin 2) (Fin 2) ℤ} (hA : A.det = p) {M : GL (Fin 2) ℚ}
     (hM : (M : Matrix (Fin 2) (Fin 2) ℚ) = A.map (Int.castRingHom ℚ)) :

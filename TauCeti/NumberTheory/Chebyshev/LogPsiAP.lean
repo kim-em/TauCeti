@@ -8,27 +8,31 @@ module
 public import TauCeti.NumberTheory.Chebyshev.ResidueClass
 import TauCeti.NumberTheory.AbelSummation
 import TauCeti.NumberTheory.SumPrimePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic von Mangoldt sum in arithmetic progressions
 
-The sum `logPsiAP q a x` weights each prime power in the class `a` up to and including `x`
-by `Λ(n) / n`. Abel summation expresses it in terms of the unweighted progression sum
-`psiAP q a`. This is the finite identity underlying Mertens' theorem in progressions.
+The sum {forward_lean (ns := Chebyshev)}`logPsiAP q a x` weights each prime power in the class $`a`
+up to and including $`x` by $`\Lambda(n) / n`. Abel summation expresses it in terms of the
+unweighted progression sum {forward_lean (ns := Chebyshev)}`psiAP q a`. This is the finite identity
+underlying Mertens' theorem in progressions.
 
 Under weighted integrability of the progression error above one,
-`Chebyshev.logPsiAP_eq_mul_log_add_sub_integral` expresses the sum in terms of
+{forward}`Chebyshev.logPsiAP_eq_mul_log_add_sub_integral` expresses the sum in terms of
 the main logarithmic term, the normalized endpoint error, and the weighted tail.
-`Chebyshev.tendsto_logPsiAP_sub_mul_log_sub` gives the limit after subtracting
+{forward}`Chebyshev.tendsto_logPsiAP_sub_mul_log_sub` gives the limit after subtracting
 the logarithmic term and the endpoint error using Mathlib’s
-`MeasureTheory.tendsto_integral_Ioi_zero`.
+{name}`MeasureTheory.tendsto_integral_Ioi_zero`.
 
 For a positive modulus the non-unit classes together account for a bounded correction.
-Each prime divisor `p` of the modulus contributes a term tending to `log p / (p - 1)`.
+Each prime divisor $`p` of the modulus contributes a term tending to $`\log p / (p - 1)`.
 
 ## References
 
-* O. Ramaré, *Sur un théorème de Mertens*, Manuscripta Math. 108 (2002), Corollaire 1.
+* O. Ramaré, _Sur un théorème de Mertens_, Manuscripta Math. 108 (2002), Corollaire 1.
 -/
 
 public section
@@ -38,7 +42,7 @@ open scoped Topology
 
 namespace Chebyshev
 
-/-- The logarithmic progression sum `∑_{n ≤ x, n ≡ a (mod q)} Λ(n)/n`. -/
+/-- The logarithmic progression sum $`\sum_{n \le x,\ n \equiv a \pmod{q}} \Lambda(n)/n`. -/
 noncomputable def logPsiAP (q : ℕ) (a : ZMod q) (x : ℝ) : ℝ :=
   ∑ n ∈ Ioc 0 ⌊x⌋₊ with ((n : ℕ) : ZMod q) = a, Λ n / n
 
@@ -48,7 +52,7 @@ variable {q : ℕ} {a : ZMod q} {x : ℝ}
 theorem logPsiAP_def (q : ℕ) (a : ZMod q) (x : ℝ) :
     logPsiAP q a x = ∑ n ∈ Ioc 0 ⌊x⌋₊ with ((n : ℕ) : ZMod q) = a, Λ n / n := (rfl)
 
-/-- The same sum in terms of Mathlib's restriction of `Λ` to a residue class. -/
+/-- The same sum in terms of Mathlib's restriction of $`\Lambda` to a residue class. -/
 theorem logPsiAP_eq_sum_residueClass_div (q : ℕ) (a : ZMod q) (x : ℝ) :
     logPsiAP q a x = ∑ n ∈ Ioc 0 ⌊x⌋₊, vonMangoldt.residueClass a n / n := by
   simp [logPsiAP_def, sum_filter, Set.indicator_apply, ite_div]
@@ -70,7 +74,7 @@ theorem logPsiAP_eq_zero_of_lt_two (hx : x < 2) : logPsiAP q a x = 0 := by
   obtain rfl : n = 1 := by omega
   simp
 
-/-- Level one gives the unrestricted sum of `Λ(n)/n`. -/
+/-- Level one gives the unrestricted sum of $`\Lambda(n)/n`. -/
 @[simp]
 theorem logPsiAP_one (a : ZMod 1) (x : ℝ) :
     logPsiAP 1 a x = ∑ n ∈ Ioc 0 ⌊x⌋₊, Λ n / n := by
@@ -82,7 +86,7 @@ theorem sum_logPsiAP [NeZero q] (x : ℝ) :
   sum_fiberwise _ _ _
 
 /-- Abel summation for the logarithmic progression sum. The oriented integral also gives the
-identity below `1`, where the Chebyshev function vanishes. -/
+identity below $`1`, where the Chebyshev function vanishes. -/
 theorem logPsiAP_eq_psiAP_div_add_integral (q : ℕ) (a : ZMod q) (x : ℝ) :
     logPsiAP q a x = psiAP q a x / x + ∫ t in (1 : ℝ)..x, psiAP q a t / t ^ 2 := by
   simp_rw [logPsiAP_eq_sum_residueClass_div, psiAP_eq_sum_residueClass,
@@ -91,11 +95,10 @@ theorem logPsiAP_eq_psiAP_div_add_integral (q : ℕ) (a : ZMod q) (x : ℝ) :
   simpa [he, Real.rpow_neg_one, div_eq_mul_inv, mul_comm] using
     TauCeti.sum_Icc_rpow_mul_eq (vonMangoldt.residueClass a) (-1) x
 
-/-- If `E(t) = psiAP q a t - c * t` is absolutely integrable against `dt/t²` above one,
-then for `x > 0` the logarithmic sum equals `c * log x` plus the constant
-`c + ∫ t in Ioi 1, E(t) / t²` and the normalized endpoint error `E(x) / x`,
-less the weighted tail.
-At level one this is the transfer used by Ramaré (2013). -/
+/-- If $`E(t) = \operatorname{psiAP}(q, a, t) - c \cdot t` is absolutely integrable against
+$`dt/t^2` above one, then for $`x > 0` the logarithmic sum equals $`c \cdot \log x` plus the
+constant $`c + \int_{t > 1} E(t) / t^2 \, dt` and the normalized endpoint error $`E(x) / x`, less
+the weighted tail. At level one this is the transfer used by Ramaré (2013). -/
 theorem logPsiAP_eq_mul_log_add_sub_integral {q : ℕ} {a : ZMod q} {c x : ℝ} (hx : 0 < x)
     (h : IntegrableOn (fun t : ℝ ↦ (psiAP q a t - c * t) / t ^ 2) (Ioi 1)) :
     logPsiAP q a x = c * Real.log x +
@@ -124,10 +127,11 @@ theorem logPsiAP_eq_mul_log_add_sub_integral {q : ℕ} {a : ZMod q} {c x : ℝ} 
     mul_div_cancel_right₀ _ hx.ne']
   ring
 
-/-- Under weighted integrability above one, subtracting both `c * log x` and the
-normalized endpoint error from the logarithmic progression sum leaves a term that tends to
-`c + ∫ t in Ioi 1, (psiAP q a t - c * t) / t²`. If `psiAP q a x / x` tends to `c`, the
-logarithmic sum centered by `c * log x` alone has the same limit. -/
+/-- Under weighted integrability above one, subtracting both $`c \cdot \log x` and the normalized
+endpoint error from the logarithmic progression sum leaves a term that tends to
+$`c + \int_{t > 1} (\operatorname{psiAP}(q, a, t) - c \cdot t) / t^2 \, dt`. If
+{forward_lean}`psiAP q a x / x` tends to {lean}`c`, the logarithmic sum centered by
+$`c \cdot \log x` alone has the same limit. -/
 theorem tendsto_logPsiAP_sub_mul_log_sub {q : ℕ} {a : ZMod q} {c : ℝ}
     (h : IntegrableOn (fun t : ℝ ↦ (psiAP q a t - c * t) / t ^ 2) (Ioi 1)) :
     Tendsto (fun x : ℝ ↦ logPsiAP q a x - c * Real.log x - (psiAP q a x / x - c)) atTop
@@ -152,7 +156,7 @@ theorem logPsiAP_eq_sum_char [NeZero q] (ha : IsUnit a) (x : ℝ) :
 
 /-! ## The correction at the primes dividing the modulus -/
 
-/-- The non-unit classes consist, on the support of `Λ`, of powers of the prime divisors
+/-- The non-unit classes consist, on the support of $`\Lambda`, of powers of the prime divisors
 of the modulus. Each such prime contributes a finite geometric sum. -/
 theorem sum_logPsiAP_not_isUnit [NeZero q] (x : ℝ) :
     ∑ a : ZMod q with ¬IsUnit a, logPsiAP q a x =
@@ -218,7 +222,7 @@ theorem logPsiAP_le_sum_primeFactors_of_not_isUnit [NeZero q] (ha : ¬IsUnit a) 
     _ ≤ _ := (Monotone.finsetSum fun b _ ↦ logPsiAP_mono q b).ge_of_tendsto
       (tendsto_sum_logPsiAP_not_isUnit q) x
 
-/-- Subtracting the reduced-class main term in a non-unit class gives divergence to `-∞`. -/
+/-- Subtracting the reduced-class main term in a non-unit class gives divergence to $`-\infty`. -/
 theorem tendsto_logPsiAP_sub_log_div_atBot_of_not_isUnit [NeZero q] (ha : ¬IsUnit a) :
     Tendsto (fun x ↦ logPsiAP q a x - Real.log x / q.totient) atTop atBot := by
   refine tendsto_atBot.2 fun b ↦ ?_

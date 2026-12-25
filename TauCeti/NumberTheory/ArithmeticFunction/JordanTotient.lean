@@ -9,40 +9,46 @@ public import Mathlib.Data.Nat.Totient
 public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 import Mathlib.Tactic.FieldSimp
 import TauCeti.Algebra.BigOperators.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jordan's totient function
 
-Jordan's totient function of order `k` is the Dirichlet convolution `J_k = μ * pow k`, so
-`J_k n = ∑_{d ∣ n} μ d * (n / d) ^ k`. It is the Möbius inverse of `n ↦ n ^ k`, that is,
-`∑_{d ∣ n} J_k d = n ^ k`, and it has the Euler product
-`J_k n = n ^ k * ∏_{p ∣ n} (1 - p⁻ᵏ)`. For `k = 1` it is Euler's totient function.
+Jordan's totient function of order $`k` is the Dirichlet convolution
+$`J_k = \mu \cdot \operatorname{pow}(k)`, so $`J_k(n) = \sum_{d \mid n} \mu(d) \cdot (n / d)^k`. It
+is the Möbius inverse of $`n \mapsto n^k`, that is, $`\sum_{d \mid n} J_k d = n^k`, and it has the
+Euler product $`J_k(n) = n^k \cdot \prod_{p \mid n} (1 - p^{-k})`. For $`k = 1` it is Euler's
+totient function.
 
-The decomposition `n ^ k = ∑_{d ∣ n} J_k d` is what turns a family of identities indexed by
-`gcd (m, d) ^ k` into identities indexed by the common divisors of `m` and `d`, which can then be
+The decomposition $`n^k = \sum_{d \mid n} J_k d` is what turns a family of identities indexed by
+$`\gcd (m, d)^k` into identities indexed by the common divisors of $`m` and $`d`, which can then be
 inverted along the divisor lattice.
 
 ## Main definitions and results
 
-* `ArithmeticFunction.jordanTotient k`: Jordan's totient function `J_k = μ * pow k`, with integer
-  values.
-* `ArithmeticFunction.sum_divisors_jordanTotient`: `∑_{d ∣ n} J_k d = n ^ k` for `n ≠ 0`.
-* `ArithmeticFunction.gcd_pow_eq_sum_jordanTotient`: `gcd (m, d) ^ k` is the sum of `J_k e` over
-  the common divisors `e` of `m` and `d`.
-* `ArithmeticFunction.sum_moebius_divisors_mul_inv_pow_eq_prod_one_sub` factors the Möbius sum
-  of the reciprocal powers of the divisors of a nonzero natural number, over any field.
-* `ArithmeticFunction.jordanTotient_eq_prod`: the Euler product
-  `J_k n = n ^ k * ∏_{p ∣ n} (1 - (p ^ k)⁻¹)`.
-* `ArithmeticFunction.jordanTotient_one_apply`: `J_1 = φ`.
-* `ArithmeticFunction.jordanTotient_pos`: `J_k n > 0` for `k ≠ 0` and `n ≠ 0`.
-* `ArithmeticFunction.one_half_le_prod_primeFactors_one_sub_inv_pow`: for `k ≥ 2` the Euler
-  product `∏_{p ∣ n} (1 - p⁻ᵏ)` is at least `1 / 2`.
-* `ArithmeticFunction.pow_le_two_mul_jordanTotient`: `n ^ k ≤ 2 * J_k n` for `k ≥ 2`.
+* {forward_lean}`ArithmeticFunction.jordanTotient k`: Jordan's totient function
+  $`J_k = \mu \cdot \operatorname{pow}(k)`, with integer values.
+* {forward}`ArithmeticFunction.sum_divisors_jordanTotient`: $`\sum_{d \mid n} J_k d = n^k` for
+  $`n \ne 0`.
+* {forward}`ArithmeticFunction.gcd_pow_eq_sum_jordanTotient`: $`\gcd (m, d)^k` is the sum of
+  $`J_k e` over the common divisors $`e` of $`m` and $`d`.
+* {forward}`ArithmeticFunction.sum_moebius_divisors_mul_inv_pow_eq_prod_one_sub` factors the Möbius
+  sum of the reciprocal powers of the divisors of a nonzero natural number, over any field.
+* {forward}`ArithmeticFunction.jordanTotient_eq_prod`: the Euler product
+  $`J_k(n) = n^k \cdot \prod_{p \mid n} (1 - (p^k)^{-1})`.
+* {forward}`ArithmeticFunction.jordanTotient_one_apply`: $`J_1 = \varphi`.
+* {forward}`ArithmeticFunction.jordanTotient_pos`: $`J_k n > 0` for $`k \ne 0` and $`n \ne 0`.
+* {forward}`ArithmeticFunction.one_half_le_prod_primeFactors_one_sub_inv_pow`: for $`k \ge 2` the
+  Euler product $`\prod_{p \mid n} (1 - p^{-k})` is at least $`1 / 2`.
+* {forward}`ArithmeticFunction.pow_le_two_mul_jordanTotient`: $`n^k \le 2 \cdot J_k(n)` for
+  $`k \ge 2`.
 
 ## References
 
-* L. E. Dickson, *History of the theory of numbers*, Vol. I, Chapter V.
-* T. M. Apostol, *Introduction to analytic number theory*, Chapter 2, Exercise 15.
+* L. E. Dickson, _History of the theory of numbers_, Vol. I, Chapter V.
+* T. M. Apostol, _Introduction to analytic number theory_, Chapter 2, Exercise 15.
 -/
 
 public section
@@ -53,10 +59,10 @@ namespace ArithmeticFunction
 
 open scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta
 
-/-- Jordan's totient function `J_k = μ * pow k` of order `k`, so that
-`J_k n = ∑_{d ∣ n} μ d * (n / d) ^ k` (`jordanTotient_apply`). For `n ≠ 0`, `J_k n` is the
-number of `k`-tuples in `(ZMod n) ^ k` whose entries together with `n` have greatest common divisor
-one. -/
+/-- Jordan's totient function $`J_k = \mu \cdot \operatorname{pow}(k)` of order {lean}`k`, so that
+$`J_k(n) = \sum_{d \mid n} \mu(d) \cdot (n / d)^k` ({forward}`jordanTotient_apply`). For $`n \ne 0`,
+$`J_k n` is the number of {lean}`k`-tuples in $`(\operatorname{ZMod}(n))^k` whose entries together
+with $`n` have greatest common divisor one. -/
 def jordanTotient (k : ℕ) : ArithmeticFunction ℤ :=
   μ * (pow k : ArithmeticFunction ℤ)
 
@@ -71,30 +77,32 @@ theorem jordanTotient_apply (k n : ℕ) :
     (Nat.div_pos (Nat.divisor_le hd) (Nat.pos_of_mem_divisors hd)).ne'
   simp [natCoe_apply, pow_apply, hnd]
 
-/-- `J_k` is multiplicative. -/
+/-- $`J_k` is multiplicative. -/
 @[arith_mult]
 theorem isMultiplicative_jordanTotient (k : ℕ) : (jordanTotient k).IsMultiplicative :=
   isMultiplicative_moebius.mul isMultiplicative_pow.natCast
 
-/-- `J_k 1 = 1`. -/
+/-- $`J_k 1 = 1`. -/
 @[simp]
 theorem jordanTotient_apply_one (k : ℕ) : jordanTotient k 1 = 1 :=
   (isMultiplicative_jordanTotient k).map_one
 
-/-- `J_k * ζ = pow k`: Jordan's totient function is the Möbius inverse of `n ↦ n ^ k`. -/
+/-- $`J_k \cdot \zeta = \operatorname{pow}(k)`: Jordan's totient function is the Möbius inverse of
+$`n \mapsto n^k`. -/
 @[simp]
 theorem jordanTotient_mul_coe_zeta (k : ℕ) :
     jordanTotient k * ζ = (pow k : ArithmeticFunction ℤ) := by
   rw [jordanTotient_def, mul_comm (μ : ArithmeticFunction ℤ), mul_assoc, moebius_mul_coe_zeta,
     mul_one]
 
-/-- The sum of `J_k` over the divisors of a nonzero `n` is `n ^ k`. -/
+/-- The sum of $`J_k` over the divisors of a nonzero {lean}`n` is $`n^k`. -/
 theorem sum_divisors_jordanTotient (k : ℕ) {n : ℕ} (hn : n ≠ 0) :
     ∑ d ∈ n.divisors, jordanTotient k d = (n : ℤ) ^ k := by
   rw [← coe_mul_zeta_apply, jordanTotient_mul_coe_zeta, natCoe_apply, pow_apply]
   simp [hn]
 
-/-- `gcd (m, d) ^ k` is the sum of `J_k e` over the common divisors `e` of `m` and `d`. -/
+/-- $`\gcd (m, d)^k` is the sum of $`J_k e` over the common divisors $`e` of {lean}`m` and
+{lean}`d`. -/
 theorem gcd_pow_eq_sum_jordanTotient (k m : ℕ) {d : ℕ} (hd : d ≠ 0) :
     ((m.gcd d : ℕ) : ℤ) ^ k = ∑ e ∈ d.divisors with e ∣ m, jordanTotient k e := by
   rw [← sum_divisors_jordanTotient k (Nat.gcd_ne_zero_right hd)]
@@ -102,7 +110,7 @@ theorem gcd_pow_eq_sum_jordanTotient (k m : ℕ) {d : ℕ} (hd : d ≠ 0) :
   ext e
   simp [Nat.dvd_gcd_iff, hd, Nat.gcd_ne_zero_right hd, and_comm]
 
-/-- The Möbius sum of reciprocal powers of divisors factors over the primes dividing `N`. -/
+/-- The Möbius sum of reciprocal powers of divisors factors over the primes dividing {lean}`N`. -/
 theorem sum_moebius_divisors_mul_inv_pow_eq_prod_one_sub {K : Type*} [Field K] {N : ℕ}
     (hN : N ≠ 0) (k : ℕ) :
     (∑ r ∈ N.divisors, (μ r : K) * ((r : K) ^ k)⁻¹) =
@@ -119,7 +127,7 @@ theorem sum_moebius_divisors_mul_inv_pow_eq_prod_one_sub {K : Type*} [Field K] {
       rw [hval (Nat.prime_of_mem_primeFactors hp).ne_zero]
 
 /-- The Euler product of Jordan's totient function:
-`J_k n = n ^ k * ∏_{p ∣ n} (1 - (p ^ k)⁻¹)` for `n ≠ 0`. -/
+$`J_k(n) = n^k \cdot \prod_{p \mid n} (1 - (p^k)^{-1})` for $`n \ne 0`. -/
 theorem jordanTotient_eq_prod {R : Type*} [Field R] [CharZero R] (k : ℕ) {n : ℕ} (hn : n ≠ 0) :
     (jordanTotient k n : R) = n ^ k * ∏ p ∈ n.primeFactors, (1 - ((p : R) ^ k)⁻¹) := by
   rw [← sum_moebius_divisors_mul_inv_pow_eq_prod_one_sub hn k, jordanTotient_apply,
@@ -130,7 +138,7 @@ theorem jordanTotient_eq_prod {R : Type*} [Field R] [CharZero R] (k : ℕ) {n : 
     div_pow]
   field_simp
 
-/-- At a prime `p`, `J_k p = p ^ k - 1`. -/
+/-- At a prime {lean}`p`, $`J_k p = p^k - 1`. -/
 @[simp]
 theorem jordanTotient_apply_prime (k : ℕ) {p : ℕ} (hp : p.Prime) :
     jordanTotient k p = (p : ℤ) ^ k - 1 := by
@@ -146,7 +154,7 @@ theorem jordanTotient_one_apply (n : ℕ) : jordanTotient 1 n = n.totient := by
     (by simpa using (Nat.totient_eq_mul_prod_factors n).symm)
   exact_mod_cast h
 
-/-- Jordan's totient function of positive order is positive away from `0`. -/
+/-- Jordan's totient function of positive order is positive away from $`0`. -/
 theorem jordanTotient_pos {k : ℕ} (hk : k ≠ 0) {n : ℕ} (hn : n ≠ 0) : 0 < jordanTotient k n := by
   have h := jordanTotient_eq_prod (R := ℚ) k hn
   have hpos : (0 : ℚ) < n ^ k * ∏ p ∈ n.primeFactors, (1 - ((p : ℚ) ^ k)⁻¹) := by
@@ -157,9 +165,10 @@ theorem jordanTotient_pos {k : ℕ} (hk : k ≠ 0) {n : ℕ} (hn : n ≠ 0) : 0 
     exact inv_lt_one_of_one_lt₀ hp1
   exact_mod_cast h ▸ hpos
 
-/-- For `k ≥ 2` the Euler product `∏_{p ∣ n} (1 - p⁻ᵏ)` is at least `1 / 2`: for `n ≠ 0` it
-dominates the telescoping product `∏_{2 ≤ m ≤ n} (1 - m⁻²) = (n + 1) / (2 n)`, and for `n = 0`
-it is the empty product. -/
+/-- For $`k \ge 2` the Euler product $`\prod_{p \mid n} (1 - p^{-k})` is at least $`1 / 2`: for
+$`n \ne 0` it dominates the telescoping product
+$`\prod_{2 \le m \le n} (1 - m^{-2}) = (n + 1) / (2 n)`, and for $`n = 0` it is the empty product.
+-/
 theorem one_half_le_prod_primeFactors_one_sub_inv_pow {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] {k : ℕ} (hk : 2 ≤ k) (n : ℕ) :
     (1 / 2 : K) ≤ ∏ p ∈ n.primeFactors, (1 - ((p : K) ^ k)⁻¹) := by
@@ -189,9 +198,9 @@ theorem one_half_le_prod_primeFactors_one_sub_inv_pow {K : Type*} [Field K] [Lin
         exact sub_le_sub_left (inv_anti₀ (pow_pos (zero_lt_one.trans_le hp1) 2)
           (pow_le_pow_right₀ hp1 hk)) 1
 
-/-- For `k ≥ 2`, Jordan's totient function `J_k n` is at least half of `n ^ k`; equivalently, the
-Euler product `∏_{p ∣ n} (1 - p⁻ᵏ)` is at least `1 / 2`
-(`ArithmeticFunction.one_half_le_prod_primeFactors_one_sub_inv_pow`). -/
+/-- For $`k \ge 2`, Jordan's totient function $`J_k n` is at least half of $`n^k`; equivalently, the
+Euler product $`\prod_{p \mid n} (1 - p^{-k})` is at least $`1 / 2`
+({name}`ArithmeticFunction.one_half_le_prod_primeFactors_one_sub_inv_pow`). -/
 theorem pow_le_two_mul_jordanTotient {k : ℕ} (hk : 2 ≤ k) (n : ℕ) :
     (n : ℤ) ^ k ≤ 2 * jordanTotient k n := by
   rcases eq_or_ne n 0 with rfl | hn

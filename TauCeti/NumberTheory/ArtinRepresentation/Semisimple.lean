@@ -15,52 +15,57 @@ import TauCeti.RepresentationTheory.Compact.Semisimple
 import TauCeti.RepresentationTheory.Intertwining
 import TauCeti.RepresentationTheory.Invariants
 import TauCeti.RepresentationTheory.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimplicity, irreducibility and characters of Artin representations
 
-This file transports the character theory of finite groups to Artin representations of a field
-`F`. Every Artin representation is semisimple (`TauCeti.ArtinRep.isSemisimpleRepresentation`):
+This file transports the character theory of finite groups to Artin representations of a field $`F`.
+Every Artin representation is semisimple ({forward}`TauCeti.ArtinRep.isSemisimpleRepresentation`):
 the absolute Galois group is compact and the action is continuous, so Maschke's theorem with Haar
 averaging applies. Consequently two Artin representations are equivalent exactly when their
-characters agree (`TauCeti.ArtinRep.nonempty_equiv_iff_character_eq`).
+characters agree ({forward}`TauCeti.ArtinRep.nonempty_equiv_iff_character_eq`).
 
-For any normal subextension `L` of `AlgebraicClosure F / F` containing the Artin fields of the
-representations involved, each representation descends to a representation `toFinite` of
-`Gal(L/F)` (`TauCeti.ArtinRep.toFinite`), and restriction `G_F → Gal(L/F)` is surjective. Hence
-equivalence, irreducibility, intertwiners and invariants of Artin representations are those of
-their descents. The absolute Galois group is infinite, so the character pairing is formed at a
-finite level: when `L` is moreover finite over `F`, the group `Gal(L/F)` is finite and the
-descents are computed by the pairing `TauCeti.ClassFunction.characterPairing` of characters of
-`Gal(L/F)`:
+For any normal subextension $`L` of $`\operatorname{AlgebraicClosure}(F) / F` containing the Artin
+fields of the representations involved, each representation descends to a representation
+{name (full := TauCeti.ArtinRep.toFinite)}`toFinite` of $`\operatorname{Gal}(L/F)`
+({name}`TauCeti.ArtinRep.toFinite`), and restriction $`G_F \to \operatorname{Gal}(L/F)` is
+surjective. Hence equivalence, irreducibility, intertwiners and invariants of Artin representations
+are those of their descents. The absolute Galois group is infinite, so the character pairing is
+formed at a finite level: when $`L` is moreover finite over $`F`, the group
+$`\operatorname{Gal}(L/F)` is finite and the descents are computed by the pairing
+{name}`TauCeti.ClassFunction.characterPairing` of characters of $`\operatorname{Gal}(L/F)`:
 
-* the intertwiners from `ρ` to `τ` form a space of dimension `⟨χ_ρ, χ_τ⟩`; for `ρ` irreducible this
-  is the multiplicity of `ρ` in `τ`;
-* the invariants of `ρ` form a space of dimension `⟨1, χ_ρ⟩`;
-* `ρ` is irreducible exactly when `⟨χ_ρ, χ_ρ⟩ = 1`.
+* the intertwiners from $`\rho` to $`\tau` form a space of dimension
+  $`\langle\chi_{\rho}, \chi_{\tau}\rangle`; for $`\rho` irreducible this is the multiplicity of
+  $`\rho` in $`\tau`;
+* the invariants of $`\rho` form a space of dimension $`\langle1, \chi_{\rho}\rangle`;
+* $`\rho` is irreducible exactly when $`\langle\chi_{\rho}, \chi_{\rho}\rangle = 1`.
 
-None of these depends on the choice of `L`, since the left-hand sides do not.
+None of these depends on the choice of $`L`, since the left-hand sides do not.
 
 ## Main results
 
-* `TauCeti.ArtinRep.isSemisimpleRepresentation`: every Artin representation is semisimple.
-* `TauCeti.ArtinRep.nonempty_equiv_iff_character_eq`: Artin representations are determined up to
-  equivalence by their characters.
-* `TauCeti.ArtinRep.nonempty_equiv_toFinite_iff`: two Artin representations are equivalent exactly
-  when their descents to a common normal subextension are.
-* `TauCeti.ArtinRep.isIrreducible_toFinite_iff`: an Artin representation is irreducible exactly
-  when its descent to a normal subextension is.
-* `TauCeti.ArtinRep.finrank_intertwiningMap_eq_characterPairing`: the dimension of the space of
-  intertwiners is the character pairing at a finite level.
-* `TauCeti.ArtinRep.finrank_invariants_eq_characterPairing`: the dimension of the invariants is the
-  pairing with the trivial character.
-* `TauCeti.ArtinRep.isIrreducible_iff_characterPairing_eq_one`: the irreducibility criterion
-  `⟨χ_ρ, χ_ρ⟩ = 1`.
+* {forward}`TauCeti.ArtinRep.isSemisimpleRepresentation`: every Artin representation is semisimple.
+* {forward}`TauCeti.ArtinRep.nonempty_equiv_iff_character_eq`: Artin representations are determined
+  up to equivalence by their characters.
+* {forward}`TauCeti.ArtinRep.nonempty_equiv_toFinite_iff`: two Artin representations are equivalent
+  exactly when their descents to a common normal subextension are.
+* {forward}`TauCeti.ArtinRep.isIrreducible_toFinite_iff`: an Artin representation is irreducible
+  exactly when its descent to a normal subextension is.
+* {forward}`TauCeti.ArtinRep.finrank_intertwiningMap_eq_characterPairing`: the dimension of the
+  space of intertwiners is the character pairing at a finite level.
+* {forward}`TauCeti.ArtinRep.finrank_invariants_eq_characterPairing`: the dimension of the
+  invariants is the pairing with the trivial character.
+* {forward}`TauCeti.ArtinRep.isIrreducible_iff_characterPairing_eq_one`: the irreducibility
+  criterion $`\langle\chi_{\rho}, \chi_{\rho}\rangle = 1`.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, §§2.3–2.6.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §10.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §§2.3–2.6.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §10.
 -/
 
 public section
@@ -78,15 +83,15 @@ variable {F : Type*} [Field F] {V W : Type*} [NormedAddCommGroup V] [NormedSpace
 
 /-! ### Semisimplicity and characters -/
 
-/-- **Every Artin representation is semisimple**: every subrepresentation has an invariant
+/-- *Every Artin representation is semisimple*: every subrepresentation has an invariant
 complement. The absolute Galois group is compact and the action is continuous, so this is
 complete reducibility for compact groups. -/
 instance isSemisimpleRepresentation (ρ : ArtinRep F V) :
     ρ.toRepresentation.IsSemisimpleRepresentation :=
   ρ.toContRepresentation.isSemisimpleRepresentation_of_continuous ρ.continuous
 
-/-- **Artin representations are determined by their characters**: two Artin representations of
-`F` are equivalent exactly when their characters agree. -/
+/-- *Artin representations are determined by their characters*: two Artin representations of
+{lean}`F` are equivalent exactly when their characters agree. -/
 theorem nonempty_equiv_iff_character_eq (ρ : ArtinRep F V) (τ : ArtinRep F W) :
     Nonempty (ρ.toRepresentation.Equiv τ.toRepresentation) ↔ ρ.character = τ.character :=
   ContRepresentation.nonempty_equiv_iff_character_eq ρ.continuous τ.continuous
@@ -98,7 +103,7 @@ section FiniteLevel
 variable {L : IntermediateField F (AlgebraicClosure F)} [Normal F L]
 
 /-- Two Artin representations have the same character exactly when their descents to a common
-normal subextension `L` do, since restriction to `L` is surjective. -/
+normal subextension {lean}`L` do, since restriction to {lean}`L` is surjective. -/
 theorem character_toFinite_eq_iff {ρ : ArtinRep F V} {τ : ArtinRep F W}
     (hρ : ρ.artinField ≤ L) (hτ : τ.artinField ≤ L) :
     (ρ.toFinite L hρ).character = (τ.toFinite L hτ).character ↔ ρ.character = τ.character := by
@@ -109,9 +114,9 @@ theorem character_toFinite_eq_iff {ρ : ArtinRep F V} {τ : ArtinRep F W}
     exact (character_toFinite_restrictNormalHom hρ g).trans
       ((DFunLike.congr_fun h g).trans (character_toFinite_restrictNormalHom hτ g).symm)
 
-/-- **Equivalence of the descents**: two Artin representations are equivalent exactly when their
-descents to a common normal subextension `L` are equivalent representations of `Gal(L/F)`, since
-restriction to `L` is surjective. -/
+/-- *Equivalence of the descents*: two Artin representations are equivalent exactly when their
+descents to a common normal subextension {lean}`L` are equivalent representations of
+$`\operatorname{Gal}(L/F)`, since restriction to {lean}`L` is surjective. -/
 theorem nonempty_equiv_toFinite_iff {ρ : ArtinRep F V} {τ : ArtinRep F W}
     (hρ : ρ.artinField ≤ L) (hτ : τ.artinField ≤ L) :
     Nonempty ((ρ.toFinite L hρ).Equiv (τ.toFinite L hτ)) ↔
@@ -125,8 +130,8 @@ theorem nonempty_equiv_toFinite_iff {ρ : ArtinRep F V} {τ : ArtinRep F W}
         (σ₂ : Representation ℂ (Field.absoluteGaloisGroup F) W) ↦ Nonempty (σ₁.Equiv σ₂))
       (toRepresentation_eq_toFinite_comp hρ).symm (toRepresentation_eq_toFinite_comp hτ).symm
 
-/-- **Irreducibility of the descent**: an Artin representation is irreducible exactly when its
-descent to a normal subextension `L` containing its Artin field is irreducible. -/
+/-- *Irreducibility of the descent*: an Artin representation is irreducible exactly when its
+descent to a normal subextension {lean}`L` containing its Artin field is irreducible. -/
 @[simp]
 theorem isIrreducible_toFinite_iff {ρ : ArtinRep F V} (h : ρ.artinField ≤ L) :
     (ρ.toFinite L h).IsIrreducible ↔ ρ.toRepresentation.IsIrreducible :=
@@ -138,8 +143,9 @@ theorem isIrreducible_toFinite_iff {ρ : ArtinRep F V} (h : ρ.artinField ≤ L)
     (iff_of_eq (congrArg Representation.IsIrreducible (toRepresentation_eq_toFinite_comp h).symm))
 
 /-- The intertwiners between two Artin representations have the dimension of the intertwiners
-between their descents to a common normal subextension `L`: restriction to `L` is surjective, so a
-linear map intertwines the descents exactly when it intertwines the Artin representations. -/
+between their descents to a common normal subextension {lean}`L`: restriction to {lean}`L` is
+surjective, so a linear map intertwines the descents exactly when it intertwines the Artin
+representations. -/
 theorem finrank_intertwiningMap_toFinite {ρ : ArtinRep F V} {τ : ArtinRep F W}
     (hρ : ρ.artinField ≤ L) (hτ : τ.artinField ≤ L) :
     Module.finrank ℂ ((ρ.toFinite L hρ).IntertwiningMap (τ.toFinite L hτ)) =
@@ -156,10 +162,11 @@ theorem finrank_intertwiningMap_toFinite {ρ : ArtinRep F V} {τ : ArtinRep F W}
 
 variable [FiniteDimensional F L]
 
-/-- **The dimension of the space of intertwiners is the character pairing**: for a finite normal
-subextension `L` containing the Artin fields of `ρ` and `τ`, the intertwiners from `ρ` to `τ` form
-a space of dimension `⟨χ_ρ, χ_τ⟩`, the pairing of the characters of the descents to `Gal(L/F)`.
-For an irreducible `ρ` this is the multiplicity of `ρ` in `τ`. -/
+/-- *The dimension of the space of intertwiners is the character pairing*: for a finite normal
+subextension {lean}`L` containing the Artin fields of {lean}`ρ` and {lean}`τ`, the intertwiners from
+{lean}`ρ` to {lean}`τ` form a space of dimension $`\langle\chi_{\rho}, \chi_{\tau}\rangle`, the
+pairing of the characters of the descents to $`\operatorname{Gal}(L/F)`. For an irreducible
+{lean}`ρ` this is the multiplicity of {lean}`ρ` in {lean}`τ`. -/
 theorem finrank_intertwiningMap_eq_characterPairing {ρ : ArtinRep F V} {τ : ArtinRep F W}
     (hρ : ρ.artinField ≤ L) (hτ : τ.artinField ≤ L) :
     (Module.finrank ℂ (ρ.toRepresentation.IntertwiningMap τ.toRepresentation) : ℂ) =
@@ -169,9 +176,10 @@ theorem finrank_intertwiningMap_eq_characterPairing {ρ : ArtinRep F V} {τ : Ar
   rw [← finrank_intertwiningMap_toFinite hρ hτ, characterPairing_symm,
     characterPairing_ofCharacter_eq_finrank]
 
-/-- **The dimension of the invariants is the pairing with the trivial character**: for a finite
-normal subextension `L` containing the Artin field of `ρ`, the vectors fixed by the absolute
-Galois group form a space of dimension `⟨1, χ_ρ⟩`, computed on `Gal(L/F)`. -/
+/-- *The dimension of the invariants is the pairing with the trivial character*: for a finite normal
+subextension {lean}`L` containing the Artin field of {lean}`ρ`, the vectors fixed by the absolute
+Galois group form a space of dimension $`\langle1, \chi_{\rho}\rangle`, computed on
+$`\operatorname{Gal}(L/F)`. -/
 theorem finrank_invariants_eq_characterPairing {ρ : ArtinRep F V} (h : ρ.artinField ≤ L) :
     (Module.finrank ℂ ρ.toRepresentation.invariants : ℂ) =
       characterPairing (ofCharacter (Representation.trivial ℂ Gal(L/F) ℂ))
@@ -188,9 +196,9 @@ theorem finrank_invariants_eq_characterPairing {ρ : ArtinRep F V} (h : ρ.artin
     ← Representation.card_inv_mul_sum_char_eq_finrank]
   simp only [ofCharacter_apply]
 
-/-- **The irreducibility criterion**: an Artin representation is irreducible exactly when the
+/-- *The irreducibility criterion*: an Artin representation is irreducible exactly when the
 character of its descent to a finite normal subextension containing its Artin field has
-self-pairing `1`. -/
+self-pairing $`1`. -/
 theorem isIrreducible_iff_characterPairing_eq_one {ρ : ArtinRep F V} (h : ρ.artinField ≤ L) :
     ρ.toRepresentation.IsIrreducible ↔
       characterPairing (ofCharacter (ρ.toFinite L h)) (ofCharacter (ρ.toFinite L h)) = 1 := by

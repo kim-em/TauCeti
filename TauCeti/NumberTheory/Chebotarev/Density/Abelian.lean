@@ -12,26 +12,33 @@ import TauCeti.NumberTheory.Chebotarev.Crossing.TaggedFibres
 import TauCeti.NumberTheory.Chebotarev.Density.Cyclotomic
 import TauCeti.NumberTheory.Chebotarev.Density.FixedField
 import TauCeti.NumberTheory.Chebotarev.TaggedFixedField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chebotarev density for abelian extensions
 
-Let `L / K` be a finite Galois extension of number fields with abelian group `G`. For every
-`σ ∈ G`, the primes of `𝓞 K` whose Frobenius in `L` is `σ` have Dirichlet density `1 / #G`.
+Let $`L / K` be a finite Galois extension of number fields with abelian group $`G`. For every
+$`\sigma \in G`, the primes of $`\mathcal{O} K` whose Frobenius in $`L` is $`\sigma` have Dirichlet
+density $`1 / \#G`.
 
 ## Main results
 
-* `NumberField.Chebotarev.hasDirichletDensity_abelianFrobenius`: the Frobenius fibre of any
-  element of an abelian Galois group `G` has Dirichlet density `1 / #G`.
+* {forward}`NumberField.Chebotarev.hasDirichletDensity_abelianFrobenius`: the Frobenius fibre of any
+  element of an abelian Galois group $`G` has Dirichlet density $`1 / \#G`.
 
 ## References
 
-* R. Sharifi, *Algebraic Number Theory*, Theorem 7.2.2.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, Section 13.
-* The same Deuring crossing argument is formalized as `Chebotarev.chebotarev_abelian` in
-  AINTLIB, <https://github.com/CBirkbeck/aintlib> (Apache-2.0), commit
-  `8102fa09bbf570f3e991adfdb2d6d70b48cb5b5e`, file
-  `projects/Chebotarev/CebotarevDensity/Abelian.lean`.
+* R. Sharifi, _Algebraic Number Theory_, Theorem 7.2.2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, Section 13.
+* The same Deuring crossing argument is formalized as the source's abelian Chebotarev theorem in
+  AINTLIB, {url}`https://github.com/CBirkbeck/aintlib` (Apache-2.0), commit
+  [8102fa09bbf570f3e991adfdb2d6d70b48cb5b5e][aintlib-8102fa0], file
+  [projects/Chebotarev/CebotarevDensity/Abelian.lean][Abelian].
+
+[aintlib-8102fa0]: https://github.com/CBirkbeck/aintlib/tree/8102fa09bbf570f3e991adfdb2d6d70b48cb5b5e
+[Abelian]: https://github.com/CBirkbeck/aintlib/blob/8102fa09bbf570f3e991adfdb2d6d70b48cb5b5e/projects/Chebotarev/CebotarevDensity/Abelian.lean
 -/
 
 open NumberField NumberField.Set
@@ -102,9 +109,9 @@ private theorem isLowerDirichletDensityBound_one_div_card_abelianFrobenius
 public section
 
 variable (K L) in
-/-- **Chebotarev density for abelian extensions.** If `Gal(L/K)` is abelian, then for every
-`σ ∈ Gal(L/K)` the primes of `𝓞 K` whose Frobenius in `L` is `σ` have Dirichlet density
-`1 / #Gal(L/K)`. -/
+/-- *Chebotarev density for abelian extensions.* If $`\operatorname{Gal}(L/K)` is abelian, then for
+every $`\sigma \in \operatorname{Gal}(L/K)` the primes of {lean}`𝓞 K` whose Frobenius in {lean}`L`
+is {lean}`σ` have Dirichlet density $`1 / \#\operatorname{Gal}(L/K)`. -/
 theorem hasDirichletDensity_abelianFrobenius
     (hab : ∀ σ τ : L ≃ₐ[K] L, σ * τ = τ * σ) (σ : L ≃ₐ[K] L) :
     NumberField.Set.HasDirichletDensity (frobeniusPrimeSet K L (ConjClasses.mk σ))

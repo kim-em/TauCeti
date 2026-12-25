@@ -7,6 +7,9 @@ module
 
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.ResidueDegree
 public import TauCeti.NumberTheory.Chebotarev.PrimeCounting.VonMangoldt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negligible terms in Frobenius prime counting
@@ -14,13 +17,13 @@ public import TauCeti.NumberTheory.Chebotarev.PrimeCounting.VonMangoldt
 Weighted crossing arguments bound the error incurred when passing from a Frobenius prime-power sum
 to a prime sum of residue degree one by three functions. These account for higher prime powers in
 the chosen Frobenius class and use unrestricted sums to majorize the contributions from primes of
-absolute residue degree above one and from a finite exceptional set. Each majorant is `o(x)` for a
-different reason. This file records that their sum is `o(x)`.
+absolute residue degree above one and from a finite exceptional set. Each majorant is $`o(x)` for a
+different reason. This file records that their sum is $`o(x)`.
 
 ## Main result
 
-* `NumberField.Chebotarev.frobeniusDiscard_isLittleO`: the sum of three majorants for the discard
-  error is negligible compared with `x`.
+* {forward}`NumberField.Chebotarev.frobeniusDiscard_isLittleO`: the sum of three majorants for the
+  discard error is negligible compared with $`x`.
 -/
 
 public section
@@ -35,7 +38,7 @@ variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Alge
   [IsGalois K L]
 
 /-- The sum of three majorants for the error incurred when a Frobenius prime-power sum is restricted
-to residue-degree-one primes outside a finite exceptional set is `o(x)`.
+to residue-degree-one primes outside a finite exceptional set is $`o(x)`.
 
 The first summand is the higher-prime-power contribution in the Frobenius fibre. The other two are
 unrestricted weighted sums over all primes of absolute residue degree greater than one and all

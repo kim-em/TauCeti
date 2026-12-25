@@ -8,29 +8,32 @@ module
 public import TauCeti.Analysis.Complex.BranchLogRoot
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Analytic
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Holomorphic logarithms of ideal `L`-series
+# Holomorphic logarithms of ideal $`L`-series
 
-The exponential form of an Euler product determines a logarithm only modulo `2πi ℤ`.  It does
-not choose a branch: a branch is a single holomorphic function on a region, and choosing one needs
-the region to be simply connected as well as zero-free.
+The exponential form of an Euler product determines a logarithm only modulo $`2\pi i \mathbb{Z}`. It
+does not choose a branch: a branch is a single holomorphic function on a region, and choosing one
+needs the region to be simply connected as well as zero-free.
 
-This file makes that choice for the norm-regrouped `L`-series of a general
-`TauCeti.IdealArithmeticFunction` on a zero-free region of absolute convergence, hence in
-particular for the coefficient function underlying `TauCeti.EulerProductData`.  It also specializes
-the result to a completely multiplicative ideal weight, whose Euler product supplies nonvanishing
-automatically.  The derivative of the chosen logarithm is the logarithmic derivative of the
-`L`-series — the same function for every choice of branch, since two branches differ by a locally
-constant multiple of `2πi`.
+This file makes that choice for the norm-regrouped $`L`-series of a general
+{name}`TauCeti.IdealArithmeticFunction` on a zero-free region of absolute convergence, hence in
+particular for the coefficient function underlying {name}`TauCeti.EulerProductData`. It also
+specializes the result to a completely multiplicative ideal weight, whose Euler product supplies
+nonvanishing automatically. The derivative of the chosen logarithm is the logarithmic derivative of
+the $`L`-series — the same function for every choice of branch, since two branches differ by a
+locally constant multiple of $`2\pi i`.
 
 ## Main results
 
-* `TauCeti.IdealArithmeticFunction.exists_differentiableOn_exp_eq_LSeries`: a holomorphic
+* {forward}`TauCeti.IdealArithmeticFunction.exists_differentiableOn_exp_eq_LSeries`: a holomorphic
   logarithm for a norm-regrouped ideal coefficient function on a simply connected zero-free
   region of absolute convergence.
-* `TauCeti.MultiplicativeIdealWeight.exists_differentiableOn_exp_eq_LSeries`: the branch, together
-  with the identification of its derivative, for a completely multiplicative ideal weight.
+* {forward}`TauCeti.MultiplicativeIdealWeight.exists_differentiableOn_exp_eq_LSeries`: the branch,
+  together with the identification of its derivative, for a completely multiplicative ideal weight.
 -/
 
 public section
@@ -45,10 +48,10 @@ namespace IdealArithmeticFunction
 
 variable {K : Type*} [Field K] [NumberField K] (f : IdealArithmeticFunction K)
 
-/-- **A holomorphic logarithm after regrouping an ideal-indexed series by norm.**  Let `U` be a
-simply connected open set where the ideal-indexed series of `f` converges absolutely and its
-norm-regrouped `L`-series does not vanish.  Then there is a holomorphic function `L` on `U` whose
-exponential is that `L`-series, and `deriv L` is its logarithmic derivative.
+/-- *A holomorphic logarithm after regrouping an ideal-indexed series by norm.* Let {lean}`U` be a
+simply connected open set where the ideal-indexed series of {lean}`f` converges absolutely and its
+norm-regrouped $`L`-series does not vanish. Then there is a holomorphic function $`L` on {lean}`U`
+whose exponential is that $`L`-series, and $`\operatorname{deriv}(L)` is its logarithmic derivative.
 
 The zero-free hypothesis is necessary for a general coefficient function.  For a completely
 multiplicative degree-one weight, the Euler product supplies it automatically. -/
@@ -74,15 +77,15 @@ open IdealArithmeticFunction
 
 variable {K : Type*} [Field K] [NumberField K] (χ : MultiplicativeIdealWeight K)
 
-/-- **A holomorphic logarithm of the `L`-series on a simply connected zero-free region.**  Let `U`
-be a simply connected open set at every point of which the ideal-indexed series converges
-absolutely.  Then there is a holomorphic `L` on `U` with `exp ∘ L` the `L`-series, and `deriv L` is
-its logarithmic derivative.
+/-- *A holomorphic logarithm of the $`L`-series on a simply connected zero-free region.* Let
+{lean}`U` be a simply connected open set at every point of which the ideal-indexed series converges
+absolutely. Then there is a holomorphic $`L` on {lean}`U` with $`\exp \circ L` the $`L`-series, and
+$`\operatorname{deriv}(L)` is its logarithmic derivative.
 
-Absolute convergence does two jobs: through the Euler product it makes the `L`-series zero-free on
-`U`, and through a point of `U` slightly to the left of each `s` it puts `s` strictly right of the
-abscissa of absolute convergence, which is what makes the `L`-series holomorphic there.  Simple
-connectedness is what turns pointwise nonvanishing into a single branch. -/
+Absolute convergence does two jobs: through the Euler product it makes the $`L`-series zero-free on
+{lean}`U`, and through a point of {lean}`U` slightly to the left of each $`s` it puts $`s` strictly
+right of the abscissa of absolute convergence, which is what makes the $`L`-series holomorphic
+there. Simple connectedness is what turns pointwise nonvanishing into a single branch. -/
 theorem exists_differentiableOn_exp_eq_LSeries {U : Set ℂ} (hUc : IsSimplyConnected U)
     (hUo : IsOpen U)
     (hconv : ∀ s ∈ U, Summable (idealTerm K χ.toIdealArithmeticFunction s)) :

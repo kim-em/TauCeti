@@ -11,46 +11,51 @@ import TauCeti.Analysis.SpecialFunctions.Integrals.Log.Tail
 import TauCeti.Data.ZMod.Count
 import TauCeti.NumberTheory.Chebyshev.Mertens.WeightedTail
 import TauCeti.NumberTheory.Chebyshev.PrimeNumberTheorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mertens constant of an arithmetic progression
 
-For a modulus `q` and a reduced residue `a` modulo `q`, the logarithmic progression sum
-`L(x; q, a) = ∑_{n ≤ x, n ≡ a (q)} Λ(n) / n` (`Chebyshev.logPsiAP`) satisfies
-`L(x; q, a) = log x / φ(q) + C(q, a) + o(1)`. This file defines the constant `C(q, a)` and proves
-the exact identity for the remainder
+For a modulus $`q` and a reduced residue $`a` modulo $`q`, the logarithmic progression sum
+$`L(x; q, a) = \sum_{n \le x,\, n \equiv a \ (q)} \Lambda(n) / n` ({name}`Chebyshev.logPsiAP`)
+satisfies $`L(x; q, a) = \log x / \varphi(q) + C(q, a) + o(1)`. This file defines the constant
+$`C(q, a)` and proves the exact identity for the remainder
 
-`L(x; q, a) - log x / φ(q) - C(q, a) = E(x) / x - ∫_x^∞ E(t) / t² dt`,
-`E(t) = ψ(t; q, a) - t / φ(q)`,
+$`L(x; q, a) - \log x / \varphi(q) - C(q, a) = E(x) / x - \int_x^\infty E(t) / t^2 \, dt`,
+$`E(t) = \psi(t; q, a) - t / \varphi(q)`,
 
-which converts an explicit bound for `E` into an explicit bound for `L`. Summing over the
-reduced classes gives `∑_a C(q, a) = -γ - ∑_{p ∣ q} log p / (p - 1)`; in particular
-`C(1, 0) = -γ` and `C(2, 1) = -γ - log 2`.
+which converts an explicit bound for $`E` into an explicit bound for $`L`. Summing over the
+reduced classes gives $`\sum_a C(q, a) = -\gamma - \sum_{p \mid q} \log p / (p - 1)`; in particular
+$`C(1, 0) = -\gamma` and $`C(2, 1) = -\gamma - \log 2`.
 
 The existence of the limit uses the prime number theorem in a fixed progression with an error
-`O(t / log² t)` (`Chebyshev.exists_abs_psiAP_sub_div_totient_le_div_log_pow`), which makes `E`
-absolutely integrable against `dt / t²`.
+$`O(t / \log^2 t)` ({name}`Chebyshev.exists_abs_psiAP_sub_div_totient_le_div_log_pow`), which makes
+$`E` absolutely integrable against $`dt / t^2`.
 
 ## Main definitions
 
-* `Chebyshev.mertensProgressionConstant q a`: the constant `C(q, a)`, the limit of
-  `L(x; q, a) - log x / φ(q)`.
+* {forward_lean}`Chebyshev.mertensProgressionConstant q a`: the constant $`C(q, a)`, the limit of
+  $`L(x; q, a) - \log x / \varphi(q)`.
 
 ## Main results
 
-* `Chebyshev.tendsto_logPsiAP_sub_log_div_totient`: for a unit `a`, the limit exists.
-* `Chebyshev.mertensProgressionConstant_eq_inv_add_integral`:
-  `C(q, a) = 1 / φ(q) + ∫_1^∞ E(t) / t² dt`.
-* `Chebyshev.logPsiAP_sub_log_div_sub_mertensProgressionConstant_eq`: the exact remainder above.
-* `Chebyshev.abs_logPsiAP_sub_log_div_sub_mertensProgressionConstant_le`: if
-  `|E(t)| ≤ ε(t) t / φ(q)` for `t > x`, then the remainder is at most
-  `|E(x)| / x + φ(q)⁻¹ ∫_x^∞ ε(t) / t dt`.
-* `Chebyshev.sum_mertensProgressionConstant`: the sum of `C(q, a)` over the reduced classes.
+* {forward}`Chebyshev.tendsto_logPsiAP_sub_log_div_totient`: for a unit $`a`, the limit exists.
+* {forward}`Chebyshev.mertensProgressionConstant_eq_inv_add_integral`:
+  $`C(q, a) = 1 / \varphi(q) + \int_1^{\infty} E(t) / t^2 dt`.
+* {forward}`Chebyshev.logPsiAP_sub_log_div_sub_mertensProgressionConstant_eq`: the exact remainder
+  above.
+* {forward}`Chebyshev.abs_logPsiAP_sub_log_div_sub_mertensProgressionConstant_le`: if
+  $`|E(t)| \le \varepsilon(t) t / \varphi(q)` for $`t > x`, then the remainder is at most
+  $`|E(x)| / x + \varphi(q)^{-1} \int_x^{\infty} \varepsilon(t) / t dt`.
+* {forward}`Chebyshev.sum_mertensProgressionConstant`: the sum of $`C(q, a)` over the reduced
+  classes.
 
 ## References
 
-* O. Ramaré, *Sur un théorème de Mertens*, Manuscripta Math. 108 (2002), 495–513.
-* O. Ramaré, *Explicit estimates for the summatory function of Λ(n)/n from the one of Λ(n)*,
+* O. Ramaré, _Sur un théorème de Mertens_, Manuscripta Math. 108 (2002), 495–513.
+* O. Ramaré, _Explicit estimates for the summatory function of Λ(n)/n from the one of Λ(n)_,
   Acta Arith. 159 (2013), 113–122.
 -/
 
@@ -63,18 +68,18 @@ namespace Chebyshev
 
 variable {q : ℕ} {a : ZMod q}
 
-/-- The Mertens constant `C(q, a)` of the residue class `a` modulo `q`: the limit of
-`∑_{n ≤ x, n ≡ a (q)} Λ(n) / n - log x / φ(q)` as `x → ∞`. The limit exists when `a` is a unit
-(`Chebyshev.tendsto_logPsiAP_sub_log_div_totient`); for a non-unit class of a positive modulus
-the expression tends to `-∞` and the value is junk. -/
+/-- The Mertens constant $`C(q, a)` of the residue class {lean}`a` modulo {lean}`q`: the limit of
+$`\sum_{n \le x, n \equiv a (q)} \Lambda(n) / n - \log x / \varphi(q)` as $`x \to \infty`. The limit
+exists when {lean}`a` is a unit ({forward}`Chebyshev.tendsto_logPsiAP_sub_log_div_totient`); for a
+non-unit class of a positive modulus the expression tends to $`-\infty` and the value is junk. -/
 noncomputable def mertensProgressionConstant (q : ℕ) (a : ZMod q) : ℝ :=
   limUnder atTop fun x : ℝ ↦ logPsiAP q a x - Real.log x / q.totient
 
 private theorem rpow_neg_one_sub_one (y : ℝ) : y ^ (-1 - 1 : ℝ) = (y ^ 2)⁻¹ := by
   rw [show (-1 - 1 : ℝ) = -2 by norm_num, Real.rpow_neg_ofNat, zpow_neg, zpow_ofNat]
 
-/-- In a reduced class, the progression error `ψ(t; q, a) - t / φ(q)` is integrable against
-`dt / t²` above one. -/
+/-- In a reduced class, the progression error $`\psi(t; q, a) - t / \varphi(q)` is integrable
+against $`dt / t^2` above one. -/
 theorem integrableOn_psiAP_sub_div_totient_div_sq (ha : IsUnit a) :
     IntegrableOn (fun t : ℝ ↦ (psiAP q a t - t / q.totient) / t ^ 2) (Ioi 1) := by
   obtain ⟨C, -, hC⟩ := exists_abs_psiAP_sub_div_totient_le_div_log_pow q 2
@@ -109,15 +114,17 @@ private theorem tendsto_logPsiAP_sub_log_div_totient_inv_add_integral (ha : IsUn
   simp only [inv_mul_eq_div] at h
   simpa using h.add ((tendsto_psiAP_div_atTop ha).sub_const (q.totient : ℝ)⁻¹)
 
-/-- The Mertens constant of a reduced class is `1 / φ(q) + ∫_1^∞ (ψ(t; q, a) - t / φ(q)) / t² dt`.
+/-- The Mertens constant of a reduced class is
+$`1 / \varphi(q) + \int_1^\infty (\psi(t; q, a) - t / \varphi(q)) / t^2 \, dt`.
 -/
 theorem mertensProgressionConstant_eq_inv_add_integral (ha : IsUnit a) :
     mertensProgressionConstant q a =
       (q.totient : ℝ)⁻¹ + ∫ t in Ioi (1 : ℝ), (psiAP q a t - t / q.totient) / t ^ 2 :=
   (tendsto_logPsiAP_sub_log_div_totient_inv_add_integral ha).limUnder_eq
 
-/-- **Mertens' theorem in an arithmetic progression.** For a unit `a` modulo `q`,
-`∑_{n ≤ x, n ≡ a (q)} Λ(n) / n - log x / φ(q)` tends to the constant `C(q, a)`. -/
+/-- *Mertens' theorem in an arithmetic progression.* For a unit {lean}`a` modulo {lean}`q`,
+$`\sum_{n \le x, n \equiv a (q)} \Lambda(n) / n - \log x / \varphi(q)` tends to the constant
+$`C(q, a)`. -/
 theorem tendsto_logPsiAP_sub_log_div_totient (ha : IsUnit a) :
     Tendsto (fun x : ℝ ↦ logPsiAP q a x - Real.log x / q.totient) atTop
       (𝓝 (mertensProgressionConstant q a)) := by
@@ -125,8 +132,9 @@ theorem tendsto_logPsiAP_sub_log_div_totient (ha : IsUnit a) :
   exact tendsto_logPsiAP_sub_log_div_totient_inv_add_integral ha
 
 /-- The exact remainder in Mertens' theorem in an arithmetic progression: with
-`E(t) = ψ(t; q, a) - t / φ(q)`, for a unit `a` and `x > 0`,
-`logPsiAP q a x - log x / φ(q) - C(q, a) = E(x) / x - ∫_x^∞ E(t) / t² dt`. -/
+$`E(t) = \psi(t; q, a) - t / \varphi(q)`, for a unit {lean}`a` and $`x > 0`,
+$`\operatorname{logPsiAP}(q, a, x) - \log x / \varphi(q) - C(q, a) = E(x) / x - \int_x^\infty E(t) / t^2 \, dt`.
+-/
 theorem logPsiAP_sub_log_div_sub_mertensProgressionConstant_eq (ha : IsUnit a) {x : ℝ}
     (hx : 0 < x) :
     logPsiAP q a x - Real.log x / q.totient - mertensProgressionConstant q a =
@@ -137,10 +145,11 @@ theorem logPsiAP_sub_log_div_sub_mertensProgressionConstant_eq (ha : IsUnit a) {
   rw [mertensProgressionConstant_eq_inv_add_integral ha, h]
   ring
 
-/-- Transfer of a bound for `ψ(t; q, a)` to the logarithmic progression sum. If
-`|ψ(t; q, a) - t / φ(q)| ≤ ε(t) t / φ(q)` for every `t > x > 0`, and `ε(t) / t` is integrable
-above `x`, then `logPsiAP q a x - log x / φ(q)` differs from `C(q, a)` by at most
-`|ψ(x; q, a) - x / φ(q)| / x + φ(q)⁻¹ ∫_x^∞ ε(t) / t dt`. -/
+/-- Transfer of a bound for $`\psi(t; q, a)` to the logarithmic progression sum. If
+$`|\psi(t; q, a) - t / \varphi(q)| \le \varepsilon(t) t / \varphi(q)` for every $`t > x > 0`, and
+$`\varepsilon(t) / t` is integrable above {lean}`x`, then
+$`\operatorname{logPsiAP}(q, a, x) - \log x / \varphi(q)` differs from $`C(q, a)` by at most
+$`|\psi(x; q, a) - x / \varphi(q)| / x + \varphi(q)^{-1} \int_x^\infty \varepsilon(t) / t \, dt`. -/
 theorem abs_logPsiAP_sub_log_div_sub_mertensProgressionConstant_le (ha : IsUnit a) {x : ℝ}
     (hx : 0 < x) {ε : ℝ → ℝ} (hε : IntegrableOn (fun t ↦ ε t / t) (Ioi x))
     (hE : ∀ t ∈ Ioi x, |psiAP q a t - t / q.totient| ≤ ε t * t / q.totient) :
@@ -156,10 +165,10 @@ theorem abs_logPsiAP_sub_log_div_sub_mertensProgressionConstant_le (ha : IsUnit 
   refine (hE t ht).trans_eq ?_
   field_simp
 
-/-- The transfer for an error decaying like `1 / log² t`: if
-`|ψ(t; q, a) - t / φ(q)| ≤ η t / (φ(q) log² t)` for every `t > x > 1`, then
-`logPsiAP q a x - log x / φ(q)` differs from `C(q, a)` by at most
-`|ψ(x; q, a) - x / φ(q)| / x + η / (φ(q) log x)`. -/
+/-- The transfer for an error decaying like $`1 / \log^2 t`: if
+$`|\psi(t; q, a) - t / \varphi(q)| \le \eta t / (\varphi(q) \log^2 t)` for every $`t > x > 1`, then
+$`\operatorname{logPsiAP}(q, a, x) - \log x / \varphi(q)` differs from $`C(q, a)` by at most
+$`|\psi(x; q, a) - x / \varphi(q)| / x + \eta / (\varphi(q) \log x)`. -/
 theorem abs_logPsiAP_sub_log_div_sub_mertensProgressionConstant_le_of_log_sq (ha : IsUnit a)
     {x η : ℝ} (hx : 1 < x)
     (hE : ∀ t ∈ Ioi x, |psiAP q a t - t / q.totient| ≤ η * t / (q.totient * Real.log t ^ 2)) :
@@ -175,9 +184,10 @@ theorem abs_logPsiAP_sub_log_div_sub_mertensProgressionConstant_le_of_log_sq (ha
   simp only [smul_eq_mul, inv_mul_eq_div, Real.norm_eq_abs, div_one, Real.rpow_neg_one] at h
   exact h.trans_eq (by ring)
 
-/-- The Mertens constants of the reduced classes modulo `q` add up to
-`-γ - ∑_{p ∣ q} log p / (p - 1)`. The prime divisors of `q` account for the classes that are
-not units, which together contribute a bounded amount to `∑_{n ≤ x} Λ(n) / n`. -/
+/-- The Mertens constants of the reduced classes modulo {lean}`q` add up to
+$`-\gamma - \sum_{p \mid q} \log p / (p - 1)`. The prime divisors of {lean}`q` account for the
+classes that are not units, which together contribute a bounded amount to
+$`\sum_{n \le x} \Lambda(n) / n`. -/
 theorem sum_mertensProgressionConstant [NeZero q] :
     ∑ a : ZMod q with IsUnit a, mertensProgressionConstant q a =
       -Real.eulerMascheroniConstant - ∑ p ∈ q.primeFactors, Real.log p / (p - 1) := by
@@ -191,7 +201,7 @@ theorem sum_mertensProgressionConstant [NeZero q] :
     mul_div_cancel₀ _ hφ, ← sum_logPsiAP (q := q), ← sum_filter_add_sum_filter_not univ IsUnit]
   ring
 
-/-- At level one the Mertens constant is `-γ`. -/
+/-- At level one the Mertens constant is $`-\gamma`. -/
 @[simp]
 theorem mertensProgressionConstant_one (a : ZMod 1) :
     mertensProgressionConstant 1 a = -Real.eulerMascheroniConstant := by
@@ -200,7 +210,7 @@ theorem mertensProgressionConstant_one (a : ZMod 1) :
     fun b _ hb ↦ (hb (Subsingleton.elim b a)).elim] at h
   simpa using h
 
-/-- The odd integers have Mertens constant `-γ - log 2`. -/
+/-- The odd integers have Mertens constant $`-\gamma - \log 2`. -/
 theorem mertensProgressionConstant_two_one :
     mertensProgressionConstant 2 1 = -Real.eulerMascheroniConstant - Real.log 2 := by
   have h := sum_mertensProgressionConstant (q := 2)

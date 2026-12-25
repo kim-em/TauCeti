@@ -7,28 +7,32 @@ module
 
 public import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
 public import TauCeti.NumberTheory.ArithmeticFunction.CompletelyAdditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Selberg's identity for `μ · log²`
+# Selberg's identity for $`\mu \cdot \log^2`
 
-Multiplying an arithmetic function pointwise by `log` is a derivation of the Dirichlet ring,
-`(f * g) · log = (f · log) * g + f * (g · log)`, because `log` is completely additive
-(`ArithmeticFunction.isCompletelyAdditive_log`). Applied to `μ * ζ = 1` and `Λ = μ * log` it gives
-`μ · log = -(μ * Λ)`, and applied once more,
+Multiplying an arithmetic function pointwise by $`\log` is a derivation of the Dirichlet ring,
+$`(f \cdot g) \cdot \log = (f \cdot \log) \cdot g + f \cdot (g \cdot \log)`, because $`\log` is
+completely additive ({forward}`ArithmeticFunction.isCompletelyAdditive_log`). Applied to
+$`\mu \cdot \zeta = 1` and $`\Lambda = \mu \cdot \log` it gives
+$`\mu \cdot \log = -(\mu \cdot \Lambda)`, and applied once more,
 
-`μ · log² = μ * (Λ * Λ - Λ · log)`.
+$`\mu \cdot \log^2 = \mu \cdot (\Lambda \cdot \Lambda - \Lambda \cdot \log)`.
 
-This is Selberg's identity in the form used by Ramaré to transfer explicit estimates for the
-primes to explicit bounds for the Mertens function: summed over `n ≤ D` it writes
-`∑_{d ≤ D} μ(d) log² d` through the summatory function of `Λ * Λ - Λ · log`, whose main term is
-`-2γ D`.
+This is Selberg's identity in the form used by Ramaré to transfer explicit estimates for the primes
+to explicit bounds for the Mertens function: summed over $`n \le D` it writes
+$`\sum_{d \le D} \mu(d) \log^2 d` through the summatory function of
+$`\Lambda \cdot \Lambda - \Lambda \cdot \log`, whose main term is $`-2\gamma D`.
 
 ## Main results
 
-* `ArithmeticFunction.isCompletelyAdditive_log`: `log` is completely additive.
-* `ArithmeticFunction.coe_moebius_pmul_log`: `μ · log = -(μ * Λ)`.
-* `ArithmeticFunction.coe_moebius_pmul_log_ppow_two`: Selberg's identity
-  `μ · log² = μ * (Λ * Λ - Λ · log)`.
+* {forward}`ArithmeticFunction.isCompletelyAdditive_log`: $`\log` is completely additive.
+* {forward}`ArithmeticFunction.coe_moebius_pmul_log`: $`\mu \cdot \log = -(\mu \cdot \Lambda)`.
+* {forward}`ArithmeticFunction.coe_moebius_pmul_log_ppow_two`: Selberg's identity
+  $`\mu \cdot \log^2 = \mu \cdot (\Lambda \cdot \Lambda - \Lambda \cdot \log)`.
 
 ## References
 
@@ -42,15 +46,15 @@ open scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta
 
 namespace ArithmeticFunction
 
-/-- The arithmetic function `log` is completely additive. -/
+/-- The arithmetic function {name}`log` is completely additive. -/
 theorem isCompletelyAdditive_log : IsCompletelyAdditive log where
   map_one := by simp [log_apply]
   map_mul hm hn := by
     simp only [log_apply, Nat.cast_mul]
     exact Real.log_mul (Nat.cast_ne_zero.mpr hm) (Nat.cast_ne_zero.mpr hn)
 
-/-- `μ · log = -(μ * Λ)`: the pointwise product of the Möbius function with `log` is minus the
-Dirichlet convolution of `μ` with the von Mangoldt function. -/
+/-- $`\mu \cdot \log = -(\mu \cdot \Lambda)`: the pointwise product of the Möbius function with
+{name}`log` is minus the Dirichlet convolution of $`\mu` with the von Mangoldt function. -/
 theorem coe_moebius_pmul_log : (μ : ArithmeticFunction ℝ).pmul log = -(μ * Λ) := by
   have hzeta : (μ : ArithmeticFunction ℝ).pmul log * ζ = -Λ := by
     ext n
@@ -59,8 +63,10 @@ theorem coe_moebius_pmul_log : (μ : ArithmeticFunction ℝ).pmul log = -(μ * �
     exact sum_moebius_mul_log_eq
   rw [← mul_neg, ← hzeta, mul_comm, mul_assoc, coe_zeta_mul_coe_moebius, mul_one]
 
-/-- **Selberg's identity** `μ · log² = μ * (Λ * Λ - Λ · log)`: at every `n`,
-`μ(n) log² n = ∑_{d ∣ n} μ(d) ((Λ * Λ)(n / d) - Λ(n / d) log (n / d))`. -/
+/-- *Selberg's identity*
+$`\mu \cdot \log^2 = \mu \cdot (\Lambda \cdot \Lambda - \Lambda \cdot \log)`: at every $`n`,
+$`\mu(n) \log^2 n = \sum_{d \mid n} \mu(d) \left((\Lambda * \Lambda)(n / d) - \Lambda(n / d) \log(n / d)\right)`.
+-/
 theorem coe_moebius_pmul_log_ppow_two :
     (μ : ArithmeticFunction ℝ).pmul (log.ppow 2) = μ * (Λ * Λ - pmul Λ log) := by
   have h : (μ : ArithmeticFunction ℝ).pmul (log.ppow 2) =

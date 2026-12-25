@@ -7,17 +7,19 @@ module
 
 public import TauCeti.NumberTheory.Chebyshev.ResidueClass
 
+set_option doc.verso true
+
 /-!
 # Primitive character sums and the Chebyshev function in a progression
 
-For a reduced residue class `a`, character orthogonality expresses `ψ(x; q, a)` as an average
-of twisted von Mangoldt sums. Replacing each character by its primitive source incurs an error
-only at powers of primes dividing the ambient modulus. A bound on the sum of the primitive errors
-suffices; no uniform pointwise bound is needed. This is the orthogonality step of the prime
-number theorem in Linnik's range; see Iwaniec–Kowalski, *Analytic Number Theory*, Chapter 18.
-The model with a single exceptional term `-x ^ β / β` at a real character follows Gallagher's
-relative estimate, P. X. Gallagher, *A large sieve density estimate near σ = 1*, Invent. Math.
-11 (1970), 329–339.
+For a reduced residue class $`a`, character orthogonality expresses $`\psi(x; q, a)` as an average
+of twisted von Mangoldt sums. Replacing each character by its primitive source incurs an error only
+at powers of primes dividing the ambient modulus. A bound on the sum of the primitive errors
+suffices; no uniform pointwise bound is needed. This is the orthogonality step of the prime number
+theorem in Linnik's range; see Iwaniec–Kowalski, _Analytic Number Theory_, Chapter 18. The model
+with a single exceptional term $`-x^{\beta} / \beta` at a real character follows Gallagher's
+relative estimate, P. X. Gallagher, _A large sieve density estimate near σ = 1_, Invent. Math. 11
+(1970), 329–339.
 -/
 
 public section
@@ -28,7 +30,8 @@ open scoped ComplexConjugate
 namespace DirichletCharacter
 
 /-- Replacing an induced character by its source in a truncated von Mangoldt sum costs at most
-`ω(q) log(max x 1)`, where `q` is the ambient level and `ω` counts distinct prime factors. -/
+$`\omega(q) \log(\max x 1)`, where {lean}`q` is the ambient level and $`\omega` counts distinct
+prime factors. -/
 theorem norm_sum_mul_vonMangoldt_changeLevel_sub_le {m q : ℕ} [NeZero q]
     (χ : DirichletCharacter ℂ m) (hmq : m ∣ q) (x : ℝ) :
     ‖(∑ n ∈ Ioc 0 ⌊x⌋₊, (changeLevel hmq χ) n * (Λ n : ℂ)) -
@@ -71,8 +74,8 @@ theorem psiAP_eq_sum_char {q : ℕ} [NeZero q] {a : ZMod q} (ha : IsUnit a) (x :
   simp_rw [vonMangoldt.residueClass_apply ha, hinv, mul_sum, mul_assoc]
   exact sum_comm
 
-/-- The error in a progression is at most the mean of the primitive-character errors plus
-the contribution of powers of primes dividing the modulus. The primitive models `M` are weighted
+/-- The error in a progression is at most the mean of the primitive-character errors plus the
+contribution of powers of primes dividing the modulus. The primitive models {lean}`M` are weighted
 by the characters at the ambient level, not their primitive sources. -/
 theorem norm_psiAP_sub_le_mean_primitiveCharacter_error_add {q : ℕ} [NeZero q] (a : ZMod q) (x : ℝ)
     (M : DirichletCharacter ℂ q → ℂ) :
@@ -115,8 +118,8 @@ theorem norm_psiAP_sub_le_mean_primitiveCharacter_error_add {q : ℕ} [NeZero q]
 
 open Classical in
 /-- The real class error when the primitive-character models consist of the principal term
-`x` and one correction `-E` at `χ₁`. For a real exceptional character take
-`E = x ^ β / β`; taking `E = 0` gives the model without an exceptional term. -/
+{lean}`x` and one correction $`-E` at {lean}`χ₁`. For a real exceptional character take
+$`E = x^{\beta} / \beta`; taking $`E = 0` gives the model without an exceptional term. -/
 theorem abs_psiAP_sub_exceptional_le_mean_primitiveCharacter_error_add {q : ℕ} [NeZero q]
     {a : ZMod q} (ha : IsUnit a) (x : ℝ) (χ₁ : DirichletCharacter ℂ q) (E : ℝ) :
     |psiAP q a x - (x - (χ₁ a).re * E) / q.totient| ≤

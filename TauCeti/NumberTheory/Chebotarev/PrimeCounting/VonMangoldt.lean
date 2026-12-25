@@ -11,47 +11,57 @@ public import TauCeti.Algebra.Group.Conj
 public import TauCeti.NumberTheory.Chebotarev.FrobeniusPrimeSet
 public import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius von Mangoldt coefficients
 
-For a conjugacy class `C` in the Galois group of a finite Galois extension `L / K`, this file
-defines the von Mangoldt coefficient and summatory functions restricted to `C`. A prime power
-`𝔭 ^ j` belongs to the `C`-fibre when the `j`-th power of the Artin class of `𝔭` is `C`.
-Consequently a prime whose Artin class is not `C` can still contribute through a higher power.
+For a conjugacy class $`C` in the Galois group of a finite Galois extension $`L / K`, this file
+defines the von Mangoldt coefficient and summatory functions restricted to $`C`. A prime power
+$`\mathfrak{p}^j` belongs to the $`C`-fibre when the $`j`-th power of the Artin class of
+$`\mathfrak{p}` is $`C`. Consequently a prime whose Artin class is not $`C` can still contribute
+through a higher power.
 
 The definitions retain only unramified primes: the Artin symbol is never evaluated at a ramified
-prime. The exponent-one terms form `frobeniusTheta`; all higher prime powers are dominated by the
-unrestricted higher-prime-power weight from the arithmetic Dirichlet-series development, hence
-their contribution is `o(x)`.
+prime. The exponent-one terms form
+{forward (full := NumberField.Chebotarev.frobeniusTheta)}`frobeniusTheta`; all higher prime powers
+are dominated by the unrestricted higher-prime-power weight from the arithmetic Dirichlet-series
+development, hence their contribution is $`o(x)`.
 
 ## Main definitions
 
-* `NumberField.Chebotarev.frobeniusPrimePowerSet`: prime powers selected by the powered Artin
-  class.
-* `NumberField.Chebotarev.frobeniusVonMangoldtCoeff`: the corresponding nonnegative arithmetic
-  function, regrouped by absolute norm.
-* `NumberField.Chebotarev.frobeniusPsi` and `NumberField.Chebotarev.frobeniusTheta`: the weighted
-  prime-power and prime summatory functions.
-* `NumberField.Chebotarev.frobeniusPrimeCount`: the number of primes of norm at most `x`
-  whose arithmetic Frobenius class is `C`, with `NumberField.Chebotarev.natCast_frobeniusPrimeCount`
-  identifying it with the generic count of `frobeniusPrimeSet`.
+* {forward}`NumberField.Chebotarev.frobeniusPrimePowerSet`: prime powers selected by the powered
+  Artin class.
+* {forward}`NumberField.Chebotarev.frobeniusVonMangoldtCoeff`: the corresponding nonnegative
+  arithmetic function, regrouped by absolute norm.
+* {forward}`NumberField.Chebotarev.frobeniusPsi` and
+  {forward}`NumberField.Chebotarev.frobeniusTheta`: the weighted prime-power and prime summatory
+  functions.
+* {forward}`NumberField.Chebotarev.frobeniusPrimeCount`: the number of primes of norm at most $`x`
+  whose arithmetic Frobenius class is $`C`, with
+  {forward}`NumberField.Chebotarev.natCast_frobeniusPrimeCount` identifying it with the generic
+  count of {forward_lean (ns := NumberField.Chebotarev)}`frobeniusPrimeSet`.
 
 ## Main results
 
-* `NumberField.Chebotarev.frobeniusVonMangoldtCoeff_rat_natGenerator_pow`: over `ℚ`, the
-  coefficient at `p ^ (k + 1)` is the powered Frobenius weight of `𝔭 ^ (k + 1)`, the only ideal
-  of that norm.
-* `NumberField.Chebotarev.frobeniusPsi_eq_sum_range`: `frobeniusPsi` is the inclusive partial sum
-  of `frobeniusVonMangoldtCoeff`.
-* `NumberField.Chebotarev.frobeniusPsi_eq_sum_Icc`: the same sum indexed from `1`.
-* `NumberField.Chebotarev.frobeniusPsi_sub_frobeniusTheta_eq_primePowerSummatory`: their
+* {forward}`NumberField.Chebotarev.frobeniusVonMangoldtCoeff_rat_natGenerator_pow`: over
+  $`\mathbb{Q}`, the coefficient at $`p^{k + 1}` is the powered Frobenius weight of
+  $`\mathfrak{p}^{k + 1}`, the only ideal of that norm.
+* {forward}`NumberField.Chebotarev.frobeniusPsi_eq_sum_range`:
+  {forward (full := NumberField.Chebotarev.frobeniusPsi)}`frobeniusPsi` is the inclusive partial sum
+  of
+  {forward (full := NumberField.Chebotarev.frobeniusVonMangoldtCoeff)}`frobeniusVonMangoldtCoeff`.
+* {forward}`NumberField.Chebotarev.frobeniusPsi_eq_sum_Icc`: the same sum indexed from $`1`.
+* {forward}`NumberField.Chebotarev.frobeniusPsi_sub_frobeniusTheta_eq_primePowerSummatory`: their
   difference is exactly the contribution from exponents at least two.
-* `NumberField.Chebotarev.frobeniusPsi_sub_frobeniusTheta_le`: that difference is bounded by
-  the unrestricted higher-prime-power tail.
-* `NumberField.Chebotarev.frobeniusPsi_sub_frobeniusTheta_isLittleO`: this difference is `o(x)`.
+* {forward}`NumberField.Chebotarev.frobeniusPsi_sub_frobeniusTheta_le`: that difference is bounded
+  by the unrestricted higher-prime-power tail.
+* {forward}`NumberField.Chebotarev.frobeniusPsi_sub_frobeniusTheta_isLittleO`: this difference is
+  $`o(x)`.
 
-The coefficient convention follows Neukirch, *Algebraic Number Theory*, Chapter VII. The
+The coefficient convention follows Neukirch, _Algebraic Number Theory_, Chapter VII. The
 construction reuses Tau Ceti's generic prime-power counting and removal estimates.
 -/
 
@@ -67,14 +77,15 @@ variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Alge
   [IsGalois K L]
 
 variable (K L) in
-/-- The prime powers whose powered Artin class is `C`. A prime power `𝔭 ^ j` is included when
-`𝔭` is unramified in `L` and `(artinSymbol 𝔭) ^ j = C`. -/
+/-- The prime powers whose powered Artin class is {lean}`C`. A prime power $`\mathfrak{p}^j` is
+included when $`\mathfrak{p}` is unramified in {lean}`L` and
+$`\operatorname{artinSymbol}(\mathfrak{p})^j = C`. -/
 def frobeniusPrimePowerSet (C : ConjClasses (L ≃ₐ[K] L)) : Set (IdealPrimePower K) :=
   {A | ∃ hur : ∀ (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver (primePowerBase A).asIdeal],
       Algebra.IsUnramifiedAt (𝓞 K) Q,
     artinSymbol (primePowerBase A).asIdeal hur ^ primePowerExponent A = C}
 
-/-- Membership in `frobeniusPrimePowerSet`, unfolded. -/
+/-- Membership in {name}`frobeniusPrimePowerSet`, unfolded. -/
 @[simp]
 theorem mem_frobeniusPrimePowerSet_iff {A : IdealPrimePower K}
     {C : ConjClasses (L ≃ₐ[K] L)} :
@@ -109,15 +120,15 @@ noncomputable def frobeniusPrimePowerWeight (C : ConjClasses (L ≃ₐ[K] L))
     (A : IdealPrimePower K) : ℝ :=
   (frobeniusPrimePowerSet K L C).indicator primePowerWeight A
 
-/-- A prime power in the `C`-fibre has weight `log N(𝔭)`. -/
+/-- A prime power in the {lean}`C`-fibre has weight $`\log N(\mathfrak{p})`. -/
 @[simp]
 theorem frobeniusPrimePowerWeight_of_mem {C : ConjClasses (L ≃ₐ[K] L)}
     {A : IdealPrimePower K} (hA : A ∈ frobeniusPrimePowerSet K L C) :
     frobeniusPrimePowerWeight K L C A = primePowerWeight A := by
   rw [frobeniusPrimePowerWeight, Set.indicator_of_mem hA]
 
-/-- A prime power whose powered Artin class is `C` contributes its full logarithmic weight.
-This exposes the power in the filter: the unpowered Artin class need not equal `C`. -/
+/-- A prime power whose powered Artin class is {lean}`C` contributes its full logarithmic weight.
+This exposes the power in the filter: the unpowered Artin class need not equal {lean}`C`. -/
 theorem frobeniusPrimePowerWeight_of_artinSymbol_pow_eq {A : IdealPrimePower K}
     (hur : ∀ (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver (primePowerBase A).asIdeal],
       Algebra.IsUnramifiedAt (𝓞 K) Q) {C : ConjClasses (L ≃ₐ[K] L)}
@@ -126,7 +137,7 @@ theorem frobeniusPrimePowerWeight_of_artinSymbol_pow_eq {A : IdealPrimePower K}
   frobeniusPrimePowerWeight_of_mem
     ((mem_frobeniusPrimePowerSet_iff_artinSymbol_pow_eq hur C).mpr hC)
 
-/-- A prime power outside the `C`-fibre has weight zero. -/
+/-- A prime power outside the {lean}`C`-fibre has weight zero. -/
 @[simp]
 theorem frobeniusPrimePowerWeight_of_notMem {C : ConjClasses (L ≃ₐ[K] L)}
     {A : IdealPrimePower K} (hA : A ∉ frobeniusPrimePowerSet K L C) :
@@ -159,20 +170,21 @@ theorem frobeniusPrimePowerWeight_ofPrime (C : ConjClasses (L ≃ₐ[K] L))
       frobeniusPrimePowerWeight_of_notMem (mt ofPrime_mem_frobeniusPrimePowerSet_iff.mp h𝔭)]
 
 variable (K L) in
-/-- Chebyshev's `ψ` restricted by powered Frobenius class: the inclusive sum of `log N(𝔭)` over
-`𝔭 ^ j` of norm at most `x` for which `(artinSymbol 𝔭) ^ j = C`. -/
+/-- Chebyshev's $`\psi` restricted by powered Frobenius class: the inclusive sum of
+$`\log N(\mathfrak{p})` over $`\mathfrak{p}^j` of norm at most {lean}`x` for which
+$`\operatorname{artinSymbol}(\mathfrak{p})^j = C`. -/
 noncomputable def frobeniusPsi (C : ConjClasses (L ≃ₐ[K] L)) (x : ℝ) : ℝ :=
   primePowerSummatory K (frobeniusPrimePowerWeight K L C) x
 
 variable (K L) in
-/-- Chebyshev's `ϑ` restricted to the primes whose unpowered Artin class is `C`. -/
+/-- Chebyshev's $`\vartheta` restricted to the primes whose unpowered Artin class is {lean}`C`. -/
 noncomputable def frobeniusTheta (C : ConjClasses (L ≃ₐ[K] L)) (x : ℝ) : ℝ :=
   primeTheta K (frobeniusPrimeSet K L C) x
 
 variable (K L) in
 open Classical in
-/-- The number of primes of `K` of norm at most `x` whose arithmetic Frobenius in `L/K`
-belongs to `C`. Only primes unramified in `L` are counted. -/
+/-- The number of primes of {lean}`K` of norm at most {lean}`x` whose arithmetic Frobenius in $`L/K`
+belongs to {lean}`C`. Only primes unramified in {lean}`L` are counted. -/
 noncomputable def frobeniusPrimeCount (C : ConjClasses (L ≃ₐ[K] L)) (x : ℝ) : ℕ :=
   ((primesLE K x).filter (· ∈ frobeniusPrimeSet K L C)).card
 
@@ -196,20 +208,20 @@ theorem frobeniusPrimeCount_eq_card (C : ConjClasses (L ≃ₐ[K] L)) (x : ℝ) 
     tauto
   rw [hset, Set.ncard_coe_finset]
 
-/-- `frobeniusPsi` as an explicit sum over the inclusive prime-power carrier. -/
+/-- {name}`frobeniusPsi` as an explicit sum over the inclusive prime-power carrier. -/
 theorem frobeniusPsi_apply (C : ConjClasses (L ≃ₐ[K] L)) (x : ℝ) :
     frobeniusPsi K L C x =
       ∑ A ∈ primePowersLE K x, frobeniusPrimePowerWeight K L C A := by
   rw [frobeniusPsi, primePowerSummatory_apply]
 
-/-- `frobeniusTheta` as an explicit sum over the inclusive prime carrier. -/
+/-- {name}`frobeniusTheta` as an explicit sum over the inclusive prime carrier. -/
 theorem frobeniusTheta_apply (C : ConjClasses (L ≃ₐ[K] L)) (x : ℝ) :
     frobeniusTheta K L C x =
       ∑ 𝔭 ∈ primesLE K x, (frobeniusPrimeSet K L C).indicator
         (fun v ↦ Real.log (Ideal.absNorm v.asIdeal : ℝ)) 𝔭 := by
   rw [frobeniusTheta, primeTheta_apply]
 
-/-- The Frobenius `ϑ` function is the generic logarithmically weighted prime count of its
+/-- The Frobenius $`\vartheta` function is the generic logarithmically weighted prime count of its
 Frobenius prime set. -/
 theorem frobeniusTheta_def (C : ConjClasses (L ≃ₐ[K] L)) (x : ℝ) :
     frobeniusTheta K L C x = primeTheta K (frobeniusPrimeSet K L C) x := by
@@ -222,22 +234,22 @@ theorem natCast_frobeniusPrimeCount (C : ConjClasses (L ≃ₐ[K] L)) (x : ℝ) 
   simpa only [frobeniusPrimeCount] using
     (primeCount_eq_card (frobeniusPrimeSet K L C) x).symm
 
-/-- The Frobenius `ψ` function is nonnegative. -/
+/-- The Frobenius $`\psi` function is nonnegative. -/
 theorem frobeniusPsi_nonneg (C : ConjClasses (L ≃ₐ[K] L)) (x : ℝ) :
     0 ≤ frobeniusPsi K L C x :=
   primePowerSummatory_nonneg K _ (frobeniusPrimePowerWeight_nonneg C) x
 
-/-- The Frobenius `ψ` function is monotone in its inclusive cutoff. -/
+/-- The Frobenius $`\psi` function is monotone in its inclusive cutoff. -/
 theorem frobeniusPsi_mono (C : ConjClasses (L ≃ₐ[K] L)) :
     Monotone (frobeniusPsi K L C) :=
   primePowerSummatory_mono K _ (frobeniusPrimePowerWeight_nonneg C)
 
-/-- The Frobenius `ϑ` function is nonnegative. -/
+/-- The Frobenius $`\vartheta` function is nonnegative. -/
 theorem frobeniusTheta_nonneg (C : ConjClasses (L ≃ₐ[K] L)) (x : ℝ) :
     0 ≤ frobeniusTheta K L C x :=
   primeTheta_nonneg (frobeniusPrimeSet K L C) x
 
-/-- The Frobenius `ϑ` function is monotone in its inclusive cutoff. -/
+/-- The Frobenius $`\vartheta` function is monotone in its inclusive cutoff. -/
 theorem frobeniusTheta_mono (C : ConjClasses (L ≃ₐ[K] L)) :
     Monotone (frobeniusTheta K L C) :=
   primeTheta_mono (frobeniusPrimeSet K L C)
@@ -275,8 +287,8 @@ theorem frobeniusVonMangoldtWeight_nonneg (C : ConjClasses (L ≃ₐ[K] L))
   · simp [frobeniusVonMangoldtWeight, hI]
 
 variable (K L) in
-/-- The Frobenius von Mangoldt coefficient at `n`: the sum of `log N(𝔭)` over prime powers
-`𝔭 ^ j` of absolute norm `n` whose `j`-th powered Artin class is `C`. -/
+/-- The Frobenius von Mangoldt coefficient at $`n`: the sum of $`\log N(\mathfrak{p})` over prime
+powers $`\mathfrak{p}^j` of absolute norm $`n` whose $`j`-th powered Artin class is {lean}`C`. -/
 noncomputable def frobeniusVonMangoldtCoeff (C : ConjClasses (L ≃ₐ[K] L)) :
     ArithmeticFunction ℝ where
   toFun n := ∑ I ∈ Ideal.absNormFiber (𝓞 K) n, frobeniusVonMangoldtWeight K L C I
@@ -299,12 +311,13 @@ theorem frobeniusVonMangoldtCoeff_nonneg (C : ConjClasses (L ≃ₐ[K] L)) (n : 
 -- `ConjClasses.mk_ne_mk_of_orderOf_ne` separates the two classes for *every* element of order
 -- four, its square having order two, and the cyclic group of order four realises such an element
 -- concretely.
-/-- **An exponent-two prime power whose Artin class has order four.** Let `A = 𝔭 ^ 2` be
-unramified with `artinSymbol 𝔭 = ConjClasses.mk g` for an element `g` of order four. Then `A` has
-positive weight, that weight is at most the Frobenius von Mangoldt coefficient of
-`ConjClasses.mk (g ^ 2)` at the absolute norm of `A`, the unpowered Artin class of `𝔭` differs
-from `ConjClasses.mk (g ^ 2)`, and `A` carries weight zero in the fibre of its own unpowered
-Artin class. -/
+/-- *An exponent-two prime power whose Artin class has order four.* Let $`A = \mathfrak{p}^2` be
+unramified with {lean}`artinSymbol (primePowerBase A).asIdeal hur = ConjClasses.mk g` for an
+element {lean}`g` of order four. Then
+{lean}`A` has positive weight, that weight is at most the Frobenius von Mangoldt coefficient of
+{lean}`ConjClasses.mk (g ^ 2)` at the absolute norm of {lean}`A`, the unpowered Artin class of
+$`\mathfrak{p}` differs from {lean}`ConjClasses.mk (g ^ 2)`, and {lean}`A` carries weight zero in
+the fibre of its own unpowered Artin class. -/
 private theorem primePowerWeight_le_frobeniusVonMangoldtCoeff_of_artinSymbol_order_four
     {A : IdealPrimePower K}
     (hur : ∀ (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver (primePowerBase A).asIdeal],
@@ -351,14 +364,15 @@ theorem frobeniusVonMangoldtCoeff_eq_zero_of_not_isPrimePow
   rw [← Ideal.mem_absNormFiber.mp hI]
   exact isPrimePow_absNorm ⟨I, h⟩
 
-/-- The Frobenius von Mangoldt coefficient vanishes at `1`. -/
+/-- The Frobenius von Mangoldt coefficient vanishes at $`1`. -/
 @[simp]
 theorem frobeniusVonMangoldtCoeff_apply_one (C : ConjClasses (L ≃ₐ[K] L)) :
     frobeniusVonMangoldtCoeff K L C 1 = 0 :=
   frobeniusVonMangoldtCoeff_eq_zero_of_not_isPrimePow C not_isPrimePow_one
 
-/-- Over `ℚ`, the Frobenius von Mangoldt coefficient at `p ^ (k + 1)`, for `p` the rational prime
-below `𝔭`, is the powered Frobenius weight of `𝔭 ^ (k + 1)`, the only ideal of that norm. -/
+/-- Over $`\mathbb{Q}`, the Frobenius von Mangoldt coefficient at $`p^{k + 1}`, for $`p` the
+rational prime below {lean}`𝔭`, is the powered Frobenius weight of $`\mathfrak{p}^{k + 1}`, the only
+ideal of that norm. -/
 @[simp]
 theorem frobeniusVonMangoldtCoeff_rat_natGenerator_pow {L : Type*} [Field L] [NumberField L]
     [IsGalois ℚ L] (C : ConjClasses (L ≃ₐ[ℚ] L)) (𝔭 : HeightOneSpectrum (𝓞 ℚ)) (k : ℕ) :
@@ -368,7 +382,7 @@ theorem frobeniusVonMangoldtCoeff_rat_natGenerator_pow {L : Type*} [Field L] [Nu
     ← HeightOneSpectrum.coe_idealPrimePowerOf, absNormFiber_rat_absNorm, Finset.sum_singleton,
     frobeniusVonMangoldtWeight_idealPrimePower]
 
-/-- Frobenius `ψ` is the inclusive partial sum of the Frobenius von Mangoldt coefficients. -/
+/-- Frobenius $`\psi` is the inclusive partial sum of the Frobenius von Mangoldt coefficients. -/
 theorem frobeniusPsi_eq_sum_range (C : ConjClasses (L ≃ₐ[K] L)) (x : ℝ) :
     frobeniusPsi K L C x =
       ∑ n ∈ Finset.range (⌊x⌋₊ + 1), frobeniusVonMangoldtCoeff K L C n := by
@@ -379,7 +393,7 @@ theorem frobeniusPsi_eq_sum_range (C : ConjClasses (L ≃ₐ[K] L)) (x : ℝ) :
     idealSummatory_eq_sum_range_absNormFiber]
   exact Finset.sum_congr rfl fun n _ ↦ (frobeniusVonMangoldtCoeff_apply C n).symm
 
-/-- Frobenius `ψ` is the sum of its von Mangoldt coefficients indexed from `1`. -/
+/-- Frobenius $`\psi` is the sum of its von Mangoldt coefficients indexed from $`1`. -/
 theorem frobeniusPsi_eq_sum_Icc (C : ConjClasses (L ≃ₐ[K] L)) (x : ℝ) :
     frobeniusPsi K L C x =
       ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, frobeniusVonMangoldtCoeff K L C n := by
@@ -388,8 +402,8 @@ theorem frobeniusPsi_eq_sum_Icc (C : ConjClasses (L ≃ₐ[K] L)) (x : ℝ) :
     frobeniusVonMangoldtCoeff_eq_zero_of_not_isPrimePow _ not_isPrimePow_zero, zero_add]
   simp only [zero_add]
 
-/-- The gap between the Frobenius `ψ` and `ϑ` functions is exactly the sum of the higher
-prime-power weight over the `C`-fibre. -/
+/-- The gap between the Frobenius $`\psi` and $`\vartheta` functions is exactly the sum of the
+higher prime-power weight over the {lean}`C`-fibre. -/
 theorem frobeniusPsi_sub_frobeniusTheta_eq_primePowerSummatory (C : ConjClasses (L ≃ₐ[K] L))
     (x : ℝ) :
     frobeniusPsi K L C x - frobeniusTheta K L C x =
@@ -401,15 +415,15 @@ theorem frobeniusPsi_sub_frobeniusTheta_eq_primePowerSummatory (C : ConjClasses 
   exact primePowerSummatory_indicator_sub_primeTheta _ _
     (fun 𝔭 ↦ ofPrime_mem_frobeniusPrimePowerSet_iff) x
 
-/-- The higher prime powers make a nonnegative contribution to Frobenius `ψ`. -/
+/-- The higher prime powers make a nonnegative contribution to Frobenius $`\psi`. -/
 theorem frobeniusTheta_le_frobeniusPsi (C : ConjClasses (L ≃ₐ[K] L)) (x : ℝ) :
     frobeniusTheta K L C x ≤ frobeniusPsi K L C x := by
   rw [← sub_nonneg, frobeniusPsi_sub_frobeniusTheta_eq_primePowerSummatory]
   exact primePowerSummatory_nonneg K _
     (fun A ↦ Set.indicator_nonneg (fun A _ ↦ higherPrimePowerWeight_nonneg A) A) x
 
-/-- **The Frobenius higher-prime-power tail is bounded by the unrestricted one.** The gap
-between Frobenius `ψ` and `ϑ` is at most the corresponding gap for all primes. -/
+/-- *The Frobenius higher-prime-power tail is bounded by the unrestricted one.* The gap
+between Frobenius $`\psi` and $`\vartheta` is at most the corresponding gap for all primes. -/
 theorem frobeniusPsi_sub_frobeniusTheta_le (C : ConjClasses (L ≃ₐ[K] L)) (x : ℝ) :
     frobeniusPsi K L C x - frobeniusTheta K L C x ≤
       primePsi K (Set.univ : Set (HeightOneSpectrum (𝓞 K))) x -
@@ -423,7 +437,7 @@ theorem frobeniusPsi_sub_frobeniusTheta_le (C : ConjClasses (L ≃ₐ[K] L)) (x 
   rw [huniv]
   exact Set.indicator_apply_le' (fun _ ↦ le_rfl) fun _ ↦ higherPrimePowerWeight_nonneg A
 
-/-- The higher-prime-power contribution to Frobenius `ψ` is `o(x)`. -/
+/-- The higher-prime-power contribution to Frobenius $`\psi` is $`o(x)`. -/
 theorem frobeniusPsi_sub_frobeniusTheta_isLittleO (C : ConjClasses (L ≃ₐ[K] L)) :
     (fun x ↦ frobeniusPsi K L C x - frobeniusTheta K L C x) =o[atTop]
       fun x : ℝ ↦ x := by

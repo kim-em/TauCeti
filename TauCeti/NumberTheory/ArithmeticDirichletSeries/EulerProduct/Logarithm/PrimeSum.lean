@@ -13,36 +13,42 @@ import TauCeti.Analysis.SpecialFunctions.Log.NegLogOneSub
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Convergence
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Estimates
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.ResidueDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prime sums of a bounded multiplicative weight
 
-For a completely multiplicative ideal weight `w` of a number field `K`, this file names two
-Dirichlet series over the height-one primes `𝔭` of `𝓞 K`:
+For a completely multiplicative ideal weight $`w` of a number field $`K`, this file names two
+Dirichlet series over the height-one primes $`\mathfrak{p}` of $`\mathcal{O} K`:
 
-* the prime sum `∑_𝔭 w(𝔭) N(𝔭)⁻ˢ`, `TauCeti.MultiplicativeIdealWeight.primeSum`;
-* the prime-power sum `∑_{𝔭, e} (w(𝔭) N(𝔭)⁻ˢ) ^ (e + 1) / (e + 1)`,
-  `TauCeti.MultiplicativeIdealWeight.primePowSum`, which on `Re s > 1` is a logarithm of the
-  `L`-series of `w`.
+* the prime sum $`\sum_{\mathfrak{p}} w(\mathfrak{p}) N(\mathfrak{p})^{-s}`,
+  {forward}`TauCeti.MultiplicativeIdealWeight.primeSum`;
+* the prime-power sum
+  $`\sum_{\mathfrak{p}, e} (w(\mathfrak{p}) N(\mathfrak{p})^{-s})^{e + 1} / (e + 1)`,
+  {forward}`TauCeti.MultiplicativeIdealWeight.primePowSum`, which on $`\operatorname{Re} s > 1` is a
+  logarithm of the $`L`-series of $`w`.
 
-For a weight bounded by `1`, the two differ by at most `2 [K : ℚ]` on real `s > 1`. If moreover
-the `L`-series agrees on `Re s > 1` with a function analytic and nonzero at `s = 1`, the
-prime-power sum is a primitive of its logarithmic derivative, which is continuous at `1`; so both
-sums stay bounded as `s → 1⁺`.
+For a weight bounded by $`1`, the two differ by at most $`2 [K : \mathbb{Q}]` on real $`s > 1`. If
+moreover the $`L`-series agrees on $`\operatorname{Re} s > 1` with a function analytic and nonzero
+at $`s = 1`, the prime-power sum is a primitive of its logarithmic derivative, which is continuous
+at $`1`; so both sums stay bounded as $`s \to 1^+`.
 
 ## Main results
 
-* `TauCeti.MultiplicativeIdealWeight.norm_primePowSum_sub_primeSum_le`: for real `t > 1`, the
-  prime-power sum differs from the prime sum by at most `2 [K : ℚ]`.
-* `TauCeti.MultiplicativeIdealWeight.hasDerivAt_primePowSum`: on `Re z > 1` the prime-power sum
-  differentiates to the logarithmic derivative of any function agreeing there with the `L`-series.
-* `TauCeti.MultiplicativeIdealWeight.exists_norm_primePowSum_le` and
-  `TauCeti.MultiplicativeIdealWeight.exists_norm_primeSum_le`: if the `L`-series continues to a
-  function analytic and nonzero at `1`, both sums are bounded as `t → 1⁺`.
+* {forward}`TauCeti.MultiplicativeIdealWeight.norm_primePowSum_sub_primeSum_le`: for real $`t > 1`,
+  the prime-power sum differs from the prime sum by at most $`2 [K : \mathbb{Q}]`.
+* {forward}`TauCeti.MultiplicativeIdealWeight.hasDerivAt_primePowSum`: on $`\operatorname{Re} z > 1`
+  the prime-power sum differentiates to the logarithmic derivative of any function agreeing there
+  with the $`L`-series.
+* {forward}`TauCeti.MultiplicativeIdealWeight.exists_norm_primePowSum_le` and
+  {forward}`TauCeti.MultiplicativeIdealWeight.exists_norm_primeSum_le`: if the $`L`-series continues
+  to a function analytic and nonzero at $`1`, both sums are bounded as $`t \to 1^+`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §13.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §13.
 -/
 
 public section
@@ -56,25 +62,27 @@ open IdealArithmeticFunction
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The prime sum `∑_𝔭 w(𝔭) N(𝔭)⁻ˢ` of a multiplicative ideal weight, over the height-one primes
-of `𝓞 K`. -/
+/-- The prime sum $`\sum_{\mathfrak{p}} w(\mathfrak{p}) N(\mathfrak{p})^{-s}` of a multiplicative
+ideal weight, over the height-one primes of {lean}`𝓞 K`. -/
 noncomputable def primeSum (w : MultiplicativeIdealWeight K) (s : ℂ) : ℂ :=
   ∑' P : HeightOneSpectrum (𝓞 K), w P.asIdeal / (Ideal.absNorm P.asIdeal : ℂ) ^ s
 
-/-- The prime-power sum `∑_{𝔭, e} (w(𝔭) N(𝔭)⁻ˢ) ^ (e + 1) / (e + 1)` of a multiplicative ideal
-weight: the expansion of `∑_𝔭 -log (1 - w(𝔭) N(𝔭)⁻ˢ)` over the height-one primes of `𝓞 K`
-and the exponents. -/
+/-- The prime-power sum
+$`\sum_{\mathfrak{p}, e} (w(\mathfrak{p}) N(\mathfrak{p})^{-s})^{e + 1} / (e + 1)` of a
+multiplicative ideal weight: the expansion of
+$`\sum_{\mathfrak{p}} -\log (1 - w(\mathfrak{p}) N(\mathfrak{p})^{-s})` over the height-one primes
+of {lean}`𝓞 K` and the exponents. -/
 noncomputable def primePowSum (w : MultiplicativeIdealWeight K) (s : ℂ) : ℂ :=
   ∑' pe : HeightOneSpectrum (𝓞 K) × ℕ,
     (w pe.1.asIdeal / (Ideal.absNorm pe.1.asIdeal : ℂ) ^ s) ^ (pe.2 + 1) / ((pe.2 : ℂ) + 1)
 
-/-- The defining sum of `TauCeti.MultiplicativeIdealWeight.primeSum`. -/
+/-- The defining sum of {name}`TauCeti.MultiplicativeIdealWeight.primeSum`. -/
 theorem primeSum_def (w : MultiplicativeIdealWeight K) (s : ℂ) :
     w.primeSum s =
       ∑' P : HeightOneSpectrum (𝓞 K), w P.asIdeal / (Ideal.absNorm P.asIdeal : ℂ) ^ s :=
   (rfl)
 
-/-- The defining sum of `TauCeti.MultiplicativeIdealWeight.primePowSum`. -/
+/-- The defining sum of {name}`TauCeti.MultiplicativeIdealWeight.primePowSum`. -/
 theorem primePowSum_def (w : MultiplicativeIdealWeight K) (s : ℂ) :
     w.primePowSum s = ∑' pe : HeightOneSpectrum (𝓞 K) × ℕ,
       (w pe.1.asIdeal / (Ideal.absNorm pe.1.asIdeal : ℂ) ^ s) ^ (pe.2 + 1) / ((pe.2 : ℂ) + 1) :=
@@ -82,13 +90,13 @@ theorem primePowSum_def (w : MultiplicativeIdealWeight K) (s : ℂ) :
 
 variable {w : MultiplicativeIdealWeight K}
 
-/-- A weight bounded by `1` gives an ideal arithmetic function bounded by `1`. -/
+/-- A weight bounded by $`1` gives an ideal arithmetic function bounded by $`1`. -/
 theorem norm_toIdealArithmeticFunction_le_one (hw : ∀ I : Ideal (𝓞 K), ‖w I‖ ≤ 1)
     (I : (Ideal (𝓞 K))⁰) : ‖w.toIdealArithmeticFunction I‖ ≤ 1 := by
   simpa using hw I
 
-/-- For a weight bounded by `1` and real `t ≥ 1`, the local ratio `w(𝔭) N(𝔭)⁻ᵗ` has norm at most
-`N(𝔭)⁻¹`. -/
+/-- For a weight bounded by $`1` and real $`t \ge 1`, the local ratio
+$`w(\mathfrak{p}) N(\mathfrak{p})^{-t}` has norm at most $`N(\mathfrak{p})^{-1}`. -/
 theorem norm_div_absNorm_cpow_le (hw : ∀ I : Ideal (𝓞 K), ‖w I‖ ≤ 1)
     (P : HeightOneSpectrum (𝓞 K)) {t : ℝ} (ht : 1 ≤ t) :
     ‖w P.asIdeal / (Ideal.absNorm P.asIdeal : ℂ) ^ (t : ℂ)‖ ≤ (Ideal.absNorm P.asIdeal : ℝ)⁻¹ := by
@@ -101,8 +109,8 @@ theorem norm_div_absNorm_cpow_le (hw : ∀ I : Ideal (𝓞 K), ‖w I‖ ≤ 1)
         exact hw _
     _ = (Ideal.absNorm P.asIdeal : ℝ)⁻¹ := by rw [Real.rpow_one, one_div]
 
-/-- **The prime-power tail is bounded.** For a weight bounded by `1` and real `t > 1`, the
-prime-power sum differs from the prime sum by at most `2 [K : ℚ]`. -/
+/-- *The prime-power tail is bounded.* For a weight bounded by $`1` and real $`t > 1`, the
+prime-power sum differs from the prime sum by at most $`2 [K : \mathbb{Q}]`. -/
 theorem norm_primePowSum_sub_primeSum_le (hw : ∀ I : Ideal (𝓞 K), ‖w I‖ ≤ 1) {t : ℝ}
     (ht : 1 < t) : ‖w.primePowSum t - w.primeSum t‖ ≤ 2 * Module.finrank ℚ K := by
   have hs := summable_idealTerm_of_bounded_of_one_lt_re (norm_toIdealArithmeticFunction_le_one hw)
@@ -121,9 +129,9 @@ theorem norm_primePowSum_sub_primeSum_le (hw : ∀ I : Ideal (𝓞 K), ‖w I‖
   · rw [Real.rpow_neg (by positivity), Real.rpow_two, ← inv_pow]
     gcongr
 
-/-- **The prime-power sum is a logarithm of the `L`-series.** For a weight bounded by `1`, on
-`Re z > 1` the prime-power sum differentiates to the logarithmic derivative of any function `C`
-agreeing there with the `L`-series of `w`. -/
+/-- *The prime-power sum is a logarithm of the $`L`-series.* For a weight bounded by $`1`, on
+$`\operatorname{Re} z > 1` the prime-power sum differentiates to the logarithmic derivative of any
+function {lean}`C` agreeing there with the $`L`-series of {lean}`w`. -/
 theorem hasDerivAt_primePowSum (hw : ∀ I : Ideal (𝓞 K), ‖w I‖ ≤ 1) {C : ℂ → ℂ}
     (hCL : ∀ z : ℂ, 1 < z.re → C z = LSeries (normCoeff K w.toIdealArithmeticFunction) z) {z : ℂ}
     (hz : 1 < z.re) : HasDerivAt w.primePowSum (logDeriv C z) z := by
@@ -135,9 +143,9 @@ theorem hasDerivAt_primePowSum (hw : ∀ I : Ideal (𝓞 K), ‖w I‖ ≤ 1) {C
     w.logDeriv_LSeries_eq_tsum_prime_pow habs]
   exact w.hasDerivAt_tsum_prime_pow habs
 
-/-- **A logarithm of a continued `L`-series stays bounded.** If the `L`-series of a weight bounded
-by `1` agrees on `Re s > 1` with a function analytic and nonzero at `s = 1`, then its prime-power
-sum is bounded as `t → 1⁺`. -/
+/-- *A logarithm of a continued $`L`-series stays bounded.* If the $`L`-series of a weight bounded
+by $`1` agrees on $`\operatorname{Re} s > 1` with a function analytic and nonzero at $`s = 1`, then
+its prime-power sum is bounded as $`t \to 1^+`. -/
 theorem exists_norm_primePowSum_le (hw : ∀ I : Ideal (𝓞 K), ‖w I‖ ≤ 1) {C : ℂ → ℂ}
     (hC : AnalyticAt ℂ C 1) (hC1 : C 1 ≠ 0)
     (hCL : ∀ z : ℂ, 1 < z.re → C z = LSeries (normCoeff K w.toIdealArithmeticFunction) z) :
@@ -151,9 +159,9 @@ theorem exists_norm_primePowSum_le (hw : ∀ I : Ideal (𝓞 K), ‖w I‖ ≤ 1
     ((hlog.comp Complex.continuous_ofReal.continuousAt).continuousWithinAt.norm.eventually_le_const
       (lt_add_one _))
 
-/-- **The prime sum of a continued `L`-series stays bounded.** If the `L`-series of a weight
-bounded by `1` agrees on `Re s > 1` with a function analytic and nonzero at `s = 1`, then its prime
-sum is bounded as `t → 1⁺`. -/
+/-- *The prime sum of a continued $`L`-series stays bounded.* If the $`L`-series of a weight bounded
+by $`1` agrees on $`\operatorname{Re} s > 1` with a function analytic and nonzero at $`s = 1`, then
+its prime sum is bounded as $`t \to 1^+`. -/
 theorem exists_norm_primeSum_le (hw : ∀ I : Ideal (𝓞 K), ‖w I‖ ≤ 1) {C : ℂ → ℂ}
     (hC : AnalyticAt ℂ C 1) (hC1 : C 1 ≠ 0)
     (hCL : ∀ z : ℂ, 1 < z.re → C z = LSeries (normCoeff K w.toIdealArithmeticFunction) z) :

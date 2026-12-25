@@ -9,70 +9,87 @@ public import TauCeti.Algebra.Ring.Hom
 public import TauCeti.Analysis.Fredholm.Compression
 public import TauCeti.NoncommutativeGeometry.FredholmModule.Basic
 public import TauCeti.RingTheory.Idempotents.SquareRootOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index pairing of Fredholm modules with idempotents and invertibles
 
-A Fredholm module over `A` pairs with the K-theory of `A` through Fredholm indices of
-compressions of its operator `F`. This file constructs both pairings at the level of
-representatives, that is of idempotents and invertible elements of `A`.
+A Fredholm module over $`A` pairs with the K-theory of $`A` through Fredholm indices of
+compressions of its operator $`F`. This file constructs both pairings at the level of
+representatives, that is of idempotents and invertible elements of $`A`.
 
-**Even pairing.** Let `M` be an even Fredholm module with representation `π`, operator `F` and
-grading `γ`, and let `H⁺` and `H⁻` be the `±1`-eigenspaces of `γ`, the ranges of the
-projections `(1 ± γ) / 2` (`TauCeti.halfOneAdd ℂ (±γ)`). For an idempotent `e` of `A`
-the operator `π(e)` commutes with `γ`, and `F` exchanges `H⁺` and `H⁻`, so the compression
-`π(e) F π(e)` maps `π(e) H⁺` to `π(e) H⁻` (`EvenFredholmModule.indexCompression`). The idempotent
-`e` need not be self-adjoint, so `π(e) H⁺` is the range of an idempotent that need not be an
-orthogonal projection. This compression is Fredholm: the compression of `F` from `π(e) H⁻` back to
-`π(e) H⁺` inverts it modulo the compact operators `π(e) F [π(e), F] π(e)` and
-`π(e) (F² - 1) π(e)`. No normalization `F² = 1` is needed. The **index pairing**
-`EvenFredholmModule.indexPairing M e` is its Fredholm index. It vanishes at `e = 0`, is invariant
-under unitary equivalence and under the relatively compact perturbations of `F` of
-`EvenFredholmModule.perturb`, and on a finite-dimensional Hilbert space it is
-`dim π(e) H⁺ - dim π(e) H⁻`.
+*Even pairing.* Let $`M` be an even Fredholm module with representation $`\pi`, operator $`F` and
+grading $`\gamma`, and let $`H^+` and $`H^-` be the $`\pm1`-eigenspaces of $`\gamma`, the ranges of
+the projections $`(1 \pm \gamma) / 2` ($`\operatorname{halfOneAdd}_{\mathbb{C}}(\pm\gamma)`). For an
+idempotent $`e` of $`A` the operator $`\pi(e)` commutes with $`\gamma`, and $`F` exchanges $`H^+`
+and $`H^-`, so the compression $`\pi(e) F \pi(e)` maps $`\pi(e) H^+` to $`\pi(e) H^-`
+({forward (full := TauCeti.EvenFredholmModule.indexCompression)}`EvenFredholmModule.indexCompression`).
+The idempotent $`e` need not be self-adjoint, so $`\pi(e) H^+` is the range of an idempotent that
+need not be an orthogonal projection. This compression is Fredholm: the compression of $`F` from
+$`\pi(e) H^-` back to $`\pi(e) H^+` inverts it modulo the compact operators
+$`\pi(e) F [\pi(e), F] \pi(e)` and $`\pi(e) (F^2 - 1) \pi(e)`. No normalization $`F^2 = 1` is
+needed. The *index pairing* {forward}`TauCeti.EvenFredholmModule.indexPairing` of $`M` and $`e` is
+its Fredholm index. It vanishes at $`e = 0`, is invariant under unitary equivalence and under the
+relatively compact perturbations of $`F` of
+{name (full := TauCeti.EvenFredholmModule.perturb)}`EvenFredholmModule.perturb`, and on a
+finite-dimensional Hilbert space it is $`\dim \pi(e) H^+ - \dim \pi(e) H^-`.
 
-**Odd pairing.** Let `M` be a Fredholm module over a unital algebra `A` whose operator satisfies
-`F² = 1`, so that `P = (1 + F) / 2` (`TauCeti.halfOneAdd ℂ F`) is the projection onto the
-`+1`-eigenspace of `F`. The representation may be nonunital; an element `a` acts through
-`π(a) + 1 - π(1)`, which is multiplicative and unital (`FredholmModule.unitizedRep`, the
-unitization `MulHom.unitize` of `π`), so an
-invertible `u` of `A` acts by an invertible operator commuting with `P` modulo compact operators.
-Its compression `P (π(u) + 1 - π(1)) P` to the range of `P` (`FredholmModule.oddIndexCompression`)
-is therefore Fredholm, and the **odd index pairing** `FredholmModule.oddIndexPairing M u` is its
-index. It is a homomorphism from the group of units of `A` to `ℤ`
-(`FredholmModule.oddIndexPairing_mul`), and it is invariant under unitary equivalence.
+*Odd pairing.* Let $`M` be a Fredholm module over a unital algebra $`A` whose operator satisfies
+$`F^2 = 1`, so that $`P = (1 + F) / 2` ({name}`TauCeti.halfOneAdd` {lean}`ℂ` applied to $`F`) is the
+projection onto the $`+1`-eigenspace of $`F`. The representation may be nonunital; an element $`a`
+acts through $`\pi(a) + 1 - \pi(1)`, which is multiplicative and unital
+({forward (full := TauCeti.FredholmModule.unitizedRep)}`FredholmModule.unitizedRep`, the unitization
+{name}`MulHom.unitize` of $`\pi`), so an invertible $`u` of $`A` acts by an invertible operator
+commuting with $`P` modulo compact operators. Its compression $`P (\pi(u) + 1 - \pi(1)) P` to the
+range of $`P`
+({forward (full := TauCeti.FredholmModule.oddIndexCompression)}`FredholmModule.oddIndexCompression`)
+is therefore Fredholm, and the *odd index pairing* {forward}`TauCeti.FredholmModule.oddIndexPairing`
+of $`M` and $`u` is its index. It is a homomorphism from the group of units of $`A` to $`\mathbb{Z}`
+({forward (full := TauCeti.FredholmModule.oddIndexPairing_mul)}`FredholmModule.oddIndexPairing_mul`),
+and it is invariant under unitary equivalence.
 
 These pairings are the analytic side of the index theorem for the Chern character of a finitely
 summable Fredholm module, which identifies them with the cyclic pairings
-`TauCeti.cyclicCohomology.evenPairing` and `TauCeti.cyclicCohomology.oddPairing`.
+{name (scope := "TauCeti.RingTheory.CyclicCohomology.EvenPairing.Basic")}`TauCeti.cyclicCohomology.evenPairing`
+and
+{name (scope := "TauCeti.RingTheory.CyclicCohomology.OddPairing.Basic")}`TauCeti.cyclicCohomology.oddPairing`.
 
 ## Main definitions
 
-* `TauCeti.EvenFredholmModule.indexCompression`, `TauCeti.EvenFredholmModule.indexPairing`: the
-  compression `π(e) F π(e) : π(e) H⁺ → π(e) H⁻` and its index.
-* `TauCeti.FredholmModule.unitizedRep`: the unital multiplicative map `a ↦ π(a) + 1 - π(1)`.
-* `TauCeti.FredholmModule.oddIndexCompression`, `TauCeti.FredholmModule.oddIndexPairing`: the
-  compression `P (π(u) + 1 - π(1)) P` and its index.
+* {forward}`TauCeti.EvenFredholmModule.indexCompression`,
+  {forward}`TauCeti.EvenFredholmModule.indexPairing`: the compression
+  $`\pi(e) F \pi(e) : \pi(e) H^+ \to \pi(e) H^-` and its index.
+* {forward}`TauCeti.FredholmModule.unitizedRep`: the unital multiplicative map
+  $`a \mapsto \pi(a) + 1 - \pi(1)`.
+* {forward}`TauCeti.FredholmModule.oddIndexCompression`,
+  {forward}`TauCeti.FredholmModule.oddIndexPairing`: the compression $`P (\pi(u) + 1 - \pi(1)) P`
+  and its index.
 
 ## Main results
 
-* `TauCeti.EvenFredholmModule.operator_mul_halfOneAdd_grading`: `F` maps `H⁺` to `H⁻`.
-* `TauCeti.EvenFredholmModule.isFredholm_indexCompression`: the even compression is Fredholm.
-* `TauCeti.EvenFredholmModule.indexPairing_perturb`, `TauCeti.EvenFredholmModule.indexPairing_conj`:
-  invariance of the even pairing under relatively compact perturbations and unitary equivalence.
-* `TauCeti.EvenFredholmModule.indexPairing_eq_finrank_sub`: the even pairing in finite dimension.
-* `TauCeti.FredholmModule.isFredholm_oddIndexCompression`: the odd compression is Fredholm.
-* `TauCeti.FredholmModule.oddIndexPairing_mul`, `TauCeti.FredholmModule.oddIndexPairing_one`,
-  `TauCeti.FredholmModule.oddIndexPairing_inv`: the odd pairing is a group homomorphism.
-* `TauCeti.FredholmModule.oddIndexPairing_conj`: invariance of the odd pairing under unitary
-  equivalence.
+* {forward}`TauCeti.EvenFredholmModule.operator_mul_halfOneAdd_grading`: $`F` maps $`H^+` to $`H^-`.
+* {forward}`TauCeti.EvenFredholmModule.isFredholm_indexCompression`: the even compression is
+  Fredholm.
+* {forward}`TauCeti.EvenFredholmModule.indexPairing_perturb`,
+  {forward}`TauCeti.EvenFredholmModule.indexPairing_conj`: invariance of the even pairing under
+  relatively compact perturbations and unitary equivalence.
+* {forward}`TauCeti.EvenFredholmModule.indexPairing_eq_finrank_sub`: the even pairing in finite
+  dimension.
+* {forward}`TauCeti.FredholmModule.isFredholm_oddIndexCompression`: the odd compression is Fredholm.
+* {forward}`TauCeti.FredholmModule.oddIndexPairing_mul`,
+  {forward}`TauCeti.FredholmModule.oddIndexPairing_one`,
+  {forward}`TauCeti.FredholmModule.oddIndexPairing_inv`: the odd pairing is a group homomorphism.
+* {forward}`TauCeti.FredholmModule.oddIndexPairing_conj`: invariance of the odd pairing under
+  unitary equivalence.
 
 ## References
 
-* A. Connes, *Non-commutative differential geometry*, Publ. Math. IHÉS 62 (1985), Part I,
+* A. Connes, _Non-commutative differential geometry_, Publ. Math. IHÉS 62 (1985), Part I,
   Appendix 2, Proposition 5.
-* A. Connes, *Noncommutative Geometry*, Academic Press (1994), Chapter IV, §1, Proposition 4.
-* N. Higson, J. Roe, *Analytic K-Homology*, Oxford Mathematical Monographs (2000), §8.7.
+* A. Connes, _Noncommutative Geometry_, Academic Press (1994), Chapter IV, §1, Proposition 4.
+* N. Higson, J. Roe, _Analytic K-Homology_, Oxford Mathematical Monographs (2000), §8.7.
 -/
 
 public section
@@ -87,7 +104,8 @@ variable {A H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Complet
 
 /-! ### Compactness of the defect of a compressed Fredholm operator -/
 
-/-- For an idempotent `E` of a ring, `E F E F E - E` is `E F (E F - F E) E + E (F² - 1) E`. -/
+/-- For an idempotent {lean}`E` of a ring, {lean}`E * F * E * F * E - E` is
+$`E F (E F - F E) E + E (F^2 - 1) E`. -/
 private theorem mul_operator_mul_sq_sub_eq {R : Type*} [Ring R] {E F : R}
     (hE : IsIdempotentElem E) :
     E * F * E * F * E - E = E * F * (E * F - F * E) * E + E * ((F * F - 1) * E) := by
@@ -99,12 +117,12 @@ namespace FredholmModule
 
 variable [NonUnitalNonAssocSemiring A] [Module ℂ A] [Star A] (M : FredholmModule A H)
 
-/-- The commutator `[π(a), F]` is compact. -/
+/-- The commutator $`[\pi(a), F]` is compact. -/
 private theorem isCompactOperator_rep_mul_operator_sub (a : A) :
     IsCompactOperator (M.rep a * M.operator - M.operator * M.rep a) :=
   isCompactOperator_sub_comm.1 (M.isCompactOperator_commutator a)
 
-/-- The commutator of `(1 + F) / 2` with `π(a)` is half that of `F`, hence compact. -/
+/-- The commutator of $`(1 + F) / 2` with $`\pi(a)` is half that of $`F`, hence compact. -/
 theorem isCompactOperator_halfOneAdd_operator_commutator (a : A) :
     IsCompactOperator (halfOneAdd ℂ M.operator * M.rep a - M.rep a * halfOneAdd ℂ M.operator) := by
   have h : halfOneAdd ℂ M.operator * M.rep a - M.rep a * halfOneAdd ℂ M.operator =
@@ -114,7 +132,7 @@ theorem isCompactOperator_halfOneAdd_operator_commutator (a : A) :
   rw [h]
   exact (M.isCompactOperator_commutator a).smul _
 
-/-- For an idempotent `e`, the operator `π(e) F π(e)` squares to `π(e)` modulo compact
+/-- For an idempotent {lean}`e`, the operator $`\pi(e) F \pi(e)` squares to $`\pi(e)` modulo compact
 operators. -/
 private theorem isCompactOperator_rep_mul_operator_mul_rep_mul_operator_mul_rep_sub {e : A}
     (he : IsIdempotentElem e) :
@@ -127,9 +145,9 @@ end FredholmModule
 
 /-! ### The even index pairing -/
 
-/-- For idempotents `E P` and `E Q`, where `P` commutes with `E` and `F` carries the range of `P`
-to that of `Q`, the defect of the compressed operator `(E P) F (E Q) F (E P) - E P` is
-`P (E F E F E - E) P`. -/
+/-- For idempotents {lean}`E * P` and {lean}`E * Q`, where {lean}`P` commutes with {lean}`E` and
+{lean}`F` carries the range of {lean}`P` to that of {lean}`Q`, the defect of the compressed operator
+{lean}`E * P * F * (E * Q) * F * (E * P) - E * P` is {lean}`P * (E * F * E * F * E - E) * P`. -/
 private theorem mul_mul_mul_mul_mul_sub_eq {R : Type*} [Ring R] {E F P Q : R}
     (hP : IsIdempotentElem P) (hEP : Commute E P) (hQF : Q * F = F * P) :
     E * P * F * (E * Q) * F * (E * P) - E * P = P * (E * F * E * F * E - E) * P := by
@@ -147,54 +165,54 @@ namespace EvenFredholmModule
 
 variable [NonUnitalNonAssocSemiring A] [Module ℂ A] [Star A] (M : EvenFredholmModule A H)
 
-/-- `F` anticommutes with the grading, so it exchanges the projections `(1 ± γ) / 2`:
-`F (1 + γ) / 2 = (1 - γ) / 2 F`. -/
+/-- $`F` anticommutes with the grading, so it exchanges the projections $`(1 \pm \gamma) / 2`:
+$`F (1 + \gamma) / 2 = (1 - \gamma) / 2 F`. -/
 theorem operator_mul_halfOneAdd_grading :
     M.operator * halfOneAdd ℂ M.grading = halfOneAdd ℂ (-M.grading) * M.operator :=
   mul_halfOneAdd_eq_halfOneAdd_neg_mul ℂ M.grading_mul_operator
 
-/-- `F (1 - γ) / 2 = (1 + γ) / 2 F`. -/
+/-- $`F (1 - \gamma) / 2 = (1 + \gamma) / 2 F`. -/
 theorem operator_mul_halfOneAdd_neg_grading :
     M.operator * halfOneAdd ℂ (-M.grading) = halfOneAdd ℂ M.grading * M.operator := by
   simpa only [neg_neg] using mul_halfOneAdd_eq_halfOneAdd_neg_mul ℂ
     (by rw [neg_mul, mul_neg, M.grading_mul_operator] : -M.grading * M.operator =
       -(M.operator * -M.grading))
 
-/-- For an idempotent `e` and a square root of one `ω` commuting with `π(e)`, the operator
-`π(e) (1 + ω) / 2` is idempotent. -/
+/-- For an idempotent {lean}`e` and a square root of one {lean}`ω` commuting with $`\pi(e)`, the
+operator $`\pi(e) (1 + \omega) / 2` is idempotent. -/
 private theorem isIdempotentElem_rep_mul_halfOneAdd {e : A} (he : IsIdempotentElem e)
     {ω : H →L[ℂ] H} (hω : ω * ω = 1) (hc : Commute ω (M.rep e)) :
     IsIdempotentElem (M.rep e * halfOneAdd ℂ ω) :=
   (he.map M.rep).mul_of_commute (commute_halfOneAdd ℂ hc).symm (isIdempotentElem_halfOneAdd ℂ hω)
 
-/-- The idempotent `π(e) (1 + γ) / 2`, whose range is `π(e) H⁺`. -/
+/-- The idempotent $`\pi(e) (1 + \gamma) / 2`, whose range is $`\pi(e) H^+`. -/
 theorem isIdempotentElem_rep_mul_halfOneAdd_grading {e : A} (he : IsIdempotentElem e) :
     IsIdempotentElem (M.rep e * halfOneAdd ℂ M.grading) :=
   M.isIdempotentElem_rep_mul_halfOneAdd he M.grading_mul_grading (M.commute_grading_rep e)
 
-/-- The idempotent `π(e) (1 - γ) / 2`, whose range is `π(e) H⁻`. -/
+/-- The idempotent $`\pi(e) (1 - \gamma) / 2`, whose range is $`\pi(e) H^-`. -/
 theorem isIdempotentElem_rep_mul_halfOneAdd_neg_grading {e : A}
     (he : IsIdempotentElem e) : IsIdempotentElem (M.rep e * halfOneAdd ℂ (-M.grading)) :=
   M.isIdempotentElem_rep_mul_halfOneAdd he (by rw [neg_mul_neg, M.grading_mul_grading])
     (M.commute_grading_rep e).neg_left
 
-/-- The **index compression** of an even Fredholm module at `e : A`: the operator
-`π(e) F π(e)` from `π(e) H⁺`, the range of `π(e) (1 + γ) / 2`, to `π(e) H⁻`, the range of
-`π(e) (1 - γ) / 2`. -/
+/-- The *index compression* of an even Fredholm module at $`e : A`: the operator $`\pi(e) F \pi(e)`
+from $`\pi(e) H^+`, the range of $`\pi(e) (1 + \gamma) / 2`, to $`\pi(e) H^-`, the range of
+$`\pi(e) (1 - \gamma) / 2`. -/
 def indexCompression (e : A) :
     (M.rep e * halfOneAdd ℂ M.grading).range →L[ℂ]
       (M.rep e * halfOneAdd ℂ (-M.grading)).range :=
   compress (M.rep e * halfOneAdd ℂ M.grading) (M.rep e * halfOneAdd ℂ (-M.grading)) M.operator
 
-/-- The index compression is the compression of `F` by `π(e) (1 + γ) / 2` and
-`π(e) (1 - γ) / 2`. -/
+/-- The index compression is the compression of $`F` by $`\pi(e) (1 + \gamma) / 2` and
+$`\pi(e) (1 - \gamma) / 2`. -/
 theorem indexCompression_eq_compress (e : A) :
     M.indexCompression e =
       compress (M.rep e * halfOneAdd ℂ M.grading) (M.rep e * halfOneAdd ℂ (-M.grading))
         M.operator :=
   (rfl)
 
-/-- The index compression acts by `x ↦ π(e) F x`. -/
+/-- The index compression acts by $`x \mapsto \pi(e) F x`. -/
 theorem coe_indexCompression_apply (e : A) (x : (M.rep e * halfOneAdd ℂ M.grading).range) :
     (M.indexCompression e x : H) = M.rep e (M.operator x) := by
   obtain ⟨y, hy⟩ := x.property
@@ -215,8 +233,8 @@ theorem coe_indexCompression_apply (e : A) (x : (M.rep e * halfOneAdd ℂ M.grad
   rw [indexCompression_eq_compress, coe_compress_apply, hx]
   simpa only [mul_apply_eq_comp] using congr($h y)
 
-/-- **The even compression is Fredholm.** For an idempotent `e` of `A`, the compression
-`π(e) F π(e) : π(e) H⁺ → π(e) H⁻` is a Fredholm operator. -/
+/-- *The even compression is Fredholm.* For an idempotent {lean}`e` of {lean}`A`, the compression
+$`\pi(e) F \pi(e) : \pi(e) H^+ \to \pi(e) H^-` is a Fredholm operator. -/
 theorem isFredholm_indexCompression {e : A} (he : IsIdempotentElem e) :
     (M.indexCompression e).IsFredholm := by
   have hX :=
@@ -232,9 +250,10 @@ theorem isFredholm_indexCompression {e : A} (he : IsIdempotentElem e) :
       M.operator_mul_halfOneAdd_neg_grading.symm]
     exact (hX.mul_left _).mul_right _
 
-/-- The **index pairing** of an even Fredholm module with `e : A`: the Fredholm index of the
-compression `π(e) F π(e) : π(e) H⁺ → π(e) H⁻`. It is meaningful for idempotent `e`, where that
-compression is Fredholm (`EvenFredholmModule.isFredholm_indexCompression`). -/
+/-- The *index pairing* of an even Fredholm module with $`e : A`: the Fredholm index of the
+compression $`\pi(e) F \pi(e) : \pi(e) H^+ \to \pi(e) H^-`. It is meaningful for idempotent
+{lean}`e`, where that compression is Fredholm
+({name}`EvenFredholmModule.isFredholm_indexCompression`). -/
 def indexPairing (e : A) : ℤ :=
   (M.indexCompression e).index
 
@@ -254,16 +273,16 @@ theorem indexPairing_zero : M.indexPairing 0 = 0 := by
   exact index_eq_zero_of_bijective _
     ⟨Function.injective_of_subsingleton _, fun _ ↦ ⟨0, Subsingleton.elim _ _⟩⟩
 
-/-- **The even index pairing in finite dimension**: on a finite-dimensional Hilbert space it is
-`dim π(e) H⁺ - dim π(e) H⁻`. -/
+/-- *The even index pairing in finite dimension*: on a finite-dimensional Hilbert space it is
+$`\dim \pi(e) H^+ - \dim \pi(e) H^-`. -/
 theorem indexPairing_eq_finrank_sub [FiniteDimensional ℂ H] (e : A) :
     M.indexPairing e = (Module.finrank ℂ (M.rep e * halfOneAdd ℂ M.grading).range : ℤ) -
       Module.finrank ℂ (M.rep e * halfOneAdd ℂ (-M.grading)).range :=
   index_eq_of_finiteDimensional _
 
-/-- **Invariance under relatively compact perturbations.** Replacing `F` by `F + K`, for a
-self-adjoint `K` anticommuting with the grading with `K π(a)` compact for every `a`, does not
-change the index pairing with an idempotent. -/
+/-- *Invariance under relatively compact perturbations.* Replacing $`F` by $`F + K`, for a
+self-adjoint {lean}`K` anticommuting with the grading with $`K \pi(a)` compact for every $`a`, does
+not change the index pairing with an idempotent. -/
 theorem indexPairing_perturb (K : H →L[ℂ] H) (hK : IsSelfAdjoint K)
     (hKc : ∀ a, IsCompactOperator (K * M.rep a)) (hγK : M.grading * K = -(K * M.grading))
     {e : A} (he : IsIdempotentElem e) :
@@ -279,7 +298,7 @@ theorem indexPairing_perturb (K : H →L[ℂ] H) (hK : IsSelfAdjoint K)
     (M.isIdempotentElem_rep_mul_halfOneAdd_neg_grading he)
     (M.isFredholm_indexCompression he) hKp
 
-/-- **Invariance under unitary equivalence.** Transporting an even Fredholm module along a
+/-- *Invariance under unitary equivalence.* Transporting an even Fredholm module along a
 unitary does not change its index pairing. -/
 @[simp]
 theorem indexPairing_conj {H' : Type*} [NormedAddCommGroup H'] [InnerProductSpace ℂ H']
@@ -301,18 +320,18 @@ namespace FredholmModule
 
 variable [Semiring A] [Module ℂ A] [Star A] (M : FredholmModule A H)
 
-/-- The **unitized representation** `a ↦ π(a) + 1 - π(1)`, the unitization `MulHom.unitize` of
-`π`: it agrees with `π` on `π(1) H` and is the identity on the complement `(1 - π(1)) H`, so it is
-multiplicative and unital even when `π` is not. -/
+/-- The *unitized representation* $`a \mapsto \pi(a) + 1 - \pi(1)`, the unitization
+{name}`MulHom.unitize` of $`\pi`: it agrees with $`\pi` on $`\pi(1) H` and is the identity on the
+complement $`(1 - \pi(1)) H`, so it is multiplicative and unital even when $`\pi` is not. -/
 def unitizedRep : A →* H →L[ℂ] H :=
   MulHom.unitize M.rep
 
-/-- The unitized representation of `a` is `π(a) + 1 - π(1)`. -/
+/-- The unitized representation of {lean}`a` is $`\pi(a) + 1 - \pi(1)`. -/
 @[simp]
 theorem unitizedRep_apply (a : A) : M.unitizedRep a = M.rep a + (1 - M.rep 1) := by
   rw [unitizedRep, MulHom.unitize_apply, MulHom.coe_coe]
 
-/-- The unitized representation commutes with `(1 + F) / 2` modulo compact operators. -/
+/-- The unitized representation commutes with $`(1 + F) / 2` modulo compact operators. -/
 theorem isCompactOperator_halfOneAdd_operator_unitizedRep_commutator (a : A) :
     IsCompactOperator (halfOneAdd ℂ M.operator * M.unitizedRep a -
       M.unitizedRep a * halfOneAdd ℂ M.operator) := by
@@ -325,26 +344,27 @@ theorem isCompactOperator_halfOneAdd_operator_unitizedRep_commutator (a : A) :
   exact (M.isCompactOperator_halfOneAdd_operator_commutator a).sub
     (M.isCompactOperator_halfOneAdd_operator_commutator 1)
 
-/-- The **odd index compression** of a Fredholm module at a unit `u` of `A`: the operator
-`P (π(u) + 1 - π(1)) P` on the range of `P = (1 + F) / 2`. -/
+/-- The *odd index compression* of a Fredholm module at a unit {lean}`u` of {lean}`A`: the operator
+$`P (\pi(u) + 1 - \pi(1)) P` on the range of $`P = (1 + F) / 2`. -/
 def oddIndexCompression (u : Aˣ) :
     (halfOneAdd ℂ M.operator).range →L[ℂ] (halfOneAdd ℂ M.operator).range :=
   compress (halfOneAdd ℂ M.operator) (halfOneAdd ℂ M.operator) (M.unitizedRep u)
 
-/-- The odd index compression is the compression of `π(u) + 1 - π(1)` by `(1 + F) / 2`. -/
+/-- The odd index compression is the compression of $`\pi(u) + 1 - \pi(1)` by $`(1 + F) / 2`. -/
 theorem oddIndexCompression_eq_compress (u : Aˣ) :
     M.oddIndexCompression u =
       compress (halfOneAdd ℂ M.operator) (halfOneAdd ℂ M.operator) (M.unitizedRep u) :=
   (rfl)
 
-/-- The odd index compression acts by `x ↦ P (π(u) + 1 - π(1)) x`. -/
+/-- The odd index compression acts by $`x \mapsto P (\pi(u) + 1 - \pi(1)) x`. -/
 @[simp]
 theorem coe_oddIndexCompression_apply (u : Aˣ) (x : (halfOneAdd ℂ M.operator).range) :
     (M.oddIndexCompression u x : H) = halfOneAdd ℂ M.operator (M.unitizedRep u x) :=
   coe_compress_apply _ _ _ x
 
-/-- **The odd compression is Fredholm.** If `F² = 1`, then for every unit `u` of `A` the
-compression `P (π(u) + 1 - π(1)) P` to the range of `P = (1 + F) / 2` is a Fredholm operator. -/
+/-- *The odd compression is Fredholm.* If $`F^2 = 1`, then for every unit {lean}`u` of {lean}`A` the
+compression $`P (\pi(u) + 1 - \pi(1)) P` to the range of $`P = (1 + F) / 2` is a Fredholm operator.
+-/
 theorem isFredholm_oddIndexCompression (hF : M.operator * M.operator = 1) (u : Aˣ) :
     (M.oddIndexCompression u).IsFredholm :=
   isFredholm_compress_self (isIdempotentElem_halfOneAdd ℂ hF)
@@ -352,9 +372,10 @@ theorem isFredholm_oddIndexCompression (hF : M.operator * M.operator = 1) (u : A
     (by rw [← map_mul, Units.mul_inv, map_one])
     (M.isCompactOperator_halfOneAdd_operator_unitizedRep_commutator u)
 
-/-- The **odd index pairing** of a Fredholm module with a unit `u` of `A`: the Fredholm index of the
-compression `P (π(u) + 1 - π(1)) P` to the range of `P = (1 + F) / 2`. It is meaningful when
-`F² = 1`, where that compression is Fredholm (`FredholmModule.isFredholm_oddIndexCompression`). -/
+/-- The *odd index pairing* of a Fredholm module with a unit {lean}`u` of {lean}`A`: the Fredholm
+index of the compression $`P (\pi(u) + 1 - \pi(1)) P` to the range of $`P = (1 + F) / 2`. It is
+meaningful when $`F^2 = 1`, where that compression is Fredholm
+({name}`FredholmModule.isFredholm_oddIndexCompression`). -/
 def oddIndexPairing (u : Aˣ) : ℤ :=
   (M.oddIndexCompression u).index
 
@@ -363,13 +384,13 @@ theorem oddIndexPairing_eq_index (u : Aˣ) :
     M.oddIndexPairing u = (M.oddIndexCompression u).index :=
   (rfl)
 
-/-- When `F² = 1`, the index pairing with the unit `1` vanishes. -/
+/-- When $`F^2 = 1`, the index pairing with the unit $`1` vanishes. -/
 theorem oddIndexPairing_one (hF : M.operator * M.operator = 1) : M.oddIndexPairing 1 = 0 := by
   rw [oddIndexPairing_eq_index, oddIndexCompression_eq_compress, Units.val_one, map_one,
     compress_one (isIdempotentElem_halfOneAdd ℂ hF)]
   exact index_id
 
-/-- **The odd index pairing is multiplicative.** When `F² = 1`, the index pairing with a product
+/-- *The odd index pairing is multiplicative.* When $`F^2 = 1`, the index pairing with a product
 of units is the sum of the index pairings. -/
 theorem oddIndexPairing_mul (hF : M.operator * M.operator = 1) (u v : Aˣ) :
     M.oddIndexPairing (u * v) = M.oddIndexPairing u + M.oddIndexPairing v := by
@@ -379,7 +400,7 @@ theorem oddIndexPairing_mul (hF : M.operator * M.operator = 1) (u v : Aˣ) :
     (isCompactOperator_sub_comm.1
       (M.isCompactOperator_halfOneAdd_operator_unitizedRep_commutator v))
 
-/-- When `F² = 1`, the index pairing with the inverse of a unit is the negative of the index
+/-- When $`F^2 = 1`, the index pairing with the inverse of a unit is the negative of the index
 pairing with the unit. -/
 theorem oddIndexPairing_inv (hF : M.operator * M.operator = 1) (u : Aˣ) :
     M.oddIndexPairing u⁻¹ = -M.oddIndexPairing u := by
@@ -387,7 +408,7 @@ theorem oddIndexPairing_inv (hF : M.operator * M.operator = 1) (u : Aˣ) :
   rw [inv_mul_cancel, M.oddIndexPairing_one hF] at h
   omega
 
-/-- **Invariance under unitary equivalence.** Transporting a Fredholm module along a unitary does
+/-- *Invariance under unitary equivalence.* Transporting a Fredholm module along a unitary does
 not change its index pairing. -/
 @[simp]
 theorem oddIndexPairing_conj {H' : Type*} [NormedAddCommGroup H'] [InnerProductSpace ℂ H']

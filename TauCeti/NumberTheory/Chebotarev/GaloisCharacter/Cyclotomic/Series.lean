@@ -14,46 +14,58 @@ import TauCeti.NumberTheory.Chebotarev.GaloisCharacter.Orthogonality
 import TauCeti.NumberTheory.Chebotarev.GaloisCharacter.Weight
 import TauCeti.NumberTheory.Cyclotomic.Aut
 import TauCeti.NumberTheory.NumberField.DedekindZeta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The continued L-series of a cyclotomic Galois character
 
-For a finite Galois extension `F / K` of number fields and a character `χ` of `Gal(F/K)`,
-`cyclotomicCharacterSeriesC K F χ` is a holomorphic continuation of the `L`-series of the ideal
-weight `galoisCharacterWeight χ` to the half-plane `Re s > 1 - 1 / [K : ℚ]` when one exists, and
-the `L`-series itself otherwise. For every `χ` it agrees with the `L`-series on `Re s > 1`.
+For a finite Galois extension $`F / K` of number fields and a character $`\chi` of
+$`\operatorname{Gal}(F/K)`, $`\operatorname{cyclotomicCharacterSeriesC}(K, F, \chi)` is a
+holomorphic continuation of the $`L`-series of the ideal weight
+$`\operatorname{galoisCharacterWeight}(\chi)` to the half-plane
+$`\operatorname{Re} s > 1 - 1 / [K : \mathbb{Q}]` when one exists, and the $`L`-series itself
+otherwise. For every $`\chi` it agrees with the $`L`-series on $`\operatorname{Re} s > 1`.
 
-For a cyclotomic extension `F = K(μ_m)` and a nontrivial character `χ`, the continuation exists,
-so the series is analytic at `s = 1`, and its value at `s = 1` is nonzero. For the trivial
-character the series is the Dedekind zeta function of `K` with the Euler factors at the ramified
-primes deleted, which continues across `Re s = 1` apart from a single simple pole at `s = 1`.
+For a cyclotomic extension $`F = K(\mu_m)` and a nontrivial character $`\chi`, the continuation
+exists, so the series is analytic at $`s = 1`, and its value at $`s = 1` is nonzero. For the trivial
+character the series is the Dedekind zeta function of $`K` with the Euler factors at the ramified
+primes deleted, which continues across $`\operatorname{Re} s = 1` apart from a single simple pole at
+$`s = 1`.
 
 ## Main definitions
 
-* `NumberField.Chebotarev.cyclotomicCharacterSeriesC`: the continued `L`-series of a Galois
-  character.
+* {forward}`NumberField.Chebotarev.cyclotomicCharacterSeriesC`: the continued $`L`-series of a
+  Galois character.
 
 ## Main results
 
-* `NumberField.Chebotarev.cyclotomicCharacterSeriesC_eq_LSeries`: on `Re s > 1` it is the
-  `L`-series of `galoisCharacterWeight χ`.
-* `NumberField.Chebotarev.logDeriv_cyclotomicCharacterSeriesC`: the logarithmic derivative
-  agrees with that of the character `L`-series on `Re s > 1`.
-* `NumberField.Chebotarev.differentiableOn_cyclotomicCharacterSeriesC`: for `F = K(μ_m)` and
-  `χ` nontrivial it is holomorphic on `Re s > 1 - 1 / [K : ℚ]`.
-* `NumberField.Chebotarev.analyticAt_cyclotomicCharacterSeriesC_one`: for `F = K(μ_m)` and `χ`
-  nontrivial it is analytic at `s = 1`.
-* `NumberField.Chebotarev.cyclotomicCharacterSeriesC_ne_zero_at_one`: for `F = K(μ_m)` and `χ`
-  nontrivial it is nonzero at `s = 1`.
+* {forward}`NumberField.Chebotarev.cyclotomicCharacterSeriesC_eq_LSeries`: on
+  $`\operatorname{Re} s > 1` it is the $`L`-series of $`\operatorname{galoisCharacterWeight}(\chi)`.
+* {forward}`NumberField.Chebotarev.logDeriv_cyclotomicCharacterSeriesC`: the logarithmic derivative
+  agrees with that of the character $`L`-series on $`\operatorname{Re} s > 1`.
+* {forward}`NumberField.Chebotarev.differentiableOn_cyclotomicCharacterSeriesC`: for $`F = K(\mu_m)`
+  and $`\chi` nontrivial it is holomorphic on $`\operatorname{Re} s > 1 - 1 / [K : \mathbb{Q}]`.
+* {forward}`NumberField.Chebotarev.analyticAt_cyclotomicCharacterSeriesC_one`: for $`F = K(\mu_m)`
+  and $`\chi` nontrivial it is analytic at $`s = 1`.
+* {forward}`NumberField.Chebotarev.cyclotomicCharacterSeriesC_ne_zero_at_one`: for $`F = K(\mu_m)`
+  and $`\chi` nontrivial it is nonzero at $`s = 1`.
 
 ## References
 
-* The nonvanishing argument at `s = 1`, in which the logarithm of the product of the `L`-series
-  over all characters is a series with nonnegative coefficients that is unbounded as `s → 1⁺`, is
-  analogous to `Chebotarev.artinLSeries_one_ne_zero` in AINTLIB (`github.com/CBirkbeck/aintlib`
-  at commit `8102fa09bbf570f3e991adfdb2d6d70b48cb5b5e`, Apache-2.0),
-  `projects/Chebotarev/CebotarevDensity/ZetaProduct.lean`, which proves the nonvanishing at
-  `s = 1` of the Artin `L`-series of a nontrivial character of `Gal(K(μ_m)/K)`.
+* The nonvanishing argument at $`s = 1`, in which the logarithm of the product of the $`L`-series
+  over all characters is a series with nonnegative coefficients that is unbounded as $`s \to 1^+`,
+  is analogous to the source's lemma on the nonvanishing of Artin $`L`-series at $`s = 1` in AINTLIB
+  ([github.com/CBirkbeck/aintlib][aintlib] at commit
+  [8102fa09bbf570f3e991adfdb2d6d70b48cb5b5e][aintlib-8102fa0], Apache-2.0),
+  [projects/Chebotarev/CebotarevDensity/ZetaProduct.lean][ZetaProduct], which proves the
+  nonvanishing at $`s = 1` of the Artin $`L`-series of a nontrivial character of
+  $`\operatorname{Gal}(K(\mu_m)/K)`.
+
+[aintlib]: https://github.com/CBirkbeck/aintlib
+[aintlib-8102fa0]: https://github.com/CBirkbeck/aintlib/tree/8102fa09bbf570f3e991adfdb2d6d70b48cb5b5e
+[ZetaProduct]: https://github.com/CBirkbeck/aintlib/blob/8102fa09bbf570f3e991adfdb2d6d70b48cb5b5e/projects/Chebotarev/CebotarevDensity/ZetaProduct.lean
 -/
 
 public section
@@ -67,13 +79,16 @@ variable (K F : Type*) [Field K] [NumberField K] [Field F] [NumberField F] [Alge
   [IsGalois K F]
 
 open scoped Classical in
-/-- **The continued `L`-series of a Galois character.** If the `L`-series of
-`galoisCharacterWeight χ` has a holomorphic continuation from `Re s > 1` to the half-plane
-`Re s > 1 - 1 / [K : ℚ]`, this is a choice of one; otherwise it is the `L`-series itself.
+/-- *The continued $`L`-series of a Galois character.* If the $`L`-series of
+$`\operatorname{galoisCharacterWeight}(\chi)` has a holomorphic continuation from
+$`\operatorname{Re} s > 1` to the half-plane $`\operatorname{Re} s > 1 - 1 / [K : \mathbb{Q}]`, this
+is a choice of one; otherwise it is the $`L`-series itself.
 
-In every case it is the `L`-series on `Re s > 1` (`cyclotomicCharacterSeriesC_eq_LSeries`). For
-`F = K(μ_m)` and `χ ≠ 1` the continuation exists, and the function is analytic and nonzero at
-`s = 1` (`analyticAt_cyclotomicCharacterSeriesC_one`, `cyclotomicCharacterSeriesC_ne_zero_at_one`).
+In every case it is the $`L`-series on $`\operatorname{Re} s > 1`
+({forward}`cyclotomicCharacterSeriesC_eq_LSeries`). For $`F = K(\mu_m)` and $`\chi \ne 1` the
+continuation exists, and the function is analytic and nonzero at $`s = 1`
+({forward}`analyticAt_cyclotomicCharacterSeriesC_one`,
+{forward}`cyclotomicCharacterSeriesC_ne_zero_at_one`).
 -/
 noncomputable def cyclotomicCharacterSeriesC (χ : (F ≃ₐ[K] F) →* ℂˣ) : ℂ → ℂ :=
   if h : ∃ f : ℂ → ℂ,
@@ -86,8 +101,8 @@ noncomputable def cyclotomicCharacterSeriesC (χ : (F ≃ₐ[K] F) →* ℂˣ) :
 variable {K F}
 
 variable (K F) in
-/-- **The continued `L`-series is the `L`-series on `Re s > 1`.** This holds for every Galois
-extension `F / K` and every character `χ`, with no cyclotomic hypothesis. -/
+/-- *The continued $`L`-series is the $`L`-series on $`\operatorname{Re} s > 1`.* This holds for
+every Galois extension $`F / K` and every character {lean}`χ`, with no cyclotomic hypothesis. -/
 @[simp]
 theorem cyclotomicCharacterSeriesC_eq_LSeries (χ : (F ≃ₐ[K] F) →* ℂˣ) {s : ℂ} (hs : 1 < s.re) :
     cyclotomicCharacterSeriesC K F χ s =
@@ -97,10 +112,11 @@ theorem cyclotomicCharacterSeriesC_eq_LSeries (χ : (F ≃ₐ[K] F) →* ℂˣ) 
   exacts [h.choose_spec.2 s hs, rfl]
 
 variable (K F) in
-/-- **The logarithmic derivative on `Re s > 1`.** For every finite Galois extension `F / K` and
-every character `χ` of `Gal(F/K)`, the logarithmic derivative of the continued series
-`cyclotomicCharacterSeriesC K F χ` is that of the `L`-series of `galoisCharacterWeight χ` on
-`Re s > 1`, where the two functions agree on a neighbourhood. -/
+/-- *The logarithmic derivative on $`\operatorname{Re} s > 1`.* For every finite Galois extension
+$`F / K` and every character {lean}`χ` of $`\operatorname{Gal}(F/K)`, the logarithmic derivative of
+the continued series {lean}`cyclotomicCharacterSeriesC K F χ` is that of the $`L`-series of
+$`\operatorname{galoisCharacterWeight}(\chi)` on $`\operatorname{Re} s > 1`, where the two functions
+agree on a neighbourhood. -/
 theorem logDeriv_cyclotomicCharacterSeriesC (χ : (F ≃ₐ[K] F) →* ℂˣ) {s : ℂ} (hs : 1 < s.re) :
     logDeriv (cyclotomicCharacterSeriesC K F χ) s =
       logDeriv (LSeries (normCoeff K χ.galoisCharacterWeight.toIdealArithmeticFunction)) s :=
@@ -146,9 +162,9 @@ private theorem exists_differentiableOn_eq_LSeries (m : ℕ) [NeZero m]
       MonoidHom.val_galoisCharacterUnitaryWeight]
 
 variable (K F) in
-/-- **Holomorphy on `Re s > 1 - 1 / [K : ℚ]`.** For `F = K(μ_m)` and a nontrivial character `χ` of
-`Gal(F/K)`, the continued `L`-series of `χ` is holomorphic on the half-plane
-`Re s > 1 - 1 / [K : ℚ]`. -/
+/-- *Holomorphy on $`\operatorname{Re} s > 1 - 1 / [K : \mathbb{Q}]`.* For $`F = K(\mu_m)` and a
+nontrivial character {lean}`χ` of $`\operatorname{Gal}(F/K)`, the continued $`L`-series of {lean}`χ`
+is holomorphic on the half-plane $`\operatorname{Re} s > 1 - 1 / [K : \mathbb{Q}]`. -/
 theorem differentiableOn_cyclotomicCharacterSeriesC (m : ℕ)
     [IsCyclotomicExtension {m} K F] (χ : (F ≃ₐ[K] F) →* ℂˣ) (hχ : χ ≠ 1) :
     DifferentiableOn ℂ (cyclotomicCharacterSeriesC K F χ)
@@ -165,9 +181,9 @@ theorem differentiableOn_cyclotomicCharacterSeriesC (m : ℕ)
   exact h.choose_spec.1
 
 variable (K F) in
-/-- **Analyticity at `s = 1`.** For `F = K(μ_m)` and a nontrivial character `χ` of `Gal(F/K)`,
-the continued `L`-series of `χ` is analytic at `s = 1`, which lies in the half-plane of
-`differentiableOn_cyclotomicCharacterSeriesC`. -/
+/-- *Analyticity at $`s = 1`.* For $`F = K(\mu_m)` and a nontrivial character {lean}`χ` of
+$`\operatorname{Gal}(F/K)`, the continued $`L`-series of {lean}`χ` is analytic at $`s = 1`, which
+lies in the half-plane of {name}`differentiableOn_cyclotomicCharacterSeriesC`. -/
 theorem analyticAt_cyclotomicCharacterSeriesC_one (m : ℕ) [IsCyclotomicExtension {m} K F]
     (χ : (F ≃ₐ[K] F) →* ℂˣ) (hχ : χ ≠ 1) : AnalyticAt ℂ (cyclotomicCharacterSeriesC K F χ) 1 :=
   (differentiableOn_cyclotomicCharacterSeriesC K F m χ hχ).analyticAt <|
@@ -301,8 +317,8 @@ private theorem exists_tendsto_mulSingle_mul_LSeries (m : ℕ)
     simp [h1, h2, hσ]
 
 variable (K F) in
-/-- **Nonvanishing at `s = 1`.** For `F = K(μ_m)` and a nontrivial character `χ` of `Gal(F/K)`,
-the continued `L`-series of `χ` does not vanish at `s = 1`. -/
+/-- *Nonvanishing at $`s = 1`.* For $`F = K(\mu_m)` and a nontrivial character {lean}`χ` of
+$`\operatorname{Gal}(F/K)`, the continued $`L`-series of {lean}`χ` does not vanish at $`s = 1`. -/
 theorem cyclotomicCharacterSeriesC_ne_zero_at_one (m : ℕ) [IsCyclotomicExtension {m} K F]
     (χ : (F ≃ₐ[K] F) →* ℂˣ) (hχ : χ ≠ 1) : cyclotomicCharacterSeriesC K F χ 1 ≠ 0 := by
   intro h0

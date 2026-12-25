@@ -7,32 +7,37 @@ module
 
 public import TauCeti.NumberTheory.Chebotarev.Density.SplittingType
 public import TauCeti.NumberTheory.Chebotarev.PrimeCounting.FrobeniusPrimeCount
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Natural density of splitting types in nonnormal extensions
 
-For an intermediate extension `E/K` of a finite Galois extension `L/K`, the splitting type of a
-prime of `K` is the multiset of residue degrees of the primes of `E` above it. Away from the
-primes ramified in `L`, the primes with a prescribed splitting type `μ` form the disjoint union
-of the Frobenius fibres whose coset permutations on `Gal(L/K) ⧸ Gal(L/E)` have full cycle type
-`μ` (`NumberField.Chebotarev.setOf_map_inertiaDeg_eq_sdiff_ramifiedPrimes`).
+For an intermediate extension $`E/K` of a finite Galois extension $`L/K`, the splitting type of a
+prime of $`K` is the multiset of residue degrees of the primes of $`E` above it. Away from the
+primes ramified in $`L`, the primes with a prescribed splitting type $`\mu` form the disjoint union
+of the Frobenius fibres whose coset permutations on
+$`\operatorname{Gal}(L/K) / \operatorname{Gal}(L/E)` have full cycle type $`\mu`
+({name}`NumberField.Chebotarev.setOf_map_inertiaDeg_eq_sdiff_ramifiedPrimes`).
 
-Natural-density Chebotarev applies to each of these fibres, natural density is additive on
-finite disjoint unions, and the finitely many ramified primes do not change a natural density.
-Hence the primes with splitting type `μ` have natural density equal to the proportion of
-`Gal(L/K)` whose action on the cosets of `Gal(L/E)` has full cycle type `μ`. Since natural
-density implies Dirichlet density, this strengthens
-`NumberField.Chebotarev.hasDirichletDensity_setOf_map_inertiaDeg_eq`.
+Natural-density Chebotarev applies to each of these fibres, natural density is additive on finite
+disjoint unions, and the finitely many ramified primes do not change a natural density. Hence the
+primes with splitting type $`\mu` have natural density equal to the proportion of
+$`\operatorname{Gal}(L/K)` whose action on the cosets of $`\operatorname{Gal}(L/E)` has full cycle
+type $`\mu`. Since natural density implies Dirichlet density, this strengthens
+{name}`NumberField.Chebotarev.hasDirichletDensity_setOf_map_inertiaDeg_eq`.
 
 ## Main results
 
-* `NumberField.Chebotarev.hasNaturalDensity_setOf_map_inertiaDeg_eq`: the primes of `K` with
-  residue-degree multiset `μ` in `E` have natural density the sum of `#C / #Gal(L/K)` over the
-  conjugacy classes acting on Galois cosets with full cycle type `μ`.
+* {forward}`NumberField.Chebotarev.hasNaturalDensity_setOf_map_inertiaDeg_eq`: the primes of $`K`
+  with residue-degree multiset $`\mu` in $`E` have natural density the sum of
+  $`\#C / \#\operatorname{Gal}(L/K)` over the conjugacy classes acting on Galois cosets with full
+  cycle type $`\mu`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §9 and Chapter VII, §13.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §9 and Chapter VII, §13.
 -/
 
 public section
@@ -47,10 +52,11 @@ variable (K L : Type*) [Field K] [NumberField K] [Field L] [NumberField L]
   [Algebra K L] [IsGalois K L]
 
 open scoped Classical in
-/-- **Natural-density Chebotarev for splitting types.** The primes with residue-degree multiset
-`μ` in `E` have natural density the total proportion of elements whose action on
-`Gal(L/K) ⧸ Gal(L/E)` has full cycle type `μ`, expressed as a sum of conjugacy-class
-proportions. No normality of `E/K` or realizability hypothesis on `μ` is needed. -/
+/-- *Natural-density Chebotarev for splitting types.* The primes with residue-degree multiset
+{lean}`μ` in {lean}`E` have natural density the total proportion of elements whose action on
+$`\operatorname{Gal}(L/K) / \operatorname{Gal}(L/E)` has full cycle type {lean}`μ`, expressed as a
+sum of conjugacy-class proportions. No normality of $`E/K` or realizability hypothesis on {lean}`μ`
+is needed. -/
 theorem hasNaturalDensity_setOf_map_inertiaDeg_eq
     (E : IntermediateField K L) (μ : Multiset ℕ) :
     NumberField.Set.HasNaturalDensity

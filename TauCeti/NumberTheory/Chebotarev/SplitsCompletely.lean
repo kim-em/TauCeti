@@ -12,47 +12,57 @@ import TauCeti.NumberTheory.NumberField.Frobenius.Restriction
 import TauCeti.NumberTheory.NumberField.Frobenius.Tower
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 import TauCeti.NumberTheory.NumberField.SplitsCompletely.GaloisClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completely split primes as the identity Artin fibre
 
-Let `L / K` be a finite Galois extension of number fields. Among the fibres of the Artin class
-studied in `TauCeti.NumberTheory.Chebotarev.FrobeniusPrimeSet`, the fibre of the identity class
-`1` is distinguished: it consists exactly of the primes of `𝓞 K` that split completely in `L`.
+Let $`L / K` be a finite Galois extension of number fields. Among the fibres of the Artin class
+studied in {module}`TauCeti.NumberTheory.Chebotarev.FrobeniusPrimeSet`, the fibre of the identity
+class $`1` is distinguished: it consists exactly of the primes of $`\mathcal{O} K` that split
+completely in $`L`.
 
-Two readings of membership in `frobeniusPrimeSet K L 1` are recorded. The residue-degree reading
-asks for a prime `𝔭` unramified in `L`, and says that `f(Q/𝔭)` is `1` at one — hence, since
-`L / K` is Galois, at every — prime `Q` of `𝓞 L` above `𝔭`. The counting reading needs no
-hypothesis at all: `𝔭` carries the identity Artin class exactly when `𝓞 L` has the full
-complement of `[L : K]` primes above `𝔭`.
+Two readings of membership in $`\operatorname{frobeniusPrimeSet}(K, L, 1)` are recorded. The
+residue-degree reading asks for a prime $`\mathfrak{p}` unramified in $`L`, and says that
+$`f(Q/\mathfrak{p})` is $`1` at one — hence, since $`L / K` is Galois, at every — prime $`Q` of
+$`\mathcal{O} L` above $`\mathfrak{p}`. The counting reading needs no hypothesis at all:
+$`\mathfrak{p}` carries the identity Artin class exactly when $`\mathcal{O} L` has the full
+complement of $`[L : K]` primes above $`\mathfrak{p}`.
 
-That asymmetry is the point of the file. A full complement of primes above `𝔭` already forces
-the ramification index at every prime above `𝔭` to be `1`, hence forces `𝔭` to be unramified —
-that is `Ideal.isUnramifiedAt_of_ncard_primesOver_eq_finrank`, in
-`TauCeti.NumberTheory.NumberField.SplitsCompletely.Basic`. So the counting characterization and its
-set-level corollary both stand unconditionally, and `frobeniusPrimeSet K L 1` is the set of
-completely split primes on the nose, with no finite exceptional set to discard.
+That asymmetry is the point of the file. A full complement of primes above $`\mathfrak{p}` already
+forces the ramification index at every prime above $`\mathfrak{p}` to be $`1`, hence forces
+$`\mathfrak{p}` to be unramified — that is
+{name}`Ideal.isUnramifiedAt_of_ncard_primesOver_eq_finrank`, in
+{module}`TauCeti.NumberTheory.NumberField.SplitsCompletely.Basic`. So the counting characterization
+and its set-level corollary both stand unconditionally, and
+$`\operatorname{frobeniusPrimeSet}(K, L, 1)` is the set of completely split primes on the nose, with
+no finite exceptional set to discard.
 
 ## Main results
 
-* `NumberField.Chebotarev.mem_frobeniusPrimeSet_one_iff_inertiaDeg_eq_one`: for `𝔭` unramified
-  in `L`, membership in the identity fibre is residue degree one at a prime above `𝔭`.
-* `NumberField.Chebotarev.mem_frobeniusPrimeSet_one_iff_ncard_primesOver_eq_finrank`: the same
-  membership, read as a count of the primes above `𝔭`.
-* `NumberField.Chebotarev.inertiaDeg_eq_one_of_mem_frobeniusPrimeSet_one`: a member of the
-  identity fibre has residue degree one at *every* prime above it.
-* `NumberField.Chebotarev.frobeniusPrimeSet_one_eq_setOf_ncard_primesOver_eq_finrank`: as a set,
-  the identity fibre is the primes of `𝓞 K` with `[L : K]` primes of `𝓞 L` above them.
-* `NumberField.Chebotarev.ncard_primesOver_eq_finrank_of_mem_frobeniusPrimeSet`: over `ℚ`,
-  complete splitting in a subfield `F` of a Galois extension `N` passes from a rational prime `p`
-  to every prime of the Frobenius fibre of a Frobenius element of `N` above `p`.
-* `NumberField.Chebotarev.inertia_eq_bot_and_exists_isArithFrobAt_of_mem_frobeniusPrimeSet`: in
-  that situation, the Frobenius elements of a Galois extension `E / F` inside `N` at the primes
-  above the new prime are Frobenius elements at primes above `p`.
+* {forward}`NumberField.Chebotarev.mem_frobeniusPrimeSet_one_iff_inertiaDeg_eq_one`: for
+  $`\mathfrak{p}` unramified in $`L`, membership in the identity fibre is residue degree one at a
+  prime above $`\mathfrak{p}`.
+* {forward}`NumberField.Chebotarev.mem_frobeniusPrimeSet_one_iff_ncard_primesOver_eq_finrank`: the
+  same membership, read as a count of the primes above $`\mathfrak{p}`.
+* {forward}`NumberField.Chebotarev.inertiaDeg_eq_one_of_mem_frobeniusPrimeSet_one`: a member of the
+  identity fibre has residue degree one at _every_ prime above it.
+* {forward}`NumberField.Chebotarev.frobeniusPrimeSet_one_eq_setOf_ncard_primesOver_eq_finrank`: as a
+  set, the identity fibre is the primes of $`\mathcal{O} K` with $`[L : K]` primes of
+  $`\mathcal{O} L` above them.
+* {forward}`NumberField.Chebotarev.ncard_primesOver_eq_finrank_of_mem_frobeniusPrimeSet`: over
+  $`\mathbb{Q}`, complete splitting in a subfield $`F` of a Galois extension $`N` passes from a
+  rational prime $`p` to every prime of the Frobenius fibre of a Frobenius element of $`N` above
+  $`p`.
+* {forward}`NumberField.Chebotarev.inertia_eq_bot_and_exists_isArithFrobAt_of_mem_frobeniusPrimeSet`:
+  in that situation, the Frobenius elements of a Galois extension $`E / F` inside $`N` at the primes
+  above the new prime are Frobenius elements at primes above $`p`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §9, where the Frobenius at an unramified
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §9, where the Frobenius at an unramified
   prime is trivial exactly when that prime splits completely.
 -/
 
@@ -71,11 +81,12 @@ variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Alge
 
 namespace Chebotarev
 
-/-- **The identity fibre is residue degree one.** For `𝔭` unramified in `L` and `Q` a prime of
-`𝓞 L` above `𝔭`, the prime `𝔭` carries the identity Artin class exactly when `f(Q/𝔭) = 1`.
+/-- *The identity fibre is residue degree one.* For {lean}`𝔭` unramified in {lean}`L` and {lean}`Q`
+a prime of {lean}`𝓞 L` above {lean}`𝔭`, the prime {lean}`𝔭` carries the identity Artin class exactly
+when $`f(Q/\mathfrak{p}) = 1`.
 
-The residue degree is common to all primes above `𝔭`, so the choice of `Q` is immaterial; see
-`inertiaDeg_eq_one_of_mem_frobeniusPrimeSet_one`. -/
+The residue degree is common to all primes above {lean}`𝔭`, so the choice of {lean}`Q` is
+immaterial; see {forward}`inertiaDeg_eq_one_of_mem_frobeniusPrimeSet_one`. -/
 theorem mem_frobeniusPrimeSet_one_iff_inertiaDeg_eq_one {𝔭 : HeightOneSpectrum (𝓞 K)}
     (hur : ∀ (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver 𝔭.asIdeal],
       Algebra.IsUnramifiedAt (𝓞 K) Q) (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver 𝔭.asIdeal] :
@@ -94,8 +105,8 @@ private theorem mem_frobeniusPrimeSet_one_iff_ncard_primesOver_eq_finrank_of_isU
   (mem_frobeniusPrimeSet_iff_artinSymbol_eq hur 1).trans
     (artinSymbol_eq_one_iff_ncard_primesOver_eq_finrank 𝔭.asIdeal hur)
 
-/-- **The identity fibre is complete splitting.** A height-one prime of `𝓞 K` carries the
-identity Artin class in `L` exactly when `𝓞 L` has `[L : K]` primes above it.
+/-- *The identity fibre is complete splitting.* A height-one prime of {lean}`𝓞 K` carries the
+identity Artin class in {lean}`L` exactly when {lean}`𝓞 L` has $`[L : K]` primes above it.
 
 No unramifiedness hypothesis is needed: complete splitting already implies it, so requiring it
 separately would be redundant. -/
@@ -110,16 +121,17 @@ theorem mem_frobeniusPrimeSet_one_iff_ncard_primesOver_eq_finrank
     fun hcard ↦ (mem_frobeniusPrimeSet_one_iff_ncard_primesOver_eq_finrank_of_isUnramified
       (isUnramifiedAt_of_ncard_primesOver_eq_finrank 𝔭.asIdeal hcard)).mpr hcard⟩
 
-/-- **Residue degree one at every prime above.** A member of the identity fibre has residue
-degree `1` at each prime of `𝓞 L` lying over it, not merely at one of them. -/
+/-- *Residue degree one at every prime above.* A member of the identity fibre has residue
+degree $`1` at each prime of {lean}`𝓞 L` lying over it, not merely at one of them. -/
 theorem inertiaDeg_eq_one_of_mem_frobeniusPrimeSet_one {𝔭 : HeightOneSpectrum (𝓞 K)}
     (h : 𝔭 ∈ frobeniusPrimeSet K L 1) (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver 𝔭.asIdeal] :
     Q.inertiaDeg (𝓞 K) = 1 :=
   (mem_frobeniusPrimeSet_one_iff_inertiaDeg_eq_one
     (isUnramifiedAt_of_mem_frobeniusPrimeSet h) Q).mp h
 
-/-- **The identity fibre is exactly the completely split primes.** A height-one prime of `𝓞 K`
-carries the identity Artin class in `L` if and only if `𝓞 L` has `[L : K]` primes above it.
+/-- *The identity fibre is exactly the completely split primes.* A height-one prime of {lean}`𝓞 K`
+carries the identity Artin class in {lean}`L` if and only if {lean}`𝓞 L` has $`[L : K]` primes above
+it.
 
 Complete splitting is therefore a fibre of the Artin class with no exceptional set attached, so
 a density statement for the fibre is a density statement for the completely split primes. -/
@@ -128,12 +140,12 @@ theorem frobeniusPrimeSet_one_eq_setOf_ncard_primesOver_eq_finrank :
   Set.ext fun _ ↦ mem_frobeniusPrimeSet_one_iff_ncard_primesOver_eq_finrank
 
 open scoped Pointwise in
-/-- **Complete splitting propagates along a Frobenius fibre.** Let `N / ℚ` be a finite Galois
-extension and `F` a number field embedded in `N`. If a rational prime `p` splits completely in `F`
-and `σ` is a Frobenius element at a prime of `𝓞 N` above `p`, then every prime in the Frobenius
-fibre of `σ` over `ℚ` splits completely in `F`: its decomposition groups are generated by
-conjugates of `σ`, which lie in decomposition groups above `p`. The prime `p` may be ramified in
-`N`. -/
+/-- *Complete splitting propagates along a Frobenius fibre.* Let $`N / \mathbb{Q}` be a finite
+Galois extension and {lean}`F` a number field embedded in {lean}`N`. If a rational prime {lean}`p`
+splits completely in {lean}`F` and {lean}`σ` is a Frobenius element at a prime of {lean}`𝓞 N` above
+{lean}`p`, then every prime in the Frobenius fibre of {lean}`σ` over $`\mathbb{Q}` splits completely
+in {lean}`F`: its decomposition groups are generated by conjugates of {lean}`σ`, which lie in
+decomposition groups above {lean}`p`. The prime {lean}`p` may be ramified in {lean}`N`. -/
 theorem ncard_primesOver_eq_finrank_of_mem_frobeniusPrimeSet {F N : Type*} [Field F]
     [NumberField F] [Field N] [NumberField N] [Algebra F N] [IsGalois ℚ N] (p : ℕ) [Fact p.Prime]
     (hp : ((span {(p : ℤ)}).primesOver (𝓞 F)).ncard = Module.finrank ℚ F)
@@ -156,14 +168,15 @@ theorem ncard_primesOver_eq_finrank_of_mem_frobeniusPrimeSet {F N : Type*} [Fiel
   exact hfix (γ • Q₀) ⟨inferInstance, inferInstance⟩ (hσ.conj γ).mem_stabilizer
 
 open scoped Pointwise in
-/-- **Frobenius elements along a Frobenius fibre above a completely split prime.** Let `N / ℚ` be
-a finite Galois extension containing a Galois extension `E / F` of number fields, let `σ` be an
-arithmetic Frobenius element at a prime `Q₀` of `𝓞 N` above a rational prime `p` that splits
-completely in `F`, and let `v` be a prime in the Frobenius fibre of `σ`. At every prime `Q` of
-`𝓞 E` above `v` the inertia group of `E / F` is trivial, and every arithmetic Frobenius element of
-`Gal(E/F)` at `Q` is an arithmetic Frobenius element at a prime of `𝓞 E` above `p`, namely the
-prime below a conjugate of `Q₀`. Local conditions on Frobenius elements above `p` thus pass to
-every prime of the Frobenius fibre. -/
+/-- *Frobenius elements along a Frobenius fibre above a completely split prime.* Let
+$`N / \mathbb{Q}` be a finite Galois extension containing a Galois extension $`E / F` of number
+fields, let {lean}`σ` be an arithmetic Frobenius element at a prime {lean}`Q₀` of {lean}`𝓞 N` above
+a rational prime {lean}`p` that splits completely in {lean}`F`, and let {lean}`v` be a prime in the
+Frobenius fibre of {lean}`σ`. At every prime {lean}`Q` of {lean}`𝓞 E` above {lean}`v` the inertia
+group of $`E / F` is trivial, and every arithmetic Frobenius element of $`\operatorname{Gal}(E/F)`
+at {lean}`Q` is an arithmetic Frobenius element at a prime of {lean}`𝓞 E` above {lean}`p`, namely
+the prime below a conjugate of {lean}`Q₀`. Local conditions on Frobenius elements above {lean}`p`
+thus pass to every prime of the Frobenius fibre. -/
 theorem inertia_eq_bot_and_exists_isArithFrobAt_of_mem_frobeniusPrimeSet {F E N : Type*}
     [Field F] [NumberField F] [Field E] [Algebra F E] [IsGalois F E] [Field N] [NumberField N]
     [IsGalois ℚ N] [Algebra F N] [Algebra E N] [IsScalarTower F E N] (p : ℕ) [Fact p.Prime]

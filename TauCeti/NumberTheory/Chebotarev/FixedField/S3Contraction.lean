@@ -15,31 +15,36 @@ import TauCeti.NumberTheory.NumberField.Index.RootField
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 import TauCeti.NumberTheory.NumberField.Minpoly
 import TauCeti.RingTheory.RootsOfUnity.Adjoin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exceptional prime in the S₃ contraction example
 
-Let `L` be the splitting field of `X³ - 2` over `ℚ`, and let `E = ℚ(∛2)` be the fixed
-field of the stabilizer of one root. This file constructs a prime of `E` above `2` that is
-unramified in `L / E`, although the prime below it ramifies in `L / ℚ`. Consequently the primes
-of `E` lying above `ramifiedPrimes ℚ L` strictly contain the primes that ramify in `L / E`.
+Let $`L` be the splitting field of $`X^3 - 2` over $`\mathbb{Q}`, and let
+$`E = \mathbb{Q}(\sqrt[3]{2})` be the fixed field of the stabilizer of one root. This file
+constructs a prime of $`E` above $`2` that is unramified in $`L / E`, although the prime below it
+ramifies in $`L / \mathbb{Q}`. Consequently the primes of $`E` lying above
+$`\operatorname{ramifiedPrimes}(\mathbb{Q}, L)` strictly contain the primes that ramify in $`L / E`.
 
 The arithmetic has two parts. Dedekind's criterion and Kummer--Dedekind show that every prime
-above `2` in `E` has ramification index three. On the other hand, adjoining the quotient of two
-distinct roots gives a primitive cube root of unity, so `L / E` is `3`-cyclotomic and is
-unramified above `2`.
+above $`2` in $`E` has ramification index three. On the other hand, adjoining the quotient of two
+distinct roots gives a primitive cube root of unity, so $`L / E` is $`3`-cyclotomic and is
+unramified above $`2`.
 
-The Galois group of `L / ℚ` has order six by `natCard_gal_X_pow_three_sub_two`, identifying this
-as the `S₃` witness required by the fixed-field contraction.
+The Galois group of $`L / \mathbb{Q}` has order six by
+{name (full := TauCeti.natCard_gal_X_pow_three_sub_two)}`natCard_gal_X_pow_three_sub_two`,
+identifying this as the $`S_3` witness required by the fixed-field contraction.
 
 ## Main result
 
-* `exists_mem_primesAboveRamifiedPrimes_not_mem_ramifiedPrimes_X_pow_three_sub_two`: the explicit
-  strict-containment witness above `2`.
+* {forward (full := TauCeti.exists_mem_primesAboveRamifiedPrimes_not_mem_ramifiedPrimes_X_pow_three_sub_two)}`exists_mem_primesAboveRamifiedPrimes_not_mem_ramifiedPrimes_X_pow_three_sub_two`:
+  the explicit strict-containment witness above $`2`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §9.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §9.
 -/
 
 open Polynomial IntermediateField MulAction
@@ -124,7 +129,7 @@ private theorem ramificationIdx_eq_three_of_minpoly_eq_X_pow_three_sub_two
   rw [hqX]
   exact multiplicity_pow_self_of_prime prime_X 3
 
-/-- The quotient of two roots of `X ^ 3 - 2` has cube equal to `1`. -/
+/-- The quotient of two roots of $`X^3 - 2` has cube equal to $`1`. -/
 private theorem div_pow_three_eq_one_of_mem_rootSet
     {L : Type*} [Field L] [Algebra ℚ L] {x y : L}
     (hx : x ∈ (X ^ 3 - 2 : ℚ[X]).rootSet L) (hy : y ∈ (X ^ 3 - 2 : ℚ[X]).rootSet L) :
@@ -133,7 +138,7 @@ private theorem div_pow_three_eq_one_of_mem_rootSet
   rw [div_pow, mem_rootSet_X_pow_three_sub_two.mp hx, mem_rootSet_X_pow_three_sub_two.mp hy,
     div_self two_ne_zero]
 
-/-- The quotient of two distinct roots of `X ^ 3 - 2` is a primitive cube root of unity. -/
+/-- The quotient of two distinct roots of $`X^3 - 2` is a primitive cube root of unity. -/
 private theorem isPrimitiveRoot_div_of_mem_rootSet
     {L : Type*} [Field L] [Algebra ℚ L] {beta gamma : L}
     (hbeta : beta ∈ (X ^ 3 - 2 : ℚ[X]).rootSet L)
@@ -146,7 +151,7 @@ private theorem isPrimitiveRoot_div_of_mem_rootSet
     ((mem_nthRootsFinset (by decide) _).mpr
       (div_pow_three_eq_one_of_mem_rootSet hgamma hbeta)) hzeta1
 
-/-- In the splitting field of `X ^ 3 - 2`, the quotient of a distinct root by a fixed root
+/-- In the splitting field of $`X^3 - 2`, the quotient of a distinct root by a fixed root
 generates the field over any intermediate field containing that fixed root. -/
 private theorem adjoin_div_eq_top_of_mem
     {L : Type*} [Field L] [Algebra ℚ L]
@@ -197,7 +202,7 @@ private theorem isCyclotomicExtension_fixedField_stabilizer_root
 
 open IsDedekindDomain (HeightOneSpectrum)
 
-/-- The splitting field of `X ^ 3 - 2` contains two distinct roots of it. -/
+/-- The splitting field of $`X^3 - 2` contains two distinct roots of it. -/
 private theorem exists_ne_mem_rootSet_X_pow_three_sub_two :
     ∃ beta gamma : (X ^ 3 - 2 : ℚ[X]).SplittingField,
       beta ∈ (X ^ 3 - 2 : ℚ[X]).rootSet (X ^ 3 - 2 : ℚ[X]).SplittingField ∧
@@ -212,7 +217,7 @@ private theorem exists_ne_mem_rootSet_X_pow_three_sub_two :
   obtain ⟨⟨b, hb⟩, ⟨g, hg⟩, hne⟩ := Fintype.exists_pair_of_one_lt_card (by rw [hcard]; norm_num)
   exact ⟨b, g, hb, hg, fun h ↦ hne (Subtype.ext h.symm)⟩
 
-/-- The prime `2` has a prime of the cubic root field above it with ramification index three. -/
+/-- The prime $`2` has a prime of the cubic root field above it with ramification index three. -/
 private theorem exists_prime_liesOver_two_ramificationIdx_eq_three
     {K : Type*} [Field K] [NumberField K] (theta : NumberField.IntegralPrimitiveElement K)
     (hmin : minpoly ℤ theta.val = X ^ 3 - C 2) :
@@ -226,9 +231,10 @@ private theorem exists_prime_liesOver_two_ramificationIdx_eq_three
   exact ⟨P0.val, P0.property.1, P0.property.2,
     ramificationIdx_eq_three_of_minpoly_eq_X_pow_three_sub_two theta hmin P0.val⟩
 
-/-- If `L / E` is `3`-cyclotomic and some prime of `𝓞 E` above `2` has ramification index three
-over `ℤ`, then some height-one prime of `E` above `2` lies in `primesAboveRamifiedPrimes ℚ L E`
-but not in `ramifiedPrimes E L`. -/
+/-- If $`L / E` is $`3`-cyclotomic and some prime of {lean}`𝓞 E` above $`2` has ramification index
+three over $`\mathbb{Z}`, then some height-one prime of {lean}`E` above $`2` lies in
+$`\operatorname{primesAboveRamifiedPrimes}(\mathbb{Q}, L, E)` but not in
+$`\operatorname{ramifiedPrimes}(E, L)`. -/
 private theorem exists_mem_primesAboveRamifiedPrimes_not_mem_ramifiedPrimes_of_isCyclotomic
     {L : Type*} [Field L] [NumberField L] [IsGalois ℚ L] (E : IntermediateField ℚ L)
     [IsGalois E L] (hcyc : IsCyclotomicExtension {3} E L) (P : Ideal (𝓞 E)) [P.IsPrime]
@@ -277,7 +283,7 @@ private theorem exists_mem_primesAboveRamifiedPrimes_not_mem_ramifiedPrimes_of_i
 
 public section
 
-/-- In the splitting field of `X ^ 3 - 2`, a prime of a cubic root field above `2` belongs to
+/-- In the splitting field of $`X^3 - 2`, a prime of a cubic root field above $`2` belongs to
 the fixed-field exceptional set even though it is unramified in the splitting field. -/
 theorem exists_mem_primesAboveRamifiedPrimes_not_mem_ramifiedPrimes_X_pow_three_sub_two :
     let f : ℚ[X] := X ^ 3 - 2

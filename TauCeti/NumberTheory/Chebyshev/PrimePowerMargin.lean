@@ -9,32 +9,37 @@ public import Mathlib.NumberTheory.Chebyshev
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Log.Monotone
 import TauCeti.NumberTheory.Chebyshev.PsiSubTheta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prime powers do not erase the character-sum margin
 
-Put `ε = 0.002811`. For real `k ≥ 2 · 10 ^ 10` the von Mangoldt mass
+Put $`\varepsilon = 0.002811`. For real $`k \ge 2 \cdot 10^{10}` the von Mangoldt mass
 
-`M = (ψ(k) - θ(k)) - (ψ(k / 2) - θ(k / 2))`
+$`M = (\psi(k) - \theta(k)) - (\psi(k / 2) - \theta(k / 2))`
 
-of the proper prime powers in `(k / 2, k]` is smaller than `((1 - 3 ε) / 8 - 0.1239) k`.
-Consequently, for coefficients `b` of norm at most `1` at these prime powers, a lower bound
-`‖P‖ ≥ (1 - 3 ε) k / 8` for the sum `P = ∑_{k / 2 < p ≤ k} (log p) b(p)` over primes gives the
-lower bound `‖V‖ > 0.1239 k` for the sum `V = ∑_{k / 2 < n ≤ k} Λ(n) b(n)` over all integers:
-`‖V - P‖ ≤ M` by `Chebyshev.norm_sum_Ioc_vonMangoldt_smul_sub_le`, and `M` is bounded through the
-explicit estimate `ψ(k) - θ(k) < (367 / 8000000) k`, in which `367 / 8000000` is the margin
-`(1 - 3 ε) / 8 - 0.1239`.
+of the proper prime powers in $`(k / 2, k]` is smaller than $`((1 - 3 \varepsilon) / 8 - 0.1239) k`.
+Consequently, for coefficients $`b` of norm at most $`1` at these prime powers, a lower bound
+$`\|P\| \ge (1 - 3 \varepsilon) k / 8` for the sum $`P = \sum_{k / 2 < p \le k} (\log p) b(p)` over
+primes gives the lower bound $`\|V\| > 0.1239 k` for the sum
+$`V = \sum_{k / 2 < n \le k} \Lambda(n) b(n)` over all integers: $`\|V - P\| \le M` by
+{name}`Chebyshev.norm_sum_Ioc_vonMangoldt_smul_sub_le`, and $`M` is bounded through the explicit
+estimate $`\psi(k) - \theta(k) < (367 / 8000000) k`, in which $`367 / 8000000` is the margin
+$`(1 - 3 \varepsilon) / 8 - 0.1239`.
 
 This is the step of Bennett and Siksek's argument that passes from a character sum over primes,
-weighted by `log p`, to the same sum weighted by the von Mangoldt function.
+weighted by $`\log p`, to the same sum weighted by the von Mangoldt function.
 
 ## Main results
 
-* `Chebyshev.psi_sub_theta_lt_mul_of_two_mul_ten_pow_le`: for `k ≥ 2 · 10 ^ 10`,
-  `ψ(k) - θ(k) < (367 / 8000000) k`.
-* `Chebyshev.psi_sub_theta_sub_psi_sub_theta_half_lt`: the bound for `M`.
-* `Chebyshev.lt_norm_sum_Ioc_vonMangoldt_smul_of_le_norm_sum_filter_prime`: the implication
-  `‖P‖ ≥ (1 - 3 ε) k / 8 → ‖V‖ > 0.1239 k`, for coefficients in a real normed space.
+* {forward}`Chebyshev.psi_sub_theta_lt_mul_of_two_mul_ten_pow_le`: for $`k \ge 2 \cdot 10^{10}`,
+  $`\psi(k) - \theta(k) < (367 / 8000000) k`.
+* {forward}`Chebyshev.psi_sub_theta_sub_psi_sub_theta_half_lt`: the bound for $`M`.
+* {forward}`Chebyshev.lt_norm_sum_Ioc_vonMangoldt_smul_of_le_norm_sum_filter_prime`: the implication
+  $`\|P\| \ge (1 - 3 \varepsilon) k / 8 \to \|V\| > 0.1239 k`, for coefficients in a real normed
+  space.
 
 ## References
 
@@ -49,7 +54,7 @@ open scoped Chebyshev ArithmeticFunction.vonMangoldt
 
 namespace Chebyshev
 
-/-- For `k ≥ 2 · 10 ^ 10`, `(log k / log 2) k ^ (1 / 3) ≤ 35 k / 7290000`. -/
+/-- For $`k \ge 2 \cdot 10^{10}`, $`(\log k / \log 2) k^{1 / 3} \le 35 k / 7290000`. -/
 private theorem log_div_log_two_mul_rpow_le {k : ℝ} (hk : 2 * 10 ^ 10 ≤ k) :
     log k / log 2 * k ^ ((1 : ℝ) / 3) ≤ 35 * (k / 7290000) := by
   -- The quotient `log k / k ^ (2 / 3)` decreases beyond `exp (3 / 2)`, and at `k₀ = 2 · 10 ^ 10`
@@ -91,8 +96,8 @@ private theorem log_div_log_two_mul_rpow_le {k : ℝ} (hk : 2 * 10 ^ 10 ≤ k) :
           hk0.le
     _ = 35 * (k / 7290000) * log 2 := by ring
 
-/-- **An explicit bound for the prime-power mass.** For `k ≥ 2 · 10 ^ 10`,
-`ψ(k) - θ(k) < (367 / 8000000) k`. -/
+/-- *An explicit bound for the prime-power mass.* For $`k \ge 2 \cdot 10^{10}`,
+$`\psi(k) - \theta(k) < (367 / 8000000) k`. -/
 theorem psi_sub_theta_lt_mul_of_two_mul_ten_pow_le {k : ℝ} (hk : 2 * 10 ^ 10 ≤ k) :
     ψ k - θ k < 367 / 8000000 * k := by
   -- From `θ(t) ≤ 2 t`, `ψ(k) - θ(k) ≤ 2 (√k + (log k / log 2) k ^ (1 / 3))`, and beyond
@@ -120,10 +125,11 @@ theorem psi_sub_theta_lt_mul_of_two_mul_ten_pow_le {k : ℝ} (hk : 2 * 10 ^ 10 �
           zero_le_two
     _ < 367 / 8000000 * k := by linarith
 
-/-- **The prime-power mass of `(k / 2, k]`** (Bennett and Siksek, §6, end of Case I,
-pp. 369–370). For `k ≥ 2 · 10 ^ 10`, the von Mangoldt mass
-`M = (ψ(k) - θ(k)) - (ψ(k / 2) - θ(k / 2))` of the proper prime powers in `(k / 2, k]` is less than
-`((1 - 3 ε) / 8 - 0.1239) k` with `ε = 0.002811`; the constant is `367 / 8000000`. -/
+/-- *The prime-power mass of $`(k / 2, k]`* (Bennett and Siksek, §6, end of Case I, pp. 369–370).
+For $`k \ge 2 \cdot 10^{10}`, the von Mangoldt mass
+$`M = (\psi(k) - \theta(k)) - (\psi(k / 2) - \theta(k / 2))` of the proper prime powers in
+$`(k / 2, k]` is less than $`((1 - 3 \varepsilon) / 8 - 0.1239) k` with $`\varepsilon = 0.002811`;
+the constant is $`367 / 8000000`. -/
 theorem psi_sub_theta_sub_psi_sub_theta_half_lt {k : ℝ} (hk : 2 * 10 ^ 10 ≤ k) :
     ψ k - θ k - (ψ (k / 2) - θ (k / 2)) < ((1 - 3 * 0.002811) / 8 - 0.1239) * k := by
   have h := psi_sub_theta_lt_mul_of_two_mul_ten_pow_le hk
@@ -131,11 +137,11 @@ theorem psi_sub_theta_sub_psi_sub_theta_half_lt {k : ℝ} (hk : 2 * 10 ^ 10 ≤ 
   rw [hc]
   linarith [theta_le_psi (k / 2)]
 
-/-- **Prime powers do not erase the character-sum margin** (Bennett and Siksek, §6, end of Case I,
-pp. 369–370). Let `k ≥ 2 · 10 ^ 10` and let `b` have norm at most `1` at the proper prime powers
-`k / 2 < n ≤ k`. If the sum `P` of `(log p) b(p)` over the primes `k / 2 < p ≤ k` has
-`‖P‖ ≥ (1 - 3 ε) k / 8` with `ε = 0.002811`, then the sum `V` of `Λ(n) b(n)` over the integers
-`k / 2 < n ≤ k` has `‖V‖ > 0.1239 k`. -/
+/-- *Prime powers do not erase the character-sum margin* (Bennett and Siksek, §6, end of Case I, pp.
+369–370). Let $`k \ge 2 \cdot 10^{10}` and let {lean}`b` have norm at most $`1` at the proper prime
+powers $`k / 2 < n \le k`. If the sum $`P` of $`(\log p) b(p)` over the primes $`k / 2 < p \le k`
+has $`\|P\| \ge (1 - 3 \varepsilon) k / 8` with $`\varepsilon = 0.002811`, then the sum $`V` of
+$`\Lambda(n) b(n)` over the integers $`k / 2 < n \le k` has $`\|V\| > 0.1239 k`. -/
 theorem lt_norm_sum_Ioc_vonMangoldt_smul_of_le_norm_sum_filter_prime {E : Type*}
     [SeminormedAddCommGroup E] [NormedSpace ℝ E] {b : ℕ → E} {k : ℝ}
     (hk : 2 * 10 ^ 10 ≤ k)

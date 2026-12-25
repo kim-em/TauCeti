@@ -8,22 +8,25 @@ module
 public import TauCeti.Algebra.Algebra.Unitization
 public import TauCeti.NoncommutativeGeometry.UniversalDifferential.TensorCoordinates
 
+set_option doc.verso true
+
 /-!
 # Functoriality of universal one-forms
 
-A nonunital algebra homomorphism `f : A →ₙₐ[k] B` induces a linear map on universal
-one-forms, sending `x • d a` to `Unitization.map f x • d (f a)`. This map commutes with
-the universal differential and intertwines both outer actions along the induced homomorphism
-of forced unitizations. In tensor coordinates it is the tensor product of `Unitization.map f`
-and `f`; in the multiplication-kernel model it applies `Unitization.map f` to both factors.
+A nonunital algebra homomorphism $`f` from $`A` to $`B` over $`k` induces a linear map on universal
+one-forms, sending $`x \cdot d a` to $`\operatorname{Unitization.map}(f)(x) \cdot d(f(a))`. This map
+commutes with the universal differential and intertwines both outer actions along the induced
+homomorphism of forced unitizations. In tensor coordinates it is the tensor product of
+{name}`Unitization.map` applied to $`f` and $`f`; in the multiplication-kernel model it applies
+{name}`Unitization.map` of $`f` to both factors.
 
 Identity and composition laws make these the degree-one maps used when transporting
 universal differential-form words along algebra homomorphisms. The forced unitization is
-retained even for unital algebras, and `f` need not preserve an existing unit.
+retained even for unital algebras, and $`f` need not preserve an existing unit.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1, universal differential forms.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1, universal differential forms.
 -/
 
 public section
@@ -57,7 +60,7 @@ theorem tensorEquiv_map (f : A →ₙₐ[k] B) (ω : UniversalOneForms k A) :
         (tensorEquiv k A ω) := by
   simp [map]
 
-/-- The induced map sends the word `x • d a` to `f⁺ x • d (f a)`. -/
+/-- The induced map sends the word $`x \cdot d a` to $`f^+(x) \cdot d(f(a))`. -/
 private theorem map_smul_d (f : A →ₙₐ[k] B) (x : Unitization k A) (a : A) :
     map k f (x • d k A a) = Unitization.map f x • d k B (f a) := by
   apply (tensorEquiv k B).injective

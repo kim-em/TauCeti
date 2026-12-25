@@ -14,14 +14,16 @@ import TauCeti.Analysis.MellinTransform.Windows
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.ErrorTransform
 import TauCeti.NumberTheory.LFunctions.DedekindZeta.Completed
 
+set_option doc.verso true
+
 /-!
 # Windowed lower bounds for the prime ideal counting error
 
-A one-sided lower bound for `ψ_K(x) - x` on arbitrarily far-out power windows implies
+A one-sided lower bound for $`\psi_K(x) - x` on arbitrarily far-out power windows implies
 zero-freeness of the Dedekind zeta function. The mean version controls only the weighted
 negative part of the error on those windows. The sign matters: the transform of
-`x - ψ_K(x)` has positive residues at real poles, as required by the windowed Landau theorem
-of Levent Alpöge (`Deduction.landau_window`).
+$`x - \psi_K(x)` has positive residues at real poles, as required by the windowed Landau theorem
+of Levent Alpöge ({forward}`Deduction.landau_window`).
 -/
 
 public section
@@ -35,9 +37,9 @@ open LFunctions
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- If the negative part of `ψ_K(x) - x`, weighted by `x ^ (-θ - 1)`, has integral at most
-`Y ^ η` on arbitrarily far-out windows `[Y, Y ^ L]` for each `η > 0`, then the Dedekind
-zeta function has no zeros to the right of `θ`. -/
+/-- If the negative part of $`\psi_K(x) - x`, weighted by $`x^{-\theta - 1}`, has integral at most
+$`Y^{\eta}` on arbitrarily far-out windows $`[Y, Y^L]` for each $`\eta > 0`, then the Dedekind
+zeta function has no zeros to the right of {lean}`θ`. -/
 theorem zeroFreeRightOf_dedekindZetaC_of_primePsi_window_integral_lower {θ L : ℝ}
     (hθ : 0 ≤ θ) (hL : 1 < L)
     (hwin : ∀ η : ℝ, 0 < η → ∃ᶠ Y in atTop,
@@ -84,9 +86,9 @@ theorem zeroFreeRightOf_dedekindZetaC_of_primePsi_window_integral_lower {θ L : 
   · exact (frequently_integral_mul_rpow_le_rpow_iff
       (fun x ↦ max (x - primePsi K univ x) 0) L θ η).mp (hwin η hη)
 
-/-- A lower bound `ψ_K(x) - x ≥ -C * x ^ θ` on windows `[Y, Y ^ L]` at arbitrarily large
-scales `Y`, for a fixed exponent `L > 1`, gives a zero-free half-plane `Re s > θ` for the
-Dedekind zeta function. -/
+/-- A lower bound $`\psi_K(x) - x \ge -C \cdot x^{\theta}` on windows $`[Y, Y^L]` at arbitrarily
+large scales $`Y`, for a fixed exponent $`L > 1`, gives a zero-free half-plane
+$`\operatorname{Re} s > \theta` for the Dedekind zeta function. -/
 theorem zeroFreeRightOf_dedekindZetaC_of_primePsi_hasWindows_lower {θ L C : ℝ}
     (hθ : 0 ≤ θ) (hL : 1 < L)
     (hwin : HasWindows {x | -(C * x ^ θ) ≤ primePsi K univ x - x} L) :

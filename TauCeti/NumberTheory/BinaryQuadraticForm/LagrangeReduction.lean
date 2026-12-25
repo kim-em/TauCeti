@@ -8,56 +8,65 @@ module
 public import Mathlib.Data.Int.Interval
 public import TauCeti.NumberTheory.BinaryQuadraticForm.Content
 import TauCeti.Algebra.Ring.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lagrange reduction of binary quadratic forms of nonsquare discriminant
 
-An integral binary quadratic form `a x² + b x y + c y²` is **Lagrange reduced** when
-`|b| ≤ |a| ≤ |c|`. Every form of nonsquare discriminant `D`, of either sign, is properly
-equivalent to a Lagrange reduced form. Choose a form in the `SL(2, ℤ)`-class whose leading
-coefficient has least absolute value; this least value is not zero, because a form of nonsquare
-discriminant does not represent zero on a primitive vector. A power of `T` then moves `b` into
-`[-|a|, |a|]` without changing `a`, and `|a| ≤ |c|` holds because `c` is the leading
-coefficient of a properly equivalent form.
+An integral binary quadratic form $`a x^2 + b x y + c y^2` is *Lagrange reduced* when
+$`|b| \le |a| \le |c|`. Every form of nonsquare discriminant $`D`, of either sign, is properly
+equivalent to a Lagrange reduced form. Choose a form in the
+$`\operatorname{SL}(2, \mathbb{Z})`-class whose leading coefficient has least absolute value; this
+least value is not zero, because a form of nonsquare discriminant does not represent zero on a
+primitive vector. A power of $`T` then moves $`b` into $`[-|a|, |a|]` without changing $`a`, and
+$`|a| \le |c|` holds because $`c` is the leading coefficient of a properly equivalent form.
 
-A Lagrange reduced form satisfies `3 |a| |c| ≤ |D|` whatever the sign of `D`. If `a c ≥ 0`, then
-`-D = 4 a c - b² ≥ 3 a c` because `b² ≤ a² ≤ a c`. If `a c < 0`, then `D = b² + 4 |a c|`. For
-`D ≠ 0` the coefficients `a` and `c` are nonzero, so `|b| ≤ |a| ≤ √(|D| / 3)` and
-`|c| ≤ |D| / 3`. Hence `lagrangeReducedForms D`, the set of Lagrange reduced forms of
-discriminant `D`, is an explicit finite and decidable set.
+A Lagrange reduced form satisfies $`3 |a| |c| \le |D|` whatever the sign of $`D`. If $`a c \ge 0`,
+then $`-D = 4 a c - b^2 \ge 3 a c` because $`b^2 \le a^2 \le a c`. If $`a c < 0`, then
+$`D = b^2 + 4 |a c|`. For $`D \ne 0` the coefficients $`a` and $`c` are nonzero, so
+$`|b| \le |a| \le \sqrt{|D| / 3}` and $`|c| \le |D| / 3`. Hence
+{forward_lean (ns := TauCeti.BinaryQuadraticForm.IsLagrangeReduced)}`lagrangeReducedForms D`, the
+set of Lagrange reduced forms of discriminant $`D`, is an explicit finite and decidable set.
 
-Together these show that forms of a nonsquare discriminant `D` fall into finitely many
-`SL(2, ℤ)`-classes; this is recorded, for every nonzero discriminant, square or not, as
-`TauCeti.BinaryQuadraticForm.finite_orbitRel_quotient_of_forall_discrim_eq`. For `D > 0` these
-are the indefinite forms, which the positive definite reduction theory of `TauCeti.reducedForms`
-does not cover; for `D < 0` that theory moreover counts the positive definite classes exactly.
-Unlike the reduced forms of a positive definite class, a class of indefinite forms can contain
-several Lagrange reduced forms: `x² + x y - y²` and `-x² - x y + y²` are both Lagrange reduced of
-discriminant `5`, and the rotation `S` carries the first to the second. So
-`lagrangeReducedForms D` meets every class without counting the classes.
+Together these show that forms of a nonsquare discriminant $`D` fall into finitely many
+$`\operatorname{SL}(2, \mathbb{Z})`-classes; this is recorded, for every nonzero discriminant,
+square or not, as
+{name (scope := "TauCeti.NumberTheory.BinaryQuadraticForm.FiniteClasses")}`TauCeti.BinaryQuadraticForm.finite_orbitRel_quotient_of_forall_discrim_eq`.
+For $`D > 0` these are the indefinite forms, which the positive definite reduction theory of
+{name (scope := "TauCeti.NumberTheory.BinaryQuadraticForm.Reduced")}`TauCeti.reducedForms` does not
+cover; for $`D < 0` that theory moreover counts the positive definite classes exactly. Unlike the
+reduced forms of a positive definite class, a class of indefinite forms can contain several Lagrange
+reduced forms: $`x^2 + x y - y^2` and $`-x^2 - x y + y^2` are both Lagrange reduced of discriminant
+$`5`, and the rotation $`S` carries the first to the second. So
+{forward_lean (ns := TauCeti.BinaryQuadraticForm.IsLagrangeReduced)}`lagrangeReducedForms D` meets
+every class without counting the classes.
 
 ## Main definitions
 
-* `TauCeti.BinaryQuadraticForm.IsLagrangeReduced`: the form satisfies `|b| ≤ |a| ≤ |c|`.
-* `TauCeti.BinaryQuadraticForm.lagrangeReducedForms D`: for `D ≠ 0`, the finite set of Lagrange
-  reduced forms of discriminant `D`.
+* {forward}`TauCeti.BinaryQuadraticForm.IsLagrangeReduced`: the form satisfies
+  $`|b| \le |a| \le |c|`.
+* {forward_lean}`TauCeti.BinaryQuadraticForm.lagrangeReducedForms D`: for $`D \ne 0`, the finite set
+  of Lagrange reduced forms of discriminant $`D`.
 
 ## Main results
 
-* `TauCeti.BinaryQuadraticForm.IsLagrangeReduced.three_mul_abs_a_mul_abs_c_le_abs_discrim`: a
-  Lagrange reduced form has `3 |a| |c| ≤ |D|`.
-* `TauCeti.BinaryQuadraticForm.IsLagrangeReduced.four_mul_sq_a_lt_discrim`: for a positive
-  nonsquare discriminant, a Lagrange reduced form has `4 a² < D`.
-* `TauCeti.BinaryQuadraticForm.mem_lagrangeReducedForms`: for `D ≠ 0`, the set
-  `lagrangeReducedForms D` contains every Lagrange reduced form of discriminant `D`.
-* `TauCeti.BinaryQuadraticForm.exists_smul_isLagrangeReduced`: every form of nonsquare
+* {forward}`TauCeti.BinaryQuadraticForm.IsLagrangeReduced.three_mul_abs_a_mul_abs_c_le_abs_discrim`:
+  a Lagrange reduced form has $`3 |a| |c| \le |D|`.
+* {forward}`TauCeti.BinaryQuadraticForm.IsLagrangeReduced.four_mul_sq_a_lt_discrim`: for a positive
+  nonsquare discriminant, a Lagrange reduced form has $`4 a^2 < D`.
+* {forward}`TauCeti.BinaryQuadraticForm.mem_lagrangeReducedForms`: for $`D \ne 0`, the set
+  {forward_lean (ns := TauCeti.BinaryQuadraticForm.IsLagrangeReduced)}`lagrangeReducedForms D`
+  contains every Lagrange reduced form of discriminant $`D`.
+* {forward}`TauCeti.BinaryQuadraticForm.exists_smul_isLagrangeReduced`: every form of nonsquare
   discriminant is properly equivalent to a Lagrange reduced form.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §2, Theorem 2.8, for Lagrange's argument in the
+* D. A. Cox, _Primes of the Form x² + ny²_, §2, Theorem 2.8, for Lagrange's argument in the
   positive definite case.
-* J. W. S. Cassels, *Rational Quadratic Forms*, Chapter 13, for binary forms of arbitrary
+* J. W. S. Cassels, _Rational Quadratic Forms_, Chapter 13, for binary forms of arbitrary
   discriminant.
 -/
 
@@ -68,17 +77,19 @@ open scoped MatrixGroups
 
 namespace TauCeti.BinaryQuadraticForm
 
-/-- The integral binary quadratic form `f = a x² + b x y + c y²` is **Lagrange reduced**:
-`|b| ≤ |a| ≤ |c|`.
+/-- The integral binary quadratic form $`f = a x^2 + b x y + c y^2` is *Lagrange reduced*:
+$`|b| \le |a| \le |c|`.
 
 Every form of nonsquare discriminant is properly equivalent to a Lagrange reduced form
-(`exists_smul_isLagrangeReduced`), and for a nonzero discriminant there are only finitely many
-Lagrange reduced forms (`mem_lagrangeReducedForms`). A class can contain several of them. -/
+({forward}`exists_smul_isLagrangeReduced`), and for a nonzero discriminant there are only finitely
+many Lagrange reduced forms ({forward}`mem_lagrangeReducedForms`). A class can contain several of
+them. -/
 def IsLagrangeReduced (f : BinaryQuadraticForm ℤ) : Prop :=
   |f.b| ≤ |f.a| ∧ |f.a| ≤ |f.c|
 deriving Decidable
 
-/-- The form `f = a x² + b x y + c y²` is Lagrange reduced exactly when `|b| ≤ |a| ≤ |c|`. -/
+/-- The form $`f = a x^2 + b x y + c y^2` is Lagrange reduced exactly when $`|b| \le |a| \le |c|`.
+-/
 theorem isLagrangeReduced_iff {f : BinaryQuadraticForm ℤ} :
     f.IsLagrangeReduced ↔ |f.b| ≤ |f.a| ∧ |f.a| ≤ |f.c| :=
   Iff.rfl
@@ -87,7 +98,7 @@ namespace IsLagrangeReduced
 
 variable {f : BinaryQuadraticForm ℤ}
 
-/-- A Lagrange reduced form `a x² + b x y + c y²` has `3 |a| |c| ≤ |b² - 4 a c|`. -/
+/-- A Lagrange reduced form $`a x^2 + b x y + c y^2` has $`3 |a| |c| \le |b^2 - 4 a c|`. -/
 theorem three_mul_abs_a_mul_abs_c_le_abs_discrim (hf : f.IsLagrangeReduced) :
     3 * (|f.a| * |f.c|) ≤ |f.discrim| := by
   obtain ⟨hb, hac⟩ := hf
@@ -120,8 +131,8 @@ theorem c_ne_zero (hf : f.IsLagrangeReduced) (hD : f.discrim ≠ 0) : f.c ≠ 0 
   intro hc
   exact hf.a_ne_zero hD (abs_nonpos_iff.mp (by simpa [hc] using hf.2))
 
-/-- A Lagrange reduced form `a x² + b x y + c y²` of positive nonsquare discriminant `D` has
-`4 a² < D`. -/
+/-- A Lagrange reduced form $`a x^2 + b x y + c y^2` of positive nonsquare discriminant $`D` has
+$`4 a^2 < D`. -/
 theorem four_mul_sq_a_lt_discrim (hf : f.IsLagrangeReduced) (hpos : 0 < f.discrim)
     (hD : ¬ IsSquare f.discrim) : 4 * f.a ^ 2 < f.discrim := by
   obtain ⟨hb, hac⟩ := isLagrangeReduced_iff.mp hf
@@ -144,28 +155,28 @@ theorem four_mul_sq_a_lt_discrim (hf : f.IsLagrangeReduced) (hpos : 0 < f.discri
 
 end IsLagrangeReduced
 
-/-- The Lagrange reduced forms `a x² + b x y + c y²` of discriminant `b² - 4 a c = D`.
+/-- The Lagrange reduced forms $`a x^2 + b x y + c y^2` of discriminant $`b^2 - 4 a c = D`.
 
-The definition searches the box `|a| ≤ √(|D| / 3)`, `|b| ≤ √(|D| / 3)`, `|c| ≤ |D| / 3` (with
-`Nat.sqrt` and natural division), which makes it a finite, decidable set;
-`mem_lagrangeReducedForms` shows that for `D ≠ 0` this box loses nothing. For `D = 0` the box only
-contains the zero form (`lagrangeReducedForms_zero`). -/
+The definition searches the box $`|a| \le \sqrt{|D| / 3}`, $`|b| \le \sqrt{|D| / 3}`,
+$`|c| \le |D| / 3` (with {name}`Nat.sqrt` and natural division), which makes it a finite, decidable
+set; {forward}`mem_lagrangeReducedForms` shows that for $`D \ne 0` this box loses nothing. For
+$`D = 0` the box only contains the zero form ({forward}`lagrangeReducedForms_zero`). -/
 def lagrangeReducedForms (D : ℤ) : Finset (BinaryQuadraticForm ℤ) :=
   {f ∈ (Icc (-(D.natAbs / 3).sqrt : ℤ) (D.natAbs / 3).sqrt ×ˢ
       Icc (-(D.natAbs / 3).sqrt : ℤ) (D.natAbs / 3).sqrt ×ˢ
       Icc (-(D.natAbs / 3 : ℕ) : ℤ) (D.natAbs / 3 : ℕ)).map equivProd.symm.toEmbedding |
     f.discrim = D ∧ f.IsLagrangeReduced}
 
-/-- The search box of `lagrangeReducedForms 0` contains only the zero form, which is Lagrange
-reduced of discriminant `0`. -/
+/-- The search box of {lean}`lagrangeReducedForms 0` contains only the zero form, which is Lagrange
+reduced of discriminant $`0`. -/
 @[simp] theorem lagrangeReducedForms_zero : lagrangeReducedForms 0 = {0} := by
   ext f
   simp +contextual [lagrangeReducedForms, IsLagrangeReduced, discrim_def, discrim,
     BinaryQuadraticForm.ext_iff, and_assoc]
 
-/-- **The Lagrange reduced forms of discriminant `D`**: for `D ≠ 0`, `f ∈ lagrangeReducedForms D`
-exactly when `f.discrim = D` and `f` is Lagrange reduced, so the box that `lagrangeReducedForms`
-searches loses nothing. -/
+/-- *The Lagrange reduced forms of discriminant {lean}`D`*: for $`D \ne 0`,
+{lean}`f ∈ lagrangeReducedForms D` exactly when {lean}`f.discrim = D` and {lean}`f` is Lagrange
+reduced, so the box that {name}`lagrangeReducedForms` searches loses nothing. -/
 @[simp] theorem mem_lagrangeReducedForms {D : ℤ} (hD : D ≠ 0) {f : BinaryQuadraticForm ℤ} :
     f ∈ lagrangeReducedForms D ↔ f.discrim = D ∧ f.IsLagrangeReduced := by
   refine mem_filter.trans <| and_iff_right_of_imp fun ⟨hd, hf⟩ ↦ mem_map_equiv.2 ?_
@@ -190,7 +201,7 @@ searches loses nothing. -/
     Int.abs_eq_natAbs]
   lia
 
-/-- **Lagrange reduction**: every integral binary quadratic form of nonsquare discriminant is
+/-- *Lagrange reduction*: every integral binary quadratic form of nonsquare discriminant is
 properly equivalent to a Lagrange reduced form. -/
 theorem exists_smul_isLagrangeReduced (f : BinaryQuadraticForm ℤ) (hf : ¬ IsSquare f.discrim) :
     ∃ γ : SL(2, ℤ), (γ • f).IsLagrangeReduced := by
@@ -224,15 +235,16 @@ theorem exists_smul_isLagrangeReduced (f : BinaryQuadraticForm ℤ) (hf : ¬ IsS
   exact ⟨hb, hc⟩
 
 /-- A form of nonsquare discriminant is properly equivalent to a member of the finite set
-`lagrangeReducedForms` of its discriminant. -/
+{name}`lagrangeReducedForms` of its discriminant. -/
 theorem exists_smul_mem_lagrangeReducedForms (f : BinaryQuadraticForm ℤ)
     (hf : ¬ IsSquare f.discrim) : ∃ γ : SL(2, ℤ), γ • f ∈ lagrangeReducedForms f.discrim := by
   have hD : f.discrim ≠ 0 := ne_zero_of_not_isSquare hf
   obtain ⟨γ, hγ⟩ := exists_smul_isLagrangeReduced f hf
   exact ⟨γ, (mem_lagrangeReducedForms hD).2 ⟨discrim_smul γ f, hγ⟩⟩
 
-/-! The two Lagrange reduced forms `x² + x y - y²` and `-x² - x y + y²` of discriminant `5` are
-properly equivalent, by the rotation `S`; so a class can contain several Lagrange reduced forms. -/
+/-! The two Lagrange reduced forms $`x^2 + x y - y^2` and $`-x^2 - x y + y^2` of discriminant $`5`
+are properly equivalent, by the rotation $`S`; so a class can contain several Lagrange reduced
+forms. -/
 
 example : (⟨1, 1, -1⟩ : BinaryQuadraticForm ℤ).IsLagrangeReduced ∧
     (⟨-1, -1, 1⟩ : BinaryQuadraticForm ℤ).IsLagrangeReduced := by

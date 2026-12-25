@@ -11,6 +11,9 @@ import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 import TauCeti.NumberTheory.Chebotarev.CyclotomicRamification
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Ramification
 import TauCeti.RingTheory.DedekindDomain.Ideal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclotomic Frobenius fibres and arithmetic progressions
@@ -19,23 +22,24 @@ Away from the cyclotomic level, the fibre of an automorphism is the set of prime
 reduces to its cyclotomic character. This identifies the arithmetic Frobenius convention with
 arithmetic progressions: the residue is the character itself, not its inverse.
 
-For a cyclotomic extension of `ℚ` of nonzero level `n` with `n % 4 ≠ 2`, the identification
-holds at every prime: primes dividing the level ramify and their residues are not units.
-The restriction excludes levels twice an odd number, where `2` is unramified. In particular,
-the four Frobenius fibres of `ℚ(ζ₅)` are precisely the four invertible residue classes modulo five.
-At every nonzero level the symmetric difference is finite, which suffices to transfer density
-from Frobenius fibres to arithmetic progressions.
+For a cyclotomic extension of $`\mathbb{Q}` of nonzero level $`n` with {forward_lean}`n % 4 ≠ 2`,
+the identification holds at every prime: primes dividing the level ramify and their residues are not
+units. The restriction excludes levels twice an odd number, where $`2` is unramified. In particular,
+the four Frobenius fibres of $`\mathbb{Q}(\zeta_5)` are precisely the four invertible residue
+classes modulo five. At every nonzero level the symmetric difference is finite, which suffices to
+transfer density from Frobenius fibres to arithmetic progressions.
 
-The same computation in any Galois extension containing a primitive `m`-th root of unity gives
-`natCast_absNorm_eq_of_mem_frobeniusPrimeSet`: away from `m`, the primes of the Frobenius fibre of
-`σ` have norm congruent modulo `m` to that of any prime, possibly ramified, at which `σ` is a
-Frobenius.
+The same computation in any Galois extension containing a primitive $`m`-th root of unity gives
+{forward (full := NumberField.Chebotarev.natCast_absNorm_eq_of_mem_frobeniusPrimeSet)}`natCast_absNorm_eq_of_mem_frobeniusPrimeSet`:
+away from $`m`, the primes of the Frobenius fibre of $`\sigma` have norm congruent modulo $`m` to
+that of any prime, possibly ramified, at which $`\sigma` is a Frobenius.
 
 ## References
 
-* L. Washington, *Introduction to Cyclotomic Fields*, Chapter 2.
+* L. Washington, _Introduction to Cyclotomic Fields_, Chapter 2.
 * The Frobenius computation is the existing
-  `mem_frobeniusPrimeSet_mk_iff_restrictNormal_autToPow`, specialized to a trivial lower extension.
+  {name (full := NumberField.Chebotarev.mem_frobeniusPrimeSet_mk_iff_restrictNormal_autToPow)}`mem_frobeniusPrimeSet_mk_iff_restrictNormal_autToPow`,
+  specialized to a trivial lower extension.
 -/
 
 public section
@@ -70,11 +74,12 @@ section Congruence
 variable {K N : Type*} [Field K] [NumberField K] [Field N] [NumberField N] [Algebra K N]
   [IsGalois K N] {m : ℕ} [NeZero m]
 
-/-- **The primes of a Frobenius fibre are congruent modulo the level.** Let `N / K` be Galois,
-let `ζ ∈ N` be a primitive `m`-th root of unity, and let `σ` be an arithmetic Frobenius at a prime
-`Q₀` of `𝓞 N` above a prime `𝔭₀` of `𝓞 K` not dividing `m`; `𝔭₀` may be ramified in `N`. Every
-prime `𝔭` not dividing `m` in the Frobenius fibre of `σ` has norm congruent to that of `𝔭₀`
-modulo `m`: `σ` raises `ζ` to both norms. -/
+/-- *The primes of a Frobenius fibre are congruent modulo the level.* Let $`N / K` be Galois, let
+$`\zeta \in N` be a primitive {lean}`m`-th root of unity, and let {lean}`σ` be an arithmetic
+Frobenius at a prime {lean}`Q₀` of {lean}`𝓞 N` above a prime {lean}`𝔭₀` of {lean}`𝓞 K` not dividing
+{lean}`m`; {lean}`𝔭₀` may be ramified in {lean}`N`. Every prime {lean}`𝔭` not dividing {lean}`m` in
+the Frobenius fibre of {lean}`σ` has norm congruent to that of {lean}`𝔭₀` modulo {lean}`m`:
+{lean}`σ` raises {lean}`ζ` to both norms. -/
 theorem natCast_absNorm_eq_of_mem_frobeniusPrimeSet {ζ : N} (hζ : IsPrimitiveRoot ζ m)
     {𝔭₀ : HeightOneSpectrum (𝓞 K)} (hm₀ : (m : 𝓞 K) ∉ 𝔭₀.asIdeal) (Q₀ : Ideal (𝓞 N))
     [Q₀.LiesOver 𝔭₀.asIdeal] {σ : N ≃ₐ[K] N} (hσ : IsArithFrobAt (𝓞 K) σ Q₀)
@@ -92,8 +97,8 @@ variable (F : Type*) [Field F] [NumberField F] (n : ℕ) [NeZero n]
 
 variable [IsGalois ℚ F]
 
-/-- Away from the level, a prime of `𝓞 ℚ` lies in the cyclotomic Frobenius fibre tagged by a
-unit `a` modulo `n` exactly when its norm is congruent to `a` modulo `n`. -/
+/-- Away from the level, a prime of {lean}`𝓞 ℚ` lies in the cyclotomic Frobenius fibre tagged by a
+unit {lean}`a` modulo {lean}`n` exactly when its norm is congruent to {lean}`a` modulo {lean}`n`. -/
 theorem mem_frobeniusPrimeSet_galEquivZMod_symm_iff {𝔭 : HeightOneSpectrum (𝓞 ℚ)}
     (hm : (n : 𝓞 ℚ) ∉ 𝔭.asIdeal) (a : (ZMod n)ˣ) :
     𝔭 ∈ frobeniusPrimeSet ℚ F (ConjClasses.mk ((Rat.galEquivZMod n F).symm a)) ↔
@@ -103,8 +108,8 @@ theorem mem_frobeniusPrimeSet_galEquivZMod_symm_iff {𝔭 : HeightOneSpectrum (�
     ZMod.unitsMap_self, MonoidHom.id_apply, MulEquiv.apply_symm_apply, eq_comm]
 
 /-- At a nonzero level not congruent to two modulo four, a cyclotomic Frobenius fibre over
-`ℚ` is exactly an invertible arithmetic progression. Primes dividing the level belong to neither
-side. -/
+$`\mathbb{Q}` is exactly an invertible arithmetic progression. Primes dividing the level belong to
+neither side. -/
 -- Rewrite before simp expands the inverse cyclotomic Galois equivalence.
 @[simp↓]
 theorem frobeniusPrimeSet_galEquivZMod_symm_eq_setOf_natCast_absNorm_eq (hn : n % 4 ≠ 2)

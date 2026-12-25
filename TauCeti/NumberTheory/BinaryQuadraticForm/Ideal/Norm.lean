@@ -9,23 +9,25 @@ public import TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.Basic
 public import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # The absolute norm of a binary quadratic form ideal
 
-The two-generator form ideal has index `|a|` in its actual quadratic order. This is
+The two-generator form ideal has index $`|a|` in its actual quadratic order. This is
 computed from the determinant of the integral basis change and applies to both field and
-split quadratic algebras whenever `a ≠ 0`.
+split quadratic algebras whenever $`a \ne 0`.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7, Theorem 7.7.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7, Theorem 7.7.
 -/
 
 public section
 
 namespace TauCeti.BinaryQuadraticForm
 
-/-- The index, hence absolute norm, of the two-generator form ideal is `|a|`. -/
+/-- The index, hence absolute norm, of the two-generator form ideal is $`|a|`. -/
 theorem relIndex_orderIdeal (f : BinaryQuadraticForm ℤ) (D : ℤ)
     (hf : f.discrim = D) (ha : f.a ≠ 0) :
     ((f.orderIdeal D hf).restrictScalars ℤ).toAddSubgroup.relIndex
@@ -75,7 +77,7 @@ theorem relIndex_orderIdeal (f : BinaryQuadraticForm ℤ) (D : ℤ)
   rw [Module.Basis.det_apply, hmat, Matrix.det_fin_two]
   simp
 
-/-- The native nonsquare fractional ideal has absolute norm `|a|` in its order. -/
+/-- The native nonsquare fractional ideal has absolute norm $`|a|` in its order. -/
 theorem relIndex_fractionalIdeal (f : BinaryQuadraticForm ℤ) (D : ℤ)
     (hf : f.discrim = D) [Fact (¬ IsSquare D)] :
     ((f.fractionalIdeal D hf :

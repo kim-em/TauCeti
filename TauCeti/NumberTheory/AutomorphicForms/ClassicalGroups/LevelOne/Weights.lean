@@ -8,20 +8,23 @@ module
 public import Mathlib.Data.Int.ModEq
 public import TauCeti.RepresentationTheory.ClassicalGroups.DominantWeight
 import Mathlib.Algebra.Ring.Int.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric weight vectors for level-one classical groups
 
-`TauCeti.ModularForm.ClassicalWeightVector` uses a self-dual `TauCeti.DominantWeight` for
-the doubled integer coordinates and requires them to have the same parity.
-`TauCeti.ModularForm.ClassicalWeightVector.ofDoubledCoords` constructs the vector directly
+{forward}`TauCeti.ModularForm.ClassicalWeightVector` uses a self-dual {name}`TauCeti.DominantWeight`
+for the doubled integer coordinates and requires them to have the same parity.
+{forward}`TauCeti.ModularForm.ClassicalWeightVector.ofDoubledCoords` constructs the vector directly
 from coordinates with these properties.
-`TauCeti.ModularForm.ClassicalWeightVector.IsRegular` tests adjacent drops; the pairwise
-characterization gives the regularity condition of Chenevier–Taïbi, §1.2 and §2.2 of
-*Discrete series multiplicities for classical groups over ℤ and level 1 algebraic cusp forms*.
-`TauCeti.ModularForm.ClassicalWeightVector.isRegular_iff_lt_of_two_mul_add_one_lt` restates it
-through the coordinates before the middle, which determine the vector.
-`TauCeti.ModularForm.ClassicalWeightVector.IsIntegral` says that all weights are integers.
+{forward}`TauCeti.ModularForm.ClassicalWeightVector.IsRegular` tests adjacent drops; the pairwise
+characterization gives the regularity condition of Chenevier–Taïbi, §1.2 and §2.2 of _Discrete
+series multiplicities for classical groups over ℤ and level 1 algebraic cusp forms_.
+{forward}`TauCeti.ModularForm.ClassicalWeightVector.isRegular_iff_lt_of_two_mul_add_one_lt` restates
+it through the coordinates before the middle, which determine the vector.
+{forward}`TauCeti.ModularForm.ClassicalWeightVector.IsIntegral` says that all weights are integers.
 -/
 
 public section
@@ -140,9 +143,9 @@ theorem isRegular_iff_no_repeated_coordinates_except_central_zero (w : Classical
       exact hnot ⟨hdiv, hmid⟩
     exact lt_of_le_of_ne (w.toDominantWeight.antitone hlt.le) (Ne.symm hne)
 
-/-! ### The coordinates before the middle -/
+/-! ## The coordinates before the middle -/
 
-/-- Any two doubled coordinates of a weight vector have the same remainder modulo `2`. -/
+/-- Any two doubled coordinates of a weight vector have the same remainder modulo $`2`. -/
 theorem doubledCoords_emod_two (w : ClassicalWeightVector m) (i j : Fin m) :
     w.doubledCoords i % 2 = w.doubledCoords j % 2 := by
   have h := w.modEq_two i j
@@ -178,7 +181,7 @@ theorem ext_of_two_mul_add_one_lt {v w : ClassicalWeightVector m}
     exact neg_injective this
 
 /-- A weight vector is regular exactly when its coordinates before the middle strictly
-decrease and, unless `4 ∣ m`, are positive. -/
+decrease and, unless $`4 \mid m`, are positive. -/
 theorem isRegular_iff_lt_of_two_mul_add_one_lt (w : ClassicalWeightVector m) :
     w.IsRegular ↔
       (∀ ⦃i j : Fin m⦄, i < j → 2 * (j : ℕ) + 1 < m → w.doubledCoords j < w.doubledCoords i) ∧
@@ -226,7 +229,7 @@ theorem isRegular_iff_lt_of_two_mul_add_one_lt (w : ClassicalWeightVector m) :
 
 /-- A weight vector is integral when all its weights are integers, that is, when all its doubled
 coordinates are even. Since the doubled coordinates share one parity, a nonempty weight vector
-that is not integral has all its doubled coordinates odd (`not_isIntegral_iff`). -/
+that is not integral has all its doubled coordinates odd ({forward}`not_isIntegral_iff`). -/
 def IsIntegral (w : ClassicalWeightVector m) : Prop :=
   ∀ k, Even (w.doubledCoords k)
 

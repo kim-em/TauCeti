@@ -12,12 +12,14 @@ import TauCeti.Analysis.SpecialFunctions.Log.Asymptotics
 import TauCeti.NumberTheory.Chebyshev.ExceptionalMainTerm
 import TauCeti.NumberTheory.PrimeCounting.WindowBudget
 
+set_option doc.verso true
+
 /-!
 # Lower bounds for prime counts in square-root windows
 
 A real zero can deplete a progression, but its effective gap from one controls the loss
 in a relative prime-counting estimate. If the logarithm of the window endpoint dominates
-`log Y * (log q + log Y)`, the resulting count still exceeds any fixed power below one
+$`\log Y \cdot (\log q + \log Y)`, the resulting count still exceeds any fixed power below one
 of the upper endpoint. This lower bound is useful when discarding primes on the strength
 of an absolute power-saving count, rather than a relative estimate.
 
@@ -35,11 +37,12 @@ open Filter Finset Real TauCeti.Real
 
 namespace Chebyshev
 
-/-- Relative endpoint estimates on `(√U, U]` imply a lower bound of order
-`U / (q * φ(q) * log U)`, including in a class depleted by a real zero. For a positive
-exceptional coefficient it suffices to have a nonprincipal quadratic character at level `q`
-with a zero at `β`; a nonpositive coefficient needs no character witness. The constant in the
-lower bound is absolute, even when the threshold in `U` depends on the lower bound for `β`. -/
+/-- Relative endpoint estimates on $`(\sqrt{U}, U]` imply a lower bound of order
+$`U / (q \cdot \varphi(q) \cdot \log U)`, including in a class depleted by a real zero. For a
+positive exceptional coefficient it suffices to have a nonprincipal quadratic character at level
+$`q` with a zero at $`\beta`; a nonpositive coefficient needs no character witness. The constant in
+the lower bound is absolute, even when the threshold in $`U` depends on the lower bound for
+$`\beta`. -/
 theorem exists_eventually_mul_div_le_card_primeCountAP_window_of_relative_error :
     ∃ d > (0 : ℝ), ∀ {δ : ℝ}, 0 < δ →
       ∀ᶠ U : ℝ in atTop, ∀ (q : ℕ) [NeZero q] (a : ZMod q), ∀ β ∈ Set.Icc δ 1, ∀ w ≤ 1,
@@ -69,11 +72,11 @@ theorem exists_eventually_mul_div_le_card_primeCountAP_window_of_relative_error 
     _ ≤ _ := (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hμ (by linarith))
       (by positivity [log_nonneg (one_le_two.trans hU)])).trans (hcount q a β hβ w hw hhi hlo)
 
-/-- For sufficiently separated scales, a Gallagher-style relative estimate at `U` and
-`√U` yields at least `U^γ` primes of the given class in `(√U, U]`, for every fixed `γ < 1`.
-The threshold in `Y` is independent of the modulus, class, window endpoint and real zero.
-The positive lower bound `δ` on `β` is fixed in advance. Use `w = 0` and `β = 1` for an
-estimate without an exceptional term. -/
+/-- For sufficiently separated scales, a Gallagher-style relative estimate at $`U` and $`\sqrt{U}`
+yields at least $`U^{\gamma}` primes of the given class in $`(\sqrt{U}, U]`, for every fixed
+$`\gamma < 1`. The threshold in $`Y` is independent of the modulus, class, window endpoint and real
+zero. The positive lower bound {lean}`δ` on $`\beta` is fixed in advance. Use $`w = 0` and
+$`\beta = 1` for an estimate without an exceptional term. -/
 theorem eventually_rpow_le_card_primeCountAP_window_of_relative_estimate
     {c γ δ : ℝ} (hc : 0 < c) (hγ : γ < 1) (hδ : 0 < δ) (C : ℝ) :
     ∀ᶠ Y : ℝ in atTop, ∀ {q : ℕ} [NeZero q] (a : ZMod q) {U : ℝ},

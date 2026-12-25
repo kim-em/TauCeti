@@ -8,16 +8,18 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 
+set_option doc.verso true
+
 /-!
 # Zero sums for whole-interval Perron formulas
 
-A sum over zeros with real parts at most `σ`, where `σ ≥ 1/2`, is bounded by
-`2 X^σ` times their capped reciprocal weight, uniformly in the lower endpoint. The subtraction
-in `(X^ρ - a^ρ) / ρ` is essential near `ρ = 0`: integrating the power derivative avoids
-separately bounding the two endpoint powers divided by `ρ`.
+A sum over zeros with real parts at most $`\sigma`, where $`\sigma \ge 1/2`, is bounded by
+$`2 X^{\sigma}` times their capped reciprocal weight, uniformly in the lower endpoint. The
+subtraction in $`(X^{\rho} - a^{\rho}) / \rho` is essential near $`\rho = 0`: integrating the power
+derivative avoids separately bounding the two endpoint powers divided by $`\rho`.
 
 For the character prime number theorem and its exceptional term, see Iwaniec–Kowalski,
-*Analytic Number Theory*, Theorem 5.27. This estimate uses the full interval rather than
+_Analytic Number Theory_, Theorem 5.27. This estimate uses the full interval rather than
 summing the zero estimates on dyadic blocks.
 -/
 
@@ -58,7 +60,7 @@ namespace Finset
 open Complex Real TauCeti
 
 /-- The weighted whole-interval zero sum is bounded by the capped reciprocal mass of its
-spectrum. In particular the left half of the strip can be treated with `σ = 1/2`, without
+spectrum. In particular the left half of the strip can be treated with $`\sigma = 1/2`, without
 any logarithmic factor from the kernel itself. -/
 theorem norm_sum_subtractedPerron_le (S : Finset ℂ) (m : ℂ → ℕ) {a X σ : ℝ}
     (ha : 1 ≤ a) (haX : a ≤ X) (hσ : 1 / 2 ≤ σ)
@@ -71,10 +73,10 @@ theorem norm_sum_subtractedPerron_le (S : Finset ℂ) (m : ℂ → ℕ) {a X σ 
   exact mul_le_mul_of_nonneg_left (norm_subtractedPerron_le ha haX hσ (hS ρ hρ))
     (Nat.cast_nonneg _)
 
-/-- In a whole-interval explicit formula, retain the contribution of a real exceptional zero
-at the upper endpoint and bound the nonexceptional sum by its capped reciprocal weight. The
-coefficient `e` can be set to `0` if there is no exceptional zero, or to `1` for a simple zero.
-The lower endpoint of the retained term costs at most `2 * |e| * a`. -/
+/-- In a whole-interval explicit formula, retain the contribution of a real exceptional zero at the
+upper endpoint and bound the nonexceptional sum by its capped reciprocal weight. The coefficient
+{lean}`e` can be set to $`0` if there is no exceptional zero, or to $`1` for a simple zero. The
+lower endpoint of the retained term costs at most $`2 \cdot |e| \cdot a`. -/
 theorem norm_add_exceptionalTerm_le_of_subtractedPerron (S : Finset ℂ) (m : ℂ → ℕ)
     {P : ℂ} {a X σ β e E : ℝ} (ha : 1 ≤ a) (haX : a ≤ X) (hσ : 1 / 2 ≤ σ)
     (hβ₀ : 1 / 2 ≤ β) (hβ₁ : β ≤ 1) (hS : ∀ ρ ∈ S, ρ.re ≤ σ)

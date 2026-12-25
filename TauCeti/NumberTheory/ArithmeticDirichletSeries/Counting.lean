@@ -16,73 +16,80 @@ public import TauCeti.RingTheory.Ideal.Quotient.HasFiniteQuotients.Norm
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.NormCoeff
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Weight
 public import TauCeti.Order.Northcott.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting carriers for ideals and prime ideals
 
 This file counts nonzero integral ideals, height-one primes, and prime-power ideals by absolute
-norm, using an inclusive *real* cutoff `x`: an object of norm exactly `x` is counted.
+norm, using an inclusive _real_ cutoff $`x`: an object of norm exactly $`x` is counted.
 
-The common core is Mathlib's `Northcott` property: a function `N : ι → ℕ` is Northcott when each
-set `{i | N i ≤ B}` is finite.  For such an `N`:
+The common core is Mathlib's {name}`Northcott` property: a function $`N : \iota \to \mathbb{N}` is
+Northcott when each set $`\{i \mid N(i) \le B\}` is finite. For such an $`N`:
 
-* `TauCeti.normLE N x` is the finite set of indices with `(N i : ℝ) ≤ x`;
-* `TauCeti.summatory N w x` is the inclusive sum of a weight `w` over `TauCeti.normLE N x`.
+* {forward}`TauCeti.normLE` applied to $`N` and $`x` is the finite set of indices with
+  $`(N i : \mathbb{R}) \le x`;
+* {forward}`TauCeti.summatory` applied to $`N`, $`w` and $`x` is the inclusive sum of a weight $`w`
+  over {forward}`TauCeti.normLE` applied to $`N` and $`x`.
 
-Two instances of this core carry the arithmetic content, `TauCeti.idealsLE` for the nonzero
-integral ideals of `𝓞 K` and `TauCeti.primesLE` for the height-one primes, with
-`TauCeti.idealSummatory`, `TauCeti.primeSummatory`, and `TauCeti.primePowerSummatory` the associated
-summatory functions. The two named prime-counting specializations are
-`TauCeti.primeTheta`, the logarithmically weighted count, and `TauCeti.primeCount`, the
-unweighted one; both are restricted to a set `S` of height-one primes through `Set.indicator`,
-so no decidability hypothesis is needed on `S`.
+Two instances of this core carry the arithmetic content, {forward}`TauCeti.idealsLE` for the nonzero
+integral ideals of $`\mathcal{O} K` and {forward}`TauCeti.primesLE` for the height-one primes, with
+{forward}`TauCeti.idealSummatory`, {forward}`TauCeti.primeSummatory`, and
+{forward}`TauCeti.primePowerSummatory` the associated summatory functions. The two named
+prime-counting specializations are {forward}`TauCeti.primeTheta`, the logarithmically weighted
+count, and {forward}`TauCeti.primeCount`, the unweighted one; both are restricted to a set $`S` of
+height-one primes through {name}`Set.indicator`, so no decidability hypothesis is needed on $`S`.
 
-A prime-power ideal is `𝔭 ^ k` for a unique height-one prime `𝔭` and a unique `k ≥ 1`;
-`TauCeti.primePowerBase` and `TauCeti.primePowerExponent` name that pair, and
-`TauCeti.idealPrimePower_eq_of_base_eq_of_exponent_eq` records that it determines the ideal.  The
-exponent is `1` exactly on the primes themselves, which is `TauCeti.primePowerExponent_eq_one_iff`;
-`TauCeti.IdealPrimePower.ofPrime` is the resulting inclusion of the prime carrier into the
-prime-power carrier, and `TauCeti.primePowerSummatory_eq_primeSummatory` uses it to read a
-prime-power sum concentrated on the exponent-one part as a sum over primes.
+A prime-power ideal is $`\mathfrak{p}^k` for a unique height-one prime $`\mathfrak{p}` and a unique
+$`k \ge 1`; {forward}`TauCeti.primePowerBase` and {forward}`TauCeti.primePowerExponent` name that
+pair, and {forward}`TauCeti.idealPrimePower_eq_of_base_eq_of_exponent_eq` records that it determines
+the ideal. The exponent is $`1` exactly on the primes themselves, which is
+{forward}`TauCeti.primePowerExponent_eq_one_iff`; {forward}`TauCeti.IdealPrimePower.ofPrime` is the
+resulting inclusion of the prime carrier into the prime-power carrier, and
+{forward}`TauCeti.primePowerSummatory_eq_primeSummatory` uses it to read a prime-power sum
+concentrated on the exponent-one part as a sum over primes.
 
-`TauCeti.idealsLE_filter_dvd` identifies the ideals below a cutoff divisible by a fixed nonzero
-ideal `P` with the multiples of `P`, and `TauCeti.idealSummatory_ite_dvd` reads the corresponding
-part of a summatory function at the rescaled cutoff `x / N(P)`.
+{forward}`TauCeti.idealsLE_filter_dvd` identifies the ideals below a cutoff divisible by a fixed
+nonzero ideal $`P` with the multiples of $`P`, and {forward}`TauCeti.idealSummatory_ite_dvd` reads
+the corresponding part of a summatory function at the rescaled cutoff $`x / N(P)`.
 
 Two lemmas move a summatory function between the three carriers.
-`TauCeti.idealSummatory_eq_primePowerSummatory` reads an ideal weight vanishing off the prime
-powers as a prime-power weight, and `TauCeti.idealSummatory_eq_sum_range_absNormFiber` regroups an
-ideal summatory function into the partial sum, over `n ≤ ⌊x⌋₊`, of the total mass on the norm
-fibre at `n`; `TauCeti.idealSummatory_eq_sum_Icc_normCoeff` writes the same regrouping as a
-partial sum of `TauCeti.normCoeff`.  Together they present a sum over prime powers as a partial
-sum of an `ArithmeticFunction`, which is the shape a Tauberian theorem consumes.
+{forward}`TauCeti.idealSummatory_eq_primePowerSummatory` reads an ideal weight vanishing off the
+prime powers as a prime-power weight, and
+{forward}`TauCeti.idealSummatory_eq_sum_range_absNormFiber` regroups an ideal summatory function
+into the partial sum, over $`n \le \lfloor x\rfloor_+`, of the total mass on the norm fibre at $`n`;
+{forward}`TauCeti.idealSummatory_eq_sum_Icc_normCoeff` writes the same regrouping as a partial sum
+of {name}`TauCeti.normCoeff`. Together they present a sum over prime powers as a partial sum of an
+{name}`ArithmeticFunction`, which is the shape a Tauberian theorem consumes.
 
-For `0 ≤ x`, a real cutoff and its floor select the same indices, so
-`TauCeti.normLE_eq_normLE_natFloor` and `TauCeti.summatory_eq_summatory_natFloor` convert between
-the real and natural conventions. The small-cutoff cases are degenerate for a reason worth
-recording: a nonzero ideal has absolute norm at least `1`, and a height-one prime at least `2`, so
-`TauCeti.idealsLE_one` isolates the unit ideal and `TauCeti.primesLE_eq_empty_of_lt_two` empties the
-prime carrier below `2`.
+For $`0 \le x`, a real cutoff and its floor select the same indices, so
+{name}`TauCeti.normLE_eq_normLE_natFloor` and {name}`TauCeti.summatory_eq_summatory_natFloor`
+convert between the real and natural conventions. The small-cutoff cases are degenerate for a reason
+worth recording: a nonzero ideal has absolute norm at least $`1`, and a height-one prime at least
+$`2`, so {forward}`TauCeti.idealsLE_one` isolates the unit ideal and
+{forward}`TauCeti.primesLE_eq_empty_of_lt_two` empties the prime carrier below $`2`.
 
 The counts are additive over a finite pairwise disjoint family of prime sets, as recorded by
-`TauCeti.primeTheta_biUnion_finset` and `TauCeti.primeCount_biUnion_finset`. Modifying a weight on a
-finite set, or a prime set on a finite symmetric difference, changes a summatory function by a
-quantity that is eventually the *constant* total discrepancy; this is
-`TauCeti.eventually_summatory_sub_eq` and its two prime specializations. These results show that
-finite changes do not affect a density. In the same spirit,
-`TauCeti.primeTheta_isLittleO_of_finite` records that a finite set of primes contributes an
-eventually constant amount to `ϑ_K`, hence `o(x)`: an exceptional set can be discarded from a
-counting argument outright, not merely from a density. Its `ψ` companion is
-`TauCeti.primePsi_isLittleO_of_finite`.
+{forward}`TauCeti.primeTheta_biUnion_finset` and {forward}`TauCeti.primeCount_biUnion_finset`.
+Modifying a weight on a finite set, or a prime set on a finite symmetric difference, changes a
+summatory function by a quantity that is eventually the _constant_ total discrepancy; this is
+{name}`TauCeti.eventually_summatory_sub_eq` and its two prime specializations. These results show
+that finite changes do not affect a density. In the same spirit,
+{forward}`TauCeti.primeTheta_isLittleO_of_finite` records that a finite set of primes contributes an
+eventually constant amount to $`\vartheta_K`, hence $`o(x)`: an exceptional set can be discarded
+from a counting argument outright, not merely from a density. Its $`\psi` companion is
+{name (scope := "TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Psi")}`TauCeti.primePsi_isLittleO_of_finite`.
 
 These locally finite carriers support ideal-counting and prime-counting estimates. The prime
 base and exponent allow sums over prime powers to be grouped by their underlying prime.
 
 ## References
 
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapters I--II.
-* H. Davenport, *Multiplicative Number Theory*, Chapters 1 and 7.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapters I--II.
+* H. Davenport, _Multiplicative Number Theory_, Chapters 1 and 7.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII.
 -/
 
 public section
@@ -97,11 +104,11 @@ open IsDedekindDomain
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- The nonzero integral ideals of `𝓞 K` of absolute norm at most `x`. -/
+/-- The nonzero integral ideals of {lean}`𝓞 K` of absolute norm at most {lean}`x`. -/
 noncomputable abbrev idealsLE (x : ℝ) : Finset ((Ideal (𝓞 K))⁰) :=
   normLE (fun I : (Ideal (𝓞 K))⁰ ↦ Ideal.absNorm (I : Ideal (𝓞 K))) x
 
-/-- The height-one primes of `𝓞 K` of absolute norm at most `x`. -/
+/-- The height-one primes of {lean}`𝓞 K` of absolute norm at most {lean}`x`. -/
 noncomputable abbrev primesLE (x : ℝ) : Finset (HeightOneSpectrum (𝓞 K)) :=
   normLE (fun v : HeightOneSpectrum (𝓞 K) ↦ Ideal.absNorm v.asIdeal) x
 
@@ -116,7 +123,7 @@ instance instNorthcottAbsNormIdealPrimePower :
     (h := fun A : (Ideal (𝓞 K))⁰ ↦ Ideal.absNorm (A : Ideal (𝓞 K))) B).preimage
       fun _ _ _ _ h ↦ Subtype.ext h⟩
 
-/-- The prime-power ideals of `𝓞 K` of absolute norm at most `x`. -/
+/-- The prime-power ideals of {lean}`𝓞 K` of absolute norm at most {lean}`x`. -/
 noncomputable abbrev primePowersLE (x : ℝ) : Finset (IdealPrimePower K) :=
   normLE (fun A : IdealPrimePower K ↦ Ideal.absNorm (A : Ideal (𝓞 K))) x
 
@@ -126,17 +133,17 @@ theorem primePowersLE_mono : Monotone (primePowersLE K) :=
 
 variable {K}
 
-/-- The absolute norm of a nonzero integral ideal is at least `1`, as a real number. -/
+/-- The absolute norm of a nonzero integral ideal is at least $`1`, as a real number. -/
 theorem one_le_absNorm_real_of_nonZeroDivisors (I : (Ideal (𝓞 K))⁰) :
     (1 : ℝ) ≤ Ideal.absNorm (I : Ideal (𝓞 K)) := by
   exact_mod_cast Ideal.absNorm_pos_of_nonZeroDivisors I
 
-/-- The absolute norm of a height-one prime is at least `2`, as a real number. -/
+/-- The absolute norm of a height-one prime is at least $`2`, as a real number. -/
 theorem two_le_absNorm_asIdeal_real (v : HeightOneSpectrum (𝓞 K)) :
     (2 : ℝ) ≤ Ideal.absNorm v.asIdeal := by
   exact_mod_cast NumberField.HeightOneSpectrum.one_lt_absNorm v
 
-/-- The absolute norm of a prime-power ideal is at least `2`, as a real number. -/
+/-- The absolute norm of a prime-power ideal is at least $`2`, as a real number. -/
 theorem two_le_absNorm_idealPrimePower_real (A : IdealPrimePower K) :
     (2 : ℝ) ≤ Ideal.absNorm (A.val : Ideal (𝓞 K)) := by
   have hne_zero : Ideal.absNorm (A.val : Ideal (𝓞 K)) ≠ 0 :=
@@ -148,12 +155,13 @@ theorem two_le_absNorm_idealPrimePower_real (A : IdealPrimePower K) :
 
 /-! ### The prime base and the exponent of a prime-power ideal -/
 
-/-- The **exponent** of a prime-power ideal `A`: the unique `k ≥ 1` with `A = 𝔭 ^ k`. -/
+/-- The *exponent* of a prime-power ideal {lean}`A`: the unique $`k \ge 1` with
+$`A = \mathfrak{p}^k`. -/
 noncomputable def primePowerExponent (A : IdealPrimePower K) : ℕ :=
   A.property.choose_spec.choose
 
-/-- The **prime base** of a prime-power ideal `A`: the unique height-one prime `𝔭` with
-`A = 𝔭 ^ k` for some `k ≥ 1`. -/
+/-- The *prime base* of a prime-power ideal {lean}`A`: the unique height-one prime $`\mathfrak{p}`
+with $`A = \mathfrak{p}^k` for some $`k \ge 1`. -/
 noncomputable def primePowerBase (A : IdealPrimePower K) : HeightOneSpectrum (𝓞 K) where
   asIdeal := A.property.choose
   isPrime := Ideal.isPrime_of_prime A.property.choose_spec.choose_spec.1
@@ -173,14 +181,14 @@ theorem primePowerBase_pow_primePowerExponent (A : IdealPrimePower K) :
     (primePowerBase A).asIdeal ^ primePowerExponent A = (A : Ideal (𝓞 K)) :=
   A.property.choose_spec.choose_spec.2.2
 
-/-- The prime base is determined by any factorization of `A` as a power of a prime. -/
+/-- The prime base is determined by any factorization of {lean}`A` as a power of a prime. -/
 theorem primePowerBase_asIdeal_eq {A : IdealPrimePower K} {P : Ideal (𝓞 K)} (hP : Prime P)
     {k : ℕ} (hpow : P ^ k = (A : Ideal (𝓞 K))) :
     (primePowerBase A).asIdeal = P :=
   eq_of_prime_pow_eq (prime_primePowerBase A) hP (primePowerExponent_pos A)
     ((primePowerBase_pow_primePowerExponent A).trans hpow.symm)
 
-/-- **The prime base is the only height-one prime dividing a prime-power ideal.** -/
+/-- *The prime base is the only height-one prime dividing a prime-power ideal.* -/
 @[simp]
 theorem dvd_iff_eq_primePowerBase {v : HeightOneSpectrum (𝓞 K)} {A : IdealPrimePower K} :
     v.asIdeal ∣ (A : Ideal (𝓞 K)) ↔ v = primePowerBase A := by
@@ -201,19 +209,19 @@ theorem absNorm_eq_absNorm_primePowerBase_pow (A : IdealPrimePower K) :
       Ideal.absNorm (primePowerBase A).asIdeal ^ primePowerExponent A := by
   rw [← primePowerBase_pow_primePowerExponent A, map_pow]
 
-/-- **Membership in the prime-power cutoff, read off the base and the exponent.** The cutoff
-bounds a prime power's own absolute norm, and that norm is `N(𝔭) ^ k`, so membership is exactly
-the bound the counting arguments use. Both steps are equivalences, so this is an `iff`.
+/-- *Membership in the prime-power cutoff, read off the base and the exponent.* The cutoff bounds a
+prime power's own absolute norm, and that norm is $`N(\mathfrak{p})^k`, so membership is exactly the
+bound the counting arguments use. Both steps are equivalences, so this is an iff.
 
-Deliberately not `@[simp]`: `mem_normLE` already carries `@[simp, grind =]` on the same
-reducible head and would compete with it. -/
+Deliberately not {attr}`@[simp]`: {name}`mem_normLE` already carries {attr}`@[simp, grind =]` on the
+same reducible head and would compete with it. -/
 theorem mem_primePowersLE_iff {x : ℝ} {A : IdealPrimePower K} :
     A ∈ primePowersLE K x ↔
       ((Ideal.absNorm (primePowerBase A).asIdeal : ℝ)) ^ primePowerExponent A ≤ x := by
   rw [mem_normLE, absNorm_eq_absNorm_primePowerBase_pow, Nat.cast_pow]
 
-/-- The absolute norm of a prime-power ideal is a prime power: `N(𝔭 ^ k) = p ^ (f k)` for the
-rational prime `p` below `𝔭` and the residue degree `f`. -/
+/-- The absolute norm of a prime-power ideal is a prime power: $`N(\mathfrak{p}^k) = p^{f k}` for
+the rational prime $`p` below $`\mathfrak{p}` and the residue degree $`f`. -/
 theorem isPrimePow_absNorm (A : IdealPrimePower K) :
     IsPrimePow (Ideal.absNorm (A : Ideal (𝓞 K))) := by
   have : ((primePowerBase A).asIdeal).IsMaximal :=
@@ -223,7 +231,7 @@ theorem isPrimePow_absNorm (A : IdealPrimePower K) :
   refine ⟨p, m * primePowerExponent A, hp.prime, Nat.mul_pos hm (primePowerExponent_pos A), ?_⟩
   rw [pow_mul, ← hnorm, ← absNorm_eq_absNorm_primePowerBase_pow]
 
-/-- The exponent is determined by any factorization of `A` as a power of a prime. -/
+/-- The exponent is determined by any factorization of {lean}`A` as a power of a prime. -/
 theorem primePowerExponent_eq {A : IdealPrimePower K} {P : Ideal (𝓞 K)} (hP : Prime P)
     {k : ℕ} (hpow : P ^ k = (A : Ideal (𝓞 K))) :
     primePowerExponent A = k := by
@@ -263,7 +271,8 @@ def IdealPrimePower.ofPrime (v : HeightOneSpectrum (𝓞 K)) : IdealPrimePower K
   ⟨⟨v.asIdeal, mem_nonZeroDivisors_of_ne_zero v.ne_bot⟩,
     v.asIdeal, 1, Ideal.prime_of_isPrime v.ne_bot v.isPrime, one_pos, pow_one _⟩
 
-/-- The ideal underlying `TauCeti.IdealPrimePower.ofPrime v` is the prime ideal of `v`. -/
+/-- The ideal underlying {lean}`TauCeti.IdealPrimePower.ofPrime v` is the prime ideal of {lean}`v`.
+-/
 @[simp]
 theorem IdealPrimePower.coe_ofPrime (v : HeightOneSpectrum (𝓞 K)) :
     (IdealPrimePower.ofPrime v : Ideal (𝓞 K)) = v.asIdeal :=
@@ -296,7 +305,7 @@ theorem IdealPrimePower.ofPrime_primePowerBase {A : IdealPrimePower K}
     (primePowerExponent_eq_one_iff A).mpr hA, pow_one]
 
 /-- Below a cutoff, the prime-power ideals which are themselves prime are exactly the images
-under `TauCeti.IdealPrimePower.ofPrime` of the height-one primes below that cutoff. -/
+under {name}`TauCeti.IdealPrimePower.ofPrime` of the height-one primes below that cutoff. -/
 private theorem primePowersLE_filter_prime (x : ℝ)
     [DecidablePred fun A : IdealPrimePower K ↦ Prime (A : Ideal (𝓞 K))] :
     (primePowersLE K x).filter (fun A : IdealPrimePower K ↦ Prime (A : Ideal (𝓞 K)))
@@ -315,11 +324,11 @@ private theorem primePowersLE_filter_prime (x : ℝ)
   · subst hvA
     exact ⟨hv, IdealPrimePower.prime_ofPrime v⟩
 
-/-- Below the cutoff `1` there is no nonzero integral ideal to count. -/
+/-- Below the cutoff $`1` there is no nonzero integral ideal to count. -/
 theorem idealsLE_eq_empty_of_lt_one {x : ℝ} (hx : x < 1) : idealsLE K x = ∅ :=
   normLE_eq_empty_of_lt _ one_le_absNorm_real_of_nonZeroDivisors hx
 
-/-- At the cutoff `1` the only nonzero integral ideal counted is the unit ideal. -/
+/-- At the cutoff $`1` the only nonzero integral ideal counted is the unit ideal. -/
 theorem idealsLE_one : idealsLE K 1 = {1} := by
   have h : idealsLE K 1 = Ideal.absNormFiber (𝓞 K) 1 := by
     ext I
@@ -330,9 +339,9 @@ theorem idealsLE_one : idealsLE K 1 = {1} := by
   rw [h, Ideal.absNormFiber_one]
 
 open Classical in
-/-- **The multiples of a nonzero ideal below a cutoff.** The nonzero integral ideals of absolute
-norm at most `x` divisible by `P` are exactly the products `P * J`, for `J` a nonzero integral
-ideal of absolute norm at most `x / N(P)`. -/
+/-- *The multiples of a nonzero ideal below a cutoff.* The nonzero integral ideals of absolute norm
+at most {lean}`x` divisible by {lean}`P` are exactly the products $`P \cdot J`, for $`J` a nonzero
+integral ideal of absolute norm at most $`x / N(P)`. -/
 theorem idealsLE_filter_dvd (P : (Ideal (𝓞 K))⁰) (x : ℝ) :
     (idealsLE K x).filter (fun I : (Ideal (𝓞 K))⁰ ↦ (P : Ideal (𝓞 K)) ∣ (I : Ideal (𝓞 K))) =
       (idealsLE K (x / Ideal.absNorm (P : Ideal (𝓞 K)))).image (fun J ↦ P * J) := by
@@ -357,11 +366,11 @@ theorem idealsLE_filter_dvd (P : (Ideal (𝓞 K))⁰) (x : ℝ) :
     push_cast
     linarith
 
-/-- Below the cutoff `2` there is no height-one prime to count. -/
+/-- Below the cutoff $`2` there is no height-one prime to count. -/
 theorem primesLE_eq_empty_of_lt_two {x : ℝ} (hx : x < 2) : primesLE K x = ∅ :=
   normLE_eq_empty_of_lt _ two_le_absNorm_asIdeal_real hx
 
-/-- Below the cutoff `2` there is no prime-power ideal to count. -/
+/-- Below the cutoff $`2` there is no prime-power ideal to count. -/
 theorem primePowersLE_eq_empty_of_lt_two {x : ℝ} (hx : x < 2) :
     primePowersLE K x = ∅ :=
   normLE_eq_empty_of_lt _ two_le_absNorm_idealPrimePower_real hx
@@ -396,17 +405,17 @@ variable (K)
 
 /-! ### Summatory functions over ideals and over primes -/
 
-/-- The inclusive summatory function of a weight on the nonzero integral ideals of `𝓞 K`. -/
+/-- The inclusive summatory function of a weight on the nonzero integral ideals of {lean}`𝓞 K`. -/
 noncomputable abbrev idealSummatory {M : Type*} [AddCommMonoid M]
     (w : (Ideal (𝓞 K))⁰ → M) (x : ℝ) : M :=
   summatory (fun I : (Ideal (𝓞 K))⁰ ↦ Ideal.absNorm (I : Ideal (𝓞 K))) w x
 
-/-- The inclusive summatory function of a weight on the height-one primes of `𝓞 K`. -/
+/-- The inclusive summatory function of a weight on the height-one primes of {lean}`𝓞 K`. -/
 noncomputable abbrev primeSummatory {M : Type*} [AddCommMonoid M]
     (w : HeightOneSpectrum (𝓞 K) → M) (x : ℝ) : M :=
   summatory (fun v : HeightOneSpectrum (𝓞 K) ↦ Ideal.absNorm v.asIdeal) w x
 
-/-- The inclusive summatory function of a weight on prime-power ideals of `𝓞 K`. -/
+/-- The inclusive summatory function of a weight on prime-power ideals of {lean}`𝓞 K`. -/
 noncomputable abbrev primePowerSummatory {M : Type*} [AddCommMonoid M]
     (w : IdealPrimePower K → M) (x : ℝ) : M :=
   summatory (fun A : IdealPrimePower K ↦ Ideal.absNorm (A : Ideal (𝓞 K))) w x
@@ -430,7 +439,7 @@ theorem primePowerSummatory_apply {M : Type*} [AddCommMonoid M]
 
 /-- A prime-power weight vanishing off the primes themselves has the same summatory function as
 its restriction to the primes.  This is what separates the exponent-one part of a sum over prime
-powers, such as Chebyshev's `ϑ` inside `ψ`. -/
+powers, such as Chebyshev's $`\vartheta` inside $`\psi`. -/
 theorem primePowerSummatory_eq_primeSummatory {M : Type*} [AddCommMonoid M]
     (w : IdealPrimePower K → M)
     (hw : ∀ A : IdealPrimePower K, ¬ Prime (A : Ideal (𝓞 K)) → w A = 0) (x : ℝ) :
@@ -478,21 +487,22 @@ theorem eventually_primePowerSummatory_sub_eq {M : Type*} [AddCommGroup M]
         ∑ A ∈ u, (w₁ A - w₂ A) :=
   eventually_summatory_sub_eq _ _ _ u h
 
-/-- Below the cutoff `1` there is nothing to sum over the nonzero ideals. -/
+/-- Below the cutoff $`1` there is nothing to sum over the nonzero ideals. -/
 theorem idealSummatory_eq_zero_of_lt_one {M : Type*} [AddCommMonoid M]
     (w : (Ideal (𝓞 K))⁰ → M) {x : ℝ} (hx : x < 1) :
     idealSummatory K w x = 0 :=
   summatory_eq_zero_of_lt _ one_le_absNorm_real_of_nonZeroDivisors hx w
 
-/-- At the cutoff `1` only the unit ideal contributes. -/
+/-- At the cutoff $`1` only the unit ideal contributes. -/
 theorem idealSummatory_one {M : Type*} [AddCommMonoid M] (w : (Ideal (𝓞 K))⁰ → M) :
     idealSummatory K w 1 = w 1 := by
   rw [idealSummatory_apply, idealsLE_one, Finset.sum_singleton]
 
 open Classical in
-/-- **Restricting an ideal summatory function to the multiples of a nonzero ideal `P`.** Summing a
-weight over the nonzero ideals below `x` divisible by `P` is summing the weight of `P * J` over
-the nonzero ideals `J` below `x / N(P)`, because the absolute norm is multiplicative. -/
+/-- *Restricting an ideal summatory function to the multiples of a nonzero ideal {lean}`P`.* Summing
+a weight over the nonzero ideals below {lean}`x` divisible by {lean}`P` is summing the weight of
+$`P \cdot J` over the nonzero ideals $`J` below $`x / N(P)`, because the absolute norm is
+multiplicative. -/
 theorem idealSummatory_ite_dvd {M : Type*} [AddCommMonoid M] (P : (Ideal (𝓞 K))⁰)
     (w : (Ideal (𝓞 K))⁰ → M) (x : ℝ) :
     idealSummatory K (fun I ↦ if (P : Ideal (𝓞 K)) ∣ (I : Ideal (𝓞 K)) then w I else 0) x =
@@ -508,10 +518,11 @@ namespace MultiplicativeIdealWeight
 
 variable (χ : MultiplicativeIdealWeight K)
 
-/-- **Forbidding one more prime in an ideal partial sum.** For a completely multiplicative weight
-`χ` and a prime `𝔭 ∉ S`, the partial sums of `χ` over the ideals prime to `insert 𝔭 S` are those
-over the ideals prime to `S`, minus `χ(𝔭)` times the same partial sum at the cutoff divided by
-`N(𝔭)`: the ideals prime to `S` and divisible by `𝔭` are `𝔭` times the ideals prime to `S`. -/
+/-- *Forbidding one more prime in an ideal partial sum.* For a completely multiplicative weight
+{lean}`χ` and a prime $`\mathfrak{p} \notin S`, the partial sums of {lean}`χ` over the ideals prime
+to {lean}`insert 𝔭 S` are those over the ideals prime to {lean}`S`, minus $`\chi(\mathfrak{p})`
+times the same partial sum at the cutoff divided by $`N(\mathfrak{p})`: the ideals prime to
+{lean}`S` and divisible by {lean}`𝔭` are {lean}`𝔭` times the ideals prime to {lean}`S`. -/
 theorem idealSummatory_restrictAway_insert
     {S : Set (HeightOneSpectrum (𝓞 K))} (hS : S.Finite)
     {𝔭 : HeightOneSpectrum (𝓞 K)} (h𝔭 : 𝔭 ∉ S) (x : ℝ) :
@@ -549,8 +560,8 @@ end MultiplicativeIdealWeight
 variable (K)
 
 open Classical in
-/-- The ideals of absolute norm at most `x` and of absolute norm exactly `n` are the whole norm
-fibre at `n`, as soon as `n` is at most `⌊x⌋₊`. -/
+/-- The ideals of absolute norm at most {lean}`x` and of absolute norm exactly {lean}`n` are the
+whole norm fibre at {lean}`n`, as soon as {lean}`n` is at most $`\lfloor x\rfloor_+`. -/
 private theorem idealsLE_filter_absNorm_eq {n : ℕ} {x : ℝ} (hn : n ≤ ⌊x⌋₊) (hx : 0 ≤ x) :
     (idealsLE K x).filter (fun I : (Ideal (𝓞 K))⁰ ↦ Ideal.absNorm (I : Ideal (𝓞 K)) = n) =
       Ideal.absNormFiber (𝓞 K) n := by
@@ -560,12 +571,12 @@ private theorem idealsLE_filter_absNorm_eq {n : ℕ} {x : ℝ} (hn : n ≤ ⌊x�
   rw [hI]
   exact (Nat.cast_le.mpr hn).trans (Nat.floor_le hx)
 
-/-- **Regrouping an ideal summatory function by absolute norm.** The inclusive sum of a weight over
-the nonzero integral ideals of absolute norm at most `x` is the sum, over the natural numbers
-`n ≤ ⌊x⌋₊`, of the total mass of the weight on the norm fibre at `n`.
+/-- *Regrouping an ideal summatory function by absolute norm.* The inclusive sum of a weight over
+the nonzero integral ideals of absolute norm at most {lean}`x` is the sum, over the natural numbers
+$`n \le \lfloor x\rfloor_+`, of the total mass of the weight on the norm fibre at $`n`.
 
-This is the finite form of norm regrouping: it reads a summatory function over ideals as a
-partial sum of the `ArithmeticFunction` obtained from the same weight by `TauCeti.normCoeff`. -/
+This is the finite form of norm regrouping: it reads a summatory function over ideals as a partial
+sum of the {name}`ArithmeticFunction` obtained from the same weight by {name}`TauCeti.normCoeff`. -/
 theorem idealSummatory_eq_sum_range_absNormFiber {M : Type*} [AddCommMonoid M]
     (w : (Ideal (𝓞 K))⁰ → M) (x : ℝ) :
     idealSummatory K w x =
@@ -582,9 +593,11 @@ theorem idealSummatory_eq_sum_range_absNormFiber {M : Type*} [AddCommMonoid M]
     exact Finset.sum_congr rfl fun n hn ↦ by
       rw [idealsLE_filter_absNorm_eq K (Finset.mem_range_succ_iff.mp hn) (zero_le_one.trans hx)]
 
-/-- **An ideal summatory function is a partial sum of norm coefficients.** The inclusive sum of
-`f` over the nonzero integral ideals of absolute norm at most `x` is `∑_{n=1}^{⌊x⌋₊}` of the norm
-coefficients of `f`, in the `Finset.Icc 1` form of Mathlib's `LSeries_eq_mul_integral`. -/
+/-- *An ideal summatory function is a partial sum of norm coefficients.* The inclusive sum of
+{lean}`f` over the nonzero integral ideals of absolute norm at most {lean}`x` is
+$`\sum_{n=1}^{\lfloor x\rfloor_+}` of the norm coefficients of {lean}`f`, in the
+{lean}`Finset.Icc 1` form of Mathlib's
+{name (scope := "Mathlib.NumberTheory.LSeries.SumCoeff")}`LSeries_eq_mul_integral`. -/
 theorem idealSummatory_eq_sum_Icc_normCoeff (f : IdealArithmeticFunction K) (x : ℝ) :
     idealSummatory K f x = ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, normCoeff K f n := by
   rw [idealSummatory_eq_sum_range_absNormFiber, Nat.range_succ_eq_Icc_zero,
@@ -592,10 +605,10 @@ theorem idealSummatory_eq_sum_Icc_normCoeff (f : IdealArithmeticFunction K) (x :
     Ideal.absNormFiber_zero, Finset.sum_empty, zero_add, zero_add]
   exact Finset.sum_congr rfl fun n _ ↦ (normCoeff_eq_sum_absNormFiber K f n).symm
 
-/-- **An ideal weight concentrated on the prime powers, read as a prime-power weight.** An ideal
+/-- *An ideal weight concentrated on the prime powers, read as a prime-power weight.* An ideal
 weight vanishing off the prime-power ideals has the same summatory function as its restriction to
 the prime-power carrier.  This is the ideal-level counterpart of
-`TauCeti.primePowerSummatory_eq_primeSummatory`. -/
+{name}`TauCeti.primePowerSummatory_eq_primeSummatory`. -/
 theorem idealSummatory_eq_primePowerSummatory {M : Type*} [AddCommMonoid M]
     (v : (Ideal (𝓞 K))⁰ → M) (w : IdealPrimePower K → M)
     (hvw : ∀ A : IdealPrimePower K, v (A : (Ideal (𝓞 K))⁰) = w A)
@@ -619,13 +632,13 @@ theorem idealSummatory_eq_primePowerSummatory {M : Type*} [AddCommMonoid M]
 
 /-! ### The weighted prime counts -/
 
-/-- The logarithmically weighted count of the primes of `S` of absolute norm at most `x`: the
-number-field analogue of Chebyshev's `ϑ`. -/
+/-- The logarithmically weighted count of the primes of {lean}`S` of absolute norm at most
+{lean}`x`: the number-field analogue of Chebyshev's $`\vartheta`. -/
 noncomputable def primeTheta (S : Set (HeightOneSpectrum (𝓞 K))) (x : ℝ) : ℝ :=
   primeSummatory K (S.indicator fun v ↦ Real.log (Ideal.absNorm v.asIdeal : ℝ)) x
 
-/-- The number of primes of `S` of absolute norm at most `x`, as a real number: the number-field
-analogue of `π`. -/
+/-- The number of primes of {lean}`S` of absolute norm at most {lean}`x`, as a real number: the
+number-field analogue of $`\pi`. -/
 noncomputable def primeCount (S : Set (HeightOneSpectrum (𝓞 K))) (x : ℝ) : ℝ :=
   primeSummatory K (S.indicator 1) x
 
@@ -643,7 +656,8 @@ theorem primeCount_apply (S : Set (HeightOneSpectrum (𝓞 K))) (x : ℝ) :
     primeCount K S x = ∑ v ∈ primesLE K x, S.indicator 1 v := by
   rw [primeCount, primeSummatory_apply]
 
-/-- The count of `S` really is the cardinality of the set of primes of `S` below the cutoff. -/
+/-- The count of {lean}`S` really is the cardinality of the set of primes of {lean}`S` below the
+cutoff. -/
 theorem primeCount_eq_card (S : Set (HeightOneSpectrum (𝓞 K))) [DecidablePred (· ∈ S)] (x : ℝ) :
     primeCount K S x = ((primesLE K x).filter (· ∈ S)).card := by
   rw [primeCount_apply]
@@ -690,15 +704,17 @@ theorem log_absNorm_asIdeal_nonneg (v : HeightOneSpectrum (𝓞 K)) :
     0 ≤ Real.log (Ideal.absNorm v.asIdeal : ℝ) :=
   (log_absNorm_asIdeal_pos v).le
 
-/-- **A fixed prime base contributes at most `log x`.** For a finset `F` of prime powers all of
-base `v` and of absolute norm at most `x`, the total weight `#F · log N(v)` is at most `log x`:
-distinct members of `F` have distinct exponents, and every exponent is at most
-`log x / log N(v)`.
+/-- *A fixed prime base contributes at most $`\log x`.* For a finset {lean}`F` of prime powers all
+of base {lean}`v` and of absolute norm at most {lean}`x`, the total weight $`\#F \cdot \log N(v)` is
+at most $`\log x`: distinct members of {lean}`F` have distinct exponents, and every exponent is at
+most $`\log x / \log N(v)`.
 
-This is the counting core shared by the two weighted estimates over a prime fibre, which differ
-only in which prime powers they collect: `TauCeti.higherPrimePowerTheta_le_card_primesLE_mul_log`
-takes the exponents `k ≥ 2`, `TauCeti.primePsi_le_ncard_mul_log` all `k ≥ 1`. Only `1 ≤ x` and a
-common base are needed. -/
+This is the counting core shared by the two weighted estimates over a prime fibre, which differ only
+in which prime powers they collect:
+{name (scope := "TauCeti.NumberTheory.ArithmeticDirichletSeries.HigherPrimePowers")}`TauCeti.higherPrimePowerTheta_le_card_primesLE_mul_log`
+takes the exponents $`k \ge 2`,
+{name (scope := "TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Psi")}`TauCeti.primePsi_le_ncard_mul_log`
+all $`k \ge 1`. Only $`1 \le x` and a common base are needed. -/
 theorem card_mul_log_absNorm_le_of_pow_le_of_base_eq (hx : 1 ≤ x) {v : HeightOneSpectrum (𝓞 K)}
     {F : Finset (IdealPrimePower K)}
     (hF : ∀ A ∈ F, ((Ideal.absNorm v.asIdeal : ℝ)) ^ primePowerExponent A ≤ x)
@@ -754,12 +770,12 @@ theorem primeCount_mono_set (hST : S ⊆ T) (x : ℝ) : primeCount K S x ≤ pri
   summatory_le_summatory _
     (fun v ↦ Set.indicator_le_indicator_of_subset hST (fun _ ↦ zero_le_one) v) x
 
-/-- Below the cutoff `2` no prime is counted. -/
+/-- Below the cutoff $`2` no prime is counted. -/
 theorem primeTheta_eq_zero_of_lt_two (S : Set (HeightOneSpectrum (𝓞 K))) (hx : x < 2) :
     primeTheta K S x = 0 :=
   summatory_eq_zero_of_lt _ two_le_absNorm_asIdeal_real hx _
 
-/-- Below the cutoff `2` no prime is counted by the unweighted count. -/
+/-- Below the cutoff $`2` no prime is counted by the unweighted count. -/
 theorem primeCount_eq_zero_of_lt_two (S : Set (HeightOneSpectrum (𝓞 K))) (hx : x < 2) :
     primeCount K S x = 0 :=
   summatory_eq_zero_of_lt _ two_le_absNorm_asIdeal_real hx _
@@ -809,8 +825,8 @@ theorem primeCount_biUnion_finset {ι : Type*} (s : Finset ι)
   simp only [primeCount]
   exact summatory_indicator_biUnion_finset _ s f hdisj _ x
 
-/-- The logarithmically weighted count of `S` exceeds that of `T` by at most the weighted count
-of their symmetric difference. -/
+/-- The logarithmically weighted count of {lean}`S` exceeds that of {lean}`T` by at most the
+weighted count of their symmetric difference. -/
 theorem primeTheta_le_add_symmDiff (S T : Set (HeightOneSpectrum (𝓞 K))) (x : ℝ) :
     primeTheta K S x ≤ primeTheta K T x + primeTheta K (symmDiff S T) x := by
   calc primeTheta K S x ≤ primeTheta K (T ∪ S \ T) x := primeTheta_mono_set (by simp) x
@@ -818,8 +834,8 @@ theorem primeTheta_le_add_symmDiff (S T : Set (HeightOneSpectrum (𝓞 K))) (x :
     _ ≤ primeTheta K T x + primeTheta K (symmDiff S T) x :=
       (add_le_add_iff_left _).2 <| primeTheta_mono_set (fun v hv ↦ Set.mem_symmDiff.2 (Or.inl hv)) x
 
-/-- The unweighted count of `S` exceeds that of `T` by at most the count of their symmetric
-difference. -/
+/-- The unweighted count of {lean}`S` exceeds that of {lean}`T` by at most the count of their
+symmetric difference. -/
 theorem primeCount_le_add_symmDiff (S T : Set (HeightOneSpectrum (𝓞 K))) (x : ℝ) :
     primeCount K S x ≤ primeCount K T x + primeCount K (symmDiff S T) x := by
   calc primeCount K S x ≤ primeCount K (T ∪ S \ T) x := primeCount_mono_set (by simp) x
@@ -827,7 +843,7 @@ theorem primeCount_le_add_symmDiff (S T : Set (HeightOneSpectrum (𝓞 K))) (x :
     _ ≤ primeCount K T x + primeCount K (symmDiff S T) x :=
       (add_le_add_iff_left _).2 <| primeCount_mono_set (fun v hv ↦ Set.mem_symmDiff.2 (Or.inl hv)) x
 
-/-- Chebyshev's trivial comparison: each counted prime contributes at most `log x`. -/
+/-- Chebyshev's trivial comparison: each counted prime contributes at most $`\log x`. -/
 theorem primeTheta_le_primeCount_mul_log (S : Set (HeightOneSpectrum (𝓞 K))) (x : ℝ) :
     primeTheta K S x ≤ primeCount K S x * Real.log x := by
   rw [primeTheta_apply, primeCount_apply, Finset.sum_mul]
@@ -838,8 +854,8 @@ theorem primeTheta_le_primeCount_mul_log (S : Set (HeightOneSpectrum (𝓞 K))) 
     exact Real.log_le_log (absNorm_asIdeal_real_pos v) hv
   · rw [Set.indicator_of_notMem hS, Set.indicator_of_notMem hS, zero_mul]
 
-/-- If `ϑ(x)` vanishes at a cutoff, so does `π(x)`: a prime of `S` below the cutoff would contribute
-a positive logarithm to `ϑ(x)`. -/
+/-- If $`\vartheta(x)` vanishes at a cutoff, so does $`\pi(x)`: a prime of {lean}`S` below the
+cutoff would contribute a positive logarithm to $`\vartheta(x)`. -/
 theorem primeCount_eq_zero_of_primeTheta_eq_zero {x : ℝ} (h : primeTheta K S x = 0) :
     primeCount K S x = 0 := by
   rw [primeTheta_apply, Finset.sum_eq_zero_iff_of_nonneg fun v _ ↦ Set.indicator_nonneg
@@ -874,12 +890,13 @@ theorem eventually_primeCount_eq_card (hS : S.Finite) :
   simp
 
 open Asymptotics Filter in
-/-- **Primes counted below the prime-ideal-theorem order carry negligible weight.** Chebyshev's
-comparison spends one factor of `log x` per counted prime, so a count of `o(x / log x)` gives a
-weighted sum of `o(x)`.
+/-- *Primes counted below the prime-ideal-theorem order carry negligible weight.* Chebyshev's
+comparison spends one factor of $`\log x` per counted prime, so a count of $`o(x / \log x)` gives a
+weighted sum of $`o(x)`.
 
 Stated for an arbitrary prime set, since the argument uses nothing about which primes are counted;
-`TauCeti.primeTheta_higherDegreePrimes_isLittleO` is the residue-degree instance. -/
+{name (scope := "TauCeti.NumberTheory.ArithmeticDirichletSeries.ResidueDegree")}`TauCeti.primeTheta_higherDegreePrimes_isLittleO`
+is the residue-degree instance. -/
 theorem primeTheta_isLittleO_of_primeCount_isLittleO
     (h : primeCount K S =o[atTop] fun x : ℝ ↦ x / Real.log x) :
     primeTheta K S =o[atTop] fun x : ℝ ↦ x := by
@@ -892,9 +909,9 @@ theorem primeTheta_isLittleO_of_primeCount_isLittleO
   exact (primeTheta_le_primeCount_mul_log _ x).trans (le_abs_self _)
 
 open Asymptotics Filter in
-/-- **A finite set of primes carries a negligible weight**, because its contribution to `ϑ_K` is
-eventually *constant*: past the largest norm in the set every member is already counted, so the
-sum stops growing. A constant is `o(x)`.
+/-- *A finite set of primes carries a negligible weight*, because its contribution to $`\vartheta_K`
+is eventually _constant_: past the largest norm in the set every member is already counted, so the
+sum stops growing. A constant is $`o(x)`.
 
 This is what lets a counting argument discard an exceptional set outright — the ramified primes of
 an extension, say — rather than only from a density. -/

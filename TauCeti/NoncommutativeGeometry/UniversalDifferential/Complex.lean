@@ -10,23 +10,26 @@ public import TauCeti.LinearAlgebra.TensorPower.Basic
 public import Mathlib.Algebra.Homology.HomologicalComplex
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 
+set_option doc.verso true
+
 /-!
 # The differential complex of universal form words
 
-The degree-`n` module `UniversalForms k A n` is `A⁺ ⊗[k] A^⊗n`, with the forced
-unitization retained even when `A` already has a unit. Its word `x da₁ … daₙ` has
-differential `1_ext d(x.snd) da₁ … daₙ`. This differential squares to zero and defines
-a native `CochainComplex (ModuleCat k) ℕ`. Degree zero identifies with `A⁺`, and degree
-one identifies with the multiplication-kernel universal one-forms; the degree-zero
-differential agrees with their universal derivation. Nonunital algebra homomorphisms induce
-chain maps compatible with these identifications.
+The degree-$`n` module {forward}`TauCeti.UniversalForms` $`k`, $`A`, $`n` is
+$`A^+ \otimes_k A^{\otimes n}`, with the forced unitization retained even when $`A` already has a
+unit. Its word $`x da_1 \ldots da_n` has differential
+$`1_{\mathrm{ext}}\, d(\operatorname{snd}(x))\, da_1 \ldots da_n`. This differential squares to zero
+and defines a native {forward_lean}`CochainComplex (ModuleCat k) ℕ`. Degree zero identifies with
+$`A^+`, and degree one identifies with the multiplication-kernel universal one-forms; the
+degree-zero differential agrees with their universal derivation. Nonunital algebra homomorphisms
+induce chain maps compatible with these identifications.
 
 This constructs the underlying differential complex. The product of forms and its graded
-Leibniz law are in `TauCeti.NoncommutativeGeometry.UniversalDifferential.Product`.
+Leibniz law are in {module -checked}`TauCeti.NoncommutativeGeometry.UniversalDifferential.Product`.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1, Proposition 3, p. 190,
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1, Proposition 3, p. 190,
   for the tensor-word description of positive-degree universal forms.
 -/
 
@@ -41,14 +44,14 @@ universe u v w z
 
 variable (k : Type u) (A : Type v) [CommRing k] [NonUnitalRing A] [Module k A]
 
-/-- The module of degree-`n` universal form words, including forced-unitized degree zero. -/
+/-- The module of degree-{lean}`n` universal form words, including forced-unitized degree zero. -/
 abbrev UniversalForms (n : ℕ) := Unitization k A ⊗[k] TensorPower k n A
 
 namespace UniversalForms
 
 noncomputable section
 
-/-- The tensor word `x da₁ … daₙ`, with coefficient in the forced unitization. -/
+/-- The tensor word $`x da_1 \ldots da_n`, with coefficient in the forced unitization. -/
 def word {n : ℕ} (x : Unitization k A) (a : Fin n → A) : UniversalForms k A n :=
   x ⊗ₜ[k] PiTensorProduct.tprod k a
 
@@ -96,8 +99,10 @@ theorem d_word {n : ℕ} (x : Unitization k A) (a : Fin n → A) :
 theorem word_zero {n : ℕ} (a : Fin n → A) : word k A 0 a = 0 :=
   TensorProduct.zero_tmul _ _
 
-/-- A word splits along the decomposition `x = x.fst • 1 + x.snd` of its coefficient in `A⁺`:
-`x da₁ ⋯ daₙ = x.fst • (1 da₁ ⋯ daₙ) + x.snd da₁ ⋯ daₙ`. -/
+/-- A word splits along the decomposition {lean}`x = x.fst • 1 + x.snd` of its coefficient in
+$`A^+`:
+$`x\, da_1 \cdots da_n = \operatorname{fst}(x) \cdot (1\, da_1 \cdots da_n) + \operatorname{snd}(x)\, da_1 \cdots da_n`.
+-/
 theorem word_eq_smul_one_add {n : ℕ} (x : Unitization k A) (a : Fin n → A) :
     word k A x a = x.fst • word k A 1 a + word k A (x.snd : Unitization k A) a := by
   rw [word_def, word_def, word_def, TensorProduct.smul_tmul', ← TensorProduct.add_tmul,
@@ -165,7 +170,7 @@ theorem oneEquiv_symm_smul_derivation (x y : Unitization k A) :
   apply (oneEquiv k A).injective
   rw [LinearEquiv.apply_symm_apply, oneEquiv_word, UniversalOneForms.d_snd]
 
-/-- The degree-zero differential agrees with the existing universal derivation of `A⁺`. -/
+/-- The degree-zero differential agrees with the existing universal derivation of $`A^+`. -/
 @[simp↓]
 theorem oneEquiv_d (ω : UniversalForms k A 0) :
     oneEquiv k A (d k A 0 ω) =
@@ -178,14 +183,14 @@ theorem oneEquiv_d (ω : UniversalForms k A 0) :
 
 end One
 
-/-- The differential complex of universal form words, with degree-zero term `A⁺`. -/
+/-- The differential complex of universal form words, with degree-zero term $`A^+`. -/
 def complex : CochainComplex (ModuleCat k) ℕ :=
   CochainComplex.of (fun n ↦ ModuleCat.of k (UniversalForms k A n))
     (fun n ↦ ModuleCat.ofHom (d k A n)) (fun n ↦ by
       apply ModuleCat.hom_ext
       exact LinearMap.ext (d_d k A n))
 
-/-- The degree-`n` carrier of the complex is the tensor-word module. -/
+/-- The degree-{lean}`n` carrier of the complex is the tensor-word module. -/
 def complexXIso (n : ℕ) : (complex k A).X n ≅ ModuleCat.of k (UniversalForms k A n) :=
   CategoryTheory.Iso.refl _
 

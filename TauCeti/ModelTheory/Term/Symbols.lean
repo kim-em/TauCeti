@@ -7,17 +7,21 @@ module
 
 public import Mathlib.ModelTheory.Semantics
 public import Mathlib.Data.Set.Finite.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Function symbols occurring in a term
 
-`Term.functionsIn` records function symbols together with their arities. The set is finite,
-unchanged by relabelling variables, bounded under substitution by the symbols of the substituted
-terms (with equality when only the terms substituted for the variables of the term count),
-mapped to its image under a language homomorphism (with
-`LHom.exists_eq_onTerm_of_functionsIn_subset` pulling back terms whose occurring symbols lie in the
-image of a given set), and determines which interpretations a term can observe.
-These facts supply the term cases of symbol locality for infinitary formulas.
+{forward (full := FirstOrder.Language.Term.functionsIn)}`Term.functionsIn` records function symbols
+together with their arities. The set is finite, unchanged by relabelling variables, bounded under
+substitution by the symbols of the substituted terms (with equality when only the terms substituted
+for the variables of the term count), mapped to its image under a language homomorphism (with
+{forward (full := FirstOrder.Language.LHom.exists_eq_onTerm_of_functionsIn_subset)}`LHom.exists_eq_onTerm_of_functionsIn_subset`
+pulling back terms whose occurring symbols lie in the image of a given set), and determines which
+interpretations a term can observe. These facts supply the term cases of symbol locality for
+infinitary formulas.
 -/
 
 public section
@@ -130,9 +134,9 @@ namespace FirstOrder.Language.LHom
 
 variable {L : FirstOrder.Language.{u, v}} {L' : FirstOrder.Language.{u', v'}} {α : Type uα}
 
-/-- A term of `L'` whose occurring function symbols lie in the image of a set `F` under a language
-homomorphism `g : L →ᴸ L'` is the image under `g` of a term of `L` whose occurring function symbols
-lie in `F`. No injectivity of `g` is needed. -/
+/-- A term of {lean}`L'` whose occurring function symbols lie in the image of a set {lean}`F` under
+a language homomorphism {lean}`g : L →ᴸ L'` is the image under {lean}`g` of a term of {lean}`L`
+whose occurring function symbols lie in {lean}`F`. No injectivity of {lean}`g` is needed. -/
 theorem exists_eq_onTerm_of_functionsIn_subset (g : L →ᴸ L') {F : Set (Σ k, L.Functions k)}
     (t : L'.Term α)
     (hF : t.functionsIn ⊆ (fun f : Σ k, L.Functions k => ⟨f.1, g.onFunction f.2⟩) '' F) :

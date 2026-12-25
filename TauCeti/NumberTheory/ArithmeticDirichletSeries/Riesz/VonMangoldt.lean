@@ -9,18 +9,21 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logari
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Mellin
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Inversion
 
+set_option doc.verso true
+
 /-!
 # First Riesz sums of twisted von Mangoldt coefficients
 
-For a completely multiplicative ideal weight `χ`, the first Riesz sum of `χ Λ_K` has Mellin
-transform `-(L'/L)(s) / (s (s - 1))`, where `L` is the Dirichlet series of `χ`. Perron–Riesz
-inversion expresses the sum as a vertical-line integral of the same logarithmic derivative.
-These are the prime-side identities before subtraction of the main terms of a smoothed explicit
-formula. They do not require continuation of `L` to the left of its half-plane of convergence.
+For a completely multiplicative ideal weight $`\chi`, the first Riesz sum of $`\chi \Lambda_K` has
+Mellin transform $`-(L'/L)(s) / (s(s - 1))`, where $`L` is the Dirichlet series of $`\chi`.
+Perron–Riesz inversion expresses the sum as a vertical-line integral of the same logarithmic
+derivative. These are the prime-side identities before subtraction of the main terms of a smoothed
+explicit formula. They do not require continuation of $`L` to the left of its half-plane of
+convergence.
 
-See H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I*, Chapter 5, for the
+See H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I_, Chapter 5, for the
 Perron integral method. The Mellin identity is the ideal-weight version of the prime-sum term
-in L. Alpöge's `Deduction.mellin_Gchi_of_ne_one`.
+in L. Alpöge's auxiliary Mellin lemma for $`G_\chi` with $`\chi \ne 1`.
 -/
 
 public section
@@ -33,7 +36,7 @@ namespace TauCeti.MultiplicativeIdealWeight
 variable {K : Type*} [Field K] [NumberField K] (χ : MultiplicativeIdealWeight K)
 
 /-- The first Riesz sum of the norm-regrouped twisted von Mangoldt coefficients has an
-absolutely convergent Mellin integral equal to `-(L'/L)(s) / (s (s - 1))`. -/
+absolutely convergent Mellin integral equal to $`-(L'/L)(s) / (s(s - 1))`. -/
 theorem integrableOn_and_integral_rieszSum_vonMangoldtTransform_mul_cpow {s : ℂ}
     (hs : 1 < s.re) (hχ : idealAbscissaOfAbsConv K χ.toIdealArithmeticFunction < s.re) :
     (IntegrableOn (fun y : ℝ ↦ rieszSum
@@ -47,8 +50,8 @@ theorem integrableOn_and_integral_rieszSum_vonMangoldtTransform_mul_cpow {s : �
     (integral_rieszSum_mul_cpow hs h.LSeriesSummable).trans
       (congrArg (· / (s * (s - 1))) h.LSeries_eq)⟩
 
-/-- On a vertical line right of both `1` and the abscissa of absolute convergence, the
-Perron–Riesz integral of `-L'/L` is absolutely convergent and recovers the first Riesz sum
+/-- On a vertical line right of both $`1` and the abscissa of absolute convergence, the
+Perron–Riesz integral of $`-L'/L` is absolutely convergent and recovers the first Riesz sum
 of the norm-regrouped twisted von Mangoldt coefficients. -/
 theorem integrable_and_inv_mul_integral_neg_logDeriv_mul_perronRieszKernel {y c : ℝ}
     (hy : 0 ≤ y) (hc : 1 < c) (hχ : idealAbscissaOfAbsConv K χ.toIdealArithmeticFunction < c) :

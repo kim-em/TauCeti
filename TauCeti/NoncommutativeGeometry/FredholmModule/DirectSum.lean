@@ -7,39 +7,49 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Spectral.BlockSum
 public import TauCeti.NoncommutativeGeometry.FredholmModule.IndexPairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct sums of Fredholm modules
 
-Fredholm modules over a `*`-algebra `A` add: for Fredholm modules `(H, π, F)` and
-`(H', π', F')` over `A`, the representation `π ⊕ π'` and the block operator `F ⊕ F'` on the
-Hilbert direct sum `H ⊕ H'` form again a Fredholm module (`FredholmModule.prod`), because the
-commutators and defects of `F ⊕ F'` are the block sums of those of `F` and `F'`. For even modules
-the grading is `γ ⊕ γ'` (`EvenFredholmModule.prod`).
+Fredholm modules over a $`*`-algebra $`A` add: for Fredholm modules $`(H, \pi, F)` and
+$`(H', \pi', F')` over $`A`, the representation $`\pi \oplus \pi'` and the block operator
+$`F \oplus F'` on the Hilbert direct sum $`H \oplus H'` form again a Fredholm module
+({forward (full := TauCeti.FredholmModule.prod)}`FredholmModule.prod`), because the commutators and
+defects of $`F \oplus F'` are the block sums of those of $`F` and $`F'`. For even modules the
+grading is $`\gamma \oplus \gamma'`
+({forward (full := TauCeti.EvenFredholmModule.prod)}`EvenFredholmModule.prod`).
 
-The index pairings are additive under this sum. The compressions of `F ⊕ F'` defining the
-pairings are the block sums of the compressions of `F` and `F'`, and the Fredholm index adds
-under block sums, so `⟨[e], M ⊕ M'⟩ = ⟨[e], M⟩ + ⟨[e], M'⟩` for every idempotent `e`
-(`EvenFredholmModule.indexPairing_prod`) and, when `F² = 1` and `F'² = 1`,
-`⟨[u], M ⊕ M'⟩ = ⟨[u], M⟩ + ⟨[u], M'⟩` for every unit `u` (`FredholmModule.oddIndexPairing_prod`).
+The index pairings are additive under this sum. The compressions of $`F \oplus F'` defining the
+pairings are the block sums of the compressions of $`F` and $`F'`, and the Fredholm index adds under
+block sums, so $`\langle[e], M \oplus M'\rangle = \langle[e], M\rangle + \langle[e], M'\rangle` for
+every idempotent $`e`
+({forward (full := TauCeti.EvenFredholmModule.indexPairing_prod)}`EvenFredholmModule.indexPairing_prod`)
+and, when $`F^2 = 1` and $`F'^2 = 1`,
+$`\langle[u], M \oplus M'\rangle = \langle[u], M\rangle + \langle[u], M'\rangle` for every unit $`u`
+({forward (full := TauCeti.FredholmModule.oddIndexPairing_prod)}`FredholmModule.oddIndexPairing_prod`).
 
 ## Main definitions
 
-* `TauCeti.FredholmModule.prod`: the direct sum `(H ⊕ H', π ⊕ π', F ⊕ F')`.
-* `TauCeti.EvenFredholmModule.prod`: the direct sum of even modules, with grading `γ ⊕ γ'`.
+* {forward}`TauCeti.FredholmModule.prod`: the direct sum
+  $`(H \oplus H', \pi \oplus \pi', F \oplus F')`.
+* {forward}`TauCeti.EvenFredholmModule.prod`: the direct sum of even modules, with grading
+  $`\gamma \oplus \gamma'`.
 
 ## Main results
 
-* `TauCeti.EvenFredholmModule.prod_rep_mul_halfOneAdd_grading`,
-  `TauCeti.EvenFredholmModule.prod_rep_mul_halfOneAdd_neg_grading`: the projections cutting out
-  the even compression of a direct sum are the block sums of those of the summands.
-* `TauCeti.EvenFredholmModule.indexPairing_prod`, `TauCeti.FredholmModule.oddIndexPairing_prod`:
-  additivity of the index pairings.
+* {forward}`TauCeti.EvenFredholmModule.prod_rep_mul_halfOneAdd_grading`,
+  {forward}`TauCeti.EvenFredholmModule.prod_rep_mul_halfOneAdd_neg_grading`: the projections cutting
+  out the even compression of a direct sum are the block sums of those of the summands.
+* {forward}`TauCeti.EvenFredholmModule.indexPairing_prod`,
+  {forward}`TauCeti.FredholmModule.oddIndexPairing_prod`: additivity of the index pairings.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Academic Press (1994), Chapter IV, §1.
-* N. Higson, J. Roe, *Analytic K-Homology*, Oxford Mathematical Monographs (2000), §8.2.
+* A. Connes, _Noncommutative Geometry_, Academic Press (1994), Chapter IV, §1.
+* N. Higson, J. Roe, _Analytic K-Homology_, Oxford Mathematical Monographs (2000), §8.2.
 -/
 
 public section
@@ -62,8 +72,8 @@ section Prod
 variable [NonUnitalNonAssocSemiring A] [Module ℂ A] [Star A]
   (M : FredholmModule A H) (M' : FredholmModule A H')
 
-/-- The direct sum `π ⊕ π'` of the representations of two Fredholm modules, acting on the Hilbert
-direct sum `H ⊕ H'`. -/
+/-- The direct sum $`\pi \oplus \pi'` of the representations of two Fredholm modules, acting on the
+Hilbert direct sum $`H \oplus H'`. -/
 def prodRep : A →⋆ₙₐ[ℂ] WithLp 2 (H × H') →L[ℂ] WithLp 2 (H × H') :=
   withLpProdMapStarAlgHom.toNonUnitalStarAlgHom.comp (M.rep.prod M'.rep)
 
@@ -71,8 +81,8 @@ def prodRep : A →⋆ₙₐ[ℂ] WithLp 2 (H × H') →L[ℂ] WithLp 2 (H × H'
 theorem prodRep_apply (a : A) : M.prodRep M' a = (M.rep a).withLpProdMap 2 (M'.rep a) := by
   simp [prodRep]
 
-/-- **The direct sum of Fredholm modules**: the Fredholm module on `H ⊕ H'` with representation
-`π ⊕ π'` and operator `F ⊕ F'`. -/
+/-- *The direct sum of Fredholm modules*: the Fredholm module on $`H \oplus H'` with representation
+$`\pi \oplus \pi'` and operator $`F \oplus F'`. -/
 def prod : FredholmModule A (WithLp 2 (H × H')) where
   rep := M.prodRep M'
   operator := M.operator.withLpProdMap 2 M'.operator
@@ -106,8 +116,8 @@ section Prod
 variable [NonUnitalNonAssocSemiring A] [Module ℂ A] [Star A]
   (M : EvenFredholmModule A H) (M' : EvenFredholmModule A H')
 
-/-- **The direct sum of even Fredholm modules**: the even Fredholm module on `H ⊕ H'` with
-representation `π ⊕ π'`, operator `F ⊕ F'` and grading `γ ⊕ γ'`. -/
+/-- *The direct sum of even Fredholm modules*: the even Fredholm module on $`H \oplus H'` with
+representation $`\pi \oplus \pi'`, operator $`F \oplus F'` and grading $`\gamma \oplus \gamma'`. -/
 def prod : EvenFredholmModule A (WithLp 2 (H × H')) where
   toFredholmModule := M.toFredholmModule.prod M'.toFredholmModule
   grading := M.grading.withLpProdMap 2 M'.grading
@@ -131,16 +141,16 @@ theorem prod_toFredholmModule :
 theorem prod_grading : (M.prod M').grading = M.grading.withLpProdMap 2 M'.grading :=
   (rfl)
 
-/-- The projection `π(e) (1 + γ) / 2` of a direct sum, the domain of its even compression, is the
-block sum of those of the summands. -/
+/-- The projection $`\pi(e) (1 + \gamma) / 2` of a direct sum, the domain of its even compression,
+is the block sum of those of the summands. -/
 theorem prod_rep_mul_halfOneAdd_grading (e : A) :
     (M.prod M').rep e * halfOneAdd ℂ (M.prod M').grading =
       (M.rep e * halfOneAdd ℂ M.grading).withLpProdMap 2 (M'.rep e * halfOneAdd ℂ M'.grading) := by
   rw [prod_toFredholmModule, FredholmModule.prod_rep_apply, prod_grading, halfOneAdd_withLpProdMap,
     withLpProdMap_mul]
 
-/-- The projection `π(e) (1 - γ) / 2` of a direct sum, the codomain of its even compression, is
-the block sum of those of the summands. -/
+/-- The projection $`\pi(e) (1 - \gamma) / 2` of a direct sum, the codomain of its even compression,
+is the block sum of those of the summands. -/
 theorem prod_rep_mul_halfOneAdd_neg_grading (e : A) :
     (M.prod M').rep e * halfOneAdd ℂ (-(M.prod M').grading) =
       (M.rep e * halfOneAdd ℂ (-M.grading)).withLpProdMap 2
@@ -148,7 +158,7 @@ theorem prod_rep_mul_halfOneAdd_neg_grading (e : A) :
   rw [prod_toFredholmModule, FredholmModule.prod_rep_apply, prod_grading, ← withLpProdMap_neg,
     halfOneAdd_withLpProdMap, withLpProdMap_mul]
 
-/-- **Additivity of the even index pairing.** The index pairing of a direct sum of even Fredholm
+/-- *Additivity of the even index pairing.* The index pairing of a direct sum of even Fredholm
 modules with an idempotent is the sum of the index pairings of the summands. -/
 theorem indexPairing_prod {e : A} (he : IsIdempotentElem e) :
     (M.prod M').indexPairing e = M.indexPairing e + M'.indexPairing e := by
@@ -174,7 +184,7 @@ theorem prod_unitizedRep_apply (a : A) :
   rw [unitizedRep_apply, unitizedRep_apply, unitizedRep_apply, prod_rep_apply, prod_rep_apply,
     ← withLpProdMap_one, ← withLpProdMap_sub, ← withLpProdMap_add]
 
-/-- **Additivity of the odd index pairing.** For Fredholm modules whose operators square to `1`,
+/-- *Additivity of the odd index pairing.* For Fredholm modules whose operators square to $`1`,
 the odd index pairing of their direct sum with a unit is the sum of their index pairings. -/
 theorem oddIndexPairing_prod (hF : M.operator * M.operator = 1)
     (hF' : M'.operator * M'.operator = 1) (u : Aˣ) :

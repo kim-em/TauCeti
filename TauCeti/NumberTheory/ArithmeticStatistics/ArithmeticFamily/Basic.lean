@@ -7,19 +7,23 @@ module
 
 public import TauCeti.Order.Northcott.Basic
 public import Mathlib.NumberTheory.Height.NumberField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arithmetic families and finite height counts
 
-An `ArithmeticFamily ι` equips its carrier with a real-valued Northcott height. The carrier
-specifies the objects being counted: use a quotient carrier to count isomorphism classes,
-and a pullback with its explicit fibre multiplicities to count representatives.
+An {forward_lean (ns := TauCeti.ArithmeticFamily)}`ArithmeticFamily ι` equips its carrier with a
+real-valued Northcott height. The carrier specifies the objects being counted: use a quotient
+carrier to count isomorphism classes, and a pullback with its explicit fibre multiplicities to count
+representatives.
 
-Inclusive counts, strict counts and weighted counts are finite at every real cutoff.
-Finite-fibre pullbacks and positive rescalings preserve this finiteness; a quotient height
-defines a family once its own Northcott finiteness is supplied.
-Natural-valued heights recover `TauCeti.normLE` and `TauCeti.summatory`; multiplicative Weil
-height gives a family on the elements of a number field.
+Inclusive counts, strict counts and weighted counts are finite at every real cutoff. Finite-fibre
+pullbacks and positive rescalings preserve this finiteness; a quotient height defines a family once
+its own Northcott finiteness is supplied. Natural-valued heights recover {name}`TauCeti.normLE` and
+{name}`TauCeti.summatory`; multiplicative Weil height gives a family on the elements of a number
+field.
 -/
 
 public section
@@ -197,8 +201,8 @@ theorem count_union_of_disjoint {S T : Set ι} (h : Disjoint S T) (X : ℝ) :
   rw [Set.union_eq_iUnion, F.count_iUnion (pairwise_disjoint_on_bool.mpr h), Fintype.sum_bool,
     Bool.cond_true, Bool.cond_false]
 
-/-- The count over a subfamily on which a second height is a positive multiple `c` of the first
-is the count for the first height at the cutoff divided by `c`. -/
+/-- The count over a subfamily on which a second height is a positive multiple {lean}`c` of the
+first is the count for the first height at the cutoff divided by {lean}`c`. -/
 theorem count_eq_count_div_of_eqOn (G : ArithmeticFamily ι) {c : ℝ} (hc : 0 < c) {S : Set ι}
     (h : Set.EqOn G.height (fun i ↦ c * F.height i) S) (X : ℝ) :
     G.count S X = F.count S (X / c) := by
@@ -297,9 +301,9 @@ theorem count_le_countLT_of_lt (S : Set ι) {X Y : ℝ} (h : X < Y) :
   exact Finset.mem_filter.mpr
     ⟨F.heightLE_mono h.le hiX, hiS, ((mem_heightLE F).mp hiX).trans_lt h⟩
 
-/-- Around every cutoff `X` there is a gap `δ ∈ (0, 1]` free of heights, except possibly `X`
-itself, so that strict and inclusive counts at `X` are inclusive and strict counts at
-`X - δ` and `X + δ`. -/
+/-- Around every cutoff {lean}`X` there is a gap $`\delta \in (0, 1]` free of heights, except
+possibly {lean}`X` itself, so that strict and inclusive counts at {lean}`X` are inclusive and strict
+counts at $`X - \delta` and $`X + \delta`. -/
 theorem exists_countLT_eq_count_sub_and_count_eq_countLT_add (X : ℝ) :
     ∃ δ, 0 < δ ∧ δ ≤ 1 ∧ ∀ S : Set ι,
       F.countLT S X = F.count S (X - δ) ∧ F.count S X = F.countLT S (X + δ) := by

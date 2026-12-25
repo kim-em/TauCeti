@@ -7,29 +7,35 @@ module
 
 public import TauCeti.Analysis.Fredholm.Compression
 public import TauCeti.NoncommutativeGeometry.FredholmModule.IndexPairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degenerate Fredholm modules
 
-A Fredholm module `(H, π, F)` is *degenerate* when `F` commutes exactly with the representation
-and `F² = 1`. Degenerate modules pair trivially with K-theory: the compressions of `F` defining the
-index pairings are then invertible, so their indices vanish.
+A Fredholm module $`(H, \pi, F)` is _degenerate_ when $`F` commutes exactly with the representation
+and $`F^2 = 1`. Degenerate modules pair trivially with K-theory: the compressions of $`F` defining
+the index pairings are then invertible, so their indices vanish.
 
-Only the idempotent or unit being paired is involved, so the statements assume no more than
-that. The even statement (`EvenFredholmModule.indexPairing_eq_zero_of_commute`) assumes that `F`
-commutes with `π(e)` and that `F² π(e) = π(e)`, at the idempotent `e` alone. The odd statement
-(`FredholmModule.oddIndexPairing_eq_zero_of_commute`) assumes `F² = 1` and that `F` commutes with
-`π(u)` and with `π(1)`.
+Only the idempotent or unit being paired is involved, so the statements assume no more than that.
+The even statement
+({forward (full := TauCeti.EvenFredholmModule.indexPairing_eq_zero_of_commute)}`EvenFredholmModule.indexPairing_eq_zero_of_commute`)
+assumes that $`F` commutes with $`\pi(e)` and that $`F^2 \pi(e) = \pi(e)`, at the idempotent $`e`
+alone. The odd statement
+({forward (full := TauCeti.FredholmModule.oddIndexPairing_eq_zero_of_commute)}`FredholmModule.oddIndexPairing_eq_zero_of_commute`)
+assumes $`F^2 = 1` and that $`F` commutes with $`\pi(u)` and with $`\pi(1)`.
 
 ## Main results
 
-* `TauCeti.EvenFredholmModule.indexPairing_eq_zero_of_commute`,
-  `TauCeti.FredholmModule.oddIndexPairing_eq_zero_of_commute`: degenerate modules pair to zero.
+* {forward}`TauCeti.EvenFredholmModule.indexPairing_eq_zero_of_commute`,
+  {forward}`TauCeti.FredholmModule.oddIndexPairing_eq_zero_of_commute`: degenerate modules pair to
+  zero.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Academic Press (1994), Chapter IV, §1.
-* N. Higson, J. Roe, *Analytic K-Homology*, Oxford Mathematical Monographs (2000), §8.2.
+* A. Connes, _Noncommutative Geometry_, Academic Press (1994), Chapter IV, §1.
+* N. Higson, J. Roe, _Analytic K-Homology_, Oxford Mathematical Monographs (2000), §8.2.
 -/
 
 public section
@@ -40,8 +46,9 @@ open ContinuousLinearMap
 
 variable {A H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- Let `E` and `P` be commuting idempotents and let `F` commute with `E`, with `F² E = E`. If `F`
-carries the range of `Q` into that of `P`, in the form `F Q = P F`, then `F (E Q) F (E P) = E P`. -/
+/-- Let {lean}`E` and {lean}`P` be commuting idempotents and let {lean}`F` commute with {lean}`E`,
+with $`F^2 E = E`. If {lean}`F` carries the range of {lean}`Q` into that of {lean}`P`, in the form
+{lean}`F * Q = P * F`, then {lean}`F * (E * Q) * F * (E * P) = E * P`. -/
 private theorem mul_mul_mul_mul_eq {R : Type*} [Ring R] {E F P Q : R} (hE : IsIdempotentElem E)
     (hP : IsIdempotentElem P) (hEP : Commute E P) (hFE : Commute F E) (hFF : F * F * E = E)
     (hFQ : F * Q = P * F) : F * (E * Q) * F * (E * P) = E * P :=
@@ -58,10 +65,10 @@ namespace EvenFredholmModule
 
 variable [NonUnitalNonAssocSemiring A] [Module ℂ A] [Star A] (M : EvenFredholmModule A H)
 
-/-- **Degenerate even modules pair to zero.** If the operator `F` of an even Fredholm module
-commutes with `π(e)` and `F² π(e) = π(e)`, then the compression
-`π(e) F π(e) : π(e) H⁺ → π(e) H⁻` is invertible, so the index pairing with the idempotent `e`
-vanishes. -/
+/-- *Degenerate even modules pair to zero.* If the operator $`F` of an even Fredholm module commutes
+with $`\pi(e)` and $`F^2 \pi(e) = \pi(e)`, then the compression
+$`\pi(e) F \pi(e) : \pi(e) H^+ \to \pi(e) H^-` is invertible, so the index pairing with the
+idempotent {lean}`e` vanishes. -/
 theorem indexPairing_eq_zero_of_commute {e : A} (he : IsIdempotentElem e)
     (hc : Commute M.operator (M.rep e)) (hF : M.operator * M.operator * M.rep e = M.rep e) :
     M.indexPairing e = 0 := by
@@ -82,9 +89,9 @@ namespace FredholmModule
 
 variable [Semiring A] [Module ℂ A] [Star A] (M : FredholmModule A H)
 
-/-- **Degenerate modules pair to zero.** If the operator `F` of a Fredholm module squares to `1`
-and commutes with `π(u)` and with `π(1)`, then the compression `P (π(u) + 1 - π(1)) P` is
-invertible, so the odd index pairing with the unit `u` vanishes. -/
+/-- *Degenerate modules pair to zero.* If the operator $`F` of a Fredholm module squares to $`1`
+and commutes with $`\pi(u)` and with $`\pi(1)`, then the compression $`P (\pi(u) + 1 - \pi(1)) P` is
+invertible, so the odd index pairing with the unit {lean}`u` vanishes. -/
 theorem oddIndexPairing_eq_zero_of_commute (hF : M.operator * M.operator = 1) {u : Aˣ}
     (hu : Commute M.operator (M.rep u)) (h₁ : Commute M.operator (M.rep 1)) :
     M.oddIndexPairing u = 0 := by

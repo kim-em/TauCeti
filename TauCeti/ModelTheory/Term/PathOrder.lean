@@ -9,51 +9,57 @@ public import TauCeti.ModelTheory.Term.Rewriting
 import Mathlib.Data.DFinsupp.WellFounded
 import TauCeti.Data.Finset.Update
 import TauCeti.Data.Multiset.DershowitzManna
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Path orders on first-order terms
 
-A precedence compares function symbols of possibly different arities, with the smaller
-symbol first. Both `TauCeti.RpoLT` and `TauCeti.LpoLT` extend the subterm relation and
-allow a smaller head symbol when all its arguments lie below the larger term. In the equal-head
-rule the recursive path order compares multisets of arguments, whereas the lexicographic
-path order compares argument tuples from the left and still requires every argument of
-the smaller term to lie below the larger term.
+A precedence compares function symbols of possibly different arities, with the smaller symbol first.
+Both {forward}`TauCeti.RpoLT` and {forward}`TauCeti.LpoLT` extend the subterm relation and allow a
+smaller head symbol when all its arguments lie below the larger term. In the equal-head rule the
+recursive path order compares multisets of arguments, whereas the lexicographic path order compares
+argument tuples from the left and still requires every argument of the smaller term to lie below the
+larger term.
 
-The multiset comparison follows `Multiset.IsDershowitzMannaLT`, with the recursive
+The multiset comparison follows {name}`Multiset.IsDershowitzMannaLT`, with the recursive
 relation in place of the strict part of a preorder. Only syntactically equal terms
-cancel. In particular, permuting the arguments *inside* a subterm can prevent cancellation.
+cancel. In particular, permuting the arguments _inside_ a subterm can prevent cancellation.
 
 The precedence can be any relation. In particular, the path orders need not be strict
 orders. For instance, a constant comparable to itself gives a term comparable to itself.
 
 ## Main results
 
-* `TauCeti.RpoLT.mono` and `TauCeti.LpoLT.mono` preserve comparisons when the precedence grows.
-* `TauCeti.RpoLT.subst` and `TauCeti.LpoLT.subst` allow substitutions into terms over
-  another variable type. Together with `TauCeti.isMonotoneTermRel_rpoLT` and
-  `TauCeti.isMonotoneTermRel_lpoLT`, stability under substitution lets
-  `TauCeti.Rewrites.rel` lift a decrease on rules to a decrease on rewrite steps.
-* `TauCeti.RpoLT.varFinset_subset` and `TauCeti.LpoLT.varFinset_subset` put each variable
-  of the smaller term in the larger one. Nothing lies below a variable. By the subterm
+* {forward}`TauCeti.RpoLT.mono` and {forward}`TauCeti.LpoLT.mono` preserve comparisons when the
+  precedence grows.
+* {forward}`TauCeti.RpoLT.subst` and {forward}`TauCeti.LpoLT.subst` allow substitutions into terms
+  over another variable type. Together with {forward}`TauCeti.isMonotoneTermRel_rpoLT` and
+  {forward}`TauCeti.isMonotoneTermRel_lpoLT`, stability under substitution lets
+  {name}`TauCeti.Rewrites.rel` lift a decrease on rules to a decrease on rewrite steps.
+* {forward}`TauCeti.RpoLT.varFinset_subset` and {forward}`TauCeti.LpoLT.varFinset_subset` put each
+  variable of the smaller term in the larger one. Nothing lies below a variable. By the subterm
   rules a variable lies below every term that properly contains it
-  (`TauCeti.var_rpoLT_iff`, `TauCeti.var_lpoLT_iff`).
-* `TauCeti.wellFounded_rpoLT` and `TauCeti.wellFounded_lpoLT`: for a well-founded precedence
-  both path orders are well-founded, over any signature and any type of variables.
-  Consequently a set of rules, finite or not, terminates when each of its rules decreases in
-  one of them (`TauCeti.wellFounded_rewrites_of_rpoLT`, `TauCeti.wellFounded_rewrites_of_lpoLT`).
+  ({forward}`TauCeti.var_rpoLT_iff`, {forward}`TauCeti.var_lpoLT_iff`).
+* {forward}`TauCeti.wellFounded_rpoLT` and {forward}`TauCeti.wellFounded_lpoLT`: for a well-founded
+  precedence both path orders are well-founded, over any signature and any type of variables.
+  Consequently a set of rules, finite or not, terminates when each of its rules decreases in one of
+  them ({forward}`TauCeti.wellFounded_rewrites_of_rpoLT`,
+  {forward}`TauCeti.wellFounded_rewrites_of_lpoLT`).
 
 ## Implementation notes
 
 Neither path order is shown to be transitive here, and the precedence is not extended to a
 well-order, so the classical proofs through Kruskal's tree theorem do not apply. Instead
-`TauCeti.acc_rpoLT_func` and `TauCeti.acc_lpoLT_func` show directly that a term is accessible
-when its head symbol is accessible for the precedence and its arguments are accessible for the
-path order. The proof is by induction on the head symbol, then on the arguments: their multiset,
-for the Dershowitz–Manna extension `Multiset.DershowitzManna` of the recursive path order
-(accessible by `Multiset.acc_dershowitzManna`), or their tuple, ordered lexicographically from
-the left (`Pi.Lex.wellFounded`, applied to the accessible terms). Each term below the given one
-is then handled by induction on the comparison. Induction on terms gives well-foundedness.
+{forward}`TauCeti.acc_rpoLT_func` and {forward}`TauCeti.acc_lpoLT_func` show directly that a term is
+accessible when its head symbol is accessible for the precedence and its arguments are accessible
+for the path order. The proof is by induction on the head symbol, then on the arguments: their
+multiset, for the Dershowitz–Manna extension {name}`Multiset.DershowitzManna` of the recursive path
+order (accessible by {name}`Multiset.acc_dershowitzManna`), or their tuple, ordered
+lexicographically from the left ({name}`Pi.Lex.wellFounded`, applied to the accessible terms). Each
+term below the given one is then handled by induction on the comparison. Induction on terms gives
+well-foundedness.
 
 ## References
 
@@ -61,11 +67,11 @@ is then handled by induction on the comparison. Induction on terms gives well-fo
   some results in proof theory*, Annals of Pure and Applied Logic 53 (1991), 199–260,
   footnote 6 to Definition 11.21 and Definition 11.26, clause (i'); Theorems 11.22 and 11.27
   for well-foundedness, and Lemma 11.10 for termination.
-* N. Dershowitz, *Termination of rewriting*, Journal of Symbolic Computation 3 (1987),
+* N. Dershowitz, _Termination of rewriting_, Journal of Symbolic Computation 3 (1987),
   69–116, Definition 19. Definition 18 permits permutation within subterms. Theorems 23 and
   24 state the well-foundedness of the path orders.
-* N. Dershowitz, *Orderings for term-rewriting systems* (1982), and S. Kamin and J.-J. Lévy,
-  *Two generalizations of the recursive path ordering* (1980), for the origins of the
+* N. Dershowitz, _Orderings for term-rewriting systems_ (1982), and S. Kamin and J.-J. Lévy,
+  _Two generalizations of the recursive path ordering_ (1980), for the origins of the
   path orders, as cited by the surveys above.
 -/
 
@@ -78,7 +84,8 @@ open FirstOrder Language Term Finset
 variable {L : Language} {α β : Type*}
 
 /-- The recursive path order with syntactic cancellation in the multiset comparison.
-`RpoLT prec s t` means that `s` lies below `t`. -/
+{forward}`TauCeti.RpoLT` applied to $`\operatorname{prec}`, $`s` and $`t` means that $`s` lies below
+$`t`. -/
 inductive RpoLT (prec : (Σ n, L.Functions n) → (Σ n, L.Functions n) → Prop) :
     L.Term α → L.Term α → Prop
   /-- Every argument lies below its parent. -/
@@ -92,16 +99,16 @@ inductive RpoLT (prec : (Σ n, L.Functions n) → (Σ n, L.Functions n) → Prop
       {ss : Fin m → L.Term α} {ts : Fin n → L.Term α} :
       prec ⟨m, g⟩ ⟨n, f⟩ → (∀ j, RpoLT prec (ss j) (func f ts)) →
       RpoLT prec (func g ss) (func f ts)
-  /-- Keep the head and replace a nonempty multiset `X` by `Y`. Each new argument
-  lies below a chosen member of `X`, possibly the same one for several arguments. -/
+  /-- Keep the head and replace a nonempty multiset {lean}`X` by {lean}`Y`. Each new argument
+  lies below a chosen member of {lean}`X`, possibly the same one for several arguments. -/
   | multiset {n : ℕ} {f : L.Functions n} {ss ts : Fin n → L.Term α}
       {X Y Z : Multiset (L.Term α)} (hx : X ≠ 0)
       (hs : univ.val.map ss = Z + Y) (ht : univ.val.map ts = Z + X)
       (c : ∀ y ∈ Y, {x // x ∈ X}) (h : ∀ y hy, RpoLT prec y (c y hy).val) :
       RpoLT prec (func f ss) (func f ts)
 
-/-- The lexicographic path order, comparing arguments from left to right.
-`LpoLT prec s t` means that `s` lies below `t`. -/
+/-- The lexicographic path order, comparing arguments from left to right. {forward}`TauCeti.LpoLT`
+applied to $`\operatorname{prec}`, $`s` and $`t` means that $`s` lies below $`t`. -/
 inductive LpoLT (prec : (Σ n, L.Functions n) → (Σ n, L.Functions n) → Prop) :
     L.Term α → L.Term α → Prop
   /-- Every argument lies below its parent. -/
@@ -115,7 +122,7 @@ inductive LpoLT (prec : (Σ n, L.Functions n) → (Σ n, L.Functions n) → Prop
       {ss : Fin m → L.Term α} {ts : Fin n → L.Term α} :
       prec ⟨m, g⟩ ⟨n, f⟩ → (∀ j, LpoLT prec (ss j) (func f ts)) →
       LpoLT prec (func g ss) (func f ts)
-  /-- Keep the head, decrease at index `i` after an equal prefix, and keep every
+  /-- Keep the head, decrease at index {lean}`i` after an equal prefix, and keep every
   new argument below the original term. -/
   | lex {n : ℕ} {f : L.Functions n} {ss ts : Fin n → L.Term α} (i : Fin n) :
       (∀ k < i, ss k = ts k) → LpoLT prec (ss i) (ts i) →
@@ -271,8 +278,8 @@ end DecidableEq
 
 /-! ### Well-foundedness and termination -/
 
-/-- The head-symbol induction behind `TauCeti.acc_rpoLT_func`, with the symbol bundled with its
-arity. -/
+/-- The head-symbol induction behind {forward}`TauCeti.acc_rpoLT_func`, with the symbol bundled with
+its arity. -/
 private theorem acc_rpoLT_func_aux {p : Σ n, L.Functions n} (hp : Acc prec p) :
     ∀ ts : Fin p.1 → L.Term α, (∀ i, Acc (RpoLT prec) (ts i)) →
       Acc (RpoLT prec) (func p.2 ts) := by
@@ -314,8 +321,8 @@ theorem acc_rpoLT_func {n : ℕ} {f : L.Functions n} {ts : Fin n → L.Term α}
     Acc (RpoLT prec) (func f ts) :=
   acc_rpoLT_func_aux hf ts hts
 
-/-- The head-symbol induction behind `TauCeti.acc_lpoLT_func`, with the symbol bundled with its
-arity. -/
+/-- The head-symbol induction behind {forward}`TauCeti.acc_lpoLT_func`, with the symbol bundled with
+its arity. -/
 private theorem acc_lpoLT_func_aux {p : Σ n, L.Functions n} (hp : Acc prec p) :
     ∀ ts : Fin p.1 → L.Term α, (∀ i, Acc (LpoLT prec) (ts i)) →
       Acc (LpoLT prec) (func p.2 ts) := by

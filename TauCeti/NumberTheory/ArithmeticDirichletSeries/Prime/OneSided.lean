@@ -12,26 +12,28 @@ import TauCeti.Analysis.LaplaceTransform.Meromorphic
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.UpperWindow
 import TauCeti.NumberTheory.LFunctions.Zeros.RiemannHypotheses.HalfPlane
 
+set_option doc.verso true
+
 /-!
 # One-sided Chebyshev bounds and zeros of Dedekind zeta
 
-Landau's theorem applied to `ψ_K(x) - x` converts a lower bound of order `x ^ θ` into
-zero-freeness to the right of `θ`. An upper bound instead allows a rightmost real zero:
-the Laplace transform of the error has residue `-m / ρ` at a zero `ρ` of multiplicity `m`.
+Landau's theorem applied to $`\psi_K(x) - x` converts a lower bound of order $`x^{\theta}` into
+zero-freeness to the right of $`\theta`. An upper bound instead allows a rightmost real zero:
+the Laplace transform of the error has residue $`-m / \rho` at a zero $`\rho` of multiplicity $`m`.
 For the rational field the real exception is impossible, so either one-sided bound at
-all exponents greater than `1 / 2` implies the Riemann hypothesis.
+all exponents greater than $`1 / 2` implies the Riemann hypothesis.
 
-This is the classical oscillation argument for `ψ(x) - x`: a one-sided bound makes the Laplace
+This is the classical oscillation argument for $`\psi(x) - x`: a one-sided bound makes the Laplace
 transform of the error a transform of a function of constant sign, and Landau's theorem places its
 first singularity on the real axis.
 
 ## References
 
-* E. Landau, *Über einen Satz von Tschebyschef*, Math. Ann. **61** (1905).
-* A. E. Ingham, *The Distribution of Prime Numbers*, Cambridge Tracts in Mathematics and
-  Mathematical Physics **30**, Cambridge University Press, 1932, Chapter V.
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I. Classical Theory*,
-  Cambridge Studies in Advanced Mathematics **97**, Cambridge University Press, 2007, Chapter 15.
+* E. Landau, _Über einen Satz von Tschebyschef_, Math. Ann. *61* (1905).
+* A. E. Ingham, _The Distribution of Prime Numbers_, Cambridge Tracts in Mathematics and
+  Mathematical Physics *30*, Cambridge University Press, 1932, Chapter V.
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I. Classical Theory_,
+  Cambridge Studies in Advanced Mathematics *97*, Cambridge University Press, 2007, Chapter 15.
 -/
 
 public section
@@ -41,8 +43,9 @@ namespace TauCeti
 
 open LFunctions
 
-/-- The Riemann hypothesis follows from bounds `P C (1 / 2 + ε)`, one for each `ε > 0`, as soon as
-each bound `P C σ` with `σ > 1 / 2` excludes zeros of `ζ_ℚ` to the right of `σ`. -/
+/-- The Riemann hypothesis follows from bounds $`P C (1 / 2 + \varepsilon)`, one for each
+$`\varepsilon > 0`, as soon as each bound $`P C \sigma` with $`\sigma > 1 / 2` excludes zeros of
+$`\zeta_{\mathbb{Q}}` to the right of $`\sigma`. -/
 private lemma riemannHypothesis_of_forall_exponent {P : ℝ → ℝ → Prop}
     (h : ∀ ε > (0 : ℝ), ∃ C : ℝ, P C (1 / 2 + ε))
     (hP : ∀ σ > (1 / 2 : ℝ), ∀ C, P C σ → ZeroFreeRightOf σ (dedekindZetaC ℚ)) :
@@ -56,8 +59,8 @@ private lemma riemannHypothesis_of_forall_exponent {P : ℝ → ℝ → Prop}
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- An eventual lower bound for `ψ_K(x) - x` by `-C * x ^ θ` excludes zeros of `ζ_K` in
-`Re s > θ`. -/
+/-- An eventual lower bound for $`\psi_K(x) - x` by $`-C \cdot x^{\theta}` excludes zeros of
+$`\zeta_K` in $`\operatorname{Re} s > \theta`. -/
 theorem zeroFreeRightOf_dedekindZetaC_of_eventually_neg_rpow_le_primePsi_sub {θ C : ℝ}
     (hθ : 0 ≤ θ) (h : ∀ᶠ x in atTop, -(C * x ^ θ) ≤ primePsi K univ x - x) :
     ZeroFreeRightOf θ (dedekindZetaC K) := by
@@ -83,8 +86,9 @@ theorem zeroFreeRightOf_dedekindZetaC_of_eventually_neg_rpow_le_primePsi_sub {θ
       K hθ).mpr fun s hs ↦ ?_
   simpa only [← meromorphicOrderAt_fun_neg] using hn s hs
 
-/-- Under an eventual upper bound for `ψ_K(x) - x` by `C * x ^ θ`, either `ζ_K` has no zero
-in `Re s > θ`, or it has a real zero in `(θ, 1)` whose real part bounds those of all zeros. -/
+/-- Under an eventual upper bound for $`\psi_K(x) - x` by $`C \cdot x^{\theta}`, either $`\zeta_K`
+has no zero in $`\operatorname{Re} s > \theta`, or it has a real zero in $`(\theta, 1)` whose real
+part bounds those of all zeros. -/
 theorem zeroFreeRightOf_or_exists_rightmost_real_zero_of_eventually_primePsi_sub_le_rpow
     {θ C : ℝ} (hθ : 0 ≤ θ) (h : ∀ᶠ x in atTop, primePsi K univ x - x ≤ C * x ^ θ) :
     ZeroFreeRightOf θ (dedekindZetaC K) ∨
@@ -94,8 +98,8 @@ theorem zeroFreeRightOf_or_exists_rightmost_real_zero_of_eventually_primePsi_sub
   exact zeroFreeRightOf_or_exists_rightmost_real_zero_of_hasWindows_primePsi_sub_le_rpow K hθ
     one_lt_two ((hasWindows_Ici Y 2).mono hY)
 
-/-- An eventual upper bound for `ψ_K(x) - x` by `C * x ^ θ` excludes zeros in `Re s > θ`
-if `ζ_K` has no real zeros in `(θ, 1)`. -/
+/-- An eventual upper bound for $`\psi_K(x) - x` by $`C \cdot x^{\theta}` excludes zeros in
+$`\operatorname{Re} s > \theta` if $`\zeta_K` has no real zeros in $`(\theta, 1)`. -/
 theorem zeroFreeRightOf_dedekindZetaC_of_eventually_primePsi_sub_le_rpow {θ C : ℝ}
     (hθ : 0 ≤ θ) (h : ∀ᶠ x in atTop, primePsi K univ x - x ≤ C * x ^ θ)
     (hreal : ∀ β ∈ Ioo θ 1, meromorphicOrderAt (dedekindZetaC K) (β : ℂ) ≤ 0) :
@@ -105,8 +109,8 @@ theorem zeroFreeRightOf_dedekindZetaC_of_eventually_primePsi_sub_le_rpow {θ C :
   · exact hz
   · exact (hz.not_ge (hreal β hβ)).elim
 
-/-- The Riemann hypothesis follows from eventual lower bounds for `ψ(x) - x` of order
-`x ^ (1 / 2 + ε)` for every `ε > 0`. -/
+/-- The Riemann hypothesis follows from eventual lower bounds for $`\psi(x) - x` of order
+$`x^{1 / 2 + \varepsilon}` for every $`\varepsilon > 0`. -/
 theorem riemannHypothesis_of_eventually_neg_rpow_le_psi_sub
     (h : ∀ ε > (0 : ℝ), ∃ C : ℝ,
       ∀ᶠ x in atTop, -(C * x ^ (1 / 2 + ε)) ≤ Chebyshev.psi x - x) : RiemannHypothesis :=
@@ -115,8 +119,8 @@ theorem riemannHypothesis_of_eventually_neg_rpow_le_psi_sub
       zeroFreeRightOf_dedekindZetaC_of_eventually_neg_rpow_le_primePsi_sub ℚ (by linarith)
         (by simpa only [primePsi_rat_univ] using hC)
 
-/-- The Riemann hypothesis follows from eventual upper bounds for `ψ(x) - x` of order
-`x ^ (1 / 2 + ε)` for every `ε > 0`. -/
+/-- The Riemann hypothesis follows from eventual upper bounds for $`\psi(x) - x` of order
+$`x^{1 / 2 + \varepsilon}` for every $`\varepsilon > 0`. -/
 theorem riemannHypothesis_of_eventually_psi_sub_le_rpow
     (h : ∀ ε > (0 : ℝ), ∃ C : ℝ,
       ∀ᶠ x in atTop, Chebyshev.psi x - x ≤ C * x ^ (1 / 2 + ε)) : RiemannHypothesis := by

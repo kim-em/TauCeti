@@ -17,14 +17,16 @@ import TauCeti.NumberTheory.Harmonic.Bounds
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.NearOne
 import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.VonMangoldt
 
+set_option doc.verso true
+
 /-!
 # Variation of the truncated Perron integral
 
 At a fixed height, differentiation in the cutoff cancels the Perron denominator. On the
-vertical line the remaining integral of a complex power oscillates at frequency `log x`.
+vertical line the remaining integral of a complex power oscillates at frequency $`\log x`.
 For von Mangoldt coefficients this gives a bound for moving the cutoff from a half-integer to a
 nearby real argument, without moving the contour or changing the height. This complements the
-sharp Perron truncation argument of Davenport, *Multiplicative Number Theory*, 3rd ed., §17.
+sharp Perron truncation argument of Davenport, _Multiplicative Number Theory_, 3rd ed., §17.
 -/
 
 public section
@@ -34,7 +36,7 @@ open scoped Real ArithmeticFunction
 
 namespace TauCeti
 
-/-- The derivative in the cutoff cancels the denominator `s` of the Perron integrand. -/
+/-- The derivative in the cutoff cancels the denominator $`s` of the Perron integrand. -/
 theorem hasDerivAt_truncatedPerronKernel {x c : ℝ} (hx : 0 < x) (hc : c ≠ 0) (T : ℝ) :
     HasDerivAt (fun y ↦ truncatedPerronKernel y c T)
       (((2 * π : ℝ) : ℂ)⁻¹ * ∫ t in -T..T, (x : ℂ) ^ ((c : ℂ) + t * I - 1)) x := by
@@ -68,7 +70,7 @@ private theorem perron_budget_nonneg {T u D : ℝ} (hD : |T| ≤ D ∨ 1 ≤ D *
   · exact (pos_of_mul_pos_left (zero_lt_one.trans_le hu) (abs_nonneg u)).le
 
 /-- A cutoff derivative bound from either the height or the oscillation frequency. The height
-bound is available even when `x = 1`. -/
+bound is available even when $`x = 1`. -/
 theorem norm_deriv_truncatedPerronKernel_le {x c T D : ℝ} (hx : 0 < x) (hc : c ≠ 0)
     (hD : |T| ≤ D ∨ 1 ≤ D * |Real.log x|) :
     ‖deriv (fun y ↦ truncatedPerronKernel y c T) x‖ ≤ x ^ (c - 1) * D := by
@@ -289,8 +291,8 @@ private theorem tsum_cutoff_weights_le {m : ℕ} {A : ℝ}
   have hB := mul_le_mul_of_nonneg_left (hb.trans (mul_le_mul_of_nonneg_left hH (by norm_num))) hA₀
   nlinarith only [hB, mul_nonneg hA₀ (sub_nonneg.mpr hA)]
 
-/-- At a fixed height at most `m + 2`, changing the cutoff within `[m,m+1]` changes the truncated
-Perron integral by at most `C |x-y| (1 + log (2m+1))²`. The coefficients are bounded by von
+/-- At a fixed height at most $`m + 2`, changing the cutoff within $`[m,m+1]` changes the truncated
+Perron integral by at most $`C |x-y| (1 + \log (2m+1))^2`. The coefficients are bounded by von
 Mangoldt, and the integration line is held fixed at the abscissa for the midpoint of the interval.
 In particular, there is no loss from a cutoff coinciding with a prime power. -/
 theorem exists_norm_truncatedPerron_LSeries_sub_le_on_Icc_natCast_add_one :

@@ -9,69 +9,80 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logari
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logarithm.Deriv
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.PowerIndex
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.VonMangoldt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic derivative as a von Mangoldt Dirichlet series
 
 Strictly to the right of the abscissa of absolute convergence,
 
-`logDeriv L(s) = -∑' A, χ(A) Λ(A) / N(A) ^ s`,
+$`\operatorname{logDeriv} L(s) = -\sum_{A} \chi(A) \Lambda(A) / N(A)^s`,
 
-the sum running over the nonzero integral ideals of `𝓞 K`, with `Λ` the ideal von Mangoldt
-function. This is the coefficient identity: it names the exact Dirichlet coefficients of the
-logarithmic derivative, which is what a Tauberian argument consumes.
+the sum running over the nonzero integral ideals of $`\mathcal{O} K`, with $`\Lambda` the ideal von
+Mangoldt function. This is the coefficient identity: it names the exact Dirichlet coefficients of
+the logarithmic derivative, which is what a Tauberian argument consumes.
 
-The prime-power expansion of `logDeriv_LSeries_eq_tsum_prime_pow` is the same sum written over
-`(𝔭, k)`. The two agree termwise, because the von Mangoldt transform of a completely multiplicative
-weight at `𝔭 ^ (k+1)` is `χ(𝔭) ^ (k+1) log N(𝔭)` and `N(𝔭 ^ (k+1)) = N(𝔭) ^ (k+1)`; the transform
-vanishes off the prime powers, so nothing else contributes.
+The prime-power expansion of
+{name (full := TauCeti.MultiplicativeIdealWeight.logDeriv_LSeries_eq_tsum_prime_pow)}`logDeriv_LSeries_eq_tsum_prime_pow`
+is the same sum written over $`(\mathfrak{p}, k)`. The two agree termwise, because the von Mangoldt
+transform of a completely multiplicative weight at $`\mathfrak{p}^{k+1}` is
+$`\chi(\mathfrak{p})^{k+1} \log N(\mathfrak{p})` and
+$`N(\mathfrak{p}^{k+1}) = N(\mathfrak{p})^{k+1}`; the transform vanishes off the prime powers, so
+nothing else contributes.
 
-For general Euler-product data `D`, whose values at higher prime powers are independent, the
-coefficient at `𝔭 ^ e` is `log N(𝔭)` times the degree-`e` coefficient of the local series
-`X F_𝔭'/F_𝔭`. This defines the von Mangoldt function `Λ_D` of `D`, which is the von Mangoldt
-transform of the weight in the completely multiplicative case. Where the local power series are
-zero-free on the disks of absolute convergence, `-logDeriv L(s) = ∑' A, Λ_D(A) / N(A) ^ s`, with
-absolute convergence.
+For general Euler-product data $`D`, whose values at higher prime powers are independent, the
+coefficient at $`\mathfrak{p}^e` is $`\log N(\mathfrak{p})` times the degree-$`e` coefficient of the
+local series $`X F_{\mathfrak{p}}'/F_{\mathfrak{p}}`. This defines the von Mangoldt function
+$`\Lambda_D` of $`D`, which is the von Mangoldt transform of the weight in the completely
+multiplicative case. Where the local power series are zero-free on the disks of absolute
+convergence, $`-\operatorname{logDeriv} L(s) = \sum_{A} \Lambda_D(A) / N(A)^s`, with absolute
+convergence.
 
 ## Main definitions
 
-* `TauCeti.EulerProductData.vonMangoldt`: the von Mangoldt function `Λ_D` of Euler-product data.
+* {forward}`TauCeti.EulerProductData.vonMangoldt`: the von Mangoldt function $`\Lambda_D` of
+  Euler-product data.
 
 ## Main results
 
-* `TauCeti.IdealArithmeticFunction.summable_idealTerm_vonMangoldtTransform`: the von Mangoldt
-  weighted ideal terms are summable on the half-plane, for any ideal arithmetic function.
-* `TauCeti.UnitaryIdealWeight.LSeriesSummable_normCoeff_vonMangoldtTransform`: for a unitary
-  weight, the norm-regrouped von Mangoldt coefficients converge absolutely on `Re s > 1`.
-* `TauCeti.MultiplicativeIdealWeight.logDeriv_LSeries_eq_neg_tsum_vonMangoldtTransform`: the
-  coefficient identity for a completely multiplicative weight.
-* `TauCeti.MultiplicativeIdealWeight.LSeriesHasSum_normCoeff_vonMangoldtTransform`: the same
-  identity regrouped by absolute norm, including absolute convergence.
-* `TauCeti.EulerProductData.vonMangoldt_ofMultiplicativeIdealWeight`: `Λ_D` of a completely
-  multiplicative weight is its von Mangoldt transform.
-* `TauCeti.EulerProductData.hasSum_idealTerm_vonMangoldt_of_zeroFree` and
-  `TauCeti.EulerProductData.LSeriesHasSum_normCoeff_vonMangoldt_of_zeroFree`: the coefficient
-  identity for general Euler-product data, ideal-indexed and regrouped by norm.
+* {forward}`TauCeti.IdealArithmeticFunction.summable_idealTerm_vonMangoldtTransform`: the von
+  Mangoldt weighted ideal terms are summable on the half-plane, for any ideal arithmetic function.
+* {forward}`TauCeti.UnitaryIdealWeight.LSeriesSummable_normCoeff_vonMangoldtTransform`: for a
+  unitary weight, the norm-regrouped von Mangoldt coefficients converge absolutely on
+  $`\operatorname{Re} s > 1`.
+* {forward}`TauCeti.MultiplicativeIdealWeight.logDeriv_LSeries_eq_neg_tsum_vonMangoldtTransform`:
+  the coefficient identity for a completely multiplicative weight.
+* {forward}`TauCeti.MultiplicativeIdealWeight.LSeriesHasSum_normCoeff_vonMangoldtTransform`: the
+  same identity regrouped by absolute norm, including absolute convergence.
+* {forward}`TauCeti.EulerProductData.vonMangoldt_ofMultiplicativeIdealWeight`: $`\Lambda_D` of a
+  completely multiplicative weight is its von Mangoldt transform.
+* {forward}`TauCeti.EulerProductData.hasSum_idealTerm_vonMangoldt_of_zeroFree` and
+  {forward}`TauCeti.EulerProductData.LSeriesHasSum_normCoeff_vonMangoldt_of_zeroFree`: the
+  coefficient identity for general Euler-product data, ideal-indexed and regrouped by norm.
 
 ## Implementation notes
 
-Summability is comparison against `TauCeti.summable_log_absNorm_mul_norm_idealTerm_of_re_lt_re`,
-whose weight `log N(I)` dominates `‖Λ(I)‖` by `norm_vonMangoldt_le_log`. Passing from the
-`(𝔭, k)`-indexed sum to the ideal-indexed one is
-`TauCeti.tsum_eq_tsum_idealPrimePower_of_support_subset`.
+Summability is comparison against
+{name}`TauCeti.summable_log_absNorm_mul_norm_idealTerm_of_re_lt_re`, whose weight $`\log N(I)`
+dominates $`\|\Lambda(I)\|` by
+{name (full := TauCeti.IdealArithmeticFunction.norm_vonMangoldt_le_log)}`norm_vonMangoldt_le_log`.
+Passing from the $`(\mathfrak{p}, k)`-indexed sum to the ideal-indexed one is
+{name}`TauCeti.tsum_eq_tsum_idealPrimePower_of_support_subset`.
 
-For general `D`, `PowerSeries.tsum_norm_coeff_logDeriv_mul_pow_succ_le` supplies the local
+For general $`D`, {name}`PowerSeries.tsum_norm_coeff_logDeriv_mul_pow_succ_le` supplies the local
 majorant that gives absolute convergence of the von Mangoldt series. The general coefficient
-identity applies at every `s` strictly to the right of the ideal-indexed abscissa of absolute
-convergence, given local series zero-free on the disks of radius `N(P)⁻σ` for a real `σ < Re(s)`;
-the logarithmic weights are dominated using a real point of absolute convergence strictly between
-the abscissa and `Re(s)`.
+identity applies at every $`s` strictly to the right of the ideal-indexed abscissa of absolute
+convergence, given local series zero-free on the disks of radius $`N(P)^-\sigma` for a real
+$`\sigma < \operatorname{Re}(s)`; the logarithmic weights are dominated using a real point of
+absolute convergence strictly between the abscissa and $`\operatorname{Re}(s)`.
 
 ## References
 
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapter I.2.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII.
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, §5.1, for the von Mangoldt function of
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapter I.2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, §5.1, for the von Mangoldt function of
   a general Euler product.
 -/
 
@@ -86,11 +97,11 @@ namespace IdealArithmeticFunction
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **The von Mangoldt weighted ideal terms converge absolutely.** Strictly to the right of the
-abscissa of absolute convergence of `χ`, the terms `χ(A) Λ(A) / N(A) ^ s` are summable.
+/-- *The von Mangoldt weighted ideal terms converge absolutely.* Strictly to the right of the
+abscissa of absolute convergence of $`\chi`, the terms $`\chi(A) \Lambda(A) / N(A)^s` are summable.
 
-`Λ(A)` is bounded by `log N(A)`, and weighting the ideal terms by `log N(A)` preserves summability
-strictly to the right of a point of absolute convergence. -/
+$`\Lambda(A)` is bounded by $`\log N(A)`, and weighting the ideal terms by $`\log N(A)` preserves
+summability strictly to the right of a point of absolute convergence. -/
 theorem summable_idealTerm_vonMangoldtTransform {f : IdealArithmeticFunction K} {s : ℂ}
     (hs : idealAbscissaOfAbsConv K f < s.re) :
     Summable (idealTerm K f.vonMangoldtTransform s) := by
@@ -113,9 +124,10 @@ end IdealArithmeticFunction
 
 namespace UnitaryIdealWeight
 
-/-- **The von Mangoldt coefficients of a unitary weight converge absolutely on `Re s > 1`.** The
-norm-regrouped coefficients `n ↦ ∑_{N(A) = n} χ(A) Λ(A)` have an absolutely convergent Dirichlet
-series there, the weight being bounded by one. -/
+/-- *The von Mangoldt coefficients of a unitary weight converge absolutely on
+$`\operatorname{Re} s > 1`.* The norm-regrouped coefficients
+$`n \mapsto \sum_{N(A) = n} \chi(A) \Lambda(A)` have an absolutely convergent Dirichlet series
+there, the weight being bounded by one. -/
 theorem LSeriesSummable_normCoeff_vonMangoldtTransform {K : Type*} [Field K] [NumberField K]
     (χ : UnitaryIdealWeight K) {s : ℂ} (hs : 1 < s.re) :
     LSeriesSummable (normCoeff K χ.toIdealArithmeticFunction.vonMangoldtTransform) s :=
@@ -129,8 +141,8 @@ namespace MultiplicativeIdealWeight
 
 variable {K : Type*} [Field K] [NumberField K] (χ : MultiplicativeIdealWeight K)
 
-/-- The von Mangoldt weighted ideal term at `𝔭 ^ (k + 1)` is the `(𝔭, k)` summand of the
-prime-power expansion of the logarithmic derivative. -/
+/-- The von Mangoldt weighted ideal term at $`\mathfrak{p}^{k + 1}` is the $`(\mathfrak{p}, k)`
+summand of the prime-power expansion of the logarithmic derivative. -/
 private theorem idealTerm_vonMangoldtTransform_prime_pow (s : ℂ)
     (P : HeightOneSpectrum (𝓞 K)) (k : ℕ) :
     idealTerm K χ.toIdealArithmeticFunction.vonMangoldtTransform s
@@ -152,12 +164,12 @@ private theorem idealTerm_vonMangoldtTransform_prime_pow (s : ℂ)
   ring
 
 
-/-- **The coefficient identity for the logarithmic derivative.** Strictly to the right of the
+/-- *The coefficient identity for the logarithmic derivative.* Strictly to the right of the
 abscissa of absolute convergence,
 
-`logDeriv L(s) = -∑' A, χ(A) Λ(A) / N(A) ^ s`.
+$`\operatorname{logDeriv} L(s) = -\sum_{A} \chi(A) \Lambda(A) / N(A)^s`.
 
-The minus sign is the usual one: the Dirichlet coefficients of `-L'/L` are the von Mangoldt
+The minus sign is the usual one: the Dirichlet coefficients of $`-L'/L` are the von Mangoldt
 transform of the weight, nonnegative when the weight is trivial. -/
 theorem logDeriv_LSeries_eq_neg_tsum_vonMangoldtTransform {s : ℂ}
     (hs : idealAbscissaOfAbsConv K χ.toIdealArithmeticFunction < s.re) :
@@ -192,7 +204,7 @@ theorem logDeriv_LSeries_eq_neg_tsum_vonMangoldtTransform {s : ℂ}
   rw [χ.logDeriv_LSeries_eq_tsum_prime_pow hs, tsum_neg, key]
 
 /-- After grouping the twisted von Mangoldt coefficients by absolute norm, their Dirichlet
-series converges absolutely to `-L'/L` to the right of the weight's abscissa of absolute
+series converges absolutely to $`-L'/L` to the right of the weight's abscissa of absolute
 convergence. -/
 theorem LSeriesHasSum_normCoeff_vonMangoldtTransform {s : ℂ}
     (hs : idealAbscissaOfAbsConv K χ.toIdealArithmeticFunction < s.re) :
@@ -209,10 +221,10 @@ namespace EulerProductData
 variable {K : Type*} [Field K] [NumberField K] (D : EulerProductData K)
 
 open Classical in
-/-- The **von Mangoldt function** `Λ_D` of Euler-product data. At a prime power `P ^ e` with
-`e ≥ 1` it is `log N(P)` times the degree-`e` coefficient of the local logarithmic-derivative
-series `X F_P'/F_P`, and it vanishes off the prime powers. These are the Dirichlet coefficients
-of `-L'/L` (`TauCeti.EulerProductData.hasSum_idealTerm_vonMangoldt_of_zeroFree`); for a
+/-- The *von Mangoldt function* $`\Lambda_D` of Euler-product data. At a prime power $`P^e` with
+$`e \ge 1` it is $`\log N(P)` times the degree-$`e` coefficient of the local logarithmic-derivative
+series $`X F_P'/F_P`, and it vanishes off the prime powers. These are the Dirichlet coefficients
+of $`-L'/L` ({forward}`TauCeti.EulerProductData.hasSum_idealTerm_vonMangoldt_of_zeroFree`); for a
 completely multiplicative weight they are the von Mangoldt transform of the weight. -/
 noncomputable def vonMangoldt : IdealArithmeticFunction K := fun A ↦
   if h : IsPrimePow (A : Ideal (𝓞 K)) then
@@ -221,14 +233,14 @@ noncomputable def vonMangoldt : IdealArithmeticFunction K := fun A ↦
         (D.localLogDerivSeries (primePowerBase (⟨A, h⟩ : IdealPrimePower K)))
   else 0
 
-/-- `Λ_D` vanishes off the prime-power ideals. -/
+/-- $`\Lambda_D` vanishes off the prime-power ideals. -/
 @[simp]
 theorem vonMangoldt_eq_zero_of_not_isPrimePow {A : (Ideal (𝓞 K))⁰}
     (hA : ¬ IsPrimePow (A : Ideal (𝓞 K))) : D.vonMangoldt A = 0 := by
   rw [vonMangoldt, dite_eq_right hA]
 
-/-- The value of `Λ_D` at `P ^ e` is `log N(P)` times the degree-`e` local
-logarithmic-derivative coefficient. For `e = 0` both sides vanish. -/
+/-- The value of $`\Lambda_D` at $`P^e` is $`\log N(P)` times the degree-{lean}`e` local
+logarithmic-derivative coefficient. For $`e = 0` both sides vanish. -/
 @[simp]
 theorem vonMangoldt_primeIdealPow (P : HeightOneSpectrum (𝓞 K)) (e : ℕ) :
     D.vonMangoldt (P.primeIdealPow e) =
@@ -243,8 +255,8 @@ theorem vonMangoldt_primeIdealPow (P : HeightOneSpectrum (𝓞 K)) (e : ℕ) :
       dite_eq_left (P.idealPrimePowerOf k).property]
     simp
 
-/-- For completely multiplicative data, `Λ_D` is the von Mangoldt transform `A ↦ χ(A) Λ(A)` of
-the weight. -/
+/-- For completely multiplicative data, $`\Lambda_D` is the von Mangoldt transform
+$`A \mapsto \chi(A) \Lambda(A)` of the weight. -/
 @[simp]
 theorem vonMangoldt_ofMultiplicativeIdealWeight (χ : MultiplicativeIdealWeight K) :
     (ofMultiplicativeIdealWeight χ).vonMangoldt =
@@ -271,8 +283,8 @@ section Analytic
 
 variable {σ : ℝ} {s : ℂ}
 
-/-- The ideal term of `Λ_D` at `P ^ e` is `log N(P)` times the `e`-th term of the evaluated
-local logarithmic-derivative series. -/
+/-- The ideal term of $`\Lambda_D` at $`P^e` is $`\log N(P)` times the {lean}`e`-th term of the
+evaluated local logarithmic-derivative series. -/
 private theorem idealTerm_vonMangoldt_primeIdealPow (P : HeightOneSpectrum (𝓞 K)) (s : ℂ)
     (e : ℕ) :
     idealTerm K D.vonMangoldt s (P.primeIdealPow e) =
@@ -281,7 +293,7 @@ private theorem idealTerm_vonMangoldt_primeIdealPow (P : HeightOneSpectrum (𝓞
   rw [IdealArithmeticFunction.idealTerm_primeIdealPow_eq_mul_cpow_neg, vonMangoldt_primeIdealPow,
     mul_assoc]
 
-/-- The norm of the ideal term of `Λ_D` at `P ^ e`. -/
+/-- The norm of the ideal term of $`\Lambda_D` at $`P^e`. -/
 private theorem norm_idealTerm_vonMangoldt_primeIdealPow (P : HeightOneSpectrum (𝓞 K)) (s : ℂ)
     (e : ℕ) :
     ‖idealTerm K D.vonMangoldt s (P.primeIdealPow e)‖ =
@@ -290,10 +302,10 @@ private theorem norm_idealTerm_vonMangoldt_primeIdealPow (P : HeightOneSpectrum 
   rw [idealTerm_vonMangoldt_primeIdealPow, norm_mul, Complex.norm_real, Real.norm_of_nonneg
     (Real.log_nonneg (by exact_mod_cast (NumberField.HeightOneSpectrum.one_lt_absNorm P).le))]
 
-/-- **The local majorant for `Λ_D`.** If the ideal series of `D` converges absolutely at a real
-point `σ < Re(s)` and the prime-power tail of `D` at `P` has absolute sum at most `1/2` at `s`,
-then the absolute sum of the terms of `Λ_D` at the powers of `P` is at most twice the
-corresponding `log`-weighted sum for `D`. -/
+/-- *The local majorant for $`\Lambda_D`.* If the ideal series of {lean}`D` converges absolutely at
+a real point $`\sigma < \operatorname{Re}(s)` and the prime-power tail of {lean}`D` at {lean}`P` has
+absolute sum at most $`1/2` at {lean}`s`, then the absolute sum of the terms of $`\Lambda_D` at the
+powers of {lean}`P` is at most twice the corresponding $`\log`-weighted sum for {lean}`D`. -/
 private theorem tsum_norm_idealTerm_vonMangoldt_le
     (hσ : Summable (idealTerm K D.toIdealArithmeticFunction σ)) (hs : σ < s.re)
     (P : HeightOneSpectrum (𝓞 K))
@@ -345,10 +357,11 @@ private theorem tsum_norm_idealTerm_vonMangoldt_le
   rw [tsum_congr hvm, tsum_mul_left, hlogT]
   nlinarith
 
-/-- **Absolute convergence of the von Mangoldt series of an Euler product.** Suppose `Re(s)` lies
-strictly to the right of the ideal-indexed abscissa of absolute convergence of `D` and every local
-power series is zero-free on the disk of radius `N(P)⁻σ` for a real `σ < Re(s)`. Then the
-ideal-indexed series of `Λ_D` converges absolutely at `s`. -/
+/-- *Absolute convergence of the von Mangoldt series of an Euler product.* Suppose
+$`\operatorname{Re}(s)` lies strictly to the right of the ideal-indexed abscissa of absolute
+convergence of {lean}`D` and every local power series is zero-free on the disk of radius
+$`N(P)^-\sigma` for a real $`\sigma < \operatorname{Re}(s)`. Then the ideal-indexed series of
+$`\Lambda_D` converges absolutely at {lean}`s`. -/
 theorem summable_idealTerm_vonMangoldt_of_zeroFree
     (habs : idealAbscissaOfAbsConv K D.toIdealArithmeticFunction < s.re)
     (hne : ∀ (P : HeightOneSpectrum (𝓞 K)) (z : ℂ),
@@ -408,13 +421,14 @@ theorem summable_idealTerm_vonMangoldt_of_zeroFree
     rw [Real.norm_of_nonneg (tsum_nonneg fun _ ↦ norm_nonneg _)]
     exact D.tsum_norm_idealTerm_vonMangoldt_le hy hys P hP
 
-/-- **The logarithmic derivative of an Euler product as a von Mangoldt series.** Suppose `Re(s)`
-lies strictly to the right of the ideal-indexed abscissa of absolute convergence of `D` and every
-local power series is zero-free on the disk of radius `N(P)⁻σ` for a real `σ < Re(s)`. Then the
-ideal-indexed series of `Λ_D` converges absolutely at `s` to `-L'(s)/L(s)`, where `L` is the
-`LSeries` of the norm coefficients of `D`:
+/-- *The logarithmic derivative of an Euler product as a von Mangoldt series.* Suppose
+$`\operatorname{Re}(s)` lies strictly to the right of the ideal-indexed abscissa of absolute
+convergence of {lean}`D` and every local power series is zero-free on the disk of radius
+$`N(P)^-\sigma` for a real $`\sigma < \operatorname{Re}(s)`. Then the ideal-indexed series of
+$`\Lambda_D` converges absolutely at {lean}`s` to $`-L'(s)/L(s)`, where $`L` is the {name}`LSeries`
+of the norm coefficients of {lean}`D`:
 
-`-logDeriv L(s) = ∑' A, Λ_D(A) / N(A) ^ s`. -/
+$`-\operatorname{logDeriv} L(s) = \sum_{A} \Lambda_D(A) / N(A)^s`. -/
 theorem hasSum_idealTerm_vonMangoldt_of_zeroFree
     (habs : idealAbscissaOfAbsConv K D.toIdealArithmeticFunction < s.re)
     (hne : ∀ (P : HeightOneSpectrum (𝓞 K)) (z : ℂ),
@@ -448,8 +462,8 @@ theorem hasSum_idealTerm_vonMangoldt_of_zeroFree
     (D.hasSum_tsum_coeff_localLogDerivSeries_of_zeroFree habs hne hs).tsum_eq]
 
 /-- The norm-regrouped form of
-`TauCeti.EulerProductData.hasSum_idealTerm_vonMangoldt_of_zeroFree`: the Mathlib `LSeries` of the
-norm coefficients of `Λ_D` converges absolutely to `-L'(s)/L(s)`. -/
+{name}`TauCeti.EulerProductData.hasSum_idealTerm_vonMangoldt_of_zeroFree`: the Mathlib
+{name}`LSeries` of the norm coefficients of $`\Lambda_D` converges absolutely to $`-L'(s)/L(s)`. -/
 theorem LSeriesHasSum_normCoeff_vonMangoldt_of_zeroFree
     (habs : idealAbscissaOfAbsConv K D.toIdealArithmeticFunction < s.re)
     (hne : ∀ (P : HeightOneSpectrum (𝓞 K)) (z : ℂ),
@@ -461,10 +475,11 @@ theorem LSeriesHasSum_normCoeff_vonMangoldt_of_zeroFree
       (-logDeriv (LSeries (normCoeff K D.toIdealArithmeticFunction)) s) :=
   regroupByNorm K (D.hasSum_idealTerm_vonMangoldt_of_zeroFree habs hne hs)
 
-/-- **The coefficient identity for the logarithmic derivative of an Euler product.** Under the
-hypotheses of `TauCeti.EulerProductData.hasSum_idealTerm_vonMangoldt_of_zeroFree`,
+/-- *The coefficient identity for the logarithmic derivative of an Euler product.* Under the
+hypotheses of {name}`TauCeti.EulerProductData.hasSum_idealTerm_vonMangoldt_of_zeroFree`,
 
-`logDeriv L(s) = -LSeries (normCoeff Λ_D) s`. -/
+$`\operatorname{logDeriv} L(s) = -\operatorname{LSeries}(\operatorname{normCoeff}(\Lambda_D), s)`.
+-/
 theorem logDeriv_LSeries_eq_neg_LSeries_normCoeff_vonMangoldt_of_zeroFree
     (habs : idealAbscissaOfAbsConv K D.toIdealArithmeticFunction < s.re)
     (hne : ∀ (P : HeightOneSpectrum (𝓞 K)) (z : ℂ),

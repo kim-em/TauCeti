@@ -8,18 +8,22 @@ module
 public import TauCeti.NumberTheory.BinaryQuadraticForm.Content
 import Mathlib.RingTheory.Int.Basic
 import TauCeti.RingTheory.UniqueFactorizationDomain.SubsetProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Values of integral binary quadratic forms coprime to a modulus
 
-A primitive integral form properly represents an integer coprime to any prescribed nonzero
-modulus (`IsPrimitive.exists_isCoprime_eval`, Cox Lemma 2.25). For a general integral form,
-representing such an integer is equivalent to its content being coprime to the modulus
-(`exists_isCoprime_eval_iff`).
+A primitive integral form properly represents an integer coprime to any prescribed nonzero modulus
+({forward (full := TauCeti.BinaryQuadraticForm.IsPrimitive.exists_isCoprime_eval)}`IsPrimitive.exists_isCoprime_eval`,
+Cox Lemma 2.25). For a general integral form, representing such an integer is equivalent to its
+content being coprime to the modulus
+({forward (full := TauCeti.BinaryQuadraticForm.exists_isCoprime_eval_iff)}`exists_isCoprime_eval_iff`).
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §2, Lemma 2.25.
+* D. A. Cox, _Primes of the Form x² + ny²_, §2, Lemma 2.25.
 -/
 
 public section
@@ -32,7 +36,7 @@ namespace TauCeti.BinaryQuadraticForm
 
 section CoprimeValue
 
-/-- **A primitive form properly represents an integer prime to any given nonzero integer**
+/-- *A primitive form properly represents an integer prime to any given nonzero integer*
 (Cox, Lemma 2.25). -/
 theorem IsPrimitive.exists_isCoprime_eval {f : BinaryQuadraticForm ℤ} (hf : f.IsPrimitive)
     {M : ℤ} (hM : M ≠ 0) : ∃ x y : ℤ, IsCoprime x y ∧ IsCoprime (f.eval x y) M := by

@@ -10,38 +10,43 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import TauCeti.NumberTheory.Beurling.PrimeSystem
 import TauCeti.Analysis.Normed.Group.SummableNormInvRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Growth of the Beurling counting functions from convergence of the zeta series
 
-Let `P` be a Beurling prime system and `σ` a real number for which the series
-`S = ∑_a norm(a) ^ (-σ)` over the generalized integers converges. Then
+Let $`P` be a Beurling prime system and $`\sigma` a real number for which the series
+$`S = \sum_a \operatorname{norm}(a)^{-\sigma}` over the generalized integers converges. Then
 
-`N_P(x) ≤ S x ^ σ` for every real `x ≥ 0`,
+$`N_P(x) \le S x^{\sigma}` for every real $`x \ge 0`,
 
-by Rankin's trick (`Summable.card_le_rpow_mul_tsum`): each generalized integer `a` of norm at
-most `x` satisfies `1 ≤ x ^ σ norm(a) ^ (-σ)`. Since `π_P(x) ≤ N_P(x)`, the same bound holds for
-the prime-counting function. In particular, if the series converges for every `σ > 1`, then
-`N_P(x)` and `π_P(x)` are `O(x ^ (1 + ε))` for every `ε > 0`.
+by Rankin's trick ({name}`Summable.card_le_rpow_mul_tsum`): each generalized integer $`a` of norm at
+most $`x` satisfies $`1 \le x^{\sigma} \operatorname{norm}(a)^{-\sigma}`. Since
+$`\pi_P(x) \le N_P(x)`, the same bound holds for the prime-counting function. In particular, if the
+series converges for every $`\sigma > 1`, then $`N_P(x)` and $`\pi_P(x)` are
+$`O(x^{1 + \varepsilon})` for every $`\varepsilon > 0`.
 
-Convergence forces `σ > 0`: there are infinitely many generalized integers, all of norm at least
-`1`.
+Convergence forces $`\sigma > 0`: there are infinitely many generalized integers, all of norm at
+least $`1`.
 
 ## Main results
 
-* `TauCeti.BeurlingPrimeSystem.pos_of_summable_integerNorm_rpow_neg`: convergence of
-  `∑_a norm(a) ^ (-σ)` implies `σ > 0`.
-* `TauCeti.BeurlingPrimeSystem.integerCount_le_tsum_mul_rpow`: `N_P(x) ≤ S x ^ σ`.
-* `TauCeti.BeurlingPrimeSystem.primeCount_le_tsum_mul_rpow`: `π_P(x) ≤ S x ^ σ`.
-* `TauCeti.BeurlingPrimeSystem.isBigO_integerCount_rpow`,
-  `TauCeti.BeurlingPrimeSystem.isBigO_primeCount_rpow`: convergence at `σ` gives `O(x ^ σ)`.
-* `TauCeti.BeurlingPrimeSystem.isBigO_integerCount_rpow_one_add`,
-  `TauCeti.BeurlingPrimeSystem.isBigO_primeCount_rpow_one_add`: the `O(x ^ (1 + ε))` bounds when
-  the series converges for every `σ > 1`.
+* {forward}`TauCeti.BeurlingPrimeSystem.pos_of_summable_integerNorm_rpow_neg`: convergence of
+  $`\sum_a \operatorname{norm}(a)^{-\sigma}` implies $`\sigma > 0`.
+* {forward}`TauCeti.BeurlingPrimeSystem.integerCount_le_tsum_mul_rpow`: $`N_P(x) \le S x^{\sigma}`.
+* {forward}`TauCeti.BeurlingPrimeSystem.primeCount_le_tsum_mul_rpow`: $`\pi_P(x) \le S x^{\sigma}`.
+* {forward}`TauCeti.BeurlingPrimeSystem.isBigO_integerCount_rpow`,
+  {forward}`TauCeti.BeurlingPrimeSystem.isBigO_primeCount_rpow`: convergence at $`\sigma` gives
+  $`O(x^{\sigma})`.
+* {forward}`TauCeti.BeurlingPrimeSystem.isBigO_integerCount_rpow_one_add`,
+  {forward}`TauCeti.BeurlingPrimeSystem.isBigO_primeCount_rpow_one_add`: the
+  $`O(x^{1 + \varepsilon})` bounds when the series converges for every $`\sigma > 1`.
 
 ## References
 
-* G. Debruyne and J. Vindas, *On general prime number theorems with remainder*,
+* G. Debruyne and J. Vindas, _On general prime number theorems with remainder_,
   arXiv:1601.05324, §2.1.
 -/
 
@@ -55,8 +60,8 @@ namespace BeurlingPrimeSystem
 
 variable (P : BeurlingPrimeSystem) {σ x : ℝ}
 
-/-- If `∑_a norm(a) ^ (-σ)` converges, then `σ > 0`: otherwise every term is at least `1`, and
-there are infinitely many generalized integers. -/
+/-- If $`\sum_a \operatorname{norm}(a)^{-\sigma}` converges, then $`\sigma > 0`: otherwise every
+term is at least $`1`, and there are infinitely many generalized integers. -/
 theorem pos_of_summable_integerNorm_rpow_neg
     (hS : Summable fun a : ℕ →₀ ℕ ↦ P.integerNorm a ^ (-σ)) : 0 < σ := by
   by_contra hσ
@@ -66,8 +71,9 @@ theorem pos_of_summable_integerNorm_rpow_neg
   rw [Set.mem_ofPred_eq, not_lt]
   exact Real.one_le_rpow (P.one_le_integerNorm a) (by linarith)
 
-/-- **Counting growth from summability.** If `∑_a norm(a) ^ (-σ)` converges, then
-`N_P(x) ≤ (∑_a norm(a) ^ (-σ)) x ^ σ` for every real `x ≥ 0`. -/
+/-- *Counting growth from summability.* If $`\sum_a \operatorname{norm}(a)^{-\sigma}` converges,
+then $`N_P(x) \le \left(\sum_a \operatorname{norm}(a)^{-\sigma}\right) x^{\sigma}` for every real
+$`x \ge 0`. -/
 theorem integerCount_le_tsum_mul_rpow
     (hS : Summable fun a : ℕ →₀ ℕ ↦ P.integerNorm a ^ (-σ)) (hx : 0 ≤ x) :
     (P.integerCount x : ℝ) ≤ (∑' a : ℕ →₀ ℕ, P.integerNorm a ^ (-σ)) * x ^ σ := by
@@ -86,14 +92,16 @@ theorem integerCount_le_tsum_mul_rpow
   rw [integerCount_eq_ncard, Set.ncard_eq_toFinset_card _ hfin, mul_comm]
   simpa only [hterm] using h
 
-/-- If `∑_a norm(a) ^ (-σ)` converges, then `π_P(x) ≤ (∑_a norm(a) ^ (-σ)) x ^ σ` for every
-real `x ≥ 0`. -/
+/-- If $`\sum_a \operatorname{norm}(a)^{-\sigma}` converges, then
+$`\pi_P(x) \le \left(\sum_a \operatorname{norm}(a)^{-\sigma}\right) x^{\sigma}` for every real
+$`x \ge 0`. -/
 theorem primeCount_le_tsum_mul_rpow
     (hS : Summable fun a : ℕ →₀ ℕ ↦ P.integerNorm a ^ (-σ)) (hx : 0 ≤ x) :
     (P.primeCount x : ℝ) ≤ (∑' a : ℕ →₀ ℕ, P.integerNorm a ^ (-σ)) * x ^ σ :=
   (Nat.cast_le.2 (P.primeCount_le_integerCount x)).trans (P.integerCount_le_tsum_mul_rpow hS hx)
 
-/-- If `∑_a norm(a) ^ (-σ)` converges, then `N_P(x) = O(x ^ σ)` as `x → ∞`. -/
+/-- If $`\sum_a \operatorname{norm}(a)^{-\sigma}` converges, then $`N_P(x) = O(x^{\sigma})` as
+$`x \to \infty`. -/
 theorem isBigO_integerCount_rpow (hS : Summable fun a : ℕ →₀ ℕ ↦ P.integerNorm a ^ (-σ)) :
     (fun x : ℝ ↦ (P.integerCount x : ℝ)) =O[atTop] fun x ↦ x ^ σ := by
   refine IsBigO.of_bound (∑' a : ℕ →₀ ℕ, P.integerNorm a ^ (-σ)) ?_
@@ -101,7 +109,8 @@ theorem isBigO_integerCount_rpow (hS : Summable fun a : ℕ →₀ ℕ ↦ P.int
   rw [Real.norm_of_nonneg (Nat.cast_nonneg _), Real.norm_of_nonneg (Real.rpow_nonneg hx _)]
   exact P.integerCount_le_tsum_mul_rpow hS hx
 
-/-- If `∑_a norm(a) ^ (-σ)` converges, then `π_P(x) = O(x ^ σ)` as `x → ∞`. -/
+/-- If $`\sum_a \operatorname{norm}(a)^{-\sigma}` converges, then $`\pi_P(x) = O(x^{\sigma})` as
+$`x \to \infty`. -/
 theorem isBigO_primeCount_rpow (hS : Summable fun a : ℕ →₀ ℕ ↦ P.integerNorm a ^ (-σ)) :
     (fun x : ℝ ↦ (P.primeCount x : ℝ)) =O[atTop] fun x ↦ x ^ σ := by
   refine IsBigO.trans (IsBigO.of_bound 1 (Eventually.of_forall fun x ↦ ?_))
@@ -109,15 +118,15 @@ theorem isBigO_primeCount_rpow (hS : Summable fun a : ℕ →₀ ℕ ↦ P.integ
   rw [Real.norm_of_nonneg (Nat.cast_nonneg _), Real.norm_of_nonneg (Nat.cast_nonneg _), one_mul]
   exact Nat.cast_le.2 (P.primeCount_le_integerCount x)
 
-/-- If `∑_a norm(a) ^ (-σ)` converges for every `σ > 1`, then `N_P(x) = O(x ^ (1 + ε))` for
-every `ε > 0`. -/
+/-- If $`\sum_a \operatorname{norm}(a)^{-\sigma}` converges for every $`\sigma > 1`, then
+$`N_P(x) = O(x^{1 + \varepsilon})` for every $`\varepsilon > 0`. -/
 theorem isBigO_integerCount_rpow_one_add
     (hS : ∀ σ : ℝ, 1 < σ → Summable fun a : ℕ →₀ ℕ ↦ P.integerNorm a ^ (-σ)) {ε : ℝ}
     (hε : 0 < ε) : (fun x : ℝ ↦ (P.integerCount x : ℝ)) =O[atTop] fun x ↦ x ^ (1 + ε) :=
   P.isBigO_integerCount_rpow (hS (1 + ε) (by linarith))
 
-/-- If `∑_a norm(a) ^ (-σ)` converges for every `σ > 1`, then `π_P(x) = O(x ^ (1 + ε))` for
-every `ε > 0`. -/
+/-- If $`\sum_a \operatorname{norm}(a)^{-\sigma}` converges for every $`\sigma > 1`, then
+$`\pi_P(x) = O(x^{1 + \varepsilon})` for every $`\varepsilon > 0`. -/
 theorem isBigO_primeCount_rpow_one_add
     (hS : ∀ σ : ℝ, 1 < σ → Summable fun a : ℕ →₀ ℕ ↦ P.integerNorm a ^ (-σ)) {ε : ℝ}
     (hε : 0 < ε) : (fun x : ℝ ↦ (P.primeCount x : ℝ)) =O[atTop] fun x ↦ x ^ (1 + ε) :=

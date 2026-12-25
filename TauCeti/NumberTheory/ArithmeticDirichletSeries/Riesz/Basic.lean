@@ -7,30 +7,38 @@ module
 
 public import Mathlib.NumberTheory.LSeries.Basic
 import TauCeti.Analysis.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First Riesz sums
 
-For a sequence of complex coefficients `a : ℕ → ℂ` and a real cutoff `y`, the first Riesz sum is
+For a sequence of complex coefficients $`a : \mathbb{N} \to \mathbb{C}` and a real cutoff $`y`, the
+first Riesz sum is
 
-`TauCeti.rieszSum a y = ∑ n ∈ Finset.Icc 1 ⌊y⌋₊, a n * (y / n - 1)`.
+{forward_lean}`TauCeti.rieszSum a y = ∑ n ∈ Finset.Icc 1 ⌊y⌋₊, a n * (y / n - 1)`.
 
-As a function of `y`, `TauCeti.rieszSum a` vanishes on `(-∞, 1]`, is a sum of ramps
-`a(n) max (y / n - 1) 0` (`TauCeti.rieszSum_eq_sum_max_of_floor_le`), is continuous on `ℝ`, and
-is affine on every unit interval `[m, m + 1]`. Dividing `TauCeti.rieszSum (fun n ↦ n * a n) y` by
-`y` recovers the classical first Riesz mean `∑_{1 ≤ n ≤ y} a(n) (1 - n / y)`. See
-`TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Ideal` for the ideal-coefficient form,
-`TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Mellin` for the forward Mellin transform, and
-`TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Inversion` for Perron–Riesz inversion.
+As a function of $`y`, {forward_lean}`TauCeti.rieszSum a` vanishes on $`(-\infty, 1]`, is a sum of
+ramps $`a(n) \max(y / n - 1, 0)` ({forward}`TauCeti.rieszSum_eq_sum_max_of_floor_le`), is continuous
+on $`\mathbb{R}`, and is affine on every unit interval $`[m, m + 1]`. Dividing
+{forward_lean (ns := TauCeti)}`TauCeti.rieszSum (fun n : ℕ ↦ (n : ℂ) * (a : ℕ → ℂ) n) (y : ℝ)` by
+$`y` recovers the classical first Riesz mean $`\sum_{1 \le n \le y} a(n) (1 - n / y)`. See
+{module -checked}`TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Ideal` for the
+ideal-coefficient form,
+{module -checked}`TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Mellin` for the forward
+Mellin transform, and
+{module -checked}`TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Inversion` for Perron–Riesz
+inversion.
 
-When `LSeriesSummable a σ` for `σ ≥ 1` and `0 ≤ y`,
-`‖rieszSum a y‖ ≤ y ^ σ * ∑' n, ‖LSeries.term a σ n‖`.
+When {forward_lean}`LSeriesSummable a σ` for $`\sigma \ge 1` and $`0 \le y`,
+{forward_lean (ns := TauCeti)}`‖rieszSum (a : ℕ → ℂ) (y : ℝ)‖ ≤ y ^ (σ : ℝ) * ∑' n, ‖LSeries.term a σ n‖`.
 
 ## References
 
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I*, Chapter 5.
-* E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, §3.12 and §9.
-* L. Alpöge's formalization of the generalized Riemann hypothesis (`Deduction.ramp`).
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I_, Chapter 5.
+* E. C. Titchmarsh, _The Theory of the Riemann Zeta-Function_, §3.12 and §9.
+* L. Alpöge's formalization of the generalized Riemann hypothesis (its ramp function).
 -/
 
 public section
@@ -39,12 +47,12 @@ open Complex
 
 namespace TauCeti
 
-/-- The **first Riesz sum** of `a : ℕ → ℂ` at cutoff `y : ℝ`:
-`∑_{1 ≤ n ≤ y} a(n) (y / n - 1)`, vanishing for `y < 1`. -/
+/-- The *first Riesz sum* of $`a : \mathbb{N} \to \mathbb{C}` at cutoff $`y : \mathbb{R}`:
+$`\sum_{1 \le n \le y} a(n) (y / n - 1)`, vanishing for $`y < 1`. -/
 noncomputable def rieszSum (a : ℕ → ℂ) (y : ℝ) : ℂ :=
   ∑ n ∈ Finset.Icc 1 ⌊y⌋₊, a n * ((y : ℂ) / n - 1)
 
-/-- Defining equation of `TauCeti.rieszSum`. -/
+/-- Defining equation of {name}`TauCeti.rieszSum`. -/
 theorem rieszSum_def (a : ℕ → ℂ) (y : ℝ) :
     rieszSum a y = ∑ n ∈ Finset.Icc 1 ⌊y⌋₊, a n * ((y : ℂ) / n - 1) :=
   (rfl)
@@ -80,13 +88,14 @@ theorem rieszSum_smul (c : ℂ) (a : ℕ → ℂ) (y : ℝ) :
     rieszSum (fun n ↦ (starRingEnd ℂ) (a n)) y = (starRingEnd ℂ) (rieszSum a y) := by
   simp [rieszSum_def, map_sum, map_mul, map_sub, map_div₀]
 
-/-- An index `n ∈ Finset.Icc 1 ⌊y⌋₊` of a first Riesz sum satisfies `1 ≤ n` and `n ≤ y`. -/
+/-- An index {lean}`n ∈ Finset.Icc 1 ⌊y⌋₊` of a first Riesz sum satisfies $`1 \le n` and $`n \le y`.
+-/
 private theorem one_le_and_le_of_mem_Icc_floor {n : ℕ} {y : ℝ} (hn : n ∈ Finset.Icc 1 ⌊y⌋₊) :
     1 ≤ n ∧ (n : ℝ) ≤ y :=
   ⟨(Finset.mem_Icc.mp hn).1,
     (Nat.le_floor_iff' (by have := (Finset.mem_Icc.mp hn).1; omega)).mp (Finset.mem_Icc.mp hn).2⟩
 
-/-- The first Riesz sum vanishes identically on `(-∞, 1]`. -/
+/-- The first Riesz sum vanishes identically on $`(-\infty, 1]`. -/
 @[simp]
 theorem rieszSum_eq_zero_of_le_one (a : ℕ → ℂ) {y : ℝ} (hy : y ≤ 1) : rieszSum a y = 0 := by
   rw [rieszSum_def]
@@ -97,8 +106,8 @@ theorem rieszSum_eq_zero_of_le_one (a : ℕ → ℂ) {y : ℝ} (hy : y ≤ 1) : 
   subst hy1 hn_eq
   simp
 
-/-- The first Riesz sum of a sequence supported at `1` equals `c * (y - 1)` for `1 ≤ y` and `0`
-otherwise. -/
+/-- The first Riesz sum of a sequence supported at $`1` equals $`c \cdot (y - 1)` for $`1 \le y` and
+$`0` otherwise. -/
 @[simp]
 theorem rieszSum_single_one (c : ℂ) (y : ℝ) :
     rieszSum (Pi.single 1 c) y = if 1 ≤ y then c * ((y : ℂ) - 1) else 0 := by
@@ -112,8 +121,9 @@ theorem rieszSum_single_one (c : ℂ) (y : ℝ) :
         (hnot (Finset.mem_Icc.mpr ⟨le_rfl, (Nat.le_floor_iff' (by omega)).mpr (by simpa using hy)⟩))
   · exact rieszSum_eq_zero_of_le_one _ (not_le.mp hy).le
 
-/-- The infinite sum of ramp terms `if 1 ≤ n ∧ n ≤ y then a n * (y / n - 1) else 0` over
-`n : ℕ` equals `TauCeti.rieszSum a y`. -/
+/-- The infinite sum of ramp terms
+$`\text{if } 1 \le n \wedge n \le y \text{ then } a(n) (y / n - 1) \text{ else } 0` over
+$`n : \mathbb{N}` equals {lean}`TauCeti.rieszSum a y`. -/
 theorem tsum_ite_mul_div_sub_one_eq_rieszSum (a : ℕ → ℂ) (y : ℝ) :
     ∑' n : ℕ, (if 1 ≤ n ∧ (n : ℝ) ≤ y then a n * ((y : ℂ) / n - 1) else 0) = rieszSum a y := by
   rw [rieszSum_def, tsum_eq_sum (s := Finset.Icc 1 ⌊y⌋₊)]
@@ -127,8 +137,8 @@ theorem tsum_ite_mul_div_sub_one_eq_rieszSum (a : ℕ → ℂ) (y : ℝ) :
       exact False.elim (hyn.not_ge h.2)
     · rfl
 
-/-- A first Riesz sum can be extended to any upper index at least `⌊y⌋₊` by taking the
-positive part of the ramp. -/
+/-- A first Riesz sum can be extended to any upper index at least $`\lfloor y\rfloor_+` by taking
+the positive part of the ramp. -/
 theorem rieszSum_eq_sum_max_of_floor_le (a : ℕ → ℂ) {y : ℝ} {N : ℕ} (hyN : ⌊y⌋₊ ≤ N) :
     rieszSum a y = ∑ n ∈ Finset.Icc 1 N, a n * ((max (y / n - 1) 0 : ℝ) : ℂ) := by
   have hsub : Finset.Icc 1 ⌊y⌋₊ ⊆ Finset.Icc 1 N :=
@@ -150,7 +160,8 @@ theorem rieszSum_eq_sum_max_of_floor_le (a : ℕ → ℂ) {y : ℝ} {N : ℕ} (h
     have hneg : y / n - 1 ≤ 0 := sub_nonpos.mpr ((div_le_one hnpos).mpr hyn.le)
     rw [max_eq_right hneg, Complex.ofReal_zero, mul_zero]
 
-/-- On each closed unit interval `[m, m + 1]` (`m : ℕ`), `TauCeti.rieszSum a` is affine. -/
+/-- On each closed unit interval $`[m, m + 1]` ($`m : \mathbb{N}`), {lean}`TauCeti.rieszSum a` is
+affine. -/
 theorem rieszSum_eq_sum_mul_sub_sum_of_mem_Icc (a : ℕ → ℂ) {m : ℕ} {y : ℝ}
     (hy : y ∈ Set.Icc (m : ℝ) ((m : ℝ) + 1)) :
     rieszSum a y = (∑ n ∈ Finset.Icc 1 m, a n / n) * y - ∑ n ∈ Finset.Icc 1 m, a n := by
@@ -176,7 +187,7 @@ theorem rieszSum_eq_sum_mul_sub_sum_of_mem_Icc (a : ℕ → ℂ) {m : ℕ} {y : 
     rw [rieszSum_def, hfl]
     exact hsum m
 
-/-- The first Riesz sum `y ↦ TauCeti.rieszSum a y` is continuous on `ℝ`. -/
+/-- The first Riesz sum {lean}`fun y : ℝ ↦ TauCeti.rieszSum a y` is continuous on $`\mathbb{R}`. -/
 theorem continuous_rieszSum (a : ℕ → ℂ) : Continuous (rieszSum a) := by
   rw [continuous_iff_continuousAt]
   intro y₀
@@ -193,8 +204,9 @@ theorem continuous_rieszSum (a : ℕ → ℂ) : Continuous (rieszSum a) := by
   filter_upwards [isOpen_Iio.mem_nhds hy₀] with y hy
   exact (rieszSum_eq_sum_max_of_floor_le a (Nat.floor_le_of_le hy.le)).symm
 
-/-- **First Riesz mean normalization**: for every `y : ℝ`,
-`∑_{1 ≤ n ≤ y} a(n) (1 - n / y) = y⁻¹ * rieszSum (fun n ↦ n * a n) y`. -/
+/-- *First Riesz mean normalization*: for every $`y : \mathbb{R}`,
+$`\sum_{1 \le n \le y} a(n) (1 - n / y) = y^{-1} \operatorname{rieszSum}(n \mapsto n \, a(n), y)`.
+-/
 theorem sum_mul_one_sub_div_eq_inv_mul_rieszSum (a : ℕ → ℂ) (y : ℝ) :
     ∑ n ∈ Finset.Icc 1 ⌊y⌋₊, a n * (1 - (n : ℂ) / y) =
       (y : ℂ)⁻¹ * rieszSum (fun n ↦ (n : ℂ) * a n) y := by
@@ -206,8 +218,9 @@ theorem sum_mul_one_sub_div_eq_inv_mul_rieszSum (a : ℕ → ℂ) (y : ℝ) :
     have hy0 : (y : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hy.ne'
     field_simp
 
-/-- **Growth bound for Riesz sums**: if `1 ≤ σ`, `0 ≤ y`, and `LSeriesSummable a (σ : ℂ)`, then
-`‖rieszSum a y‖ ≤ y ^ σ * ∑' n, ‖LSeries.term a (σ : ℂ) n‖`. -/
+/-- *Growth bound for Riesz sums*: if $`1 \le \sigma`, $`0 \le y`, and
+{lean}`LSeriesSummable a (σ : ℂ)`, then
+{lean}`‖rieszSum a y‖ ≤ y ^ σ * ∑' n, ‖LSeries.term a (σ : ℂ) n‖`. -/
 theorem norm_rieszSum_le {a : ℕ → ℂ} {σ y : ℝ} (hσ : 1 ≤ σ) (hy : 0 ≤ y)
     (h : LSeriesSummable a (σ : ℂ)) :
     ‖rieszSum a y‖ ≤ y ^ σ * ∑' n : ℕ, ‖LSeries.term a (σ : ℂ) n‖ := by

@@ -7,18 +7,20 @@ module
 
 public import TauCeti.NumberTheory.Chebyshev.ResidueClass
 
+set_option doc.verso true
+
 /-!
 # Summing relative prime-counting errors over refined progressions
 
 To estimate a Jacobi-weighted prime sum in a progression, one applies relative prime-counting
-estimates to the finer progressions on which the weight is constant. The lower side of each
-relative estimate bounds its main term by the observed fine count divided by `1 - ε`. Summing
-these inequalities bounds the total main-term mass by the coarse count, without determining
-which exceptional terms cancel. In a window sum this controls the errors at both endpoints;
-the exceptional term in the weighted main term is a separate calculation.
+estimates to the finer progressions on which the weight is constant. The lower side of each relative
+estimate bounds its main term by the observed fine count divided by $`1 - \varepsilon`. Summing
+these inequalities bounds the total main-term mass by the coarse count, without determining which
+exceptional terms cancel. In a window sum this controls the errors at both endpoints; the
+exceptional term in the weighted main term is a separate calculation.
 
 For the relative error in this application, see P. X. Gallagher,
-*A large sieve density estimate near σ = 1*, Invent. Math. 11 (1970), 329–339.
+_A large sieve density estimate near σ = 1_, Invent. Math. 11 (1970), 329–339.
 The Jacobi-window application is from Levent Alpöge's
 [formalization of Dirichlet GRH](https://github.com/leanprover-community/riemann-hypothesis).
 -/
@@ -44,9 +46,9 @@ theorem sum_mainTerm_le_of_primeCountAP_lower {m M : ℕ} (hmM : m ∣ M) {a : Z
   exact_mod_cast sum_primeCountAP_le_of_castHom_eq hmM hS x
 
 /-- The sum of the absolute errors at both endpoints in the finer classes is bounded by
-`ε / (1 - ε)` times the sum of the coarse window count and twice the coarse lower-endpoint
-count. The factor does not depend on the number of finer classes or the size of the exceptional
-correction. -/
+$`\varepsilon / (1 - \varepsilon)` times the sum of the coarse window count and twice the coarse
+lower-endpoint count. The factor does not depend on the number of finer classes or the size of the
+exceptional correction. -/
 theorem sum_abs_primeCountAP_sub_le_of_relative {m M : ℕ} (hmM : m ∣ M) {a : ZMod m}
     {S : Finset (ZMod M)} (hS : ∀ b ∈ S, ZMod.castHom hmM (ZMod m) b = a)
     {L U ε : ℝ} (hε : 0 ≤ ε) (hε₁ : ε < 1) {A B : ZMod M → ℝ}
@@ -67,9 +69,10 @@ theorem sum_abs_primeCountAP_sub_le_of_relative {m M : ℕ} (hmM : m ∣ M) {a :
       mul_le_mul_of_nonneg_left (add_le_add (hmass U B hU) (hmass L A hL)) hε
     _ = _ := by ring
 
-/-- If the count up to the lower cutoff is at most the count in the window, then endpoint
-relative errors with `3ε / (1 - ε) ≤ δ` cost at most `δ` times the observed coarse window count.
-In the Jacobi-weighted sum this controls the entire contribution of the finer endpoint errors. -/
+/-- If the count up to the lower cutoff is at most the count in the window, then endpoint relative
+errors with $`3\varepsilon / (1 - \varepsilon) \le \delta` cost at most {lean}`δ` times the observed
+coarse window count. In the Jacobi-weighted sum this controls the entire contribution of the finer
+endpoint errors. -/
 theorem sum_abs_primeCountAP_sub_le_mul_window_of_relative {m M : ℕ} (hmM : m ∣ M) {a : ZMod m}
     {S : Finset (ZMod M)} (hS : ∀ b ∈ S, ZMod.castHom hmM (ZMod m) b = a)
     {L U ε δ : ℝ} (hε : 0 ≤ ε) (hε₁ : ε < 1) (hδ : 3 * ε / (1 - ε) ≤ δ)

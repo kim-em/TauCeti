@@ -9,20 +9,23 @@ public import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.Basic
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riesz sums over unit classes as combinations of Dirichlet-character Riesz sums
 
-The first Riesz sum of a coefficient function restricted to one unit class `u` modulo `q`, times
-`φ(q)`, is a combination of the Riesz sums twisted by the Dirichlet characters modulo `q`, with
-the coefficients `ψ(u⁻¹)`. This is the orthogonality relation
-`DirichletCharacter.sum_char_inv_mul_char_eq` applied term by term.
+The first Riesz sum of a coefficient function restricted to one unit class $`u` modulo $`q`, times
+$`\varphi(q)`, is a combination of the Riesz sums twisted by the Dirichlet characters modulo $`q`,
+with the coefficients $`\psi(u^{-1})`. This is the orthogonality relation
+{name}`DirichletCharacter.sum_char_inv_mul_char_eq` applied term by term.
 
 ## Main results
 
-* `TauCeti.totient_mul_rieszSum_ite_eq_sum_mul_rieszSum`: for `q ≠ 0`, a unit `u` modulo `q`,
-  `c : ℕ → ℂ` and `y : ℝ`,
-  `φ(q) rieszSum(1_{n ≡ u} c, y) = ∑_ψ ψ(u⁻¹) rieszSum(ψ c, y)`.
+* {forward}`TauCeti.totient_mul_rieszSum_ite_eq_sum_mul_rieszSum`: for $`q \ne 0`, a unit $`u`
+  modulo $`q`, $`c : \mathbb{N} \to \mathbb{C}` and $`y : \mathbb{R}`,
+  $`\varphi(q) \operatorname{rieszSum}(1_{n \equiv u} c, y) = \sum_\psi \psi(u^{-1}) \operatorname{rieszSum}(\psi c, y)`.
 -/
 
 public section
@@ -31,9 +34,9 @@ open Finset
 
 namespace TauCeti
 
-/-- The first Riesz sum of `c` restricted to the integers in the unit class `u` modulo `q`,
-times `φ(q)`, is `∑_ψ ψ(u⁻¹)` times the Riesz sum of `ψ c`, over the Dirichlet characters `ψ`
-modulo `q`. -/
+/-- The first Riesz sum of {lean}`c` restricted to the integers in the unit class {lean}`u` modulo
+{lean}`q`, times $`\varphi(q)`, is $`\sum_{\psi} \psi(u^{-1})` times the Riesz sum of $`\psi c`,
+over the Dirichlet characters $`\psi` modulo {lean}`q`. -/
 theorem totient_mul_rieszSum_ite_eq_sum_mul_rieszSum {q : ℕ} [NeZero q] (u : (ZMod q)ˣ) (c : ℕ → ℂ)
     (y : ℝ) :
     (q.totient : ℂ) * rieszSum (fun n ↦ if (n : ZMod q) = u then c n else 0) y =

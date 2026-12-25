@@ -8,33 +8,39 @@ module
 public import Mathlib.NumberTheory.ArithmeticFunction.Defs
 public import Mathlib.NumberTheory.SmoothNumbers
 import TauCeti.NumberTheory.SmoothNumbers.FactoredNumbers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth and coprime factors of Dirichlet convolutions
 
-Fix `Q : ℕ`. Call `m` `Q`-smooth when `m ∈ Nat.factoredNumbers Q.primeFactors`, that is, when
-`m ≠ 0` and every prime factor of `m` is a prime factor of `Q`. For `Q ≠ 0` these are the positive
-integers all of whose prime factors divide `Q`, and every positive integer factors uniquely as
-`m r` with `m` `Q`-smooth and `r` coprime to `Q`. (For `Q = 0` the only `Q`-smooth number and the
-only number coprime to `Q` are both `1`.) Consequently, if `γ` is an arithmetic function supported
-on the `Q`-smooth numbers and `b` one supported on the numbers coprime to `Q`, the Dirichlet
-convolution `γ * b` takes the value `γ(m) b(r)` at `m r`: its values record both factors
-separately. When `b(1) = 1` and `γ ≠ 0`, and the values lie in a semiring in which nonzero
-elements cancel from the left (`IsLeftCancelMulZero`), the product `γ * b` therefore determines
-`γ` and `b`.
+Fix $`Q : \mathbb{N}`. Call $`m` $`Q`-smooth when
+{forward_lean (ns := ArithmeticFunction)}`(m : ℕ) ∈ Nat.factoredNumbers (Q : ℕ).primeFactors`, that
+is, when $`m \ne 0` and every prime factor of $`m` is a prime factor of $`Q`. For $`Q \ne 0` these
+are the positive integers all of whose prime factors divide $`Q`, and every positive integer factors
+uniquely as $`m r` with $`m` $`Q`-smooth and $`r` coprime to $`Q`. (For $`Q = 0` the only
+$`Q`-smooth number and the only number coprime to $`Q` are both $`1`.) Consequently, if $`\gamma` is
+an arithmetic function supported on the $`Q`-smooth numbers and $`b` one supported on the numbers
+coprime to $`Q`, the Dirichlet convolution $`\gamma \cdot b` takes the value $`\gamma(m) b(r)` at
+$`m r`: its values record both factors separately. When $`b(1) = 1` and $`\gamma \ne 0`, and the
+values lie in a semiring in which nonzero elements cancel from the left
+({name}`IsLeftCancelMulZero`), the product $`\gamma \cdot b` therefore determines $`\gamma` and
+$`b`.
 
 ## Main results
 
-* `ArithmeticFunction.mul_apply_mul_of_smooth_support_of_coprime_support`:
-  `(γ * b)(m r) = γ(m) b(r)` for `γ` supported on the `Q`-smooth numbers, `b` on the numbers
-  coprime to `Q`, `m` smooth and `r` coprime to `Q`.
-* `ArithmeticFunction.mul_eq_mul_iff_of_smooth_support_of_coprime_support`: in that situation,
-  over a semiring in which nonzero elements cancel from the left, if `b₁ 1 = b₂ 1 = 1` and
-  `γ₁ ≠ 0`, then `γ₁ * b₁ = γ₂ * b₂` exactly when `γ₁ = γ₂` and `b₁ = b₂`.
+* {forward}`ArithmeticFunction.mul_apply_mul_of_smooth_support_of_coprime_support`:
+  $`(\gamma \cdot b)(m r) = \gamma(m) b(r)` for $`\gamma` supported on the $`Q`-smooth numbers, $`b`
+  on the numbers coprime to $`Q`, $`m` smooth and $`r` coprime to $`Q`.
+* {forward}`ArithmeticFunction.mul_eq_mul_iff_of_smooth_support_of_coprime_support`: in that
+  situation, over a semiring in which nonzero elements cancel from the left, if $`b_1 1 = b_2 1 = 1`
+  and $`\gamma_1 \ne 0`, then $`\gamma_1 \cdot b_1 = \gamma_2 \cdot b_2` exactly when
+  $`\gamma_1 = \gamma_2` and $`b_1 = b_2`.
 
 ## References
 
-* T. M. Apostol, *Introduction to analytic number theory*, Chapter 2, for the
+* T. M. Apostol, _Introduction to analytic number theory_, Chapter 2, for the
   ring of arithmetic functions.
 -/
 
@@ -46,11 +52,11 @@ namespace ArithmeticFunction
 
 variable {R : Type*}
 
-/-- **A convolution of a smooth and a coprime function.** Let `γ` be supported on the `Q`-smooth
-numbers and `b` on the numbers coprime to `Q`. For `m` smooth and `r` coprime to `Q`,
-`(γ * b)(m r) = γ(m) b(r)`: if `m r ≠ 0`, its only factorization `d e` with `d` smooth and `e`
-coprime to `Q` is `d = m`, `e = r`, and if `m r = 0`, then `r = 0` and both sides vanish, as
-arithmetic functions vanish at `0`. -/
+/-- *A convolution of a smooth and a coprime function.* Let {lean}`γ` be supported on the
+{lean}`Q`-smooth numbers and {lean}`b` on the numbers coprime to {lean}`Q`. For {lean}`m` smooth and
+{lean}`r` coprime to {lean}`Q`, $`(\gamma \cdot b)(m r) = \gamma(m) b(r)`: if $`m r \ne 0`, its only
+factorization $`d e` with $`d` smooth and $`e` coprime to {lean}`Q` is $`d = m`, $`e = r`, and if
+{lean}`m * r = 0`, then $`r = 0` and both sides vanish, as arithmetic functions vanish at $`0`. -/
 theorem mul_apply_mul_of_smooth_support_of_coprime_support [Semiring R] {Q : ℕ}
     {γ b : ArithmeticFunction R} (hγ : Function.support γ ⊆ Nat.factoredNumbers Q.primeFactors)
     (hb : Function.support b ⊆ {n | n.Coprime Q}) {m r : ℕ}
@@ -78,12 +84,14 @@ theorem mul_apply_mul_of_smooth_support_of_coprime_support [Semiring R] {Q : ℕ
     exact hne (by rw [hu, hv, mul_one, mul_one])
   · exact fun h ↦ absurd (Nat.mem_divisorsAntidiagonal.mpr ⟨rfl, hmr⟩) h
 
-/-- **The factors of a convolution of a smooth and a coprime function are determined by the
-product.** Let `R` be a semiring in which nonzero elements cancel from the left, let `γ₁`, `γ₂`
-be supported on the `Q`-smooth numbers and `b₁`, `b₂` on the numbers coprime to `Q`, with
-`b₁ 1 = b₂ 1 = 1` and `γ₁ ≠ 0`. Then `γ₁ * b₁ = γ₂ * b₂` exactly when `γ₁ = γ₂` and `b₁ = b₂`.
-Evaluating at `m` smooth gives `γ₁(m) = γ₂(m)`, and then at `m r`, for an `m` with `γ₁(m) ≠ 0`,
-gives `γ₁(m) b₁(r) = γ₁(m) b₂(r)`, so `b₁(r) = b₂(r)` by cancelling `γ₁(m)`. -/
+/-- *The factors of a convolution of a smooth and a coprime function are determined by the product.*
+Let {lean}`R` be a semiring in which nonzero elements cancel from the left, let {lean}`γ₁`,
+{lean}`γ₂` be supported on the {lean}`Q`-smooth numbers and {lean}`b₁`, {lean}`b₂` on the numbers
+coprime to {lean}`Q`, with $`b_1 1 = b_2 1 = 1` and $`\gamma_1 \ne 0`. Then
+$`\gamma_1 \cdot b_1 = \gamma_2 \cdot b_2` exactly when $`\gamma_1 = \gamma_2` and $`b_1 = b_2`.
+Evaluating at $`m` smooth gives $`\gamma_1(m) = \gamma_2(m)`, and then at $`m r`, for an $`m` with
+$`\gamma_1(m) \ne 0`, gives $`\gamma_1(m) b_1(r) = \gamma_1(m) b_2(r)`, so $`b_1(r) = b_2(r)` by
+cancelling $`\gamma_1(m)`. -/
 theorem mul_eq_mul_iff_of_smooth_support_of_coprime_support [Semiring R]
     [IsLeftCancelMulZero R] {Q : ℕ} {γ₁ γ₂ b₁ b₂ : ArithmeticFunction R}
     (hγ₁ : Function.support γ₁ ⊆ Nat.factoredNumbers Q.primeFactors)

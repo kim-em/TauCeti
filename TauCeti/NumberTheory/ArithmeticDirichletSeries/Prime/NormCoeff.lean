@@ -13,16 +13,19 @@ public import TauCeti.NumberTheory.NumberField.PrimeIdeal
 import Mathlib.RingTheory.RamificationInertia.Basic
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Counting
 
+set_option doc.verso true
+
 /-!
 # Norm coefficients of the ideal von Mangoldt transform
 
-In the coefficient of index `p ^ k`, a prime ideal over `p` of inertia degree `d` contributes
-only if `d ∣ k`, and then its logarithmic weight is `d * log p`. The fundamental identity
-`∑ e d = [K : ℚ]` bounds the norm of the coefficient of a bounded twist by `[K : ℚ] * Λ(n)`.
-This gives a rational majorant for the coefficients of smoothed prime sums over number fields.
+In the coefficient of index $`p^k`, a prime ideal over $`p` of inertia degree $`d` contributes only
+if $`d \mid k`, and then its logarithmic weight is $`d \cdot \log p`. The fundamental identity
+$`\sum e \cdot d = [K : \mathbb{Q}]` bounds the norm of the coefficient of a bounded twist by
+$`[K : \mathbb{Q}] \cdot \Lambda(n)`. This gives a rational majorant for the coefficients of
+smoothed prime sums over number fields.
 
-The number-field inputs are Mathlib's `Ideal.pow_inertiaDeg` and
-`Ideal.sum_ramification_inertia_eq_finrank`.
+The number-field inputs are Mathlib's {name}`Ideal.pow_inertiaDeg` and
+{name}`Ideal.sum_ramification_inertia_eq_finrank`.
 -/
 
 public section
@@ -49,31 +52,31 @@ section PrimesOver
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
-/-- A prime of `𝓞 K` over `p`, as a nonzero ideal. -/
+/-- A prime of {lean}`𝓞 K` over {lean}`p`, as a nonzero ideal. -/
 private def primeOverNonZero (P : (span {(p : ℤ)} : Ideal ℤ).primesOver (𝓞 K)) :
     (Ideal (𝓞 K))⁰ :=
   ⟨P.val, NumberField.mem_nonZeroDivisors_of_prime_of_liesOver hp.out P.val⟩
 
 omit hp in
-/-- If the inertia degree of a prime over `p` divides `k > 0`, the quotient is positive. -/
+/-- If the inertia degree of a prime over {lean}`p` divides $`k > 0`, the quotient is positive. -/
 private theorem div_inertiaDeg_pos (P : (span {(p : ℤ)} : Ideal ℤ).primesOver (𝓞 K)) {k : ℕ}
     (hk : 0 < k) (hd : P.val.inertiaDeg ℤ ∣ k) : 0 < k / P.val.inertiaDeg ℤ :=
   Nat.div_pos (Nat.le_of_dvd hk hd) (Ideal.inertiaDeg_pos P.val ℤ)
 
-/-- A prime over `p` is a prime element of the ideals of `𝓞 K`. -/
+/-- A prime over {lean}`p` is a prime element of the ideals of {lean}`𝓞 K`. -/
 private theorem prime_primeOverNonZero (P : (span {(p : ℤ)} : Ideal ℤ).primesOver (𝓞 K)) :
     Prime P.val :=
   Ideal.prime_of_isPrime (nonZeroDivisors.ne_zero (primeOverNonZero P).prop) inferInstance
 
-/-- A positive power of a prime over `p` is a prime power ideal. -/
+/-- A positive power of a prime over {lean}`p` is a prime power ideal. -/
 private theorem isPrimePow_primeOverNonZero_pow (P : (span {(p : ℤ)} : Ideal ℤ).primesOver (𝓞 K))
     {e : ℕ} (he : 0 < e) : IsPrimePow ((primeOverNonZero P ^ e : (Ideal (𝓞 K))⁰) : Ideal (𝓞 K)) :=
   ⟨P.val, e, prime_primeOverNonZero P, he, by simp [primeOverNonZero]⟩
 
 end PrimesOver
 
-/-- At `p ^ k`, a prime of inertia degree `d` above `p` contributes the weight of its
-`(k / d)`-th power times the logarithm of its own norm, and only when `d ∣ k`. -/
+/-- At $`p^k`, a prime of inertia degree $`d` above {lean}`p` contributes the weight of its
+$`(k / d)`-th power times the logarithm of its own norm, and only when $`d \mid k`. -/
 theorem normCoeff_vonMangoldtTransform_prime_pow (f : IdealArithmeticFunction K)
     {p k : ℕ} [hp : Fact p.Prime] (hk : 0 < k) :
     normCoeff K f.vonMangoldtTransform (p ^ k) =

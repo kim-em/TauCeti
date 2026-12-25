@@ -15,65 +15,76 @@ import TauCeti.NumberTheory.ArithmeticDirichletSeries.Convergence
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logarithm.DedekindZeta.Basic
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logarithm.DedekindZeta.Tail
 import TauCeti.Topology.Algebra.Order.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The all-prime Dirichlet sum is `log (1 / (s - 1)) + O(1)`
+# The all-prime Dirichlet sum is $`\log (1 / (s - 1)) + O(1)`
 
-For a number field `K`, write `P(s) = ∑_𝔭 N(𝔭) ^ (-s)` for the sum over all height-one primes of
-`𝓞 K`, which is `NumberField.Set.primeIdealZetaSum Set.univ s`. This file proves that
-`P(s) = log (1 / (s - 1)) + O(1)` as `s → 1⁺`, and hence that Mathlib's ratio-normalized
-`NumberField.Set.HasDirichletDensity` agrees with the logarithmically normalized density.
+For a number field $`K`, write $`P(s) = \sum_{\mathfrak{p}} N(\mathfrak{p})^{-s}` for the sum over
+all height-one primes of $`\mathcal{O} K`, which is {name}`NumberField.Set.primeIdealZetaSum`
+applied to {name}`Set.univ` and $`s`. This file proves that $`P(s) = \log (1 / (s - 1)) + O(1)` as
+$`s \to 1^+`, and hence that Mathlib's ratio-normalized {name}`NumberField.Set.HasDirichletDensity`
+agrees with the logarithmically normalized density.
 
 The proof has two inputs, and neither suffices alone.
 
-* **The Euler product.** For real `s > 1`, `log ζ_K(s)` is the convergent sum
-  `∑_𝔭 -log (1 - N(𝔭) ^ (-s))`, by `TauCeti.log_dedekindZeta_re_eq_tsum_neg_log_one_sub`.
-  The higher-prime-power tail theorem
-  `TauCeti.abs_tsum_neg_log_one_sub_sub_primeIdealZetaSum_le` bounds the difference from `P(s)`
-  by `2 [K : ℚ]`, uniformly for `s > 1`.
-* **The residue.** Mathlib's class number formula
-  `NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT` says that `(s - 1) ζ_K(s)` tends to the
-  positive residue as `s → 1⁺`, so `log ζ_K(s) - log (1 / (s - 1))` tends to its logarithm.
+* *The Euler product.* For real $`s > 1`, $`\log \zeta_K(s)` is the convergent sum
+  $`\sum_{\mathfrak{p}} -\log (1 - N(\mathfrak{p})^{-s})`, by
+  {name}`TauCeti.log_dedekindZeta_re_eq_tsum_neg_log_one_sub`. The higher-prime-power tail theorem
+  {name}`TauCeti.abs_tsum_neg_log_one_sub_sub_primeIdealZetaSum_le` bounds the difference from
+  $`P(s)` by $`2 [K : \mathbb{Q}]`, uniformly for $`s > 1`.
+* *The residue.* Mathlib's class number formula
+  {name}`NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT` says that $`(s - 1) \zeta_K(s)` tends
+  to the positive residue as $`s \to 1^+`, so $`\log \zeta_K(s) - \log (1 / (s - 1))` tends to its
+  logarithm.
 
 ## Main results
 
-* `TauCeti.primeIdealZetaSum_univ_le_log_dedekindZeta_re` and
-  `TauCeti.log_dedekindZeta_re_le_primeIdealZetaSum_univ_add`: the two-sided comparison of
-  `log ζ_K(s)` with `P(s)`, with error at most `2 [K : ℚ]`.
-* `TauCeti.tendsto_log_dedekindZeta_re_sub_log_one_div_sub_one`: `log ζ_K(s) - log (1 / (s - 1))`
-  tends to the logarithm of the residue.
-* `TauCeti.primeIdealZetaSum_univ_sub_log_one_div_sub_one_isBigO`:
-  `P(s) - log (1 / (s - 1)) = O(1)` as `s → 1⁺`.
-* `TauCeti.tendsto_primeIdealZetaSum_univ_atTop`: `P(s) → ∞` as `s → 1⁺`.
-* `TauCeti.tendsto_primeIdealZetaSum_univ_div_log_one_div_sub_one`:
-  `P(s) / log (1 / (s - 1)) → 1` as `s → 1⁺`.
-* `NumberField.Set.hasDirichletDensity_iff_tendsto_div_log_one_div_sub_one`: a set of primes has
-  Dirichlet density `δ` exactly when `P_S(s) / log (1 / (s - 1)) → δ`.
-* `NumberField.Set.isLowerDirichletDensityBound_iff_eventually_lt_div_log_one_div_sub_one` and
-  `NumberField.Set.isUpperDirichletDensityBound_iff_eventually_div_log_one_div_sub_one_lt`: the
-  same comparison for one-sided Dirichlet-density bounds.
-* `NumberField.Set.ofReal_primeIdealZetaSum`: `P_S(t)`, cast to `ℂ`, is the complex sum over all
-  primes of the indicator of `S` against `N(𝔭) ^ (-t)`, and
-  `NumberField.Set.hasSum_indicator_one_div_absNorm_cpow`: this complex series converges for
-  `t > 1`.
+* {forward}`TauCeti.primeIdealZetaSum_univ_le_log_dedekindZeta_re` and
+  {forward}`TauCeti.log_dedekindZeta_re_le_primeIdealZetaSum_univ_add`: the two-sided comparison of
+  $`\log \zeta_K(s)` with $`P(s)`, with error at most $`2 [K : \mathbb{Q}]`.
+* {forward}`TauCeti.tendsto_log_dedekindZeta_re_sub_log_one_div_sub_one`:
+  $`\log \zeta_K(s) - \log (1 / (s - 1))` tends to the logarithm of the residue.
+* {forward}`TauCeti.primeIdealZetaSum_univ_sub_log_one_div_sub_one_isBigO`:
+  $`P(s) - \log (1 / (s - 1)) = O(1)` as $`s \to 1^+`.
+* {forward}`TauCeti.tendsto_primeIdealZetaSum_univ_atTop`: $`P(s) \to \infty` as $`s \to 1^+`.
+* {forward}`TauCeti.tendsto_primeIdealZetaSum_univ_div_log_one_div_sub_one`:
+  $`P(s) / \log (1 / (s - 1)) \to 1` as $`s \to 1^+`.
+* {forward}`NumberField.Set.hasDirichletDensity_iff_tendsto_div_log_one_div_sub_one`: a set of
+  primes has Dirichlet density $`\delta` exactly when $`P_S(s) / \log (1 / (s - 1)) \to \delta`.
+* {forward}`NumberField.Set.isLowerDirichletDensityBound_iff_eventually_lt_div_log_one_div_sub_one`
+  and
+  {forward}`NumberField.Set.isUpperDirichletDensityBound_iff_eventually_div_log_one_div_sub_one_lt`:
+  the same comparison for one-sided Dirichlet-density bounds.
+* {forward}`NumberField.Set.ofReal_primeIdealZetaSum`: $`P_S(t)`, cast to $`\mathbb{C}`, is the
+  complex sum over all primes of the indicator of $`S` against $`N(\mathfrak{p})^{-t}`, and
+  {forward}`NumberField.Set.hasSum_indicator_one_div_absNorm_cpow`: this complex series converges
+  for $`t > 1`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §13.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter VI, §4.1.
-* The same argument (Sharifi, *Algebraic Number Theory*, 7.1.12) is formalized in the
-  Birkbeck–Brasca Chebotarev density project, <https://github.com/CBirkbeck/chebotarev-density>
-  (Apache-2.0), commit `8575c9df1ae0a61120ab5c964c7911414254bec7`, file
-  `CebotarevDensity/Density.lean`: `primeIdealZetaSum_univ_tendsto_log` and
-  `primeIdealZetaSum_univ_tendsto_atTop`, closed there by the helpers of
-  `CebotarevDensity/ForMathlib/LogOneDivSubOne.lean` that `Real.tendsto_log_one_div_sub_atTop`
-  and `TauCeti.tendsto_div_nhds_one_of_le_add_const_of_sub_const_le` adapt. This file follows
-  its outline (Euler-product logarithm, bounded higher-prime-power contribution, simple pole),
-  over `HeightOneSpectrum` rather than the nonzero prime ideals of `𝓞 K`. It derives the
-  logarithmic form of the Euler product from
-  `TauCeti.MultiplicativeIdealWeight.exp_tsum_neg_log_one_sub_eq_LSeries` and uses the explicit
-  higher-prime-power bound from
-  `TauCeti.abs_tsum_neg_log_one_sub_sub_primeIdealZetaSum_le`.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §13.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter VI, §4.1.
+* The same argument (Sharifi, _Algebraic Number Theory_, 7.1.12) is formalized in the
+  Birkbeck–Brasca Chebotarev density project, {url}`https://github.com/CBirkbeck/chebotarev-density`
+  (Apache-2.0), commit [8575c9df1ae0a61120ab5c964c7911414254bec7][chebotarevdensity-8575c9d], file
+  [CebotarevDensity/Density.lean][Density]: the source's logarithmic asymptotic lemma and the
+  source's divergence lemma, closed there by the helpers of
+  [CebotarevDensity/ForMathlib/LogOneDivSubOne.lean][LogOneDivSubOne] that
+  {name}`Real.tendsto_log_one_div_sub_atTop` and
+  {name}`TauCeti.tendsto_div_nhds_one_of_le_add_const_of_sub_const_le` adapt. This file follows its
+  outline (Euler-product logarithm, bounded higher-prime-power contribution, simple pole), over
+  {name}`IsDedekindDomain.HeightOneSpectrum` rather than the nonzero prime ideals of
+  $`\mathcal{O} K`. It derives the logarithmic form of the Euler product from
+  {name (scope := "TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logarithm.Basic")}`TauCeti.MultiplicativeIdealWeight.exp_tsum_neg_log_one_sub_eq_LSeries`
+  and uses the explicit higher-prime-power bound from
+  {name}`TauCeti.abs_tsum_neg_log_one_sub_sub_primeIdealZetaSum_le`.
+
+[chebotarevdensity-8575c9d]: https://github.com/CBirkbeck/chebotarev-density/tree/8575c9df1ae0a61120ab5c964c7911414254bec7
+[Density]: https://github.com/CBirkbeck/chebotarev-density/blob/8575c9df1ae0a61120ab5c964c7911414254bec7/CebotarevDensity/Density.lean
+[LogOneDivSubOne]: https://github.com/CBirkbeck/chebotarev-density/blob/8575c9df1ae0a61120ab5c964c7911414254bec7/CebotarevDensity/ForMathlib/LogOneDivSubOne.lean
 -/
 
 public section
@@ -85,8 +96,9 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **The prime sum is at most `log ζ_K(s)`.** For real `s > 1`, the sum of `N(𝔭) ^ (-s)` over all
-height-one primes is at most the real logarithm of `ζ_K(s)`. -/
+/-- *The prime sum is at most $`\log \zeta_K(s)`.* For real $`s > 1`, the sum of
+$`N(\mathfrak{p})^{-s}` over all height-one primes is at most the real logarithm of $`\zeta_K(s)`.
+-/
 theorem primeIdealZetaSum_univ_le_log_dedekindZeta_re {s : ℝ} (hs : 1 < s) :
     (Set.univ : Set (HeightOneSpectrum (𝓞 K))).primeIdealZetaSum s ≤
       Real.log (dedekindZeta K s).re := by
@@ -98,9 +110,10 @@ theorem primeIdealZetaSum_univ_le_log_dedekindZeta_re {s : ℝ} (hs : 1 < s) :
       linarith [Real.log_le_sub_one_of_pos hpos])
     (summable_neg_log_one_sub_absNorm_rpow hs)
 
-/-- **`log ζ_K(s)` exceeds the prime sum by at most `2 [K : ℚ]`.** For real `s > 1`, the real
-logarithm of `ζ_K(s)` is at most the all-prime sum at `s` plus `2 [K : ℚ]`, a constant independent
-of `s` that bounds the contribution of the higher prime powers. -/
+/-- *$`\log \zeta_K(s)` exceeds the prime sum by at most $`2 [K : \mathbb{Q}]`.* For real $`s > 1`,
+the real logarithm of $`\zeta_K(s)` is at most the all-prime sum at {lean}`s` plus
+$`2 [K : \mathbb{Q}]`, a constant independent of {lean}`s` that bounds the contribution of the
+higher prime powers. -/
 theorem log_dedekindZeta_re_le_primeIdealZetaSum_univ_add {s : ℝ} (hs : 1 < s) :
     Real.log (dedekindZeta K s).re ≤
       (Set.univ : Set (HeightOneSpectrum (𝓞 K))).primeIdealZetaSum s +
@@ -112,10 +125,10 @@ theorem log_dedekindZeta_re_le_primeIdealZetaSum_univ_add {s : ℝ} (hs : 1 < s)
 
 /-! ### The residue and the logarithmic normalization -/
 
-/-- **`log ζ_K(s) = log (1 / (s - 1)) + log κ_K + o(1)`.** As `s → 1⁺`, the difference between the
-real logarithm of `ζ_K(s)` and `log (1 / (s - 1))` tends to the logarithm of the residue
-`NumberField.dedekindZeta_residue K`. This is the logarithm of Mathlib's class number formula
-`NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT`. -/
+/-- *$`\log \zeta_K(s) = \log (1 / (s - 1)) + \log \kappa_K + o(1)`.* As $`s \to 1^+`, the
+difference between the real logarithm of $`\zeta_K(s)` and $`\log (1 / (s - 1))` tends to the
+logarithm of the residue {lean}`NumberField.dedekindZeta_residue K`. This is the logarithm of
+Mathlib's class number formula {name}`NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT`. -/
 theorem tendsto_log_dedekindZeta_re_sub_log_one_div_sub_one :
     Tendsto (fun s : ℝ ↦ Real.log (dedekindZeta K s).re - Real.log (1 / (s - 1))) (𝓝[>] 1)
       (𝓝 (Real.log (dedekindZeta_residue K))) := by
@@ -131,7 +144,7 @@ theorem tendsto_log_dedekindZeta_re_sub_log_one_div_sub_one :
   rw [Real.log_mul hs'.ne' (dedekindZeta_re_pos hs).ne', one_div, Real.log_inv]
   ring
 
-/-- The all-prime sum stays within a bounded distance of `log (1 / (s - 1))` near `1⁺`. -/
+/-- The all-prime sum stays within a bounded distance of $`\log (1 / (s - 1))` near $`1^+`. -/
 private theorem exists_abs_primeIdealZetaSum_univ_sub_log_one_div_sub_one_le :
     ∃ C : ℝ, ∀ᶠ s in 𝓝[>] (1 : ℝ),
       |(Set.univ : Set (HeightOneSpectrum (𝓞 K))).primeIdealZetaSum s -
@@ -151,16 +164,16 @@ private theorem exists_abs_primeIdealZetaSum_univ_sub_log_one_div_sub_one_le :
   rw [abs_le] at hnear ⊢
   constructor <;> linarith [hnear.1, hnear.2]
 
-/-- **The all-prime normalization.** As `s → 1⁺`, the sum of `N(𝔭) ^ (-s)` over all height-one
-primes of `𝓞 K` is `log (1 / (s - 1)) + O(1)`. -/
+/-- *The all-prime normalization.* As $`s \to 1^+`, the sum of $`N(\mathfrak{p})^{-s}` over all
+height-one primes of {lean}`𝓞 K` is $`\log (1 / (s - 1)) + O(1)`. -/
 theorem primeIdealZetaSum_univ_sub_log_one_div_sub_one_isBigO :
     (fun s : ℝ ↦ (Set.univ : Set (HeightOneSpectrum (𝓞 K))).primeIdealZetaSum s -
       Real.log (1 / (s - 1))) =O[𝓝[>] 1] fun _ ↦ (1 : ℝ) := by
   obtain ⟨C, hC⟩ := exists_abs_primeIdealZetaSum_univ_sub_log_one_div_sub_one_le (K := K)
   exact IsBigO.of_bound C (hC.mono fun s hs ↦ by simpa using hs)
 
-/-- **The all-prime sum diverges at `1`.** The sum of `N(𝔭) ^ (-s)` over all height-one primes of
-`𝓞 K` tends to `+∞` as `s → 1⁺`. -/
+/-- *The all-prime sum diverges at $`1`.* The sum of $`N(\mathfrak{p})^{-s}` over all height-one
+primes of {lean}`𝓞 K` tends to $`+\infty` as $`s \to 1^+`. -/
 theorem tendsto_primeIdealZetaSum_univ_atTop :
     Tendsto (fun s : ℝ ↦ (Set.univ : Set (HeightOneSpectrum (𝓞 K))).primeIdealZetaSum s)
       (𝓝[>] 1) atTop := by
@@ -169,9 +182,9 @@ theorem tendsto_primeIdealZetaSum_univ_atTop :
     (tendsto_atTop_add_const_right _ (-C) (Real.tendsto_log_one_div_sub_atTop 1))
   linarith [(abs_le.mp hs).1]
 
-/-- **The all-prime sum is asymptotic to `log (1 / (s - 1))`.** The ratio of the sum of
-`N(𝔭) ^ (-s)` over all height-one primes of `𝓞 K` to `log (1 / (s - 1))` tends to `1` as
-`s → 1⁺`. -/
+/-- *The all-prime sum is asymptotic to $`\log (1 / (s - 1))`.* The ratio of the sum of
+$`N(\mathfrak{p})^{-s}` over all height-one primes of {lean}`𝓞 K` to $`\log (1 / (s - 1))` tends to
+$`1` as $`s \to 1^+`. -/
 theorem tendsto_primeIdealZetaSum_univ_div_log_one_div_sub_one :
     Tendsto (fun s : ℝ ↦ (Set.univ : Set (HeightOneSpectrum (𝓞 K))).primeIdealZetaSum s /
       Real.log (1 / (s - 1))) (𝓝[>] 1) (𝓝 1) := by
@@ -189,9 +202,9 @@ open TauCeti
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Dirichlet density in logarithmic normalization.** A set `S` of height-one primes of `𝓞 K`
-has Dirichlet density `δ`, defined as the limit of `P_S(s) / P(s)` with `P` the all-prime sum,
-exactly when `P_S(s) / log (1 / (s - 1))` tends to `δ` as `s → 1⁺`. -/
+/-- *Dirichlet density in logarithmic normalization.* A set {lean}`S` of height-one primes of
+{lean}`𝓞 K` has Dirichlet density {lean}`δ`, defined as the limit of $`P_S(s) / P(s)` with $`P` the
+all-prime sum, exactly when $`P_S(s) / \log (1 / (s - 1))` tends to {lean}`δ` as $`s \to 1^+`. -/
 theorem hasDirichletDensity_iff_tendsto_div_log_one_div_sub_one
     (S : Set (HeightOneSpectrum (𝓞 K))) (δ : ℝ) :
     S.HasDirichletDensity δ ↔
@@ -213,9 +226,9 @@ theorem hasDirichletDensity_iff_tendsto_div_log_one_div_sub_one
     filter_upwards [hL] with s hs
     rw [Pi.div_apply, div_div_div_cancel_right₀ hs.ne']
 
-/-- The ratio normalization `P_S(s) / P(s)` and the logarithmic normalization
-`P_S(s) / log (1 / (s - 1))` of the prime sum over `S` differ by `o(1)` as `s → 1⁺`, since the
-first ratio lies in `[0, 1]` and `P(s) / log (1 / (s - 1)) → 1`. -/
+/-- The ratio normalization $`P_S(s) / P(s)` and the logarithmic normalization
+$`P_S(s) / \log (1 / (s - 1))` of the prime sum over {lean}`S` differ by $`o(1)` as $`s \to 1^+`,
+since the first ratio lies in $`[0, 1]` and $`P(s) / \log (1 / (s - 1)) \to 1`. -/
 private theorem tendsto_div_log_one_div_sub_one_sub_div_univ
     (S : Set (HeightOneSpectrum (𝓞 K))) :
     Tendsto (fun s : ℝ ↦ S.primeIdealZetaSum s / Real.log (1 / (s - 1)) -
@@ -241,9 +254,9 @@ private theorem tendsto_div_log_one_div_sub_one_sub_div_univ
   rw [heq, norm_mul, Real.norm_of_nonneg (primeIdealZetaSum_div_univ_nonneg S s)]
   exact mul_le_of_le_one_left (norm_nonneg (_ : ℝ)) (primeIdealZetaSum_div_univ_le_one S s)
 
-/-- **Lower Dirichlet-density bounds in logarithmic normalization.** `δ` is a lower
-Dirichlet-density bound for `S` exactly when, for every `ε > 0`, eventually as `s → 1⁺`,
-`δ - ε < P_S(s) / log (1 / (s - 1))`. -/
+/-- *Lower Dirichlet-density bounds in logarithmic normalization.* {lean}`δ` is a lower
+Dirichlet-density bound for {lean}`S` exactly when, for every $`\varepsilon > 0`, eventually as
+$`s \to 1^+`, $`\delta - \varepsilon < P_S(s) / \log (1 / (s - 1))`. -/
 theorem isLowerDirichletDensityBound_iff_eventually_lt_div_log_one_div_sub_one
     (S : Set (HeightOneSpectrum (𝓞 K))) (δ : ℝ) :
     IsLowerDirichletDensityBound S δ ↔ ∀ ε, 0 < ε → ∀ᶠ s : ℝ in 𝓝[>] 1,
@@ -260,9 +273,9 @@ theorem isLowerDirichletDensityBound_iff_eventually_lt_div_log_one_div_sub_one
       (tendsto_order.1 hdiff).2 (ε / 2) (half_pos hε)] with s hs hd
     linarith
 
-/-- **Upper Dirichlet-density bounds in logarithmic normalization.** `δ` is an upper
-Dirichlet-density bound for `S` exactly when, for every `ε > 0`, eventually as `s → 1⁺`,
-`P_S(s) / log (1 / (s - 1)) < δ + ε`. -/
+/-- *Upper Dirichlet-density bounds in logarithmic normalization.* {lean}`δ` is an upper
+Dirichlet-density bound for {lean}`S` exactly when, for every $`\varepsilon > 0`, eventually as
+$`s \to 1^+`, $`P_S(s) / \log (1 / (s - 1)) < \delta + \varepsilon`. -/
 theorem isUpperDirichletDensityBound_iff_eventually_div_log_one_div_sub_one_lt
     (S : Set (HeightOneSpectrum (𝓞 K))) (δ : ℝ) :
     IsUpperDirichletDensityBound S δ ↔ ∀ ε, 0 < ε → ∀ᶠ s : ℝ in 𝓝[>] 1,
@@ -280,9 +293,9 @@ theorem isUpperDirichletDensityBound_iff_eventually_div_log_one_div_sub_one_lt
     linarith
 
 open scoped Classical in
-/-- **The prime-ideal zeta sum as a complex indicator sum.** For real `t`, the sum `P_S(t)` of
-`N(𝔭) ^ (-t)` over `S`, cast to `ℂ`, is the sum over all height-one primes of the indicator of `S`
-divided by `N(𝔭) ^ t`. -/
+/-- *The prime-ideal zeta sum as a complex indicator sum.* For real {lean}`t`, the sum $`P_S(t)` of
+$`N(\mathfrak{p})^{-t}` over {lean}`S`, cast to $`\mathbb{C}`, is the sum over all height-one primes
+of the indicator of {lean}`S` divided by $`N(\mathfrak{p})^t`. -/
 theorem ofReal_primeIdealZetaSum (S : Set (HeightOneSpectrum (𝓞 K))) (t : ℝ) :
     (S.primeIdealZetaSum t : ℂ) = ∑' P : HeightOneSpectrum (𝓞 K),
       (if P ∈ S then 1 else 0) / (Ideal.absNorm P.asIdeal : ℂ) ^ (t : ℂ) := by
@@ -292,9 +305,9 @@ theorem ofReal_primeIdealZetaSum (S : Set (HeightOneSpectrum (𝓞 K))) (t : ℝ
   by_cases h : P ∈ S <;>
     simp [h, Real.rpow_neg (Nat.cast_nonneg _), Complex.ofReal_cpow (Nat.cast_nonneg _)]
 
-/-- **The prime-ideal zeta sum as a convergent complex series.** For real `t > 1`, the series over
-all height-one primes of the indicator of `S` divided by `N(𝔭) ^ t` converges to `P_S(t)`, cast
-to `ℂ`. -/
+/-- *The prime-ideal zeta sum as a convergent complex series.* For real $`t > 1`, the series over
+all height-one primes of the indicator of {lean}`S` divided by $`N(\mathfrak{p})^t` converges to
+$`P_S(t)`, cast to $`\mathbb{C}`. -/
 theorem hasSum_indicator_one_div_absNorm_cpow (S : Set (HeightOneSpectrum (𝓞 K))) {t : ℝ}
     (ht : 1 < t) :
     HasSum (fun P : HeightOneSpectrum (𝓞 K) ↦

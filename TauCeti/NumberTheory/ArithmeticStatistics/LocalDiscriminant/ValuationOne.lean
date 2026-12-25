@@ -11,44 +11,48 @@ import TauCeti.RingTheory.Polynomial.Monic.Count
 import TauCeti.RingTheory.Polynomial.Monic.OfCoeff.ZMod
 import TauCeti.RingTheory.Polynomial.Monic.Squarefree
 import TauCeti.RingTheory.Polynomial.Resultant.DoubleRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The proportion of monic polynomials with discriminant of valuation one
 
-For an odd prime `p` and `n ≥ 3`, the proportion `ν₁(n, p)` of monic polynomials of degree `n`
-over `ℤ_p` whose discriminant has `p`-adic valuation exactly one is
+For an odd prime $`p` and $`n \ge 3`, the proportion $`\nu_1(n, p)` of monic polynomials of degree
+$`n` over $`\mathbb{Z}_p` whose discriminant has $`p`-adic valuation exactly one is
 
-`ν₁(n, p) = (1 - 1/p) ^ 2 (1 - (-p) ^ (2 - n)) / (p + 1)`.
+$`\nu_1(n, p) = (1 - 1/p)^2 (1 - (-p)^{2 - n}) / (p + 1)`.
 
-Together with `ν₀(n, p) = 1 - 1/p` this is the local factor `λ_n(p) = ν₀(n, p) + ν₁(n, p)` of the
-density of monic integer polynomials of degree `n` whose discriminant is not divisible by `p ^ 2`.
-The exponent `2 - n` is essential: in degree four at `p = 3` it gives `ν₁ = 8/81`.
+Together with $`\nu_0(n, p) = 1 - 1/p` this is the local factor
+$`\lambda_n(p) = \nu_0(n, p) + \nu_1(n, p)` of the density of monic integer polynomials of degree
+$`n` whose discriminant is not divisible by $`p^2`. The exponent $`2 - n` is essential: in degree
+four at $`p = 3` it gives $`\nu_1 = 8/81`.
 
-The count runs over the residues modulo `p ^ 2`, written as pairs `(a, b)` of residue tuples
-modulo `p` through `f = F_a + p B_b`. The discriminant of `f` has valuation one only if the
-reduction of `F_a` modulo `p` is `(X - r) ^ 2 g` with `g` squarefree and `g(r) ≠ 0`
-(`Polynomial.Monic.exists_map_eq_X_sub_C_sq_mul_of_dvd_discr_of_not_sq_dvd_discr`), and for such
-`a` exactly when `p ^ 2` does not divide `f(r) = F_a(r) + p B_b(r)`
-(`Polynomial.dvd_discr_and_not_sq_dvd_discr_iff_of_dvd_sub_X_sub_C_sq_mul`). The value at `r` of
-the reduction of `B_b` is equidistributed, so `p ^ n - p ^ (n - 1)` of the `p ^ n` tuples `b`
-qualify (`TauCeti.Polynomial.ncard_monic_eval_ne`). The residue polynomials `(X - r) ^ 2 g` number
-`p s'_(n-2)` (`Polynomial.ncard_monic_natDegree_eq_X_sub_C_sq_mul_squarefree`), where `s'_m`
-counts the monic squarefree polynomials of degree `m` over `𝔽_p` with nonzero constant term, and
-`(p + 1) s'_m = (p - 1) (p ^ m - (-1) ^ m)` for `m ≥ 1`
-(`Polynomial.natCast_card_add_one_mul_ncard_monicSquarefree_eval_zero_ne_zero`).
+The count runs over the residues modulo $`p^2`, written as pairs $`(a, b)` of residue tuples modulo
+$`p` through $`f = F_a + p B_b`. The discriminant of $`f` has valuation one only if the reduction of
+$`F_a` modulo $`p` is $`(X - r)^2 g` with $`g` squarefree and $`g(r) \ne 0`
+({name}`Polynomial.Monic.exists_map_eq_X_sub_C_sq_mul_of_dvd_discr_of_not_sq_dvd_discr`), and for
+such $`a` exactly when $`p^2` does not divide $`f(r) = F_a(r) + p B_b(r)`
+({name}`Polynomial.dvd_discr_and_not_sq_dvd_discr_iff_of_dvd_sub_X_sub_C_sq_mul`). The value at $`r`
+of the reduction of $`B_b` is equidistributed, so $`p^n - p^{n - 1}` of the $`p^n` tuples $`b`
+qualify ({name}`TauCeti.Polynomial.ncard_monic_eval_ne`). The residue polynomials $`(X - r)^2 g`
+number $`p s'_{n-2}` ({name}`Polynomial.ncard_monic_natDegree_eq_X_sub_C_sq_mul_squarefree`), where
+$`s'_m` counts the monic squarefree polynomials of degree $`m` over $`\mathbb{F}_p` with nonzero
+constant term, and $`(p + 1) s'_m = (p - 1) (p^m - (-1)^m)` for $`m \ge 1`
+({name}`Polynomial.natCast_card_add_one_mul_ncard_monicSquarefree_eval_zero_ne_zero`).
 
 ## Main results
 
-* `TauCeti.monicProportion_one_eq_of_three_le`: for an odd prime `p` and `n ≥ 3`,
-  `ν₁(n, p) = (1 - 1/p) ^ 2 (1 - (-p) ^ (2 - n)) / (p + 1)`.
-* `TauCeti.monicProportion_one`: for a prime `p` and `n ≥ 2`, `ν₁(n, p)` is `0` at `p = 2`,
-  `p⁻¹ (1 - p⁻¹)` for `n = 2`, and the formula above otherwise.
+* {forward}`TauCeti.monicProportion_one_eq_of_three_le`: for an odd prime $`p` and $`n \ge 3`,
+  $`\nu_1(n, p) = (1 - 1/p)^2 (1 - (-p)^{2 - n}) / (p + 1)`.
+* {forward}`TauCeti.monicProportion_one`: for a prime $`p` and $`n \ge 2`, $`\nu_1(n, p)` is $`0` at
+  $`p = 2`, $`p^{-1} (1 - p^{-1})` for $`n = 2`, and the formula above otherwise.
 
 ## References
 
-* A. Ash, J. Brakenhoff and T. Zarrabi, *Equality of polynomial and field discriminants*,
+* A. Ash, J. Brakenhoff and T. Zarrabi, _Equality of polynomial and field discriminants_,
   Experiment. Math. 16 (2007), §6 (Propositions 6.4 and 6.7 and Theorem 6.8).
-* M. Bhargava, A. Shankar and X. Wang, *Squarefree values of polynomial discriminants I*,
+* M. Bhargava, A. Shankar and X. Wang, _Squarefree values of polynomial discriminants I_,
   Invent. Math. 228 (2022), §1.
 -/
 
@@ -62,8 +66,9 @@ section Count
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- The monic integral polynomial `F_a + p B_b` of degree `n` attached to the residue tuples `a`
-and `b` modulo `p`: its lower coefficients are `(a i).val + p (b i).val`. -/
+/-- The monic integral polynomial $`F_a + p B_b` of degree {lean}`n` attached to the residue tuples
+{lean}`a` and {lean}`b` modulo {lean}`p`: its lower coefficients are
+{lean}`fun i ↦ (a i).val + p * (b i).val`. -/
 private noncomputable abbrev liftPair (p : ℕ) {n : ℕ} (a b : Fin n → ZMod p) : ℤ[X] :=
   Polynomial.monicOfCoeff (fun i ↦ ((a i).val : ℤ)) +
     C (p : ℤ) * ((degreeLTEquiv ℤ n).symm fun i ↦ ((b i).val : ℤ) : ℤ[X])
@@ -80,10 +85,10 @@ private theorem map_liftPair {n : ℕ} (a b : Fin n → ZMod p) :
     (liftPair p a b).map (Int.castRingHom (ZMod p)) = Polynomial.monicOfCoeff a := by
   simp [liftPair, Polynomial.map_monicOfCoeff]
 
-/-- **The lifts of a residue polynomial on the stratum.** If the monic polynomial with lower
-coefficients `a` over `𝔽_p`, `p` odd, is `(X - r) ^ 2 g` with `g` squarefree and `g(r) ≠ 0`, then
-exactly `p ^ n - p ^ (n - 1)` of the `p ^ n` tuples `b` make the discriminant of `F_a + p B_b`
-of valuation one. -/
+/-- *The lifts of a residue polynomial on the stratum.* If the monic polynomial with lower
+coefficients {lean}`a` over $`\mathbb{F}_p`, {lean}`p` odd, is $`(X - r)^2 g` with {lean}`g`
+squarefree and $`g(r) \ne 0`, then exactly $`p^n - p^{n - 1}` of the $`p^n` tuples $`b` make the
+discriminant of $`F_a + p B_b` of valuation one. -/
 private theorem natCard_liftPair_of_eq (hp2 : p ≠ 2) {n : ℕ} (hn : 1 ≤ n) (a : Fin n → ZMod p)
     {r : ZMod p} {g : (ZMod p)[X]} (hg : g.Monic) (hgs : Squarefree g) (hgr : g.eval r ≠ 0)
     (ha : Polynomial.monicOfCoeff a = (X - C r) ^ 2 * g) :
@@ -137,9 +142,9 @@ private theorem natCard_liftPair_eq_zero {n : ℕ} (a : Fin n → ZMod p)
     (monic_liftPair a b).exists_map_eq_X_sub_C_sq_mul_of_dvd_discr_of_not_sq_dvd_discr hb.1 hb.2
   exact ⟨r, g, hg, hgs, hgr, by rw [← map_liftPair a b, hmap]⟩
 
-/-- **The count of residue tuples modulo `p ^ 2` with discriminant of valuation one.** For an odd
-prime `p` and `n ≥ 1` it is the number of residue polynomials `(X - r) ^ 2 g` of degree `n` with
-`g` squarefree and `g(r) ≠ 0`, times `p ^ n - p ^ (n - 1)`. -/
+/-- *The count of residue tuples modulo $`p^2` with discriminant of valuation one.* For an odd prime
+{lean}`p` and $`n \ge 1` it is the number of residue polynomials $`(X - r)^2 g` of degree {lean}`n`
+with $`g` squarefree and $`g(r) \ne 0`, times $`p^n - p^{n - 1}`. -/
 private theorem natCard_valuation_one (hp2 : p ≠ 2) {n : ℕ} (hn : 1 ≤ n) :
     Nat.card {c : Fin n → ZMod (p ^ 2) //
         (p : ℤ) ∣ (Polynomial.monicOfCoeff fun i ↦ ((c i).val : ℤ)).discr ∧
@@ -175,9 +180,9 @@ private theorem natCard_valuation_one (hp2 : p ≠ 2) {n : ℕ} (hn : 1 ≤ n) :
 
 end Count
 
-/-- **The valuation-one proportion.** For an odd prime `p` and `n ≥ 3`, a proportion
-`ν₁(n, p) = (1 - 1/p) ^ 2 (1 - (-p) ^ (2 - n)) / (p + 1)` of the monic polynomials of degree `n`
-over `ℤ_p` have discriminant of valuation exactly one. -/
+/-- *The valuation-one proportion.* For an odd prime {lean}`p` and $`n \ge 3`, a proportion
+$`\nu_1(n, p) = (1 - 1/p)^2 (1 - (-p)^{2 - n}) / (p + 1)` of the monic polynomials of degree
+{lean}`n` over $`\mathbb{Z}_p` have discriminant of valuation exactly one. -/
 theorem monicProportion_one_eq_of_three_le {n : ℕ} (hn : 3 ≤ n) {p : ℕ+} (hp : (p : ℕ).Prime)
     (hp2 : (p : ℕ) ≠ 2) :
     monicProportion n p 1 =
@@ -210,10 +215,10 @@ theorem monicProportion_one_eq_of_three_le {n : ℕ} (hn : 3 ≤ n) {p : ℕ+} (
   field_simp
   ring
 
-/-- **The valuation-one proportions.** For a prime `p` and `n ≥ 2`, the proportion `ν₁(n, p)` of
-monic polynomials of degree `n` over `ℤ_p` with discriminant of valuation exactly one is `0` at
-`p = 2`, `p⁻¹ (1 - p⁻¹)` in degree two, and `(1 - 1/p) ^ 2 (1 - (-p) ^ (2 - n)) / (p + 1)` for
-odd `p` and `n ≥ 3`. -/
+/-- *The valuation-one proportions.* For a prime {lean}`p` and $`n \ge 2`, the proportion
+$`\nu_1(n, p)` of monic polynomials of degree {lean}`n` over $`\mathbb{Z}_p` with discriminant of
+valuation exactly one is $`0` at $`p = 2`, $`p^{-1} (1 - p^{-1})` in degree two, and
+$`(1 - 1/p)^2 (1 - (-p)^{2 - n}) / (p + 1)` for odd {lean}`p` and $`n \ge 3`. -/
 theorem monicProportion_one {n : ℕ} (hn : 2 ≤ n) {p : ℕ+} (hp : (p : ℕ).Prime) :
     monicProportion n p 1 =
       if (p : ℕ) = 2 then 0 else if n = 2 then 1 / (p : ℝ) * (1 - 1 / (p : ℝ)) else

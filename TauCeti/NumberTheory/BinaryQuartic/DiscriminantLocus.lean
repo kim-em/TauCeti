@@ -11,36 +11,43 @@ import Mathlib.Algebra.MvPolynomial.Division
 import Mathlib.RingTheory.Polynomial.UniqueFactorization
 import Mathlib.Tactic.LinearCombination
 import TauCeti.RingTheory.Polynomial.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discriminant locus of binary quartic forms
 
-The discriminant `Δ` of the binary quartic form `a x⁴ + b x³ y + c x² y² + d x y³ + e y⁴`
-(`TauCeti.BinaryQuartic.disc`, with `27 Δ = 4 I³ − J²`) is recorded here as the polynomial
-`TauCeti.BinaryQuartic.discPoly R` in the five coefficient variables `a = X 0`, …, `e = X 4`. This
-file proves the facts about it that make the locus `V(Δ, ∂Δ/∂e)` small:
+The discriminant $`\Delta` of the binary quartic form
+$`a x^4 + b x^3 y + c x^2 y^2 + d x y^3 + e y^4` ({name}`TauCeti.BinaryQuartic.disc`, with
+$`27 \Delta = 4 I^3 - J^2`) is recorded here as the polynomial
+{forward}`TauCeti.BinaryQuartic.discPoly` applied to $`R` in the five coefficient variables
+$`a = X(0)`, …, $`e = X(4)`. This file proves the facts about it that make the locus
+$`V(\Delta, \partial\Delta/\partial e)` small:
 
-* `Δ` is primitive: a constant dividing it is a unit
-  (`TauCeti.BinaryQuartic.isUnit_of_C_dvd_discPoly`);
-* as a polynomial in `e` over `R[a, b, c, d]` it is a cubic, with leading coefficient `256 a³`
-  (nonzero when `256 ≠ 0` in `R`) and constant term `d² Disc(a, b, c, d)`, where `Disc` is the
-  binary cubic discriminant
-  (`TauCeti.BinaryQuartic.finSuccEquiv'_last_discPoly`); the constant term is the identity
-  `Δ(a, b, c, d, 0) = d² Disc(a, b, c, d)` (`TauCeti.BinaryQuartic.disc_eq_sq_mul_discr`);
-* over a field in which `2` and `3` are nonzero, `Δ` and `∂Δ/∂e` have no common factor other than
-  units (`TauCeti.BinaryQuartic.isRelPrime_discPoly_pderiv`).
+* $`\Delta` is primitive: a constant dividing it is a unit
+  ({forward}`TauCeti.BinaryQuartic.isUnit_of_C_dvd_discPoly`);
+* as a polynomial in $`e` over $`R[a, b, c, d]` it is a cubic, with leading coefficient $`256 a^3`
+  (nonzero when $`256 \ne 0` in $`R`) and constant term $`d^2 \operatorname{Disc}(a, b, c, d)`,
+  where $`\operatorname{Disc}` is the binary cubic discriminant
+  ({forward}`TauCeti.BinaryQuartic.finSuccEquiv'_last_discPoly`); the constant term is the identity
+  $`\Delta(a, b, c, d, 0) = d^2 \operatorname{Disc}(a, b, c, d)`
+  ({forward}`TauCeti.BinaryQuartic.disc_eq_sq_mul_discr`);
+* over a field in which $`2` and $`3` are nonzero, $`\Delta` and $`\partial\Delta/\partial e` have
+  no common factor other than units ({forward}`TauCeti.BinaryQuartic.isRelPrime_discPoly_pderiv`).
 
-These are the inputs to the geometric sieve for strongly divisible discriminants of binary
-quartic forms: the reduction of a form whose discriminant is strongly divisible by `p²` lies on
-`V(Δ, ∂Δ/∂e)`, and primitivity over `ℤ` together with coprimality over `ℚ` is what makes that
-subscheme of `𝔸⁵_ℤ` have codimension two.
+These are the inputs to the geometric sieve for strongly divisible discriminants of binary quartic
+forms: the reduction of a form whose discriminant is strongly divisible by $`p^2` lies on
+$`V(\Delta, \partial\Delta/\partial e)`, and primitivity over $`\mathbb{Z}` together with
+coprimality over $`\mathbb{Q}` is what makes that subscheme of $`\mathbb{A}^5_{\mathbb{Z}}` have
+codimension two.
 
 ## Implementation notes
 
-The coprimality is certified by one specialization: at `(a, b, c, d) = (1, 0, 0, 1)` the pair
-becomes `(256 e³ − 27, 768 e²)`, which is coprime in `K[e]`, while the leading coefficient
-`256 a³` stays nonzero, so any common factor is free of `e`; such a factor divides both `256 a³`
-and `d² Disc(a, b, c, d)`, which have no common prime factor.
+The coprimality is certified by one specialization: at $`(a, b, c, d) = (1, 0, 0, 1)` the pair
+becomes $`(256 e^3 - 27, 768 e^2)`, which is coprime in $`K[e]`, while the leading coefficient
+$`256 a^3` stays nonzero, so any common factor is free of $`e`; such a factor divides both
+$`256 a^3` and $`d^2 \operatorname{Disc}(a, b, c, d)`, which have no common prime factor.
 
 ## References
 
@@ -58,21 +65,22 @@ namespace TauCeti.BinaryQuartic
 
 variable {R : Type*} [CommRing R]
 
-/-- A binary quartic form divisible by `x`, `x (a x³ + b x² y + c x y² + d y³)`, has discriminant
-`d²` times the discriminant of the binary cubic form `a x³ + b x² y + c x y² + d y³`. -/
+/-- A binary quartic form divisible by $`x`, $`x (a x^3 + b x^2 y + c x y^2 + d y^3)`, has
+discriminant $`d^2` times the discriminant of the binary cubic form
+$`a x^3 + b x^2 y + c x y^2 + d y^3`. -/
 theorem disc_eq_sq_mul_discr {f : BinaryQuartic R} (hf : f 4 = 0) :
     disc f = f 3 ^ 2 * Cubic.discr ⟨f 0, f 1, f 2, f 3⟩ := by
   rw [disc_def, hf, Cubic.discr]
   ring
 
 variable (R) in
-/-- The discriminant of the binary quartic form `a x⁴ + b x³ y + c x² y² + d x y³ + e y⁴`, as a
-polynomial in the coefficients `a = X 0`, …, `e = X 4`: `BinaryQuartic.disc` of the generic
-form. -/
+/-- The discriminant of the binary quartic form $`a x^4 + b x^3 y + c x^2 y^2 + d x y^3 + e y^4`, as
+a polynomial in the coefficients $`a = X(0)`, …, $`e = X(4)`: {name}`BinaryQuartic.disc` of the
+generic form. -/
 noncomputable def discPoly : MvPolynomial (Fin 5) R :=
   disc X
 
-/-- The generic quartic discriminant is `BinaryQuartic.disc` of the generic form `X`. -/
+/-- The generic quartic discriminant is {name}`BinaryQuartic.disc` of the generic form {name}`X`. -/
 theorem discPoly_def : discPoly R = disc X := (rfl)
 
 /-- Evaluating the generic discriminant at a binary quartic form gives its discriminant. -/
@@ -92,7 +100,7 @@ theorem map_discPoly {S : Type*} [CommRing S] (φ : R →+* S) :
   funext i
   simp
 
-/-- **The quartic discriminant is primitive.** A constant dividing `discPoly R` is a unit. -/
+/-- *The quartic discriminant is primitive.* A constant dividing {lean}`discPoly R` is a unit. -/
 theorem isUnit_of_C_dvd_discPoly {r : R} (h : C r ∣ discPoly R) : IsUnit r := by
   -- `r` divides the values `256` at `(a, b, c, d, e) = (1, 0, 0, 0, 1)` and `−27` at
   -- `(1, 0, 0, 1, 0)`, and `1 = 19 · 27 − 2 · 256`.
@@ -104,11 +112,10 @@ theorem isUnit_of_C_dvd_discPoly {r : R} (h : C r ∣ discPoly R) : IsUnit r := 
   refine isUnit_of_dvd_one ⟨-19 * eval ![1, 0, 0, 1, 0] g - 2 * eval ![1, 0, 0, 0, 1] g, ?_⟩
   linear_combination -19 * h2 - 2 * h1
 
-/-- **The quartic discriminant as a polynomial in `e`.** Singling out the last coefficient `e`,
-`Δ` is the cubic
-`256 a³ e³ + (−192 a²bd − 128 a²c² + 144 ab²c − 27 b⁴) e²`
-`+ (144 a²cd² − 6 ab²d² − 80 abc²d + 16 ac⁴ + 18 b³cd − 4 b²c³) e + d² Disc(a, b, c, d)`
-over `R[a, b, c, d]`. -/
+/-- *The quartic discriminant as a polynomial in $`e`.* Singling out the last coefficient $`e`,
+$`\Delta` is the cubic $`256 a^3 e^3 + (-192 a^2bd - 128 a^2c^2 + 144 ab^2c - 27 b^4) e^2`
+$`+ (144 a^2cd^2 - 6 ab^2d^2 - 80 abc^2d + 16 ac^4 + 18 b^3cd - 4 b^2c^3) e + d^2 \operatorname{Disc}(a, b, c, d)`
+over $`R[a, b, c, d]`. -/
 theorem finSuccEquiv'_last_discPoly :
     finSuccEquiv' R (Fin.last 4) (discPoly R) =
       Polynomial.C (256 * X 0 ^ 3) * Polynomial.X ^ 3 +
@@ -132,27 +139,27 @@ theorem finSuccEquiv'_last_discPoly :
     map_ofNat, map_neg, h0, h1, h2, h3, h4]
   ring
 
-/-- The leading coefficient `256 a³` of the quartic discriminant in `e` is nonzero when
-`256 ≠ 0`. -/
+/-- The leading coefficient $`256 a^3` of the quartic discriminant in $`e` is nonzero when
+$`256 \ne 0`. -/
 private theorem C_256_mul_X_pow_ne_zero (h : (256 : R) ≠ 0) :
     (256 * X 0 ^ 3 : MvPolynomial (Fin 4) R) ≠ 0 :=
   fun h0 ↦ h (by simpa using congrArg (eval 1) h0)
 
-/-- The quartic discriminant has degree three in `e` when `256 ≠ 0` in `R`. -/
+/-- The quartic discriminant has degree three in $`e` when $`256 \ne 0` in {lean}`R`. -/
 theorem natDegree_finSuccEquiv'_last_discPoly (h : (256 : R) ≠ 0) :
     (finSuccEquiv' R (Fin.last 4) (discPoly R)).natDegree = 3 := by
   rw [finSuccEquiv'_last_discPoly]
   exact Polynomial.natDegree_cubic (C_256_mul_X_pow_ne_zero h)
 
-/-- The leading coefficient of the quartic discriminant in `e` is `256 a³` when `256 ≠ 0` in
-`R`. -/
+/-- The leading coefficient of the quartic discriminant in $`e` is $`256 a^3` when $`256 \ne 0` in
+{lean}`R`. -/
 theorem leadingCoeff_finSuccEquiv'_last_discPoly (h : (256 : R) ≠ 0) :
     (finSuccEquiv' R (Fin.last 4) (discPoly R)).leadingCoeff = 256 * X 0 ^ 3 := by
   rw [finSuccEquiv'_last_discPoly]
   exact Polynomial.leadingCoeff_cubic (C_256_mul_X_pow_ne_zero h)
 
-/-- **The quartic discriminant locus has no divisorial part.** Over a field in which `2` and `3`
-are nonzero, the binary quartic discriminant and its partial derivative in `e` have no common
+/-- *The quartic discriminant locus has no divisorial part.* Over a field in which $`2` and $`3`
+are nonzero, the binary quartic discriminant and its partial derivative in $`e` have no common
 factor other than units. -/
 theorem isRelPrime_discPoly_pderiv {K : Type*} [Field K] (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) :
     IsRelPrime (discPoly K) (pderiv (Fin.last 4) (discPoly K)) := by

@@ -7,13 +7,15 @@ module
 
 public import TauCeti.NumberTheory.Chebotarev.FixedField.FiberCount
 
+set_option doc.verso true
+
 /-!
 # The fixed-field fibre of a cyclic generator
 
-When `σ` generates the Galois group of `L/K`, its fixed field is `K`. At a prime with arithmetic
-Frobenius `σ`, the relative Frobenius fibre over that fixed field consists of exactly one prime.
-This is the generator case of the general fixed-field fibre count, including its specification of
-the relative Frobenius as `σ` itself.
+When $`\sigma` generates the Galois group of $`L/K`, its fixed field is $`K`. At a prime with
+arithmetic Frobenius $`\sigma`, the relative Frobenius fibre over that fixed field consists of
+exactly one prime. This is the generator case of the general fixed-field fibre count, including its
+specification of the relative Frobenius as $`\sigma` itself.
 
 The calculation follows the cyclic fixed-field argument in J. Neukirch, *Algebraic Number
 Theory*, Chapter VII, §13.
@@ -30,8 +32,8 @@ namespace NumberField.Chebotarev
 variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L]
   [Algebra K L] [IsGalois K L]
 
-/-- Over a prime with Frobenius class `[σ]`, a cyclic generator `σ` gives exactly one prime of
-its fixed field whose relative Frobenius in `L` is `σ`. -/
+/-- Over a prime with Frobenius class $`[\sigma]`, a cyclic generator {lean}`σ` gives exactly one
+prime of its fixed field whose relative Frobenius in {lean}`L` is {lean}`σ`. -/
 theorem fixedField_frobenius_fiber_card_of_generator (σ : L ≃ₐ[K] L)
     (hσ : Subgroup.zpowers σ = ⊤) (p : HeightOneSpectrum (𝓞 K))
     (hp : p ∈ frobeniusPrimeSet K L (ConjClasses.mk σ)) :

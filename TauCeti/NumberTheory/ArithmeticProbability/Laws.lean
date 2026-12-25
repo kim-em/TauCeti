@@ -10,54 +10,63 @@ public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 public import Mathlib.Probability.CDF
 public import TauCeti.NumberTheory.ArithmeticProbability.RepeatedFactors
 import TauCeti.MeasureTheory.Function.TendstoInDistribution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Laws of arithmetic observations and the passage from `ω` to `Ω`
+# Laws of arithmetic observations and the passage from $`\omega` to $`\Omega`
 
-For `m : ℕ` put `N = m + 1` and let `μ_N = empiricalMeasure (· + 1) m` be the uniform probability
-measure on `{1, ..., N}`. An arithmetic observation `f : ℕ → ℝ` has the law `μ_N.map f`, a
-probability measure on `ℝ`. Its masses, its cumulative distribution function and its
-characteristic function are finite averages over the sample `1, ..., N`, counted with
-multiplicity: the mass of a measurable set `B` is `#{k < N | f (k + 1) ∈ B} / N`, the cumulative
-distribution function at `x` is `#{k < N | f (k + 1) ≤ x} / N`, and the characteristic function at
-`t` is `(1 / N) ∑_{k < N} exp (i t f (k + 1))`. These are the sample `f (1), ..., f (N)` cases of
+For $`m : \mathbb{N}` put $`N = m + 1` and let
+$`\mu_N = \operatorname{empiricalMeasure}(\cdot + 1, m)` be the uniform probability measure on
+$`\{1, \ldots, N\}`. An arithmetic observation $`f : \mathbb{N} \to \mathbb{R}` has the law the
+pushforward of $`\mu_N` along $`f` ({name}`MeasureTheory.Measure.map`), a probability measure on
+$`\mathbb{R}`. Its masses, its cumulative distribution function and its characteristic function are
+finite averages over the sample $`1, \ldots, N`, counted with multiplicity: the mass of a measurable
+set $`B` is $`\#\{k < N \mid f(k + 1) \in B\} / N`, the cumulative distribution function at $`x` is
+$`\#\{k < N \mid f(k + 1) \le x\} / N`, and the characteristic function at $`t` is
+$`(1 / N) \sum_{k < N} \exp (i t f (k + 1))`. These are the sample $`f(1), \ldots, f(N)` cases of
 the formulas for empirical measures of arbitrary sequences in
-`TauCeti.Probability.Process.EmpiricalMeasure`. Limit laws of probabilistic number theory, such as
-the Erdős–Kac theorem, are statements about the weak convergence of these laws.
+{module}`TauCeti.Probability.Process.EmpiricalMeasure`. Limit laws of probabilistic number theory,
+such as the Erdős–Kac theorem, are statements about the weak convergence of these laws.
 
-The second half compares the number of distinct prime factors `ω` with the number `Ω` of prime
-factors counted with multiplicity. Their difference `D = Ω - ω` is nonnegative with mean at most
-`1 - 1 / N` under `μ_N`. With a common center `b` and scale `s ≥ 0`, the observations
-`X = (ω - b) / s` and `Y = (Ω - b) / s` differ by `D / s`, so for every `L`-Lipschitz `g` the
-expectations of `g ∘ X` and `g ∘ Y` differ by at most `L (1 - 1 / N) / s`. When the scale tends to
-infinity, the mean of `|D / s|` and the frequency of `ε ≤ |D / s|` both tend to `0`, and
-`(ω - b_m) / s_m` converges in distribution to a limit if and only if `(Ω - b_m) / s_m` does. The
-limit law is arbitrary; in particular it may have atoms. This is how a central limit theorem for
-`ω`, such as the Erdős–Kac theorem, passes to `Ω`.
+The second half compares the number of distinct prime factors $`\omega` with the number $`\Omega` of
+prime factors counted with multiplicity. Their difference $`D = \Omega - \omega` is nonnegative with
+mean at most $`1 - 1 / N` under $`\mu_N`. With a common center $`b` and scale $`s \ge 0`, the
+observations $`X = (\omega - b) / s` and $`Y = (\Omega - b) / s` differ by $`D / s`, so for every
+$`L`-Lipschitz $`g` the expectations of $`g \circ X` and $`g \circ Y` differ by at most
+$`L(1 - 1 / N) / s`. When the scale tends to infinity, the mean of $`|D / s|` and the frequency of
+$`\varepsilon \le |D / s|` both tend to $`0`, and $`(\omega - b_m) / s_m` converges in distribution
+to a limit if and only if $`(\Omega - b_m) / s_m` does. The limit law is arbitrary; in particular it
+may have atoms. This is how a central limit theorem for $`\omega`, such as the Erdős–Kac theorem,
+passes to $`\Omega`.
 
 ## Main statements
 
-All names are in the namespace `TauCeti.Probability`.
+All names are in the namespace TauCeti.Probability.
 
-* `empiricalMeasure_add_one_map_real_apply`: the mass of a measurable set under the law of an
-  arithmetic observation is a frequency count.
-* `cdf_empiricalMeasure_add_one_map`: the cumulative distribution function of the law of an
-  arithmetic observation.
-* `charFun_empiricalMeasure_add_one_map`: the characteristic function of the law of an arithmetic
-  observation is a finite average of exponentials.
-* `abs_integral_comp_cardFactors_sub_integral_comp_cardDistinctFactors_le`: the Lipschitz
-  comparison of the `ω` and `Ω` observations.
-* `tendsto_integral_empiricalMeasure_add_one_abs_cardFactors_sub_cardDistinctFactors_div` and
-  `tendsto_empiricalMeasure_add_one_real_le_abs_cardFactors_sub_cardDistinctFactors_div`:
-  the normalized excess `(Ω - ω) / s_m` tends to `0` in mean and in frequency.
-* `tendstoInDistribution_cardDistinctFactors_sub_div_iff`: `(ω - b_m) / s_m` converges in
-  distribution if and only if `(Ω - b_m) / s_m` does, to the same limit.
+* {forward (full := TauCeti.Probability.empiricalMeasure_add_one_map_real_apply)}`empiricalMeasure_add_one_map_real_apply`:
+  the mass of a measurable set under the law of an arithmetic observation is a frequency count.
+* {forward (full := TauCeti.Probability.cdf_empiricalMeasure_add_one_map)}`cdf_empiricalMeasure_add_one_map`:
+  the cumulative distribution function of the law of an arithmetic observation.
+* {forward (full := TauCeti.Probability.charFun_empiricalMeasure_add_one_map)}`charFun_empiricalMeasure_add_one_map`:
+  the characteristic function of the law of an arithmetic observation is a finite average of
+  exponentials.
+* {forward (full := TauCeti.Probability.abs_integral_comp_cardFactors_sub_integral_comp_cardDistinctFactors_le)}`abs_integral_comp_cardFactors_sub_integral_comp_cardDistinctFactors_le`:
+  the Lipschitz comparison of the $`\omega` and $`\Omega` observations.
+* {forward (full := TauCeti.Probability.tendsto_integral_empiricalMeasure_add_one_abs_cardFactors_sub_cardDistinctFactors_div)}`tendsto_integral_empiricalMeasure_add_one_abs_cardFactors_sub_cardDistinctFactors_div`
+  and
+  {forward (full := TauCeti.Probability.tendsto_empiricalMeasure_add_one_real_le_abs_cardFactors_sub_cardDistinctFactors_div)}`tendsto_empiricalMeasure_add_one_real_le_abs_cardFactors_sub_cardDistinctFactors_div`:
+  the normalized excess $`(\Omega - \omega) / s_m` tends to $`0` in mean and in frequency.
+* {forward (full := TauCeti.Probability.tendstoInDistribution_cardDistinctFactors_sub_div_iff)}`tendstoInDistribution_cardDistinctFactors_sub_div_iff`:
+  $`(\omega - b_m) / s_m` converges in distribution if and only if $`(\Omega - b_m) / s_m` does, to
+  the same limit.
 
 ## References
 
-* T. Tao, *254A, Notes 1: Elementary multiplicative number theory*, web exposition,
+* T. Tao, _254A, Notes 1: Elementary multiplicative number theory_, web exposition,
   23 November 2014, Section 4.
-* T. Tao, *254A, Notes 2: The central limit theorem*, web exposition, 5 January 2010,
+* T. Tao, _254A, Notes 2: The central limit theorem_, web exposition, 5 January 2010,
   Sections 1 and 2.
 -/
 
@@ -74,9 +83,9 @@ namespace Probability
 
 /-! ### Laws of arithmetic observations -/
 
-/-- Under the law of an arithmetic observation `f` on the uniform sample `{1, ..., N}`, the mass
-of a measurable set `B` is the proportion `#{k < N | f (k + 1) ∈ B} / N` of sample points that `f`
-sends into `B`, counted with multiplicity. -/
+/-- Under the law of an arithmetic observation {lean}`f` on the uniform sample $`\{1, \ldots, N\}`,
+the mass of a measurable set {lean}`B` is the proportion $`\#\{k < N \mid f(k + 1) \in B\} / N` of
+sample points that {lean}`f` sends into {lean}`B`, counted with multiplicity. -/
 theorem empiricalMeasure_add_one_map_real_apply {β : Type*} [MeasurableSpace β] (m : ℕ)
     (f : ℕ → β) {B : Set β} [DecidablePred (· ∈ B)] (hB : MeasurableSet B) :
     ((empiricalMeasure (· + 1) m : Measure ℕ).map f).real B =
@@ -84,28 +93,30 @@ theorem empiricalMeasure_add_one_map_real_apply {β : Type*} [MeasurableSpace β
   rw [← ProbabilityMeasure.toMeasure_map, map_empiricalMeasure (measurable_of_countable f)]
   exact empiricalMeasure_real_apply_eq_card_filter hB
 
-/-- The cumulative distribution function of the law of an arithmetic observation `f` on the
-uniform sample `{1, ..., N}` at `x` is the proportion `#{k < N | f (k + 1) ≤ x} / N`. -/
+/-- The cumulative distribution function of the law of an arithmetic observation {lean}`f` on the
+uniform sample $`\{1, \ldots, N\}` at {lean}`x` is the proportion
+$`\#\{k < N \mid f(k + 1) \le x\} / N`. -/
 theorem cdf_empiricalMeasure_add_one_map (m : ℕ) (f : ℕ → ℝ) (x : ℝ) :
     cdf ((empiricalMeasure (· + 1) m : Measure ℕ).map f) x =
       #{k ∈ range (m + 1) | f (k + 1) ≤ x} / (m + 1 : ℝ) := by
   rw [cdf_eq_real, empiricalMeasure_add_one_map_real_apply m f measurableSet_Iic]
   simp only [Set.mem_Iic]
 
-/-- The characteristic function of the law of an arithmetic observation `f` on the uniform sample
-`{1, ..., N}` at `t` is the average `(1 / N) ∑_{k < N} exp (i t f (k + 1))`. -/
+/-- The characteristic function of the law of an arithmetic observation {lean}`f` on the uniform
+sample $`\{1, \ldots, N\}` at {lean}`t` is the average $`(1 / N) \sum_{k < N} \exp (i t f (k + 1))`.
+-/
 theorem charFun_empiricalMeasure_add_one_map (m : ℕ) (f : ℕ → ℝ) (t : ℝ) :
     charFun ((empiricalMeasure (· + 1) m : Measure ℕ).map f) t =
       (∑ k ∈ range (m + 1), cexp (t * f (k + 1) * I)) / (m + 1 : ℂ) := by
   rw [← ProbabilityMeasure.toMeasure_map, map_empiricalMeasure (measurable_of_countable f)]
   exact charFun_empiricalMeasure _ m t
 
-/-! ### From `ω` to `Ω` -/
+/-! ### From $`\omega` to $`\Omega` -/
 
-/-- **Lipschitz comparison of `ω` and `Ω`.** With a common center `b`, a scale `s ≥ 0` and an
-`L`-Lipschitz function `g`, under the uniform probability measure on `{1, ..., N}` the
-expectations of `g ((Ω n - b) / s)` and `g ((ω n - b) / s)` differ by at most
-`L (1 - 1 / N) / s`. -/
+/-- *Lipschitz comparison of $`\omega` and $`\Omega`.* With a common center {lean}`b`, a scale
+$`s \ge 0` and an {lean}`L`-Lipschitz function {lean}`g`, under the uniform probability measure on
+$`\{1, \ldots, N\}` the expectations of $`g ((\Omega n - b) / s)` and $`g ((\omega n - b) / s)`
+differ by at most $`L(1 - 1 / N) / s`. -/
 theorem abs_integral_comp_cardFactors_sub_integral_comp_cardDistinctFactors_le (m : ℕ) (b : ℝ)
     {s : ℝ} (hs : 0 ≤ s) {g : ℝ → ℝ} {L : ℝ≥0} (hg : LipschitzWith L g) :
     |∫ n, g (((Ω n : ℝ) - b) / s) ∂(empiricalMeasure (· + 1) m : Measure ℕ) -
@@ -126,15 +137,15 @@ theorem abs_integral_comp_cardFactors_sub_integral_comp_cardDistinctFactors_le (
         (integral_empiricalMeasure_add_one_abs_cardFactors_sub_cardDistinctFactors_div_le m hs)
         L.coe_nonneg
 
-/-- The bound `(1 - 1 / N) / s` of the normalized repeated-factor mean is at most `1 / s`. -/
+/-- The bound $`(1 - 1 / N) / s` of the normalized repeated-factor mean is at most $`1 / s`. -/
 private lemma one_sub_inv_div_le_inv (m : ℕ) {s : ℝ} (hs : 0 < s) :
     (1 - (m + 1 : ℝ)⁻¹) / s ≤ s⁻¹ := by
   rw [div_eq_mul_inv]
   exact mul_le_of_le_one_left (inv_nonneg.2 hs.le) (sub_le_self _ (by positivity))
 
-/-- For a scale `s_m` tending to infinity, the mean of `|(Ω n - ω n) / s_m|` under the uniform
-probability measure on `{1, ..., m + 1}` tends to `0`. Finitely many nonpositive scales are
-allowed. -/
+/-- For a scale $`s_m` tending to infinity, the mean of $`|(\Omega n - \omega n) / s_m|` under the
+uniform probability measure on $`\{1, \ldots, m + 1\}` tends to $`0`. Finitely many nonpositive
+scales are allowed. -/
 theorem tendsto_integral_empiricalMeasure_add_one_abs_cardFactors_sub_cardDistinctFactors_div
     {s : ℕ → ℝ} (hs : Tendsto s atTop atTop) :
     Tendsto (fun m => ∫ n, |((Ω n : ℝ) - ω n) / s m| ∂(empiricalMeasure (· + 1) m : Measure ℕ))
@@ -145,8 +156,9 @@ theorem tendsto_integral_empiricalMeasure_add_one_abs_cardFactors_sub_cardDistin
   exact (integral_empiricalMeasure_add_one_abs_cardFactors_sub_cardDistinctFactors_div_le m
     hm.le).trans (one_sub_inv_div_le_inv m hm)
 
-/-- For a scale `s_m` tending to infinity and `ε > 0`, the frequency of `ε ≤ |(Ω n - ω n) / s_m|`
-under the uniform probability measure on `{1, ..., m + 1}` tends to `0`. -/
+/-- For a scale $`s_m` tending to infinity and $`\varepsilon > 0`, the frequency of
+$`\varepsilon \le |(\Omega n - \omega n) / s_m|` under the uniform probability measure on
+$`\{1, \ldots, m + 1\}` tends to $`0`. -/
 theorem tendsto_empiricalMeasure_add_one_real_le_abs_cardFactors_sub_cardDistinctFactors_div
     {s : ℕ → ℝ} (hs : Tendsto s atTop atTop) {ε : ℝ} (hε : 0 < ε) :
     Tendsto (fun m => (empiricalMeasure (· + 1) m : Measure ℕ).real
@@ -159,8 +171,9 @@ theorem tendsto_empiricalMeasure_add_one_real_le_abs_cardFactors_sub_cardDistinc
   exact mul_meas_ge_le_integral_of_nonneg (.of_forall fun _ => abs_nonneg _)
     (integrable_empiricalMeasure _) ε
 
-/-- For a scale `s_m` tending to infinity and a Lipschitz test function `F`, the expectations of
-`F` under the laws of `(ω - b_m) / s_m` and `(Ω - b_m) / s_m` on `{1, ..., m + 1}` become close. -/
+/-- For a scale $`s_m` tending to infinity and a Lipschitz test function {lean}`F`, the expectations
+of {lean}`F` under the laws of $`(\omega - b_m) / s_m` and $`(\Omega - b_m) / s_m` on
+$`\{1, \ldots, m + 1\}` become close. -/
 private lemma tendsto_dist_integral_map_cardDistinctFactors_cardFactors {b s : ℕ → ℝ}
     (hs : Tendsto s atTop atTop) {F : ℝ → ℝ} {L : ℝ≥0} (hF : LipschitzWith L F) :
     Tendsto (fun m =>
@@ -179,10 +192,10 @@ private lemma tendsto_dist_integral_map_cardDistinctFactors_cardFactors {b s : �
   refine (abs_integral_comp_cardFactors_sub_integral_comp_cardDistinctFactors_le m (b m) hm.le
     hF).trans (mul_le_mul_of_nonneg_left (one_sub_inv_div_le_inv m hm) L.coe_nonneg)
 
-/-- **From `ω` to `Ω` in distribution.** For arbitrary centers `b_m` and a scale `s_m` tending to
-infinity, under the uniform probability measures on `{1, ..., m + 1}` the observations
-`(ω n - b_m) / s_m` converge in distribution to `Z` if and only if the observations
-`(Ω n - b_m) / s_m` do. The law of `Z` is arbitrary; it may have atoms. -/
+/-- *From $`\omega` to $`\Omega` in distribution.* For arbitrary centers $`b_m` and a scale $`s_m`
+tending to infinity, under the uniform probability measures on $`\{1, \ldots, m + 1\}` the
+observations $`(\omega n - b_m) / s_m` converge in distribution to {lean}`Z` if and only if the
+observations $`(\Omega n - b_m) / s_m` do. The law of {lean}`Z` is arbitrary; it may have atoms. -/
 theorem tendstoInDistribution_cardDistinctFactors_sub_div_iff {γ : Type*} [MeasurableSpace γ]
     {ν : Measure γ} [IsProbabilityMeasure ν] {Z : γ → ℝ} (b : ℕ → ℝ) {s : ℕ → ℝ}
     (hs : Tendsto s atTop atTop) :

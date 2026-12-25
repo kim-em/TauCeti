@@ -10,16 +10,18 @@ import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # The orientation witness at discriminant twelve
 
-The forms `x² - 3y²` and `-x² + 3y²` have the same raw ideal in `ℤ[√3]`, while the
-orientation correction separates their narrow classes. The obstruction is elementary:
-`m² - 3n²` cannot equal `-1` modulo three, so every order unit has norm one.
+The forms $`x^2 - 3y^2` and $`-x^2 + 3y^2` have the same raw ideal in $`\mathbb{Z}[\sqrt{3}]`, while
+the orientation correction separates their narrow classes. The obstruction is elementary:
+$`m^2 - 3n^2` cannot equal $`-1` modulo three, so every order unit has norm one.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7, Theorem 7.7 and the narrow analogue.
+* D. A. Cox, _Primes of the Form x² + ny²_, §7, Theorem 7.7 and the narrow analogue.
 -/
 
 public section
@@ -86,41 +88,41 @@ theorem norm_discrimTwelve_order_unit
     rcases hm with hm | hm | hm <;>
       norm_num [Int.sub_emod, Int.mul_emod, pow_two, hm] at hmod
 
-/-- The primitive form `x² - 3y²`, of discriminant twelve. -/
+/-- The primitive form $`x^2 - 3y^2`, of discriminant twelve. -/
 def discrimTwelvePositiveLeading : primitiveForms 12 :=
   ⟨⟨1, 0, -3⟩, (mem_primitiveForms 12 _).mpr
     ⟨by norm_num [discrim_def, discrim], by norm_num [isPrimitive_iff, content_def]⟩⟩
 
-/-- The primitive form `-x² + 3y²`, of discriminant twelve. -/
+/-- The primitive form $`-x^2 + 3y^2`, of discriminant twelve. -/
 def discrimTwelveNegativeLeading : primitiveForms 12 :=
   ⟨⟨-1, 0, 3⟩, (mem_primitiveForms 12 _).mpr
     ⟨by norm_num [discrim_def, discrim], by norm_num [isPrimitive_iff, content_def]⟩⟩
 
-/-- The positive discriminant-twelve form has coefficients `(1,0,-3)`. -/
+/-- The positive discriminant-twelve form has coefficients $`(1,0,-3)`. -/
 @[simp] theorem coe_discrimTwelvePositiveLeading :
     discrimTwelvePositiveLeading.val = (⟨1, 0, -3⟩ : BinaryQuadraticForm ℤ) := by
   rfl
 
-/-- The negative discriminant-twelve form has coefficients `(-1,0,3)`. -/
+/-- The negative discriminant-twelve form has coefficients $`(-1,0,3)`. -/
 @[simp] theorem coe_discrimTwelveNegativeLeading :
     discrimTwelveNegativeLeading.val = (⟨-1, 0, 3⟩ : BinaryQuadraticForm ℤ) := by
   rfl
 
-/-- The raw ideal of `x² - 3y²` is the unit ideal of the discriminant-twelve order. -/
+/-- The raw ideal of $`x^2 - 3y^2` is the unit ideal of the discriminant-twelve order. -/
 theorem invertibleFractionalIdeal_discrimTwelvePositiveLeading_eq_one :
     discrimTwelvePositiveLeading.val.invertibleFractionalIdeal 12
       ((mem_primitiveForms 12 _).mp discrimTwelvePositiveLeading.property).1
       ((mem_primitiveForms 12 _).mp discrimTwelvePositiveLeading.property).2 = 1 :=
   invertibleFractionalIdeal_eq_one_of_isUnit_a _ _ _ _ (by simp)
 
-/-- The raw ideal of `-x² + 3y²` is the same unit ideal. -/
+/-- The raw ideal of $`-x^2 + 3y^2` is the same unit ideal. -/
 theorem invertibleFractionalIdeal_discrimTwelveNegativeLeading_eq_one :
     discrimTwelveNegativeLeading.val.invertibleFractionalIdeal 12
       ((mem_primitiveForms 12 _).mp discrimTwelveNegativeLeading.property).1
       ((mem_primitiveForms 12 _).mp discrimTwelveNegativeLeading.property).2 = 1 :=
   invertibleFractionalIdeal_eq_one_of_isUnit_a _ _ _ _ (by simp)
 
-/-- The oriented narrow class of `x² - 3y²` is trivial. -/
+/-- The oriented narrow class of $`x^2 - 3y^2` is trivial. -/
 theorem narrowPicClass_discrimTwelvePositiveLeading :
     discrimTwelvePositiveLeading.val.narrowPicClass 12
       ((mem_primitiveForms 12 _).mp discrimTwelvePositiveLeading.property).1
@@ -128,7 +130,7 @@ theorem narrowPicClass_discrimTwelvePositiveLeading :
   rw [narrowPicClass_def, orientedInvertibleFractionalIdeal_of_a_pos _ _ _ _ (by simp),
     invertibleFractionalIdeal_discrimTwelvePositiveLeading_eq_one, map_one]
 
-/-- The sign correction makes the narrow class of `-x² + 3y²` nontrivial. -/
+/-- The sign correction makes the narrow class of $`-x^2 + 3y^2` nontrivial. -/
 theorem narrowPicClass_discrimTwelveNegativeLeading_ne_one :
     discrimTwelveNegativeLeading.val.narrowPicClass 12
       ((mem_primitiveForms 12 _).mp discrimTwelveNegativeLeading.property).1

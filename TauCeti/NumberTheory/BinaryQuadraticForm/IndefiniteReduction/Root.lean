@@ -9,70 +9,89 @@ public import Mathlib.NumberTheory.Real.Irrational
 public import TauCeti.NumberTheory.BinaryQuadraticForm.IndefiniteReduction.Basic
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real roots of indefinite binary quadratic forms
 
-For an integral binary quadratic form `f = a x² + b x y + c y²` of discriminant `D = b² - 4 a c`,
-we define the real root expressions `ω₁(f) = (-b + √D) / (2 a)` (`firstRoot`) and
-`ω₂(f) = (-b - √D) / (2 a)` (`secondRoot`) unconditionally (using Lean's real square root and
-division-by-zero conventions). When `D ≥ 0` and `a ≠ 0`, these are the real roots of the
-inhomogeneous quadratic polynomial `a t² + b t + c` (`eval_firstRoot`, `eval_secondRoot`), and they
-are distinct when `D > 0`.
+For an integral binary quadratic form $`f = a x^2 + b x y + c y^2` of discriminant
+$`D = b^2 - 4 a c`, we define the real root expressions $`\omega_1(f) = (-b + \sqrt{D}) / (2 a)`
+({forward (full := TauCeti.BinaryQuadraticForm.firstRoot)}`firstRoot`) and
+$`\omega_2(f) = (-b - \sqrt{D}) / (2 a)`
+({forward (full := TauCeti.BinaryQuadraticForm.secondRoot)}`secondRoot`) unconditionally (using
+Lean's real square root and division-by-zero conventions). When $`D \ge 0` and $`a \ne 0`, these are
+the real roots of the inhomogeneous quadratic polynomial $`a t^2 + b t + c`
+({forward (full := TauCeti.BinaryQuadraticForm.eval_firstRoot)}`eval_firstRoot`,
+{forward (full := TauCeti.BinaryQuadraticForm.eval_secondRoot)}`eval_secondRoot`), and they are
+distinct when $`D > 0`.
 
-When `D ≥ 0` is not a square (which forces `a ≠ 0`, and likewise `(γ • f).a ≠ 0` for every
-`γ ∈ SL(2, ℤ)`), `√D` is irrational, so `ω₁(f)` and `ω₂(f)` are irrational
-(`irrational_firstRoot`, `irrational_secondRoot`) and `ω₁(f)` uniquely determines all three
-coefficients `(a, b, c)` among forms of discriminant `D` (`firstRoot_injOn`): the `√D`-component
-`1 / (2 a)` fixes `a`, the rational part `-b / (2 a)` fixes `b`, and the discriminant fixes `c`.
-Unlike positive definite forms, whose leading coefficient has a fixed sign, an indefinite form of
-nonnegative nonsquare discriminant alternates the sign of `a` along a proper equivalence class or a
-cycle of Gauss reduced forms, so both roots are real and neither lies in a half-plane. Nonetheless,
-for nonnegative nonsquare `D`, every Möbius denominator `r ωᵢ(f) + s` is nonzero and, because
-changes of variables in `SL(2, ℤ)` have determinant `+1` rather than `-1`, the Möbius
-transformation `t ↦ (p t + q) / (r t + s)` of `γ = !![p, q; r, s] ∈ SL(2, ℤ)` carries `ω₁(f)` to
-`ω₁(γ • f)` and `ω₂(f)` to `ω₂(γ • f)` regardless of the signs of `a` and `(γ • f).a`
-(`firstRoot_smul`, `secondRoot_smul`).
+When $`D \ge 0` is not a square (which forces $`a \ne 0`, and likewise the leading coefficient of
+$`\gamma \cdot f` is nonzero for every $`\gamma \in \operatorname{SL}(2, \mathbb{Z})`), $`\sqrt{D}`
+is irrational, so $`\omega_1(f)` and $`\omega_2(f)` are irrational
+({forward (full := TauCeti.BinaryQuadraticForm.irrational_firstRoot)}`irrational_firstRoot`,
+{forward (full := TauCeti.BinaryQuadraticForm.irrational_secondRoot)}`irrational_secondRoot`) and
+$`\omega_1(f)` uniquely determines all three coefficients $`(a, b, c)` among forms of discriminant
+$`D` ({forward (full := TauCeti.BinaryQuadraticForm.firstRoot_injOn)}`firstRoot_injOn`): the
+$`\sqrt{D}`-component $`1 / (2 a)` fixes $`a`, the rational part $`-b / (2 a)` fixes $`b`, and the
+discriminant fixes $`c`. Unlike positive definite forms, whose leading coefficient has a fixed sign,
+an indefinite form of nonnegative nonsquare discriminant alternates the sign of $`a` along a proper
+equivalence class or a cycle of Gauss reduced forms, so both roots are real and neither lies in a
+half-plane. Nonetheless, for nonnegative nonsquare $`D`, every Möbius denominator
+$`r \omega_i(f) + s` is nonzero and, because changes of variables in
+$`\operatorname{SL}(2, \mathbb{Z})` have determinant $`+1` rather than $`-1`, the Möbius
+transformation $`t \mapsto (p t + q) / (r t + s)` of
+$`\gamma = \begin{pmatrix} p & q \\ r & s \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})`
+carries $`\omega_1(f)` to $`\omega_1(\gamma \cdot f)` and $`\omega_2(f)` to
+$`\omega_2(\gamma \cdot f)` regardless of the signs of $`a` and the leading coefficient of
+$`\gamma \cdot f` ({forward (full := TauCeti.BinaryQuadraticForm.firstRoot_smul)}`firstRoot_smul`,
+{forward (full := TauCeti.BinaryQuadraticForm.secondRoot_smul)}`secondRoot_smul`).
 
-In terms of the two root expressions, Gauss reducedness of `f` is unconditionally equivalent to the
-classical root separation condition (`isGaussReduced_iff_roots`):
-`ω₁(f) * ω₂(f) < 0`, `|ω₁(f)| < 1`, and `1 < |ω₂(f)|` (both sides are false when `a = 0` or
-`D ≤ 0`). For a nonnegative nonsquare discriminant `D`, one reduction step `f ↦ f.reductionStep`
-satisfies `ω₁(f) ω₁(f.reductionStep) = -q ω₁(f) - 1` (equivalently
-`ω₁(f.reductionStep) = -q - 1 / ω₁(f)`, since `ω₁(f)` is irrational and hence nonzero) with
-`q = (⌊√D⌋ + b) / (2 c)` (`firstRoot_mul_firstRoot_reductionStep`).
+In terms of the two root expressions, Gauss reducedness of $`f` is unconditionally equivalent to the
+classical root separation condition
+({forward (full := TauCeti.BinaryQuadraticForm.isGaussReduced_iff_roots)}`isGaussReduced_iff_roots`):
+$`\omega_1(f) \cdot \omega_2(f) < 0`, $`|\omega_1(f)| < 1`, and $`1 < |\omega_2(f)|` (both sides are
+false when $`a = 0` or $`D \le 0`). For a nonnegative nonsquare discriminant $`D`, one reduction
+step $`f \mapsto \operatorname{reductionStep}(f)` satisfies
+$`\omega_1(f)\,\omega_1(\operatorname{reductionStep}(f)) = -q\,\omega_1(f) - 1` (equivalently
+$`\omega_1(\operatorname{reductionStep}(f)) = -q - 1 / \omega_1(f)`, since $`\omega_1(f)` is
+irrational and hence nonzero) with $`q = (\lfloor\sqrt{D}\rfloor + b) / (2 c)`
+({forward (full := TauCeti.BinaryQuadraticForm.firstRoot_mul_firstRoot_reductionStep)}`firstRoot_mul_firstRoot_reductionStep`).
 
 ## Main definitions
 
-* `TauCeti.BinaryQuadraticForm.firstRoot`: the real root expression `(-b + √D) / (2 a)` (a genuine
-  root of `a t² + b t + c` when `D ≥ 0` and `a ≠ 0`).
-* `TauCeti.BinaryQuadraticForm.secondRoot`: the real root expression `(-b - √D) / (2 a)` (a genuine
-  root of `a t² + b t + c` when `D ≥ 0` and `a ≠ 0`).
+* {forward}`TauCeti.BinaryQuadraticForm.firstRoot`: the real root expression
+  $`(-b + \sqrt{D}) / (2 a)` (a genuine root of $`a t^2 + b t + c` when $`D \ge 0` and $`a \ne 0`).
+* {forward}`TauCeti.BinaryQuadraticForm.secondRoot`: the real root expression
+  $`(-b - \sqrt{D}) / (2 a)` (a genuine root of $`a t^2 + b t + c` when $`D \ge 0` and $`a \ne 0`).
 
 ## Main results
 
-* `TauCeti.BinaryQuadraticForm.isGaussReduced_iff_roots`: `f` is Gauss reduced if and only if
-  `f.firstRoot * f.secondRoot < 0`, `|f.firstRoot| < 1`, and `1 < |f.secondRoot|`.
-* `TauCeti.BinaryQuadraticForm.irrational_firstRoot` and
-  `TauCeti.BinaryQuadraticForm.irrational_secondRoot`: for a nonnegative nonsquare discriminant,
-  both roots are irrational.
-* `TauCeti.BinaryQuadraticForm.firstRoot_injOn`: for a nonnegative nonsquare discriminant `D`, a
-  form of discriminant `D` is determined by its first root.
-* `TauCeti.BinaryQuadraticForm.firstRoot_smul` and `TauCeti.BinaryQuadraticForm.secondRoot_smul`:
-  for a nonnegative nonsquare discriminant, both roots transform by the Möbius action of
-  `SL(2, ℤ)`.
-* `TauCeti.BinaryQuadraticForm.denom_inv_mul_denom_firstRoot`: for a nonnegative nonsquare
+* {forward}`TauCeti.BinaryQuadraticForm.isGaussReduced_iff_roots`: $`f` is Gauss reduced if and only
+  if $`\operatorname{firstRoot}(f) \cdot \operatorname{secondRoot}(f) < 0`,
+  $`|\operatorname{firstRoot}(f)| < 1`, and $`1 < |\operatorname{secondRoot}(f)|`.
+* {forward}`TauCeti.BinaryQuadraticForm.irrational_firstRoot` and
+  {forward}`TauCeti.BinaryQuadraticForm.irrational_secondRoot`: for a nonnegative nonsquare
+  discriminant, both roots are irrational.
+* {forward}`TauCeti.BinaryQuadraticForm.firstRoot_injOn`: for a nonnegative nonsquare discriminant
+  $`D`, a form of discriminant $`D` is determined by its first root.
+* {forward}`TauCeti.BinaryQuadraticForm.firstRoot_smul` and
+  {forward}`TauCeti.BinaryQuadraticForm.secondRoot_smul`: for a nonnegative nonsquare discriminant,
+  both roots transform by the Möbius action of $`\operatorname{SL}(2, \mathbb{Z})`.
+* {forward}`TauCeti.BinaryQuadraticForm.denom_inv_mul_denom_firstRoot`: for a nonnegative nonsquare
   discriminant, the Möbius automorphy-factor identity
-  `((γ⁻¹ 1 0) ω₁(γ • f) + γ⁻¹ 1 1) ((γ 1 0) ω₁(f) + γ 1 1) = 1`.
-* `TauCeti.BinaryQuadraticForm.firstRoot_mul_firstRoot_reductionStep`: for a nonnegative nonsquare
-  discriminant, the continued-fraction relation `ω₁(f) ω₁(f.reductionStep) = -q ω₁(f) - 1`.
+  $`((\gamma^{-1} 1 0) \omega_1(\gamma \cdot f) + \gamma^{-1} 1 1) ((\gamma 1 0) \omega_1(f) + \gamma 1 1) = 1`.
+* {forward}`TauCeti.BinaryQuadraticForm.firstRoot_mul_firstRoot_reductionStep`: for a nonnegative
+  nonsquare discriminant, the continued-fraction relation
+  $`\omega_1(f)\,\omega_1(\operatorname{reductionStep}(f)) = -q\,\omega_1(f) - 1`.
 
 ## References
 
-* C. F. Gauss, *Disquisitiones Arithmeticae*, art. 183–193.
-* H. Cohen, *A Course in Computational Algebraic Number Theory*, Graduate Texts in Mathematics
+* C. F. Gauss, _Disquisitiones Arithmeticae_, art. 183–193.
+* H. Cohen, _A Course in Computational Algebraic Number Theory_, Graduate Texts in Mathematics
   138, Springer, 1993, §5.6.
-* J. Buchmann and U. Vollmer, *Binary Quadratic Forms: An Algorithmic Approach*, Springer, 2007,
+* J. Buchmann and U. Vollmer, _Binary Quadratic Forms: An Algorithmic Approach_, Springer, 2007,
   §6.1–6.3.
 -/
 
@@ -82,26 +101,26 @@ open scoped MatrixGroups
 
 namespace TauCeti.BinaryQuadraticForm
 
-/-- The **first root expression** `(-b + √D) / (2 a)` of an integral binary quadratic form
-`f = a x² + b x y + c y²` of discriminant `D = b² - 4 a c`, defined unconditionally using Lean's
-real square root and division-by-zero conventions; it is a genuine root of `a t² + b t + c = 0`
-when `D ≥ 0` and `a ≠ 0` (`eval_firstRoot`). -/
+/-- The *first root expression* $`(-b + \sqrt{D}) / (2 a)` of an integral binary quadratic form
+$`f = a x^2 + b x y + c y^2` of discriminant $`D = b^2 - 4 a c`, defined unconditionally using
+Lean's real square root and division-by-zero conventions; it is a genuine root of
+$`a t^2 + b t + c = 0` when $`D \ge 0` and $`a \ne 0` ({forward}`eval_firstRoot`). -/
 noncomputable def firstRoot (f : BinaryQuadraticForm ℤ) : ℝ :=
   (-(f.b : ℝ) + √(f.discrim : ℝ)) / (2 * f.a)
 
-/-- The **second root expression** `(-b - √D) / (2 a)` of an integral binary quadratic form
-`f = a x² + b x y + c y²` of discriminant `D = b² - 4 a c`, defined unconditionally using Lean's
-real square root and division-by-zero conventions; it is a genuine root of `a t² + b t + c = 0`
-when `D ≥ 0` and `a ≠ 0` (`eval_secondRoot`). -/
+/-- The *second root expression* $`(-b - \sqrt{D}) / (2 a)` of an integral binary quadratic form
+$`f = a x^2 + b x y + c y^2` of discriminant $`D = b^2 - 4 a c`, defined unconditionally using
+Lean's real square root and division-by-zero conventions; it is a genuine root of
+$`a t^2 + b t + c = 0` when $`D \ge 0` and $`a \ne 0` ({forward}`eval_secondRoot`). -/
 noncomputable def secondRoot (f : BinaryQuadraticForm ℤ) : ℝ :=
   (-(f.b : ℝ) - √(f.discrim : ℝ)) / (2 * f.a)
 
-/-- Definitional expansion of `firstRoot`. -/
+/-- Definitional expansion of {name}`firstRoot`. -/
 theorem firstRoot_def (f : BinaryQuadraticForm ℤ) :
     f.firstRoot = (-(f.b : ℝ) + √(f.discrim : ℝ)) / (2 * f.a) := by
   rfl
 
-/-- Definitional expansion of `secondRoot`. -/
+/-- Definitional expansion of {name}`secondRoot`. -/
 theorem secondRoot_def (f : BinaryQuadraticForm ℤ) :
     f.secondRoot = (-(f.b : ℝ) - √(f.discrim : ℝ)) / (2 * f.a) := by
   rfl
@@ -119,7 +138,7 @@ theorem secondRoot_def (f : BinaryQuadraticForm ℤ) :
     (-f).secondRoot = f.firstRoot := by
   rw [← firstRoot_neg, neg_neg]
 
-/-- Vieta's sum formula `ω₁(f) + ω₂(f) = -b / a`. -/
+/-- Vieta's sum formula $`\omega_1(f) + \omega_2(f) = -b / a`. -/
 theorem firstRoot_add_secondRoot (f : BinaryQuadraticForm ℤ) :
     f.firstRoot + f.secondRoot = -(f.b : ℝ) / f.a := by
   rw [firstRoot_def, secondRoot_def, ← add_div]
@@ -127,7 +146,7 @@ theorem firstRoot_add_secondRoot (f : BinaryQuadraticForm ℤ) :
     ring
   rw [h, mul_div_mul_left _ _ two_ne_zero]
 
-/-- The difference of the two roots is `√D / a`. -/
+/-- The difference of the two roots is $`\sqrt{D} / a`. -/
 theorem firstRoot_sub_secondRoot (f : BinaryQuadraticForm ℤ) :
     f.firstRoot - f.secondRoot = √(f.discrim : ℝ) / f.a := by
   rw [firstRoot_def, secondRoot_def, ← sub_div]
@@ -135,7 +154,7 @@ theorem firstRoot_sub_secondRoot (f : BinaryQuadraticForm ℤ) :
       2 * √(f.discrim : ℝ) := by ring
   rw [h, mul_div_mul_left _ _ two_ne_zero]
 
-/-- Vieta's product formula `ω₁(f) ω₂(f) = c / a` for nonnegative discriminant. -/
+/-- Vieta's product formula $`\omega_1(f) \omega_2(f) = c / a` for nonnegative discriminant. -/
 theorem firstRoot_mul_secondRoot {f : BinaryQuadraticForm ℤ} (hD : 0 ≤ f.discrim) :
     f.firstRoot * f.secondRoot = (f.c : ℝ) / f.a := by
   rcases eq_or_ne f.a 0 with ha | ha
@@ -148,8 +167,8 @@ theorem firstRoot_mul_secondRoot {f : BinaryQuadraticForm ℤ} (hD : 0 ≤ f.dis
   field_simp
   linarith
 
-/-- For nonnegative discriminant and nonzero leading coefficient, `firstRoot` is a root of
-`a t² + b t + c = 0`. -/
+/-- For nonnegative discriminant and nonzero leading coefficient, {name}`firstRoot` is a root of
+$`a t^2 + b t + c = 0`. -/
 theorem eval_firstRoot {f : BinaryQuadraticForm ℤ} (hD : 0 ≤ f.discrim) (ha : f.a ≠ 0) :
     (f.a : ℝ) * f.firstRoot ^ 2 + f.b * f.firstRoot + f.c = 0 := by
   have hd : _root_.discrim (f.a : ℝ) f.b f.c = √(f.discrim : ℝ) * √(f.discrim : ℝ) := by
@@ -158,8 +177,8 @@ theorem eval_firstRoot {f : BinaryQuadraticForm ℤ} (hD : 0 ≤ f.discrim) (ha 
   rw [sq, quadratic_eq_zero_iff (Int.cast_ne_zero.mpr ha) hd]
   exact Or.inl (firstRoot_def f)
 
-/-- For nonnegative discriminant and nonzero leading coefficient, `secondRoot` is a root of
-`a t² + b t + c = 0`. -/
+/-- For nonnegative discriminant and nonzero leading coefficient, {name}`secondRoot` is a root of
+$`a t^2 + b t + c = 0`. -/
 theorem eval_secondRoot {f : BinaryQuadraticForm ℤ} (hD : 0 ≤ f.discrim) (ha : f.a ≠ 0) :
     (f.a : ℝ) * f.secondRoot ^ 2 + f.b * f.secondRoot + f.c = 0 := by
   have hd : 0 ≤ (-f).discrim := by
@@ -172,8 +191,9 @@ theorem eval_secondRoot {f : BinaryQuadraticForm ℤ} (hD : 0 ≤ f.discrim) (ha
 
 /-! ### Root characterization of Gauss reduced forms -/
 
-/-- The two real root expressions have opposite signs if and only if `a * c < 0` (when
-`f.discrim ≤ 0`, both sides are false because `√(f.discrim : ℝ) = 0` and `b² - 4 a c ≤ 0`). -/
+/-- The two real root expressions have opposite signs if and only if $`a \cdot c < 0` (when
+{lean}`f.discrim ≤ 0`, both sides are false because {lean}`√(f.discrim : ℝ) = 0` and
+$`b^2 - 4 a c \le 0`). -/
 @[simp] theorem firstRoot_mul_secondRoot_lt_zero_iff {f : BinaryQuadraticForm ℤ} :
     f.firstRoot * f.secondRoot < 0 ↔ f.a * f.c < 0 := by
   rcases le_or_gt f.discrim 0 with hD | hD
@@ -195,10 +215,10 @@ theorem eval_secondRoot {f : BinaryQuadraticForm ℤ} (hD : 0 ≤ f.discrim) (ha
   · have h' : (f.a : ℝ) * f.c < 0 := by exact_mod_cast h
     nlinarith
 
-/-- **Root characterization of Gauss reduced forms**: an integral binary quadratic form `f` is
-Gauss reduced if and only if its two roots have opposite signs (`ω₁(f) ω₂(f) < 0`), `|ω₁(f)| < 1`,
-and `1 < |ω₂(f)|`. No sign or nonsquare assumption on `f` is required: when `a = 0` or `D ≤ 0`,
-both sides are false. -/
+/-- *Root characterization of Gauss reduced forms*: an integral binary quadratic form {lean}`f` is
+Gauss reduced if and only if its two roots have opposite signs ($`\omega_1(f) \omega_2(f) < 0`),
+$`|\omega_1(f)| < 1`, and $`1 < |\omega_2(f)|`. No sign or nonsquare assumption on {lean}`f` is
+required: when $`a = 0` or $`D \le 0`, both sides are false. -/
 theorem isGaussReduced_iff_roots {f : BinaryQuadraticForm ℤ} :
     f.IsGaussReduced ↔
       f.firstRoot * f.secondRoot < 0 ∧ |f.firstRoot| < 1 ∧ 1 < |f.secondRoot| := by
@@ -243,7 +263,8 @@ theorem isGaussReduced_iff_roots {f : BinaryQuadraticForm ℤ} :
 
 /-! ### Irrationality and injectivity for nonsquare discriminant -/
 
-/-- For a form `f` of nonnegative nonsquare discriminant, `f.firstRoot` is irrational. -/
+/-- For a form {lean}`f` of nonnegative nonsquare discriminant, {lean}`f.firstRoot` is irrational.
+-/
 theorem irrational_firstRoot {f : BinaryQuadraticForm ℤ} (hpos : 0 ≤ f.discrim)
     (hD : ¬ IsSquare f.discrim) : Irrational f.firstRoot := by
   have h2a : (2 * f.a : ℤ) ≠ 0 := mul_ne_zero two_ne_zero (a_ne_zero_of_not_isSquare_discrim hD)
@@ -252,15 +273,16 @@ theorem irrational_firstRoot {f : BinaryQuadraticForm ℤ} (hpos : 0 ≤ f.discr
   rw [hrew]
   exact (((irrational_sqrt_intCast_iff_of_nonneg hpos).mpr hD).intCast_add (-f.b)).div_intCast h2a
 
-/-- For a form `f` of nonnegative nonsquare discriminant, `f.secondRoot` is irrational. -/
+/-- For a form {lean}`f` of nonnegative nonsquare discriminant, {lean}`f.secondRoot` is irrational.
+-/
 theorem irrational_secondRoot {f : BinaryQuadraticForm ℤ} (hpos : 0 ≤ f.discrim)
     (hD : ¬ IsSquare f.discrim) : Irrational f.secondRoot := by
   have hd : (-f).discrim = f.discrim := by simp [discrim_def, _root_.discrim]
   rw [← firstRoot_neg]
   exact irrational_firstRoot (hd.symm ▸ hpos) (hd.symm ▸ hD)
 
-/-- For a form `f` of nonnegative nonsquare discriminant, `1` and `f.firstRoot` are `ℤ`-linearly
-independent in `ℝ`. -/
+/-- For a form {lean}`f` of nonnegative nonsquare discriminant, $`1` and {lean}`f.firstRoot` are
+$`\mathbb{Z}`-linearly independent in $`\mathbb{R}`. -/
 @[simp] theorem intCast_mul_firstRoot_add_intCast_eq_zero_iff {f : BinaryQuadraticForm ℤ}
     (hpos : 0 ≤ f.discrim) (hD : ¬ IsSquare f.discrim) (r s : ℤ) :
     (r : ℝ) * f.firstRoot + s = 0 ↔ r = 0 ∧ s = 0 := by
@@ -270,8 +292,8 @@ independent in `ℝ`. -/
   have hs' : (r : ℝ) * f.firstRoot = ((-s : ℤ) : ℝ) := by push_cast; linarith
   exact absurd hs' (((irrational_firstRoot hpos hD).intCast_mul hr).ne_int (-s))
 
-/-- For a form `f` of nonnegative nonsquare discriminant, `|r * f.firstRoot + s| = 1` with
-`r, s : ℤ` holds only when `r = 0` and `s = ±1`. -/
+/-- For a form {lean}`f` of nonnegative nonsquare discriminant, {lean}`|r * f.firstRoot + s| = 1`
+with $`r, s : \mathbb{Z}` holds only when $`r = 0` and $`s = \pm1`. -/
 theorem abs_intCast_mul_firstRoot_add_intCast_eq_one_iff {f : BinaryQuadraticForm ℤ}
     (hpos : 0 ≤ f.discrim) (hD : ¬ IsSquare f.discrim) (r s : ℤ) :
     |(r : ℝ) * f.firstRoot + s| = 1 ↔ r = 0 ∧ (s = 1 ∨ s = -1) := by
@@ -285,9 +307,9 @@ theorem abs_intCast_mul_firstRoot_add_intCast_eq_one_iff {f : BinaryQuadraticFor
     obtain ⟨hr, hs⟩ := (intCast_mul_firstRoot_add_intCast_eq_zero_iff hpos hD r (s + 1)).mp h0
     exact ⟨hr, Or.inr (eq_neg_of_add_eq_zero_left hs)⟩
 
-/-- **A form of nonnegative nonsquare discriminant is determined by its first root**: on the set of
-integral binary quadratic forms of fixed discriminant `D ≥ 0` with `¬ IsSquare D`, `firstRoot` is
-injective. Primitivity is not needed. -/
+/-- *A form of nonnegative nonsquare discriminant is determined by its first root*: on the set of
+integral binary quadratic forms of fixed discriminant $`D \ge 0` with {lean}`¬ IsSquare D`,
+{name}`firstRoot` is injective. Primitivity is not needed. -/
 theorem firstRoot_injOn {D : ℤ} (hpos : 0 ≤ D) (hD : ¬ IsSquare D) :
     Set.InjOn firstRoot {f : BinaryQuadraticForm ℤ | f.discrim = D} := by
   intro f hf g hg h
@@ -323,15 +345,15 @@ theorem firstRoot_injOn {D : ℤ} (hpos : 0 ≤ D) (hD : ¬ IsSquare D) :
     · exact sub_eq_zero.mp hsub
   exact BinaryQuadraticForm.ext ha hb hc
 
-/-! ### Möbius covariance under `SL(2, ℤ)` -/
+/-! ### Möbius covariance under $`\operatorname{SL}(2, \mathbb{Z})` -/
 
-/-- Auxiliary root expression `(-b + t) / (2 a)` used to prove Möbius covariance uniformly for
-`t = √D` (`firstRoot`) and `t = -√D` (`secondRoot`). -/
+/-- Auxiliary root expression $`(-b + t) / (2 a)` used to prove Möbius covariance uniformly for
+$`t = \sqrt{D}` ({name}`firstRoot`) and $`t = -\sqrt{D}` ({name}`secondRoot`). -/
 private noncomputable def rootAux (t : ℝ) (f : BinaryQuadraticForm ℤ) : ℝ :=
   (-(f.b : ℝ) + t) / (2 * f.a)
 
-/-- Polynomial Möbius identity for `rootAux t` whenever `t² = f.discrim` and both `f` and `γ • f`
-have nonzero leading coefficients. -/
+/-- Polynomial Möbius identity for {lean}`rootAux t` whenever $`t^2 = \operatorname{discrim}(f)` and
+both {lean}`f` and $`\gamma \cdot f` have nonzero leading coefficients. -/
 private theorem mul_rootAux_smul {f : BinaryQuadraticForm ℤ} {t : ℝ} (ht : t ^ 2 = f.discrim)
     (γ : SL(2, ℤ)) (ha : f.a ≠ 0) (hγa : (γ • f).a ≠ 0) :
     ((γ 1 0 : ℝ) * rootAux t f + γ 1 1) * rootAux t (γ • f) =
@@ -356,8 +378,9 @@ private theorem mul_rootAux_smul {f : BinaryQuadraticForm ℤ} {t : ℝ} (ht : t
     (γ 1 0 : ℝ) * ht' +
     ((f.b * γ 1 0 - 2 * f.a * γ 1 1) * t - ((f.b : ℝ) ^ 2 - 4 * f.a * f.c) * γ 1 0) * hdet
 
-/-- For a form of nonnegative nonsquare discriminant, the Möbius denominator `γ₁₀ ω₁(f) + γ₁₁` is
-nonzero for every `γ ∈ SL(2, ℤ)`. -/
+/-- For a form of nonnegative nonsquare discriminant, the Möbius denominator
+$`\gamma_{10} \omega_1(f) + \gamma_{11}` is nonzero for every
+$`\gamma \in \operatorname{SL}(2, \mathbb{Z})`. -/
 theorem denom_firstRoot_ne_zero {f : BinaryQuadraticForm ℤ} (hpos : 0 ≤ f.discrim)
     (hD : ¬ IsSquare f.discrim) (γ : SL(2, ℤ)) :
     (γ 1 0 : ℝ) * f.firstRoot + γ 1 1 ≠ 0 := by
@@ -366,8 +389,9 @@ theorem denom_firstRoot_ne_zero {f : BinaryQuadraticForm ℤ} (hpos : 0 ≤ f.di
   have hdet := γ.fin_two_mul_sub_mul_eq_one
   simp [hr, hs] at hdet
 
-/-- For a form of nonnegative nonsquare discriminant, the Möbius denominator `γ₁₀ ω₂(f) + γ₁₁` is
-nonzero for every `γ ∈ SL(2, ℤ)`. -/
+/-- For a form of nonnegative nonsquare discriminant, the Möbius denominator
+$`\gamma_{10} \omega_2(f) + \gamma_{11}` is nonzero for every
+$`\gamma \in \operatorname{SL}(2, \mathbb{Z})`. -/
 theorem denom_secondRoot_ne_zero {f : BinaryQuadraticForm ℤ} (hpos : 0 ≤ f.discrim)
     (hD : ¬ IsSquare f.discrim) (γ : SL(2, ℤ)) :
     (γ 1 0 : ℝ) * f.secondRoot + γ 1 1 ≠ 0 := by
@@ -375,8 +399,8 @@ theorem denom_secondRoot_ne_zero {f : BinaryQuadraticForm ℤ} (hpos : 0 ≤ f.d
   rw [← firstRoot_neg]
   exact denom_firstRoot_ne_zero (hd.symm ▸ hpos) (hd.symm ▸ hD) γ
 
-/-- Cleared-denominator Möbius covariance of `firstRoot` under `SL(2, ℤ)` for a form of nonnegative
-nonsquare discriminant. -/
+/-- Cleared-denominator Möbius covariance of {name}`firstRoot` under
+$`\operatorname{SL}(2, \mathbb{Z})` for a form of nonnegative nonsquare discriminant. -/
 theorem denom_mul_firstRoot_smul {f : BinaryQuadraticForm ℤ} (hpos : 0 ≤ f.discrim)
     (hD : ¬ IsSquare f.discrim) (γ : SL(2, ℤ)) :
     ((γ 1 0 : ℝ) * f.firstRoot + γ 1 1) * (γ • f).firstRoot =
@@ -386,8 +410,8 @@ theorem denom_mul_firstRoot_smul {f : BinaryQuadraticForm ℤ} (hpos : 0 ≤ f.d
     (a_ne_zero_of_not_isSquare_discrim (by rwa [discrim_smul]))
   simpa only [rootAux, discrim_smul, firstRoot_def] using h
 
-/-- Cleared-denominator Möbius covariance of `secondRoot` under `SL(2, ℤ)` for a form of nonnegative
-nonsquare discriminant. -/
+/-- Cleared-denominator Möbius covariance of {name}`secondRoot` under
+$`\operatorname{SL}(2, \mathbb{Z})` for a form of nonnegative nonsquare discriminant. -/
 theorem denom_mul_secondRoot_smul {f : BinaryQuadraticForm ℤ} (hpos : 0 ≤ f.discrim)
     (hD : ¬ IsSquare f.discrim) (γ : SL(2, ℤ)) :
     ((γ 1 0 : ℝ) * f.secondRoot + γ 1 1) * (γ • f).secondRoot =
@@ -398,8 +422,10 @@ theorem denom_mul_secondRoot_smul {f : BinaryQuadraticForm ℤ} (hpos : 0 ≤ f.
     (a_ne_zero_of_not_isSquare_discrim (by rwa [discrim_smul]))
   simpa only [rootAux, sub_eq_add_neg, discrim_smul, secondRoot_def] using h
 
-/-- **Möbius equivariance of `firstRoot`**: for `γ ∈ SL(2, ℤ)` and a form `f` of nonnegative
-nonsquare discriminant, `ω₁(γ • f) = (γ₀₀ ω₁(f) + γ₀₁) / (γ₁₀ ω₁(f) + γ₁₁)`. -/
+/-- *Möbius equivariance of {name}`firstRoot`*: for $`\gamma \in \operatorname{SL}(2, \mathbb{Z})`
+and a form {lean}`f` of nonnegative nonsquare discriminant,
+$`\omega_1(\gamma \cdot f) = (\gamma_{00} \omega_1(f) + \gamma_{01}) / (\gamma_{10} \omega_1(f) + \gamma_{11})`.
+-/
 theorem firstRoot_smul {f : BinaryQuadraticForm ℤ} (hpos : 0 ≤ f.discrim)
     (hD : ¬ IsSquare f.discrim) (γ : SL(2, ℤ)) :
     (γ • f).firstRoot =
@@ -407,8 +433,10 @@ theorem firstRoot_smul {f : BinaryQuadraticForm ℤ} (hpos : 0 ≤ f.discrim)
   (eq_div_iff_mul_eq (denom_firstRoot_ne_zero hpos hD γ)).mpr
     (by rw [mul_comm]; exact denom_mul_firstRoot_smul hpos hD γ)
 
-/-- **Möbius equivariance of `secondRoot`**: for `γ ∈ SL(2, ℤ)` and a form `f` of nonnegative
-nonsquare discriminant, `ω₂(γ • f) = (γ₀₀ ω₂(f) + γ₀₁) / (γ₁₀ ω₂(f) + γ₁₁)`. -/
+/-- *Möbius equivariance of {name}`secondRoot`*: for $`\gamma \in \operatorname{SL}(2, \mathbb{Z})`
+and a form {lean}`f` of nonnegative nonsquare discriminant,
+$`\omega_2(\gamma \cdot f) = (\gamma_{00} \omega_2(f) + \gamma_{01}) / (\gamma_{10} \omega_2(f) + \gamma_{11})`.
+-/
 theorem secondRoot_smul {f : BinaryQuadraticForm ℤ} (hpos : 0 ≤ f.discrim)
     (hD : ¬ IsSquare f.discrim) (γ : SL(2, ℤ)) :
     (γ • f).secondRoot =
@@ -416,9 +444,9 @@ theorem secondRoot_smul {f : BinaryQuadraticForm ℤ} (hpos : 0 ≤ f.discrim)
   (eq_div_iff_mul_eq (denom_secondRoot_ne_zero hpos hD γ)).mpr
     (by rw [mul_comm]; exact denom_mul_secondRoot_smul hpos hD γ)
 
-/-- **Automorphy-factor product identity**: for a form `f` of nonnegative nonsquare discriminant,
-the Möbius denominators of `γ` at `f.firstRoot` and of `γ⁻¹` at `(γ • f).firstRoot` multiply to
-`1`. -/
+/-- *Automorphy-factor product identity*: for a form {lean}`f` of nonnegative nonsquare
+discriminant, the Möbius denominators of {lean}`γ` at {lean}`f.firstRoot` and of $`\gamma^{-1}` at
+{lean}`(γ • f).firstRoot` multiply to $`1`. -/
 theorem denom_inv_mul_denom_firstRoot {f : BinaryQuadraticForm ℤ} (hpos : 0 ≤ f.discrim)
     (hD : ¬ IsSquare f.discrim) (γ : SL(2, ℤ)) :
     ((γ⁻¹ 1 0 : ℝ) * (γ • f).firstRoot + γ⁻¹ 1 1) * ((γ 1 0 : ℝ) * f.firstRoot + γ 1 1) = 1 := by
@@ -431,8 +459,9 @@ theorem denom_inv_mul_denom_firstRoot {f : BinaryQuadraticForm ℤ} (hpos : 0 �
   rw [hinv₀, hinv₁]
   linear_combination -(γ 1 0 : ℝ) * hm + hdet
 
-/-- **Action of `reductionStep` on `firstRoot`**: for `f` of nonnegative nonsquare discriminant,
-`ω₁(f) ω₁(f.reductionStep) = -q ω₁(f) - 1` where `q = (⌊√D⌋ + b) / (2 c)`. -/
+/-- *Action of {name}`reductionStep` on {name}`firstRoot`*: for {lean}`f` of nonnegative nonsquare
+discriminant, $`\omega_1(f)\,\omega_1(\operatorname{reductionStep}(f)) = -q\,\omega_1(f) - 1` where
+$`q = (\lfloor\sqrt{D}\rfloor + b) / (2 c)`. -/
 theorem firstRoot_mul_firstRoot_reductionStep {f : BinaryQuadraticForm ℤ} (hpos : 0 ≤ f.discrim)
     (hD : ¬ IsSquare f.discrim) :
     f.firstRoot * f.reductionStep.firstRoot =

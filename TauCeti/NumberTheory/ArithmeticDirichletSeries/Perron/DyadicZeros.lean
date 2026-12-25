@@ -9,15 +9,17 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Algebra.Order.Field.GeomSum
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 
+set_option doc.verso true
+
 /-!
 # The zero-side error on dyadic Perron blocks
 
-When the real parts of the nonexceptional zeros are bounded by `σ ≥ 1/2`, their
-half-interval Perron terms have a total bound proportional to `X ^ σ`. Summing the
-geometric decay in the block endpoints avoids a factor of `log X` in the error of
-the character prime number theorem (Iwaniec–Kowalski, *Analytic Number Theory*,
+When the real parts of the nonexceptional zeros are bounded by $`\sigma \ge 1/2`, their
+half-interval Perron terms have a total bound proportional to $`X^{\sigma}`. Summing the
+geometric decay in the block endpoints avoids a factor of $`\log X` in the error of
+the character prime number theorem (Iwaniec–Kowalski, _Analytic Number Theory_,
 Theorem 5.27). The input is the capped reciprocal weight of the zeros, not a
-bound for the sum of `1 / ‖ρ‖`, which could be large near the origin.
+bound for the sum of $`1 / \|\rho\|`, which could be large near the origin.
 -/
 
 public section
@@ -68,10 +70,10 @@ private theorem sum_norm_half_perron_zero_terms_le (S : Finset ℂ) (m : ℂ →
           (Real.rpow_nonneg hk₀.le _)) (Nat.cast_nonneg _)
     _ = _ := by ring
 
-/-- The sum of the absolute magnitudes of the half-interval Perron terms on dyadic blocks is
-at most `8 * X ^ σ` times the capped reciprocal weight of the zeros in `S`, counted with
-multiplicity. Here `k j` is the upper endpoint of block `j`; it may be rounded down from
-`X / 2 ^ j`. To bound only the nonexceptional terms, leave the exceptional zero out of `S`. -/
+/-- The sum of the absolute magnitudes of the half-interval Perron terms on dyadic blocks is at most
+$`8 \cdot X^{\sigma}` times the capped reciprocal weight of the zeros in {lean}`S`, counted with
+multiplicity. Here $`k(j)` is the upper endpoint of block $`j`; it may be rounded down from
+$`X / 2^j`. To bound only the nonexceptional terms, leave the exceptional zero out of {lean}`S`. -/
 theorem sum_dyadic_perron_zero_terms_le (S : Finset ℂ) (m : ℂ → ℕ) {σ X : ℝ}
     {J : ℕ} {k : ℕ → ℝ} (hX : 0 ≤ X) (hσ : 1 / 2 ≤ σ)
     (hk : ∀ j ∈ range J, 1 ≤ k j ∧ k j ≤ X / (2 : ℝ) ^ j)

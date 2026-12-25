@@ -9,14 +9,17 @@ public import TauCeti.NumberTheory.Chebotarev.Density.Chebotarev
 public import TauCeti.NumberTheory.NumberField.Frobenius.FixedField.SplittingType
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.Negligible
 
+set_option doc.verso true
+
 /-!
 # Chebotarev density for splitting types in nonnormal extensions
 
-For any intermediate extension `E/K` of a finite Galois extension `L/K`, its splitting type
-at a prime of `K` is the multiset of residue degrees of the primes of `E` above it. Outside the
-primes ramified in `L`, this is the full cycle type of Frobenius on `Gal(L/K) ⧸ Gal(L/E)`.
-Consequently the primes with a prescribed multiset `μ` have Dirichlet density equal to the sum
-of `#C / #Gal(L/K)` over the conjugacy classes whose coset permutations have full cycle type `μ`.
+For any intermediate extension $`E/K` of a finite Galois extension $`L/K`, its splitting type at a
+prime of $`K` is the multiset of residue degrees of the primes of $`E` above it. Outside the primes
+ramified in $`L`, this is the full cycle type of Frobenius on
+$`\operatorname{Gal}(L/K) / \operatorname{Gal}(L/E)`. Consequently the primes with a prescribed
+multiset $`\mu` have Dirichlet density equal to the sum of $`\#C / \#\operatorname{Gal}(L/K)` over
+the conjugacy classes whose coset permutations have full cycle type $`\mu`.
 
 The multiset records the entire splitting pattern, including multiplicities and degrees equal
 to one. The intermediate extension need not be normal: any finite separable extension can be
@@ -24,14 +27,15 @@ realized inside its Galois closure. The density theorem includes ramified primes
 the same residue-degree condition; they do not change the density since only finitely many
 primes ramify in the Galois extension.
 
-The arithmetic dictionary is
-`Ideal.fullCycleType_toPerm_quotient_eq_map_inertiaDeg`. The density calculation uses
-`hasDirichletDensity_frobeniusPrimeSet`, finite disjoint-union additivity, and finite
-symmetric-difference invariance, without any additional analytic argument.
+The arithmetic dictionary is {name}`Ideal.fullCycleType_toPerm_quotient_eq_map_inertiaDeg`. The
+density calculation uses
+{name (full := NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet)}`hasDirichletDensity_frobeniusPrimeSet`,
+finite disjoint-union additivity, and finite symmetric-difference invariance, without any additional
+analytic argument.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §9 and Chapter VII, §13.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §9 and Chapter VII, §13.
 -/
 
 public section
@@ -92,10 +96,11 @@ theorem setOf_map_inertiaDeg_eq_sdiff_ramifiedPrimes
       (hout.symm ▸ hC)).trans hμ, frobeniusPrimeSet_subset_compl_ramifiedPrimes C hC⟩
 
 open scoped Classical symmDiff in
-/-- **Non-Galois Chebotarev for splitting types.** The primes with residue-degree multiset `μ`
-in `E` have density the total proportion of elements whose action on `Gal(L/K) ⧸ Gal(L/E)`
-has full cycle type `μ`, expressed as a sum of conjugacy-class proportions. No normality of
-`E/K` or realizability hypothesis on `μ` is needed. -/
+/-- *Non-Galois Chebotarev for splitting types.* The primes with residue-degree multiset {lean}`μ`
+in {lean}`E` have density the total proportion of elements whose action on
+$`\operatorname{Gal}(L/K) / \operatorname{Gal}(L/E)` has full cycle type {lean}`μ`, expressed as a
+sum of conjugacy-class proportions. No normality of $`E/K` or realizability hypothesis on {lean}`μ`
+is needed. -/
 theorem hasDirichletDensity_setOf_map_inertiaDeg_eq
     (E : IntermediateField K L) (μ : Multiset ℕ) :
     NumberField.Set.HasDirichletDensity

@@ -6,30 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.NumberTheory.Chebyshev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Passing asymptotics between von Mangoldt sums and prime sums
 
-Two Chebyshev transfers for complex coefficients, each moving an asymptotic `A x + o(x)` along a
-difference that is `o(x)` by Mathlib's Chebyshev estimates:
+Two Chebyshev transfers for complex coefficients, each moving an asymptotic $`A x + o(x)` along a
+difference that is $`o(x)` by Mathlib's Chebyshev estimates:
 
-* the proper prime powers `p ^ k`, `k ≥ 2`, up to `x` carry von Mangoldt weight
-  `ψ(x) - θ(x) = o(x)` (`Chebyshev.isLittleO_psi_sub_theta_id`), so coefficients dominated by
-  `C Λ(n)` have the same asymptotic over all `n ≤ x` and over the primes `p ≤ x`;
-* `π(x) log x - θ(x) = o(x)` (`Chebyshev.isLittleO_primeCounting_mul_log_sub_theta`), so for
-  coefficients bounded at the primes the weight `log p` may be replaced by `log x`.
+* the proper prime powers $`p^k`, $`k \ge 2`, up to $`x` carry von Mangoldt weight
+  $`\psi(x) - \theta(x) = o(x)` ({name}`Chebyshev.isLittleO_psi_sub_theta_id`), so coefficients
+  dominated by $`C \Lambda(n)` have the same asymptotic over all $`n \le x` and over the primes
+  $`p \le x`;
+* $`\pi(x) \log x - \theta(x) = o(x)` ({name}`Chebyshev.isLittleO_primeCounting_mul_log_sub_theta`),
+  so for coefficients bounded at the primes the weight $`\log p` may be replaced by $`\log x`.
 
 ## Main results
 
-* `TauCeti.tendsto_sum_primesLE_div_of_tendsto_sum_Icc_div`: for coefficients dominated by
-  `C Λ(n)`, an asymptotic `A x + o(x)` for the partial sums passes to the sums over the primes.
-* `TauCeti.tendsto_sum_primesLE_mul_log_div_of_tendsto_sum_primesLE_log_mul_div`: for bounded
-  coefficients at the primes, `∑_{p ≤ x} log p · a p = A x + o(x)` gives
-  `∑_{p ≤ x} a p = A x / log x + o(x / log x)`.
+* {forward}`TauCeti.tendsto_sum_primesLE_div_of_tendsto_sum_Icc_div`: for coefficients dominated by
+  $`C \Lambda(n)`, an asymptotic $`A x + o(x)` for the partial sums passes to the sums over the
+  primes.
+* {forward}`TauCeti.tendsto_sum_primesLE_mul_log_div_of_tendsto_sum_primesLE_log_mul_div`: for
+  bounded coefficients at the primes, $`\sum_{p \le x} \log p \cdot a p = A x + o(x)` gives
+  $`\sum_{p \le x} a p = A x / \log x + o(x / \log x)`.
 
 ## References
 
-* K. S. Kedlaya, *Notes on analytic number theory*, §24.2.
+* K. S. Kedlaya, _Notes on analytic number theory_, §24.2.
 -/
 
 public section
@@ -39,9 +44,9 @@ open scoped Topology Chebyshev ArithmeticFunction.vonMangoldt
 
 namespace TauCeti
 
-/-- **Removing the proper prime powers.** If `‖f n‖ ≤ C Λ(n)` and the partial sums of `f` are
-`A x + o(x)`, then so are its partial sums over the primes: the proper prime powers up to `x`
-contribute at most `C (ψ(x) - θ(x)) = o(x)`. -/
+/-- *Removing the proper prime powers.* If $`\|f n\| \le C \Lambda(n)` and the partial sums of
+{lean}`f` are $`A x + o(x)`, then so are its partial sums over the primes: the proper prime powers
+up to $`x` contribute at most $`C (\psi(x) - \theta(x)) = o(x)`. -/
 theorem tendsto_sum_primesLE_div_of_tendsto_sum_Icc_div {f : ℕ → ℂ} {C : ℝ} {A : ℂ}
     (hf : ∀ n, ‖f n‖ ≤ C * Λ n)
     (h : Tendsto (fun x : ℝ ↦ (∑ n ∈ Icc 1 ⌊x⌋₊, f n) / x) atTop (𝓝 A)) :
@@ -61,9 +66,10 @@ theorem tendsto_sum_primesLE_div_of_tendsto_sum_Icc_div {f : ℕ → ℂ} {C : �
   rw [← sub_div, ← sum_filter_add_sum_filter_not (Icc 1 ⌊x⌋₊) Nat.Prime, add_sub_cancel_right,
     ← Nat.primesLE_eq_filter_Icc_one]
 
-/-- **Replacing `log p` by `log x`.** If `‖a p‖ ≤ C` at the primes and
-`∑_{p ≤ x} log p · a p = A x + o(x)`, then `∑_{p ≤ x} a p = A x / log x + o(x / log x)`: the
-difference `∑_{p ≤ x} a p (log x - log p)` is at most `C (π(x) log x - θ(x)) = o(x)`. -/
+/-- *Replacing $`\log p` by $`\log x`.* If $`\|a p\| \le C` at the primes and
+$`\sum_{p \le x} \log p \cdot a p = A x + o(x)`, then
+$`\sum_{p \le x} a p = A x / \log x + o(x / \log x)`: the difference
+$`\sum_{p \le x} a p (\log x - \log p)` is at most $`C (\pi(x) \log x - \theta(x)) = o(x)`. -/
 theorem tendsto_sum_primesLE_mul_log_div_of_tendsto_sum_primesLE_log_mul_div {a : ℕ → ℂ} {C : ℝ}
     {A : ℂ} (ha : ∀ p, p.Prime → ‖a p‖ ≤ C)
     (h : Tendsto (fun x : ℝ ↦ (∑ p ∈ Nat.primesLE ⌊x⌋₊, (Real.log p : ℂ) * a p) / x) atTop

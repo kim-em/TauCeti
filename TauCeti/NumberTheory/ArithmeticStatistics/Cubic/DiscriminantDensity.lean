@@ -11,20 +11,25 @@ public import Mathlib.Data.Set.Card
 public import Mathlib.Data.ZMod.Defs
 import TauCeti.Algebra.Polynomial.Cubic.DiscriminantLocus
 import TauCeti.NumberTheory.GeometricSieve.SquareDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local density of binary cubic forms with discriminant divisible by `p²`
+# Local density of binary cubic forms with discriminant divisible by $`p^2`
 
-For every prime `p`, the binary cubic forms over `ℤ ⧸ p²` whose discriminant vanishes make up a
-proportion `O(p⁻²)` of all forms, uniformly in `p`. This is the case `n = 4` of the local density of
-values divisible by `p²` (`TauCeti.GeometricSieve.exists_sq_mul_ncard_zmod_sq_points_le`), applied
-to the discriminant polynomial `TauCeti.Cubic.discrPoly`, which is coprime over `ℚ` to its
-derivative in the last coefficient (`TauCeti.Cubic.isRelPrime_discrPoly_pderiv`).
+For every prime $`p`, the binary cubic forms over $`\mathbb{Z} / p^2` whose discriminant vanishes
+make up a proportion $`O(p^{-2})` of all forms, uniformly in $`p`. This is the case $`n = 4` of the
+local density of values divisible by $`p^2`
+({name}`TauCeti.GeometricSieve.exists_sq_mul_ncard_zmod_sq_points_le`), applied to the discriminant
+polynomial {name}`TauCeti.Cubic.discrPoly`, which is coprime over $`\mathbb{Q}` to its derivative in
+the last coefficient ({name}`TauCeti.Cubic.isRelPrime_discrPoly_pderiv`).
 
 ## Main results
 
-* `TauCeti.Cubic.exists_sq_mul_ncard_discr_eq_zero_le`: the bound
-  `p² · #{(a, b, c, d) : discr = 0} ≤ C · p ^ 8` over `ℤ ⧸ p²`, for every prime `p`.
+* {forward}`TauCeti.Cubic.exists_sq_mul_ncard_discr_eq_zero_le`: the bound
+  $`p^2 \cdot \#\{(a, b, c, d) : \operatorname{discr} = 0\} \le C \cdot p^8` over
+  $`\mathbb{Z} / p^2`, for every prime $`p`.
 
 ## References
 
@@ -38,10 +43,11 @@ open MvPolynomial
 
 namespace TauCeti.Cubic
 
-/-- **Binary cubic forms with discriminant divisible by `p²`.** There is a constant `C` such
-that for every prime `p`, the binary cubic forms `a x³ + b x² y + c x y² + d y³` over `ℤ ⧸ p²`
-with vanishing discriminant satisfy `p² · #{(a, b, c, d)} ≤ C · p ^ 8`: they make up a proportion
-at most `C / p²` of all forms. -/
+/-- *Binary cubic forms with discriminant divisible by $`p^2`.* There is a constant {name}`C` such
+that for every prime $`p`, the binary cubic forms $`a x^3 + b x^2 y + c x y^2 + d y^3` over
+$`\mathbb{Z} / p^2` with vanishing discriminant satisfy
+$`p^2 \cdot \#\{(a, b, c, d)\} \le C \cdot p^8`: they make up a proportion at most $`C / p^2` of all
+forms. -/
 theorem exists_sq_mul_ncard_discr_eq_zero_le :
     ∃ C : ℕ, ∀ p : ℕ, p.Prime →
       p ^ 2 * {v : Fin 4 → ZMod (p ^ 2) | Cubic.discr ⟨v 0, v 1, v 2, v 3⟩ = 0}.ncard ≤

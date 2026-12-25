@@ -15,68 +15,72 @@ import TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.PrimeIdealTheorem
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.IdealZetaSum
 import TauCeti.Analysis.Asymptotics.Lemmas
 public import TauCeti.NumberTheory.NumberField.DirichletDensityBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Natural density of sets of prime ideals
 
-For a number field `K`, this file defines the natural density of a set `S` of nonzero prime
+For a number field $`K`, this file defines the natural density of a set $`S` of nonzero prime
 ideals as the limit
 
-```text
-  primeCount K S x / primeCount K Set.univ x
-```
+$$`\frac{\operatorname{primeCount}(K, S, x)}{\operatorname{primeCount}(K, \operatorname{Set.univ}, x)}`
 
-as the inclusive real cutoff `x` tends to infinity. This normalization matches Mathlib's
-ratio-normalized `NumberField.Set.HasDirichletDensity`: a density is measured relative to all
+as the inclusive real cutoff $`x` tends to infinity. This normalization matches Mathlib's
+ratio-normalized {name}`NumberField.Set.HasDirichletDensity`: a density is measured relative to all
 prime ideals of the same number field, rather than relative to an external approximation such as
-`x / log x`.
+$`x / \log x`.
 
-The denominator really tends to infinity. Indeed, lying over supplies a prime of `𝓞 K` above
-every rational prime, so the height-one spectrum is infinite. Its bounded-norm subsets are finite
-and exhaust the spectrum, whence their cardinalities tend to infinity. This fact both makes the
-whole spectrum have density one and ensures that a fixed finite error disappears in the ratio.
+The denominator really tends to infinity. Indeed, lying over supplies a prime of $`\mathcal{O} K`
+above every rational prime, so the height-one spectrum is infinite. Its bounded-norm subsets are
+finite and exhaust the spectrum, whence their cardinalities tend to infinity. This fact both makes
+the whole spectrum have density one and ensures that a fixed finite error disappears in the ratio.
 More generally, a set of density zero can be added or removed without changing a natural density.
 
-Comparison with `x / log x` is a theorem rather than the definition. The prime ideal theorem
-`π_K(x) ~ x / log x` (`TauCeti.primeCount_univ_isEquivalent_div_log`) shows that `S` has natural
-density `δ` exactly when `π_S(x) / (x / log x) → δ`, equivalently when
-`π_S(x) = δ Li(x) + o(x / log x)`.
+Comparison with $`x / \log x` is a theorem rather than the definition. The prime ideal theorem
+$`\pi_K(x) \sim x / \log x` ({name}`TauCeti.primeCount_univ_isEquivalent_div_log`) shows that $`S`
+has natural density $`\delta` exactly when $`\pi_S(x) / (x / \log x) \to \delta`, equivalently when
+$`\pi_S(x) = \delta \operatorname{Li}(x) + o(x / \log x)`.
 
 ## Main results
 
-* `NumberField.Set.HasNaturalDensity`: ratio-normalized natural density for a set of prime ideals.
-* `NumberField.Set.hasNaturalDensity_def`: the defining ratio-convergence characterization.
-* `NumberField.Set.HasNaturalDensity.union`,
-  `NumberField.Set.hasNaturalDensity_biUnion_finset` and
-  `NumberField.Set.HasNaturalDensity.compl`: finite Boolean calculus for natural density.
-* `NumberField.Set.hasNaturalDensity_of_finite`: every finite set of prime ideals has natural
-  density zero.
-* `NumberField.Set.hasNaturalDensity_iff_of_symmDiff`: two prime sets whose symmetric difference
-  has natural density zero have the same natural densities;
-  `NumberField.Set.hasNaturalDensity_iff_of_finite_symmDiff` is the case of a finite symmetric
-  difference.
-* `NumberField.Set.hasNaturalDensity_iff_tendsto_div_div_log` and
-  `NumberField.Set.hasNaturalDensity_iff_isLittleO_logIntegral`: `S` has natural density `δ` if and
-  only if `π_S(x) / (x / log x) → δ`, if and only if `π_S(x) = δ Li(x) + o(x / log x)`.
-* `NumberField.Set.hasNaturalDensity_zero_iff_isLittleO`: `S` has natural density zero if and only
-  if `π_S(x) = o(x / log x)`.
-* `NumberField.Set.isUpperDirichletDensityBound_of_eventually_primeCount_le` and
-  `NumberField.Set.isLowerDirichletDensityBound_of_eventually_le_primeCount`: an eventual
-  one-sided bound on the proportion of primes of `S` below `x` is the same one-sided bound for
+* {forward}`NumberField.Set.HasNaturalDensity`: ratio-normalized natural density for a set of prime
+  ideals.
+* {forward}`NumberField.Set.hasNaturalDensity_def`: the defining ratio-convergence characterization.
+* {forward}`NumberField.Set.HasNaturalDensity.union`,
+  {forward}`NumberField.Set.hasNaturalDensity_biUnion_finset` and
+  {forward}`NumberField.Set.HasNaturalDensity.compl`: finite Boolean calculus for natural density.
+* {forward}`NumberField.Set.hasNaturalDensity_of_finite`: every finite set of prime ideals has
+  natural density zero.
+* {forward}`NumberField.Set.hasNaturalDensity_iff_of_symmDiff`: two prime sets whose symmetric
+  difference has natural density zero have the same natural densities;
+  {forward}`NumberField.Set.hasNaturalDensity_iff_of_finite_symmDiff` is the case of a finite
+  symmetric difference.
+* {forward}`NumberField.Set.hasNaturalDensity_iff_tendsto_div_div_log` and
+  {forward}`NumberField.Set.hasNaturalDensity_iff_isLittleO_logIntegral`: $`S` has natural density
+  $`\delta` if and only if $`\pi_S(x) / (x / \log x) \to \delta`, if and only if
+  $`\pi_S(x) = \delta \operatorname{Li}(x) + o(x / \log x)`.
+* {forward}`NumberField.Set.hasNaturalDensity_zero_iff_isLittleO`: $`S` has natural density zero if
+  and only if $`\pi_S(x) = o(x / \log x)`.
+* {forward}`NumberField.Set.isUpperDirichletDensityBound_of_eventually_primeCount_le` and
+  {forward}`NumberField.Set.isLowerDirichletDensityBound_of_eventually_le_primeCount`: an eventual
+  one-sided bound on the proportion of primes of $`S` below $`x` is the same one-sided bound for
   Dirichlet density.
-* `NumberField.Set.hasDirichletDensity_of_hasNaturalDensity`: natural density implies Dirichlet
-  density, with the same value.
+* {forward}`NumberField.Set.hasDirichletDensity_of_hasNaturalDensity`: natural density implies
+  Dirichlet density, with the same value.
 
 The comparison with Dirichlet density rests on two inputs. Abel summation against the decreasing
-function `t ↦ t ^ (-s)` (`TauCeti.tsum_mul_le_of_summatory_le`) turns an eventual bound
-`π_S(x) ≤ c · π(x)` into a bound `P_S(s) ≤ c · P(s) + C` with `C` independent of `s > 1`, where
-`P_S` is Mathlib's `NumberField.Set.primeIdealZetaSum S`. The all-prime sum `P(s)` tends to
-infinity as `s → 1⁺` (`TauCeti.tendsto_primeIdealZetaSum_univ_atTop`), so the constant `C`
-disappears from the ratio `P_S(s) / P(s)`.
+function $`t \mapsto t^{-s}` ({name}`TauCeti.tsum_mul_le_of_summatory_le`) turns an eventual bound
+$`\pi_S(x) \le c \cdot \pi(x)` into a bound $`P_S(s) \le c \cdot P(s) + C` with $`C` independent of
+$`s > 1`, where $`P_S` is Mathlib's {name}`NumberField.Set.primeIdealZetaSum` applied to $`S`. The
+all-prime sum $`P(s)` tends to infinity as $`s \to 1^+`
+({name}`TauCeti.tendsto_primeIdealZetaSum_univ_atTop`), so the constant $`C` disappears from the
+ratio $`P_S(s) / P(s)`.
 
 For the natural and Dirichlet densities of rational primes and the implication from natural to
-Dirichlet density, see J.-P. Serre, *A Course in Arithmetic*, Chapter VI, §4.5. For Dirichlet
-density of prime ideals in number fields, see J. Neukirch, *Algebraic Number Theory*,
+Dirichlet density, see J.-P. Serre, _A Course in Arithmetic_, Chapter VI, §4.5. For Dirichlet
+density of prime ideals in number fields, see J. Neukirch, _Algebraic Number Theory_,
 Chapter VII, §13.
 -/
 
@@ -90,15 +94,16 @@ open scoped NumberField Topology
 variable {K : Type*} [Field K] [NumberField K]
 variable {S T : Set (HeightOneSpectrum (𝓞 K))} {δ ε : ℝ}
 
-/-- A set `S` of height-one primes of a number field has natural density `δ` when the proportion
-of primes of `S` below `x`, relative to all primes below `x`, tends to `δ` as `x → ∞`.
+/-- A set {lean}`S` of height-one primes of a number field has natural density {lean}`δ` when the
+proportion of primes of {lean}`S` below $`x`, relative to all primes below $`x`, tends to {lean}`δ`
+as $`x \to \infty`.
 
-Both counts use the inclusive real cutoff fixed by `TauCeti.primeCount`. -/
+Both counts use the inclusive real cutoff fixed by {name}`TauCeti.primeCount`. -/
 def HasNaturalDensity (S : Set (HeightOneSpectrum (𝓞 K))) (δ : ℝ) : Prop :=
   Tendsto (fun x : ℝ => TauCeti.primeCount K S x /
     TauCeti.primeCount K (Set.univ : Set (HeightOneSpectrum (𝓞 K))) x) atTop (𝓝 δ)
 
-/-- Unfolds `HasNaturalDensity` to the convergence of the ratio of prime counts. -/
+/-- Unfolds {name}`HasNaturalDensity` to the convergence of the ratio of prime counts. -/
 theorem hasNaturalDensity_def :
     HasNaturalDensity S δ ↔ Tendsto (fun x : ℝ => TauCeti.primeCount K S x /
       TauCeti.primeCount K (Set.univ : Set (HeightOneSpectrum (𝓞 K))) x) atTop (𝓝 δ) :=
@@ -117,7 +122,7 @@ theorem hasNaturalDensity_empty :
 
 /-- The all-prime count is eventually nonzero, so the quotient defining natural density is
 eventually well formed.  This is the side condition every density computation below needs
-before it may divide by `primeCount K Set.univ`. -/
+before it may divide by {lean}`TauCeti.primeCount K Set.univ`. -/
 private theorem eventually_primeCount_univ_ne_zero :
     ∀ᶠ x : ℝ in atTop,
       TauCeti.primeCount K (Set.univ : Set (HeightOneSpectrum (𝓞 K))) x ≠ 0 :=
@@ -169,7 +174,7 @@ theorem hasNaturalDensity_biUnion_finset {ι : Type*} {s : Finset ι}
       (TauCeti.primeCount_biUnion_finset s f hdisj x)
     simpa only [Finset.sum_div] using hcount.symm
 
-/-- The complement of a set of natural density `δ` has natural density `1 - δ`. -/
+/-- The complement of a set of natural density {lean}`δ` has natural density $`1 - \delta`. -/
 theorem HasNaturalDensity.compl (hS : HasNaturalDensity S δ) :
     HasNaturalDensity Sᶜ (1 - δ) := by
   rw [hasNaturalDensity_def] at hS ⊢
@@ -205,8 +210,9 @@ theorem HasNaturalDensity.zero_of_subset (hT : HasNaturalDensity T 0) (hST : S �
   · exact div_le_div_of_nonneg_right (TauCeti.primeCount_mono_set hST x)
       (TauCeti.primeCount_nonneg Set.univ x)
 
-/-- **Sets of natural density zero are negligible.** If `T` has natural density `δ` and the
-symmetric difference of `S` and `T` has natural density zero, then `S` has natural density `δ`. -/
+/-- *Sets of natural density zero are negligible.* If {lean}`T` has natural density {lean}`δ` and
+the symmetric difference of {lean}`S` and {lean}`T` has natural density zero, then {lean}`S` has
+natural density {lean}`δ`. -/
 theorem HasNaturalDensity.of_symmDiff (hT : HasNaturalDensity T δ)
     (h : HasNaturalDensity (symmDiff S T) 0) : HasNaturalDensity S δ := by
   rw [hasNaturalDensity_def] at hT h ⊢
@@ -226,8 +232,8 @@ theorem HasNaturalDensity.of_symmDiff (hT : HasNaturalDensity T δ)
   · exact div_le_div_of_nonneg_right (TauCeti.primeCount_le_add_symmDiff S T x)
       (TauCeti.primeCount_nonneg Set.univ x)
 
-/-- Two prime sets whose symmetric difference has natural density zero have natural density `δ`
-simultaneously. -/
+/-- Two prime sets whose symmetric difference has natural density zero have natural density
+{lean}`δ` simultaneously. -/
 theorem hasNaturalDensity_iff_of_symmDiff (h : HasNaturalDensity (symmDiff S T) 0) :
     HasNaturalDensity S δ ↔ HasNaturalDensity T δ :=
   ⟨fun hS => hS.of_symmDiff (symmDiff_comm S T ▸ h), fun hT => hT.of_symmDiff h⟩
@@ -237,15 +243,16 @@ theorem HasNaturalDensity.of_finite_symmDiff (hT : HasNaturalDensity T δ)
     (hST : (symmDiff S T).Finite) : HasNaturalDensity S δ :=
   hT.of_symmDiff (hasNaturalDensity_of_finite hST)
 
-/-- Two prime sets with finite symmetric difference have natural density `δ` simultaneously. -/
+/-- Two prime sets with finite symmetric difference have natural density {lean}`δ` simultaneously.
+-/
 theorem hasNaturalDensity_iff_of_finite_symmDiff (hST : (symmDiff S T).Finite) :
     HasNaturalDensity S δ ↔ HasNaturalDensity T δ :=
   hasNaturalDensity_iff_of_symmDiff (hasNaturalDensity_of_finite hST)
 
 /-! ### Natural density implies Dirichlet density -/
 
-/-- If the prime summatory function of a bounded real weight `w` is eventually nonpositive, then
-the prime Dirichlet series of `w` is bounded above uniformly in `s > 1`. -/
+/-- If the prime summatory function of a bounded real weight {lean}`w` is eventually nonpositive,
+then the prime Dirichlet series of {lean}`w` is bounded above uniformly in $`s > 1`. -/
 private theorem exists_tsum_mul_rpow_le_of_eventually_primeSummatory_nonpos
     {w : HeightOneSpectrum (𝓞 K) → ℝ} {B : ℝ} (hB : ∀ v, |w v| ≤ B)
     (hw : ∀ᶠ x in atTop, TauCeti.primeSummatory K w x ≤ 0) :
@@ -283,8 +290,8 @@ private theorem exists_tsum_mul_rpow_le_of_eventually_primeSummatory_nonpos
   exact hbound.trans <| mul_le_of_le_one_right hC0 <|
     Real.rpow_le_one_of_one_le_of_nonpos (by norm_num) (by linarith)
 
-/-- For `s > 1`, the prime Dirichlet series of the weight `𝔭 ↦ 1_S(𝔭) - c` is
-`P_S(s) - c · P(s)`. -/
+/-- For $`s > 1`, the prime Dirichlet series of the weight
+$`\mathfrak{p} \mapsto 1_S(\mathfrak{p}) - c` is $`P_S(s) - c \cdot P(s)`. -/
 private theorem tsum_indicator_sub_mul_rpow (S : Set (HeightOneSpectrum (𝓞 K))) (c : ℝ) {s : ℝ}
     (hs : 1 < s) :
     ∑' v, (S.indicator 1 v - c) * (Ideal.absNorm v.asIdeal : ℝ) ^ (-s) =
@@ -298,15 +305,16 @@ private theorem tsum_indicator_sub_mul_rpow (S : Set (HeightOneSpectrum (𝓞 K)
   refine tsum_congr fun v ↦ ?_
   by_cases hv : v ∈ S <;> simp [hv, sub_mul]
 
-/-- The prime summatory function of the weight `𝔭 ↦ 1_S(𝔭) - c` is `π_S(x) - c · π(x)`. -/
+/-- The prime summatory function of the weight $`\mathfrak{p} \mapsto 1_S(\mathfrak{p}) - c` is
+$`\pi_S(x) - c \cdot \pi(x)`. -/
 private theorem primeSummatory_indicator_sub (S : Set (HeightOneSpectrum (𝓞 K))) (c x : ℝ) :
     TauCeti.primeSummatory K (fun v ↦ S.indicator 1 v - c) x =
       TauCeti.primeCount K S x - c * TauCeti.primeCount K Set.univ x := by
   simp [TauCeti.primeSummatory_apply, TauCeti.primeCount_apply, Finset.sum_sub_distrib, mul_comm]
 
-/-- Near `1` from the right, the all-prime Dirichlet sum is eventually positive and eventually
-exceeds `C / ε`, equivalently `C < ε` times the sum.  Both hold because the sum diverges as
-`s → 1⁺`. -/
+/-- Near $`1` from the right, the all-prime Dirichlet sum is eventually positive and eventually
+exceeds $`C / \varepsilon`, equivalently $`C < \varepsilon` times the sum. Both hold because the sum
+diverges as $`s \to 1^+`. -/
 private theorem eventually_lt_mul_primeIdealZetaSum_univ {C ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ s in 𝓝[>] (1 : ℝ), 1 < s ∧
       0 < primeIdealZetaSum (Set.univ : Set (HeightOneSpectrum (𝓞 K))) s ∧
@@ -316,9 +324,9 @@ private theorem eventually_lt_mul_primeIdealZetaSum_univ {C ε : ℝ} (hε : 0 <
     with s (hs : 1 < s) hP
   exact ⟨hs, (le_max_right _ _).trans_lt hP, (div_lt_iff₀' hε).1 ((le_max_left _ _).trans_lt hP)⟩
 
-/-- **Upper natural bounds are upper Dirichlet bounds.** If eventually at most the proportion `c`
-of the primes of norm at most `x` lie in `S`, then `c` is an upper Dirichlet-density bound for
-`S`. -/
+/-- *Upper natural bounds are upper Dirichlet bounds.* If eventually at most the proportion
+{lean}`c` of the primes of norm at most $`x` lie in {lean}`S`, then {lean}`c` is an upper
+Dirichlet-density bound for {lean}`S`. -/
 theorem isUpperDirichletDensityBound_of_eventually_primeCount_le {c : ℝ}
     (h : ∀ᶠ x in atTop, TauCeti.primeCount K S x ≤ c * TauCeti.primeCount K Set.univ x) :
     IsUpperDirichletDensityBound S c := by
@@ -336,9 +344,9 @@ theorem isUpperDirichletDensityBound_of_eventually_primeCount_le {c : ℝ}
   rw [div_lt_iff₀ hP0, add_mul]
   linarith
 
-/-- **Lower natural bounds are lower Dirichlet bounds.** If eventually at least the proportion `c`
-of the primes of norm at most `x` lie in `S`, then `c` is a lower Dirichlet-density bound for
-`S`. -/
+/-- *Lower natural bounds are lower Dirichlet bounds.* If eventually at least the proportion
+{lean}`c` of the primes of norm at most $`x` lie in {lean}`S`, then {lean}`c` is a lower
+Dirichlet-density bound for {lean}`S`. -/
 theorem isLowerDirichletDensityBound_of_eventually_le_primeCount {c : ℝ}
     (h : ∀ᶠ x in atTop, c * TauCeti.primeCount K Set.univ x ≤ TauCeti.primeCount K S x) :
     IsLowerDirichletDensityBound S c := by
@@ -360,8 +368,8 @@ theorem isLowerDirichletDensityBound_of_eventually_le_primeCount {c : ℝ}
   rw [lt_div_iff₀ hP0, sub_mul]
   linarith
 
-/-- **Natural density implies Dirichlet density.** A set of prime ideals with natural density `δ`
-has Dirichlet density `δ`. -/
+/-- *Natural density implies Dirichlet density.* A set of prime ideals with natural density
+{lean}`δ` has Dirichlet density {lean}`δ`. -/
 theorem hasDirichletDensity_of_hasNaturalDensity (h : HasNaturalDensity S δ) :
     HasDirichletDensity S δ := by
   have hpos := (TauCeti.tendsto_primeCount_univ_atTop K).eventually_gt_atTop 0
@@ -383,23 +391,24 @@ theorem hasDirichletDensity_of_hasNaturalDensity (h : HasNaturalDensity S δ) :
     filter_upwards [isLowerDirichletDensityBound_iff.1 hlow (ε / 2) (half_pos hε)] with s hs
     linarith
 
-/-! ### Comparison with `x / log x` -/
+/-! ### Comparison with $`x / \log x` -/
 
 section PrimeIdealTheorem
 
 open Asymptotics
 
-/-- **Natural density against `x / log x`.** By the prime ideal theorem the all-prime count is
-asymptotic to `x / log x`, so a set `S` of prime ideals has natural density `δ` exactly when
-`π_S(x) / (x / log x) → δ`. -/
+/-- *Natural density against $`x / \log x`.* By the prime ideal theorem the all-prime count is
+asymptotic to $`x / \log x`, so a set {lean}`S` of prime ideals has natural density {lean}`δ`
+exactly when $`\pi_S(x) / (x / \log x) \to \delta`. -/
 theorem hasNaturalDensity_iff_tendsto_div_div_log :
     HasNaturalDensity S δ ↔
       Tendsto (fun x : ℝ => TauCeti.primeCount K S x / (x / Real.log x)) atTop (𝓝 δ) := by
   exact (IsEquivalent.refl.div
     (TauCeti.primeCount_univ_isEquivalent_div_log K)).tendsto_nhds_iff
 
-/-- **Natural density from prime counting against the logarithmic integral.** A set `S` of prime
-ideals has natural density `δ` exactly when `π_S(x) = δ Li(x) + o(x / log x)`. -/
+/-- *Natural density from prime counting against the logarithmic integral.* A set {lean}`S` of prime
+ideals has natural density {lean}`δ` exactly when
+$`\pi_S(x) = \delta \operatorname{Li}(x) + o(x / \log x)`. -/
 theorem hasNaturalDensity_iff_isLittleO_logIntegral :
     HasNaturalDensity S δ ↔
       (fun x => TauCeti.primeCount K S x - δ * TauCeti.Real.logIntegral x) =o[atTop]
@@ -411,8 +420,8 @@ theorem hasNaturalDensity_iff_isLittleO_logIntegral :
   exact ⟨fun h => (h.sub hLi).congr_left fun x => by simp only [Pi.sub_apply]; ring,
     fun h => (h.add hLi).congr_left fun x => by simp only [Pi.sub_apply]; ring⟩
 
-/-- **Natural density zero.** A set `S` of prime ideals has natural density zero exactly when
-`π_S(x) = o(x / log x)`. -/
+/-- *Natural density zero.* A set {lean}`S` of prime ideals has natural density zero exactly when
+$`\pi_S(x) = o(x / \log x)`. -/
 theorem hasNaturalDensity_zero_iff_isLittleO :
     HasNaturalDensity S 0 ↔ TauCeti.primeCount K S =o[atTop] fun x : ℝ => x / Real.log x := by
   simp only [hasNaturalDensity_iff_isLittleO_logIntegral, zero_mul, sub_zero]

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 
+set_option doc.verso true
+
 /-!
 # The subtracted Perron kernel at negative integers
 
@@ -20,8 +22,8 @@ open Complex
 
 namespace TauCeti
 
-/-- At `s = -j` with `j` a positive integer, the subtracted Perron quotient for `(a, b]` has norm
-at most `a⁻ʲ`. The inequality includes the totalized quotient at `j = 0`. -/
+/-- At $`s = -j` with {lean}`j` a positive integer, the subtracted Perron quotient for $`(a, b]` has
+norm at most $`a^{-j}`. The inequality includes the totalized quotient at $`j = 0`. -/
 theorem norm_sub_cpow_div_neg_natCast_le {a b : ℝ} (ha : 0 < a) (hab : a ≤ b)
     (j : ℕ) :
     ‖((b : ℂ) ^ (-(j : ℂ)) - (a : ℂ) ^ (-(j : ℂ))) / (-(j : ℂ))‖ ≤ a⁻¹ ^ j := by

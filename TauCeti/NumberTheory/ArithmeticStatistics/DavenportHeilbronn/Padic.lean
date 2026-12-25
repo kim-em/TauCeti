@@ -9,21 +9,25 @@ public import Mathlib.NumberTheory.Padics.ProperSpace
 public import TauCeti.NumberTheory.ArithmeticStatistics.DavenportHeilbronn.Basic
 public import TauCeti.NumberTheory.Padics.RingHoms
 public import TauCeti.Topology.Algebra.Polynomial.Cubic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The p-adic Davenport–Heilbronn set
 
-The integral sieve `TauCeti.Cubic.davenportHeilbronnSet` tests cubic maximality at a prime.
-The integral and p-adic sieves are both pullbacks of `davenportHeilbronnResidues` modulo
-`p²`. This makes the p-adic set compact and open, with the integral sieve as its integral
-points. These points are dense in the p-adic set.
+The integral sieve {name}`TauCeti.Cubic.davenportHeilbronnSet` tests cubic maximality at a prime.
+The integral and p-adic sieves are both pullbacks of
+{forward_lean (ns := TauCeti.Cubic)}`davenportHeilbronnResidues` modulo $`p^2`. This makes the
+p-adic set compact and open, with the integral sieve as its integral points. These points are dense
+in the p-adic set.
 
 ## References
 
-* H. Davenport and H. Heilbronn, *On the density of discriminants of cubic fields. II*,
-  Proc. Roy. Soc. London Ser. A **322** (1971), 405–420.
+* H. Davenport and H. Heilbronn, _On the density of discriminants of cubic fields. II_,
+  Proc. Roy. Soc. London Ser. A *322* (1971), 405–420.
 * M. Bhargava, A. Shankar and J. Tsimerman, *On the Davenport–Heilbronn theorems and second
-  order terms*, §3, the set `Uₚ` after Lemma 13 and Theorem 14.
+  order terms*, §3, the set $`U_p` after Lemma 13 and Theorem 14.
 -/
 
 public section
@@ -35,19 +39,20 @@ namespace TauCeti.Cubic
 variable (p : ℕ) [Fact p.Prime]
 
 /-- The p-adic Davenport–Heilbronn set of binary cubics, given by the allowed classes
-modulo `p²`. See `mem_padicDavenportHeilbronnSet_iff` for the intrinsic p-adic test. -/
+modulo $`p^2`. See {forward}`mem_padicDavenportHeilbronnSet_iff` for the intrinsic p-adic test. -/
 noncomputable def padicDavenportHeilbronnSet : Set (Cubic ℤ_[p]) :=
   Cubic.map (PadicInt.toZModPow 2) ⁻¹' davenportHeilbronnResidues p
 
-/-- Reduction modulo `p²` detects membership in the p-adic sieve. -/
+/-- Reduction modulo $`p^2` detects membership in the p-adic sieve. -/
 theorem padicDavenportHeilbronnSet_eq_preimage :
     padicDavenportHeilbronnSet p =
       Cubic.map (PadicInt.toZModPow 2) ⁻¹' davenportHeilbronnResidues p := (rfl)
 
 variable {p}
 
-/-- A p-adic cubic lies in the sieve precisely if it is nonzero modulo `p` and no
-`GL₂(ℤ_[p])`-translate has its first two coefficients divisible by `p²` and `p`, respectively. -/
+/-- A p-adic cubic lies in the sieve precisely if it is nonzero modulo {lean}`p` and no
+$`\operatorname{GL}_2(\mathbb{Z}_p)`-translate has its first two coefficients divisible by $`p^2`
+and {lean}`p`, respectively. -/
 theorem mem_padicDavenportHeilbronnSet_iff {P : Cubic ℤ_[p]} :
     P ∈ padicDavenportHeilbronnSet p ↔
       P.map PadicInt.toZMod ≠ 0 ∧
@@ -101,7 +106,7 @@ theorem isClopen_padicDavenportHeilbronnSet : IsClopen (padicDavenportHeilbronnS
 theorem isCompact_padicDavenportHeilbronnSet : IsCompact (padicDavenportHeilbronnSet p) :=
   (isClopen_padicDavenportHeilbronnSet p).isClosed.isCompact
 
-/-- The p-adic sieve is the closure of the integral forms passing the test at `p`. -/
+/-- The p-adic sieve is the closure of the integral forms passing the test at {lean}`p`. -/
 theorem closure_image_davenportHeilbronnSet :
     closure (Cubic.map (Int.castRingHom ℤ_[p]) '' davenportHeilbronnSet p) =
       padicDavenportHeilbronnSet p := by

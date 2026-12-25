@@ -7,10 +7,12 @@ module
 
 public import Mathlib.NumberTheory.Chebyshev
 
+set_option doc.verso true
+
 /-!
 # Integrating weights against the Chebyshev function
 
-The Chebyshev function `θ` is bounded on finite intervals, so multiplying by it preserves
+The Chebyshev function $`\theta` is bounded on finite intervals, so multiplying by it preserves
 interval integrability. This applies to the weighted integrals arising in partial summation.
 -/
 
@@ -18,7 +20,7 @@ public section
 
 open MeasureTheory Set
 
-/-- Multiplication by the Chebyshev function `θ` preserves interval integrability. -/
+/-- Multiplication by the Chebyshev function $`\theta` preserves interval integrability. -/
 theorem IntervalIntegrable.mul_chebyshevTheta {w : ℝ → ℝ} {μ : Measure ℝ} {a b : ℝ}
     (hw : IntervalIntegrable w μ a b) :
     IntervalIntegrable (fun t ↦ w t * Chebyshev.theta t) μ a b := by

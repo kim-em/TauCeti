@@ -11,17 +11,20 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Convolution.Basic
 public import TauCeti.RingTheory.DedekindDomain.Ideal.Basic
 import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
 import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical local factors and formal Euler products for ideal arithmetic functions
 
-This file develops the Euler-product layer for arithmetic functions on nonzero ideals. It builds
-the canonical formal power series at each height-one prime and sends that series into Mathlib's
-`ArithmeticFunction.ofPowerSeries` API. The resulting local arithmetic factor has the prescribed
-prime-power values and vanishes away from powers of the prime-ideal norm.
+This file develops the Euler-product layer for arithmetic functions on nonzero ideals. It builds the
+canonical formal power series at each height-one prime and sends that series into Mathlib's
+{name}`ArithmeticFunction.ofPowerSeries` API. The resulting local arithmetic factor has the
+prescribed prime-power values and vanishes away from powers of the prime-ideal norm.
 
 It then restricts an ideal arithmetic function to the nonzero ideals whose prime factors lie in a
-prescribed set of height-one primes, and proves that for a *finite* set of primes the norm
+prescribed set of height-one primes, and proves that for a _finite_ set of primes the norm
 coefficients of that restriction are exactly the product of the local factors, taken in Mathlib's
 Dirichlet convolution of arithmetic functions. Passing to Mathlib's formal Euler product gives the
 norm coefficients of the original function. Everything here is a formal identity of coefficients:
@@ -29,63 +32,70 @@ no analytic convergence hypothesis enters.
 
 ## Main definitions
 
-* `TauCeti.IdealArithmeticFunction.localPowerSeries` has coefficient `f (P ^ n)` at `n`.
-* `TauCeti.IdealArithmeticFunction.localArithmeticFactor` realizes that power series as an
-  arithmetic function supported on powers of `N(P)`.
-* `TauCeti.IdealArithmeticFunction.supportedPart f S` is `f` restricted to the nonzero ideals all
-  of whose prime factors lie in `S`, and zero elsewhere.
+* {forward}`TauCeti.IdealArithmeticFunction.localPowerSeries` has coefficient $`f (P^n)` at $`n`.
+* {forward}`TauCeti.IdealArithmeticFunction.localArithmeticFactor` realizes that power series as an
+  arithmetic function supported on powers of $`N(P)`.
+* {forward_lean}`TauCeti.IdealArithmeticFunction.supportedPart f S` is $`f` restricted to the
+  nonzero ideals all of whose prime factors lie in $`S`, and zero elsewhere.
 
 ## Main results
 
-* `TauCeti.IdealArithmeticFunction.supportedPart_insert`: for a multiplicative `f`, adjoining one
-  prime to the support convolves the restriction with the restriction to the powers of that prime.
-* `TauCeti.IdealArithmeticFunction.normCoeff_supportedPart`: the **finite Euler product**
-  `normCoeff (supportedPart f S) = ∏ P ∈ S, localArithmeticFactor f P` for a multiplicative `f`
-  and a finite set `S` of height-one primes.
-* `TauCeti.IdealArithmeticFunction.normCoeff_eq_eulerProduct`: the norm coefficients of a
+* {forward}`TauCeti.IdealArithmeticFunction.supportedPart_insert`: for a multiplicative $`f`,
+  adjoining one prime to the support convolves the restriction with the restriction to the powers of
+  that prime.
+* {forward}`TauCeti.IdealArithmeticFunction.normCoeff_supportedPart`: the *finite Euler product*
+  $`\operatorname{normCoeff}(\operatorname{supportedPart}(f, S)) = \prod_{P \in S} \operatorname{localArithmeticFactor}(f, P)`
+  for a multiplicative $`f` and a finite set $`S` of height-one primes.
+* {forward}`TauCeti.IdealArithmeticFunction.normCoeff_eq_eulerProduct`: the norm coefficients of a
   multiplicative ideal arithmetic function are Mathlib's formal Euler product of its canonical
   local factors.
-* `TauCeti.IdealArithmeticFunction.IsMultiplicative.normCoeff`: consequently, the norm
+* {forward}`TauCeti.IdealArithmeticFunction.IsMultiplicative.normCoeff`: consequently, the norm
   coefficients of a multiplicative ideal arithmetic function form a multiplicative arithmetic
   function.
-* `TauCeti.IdealArithmeticFunction.normCoeff_apply_prime_pow_eq_prod_localArithmeticFactor`:
-  at a power `p ^ k` of a rational prime, the norm coefficient is read off from the finitely many
-  local factors at the primes above `p`;
-  `TauCeti.IdealArithmeticFunction.normCoeff_apply_prime_pow_eq_localArithmeticFactor` is the case
-  of a single prime above `p`.
-* `TauCeti.IdealArithmeticFunction.localArithmeticFactor_one_apply_pow` and
-  `TauCeti.IdealArithmeticFunction.localArithmeticFactor_one_mul_apply_pow`: the local factors of
-  the trivial function at one prime, and the convolution of those at two primes of norm `p`.
+* {forward}`TauCeti.IdealArithmeticFunction.normCoeff_apply_prime_pow_eq_prod_localArithmeticFactor`:
+  at a power $`p^k` of a rational prime, the norm coefficient is read off from the finitely many
+  local factors at the primes above $`p`;
+  {forward}`TauCeti.IdealArithmeticFunction.normCoeff_apply_prime_pow_eq_localArithmeticFactor` is
+  the case of a single prime above $`p`.
+* {forward}`TauCeti.IdealArithmeticFunction.localArithmeticFactor_one_apply_pow` and
+  {forward}`TauCeti.IdealArithmeticFunction.localArithmeticFactor_one_mul_apply_pow`: the local
+  factors of the trivial function at one prime, and the convolution of those at two primes of norm
+  $`p`.
 
 ## Implementation notes
 
-"Supported on `S`" is spelled `Ideal.IsPrimeTo · Sᶜ`: no prime *outside* `S` divides the ideal.
-That predicate, and the splitting `Ideal.IsPrimeTo.exists_eq_pow_mul` of an ideal into a prime
-power times a cofactor together with its uniqueness `Ideal.eq_and_eq_of_pow_mul_eq_pow_mul`, live
-in `TauCeti/RingTheory/DedekindDomain/Ideal/Basic.lean`, since nothing in them is specific to
-a number field. Uniqueness is what makes the induction work: it is why exactly one summand of the
-ideal convolution survives at each ideal. The multiplicativity of `f` over a prime-power
-factorization, `TauCeti.IdealArithmeticFunction.IsMultiplicative.map_prod_pow`, likewise lives
-with the predicate it elaborates, in `TauCeti/NumberTheory/ArithmeticDirichletSeries/Basic.lean`.
+"Supported on $`S`" is spelled {forward_lean}`(Ideal.IsPrimeTo · Sᶜ)`: no prime _outside_ $`S`
+divides the ideal. That predicate, and the splitting {name}`Ideal.IsPrimeTo.exists_eq_pow_mul` of
+an ideal into a prime power times a cofactor together with its uniqueness
+{name}`Ideal.eq_and_eq_of_pow_mul_eq_pow_mul`, live in
+{module}`TauCeti.RingTheory.DedekindDomain.Ideal.Basic`, since nothing in them is specific to a
+number field. Uniqueness is what makes the induction work: it is why exactly one summand of the
+ideal convolution survives at each ideal. The multiplicativity of $`f` over a prime-power
+factorization, {name}`TauCeti.IdealArithmeticFunction.IsMultiplicative.map_prod_pow`, likewise lives
+with the predicate it elaborates, in {module}`TauCeti.NumberTheory.ArithmeticDirichletSeries.Basic`.
 
-`TauCeti.MultiplicativeIdealWeight.restrictAway` is the opposite regime and is not a substitute:
-it restricts *away from* a **finite** set of primes and stays inside the bundled weight carrier. A
-finite Euler product needs support on a *finite* set of primes, so all but finitely many primes are
-bad; such a function is never a `MultiplicativeIdealWeight`, whose zero support is finite by
-definition. Hence `supportedPart` is a plain ideal arithmetic function.
+{name (scope := "TauCeti.NumberTheory.ArithmeticDirichletSeries.Weight")}`TauCeti.MultiplicativeIdealWeight.restrictAway`
+is the opposite regime and is not a substitute: it restricts _away from_ a *finite* set of primes
+and stays inside the bundled weight carrier. A finite Euler product needs support on a _finite_ set
+of primes, so all but finitely many primes are bad; such a function is never a
+{name (full := TauCeti.MultiplicativeIdealWeight) (scope := "TauCeti.NumberTheory.ArithmeticDirichletSeries.Weight")}`MultiplicativeIdealWeight`,
+whose zero support is finite by definition. Hence
+{forward}`TauCeti.IdealArithmeticFunction.supportedPart` is a plain ideal arithmetic function.
 
-Finiteness is what carries the finite products to the full Euler product. A nonzero ideal has
-only finitely many prime divisors, and only finitely many primes have norm at most a given `n`, so
-at a fixed norm coefficient the restriction `supportedPart f S` already agrees with `f` as soon as
-`S` contains those primes. Each finite product is therefore eventually the exact norm coefficient,
-and Mathlib's `ArithmeticFunction.eulerProduct`, being the limit of those finite products, computes
-the norm coefficients of `f` itself. The local factors are derived from `f` rather than stored, so
-this identity holds for any multiplicative `f` with no further data.
+Finiteness is what carries the finite products to the full Euler product. A nonzero ideal has only
+finitely many prime divisors, and only finitely many primes have norm at most a given $`n`, so at a
+fixed norm coefficient the restriction {forward}`TauCeti.IdealArithmeticFunction.supportedPart` of
+$`f` and $`S` already agrees with $`f` as soon as $`S` contains those primes. Each finite product is
+therefore eventually the exact norm coefficient, and Mathlib's
+{name}`ArithmeticFunction.eulerProduct`, being the limit of those finite products, computes the norm
+coefficients of $`f` itself. The local factors are derived from $`f` rather than stored, so this
+identity holds for any multiplicative $`f` with no further data.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII.
-* Mathlib's `ArithmeticFunction.ofPowerSeries` and `ArithmeticFunction.eulerProduct` APIs.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII.
+* Mathlib's {name}`ArithmeticFunction.ofPowerSeries` and {name}`ArithmeticFunction.eulerProduct`
+  APIs.
 -/
 
 public section
@@ -110,13 +120,13 @@ namespace IdealArithmeticFunction
 
 variable {K : Type*} [Field K]
 
-/-- The canonical local power series of `f` at a height-one prime `P`; its coefficient at `n` is
-the value of `f` at the nonzero ideal `P ^ n`. -/
+/-- The canonical local power series of {lean}`f` at a height-one prime {lean}`P`; its coefficient
+at $`n` is the value of {lean}`f` at the nonzero ideal $`P^n`. -/
 noncomputable def localPowerSeries (f : IdealArithmeticFunction K)
     (P : HeightOneSpectrum (𝓞 K)) : PowerSeries ℂ :=
   PowerSeries.mk fun n ↦ f (P.primeIdealPow n)
 
-/-- Coefficients of the canonical local power series are the prime-power values of `f`. -/
+/-- Coefficients of the canonical local power series are the prime-power values of {lean}`f`. -/
 @[simp]
 theorem coeff_localPowerSeries (f : IdealArithmeticFunction K)
     (P : HeightOneSpectrum (𝓞 K)) (n : ℕ) :
@@ -124,7 +134,7 @@ theorem coeff_localPowerSeries (f : IdealArithmeticFunction K)
       f (P.primeIdealPow n) := by
   simp only [localPowerSeries, PowerSeries.coeff_mk]
 
-/-- The constant coefficient of the canonical local power series is `f 1`. -/
+/-- The constant coefficient of the canonical local power series is {lean}`f 1`. -/
 @[simp]
 theorem constantCoeff_localPowerSeries (f : IdealArithmeticFunction K)
     (P : HeightOneSpectrum (𝓞 K)) :
@@ -139,14 +149,14 @@ theorem localPowerSeries_star (f : IdealArithmeticFunction K)
   ext n
   simp
 
-/-- The canonical local arithmetic factor at `P`, obtained by substituting `N(P)⁻ˢ` into the
-formal prime-power series through Mathlib's `ArithmeticFunction.ofPowerSeries`. -/
+/-- The canonical local arithmetic factor at {lean}`P`, obtained by substituting $`N(P)^{-s}` into
+the formal prime-power series through Mathlib's {name}`ArithmeticFunction.ofPowerSeries`. -/
 noncomputable def localArithmeticFactor [IsDedekindDomain (𝓞 K)] (f : IdealArithmeticFunction K)
     (P : HeightOneSpectrum (𝓞 K)) : ArithmeticFunction ℂ :=
   ArithmeticFunction.ofPowerSeries (Ideal.absNorm P.asIdeal) (localPowerSeries f P)
 
 /-- The canonical local arithmetic factor is Mathlib's arithmetic function associated to the
-local power series at `P`. -/
+local power series at {lean}`P`. -/
 theorem localArithmeticFactor_def [IsDedekindDomain (𝓞 K)] (f : IdealArithmeticFunction K)
     (P : HeightOneSpectrum (𝓞 K)) :
     localArithmeticFactor f P =
@@ -157,7 +167,7 @@ section NumberField
 
 variable [NumberField K]
 
-/-- At a power of `N(P)`, the local arithmetic factor is the corresponding value at `P ^ n`. -/
+/-- At a power of $`N(P)`, the local arithmetic factor is the corresponding value at $`P^n`. -/
 @[simp]
 theorem localArithmeticFactor_apply_pow (f : IdealArithmeticFunction K)
     (P : HeightOneSpectrum (𝓞 K)) (n : ℕ) :
@@ -195,7 +205,7 @@ theorem exists_pow_eq_of_localArithmeticFactor_apply_ne_zero (f : IdealArithmeti
   by_contra hpow
   exact hm (localArithmeticFactor_apply_eq_zero_of_not_exists_pow_eq f P hpow)
 
-/-- If `f` takes the unit ideal to `1`, each canonical local arithmetic factor is a
+/-- If {lean}`f` takes the unit ideal to $`1`, each canonical local arithmetic factor is a
 multiplicative arithmetic function. -/
 theorem isMultiplicative_localArithmeticFactor
     {f : IdealArithmeticFunction K} (hf : f 1 = 1)
@@ -206,8 +216,8 @@ theorem isMultiplicative_localArithmeticFactor
     exact ⟨p, n, hp.prime, hn, hnorm.symm⟩
   · simpa using hf
 
-/-- If `f` takes the unit ideal to `1`, the formal Euler product of its canonical local factors is
-multiplicative as an arithmetic function. -/
+/-- If {lean}`f` takes the unit ideal to $`1`, the formal Euler product of its canonical local
+factors is multiplicative as an arithmetic function. -/
 theorem isMultiplicative_eulerProduct {f : IdealArithmeticFunction K} (hf : f 1 = 1) :
     (ArithmeticFunction.eulerProduct f.localArithmeticFactor).IsMultiplicative :=
   ArithmeticFunction.isMultiplicative_eulerProduct _ (isMultiplicative_localArithmeticFactor hf)
@@ -228,7 +238,7 @@ theorem tendsTo_eulerProduct_localArithmeticFactor (f : IdealArithmeticFunction 
 
 end NumberField
 
-/-- The canonical local power series of the convolution identity is the constant series `1`. -/
+/-- The canonical local power series of the convolution identity is the constant series $`1`. -/
 @[simp]
 theorem localPowerSeries_delta (P : HeightOneSpectrum (𝓞 K)) :
     localPowerSeries (delta : IdealArithmeticFunction K) P = 1 := by
@@ -248,8 +258,8 @@ theorem localPowerSeries_delta (P : HeightOneSpectrum (𝓞 K)) :
               congrArg Subtype.val hpow) (Nat.succ_ne_zero n)
         exact P.isPrime.ne_top (Ideal.isUnit_iff.mp hunit)
 
-/-- The canonical local power series of the trivial ideal function `1` is the geometric series
-`∑ X ^ n`. -/
+/-- The canonical local power series of the trivial ideal function $`1` is the geometric series
+$`\sum X^n`. -/
 @[simp]
 theorem localPowerSeries_one (P : HeightOneSpectrum (𝓞 K)) :
     localPowerSeries (1 : IdealArithmeticFunction K) P = PowerSeries.mk 1 := by
@@ -260,7 +270,7 @@ section IsDedekindDomain
 
 variable [IsDedekindDomain (𝓞 K)]
 
-/-- Every canonical local arithmetic factor of the convolution identity is `1`. -/
+/-- Every canonical local arithmetic factor of the convolution identity is $`1`. -/
 @[simp]
 theorem localArithmeticFactor_delta (P : HeightOneSpectrum (𝓞 K)) :
     localArithmeticFactor (delta : IdealArithmeticFunction K) P = 1 := by
@@ -271,11 +281,11 @@ end IsDedekindDomain
 
 /-! ### Finite Euler products -/
 
-/-- The part of `f` supported on the nonzero ideals all of whose prime factors lie in `S`: it
-agrees with `f` there and vanishes on every other nonzero ideal. Being supported on `S` is
-`Ideal.IsPrimeTo · Sᶜ`, that no prime outside `S` divides the ideal. Use
-`supportedPart_apply_of_isPrimeTo_compl` and `supportedPart_apply_of_not_isPrimeTo_compl` rather
-than unfolding. -/
+/-- The part of {lean}`f` supported on the nonzero ideals all of whose prime factors lie in
+{lean}`S`: it agrees with {lean}`f` there and vanishes on every other nonzero ideal. Being supported
+on {lean}`S` is {lean}`(Ideal.IsPrimeTo · Sᶜ)`, that no prime outside {lean}`S` divides the ideal.
+Use {forward}`supportedPart_apply_of_isPrimeTo_compl` and
+{forward}`supportedPart_apply_of_not_isPrimeTo_compl` rather than unfolding. -/
 noncomputable def supportedPart (f : IdealArithmeticFunction K)
     (S : Set (HeightOneSpectrum (𝓞 K))) : IdealArithmeticFunction K :=
   Set.indicator {A : (Ideal (𝓞 K))⁰ | Ideal.IsPrimeTo (A : Ideal (𝓞 K)) Sᶜ} f
@@ -283,21 +293,22 @@ noncomputable def supportedPart (f : IdealArithmeticFunction K)
 variable {f : IdealArithmeticFunction K} {S : Set (HeightOneSpectrum (𝓞 K))}
   {A : (Ideal (𝓞 K))⁰}
 
-/-- On an ideal supported on `S`, the restriction of `f` to `S` is `f`. -/
+/-- On an ideal supported on {lean}`S`, the restriction of {lean}`f` to {lean}`S` is {lean}`f`. -/
 @[simp]
 theorem supportedPart_apply_of_isPrimeTo_compl (hA : Ideal.IsPrimeTo (A : Ideal (𝓞 K)) Sᶜ) :
     supportedPart f S A = f A :=
   Set.indicator_of_mem
     (s := {A : (Ideal (𝓞 K))⁰ | Ideal.IsPrimeTo (A : Ideal (𝓞 K)) Sᶜ}) hA f
 
-/-- On an ideal with a prime factor outside `S`, the restriction of `f` to `S` vanishes. -/
+/-- On an ideal with a prime factor outside {lean}`S`, the restriction of {lean}`f` to {lean}`S`
+vanishes. -/
 @[simp]
 theorem supportedPart_apply_of_not_isPrimeTo_compl (hA : ¬ Ideal.IsPrimeTo (A : Ideal (𝓞 K)) Sᶜ) :
     supportedPart f S A = 0 :=
   Set.indicator_of_notMem
     (s := {A : (Ideal (𝓞 K))⁰ | Ideal.IsPrimeTo (A : Ideal (𝓞 K)) Sᶜ}) hA f
 
-/-- The restriction of `f` to `S` is supported on the ideals supported on `S`. -/
+/-- The restriction of {lean}`f` to {lean}`S` is supported on the ideals supported on {lean}`S`. -/
 theorem isPrimeTo_compl_of_supportedPart_apply_ne_zero (hA : supportedPart f S A ≠ 0) :
     Ideal.IsPrimeTo (A : Ideal (𝓞 K)) Sᶜ :=
   not_not.mp fun h ↦ hA (supportedPart_apply_of_not_isPrimeTo_compl h)
@@ -314,14 +325,15 @@ section IsDedekindDomain
 
 variable [IsDedekindDomain (𝓞 K)]
 
-/-- The unit ideal is supported on every set of primes. This is not marked `@[simp]`: `simp`
-already reaches it through `supportedPart_apply_of_isPrimeTo_compl`. -/
+/-- The unit ideal is supported on every set of primes. This is not marked {attr}`@[simp]`:
+{tactic}`simp` already reaches it through {name}`supportedPart_apply_of_isPrimeTo_compl`. -/
 theorem supportedPart_one (f : IdealArithmeticFunction K) (S : Set (HeightOneSpectrum (𝓞 K))) :
     supportedPart f S 1 = f 1 :=
   supportedPart_apply_of_isPrimeTo_compl (by simp [Ideal.one_eq_top])
 
-/-- Restricting a multiplicative ideal arithmetic function to the ideals supported on `S` keeps it
-multiplicative: an ideal is supported on `S` exactly when both factors of a product are. -/
+/-- Restricting a multiplicative ideal arithmetic function to the ideals supported on {lean}`S`
+keeps it multiplicative: an ideal is supported on {lean}`S` exactly when both factors of a product
+are. -/
 theorem IsMultiplicative.supportedPart (hf : f.IsMultiplicative)
     (S : Set (HeightOneSpectrum (𝓞 K))) :
     (IdealArithmeticFunction.supportedPart f S).IsMultiplicative := by
@@ -353,9 +365,10 @@ theorem supportedPart_empty (f : IdealArithmeticFunction K) :
   · simp [supportedPart_apply_of_not_isPrimeTo_compl fun h ↦ hA (hiff.mp h),
       delta_of_ne_one hA]
 
-/-- **A surviving `{P}`-part is a power of `P`.**  The restriction to the powers of a single prime
-kills every ideal not prime to `{P}ᶜ`, and for a single prime that condition is exactly being a
-power of `P`. -/
+/-- *A surviving {lean}`({P} : Set (HeightOneSpectrum (𝓞 K)))`-part is a power of {lean}`P`.* The
+restriction to the powers of a single prime kills every ideal not prime to
+{lean}`({P}ᶜ : Set (HeightOneSpectrum (𝓞 K)))`, and for a single prime that condition is exactly
+being a power of {lean}`P`. -/
 private theorem exists_eq_pow_of_supportedPart_singleton_apply_ne_zero
     {P : HeightOneSpectrum (𝓞 K)} {I : (Ideal (𝓞 K))⁰} (hI : supportedPart f {P} I ≠ 0) :
     ∃ m : ℕ, (I : Ideal (𝓞 K)) = P.asIdeal ^ m :=
@@ -365,9 +378,9 @@ end IsDedekindDomain
 
 variable [NumberField K]
 
-/-- **Only the `S`-part/`P`-part pair survives.**  Where `A` is `P ^ n` times an ideal `B` prime to
-`Sᶜ`, and `C` is that power of `P`, every pair of the antidiagonal of `A` other than `(B, C)`
-contributes zero to the convolution. -/
+/-- *Only the {lean}`S`-part/{lean}`P`-part pair survives.* Where {lean}`A` is $`P^n` times an ideal
+{lean}`B` prime to $`S^c`, and {lean}`C` is that power of {lean}`P`, every pair of the antidiagonal
+of {lean}`A` other than $`(B, C)` contributes zero to the convolution. -/
 private theorem supportedPart_mul_eq_zero_of_ne {P : HeightOneSpectrum (𝓞 K)} (hPS : P ∈ Sᶜ)
     {A B C : (Ideal (𝓞 K))⁰} {n : ℕ} (hB : Ideal.IsPrimeTo (B : Ideal (𝓞 K)) Sᶜ)
     (hC : (C : Ideal (𝓞 K)) = P.asIdeal ^ n)
@@ -387,9 +400,9 @@ private theorem supportedPart_mul_eq_zero_of_ne {P : HeightOneSpectrum (𝓞 K)}
     Ideal.eq_and_eq_of_pow_mul_eq_pow_mul P.ne_bot (h1.not_dvd hPS) (hB.not_dvd hPS) heq
   exact hne (Prod.ext (Subtype.ext hval) (Subtype.ext (h2.trans hC.symm)))
 
-/-- **A nonvanishing summand forces the support.**  If any pair in the antidiagonal of `A`
-contributes to the convolution, then `A` itself is prime to `(insert P S)ᶜ`: its left factor is
-prime to `Sᶜ` and its right factor is a power of `P`. -/
+/-- *A nonvanishing summand forces the support.* If any pair in the antidiagonal of {lean}`A`
+contributes to the convolution, then {lean}`A` itself is prime to {lean}`(insert P S)ᶜ`: its left
+factor is prime to $`S^c` and its right factor is a power of {lean}`P`. -/
 private theorem isPrimeTo_compl_insert_of_supportedPart_mul_ne_zero
     {P : HeightOneSpectrum (𝓞 K)} {A : (Ideal (𝓞 K))⁰} {p : (Ideal (𝓞 K))⁰ × (Ideal (𝓞 K))⁰}
     (hp : p ∈ Ideal.divisorsAntidiagonal A)
@@ -404,10 +417,10 @@ private theorem isPrimeTo_compl_insert_of_supportedPart_mul_ne_zero
   rw [h2]
   exact (Ideal.isPrimeTo_asIdeal_iff.mpr (by simp)).pow m
 
-/-- **Splitting off one prime.** For a multiplicative `f`, adjoining a prime `P ∉ S` to the support
-convolves the restriction to `S` with the restriction to the powers of `P`; the factorization of an
-ideal supported on `insert P S` into its `P`-part and its `S`-part is unique, so exactly one
-summand of the convolution survives. -/
+/-- *Splitting off one prime.* For a multiplicative {lean}`f`, adjoining a prime $`P \notin S` to
+the support convolves the restriction to {lean}`S` with the restriction to the powers of {lean}`P`;
+the factorization of an ideal supported on {lean}`insert P S` into its {lean}`P`-part and its
+{lean}`S`-part is unique, so exactly one summand of the convolution survives. -/
 theorem supportedPart_insert (hf : f.IsMultiplicative) {P : HeightOneSpectrum (𝓞 K)}
     (hP : P ∉ S) :
     supportedPart f (insert P S) = convolution (supportedPart f S) (supportedPart f {P}) := by
@@ -434,8 +447,8 @@ theorem supportedPart_insert (hf : f.IsMultiplicative) {P : HeightOneSpectrum (�
     exact (Finset.sum_eq_zero fun p hp ↦ not_not.mp fun hp0 ↦
       hA (isPrimeTo_compl_insert_of_supportedPart_mul_ne_zero hp hp0)).symm
 
-/-- The norm coefficients of the restriction to the powers of a single prime `P` are exactly its
-canonical local arithmetic factor. -/
+/-- The norm coefficients of the restriction to the powers of a single prime {lean}`P` are exactly
+its canonical local arithmetic factor. -/
 @[simp]
 theorem normCoeff_supportedPart_singleton (f : IdealArithmeticFunction K)
     (P : HeightOneSpectrum (𝓞 K)) :
@@ -466,10 +479,10 @@ theorem normCoeff_supportedPart_singleton (f : IdealArithmeticFunction K)
     obtain ⟨j, hj⟩ := exists_eq_pow_of_supportedPart_singleton_apply_ne_zero hI0
     exact hn ⟨j, by rw [← map_pow, ← hj]; exact Ideal.mem_absNormFiber.mp hI⟩
 
-/-- **The finite Euler product.** For a multiplicative ideal arithmetic function, the norm
-coefficients of its restriction to the ideals supported on a finite set `S` of height-one primes
-are the product, in Mathlib's Dirichlet convolution of arithmetic functions, of the canonical
-local factors at the primes of `S`. -/
+/-- *The finite Euler product.* For a multiplicative ideal arithmetic function, the norm
+coefficients of its restriction to the ideals supported on a finite set {lean}`S` of height-one
+primes are the product, in Mathlib's Dirichlet convolution of arithmetic functions, of the canonical
+local factors at the primes of {lean}`S`. -/
 theorem normCoeff_supportedPart (hf : f.IsMultiplicative)
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
     normCoeff K (supportedPart f (S : Set (HeightOneSpectrum (𝓞 K))))
@@ -495,10 +508,12 @@ theorem eventually_normCoeff_supportedPart_eq (f : IdealArithmeticFunction K) (n
   rw [normCoeff_eq_sum_absNormFiber, normCoeff_eq_sum_absNormFiber]
   exact Finset.sum_congr rfl fun A hA ↦ supportedPart_apply_of_isPrimeTo_compl (hS A hA)
 
-/-- **The formal Euler product of norm coefficients.** The norm coefficients of a multiplicative
-ideal arithmetic function are Mathlib's `ArithmeticFunction.eulerProduct` of the canonical local
+/-- *The formal Euler product of norm coefficients.* The norm coefficients of a multiplicative ideal
+arithmetic function are Mathlib's {name}`ArithmeticFunction.eulerProduct` of the canonical local
 arithmetic factors. This is an equality of arithmetic functions; the analytic infinite product
-obtained after evaluating their `LSeries` is a separate absolute-convergence question. -/
+obtained after evaluating their
+{name (scope := "Mathlib.NumberTheory.LSeries.Basic")}`LSeries` is a separate absolute-convergence
+question. -/
 theorem normCoeff_eq_eulerProduct (hf : f.IsMultiplicative) :
     normCoeff K f = ArithmeticFunction.eulerProduct f.localArithmeticFactor := by
   ext n
@@ -512,10 +527,10 @@ arithmetic function. -/
 theorem IsMultiplicative.normCoeff (hf : f.IsMultiplicative) : (normCoeff K f).IsMultiplicative :=
   normCoeff_eq_eulerProduct hf ▸ isMultiplicative_eulerProduct hf.map_one
 
-/-- **The local Euler factor at a rational prime.** For a multiplicative ideal arithmetic function
-and a rational prime `p`, the norm coefficient at `p ^ k` is the coefficient at `p ^ k` of the
-product of the local factors over any finite set `S` of height-one primes containing every prime
-above `p`: an ideal of norm `p ^ k` has only prime factors above `p`. -/
+/-- *The local Euler factor at a rational prime.* For a multiplicative ideal arithmetic function and
+a rational prime {lean}`p`, the norm coefficient at $`p^k` is the coefficient at $`p^k` of the
+product of the local factors over any finite set {lean}`S` of height-one primes containing every
+prime above {lean}`p`: an ideal of norm $`p^k` has only prime factors above {lean}`p`. -/
 theorem normCoeff_apply_prime_pow_eq_prod_localArithmeticFactor (hf : f.IsMultiplicative)
     {p : ℕ} (hp : p.Prime) (S : Finset (HeightOneSpectrum (𝓞 K)))
     (hS : ∀ P : HeightOneSpectrum (𝓞 K), (p : 𝓞 K) ∈ P.asIdeal → P ∈ S) (k : ℕ) :
@@ -530,9 +545,9 @@ theorem normCoeff_apply_prime_pow_eq_prod_localArithmeticFactor (hf : f.IsMultip
   rw [hj, Nat.cast_pow] at hmem
   exact P.isPrime.mem_of_pow_mem _ hmem
 
-/-- If `P` is the only height-one prime containing the rational prime `p`, the norm coefficient
-of a multiplicative ideal arithmetic function at `p ^ k` is the coefficient at `p ^ k` of the
-local factor at `P`. -/
+/-- If {lean}`P` is the only height-one prime containing the rational prime {lean}`p`, the norm
+coefficient of a multiplicative ideal arithmetic function at $`p^k` is the coefficient at $`p^k` of
+the local factor at {lean}`P`. -/
 theorem normCoeff_apply_prime_pow_eq_localArithmeticFactor (hf : f.IsMultiplicative)
     {p : ℕ} (hp : p.Prime) (P : HeightOneSpectrum (𝓞 K))
     (hP : ∀ Q : HeightOneSpectrum (𝓞 K), (p : 𝓞 K) ∈ Q.asIdeal → Q = P) (k : ℕ) :
@@ -540,15 +555,15 @@ theorem normCoeff_apply_prime_pow_eq_localArithmeticFactor (hf : f.IsMultiplicat
   rw [normCoeff_apply_prime_pow_eq_prod_localArithmeticFactor hf hp {P}
     (fun Q hQ ↦ Finset.mem_singleton.mpr (hP Q hQ)), Finset.prod_singleton]
 
-/-- At a prime of norm `q`, the local factor of the trivial function is `1` at every power of
-`q`. -/
+/-- At a prime of norm {lean}`q`, the local factor of the trivial function is $`1` at every power of
+{lean}`q`. -/
 theorem localArithmeticFactor_one_apply_pow {P : HeightOneSpectrum (𝓞 K)} {q : ℕ}
     (hP : Ideal.absNorm P.asIdeal = q) (k : ℕ) :
     (1 : IdealArithmeticFunction K).localArithmeticFactor P (q ^ k) = 1 := by
   rw [← hP, localArithmeticFactor_apply_pow, Pi.one_apply]
 
-/-- The local factors of the trivial function at two primes of norm `p` convolve to `k + 1` at
-`p ^ k`, the number of ways to write `p ^ k` as a product of two powers of `p`. -/
+/-- The local factors of the trivial function at two primes of norm {lean}`p` convolve to $`k + 1`
+at $`p^k`, the number of ways to write $`p^k` as a product of two powers of {lean}`p`. -/
 theorem localArithmeticFactor_one_mul_apply_pow {p : ℕ}
     {P Q : HeightOneSpectrum (𝓞 K)} (hP : Ideal.absNorm P.asIdeal = p)
     (hQ : Ideal.absNorm Q.asIdeal = p) (k : ℕ) :

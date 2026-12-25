@@ -7,38 +7,46 @@ module
 
 public import TauCeti.NumberTheory.ArithmeticProbability.Divisibility
 public import TauCeti.Data.ZMod.Count
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residues of a uniform positive integer
 
-For `m : ℕ` put `N = m + 1` and let `μ_N = empiricalMeasure (· + 1) m` be the uniform probability
-measure on `{1, …, N}`. Fix a positive modulus `d` and write `R = N % d`. This file computes the law
-of the residue of the sample in `ZMod d` exactly and compares it with the uniform law on `ZMod d`.
+For $`m : \mathbb{N}` put $`N = m + 1` and let
+$`\mu_N = \operatorname{empiricalMeasure}(\cdot + 1, m)` be the uniform probability measure on
+$`\{1, \dots, N\}`. Fix a positive modulus $`d` and write $`R = N \bmod d`. This file computes the
+law of the residue of the sample in {forward_lean}`ZMod d` exactly and compares it with the uniform
+law on {forward_lean}`ZMod d`.
 
-Because the sample starts at `1` rather than `0`, the residues that receive an extra point are
-those `a` whose shifted representative `(a - 1).val` is below `R`; we call them *heavy*. There are
-exactly `R` of them.
+Because the sample starts at $`1` rather than $`0`, the residues that receive an extra point are
+those $`a` whose shifted representative {forward_lean}`((a : ZMod d) - 1).val` is below $`R`; we
+call them _heavy_. There are exactly $`R` of them.
 
-* Each residue `a` has probability `(⌊N / d⌋ + 1_{(a - 1).val < R}) / N`
-  (`empiricalMeasure_add_one_real_natCast_eq`), so it differs from `1 / d` by the signed error
-  `(1_{(a - 1).val < R} - R / d) / N`: positive, equal to `(d - R) / (N d)`, on heavy residues and
-  nonpositive, equal to `-R / (N d)`, on the others. Every atom error is less than `1 / N` in
-  absolute value.
-* The atom errors sum in absolute value to exactly `2 R (d - R) / (N d)`; half of this is the total
+* Each residue $`a` has probability
+  $`(\lfloor N / d \rfloor + 1_{\operatorname{val}(a - 1) < R}) / N`
+  ({forward (full := TauCeti.Probability.empiricalMeasure_add_one_real_natCast_eq)}`empiricalMeasure_add_one_real_natCast_eq`),
+  so it differs from $`1 / d` by the signed error
+  $`(1_{\operatorname{val}(a - 1) < R} - R / d) / N`: positive, equal to $`(d - R) / (N d)`, on
+  heavy residues and nonpositive, equal to $`-R / (N d)`, on the others. Every atom error is less
+  than $`1 / N` in absolute value.
+* The atom errors sum in absolute value to exactly $`2 R (d - R) / (N d)`; half of this is the total
   variation distance from the uniform law.
-* For every set `A` of residues, the probability that the residue lies in `A` is within
-  `R (d - R) / (N d)` of `|A| / d`, and the set of heavy residues attains this bound. More
-  generally, for a statistic `F : ZMod d → ℝ` with values in `[L, U]`, the average of `F` over the
-  residues of the sample is within `(U - L) R (d - R) / (N d)` of the uniform average of `F`.
-* Over a complete period, `d ∣ N`, the residue is exactly uniform.
+* For every set $`A` of residues, the probability that the residue lies in $`A` is within
+  $`R (d - R) / (N d)` of $`|A| / d`, and the set of heavy residues attains this bound. More
+  generally, for a statistic {forward_lean}`(F : ZMod d → ℝ)` with values in $`[L, U]`, the average
+  of $`F` over the residues of the sample is within $`(U - L) R (d - R) / (N d)` of the uniform
+  average of $`F`.
+* Over a complete period, $`d \mid N`, the residue is exactly uniform.
 
-The residue `0` is never heavy: its event is `d ∣ n`, with the divisibility probability
-`⌊N / d⌋ / N` of `TauCeti.Probability.empiricalMeasure_add_one_real_dvd`, whose error against
-`1 / d` is never positive. Other residues may have positive error.
+The residue $`0` is never heavy: its event is $`d \mid n`, with the divisibility probability
+$`\lfloor N / d\rfloor / N` of {name}`TauCeti.Probability.empiricalMeasure_add_one_real_dvd`, whose
+error against $`1 / d` is never positive. Other residues may have positive error.
 
 ## References
 
-* T. Tao, *254A, Supplement 4: Probabilistic models and heuristics for the primes*, lecture
+* T. Tao, _254A, Supplement 4: Probabilistic models and heuristics for the primes_, lecture
   notes (2015), Section 3.
 -/
 
@@ -54,9 +62,10 @@ namespace Probability
 
 variable {d : ℕ} [NeZero d]
 
-/-- Under the uniform probability measure on `{1, …, N}`, the residue `a` modulo `d` has
-probability `(⌊N / d⌋ + 1_{(a - 1).val < N % d}) / N`. The shift by one reflects that the sample
-starts at `1`. -/
+/-- Under the uniform probability measure on $`\{1, \dots, N\}`, the residue {lean}`a` modulo
+{lean}`d` has probability
+$`(\lfloor N / d \rfloor + 1_{\operatorname{val}(a - 1) < N \bmod d}) / N`. The shift by one
+reflects that the sample starts at $`1`. -/
 theorem empiricalMeasure_add_one_real_natCast_eq (m : ℕ) (a : ZMod d) :
     (empiricalMeasure (· + 1) m : Measure ℕ).real {n | (n : ZMod d) = a} =
       (((m + 1) / d : ℕ) + if (a - 1).val < (m + 1) % d then 1 else 0) / (m + 1 : ℝ) := by
@@ -70,8 +79,8 @@ theorem empiricalMeasure_add_one_real_natCast_eq (m : ℕ) (a : ZMod d) :
   rw [h, ZMod.card_filter_range_natCast_add_one_eq]
   simp only [Nat.cast_add, Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
 
-/-- The signed error of the probability of the residue `a` modulo `d` against the uniform value
-`1 / d` is `(1_{(a - 1).val < N % d} - (N % d) / d) / N`. -/
+/-- The signed error of the probability of the residue {lean}`a` modulo {lean}`d` against the
+uniform value $`1 / d` is $`(1_{\operatorname{val}(a - 1) < N \bmod d} - (N \bmod d) / d) / N`. -/
 theorem empiricalMeasure_add_one_real_natCast_eq_sub_inv (m : ℕ) (a : ZMod d) :
     (empiricalMeasure (· + 1) m : Measure ℕ).real {n | (n : ZMod d) = a} - (d : ℝ)⁻¹ =
       ((if (a - 1).val < (m + 1) % d then 1 else 0) - ((m + 1) % d : ℕ) / (d : ℝ)) /
@@ -85,9 +94,9 @@ theorem empiricalMeasure_add_one_real_natCast_eq_sub_inv (m : ℕ) (a : ZMod d) 
   field_simp
   linear_combination hdiv
 
-/-- The signed error of the probability of the residue `a` modulo `d` against `1 / d`, in heavy and
-light form: `(d - R) / (N d)` when `(a - 1).val < R` and `-R / (N d)` otherwise, where
-`R = N % d`. -/
+/-- The signed error of the probability of the residue {lean}`a` modulo {lean}`d` against $`1 / d`,
+in heavy and light form: $`(d - R) / (N d)` when $`\operatorname{val}(a - 1) < R` and $`-R / (N d)`
+otherwise, where $`R = N \bmod d`. -/
 private lemma empiricalMeasure_add_one_real_natCast_sub_inv_eq_ite (m : ℕ) (a : ZMod d) :
     (empiricalMeasure (· + 1) m : Measure ℕ).real {n | (n : ZMod d) = a} - (d : ℝ)⁻¹ =
       if (a - 1).val < (m + 1) % d then ((d : ℝ) - ((m + 1) % d : ℕ)) / ((m + 1) * d)
@@ -100,8 +109,8 @@ private lemma empiricalMeasure_add_one_real_natCast_sub_inv_eq_ite (m : ℕ) (a 
   · field_simp
     ring
 
-/-- The probability of each residue modulo `d` is within less than `1 / N` of the uniform value
-`1 / d`. -/
+/-- The probability of each residue modulo {lean}`d` is within less than $`1 / N` of the uniform
+value $`1 / d`. -/
 theorem abs_empiricalMeasure_add_one_real_natCast_eq_sub_inv_lt (m : ℕ) (a : ZMod d) :
     |(empiricalMeasure (· + 1) m : Measure ℕ).real {n | (n : ZMod d) = a} - (d : ℝ)⁻¹| <
       (m + 1 : ℝ)⁻¹ := by
@@ -118,15 +127,16 @@ theorem abs_empiricalMeasure_add_one_real_natCast_eq_sub_inv_lt (m : ℕ) (a : Z
   · have hR0 : (0 : ℝ) ≤ (((m + 1) % d : ℕ) : ℝ) / d := by positivity
     constructor <;> linarith
 
-/-- Over a complete period, `d ∣ N`, every residue modulo `d` has probability exactly `1 / d`. -/
+/-- Over a complete period, $`d \mid N`, every residue modulo {lean}`d` has probability exactly
+$`1 / d`. -/
 theorem empiricalMeasure_add_one_real_natCast_eq_of_dvd {m : ℕ} (h : d ∣ m + 1) (a : ZMod d) :
     (empiricalMeasure (· + 1) m : Measure ℕ).real {n | (n : ZMod d) = a} = (d : ℝ)⁻¹ := by
   have := empiricalMeasure_add_one_real_natCast_eq_sub_inv m a
   simpa [Nat.mod_eq_zero_of_dvd h, sub_eq_zero] using this
 
-/-- The absolute errors of the residue probabilities modulo `d` against the uniform value `1 / d`
-sum to exactly `2 R (d - R) / (N d)`, where `R = N % d`. Half of this sum is the total variation
-distance between the law of the residue and the uniform law on `ZMod d`. -/
+/-- The absolute errors of the residue probabilities modulo {lean}`d` against the uniform value
+$`1 / d` sum to exactly $`2 R (d - R) / (N d)`, where $`R = N \bmod d`. Half of this sum is the
+total variation distance between the law of the residue and the uniform law on {lean}`ZMod d`. -/
 theorem sum_abs_empiricalMeasure_add_one_real_natCast_eq_sub_inv (m : ℕ) :
     ∑ a : ZMod d,
         |(empiricalMeasure (· + 1) m : Measure ℕ).real {n | (n : ZMod d) = a} - (d : ℝ)⁻¹| =
@@ -151,8 +161,8 @@ section Integral
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- Averaging a function of the residue modulo `d` over `{1, …, N}` is weighting each residue by its
-probability. -/
+/-- Averaging a function of the residue modulo {lean}`d` over $`\{1, \dots, N\}` is weighting each
+residue by its probability. -/
 theorem integral_empiricalMeasure_add_one_natCast_eq_sum (m : ℕ) (F : ZMod d → E) :
     ∫ n, F (n : ZMod d) ∂(empiricalMeasure (· + 1) m : Measure ℕ) =
       ∑ a, (empiricalMeasure (· + 1) m : Measure ℕ).real {n | (n : ZMod d) = a} • F a := by
@@ -163,8 +173,8 @@ theorem integral_empiricalMeasure_add_one_natCast_eq_sum (m : ℕ) (F : ZMod d �
     ZMod.card_filter_range_natCast_add_one_eq, inv_mul_eq_div]
   simp only [Nat.cast_add, Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
 
-/-- Over a complete period, `d ∣ N`, averaging a function of the residue modulo `d` over
-`{1, …, N}` is averaging it uniformly over `ZMod d`. -/
+/-- Over a complete period, $`d \mid N`, averaging a function of the residue modulo {lean}`d` over
+$`\{1, \dots, N\}` is averaging it uniformly over {lean}`ZMod d`. -/
 theorem integral_empiricalMeasure_add_one_natCast_of_dvd {m : ℕ} (h : d ∣ m + 1)
     (F : ZMod d → E) :
     ∫ n, F (n : ZMod d) ∂(empiricalMeasure (· + 1) m : Measure ℕ) = (d : ℝ)⁻¹ • ∑ a, F a := by
@@ -173,9 +183,9 @@ theorem integral_empiricalMeasure_add_one_natCast_of_dvd {m : ℕ} (h : d ∣ m 
 
 end Integral
 
-/-- The error of the residue average of `F` against its uniform average, split between the heavy
-residues, each overweighted by `(d - R) / (N d)`, and the others, each underweighted by
-`R / (N d)`. -/
+/-- The error of the residue average of {lean}`F` against its uniform average, split between the
+heavy residues, each overweighted by $`(d - R) / (N d)`, and the others, each underweighted by
+$`R / (N d)`. -/
 private lemma integral_empiricalMeasure_add_one_natCast_sub_eq (m : ℕ) (F : ZMod d → ℝ) :
     ∫ n, F (n : ZMod d) ∂(empiricalMeasure (· + 1) m : Measure ℕ) - (d : ℝ)⁻¹ * ∑ a, F a =
       (d - ((m + 1) % d : ℕ)) / ((m + 1) * d) * ∑ a with (a - 1).val < (m + 1) % d, F a -
@@ -190,9 +200,9 @@ private lemma integral_empiricalMeasure_add_one_natCast_sub_eq (m : ℕ) (F : ZM
   simp_rw [← sub_mul, key]
   rw [sum_ite, sum_neg_distrib, ← mul_sum, ← mul_sum, ← sub_eq_add_neg]
 
-/-- For a function `F` of the residue modulo `d` with values in `[L, U]`, its average over
-`{1, …, N}` is within `(U - L) R (d - R) / (N d)` of its uniform average over `ZMod d`, where
-`R = N % d`. -/
+/-- For a function {lean}`F` of the residue modulo {lean}`d` with values in $`[L, U]`, its average
+over $`\{1, \dots, N\}` is within $`(U - L) R (d - R) / (N d)` of its uniform average over
+{lean}`ZMod d`, where $`R = N \bmod d`. -/
 theorem abs_integral_empiricalMeasure_add_one_natCast_sub_le (m : ℕ) {F : ZMod d → ℝ} {L U : ℝ}
     (hL : ∀ a, L ≤ F a) (hU : ∀ a, F a ≤ U) :
     |∫ n, F (n : ZMod d) ∂(empiricalMeasure (· + 1) m : Measure ℕ) - (d : ℝ)⁻¹ * ∑ a, F a| ≤
@@ -218,10 +228,10 @@ theorem abs_integral_empiricalMeasure_add_one_natCast_sub_le (m : ℕ) {F : ZMod
   · linear_combination mul_le_mul_of_nonneg_left h₁L hc₁ + mul_le_mul_of_nonneg_left h₂U hc₂
   · linear_combination mul_le_mul_of_nonneg_left h₁U hc₁ + mul_le_mul_of_nonneg_left h₂L hc₂
 
-/-- For every set `A` of residues modulo `d`, the probability that the residue of a uniform sample
-from `{1, …, N}` lies in `A` is within `R (d - R) / (N d)` of `|A| / d`, where `R = N % d`. The
-heavy residues attain the bound
-(`empiricalMeasure_add_one_real_val_natCast_sub_one_lt_sub_div`). -/
+/-- For every set {lean}`A` of residues modulo {lean}`d`, the probability that the residue of a
+uniform sample from $`\{1, \dots, N\}` lies in {lean}`A` is within $`R (d - R) / (N d)` of
+$`|A| / d`, where $`R = N \bmod d`. The heavy residues attain the bound
+({forward}`empiricalMeasure_add_one_real_val_natCast_sub_one_lt_sub_div`). -/
 theorem abs_empiricalMeasure_add_one_real_natCast_mem_sub_le (m : ℕ) (A : Finset (ZMod d)) :
     |(empiricalMeasure (· + 1) m : Measure ℕ).real {n | (n : ZMod d) ∈ A} - #A / (d : ℝ)| ≤
       ((m + 1) % d : ℕ) * (d - ((m + 1) % d : ℕ)) / ((m + 1) * d) := by
@@ -234,8 +244,8 @@ theorem abs_empiricalMeasure_add_one_real_natCast_mem_sub_le (m : ℕ) (A : Fins
     simp [Set.indicator_apply]
   · simp [div_eq_inv_mul]
 
-/-- The heavy residues `a`, those with `(a - 1).val < R` where `R = N % d`, are hit with probability
-exactly `R (d - R) / (N d)` more than their uniform share `R / d`. -/
+/-- The heavy residues $`a`, those with $`\operatorname{val}(a - 1) < R` where $`R = N \bmod d`, are
+hit with probability exactly $`R (d - R) / (N d)` more than their uniform share $`R / d`. -/
 theorem empiricalMeasure_add_one_real_val_natCast_sub_one_lt_sub_div (m : ℕ) :
     (empiricalMeasure (· + 1) m : Measure ℕ).real {n | ((n : ZMod d) - 1).val < (m + 1) % d} -
         ((m + 1) % d : ℕ) / (d : ℝ) =

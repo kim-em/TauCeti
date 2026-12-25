@@ -12,19 +12,22 @@ import Mathlib.FieldTheory.Finite.Basic
 import TauCeti.NumberTheory.BinaryQuartic.Dehomogenize
 import TauCeti.RingTheory.Polynomial.Monic.Squarefree
 
+set_option doc.verso true
+
 /-!
 # Nonsingular binary quartic forms over a finite field
 
-Over a finite field `𝔽_q` there are `q² (q + 1) (q - 1)²` binary quartic forms with nonzero
-discriminant, in every characteristic. This is the count of nonsingular quartics that Bhargava
-and Shankar compare with the size of `PGL₂(𝔽_q)` times the number of invariant pairs `(I, J)` of
-nonzero discriminant, in order to show that every nonsingular quartic over `𝔽_p` is soluble.
+Over a finite field $`\mathbb{F}_q` there are $`q^2 (q + 1) (q - 1)^2` binary quartic forms with
+nonzero discriminant, in every characteristic. This is the count of nonsingular quartics that
+Bhargava and Shankar compare with the size of $`\operatorname{PGL}_2(\mathbb{F}_q)` times the number
+of invariant pairs $`(I, J)` of nonzero discriminant, in order to show that every nonsingular
+quartic over $`\mathbb{F}_p` is soluble.
 
-A form `f` has `Δ(f) ≠ 0` exactly when its dehomogenization `f(X, 1)` is squarefree of degree
-four or three (`TauCeti.BinaryQuartic.disc_ne_zero_iff`, finite fields being perfect). The
-dehomogenization identifies binary quartics with the polynomials of degree at most four, and
-there are `(q - 1)(q⁴ - q³)` squarefree quartics and `(q - 1)(q³ - q²)` squarefree cubics
-(`Polynomial.ncard_setOf_squarefree_natDegree_eq`); the sum is `(q - 1)(q⁴ - q²)`.
+A form $`f` has $`\Delta(f) \ne 0` exactly when its dehomogenization $`f(X, 1)` is squarefree of
+degree four or three ({name}`TauCeti.BinaryQuartic.disc_ne_zero_iff`, finite fields being perfect).
+The dehomogenization identifies binary quartics with the polynomials of degree at most four, and
+there are $`(q - 1)(q^4 - q^3)` squarefree quartics and $`(q - 1)(q^3 - q^2)` squarefree cubics
+({name}`Polynomial.ncard_setOf_squarefree_natDegree_eq`); the sum is $`(q - 1)(q^4 - q^2)`.
 
 ## References
 
@@ -41,8 +44,8 @@ namespace TauCeti.BinaryQuartic
 
 variable (K : Type*) [Field K] [Finite K]
 
-/-- **Count of nonsingular binary quartic forms over a finite field.** Over a finite field with
-`q` elements, `q² (q + 1) (q - 1)²` binary quartic forms have nonzero discriminant. -/
+/-- *Count of nonsingular binary quartic forms over a finite field.* Over a finite field with
+$`q` elements, $`q^2 (q + 1) (q - 1)^2` binary quartic forms have nonzero discriminant. -/
 theorem ncard_setOf_disc_ne_zero :
     {f : BinaryQuartic K | f.disc ≠ 0}.ncard =
       Nat.card K ^ 2 * (Nat.card K + 1) * (Nat.card K - 1) ^ 2 := by

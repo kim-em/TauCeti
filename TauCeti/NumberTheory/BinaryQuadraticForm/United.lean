@@ -7,32 +7,38 @@ module
 
 public import TauCeti.NumberTheory.BinaryQuadraticForm.CoprimeValue
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # United representatives of pairs of primitive forms
 
-Dirichlet composition is defined on pairs of forms in the *united* shape `(a, B, a'C)`,
-`(a', B, aC)`: the same middle coefficient, and last coefficients exchanging the leading ones.
-Their composition is `(aa', B, C)`. This file proves that every pair of primitive integral forms
+Dirichlet composition is defined on pairs of forms in the _united_ shape $`(a, B, a'C)`,
+$`(a', B, aC)`: the same middle coefficient, and last coefficients exchanging the leading ones.
+Their composition is $`(aa', B, C)`. This file proves that every pair of primitive integral forms
 of the same discriminant is properly equivalent to a pair in this shape, so any two proper
 classes have representatives to which the Dirichlet composition formula applies.
 
 The argument has two steps.
 
-* A primitive form properly represents an integer prime to any given nonzero `M`
-  (`IsPrimitive.exists_isCoprime_eval` in `CoprimeValue`, Cox Lemma 2.25).
+* A primitive form properly represents an integer prime to any given nonzero $`M`
+  ({name (full := TauCeti.BinaryQuadraticForm.IsPrimitive.exists_isCoprime_eval)}`IsPrimitive.exists_isCoprime_eval`
+  in {module}`TauCeti.NumberTheory.BinaryQuadraticForm.CoprimeValue`, Cox Lemma 2.25).
 * Two forms of the same discriminant with coprime leading coefficients become united after
-  translations `T ^ k` and `T ^ l` (`exists_T_zpow_smul_eq_united`, the coprime case of Cox
-  Lemma 3.2). The middle coefficients have the same parity, so a Bézout relation between
-  the leading coefficients makes them equal; the equality `a c₁ = a' c₂` of the two products of
-  outer coefficients then forces the united shape.
+  translations $`T^k` and $`T^l`
+  ({forward (full := TauCeti.BinaryQuadraticForm.exists_T_zpow_smul_eq_united)}`exists_T_zpow_smul_eq_united`,
+  the coprime case of Cox Lemma 3.2). The middle coefficients have the same parity, so a Bézout
+  relation between the leading coefficients makes them equal; the equality $`a c_1 = a' c_2` of the
+  two products of outer coefficients then forces the united shape.
 
-Moving a value prime to `a` into the leading coefficient of the second form and combining both
-steps gives `exists_smul_eq_united`.
+Moving a value prime to $`a` into the leading coefficient of the second form and combining both
+steps gives
+{forward (full := TauCeti.BinaryQuadraticForm.exists_smul_eq_united)}`exists_smul_eq_united`.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §2, Lemma 2.25, and §3, Lemma 3.2.
+* D. A. Cox, _Primes of the Form x² + ny²_, §2, Lemma 2.25, and §3, Lemma 3.2.
 -/
 
 public section
@@ -45,10 +51,10 @@ namespace TauCeti.BinaryQuadraticForm
 
 section United
 
-/-- **Forms with coprime leading coefficients become united after translations** (the coprime
-case of Cox, Lemma 3.2). If `f` and `g` have the same discriminant and coprime leading
-coefficients, then translations `T ^ k` and `T ^ l` take them to `(f.a, B, g.a C)` and
-`(g.a, B, f.a C)`. -/
+/-- *Forms with coprime leading coefficients become united after translations* (the coprime case of
+Cox, Lemma 3.2). If {lean}`f` and {lean}`g` have the same discriminant and coprime leading
+coefficients, then translations $`T^k` and $`T^l` take them to ({lean}`f.a`, $`B`,
+{lean}`g.a`$`\,C`) and ({lean}`g.a`, $`B`, {lean}`f.a`$`\,C`). -/
 theorem exists_T_zpow_smul_eq_united {f g : BinaryQuadraticForm ℤ}
     (hD : f.discrim = g.discrim) (hco : IsCoprime f.a g.a) :
     ∃ k l B C : ℤ, ModularGroup.T ^ k • f = ⟨f.a, B, g.a * C⟩ ∧
@@ -85,10 +91,10 @@ theorem exists_T_zpow_smul_eq_united {f g : BinaryQuadraticForm ℤ}
   · rw [T_zpow_smul, hc]
   · rw [T_zpow_smul, ← hb, ← hC]
 
-/-- **Every pair of primitive forms of the same discriminant has united representatives.** Two
-primitive integral forms of the same discriminant are properly equivalent to forms
-`(a, B, a'C)` and `(a', B, aC)` with `a` and `a'` coprime. The Dirichlet composition of these
-representatives is `(aa', B, C)`. -/
+/-- *Every pair of primitive forms of the same discriminant has united representatives.* Two
+primitive integral forms of the same discriminant are properly equivalent to forms $`(a, B, a'C)`
+and $`(a', B, aC)` with {name}`a` and $`a'` coprime. The Dirichlet composition of these
+representatives is $`(aa', B, C)`. -/
 theorem exists_smul_eq_united {f g : BinaryQuadraticForm ℤ} (hf : f.IsPrimitive)
     (hg : g.IsPrimitive) (hD : f.discrim = g.discrim) :
     ∃ (γ δ : SL(2, ℤ)) (a a' B C : ℤ), IsCoprime a a' ∧

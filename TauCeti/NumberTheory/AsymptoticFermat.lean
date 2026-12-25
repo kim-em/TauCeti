@@ -6,27 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.NumberTheory.FLT.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Asymptotic Fermat
 
-**Asymptotic Fermat** is the statement that Fermat's Last Theorem holds for every sufficiently
-large exponent: there is an `N` such that `aⁿ + bⁿ = cⁿ` has no solution in positive integers for
-any `n ≥ N`. It is the form of Fermat's Last Theorem that conjectural bounds of Szpiro or abc type
-yield through the Frey curve, with an `N` that depends on the unknown constant of the conjecture.
+*Asymptotic Fermat* is the statement that Fermat's Last Theorem holds for every sufficiently large
+exponent: there is an $`N` such that $`a^n + b^n = c^n` has no solution in positive integers for any
+$`n \ge N`. It is the form of Fermat's Last Theorem that conjectural bounds of Szpiro or abc type
+yield through the Frey curve, with an $`N` that depends on the unknown constant of the conjecture.
 It says nothing about any particular exponent.
 
 ## Main definitions
 
-* `TauCeti.AsymptoticFermat`: Fermat's Last Theorem holds for every sufficiently large exponent.
+* {forward}`TauCeti.AsymptoticFermat`: Fermat's Last Theorem holds for every sufficiently large
+  exponent.
 
 ## Main results
 
-* `FermatLastTheorem.asymptoticFermat`: Fermat's Last Theorem implies asymptotic Fermat.
+* {forward}`FermatLastTheorem.asymptoticFermat`: Fermat's Last Theorem implies asymptotic Fermat.
 
 ## References
 
-* J. Oesterlé, *Nouvelles approches du « théorème » de Fermat*, Séminaire Bourbaki, exposé 694
+* J. Oesterlé, _Nouvelles approches du « théorème » de Fermat_, Séminaire Bourbaki, exposé 694
   (1988), Astérisque 161–162, 165–186.
 -/
 
@@ -34,18 +38,18 @@ public section
 
 namespace TauCeti
 
-/-- **Asymptotic Fermat**: Fermat's Last Theorem holds for every sufficiently large exponent, that
-is, there is an `N` such that `aⁿ + bⁿ = cⁿ` has no solution in positive integers for any
-`n ≥ N`. -/
+/-- *Asymptotic Fermat*: Fermat's Last Theorem holds for every sufficiently large exponent, that
+is, there is an $`N` such that $`a^n + b^n = c^n` has no solution in positive integers for any
+$`n \ge N`. -/
 def AsymptoticFermat : Prop :=
   ∃ N : ℕ, ∀ n ≥ N, FermatLastTheoremFor n
 
-/-- The defining characterization of `TauCeti.AsymptoticFermat`. This is the interface to it
+/-- The defining characterization of {name}`TauCeti.AsymptoticFermat`. This is the interface to it
 outside its defining module. -/
 theorem asymptoticFermat_iff : AsymptoticFermat ↔ ∃ N : ℕ, ∀ n ≥ N, FermatLastTheoremFor n :=
   Iff.rfl
 
-/-- Fermat's Last Theorem implies asymptotic Fermat, with `N = 3`. -/
+/-- Fermat's Last Theorem implies asymptotic Fermat, with $`N = 3`. -/
 theorem _root_.FermatLastTheorem.asymptoticFermat (h : FermatLastTheorem) : AsymptoticFermat :=
   ⟨3, h⟩
 

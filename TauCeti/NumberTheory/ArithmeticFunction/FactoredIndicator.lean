@@ -6,46 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The indicator of the integers factored over a set of primes
 
-For a set `S` of natural numbers, say that `n` is `S`-factored when `n ≠ 0` and every prime factor
-of `n` lies in `S`; only the primes of `S` matter, and for finite `S` these are Mathlib's
-`Nat.factoredNumbers S`. This file defines the indicator `1_{⟨S⟩}` of the `S`-factored numbers as
-an arithmetic function, `ArithmeticFunction.factoredIndicator S`, which is the product
-`∏_{p ∣ n} 1_S(p)` over the prime factors of `n` and hence multiplicative.
+For a set $`S` of natural numbers, say that $`n` is $`S`-factored when $`n \ne 0` and every prime
+factor of $`n` lies in $`S`; only the primes of $`S` matter, and for finite $`S` these are Mathlib's
+{name (scope := "Mathlib.NumberTheory.SmoothNumbers")}`Nat.factoredNumbers` $`S`. This file
+defines the indicator $`1_{\langle S\rangle}` of the $`S`-factored numbers as an arithmetic
+function, {forward}`ArithmeticFunction.factoredIndicator` $`S`, which is the product
+$`\prod_{p \mid n} 1_S(p)` over the prime factors of $`n` and hence multiplicative.
 
-The main result describes the Möbius function restricted to the `S`-factored numbers as a
-Dirichlet convolution: `μ · 1_{⟨S⟩} = 1_{⟨Sᶜ⟩} * μ`, that is,
+The main result describes the Möbius function restricted to the $`S`-factored numbers as a Dirichlet
+convolution: $`\mu \cdot 1_{\langle S\rangle} = 1_{\langle S^c\rangle} \cdot \mu`, that is,
 
-  `1_{⟨S⟩}(n) μ(n) = ∑_{a b = n} 1_{⟨Sᶜ⟩}(a) μ(b)`,
+  $`1_{\langle S\rangle}(n) \mu(n) = \sum_{a b = n} 1_{\langle S^c\rangle}(a) \mu(b)`,
 
-where `a` runs over the integers all of whose prime factors lie outside `S`. Equivalently,
-`∑_{d ∣ n, d ∈ ⟨S⟩} μ(d)` is `1` when no prime factor of `n` lies in `S` and `0` otherwise. For
-`S = {p | ¬ p ∣ q}` the left side is `μ(n)` on the `n` coprime to `q` and `0` elsewhere, and `a`
-runs over the divisors of the powers of `q`. Summing the convolution identity writes the
-summatory functions of the Möbius function restricted to `⟨S⟩` through the unrestricted ones at
-the arguments `x / a`, which is how explicit bounds for the coprime Möbius sums are deduced from
-bounds for the full sums.
+where $`a` runs over the integers all of whose prime factors lie outside $`S`. Equivalently,
+$`\sum_{d \mid n, d \in \langle S\rangle} \mu(d)` is $`1` when no prime factor of $`n` lies in $`S`
+and $`0` otherwise. For {forward_lean}`(S : Set ℕ) = {p | ¬ p ∣ q}` the left side is $`\mu(n)` on
+the $`n` coprime to $`q` and $`0` elsewhere, and $`a` runs over the divisors of the powers of $`q`.
+Summing the convolution identity writes the summatory functions of the Möbius function restricted to
+$`\langle S\rangle` through the unrestricted ones at the arguments $`x / a`, which is how explicit
+bounds for the coprime Möbius sums are deduced from bounds for the full sums.
 
 ## Main declarations
 
-* `ArithmeticFunction.factoredIndicator`: the indicator of the `S`-factored numbers.
-* `ArithmeticFunction.factoredIndicator_apply`: its value, `1` at the `n ≠ 0` all of whose prime
-  factors lie in `S` and `0` elsewhere.
-* `ArithmeticFunction.factoredIndicator_apply_prime`: its value at a prime `p`, `1` when `p ∈ S`
-  and `0` otherwise.
-* `ArithmeticFunction.isMultiplicative_factoredIndicator`: it is multiplicative.
-* `ArithmeticFunction.coe_moebius_pmul_factoredIndicator_apply`: `(μ · 1_{⟨S⟩})(n)` is `μ(n)` on
-  the `S`-factored `n` and `0` elsewhere.
-* `ArithmeticFunction.coe_moebius_pmul_factoredIndicator_mul_coe_zeta`:
-  `(μ · 1_{⟨S⟩}) * ζ = 1_{⟨Sᶜ⟩}`.
-* `ArithmeticFunction.coe_moebius_pmul_factoredIndicator`: `μ · 1_{⟨S⟩} = 1_{⟨Sᶜ⟩} * μ`.
+* {forward}`ArithmeticFunction.factoredIndicator`: the indicator of the $`S`-factored numbers.
+* {forward}`ArithmeticFunction.factoredIndicator_apply`: its value, $`1` at the $`n \ne 0` all of
+  whose prime factors lie in $`S` and $`0` elsewhere.
+* {forward}`ArithmeticFunction.factoredIndicator_apply_prime`: its value at a prime $`p`, $`1` when
+  $`p \in S` and $`0` otherwise.
+* {forward}`ArithmeticFunction.isMultiplicative_factoredIndicator`: it is multiplicative.
+* {forward}`ArithmeticFunction.coe_moebius_pmul_factoredIndicator_apply`:
+  $`(\mu \cdot 1_{\langle S\rangle})(n)` is $`\mu(n)` on the $`S`-factored $`n` and $`0` elsewhere.
+* {forward}`ArithmeticFunction.coe_moebius_pmul_factoredIndicator_mul_coe_zeta`:
+  $`(\mu \cdot 1_{\langle S\rangle}) \cdot \zeta = 1_{\langle S^c\rangle}`.
+* {forward}`ArithmeticFunction.coe_moebius_pmul_factoredIndicator`:
+  $`\mu \cdot 1_{\langle S\rangle} = 1_{\langle S^c\rangle} \cdot \mu`.
 
 ## References
 
-* O. Ramaré, *Explicit estimates on several summatory functions involving the Moebius function*,
+* O. Ramaré, _Explicit estimates on several summatory functions involving the Moebius function_,
   Math. Comp. 84 (2015), 1359–1387, the decomposition preceding Lemma 1.9.
 -/
 
@@ -63,15 +68,15 @@ section CommMonoidWithZero
 variable [CommMonoidWithZero R]
 
 open Classical in
-/-- The indicator `1_{⟨S⟩}` of the `S`-factored numbers as an arithmetic function: `1` at the
-`n ≠ 0` all of whose prime factors lie in `S`, and `0` elsewhere. It is the product
-`∏_{p ∣ n} 1_S(p)` over the prime factors of `n`. -/
+/-- The indicator $`1_{\langle S\rangle}` of the {lean}`S`-factored numbers as an arithmetic
+function: $`1` at the $`n \ne 0` all of whose prime factors lie in {lean}`S`, and $`0` elsewhere. It
+is the product $`\prod_{p \mid n} 1_S(p)` over the prime factors of $`n`. -/
 noncomputable def factoredIndicator (S : Set ℕ) : ArithmeticFunction R :=
   prodPrimeFactors fun p ↦ if p ∈ S then 1 else 0
 
 open Classical in
-/-- `1_{⟨S⟩}(n)` is `1` when `n ≠ 0` and every prime factor of `n` lies in `S`, and `0`
-otherwise. -/
+/-- $`1_{\langle S\rangle}(n)` is $`1` when $`n \ne 0` and every prime factor of {lean}`n` lies in
+{lean}`S`, and $`0` otherwise. -/
 theorem factoredIndicator_apply (S : Set ℕ) (n : ℕ) :
     factoredIndicator S n = if n ≠ 0 ∧ ∀ p ∈ n.primeFactors, p ∈ S then (1 : R) else 0 := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -79,14 +84,15 @@ theorem factoredIndicator_apply (S : Set ℕ) (n : ℕ) :
   rw [factoredIndicator, prodPrimeFactors_apply hn, prod_boole]
   simp [hn]
 
-/-- `1_{⟨S⟩}(n) = 1` when `n ≠ 0` and every prime factor of `n` lies in `S`. -/
+/-- $`1_{\langle S\rangle}(n) = 1` when $`n \ne 0` and every prime factor of {lean}`n` lies in
+{lean}`S`. -/
 theorem factoredIndicator_apply_of_forall {S : Set ℕ} {n : ℕ} (hn : n ≠ 0)
     (h : ∀ p ∈ n.primeFactors, p ∈ S) : factoredIndicator S n = (1 : R) := by
   classical
   rw [factoredIndicator_apply, ite_eq_left_iff]
   exact fun h' ↦ absurd ⟨hn, h⟩ h'
 
-/-- `1_{⟨S⟩}(n) = 0` when some prime factor of `n` lies outside `S`. -/
+/-- $`1_{\langle S\rangle}(n) = 0` when some prime factor of {lean}`n` lies outside {lean}`S`. -/
 theorem factoredIndicator_apply_of_exists {S : Set ℕ} {n : ℕ}
     (h : ∃ p ∈ n.primeFactors, p ∉ S) : factoredIndicator S n = (0 : R) := by
   classical
@@ -95,14 +101,14 @@ theorem factoredIndicator_apply_of_exists {S : Set ℕ} {n : ℕ}
   exact fun h' ↦ absurd (h'.2 p hp) hpS
 
 open Classical in
-/-- At a prime `p`, `1_{⟨S⟩}(p)` is `1` when `p ∈ S` and `0` otherwise. -/
+/-- At a prime {lean}`p`, $`1_{\langle S\rangle}(p)` is $`1` when $`p \in S` and $`0` otherwise. -/
 @[simp]
 theorem factoredIndicator_apply_prime (S : Set ℕ) {p : ℕ} (hp : p.Prime) :
     factoredIndicator S p = if p ∈ S then (1 : R) else 0 := by
   rw [factoredIndicator_apply, hp.primeFactors]
   simp [hp.ne_zero]
 
-/-- The indicator of the `S`-factored numbers is multiplicative. -/
+/-- The indicator of the {lean}`S`-factored numbers is multiplicative. -/
 @[arith_mult]
 theorem isMultiplicative_factoredIndicator (S : Set ℕ) :
     (factoredIndicator S : ArithmeticFunction R).IsMultiplicative :=
@@ -115,7 +121,8 @@ section CommRing
 variable [CommRing R]
 
 open Classical in
-/-- `(μ · 1_{⟨S⟩})(n)` is `μ(n)` when every prime factor of `n` lies in `S`, and `0` otherwise. -/
+/-- $`(\mu \cdot 1_{\langle S\rangle})(n)` is $`\mu(n)` when every prime factor of {lean}`n` lies in
+{lean}`S`, and $`0` otherwise. -/
 theorem coe_moebius_pmul_factoredIndicator_apply (S : Set ℕ) (n : ℕ) :
     (μ : ArithmeticFunction R).pmul (factoredIndicator S) n =
       if ∀ p ∈ n.primeFactors, p ∈ S then (μ n : R) else 0 := by
@@ -124,8 +131,9 @@ theorem coe_moebius_pmul_factoredIndicator_apply (S : Set ℕ) (n : ℕ) :
   rw [pmul_apply, intCoe_apply, factoredIndicator_apply]
   split_ifs <;> simp_all
 
-/-- Summing the Möbius function over the `S`-factored divisors of `n` gives `1` when no prime
-factor of `n` lies in `S`, and `0` otherwise: `(μ · 1_{⟨S⟩}) * ζ = 1_{⟨Sᶜ⟩}`. -/
+/-- Summing the Möbius function over the {lean}`S`-factored divisors of $`n` gives $`1` when no
+prime factor of $`n` lies in {lean}`S`, and $`0` otherwise:
+$`(\mu \cdot 1_{\langle S\rangle}) \cdot \zeta = 1_{\langle S^c\rangle}`. -/
 theorem coe_moebius_pmul_factoredIndicator_mul_coe_zeta (S : Set ℕ) :
     (μ : ArithmeticFunction R).pmul (factoredIndicator S) * (ζ : ArithmeticFunction R) =
       factoredIndicator Sᶜ := by
@@ -141,9 +149,9 @@ theorem coe_moebius_pmul_factoredIndicator_mul_coe_zeta (S : Set ℕ) :
   rw [factoredIndicator_apply_prime S hp]
   by_cases hpS : p ∈ S <;> simp [hpS]
 
-/-- The Möbius function restricted to the `S`-factored numbers is a Dirichlet convolution of `μ`
-with the indicator of the numbers all of whose prime factors lie outside `S`:
-`μ · 1_{⟨S⟩} = 1_{⟨Sᶜ⟩} * μ`. -/
+/-- The Möbius function restricted to the {lean}`S`-factored numbers is a Dirichlet convolution of
+$`\mu` with the indicator of the numbers all of whose prime factors lie outside {lean}`S`:
+$`\mu \cdot 1_{\langle S\rangle} = 1_{\langle S^c\rangle} \cdot \mu`. -/
 theorem coe_moebius_pmul_factoredIndicator (S : Set ℕ) :
     (μ : ArithmeticFunction R).pmul (factoredIndicator S) =
       (factoredIndicator Sᶜ : ArithmeticFunction R) * μ := by

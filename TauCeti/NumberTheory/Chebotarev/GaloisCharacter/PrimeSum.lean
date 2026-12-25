@@ -10,25 +10,32 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logari
 public import TauCeti.NumberTheory.Chebotarev.FrobeniusPrimeSet
 public import TauCeti.NumberTheory.Chebotarev.GaloisCharacter.Orthogonality
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.IdealZetaSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prime sums of Galois characters
 
-For a finite Galois extension `L / K` of number fields and a character `χ` of `Gal(L/K)`, the
-prime sum `P_χ(t) = ∑_𝔭 χ(Frob 𝔭) N𝔭^{-t}` of the ideal weight `MonoidHom.galoisCharacterWeight χ`
-is the input to character-sum proofs of Chebotarev density. This file records how these prime sums
-combine. When `Gal(L/K)` is abelian, character orthogonality turns `∑_χ χ(σ)⁻¹ P_χ(t)` into
-`#Gal(L/K)` times the prime zeta sum over the Frobenius fibre of `σ`. The trivial character
-contributes the prime zeta sum over the unramified primes.
+For a finite Galois extension $`L / K` of number fields and a character $`\chi` of
+$`\operatorname{Gal}(L/K)`, the prime sum
+$`P_{\chi}(t) = \sum_{\mathfrak{p}} \chi(\operatorname{Frob}(\mathfrak{p})) N\mathfrak{p}^{-t}` of
+the ideal weight $`\operatorname{galoisCharacterWeight}(\chi)` is the input to character-sum proofs
+of Chebotarev density. This file records how these prime sums combine. When
+$`\operatorname{Gal}(L/K)` is abelian, character orthogonality turns
+$`\sum_{\chi} \chi(\sigma)^{-1} P_{\chi}(t)` into $`\#\operatorname{Gal}(L/K)` times the prime zeta
+sum over the Frobenius fibre of $`\sigma`. The trivial character contributes the prime zeta sum over
+the unramified primes.
 
 ## Main results
 
-* `AlgEquiv.sum_inv_mul_galoisCharacterWeight_apply_eq_ite`: character orthogonality at every
-  height-one prime, ramified or not.
-* `MonoidHom.primeSum_galoisCharacterWeight_one`: the prime sum of the trivial character is the
-  prime zeta sum over the unramified primes.
-* `AlgEquiv.natCard_mul_primeIdealZetaSum_frobeniusPrimeSet`: for `t > 1`, `#Gal(L/K)` times the
-  prime zeta sum over the Frobenius fibre of `σ` is `∑_χ χ(σ)⁻¹ P_χ(t)`.
+* {forward}`AlgEquiv.sum_inv_mul_galoisCharacterWeight_apply_eq_ite`: character orthogonality at
+  every height-one prime, ramified or not.
+* {forward}`MonoidHom.primeSum_galoisCharacterWeight_one`: the prime sum of the trivial character is
+  the prime zeta sum over the unramified primes.
+* {forward}`AlgEquiv.natCard_mul_primeIdealZetaSum_frobeniusPrimeSet`: for $`t > 1`,
+  $`\#\operatorname{Gal}(L/K)` times the prime zeta sum over the Frobenius fibre of $`\sigma` is
+  $`\sum_{\chi} \chi(\sigma)^{-1} P_{\chi}(t)`.
 -/
 
 public section
@@ -55,9 +62,11 @@ end MonoidHom
 namespace AlgEquiv
 
 open scoped Classical IsMulCommutative in
-/-- **Character orthogonality at every prime.** For `L / K` abelian, the sum of
-`χ(σ)⁻¹ · galoisCharacterWeight χ 𝔭` over the characters `χ` of `Gal(L/K)` is `#Gal(L/K)` when
-`𝔭` lies in the Frobenius fibre of `σ`, and `0` otherwise, ramified primes included. -/
+/-- *Character orthogonality at every prime.* For $`L / K` abelian, the sum of
+$`\chi(\sigma)^{-1} \cdot \operatorname{galoisCharacterWeight}(\chi, \mathfrak{p})` over the
+characters $`\chi` of $`\operatorname{Gal}(L/K)` is $`\#\operatorname{Gal}(L/K)` when
+$`\mathfrak{p}` lies in the Frobenius fibre of {lean}`σ`, and $`0` otherwise, ramified primes
+included. -/
 theorem sum_inv_mul_galoisCharacterWeight_apply_eq_ite [IsMulCommutative (L ≃ₐ[K] L)]
     (σ : L ≃ₐ[K] L) (P : HeightOneSpectrum (𝓞 K)) :
     ∑ χ : (L ≃ₐ[K] L) →* ℂˣ,
@@ -75,8 +84,9 @@ theorem sum_inv_mul_galoisCharacterWeight_apply_eq_ite [IsMulCommutative (L ≃�
     have hc : ConjClasses.mk c.out = c := Quotient.out_eq c
     rw [← ConjClasses.mk_injective.eq_iff (a := c.out), hc]
 
-/-- **The Frobenius fibre by orthogonality.** For `L / K` abelian and `t > 1`, `#Gal(L/K)` times
-the prime zeta sum over the Frobenius fibre of `σ` is `∑_χ χ(σ)⁻¹ P_χ(t)`. -/
+/-- *The Frobenius fibre by orthogonality.* For $`L / K` abelian and $`t > 1`,
+$`\#\operatorname{Gal}(L/K)` times the prime zeta sum over the Frobenius fibre of {lean}`σ` is
+$`\sum_{\chi} \chi(\sigma)^{-1} P_{\chi}(t)`. -/
 theorem natCard_mul_primeIdealZetaSum_frobeniusPrimeSet [IsMulCommutative (L ≃ₐ[K] L)]
     (σ : L ≃ₐ[K] L) {t : ℝ} (ht : 1 < t) :
     (Nat.card (L ≃ₐ[K] L) : ℂ) *
