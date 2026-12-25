@@ -8,30 +8,33 @@ module
 public import TauCeti.LinearAlgebra.Trace.Nondegenerate
 public import Mathlib.Algebra.Group.Center
 import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centralizers and commutators under the trace pairing
 
-Let `V` be a finite-dimensional vector space over a field `K` and let `S` be a set of
-endomorphisms of `V`. Under the trace pairing `(f, g) ↦ trace (f * g)` on `Module.End K V`, the
-centralizer of `S` and the span of the commutators `d * g - g * d`, for `d ∈ S` and `g` any
-endomorphism, are orthogonal complements of each other. The identity
-`trace ((d * g - g * d) * h) = trace ((h * d - d * h) * g)`, a form of
-`LinearMap.trace_lie_mul_eq`, shows that the centralizer is the orthogonal complement of the
-commutators, and the trace pairing is nondegenerate
-(`LinearMap.nondegenerate_mul_compr₂_trace`), so the double orthogonal complement of a subspace is
-the subspace itself.
+Let $`V` be a finite-dimensional vector space over a field $`K` and let $`S` be a set of
+endomorphisms of $`V`. Under the trace pairing $`(f, g) \mapsto \operatorname{trace}(f \cdot g)` on
+$`\operatorname{End}_K(V)`, the centralizer of $`S` and the span of the commutators
+$`d \cdot g - g \cdot d`, for $`d \in S` and $`g` any endomorphism, are orthogonal complements of
+each other. The identity {tactic}`trace ((d * g - g * d) * h) = trace ((h * d - d * h) * g)`, a form
+of {name}`LinearMap.trace_lie_mul_eq`, shows that the centralizer is the orthogonal complement of
+the commutators, and the trace pairing is nondegenerate
+({name}`LinearMap.nondegenerate_mul_compr₂_trace`), so the double orthogonal complement of a
+subspace is the subspace itself.
 
-For `S` the commutant of a simple module this describes the relations among matrix coefficients:
+For $`S` the commutant of a simple module this describes the relations among matrix coefficients:
 the endomorphisms orthogonal to the image of the acting algebra are the sums of commutators with
 the commutant.
 
 ## Main results
 
-* `LinearMap.forall_mem_span_trace_mul_eq_zero_iff_mem_centralizer`: an endomorphism is
-  trace-orthogonal to all commutators with `S` exactly when it centralizes `S`.
-* `LinearMap.mem_span_mul_sub_mul_iff_forall_trace_mul_eq_zero`: an endomorphism is a sum of
-  commutators with `S` exactly when it is trace-orthogonal to the centralizer of `S`.
+* {forward}`LinearMap.forall_mem_span_trace_mul_eq_zero_iff_mem_centralizer`: an endomorphism is
+  trace-orthogonal to all commutators with $`S` exactly when it centralizes $`S`.
+* {forward}`LinearMap.mem_span_mul_sub_mul_iff_forall_trace_mul_eq_zero`: an endomorphism is a sum
+  of commutators with $`S` exactly when it is trace-orthogonal to the centralizer of $`S`.
 -/
 
 public section
@@ -43,7 +46,8 @@ section CommRing
 variable {K V : Type*} [CommRing K] [AddCommGroup V] [Module K V]
 
 /-- An endomorphism of a finite free module is orthogonal, for the trace pairing, to every
-commutator `d * g - g * d` with `d` in a set `S` exactly when it commutes with `S`. -/
+commutator $`d \cdot g - g \cdot d` with $`d` in a set {lean}`S` exactly when it commutes with
+{lean}`S`. -/
 theorem forall_mem_span_trace_mul_eq_zero_iff_mem_centralizer [Module.Free K V] [Module.Finite K V]
     (S : Set (Module.End K V))
     {h : Module.End K V} :
@@ -67,10 +71,10 @@ end CommRing
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
-/-- **The commutators with a set of endomorphisms are the trace-orthogonal complement of its
-centralizer.** An endomorphism `f` of a finite-dimensional vector space is a linear combination of
-commutators `d * g - g * d` with `d ∈ S` exactly when `trace (h * f) = 0` for every `h` commuting
-with `S`. -/
+/-- *The commutators with a set of endomorphisms are the trace-orthogonal complement of its
+centralizer.* An endomorphism {lean}`f` of a finite-dimensional vector space is a linear combination
+of commutators $`d \cdot g - g \cdot d` with $`d \in S` exactly when {tactic}`trace (h * f) = 0` for
+every $`h` commuting with {lean}`S`. -/
 theorem mem_span_mul_sub_mul_iff_forall_trace_mul_eq_zero (S : Set (Module.End K V))
     {f : Module.End K V} :
     f ∈ Submodule.span K (Set.image2 (fun d g ↦ d * g - g * d) S Set.univ) ↔

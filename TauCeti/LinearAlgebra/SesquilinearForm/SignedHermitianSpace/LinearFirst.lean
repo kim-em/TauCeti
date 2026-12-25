@@ -15,9 +15,10 @@ set_option doc.verso true
 # Signed hermitian spaces in the linear-first convention
 
 A signed hermitian space $`(V, k)` over a commutative ring $`K` with involution $`\sigma`
-(`TauCeti.SignedHermitianSpace K V σ ε`) carries a form $`k` that is $`\sigma`-semilinear in its
-first argument and linear in its second. Much of the literature on unitary groups, for instance the
-work of Gan, Gross and Prasad on the restriction problem, uses the opposite convention: a form $`h`
+({name}`TauCeti.SignedHermitianSpace`, of sign $`\varepsilon`) carries a form $`k` that is
+$`\sigma`-semilinear in its first argument and linear in its second. Much of the literature on
+unitary groups, for instance the work of Gan, Gross and Prasad on the restriction problem, uses the
+opposite convention: a form $`h`
 linear in its first argument and $`\sigma`-semilinear in its second, with
 $`h(a x, b y) = a \sigma(b) h(x, y)`. The two conventions are exchanged by swapping the arguments,
 $`h(x, y) = k(y, x)`, which is Mathlib's {name}`LinearMap.flip`. This file records that this swap is
@@ -40,7 +41,7 @@ verbatim in the linear-first convention:
   of $`k` and $`h` agree
   ({name (scope := "TauCeti.LinearAlgebra.Matrix.SesquilinearForm")}`LinearMap.det_toMatrix₂_flip`),
   so the two conventions give the same determinant classes;
-* over a field, the adjoint `signedHermitianHomAdjoint` of signed hermitian spaces,
+* over a field, the adjoint {name}`TauCeti.signedHermitianHomAdjoint` of signed hermitian spaces,
   characterized by $`k(X v, w) = k(v, X^{\tau} w)`, is also the adjoint for the linear-first forms,
   characterized by $`h(X v, w) = h(v, X^{\tau} w)`: neither an inverse nor a sign enters
   ({forward}`TauCeti.SignedHermitianSpace.signedHermitianHomAdjoint_eq_iff_isAdjointPair_flip`,
@@ -162,13 +163,13 @@ theorem signedHermitianHomAdjoint_eq_iff_isAdjointPair_flip {X : V₁ →ₗ[K] 
       rw [H₂.form_swap w (X v), hvw, ← H₁.form_swap]⟩
 
 /-- The adjoint $`a^*` of an endomorphism is its adjoint for the linear-first form:
-`h(a v, w) = h(v, a* w)`. -/
+$`h(a v, w) = h(v, a^* w)`. -/
 theorem isAdjointPair_flip_signedHermitianAdjoint (a : Module.End K V₁) :
     LinearMap.IsAdjointPair H₁.form.flip H₁.form.flip a (signedHermitianAdjoint H₁ a) := by
   simpa using isAdjointPair_flip_signedHermitianHomAdjoint H₁ H₁ a
 
 /-- *The adjoint of an endomorphism in the linear-first convention.* An endomorphism {lean}`b` is
-the adjoint of {lean}`a` exactly when `h(a v, w) = h(v, b w)` for the linear-first form
+the adjoint of {lean}`a` exactly when $`h(a v, w) = h(v, b w)` for the linear-first form
 $`h(x, y) = k(y, x)`. -/
 theorem signedHermitianAdjoint_eq_iff_isAdjointPair_flip {a b : Module.End K V₁} :
     signedHermitianAdjoint H₁ a = b ↔ LinearMap.IsAdjointPair H₁.form.flip H₁.form.flip a b := by

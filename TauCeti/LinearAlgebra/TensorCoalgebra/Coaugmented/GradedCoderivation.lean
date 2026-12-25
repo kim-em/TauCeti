@@ -9,45 +9,51 @@ public import TauCeti.Algebra.Module.GradedModule.Internal
 public import TauCeti.Algebra.Ring.NegOnePow
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Basic
 public import TauCeti.LinearAlgebra.TensorCoalgebra.GradedCoderivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded coderivations of the coaugmented tensor coalgebra
 
-`TauCeti.LinearAlgebra.TensorCoalgebra.GradedCoderivation` packages the `q`-twisted co-Leibniz
-rule for the reduced tensor coalgebra `T = ⨁_{n ≥ 1} M^{⊗ n}`.  The coaugmented tensor coalgebra
-`TauCeti.TensorWords = ⨆_{n ≥ 0} M^{⊗ n}` adds the empty word, and the module and bimodule theories
-need `b` there as well, because a coderivation over `b` of a cofree comodule cuts a word at its two
-ends as well.  This file provides the coaugmented counterpart: the total-letter-degree pieces, the
-compatibility of the letterwise maps of both presentations, and the `q`-twisted co-Leibniz identity
-of an endomorphism of tensor words.
+{module}`TauCeti.LinearAlgebra.TensorCoalgebra.GradedCoderivation` packages the $`q`-twisted
+co-Leibniz rule for the reduced tensor coalgebra $`T = \bigoplus_{n \ge 1} M^{\otimes n}`. The
+coaugmented tensor coalgebra $`\operatorname{TensorWords} = \bigoplus_{n \ge 0} M^{\otimes n}` adds
+the empty word, and the module and bimodule theories need $`b` there as well, because a coderivation
+over $`b` of a cofree comodule cuts a word at its two ends as well. This file provides the
+coaugmented counterpart: the total-letter-degree pieces, the compatibility of the letterwise maps of
+both presentations, and the $`q`-twisted co-Leibniz identity of an endomorphism of tensor words.
 
-As in the reduced case the sign is carried by the letterwise extension of the Koszul twist, which
-on the degree-`D` piece is scalar multiplication by `(-1)^(q * D)` and fixes the empty word, so the
-identity takes the sign-free shape
+As in the reduced case the sign is carried by the letterwise extension of the Koszul twist, which on
+the degree-$`D` piece is scalar multiplication by $`(-1)^{q \cdot D}` and fixes the empty word, so
+the identity takes the sign-free shape
 
-`Δ ∘ b = (b ⊗ 1) ∘ Δ + (1 ⊗ b) ∘ (τ ⊗ 1) ∘ Δ`
+$`\Delta \circ b = (b \otimes 1) \circ \Delta + (1 \otimes b) \circ (\tau \otimes 1) \circ \Delta`
 
-in which `τ = TensorWords.map (InternalGrading.koszulTwist G q)` acts on the left half of every cut;
-the letterwise maps themselves are in `TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Basic`,
-which also shows that this `τ` restricts to the reduced twist on the words of positive length.
-Homogeneity of `b` in the total letter degree is a separate condition, recorded by
-`TauCeti.TensorWords.gradedPiece`; the predicate `TensorWords.IsGradedCoderivation G q` is the
-`q`-twisted co-Leibniz condition alone, and it depends only on the parity of `q`.
+in which $`\tau`, the image under {name}`TauCeti.TensorWords.map` of
+{name}`TauCeti.InternalGrading.koszulTwist` for $`G` and $`q`, acts on the left half of every cut;
+the letterwise maps themselves are in
+{module}`TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Basic`, which also shows that this
+$`\tau` restricts to the reduced twist on the words of positive length. Homogeneity of $`b` in the
+total letter degree is a separate condition, recorded by {forward}`TauCeti.TensorWords.gradedPiece`;
+the predicate {forward}`TauCeti.TensorWords.IsGradedCoderivation` for $`G` and $`q` is the
+$`q`-twisted co-Leibniz condition alone, and it depends only on the parity of $`q`.
 
 ## Main definitions
 
-* `TauCeti.TensorWords.gradedPiece`: the words whose letters have total degree `D`.
-* `TauCeti.TensorWords.IsGradedCoderivation`: the `q`-twisted co-Leibniz identity of an endomorphism
-  of tensor words.
+* {forward}`TauCeti.TensorWords.gradedPiece`: the words whose letters have total degree $`D`.
+* {forward}`TauCeti.TensorWords.IsGradedCoderivation`: the $`q`-twisted co-Leibniz identity of an
+  endomorphism of tensor words.
 
 ## Main results
 
-* `TauCeti.TensorWords.iSup_gradedPiece_eq_top`: the total-degree pieces span the coaugmented
-  tensor coalgebra, so an identity of linear maps out of tensor words may be checked piecewise.
-* `TauCeti.TensorWords.mem_gradedPiece_of_reducedInclusion`: the total-degree pieces of the
+* {forward}`TauCeti.TensorWords.iSup_gradedPiece_eq_top`: the total-degree pieces span the
+  coaugmented tensor coalgebra, so an identity of linear maps out of tensor words may be checked
+  piecewise.
+* {forward}`TauCeti.TensorWords.mem_gradedPiece_of_reducedInclusion`: the total-degree pieces of the
   reduced tensor coalgebra embed into the coaugmented ones.
-* `TauCeti.TensorWords.map_koszulTwist_apply_of_mem`: on the degree-`D` piece the letterwise Koszul
-  twist is scalar multiplication by `(-1) ^ (q * D)`.
+* {forward}`TauCeti.TensorWords.map_koszulTwist_apply_of_mem`: on the degree-$`D` piece the
+  letterwise Koszul twist is scalar multiplication by $`(-1)^{q \cdot D}`.
 
 Getzler--Jones, Sections 1--2, and Keller, Section 3.6, supply the suspended bar convention these
 identities encode.
@@ -67,16 +73,16 @@ variable {R : Type uR} {M : Type uM} [CommRing R] [AddCommGroup M] [Module R M]
 
 /-! ### The grading by total letter degree -/
 
-/-- The words of total degree `D`: the span of the pure tensor words whose letters lie in
-homogeneous pieces the degrees of which add up to `D`. -/
+/-- The words of total degree {lean}`D`: the span of the pure tensor words whose letters lie in
+homogeneous pieces the degrees of which add up to {lean}`D`. -/
 noncomputable def gradedPiece (G : InternalGrading R M ℤ) (D : ℤ) :
     Submodule R (TensorWords R M) :=
   Submodule.span R {z | ∃ (n : ℕ) (𝒟 : Fin n → ℤ) (x : Fin n → M),
     (∀ i, x i ∈ G.piece (𝒟 i)) ∧ (∑ i, 𝒟 i) = D ∧
       z = of R M n (PiTensorProduct.tprod R x)}
 
-/-- Induction on membership in `gradedPiece`: a consumer may apply this in place of
-`Submodule.span_induction`, whose span is sealed behind the definition. -/
+/-- Induction on membership in {name}`gradedPiece`: a consumer may apply this in place of
+{name}`Submodule.span_induction`, whose span is sealed behind the definition. -/
 theorem gradedPiece_induction {G : InternalGrading R M ℤ} {D : ℤ}
     {motive : TensorWords R M → Prop} {z : TensorWords R M}
     (hz : z ∈ gradedPiece G D)
@@ -96,8 +102,8 @@ theorem gradedPiece_induction {G : InternalGrading R M ℤ} {D : ℤ}
   | add u v hu hv ihu ihv => exact add u v hu hv ihu ihv
   | smul a u hu ih => exact smul a u hu ih
 
-/-- A pure tensor word of homogeneous letters of degrees `𝒟 i` lies in the graded piece of total
-degree `∑ i, 𝒟 i`. -/
+/-- A pure tensor word of homogeneous letters of degrees $`\mathcal{D} i` lies in the graded piece
+of total degree {lean}`∑ i, 𝒟 i`. -/
 theorem mem_gradedPiece_of_tprod (G : InternalGrading R M ℤ) {n : ℕ}
     (x : Fin n → M) (𝒟 : Fin n → ℤ) (h𝒟 : ∀ i, x i ∈ G.piece (𝒟 i)) :
     of R M n (PiTensorProduct.tprod R x) ∈ gradedPiece G (∑ i, 𝒟 i) :=
@@ -139,8 +145,8 @@ theorem iSup_gradedPiece_eq_top (G : InternalGrading R M ℤ) :
       rw [map_add]
       exact Submodule.add_mem _ hx hy
 
-/-- On the total-degree-`D` piece of tensor words, applying the Koszul twist to every letter is
-scalar multiplication by `(-1) ^ (q * D)`. -/
+/-- On the total-degree-{lean}`D` piece of tensor words, applying the Koszul twist to every letter
+is scalar multiplication by $`(-1)^{q \cdot D}`. -/
 theorem map_koszulTwist_apply_of_mem (G : InternalGrading R M ℤ) {D : ℤ}
     {z : TensorWords R M} (hz : z ∈ gradedPiece G D) (q : ℤ) :
     map (G.koszulTwist q) z = (((q * D).negOnePow : ℤ) : R) • z := by
@@ -183,8 +189,8 @@ theorem mem_gradedPiece_of_reducedInclusion {G : InternalGrading R M ℤ} {D : �
     rw [map_smul]
     exact Submodule.smul_mem _ _ hu
 
-/-- The first `n` letters of a natural-indexed family of homogeneous letters form a coaugmented
-word in the graded piece of their total degree. -/
+/-- The first {lean}`n` letters of a natural-indexed family of homogeneous letters form a
+coaugmented word in the graded piece of their total degree. -/
 theorem reducedInclusion_of_tprod_mem_gradedPiece (G : InternalGrading R M ℤ) {n : ℕ} (hn : 0 < n)
     (x : ℕ → M) (𝒟 : ℕ → ℤ) (hx : ∀ i < n, x i ∈ G.piece (𝒟 i)) :
     reducedInclusion R M (ReducedTensorWords.of R M ⟨n, hn⟩
@@ -214,21 +220,24 @@ theorem isHomogeneous_reducedProjection (G : InternalGrading R M ℤ) :
   · intro r x _ hx
     simpa only [map_smul] using Submodule.smul_mem _ r hx
 
-/-! ### The `q`-twisted co-Leibniz identity -/
+/-! ### The $`q`-twisted co-Leibniz identity -/
 
-/-- A `q`-twisted co-Leibniz condition on an endomorphism `b` of the coaugmented tensor coalgebra:
-the co-Leibniz rule with the Koszul sign of the left cut half,
+/-- A {lean}`q`-twisted co-Leibniz condition on an endomorphism {lean}`b` of the coaugmented tensor
+coalgebra: the co-Leibniz rule with the Koszul sign of the left cut half,
 
-`Δ ∘ b = (b ⊗ 1) ∘ Δ + (1 ⊗ b) ∘ (τ ⊗ 1) ∘ Δ`,
+$`\Delta \circ b = (b \otimes 1) \circ \Delta + (1 \otimes b) \circ (\tau \otimes 1) \circ \Delta`,
 
-in which `τ = TensorWords.map (InternalGrading.koszulTwist G q)` is the letterwise extension of the
-Koszul twist and acts on the left half of every cut, exactly as in
-`TauCeti.ReducedTensorWords.IsGradedCoderivation`.  This is only the twisted co-Leibniz condition,
-not a homogeneity requirement on `b`; degree-`q` homogeneity in the total letter degree is separate
-and is recorded by `TauCeti.TensorWords.gradedPiece`.  Nor does the condition itself require `b` to
-annihilate the empty word: the extensions by zero on the empty word of *reduced* coderivations,
-such as `TauCeti.AInfinityAlgebra.coaugmentedBarDifferential`, satisfy it, by
-`TauCeti.TensorWords.isGradedCoderivation_extendReduced`. -/
+in which $`\tau` $`=` {lean}`TauCeti.TensorWords.map (TauCeti.InternalGrading.koszulTwist G q)` is
+the letterwise extension of the Koszul twist and acts on the left half of every cut, exactly as in
+{name}`TauCeti.ReducedTensorWords.IsGradedCoderivation`. This is only the twisted co-Leibniz
+condition, not a homogeneity requirement on {lean}`b`; degree-{lean}`q` homogeneity in the total
+letter degree is separate and is recorded by {name}`TauCeti.TensorWords.gradedPiece`. Nor does the
+condition itself require {lean}`b` to annihilate the empty word: the extensions by zero on the empty
+word of _reduced_ coderivations, such as
+{name (scope := "TauCeti.Algebra.Homology.AInfinity.Algebra.CoaugmentedBar")}`TauCeti.AInfinityAlgebra.coaugmentedBarDifferential`,
+satisfy it, by
+{name (scope := "TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Extension")}`TauCeti.TensorWords.isGradedCoderivation_extendReduced`.
+-/
 def IsGradedCoderivation (G : InternalGrading R M ℤ) (q : ℤ)
     (b : TensorWords R M →ₗ[R] TensorWords R M) : Prop :=
   deconcatenation R M ∘ₗ b =
@@ -240,8 +249,9 @@ def IsGradedCoderivation (G : InternalGrading R M ℤ) (q : ℤ)
 
 variable {G : InternalGrading R M ℤ} {q : ℤ} {b : TensorWords R M →ₗ[R] TensorWords R M}
 
-/-- The co-Leibniz identity of a graded coderivation, as a reusable `Iff`: this exposes the body of
-the predicate to consumers in other modules, for which the definition's body is not exposed. -/
+/-- The co-Leibniz identity of a graded coderivation, as a reusable {name}`Iff`: this exposes the
+body of the predicate to consumers in other modules, for which the definition's body is not exposed.
+-/
 theorem isGradedCoderivation_iff :
     IsGradedCoderivation G q b ↔
       (deconcatenation R M ∘ₗ b =

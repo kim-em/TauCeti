@@ -7,19 +7,21 @@ module
 
 public import TauCeti.Algebra.TensorProduct.External
 
+set_option doc.verso true
+
 /-!
 # The generating bimodule of a product of relative quadratic algebras
 
-For generator bimodules `V` over `A` and `W` over `B`, the product has generators in
-`(V ⊗ B) × (A ⊗ W)`. A separate carrier gives this pair its external bimodule structure
-over `A ⊗ B` while preserving the given actions on each input. For an additive
+For generator bimodules $`V` over $`A` and $`W` over $`B`, the product has generators in
+$`(V \otimes B) \times (A \otimes W)`. A separate carrier gives this pair its external bimodule
+structure over $`A \otimes B` while preserving the given actions on each input. For an additive
 predicate it suffices to check generators with pure tensors in both coordinates.
 
 ## Source
 
 The pure tensor induction principle and the coordinate action formulas are adapted
-from the unpublished `DGAInfinity-11.1-remaining-milestones` formalisation by The Tau Ceti
-contributors, stage 24 (final Git tree `6d0dc7a24351c35a40022ed385c50c9c9c1e0fd0`).
+from the unpublished DGAInfinity-11.1-remaining-milestones formalisation by The Tau Ceti
+contributors, stage 24 (final Git tree 6d0dc7a24351c35a40022ed385c50c9c9c1e0fd0).
 -/
 
 public section

@@ -8,23 +8,26 @@ module
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Basic
 public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.LinearAlgebra.Finsupp.LSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balanced tensor coordinates from a right-module basis
 
-If `M` is free as a right `A`-module with basis `b`, then `M ⊗[A] N` is the direct
-sum of copies of `N` indexed by `b`. Right modules use left actions of `Aᵐᵒᵖ`.
-The coordinate at `i` of `m ⊗ n` is `unop (b.repr m i) • n`. The coordinates are natural in `N`
-(`Module.Basis.balancedTensorProductEquiv_map`,
-`Module.Basis.balancedTensorProductEquiv_comp_lTensor`).
+If $`M` is free as a right $`A`-module with basis $`b`, then $`M \otimes_{A} N` is the direct sum of
+copies of $`N` indexed by $`b`. Right modules use left actions of $`A^{mop}`. The coordinate at $`i`
+of $`m \otimes n` is $`\operatorname{unop}(\operatorname{repr}_b(m)(i)) \cdot n`. The coordinates
+are natural in $`N` ({forward}`Module.Basis.balancedTensorProductEquiv_map`,
+{forward}`Module.Basis.balancedTensorProductEquiv_comp_lTensor`).
 
 This identifies extension of scalars along a right-free algebra inclusion with
 finite-support coefficient vectors, without commutativity of the balancing algebra
-or finiteness of the basis. The tensor product here is `TauCeti.BalancedTensorProduct`.
+or finiteness of the basis. The tensor product here is {name}`TauCeti.BalancedTensorProduct`.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
 -/
 
 public noncomputable section
@@ -155,8 +158,8 @@ theorem balancedTensorProductEquiv_map (f : N →ₗ[k] N')
   ext i
   simp [hf]
 
-/-- Tensor coordinates are natural in the left module: `lTensor k M g` applies `g` to each
-coordinate. -/
+/-- Tensor coordinates are natural in the left module: {lean}`lTensor k M g` applies {lean}`g` to
+each coordinate. -/
 theorem balancedTensorProductEquiv_comp_lTensor (g : N →ₗ[A] N') :
     b.balancedTensorProductEquiv.toLinearMap ∘ₗ lTensor k M g =
       Finsupp.mapRange.linearMap (g.restrictScalars k) ∘ₗ

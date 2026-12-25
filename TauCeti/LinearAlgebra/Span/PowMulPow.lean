@@ -9,29 +9,32 @@ public import Mathlib.LinearAlgebra.Span.Basic
 
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spans of monomials in two elements under a shear
 
-Let `u` and `y` be elements of a commutative semiring `A` with a compatible `R`-module structure,
-for instance a commutative `R`-algebra. The products `u ^ i y ^ j` with `i + j < n` span the values
-at `(u, y)` of the polynomials of total degree less than `n`. A linear change of coordinates
-`u ↦ u + c • y` preserves total degrees, so each product `(u + c • y) ^ i y ^ j` lies in the span
-of the products `u ^ a y ^ b` with `a + b = i + j`. When `R` is a ring, the inverse shear
-`u ↦ u + (-c) • y` gives the reverse inclusion, so the shear does not change the span of the
-products of total degree less than `n`. Over a semiring the span can shrink: for `R = ℕ`,
-`A = ℕ[X, Y]`, `u = X`, `y = Y`, `c = 1` and `n = 2`, the element `X` is not in the `ℕ`-span of
-`1`, `X + Y` and `Y`.
+Let $`u` and $`y` be elements of a commutative semiring $`A` with a compatible $`R`-module
+structure, for instance a commutative $`R`-algebra. The products $`u^i y^j` with $`i + j < n` span
+the values at $`(u, y)` of the polynomials of total degree less than $`n`. A linear change of
+coordinates $`u \mapsto u + c \cdot y` preserves total degrees, so each product
+$`(u + c \cdot y)^i y^j` lies in the span of the products $`u^a y^b` with $`a + b = i + j`. When
+$`R` is a ring, the inverse shear $`u \mapsto u + (-c) \cdot y` gives the reverse inclusion, so the
+shear does not change the span of the products of total degree less than $`n`. Over a semiring the
+span can shrink: for $`R = \mathbb{N}`, $`A = \mathbb{N}[X, Y]`, $`u = X`, $`y = Y`, $`c = 1` and
+$`n = 2`, the element $`X` is not in the $`\mathbb{N}`-span of $`1`, $`X + Y` and $`Y`.
 
 This is how statements about the polynomials of bounded degree in the affine coordinates of a
 plane curve are transported between coordinate systems.
 
 ## Main results
 
-* `TauCeti.add_smul_pow_mul_pow_mem_span`: `(u + c • y) ^ i y ^ j` lies in the span of the
-  products `u ^ a y ^ b` with `a + b = i + j`.
-* `TauCeti.span_add_smul_pow_mul_pow`: for a ring `R`, the products `(u + c • y) ^ i y ^ j` and
-  `u ^ i y ^ j` with `i + j < n` span the same submodule.
+* {forward}`TauCeti.add_smul_pow_mul_pow_mem_span`: $`(u + c \cdot y)^i y^j` lies in the span of the
+  products $`u^a y^b` with $`a + b = i + j`.
+* {forward}`TauCeti.span_add_smul_pow_mul_pow`: for a ring $`R`, the products
+  $`(u + c \cdot y)^i y^j` and $`u^i y^j` with $`i + j < n` span the same submodule.
 -/
 
 public section
@@ -45,8 +48,8 @@ section Semiring
 variable {R A : Type*} [Semiring R] [CommSemiring A] [Module R A] [IsScalarTower R A A]
   [SMulCommClass R A A]
 
-/-- A product `(u + c • y) ^ i y ^ j` lies in the span of the products `u ^ a y ^ b` of the same
-total degree `a + b = i + j`. -/
+/-- A product $`(u + c \cdot y)^i y^j` lies in the span of the products $`u^a y^b` of the same
+total degree $`a + b = i + j`. -/
 theorem add_smul_pow_mul_pow_mem_span (u y : A) (c : R) (i j : ℕ) :
     (u + c • y) ^ i * y ^ j ∈
       span R ((fun p : ℕ × ℕ ↦ u ^ p.1 * y ^ p.2) '' {p | p.1 + p.2 = i + j}) := by
@@ -67,8 +70,8 @@ end Semiring
 variable {R A : Type*} [Ring R] [CommSemiring A] [Module R A] [IsScalarTower R A A]
   [SMulCommClass R A A]
 
-/-- **A shear does not change the span of the monomials of bounded degree**: the products
-`(u + c • y) ^ i y ^ j` and `u ^ i y ^ j` with `i + j < n` span the same submodule. -/
+/-- *A shear does not change the span of the monomials of bounded degree*: the products
+$`(u + c \cdot y)^i y^j` and $`u^i y^j` with $`i + j < n` span the same submodule. -/
 theorem span_add_smul_pow_mul_pow (u y : A) (c : R) (n : ℕ) :
     span R ((fun p : ℕ × ℕ ↦ (u + c • y) ^ p.1 * y ^ p.2) '' {p | p.1 + p.2 < n}) =
       span R ((fun p : ℕ × ℕ ↦ u ^ p.1 * y ^ p.2) '' {p | p.1 + p.2 < n}) := by

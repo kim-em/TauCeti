@@ -7,15 +7,18 @@ module
 
 public import TauCeti.LinearAlgebra.TotallyReal.Euclidean
 public import TauCeti.LinearAlgebra.TotallyReal.Maslov.Phase
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Maslov phase of rotated copies of `ℝⁿ`
+# The Maslov phase of rotated copies of $`\mathbb{R}^n`
 
-For a nonzero complex scalar `z`, the rotated subspace `z ℝⁿ` of `ℂⁿ` is maximal totally real,
-and its Maslov phase relative to `ℝⁿ` is `(z / conj z) ^ n`
-(`Matrix.maslovPhase_realImage_smul_one`). This is
-`TauCeti.IsMaximalTotallyReal.maslovPhase_map_lsmul` for `L = ℝⁿ`. For `z = e^{iθ}` it is
-`e^{2inθ}` (`Matrix.maslovPhase_realImage_exp_smul_one`).
+For a nonzero complex scalar $`z`, the rotated subspace $`z \mathbb{R}^n` of $`\mathbb{C}^n` is
+maximal totally real, and its Maslov phase relative to $`\mathbb{R}^n` is $`(z / \overline{z})^n`
+({forward}`Matrix.maslovPhase_realImage_smul_one`). This is
+{name}`TauCeti.IsMaximalTotallyReal.maslovPhase_map_lsmul` for $`L = \mathbb{R}^n`. For
+$`z = e^{i\theta}` it is $`e^{2in\theta}` ({forward}`Matrix.maslovPhase_realImage_exp_smul_one`).
 -/
 
 public section
@@ -30,7 +33,8 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 
 open TauCeti
 
-/-- The Maslov phase of the rotated subspace `z ℝⁿ` relative to `ℝⁿ` is `(z / conj z) ^ n`. -/
+/-- The Maslov phase of the rotated subspace $`z \mathbb{R}^n` relative to $`\mathbb{R}^n` is
+$`(z / \overline{z})^n`. -/
 theorem maslovPhase_realImage_smul_one {z : ℂ} (hz : z ≠ 0) :
     isMaximalTotallyReal_realSubspace.maslovPhase
       (isMaximalTotallyReal_realImage_smul_one (n := n) hz) =
@@ -46,7 +50,9 @@ theorem maslovPhase_realImage_smul_one {z : ℂ} (hz : z ≠ 0) :
       (isMaximalTotallyReal_realSubspace.map_linearEquiv _) h,
     isMaximalTotallyReal_realSubspace.maslovPhase_map_lsmul hz, finrank_euclideanSpace]
 
-/-- The Maslov phase of the rotated subspace `e^{iθ} ℝⁿ` relative to `ℝⁿ` is `e^{2inθ}`. -/
+/-- The Maslov phase of the rotated subspace $`e^{i\theta} \mathbb{R}^n` relative to $`\mathbb{R}^n`
+is $`e^{2in\theta}`.
+-/
 theorem maslovPhase_realImage_exp_smul_one (θ : ℝ) :
     isMaximalTotallyReal_realSubspace.maslovPhase
       (isMaximalTotallyReal_realImage_smul_one (n := n) (Complex.exp_ne_zero (θ * Complex.I))) =

@@ -10,46 +10,51 @@ public import TauCeti.LinearAlgebra.Unimodular.Extension
 import Mathlib.Algebra.Polynomial.Div
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import TauCeti.RingTheory.Polynomial.Monic.LocalRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Horrocks' theorem over a local ring
 
-Let `B` be a local ring and `f : ι → B[X]` a unimodular vector of polynomials (its entries
-generate the unit ideal of `B[X]`) one of whose entries has a unit leading coefficient, for
-instance is monic. Horrocks' theorem says that `f` is the first column of an invertible matrix
-over `B[X]`: it is equivalent to every standard basis vector
-(`TauCeti.unimodularEquiv_single_of_isUnit_leadingCoeff`). Equivalently, `f` is equivalent to the
-vector `f(0)` of its constant terms (`TauCeti.unimodularEquiv_C_eval_zero_of_isLocalRing`).
+Let $`B` be a local ring and $`f : \iota \to B[X]` a unimodular vector of polynomials (its entries
+generate the unit ideal of $`B[X]`) one of whose entries has a unit leading coefficient, for
+instance is monic. Horrocks' theorem says that $`f` is the first column of an invertible matrix over
+$`B[X]`: it is equivalent to every standard basis vector
+({forward}`TauCeti.unimodularEquiv_single_of_isUnit_leadingCoeff`). Equivalently, $`f` is equivalent
+to the vector $`f(0)` of its constant terms
+({forward}`TauCeti.unimodularEquiv_C_eval_zero_of_isLocalRing`).
 
-This is the local case of Horrocks' theorem for an integral domain `B`, which Quillen's patching
-argument deduces from it by localising at the maximal ideals of `B`: a unimodular vector over
-`B[X]` with a monic entry is equivalent to the vector of its constant terms. That theorem is the
+This is the local case of Horrocks' theorem for an integral domain $`B`, which Quillen's patching
+argument deduces from it by localising at the maximal ideals of $`B`: a unimodular vector over
+$`B[X]` with a monic entry is equivalent to the vector of its constant terms. That theorem is the
 inductive step in the Quillen–Suslin theorem, and in its rigid-analytic version over
 Monsky–Washnitzer algebras.
 
-The proof inducts on the degree `d` of the entry `f i` with unit leading coefficient, made monic
-by a unit rescaling. When `d = 0` the entry is a unit. Otherwise, reduce the other entries modulo
-`f i`, so that they have degree less than `d`. Over the residue field the vector stays
-unimodular while `f i` does not become a unit, so some other entry `f k` has a unit coefficient,
-and then the ideal `(f i, f k)` contains a monic polynomial `h` of degree `d - 1`
-(`Polynomial.exists_monic_mem_span_pair`). With a third entry `f l` at hand, either `f l` or
-`f l + h` has a unit coefficient at `d - 1`, since the coefficients at `d - 1` of the two differ
-by `1`. That entry has degree `d - 1` and unit leading coefficient. With only two entries, every
-unimodular vector is equivalent to a standard basis vector anyway.
+The proof inducts on the degree $`d` of the entry $`f(i)` with unit leading coefficient, made monic
+by a unit rescaling. When $`d = 0` the entry is a unit. Otherwise, reduce the other entries modulo
+$`f(i)`, so that they have degree less than $`d`. Over the residue field the vector stays unimodular
+while $`f(i)` does not become a unit, so some other entry $`f(k)` has a unit coefficient, and then
+the ideal $`(f(i), f(k))` contains a monic polynomial $`h` of degree $`d - 1`
+({name}`Polynomial.exists_monic_mem_span_pair`). With a third entry $`f(l)` at hand, either $`f(l)`
+or $`f(l) + h` has a unit coefficient at $`d - 1`, since the coefficients at $`d - 1` of the two
+differ by $`1`. That entry has degree $`d - 1` and unit leading coefficient. With only two entries,
+every unimodular vector is equivalent to a standard basis vector anyway.
 
 ## Main results
 
-* `TauCeti.unimodularEquiv_single_of_isUnit_leadingCoeff`: over a local ring `B`, a unimodular
-  vector over `B[X]` with an entry of unit leading coefficient is equivalent to every standard
-  basis vector; `TauCeti.unimodularEquiv_single_of_monic`: in particular when that entry is monic.
-* `TauCeti.unimodularEquiv_C_eval_zero_of_isLocalRing`: such a vector is equivalent to the vector
-  of its constant terms.
+* {forward}`TauCeti.unimodularEquiv_single_of_isUnit_leadingCoeff`: over a local ring $`B`, a
+  unimodular vector over $`B[X]` with an entry of unit leading coefficient is equivalent to every
+  standard basis vector; {forward}`TauCeti.unimodularEquiv_single_of_monic`: in particular when that
+  entry is monic.
+* {forward}`TauCeti.unimodularEquiv_C_eval_zero_of_isLocalRing`: such a vector is equivalent to the
+  vector of its constant terms.
 
 ## References
 
-* S. Lang, *Algebra*, 3rd ed., GTM 211, Springer, 2002, Chapter XXI, §3, the local case in the
+* S. Lang, _Algebra_, 3rd ed., GTM 211, Springer, 2002, Chapter XXI, §3, the local case in the
   proof of Theorem 3.4.
-* G. Horrocks, *Projective modules over an extension of a local ring*, Proc. London Math. Soc.
+* G. Horrocks, _Projective modules over an extension of a local ring_, Proc. London Math. Soc.
   (3) 14 (1964), 714–718.
 -/
 
@@ -64,9 +69,9 @@ namespace TauCeti
 variable {B ι : Type*} [CommRing B] [IsLocalRing B] [Fintype ι] [DecidableEq ι]
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- Over a local ring, if `g` is unimodular over `B[X]` and its entry `g i` is monic of positive
-degree, some other entry has a unit coefficient: otherwise `g i` would become a unit modulo the
-maximal ideal. -/
+/-- Over a local ring, if {lean}`g` is unimodular over $`B[X]` and its entry {lean}`g i` is monic of
+positive degree, some other entry has a unit coefficient: otherwise {lean}`g i` would become a unit
+modulo the maximal ideal. -/
 private theorem exists_ne_isUnit_coeff [Finite ι] {g : ι → B[X]} (hg : IsUnimodular B[X] g) {i : ι}
     (hi : (g i).Monic) (hd : (g i).natDegree ≠ 0) : ∃ k ≠ i, ∃ n, IsUnit ((g k).coeff n) := by
   have := Fintype.ofFinite ι
@@ -80,10 +85,10 @@ private theorem exists_ne_isUnit_coeff [Finite ι] {g : ι → B[X]} (hg : IsUni
   have h1 := (hi.map (IsLocalRing.residue B)).eq_one_of_isUnit (IsUnit.of_mul_eq_one _ hb)
   exact hd (by rw [← hi.natDegree_map (IsLocalRing.residue B), h1, natDegree_one])
 
-/-- The induction step of Horrocks' theorem: if `g i` is monic of degree `d + 1`, the other
-entries of `g` have degree at most `d`, and some other entry `g k` has a unit coefficient, then
-`g` is equivalent to a vector with an entry of degree `d` and unit leading coefficient, unless
-`ι` has exactly two elements. -/
+/-- The induction step of Horrocks' theorem: if {lean}`g i` is monic of degree $`d + 1`, the other
+entries of {lean}`g` have degree at most {lean}`d`, and some other entry {lean}`g k` has a unit
+coefficient, then {lean}`g` is equivalent to a vector with an entry of degree {lean}`d` and unit
+leading coefficient, unless {lean}`ι` has exactly two elements. -/
 private theorem exists_unimodularEquiv_isUnit_leadingCoeff {g : ι → B[X]} {i k : ι} {d : ℕ}
     (hi : (g i).Monic) (hid : (g i).natDegree = d + 1) (hdeg : ∀ l ≠ i, (g l).natDegree ≤ d)
     (hki : k ≠ i) {n : ℕ} (hk : IsUnit ((g k).coeff n)) :
@@ -127,9 +132,10 @@ private theorem exists_unimodularEquiv_isUnit_leadingCoeff {g : ι → B[X]} {i 
     have hnd := natDegree_eq_of_le_of_coeff_ne_zero hgl hc.ne_zero
     exact ⟨g, l, .rfl, hnd, by rwa [leadingCoeff, hnd]⟩
 
-/-- **Horrocks' theorem over a local ring.** Over a local ring `B`, a unimodular vector of
-polynomials `f : ι → B[X]` one of whose entries has a unit leading coefficient is equivalent to
-every standard basis vector: it is the `j`-th column of an invertible matrix over `B[X]`. -/
+/-- *Horrocks' theorem over a local ring.* Over a local ring {lean}`B`, a unimodular vector of
+polynomials $`f : \iota \to B[X]` one of whose entries has a unit leading coefficient is equivalent
+to every standard basis vector: it is the {lean}`j`-th column of an invertible matrix over $`B[X]`.
+-/
 theorem unimodularEquiv_single_of_isUnit_leadingCoeff {f : ι → B[X]} (hf : IsUnimodular B[X] f)
     {i : ι} (hi : IsUnit (f i).leadingCoeff) (j : ι) : UnimodularEquiv f (Pi.single j 1) := by
   -- Strong induction on the degree of the entry with unit leading coefficient.
@@ -171,15 +177,16 @@ theorem unimodularEquiv_single_of_isUnit_leadingCoeff {f : ι → B[X]} (hf : Is
   · exact unimodularEquiv_single_of_card_eq_two hcard hg j
   · exact hgg'.trans (ih d d.lt_succ_self (hgg'.isUnimodular_iff.mp hg) hlu hl)
 
-/-- **Horrocks' theorem over a local ring**, monic form: over a local ring `B`, a unimodular
-vector of polynomials `f : ι → B[X]` with a monic entry is equivalent to every standard basis
+/-- *Horrocks' theorem over a local ring*, monic form: over a local ring {lean}`B`, a unimodular
+vector of polynomials $`f : \iota \to B[X]` with a monic entry is equivalent to every standard basis
 vector. -/
 theorem unimodularEquiv_single_of_monic {f : ι → B[X]} (hf : IsUnimodular B[X] f) {i : ι}
     (hi : (f i).Monic) (j : ι) : UnimodularEquiv f (Pi.single j 1) :=
   unimodularEquiv_single_of_isUnit_leadingCoeff hf (hi.leadingCoeff ▸ isUnit_one) j
 
-/-- Over a local ring `B`, a unimodular vector of polynomials `f : ι → B[X]` one of whose entries
-has a unit leading coefficient is equivalent to the vector `f(0)` of its constant terms. -/
+/-- Over a local ring {lean}`B`, a unimodular vector of polynomials $`f : \iota \to B[X]` one of
+whose entries has a unit leading coefficient is equivalent to the vector $`f(0)` of its constant
+terms. -/
 theorem unimodularEquiv_C_eval_zero_of_isLocalRing {f : ι → B[X]} (hf : IsUnimodular B[X] f)
     {i : ι} (hi : IsUnit (f i).leadingCoeff) :
     UnimodularEquiv f (fun k ↦ C ((f k).eval 0)) := by

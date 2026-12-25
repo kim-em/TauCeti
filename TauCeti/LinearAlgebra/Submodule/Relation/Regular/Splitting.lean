@@ -10,11 +10,13 @@ public import TauCeti.LinearAlgebra.Submodule.Relation.Regular.Basic
 import TauCeti.LinearAlgebra.LinearMap.Comp
 import Mathlib.Tactic.Abel
 
+set_option doc.verso true
+
 /-!
 # Compatible lifts of the regular quotient of a linear relation
 
-The regular quotient of a linear relation `C` admits a section intertwining its
-automorphism with `C` whenever the quotient is finite projective. Over a field
+The regular quotient of a linear relation $`C` admits a section intertwining its
+automorphism with $`C` whenever the quotient is finite projective. Over a field
 only the quotient needs to be finite-dimensional.
 
 We lift representatives and then choose related successors linearly.
@@ -167,7 +169,7 @@ theorem exists_relRegular_lift [Module.Projective R P] [Module.Finite R P]
       abel
 
 /-- A finite projective regular quotient has a linear section compatible with its
-automorphism. The representatives at consecutive arguments are related by `C`. -/
+automorphism. The representatives at consecutive arguments are related by {lean}`C`. -/
 theorem exists_relRegular_section [Module.Projective R C.RelRegular]
     [Module.Finite R C.RelRegular] :
     ∃ s : C.RelRegular →ₗ[R] C.relSharp, ∀ x,
@@ -189,9 +191,9 @@ theorem mem_iff_relRegularEquiv_eq (s : C.RelRegular →ₗ[R] C.relSharp)
     exact hc x
 
 /-- Splitting lemma for linear relations. If the regular quotient is finite
-projective, C♯ is the internal direct sum of C♭ and a submodule `U`. The
-restriction to `U` is the graph of the regular automorphism transported by
-an equivalence identifying each class with a representative in `U`. -/
+projective, C♯ is the internal direct sum of C♭ and a submodule $`U`. The
+restriction to $`U` is the graph of the regular automorphism transported by
+an equivalence identifying each class with a representative in $`U`. -/
 theorem exists_relRegular_complement [Module.Projective R C.RelRegular]
     [Module.Finite R C.RelRegular] :
     ∃ (U : Submodule R M) (e : C.RelRegular ≃ₗ[R] U),

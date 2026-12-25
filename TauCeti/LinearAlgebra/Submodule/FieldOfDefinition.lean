@@ -9,54 +9,62 @@ public import Mathlib.Algebra.Field.Subfield.Basic
 public import TauCeti.InformationTheory.Coding.InformationSet
 
 import TauCeti.LinearAlgebra.Span.IntegralDescent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Subspaces of `ι → K` defined over a subfield
+# Subspaces of $`\iota \to K` defined over a subfield
 
-Let `K` be a field and `W` a subspace of the coordinate space `ι → K`. For a subfield `F` of `K`,
-`W` is *defined over* `F` (`Submodule.IsDefinedOver`) if it is spanned by vectors all of whose
-coordinates lie in `F`. Identifying `ι → K` with `V₀ ⊗_k K` through a `k`-basis of `V₀` indexed by
-`ι`, for a subfield `k ⊆ F`, this says that `W` is the base change of an `F`-subspace of
-`V₀ ⊗_k F`, that is, that `W` descends to `F`.
+Let $`K` be a field and $`W` a subspace of the coordinate space $`\iota \to K`. For a subfield $`F`
+of $`K`, $`W` is _defined over_ $`F` ({forward}`Submodule.IsDefinedOver`) if it is spanned by
+vectors all of whose coordinates lie in $`F`. Identifying $`\iota \to K` with $`V_0 \otimes_k K`
+through a $`k`-basis of $`V_0` indexed by $`\iota`, for a subfield $`k \subseteq F`, this says that
+$`W` is the base change of an $`F`-subspace of $`V_0 \otimes_k F`, that is, that $`W` descends to
+$`F`.
 
-The main result is that a finite-dimensional `W` defined over each of a family of subfields is
-defined over their intersection (`Submodule.isDefinedOver_iInf_iff`); in particular a subspace
-defined over `k₁` and over `k₂` is defined over `k₁ ⊓ k₂` (`Submodule.IsDefinedOver.inf`). This
-is the linear-algebra core of descent of subvarieties through intersecting fields of definition:
-applied to the homogeneous pieces of the ideal of a closed subvariety, it shows that a subvariety
-defined over two subfields is defined over their intersection.
+The main result is that a finite-dimensional $`W` defined over each of a family of subfields is
+defined over their intersection ({forward}`Submodule.isDefinedOver_iInf_iff`); in particular a
+subspace defined over $`k_1` and over $`k_2` is defined over $`k_1 \sqcap k_2`
+({forward}`Submodule.IsDefinedOver.inf`). This is the linear-algebra core of descent of subvarieties
+through intersecting fields of definition: applied to the homogeneous pieces of the ideal of a
+closed subvariety, it shows that a subvariety defined over two subfields is defined over their
+intersection.
 
-The proof uses an information set `s` of `W`: a set of coordinates such that restricting to `s`
-is a linear isomorphism `W ≃ (s → K)` (`TauCeti.IsInformationSet`), which exists because `W` is
-finite-dimensional (`TauCeti.exists_isInformationSet`). The vectors `w_j` of `W` whose restriction
-to `s` is the `j`-th standard basis vector form a basis of `W` that depends only on `W` and `s`;
-for `s` the pivot columns of the reduced row echelon form, they are its rows. If `W` is defined
-over `F`, a vector of `W` whose coordinates on `s` lie in `F` has all its coordinates in `F`
-(`Submodule.IsDefinedOver.apply_mem_of_isInformationSet`): its restriction to `s` lies in the
-`K`-span of the restrictions of vectors with coordinates in `F`, hence in their `F`-span
-(`TauCeti.mem_span_of_mem_span_of_forall_apply_mem_range`), and restriction to `s` is injective
-on `W`. So `W` is defined over `F` exactly when every `w_j` has coordinates in `F`
-(`Submodule.isDefinedOver_iff_of_isInformationSet`), and this condition is visibly stable under
-intersections of subfields.
+The proof uses an information set $`s` of $`W`: a set of coordinates such that restricting to $`s`
+is a linear isomorphism $`W \simeq (s \to K)` ({name}`TauCeti.IsInformationSet`), which exists
+because $`W` is finite-dimensional ({name}`TauCeti.exists_isInformationSet`). The vectors $`w_j` of
+$`W` whose restriction to $`s` is the $`j`-th standard basis vector form a basis of $`W` that
+depends only on $`W` and $`s`; for $`s` the pivot columns of the reduced row echelon form, they are
+its rows. If $`W` is defined over $`F`, a vector of $`W` whose coordinates on $`s` lie in $`F` has
+all its coordinates in $`F` ({forward}`Submodule.IsDefinedOver.apply_mem_of_isInformationSet`): its
+restriction to $`s` lies in the $`K`-span of the restrictions of vectors with coordinates in $`F`,
+hence in their $`F`-span ({name}`TauCeti.mem_span_of_mem_span_of_forall_apply_mem_range`), and
+restriction to $`s` is injective on $`W`. So $`W` is defined over $`F` exactly when every $`w_j` has
+coordinates in $`F` ({forward}`Submodule.isDefinedOver_iff_of_isInformationSet`), and this condition
+is visibly stable under intersections of subfields.
 
 ## Main definitions
 
-* `Submodule.IsDefinedOver W F`: `W` is spanned by vectors with all coordinates in `F`.
+* {forward}`Submodule.IsDefinedOver` applied to $`W` and $`F`: $`W` is spanned by vectors with all
+  coordinates in $`F`.
 
 ## Main results
 
-* `Submodule.IsDefinedOver.apply_mem_of_isInformationSet`: if `W` is defined over `F`, a vector
-  of `W` with coordinates in `F` on an information set has all its coordinates in `F`.
-* `Submodule.isDefinedOver_iff_of_isInformationSet`: `W` is defined over `F` exactly when the
-  basis of `W` dual to a finite information set has all coordinates in `F`.
-* `Submodule.isDefinedOver_iInf_iff`, `Submodule.isDefinedOver_inf_iff`: a finite-dimensional
-  subspace is defined over an intersection of subfields exactly when it is defined over each.
-* `Submodule.isDefinedOver_span_singleton_iff`: a line spanned by a vector with a coordinate
-  equal to `1` is defined over `F` exactly when all coordinates of that vector lie in `F`.
+* {forward}`Submodule.IsDefinedOver.apply_mem_of_isInformationSet`: if $`W` is defined over $`F`, a
+  vector of $`W` with coordinates in $`F` on an information set has all its coordinates in $`F`.
+* {forward}`Submodule.isDefinedOver_iff_of_isInformationSet`: $`W` is defined over $`F` exactly when
+  the basis of $`W` dual to a finite information set has all coordinates in $`F`.
+* {forward}`Submodule.isDefinedOver_iInf_iff`, {forward}`Submodule.isDefinedOver_inf_iff`: a
+  finite-dimensional subspace is defined over an intersection of subfields exactly when it is
+  defined over each.
+* {forward}`Submodule.isDefinedOver_span_singleton_iff`: a line spanned by a vector with a
+  coordinate equal to $`1` is defined over $`F` exactly when all coordinates of that vector lie in
+  $`F`.
 
 ## References
 
-* J. Xie and X. Yuan, *Geometric Bogomolov conjecture in arbitrary characteristics*, Lemma 3.4
+* J. Xie and X. Yuan, _Geometric Bogomolov conjecture in arbitrary characteristics_, Lemma 3.4
   and its proof.
 -/
 
@@ -68,26 +76,26 @@ namespace Submodule
 
 variable {K ι : Type*} [Field K]
 
-/-- A subspace `W` of `ι → K` is *defined over* a subfield `F` of `K` if it is spanned by vectors
-all of whose coordinates lie in `F`. -/
+/-- A subspace {lean}`W` of $`\iota \to K` is _defined over_ a subfield {lean}`F` of {lean}`K` if it
+is spanned by vectors all of whose coordinates lie in {lean}`F`. -/
 def IsDefinedOver (W : Submodule K (ι → K)) (F : Subfield K) : Prop :=
   ∃ t ⊆ univ.pi fun _ : ι ↦ (F : Set K), span K t = W
 
 variable {W : Submodule K (ι → K)} {F G : Subfield K}
 
-/-- The defining property of a subspace defined over `F`: it is the span of a set of vectors with
-coordinates in `F`. -/
+/-- The defining property of a subspace defined over {lean}`F`: it is the span of a set of vectors
+with coordinates in {lean}`F`. -/
 theorem isDefinedOver_iff :
     W.IsDefinedOver F ↔ ∃ t ⊆ univ.pi fun _ : ι ↦ (F : Set K), span K t = W :=
   Iff.rfl
 
-/-- The span of vectors with coordinates in `F` is defined over `F`. -/
+/-- The span of vectors with coordinates in {lean}`F` is defined over {lean}`F`. -/
 theorem isDefinedOver_span {t : Set (ι → K)} (ht : t ⊆ univ.pi fun _ ↦ (F : Set K)) :
     (span K t).IsDefinedOver F :=
   ⟨t, ht, rfl⟩
 
-/-- A subspace is defined over `F` exactly when it is spanned by its vectors with coordinates
-in `F`. -/
+/-- A subspace is defined over {lean}`F` exactly when it is spanned by its vectors with coordinates
+in {lean}`F`. -/
 theorem isDefinedOver_iff_span_inter_eq :
     W.IsDefinedOver F ↔ span K ((W : Set (ι → K)) ∩ univ.pi fun _ ↦ (F : Set K)) = W := by
   refine ⟨?_, fun h ↦ ⟨_, inter_subset_right, h⟩⟩
@@ -95,12 +103,12 @@ theorem isDefinedOver_iff_span_inter_eq :
   exact le_antisymm (span_le.2 fun x hx ↦ hx.1)
     (span_mono fun x hx ↦ ⟨subset_span hx, ht hx⟩)
 
-/-- A subspace defined over `F` is defined over every larger subfield. -/
+/-- A subspace defined over {lean}`F` is defined over every larger subfield. -/
 theorem IsDefinedOver.mono (h : W.IsDefinedOver F) (hFG : F ≤ G) : W.IsDefinedOver G := by
   obtain ⟨t, ht, rfl⟩ := h
   exact ⟨t, fun x hx i _ ↦ hFG (ht hx i trivial), rfl⟩
 
-/-- Every subspace is defined over `K` itself. -/
+/-- Every subspace is defined over {lean}`K` itself. -/
 @[simp]
 theorem isDefinedOver_top (W : Submodule K (ι → K)) : W.IsDefinedOver ⊤ :=
   ⟨W, fun _ _ _ _ ↦ Subfield.mem_top _, span_eq W⟩
@@ -120,14 +128,15 @@ theorem top_isDefinedOver [Finite ι] (F : Subfield K) :
   rintro _ ⟨j, rfl⟩ i -
   by_cases h : i = j <;> simp [h, F.one_mem]
 
-/-- The sum of two subspaces defined over `F` is defined over `F`. -/
+/-- The sum of two subspaces defined over {lean}`F` is defined over {lean}`F`. -/
 theorem IsDefinedOver.sup {W₁ W₂ : Submodule K (ι → K)} (h₁ : W₁.IsDefinedOver F)
     (h₂ : W₂.IsDefinedOver F) : (W₁ ⊔ W₂).IsDefinedOver F := by
   obtain ⟨t₁, ht₁, rfl⟩ := h₁
   obtain ⟨t₂, ht₂, rfl⟩ := h₂
   exact ⟨t₁ ∪ t₂, union_subset ht₁ ht₂, span_union t₁ t₂⟩
 
-/-- The `F`-span of vectors with coordinates in `F` consists of vectors with coordinates in `F`. -/
+/-- The {lean}`F`-span of vectors with coordinates in {lean}`F` consists of vectors with coordinates
+in {lean}`F`. -/
 theorem span_subset_pi_of_subset_pi {t : Set (ι → K)} (ht : t ⊆ univ.pi fun _ ↦ (F : Set K)) :
     (span F t : Set (ι → K)) ⊆ univ.pi fun _ ↦ (F : Set K) := by
   intro u hu i _
@@ -137,9 +146,9 @@ theorem span_subset_pi_of_subset_pi {t : Set (ι → K)} (ht : t ⊆ univ.pi fun
   | add x y _ _ hx hy => exact F.add_mem hx hy
   | smul a x _ hx => exact F.mul_mem a.property hx
 
-/-- **Rationality is detected on an information set.** If `W` is defined over `F` and `s` is an
-information set of `W`, then a vector of `W` whose coordinates in `s` lie in `F` has all its
-coordinates in `F`. -/
+/-- *Rationality is detected on an information set.* If {lean}`W` is defined over {lean}`F` and
+{lean}`s` is an information set of {lean}`W`, then a vector of {lean}`W` whose coordinates in
+{lean}`s` lie in {lean}`F` has all its coordinates in {lean}`F`. -/
 theorem IsDefinedOver.apply_mem_of_isInformationSet (h : W.IsDefinedOver F) {s : Set ι}
     (hs : TauCeti.IsInformationSet W s) {w : ι → K} (hw : w ∈ W) (hwF : ∀ i ∈ s, w i ∈ F)
     (i : ι) : w i ∈ F := by
@@ -161,9 +170,9 @@ theorem IsDefinedOver.apply_mem_of_isInformationSet (h : W.IsDefinedOver F) {s :
       simpa [ρ, LinearMap.funLeft_apply] using congrFun hρu j
   exact span_subset_pi_of_subset_pi ht hu i trivial
 
-/-- **The field of definition is read off a reduced basis.** Let `s` be a finite information set
-of `W`. Then `W` is defined over `F` exactly when each vector of `W` whose restriction to `s` is a
-standard basis vector has all its coordinates in `F`. -/
+/-- *The field of definition is read off a reduced basis.* Let {lean}`s` be a finite information set
+of {lean}`W`. Then {lean}`W` is defined over {lean}`F` exactly when each vector of {lean}`W` whose
+restriction to {lean}`s` is a standard basis vector has all its coordinates in {lean}`F`. -/
 theorem isDefinedOver_iff_of_isInformationSet [DecidableEq ι] {s : Set ι} [Finite s]
     (hs : TauCeti.IsInformationSet W s) :
     W.IsDefinedOver F ↔ ∀ (j : s) (i : ι), (hs.equiv.symm (Pi.single j 1) : ι → K) i ∈ F := by
@@ -179,8 +188,8 @@ theorem isDefinedOver_iff_of_isInformationSet [DecidableEq ι] {s : Set ι} [Fin
     · rw [range_comp' Subtype.val hs.basis, ← W.coe_subtype, span_image, hs.basis.span_eq,
         map_subtype_top]
 
-/-- **Descent through an intersection of subfields.** A finite-dimensional subspace of `ι → K` is
-defined over the intersection of a family of subfields exactly when it is defined over each of
+/-- *Descent through an intersection of subfields.* A finite-dimensional subspace of $`\iota \to K`
+is defined over the intersection of a family of subfields exactly when it is defined over each of
 them. -/
 @[simp]
 theorem isDefinedOver_iInf_iff [FiniteDimensional K W] {κ : Sort*} {k : κ → Subfield K} :
@@ -192,23 +201,23 @@ theorem isDefinedOver_iInf_iff [FiniteDimensional K W] {κ : Sort*} {k : κ → 
   simp_rw [isDefinedOver_iff_of_isInformationSet hs, Subfield.mem_iInf] at h ⊢
   exact fun j i t ↦ h t j i
 
-/-- A finite-dimensional subspace of `ι → K` is defined over `F ⊓ G` exactly when it is defined
-over `F` and over `G`. -/
+/-- A finite-dimensional subspace of $`\iota \to K` is defined over $`F \sqcap G` exactly when it is
+defined over {lean}`F` and over {lean}`G`. -/
 @[simp]
 theorem isDefinedOver_inf_iff [FiniteDimensional K W] :
     W.IsDefinedOver (F ⊓ G) ↔ W.IsDefinedOver F ∧ W.IsDefinedOver G := by
   rw [inf_eq_iInf, isDefinedOver_iInf_iff]
   simp [and_comm]
 
-/-- **Descent through intersecting fields.** A finite-dimensional subspace of `ι → K` defined
-over `F` and over `G` is defined over `F ⊓ G`. -/
+/-- *Descent through intersecting fields.* A finite-dimensional subspace of $`\iota \to K` defined
+over {lean}`F` and over {lean}`G` is defined over $`F \sqcap G`. -/
 theorem IsDefinedOver.inf [FiniteDimensional K W] (hF : W.IsDefinedOver F)
     (hG : W.IsDefinedOver G) : W.IsDefinedOver (F ⊓ G) :=
   isDefinedOver_inf_iff.2 ⟨hF, hG⟩
 
-/-- The line spanned by a vector `v` with `v i₀ = 1` is defined over `F` exactly when every
-coordinate of `v` lies in `F`. For instance the line spanned by `(1, a)` in `K²` is defined over
-`F` exactly when `a ∈ F`. -/
+/-- The line spanned by a vector {lean}`v` with {lean}`v i₀ = 1` is defined over {lean}`F` exactly
+when every coordinate of {lean}`v` lies in {lean}`F`. For instance the line spanned by $`(1, a)` in
+$`K^2` is defined over {lean}`F` exactly when $`a \in F`. -/
 theorem isDefinedOver_span_singleton_iff {v : ι → K} {i₀ : ι} (hv : v i₀ = 1) :
     (K ∙ v).IsDefinedOver F ↔ ∀ i, v i ∈ F := by
   refine ⟨fun h ↦ ?_, fun h ↦ isDefinedOver_span fun _ hx i _ ↦ (mem_singleton_iff.1 hx) ▸ h i⟩

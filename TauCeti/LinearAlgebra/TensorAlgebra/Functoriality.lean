@@ -6,26 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.TensorAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of tensor algebras
 
-A linear map `f : M →ₗ[R] N` induces the algebra homomorphism `TensorAlgebra.map R f` between
-tensor algebras, sending each generator `ι R m` to `ι R (f m)`. This file constructs it from the
-universal property and proves its identity and composition laws.
+A linear map $`f` from $`M` to $`N` over $`R` induces the algebra homomorphism
+{forward}`TensorAlgebra.map` of $`R` and $`f` between tensor algebras, sending each generator
+$`\iota R m` to $`\iota R (f(m))`. This file constructs it from the universal property and proves
+its identity and composition laws.
 
-The construction and its lemma set follow Mathlib's `ExteriorAlgebra.map` and
-`CliffordAlgebra.map` (`Mathlib/LinearAlgebra/ExteriorAlgebra/Basic.lean` and
-`Mathlib/LinearAlgebra/CliffordAlgebra/Basic.lean`), and Tau Ceti's `SymmetricAlgebra.map`.
+The construction and its lemma set follow Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.ExteriorAlgebra.Basic")}`ExteriorAlgebra.map` and
+{name (scope := "Mathlib.LinearAlgebra.CliffordAlgebra.Basic")}`CliffordAlgebra.map`
+({module -checked}`Mathlib.LinearAlgebra.ExteriorAlgebra.Basic` and
+{module -checked}`Mathlib.LinearAlgebra.CliffordAlgebra.Basic`), and Tau Ceti's
+{name (scope := "TauCeti.LinearAlgebra.SymmetricAlgebra.Functoriality")}`SymmetricAlgebra.map`.
 
 ## Main definitions
 
-* `TensorAlgebra.map`: the algebra homomorphism induced by a linear map.
+* {forward}`TensorAlgebra.map`: the algebra homomorphism induced by a linear map.
 
 ## Main results
 
-* `TensorAlgebra.map_apply_ι`: evaluation of the induced map on a canonical generator.
-* `TensorAlgebra.map_id` and `TensorAlgebra.map_comp_map`: functoriality laws.
+* {forward}`TensorAlgebra.map_apply_ι`: evaluation of the induced map on a canonical generator.
+* {forward}`TensorAlgebra.map_id` and {forward}`TensorAlgebra.map_comp_map`: functoriality laws.
 -/
 
 public section
@@ -40,7 +47,7 @@ variable {M N P : Type*} [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Modul
 noncomputable def map (f : M →ₗ[R] N) : TensorAlgebra R M →ₐ[R] TensorAlgebra R N :=
   lift R ((ι R).comp f)
 
-/-- The induced map sends a canonical generator `ι R m` to `ι R (f m)`. -/
+/-- The induced map sends a canonical generator {lean}`ι R m` to {lean}`ι R (f m)`. -/
 @[simp]
 theorem map_apply_ι (f : M →ₗ[R] N) (m : M) : map R f (ι R m) = ι R (f m) := by
   simp [map]

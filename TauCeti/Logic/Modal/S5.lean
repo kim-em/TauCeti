@@ -8,6 +8,8 @@ module
 public import TauCeti.Logic.Modal.Derivability
 public import TauCeti.Logic.Modal.System
 
+set_option doc.verso true
+
 /-!
 # Two axiomatizations of S5
 
@@ -18,7 +20,7 @@ Thus KT5 and KTB4 prove the same formulas, independently of completeness.
 
 ## References
 
-* Richard Zach, *Boxes and Diamonds*, Fall 2025, Propositions 3.27, 3.28 and 3.30.
+* Richard Zach, _Boxes and Diamonds_, Fall 2025, Propositions 3.27, 3.28 and 3.30.
 -/
 
 public section

@@ -8,30 +8,34 @@ module
 public import TauCeti.Analysis.Normed.Operator.ComplexLinearPart
 public import TauCeti.LinearAlgebra.TotallyReal.Basic
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conjugate graph of a real-linear map
 
-For a real-linear automorphism `K` and a real-linear operator `Ψ` of a complex normed space `E`,
-the **conjugate graph** `conjGraph K Ψ = {(K z, Ψ z) | z ∈ E}` is a real subspace of `E × E`
-(`TauCeti.conjGraph`). When `K` is a conjugation, a real-linear automorphism anticommuting with
-`i`, the map `(u, w) ↦ (K u, w)` is complex linear from `(E, -i) × (E, i)` to `E × E`, and the
-conjugate graph is the image of the graph of `Ψ` in `(E, -i) × (E, i)`.
+For a real-linear automorphism $`K` and a real-linear operator $`\Psi` of a complex normed space
+$`E`, the *conjugate graph* $`\operatorname{conjGraph}(K, \Psi) = \{(K(z), \Psi(z)) \mid z \in E\}`
+is a real subspace of $`E \times E` ({forward}`TauCeti.conjGraph`). When $`K` is a conjugation, a
+real-linear automorphism anticommuting with $`i`, the map $`(u, w) \mapsto (K u, w)` is complex
+linear from $`(E, -i) \times (E, i)` to $`E \times E`, and the conjugate graph is the image of the
+graph of $`\Psi` in $`(E, -i) \times (E, i)`.
 
-For such `K`:
+For such $`K`:
 
 * the conjugate graph of the identity is maximal totally real
-  (`TauCeti.isMaximalTotallyReal_conjGraph_id`);
-* the conjugate graph of `Ψ` is the conjugate graph of the identity moved by the map
-  `(u, w) ↦ (u, Q u + P w)`, with `P` the complex-linear part of `Ψ` and `Q` that of `Ψ ∘ K⁻¹`
-  (`TauCeti.conjGraph_eq_map`).
+  ({forward}`TauCeti.isMaximalTotallyReal_conjGraph_id`);
+* the conjugate graph of $`\Psi` is the conjugate graph of the identity moved by the map
+  $`(u, w) \mapsto (u, Q u + P w)`, with $`P` the complex-linear part of $`\Psi` and $`Q` that of
+  $`\Psi \circ K^{-1}` ({forward}`TauCeti.conjGraph_eq_map`).
 
-These are used in `TauCeti.LinearAlgebra.TotallyReal.Maslov.Symplectic` to read the graph of a
-linear symplectic map as a maximal totally real subspace.
+These are used in {module -checked}`TauCeti.LinearAlgebra.TotallyReal.Maslov.Symplectic` to read the
+graph of a linear symplectic map as a maximal totally real subspace.
 
 ## References
 
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827–844,
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827–844,
   Section 4 (graphs of linear symplectic maps).
 -/
 
@@ -43,9 +47,10 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- The **conjugate graph** `{(K z, Ψ z) | z ∈ E}` of a real-linear operator `Ψ` of a complex
-normed space, for a real-linear automorphism `K`. When `K` is a conjugation, this is the graph of
-`Ψ` in `(E, -i) × (E, i)`, read in `E × E` through `K` on the first factor. -/
+/-- The *conjugate graph* {lean}`({(K z, Ψ z) | z : E} : Set (E × E))` of a real-linear operator
+{lean}`Ψ` of a complex normed space, for a real-linear automorphism {lean}`K`. When {lean}`K` is a
+conjugation, this is the graph of {lean}`Ψ` in $`(E, -i) \times (E, i)`, read in $`E \times E`
+through {lean}`K` on the first factor. -/
 def conjGraph (K : E ≃L[ℝ] E) (Ψ : E →L[ℝ] E) : Submodule ℝ (E × E) :=
   LinearMap.range ((K : E →ₗ[ℝ] E).prod (Ψ : E →ₗ[ℝ] E))
 
@@ -56,9 +61,9 @@ theorem mem_conjGraph {K : E ≃L[ℝ] E} {Ψ : E →L[ℝ] E} {x : E × E} :
 
 variable {K : E ≃L[ℝ] E}
 
-/-- **The conjugate graph of the identity is maximal totally real.** For an automorphism `K`
-anticommuting with `i`, the subspace `{(K z, z)}` of `E × E` is complementary to its image under
-multiplication by `i`. -/
+/-- *The conjugate graph of the identity is maximal totally real.* For an automorphism {lean}`K`
+anticommuting with $`i`, the subspace {lean}`({(K z, z) | z : E} : Set (E × E))` of $`E \times E` is
+complementary to its image under multiplication by $`i`. -/
 theorem isMaximalTotallyReal_conjGraph_id (hK : ∀ z, K (Complex.I • z) = -(Complex.I • K z)) :
     IsMaximalTotallyReal ((LinearMap.lsmul ℂ (E × E) Complex.I).restrictScalars ℝ)
       (conjGraph K (ContinuousLinearMap.id ℝ E)) := by
@@ -103,8 +108,9 @@ theorem isMaximalTotallyReal_conjGraph_id (hK : ∀ z, K (Complex.I • z) = -(C
     · simp only [a, b, smul_neg, smul_comm Complex.I (2⁻¹ : ℝ), hII]
       module
 
-/-- The conjugate graph of `Ψ` is the conjugate graph of the identity moved by the real-linear map
-`(u, w) ↦ (u, Q u + P w)`, where `P` is the complex-linear part of `Ψ` and `Q` that of `Ψ ∘ K⁻¹`. -/
+/-- The conjugate graph of {lean}`Ψ` is the conjugate graph of the identity moved by the real-linear
+map $`(u, w) \mapsto (u, Q u + P w)`, where $`P` is the complex-linear part of {lean}`Ψ` and $`Q`
+that of $`\Psi \circ K^{-1}`. -/
 theorem conjGraph_eq_map (hK : ∀ z, K (Complex.I • z) = -(Complex.I • K z))
     (Ψ : E →L[ℝ] E) :
     conjGraph K Ψ = (conjGraph K (ContinuousLinearMap.id ℝ E)).map

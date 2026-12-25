@@ -12,52 +12,61 @@ public import TauCeti.LinearAlgebra.CoordTensor.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Algebra.Monoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensors of bounded rank
 
-A tensor with parties `ι` and dimensions `n : ι → ℕ` is a function `T : (∀ p, Fin (n p)) → F`.
-It is of rank at most `r`, `IsRankLE r T`, when it is a sum of `r` products of vectors, one for
-each party: `T x = ∑ i, ∏ p, A p (x p) i` for factor matrices `A p` with `r` columns. This is
-`TauCeti.CoordTensor.HasDecomposition` for the coordinate tensor with format `n` and array `T`.
+A tensor with parties $`\iota` and dimensions $`n : \iota \to \mathbb{N}` is a function
+$`T : (\forall p, \operatorname{Fin}(n(p))) \to F`. It is of rank at most $`r`,
+$`\operatorname{IsRankLE}(r, T)`, when it is a sum of $`r` products of vectors, one for each party:
+$`T(x) = \sum_i \prod_p A(p, x(p), i)` for factor matrices $`A(p)` with $`r` columns. This is
+{name}`TauCeti.CoordTensor.HasDecomposition` for the coordinate tensor with format $`n` and array
+$`T`.
 
-With at least one party, the tensors of rank at most `r` are those whose
-`TauCeti.CoordTensor.tensorRank` is at most `r`, and the predicate is monotone in `r`, since zero
-columns pad a shorter sum. With no party a tensor is a scalar, a product over the parties is `1`,
-and `IsRankLE r T` says that the scalar is `r`.
+With at least one party, the tensors of rank at most $`r` are those whose
+{name}`TauCeti.CoordTensor.tensorRank` is at most $`r`, and the predicate is monotone in $`r`, since
+zero columns pad a shorter sum. With no party a tensor is a scalar, a product over the parties is
+$`1`, and $`\operatorname{IsRankLE}(r, T)` says that the scalar is $`r`.
 
-A tensor of rank at most one is a product `T x = ∏ p, u p (x p)`. For such a tensor, exchanging
-one coordinate between two index tuples `x` and `y` does not change the product `T x * T y`; over
-a semifield, with at least one party, these quadratic equations characterise the tensors of rank
-at most one. Hence the tensors of rank at most one form a closed set, over a Hausdorff semifield
-with continuous multiplication.
+A tensor of rank at most one is a product $`T(x) = \prod_p u(p, x(p))`. For such a tensor,
+exchanging one coordinate between two index tuples $`x` and $`y` does not change the product
+$`T(x) \cdot T(y)`; over a semifield, with at least one party, these quadratic equations
+characterise the tensors of rank at most one. Hence the tensors of rank at most one form a closed
+set, over a Hausdorff semifield with continuous multiplication.
 
 ## Main definitions
 
-* `TauCeti.IsRankLE`: the tensors that are sums of `r` products of vectors.
+* {forward}`TauCeti.IsRankLE`: the tensors that are sums of $`r` products of vectors.
 
 ## Main results
 
-* `TauCeti.isRankLE_iff`, `TauCeti.isRankLE_iff_hasDecomposition`: unfolding `IsRankLE`.
-* `TauCeti.isRankLE_iff_tensorRank_le`: with at least one party, the tensors of rank at most `r`
-  are those of tensor rank at most `r`.
-* `TauCeti.IsRankLE.mono`: with at least one party, `IsRankLE r T` is monotone in `r`.
-* `TauCeti.isRankLE_zero_iff`, `TauCeti.isRankLE_iff_of_isEmpty`, `TauCeti.isRankLE_one_iff`:
-  rank at most zero, the case of no party, and rank at most one.
-* `TauCeti.IsRankLE.mul_eq_update_mul_update`, `TauCeti.isRankLE_one_iff_forall_mul_eq`: the
-  quadratic equations of the tensors of rank at most one.
-* `TauCeti.isClosed_setOf_isRankLE_one`: the tensors of rank at most one form a closed set.
+* {forward}`TauCeti.isRankLE_iff`, {forward}`TauCeti.isRankLE_iff_hasDecomposition`: unfolding
+  {forward (full := TauCeti.IsRankLE)}`IsRankLE`.
+* {forward}`TauCeti.isRankLE_iff_tensorRank_le`: with at least one party, the tensors of rank at
+  most $`r` are those of tensor rank at most $`r`.
+* {forward}`TauCeti.IsRankLE.mono`: with at least one party, $`\operatorname{IsRankLE}(r, T)` is
+  monotone in $`r`.
+* {forward}`TauCeti.isRankLE_zero_iff`, {forward}`TauCeti.isRankLE_iff_of_isEmpty`,
+  {forward}`TauCeti.isRankLE_one_iff`: rank at most zero, the case of no party, and rank at most
+  one.
+* {forward}`TauCeti.IsRankLE.mul_eq_update_mul_update`,
+  {forward}`TauCeti.isRankLE_one_iff_forall_mul_eq`: the quadratic equations of the tensors of rank
+  at most one.
+* {forward}`TauCeti.isClosed_setOf_isRankLE_one`: the tensors of rank at most one form a closed set.
 
 The characterisation of rank at most one by exchanging a coordinate and the closedness of rank
-one are adapted from B. Braams, `lean-NASC` (<https://github.com/bjbraams/lean-NASC>),
-`NASC/LowRankApproximation/Tensors.lean` (`hasTensorRankLE_one_iff_swap`,
-`isClosed_setOf_hasTensorRankLE_one`).
+one are adapted from B. Braams, lean-NASC ({url}`https://github.com/bjbraams/lean-NASC`),
+the file NASC/LowRankApproximation/Tensors.lean (the source's coordinate-exchange characterisation,
+the source's closedness lemma).
 
 ## References
 
-* W. Hackbusch, *Tensor Spaces and Numerical Tensor Calculus*, Springer Series in Computational
+* W. Hackbusch, _Tensor Spaces and Numerical Tensor Calculus_, Springer Series in Computational
   Mathematics 42, Springer, 2012: Definition 3.32, p. 62, and Lemma 9.11, p. 255.
-* L.-H. Lim, *Tensors in computations*, Acta Numerica 30 (2021), 555–764: (3.41), p. 619.
+* L.-H. Lim, _Tensors in computations_, Acta Numerica 30 (2021), 555–764: (3.41), p. 619.
 -/
 
 public section
@@ -72,33 +81,34 @@ section CommSemiring
 
 variable {F : Type*} [CommSemiring F]
 
-/-- `IsRankLE r T`: the tensor `T` is a sum of `r` products of vectors, one for each party, that
-is, there are factor matrices `A p` with `r` columns with `T x = ∑ i, ∏ p, A p (x p) i` for every
-index `x`. With at least one party, zero columns pad a shorter sum, so that these are the tensors
-of rank at most `r`; with no party, `IsRankLE r T` says that the scalar `T` is `r`. -/
+/-- {lean}`IsRankLE r T`: the tensor {lean}`T` is a sum of {lean}`r` products of vectors, one for
+each party, that is, there are factor matrices $`A(p)` with {lean}`r` columns with
+$`T(x) = \sum_i \prod_p A(p, x(p), i)` for every index $`x`. With at least one party, zero columns
+pad a shorter sum, so that these are the tensors of rank at most {lean}`r`; with no party,
+{lean}`IsRankLE r T` says that the scalar {lean}`T` is {lean}`r`. -/
 def IsRankLE (r : ℕ) (T : (∀ p, Fin (n p)) → F) : Prop :=
   (⟨n, T⟩ : CoordTensor F ι).HasDecomposition r
 
-/-- `IsRankLE r T` says that the coordinate tensor with format `n` and array `T` has a
-decomposition with `r` terms. -/
+/-- {lean}`IsRankLE r T` says that the coordinate tensor with format {lean}`n` and array {lean}`T`
+has a decomposition with {lean}`r` terms. -/
 theorem isRankLE_iff_hasDecomposition {r : ℕ} {T : (∀ p, Fin (n p)) → F} :
     IsRankLE r T ↔ (⟨n, T⟩ : CoordTensor F ι).HasDecomposition r :=
   Iff.rfl
 
-/-- Unfolding `IsRankLE`. -/
+/-- Unfolding {name}`IsRankLE`. -/
 theorem isRankLE_iff {r : ℕ} {T : (∀ p, Fin (n p)) → F} :
     IsRankLE r T ↔
       ∃ A : ∀ p, Matrix (Fin (n p)) (Fin r) F, T = fun x ↦ ∑ i, ∏ p, A p (x p) i :=
   CoordTensor.hasDecomposition_iff
 
-/-- **Rank sets**: with at least one party, the tensors that are sums of `r` products of vectors
-are those of tensor rank at most `r`. -/
+/-- *Rank sets*: with at least one party, the tensors that are sums of {lean}`r` products of vectors
+are those of tensor rank at most {lean}`r`. -/
 theorem isRankLE_iff_tensorRank_le [Nonempty ι] (r : ℕ) (T : (∀ p, Fin (n p)) → F) :
     IsRankLE r T ↔ (⟨n, T⟩ : CoordTensor F ι).tensorRank ≤ r :=
   CoordTensor.tensorRank_le_iff.symm
 
-/-- With at least one party, a sum of `r` products of vectors is a sum of `s` products for every
-`s ≥ r`. -/
+/-- With at least one party, a sum of {lean}`r` products of vectors is a sum of {lean}`s` products
+for every $`s \ge r`. -/
 theorem IsRankLE.mono [Nonempty ι] {r s : ℕ} {T : (∀ p, Fin (n p)) → F} (h : IsRankLE r T)
     (hrs : r ≤ s) : IsRankLE s T :=
   (isRankLE_iff_tensorRank_le s T).mpr (((isRankLE_iff_tensorRank_le r T).mp h).trans hrs)
@@ -113,8 +123,8 @@ theorem isRankLE_zero_iff {T : (∀ p, Fin (n p)) → F} : IsRankLE 0 T ↔ T = 
   · rintro rfl
     exact ⟨fun _ ↦ 0, funext fun x ↦ by simp⟩
 
-/-- With no party, a tensor is a scalar, every product over the parties is `1`, and a sum of `r`
-products is the scalar `r`. -/
+/-- With no party, a tensor is a scalar, every product over the parties is $`1`, and a sum of
+{lean}`r` products is the scalar {lean}`r`. -/
 theorem isRankLE_iff_of_isEmpty [IsEmpty ι] {r : ℕ} {T : (∀ p, Fin (n p)) → F} :
     IsRankLE r T ↔ T = fun _ ↦ (r : F) := by
   rw [isRankLE_iff]
@@ -124,8 +134,8 @@ theorem isRankLE_iff_of_isEmpty [IsEmpty ι] {r : ℕ} {T : (∀ p, Fin (n p)) �
   · rintro rfl
     exact ⟨fun p ↦ isEmptyElim p, funext fun x ↦ by simp⟩
 
-/-- A tensor is one product of vectors exactly when `T x = ∏ p, u p (x p)` for some vectors
-`u p`, one for each party. -/
+/-- A tensor is one product of vectors exactly when $`T(x) = \prod_p u(p, x(p))` for some vectors
+$`u(p)`, one for each party. -/
 theorem isRankLE_one_iff {T : (∀ p, Fin (n p)) → F} :
     IsRankLE 1 T ↔ ∃ u : ∀ p, Fin (n p) → F, ∀ x, T x = ∏ p, u p (x p) := by
   rw [isRankLE_iff]
@@ -136,8 +146,8 @@ theorem isRankLE_one_iff {T : (∀ p, Fin (n p)) → F} :
     exact ⟨fun p a _ ↦ u p a,
       funext fun x ↦ (hu x).trans (Fin.sum_univ_one fun _ ↦ ∏ p, u p (x p)).symm⟩
 
-/-- For a product of vectors `T`, exchanging the coordinate of one party `p` between two index
-tuples `x` and `y` does not change the product of the two entries of `T`. -/
+/-- For a product of vectors {lean}`T`, exchanging the coordinate of one party {lean}`p` between two
+index tuples {lean}`x` and {lean}`y` does not change the product of the two entries of {lean}`T`. -/
 theorem IsRankLE.mul_eq_update_mul_update [DecidableEq ι] {T : (∀ p, Fin (n p)) → F}
     (h : IsRankLE 1 T) (x y : ∀ p, Fin (n p)) (p : ι) :
     T x * T y = T (Function.update y p (x p)) * T (Function.update x p (y p)) := by
@@ -159,10 +169,10 @@ section Semifield
 variable {F : Type*} [Semifield F]
 
 omit [Fintype ι] in
-/-- If exchanging any one coordinate between two index tuples does not change the product of the
-two entries of `T`, and `T y ≠ 0`, then the entry of `T` at the tuple that agrees with `x` on a
-set `s` of parties and with `y` elsewhere is `T y` times the product over `p ∈ s` of the ratios
-`T (Function.update y p (x p)) / T y`. -/
+/-- If exchanging any one coordinate between two index tuples does not change the product of the two
+entries of {lean}`T`, and {lean}`T y ≠ 0`, then the entry of {lean}`T` at the tuple that agrees with
+{lean}`x` on a set {lean}`s` of parties and with {lean}`y` elsewhere is {lean}`T y` times the
+product over $`p \in s` of the ratios $`T(\operatorname{update}(y, p, x(p))) / T(y)`. -/
 private theorem apply_piecewise_eq_mul_prod_div [DecidableEq ι] {T : (∀ p, Fin (n p)) → F}
     (h : ∀ x y p, T x * T y = T (Function.update y p (x p)) * T (Function.update x p (y p)))
     {y : ∀ p, Fin (n p)} (hy : T y ≠ 0) (x : ∀ p, Fin (n p)) (s : Finset ι) :
@@ -179,9 +189,9 @@ private theorem apply_piecewise_eq_mul_prod_div [DecidableEq ι] {T : (∀ p, Fi
     rw [piecewise_insert, prod_insert hp, eq_div_of_mul_eq hy he]
     ring
 
-/-- **The equations of rank one**: over a semifield, with at least one party, a tensor `T` is a
-product of vectors exactly when exchanging the coordinate of any one party `p` between any two
-index tuples `x` and `y` does not change the product of the two entries of `T`. -/
+/-- *The equations of rank one*: over a semifield, with at least one party, a tensor {lean}`T` is a
+product of vectors exactly when exchanging the coordinate of any one party $`p` between any two
+index tuples $`x` and $`y` does not change the product of the two entries of {lean}`T`. -/
 theorem isRankLE_one_iff_forall_mul_eq [DecidableEq ι] [Nonempty ι] {T : (∀ p, Fin (n p)) → F} :
     IsRankLE 1 T ↔ ∀ x y p,
       T x * T y = T (Function.update y p (x p)) * T (Function.update x p (y p)) := by
@@ -195,9 +205,9 @@ theorem isRankLE_one_iff_forall_mul_eq [DecidableEq ι] [Nonempty ι] {T : (∀ 
   rw [prod_mul_distrib, prod_ite_eq' univ p₀ fun _ ↦ T y, ite_eq_left (mem_univ p₀),
     ← apply_piecewise_eq_mul_prod_div h hy x univ, piecewise_univ]
 
-/-- **Rank one is closed** (Hackbusch, Lemma 9.11): over a Hausdorff semifield with continuous
+/-- *Rank one is closed* (Hackbusch, Lemma 9.11): over a Hausdorff semifield with continuous
 multiplication, the tensors that are one product of vectors form a closed set. With no party
-this is the set of the single scalar `1`. -/
+this is the set of the single scalar $`1`. -/
 theorem isClosed_setOf_isRankLE_one [TopologicalSpace F] [T2Space F] [ContinuousMul F] :
     IsClosed {T : (∀ p, Fin (n p)) → F | IsRankLE 1 T} := by
   classical

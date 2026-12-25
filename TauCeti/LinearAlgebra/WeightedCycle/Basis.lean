@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.WeightedCycle.Family.Basic
 
+set_option doc.verso true
+
 /-!
 # Fixed vectors of a weighted cycle on a basis
 
@@ -16,7 +18,7 @@ over a commutative semiring. Over a commutative ring these are the annihilator o
 monodromy minus one. The inverse is the basis expansion with prefix-product coefficients.
 This consumes a supplied basis and action; it does not construct a root-orbit basis.
 The enumeration exhausts the basis, so the module consists of one cycle.
-These are the `Unit`-indexed specializations of the family classification.
+These are the {name}`Unit`-indexed specializations of the family classification.
 
 -/
 
@@ -42,7 +44,7 @@ section CommSemiring
 
 variable [CommSemiring A] [AddCommMonoid V] [Module A V]
 
-/-- Basis coordinates intertwine the given weighted-cycle action with `linearMap`. -/
+/-- Basis coordinates intertwine the given weighted-cycle action with {name}`linearMap`. -/
 theorem equivFun_comp_eq_linearMap_comp (b : Module.Basis ι A V) (e : Fin (n + 1) ≃ ι)
     (a : Fin (n + 1) → A) (f : V →ₗ[A] V)
     (h : ∀ i, f (b (e i)) = a i • b (e (finRotate (n + 1) i))) :

@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.SymmetricAlgebra.BaseChange
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Semilinear
 public import Mathlib.RingTheory.Localization.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Symmetric powers of localized modules
 

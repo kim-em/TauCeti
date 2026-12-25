@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Order.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pivot maps of triangular families
 
-If `f (π i) (z j) = 0` for `i < j` while `f (π j) (z j) ≠ 0`, then the pivot map `π` is injective
-(`Function.Injective.of_triangular`). This is the distinctness of the pivot rows in a triangular
-family, as produced by Gaussian elimination.
+If $`f(\pi(i), z(j)) = 0` for $`i < j` while $`f(\pi(j), z(j)) \neq 0`, then the pivot map $`\pi` is
+injective ({forward}`Function.Injective.of_triangular`). This is the distinctness of the pivot rows
+in a triangular family, as produced by Gaussian elimination.
 -/
 
 public section
 
-/-- The pivot rows of a triangular family are distinct: if `f (π i) (z j) = 0` for `i < j` while
-`f (π j) (z j) ≠ 0`, then `π` is injective. -/
+/-- The pivot rows of a triangular family are distinct: if $`f(\pi(i), z(j)) = 0` for $`i < j` while
+$`f(\pi(j), z(j)) \neq 0`, then {lean}`π` is injective. -/
 theorem Function.Injective.of_triangular {ι κ M N : Type*} [LinearOrder ι] [Zero N]
     {f : κ → M → N} {z : ι → M} {π : ι → κ} (h₀ : ∀ i j, i < j → f (π i) (z j) = 0)
     (hp : ∀ j, f (π j) (z j) ≠ 0) : Function.Injective π := by

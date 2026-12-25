@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 public import TauCeti.LinearAlgebra.Unimodular
 
+set_option doc.verso true
+
 /-!
 # Affine spanning by signed unimodular vectors
 
@@ -22,7 +24,7 @@ that every chosen vector belongs to that span.
 After any additive map, the span of differences contains the entire image. Indeed every
 scalar multiple of a basis vector is a difference of two unimodular vectors.
 This is the lattice argument used for liftable curves in B. Lawrence and A. Venkatesh,
-*Diophantine problems and p-adic period mappings*, §8.5.
+_Diophantine problems and p-adic period mappings_, §8.5.
 -/
 
 public section
@@ -93,7 +95,7 @@ end Module.Basis
 /-- For any finite set of at least two coordinates, signed representatives
 of unimodular vectors affinely span after any change of coefficients. In particular,
 signed primitive integral vectors span affinely over the rationals in rank at least two.
-In rank one, the singleton `{1}` represents both primitive integers up to sign. -/
+In rank one, the singleton {lean}`({1} : Set ℤ)` represents both primitive integers up to sign. -/
 theorem RingHom.vectorSpan_eq_top_of_signed_isUnimodular {R K ι : Type*}
     [Ring R] [Ring K] [_root_.Finite ι] [Nontrivial ι] (σ : R →+* K) {s : Set (ι → K)}
     (hs : ∀ x : ι → R, IsUnimodular R x → σ ∘ x ∈ s ∨ -(σ ∘ x) ∈ s) :

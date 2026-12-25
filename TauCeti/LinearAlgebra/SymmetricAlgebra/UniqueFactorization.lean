@@ -8,13 +8,15 @@ module
 public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basis
 public import Mathlib.RingTheory.Polynomial.UniqueFactorization
 
+set_option doc.verso true
+
 /-!
 # Unique factorization in a symmetric algebra
 
 The symmetric algebra of a free module over a unique factorization domain is a unique
 factorization domain. This allows relatively prime homogeneous factors to be combined in
 polynomial divisibility arguments. The instance transports Mathlib's multivariate polynomial
-instance along `SymmetricAlgebra.equivMvPolynomial`; the basis need not be finite.
+instance along {name}`SymmetricAlgebra.equivMvPolynomial`; the basis need not be finite.
 -/
 
 public section

@@ -12,46 +12,51 @@ public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.LinearAlgebra.TensorProduct.Prod
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.RingTheory.Flat.Equalizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels after extension of scalars
 
-Mathlib's `Submodule.baseChange` extends a submodule of `M` to an `A`-submodule of `A ⊗[R] M`,
-and `LinearMap.baseChange` extends a linear map.  For a general map the two constructions satisfy
-only the containment `(ker f).baseChange A ≤ ker (f.baseChange A)`; it is an equality when `A` is
-flat over `R`. This file records that case and two cases in which it is an equality for an
-arbitrary coefficient algebra, flat or not: the kernel of a *surjective* map, and more generally
-the kernel of a map whose cokernel `N ⧸ range f` is flat.
+Mathlib's {name}`Submodule.baseChange` extends a submodule of $`M` to an $`A`-submodule of
+$`A \otimes_{R} M`, and {name}`LinearMap.baseChange` extends a linear map. For a general map the two
+constructions satisfy only the containment $`(\ker f)_A \le \ker(f_A)`, where the subscript $`A`
+denotes base change to $`A`; it is an equality when $`A` is flat over $`R`. This file records that
+case and two cases in which it is an equality for an arbitrary coefficient algebra, flat or not: the
+kernel of a _surjective_ map, and more generally the kernel of a map whose cokernel
+$`N / \operatorname{range}(f)` is flat.
 
-The first is the form wanted when the map is a quotient map, where the kernel of the extension is
-to be identified with the extension of the submodule quotiented by. The second is the form wanted
-for a kernel that should commute with every base change, such as the ring of invariants
-`B^G = ker (b ↦ (g • b - b)_g)` of a finite group acting on an algebra `B` over a Dedekind domain,
-where flatness of the cokernel is its torsion-freeness.
+The first is the form wanted when the map is a quotient map, where the kernel of the extension is to
+be identified with the extension of the submodule quotiented by. The second is the form wanted for a
+kernel that should commute with every base change, such as the ring of invariants
+$`B^G = \ker (b \mapsto (g \cdot b - b)_g)` of a finite group acting on an algebra $`B` over a
+Dedekind domain, where flatness of the cokernel is its torsion-freeness.
 
 ## Main results
 
-* `LinearMap.ker_baseChange_of_flat`: over a flat coefficient algebra, the kernel of an extended
-  linear map is the extension of its kernel.
-* `LinearMap.ker_baseChange_of_surjective`: **for a surjective map the kernel of an extended
-  linear map is the extension of its kernel**, with no hypothesis on the coefficient algebra.
-* `LinearMap.ker_baseChange_of_flat_quotient_range`: the same for a map with flat cokernel.
-* `Submodule.ker_baseChange_mkQ_prod_mkQ`: the kernel of `A ⊗ M → A ⊗ (M ⧸ M₁ × M ⧸ M₂)` is the
-  intersection of `A ⊗ M₁` and `A ⊗ M₂` inside `A ⊗ M`.
-* `Submodule.baseChange_inf_of_flat`: over a flat coefficient algebra, extension of scalars commutes
-  with intersections of submodules.
-* `Submodule.baseChange_comap_of_flat`: over a flat coefficient algebra, extension of scalars
-  commutes with preimages of submodules under linear maps.
-* `LinearMap.finite_tensorProduct_ker`: over a flat coefficient algebra, the scalar extension of
-  the kernel of a surjection is finite if the extended source is finite and the extended target is
-  finitely presented.
-* `LinearMap.finite_ker_baseChange`: over a field, the kernel of a scalar-extended linear map from
-  a finite-dimensional space is finitely generated over any coefficient algebra.
+* {forward}`LinearMap.ker_baseChange_of_flat`: over a flat coefficient algebra, the kernel of an
+  extended linear map is the extension of its kernel.
+* {forward}`LinearMap.ker_baseChange_of_surjective`: *for a surjective map the kernel of an extended
+  linear map is the extension of its kernel*, with no hypothesis on the coefficient algebra.
+* {forward}`LinearMap.ker_baseChange_of_flat_quotient_range`: the same for a map with flat cokernel.
+* {forward}`Submodule.ker_baseChange_mkQ_prod_mkQ`: the kernel of
+  $`A \otimes M \to A \otimes (M / M_1 \times M / M_2)` is the intersection of $`A \otimes M_1` and
+  $`A \otimes M_2` inside $`A \otimes M`.
+* {forward}`Submodule.baseChange_inf_of_flat`: over a flat coefficient algebra, extension of scalars
+  commutes with intersections of submodules.
+* {forward}`Submodule.baseChange_comap_of_flat`: over a flat coefficient algebra, extension of
+  scalars commutes with preimages of submodules under linear maps.
+* {forward}`LinearMap.finite_tensorProduct_ker`: over a flat coefficient algebra, the scalar
+  extension of the kernel of a surjection is finite if the extended source is finite and the
+  extended target is finitely presented.
+* {forward}`LinearMap.finite_ker_baseChange`: over a field, the kernel of a scalar-extended linear
+  map from a finite-dimensional space is finitely generated over any coefficient algebra.
 
 ## References
 
-* [N. Bourbaki, *Algebra I, Chapters 1-3*][bourbaki1989], Chapter II, §3, n°6, for the exactness
-  properties of the tensor product.
+* {cite "bourbaki1989"}[N. Bourbaki, _Algebra I, Chapters 1-3_], Chapter II, §3, n°6, for the
+  exactness properties of the tensor product.
 -/
 
 public section
@@ -74,19 +79,19 @@ theorem ker_baseChange_of_flat [Module.Flat R A] (f : M →ₗ[R] N) :
       Module.Flat.lTensor_exact A f.exact_subtype_ker_map
   exact h.linearMap_ker_eq
 
-/-- **Extension of scalars commutes with the kernel of a surjective map**, with no hypothesis on
-the coefficient algebra.  Dropping surjectivity, the same equality holds when `A` is flat over
-`R`, which is `LinearMap.ker_baseChange_of_flat`. -/
+/-- *Extension of scalars commutes with the kernel of a surjective map*, with no hypothesis on
+the coefficient algebra.  Dropping surjectivity, the same equality holds when {lean}`A` is flat over
+{lean}`R`, which is {name}`LinearMap.ker_baseChange_of_flat`. -/
 theorem ker_baseChange_of_surjective (f : M →ₗ[R] N) (hf : Function.Surjective f) :
     ker (f.baseChange A) = (ker f).baseChange A :=
   have h : Function.Exact ((ker f).subtype.baseChange A) (f.baseChange A) :=
     lTensor_exact A f.exact_subtype_ker_map hf
   h.linearMap_ker_eq
 
-/-- **Extension of scalars commutes with the kernel of a map with flat cokernel**, with no
-hypothesis on the coefficient algebra. This generalizes `LinearMap.ker_baseChange_of_surjective`,
-the case of zero cokernel. Over a Dedekind domain, for instance a principal ideal domain, a module
-is flat if and only if it is torsion-free, so the hypothesis is then that `N ⧸ range f` is
+/-- *Extension of scalars commutes with the kernel of a map with flat cokernel*, with no hypothesis
+on the coefficient algebra. This generalizes {name}`LinearMap.ker_baseChange_of_surjective`, the
+case of zero cokernel. Over a Dedekind domain, for instance a principal ideal domain, a module is
+flat if and only if it is torsion-free, so the hypothesis is then that {lean}`N ⧸ range f` is
 torsion-free. -/
 theorem ker_baseChange_of_flat_quotient_range (f : M →ₗ[R] N) [Module.Flat R (N ⧸ range f)] :
     ker (f.baseChange A) = (ker f).baseChange A := by
@@ -127,8 +132,8 @@ namespace Submodule
 variable {R : Type*} (A : Type*) {M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Ring A]
   [Algebra R A] (M₁ M₂ : Submodule R M)
 
-/-- The kernel of the extension of scalars of `M → M ⧸ M₁ × M ⧸ M₂` is the intersection of the
-extensions of `M₁` and `M₂`. -/
+/-- The kernel of the extension of scalars of $`M \to M / M_1 \times M / M_2` is the intersection of
+the extensions of {lean}`M₁` and {lean}`M₂`. -/
 theorem ker_baseChange_mkQ_prod_mkQ :
     LinearMap.ker ((M₁.mkQ.prod M₂.mkQ).baseChange A) = M₁.baseChange A ⊓ M₂.baseChange A := by
   have h : (TensorProduct.prodRight R A A (M ⧸ M₁) (M ⧸ M₂)).toLinearMap ∘ₗ
@@ -138,8 +143,8 @@ theorem ker_baseChange_mkQ_prod_mkQ :
     LinearMap.ker_prod, LinearMap.ker_baseChange_of_surjective A _ M₁.mkQ_surjective,
     LinearMap.ker_baseChange_of_surjective A _ M₂.mkQ_surjective, ker_mkQ, ker_mkQ]
 
-/-- Over a flat coefficient algebra, extension of scalars commutes with intersections of
-submodules: `A ⊗ (M₁ ⊓ M₂) = A ⊗ M₁ ⊓ A ⊗ M₂` inside `A ⊗[R] M`. -/
+/-- Over a flat coefficient algebra, extension of scalars commutes with intersections of submodules:
+$`A \otimes (M_1 \sqcap M_2) = A \otimes M_1 \sqcap A \otimes M_2` inside $`A \otimes_{R} M`. -/
 theorem baseChange_inf_of_flat [Module.Flat R A] :
     (M₁ ⊓ M₂).baseChange A = M₁.baseChange A ⊓ M₂.baseChange A := by
   rw [← ker_baseChange_mkQ_prod_mkQ, LinearMap.ker_baseChange_of_flat, LinearMap.ker_prod,

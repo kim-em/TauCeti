@@ -12,6 +12,8 @@ import TauCeti.Data.Fin.Rev
 import TauCeti.LinearAlgebra.ExteriorPower.Basis
 import TauCeti.LinearAlgebra.SymmetricPower.Basis
 
+set_option doc.verso true
+
 /-!
 # The determinant pairing on symmetric tensors
 
@@ -23,7 +25,7 @@ For a free rank-two module, the pairing identifies symmetric tensors with the de
 dual of the symmetric power in every degree.
 
 The contraction uses the symmetric-tensor and symmetric-quotient duality of
-[Kings–Loeffler–Zerbes, *Rankin–Eisenstein classes for modular forms*, §5.1]
+\[Kings–Loeffler–Zerbes, _Rankin–Eisenstein classes for modular forms_, §5.1\]
 (https://arxiv.org/abs/1501.03289v2).
 -/
 

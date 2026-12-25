@@ -7,22 +7,25 @@ module
 
 public import Mathlib.Data.Set.Insert
 public import Mathlib.Logic.Relation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sets connected by chains of a relation
 
-A set `S` is chain-connected for a relation `r` (`Relation.IsChainConnectedOn r S`) when it is
-nonempty and any two of its members are joined by a chain of `r`-steps between members of `S`.
-The chains must stay inside `S`: in Habiro's rigidity theorems for cyclotomic completions, `r` is
-an adjacency relation between orders or between roots of unity, and a chain through an element
-outside the set does not count.
+A set $`S` is chain-connected for a relation $`r` ({forward_lean}`Relation.IsChainConnectedOn r S`)
+when it is nonempty and any two of its members are joined by a chain of $`r`-steps between members
+of $`S`. The chains must stay inside $`S`: in Habiro's rigidity theorems for cyclotomic completions,
+$`r` is an adjacency relation between orders or between roots of unity, and a chain through an
+element outside the set does not count.
 
 ## Main results
 
-* `Relation.isChainConnectedOn_iff_exists`: for a symmetric relation, a set is chain-connected
-  exactly when one of its members is joined to every member.
-* `Relation.isChainConnectedOn_pair_iff`: for a reflexive symmetric relation, a two-element set is
-  chain-connected exactly when its members are related.
+* {forward}`Relation.isChainConnectedOn_iff_exists`: for a symmetric relation, a set is
+  chain-connected exactly when one of its members is joined to every member.
+* {forward}`Relation.isChainConnectedOn_pair_iff`: for a reflexive symmetric relation, a two-element
+  set is chain-connected exactly when its members are related.
 -/
 
 public section
@@ -31,12 +34,13 @@ namespace Relation
 
 variable {α : Type*} (r : α → α → Prop)
 
-/-- A set is chain-connected for a relation `r` when it is nonempty and any two of its members
-are joined by a chain of `r`-steps between members of the set. -/
+/-- A set is chain-connected for a relation {lean}`r` when it is nonempty and any two of its members
+are joined by a chain of {lean}`r`-steps between members of the set. -/
 structure IsChainConnectedOn (S : Set α) : Prop where
   /-- A chain-connected set is nonempty. -/
   nonempty : S.Nonempty
-  /-- Any two members of a chain-connected set are joined by a chain of `r`-steps inside it. -/
+  /-- Any two members of a chain-connected set are joined by a chain of {lean}`r`-steps inside it.
+-/
   chain : ∀ a ∈ S, ∀ b ∈ S, ReflTransGen (fun x y ↦ x ∈ S ∧ y ∈ S ∧ r x y) a b
 
 variable {r}

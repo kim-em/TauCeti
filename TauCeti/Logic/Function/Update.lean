@@ -13,54 +13,66 @@ public import Mathlib.Algebra.Notation.Pi.Basic
 
 import Mathlib.Algebra.Group.Basic
 import Mathlib.Data.Fintype.EquivFin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Agreement of functions away from a finite set
 
-Two functions `f` and `g` agree away from a finset `S` when `∀ x ∉ S, f x = g x`. This file
-records how such an agreement condition changes when a point is added to `S`, and when one of the
-functions is updated at a point inside or outside `S`. These are the steps that move an updated
-coordinate in and out of a comparison of tuples, as in the matrix entries of operators acting on
-finitely many coordinates of a tuple. It also describes the fibres of `Function.update id b a`,
-the map that sends `b` to `a` and fixes every other point.
-Applying an involution at one coordinate of a dependent function is itself an involution
-(`Function.Involutive.update`).
+Two functions $`f` and $`g` agree away from a finset $`S` when $`\forall x \notin S,\ f(x) = g(x)`.
+This file records how such an agreement condition changes when a point is added to $`S`, and when
+one of the functions is updated at a point inside or outside $`S`. These are the steps that move an
+updated coordinate in and out of a comparison of tuples, as in the matrix entries of operators
+acting on finitely many coordinates of a tuple. It also describes the fibres of
+$`\operatorname{update}(\operatorname{id}, b, a)`, the map that sends $`b` to $`a` and fixes every
+other point. Applying an involution at one coordinate of a dependent function is itself an
+involution ({forward}`Function.Involutive.update`).
 
 ## Main results
 
-* `Function.sub_eq_sub_of_update_sub_eq_update_sub`: on a finite product, functions with the
-  same single-coordinate differences differ by a constant.
+* {forward}`Function.sub_eq_sub_of_update_sub_eq_update_sub`: on a finite product, functions with
+  the same single-coordinate differences differ by a constant.
 
-* `Finset.forall_notMem_iff_forall_notMem_insert`: a property holds away from `s` iff it holds
-  away from `insert a s` and at `a`, for `a ∉ s`.
-* `Function.forall_notMem_update_eq_iff_of_mem`: updating `f` at a point of `S` does not change
-  whether it agrees with `g` away from `S`.
-* `Function.forall_notMem_update_eq_iff_of_notMem`: updating `f` at a point `a ∉ S` to `b` agrees
-  with `g` away from `S` iff `f` agrees with `g` away from `insert a S` and `b = g a`.
-* `Set.eqOn_update_of_notMem`: updating a function outside a set preserves its values on the set.
-* `Set.injOn_update_of_injOn_diff`: a map injective off a point `a` of a set, whose value `L` at `a`
-  is taken nowhere else on the set, stays injective after being redefined to be `L` at `a`.
-* `Function.update_id_apply_eq_iff`: `Function.update id b a` takes the value `a` exactly at `a`
-  and `b`.
-* `Function.update_id_apply_eq_update_id_apply_iff`, `Function.update_id_swap_apply`: two points
-  have the same image under `Function.update id b a` exactly when they agree up to
-  `Equiv.swap a b`.
-* `Function.eq_or_swap_eq_of_update_id_eq`: the two identified points form the only distinct
-  pair with the same image under `Function.update id b a`, up to reversal.
-* `Function.comp_update_id_eq_self_iff`: a map factors through `Function.update id b a` if and
-  only if it assigns the same value to `a` and `b`.
-* `Function.update_apply_of_heq`: at a point equal to `a`, `Function.update f a v` takes the value
-  equal to `v` up to the equality of the points.
-* `Function.Embedding.update_id_comp_eq_update_id_comp_iff`: two embeddings have the same
-  composite with `Function.update id b a` exactly when they agree up to `Equiv.swap a b`.
-* `Function.eq_update_add_one_iff`: for `ℕ`-valued functions, adding one at `j` takes `m` to `n`
-  exactly when `n j` is positive and subtracting one at `j` takes `n` to `m`.
-* `Function.update_update_sub_one_add_one_eq_iff`: for `ℕ`-valued functions, moving one unit from
-  `j` to `k ≠ j` takes `n` to `m` exactly when moving one unit from `k` to `j` takes `m` to `n`.
-* `Function.update_update_sub_one_add_one_inj`: for `ℕ`-valued functions, moving one unit from
-  `j` to `k ≠ j` out of a positive entry is determined by `j` and `k`.
-* `Function.update_update_sub_one_add_one_add_single`: for `ℕ`-valued functions, moving one unit
-  from a positive entry `j` to `k ≠ j` is subtracting `Pi.single j 1` and adding `Pi.single k 1`.
+* {forward}`Finset.forall_notMem_iff_forall_notMem_insert`: a property holds away from $`s` iff it
+  holds away from $`\operatorname{insert}(a, s)` and at $`a`, for $`a \notin s`.
+* {forward}`Function.forall_notMem_update_eq_iff_of_mem`: updating $`f` at a point of $`S` does not
+  change whether it agrees with $`g` away from $`S`.
+* {forward}`Function.forall_notMem_update_eq_iff_of_notMem`: updating $`f` at a point $`a \notin S`
+  to $`b` agrees with $`g` away from $`S` iff $`f` agrees with $`g` away from
+  $`\operatorname{insert}(a, S)` and $`b = g(a)`.
+* {forward}`Set.eqOn_update_of_notMem`: updating a function outside a set preserves its values on
+  the set.
+* {forward}`Set.injOn_update_of_injOn_diff`: a map injective off a point $`a` of a set, whose value
+  $`L` at $`a` is taken nowhere else on the set, stays injective after being redefined to be $`L` at
+  $`a`.
+* {forward}`Function.update_id_apply_eq_iff`: {name}`Function.update` of {name}`id` at $`b` with
+  value $`a` takes the value $`a` exactly at $`a` and $`b`.
+* {forward}`Function.update_id_apply_eq_update_id_apply_iff`,
+  {forward}`Function.update_id_swap_apply`: two points have the same image under
+  {name}`Function.update` of {name}`id` at $`b` with value $`a` exactly when they agree up to
+  {name}`Equiv.swap` of $`a` and $`b`.
+* {forward}`Function.eq_or_swap_eq_of_update_id_eq`: the two identified points form the only
+  distinct pair with the same image under {name}`Function.update` of {name}`id` at $`b` with value
+  $`a`, up to reversal.
+* {forward}`Function.comp_update_id_eq_self_iff`: a map factors through {name}`Function.update` of
+  {name}`id` at $`b` with value $`a` if and only if it assigns the same value to $`a` and $`b`.
+* {forward}`Function.update_apply_of_heq`: at a point equal to $`a`, $`\operatorname{update}(f, a, v)` takes
+  the value equal to $`v` up to the equality of the points.
+* {forward}`Function.Embedding.update_id_comp_eq_update_id_comp_iff`: two embeddings have the same
+  composite with $`\operatorname{update}(\operatorname{id}, b, a)` exactly when they agree up to
+  {name}`Equiv.swap` of $`a` and $`b`.
+* {forward}`Function.eq_update_add_one_iff`: for $`\mathbb{N}`-valued functions, adding one at $`j`
+  takes $`m` to $`n` exactly when $`n(j)` is positive and subtracting one at $`j` takes $`n` to
+  $`m`.
+* {forward}`Function.update_update_sub_one_add_one_eq_iff`: for $`\mathbb{N}`-valued functions,
+  moving one unit from $`j` to $`k \ne j` takes $`n` to $`m` exactly when moving one unit from $`k`
+  to $`j` takes $`m` to $`n`.
+* {forward}`Function.update_update_sub_one_add_one_inj`: for $`\mathbb{N}`-valued functions, moving
+  one unit from $`j` to $`k \ne j` out of a positive entry is determined by $`j` and $`k`.
+* {forward}`Function.update_update_sub_one_add_one_add_single`: for $`\mathbb{N}`-valued functions,
+  moving one unit from a positive entry $`j` to $`k \ne j` is subtracting {name}`Pi.single` at $`j`
+  with value $`1` and adding {name}`Pi.single` at $`k` with value $`1`.
 -/
 
 public section
@@ -69,7 +81,8 @@ variable {α : Type*} [DecidableEq α]
 
 namespace Finset
 
-/-- A property holds away from `s` iff it holds away from `insert a s` and at `a`, for `a ∉ s`. -/
+/-- A property holds away from {lean}`s` iff it holds away from {lean}`insert a s` and at {lean}`a`,
+for $`a \notin s`. -/
 theorem forall_notMem_iff_forall_notMem_insert {s : Finset α} {a : α} {p : α → Prop}
     (h : a ∉ s) : (∀ x ∉ s, p x) ↔ (∀ x ∉ insert a s, p x) ∧ p a := by
   grind
@@ -81,9 +94,10 @@ namespace Function
 /-- On a finite dependent product, two functions with the same differences under updates
 from a reference coordinate value differ by a constant.
 
-Adapted from `log_weight_eq_at_zero_of_update_sub` in B. Braams's `lean-MSSS`,
-`MSSS/Lattice/MarkovField.lean` (<https://github.com/bjbraams/lean-MSSS>), with an arbitrary
-reference configuration and additive commutative group. -/
+Adapted from the source's auxiliary lemma in B. Braams's
+[lean-MSSS](https://github.com/bjbraams/lean-MSSS), MSSS/Lattice/MarkovField.lean
+({url}`https://github.com/bjbraams/lean-MSSS`), with an arbitrary reference configuration and
+additive commutative group. -/
 theorem sub_eq_sub_of_update_sub_eq_update_sub [Finite α] {β : α → Type*} {M : Type*}
     [AddCommGroup M] (f w : (∀ i, β i) → M) (a : ∀ i, β i)
     (h : ∀ i x y, f (update x i y) - f (update x i (a i)) =
@@ -120,26 +134,28 @@ theorem Involutive.update {β : α → Type*} {a : α} {f : β a → β a}
 
 variable {β : α → Type*} {S : Finset α} {a : α} {f g : ∀ x, β x} {b : β a}
 
-/-- Updating `f` at a point of `S` does not change whether it agrees with `g` away from `S`. -/
+/-- Updating {lean}`f` at a point of {lean}`S` does not change whether it agrees with {lean}`g` away
+from {lean}`S`. -/
 @[simp] theorem forall_notMem_update_eq_iff_of_mem (h : a ∈ S) :
     (∀ x ∉ S, update f a b x = g x) ↔ ∀ x ∉ S, f x = g x := by
   grind
 
-/-- Updating `f` at a point `a ∉ S` to `b` agrees with `g` away from `S` iff `f` agrees with `g`
-away from `insert a S` and `b = g a`. -/
+/-- Updating {lean}`f` at a point $`a \notin S` to {lean}`b` agrees with {lean}`g` away from
+{lean}`S` iff {lean}`f` agrees with {lean}`g` away from {lean}`insert a S` and {lean}`b = g a`. -/
 @[simp] theorem forall_notMem_update_eq_iff_of_notMem (h : a ∉ S) :
     (∀ x ∉ S, update f a b x = g x) ↔ (∀ x ∉ insert a S, f x = g x) ∧ b = g a := by
   grind
 
 end Function
 
-/-- Updating a function at a point outside `s` preserves its values on `s`. -/
+/-- Updating a function at a point outside {lean}`s` preserves its values on {lean}`s`. -/
 theorem Set.eqOn_update_of_notMem {β : Type*} {f : α → β} {a : α} {s : Set α}
     (ha : a ∉ s) (b : β) : Set.EqOn f (Function.update f a b) s :=
   fun _ hx ↦ (Function.update_of_ne (ne_of_mem_of_not_mem hx ha) _ _).symm
 
-/-- A map that is injective off a point `a` of a set `s`, and whose value `L` at `a` is taken
-nowhere else on `s`, stays injective on `s` after being redefined to be `L` at `a`. -/
+/-- A map that is injective off a point {lean}`a` of a set {lean}`s`, and whose value {lean}`L` at
+{lean}`a` is taken nowhere else on {lean}`s`, stays injective on {lean}`s` after being redefined to
+be {lean}`L` at {lean}`a`. -/
 theorem Set.injOn_update_of_injOn_diff {α β : Type*} [DecidableEq α] {G : α → β} {s : Set α}
     {a : α} {L : β} (hG : Set.InjOn G (s \ {a})) (hL : ∀ x ∈ s, x ≠ a → G x ≠ L) :
     Set.InjOn (Function.update G a L) s := by
@@ -157,20 +173,22 @@ namespace Function
 
 variable {a b : α}
 
-/-- `update id b a` takes the value `a` exactly at the two points `a` and `b`. -/
+/-- {lean}`update id b a` takes the value {lean}`a` exactly at the two points {lean}`a` and
+{lean}`b`. -/
 @[simp]
 theorem update_id_apply_eq_iff {x : α} : update id b a x = a ↔ x = a ∨ x = b := by
   rw [update_apply]
   split_ifs with h <;> simp [h]
 
-/-- Two points have the same image under `update id b a` exactly when they agree up to swapping
-`a` and `b`. -/
+/-- Two points have the same image under {lean}`update id b a` exactly when they agree up to
+swapping {lean}`a` and {lean}`b`. -/
 theorem update_id_apply_eq_update_id_apply_iff {x y : α} :
     update id b a y = update id b a x ↔ y = x ∨ y = Equiv.swap a b x := by
   simp only [update_apply, id_eq, Equiv.swap_apply_def]
   split_ifs <;> grind
 
-/-- Identifying `j` with `i` can identify two distinct indices only when they are `i` and `j`. -/
+/-- Identifying {lean}`j` with {lean}`i` can identify two distinct indices only when they are
+{lean}`i` and {lean}`j`. -/
 theorem eq_or_swap_eq_of_update_id_eq {i j k l : α} (hkl : k ≠ l)
     (h : update id j i l = update id j i k) :
     (i, j) = (k, l) ∨ (i, j).swap = (k, l) := by
@@ -181,14 +199,14 @@ theorem eq_or_swap_eq_of_update_id_eq {i j k l : α} (hkl : k ≠ l)
   · exact Or.inl (by simp [hl])
   · exact Or.inr (by simp [hl])
 
-/-- `update id b a` is invariant under swapping `a` and `b`. -/
+/-- {lean}`update id b a` is invariant under swapping {lean}`a` and {lean}`b`. -/
 @[simp]
 theorem update_id_swap_apply (x : α) :
     update id b a (Equiv.swap a b x) = update id b a x :=
   update_id_apply_eq_update_id_apply_iff.2 (Or.inr rfl)
 
-/-- A map factors through `update id b a` if and only if it assigns the same value to `a` and
-`b`. -/
+/-- A map factors through {lean}`update id b a` if and only if it assigns the same value to
+{lean}`a` and {lean}`b`. -/
 @[simp]
 theorem comp_update_id_eq_self_iff {β : Sort*} {x : α → β} :
     x ∘ update id b a = x ↔ x a = x b := by
@@ -200,9 +218,10 @@ theorem update_apply_cast {ι : Sort*} [DecidableEq ι] {β : ι → Sort*} (f :
     update f i v j = if h : j = i then cast (congrArg β h).symm v else f j := by
   simp only [update, eqRec_eq_cast]
 
-/-- At a point `b` equal to `a`, the dependent function `update f a v` takes the value `w` that
-equals `v` up to the equality `a = b` of the points. This is the `HEq` form of `update_self`, for
-families whose values at `a` and `b` lie in types that are only propositionally equal. -/
+/-- At a point {lean}`b` equal to {lean}`a`, the dependent function {lean}`update f a v` takes the
+value {lean}`w` that equals {lean}`v` up to the equality $`a = b` of the points. This is the
+{name}`HEq` form of {name}`update_self`, for families whose values at {lean}`a` and {lean}`b` lie in
+types that are only propositionally equal. -/
 theorem update_apply_of_heq {β : α → Sort*} (f : ∀ x, β x) (h : a = b) {v : β a} {w : β b}
     (hvw : v ≍ w) : update f a v b = w := by
   subst h
@@ -214,8 +233,8 @@ namespace Function.Embedding
 
 variable {a b : α}
 
-/-- Two embeddings `f` and `g` have the same composite with `update id b a` exactly when `g` is `f`
-or `Equiv.swap a b ∘ f`. -/
+/-- Two embeddings {lean}`f` and {lean}`g` have the same composite with {lean}`update id b a`
+exactly when {lean}`g` is {lean}`f` or {lean}`Equiv.swap a b ∘ f`. -/
 theorem update_id_comp_eq_update_id_comp_iff {ι : Type*} (f g : ι ↪ α) :
     update id b a ∘ g = update id b a ∘ f ↔ g = f ∨ g = f.trans (Equiv.swap a b).toEmbedding := by
   constructor
@@ -251,8 +270,9 @@ end Function.Embedding
 
 namespace Function
 
-/-- For functions with values in `ℕ`, `n` is `m` with one more at `j` exactly when `n` is positive
-at `j` and `m` is `n` with one fewer at `j`. -/
+/-- For functions with values in $`\mathbb{N}`, {lean}`n` is {lean}`m` with one more at {lean}`j`
+exactly when {lean}`n` is positive at {lean}`j` and {lean}`m` is {lean}`n` with one fewer at
+{lean}`j`. -/
 theorem eq_update_add_one_iff {n m : α → ℕ} {j : α} :
     n = update m j (m j + 1) ↔ 0 < n j ∧ m = update n j (n j - 1) := by
   constructor
@@ -265,8 +285,9 @@ theorem eq_update_add_one_iff {n m : α → ℕ} {j : α} :
     simp only [update_apply]
     split_ifs <;> grind
 
-/-- For functions with values in `ℕ` and `j ≠ k`: moving one unit from `j` to `k` takes `n` to `m`
-exactly when moving one unit from `k` to `j` takes `m` to `n`. -/
+/-- For functions with values in $`\mathbb{N}` and $`j \ne k`: moving one unit from {lean}`j` to
+{lean}`k` takes {lean}`n` to {lean}`m` exactly when moving one unit from {lean}`k` to {lean}`j`
+takes {lean}`m` to {lean}`n`. -/
 theorem update_update_sub_one_add_one_eq_iff {n m : α → ℕ} {j k : α} :
     (j ≠ k ∧ 0 < n j ∧ m = update (update n j (n j - 1)) k (n k + 1)) ↔
       (j ≠ k ∧ 0 < m k) ∧ n = update (update m k (m k - 1)) j (m j + 1) := by
@@ -280,9 +301,9 @@ theorem update_update_sub_one_add_one_eq_iff {n m : α → ℕ} {j k : α} :
     simp only [update_apply]
     split_ifs <;> grind
 
-/-- For functions with values in `ℕ` and `n j > 0`, moving one unit from `j` to `k ≠ j` is
-determined by the two points: it gives the same function as moving one unit from `a` to `b`
-exactly when `a = j` and `b = k`. -/
+/-- For functions with values in $`\mathbb{N}` and {lean}`n j > 0`, moving one unit from {lean}`j`
+to $`k \ne j` is determined by the two points: it gives the same function as moving one unit from
+{lean}`a` to {lean}`b` exactly when $`a = j` and $`b = k`. -/
 theorem update_update_sub_one_add_one_inj {n : α → ℕ} {a b j k : α} (hjk : j ≠ k)
     (hj : 0 < n j) :
     update (update n a (n a - 1)) b (n b + 1) = update (update n j (n j - 1)) k (n k + 1) ↔
@@ -293,8 +314,8 @@ theorem update_update_sub_one_add_one_inj {n : α → ℕ} {a b j k : α} (hjk :
   simp only [update_apply, ite_eq_right hjk, ite_eq_right hjk.symm, ite_true] at hj' hk'
   constructor <;> split_ifs at hj' hk' <;> grind
 
-/-- For functions with values in `ℕ` and `n j > 0`, moving one unit from `j` to `k ≠ j` and then
-adding one at `j` is adding one at `k`. -/
+/-- For functions with values in $`\mathbb{N}` and {lean}`n j > 0`, moving one unit from {lean}`j`
+to $`k \ne j` and then adding one at {lean}`j` is adding one at {lean}`k`. -/
 theorem update_update_sub_one_add_one_add_single {n : α → ℕ} {j k : α} (hjk : j ≠ k)
     (hj : 0 < n j) :
     update (update n j (n j - 1)) k (n k + 1) + Pi.single j 1 = n + Pi.single k 1 := by

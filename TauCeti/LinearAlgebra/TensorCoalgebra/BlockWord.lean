@@ -7,61 +7,65 @@ module
 
 public import TauCeti.LinearAlgebra.TensorCoalgebra.CoalgHom
 public import TauCeti.LinearAlgebra.TensorCoalgebra.GradedCoderivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block families of tensor words
 
-The blocks `[a, a + b)` of consecutive positions of a tensor word are cut by reduced
-deconcatenation into a left block `[a, a + c)` and a right block `[a + c, a + b)`
-(`TauCeti.ReducedTensorWords.deconcatenation_subword`).  A *block family* is any family of tensor
-words `V a b`, indexed by the blocks, which deconcatenates in the same way,
+The blocks $`[a, a + b)` of consecutive positions of a tensor word are cut by reduced
+deconcatenation into a left block $`[a, a + c)` and a right block $`[a + c, a + b)`
+({name}`TauCeti.ReducedTensorWords.deconcatenation_subword`). A _block family_ is any family of
+tensor words $`V(a, b)`, indexed by the blocks, which deconcatenates in the same way,
 
-`Δ (V a b) = ∑_{0 < c < b} V a c ⊗ V (a + c) (b - c)`.
+$`\Delta(V(a, b)) = \sum_{0 < c < b} V(a, c) \otimes V(a + c, b - c)`.
 
 Besides the blocks of a single word, two families of this shape occur in the theory of Massey
 products: the images of the blocks of a word under a coalgebra morphism
-(`TauCeti.ReducedTensorWords.IsBlockFamily.map`), and the words assembled from an arbitrary
-family of letters `e a b`, one for each block, by summing over all ways of cutting a block into
-consecutive sub-blocks and replacing each sub-block `[c, c + d)` by the letter `e c d`.  The
-latter is `TauCeti.ReducedTensorWords.blockWord`; it is the unique block family with the letters
-`e a b` (`TauCeti.ReducedTensorWords.IsBlockFamily.eq_blockWord`).
+({forward}`TauCeti.ReducedTensorWords.IsBlockFamily.map`), and the words assembled from an arbitrary
+family of letters $`e(a, b)`, one for each block, by summing over all ways of cutting a block into
+consecutive sub-blocks and replacing each sub-block $`[c, c + d)` by the letter $`e(c, d)`. The
+latter is {forward}`TauCeti.ReducedTensorWords.blockWord`; it is the unique block family with the
+letters $`e(a, b)` ({forward}`TauCeti.ReducedTensorWords.IsBlockFamily.eq_blockWord`).
 
-The main property of block families concerns graded coderivations `d`.  The co-Leibniz rule
-expresses the cuts of `d (V a b)` through the values of `d` on the proper sub-blocks.  If the
-letter component of `d` vanishes on all sub-blocks of `[a, a + b)`, then so does `d` itself
-(`TauCeti.ReducedTensorWords.IsGradedCoderivation.apply_eq_zero_of_isBlockFamily`); if it vanishes
-on the proper sub-blocks only, then `d (V a b)` is the single letter given by its letter
-component (`TauCeti.ReducedTensorWords.IsGradedCoderivation.apply_eq_ofLetter_of_isBlockFamily`).
-Applied to the bar differential of an `A∞` algebra this is the reason why the value of a defining
-system of a higher Massey product is a cycle.
+The main property of block families concerns graded coderivations $`d`. The co-Leibniz rule
+expresses the cuts of $`d(V(a, b))` through the values of $`d` on the proper sub-blocks. If the
+letter component of $`d` vanishes on all sub-blocks of $`[a, a + b)`, then so does $`d` itself
+({forward}`TauCeti.ReducedTensorWords.IsGradedCoderivation.apply_eq_zero_of_isBlockFamily`); if it
+vanishes on the proper sub-blocks only, then $`d(V(a, b))` is the single letter given by its letter
+component
+({forward}`TauCeti.ReducedTensorWords.IsGradedCoderivation.apply_eq_ofLetter_of_isBlockFamily`).
+Applied to the bar differential of an $`A_\infty` algebra this is the reason why the value of a
+defining system of a higher Massey product is a cycle.
 
 ## Main definitions
 
-* `TauCeti.ReducedTensorWords.IsBlockFamily`: a family of tensor words deconcatenating like the
-  blocks of a word.
-* `TauCeti.ReducedTensorWords.blockWord`: the sum over all cuttings of a block into sub-blocks of
-  the words formed by the letters of the sub-blocks.
+* {forward}`TauCeti.ReducedTensorWords.IsBlockFamily`: a family of tensor words deconcatenating like
+  the blocks of a word.
+* {forward}`TauCeti.ReducedTensorWords.blockWord`: the sum over all cuttings of a block into
+  sub-blocks of the words formed by the letters of the sub-blocks.
 
 ## Main results
 
-* `TauCeti.ReducedTensorWords.isBlockFamily_subword` and
-  `TauCeti.ReducedTensorWords.IsBlockFamily.map`: the blocks of a word form a block family, and
-  coalgebra morphisms preserve block families.
-* `TauCeti.ReducedTensorWords.isBlockFamily_blockWord` and
-  `TauCeti.ReducedTensorWords.letter_blockWord`: the words assembled from a family of letters form
-  a block family with these letters.
-* `TauCeti.ReducedTensorWords.IsBlockFamily.eq_blockWord`: a block family is determined by its
-  letters.
-* `TauCeti.ReducedTensorWords.blockWord_add_ofLetter`: away from its uncut term, a block word only
-  depends on the letters of the proper sub-blocks.
-* `TauCeti.ReducedTensorWords.IsGradedCoderivation.apply_eq_zero_of_isBlockFamily` and
-  `TauCeti.ReducedTensorWords.IsGradedCoderivation.apply_eq_ofLetter_of_isBlockFamily`: a graded
-  coderivation on a block family is controlled by its letter component.
+* {forward}`TauCeti.ReducedTensorWords.isBlockFamily_subword` and
+  {forward}`TauCeti.ReducedTensorWords.IsBlockFamily.map`: the blocks of a word form a block family,
+  and coalgebra morphisms preserve block families.
+* {forward}`TauCeti.ReducedTensorWords.isBlockFamily_blockWord` and
+  {forward}`TauCeti.ReducedTensorWords.letter_blockWord`: the words assembled from a family of
+  letters form a block family with these letters.
+* {forward}`TauCeti.ReducedTensorWords.IsBlockFamily.eq_blockWord`: a block family is determined by
+  its letters.
+* {forward}`TauCeti.ReducedTensorWords.blockWord_add_ofLetter`: away from its uncut term, a block
+  word only depends on the letters of the proper sub-blocks.
+* {forward}`TauCeti.ReducedTensorWords.IsGradedCoderivation.apply_eq_zero_of_isBlockFamily` and
+  {forward}`TauCeti.ReducedTensorWords.IsGradedCoderivation.apply_eq_ofLetter_of_isBlockFamily`: a
+  graded coderivation on a block family is controlled by its letter component.
 
 ## References
 
-* J. P. May, *Matric Massey products*, J. Algebra 12 (1969), 533--568, Section 1.
-* D.-M. Lu, J. H. Palmieri, Q.-S. Wu, J. J. Zhang, *A-infinity structure on Ext-algebras*,
+* J. P. May, _Matric Massey products_, J. Algebra 12 (1969), 533--568, Section 1.
+* D.-M. Lu, J. H. Palmieri, Q.-S. Wu, J. J. Zhang, _A-infinity structure on Ext-algebras_,
   J. Pure Appl. Algebra 213 (2009), Section 3.
 -/
 
@@ -81,13 +85,13 @@ variable {R : Type uR} {M : Type uM} {N : Type uN} [CommSemiring R] [AddCommMono
   [AddCommMonoid N] [Module R N]
 
 variable (R) in
-/-- A family of tensor words `V a b`, indexed by the blocks `[a, a + b)` of consecutive
-positions, is a **block family** when it deconcatenates like the blocks of a single word:
-`Δ (V a b) = ∑_{0 < c < b} V a c ⊗ V (a + c) (b - c)`. -/
+/-- A family of tensor words $`V(a, b)`, indexed by the blocks $`[a, a + b)` of consecutive
+positions, is a *block family* when it deconcatenates like the blocks of a single word:
+$`\Delta(V(a, b)) = \sum_{0 < c < b} V(a, c) \otimes V(a + c, b - c)`. -/
 def IsBlockFamily (V : ℕ → ℕ → ReducedTensorWords R M) : Prop :=
   ∀ a b, deconcatenation R M (V a b) = ∑ c ∈ Finset.Ioo 0 b, V a c ⊗ₜ[R] V (a + c) (b - c)
 
-/-- The defining identity of a block family, as a reusable `Iff`. -/
+/-- The defining identity of a block family, as a reusable {name}`Iff`. -/
 theorem isBlockFamily_iff {V : ℕ → ℕ → ReducedTensorWords R M} :
     IsBlockFamily R V ↔
       ∀ a b, deconcatenation R M (V a b) = ∑ c ∈ Finset.Ioo 0 b, V a c ⊗ₜ[R] V (a + c) (b - c) :=
@@ -106,10 +110,11 @@ theorem IsBlockFamily.map {V : ℕ → ℕ → ReducedTensorWords R M} (hV : IsB
   simp only [TensorProduct.map_tmul]
 
 variable (R) in
-/-- The **block word** of a family of letters `e a b`, one for each block `[a, a + b)`: the sum,
-over all ways of cutting the block `[a, a + b)` into consecutive nonempty sub-blocks
-`[c₀, c₁), [c₁, c₂), …`, of the words `e c₀ (c₁ - c₀) ⊗ e c₁ (c₂ - c₁) ⊗ ⋯`.  It is defined by
-recursion on the length of the first sub-block, and vanishes on the empty block. -/
+/-- The *block word* of a family of letters $`e(a, b)`, one for each block $`[a, a + b)`: the sum,
+over all ways of cutting the block $`[a, a + b)` into consecutive nonempty sub-blocks
+$`[c_0, c_1), [c_1, c_2), \ldots`, of the words
+$`e c_0 (c_1 - c_0) \otimes e c_1 (c_2 - c_1) \otimes \cdots`. It is defined by recursion on the
+length of the first sub-block, and vanishes on the empty block. -/
 noncomputable def blockWord (e : ℕ → ℕ → M) : ℕ → ℕ → ReducedTensorWords R M
   | _, 0 => 0
   | a, b + 1 => ofLetter R M (e a (b + 1)) +
@@ -125,7 +130,7 @@ theorem blockWord_zero (a : ℕ) : blockWord R e a 0 = 0 := by
   rw [blockWord]
 
 /-- The recursion for block words: either the block is not cut, or its first sub-block is
-`[a, a + c + 1)` and the rest is the block word of `[a + c + 1, a + b + 1)`. -/
+$`[a, a + c + 1)` and the rest is the block word of $`[a + c + 1, a + b + 1)`. -/
 theorem blockWord_succ (a b : ℕ) :
     blockWord R e a (b + 1) = ofLetter R M (e a (b + 1)) +
       ∑ c ∈ Finset.range b, prepend R M (e a (c + 1)) (blockWord R e (a + c + 1) (b - c)) := by
@@ -145,7 +150,7 @@ theorem letter_blockWord {a b : ℕ} (hb : 0 < b) : letter R M (blockWord R e a 
   simp only [letter_prepend, Finset.sum_const_zero, add_zero]
 
 /-- Splitting off the first letter of the left block reindexes the pairs of a block of length
-`b + 1` by the length `c + 1` of the left block. -/
+$`b + 1` by the length $`c + 1` of the left block. -/
 private theorem sum_Ioo_blockWord_tmul (a b : ℕ) :
     ∑ c ∈ Finset.Ioo 0 (b + 1), blockWord R e a c ⊗ₜ[R] blockWord R e (a + c) (b + 1 - c) =
       ∑ c ∈ Finset.range b,
@@ -202,9 +207,9 @@ theorem isBlockFamily_blockWord : IsBlockFamily R (blockWord R e) := by
       have h₃ : b - (c + k) = b - c - k := by omega
       rw [h₁, h₂, h₃]
 
-/-- **A block family is determined by its letters**: if the letters of a block family agree with
-`e` on every sub-block of a nonempty block, then on that block the family is the block word
-of `e`. -/
+/-- *A block family is determined by its letters*: if the letters of a block family agree with
+{lean}`e` on every sub-block of a nonempty block, then on that block the family is the block word
+of {lean}`e`. -/
 theorem IsBlockFamily.eq_blockWord {V : ℕ → ℕ → ReducedTensorWords R M} (hV : IsBlockFamily R V)
     {a b : ℕ} (hb : 0 < b)
     (h : ∀ c k, 0 < k → a ≤ c → c + k ≤ a + b → letter R M (V c k) = e c k) :
@@ -235,9 +240,9 @@ theorem blockWord_two (a : ℕ) :
       ofLetter R M (e a 2) + prepend R M (e a 1) (ofLetter R M (e (a + 1) 1)) := by
   rw [blockWord_succ, Finset.sum_range_one, zero_add, blockWord_one]
 
-/-- Changing the letter of the whole block only changes the uncut term of a block word: if `e` and
-`e'` agree on the proper sub-blocks of a nonempty block, their block words on that block differ by
-the difference of the single letters `e a b` and `e' a b`. -/
+/-- Changing the letter of the whole block only changes the uncut term of a block word: if {lean}`e`
+and {lean}`e'` agree on the proper sub-blocks of a nonempty block, their block words on that block
+differ by the difference of the single letters {lean}`e a b` and {lean}`e' a b`. -/
 theorem blockWord_add_ofLetter {e' : ℕ → ℕ → M} {a b : ℕ} (hb : 0 < b)
     (h : ∀ c k, 0 < k → k < b → a ≤ c → c + k ≤ a + b → e c k = e' c k) :
     blockWord R e a b + ofLetter R M (e' a b) = blockWord R e' a b + ofLetter R M (e a b) := by
@@ -261,9 +266,9 @@ variable {R : Type uR} {M : Type uM} [CommRing R] [AddCommMonoid M] [Module R M]
   {G : InternalGrading R M ℤ} {q : ℤ} {d : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M}
   {V : ℕ → ℕ → ReducedTensorWords R M}
 
-/-- **A graded coderivation vanishing on the letters of a block family vanishes on it**: if the
-letter component of `d (V c k)` vanishes for every sub-block `[c, c + k)` of a nonempty block
-`[a, a + b)`, then `d (V a b) = 0`. -/
+/-- *A graded coderivation vanishing on the letters of a block family vanishes on it*: if the
+letter component of $`d(V(c, k))` vanishes for every sub-block $`[c, c + k)` of a nonempty block
+$`[a, a + b)`, then {lean}`d (V a b) = 0`. -/
 theorem IsGradedCoderivation.apply_eq_zero_of_isBlockFamily (hd : IsGradedCoderivation G q d)
     (hV : IsBlockFamily R V) {a b : ℕ} (hb : 0 < b)
     (h : ∀ c k, 0 < k → a ≤ c → c + k ≤ a + b → letter R M (d (V c k)) = 0) :
@@ -282,9 +287,9 @@ theorem IsGradedCoderivation.apply_eq_zero_of_isBlockFamily (hd : IsGradedCoderi
     · rw [map_zero (letter R M)]
       exact h a b hb le_rfl le_rfl
 
-/-- **On a block family a graded coderivation is a letter once it vanishes on proper blocks**: if
-the letter component of `d (V c k)` vanishes for every proper sub-block `[c, c + k)` of the
-block `[a, a + b)`, then `d (V a b)` is the single letter given by its letter component. -/
+/-- *On a block family a graded coderivation is a letter once it vanishes on proper blocks*: if
+the letter component of $`d(V(c, k))` vanishes for every proper sub-block $`[c, c + k)` of the
+block $`[a, a + b)`, then {lean}`d (V a b)` is the single letter given by its letter component. -/
 theorem IsGradedCoderivation.apply_eq_ofLetter_of_isBlockFamily (hd : IsGradedCoderivation G q d)
     (hV : IsBlockFamily R V) {a b : ℕ}
     (h : ∀ c k, 0 < k → k < b → a ≤ c → c + k ≤ a + b → letter R M (d (V c k)) = 0) :

@@ -8,29 +8,34 @@ module
 public import Mathlib.RingTheory.Trace.Defs
 public import TauCeti.Algebra.Algebra.Prod
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.SkewHermitian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Trace forms over the split quadratic algebra `F × F`
+# Trace forms over the split quadratic algebra $`F \times F`
 
-Let `F` be a commutative ring and `E = F × F` the split quadratic algebra, with the involution
-`σ (a, b) = (b, a)` exchanging the factors. Its trace is `Tr (a, b) = a + b`
-(`Algebra.trace_prod_apply`). For a signed hermitian space `(V, h)` over `E`, the trace form
-`Tr ∘ h` (`TauCeti.SignedHermitianSpace.traceForm`) is an `F`-bilinear form on the underlying
-`F`-module of `V`:
+Let $`F` be a commutative ring and $`E = F \times F` the split quadratic algebra, with the
+involution $`\sigma (a, b) = (b, a)` exchanging the factors. Its trace is
+$`\operatorname{Tr} (a, b) = a + b` ({name}`Algebra.trace_prod_apply`). For a signed hermitian space
+$`(V, h)` over $`E`, the trace form $`\operatorname{Tr} \circ h`
+({name}`TauCeti.SignedHermitianSpace.traceForm`) is an $`F`-bilinear form on the underlying
+$`F`-module of $`V`:
 
 * it is nondegenerate for either sign
-  (`TauCeti.SignedHermitianSpace.nondegenerate_traceForm_trace_split`), because `Tr ∘ σ = Tr` and
-  the trace pairing `((a, b), (c, d)) ↦ a c + b d` of `E` is nondegenerate;
-* it is alternating for a skew-hermitian `h`
-  (`TauCeti.SignedHermitianSpace.isAlt_traceForm_trace_split`), because the elements negated by
-  `σ` are the `(a, -a)`, of trace zero. In characteristic two, where skew-hermitian means
-  hermitian, this is stronger than skew-symmetry.
+  ({forward}`TauCeti.SignedHermitianSpace.nondegenerate_traceForm_trace_split`), because
+  $`\operatorname{Tr} \circ \sigma = \operatorname{Tr}` and the trace pairing
+  $`((a, b), (c, d)) \mapsto a c + b d` of $`E` is nondegenerate;
+* it is alternating for a skew-hermitian $`h`
+  ({forward}`TauCeti.SignedHermitianSpace.isAlt_traceForm_trace_split`), because the elements
+  negated by $`\sigma` are the $`(a, -a)`, of trace zero. In characteristic two, where
+  skew-hermitian means hermitian, this is stronger than skew-symmetry.
 
 These are the split cases of the field statements
-`TauCeti.SignedHermitianSpace.nondegenerate_traceForm_trace` and
-`TauCeti.SignedHermitianSpace.isAlt_traceForm_trace`. In particular the unitary group of a
-skew-hermitian space over `F × F` lies in the symplectic group of its trace form
-(`TauCeti.SignedHermitianSpace.restrictScalars_mem_isometryGroup_traceForm`).
+{name}`TauCeti.SignedHermitianSpace.nondegenerate_traceForm_trace` and
+{name}`TauCeti.SignedHermitianSpace.isAlt_traceForm_trace`. In particular the unitary group of a
+skew-hermitian space over $`F \times F` lies in the symplectic group of its trace form
+({name}`TauCeti.SignedHermitianSpace.restrictScalars_mem_isometryGroup_traceForm`).
 -/
 
 public section
@@ -40,8 +45,9 @@ namespace TauCeti.SignedHermitianSpace
 variable {F V : Type*} [CommRing F] [AddCommGroup V] [Module (F × F) V] [Module F V]
   [IsScalarTower F (F × F) V] {σ : F × F →+* F × F} {ε : ℤˣ}
 
-/-- **The trace form over `F × F` is nondegenerate.** For the involution `(a, b) ↦ (b, a)` of
-`F × F`, the trace form `Tr ∘ h` of a signed hermitian space of either sign is nondegenerate. -/
+/-- *The trace form over $`F \times F` is nondegenerate.* For the involution
+$`(a, b) \mapsto (b, a)` of $`F \times F`, the trace form $`\operatorname{Tr} \circ h` of a signed
+hermitian space of either sign is nondegenerate. -/
 theorem nondegenerate_traceForm_trace_split (H : SignedHermitianSpace (F × F) V σ ε)
     (hσ : ∀ x, σ x = x.swap) :
     (H.traceForm (Algebra.trace F (F × F))
@@ -53,9 +59,9 @@ theorem nondegenerate_traceForm_trace_split (H : SignedHermitianSpace (F × F) V
       one_mul, zero_mul, add_zero, zero_add] at h₁ h₂
     exact Prod.ext h₁ h₂
 
-/-- **The trace form of a skew-hermitian space over `F × F` is alternating.** For the involution
-`(a, b) ↦ (b, a)` of `F × F`, the trace form `Tr ∘ w` of a skew-hermitian space vanishes on the
-diagonal. -/
+/-- *The trace form of a skew-hermitian space over $`F \times F` is alternating.* For the involution
+$`(a, b) \mapsto (b, a)` of $`F \times F`, the trace form $`\operatorname{Tr} \circ w` of a
+skew-hermitian space vanishes on the diagonal. -/
 theorem isAlt_traceForm_trace_split (H : SignedHermitianSpace (F × F) V σ (-1))
     (hσ : ∀ x, σ x = x.swap) :
     (H.traceForm (Algebra.trace F (F × F)) (RingHom.map_algebraMap_of_forall_eq_swap hσ)).IsAlt :=

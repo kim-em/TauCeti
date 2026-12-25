@@ -6,67 +6,78 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars of right modules over noncommutative rings
 
-For a ring homomorphism `f : R →+* S` of possibly noncommutative rings and a right `R`-module
-`P`, encoded as a left `Rᵐᵒᵖ`-module, the extension of scalars `P ⊗_R S` is the balanced tensor
-product of `P` with `S`, regarded as a left `R`-module through `r · s = f r * s`. It is the
-quotient of `P ⊗[ℤ] S` by the balancing relations `(p · r) ⊗ s = p ⊗ (f r * s)`, and `S` acts on
-the right through the second factor: `(p ⊗ s) · s' = p ⊗ (s * s')`. This is the convention of
-algebraic `K`-theory, whose finitely generated projective modules are right modules.
+For a ring homomorphism $`f \colon R \to S` of possibly noncommutative rings and a right $`R`-module
+$`P`, encoded as a left $`R^{mop}`-module, the extension of scalars $`P \otimes_R S` is the balanced
+tensor product of $`P` with $`S`, regarded as a left $`R`-module through
+$`r \cdot s = f(r) \cdot s`. It is the quotient of $`P \otimes_{\mathbb{Z}} S` by the balancing
+relations $`(p \cdot r) \otimes s = p \otimes (f(r) \cdot s)`, and $`S` acts on the right through
+the second factor: $`(p \otimes s) \cdot s' = p \otimes (s \cdot s')`. This is the convention of
+algebraic $`K`-theory, whose finitely generated projective modules are right modules.
 
-The same module is obtained from the left-module extension `TauCeti.BalancedExtension` along
-`fᵐᵒᵖ : Rᵐᵒᵖ →+* Sᵐᵒᵖ`, by `sᵐᵒᵖ ⊗ p ↦ p ⊗ s` (`TauCeti.RightBalancedExtension.opEquiv`). The
-order of the factors matters: in `S ⊗_R P` the balancing reads `(s * f r) ⊗ p = s ⊗ (r • p)`,
-while here the scalar `f r` is multiplied into `S` from the left.
+The same module is obtained from the left-module extension {name}`TauCeti.BalancedExtension` along
+$`f^{mop}`, a ring homomorphism from $`R^{mop}` to $`S^{mop}`, by
+$`s^{mop} \otimes p \mapsto p \otimes s` ({forward}`TauCeti.RightBalancedExtension.opEquiv`). The
+order of the factors matters: in $`S \otimes_R P` the balancing reads
+$`(s \cdot f(r)) \otimes p = s \otimes (r \cdot p)`, while here the scalar $`f(r)` is multiplied
+into $`S` from the left.
 
 The extension of scalars along a composite is the iterated extension
-(`TauCeti.RightBalancedExtension.cancelBaseChange`), and extension along the identity is the
-identity (`TauCeti.RightBalancedExtension.rid`). These identifications satisfy the pentagon and
-both triangle identities.
-The extension of the zero module is zero by the `Subsingleton` instances of
-`TauCeti.BalancedTensorProduct`, since `TauCeti.RightBalancedExtension` is an `abbrev`.
+({forward}`TauCeti.RightBalancedExtension.cancelBaseChange`), and extension along the identity is
+the identity ({forward}`TauCeti.RightBalancedExtension.rid`). These identifications satisfy the
+pentagon and both triangle identities. The extension of the zero module is zero by the
+{name}`Subsingleton` instances of {name}`TauCeti.BalancedTensorProduct`, since
+{forward}`TauCeti.RightBalancedExtension` is an {name (full := Lean.Parser.Command.abbrev)}`abbrev`.
 
 ## Main definitions
 
-* `TauCeti.RightBalancedExtension.Scalars f`: the ring `S` as an `(R, S)`-bimodule, with `R`
-  acting on the left through `f`.
-* `TauCeti.RightBalancedExtension f P`: the right `S`-module `P ⊗_R S`, with pure tensors
-  `TauCeti.RightBalancedExtension.tmul f p s`.
-* `TauCeti.RightBalancedExtension.includeLeft`: the `fᵐᵒᵖ`-semilinear map `p ↦ p ⊗ 1`.
-* `TauCeti.RightBalancedExtension.lift` and `TauCeti.RightBalancedExtension.liftEquiv`: the
-  universal property. Right `S`-linear maps `P ⊗_R S → Q` correspond to additive maps `P → Q`
-  that are right `R`-linear for the action on `Q` restricted along `f`.
-* `TauCeti.RightBalancedExtension.map` and `TauCeti.RightBalancedExtension.congr`: functoriality
-  in right `R`-linear maps and equivalences.
-* `TauCeti.RightBalancedExtension.opEquiv`: the identification with the left-module extension
-  along `fᵐᵒᵖ`, `sᵐᵒᵖ ⊗ p ↦ p ⊗ s`.
-* `TauCeti.RightBalancedExtension.rid`: extension along the identity, `P ⊗_R R ≃ P`,
-  `p ⊗ r ↦ p · r`.
-* `TauCeti.RightBalancedExtension.cancelBaseChange`: extension along a composite,
-  `(P ⊗_R S) ⊗_S T ≃ P ⊗_R T`, `(p ⊗ s) ⊗ t ↦ p ⊗ (g s * t)`.
-* `TauCeti.RightBalancedExtension.lid`: extension of the regular module, `R ⊗_R S ≃ S`.
-* `TauCeti.RightBalancedExtension.piScalarLeft`: extension of a finite free module,
-  `Rⁿ ⊗_R S ≃ Sⁿ`. It carries the base change of a matrix acting on column vectors to the
-  matrix with `f` applied to its entries
-  (`TauCeti.RightBalancedExtension.piScalarLeft_map_mulVecBilin`).
+* {forward}`TauCeti.RightBalancedExtension.Scalars` $`f`: the ring $`S` as an $`(R, S)`-bimodule,
+  with $`R` acting on the left through $`f`.
+* {forward}`TauCeti.RightBalancedExtension` $`f` $`P`: the right $`S`-module $`P \otimes_R S`, with
+  pure tensors {forward}`TauCeti.RightBalancedExtension.tmul` $`f` $`p` $`s`.
+* {forward}`TauCeti.RightBalancedExtension.includeLeft`: the $`f^{mop}`-semilinear map
+  $`p \mapsto p \otimes 1`.
+* {forward}`TauCeti.RightBalancedExtension.lift` and
+  {forward}`TauCeti.RightBalancedExtension.liftEquiv`: the universal property. Right $`S`-linear
+  maps $`P \otimes_R S \to Q` correspond to additive maps $`P \to Q` that are right $`R`-linear for
+  the action on $`Q` restricted along $`f`.
+* {forward}`TauCeti.RightBalancedExtension.map` and {forward}`TauCeti.RightBalancedExtension.congr`:
+  functoriality in right $`R`-linear maps and equivalences.
+* {forward}`TauCeti.RightBalancedExtension.opEquiv`: the identification with the left-module
+  extension along $`f^{mop}`, $`s^{mop} \otimes p \mapsto p \otimes s`.
+* {forward}`TauCeti.RightBalancedExtension.rid`: extension along the identity,
+  $`P \otimes_R R \simeq P`, $`p \otimes r \mapsto p \cdot r`.
+* {forward}`TauCeti.RightBalancedExtension.cancelBaseChange`: extension along a composite,
+  $`(P \otimes_R S) \otimes_S T \simeq P \otimes_R T`,
+  $`(p \otimes s) \otimes t \mapsto p \otimes (g(s) \cdot t)`.
+* {forward}`TauCeti.RightBalancedExtension.lid`: extension of the regular module,
+  $`R \otimes_R S \simeq S`.
+* {forward}`TauCeti.RightBalancedExtension.piScalarLeft`: extension of a finite free module,
+  $`R^n \otimes_R S \simeq S^n`. It carries the base change of a matrix acting on column vectors to
+  the matrix with $`f` applied to its entries
+  ({forward}`TauCeti.RightBalancedExtension.piScalarLeft_map_mulVecBilin`).
 
 ## Main results
 
-* `TauCeti.RightBalancedExtension.tmul_smul`, `TauCeti.RightBalancedExtension.smul_tmul`: the
-  balancing relation and the right action of `S`.
-* `TauCeti.RightBalancedExtension.cancelBaseChange_pentagon`: the two identifications
-  `((P ⊗_R S) ⊗_S T) ⊗_T U ≃ P ⊗_R U` agree.
-* `TauCeti.RightBalancedExtension.congr_rid_eq_cancelBaseChange` and
-  `TauCeti.RightBalancedExtension.rid_eq_cancelBaseChange`: the two triangle identities.
-* Extension of scalars sends finitely generated, respectively projective, right `R`-modules to
-  finitely generated, respectively projective, right `S`-modules (instances).
+* {forward}`TauCeti.RightBalancedExtension.tmul_smul`,
+  {forward}`TauCeti.RightBalancedExtension.smul_tmul`: the balancing relation and the right action
+  of $`S`.
+* {forward}`TauCeti.RightBalancedExtension.cancelBaseChange_pentagon`: the two identifications
+  $`((P \otimes_R S) \otimes_S T) \otimes_T U \simeq P \otimes_R U` agree.
+* {forward}`TauCeti.RightBalancedExtension.congr_rid_eq_cancelBaseChange` and
+  {forward}`TauCeti.RightBalancedExtension.rid_eq_cancelBaseChange`: the two triangle identities.
+* Extension of scalars sends finitely generated, respectively projective, right $`R`-modules to
+  finitely generated, respectively projective, right $`S`-modules (instances).
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter II, §2.8, p. 13.
 -/
 
@@ -83,9 +94,10 @@ variable {R : Type u₁} {S : Type u₂} {T : Type u₃} {U : Type u₄} [Ring R
 
 namespace RightBalancedExtension
 
-/-- The ring `S` regarded as an `(R, S)`-bimodule through a ring homomorphism `f : R →+* S`:
-`R` acts on the left by `r · s = f r * s` and `S` acts on the right by multiplication. This is a
-type synonym so that the left `R`-action is not an instance on `S` itself. -/
+/-- The ring {lean}`S` regarded as an $`(R, S)`-bimodule through a ring homomorphism $`f`
+in {lean}`R →+* S`: {lean}`R` acts on the left by $`r \cdot s = f(r) \cdot s` and {lean}`S` acts on
+the right by multiplication. This is a type synonym so that the left {lean}`R`-action is not an
+instance on {lean}`S` itself. -/
 @[expose]
 def Scalars (_f : R →+* S) : Type u₂ := S
 
@@ -95,20 +107,20 @@ namespace Scalars
 
 instance : AddCommGroup (Scalars f) := inferInstanceAs (AddCommGroup S)
 
-/-- The left action of `R` on `S` through `f`. -/
+/-- The left action of {lean}`R` on {lean}`S` through {lean}`f`. -/
 instance : Module R (Scalars f) := Module.compHom S f
 
-/-- The right action of `S` on itself by multiplication, as a left action of `Sᵐᵒᵖ`. -/
+/-- The right action of {lean}`S` on itself by multiplication, as a left action of $`S^{mop}`. -/
 instance : Module Sᵐᵒᵖ (Scalars f) := inferInstanceAs (Module Sᵐᵒᵖ S)
 
-/-- The identification of `S` with `Scalars f` as an additive group. -/
+/-- The identification of {lean}`S` with {lean}`Scalars f` as an additive group. -/
 def of : S ≃+ Scalars f := AddEquiv.refl S
 
-/-- `R` acts on `Scalars f` on the left through `f`. -/
+/-- {lean}`R` acts on {lean}`Scalars f` on the left through {lean}`f`. -/
 @[simp]
 theorem smul_of (r : R) (x : S) : r • of f x = of f (f r * x) := (rfl)
 
-/-- `S` acts on `Scalars f` on the right by multiplication. -/
+/-- {lean}`S` acts on {lean}`Scalars f` on the right by multiplication. -/
 @[simp]
 theorem op_smul_of (s : Sᵐᵒᵖ) (x : S) : s • of f x = of f (x * s.unop) := (rfl)
 
@@ -121,10 +133,10 @@ end Scalars
 
 end RightBalancedExtension
 
-/-- The extension of scalars `P ⊗_R S` of a right `R`-module `P`, encoded as a left
-`Rᵐᵒᵖ`-module, along a ring homomorphism `f : R →+* S`: the balanced tensor product of `P` with
-`S`, a left `R`-module through `f`. It is a right `S`-module, that is a left `Sᵐᵒᵖ`-module,
-through the second factor. -/
+/-- The extension of scalars $`P \otimes_R S` of a right {lean}`R`-module {lean}`P`, encoded as a
+left $`R^{mop}`-module, along a ring homomorphism {lean}`f : R →+* S`: the balanced tensor product
+of {lean}`P` with {lean}`S`, a left {lean}`R`-module through {lean}`f`. It is a right
+{lean}`S`-module, that is a left $`S^{mop}`-module, through the second factor. -/
 abbrev RightBalancedExtension (f : R →+* S) (P : Type v) [AddCommGroup P] [Module Rᵐᵒᵖ P] :
     Type (max v u₂) :=
   BalancedTensorProduct ℤ R P (RightBalancedExtension.Scalars f)
@@ -133,13 +145,14 @@ namespace RightBalancedExtension
 
 variable (f : R →+* S) (P : Type v) [AddCommGroup P] [Module Rᵐᵒᵖ P]
 
-/-- The right `S`-module structure of `P ⊗_R S`, by multiplication on the second factor. -/
+/-- The right {lean}`S`-module structure of $`P \otimes_R S`, by multiplication on the second
+factor. -/
 instance : Module Sᵐᵒᵖ (RightBalancedExtension f P) :=
   BalancedTensorProduct.rightModule (k := ℤ) (A := R) (M := P) (N := Scalars f) Sᵐᵒᵖ
 
 variable {P}
 
-/-- The pure tensor `p ⊗ s` in `P ⊗_R S`. -/
+/-- The pure tensor $`p \otimes s` in $`P \otimes_R S`. -/
 def tmul (p : P) (s : S) : RightBalancedExtension f P :=
   BalancedTensorProduct.tmul ℤ R p (Scalars.of f s)
 
@@ -162,12 +175,12 @@ theorem add_tmul (p p' : P) (s : S) : tmul f (p + p') s = tmul f p s + tmul f p'
 theorem tmul_add (p : P) (s s' : S) : tmul f p (s + s') = tmul f p s + tmul f p s' := by
   rw [tmul_def, _root_.map_add, BalancedTensorProduct.tmul_add, tmul_def, tmul_def]
 
-/-- The balancing relation `(p · r) ⊗ s = p ⊗ (f r * s)`. -/
+/-- The balancing relation $`(p \cdot r) \otimes s = p \otimes (f(r) \cdot s)`. -/
 theorem tmul_smul (r : Rᵐᵒᵖ) (p : P) (s : S) : tmul f (r • p) s = tmul f p (f r.unop * s) := by
   rw [tmul_def, tmul_def, ← op_unop r, BalancedTensorProduct.balance, Scalars.smul_of, unop_op]
 
-/-- `S` acts on `P ⊗_R S` by right multiplication on the second factor:
-`(p ⊗ s) · s' = p ⊗ (s * s')`. -/
+/-- {lean}`S` acts on $`P \otimes_R S` by right multiplication on the second factor:
+$`(p \otimes s) \cdot s' = p \otimes (s \cdot s')`. -/
 @[simp]
 theorem smul_tmul (s' : Sᵐᵒᵖ) (p : P) (s : S) : s' • tmul f p s = tmul f p (s * s'.unop) :=
   (BalancedTensorProduct.smul_tmul_right (k := ℤ) (A := R) (M := P) Sᵐᵒᵖ s' p _).trans
@@ -176,7 +189,7 @@ theorem smul_tmul (s' : Sᵐᵒᵖ) (p : P) (s : S) : s' • tmul f p s = tmul f
 theorem tmul_eq_smul_tmul_one (p : P) (s : S) : tmul f p s = op s • tmul f p 1 := by
   rw [smul_tmul, unop_op, one_mul]
 
-/-- Induction on `P ⊗_R S` by pure tensors and addition. -/
+/-- Induction on $`P \otimes_R S` by pure tensors and addition. -/
 @[elab_as_elim]
 theorem induction_on {C : RightBalancedExtension f P → Prop} (x : RightBalancedExtension f P)
     (tmul : ∀ p s, C (RightBalancedExtension.tmul f p s))
@@ -185,7 +198,8 @@ theorem induction_on {C : RightBalancedExtension f P → Prop} (x : RightBalance
 
 variable {Q : Type w} [AddCommGroup Q] [Module Sᵐᵒᵖ Q]
 
-/-- Right `S`-linear maps out of `P ⊗_R S` agree once they agree on the tensors `p ⊗ 1`. -/
+/-- Right {lean}`S`-linear maps out of $`P \otimes_R S` agree once they agree on the tensors
+$`p \otimes 1`. -/
 @[ext high]
 theorem hom_ext {φ ψ : RightBalancedExtension f P →ₗ[Sᵐᵒᵖ] Q}
     (h : ∀ p, φ (tmul f p 1) = ψ (tmul f p 1)) : φ = ψ := by
@@ -195,7 +209,7 @@ theorem hom_ext {φ ψ : RightBalancedExtension f P →ₗ[Sᵐᵒᵖ] Q}
   | add x y hx hy => rw [_root_.map_add, _root_.map_add, hx, hy]
 
 variable (f P) in
-/-- The `fᵐᵒᵖ`-semilinear map `p ↦ p ⊗ 1` into the extension of scalars. -/
+/-- The $`f^{mop}`-semilinear map $`p \mapsto p \otimes 1` into the extension of scalars. -/
 def includeLeft : P →ₛₗ[RingHom.op f] RightBalancedExtension f P where
   toFun p := tmul f p 1
   map_add' p p' := add_tmul p p' 1
@@ -204,7 +218,8 @@ def includeLeft : P →ₛₗ[RingHom.op f] RightBalancedExtension f P where
 @[simp]
 theorem includeLeft_apply (p : P) : includeLeft f P p = tmul f p 1 := (rfl)
 
-/-- The balanced biadditive map `(p, s) ↦ g p · s` attached to an `fᵐᵒᵖ`-semilinear map `g`. -/
+/-- The balanced biadditive map $`(p, s) \mapsto g p \cdot s` attached to an $`f^{mop}`-semilinear
+map {lean}`g`. -/
 private def liftAux (g : P →ₛₗ[RingHom.op f] Q) : P →ₗ[ℤ] Scalars f →ₗ[ℤ] Q :=
   LinearMap.mk₂ ℤ (fun p s ↦ op ((Scalars.of f).symm s) • g p)
     (fun _ _ _ ↦ by rw [_root_.map_add, smul_add]) (fun _ _ _ ↦ by rw [map_zsmul, smul_comm])
@@ -220,8 +235,8 @@ private theorem liftAux_balanced (g : P →ₛₗ[RingHom.op f] Q) (r : R) (p : 
   rw [Scalars.smul_of, liftAux_apply, liftAux_apply, map_smulₛₗ, RingHom.op_apply_apply, unop_op,
     smul_smul, op_mul]
 
-/-- The right `S`-linear map `P ⊗_R S → Q`, `p ⊗ s ↦ g p · s`, induced by an
-`fᵐᵒᵖ`-semilinear map `g : P → Q`. -/
+/-- The right {lean}`S`-linear map $`P \otimes_R S \to Q`, $`p \otimes s \mapsto g p \cdot s`,
+induced by an $`f^{mop}`-semilinear map $`g : P \to Q`. -/
 def lift (g : P →ₛₗ[RingHom.op f] Q) : RightBalancedExtension f P →ₗ[Sᵐᵒᵖ] Q where
   toFun := BalancedTensorProduct.lift (liftAux g) (liftAux_balanced g)
   map_add' := _root_.map_add _
@@ -245,8 +260,9 @@ theorem lift_comp_includeLeft (g : P →ₛₗ[RingHom.op f] Q) :
   ext p
   simp
 
-/-- **The universal property of extension of scalars of right modules.** Right `S`-linear maps
-`P ⊗_R S → Q` correspond to `fᵐᵒᵖ`-semilinear maps `P → Q`, by restriction along `p ↦ p ⊗ 1`. -/
+/-- *The universal property of extension of scalars of right modules.* Right {lean}`S`-linear maps
+$`P \otimes_R S \to Q` correspond to $`f^{mop}`-semilinear maps $`P \to Q`, by restriction along
+$`p \mapsto p \otimes 1`. -/
 def liftEquiv : (P →ₛₗ[RingHom.op f] Q) ≃ (RightBalancedExtension f P →ₗ[Sᵐᵒᵖ] Q) where
   toFun := lift
   invFun φ := φ.comp (includeLeft f P)
@@ -266,8 +282,8 @@ variable {P' P'' : Type*} [AddCommGroup P'] [Module Rᵐᵒᵖ P'] [AddCommGroup
   [Module Rᵐᵒᵖ P'']
 
 variable (f) in
-/-- The right `S`-linear map `P ⊗_R S → P' ⊗_R S`, `p ⊗ s ↦ g p ⊗ s`, induced by a right
-`R`-linear map. -/
+/-- The right {lean}`S`-linear map $`P \otimes_R S \to P' \otimes_R S`,
+$`p \otimes s \mapsto g p \otimes s`, induced by a right {lean}`R`-linear map. -/
 def map (g : P →ₗ[Rᵐᵒᵖ] P') : RightBalancedExtension f P →ₗ[Sᵐᵒᵖ] RightBalancedExtension f P' :=
   lift ((includeLeft f P').comp g)
 
@@ -287,8 +303,9 @@ theorem map_add (g g' : P →ₗ[Rᵐᵒᵖ] P') : map f (g + g') = map f g + ma
   hom_ext fun p ↦ by simp [add_tmul]
 
 variable (f) in
-/-- The right `S`-linear equivalence `P ⊗_R S ≃ P' ⊗_R S`, `p ⊗ s ↦ θ p ⊗ s`, induced by a right
-`R`-linear equivalence `θ`. -/
+/-- The right {lean}`S`-linear equivalence $`P \otimes_R S \simeq P' \otimes_R S`,
+$`p \otimes s \mapsto \theta p \otimes s`, induced by a right {lean}`R`-linear equivalence
+{lean}`θ`. -/
 def congr (θ : P ≃ₗ[Rᵐᵒᵖ] P') : RightBalancedExtension f P ≃ₗ[Sᵐᵒᵖ] RightBalancedExtension f P' :=
   LinearEquiv.ofLinearMap (map f θ.toLinearMap) (map f θ.symm.toLinearMap)
     (hom_ext fun p ↦ by simp) (hom_ext fun p ↦ by simp)
@@ -301,7 +318,7 @@ theorem congr_tmul (θ : P ≃ₗ[Rᵐᵒᵖ] P') (p : P) (s : S) :
 @[simp]
 theorem congr_symm (θ : P ≃ₗ[Rᵐᵒᵖ] P') : (congr f θ).symm = congr f θ.symm := (rfl)
 
-/-- Transport of `P ⊗_R S` along an equality of ring homomorphisms. -/
+/-- Transport of $`P \otimes_R S` along an equality of ring homomorphisms. -/
 def congrRingHom {f' : R →+* S} (h : f = f') :
     RightBalancedExtension f P ≃ₗ[Sᵐᵒᵖ] RightBalancedExtension f' P := by
   subst f'
@@ -318,7 +335,7 @@ theorem congrRingHom_tmul {f' : R →+* S} (h : f = f') (p : P) (s : S) :
 @[simp]
 theorem congrRingHom_refl : congrRingHom (P := P) (rfl : f = f) = LinearEquiv.refl Sᵐᵒᵖ _ := (rfl)
 
-/-- The inverse of transport along `h` is transport along `h.symm`. -/
+/-- The inverse of transport along {lean}`h` is transport along {lean}`h.symm`. -/
 @[simp]
 theorem congrRingHom_symm {f' : R →+* S} (h : f = f') :
     (congrRingHom h).symm = congrRingHom (P := P) h.symm := by
@@ -338,9 +355,9 @@ section Opposite
 
 variable (f P)
 
-/-- **Right-module extension as left-module extension over opposite rings.** The extension
-`Sᵐᵒᵖ ⊗_{Rᵐᵒᵖ} P` of the left `Rᵐᵒᵖ`-module `P` along `fᵐᵒᵖ` is `P ⊗_R S`, by
-`sᵐᵒᵖ ⊗ p ↦ p ⊗ s`. -/
+/-- *Right-module extension as left-module extension over opposite rings.* The extension
+$`S^{mop} \otimes_{R^{mop}} P` of the left $`R^{mop}`-module {lean}`P` along $`f^{mop}` is
+$`P \otimes_R S`, by $`s^{mop} \otimes p \mapsto p \otimes s`. -/
 def opEquiv : BalancedExtension (RingHom.op f) P ≃ₗ[Sᵐᵒᵖ] RightBalancedExtension f P :=
   LinearEquiv.ofLinearMap (BalancedExtension.lift (includeLeft f P))
     (lift (BalancedExtension.includeRight (RingHom.op f) P))
@@ -358,7 +375,7 @@ theorem opEquiv_symm_tmul (p : P) (s : S) :
     (opEquiv f P).symm (tmul f p s) = BalancedExtension.tmul (RingHom.op f) (op s) p := by
   simp [opEquiv, BalancedExtension.smul_tmul]
 
-/-- `opEquiv` is natural in the right `R`-module. -/
+/-- {name}`opEquiv` is natural in the right {lean}`R`-module. -/
 theorem opEquiv_symm_map {P' : Type*} [AddCommGroup P'] [Module Rᵐᵒᵖ P'] (g : P →ₗ[Rᵐᵒᵖ] P')
     (x : RightBalancedExtension f P) :
     (opEquiv f P').symm (map f g x) =
@@ -380,7 +397,7 @@ end Opposite
 section Identity
 
 variable (R P) in
-/-- The identity of `P`, as a semilinear map over `RingHom.op (RingHom.id R)`. -/
+/-- The identity of {lean}`P`, as a semilinear map over {lean}`RingHom.op (RingHom.id R)`. -/
 private def ridAux : P →ₛₗ[RingHom.op (RingHom.id R)] P where
   toFun p := p
   map_add' _ _ := rfl
@@ -389,7 +406,7 @@ private def ridAux : P →ₛₗ[RingHom.op (RingHom.id R)] P where
 private theorem ridAux_apply (p : P) : ridAux R P p = p := (rfl)
 
 variable (R P) in
-/-- **Extension along the identity.** `P ⊗_R R ≃ P`, `p ⊗ r ↦ p · r`. -/
+/-- *Extension along the identity.* $`P \otimes_R R \simeq P`, $`p \otimes r \mapsto p \cdot r`. -/
 def rid : RightBalancedExtension (RingHom.id R) P ≃ₗ[Rᵐᵒᵖ] P :=
   LinearEquiv.ofLinearMap
     (lift (ridAux R P))
@@ -411,7 +428,8 @@ section Composition
 
 variable (f) (g : S →+* T)
 
-/-- The map `Scalars f → Scalars (g.comp f)` given by `g`, which is `R`-equivariant. -/
+/-- The map {lean}`Scalars f → Scalars (g.comp f)` given by {lean}`g`, which is
+{lean}`R`-equivariant. -/
 private def scalarsMap : Scalars f →ₗ[ℤ] Scalars (g.comp f) :=
   (((Scalars.of (g.comp f)).toAddMonoidHom.comp (g : S →+ T)).comp
     (Scalars.of f).symm.toAddMonoidHom).toIntLinearMap
@@ -424,7 +442,7 @@ private theorem scalarsMap_smul (r : R) (x : Scalars f) :
   obtain ⟨s, rfl⟩ := (Scalars.of f).surjective x
   rw [Scalars.smul_of, scalarsMap_of, scalarsMap_of, Scalars.smul_of, map_mul, RingHom.comp_apply]
 
-/-- The additive map `P ⊗_R S → P ⊗_R T`, `p ⊗ s ↦ p ⊗ g s`. -/
+/-- The additive map $`P \otimes_R S \to P \otimes_R T`, $`p \otimes s \mapsto p \otimes g s`. -/
 private def changeScalarsAux :
     RightBalancedExtension f P →ₗ[ℤ] RightBalancedExtension (g.comp f) P :=
   BalancedTensorProduct.map LinearMap.id (scalarsMap f g) (fun _ _ ↦ rfl) (scalarsMap_smul f g)
@@ -433,8 +451,8 @@ private theorem changeScalarsAux_tmul (p : P) (s : S) :
     changeScalarsAux f g (tmul f p s) = tmul (g.comp f) p (g s) :=
   BalancedTensorProduct.map_tmul _ _ _ _ _ _
 
-/-- The `gᵐᵒᵖ`-semilinear map `P ⊗_R S → P ⊗_R T`, `p ⊗ s ↦ p ⊗ g s`, underlying
-`cancelBaseChange`. -/
+/-- The $`g^{mop}`-semilinear map $`P \otimes_R S \to P \otimes_R T`,
+$`p \otimes s \mapsto p \otimes g s`, underlying {forward}`cancelBaseChange`. -/
 private def changeScalars :
     RightBalancedExtension f P →ₛₗ[RingHom.op g] RightBalancedExtension (g.comp f) P where
   toFun := changeScalarsAux f g
@@ -450,8 +468,9 @@ private theorem changeScalars_tmul (p : P) (s : S) :
     changeScalars f g (tmul f p s) = tmul (g.comp f) p (g s) :=
   changeScalarsAux_tmul f g p s
 
-/-- **Extension along a composite.** For ring homomorphisms `f : R →+* S` and `g : S →+* T`,
-`(P ⊗_R S) ⊗_S T ≃ P ⊗_R T`, `(p ⊗ s) ⊗ t ↦ p ⊗ (g s * t)`. -/
+/-- *Extension along a composite.* For ring homomorphisms {lean}`f : R →+* S` and
+{lean}`g : S →+* T`, $`(P \otimes_R S) \otimes_S T \simeq P \otimes_R T`,
+$`(p \otimes s) \otimes t \mapsto p \otimes (g(s) \cdot t)`. -/
 def cancelBaseChange :
     RightBalancedExtension g (RightBalancedExtension f P) ≃ₗ[Tᵐᵒᵖ]
       RightBalancedExtension (g.comp f) P :=
@@ -478,10 +497,11 @@ theorem cancelBaseChange_symm_tmul (p : P) (t : T) :
     (cancelBaseChange f g).symm (tmul (g.comp f) p t) = tmul g (tmul f p 1) t := by
   rw [LinearEquiv.symm_apply_eq, cancelBaseChange_tmul, map_one, one_mul]
 
-/-- **The pentagon identity.** For ring homomorphisms `f : R →+* S`, `g : S →+* T` and
-`h : T →+* U`, the two identifications `((P ⊗_R S) ⊗_S T) ⊗_T U ≃ P ⊗_R U` built from
-`cancelBaseChange` agree. Their targets agree because `(h.comp g).comp f` is
-`h.comp (g.comp f)` by definition (`RingHom.comp_assoc` holds by `rfl`). -/
+/-- *The pentagon identity.* For ring homomorphisms {lean}`f : R →+* S`, {lean}`g : S →+* T` and
+{lean}`h : T →+* U`, the two identifications
+$`((P \otimes_R S) \otimes_S T) \otimes_T U \simeq P \otimes_R U` built from
+{name}`cancelBaseChange` agree. Their targets agree because {lean}`(h.comp g).comp f` is
+{lean}`h.comp (g.comp f)` by definition ({name}`RingHom.comp_assoc` holds by {name}`rfl`). -/
 theorem cancelBaseChange_pentagon (h : T →+* U) :
     (congr h (cancelBaseChange (P := P) f g)).trans (cancelBaseChange (g.comp f) h) =
       (cancelBaseChange (P := RightBalancedExtension f P) g h).trans
@@ -500,8 +520,9 @@ theorem cancelBaseChange_pentagon (h : T →+* U) :
     | add y y' hy hy' => simpa only [add_tmul, _root_.map_add] using congrArg₂ (· + ·) hy hy'
   | add x x' hx hx' => simpa only [add_tmul, _root_.map_add] using congrArg₂ (· + ·) hx hx'
 
-/-- **The left triangle identity.** Extending `P ⊗_R R ≃ P` along `f` is the identification
-`(P ⊗_R R) ⊗_R S ≃ P ⊗_R S` of `cancelBaseChange`, up to `f ∘ id = f`. -/
+/-- *The left triangle identity.* Extending $`P \otimes_R R \simeq P` along {lean}`f` is the
+identification $`(P \otimes_R R) \otimes_R S \simeq P \otimes_R S` of {name}`cancelBaseChange`, up
+to $`f \circ id = f`. -/
 theorem congr_rid_eq_cancelBaseChange :
     congr f (rid R P) = (cancelBaseChange (RingHom.id R) f).trans (congrRingHom f.comp_id) := by
   refine LinearEquiv.toLinearMap_injective (hom_ext fun x ↦ ?_)
@@ -511,9 +532,10 @@ theorem congr_rid_eq_cancelBaseChange :
       congrRingHom_tmul, congr_tmul, rid_tmul, tmul_smul, unop_op]
   | add x x' hx hx' => simpa only [add_tmul, _root_.map_add] using congrArg₂ (· + ·) hx hx'
 
-/-- **The right triangle identity.** The identification `(P ⊗_R S) ⊗_S S ≃ P ⊗_R S` of
-`cancelBaseChange` along the identity of `S` is `rid` of the right `S`-module `P ⊗_R S`, up to
-`id ∘ f = f`. -/
+/-- *The right triangle identity.* The identification
+$`(P \otimes_R S) \otimes_S S \simeq P \otimes_R S` of {name}`cancelBaseChange` along the identity
+of {lean}`S` is {name}`rid` of the right {lean}`S`-module $`P \otimes_R S`, up to $`id \circ f = f`.
+-/
 theorem rid_eq_cancelBaseChange :
     rid S (RightBalancedExtension f P) =
       (cancelBaseChange f (RingHom.id S)).trans (congrRingHom f.id_comp) := by
@@ -530,9 +552,10 @@ section RegularModule
 
 variable (f)
 
-/-- **Extension of the regular module.** `R ⊗_R S ≃ S`, sending `r ⊗ s` to `f r * s`. It is
-`TauCeti.BalancedTensorProduct.lid` for the left `R`-module `Scalars f`, which preserves the right
-action of `S` by `TauCeti.BalancedTensorProduct.lid_smul_right`. -/
+/-- *Extension of the regular module.* $`R \otimes_R S \simeq S`, sending $`r \otimes s` to
+$`f(r) \cdot s`. It is {name}`TauCeti.BalancedTensorProduct.lid` for the left {lean}`R`-module
+{lean}`Scalars f`, which preserves the right action of {lean}`S` by
+{name}`TauCeti.BalancedTensorProduct.lid_smul_right`. -/
 noncomputable def lid : RightBalancedExtension f R ≃ₗ[Sᵐᵒᵖ] S where
   __ := (BalancedTensorProduct.lid ℤ R (Scalars f)).toAddEquiv.trans (Scalars.of f).symm
   map_smul' s x := BalancedTensorProduct.lid_smul_right ℤ R (Scalars f) Sᵐᵒᵖ s x
@@ -551,14 +574,17 @@ section Pi
 
 variable (f) (ι : Type*) [Fintype ι]
 
-/-- The `fᵐᵒᵖ`-semilinear map `(ι → R) → (ι → S)` applying `f` to every coordinate. -/
+/-- The $`f^{mop}`-semilinear map $`(\iota \to R) \to (\iota \to S)` applying {lean}`f` to every
+coordinate. -/
 private def piMap : (ι → R) →ₛₗ[RingHom.op f] (ι → S) where
   toFun x i := f (x i)
   map_add' x y := by ext i; simp
   map_smul' r x := by ext i; simp
 
-/-- **Extension of a finite free module.** `Rⁿ ⊗_R S ≃ Sⁿ`, sending `x ⊗ s` to
-`i ↦ f (x i) * s`. Its inverse sends `v` to `∑ i, eᵢ ⊗ v i` (`piScalarLeft_symm_apply`). -/
+/-- *Extension of a finite free module.* $`R^n \otimes_R S \simeq S^n`, sending $`x \otimes s` to
+$`i \mapsto f(x(i)) \cdot s`. Its inverse sends $`v` to $`\sum_i e_i \otimes v(i)`
+({forward}`piScalarLeft_symm_apply`).
+-/
 noncomputable def piScalarLeft : RightBalancedExtension f (ι → R) ≃ₗ[Sᵐᵒᵖ] (ι → S) := by
   classical
   exact LinearEquiv.ofLinearMap (lift (piMap f ι))
@@ -597,9 +623,10 @@ theorem piScalarLeft_symm_apply [DecidableEq ι] (v : ι → S) :
   simp [Pi.single_apply]
 
 open Matrix in
-/-- **Base change of a matrix acting on column vectors.** Through `piScalarLeft`, the extension of
-scalars of the right `R`-linear map `x ↦ u *ᵥ x` is `v ↦ f(u) *ᵥ v`, where `f(u)` is `u` with `f`
-applied to every entry. -/
+/-- *Base change of a matrix acting on column vectors.* Through {name}`piScalarLeft`, the extension
+of scalars of the right {lean}`R`-linear map {lean}`fun x ↦ u *ᵥ x` is
+$`v \mapsto f(u) \mathbin{*_v} v`, where $`f(u)` is {lean}`u` with {lean}`f` applied to every entry.
+-/
 theorem piScalarLeft_map_mulVecBilin {κ : Type*} [Fintype κ] (u : Matrix κ ι R)
     (x : RightBalancedExtension f (ι → R)) :
     piScalarLeft f κ (map f (Matrix.mulVecBilin R Rᵐᵒᵖ u) x) =

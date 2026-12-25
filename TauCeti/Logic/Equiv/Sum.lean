@@ -8,42 +8,50 @@ module
 public import Mathlib.Logic.Equiv.Basic
 public import Mathlib.Logic.Equiv.Set
 public import Mathlib.Logic.Equiv.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivalences of sum types
 
-For `a : α`, the elements of `α ⊕ β` other than `Sum.inl a` are the disjoint union of the
-elements of `α` other than `a` and of `β`. This file records this equivalence,
-`Equiv.sumSubtypeNe`, which identifies the columns left after deleting the column `Sum.inl a` of a
-matrix whose columns are indexed by `α ⊕ β`.
+For $`a : \alpha`, the elements of $`\alpha \oplus \beta` other than {forward_lean}`Sum.inl a` are
+the disjoint union of the elements of $`\alpha` other than $`a` and of $`\beta`. This file records
+this equivalence, {forward}`Equiv.sumSubtypeNe`, which identifies the columns left after deleting
+the column {forward_lean}`Sum.inl a` of a matrix whose columns are indexed by
+$`\alpha \oplus \beta`.
 
-Similarly, if `e : α ≃ β ⊕ γ`, the elements of `α` outside the image of `β` are identified with
-`γ` (`Equiv.complRangeSymmInl`). This counts the new elements when `α` is presented as an old part
-`β` together with new elements indexed by `γ`, as for the cells of a CW complex built from a
-subcomplex by attaching cells.
+Similarly, if $`e : \alpha \simeq \beta \oplus \gamma`, the elements of $`\alpha` outside the image
+of $`\beta` are identified with $`\gamma` ({forward}`Equiv.complRangeSymmInl`). This counts the new
+elements when $`\alpha` is presented as an old part $`\beta` together with new elements indexed by
+$`\gamma`, as for the cells of a CW complex built from a subcomplex by attaching cells.
 
-Dually, for `e : α ⊕ β ≃ γ` the right block `e ∘ Sum.inr` occupies the complement of the left
-block (`Equiv.range_comp_inr`).
+Dually, for $`e : \alpha \oplus \beta \simeq \gamma` the right block {forward_lean}`e ∘ Sum.inr`
+occupies the complement of the left block ({forward}`Equiv.range_comp_inr`).
 
-As a consequence, an equivalence `e : X ⊕ α ≃ X ⊕ β` that fixes `Sum.inl` restricts on the right
-summand to `Equiv.sumRestrictRight e he : α ≃ β`, with `⇑e = Sum.map id (e.sumRestrictRight he)`
-(`Equiv.coe_eq_sumMap_sumRestrictRight`).
+As a consequence, an equivalence $`e : X \oplus \alpha \simeq X \oplus \beta` that fixes
+{name}`Sum.inl` restricts on the right summand to an equivalence $`\alpha \simeq \beta`
+({forward}`Equiv.sumRestrictRight` of $`e` and $`\mathit{he}`), with $`e`
+coerced to a function equals {name}`Sum.map` {name}`id` applied to {forward}`Equiv.sumRestrictRight`
+of $`e` and $`\mathit{he}` ({forward}`Equiv.coe_eq_sumMap_sumRestrictRight`).
 
-The constructor equations for `Equiv.subtypeSum` compute the equivalence between a subtype of
+The constructor equations for {name}`Equiv.subtypeSum` compute the equivalence between a subtype of
 a sum and the sum of the two restricted subtypes, in both directions.
 
-`Equiv.quotSumLiftRel` splits a quotient of a sum into two quotients when the relation
+{forward}`Equiv.quotSumLiftRel` splits a quotient of a sum into two quotients when the relation
 has no steps between the summands.
 
-The lemmas `Equiv.sumSigmaDistrib_apply_sigmaMap_inl` and `Equiv.sumSigmaDistrib_apply_sigmaMap_inr`
-compute Mathlib's `Equiv.sumSigmaDistrib` on the two parts of a disjoint union indexed by a sum,
-included by `Sigma.map`. They are not simp lemmas: Mathlib's simp lemma
-`Equiv.sumSigmaDistrib_apply` rewrites their left-hand sides first.
+The lemmas {forward}`Equiv.sumSigmaDistrib_apply_sigmaMap_inl` and
+{forward}`Equiv.sumSigmaDistrib_apply_sigmaMap_inr` compute Mathlib's {name}`Equiv.sumSigmaDistrib`
+on the two parts of a disjoint union indexed by a sum, included by {name}`Sigma.map`. They are not
+simp lemmas: Mathlib's simp lemma {name}`Equiv.sumSigmaDistrib_apply` rewrites their left-hand sides
+first.
 
-`Equiv.sumRightComm` swaps the last two summands of `(α ⊕ β) ⊕ γ`, the right-handed analogue of
-Mathlib's `Equiv.sumAssoc` and `Equiv.sumComm`; it is its own inverse up to swapping `β` and `γ`.
+{forward}`Equiv.sumRightComm` swaps the last two summands of $`(\alpha \oplus \beta) \oplus \gamma`,
+the right-handed analogue of Mathlib's {name}`Equiv.sumAssoc` and {name}`Equiv.sumComm`; it is its
+own inverse up to swapping $`\beta` and $`\gamma`.
 
-`Equiv.sumInterleave` regroups four pairs of summands into the sum of their left and right
+{forward}`Equiv.sumInterleave` regroups four pairs of summands into the sum of their left and right
 components, using Mathlib’s four-way commutations. Its application lemmas compute the image of
 each summand.
 -/
@@ -79,28 +87,29 @@ theorem map_subtypeSum_apply {α β : Type*} {p : α ⊕ β → Prop} (x : {c //
   · rw [subtypeSum_apply_inl, Sum.map_inl]
   · rw [subtypeSum_apply_inr, Sum.map_inr]
 
-/-- The disjoint union of the elements other than `a` and of `β`, as the subtype of `α ⊕ β` of the
-elements other than `Sum.inl a`. -/
+/-- The disjoint union of the elements other than {lean}`a` and of {lean}`β`, as the subtype of
+$`\alpha \oplus \beta` of the elements other than {lean}`Sum.inl a`. -/
 def sumSubtypeNe {α β : Type*} (a : α) : ({x // x ≠ a} ⊕ β) ≃ {j : α ⊕ β // j ≠ Sum.inl a} :=
   ((Equiv.subtypeSum (p := (· ≠ Sum.inl a))).trans (Equiv.sumCongr
     (Equiv.subtypeEquivRight fun _ ↦ Sum.inl.inj_iff.not)
     (Equiv.subtypeUnivEquiv fun _ ↦ Sum.inr_ne_inl))).symm
 
-/-- `Equiv.sumSubtypeNe a` sends `Sum.inl x` to `Sum.inl x` and `Sum.inr y` to `Sum.inr y`. -/
+/-- {lean}`Equiv.sumSubtypeNe a` sends {lean}`Sum.inl x` to {lean}`Sum.inl x` and
+{forward_lean}`Sum.inr y` to {forward_lean}`Sum.inr y`. -/
 @[simp]
 theorem coe_sumSubtypeNe_apply {α β : Type*} (a : α) (x : {x // x ≠ a} ⊕ β) :
     (sumSubtypeNe a x : α ⊕ β) = Sum.map Subtype.val id x := by
   rcases x with x | y <;> simp [sumSubtypeNe]
 
-/-- For `e : α ≃ β ⊕ γ`, the elements of `α` outside the image of `β` correspond to `γ`, through
-`e`. -/
+/-- For $`e : \alpha \simeq \beta \oplus \gamma`, the elements of {lean}`α` outside the image of
+{lean}`β` correspond to {lean}`γ`, through {lean}`e`. -/
 def complRangeSymmInl {α β γ : Type*} (e : α ≃ β ⊕ γ) : ↥(Set.range (e.symm ∘ Sum.inl))ᶜ ≃ γ :=
   (e.subtypeEquiv fun x ↦ not_congr
     ⟨fun ⟨b, hb⟩ ↦ ⟨b, by rw [← hb, Function.comp_apply, Equiv.apply_symm_apply]⟩,
       fun ⟨b, hb⟩ ↦ ⟨b, by rw [Function.comp_apply, hb, Equiv.symm_apply_apply]⟩⟩).trans <|
     (Set.equivOfEq Set.compl_range_inl).trans (Equiv.Set.rangeInr _ _)
 
-/-- `Equiv.complRangeSymmInl e x` is the `γ`-component of `e x`. -/
+/-- {lean}`Equiv.complRangeSymmInl e x` is the {lean}`γ`-component of {lean}`e x`. -/
 @[simp]
 theorem inr_complRangeSymmInl_apply {α β γ : Type*} (e : α ≃ β ⊕ γ)
     (x : ↥(Set.range (e.symm ∘ Sum.inl))ᶜ) : Sum.inr (e.complRangeSymmInl x) = e x := by
@@ -108,7 +117,8 @@ theorem inr_complRangeSymmInl_apply {α β γ : Type*} (e : α ≃ β ⊕ γ)
   · exact absurd ⟨b, by rw [Function.comp_apply, ← hex, Equiv.symm_apply_apply]⟩ x.property
   · simp [complRangeSymmInl, Equiv.Set.rangeInr, hex]
 
-/-- The inverse of `Equiv.complRangeSymmInl e` sends `c` to `e.symm (Sum.inr c)`. -/
+/-- The inverse of {lean}`Equiv.complRangeSymmInl e` sends {lean}`c` to {lean}`e.symm (Sum.inr c)`.
+-/
 @[simp]
 theorem coe_complRangeSymmInl_symm_apply {α β γ : Type*} (e : α ≃ β ⊕ γ) (c : γ) :
     (e.complRangeSymmInl.symm c : α) = e.symm (Sum.inr c) :=
@@ -119,8 +129,8 @@ theorem range_comp_inr {α β γ : Type*} (e : α ⊕ β ≃ γ) :
     Set.range (e ∘ Sum.inr) = (Set.range (e ∘ Sum.inl))ᶜ := by
   rw [Set.range_comp, Set.range_comp, ← Set.compl_range_inl, e.image_compl]
 
-/-- An equivalence `e : X ⊕ α ≃ X ⊕ β` that fixes `Sum.inl` restricts to an equivalence `α ≃ β`
-on the right summand. -/
+/-- An equivalence $`e : X \oplus \alpha \simeq X \oplus \beta` that fixes {name}`Sum.inl` restricts
+to an equivalence $`\alpha \simeq \beta` on the right summand. -/
 def sumRestrictRight {X α β : Type*} (e : X ⊕ α ≃ X ⊕ β) (he : ∀ x, e (.inl x) = .inl x) :
     α ≃ β :=
   have hrange : (Set.range (e.symm ∘ Sum.inl : X → X ⊕ α))ᶜ = Set.range Sum.inr := by
@@ -130,28 +140,28 @@ def sumRestrictRight {X α β : Type*} (e : X ⊕ α ≃ X ⊕ β) (he : ∀ x, 
     exact exists_congr fun x ↦ by rw [e.symm_apply_eq, ← he x, e.injective.eq_iff]
   ((Equiv.Set.rangeInr X α).symm.trans (Set.equivOfEq hrange.symm)).trans e.complRangeSymmInl
 
-/-- `Equiv.sumRestrictRight e he` computes the right summand of `e`. -/
+/-- {lean}`Equiv.sumRestrictRight e he` computes the right summand of {lean}`e`. -/
 @[simp]
 theorem inr_sumRestrictRight_apply {X α β : Type*} (e : X ⊕ α ≃ X ⊕ β)
     (he : ∀ x, e (.inl x) = .inl x) (a : α) :
     Sum.inr (e.sumRestrictRight he a) = e (.inr a) :=
   e.inr_complRangeSymmInl_apply _
 
-/-- An equivalence `e : X ⊕ α ≃ X ⊕ β` fixing `Sum.inl` equals
-`Sum.map id (e.sumRestrictRight he)`. -/
+/-- An equivalence $`e : X \oplus \alpha \simeq X \oplus \beta` fixing {name}`Sum.inl` equals
+{lean}`Sum.map id (e.sumRestrictRight he)`. -/
 theorem coe_eq_sumMap_sumRestrictRight {X α β : Type*} (e : X ⊕ α ≃ X ⊕ β)
     (he : ∀ x, e (.inl x) = .inl x) :
     (e : X ⊕ α → X ⊕ β) = Sum.map id (e.sumRestrictRight he) :=
   funext fun i ↦ i.casesOn he fun a ↦ (e.inr_sumRestrictRight_apply he a).symm
 
-/-- `Equiv.sumSigmaDistrib` sends the part of a disjoint union indexed by `α` to the first
-summand. -/
+/-- {name}`Equiv.sumSigmaDistrib` sends the part of a disjoint union indexed by {lean}`α` to the
+first summand. -/
 theorem sumSigmaDistrib_apply_sigmaMap_inl {α β : Type*} (t : α ⊕ β → Type*)
     (x : Σ i, t (.inl i)) : sumSigmaDistrib t (Sigma.map Sum.inl (fun _ ↦ id) x) = .inl x :=
   (rfl)
 
-/-- `Equiv.sumSigmaDistrib` sends the part of a disjoint union indexed by `β` to the second
-summand. -/
+/-- {name}`Equiv.sumSigmaDistrib` sends the part of a disjoint union indexed by {lean}`β` to the
+second summand. -/
 theorem sumSigmaDistrib_apply_sigmaMap_inr {α β : Type*} (t : α ⊕ β → Type*)
     (x : Σ i, t (.inr i)) : sumSigmaDistrib t (Sigma.map Sum.inr (fun _ ↦ id) x) = .inr x :=
   (rfl)
@@ -187,7 +197,8 @@ def quotSumLiftRel {α β : Type*} (r : α → α → Prop) (s : β → β → P
 
 section SumRightComm
 
-/-- Swap the last two summands: `(α ⊕ β) ⊕ γ ≃ (α ⊕ γ) ⊕ β`. -/
+/-- Swap the last two summands:
+$`(\alpha \oplus \beta) \oplus \gamma \simeq (\alpha \oplus \gamma) \oplus \beta`. -/
 @[expose] def sumRightComm (α β γ : Type*) : (α ⊕ β) ⊕ γ ≃ (α ⊕ γ) ⊕ β where
   toFun := Sum.elim (Sum.map Sum.inl id) (Sum.inl ∘ Sum.inr)
   invFun := Sum.elim (Sum.map Sum.inl id) (Sum.inl ∘ Sum.inr)
@@ -196,19 +207,19 @@ section SumRightComm
 
 variable (α β γ : Type*)
 
-/-- `Equiv.sumRightComm` fixes the first summand. -/
+/-- {name}`Equiv.sumRightComm` fixes the first summand. -/
 @[simp] theorem sumRightComm_apply_inl_inl (a : α) :
     sumRightComm α β γ (.inl (.inl a)) = .inl (.inl a) := (rfl)
 
-/-- `Equiv.sumRightComm` sends the second summand to the last one. -/
+/-- {name}`Equiv.sumRightComm` sends the second summand to the last one. -/
 @[simp] theorem sumRightComm_apply_inl_inr (b : β) :
     sumRightComm α β γ (.inl (.inr b)) = .inr b := (rfl)
 
-/-- `Equiv.sumRightComm` sends the last summand to the second one. -/
+/-- {name}`Equiv.sumRightComm` sends the last summand to the second one. -/
 @[simp] theorem sumRightComm_apply_inr (c : γ) :
     sumRightComm α β γ (.inr c) = .inl (.inr c) := (rfl)
 
-/-- `Equiv.sumRightComm` is inverted by swapping the last two summands back. -/
+/-- {name}`Equiv.sumRightComm` is inverted by swapping the last two summands back. -/
 @[simp] theorem sumRightComm_symm : (sumRightComm α β γ).symm = sumRightComm α γ β := (rfl)
 
 end SumRightComm

@@ -24,6 +24,8 @@ public import TauCeti.LinearAlgebra.TensorProduct.Submodule
 import TauCeti.LinearAlgebra.Dual.Divisibility
 import TauCeti.LinearAlgebra.Isomorphisms
 
+set_option doc.verso true
+
 /-!
 # Cokernels commute with tensor products, heterobasically
 
@@ -127,8 +129,8 @@ relations, for instance the rationalisation of a module over an integral group r
 
 ## References
 
-* [ShortProof]: `grh-lean`,
-  https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207,
+* ShortProof:
+  [grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207),
   file `src/Lib/PadicComparison/Descent/AlmostDescent.lean`
   (`New.Variety.tensorPush_quotient_ne_zero`);
   Apache 2.0, Copyright 2026 Anthropic, PBC. Source of the generalized quotient-bijectivity
@@ -152,12 +154,13 @@ namespace TensorProduct
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- Every element of `(R ⧸ I) ⊗[R] M` is of the form `1 ⊗ x`. -/
+/-- Every element of $`(R / I) \otimes_{R} M` is of the form $`1 \otimes x`. -/
 theorem exists_one_tmul_eq (I : Ideal R) (y : (R ⧸ I) ⊗[R] M) : ∃ x : M, 1 ⊗ₜ x = y := by
   obtain ⟨x, hx⟩ := Submodule.Quotient.mk_surjective _ (quotTensorEquivQuotSMul M I y)
   exact ⟨x, by rw [← quotTensorEquivQuotSMul_symm_mk, hx, LinearEquiv.symm_apply_apply]⟩
 
-/-- In `(R ⧸ (r)) ⊗[R] M`, the element `1 ⊗ x` vanishes exactly when `x` is a multiple of `r`. -/
+/-- In $`(R / (r)) \otimes_{R} M`, the element $`1 \otimes x` vanishes exactly when {lean}`x` is a
+multiple of {lean}`r`. -/
 @[simp]
 theorem one_tmul_eq_zero_iff_exists_smul_eq (r : R) (x : M) :
     (1 : R ⧸ Ideal.span {r}) ⊗ₜ[R] x = 0 ↔ ∃ y : M, r • y = x := by
@@ -166,8 +169,9 @@ theorem one_tmul_eq_zero_iff_exists_smul_eq (r : R) (x : M) :
     Submodule.mem_smul_pointwise_iff_exists]
   exact ⟨fun ⟨y, _, hy⟩ ↦ ⟨y, hy⟩, fun ⟨y, hy⟩ ↦ ⟨y, Submodule.mem_top, hy⟩⟩
 
-/-- The tensor product of two quotients of a commutative ring is the quotient by the sum of the
-two ideals: `(R ⧸ I) ⊗[R] (R ⧸ J) ≃ₗ[R] R ⧸ (I ⊔ J)`, sending `[a] ⊗ [b]` to `[a * b]`. -/
+/-- The tensor product of two quotients of a commutative ring is the quotient by the sum of the two
+ideals: {lean}`(R ⧸ I) ⊗[R] (R ⧸ J) ≃ₗ[R] R ⧸ (I ⊔ J)`, sending $`[a] \otimes [b]` to
+$`[a \cdot b]`. -/
 noncomputable def quotTensorQuotEquivQuotSup (I J : Ideal R) :
     ((R ⧸ I) ⊗[R] (R ⧸ J)) ≃ₗ[R] R ⧸ (I ⊔ J) :=
   quotTensorEquivQuotSMul (R ⧸ J) I ≪≫ₗ
@@ -178,7 +182,7 @@ noncomputable def quotTensorQuotEquivQuotSup (I J : Ideal R) :
     ≪≫ₗ Submodule.quotientQuotientEquivQuotientSup J I ≪≫ₗ
     Submodule.quotEquivOfEq _ _ (sup_comm J I)
 
-/-- `TensorProduct.quotTensorQuotEquivQuotSup` sends `[a] ⊗ [b]` to `[a * b]`. -/
+/-- {name}`TensorProduct.quotTensorQuotEquivQuotSup` sends $`[a] \otimes [b]` to $`[a \cdot b]`. -/
 @[simp]
 theorem quotTensorQuotEquivQuotSup_mk_tmul_mk (I J : Ideal R) (a b : R) :
     quotTensorQuotEquivQuotSup I J (Ideal.Quotient.mk I a ⊗ₜ Ideal.Quotient.mk J b) =
@@ -186,17 +190,19 @@ theorem quotTensorQuotEquivQuotSup_mk_tmul_mk (I J : Ideal R) (a b : R) :
   simp only [quotTensorQuotEquivQuotSup, LinearEquiv.trans_apply, quotTensorEquivQuotSMul_mk_tmul]
   simp [← Ideal.Quotient.mk_eq_mk, ← Submodule.Quotient.mk_smul]
 
-/-- The inverse of `TensorProduct.quotTensorQuotEquivQuotSup` sends `[a]` to `[a] ⊗ [1]`. -/
+/-- The inverse of {name}`TensorProduct.quotTensorQuotEquivQuotSup` sends $`[a]` to
+$`[a] \otimes [1]`. -/
 @[simp]
 theorem quotTensorQuotEquivQuotSup_symm_mk (I J : Ideal R) (a : R) :
     (quotTensorQuotEquivQuotSup I J).symm (Ideal.Quotient.mk (I ⊔ J) a) =
       Ideal.Quotient.mk I a ⊗ₜ Ideal.Quotient.mk J 1 := by
   rw [LinearEquiv.symm_apply_eq, quotTensorQuotEquivQuotSup_mk_tmul_mk, mul_one]
 
-/-- For `I • M ≤ P`, the base change to `R ⧸ I` of `M ⧸ P` is the quotient of `M ⧸ I • M` by the
-image of `P`: `(R ⧸ I) ⊗[R] (M ⧸ P) ≃ₗ[R ⧸ I] (M ⧸ I • M) ⧸ N` for any `(R ⧸ I)`-submodule `N` of
-`M ⧸ I • M` whose underlying `R`-submodule is the image of `P`. It sends `[r] ⊗ [x]` to
-`[r] • [[x]]`. -/
+/-- For $`I \cdot M \le P`, the base change to $`R / I` of $`M / P` is the quotient of
+$`M / I \cdot M` by the image of {lean}`P`:
+{lean}`(R ⧸ I) ⊗[R] (M ⧸ P) ≃ₗ[R ⧸ I] (M ⧸ I • (⊤ : Submodule R M)) ⧸ N` for any
+$`(R / I)`-submodule {lean}`N` of $`M / I \cdot M` whose underlying {lean}`R`-submodule is the image
+of {lean}`P`. It sends $`[r] \otimes [x]` to $`[r] \cdot [[x]]`. -/
 noncomputable def quotTensorQuotEquivQuotQuot {I : Ideal R} {P : Submodule R M} (hP : I • ⊤ ≤ P)
     (N : Submodule (R ⧸ I) (M ⧸ I • (⊤ : Submodule R M)))
     (hN : N.restrictScalars R = P.map (I • ⊤ : Submodule R M).mkQ) :
@@ -212,7 +218,8 @@ noncomputable def quotTensorQuotEquivQuotQuot {I : Ideal R} {P : Submodule R M} 
     Submodule.quotEquivOfEq _ _ hN.symm ≪≫ₗ
     Submodule.Quotient.restrictScalarsEquiv R N
 
-/-- `TensorProduct.quotTensorQuotEquivQuotQuot` sends `[r] ⊗ [x]` to `[r] • [[x]]`. -/
+/-- {name}`TensorProduct.quotTensorQuotEquivQuotQuot` sends $`[r] \otimes [x]` to
+$`[r] \cdot [[x]]`. -/
 @[simp]
 theorem quotTensorQuotEquivQuotQuot_mk_tmul_mk {I : Ideal R} {P : Submodule R M}
     (hP : I • ⊤ ≤ P) (N : Submodule (R ⧸ I) (M ⧸ I • (⊤ : Submodule R M)))
@@ -229,7 +236,8 @@ theorem quotTensorQuotEquivQuotQuot_mk_tmul_mk {I : Ideal R} {P : Submodule R M}
       (Submodule.quotientQuotientEquivQuotientAux_mk_mk _ _ hP x).symm,
     Submodule.quotEquivOfEq_mk, Submodule.Quotient.restrictScalarsEquiv_mk]
 
-/-- The inverse of `TensorProduct.quotTensorQuotEquivQuotQuot` sends `[[x]]` to `1 ⊗ [x]`. -/
+/-- The inverse of {name}`TensorProduct.quotTensorQuotEquivQuotQuot` sends $`[[x]]` to
+$`1 \otimes [x]`. -/
 @[simp]
 theorem quotTensorQuotEquivQuotQuot_symm_mk_mk {I : Ideal R} {P : Submodule R M}
     (hP : I • ⊤ ≤ P) (N : Submodule (R ⧸ I) (M ⧸ I • (⊤ : Submodule R M)))
@@ -240,9 +248,9 @@ theorem quotTensorQuotEquivQuotQuot_symm_mk_mk {I : Ideal R} {P : Submodule R M}
   rw [LinearEquiv.symm_apply_eq, ← map_one (Ideal.Quotient.mk I),
     quotTensorQuotEquivQuotQuot_mk_tmul_mk, map_one, one_smul]
 
-/-- **Base change along a surjective ring map.** If `R → S` is surjective with kernel `I`, then
-`x ↦ 1 ⊗ x` from `M` to `S ⊗[R] M` has kernel `I M`: writing `S = R ⧸ I`, the tensor product is
-`M ⧸ I M`. -/
+/-- *Base change along a surjective ring map.* If $`R \to S` is surjective with kernel $`I`, then
+$`x \mapsto 1 \otimes x` from {lean}`M` to $`S \otimes_{R} M` has kernel $`I M`: writing
+$`S = R / I`, the tensor product is $`M / I M`. -/
 theorem ker_mk_one_of_surjective {S : Type*} [CommRing S] [Algebra R S]
     (hS : Function.Surjective (algebraMap R S)) :
     LinearMap.ker (mk R S M 1) = RingHom.ker (algebraMap R S) • ⊤ := by
@@ -256,9 +264,9 @@ theorem ker_mk_one_of_surjective {S : Type*} [CommRing S] [Algebra R S]
   rw [h, ← LinearEquiv.coe_rTensor, LinearEquiv.ker_comp]
   exact LinearMap.ker_tensorProductMk M
 
-/-- **Base change to a quotient ring that already acts.** If `R → S` is surjective and its kernel
-annihilates `M`, then `x ↦ 1 ⊗ x` is a bijection `M → S ⊗[R] M`: writing `S = R ⧸ I`, the
-tensor product is `M ⧸ I M = M`. -/
+/-- *Base change to a quotient ring that already acts.* If $`R \to S` is surjective and its kernel
+annihilates {lean}`M`, then $`x \mapsto 1 \otimes x` is a bijection $`M \to S \otimes_{R} M`:
+writing $`S = R / I`, the tensor product is $`M / I M = M`. -/
 theorem mk_one_bijective_of_ker_le_annihilator {S : Type*} [CommRing S] [Algebra R S]
     (hS : Function.Surjective (algebraMap R S))
     (hM : RingHom.ker (algebraMap R S) ≤ Module.annihilator R M) :
@@ -274,8 +282,8 @@ namespace TensorProduct
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {M : ι → Type*}
 
-/-- The composite of `TensorProduct.mkSemilinear` with `TensorProduct.piRight` sends `x` to
-`(1 ⊗ x_i)_i`. -/
+/-- The composite of {name}`TensorProduct.mkSemilinear` with {name}`TensorProduct.piRight` sends
+{lean}`x` to $`(1 \otimes x_i)_i`. -/
 theorem piRight_comp_mkSemilinear_apply {R A : Type*} [CommSemiring R] [CommSemiring A]
     [Algebra R A] [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)] (x : (i : ι) → M i) :
     ((piRight R A A M).toLinearMap ∘ₛₗ mkSemilinear R A) x = fun i ↦ (1 : A) ⊗ₜ[R] x i := by
@@ -284,16 +292,16 @@ theorem piRight_comp_mkSemilinear_apply {R A : Type*} [CommSemiring R] [CommSemi
 
 variable {R : Type*} [CommRing R] [∀ i, AddCommGroup (M i)] [∀ i, Module R (M i)]
 
-/-- The reduction `x ↦ (1 ⊗ x_i)_i` of a finite product `Π i, M i` modulo an ideal `I`, to
-`Π i, (R ⧸ I) ⊗[R] M i`, is onto. -/
+/-- The reduction $`x \mapsto (1 \otimes x_i)_i` of a finite product {lean}`Π i, M i` modulo an
+ideal {lean}`I`, to {lean}`Π i, (R ⧸ I) ⊗[R] M i`, is onto. -/
 theorem surjective_piRight_comp_mkSemilinear (I : Ideal R) :
     Function.Surjective
       ((piRight R (R ⧸ I) (R ⧸ I) M).toLinearMap ∘ₛₗ mkSemilinear R (R ⧸ I)) := fun y ↦ by
   choose x hx using fun i ↦ exists_one_tmul_eq I (y i)
   exact ⟨x, by rw [piRight_comp_mkSemilinear_apply]; exact funext hx⟩
 
-/-- The kernel of the reduction `x ↦ (1 ⊗ x_i)_i` of a finite product `Π i, M i` modulo `(r)`, to
-`Π i, (R ⧸ (r)) ⊗[R] M i`, is `r` times the product. -/
+/-- The kernel of the reduction $`x \mapsto (1 \otimes x_i)_i` of a finite product {lean}`Π i, M i`
+modulo $`(r)`, to $`\Pi i, (R / (r)) \otimes_{R} M i`, is {lean}`r` times the product. -/
 theorem exact_smul_piRight_comp_mkSemilinear (r : R) :
     Function.Exact (r • · : ((i : ι) → M i) → (i : ι) → M i)
       ((piRight R (R ⧸ Ideal.span {r}) (R ⧸ Ideal.span {r}) M).toLinearMap ∘ₛₗ
@@ -310,10 +318,12 @@ namespace LinearMap
 
 open TensorProduct
 
-/-- **Reductions of a factorization of a regular scalar are exact.** Let `a : M → N` and
-`b : N → M` satisfy `a ∘ b = r • id` and `b ∘ a = r • id`, with `r` regular on `M`. Then the
-reductions `(R ⧸ (r)) ⊗ b` and `(R ⧸ (r)) ⊗ a` form an exact pair: if `a x ∈ rN`, say
-`a x = r • n`, then `r • b n = b (a x) = r • x`, so `x = b n`. -/
+/-- *Reductions of a factorization of a regular scalar are exact.* Let $`a : M \to N` and
+$`b : N \to M` satisfy $`a \circ b = r \cdot id` and $`b \circ a = r \cdot id`, with {lean}`r`
+regular on {lean}`M`. Then the reductions $`(R / (r)) \otimes b` and $`(R / (r)) \otimes a` form an
+exact pair: if $`a(x) \in rN`, say $`a x = r \cdot n`, then $`r \cdot b(n) = b(a(x)) = r \cdot x`,
+so $`x = b(n)`.
+-/
 theorem exact_lTensor_quotient_span_singleton {R M N : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] [AddCommGroup N] [Module R N] {r : R} (a : M →ₗ[R] N) (b : N →ₗ[R] M)
     (hab : a ∘ₗ b = r • id) (hba : b ∘ₗ a = r • id) (hr : IsSMulRegular M r) :
@@ -334,12 +344,12 @@ theorem exact_lTensor_quotient_span_singleton {R M N : Type*} [CommRing R] [AddC
     rw [smul_sub, ← map_smul, hm, map_sub, ← comp_apply, hab]
     simp
 
-/-- **Reductions of a factorization of a regular scalar are exact.** Let `a : M → N` and
-`b : N → M` compose in both orders to multiplication by `r`, with `r` regular on `M`, and let `S`
-be an `R`-algebra whose structure map is surjective with kernel `(r)`. Then `S ⊗ b` and `S ⊗ a`
-form an exact pair. This generalizes `LinearMap.exact_lTensor_quotient_span_singleton`, the case
-`S = R ⧸ (r)`, to the residue field of a discrete valuation ring and a uniformizer, for
-instance. -/
+/-- *Reductions of a factorization of a regular scalar are exact.* Let $`a : M \to N` and
+$`b : N \to M` compose in both orders to multiplication by {lean}`r`, with {lean}`r` regular on
+{lean}`M`, and let {lean}`S` be an {lean}`R`-algebra whose structure map is surjective with kernel
+$`(r)`. Then $`S \otimes b` and $`S \otimes a` form an exact pair. This generalizes
+{name}`LinearMap.exact_lTensor_quotient_span_singleton`, the case $`S = R / (r)`, to the residue
+field of a discrete valuation ring and a uniformizer, for instance. -/
 theorem exact_lTensor_of_ker_eq_span_singleton {R M N S : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] [AddCommGroup N] [Module R N] [CommRing S] [Algebra R S] {r : R}
     (hS : Function.Surjective (algebraMap R S))
@@ -354,13 +364,13 @@ theorem exact_lTensor_of_ker_eq_span_singleton {R M N S : Type*} [CommRing R] [A
   · rw [LinearEquiv.coe_rTensor, LinearEquiv.coe_rTensor, lTensor_comp_rTensor,
       rTensor_comp_lTensor]
 
-/-- **Reductions of a factorization of a regular scalar are dually exact.** Let `a : M → N` and
-`b : N → M` satisfy `a ∘ b = r • id` and `b ∘ a = r • id`, with `r` regular on `R` and `N`
-projective. Then the `R ⧸ (r)`-duals of the reductions of `a` and `b` modulo `r` form an exact
-pair: a functional on `(R ⧸ (r)) ⊗ N` vanishing on the image of the reduction of `a` factors
-through the reduction of `b`. Together with `LinearMap.exact_lTensor_quotient_span_singleton`,
-this says that reducing a matrix factorization modulo a non-zero-divisor gives a totally acyclic
-periodic complex. -/
+/-- *Reductions of a factorization of a regular scalar are dually exact.* Let $`a : M \to N` and
+$`b : N \to M` satisfy $`a \circ b = r \cdot id` and $`b \circ a = r \cdot id`, with {lean}`r`
+regular on {lean}`R` and {lean}`N` projective. Then the $`R / (r)`-duals of the reductions of
+{lean}`a` and {lean}`b` modulo {lean}`r` form an exact pair: a functional on $`(R / (r)) \otimes N`
+vanishing on the image of the reduction of {lean}`a` factors through the reduction of {lean}`b`.
+Together with {name}`LinearMap.exact_lTensor_quotient_span_singleton`, this says that reducing a
+matrix factorization modulo a non-zero-divisor gives a totally acyclic periodic complex. -/
 theorem exact_comp_baseChange_quotient_span_singleton {R M N : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [Module.Projective R N] {r : R}
     (a : M →ₗ[R] N) (b : N →ₗ[R] M) (hab : a ∘ₗ b = r • id)
@@ -397,8 +407,8 @@ theorem exact_comp_baseChange_quotient_span_singleton {R M N : Type*} [CommRing 
     have hx : b (a x) = r • x := by simpa using LinearMap.congr_fun hba x
     simp [hx, Algebra.smul_def]
 
-/-- The base change of a linear map `g : N → P` to `R ⧸ J` vanishes exactly when the range of `g`
-lies in `J • P`. -/
+/-- The base change of a linear map $`g : N \to P` to $`R / J` vanishes exactly when the range of
+{lean}`g` lies in $`J \cdot P`. -/
 theorem baseChange_quotient_eq_zero_iff {R N P : Type*} [CommRing R] {J : Ideal R}
     [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P] (g : N →ₗ[R] P) :
     g.baseChange (R ⧸ J) = 0 ↔ LinearMap.range g ≤ J • (⊤ : Submodule R P) := by
@@ -426,7 +436,7 @@ variable {R A M N : Type*} [CommSemiring R] [Ring A] [Algebra R A]
   [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
   [AddCommMonoid N] [Module R N]
 
-/-- The tensored quotient map `mkQ ⊗ 𝟙 N` is surjective. -/
+/-- The tensored quotient map $`\operatorname{mkQ} \otimes 𝟙 N` is surjective. -/
 theorem rTensor_mkQ_surjective (p : Submodule A M) :
     Function.Surjective (AlgebraTensorModule.rTensor R N p.mkQ) := by
   rw [AlgebraTensorModule.coe_rTensor]
@@ -439,8 +449,9 @@ variable {R A M M' N : Type*} [CommRing R] [Ring A] [Algebra R A]
   [AddCommGroup M'] [Module R M'] [Module A M'] [IsScalarTower R A M']
   [AddCommGroup N] [Module R N]
 
-/-- Tensoring the exact pair `M' → M → M ⧸ range f` with `N` keeps it exact: the kernel of
-`mkQ ⊗ 𝟙 N` is the range of `f ⊗ 𝟙 N`, as `A`-submodules of `M ⊗[R] N`. -/
+/-- Tensoring the exact pair {lean}`M' → M → M ⧸ range f` with {lean}`N` keeps it exact: the kernel
+of $`\operatorname{mkQ} \otimes 𝟙 N` is the range of $`f \otimes 𝟙 N`, as {lean}`A`-submodules of
+$`M \otimes_{R} N`. -/
 theorem ker_rTensor_mkQ (f : M' →ₗ[A] M) :
     ker (AlgebraTensorModule.rTensor R N (range f).mkQ) =
       range (AlgebraTensorModule.rTensor R N f) := by
@@ -453,9 +464,9 @@ theorem ker_rTensor_mkQ (f : M' →ₗ[A] M) :
   rw [SetLike.ext_iff] at h
   simpa only [mem_ker, mem_range, AlgebraTensorModule.coe_rTensor] using h x
 
-/-- **Cokernels commute with tensor products.** For an `A`-linear map `f : M' → M` and an
-`R`-module `N`, the base change `(M ⧸ range f) ⊗[R] N` of the cokernel of `f` is the cokernel of
-`f ⊗ 𝟙 N`, as left `A`-modules. -/
+/-- *Cokernels commute with tensor products.* For an {lean}`A`-linear map $`f : M' \to M` and an
+{lean}`R`-module {lean}`N`, the base change {lean}`(M ⧸ range f) ⊗[R] N` of the cokernel of
+{lean}`f` is the cokernel of $`f \otimes 𝟙 N`, as left {lean}`A`-modules. -/
 noncomputable def quotientRangeTensorEquiv (f : M' →ₗ[A] M) :
     ((M ⧸ range f) ⊗[R] N) ≃ₗ[A] (M ⊗[R] N) ⧸ range (AlgebraTensorModule.rTensor R N f) :=
   ((AlgebraTensorModule.rTensor R N (range f).mkQ).quotKerEquivOfSurjective
@@ -487,9 +498,10 @@ variable {R S N M : Type*} [CommRing R] [CommRing S] [Algebra R S]
   [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N]
   [AddCommGroup M] [Module R M]
 
-/-- The `S`-linear isomorphism `N ⊗[R] (R ⧸ I) ≃ N ⧸ I S • N` for an `S`-module `N` and an ideal
-`I` of `R`. It upgrades Mathlib's `TensorProduct.tensorQuotEquivQuotSMul`, which is `R`-linear
-with target `N ⧸ I • N`. -/
+/-- The {lean}`S`-linear isomorphism $`N \otimes_{R} (R / I) \simeq N / I S \cdot N` for an
+{lean}`S`-module {lean}`N` and an ideal {lean}`I` of {lean}`R`. It upgrades Mathlib's
+{name}`TensorProduct.tensorQuotEquivQuotSMul`, which is {lean}`R`-linear with target
+$`N / I \cdot N`. -/
 noncomputable def tensorQuotEquivQuotMapSMul (I : Ideal R) :
     N ⊗[R] (R ⧸ I) ≃ₗ[S] N ⧸ (I.map (algebraMap R S) • ⊤ : Submodule S N) where
   __ := tensorQuotEquivQuotSMul N I ≪≫ₗ
@@ -510,20 +522,23 @@ theorem tensorQuotEquivQuotMapSMul_tmul_mk (I : Ideal R) (n : N) (r : R) :
       Submodule.Quotient.mk (r • n) := by
   simp [tensorQuotEquivQuotMapSMul]
 
-/-- The inverse of `tensorQuotEquivQuotMapSMul` sends the class of `n` to `n ⊗ 1`. -/
+/-- The inverse of {name}`tensorQuotEquivQuotMapSMul` sends the class of {lean}`n` to
+$`n \otimes 1`. -/
 @[simp]
 theorem tensorQuotEquivQuotMapSMul_symm_mk (I : Ideal R) (n : N) :
     (tensorQuotEquivQuotMapSMul (S := S) I).symm (Submodule.Quotient.mk n) = n ⊗ₜ[R] 1 := by
   rw [LinearEquiv.symm_apply_eq, ← map_one (Ideal.Quotient.mk I),
     tensorQuotEquivQuotMapSMul_tmul_mk, one_smul]
 
-/-- The tensored quotient map `𝟙 N ⊗ mkQ` is surjective. -/
+/-- The tensored quotient map $`𝟙 N \otimes \operatorname{mkQ}` is surjective. -/
 theorem lTensor_mkQ_surjective (p : Submodule R M) :
     Function.Surjective (AlgebraTensorModule.lTensor S N p.mkQ) :=
   LinearMap.lTensor_surjective N p.mkQ_surjective
 
-/-- Dividing `M` by `x` corresponds to dividing `N ⊗[R] M` by the image of `x` in `S`: the kernel
-of `𝟙 N ⊗ mkQ : N ⊗[R] M → N ⊗[R] (M ⧸ x M)` is `x (N ⊗[R] M)`. -/
+/-- Dividing {lean}`M` by {lean}`x` corresponds to dividing $`N \otimes_{R} M` by the image of
+{lean}`x` in {lean}`S`: the kernel of
+$`𝟙 N \otimes \operatorname{mkQ} : N \otimes_{R} M \to N \otimes_{R} (M / x M)` is
+$`x (N \otimes_{R} M)`. -/
 theorem ker_lTensor_mkQ_smul_top (x : R) :
     ker (AlgebraTensorModule.lTensor S N (x • ⊤ : Submodule R M).mkQ) =
       (algebraMap R S x • ⊤ : Submodule S (N ⊗[R] M)) := by
@@ -552,7 +567,8 @@ theorem ker_lTensor_mkQ_smul_top (x : R) :
       rw [algebraMap_smul, ← tmul_smul,
         Module.mem_annihilator.mp (QuotSMulTop.mem_annihilator M x), tmul_zero]
 
-/-- The kernel of `mkQ ⊗ 𝟙 M : N ⊗[R] M → (N ⧸ y N) ⊗[R] M` is `y (N ⊗[R] M)`. -/
+/-- The kernel of $`\operatorname{mkQ} \otimes 𝟙 M : N \otimes_{R} M \to (N / y N) \otimes_{R} M` is
+$`y (N \otimes_{R} M)`. -/
 theorem ker_rTensor_mkQ_smul_top (y : S) :
     ker (AlgebraTensorModule.rTensor R M (y • ⊤ : Submodule S N).mkQ) =
       (y • ⊤ : Submodule S (N ⊗[R] M)) := by
@@ -566,7 +582,8 @@ theorem ker_rTensor_mkQ_smul_top (y : S) :
     simp [Submodule.mem_smul_pointwise_iff_exists, h]
   rw [← hN, ker_rTensor_mkQ, hNM]
 
-/-- If `I S ≤ J`, the image of `N ⊗[R] I M` in `N ⊗[R] M` lies in `J (N ⊗[R] M)`. -/
+/-- If $`I S \le J`, the image of $`N \otimes_{R} I M` in $`N \otimes_{R} M` lies in
+$`J (N \otimes_{R} M)`. -/
 theorem range_lTensor_subtype_smul_top_le {I : Ideal R} {J : Ideal S}
     (hIJ : I.map (algebraMap R S) ≤ J) :
     range (AlgebraTensorModule.lTensor S N (I • ⊤ : Submodule R M).subtype) ≤
@@ -587,7 +604,7 @@ end TensorProduct.AlgebraTensorModule
 
 namespace TensorProduct.AlgebraTensorModule
 
-/-! ### Naturality of `tensorQuotientEquiv` -/
+/-! # Naturality of {name}`tensorQuotientEquiv` -/
 
 section Semiring
 
@@ -596,9 +613,10 @@ variable {R : Type*} (A B : Type*) [CommSemiring R] [Semiring A] [Algebra R A] [
   {N N' : Type*} [AddCommMonoid N] [Module R N] [Module B N] [IsScalarTower R B N]
   [AddCommMonoid N'] [Module R N'] [Module B N'] [IsScalarTower R B N']
 
-/-- A map `f : N → N'` sending `n` into `n'` sends the image of `M ⊗[R] n` in `M ⊗[R] N` into the
-image of `M ⊗[R] n'` in `M ⊗[R] N'`. These images are the submodules by which
-`tensorQuotientEquiv` presents `M ⊗[R] (N ⧸ n)` and `M ⊗[R] (N' ⧸ n')` as quotients. -/
+/-- A map $`f : N \to N'` sending {lean}`n` into {lean}`n'` sends the image of $`M \otimes_{R} n` in
+$`M \otimes_{R} N` into the image of $`M \otimes_{R} n'` in $`M \otimes_{R} N'`. These images are
+the submodules by which {name}`tensorQuotientEquiv` presents $`M \otimes_{R} (N / n)` and
+$`M \otimes_{R} (N' / n')` as quotients. -/
 theorem range_lTensor_subtype_le_comap {n : Submodule B N} {n' : Submodule B N'}
     {f : N →ₗ[B] N'} (h : n ≤ n'.comap f) :
     LinearMap.range (lTensor A M (n.subtype.restrictScalars R)) ≤
@@ -619,10 +637,11 @@ variable {R : Type*} (A B : Type*) [CommRing R] [CommRing A] [Algebra R A] [Comm
   {N N' : Type*} [AddCommGroup N] [Module R N] [Module B N] [IsScalarTower R B N]
   [AddCommGroup N'] [Module R N'] [Module B N'] [IsScalarTower R B N']
 
-/-- **Naturality of `tensorQuotientEquiv`.** For a map `f : N → N'` sending `n` into `n'`, the
-identification `M ⊗[R] (N ⧸ n) ≃ (M ⊗[R] N) ⧸ (M ⊗ n)` intertwines `M ⊗ (N ⧸ n) → M ⊗ (N' ⧸ n')`,
-the tensor product with the map induced by `f`, with the map induced by `M ⊗ f` on the quotients
-of `M ⊗[R] N` and `M ⊗[R] N'`. No flatness is needed. -/
+/-- *Naturality of {name}`tensorQuotientEquiv`.* For a map $`f : N \to N'` sending {lean}`n` into
+{lean}`n'`, the identification $`M \otimes_{R} (N / n) \simeq (M \otimes_{R} N) / (M \otimes n)`
+intertwines $`M \otimes (N / n) \to M \otimes (N' / n')`, the tensor product with the map induced by
+{lean}`f`, with the map induced by $`M \otimes f` on the quotients of $`M \otimes_{R} N` and
+$`M \otimes_{R} N'`. No flatness is needed. -/
 theorem tensorQuotientEquiv_comp_lTensor_mapQ {n : Submodule B N} {n' : Submodule B N'}
     (f : N →ₗ[B] N') (h : n ≤ n'.comap f) :
     (tensorQuotientEquiv A B M n').toLinearMap ∘ₗ
@@ -643,8 +662,8 @@ open TensorProduct
 variable {R S M N : Type*} [CommRing R] [CommRing S] [Algebra R S]
   [AddCommMonoid M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- **Cokernels commute with scalar extension.** The scalar extension of the cokernel of an
-`R`-linear map is canonically the cokernel of its scalar extension. No flatness hypothesis is
+/-- *Cokernels commute with scalar extension.* The scalar extension of the cokernel of an
+{lean}`R`-linear map is canonically the cokernel of its scalar extension. No flatness hypothesis is
 needed. -/
 noncomputable def cokernelBaseChangeEquiv (f : M →ₗ[R] N) :
     S ⊗[R] (N ⧸ range f) ≃ₗ[S] (S ⊗[R] N) ⧸ range (f.baseChange S) :=
@@ -654,8 +673,8 @@ noncomputable def cokernelBaseChangeEquiv (f : M →ₗ[R] N) :
       ext x
       constructor <;> rintro ⟨y, rfl⟩ <;> exact ⟨y, rfl⟩)
 
-/-- The cokernel base-change equivalence sends a pure tensor represented by `n` to the class of
-the corresponding pure tensor. -/
+/-- The cokernel base-change equivalence sends a pure tensor represented by {lean}`n` to the class
+of the corresponding pure tensor. -/
 @[simp]
 theorem cokernelBaseChangeEquiv_tmul (f : M →ₗ[R] N) (s : S) (n : N) :
     f.cokernelBaseChangeEquiv (S := S) (s ⊗ₜ[R] Submodule.Quotient.mk n) =
@@ -682,9 +701,9 @@ theorem cokernel_baseChange_square (f : M →ₗ[R] N) :
   ext n
   simp
 
-/-- For maps `f : M → N` and `g : N → P` with `g ∘ f = 0`, the base change of the map
-`N ⧸ range f → P` induced by `g`, precomposed with the quotient map of `S ⊗[R] N` and the inverse
-of `cokernelBaseChangeEquiv`, is `g.baseChange S`. -/
+/-- For maps $`f : M \to N` and $`g : N \to P` with $`g \circ f = 0`, the base change of the map
+{lean}`N ⧸ range f → P` induced by {lean}`g`, precomposed with the quotient map of
+$`S \otimes_{R} N` and the inverse of {name}`cokernelBaseChangeEquiv`, is {lean}`g.baseChange S`. -/
 theorem liftQ_baseChange_comp_cokernelBaseChangeEquiv_symm {P : Type*} [AddCommGroup P]
     [Module R P] {f : M →ₗ[R] N} {g : N →ₗ[R] P} (hfg : g ∘ₗ f = 0) :
     ((range f).liftQ g (range_le_ker_iff.2 hfg)).baseChange S ∘ₗ
@@ -700,8 +719,9 @@ namespace Submodule
 variable {R M : Type*} (A : Type*) [CommRing R] [AddCommGroup M] [Module R M] [Ring A]
   [Algebra R A]
 
-/-- The extension of scalars `p.baseChange A` of a submodule `p ≤ M` is all of `A ⊗[R] M` exactly
-when the base change `A ⊗[R] (M ⧸ p)` of the quotient vanishes. -/
+/-- The extension of scalars {lean}`p.baseChange A` of a submodule $`p \le M` is all of
+$`A \otimes_{R} M` exactly when the base change $`A \otimes_{R} (M / p)` of the quotient vanishes.
+-/
 theorem baseChange_eq_top_iff_subsingleton (p : Submodule R M) :
     p.baseChange A = ⊤ ↔ Subsingleton (A ⊗[R] (M ⧸ p)) := by
   -- `A ⊗ p → A ⊗ M → A ⊗ (M ⧸ p) → 0` is exact, and the first map has range `p.baseChange A`
@@ -723,9 +743,9 @@ open scoped Pointwise
 
 variable {R A M : Type*} [CommRing R] [Ring A] [Algebra R A] [AddCommGroup M] [Module R M]
 
-/-- **Base change kills reduction modulo a vanishing scalar.** If `r : R` maps to `0` in the
-`R`-algebra `A`, the base change `A ⊗[R] M → A ⊗[R] (M ⧸ rM)` of the quotient map is
-bijective. -/
+/-- *Base change kills reduction modulo a vanishing scalar.* If $`r : R` maps to $`0` in the
+{lean}`R`-algebra {lean}`A`, the base change $`A \otimes_{R} M \to A \otimes_{R} (M / rM)` of the
+quotient map is bijective. -/
 theorem baseChange_mkQ_bijective {r : R} (hr : algebraMap R A r = 0) :
     Function.Bijective ((r • ⊤ : Submodule R M).mkQ.baseChange A) := by
   let p := r • (⊤ : Submodule R M)
@@ -738,9 +758,10 @@ theorem baseChange_mkQ_bijective {r : R} (hr : algebraMap R A r = 0) :
     (lTensor_exact A (exact_subtype_mkQ p) p.mkQ_surjective)).mpr hzero,
     lTensor_surjective A p.mkQ_surjective⟩
 
-/-- **Finiteness of a base change killing a scalar.** If `r : R` maps to `0` in the `R`-algebra
-`A` and `M ⧸ rM` is finitely generated over `R`, then `A ⊗[R] M` is finitely generated over `A`:
-it is isomorphic to `A ⊗[R] (M ⧸ rM)` (`QuotSMulTop.baseChange_mkQ_bijective`). -/
+/-- *Finiteness of a base change killing a scalar.* If $`r : R` maps to $`0` in the
+{lean}`R`-algebra {lean}`A` and $`M / rM` is finitely generated over {lean}`R`, then
+$`A \otimes_{R} M` is finitely generated over {lean}`A`: it is isomorphic to
+$`A \otimes_{R} (M / rM)` ({name}`QuotSMulTop.baseChange_mkQ_bijective`). -/
 theorem finite_baseChange {r : R} (hr : algebraMap R A r = 0) [Module.Finite R (QuotSMulTop r M)] :
     Module.Finite A (A ⊗[R] M) :=
   Module.Finite.equiv (LinearEquiv.ofBijective _ (baseChange_mkQ_bijective (M := M) hr)).symm
@@ -751,8 +772,9 @@ namespace TauCeti
 
 open scoped TensorProduct
 
-/-- **Finiteness of the reduction in characteristic `ℓ`.** If `k` has characteristic `ℓ` and
-`V ⧸ ℓV` is finite, then `k ⊗_ℤ V` is finitely generated over `k`, even when `V` is not. -/
+/-- *Finiteness of the reduction in characteristic {lean}`ℓ`.* If {lean}`k` has characteristic
+{lean}`ℓ` and $`V / \ell V` is finite, then $`k \otimes_{\mathbb{Z}} V` is finitely generated over
+{lean}`k`, even when {lean}`V` is not. -/
 theorem finite_baseChange_of_finite_quotSMulTop (k : Type*) [Ring k] (ℓ : ℕ) [CharP k ℓ]
     (V : Type*) [AddCommGroup V] [Finite (QuotSMulTop (ℓ : ℤ) V)] :
     Module.Finite k (k ⊗[ℤ] V) :=
@@ -768,7 +790,7 @@ open LinearMap
 variable {R S M : Type*} [CommRing R] [CommRing S] [Algebra R S]
   [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
 
-/-- Tensoring the quotient by `I M` is bijective if `I` annihilates the other factor. -/
+/-- Tensoring the quotient by $`I M` is bijective if {lean}`I` annihilates the other factor. -/
 theorem quotient_tensor_bijective (I : Ideal R)
     {N : Type*} [AddCommGroup N] [Module R N]
     (hN : ∀ r ∈ I, ∀ n : N, r • n = 0) :
@@ -789,7 +811,7 @@ theorem quotient_tensor_bijective (I : Ideal R)
     | smul r hr m _ => rw [TensorProduct.smul_tmul, hN r hr n, tmul_zero]
     | add m _ n _ hm hn => rw [TensorProduct.add_tmul, hm, hn, add_zero]
 
-/-- Tensoring the quotient by `I S M` is bijective if `I` annihilates the other factor. -/
+/-- Tensoring the quotient by $`I S M` is bijective if $`I` annihilates the other factor. -/
 theorem quotient_map_tensor_bijective (p : Ideal R)
     {N : Type*} [AddCommGroup N] [Module R N]
     (hN : ∀ r ∈ p, ∀ n : N, r • n = 0) :
@@ -819,8 +841,8 @@ section QuotientScalars
 
 variable {R : Type*} [CommRing R] (I : Ideal R)
 
-/-- If `R ⧸ I` acts on both factors compatibly with `R`, tensoring over the quotient or over
-`R` gives canonically isomorphic `R`-modules. The equivalence preserves pure tensors. -/
+/-- If $`R / I` acts on both factors compatibly with {lean}`R`, tensoring over the quotient or over
+{lean}`R` gives canonically isomorphic {lean}`R`-modules. The equivalence preserves pure tensors. -/
 noncomputable def quotientScalarEquiv
     (M N : Type*) [AddCommGroup M] [Module R M] [Module (R ⧸ I) M]
     [IsScalarTower R (R ⧸ I) M] [AddCommGroup N] [Module R N] [Module (R ⧸ I) N]
@@ -879,10 +901,10 @@ namespace TauCeti
 
 variable {R : Type*} (M : Type*) [CommRing R] [AddCommGroup M] [Module R M] (I : Ideal R)
 
-/-- **Submodules of a reduction.** For an ideal `I` of `R`, the `R`-submodules of `M ⧸ I • M` are
-the `R ⧸ I`-submodules of `(R ⧸ I) ⊗[R] M`, through the identification
-`(R ⧸ I) ⊗[R] M ≅ M ⧸ I • M` of `TensorProduct.quotTensorEquivQuotSMul`: every scalar of `R ⧸ I`
-acts as a scalar of `R`. -/
+/-- *Submodules of a reduction.* For an ideal {lean}`I` of {lean}`R`, the {lean}`R`-submodules of
+$`M / I \cdot M` are the $`R / I`-submodules of $`(R / I) \otimes_{R} M`, through the identification
+$`(R / I) \otimes_{R} M \cong M / I \cdot M` of {name}`TensorProduct.quotTensorEquivQuotSMul`: every
+scalar of $`R / I` acts as a scalar of {lean}`R`. -/
 noncomputable def submoduleQuotSMulOrderIso :
     Submodule R (M ⧸ I • (⊤ : Submodule R M)) ≃o Submodule (R ⧸ I) ((R ⧸ I) ⊗[R] M) :=
   (Submodule.orderIsoMapComap (TensorProduct.quotTensorEquivQuotSMul M I).symm).trans
@@ -891,8 +913,8 @@ noncomputable def submoduleQuotSMulOrderIso :
         exact ⟨r, fun x : (R ⧸ I) ⊗[R] M ↦ (algebraMap_smul (R ⧸ I) r x).symm⟩ with
       map_rel_iff' := by simp [le_iff_mem_imp_mem] }
 
-/-- The vector `1 ⊗ x` of `(R ⧸ I) ⊗[R] M` lies in the submodule attached to a submodule `N` of
-`M ⧸ I • M` exactly when the class of `x` lies in `N`. -/
+/-- The vector $`1 \otimes x` of $`(R / I) \otimes_{R} M` lies in the submodule attached to a
+submodule {lean}`N` of $`M / I \cdot M` exactly when the class of {lean}`x` lies in {lean}`N`. -/
 @[simp]
 theorem one_tmul_mem_submoduleQuotSMulOrderIso_iff
     (N : Submodule R (M ⧸ I • (⊤ : Submodule R M))) (x : M) :
@@ -908,7 +930,7 @@ variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   [Module (R ⧸ I) N] [IsScalarTower R (R ⧸ I) N] (f : M →ₗ[R] N)
 
 /-- A map exhibits scalar change to a quotient ring exactly when it is surjective and its
-kernel is `I • ⊤`, the submodule of `I`-multiples in the source module. -/
+kernel is $`I \cdot \top`, the submodule of {lean}`I`-multiples in the source module. -/
 theorem quotient_iff :
     IsBaseChange (R ⧸ I) f ↔ Function.Surjective f ∧ LinearMap.ker f = I • ⊤ := by
   constructor
@@ -937,7 +959,8 @@ namespace Ideal
 
 variable {R : Type*} [CommRing R] (I : Ideal R) (M : Type*) [AddCommGroup M] [Module R M]
 
-/-- The quotient map `M → M ⧸ I M` exhibits `M ⧸ I M` as the base change of `M` to `R ⧸ I`. -/
+/-- The quotient map $`M \to M / I M` exhibits $`M / I M` as the base change of {lean}`M` to
+$`R / I`. -/
 theorem isBaseChange_mkQ_smul_top : IsBaseChange (R ⧸ I) (I • (⊤ : Submodule R M)).mkQ :=
   (IsBaseChange.quotient_iff I _).mpr ⟨Submodule.mkQ_surjective _, Submodule.ker_mkQ _⟩
 
@@ -948,8 +971,8 @@ namespace Submodule
 variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N]
 
-/-- If the inclusion `p → M` vanishes after tensoring with `N` over `R`, then the quotient map
-`M → M ⧸ p` induces a bijection `M ⊗[R] N → (M ⧸ p) ⊗[R] N`. -/
+/-- If the inclusion $`p \to M` vanishes after tensoring with {lean}`N` over {lean}`R`, then the
+quotient map $`M \to M / p` induces a bijection $`M \otimes_{R} N \to (M / p) \otimes_{R} N`. -/
 theorem rTensor_mkQ_bijective {p : Submodule R M}
     (h_zero : p.subtype.rTensor N = 0) :
     Function.Bijective (p.mkQ.rTensor N) := by
@@ -963,8 +986,8 @@ section ReductionMod
 variable {R M M' : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   [AddCommGroup M'] [Module R M'] {r : R}
 
-/-- If `f : M →ₗ[R] M'` is surjective with kernel `r • M`, then `f.lTensor L` has kernel
-`r • (L ⊗[R] M)`. -/
+/-- If {lean}`f : M →ₗ[R] M'` is surjective with kernel $`r \cdot M`, then {lean}`f.lTensor L` has
+kernel $`r \cdot (L \otimes_{R} M)`. -/
 theorem LinearMap.exact_smul_lTensor (L : Type*) [AddCommGroup L] [Module R L]
     {f : M →ₗ[R] M'} (hf_exact : Function.Exact (r • ·) f) (hf_surj : Function.Surjective f) :
     Function.Exact (r • · : L ⊗[R] M → L ⊗[R] M) (f.lTensor L) := by
@@ -972,8 +995,8 @@ theorem LinearMap.exact_smul_lTensor (L : Type*) [AddCommGroup L] [Module R L]
     (fun x ↦ by simpa [Set.mem_range, DistribSMul.toLinearMap_apply] using hf_exact x) hf_surj
   rwa [LinearMap.lTensor_smul_action] at h
 
-/-- If `f : M →ₗ[R] M'` is surjective with kernel `r • M`, then `f.rTensor L` has kernel
-`r • (M ⊗[R] L)`. -/
+/-- If {lean}`f : M →ₗ[R] M'` is surjective with kernel $`r \cdot M`, then {lean}`f.rTensor L` has
+kernel $`r \cdot (M \otimes_{R} L)`. -/
 theorem LinearMap.exact_smul_rTensor (L : Type*) [AddCommGroup L] [Module R L]
     {f : M →ₗ[R] M'} (hf_exact : Function.Exact (r • ·) f) (hf_surj : Function.Surjective f) :
     Function.Exact (r • · : M ⊗[R] L → M ⊗[R] L) (f.rTensor L) := by
@@ -981,8 +1004,8 @@ theorem LinearMap.exact_smul_rTensor (L : Type*) [AddCommGroup L] [Module R L]
     (fun x ↦ by simpa [Set.mem_range, DistribSMul.toLinearMap_apply] using hf_exact x) hf_surj
   rwa [LinearMap.rTensor_smul_action] at h
 
-/-- If `f : M →ₗ[R] M'` is surjective with kernel `r • M` and `r` kills `L`, then `f.lTensor L` is
-bijective. -/
+/-- If {lean}`f : M →ₗ[R] M'` is surjective with kernel $`r \cdot M` and {lean}`r` kills {lean}`L`,
+then {lean}`f.lTensor L` is bijective. -/
 theorem LinearMap.lTensor_bijective_of_exact_smul {L : Type*} [AddCommGroup L] [Module R L]
     {f : M →ₗ[R] M'} (hf_exact : Function.Exact (r • ·) f) (hf_surj : Function.Surjective f)
     (hL : ∀ y : L, r • y = 0) : Function.Bijective (f.lTensor L) := by
@@ -992,8 +1015,8 @@ theorem LinearMap.lTensor_bijective_of_exact_smul {L : Type*} [AddCommGroup L] [
   exact ⟨(LinearMap.injective_iff_eq_zero_of_exact h_exact).mpr h_zero,
     LinearMap.lTensor_surjective L hf_surj⟩
 
-/-- If `f : M →ₗ[R] M'` is surjective with kernel `r • M` and `r` kills `L`, then `f.rTensor L` is
-bijective. -/
+/-- If {lean}`f : M →ₗ[R] M'` is surjective with kernel $`r \cdot M` and {lean}`r` kills {lean}`L`,
+then {lean}`f.rTensor L` is bijective. -/
 theorem LinearMap.rTensor_bijective_of_exact_smul {L : Type*} [AddCommGroup L] [Module R L]
     {f : M →ₗ[R] M'} (hf_exact : Function.Exact (r • ·) f) (hf_surj : Function.Surjective f)
     (hL : ∀ y : L, r • y = 0) : Function.Bijective (f.rTensor L) := by

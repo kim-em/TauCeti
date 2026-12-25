@@ -10,25 +10,29 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.LinearAlgebra.Span.Basic
 
 import Mathlib.RingTheory.Artinian.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common kernels of functionals with values in a subring
 
-Let `V` be a finite-dimensional vector space over a field `K`, let `R ⊆ K` be a subring, and let
-`L ⊆ V` be an additive subgroup that is stable under multiplication by `R` and spans `V` over
-`K`. If a family of linear functionals `φ i : V → K` takes values in `R` on `L`, then the common
-kernel of the family is spanned over `K` by its intersection with `L`
-(`TauCeti.iInf_ker_eq_span_inter`).
+Let $`V` be a finite-dimensional vector space over a field $`K`, let $`R \subseteq K` be a subring,
+and let $`L \subseteq V` be an additive subgroup that is stable under multiplication by $`R` and
+spans $`V` over $`K`. If a family of linear functionals $`\varphi i : V \to K` takes values in $`R`
+on $`L`, then the common kernel of the family is spanned over $`K` by its intersection with $`L`
+({forward}`TauCeti.iInf_ker_eq_span_inter`).
 
-Linear conditions with coefficients in `R` on an `R`-structure therefore cut out subspaces
-that again have an `R`-structure. For modular forms with integral `q`-expansions, this is how
-a space of forms defined by the vanishing of finitely many `q`-coefficients inherits a spanning
+Linear conditions with coefficients in $`R` on an $`R`-structure therefore cut out subspaces
+that again have an $`R`-structure. For modular forms with integral $`q`-expansions, this is how
+a space of forms defined by the vanishing of finitely many $`q`-coefficients inherits a spanning
 set of integral forms from the ambient space.
 
-The proof eliminates one functional at a time (`TauCeti.le_span_inter_inf_ker`): if `φ l₀ ≠ 0`
-for some `l₀ ∈ L` in the current subspace, then `v ↦ φ l₀ • v - φ v • l₀` maps that subspace
-into its intersection with `ker φ`, keeps `L` inside `L`, and is multiplication by `φ l₀` on
-`ker φ`. Finite-dimensionality reduces an arbitrary family to a finite one.
+The proof eliminates one functional at a time ({forward}`TauCeti.le_span_inter_inf_ker`): if
+$`\varphi l_0 \ne 0` for some $`l_0 \in L` in the current subspace, then
+$`v \mapsto \varphi l_0 \cdot v - \varphi v \cdot l_0` maps that subspace into its intersection with
+$`\ker \varphi`, keeps $`L` inside $`L`, and is multiplication by $`\varphi l_0` on $`\ker \varphi`.
+Finite-dimensionality reduces an arbitrary family to a finite one.
 -/
 
 public section
@@ -40,8 +44,8 @@ namespace TauCeti
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {R : Subring K}
   {L : Submodule ℤ V}
 
-/-- One elimination step: intersecting with the kernel of a functional that is `R`-valued on
-`L` preserves the property of being spanned by elements of `L`. -/
+/-- One elimination step: intersecting with the kernel of a functional that is {lean}`R`-valued on
+{lean}`L` preserves the property of being spanned by elements of {lean}`L`. -/
 theorem le_span_inter_inf_ker (hL : ∀ r ∈ R, ∀ v ∈ L, r • v ∈ L) {W : Submodule K V}
     (hW : W ≤ span K ((L : Set V) ∩ W)) {φ : V →ₗ[K] K} (hφ : ∀ v ∈ L, φ v ∈ R) :
     W ⊓ LinearMap.ker φ ≤ span K ((L : Set V) ∩ ↑(W ⊓ LinearMap.ker φ)) := by
@@ -68,10 +72,11 @@ theorem le_span_inter_inf_ker (hL : ∀ r ∈ R, ∀ v ∈ L, r • v ∈ L) {W 
 
 variable [FiniteDimensional K V]
 
-/-- **Common kernels of `R`-valued functionals are spanned by their `R`-points.** Let `L` be an
-additive subgroup of a finite-dimensional `K`-vector space `V` that is stable under a subring
-`R ⊆ K` and spans `V`. If every functional `φ i` takes values in `R` on `L`, then the common
-kernel of the `φ i` is spanned over `K` by its intersection with `L`. -/
+/-- *Common kernels of {lean}`R`-valued functionals are spanned by their {lean}`R`-points.* Let
+{lean}`L` be an additive subgroup of a finite-dimensional {lean}`K`-vector space {lean}`V` that is
+stable under a subring $`R \subseteq K` and spans {lean}`V`. If every functional $`\varphi i` takes
+values in {lean}`R` on {lean}`L`, then the common kernel of the $`\varphi i` is spanned over
+{lean}`K` by its intersection with {lean}`L`. -/
 theorem iInf_ker_eq_span_inter (hL : ∀ r ∈ R, ∀ v ∈ L, r • v ∈ L)
     (hspan : span K (L : Set V) = ⊤) {ι : Type*} (φ : ι → V →ₗ[K] K)
     (hφ : ∀ i, ∀ v ∈ L, φ i v ∈ R) :

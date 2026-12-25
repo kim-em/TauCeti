@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Logic.Propositional.Clause
 
+set_option doc.verso true
+
 /-!
 # Blocked clauses
 
@@ -15,10 +17,10 @@ gives a tautology after asymmetric resolution. Pure literals and tautological cl
 blocked clauses, without requiring the source clause set to be finite.
 
 Blocked clauses originate with O. Kullmann (1999). The conjunction extension follows
-M. Järvisalo, M. J. H. Heule and A. Biere, *Inprocessing Rules* (2012), Section 7.
+M. Järvisalo, M. J. H. Heule and A. Biere, _Inprocessing Rules_ (2012), Section 7.
 The asymmetric resolvent retains the entire candidate clause and removes the opposite pivot
 from the clause drawn from the source set, following N. Wetzler,
-M. J. H. Heule and W. A. Hunt Jr., *DRAT-trim* (2014), Section 2.
+M. J. H. Heule and W. A. Hunt Jr., _DRAT-trim_ (2014), Section 2.
 Blocking justifies adding the conjunction-extension clauses in every order.
 -/
 
@@ -90,7 +92,7 @@ theorem isBlocked_of_isTautology (hl : l ∈ C) (hC : C.IsTautology) : C.IsBlock
   simp only [IsBlocked, Set.forall_mem_insert]
   exact (and_congr_right' and_comm).trans and_assoc.symm
 
-/-- If `x` is absent from the original source and distinct from both input variables, every
+/-- If {lean}`x` is absent from the original source and distinct from both input variables, every
 conjunction-extension clause is blocked against every subset of the extension clauses.
 Thus they may be added in any order, even when the original source is infinite. -/
 theorem isBlocked_conjunction_extension {x : V} {a b : Literal V}

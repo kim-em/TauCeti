@@ -6,24 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded unit identifications for balanced tensor products
 
-The regular bimodule of a graded algebra is a unit for balanced tensor products of graded
-modules. The action identifications `A ⊗_A N ≃ N` and `M ⊗_A A ≃ M` carry each total-degree
-piece onto the corresponding module piece. Their inverses insert the degree-zero unit.
-These equalities allow the unit identifications to be restricted to homogeneous pieces,
-and hence to the terms of the underlying complexes of DG modules.
+The regular bimodule of a graded algebra is a unit for balanced tensor products of graded modules.
+The action identifications $`A \otimes_A N \simeq N` and $`M \otimes_A A \simeq M` carry each
+total-degree piece onto the corresponding module piece. Their inverses insert the degree-zero unit.
+These equalities allow the unit identifications to be restricted to homogeneous pieces, and hence to
+the terms of the underlying complexes of DG modules.
 
 ## Main results
 
-* `map_lid_grading_piece`: the left action identifies each tensor piece with the module piece.
-* `map_rid_grading_piece`: the right action identifies each tensor piece with the module piece.
+* {forward (full := TauCeti.BalancedTensorProduct.map_lid_grading_piece)}`map_lid_grading_piece`:
+  the left action identifies each tensor piece with the module piece.
+* {forward (full := TauCeti.BalancedTensorProduct.map_rid_grading_piece)}`map_rid_grading_piece`:
+  the right action identifies each tensor piece with the module piece.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 6.1.
+* B. Keller, _Deriving DG categories_, Section 6.1.
 -/
 
 public section

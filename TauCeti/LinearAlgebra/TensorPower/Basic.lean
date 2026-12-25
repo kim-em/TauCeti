@@ -10,36 +10,42 @@ public import Mathlib.LinearAlgebra.TensorProduct.Associator
 public import TauCeti.LinearAlgebra.PiTensorProduct.Fin
 public import TauCeti.LinearAlgebra.PiTensorProduct.Map
 public import TauCeti.LinearAlgebra.PiTensorProduct.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic operations on tensor powers
 
-Mathlib's `TensorPower.mulEquiv` identifies `⨂[R]^k M ⊗[R] ⨂[R]^m M` with `⨂[R]^(k + m) M`.  This
-file records the inverse operation: `TensorPower.splitAt` cuts a tensor power of length `n` after
-its first `k` factors, landing in `⨂[R]^k M ⊗[R] ⨂[R]^(n - k) M`, together with its value on pure
+Mathlib's {name}`TensorPower.mulEquiv` identifies $`\bigotimes[R]^k M \otimes_{R} \bigotimes[R]^m M`
+with $`\bigotimes[R]^{k + m} M`. This file records the inverse operation:
+{forward}`TensorPower.splitAt` cuts a tensor power of length $`n` after its first $`k` factors,
+landing in $`\bigotimes[R]^k M \otimes_{R} \bigotimes[R]^{n - k} M`, together with its value on pure
 tensors, the fact that it is injective, and the unit and associativity laws of the inverse of
-`TensorPower.mulEquiv`. It also identifies the first tensor power with the underlying module,
-identifies `⨂[R]^n M ⊗[R] M` with `⨂[R]^(n + 1) M` by appending one factor via
-`PiTensorProduct.finSnocEquiv`, describes tensor-power maps in degrees `0` and `1`, and shows that
-`TensorPower.mulEquiv` is natural with respect to tensor-power maps.
+{name}`TensorPower.mulEquiv`. It also identifies the first tensor power with the underlying module,
+identifies $`\bigotimes[R]^n M \otimes_{R} M` with $`\bigotimes[R]^{n + 1} M` by appending one
+factor via {name}`PiTensorProduct.finSnocEquiv`, describes tensor-power maps in degrees $`0` and
+$`1`, and shows that {name}`TensorPower.mulEquiv` is natural with respect to tensor-power maps.
 
 ## Main definitions
 
-* `TensorPower.splitAt`: split a tensor power at a specified position.
-* `TauCeti.TensorPower.oneEquiv`: identify the first tensor power with the underlying module.
-* `TauCeti.TensorPower.succEquiv`: append one factor to a tensor power.
+* {forward}`TensorPower.splitAt`: split a tensor power at a specified position.
+* {forward}`TauCeti.TensorPower.oneEquiv`: identify the first tensor power with the underlying
+  module.
+* {forward}`TauCeti.TensorPower.succEquiv`: append one factor to a tensor power.
 
 ## Main results
 
-* `TauCeti.TensorPower.mulEquiv_comp_map`: `TensorPower.mulEquiv` intertwines tensor-power maps
-  with the tensor-power map of the appended family.
-* `TensorPower.algebraMap₀_symm_map`, `TensorPower.oneEquiv_map`: a tensor-power map along
-  `σ : R →+* S` is `σ` in degree `0` and its unique factor in degree `1`, under the
-  identifications of `⨂[R]^0 M` with `R` and of `⨂[R]^1 M` with `M`.
-* `TensorPower.lid_map_algebraMap₀_symm`, `TensorPower.rid_map_algebraMap₀_symm`: an empty
-  block on either side is absorbed by the scalar identification of `⨂[R]^0 M`.
-* `TensorPower.mulEquiv_symm_assoc`: cutting a tensor power into three blocks does not depend on
-  the order of the two cuts.
+* {forward}`TauCeti.TensorPower.mulEquiv_comp_map`: {name}`TensorPower.mulEquiv` intertwines
+  tensor-power maps with the tensor-power map of the appended family.
+* {forward}`TensorPower.algebraMap₀_symm_map`, {forward}`TensorPower.oneEquiv_map`: a tensor-power
+  map along a ring homomorphism $`\sigma` from $`R` to $`S` is $`\sigma` in degree $`0` and its
+  unique factor in degree $`1`, under the identifications of $`\bigotimes[R]^0 M` with $`R` and of
+  $`\bigotimes[R]^1 M` with $`M`.
+* {forward}`TensorPower.lid_map_algebraMap₀_symm`, {forward}`TensorPower.rid_map_algebraMap₀_symm`:
+  an empty block on either side is absorbed by the scalar identification of $`\bigotimes[R]^0 M`.
+* {forward}`TensorPower.mulEquiv_symm_assoc`: cutting a tensor power into three blocks does not
+  depend on the order of the two cuts.
 
 -/
 
@@ -70,7 +76,8 @@ theorem oneEquiv_symm_apply (a : M) :
     (oneEquiv R M).symm a = PiTensorProduct.tprod R (fun _ ↦ a) :=
   PiTensorProduct.subsingletonEquiv_symm_apply' 0 a
 
-/-- Appending one factor to a tensor power: `⨂[R]^n M ⊗[R] M ≃ ⨂[R]^(n + 1) M`. -/
+/-- Appending one factor to a tensor power:
+$`\bigotimes[R]^n M \otimes_{R} M \simeq \bigotimes[R]^{n + 1} M`. -/
 noncomputable def succEquiv (n : ℕ) : TensorPower R n M ⊗[R] M ≃ₗ[R] TensorPower R (n + 1) M :=
   PiTensorProduct.finSnocEquiv R (fun _ : Fin (n + 1) ↦ M)
 
@@ -115,7 +122,7 @@ theorem mulEquiv_comp_map_const (d e : ℕ) (f : M →ₗ[R] N) :
   simpa only [Fin.append_castAdd_natAdd (f := fun _ : Fin (d + e) ↦ f)] using
     mulEquiv_comp_map (fun _ : Fin d ↦ f) (fun _ : Fin e ↦ f)
 
-/-- Conjugating by `TensorPower.mulEquiv` turns the tensor product of two tensor-power
+/-- Conjugating by {name}`TensorPower.mulEquiv` turns the tensor product of two tensor-power
 endomorphisms into the tensor-power endomorphism of the appended family. -/
 theorem mulEquiv_conj_map {d e : ℕ} (f : Fin d → M →ₗ[R] M) (g : Fin e → M →ₗ[R] M) :
     (TensorPower.mulEquiv (R := R) (M := M) (n := d) (m := e)).conj
@@ -130,14 +137,14 @@ end TauCeti.TensorPower
 
 namespace TensorPower
 
-/-- Split a tensor power after its first `k` factors. -/
+/-- Split a tensor power after its first {lean}`k` factors. -/
 noncomputable def splitAt (n k : ℕ) (hk : k ≤ n) :
     TensorPower R n M →ₗ[R] TensorPower R k M ⊗[R] TensorPower R (n - k) M :=
   (mulEquiv (R := R) (M := M)).symm.toLinearMap ∘ₗ
     (cast R M (Nat.add_sub_of_le hk).symm).toLinearMap
 
-/-- Concatenating the two blocks produced by `splitAt` recovers the original tensor, up to the
-cast identifying `k + (n - k)` with `n`. -/
+/-- Concatenating the two blocks produced by {name}`splitAt` recovers the original tensor, up to the
+cast identifying $`k + (n - k)` with {lean}`n`. -/
 @[simp]
 theorem mulEquiv_splitAt (n k : ℕ) (hk : k ≤ n) (x : TensorPower R n M) :
     mulEquiv (splitAt R M n k hk x) =
@@ -150,7 +157,7 @@ theorem splitAt_injective (n k : ℕ) (hk : k ≤ n) :
   rw [splitAt, LinearMap.coe_comp]
   exact (LinearEquiv.injective _).comp (LinearEquiv.injective _)
 
-/-- Splitting a pure tensor separates its first `k` entries from the remaining entries. -/
+/-- Splitting a pure tensor separates its first {lean}`k` entries from the remaining entries. -/
 @[simp]
 theorem splitAt_tprod (n k : ℕ) (hk : k ≤ n) (x : Fin n → M) :
     splitAt R M n k hk (PiTensorProduct.tprod R x) =
@@ -164,8 +171,9 @@ theorem splitAt_tprod (n k : ℕ) (hk : k ≤ n) (x : Fin n → M) :
     simp only [Function.comp_apply, Fin.append_left, Fin.append_right] <;>
     exact congrArg x (Fin.ext (by simp))
 
-/-- Under the scalar identifications `TensorPower.algebraMap₀`, every tensor-power map in degree
-`0` along `σ : R →+* S` is `σ`; for linear maps it is the identity of `R`. -/
+/-- Under the scalar identifications {name}`TensorPower.algebraMap₀`, every tensor-power map in
+degree $`0` along {lean}`σ : R →+* S` is {lean}`σ`; for linear maps it is the identity of {lean}`R`.
+-/
 @[simp]
 theorem algebraMap₀_symm_map {S : Type*} [CommSemiring S] {σ : R →+* S} {N : Type*}
     [AddCommMonoid N] [Module S N] (f : Fin 0 → M →ₛₗ[σ] N) (x : TensorPower R 0 M) :
@@ -173,8 +181,8 @@ theorem algebraMap₀_symm_map {S : Type*} [CommSemiring S] {σ : R →+* S} {N 
   simp [algebraMap₀]
 
 variable {R M} in
-/-- Under the length-one identifications `TauCeti.TensorPower.oneEquiv`, a tensor-power map in
-degree `1` is its unique factor. -/
+/-- Under the length-one identifications {name}`TauCeti.TensorPower.oneEquiv`, a tensor-power map in
+degree $`1` is its unique factor. -/
 @[simp]
 theorem oneEquiv_map {S : Type*} [CommSemiring S] {σ : R →+* S} {P : Type*} [AddCommMonoid P]
     [Module S P] (f : Fin 1 → M →ₛₗ[σ] P) (x : TensorPower R 1 M) :

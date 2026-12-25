@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Module.GradedModule.Multilinear.Basic
 public import TauCeti.Algebra.Module.GradedModule.TensorProduct.Basic
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.GradedCoderivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The internal total-degree grading of tensor words
@@ -19,18 +22,19 @@ independently of its decomposition by tensor length. The empty word has degree z
 Concatenation adds total degrees, so the pieces make the tensor words a graded monoid for their
 concatenation product.
 
-`TensorWords.grading` uses the existing `TensorWords.gradedPiece` submodules. Its Koszul
-twist is the letterwise extension of the twist of the generating module. This identifies
-the sign in the coalgebra coderivation equation with the sign of the total grading, and
-allows the cofree bar comodule to use the tensor-product grading.
+{forward (full := TauCeti.TensorWords.grading)}`TensorWords.grading` uses the existing
+{name (full := TauCeti.TensorWords.gradedPiece)}`TensorWords.gradedPiece` submodules. Its Koszul
+twist is the letterwise extension of the twist of the generating module. This identifies the sign in
+the coalgebra coderivation equation with the sign of the total grading, and allows the cofree bar
+comodule to use the tensor-product grading.
 
 The independence proof uses degree projections obtained by extending multilinear maps on
 homogeneous pieces. No freeness or flatness assumption on the generating module is needed.
 
 ## References
 
-* E. Getzler and J. D. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1–2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.6.
+* E. Getzler and J. D. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1–2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.6.
 -/
 
 public section
@@ -113,8 +117,8 @@ theorem grading_piece (G : InternalGrading R M ℤ) : (grading G).piece = graded
 noncomputable instance (G : InternalGrading R M ℤ) : DirectSum.Decomposition (gradedPiece G) :=
   (isInternal_gradedPiece G).chooseDecomposition
 
-/-- The degree-`p` component of a homogeneous pure word is that word when its total degree is
-`p`, and zero otherwise. -/
+/-- The degree-{lean}`p` component of a homogeneous pure word is that word when its total degree is
+{lean}`p`, and zero otherwise. -/
 theorem coe_decompose_of_tprod (G : InternalGrading R M ℤ) {n : ℕ}
     (d : Fin n → ℤ) (x : Fin n → M) (hx : ∀ i, x i ∈ G.piece (d i)) (p : ℤ) :
     (DirectSum.decompose (gradedPiece G) (of R M n (PiTensorProduct.tprod R x)) p :
@@ -238,7 +242,7 @@ universe uN
 variable {N : Type uN} [AddCommMonoid N] [Module R N]
 
 /-- Applying the tensor-coalgebra counit to the tensor-word factor preserves total degree for
-the tensor-product grading of `N ⊗ Tᶜ(M)`: only the degree-zero part of the tensor word
+the tensor-product grading of $`N \otimes T^c(M)`: only the degree-zero part of the tensor word
 survives. -/
 theorem isHomogeneous_rid_comp_lTensor_counit (G : InternalGrading R N ℤ)
     (H : InternalGrading R M ℤ) :
@@ -271,7 +275,7 @@ theorem isHomogeneous_rid_comp_lTensor_counit (G : InternalGrading R N ℤ)
   simpa only [add_zero, Submodule.mem_comap] using hle hz
 
 /-- Applying the tensor-coalgebra counit to the tensor-word factor preserves total degree for
-the tensor-product grading of `Tᶜ(M) ⊗ N`: only the degree-zero part of the tensor word
+the tensor-product grading of $`T^c(M) \otimes N`: only the degree-zero part of the tensor word
 survives. -/
 theorem isHomogeneous_lid_comp_rTensor_counit (H : InternalGrading R M ℤ)
     (G : InternalGrading R N ℤ) :

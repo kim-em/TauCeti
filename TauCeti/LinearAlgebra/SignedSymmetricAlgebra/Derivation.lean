@@ -11,61 +11,69 @@ import Mathlib.GroupTheory.GroupAction.Ring
 import TauCeti.Algebra.DirectSum.HomogeneousExtend
 import TauCeti.RingTheory.GradedAlgebra.SignedDerivation.Generators
 import TauCeti.LinearAlgebra.Matrix.Triangular.Derivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations of the signed symmetric algebra
 
-For an internally graded module `V` over any Koszul-signed degree semiring `ι` (such as `ℤ` or
-`ZMod 2`), a linear map `δ : V → A(V)` into the signed symmetric algebra
-`A(V) = TauCeti.SignedSym G` which shifts degree by any `k : ι` extends uniquely to a linear
-endomorphism `d` of `A(V)` satisfying the Koszul-signed Leibniz rule
+For an internally graded module $`V` over any Koszul-signed degree semiring $`\iota` (such as
+$`\mathbb{Z}` or {lean}`ZMod 2`), a linear map $`\delta : V \to A(V)` into the signed symmetric
+algebra $`A(V)` = {forward_lean}`TauCeti.SignedSym G` which shifts degree by any $`k : \iota`
+extends uniquely to a linear endomorphism $`d` of $`A(V)` satisfying the Koszul-signed Leibniz rule
 
-`d (a * b) = d a * b + ((-1 : ℤˣ) ^ (k * p)) • (a * d b)` for `a` of degree `p`.
+$`d(a \cdot b) = d(a) \cdot b + (-1 : \mathbb{Z}^\times)^{k p} \cdot (a \cdot d(b))` for $`a` of
+degree $`p`.
 
-This extension `TauCeti.SignedSym.liftDerivation` again shifts degree by `k`. For Koszul-odd `k`
-(`(-1 : ℤˣ) ^ k = -1`, covering cohomological degree `1 : ℤ`, homological degree `-1 : ℤ`, and
-odd parity `1 : ZMod 2`) the sign is `(-1) ^ p` (`TauCeti.SignedSym.liftDerivation_mul_of_odd`),
-and for Koszul-even `k` there is no sign. The square of an odd derivation is an unsigned
-derivation, so it vanishes as soon as it vanishes on generators. When `ι = ℤ` and `k = 1`, `d` is
-the differential of a differential graded algebra structure on `A(V)` exactly when `d (δ x) = 0`
-for every `x : V`. This reduces the identity `d ∘ d = 0` for the differential of a free
-supercommutative algebra, such as the contact homology differential in either integer or parity
-grading, to a check on generators. The partial derivatives
-(`TauCeti.SignedSym.pderiv` in `TauCeti.LinearAlgebra.SignedSymmetricAlgebra.Contraction`) are
-derivations of this kind of either parity.
+This extension {forward}`TauCeti.SignedSym.liftDerivation` again shifts degree by $`k`. For
+Koszul-odd $`k` ($`(-1 : \mathbb{Z}^x)^k = -1`, covering cohomological degree $`1 : \mathbb{Z}`,
+homological degree $`-1 : \mathbb{Z}`, and odd parity {lean}`1 : ZMod 2`) the sign is $`(-1)^p`
+({forward}`TauCeti.SignedSym.liftDerivation_mul_of_odd`), and for Koszul-even $`k` there is no sign.
+The square of an odd derivation is an unsigned derivation, so it vanishes as soon as it vanishes on
+generators. When $`\iota = \mathbb{Z}` and $`k = 1`, $`d` is the differential of a differential
+graded algebra structure on $`A(V)` exactly when $`d(\delta(x)) = 0` for every $`x : V`. This
+reduces the identity $`d \circ d = 0` for the differential of a free supercommutative algebra, such
+as the contact homology differential in either integer or parity grading, to a check on generators.
+The partial derivatives
+({name (scope := "TauCeti.LinearAlgebra.SignedSymmetricAlgebra.Contraction")}`TauCeti.SignedSym.pderiv`
+in {module -checked}`TauCeti.LinearAlgebra.SignedSymmetricAlgebra.Contraction`) are derivations of
+this kind of either parity.
 
-The extension is constructed through the universal property of `A(V)` using the shared
-lower-triangular `2 × 2` matrix construction in `TauCeti.LinearAlgebra.Matrix.Triangular.Derivation`
-(`TauCeti.triangularDerivationMap`, `TauCeti.triangularDerivation`): the matrices
-`[[a, 0], [d a, σ a]]`, where `σ` is the grade automorphism `a ↦ (-1) ^ (k * |a|) • a`, multiply
-as `a + ε d a` in the dual numbers over `A(V)` with one generator `ε` of degree `k`. The signed
-Leibniz rule for `d` is multiplicativity of `a ↦ [[a, 0], [d a, σ a]]`. Uniqueness, homogeneity,
-and square-zero reduction instantiate
-`TauCeti.RingTheory.GradedAlgebra.SignedDerivation.Generators`.
+The extension is constructed through the universal property of $`A(V)` using the shared
+lower-triangular $`2 \times 2` matrix construction in
+{module}`TauCeti.LinearAlgebra.Matrix.Triangular.Derivation`
+({name}`TauCeti.triangularDerivationMap`, {name}`TauCeti.triangularDerivation`): the matrices
+$`[[a, 0], [d a, \sigma a]]`, where $`\sigma` is the grade automorphism
+$`a \mapsto (-1)^{k \cdot |a|} \cdot a`, multiply as $`a + \varepsilon d a` in the dual numbers over
+$`A(V)` with one generator $`\varepsilon` of degree $`k`. The signed Leibniz rule for $`d` is
+multiplicativity of $`a \mapsto [[a, 0], [d a, \sigma a]]`. Uniqueness, homogeneity, and square-zero
+reduction instantiate {module}`TauCeti.RingTheory.GradedAlgebra.SignedDerivation.Generators`.
 
 ## Main definitions
 
-* `TauCeti.SignedSym.liftDerivation`: the derivation extending a degree-`k` assignment on
-  generators for any degree `k : ι`.
+* {forward}`TauCeti.SignedSym.liftDerivation`: the derivation extending a degree-$`k` assignment on
+  generators for any degree $`k : \iota`.
 
 ## Main results
 
-* `TauCeti.SignedSym.apply_map_eq_map_apply_of_leibniz`: a graded algebra map out of `A(V)`
-  intertwines signed Leibniz maps as soon as it does so on generators.
-* `TauCeti.SignedSym.liftDerivation_mul`: the Koszul-signed Leibniz rule, and
-  `TauCeti.SignedSym.liftDerivation_mul_of_odd`: its form for Koszul-odd `k`.
-* `TauCeti.SignedSym.isHomogeneous_liftDerivation`: the extension has degree `k`.
-* `TauCeti.SignedSym.eq_liftDerivation` and `TauCeti.SignedSym.existsUnique_extension`:
-  a derivation is determined by its values on generators.
-* `TauCeti.SignedSym.comp_self_eq_zero_iff`: a Koszul-odd-degree signed Leibniz map squares to
-  zero if and only if its square vanishes on generators.
-* `TauCeti.SignedSym.isDGAlgebra_liftDerivation_iff`: for integer gradings and degree `1`, the
-  extension is a differential graded algebra differential if and only if it kills the image of the
-  assignment.
+* {forward}`TauCeti.SignedSym.apply_map_eq_map_apply_of_leibniz`: a graded algebra map out of
+  $`A(V)` intertwines signed Leibniz maps as soon as it does so on generators.
+* {forward}`TauCeti.SignedSym.liftDerivation_mul`: the Koszul-signed Leibniz rule, and
+  {forward}`TauCeti.SignedSym.liftDerivation_mul_of_odd`: its form for Koszul-odd $`k`.
+* {forward}`TauCeti.SignedSym.isHomogeneous_liftDerivation`: the extension has degree $`k`.
+* {forward}`TauCeti.SignedSym.eq_liftDerivation` and
+  {forward}`TauCeti.SignedSym.existsUnique_extension`: a derivation is determined by its values on
+  generators.
+* {forward}`TauCeti.SignedSym.comp_self_eq_zero_iff`: a Koszul-odd-degree signed Leibniz map squares
+  to zero if and only if its square vanishes on generators.
+* {forward}`TauCeti.SignedSym.isDGAlgebra_liftDerivation_iff`: for integer gradings and degree $`1`,
+  the extension is a differential graded algebra differential if and only if it kills the image of
+  the assignment.
 
 ## References
 
-* J. Pardon, *Contact homology and virtual fundamental cycles*, equation (1.1), for the free
+* J. Pardon, _Contact homology and virtual fundamental cycles_, equation (1.1), for the free
   supercommutative algebra on which the contact homology differential is defined.
 -/
 
@@ -83,7 +91,7 @@ section General
 variable {ι : Type*} [DecidableEq ι] [CommSemiring ι] [Module ι (Additive ℤˣ)]
 variable {G : InternalGrading R V ι}
 
-/-- A graded algebra map out of `A(V)` intertwines signed Leibniz maps if it does so on
+/-- A graded algebra map out of $`A(V)` intertwines signed Leibniz maps if it does so on
 all generators. Neither degree-shift nor square-zero hypotheses are needed. -/
 theorem apply_map_eq_map_apply_of_leibniz {A : Type*} [Ring A] [Algebra R A]
     {𝒜 : ι → Submodule R A} [GradedAlgebra 𝒜]
@@ -102,8 +110,8 @@ theorem apply_map_eq_map_apply_of_leibniz {A : Type*} [Ring A] [Algebra R A]
 
 section Lift
 
-/-- The twisted generator assignment `x ↦ (-1) ^ (k * p) • generator G x` for `x` of degree
-`p`. -/
+/-- The twisted generator assignment $`x \mapsto (-1)^{k p} \cdot \operatorname{generator}(G, x)`
+for $`x` of degree $`p`. -/
 private noncomputable def twistGenerator (G : InternalGrading R V ι) (k : ι) :
     V →ₗ[R] SignedSym G :=
   DirectSum.homogeneousExtend G.piece
@@ -114,7 +122,7 @@ private theorem twistGenerator_of_mem (k : ι) {p : ι} {x : V} (hx : x ∈ G.pi
   rw [twistGenerator, DirectSum.homogeneousExtend_of_mem G.piece _ hx]
   simp [Int.cast_smul_eq_zsmul, Units.smul_def]
 
-/-- The grade automorphism `a ↦ (-1) ^ (k * |a|) • a` of `A(V)`. -/
+/-- The grade automorphism $`a \mapsto (-1)^{k \cdot |a|} \cdot a` of $`A(V)`. -/
 private noncomputable def twist (G : InternalGrading R V ι) (k : ι) :
     SignedSym G →ₐ[R] SignedSym G :=
   lift G (twistGenerator G k) fun p q x y hx hy ↦ by
@@ -141,9 +149,10 @@ variable {δ : V →ₗ[R] SignedSym G} {k : ι}
 variable (hδ : LinearMap.IsHomogeneous δ G.piece (signedSymPiece G) k)
 
 variable (δ) in
-/-- The derivation of `A(V)` extending a linear map `δ : V → A(V)` of degree `k`. It satisfies the
-Koszul-signed Leibniz rule `TauCeti.SignedSym.liftDerivation_mul` with the sign `(-1) ^ (k * p)`,
-has degree `k`, and is the unique such extension of `δ` (`TauCeti.SignedSym.eq_liftDerivation`). -/
+/-- The derivation of $`A(V)` extending a linear map $`\delta : V \to A(V)` of degree {lean}`k`. It
+satisfies the Koszul-signed Leibniz rule {forward}`TauCeti.SignedSym.liftDerivation_mul` with the
+sign $`(-1)^{k \cdot p}`, has degree {lean}`k`, and is the unique such extension of {lean}`δ`
+({forward}`TauCeti.SignedSym.eq_liftDerivation`). -/
 noncomputable def liftDerivation : SignedSym G →ₗ[R] SignedSym G :=
   triangularDerivation <|
     lift G (triangularDerivationMap (generator G) (twist G k) δ) fun p q x y hx hy ↦ by
@@ -162,8 +171,8 @@ noncomputable def liftDerivation : SignedSym G →ₗ[R] SignedSym G :=
 theorem liftDerivation_generator (x : V) : liftDerivation δ hδ (generator G x) = δ x := by
   simp [liftDerivation]
 
-/-- **The Koszul-signed Leibniz rule**: for a left factor of degree `p`,
-`d (a * b) = d a * b + (-1) ^ (k * p) • (a * d b)`. -/
+/-- *The Koszul-signed Leibniz rule*: for a left factor of degree {lean}`p`,
+$`d(a \cdot b) = d(a) \cdot b + (-1)^{k p} \cdot (a \cdot d(b))`. -/
 theorem liftDerivation_mul {p : ι} {a : SignedSym G} (ha : a ∈ signedSymPiece G p)
     (b : SignedSym G) :
     liftDerivation δ hδ (a * b) =
@@ -171,8 +180,8 @@ theorem liftDerivation_mul {p : ι} {a : SignedSym G} (ha : a ∈ signedSymPiece
   rw [liftDerivation, triangularDerivation_mul (twist G k) (adjoin_range_generator G)
     (by rintro _ ⟨x, rfl⟩; simp), twist_of_mem k ha, smul_mul_assoc]
 
-/-- **The signed Leibniz rule of an odd derivation**: for Koszul-odd `k` and a left factor of
-degree `p`, `d (a * b) = d a * b + (-1) ^ p • (a * d b)`. -/
+/-- *The signed Leibniz rule of an odd derivation*: for Koszul-odd {lean}`k` and a left factor of
+degree {lean}`p`, $`d(a \cdot b) = d(a) \cdot b + (-1)^{p} \cdot (a \cdot d(b))`. -/
 theorem liftDerivation_mul_of_odd (hk : (-1 : ℤˣ) ^ k = -1) {p : ι} {a : SignedSym G}
     (ha : a ∈ signedSymPiece G p) (b : SignedSym G) :
     liftDerivation δ hδ (a * b) =
@@ -189,7 +198,7 @@ theorem liftDerivation_one : liftDerivation δ hδ 1 = 0 :=
 theorem liftDerivation_algebraMap (r : R) : liftDerivation δ hδ (algebraMap R _ r) = 0 :=
   map_algebraMap_of_leibniz (signedSymPiece G) (liftDerivation_mul hδ) r
 
-/-- The derivation shifts degree by `k`. -/
+/-- The derivation shifts degree by {lean}`k`. -/
 theorem isHomogeneous_liftDerivation :
     LinearMap.IsHomogeneous (liftDerivation δ hδ) (signedSymPiece G) (signedSymPiece G) k := by
   have hcomp : liftDerivation δ hδ ∘ₗ generator G = δ :=
@@ -198,9 +207,9 @@ theorem isHomogeneous_liftDerivation :
     (liftDerivation_mul hδ) (adjoin_range_generator G) G.isInternal.submodule_iSup_eq_top
     (isHomogeneous_signedSymGenerator G) (by rwa [hcomp])
 
-/-- **Uniqueness of derivations**: a linear endomorphism of `A(V)` satisfying the Koszul-signed
-Leibniz rule of degree `k` and agreeing with `δ` on generators is `liftDerivation δ hδ`. No degree
-condition on the endomorphism is needed. -/
+/-- *Uniqueness of derivations*: a linear endomorphism of $`A(V)` satisfying the Koszul-signed
+Leibniz rule of degree {lean}`k` and agreeing with {lean}`δ` on generators is
+{lean}`liftDerivation δ hδ`. No degree condition on the endomorphism is needed. -/
 theorem eq_liftDerivation {d : SignedSym G →ₗ[R] SignedSym G}
     (hleibniz : ∀ {p : ι} {a : SignedSym G}, a ∈ signedSymPiece G p → ∀ b : SignedSym G,
       d (a * b) = d a * b + ((-1 : ℤˣ) ^ (k * p)) • (a * d b))
@@ -211,9 +220,9 @@ theorem eq_liftDerivation {d : SignedSym G →ₗ[R] SignedSym G}
 
 end Lift
 
-/-- **Derivations are free on generators**: a linear map `δ : V → A(V)` of degree `k` extends
-uniquely to a linear endomorphism of `A(V)` satisfying the Koszul-signed Leibniz rule with the
-sign `(-1) ^ (k * p)`. -/
+/-- *Derivations are free on generators*: a linear map $`\delta : V \to A(V)` of degree {lean}`k`
+extends uniquely to a linear endomorphism of $`A(V)` satisfying the Koszul-signed Leibniz rule with
+the sign $`(-1)^{k \cdot p}`. -/
 theorem existsUnique_extension {δ : V →ₗ[R] SignedSym G} {k : ι}
     (hδ : LinearMap.IsHomogeneous δ G.piece (signedSymPiece G) k) :
     ∃! d : SignedSym G →ₗ[R] SignedSym G, d ∘ₗ generator G = δ ∧
@@ -223,10 +232,10 @@ theorem existsUnique_extension {δ : V →ₗ[R] SignedSym G} {k : ι}
     ⟨LinearMap.ext (liftDerivation_generator hδ), liftDerivation_mul hδ⟩,
     fun _ hd => eq_liftDerivation hδ hd.2 fun x => LinearMap.congr_fun hd.1 x⟩
 
-/-- **The square of an odd derivation is determined by generators**: a linear endomorphism of
-`A(V)` of Koszul-odd degree `k` (`(-1 : ℤˣ) ^ k = -1`) satisfying the signed Leibniz rule squares
-to zero if and only if its square vanishes on generators. The square is an unsigned derivation,
-since the two cross terms of the signed Leibniz rule cancel. -/
+/-- *The square of an odd derivation is determined by generators*: a linear endomorphism of $`A(V)`
+of Koszul-odd degree {lean}`k` ($`(-1 : \mathbb{Z}^x)^k = -1`) satisfying the signed Leibniz rule
+squares to zero if and only if its square vanishes on generators. The square is an unsigned
+derivation, since the two cross terms of the signed Leibniz rule cancel. -/
 theorem comp_self_eq_zero_iff {d : SignedSym G →ₗ[R] SignedSym G} {k : ι}
     (hdeg : LinearMap.IsHomogeneous d (signedSymPiece G) (signedSymPiece G) k)
     (hk : (-1 : ℤˣ) ^ k = -1)
@@ -243,9 +252,9 @@ section Int
 
 variable {G : InternalGrading R V ℤ}
 
-/-- **The extension is a differential**: for integer gradings, `liftDerivation δ hδ` of a
-degree-`1` assignment `δ` makes `A(V)` a differential graded algebra if and only if it annihilates
-`δ x` for every `x : V`. -/
+/-- *The extension is a differential*: for integer gradings, {lean}`liftDerivation δ hδ` of a
+degree-$`1` assignment {lean}`δ` makes $`A(V)` a differential graded algebra if and only if it
+annihilates $`\delta x` for every $`x : V`. -/
 theorem isDGAlgebra_liftDerivation_iff {δ : V →ₗ[R] SignedSym G}
     (hδ : LinearMap.IsHomogeneous δ G.piece (signedSymPiece G) 1) :
     IsDGAlgebra (signedSymPiece G) (liftDerivation δ hδ) ↔

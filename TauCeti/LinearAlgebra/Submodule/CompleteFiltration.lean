@@ -11,50 +11,55 @@ public import Mathlib.Algebra.Module.Submodule.Map
 public import Mathlib.Algebra.Module.Submodule.RestrictScalars
 public import Mathlib.Algebra.Ring.GeomSum
 public import Mathlib.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Complete separated filtrations and inverting `1 + T`
+# Complete separated filtrations and inverting $`1 + T`
 
-A descending filtration `F 0 ⊇ F 1 ⊇ ⋯` of a module by submodules is *complete and separated*
-when its intersection is zero and every sequence whose consecutive differences lie deeper and
-deeper in the filtration has a limit, unique by separatedness.  This is the filtered analogue of
-Mathlib's `IsAdicComplete`, for a filtration which need not consist of the powers of an ideal.
-The main examples are products graded by a weight, such as tensor coalgebras completed with
-respect to tensor length.
+A descending filtration $`F 0 \supseteq F 1 \supseteq \cdots` of a module by submodules is _complete
+and separated_ when its intersection is zero and every sequence whose consecutive differences lie
+deeper and deeper in the filtration has a limit, unique by separatedness. This is the filtered
+analogue of Mathlib's {name (scope := "Mathlib.RingTheory.AdicCompletion.Basic")}`IsAdicComplete`,
+for a filtration which need not consist of the powers of an ideal. The main examples are products
+graded by a weight, such as tensor coalgebras completed with respect to tensor length.
 
-On such a module, with `F 0` everything, an endomorphism `T` which raises the filtration,
-`T (F n) ⊆ F (n + 1)`, has `1 + T` invertible: the geometric series `∑ₖ (-T)ᵏ y` converges.
-This is the convergent counterpart of the pointwise-finite case
-`Module.End.isUnit_one_add_of_forall_exists_pow_apply_eq_zero`, and it is the input to the
-perturbation lemma for complete filtered contractions, where the series need not be finite.
+On such a module, with $`F 0` everything, an endomorphism $`T` which raises the filtration,
+$`T (F n) \subseteq F (n + 1)`, has $`1 + T` invertible: the geometric series $`\sum_k (-T)^k y`
+converges. This is the convergent counterpart of the pointwise-finite case
+{name (scope := "TauCeti.LinearAlgebra.End.LocallyNilpotent")}`Module.End.isUnit_one_add_of_forall_exists_pow_apply_eq_zero`,
+and it is the input to the perturbation lemma for complete filtered contractions, where the series
+need not be finite.
 
 ## Main definitions
 
-* `TauCeti.IsCompleteFiltration`: a complete separated descending filtration by submodules.
+* {forward}`TauCeti.IsCompleteFiltration`: a complete separated descending filtration by submodules.
 
 ## Main results
 
-* `Module.End.mem_of_one_add_apply_mem`: if `T` raises a decreasing filtration with `F 0 = ⊤`,
-  then `(1 + T) u ∈ F k` forces `u ∈ F k`.
-* `TauCeti.IsCompleteFiltration.isUnit_one_add`: `1 + T` is a unit when `T` raises a complete
-  separated filtration with `F 0 = ⊤`.
-* `Module.End.ringInverse_one_add_apply_sub_sum_mem`: when `1 + T` is invertible, its inverse
-  is the limit of the partial geometric sums, with an explicit rate of convergence.
-* `Module.End.ringInverse_one_add_apply_mem`: the inverse preserves the filtration.
-* `TauCeti.IsCompleteFiltration.comp_sub_right`: delaying a complete filtration by `d` steps,
-  `n ↦ F (n - d)`, keeps it complete and separated.
-* `TauCeti.IsCompleteFiltration.surjOn`: a map sending a complete filtration into a separated one
-  compatibly, and surjective on the associated graded modules, maps `F 0` onto `G 0`.
-* `TauCeti.IsCompleteFiltration.of_eq_bot`: a decreasing filtration reaching `⊥` is complete and
-  separated.
-* `TauCeti.IsCompleteFiltration.pi`: a product of complete separated filtrations, filtered
+* {forward}`Module.End.mem_of_one_add_apply_mem`: if $`T` raises a decreasing filtration with
+  $`F 0 = \top`, then $`(1 + T) u \in F k` forces $`u \in F k`.
+* {forward}`TauCeti.IsCompleteFiltration.isUnit_one_add`: $`1 + T` is a unit when $`T` raises a
+  complete separated filtration with $`F 0 = \top`.
+* {forward}`Module.End.ringInverse_one_add_apply_sub_sum_mem`: when $`1 + T` is invertible, its
+  inverse is the limit of the partial geometric sums, with an explicit rate of convergence.
+* {forward}`Module.End.ringInverse_one_add_apply_mem`: the inverse preserves the filtration.
+* {forward}`TauCeti.IsCompleteFiltration.comp_sub_right`: delaying a complete filtration by $`d`
+  steps, $`n \mapsto F (n - d)`, keeps it complete and separated.
+* {forward}`TauCeti.IsCompleteFiltration.surjOn`: a map sending a complete filtration into a
+  separated one compatibly, and surjective on the associated graded modules, maps $`F 0` onto
+  $`G 0`.
+* {forward}`TauCeti.IsCompleteFiltration.of_eq_bot`: a decreasing filtration reaching $`\bot` is
+  complete and separated.
+* {forward}`TauCeti.IsCompleteFiltration.pi`: a product of complete separated filtrations, filtered
   coordinatewise, is complete and separated.
-* `TauCeti.IsCompleteFiltration.comap`: the preimage of a complete filtration under an injection
-  whose range contains `F 0` is complete.
-* `TauCeti.IsCompleteFiltration.restrictScalars`: a complete filtration by submodules over a ring
-  stays complete when they are read as submodules over a ring of scalars below it.
-* `TauCeti.isCompleteFiltration_pi`: the filtration of a product `∀ i, E i` by vanishing of the
-  coordinates of weight below `n` is complete and separated.
+* {forward}`TauCeti.IsCompleteFiltration.comap`: the preimage of a complete filtration under an
+  injection whose range contains $`F 0` is complete.
+* {forward}`TauCeti.IsCompleteFiltration.restrictScalars`: a complete filtration by submodules over
+  a ring stays complete when they are read as submodules over a ring of scalars below it.
+* {forward}`TauCeti.isCompleteFiltration_pi`: the filtration of a product $`\prod_i E(i)` by
+  vanishing of the coordinates of weight below $`n` is complete and separated.
 
 ## References
 
@@ -71,7 +76,8 @@ namespace Module.End
 variable [Semiring R] [AddCommMonoid M] [Module R M] {F : ℕ → Submodule R M}
   {T : Module.End R M}
 
-/-- A map raising a filtration by one step raises it by `k` steps after `k` iterations. -/
+/-- A map raising a filtration by one step raises it by {lean}`k` steps after {lean}`k` iterations.
+-/
 theorem pow_apply_mem_of_map_le (hT : ∀ n, (F n).map T ≤ F (n + 1)) {m : ℕ} {y : M}
     (hy : y ∈ F m) (k : ℕ) : (T ^ k) y ∈ F (m + k) := by
   induction k with
@@ -80,14 +86,17 @@ theorem pow_apply_mem_of_map_le (hT : ∀ n, (F n).map T ≤ F (n + 1)) {m : ℕ
     rw [pow_succ', mul_apply_eq_comp, ← add_assoc]
     exact hT _ ⟨_, ih, rfl⟩
 
-/-- If a family of submodules starts at the whole semimodule and vanishes at order `r`,
-any endomorphism raising its order by one has zero `r`-th power. The family need not
+/-- If a family of submodules starts at the whole semimodule and vanishes at order {lean}`r`,
+any endomorphism raising its order by one has zero {lean}`r`-th power. The family need not
 be decreasing, and the coefficient semiring need not admit subtraction.
 
-Adapted from `Mei/LinearAlgebra/ModuleFiltration/FiniteLength.lean` by Kimi K3 and Codex
-(copyright 2026 Mei contributors, Apache 2.0), at commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f`.
-Source: https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/LinearAlgebra/ModuleFiltration/FiniteLength.lean
+Adapted from [Mei/LinearAlgebra/ModuleFiltration/FiniteLength.lean][FiniteLength] by Kimi K3 and
+Codex (copyright 2026 Mei contributors, Apache 2.0), at commit
+[7f1e4c7714fb020473694755ad8748c8f15d0e7f][Mei-7f1e4c7]. Source:
+https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/LinearAlgebra/ModuleFiltration/FiniteLength.lean
+
+[FiniteLength]: https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/LinearAlgebra/ModuleFiltration/FiniteLength.lean
+[Mei-7f1e4c7]: https://github.com/yuma-mizuno-lean/Mei/tree/7f1e4c7714fb020473694755ad8748c8f15d0e7f
 -/
 theorem pow_eq_zero_of_map_le (hT : ∀ n, (F n).map T ≤ F (n + 1))
     (hzero : F 0 = ⊤) {r : ℕ} (hr : F r = ⊥) : T ^ r = 0 := by
@@ -100,10 +109,10 @@ variable [Ring R] [AddCommGroup M] [Module R M]
 
 namespace TauCeti
 
-/-- A descending filtration `F 0 ⊇ F 1 ⊇ ⋯` of a module by submodules is **complete and
-separated** when only `0` lies in every `F n`, and every sequence `x` with
-`x (n + 1) - x n ∈ F n` for all `n` has a limit `L`, meaning `L - x n ∈ F n` for all `n`.
-Equivalently, the module maps isomorphically onto the inverse limit of the quotients `M ⧸ F n`. -/
+/-- A descending filtration $`F 0 \supseteq F 1 \supseteq \cdots` of a module by submodules is
+*complete and separated* when only $`0` lies in every $`F n`, and every sequence $`x` with
+$`x (n + 1) - x n \in F n` for all $`n` has a limit $`L`, meaning $`L - x n \in F n` for all $`n`.
+Equivalently, the module maps isomorphically onto the inverse limit of the quotients $`M / F n`. -/
 structure IsCompleteFiltration (F : ℕ → Submodule R M) : Prop where
   /-- The filtration is decreasing. -/
   antitone : Antitone F
@@ -118,7 +127,7 @@ namespace IsCompleteFiltration
 variable {F : ℕ → Submodule R M} (hF : IsCompleteFiltration F)
 include hF
 
-/-- **Tails of a complete filtration are complete.** Dropping the first `d` terms of a complete
+/-- *Tails of a complete filtration are complete.* Dropping the first {lean}`d` terms of a complete
 separated filtration gives a complete separated filtration. -/
 theorem comp_add_right (d : ℕ) : IsCompleteFiltration fun n ↦ F (n + d) where
   antitone _ _ h := hF.antitone (Nat.add_le_add_right h d)
@@ -133,8 +142,8 @@ theorem comp_add_right (d : ℕ) : IsCompleteFiltration fun n ↦ F (n + d) wher
       · simpa [Nat.sub_add_comm hn, Nat.sub_add_cancel hn] using hx (n - d)
     exact ⟨L, fun n ↦ by simpa using hL (n + d)⟩
 
-/-- **Delaying a complete filtration.** Repeating the first term of a complete separated
-filtration `d` more times, `n ↦ F (n - d)`, gives a complete separated filtration. -/
+/-- *Delaying a complete filtration.* Repeating the first term of a complete separated
+filtration {lean}`d` more times, $`n \mapsto F (n - d)`, gives a complete separated filtration. -/
 theorem comp_sub_right (d : ℕ) : IsCompleteFiltration fun n ↦ F (n - d) where
   antitone _ _ h := hF.antitone (Nat.sub_le_sub_right h d)
   eq_zero_of_forall_mem x hx := hF.eq_zero_of_forall_mem x fun n ↦ by simpa using hx (n + d)
@@ -157,11 +166,13 @@ theorem comp_sub_right (d : ℕ) : IsCompleteFiltration fun n ↦ F (n - d) wher
     · obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' hn
       simpa using hL m
 
-/-- **Successive approximation.** Let `f` map a complete filtration `F` into a separated
-filtration `G`, with `f (F n) ⊆ G n`. If `f` is surjective on the associated graded modules, in
-the sense that every element of `G n` is the image of an element of `F n` up to an element of
-`G (n + 1)`, then `f` maps `F 0` onto `G 0`. This is the analogue, for filtrations which need not
-come from the powers of an ideal, of Mathlib's `surjective_of_mkQ_comp_surjective`. -/
+/-- *Successive approximation.* Let {lean}`f` map a complete filtration {lean}`F` into a separated
+filtration {lean}`G`, with $`f (F n) \subseteq G n`. If {lean}`f` is surjective on the associated
+graded modules, in the sense that every element of $`G n` is the image of an element of $`F n` up to
+an element of $`G(n + 1)`, then {lean}`f` maps {lean}`F 0` onto {lean}`G 0`. This is the analogue,
+for filtrations which need not come from the powers of an ideal, of Mathlib's
+{name (scope := "Mathlib.RingTheory.AdicCompletion.Functoriality")}`AdicCompletion.surjective_of_mkQ_comp_surjective`.
+-/
 theorem surjOn {N : Type*} [AddCommGroup N] [Module R N] {G : ℕ → Submodule R N}
     (hG : ∀ y, (∀ n, y ∈ G n) → y = 0) (f : M →ₗ[R] N) (hf : ∀ n, (F n).map f ≤ G n)
     (h : ∀ n, ∀ z ∈ G n, ∃ x ∈ F n, z - f x ∈ G (n + 1)) :
@@ -183,10 +194,10 @@ theorem surjOn {N : Type*} [AddCommGroup N] [Module R N] {G : ℕ → Submodule 
 
 end IsCompleteFiltration
 
-/-- **Pulling back a complete filtration along an injection.** If `ι : M →ₗ[R] N` is injective,
-`F` is a complete separated filtration of `N`, and `F 0` lies in the range of `ι`, then the
-preimages `ι⁻¹(F n)` form a complete separated filtration of `M`: a submodule of `N` containing
-`F 0` inherits the completeness of `F`. -/
+/-- *Pulling back a complete filtration along an injection.* If {lean}`ι : M →ₗ[R] N` is injective,
+{lean}`F` is a complete separated filtration of {lean}`N`, and {lean}`F 0` lies in the range of
+{lean}`ι`, then the preimages $`\iota^{-1}(F n)` form a complete separated filtration of {lean}`M`:
+a submodule of {lean}`N` containing {lean}`F 0` inherits the completeness of {lean}`F`. -/
 theorem IsCompleteFiltration.comap {N : Type*} [AddCommGroup N] [Module R N]
     {F : ℕ → Submodule R N} (hF : IsCompleteFiltration F) (ι : M →ₗ[R] N)
     (hι : Function.Injective ι) (h₀ : F 0 ≤ LinearMap.range ι) :
@@ -202,19 +213,19 @@ theorem IsCompleteFiltration.comap {N : Type*} [AddCommGroup N] [Module R N]
     rw [map_sub, map_add, hu, sub_add_cancel]
     exact hL n
 
-/-- **Complete filtrations pull back along linear equivalences.** If `F` is a complete separated
-filtration of `M` and `e : N ≃ₗ[R] M`, the preimages of the `F n` form a complete separated
-filtration of `N`. -/
+/-- *Complete filtrations pull back along linear equivalences.* If {lean}`F` is a complete separated
+filtration of {lean}`M` and {lean}`e : N ≃ₗ[R] M`, the preimages of the $`F n` form a complete
+separated filtration of {lean}`N`. -/
 theorem IsCompleteFiltration.comap_linearEquiv {F : ℕ → Submodule R M}
     (hF : IsCompleteFiltration F) {N : Type*} [AddCommGroup N] [Module R N] (e : N ≃ₗ[R] M) :
     IsCompleteFiltration fun n ↦ (F n).comap (e : N →ₗ[R] M) :=
   hF.comap (e : N →ₗ[R] M) e.injective (by simp)
 
 variable (R) in
-/-- **Restricting scalars.** A complete separated filtration of an `S`-module by `S`-submodules,
-read as a filtration by `R`-submodules through a scalar tower `R → S → M`, is complete and
-separated. For instance, a complete separated filtration of an `R`-algebra by ideals is one by
-`R`-submodules. -/
+/-- *Restricting scalars.* A complete separated filtration of an {lean}`S`-module by
+{lean}`S`-submodules, read as a filtration by {lean}`R`-submodules through a scalar tower
+$`R \to S \to M`, is complete and separated. For instance, a complete separated filtration of an
+{lean}`R`-algebra by ideals is one by {lean}`R`-submodules. -/
 theorem IsCompleteFiltration.restrictScalars {S : Type*} [Ring S] [Module S M] [SMul R S]
     [IsScalarTower R S M] {F : ℕ → Submodule S M} (hF : IsCompleteFiltration F) :
     IsCompleteFiltration fun n ↦ (F n).restrictScalars R where
@@ -228,8 +239,8 @@ namespace Module.End
 
 variable {F : ℕ → Submodule R M} {T : Module.End R M}
 
-/-- If `T` raises a decreasing filtration with `F 0 = ⊤`, then `(1 + T) u ∈ F k` forces
-`u ∈ F k`.  No completeness is needed. -/
+/-- If {lean}`T` raises a decreasing filtration with {lean}`F 0 = ⊤`, then {lean}`(1 + T) u ∈ F k`
+forces {lean}`u ∈ F k`. No completeness is needed. -/
 theorem mem_of_one_add_apply_mem (hanti : Antitone F) (hF0 : F 0 = ⊤)
     (hT : ∀ n, (F n).map T ≤ F (n + 1)) {u : M} {k : ℕ} (hu : (1 + T) u ∈ F k) : u ∈ F k := by
   induction k with
@@ -238,11 +249,11 @@ theorem mem_of_one_add_apply_mem (hanti : Antitone F) (hF0 : F 0 = ⊤)
     have huk : u ∈ F k := ih (hanti (Nat.le_succ k) hu)
     simpa using sub_mem hu (hT k ⟨u, huk, rfl⟩)
 
-/-- **The inverse of `1 + T` is the sum of the geometric series.**  If `T` raises a decreasing
-filtration with `F 0 = ⊤` and `1 + T` is invertible, then on `y ∈ F m` the inverse of `1 + T`
-differs from the partial sum `∑_{k < n} (-T)ᵏ y` by an element of `F (m + n)`.  No completeness is
-needed once invertibility is known; on a complete filtration it is supplied by
-`TauCeti.IsCompleteFiltration.isUnit_one_add`. -/
+/-- *The inverse of $`1 + T` is the sum of the geometric series.* If {lean}`T` raises a decreasing
+filtration with {lean}`F 0 = ⊤` and $`1 + T` is invertible, then on {lean}`y ∈ F m` the inverse of
+$`1 + T` differs from the partial sum $`\sum_{k < n} (-T)^k y` by an element of {lean}`F (m + n)`.
+No completeness is needed once invertibility is known; on a complete filtration it is supplied by
+{forward}`TauCeti.IsCompleteFiltration.isUnit_one_add`. -/
 theorem ringInverse_one_add_apply_sub_sum_mem (hanti : Antitone F) (hF0 : F 0 = ⊤)
     (hT : ∀ n, (F n).map T ≤ F (n + 1)) (hu : IsUnit (1 + T)) {m : ℕ} {y : M} (hy : y ∈ F m)
     (n : ℕ) : Ring.inverse (1 + T) y - ∑ k ∈ Finset.range n, ((-T) ^ k) y ∈ F (m + n) := by
@@ -255,8 +266,8 @@ theorem ringInverse_one_add_apply_sub_sum_mem (hanti : Antitone F) (hF0 : F 0 = 
   rw [map_sub, hinv, hgeom, sub_sub_cancel]
   exact pow_apply_mem_of_map_le (by simpa using hT) hy n
 
-/-- If `T` raises a decreasing filtration with `F 0 = ⊤`, then the inverse of `1 + T` preserves
-the filtration.  When `1 + T` is not invertible, `Ring.inverse (1 + T) = 0`. -/
+/-- If {lean}`T` raises a decreasing filtration with {lean}`F 0 = ⊤`, then the inverse of $`1 + T`
+preserves the filtration. When $`1 + T` is not invertible, {lean}`Ring.inverse (1 + T) = 0`. -/
 theorem ringInverse_one_add_apply_mem (hanti : Antitone F) (hF0 : F 0 = ⊤)
     (hT : ∀ n, (F n).map T ≤ F (n + 1)) {m : ℕ} {y : M} (hy : y ∈ F m) :
     Ring.inverse (1 + T) y ∈ F m := by
@@ -272,9 +283,9 @@ variable {F : ℕ → Submodule R M} (hF : IsCompleteFiltration F) (hF0 : F 0 = 
   {T : Module.End R M} (hT : ∀ n, (F n).map T ≤ F (n + 1))
 include hF hF0 hT
 
-/-- **Inverting `1 + T` on a complete filtered module.**  If `T` raises a complete separated
-filtration with `F 0 = ⊤`, then `1 + T` is invertible, its inverse being the convergent geometric
-series `∑ₖ (-T)ᵏ` (`Module.End.ringInverse_one_add_apply_sub_sum_mem`). -/
+/-- *Inverting $`1 + T` on a complete filtered module.* If {lean}`T` raises a complete separated
+filtration with {lean}`F 0 = ⊤`, then $`1 + T` is invertible, its inverse being the convergent
+geometric series $`\sum_k (-T)^k` ({name}`Module.End.ringInverse_one_add_apply_sub_sum_mem`). -/
 theorem isUnit_one_add : IsUnit (1 + T) := by
   rw [Module.End.isUnit_iff]
   refine ⟨(injective_iff_map_eq_zero (1 + T)).2 fun u hu ↦ ?_, fun y ↦ ?_⟩
@@ -295,9 +306,9 @@ end TauCeti.IsCompleteFiltration
 
 namespace TauCeti
 
-/-- **Filtrations reaching zero are complete.** A decreasing filtration with `F N = ⊥` for some
-`N` is complete and separated: a sequence with `x (n + 1) - x n ∈ F n` is constant from step `N`
-on, and its value there is a limit. -/
+/-- *Filtrations reaching zero are complete.* A decreasing filtration with {lean}`F N = ⊥` for some
+{lean}`N` is complete and separated: a sequence with $`x (n + 1) - x n \in F n` is constant from
+step {lean}`N` on, and its value there is a limit. -/
 theorem IsCompleteFiltration.of_eq_bot {F : ℕ → Submodule R M} (hF : Antitone F) {N : ℕ}
     (hN : F N = ⊥) : IsCompleteFiltration F where
   antitone := hF
@@ -316,9 +327,9 @@ theorem IsCompleteFiltration.of_eq_bot {F : ℕ → Submodule R M} (hF : Antiton
       rw [hN, Submodule.mem_bot, sub_eq_zero] at h
       simp [h]
 
-/-- **Products of complete filtrations are complete.** If each `E i` carries a complete separated
-filtration `F i`, then the product `∀ i, E i` filtered coordinatewise, by `∏ i, F i n`, is
-complete and separated. -/
+/-- *Products of complete filtrations are complete.* If each $`E i` carries a complete separated
+filtration $`F i`, then the product {lean}`∀ i, E i` filtered coordinatewise, by $`\prod_i F i n`,
+is complete and separated. -/
 theorem IsCompleteFiltration.pi {ι : Type*} {E : ι → Type*} [∀ i, AddCommGroup (E i)]
     [∀ i, Module R (E i)] {F : ∀ i, ℕ → Submodule R (E i)}
     (hF : ∀ i, IsCompleteFiltration (F i)) :
@@ -332,10 +343,11 @@ theorem IsCompleteFiltration.pi {ι : Type*} {E : ι → Type*} [∀ i, AddCommG
       (hF i).exists_limit (fun n ↦ x n i) fun n ↦ Submodule.mem_pi.1 (hx n) i trivial
     exact ⟨L, fun n ↦ Submodule.mem_pi.2 fun i _ ↦ hL i n⟩
 
-/-- **Weight filtrations of products are complete.**  Let `w` assign a weight to each factor of
-the product `∀ i, E i`.  The filtration whose `n`-th term consists of the families vanishing in
-every coordinate of weight below `n` is complete and separated: it is the product of the
-coordinate filtrations `n ↦ if w i < n then ⊥ else ⊤`, each of which reaches `⊥`. -/
+/-- *Weight filtrations of products are complete.* Let {lean}`w` assign a weight to each factor of
+the product {lean}`∀ i, E i`. The filtration whose $`n`-th term consists of the families vanishing
+in every coordinate of weight below $`n` is complete and separated: it is the product of the
+coordinate filtrations $`n \mapsto \text{if } w i < n \text{ then } \bot \text{ else } \top`, each
+of which reaches $`\bot`. -/
 theorem isCompleteFiltration_pi {ι : Type*} {E : ι → Type*} [∀ i, AddCommGroup (E i)]
     [∀ i, Module R (E i)] (w : ι → ℕ) (F : ℕ → Submodule R (∀ i, E i))
     (hF : ∀ n x, x ∈ F n ↔ ∀ i, w i < n → x i = 0) : IsCompleteFiltration F := by

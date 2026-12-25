@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Ideal.Operations
 import TauCeti.LinearAlgebra.Trace.Basic
 import TauCeti.RingTheory.Ideal.Operations
 
+set_option doc.verso true
+
 /-!
 # Traces with values in an ideal
 
@@ -17,9 +19,12 @@ An endomorphism with image in the product of an ideal and its module has trace i
 ideal. In particular, this test can be applied on an invariant submodule, using its own
 ideal multiple rather than the intersection with the ambient ideal multiple.
 
-This is the trace test used by `New.Average.largeWeightTrace_mem` in
-`New/UpperBound/ElementaryDivisors/InvariantAverage.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead1`.
+This is the trace test used by the external project's lemma on large-weight traces in
+[New/UpperBound/ElementaryDivisors/InvariantAverage.lean][InvariantAverage] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1].
+
+[InvariantAverage]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/InvariantAverage.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -28,7 +33,7 @@ namespace LinearMap
 
 open Module
 
-/-- If the image of an endomorphism is in `I • ⊤`, then its trace is in `I`.
+/-- If the image of an endomorphism is in $`I \cdot \top`, then its trace is in {lean}`I`.
 On a module without a finite basis the trace is zero. -/
 theorem trace_mem_of_range_le_smul_top {R M : Type*} [CommSemiring R]
     [AddCommMonoid M] [Module R M] (f : Module.End R M) (I : Ideal R)

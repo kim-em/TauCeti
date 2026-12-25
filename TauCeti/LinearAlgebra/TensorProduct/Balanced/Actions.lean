@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Grading.Basic
 
+set_option doc.verso true
+
 /-!
 # Outer actions on balanced tensor products
 
@@ -20,7 +22,7 @@ ring acting on both factors can give two different actions on the quotient.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 6.1.
+* B. Keller, _Deriving DG categories_, Section 6.1.
 -/
 
 public section

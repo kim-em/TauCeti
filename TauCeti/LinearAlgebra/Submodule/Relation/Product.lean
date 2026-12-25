@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.Submodule.Relation.Chains
 
+set_option doc.verso true
+
 /-!
 # Binary direct sums of linear relations
 

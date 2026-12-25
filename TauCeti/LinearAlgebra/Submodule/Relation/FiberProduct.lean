@@ -9,14 +9,17 @@ public import Mathlib.Algebra.Module.Submodule.EqLocus
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import TauCeti.LinearAlgebra.Submodule.Relation.Basic
 
+set_option doc.verso true
+
 /-!
 # Matching spaces and excess of linear relations
 
-For relations `L ⊆ M × N` and `K ⊆ N × P`, `L.relCompFiberProduct K` consists of pairs
-of relation vectors with equal middle coordinates. The endpoint projection onto `L.relComp K`
-is surjective. Its kernel is canonically the **excess**
-`{n | (0, n) ∈ L ∧ (n, 0) ∈ K}`. Thus dividing the matching space by the embedded excess
-identifies it with the composite, even when the projection is not injective.
+For relations $`L \subseteq M \times N` and $`K \subseteq N \times P`,
+$`\operatorname{relCompFiberProduct}(L, K)` consists of pairs of relation vectors with equal middle
+coordinates. The endpoint projection onto {name}`Submodule.relComp` of $`L` and $`K` is surjective.
+Its kernel is canonically the *excess* $`\{n \mid (0, n) \in L \land (n, 0) \in K\}`. Thus dividing
+the matching space by the embedded excess identifies it with the composite, even when the projection
+is not injective.
 
 This is the linear algebra of clean composition of correspondences: matching tangent vectors
 are quotiented by the vectors invisible to both outer projections. No symplectic structure is
@@ -24,7 +27,7 @@ needed for the quotient construction.
 
 ## References
 
-* A. Weinstein, *Symplectic categories*, Portugaliae Mathematica 67 (2010), 261–278.
+* A. Weinstein, _Symplectic categories_, Portugaliae Mathematica 67 (2010), 261–278.
 -/
 
 public section
@@ -112,7 +115,7 @@ def relCompExcessInclusion (L : Submodule R (M × N)) (K : Submodule R (N × P))
   map_add' _ _ := by ext <;> simp
   map_smul' _ _ := by ext <;> simp
 
-/-- An embedded excess vector is the matching pair `((0, n), (n, 0))`. -/
+/-- An embedded excess vector is the matching pair $`((0, n), (n, 0))`. -/
 @[simp]
 theorem relCompExcessInclusion_apply (L : Submodule R (M × N)) (K : Submodule R (N × P))
     (n : L.relCompExcess K) :

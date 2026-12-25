@@ -10,68 +10,79 @@ public import Mathlib.LinearAlgebra.Transvection.Basic
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Isometry
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Orthogonal.Basis
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Witt's extension and cancellation theorems for signed hermitian spaces
 
-Let `K` be a field with an involution `σ` that is not the identity (for instance a separable
-quadratic extension `E/F` with its Galois conjugation), and let `(V, h)` be an `ε`-hermitian
-space over `K`, `ε = ±1`, nondegenerate but of any dimension. This file proves Witt's theorems for
-`(V, h)`, in every characteristic and for both signs:
+Let $`K` be a field with an involution $`\sigma` that is not the identity (for instance a separable
+quadratic extension $`E/F` with its Galois conjugation), and let $`(V, h)` be an
+$`\varepsilon`-hermitian space over $`K`, $`\varepsilon = \pm1`, nondegenerate but of any dimension.
+This file proves Witt's theorems for $`(V, h)`, in every characteristic and for both signs:
 
-* **extension**: an injective isometry from a finite-dimensional subspace of `V` into `V`, the
-  subspace nondegenerate or not, extends to an element of the unitary group `U(V)`, the isometry
-  group of `h`; for a linearly independent family, the extension can even be chosen as a product
-  of quasi-reflections (`exists_mem_quasiReflectionSubgroup_apply_eq`);
-* **cancellation**: if `U ⊥ V ≅ U ⊥ V'` with `U` finite-dimensional, then `V ≅ V'`.
+* *extension*: an injective isometry from a finite-dimensional subspace of $`V` into $`V`, the
+  subspace nondegenerate or not, extends to an element of the unitary group $`U(V)`, the isometry
+  group of $`h`; for a linearly independent family, the extension can even be chosen as a product of
+  quasi-reflections
+  ({forward (full := TauCeti.SignedHermitianSpace.exists_mem_quasiReflectionSubgroup_apply_eq)}`exists_mem_quasiReflectionSubgroup_apply_eq`);
+* *cancellation*: if $`U \bot V \cong U \bot V'` with $`U` finite-dimensional, then $`V \cong V'`.
 
-For a unit `s` with `s + ε σ s = h v v`, the **quasi-reflection** along `v` is
-`x ↦ x - s⁻¹ h v x • v`, a dilatransvection in Mathlib's sense (`LinearEquiv.dilatransvection`).
-It is an isometry of `h` fixing the hyperplane orthogonal to `v`; for
-`h v v ≠ 0` these are the unitary reflections `x ↦ x + (λ - 1) h(v, v)⁻¹ h(v, x) v`, `λ σ λ = 1`,
-and for isotropic `v` the unitary transvections. Every `c` with `σ c = ε c`, in particular every
-`h v v`, has this form `s + ε σ s` because `σ` is not the identity
-(`TauCeti.exists_units_add_smul_eq`); this is where the hypothesis on `σ` enters, and it replaces
-the assumption `char K ≠ 2` of the orthogonal case.
+For a unit $`s` with $`s + \varepsilon \sigma s = h v v`, the *quasi-reflection* along $`v` is
+$`x \mapsto x - s^{-1} h v x \cdot v`, a dilatransvection in Mathlib's sense
+({name}`LinearEquiv.dilatransvection`). It is an isometry of $`h` fixing the hyperplane orthogonal
+to $`v`; for $`h v v \ne 0` these are the unitary reflections
+$`x \mapsto x + (\lambda - 1) h(v, v)^{-1} h(v, x) v`, $`\lambda \sigma(\lambda) = 1`, and for
+isotropic $`v` the unitary transvections. Every $`c` with $`\sigma c = \varepsilon c`, in particular
+every $`h(v, v)`, has this form $`s + \varepsilon \sigma s` because $`\sigma` is not the identity
+({forward}`TauCeti.exists_units_add_smul_eq`); this is where the hypothesis on $`\sigma` enters, and
+it replaces the assumption $`\operatorname{char} K \ne 2` of the orthogonal case.
 
-The proof of extension moves the vectors of a basis one at a time, by at most two
-quasi-reflections each, fixing the vectors already moved (Scharlau, Chapter 7, for
-trace-valued forms; every hermitian form over a field with a nontrivial involution is
-trace-valued). Cancellation follows: an isometry `U ⊥ V ≅ U ⊥ V'` is corrected by an element of
-`U(U ⊥ V')` to one fixing `U` pointwise, which then carries `V = Uᗮ` onto `V' = Uᗮ`.
+The proof of extension moves the vectors of a basis one at a time, by at most two quasi-reflections
+each, fixing the vectors already moved (Scharlau, Chapter 7, for trace-valued forms; every hermitian
+form over a field with a nontrivial involution is trace-valued). Cancellation follows: an isometry
+$`U \bot V \cong U \bot V'` is corrected by an element of $`U(U \bot V')` to one fixing $`U`
+pointwise, which then carries $`V = U^\perp` onto $`V' = U^\perp`.
 
 ## Main definitions
 
-* `TauCeti.SignedHermitianSpace.quasiReflection H v s hs`: the quasi-reflection along `v`.
-* `TauCeti.SignedHermitianSpace.quasiReflectionSubgroup H`: the subgroup of `V ≃ₗ[K] V` generated
-  by the quasi-reflections, contained in the unitary group
-  (`TauCeti.SignedHermitianSpace.quasiReflectionSubgroup_le_iff`).
+* {forward}`TauCeti.SignedHermitianSpace.quasiReflection` applied to $`H`, $`v`, $`s` and $`hs`: the
+  quasi-reflection along $`v`.
+* {forward}`TauCeti.SignedHermitianSpace.quasiReflectionSubgroup` of $`H`: the subgroup of
+  the $`K`-linear automorphisms of $`V` generated by the quasi-reflections, contained in the
+  unitary group
+  ({forward}`TauCeti.SignedHermitianSpace.quasiReflectionSubgroup_le_iff`).
 
 ## Main statements
 
-* `TauCeti.SignedHermitianSpace.exists_mem_quasiReflectionSubgroup_apply_eq`: Witt's theorem for
-  families: linearly independent families with the same Gram matrix differ by a product of
-  quasi-reflections.
-* `TauCeti.SignedHermitianSpace.exists_mem_isometryGroup_extend`: **Witt's extension theorem**.
-* `TauCeti.SignedHermitianSpace.quasiReflectionSubgroup_eq_isometryGroup`: in finite dimension,
-  the quasi-reflections generate the unitary group.
-* `TauCeti.SignedHermitianSpace.equivalent_of_equivalent_prod`,
-  `TauCeti.SignedHermitianSpace.equivalent_prod_left_iff`: **Witt's cancellation theorem**.
-* `TauCeti.exists_units_add_smul_eq`: every `c` with `σ c = ε c` is `s + ε σ s` for a unit `s`.
+* {forward}`TauCeti.SignedHermitianSpace.exists_mem_quasiReflectionSubgroup_apply_eq`: Witt's
+  theorem for families: linearly independent families with the same Gram matrix differ by a product
+  of quasi-reflections.
+* {forward}`TauCeti.SignedHermitianSpace.exists_mem_isometryGroup_extend`: *Witt's extension
+  theorem*.
+* {forward}`TauCeti.SignedHermitianSpace.quasiReflectionSubgroup_eq_isometryGroup`: in finite
+  dimension, the quasi-reflections generate the unitary group.
+* {forward}`TauCeti.SignedHermitianSpace.equivalent_of_equivalent_prod`,
+  {forward}`TauCeti.SignedHermitianSpace.equivalent_prod_left_iff`: *Witt's cancellation theorem*.
+* {forward}`TauCeti.exists_units_add_smul_eq`: every $`c` with $`\sigma c = \varepsilon c` is
+  $`s + \varepsilon \sigma s` for a unit $`s`.
 
 ## Attribution
 
 The quasi-reflections and the column-by-column proof of extension are adapted from grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/Adelic/Witt/WittTheorem.lean`: `New.quasiReflection`, `New.exists_units_add_star_eq`,
-`New.exists_quasiReflection_mulVec_eq`, `New.witt_of_quasiReflection_mem` and `New.witt`, where
-they are stated for an invertible hermitian matrix over a field with a nontrivial `StarRing`
-involution. Here they are restated for signed hermitian spaces of either sign with an explicit
-involution, and cancellation is new.
+[src/Lib/Adelic/Witt/WittTheorem.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Adelic/Witt/WittTheorem.lean):
+the source's quasi-reflection definition, the source's lemma writing a star-fixed element as
+$`s + s^*` with $`s` a unit, the source's lemma moving one vector by a quasi-reflection, the
+source's Witt theorem for groups containing the quasi-reflections and the source's Witt theorem,
+where they are stated for an invertible hermitian matrix over a field with a nontrivial
+{name}`StarRing` involution. Here they are restated for signed hermitian spaces of either sign with
+an explicit involution, and cancellation is new.
 
 ## References
 
-* W. Scharlau, *Quadratic and Hermitian Forms*, Grundlehren der mathematischen Wissenschaften
+* W. Scharlau, _Quadratic and Hermitian Forms_, Grundlehren der mathematischen Wissenschaften
   270, Springer (1985), Chapter 7.
 -/
 
@@ -83,8 +94,8 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] {σ : K →+* K} {ε : ℤˣ}
 
-/-- **Every `σ`-hermitian scalar is a trace.** Over a field whose involution `σ` is not the
-identity, every `c` with `σ c = c` is `s + σ s` for a unit `s`. -/
+/-- *Every {lean}`σ`-hermitian scalar is a trace.* Over a field whose involution {lean}`σ` is not
+the identity, every {lean}`c` with {lean}`σ c = c` is $`s + \sigma s` for a unit $`s`. -/
 theorem exists_units_add_eq [RingHomInvPair σ σ] (hσ : ∃ z, σ z ≠ z) {c : K} (hc : σ c = c) :
     ∃ s : Kˣ, (s : K) + σ s = c := by
   -- Take `s = z (c - σ z) / (z - σ z)`.
@@ -101,9 +112,9 @@ theorem exists_units_add_eq [RingHomInvPair σ σ] (hσ : ∃ z, σ z ≠ z) {c 
   field_simp
   ring
 
-/-- **Every `ε`-hermitian scalar is an `ε`-trace.** Over a field whose involution `σ` is not the
-identity, every `c` with `σ c = ε c` is `s + ε σ s` for a unit `s`. These are the parameters of the
-quasi-reflections. -/
+/-- *Every {lean}`ε`-hermitian scalar is an {lean}`ε`-trace.* Over a field whose involution
+{lean}`σ` is not the identity, every {lean}`c` with $`\sigma c = \varepsilon c` is
+$`s + \varepsilon \sigma s` for a unit $`s`. These are the parameters of the quasi-reflections. -/
 theorem exists_units_add_smul_eq [RingHomInvPair σ σ] (hσ : ∃ z, σ z ≠ z) {c : K}
     (hc : σ c = ε • c) : ∃ s : Kˣ, (s : K) + ε • σ s = c := by
   rcases Int.units_eq_one_or ε with rfl | rfl
@@ -124,11 +135,13 @@ variable {V : Type*} [AddCommGroup V] [Module K V] (H : SignedHermitianSpace K V
 
 /-! ### Quasi-reflections -/
 
-/-- The **quasi-reflection** along `v` with parameter a unit `s` such that `s + ε σ s = h v v`:
-the isometry `x ↦ x - s⁻¹ h v x • v` of `(V, h)`. It fixes every vector orthogonal to `v`
-(`quasiReflection_apply_of_form_eq_zero`). For `h v v ≠ 0` it is a unitary reflection, for
-isotropic `v` a unitary transvection. It is Mathlib's dilatransvection `x ↦ x + f x • v` for the
-linear form `f = -s⁻¹ h v`, which is invertible because `1 + f v = -s⁻¹ ε σ s` is a unit. -/
+/-- The *quasi-reflection* along {lean}`v` with parameter a unit {lean}`s` such that
+$`s + \varepsilon \sigma s = h v v`: the isometry $`x \mapsto x - s^{-1} h v x \cdot v` of
+$`(V, h)`. It fixes every vector orthogonal to {lean}`v`
+({forward}`quasiReflection_apply_of_form_eq_zero`). For $`h v v \ne 0` it is a unitary reflection,
+for isotropic {lean}`v` a unitary transvection. It is Mathlib's dilatransvection
+$`x \mapsto x + f x \cdot v` for the linear form $`f = -s^{-1} h v`, which is invertible because
+$`1 + f v = -s^{-1} \varepsilon \sigma s` is a unit. -/
 noncomputable def quasiReflection (v : V) (s : Kˣ) (hs : (s : K) + ε • σ s = H.form v v) :
     V ≃ₗ[K] V :=
   LinearEquiv.dilatransvection (f := -((s : K)⁻¹ • H.form v)) (v := v) <| IsUnit.mk0 _ <| by
@@ -153,8 +166,9 @@ theorem quasiReflection_mem_dilatransvections (v : V) (s : Kˣ)
     H.quasiReflection v s hs ∈ LinearEquiv.dilatransvections K V :=
   LinearEquiv.dilatransvection_mem_dilatransvections
 
-/-- The inverse of the quasi-reflection along `v` with parameter `s` is the quasi-reflection
-along `v` with parameter `t = ε σ s`: indeed `t + ε σ t = ε σ s + s = h v v`. -/
+/-- The inverse of the quasi-reflection along {lean}`v` with parameter {lean}`s` is the
+quasi-reflection along {lean}`v` with parameter $`t = \varepsilon \sigma s`: indeed
+$`t + \varepsilon \sigma t = \varepsilon \sigma s + s = h v v`. -/
 theorem quasiReflection_symm [RingHomInvPair σ σ] (v : V) (s : Kˣ)
     (hs : (s : K) + ε • σ s = H.form v v) {t : Kˣ} (ht : (t : K) = ε • σ s) :
     (H.quasiReflection v s hs).symm = H.quasiReflection v t (by
@@ -175,7 +189,7 @@ theorem quasiReflection_apply_of_form_eq_zero (v : V) (s : Kˣ)
     H.quasiReflection v s hs x = x := by
   rw [quasiReflection_apply, hx, mul_zero, zero_smul, sub_zero]
 
-/-- A quasi-reflection is an isometry: it lies in the unitary group `U(V)`. -/
+/-- A quasi-reflection is an isometry: it lies in the unitary group $`U(V)`. -/
 theorem quasiReflection_mem_isometryGroup (v : V) (s : Kˣ)
     (hs : (s : K) + ε • σ s = H.form v v) :
     H.quasiReflection v s hs ∈ H.form.isometryGroup := by
@@ -188,7 +202,7 @@ theorem quasiReflection_mem_isometryGroup (v : V) (s : Kˣ)
   linear_combination (σ (H.form v x) * H.form v y * σ (s : K)⁻¹) * inv_mul_cancel₀ s.ne_zero +
     (σ (H.form v x) * H.form v y * ((ε : ℤ) : K) * (s : K)⁻¹) * hss
 
-/-- The subgroup of `V ≃ₗ[K] V` generated by the quasi-reflections. -/
+/-- The subgroup of {lean}`V ≃ₗ[K] V` generated by the quasi-reflections. -/
 def quasiReflectionSubgroup : Subgroup (V ≃ₗ[K] V) :=
   Subgroup.closure {e | ∃ v s hs, H.quasiReflection v s hs = e}
 
@@ -197,8 +211,8 @@ theorem quasiReflection_mem_quasiReflectionSubgroup (v : V) (s : Kˣ)
     H.quasiReflection v s hs ∈ H.quasiReflectionSubgroup :=
   Subgroup.subset_closure ⟨v, s, hs, rfl⟩
 
-/-- **The universal property of `quasiReflectionSubgroup`**: it lies in a subgroup `G` exactly
-when every quasi-reflection does. -/
+/-- *The universal property of {name}`quasiReflectionSubgroup`*: it lies in a subgroup {lean}`G`
+exactly when every quasi-reflection does. -/
 theorem quasiReflectionSubgroup_le_iff {G : Subgroup (V ≃ₗ[K] V)} :
     H.quasiReflectionSubgroup ≤ G ↔ ∀ v s hs, H.quasiReflection v s hs ∈ G := by
   rw [quasiReflectionSubgroup, Subgroup.closure_le]
@@ -211,8 +225,8 @@ theorem quasiReflectionSubgroup_le_isometryGroup :
 
 /-! ### Witt's extension theorem -/
 
-/-- If `h p p = h q q` and `h q (q - p) ≠ 0`, a quasi-reflection along `p - q` sends `p` to `q`
-and fixes every `w` with `h p w = h q w`. -/
+/-- If $`h(p, p) = h(q, q)` and $`h q (q - p) \ne 0`, a quasi-reflection along $`p - q` sends
+{lean}`p` to {lean}`q` and fixes every $`w` with $`h(p, w) = h(q, w)`. -/
 theorem exists_quasiReflection_apply_eq {p q : V} (hpq : H.form p p = H.form q q)
     (hne : H.form q (q - p) ≠ 0) :
     ∃ s hs, H.quasiReflection (p - q) s hs p = q ∧
@@ -230,8 +244,8 @@ theorem exists_quasiReflection_apply_eq {p q : V} (hpq : H.form p p = H.form q q
   · rw [map_sub, LinearMap.sub_apply, hw, sub_self]
 
 /-- Through the form, the coordinate functionals of a finite linearly independent family are
-represented: there is `u` with `h u (x i) = 1` for `i = j` and `0` otherwise. The space need not
-be finite-dimensional. -/
+represented: there is $`u` with $`h(u, x(i)) = 1` for $`i = j` and $`0` otherwise. The space need
+not be finite-dimensional. -/
 theorem exists_form_apply_eq_ite [RingHomSurjective σ] {ι : Type*} [Finite ι] [DecidableEq ι]
     {x : ι → V} (hx : LinearIndependent K x) (j : ι) :
     ∃ u, ∀ i, H.form u (x i) = if i = j then 1 else 0 := by
@@ -269,9 +283,9 @@ theorem exists_form_apply_eq_ite [RingHomSurjective σ] {ι : Type*} [Finite ι]
 variable [RingHomInvPair σ σ]
 
 omit [RingHomInvPair σ σ] in
-/-- If `x` and `y` are linearly independent and agree on `s ∌ j`, some `u` is orthogonal to the
-`y i`, `i ∈ s`, but to neither `x j` nor `y j`: among the vectors `a`, `b` dual to `x j` and to
-`y j`, and `a + b`, one serves. -/
+/-- If {lean}`x` and {lean}`y` are linearly independent and agree on $`s \not\ni j`, some $`u` is
+orthogonal to the $`y(i)`, $`i \in s`, but to neither {lean}`x j` nor {lean}`y j`: among the vectors
+$`a`, $`b` dual to {lean}`x j` and to {lean}`y j`, and $`a + b`, one serves. -/
 private theorem exists_form_eq_zero_and_ne_zero [RingHomSurjective σ] {ι : Type*} [Finite ι]
     {x y : ι → V}
     (hx : LinearIndependent K x) (hy : LinearIndependent K y) {s : Finset ι} {j : ι}
@@ -290,9 +304,10 @@ private theorem exists_form_eq_zero_and_ne_zero [RingHomSurjective σ] {ι : Typ
   push Not at haj hbj
   exact ⟨a + b, fun i hi ↦ by simp [has i hi, hbs i hi], by simp [haj, hb], by simp [hbj, ha]⟩
 
-/-- One step of Witt's theorem: if `x` and `y` are linearly independent with the same Gram
-matrix and agree on `s`, a product of quasi-reflections fixing the `y i`, `i ∈ s`, sends `x j` to
-`y j`. It takes one quasi-reflection, or two when `h (y j) (y j - x j) = 0`. -/
+/-- One step of Witt's theorem: if {lean}`x` and {lean}`y` are linearly independent with the same
+Gram matrix and agree on {lean}`s`, a product of quasi-reflections fixing the $`y(i)`, $`i \in s`,
+sends {lean}`x j` to {lean}`y j`. It takes one quasi-reflection, or two when
+$`h(y(j), y(j) - x(j)) = 0`. -/
 private theorem exists_mem_quasiReflectionSubgroup_step (hσ : ∃ z, σ z ≠ z) {ι : Type*}
     [Finite ι] {x y : ι → V} (hx : LinearIndependent K x) (hy : LinearIndependent K y)
     (hxy : ∀ i k, H.form (x i) (x k) = H.form (y i) (y k)) {s : Finset ι} {j : ι} (hj : j ∉ s)
@@ -336,10 +351,10 @@ private theorem exists_mem_quasiReflectionSubgroup_step (hσ : ∃ z, σ z ≠ z
     mul_mem hr (H.quasiReflection_mem_quasiReflectionSubgroup u t ht), hrx, fun i hi ↦ ?_⟩
   rw [mul_apply_eq_comp, hρy i hi, hry i hi]
 
-/-- **Witt's theorem for families.** Over a field whose involution `σ` is not the identity, let
-`x` and `y` be finite linearly independent families in a signed hermitian space, of any
-dimension, with the same Gram matrix, `h (x i) (x j) = h (y i) (y j)`. Then a product `g` of
-quasi-reflections sends each `x i` to `y i`. -/
+/-- *Witt's theorem for families.* Over a field whose involution {lean}`σ` is not the identity, let
+{lean}`x` and {lean}`y` be finite linearly independent families in a signed hermitian space, of any
+dimension, with the same Gram matrix, $`h(x(i), x(j)) = h(y(i), y(j))`. Then a product $`g` of
+quasi-reflections sends each $`x(i)` to $`y(i)`. -/
 theorem exists_mem_quasiReflectionSubgroup_apply_eq (hσ : ∃ z, σ z ≠ z) {ι : Type*} [Finite ι]
     {x y : ι → V} (hx : LinearIndependent K x) (hy : LinearIndependent K y)
     (hxy : ∀ i j, H.form (x i) (x j) = H.form (y i) (y j)) :
@@ -360,10 +375,10 @@ theorem exists_mem_quasiReflectionSubgroup_apply_eq (hσ : ∃ z, σ z ≠ z) {�
     refine ⟨r * g, mul_mem hr hg, Finset.forall_mem_insert _ _ _ |>.2 ⟨hrj, fun i hi ↦ ?_⟩⟩
     rw [mul_apply_eq_comp, hgs i hi, hrs i hi]
 
-/-- **Witt's extension theorem** (Scharlau, Chapter 7). Over a field whose involution
-`σ` is not the identity, every injective isometry `f` from a finite-dimensional subspace `W` of a
-signed hermitian space `(V, h)` into `V` (an isometric embedding) extends to an element of the
-unitary group `U(V)`. The subspace `W` may be degenerate, and `V` need not be
+/-- *Witt's extension theorem* (Scharlau, Chapter 7). Over a field whose involution {lean}`σ` is not
+the identity, every injective isometry {lean}`f` from a finite-dimensional subspace {lean}`W` of a
+signed hermitian space $`(V, h)` into {lean}`V` (an isometric embedding) extends to an element of
+the unitary group $`U(V)`. The subspace {lean}`W` may be degenerate, and {lean}`V` need not be
 finite-dimensional. -/
 theorem exists_mem_isometryGroup_extend (hσ : ∃ z, σ z ≠ z) {W : Submodule K V}
     [FiniteDimensional K W] (f : W →ₗ[K] V) (hf : Function.Injective f)
@@ -378,8 +393,8 @@ theorem exists_mem_isometryGroup_extend (hσ : ∃ z, σ z ≠ z) {W : Submodule
   have : g.toLinearMap ∘ₗ W.subtype = f := b.ext fun i ↦ hgb i
   exact LinearMap.congr_fun this x
 
-/-- **Quasi-reflections generate the unitary group** (Witt). Over a field whose involution `σ` is
-not the identity, the unitary group `U(V)` of a finite-dimensional signed hermitian space is
+/-- *Quasi-reflections generate the unitary group* (Witt). Over a field whose involution {lean}`σ`
+is not the identity, the unitary group $`U(V)` of a finite-dimensional signed hermitian space is
 generated by quasi-reflections: every isometry is a product of quasi-reflections. -/
 theorem quasiReflectionSubgroup_eq_isometryGroup (hσ : ∃ z, σ z ≠ z) [FiniteDimensional K V] :
     H.quasiReflectionSubgroup = H.form.isometryGroup := by
@@ -401,13 +416,16 @@ variable {V₀ V₁ V₂ : Type*} [AddCommGroup V₀] [Module K V₀] [AddCommGr
   {H₁ : SignedHermitianSpace K V₁ σ ε} {H₂ : SignedHermitianSpace K V₂ σ ε}
 
 omit [RingHomInvPair σ σ] in
-/-- An isometry `U ⊥ V ≅ U ⊥ V'` fixing `U` pointwise carries `V = Uᗮ` into `V' = Uᗮ`. -/
+/-- An isometry $`U \bot V \cong U \bot V'` fixing $`U` pointwise carries $`V = U^\perp` into
+$`V' = U^\perp`.
+-/
 private theorem fst_apply_zero_eq_zero (e : IsometryEquiv (H₀.prod H₁) (H₀.prod H₂))
     (he : ∀ a, e (a, 0) = (a, 0)) (b : V₁) : (e (0, b)).1 = 0 :=
   H₀.separatingRight _ fun a ↦ by simpa [he] using e.map_app (a, 0) (0, b)
 
 omit [RingHomInvPair σ σ] in
-/-- An isometry `U ⊥ V ≅ U ⊥ V'` fixing `U` pointwise restricts to an isometry `V ≅ V'`. -/
+/-- An isometry $`U \bot V \cong U \bot V'` fixing $`U` pointwise restricts to an isometry
+$`V \cong V'`. -/
 private theorem equivalent_of_isometryEquiv_prod_apply_zero
     (e : IsometryEquiv (H₀.prod H₁) (H₀.prod H₂)) (he : ∀ a, e (a, 0) = (a, 0)) :
     Equivalent H₁ H₂ := by
@@ -435,9 +453,9 @@ private theorem equivalent_of_isometryEquiv_prod_apply_zero
 
 variable [FiniteDimensional K V₀]
 
-/-- **Witt's cancellation theorem.** Over a field whose involution `σ` is not the identity, if
-`U ⊥ V` and `U ⊥ V'` are isometric signed hermitian spaces, with `U` finite-dimensional, then `V`
-and `V'` are isometric. -/
+/-- *Witt's cancellation theorem.* Over a field whose involution {lean}`σ` is not the identity, if
+$`U \bot V` and $`U \bot V'` are isometric signed hermitian spaces, with $`U` finite-dimensional,
+then $`V` and $`V'` are isometric. -/
 theorem equivalent_of_equivalent_prod (hσ : ∃ z, σ z ≠ z)
     (h : Equivalent (H₀.prod H₁) (H₀.prod H₂)) : Equivalent H₁ H₂ := by
   obtain ⟨e⟩ := h.nonempty
@@ -465,8 +483,8 @@ theorem equivalent_of_equivalent_prod (hσ : ∃ z, σ z ≠ z)
   rw [IsometryEquiv.trans_apply, IsometryEquiv.ofMemIsometryGroup_apply, ← hga]
   exact g.symm_apply_apply _
 
-/-- **Witt's cancellation theorem**, as an equivalence: over a field whose involution is not the
-identity, `U ⊥ V ≅ U ⊥ V'` if and only if `V ≅ V'`. -/
+/-- *Witt's cancellation theorem*, as an equivalence: over a field whose involution is not the
+identity, $`U \bot V \cong U \bot V'` if and only if $`V \cong V'`. -/
 theorem equivalent_prod_left_iff (hσ : ∃ z, σ z ≠ z) :
     Equivalent (H₀.prod H₁) (H₀.prod H₂) ↔ Equivalent H₁ H₂ :=
   ⟨equivalent_of_equivalent_prod hσ, (Equivalent.refl H₀).prod⟩

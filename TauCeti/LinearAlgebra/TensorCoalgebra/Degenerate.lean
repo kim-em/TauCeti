@@ -7,12 +7,15 @@ module
 
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Brace
 public import TauCeti.LinearAlgebra.TensorCoalgebra.CoalgHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor words containing a distinguished element
 
-The degenerate words associated to an element `e` are the span of the nonempty pure tensor
-words with at least one letter equal to `e`. For a unit, these are the words discarded by
+The degenerate words associated to an element $`e` are the span of the nonempty pure tensor
+words with at least one letter equal to $`e`. For a unit, these are the words discarded by
 normalization of the bar construction. A coalgebra morphism preserves this submodule if its
 linear component preserves the distinguished element and its higher Taylor components vanish
 on words containing it.
@@ -21,22 +24,25 @@ A Taylor map vanishing on higher degenerate words agrees there with its linear c
 composed with the letter projection. These two facts let one prove closure of normalized
 Taylor maps under coalgebra composition without choosing a formula indexed by partitions.
 
-For a homogeneous `e`, the graded Taylor expansion of a map vanishing on degenerate words
-preserves them: a collapsed block containing `e` contributes nothing, and any other collapse
-keeps the letter `e`, up to the sign of the Koszul twist.  Hence the brace and the Gerstenhaber
-bracket of two such maps vanish on degenerate words again; these are the normalized Hochschild
-cochains.  Degenerate words are also spanned by the pure words of homogeneous letters with a
-letter equal to `e`, so vanishing on them may be tested on homogeneous inputs
-(`degenerateWords_le_iff_of_mem_piece`), and duplicating a homogeneous letter `e` preserves
-slotwise homogeneity (`duplicateAt_mem_piece`).  Letterwise maps killing `e` vanish on
-degenerate words (`degenerateWords_le_ker_map`), and subtracting the letterwise action of a linear
-endomorphism that modifies every element by a scalar multiple of `e` lands in the degenerate words
-(`sub_map_mem_degenerateWords`).
+For a homogeneous $`e`, the graded Taylor expansion of a map vanishing on degenerate words preserves
+them: a collapsed block containing $`e` contributes nothing, and any other collapse keeps the letter
+$`e`, up to the sign of the Koszul twist. Hence the brace and the Gerstenhaber bracket of two such
+maps vanish on degenerate words again; these are the normalized Hochschild cochains. Degenerate
+words are also spanned by the pure words of homogeneous letters with a letter equal to $`e`, so
+vanishing on them may be tested on homogeneous inputs
+({forward (full := TauCeti.ReducedTensorWords.degenerateWords_le_iff_of_mem_piece)}`degenerateWords_le_iff_of_mem_piece`),
+and duplicating a homogeneous letter $`e` preserves slotwise homogeneity
+({forward (full := TauCeti.ReducedTensorWords.duplicateAt_mem_piece)}`duplicateAt_mem_piece`).
+Letterwise maps killing $`e` vanish on degenerate words
+({forward (full := TauCeti.ReducedTensorWords.degenerateWords_le_ker_map)}`degenerateWords_le_ker_map`),
+and subtracting the letterwise action of a linear endomorphism that modifies every element by a
+scalar multiple of $`e` lands in the degenerate words
+({forward (full := TauCeti.ReducedTensorWords.sub_map_mem_degenerateWords)}`sub_map_mem_degenerateWords`).
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.4 and 3.6.
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.4 and 3.6.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
 -/
 
 public section
@@ -49,8 +55,8 @@ universe uR uM uN
 
 variable (R : Type uR) (M : Type uM) [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- The span of nonempty pure tensor words containing the distinguished element `e`.
-The one-letter word `e` is included. -/
+/-- The span of nonempty pure tensor words containing the distinguished element {lean}`e`.
+The one-letter word {lean}`e` is included. -/
 noncomputable def degenerateWords (e : M) : Submodule R (ReducedTensorWords R M) :=
   Submodule.span R {z | ∃ (n : {n : ℕ // 0 < n}) (x : Fin n.val → M),
     (∃ i, x i = e) ∧ z = of R M n (PiTensorProduct.tprod R x)}
@@ -71,13 +77,13 @@ theorem degenerateWords_le_iff {e : M} {S : Submodule R (ReducedTensorWords R M)
     obtain ⟨n, x, hx, rfl⟩ := hz
     exact h n x hx
 
-/-- A pure tensor word containing `e` is degenerate. -/
+/-- A pure tensor word containing {lean}`e` is degenerate. -/
 theorem of_tprod_mem_degenerateWords {e : M} (n : {n : ℕ // 0 < n})
     (x : Fin n.val → M) (hx : ∃ i, x i = e) :
     of R M n (PiTensorProduct.tprod R x) ∈ degenerateWords R M e :=
   Submodule.subset_span ⟨n, x, hx, rfl⟩
 
-/-- A block containing `e` is degenerate. -/
+/-- A block containing {lean}`e` is degenerate. -/
 theorem subword_mem_degenerateWords {e : M} {n : ℕ} (x : Fin n → M) {a b : ℕ}
     (hx : ∃ i : Fin n, a ≤ i.val ∧ i.val < a + b ∧ x i = e) :
     subword R x a b ∈ degenerateWords R M e := by
@@ -96,7 +102,7 @@ theorem subword_mem_degenerateWords {e : M} {n : ℕ} (x : Fin n → M) {a b : �
   apply Fin.ext
   simp only [Nat.add_sub_of_le hai]
 
-/-- The one-letter word `e` is degenerate. -/
+/-- The one-letter word {lean}`e` is degenerate. -/
 theorem ofLetter_mem_degenerateWords (e : M) :
     ofLetter R M e ∈ degenerateWords R M e := by
   rw [← subword_one R M (fun _ : Fin 1 ↦ e) Nat.one_pos]
@@ -222,7 +228,7 @@ theorem coalgHom_subword_mem_degenerateWords (f : ReducedTensorWords R M →ₗ[
           exact ⟨i, by omega, by omega, hi⟩
 
 /-- A coalgebra Taylor expansion preserves degenerate words when its linear component carries
-`e` to `e'` and every higher component vanishes on words containing `e`. -/
+{lean}`e` to {lean}`e'` and every higher component vanishes on words containing {lean}`e`. -/
 theorem coalgHom_mem_degenerateWords (f : ReducedTensorWords R M →ₗ[R] N)
     {e : M} {e' : N} (he : f (ofLetter R M e) = e')
     (hf : ∀ (n : {n : ℕ // 0 < n}), n.val ≠ 1 → ∀ x : Fin n.val → M,
@@ -240,7 +246,7 @@ theorem coalgHom_mem_degenerateWords (f : ReducedTensorWords R M →ₗ[R] N)
   | add x y _ _ hx hy => simpa using Submodule.add_mem _ hx hy
   | smul c x _ hx => simpa using Submodule.smul_mem _ c hx
 
-/-- The letterwise map of a linear map killing `e` vanishes on degenerate words. -/
+/-- The letterwise map of a linear map killing {lean}`e` vanishes on degenerate words. -/
 theorem degenerateWords_le_ker_map (f : M →ₗ[R] N) {e : M} (he : f e = 0) :
     degenerateWords R M e ≤ LinearMap.ker (ReducedTensorWords.map (R := R) f) :=
   degenerateWords_le_iff.2 fun _ _ ⟨i, hi⟩ ↦ by
@@ -253,7 +259,7 @@ section Graded
 
 variable {R : Type uR} {M : Type uM} [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- A pure tensor word one of whose letters is a scalar multiple of `e` is degenerate. -/
+/-- A pure tensor word one of whose letters is a scalar multiple of {lean}`e` is degenerate. -/
 theorem of_tprod_mem_degenerateWords_of_eq_smul {e : M} (n : {n : ℕ // 0 < n})
     (x : Fin n.val → M) {i : Fin n.val} {c : R} (hi : x i = c • e) :
     of R M n (PiTensorProduct.tprod R x) ∈ degenerateWords R M e := by
@@ -266,7 +272,7 @@ section Sub
 variable {R : Type uR} {M : Type uM} [CommRing R] [AddCommGroup M] [Module R M]
 
 /-- Subtracting the letterwise action of a linear endomorphism that modifies every element by a
-scalar multiple of `e` lands in `degenerateWords R M e`. -/
+scalar multiple of {lean}`e` lands in {lean}`degenerateWords R M e`. -/
 theorem sub_map_mem_degenerateWords (P : M →ₗ[R] M) {e : M}
     (hP : ∀ a, ∃ c : R, a - P a = c • e) (z : ReducedTensorWords R M) :
     z - ReducedTensorWords.map (R := R) P z ∈ degenerateWords R M e := by
@@ -288,8 +294,8 @@ theorem sub_map_mem_degenerateWords (P : M →ₗ[R] M) {e : M}
 
 end Sub
 
-/-- If a tuple `z` has homogeneous degrees `𝒟` and `e ∈ G.piece E`, then `duplicateAt e j z` has
-homogeneous degrees `duplicateAt E j 𝒟`. -/
+/-- If a tuple {lean}`z` has homogeneous degrees {lean}`𝒟` and {lean}`e ∈ G.piece E`, then
+{lean}`duplicateAt e j z` has homogeneous degrees {lean}`duplicateAt E j 𝒟`. -/
 theorem duplicateAt_mem_piece {ι : Type*} [DecidableEq ι] {G : InternalGrading R M ι} {e : M}
     {E : ι} (he : e ∈ G.piece E) {L : ℕ} (j : Fin L) {z : Fin L → M} {𝒟 : Fin L → ι}
     (hz : ∀ r, z r ∈ G.piece (𝒟 r)) (k : Fin (L + 1)) :
@@ -297,8 +303,9 @@ theorem duplicateAt_mem_piece {ι : Type*} [DecidableEq ι] {G : InternalGrading
   rw [duplicateAt_apply, duplicateAt_apply]
   split_ifs <;> first | exact hz _ | exact he
 
-/-- Membership in a submodule for an `n`-letter pure tensor word carrying a homogeneous element `e`
-at slot `i` may be checked on tuples of homogeneous letters carrying `e` with its degree at `i`. -/
+/-- Membership in a submodule for an {lean}`n`-letter pure tensor word carrying a homogeneous
+element {lean}`e` at slot {lean}`i` may be checked on tuples of homogeneous letters carrying
+{lean}`e` with its degree at {lean}`i`. -/
 theorem of_tprod_mem_of_mem_piece {ι : Type*} [DecidableEq ι] (G : InternalGrading R M ι) {e : M}
     {E : ι} (he : e ∈ G.piece E) {S : Submodule R (ReducedTensorWords R M)} (n : {n : ℕ // 0 < n})
     (i : Fin n.val)
@@ -333,7 +340,7 @@ theorem of_tprod_mem_of_mem_piece {ι : Type*} [DecidableEq ι] (G : InternalGra
   · simp [component, hj]
 
 /-- Vanishing on degenerate words may be tested on pure words of homogeneous letters, one of which
-is the homogeneous element `e` with its degree. -/
+is the homogeneous element {lean}`e` with its degree. -/
 theorem degenerateWords_le_iff_of_mem_piece {ι : Type*} [DecidableEq ι]
     (G : InternalGrading R M ι) {e : M} {E : ι}
     (he : e ∈ G.piece E) {S : Submodule R (ReducedTensorWords R M)} :
@@ -349,9 +356,9 @@ section Coderivation
 
 variable {R : Type uR} {M : Type uM} [CommRing R] [AddCommMonoid M] [Module R M]
 
-/-- The graded Taylor expansion of a map vanishing on the degenerate words of a homogeneous `e`
-preserves those words: a collapsed block containing `e` is killed, and every other collapse keeps
-the letter `e`, possibly twisted by a sign. -/
+/-- The graded Taylor expansion of a map vanishing on the degenerate words of a homogeneous
+{lean}`e` preserves those words: a collapsed block containing {lean}`e` is killed, and every other
+collapse keeps the letter {lean}`e`, possibly twisted by a sign. -/
 theorem gradedCoderiv_mem_degenerateWords (G : InternalGrading R M ℤ)
     {F : ReducedTensorWords R M →ₗ[R] M} (q : ℤ) {e : M} {E : ℤ} (he : e ∈ G.piece E)
     (hF : degenerateWords R M e ≤ LinearMap.ker F) {z : ReducedTensorWords R M}
@@ -389,7 +396,7 @@ section Brace
 
 variable {R : Type uR} {M : Type uM} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- The brace of two maps vanishing on the degenerate words of a homogeneous `e` vanishes on
+/-- The brace of two maps vanishing on the degenerate words of a homogeneous {lean}`e` vanishes on
 them. -/
 theorem degenerateWords_le_ker_brace (G : InternalGrading R M ℤ)
     {F g : ReducedTensorWords R M →ₗ[R] M} (q : ℤ) {e : M} {E : ℤ} (he : e ∈ G.piece E)
@@ -399,8 +406,8 @@ theorem degenerateWords_le_ker_brace (G : InternalGrading R M ℤ)
   rw [LinearMap.mem_ker, brace_def, LinearMap.comp_apply]
   exact hF (gradedCoderiv_mem_degenerateWords G q he hg hz)
 
-/-- The Gerstenhaber bracket of two maps vanishing on the degenerate words of a homogeneous `e`
-vanishes on them. -/
+/-- The Gerstenhaber bracket of two maps vanishing on the degenerate words of a homogeneous
+{lean}`e` vanishes on them. -/
 theorem degenerateWords_le_ker_gerstenhaberBracket (G : InternalGrading R M ℤ)
     {F g : ReducedTensorWords R M →ₗ[R] M} (p q : ℤ) {e : M} {E : ℤ} (he : e ∈ G.piece E)
     (hF : degenerateWords R M e ≤ LinearMap.ker F)

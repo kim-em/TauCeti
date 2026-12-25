@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Basic
 
+set_option doc.verso true
+
 /-!
 # Tensor-length grading of relative quadratic algebras
 
@@ -42,7 +44,7 @@ inductive HasLength : ℕ → Q → Prop
   | smul {n x} (c : k) : HasLength n x → HasLength n (c • x)
   | mul {m n x y} : HasLength m x → HasLength n y → HasLength (m + n) (x * y)
 
-/-- The homogeneous component of tensor length `n`. -/
+/-- The homogeneous component of tensor length {lean}`n`. -/
 def lengthPiece (n : ℕ) : Submodule k Q where
   carrier := {x | HasLength R n x}
   zero_mem' := .zero _
@@ -74,7 +76,8 @@ instance : SetLike.GradedMonoid (lengthPiece R) where
 
 -- The scalar case generalizes the calculation in the unpublished DGAInfinity-11.2-Koszulity
 -- formalisation by The Tau Ceti contributors, version 7, patch 29 (SymmetricQuadraticGrading).
-/-- Over a scalar base, the length-`n` piece is the `n`-th power of the generator range. -/
+/-- Over a scalar base, the length-{lean}`n` piece is the {lean}`n`-th power of the generator range.
+-/
 theorem lengthPiece_eq_range_ι_pow [Module kᵐᵒᵖ V] [IsScalarTower k kᵐᵒᵖ V]
     (R : Relations k k V) (n : ℕ) :
     lengthPiece R n = LinearMap.range (ι R) ^ n := by
@@ -104,8 +107,8 @@ theorem lengthPiece_eq_range_ι_pow [Module kᵐᵒᵖ V] [IsScalarTower k kᵐ�
       rintro x hx _ ⟨v, rfl⟩
       exact SetLike.mul_mem_graded (ih hx) (ι_mem_lengthPiece_one R v)
 
-/-- If an algebra homomorphism sends the generators to a linear map `j`, then it sends
-the scalar length-`n` piece onto the `n`-th power of the range of `j`. -/
+/-- If an algebra homomorphism sends the generators to a linear map {lean}`j`, then it sends
+the scalar length-{lean}`n` piece onto the {lean}`n`-th power of the range of {lean}`j`. -/
 theorem map_lengthPiece_eq_range_pow [Module kᵐᵒᵖ V] [IsScalarTower k kᵐᵒᵖ V]
     {A : Type*} [Semiring A] [Algebra k A] (P : Relations k k V)
     (e : RelativeQuadraticAlgebra P →ₐ[k] A) (j : V →ₗ[k] A)

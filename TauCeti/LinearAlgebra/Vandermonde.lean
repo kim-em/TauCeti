@@ -22,181 +22,199 @@ import TauCeti.LinearAlgebra.Determinant.Basic
 import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
 import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vandermonde determinants: concatenation and falling factorials
 
-`Matrix.det_vandermonde_append` splits the determinant of two concatenated node families
+{forward}`Matrix.det_vandermonde_append` splits the determinant of two concatenated node families
 into their determinants and the product of their cross differences.
 
-The falling factorials `descPochhammer R j` are monic of degree `j`, so Mathlib's
-`Matrix.det_eval_matrixOfPolynomials_eq_det_vandermonde` rewrites `det (vandermonde y)` as the
-determinant of the matrix `(descPochhammer R j).eval (yᵢ)`.  Unlike the powers, the falling
-factorials have a closed-form discrete antiderivative and a closed-form left shift, and this file
-proves the two identities for the Vandermonde determinant that those two facts supply.
+The falling factorials $`\operatorname{descPochhammer}(R, j)` are monic of degree $`j`, so Mathlib's
+{name}`Matrix.det_eval_matrixOfPolynomials_eq_det_vandermonde` rewrites
+$`\det(\operatorname{vandermonde}(y))` as the determinant of the matrix
+$`\operatorname{descPochhammer}(R, j)(y_i)`. Unlike the powers, the falling factorials have a
+closed-form discrete antiderivative and a closed-form left shift, and this file proves the two
+identities for the Vandermonde determinant that those two facts supply.
 
 ## The box-sum identity
 
-Let `x₀ ≤ x₁ ≤ ⋯ ≤ xₙ` be integers and let `y` range over the box of integer vectors with
-`xᵢ ≤ yᵢ ≤ xᵢ₊₁ - 1`, one interval for each consecutive pair.  Then
+Let $`x_0 \le x_1 \le \cdots \le x_n` be integers and let $`y` range over the box of integer vectors
+with $`x_i \le y_i \le x_{i+1} - 1`, one interval for each consecutive pair. Then
 
-`n ! · ∑ y, det (vandermonde y) = det (vandermonde x)`,
+$`n! \cdot \sum_y \det(\operatorname{vandermonde}(y)) = \det(\operatorname{vandermonde}(x))`,
 
-which is `TauCeti.factorial_mul_sum_det_vandermonde`.  Unwinding the determinants, the product
-`∏_{i < j} (yⱼ - yᵢ)` of the differences of an `n`-tuple, summed over the box, is `1 / n !` times
-the corresponding product for the `(n + 1)`-tuple that bounds it.
+which is {forward}`TauCeti.factorial_mul_sum_det_vandermonde`. Unwinding the determinants, the
+product $`\prod_{i < j} (y_j - y_i)` of the differences of an $`n`-tuple, summed over the box, is
+$`1 / n!` times the corresponding product for the $`(n + 1)`-tuple that bounds it.
 
-The identity drives the branching recursion for the Weyl dimension formula of `GL n`: the
-interlacing condition indexing the constituents of an irreducible restricted to `GL (n - 1)` is
-exactly such a box, and the two Vandermonde products are the two Weyl dimension numerators.
+The identity drives the branching recursion for the Weyl dimension formula of
+$`\operatorname{GL} n`: the interlacing condition indexing the constituents of an irreducible
+restricted to $`\operatorname{GL} (n - 1)` is exactly such a box, and the two Vandermonde products
+are the two Weyl dimension numerators.
 
-Three moves prove it; only the last uses the ordering hypothesis.  *The falling-factorial basis*
+Three moves prove it; only the last uses the ordering hypothesis. _The falling-factorial basis_
 replaces the powers, because they have the closed-form discrete antiderivative
-`TauCeti.sum_Ico_descPochhammer_eval`.  *Multilinearity*: a determinant is multilinear in its rows
-and the box constrains the rows independently, so the sum of the determinants over the box is the
-determinant of the matrix of row sums (`MultilinearMap.map_sum_finset`); evaluating those row
-sums, and clearing the denominators `1, 2, …, n` by a column scaling, produces the matrix of
-differences `(descPochhammer ℤ (j+1)).eval (xᵢ₊₁) - (descPochhammer ℤ (j+1)).eval (xᵢ)`, whose
-determinant is `n !` times the sum.  *A row reduction*: that matrix of differences is what remains
-of the `(n+1) × (n+1)` matrix `(descPochhammer ℤ j).eval (xᵢ)` after subtracting each row from its
-successor and deleting the column `j = 0`, which is constant equal to `1`.  The subtraction does
-not change the determinant and leaves a single `1` in that column, in the first row, so expanding
-along it gives the two determinants equal (`Matrix.det_eq_det_of_col_zero_eq_one`).
+{name}`TauCeti.sum_Ico_descPochhammer_eval`. _Multilinearity_: a determinant is multilinear in its
+rows and the box constrains the rows independently, so the sum of the determinants over the box is
+the determinant of the matrix of row sums ({name}`MultilinearMap.map_sum_finset`); evaluating those
+row sums, and clearing the denominators $`1, 2, \ldots, n` by a column scaling, produces the matrix
+of differences
+$`\operatorname{descPochhammer}(\mathbb{Z}, j+1)(x_{i+1}) - \operatorname{descPochhammer}(\mathbb{Z}, j+1)(x_i)`,
+whose determinant is $`n!` times the sum. _A row reduction_: that matrix of differences is what
+remains of the $`(n+1) \times (n+1)` matrix {forward_lean}`(descPochhammer ℤ j).eval (xᵢ)` after
+subtracting each row from its successor and deleting the column $`j = 0`, which is constant equal to
+$`1`. The subtraction does not change the determinant and leaves a single $`1` in that column, in
+the first row, so expanding along it gives the two determinants equal
+({name}`Matrix.det_eq_det_of_col_zero_eq_one`).
 
 ## The lowering identity
 
-Over an arbitrary commutative ring, lower a single node `yᵢ` by one and weight the resulting
-Vandermonde determinant by `yᵢ`.  Summing over the nodes gives back the original determinant,
-scaled by `∑ yᵢ - (0 + 1 + ⋯ + (m - 1))`:
+Over an arbitrary commutative ring, lower a single node $`y_i` by one and weight the resulting
+Vandermonde determinant by $`y_i`.  Summing over the nodes gives back the original determinant,
+scaled by $`\sum y_i - (0 + 1 + \cdots + (m - 1))`:
 
-`∑ i, yᵢ · det (vandermonde (update y i (yᵢ - 1))) = (∑ i, yᵢ - ∑ i, i) · det (vandermonde y)`,
+$`\sum_i y_i \cdot \det(\operatorname{vandermonde}(\operatorname{update}(y, i, y_i - 1))) = (\sum_i y_i - \sum_i i) \cdot \det(\operatorname{vandermonde}(y))`,
 
-which is `TauCeti.sum_mul_det_vandermonde_update_sub_one`, with
-`TauCeti.sum_mul_prod_sub_update_sub_one` its unwound form as a product of differences over the
-ordered pairs of an initial segment of `ℕ`.  It is the Vandermonde identity behind the Frobenius
-determinant formula for the number of standard Young tableaux of a given shape, where the nodes
-are the beta-numbers of a Young diagram and lowering one of them is erasing a corner.
+which is {forward}`TauCeti.sum_mul_det_vandermonde_update_sub_one`, with
+{forward}`TauCeti.sum_mul_prod_sub_update_sub_one` its unwound form as a product of differences over
+the ordered pairs of an initial segment of $`\mathbb{N}`. It is the Vandermonde identity behind the
+Frobenius determinant formula for the number of standard Young tableaux of a given shape, where the
+nodes are the beta-numbers of a Young diagram and lowering one of them is erasing a corner.
 
-Two moves prove it.  *The left shift*: `x · (x - 1)^{underline j} = x^{underline (j+1)}`, so
-multiplying the lowered row by `yᵢ` turns the falling-factorial matrix of the lowered node vector
-into the same matrix with its `i`-th row shifted up one degree, and
-`x^{underline (j+1)} = x^{underline j} · (x - j)` expands that row as `yᵢ` times the original minus
-`j` times the original, entry by entry.  *Jacobi's row formula*
-`Matrix.sum_det_updateRow_mul_row`: summing over the rows the determinant of a matrix with one row
-scaled entry by entry multiplies the determinant by the total of the scaling factors, which turns
-the `j`-weighted correction into `(0 + 1 + ⋯ + (m - 1)) · det`.
+Two moves prove it. _The left shift_:
+$`x \cdot (x - 1)^{\operatorname{underline}(j)} = x^{\operatorname{underline}(j+1)}`, so multiplying
+the lowered row by $`y_i` turns the falling-factorial matrix of the lowered node vector into the
+same matrix with its $`i`-th row shifted up one degree, and
+$`x^{\operatorname{underline}(j+1)} = x^{\operatorname{underline}(j)} \cdot (x - j)` expands that
+row as $`y_i` times the original minus $`j` times the original, entry by entry. _Jacobi's row
+formula_ {name}`Matrix.sum_det_updateRow_mul_row`: summing over the rows the determinant of a matrix
+with one row scaled entry by entry multiplies the determinant by the total of the scaling factors,
+which turns the $`j`-weighted correction into $`(0 + 1 + \cdots + (m - 1)) \cdot \det`.
 
-Weighting by `yᵢ²` instead gives the **second lowering identity**
+Weighting by $`y_i^2` instead gives the *second lowering identity*
 
-`∑ i, yᵢ² · det (vandermonde (update y i (yᵢ - 1)))`
-`  = (∑ i, yᵢ² - ∑ i, i² - (m - 1) (∑ i, yᵢ - ∑ i, i)) · det (vandermonde y)`,
+$`\sum_i y_i^2 \cdot \det(\operatorname{vandermonde}(\operatorname{update}(y, i, y_i - 1)))`
+$`= (\sum_i y_i^2 - \sum_i i^2 - (m - 1)(\sum_i y_i - \sum_i i)) \cdot \det(\operatorname{vandermonde}(y))`,
 
-which is `TauCeti.sum_sq_mul_det_vandermonde_update_sub_one`, with
-`TauCeti.sum_sq_mul_prod_sub_update_sub_one` its unwound form.  In the Frobenius determinant formula
-it weights each erased corner by its content, which is the beta-number of its row less the number
-of rows.  Its proof multiplies the row of the first identity by `yᵢ` once more:
-`x · x^{underline j} = x^{underline (j+1)} + j · x^{underline j}`, so beside the `j²`-weighted rows,
-which Jacobi's formula sums, there appear rows in which each entry is moved up one degree.
-Replacing rows by columns (both sums are `trace (adj A * B)`,
-`Matrix.sum_det_updateRow_eq_trace_adjugate_mul` and
-`Matrix.sum_det_updateCol_eq_trace_adjugate_mul`), every column but the last of the moved matrix
-repeats its successor, so only the column of `x^{underline m}` survives,
-and the first identity evaluates it.
+which is {forward}`TauCeti.sum_sq_mul_det_vandermonde_update_sub_one`, with
+{forward}`TauCeti.sum_sq_mul_prod_sub_update_sub_one` its unwound form. In the Frobenius determinant
+formula it weights each erased corner by its content, which is the beta-number of its row less the
+number of rows. Its proof multiplies the row of the first identity by $`y_i` once more:
+$`x \cdot x^{\operatorname{underline}(j)} = x^{\operatorname{underline}(j+1)} + j \cdot x^{\operatorname{underline}(j)}`,
+so beside the $`j^2`-weighted rows, which Jacobi's formula sums, there appear rows in which each
+entry is moved up one degree. Replacing rows by columns (both sums are {tactic}`trace (adj A * B)`,
+{name}`Matrix.sum_det_updateRow_eq_trace_adjugate_mul` and
+{name}`Matrix.sum_det_updateCol_eq_trace_adjugate_mul`), every column but the last of the moved
+matrix repeats its successor, so only the column of $`x^{\operatorname{underline}(m)}` survives, and
+the first identity evaluates it.
 
-Mathlib's `monic_descPochhammer` and `descPochhammer_natDegree` assume the coefficient ring is a
-nontrivial ring without zero divisors, which the lowering identity does not; it uses
-`TauCeti.monic_descPochhammer`, which holds over any ring, and `TauCeti.descPochhammer_natDegree`,
-which holds over any nontrivial ring.  The trivial ring is handled separately, where the identity is
-vacuous.
+Mathlib's {name}`monic_descPochhammer` and {name}`descPochhammer_natDegree` assume the coefficient
+ring is a nontrivial ring without zero divisors, which the lowering identity does not; it uses
+{name}`TauCeti.monic_descPochhammer`, which holds over any ring, and
+{name}`TauCeti.descPochhammer_natDegree`, which holds over any nontrivial ring. The trivial ring is
+handled separately, where the identity is vacuous.
 
 ## Integrality of weighted Vandermonde products
 
-Weight the rows of a Vandermonde determinant by `wᵢ`.  If `p j` is monic of degree `j`, the column
-of `u^j` may be replaced by the column of the values of `p j` without changing the determinant, so
-if `d j` divides every weighted value `wᵢ · (p j).eval (uᵢ)` then `∏ⱼ d j` divides
-`∏ᵢ wᵢ · det (vandermonde u)` (`TauCeti.prod_dvd_prod_mul_det_vandermonde`).  With `p j` the falling
-factorial and `w = 1` this is the argument of Mathlib's `Matrix.superFactorial_dvd_vandermonde_det`.
-Three products arise as numerators of Weyl dimension formulas.  The first two are divisible by
-`1! · 3! ⋯ (2n - 1)!`:
+Weight the rows of a Vandermonde determinant by $`w_i`. If $`p(j)` is monic of degree $`j`, the
+column of $`u^j` may be replaced by the column of the values of $`p(j)` without changing the
+determinant, so if $`d(j)` divides every weighted value $`w_i \cdot p(j)(u_i)` then $`\prod_j d(j)`
+divides $`\prod_i w_i \cdot \det(\operatorname{vandermonde}(u))`
+({forward}`TauCeti.prod_dvd_prod_mul_det_vandermonde`). With $`p(j)` the falling factorial and
+$`w = 1` this is the argument of Mathlib's {name}`Matrix.superFactorial_dvd_vandermonde_det`. Three
+products arise as numerators of Weyl dimension formulas. The first two are divisible by
+$`1! \cdot 3! \cdots (2n - 1)!`:
 
-* the odd Vandermonde product `∏ᵢ xᵢ · ∏_{i < j} (xᵢ² - xⱼ²)`, the numerator for the symplectic
-  groups, with the monic odd polynomials `x (x² - 1²) ⋯ (x² - k²)`, each of which is the falling
-  factorial of degree `2k + 1` at `x + k` (`TauCeti.mul_prod_sq_sub_sq_eq_descPochhammer_eval`);
-* the product `∏ᵢ (2xᵢ + 1) · ∏_{i < j} (xᵢ - xⱼ)(xᵢ + xⱼ + 1)` of the differences of the values
-  `x (x + 1)`, the numerator for the odd orthogonal groups, with the polynomials
-  `∏_{c < k} (x - c)(x + c + 1)`, whose weighted values are sums of two falling factorials of
-  degree `2k + 1` (`TauCeti.two_mul_add_one_mul_prod_sub_mul_add_add_one_eq`).
+* the odd Vandermonde product $`\prod_i x_i \cdot \prod_{i < j} (x_i^2 - x_j^2)`, the numerator for
+  the symplectic groups, with the monic odd polynomials $`x (x^2 - 1^2) \cdots (x^2 - k^2)`, each of
+  which is the falling factorial of degree $`2k + 1` at $`x + k`
+  ({name}`TauCeti.mul_prod_sq_sub_sq_eq_descPochhammer_eval`);
+* the product $`\prod_i (2x_i + 1) \cdot \prod_{i < j} (x_i - x_j)(x_i + x_j + 1)` of the
+  differences of the values $`x(x + 1)`, the numerator for the odd orthogonal groups, with the
+  polynomials $`\prod_{c < k} (x - c)(x + c + 1)`, whose weighted values are sums of two falling
+  factorials of degree $`2k + 1` ({name}`TauCeti.two_mul_add_one_mul_prod_sub_mul_add_add_one_eq`).
 
-The third, the unweighted product `∏_{i < j} (xᵢ² - xⱼ²)`, the numerator for the even orthogonal
-groups, is divisible by `2!/2 · 4!/2 ⋯ (2n - 2)!/2`, with the monic even polynomials
-`(x² - 0²) ⋯ (x² - k²)`, twice each of which is a sum of two falling factorials of degree `2k + 2`
-(`TauCeti.two_mul_prod_sq_sub_sq_eq`).
+The third, the unweighted product $`\prod_{i < j} (x_i^2 - x_j^2)`, the numerator for the even
+orthogonal groups, is divisible by $`2!/2 \cdot 4!/2 \cdots (2n - 2)!/2`, with the monic even
+polynomials $`(x^2 - 0^2) \cdots (x^2 - k^2)`, twice each of which is a sum of two falling
+factorials of degree $`2k + 2` ({name}`TauCeti.two_mul_prod_sq_sub_sq_eq`).
 
 ## The rank of a rectangular Vandermonde matrix
 
-For a family of distinct points `v : α → K` in a field, the rectangular Vandermonde matrix
-`Matrix.rectVandermonde v 1 n`, whose row at `a` is `1, v a, …, v a ^ (n - 1)`, is the matrix of
-the map sending the coefficients of a polynomial of degree less than `n` to its values at the
-points. Its rank is `min n |α|`: the map is injective when there are at least `n` points, since a
-nonzero polynomial of degree less than `n` has fewer than `n` roots, and it is surjective onto the
-values at finitely many points when there are at most `n` of them, by Lagrange interpolation.
-The index type `α` may be infinite, and then the rank is `n`.
+For a family of distinct points $`v : \alpha \to K` in a field, the rectangular Vandermonde matrix
+{name}`Matrix.rectVandermonde` applied to $`v`, $`1` and $`n`, whose row at $`a` is
+$`1, v a, \ldots, v a^{n - 1}`, is the matrix of the map sending the coefficients of a polynomial of
+degree less than $`n` to its values at the points. Its rank is $`\min n |\alpha|`: the map is
+injective when there are at least $`n` points, since a nonzero polynomial of degree less than $`n`
+has fewer than $`n` roots, and it is surjective onto the values at finitely many points when there
+are at most $`n` of them, by Lagrange interpolation. The index type $`\alpha` may be infinite, and
+then the rank is $`n`.
 
 ## Main results
 
-* `TauCeti.abs_det_vandermonde_pow_eq_prod`: the power of the absolute determinant
+* {forward}`TauCeti.abs_det_vandermonde_pow_eq_prod`: the power of the absolute determinant
   as a product over strictly increasing pairs of indices.
-* `TauCeti.prod_Ioi_sub_eq_superFactorial`: the product `∏_{i < j} (j - i)` over `i, j < n` is
-  the superfactorial `sf (n - 1)`.
-* `TauCeti.factorial_mul_sum_det_vandermonde`: **the box-sum identity for Vandermonde
-  determinants.**
-* `TauCeti.sum_mul_det_vandermonde_update_sub_one` and `TauCeti.sum_mul_prod_sub_update_sub_one`:
-  **the lowering identity for Vandermonde determinants.**
-* `TauCeti.sum_sq_mul_det_vandermonde_update_sub_one` and
-  `TauCeti.sum_sq_mul_prod_sub_update_sub_one`: **the second lowering identity**, with weight `yᵢ²`.
-* `TauCeti.prod_dvd_prod_mul_det_vandermonde` and `TauCeti.prod_dvd_prod_mul_prod_sub`:
-  **integrality for weighted Vandermonde products.**
-* `TauCeti.prod_factorial_dvd_prod_mul_det_vandermonde_sq` and
-  `TauCeti.prod_factorial_dvd_prod_mul_prod_sq_sub_sq`: **integrality for the odd Vandermonde
-  product** `∏ᵢ xᵢ · ∏_{i < j} (xⱼ² - xᵢ²)`, which is divisible by `1! · 3! ⋯ (2n - 1)!`, a
-  positive integer (`TauCeti.prod_factorial_two_mul_add_one_pos`).
-* `TauCeti.prod_factorial_dvd_prod_two_mul_add_one_mul_prod_sub_mul_add_add_one`: **integrality
-  for the Vandermonde product of the values `x (x + 1)`** weighted by `2x + 1`, which is divisible
-  by `1! · 3! ⋯ (2n - 1)!` too.
-* `TauCeti.prod_add_one_mul_factorial_dvd_prod_prod_sq_sub_sq`: **integrality for the even
-  Vandermonde product** `∏_{i < j} (xᵢ² - xⱼ²)`, which is divisible by
-  `2!/2 · 4!/2 ⋯ (2n - 2)!/2`, a positive integer
-  (`TauCeti.prod_add_one_mul_factorial_two_mul_add_one_pos`), the value of the product at the
-  nodes `n - 1, …, 1, 0` (`TauCeti.prod_prod_sq_sub_sq_eq_prod_add_one_mul_factorial`).
-* `TauCeti.exists_lt_card_sum_mul_pow_ne_zero`: **nonvanishing power sums.** For pairwise
-  distinct nodes `θᵢ` and weights `wᵢ`, not all zero, in a domain, one of the power sums
-  `∑ᵢ wᵢ θᵢ ^ k` with `k` less than the number of nodes is nonzero.
-* `TauCeti.mul_pow_eq_sum_inv_vandermonde_mul_sum_mul_pow_add`: **moment recovery.** For
-  pairwise distinct nodes `βᵢ` of a field and arbitrary weights `cᵢ`, each weighted power
-  `c_k β_k ^ n` is a fixed linear combination, with coefficients the column `k` of the inverse
-  Vandermonde matrix, of the `d` consecutive moments `∑ᵢ cᵢ βᵢ ^ (n + j)`, `j < d`.
-* `Finset.apply_eq_of_forall_sum_pow_succ_mul_eq`: **power sums determine weights.** Weightings
-  of a finite set of scalars of a domain with the same power sums in all positive degrees agree
-  at the nonzero scalars; in characteristic zero, this is how traces of powers of an operator
+* {forward}`TauCeti.prod_Ioi_sub_eq_superFactorial`: the product $`\prod_{i < j} (j - i)` over
+  $`i, j < n` is the superfactorial $`\operatorname{sf}(n - 1)`.
+* {forward}`TauCeti.factorial_mul_sum_det_vandermonde`: *the box-sum identity for Vandermonde
+  determinants.*
+* {forward}`TauCeti.sum_mul_det_vandermonde_update_sub_one` and
+  {forward}`TauCeti.sum_mul_prod_sub_update_sub_one`: *the lowering identity for Vandermonde
+  determinants.*
+* {forward}`TauCeti.sum_sq_mul_det_vandermonde_update_sub_one` and
+  {forward}`TauCeti.sum_sq_mul_prod_sub_update_sub_one`: *the second lowering identity*, with weight
+  $`y_i^2`.
+* {forward}`TauCeti.prod_dvd_prod_mul_det_vandermonde` and
+  {forward}`TauCeti.prod_dvd_prod_mul_prod_sub`: *integrality for weighted Vandermonde products.*
+* {forward}`TauCeti.prod_factorial_dvd_prod_mul_det_vandermonde_sq` and
+  {forward}`TauCeti.prod_factorial_dvd_prod_mul_prod_sq_sub_sq`: *integrality for the odd
+  Vandermonde product* $`\prod_i x_i \cdot \prod_{i < j} (x_j^2 - x_i^2)`, which is divisible by
+  $`1! \cdot 3! \cdots (2n - 1)!`, a positive integer
+  ({forward}`TauCeti.prod_factorial_two_mul_add_one_pos`).
+* {forward}`TauCeti.prod_factorial_dvd_prod_two_mul_add_one_mul_prod_sub_mul_add_add_one`:
+  *integrality for the Vandermonde product of the values $`x(x + 1)`* weighted by $`2x + 1`, which
+  is divisible by $`1! \cdot 3! \cdots (2n - 1)!` too.
+* {forward}`TauCeti.prod_add_one_mul_factorial_dvd_prod_prod_sq_sub_sq`: *integrality for the even
+  Vandermonde product* $`\prod_{i < j} (x_i^2 - x_j^2)`, which is divisible by
+  $`2!/2 \cdot 4!/2 \cdots (2n - 2)!/2`, a positive integer
+  ({forward}`TauCeti.prod_add_one_mul_factorial_two_mul_add_one_pos`), the value of the product at
+  the nodes $`n - 1, \ldots, 1, 0`
+  ({forward}`TauCeti.prod_prod_sq_sub_sq_eq_prod_add_one_mul_factorial`).
+* {forward}`TauCeti.exists_lt_card_sum_mul_pow_ne_zero`: *nonvanishing power sums.* For pairwise
+  distinct nodes $`\theta_i` and weights $`w_i`, not all zero, in a domain, one of the power sums
+  $`\sum_i w_i \theta_i^k` with $`k` less than the number of nodes is nonzero.
+* {forward}`TauCeti.mul_pow_eq_sum_inv_vandermonde_mul_sum_mul_pow_add`: *moment recovery.* For
+  pairwise distinct nodes $`\beta_i` of a field and arbitrary weights $`c_i`, each weighted power
+  $`c_k \beta_k^n` is a fixed linear combination, with coefficients the column $`k` of the inverse
+  Vandermonde matrix, of the $`d` consecutive moments $`\sum_i c_i \beta_i^{n + j}`, $`j < d`.
+* {forward}`Finset.apply_eq_of_forall_sum_pow_succ_mul_eq`: *power sums determine weights.*
+  Weightings of a finite set of scalars of a domain with the same power sums in all positive degrees
+  agree at the nonzero scalars; in characteristic zero, this is how traces of powers of an operator
   determine the dimensions of its generalized eigenspaces of nonzero eigenvalue.
-* `Matrix.rectVandermonde_one_mulVec` and `Matrix.rectVandermonde_one_mulVec_degreeLTEquiv`: the
-  product of a rectangular Vandermonde matrix with a vector is the vector of values of a polynomial
-  at the points.
-* `Matrix.rectVandermonde_one_mulVec_eq_zero_iff`: over a domain, with at least `n` distinct
-  points the rectangular Vandermonde matrix with `n` columns has trivial kernel.
-* `Matrix.rank_rectVandermonde_one`: **the rank of a rectangular Vandermonde matrix**
-  `rectVandermonde v 1 n` of distinct points is `min n |α|`.
-* `Matrix.det_eval_matrixOfPolynomials_eq_det_vandermonde_mul_prod_coeff`: over any commutative
-  ring, the determinant of the evaluation matrix of polynomials `p j` with `(p j).natDegree ≤ j`
-  is `det (vandermonde v) * ∏ i, (p i).coeff i`.
-* `Matrix.det_eval_mul_eq_prod_coeff_mul_prod_mul_det_vandermonde`: the weighted form
-  `det [pᵢ(vⱼ) g(vⱼ)] = ∏ᵢ (pᵢ).coeff i * ∏ⱼ g(vⱼ) * det (vandermonde v)`, the evaluation
-  determinant of an orthogonal polynomial ensemble.
-* `TauCeti.det_eval_eq_zero_of_card_lt_of_forall_support_subset`: over any commutative ring, an
-  evaluation matrix `(Q j).eval (α i)` has zero determinant when a finset `s` of cardinality
-  strictly greater than `t.card` indexes polynomials `Q j` each with `support ⊆ t`.
-* `Nat.Prime.not_natCast_dvd_det_vandermonde_of_injective`: for a prime `p`, if `γ : Fin n → ℤ`
-  is injective modulo `p`, then `p` does not divide the Vandermonde determinant of `γ`.
+* {forward}`Matrix.rectVandermonde_one_mulVec` and
+  {forward}`Matrix.rectVandermonde_one_mulVec_degreeLTEquiv`: the product of a rectangular
+  Vandermonde matrix with a vector is the vector of values of a polynomial at the points.
+* {forward}`Matrix.rectVandermonde_one_mulVec_eq_zero_iff`: over a domain, with at least $`n`
+  distinct points the rectangular Vandermonde matrix with $`n` columns has trivial kernel.
+* {forward}`Matrix.rank_rectVandermonde_one`: *the rank of a rectangular Vandermonde matrix*
+  $`\operatorname{rectVandermonde}(v, 1, n)` of distinct points is $`\min n |\alpha|`.
+* {forward}`Matrix.det_eval_matrixOfPolynomials_eq_det_vandermonde_mul_prod_coeff`: over any
+  commutative ring, the determinant of the evaluation matrix of polynomials $`p(j)` with
+  $`\operatorname{natDegree}(p(j)) \le j` is
+  $`\det(\operatorname{vandermonde}(v)) \cdot \prod_i \operatorname{coeff}(p(i), i)`.
+* {forward}`Matrix.det_eval_mul_eq_prod_coeff_mul_prod_mul_det_vandermonde`: the weighted form
+  $`\det [p_i(v_j) g(v_j)] = \prod_i \operatorname{coeff}(p_i, i) \cdot \prod_j g(v_j) \cdot \det(\operatorname{vandermonde}(v))`,
+  the evaluation determinant of an orthogonal polynomial ensemble.
+* {forward}`TauCeti.det_eval_eq_zero_of_card_lt_of_forall_support_subset`: over any commutative
+  ring, an evaluation matrix $`Q(j)(\alpha(i))` has zero determinant when a finset $`s` of
+  cardinality strictly greater than {name}`Finset.card` of $`t` indexes polynomials $`Q(j)` each
+  with $`\operatorname{support} \subseteq t`.
+* {forward}`Nat.Prime.not_natCast_dvd_det_vandermonde_of_injective`: for a prime $`p`, if
+  $`\gamma : \operatorname{Fin}(n) \to \mathbb{Z}` is injective modulo $`p`, then $`p` does not
+  divide the Vandermonde determinant of $`\gamma`.
 -/
 
 public section
@@ -218,9 +236,10 @@ theorem abs_det_vandermonde_pow_eq_prod {R : Type*} [CommRing R] [LinearOrder R]
     exact (Fintype.prod_equiv e _ _ fun _ ↦ rfl).symm
   rw [h, Finset.abs_prod, Finset.prod_pow]
 
-/-- The product `∏_{i < j} (j - i)` of the differences of the nodes `0, 1, ..., n - 1` is the
-superfactorial `sf (n - 1) = 0! * 1! * ... * (n-1)!`: it is the Vandermonde determinant of these
-nodes (`Matrix.det_vandermonde_id_eq_superFactorial`).  Stated over any commutative ring. -/
+/-- The product $`\prod_{i < j} (j - i)` of the differences of the nodes $`0, 1, \ldots, n - 1` is
+the superfactorial $`\operatorname{sf}(n - 1) = 0! \cdot 1! \cdots (n-1)!`: it is the Vandermonde
+determinant of these nodes ({name}`Matrix.det_vandermonde_id_eq_superFactorial`). Stated over any
+commutative ring. -/
 theorem prod_Ioi_sub_eq_superFactorial (R : Type*) [CommRing R] (n : ℕ) :
     (∏ i : Fin n, ∏ j ∈ Ioi i, ((j : R) - i)) = ((n - 1).superFactorial : R) := by
   cases n with
@@ -233,7 +252,7 @@ theorem prod_Ioi_sub_eq_superFactorial (R : Type*) [CommRing R] (n : ℕ) :
 /-! ### The box-sum identity -/
 
 /-- The Vandermonde determinant of a node vector, computed in the falling-factorial basis: the
-falling factorials are monic of degree `j`, so they give the same determinant as the powers. -/
+falling factorials are monic of degree $`j`, so they give the same determinant as the powers. -/
 private theorem det_vandermonde_eq_det_descPochhammer {R : Type*} [CommRing R] [Nontrivial R]
     (m : ℕ) (y : Fin m → R) :
     (Matrix.vandermonde y).det
@@ -242,10 +261,10 @@ private theorem det_vandermonde_eq_det_descPochhammer {R : Type*} [CommRing R] [
     (fun j => descPochhammer R (j : ℕ)) (fun j => descPochhammer_natDegree (j : ℕ))
     (fun j => monic_descPochhammer (j : ℕ))
 
-/-- **The row reduction.**  The `n × n` matrix of differences of falling factorials at the
-consecutive nodes `xᵢ`, `xᵢ₊₁` has the same determinant as the `(n+1) × (n+1)` Vandermonde matrix
-of the nodes themselves: it is obtained from the falling-factorial form of the latter by
-subtracting each row from its successor and deleting the constant column `j = 0`. -/
+/-- *The row reduction.* The $`n \times n` matrix of differences of falling factorials at the
+consecutive nodes $`x_i`, $`x_{i+1}` has the same determinant as the $`(n+1) \times (n+1)`
+Vandermonde matrix of the nodes themselves: it is obtained from the falling-factorial form of the
+latter by subtracting each row from its successor and deleting the constant column $`j = 0`. -/
 private theorem det_descPochhammer_sub_eq_det_vandermonde {n : ℕ} (x : Fin (n + 1) → ℤ) :
     (Matrix.of fun i j : Fin n =>
         (descPochhammer ℤ ((j : ℕ) + 1)).eval (x i.succ)
@@ -255,10 +274,10 @@ private theorem det_descPochhammer_sub_eq_det_vandermonde {n : ℕ} (x : Fin (n 
     Matrix.det_eq_det_of_col_zero_eq_one _ fun _ => by simp]
   simp
 
-/-- **Summing Vandermonde determinants over a box of nested intervals.**  For integers
-`x₀ ≤ x₁ ≤ ⋯ ≤ xₙ`, the Vandermonde determinant of `y`, summed over all integer vectors with
-`xᵢ ≤ yᵢ ≤ xᵢ₊₁ - 1`, is the Vandermonde determinant of `x` divided by `n !`; the statement clears
-that denominator, so it is an identity over `ℤ`.
+/-- *Summing Vandermonde determinants over a box of nested intervals.* For integers
+$`x_0 \le x_1 \le \cdots \le x_n`, the Vandermonde determinant of $`y`, summed over all integer
+vectors with $`x_i \le y_i \le x_{i+1} - 1`, is the Vandermonde determinant of {lean}`x` divided by
+$`n!`; the statement clears that denominator, so it is an identity over $`\mathbb{Z}`.
 
 The hypothesis is exactly what makes each interval a range of summation; the nodes are otherwise
 arbitrary integers, of either sign. -/
@@ -315,9 +334,9 @@ private theorem det_vandermonde_update_sub_one {R : Type*} [CommRing R] [Nontriv
   · simp
   · simp [Matrix.updateRow_ne h, Function.update_of_ne h]
 
-/-- **The left shift of a lowered node.**  Weighting by `yᵢ` the Vandermonde determinant with the
-node `yᵢ` lowered by one gives `yᵢ` times the falling-factorial determinant of `y`, less the same
-determinant with its `i`-th row scaled entry by entry by the degrees `j`. -/
+/-- *The left shift of a lowered node.* Weighting by $`y_i` the Vandermonde determinant with the
+node $`y_i` lowered by one gives $`y_i` times the falling-factorial determinant of {lean}`y`, less
+the same determinant with its {lean}`i`-th row scaled entry by entry by the degrees $`j`. -/
 private theorem mul_det_vandermonde_update_sub_one {R : Type*} [CommRing R] [Nontrivial R] {m : ℕ}
     (y : Fin m → R) (i : Fin m) {N : Matrix (Fin m) (Fin m) R}
     (hNdef : N = Matrix.of fun k j : Fin m => (descPochhammer R (j : ℕ)).eval (y k)) :
@@ -343,9 +362,9 @@ private theorem mul_det_vandermonde_update_sub_one {R : Type*} [CommRing R] [Non
   rw [det_vandermonde_update_sub_one, ← Matrix.det_updateRow_smul, ← hNdef, hrow, hsplit,
     Matrix.det_updateRow_smul, Matrix.updateRow_eq_self]
 
-/-- **The lowering identity for Vandermonde determinants.**  Lowering a single node by one and
+/-- *The lowering identity for Vandermonde determinants.*  Lowering a single node by one and
 weighting by that node, then summing over the nodes, multiplies the Vandermonde determinant by the
-total of the nodes less `0 + 1 + ⋯ + (m - 1)`. -/
+total of the nodes less $`0 + 1 + \cdots + (m - 1)`. -/
 theorem sum_mul_det_vandermonde_update_sub_one {R : Type*} [CommRing R] {m : ℕ} (y : Fin m → R) :
     (∑ i, y i * (Matrix.vandermonde (Function.update y i (y i - 1))).det)
       = ((∑ i, y i) - ∑ i : Fin m, ((i : ℕ) : R)) * (Matrix.vandermonde y).det := by
@@ -358,8 +377,8 @@ theorem sum_mul_det_vandermonde_update_sub_one {R : Type*} [CommRing R] {m : ℕ
     det_vandermonde_eq_det_descPochhammer]
   ring
 
-/-- Replacing each column `j` of the falling-factorial matrix by the column of the next falling
-factorial, with weight `w j`, and summing the determinants: every column but the last now repeats
+/-- Replacing each column $`j` of the falling-factorial matrix by the column of the next falling
+factorial, with weight $`w(j)`, and summing the determinants: every column but the last now repeats
 its successor, so only the last one survives. -/
 private theorem sum_det_updateRow_mul_descPochhammer_succ {R : Type*} [CommRing R] {k : ℕ}
     (y : Fin (k + 1) → R) (w : Fin (k + 1) → R) :
@@ -392,11 +411,11 @@ private theorem sum_det_updateRow_mul_descPochhammer_succ {R : Type*} [CommRing 
   rw [hrow, Finset.sum_congr rfl fun j _ => hcol j, Fin.sum_univ_castSucc,
     Finset.sum_eq_zero fun j _ => by rw [hzero j, mul_zero], zero_add, Fin.val_last]
 
-/-- **The second lowering identity for Vandermonde determinants.**  Lowering a single node by one
-and weighting by the square of that node, then summing over the nodes, multiplies the Vandermonde
-determinant by `∑ yᵢ² - ∑ i² - (m - 1) (∑ yᵢ - ∑ i)`, the sums of `i` running over
-`0, 1, …, m - 1`.  Together with `TauCeti.sum_mul_det_vandermonde_update_sub_one` it computes the
-lowering sum for the weights `yᵢ`, `yᵢ²` and their linear combinations. -/
+/-- *The second lowering identity for Vandermonde determinants.* Lowering a single node by one and
+weighting by the square of that node, then summing over the nodes, multiplies the Vandermonde
+determinant by $`\sum y_i^2 - \sum i^2 - (m - 1)(\sum y_i - \sum i)`, the sums of $`i` running over
+$`0, 1, \ldots, m - 1`. Together with {name}`TauCeti.sum_mul_det_vandermonde_update_sub_one` it
+computes the lowering sum for the weights $`y_i`, $`y_i^2` and their linear combinations. -/
 theorem sum_sq_mul_det_vandermonde_update_sub_one {R : Type*} [CommRing R] {m : ℕ}
     (y : Fin m → R) :
     (∑ i, y i ^ 2 * (Matrix.vandermonde (Function.update y i (y i - 1))).det)
@@ -451,9 +470,9 @@ theorem sum_sq_mul_det_vandermonde_update_sub_one {R : Type*} [CommRing R] {m : 
   push_cast
   ring
 
-/-- The Vandermonde determinant of the first `m` values of a sequence, as a product of the
-differences over the ordered pairs of `Finset.range m`.  The sign is left as an unevaluated power
-of `-1`: the lowering identity multiplies it into both of its sides, where it cancels. -/
+/-- The Vandermonde determinant of the first {lean}`m` values of a sequence, as a product of the
+differences over the ordered pairs of {lean}`Finset.range m`. The sign is left as an unevaluated
+power of $`-1`: the lowering identity multiplies it into both of its sides, where it cancels. -/
 private theorem det_vandermonde_eq_prod_range {R : Type*} [CommRing R] (m : ℕ) (b : ℕ → R) :
     (Matrix.vandermonde fun i : Fin m => b i).det
       = (-1) ^ (∑ i : Fin m, (Finset.Ioi i).card)
@@ -467,10 +486,10 @@ private theorem det_vandermonde_eq_prod_range {R : Type*} [CommRing R] (m : ℕ)
   rw [Matrix.det_vandermonde, Finset.prod_congr rfl fun i _ => hIoi i, Finset.prod_mul_distrib,
     Finset.prod_pow_eq_pow_sum, Fin.prod_prod_Ioi_eq_prod_range_prod_Ico m fun k l => b k - b l]
 
-/-- Unwinding a weighted lowering identity: if weighting by `g yᵢ` the Vandermonde determinants
-with one node `yᵢ` lowered by one, and summing over the nodes, gives `c` times the Vandermonde
-determinant, then the same holds for the products of the differences over the ordered pairs of an
-initial segment of `ℕ`. -/
+/-- Unwinding a weighted lowering identity: if weighting by $`g y_i` the Vandermonde determinants
+with one node $`y_i` lowered by one, and summing over the nodes, gives {lean}`c` times the
+Vandermonde determinant, then the same holds for the products of the differences over the ordered
+pairs of an initial segment of $`\mathbb{N}`. -/
 private theorem sum_mul_prod_sub_update_sub_one_of_det {R : Type*} [CommRing R] (m : ℕ)
     (b : ℕ → R) (g : R → R) (c : R)
     (h : (∑ i : Fin m, g (b i) *
@@ -504,11 +523,11 @@ private theorem sum_mul_prod_sub_update_sub_one_of_det {R : Type*} [CommRing R] 
   apply ((isUnit_neg_one (α := R)).pow (∑ i : Fin m, (Finset.Ioi i).card)).mul_right_inj.mp
   simpa only [Finset.mul_sum, mul_left_comm] using h
 
-/-- **The lowering identity, unwound.**  For a sequence in a commutative ring, the product of the
+/-- *The lowering identity, unwound.* For a sequence in a commutative ring, the product of the
 differences over the ordered pairs below a bound, with one term of the sequence lowered by one and
 the result weighted by that term, summed over the terms below the bound, is the total of the terms
-below the bound less `0 + 1 + ⋯ + (m - 1)`, times the product of the differences of the original
-sequence. -/
+below the bound less $`0 + 1 + \cdots + (m - 1)`, times the product of the differences of the
+original sequence. -/
 theorem sum_mul_prod_sub_update_sub_one {R : Type*} [CommRing R] (m : ℕ) (b : ℕ → R) :
     (∑ i ∈ Finset.range m, b i *
         ∏ k ∈ Finset.range m, ∏ l ∈ Finset.Ico (k + 1) m,
@@ -519,11 +538,11 @@ theorem sum_mul_prod_sub_update_sub_one {R : Type*} [CommRing R] (m : ℕ) (b : 
   exact sum_mul_prod_sub_update_sub_one_of_det m b id _
     (sum_mul_det_vandermonde_update_sub_one fun i : Fin m => b i)
 
-/-- **The second lowering identity, unwound.**  For a sequence in a commutative ring, the product
-of the differences over the ordered pairs below a bound `m`, with one term of the sequence lowered
-by one and the result weighted by the square of that term, summed over the terms below the bound,
-is `∑ bᵢ² - ∑ i² - (m - 1) (∑ bᵢ - ∑ i)` times the product of the differences of the original
-sequence, all sums running over `i < m`. -/
+/-- *The second lowering identity, unwound.* For a sequence in a commutative ring, the product of
+the differences over the ordered pairs below a bound {lean}`m`, with one term of the sequence
+lowered by one and the result weighted by the square of that term, summed over the terms below the
+bound, is $`\sum b_i^2 - \sum i^2 - (m - 1)(\sum b_i - \sum i)` times the product of the differences
+of the original sequence, all sums running over $`i < m`. -/
 theorem sum_sq_mul_prod_sub_update_sub_one {R : Type*} [CommRing R] (m : ℕ) (b : ℕ → R) :
     (∑ i ∈ Finset.range m, b i ^ 2 *
         ∏ k ∈ Finset.range m, ∏ l ∈ Finset.Ico (k + 1) m,
@@ -537,8 +556,8 @@ theorem sum_sq_mul_prod_sub_update_sub_one {R : Type*} [CommRing R] (m : ℕ) (b
   exact sum_mul_prod_sub_update_sub_one_of_det m b (· ^ 2) _
     (sum_sq_mul_det_vandermonde_update_sub_one fun i : Fin m => b i)
 
-/-- Over a domain, the matrix of falling factorials `(descPochhammer R i).eval (x j)` has nonzero
-determinant at pairwise distinct nodes. -/
+/-- Over a domain, the matrix of falling factorials $`\operatorname{descPochhammer}(R, i)(x(j))` has
+nonzero determinant at pairwise distinct nodes. -/
 theorem det_descPochhammer_eval_ne_zero {R : Type*} [CommRing R] [IsDomain R] {n : ℕ}
     {x : Fin n → R} (hx : Function.Injective x) :
     (Matrix.of fun i j : Fin n => (descPochhammer R (i : ℕ)).eval (x j)).det ≠ 0 := by
@@ -548,12 +567,12 @@ theorem det_descPochhammer_eval_ne_zero {R : Type*} [CommRing R] [IsDomain R] {n
 
 /-! ### Integrality of weighted Vandermonde determinants -/
 
-/-- **Integrality for a weighted Vandermonde determinant.**  Let `p j` be monic of degree `j` and
-suppose that `d j` divides the weighted value `w i * (p j).eval (u i)` at every node.  Then
-`∏ j, d j` divides `∏ i, w i * det (vandermonde u)`: replacing the column of `u^j` by that of the
-values of `p j` does not change the determinant, after which column `j` of the weighted matrix is a
-multiple of `d j`.  With `p j` the falling factorial and `w = 1` this is the argument of Mathlib's
-`Matrix.superFactorial_dvd_vandermonde_det`. -/
+/-- *Integrality for a weighted Vandermonde determinant.* Let $`p(j)` be monic of degree $`j` and
+suppose that $`d(j)` divides the weighted value $`w(i) \cdot p(j)(u(i))` at every node. Then
+{lean}`∏ j, d j` divides {lean}`∏ i, w i * det (vandermonde u)`: replacing the column of $`u^j` by
+that of the values of $`p(j)` does not change the determinant, after which column $`j` of the
+weighted matrix is a multiple of $`d(j)`. With $`p(j)` the falling factorial and $`w = 1` this is
+the argument of Mathlib's {name}`Matrix.superFactorial_dvd_vandermonde_det`. -/
 theorem prod_dvd_prod_mul_det_vandermonde {R : Type*} [CommRing R] {n : ℕ} (u w d : Fin n → R)
     (p : Fin n → R[X]) (hdeg : ∀ j, (p j).natDegree = j) (hmonic : ∀ j, (p j).Monic)
     (hdvd : ∀ i j, d j ∣ w i * (p j).eval (u i)) :
@@ -571,12 +590,12 @@ theorem prod_dvd_prod_mul_det_vandermonde {R : Type*} [CommRing R] {n : ℕ} (u 
   rw [hmat, hrow]
   exact dvd_mul_right _ _
 
-/-- **Integrality for a weighted Vandermonde product.**  For sequences of nodes `uₖ` and weights
-`wₖ`, if `p j` is monic of degree `j` for `j < m` and `d j` divides `wᵢ * (p j).eval (uᵢ)` for
-`i, j < m`, then
-`∏_{k < m} d k` divides `∏_{k < m} wₖ · ∏_{k < l < m} (uₖ - uₗ)`.  This is
-`TauCeti.prod_dvd_prod_mul_det_vandermonde` with the determinant expanded; the sign relating the two
-orders of the differences does not affect divisibility. -/
+/-- *Integrality for a weighted Vandermonde product.* For sequences of nodes $`u_k` and weights
+$`w_k`, if $`p(j)` is monic of degree $`j` for $`j < m` and $`d(j)` divides $`w_i \cdot p(j)(u_i)`
+for $`i, j < m`, then $`\prod_{k < m} d k` divides
+$`\prod_{k < m} w_k \cdot \prod_{k < l < m} (u_k - u_l)`. This is
+{name}`TauCeti.prod_dvd_prod_mul_det_vandermonde` with the determinant expanded; the sign relating
+the two orders of the differences does not affect divisibility. -/
 theorem prod_dvd_prod_mul_prod_sub {R : Type*} [CommRing R] (m : ℕ) (u w d : ℕ → R)
     (p : ℕ → R[X]) (hdeg : ∀ j < m, (p j).natDegree = j) (hmonic : ∀ j < m, (p j).Monic)
     (hdvd : ∀ i < m, ∀ j < m, d j ∣ w i * (p j).eval (u i)) :
@@ -591,16 +610,17 @@ theorem prod_dvd_prod_mul_prod_sub {R : Type*} [CommRing R] (m : ℕ) (u w d : �
 
 /-! ### Products of squared differences, weighted by the nodes -/
 
-/-- The divisor `1! · 3! ⋯ (2n - 1)!` of the odd Vandermonde product is positive, so it may be
-cancelled. -/
+/-- The divisor $`1! \cdot 3! \cdots (2n - 1)!` of the odd Vandermonde product is positive, so it
+may be cancelled. -/
 theorem prod_factorial_two_mul_add_one_pos (n : ℕ) :
     0 < ∏ k ∈ Finset.range n, ((2 * k + 1).factorial : ℤ) := by
   exact_mod_cast Nat.prod_factorial_pos (Finset.range n) fun k => 2 * k + 1
 
-/-- **Integrality for the odd Vandermonde product.**  For integer nodes `xᵢ`, the product
-`∏ᵢ xᵢ · det (vandermonde (xᵢ²)) = ∏ᵢ xᵢ · ∏_{i < j} (xⱼ² - xᵢ²)` is divisible by
-`1! · 3! ⋯ (2n - 1)!`.  This is the analogue, for the odd powers `x, x³, …, x^{2n-1}`, of
-Mathlib's `Matrix.superFactorial_dvd_vandermonde_det` for the powers `1, x, …, x^{n-1}`. -/
+/-- *Integrality for the odd Vandermonde product.* For integer nodes $`x_i`, the product
+$`\prod_i x_i \cdot \det(\operatorname{vandermonde}(x_i^2)) = \prod_i x_i \cdot \prod_{i < j} (x_j^2 - x_i^2)`
+is divisible by $`1! \cdot 3! \cdots (2n - 1)!`. This is the analogue, for the odd powers
+$`x, x^3, \ldots, x^{2n-1}`, of Mathlib's {name}`Matrix.superFactorial_dvd_vandermonde_det` for the
+powers $`1, x, \ldots, x^{n-1}`. -/
 theorem prod_factorial_dvd_prod_mul_det_vandermonde_sq {n : ℕ} (x : Fin n → ℤ) :
     (∏ k ∈ Finset.range n, ((2 * k + 1).factorial : ℤ))
       ∣ (∏ i, x i) * (Matrix.vandermonde fun i => x i ^ 2).det := by
@@ -613,9 +633,10 @@ theorem prod_factorial_dvd_prod_mul_det_vandermonde_sq {n : ℕ} (x : Fin n → 
     (fun j => monic_prod_X_sub_C _ _)
     fun i j => by simpa [eval_prod] using factorial_dvd_mul_prod_sq_sub_sq j (x i)
 
-/-- **Integrality for the odd Vandermonde product, unwound.**  For a sequence of integers, the
-product `∏_{k < m} bₖ · ∏_{k < l < m} (bₖ² - bₗ²)` is divisible by `1! · 3! ⋯ (2m - 1)!`.  This is
-`TauCeti.prod_factorial_dvd_prod_mul_det_vandermonde_sq` with the determinant expanded. -/
+/-- *Integrality for the odd Vandermonde product, unwound.* For a sequence of integers, the product
+$`\prod_{k < m} b_k \cdot \prod_{k < l < m} (b_k^2 - b_l^2)` is divisible by
+$`1! \cdot 3! \cdots (2m - 1)!`. This is
+{name}`TauCeti.prod_factorial_dvd_prod_mul_det_vandermonde_sq` with the determinant expanded. -/
 theorem prod_factorial_dvd_prod_mul_prod_sq_sub_sq (m : ℕ) (b : ℕ → ℤ) :
     (∏ k ∈ Finset.range m, ((2 * k + 1).factorial : ℤ))
       ∣ ∏ k ∈ Finset.range m, b k * ∏ l ∈ Finset.Ico (k + 1) m, (b k ^ 2 - b l ^ 2) :=
@@ -625,15 +646,16 @@ theorem prod_factorial_dvd_prod_mul_prod_sq_sub_sq (m : ℕ) (b : ℕ → ℤ) :
     (fun j _ => monic_prod_X_sub_C _ _)
     fun i _ j _ => by simpa [eval_prod] using factorial_dvd_mul_prod_sq_sub_sq j (b i)
 
-/-- The divisor `2!/2 · 4!/2 ⋯ (2m)!/2` of the even Vandermonde product is positive, so it may
-be cancelled. -/
+/-- The divisor $`2!/2 \cdot 4!/2 \cdots (2m)!/2` of the even Vandermonde product is positive, so it
+may be cancelled. -/
 theorem prod_add_one_mul_factorial_two_mul_add_one_pos (m : ℕ) :
     0 < ∏ k ∈ Finset.range m, ((k + 1) * (2 * k + 1).factorial : ℤ) :=
   Finset.prod_pos fun k _ => by positivity
 
-/-- The products `∏_{c < j} (j² - c²)` for `j < m`, the rows of the even Vandermonde product at the
-nodes `m - 1, …, 1, 0`, multiply to `2!/2 · 4!/2 ⋯ (2m - 2)!/2`: the row `j = k + 1` is
-`(k + 1) (2k + 1)!` (`TauCeti.prod_sq_sub_sq_eq_mul_factorial`) and the row `j = 0` is empty. -/
+/-- The products $`\prod_{c < j} (j^2 - c^2)` for $`j < m`, the rows of the even Vandermonde product
+at the nodes $`m - 1, \ldots, 1, 0`, multiply to $`2!/2 \cdot 4!/2 \cdots (2m - 2)!/2`: the row
+$`j = k + 1` is $`(k + 1)(2k + 1)!` ({name}`TauCeti.prod_sq_sub_sq_eq_mul_factorial`) and the row
+$`j = 0` is empty. -/
 theorem prod_prod_sq_sub_sq_eq_prod_add_one_mul_factorial {R : Type*} [CommRing R] (m : ℕ) :
     ∏ j ∈ Finset.range m, ∏ c ∈ Finset.range j, ((j : R) ^ 2 - (c : R) ^ 2)
       = ∏ k ∈ Finset.range (m - 1), ((k + 1) * (2 * k + 1).factorial : R) := by
@@ -644,12 +666,12 @@ theorem prod_prod_sq_sub_sq_eq_prod_add_one_mul_factorial {R : Type*} [CommRing 
     exact Finset.prod_congr rfl fun k _ => by
       exact_mod_cast prod_sq_sub_sq_eq_mul_factorial (R := R) k
 
-/-- **Integrality for the even Vandermonde product.**  For a sequence of integers, the product
-`∏_{k < l < m} (bₖ² - bₗ²)` is divisible by `∏_{k < m - 1} (k + 1) (2k + 1)!`, that is, by
-`2!/2 · 4!/2 ⋯ (2m - 2)!/2`.  In the Vandermonde determinant of the squares, the column of
-`(x²)^j` may be replaced by the column of `∏_{c < j} (x² - c²)`, whose values at the integers are
-multiples of its value `∏_{c < j} (j² - c²)` at `x = j`
-(`TauCeti.mul_factorial_dvd_prod_sq_sub_sq`). -/
+/-- *Integrality for the even Vandermonde product.* For a sequence of integers, the product
+$`\prod_{k < l < m} (b_k^2 - b_l^2)` is divisible by $`\prod_{k < m - 1} (k + 1) (2k + 1)!`, that
+is, by $`2!/2 \cdot 4!/2 \cdots (2m - 2)!/2`. In the Vandermonde determinant of the squares, the
+column of $`(x^2)^j` may be replaced by the column of $`\prod_{c < j} (x^2 - c^2)`, whose values at
+the integers are multiples of its value $`\prod_{c < j} (j^2 - c^2)` at $`x = j`
+({name}`TauCeti.mul_factorial_dvd_prod_sq_sub_sq`). -/
 theorem prod_add_one_mul_factorial_dvd_prod_prod_sq_sub_sq (m : ℕ) (b : ℕ → ℤ) :
     (∏ k ∈ Finset.range (m - 1), ((k + 1) * (2 * k + 1).factorial : ℤ))
       ∣ ∏ k ∈ Finset.range m, ∏ l ∈ Finset.Ico (k + 1) m, (b k ^ 2 - b l ^ 2) := by
@@ -669,15 +691,15 @@ theorem prod_add_one_mul_factorial_dvd_prod_prod_sq_sub_sq (m : ℕ) (b : ℕ �
         exact mul_factorial_dvd_prod_sq_sub_sq k (b i)
   simpa only [prod_prod_sq_sub_sq_eq_prod_add_one_mul_factorial, one_mul] using h
 
-/-! ### The Vandermonde product of `x (x + 1)`, weighted by `2x + 1` -/
+/-! ### The Vandermonde product of $`x(x + 1)`, weighted by $`2x + 1` -/
 
-/-- **Integrality for the Vandermonde product of the values `x (x + 1)`.**  For a sequence of
-integers, the product `∏_{k < m} (2bₖ + 1) · ∏_{k < l < m} (bₖ - bₗ) (bₖ + bₗ + 1)` is divisible by
-`1! · 3! ⋯ (2m - 1)!`.  The factors are the differences `bₖ (bₖ + 1) - bₗ (bₗ + 1)`, so in the
-Vandermonde determinant of the nodes `x (x + 1)`, weighted by `2x + 1`, the column of
-`(x (x + 1))^j` may be replaced by the column of `∏_{c < j} (x - c) (x + c + 1)`, whose weighted
-values are multiples of `(2j + 1)!`
-(`TauCeti.factorial_dvd_two_mul_add_one_mul_prod_sub_mul_add_add_one`). -/
+/-- *Integrality for the Vandermonde product of the values $`x(x + 1)`.* For a sequence of integers,
+the product $`\prod_{k < m} (2b_k + 1) \cdot \prod_{k < l < m} (b_k - b_l) (b_k + b_l + 1)` is
+divisible by $`1! \cdot 3! \cdots (2m - 1)!`. The factors are the differences
+$`b_k (b_k + 1) - b_l (b_l + 1)`, so in the Vandermonde determinant of the nodes $`x(x + 1)`,
+weighted by $`2x + 1`, the column of $`(x (x + 1))^j` may be replaced by the column of
+$`\prod_{c < j} (x - c) (x + c + 1)`, whose weighted values are multiples of $`(2j + 1)!`
+({name}`TauCeti.factorial_dvd_two_mul_add_one_mul_prod_sub_mul_add_add_one`). -/
 theorem prod_factorial_dvd_prod_two_mul_add_one_mul_prod_sub_mul_add_add_one (m : ℕ)
     (b : ℕ → ℤ) :
     (∏ k ∈ Finset.range m, ((2 * k + 1).factorial : ℤ))
@@ -698,10 +720,10 @@ theorem prod_factorial_dvd_prod_two_mul_add_one_mul_prod_sub_mul_add_add_one (m 
 
 /-! ### Nonvanishing power sums -/
 
-/-- **Nonvanishing power sums.** Let `θ` be pairwise distinct on a finite set `s` of indices of a
-domain, and let `w` be nonzero somewhere on `s`. Then one of the power sums
-`∑ i ∈ s, w i * θ i ^ k` with `k < #s` is nonzero, since the Vandermonde matrix of the nodes has
-nonzero determinant, so it has trivial kernel. -/
+/-- *Nonvanishing power sums.* Let {lean}`θ` be pairwise distinct on a finite set {lean}`s` of
+indices of a domain, and let {lean}`w` be nonzero somewhere on {lean}`s`. Then one of the power sums
+{lean}`fun k : ℕ => ∑ i ∈ s, w i * θ i ^ k` with {forward_lean}`k < #s` is nonzero, since the
+Vandermonde matrix of the nodes has nonzero determinant, so it has trivial kernel. -/
 theorem exists_lt_card_sum_mul_pow_ne_zero {ι R : Type*} [CommRing R] [IsDomain R]
     {s : Finset ι} {θ w : ι → R} (hθ : Set.InjOn θ s) (hw : ∃ i ∈ s, w i ≠ 0) :
     ∃ k < #s, ∑ i ∈ s, w i * θ i ^ k ≠ 0 := by
@@ -718,11 +740,12 @@ theorem exists_lt_card_sum_mul_pow_ne_zero {ι R : Type*} [CommRing R] [IsDomain
 
 /-! ### Moment recovery -/
 
-/-- **Recovering a weighted power from a window of moments.** Let `β` be pairwise distinct nodes
-of a field and `c` arbitrary weights. The `d` consecutive moments `∑ i, c i * β i ^ (n + j)`,
-`j < d`, form the row vector `(c i * β i ^ n)ᵢ` multiplied by the Vandermonde matrix of `β`, so
-pairing them with the column `k` of its inverse gives back the weighted power `c k * β k ^ n`.
-Zero nodes are allowed, and `n = 0` recovers the weight `c k` from the moments of order `< d`. -/
+/-- *Recovering a weighted power from a window of moments.* Let {lean}`β` be pairwise distinct nodes
+of a field and {lean}`c` arbitrary weights. The {lean}`d` consecutive moments
+{lean}`fun j : ℕ => ∑ i, c i * β i ^ (n + j)`, $`j < d`, form the row vector $`(c(i) \beta(i)^n)_i`
+multiplied by the Vandermonde matrix of {lean}`β`, so pairing them with the column {lean}`k` of its
+inverse gives back the weighted power {lean}`c k * β k ^ n`. Zero nodes are allowed, and $`n = 0`
+recovers the weight {lean}`c k` from the moments of order $`< d`. -/
 theorem mul_pow_eq_sum_inv_vandermonde_mul_sum_mul_pow_add {K : Type*} [Field K] {d : ℕ}
     {β : Fin d → K} (hβ : Function.Injective β) (c : Fin d → K) (n : ℕ) (k : Fin d) :
     c k * β k ^ n = ∑ j, (vandermonde β)⁻¹ j k * ∑ i, c i * β i ^ (n + j) := by
@@ -737,12 +760,12 @@ end TauCeti
 
 namespace Finset
 
-/-- **Power sums over a finite set of scalars determine the weights of the nonzero scalars.** If
-two weightings `f` and `g` of a finite set `s` of elements of a domain `M` have the same weighted
-power sums `∑ μ ∈ s, μ ^ k * f μ` in every positive degree `k`, then they agree at every nonzero
-`μ ∈ s`. Distinct scalars have linearly independent sequences of powers
-(`TauCeti.exists_lt_card_sum_mul_pow_ne_zero`). The weight of `0` is invisible in positive
-degrees. -/
+/-- *Power sums over a finite set of scalars determine the weights of the nonzero scalars.* If two
+weightings {lean}`f` and {lean}`g` of a finite set {lean}`s` of elements of a domain {lean}`M` have
+the same weighted power sums {lean}`fun k : ℕ => ∑ μ ∈ s, μ ^ k * f μ` in every positive degree
+$`k`, then they agree at every nonzero $`\mu \in s`. Distinct scalars have linearly independent
+sequences of powers ({name}`TauCeti.exists_lt_card_sum_mul_pow_ne_zero`). The weight of $`0` is
+invisible in positive degrees. -/
 theorem apply_eq_of_forall_sum_pow_succ_mul_eq {M : Type*} [CommRing M] [IsDomain M]
     (s : Finset M) {f g : M → M}
     (h : ∀ l : ℕ, ∑ μ ∈ s, μ ^ (l + 1) * f μ = ∑ μ ∈ s, μ ^ (l + 1) * g μ) {μ : M}
@@ -774,22 +797,23 @@ theorem det_vandermonde_append {R : Type*} [CommRing R] {n m : ℕ}
 
 variable {R K α : Type*} [CommRing R] [Field K] {n : ℕ}
 
-/-- The product of the rectangular Vandermonde matrix with a vector `ξ` is the vector of values of
-the polynomial `∑ j, ξ j X ^ j` at the points. -/
+/-- The product of the rectangular Vandermonde matrix with a vector {lean}`ξ` is the vector of
+values of the polynomial $`\sum_j \xi(j) X^j` at the points. -/
 @[simp]
 theorem rectVandermonde_one_mulVec (v : α → R) (n : ℕ) (ξ : Fin n → R) (a : α) :
     (rectVandermonde v 1 n *ᵥ ξ) a = ∑ j, ξ j * v a ^ (j : ℕ) := by
   simp [mulVec, dotProduct, rectVandermonde_apply, mul_comm]
 
-/-- The value of a polynomial of degree less than `n` at a point is the product of the row of the
-rectangular Vandermonde matrix at that point with its coefficients. -/
+/-- The value of a polynomial of degree less than {lean}`n` at a point is the product of the row of
+the rectangular Vandermonde matrix at that point with its coefficients. -/
 theorem rectVandermonde_one_mulVec_degreeLTEquiv (v : α → R) (n : ℕ)
     (p : degreeLT R n) (a : α) :
     (rectVandermonde v 1 n *ᵥ degreeLTEquiv R n p) a = (p : R[X]).eval (v a) := by
   rw [rectVandermonde_one_mulVec, eval_eq_sum_degreeLTEquiv p.property]
 
-/-- If there are at least `n` distinct points, the rectangular Vandermonde matrix with `n` columns
-has trivial kernel: a polynomial of degree less than `n` vanishing at `n` points is zero. -/
+/-- If there are at least {lean}`n` distinct points, the rectangular Vandermonde matrix with
+{lean}`n` columns has trivial kernel: a polynomial of degree less than {lean}`n` vanishing at
+{lean}`n` points is zero. -/
 theorem rectVandermonde_one_mulVec_eq_zero_iff [IsDomain R] {v : α → R}
     (hv : Function.Injective v) (hn : (n : ℕ∞) ≤ ENat.card α) {ξ : Fin n → R} :
     rectVandermonde v 1 n *ᵥ ξ = 0 ↔ ξ = 0 := by
@@ -812,8 +836,8 @@ theorem rectVandermonde_one_mulVec_eq_zero_iff [IsDomain R] {v : α → R}
       rw [← rectVandermonde_one_mulVec_degreeLTEquiv, h, Pi.zero_apply]
   rw [show p = 0 from Subtype.ext hp, map_zero]
 
-/-- **The rank of a rectangular Vandermonde matrix.** For distinct points `v : α → K`, the matrix
-with rows `1, v a, …, v a ^ (n - 1)` has rank `min n |α|`. -/
+/-- *The rank of a rectangular Vandermonde matrix.* For distinct points $`v : \alpha \to K`, the
+matrix with rows $`1, v a, \ldots, v a^{n - 1}` has rank $`\min n |\alpha|`. -/
 theorem rank_rectVandermonde_one {v : α → K} (hv : Function.Injective v) (n : ℕ) :
     ((rectVandermonde v 1 n).rank : ℕ∞) = min (n : ℕ∞) (ENat.card α) := by
   classical
@@ -850,9 +874,10 @@ theorem rank_rectVandermonde_one_of_card_le [Fintype α] {v : α → K}
 
 end Matrix
 
-/-- For any family of polynomials `p : Fin n → R[X]` over a commutative ring `R` satisfying
-`(p i).natDegree ≤ i`, the determinant of the evaluation matrix `((p j).eval (v i))` equals
-`det (vandermonde v)` times the product of the degree-`i` coefficients `(p i).coeff i`. -/
+/-- For any family of polynomials $`p : \operatorname{Fin}(n) \to R[X]` over a commutative ring
+{lean}`R` satisfying {lean}`∀ i, (p i).natDegree ≤ i`, the determinant of the evaluation matrix
+{lean}`Matrix.of fun i j : Fin n ↦ (p j).eval (v i)` equals $`\det(\operatorname{vandermonde}(v))`
+times the product of the degree-$`i` coefficients {lean}`fun i : Fin n => (p i).coeff i`. -/
 theorem _root_.Matrix.det_eval_matrixOfPolynomials_eq_det_vandermonde_mul_prod_coeff {R : Type*}
     [CommRing R] {n : ℕ} (v : Fin n → R) (p : Fin n → Polynomial R)
     (hdeg : ∀ i, (p i).natDegree ≤ i) :
@@ -863,9 +888,10 @@ theorem _root_.Matrix.det_eval_matrixOfPolynomials_eq_det_vandermonde_mul_prod_c
       (Matrix.matrixOfPolynomials_isUpperTriangular p hdeg)]
   simp only [Matrix.of_apply]
 
-/-- **The weighted evaluation determinant**: for polynomials `p : Fin n → R[X]` over a commutative
-ring with `(p i).natDegree ≤ i` and any weight `g : R → R`, the determinant of
-`[(p i).eval (v j) * g (v j)]` is `∏ i, (p i).coeff i * ∏ j, g (v j) * det (vandermonde v)`. -/
+/-- *The weighted evaluation determinant*: for polynomials $`p : \operatorname{Fin}(n) \to R[X]`
+over a commutative ring with {lean}`∀ i, (p i).natDegree ≤ i` and any weight $`g : R \to R`, the
+determinant of {lean}`Matrix.of fun i j : Fin n ↦ (p i).eval (v j) * g (v j)` is
+{lean}`(∏ i, (p i).coeff i) * (∏ j, g (v j)) * (Matrix.vandermonde v).det`. -/
 theorem _root_.Matrix.det_eval_mul_eq_prod_coeff_mul_prod_mul_det_vandermonde {R : Type*}
     [CommRing R] {n : ℕ} (p : Fin n → Polynomial R) (hp : ∀ i, (p i).natDegree ≤ i) (g : R → R)
     (v : Fin n → R) :
@@ -881,9 +907,10 @@ theorem _root_.Matrix.det_eval_mul_eq_prod_coeff_mul_prod_mul_det_vandermonde {R
 
 namespace TauCeti
 
-/-- If a finset `s : Finset ι` of cardinality strictly greater than `t.card` indexes polynomials in
-a family `Q : ι → Polynomial R` over a commutative ring `R` each having `support ⊆ t`, then the
-evaluation matrix `(Q j).eval (α i)` has zero determinant. -/
+/-- If a finset {lean}`s : Finset ι` of cardinality strictly greater than {lean}`t.card` indexes
+polynomials in a family {lean}`Q : ι → Polynomial R` over a commutative ring {lean}`R` each having
+$`\operatorname{support} \subseteq t`, then the evaluation matrix $`Q(j)(\alpha(i))` has zero
+determinant. -/
 theorem det_eval_eq_zero_of_card_lt_of_forall_support_subset {R ι : Type*} [CommRing R]
     [Fintype ι] [DecidableEq ι] (α : ι → R) (Q : ι → Polynomial R) {s : Finset ι}
     {t : Finset ℕ} (hs : t.card < s.card) (hsupp : ∀ j ∈ s, (Q j).support ⊆ t) :
@@ -902,8 +929,8 @@ theorem det_eval_eq_zero_of_card_lt_of_forall_support_subset {R ι : Type*} [Com
   rw [hrow]
   exact Submodule.sum_mem _ fun d _ ↦ Submodule.smul_mem _ _ (Submodule.subset_span ⟨d, rfl⟩)
 
-/-- If `γ : Fin n → ℤ` is injective modulo a prime `p`, then `p` does not divide the integer
-Vandermonde determinant of `γ`. -/
+/-- If {lean}`γ : Fin n → ℤ` is injective modulo a prime {lean}`p`, then {lean}`p` does not divide
+the integer Vandermonde determinant of {lean}`γ`. -/
 theorem _root_.Nat.Prime.not_natCast_dvd_det_vandermonde_of_injective {p n : ℕ} (hp : p.Prime)
     {γ : Fin n → ℤ} (hγ : Function.Injective fun i ↦ (γ i : ZMod p)) :
     ¬ (p : ℤ) ∣ (Matrix.vandermonde γ).det := by

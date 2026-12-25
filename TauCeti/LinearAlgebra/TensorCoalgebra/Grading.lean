@@ -6,34 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The internal total-degree grading of reduced tensor words
 
-The total-letter-degree pieces `TauCeti.ReducedTensorWords.gradedPiece G D` of the reduced tensor
-coalgebra form an internal direct sum, `TauCeti.ReducedTensorWords.grading G`.  Independence is
-inherited from the coaugmented tensor words along the injective inclusion
-`TauCeti.TensorWords.reducedInclusion`, which preserves total degrees.
+The total-letter-degree pieces {forward}`TauCeti.ReducedTensorWords.gradedPiece` applied to $`G` and
+$`D` of the reduced tensor coalgebra form an internal direct sum,
+{forward}`TauCeti.ReducedTensorWords.grading` of $`G`. Independence is inherited from the
+coaugmented tensor words along the injective inclusion {name}`TauCeti.TensorWords.reducedInclusion`,
+which preserves total degrees.
 
-For this grading, the Koszul twist is the letterwise extension of the twist of the letters, so
-the signs of the `q`-twisted co-Leibniz rule of `TauCeti.ReducedTensorWords.IsGradedCoderivation`
-are the Koszul signs of the total grading.  Reduced deconcatenation preserves total degrees for
-the tensor-product grading.  Together these make the reduced tensor coalgebra a graded
-coalgebra in the sense used by differential graded coalgebras, such as the bar construction of an
-`A∞` algebra.
+For this grading, the Koszul twist is the letterwise extension of the twist of the letters, so the
+signs of the $`q`-twisted co-Leibniz rule of {name}`TauCeti.ReducedTensorWords.IsGradedCoderivation`
+are the Koszul signs of the total grading. Reduced deconcatenation preserves total degrees for the
+tensor-product grading. Together these make the reduced tensor coalgebra a graded coalgebra in the
+sense used by differential graded coalgebras, such as the bar construction of an $`A_\infty`
+algebra.
 
 ## Main definitions
 
-* `TauCeti.ReducedTensorWords.grading`: reduced tensor words graded by total letter degree.
+* {forward}`TauCeti.ReducedTensorWords.grading`: reduced tensor words graded by total letter degree.
 
 ## Main results
 
-* `TauCeti.ReducedTensorWords.isInternal_gradedPiece`: the total-degree pieces form an internal
-  direct sum.
-* `TauCeti.ReducedTensorWords.koszulTwist_grading`: the Koszul twist of the total grading is the
-  letterwise twist.
-* `TauCeti.ReducedTensorWords.isHomogeneous_deconcatenation`: reduced deconcatenation preserves
-  total degrees.
+* {forward}`TauCeti.ReducedTensorWords.isInternal_gradedPiece`: the total-degree pieces form an
+  internal direct sum.
+* {forward}`TauCeti.ReducedTensorWords.koszulTwist_grading`: the Koszul twist of the total grading
+  is the letterwise twist.
+* {forward}`TauCeti.ReducedTensorWords.isHomogeneous_deconcatenation`: reduced deconcatenation
+  preserves total degrees.
 -/
 
 public section
@@ -73,13 +77,13 @@ noncomputable def grading : InternalGrading R (ReducedTensorWords R M) ℤ where
 @[simp]
 theorem grading_piece : (grading G).piece = gradedPiece G := (rfl)
 
-/-- **The Koszul twist of the total grading is the letterwise Koszul twist.** -/
+/-- *The Koszul twist of the total grading is the letterwise Koszul twist.* -/
 theorem koszulTwist_grading (q : ℤ) :
     (grading G).koszulTwist q = map (R := R) (G.koszulTwist q) :=
   (grading G).linearMap_ext fun _ _ hz ↦ by
     rw [(grading G).koszulTwist_apply_of_mem hz, map_koszulTwist_apply_of_mem G hz]
 
-/-- **Reduced deconcatenation preserves total degrees**, for the tensor-product grading of the
+/-- *Reduced deconcatenation preserves total degrees*, for the tensor-product grading of the
 two halves. -/
 theorem isHomogeneous_deconcatenation :
     LinearMap.IsHomogeneous (deconcatenation R M) (grading G).piece

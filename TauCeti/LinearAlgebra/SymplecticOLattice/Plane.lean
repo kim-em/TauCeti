@@ -8,16 +8,20 @@ module
 public import TauCeti.LinearAlgebra.SymplecticOLattice.PolarizationType
 public import Mathlib.LinearAlgebra.BilinearForm.Hom
 import TauCeti.Algebra.Algebra.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral symplectic plane
 
-The lattice `ℤ²` in `ℚ²` with pairing `d (x₁y₂ - x₂y₁)` is a symplectic
-integer lattice for each nonzero integer `d`. Its dual consists exactly of vectors
-whose coordinates become integral after multiplication by `d`. In particular the
-principal plane is self-dual (`SymplecticOLattice.dual_plane_one`). This also supplies
-nonprincipal examples without requiring the integral pairing to be perfect: the plane of
-weight `d` has rank two, polarization type `(|d|)` and dual index `d²`.
+The lattice $`\mathbb{Z}^2` in $`\mathbb{Q}^2` with pairing $`d (x_1y_2 - x_2y_1)` is a symplectic
+integer lattice for each nonzero integer $`d`. Its dual consists exactly of vectors whose
+coordinates become integral after multiplication by $`d`. In particular the principal plane is
+self-dual
+({forward (full := TauCeti.SymplecticOLattice.dual_plane_one)}`SymplecticOLattice.dual_plane_one`).
+This also supplies nonprincipal examples without requiring the integral pairing to be perfect: the
+plane of weight $`d` has rank two, polarization type $`(|d|)` and dual index $`d^2`.
 -/
 
 public section
@@ -26,7 +30,7 @@ noncomputable section
 
 namespace TauCeti.SymplecticOLattice
 
-/-- The alternating form of weight `d` on the rational plane. -/
+/-- The alternating form of weight {lean}`d` on the rational plane. -/
 def planePairing (d : ℤ) : LinearMap.BilinForm ℚ (ℚ × ℚ) :=
   (d : ℚ) • (LinearMap.BilinForm.linMulLin (LinearMap.fst ℚ ℚ ℚ) (LinearMap.snd ℚ ℚ ℚ) -
     LinearMap.BilinForm.linMulLin (LinearMap.snd ℚ ℚ ℚ) (LinearMap.fst ℚ ℚ ℚ))
@@ -47,7 +51,7 @@ theorem planePairing_nondegenerate {d : ℤ} (hd : d ≠ 0) :
   constructor <;> intro x hx <;>
     exact Prod.ext (by simpa [hd'] using hx (0, 1)) (by simpa [hd'] using hx (1, 0))
 
-/-- The standard integral lattice with alternating weight `d ≠ 0`. -/
+/-- The standard integral lattice with alternating weight $`d \ne 0`. -/
 def plane (d : ℤ) (hd : d ≠ 0) : SymplecticOLattice ℤ (ℚ × ℚ) where
   toSubmodule := (1 : Submodule ℤ ℚ).prod 1
   isFullLattice := by
@@ -107,9 +111,9 @@ theorem dual_plane_one : (plane 1 one_ne_zero).dual = (plane 1 one_ne_zero).toSu
   ext x
   simp only [mem_plane_dual, mem_plane, Int.cast_one, one_mul]
 
-/-- The basis `e = (1, 0)`, `f = (0, sign d)` of the integral plane of weight `d`, indexed by
-`Fin 1 ⊕ Fin 1` as in the elementary divisor normal form, in which the pairing has the normal
-form `⟨e, f⟩ = |d|`. -/
+/-- The basis $`e = (1, 0)`, $`f = (0, \operatorname{sign}(d))` of the integral plane of weight
+{lean}`d`, indexed by {lean}`Fin 1 ⊕ Fin 1` as in the elementary divisor normal form, in which the
+pairing has the normal form $`\langle e, f\rangle = |d|`. -/
 private def planeBasis (d : ℤ) (hd : d ≠ 0) : Module.Basis (Fin 1 ⊕ Fin 1) ℤ (plane d hd).lattice :=
   let intBasis := Submodule.basisOneOfInjective (A := ℚ) (Fin 1) Int.cast_injective
   ((intBasis.prod intBasis).unitsSMul
@@ -117,12 +121,12 @@ private def planeBasis (d : ℤ) (hd : d ≠ 0) : Module.Basis (Fin 1 ⊕ Fin 1)
     ((Submodule.prodEquiv _ _).symm ≪≫ₗ
       LinearEquiv.ofEq _ _ (Submodule.ext fun _ ↦ (plane d hd).mem_lattice.symm))
 
-/-- The first vector of `planeBasis` is `e = (1, 0)`. -/
+/-- The first vector of {name}`planeBasis` is $`e = (1, 0)`. -/
 private theorem coe_planeBasis_inl (d : ℤ) (hd : d ≠ 0) (i : Fin 1) :
     (planeBasis d hd (.inl i) : ℚ × ℚ) = (1, 0) := by
   simp [planeBasis, Module.Basis.unitsSMul_apply, Module.Basis.prod_apply]
 
-/-- The second vector of `planeBasis` is `f = (0, sign d)`. -/
+/-- The second vector of {name}`planeBasis` is $`f = (0, \operatorname{sign}(d))`. -/
 private theorem coe_planeBasis_inr (d : ℤ) (hd : d ≠ 0) (i : Fin 1) :
     (planeBasis d hd (.inr i) : ℚ × ℚ) = (0, (d.sign : ℚ)) := by
   simp [planeBasis, Module.Basis.unitsSMul_apply, Module.Basis.prod_apply]
@@ -144,7 +148,7 @@ private theorem toMatrix_planeBasis (d : ℤ) (hd : d ≠ 0) :
     obtain rfl := Subsingleton.elim i 0 <;> obtain rfl := Subsingleton.elim j 0 <;>
     simp [LinearMap.BilinForm.toMatrix_apply, coe_planeBasis_inl, coe_planeBasis_inr, habs]
 
-/-- **The plane of weight `d` has polarization type `(|d|)`.** -/
+/-- *The plane of weight {lean}`d` has polarization type $`(|d|)`.* -/
 @[simp]
 theorem polarizationType_plane (d : ℤ) (hd : d ≠ 0) :
     (plane d hd).polarizationType = fun _ ↦ |d| := by
@@ -154,7 +158,7 @@ theorem polarizationType_plane (d : ℤ) (hd : d ≠ 0) :
   -- Composing the constant function with `Fin.cast hg` leaves it constant.
   rfl
 
-/-- **The plane of weight `d` has dual index `d²`.** -/
+/-- *The plane of weight {lean}`d` has dual index $`d^2`.* -/
 @[simp]
 theorem dualIndex_plane (d : ℤ) (hd : d ≠ 0) : (plane d hd).dualIndex = d.natAbs ^ 2 := by
   have h := (plane d hd).dualIndex_eq_prod_polarizationType_sq

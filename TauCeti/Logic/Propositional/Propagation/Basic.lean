@@ -9,6 +9,8 @@ public import Mathlib.Order.Closure
 public import Mathlib.Logic.Relation
 public import TauCeti.Logic.Propositional.Clause
 
+set_option doc.verso true
+
 /-!
 # Unit propagation
 

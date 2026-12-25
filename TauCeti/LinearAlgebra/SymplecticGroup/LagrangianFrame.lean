@@ -13,29 +13,33 @@ public import Mathlib.LinearAlgebra.SymplecticGroup
 import TauCeti.LinearAlgebra.BilinearForm.Lagrangian.Basis
 import TauCeti.LinearAlgebra.Matrix.ColumnRowPartitioned
 import TauCeti.LinearAlgebra.SymplecticGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completing a Lagrangian frame to a symplectic matrix
 
-Let `R` be a commutative ring and `J` the standard alternating matrix (`Matrix.J`). The left half
-of a symplectic matrix is a `2m × m` matrix `X` with `Xᵀ J X = 0` and a left inverse. The first
-condition holds for the left half of every symplectic similitude
-(`Matrix.transpose_mul_J_mul_eq_zero_of_fromCols`). This file proves the converse: every such `X`
-is the left half of a symplectic matrix (`SymplecticGroup.exists_fromCols_mem_iff`).
+Let $`R` be a commutative ring and $`J` the standard alternating matrix ({name}`Matrix.J`). The left
+half of a symplectic matrix is a $`2m \times m` matrix $`X` with $`X^T J X = 0` and a left inverse.
+The first condition holds for the left half of every symplectic similitude
+({forward}`Matrix.transpose_mul_J_mul_eq_zero_of_fromCols`). This file proves the converse: every
+such $`X` is the left half of a symplectic matrix
+({forward}`SymplecticGroup.exists_fromCols_mem_iff`).
 
-Over a field, a left inverse says that the columns of `X` are linearly independent, so they form a
+Over a field, a left inverse says that the columns of $`X` are linearly independent, so they form a
 basis of a Lagrangian subspace. For abstract symplectic spaces over a field, the extension of such a
-basis is in `TauCeti.LinearAlgebra.BilinearForm.Lagrangian.Basis`.
+basis is in {module}`TauCeti.LinearAlgebra.BilinearForm.Lagrangian.Basis`.
 
 ## Main results
 
-* `Matrix.transpose_mul_J_mul_eq_zero_of_fromCols`: the left half of a symplectic similitude is
-  isotropic.
-* `SymplecticGroup.exists_fromCols_mem_iff`: the left halves of symplectic matrices.
+* {forward}`Matrix.transpose_mul_J_mul_eq_zero_of_fromCols`: the left half of a symplectic
+  similitude is isotropic.
+* {forward}`SymplecticGroup.exists_fromCols_mem_iff`: the left halves of symplectic matrices.
 
 ## References
 
-* E. Artin, *Geometric Algebra* (1957), Theorem 3.7, over a field.
+* E. Artin, _Geometric Algebra_ (1957), Theorem 3.7, over a field.
 -/
 
 public section
@@ -44,8 +48,9 @@ namespace Matrix
 
 variable {l R : Type*} [DecidableEq l] [Fintype l] [CommRing R]
 
-/-- **The left half of a symplectic similitude is isotropic.** If `M = fromCols X Y` satisfies
-`Mᵀ J M = c • J`, as a symplectic matrix or a symplectic similitude does, then `Xᵀ J X = 0`. -/
+/-- *The left half of a symplectic similitude is isotropic.* If {forward_lean}`M = fromCols X Y`
+satisfies $`M^T J M = c \cdot J`, as a symplectic matrix or a symplectic similitude does, then
+$`X^T J X = 0`. -/
 theorem transpose_mul_J_mul_eq_zero_of_fromCols {X Y : Matrix (l ⊕ l) l R} {c : R}
     (h : (fromCols X Y)ᵀ * J l R * fromCols X Y = c • J l R) : Xᵀ * J l R * X = 0 := by
   rw [transpose_fromCols_mul_mul_fromCols, J, fromBlocks_smul, smul_zero] at h
@@ -59,8 +64,9 @@ open Matrix
 
 variable {l R : Type*} [DecidableEq l] [Fintype l] [CommRing R]
 
-/-- **Completion of a Lagrangian frame.** A `2m × m` matrix `X` over a commutative ring is the left
-half of a symplectic matrix exactly when `X` has a left inverse and `Xᵀ J X = 0`. -/
+/-- *Completion of a Lagrangian frame.* A $`2m \times m` matrix {lean}`X` over a commutative ring is
+the left half of a symplectic matrix exactly when {lean}`X` has a left inverse and $`X^T J X = 0`.
+-/
 theorem exists_fromCols_mem_iff {X : Matrix (l ⊕ l) l R} :
     (∃ Y : Matrix (l ⊕ l) l R, fromCols X Y ∈ symplecticGroup l R) ↔
       (∃ L : Matrix l (l ⊕ l) R, L * X = 1) ∧ Xᵀ * J l R * X = 0 := by

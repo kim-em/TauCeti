@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Basic
 
+set_option doc.verso true
+
 /-!
 # Reversing balanced tensors along equivalences of the factors
 
@@ -30,9 +32,9 @@ variable {k S T : Type*} [CommRing k] [Semiring S] [Semiring T]
   (hf : ∀ (c : S) x, f (op c • x) = τ.symm (op c) • f x)
   (hg : ∀ (c : T) x, g (op c • x) = unop (τ c) • g x)
 
-/-- Reverse the factors of a balanced tensor product, transporting the actions via `τ`.
-The right `S`-action corresponds to the left `T`-action under `f`, and the right
-`T`-action to the left `S`-action under `g`. -/
+/-- Reverse the factors of a balanced tensor product, transporting the actions via {lean}`τ`.
+The right {lean}`S`-action corresponds to the left {lean}`T`-action under {lean}`f`, and the right
+{lean}`T`-action to the left {lean}`S`-action under {lean}`g`. -/
 def reverseCongr :
     BalancedTensorProduct k S M N ≃ₗ[k] BalancedTensorProduct k T M' N' := by
   let u := (mk k T).flip.compl₁₂ f.toLinearMap g.symm.toLinearMap

@@ -7,21 +7,24 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 public import Mathlib.LinearAlgebra.SymplecticGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symplectic Cayley transform
 
-For a `2n × 2n` matrix `A` over a commutative ring with `1 + A` invertible, the **symplectic
-Cayley transform** is `C(A) = J (1 - A) (1 + A)⁻¹` (`Matrix.symplecticCayley`). When `A` is
-symplectic, `C(A)` is symmetric (`Matrix.isSymm_symplecticCayley`).
+For a $`2n \times 2n` matrix $`A` over a commutative ring with $`1 + A` invertible, the *symplectic
+Cayley transform* is $`C(A) = J (1 - A) (1 + A)^{-1}` ({forward}`Matrix.symplecticCayley`). When
+$`A` is symplectic, $`C(A)` is symmetric ({forward}`Matrix.isSymm_symplecticCayley`).
 
 ## Main definitions
 
-* `Matrix.symplecticCayley`: the symplectic Cayley transform `J (1 - A) (1 + A)⁻¹`.
+* {forward}`Matrix.symplecticCayley`: the symplectic Cayley transform $`J (1 - A) (1 + A)^{-1}`.
 
 ## Main results
 
-* `Matrix.isSymm_symplecticCayley`: the symplectic Cayley transform of a symplectic matrix
+* {forward}`Matrix.isSymm_symplecticCayley`: the symplectic Cayley transform of a symplectic matrix
   is symmetric.
 -/
 
@@ -31,7 +34,7 @@ namespace Matrix
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
 
-/-- The **symplectic Cayley transform** `J (1 - A) (1 + A)⁻¹` of a matrix `A`. -/
+/-- The *symplectic Cayley transform* $`J (1 - A) (1 + A)^{-1}` of a matrix {lean}`A`. -/
 noncomputable def symplecticCayley (A : Matrix (n ⊕ n) (n ⊕ n) R) : Matrix (n ⊕ n) (n ⊕ n) R :=
   J n R * (1 - A) * (1 + A)⁻¹
 
@@ -45,15 +48,15 @@ theorem symplecticCayley_def (A : Matrix (n ⊕ n) (n ⊕ n) R) :
 theorem symplecticCayley_one : symplecticCayley (1 : Matrix (n ⊕ n) (n ⊕ n) R) = 0 := by
   simp [symplecticCayley]
 
-/-- The characterization `C(A) (1 + A) = J (1 - A)` of the symplectic Cayley transform, when
-`1 + A` is invertible. -/
+/-- The characterization $`C(A) (1 + A) = J (1 - A)` of the symplectic Cayley transform, when
+$`1 + A` is invertible. -/
 theorem symplecticCayley_mul_one_add {A : Matrix (n ⊕ n) (n ⊕ n) R} (h : IsUnit (1 + A).det) :
     symplecticCayley A * (1 + A) = J n R * (1 - A) := by
   rw [symplecticCayley, Matrix.nonsing_inv_mul_cancel_right _ _ h]
 
-/-- **The symplectic Cayley transform of a symplectic matrix is symmetric.** If `Aᵀ J A = J` and
-`1 + A` is invertible, then `J (1 - A) (1 + A)⁻¹` is symmetric: both `-(1 - A)ᵀ J (1 + A)` and
-`(1 + A)ᵀ J (1 - A)` equal `Aᵀ J - J A`. -/
+/-- *The symplectic Cayley transform of a symplectic matrix is symmetric.* If $`A^T J A = J` and
+$`1 + A` is invertible, then $`J (1 - A) (1 + A)^{-1}` is symmetric: both $`-(1 - A)^T J (1 + A)`
+and $`(1 + A)^T J (1 - A)` equal $`A^T J - J A`. -/
 theorem isSymm_symplecticCayley {A : Matrix (n ⊕ n) (n ⊕ n) R}
     (hA : A ∈ symplecticGroup n R) (h : IsUnit (1 + A).det) :
     (symplecticCayley A).IsSymm := by

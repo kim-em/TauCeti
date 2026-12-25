@@ -7,6 +7,9 @@ module
 
 public import TauCeti.LinearAlgebra.TensorProduct.Basis
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separating tensors by linear maps
@@ -17,7 +20,7 @@ of linear functionals likewise detect zero tensors by contraction in both factor
 These lemmas supply the shared separation step for rational-point separation and reducedness
 of tensor products of algebras. Over a field, every module is projective. In particular, over a
 commutative semiring without zero divisors, the tensor product of nonzero vectors of projective
-modules is nonzero (`TauCeti.tmul_ne_zero`).
+modules is nonzero ({forward}`TauCeti.tmul_ne_zero`).
 -/
 
 public section

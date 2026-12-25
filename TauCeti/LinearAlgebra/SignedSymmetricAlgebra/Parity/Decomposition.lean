@@ -18,64 +18,89 @@ import TauCeti.Algebra.DirectSum.Component
 import TauCeti.LinearAlgebra.ExteriorAlgebra.Dimension
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parity decomposition of the signed symmetric algebra
 
-For an internally integer-graded `R`-module `V` with grading `G`, splitting `V` into its even and
-odd parity summands `TauCeti.parityGrading G.piece 0` and `TauCeti.parityGrading G.piece 1`
-compares `TauCeti.SignedSym G` with the tensor product of the symmetric algebra on the even part
-and the exterior algebra on the odd part: `SignedSym G ≃ₐ[R]
-SymmetricAlgebra R (parityGrading G.piece 0) ⊗[R] ExteriorAlgebra R (parityGrading G.piece 1)`.
-Because `SymmetricAlgebra R (parityGrading G.piece 0)` has purely even parity, the Koszul sign
-between the two tensor factors is `+1`, so their super tensor product is Mathlib's ordinary
-`Algebra.TensorProduct`.
+For an internally integer-graded $`R`-module $`V` with grading $`G`, splitting $`V` into its even
+and odd parity summands {name}`TauCeti.parityGrading` of the pieces $`G.piece` of $`G` at parity
+$`0` and $`\operatorname{parityGrading}(\operatorname{piece}_G, 1)` compares
+{name}`TauCeti.SignedSym` $`G` with the tensor product of the symmetric algebra on the even part and
+the exterior algebra on the odd part:
+$`\operatorname{SignedSym}(G) \simeq_{\mathrm{alg}[R]} \operatorname{SymmetricAlgebra}(R, \operatorname{parityGrading}(\operatorname{piece}_G, 0)) \otimes_R \operatorname{ExteriorAlgebra}(R, \operatorname{parityGrading}(\operatorname{piece}_G, 1))`.
+Because
+$`\operatorname{SymmetricAlgebra}(R, \operatorname{parityGrading}(\operatorname{piece}_G, 0))` has
+purely even parity, the Koszul sign between the two tensor factors is $`+1`, so their super tensor
+product is Mathlib's ordinary algebra tensor product {name}`TensorProduct`.
 
-We separate the maps that hold over an arbitrary commutative ring from those that require `2` to
+We separate the maps that hold over an arbitrary commutative ring from those that require $`2` to
 be invertible:
 
-* Over any commutative ring `R`, even-parity generators are central in `SignedSym G`, giving the
-  inclusion `fromSymmetricEven`, the factor projections `toSymmetricEven` and `toExteriorOdd`
-  (hence injectivity of `fromSymmetricEven`), and the comparison map `toSymTensorExterior`.
-* When `Invertible (2 : R)` holds (in particular over `ℚ`), odd-parity generators in `SignedSym G`
-  square to zero, giving `fromExteriorOdd`, `fromSymTensorExterior`, the algebra equivalence
-  `symTensorExteriorEquiv`, and module freeness of `SignedSym G` when its parity pieces (or all
-  graded pieces) are free.
+* Over any commutative ring $`R`, even-parity generators are central in
+  {name (full := TauCeti.SignedSym)}`SignedSym` $`G`, giving the inclusion
+  {forward (full := TauCeti.SignedSym.fromSymmetricEven)}`fromSymmetricEven`, the factor projections
+  {forward (full := TauCeti.SignedSym.toSymmetricEven)}`toSymmetricEven` and
+  {forward (full := TauCeti.SignedSym.toExteriorOdd)}`toExteriorOdd` (hence injectivity of
+  {forward (full := TauCeti.SignedSym.fromSymmetricEven)}`fromSymmetricEven`), and the comparison
+  map {forward (full := TauCeti.SignedSym.toSymTensorExterior)}`toSymTensorExterior`.
+* When {name}`Invertible` $`(2 : R)` holds (in particular over $`\mathbb{Q}`), odd-parity generators
+  in {name (full := TauCeti.SignedSym)}`SignedSym` $`G` square to zero, giving
+  {forward (full := TauCeti.SignedSym.fromExteriorOdd)}`fromExteriorOdd`,
+  {forward (full := TauCeti.SignedSym.fromSymTensorExterior)}`fromSymTensorExterior`, the algebra
+  equivalence {forward (full := TauCeti.SignedSym.symTensorExteriorEquiv)}`symTensorExteriorEquiv`,
+  and module freeness of {name (full := TauCeti.SignedSym)}`SignedSym` $`G` when its parity pieces
+  (or all graded pieces) are free.
 
-The comparison respects parity, word length (`TauCeti.SignedSym.lengthPiece`), and functoriality
-along degree-preserving linear maps (`TauCeti.SignedSym.map`). For the purely even and purely odd
-specializations (`symmetricAlgebraEquiv`, `toExteriorAlgebra`, `exteriorAlgebraEquiv`, and
-single-degree grading identification), see
-`TauCeti.LinearAlgebra.SignedSymmetricAlgebra.SymmetricExterior`.
+The comparison respects parity, word length ({name}`TauCeti.SignedSym.lengthPiece`), and
+functoriality along degree-preserving linear maps ({name}`TauCeti.SignedSym.map`). For the purely
+even and purely odd specializations
+({name (scope := "TauCeti.LinearAlgebra.SignedSymmetricAlgebra.SymmetricExterior")}`TauCeti.SignedSym.symmetricAlgebraEquiv`,
+{name (scope := "TauCeti.LinearAlgebra.SignedSymmetricAlgebra.SymmetricExterior")}`TauCeti.SignedSym.toExteriorAlgebra`,
+{name (scope := "TauCeti.LinearAlgebra.SignedSymmetricAlgebra.SymmetricExterior")}`TauCeti.SignedSym.exteriorAlgebraEquiv`,
+and single-degree grading identification), see
+{module -checked}`TauCeti.LinearAlgebra.SignedSymmetricAlgebra.SymmetricExterior`.
 
 The construction realizes the polynomial-exterior description of the free supercommutative algebra
-in J. Pardon, *Contact homology and virtual fundamental cycles*, equation (1.1).
+in J. Pardon, _Contact homology and virtual fundamental cycles_, equation (1.1).
 
 ## Main definitions
 
-* `TauCeti.SignedSym.fromSymmetricEven`, `TauCeti.SignedSym.toSymmetricEven`: inclusion and
-  projection for `SymmetricAlgebra R (parityGrading G.piece 0)`, over any commutative ring.
-* `TauCeti.SignedSym.toExteriorOdd`, `TauCeti.SignedSym.fromExteriorOdd`: projection and (for
-  `Invertible (2 : R)`) inclusion for `ExteriorAlgebra R (parityGrading G.piece 1)`.
-* `TauCeti.SignedSym.toSymTensorExterior`, `TauCeti.SignedSym.fromSymTensorExterior`,
-  `TauCeti.SignedSym.symTensorExteriorEquiv`: the tensor comparison maps and algebra equivalence.
+* {forward}`TauCeti.SignedSym.fromSymmetricEven`, {forward}`TauCeti.SignedSym.toSymmetricEven`:
+  inclusion and projection for
+  $`\operatorname{SymmetricAlgebra}(R, \operatorname{parityGrading}(\operatorname{piece}_G, 0))`,
+  over any commutative ring.
+* {forward}`TauCeti.SignedSym.toExteriorOdd`, {forward}`TauCeti.SignedSym.fromExteriorOdd`:
+  projection and (for {name}`Invertible` $`(2 : R)`) inclusion for
+  $`\operatorname{ExteriorAlgebra}(R, \operatorname{parityGrading}(\operatorname{piece}_G, 1))`.
+* {forward}`TauCeti.SignedSym.toSymTensorExterior`,
+  {forward}`TauCeti.SignedSym.fromSymTensorExterior`,
+  {forward}`TauCeti.SignedSym.symTensorExteriorEquiv`: the tensor comparison maps and algebra
+  equivalence.
 
 ## Main results
 
-* `TauCeti.SignedSym.fromSymmetricEven_injective`, `TauCeti.SignedSym.fromExteriorOdd_injective`,
-  `TauCeti.SignedSym.toSymmetricEven_surjective`, `TauCeti.SignedSym.toExteriorOdd_surjective`, and
-  `TauCeti.SignedSym.toSymTensorExterior_surjective`: injectivity of the factor inclusions and
-  characteristic-free surjectivity of the projections.
-* `TauCeti.SignedSym.map_lengthPiece_toSymmetricEven`,
-  `TauCeti.SignedSym.map_lengthPiece_toExteriorOdd`,
-  `TauCeti.SignedSym.map_parityGrading_toExteriorOdd`,
-  `TauCeti.SignedSym.map_lengthPiece_toSymTensorExterior`, and
-  `TauCeti.SignedSym.map_parityGrading_toSymTensorExterior`: compatibility of the factor
-  projections and `toSymTensorExterior` with word length and parity over any commutative ring (and
-  hence of `symTensorExteriorEquiv` when `2` is invertible).
-* `TauCeti.SignedSym.instModuleFree`: freeness of `SignedSym G` as an `R`-module when `2` is
-  invertible and the parity summands of `V` (for instance when all graded pieces `G.piece p`, via
-  `TauCeti.instModuleFreeCoarsenGrading`) are free `R`-modules.
+* {forward}`TauCeti.SignedSym.fromSymmetricEven_injective`,
+  {forward}`TauCeti.SignedSym.fromExteriorOdd_injective`,
+  {forward}`TauCeti.SignedSym.toSymmetricEven_surjective`,
+  {forward}`TauCeti.SignedSym.toExteriorOdd_surjective`, and
+  {forward}`TauCeti.SignedSym.toSymTensorExterior_surjective`: injectivity of the factor inclusions
+  and characteristic-free surjectivity of the projections.
+* {forward}`TauCeti.SignedSym.map_lengthPiece_toSymmetricEven`,
+  {forward}`TauCeti.SignedSym.map_lengthPiece_toExteriorOdd`,
+  {forward}`TauCeti.SignedSym.map_parityGrading_toExteriorOdd`,
+  {forward}`TauCeti.SignedSym.map_lengthPiece_toSymTensorExterior`, and
+  {forward}`TauCeti.SignedSym.map_parityGrading_toSymTensorExterior`: compatibility of the factor
+  projections and {forward (full := TauCeti.SignedSym.toSymTensorExterior)}`toSymTensorExterior`
+  with word length and parity over any commutative ring (and hence of
+  {forward (full := TauCeti.SignedSym.symTensorExteriorEquiv)}`symTensorExteriorEquiv` when $`2` is
+  invertible).
+* {forward}`TauCeti.SignedSym.instModuleFree`: freeness of
+  {name (full := TauCeti.SignedSym)}`SignedSym` $`G` as an $`R`-module when $`2` is invertible and
+  the parity summands of $`V` (for instance when all graded pieces $`\operatorname{piece}_G(p)`, via
+  {name}`TauCeti.instModuleFreeCoarsenGrading`) are free $`R`-modules.
 -/
 
 public section
@@ -92,20 +117,21 @@ variable (G : InternalGrading R V ℤ)
 
 /-! ### Even and odd factor inclusions and projections -/
 
-/-- The canonical algebra map from the symmetric algebra on the even part of `V` into
-`SignedSym G`; even-parity generators are central, so no invertibility of `2` is required. -/
+/-- The canonical algebra map from the symmetric algebra on the even part of {lean}`V` into
+{lean}`SignedSym G`; even-parity generators are central, so no invertibility of $`2` is required. -/
 def fromSymmetricEven : SymmetricAlgebra R (parityGrading G.piece 0) →ₐ[R] SignedSym G :=
   SymmetricAlgebra.liftOfCommute
     ⟨(generator G).comp (parityGrading G.piece 0).subtype, fun x _ =>
       commute_of_mem_parityGrading_zero G (generator_mem_parityGrading G x.property) _⟩
 
-/-- `fromSymmetricEven` maps each symmetric generator to the corresponding `SignedSym` generator. -/
+/-- {name}`fromSymmetricEven` maps each symmetric generator to the corresponding {name}`SignedSym`
+generator. -/
 @[simp]
 theorem fromSymmetricEven_ι (x : parityGrading G.piece 0) :
     fromSymmetricEven G (SymmetricAlgebra.ι R (parityGrading G.piece 0) x) = generator G x :=
   SymmetricAlgebra.liftOfCommute_ι_apply _ _ x
 
-/-- Every element in the image of `fromSymmetricEven` has even parity. -/
+/-- Every element in the image of {name}`fromSymmetricEven` has even parity. -/
 theorem fromSymmetricEven_mem_parityGrading_zero
     (s : SymmetricAlgebra R (parityGrading G.piece 0)) :
     fromSymmetricEven G s ∈ parityGrading (signedSymPiece G) 0 := by
@@ -117,17 +143,20 @@ theorem fromSymmetricEven_mem_parityGrading_zero
   | mul a b ha hb => simpa only [map_mul, zero_add] using SetLike.mul_mem_graded ha hb
   | add a b ha hb => rw [map_add]; exact add_mem ha hb
 
-/-- Every element in the image of `fromSymmetricEven` lies in the center of `SignedSym G`. -/
+/-- Every element in the image of {name}`fromSymmetricEven` lies in the center of
+{lean}`SignedSym G`. -/
 theorem fromSymmetricEven_mem_center (s : SymmetricAlgebra R (parityGrading G.piece 0)) :
     fromSymmetricEven G s ∈ Subalgebra.center R (SignedSym G) :=
   mem_center_of_mem_parityGrading_zero G (fromSymmetricEven_mem_parityGrading_zero G s)
 
-/-- Every element in the image of `fromSymmetricEven` commutes with all of `SignedSym G`. -/
+/-- Every element in the image of {name}`fromSymmetricEven` commutes with all of
+{lean}`SignedSym G`. -/
 theorem commute_fromSymmetricEven (s : SymmetricAlgebra R (parityGrading G.piece 0))
     (a : SignedSym G) : Commute (fromSymmetricEven G s) a :=
   commute_of_mem_parityGrading_zero G (fromSymmetricEven_mem_parityGrading_zero G s) a
 
-/-- `fromSymmetricEven` carries homogeneous polynomials of degree `n` into word length `n`. -/
+/-- {name}`fromSymmetricEven` carries homogeneous polynomials of degree {lean}`n` into word length
+{lean}`n`. -/
 theorem fromSymmetricEven_mem_lengthPiece {n : ℕ}
     {s : SymmetricAlgebra R (parityGrading G.piece 0)}
     (hs : s ∈ TauCeti.SymmetricAlgebra.homogeneousSubmodule R (parityGrading G.piece 0) n) :
@@ -137,8 +166,8 @@ theorem fromSymmetricEven_mem_lengthPiece {n : ℕ}
   exact (fromSymmetricEven G).apply_mem_pow_of_mem_pow
     (by rintro _ ⟨_, ⟨x, rfl⟩, rfl⟩; exact ⟨x.val, by simp⟩) hs
 
-/-- The algebra projection from `SignedSym G` onto the symmetric algebra of the even part of `V`,
-sending odd-parity generators to zero. No invertibility of `2` is needed. -/
+/-- The algebra projection from {lean}`SignedSym G` onto the symmetric algebra of the even part of
+{lean}`V`, sending odd-parity generators to zero. No invertibility of $`2` is needed. -/
 noncomputable def toSymmetricEven :
     SignedSym G →ₐ[R] SymmetricAlgebra R (parityGrading G.piece 0) :=
   lift G ((SymmetricAlgebra.ι R (parityGrading G.piece 0)).comp
@@ -151,26 +180,27 @@ noncomputable def toSymmetricEven :
         mul_comm]
     · simp [decompose_apply_of_mem_ne (parityGrading G.piece) hx' hp]
 
-/-- On generators, `toSymmetricEven` projects onto the even parity component. -/
+/-- On generators, {name}`toSymmetricEven` projects onto the even parity component. -/
 @[simp]
 theorem toSymmetricEven_generator (x : V) :
     toSymmetricEven G (generator G x) = SymmetricAlgebra.ι R (parityGrading G.piece 0)
       (DirectSum.decompose (parityGrading G.piece) x 0) := by simp [toSymmetricEven]
 
-/-- On an even-parity generator, `toSymmetricEven` is the canonical symmetric-algebra generator. -/
+/-- On an even-parity generator, {name}`toSymmetricEven` is the canonical symmetric-algebra
+generator. -/
 theorem toSymmetricEven_generator_of_mem_parityGrading_zero {x : V}
     (hx : x ∈ parityGrading G.piece 0) :
     toSymmetricEven G (generator G x) =
       SymmetricAlgebra.ι R (parityGrading G.piece 0) ⟨x, hx⟩ := by
   rw [toSymmetricEven_generator, decompose_apply_of_mem_same (parityGrading G.piece) hx]
 
-/-- `toSymmetricEven` annihilates odd-parity generators. -/
+/-- {name}`toSymmetricEven` annihilates odd-parity generators. -/
 theorem toSymmetricEven_generator_of_mem_parityGrading_one {x : V}
     (hx : x ∈ parityGrading G.piece 1) : toSymmetricEven G (generator G x) = 0 := by
   rw [toSymmetricEven_generator,
     decompose_apply_of_mem_ne (parityGrading G.piece) hx (by decide), map_zero]
 
-/-- Over any commutative ring, `toSymmetricEven` annihilates elements of odd parity. -/
+/-- Over any commutative ring, {name}`toSymmetricEven` annihilates elements of odd parity. -/
 theorem toSymmetricEven_eq_zero_of_mem_parityGrading_one {a : SignedSym G}
     (ha : a ∈ parityGrading (signedSymPiece G) 1) : toSymmetricEven G a = 0 := by
   let ℬ : ZMod 2 → Submodule R (SymmetricAlgebra R (parityGrading G.piece 0)) :=
@@ -190,8 +220,8 @@ theorem toSymmetricEven_eq_zero_of_mem_parityGrading_one {a : SignedSym G}
     · simp [ℬ, hq, homogeneousProj_apply, decompose_apply_of_mem_ne (parityGrading G.piece) hx' hq]
   simpa [ℬ] using hhom.map_mem ha
 
-/-- Over any commutative ring, `toSymmetricEven` maps `lengthPiece G n` onto the degree-`n`
-homogeneous submodule of `SymmetricAlgebra R (parityGrading G.piece 0)`. -/
+/-- Over any commutative ring, {name}`toSymmetricEven` maps {lean}`lengthPiece G n` onto the
+degree-{lean}`n` homogeneous submodule of {lean}`SymmetricAlgebra R (parityGrading G.piece 0)`. -/
 theorem map_lengthPiece_toSymmetricEven (n : ℕ) :
     (lengthPiece G n).map (toSymmetricEven G).toLinearMap =
       TauCeti.SymmetricAlgebra.homogeneousSubmodule R (parityGrading G.piece 0) n := by
@@ -202,37 +232,39 @@ theorem map_lengthPiece_toSymmetricEven (n : ℕ) :
   · rintro _ ⟨x, rfl⟩; exact ⟨x.val, toSymmetricEven_generator_of_mem_parityGrading_zero G
       x.property⟩
 
-/-- Over any commutative ring, `toSymmetricEven` preserves word length. -/
+/-- Over any commutative ring, {name}`toSymmetricEven` preserves word length. -/
 theorem toSymmetricEven_mem_homogeneousSubmodule {n : ℕ} {a : SignedSym G}
     (ha : a ∈ lengthPiece G n) : toSymmetricEven G a ∈
       TauCeti.SymmetricAlgebra.homogeneousSubmodule R (parityGrading G.piece 0) n := by
   rw [← map_lengthPiece_toSymmetricEven G n, ← AlgHom.toLinearMap_apply]
   exact Submodule.mem_map_of_mem ha
 
-/-- `toSymmetricEven` is a left inverse to `fromSymmetricEven` as an algebra homomorphism. -/
+/-- {name}`toSymmetricEven` is a left inverse to {name}`fromSymmetricEven` as an algebra
+homomorphism. -/
 @[simp]
 theorem toSymmetricEven_comp_fromSymmetricEven :
     (toSymmetricEven G).comp (fromSymmetricEven G) =
       AlgHom.id R (SymmetricAlgebra R (parityGrading G.piece 0)) := by
   ext x; simp [toSymmetricEven_generator_of_mem_parityGrading_zero G x.property]
 
-/-- Applying `toSymmetricEven` after `fromSymmetricEven` recovers the original element. -/
+/-- Applying {name}`toSymmetricEven` after {name}`fromSymmetricEven` recovers the original element.
+-/
 @[simp]
 theorem toSymmetricEven_fromSymmetricEven (s : SymmetricAlgebra R (parityGrading G.piece 0)) :
     toSymmetricEven G (fromSymmetricEven G s) = s :=
   AlgHom.congr_fun (toSymmetricEven_comp_fromSymmetricEven G) s
 
-/-- Over any commutative ring, `fromSymmetricEven G` embeds the even symmetric algebra injectively
-into `SignedSym G`. -/
+/-- Over any commutative ring, {lean}`fromSymmetricEven G` embeds the even symmetric algebra
+injectively into {lean}`SignedSym G`. -/
 theorem fromSymmetricEven_injective : Function.Injective (fromSymmetricEven G) :=
   Function.LeftInverse.injective (toSymmetricEven_fromSymmetricEven G)
 
-/-- Over any commutative ring, `toSymmetricEven G` is surjective. -/
+/-- Over any commutative ring, {lean}`toSymmetricEven G` is surjective. -/
 theorem toSymmetricEven_surjective : Function.Surjective (toSymmetricEven G) :=
   Function.RightInverse.surjective (toSymmetricEven_fromSymmetricEven G)
 
-/-- Membership of `fromSymmetricEven G s` in `lengthPiece G n` is equivalent to `s` being
-homogeneous of degree `n`, over any commutative ring. -/
+/-- Membership of {lean}`fromSymmetricEven G s` in {lean}`lengthPiece G n` is equivalent to
+{lean}`s` being homogeneous of degree {lean}`n`, over any commutative ring. -/
 @[simp]
 theorem fromSymmetricEven_mem_lengthPiece_iff {n : ℕ}
     {s : SymmetricAlgebra R (parityGrading G.piece 0)} :
@@ -241,9 +273,9 @@ theorem fromSymmetricEven_mem_lengthPiece_iff {n : ℕ}
   ⟨fun h => by simpa using toSymmetricEven_mem_homogeneousSubmodule G h,
     fromSymmetricEven_mem_lengthPiece G⟩
 
-/-- The algebra projection from `SignedSym G` onto the exterior algebra of the odd part of `V`,
-sending even-parity generators to zero. Exterior generators square to zero and hence anticommute
-over any commutative ring, so no invertibility of `2` is needed. -/
+/-- The algebra projection from {lean}`SignedSym G` onto the exterior algebra of the odd part of
+{lean}`V`, sending even-parity generators to zero. Exterior generators square to zero and hence
+anticommute over any commutative ring, so no invertibility of $`2` is needed. -/
 noncomputable def toExteriorOdd :
     SignedSym G →ₐ[R] ExteriorAlgebra R (parityGrading G.piece 1) :=
   lift G ((ExteriorAlgebra.ι R (M := parityGrading G.piece 1)).comp
@@ -260,27 +292,28 @@ noncomputable def toExteriorOdd :
       · simp [decompose_apply_of_mem_ne (parityGrading G.piece) hy' hq]
     · simp [decompose_apply_of_mem_ne (parityGrading G.piece) hx' hp]
 
-/-- On generators, `toExteriorOdd` projects onto the odd parity component. -/
+/-- On generators, {name}`toExteriorOdd` projects onto the odd parity component. -/
 @[simp]
 theorem toExteriorOdd_generator (x : V) :
     toExteriorOdd G (generator G x) =
       ExteriorAlgebra.ι R (DirectSum.decompose (parityGrading G.piece) x 1) := by
   simp [toExteriorOdd]
 
-/-- `toExteriorOdd` annihilates even-parity generators. -/
+/-- {name}`toExteriorOdd` annihilates even-parity generators. -/
 theorem toExteriorOdd_generator_of_mem_parityGrading_zero {x : V}
     (hx : x ∈ parityGrading G.piece 0) : toExteriorOdd G (generator G x) = 0 := by
   rw [toExteriorOdd_generator,
     decompose_apply_of_mem_ne (parityGrading G.piece) hx (by decide), map_zero]
 
-/-- On an odd-parity generator, `toExteriorOdd` is the canonical exterior-algebra generator. -/
+/-- On an odd-parity generator, {name}`toExteriorOdd` is the canonical exterior-algebra generator.
+-/
 theorem toExteriorOdd_generator_of_mem_parityGrading_one {x : V}
     (hx : x ∈ parityGrading G.piece 1) :
     toExteriorOdd G (generator G x) = ExteriorAlgebra.ι R ⟨x, hx⟩ := by
   rw [toExteriorOdd_generator, decompose_apply_of_mem_same (parityGrading G.piece) hx]
 
-/-- Composing `toExteriorOdd` with `fromSymmetricEven` factors through the augmentation
-`SymmetricAlgebra.algebraMapInv`, over any commutative ring. -/
+/-- Composing {name}`toExteriorOdd` with {name}`fromSymmetricEven` factors through the augmentation
+{name}`SymmetricAlgebra.algebraMapInv`, over any commutative ring. -/
 @[simp]
 theorem toExteriorOdd_comp_fromSymmetricEven :
     (toExteriorOdd G).comp (fromSymmetricEven G) =
@@ -289,8 +322,8 @@ theorem toExteriorOdd_comp_fromSymmetricEven :
   ext x; simp [toExteriorOdd_generator_of_mem_parityGrading_zero G x.property,
     SymmetricAlgebra.algebraMapInv_ι]
 
-/-- Applying `toExteriorOdd` after `fromSymmetricEven` extracts the constant term as a scalar,
-over any commutative ring. -/
+/-- Applying {name}`toExteriorOdd` after {name}`fromSymmetricEven` extracts the constant term as a
+scalar, over any commutative ring. -/
 @[simp]
 theorem toExteriorOdd_fromSymmetricEven (s : SymmetricAlgebra R (parityGrading G.piece 0)) :
     toExteriorOdd G (fromSymmetricEven G s) =
@@ -298,7 +331,7 @@ theorem toExteriorOdd_fromSymmetricEven (s : SymmetricAlgebra R (parityGrading G
         (SymmetricAlgebra.algebraMapInv s) :=
   AlgHom.congr_fun (toExteriorOdd_comp_fromSymmetricEven G) s
 
-/-- Over any commutative ring, `toExteriorOdd G` is surjective. -/
+/-- Over any commutative ring, {lean}`toExteriorOdd G` is surjective. -/
 theorem toExteriorOdd_surjective : Function.Surjective (toExteriorOdd G) :=
   ExteriorAlgebra.induction
     (fun r => ⟨algebraMap R _ r, AlgHom.commutes _ r⟩)
@@ -306,8 +339,8 @@ theorem toExteriorOdd_surjective : Function.Surjective (toExteriorOdd G) :=
     (fun _ _ ⟨a, ha⟩ ⟨b, hb⟩ => ⟨a * b, by rw [map_mul, ha, hb]⟩)
     (fun _ _ ⟨a, ha⟩ ⟨b, hb⟩ => ⟨a + b, by rw [map_add, ha, hb]⟩)
 
-/-- Over any commutative ring, `toExteriorOdd` maps `lengthPiece G n` onto the `n`-th exterior
-power of `parityGrading G.piece 1`. -/
+/-- Over any commutative ring, {name}`toExteriorOdd` maps {lean}`lengthPiece G n` onto the
+{lean}`n`-th exterior power of {lean}`parityGrading G.piece 1`. -/
 theorem map_lengthPiece_toExteriorOdd (n : ℕ) :
     (lengthPiece G n).map (toExteriorOdd G).toLinearMap = ⋀[R]^n (parityGrading G.piece 1) := by
   rw [lengthPiece_def, _root_.ExteriorAlgebra.exteriorPower, Submodule.map_pow,
@@ -316,14 +349,15 @@ theorem map_lengthPiece_toExteriorOdd (n : ℕ) :
   · rintro _ ⟨x, rfl⟩; exact ⟨DirectSum.decompose (parityGrading G.piece) x 1, by simp⟩
   · rintro _ ⟨x, rfl⟩; exact ⟨x.val, toExteriorOdd_generator_of_mem_parityGrading_one G x.property⟩
 
-/-- Over any commutative ring, `toExteriorOdd` maps word length `n` into `⋀[R]^n`. -/
+/-- Over any commutative ring, {name}`toExteriorOdd` maps word length {lean}`n` into {lean}`⋀[R]^n`.
+-/
 theorem toExteriorOdd_mem_exteriorPower {n : ℕ} {a : SignedSym G} (ha : a ∈ lengthPiece G n) :
     toExteriorOdd G a ∈ ⋀[R]^n (parityGrading G.piece 1) := by
   rw [← map_lengthPiece_toExteriorOdd G n, ← AlgHom.toLinearMap_apply]
   exact Submodule.mem_map_of_mem ha
 
-/-- Over any commutative ring, `toExteriorOdd` preserves parity with respect to
-`TauCeti.ExteriorAlgebra.integerGrading`. -/
+/-- Over any commutative ring, {name}`toExteriorOdd` preserves parity with respect to
+{name}`TauCeti.ExteriorAlgebra.integerGrading`. -/
 theorem toExteriorOdd_mem_parityGrading {k : ZMod 2} {a : SignedSym G}
     (ha : a ∈ parityGrading (signedSymPiece G) k) :
     toExteriorOdd G a ∈ parityGrading
@@ -346,36 +380,39 @@ theorem toExteriorOdd_mem_parityGrading {k : ZMod 2} {a : SignedSym G}
           (⟨x, hx'⟩ : parityGrading G.piece 1))
   simpa only [add_zero, AlgHom.toLinearMap_apply] using hhom.map_mem ha
 
-/-- When `2` is invertible, odd-parity generators in `SignedSym G` square to zero, inducing the
-canonical algebra map from the exterior algebra on the odd part of `V`. -/
+/-- When $`2` is invertible, odd-parity generators in {lean}`SignedSym G` square to zero, inducing
+the canonical algebra map from the exterior algebra on the odd part of {lean}`V`. -/
 def fromExteriorOdd [Invertible (2 : R)] :
     ExteriorAlgebra R (parityGrading G.piece 1) →ₐ[R] SignedSym G :=
   ExteriorAlgebra.lift R ⟨(generator G).comp (parityGrading G.piece 1).subtype, fun x => by
     simpa only [LinearMap.comp_apply, Submodule.coe_subtype, ← pow_two] using
       generator_sq_eq_zero_of_mem_parityGrading_one G x.property⟩
 
-/-- `fromExteriorOdd` maps each exterior generator to the corresponding `SignedSym` generator. -/
+/-- {name}`fromExteriorOdd` maps each exterior generator to the corresponding {name}`SignedSym`
+generator. -/
 @[simp]
 theorem fromExteriorOdd_ι [Invertible (2 : R)] (x : parityGrading G.piece 1) :
     fromExteriorOdd G (ExteriorAlgebra.ι R x) = generator G x :=
   ExteriorAlgebra.lift_ι_apply _ _ _ x
 
-/-- `toExteriorOdd` is a left inverse to `fromExteriorOdd` as an algebra homomorphism. -/
+/-- {name}`toExteriorOdd` is a left inverse to {name}`fromExteriorOdd` as an algebra homomorphism.
+-/
 @[simp]
 theorem toExteriorOdd_comp_fromExteriorOdd [Invertible (2 : R)] :
     (toExteriorOdd G).comp (fromExteriorOdd G) =
       AlgHom.id R (ExteriorAlgebra R (parityGrading G.piece 1)) := by
   ext x; simp [toExteriorOdd_generator_of_mem_parityGrading_one G x.property]
 
-/-- Applying `toExteriorOdd` after `fromExteriorOdd` recovers the original exterior element. -/
+/-- Applying {name}`toExteriorOdd` after {name}`fromExteriorOdd` recovers the original exterior
+element. -/
 @[simp]
 theorem toExteriorOdd_fromExteriorOdd [Invertible (2 : R)]
     (e : ExteriorAlgebra R (parityGrading G.piece 1)) :
     toExteriorOdd G (fromExteriorOdd G e) = e :=
   AlgHom.congr_fun (toExteriorOdd_comp_fromExteriorOdd G) e
 
-/-- When `2` is invertible, composing `toSymmetricEven` with `fromExteriorOdd` factors through
-the augmentation `ExteriorAlgebra.algebraMapInv`. -/
+/-- When $`2` is invertible, composing {name}`toSymmetricEven` with {name}`fromExteriorOdd` factors
+through the augmentation {name}`ExteriorAlgebra.algebraMapInv`. -/
 @[simp]
 theorem toSymmetricEven_comp_fromExteriorOdd [Invertible (2 : R)] :
     (toSymmetricEven G).comp (fromExteriorOdd G) =
@@ -384,8 +421,8 @@ theorem toSymmetricEven_comp_fromExteriorOdd [Invertible (2 : R)] :
   ext x; simp [toSymmetricEven_generator_of_mem_parityGrading_one G x.property,
     ExteriorAlgebra.algebraMapInv]
 
-/-- When `2` is invertible, applying `toSymmetricEven` after `fromExteriorOdd` extracts the
-constant term as a scalar. -/
+/-- When $`2` is invertible, applying {name}`toSymmetricEven` after {name}`fromExteriorOdd` extracts
+the constant term as a scalar. -/
 @[simp]
 theorem toSymmetricEven_fromExteriorOdd [Invertible (2 : R)]
     (e : ExteriorAlgebra R (parityGrading G.piece 1)) :
@@ -394,11 +431,11 @@ theorem toSymmetricEven_fromExteriorOdd [Invertible (2 : R)]
         (ExteriorAlgebra.algebraMapInv e) :=
   AlgHom.congr_fun (toSymmetricEven_comp_fromExteriorOdd G) e
 
-/-- When `2` is invertible, `fromExteriorOdd G` is injective. -/
+/-- When $`2` is invertible, {lean}`fromExteriorOdd G` is injective. -/
 theorem fromExteriorOdd_injective [Invertible (2 : R)] : Function.Injective (fromExteriorOdd G) :=
   Function.LeftInverse.injective (toExteriorOdd_fromExteriorOdd G)
 
-/-- `fromExteriorOdd` carries `n`-th exterior powers into word length `n`. -/
+/-- {name}`fromExteriorOdd` carries {lean}`n`-th exterior powers into word length {lean}`n`. -/
 theorem fromExteriorOdd_mem_lengthPiece [Invertible (2 : R)] {n : ℕ}
     {e : ExteriorAlgebra R (parityGrading G.piece 1)}
     (he : e ∈ ⋀[R]^n (parityGrading G.piece 1)) : fromExteriorOdd G e ∈ lengthPiece G n := by
@@ -407,8 +444,8 @@ theorem fromExteriorOdd_mem_lengthPiece [Invertible (2 : R)] {n : ℕ}
   exact (fromExteriorOdd G).apply_mem_pow_of_mem_pow
     (by rintro _ ⟨_, ⟨x, rfl⟩, rfl⟩; exact ⟨x.val, by simp⟩) he
 
-/-- When `2` is invertible, membership of `fromExteriorOdd G e` in `lengthPiece G n` is
-equivalent to `e` lying in the `n`-th exterior power. -/
+/-- When $`2` is invertible, membership of {lean}`fromExteriorOdd G e` in {lean}`lengthPiece G n` is
+equivalent to {lean}`e` lying in the {lean}`n`-th exterior power. -/
 @[simp]
 theorem fromExteriorOdd_mem_lengthPiece_iff [Invertible (2 : R)] {n : ℕ}
     {e : ExteriorAlgebra R (parityGrading G.piece 1)} :
@@ -439,9 +476,10 @@ private theorem symTensorExteriorGenerator_of_mem_parityGrading_one {x : V}
   simp [symTensorExteriorGenerator, decompose_apply_of_mem_same (parityGrading G.piece) hx,
     decompose_apply_of_mem_ne (j := 0) (parityGrading G.piece) hx (by decide)]
 
-/-- The comparison algebra homomorphism from `SignedSym G` to
-`SymmetricAlgebra R (parityGrading G.piece 0) ⊗[R] ExteriorAlgebra R (parityGrading G.piece 1)`,
-sending each generator `x = x₀ + x₁` to `ι x₀ ⊗ₜ 1 + 1 ⊗ₜ ι x₁` over any commutative ring. -/
+/-- The comparison algebra homomorphism from {lean}`SignedSym G` to
+{lean}`SymmetricAlgebra R (parityGrading G.piece 0) ⊗[R] ExteriorAlgebra R (parityGrading G.piece 1)`,
+sending each generator $`x = x_0 + x_1` to $`\iota(x_0) \otimes 1 + 1 \otimes \iota(x_1)` over any
+commutative ring. -/
 noncomputable def toSymTensorExterior :
     SignedSym G →ₐ[R] SymmetricAlgebra R (parityGrading G.piece 0) ⊗[R]
       ExteriorAlgebra R (parityGrading G.piece 1) :=
@@ -465,7 +503,8 @@ noncomputable def toSymTensorExterior :
         eq_neg_of_add_eq_zero_left (ExteriorAlgebra.ι_add_mul_swap _ _), TensorProduct.tmul_neg]
       simp
 
-/-- `toSymTensorExterior` splits a generator into its even symmetric and odd exterior parts. -/
+/-- {name}`toSymTensorExterior` splits a generator into its even symmetric and odd exterior parts.
+-/
 @[simp]
 theorem toSymTensorExterior_generator (x : V) :
     toSymTensorExterior G (generator G x) =
@@ -474,33 +513,33 @@ theorem toSymTensorExterior_generator (x : V) :
         1 ⊗ₜ[R] ExteriorAlgebra.ι R (DirectSum.decompose (parityGrading G.piece) x 1) := by
   simp [toSymTensorExterior, symTensorExteriorGenerator]
 
-/-- On an even-parity generator, `toSymTensorExterior` lands in the left tensor factor. -/
+/-- On an even-parity generator, {name}`toSymTensorExterior` lands in the left tensor factor. -/
 theorem toSymTensorExterior_generator_of_mem_parityGrading_zero {x : V}
     (hx : x ∈ parityGrading G.piece 0) : toSymTensorExterior G (generator G x) =
       SymmetricAlgebra.ι R (parityGrading G.piece 0) ⟨x, hx⟩ ⊗ₜ[R] 1 :=
   (lift_generator G _ _ x).trans (symTensorExteriorGenerator_of_mem_parityGrading_zero G hx)
 
-/-- On an odd-parity generator, `toSymTensorExterior` lands in the right tensor factor. -/
+/-- On an odd-parity generator, {name}`toSymTensorExterior` lands in the right tensor factor. -/
 theorem toSymTensorExterior_generator_of_mem_parityGrading_one {x : V}
     (hx : x ∈ parityGrading G.piece 1) :
     toSymTensorExterior G (generator G x) = 1 ⊗ₜ[R] ExteriorAlgebra.ι R ⟨x, hx⟩ :=
   (lift_generator G _ _ x).trans (symTensorExteriorGenerator_of_mem_parityGrading_one G hx)
 
-/-- Over any commutative ring, `toSymTensorExterior` embeds `fromSymmetricEven` as the left tensor
-inclusion `s ↦ s ⊗ₜ 1`. -/
+/-- Over any commutative ring, {name}`toSymTensorExterior` embeds {name}`fromSymmetricEven` as the
+left tensor inclusion $`s \mapsto s \otimes 1`. -/
 @[simp]
 theorem toSymTensorExterior_comp_fromSymmetricEven :
     (toSymTensorExterior G).comp (fromSymmetricEven G) = Algebra.TensorProduct.includeLeft := by
   ext x; simp [toSymTensorExterior_generator_of_mem_parityGrading_zero G x.property]
 
-/-- Pointwise form of `toSymTensorExterior_comp_fromSymmetricEven`. -/
+/-- Pointwise form of {name}`toSymTensorExterior_comp_fromSymmetricEven`. -/
 @[simp]
 theorem toSymTensorExterior_fromSymmetricEven
     (s : SymmetricAlgebra R (parityGrading G.piece 0)) :
     toSymTensorExterior G (fromSymmetricEven G s) = s ⊗ₜ[R] 1 :=
   AlgHom.congr_fun (toSymTensorExterior_comp_fromSymmetricEven G) s
 
-/-- Over any commutative ring, `toSymTensorExterior G` is surjective. -/
+/-- Over any commutative ring, {lean}`toSymTensorExterior G` is surjective. -/
 theorem toSymTensorExterior_surjective : Function.Surjective (toSymTensorExterior G) := by
   have hright : ∀ e : ExteriorAlgebra R (parityGrading G.piece 1),
       ∃ b, toSymTensorExterior G b = 1 ⊗ₜ[R] e :=
@@ -518,29 +557,31 @@ theorem toSymTensorExterior_surjective : Function.Surjective (toSymTensorExterio
   exact ⟨fromSymmetricEven G s * b, by rw [map_mul, toSymTensorExterior_fromSymmetricEven, hb,
     Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]⟩
 
-/-- When `2` is invertible, `toSymTensorExterior` embeds `fromExteriorOdd` as the right tensor
-inclusion `e ↦ 1 ⊗ₜ e`. -/
+/-- When $`2` is invertible, {name}`toSymTensorExterior` embeds {name}`fromExteriorOdd` as the right
+tensor inclusion $`e \mapsto 1 \otimes e`. -/
 @[simp]
 theorem toSymTensorExterior_comp_fromExteriorOdd [Invertible (2 : R)] :
     (toSymTensorExterior G).comp (fromExteriorOdd G) = Algebra.TensorProduct.includeRight := by
   ext x; simp [toSymTensorExterior_generator_of_mem_parityGrading_one G x.property]
 
-/-- Pointwise form of `toSymTensorExterior_comp_fromExteriorOdd`. -/
+/-- Pointwise form of {name}`toSymTensorExterior_comp_fromExteriorOdd`. -/
 @[simp]
 theorem toSymTensorExterior_fromExteriorOdd [Invertible (2 : R)]
     (e : ExteriorAlgebra R (parityGrading G.piece 1)) :
     toSymTensorExterior G (fromExteriorOdd G e) = 1 ⊗ₜ[R] e :=
   AlgHom.congr_fun (toSymTensorExterior_comp_fromExteriorOdd G) e
 
-/-- When `2` is invertible, multiplying `fromSymmetricEven` and `fromExteriorOdd` defines the
-algebra homomorphism from `Sym(V_even) ⊗ Λ(V_odd)` into `SignedSym G`. -/
+/-- When $`2` is invertible, multiplying {name}`fromSymmetricEven` and {name}`fromExteriorOdd`
+defines the algebra homomorphism from
+$`\operatorname{Sym}(V_{\mathrm{even}}) \otimes \Lambda(V_{\mathrm{odd}})` into {lean}`SignedSym G`.
+-/
 def fromSymTensorExterior [Invertible (2 : R)] :
     SymmetricAlgebra R (parityGrading G.piece 0) ⊗[R]
       ExteriorAlgebra R (parityGrading G.piece 1) →ₐ[R] SignedSym G :=
   Algebra.TensorProduct.lift (fromSymmetricEven G) (fromExteriorOdd G) fun s e =>
     commute_fromSymmetricEven G s (fromExteriorOdd G e)
 
-/-- On a pure tensor, `fromSymTensorExterior` multiplies the images of the two factors. -/
+/-- On a pure tensor, {name}`fromSymTensorExterior` multiplies the images of the two factors. -/
 @[simp]
 theorem fromSymTensorExterior_tmul [Invertible (2 : R)]
     (s : SymmetricAlgebra R (parityGrading G.piece 0))
@@ -548,19 +589,24 @@ theorem fromSymTensorExterior_tmul [Invertible (2 : R)]
     fromSymTensorExterior G (s ⊗ₜ[R] e) = fromSymmetricEven G s * fromExteriorOdd G e :=
   Algebra.TensorProduct.lift_tmul _ _ _ _ _
 
-/-- Composing `fromSymTensorExterior` with `includeLeft` recovers `fromSymmetricEven`. -/
+/-- Composing {name}`fromSymTensorExterior` with
+{name (full := Algebra.TensorProduct.includeLeft)}`includeLeft` recovers {name}`fromSymmetricEven`.
+-/
 @[simp]
 theorem fromSymTensorExterior_comp_includeLeft [Invertible (2 : R)] :
     (fromSymTensorExterior G).comp Algebra.TensorProduct.includeLeft = fromSymmetricEven G := by
   ext x; simp
 
-/-- Composing `fromSymTensorExterior` with `includeRight` recovers `fromExteriorOdd`. -/
+/-- Composing {name}`fromSymTensorExterior` with
+{name (full := Algebra.TensorProduct.includeRight)}`includeRight` recovers {name}`fromExteriorOdd`.
+-/
 @[simp]
 theorem fromSymTensorExterior_comp_includeRight [Invertible (2 : R)] :
     (fromSymTensorExterior G).comp Algebra.TensorProduct.includeRight = fromExteriorOdd G := by
   ext x; simp
 
-/-- `toSymTensorExterior` followed by `fromSymTensorExterior` is the identity on `SignedSym G`. -/
+/-- {name}`toSymTensorExterior` followed by {name}`fromSymTensorExterior` is the identity on
+{lean}`SignedSym G`. -/
 @[simp]
 theorem fromSymTensorExterior_comp_toSymTensorExterior [Invertible (2 : R)] :
     (fromSymTensorExterior G).comp (toSymTensorExterior G) = AlgHom.id R (SignedSym G) := by
@@ -569,14 +615,14 @@ theorem fromSymTensorExterior_comp_toSymTensorExterior [Invertible (2 : R)] :
     fromSymTensorExterior_tmul, map_one, mul_one, one_mul, fromSymmetricEven_ι, fromExteriorOdd_ι]
   rw [← map_add, coe_decompose_zero_add_coe_decompose_one]
 
-/-- Pointwise form of `fromSymTensorExterior_comp_toSymTensorExterior`. -/
+/-- Pointwise form of {name}`fromSymTensorExterior_comp_toSymTensorExterior`. -/
 @[simp]
 theorem fromSymTensorExterior_toSymTensorExterior [Invertible (2 : R)] (a : SignedSym G) :
     fromSymTensorExterior G (toSymTensorExterior G a) = a :=
   AlgHom.congr_fun (fromSymTensorExterior_comp_toSymTensorExterior G) a
 
-/-- `fromSymTensorExterior` followed by `toSymTensorExterior` is the identity on the tensor
-product. -/
+/-- {name}`fromSymTensorExterior` followed by {name}`toSymTensorExterior` is the identity on the
+tensor product. -/
 @[simp]
 theorem toSymTensorExterior_comp_fromSymTensorExterior [Invertible (2 : R)] :
     (toSymTensorExterior G).comp (fromSymTensorExterior G) =
@@ -586,7 +632,7 @@ theorem toSymTensorExterior_comp_fromSymTensorExterior [Invertible (2 : R)] :
   · ext x; simp [toSymTensorExterior_generator_of_mem_parityGrading_zero G x.property]
   · ext x; simp [toSymTensorExterior_generator_of_mem_parityGrading_one G x.property]
 
-/-- Pointwise form of `toSymTensorExterior_comp_fromSymTensorExterior`. -/
+/-- Pointwise form of {name}`toSymTensorExterior_comp_fromSymTensorExterior`. -/
 @[simp]
 theorem toSymTensorExterior_fromSymTensorExterior [Invertible (2 : R)]
     (z : SymmetricAlgebra R (parityGrading G.piece 0) ⊗[R]
@@ -594,9 +640,10 @@ theorem toSymTensorExterior_fromSymTensorExterior [Invertible (2 : R)]
     toSymTensorExterior G (fromSymTensorExterior G z) = z :=
   AlgHom.congr_fun (toSymTensorExterior_comp_fromSymTensorExterior G) z
 
-/-- **Comparison with symmetric and exterior algebras.** When `2` is invertible in `R` (in
-particular over `ℚ`), the signed symmetric algebra on `G` is canonically isomorphic as an
-`R`-algebra to `Sym(V_even) ⊗ Λ(V_odd)`. -/
+/-- *Comparison with symmetric and exterior algebras.* When $`2` is invertible in {lean}`R` (in
+particular over $`\mathbb{Q}`), the signed symmetric algebra on {lean}`G` is canonically isomorphic
+as an {lean}`R`-algebra to
+$`\operatorname{Sym}(V_{\mathrm{even}}) \otimes \Lambda(V_{\mathrm{odd}})`. -/
 noncomputable def symTensorExteriorEquiv [Invertible (2 : R)] :
     SignedSym G ≃ₐ[R] SymmetricAlgebra R (parityGrading G.piece 0) ⊗[R]
       ExteriorAlgebra R (parityGrading G.piece 1) :=
@@ -604,24 +651,26 @@ noncomputable def symTensorExteriorEquiv [Invertible (2 : R)] :
     (toSymTensorExterior_comp_fromSymTensorExterior G)
     (fromSymTensorExterior_comp_toSymTensorExterior G)
 
-/-- The forward direction of `symTensorExteriorEquiv` is `toSymTensorExterior`. -/
+/-- The forward direction of {name}`symTensorExteriorEquiv` is {name}`toSymTensorExterior`. -/
 @[simp]
 theorem symTensorExteriorEquiv_apply [Invertible (2 : R)] (a : SignedSym G) :
     symTensorExteriorEquiv G a = toSymTensorExterior G a := by simp [symTensorExteriorEquiv]
 
-/-- The underlying algebra homomorphism of `symTensorExteriorEquiv` is `toSymTensorExterior`. -/
+/-- The underlying algebra homomorphism of {name}`symTensorExteriorEquiv` is
+{name}`toSymTensorExterior`. -/
 @[simp]
 theorem symTensorExteriorEquiv_toAlgHom [Invertible (2 : R)] :
     (symTensorExteriorEquiv G).toAlgHom = toSymTensorExterior G :=
   AlgEquiv.toAlgHom_ofAlgHom _ _ _ _
 
-/-- The underlying linear map of `symTensorExteriorEquiv` is that of `toSymTensorExterior`. -/
+/-- The underlying linear map of {name}`symTensorExteriorEquiv` is that of
+{name}`toSymTensorExterior`. -/
 @[simp]
 theorem symTensorExteriorEquiv_toLinearMap [Invertible (2 : R)] :
     (symTensorExteriorEquiv G).toLinearMap = (toSymTensorExterior G).toLinearMap :=
   AlgEquiv.toLinearMap_ofAlgHom _ _ _ _
 
-/-- The inverse of `symTensorExteriorEquiv` is `fromSymTensorExterior`. -/
+/-- The inverse of {name}`symTensorExteriorEquiv` is {name}`fromSymTensorExterior`. -/
 @[simp]
 theorem symTensorExteriorEquiv_symm_apply [Invertible (2 : R)]
     (z : SymmetricAlgebra R (parityGrading G.piece 0) ⊗[R]
@@ -629,21 +678,22 @@ theorem symTensorExteriorEquiv_symm_apply [Invertible (2 : R)]
     (symTensorExteriorEquiv G).symm z = fromSymTensorExterior G z := by
   simp [symTensorExteriorEquiv]
 
-/-- The underlying algebra homomorphism of `(symTensorExteriorEquiv G).symm` is
-`fromSymTensorExterior`. -/
+/-- The underlying algebra homomorphism of {lean}`(symTensorExteriorEquiv G).symm` is
+{name}`fromSymTensorExterior`. -/
 @[simp]
 theorem symTensorExteriorEquiv_symm_toAlgHom [Invertible (2 : R)] :
     (symTensorExteriorEquiv G).symm.toAlgHom = fromSymTensorExterior G :=
   AlgHom.ext (symTensorExteriorEquiv_symm_apply G)
 
-/-- The underlying linear map of `(symTensorExteriorEquiv G).symm` is that of
-`fromSymTensorExterior`. Because `AlgEquiv.toLinearMap` unfolds via `AlgEquiv.toLinearEquiv`, the
-`@[simp]` normal form is `symTensorExteriorEquiv_toLinearEquiv_symm_toLinearMap`. -/
+/-- The underlying linear map of {lean}`(symTensorExteriorEquiv G).symm` is that of
+{name}`fromSymTensorExterior`. Because {name}`AlgEquiv.toLinearMap` unfolds via
+{name}`AlgEquiv.toLinearEquiv`, the {attr}`@[simp]` normal form is
+{forward}`symTensorExteriorEquiv_toLinearEquiv_symm_toLinearMap`. -/
 theorem symTensorExteriorEquiv_symm_toLinearMap [Invertible (2 : R)] :
     (symTensorExteriorEquiv G).symm.toLinearMap = (fromSymTensorExterior G).toLinearMap :=
   LinearMap.ext (symTensorExteriorEquiv_symm_apply G)
 
-/-- Normal-form `@[simp]` version of `symTensorExteriorEquiv_symm_toLinearMap`. -/
+/-- Normal-form {attr}`@[simp]` version of {name}`symTensorExteriorEquiv_symm_toLinearMap`. -/
 @[simp]
 theorem symTensorExteriorEquiv_toLinearEquiv_symm_toLinearMap [Invertible (2 : R)] :
     (symTensorExteriorEquiv G).toLinearEquiv.symm.toLinearMap =
@@ -652,9 +702,10 @@ theorem symTensorExteriorEquiv_toLinearEquiv_symm_toLinearMap [Invertible (2 : R
 
 /-! ### Module freeness -/
 
-/-- When `2` is invertible and both parity summands of `V` are free `R`-modules, `SignedSym G` is
-a free `R`-module. In particular, this applies automatically when every graded piece `G.piece p`
-is free, via `TauCeti.instModuleFreeCoarsenGrading`. -/
+/-- When $`2` is invertible and both parity summands of {lean}`V` are free {lean}`R`-modules,
+{lean}`SignedSym G` is a free {lean}`R`-module. In particular, this applies automatically when every
+graded piece $`\operatorname{piece}_G(p)` is free, via {name}`TauCeti.instModuleFreeCoarsenGrading`.
+-/
 instance instModuleFree [Invertible (2 : R)]
     [Module.Free R (parityGrading G.piece 0)] [Module.Free R (parityGrading G.piece 1)] :
     Module.Free R (SignedSym G) :=
@@ -691,8 +742,9 @@ private theorem exists_preimage_of_mem_exteriorPower {j : ℕ}
     · rw [map_mul, toSymTensorExterior_generator_of_mem_parityGrading_one G x.property, hb_eq,
         Algebra.TensorProduct.tmul_mul_tmul, mul_one]
 
-/-- Over any commutative ring, `toExteriorOdd` maps the parity-`k` piece of `SignedSym G` onto
-the parity-`k` piece of `ExteriorAlgebra R (parityGrading G.piece 1)`. -/
+/-- Over any commutative ring, {name}`toExteriorOdd` maps the parity-{lean}`k` piece of
+{lean}`SignedSym G` onto the parity-{lean}`k` piece of
+{lean}`ExteriorAlgebra R (parityGrading G.piece 1)`. -/
 theorem map_parityGrading_toExteriorOdd (k : ZMod 2) :
     (parityGrading (signedSymPiece G) k).map (toExteriorOdd G).toLinearMap =
       parityGrading (TauCeti.ExteriorAlgebra.integerGrading R (parityGrading G.piece 1)) k := by
@@ -708,8 +760,9 @@ theorem map_parityGrading_toExteriorOdd (k : ZMod 2) :
   obtain ⟨b, -, hb_par, hb_odd, -⟩ := exists_preimage_of_mem_exteriorPower G hy
   exact ⟨b, hk ▸ hb_par, hb_odd⟩
 
-/-- Over any commutative ring, `toSymTensorExterior` maps the word-length-`n` submodule onto the
-sum of the tensor products of symmetric degree `i` and exterior degree `j` with `i + j = n`. -/
+/-- Over any commutative ring, {name}`toSymTensorExterior` maps the word-length-{lean}`n` submodule
+onto the sum of the tensor products of symmetric degree $`i` and exterior degree $`j` with
+$`i + j = n`. -/
 theorem map_lengthPiece_toSymTensorExterior (n : ℕ) :
     (lengthPiece G n).map (toSymTensorExterior G).toLinearMap =
       ⨆ (i : ℕ) (j : ℕ) (_ : i + j = n),
@@ -764,8 +817,8 @@ theorem map_lengthPiece_toSymTensorExterior (n : ℕ) :
         toSymTensorExterior_fromSymmetricEven, hb_eq, Algebra.TensorProduct.tmul_mul_tmul,
         mul_one, one_mul]⟩
 
-/-- Over any commutative ring, `toSymTensorExterior` maps words of length `n` into the sum of the
-bidegree `(i, j)` symmetric-exterior tensor pieces with `i + j = n`. -/
+/-- Over any commutative ring, {name}`toSymTensorExterior` maps words of length {lean}`n` into the
+sum of the bidegree $`(i, j)` symmetric-exterior tensor pieces with $`i + j = n`. -/
 theorem toSymTensorExterior_mem_iSup_map₂_homogeneousSubmodule_exteriorPower {n : ℕ}
     {a : SignedSym G} (ha : a ∈ lengthPiece G n) :
     toSymTensorExterior G a ∈
@@ -778,8 +831,9 @@ theorem toSymTensorExterior_mem_iSup_map₂_homogeneousSubmodule_exteriorPower {
   rw [← map_lengthPiece_toSymTensorExterior G n, ← AlgHom.toLinearMap_apply]
   exact Submodule.mem_map_of_mem ha
 
-/-- When `2` is invertible, `toSymTensorExterior G a` lies in the sum of the bidegree `(i, j)`
-symmetric-exterior tensor pieces with `i + j = n` if and only if `a ∈ lengthPiece G n`. -/
+/-- When $`2` is invertible, {lean}`toSymTensorExterior G a` lies in the sum of the bidegree
+$`(i, j)` symmetric-exterior tensor pieces with $`i + j = n` if and only if
+{lean}`a ∈ lengthPiece G n`. -/
 @[simp]
 theorem toSymTensorExterior_mem_iSup_map₂_homogeneousSubmodule_exteriorPower_iff
     [Invertible (2 : R)] {n : ℕ} {a : SignedSym G} :
@@ -796,8 +850,9 @@ theorem toSymTensorExterior_mem_iSup_map₂_homogeneousSubmodule_exteriorPower_i
   rwa [← fromSymTensorExterior_toSymTensorExterior G a, ← hab, AlgHom.toLinearMap_apply,
     fromSymTensorExterior_toSymTensorExterior]
 
-/-- When `2` is invertible, `fromSymTensorExterior G z` has word length `n` if and only if `z`
-lies in the sum of the bidegree `(i, j)` symmetric-exterior tensor pieces with `i + j = n`. -/
+/-- When $`2` is invertible, {lean}`fromSymTensorExterior G z` has word length {lean}`n` if and only
+if {lean}`z` lies in the sum of the bidegree $`(i, j)` symmetric-exterior tensor pieces with
+$`i + j = n`. -/
 @[simp]
 theorem fromSymTensorExterior_mem_lengthPiece_iff [Invertible (2 : R)] {n : ℕ}
     {z : SymmetricAlgebra R (parityGrading G.piece 0) ⊗[R]
@@ -812,8 +867,8 @@ theorem fromSymTensorExterior_mem_lengthPiece_iff [Invertible (2 : R)] {n : ℕ}
   rw [← toSymTensorExterior_mem_iSup_map₂_homogeneousSubmodule_exteriorPower_iff G,
     toSymTensorExterior_fromSymTensorExterior]
 
-/-- Over any commutative ring, `toSymTensorExterior` maps the parity-`k` piece of `SignedSym G`
-onto the submodule of tensors whose exterior factor has parity `k`. -/
+/-- Over any commutative ring, {name}`toSymTensorExterior` maps the parity-{lean}`k` piece of
+{lean}`SignedSym G` onto the submodule of tensors whose exterior factor has parity {lean}`k`. -/
 theorem map_parityGrading_toSymTensorExterior (k : ZMod 2) :
     (parityGrading (signedSymPiece G) k).map (toSymTensorExterior G).toLinearMap =
       Submodule.map₂
@@ -866,8 +921,8 @@ theorem map_parityGrading_toSymTensorExterior (k : ZMod 2) :
       by rw [AlgHom.toLinearMap_apply, map_mul, toSymTensorExterior_fromSymmetricEven, hb_eq,
         Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]⟩
 
-/-- Over any commutative ring, `toSymTensorExterior` sends elements of parity `k` into the
-submodule of tensors whose exterior factor has parity `k`. -/
+/-- Over any commutative ring, {name}`toSymTensorExterior` sends elements of parity {lean}`k` into
+the submodule of tensors whose exterior factor has parity {lean}`k`. -/
 theorem toSymTensorExterior_mem_map₂_top_parityGrading {k : ZMod 2} {a : SignedSym G}
     (ha : a ∈ parityGrading (signedSymPiece G) k) :
     toSymTensorExterior G a ∈ Submodule.map₂
@@ -877,8 +932,9 @@ theorem toSymTensorExterior_mem_map₂_top_parityGrading {k : ZMod 2} {a : Signe
   rw [← map_parityGrading_toSymTensorExterior G k, ← AlgHom.toLinearMap_apply]
   exact Submodule.mem_map_of_mem ha
 
-/-- When `2` is invertible, `toSymTensorExterior G a` lies in the submodule of tensors whose
-exterior factor has parity `k` if and only if `a ∈ parityGrading (signedSymPiece G) k`. -/
+/-- When $`2` is invertible, {lean}`toSymTensorExterior G a` lies in the submodule of tensors whose
+exterior factor has parity {lean}`k` if and only if {lean}`a ∈ parityGrading (signedSymPiece G) k`.
+-/
 @[simp]
 theorem toSymTensorExterior_mem_map₂_top_parityGrading_iff [Invertible (2 : R)]
     {k : ZMod 2} {a : SignedSym G} :
@@ -892,8 +948,8 @@ theorem toSymTensorExterior_mem_map₂_top_parityGrading_iff [Invertible (2 : R)
   rwa [← fromSymTensorExterior_toSymTensorExterior G a, ← hab, AlgHom.toLinearMap_apply,
     fromSymTensorExterior_toSymTensorExterior]
 
-/-- When `2` is invertible, `fromSymTensorExterior G z` has parity `k` if and only if `z` lies in
-the submodule of tensors whose exterior factor has parity `k`. -/
+/-- When $`2` is invertible, {lean}`fromSymTensorExterior G z` has parity {lean}`k` if and only if
+{lean}`z` lies in the submodule of tensors whose exterior factor has parity {lean}`k`. -/
 @[simp]
 theorem fromSymTensorExterior_mem_parityGrading_iff [Invertible (2 : R)] {k : ZMod 2}
     {z : SymmetricAlgebra R (parityGrading G.piece 0) ⊗[R]
@@ -907,7 +963,8 @@ theorem fromSymTensorExterior_mem_parityGrading_iff [Invertible (2 : R)] {k : ZM
   rw [← toSymTensorExterior_mem_map₂_top_parityGrading_iff G,
     toSymTensorExterior_fromSymTensorExterior]
 
-/-- `fromExteriorOdd` preserves parity with respect to `TauCeti.ExteriorAlgebra.integerGrading`. -/
+/-- {name}`fromExteriorOdd` preserves parity with respect to
+{name}`TauCeti.ExteriorAlgebra.integerGrading`. -/
 theorem fromExteriorOdd_mem_parityGrading [Invertible (2 : R)] {k : ZMod 2}
     {e : ExteriorAlgebra R (parityGrading G.piece 1)}
     (he : e ∈ parityGrading
@@ -916,8 +973,8 @@ theorem fromExteriorOdd_mem_parityGrading [Invertible (2 : R)] {k : ZMod 2}
   rw [← toSymTensorExterior_mem_map₂_top_parityGrading_iff G, toSymTensorExterior_fromExteriorOdd]
   exact Submodule.apply_mem_map₂ _ Submodule.mem_top he
 
-/-- When `2` is invertible, `fromExteriorOdd G e` has parity `k` if and only if `e` has parity `k`
-with respect to `TauCeti.ExteriorAlgebra.integerGrading`. -/
+/-- When $`2` is invertible, {lean}`fromExteriorOdd G e` has parity {lean}`k` if and only if
+{lean}`e` has parity {lean}`k` with respect to {name}`TauCeti.ExteriorAlgebra.integerGrading`. -/
 @[simp]
 theorem fromExteriorOdd_mem_parityGrading_iff [Invertible (2 : R)] {k : ZMod 2}
     {e : ExteriorAlgebra R (parityGrading G.piece 1)} :
@@ -931,35 +988,35 @@ section Functoriality
 
 variable {W : Type w} [AddCommGroup W] [Module R W] (H : InternalGrading R W ℤ)
 
-/-- `fromSymmetricEven` is natural with respect to degree-preserving linear maps. -/
+/-- {name}`fromSymmetricEven` is natural with respect to degree-preserving linear maps. -/
 theorem map_comp_fromSymmetricEven (f : V →ₗ[R] W)
     (hf : LinearMap.IsHomogeneous f G.piece H.piece 0) :
     (map G H f hf).comp (fromSymmetricEven G) =
       (fromSymmetricEven H).comp (SymmetricAlgebra.map R (hf.parityGrading_zero.restrict 0)) := by
   ext x; simp
 
-/-- `fromExteriorOdd` is natural with respect to degree-preserving linear maps. -/
+/-- {name}`fromExteriorOdd` is natural with respect to degree-preserving linear maps. -/
 theorem map_comp_fromExteriorOdd [Invertible (2 : R)] (f : V →ₗ[R] W)
     (hf : LinearMap.IsHomogeneous f G.piece H.piece 0) :
     (map G H f hf).comp (fromExteriorOdd G) =
       (fromExteriorOdd H).comp (ExteriorAlgebra.map (hf.parityGrading_zero.restrict 1)) := by
   ext x; simp
 
-/-- `toSymmetricEven` is natural with respect to degree-preserving linear maps. -/
+/-- {name}`toSymmetricEven` is natural with respect to degree-preserving linear maps. -/
 theorem toSymmetricEven_comp_map (f : V →ₗ[R] W)
     (hf : LinearMap.IsHomogeneous f G.piece H.piece 0) :
     (toSymmetricEven H).comp (map G H f hf) =
       (SymmetricAlgebra.map R (hf.parityGrading_zero.restrict 0)).comp (toSymmetricEven G) := by
   ext x; simp
 
-/-- `toExteriorOdd` is natural with respect to degree-preserving linear maps. -/
+/-- {name}`toExteriorOdd` is natural with respect to degree-preserving linear maps. -/
 theorem toExteriorOdd_comp_map (f : V →ₗ[R] W)
     (hf : LinearMap.IsHomogeneous f G.piece H.piece 0) :
     (toExteriorOdd H).comp (map G H f hf) =
       (ExteriorAlgebra.map (hf.parityGrading_zero.restrict 1)).comp (toExteriorOdd G) := by
   ext x; simp
 
-/-- `toSymTensorExterior` is natural with respect to degree-preserving linear maps. -/
+/-- {name}`toSymTensorExterior` is natural with respect to degree-preserving linear maps. -/
 theorem toSymTensorExterior_comp_map (f : V →ₗ[R] W)
     (hf : LinearMap.IsHomogeneous f G.piece H.piece 0) :
     (toSymTensorExterior H).comp (map G H f hf) =
@@ -967,7 +1024,7 @@ theorem toSymTensorExterior_comp_map (f : V →ₗ[R] W)
         (ExteriorAlgebra.map (hf.parityGrading_zero.restrict 1))).comp (toSymTensorExterior G) := by
   ext x; simp
 
-/-- `fromSymTensorExterior` is natural with respect to degree-preserving linear maps. -/
+/-- {name}`fromSymTensorExterior` is natural with respect to degree-preserving linear maps. -/
 theorem map_comp_fromSymTensorExterior [Invertible (2 : R)] (f : V →ₗ[R] W)
     (hf : LinearMap.IsHomogeneous f G.piece H.piece 0) :
     (map G H f hf).comp (fromSymTensorExterior G) =

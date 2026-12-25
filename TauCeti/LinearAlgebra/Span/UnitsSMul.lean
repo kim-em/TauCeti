@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Span.Defs
 
+set_option doc.verso true
+
 /-!
 # Spans of families rescaled by units
 
@@ -19,7 +21,8 @@ namespace Submodule
 
 variable {ι R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
-/-- Rescaling an arbitrary family by units preserves the span of the vectors indexed by `S`. -/
+/-- Rescaling an arbitrary family by units preserves the span of the vectors indexed by {lean}`S`.
+-/
 theorem span_image_units_smul (v : ι → M) (u : ι → Rˣ) (S : Set ι) :
     span R ((fun i ↦ u i • v i) '' S) = span R (v '' S) := by
   apply le_antisymm <;> rw [span_le] <;> rintro _ ⟨i, hi, rfl⟩

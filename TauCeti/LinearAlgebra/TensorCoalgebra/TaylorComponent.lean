@@ -6,39 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.TensorCoalgebra.GradedCoderivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taylor components of composites of graded Taylor expansions
 
-For the reduced tensor coalgebra `Tᶜ(M)`, the arity-`n` Taylor component of an endomorphism,
-`LinearMap.taylorComponent`, is its restriction to words of length `n`, followed by projection to
-words of length one.
+For the reduced tensor coalgebra $`T^c(M)`, the arity-$`n` Taylor component of an endomorphism,
+{name}`LinearMap.taylorComponent`, is its restriction to words of length $`n`, followed by
+projection to words of length one.
 
 This file computes the Taylor components of a composite of two graded Taylor expansions.  On
 homogeneous letters, specializing both expansions to the same Taylor map gives the square formula
 
-`∑_{r+s+t=n} (-1)^(q (|x₁| + ⋯ + |xᵣ|))
-  F(x₁,…,xᵣ,F(xᵣ₊₁,…,xᵣ₊ₛ),…,xₙ)`,
+$`\sum_{r+s+t=n} (-1)^{q(|x_1| + \cdots + |x_r|)} F(x_1,\ldots,x_r,F(x_{r+1},\ldots,x_{r+s}),\ldots,x_n)`,
 
-the suspended Stasheff sum when `q = 1`.  The general algebraic fact that a `q`-twisted
+the suspended Stasheff sum when $`q = 1`. The general algebraic fact that a $`q`-twisted
 coderivation anticommuting with its Koszul twist has an ordinary coderivation as its square is in
-`TauCeti.LinearAlgebra.TensorCoalgebra.GradedCoderivation`.  It also shows that the square vanishes
-if and only if every arity component map vanishes.
+{module}`TauCeti.LinearAlgebra.TensorCoalgebra.GradedCoderivation`. It also shows that the square
+vanishes if and only if every arity component map vanishes.
 
-Anticommutation with the twist expresses oddness when `q` is odd; when `q` is even the twist is the
-identity and the hypothesis reduces to `b + b = 0`.
+Anticommutation with the twist expresses oddness when $`q` is odd; when $`q` is even the twist is
+the identity and the hypothesis reduces to $`b + b = 0`.
 
 ## Main results
 
-* `TauCeti.ReducedTensorWords.taylorComponent_comp_gradedCoderiv_of_tprod`: the arity formula for
-  composing an endomorphism with a graded Taylor expansion.
-* `taylorComponent_comp_gradedCoderiv_of_tprod_of_homogeneous`:
+* {forward}`TauCeti.ReducedTensorWords.taylorComponent_comp_gradedCoderiv_of_tprod`: the arity
+  formula for composing an endomorphism with a graded Taylor expansion.
+* {forward (full := TauCeti.ReducedTensorWords.taylorComponent_comp_gradedCoderiv_of_tprod_of_homogeneous)}`taylorComponent_comp_gradedCoderiv_of_tprod_of_homogeneous`:
   the corresponding signed formula on homogeneous letters.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 3.6.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 3.6.
 -/
 
 public section

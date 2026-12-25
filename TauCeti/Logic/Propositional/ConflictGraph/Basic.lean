@@ -7,20 +7,23 @@ module
 
 public import TauCeti.Logic.Propositional.ConflictGraph.Literal
 
+set_option doc.verso true
+
 /-!
 # Satisfiability as an independent set of literal occurrences
 
-A model of a CNF `F` selects one true literal from each clause. Conversely, an independent set
-of occurrences of `F` with `F.card` vertices contains exactly one occurrence of each clause.
-Its literals are consistent, so one assignment makes all of them true and hence models `F`.
+A model of a CNF $`F` selects one true literal from each clause. Conversely, an independent set of
+occurrences of $`F` with $`\operatorname{card}(F)` vertices contains exactly one occurrence of each
+clause. Its literals are consistent, so one assignment makes all of them true and hence models $`F`.
 
 ## References
 
-* R. M. Karp, *Reducibility Among Combinatorial Problems* (1972), pp. 97–98. The conflict
+* R. M. Karp, _Reducibility Among Combinatorial Problems_ (1972), pp. 97–98. The conflict
   graph on the occurrences of a formula is the complement of his SAT-to-CLIQUE graph.
-* Dominik Peters, *HardnessReductionsLean*, `HardnessReductions/Graph/Clique/FromSat.lean`.
-  His `assignmentOfOccs` and `satisfiable_iff_exists_clique` formalize the corresponding
-  assignment construction and equivalence for cliques of literal occurrences.
+* Dominik Peters, _HardnessReductionsLean_, file HardnessReductions/Graph/Clique/FromSat.lean. His
+  assignment-from-occurrences function assignmentOfOccs and theorem that satisfiability is
+  equivalent to the existence of a clique formalize the corresponding assignment construction and
+  equivalence for cliques of literal occurrences.
 -/
 
 public section
@@ -34,15 +37,16 @@ their clauses agree or their literals are complementary. -/
 abbrev conflictGraph (V : Type*) : SimpleGraph (Clause V × Literal V) :=
   literalConflictGraph Prod.fst Prod.snd
 
-/-- An independent set of pairs whose clauses belong to `F` has at most `F.card` elements. -/
+/-- An independent set of pairs whose clauses belong to {lean}`F` has at most {lean}`F.card`
+elements. -/
 theorem card_le_card_of_isIndepSet_conflictGraph {F : CNF V} {s : Finset (Clause V × Literal V)}
     (hF : Set.MapsTo Prod.fst (s : Set (Clause V × Literal V)) F)
     (hs : (conflictGraph V).IsIndepSet (s : Set _)) :
     s.card ≤ F.card :=
   Finset.card_le_card_of_injOn Prod.fst hF (injOn_tag_of_isIndepSet_literalConflictGraph hs)
 
-/-- Projecting an independent set of `F.card` pairs with clauses in `F` onto their clauses
-gives a bijection with `F`. -/
+/-- Projecting an independent set of {lean}`F.card` pairs with clauses in {lean}`F` onto their
+clauses gives a bijection with {lean}`F`. -/
 theorem bijOn_fst_of_isNIndepSet_conflictGraph {F : CNF V} {s : Finset (Clause V × Literal V)}
     (hF : Set.MapsTo Prod.fst (s : Set (Clause V × Literal V)) F)
     (hs : (conflictGraph V).IsNIndepSet F.card s) :

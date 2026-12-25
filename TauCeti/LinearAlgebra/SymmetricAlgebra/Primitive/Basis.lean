@@ -12,47 +12,57 @@ public import Mathlib.RingTheory.TensorProduct.MvPolynomial
 public import TauCeti.Algebra.Bialgebra.SymmetricAlgebra.Lift
 public import TauCeti.Algebra.MvPolynomial.Additive
 public import TauCeti.RingTheory.TensorProduct.MvPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive elements of the symmetric algebra of a free module
 
-Let `M` be a free `R`-module with basis `b : Basis κ R M`. Its symmetric algebra is the polynomial
-algebra `R[x_i : i ∈ κ]` on the generators `x_i = ι R M (b i)`
-(`SymmetricAlgebra.equivMvPolynomial`), and with its comultiplication `Δ x_i = x_i ⊗ 1 + 1 ⊗ x_i`
-it is the coordinate bialgebra of the vector group `𝔾ₐ^κ`.
+Let $`M` be a free $`R`-module with basis $`b : \operatorname{Basis}(\kappa, R, M)`. Its symmetric
+algebra is the polynomial algebra $`R[x_i : i \in \kappa]` on the generators
+$`x_i = \iota_{R,M}(b(i))` ({name}`SymmetricAlgebra.equivMvPolynomial`), and with its
+comultiplication $`\Delta x_i = x_i \otimes 1 + 1 \otimes x_i` it is the coordinate bialgebra of the
+vector group $`\mathbb{G}_a^{\kappa}`.
 
-Identifying the tensor square with the polynomial algebra on two copies `x_i`, `y_i` of the
-variables (`SymmetricAlgebra.tensorEquivMvPolynomial`), the comultiplication sends `f(x)` to
-`f(x + y)`. So `f(x)` is primitive exactly when `f` is additive in the sense of
-`MvPolynomial.IsAdditive`, and over a ring in which a prime `p` vanishes, exactly when `f` is a
-p-polynomial, an `R`-linear combination of the monomials `x_i ^ p ^ e`
-(`MvPolynomial.isAdditive_iff_isPPolynomial`).
+Identifying the tensor square with the polynomial algebra on two copies $`x_i`, $`y_i` of the
+variables ({forward}`SymmetricAlgebra.tensorEquivMvPolynomial`), the comultiplication sends $`f(x)`
+to $`f(x + y)`. So $`f(x)` is primitive exactly when $`f` is additive in the sense of
+{name}`MvPolynomial.IsAdditive`, and over a ring in which a prime $`p` vanishes, exactly when $`f`
+is a p-polynomial, an $`R`-linear combination of the monomials $`x_i^{p^e}`
+({name}`MvPolynomial.isAdditive_iff_isPPolynomial`).
 
-A bialgebra map `φ : Sym(N) → Sym(M)` is determined by the primitive elements `φ(ι R N n)`
-(`SymmetricAlgebra.bialgHomEquivPrimitive`). When `N` has a basis `c : Basis η R N`, the
-homomorphisms of vector groups `𝔾ₐ^κ → 𝔾ₐ^η` therefore correspond to the families, indexed by
-`η`, of p-polynomials in the variables `x_i`, `i ∈ κ` (`SymmetricAlgebra.bialgHomEquivPPolynomial`).
-For `N = R` this says that the homomorphisms `𝔾ₐⁿ → 𝔾ₐ` are the p-polynomials in `n` variables.
-This generalises the rank-one computation `SymmetricAlgebra.isPrimitiveElem_iff_mem_span_ι_one_pow`.
+A bialgebra map $`\varphi : \operatorname{Sym}(N) \to \operatorname{Sym}(M)` is determined by the
+primitive elements $`\varphi(\iota R N n)` ({name}`SymmetricAlgebra.bialgHomEquivPrimitive`). When
+$`N` has a basis $`c : \operatorname{Basis}(\eta, R, N)`, the homomorphisms of vector groups
+$`\mathbb{G}_a^{\kappa} \to \mathbb{G}_a^{\eta}` therefore correspond to the families, indexed by
+$`\eta`, of p-polynomials in the variables $`x_i`, $`i \in \kappa`
+({forward}`SymmetricAlgebra.bialgHomEquivPPolynomial`). For $`N = R` this says that the
+homomorphisms $`\mathbb{G}_a^n \to \mathbb{G}_a` are the p-polynomials in $`n` variables. This
+generalises the rank-one computation
+{name (scope := "TauCeti.LinearAlgebra.SymmetricAlgebra.Primitive.RankOne")}`SymmetricAlgebra.isPrimitiveElem_iff_mem_span_ι_one_pow`.
 
 ## Main declarations
 
-* `SymmetricAlgebra.tensorEquivMvPolynomial`: `Sym(M) ⊗ Sym(M) ≃ R[x_i, y_i : i ∈ κ]`.
-* `SymmetricAlgebra.tensorEquivMvPolynomial_comul`: the comultiplication is `f(x) ↦ f(x + y)`.
-* `SymmetricAlgebra.isPrimitiveElem_iff_isAdditive`: `f(x)` is primitive exactly when `f` is
-  additive.
-* `SymmetricAlgebra.isPrimitiveElem_iff_isPPolynomial`: if `p = 0` in `R`, `f(x)` is primitive
-  exactly when `f` is a p-polynomial.
-* `SymmetricAlgebra.isPrimitiveElem_iff_mem_span_ι_pow`: the same, as membership in the span of
-  the powers `x_i ^ p ^ e`.
-* `SymmetricAlgebra.bialgHomEquivPPolynomial`: if `p = 0` in `R`, bialgebra maps
-  `Sym(N) → Sym(M)` are the families of p-polynomials indexed by a basis of `N`.
+* {forward}`SymmetricAlgebra.tensorEquivMvPolynomial`:
+  $`\operatorname{Sym}(M) \otimes \operatorname{Sym}(M) \simeq R[x_i, y_i : i \in \kappa]`.
+* {forward}`SymmetricAlgebra.tensorEquivMvPolynomial_comul`: the comultiplication is
+  $`f(x) \mapsto f(x + y)`.
+* {forward}`SymmetricAlgebra.isPrimitiveElem_iff_isAdditive`: $`f(x)` is primitive exactly when $`f`
+  is additive.
+* {forward}`SymmetricAlgebra.isPrimitiveElem_iff_isPPolynomial`: if $`p = 0` in $`R`, $`f(x)` is
+  primitive exactly when $`f` is a p-polynomial.
+* {forward}`SymmetricAlgebra.isPrimitiveElem_iff_mem_span_ι_pow`: the same, as membership in the
+  span of the powers $`x_i^{p^e}`.
+* {forward}`SymmetricAlgebra.bialgHomEquivPPolynomial`: if $`p = 0` in $`R`, bialgebra maps
+  $`\operatorname{Sym}(N) \to \operatorname{Sym}(M)` are the families of p-polynomials indexed by a
+  basis of $`N`.
 
 ## References
 
-* B. Conrad, *The structure of solvable groups over general fields*, Autour des schémas en
+* B. Conrad, _The structure of solvable groups over general fields_, Autour des schémas en
   groupes II, Panoramas et Synthèses 46, Soc. Math. France (2015), 159–192, Proposition 1.6.
-* J. S. Milne, *Algebraic Groups*, Cambridge Studies in Advanced Mathematics 170, Cambridge
+* J. S. Milne, _Algebraic Groups_, Cambridge Studies in Advanced Mathematics 170, Cambridge
   University Press, 2017, Chapter 14.
 -/
 
@@ -68,15 +78,17 @@ section CommSemiring
 
 variable [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- The tensor square of the symmetric algebra of a free module with basis `b : Basis κ R M` is the
-polynomial algebra on two copies of the variables: the left factor gives the variables
-`X (Sum.inl i)` and the right factor the variables `X (Sum.inr i)`. -/
+/-- The tensor square of the symmetric algebra of a free module with basis {lean}`b : Basis κ R M`
+is the polynomial algebra on two copies of the variables: the left factor gives the variables
+{lean}`fun i : κ => (X (Sum.inl i) : MvPolynomial (κ ⊕ κ) R)` and the right factor the variables
+{lean}`fun i : κ => (X (Sum.inr i) : MvPolynomial (κ ⊕ κ) R)`. -/
 noncomputable def tensorEquivMvPolynomial (b : Basis κ R M) :
     SymmetricAlgebra R M ⊗[R] SymmetricAlgebra R M ≃ₐ[R] MvPolynomial (κ ⊕ κ) R :=
   (Algebra.TensorProduct.congr (equivMvPolynomial b) (equivMvPolynomial b)).trans
     (tensorEquivSum R κ κ R)
 
-/-- Under `tensorEquivMvPolynomial`, a pure tensor `a ⊗ c` corresponds to `a(x) * c(y)`. -/
+/-- Under {name}`tensorEquivMvPolynomial`, a pure tensor $`a \otimes c` corresponds to
+$`a(x) \cdot c(y)`. -/
 @[simp]
 theorem tensorEquivMvPolynomial_tmul (b : Basis κ R M) (a c : SymmetricAlgebra R M) :
     tensorEquivMvPolynomial b (a ⊗ₜ[R] c) =
@@ -86,8 +98,9 @@ theorem tensorEquivMvPolynomial_tmul (b : Basis κ R M) (a c : SymmetricAlgebra 
   rw [hac, map_mul]
   simp [tensorEquivMvPolynomial, MvPolynomial.map_id]
 
-/-- **The comultiplication of the vector group in coordinates.** Under `tensorEquivMvPolynomial`,
-the comultiplication of `Sym(M)` sends `f(x)` to `f(x + y)`. -/
+/-- *The comultiplication of the vector group in coordinates.* Under
+{name}`tensorEquivMvPolynomial`, the comultiplication of $`\operatorname{Sym}(M)` sends $`f(x)` to
+$`f(x + y)`. -/
 theorem tensorEquivMvPolynomial_comul (b : Basis κ R M) (a : SymmetricAlgebra R M) :
     tensorEquivMvPolynomial b (comul (R := R) a) =
       aeval (fun i ↦ (X (Sum.inl i) + X (Sum.inr i) : MvPolynomial (κ ⊕ κ) R))
@@ -99,8 +112,8 @@ theorem tensorEquivMvPolynomial_comul (b : Basis κ R M) (a : SymmetricAlgebra R
     algHom_ext <| b.ext fun i ↦ by simp [comulAlgHom_apply, comul_ι]
   simpa [comulAlgHom_apply] using congr($h a)
 
-/-- An element `f(x)` of the symmetric algebra of a free module, written as a polynomial `f` in the
-basis vectors, is primitive exactly when `f(x + y) = f(x) + f(y)`. -/
+/-- An element $`f(x)` of the symmetric algebra of a free module, written as a polynomial $`f` in
+the basis vectors, is primitive exactly when $`f(x + y) = f(x) + f(y)`. -/
 theorem isPrimitiveElem_iff_isAdditive [IsCancelAdd R] (b : Basis κ R M)
     {a : SymmetricAlgebra R M} :
     IsPrimitiveElem R a ↔ (equivMvPolynomial b a).IsAdditive := by
@@ -116,16 +129,17 @@ section CommRing
 
 variable [CommRing R] [AddCommMonoid M] [Module R M] (p : ℕ) [Fact p.Prime]
 
-/-- **The primitive elements of a polynomial bialgebra are the p-polynomials.** Over a ring in
-which a prime `p` vanishes, an element `f(x)` of the symmetric algebra of a free module, written
-as a polynomial `f` in the basis vectors, is primitive exactly when `f` is a p-polynomial. -/
+/-- *The primitive elements of a polynomial bialgebra are the p-polynomials.* Over a ring in which a
+prime {lean}`p` vanishes, an element $`f(x)` of the symmetric algebra of a free module, written as a
+polynomial $`f` in the basis vectors, is primitive exactly when $`f` is a p-polynomial. -/
 theorem isPrimitiveElem_iff_isPPolynomial (hR : (p : R) = 0) (b : Basis κ R M)
     {a : SymmetricAlgebra R M} :
     IsPrimitiveElem R a ↔ (equivMvPolynomial b a).IsPPolynomial p := by
   rw [isPrimitiveElem_iff_isAdditive b, isAdditive_iff_isPPolynomial hR]
 
-/-- Over a ring in which a prime `p` vanishes, the primitive elements of the symmetric algebra of a
-free module with basis `b` are the `R`-linear combinations of the powers `ι R M (b i) ^ p ^ e`. -/
+/-- Over a ring in which a prime {lean}`p` vanishes, the primitive elements of the symmetric algebra
+of a free module with basis {lean}`b` are the {lean}`R`-linear combinations of the powers
+$`\iota R M (b i)^{p^e}`. -/
 theorem isPrimitiveElem_iff_mem_span_ι_pow (hR : (p : R) = 0) (b : Basis κ R M)
     {a : SymmetricAlgebra R M} :
     IsPrimitiveElem R a ↔
@@ -148,11 +162,13 @@ section BialgHom
 variable {η N : Type*} [CommRing R] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
   (p : ℕ) [Fact p.Prime]
 
-/-- **Homomorphisms of vector groups are p-polynomials.** Over a ring in which a prime `p`
-vanishes, let `M` and `N` be free with bases `b : Basis κ R M` and `c : Basis η R N`. A bialgebra
-map `φ : Sym(N) → Sym(M)`, that is, a homomorphism of vector groups `𝔾ₐ^κ → 𝔾ₐ^η`, is determined by
-the images `φ(ι R N (c i))` of the coordinates, and these are p-polynomials in the coordinates of
-`𝔾ₐ^κ`; every family of p-polynomials arises from exactly one `φ`. -/
+/-- *Homomorphisms of vector groups are p-polynomials.* Over a ring in which a prime {lean}`p`
+vanishes, let {lean}`M` and {lean}`N` be free with bases {lean}`b : Basis κ R M` and
+{lean}`c : Basis η R N`. A bialgebra map
+$`\varphi : \operatorname{Sym}(N) \to \operatorname{Sym}(M)`, that is, a homomorphism of vector
+groups $`\mathbb{G}_a^{\kappa} \to \mathbb{G}_a^{\eta}`, is determined by the images
+$`\varphi(\iota_{R,N}(c(i)))` of the coordinates, and these are p-polynomials in the coordinates of
+$`\mathbb{G}_a^{\kappa}`; every family of p-polynomials arises from exactly one $`\varphi`. -/
 noncomputable def bialgHomEquivPPolynomial (hR : (p : R) = 0) (b : Basis κ R M)
     (c : Basis η R N) :
     (SymmetricAlgebra R N →ₐc[R] SymmetricAlgebra R M) ≃

@@ -8,17 +8,20 @@ module
 public import TauCeti.Algebra.Coalgebra.Conilpotent
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Filtration
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated reduced deconcatenation and conilpotence
 
-The `n`-fold reduced coproduct `LinearMap.iteratedComul` of reduced deconcatenation takes values
-in the `(n + 1)`-st tensor power of reduced tensor words. It vanishes on words of length at most
-`n`. Since every element has bounded tensor length, this proves conilpotence of the reduced tensor
-coalgebra (`TauCeti.ReducedTensorWords.isConilpotent_deconcatenation`).
-The bound is sharp: projecting every output factor onto its single-letter component
-recovers the input component of length `n + 1`. More generally, the kernel of the `n`-fold
-coproduct is exactly the `n`-th tensor-length filtration step.
+The $`n`-fold reduced coproduct {name}`LinearMap.iteratedComul` of reduced deconcatenation takes
+values in the $`(n + 1)`-st tensor power of reduced tensor words. It vanishes on words of length at
+most $`n`. Since every element has bounded tensor length, this proves conilpotence of the reduced
+tensor coalgebra ({forward}`TauCeti.ReducedTensorWords.isConilpotent_deconcatenation`). The bound is
+sharp: projecting every output factor onto its single-letter component recovers the input component
+of length $`n + 1`. More generally, the kernel of the $`n`-fold coproduct is exactly the $`n`-th
+tensor-length filtration step.
 
 The bidegree calculation is
 transported from the coaugmented tensor coalgebra, rather than reproving its cut
@@ -26,8 +29,8 @@ combinatorics. No flatness, field, or characteristic assumption is required.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.6.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.6.
 -/
 
 public section
@@ -40,7 +43,7 @@ universe uR uM uN
 
 variable (R : Type uR) (M : Type uM) [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- An `n`-fold reduced coproduct vanishes on tensor words of length at most `n`. -/
+/-- An {lean}`n`-fold reduced coproduct vanishes on tensor words of length at most {lean}`n`. -/
 theorem iteratedComul_deconcatenation_eq_zero_of_mem_filtration (n : ℕ)
     {z : ReducedTensorWords R M} (hz : z ∈ filtration R M n) :
     (deconcatenation R M).iteratedComul n z = 0 := by
@@ -69,8 +72,8 @@ theorem iteratedComul_deconcatenation_of_eq_zero_of_le (n : ℕ) {k : {n : ℕ /
     (deconcatenation R M).iteratedComul n (of R M k x) = 0 :=
   iteratedComul_deconcatenation_eq_zero_of_mem_filtration R M n (of_mem_filtration R M hk x)
 
-/-- Projecting each factor of the `n`-fold reduced coproduct onto single letters recovers
-exactly the input component of length `n + 1`. In particular, the conilpotence bound cannot
+/-- Projecting each factor of the {lean}`n`-fold reduced coproduct onto single letters recovers
+exactly the input component of length $`n + 1`. In particular, the conilpotence bound cannot
 be lowered for an element with a nonzero component in that length. -/
 theorem map_letter_comp_iteratedComul_deconcatenation (n : ℕ) :
     PiTensorProduct.map (fun _ : Fin (n + 1) ↦ letter R M) ∘ₗ
@@ -94,7 +97,7 @@ theorem map_letter_comp_iteratedComul_deconcatenation (n : ℕ) :
       simp only [← LinearMap.comp_assoc, LinearEquiv.comp_symm, LinearMap.id_comp,
         Positive.val_one]
 
-/-- The kernel of the `n`-fold reduced coproduct is exactly the `n`-th tensor-length
+/-- The kernel of the {lean}`n`-fold reduced coproduct is exactly the {lean}`n`-th tensor-length
 filtration step. -/
 @[simp]
 theorem iteratedComul_deconcatenation_eq_zero_iff_mem_filtration (n : ℕ)
@@ -132,7 +135,7 @@ theorem iteratedComul_deconcatenation_eq_zero_iff_mem_filtration (n : ℕ)
           (by simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, map_zero] using hc)
   · exact iteratedComul_deconcatenation_eq_zero_of_mem_filtration R M n
 
-/-- A nonzero component of length `n + 1` prevents the `n`-fold reduced coproduct from
+/-- A nonzero component of length $`n + 1` prevents the {lean}`n`-fold reduced coproduct from
 vanishing. This gives the sharp obstruction to a smaller conilpotence bound. -/
 theorem iteratedComul_deconcatenation_ne_zero_of_component_ne_zero (n : ℕ)
     {z : ReducedTensorWords R M} (hz : component R M ⟨n + 1, n.succ_pos⟩ z ≠ 0) :

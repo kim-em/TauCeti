@@ -8,23 +8,26 @@ module
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Filtration
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Brace
 public import TauCeti.LinearAlgebra.TensorCoalgebra.GradedCoderivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor-length bounds for graded coderivations
 
-A Taylor map vanishing on the words of length at most `j` produces a coderivation which shortens
-reduced tensor words by at least `j`. In particular a Taylor map with zero unary component produces
+A Taylor map vanishing on the words of length at most $`j` produces a coderivation which shortens
+reduced tensor words by at least $`j`. In particular a Taylor map with zero unary component produces
 a coderivation which strictly shortens reduced tensor words, so its composite with any
 length-preserving endomorphism is locally nilpotent. This is the finiteness input for applying
 homological perturbation to bar constructions: the higher bar operations shorten words, while the
 tensor-trick homotopy preserves word length. The general bound, and its consequence for braces,
-controls which operations a gauge transformation of an `A∞` structure can change.
+controls which operations a gauge transformation of an $`A_\infty` structure can change.
 
 The length argument does not depend on the grading or the Koszul twist. It uses the formula for
 the graded Taylor expansion and the conilpotence filtration of reduced tensor words. For a Taylor
-map concentrated on the words of a single length `a`, the bound is exact: its coderivation sends
-the words of length `j + a - 1` to words of length `j`, and the words of every other length to
-words of other lengths (`TauCeti.ReducedTensorWords.lengthProj_comp_gradedCoderiv`).
+map concentrated on the words of a single length $`a`, the bound is exact: its coderivation sends
+the words of length $`j + a - 1` to words of length $`j`, and the words of every other length to
+words of other lengths ({forward}`TauCeti.ReducedTensorWords.lengthProj_comp_gradedCoderiv`).
 
 Getzler--Jones, Sections 1--2, and Gugenheim--Lambe--Stasheff, *Perturbation theory in
 differential homological algebra II*, supply the bar and transfer setting.
@@ -40,9 +43,9 @@ namespace TauCeti.ReducedTensorWords
 
 variable {R : Type uR} {M : Type uM} [CommRing R] [AddCommMonoid M] [Module R M]
 
-/-- A graded coderivation whose Taylor map vanishes on the words of length at most `j` lowers
-tensor length by at least `j`: each of its summands collapses a block of more than `j` letters to
-a single letter. The twist parameter affects coefficients but not word length. -/
+/-- A graded coderivation whose Taylor map vanishes on the words of length at most {lean}`j` lowers
+tensor length by at least {lean}`j`: each of its summands collapses a block of more than {lean}`j`
+letters to a single letter. The twist parameter affects coefficients but not word length. -/
 theorem gradedCoderiv_filtration_add_le (G : InternalGrading R M ℤ)
     (F : ReducedTensorWords R M →ₗ[R] M) (q : ℤ) {j : ℕ}
     (hF : ∀ z ∈ filtration R M j, F z = 0) (n : ℕ) :
@@ -75,8 +78,8 @@ theorem gradedCoderiv_mem_filtration (G : InternalGrading R M ℤ)
   gradedCoderiv_filtration_add_le G F q (apply_eq_zero_of_mem_filtration_zero R M F) n
     ⟨z, hz, rfl⟩
 
-/-- Graded coderivations whose Taylor maps agree on the words of length at most `n` agree on those
-words: each summand of the graded Taylor expansion of such a word applies the Taylor map to a
+/-- Graded coderivations whose Taylor maps agree on the words of length at most {lean}`n` agree on
+those words: each summand of the graded Taylor expansion of such a word applies the Taylor map to a
 block of it. -/
 theorem gradedCoderiv_apply_eq_of_mem_filtration {R : Type uR} {M : Type uM} [CommRing R]
     [AddCommGroup M] [Module R M] (G : InternalGrading R M ℤ)
@@ -88,9 +91,9 @@ theorem gradedCoderiv_apply_eq_of_mem_filtration {R : Type uR} {M : Type uM} [Co
   rw [filtration_zero, Submodule.mem_bot] at hz'
   rw [← add_sub_cancel F' F, gradedCoderiv_add, LinearMap.add_apply, hz', add_zero]
 
-/-- A brace `F{g}` vanishes on the words of length at most `k + j` when `F` vanishes on the words
-of length at most `k` and `g` on those of length at most `j`: the coderivation of `g` shortens
-such a word to length at most `k`. -/
+/-- A brace $`F\{g\}` vanishes on the words of length at most $`k + j` when {lean}`F` vanishes on
+the words of length at most {lean}`k` and {lean}`g` on those of length at most {lean}`j`: the
+coderivation of {lean}`g` shortens such a word to length at most {lean}`k`. -/
 theorem brace_apply_eq_zero_of_mem_filtration {R : Type uR} {M : Type uM} [CommRing R]
     [AddCommGroup M] [Module R M] (G : InternalGrading R M ℤ) {F g : ReducedTensorWords R M →ₗ[R] M}
     (q : ℤ) {k j : ℕ} (hF : ∀ z ∈ filtration R M k, F z = 0)
@@ -116,9 +119,9 @@ theorem isHomogeneous_lengthProj (G : InternalGrading R M ℤ) (n : {n : ℕ // 
   · rw [lengthProj_of_of_ne R M h]
     exact zero_mem _
 
-/-- The graded Taylor expansion of a map `F` concentrated on the words of length `a` collapses a
-block of exactly `a` letters to a single letter.  So its words of length `j` come from the words
-of length `m = j + a - 1` alone. -/
+/-- The graded Taylor expansion of a map {lean}`F` concentrated on the words of length {lean}`a`
+collapses a block of exactly {lean}`a` letters to a single letter. So its words of length {lean}`j`
+come from the words of length $`m = j + a - 1` alone. -/
 theorem lengthProj_comp_gradedCoderiv (G : InternalGrading R M ℤ)
     {F : ReducedTensorWords R M →ₗ[R] M} (q : ℤ) {a : {a : ℕ // 0 < a}}
     (hF : F ∘ₗ lengthProj R M a = F) {j m : {j : ℕ // 0 < j}} (hm : m.val + 1 = j.val + a.val) :

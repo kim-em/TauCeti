@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Module.Projective
 public import TauCeti.LinearAlgebra.Submodule.Relation.Image
 import TauCeti.Algebra.Module.Projective.Schanuel
 
+set_option doc.verso true
+
 /-!
 # Lifting through a relational image
 

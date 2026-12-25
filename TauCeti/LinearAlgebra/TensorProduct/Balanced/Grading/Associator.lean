@@ -7,15 +7,19 @@ module
 
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Associator
 
+set_option doc.verso true
+
 /-!
 # Total degree and balanced reassociation
 
-The balanced associator preserves total degree for a right `B`-module, a `(B,C)`-bimodule,
-and a left `C`-module. Neither endpoint needs a second action. Consequently reassociation
+The balanced associator preserves total degree for a right $`B`-module, a $`(B,C)`-bimodule,
+and a left $`C`-module. Neither endpoint needs a second action. Consequently reassociation
 restricts to each homogeneous piece, as required for tensor composition of DG modules.
 
-The carrier map is `BalancedTensorProduct.assoc`; no new associator is constructed here.
-The grading convention follows B. Keller, *Deriving DG categories*, Section 6.1.
+The carrier map is
+{name (full := TauCeti.BalancedTensorProduct.assoc)}`BalancedTensorProduct.assoc`; no new associator
+is constructed here. The grading convention follows B. Keller, _Deriving DG categories_, Section
+6.1.
 -/
 
 public section
@@ -68,7 +72,7 @@ theorem isHomogeneous_assoc_symm :
   simpa only [neg_zero] using (isHomogeneous_assoc G H I).linearEquiv_symm
 
 /-- Reassociation maps each total-degree piece onto the piece of the same degree.
-This is not a simp lemma, since `grading_piece` already rewrites its left-hand side. -/
+This is not a simp lemma, since {name}`grading_piece` already rewrites its left-hand side. -/
 theorem map_assoc_grading_piece (p : ℤ) :
     ((GL).piece p).map assoc.toLinearMap = (GR).piece p := by
   apply le_antisymm

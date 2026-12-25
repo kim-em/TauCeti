@@ -7,33 +7,38 @@ module
 
 public import Mathlib.RingTheory.TensorProduct.Maps
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric algebra of a product
 
 The symmetric algebra functor sends products of modules to tensor products of algebras: for
-`R`-modules `M` and `N` there is a canonical `R`-algebra equivalence
+$`R`-modules $`M` and $`N` there is a canonical $`R`-algebra equivalence
 
-`Sym (M × N) ≃ Sym M ⊗[R] Sym N`,
+$`\operatorname{Sym} (M \times N) \simeq \operatorname{Sym} M \otimes_{R} \operatorname{Sym} N`,
 
-sending a generator `(m, n)` to `m ⊗ 1 + 1 ⊗ n`. Its inverse multiplies the images of the two
-factors under the maps induced by the inclusions `M → M × N` and `N → M × N`. Geometrically,
-polynomial functions on a product of two spaces are sums of products of polynomial functions on
-the factors. The equivalence is natural in both modules.
+sending a generator $`(m, n)` to $`m \otimes 1 + 1 \otimes n`. Its inverse multiplies the images of
+the two factors under the maps induced by the inclusions $`M \to M \times N` and
+$`N \to M \times N`. Geometrically, polynomial functions on a product of two spaces are sums of
+products of polynomial functions on the factors. The equivalence is natural in both modules.
 
 ## Main definitions
 
-* `SymmetricAlgebra.prodEquiv`: the algebra equivalence `Sym (M × N) ≃ Sym M ⊗[R] Sym N`.
+* {forward}`SymmetricAlgebra.prodEquiv`: the algebra equivalence
+  $`\operatorname{Sym} (M \times N) \simeq \operatorname{Sym} M \otimes_{R} \operatorname{Sym} N`.
 
 ## Main results
 
-* `SymmetricAlgebra.prodEquiv_ι`: the equivalence on a generator.
-* `SymmetricAlgebra.prodEquiv_symm_tmul`: its inverse on a pure tensor.
-* `SymmetricAlgebra.prodEquiv_map_prodMap`: naturality with respect to a product of linear maps.
+* {forward}`SymmetricAlgebra.prodEquiv_ι`: the equivalence on a generator.
+* {forward}`SymmetricAlgebra.prodEquiv_symm_tmul`: its inverse on a pure tensor.
+* {forward}`SymmetricAlgebra.prodEquiv_map_prodMap`: naturality with respect to a product of linear
+  maps.
 
 ## References
 
-* N. Bourbaki, *Algebra I*, Chapter III, § 6.
+* N. Bourbaki, _Algebra I_, Chapter III, § 6.
 -/
 
 public section
@@ -46,8 +51,8 @@ variable (R M N : Type*) [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCom
   [Module R N]
 
 /-- The symmetric algebra of a product is the tensor product of the symmetric algebras: the
-generator `(m, n)` corresponds to `m ⊗ 1 + 1 ⊗ n`, and a pure tensor `p ⊗ q` to the product of
-the images of `p` and `q` under the maps induced by the two inclusions. -/
+generator $`(m, n)` corresponds to $`m \otimes 1 + 1 \otimes n`, and a pure tensor $`p \otimes q` to
+the product of the images of $`p` and $`q` under the maps induced by the two inclusions. -/
 noncomputable def prodEquiv :
     SymmetricAlgebra R (M × N) ≃ₐ[R] SymmetricAlgebra R M ⊗[R] SymmetricAlgebra R N :=
   .ofAlgHom
@@ -60,22 +65,22 @@ noncomputable def prodEquiv :
 
 variable {R M N}
 
-/-- The equivalence `SymmetricAlgebra.prodEquiv` sends the generator `(m, n)` to
-`m ⊗ 1 + 1 ⊗ n`. -/
+/-- The equivalence {name}`SymmetricAlgebra.prodEquiv` sends the generator $`(m, n)` to
+$`m \otimes 1 + 1 \otimes n`. -/
 @[simp]
 theorem prodEquiv_ι (x : M × N) :
     prodEquiv R M N (ι R (M × N) x) = ι R M x.1 ⊗ₜ 1 + 1 ⊗ₜ ι R N x.2 := by
   simp [prodEquiv]
 
-/-- The inverse of `SymmetricAlgebra.prodEquiv` multiplies the images of the two factors under
-the maps induced by the inclusions of `M` and `N` into `M × N`. -/
+/-- The inverse of {name}`SymmetricAlgebra.prodEquiv` multiplies the images of the two factors under
+the maps induced by the inclusions of {lean}`M` and {lean}`N` into $`M \times N`. -/
 @[simp]
 theorem prodEquiv_symm_tmul (p : SymmetricAlgebra R M) (q : SymmetricAlgebra R N) :
     (prodEquiv R M N).symm (p ⊗ₜ q) =
       map R (LinearMap.inl R M N) p * map R (LinearMap.inr R M N) q := by
   simp [prodEquiv]
 
-/-- The equivalence `SymmetricAlgebra.prodEquiv` is natural: the map induced by a product of
+/-- The equivalence {name}`SymmetricAlgebra.prodEquiv` is natural: the map induced by a product of
 linear maps corresponds to the tensor product of the induced maps. -/
 theorem prodEquiv_map_prodMap {M' N' : Type*} [AddCommMonoid M'] [Module R M']
     [AddCommMonoid N'] [Module R N'] (f : M →ₗ[R] M') (g : N →ₗ[R] N')

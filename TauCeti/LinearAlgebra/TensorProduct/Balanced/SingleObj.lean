@@ -17,36 +17,42 @@ import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import TauCeti.CategoryTheory.Preadditive.ModCat.Tensor.Adjunction
 import TauCeti.CategoryTheory.Preadditive.ModCat.Tensor.Swap
 import TauCeti.LinearAlgebra.TensorProduct.Balanced.Opposite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The balanced tensor product as a one-object coend
 
-The left and right modules over a ring `A` give a contravariant and a covariant additive
-functor on `SingleObj Aᵐᵒᵖ`. Their coend tensor is isomorphic to the balanced tensor
-product over `A` formed over `ℤ`. The isomorphism is natural in both factors and
-identifies the two classes of a pure tensor. Consequently `f ⊗_A N` is injective exactly when
+The left and right modules over a ring $`A` give a contravariant and a covariant additive functor on
+$`\operatorname{SingleObj}(A^{mop})`. Their coend tensor is isomorphic to the balanced tensor
+product over $`A` formed over $`\mathbb{Z}`. The isomorphism is natural in both factors and
+identifies the two classes of a pure tensor. Consequently $`f \otimes_A N` is injective exactly when
 the corresponding morphism of coend tensors is a monomorphism
-(`ModuleCat.mono_tensor_map_app_iff_injective_rTensor`).
+({forward}`ModuleCat.mono_tensor_map_app_iff_injective_rTensor`).
 
-The presentation of the tensor product of functors by balancing along morphisms is due
-to Mitchell, *Rings with several objects*, §6, pp. 26–27. For the one-object category,
-the two actions in those relations are the two module actions given by
-`moduleCatMulOppositeEquivModCatOp` and `moduleCatEquivModCat`.
+The presentation of the tensor product of functors by balancing along morphisms is due to Mitchell,
+_Rings with several objects_, §6, pp. 26–27. For the one-object category, the two actions in those
+relations are the two module actions given by
+{forward_lean (ns := TauCeti.BalancedTensorProduct)}`moduleCatMulOppositeEquivModCatOp` and
+{forward_lean (ns := TauCeti.BalancedTensorProduct)}`moduleCatEquivModCat`.
 
-For an algebra `A` over a commutative ring `R`, the same comparison identifies the underlying
-abelian group of the `R`-module `M ⊗_A N` with the coend tensor
-(`TauCeti.BalancedTensorProduct.tensorObjForgetIso`), naturally in both modules
-(`TauCeti.BalancedTensorProduct.functorForgetIso`). Since the coend tensor with a fixed module is a
-left adjoint, it follows that `M ⊗_A -` is right exact.
+For an algebra $`A` over a commutative ring $`R`, the same comparison identifies the underlying
+abelian group of the $`R`-module $`M \otimes_A N` with the coend tensor
+({forward}`TauCeti.BalancedTensorProduct.tensorObjForgetIso`), naturally in both modules
+({forward}`TauCeti.BalancedTensorProduct.functorForgetIso`). Since the coend tensor with a fixed
+module is a left adjoint, it follows that $`M \otimes_A -` is right exact.
 
-Over the opposite category `(SingleObj Aᵐᵒᵖ)ᵒᵖ`, a right `Aᵐᵒᵖ`-module `P`, which is a left
-`A`-module through `RingEquiv.opOp A`, and a left `Aᵐᵒᵖ`-module `M` have coend tensor product the
-balanced tensor product `P ⊗_{Aᵐᵒᵖ} M` (`ModuleCat.tensorObjSingleObjOpIso`): swapping the factors
-of the coend tensor (`TauCeti.ModCat.tensorObjSwapIso`) returns to `SingleObj Aᵐᵒᵖ`, where the
-coend tensor is `M ⊗_A P`, and reversing the factors
-(`TauCeti.BalancedTensorProduct.reverseEquiv`) gives `P ⊗_{Aᵐᵒᵖ} M`. Naturally in both modules,
-this identifies the underlying abelian group of the `R`-module `P ⊗_{Aᵐᵒᵖ} M` with the coend
-tensor over `(SingleObj Aᵐᵒᵖ)ᵒᵖ` (`TauCeti.BalancedTensorProduct.functorOpForgetIso`).
+Over the opposite category $`\operatorname{SingleObj}(A^{mop})^{op}`, a right $`A^{mop}`-module
+$`P`, which is a left $`A`-module through {name}`RingEquiv.opOp` applied to $`A`, and a left
+$`A^{mop}`-module $`M` have coend tensor product the balanced tensor product
+$`P \otimes_{A^{mop}} M` ({forward}`ModuleCat.tensorObjSingleObjOpIso`): swapping the factors of the
+coend tensor ({name}`TauCeti.ModCat.tensorObjSwapIso`) returns to
+$`\operatorname{SingleObj}(A^{mop})`, where the coend tensor is $`M \otimes_A P`, and reversing the
+factors ({name}`TauCeti.BalancedTensorProduct.reverseEquiv`) gives $`P \otimes_{A^{mop}} M`.
+Naturally in both modules, this identifies the underlying abelian group of the $`R`-module
+$`P \otimes_{A^{mop}} M` with the coend tensor over $`\operatorname{SingleObj}(A^{mop})^{op}`
+({forward}`TauCeti.BalancedTensorProduct.functorOpForgetIso`).
 -/
 
 public section
@@ -140,7 +146,7 @@ private theorem toCoend_tmul (m : M) (n : N) :
   rfl
 
 /-- The tensor over a one-object category is the balanced tensor product of the
-corresponding right and left modules over the ring, with ground ring `ℤ`. -/
+corresponding right and left modules over the ring, with ground ring $`\mathbb{Z}`. -/
 noncomputable def tensorObjSingleObjIso (M : ModuleCat.{v} Aᵐᵒᵖ) (N : ModuleCat.{v} A) :
     ModCat.tensorObj ((moduleCatMulOppositeEquivModCatOp A).functor.obj M)
         ((moduleCatEquivModCat A).functor.obj N) ≅
@@ -210,8 +216,9 @@ theorem tensorObjSingleObjIso_naturality (M : ModuleCat.{v} Aᵐᵒᵖ)
   exact (BalancedTensorProduct.map_tmul (A := A) (f.hom.restrictScalars ℤ) (g.hom.restrictScalars ℤ)
     _ _ (m : M) (n : N)).symm
 
-/-- Tensoring a map `f` of right modules with a left module `N` is injective exactly when the
-corresponding morphism of coend tensor products over `SingleObj Aᵐᵒᵖ` is a monomorphism. -/
+/-- Tensoring a map {lean}`f` of right modules with a left module {lean}`N` is injective exactly
+when the corresponding morphism of coend tensor products over {lean}`SingleObj Aᵐᵒᵖ` is a
+monomorphism. -/
 theorem mono_tensor_map_app_iff_injective_rTensor {M M' : ModuleCat.{v} Aᵐᵒᵖ} (f : M ⟶ M')
     (N : ModuleCat.{v} A) :
     Mono ((ModCat.tensor.map ((moduleCatMulOppositeEquivModCatOp A).functor.map f)).app
@@ -233,17 +240,18 @@ section Opposite
 variable (A)
 
 omit [Small.{v} A] in
-/-- On the left `A`-module obtained from a right `Aᵐᵒᵖ`-module through `RingEquiv.opOp A`, the
-action of `op (op a)` is that of `a`. -/
+/-- On the left {lean}`A`-module obtained from a right $`A^{mop}`-module through
+{lean}`RingEquiv.opOp A`, the action of $`\operatorname{op}(\operatorname{op} a)` is that of
+{lean}`a`. -/
 private theorem restrictScalars_opOp_smul (P : ModuleCat.{v} Aᵐᵒᵖᵐᵒᵖ) (a : A)
     (p : (restrictScalars.{v} (RingEquiv.opOp A).toRingHom).obj P) :
     MulOpposite.op (MulOpposite.op a) • p = a • p :=
   (restrictScalars.smul_def _ a p).symm
 
-/-- The coend tensor product over `(SingleObj Aᵐᵒᵖ)ᵒᵖ` of the modules given by a right
-`Aᵐᵒᵖ`-module `P` and a left `Aᵐᵒᵖ`-module `M` is the balanced tensor product `P ⊗_{Aᵐᵒᵖ} M` over
-`ℤ`: swap the factors back to `SingleObj Aᵐᵒᵖ`, compare with `M ⊗_A P` there, and reverse the
-factors of the balanced tensor product. -/
+/-- The coend tensor product over {lean}`(SingleObj Aᵐᵒᵖ)ᵒᵖ` of the modules given by a right
+$`A^{mop}`-module {lean}`P` and a left $`A^{mop}`-module {lean}`M` is the balanced tensor product
+$`P \otimes_{A^{mop}} M` over $`\mathbb{Z}`: swap the factors back to {lean}`SingleObj Aᵐᵒᵖ`,
+compare with $`M \otimes_A P` there, and reverse the factors of the balanced tensor product. -/
 noncomputable def tensorObjSingleObjOpIso (P : ModuleCat.{v} Aᵐᵒᵖᵐᵒᵖ) (M : ModuleCat.{v} Aᵐᵒᵖ) :
     (ModCat.tensor.obj ((ModCat.opOpEquiv.{v} (SingleObj Aᵐᵒᵖ)).functor.obj
         ((moduleCatEquivModCat.{v} A).functor.obj
@@ -313,8 +321,10 @@ variable (R : Type t) [CommRing R] {A : Type u} [Ring A] [Algebra R A]
 
 variable [Small.{v} A]
 
-/-- The underlying abelian group of the balanced tensor product `M ⊗_A N`, formed over `R`, is
-the coend tensor product of the functors on `SingleObj Aᵐᵒᵖ` given by `M` and `N`. -/
+/-- The underlying abelian group of the balanced tensor product $`M \otimes_A N`, formed over
+{lean}`R`, is the coend tensor product of the functors on {lean}`SingleObj Aᵐᵒᵖ` given by {lean}`M`
+and {lean}`N`.
+-/
 noncomputable def tensorObjForgetIso (M : ModuleCat.{v} Aᵐᵒᵖ) (N : ModuleCat.{v} A) :
     (forget₂ (ModuleCat.{v} R) AddCommGrpCat.{v}).obj (tensorObj R M N) ≅
       (ModCat.tensor.obj ((moduleCatMulOppositeEquivModCatOp A).functor.obj M)).obj
@@ -348,8 +358,8 @@ theorem tensorObjForgetIso_inv_tmul (M : ModuleCat.{v} Aᵐᵒᵖ) (N : ModuleCa
     ((tensorObjForgetIso R M N).hom_inv_id_apply _)
 
 variable (A) in
-/-- The underlying abelian-group-valued balanced tensor product bifunctor, formed over `R`, is the
-coend tensor product bifunctor over `SingleObj Aᵐᵒᵖ`, naturally in both modules. -/
+/-- The underlying abelian-group-valued balanced tensor product bifunctor, formed over {lean}`R`, is
+the coend tensor product bifunctor over {lean}`SingleObj Aᵐᵒᵖ`, naturally in both modules. -/
 noncomputable def functorForgetIso :
     functor.{v} R A ⋙
         (Functor.whiskeringRight _ _ _).obj (forget₂ (ModuleCat.{v} R) AddCommGrpCat.{v}) ≅
@@ -369,9 +379,10 @@ theorem functorForgetIso_inv_app_app (M : ModuleCat.{v} Aᵐᵒᵖ) (N : ModuleC
   functorForgetIsoOfIntIso_inv_app_app R _ _ _ M N
 
 variable (A) in
-/-- The underlying abelian-group-valued balanced tensor product bifunctor over `Aᵐᵒᵖ`, formed over
-`R`, is the coend tensor product bifunctor over `(SingleObj Aᵐᵒᵖ)ᵒᵖ`, naturally in both modules. A
-right `Aᵐᵒᵖ`-module is regarded as a left `A`-module through `RingEquiv.opOp A`. -/
+/-- The underlying abelian-group-valued balanced tensor product bifunctor over $`A^{mop}`, formed
+over {lean}`R`, is the coend tensor product bifunctor over {lean}`(SingleObj Aᵐᵒᵖ)ᵒᵖ`, naturally in
+both modules. A right $`A^{mop}`-module is regarded as a left {lean}`A`-module through
+{lean}`RingEquiv.opOp A`. -/
 noncomputable def functorOpForgetIso :
     functor.{v} R Aᵐᵒᵖ ⋙
         (Functor.whiskeringRight _ _ _).obj (forget₂ (ModuleCat.{v} R) AddCommGrpCat.{v}) ≅
@@ -394,8 +405,8 @@ theorem functorOpForgetIso_inv_app_app (P : ModuleCat.{v} Aᵐᵒᵖᵐᵒᵖ) (
       (ModuleCat.tensorObjSingleObjOpIso A P M).hom ≫ (tensorObjForgetIntIso R P M).inv :=
   functorForgetIsoOfIntIso_inv_app_app R _ _ _ P M
 
-/-- The balanced tensor product `M ⊗_A -` is right exact: on underlying abelian groups it is the
-coend tensor product with a module over `SingleObj Aᵐᵒᵖ`, which is a left adjoint. -/
+/-- The balanced tensor product $`M \otimes_A -` is right exact: on underlying abelian groups it is
+the coend tensor product with a module over {lean}`SingleObj Aᵐᵒᵖ`, which is a left adjoint. -/
 instance (M : ModuleCat.{v} Aᵐᵒᵖ) : Limits.PreservesFiniteColimits ((functor.{v} R A).obj M) := by
   let U := forget₂ (ModuleCat.{v} R) AddCommGrpCat.{v}
   let e : (moduleCatEquivModCat.{v} A).functor ⋙

@@ -15,40 +15,47 @@ import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.LinearAlgebra.BilinearForm.Isometry.Symplectic.Generation
 import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis.Card
 import TauCeti.LinearAlgebra.SymplecticGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order of the finite symplectic group
 
-For a finite field `K` with `q` elements and a finite type `l` with `n` elements, the symplectic
-group `Sp_{2n}(K) = Matrix.symplecticGroup l K` has order
+For a finite field $`K` with $`q` elements and a finite type $`l` with $`n` elements, the symplectic
+group $`\operatorname{Sp}_{2n}(K)` $`=` {name}`Matrix.symplecticGroup` applied to $`l` and $`K` has
+order
 
-```text
+```
 |Sp_{2n}(𝔽_q)| = q ^ (n ^ 2) ∏_{i = 1}^{n} (q ^ (2 i) - 1)    (`Matrix.card_symplecticGroup_field`).
 ```
 
-A matrix `M` is symplectic, `M J Mᵀ = J`, exactly when its rows `M a` have Gram matrix `J` for the
-standard alternating form `(v, w) ↦ v ⬝ᵥ J *ᵥ w` on `K ^ (l ⊕ l)`
-(`Matrix.mem_symplecticGroup_iff_forall_toBilin'_J`): the `(a, b)` entry of `M J Mᵀ` is the pairing
-of the rows `M a` and `M b`. So the symplectic matrices are the symplectic families of the
-standard form indexed by `l`, which `LinearMap.BilinForm.IsAlt.card_symplecticFamily` counts as
-`∏_{i < n} (q ^ (2 n - 2 i) - 1) q ^ (2 n - 2 i - 1)`. Reversing the order of the factors and
-collecting the powers of `q`, whose exponents `1, 3, …, 2 n - 1` sum to `n ^ 2`, gives the formula.
+A matrix $`M` is symplectic, $`M J M^T = J`, exactly when its rows $`M(a)` have Gram matrix $`J` for
+the standard alternating form $`(v, w) \mapsto v \cdot (J w)` on $`K^{l \oplus l}`
+({name}`Matrix.mem_symplecticGroup_iff_forall_toBilin'_J`): the $`(a, b)` entry of $`M J M^T` is the
+pairing of the rows $`M(a)` and $`M(b)`. So the symplectic matrices are the symplectic families of
+the standard form indexed by $`l`, which {name}`LinearMap.BilinForm.IsAlt.card_symplecticFamily`
+counts as $`\prod_{i < n} (q^{2 n - 2 i} - 1) q^{2 n - 2 i - 1}`. Reversing the order of the factors
+and collecting the powers of $`q`, whose exponents $`1, 3, \ldots, 2 n - 1` sum to $`n^2`, gives the
+formula.
 
 The same formula is the order of the isometry group of any nondegenerate alternating form on a
-vector space of dimension `2 n` over `K` (`LinearMap.BilinForm.IsAlt.card_isometryGroup`): the
-coordinates of a symplectic basis identify that group with `Sp_{2n}(K)`
-(`LinearMap.BilinForm.isometryGroupEquivGLSymplecticFin`).
+vector space of dimension $`2 n` over $`K`
+({forward}`LinearMap.BilinForm.IsAlt.card_isometryGroup`): the coordinates of a symplectic basis
+identify that group with $`\operatorname{Sp}_{2n}(K)`
+({name}`LinearMap.BilinForm.isometryGroupEquivGLSymplecticFin`).
 
 ## Main results
 
-* `Matrix.card_symplecticGroup_field`: the order of the symplectic group over a finite field.
-* `LinearMap.BilinForm.IsAlt.card_isometryGroup`: the order of the isometry group of a
+* {forward}`Matrix.card_symplecticGroup_field`: the order of the symplectic group over a finite
+  field.
+* {forward}`LinearMap.BilinForm.IsAlt.card_isometryGroup`: the order of the isometry group of a
   nondegenerate alternating form over a finite field.
 
 ## References
 
-* E. Artin, *Geometric Algebra* (1957), Chapter III, §6.
-* D. E. Taylor, *The Geometry of the Classical Groups* (1992), Chapter 8.
+* E. Artin, _Geometric Algebra_ (1957), Chapter III, §6.
+* D. E. Taylor, _The Geometry of the Classical Groups_ (1992), Chapter 8.
 -/
 
 public section
@@ -57,8 +64,8 @@ open Module
 
 namespace Matrix
 
-/-- The count of symplectic families of length `n` in dimension `2 n`, with the factors in
-reverse order and the powers of `q` collected. -/
+/-- The count of symplectic families of length {lean}`n` in dimension $`2 n`, with the factors in
+reverse order and the powers of {lean}`q` collected. -/
 private theorem prod_range_sub_eq (q n : ℕ) :
     ∏ i ∈ Finset.range n, (q ^ (2 * n - 2 * i) - 1) * q ^ (2 * n - 2 * i - 1) =
       q ^ (n ^ 2) * ∏ i ∈ Finset.range n, (q ^ (2 * (i + 1)) - 1) := by
@@ -72,8 +79,9 @@ private theorem prod_range_sub_eq (q n : ℕ) :
 
 variable (l : Type*) [Fintype l] [DecidableEq l] (K : Type*) [Field K] [Finite K]
 
-/-- **The order of the finite symplectic group**: for a finite field `K` with `q` elements and
-`n = card l`, `|Sp_{2n}(K)| = q ^ (n ^ 2) ∏_{i = 1}^{n} (q ^ (2 i) - 1)`. -/
+/-- *The order of the finite symplectic group*: for a finite field {lean}`K` with $`q` elements and
+$`n = \operatorname{card} l`,
+$`|\operatorname{Sp}_{2n}(K)| = q^{n^2} \prod_{i = 1}^{n} (q^{2 i} - 1)`. -/
 theorem card_symplecticGroup_field :
     Nat.card (symplecticGroup l K) =
       Nat.card K ^ (Fintype.card l ^ 2) *
@@ -94,9 +102,9 @@ open LinearMap (BilinForm)
 variable {K V : Type*} [Field K] [Finite K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   {B : BilinForm K V}
 
-/-- **The order of the symplectic group of a nondegenerate alternating form.** If `B` is a
-nondegenerate alternating form on a vector space of dimension `2 n` over a finite field with `q`
-elements, its isometry group has order `q ^ (n ^ 2) ∏_{i = 1}^{n} (q ^ (2 i) - 1)`. -/
+/-- *The order of the symplectic group of a nondegenerate alternating form.* If {lean}`B` is a
+nondegenerate alternating form on a vector space of dimension $`2 n` over a finite field with $`q`
+elements, its isometry group has order $`q^{n^2} \prod_{i = 1}^n (q^{2 i} - 1)`. -/
 theorem IsAlt.card_isometryGroup (hB : B.IsAlt) (hnd : B.Nondegenerate) {n : ℕ}
     (hn : finrank K V = 2 * n) :
     Nat.card B.isometryGroup =

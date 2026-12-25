@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.TensorProduct.External
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.RightDual
 
+set_option doc.verso true
+
 /-!
 # The base-valued right dual of an external tensor product
 
@@ -18,9 +20,9 @@ precomposition.
 
 ## Source provenance
 
-Adapted from the unpublished `DGAInfinity-11.1-remaining-milestones` formalisation by
-The Tau Ceti contributors, stages 22 and 26 (`22-external-right-dual.patch` and
-`26-dual-mixed-coordinates.patch`, final Git tree `6d0dc7a24351c35a40022ed385c50c9c9c1e0fd0`).
+Adapted from the unpublished DGAInfinity-11.1-remaining-milestones formalisation by The Tau Ceti
+contributors, stages 22 and 26 (the patch file 22-external-right-dual.patch and the patch file
+26-dual-mixed-coordinates.patch, final Git tree 6d0dc7a24351c35a40022ed385c50c9c9c1e0fd0).
 -/
 
 public section

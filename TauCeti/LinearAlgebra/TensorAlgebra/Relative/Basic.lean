@@ -14,25 +14,36 @@ public import TauCeti.Algebra.Homology.DG.Bimodule.TensorProduct.Coproducts
 public import TauCeti.CategoryTheory.Monoidal.TensorAlgebra.Lift
 import Mathlib.Algebra.Algebra.Shrink
 import Mathlib.RingTheory.FreeRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative tensor algebra of an ordinary bimodule
 
-For a commutative ground ring `k`, a possibly noncommutative `k`-algebra `S`, and an
-`S`-bimodule `V` with compatible ground-ring actions, take the coproduct of balanced tensor
+For a commutative ground ring $`k`, a possibly noncommutative $`k`-algebra $`S`, and an
+$`S`-bimodule $`V` with compatible ground-ring actions, take the coproduct of balanced tensor
 powers in the existing bimodule monoidal category. Placing the inputs in cohomological degree
 zero leaves every tensor power and the coproduct in degree zero. Tensor length is independent
 of this cohomological grading.
 
-The inclusions `base` and `ι` determine algebra maps out of the relative tensor algebra
-(`hom_ext`). Given `j : S →ₐ[k] A`, a `k`-linear map `f : V →ₗ[k] A` equivariant for both
-base actions over `j` extends uniquely to a `k`-algebra homomorphism (`lift`, `existsUnique_lift`).
-Evaluate it with `lift_base` and `lift_ι_apply`. The map `ιLength` includes any tensor length,
-and `ιLength_concat` computes multiplication of two length summands. Use `ι₂` directly on
-the ordinary balanced square of the generating bimodule.
+The inclusions {forward (full := TauCeti.RelativeTensorAlgebra.base)}`base` and
+{forward (full := TauCeti.RelativeTensorAlgebra.ι)}`ι` determine algebra maps out of the relative
+tensor algebra ({forward (full := TauCeti.RelativeTensorAlgebra.hom_ext)}`hom_ext`). Given a
+$`k`-algebra homomorphism $`j` from $`S` to $`A`, a $`k`-linear map $`f` from $`V` to $`A`
+equivariant for both base actions over $`j` extends uniquely to a $`k`-algebra homomorphism
+({forward (full := TauCeti.RelativeTensorAlgebra.lift)}`lift`,
+{forward (full := TauCeti.RelativeTensorAlgebra.existsUnique_lift)}`existsUnique_lift`). Evaluate it
+with {forward (full := TauCeti.RelativeTensorAlgebra.lift_base)}`lift_base` and
+{forward (full := TauCeti.RelativeTensorAlgebra.lift_ι_apply)}`lift_ι_apply`. The map
+{forward (full := TauCeti.RelativeTensorAlgebra.ιLength)}`ιLength` includes any tensor length, and
+{forward (full := TauCeti.RelativeTensorAlgebra.ιLength_concat)}`ιLength_concat` computes
+multiplication of two length summands. Use {forward (full := TauCeti.RelativeTensorAlgebra.ι₂)}`ι₂`
+directly on the ordinary balanced square of the generating bimodule.
 
-Over a commutative base algebra, `flipLift` extends a generator map that exchanges the two
-base actions to an algebra map into the opposite tensor algebra.
+Over a commutative base algebra,
+{forward (full := TauCeti.RelativeTensorAlgebra.flipLift)}`flipLift` extends a generator map that
+exchanges the two base actions to an algebra map into the opposite tensor algebra.
 -/
 
 public section
@@ -69,7 +80,8 @@ local instance liftedActionsCommute : SMulCommClass S′ S′ᵐᵒᵖ V′ wher
 
 open DGBimoduleCat
 
-/-- The ordinary relative tensor algebra over `S`, realized as a ring and a `k`-algebra. -/
+/-- The ordinary relative tensor algebra over {lean}`S`, realized as a ring and a {lean}`k`-algebra.
+-/
 abbrev RelativeTensorAlgebra : Type (max uS uV) :=
   (tensorAlgebraObj (ofBimodule k S′ S′ V′)).carrier
 
@@ -128,7 +140,7 @@ theorem ι_op_smul (a : S) (x : V) : ι k S V (op a • x) = ι k S V x * base k
     ULift.smul_down]
   simp [ULift.ringEquiv]
 
-/-- The ordinary carrier of words of tensor length `n`. -/
+/-- The ordinary carrier of words of tensor length {lean}`n`. -/
 abbrev Length (n : ℕ) := (tensorPow X n).carrier
 
 /-- Include one tensor-length summand in the relative tensor algebra. -/
@@ -305,7 +317,7 @@ private theorem hom_ext_small {g g' : RelativeTensorAlgebra k S V →ₐ[k] A}
 
 end FixedUniverse
 
-/-- The structural base and the generating bimodule generate the whole algebra over `k`. -/
+/-- The structural base and the generating bimodule generate the whole algebra over {lean}`k`. -/
 theorem adjoin_range_base_union_range_ι :
     Algebra.adjoin k (Set.range (base k S V) ∪ Set.range (ι k S V)) = ⊤ := by
   let B := Algebra.adjoin k (Set.range (base k S V) ∪ Set.range (ι k S V))

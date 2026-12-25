@@ -8,13 +8,15 @@ module
 public import TauCeti.LinearAlgebra.TensorCoalgebra.GradedCoalgHom
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.GradedCoderivation
 
+set_option doc.verso true
+
 /-!
 # Coaugmenting morphisms of reduced tensor coalgebras
 
 A morphism of reduced tensor coalgebras extends uniquely to a morphism of their coaugmented
 tensor coalgebras which sends the empty word to the empty word. On positive length it agrees
 with the original morphism. This supplies the coalgebra map on the full bar construction of
-an `A∞` morphism.
+an $`A_\infty` morphism.
 
 The construction uses the canonical splitting of tensor words into the empty word and the
 positive-length words. The two extra cuts in the coproduct of a positive-length word account

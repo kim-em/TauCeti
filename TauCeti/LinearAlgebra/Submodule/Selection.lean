@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.Finiteness.Defs
 import Mathlib.Algebra.Module.Submodule.Basic
 import Mathlib.Data.Finset.Dedup
 
+set_option doc.verso true
+
 /-!
 # Testing containment in a family of submodules
 
@@ -16,9 +18,9 @@ Suppose that each family indexed by scalars has a member equal to the intersecti
 its joins with all the other members. A single vector then tests containment of a finitely
 generated submodule in any member of the original family.
 
-For each scalar `t`, select a submodule that contains `v + t • w`. Each pair of distinct
-parameters puts `w` in the corresponding join. The intersection condition puts `w` in one
-selected submodule, which must then contain `v` as well.
+For each scalar $`t`, select a submodule that contains $`v + t \cdot w`. Each pair of distinct
+parameters puts $`w` in the corresponding join. The intersection condition puts $`w` in one
+selected submodule, which must then contain $`v` as well.
 -/
 
 public section

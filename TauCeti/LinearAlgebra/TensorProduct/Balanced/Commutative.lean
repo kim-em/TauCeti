@@ -7,18 +7,23 @@ module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Map
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balanced tensor products over a commutative semiring
 
-If `A` is commutative and its right action on `M` agrees with its left action, then under
-compatible ground-ring actions `BalancedTensorProduct.tensorProductEquiv` identifies the
-balanced tensor product with Mathlib's `M ⊗[A] N` by an `R`-linear equivalence natural in both
-factors. Taking `A = R` compares the two constructions of the tensor product over the same ring.
+If $`A` is commutative and its right action on $`M` agrees with its left action, then under
+compatible ground-ring actions
+{forward (full := TauCeti.BalancedTensorProduct.tensorProductEquiv)}`BalancedTensorProduct.tensorProductEquiv`
+identifies the balanced tensor product with Mathlib's $`M \otimes_{A} N` by an $`R`-linear
+equivalence natural in both factors. Taking $`A = R` compares the two constructions of the tensor
+product over the same ring.
 
-The comparison uses Mathlib's `TensorProduct.mapOfCompatibleSMul` and `TensorProduct.liftAddHom`.
-The description of the ring tensor product by the balancing relations is in Mac Lane,
-*Categories for the Working Mathematician*, §IX.6.
+The comparison uses Mathlib's {name}`TensorProduct.mapOfCompatibleSMul` and
+{name}`TensorProduct.liftAddHom`. The description of the ring tensor product by the balancing
+relations is in Mac Lane, _Categories for the Working Mathematician_, §IX.6.
 -/
 
 public section

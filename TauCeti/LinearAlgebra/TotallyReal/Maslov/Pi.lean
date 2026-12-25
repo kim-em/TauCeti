@@ -8,45 +8,49 @@ module
 public import TauCeti.LinearAlgebra.TotallyReal.Maslov.Index
 import TauCeti.LinearAlgebra.Pi
 import TauCeti.Topology.Algebra.Module.Equiv.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Maslov index of a finite product of loops
 
-For a finite family of loops `Λ i` of maximal totally real subspaces of complex normed spaces
-`E i`, the product `t ↦ ∏ᵢ Λ i t` is a loop of maximal totally real subspaces of `∀ i, E i`
-(`TauCeti.TotallyRealLoop.pi`). This file proves the finite form of the **direct-sum axiom** of the
-Maslov index,
+For a finite family of loops $`\Lambda i` of maximal totally real subspaces of complex normed spaces
+$`E_i`, the product $`t \mapsto \prod_i \Lambda_i(t)` is a loop of maximal totally real subspaces of
+$`\forall i, E_i` ({forward}`TauCeti.TotallyRealLoop.pi`). This file proves the finite form of the
+*direct-sum axiom* of the Maslov index,
 
-`μ(∏ᵢ Λ i) = ∑ᵢ μ(Λ i)`
+$`\mu(\prod_i \Lambda_i) = \sum_i \mu(\Lambda_i)`
 
-(`TauCeti.TotallyRealLoop.maslovIndex_pi`). The two-factor form for `E × E'` is
-`TauCeti.TotallyRealLoop.maslovIndex_prod`; the product of a family is the form in which a
-boundary condition on `ι → ℂ` splits into one totally real line per coordinate, such as the
-diagonal boundary conditions `⊕ᵢ e^{i kᵢ θ / 2} ℝ` of the Cauchy–Riemann operator on the disc.
+({forward}`TauCeti.TotallyRealLoop.maslovIndex_pi`). The two-factor form for $`E \times E'` is
+{name (scope := "TauCeti.LinearAlgebra.TotallyReal.Maslov.Prod")}`TauCeti.TotallyRealLoop.maslovIndex_prod`;
+the product of a family is the form in which a boundary condition on $`\iota \to \mathbb{C}` splits
+into one totally real line per coordinate, such as the diagonal boundary conditions
+$`\bigoplus_i e^{i k_i \theta / 2} \mathbb{R}` of the Cauchy–Riemann operator on the disc.
 
 The proof follows the two-factor case. The Maslov phase is multiplicative: an automorphism carrying
-`∏ᵢ L i` to `∏ᵢ L' i` can be chosen block diagonal, with blocks `A i` carrying `L i` to `L' i`, and
-the determinant of a block diagonal map is the product of the block determinants
-(`LinearMap.det_piMap`), so `ρ(∏ᵢ L i, ∏ᵢ L' i) = ∏ᵢ ρ(L i, L' i)`
-(`TauCeti.IsMaximalTotallyReal.maslovPhase_pi`). Hence the sum of continuous angle functions of the
-phase loops of the factors is an angle function of the phase loop of the product, and its total
-change is the sum of theirs.
+$`\prod_i L_i` to $`\prod_i L'_i` can be chosen block diagonal, with blocks $`A_i` carrying $`L_i`
+to $`L'_i`, and the determinant of a block diagonal map is the product of the block determinants
+({name}`LinearMap.det_piMap`), so $`\rho(\prod_i L_i, \prod_i L'_i) = \prod_i \rho(L_i, L'_i)`
+({forward}`TauCeti.IsMaximalTotallyReal.maslovPhase_pi`). Hence the sum of continuous angle
+functions of the phase loops of the factors is an angle function of the phase loop of the product,
+and its total change is the sum of theirs.
 
 ## Main declarations
 
-* `TauCeti.IsMaximalTotallyReal.maslovPhase_pi`: the Maslov phase of a product of maximal totally
-  real subspaces is the product of the phases.
-* `TauCeti.TotallyRealLoop.pi`: the loop of products of a finite family of loops.
-* `TauCeti.TotallyRealLoop.maslovPhasePath_pi_apply`: its phase loop is the product of the phase
-  loops of the factors.
-* `TauCeti.TotallyRealLoop.maslovIndex_pi`: **the direct-sum axiom** for finite products.
+* {forward}`TauCeti.IsMaximalTotallyReal.maslovPhase_pi`: the Maslov phase of a product of maximal
+  totally real subspaces is the product of the phases.
+* {forward}`TauCeti.TotallyRealLoop.pi`: the loop of products of a finite family of loops.
+* {forward}`TauCeti.TotallyRealLoop.maslovPhasePath_pi_apply`: its phase loop is the product of the
+  phase loops of the factors.
+* {forward}`TauCeti.TotallyRealLoop.maslovIndex_pi`: *the direct-sum axiom* for finite products.
 
 ## References
 
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), the axioms of
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), the axioms of
   the Maslov index of a loop of Lagrangian subspaces, one of which is the direct-sum axiom.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix C.3 (the Maslov index of a loop of totally real
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix C.3 (the Maslov index of a loop of totally real
   subspaces and its direct-sum property).
 -/
 
@@ -62,8 +66,8 @@ namespace IsMaximalTotallyReal
 variable {ι : Type*} [Fintype ι] {E : ι → Type*} [∀ i, AddCommGroup (E i)] [∀ i, Module ℝ (E i)]
   [∀ i, Module ℂ (E i)] [∀ i, IsScalarTower ℝ ℂ (E i)] [∀ i, FiniteDimensional ℂ (E i)]
 
-/-- **The Maslov phase of a product is the product of the phases:**
-`ρ(∏ᵢ L i, ∏ᵢ L' i) = ∏ᵢ ρ(L i, L' i)`. -/
+/-- *The Maslov phase of a product is the product of the phases:*
+$`\rho(\prod_i L_i, \prod_i L'_i) = \prod_i \rho(L_i, L'_i)`. -/
 theorem maslovPhase_pi {L L' : ∀ i, Submodule ℝ (E i)}
     (hL : ∀ i, IsMaximalTotallyReal ((LinearMap.lsmul ℂ (E i) Complex.I).restrictScalars ℝ) (L i))
     (hL' : ∀ i,
@@ -98,7 +102,8 @@ variable {ι : Type*} [Fintype ι] {E : ι → Type*} [∀ i, SeminormedAddCommG
   [∀ i, NormedSpace ℂ (E i)]
 
 /-- The loop of products of a finite family of loops of maximal totally real subspaces: the direct
-sum `t ↦ ∏ᵢ Λ i t` of the loops `Λ i`, in the product `∀ i, E i` of their ambient spaces. -/
+sum $`t \mapsto \prod_i \Lambda_i(t)` of the loops $`\Lambda i`, in the product {lean}`∀ i, E i` of
+their ambient spaces. -/
 noncomputable def pi (Λ : ∀ i, TotallyRealLoop (E i)) : TotallyRealLoop (∀ i, E i) where
   toFun t := Submodule.pi Set.univ fun i => Λ i t
   exists_frame := by
@@ -132,8 +137,8 @@ end
 variable {ι : Type*} [Fintype ι] {E : ι → Type*} [∀ i, NormedAddCommGroup (E i)]
   [∀ i, NormedSpace ℂ (E i)] [∀ i, FiniteDimensional ℂ (E i)]
 
-/-- **The loop of Maslov phases of a product is the product of the loops of Maslov phases:** read
-as a complex number, the phase of the product at `t` is the product of the phases at `t`. -/
+/-- *The loop of Maslov phases of a product is the product of the loops of Maslov phases:* read as a
+complex number, the phase of the product at {lean}`t` is the product of the phases at {lean}`t`. -/
 /- Not a `simp` lemma, for the reason given at `TauCeti.TotallyRealLoop.maslovPhasePath_prod_apply`:
 `maslovPhasePath_apply` normalizes the left-hand side first. -/
 theorem maslovPhasePath_pi_apply (Λ : ∀ i, TotallyRealLoop (E i)) (t : I) :
@@ -142,7 +147,7 @@ theorem maslovPhasePath_pi_apply (Λ : ∀ i, TotallyRealLoop (E i)) (t : I) :
   exact IsMaximalTotallyReal.maslovPhase_pi (fun i => (Λ i).isMaximalTotallyReal 0)
     (fun i => (Λ i).isMaximalTotallyReal t)
 
-/-- **The direct-sum axiom of the Maslov index for finite products.** The Maslov index of the
+/-- *The direct-sum axiom of the Maslov index for finite products.* The Maslov index of the
 product of a finite family of loops of maximal totally real subspaces is the sum of their Maslov
 indices. -/
 @[simp]

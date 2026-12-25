@@ -13,6 +13,8 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.RingTheory.TensorProduct.Finite
 
+set_option doc.verso true
+
 /-!
 # Dimensions of balanced tensor products
 

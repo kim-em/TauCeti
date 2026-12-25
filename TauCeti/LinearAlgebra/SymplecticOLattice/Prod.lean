@@ -8,21 +8,29 @@ module
 public import TauCeti.LinearAlgebra.SymplecticOLattice.Plane
 public import TauCeti.LinearAlgebra.BilinearForm.Prod
 import TauCeti.GroupTheory.Index.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal sums of symplectic lattices
 
-Two symplectic `O`-lattices `L₁ ⊆ V₁` and `L₂ ⊆ V₂` give the symplectic `O`-lattice
-`L₁ ⊕ L₂ ⊆ V₁ × V₂`, with the block-diagonal pairing and the diagonal order action
-(`SymplecticOLattice.prod`). Its dual is the product of the duals
-(`SymplecticOLattice.dual_prod`), so dual indices multiply (`SymplecticOLattice.dualIndex_prod`).
+Two symplectic $`O`-lattices $`L_1 \subseteq V_1` and $`L_2 \subseteq V_2` give the symplectic
+$`O`-lattice $`L_1 \oplus L_2 \subseteq V_1 \times V_2`, with the block-diagonal pairing and the
+diagonal order action
+({forward (full := TauCeti.SymplecticOLattice.prod)}`SymplecticOLattice.prod`). Its dual is the
+product of the duals
+({forward (full := TauCeti.SymplecticOLattice.dual_prod)}`SymplecticOLattice.dual_prod`), so dual
+indices multiply
+({forward (full := TauCeti.SymplecticOLattice.dualIndex_prod)}`SymplecticOLattice.dualIndex_prod`).
 
-The rank-four lattice `⟨e₁, f₁⟩ = 1`, `⟨e₂, f₂⟩ = d` is not self-dual for `|d| ≠ 1`: its dual
-index is `d²` (`SymplecticOLattice.dualIndex_plane_one_prod_plane`).
+The rank-four lattice $`\langle e_1, f_1\rangle = 1`, $`\langle e_2, f_2\rangle = d` is not
+self-dual for $`|d| \ne 1`: its dual index is $`d^2`
+({forward (full := TauCeti.SymplecticOLattice.dualIndex_plane_one_prod_plane)}`SymplecticOLattice.dualIndex_plane_one_prod_plane`).
 
 ## References
 
-* K.-W. Lan, *Arithmetic compactifications of PEL-type Shimura varieties*, §1.2.1.
+* K.-W. Lan, _Arithmetic compactifications of PEL-type Shimura varieties_, §1.2.1.
 -/
 
 public section
@@ -35,7 +43,7 @@ variable {O V₁ V₂ : Type*} [Ring O] [StarRing O] [AddCommGroup V₁] [Module
   [AddCommGroup V₂] [Module ℚ V₂] [Module O V₂]
   (L₁ : SymplecticOLattice O V₁) (L₂ : SymplecticOLattice O V₂)
 
-/-- The orthogonal sum of two symplectic `O`-lattices, with the block-diagonal pairing. -/
+/-- The orthogonal sum of two symplectic {lean}`O`-lattices, with the block-diagonal pairing. -/
 def prod : SymplecticOLattice O (V₁ × V₂) where
   toSubmodule := L₁.toSubmodule.prod L₂.toSubmodule
   isFullLattice := by
@@ -65,7 +73,7 @@ theorem toSubmodule_prod :
 theorem pairing_prod : (L₁.prod L₂).pairing = L₁.pairing.prod L₂.pairing :=
   (rfl)
 
-/-- **The dual of an orthogonal sum is the product of the duals.** -/
+/-- *The dual of an orthogonal sum is the product of the duals.* -/
 @[simp]
 theorem dual_prod : (L₁.prod L₂).dual = L₁.dual.prod L₂.dual := by
   ext x
@@ -85,7 +93,7 @@ theorem lattice_prod : (L₁.prod L₂).lattice = L₁.lattice.prod L₂.lattice
   ext
   simp
 
-/-- **Dual indices multiply in orthogonal sums.** -/
+/-- *Dual indices multiply in orthogonal sums.* -/
 @[simp]
 theorem dualIndex_prod : (L₁.prod L₂).dualIndex = L₁.dualIndex * L₂.dualIndex := by
   rw [dualIndex_def, dualIndex_def, dualIndex_def, dual_prod, lattice_prod,
@@ -93,7 +101,8 @@ theorem dualIndex_prod : (L₁.prod L₂).dualIndex = L₁.dualIndex * L₂.dual
   -- Taking the underlying additive subgroup commutes with products of submodules.
   rfl
 
-/-- The rank-four symplectic lattice with blocks of weights `1` and `d` has dual index `d²`. -/
+/-- The rank-four symplectic lattice with blocks of weights $`1` and {lean}`d` has dual index
+$`d^2`. -/
 theorem dualIndex_plane_one_prod_plane (d : ℤ) (hd : d ≠ 0) :
     ((plane 1 one_ne_zero).prod (plane d hd)).dualIndex = d.natAbs ^ 2 := by
   simp

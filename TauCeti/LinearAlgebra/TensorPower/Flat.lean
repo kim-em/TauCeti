@@ -12,24 +12,27 @@ import Mathlib.LinearAlgebra.TensorProduct.Pi
 import Mathlib.RingTheory.Flat.EquationalCriterion
 import TauCeti.LinearAlgebra.PiTensorProduct.Fin
 import TauCeti.LinearAlgebra.PiTensorProduct.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factorization of tensor-power kernels into flat modules
 
 Mathlib's equational criterion for flatness
-(`Module.Flat.exists_factorization_of_finitePresentation` and
-`Module.Flat.exists_factorization_of_apply_eq_zero_of_free`) factors a linear map from a
+({name}`Module.Flat.exists_factorization_of_finitePresentation` and
+{name}`Module.Flat.exists_factorization_of_apply_eq_zero_of_free`) factors a linear map from a
 finitely presented module into a flat module through a finite free module while preserving the
-vanishing of a single element. This file records the tensor-power counterpart: if `M` is flat,
-`N` is finitely presented, and the `n`-th tensor-power map induced by `f : N →ₗ[R] M` kills a
-tensor `t : ⨂[R]^n N`, then `f` factors through a finite free module `Fin l → R` whose `n`-th
-tensor-power map already kills `t`.
+vanishing of a single element. This file records the tensor-power counterpart: if $`M` is flat, $`N`
+is finitely presented, and the $`n`-th tensor-power map induced by an $`R`-linear map $`f` from $`N`
+to $`M` kills a tensor $`t : \bigotimes[R]^n N`, then $`f` factors through a finite free module
+{forward_lean}`Fin l → R` whose $`n`-th tensor-power map already kills $`t`.
 
 ## Main results
 
-* `Module.Flat.exists_factorization_of_tensorPower_map_eq_zero`: a linear map from a finitely
-  presented module into a flat module whose `n`-th tensor-power map kills a tensor factors through
-  a finite free module whose `n`-th tensor-power map already kills that tensor.
+* {forward}`Module.Flat.exists_factorization_of_tensorPower_map_eq_zero`: a linear map from a
+  finitely presented module into a flat module whose $`n`-th tensor-power map kills a tensor factors
+  through a finite free module whose $`n`-th tensor-power map already kills that tensor.
 -/
 
 public section
@@ -156,10 +159,12 @@ private theorem exists_factorization_fin [Flat R M] :
   | n + 1, k, f, t, ht =>
     exists_factorization_fin_succ (fun f' t' ht' ↦ exists_factorization_fin f' t' ht') f t ht
 
-/-- Let `M` be a flat module over a commutative ring `R`, `N` a finitely presented `R`-module,
-`f : N →ₗ[R] M` a linear map, and `t : ⨂[R]^n N` a tensor killed by
-`PiTensorProduct.map (fun _ ↦ f)`. Then `f` factors as `f' ∘ₗ g` through a finite free module
-`Fin l → R` whose `n`-th tensor-power map already kills `t`. -/
+/-- Let {lean}`M` be a flat module over a commutative ring {lean}`R`, {lean}`N` a finitely presented
+{lean}`R`-module, {lean}`f : N →ₗ[R] M` a linear map, and $`t : \bigotimes[R]^n N` a tensor killed
+by {lean}`PiTensorProduct.map (fun _ ↦ f)`. Then {lean}`f` factors as $`f' \circ g` (a composition
+of $`R`-linear maps) through a finite free module {forward_lean}`Fin l → R` whose {lean}`n`-th
+tensor-power map already kills {lean}`t`.
+-/
 theorem exists_factorization_of_tensorPower_map_eq_zero [Flat R M] {N : Type*}
     [AddCommGroup N] [Module R N] [FinitePresentation R N] {n : ℕ}
     (f : N →ₗ[R] M) (t : ⨂[R]^n N) (ht : PiTensorProduct.map (fun _ ↦ f) t = 0) :

@@ -9,28 +9,31 @@ public import TauCeti.Logic.Modal.Filtration
 public import Mathlib.Logic.Relation
 public import Mathlib.Order.Antisymmetrization
 
+set_option doc.verso true
+
 /-!
 # Filtrations preserving frame conditions
 
-For any set of formulas `Φ`, the image of the original relation under the quotient map
+For any set of formulas $`\Phi`, the image of the original relation under the quotient map
 is a lower bound on all filtrations. The requirement that every arrow respect the boxes
-in `Φ` gives an upper bound. A relation is a filtration exactly when it lies between them.
+in $`\Phi` gives an upper bound. A relation is a filtration exactly when it lies between them.
 Every filtration preserves reflexivity and universality.
 
-If `Φ` contains the argument of each of its boxes, both bounds are themselves filtrations.
-The lower bound is `Relation.Map`, which inherits symmetry by `Std.Symm.map`. On a symmetric
-frame, `AntisymmRel` applied to the upper bound gives a second symmetric filtration.
+If $`\Phi` contains the argument of each of its boxes, both bounds are themselves filtrations. The
+lower bound is {name}`Relation.Map`, which inherits symmetry by {name}`Std.Symm.map`. On a symmetric
+frame, {name}`AntisymmRel` applied to the upper bound gives a second symmetric filtration.
 
-Lemmon's relation requires each box in `Φ` true at the source to persist at the target.
+Lemmon's relation requires each box in $`\Phi` true at the source to persist at the target.
 This relation is always transitive. It is a filtration when the original frame is
-transitive and `Φ` contains the argument of each of its boxes.
+transitive and $`\Phi` contains the argument of each of its boxes.
 
-Only the box part of subformula closure is needed to construct the filtrations. For
-`hΦ : IsSubformulaClosed Φ`, pass `hΦ.mem_of_box_mem` to the construction lemmas.
+Only the box part of subformula closure is needed to construct the filtrations. For a hypothesis hΦ
+stating that $`\Phi` is subformula closed, pass the box-membership consequence of hΦ to the
+construction lemmas.
 
 ## References
 
-* Richard Zach, *Boxes and Diamonds*, Fall 2025, Definition 5.7, Proposition 5.8,
+* Richard Zach, _Boxes and Diamonds_, Fall 2025, Definition 5.7, Proposition 5.8,
   Proposition 5.15 and Theorem 5.18, pp. 82–88.
 -/
 
@@ -55,12 +58,12 @@ theorem IsFiltration.universal (h : IsFiltration R V Φ S) (hr : ∀ x y, R x y)
 
 variable (R V Φ) in
 /-- The upper bound on all filtration relations tests the box condition on every pair
-of representatives. It is a filtration when `Φ` contains the argument of each of its boxes. -/
+of representatives. It is a filtration when {lean}`Φ` contains the argument of each of its boxes. -/
 def coarsestFiltration (a b : Quotient (agreeSetoid R V Φ)) : Prop :=
   (a, b) ∈ Set.kernImage (Prod.map (Quotient.mk _) (Quotient.mk _))
     {p : W × W | ∀ ⦃φ⦄, box φ ∈ Φ → Sat R V p.1 (box φ) → Sat R V p.2 φ}
 
-/-- The coarsest condition on arbitrary classes, without any closure assumption on `Φ`. -/
+/-- The coarsest condition on arbitrary classes, without any closure assumption on {lean}`Φ`. -/
 theorem coarsestFiltration_iff {a b : Quotient (agreeSetoid R V Φ)} :
     coarsestFiltration R V Φ a b ↔
       ∀ ⦃x y⦄, Quotient.mk _ x = a → Quotient.mk _ y = b → ∀ {φ},
@@ -104,8 +107,8 @@ theorem isFiltration_coarsestFiltration (hΦ : ∀ {φ}, box φ ∈ Φ → φ �
     (sat_box _ _ _ _).mp hx _ hxy
   sat_of_box h := coarsestFiltration_iff.mp h rfl rfl
 
-/-- The image of `R` under the quotient map is the finest filtration whenever `Φ` contains
-the argument of each of its boxes. It inherits symmetry by `Std.Symm.map`. -/
+/-- The image of {lean}`R` under the quotient map is the finest filtration whenever {lean}`Φ`
+contains the argument of each of its boxes. It inherits symmetry by {name}`Std.Symm.map`. -/
 theorem isFiltration_map (hΦ : ∀ {φ}, box φ ∈ Φ → φ ∈ Φ) :
     IsFiltration R V Φ (Relation.Map R (Quotient.mk _) (Quotient.mk _)) :=
   isFiltration_iff.mpr ⟨le_rfl, (isFiltration_iff.mp (isFiltration_coarsestFiltration hΦ)).1⟩
@@ -120,7 +123,7 @@ in both directions. -/
   and_congr (coarsestFiltration_mk_iff hΦ) (coarsestFiltration_mk_iff hΦ)
 
 /-- On a symmetric frame, the symmetric part of the coarsest relation is a filtration
-whenever `Φ` contains the argument of each of its boxes. -/
+whenever {lean}`Φ` contains the argument of each of its boxes. -/
 theorem isFiltration_antisymmRel (hΦ : ∀ {φ}, box φ ∈ Φ → φ ∈ Φ)
     (hr : ∀ x y, R x y → R y x) :
     IsFiltration R V Φ (AntisymmRel (coarsestFiltration R V Φ)) where
@@ -131,12 +134,12 @@ theorem isFiltration_antisymmRel (hΦ : ∀ {φ}, box φ ∈ Φ → φ ∈ Φ)
 
 variable (R V Φ) in
 /-- Lemmon's relation on classes tests every pair of representatives. Each boxed formula
-in `Φ` true at the source must hold at the target together with its argument. -/
+in {lean}`Φ` true at the source must hold at the target together with its argument. -/
 def lemmonFiltration (a b : Quotient (agreeSetoid R V Φ)) : Prop :=
   (a, b) ∈ Set.kernImage (Prod.map (Quotient.mk _) (Quotient.mk _))
     {p : W × W | ∀ ⦃φ⦄, box φ ∈ Φ → Sat R V p.1 (box φ) → Sat R V p.2 φ ∧ Sat R V p.2 (box φ)}
 
-/-- Lemmon's condition on arbitrary classes, without any closure assumption on `Φ`. -/
+/-- Lemmon's condition on arbitrary classes, without any closure assumption on {lean}`Φ`. -/
 theorem lemmonFiltration_iff {a b : Quotient (agreeSetoid R V Φ)} :
     lemmonFiltration R V Φ a b ↔
       ∀ ⦃x y⦄, Quotient.mk _ x = a → Quotient.mk _ y = b → ∀ {φ},
@@ -163,7 +166,7 @@ instance : IsTrans _ (lemmonFiltration R V Φ) where
     intro x z hx hz φ hφ h
     exact hbc rfl hz hφ (hab hx rfl hφ h).2
 
-/-- On a transitive frame, Lemmon's relation is a filtration whenever `Φ` contains
+/-- On a transitive frame, Lemmon's relation is a filtration whenever {lean}`Φ` contains
 the argument of each of its boxes. -/
 theorem isFiltration_lemmonFiltration (hΦ : ∀ {φ}, box φ ∈ Φ → φ ∈ Φ)
     (hr : ∀ x y z, R x y → R y z → R x z) :

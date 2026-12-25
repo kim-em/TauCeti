@@ -13,33 +13,40 @@ import TauCeti.LinearAlgebra.Eigenspace.Triangularization
 import TauCeti.LinearAlgebra.SymmetricPower.Algebra
 import TauCeti.LinearAlgebra.SymmetricPower.Coordinates
 import TauCeti.LinearAlgebra.SymmetricPower.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic polynomials on the symmetric powers of a rank-two module
 
-Let `f` be an endomorphism of a free module of rank two whose characteristic polynomial becomes
-`(X - α) (X - β)` over a field `K`. Then the characteristic polynomial of the endomorphism
-`Sym^n f` induced on the `n`-th symmetric power becomes `∏_{j=0}^{n} (X - α^{n-j} β^j)` over `K`
-(`LinearMap.map_charpoly_symmetricPower_map`). This holds whether or not `f` is diagonalizable,
-so it applies to unipotent elements in characteristic `p`, where `Sym^n f` is not semisimple.
+Let $`f` be an endomorphism of a free module of rank two whose characteristic polynomial becomes
+$`(X - \alpha) (X - \beta)` over a field $`K`. Then the characteristic polynomial of the
+endomorphism $`\operatorname{Sym}^n f` induced on the $`n`-th symmetric power becomes
+$`\prod_{j=0}^n (X - \alpha^{n-j} \beta^j)` over $`K`
+({forward}`LinearMap.map_charpoly_symmetricPower_map`). This holds whether or not $`f` is
+diagonalizable, so it applies to unipotent elements in characteristic $`p`, where
+$`\operatorname{Sym}^n f` is not semisimple.
 
-Over `K`, Schur triangularization (`LinearMap.exists_basis_apply_sub_smul_mem_flag`) gives a basis
-`e₀, e₁` in which `f` is upper triangular, `f e₀ = α e₀` and `f e₁ = c e₀ + β e₁`. Then `Sym^n f`
-is upper triangular in the monomial basis `e₀^{n-j} e₁^j`: by the binomial theorem in the
-symmetric algebra, `f(e₀)^{n-j} f(e₁)^j = α^{n-j} β^j e₀^{n-j} e₁^j` plus monomials with a larger
-power of `e₀`. The matrix of `Sym^n f` is moved between `R` and `K`, and between the two bases, by
-`RingHom.map_linearMap_toMatrix_symmetricPower_map`.
+Over $`K`, Schur triangularization ({name}`LinearMap.exists_basis_apply_sub_smul_mem_flag`) gives a
+basis $`e_0, e_1` in which $`f` is upper triangular, $`f e_0 = \alpha e_0` and
+$`f e_1 = c e_0 + \beta e_1`. Then $`\operatorname{Sym}^n f` is upper triangular in the monomial
+basis $`e_0^{n-j} e_1^j`: by the binomial theorem in the symmetric algebra,
+$`f(e_0)^{n-j} f(e_1)^j = \alpha^{n-j} \beta^j e_0^{n-j} e_1^j` plus monomials with a larger power
+of $`e_0`. The matrix of $`\operatorname{Sym}^n f` is moved between $`R` and $`K`, and between the
+two bases, by {name}`RingHom.map_linearMap_toMatrix_symmetricPower_map`.
 
 ## Main results
 
-* `LinearMap.map_charpoly_symmetricPower_map`: if the characteristic polynomial of `f` maps to
-  `(X - α) (X - β)` over a field `K`, that of `Sym^n f` maps to `∏_{j=0}^{n} (X - α^{n-j} β^j)`.
+* {forward}`LinearMap.map_charpoly_symmetricPower_map`: if the characteristic polynomial of $`f`
+  maps to $`(X - \alpha) (X - \beta)` over a field $`K`, that of $`\operatorname{Sym}^n f` maps to
+  $`\prod_{j=0}^n (X - \alpha^{n-j} \beta^j)`.
 
 ## References
 
-* W. Fulton, J. Harris, *Representation Theory: A First Course*, Springer GTM 129 (1991),
+* W. Fulton, J. Harris, _Representation Theory: A First Course_, Springer GTM 129 (1991),
   Exercise 6.12 and §11.1, for the eigenvalues of the symmetric powers of the standard
-  representation of `GL₂`.
+  representation of $`\operatorname{GL}_2`.
 -/
 
 public section
@@ -51,9 +58,9 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- For an upper-triangular `2 × 2` matrix `A`, the binomial theorem in the symmetric algebra
-expands `Sym^m A` applied to the monomial `e₀ ^ (m - j) e₁ ^ j` as a combination of the monomials
-`e₀ ^ (m - j + i) e₁ ^ (j - i)`, `i ≤ j`. -/
+/-- For an upper-triangular $`2 \times 2` matrix {lean}`A`, the binomial theorem in the symmetric
+algebra expands $`\operatorname{Sym}^m A` applied to the monomial $`e_0^{m - j} e_1^j` as a
+combination of the monomials $`e_0^{m - j + i} e_1^{j - i}`, $`i \le j`. -/
 private theorem toSymmetricAlgebra_map_mulVecLin_symFinTwoMonomial
     (A : Matrix (Fin 2) (Fin 2) R) (hA : A 1 0 = 0) {m j : ℕ} (hj : j ≤ m) :
     SymmetricPower.toSymmetricAlgebra R (Fin 2 → R) m
@@ -76,8 +83,9 @@ private theorem toSymmetricAlgebra_map_mulVecLin_symFinTwoMonomial
   simp only [Algebra.smul_def, map_mul, map_pow, map_natCast]
   ring
 
-/-- **`Sym^m` of an upper-triangular `2 × 2` matrix is triangular** in the monomial basis, with
-diagonal entries `A₀₀ ^ (m - j) A₁₁ ^ j`; so this is its characteristic polynomial. -/
+/-- *$`\operatorname{Sym}^m` of an upper-triangular $`2 \times 2` matrix is triangular* in the
+monomial basis, with diagonal entries $`A_{00}^{m - j} A_{11}^j`; so this is its characteristic
+polynomial. -/
 private theorem charpoly_symmetricPower_map_mulVecLin_of_apply_one_zero
     (A : Matrix (Fin 2) (Fin 2) R) (hA : A 1 0 = 0) (m : ℕ) :
     (SymmetricPower.map (ι := Fin m) A.mulVecLin).charpoly =
@@ -104,11 +112,12 @@ private theorem charpoly_symmetricPower_map_mulVecLin_of_apply_one_zero
 
 end TauCeti
 
-/-- **The characteristic polynomial on the symmetric powers of a rank-two module.** Let `f` be an
-endomorphism of a free module of rank two over a commutative ring `R`, and `K` a field over `R`
-in which the characteristic polynomial of `f` becomes `(X - α) (X - β)`. Then the characteristic
-polynomial of `Sym^n f` becomes `∏_{j=0}^{n} (X - α^{n-j} β^j)` in `K`. No diagonalizability of
-`f` is assumed. -/
+/-- *The characteristic polynomial on the symmetric powers of a rank-two module.* Let {lean}`f` be
+an endomorphism of a free module of rank two over a commutative ring {lean}`R`, and {lean}`K` a
+field over {lean}`R` in which the characteristic polynomial of {lean}`f` becomes
+$`(X - \alpha) (X - \beta)`. Then the characteristic polynomial of $`\operatorname{Sym}^n f` becomes
+$`\prod_{j=0}^n (X - \alpha^{n-j} \beta^j)` in {lean}`K`. No diagonalizability of {lean}`f` is
+assumed. -/
 theorem LinearMap.map_charpoly_symmetricPower_map {R K M : Type*} [CommRing R] [Field K]
     [Algebra R K] [AddCommGroup M] [Module R M] [Module.Free R M] [Module.Finite R M]
     (hM : Module.finrank R M = 2) (f : M →ₗ[R] M) {α β : K}

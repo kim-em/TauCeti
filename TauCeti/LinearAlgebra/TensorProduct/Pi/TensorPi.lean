@@ -6,31 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor product of two finite products
 
-For finite families of modules `M a`, `a ∈ α`, and `N b`, `b ∈ β`, the tensor product
-`(Π a, M a) ⊗ (Π b, N b)` is the product of the tensor products `M a ⊗ N b` over all pairs
-`(a, b)`. This file states this along an arbitrary bijection `k ↦ (l k, r k)` from an index type
-`κ` onto `α × β`, so that the factors of the product are literally `M (l k) ⊗ N (r k)`
-(`TauCeti.piTensorPi`). It is assembled from Mathlib's one-sided equivalences
-`TensorProduct.piLeft` and `TensorProduct.piRight` and a reindexing of the product. The motivating
-instance is `κ = Finset (ι ⊕ ι')` with `l` and `r` the parts of a finite set in `ι` and in `ι'`
-(`Finset.sumEquiv`), where the factor at a vertex `U` of the cube of `ι ⊕ ι'` is
-`M U.toLeft ⊗ N U.toRight`: this identifies the total space of the tensor product of two hypercubes
-of chain complexes with the tensor product of their total spaces.
+For finite families of modules $`M(a)`, $`a \in \alpha`, and $`N(b)`, $`b \in \beta`, the tensor
+product $`(\Pi a, M a) \otimes (\Pi b, N b)` is the product of the tensor products
+$`M a \otimes N b` over all pairs $`(a, b)`. This file states this along an arbitrary bijection
+$`k \mapsto (l k, r k)` from an index type $`\kappa` onto $`\alpha \times \beta`, so that the
+factors of the product are literally $`M(l(k)) \otimes N(r(k))` ({forward}`TauCeti.piTensorPi`). It
+is assembled from Mathlib's one-sided equivalences {name}`TensorProduct.piLeft` and
+{name}`TensorProduct.piRight` and a reindexing of the product. The motivating instance is
+{forward_lean}`κ = Finset (ι ⊕ ι')` with $`l` and $`r` the parts of a finite set in $`\iota` and in
+$`\iota'` ({name}`Finset.sumEquiv`), where the factor at a vertex $`U` of the cube of
+$`\iota \oplus \iota'` is $`M(\operatorname{toLeft}(U)) \otimes N(\operatorname{toRight}(U))`: this
+identifies the total space of the tensor product of two hypercubes of chain complexes with the
+tensor product of their total spaces.
 
 ## Main definitions
 
-* `TauCeti.piTensorPi`: the identification
-  `(Π a, M a) ⊗ (Π b, N b) ≃ Π k, M (l k) ⊗ N (r k)` sending `x ⊗ y` to `(x (l k) ⊗ y (r k))ₖ`.
+* {forward}`TauCeti.piTensorPi`: the identification
+  $`(\Pi a, M(a)) \otimes (\Pi b, N(b)) \simeq \Pi k, M(l(k)) \otimes N(r(k))` sending
+  $`x \otimes y` to $`(x (l k) \otimes y (r k))_k`.
 
 ## Main results
 
-* `TauCeti.piTensorPi_tmul`: the image of a pure tensor.
-* `TauCeti.piTensorPi_symm_single_tmul`: the inverse sends the pure tensor `a ⊗ b`
-  placed at `k` to `Pi.single (l k) a ⊗ Pi.single (r k) b`.
+* {forward}`TauCeti.piTensorPi_tmul`: the image of a pure tensor.
+* {forward}`TauCeti.piTensorPi_symm_single_tmul`: the inverse sends the pure tensor $`a \otimes b`
+  placed at $`k` to
+  $`\operatorname{Pi.single}(l(k), a) \otimes \operatorname{Pi.single}(r(k), b)`.
 -/
 
 public section
@@ -45,9 +52,10 @@ variable (R : Type*) [CommSemiring R] {α β κ : Type*} [Finite α] [Finite β]
   (N : β → Type*) [∀ b, AddCommMonoid (N b)] [∀ b, Module R (N b)]
   {l : κ → α} {r : κ → β} (h : Function.Bijective fun k ↦ (l k, r k))
 
-/-- **The tensor product of two finite products** is the product of the tensor products of their
-factors: along a bijection `k ↦ (l k, r k)` from `κ` onto `α × β`, the identification
-`(Π a, M a) ⊗ (Π b, N b) ≃ Π k, M (l k) ⊗ N (r k)` sending `x ⊗ y` to `(x (l k) ⊗ y (r k))ₖ`. -/
+/-- *The tensor product of two finite products* is the product of the tensor products of their
+factors: along a bijection $`k \mapsto (l k, r k)` from {lean}`κ` onto $`\alpha \times \beta`, the
+identification $`(\Pi a, M(a)) \otimes (\Pi b, N(b)) \simeq \Pi k, M(l(k)) \otimes N(r(k))` sending
+$`x \otimes y` to $`(x (l k) \otimes y (r k))_k`. -/
 noncomputable def piTensorPi :
     ((a : α) → M a) ⊗[R] ((b : β) → N b) ≃ₗ[R] (k : κ) → M (l k) ⊗[R] N (r k) :=
   letI := Fintype.ofFinite α

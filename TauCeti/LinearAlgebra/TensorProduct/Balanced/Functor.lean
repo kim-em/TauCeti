@@ -12,30 +12,36 @@ public import Mathlib.CategoryTheory.Linear.FunctorCategory
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import TauCeti.Algebra.Category.ModuleCat.RestrictScalars
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.ChangeBase
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The balanced tensor product as a bifunctor on module categories
 
-For an algebra `A` over a commutative ring `R`, the balanced tensor product `M ⊗_A N` of a right
-`A`-module `M` and a left `A`-module `N` is an `R`-module, functorial in both factors. This file
-packages it as the bifunctor `TauCeti.BalancedTensorProduct.functor R A`, from
-`ModuleCat Aᵐᵒᵖ` and `ModuleCat A` to `ModuleCat R`, additive in each variable.
+For an algebra $`A` over a commutative ring $`R`, the balanced tensor product $`M \otimes_A N` of a
+right $`A`-module $`M` and a left $`A`-module $`N` is an $`R`-module, functorial in both factors.
+This file packages it as the bifunctor {forward}`TauCeti.BalancedTensorProduct.functor` applied to
+$`R` and $`A`, from $`\operatorname{ModuleCat}(A^{\mathrm{mop}})` and {name}`ModuleCat` $`A` to
+{name}`ModuleCat` $`R`, additive in each variable.
 
-A module in `ModuleCat A` carries no `R`-module structure of its own. The factors are made
-`R`-modules through `algebraMap R A` (`TauCeti.BalancedTensorProduct.moduleLeft`) and
-`algebraMap R Aᵐᵒᵖ` (`TauCeti.BalancedTensorProduct.moduleRight`), so that the `R`-action on
-`M ⊗_A N` is the action of `R` through `A` on either factor. Forgetting this `R`-action, the
-underlying abelian group of `M ⊗_A N` is the balanced tensor product formed over `ℤ`
-(`TauCeti.BalancedTensorProduct.tensorObjForgetIntIso`). Consequently, any bifunctor to abelian
-groups whose values are identified with these `ℤ`-forms, naturally in both modules, is the
-abelian-group-valued balanced tensor product bifunctor
-(`TauCeti.BalancedTensorProduct.functorForgetIsoOfIntIso`). More generally, for a map `R → R'` of
-commutative rings over which `A` is an algebra compatibly, restricting the scalars of the bifunctor
-formed over `R'` gives the bifunctor formed over `R`
-(`TauCeti.BalancedTensorProduct.functorRestrictScalarsIso`).
+A module in {name}`ModuleCat` $`A` carries no $`R`-module structure of its own. The factors are made
+$`R`-modules through {name}`algebraMap` from $`R` to $`A`
+({forward}`TauCeti.BalancedTensorProduct.moduleLeft`) and
+$`\operatorname{algebraMap}(R, A^{\mathrm{mop}})`
+({forward}`TauCeti.BalancedTensorProduct.moduleRight`), so that the $`R`-action on $`M \otimes_A N`
+is the action of $`R` through $`A` on either factor. Forgetting this $`R`-action, the underlying
+abelian group of $`M \otimes_A N` is the balanced tensor product formed over $`\mathbb{Z}`
+({forward}`TauCeti.BalancedTensorProduct.tensorObjForgetIntIso`). Consequently, any bifunctor to
+abelian groups whose values are identified with these $`\mathbb{Z}`-forms, naturally in both
+modules, is the abelian-group-valued balanced tensor product bifunctor
+({forward}`TauCeti.BalancedTensorProduct.functorForgetIsoOfIntIso`). More generally, for a map
+$`R \to R'` of commutative rings over which $`A` is an algebra compatibly, restricting the scalars
+of the bifunctor formed over $`R'` gives the bifunctor formed over $`R`
+({forward}`TauCeti.BalancedTensorProduct.functorRestrictScalarsIso`).
 
-Deriving this bifunctor in the left-module variable gives `Tor` over `A`
-(C. A. Weibel, *An Introduction to Homological Algebra*, Theorem 2.7.2, p. 58).
+Deriving this bifunctor in the left-module variable gives $`\operatorname{Tor}` over $`A`
+(C. A. Weibel, _An Introduction to Homological Algebra_, Theorem 2.7.2, p. 58).
 -/
 
 public section
@@ -48,12 +54,12 @@ namespace TauCeti.BalancedTensorProduct
 
 variable (R : Type t) [CommRing R] {A : Type u} [Ring A] [Algebra R A]
 
-/-- A right `A`-module is an `R`-module through `algebraMap R Aᵐᵒᵖ`. -/
+/-- A right {lean}`A`-module is an {lean}`R`-module through {lean}`algebraMap R Aᵐᵒᵖ`. -/
 @[instance_reducible]
 def moduleRight (M : ModuleCat.{v} Aᵐᵒᵖ) : Module R M :=
   Module.compHom M (algebraMap R Aᵐᵒᵖ)
 
-/-- A left `A`-module is an `R`-module through `algebraMap R A`. -/
+/-- A left {lean}`A`-module is an {lean}`R`-module through {lean}`algebraMap R A`. -/
 @[instance_reducible]
 def moduleLeft (N : ModuleCat.{v} A) : Module R N :=
   Module.compHom N (algebraMap R A)
@@ -80,15 +86,15 @@ theorem isScalarTower_moduleLeft (N : ModuleCat.{v} A) :
   letI := moduleLeft R N
   IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
 
-/-- The balanced tensor product `M ⊗_A N` of modules in `ModuleCat`, as an object of
-`ModuleCat R`. -/
+/-- The balanced tensor product $`M \otimes_A N` of modules in {name}`ModuleCat`, as an object of
+{lean}`ModuleCat R`. -/
 abbrev tensorObj (M : ModuleCat.{v} Aᵐᵒᵖ) (N : ModuleCat.{v} A) : ModuleCat.{v} R :=
   letI := moduleRight R M
   letI := moduleLeft R N
   ModuleCat.of R (BalancedTensorProduct R A M N)
 
-/-- The balanced tensor product `f ⊗_A g` of a map of right modules and a map of left modules,
-as a morphism of `ModuleCat R`. -/
+/-- The balanced tensor product $`f \otimes_A g` of a map of right modules and a map of left
+modules, as a morphism of {lean}`ModuleCat R`. -/
 def tensorHom {M M' : ModuleCat.{v} Aᵐᵒᵖ} {N N' : ModuleCat.{v} A} (f : M ⟶ M') (g : N ⟶ N') :
     tensorObj R M N ⟶ tensorObj R M' N' :=
   letI := moduleRight R M
@@ -116,7 +122,8 @@ theorem tensorHom_tmul {M M' : ModuleCat.{v} Aᵐᵒᵖ} {N N' : ModuleCat.{v} A
   letI := moduleLeft R N'
   map_tmul _ _ (fun a m ↦ f.hom.map_smul (op a) m) (fun a n ↦ g.hom.map_smul a n) m n
 
-/-- The underlying group homomorphism of `f ⊗_A g` sends `m ⊗ n` to `f m ⊗ g n`. -/
+/-- The underlying group homomorphism of $`f \otimes_A g` sends $`m \otimes n` to
+$`f m \otimes g n`. -/
 theorem forget₂_map_tensorHom_tmul {M M' : ModuleCat.{v} Aᵐᵒᵖ} {N N' : ModuleCat.{v} A}
     (f : M ⟶ M') (g : N ⟶ N') (m : M) (n : N) :
     letI := moduleRight R M
@@ -128,7 +135,7 @@ theorem forget₂_map_tensorHom_tmul {M M' : ModuleCat.{v} Aᵐᵒᵖ} {N N' : M
   rw [ModuleCat.forget₂_map, AddCommGrpCat.ofHom_apply]
   exact tensorHom_tmul R f g m n
 
-/-- Morphisms out of a balanced tensor product in `ModuleCat R` agree if they agree on pure
+/-- Morphisms out of a balanced tensor product in {lean}`ModuleCat R` agree if they agree on pure
 tensors. -/
 @[ext]
 theorem tensorObj_hom_ext {M : ModuleCat.{v} Aᵐᵒᵖ} {N : ModuleCat.{v} A} {P : ModuleCat.{v} R}
@@ -190,7 +197,8 @@ theorem forget₂_tensorObj_hom_ext {M : ModuleCat.{v} Aᵐᵒᵖ} {N : ModuleCa
   | ht m n => exact h m n
   | ha x y hx hy => rw [map_add, map_add, hx, hy]
 
-/-- The underlying abelian group of `M ⊗_A N` formed over `R` is the one formed over `ℤ`. -/
+/-- The underlying abelian group of $`M \otimes_A N` formed over {lean}`R` is the one formed over
+$`\mathbb{Z}`. -/
 noncomputable def tensorObjForgetIntIso (M : ModuleCat.{v} Aᵐᵒᵖ) (N : ModuleCat.{v} A) :
     (forget₂ (ModuleCat.{v} R) AddCommGrpCat.{v}).obj (tensorObj R M N) ≅
       AddCommGrpCat.of (BalancedTensorProduct ℤ A M N) :=
@@ -202,7 +210,7 @@ noncomputable def tensorObjForgetIntIso (M : ModuleCat.{v} Aᵐᵒᵖ) (N : Modu
     (RestrictScalars.addEquiv ℤ R _)).symm.toAddCommGrpIso
 
 -- Apply the pure-tensor rule before `simp` rewrites the forgetful functor in its left-hand side.
-/-- The comparison `tensorObjForgetIntIso` preserves pure tensors. -/
+/-- The comparison {name}`tensorObjForgetIntIso` preserves pure tensors. -/
 @[simp↓]
 theorem tensorObjForgetIntIso_hom_tmul (M : ModuleCat.{v} Aᵐᵒᵖ) (N : ModuleCat.{v} A) (m : M)
     (n : N) :
@@ -215,7 +223,7 @@ theorem tensorObjForgetIntIso_hom_tmul (M : ModuleCat.{v} Aᵐᵒᵖ) (N : Modul
   have := isScalarTower_moduleLeft R N
   simp [tensorObjForgetIntIso]
 
-/-- The inverse comparison `tensorObjForgetIntIso` preserves pure tensors. -/
+/-- The inverse comparison {name}`tensorObjForgetIntIso` preserves pure tensors. -/
 @[simp↓]
 theorem tensorObjForgetIntIso_inv_tmul (M : ModuleCat.{v} Aᵐᵒᵖ) (N : ModuleCat.{v} A) (m : M)
     (n : N) :
@@ -228,8 +236,8 @@ theorem tensorObjForgetIntIso_inv_tmul (M : ModuleCat.{v} Aᵐᵒᵖ) (N : Modul
     (tensorObjForgetIntIso_hom_tmul R M N m n)).symm.trans
       ((tensorObjForgetIntIso R M N).hom_inv_id_apply _)
 
-/-- The comparison `tensorObjForgetIntIso` is natural in both modules: it carries `f ⊗_A g` formed
-over `R` to `f ⊗_A g` formed over `ℤ`. -/
+/-- The comparison {name}`tensorObjForgetIntIso` is natural in both modules: it carries
+$`f \otimes_A g` formed over {lean}`R` to $`f \otimes_A g` formed over $`\mathbb{Z}`. -/
 @[reassoc]
 theorem tensorObjForgetIntIso_hom_naturality {M M' : ModuleCat.{v} Aᵐᵒᵖ} {N N' : ModuleCat.{v} A}
     (f : M ⟶ M') (g : N ⟶ N') :
@@ -244,8 +252,8 @@ theorem tensorObjForgetIntIso_hom_naturality {M M' : ModuleCat.{v} Aᵐᵒᵖ} {
   exact (map_tmul (A := A) (f.hom.restrictScalars ℤ) (g.hom.restrictScalars ℤ) _ _ m n).symm
 
 variable (A) in
-/-- The balanced tensor product `M ⊗_A N` as a bifunctor
-`ModuleCat Aᵐᵒᵖ ⥤ ModuleCat A ⥤ ModuleCat R`. -/
+/-- The balanced tensor product $`M \otimes_A N` as a bifunctor
+{lean}`ModuleCat Aᵐᵒᵖ ⥤ ModuleCat A ⥤ ModuleCat R`. -/
 -- Exposed so that its values compute to `tensorObj` and `tensorHom`.
 @[expose]
 def functor : ModuleCat.{v} Aᵐᵒᵖ ⥤ ModuleCat.{v} A ⥤ ModuleCat.{v} R where
@@ -301,9 +309,9 @@ section Linear
 
 open scoped ModuleCat.Algebra
 
-/-- The balanced tensor product with a fixed right module is `R`-linear in the left module, for
-the `R`-linear structure `ModuleCat.Algebra.instLinear` of `ModuleCat A`, where `R` acts through
-`algebraMap R A`. -/
+/-- The balanced tensor product with a fixed right module is {lean}`R`-linear in the left module,
+for the {lean}`R`-linear structure {name}`ModuleCat.Algebra.instLinear` of {lean}`ModuleCat A`,
+where {lean}`R` acts through {lean}`algebraMap R A`. -/
 instance (M : ModuleCat.{v} Aᵐᵒᵖ) : ((functor R A).obj M).Linear R where
   map_smul {N N'} g r := tensorObj_hom_ext R fun m n ↦ by
     let := moduleRight R M
@@ -313,8 +321,9 @@ instance (M : ModuleCat.{v} Aᵐᵒᵖ) : ((functor R A).obj M).Linear R where
     exact (tensorHom_tmul R (𝟙 M) (r • g) m n).trans ((tmul_smul R A r m (g n)).trans
       (congrArg (r • ·) (tensorHom_tmul R (𝟙 M) g m n).symm))
 
-/-- The balanced tensor product is `R`-linear in the right module, for the `R`-linear structure
-`ModuleCat.Algebra.instLinear` of `ModuleCat Aᵐᵒᵖ`, where `R` acts through `algebraMap R Aᵐᵒᵖ`. -/
+/-- The balanced tensor product is {lean}`R`-linear in the right module, for the {lean}`R`-linear
+structure {name}`ModuleCat.Algebra.instLinear` of {lean}`ModuleCat Aᵐᵒᵖ`, where {lean}`R` acts
+through {lean}`algebraMap R Aᵐᵒᵖ`. -/
 instance : (functor.{v} R A).Linear R where
   map_smul {M M'} f r := by
     ext N : 2
@@ -339,7 +348,8 @@ variable {R} (G : ModuleCat.{v} Aᵐᵒᵖ ⥤ ModuleCat.{v} A ⥤ AddCommGrpCat
 
 include hφ
 
-/-- The comparisons `tensorObjForgetIntIso R M N ≪≫ (φ M N).symm` are natural in both modules. -/
+/-- The comparisons {lean}`tensorObjForgetIntIso R M N ≪≫ (φ M N).symm` are natural in both modules.
+-/
 private theorem forgetIntIso_trans_symm_hom_naturality {M M' : ModuleCat.{v} Aᵐᵒᵖ}
     {N N' : ModuleCat.{v} A} (f : M ⟶ M') (g : N ⟶ N') :
     (forget₂ (ModuleCat.{v} R) AddCommGrpCat.{v}).map (tensorHom R f g) ≫
@@ -351,10 +361,10 @@ private theorem forgetIntIso_trans_symm_hom_naturality {M M' : ModuleCat.{v} A�
 
 variable (R)
 
-/-- A bifunctor `G` to abelian groups whose values are identified with the balanced tensor
-products formed over `ℤ`, naturally in both modules, is the abelian-group-valued balanced tensor
-product bifunctor formed over `R`: its components are
-`tensorObjForgetIntIso R M N ≪≫ (φ M N).symm`. -/
+/-- A bifunctor {lean}`G` to abelian groups whose values are identified with the balanced tensor
+products formed over $`\mathbb{Z}`, naturally in both modules, is the abelian-group-valued balanced
+tensor product bifunctor formed over {lean}`R`: its components are
+$`\varphi(M, N)^{-1} \circ \operatorname{tensorObjForgetIntIso}(R, M, N)`. -/
 noncomputable def functorForgetIsoOfIntIso :
     functor.{v} R A ⋙
         (Functor.whiskeringRight _ _ _).obj (forget₂ (ModuleCat.{v} R) AddCommGrpCat.{v}) ≅ G :=
@@ -394,7 +404,8 @@ section ChangeBase
 
 variable (R' : Type*) [CommRing R'] [Algebra R R'] [Algebra R' A] [IsScalarTower R R' A]
 
-/-- On a right `A`-module, the action of `R` through `A` factors through the action of `R'`. -/
+/-- On a right {lean}`A`-module, the action of {lean}`R` through {lean}`A` factors through the
+action of {lean}`R'`. -/
 theorem isScalarTower_moduleRight_moduleRight (M : ModuleCat.{v} Aᵐᵒᵖ) :
     letI := moduleRight R M
     letI := moduleRight R' M
@@ -404,7 +415,8 @@ theorem isScalarTower_moduleRight_moduleRight (M : ModuleCat.{v} Aᵐᵒᵖ) :
   IsScalarTower.of_algebraMap_smul fun r m ↦ by
     rw [moduleRight_smul, moduleRight_smul, ← IsScalarTower.algebraMap_apply]
 
-/-- On a left `A`-module, the action of `R` through `A` factors through the action of `R'`. -/
+/-- On a left {lean}`A`-module, the action of {lean}`R` through {lean}`A` factors through the action
+of {lean}`R'`. -/
 theorem isScalarTower_moduleLeft_moduleLeft (N : ModuleCat.{v} A) :
     letI := moduleLeft R N
     letI := moduleLeft R' N
@@ -414,9 +426,9 @@ theorem isScalarTower_moduleLeft_moduleLeft (N : ModuleCat.{v} A) :
   IsScalarTower.of_algebraMap_smul fun r n ↦ by
     rw [moduleLeft_smul, moduleLeft_smul, ← IsScalarTower.algebraMap_apply]
 
-/-- Changing the ground ring along `R → R'`: restricting the scalars of `M ⊗_A N` formed over `R'`
-gives `M ⊗_A N` formed over `R`. The isomorphism sends a pure tensor to the pure tensor of the same
-factors. -/
+/-- Changing the ground ring along $`R \to R'`: restricting the scalars of $`M \otimes_A N` formed
+over {lean}`R'` gives $`M \otimes_A N` formed over {lean}`R`. The isomorphism sends a pure tensor to
+the pure tensor of the same factors. -/
 noncomputable def tensorObjRestrictScalarsIso (M : ModuleCat.{v} Aᵐᵒᵖ) (N : ModuleCat.{v} A) :
     (ModuleCat.restrictScalars.{v} (algebraMap R R')).obj (tensorObj R' M N) ≅
       tensorObj R M N :=
@@ -434,7 +446,7 @@ noncomputable def tensorObjRestrictScalarsIso (M : ModuleCat.{v} Aᵐᵒᵖ) (N 
       rw [AddEquiv.trans_apply, RestrictScalars.addEquiv_symm_map_algebraMap_smul]
       exact (changeBaseLinearEquiv R R').symm.map_smul r _
 
-/-- The ground-ring comparison `tensorObjRestrictScalarsIso` preserves pure tensors. -/
+/-- The ground-ring comparison {name}`tensorObjRestrictScalarsIso` preserves pure tensors. -/
 @[simp↓]
 theorem tensorObjRestrictScalarsIso_hom_tmul (M : ModuleCat.{v} Aᵐᵒᵖ) (N : ModuleCat.{v} A)
     (m : M) (n : N) :
@@ -454,7 +466,8 @@ theorem tensorObjRestrictScalarsIso_hom_tmul (M : ModuleCat.{v} Aᵐᵒᵖ) (N :
   refine (RingHom.restrictScalarsIsoOfAddEquiv_hom_apply _ _ _ _).trans ?_
   simp
 
-/-- The inverse ground-ring comparison `tensorObjRestrictScalarsIso` preserves pure tensors. -/
+/-- The inverse ground-ring comparison {name}`tensorObjRestrictScalarsIso` preserves pure tensors.
+-/
 @[simp↓]
 theorem tensorObjRestrictScalarsIso_inv_tmul (M : ModuleCat.{v} Aᵐᵒᵖ) (N : ModuleCat.{v} A)
     (m : M) (n : N) :
@@ -466,7 +479,7 @@ theorem tensorObjRestrictScalarsIso_inv_tmul (M : ModuleCat.{v} Aᵐᵒᵖ) (N :
   rw [← tensorObjRestrictScalarsIso_hom_tmul R R' M N m n]
   exact (tensorObjRestrictScalarsIso R R' M N).hom_inv_id_apply _
 
-/-- The ground-ring comparison `tensorObjRestrictScalarsIso` is natural in both modules. -/
+/-- The ground-ring comparison {name}`tensorObjRestrictScalarsIso` is natural in both modules. -/
 @[reassoc]
 theorem tensorObjRestrictScalarsIso_hom_naturality {M M' : ModuleCat.{v} Aᵐᵒᵖ}
     {N N' : ModuleCat.{v} A} (f : M ⟶ M') (g : N ⟶ N') :
@@ -487,9 +500,9 @@ theorem tensorObjRestrictScalarsIso_hom_naturality {M M' : ModuleCat.{v} Aᵐᵒ
     tensorObjRestrictScalarsIso_inv_tmul,
     tensorHom_tmul, tensorObjRestrictScalarsIso_hom_tmul, tensorHom_tmul]
 
-/-- **Change of the ground ring.** For a map `R → R'` of commutative rings and an `R'`-algebra `A`
-that is an `R`-algebra compatibly, restricting the scalars of the balanced tensor product
-bifunctor formed over `R'` gives the one formed over `R`. -/
+/-- *Change of the ground ring.* For a map $`R \to R'` of commutative rings and an
+{lean}`R'`-algebra {lean}`A` that is an {lean}`R`-algebra compatibly, restricting the scalars of the
+balanced tensor product bifunctor formed over {lean}`R'` gives the one formed over {lean}`R`. -/
 noncomputable def functorRestrictScalarsIso :
     functor.{v} R' A ⋙
         (Functor.whiskeringRight _ _ _).obj (ModuleCat.restrictScalars.{v} (algebraMap R R')) ≅

@@ -16,32 +16,33 @@ set_option doc.verso true
 Let $`K` be a commutative ring with an involution $`\sigma` (the conjugation of a quadratic field
 extension, or the exchange of factors of the split algebra $`F \times F`), and let $`W`, $`V` be
 hermitian spaces over $`K` (signed hermitian spaces of sign $`1`). Following Gan, Gross and Prasad,
-a linear map $`i : W \to V` makes $`(W, V)` a *relevant pair of codimension `2 r + 1`* if $`i` is
-isometric and the orthogonal complement of `i W` is isometric to the *relevant complement*
+a linear map $`i : W \to V` makes $`(W, V)` a *relevant pair of codimension $`2 r + 1`* if $`i` is
+isometric and the orthogonal complement of $`i W` is isometric to the *relevant complement*
 $`H^r \bot \langle a\rangle`: the orthogonal sum of $`r` hyperbolic planes and a line
 $`\langle a\rangle`, whose form $`\sigma(x) \cdot a \cdot y` has a unit $`a = \sigma a`. This is the
 configuration of the restriction problem for $`U(W) \subset U(V)` and of its Bessel subgroups.
 
 A *frame* of such a pair chooses the complement explicitly: a hyperbolic frame
 $`x_1, \ldots, x_r, y_1, \ldots, y_r` ($`h x_i y_j = \delta_{ij}`, the other pairings zero) and a
-vector {forward (full := TauCeti.SignedHermitianSpace.RelevantFrame.e)}`e` with unit norm `h e e`,
-all orthogonal to each other and to `i W`, which together with `i W` span $`V`. The isotropic flag
-$`\langle x_1\rangle \subset \langle x_1, x_2\rangle \subset \cdots` and the vector
+vector {forward (full := TauCeti.SignedHermitianSpace.RelevantFrame.e)}`e` with unit norm
+$`h(e, e)`, all orthogonal to each other and to $`i W`, which together with $`i W` span $`V`. The
+isotropic flag $`\langle x_1\rangle \subset \langle x_1, x_2\rangle \subset \cdots` and the vector
 {forward (full := TauCeti.SignedHermitianSpace.RelevantFrame.e)}`e` are the data from which the
 Bessel subgroup and its character are built. On a module over the split algebra the norm condition
 is not $`e \ne 0`: over $`F \times F` with the involution exchanging the factors, $`e = (1, 0)`
-spans no line $`\langle a\rangle`, as `h e e = 0`.
+spans no line $`\langle a\rangle`, as $`h(e, e) = 0`.
 
 ## Main definitions
 
-* `TauCeti.SignedHermitianSpace.relevantComplement K σ r a ha hu`: the hermitian space
+* {forward}`TauCeti.SignedHermitianSpace.relevantComplement` K σ r a ha hu: the hermitian space
   $`H^r \bot \langle a\rangle` on {forward_lean}`((Fin r → K) × (Fin r → K)) × (Fin 1 → K)`.
-* `TauCeti.SignedHermitianSpace.IsRelevantPair HW HV i r`: $`i` is isometric and `(i W)ᗮ` is
-  isometric to some $`H^r \bot \langle a\rangle`.
-* `TauCeti.SignedHermitianSpace.RelevantFrame HW HV i r`: a frame of the relevant pair, with
-  {attr}`@[ext]`: two frames with the same hyperbolic frame and line vector are equal.
-* `TauCeti.SignedHermitianSpace.relevantComplementMap K x y e`: the map
-  $`H^r \bot \langle a\rangle \to V` of a frame, `((u, v), c) ↦ ∑ uᵢ xᵢ + ∑ vᵢ yᵢ + c e`.
+* {forward}`TauCeti.SignedHermitianSpace.IsRelevantPair` HW HV i r: $`i` is isometric and
+  $`(i W)^\perp` is isometric to some $`H^r \bot \langle a\rangle`.
+* {forward}`TauCeti.SignedHermitianSpace.RelevantFrame` HW HV i r: a frame of the relevant pair,
+  with {attr}`@[ext]`: two frames with the same hyperbolic frame and line vector are equal.
+* {forward}`TauCeti.SignedHermitianSpace.relevantComplementMap` K x y e: the map
+  $`H^r \bot \langle a\rangle \to V` of a frame,
+  $`((u, v), c) \mapsto \sum u_i x_i + \sum v_i y_i + c e`.
 * {forward}`TauCeti.SignedHermitianSpace.RelevantFrame.isometryEquiv`: a frame identifies $`V` with
   the orthogonal sum $`W \bot (H^r \bot \langle h e e\rangle)`, extending $`i`.
 * {forward}`TauCeti.SignedHermitianSpace.RelevantFrame.standard`: the standard frame of
@@ -52,22 +53,23 @@ spans no line $`\langle a\rangle`, as `h e e = 0`.
 ## Main statements
 
 * {forward}`TauCeti.SignedHermitianSpace.isRelevantPair_iff_exists_isometryEquiv`: relevance in
-  terms of the hermitian space carried by the orthogonal complement `(i W)ᗮ`.
+  terms of the hermitian space carried by the orthogonal complement $`(i W)^\perp`.
 * {forward}`TauCeti.SignedHermitianSpace.RelevantFrame.isRelevantPair`: a frame forgets to
   relevance.
 * {forward}`TauCeti.SignedHermitianSpace.IsRelevantPair.nonempty_relevantFrame`: over a field, for
   finite-dimensional $`W`, every relevant pair has a frame
   ({forward}`TauCeti.SignedHermitianSpace.isRelevantPair_iff_nonempty_relevantFrame`).
 * {forward}`TauCeti.SignedHermitianSpace.RelevantFrame.finrank_eq`,
-  {forward}`TauCeti.SignedHermitianSpace.IsRelevantPair.finrank_eq`: `dim V = dim W + 2 r + 1`.
+  {forward}`TauCeti.SignedHermitianSpace.IsRelevantPair.finrank_eq`: $`\dim V = \dim W + 2 r + 1`.
 * {forward}`TauCeti.SignedHermitianSpace.IsRelevantPair.map`: relevance is invariant under
   isometries intertwining the embeddings.
 
 The forms here are $`\sigma`-semilinear in the first variable. Gan, Gross and Prasad use forms
 linear in the first variable; the slot exchange $`h(x, y) = k(y, x)` preserves isometries and
-orthogonal complements (`TauCeti.SignedHermitianSpace.forall_flip_form_map_eq_iff`,
-`TauCeti.SignedHermitianSpace.orthogonalBilin_flip_form`), and a hyperbolic frame of sign $`1` is
-one for either convention, so the notions agree.
+orthogonal complements
+({name (scope := "TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.LinearFirst")}`TauCeti.SignedHermitianSpace.forall_flip_form_map_eq_iff`,
+{name (scope := "TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.LinearFirst")}`TauCeti.SignedHermitianSpace.orthogonalBilin_flip_form`),
+and a hyperbolic frame of sign $`1` is one for either convention, so the notions agree.
 
 ## References
 
@@ -96,15 +98,15 @@ variable {K W V W' V' W'' V'' : Type*} [CommRing K] {σ : K →+* K}
 
 variable (K) in
 /-- The map $`H^r \bot \langle a\rangle \to V` of families {lean}`x`, {lean}`y` and a vector
-{lean}`e`: `((u, v), c) ↦ ∑ uᵢ xᵢ + ∑ vᵢ yᵢ + c e`. For a frame of a relevant pair it is an isometry
-onto the orthogonal complement of the smaller space
+{lean}`e`: $`((u, v), c) \mapsto \sum u_i x_i + \sum v_i y_i + c e`. For a frame of a relevant pair
+it is an isometry onto the orthogonal complement of the smaller space
 ({forward}`TauCeti.SignedHermitianSpace.RelevantFrame.range_relevantComplementMap`). -/
 def relevantComplementMap {r : ℕ} (x y : Fin r → V) (e : V) :
     ((Fin r → K) × (Fin r → K)) × (Fin 1 → K) →ₗ[K] V :=
   (hyperbolicFrameMap K x y).coprod ((LinearMap.proj 0).smulRight e)
 
 variable (K) in
-/-- The map of a frame sends $`((u, v), c)` to `∑ uᵢ xᵢ + ∑ vᵢ yᵢ + c e`. -/
+/-- The map of a frame sends $`((u, v), c)` to $`\sum u_i x_i + \sum v_i y_i + c e`. -/
 @[simp]
 theorem relevantComplementMap_apply {r : ℕ} (x y : Fin r → V) (e : V)
     (p : ((Fin r → K) × (Fin r → K)) × (Fin 1 → K)) :
@@ -144,11 +146,11 @@ theorem relevantComplementMap_single (r : ℕ) :
       simp [Prod.fst_sum, Prod.snd_sum, Finset.sum_apply, Pi.single_apply, Fin.fin_one_eq_zero]
 
 variable (HW HV) in
-/-- A *frame* of a relevant pair $`i : W \to V` of codimension `2 r + 1`: a hyperbolic frame
+/-- A *frame* of a relevant pair $`i : W \to V` of codimension $`2 r + 1`: a hyperbolic frame
 {forward (full := TauCeti.SignedHermitianSpace.RelevantFrame.x)}`x`,
 {forward (full := TauCeti.SignedHermitianSpace.RelevantFrame.y)}`y` of {lean}`V` indexed by
 {lean}`Fin r` and a vector {forward (full := TauCeti.SignedHermitianSpace.RelevantFrame.e)}`e` with
-unit norm `h e e`, orthogonal to each other and to `i W`, such that `i W`, the frame and
+unit norm $`h(e, e)`, orthogonal to each other and to $`i W`, such that $`i W`, the frame and
 {forward (full := TauCeti.SignedHermitianSpace.RelevantFrame.e)}`e` span {lean}`V`; the map
 {lean}`i` is isometric. Two frames with the same vectors are equal
 ({forward}`TauCeti.SignedHermitianSpace.RelevantFrame.ext`). -/
@@ -165,7 +167,7 @@ structure RelevantFrame (i : W →ₗ[K] V) (r : ℕ) where
   /-- The families {name (full := TauCeti.SignedHermitianSpace.RelevantFrame.x)}`x`,
   {name (full := TauCeti.SignedHermitianSpace.RelevantFrame.y)}`y` form a hyperbolic frame. -/
   isHyperbolicFrame : HV.IsHyperbolicFrame x y
-  /-- The norm `h e e` is a unit. -/
+  /-- The norm $`h(e, e)` is a unit. -/
   isUnit_form_self : IsUnit (HV.form e e)
   /-- The vectors $`x_j` are orthogonal to
   {name (full := TauCeti.SignedHermitianSpace.RelevantFrame.e)}`e`. -/
@@ -194,7 +196,7 @@ variable {HW' : SignedHermitianSpace K W' σ 1} {HV' : SignedHermitianSpace K V'
 include hi
 
 /-- If isometries {lean}`φ`, {lean}`ψ` intertwine {lean}`i` and {lean}`i'`, then {lean}`i' w` pairs
-with {lean}`ψ v` as `i (φ⁻¹ w)` pairs with {lean}`v`. -/
+with {lean}`ψ v` as $`i(\varphi^{-1}(w))` pairs with {lean}`v`. -/
 private theorem form_apply_apply_of_intertwine (w : W') (v : V) :
     HV'.form (i' w) (ψ v) = HV.form (i (φ.symm w)) v := by
   rw [← ψ.map_app, hi, φ.apply_symm_apply]
@@ -206,7 +208,7 @@ private theorem map_app_of_intertwine (hmap : ∀ w w', HV.form (i w) (i w') = H
   rw [← φ.symm.map_app, ← hmap, ← form_apply_apply_of_intertwine φ ψ hi, hi, φ.apply_symm_apply]
 
 /-- If isometries {lean}`φ`, {lean}`ψ` intertwine {lean}`i` and {lean}`i'`, then {lean}`ψ` carries
-`i W` onto `i' W'`. -/
+$`i W` onto $`i' W'`. -/
 private theorem range_eq_map_of_intertwine :
     LinearMap.range i' = (LinearMap.range i).map ψ.toLinearEquiv.toLinearMap := by
   rw [← LinearMap.range_comp, ← LinearMap.range_comp_of_range_eq_top i'
@@ -219,7 +221,7 @@ namespace RelevantFrame
 
 variable {i : W →ₗ[K] V} {r : ℕ} (f : RelevantFrame HW HV i r)
 
-/-- The norm `h e e` of the line vector of a frame is fixed by the involution. -/
+/-- The norm $`h(e, e)` of the line vector of a frame is fixed by the involution. -/
 theorem apply_form_self : σ (HV.form f.e f.e) = HV.form f.e f.e := by
   simpa using HV.apply_form_self f.e
 
@@ -230,7 +232,7 @@ theorem form_apply_relevantComplementMap (w : W)
   simp [map_sum, f.form_apply_x, f.form_apply_y, f.form_apply_e]
 
 /-- *The complement of a frame.* The map $`H^r \bot \langle h e e\rangle \to V` of a frame has image
-the orthogonal complement of `i W`. -/
+the orthogonal complement of $`i W`. -/
 theorem range_relevantComplementMap :
     LinearMap.range (relevantComplementMap K f.x f.y f.e) =
       (LinearMap.range i).orthogonalBilin HV.form := by
@@ -317,7 +319,7 @@ variable [RingHomInvPair σ σ]
 /-! ### The relevant complement $`H^r \bot \langle a\rangle` -/
 
 variable (K σ) in
-/-- The *relevant complement* $`H^r \bot \langle a\rangle` of codimension `2 r + 1`: the orthogonal
+/-- The *relevant complement* $`H^r \bot \langle a\rangle` of codimension $`2 r + 1`: the orthogonal
 sum of the hyperbolic space $`H^r` on {lean}`(Fin r → K) × (Fin r → K)` and the line
 $`\langle a\rangle` on {lean}`Fin 1 → K`, with form $`\sigma(x) \cdot a \cdot y`, for a unit
 {lean}`a` fixed by {lean}`σ`. -/
@@ -326,8 +328,9 @@ def relevantComplement (r : ℕ) (a : K) (ha : σ a = a) (hu : IsUnit a) :
   (hyperbolic K σ 1 (Fin r)).prod
     (diagonal σ 1 (fun _ ↦ a) (fun _ ↦ by rw [one_smul, ha]) fun _ ↦ hu.mem_nonZeroDivisors)
 
-/-- The form of $`H^r \bot \langle a\rangle` is `∑ (σ uᵢ v'ᵢ + σ vᵢ u'ᵢ) + σ c a c'` on
-$`((u, v), c)` and $`((u', v'), c')`. -/
+/-- The form of $`H^r \bot \langle a\rangle` is
+$`\sum (\sigma(u_i) v'_i + \sigma(v_i) u'_i) + \sigma(c) a c'` on $`((u, v), c)` and
+$`((u', v'), c')`. -/
 @[simp]
 theorem relevantComplement_form_apply (r : ℕ) (a : K) (ha : σ a = a) (hu : IsUnit a)
     (p q : ((Fin r → K) × (Fin r → K)) × (Fin 1 → K)) :
@@ -338,10 +341,10 @@ theorem relevantComplement_form_apply (r : ℕ) (a : K) (ha : σ a = a) (hu : Is
 /-! ### Relevant pairs -/
 
 variable (HW HV) in
-/-- A *relevant pair* of hermitian spaces of codimension `2 r + 1`: the map $`i : W \to V` is
-isometric, and the orthogonal complement `(i W)ᗮ` is the isometric image of a relevant complement
-$`H^r \bot \langle a\rangle`, under a map $`j`. The map $`j` is automatically injective
-({name}`TauCeti.SignedHermitianSpace.injective_of_form_apply_eq`), so `(i W)ᗮ` is isometric to
+/-- A *relevant pair* of hermitian spaces of codimension $`2 r + 1`: the map $`i : W \to V` is
+isometric, and the orthogonal complement $`(i W)^\perp` is the isometric image of a relevant
+complement $`H^r \bot \langle a\rangle`, under a map $`j`. The map $`j` is automatically injective
+({name}`TauCeti.SignedHermitianSpace.injective_of_form_apply_eq`), so $`(i W)^\perp` is isometric to
 $`H^r \bot \langle a\rangle`
 ({forward}`TauCeti.SignedHermitianSpace.isRelevantPair_iff_exists_isometryEquiv`). -/
 structure IsRelevantPair (i : W →ₗ[K] V) (r : ℕ) : Prop where
@@ -355,8 +358,9 @@ structure IsRelevantPair (i : W →ₗ[K] V) (r : ℕ) : Prop where
       LinearMap.range j = (LinearMap.range i).orthogonalBilin HV.form
 
 /-- *Relevance from the complement.* A linear map {lean}`i` makes $`(W, V)` a relevant pair of
-codimension `2 r + 1` exactly when it is isometric and the form of {lean}`V` restricted to the
-orthogonal complement `(i W)ᗮ` is nondegenerate and isometric to some $`H^r \bot \langle a\rangle`.
+codimension $`2 r + 1` exactly when it is isometric and the form of {lean}`V` restricted to the
+orthogonal complement $`(i W)^\perp` is nondegenerate and isometric to some
+$`H^r \bot \langle a\rangle`.
 -/
 theorem isRelevantPair_iff_exists_isometryEquiv {i : W →ₗ[K] V} {r : ℕ} :
     IsRelevantPair HW HV i r ↔ (∀ w w', HV.form (i w) (i w') = HW.form w w') ∧
@@ -427,7 +431,7 @@ noncomputable def isometryEquiv :
     f.form_apply_relevantComplementMap) (by
       rw [← LinearMap.range_eq_top, LinearMap.range_coprod, f.sup_eq_top])
 
-/-- The model of a framed pair sends $`(w, p)` to `i w + j p`. -/
+/-- The model of a framed pair sends $`(w, p)` to $`i(w) + j(p)`. -/
 @[simp]
 theorem isometryEquiv_apply (p : W × (((Fin r → K) × (Fin r → K)) × (Fin 1 → K))) :
     f.isometryEquiv p = i p.1 + relevantComplementMap K f.x f.y f.e p.2 := by
@@ -435,7 +439,7 @@ theorem isometryEquiv_apply (p : W × (((Fin r → K) × (Fin r → K)) × (Fin 
 
 include f in
 /-- *The rank of a relevant pair.* If {lean}`V` has a frame relative to a finite free {lean}`W`,
-then `dim V = dim W + 2 r + 1`. -/
+then $`\dim V = \dim W + 2 r + 1`. -/
 theorem finrank_eq [Nontrivial K] [Module.Free K W] [Module.Finite K W] :
     finrank K V = finrank K W + 2 * r + 1 := by
   rw [← f.isometryEquiv.toLinearEquiv.finrank_eq]
@@ -499,7 +503,7 @@ end RelevantFrame
 
 variable (HW) in
 /-- The standard embedding $`W \hookrightarrow W \bot (H^r \bot \langle a\rangle)` is a relevant
-pair of codimension `2 r + 1`. -/
+pair of codimension $`2 r + 1`. -/
 theorem isRelevantPair_inl (r : ℕ) (a : K) (ha : σ a = a) (hu : IsUnit a) :
     IsRelevantPair HW (HW.prod (relevantComplement K σ r a ha hu))
       (LinearMap.inl K W (((Fin r → K) × (Fin r → K)) × (Fin 1 → K))) r :=
@@ -517,7 +521,7 @@ variable {K W V : Type*} [Field K] {σ : K →+* K} [RingHomInvPair σ σ]
 
 /-- *Every relevant pair has a frame.* Over a field, if $`i : W \to V` makes $`(W, V)` a relevant
 pair with {lean}`W` finite-dimensional, the standard hyperbolic frame and line vector of
-`H^r ⊥ ⟨a⟩ ≅ (i W)ᗮ` form a frame of the pair. -/
+$`H^r \bot \langle a\rangle \cong (i W)^\perp` form a frame of the pair. -/
 theorem IsRelevantPair.nonempty_relevantFrame [FiniteDimensional K W]
     (h : IsRelevantPair HW HV i r) : Nonempty (RelevantFrame HW HV i r) := by
   obtain ⟨hmap, a, ha, hu, j, hj, hjC⟩ := h
@@ -540,7 +544,7 @@ theorem isRelevantPair_iff_nonempty_relevantFrame [FiniteDimensional K W] :
   ⟨IsRelevantPair.nonempty_relevantFrame, fun ⟨f⟩ ↦ f.isRelevantPair⟩
 
 /-- *The rank of a relevant pair.* Over a field, if $`(W, V)` is a relevant pair of codimension
-`2 r + 1` with {lean}`W` finite-dimensional, then `dim V = dim W + 2 r + 1`. -/
+$`2 r + 1` with {lean}`W` finite-dimensional, then $`\dim V = \dim W + 2 r + 1`. -/
 theorem IsRelevantPair.finrank_eq [FiniteDimensional K W] (h : IsRelevantPair HW HV i r) :
     finrank K V = finrank K W + 2 * r + 1 :=
   h.nonempty_relevantFrame.some.finrank_eq

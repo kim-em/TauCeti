@@ -13,31 +13,36 @@ public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Unit
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.DualHom
 import TauCeti.Algebra.TensorProduct.Module
 import TauCeti.LinearAlgebra.TensorProduct.Balanced.Opposite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right duals of ordinary bimodules
 
 The right dual consists of right-linear functionals with values in the base ring.
 The left action multiplies their values, and the right action precomposes with the
-left action on the input. Open the scope `TauCeti.BimoduleRightDual` to use the
+left action on the input. Open the scope {forward}`TauCeti.BimoduleRightDual` to use the
 argument action of the opposite ring on these functionals.
 
-For a finite projective right module, coevaluation is the preimage of the identity under
-the tensor–Hom equivalence. The two triangle identities use the balanced associator and
-unit isomorphisms. For bimodules `V` and `W`, the comparison `tensorBimoduleEquiv` sends
-`f ⊗ g` to the functional `v ⊗ w ↦ f (g v • w)`. Its two factors need not coincide,
-and only `V` needs to be finite projective on the right.
+For a finite projective right module, coevaluation is the preimage of the identity under the
+tensor–Hom equivalence. The two triangle identities use the balanced associator and unit
+isomorphisms. For bimodules $`V` and $`W`, the comparison
+{forward (full := TauCeti.BimoduleRightDual.tensorBimoduleEquiv)}`tensorBimoduleEquiv` sends
+$`f \otimes g` to the functional $`v \otimes w \mapsto f(g(v) \cdot w)`. Its two factors need not
+coincide, and only $`V` needs to be finite projective on the right.
 
 ## Source
 
-The lemma `tensorBimoduleMap_op_smul_apply` is adapted from the unpublished
-`DGAInfinity-11.1-remaining-milestones` formalisation by The Tau Ceti contributors,
-stage 05 (`05-mixed-double-orthogonality.patch`, Git tree
-`7ccad13929f67629b4b46b1d4aab9584addd5a91`).
+The lemma
+{forward (full := TauCeti.BimoduleRightDual.tensorBimoduleMap_op_smul_apply)}`tensorBimoduleMap_op_smul_apply`
+is adapted from the unpublished DGAInfinity-11.1-remaining-milestones formalisation by The Tau Ceti
+contributors, stage 05 (05-mixed-double-orthogonality.patch, Git tree
+7ccad13929f67629b4b46b1d4aab9584addd5a91).
 
 The right-dual reconstruction lemmas are adapted from stages 22 and 26 of the same
-formalisation (`22-external-right-dual.patch` and `26-dual-mixed-coordinates.patch`, final
-Git tree `6d0dc7a24351c35a40022ed385c50c9c9c1e0fd0`).
+formalisation (22-external-right-dual.patch and 26-dual-mixed-coordinates.patch, final
+Git tree 6d0dc7a24351c35a40022ed385c50c9c9c1e0fd0).
 -/
 
 public section
@@ -167,8 +172,8 @@ private theorem tensorHomMap_tmul (n : N) (g : D V) (v : V) :
 
 variable [Module.Finite Sᵐᵒᵖ V] [Module.Projective Sᵐᵒᵖ V]
 
-/-- Right-module tensor–Hom equivalence. It contracts a vector of `N` and a right-linear
-functional on `V` using the right action on `N`. -/
+/-- Right-module tensor–Hom equivalence. It contracts a vector of {lean}`N` and a right-linear
+functional on {lean}`V` using the right action on {lean}`N`. -/
 def tensorHomEquiv : BalancedTensorProduct k S N (D V) ≃ₗ[k] (V →ₗ[Sᵐᵒᵖ] N) :=
   (flipEquiv k S V N).trans (balancedDualTensorHomEquiv k Sᵐᵒᵖ V N)
 

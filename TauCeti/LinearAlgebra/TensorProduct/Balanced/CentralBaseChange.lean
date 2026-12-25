@@ -9,25 +9,31 @@ public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Extension
 public import TauCeti.RingTheory.TensorProduct.CentralBaseChange
 import TauCeti.LinearAlgebra.TensorProduct.Balanced.IsTensorProduct
 import TauCeti.RingTheory.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central base change of balanced tensor products
 
-For a commutative `A`-algebra `S` and a possibly noncommutative `A`-algebra `Λ`, the central
-base change `S ⊗[A] M` of a left `Λ`-module is extension of scalars along
-`Λ → S ⊗[A] Λ`. This comparison lets extension along morphisms of orders be compared with
-completion at primes of their central base ring.
+For a commutative $`A`-algebra $`S` and a possibly noncommutative $`A`-algebra $`\Lambda`, the
+central base change $`S \otimes_{A} M` of a left $`\Lambda`-module is extension of scalars along
+$`\Lambda \to S \otimes_{A} \Lambda`. This comparison lets extension along morphisms of orders be
+compared with completion at primes of their central base ring.
 
-For a right `Λ`-module `M` and a left `Λ`-module `N`, `BalancedTensorProduct.baseChangeEquiv`
-identifies the balanced tensor product of `S ⊗[A] M` and `S ⊗[A] N` over `S ⊗[A] Λ` with
-the scalar extension of the original balanced tensor product. The comparison descends
-`TensorProduct.AlgebraTensorModule.distribBaseChange`. Neither comparison requires flatness.
+For a right $`\Lambda`-module $`M` and a left $`\Lambda`-module $`N`,
+{forward (full := TauCeti.BalancedTensorProduct.baseChangeEquiv)}`BalancedTensorProduct.baseChangeEquiv`
+identifies the balanced tensor product of $`S \otimes_{A} M` and $`S \otimes_{A} N` over
+$`S \otimes_{A} \Lambda` with the scalar extension of the original balanced tensor product. The
+comparison descends {name}`TensorProduct.AlgebraTensorModule.distribBaseChange`. Neither comparison
+requires flatness.
 
-`BalancedTensorProduct.includeRight` extends both factors by the unit of the new scalar ring.
-Open `scoped TauCeti.CentralBaseChange` for the ground module structure and scalar tower on
-the extended balanced tensor product, as well as the extended right action. Activate
-`TauCeti.CentralBaseChange.module` with `attribute [local instance low]` for the extended
-left action.
+{forward (full := TauCeti.BalancedTensorProduct.includeRight)}`BalancedTensorProduct.includeRight`
+extends both factors by the unit of the new scalar ring. Open
+{lit}`scoped TauCeti.CentralBaseChange` for the ground module structure and scalar tower on the
+extended balanced tensor product, as well as the extended right action. Activate
+{name}`TauCeti.CentralBaseChange.module` with {lit}`attribute [local instance low]` for the
+extended left action.
 -/
 
 public section
@@ -58,21 +64,22 @@ private theorem lift_includeRight_bijective :
   obtain ⟨t, rfl⟩ := e.surjective x
   rw [he]
 
-/-- Central base change `S ⊗[A] M` is balanced extension along `Λ → S ⊗[A] Λ`, `l ↦ 1 ⊗ l`. -/
+/-- Central base change $`S \otimes_{A} M` is balanced extension along
+$`\Lambda \to S \otimes_{A} \Lambda`, $`l \mapsto 1 \otimes l`. -/
 noncomputable def includeRightEquiv :
     BalancedExtension
       (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight : Λ →ₐ[A] S ⊗[A] Λ)) M
       ≃ₗ[S ⊗[A] Λ] S ⊗[A] M :=
   .ofBijective _ (lift_includeRight_bijective A S Λ M)
 
-/-- `includeRightEquiv` sends `(s ⊗ l) ⊗ m` to `s ⊗ (l • m)`. -/
+/-- {name}`includeRightEquiv` sends $`(s \otimes l) \otimes m` to $`s \otimes (l \cdot m)`. -/
 @[simp]
 theorem includeRightEquiv_tmul (s : S) (l : Λ) (m : M) :
     includeRightEquiv A S Λ M (tmul _ (s ⊗ₜ[A] l) m) = s ⊗ₜ[A] (l • m) := by
   rw [includeRightEquiv, LinearEquiv.ofBijective_apply, lift_includeRight_tmul]
 
-/-- The inverse of `includeRightEquiv` sends `s ⊗ m` to `(s ⊗ 1) ⊗ m`, inserting the unit
-of `Λ`. -/
+/-- The inverse of {name}`includeRightEquiv` sends $`s \otimes m` to $`(s \otimes 1) \otimes m`,
+inserting the unit of {lean}`Λ`. -/
 @[simp]
 theorem includeRightEquiv_symm_tmul (s : S) (m : M) :
     (includeRightEquiv A S Λ M).symm (s ⊗ₜ[A] m) = tmul _ (s ⊗ₜ[A] 1) m := by
@@ -89,11 +96,12 @@ variable {Λ' : Type*} [Ring Λ'] [Algebra A Λ']
   (f : Λ →ₐ[A] Λ') [Module A (BalancedExtension (RingHomClass.toRingHom f) M)]
   [IsScalarTower A Λ' (BalancedExtension (RingHomClass.toRingHom f) M)]
 
-/-- Balanced extension along an `A`-algebra homomorphism `f : Λ → Λ'` commutes with central
-base change: extending `S ⊗[A] M` along the base-changed map `id_S ⊗ f` is the central base
-change of `Λ' ⊗_Λ M`. Completion of an order at a prime is the case where `S` is the completion
-of `A`. The extended module must have an `A`-action compatible with its `Λ'`-action;
-activate `BalancedExtension.moduleBase` locally when no suitable action is already available. -/
+/-- Balanced extension along an {lean}`A`-algebra homomorphism $`f : \Lambda \to \Lambda'` commutes
+with central base change: extending $`S \otimes_{A} M` along the base-changed map $`id_S \otimes f`
+is the central base change of $`\Lambda' \otimes_{\Lambda} M`. Completion of an order at a prime is
+the case where {lean}`S` is the completion of {lean}`A`. The extended module must have an
+{lean}`A`-action compatible with its {lean}`Λ'`-action; activate
+{name}`BalancedExtension.moduleBase` locally when no suitable action is already available. -/
 noncomputable def baseChangeEquiv :
     BalancedExtension
       (RingHomClass.toRingHom (Algebra.TensorProduct.map (AlgHom.id A S) f)) (S ⊗[A] M)
@@ -134,8 +142,8 @@ theorem baseChangeEquiv_one_tmul (s : S) (m : M) :
   simpa only [Algebra.TensorProduct.one_def, one_mul] using
     baseChangeEquiv_tmul A S Λ M f 1 s 1 m
 
-/-- The inverse of `baseChangeEquiv` sends `s ⊗ (l ⊗ m)` to `(s ⊗ l) ⊗ (1 ⊗ m)`, inserting the
-unit of `S`. -/
+/-- The inverse of {name}`baseChangeEquiv` sends $`s \otimes (l \otimes m)` to
+$`(s \otimes l) \otimes (1 \otimes m)`, inserting the unit of {lean}`S`. -/
 @[simp]
 theorem baseChangeEquiv_symm_tmul (s : S) (l : Λ') (m : M) :
     (baseChangeEquiv A S Λ M f).symm (s ⊗ₜ[A] tmul (RingHomClass.toRingHom f) l m) =
@@ -167,12 +175,12 @@ local notation "U" => BalancedTensorProduct K B (K ⊗[k] M) (K ⊗[k] N)
 namespace CentralBaseChange
 
 /-- The ground module structure on the extended balanced tensor product, obtained by restricting
-its `K`-scalars to `k`. Open `scoped TauCeti.CentralBaseChange` to use the unit map as a
-`k`-linear map. -/
+its {lean}`K`-scalars to {lean}`k`. Open {lit}`scoped TauCeti.CentralBaseChange` to use the unit
+map as a {lean}`k`-linear map. -/
 scoped instance balancedTensorModule : Module k U := Module.restrictScalars k K U
 
 /-- The ground and extended scalar actions on the extended balanced tensor product form a
-scalar tower. Open `scoped TauCeti.CentralBaseChange` to use this compatibility. -/
+scalar tower. Open {lit}`scoped TauCeti.CentralBaseChange` to use this compatibility. -/
 scoped instance balancedTensorTower : IsScalarTower k K U := IsScalarTower.restrictScalars k K U
 
 end CentralBaseChange
@@ -192,7 +200,7 @@ local notation "B" => K ⊗[k] S
 local notation "T" => BalancedTensorProduct k S M N
 local notation "U" => BalancedTensorProduct K B (K ⊗[k] M) (K ⊗[k] N)
 
-/-- The unit map extends both factors of a balanced tensor by the unit of `K`. -/
+/-- The unit map extends both factors of a balanced tensor by the unit of {lean}`K`. -/
 def includeRight : T →ₗ[k] U := by
   let f := ((mk K B : (K ⊗[k] M) →ₗ[K] (K ⊗[k] N) →ₗ[K] U).restrictScalars₁₂ k k).compl₁₂
     (TensorProduct.mk k K M 1) (TensorProduct.mk k K N 1)
@@ -283,8 +291,8 @@ private theorem baseChangeMap_leftInverse :
       rw [TensorProduct.tmul_eq_smul_one_tmul b n, tmul_smul, ← smul_tmul, TensorProduct.smul_tmul',
         smul_eq_mul, mul_comm b a]
 
-/-- The balanced tensor product of the extended right and left modules over `K ⊗[k] S`
-is the scalar extension of their balanced tensor product over `S`. -/
+/-- The balanced tensor product of the extended right and left modules over $`K \otimes_{k} S`
+is the scalar extension of their balanced tensor product over {lean}`S`. -/
 def baseChangeEquiv : U ≃ₗ[K] K ⊗[k] T :=
   LinearEquiv.ofLinearMap (baseChangeMap k K S M N) ((includeRight k K S M N).liftBaseChange K)
     (baseChangeMap_rightInverse k K S M N) (baseChangeMap_leftInverse k K S M N)

@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Opposite.Basic
 import Mathlib.Algebra.Module.Bimodule
 
+set_option doc.verso true
+
 /-!
 # Opposites of relative quadratic algebras
 
@@ -17,9 +19,9 @@ The quotient of this presentation is the opposite of the original quadratic alge
 
 ## Source
 
-Adapted from the unpublished `DGAInfinity-11.1-remaining-milestones` formalisation
-by The Tau Ceti contributors, stage 07 (`07-opposite-and-handedness.patch`,
-Git tree `ad7fc35852ca0d6fa68f4434d8340adbded12535`).
+Adapted from the unpublished DGAInfinity-11.1-remaining-milestones formalisation
+by The Tau Ceti contributors, stage 07 (07-opposite-and-handedness.patch,
+Git tree ad7fc35852ca0d6fa68f4434d8340adbded12535).
 -/
 
 public section

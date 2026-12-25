@@ -9,6 +9,9 @@ public import Mathlib.Data.Fintype.Perm
 public import Mathlib.LinearAlgebra.PiTensorProduct.Finite
 public import Mathlib.LinearAlgebra.PiTensorProduct.Generators
 public import Mathlib.LinearAlgebra.TensorPower.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of symmetric tensor powers, and the symmetrization back into the tensor power
@@ -19,49 +22,57 @@ expected action on pure tensors, identity law, and composition law. It also reco
 symmetric power indexed by a finite type is finitely generated when its underlying module is, and
 that it is spanned by the pure symmetric tensors of elements of any spanning family.
 
-It then builds the map back, `SymmetricPower.toTensorPower : Sym[R] ι M →ₗ[R] ⨂[R] (_ : ι), M`,
-for a finite index type. The **symmetrization** `∑_σ σ` of the tensor power is constant on the
-fibres of the quotient map `SymmetricPower.mk`, because reindexing a pure tensor only permutes the
-terms of that sum, so it descends to the symmetric power; `toTensorPower` is that descent. It is
-the exact counterpart of Mathlib's `exteriorPower.toTensorPower`, and it takes a pure symmetric
-tensor to the sum of the pure tensors over all orderings of its factors.
+It then builds the map back, the $`R`-linear map
+{forward}`SymmetricPower.toTensorPower` from $`\operatorname{Sym}_R^{\iota} M` to
+$`\bigotimes_R^{\iota} M`, for a finite index type. The *symmetrization* $`\sum_{\sigma} \sigma`
+of the tensor power is constant on the fibres of the quotient map {name}`SymmetricPower.mk`,
+because reindexing a pure tensor only permutes the terms of that sum, so it descends to
+the symmetric power;
+{forward (full := SymmetricPower.toTensorPower)}`toTensorPower` is that descent. It is the exact
+counterpart of Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.ExteriorPower.Pairing")}`exteriorPower.toTensorPower`, and it
+takes a pure symmetric tensor to the sum of the pure tensors over all orderings of its factors.
 
-Composing back the other way multiplies by the order of the permutation group: `mk ∘ toTensorPower`
-is `(card ι)!`, because each of the `(card ι)!` reorderings becomes the same symmetric tensor
-again. So as soon as multiplication by `(card ι)!` is injective on the symmetric power -- for
-instance when `(card ι)!` is a unit, as over a `ℚ`-algebra -- the symmetrization is injective, and
-it identifies the symmetric power with the image of the symmetrization operator inside the tensor
-power. That is the statement a Young symmetrizer of a one-row shape consumes.
+Composing back the other way multiplies by the order of the permutation group:
+$`\operatorname{mk} \circ \operatorname{toTensorPower}` is $`(\operatorname{card} \iota)!`, because
+each of the $`(\operatorname{card} \iota)!` reorderings becomes the same symmetric tensor again. So
+as soon as multiplication by $`(\operatorname{card} \iota)!` is injective on the symmetric power --
+for instance when $`(\operatorname{card} \iota)!` is a unit, as over a $`\mathbb{Q}`-algebra -- the
+symmetrization is injective, and it identifies the symmetric power with the image of the
+symmetrization operator inside the tensor power. That is the statement a Young symmetrizer of a
+one-row shape consumes.
 
 ## Main definitions
 
-* `SymmetricPower.map` is the map induced on a symmetric tensor power.
-* `SymmetricPower.congr` is the linear equivalence induced by a linear equivalence.
-* `SymmetricPower.toTensorPower` is the symmetrization, from the symmetric power back into the
-  tensor power.
+* {forward}`SymmetricPower.map` is the map induced on a symmetric tensor power.
+* {forward}`SymmetricPower.congr` is the linear equivalence induced by a linear equivalence.
+* {forward}`SymmetricPower.toTensorPower` is the symmetrization, from the symmetric power back into
+  the tensor power.
 
 ## Main results
 
-* `SymmetricPower.ext`: linear maps out of a symmetric power are determined by pure tensors.
-* `LinearMap.apply_mem_of_forall_symmetricPower_tprod`: a linear map out of a symmetric power
-  lands in a submodule once every pure tensor does.
-* `SymmetricPower.span_tprod_comp_eq_top_of_span_eq_top`: the pure symmetric tensors of elements
-  of a spanning family span the symmetric power.
-* `SymmetricPower.toTensorPower_tprod`: the symmetrization of a pure symmetric tensor is the sum
-  of the pure tensors over all orderings of its factors.
-* `SymmetricPower.mk_comp_toTensorPower`: composing the symmetrization with the quotient map is
-  multiplication by `(card ι)!`.
-* `SymmetricPower.toTensorPower_injective`: the symmetrization is injective once multiplication
-  by `(card ι)!` is injective on the symmetric power, for instance when `(card ι)!` is a unit.
-* `SymmetricPower.range_toTensorPower`: its image is the image of the symmetrization operator on
-  the tensor power.
-* `SymmetricPower.toTensorPower_comp_map`: the symmetrization is natural in the module.
+* {forward}`SymmetricPower.ext`: linear maps out of a symmetric power are determined by pure
+  tensors.
+* {forward}`LinearMap.apply_mem_of_forall_symmetricPower_tprod`: a linear map out of a symmetric
+  power lands in a submodule once every pure tensor does.
+* {forward}`SymmetricPower.span_tprod_comp_eq_top_of_span_eq_top`: the pure symmetric tensors of
+  elements of a spanning family span the symmetric power.
+* {forward}`SymmetricPower.toTensorPower_tprod`: the symmetrization of a pure symmetric tensor is
+  the sum of the pure tensors over all orderings of its factors.
+* {forward}`SymmetricPower.mk_comp_toTensorPower`: composing the symmetrization with the quotient
+  map is multiplication by $`(\operatorname{card} \iota)!`.
+* {forward}`SymmetricPower.toTensorPower_injective`: the symmetrization is injective once
+  multiplication by $`(\operatorname{card} \iota)!` is injective on the symmetric power, for
+  instance when $`(\operatorname{card} \iota)!` is a unit.
+* {forward}`SymmetricPower.range_toTensorPower`: its image is the image of the symmetrization
+  operator on the tensor power.
+* {forward}`SymmetricPower.toTensorPower_comp_map`: the symmetrization is natural in the module.
 
 ## References
 
-The quotient construction of `SymmetricPower`, including `SymmetricPower.mk` and
-`SymmetricPower.tprod`, is from Kenny Lau's
-`Mathlib.LinearAlgebra.TensorPower.Symmetric`.
+The quotient construction of {name}`SymmetricPower`, including {name}`SymmetricPower.mk` and
+{name}`SymmetricPower.tprod`, is from Kenny Lau's
+{module}`Mathlib.LinearAlgebra.TensorPower.Symmetric`.
 -/
 
 public section
@@ -192,7 +203,8 @@ section Symmetrization
 variable [Fintype ι] [DecidableEq ι]
 
 variable (R ι M) in
-/-- The symmetrization operator `∑_σ σ` on the tensor power, permuting the tensor factors. -/
+/-- The symmetrization operator $`\sum_{\sigma} \sigma` on the tensor power, permuting the tensor
+factors. -/
 private noncomputable def symmetrizer : (⨂[R] (_ : ι), M) →ₗ[R] ⨂[R] (_ : ι), M :=
   ∑ σ : Equiv.Perm ι, (PiTensorProduct.reindex R (fun _ : ι => M) σ).toLinearMap
 
@@ -213,10 +225,11 @@ private theorem symmetrizer_rel :
       exact Fintype.sum_bijective (e⁻¹ * ·) (Group.mulLeft_bijective _) _ _ fun σ => by simp
 
 variable (R ι M) in
-/-- **The symmetrization**, from the symmetric power back into the tensor power: the descent of
-the symmetrization operator `∑_σ σ` through the quotient map `SymmetricPower.mk`.
+/-- *The symmetrization*, from the symmetric power back into the tensor power: the descent of the
+symmetrization operator $`\sum_{\sigma} \sigma` through the quotient map {name}`SymmetricPower.mk`.
 
-This is the counterpart of Mathlib's `exteriorPower.toTensorPower`. -/
+This is the counterpart of Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.ExteriorPower.Pairing")}`exteriorPower.toTensorPower`. -/
 noncomputable def toTensorPower : Sym[R] ι M →ₗ[R] ⨂[R] (_ : ι), M where
   toFun := (addConGen (Rel R ι M)).lift (symmetrizer R ι M).toAddMonoidHom symmetrizer_rel
   map_add' := map_add _
@@ -247,16 +260,17 @@ private theorem toTensorPower_comp_mk :
       ∑ σ : Equiv.Perm ι, (PiTensorProduct.reindex R (fun _ : ι => M) σ).toLinearMap :=
   LinearMap.ext fun x => by simp
 
-/-- The image of the symmetrization is the image of the symmetrization operator `∑_σ σ` on the
-tensor power. -/
+/-- The image of the symmetrization is the image of the symmetrization operator
+$`\sum_{\sigma} \sigma` on the tensor power. -/
 theorem range_toTensorPower :
     LinearMap.range (toTensorPower R ι M) =
       LinearMap.range (∑ σ : Equiv.Perm ι,
         ((PiTensorProduct.reindex R (fun _ : ι => M) σ).toLinearMap)) := by
   rw [← toTensorPower_comp_mk, LinearMap.range_comp, range_mk, Submodule.map_top]
 
-/-- Symmetrizing and then projecting back to the symmetric power multiplies by `(card ι)!`: the
-`(card ι)!` reorderings of a pure tensor all become the same symmetric tensor. -/
+/-- Symmetrizing and then projecting back to the symmetric power multiplies by
+$`(\operatorname{card} \iota)!`: the $`(\operatorname{card} \iota)!` reorderings of a pure tensor
+all become the same symmetric tensor. -/
 @[simp]
 theorem mk_comp_toTensorPower :
     (mk R ι M) ∘ₗ (toTensorPower R ι M) =
@@ -266,9 +280,9 @@ theorem mk_comp_toTensorPower :
     tprod_equiv σ m
   simp [h, Fintype.card_perm]
 
-/-- The symmetrization is injective as soon as multiplication by `(card ι)!` is injective on the
-symmetric power, for instance when `(card ι)!` is a unit in the base ring, as over a `ℚ`-algebra
-(see `IsUnit.isSMulRegular`). -/
+/-- The symmetrization is injective as soon as multiplication by $`(\operatorname{card} \iota)!` is
+injective on the symmetric power, for instance when $`(\operatorname{card} \iota)!` is a unit in the
+base ring, as over a $`\mathbb{Q}`-algebra (see {name}`IsUnit.isSMulRegular`). -/
 theorem toTensorPower_injective (h : IsSMulRegular (Sym[R] ι M) ((Fintype.card ι).factorial : R)) :
     Function.Injective (toTensorPower R ι M) := fun x y hxy => h <| by
   -- Projecting back with the quotient map multiplies by `(card ι)!`.

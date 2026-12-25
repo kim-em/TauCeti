@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Opposite.Basic
 public import Mathlib.LinearAlgebra.Prod
 
+set_option doc.verso true
+
 /-!
 # Binary direct-sum decompositions of balanced tensors
 

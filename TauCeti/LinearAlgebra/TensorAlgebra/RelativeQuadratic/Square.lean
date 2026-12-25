@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Grading
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Relations
 import Mathlib.LinearAlgebra.Isomorphisms
 
+set_option doc.verso true
+
 /-!
 # Low-degree components of a relative quadratic algebra
 

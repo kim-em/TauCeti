@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Grading
 public import TauCeti.RingTheory.GradedAlgebra.Coarsen
 
+set_option doc.verso true
+
 /-!
 # Integer grading of a relative quadratic algebra
 

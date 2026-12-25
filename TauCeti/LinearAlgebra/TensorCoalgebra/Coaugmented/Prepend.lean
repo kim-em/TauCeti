@@ -8,51 +8,58 @@ module
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Grading
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Primitives
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Splice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prepending a letter to a possibly empty tensor word
 
-`TauCeti.TensorWords.prepend` sends a letter `a` and a tensor word `y₁ ⋯ y_k`, the empty word
-included, to the nonempty word `a y₁ ⋯ y_k`.  Its uncurried form is the concatenation map
-`M ⊗ Tᶜ(M) → ReducedTensorWords R M` onto the reduced tensor words.  Through it, the cofree right
-bar comodule `sA ⊗ Tᶜ(sA)` of an `A∞` algebra `A`, regarded as a right module over itself, is
-compared with the reduced bar construction `ReducedTensorWords R A` of `A`.
+{forward}`TauCeti.TensorWords.prepend` sends a letter $`a` and a tensor word $`y_1 \cdots y_k`, the
+empty word included, to the nonempty word $`a y_1 \cdots y_k`. Its uncurried form is the
+concatenation map $`M \otimes T^c(M) \to \operatorname{ReducedTensorWords}(R, M)` onto the reduced
+tensor words. Through it, the cofree right bar comodule $`sA \otimes T^c(sA)` of an $`A_\infty`
+algebra $`A`, regarded as a right module over itself, is compared with the reduced bar construction
+$`\operatorname{ReducedTensorWords}(R, A)` of $`A`.
 
-On positive-length words it is `TauCeti.ReducedTensorWords.prepend`, and on the empty word it
+On positive-length words it is {name}`TauCeti.ReducedTensorWords.prepend`, and on the empty word it
 is the single letter.  The remaining lemmas evaluate it on blocks of a tuple, as subwords or
 splices, which is the form in which coderivations are expanded.
 
 Its composite with the inclusion of the reduced words is the endomorphism
-`TauCeti.TensorWords.cons x` of all tensor words.  Every pure tensor word is either the empty word
-or a letter followed by a shorter pure word, and the pure words span the tensor words.  This gives
-an induction principle and a recursor `TauCeti.TensorWords.consRec` for linear maps out of tensor
-words.
+{forward_lean}`TauCeti.TensorWords.cons x` of all tensor words. Every pure tensor word is either the
+empty word or a letter followed by a shorter pure word, and the pure words span the tensor words.
+This gives an induction principle and a recursor {forward}`TauCeti.TensorWords.consRec` for linear
+maps out of tensor words.
 
 ## Main definitions
 
-* `TauCeti.TensorWords.prepend`: prepend a letter to a tensor word.
-* `TauCeti.TensorWords.cons`: prepend a letter, as an endomorphism of tensor words.
-* `TauCeti.TensorWords.consRec`: linear maps out of tensor words by recursion on the first letter.
+* {forward}`TauCeti.TensorWords.prepend`: prepend a letter to a tensor word.
+* {forward}`TauCeti.TensorWords.cons`: prepend a letter, as an endomorphism of tensor words.
+* {forward}`TauCeti.TensorWords.consRec`: linear maps out of tensor words by recursion on the first
+  letter.
 
 ## Main results
 
-* `TauCeti.TensorWords.prepend_of_tprod`: prepending conses the letter onto a pure tensor word.
-* `TauCeti.TensorWords.prepend_one` and `TauCeti.TensorWords.prepend_reducedInclusion`: the empty
-  and the positive-length cases.
-* `TauCeti.TensorWords.prepend_subword` and `TauCeti.TensorWords.prepend_subword_eq_splice`:
-  prepending to a block of a tuple.
-* `TauCeti.TensorWords.prepend_mem_gradedPiece` and
-  `TauCeti.TensorWords.isHomogeneous_lift_prepend`: prepending adds total letter degrees.
-* `TauCeti.TensorWords.subword_tail`: blocks of the tail of a tuple.
-* `TauCeti.TensorWords.cons_induction`, `TauCeti.TensorWords.linearMap_ext_cons` and
-  `TauCeti.TensorWords.linearMap_ext_cons'`: induction on the first letter.
-* `TauCeti.TensorWords.deconcatenation_cons` and `TauCeti.TensorWords.deconcatenation_cons_pow`:
-  the cuts of a word starting with given letters.
+* {forward}`TauCeti.TensorWords.prepend_of_tprod`: prepending conses the letter onto a pure tensor
+  word.
+* {forward}`TauCeti.TensorWords.prepend_one` and
+  {forward}`TauCeti.TensorWords.prepend_reducedInclusion`: the empty and the positive-length cases.
+* {forward}`TauCeti.TensorWords.prepend_subword` and
+  {forward}`TauCeti.TensorWords.prepend_subword_eq_splice`: prepending to a block of a tuple.
+* {forward}`TauCeti.TensorWords.prepend_mem_gradedPiece` and
+  {forward}`TauCeti.TensorWords.isHomogeneous_lift_prepend`: prepending adds total letter degrees.
+* {forward}`TauCeti.TensorWords.subword_tail`: blocks of the tail of a tuple.
+* {forward}`TauCeti.TensorWords.cons_induction`, {forward}`TauCeti.TensorWords.linearMap_ext_cons`
+  and {forward}`TauCeti.TensorWords.linearMap_ext_cons'`: induction on the first letter.
+* {forward}`TauCeti.TensorWords.deconcatenation_cons` and
+  {forward}`TauCeti.TensorWords.deconcatenation_cons_pow`: the cuts of a word starting with given
+  letters.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 4.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 4.
 -/
 
 public section
@@ -67,8 +74,10 @@ namespace TensorWords
 
 variable (R : Type uR) (M : Type uM) [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- Prepend a letter to a tensor word: `a` and `y₁ ⋯ y_k` give the nonempty word `a y₁ ⋯ y_k`.
-Uncurried, this is the concatenation map `M ⊗ Tᶜ(M) → ReducedTensorWords R M`. -/
+/-- Prepend a letter to a tensor word: $`a` and $`y_1 \cdots y_k` give the nonempty word
+$`a y_1 \cdots y_k`. Uncurried, this is the concatenation map
+$`M \otimes T^c(M) \to \operatorname{ReducedTensorWords}(R, M)`.
+-/
 noncomputable def prepend : M →ₗ[R] TensorWords R M →ₗ[R] ReducedTensorWords R M :=
   (DirectSum.toModule R ℕ (M →ₗ[R] ReducedTensorWords R M) fun k ↦
     ((TensorProduct.mk R (TensorPower R 1 M) (TensorPower R k M)).compr₂
@@ -114,7 +123,7 @@ theorem prepend_reducedInclusion (a : M) (w : ReducedTensorWords R M) :
       ReducedTensorWords.prepend_of_tprod]
   exact LinearMap.congr_fun h w
 
-/-- Prepending the letter at position `a` to the (possibly empty) block after it extends the
+/-- Prepending the letter at position {lean}`a` to the (possibly empty) block after it extends the
 block by that letter. -/
 theorem prepend_subword {n : ℕ} (z : Fin n → M) {a : ℕ} (ha : a < n) (b : ℕ) :
     prepend R M (z ⟨a, ha⟩) (subword R z (a + 1) b) =
@@ -131,8 +140,8 @@ theorem prepend_subword {n : ℕ} (z : Fin n → M) {a : ℕ} (ha : a < n) (b : 
   · rw [subword_eq_zero_of_lt_add R z (by omega), map_zero,
       ReducedTensorWords.subword_eq_zero_of_lt_add R z (by omega)]
 
-/-- Prepending a letter `e` to the block that follows the first `d` letters of a block replaces
-those `d` letters by `e`. -/
+/-- Prepending a letter {lean}`e` to the block that follows the first {lean}`d` letters of a block
+replaces those {lean}`d` letters by {lean}`e`. -/
 theorem prepend_subword_eq_splice {n : ℕ} (z : Fin n → M) {a b d : ℕ} (hd : 0 < d)
     (hdb : d ≤ b) (e : M) :
     prepend R M e (subword R z (a + d) (b - d)) =
@@ -157,7 +166,7 @@ variable {N : Type uN} [AddCommMonoid N] [Module R N]
 
 variable (R M) in
 /-- Prepend a letter to a tensor word, as an endomorphism of tensor words:
-`cons x (y₁ ⋯ yₖ) = x y₁ ⋯ yₖ`. -/
+$`\operatorname{cons}(x, y_1 \cdots y_k) = x y_1 \cdots y_k`. -/
 noncomputable def cons : M →ₗ[R] TensorWords R M →ₗ[R] TensorWords R M :=
   (prepend R M).compr₂ (reducedInclusion R M)
 
@@ -176,7 +185,7 @@ theorem cons_one (x : M) :
     cons R M x 1 = reducedInclusion R M (ReducedTensorWords.ofLetter R M x) := by
   rw [cons_apply, prepend_one]
 
-/-- The word `a ⋯ a` of length `n`. -/
+/-- The word $`a \cdots a` of length {lean}`n`. -/
 theorem cons_pow_apply_one_eq_of (a : M) (n : ℕ) :
     (cons R M a ^ n) 1 = of R M n (PiTensorProduct.tprod R fun _ ↦ a) := by
   induction n with
@@ -187,7 +196,7 @@ theorem cons_pow_apply_one_eq_of (a : M) (n : ℕ) :
     rw [pow_succ', mul_apply_eq_comp, ih, cons_of_tprod]
     exact of_tprod_congr R M fun i ↦ Fin.cases rfl (fun _ ↦ rfl) i
 
-/-- The one-letter word `x`. -/
+/-- The one-letter word {lean}`x`. -/
 theorem cons_one_eq_of (x : M) : cons R M x 1 = of R M 1 (PiTensorProduct.tprod R ![x]) := by
   rw [one_eq_of_zero, cons_of_tprod]
   exact of_tprod_congr R M fun i ↦ Fin.cases rfl (fun j ↦ j.elim0) i
@@ -206,7 +215,8 @@ theorem counit_cons_pow_cons (a x : M) (k : ℕ) (w : TensorWords R M) :
   · simp
   · rw [pow_succ', mul_apply_eq_comp, counit_cons]
 
-/-- Cutting `x w` either cuts before `x` or cuts `w` and prepends `x` to the left half. -/
+/-- Cutting $`x w` either cuts before {lean}`x` or cuts {lean}`w` and prepends {lean}`x` to the left
+half. -/
 theorem deconcatenation_cons (x : M) (w : TensorWords R M) :
     deconcatenation R M (cons R M x w) =
       (1 : TensorWords R M) ⊗ₜ[R] cons R M x w +
@@ -235,7 +245,7 @@ theorem deconcatenation_cons (x : M) (w : TensorWords R M) :
     congr 2 <;> omega
   exact LinearMap.congr_fun h w
 
-/-- Mapping a word starting with `x` gives a word starting with the image of `x`. -/
+/-- Mapping a word starting with {lean}`x` gives a word starting with the image of {lean}`x`. -/
 @[simp]
 theorem map_cons (f : M →ₗ[R] N) (x : M) (w : TensorWords R M) :
     map f (cons R M x w) = cons R N (f x) (map f w) := by
@@ -253,7 +263,7 @@ theorem map_cons_pow (f : M →ₗ[R] N) (x : M) (k : ℕ) (w : TensorWords R M)
   | zero => simp
   | succ k ih => rw [pow_succ', mul_apply_eq_comp, map_cons, ih, pow_succ', mul_apply_eq_comp]
 
-/-- **Induction on the first letter.**  A property of tensor words holding for the empty word and
+/-- *Induction on the first letter.*  A property of tensor words holding for the empty word and
 preserved by prepending letters holds for every pure tensor word. -/
 theorem cons_induction {motive : TensorWords R M → Prop} (one : motive 1)
     (cons : ∀ x w, motive w → motive (cons R M x w)) {n : ℕ} (y : Fin n → M) :
@@ -284,7 +294,7 @@ theorem linearMap_ext_cons' {f g : TensorWords R M →ₗ[R] N} (one : f 1 = g 1
 
 /-! ### Recursion on the first letter -/
 
-/-- The recursion of `consRec` on the words of a fixed length. -/
+/-- The recursion of {forward}`consRec` on the words of a fixed length. -/
 private noncomputable def consRecAux (e : N) (S : M →ₗ[R] TensorWords R M →ₗ[R] N)
     (Θ : M →ₗ[R] N →ₗ[R] N) : (n : ℕ) → TensorPower R n M →ₗ[R] N
   | 0 => PiTensorProduct.lift (MultilinearMap.constOfIsEmpty (RingHom.id R) _ e)
@@ -306,8 +316,9 @@ private theorem consRecAux_succ (e : N) (S : M →ₗ[R] TensorWords R M →ₗ[
         Θ x (consRecAux e S Θ n (PiTensorProduct.tprod R y)) := by
   simp [consRecAux]
 
-/-- **Recursion on the first letter.**  The linear map out of tensor words sending the empty word
-to `e` and a word `x w` to `S x w + Θ x (φ w)`, where `φ w` is its value on the shorter word `w`. -/
+/-- *Recursion on the first letter.* The linear map out of tensor words sending the empty word to
+{lean}`e` and a word $`x w` to $`S(x, w) + \Theta(x, \varphi(w))`, where $`\varphi w` is its value
+on the shorter word $`w`. -/
 noncomputable def consRec (e : N) (S : M →ₗ[R] TensorWords R M →ₗ[R] N)
     (Θ : M →ₗ[R] N →ₗ[R] N) : TensorWords R M →ₗ[R] N :=
   DirectSum.toModule R ℕ N (consRecAux e S Θ)
@@ -339,7 +350,7 @@ theorem cons_mem_range_of (x : M) {m : ℕ} {w : TensorWords R M}
     rw [map_add, map_add]
     exact add_mem hz hz'
 
-/-- Prepending `k` copies of a letter lengthens a word by `k`. -/
+/-- Prepending {lean}`k` copies of a letter lengthens a word by {lean}`k`. -/
 theorem cons_pow_mem_range_of (a : M) (k : ℕ) {m : ℕ} {w : TensorWords R M}
     (hw : w ∈ LinearMap.range (of R M m)) :
     (cons R M a ^ k) w ∈ LinearMap.range (of R M (m + k)) := by
@@ -349,8 +360,8 @@ theorem cons_pow_mem_range_of (a : M) (k : ℕ) {m : ℕ} {w : TensorWords R M}
     rw [pow_succ', mul_apply_eq_comp, ← add_assoc]
     exact cons_mem_range_of a ih
 
-/-- The deconcatenation of `a ⋯ a w`: the cuts inside the initial block of `k` letters `a`, and the
-cuts of `w`. -/
+/-- The deconcatenation of $`a \cdots a w`: the cuts inside the initial block of {lean}`k` letters
+{lean}`a`, and the cuts of {lean}`w`. -/
 theorem deconcatenation_cons_pow (a : M) (k : ℕ) (w : TensorWords R M) :
     deconcatenation R M ((cons R M a ^ k) w) =
       ∑ i ∈ Finset.range k, (cons R M a ^ i) 1 ⊗ₜ[R] (cons R M a ^ (k - i)) w +
@@ -375,14 +386,15 @@ theorem deconcatenation_cons_pow (a : M) (k : ℕ) (w : TensorWords R M) :
       Finset.sum_range_succ' _ k]
     abel
 
-/-- The letter component of a word starting with `x` is `x` times the counit of the rest. -/
+/-- The letter component of a word starting with {lean}`x` is {lean}`x` times the counit of the
+rest. -/
 @[simp]
 theorem letter_reducedProjection_cons (x : M) (w : TensorWords R M) :
     ReducedTensorWords.letter R M (reducedProjection R M (cons R M x w)) = counit R M w • x := by
   conv_lhs => rw [← reducedInclusion_reducedProjection_add_algebraMap_counit R M w]
   simp [cons_apply, Algebra.algebraMap_eq_smul_one]
 
-/-- The word `x y` of length two. -/
+/-- The word $`x y` of length two. -/
 theorem reducedProjection_cons_cons_one (x y : M) :
     reducedProjection R M (cons R M x (cons R M y 1)) =
       ReducedTensorWords.of R M (2 : ℕ+) (PiTensorProduct.tprod R ![x, y]) := by
@@ -396,8 +408,8 @@ namespace TensorWords
 
 variable {R : Type uR} {M : Type uM} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- Prepending a letter of degree `p` to a word of total degree `D` gives a word of total degree
-`p + D`. -/
+/-- Prepending a letter of degree {lean}`p` to a word of total degree {lean}`D` gives a word of
+total degree $`p + D`. -/
 theorem prepend_mem_gradedPiece {G : InternalGrading R M ℤ} {p D : ℤ} {a : M}
     (ha : a ∈ G.piece p) {w : TensorWords R M} (hw : w ∈ gradedPiece G D) :
     prepend R M a w ∈ ReducedTensorWords.gradedPiece G (p + D) := by
@@ -417,12 +429,13 @@ theorem prepend_mem_gradedPiece {G : InternalGrading R M ℤ} {p D : ℤ} {a : M
     rw [map_smul]
     exact Submodule.smul_mem _ _ hu
 
-/-- Prepending a letter of degree `p` raises the total degree by `p`. -/
+/-- Prepending a letter of degree {lean}`p` raises the total degree by {lean}`p`. -/
 theorem cons_mem_gradedPiece {G : InternalGrading R M ℤ} {p D : ℤ} {x : M} (hx : x ∈ G.piece p)
     {w : TensorWords R M} (hw : w ∈ gradedPiece G D) : cons R M x w ∈ gradedPiece G (p + D) :=
   mem_gradedPiece_of_reducedInclusion (prepend_mem_gradedPiece hx hw)
 
-/-- Prepending `k` copies of a letter of degree `p` raises the total degree by `k * p`. -/
+/-- Prepending {lean}`k` copies of a letter of degree {lean}`p` raises the total degree by
+$`k \cdot p`. -/
 theorem cons_pow_mem_gradedPiece {G : InternalGrading R M ℤ} {p D : ℤ} {x : M}
     (hx : x ∈ G.piece p) (k : ℕ) {w : TensorWords R M} (hw : w ∈ gradedPiece G D) :
     (cons R M x ^ k) w ∈ gradedPiece G (D + k * p) := by
@@ -435,7 +448,8 @@ theorem cons_pow_mem_gradedPiece {G : InternalGrading R M ℤ} {p D : ℤ} {x : 
     ring
 
 /-- Uncurried prepending preserves total degrees: it is homogeneous of degree zero from the
-tensor-product grading of `M ⊗ Tᶜ(M)` to the total-letter-degree grading of the reduced words. -/
+tensor-product grading of $`M \otimes T^c(M)` to the total-letter-degree grading of the reduced
+words. -/
 theorem isHomogeneous_lift_prepend (G : InternalGrading R M ℤ) :
     LinearMap.IsHomogeneous (TensorProduct.lift (prepend R M))
       (G.tensorProduct (grading G)).piece (ReducedTensorWords.gradedPiece G) 0 := by

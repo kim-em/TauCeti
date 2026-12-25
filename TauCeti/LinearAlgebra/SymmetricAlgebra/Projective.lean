@@ -10,17 +10,19 @@ public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basic
 import Mathlib.LinearAlgebra.SymmetricAlgebra.Basis
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Functoriality
 
+set_option doc.verso true
+
 /-!
 # Projectivity of symmetric algebras
 
 The symmetric algebra of a free module is a polynomial algebra, hence a free module. A projective
-module `M` is a direct summand of a free module `F`, and by functoriality `SymmetricAlgebra R M`
-is then a direct summand of `SymmetricAlgebra R F` as a module. So the symmetric algebra of a
-projective module is a projective module, and in particular it is flat: the affine space of a
-finite projective module is flat over the base.
+module $`M` is a direct summand of a free module $`F`, and by functoriality {name}`SymmetricAlgebra`
+of $`M` over $`R` is then a direct summand of {name}`SymmetricAlgebra` of $`F` as a module. So
+the symmetric algebra of a projective module is a projective module, and in particular it is flat:
+the affine space of a finite projective module is flat over the base.
 
-Some hypothesis on the module is needed: over `R = ℤ` the symmetric algebra of `ℤ ⧸ 2` is
-`ℤ[x] ⧸ (2 x)`, which has `2`-torsion.
+Some hypothesis on the module is needed: over $`R = \mathbb{Z}` the symmetric algebra of
+$`\mathbb{Z} / 2` is $`\mathbb{Z}[x] / (2 x)`, which has $`2`-torsion.
 -/
 
 public section

@@ -8,28 +8,33 @@ module
 public import TauCeti.Data.Sym.Basic
 public import TauCeti.LinearAlgebra.End.JordanChain.Shift
 public import TauCeti.LinearAlgebra.SymmetricPower.Derivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The monomial basis of `Sym^m (R²)`
+# The monomial basis of $`\operatorname{Sym}^m (R^2)`
 
-Write `e₀, e₁` for the standard basis of `R²` over a commutative semiring `R`. The monomials
-`e₀ ^ (m - j) e₁ ^ j` (`TauCeti.symFinTwoMonomial`) for `j = 0, …, m` are the basis of
-`Sym^m (R²)` induced by the standard basis (`TauCeti.symFinTwoMonomial_eq_symmetricPower`), so
-they form a basis indexed by `Fin (m + 1)` (`TauCeti.symFinTwoBasis`), they are nonzero over a
-nontrivial semiring (`TauCeti.symFinTwoMonomial_ne_zero`), and their
-images in the symmetric algebra are the products `x ^ (m - j) * y ^ j`
-(`TauCeti.toSymmetricAlgebra_symFinTwoMonomial`).
+Write $`e_0, e_1` for the standard basis of $`R^2` over a commutative semiring $`R`. The monomials
+$`e_0^{m - j} e_1^j` ({forward}`TauCeti.symFinTwoMonomial`) for $`j = 0, \ldots, m` are the basis of
+$`\operatorname{Sym}^m (R^2)` induced by the standard basis
+({forward}`TauCeti.symFinTwoMonomial_eq_symmetricPower`), so they form a basis indexed by
+{forward_lean}`Fin (m + 1)` ({forward}`TauCeti.symFinTwoBasis`), they are nonzero over a nontrivial
+semiring ({forward}`TauCeti.symFinTwoMonomial_ne_zero`), and their images in the symmetric algebra
+are the products $`x^{m - j} \cdot y^j` ({forward}`TauCeti.toSymmetricAlgebra_symFinTwoMonomial`).
 
-Over a commutative ring, the differential of the shift `e₀ ↦ e₁ ↦ 0` (`TauCeti.finShift R 2`)
-sends the `j`-th monomial to `(m - j)` times the `(j + 1)`-st
-(`TauCeti.differential_finShift_symFinTwoMonomial`), by the Leibniz rule in the symmetric algebra,
-and kills the top monomial `e₁ ^ m` (`TauCeti.differential_finShift_symFinTwoMonomial_self`).
+Over a commutative ring, the differential of the shift $`e_0 \mapsto e_1 \mapsto 0`
+({name}`TauCeti.finShift` applied to $`R` and $`2`) sends the $`j`-th monomial to $`(m - j)` times
+the $`(j + 1)`-st ({forward}`TauCeti.differential_finShift_symFinTwoMonomial`), by the Leibniz rule
+in the symmetric algebra, and kills the top monomial $`e_1^m`
+({forward}`TauCeti.differential_finShift_symFinTwoMonomial_self`).
 
 ## Main definitions
 
-* `TauCeti.symFinTwoMonomial`: the monomial `e₀ ^ (m - j) e₁ ^ j` in `Sym^m (R²)`.
-* `TauCeti.symFinTwoBasis`: the basis of `Sym^m (R²)` formed by these monomials, the `j`-th vector
-  being `e₀ ^ (m - j) e₁ ^ j`.
+* {forward}`TauCeti.symFinTwoMonomial`: the monomial $`e_0^{m - j} e_1^j` in
+  $`\operatorname{Sym}^m (R^2)`.
+* {forward}`TauCeti.symFinTwoBasis`: the basis of $`\operatorname{Sym}^m (R^2)` formed by these
+  monomials, the $`j`-th vector being $`e_0^{m - j} e_1^j`.
 -/
 
 public section
@@ -40,8 +45,8 @@ namespace TauCeti
 
 open Module SymmetricPower Finset TensorProduct
 
-/-- The factor pattern of the monomial `e₀ ^ (m - j) e₁ ^ j`: the `i`-th factor is `e₀` for
-`i < m - j` and `e₁` otherwise. -/
+/-- The factor pattern of the monomial $`e_0^{m - j} e_1^j`: the {lean}`i`-th factor is $`e_0` for
+$`i < m - j` and $`e_1` otherwise. -/
 private def symFinTwoIndex (m j : ℕ) (i : Fin m) : Fin 2 :=
   if (i : ℕ) < m - j then 0 else 1
 
@@ -50,13 +55,13 @@ section CommSemiring
 variable {R : Type*} [CommSemiring R]
 
 variable (R) in
-/-- The monomial `e₀ ^ (m - j) e₁ ^ j` in the symmetric power `Sym^m (R²)`. -/
+/-- The monomial $`e_0^{m - j} e_1^j` in the symmetric power $`\operatorname{Sym}^m (R^2)`. -/
 def symFinTwoMonomial (m j : ℕ) : Sym[R]^m (Fin 2 → R) :=
   ⨂ₛ[R] i, (Pi.single (symFinTwoIndex m j i) 1 : Fin 2 → R)
 
-/-- The monomial `e₀ ^ (m - j) e₁ ^ j` is the vector of the basis of `Sym^m (R²)` induced by the
-standard basis indexed by the unordered tuple with `m - j` entries `0`. For `j ≥ m` it is the top
-monomial `e₁ ^ m`. -/
+/-- The monomial $`e_0^{m - j} e_1^j` is the vector of the basis of $`\operatorname{Sym}^m (R^2)`
+induced by the standard basis indexed by the unordered tuple with $`m - j` entries $`0`. For
+$`j \ge m` it is the top monomial $`e_1^m`. -/
 theorem symFinTwoMonomial_eq_symmetricPower (m j : ℕ) :
     symFinTwoMonomial R m j = (Pi.basisFun R (Fin 2)).symmetricPower m
       ((symFinTwoEquiv m).symm ⟨m - j, by omega⟩) := by
@@ -70,27 +75,28 @@ theorem symFinTwoMonomial_eq_symmetricPower (m j : ℕ) :
   simp
 
 variable (R) in
-/-- **The monomial basis of `Sym^m (R²)`**: the basis induced by the standard basis of `R²`,
-indexed so that its `j`-th vector is the monomial `e₀ ^ (m - j) e₁ ^ j`
-(`TauCeti.symFinTwoBasis_apply`). -/
+/-- *The monomial basis of $`\operatorname{Sym}^m (R^2)`*: the basis induced by the standard basis
+of $`R^2`, indexed so that its $`j`-th vector is the monomial $`e_0^{m - j} e_1^j`
+({forward}`TauCeti.symFinTwoBasis_apply`). -/
 def symFinTwoBasis (m : ℕ) : Basis (Fin (m + 1)) R (Sym[R]^m (Fin 2 → R)) :=
   ((Pi.basisFun R (Fin 2)).symmetricPower m).reindex ((symFinTwoEquiv m).trans Fin.revPerm)
 
-/-- The `j`-th vector of the monomial basis of `Sym^m (R²)` is `e₀ ^ (m - j) e₁ ^ j`. -/
+/-- The {lean}`j`-th vector of the monomial basis of $`\operatorname{Sym}^m (R^2)` is
+$`e_0^{m - j} e_1^j`. -/
 @[simp]
 theorem symFinTwoBasis_apply (m : ℕ) (j : Fin (m + 1)) :
     symFinTwoBasis R m j = symFinTwoMonomial R m j := by
   have hrev : j.rev = ⟨m - j, by omega⟩ := Fin.ext (by simp only [Fin.val_rev]; omega)
   simp [symFinTwoBasis, hrev, symFinTwoMonomial_eq_symmetricPower]
 
-/-- The monomial `e₀ ^ (m - j) e₁ ^ j` is nonzero over a nontrivial semiring: it is a basis
+/-- The monomial $`e_0^{m - j} e_1^j` is nonzero over a nontrivial semiring: it is a basis
 vector. -/
 theorem symFinTwoMonomial_ne_zero [Nontrivial R] (m j : ℕ) : symFinTwoMonomial R m j ≠ 0 := by
   rw [symFinTwoMonomial_eq_symmetricPower]
   exact Basis.ne_zero _ _
 
-/-- The image of the monomial `e₀ ^ (m - j) e₁ ^ j` in the symmetric algebra is the product
-`x ^ (m - j) * y ^ j` of the images of `e₀` and `e₁`. -/
+/-- The image of the monomial $`e_0^{m - j} e_1^j` in the symmetric algebra is the product
+$`x^{m - j} \cdot y^j` of the images of $`e_0` and $`e_1`. -/
 theorem toSymmetricAlgebra_symFinTwoMonomial {m j : ℕ} (hj : j ≤ m) :
     toSymmetricAlgebra R (Fin 2 → R) m (symFinTwoMonomial R m j) =
       SymmetricAlgebra.ι R (Fin 2 → R) (Pi.single 0 1) ^ (m - j) *
@@ -107,8 +113,8 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- **The Leibniz rule on the monomials**: the differential of the shift `e₀ ↦ e₁ ↦ 0` sends
-`e₀ ^ (m - j) e₁ ^ j` to `(m - j) e₀ ^ (m - j - 1) e₁ ^ (j + 1)`. -/
+/-- *The Leibniz rule on the monomials*: the differential of the shift $`e_0 \mapsto e_1 \mapsto 0`
+sends $`e_0^{m - j} e_1^j` to $`(m - j) e_0^{m - j - 1} e_1^{j + 1}`. -/
 theorem differential_finShift_symFinTwoMonomial {m j : ℕ} (hj : j < m) :
     differential R (Fin 2 → R) m (finShift R 2) (symFinTwoMonomial R m j) =
       ((m - j : ℕ) : R) • symFinTwoMonomial R m (j + 1) := by
@@ -120,7 +126,7 @@ theorem differential_finShift_symFinTwoMonomial {m j : ℕ} (hj : j < m) :
     Algebra.smul_def]
   ring
 
-/-- The differential of the shift `e₀ ↦ e₁ ↦ 0` kills the top monomial `e₁ ^ m`. -/
+/-- The differential of the shift $`e_0 \mapsto e_1 \mapsto 0` kills the top monomial $`e_1^m`. -/
 @[simp]
 theorem differential_finShift_symFinTwoMonomial_self (m : ℕ) :
     differential R (Fin 2 → R) m (finShift R 2) (symFinTwoMonomial R m m) = 0 := by

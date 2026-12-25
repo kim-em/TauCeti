@@ -9,35 +9,41 @@ public import TauCeti.LinearAlgebra.SymmetricAlgebra.Derivation.Basic
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Functoriality
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Homogeneous
 public import Mathlib.RingTheory.Derivation.Lie
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations of a symmetric algebra induced by endomorphisms
 
-A linear endomorphism `f` of a module `M` over a commutative ring `R` extends uniquely to a
-derivation of the symmetric algebra `SymmetricAlgebra R M`, sending each generator `ι x` to
-`ι (f x)`. The assignment `f ↦` (its derivation) is a homomorphism of Lie algebras from
-`Module.End R M`, with the commutator bracket, to the derivation Lie algebra of the symmetric
-algebra. It is natural with respect to symmetric-algebra maps, and each induced derivation
-preserves every homogeneous submodule. When an algebra map out of the symmetric algebra turns `f`
-into multiplication by a scalar `c` on generators, it turns the induced derivation into
-multiplication by `n * c` in degree `n`, a twisted form of Euler's identity.
+A linear endomorphism $`f` of a module $`M` over a commutative ring $`R` extends uniquely to a
+derivation of the symmetric algebra {name}`SymmetricAlgebra` of $`M` over $`R`, sending each
+generator $`\iota x` to $`\iota(f(x))`. The assignment $`f \mapsto` (its derivation) is a
+homomorphism of Lie algebras from {name}`Module.End` of $`M` over $`R`, with the commutator bracket,
+to the derivation Lie algebra of the symmetric algebra. It is natural with respect to
+symmetric-algebra maps, and each induced derivation preserves every homogeneous submodule. When an
+algebra map out of the symmetric algebra turns $`f` into multiplication by a scalar $`c` on
+generators, it turns the induced derivation into multiplication by $`n \cdot c` in degree $`n`, a
+twisted form of Euler's identity.
 
-Specialising `f` to the endomorphisms `⁅x, -⁆` of a Lie module gives the action of a Lie algebra
+Specialising $`f` to the endomorphisms $`[x, -]` of a Lie module gives the action of a Lie algebra
 on its symmetric algebra, including the adjoint action; see
-`TauCeti.LinearAlgebra.SymmetricAlgebra.Lie.Module`.
+{module -checked}`TauCeti.LinearAlgebra.SymmetricAlgebra.Lie.Module`.
 
 ## Main definitions and results
 
-* `SymmetricAlgebra.derivationOfEnd`: the Lie algebra homomorphism from `Module.End R M`
-  to derivations of `SymmetricAlgebra R M`.
-* `SymmetricAlgebra.derivationOfEnd_ι`: the induced derivation sends `ι x` to `ι (f x)`.
-* `SymmetricAlgebra.iterate_derivationOfEnd_ι`: its iterates send `ι x` to `ι (fⁿ x)`.
-* `SymmetricAlgebra.map_apply_derivationOfEnd`: naturality under a linear map intertwining
+* {forward}`SymmetricAlgebra.derivationOfEnd`: the Lie algebra homomorphism from {name}`Module.End`
+  of $`M` over $`R` to derivations of $`\operatorname{SymmetricAlgebra}(R, M)`.
+* {forward}`SymmetricAlgebra.derivationOfEnd_ι`: the induced derivation sends $`\iota x` to
+  $`\iota(f(x))`.
+* {forward}`SymmetricAlgebra.iterate_derivationOfEnd_ι`: its iterates send $`\iota x` to
+  $`\iota(f^n(x))`.
+* {forward}`SymmetricAlgebra.map_apply_derivationOfEnd`: naturality under a linear map intertwining
   two endomorphisms.
-* `SymmetricAlgebra.derivationOfEnd_mem_homogeneousSubmodule`: the induced derivation
+* {forward}`SymmetricAlgebra.derivationOfEnd_mem_homogeneousSubmodule`: the induced derivation
   preserves each homogeneous submodule.
-* `AlgHom.apply_derivationOfEnd_eq_mul_of_mem_homogeneousSubmodule`: Euler's identity for the
-  induced derivation, after an algebra map turning `f` into a scalar on generators.
+* {forward}`AlgHom.apply_derivationOfEnd_eq_mul_of_mem_homogeneousSubmodule`: Euler's identity for
+  the induced derivation, after an algebra map turning $`f` into a scalar on generators.
 -/
 
 public section
@@ -52,27 +58,29 @@ variable (R : Type u) (M : Type v) [CommRing R] [AddCommGroup M] [Module R M]
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- The derivation of `SymmetricAlgebra R M` induced by a linear endomorphism `f` of `M`: the
-unique derivation sending each generator `ι x` to `ι (f x)`. The assignment is a homomorphism of
-Lie algebras from `Module.End R M`, with the commutator bracket, to the derivation Lie algebra. -/
+/-- The derivation of {lean}`SymmetricAlgebra R M` induced by a linear endomorphism $`f` of
+{lean}`M`: the unique derivation sending each generator $`\iota x` to $`\iota(f(x))`. The assignment
+is a homomorphism of Lie algebras from {lean}`Module.End R M`, with the commutator bracket, to the
+derivation Lie algebra. -/
 noncomputable def derivationOfEnd :
     Module.End R M →ₗ⁅R⁆ Derivation R (SymmetricAlgebra R M) (SymmetricAlgebra R M) where
   toLinearMap := mkDerivation ∘ₗ LinearMap.llcomp R M M (SymmetricAlgebra R M) (ι R M)
   map_lie' {f g} := derivation_ext fun x => by
     simp [Derivation.commutator_apply, LieRing.of_associative_ring_bracket]
 
-/-- The derivation induced by `f` is the derivation extending `ι ∘ f`. -/
+/-- The derivation induced by {lean}`f` is the derivation extending $`\iota \circ f`. -/
 theorem derivationOfEnd_apply (f : Module.End R M) :
     derivationOfEnd R M f = mkDerivation ((ι R M).comp f) :=
   (rfl)
 
-/-- The derivation induced by `f` sends the generator `ι x` to `ι (f x)`. -/
+/-- The derivation induced by {lean}`f` sends the generator $`\iota x` to $`\iota(f(x))`. -/
 @[simp]
 theorem derivationOfEnd_ι (f : Module.End R M) (x : M) :
     derivationOfEnd R M f (ι R M x) = ι R M (f x) := by
   rw [derivationOfEnd_apply, mkDerivation_ι, LinearMap.comp_apply]
 
-/-- The iterates of the derivation induced by `f` act on generators by the powers of `f`. -/
+/-- The iterates of the derivation induced by {lean}`f` act on generators by the powers of
+{lean}`f`. -/
 @[simp]
 theorem iterate_derivationOfEnd_ι (f : Module.End R M) (n : ℕ) (x : M) :
     (derivationOfEnd R M f)^[n] (ι R M x) = ι R M ((f ^ n) x) := by
@@ -108,10 +116,11 @@ theorem derivationOfEnd_mem_homogeneousSubmodule (f : Module.End R M) {n : ℕ}
     (fun x => by rw [derivationOfEnd_ι]; exact ι_mem_homogeneousSubmodule R M (f x)) hp
 
 variable {R M} in
-/-- **Euler's identity, twisted by an endomorphism.** If an algebra map `φ` turns `f` into
-multiplication by `c` on generators, `φ (ι (f x)) = c * φ (ι x)`, then on a homogeneous element of
-degree `n` it turns the derivation induced by `f` into multiplication by `n * c`. For `f = 1` and
-`φ` the identity this is Euler's identity `D p = n • p` for the Euler derivation `D`. -/
+/-- *Euler's identity, twisted by an endomorphism.* If an algebra map {lean}`φ` turns {lean}`f` into
+multiplication by {lean}`c` on generators, $`\varphi(\iota(f(x))) = c \cdot \varphi(\iota(x))`, then
+on a homogeneous element of degree {lean}`n` it turns the derivation induced by {lean}`f` into
+multiplication by $`n \cdot c`. For $`f = 1` and {lean}`φ` the identity this is Euler's identity
+$`D p = n \cdot p` for the Euler derivation $`D`. -/
 theorem _root_.AlgHom.apply_derivationOfEnd_eq_mul_of_mem_homogeneousSubmodule {A : Type*}
     [CommSemiring A] [Algebra R A] (φ : SymmetricAlgebra R M →ₐ[R] A) {f : Module.End R M} {c : A}
     (h : ∀ x, φ (ι R M (f x)) = c * φ (ι R M x)) {n : ℕ} {p : SymmetricAlgebra R M}

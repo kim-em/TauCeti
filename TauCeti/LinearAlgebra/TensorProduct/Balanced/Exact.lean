@@ -10,36 +10,40 @@ public import Mathlib.Algebra.Exact.Basic
 import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 import TauCeti.LinearAlgebra.Finsupp.MapRange
 import TauCeti.LinearAlgebra.TensorProduct.Balanced.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensoring with a projective right module is exact
 
-Let `A` be an algebra over a commutative ring `k`, not necessarily commutative, and let `M` be a
-projective right `A`-module. Then `M ⊗_A -` preserves exact sequences and injections of left
-`A`-modules. Consequently, if a ring homomorphism `f : R →+* S` makes `S` a projective right
-`R`-module, then extension of scalars `P ↦ S ⊗_R P` along `f` preserves exact sequences and
-injections.
+Let $`A` be an algebra over a commutative ring $`k`, not necessarily commutative, and let $`M` be a
+projective right $`A`-module. Then $`M \otimes_A -` preserves exact sequences and injections of left
+$`A`-modules. Consequently, if a ring homomorphism $`f` from $`R` to $`S` makes $`S` a projective
+right $`R`-module, then extension of scalars $`P \mapsto S \otimes_R P` along $`f` preserves exact
+sequences and injections.
 
 ## Implementation notes
 
-A basis of a free right module `M` identifies `M ⊗_A N` with the finitely supported families in
-`N`, naturally in `N`. This gives the free case, and a projective module is a retract of a free
-one. The modules may lie in any universes. For a flat left module `N`, the functor `- ⊗_A N`
-preserves injections by `TauCeti.Module.BalancedFlat.injective_rTensor`, which asks that all modules
-lie in the universe of `A`.
+A basis of a free right module $`M` identifies $`M \otimes_A N` with the finitely supported families
+in $`N`, naturally in $`N`. This gives the free case, and a projective module is a retract of a free
+one. The modules may lie in any universes. For a flat left module $`N`, the functor $`- \otimes_A N`
+preserves injections by
+{name (scope := "TauCeti.RingTheory.Flat.Balanced.Tor")}`TauCeti.Module.BalancedFlat.injective_rTensor`,
+which asks that all modules lie in the universe of $`A`.
 
 ## Main results
 
-* `TauCeti.BalancedTensorProduct.lTensor_exact_of_projective` and
-  `TauCeti.BalancedTensorProduct.lTensor_injective_of_projective`: tensoring with a projective
-  right module preserves exact sequences and injections.
-* `TauCeti.BalancedExtension.map_exact_of_projective` and
-  `TauCeti.BalancedExtension.map_injective_of_projective`: so does extension of scalars along a
-  ring homomorphism `R →+* S` for which `S` is a projective right `R`-module.
+* {forward}`TauCeti.BalancedTensorProduct.lTensor_exact_of_projective` and
+  {forward}`TauCeti.BalancedTensorProduct.lTensor_injective_of_projective`: tensoring with a
+  projective right module preserves exact sequences and injections.
+* {forward}`TauCeti.BalancedExtension.map_exact_of_projective` and
+  {forward}`TauCeti.BalancedExtension.map_injective_of_projective`: so does extension of scalars
+  along a ring homomorphism from $`R` to $`S` for which $`S` is a projective right $`R`-module.
 
 ## References
 
-* T. Y. Lam, *Lectures on modules and rings*, Graduate Texts in Mathematics 189, Springer, 1999,
+* T. Y. Lam, _Lectures on modules and rings_, Graduate Texts in Mathematics 189, Springer, 1999,
   Proposition (4.3), p. 123.
 -/
 
@@ -57,7 +61,7 @@ variable {k A M N N' N'' : Type*} [CommRing k] [Ring A] [Algebra k A]
   [AddCommGroup N'] [Module k N'] [Module A N'] [IsScalarTower k A N']
   [AddCommGroup N''] [Module k N''] [Module A N''] [IsScalarTower k A N'']
 
-/-- `M ⊗_A -` preserves exact sequences if the right module `M` has a basis. -/
+/-- $`M \otimes_A -` preserves exact sequences if the right module {lean}`M` has a basis. -/
 private theorem lTensor_exact_of_basis {ι : Type*} (b : Module.Basis ι Aᵐᵒᵖ M)
     {g : N →ₗ[A] N'} {g' : N' →ₗ[A] N''} (h : Function.Exact g g') :
     Function.Exact (lTensor k M g) (lTensor k M g') :=
@@ -68,9 +72,9 @@ private theorem lTensor_exact_of_basis {ι : Type*} (b : Module.Basis ι Aᵐᵒ
 
 variable [Module.Projective Aᵐᵒᵖ M]
 
-/-- **Tensoring with a projective right module is exact.** If `N → N' → N''` is exact at `N'` and
-`M` is a projective right `A`-module, then `M ⊗_A N → M ⊗_A N' → M ⊗_A N''` is exact at
-`M ⊗_A N'`. -/
+/-- *Tensoring with a projective right module is exact.* If $`N \to N' \to N''` is exact at
+{lean}`N'` and {lean}`M` is a projective right {lean}`A`-module, then
+$`M \otimes_A N \to M \otimes_A N' \to M \otimes_A N''` is exact at $`M \otimes_A N'`. -/
 theorem lTensor_exact_of_projective {g : N →ₗ[A] N'} {g' : N' →ₗ[A] N''}
     (h : Function.Exact g g') : Function.Exact (lTensor k M g) (lTensor k M g') := by
   refine fun y ↦ ⟨fun hy ↦ ?_, ?_⟩
@@ -106,15 +110,15 @@ variable {R S : Type*} [Ring R] [Ring S] {f : R →+* S}
   {P P' P'' : Type*} [AddCommGroup P] [Module R P] [AddCommGroup P'] [Module R P']
   [AddCommGroup P''] [Module R P''] [Module.Projective Rᵐᵒᵖ (Scalars f)]
 
-/-- **Extension of scalars along `f : R →+* S` is exact** if `S` is a projective right
-`R`-module. -/
+/-- *Extension of scalars along {lean}`f : R →+* S` is exact* if {lean}`S` is a projective right
+{lean}`R`-module. -/
 theorem map_exact_of_projective {g : P →ₗ[R] P'} {g' : P' →ₗ[R] P''} (h : Function.Exact g g') :
     Function.Exact (map f g) (map f g') := by
   rw [map_eq_lTensor, map_eq_lTensor]
   exact BalancedTensorProduct.lTensor_exact_of_projective h
 
-/-- Extension of scalars along `f : R →+* S` preserves injections if `S` is a projective right
-`R`-module. -/
+/-- Extension of scalars along {lean}`f : R →+* S` preserves injections if {lean}`S` is a projective
+right {lean}`R`-module. -/
 theorem map_injective_of_projective {g : P →ₗ[R] P'} (hg : Function.Injective g) :
     Function.Injective (map f g) := by
   rw [map_eq_lTensor]

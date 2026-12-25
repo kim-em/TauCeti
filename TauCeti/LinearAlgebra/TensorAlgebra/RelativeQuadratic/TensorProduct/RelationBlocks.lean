@@ -6,20 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.TensorProduct.Relations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Four blocks of the product relation bimodule
 
 The two outer actions on the balanced generator square act componentwise under
-`fourBlocks`. Thus taking the full bimodule span extends each pure relation
-space independently and preserves the equation between the mixed coordinates.
-This gives the componentwise test for relations used in tensor product duality.
+{forward_lean (ns := TauCeti.RelativeQuadraticAlgebra.TensorProductPresentation)}`fourBlocks`. Thus
+taking the full bimodule span extends each pure relation space independently and preserves the
+equation between the mixed coordinates. This gives the componentwise test for relations used in
+tensor product duality.
 
 ## Source
 
-Adapted from the unpublished `DGAInfinity-11.1-remaining-milestones` formalisation
+Adapted from the unpublished DGAInfinity-11.1-remaining-milestones formalisation
 by The Tau Ceti contributors, stages 24, 25 and 28 (final Git tree
-`6d0dc7a24351c35a40022ed385c50c9c9c1e0fd0`).
+6d0dc7a24351c35a40022ed385c50c9c9c1e0fd0).
 -/
 
 public section

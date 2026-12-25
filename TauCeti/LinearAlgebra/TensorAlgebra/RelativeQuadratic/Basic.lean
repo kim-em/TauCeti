@@ -10,10 +10,12 @@ public import TauCeti.Algebra.Module.LinearMap.Scalars
 public import TauCeti.LinearAlgebra.TensorAlgebra.Relative.Basic
 import Mathlib.RingTheory.TwoSidedIdeal.Kernel
 
+set_option doc.verso true
+
 /-!
 # Relative quadratic algebras
 
-For a bimodule `V` over a possibly noncommutative `k`-algebra `S`, a space of quadratic
+For a bimodule $`V` over a possibly noncommutative $`k`-algebra $`S`, a space of quadratic
 relations is a submodule of the balanced tensor square over the enveloping algebra.
 The quotient of the relative tensor algebra by these relations represents bimodule maps
 whose ordered degree-two products vanish on the relation space.
@@ -56,7 +58,7 @@ scoped instance : IsScalarTower k E W := by
   rw [Algebra.TensorProduct.algebraMap_apply, TensorProduct.Algebra.smul_def, one_smul,
     IsScalarTower.algebraMap_smul]
 
-/-- An `S`-subbimodule of the balanced tensor square, with both outer actions. -/
+/-- An {lean}`S`-subbimodule of the balanced tensor square, with both outer actions. -/
 abbrev Relations := Submodule E W
 
 variable {k S V} {A : Type w} [Ring A] [Algebra k A] (j : S →ₐ[k] A)
@@ -186,7 +188,8 @@ theorem relationIdeal_span (Z : Set W) :
 
 end RelativeQuadraticAlgebra
 
-/-- The ordinary relative quadratic algebra with generators `V` and quadratic relations `R`. -/
+/-- The ordinary relative quadratic algebra with generators {lean}`V` and quadratic relations
+{lean}`R`. -/
 abbrev RelativeQuadraticAlgebra := RelativeTensorAlgebra k S V ⧸ (relationIdeal R).asIdeal
 
 namespace RelativeQuadraticAlgebra

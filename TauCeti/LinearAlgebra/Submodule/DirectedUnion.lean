@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Set.UnionLift
 public import Mathlib.Algebra.Module.Submodule.LinearMap
 public import Mathlib.LinearAlgebra.Span.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear maps out of directed unions of submodules
@@ -16,20 +19,23 @@ This file gives the universal property of a directed union of submodules. A comp
 semilinear maps on the members of a directed family glues to a semilinear map on any submodule of
 their supremum.
 
-The construction `Submodule.iSupLift` is the linear analogue of
-`Subalgebra.iSupLift`. It uses `Set.iUnionLift` and the directedness of the family to prove that the
-local maps agree on overlaps. Unlike `Subalgebra.iSupLift`, it does not require the index type to
-be nonempty: over an empty index type the supremum is `⊥`, and the glued map is zero.
+The construction {forward}`Submodule.iSupLift` is the linear analogue of
+{name (scope := "Mathlib.Algebra.Algebra.Subalgebra.Directed")}`Subalgebra.iSupLift`. It uses
+{name}`Set.iUnionLift` and the directedness of the family to prove that the local maps agree on
+overlaps. Unlike
+{name (scope := "Mathlib.Algebra.Algebra.Subalgebra.Directed")}`Subalgebra.iSupLift`, it does not
+require the index type to be nonempty: over an empty index type the supremum is $`\bot`, and the
+glued map is zero.
 
 ## Main declarations
 
-* `Submodule.iSupLift`: glue compatible semilinear maps on a directed family of submodules.
-* `Submodule.iSupLift_inclusion` and `Submodule.iSupLift_of_mem`: pointwise
+* {forward}`Submodule.iSupLift`: glue compatible semilinear maps on a directed family of submodules.
+* {forward}`Submodule.iSupLift_inclusion` and {forward}`Submodule.iSupLift_of_mem`: pointwise
   evaluation rules for the glued map.
-* `Submodule.iSupLift_mk`: the glued map agrees with each prescribed map.
-* `Submodule.iSupLift_comp_inclusion`: restricting the glued map recovers each prescribed
+* {forward}`Submodule.iSupLift_mk`: the glued map agrees with each prescribed map.
+* {forward}`Submodule.iSupLift_comp_inclusion`: restricting the glued map recovers each prescribed
   map.
-* `Submodule.iSupLift_unique`: the restriction property characterizes the glued map.
+* {forward}`Submodule.iSupLift_unique`: the restriction property characterizes the glued map.
 -/
 
 public section

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Completed.Map
 
+set_option doc.verso true
+
 /-!
 # Tensoring bounded maps on completed tensor words
 
@@ -16,7 +18,7 @@ algebraic tensor product this agrees with the ordinary tensor product of the map
 Each output bidegree depends only on a finite rectangle of input bidegrees. This
 permits transporting coalgebra identities from finite words to completed words.
 
-The length-completion convention follows Loday--Vallette, *Algebraic Operads*,
+The length-completion convention follows Loday--Vallette, _Algebraic Operads_,
 Chapters 9--10; tensor products and finite sums use Mathlib's linear-map API.
 -/
 

@@ -9,6 +9,9 @@ public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 public import Mathlib.FieldTheory.Normal.Defs
 public import Mathlib.RingTheory.TensorProduct.Finite
 import Mathlib.FieldTheory.Normal.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite fields of definition for tensors
@@ -19,10 +22,10 @@ be chosen normal as well. No finite-dimensionality assumption on the vector spac
 
 ## Main results
 
-* `Set.exists_finiteDimensional_intermediateField_subset_range_rTensor`: finitely many tensors
-  over an algebraic extension have a common finite field of definition.
-* `Set.exists_normal_intermediateField_subset_range_rTensor`: finitely many tensors over a normal
-  extension have a common finite normal field of definition.
+* {forward}`Set.exists_finiteDimensional_intermediateField_subset_range_rTensor`: finitely many
+  tensors over an algebraic extension have a common finite field of definition.
+* {forward}`Set.exists_normal_intermediateField_subset_range_rTensor`: finitely many tensors over a
+  normal extension have a common finite normal field of definition.
 -/
 
 public section

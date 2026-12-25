@@ -9,48 +9,55 @@ public import Mathlib.LinearAlgebra.Quotient.Basic
 public import TauCeti.LinearAlgebra.Orientation.Exact.Basic
 public import TauCeti.LinearAlgebra.TotallyReal.Frame
 import TauCeti.LinearAlgebra.Orientation.Shuffle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal space of a maximal totally real subspace
 
-Let `L` be a maximal totally real submodule of `E` for an endomorphism `J`, so that
-`E = L ⊕ J L`, and suppose `J` is injective on `L`. Then `J` identifies `L` with its normal space
-`E ⧸ L`, by `v ↦ [J v]` (`TauCeti.IsMaximalTotallyReal.normalEquiv`). For the tangent space `L` of
-a totally real submanifold of an almost complex manifold this is the identification of the tangent
-bundle with the normal bundle by the almost complex structure.
+Let $`L` be a maximal totally real submodule of $`E` for an endomorphism $`J`, so that
+$`E = L \oplus J L`, and suppose $`J` is injective on $`L`. Then $`J` identifies $`L` with its
+normal space $`E / L`, by $`v \mapsto [J v]` ({forward}`TauCeti.IsMaximalTotallyReal.normalEquiv`).
+For the tangent space $`L` of a totally real submanifold of an almost complex manifold this is the
+identification of the tangent bundle with the normal bundle by the almost complex structure.
 
 This file compares orientations along this identification. Over an ordered field, an orientation
-`o` of `L` and its image under `J` on `E ⧸ L` induce, through the exact sequence
-`0 → L → E → E ⧸ L → 0` (`Orientation.ofExact`, subspace first), an orientation of `E`. It is the
-orientation of the basis `(a₁, …, aₙ, J a₁, …, J aₙ)` for any basis `a` of `L`, which differs
-from the orientation of the interleaved basis `(a₁, J a₁, …, aₙ, J aₙ)` by the sign
-`(-1) ^ n.choose 2` of the shuffle between the two orders
-(`TauCeti.IsMaximalTotallyReal.ofExact_map_normalEquiv`). This orientation of `E` does not depend
-on `o`: reversing `o` reverses both orientations it is built from.
+$`o` of $`L` and its image under $`J` on $`E / L` induce, through the exact sequence
+$`0 \to L \to E \to E / L \to 0` ({name}`Orientation.ofExact`, subspace first), an orientation of
+$`E`. It is the orientation of the basis $`(a_1, \ldots, a_n, J a_1, \ldots, J a_n)` for any basis
+$`a` of $`L`, which differs from the orientation of the interleaved basis
+$`(a_1, J a_1, \ldots, a_n, J a_n)` by the sign
+{forward_lean (ns := TauCeti)}`(-1 : ℤ) ^ Nat.choose (n : ℕ) 2` of the shuffle between the two
+orders ({forward}`TauCeti.IsMaximalTotallyReal.ofExact_map_normalEquiv`). This orientation of $`E`
+does not depend on $`o`: reversing $`o` reverses both orientations it is built from.
 
-For a complex structure the interleaved basis induces the complex orientation of `E`, and for an
+For a complex structure the interleaved basis induces the complex orientation of $`E`, and for an
 almost complex structure tamed by a symplectic form it induces the symplectic orientation
-(`TauCeti.SymplecticForm.Tames.orientation_reindex`). So for `n = 2` the identification of a
-Lagrangian plane with its normal space by `J` reverses the orientation induced on the normal space
-by those of `L` and of `E`; this is why an embedded Lagrangian sphere in a symplectic four-manifold
-has self-intersection `-2`.
+({name (scope := "TauCeti.Geometry.Symplectic.Orientation")}`TauCeti.SymplecticForm.Tames.orientation_reindex`).
+So for $`n = 2` the identification of a Lagrangian plane with its normal space by $`J` reverses the
+orientation induced on the normal space by those of $`L` and of $`E`; this is why an embedded
+Lagrangian sphere in a symplectic four-manifold has self-intersection $`-2`.
 
 ## Main definitions
 
-* `TauCeti.IsMaximalTotallyReal.normalEquiv`: the identification `L ≃ E ⧸ L`, `v ↦ [J v]`.
+* {forward}`TauCeti.IsMaximalTotallyReal.normalEquiv`: the identification $`L \simeq E / L`,
+  $`v \mapsto [J v]`.
 
 ## Main results
 
-* `TauCeti.IsMaximalTotallyReal.normalEquiv_apply`: the identification sends `v` to the class of
-  `J v`.
-* `TauCeti.IsMaximalTotallyReal.finrank_quotient`: the normal space has the dimension of `L`.
-* `TauCeti.IsMaximalTotallyReal.ofExact_map_normalEquiv`: an orientation of `L` followed by its
-  `J`-image on the normal space induces `(-1) ^ n.choose 2` times the orientation of the
+* {forward}`TauCeti.IsMaximalTotallyReal.normalEquiv_apply`: the identification sends $`v` to the
+  class of $`J(v)`.
+* {forward}`TauCeti.IsMaximalTotallyReal.finrank_quotient`: the normal space has the dimension of
+  $`L`.
+* {forward}`TauCeti.IsMaximalTotallyReal.ofExact_map_normalEquiv`: an orientation of $`L` followed
+  by its $`J`-image on the normal space induces
+  {forward_lean (ns := TauCeti)}`(-1 : ℤ) ^ Nat.choose (n : ℕ) 2` times the orientation of the
   interleaved doubled basis.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix E (the self-intersection of a Lagrangian sphere).
 -/
 
@@ -67,19 +74,20 @@ section Ring
 variable {R E : Type*} [Ring R] [AddCommGroup E] [Module R E] {J : E →ₗ[R] E}
   {L : Submodule R E}
 
-/-- The **normal identification** of a maximal totally real submodule `L`: the linear equivalence
-`L ≃ E ⧸ L` sending `v` to the class of `J v` in the normal space
-(`TauCeti.IsMaximalTotallyReal.normalEquiv_apply`). It is defined when `J` is injective on `L`,
-for instance when `J ∘ J = -1`. It is `J`, an isomorphism of `L` onto `J L`, followed by the
-inverse of the isomorphism `E ⧸ L ≃ J L` given by the complement `J L` of `L`
-(`Submodule.quotientEquivOfIsCompl`). -/
+/-- The *normal identification* of a maximal totally real submodule {lean}`L`: the linear
+equivalence $`L \simeq E / L` sending $`v` to the class of $`J(v)` in the normal space
+({forward}`TauCeti.IsMaximalTotallyReal.normalEquiv_apply`). It is defined when {lean}`J` is
+injective on {lean}`L`, for instance when $`J \circ J = -1`. It is {lean}`J`, an isomorphism of
+{lean}`L` onto {lean}`Submodule.map J L`, followed by the inverse of the isomorphism
+$`E / L \simeq J L` given by the complement {lean}`Submodule.map J L` of {lean}`L`
+({name}`Submodule.quotientEquivOfIsCompl`). -/
 noncomputable def normalEquiv (hL : IsMaximalTotallyReal J L)
     (hJ : Function.Injective (J.domRestrict L)) : L ≃ₗ[R] E ⧸ L :=
   (LinearEquiv.ofInjective _ hJ).trans
     ((LinearEquiv.ofEq _ _ (LinearMap.range_domRestrict L J)).trans
       (Submodule.quotientEquivOfIsCompl L (L.map J) hL.isCompl).symm)
 
-/-- The normal identification sends `v` to the class of `J v`. -/
+/-- The normal identification sends {lean}`v` to the class of {lean}`J v`. -/
 @[simp]
 theorem normalEquiv_apply (hL : IsMaximalTotallyReal J L)
     (hJ : Function.Injective (J.domRestrict L)) (v : L) :
@@ -98,11 +106,12 @@ section Field
 variable {R E : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [AddCommGroup E]
   [Module R E] [FiniteDimensional R E] {J : E →ₗ[R] E} {L : Submodule R E} {n : ℕ}
 
-/-- **The normal orientation of a totally real subspace.** Let `L` be a maximal totally real
-submodule for `J`, with `J` injective on `L`, and `o` an orientation of `L`. Orient `E` by `o`
-followed by its image under the normal identification `v ↦ [J v]` on `E ⧸ L`. For every basis `a`
-of `L`, this is `(-1) ^ n.choose 2` times the orientation of the doubled basis listed in the
-interleaved order `(a₁, J a₁, …, aₙ, J aₙ)`. In particular it does not depend on `o`. -/
+/-- *The normal orientation of a totally real subspace.* Let {lean}`L` be a maximal totally real
+submodule for {lean}`J`, with {lean}`J` injective on {lean}`L`, and {lean}`o` an orientation of
+{lean}`L`. Orient {lean}`E` by {lean}`o` followed by its image under the normal identification
+$`v \mapsto [J v]` on $`E / L`. For every basis {lean}`a` of {lean}`L`, this is
+{lean}`(-1) ^ n.choose 2` times the orientation of the doubled basis listed in the interleaved order
+$`(a_1, J a_1, \ldots, a_n, J a_n)`. In particular it does not depend on {lean}`o`. -/
 theorem ofExact_map_normalEquiv (hL : IsMaximalTotallyReal J L)
     (hJ : Function.Injective (J.domRestrict L)) (o : Orientation R L (Fin n))
     (a : Basis (Fin n) R L) (hn : finrank R L = n) :

@@ -7,24 +7,27 @@ module
 
 public import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.Matrix.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegeneracy of the trace pairing
 
-This file records that the trace pairing `(f, g) ↦ trace (f * g)` on the endomorphisms of a
-finite free module over a commutative semiring is nondegenerate. This is the endomorphism
-counterpart of `Matrix.ext_iff_trace_mul_right`.
+This file records that the trace pairing $`(f, g) \mapsto \operatorname{trace}(f * g)` on the
+endomorphisms of a finite free module over a commutative semiring is nondegenerate. This is the
+endomorphism counterpart of {name}`Matrix.ext_iff_trace_mul_right`.
 
 ## Main results
 
-* `LinearMap.ext_iff_trace_mul_right`: two endomorphisms are equal exactly when their
+* {forward}`LinearMap.ext_iff_trace_mul_right`: two endomorphisms are equal exactly when their
   products with every endomorphism have equal trace.
-* `LinearMap.forall_trace_mul_eq_zero_iff`: an endomorphism is zero exactly when its products
-  with every endomorphism have zero trace.
-* `LinearMap.nondegenerate_mul_compr₂_trace`: the same statement for the trace pairing as a
+* {forward}`LinearMap.forall_trace_mul_eq_zero_iff`: an endomorphism is zero exactly when its
+  products with every endomorphism have zero trace.
+* {forward}`LinearMap.nondegenerate_mul_compr₂_trace`: the same statement for the trace pairing as a
   bilinear form.
-* `LinearMap.det_trace_mul_ne_zero`: over an integral domain, the Gram matrix of the trace pairing
-  on a basis of the endomorphisms has nonzero determinant.
+* {forward}`LinearMap.det_trace_mul_ne_zero`: over an integral domain, the Gram matrix of the trace
+  pairing on a basis of the endomorphisms has nonzero determinant.
 -/
 
 public section
@@ -51,15 +54,15 @@ theorem forall_trace_mul_eq_zero_iff {f : Module.End K V} :
     (∀ g : Module.End K V, trace K V (f * g) = 0) ↔ f = 0 := by
   simp [ext_iff_trace_mul_right (g := 0)]
 
-/-- The trace pairing `(f, g) ↦ trace (f * g)` on the endomorphisms of a finite free module is a
-nondegenerate bilinear form. -/
+/-- The trace pairing $`(f, g) \mapsto \operatorname{trace}(f * g)` on the endomorphisms of a finite
+free module is a nondegenerate bilinear form. -/
 theorem nondegenerate_mul_compr₂_trace :
     ((mul K (Module.End K V)).compr₂ (trace K V)).Nondegenerate :=
   ⟨fun _ hf => forall_trace_mul_eq_zero_iff.mp hf,
     fun f hf => forall_trace_mul_eq_zero_iff.mp fun g => trace_mul_comm K f g ▸ hf g⟩
 
-/-- Over an integral domain, the Gram matrix `(trace (bᵢ * bⱼ))` of the trace pairing on a basis
-`b` of the endomorphisms has nonzero determinant. -/
+/-- Over an integral domain, the Gram matrix {tactic}`(trace (bᵢ * bⱼ))` of the trace pairing on a
+basis {lean}`b` of the endomorphisms has nonzero determinant. -/
 theorem det_trace_mul_ne_zero {K V : Type*} [CommRing K] [IsDomain K] [AddCommGroup V]
     [Module K V] [Module.Free K V] [Module.Finite K V] {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι K (Module.End K V)) :

@@ -6,21 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Set.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about functions
 
-Two distinct dependent functions witness that their domain is nonempty (`Function.nonempty_of_ne`).
-A function that is a retract of a bijection is bijective (`Function.bijective_of_retract`). A map
-into a subtype whose values are those of an injective map is injective
-(`Function.Injective.of_val_eq`). A coordinatewise map `Pi.map f` between products of nonempty
-types is surjective, or bijective, exactly when every `f i` is (`Pi.map_surjective`,
-`Pi.map_bijective`), complementing Mathlib's `Pi.map_injective`.
+Two distinct dependent functions witness that their domain is nonempty
+({forward}`Function.nonempty_of_ne`). A function that is a retract of a bijection is bijective
+({forward}`Function.bijective_of_retract`). A map into a subtype whose values are those of an
+injective map is injective ({forward}`Function.Injective.of_val_eq`). A coordinatewise map
+{forward_lean}`Pi.map f` between products of nonempty types is surjective, or bijective, exactly
+when every $`f(i)` is ({forward}`Pi.map_surjective`, {forward}`Pi.map_bijective`), complementing
+Mathlib's {name}`Pi.map_injective`.
 
-If the range of `b` lies in the range of `a`, then `b` factors through `a` as
-`a ∘ (invFun a ∘ b) = b` (`Function.comp_invFun_comp_of_range_subset`). If moreover `a` is
-injective and `range b = range a ∩ W`, then `invFun a ∘ b` has range `a⁻¹(W)`
-(`Function.Injective.range_invFun_comp`).
+If the range of $`b` lies in the range of $`a`, then $`b` factors through $`a` as
+$`a \circ (\operatorname{invFun}(a) \circ b) = b`
+({forward}`Function.comp_invFun_comp_of_range_subset`). If moreover $`a` is injective and
+{forward_lean (ns := Function)}`Set.range b = Set.range a ∩ W`, then
+$`\operatorname{invFun}(a) \circ b` has range $`a^{-1}(W)`
+({forward}`Function.Injective.range_invFun_comp`).
 -/
 
 public section
@@ -32,9 +38,9 @@ theorem nonempty_of_ne {α : Sort*} {β : α → Sort*} {f₁ f₂ : ∀ a, β a
     Nonempty α :=
   Classical.byContradiction fun hn ↦ h (funext fun a ↦ (hn ⟨a⟩).elim)
 
-/-- A map `Φ` that is a retract of a bijection `Φ'` is bijective: if `a`, `b` embed the source
-and target of `Φ` into those of `Φ'` with retractions `c`, `d`, `Φ'` restricts to `Φ` along them
-in both directions. -/
+/-- A map {lean}`Φ` that is a retract of a bijection {lean}`Φ'` is bijective: if {lean}`a`,
+{lean}`b` embed the source and target of {lean}`Φ` into those of {lean}`Φ'` with retractions
+{lean}`c`, {lean}`d`, {lean}`Φ'` restricts to {lean}`Φ` along them in both directions. -/
 theorem bijective_of_retract {A B A' B' : Type*} {Φ : A → B} {Φ' : A' → B'} {a : A → A'}
     {c : A' → A} {b : B → B'} {d : B' → B} (hΦ' : Bijective Φ')
     (ha : ∀ z, Φ' (a z) = b (Φ z)) (hb : ∀ z, Φ (c z) = d (Φ' z)) (hc : LeftInverse c a)
@@ -44,7 +50,8 @@ theorem bijective_of_retract {A B A' B' : Type*} {Φ : A → B} {Φ' : A' → B'
       obtain ⟨z, hz⟩ := hΦ'.2 (b g)
       exact ⟨c z, by rw [hb, hz, hd]⟩⟩
 
-/-- A map `g` into a subtype is injective when its values are those of an injective map `f`. -/
+/-- A map {lean}`g` into a subtype is injective when its values are those of an injective map
+{lean}`f`. -/
 theorem Injective.of_val_eq {α β : Sort*} {p : β → Prop} {f : α → β} {g : α → Subtype p}
     (hf : Injective f) (h : ∀ a, (g a : β) = f a) : Injective g :=
   fun a b hab => hf (by rw [← h, ← h, hab])
@@ -55,12 +62,13 @@ open Set
 
 variable {A B C : Type*} [Nonempty A] {a : A → C} {b : B → C}
 
-/-- If the range of `b` lies in the range of `a`, then `b` factors through `a` as
-`a ∘ (invFun a ∘ b) = b`. -/
+/-- If the range of {lean}`b` lies in the range of {lean}`a`, then {lean}`b` factors through
+{lean}`a` as {lean}`a ∘ (invFun a ∘ b) = b`. -/
 theorem comp_invFun_comp_of_range_subset (h : range b ⊆ range a) : a ∘ (invFun a ∘ b) = b :=
   funext fun y ↦ invFun_eq (h (mem_range_self y))
 
-/-- If `a` is injective and `range b = range a ∩ W`, then `invFun a ∘ b` has range `a⁻¹(W)`. -/
+/-- If {lean}`a` is injective and {lean}`range b = range a ∩ W`, then {lean}`invFun a ∘ b` has range
+$`a^{-1}(W)`. -/
 theorem Injective.range_invFun_comp (ha : Injective a) {W : Set C} (h : range b = range a ∩ W) :
     range (invFun a ∘ b) = a ⁻¹' W := by
   have hab := comp_invFun_comp_of_range_subset (h.trans_le inter_subset_left)

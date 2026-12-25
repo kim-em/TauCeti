@@ -9,50 +9,57 @@ public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import TauCeti.LinearAlgebra.Unimodular.Polynomial
 import Mathlib.RingTheory.Localization.Algebra
 import TauCeti.RingTheory.Localization.IntegerMultiple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quillen patching and Horrocks' theorem over an integral domain
 
-Let `B` be an integral domain and `f : ι → B[X]` a vector of polynomials. Quillen's patching
-theorem says that `f` is equivalent to the vector `f(0)` of its constant terms as soon as this
-holds after localising at every maximal ideal `𝔪` of `B`, over `B_𝔪[X]`
-(`TauCeti.unimodularEquiv_C_eval_zero_of_forall_isMaximal`). Combined with Horrocks' theorem over
-a local ring (`TauCeti.unimodularEquiv_C_eval_zero_of_isLocalRing`), this gives Horrocks' theorem
-over an integral domain: a unimodular vector over `B[X]` with a monic entry is equivalent to the
-vector of its constant terms (`TauCeti.unimodularEquiv_C_eval_zero_of_monic`). This is the
-inductive step of the Quillen–Suslin theorem, and of its rigid-analytic analogue over
-Monsky–Washnitzer algebras, where a unimodular vector is first moved, by a change of coordinates
-and Weierstrass preparation, to one with polynomial entries and a monic entry.
+Let $`B` be an integral domain and $`f : \iota \to B[X]` a vector of polynomials. Quillen's patching
+theorem says that $`f` is equivalent to the vector $`f(0)` of its constant terms as soon as this
+holds after localising at every maximal ideal $`\mathfrak{m}` of $`B`, over $`B_{\mathfrak{m}}[X]`
+({forward}`TauCeti.unimodularEquiv_C_eval_zero_of_forall_isMaximal`). Combined with Horrocks'
+theorem over a local ring ({name}`TauCeti.unimodularEquiv_C_eval_zero_of_isLocalRing`), this gives
+Horrocks' theorem over an integral domain: a unimodular vector over $`B[X]` with a monic entry is
+equivalent to the vector of its constant terms
+({forward}`TauCeti.unimodularEquiv_C_eval_zero_of_monic`). This is the inductive step of the
+Quillen–Suslin theorem, and of its rigid-analytic analogue over Monsky–Washnitzer algebras, where a
+unimodular vector is first moved, by a change of coordinates and Weierstrass preparation, to one
+with polynomial entries and a monic entry.
 
 ## The patching argument
 
-Write `Y` for a second variable. The set `J` of `c ∈ B` such that `f(X)` and `f(X + cY)` are
-equivalent over `B[X][Y]` is an ideal: it contains `0`, substituting `Y ↦ bY` shows `c ∈ J ⇒
-bc ∈ J`, and substituting `X ↦ X + cY` into an equivalence `f(X) ∼ f(X + dY)` and composing with
-`f(X) ∼ f(X + cY)` gives `c + d ∈ J`.
+Write $`Y` for a second variable. The set $`J` of $`c \in B` such that $`f(X)` and $`f(X + cY)` are
+equivalent over $`B[X][Y]` is an ideal: it contains $`0`, substituting $`Y \mapsto bY` shows
+$`c \in J \Rightarrow bc \in J`, and substituting $`X \mapsto X + cY` into an equivalence
+$`f(X) \sim f(X + dY)` and composing with $`f(X) \sim f(X + cY)` gives $`c + d \in J`.
 
-For a maximal ideal `𝔪`, let `M ∈ GL(B_𝔪[X])` carry `f` to `f(0)`. Then
-`G = M(X + Y)⁻¹ M(X)` carries `f(X)` to `f(X + Y)` and `G(X, 0) = 1`. Because the entries of
-`G - 1` are divisible by `Y`, clearing denominators gives `s ∉ 𝔪` such that `G(X, sY)` and its
-inverse have entries in `B[X][Y]`; here `B[X][Y] ⊆ B_𝔪[X][Y]` because `B` is a domain. Then
-`G(X, sY)` carries `f(X)` to `f(X + sY)` over `B[X][Y]`, so `s ∈ J`. As `J` lies in no maximal
-ideal, `1 ∈ J`, and substituting `X ↦ 0, Y ↦ X` in `f(X) ∼ f(X + Y)` gives `f(0) ∼ f`.
+For a maximal ideal $`\mathfrak{m}`, let $`M \in \operatorname{GL}(B_{\mathfrak{m}}[X])` carry $`f`
+to $`f(0)`. Then $`G = M(X + Y)^{-1} M(X)` carries $`f(X)` to $`f(X + Y)` and $`G(X, 0) = 1`.
+Because the entries of $`G - 1` are divisible by $`Y`, clearing denominators gives
+$`s \notin \mathfrak{m}` such that $`G(X, sY)` and its inverse have entries in $`B[X][Y]`; here
+$`B[X][Y] \subseteq B_{\mathfrak{m}}[X][Y]` because $`B` is a domain. Then $`G(X, sY)` carries
+$`f(X)` to $`f(X + sY)` over $`B[X][Y]`, so $`s \in J`. As $`J` lies in no maximal ideal,
+$`1 \in J`, and substituting $`X \mapsto 0, Y \mapsto X` in $`f(X) \sim f(X + Y)` gives
+$`f(0) \sim f`.
 
 Quillen's patching theorem holds over every commutative ring; the formalization here uses that
 the localisation maps of a domain are injective, as in Lang's proof.
 
 ## Main results
 
-* `TauCeti.unimodularEquiv_C_eval_zero_of_forall_isMaximal`: Quillen patching over an integral
+* {forward}`TauCeti.unimodularEquiv_C_eval_zero_of_forall_isMaximal`: Quillen patching over an
+  integral domain.
+* {forward}`TauCeti.unimodularEquiv_C_eval_zero_of_isUnit_leadingCoeff`,
+  {forward}`TauCeti.unimodularEquiv_C_eval_zero_of_monic`: Horrocks' theorem over an integral
   domain.
-* `TauCeti.unimodularEquiv_C_eval_zero_of_isUnit_leadingCoeff`,
-  `TauCeti.unimodularEquiv_C_eval_zero_of_monic`: Horrocks' theorem over an integral domain.
 
 ## References
 
-* S. Lang, *Algebra*, 3rd ed., GTM 211, Springer, 2002, Chapter XXI, §3, Theorem 3.4.
-* D. Quillen, *Projective modules over polynomial rings*, Invent. Math. 36 (1976), 167–171.
-* T. Y. Lam, *Serre's Problem on Projective Modules*, Springer, 2006, Chapter VI, §1.
+* S. Lang, _Algebra_, 3rd ed., GTM 211, Springer, 2002, Chapter XXI, §3, Theorem 3.4.
+* D. Quillen, _Projective modules over polynomial rings_, Invent. Math. 36 (1976), 167–171.
+* T. Y. Lam, _Serre's Problem on Projective Modules_, Springer, 2006, Chapter VI, §1.
 -/
 
 public section
@@ -68,22 +75,22 @@ variable {R S ι : Type*} [CommRing R] [CommRing S] [Fintype ι] [DecidableEq ι
 
 /-! ### Substitutions in two variables
 
-We write `R[X][X]` for the polynomials in two variables, with outer variable `Y = X` and inner
-variable `C X`. -/
+We write $`R[X][X]` for the polynomials in two variables, with outer variable $`Y = X` and inner
+variable {lean}`(C X : R[X][X])`. -/
 
-/-- The substitution `p(X) ↦ p(X + cY)`, from `R[X]` to `R[X][Y]`. -/
+/-- The substitution $`p(X) \mapsto p(X + cY)`, from $`R[X]` to $`R[X][Y]`. -/
 private def shift (c : R) : R[X] →+* R[X][X] :=
   eval₂RingHom (C.comp C) (C X + C (C c) * X)
 
-/-- The substitution `p(X, Y) ↦ p(X, cY)` on `R[X][Y]`. -/
+/-- The substitution $`p(X, Y) \mapsto p(X, cY)` on $`R[X][Y]`. -/
 private def scale (c : R) : R[X][X] →+* R[X][X] :=
   eval₂RingHom C (C (C c) * X)
 
-/-- The substitution `p(X, Y) ↦ p(X + cY, Y)` on `R[X][Y]`. -/
+/-- The substitution $`p(X, Y) \mapsto p(X + cY, Y)` on $`R[X][Y]`. -/
 private def shiftY (c : R) : R[X][X] →+* R[X][X] :=
   eval₂RingHom (shift c) X
 
-/-- The substitution `p(X, Y) ↦ p(0, X)`, from `R[X][Y]` to `R[X]`. -/
+/-- The substitution $`p(X, Y) \mapsto p(0, X)`, from $`R[X][Y]` to $`R[X]`. -/
 private def diag : R[X][X] →+* R[X] :=
   eval₂RingHom (C.comp (evalRingHom 0)) X
 
@@ -156,7 +163,7 @@ private theorem map_map_scale (φ : R →+* S) (c : R) (p : R[X][X]) :
 
 /-! ### The patching ideal -/
 
-/-- The ideal of `c` such that `f(X)` and `f(X + cY)` are equivalent over `R[X][Y]`. -/
+/-- The ideal of $`c` such that $`f(X)` and $`f(X + cY)` are equivalent over $`R[X][Y]`. -/
 private def patchingIdeal (f : ι → R[X]) : Ideal R where
   carrier := {c | UnimodularEquiv (fun k ↦ C (f k)) (fun k ↦ shift c (f k))}
   zero_mem' := by
@@ -186,9 +193,10 @@ section Localization
 variable {M : Submonoid R} [Algebra R S] [IsLocalization M S]
 
 attribute [local instance] Polynomial.algebra in
-/-- A finite family of polynomials in two variables over a localisation `S` of `R` becomes a
-family of polynomials over `R` after multiplication by a single element of `M`: clear the
-denominators over the localisation `S[X]` of `R[X]` (`Polynomial.isLocalization`). -/
+/-- A finite family of polynomials in two variables over a localisation {lean}`S` of {lean}`R`
+becomes a family of polynomials over {lean}`R` after multiplication by a single element of
+{lean}`M`: clear the denominators over the localisation $`S[X]` of $`R[X]`
+({name}`Polynomial.isLocalization`). -/
 private theorem exists_map_map_eq_mul {κ : Type*} [Finite κ] (q : κ → S[X][X]) :
     ∃ s ∈ M, ∀ k, ∃ q' : R[X][X],
       q'.map (mapRingHom (algebraMap R S)) = C (C (algebraMap R S s)) * q k := by
@@ -200,8 +208,8 @@ private theorem exists_map_map_eq_mul {κ : Type*} [Finite κ] (q : κ → S[X][
   rw [← Polynomial.algebraMap_def, hq', ← algebraMap_smul S[X] (C s), smul_eq_C_mul]
   simp
 
-/-- If the constant terms in `Y` of the entries of a matrix over `S[X][Y]` come from `R[X]`,
-then for some `s ∈ M` and every `u` the matrix `A(X, suY)` comes from `R[X][Y]`. -/
+/-- If the constant terms in $`Y` of the entries of a matrix over $`S[X][Y]` come from $`R[X]`,
+then for some $`s \in M` and every $`u` the matrix $`A(X, suY)` comes from $`R[X][Y]`. -/
 private theorem exists_mapMatrix_eq_scale (A : Matrix ι ι S[X][X])
     (hA : ∀ i j, (A i j).coeff 0 ∈ Set.range (Polynomial.map (algebraMap R S))) :
     ∃ s ∈ M, ∀ u : R, ∃ A' : Matrix ι ι R[X][X],
@@ -220,8 +228,9 @@ private theorem exists_mapMatrix_eq_scale (A : Matrix ι ι S[X][X])
     scale_X, scale_C, ha]
   ring
 
-/-- An invertible matrix `G` over `S[X][Y]` with `G(X, 0) = 1` has, for some `s ∈ M`, the
-matrix `G(X, sY)` coming from an invertible matrix over `R[X][Y]`, provided `R → S` is injective.
+/-- An invertible matrix {lean}`G` over $`S[X][Y]` with $`G(X, 0) = 1` has, for some $`s \in M`, the
+matrix $`G(X, sY)` coming from an invertible matrix over $`R[X][Y]`, provided $`R \to S` is
+injective.
 -/
 private theorem exists_map_eq_scale (hinj : Function.Injective (algebraMap R S))
     (G : GL ι S[X][X]) (hG : Matrix.GeneralLinearGroup.map (evalRingHom 0) G = 1) :
@@ -258,8 +267,8 @@ private theorem exists_map_eq_scale (hinj : Function.Injective (algebraMap R S))
 
 end Localization
 
-/-- If `N` carries `g` to the vector `g(0)` of its constant terms over `S[X]`, then
-`G = N(X + Y)⁻¹ N(X)` carries `g(X)` to `g(X + Y)` over `S[X][Y]`, and `G(X, 0) = 1`. -/
+/-- If $`N` carries {lean}`g` to the vector $`g(0)` of its constant terms over $`S[X]`, then
+$`G = N(X + Y)^{-1} N(X)` carries $`g(X)` to $`g(X + Y)` over $`S[X][Y]`, and $`G(X, 0) = 1`. -/
 private theorem exists_mulVec_eq_shift_one {g : ι → S[X]}
     (hg : UnimodularEquiv g (fun k ↦ C ((g k).eval 0))) :
     ∃ G : GL ι S[X][X], (G : Matrix ι ι S[X][X]) *ᵥ (fun k ↦ C (g k)) = (fun k ↦ shift 1 (g k)) ∧
@@ -284,8 +293,9 @@ private theorem exists_mulVec_eq_shift_one {g : ι → S[X]}
     simp only [map_mul, ← MonoidHom.comp_apply, ← Matrix.GeneralLinearGroup.map_comp, h₁, h₂,
       Matrix.GeneralLinearGroup.map_id, MonoidHom.id_apply, inv_mul_cancel]
 
-/-- The local step of the patching argument: if `f` is equivalent to `f(0)` over `S[X]` for a
-localisation `S` of `R` at `M` with `R → S` injective, then the patching ideal of `f` meets `M`.
+/-- The local step of the patching argument: if {lean}`f` is equivalent to $`f(0)` over $`S[X]` for
+a localisation {lean}`S` of {lean}`R` at {lean}`M` with $`R \to S` injective, then the patching
+ideal of {lean}`f` meets {lean}`M`.
 -/
 private theorem exists_mem_patchingIdeal {M : Submonoid R} [Algebra R S] [IsLocalization M S]
     (hinj : Function.Injective (algebraMap R S)) {f : ι → R[X]}
@@ -312,9 +322,9 @@ private theorem exists_mem_patchingIdeal {M : Submonoid R} [Algebra R S] [IsLoca
 
 /-! ### Quillen patching and Horrocks' theorem -/
 
-/-- **Quillen patching** over an integral domain: a vector of polynomials `f : ι → R[X]` is
-equivalent to the vector `f(0)` of its constant terms as soon as this holds over `R_𝔪[X]` for
-every maximal ideal `𝔪` of `R`. -/
+/-- *Quillen patching* over an integral domain: a vector of polynomials $`f : \iota \to R[X]` is
+equivalent to the vector $`f(0)` of its constant terms as soon as this holds over
+$`R_{\mathfrak{m}}[X]` for every maximal ideal $`\mathfrak{m}` of {lean}`R`. -/
 theorem unimodularEquiv_C_eval_zero_of_forall_isMaximal [IsDomain R] {f : ι → R[X]}
     (h : ∀ (𝔪 : Ideal R) [𝔪.IsMaximal],
       UnimodularEquiv (fun k ↦ (f k).map (algebraMap R (Localization.AtPrime 𝔪)))
@@ -333,9 +343,9 @@ theorem unimodularEquiv_C_eval_zero_of_forall_isMaximal [IsDomain R] {f : ι →
   simp only [Function.comp_def, diag_C, diag_shift_one] at h
   exact h.symm
 
-/-- **Horrocks' theorem** over an integral domain `R`: a unimodular vector of polynomials
-`f : ι → R[X]` one of whose entries has a unit leading coefficient is equivalent to the vector
-`f(0)` of its constant terms. -/
+/-- *Horrocks' theorem* over an integral domain {lean}`R`: a unimodular vector of polynomials
+$`f : \iota \to R[X]` one of whose entries has a unit leading coefficient is equivalent to the
+vector $`f(0)` of its constant terms. -/
 theorem unimodularEquiv_C_eval_zero_of_isUnit_leadingCoeff [IsDomain R] {f : ι → R[X]}
     (hf : IsUnimodular R[X] f) {i : ι} (hi : IsUnit (f i).leadingCoeff) :
     UnimodularEquiv f (fun k ↦ C ((f k).eval 0)) := by
@@ -347,9 +357,9 @@ theorem unimodularEquiv_C_eval_zero_of_isUnit_leadingCoeff [IsDomain R] {f : ι 
     (hf.ringHom_comp (mapRingHom (algebraMap R (Localization.AtPrime 𝔪)))) (i := i)
     (hlc ▸ hi.map _)
 
-/-- **Horrocks' theorem** over an integral domain `R`, monic form: a unimodular vector of
-polynomials `f : ι → R[X]` with a monic entry is equivalent to the vector `f(0)` of its constant
-terms. -/
+/-- *Horrocks' theorem* over an integral domain {lean}`R`, monic form: a unimodular vector of
+polynomials $`f : \iota \to R[X]` with a monic entry is equivalent to the vector $`f(0)` of its
+constant terms. -/
 theorem unimodularEquiv_C_eval_zero_of_monic [IsDomain R] {f : ι → R[X]}
     (hf : IsUnimodular R[X] f) {i : ι} (hi : (f i).Monic) :
     UnimodularEquiv f (fun k ↦ C ((f k).eval 0)) :=

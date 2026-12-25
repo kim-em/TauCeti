@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.WeightedCycle.Basic
 public import TauCeti.LinearAlgebra.FixedSubmodule
 
+set_option doc.verso true
+
 /-!
 # Changing the initial vertex of a weighted cycle
 
@@ -62,7 +64,7 @@ def fixedRotateEquiv (a : Fin (n + 1) → A) (k : Fin (n + 1)) :
   (LinearEquiv.funCongrLeft A M (Equiv.addRight k)).fixedSubmoduleCongr
     (funCongrLeft_comp_linearMap a k)
 
-/-- The new coordinate at `i` is the old coordinate at `i + k`. -/
+/-- The new coordinate at {lean}`i` is the old coordinate at $`i + k`. -/
 @[simp]
 theorem fixedRotateEquiv_apply (a : Fin (n + 1) → A) (k : Fin (n + 1))
     (v : (linearMap a (M := M)).fixedSubmodule) (i : Fin (n + 1)) :

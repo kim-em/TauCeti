@@ -9,54 +9,71 @@ public import TauCeti.Data.Fin.Tuple.Duplicate
 public import TauCeti.LinearAlgebra.Graded.Insertion
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Filtration
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Primitives
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Collapsing a block of a tensor word to a single letter
 
-For an `R`-module `M`, `TauCeti.ReducedTensorWords.splice x a b p d e` is the tensor word obtained
-from the block `x a ⋯ x (a + b - 1)` by deleting its `d` letters at relative offset `p` and putting
-the single letter `e` in their place.  It is the shape of every summand of a coderivation of the
-reduced tensor coalgebra, whose Taylor expansion replaces one block of letters by the value of a
-single operation on that block.
+For an $`R`-module $`M`, {forward}`TauCeti.ReducedTensorWords.splice` applied to $`x`, $`a`, $`b`,
+$`p`, $`d`, $`e` is the tensor word obtained from the block $`x a \cdots x (a + b - 1)` by deleting
+its $`d` letters at relative offset $`p` and putting the single letter $`e` in their place. It is
+the shape of every summand of a coderivation of the reduced tensor coalgebra, whose Taylor expansion
+replaces one block of letters by the value of a single operation on that block.
 
-The main computation here is `TauCeti.ReducedTensorWords.deconcatenation_splice`: a cut of a spliced
-word falls either weakly to the left of the new letter, leaving a plain block on the left and a
-spliced word on the right, or strictly to its right, leaving a spliced word on the left and a plain
-block on the right.  No cut splits the new letter, a letter having no internal position.  Written
-this way both halves are again of the two shapes `subword` and `splice`, which is what makes the
-coderivation identity an equality of two sums over the same pairs of a cut position and a collapsed
-block.
+The main computation here is {forward}`TauCeti.ReducedTensorWords.deconcatenation_splice`: a cut of
+a spliced word falls either weakly to the left of the new letter, leaving a plain block on the left
+and a spliced word on the right, or strictly to its right, leaving a spliced word on the left and a
+plain block on the right. No cut splits the new letter, a letter having no internal position.
+Written this way both halves are again of the two shapes
+{forward_lean (ns := TauCeti.ReducedTensorWords)}`subword` and
+{forward (full := TauCeti.ReducedTensorWords.splice)}`splice`, which is what makes the coderivation
+identity an equality of two sums over the same pairs of a cut position and a collapsed block.
 
 ## Main definitions
 
-* `TauCeti.ReducedTensorWords.splice`: a block of a tensor word with one of its subblocks collapsed
-  to a single letter.
+* {forward}`TauCeti.ReducedTensorWords.splice`: a block of a tensor word with one of its subblocks
+  collapsed to a single letter.
 
 ## Main results
 
-* `TauCeti.ReducedTensorWords.splice_congr`: a spliced word depends only on the letters spliced.
-* `TauCeti.ReducedTensorWords.splice_smul` and `TauCeti.ReducedTensorWords.splice_add`: a spliced
-  word is linear in the letter spliced in.
-* `TauCeti.ReducedTensorWords.exists_splice_eq_of_tprod`: a letter outside the collapsed block
-  survives in the spliced word.
-* `TauCeti.ReducedTensorWords.splice_two_succ_eq_splice_two_pred`: deleting an interior letter by
-  collapsing it with either neighbour gives the same word.
-* `TauCeti.ReducedTensorWords.map_splice`: mapping a spliced word maps each of its letters.
-* `TauCeti.ReducedTensorWords.splice_two_eq_of_tprod` and
-  `TauCeti.ReducedTensorWords.splice_two_eq_of_tprod_insertNth`: collapsing two consecutive
+* {forward}`TauCeti.ReducedTensorWords.splice_congr`: a spliced word depends only on the letters
+  spliced.
+* {forward}`TauCeti.ReducedTensorWords.splice_smul` and
+  {forward}`TauCeti.ReducedTensorWords.splice_add`: a spliced word is linear in the letter spliced
+  in.
+* {forward}`TauCeti.ReducedTensorWords.exists_splice_eq_of_tprod`: a letter outside the collapsed
+  block survives in the spliced word.
+* {forward}`TauCeti.ReducedTensorWords.splice_two_succ_eq_splice_two_pred`: deleting an interior
+  letter by collapsing it with either neighbour gives the same word.
+* {forward}`TauCeti.ReducedTensorWords.map_splice`: mapping a spliced word maps each of its letters.
+* {forward}`TauCeti.ReducedTensorWords.splice_two_eq_of_tprod` and
+  {forward}`TauCeti.ReducedTensorWords.splice_two_eq_of_tprod_insertNth`: collapsing two consecutive
   letters of a word.
-* `TauCeti.ReducedTensorWords.deconcatenation_splice`: reduced deconcatenation of a spliced word.
-* `TauCeti.ReducedTensorWords.prepend_splice`: prepending the first letter of a tuple commutes with
-  splicing a block of the rest.
-* `TauCeti.ReducedTensorWords.splice_mem_filtration`: a block of `b` letters with `d` of them
-  collapsed to one letter has length at most `b + 1 - d`.
-* The `subword_*_duplicateAt_*` / `splice_two_duplicateAt_*` family: subword and binary-splice
-  identities for tuples with a duplicated adjacent entry (`TauCeti.duplicateAt`).
+* {forward}`TauCeti.ReducedTensorWords.deconcatenation_splice`: reduced deconcatenation of a spliced
+  word.
+* {forward}`TauCeti.ReducedTensorWords.prepend_splice`: prepending the first letter of a tuple
+  commutes with splicing a block of the rest.
+* {forward}`TauCeti.ReducedTensorWords.splice_mem_filtration`: a block of $`b` letters with $`d` of
+  them collapsed to one letter has length at most $`b + 1 - d`.
+* Subword and binary-splice identities for tuples with a duplicated adjacent entry
+  ({name}`TauCeti.duplicateAt`): the subword lemmas
+  {forward}`TauCeti.ReducedTensorWords.subword_init_duplicateAt_castSucc`,
+  {forward}`TauCeti.ReducedTensorWords.subword_init_duplicateAt_last`,
+  {forward}`TauCeti.ReducedTensorWords.subword_tail_duplicateAt_zero`,
+  {forward}`TauCeti.ReducedTensorWords.subword_tail_duplicateAt_of_pos`,
+  {forward}`TauCeti.ReducedTensorWords.subword_two_duplicateAt_ge`, and the splice lemmas
+  {forward}`TauCeti.ReducedTensorWords.splice_two_duplicateAt_of_lt`,
+  {forward}`TauCeti.ReducedTensorWords.splice_two_duplicateAt_self`,
+  {forward}`TauCeti.ReducedTensorWords.splice_two_duplicateAt_pred`,
+  {forward}`TauCeti.ReducedTensorWords.splice_two_duplicateAt_succ`,
+  {forward}`TauCeti.ReducedTensorWords.splice_two_duplicateAt_after`.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 3.6.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 3.6.
 -/
 
 public section
@@ -71,11 +88,12 @@ namespace ReducedTensorWords
 
 variable (R : Type uR) {M : Type uM} [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- The block `x a ⊗ ⋯ ⊗ x (a + b - 1)` with its `d` letters at relative offset `p` replaced by the
-single letter `e`, a tensor word of length `b + 1 - d`.
+/-- The block $`x a \otimes \cdots \otimes x (a + b - 1)` with its {lean}`d` letters at relative
+offset {lean}`p` replaced by the single letter {lean}`e`, a tensor word of length $`b + 1 - d`.
 
 It is zero unless the collapsed block is nonempty and fits inside the block being spliced, which
-fits inside `x`; the intended range of the definition is `0 < d`, `p + d ≤ b` and `a + b ≤ n`. -/
+fits inside {lean}`x`; the intended range of the definition is $`0 < d`, $`p + d \le b` and
+$`a + b \le n`. -/
 noncomputable def splice {n : ℕ} (x : Fin n → M) (a b p d : ℕ) (e : M) :
     ReducedTensorWords R M :=
   if h : 0 < d ∧ p + d ≤ b ∧ a + b ≤ n then
@@ -112,8 +130,9 @@ theorem splice_eq_of_tprod_replaceBlock (x : ℕ → M) {n p d : ℕ} (hd : 0 < 
   · simp [h]
   · simp [h, show ¬ (j : ℕ) < p by omega, show (j : ℕ) ≠ p by omega]
 
-/-- A spliced word of a natural-indexed string of length `p + d + t`, collapsing the block of
-length `d` at `p`, is the word of length `p + 1 + t` of the string with the block replaced. -/
+/-- A spliced word of a natural-indexed string of length $`p + d + t`, collapsing the block of
+length {lean}`d` at {lean}`p`, is the word of length $`p + 1 + t` of the string with the block
+replaced. -/
 theorem splice_eq_of_tprod_replaceBlock_add (x : ℕ → M) {p d t : ℕ} (hd : 0 < d) (e : M) :
     splice R (fun i : Fin (p + d + t) ↦ x i) 0 (p + d + t) p d e =
       of R M ⟨p + 1 + t, by omega⟩
@@ -127,16 +146,16 @@ theorem splice_zero_length {n : ℕ} (x : Fin n → M) (a b p : ℕ) (e : M) :
     splice R x a b p 0 e = 0 := by
   rw [splice, dite_eq_right (by omega)]
 
-/-- A collapsed subblock running past the end of the spliced block is zero: the length `b` of that
-block is smaller than the end `p + d` of the subblock. -/
+/-- A collapsed subblock running past the end of the spliced block is zero: the length {lean}`b` of
+that block is smaller than the end $`p + d` of the subblock. -/
 @[simp]
 theorem splice_eq_zero_of_block_lt_add {n : ℕ} (x : Fin n → M) {a b p d : ℕ} (e : M)
     (hpd : b < p + d) :
     splice R x a b p d e = 0 := by
   rw [splice, dite_eq_right (by omega)]
 
-/-- A spliced block running past the end of the tuple is zero: the length `n` of the tuple is
-smaller than the end `a + b` of the block. -/
+/-- A spliced block running past the end of the tuple is zero: the length {lean}`n` of the tuple is
+smaller than the end $`a + b` of the block. -/
 @[simp]
 theorem splice_eq_zero_of_length_lt_add {n : ℕ} (x : Fin n → M) {a b p d : ℕ} (e : M)
     (hab : n < a + b) :
@@ -255,8 +274,8 @@ theorem splice_collapse_init_eq {n : ℕ} (hn : 0 < n) (x : Fin (n + 1) → M) (
     | ⟨1, _⟩ => exact congrArg x (Fin.ext (by simp))
     | ⟨k + 2, hk⟩ => exact absurd hk (by omega)
 
-/-- Collapsing the two letters at positions `p` and `p + 1` to the second deletes position `p`;
-for `p = 0` this leaves the last `n` letters. -/
+/-- Collapsing the two letters at positions {lean}`p` and $`p + 1` to the second deletes position
+{lean}`p`; for $`p = 0` this leaves the last {lean}`n` letters. -/
 theorem splice_two_succ_eq_subword {n p : ℕ} (hn : 0 < n) (hp : p = 0)
     (x : Fin (n + 1) → M) :
     splice R x 0 (n + 1) p 2 (x ⟨p + 1, by omega⟩) = subword R x 1 n := by
@@ -267,8 +286,8 @@ theorem splice_two_succ_eq_subword {n p : ℕ} (hn : 0 < n) (hp : p = 0)
   simp only [not_lt_zero, dite_false, Fin.val_cast]
   split_ifs <;> exact congrArg x (Fin.ext (by simp; omega))
 
-/-- Collapsing the two letters at positions `p` and `p + 1` to the first deletes position `p + 1`;
-for `p + 1 = n` this leaves the first `n` letters. -/
+/-- Collapsing the two letters at positions {lean}`p` and $`p + 1` to the first deletes position
+$`p + 1`; for $`p + 1 = n` this leaves the first {lean}`n` letters. -/
 theorem splice_two_pred_eq_subword {n p : ℕ} (hp : p + 1 = n)
     (x : Fin (n + 1) → M) :
     splice R x 0 (n + 1) p 2 (x ⟨p, by omega⟩) = subword R x 0 n := by
@@ -282,8 +301,8 @@ theorem splice_two_pred_eq_subword {n p : ℕ} (hp : p + 1 = n)
     | exact congrArg x rfl
     | exact congrArg x (Fin.ext (by dsimp only; omega))
 
-/-- Deleting the letter at an interior position `p` by collapsing it with its right neighbour or
-with its left neighbour gives the same word. -/
+/-- Deleting the letter at an interior position {lean}`p` by collapsing it with its right neighbour
+or with its left neighbour gives the same word. -/
 theorem splice_two_succ_eq_splice_two_pred {n p : ℕ} (hp₀ : 0 < p) (hpn : p < n)
     (x : Fin (n + 1) → M) :
     splice R x 0 (n + 1) p 2 (x ⟨p + 1, by omega⟩) =
@@ -297,8 +316,9 @@ theorem splice_two_succ_eq_splice_two_pred {n p : ℕ} (hp₀ : 0 < p) (hpn : p 
     | exact congrArg x rfl
     | exact congrArg x (Fin.ext (by dsimp only; omega))
 
-/-- Collapsing a fitting two-letter block at position `p` of a tuple of length `n + 1` gives the
-`n`-letter pure tensor word with `v` at slot `p` and the remaining letters shifted down by one. -/
+/-- Collapsing a fitting two-letter block at position {lean}`p` of a tuple of length $`n + 1` gives
+the {lean}`n`-letter pure tensor word with {lean}`v` at slot {lean}`p` and the remaining letters
+shifted down by one. -/
 theorem splice_two_eq_of_tprod {n p : ℕ} (hp : p + 2 ≤ n + 1) (w : Fin (n + 1) → M) (v : M) :
     splice R w 0 (n + 1) p 2 v =
       of R M ⟨n, by omega⟩ (PiTensorProduct.tprod R fun k : Fin n ↦
@@ -310,8 +330,9 @@ theorem splice_two_eq_of_tprod {n p : ℕ} (hp : p + 2 ≤ n + 1) (w : Fin (n + 
   simp only [Fin.val_cast, zero_add]
   split_ifs <;> rfl
 
-/-- Collapsing the two letters at positions `p` and `p + 1` of a word of length `n + 2` into `e`
-gives the pure tensor of the remaining `n` letters with `e` inserted at position `p`. -/
+/-- Collapsing the two letters at positions {lean}`p` and $`p + 1` of a word of length $`n + 2` into
+{lean}`e` gives the pure tensor of the remaining {lean}`n` letters with {lean}`e` inserted at
+position {lean}`p`. -/
 theorem splice_two_eq_of_tprod_insertNth {n : ℕ} (x : Fin (n + 2) → M) (p : Fin (n + 1)) (e : M) :
     splice R x 0 (n + 2) p 2 e =
       of R M ⟨n + 1, by omega⟩ (PiTensorProduct.tprod R
@@ -558,7 +579,7 @@ theorem prepend_splice {n : ℕ} (y : Fin (n + 1) → M) (p d : ℕ) (e : M) :
   · rw [splice_eq_zero_of_not_fits R _ e h, map_zero,
       splice_eq_zero_of_not_fits R y e (by omega)]
 
-/-- Off the triangle `c + p < n`, every right-half term of the co-Leibniz rule vanishes: an empty
+/-- Off the triangle $`c + p < n`, every right-half term of the co-Leibniz rule vanishes: an empty
 collapse is zero outright, and an overrunning collapse vanishes because the cut half is shorter
 than the end of the collapsed block. -/
 theorem sum_tmul_splice_eq_zero {N : Type*} [AddCommMonoid N] [Module R N]
@@ -592,8 +613,8 @@ theorem letter_splice_self {n : ℕ} (x : Fin n → M) {a b : ℕ} (e : M) (hb :
 
 /-! ### Tensor-length bounds -/
 
-/-- A block of `b` letters with a subblock of `d` letters collapsed to one letter has length at most
-`b + 1 - d`. -/
+/-- A block of {lean}`b` letters with a subblock of {lean}`d` letters collapsed to one letter has
+length at most $`b + 1 - d`. -/
 theorem splice_mem_filtration {n : ℕ} (x : Fin n → M) (a b p d : ℕ) (e : M) :
     splice R x a b p d e ∈ filtration R M (b + 1 - d) := by
   by_cases h : 0 < d ∧ p + d ≤ b ∧ a + b ≤ n
@@ -602,9 +623,10 @@ theorem splice_mem_filtration {n : ℕ} (x : Fin n → M) (a b p d : ℕ) (e : M
   · rw [splice_eq_zero R x e h]
     exact zero_mem _
 
-/-- A summand of a Taylor expansion of a word of length at most `n + j`, by a map `F` vanishing on
-the words of length at most `j`, has length at most `n`: either its collapsed block has at most `j`
-letters and `F` kills it, or it collapses more than `j` letters to one. -/
+/-- A summand of a Taylor expansion of a word of length at most $`n + j`, by a map {lean}`F`
+vanishing on the words of length at most {lean}`j`, has length at most {lean}`n`: either its
+collapsed block has at most {lean}`j` letters and {lean}`F` kills it, or it collapses more than
+{lean}`j` letters to one. -/
 theorem splice_apply_subword_mem_filtration (F : ReducedTensorWords R M →ₗ[R] M) {j n : ℕ}
     (hF : ∀ z ∈ filtration R M j, F z = 0) {m : ℕ} (y : Fin m → M) {b : ℕ} (hb : b ≤ n + j)
     {l : ℕ} (x : Fin l → M) (a c p d : ℕ) :
@@ -616,8 +638,8 @@ theorem splice_apply_subword_mem_filtration (F : ReducedTensorWords R M →ₗ[R
 
 /-! ### Subword and splice identities for duplicated entries -/
 
-/-- The initial `(n + 1)`-letter subword of `duplicateAt e j.castSucc w` duplicates `e` at slot `j`
-of the initial `n`-letter prefix of `w`. -/
+/-- The initial $`(n + 1)`-letter subword of {lean}`duplicateAt e j.castSucc w` duplicates {lean}`e`
+at slot {lean}`j` of the initial {lean}`n`-letter prefix of {lean}`w`. -/
 theorem subword_init_duplicateAt_castSucc (e : M) {n : ℕ} (j : Fin n) (w : Fin (n + 1) → M) :
     subword R (duplicateAt e j.castSucc w) 0 (n + 1) =
       of R M ⟨n + 1, n.succ_pos⟩
@@ -626,8 +648,8 @@ theorem subword_init_duplicateAt_castSucc (e : M) {n : ℕ} (j : Fin n) (w : Fin
   refine of_tprod_congr R M _ rfl fun k ↦ ?_
   simp only [Fin.val_cast, zero_add, duplicateAt_apply, Fin.val_castSucc]; split_ifs <;> rfl
 
-/-- When `w (Fin.last n) = e`, the initial `(n + 1)`-letter subword of
-`duplicateAt e (Fin.last n) w` is `w`. -/
+/-- When {lean}`w (Fin.last n) = e`, the initial $`(n + 1)`-letter subword of
+{lean}`duplicateAt e (Fin.last n) w` is {lean}`w`. -/
 theorem subword_init_duplicateAt_last {e : M} {n : ℕ} {w : Fin (n + 1) → M}
     (hw : w (Fin.last n) = e) : subword R (duplicateAt e (Fin.last n) w) 0 (n + 1) =
       of R M ⟨n + 1, n.succ_pos⟩ (PiTensorProduct.tprod R w) := by
@@ -638,7 +660,8 @@ theorem subword_init_duplicateAt_last {e : M} {n : ℕ} {w : Fin (n + 1) → M}
   split_ifs <;> try dsimp only at *
   all_goals first | omega | (rw [← hw]; exact congrArg w (Fin.ext (by dsimp [Fin.last]; omega)))
 
-/-- When `j = 0` and `w 0 = e`, the tail `(n + 1)`-letter subword of `duplicateAt e j w` is `w`. -/
+/-- When $`j = 0` and {lean}`w 0 = e`, the tail $`(n + 1)`-letter subword of
+{lean}`duplicateAt e j w` is {lean}`w`. -/
 theorem subword_tail_duplicateAt_zero {e : M} {n : ℕ} {j : Fin (n + 1)} (hj : j.val = 0)
     {w : Fin (n + 1) → M} (hw : w 0 = e) : subword R (duplicateAt e j w) 1 (n + 1) =
       of R M ⟨n + 1, n.succ_pos⟩ (PiTensorProduct.tprod R w) := by
@@ -650,7 +673,8 @@ theorem subword_tail_duplicateAt_zero {e : M} {n : ℕ} {j : Fin (n + 1)} (hj : 
   · rw [← hw]; exact congrArg w (Fin.ext (by simp only [Fin.val_zero]; omega))
   · exact congrArg w (Fin.ext (by dsimp only; omega))
 
-/-- When `1 ≤ j`, the tail `(n + 1)`-letter subword of `duplicateAt e j w` has `e` at `j - 1`. -/
+/-- When $`1 \le j`, the tail $`(n + 1)`-letter subword of {lean}`duplicateAt e j w` has {lean}`e`
+at $`j - 1`. -/
 theorem subword_tail_duplicateAt_of_pos (e : M) {n : ℕ} {j : Fin (n + 1)} (hj : 1 ≤ j.val)
     (w : Fin (n + 1) → M) : ∃ u : Fin (n + 1) → M, u ⟨j.val - 1, by omega⟩ = e ∧
       subword R (duplicateAt e j w) 1 (n + 1) =
@@ -660,7 +684,8 @@ theorem subword_tail_duplicateAt_of_pos (e : M) {n : ℕ} {j : Fin (n + 1)} (hj 
   simp only [duplicateAt_apply]
   split_ifs <;> first | rfl | omega
 
-/-- Collapsing a 2-letter block strictly before `j` in `duplicateAt e j w` has `e` at `j - 1`. -/
+/-- Collapsing a 2-letter block strictly before {lean}`j` in {lean}`duplicateAt e j w` has {lean}`e`
+at $`j - 1`. -/
 theorem splice_two_duplicateAt_of_lt (e : M) {n : ℕ} {j : Fin (n + 1)} {p : ℕ}
     (hp : p + 2 ≤ j.val) (w : Fin (n + 1) → M) (v : M) :
     ∃ u : Fin (n + 1) → M, u ⟨j.val - 1, by omega⟩ = e ∧
@@ -670,7 +695,8 @@ theorem splice_two_duplicateAt_of_lt (e : M) {n : ℕ} {j : Fin (n + 1)} {p : �
   simp only [duplicateAt_apply]
   split_ifs <;> first | rfl | omega
 
-/-- Collapsing `[e, e]` at slot `j` to `e` in `duplicateAt e j w` recovers `w` when `w j = e`. -/
+/-- Collapsing $`[e, e]` at slot {lean}`j` to {lean}`e` in {lean}`duplicateAt e j w` recovers
+{lean}`w` when {lean}`w j = e`. -/
 theorem splice_two_duplicateAt_self {e : M} {n : ℕ} {j : Fin (n + 1)} {w : Fin (n + 1) → M}
     (hw : w j = e) : splice R (duplicateAt e j w) 0 (n + 2) j.val 2 e =
       of R M ⟨n + 1, n.succ_pos⟩ (PiTensorProduct.tprod R w) := by
@@ -680,7 +706,8 @@ theorem splice_two_duplicateAt_self {e : M} {n : ℕ} {j : Fin (n + 1)} {w : Fin
   all_goals first
     | omega | exact congrArg w (Fin.ext rfl) | (rw [← hw]; exact congrArg w (Fin.ext (by omega)))
 
-/-- Collapsing `[w (j - 1), e]` to `w (j - 1)` in `duplicateAt e j w` yields `w` when `w j = e`. -/
+/-- Collapsing {lean}`[w (j - 1), e]` to {lean}`w (j - 1)` in {lean}`duplicateAt e j w` yields
+{lean}`w` when {lean}`w j = e`. -/
 theorem splice_two_duplicateAt_pred {e : M} {n : ℕ} {j : Fin (n + 1)} (hj : 1 ≤ j.val)
     {w : Fin (n + 1) → M} (hw : w j = e) :
     splice R (duplicateAt e j w) 0 (n + 2) (j.val - 1) 2 (w ⟨j.val - 1, by omega⟩) =
@@ -693,7 +720,8 @@ theorem splice_two_duplicateAt_pred {e : M} {n : ℕ} {j : Fin (n + 1)} (hj : 1 
   rw [hj1, hj0] at h
   exact h.symm.trans (splice_two_duplicateAt_self R hw)
 
-/-- Collapsing `[e, w (j + 1)]` to `w (j + 1)` in `duplicateAt e j w` yields `w` when `w j = e`. -/
+/-- Collapsing {lean}`[e, w (j + 1)]` to {lean}`w (j + 1)` in {lean}`duplicateAt e j w` yields
+{lean}`w` when {lean}`w j = e`. -/
 theorem splice_two_duplicateAt_succ {e : M} {n : ℕ} {j : Fin (n + 1)} (hj : j.val < n)
     {w : Fin (n + 1) → M} (hw : w j = e) :
     splice R (duplicateAt e j w) 0 (n + 2) (j.val + 1) 2 (w ⟨j.val + 1, by omega⟩) =
@@ -708,8 +736,8 @@ theorem splice_two_duplicateAt_succ {e : M} {n : ℕ} {j : Fin (n + 1)} (hj : j.
   rw [hj2, hj0, Nat.add_sub_cancel] at h
   exact h.trans (splice_two_duplicateAt_self R hw)
 
-/-- For `q ≥ j`, the two-letter subword at `q + 1` of `duplicateAt e j w` equals that at `q` of `w`
-when `w j = e`. -/
+/-- For $`q \ge j`, the two-letter subword at $`q + 1` of {lean}`duplicateAt e j w` equals that at
+{lean}`q` of {lean}`w` when {lean}`w j = e`. -/
 theorem subword_two_duplicateAt_ge {e : M} {n : ℕ} {j : Fin (n + 1)} {q : ℕ} (hq₁ : j.val ≤ q)
     (hq₂ : q + 2 ≤ n + 1) {w : Fin (n + 1) → M} (hw : w j = e) :
     subword R (duplicateAt e j w) (q + 1) 2 = subword R w q 2 := by
@@ -721,7 +749,8 @@ theorem subword_two_duplicateAt_ge {e : M} {n : ℕ} {j : Fin (n + 1)} {q : ℕ}
     | (rw [← hw]; exact congrArg w (Fin.ext (by dsimp only; omega)))
     | exact congrArg w (Fin.ext (by dsimp only; omega))
 
-/-- Splicing a two-letter block strictly after `j` commutes with duplicating `e` at slot `j`. -/
+/-- Splicing a two-letter block strictly after {lean}`j` commutes with duplicating {lean}`e` at slot
+{lean}`j`. -/
 theorem splice_two_duplicateAt_after (e : M) {n : ℕ} (j : Fin n) {q : ℕ} (hq₁ : j.val + 1 ≤ q)
     (hq₂ : q + 2 ≤ n + 1) (w : Fin (n + 1) → M) (v : M) :
     splice R (duplicateAt e j.castSucc w) 0 (n + 2) (q + 1) 2 v =

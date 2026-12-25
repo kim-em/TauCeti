@@ -11,28 +11,30 @@ public import Mathlib.RingTheory.Finiteness.Projective
 import Mathlib.RingTheory.Finiteness.Finsupp
 import TauCeti.LinearAlgebra.Dual.FiniteProjective
 
+set_option doc.verso true
+
 /-!
 # Evaluation from the balanced tensor product of an opposite dual
 
-For a left module `P` over a possibly noncommutative `k`-algebra `A`, evaluation gives
-`Hom_A(P,A) ⊗_A N → Hom_A(P,N)`, sending `φ ⊗ n` to `x ↦ φ(x) • n`.
-This map is an isomorphism when `P` is finitely generated projective. It is natural
-contravariantly in `P` and covariantly in `N`. If `P` is merely finitely generated,
-every map from `P` factoring through a projective module belongs to its image,
+For a left module $`P` over a possibly noncommutative $`k`-algebra $`A`, evaluation gives
+$`\operatorname{Hom}_A(P,A) \otimes_A N \to \operatorname{Hom}_A(P,N)`, sending $`\varphi \otimes n`
+to $`x \mapsto \varphi(x) \cdot n`. This map is an isomorphism when $`P` is finitely generated
+projective. It is natural contravariantly in $`P` and covariantly in $`N`. If $`P` is merely
+finitely generated, every map from $`P` factoring through a projective module belongs to its image,
 even when that intermediate projective is not finitely generated.
 
-The right action on `Hom_A(P,A)` is Mathlib's opposite-scalar action on the codomain.
-The tensor product is the existing balanced quotient over `k`; neither `A` nor its
-modules need to be finite-dimensional. These identifications allow a projective
-presentation's Hom complex to be computed by tensoring its opposite-dual complex,
-as in the tensor description of the transpose and Auslander–Reiten duality.
+The right action on $`\operatorname{Hom}_A(P,A)` is Mathlib's opposite-scalar action on the
+codomain. The tensor product is the existing balanced quotient over $`k`; neither $`A` nor its
+modules need to be finite-dimensional. These identifications allow a projective presentation's Hom
+complex to be computed by tensoring its opposite-dual complex, as in the tensor description of the
+transpose and Auslander–Reiten duality.
 
-Mathlib's `dualTensorHom` treats commutative scalars. Here the balancing relations
-replace commutativity.
+Mathlib's {name (scope := "Mathlib.LinearAlgebra.Contraction")}`dualTensorHom` treats commutative
+scalars. Here the balancing relations replace commutativity.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Section IV.2.
 -/
 
@@ -47,7 +49,7 @@ variable (k A P N : Type*) [CommRing k] [Ring A] [Algebra k A]
   [AddCommGroup N] [Module A N] [Module k N] [IsScalarTower k A N]
 
 /-- Evaluation on the opposite dual tensored over a possibly noncommutative algebra:
-`φ ⊗ n` gives the linear map `x ↦ φ(x) • n`. -/
+$`\varphi \otimes n` gives the linear map $`x \mapsto \varphi(x) \cdot n`. -/
 def balancedDualTensorHom :
     BalancedTensorProduct k A (Module.Dual A P) N →ₗ[k] (P →ₗ[A] N) :=
   BalancedTensorProduct.lift
@@ -130,7 +132,7 @@ end Naturality
 variable (P N)
 
 /-- The canonical tensor–Hom equivalence for a finite projective left module.
-The tensor product uses the opposite dual and is balanced over `A`. -/
+The tensor product uses the opposite dual and is balanced over {lean}`A`. -/
 noncomputable def balancedDualTensorHomEquiv [Module.Finite A P] [Module.Projective A P] :
     BalancedTensorProduct k A (Module.Dual A P) N ≃ₗ[k] (P →ₗ[A] N) :=
   LinearEquiv.ofBijective (balancedDualTensorHom k A P N)

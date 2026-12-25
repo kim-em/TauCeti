@@ -10,49 +10,56 @@ public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 public import Mathlib.RingTheory.TensorProduct.Finite
 public import TauCeti.LinearAlgebra.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace of an endomorphism of a finite projective module
 
-For a finite projective module `M` over a commutative semiring `R`, the map
-`dualTensorHom : Dual R M ⊗[R] M → End R M` is an isomorphism, and the trace of an endomorphism
-is its image under the contraction `Dual R M ⊗[R] M → R`, `φ ⊗ m ↦ φ m`. This is the trace of a
-finite locally free module (Stacks, Tag 02DU and Tag 0BVH; Kedlaya–Liu, *Relative p-adic Hodge
-theory: foundations*, §1.1).
+For a finite projective module $`M` over a commutative semiring $`R`, the map {name}`dualTensorHom`
+$`: \operatorname{Dual}(R, M) \otimes_R M \to \operatorname{End}(R, M)` is an isomorphism, and the
+trace of an endomorphism is its image under the contraction
+$`\operatorname{Dual}(R, M) \otimes_R M \to R`, $`\varphi \otimes m \mapsto \varphi m`. This is the
+trace of a finite locally free module (Stacks, Tag 02DU and Tag 0BVH; Kedlaya–Liu, *Relative p-adic
+Hodge theory: foundations*, §1.1).
 
 For a related formalization of the same contraction definition, see Mathlib PR
 https://github.com/leanprover-community/mathlib4/pull/44636.
 
-Mathlib's `LinearMap.trace R M` is defined through a finite basis and is `0` when `M` has none,
-so it is the trace of a finite projective module only when the module is free:
-for the idempotent `e = (1, 0)` of `ℚ × ℚ`, the ideal `M = (e)` is projective but not free, and
-the identity of `M` has projective trace `e` and Mathlib trace `0`
-(`LinearMap.projectiveTrace_nonfree`).
+Mathlib's {name}`LinearMap.trace` of $`R` and $`M` is defined through a finite basis and is $`0`
+when $`M` has none, so it is the trace of a finite projective module only when the module is free:
+for the idempotent $`e = (1, 0)` of $`\mathbb{Q} \times \mathbb{Q}`, the ideal $`M = (e)` is
+projective but not free, and the identity of $`M` has projective trace $`e` and Mathlib trace $`0`
+({name (scope := "TauCeti.Examples.LinearAlgebra.Trace.Projective")}`LinearMap.projectiveTrace_nonfree`).
 
 ## Main definitions
 
-* `LinearMap.projectiveTrace R M`: the trace `End R M →ₗ[R] R` of a finite projective module,
-  `contractLeft R M ∘ₗ (dualTensorHomEquiv R M M).symm`.
+* {forward}`LinearMap.projectiveTrace` of $`R` and $`M`: the trace (an $`R`-linear map from
+  $`\operatorname{End}(R, M)` to $`R`) of a finite projective module,
+  $`\operatorname{contractLeft}(R, M) \circ (\operatorname{dualTensorHomEquiv}(R, M, M))^{-1}`.
 
 ## Main statements
 
-* `LinearMap.projectiveTrace_smulRight`: the trace of `x ↦ φ x • m` is `φ m`.
-* `LinearMap.projectiveTrace_comp_dualTensorHom_comm_lTensor`: the trace as a closed loop of a
-  tensor `t : P ⊗ N` and a pairing `e : N ⊗ M → R`, around a map `f : P → M`.
-* `LinearMap.projectiveTrace_cyclic`: `tr_M (g ∘ f) = tr_N (f ∘ g)` for linear maps
-  `f : M → N` and `g : N → M` between finite projective modules.
-* `LinearMap.projectiveTrace_eq_trace`: on finite free modules the projective trace is Mathlib's
-  `LinearMap.trace`.
-* `LinearMap.projectiveTrace_baseChange`: the trace commutes with extension of scalars.
-* `LinearMap.projectiveTrace_prodMap`: the trace is additive on products.
-* `LinearMap.algebraMap_projectiveTrace_id`: over a commutative ring, the trace of the identity is
-  the locally constant rank `Module.rankAtStalk M`.
-* `LinearMap.isNilpotent_projectiveTrace_of_isNilpotent`: over a commutative ring, nilpotent
-  endomorphisms have nilpotent trace.
+* {forward}`LinearMap.projectiveTrace_smulRight`: the trace of $`x \mapsto \varphi x \cdot m` is
+  $`\varphi m`.
+* {forward}`LinearMap.projectiveTrace_comp_dualTensorHom_comm_lTensor`: the trace as a closed loop
+  of a tensor $`t : P \otimes N` and a pairing $`e : N \otimes M \to R`, around a map
+  $`f : P \to M`.
+* {forward}`LinearMap.projectiveTrace_cyclic`: $`tr_M (g \circ f) = tr_N (f \circ g)` for linear
+  maps $`f : M \to N` and $`g : N \to M` between finite projective modules.
+* {forward}`LinearMap.projectiveTrace_eq_trace`: on finite free modules the projective trace is
+  Mathlib's {name}`LinearMap.trace`.
+* {forward}`LinearMap.projectiveTrace_baseChange`: the trace commutes with extension of scalars.
+* {forward}`LinearMap.projectiveTrace_prodMap`: the trace is additive on products.
+* {forward}`LinearMap.algebraMap_projectiveTrace_id`: over a commutative ring, the trace of the
+  identity is the locally constant rank {name}`Module.rankAtStalk` of $`M`.
+* {forward}`LinearMap.isNilpotent_projectiveTrace_of_isNilpotent`: over a commutative ring,
+  nilpotent endomorphisms have nilpotent trace.
 
 All statements except the last two hold over commutative semirings: the proofs reduce to pure
-tensors `φ ⊗ m`, whose endomorphism `φ.smulRight m` has trace `φ m`
-(`LinearMap.induction_on_smulRight`).
+tensors $`\varphi \otimes m`, whose endomorphism {name}`LinearMap.smulRight` of $`φ` and $`m` has
+trace $`\varphi m` ({name}`LinearMap.induction_on_smulRight`).
 -/
 
 public section
@@ -67,14 +74,14 @@ variable (R M : Type*) [CommSemiring R] [AddCommMonoid M] [Module R M]
   [Module.Finite R M] [Module.Projective R M]
 
 /-- The trace of an endomorphism of a finite projective module: the contraction
-`Dual R M ⊗[R] M → R`, `φ ⊗ m ↦ φ m`, transported along the isomorphism
-`dualTensorHomEquiv R M M : Dual R M ⊗[R] M ≃ End R M`. It agrees with `LinearMap.trace` on
-finite free modules (`LinearMap.projectiveTrace_eq_trace`) and, unlike it, is the trace of a
-finite locally free module when `M` is not free. -/
+{lean}`Dual R M ⊗[R] M → R`, $`\varphi \otimes m \mapsto \varphi m`, transported along the
+isomorphism {lean}`dualTensorHomEquiv R M M : Dual R M ⊗[R] M ≃ End R M`. It agrees with
+{name}`LinearMap.trace` on finite free modules ({forward}`LinearMap.projectiveTrace_eq_trace`) and,
+unlike it, is the trace of a finite locally free module when {lean}`M` is not free. -/
 noncomputable def projectiveTrace : (M →ₗ[R] M) →ₗ[R] R :=
   contractLeft R M ∘ₗ (dualTensorHomEquiv R M M).symm.toLinearMap
 
-/-- The projective trace is characterised by its values on the image of `dualTensorHom`. -/
+/-- The projective trace is characterised by its values on the image of {name}`dualTensorHom`. -/
 theorem projectiveTrace_comp_dualTensorHom :
     projectiveTrace R M ∘ₗ dualTensorHom R M M = contractLeft R M := by
   ext x
@@ -87,14 +94,14 @@ theorem projectiveTrace_dualTensorHom (x : Dual R M ⊗[R] M) :
     projectiveTrace R M (dualTensorHom R M M x) = contractLeft R M x := by
   rw [← comp_apply, projectiveTrace_comp_dualTensorHom]
 
-/-- The trace of the rank-one endomorphism `x ↦ φ x • m` is `φ m`. -/
+/-- The trace of the rank-one endomorphism $`x \mapsto \varphi x \cdot m` is {lean}`φ m`. -/
 @[simp]
 theorem projectiveTrace_smulRight (φ : Dual R M) (m : M) :
     projectiveTrace R M (φ.smulRight m) = φ m := by
   rw [← dualTensorHom_tmul_eq_smulRight, projectiveTrace_dualTensorHom, contractLeft_apply]
 
-/-- **Cyclicity of the trace** across two finite projective modules:
-`tr_M (g ∘ f) = tr_N (f ∘ g)`. -/
+/-- *Cyclicity of the trace* across two finite projective modules:
+$`tr_M (g \circ f) = tr_N (f \circ g)`. -/
 theorem projectiveTrace_cyclic {N : Type*} [AddCommMonoid N] [Module R N] [Module.Finite R N]
     [Module.Projective R N] (f : M →ₗ[R] N) (g : N →ₗ[R] M) :
     projectiveTrace R M (g ∘ₗ f) = projectiveTrace R N (f ∘ₗ g) := by
@@ -116,7 +123,7 @@ theorem projectiveTrace_conj {N : Type*} [AddCommMonoid N] [Module R N] [Module.
     projectiveTrace R N (e.conj f) = projectiveTrace R M f := by
   rw [e.conj_apply, ← projectiveTrace_cyclic, ← comp_assoc, e.symm_comp, id_comp]
 
-/-- The trace of an endomorphism of `R` is its value at `1`. -/
+/-- The trace of an endomorphism of {lean}`R` is its value at $`1`. -/
 @[simp]
 theorem projectiveTrace_self_apply (f : R →ₗ[R] R) : projectiveTrace R R f = f 1 := by
   have : f = (LinearMap.id : Dual R R).smulRight (f 1) := by ext; simp
@@ -129,7 +136,7 @@ theorem projectiveTrace_eq_zero_of_subsingleton [Subsingleton M] (f : M →ₗ[R
     projectiveTrace R M f = 0 := by
   rw [Subsingleton.elim f 0, map_zero]
 
-/-- The trace is additive on products: `tr (f × g) = tr f + tr g`. -/
+/-- The trace is additive on products: $`tr (f \times g) = tr f + tr g`. -/
 @[simp]
 theorem projectiveTrace_prodMap {N : Type*} [AddCommMonoid N] [Module R N] [Module.Finite R N]
     [Module.Projective R N] (f : M →ₗ[R] M) (g : N →ₗ[R] N) :
@@ -139,8 +146,8 @@ theorem projectiveTrace_prodMap {N : Type*} [AddCommMonoid N] [Module R N] [Modu
   rw [this, map_add, ← projectiveTrace_cyclic (inl R M N), ← projectiveTrace_cyclic (inr R M N)]
   simp [comp_assoc]
 
-/-- **Base change of the trace**: extending scalars along `R → A` carries the trace of `f` to the
-trace of `A ⊗ f`. -/
+/-- *Base change of the trace*: extending scalars along $`R \to A` carries the trace of {lean}`f` to
+the trace of $`A \otimes f`. -/
 @[simp]
 theorem projectiveTrace_baseChange (A : Type*) [CommSemiring A] [Algebra R A]
     (f : M →ₗ[R] M) :
@@ -153,9 +160,10 @@ theorem projectiveTrace_baseChange (A : Type*) [CommSemiring A] [Algebra R A]
     simp [this, Algebra.algebraMap_eq_smul_one]
   | add f g hf hg => simp [baseChange_add, hf, hg]
 
-/-- **The trace as a closed loop**: for a tensor `t = ∑ pᵢ ⊗ yᵢ` in `P ⊗ N` and a pairing
-`e : N ⊗ M → R`, let `φᵢ = e (yᵢ ⊗ -)`. The trace of `f : P → M` composed with the map
-`x ↦ ∑ φᵢ x • pᵢ` is `∑ e (yᵢ ⊗ f pᵢ)`, that is, `e` applied to the swap of `(f ⊗ id) t`. -/
+/-- *The trace as a closed loop*: for a tensor $`t = \sum_i p_i \otimes y_i` in $`P \otimes N` and a
+pairing $`e : N \otimes M \to R`, let $`\varphi_i = e (y_i \otimes -)`. The trace of $`f : P \to M`
+composed with the map $`x \mapsto \sum_i \varphi_i(x) \cdot p_i` is $`\sum_i e(y_i \otimes f(p_i))`,
+that is, {lean}`e` applied to the swap of $`(f \otimes id) t`. -/
 theorem projectiveTrace_comp_dualTensorHom_comm_lTensor {N P : Type*} [AddCommMonoid N]
     [Module R N] [AddCommMonoid P] [Module R P] (f : P →ₗ[R] M) (t : P ⊗[R] N)
     (e : N ⊗[R] M →ₗ[R] R) :
@@ -228,7 +236,7 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   [Module.Finite R M] [Module.Projective R M]
 
 /-- The trace of the identity is the locally constant rank: its image in the localisation at a
-prime `p` is the rank of `M` at `p`. -/
+prime {lean}`p` is the rank of {lean}`M` at {lean}`p`. -/
 theorem algebraMap_projectiveTrace_id (p : PrimeSpectrum R) :
     algebraMap R (Localization.AtPrime p.asIdeal) (projectiveTrace R M LinearMap.id) =
       rankAtStalk M p := by

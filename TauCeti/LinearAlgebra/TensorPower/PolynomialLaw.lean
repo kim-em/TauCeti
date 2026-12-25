@@ -12,14 +12,16 @@ public import TauCeti.RingTheory.TensorProduct.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 import TauCeti.Data.Fin.Tuple.Basic
 
+set_option doc.verso true
+
 /-!
 # The diagonal tensor polynomial law
 
-The function `m ↦ m ⊗ ⋯ ⊗ m` extends to a homogeneous polynomial law of degree `d` with values
-in `TensorPower R d M`. It is constructed by embedding `M` in its tensor algebra, taking the
-`d`th power after scalar extension, and projecting to degree `d`. No factorial is inverted.
-The law, rather than just its ground values, determines the integral linear comparison
-from homogeneous divided powers to tensor powers.
+The function $`m \mapsto m \otimes \cdots \otimes m` extends to a homogeneous polynomial law of
+degree $`d` with values in {name}`TensorPower` with parameters $`R`, $`d`, $`M`. It is constructed
+by embedding $`M` in its tensor algebra, taking the $`d`th power after scalar extension, and
+projecting to degree $`d`. No factorial is inverted. The law, rather than just its ground values,
+determines the integral linear comparison from homogeneous divided powers to tensor powers.
 
 The construction uses Mathlib's tensor algebra decomposition by Eric Wieser and its
 polynomial laws by Antoine Chambert-Loir and María Inés de Frutos-Fernández. For the
@@ -38,15 +40,15 @@ namespace TensorPower
 variable {R : Type u} [CommSemiring R] {M N : Type*}
   [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
 
-/-- The homogeneous degree-`d` polynomial law taking a vector to its pure tensor power. -/
+/-- The homogeneous degree-{lean}`d` polynomial law taking a vector to its pure tensor power. -/
 def diagonalLaw (R : Type u) [CommSemiring R] (M : Type*) [AddCommMonoid M] [Module R M]
     (d : ℕ) : M →ₚₗ[R] TensorPower R d M :=
   (TensorAlgebra.tensorPowerProjection d).toPolynomialLaw.comp
     ((PolynomialLaw.power R (TensorAlgebra R M) d).comp
       (TensorAlgebra.ι R).toPolynomialLaw)
 
-/-- On any scalar extension, the diagonal law is the degree-`d` projection of the `d`th power
-of the scalar-extended tensor algebra generator. -/
+/-- On any scalar extension, the diagonal law is the degree-{lean}`d` projection of the {lean}`d`th
+power of the scalar-extended tensor algebra generator. -/
 theorem diagonalLaw_toFun (d : ℕ) (S : Type*) [CommSemiring S] [Algebra R S]
     (x : S ⊗[R] M) :
     (diagonalLaw R M d).toFun S x =
@@ -61,7 +63,7 @@ theorem ground_diagonalLaw (d : ℕ) (m : M) :
   simp [PolynomialLaw.ground_apply, PolynomialLaw.toFun'_eq_toFun, diagonalLaw_toFun,
     Algebra.TensorProduct.tmul_pow]
 
-/-- The diagonal tensor law is homogeneous of degree `d`. -/
+/-- The diagonal tensor law is homogeneous of degree {lean}`d`. -/
 theorem isHomogeneousOfDegree_diagonalLaw (d : ℕ) :
     (diagonalLaw R M d).IsHomogeneousOfDegree d := by
   simpa only [diagonalLaw, Nat.one_mul, Nat.mul_one] using
@@ -70,7 +72,7 @@ theorem isHomogeneousOfDegree_diagonalLaw (d : ℕ) :
       ((PolynomialLaw.isHomogeneousOfDegree_power d).comp
         (TensorAlgebra.ι R (M := M)).isHomogeneousOfDegree_toPolynomialLaw)
 
-/-- On a pure scalar tensor, the diagonal law raises the scalar to the `d`th power. -/
+/-- On a pure scalar tensor, the diagonal law raises the scalar to the {lean}`d`th power. -/
 @[simp]
 theorem diagonalLaw_toFun_tmul (d : ℕ) (S : Type*) [CommSemiring S] [Algebra R S]
     (s : S) (m : M) :
@@ -78,8 +80,9 @@ theorem diagonalLaw_toFun_tmul (d : ℕ) (S : Type*) [CommSemiring S] [Algebra R
       (s ^ d) ⊗ₜ[R] PiTensorProduct.tprod R (fun _ : Fin d ↦ m) := by
   simp [diagonalLaw_toFun, Algebra.TensorProduct.tmul_pow]
 
-/-- The diagonal law on a finite sum of pure tensors: `(∑ⱼ sⱼ ⊗ mⱼ)^{⊗ d}` is the sum over
-all words `w : Fin d → ι` with letters in `F` of `(∏ₜ s_{w t}) ⊗ (m_{w 0} ⊗ ⋯ ⊗ m_{w (d - 1)})`. -/
+/-- The diagonal law on a finite sum of pure tensors: $`(\sum_j s_j \otimes m_j)^{\otimes d}` is the
+sum over all words $`w : \operatorname{Fin}(d) \to \iota` with letters in {lean}`F` of
+$`(\prod_t s_{w(t)}) \otimes (m_{w(0)} \otimes \cdots \otimes m_{w(d - 1)})`. -/
 theorem diagonalLaw_toFun_sum_tmul (d : ℕ) (S : Type*) [CommSemiring S] [Algebra R S]
     {ι : Type*} (F : Finset ι) (s : ι → S) (m : ι → M) :
     (diagonalLaw R M d).toFun S (∑ j ∈ F, s j ⊗ₜ[R] m j) =

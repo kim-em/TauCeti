@@ -6,37 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.TensorCoalgebra.GradedCoderivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Odd squares of homogeneous tensor-coalgebra coderivations
 
-A homogeneous endomorphism of the reduced tensor coalgebra whose degree `r` and twist parameter
-`q` satisfy `(-1)^(q * r) = -1` is odd: it anticommutes with the letterwise Koszul involution of
-parameter `q`. Consequently the square of such a graded coderivation is an ordinary coderivation,
-whose vanishing can then be checked with the existing Taylor-component criterion. The degree-one
-case `q = r = 1` is the one the `A∞` sign audit consumes.
+A homogeneous endomorphism of the reduced tensor coalgebra whose degree $`r` and twist parameter
+$`q` satisfy $`(-1)^{q \cdot r} = -1` is odd: it anticommutes with the letterwise Koszul involution
+of parameter $`q`. Consequently the square of such a graded coderivation is an ordinary
+coderivation, whose vanishing can then be checked with the existing Taylor-component criterion. The
+degree-one case $`q = r = 1` is the one the $`A_\infty` sign audit consumes.
 
-Homogeneity is genuinely needed: `TauCeti.ReducedTensorWords.IsGradedCoderivation G q` is the
-`q`-twisted co-Leibniz identity alone and does not by itself constrain degrees. The oddness comes
-from `LinearMap.IsHomogeneous.map_koszulTwist_comp`, which turns the usual calculation on
-a homogeneous word into an equality of endomorphisms.
+Homogeneity is genuinely needed: {name}`TauCeti.ReducedTensorWords.IsGradedCoderivation` applied to
+$`G` and $`q` is the $`q`-twisted co-Leibniz identity alone and does not by itself constrain
+degrees. The oddness comes from {name}`LinearMap.IsHomogeneous.map_koszulTwist_comp`, which turns
+the usual calculation on a homogeneous word into an equality of endomorphisms.
 
 ## Main results
 
-* `LinearMap.IsHomogeneous.anticommute_map_koszulTwist`: a homogeneous endomorphism of
+* {forward}`LinearMap.IsHomogeneous.anticommute_map_koszulTwist`: a homogeneous endomorphism of
   reduced tensor words anticommutes with the letterwise Koszul involution as soon as the sign
-  `(-1)^(q * r)` of its degree against the twist parameter is `-1`.
-* `LinearMap.IsHomogeneous.anticommute_map_koszulTwist_one`: the degree-one case, at twist
+  $`(-1)^{q \cdot r}` of its degree against the twist parameter is $`-1`.
+* {forward}`LinearMap.IsHomogeneous.anticommute_map_koszulTwist_one`: the degree-one case, at twist
   parameter one.
-* `TauCeti.ReducedTensorWords.IsGradedCoderivation.isCoderivation_comp_self_of_isHomogeneous`:
+* {forward}`TauCeti.ReducedTensorWords.IsGradedCoderivation.isCoderivation_comp_self_of_isHomogeneous`:
   the square of such a homogeneous graded coderivation is an ordinary coderivation.
-* `TauCeti.ReducedTensorWords.IsGradedCoderivation.isCoderivation_comp_self_of_isHomogeneous_one`:
+* {forward}`TauCeti.ReducedTensorWords.IsGradedCoderivation.isCoderivation_comp_self_of_isHomogeneous_one`:
   the degree-one case, at twist parameter one.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 3.6.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 3.6.
 -/
 
 public section
@@ -51,8 +54,9 @@ open TauCeti TauCeti.ReducedTensorWords
 
 variable {R : Type uR} {M : Type uM} [CommRing R] [AddCommMonoid M] [Module R M]
 
-/-- A homogeneous endomorphism of degree `r` anticommutes with the letterwise Koszul twist of
-parameter `q`, provided the sign `(-1)^(q * r)` it commutes past that twist with is `-1`. -/
+/-- A homogeneous endomorphism of degree {lean}`r` anticommutes with the letterwise Koszul twist of
+parameter {lean}`q`, provided the sign $`(-1)^{q \cdot r}` it commutes past that twist with is
+$`-1`. -/
 theorem anticommute_map_koszulTwist {G : InternalGrading R M ℤ}
     {b : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M} {q r : ℤ}
     (hb : LinearMap.IsHomogeneous b (gradedPiece G) (gradedPiece G) r)
@@ -90,11 +94,11 @@ open ReducedTensorWords
 
 variable {R : Type uR} {M : Type uM} [CommRing R] [AddCommMonoid M] [Module R M]
 
-/-- The square of a homogeneous graded coderivation is an ordinary coderivation as soon as the
-sign `(-1)^(q * r)` of its degree `r` against the twist parameter `q` is `-1`: homogeneity then
-supplies the anticommutation with the Koszul twist that cancels the two mixed terms in the
-co-Leibniz expansion. A caller holding homogeneity of the letter component instead obtains
-`hhom` from `TauCeti.ReducedTensorWords.IsGradedCoderivation.isHomogeneous`. -/
+/-- The square of a homogeneous graded coderivation is an ordinary coderivation as soon as the sign
+$`(-1)^{q \cdot r}` of its degree {lean}`r` against the twist parameter {lean}`q` is $`-1`:
+homogeneity then supplies the anticommutation with the Koszul twist that cancels the two mixed terms
+in the co-Leibniz expansion. A caller holding homogeneity of the letter component instead obtains
+{lean}`hhom` from {name}`TauCeti.ReducedTensorWords.IsGradedCoderivation.isHomogeneous`. -/
 theorem isCoderivation_comp_self_of_isHomogeneous {G : InternalGrading R M ℤ}
     {b : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M} {q r : ℤ}
     (hb : IsGradedCoderivation G q b)

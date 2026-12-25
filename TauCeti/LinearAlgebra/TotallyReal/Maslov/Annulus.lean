@@ -6,48 +6,55 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.TotallyReal.Maslov.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The loop formula for the boundary Maslov index on the annulus
 
-Let `E` be a complex normed space and `A = {z | r ≤ ‖z‖ ≤ R}` the closed
-annulus, `0 ≤ r ≤ R`. A bundle pair `(E, F)` over `A` read in a trivialization `A × E` is a pair of
-loops of maximal totally real subspaces of `E` (`TauCeti.TotallyRealLoop`): `Λ` on the outer circle,
-parametrized counterclockwise by `t ↦ R e^{2πit}`, and `Γ` on the inner circle, parametrized
-counterclockwise by `t ↦ r e^{2πit}`. Oriented as the boundary of `A`, the outer circle runs
-counterclockwise and the inner circle clockwise, so the loop formula of McDuff--Salamon,
-Theorem C.3.6, computes the boundary Maslov index as
+Let $`E` be a complex normed space and $`A = \{z \mid r \le \|z\| \le R\}` the closed annulus,
+$`0 \le r \le R`. A bundle pair $`(E, F)` over $`A` read in a trivialization $`A \times E` is a pair
+of loops of maximal totally real subspaces of $`E` ({name}`TauCeti.TotallyRealLoop`): $`\Lambda` on
+the outer circle, parametrized counterclockwise by $`t \mapsto R e^{2\pi i t}`, and $`\Gamma` on the
+inner circle, parametrized counterclockwise by $`t \mapsto r e^{2\pi i t}`. Oriented as the boundary
+of $`A`, the outer circle runs counterclockwise and the inner circle clockwise, so the loop formula
+of McDuff--Salamon, Theorem C.3.6, computes the boundary Maslov index as
 
-`μ(E, F) = μ(Λ) + μ(Γ.symm)`.
+$`\mu(E, F) = \mu(\Lambda) + \mu(\Gamma^{-1})`, where $`\Gamma^{-1}` is $`\Gamma` reversed
+({name}`TauCeti.TotallyRealLoop.symm`).
 
 The individual summands are not invariants of the bundle pair, but the sum is: a second
-trivialization differs from the first by a continuous map `B : A → GL(E)`, and the loops read in
-it are `t ↦ B (R e^{2πit}) (Λ t)` and `t ↦ B (r e^{2πit}) (Γ t)`. The boundary-oriented sum of
-their Maslov indices is again `μ(Λ) + μ(Γ.symm)`
-(`TauCeti.TotallyRealLoop.maslovIndex_map_add_maslovIndex_map_symm_of_continuousOn_annulus`).
-By the product formula (`TauCeti.TotallyRealLoop.maslovIndex_map`) the outer index shifts by twice
-the degree of the determinant loop of `B` on the outer circle, whatever loop it moves
-(`TauCeti.TotallyRealLoop.maslovIndex_map_sub_maslovIndex`), and the inner index by twice the
+trivialization differs from the first by a continuous map $`B : A \to \operatorname{GL}(E)`, and the
+loops read in it are $`t \mapsto B(R e^{2\pi i t})(\Lambda(t))` and
+$`t \mapsto B(r e^{2\pi i t})(\Gamma(t))`. The boundary-oriented sum of their Maslov indices is
+again $`\mu(\Lambda) + \mu(\Gamma^{-1})`, with $`\Gamma^{-1}` the reversed loop
+({name}`TauCeti.TotallyRealLoop.symm`)
+({forward}`TauCeti.TotallyRealLoop.maslovIndex_map_add_maslovIndex_map_symm_of_continuousOn_annulus`).
+By the product formula ({name}`TauCeti.TotallyRealLoop.maslovIndex_map`) the outer index shifts by
+twice the degree of the determinant loop of $`B` on the outer circle, whatever loop it moves
+({name}`TauCeti.TotallyRealLoop.maslovIndex_map_sub_maslovIndex`), and the inner index by twice the
 degree on the inner circle. The two determinant loops are freely homotopic through the circles of
-radius `s ∈ [r, R]`, so the shifts agree, and reversing the inner circle makes them cancel.
+radius $`s \in [r, R]`, so the shifts agree, and reversing the inner circle makes them cancel.
 
-For `r = 0` the inner circle is a point, where `B` is constant, and the statement is the
+For $`r = 0` the inner circle is a point, where $`B` is constant, and the statement is the
 independence of the trivialization on the disc
-(`TauCeti.TotallyRealLoop.maslovIndex_map_of_continuousOn_closedBall`, derived from it).
+({name (scope := "TauCeti.LinearAlgebra.TotallyReal.Maslov.Disc")}`TauCeti.TotallyRealLoop.maslovIndex_map_of_continuousOn_closedBall`,
+derived from it).
 
-The definition of `μ(E, F)` as the first Chern number of the doubled bundle, of which the loop
+The definition of $`\mu(E, F)` as the first Chern number of the doubled bundle, of which the loop
 formula is a theorem, is not treated here.
 
 ## Main declarations
 
-* `TauCeti.TotallyRealLoop.maslovIndex_map_add_maslovIndex_map_symm_of_continuousOn_annulus`: the
-  boundary-oriented sum of the Maslov indices of the two boundary loops of the annulus is
+* {forward}`TauCeti.TotallyRealLoop.maslovIndex_map_add_maslovIndex_map_symm_of_continuousOn_annulus`:
+  the boundary-oriented sum of the Maslov indices of the two boundary loops of the annulus is
   independent of the trivialization.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix C.3, Theorems C.3.5 and C.3.6 (the boundary
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix C.3, Theorems C.3.5 and C.3.6 (the boundary
   Maslov index of a bundle pair, its axioms, and the loop formula in a trivialization).
 -/
 
@@ -62,12 +69,12 @@ namespace TotallyRealLoop
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- **Independence of the trivialization on the annulus.** Let `B` be a continuous map from the
-closed annulus `r ≤ ‖z‖ ≤ R` to the complex-linear automorphisms of `E`, with loops of boundary
-values `b t = B (R e^{2πit})` on the outer circle and `c t = B (r e^{2πit})` on the inner circle.
-Moving the outer loop `Λ` by `b` and the inner loop `Γ` by `c` does not change the sum of the Maslov
-indices of the boundary loops oriented as the boundary of the annulus, the outer one
-counterclockwise and the inner one clockwise. -/
+/-- *Independence of the trivialization on the annulus.* Let {lean}`B` be a continuous map from the
+closed annulus $`r \le \|z\| \le R` to the complex-linear automorphisms of {lean}`E`, with loops of
+boundary values $`b(t) = B(R e^{2\pi i t})` on the outer circle and $`c(t) = B(r e^{2\pi i t})` on
+the inner circle. Moving the outer loop {lean}`Λ` by {lean}`b` and the inner loop {lean}`Γ` by
+{lean}`c` does not change the sum of the Maslov indices of the boundary loops oriented as the
+boundary of the annulus, the outer one counterclockwise and the inner one clockwise. -/
 theorem maslovIndex_map_add_maslovIndex_map_symm_of_continuousOn_annulus
     (Λ Γ : TotallyRealLoop E) {r R : ℝ} (hr : 0 ≤ r) (hrR : r ≤ R) (B : ℂ → E ≃L[ℂ] E)
     (hB : ContinuousOn (fun z => (B z : E →L[ℂ] E)) (closedBall 0 R \ ball 0 r))
@@ -121,7 +128,7 @@ example {r R : ℝ} (hr : 0 ≤ r) (hrR : r ≤ R) (B : ℂ → ℂ ≃L[ℂ] �
     hbB c hc hc01 hcB]
   simp
 
-/-- Multiplication by `z ^ m` on `ℂ`, for `z ≠ 0`, extended by the identity at `0`. -/
+/-- Multiplication by $`z^m` on $`\mathbb{C}`, for $`z \ne 0`, extended by the identity at $`0`. -/
 private noncomputable def zpowEquiv (m : ℤ) (z : ℂ) : ℂ ≃L[ℂ] ℂ :=
   if h : z = 0 then ContinuousLinearEquiv.refl ℂ ℂ
   else ContinuousLinearEquiv.smulLeft (Units.mk0 (z ^ m) (zpow_ne_zero m h))
@@ -149,8 +156,8 @@ private theorem zpowEquiv_expLoop_zero_eq_one (m : ℤ) (ρ : ℝ) :
     zpowEquiv m (ρ * Circle.expLoop 0) = zpowEquiv m (ρ * Circle.expLoop 1) := by
   simp only [Circle.expLoop.source, Circle.expLoop.target]
 
-/-- Moving any loop by multiplication by `z ^ m` on the circle of radius `ρ > 0` adds `2 m` to its
-Maslov index. -/
+/-- Moving any loop by multiplication by $`z^m` on the circle of radius $`\rho > 0` adds
+{lean}`2 * m` to its Maslov index. -/
 private theorem maslovIndex_map_zpowEquiv (Λ : TotallyRealLoop ℂ) (m : ℤ) {ρ : ℝ} (hρ : 0 < ρ) :
     (Λ.map (fun t => zpowEquiv m (ρ * Circle.expLoop t))
       (continuous_zpowEquiv_expLoop m hρ.ne') (zpowEquiv_expLoop_zero_eq_one m ρ)).maslovIndex =

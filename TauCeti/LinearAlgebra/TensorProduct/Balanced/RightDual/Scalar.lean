@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Algebra.Tower
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.RightDual
 
+set_option doc.verso true
+
 /-!
 # The ordered dual pairing over a commutative base
 
@@ -19,9 +21,9 @@ projective modules even when the modules have no basis.
 
 ## Source
 
-The pairing and reconstruction formulas adapt the unpublished `DGAInfinity-11.2-Koszulity`
+The pairing and reconstruction formulas adapt the unpublished DGAInfinity-11.2-Koszulity
 formalisation by The Tau Ceti contributors, version 7, patches 25–26
-(Git tree `488a30eed3701ba39a541d9160300b7a878428c7`).
+(Git tree 488a30eed3701ba39a541d9160300b7a878428c7).
 -/
 
 public noncomputable section
@@ -74,7 +76,7 @@ theorem tensorBimoduleMap_scalar_tmul (f : D W) (g : D V) (x : V) (y : W) :
     (f.restrictScalars k).map_smul (g x) y
 
 /-- Dual families on both factors reconstruct an ordered tensor from its values on pairs.
-The summand in position `(i, j)` uses the reversed tensor `e j ⊗ c i`. -/
+The summand in position $`(i, j)` uses the reversed tensor $`e j \otimes c i`. -/
 theorem sum_tmul_of_dual_family {I J : Type*} [Fintype I] [Fintype J]
     (b : I → V) (c : I → D V) (hc : ∀ g : D V, ∑ i, g (b i) • c i = g)
     (d : J → W) (e : J → D W) (he : ∀ f : D W, ∑ j, f (d j) • e j = f)

@@ -9,12 +9,14 @@ public import Mathlib.Algebra.Module.Submodule.Lattice
 public import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.LinearAlgebra.Span.Defs
 
+set_option doc.verso true
+
 /-!
 # Linear maps and complementary submodules
 
 A linear map that preserves each layer of a finite filtration from the entire module
 to zero is the identity if its difference from the identity sends each complement
-`C (k + 1)` into `C k`. This is the linear step in the opposite flag argument for a
+$`C(k + 1)` into $`C(k)`. This is the linear step in the opposite flag argument for a
 normalizer in the proof of measure classification.
 
 The complements need not form an increasing sequence. The proof first shows that
@@ -25,9 +27,9 @@ public section
 
 variable {K V : Type*} [Ring K] [AddCommGroup V] [Module K V]
 
-/-- Suppose `F 0 = ⊤`, `F d = ⊥`, and `C k` complements `F k` for `k ≤ d`.
-If `g` preserves each `F k` for `k < d` and `g - 1` maps `C (k + 1)` into `C k` for `k < d`,
-then `g` is the identity. -/
+/-- Suppose {lean}`F 0 = ⊤`, {lean}`F d = ⊥`, and $`C(k)` complements $`F(k)` for $`k \le d`. If
+{lean}`g` preserves each $`F(k)` for $`k < d` and $`g - 1` maps $`C(k + 1)` into $`C(k)` for
+$`k < d`, then {lean}`g` is the identity. -/
 theorem LinearMap.eq_id_of_isCompl_of_mapsTo_of_sub_mem
     {F C : ℕ → Submodule K V} {d : ℕ} (h₀ : F 0 = ⊤) (hd : F d = ⊥)
     (hc : ∀ k ≤ d, IsCompl (F k) (C k)) (g : Module.End K V)

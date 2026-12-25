@@ -8,42 +8,52 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The balanced tensor product bifunctor over a commutative ring
 
-Over a commutative ring `R`, an `R`-module is a right `R`-module through the restriction of scalars
-`ModuleCat R ⥤ ModuleCat Rᵐᵒᵖ` along `(RingEquiv.toOpposite R).symm`. This file identifies the
-balanced tensor product bifunctor `TauCeti.BalancedTensorProduct.functor R R`, precomposed with
-that restriction, with the tensor product bifunctor `CategoryTheory.MonoidalCategory.tensoringLeft`
-of the monoidal category `ModuleCat R`
-(`TauCeti.BalancedTensorProduct.functorIsoTensoringLeft`). Its components
-`TauCeti.BalancedTensorProduct.tensorObjIsoTensorObj` send `x ⊗ n` to `x ⊗ₜ n`. Deriving this
-comparison identifies `Tor` over `R` computed from balanced tensor products with Mathlib's
-`CategoryTheory.Tor (ModuleCat R)`.
+Over a commutative ring $`R`, an $`R`-module is a right $`R`-module through the restriction of
+scalars the functor from $`\operatorname{ModuleCat}(R)` to $`\operatorname{ModuleCat}(R^{mop})`
+along the inverse of {name}`RingEquiv.toOpposite` for $`R`. This file identifies the balanced tensor
+product bifunctor {name}`TauCeti.BalancedTensorProduct.functor` applied to $`R` and $`R`,
+precomposed with that restriction, with the tensor product bifunctor
+{name}`CategoryTheory.MonoidalCategory.tensoringLeft` of the monoidal category {name}`ModuleCat`
+over $`R` ({forward}`TauCeti.BalancedTensorProduct.functorIsoTensoringLeft`). Its components
+{forward}`TauCeti.BalancedTensorProduct.tensorObjIsoTensorObj` send $`x \otimes n` to
+$`x \otimes_{\mathrm{t}} n`. Deriving this comparison identifies $`\operatorname{Tor}` over $`R`
+computed from balanced tensor products with Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Monoidal.Tor")}`CategoryTheory.Tor` of {name}`ModuleCat`
+over $`R`.
 
-Symmetrically, an `R`-module `Y` is a right `Rᵐᵒᵖ`-module through restriction of scalars along
-`(RingEquiv.opOp R).symm`, and an `R`-module `X` is a left `Rᵐᵒᵖ`-module. The balanced tensor
-product `Y ⊗_{Rᵐᵒᵖ} X` is then `X ⊗ Y`, naturally in both modules
-(`TauCeti.BalancedTensorProduct.functorMulOppositeIsoTensoringRight`, with components
-`TauCeti.BalancedTensorProduct.tensorObjMulOppositeIsoTensorObj` sending `y ⊗ x` to `x ⊗ₜ y`), so
-the bifunctor `functor R Rᵐᵒᵖ`, with these restrictions, is `tensoringRight (ModuleCat R)`.
-Its left derived functors in `X` compute Mathlib's `CategoryTheory.Tor' (ModuleCat R)`.
+Symmetrically, an $`R`-module $`Y` is a right $`R^{mop}`-module through restriction of scalars along
+the inverse of {name}`RingEquiv.opOp` for $`R`, and an $`R`-module $`X` is a left $`R^{mop}`-module.
+The balanced tensor product $`Y \otimes_{R^{mop}} X` is then $`X \otimes Y`, naturally in both
+modules ({forward}`TauCeti.BalancedTensorProduct.functorMulOppositeIsoTensoringRight`, with
+components {forward}`TauCeti.BalancedTensorProduct.tensorObjMulOppositeIsoTensorObj` sending
+$`y \otimes x` to $`x \otimes_{\mathrm{t}} y`), so the bifunctor
+$`\operatorname{functor}(R, R^{mop})`, with these restrictions, is
+{name}`CategoryTheory.MonoidalCategory.tensoringRight` of {name}`ModuleCat` over $`R`. Its left
+derived functors in $`X` compute Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Monoidal.Tor")}`CategoryTheory.Tor'` of {name}`ModuleCat`
+over $`R`.
 
 ## Implementation notes
 
-For a fixed `R`-module this is the comparison
-`TauCeti.BalancedTensorProduct.tensorProductEquiv` of the balanced tensor product over a
-commutative ring with Mathlib's tensor product. In `TauCeti.BalancedTensorProduct.functor R R`,
-however, the ground ring acts on the left module `N` through
-`TauCeti.BalancedTensorProduct.moduleLeft`, a second `Module R N` structure besides the given one
-which balances the tensor product, so the two cannot be told apart by instance search. The
-comparison is therefore built directly from the universal properties of the two tensor products,
-passing the ground-ring action on `N` explicitly.
+For a fixed $`R`-module this is the comparison
+{name (scope := "TauCeti.LinearAlgebra.TensorProduct.Balanced.Commutative")}`TauCeti.BalancedTensorProduct.tensorProductEquiv`
+of the balanced tensor product over a commutative ring with Mathlib's tensor product. In
+{name}`TauCeti.BalancedTensorProduct.functor` applied to $`R` and $`R`, however, the ground ring
+acts on the left module $`N` through {name}`TauCeti.BalancedTensorProduct.moduleLeft`, a second
+{name}`Module` $`R` $`N` structure besides the given one which balances the tensor product, so the
+two cannot be told apart by instance search. The comparison is therefore built directly from the
+universal properties of the two tensor products, passing the ground-ring action on $`N` explicitly.
 
 ## References
 
-* S. Mac Lane, *Categories for the Working Mathematician*, 2nd ed., §IX.6, p. 226, for the
+* S. Mac Lane, _Categories for the Working Mathematician_, 2nd ed., §IX.6, p. 226, for the
   description of the tensor product over a ring by the balancing relations.
 -/
 
@@ -59,26 +69,26 @@ namespace TauCeti.BalancedTensorProduct
 
 variable {R : Type u} [CommRing R]
 
-/-- An `R`-module viewed as a right `R`-module. -/
+/-- An {lean}`R`-module viewed as a right {lean}`R`-module. -/
 private abbrev opObj (X : ModuleCat.{u} R) : ModuleCat.{u} Rᵐᵒᵖ :=
   (ModuleCat.restrictScalars (RingEquiv.toOpposite R).symm.toRingHom).obj X
 
-/-- On an `R`-module viewed as a right `R`-module, the ground-ring action `moduleRight` used by
-`functor R R` is the given action. -/
+/-- On an {lean}`R`-module viewed as a right {lean}`R`-module, the ground-ring action
+{name}`moduleRight` used by {lean}`functor R R` is the given action. -/
 private theorem moduleRight_smul_eq (X : ModuleCat.{u} R) (r : R) (x : (opObj X)) :
     @HSMul.hSMul R _ _ (@instHSMul _ _ (moduleRight R (opObj X)).toSMul) r x =
       @HSMul.hSMul R X X _ r x :=
   -- Restriction of scalars acts through `(RingEquiv.toOpposite R).symm (op r) = r`.
   (moduleRight_smul R _ r x).trans rfl
 
-/-- On an `R`-module, the ground-ring action `moduleLeft` used by `functor R R` is the given
-action. -/
+/-- On an {lean}`R`-module, the ground-ring action {name}`moduleLeft` used by {lean}`functor R R` is
+the given action. -/
 private theorem moduleLeft_smul_eq (N : ModuleCat.{u} R) (r : R) (n : N) :
     @HSMul.hSMul R _ _ (@instHSMul _ _ (moduleLeft R N).toSMul) r n = r • n :=
   -- `algebraMap R R` is the identity.
   (moduleLeft_smul R _ r n).trans rfl
 
-/-- The pure tensor `x ⊗ₜ n` of `X ⊗ N`. -/
+/-- The pure tensor $`x \otimes_{\mathrm{t}} n` of $`X \otimes N`. -/
 private def tmulRight (X N : ModuleCat.{u} R) (x : X) (n : N) : (X ⊗ N : ModuleCat.{u} R) :=
   x ⊗ₜ[R] n
 
@@ -98,7 +108,8 @@ private theorem tmulRight_smul_right (X N : ModuleCat.{u} R) (r : R) (x : X) (n 
     tmulRight X N x (r • n) = r • tmulRight X N x n :=
   TensorProduct.tmul_smul r x n
 
-/-- The bilinear map `(x, n) ↦ x ⊗ₜ n`, for the ground-ring actions used by `functor R R`. -/
+/-- The bilinear map {lean}`fun (x : X) (n : N) ↦ x ⊗ₜ[R] n`, for the ground-ring actions used by
+{lean}`functor R R`. -/
 private def tmulRightBilin (X N : ModuleCat.{u} R) :
     letI := moduleRight R (opObj X)
     letI := moduleLeft R N
@@ -119,8 +130,8 @@ private theorem tmulRightBilin_balance (X N : ModuleCat.{u} R) (a : R) (x : (opO
   -- Restriction of scalars acts through `(RingEquiv.toOpposite R).symm (op a) = a`.
   TensorProduct.smul_tmul (M := X) a x n
 
-/-- The pure tensor `x ⊗ n` of the balanced tensor product of `X`, viewed as a right `R`-module,
-with `N`. -/
+/-- The pure tensor $`x \otimes n` of the balanced tensor product of {lean}`X`, viewed as a right
+{lean}`R`-module, with {lean}`N`. -/
 private def tmulLeft (X N : ModuleCat.{u} R) (x : X) (n : N) : tensorObj R (opObj X) N :=
   letI := moduleRight R (opObj X)
   letI := moduleLeft R N
@@ -155,7 +166,7 @@ private theorem tmulLeft_smul_right (X N : ModuleCat.{u} R) (r : R) (x : X) (n :
     (moduleLeft_smul_eq N r n)).symm.trans
     (@tmul_smul R R (opObj X) N _ _ _ _ _ _ _ N.isModule r x n)
 
-/-- The map `x ⊗ n ↦ x ⊗ₜ n` from the balanced tensor product. -/
+/-- The map $`x \otimes n \mapsto x \otimes_{\mathrm{t}} n` from the balanced tensor product. -/
 private def toTensorObj (X N : ModuleCat.{u} R) : tensorObj R (opObj X) N ⟶ X ⊗ N :=
   letI := moduleRight R (opObj X)
   letI := moduleLeft R N
@@ -169,7 +180,7 @@ private theorem toTensorObj_tmulLeft (X N : ModuleCat.{u} R) (x : X) (n : N) :
   @lift_tmul R R (opObj X) N _ _ _ _ _ _ _ N.isModule _ _ _ (tmulRightBilin X N)
     (tmulRightBilin_balance X N) x n
 
-/-- The map `x ⊗ₜ n ↦ x ⊗ n` to the balanced tensor product. -/
+/-- The map $`x \otimes_{\mathrm{t}} n \mapsto x \otimes n` to the balanced tensor product. -/
 private def ofTensorObj (X N : ModuleCat.{u} R) : X ⊗ N ⟶ tensorObj R (opObj X) N :=
   ModuleCat.ofHom <| TensorProduct.lift <| LinearMap.mk₂ R (tmulLeft X N) (tmulLeft_add_left X N)
     (tmulLeft_smul_left X N) (tmulLeft_add_right X N) (tmulLeft_smul_right X N)
@@ -178,8 +189,9 @@ private theorem ofTensorObj_tmul (X N : ModuleCat.{u} R) (x : X) (n : N) :
     ofTensorObj X N (x ⊗ₜ[R] n) = tmulLeft X N x n :=
   (rfl)
 
-/-- For `R`-modules `X` and `N`, the balanced tensor product of `X`, viewed as a right `R`-module,
-with `N` is the monoidal tensor product `X ⊗ N` in `ModuleCat R`. -/
+/-- For {lean}`R`-modules {lean}`X` and {lean}`N`, the balanced tensor product of {lean}`X`, viewed
+as a right {lean}`R`-module, with {lean}`N` is the monoidal tensor product $`X \otimes N` in
+{lean}`ModuleCat R`. -/
 def tensorObjIsoTensorObj (X N : ModuleCat.{u} R) :
     tensorObj R ((ModuleCat.restrictScalars (RingEquiv.toOpposite R).symm.toRingHom).obj X) N ≅
       X ⊗ N where
@@ -192,8 +204,9 @@ def tensorObjIsoTensorObj (X N : ModuleCat.{u} R) :
   inv_hom_id := ModuleCat.MonoidalCategory.tensor_ext fun x n ↦
     (congrArg (toTensorObj X N) (ofTensorObj_tmul X N x n)).trans (toTensorObj_tmulLeft X N x n)
 
-/-- `tensorObjIsoTensorObj` sends `x ⊗ n` to `x ⊗ₜ n`. In the balanced tensor product the ground
-ring `R` acts on `N` through `moduleLeft`, while the balancing action is the given one. -/
+/-- {name}`tensorObjIsoTensorObj` sends $`x \otimes n` to $`x \otimes_{\mathrm{t}} n`. In the
+balanced tensor product the ground ring {lean}`R` acts on {lean}`N` through {name}`moduleLeft`,
+while the balancing action is the given one. -/
 theorem tensorObjIsoTensorObj_hom_tmul (X N : ModuleCat.{u} R) (x : X) (n : N) :
     (letI := moduleRight R
        ((ModuleCat.restrictScalars (RingEquiv.toOpposite R).symm.toRingHom).obj X)
@@ -203,7 +216,8 @@ theorem tensorObjIsoTensorObj_hom_tmul (X N : ModuleCat.{u} R) (x : X) (n : N) :
       x ⊗ₜ[R] n :=
   toTensorObj_tmulLeft X N x n
 
-/-- The inverse of `tensorObjIsoTensorObj` sends `x ⊗ₜ n` to `x ⊗ n`. -/
+/-- The inverse of {name}`tensorObjIsoTensorObj` sends $`x \otimes_{\mathrm{t}} n` to
+$`x \otimes n`. -/
 theorem tensorObjIsoTensorObj_inv_tmul (X N : ModuleCat.{u} R) (x : X) (n : N) :
     (tensorObjIsoTensorObj X N).inv (x ⊗ₜ[R] n) =
       letI := moduleRight R
@@ -212,7 +226,7 @@ theorem tensorObjIsoTensorObj_inv_tmul (X N : ModuleCat.{u} R) (x : X) (n : N) :
         _ _ _ _ _ _ (moduleLeft R N) _ x n :=
   ofTensorObj_tmul X N x n
 
-/-- `tensorObjIsoTensorObj` is natural in both factors. -/
+/-- {name}`tensorObjIsoTensorObj` is natural in both factors. -/
 @[reassoc]
 theorem tensorHom_comp_tensorObjIsoTensorObj_hom {X X' : ModuleCat.{u} R} (f : X ⟶ X')
     {N N' : ModuleCat.{u} R} (g : N ⟶ N') :
@@ -226,9 +240,9 @@ theorem tensorHom_comp_tensorObjIsoTensorObj_hom {X X' : ModuleCat.{u} R} (f : X
         (congrArg (f ⊗ₘ g) (toTensorObj_tmulLeft X N x n).symm))
 
 variable (R) in
-/-- Over a commutative ring `R`, the balanced tensor product bifunctor, with its first argument an
-`R`-module viewed as a right `R`-module, is the tensor product bifunctor of the monoidal category
-`ModuleCat R`. -/
+/-- Over a commutative ring {lean}`R`, the balanced tensor product bifunctor, with its first
+argument an {lean}`R`-module viewed as a right {lean}`R`-module, is the tensor product bifunctor of
+the monoidal category {lean}`ModuleCat R`. -/
 def functorIsoTensoringLeft :
     ModuleCat.restrictScalars.{u} (RingEquiv.toOpposite R).symm.toRingHom ⋙ functor R R ≅
       tensoringLeft (ModuleCat.{u} R) :=
@@ -262,27 +276,29 @@ theorem functorIsoTensoringLeft_inv_app_app (X N : ModuleCat.{u} R) :
 
 /-! ### Tensoring on the right -/
 
-/-- An `R`-module viewed as a right `Rᵐᵒᵖ`-module. -/
+/-- An {lean}`R`-module viewed as a right $`R^{mop}`-module. -/
 private abbrev opOpObj (Y : ModuleCat.{u} R) : ModuleCat.{u} Rᵐᵒᵖᵐᵒᵖ :=
   (ModuleCat.restrictScalars (RingEquiv.opOp R).symm.toRingHom).obj Y
 
-/-- On an `R`-module viewed as a right `Rᵐᵒᵖ`-module, the ground-ring action `moduleRight` used by
-`functor R Rᵐᵒᵖ` is the given action. -/
+/-- On an {lean}`R`-module viewed as a right $`R^{mop}`-module, the ground-ring action
+{name}`moduleRight` used by {lean}`functor R Rᵐᵒᵖ` is the given action. -/
 private theorem moduleRight_opOpObj_smul_eq (Y : ModuleCat.{u} R) (r : R) (y : opOpObj Y) :
     @HSMul.hSMul R _ _ (@instHSMul _ _ (moduleRight R (opOpObj Y)).toSMul) r y =
       @HSMul.hSMul R Y Y _ r y :=
   -- Restriction of scalars acts through `(RingEquiv.opOp R).symm (op (op r)) = r`.
   (moduleRight_smul R _ r y).trans rfl
 
-/-- On an `R`-module viewed as a left `Rᵐᵒᵖ`-module, the ground-ring action `moduleLeft` used by
-`functor R Rᵐᵒᵖ` is the given action. -/
+/-- On an {lean}`R`-module viewed as a left $`R^{mop}`-module, the ground-ring action
+{name}`moduleLeft` used by {lean}`functor R Rᵐᵒᵖ` is the given action. -/
 private theorem moduleLeft_opObj_smul_eq (X : ModuleCat.{u} R) (r : R) (x : opObj X) :
     @HSMul.hSMul R _ _ (@instHSMul _ _ (moduleLeft R (opObj X)).toSMul) r x =
       @HSMul.hSMul R X X _ r x :=
   -- Restriction of scalars acts through `(RingEquiv.toOpposite R).symm (op r) = r`.
   (moduleLeft_smul R _ r x).trans rfl
 
-/-- The bilinear map `(y, x) ↦ x ⊗ₜ y`, for the ground-ring actions used by `functor R Rᵐᵒᵖ`. -/
+/-- The bilinear map {lean}`fun (y : Y) (x : X) ↦ x ⊗ₜ[R] y`, for the ground-ring actions used by
+{lean}`functor R Rᵐᵒᵖ`.
+-/
 private def tmulRightSwapBilin (X Y : ModuleCat.{u} R) :
     letI := moduleRight R (opOpObj Y)
     letI := moduleLeft R (opObj X)
@@ -305,15 +321,15 @@ private theorem tmulRightSwapBilin_balance (X Y : ModuleCat.{u} R) (a : Rᵐᵒ�
   -- Both restrictions of scalars act through `unop a`.
   (TensorProduct.smul_tmul (M := X) (N := Y) a.unop x y).symm
 
-/-- The pure tensor `y ⊗ x` of the balanced tensor product of `Y`, viewed as a right
-`Rᵐᵒᵖ`-module, with `X`, viewed as a left `Rᵐᵒᵖ`-module. -/
+/-- The pure tensor $`y \otimes x` of the balanced tensor product of {lean}`Y`, viewed as a right
+$`R^{mop}`-module, with {lean}`X`, viewed as a left $`R^{mop}`-module. -/
 private def tmulLeftSwap (X Y : ModuleCat.{u} R) (x : X) (y : Y) :
     tensorObj R (opOpObj Y) (opObj X) :=
   letI := moduleRight R (opOpObj Y)
   letI := moduleLeft R (opObj X)
   tmul R Rᵐᵒᵖ (M := opOpObj Y) (N := opObj X) y x
 
-/-- The map `y ⊗ x ↦ x ⊗ₜ y` from the balanced tensor product. -/
+/-- The map $`y \otimes x \mapsto x \otimes_{\mathrm{t}} y` from the balanced tensor product. -/
 private def toTensorObjSwap (X Y : ModuleCat.{u} R) :
     tensorObj R (opOpObj Y) (opObj X) ⟶ X ⊗ Y :=
   letI := moduleRight R (opOpObj Y)
@@ -326,7 +342,7 @@ private theorem toTensorObjSwap_tmulLeftSwap (X Y : ModuleCat.{u} R) (x : X) (y 
   letI := moduleLeft R (opObj X)
   lift_tmul (tmulRightSwapBilin X Y) (tmulRightSwapBilin_balance X Y) y x
 
-/-- The map `x ⊗ₜ y ↦ y ⊗ x` to the balanced tensor product. -/
+/-- The map $`x \otimes_{\mathrm{t}} y \mapsto y \otimes x` to the balanced tensor product. -/
 private def ofTensorObjSwap (X Y : ModuleCat.{u} R) :
     X ⊗ Y ⟶ tensorObj R (opOpObj Y) (opObj X) :=
   letI := moduleRight R (opOpObj Y)
@@ -347,9 +363,9 @@ private theorem ofTensorObjSwap_tmul (X Y : ModuleCat.{u} R) (x : X) (y : Y) :
     ofTensorObjSwap X Y (x ⊗ₜ[R] y) = tmulLeftSwap X Y x y :=
   (rfl)
 
-/-- For `R`-modules `X` and `Y`, the balanced tensor product over `Rᵐᵒᵖ` of `Y`, viewed as a right
-`Rᵐᵒᵖ`-module, with `X`, viewed as a left `Rᵐᵒᵖ`-module, is the monoidal tensor product `X ⊗ Y` in
-`ModuleCat R`. -/
+/-- For {lean}`R`-modules {lean}`X` and {lean}`Y`, the balanced tensor product over $`R^{mop}` of
+{lean}`Y`, viewed as a right $`R^{mop}`-module, with {lean}`X`, viewed as a left $`R^{mop}`-module,
+is the monoidal tensor product $`X \otimes Y` in {lean}`ModuleCat R`. -/
 def tensorObjMulOppositeIsoTensorObj (X Y : ModuleCat.{u} R) :
     tensorObj R ((ModuleCat.restrictScalars (RingEquiv.opOp R).symm.toRingHom).obj Y)
         ((ModuleCat.restrictScalars (RingEquiv.toOpposite R).symm.toRingHom).obj X) ≅
@@ -364,7 +380,7 @@ def tensorObjMulOppositeIsoTensorObj (X Y : ModuleCat.{u} R) :
     (congrArg (toTensorObjSwap X Y) (ofTensorObjSwap_tmul X Y x y)).trans
       (toTensorObjSwap_tmulLeftSwap X Y x y)
 
-/-- `tensorObjMulOppositeIsoTensorObj` sends `y ⊗ x` to `x ⊗ₜ y`. -/
+/-- {name}`tensorObjMulOppositeIsoTensorObj` sends $`y \otimes x` to $`x \otimes_{\mathrm{t}} y`. -/
 theorem tensorObjMulOppositeIsoTensorObj_hom_tmul (X Y : ModuleCat.{u} R) (x : X) (y : Y) :
     (letI := moduleRight R
        ((ModuleCat.restrictScalars (RingEquiv.opOp R).symm.toRingHom).obj Y)
@@ -376,7 +392,8 @@ theorem tensorObjMulOppositeIsoTensorObj_hom_tmul (X Y : ModuleCat.{u} R) (x : X
       x ⊗ₜ[R] y :=
   toTensorObjSwap_tmulLeftSwap X Y x y
 
-/-- The inverse of `tensorObjMulOppositeIsoTensorObj` sends `x ⊗ₜ y` to `y ⊗ x`. -/
+/-- The inverse of {name}`tensorObjMulOppositeIsoTensorObj` sends $`x \otimes_{\mathrm{t}} y` to
+$`y \otimes x`. -/
 theorem tensorObjMulOppositeIsoTensorObj_inv_tmul (X Y : ModuleCat.{u} R) (x : X) (y : Y) :
     (tensorObjMulOppositeIsoTensorObj X Y).inv (x ⊗ₜ[R] y) =
       letI := moduleRight R
@@ -387,7 +404,7 @@ theorem tensorObjMulOppositeIsoTensorObj_inv_tmul (X Y : ModuleCat.{u} R) (x : X
         (N := (ModuleCat.restrictScalars (RingEquiv.toOpposite R).symm.toRingHom).obj X) y x :=
   ofTensorObjSwap_tmul X Y x y
 
-/-- `tensorObjMulOppositeIsoTensorObj` is natural in both factors. -/
+/-- {name}`tensorObjMulOppositeIsoTensorObj` is natural in both factors. -/
 @[reassoc]
 theorem tensorHom_comp_tensorObjMulOppositeIsoTensorObj_hom {X X' : ModuleCat.{u} R}
     (f : X ⟶ X') {Y Y' : ModuleCat.{u} R} (g : Y ⟶ Y') :
@@ -402,10 +419,10 @@ theorem tensorHom_comp_tensorObjMulOppositeIsoTensorObj_hom {X X' : ModuleCat.{u
         (congrArg (f ⊗ₘ g) (toTensorObjSwap_tmulLeftSwap X Y x y).symm))
 
 variable (R) in
-/-- Over a commutative ring `R`, the balanced tensor product bifunctor over `Rᵐᵒᵖ`, with both
-arguments `R`-modules viewed as modules over `Rᵐᵒᵖ` and with its arguments swapped, is the tensor
-product bifunctor `tensoringRight` of the monoidal category `ModuleCat R`: its value at `Y` and `X`
-is `Y ⊗_{Rᵐᵒᵖ} X ≅ X ⊗ Y`. -/
+/-- Over a commutative ring {lean}`R`, the balanced tensor product bifunctor over $`R^{mop}`, with
+both arguments {lean}`R`-modules viewed as modules over $`R^{mop}` and with its arguments swapped,
+is the tensor product bifunctor {name}`tensoringRight` of the monoidal category {lean}`ModuleCat R`:
+its value at $`Y` and $`X` is $`Y \otimes_{R^{mop}} X \cong X \otimes Y`. -/
 def functorMulOppositeIsoTensoringRight :
     ModuleCat.restrictScalars.{u} (RingEquiv.opOp R).symm.toRingHom ⋙ functor R Rᵐᵒᵖ ⋙
         (Functor.whiskeringLeft _ _ _).obj

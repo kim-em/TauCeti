@@ -11,23 +11,27 @@ import Mathlib.RingTheory.Finiteness.Projective
 import TauCeti.LinearAlgebra.LinearMap.Comp
 import TauCeti.LinearAlgebra.TensorProduct.Tower
 import TauCeti.Logic.Function.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of linear-map spaces
 
-For a finite projective source module, extending the scalars of the space of linear maps is the
-same as taking linear maps between the scalar-extended modules: if `P` and `Q` are base changes
-of `M` and `N` to `S`, then `P →ₗ[S] Q` is the base change of `M →ₗ[R] N`
-(`IsBaseChange.linearMapLeftRight_of_projective`). Mathlib proves this for a finite free source
-(`IsBaseChange.linearMapLeftRight`); a finite projective module is a retract of a finite free one,
-and the comparison map is natural in the source, so the free case passes to retracts.
+For a finite projective source module, extending the scalars of the space of linear maps is the same
+as taking linear maps between the scalar-extended modules: if $`P` and $`Q` are base changes of $`M`
+and $`N` to $`S`, then the module of $`S`-linear maps from $`P` to $`Q` is the base change of
+$`\operatorname{Hom}_R(M, N)` ({forward}`IsBaseChange.linearMapLeftRight_of_projective`).
+Mathlib proves this for a finite free source ({name}`IsBaseChange.linearMapLeftRight`); a finite
+projective module is a retract of a finite free one, and the comparison map is natural in the
+source, so the free case passes to retracts.
 
-This file also identifies Mathlib's `LinearMap.baseChangeHom` as the scalar-extension map, so
-`IsBaseChange.equiv` supplies the comparison equivalence and `IsBaseChange.equiv_tmul` evaluates
-it on pure tensors.
+This file also identifies Mathlib's {name}`LinearMap.baseChangeHom` as the scalar-extension map, so
+{name}`IsBaseChange.equiv` supplies the comparison equivalence and {name}`IsBaseChange.equiv_tmul`
+evaluates it on pure tensors.
 
-`Module.End.baseChangeAlgEquiv` packages the endomorphism comparison as an algebra equivalence,
-with composition as multiplication, for finite projective modules.
+{forward}`Module.End.baseChangeAlgEquiv` packages the endomorphism comparison as an algebra
+equivalence, with composition as multiplication, for finite projective modules.
 -/
 
 public section
@@ -41,10 +45,11 @@ variable {R S M N P Q : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S]
   [AddCommMonoid P] [Module R P] [Module S P] [IsScalarTower R S P]
   [AddCommMonoid Q] [Module R Q] [Module S Q] [IsScalarTower R S Q]
 
-/-- **Linear maps out of a finite projective module commute with base change.** If `α : M → P`
-and `β : N → Q` exhibit `P` and `Q` as the base changes of `M` and `N` to `S`, and `M` is finite
-projective, then `P →ₗ[S] Q` is the base change of `M →ₗ[R] N`, through the map sending `g` to the
-unique `S`-linear map `P → Q` extending `β ∘ g`. -/
+/-- *Linear maps out of a finite projective module commute with base change.* If $`\alpha : M \to P`
+and $`\beta : N \to Q` exhibit {lean}`P` and {lean}`Q` as the base changes of {lean}`M` and
+{lean}`N` to {lean}`S`, and {lean}`M` is finite projective, then {lean}`P →ₗ[S] Q` is the base
+change of {lean}`M →ₗ[R] N`, through the map sending $`g` to the unique {lean}`S`-linear map
+$`P \to Q` extending $`\beta \circ g`. -/
 theorem linearMapLeftRight_of_projective [Module.Finite R M] [Module.Projective R M]
     {α : M →ₗ[R] P} (j : IsBaseChange S α) {β : N →ₗ[R] Q} (k : IsBaseChange S β) :
     IsBaseChange S (linearMapLeftRightHom j β) := by
@@ -118,7 +123,7 @@ variable (R S M : Type*) [CommSemiring R] [CommSemiring S] [Algebra R S]
   [AddCommMonoid M] [Module R M] [Module.Projective R M] [Module.Finite R M]
 
 /-- The endomorphism algebra of a finite projective module commutes with arbitrary scalar
-extension. A pure tensor `s ⊗ f` acts as `s` times the scalar extension of `f`. -/
+extension. A pure tensor $`s \otimes f` acts as $`s` times the scalar extension of $`f`. -/
 noncomputable def baseChangeAlgEquiv :
     S ⊗[R] Module.End R M ≃ₐ[S] Module.End S (S ⊗[R] M) :=
   AlgEquiv.ofBijective (LinearMap.tensorProductEnd R S M) (by

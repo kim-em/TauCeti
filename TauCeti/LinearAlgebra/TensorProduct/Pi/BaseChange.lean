@@ -6,13 +6,17 @@ Authors: Codex
 module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension and reindexing of finite coordinate modules
 
-`piBaseChangeEquiv` combines `piScalarRight` with reindexing along `e : ι ≃ κ` to compare
-coordinate presentations of projective spaces after a change of coefficients in
-`Proj.symmetricAlgebraPiBaseChangeMap`.
+{forward (full := TensorProduct.piBaseChangeEquiv)}`piBaseChangeEquiv` combines
+{forward_lean (ns := TensorProduct)}`piScalarRight` with reindexing along $`e : \iota \simeq \kappa`
+to compare coordinate presentations of projective spaces after a change of coefficients in
+{name (scope := "TauCeti.AlgebraicGeometry.ProjectiveSpectrum.SymmetricAlgebra.BaseChange")}`Proj.symmetricAlgebraPiBaseChangeMap`.
 -/
 
 public section

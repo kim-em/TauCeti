@@ -10,20 +10,23 @@ public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Isomet
 public import TauCeti.RingTheory.Idempotents.Module.Split
 import TauCeti.LinearAlgebra.Dual.Transpose
 
+set_option doc.verso true
+
 /-!
 # Dual coordinates on a split Hermitian space
 
-For a signed Hermitian form over the exchange involution of `F × F`, the two idempotents
-`(1, 0)` and `(0, 1)` give totally isotropic summands. If `V` is finite-dimensional over
-the field `F`, the first component of the form gives a perfect pairing of the two summands.
-Thus a vector has canonical coordinates in `A × Module.Dual F A`, where `A = (1, 0) • V`.
+For a signed Hermitian form over the exchange involution of $`F \times F`, the two idempotents
+$`(1, 0)` and $`(0, 1)` give totally isotropic summands. If $`V` is finite-dimensional over the
+field $`F`, the first component of the form gives a perfect pairing of the two summands. Thus a
+vector has canonical coordinates in $`A \times A^{*}` (with $`A^{*}` the {name}`Module.Dual` of $`A`
+over $`F`), where $`A = (1, 0) \cdot V`.
 
 A split-linear map acts independently on the idempotent summands. In dual coordinates it
 acts by a vector map and the transpose of a map in the opposite direction.
 
-In these coordinates the signed Hermitian pairing of `(x, ℓ)` and `(y, k)` is
-`(ℓ y, ε • k x)`. A linear automorphism preserves the pairing precisely when it
-acts by an automorphism on `A` and by its inverse dual on the other summand.
+In these coordinates the signed Hermitian pairing of $`(x, \mathcal{l})` and $`(y, k)` is
+$`(\mathcal{l} y, \varepsilon \cdot k x)`. A linear automorphism preserves the pairing precisely
+when it acts by an automorphism on $`A` and by its inverse dual on the other summand.
 
 ## References
 
@@ -175,8 +178,8 @@ variable {W : Type*} [AddCommGroup W] [Module (F × F) W] [Module F W] [IsScalar
 variable [Module.Finite F W] {ε' : ℤˣ}
   (J : SignedHermitianSpace (F × F) W (RingEquiv.prodComm : F × F ≃+* F × F) ε')
 
-/-- Split Hom coordinates. The pair `(A,B)` acts by `A` on the vector summand and by the
-transpose of `B` on the functional summand. -/
+/-- Split Hom coordinates. The pair $`(A,B)` acts by $`A` on the vector summand and by the
+transpose of $`B` on the functional summand. -/
 noncomputable def splitHomEquiv :
     ((splitFst F V →ₗ[F] splitFst F W) × (splitFst F W →ₗ[F] splitFst F V)) ≃ₗ[F]
       (V →ₗ[F × F] W) :=
@@ -264,8 +267,8 @@ theorem coe_splitIsometryGroupEquiv_apply (e : H.form.isometryGroup) (x : splitF
     (H.splitIsometryGroupEquiv e x : V) = (e : V ≃ₗ[F × F] V) x := by
   exact LinearEquiv.coe_smulTopCongr_apply (e : V ≃ₗ[F × F] V) (1, 0) x
 
-/-- In split coordinates, the inverse of the restriction isomorphism acts by `g` on vectors and
-by the dual of `g.symm` on functionals. -/
+/-- In split coordinates, the inverse of the restriction isomorphism acts by {lean}`g` on vectors
+and by the dual of {lean}`g.symm` on functionals. -/
 @[simp]
 theorem splitCoordinates_splitIsometryGroupEquiv_symm_apply
     (g : splitFst F V ≃ₗ[F] splitFst F V) (v : V) :

@@ -7,28 +7,32 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import TauCeti.LinearAlgebra.Dimension.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spreading families of linear maps
 
-A family `(B s)_{s ∈ Θ}` of linear maps `V → W` *spreads with error `η`* if for every subspace
-`F ⊆ W`, of share `α = dim F / dim W` (with `α = 0` when `W = 0`), the preimage of `F` under some
-`B s` has dimension at most `((1 + α) / 2 + η) dim V`. A spreading family is a supply of maps whose
-images keep adding new directions: a greedy choice of logarithmically many of them spans almost
-all of `W`. This is the linear algebra behind the "few translates" step of second-moment
-arguments, where the family consists of the translates of one map by a finite group.
+A family $`(B s)_{s \in \Theta}` of linear maps $`V \to W` _spreads with error $`\eta`_ if for every
+subspace $`F \subseteq W`, of share $`\alpha = \dim F / \dim W` (with $`\alpha = 0` when $`W = 0`),
+the preimage of $`F` under some $`B(s)` has dimension at most $`((1 + \alpha) / 2 + \eta) \dim V`. A
+spreading family is a supply of maps whose images keep adding new directions: a greedy choice of
+logarithmically many of them spans almost all of $`W`. This is the linear algebra behind the "few
+translates" step of second-moment arguments, where the family consists of the translates of one map
+by a finite group.
 
-Throughout, `dim` is `Module.finrank`, which is `0` on an infinite-dimensional space; the notions
-and bounds are meant for finite-dimensional `V` and `W`.
+Throughout, $`\dim` is {name}`Module.finrank`, which is $`0` on an infinite-dimensional space; the
+notions and bounds are meant for finite-dimensional $`V` and $`W`.
 
 ## Main definitions and results
 
-* `TauCeti.IsSpread B η`: the family `B` spreads with error `η`.
-* `TauCeti.IsSpread.exists_card_mul_finrank_le_and_le_finrank_biSup_range`: if `V` is
-  finite-dimensional and nonzero (`0 < dim V`) and `B` spreads with error `3ε/2`, where
-  `0 < ε < 1/16`, then the images of a set `t` of maps with
-  `#t dim V ≤ (5/2) (1 + log (1 / (16 ε))) dim W` together span at least `(1 - 16 ε) dim W`
-  dimensions.
+* {forward_lean}`TauCeti.IsSpread B η`: the family $`B` spreads with error $`\eta`.
+* {forward}`TauCeti.IsSpread.exists_card_mul_finrank_le_and_le_finrank_biSup_range`: if $`V` is
+  finite-dimensional and nonzero ($`0 < \dim V`) and $`B` spreads with error $`3\varepsilon/2`,
+  where $`0 < \varepsilon < 1/16`, then the images of a set $`t` of maps with
+  $`\#t \dim V \le \frac{5}{2} \left(1 + \log \frac{1}{16 \varepsilon}\right) \dim W` together span
+  at least $`(1 - 16 \varepsilon) \dim W` dimensions.
 
 ## References
 
@@ -36,11 +40,12 @@ The greedy covering with a logarithmic loss is that of L. A. Wolsey, *An analysi
 algorithm for the submodular set covering problem*, Combinatorica 2 (1982), 385–393, here for the
 dimension of a sum of images.
 
-These results are adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic PBC), file `src/New/Spanning/SecondMoment/FewTranslates.lean`
-(`New.IsSpread`, `New.IsSpread.exists_codim_le`, `New.IsSpread.exists_codim_le_max`,
-`New.IsSpread.exists_few_le_finrank_iSup_range`), where they are stated for complex vector
-spaces; here they hold over any division ring. `TauCeti.IsSpread.comp_linearEquiv` is from
+These results are adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright
+2026 Anthropic PBC), file
+[src/New/Spanning/SecondMoment/FewTranslates.lean](https://github.com/lsernau/grh-lean/blob/main/src/New/Spanning/SecondMoment/FewTranslates.lean)
+(New.IsSpread, New.IsSpread.exists_codim_le, New.IsSpread.exists_codim_le_max,
+New.IsSpread.exists_few_le_finrank_iSup_range), where they are stated for complex vector spaces;
+here they hold over any division ring. {forward}`TauCeti.IsSpread.comp_linearEquiv` is from
 TauCetiProject/TauCeti#50604 by sqrt-of-2.
 -/
 
@@ -54,11 +59,12 @@ namespace TauCeti
 variable {K V W Θ : Type*} [DivisionRing K] [AddCommGroup V] [Module K V]
   [AddCommGroup W] [Module K W]
 
-/-- A family `(B s)_{s ∈ Θ}` of linear maps *spreads with error `η`* if for every subspace `F` of
-the target, of share `α = dim F / dim W` (with `α = 0` when `dim W = 0`), the preimage of `F`
-under some `B s` has dimension at most `((1 + α) / 2 + η) dim V`. Here `dim` is
-`Module.finrank`, which is `0` on an infinite-dimensional space, so the notion is meant for
-finite-dimensional `V` and `W`. -/
+/-- A family $`(B s)_{s \in \Theta}` of linear maps _spreads with error {lean}`η`_ if for every
+subspace $`F` of the target, of share $`\alpha = \dim F / \dim W` (with $`\alpha = 0` when
+$`\dim W = 0`), the preimage of $`F` under some $`B(s)` has dimension at most
+$`((1 + \alpha) / 2 + \eta) \dim V`. Here $`\dim` is {name}`Module.finrank`, which is $`0` on an
+infinite-dimensional space, so the notion is meant for finite-dimensional {lean}`V` and {lean}`W`.
+-/
 def IsSpread (B : Θ → V →ₗ[K] W) (η : ℝ) : Prop :=
   ∀ F : Submodule K W, ∃ s : Θ,
     (finrank K (F.comap (B s)) : ℝ) ≤ ((1 + finrank K F / finrank K W) / 2 + η) * finrank K V
@@ -72,8 +78,8 @@ theorem isSpread_iff {B : Θ → V →ₗ[K] W} {η : ℝ} :
 theorem IsSpread.mono {B : Θ → V →ₗ[K] W} {η η' : ℝ} (hB : IsSpread B η) (h : η ≤ η') :
     IsSpread B η' := fun F ↦ (hB F).imp fun _ hs ↦ hs.trans (by gcongr)
 
-/-- A nonempty family on a finite-dimensional source spreads with any error `η ≥ 1/2`: every
-preimage has dimension at most `dim V`. -/
+/-- A nonempty family on a finite-dimensional source spreads with any error $`\eta \ge 1/2`: every
+preimage has dimension at most $`\dim V`. -/
 theorem isSpread_of_one_half_le [Nonempty Θ] [FiniteDimensional K V] (B : Θ → V →ₗ[K] W)
     {η : ℝ} (hη : 1 / 2 ≤ η) : IsSpread B η := by
   refine fun F ↦ ⟨Classical.arbitrary Θ, ?_⟩
@@ -97,9 +103,10 @@ theorem IsSpread.comp_linearEquiv {V' : Type*} [AddCommGroup V'] [Module K V']
 
 variable {B : Θ → V →ₗ[K] W} {ε : ℝ}
 
-/-- One step of the greedy choice. If the maps `B s` spread with error `3ε/2` and `F` misses more
-than a share `16 ε` of the dimensions of `W`, then adding some image `range (B s)` to `F`
-multiplies the codimension by at most `1 - 2 dim V / (5 dim W)`. -/
+/-- One step of the greedy choice. If the maps $`B(s)` spread with error $`3\varepsilon/2` and
+{lean}`F` misses more than a share $`16 \varepsilon` of the dimensions of {lean}`W`, then adding
+some image $`\operatorname{range}(B(s))` to {lean}`F` multiplies the codimension by at most
+$`1 - 2 \dim V / (5 \dim W)`. -/
 theorem IsSpread.exists_codim_sup_range_le [FiniteDimensional K V] [FiniteDimensional K W]
     (h_spread : IsSpread B (3 / 2 * ε)) (F : Submodule K W) (hW : 0 < finrank K W)
     (hF : 16 * ε * finrank K W < (finrank K W - finrank K F : ℝ)) :
@@ -125,9 +132,11 @@ theorem IsSpread.exists_codim_sup_range_le [FiniteDimensional K V] [FiniteDimens
   rw [h_factor]
   linarith
 
-/-- The greedy choice after `l` steps. If the maps `B s : V → W` spread with error `3ε/2`, then the
-span of the images of at most `l` of them misses at most a share
-`max (16 ε) (exp (-l · rate))` of the dimensions of `W`, where `rate = 2 dim V / (5 dim W)`. -/
+/-- The greedy choice after {lean}`l` steps. If the maps $`B s : V \to W` spread with error
+$`3\varepsilon/2`, then the span of the images of at most {lean}`l` of them misses at most a share
+$`\max(16 \varepsilon, \exp(-l \cdot \operatorname{rate}))` of the dimensions of {lean}`W`, where
+$`\operatorname{rate} = 2 \dim V / (5 \dim W)`.
+-/
 theorem IsSpread.exists_card_le_and_codim_le_max [FiniteDimensional K V] [FiniteDimensional K W]
     (h_spread : IsSpread B (3 / 2 * ε)) (hW : 0 < finrank K W) (l : ℕ) :
     ∃ t : Finset Θ, #t ≤ l ∧ (finrank K W - finrank K ↥(⨆ s ∈ t, range (B s)) : ℝ) ≤
@@ -171,7 +180,7 @@ theorem IsSpread.exists_card_le_and_codim_le_max [FiniteDimensional K V] [Finite
           mul_le_mul_of_nonneg_right (le_max_right _ _) hW'.le
 
 /-- The first greedy step shows that a spreading family into a nonzero space has
-`2 dim V ≤ 5 dim W`. -/
+$`2 \dim V \le 5 \dim W`. -/
 private theorem IsSpread.two_mul_finrank_le [FiniteDimensional K V] [FiniteDimensional K W]
     (h_spread : IsSpread B (3 / 2 * ε)) (hW : 0 < finrank K W) (hε_lt : ε < 1 / 16) :
     2 * finrank K V / (5 * finrank K W) ≤ (1 : ℝ) := by
@@ -185,7 +194,7 @@ private theorem IsSpread.two_mul_finrank_le [FiniteDimensional K V] [FiniteDimen
     simpa using h_codim_nonneg.trans h_step
   exact sub_nonneg.1 (nonneg_of_mul_nonneg_left h_nonneg hW')
 
-/-- **Few maps span almost everything** (the case of a nonzero target). -/
+/-- *Few maps span almost everything* (the case of a nonzero target). -/
 private theorem IsSpread.exists_card_mul_finrank_le_and_le_finrank_biSup_range_of_pos
     [FiniteDimensional K V] [FiniteDimensional K W] (h_spread : IsSpread B (3 / 2 * ε))
     (hV : 0 < finrank K V) (hW : 0 < finrank K W) (hε : 0 < ε) (hε_lt : ε < 1 / 16) :
@@ -216,12 +225,13 @@ private theorem IsSpread.exists_card_mul_finrank_le_and_le_finrank_biSup_range_o
     _ = 5 / 2 * (l * rate) * finrank K W := by rw [h_rate]; field_simp
     _ ≤ 5 / 2 * (1 + Real.log (16 * ε)⁻¹) * finrank K W := by gcongr
 
-/-- **Few maps of a spreading family span almost everything.** Let `V` be finite-dimensional and
-nonzero (`0 < finrank K V`), let `0 < ε < 1/16`, and let the maps `B s : V → W` spread with error
-`3ε/2`. Then there is a finite set `t` of indices with
-`#t dim V ≤ (5/2) (1 + log (1 / (16 ε))) dim W` whose images together span at least
-`(1 - 16 ε) dim W` dimensions. Here `dim W` is `finrank K W`, which is `0` for an
-infinite-dimensional `W`, so the bound says something only for finite-dimensional `W`. -/
+/-- *Few maps of a spreading family span almost everything.* Let {lean}`V` be finite-dimensional and
+nonzero ({lean}`0 < finrank K V`), let $`0 < \varepsilon < 1/16`, and let the maps $`B s : V \to W`
+spread with error $`3\varepsilon/2`. Then there is a finite set $`t` of indices with
+$`\#t \dim V \le \frac{5}{2} \left(1 + \log \frac{1}{16 \varepsilon}\right) \dim W` whose images
+together span at least $`(1 - 16 \varepsilon) \dim W` dimensions. Here $`\dim W` is
+{lean}`finrank K W`, which is $`0` for an infinite-dimensional {lean}`W`, so the bound says
+something only for finite-dimensional {lean}`W`. -/
 theorem IsSpread.exists_card_mul_finrank_le_and_le_finrank_biSup_range
     (h_spread : IsSpread B (3 / 2 * ε)) (hV : 0 < finrank K V) (hε : 0 < ε)
     (hε_lt : ε < 1 / 16) :

@@ -9,22 +9,24 @@ public import TauCeti.LinearAlgebra.ExteriorPower.Square
 public import TauCeti.LinearAlgebra.TensorPower.Symmetric.IndependentInvariants
 import TauCeti.LinearAlgebra.PiTensorProduct.Basic
 
+set_option doc.verso true
+
 /-!
 # Determinant insertion on symmetric tensors
 
-Apply exterior antisymmetrization in each slot, collect the first and second tensor factors
-into two blocks, and sum over permutations of the second block. The input's simultaneous
-permutation invariance makes the result invariant in both blocks independently. This is the
-determinant insertion for the integral Clebsch–Gordan map with the normalization of the
-explicit formulas in [KLZ15, Proposition 5.1.2](https://arxiv.org/abs/1501.03289v2) and
-[KLZ17, proof of Theorem 6.2.4(1)](https://arxiv.org/abs/1503.02888v6) at `k = k′ = j`.
-For the ordered wedge `u ∧ v` of two distinct basis vectors, the coefficient at the
-constant words `(u^[j], v^[j])` is `j!`, and at the reversed words it is `(-1)^j j!`.
-This order follows the binary antisymmetrization `u ⊗ v - v ⊗ u` and corrects the strand
-sign in the displayed formula of KLZ15, Proposition 5.1.2.
+Apply exterior antisymmetrization in each slot, collect the first and second tensor factors into two
+blocks, and sum over permutations of the second block. The input's simultaneous permutation
+invariance makes the result invariant in both blocks independently. This is the determinant
+insertion for the integral Clebsch–Gordan map with the normalization of the explicit formulas in
+[KLZ15, Proposition 5.1.2](https://arxiv.org/abs/1501.03289v2) and [KLZ17, proof of Theorem
+6.2.4(1)](https://arxiv.org/abs/1503.02888v6) at $`k = k' = j`. For the ordered wedge $`u \land v`
+of two distinct basis vectors, the coefficient at the constant words $`(u^j, v^j)` is $`j!`, and at
+the reversed words it is $`(-1)^j j!`. This order follows the binary antisymmetrization
+$`u \otimes v - v \otimes u` and corrects the strand sign in the displayed formula of KLZ15,
+Proposition 5.1.2.
 
-The literal `j`-th shuffle power of the binary antisymmetrization in KLZ15, Definition
-5.1.1, counts an additional `j!` from the common permutation of both blocks. It is `j!`
+The literal $`j`-th shuffle power of the binary antisymmetrization in KLZ15, Definition
+5.1.1, counts an additional $`j!` from the common permutation of both blocks. It is $`j!`
 times the insertion used here. The single-block sum gives the explicit-formula
 normalization integrally, without dividing by a factorial.
 -/

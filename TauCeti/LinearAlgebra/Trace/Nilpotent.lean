@@ -13,45 +13,49 @@ import Mathlib.LinearAlgebra.PID
 import TauCeti.Algebra.Ring.Commutator
 import TauCeti.LinearAlgebra.End.Basic
 import TauCeti.LinearAlgebra.Trace.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Traces and nilpotent endomorphisms in characteristic zero
 
-Over a field of characteristic zero, an endomorphism `f` of a finite-dimensional vector space is
+Over a field of characteristic zero, an endomorphism $`f` of a finite-dimensional vector space is
 nilpotent exactly when the traces of all its positive powers vanish. One direction holds over any
-reduced ring. For the other, factor the characteristic polynomial as `X ^ m * q` with `q(0) ≠ 0`
-and choose a Bézout identity `a * X ^ (m + 1) + b * q = 1`. Then `a(f) * f ^ (m + 1)` is an
-idempotent polynomial in `f` with zero constant term. Its trace is its rank and also vanishes, so it
-is zero, `q(f)` is invertible, and `f ^ m = 0`.
+reduced ring. For the other, factor the characteristic polynomial as $`X^m \cdot q` with
+$`q(0) \ne 0` and choose a Bézout identity $`a \cdot X^{m + 1} + b \cdot q = 1`. Then
+$`a(f) \cdot f^{m + 1}` is an idempotent polynomial in $`f` with zero constant term. Its trace is
+its rank and also vanishes, so it is zero, $`q(f)` is invertible, and $`f^m = 0`.
 
-Two consequences for a pair of endomorphisms `A`, `B` with `⁅A, ⁅A, B⁆⁆ = 0` follow.
+Two consequences for a pair of endomorphisms $`A`, $`B` with $`[A, [A, B]] = 0` follow.
 
-* **Jacobson's lemma**: `⁅A, B⁆` is nilpotent. Indeed `⁅A, B⁆ ^ (k + 1)` is the commutator of `A`
-  with `⁅A, B⁆ ^ k * B`, because `⁅A, B⁆` commutes with `A`, so all these traces vanish.
-* If moreover `A` is nilpotent, then `trace (A * B) = 0`. The subspaces `V i = ker (A ^ i)` exhaust
-  the space, `A` maps `V (i + 1)` into `V i`, and `B` maps `V i` into `V (i + 1)`. Commuting the
-  two restricted maps under the trace, and using that `⁅A, B⁆` is nilpotent on each `V i`, shows
-  that the trace of `A * B` on `V i` does not depend on `i`; it vanishes on `V 0 = 0`.
+* *Jacobson's lemma*: $`[A, B]` is nilpotent. Indeed $`[A, B]^{k + 1}` is the commutator of $`A`
+  with $`[A, B]^k \cdot B`, because $`[A, B]` commutes with $`A`, so all these traces vanish.
+* If moreover $`A` is nilpotent, then {tactic}`trace (A * B) = 0`. The subspaces $`V i = \ker (A^i)`
+  exhaust the space, $`A` maps $`V(i + 1)` into $`V(i)`, and $`B` maps $`V(i)` into $`V(i + 1)`.
+  Commuting the two restricted maps under the trace, and using that $`[A, B]` is nilpotent on
+  each $`V(i)`, shows that the trace of $`A \cdot B` on $`V(i)` does not depend on $`i`; it vanishes
+  on $`V(0) = 0`.
 
 Applied to the adjoint representation, the last statement says that an ad-nilpotent element is
 Killing-orthogonal to every element that its adjoint action kills twice. This is the input to the
-construction of the neutral element of an `sl₂`-triple in the Jacobson–Morozov theorem.
+construction of the neutral element of an $`sl_2`-triple in the Jacobson–Morozov theorem.
 
 ## Main results
 
-* `LinearMap.isNilpotent_iff_forall_trace_pow_eq_zero`: in characteristic zero, an endomorphism is
-  nilpotent if and only if all traces of its positive powers vanish.
-* `AlgHom.isNilpotent_of_forall_trace_mul_eq_zero`: the corresponding nilpotence criterion
+* {forward}`LinearMap.isNilpotent_iff_forall_trace_pow_eq_zero`: in characteristic zero, an
+  endomorphism is nilpotent if and only if all traces of its positive powers vanish.
+* {forward}`AlgHom.isNilpotent_of_forall_trace_mul_eq_zero`: the corresponding nilpotence criterion
   for an algebra faithfully acting on a finite-dimensional vector space.
-* `LinearMap.isNilpotent_lie_of_lie_lie_eq_zero`: Jacobson's lemma.
-* `LinearMap.trace_mul_eq_zero_of_isNilpotent_of_lie_lie_eq_zero`: if `A` is nilpotent and
-  `⁅A, ⁅A, B⁆⁆ = 0`, then `trace (A * B) = 0`.
+* {forward}`LinearMap.isNilpotent_lie_of_lie_lie_eq_zero`: Jacobson's lemma.
+* {forward}`LinearMap.trace_mul_eq_zero_of_isNilpotent_of_lie_lie_eq_zero`: if $`A` is nilpotent and
+  $`[A, [A, B]] = 0`, then {tactic}`trace (A * B) = 0`.
 
 ## References
 
-* N. Jacobson, *Rational methods in the theory of Lie algebras*, Ann. of Math. **36** (1935),
-  875–881, for the nilpotence of `⁅A, B⁆`.
-* N. Jacobson, *Lie Algebras*, Interscience (1962), Chapter III, §11, for its use in the proof of
+* N. Jacobson, _Rational methods in the theory of Lie algebras_, Ann. of Math. *36* (1935),
+  875–881, for the nilpotence of $`[A, B]`.
+* N. Jacobson, _Lie Algebras_, Interscience (1962), Chapter III, §11, for its use in the proof of
   the Jacobson–Morozov theorem.
 -/
 
@@ -65,7 +69,8 @@ section KerPow
 
 variable {R N : Type*} [Semiring R] [AddCommGroup N] [Module R N] {A B : Module.End R N}
 
-/-- If `A` commutes with `⁅A, B⁆`, then `B` maps `ker (A ^ i)` into `ker (A ^ (i + 1))`. -/
+/-- If {lean}`A` commutes with {lean}`⁅A, B⁆`, then {lean}`B` maps {lean}`ker (A ^ i)` into
+{lean}`ker (A ^ (i + 1))`. -/
 private theorem apply_mem_ker_pow_succ_of_commute_lie (hc : Commute A ⁅A, B⁆) {i : ℕ} {v : N}
     (hv : v ∈ ker (A ^ i)) : B v ∈ ker (A ^ (i + 1)) := by
   have hCv := End.apply_mem_ker_pow_of_commute hc hv
@@ -79,13 +84,13 @@ private theorem apply_mem_ker_pow_succ_of_commute_lie (hc : Commute A ⁅A, B⁆
     map_zero,
     smul_zero, add_zero]
 
-/-- `A` maps `ker (A ^ (i + 1))` into `ker (A ^ i)`. -/
+/-- {lean}`A` maps {lean}`ker (A ^ (i + 1))` into {lean}`ker (A ^ i)`. -/
 private theorem apply_mem_ker_pow_of_mem_ker_pow_succ {i : ℕ} {v : N}
     (hv : v ∈ ker (A ^ (i + 1))) : A v ∈ ker (A ^ i) := by
   rw [mem_ker] at hv ⊢
   rwa [← _root_.mul_apply_eq_comp, ← pow_succ]
 
-/-- If `A` commutes with `⁅A, B⁆`, then `A * B` preserves `ker (A ^ i)`. -/
+/-- If {lean}`A` commutes with {lean}`⁅A, B⁆`, then $`A \cdot B` preserves {lean}`ker (A ^ i)`. -/
 private theorem mul_apply_mem_ker_pow_of_commute_lie (hc : Commute A ⁅A, B⁆) {i : ℕ} {v : N}
     (hv : v ∈ ker (A ^ i)) : (A * B) v ∈ ker (A ^ i) :=
   apply_mem_ker_pow_of_mem_ker_pow_succ (apply_mem_ker_pow_succ_of_commute_lie hc hv)
@@ -94,7 +99,7 @@ end KerPow
 
 variable {K M : Type*} [Field K] [AddCommGroup M] [Module K M] [FiniteDimensional K M]
 
-/-- **Trace criterion for nilpotence.** Over a field of characteristic zero, an endomorphism of a
+/-- *Trace criterion for nilpotence.* Over a field of characteristic zero, an endomorphism of a
 finite-dimensional vector space is nilpotent if and only if the traces of all its positive powers
 vanish. -/
 theorem isNilpotent_iff_forall_trace_pow_eq_zero [CharZero K] {f : Module.End K M} :
@@ -143,9 +148,9 @@ theorem isNilpotent_iff_forall_trace_pow_eq_zero [CharZero K] {f : Module.End K 
 
 variable [CharZero K] {A B : Module.End K M}
 
-/-- **Jacobson's lemma** on commutators. In characteristic zero, if `A` commutes with `⁅A, B⁆`,
-then `⁅A, B⁆` is nilpotent: each of its positive powers is a commutator with `A`, hence
-traceless. -/
+/-- *Jacobson's lemma* on commutators. In characteristic zero, if {lean}`A` commutes with
+{lean}`⁅A, B⁆`, then {lean}`⁅A, B⁆` is nilpotent: each of its positive powers is a commutator with
+{lean}`A`, hence traceless. -/
 theorem isNilpotent_lie_of_lie_lie_eq_zero (h : ⁅A, ⁅A, B⁆⁆ = 0) : IsNilpotent ⁅A, B⁆ := by
   have hc : Commute A ⁅A, B⁆ := commute_iff_lie_eq.2 h
   -- Left multiplication of `⁅A, B⁆` by anything commuting with `A` gives a commutator with `A`.
@@ -156,10 +161,11 @@ theorem isNilpotent_lie_of_lie_lie_eq_zero (h : ⁅A, ⁅A, B⁆⁆ = 0) : IsNil
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_lt hk
   rw [zero_add, pow_succ, hcomm _ (hc.pow_right k), map_sub, trace_mul_comm, sub_self]
 
-/-- If `A` commutes with `⁅A, B⁆`, then the trace of `A * B` on `ker (A ^ (i + 1))` equals its
-trace on `ker (A ^ i)`: on `ker (A ^ (i + 1))`, `A * B` is `B * A` plus the nilpotent `⁅A, B⁆`, and
-`B * A` and `A * B` are the two products of `A : ker (A ^ (i + 1)) → ker (A ^ i)` and
-`B : ker (A ^ i) → ker (A ^ (i + 1))`. -/
+/-- If {lean}`A` commutes with {lean}`⁅A, B⁆`, then the trace of $`A \cdot B` on
+{lean}`ker (A ^ (i + 1))` equals its trace on {lean}`ker (A ^ i)`: on {lean}`ker (A ^ (i + 1))`,
+$`A \cdot B` is $`B \cdot A` plus the nilpotent {lean}`⁅A, B⁆`, and $`B \cdot A` and $`A \cdot B`
+are the two products of {lean}`A : ker (A ^ (i + 1)) → ker (A ^ i)` and
+{lean}`B : ker (A ^ i) → ker (A ^ (i + 1))`. -/
 private theorem trace_restrict_mul_ker_pow_succ (hc : Commute A ⁅A, B⁆) (i : ℕ) :
     trace K (ker (A ^ (i + 1)))
         ((A * B).restrict fun _ => mul_apply_mem_ker_pow_of_commute_lie hc) =
@@ -188,9 +194,10 @@ private theorem trace_restrict_mul_ker_pow_succ (hc : Commute A ⁅A, B⁆) (i :
     simp
   rw [hsplit, map_add, hnil, add_zero, hBA, hAB, trace_comp_comm']
 
-/-- **The trace of `A * B` vanishes when `A` is nilpotent and commutes with `⁅A, B⁆`.**
-In characteristic zero, the trace of `A * B` on `ker (A ^ i)` is independent of `i`, since `B`
-raises and `A` lowers the index by one and `⁅A, B⁆` is nilpotent by Jacobson's lemma. -/
+/-- *The trace of $`A \cdot B` vanishes when {lean}`A` is nilpotent and commutes with
+{lean}`⁅A, B⁆`.* In characteristic zero, the trace of $`A \cdot B` on $`\ker (A^i)` is independent
+of $`i`, since {lean}`B` raises and {lean}`A` lowers the index by one and {lean}`⁅A, B⁆` is
+nilpotent by Jacobson's lemma. -/
 theorem trace_mul_eq_zero_of_isNilpotent_of_lie_lie_eq_zero (hA : IsNilpotent A)
     (h : ⁅A, ⁅A, B⁆⁆ = 0) : trace K M (A * B) = 0 := by
   have hc : Commute A ⁅A, B⁆ := commute_iff_lie_eq.2 h

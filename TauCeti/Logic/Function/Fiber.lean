@@ -9,40 +9,47 @@ public import Mathlib.Logic.Equiv.Set
 public import Mathlib.Basic.Finite.Defs
 public import Mathlib.Order.SetNotation
 import Mathlib.Data.Set.Finite.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibres of a map over a base
 
-For `p : E → X`, the fibre of `p` over `x` is the set `p ⁻¹' {x}`. This file gives elementary
-fibre constructions used in covering-space development and finite-preimage criteria used for
-finite-branch fibres. These results are stated for bare functions and equivalences. A
-`ContinuousMap` or a `Homeomorph` is applied through its underlying function or equivalence.
-The file also gives descent through a surjection for maps constant on its fibres. Two
-surjections with identical fibres induce a bijection of their codomains.
+For $`p : E \to X`, the fibre of $`p` over $`x` is the set {forward_lean}`p ⁻¹' {x}`. This file
+gives elementary fibre constructions used in covering-space development and finite-preimage criteria
+used for finite-branch fibres. These results are stated for bare functions and equivalences. A
+{name (scope := "Mathlib.Topology.ContinuousMap.Defs")}`ContinuousMap` or a
+{name (scope := "Mathlib.Topology.Homeomorph.Defs")}`Homeomorph` is applied through its underlying
+function or equivalence. The file also gives descent through a surjection for maps constant on its
+fibres. Two surjections with identical fibres induce a bijection of their codomains.
 
-* `Function.fiberMap`: a map `f : E → F` commuting with the projections to `X` restricts to the
-  fibres over each point. It is `Set.MapsTo.restrict` for the fibre inclusion, so its application,
-  identity and composition laws are the generic `Subtype.map` ones.
-* `Equiv.compFiberEquiv`: relabelling the base along `h : X ≃ Y` identifies the fibre of `h ∘ p`
-  over `y` with the fibre of `p` over `h.symm y`. It is the identity on underlying points.
-* `Set.finite_preimage_of_subset_iUnion`: the preimage of a finite target is finite when
+* {forward}`Function.fiberMap`: a map $`f : E \to F` commuting with the projections to $`X`
+  restricts to the fibres over each point. It is {name}`Set.MapsTo.restrict` for the fibre
+  inclusion, so its application, identity and composition laws are the generic {name}`Subtype.map`
+  ones.
+* {forward}`Equiv.compFiberEquiv`: relabelling the base along $`h : X \simeq Y` identifies the fibre
+  of $`h \circ p` over $`y` with the fibre of $`p` over $`h^{-1}(y)`. It is the identity on
+  underlying points.
+* {forward}`Set.finite_preimage_of_subset_iUnion`: the preimage of a finite target is finite when
   finitely many pieces cover it and the map is injective on each piece's intersection with that
   preimage.
-* `Set.finite_fiber_of_subset_iUnion`: the single-target specialization.
+* {forward}`Set.finite_fiber_of_subset_iUnion`: the single-target specialization.
 
 ## Main declarations
 
-* `Function.Surjective.bijective_extend_of_same_fibers`: surjections with identical fibers induce a
-  bijective map.
-* `Function.mapsTo_fiber`: a map over `X` sends each fibre into the corresponding fibre.
-* `Function.fiberMap`: the restriction of a map over `X` to the fibre over `x`.
-* `Function.bijective_fiberMap_of_comp_eq`: a map of double covers, intertwining the involutions
-  exchanging the two points of each fibre, is a bijection on every fibre.
-* `Function.factorsThrough_of_subset_range`, `Function.factorsThrough_iff_comp_eq_comp`: descent
-  through a map `q` whose fibre product with itself is covered by a pair of maps `d₀`, `d₁`.
-* `Equiv.compFiberEquiv`: the relabelling of fibres under an equivalence of bases.
-* `Equiv.fiberEquivOfPreimage`: an equivalence onto the preimage of a subset, commuting with
-  projections, identifies the fibres over points of that subset. This transfers sheet counts
+* {forward}`Function.Surjective.bijective_extend_of_same_fibers`: surjections with identical fibers
+  induce a bijective map.
+* {forward}`Function.mapsTo_fiber`: a map over $`X` sends each fibre into the corresponding fibre.
+* {forward}`Function.fiberMap`: the restriction of a map over $`X` to the fibre over $`x`.
+* {forward}`Function.bijective_fiberMap_of_comp_eq`: a map of double covers, intertwining the
+  involutions exchanging the two points of each fibre, is a bijection on every fibre.
+* {forward}`Function.factorsThrough_of_subset_range`,
+  {forward}`Function.factorsThrough_iff_comp_eq_comp`: descent through a map $`q` whose fibre
+  product with itself is covered by a pair of maps $`d_0`, $`d_1`.
+* {forward}`Equiv.compFiberEquiv`: the relabelling of fibres under an equivalence of bases.
+* {forward}`Equiv.fiberEquivOfPreimage`: an equivalence onto the preimage of a subset, commuting
+  with projections, identifies the fibres over points of that subset. This transfers sheet counts
   from local models to a map defined by gluing.
 -/
 
@@ -67,14 +74,14 @@ theorem Surjective.bijective_extend_of_same_fibers {A X Y : Type*} {p : A → X}
 
 variable {E F G X : Type*} {p : E → X} {q : F → X} {r : G → X}
 
-/-- A map over `X` sends the fibre over `x` into the fibre over `x`. -/
+/-- A map over {lean}`X` sends the fibre over {lean}`x` into the fibre over {lean}`x`. -/
 theorem mapsTo_fiber (f : E → F) (hf : q ∘ f = p) (x : X) :
     Set.MapsTo f (p ⁻¹' {x}) (q ⁻¹' {x}) := by
   rw [← hf, Set.preimage_comp]
   exact Set.mapsTo_preimage f _
 
-/-- If the range of `(d₀, d₁)` contains the fibre product of `q` with itself, then every map `g`
-with `g ∘ d₀ = g ∘ d₁` is constant on the fibres of `q`. -/
+/-- If the range of $`(d_0, d_1)` contains the fibre product of {lean}`q` with itself, then every
+map {lean}`g` with $`g \circ d_0 = g \circ d_1` is constant on the fibres of {lean}`q`. -/
 theorem factorsThrough_of_subset_range {X Y Z R : Type*} {q : X → Y} {d₀ d₁ : R → X}
     (hd : {p : X × X | q p.1 = q p.2} ⊆ Set.range fun r ↦ (d₀ r, d₁ r)) {g : X → Z}
     (hg : g ∘ d₀ = g ∘ d₁) : FactorsThrough g q := by
@@ -83,15 +90,15 @@ theorem factorsThrough_of_subset_range {X Y Z R : Type*} {q : X → Y} {d₀ d�
   obtain ⟨rfl, rfl⟩ := Prod.mk.inj hr
   exact congrFun hg r
 
-/-- If the range of `(d₀, d₁)` is the fibre product of `q` with itself, then a map `g` is constant
-on the fibres of `q` exactly when `g ∘ d₀ = g ∘ d₁`. -/
+/-- If the range of $`(d_0, d_1)` is the fibre product of {lean}`q` with itself, then a map
+{lean}`g` is constant on the fibres of {lean}`q` exactly when $`g \circ d_0 = g \circ d_1`. -/
 theorem factorsThrough_iff_comp_eq_comp {X Y Z R : Type*} {q : X → Y} {d₀ d₁ : R → X}
     (hd : Set.range (fun r ↦ (d₀ r, d₁ r)) = {p : X × X | q p.1 = q p.2}) {g : X → Z} :
     FactorsThrough g q ↔ g ∘ d₀ = g ∘ d₁ :=
   ⟨fun h ↦ funext fun r ↦ h (Set.mem_ofPred.1 (hd.subset ⟨r, rfl⟩)),
     factorsThrough_of_subset_range hd.symm.subset⟩
 
-/-- The restriction of a map over `X` to the fibre over `x`. -/
+/-- The restriction of a map over {lean}`X` to the fibre over {lean}`x`. -/
 def fiberMap (f : E → F) (hf : q ∘ f = p) (x : X) : p ⁻¹' {x} → q ⁻¹' {x} :=
   (mapsTo_fiber f hf x).restrict f (p ⁻¹' {x}) (q ⁻¹' {x})
 
@@ -133,16 +140,17 @@ theorem fiberMap_ne_self {f : E → E} (hfix : ∀ e, f e ≠ e) (hf : p ∘ f =
     (e : p ⁻¹' {x}) : fiberMap f hf x e ≠ e :=
   fun h ↦ hfix e ((fiberMap_apply_coe f hf x e).symm.trans (congrArg Subtype.val h))
 
-/-- A map over `X` intertwining maps `σ` and `τ` over `X` intertwines their restrictions to each
-fibre. -/
+/-- A map over {lean}`X` intertwining maps {lean}`σ` and {lean}`τ` over {lean}`X` intertwines their
+restrictions to each fibre. -/
 theorem fiberMap_fiberMap_of_comp_eq {σ : E → E} {τ : F → F} {f : E → F} (hσ : p ∘ σ = p)
     (hτ : q ∘ τ = q) (hf : q ∘ f = p) (hfστ : f ∘ σ = τ ∘ f) {x : X} (e : p ⁻¹' {x}) :
     fiberMap f hf x (fiberMap σ hσ x e) = fiberMap τ hτ x (fiberMap f hf x e) :=
   Subtype.ext (by simp only [fiberMap_apply_coe]; exact congrFun hfστ e)
 
-/-- A map of double covers is a bijection on every fibre. Let `σ` and `τ` be maps over `X` whose
-fibres are the pairs `{e, σ e}` and `{e, τ e}`, with `τ` fixed-point free, and let the fibres of
-`p` be nonempty. Then a map over `X` intertwining `σ` and `τ` is a bijection on every fibre. -/
+/-- A map of double covers is a bijection on every fibre. Let {lean}`σ` and {lean}`τ` be maps over
+{lean}`X` whose fibres are the pairs $`\{e, \sigma(e)\}` and $`\{e, \tau(e)\}`, with {lean}`τ`
+fixed-point free, and let the fibres of {lean}`p` be nonempty. Then a map over {lean}`X`
+intertwining {lean}`σ` and {lean}`τ` is a bijection on every fibre. -/
 theorem bijective_fiberMap_of_comp_eq {σ : E → E} {τ : F → F} {f : E → F} (hσ : p ∘ σ = p)
     (hf : q ∘ f = p) (hfστ : f ∘ σ = τ ∘ f) (hfixτ : ∀ e, τ e ≠ e)
     (hfib : ∀ e e', p e' = p e → e' = e ∨ e' = σ e)
@@ -168,8 +176,8 @@ end Function
 
 namespace Equiv
 
-/-- An equivalence onto `p ⁻¹' U` that commutes with the projections identifies the fibres over
-each `y ∈ U`. No topology or finiteness assumption is needed. -/
+/-- An equivalence onto {lean}`p ⁻¹' U` that commutes with the projections identifies the fibres
+over each $`y \in U`. No topology or finiteness assumption is needed. -/
 def fiberEquivOfPreimage {A X Y : Type*} {p : X → Y} {q : A → Y} {U : Set Y}
     (k : A ≃ p ⁻¹' U) (hk : ∀ a, p (k a).val = q a) {y : Y} (hy : y ∈ U) :
     q ⁻¹' {y} ≃ p ⁻¹' {y} :=
@@ -198,8 +206,8 @@ theorem fiberEquivOfPreimage_symm_apply_coe {A X Y : Type*} {p : X → Y} {q : A
 
 variable {E X Y : Type*} {p : E → X}
 
-/-- Postcomposing a map with an equivalence of the base relabels its fibres: the fibre of `h ∘ p`
-over `y` is the fibre of `p` over `h.symm y`. -/
+/-- Postcomposing a map with an equivalence of the base relabels its fibres: the fibre of
+$`h \circ p` over {lean}`y` is the fibre of {lean}`p` over {lean}`h.symm y`. -/
 def compFiberEquiv (h : X ≃ Y) (y : Y) : (h ∘ p) ⁻¹' {y} ≃ p ⁻¹' {h.symm y} :=
   Set.equivOfEq <| by ext; simp [h.eq_symm_apply]
 

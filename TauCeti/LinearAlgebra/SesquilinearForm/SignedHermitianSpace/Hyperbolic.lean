@@ -46,7 +46,8 @@ division by $`2`.
 
 ## Main definitions
 
-* `TauCeti.SignedHermitianSpace.hyperbolic K σ ε ι`: the hyperbolic space $`H^{\iota}`.
+* {forward}`TauCeti.SignedHermitianSpace.hyperbolic` (applied to $`K`, $`\sigma`, $`\varepsilon`,
+  $`\iota`): the hyperbolic space $`H^{\iota}`.
 * {forward}`TauCeti.SignedHermitianSpace.IsIsotropic`,
   {forward}`TauCeti.SignedHermitianSpace.Anisotropic`.
 * {forward}`TauCeti.SignedHermitianSpace.IsHyperbolicFrame`: hyperbolic frames, and

@@ -17,20 +17,21 @@ set_option doc.verso true
 
 For a commutative ring $`R` with involution $`\sigma` and $`\varepsilon = \pm1`, the hyperbolic
 signed hermitian space $`H^{\iota}` on $`(\iota \to R) \times (\iota \to R)` has the first
-coordinate subspace `L = {(x, 0)}` as a Lagrangian
-(`TauCeti.SignedHermitianSpace.isLagrangian_range_inl_hyperbolic`), and every finite-dimensional
-Lagrangian of a signed hermitian space over a field with nontrivial involution $`\sigma` is the
-image of $`L` under a complete hyperbolic splitting
-(`TauCeti.SignedHermitianSpace.IsLagrangian.exists_isometryEquiv_map_range_inl_eq`). The stabilizer
-of $`L` in the unitary group is the Siegel parabolic subgroup of the splitting. This file constructs
-the elements of its unipotent radical and the conjugation action of the Levi elements on them,
-proves the Levi decomposition $`P = N \rtimes M`, and transports all of this to a complete
-hyperbolic splitting $`e : H^{\iota} \cong H`.
+coordinate subspace $`L = \{(x, 0)\}` as a Lagrangian
+({name (scope := "TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Lagrangian")}`TauCeti.SignedHermitianSpace.isLagrangian_range_inl_hyperbolic`),
+and every finite-dimensional Lagrangian of a signed hermitian space over a field with nontrivial
+involution $`\sigma` is the image of $`L` under a complete hyperbolic splitting
+({name (scope := "TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Lagrangian")}`TauCeti.SignedHermitianSpace.IsLagrangian.exists_isometryEquiv_map_range_inl_eq`).
+The stabilizer of $`L` in the unitary group is the Siegel parabolic subgroup of the splitting. This
+file constructs the elements of its unipotent radical and the conjugation action of the Levi
+elements on them, proves the Levi decomposition $`P = N \rtimes M`, and transports all of this to a
+complete hyperbolic splitting $`e : H^{\iota} \cong H`.
 
 * The *radical element* $`n(\beta)` ({forward}`TauCeti.SignedHermitianSpace.hyperbolicRadical`), for
   a matrix $`\beta`, is the shear $`(x, y) \mapsto (x + \beta y, y)`. It fixes $`L` pointwise and
   acts trivially modulo $`L`, and $`n(\beta) n(\beta') = n(\beta + \beta')`. It is an isometry of
-  $`H^{\iota}` exactly when $`\beta` is $`(-\varepsilon)`-hermitian, `(β.map σ)ᵀ = -(ε • β)`
+  $`H^{\iota}` exactly when $`\beta` is $`(-\varepsilon)`-hermitian,
+  $`(\sigma(\beta))^T = -(\varepsilon \beta)`
   ({forward}`TauCeti.SignedHermitianSpace.hyperbolicRadicalParams`); for a hermitian form
   ($`\varepsilon = 1`) these are the skew-hermitian matrices.
 * The Levi elements $`m(a)` ({name}`TauCeti.SignedHermitianSpace.hyperbolicLevi`) normalize the
@@ -40,8 +41,10 @@ hyperbolic splitting $`e : H^{\iota} \cong H`.
   $`n(\beta) m(a)` for a $`(-\varepsilon)`-hermitian $`\beta` and some $`a`, and $`\beta` and $`a`
   are unique. The matrix $`a` is the action on the second coordinates; pairing $`L` with them shows
   that the action on $`L` is $`(\sigma(a^{-1}))^T`.
-* In a complete splitting $`e`, the radical elements `e.radical β` are the conjugates of the
-  $`n(\beta)` by $`e`, next to the Levi elements `e.levi a` of
+* In a complete splitting $`e`, the radical elements
+  {forward}`TauCeti.SignedHermitianSpace.IsometryEquiv.radical` e β are the conjugates of the
+  $`n(\beta)` by $`e`, next to the Levi elements
+  {name}`TauCeti.SignedHermitianSpace.IsometryEquiv.levi` e a of
   {module}`TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Parabolic.Levi`, and the
   statements above hold for the parabolic subgroup stabilizing the Lagrangian $`e(L)`.
 
@@ -49,17 +52,19 @@ Everything works over a commutative ring, with no assumption on $`2` or on trace
 the radical is parametrized by the $`(-\varepsilon)`-hermitian matrices themselves rather than by
 the hermitian part of an arbitrary matrix. Write $`k` for the frame of $`L` (the images of the first
 coordinate vectors) and $`l` for the dual frame (those of the second). For a hermitian form over a
-ring containing `½` and a unit $`j` with $`\sigma j = -j`, the element $`n(\nu)` that fixes $`k` and
-sends $`l` to `l - k ½ j⁻¹ (ν + ν*)` is $`n(\beta)` with `β = -½ j⁻¹ (ν + ν*)`. The same elements,
-written in a fixed basis for a Witt decomposition with a core and with that normalization, are
-`TauCeti.IsotropicSplitting.unipotent` and
-`TauCeti.IsotropicSplitting.exists_eq_unipotent_mul_levi`.
+ring containing $`\frac{1}{2}` and a unit $`j` with $`\sigma j = -j`, the element $`n(\nu)` that
+fixes $`k` and sends $`l` to $`l - k \frac{1}{2} j^{-1} (\nu + \nu^*)` is $`n(\beta)` with
+$`\beta = -\frac{1}{2} j^{-1} (\nu + \nu^*)`. The same elements, written in a fixed basis for a Witt
+decomposition with a core and with that normalization, are
+{name (scope := "TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplitting")}`TauCeti.IsotropicSplitting.unipotent`
+and
+{name (scope := "TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplitting")}`TauCeti.IsotropicSplitting.exists_eq_unipotent_mul_levi`.
 
 ## Main definitions
 
 * {forward}`TauCeti.SignedHermitianSpace.hyperbolicRadical`: the shears $`n(\beta)` of $`H^{\iota}`.
-* `TauCeti.SignedHermitianSpace.hyperbolicRadicalParams σ ε ι`: the $`(-\varepsilon)`-hermitian
-  matrices.
+* {forward}`TauCeti.SignedHermitianSpace.hyperbolicRadicalParams` σ ε ι: the
+  $`(-\varepsilon)`-hermitian matrices.
 * {forward}`TauCeti.SignedHermitianSpace.IsometryEquiv.radical`: the radical elements of a complete
   splitting.
 
@@ -82,14 +87,15 @@ written in a fixed basis for a Witt decomposition with a core and with that norm
 
 ## Provenance
 
-The radical elements, their group law and the conjugation by Levi elements correspond to
-`New.Space.Splitting.radicalElement`, `New.Space.Splitting.radicalElement_mul` and
-`New.Space.Splitting.levi_conj_radicalElement` (file
-`grh/src/Lib/Weil/MixedModel/IsotropicSplitting.lean`) in grh-lean
+The radical elements, their group law and the conjugation by Levi elements correspond to the
+source's radical-element definition, the source's lemma on products of radical elements and the
+source's lemma on Levi conjugation of radical elements (file
+grh/src/Lib/Weil/MixedModel/IsotropicSplitting.lean) in grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), which its complete
-splittings `New.SiegelWeil.CompleteSplitting` use. There they are matrices in adelic frames over a
-CM field, normalized by `½ j⁻¹`; here they are stated in the hyperbolic coordinates of a complete
-splitting of a signed hermitian space over a commutative ring with involution.
+splittings the source's complete-splitting structure use. There they are matrices in adelic frames
+over a CM field, normalized by $`\frac{1}{2} j^{-1}`; here they are stated in the hyperbolic
+coordinates of a complete splitting of a signed hermitian space over a commutative ring with
+involution.
 
 The Lean code here is ported from the closed Tau Ceti pull request #47971 by dga471
 (https://github.com/TauCetiProject/TauCeti/pull/47971): its definitions of the
@@ -116,10 +122,11 @@ section Params
 
 variable [Ring R] (σ : R →+* R) (ε : ℤˣ) (ι : Type*)
 
-/-- The *$`(-\varepsilon)`-hermitian matrices* $`\beta`, those with `(β.map σ)ᵀ = -(ε • β)`: the
-additive group parametrizing the unipotent radical of the Siegel parabolic subgroup of the
-hyperbolic space $`H^{\iota}`. For a hermitian form ($`\varepsilon = 1`) these are the
-skew-hermitian matrices, and for a skew-hermitian form ($`\varepsilon = -1`) the hermitian ones. -/
+/-- The *$`(-\varepsilon)`-hermitian matrices* $`\beta`, those with
+$`(\sigma(\beta))^T = -(\varepsilon \beta)`: the additive group parametrizing the unipotent radical
+of the Siegel parabolic subgroup of the hyperbolic space $`H^{\iota}`. For a hermitian form
+($`\varepsilon = 1`) these are the skew-hermitian matrices, and for a skew-hermitian form
+($`\varepsilon = -1`) the hermitian ones. -/
 def hyperbolicRadicalParams : AddSubgroup (Matrix ι ι R) where
   carrier := {β | (β.map σ)ᵀ = -(ε • β)}
   add_mem' {β β'} hβ hβ' := by

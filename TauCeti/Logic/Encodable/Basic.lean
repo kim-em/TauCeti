@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Logic.Encodable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decoding along embeddings
@@ -13,17 +16,20 @@ public import Mathlib.Logic.Encodable.Basic
 Some of Mathlib's encodable types sit inside others with the same codes, and Mathlib's decoders
 respect this: decoding a number in a decidable subtype and forgetting the proof is decoding it in
 the ambient type and keeping the result when it satisfies the predicate. This file records such
-identities `(decode n).map f = (decode n).filter p`, for an embedding `f : α → β` whose image is
-cut out by a Boolean test `p` on `β`: for `Subtype.val` and `Fin.val`, and for the sum of two
-embeddings with this property. `Encodable.map_listMap_decode` extends them to lists. In
-particular, an element of `Fin k` has the same code as its value (`Encodable.encode_fin`).
+identities
+$`\operatorname{map}(f, \operatorname{decode}(n)) = \operatorname{filter}(p, \operatorname{decode}(n))`,
+for an embedding $`f : \alpha \to \beta` whose image is cut out by a Boolean test $`p` on $`\beta`:
+for {name}`Subtype.val` and {name}`Fin.val`, and for the sum of two embeddings with this property.
+{name (scope := "TauCeti.Logic.Equiv.List")}`Encodable.map_listMap_decode` extends them to lists. In
+particular, an element of {forward_lean}`Fin k` has the same code as its value
+({forward}`Encodable.encode_fin`).
 -/
 
 public section
 
 namespace Encodable
 
-/-- An element of `Fin k` is coded by its value. -/
+/-- An element of {lean}`Fin k` is coded by its value. -/
 @[simp]
 theorem encode_fin {k : ℕ} (i : Fin k) : encode i = i := by
   simp [encode_ofEquiv, Subtype.encode_eq]
@@ -36,17 +42,17 @@ theorem map_val_decode_subtype {α : Type*} [Encodable α] {P : α → Prop} [De
   simp only [decode, decodeSubtype]
   cases decode (α := α) n <;> simp [Option.filter]
 
-/-- Decoding in `Fin k` and forgetting the bound is decoding in `ℕ` and keeping the numbers below
-`k`. -/
+/-- Decoding in {lean}`Fin k` and forgetting the bound is decoding in $`\mathbb{N}` and keeping the
+numbers below {lean}`k`. -/
 theorem map_val_decode_fin (k n : ℕ) :
     (decode (α := Fin k) n).map Fin.val = (decode (α := ℕ) n).filter fun i => i < k := by
   rw [Fin.encodable, decode_ofEquiv, Option.map_map]
   -- `Fin.val ∘ Fin.equivSubtype.symm` is `Subtype.val` by definition of `Fin.equivSubtype`.
   exact map_val_decode_subtype n
 
-/-- Decoding along the sum of two embeddings: if decoding along `f₁` and along `f₂` keeps exactly
-the elements passing `p₁` and `p₂`, decoding along `Sum.map f₁ f₂` keeps exactly the elements
-passing `Sum.elim p₁ p₂`. -/
+/-- Decoding along the sum of two embeddings: if decoding along {lean}`f₁` and along {lean}`f₂`
+keeps exactly the elements passing {lean}`p₁` and {lean}`p₂`, decoding along {lean}`Sum.map f₁ f₂`
+keeps exactly the elements passing {lean}`Sum.elim p₁ p₂`. -/
 theorem map_sumMap_decode {α₁ α₂ β₁ β₂ : Type*} [Encodable α₁] [Encodable α₂] [Encodable β₁]
     [Encodable β₂] {f₁ : α₁ → β₁} {f₂ : α₂ → β₂} {p₁ : β₁ → Bool} {p₂ : β₂ → Bool}
     (h₁ : ∀ n, (decode n).map f₁ = (decode n).filter p₁)

@@ -7,33 +7,38 @@ module
 
 public import Mathlib.RingTheory.IsTensorProduct
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars to a ring that factors as a tensor product
 
-Let `f : R → S` be a homomorphism of algebras, possibly noncommutative, over a commutative
-semiring `k`, and let `g : M → S` be a `k`-linear map. Suppose that `S` is the tensor product of
-`M` and `R` over `k` through the products `g m * f r`, in the sense of Mathlib's
-`IsTensorProduct`. Then for every left `R`-module `W` the extension of scalars `S ⊗_R W` is
-`M ⊗[k] W`: the `k`-linear map `M ⊗[k] W → S ⊗_R W`, `m ⊗ w ↦ g m ⊗ w`, is bijective, and its
-inverse sends `(g m * f r) ⊗ w` to `m ⊗ r • w`. No freeness or flatness is assumed. For commutative
-`R` this is a case of Mathlib's `IsTensorProduct.assoc`.
+Let $`f : R \to S` be a homomorphism of algebras, possibly noncommutative, over a commutative
+semiring $`k`, and let $`g : M \to S` be a $`k`-linear map. Suppose that $`S` is the tensor product
+of $`M` and $`R` over $`k` through the products $`g(m) \cdot f(r)`, in the sense of Mathlib's
+{name}`IsTensorProduct`. Then for every left $`R`-module $`W` the extension of scalars
+$`S \otimes_R W` is $`M \otimes_{k} W`: the $`k`-linear map $`M \otimes_{k} W \to S \otimes_R W`,
+$`m \otimes w \mapsto g m \otimes w`, is bijective, and its inverse sends
+$`(g(m) \cdot f(r)) \otimes w` to $`m \otimes r \cdot w`. No freeness or flatness is assumed. For
+commutative $`R` this is a case of Mathlib's {name}`IsTensorProduct.assoc`.
 
-The hypothesis holds for the tensor product `S = M ⊗[k] R` of two algebras
-(`TauCeti.Algebra.TensorProduct.isTensorProduct_mul_includeLeft_includeRight`). By the
-Poincaré--Birkhoff--Witt theorem it also holds for the enveloping algebra of a Lie algebra with two
-complementary Lie subalgebras that are free modules (`LieSubalgebra.isTensorProduct_mul`).
+The hypothesis holds for the tensor product $`S = M \otimes_{k} R` of two algebras
+({name (scope := "TauCeti.RingTheory.TensorProduct.Basic")}`TauCeti.Algebra.TensorProduct.isTensorProduct_mul_includeLeft_includeRight`).
+By the Poincaré--Birkhoff--Witt theorem it also holds for the enveloping algebra of a Lie algebra
+with two complementary Lie subalgebras that are free modules
+({name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Decomposition")}`LieSubalgebra.isTensorProduct_mul`).
 
 ## Main definitions
 
-* `IsTensorProduct.tensorEquivBalancedExtension`: the `k`-linear equivalence
-  `M ⊗[k] W ≃ S ⊗_R W`.
+* {forward}`IsTensorProduct.tensorEquivBalancedExtension`: the $`k`-linear equivalence
+  $`M \otimes_{k} W \simeq S \otimes_R W`.
 
 ## Main results
 
-* `IsTensorProduct.tensorEquivBalancedExtension_smul`: the equivalence respects every action on
-  `M` that `g` carries to left multiplication in `S`.
-* `IsTensorProduct.map_tensorEquivBalancedExtension`: the equivalence is natural in `W`.
+* {forward}`IsTensorProduct.tensorEquivBalancedExtension_smul`: the equivalence respects every
+  action on $`M` that $`g` carries to left multiplication in $`S`.
+* {forward}`IsTensorProduct.map_tensorEquivBalancedExtension`: the equivalence is natural in $`W`.
 -/
 
 public section
@@ -54,7 +59,8 @@ variable (h : IsTensorProduct ((LinearMap.mul k S).compl₁₂ g f.toLinearMap))
 -- subtraction on a tensor product comes from the left factor, and `M` need not be a group.
 
 variable (W) in
-/-- The map `S → Hom(W, W ⊗ M)` that sends `g m * f r` to `w ↦ r • w ⊗ m`. -/
+/-- The map $`S \to \operatorname{Hom}(W, W \otimes M)` that sends $`g(m) \cdot f(r)` to
+$`w \mapsto r \cdot w \otimes m`. -/
 private noncomputable def toHom : S →ₗ[k] W →ₗ[k] W ⊗[k] M :=
   h.lift <| (LinearMap.llcomp k W W (W ⊗[k] M)).compl₁₂ (TensorProduct.mk k W M).flip
     (Algebra.lsmul k k W).toLinearMap
@@ -75,7 +81,9 @@ private theorem toHom_mul_apply (s : S) (r : R) (w : W) :
     rw [add_mul, map_add, map_add, LinearMap.add_apply, LinearMap.add_apply, hs, ht]
 
 variable (W) in
-/-- The map `S ⊗_R W → W ⊗ M` that sends `(g m * f r) ⊗ w` to `r • w ⊗ m`. -/
+/-- The map $`S \otimes_R W \to W \otimes M` that sends $`(g(m) \cdot f(r)) \otimes w` to
+$`r \cdot w \otimes m`.
+-/
 private noncomputable def toTensor : BalancedExtension Φ W →+ W ⊗[k] M :=
   (BalancedTensorProduct.lift (k := ℤ) (A := R)
     (LinearMap.mk₂ ℤ (fun s w ↦ h.toHom W ((BalancedExtension.Scalars.of Φ).symm s) w)
@@ -93,7 +101,7 @@ variable [Module k (BalancedExtension (RingHomClass.toRingHom f) W)]
   [IsScalarTower k S (BalancedExtension (RingHomClass.toRingHom f) W)]
 
 variable (W g f) in
-/-- The map `W ⊗ M → S ⊗_R W`, `w ⊗ m ↦ g m ⊗ w`. -/
+/-- The map $`W \otimes M \to S \otimes_R W`, $`w \otimes m \mapsto g m \otimes w`. -/
 private noncomputable def ofTensor : W ⊗[k] M →ₗ[k] BalancedExtension Φ W :=
   TensorProduct.lift <| LinearMap.mk₂ k (fun w m ↦ BalancedExtension.tmul Φ (g m) w)
     (fun w w' m ↦ BalancedExtension.tmul_add _ _ _)
@@ -129,13 +137,14 @@ private theorem ofTensor_bijective : Function.Bijective (ofTensor W g f) :=
     ⟨h.toTensor W, h.toTensor_ofTensor, h.ofTensor_toTensor⟩
 
 variable (W) in
-/-- **Extension of scalars to a ring that factors as a tensor product.** Let `f : R → S` be a
-homomorphism of `k`-algebras and `g : M → S` a `k`-linear map such that `S` is the tensor product
-of `M` and `R` through the products `g m * f r`. For every left `R`-module `W`, the map
-`M ⊗[k] W → S ⊗_R W`, `m ⊗ w ↦ g m ⊗ w`, is a `k`-linear equivalence.
+/-- *Extension of scalars to a ring that factors as a tensor product.* Let $`f : R \to S` be a
+homomorphism of {lean}`k`-algebras and $`g : M \to S` a {lean}`k`-linear map such that {lean}`S` is
+the tensor product of {lean}`M` and {lean}`R` through the products $`g(m) \cdot f(r)`. For every
+left {lean}`R`-module {lean}`W`, the map $`M \otimes_{k} W \to S \otimes_R W`,
+$`m \otimes w \mapsto g m \otimes w`, is a {lean}`k`-linear equivalence.
 
-Here `k` may act on `S ⊗_R W` by any action compatible with that of `S`; activate
-`TauCeti.BalancedExtension.moduleBase` locally when there is none. -/
+Here {lean}`k` may act on $`S \otimes_R W` by any action compatible with that of {lean}`S`; activate
+{name}`TauCeti.BalancedExtension.moduleBase` locally when there is none. -/
 noncomputable def tensorEquivBalancedExtension : M ⊗[k] W ≃ₗ[k] BalancedExtension Φ W :=
   (TensorProduct.comm k M W).trans (.ofBijective (ofTensor W g f) h.ofTensor_bijective)
 
@@ -144,7 +153,7 @@ theorem tensorEquivBalancedExtension_tmul (m : M) (w : W) :
     h.tensorEquivBalancedExtension W (m ⊗ₜ w) = BalancedExtension.tmul Φ (g m) w := by
   simp [tensorEquivBalancedExtension, ofTensor_tmul]
 
-/-- The inverse equivalence sends `(g m * f r) ⊗ w` to `m ⊗ r • w`. -/
+/-- The inverse equivalence sends $`(g(m) \cdot f(r)) \otimes w` to $`m \otimes r \cdot w`. -/
 @[simp]
 theorem tensorEquivBalancedExtension_symm_mul_tmul (m : M) (r : R) (w : W) :
     (h.tensorEquivBalancedExtension W).symm (BalancedExtension.tmul Φ (g m * f r) w) =
@@ -152,15 +161,15 @@ theorem tensorEquivBalancedExtension_symm_mul_tmul (m : M) (r : R) (w : W) :
   rw [LinearEquiv.symm_apply_eq, tensorEquivBalancedExtension_tmul, BalancedExtension.tmul_smul,
     RingHom.coe_coe]
 
-/-- The inverse equivalence sends `g m ⊗ w` to `m ⊗ w`. -/
+/-- The inverse equivalence sends $`g m \otimes w` to $`m \otimes w`. -/
 @[simp]
 theorem tensorEquivBalancedExtension_symm_tmul (m : M) (w : W) :
     (h.tensorEquivBalancedExtension W).symm (BalancedExtension.tmul Φ (g m) w) = m ⊗ₜ w := by
   rw [LinearEquiv.symm_apply_eq, tensorEquivBalancedExtension_tmul]
 
-/-- If `g` carries the action of `a` on `M` to left multiplication by `s` in `S`, then
-`tensorEquivBalancedExtension` carries the action of `a` on `M ⊗[k] W` to the action of `s` on
-`S ⊗_R W`. -/
+/-- If {lean}`g` carries the action of {lean}`a` on {lean}`M` to left multiplication by {lean}`s` in
+{lean}`S`, then {name}`tensorEquivBalancedExtension` carries the action of {lean}`a` on
+$`M \otimes_{k} W` to the action of {lean}`s` on $`S \otimes_R W`. -/
 theorem tensorEquivBalancedExtension_smul {A : Type*} [Monoid A] [DistribMulAction A M]
     [SMulCommClass k A M] {a : A} {s : S} (hs : ∀ m, g (a • m) = s * g m) (t : M ⊗[k] W) :
     h.tensorEquivBalancedExtension W (a • t) = s • h.tensorEquivBalancedExtension W t := by
@@ -170,7 +179,7 @@ theorem tensorEquivBalancedExtension_smul {A : Type*} [Monoid A] [DistribMulActi
       BalancedExtension.smul_tmul]
   | add t t' ht ht' => rw [smul_add, map_add, map_add, ht, ht', smul_add]
 
-/-- `tensorEquivBalancedExtension` is natural in the `R`-module `W`. -/
+/-- {name}`tensorEquivBalancedExtension` is natural in the {lean}`R`-module {lean}`W`. -/
 theorem map_tensorEquivBalancedExtension [AddCommGroup W'] [Module k W'] [Module R W']
     [IsScalarTower k R W'] [Module k (BalancedExtension Φ W')]
     [IsScalarTower k S (BalancedExtension Φ W')] (φ : W →ₗ[R] W') (t : M ⊗[k] W) :

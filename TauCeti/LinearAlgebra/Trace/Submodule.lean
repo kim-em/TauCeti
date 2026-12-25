@@ -8,14 +8,16 @@ module
 public import TauCeti.LinearAlgebra.Trace.Exact
 import TauCeti.LinearAlgebra.Submodule.InfSup
 
+set_option doc.verso true
+
 /-!
 # Traces on spanning and complementary invariant submodules
 
 When two invariant subspaces span a finite-dimensional vector space, the sum of the traces
-on them is the ambient trace plus the trace on their intersection. Over any commutative ring `R`,
+on them is the ambient trace plus the trace on their intersection. Over any commutative ring $`R`,
 when two finite free invariant submodules are complementary, the ambient trace is the sum of the
-traces on the two summands; over an integral domain `R`, on a rank-one invariant line `R ∙ v`
-(`v ≠ 0`) in a torsion-free module, the trace is the eigenvalue on `v`.
+traces on the two summands; over an integral domain $`R`, on a rank-one invariant line $`R \cdot v`
+($`v \ne 0`) in a torsion-free module, the trace is the eigenvalue on $`v`.
 -/
 
 public section
@@ -26,7 +28,7 @@ section Field
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
-/-- **Inclusion-exclusion for traces.** If two invariant subspaces span the whole space,
+/-- *Inclusion-exclusion for traces.* If two invariant subspaces span the whole space,
 the sum of their traces equals the ambient trace plus the trace on their intersection. -/
 theorem trace_restrict_add_trace_restrict_eq_trace_add_trace_restrict_inf
     {A B : Submodule K V} (hAB : Codisjoint A B) (f : V →ₗ[K] V)
@@ -46,9 +48,9 @@ theorem trace_restrict_add_trace_restrict_eq_trace_add_trace_restrict_inf
 
 end Field
 
-/-- **Trace on complementary invariant submodules.** If `A` and `B` are complementary finite free
-submodules preserved by `f`, then the trace of `f` is the sum of the traces of its restrictions to
-`A` and `B`. -/
+/-- *Trace on complementary invariant submodules.* If {lean}`A` and {lean}`B` are complementary
+finite free submodules preserved by {lean}`f`, then the trace of {lean}`f` is the sum of the traces
+of its restrictions to {lean}`A` and {lean}`B`. -/
 theorem trace_eq_trace_restrict_add_trace_restrict
     {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     {A B : Submodule R M} [Module.Free R A] [Module.Finite R A]
@@ -62,9 +64,9 @@ theorem trace_eq_trace_restrict_add_trace_restrict
     simp [LinearEquiv.conj_apply]
   exact (congrArg (trace R M) h.symm).trans ((trace_conj' _ _).trans (trace_prodMap' _ _))
 
-/-- **Trace on a spanned invariant line.** Over an integral domain `R`, if `v ≠ 0` in a torsion-free
-`R`-module `M` is an eigenvector of `f` with eigenvalue `c`, then the restriction of `f` to `R ∙ v`
-has trace `c`. -/
+/-- *Trace on a spanned invariant line.* Over an integral domain {lean}`R`, if $`v \ne 0` in a
+torsion-free {lean}`R`-module {lean}`M` is an eigenvector of {lean}`f` with eigenvalue {lean}`c`,
+then the restriction of {lean}`f` to $`R \cdot v` has trace {lean}`c`. -/
 theorem trace_restrict_span_singleton
     {R M : Type*} [CommRing R] [IsDomain R] [AddCommGroup M] [Module R M] [Module.IsTorsionFree R M]
     {v : M} (hv : v ≠ 0) {f : M →ₗ[R] M} {c : R}

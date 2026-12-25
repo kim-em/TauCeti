@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Congr
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Grading
 
+set_option doc.verso true
+
 /-!
 # Tensor length under ring maps
 
@@ -15,8 +17,8 @@ An additive and multiplicative map preserves length if it sends the base into de
 and generators into degree one. If it is injective and the target has a direct sum grading,
 it also reflects length. In particular,
 a change of bimodule generators identifying the relations preserves length.
-The reflection argument is shared with `Graded.map_mem_iff_of_injective` through
-`Graded.map_mem_iff_of_injective_of_map_mem`.
+The reflection argument is shared with {name}`Graded.map_mem_iff_of_injective` through
+{name}`Graded.map_mem_iff_of_injective_of_map_mem`.
 -/
 
 public section

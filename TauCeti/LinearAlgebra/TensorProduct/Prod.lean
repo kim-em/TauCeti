@@ -7,41 +7,49 @@ module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Prod
 public import TauCeti.Algebra.Algebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products with binary products
 
-Mathlib's `TensorProduct.prodRight` distributes a tensor product over a binary product. When the
-second factor of the product is the base ring `R` itself, composing with the right unitor
-`TensorProduct.AlgebraTensorModule.rid` gives the identification
-`M₁ ⊗[R] (M₂ × R) ≃ (M₁ ⊗[R] M₂) × M₁`, `m₁ ⊗ (m₂, r) ↦ (m₁ ⊗ m₂, r • m₁)`. It is linear over
-any `R`-algebra `S` acting on `M₁`. For `M₁ = S` this describes the scalar extension of `M₂ × R`
-to `S`: adjoining one direction to `M₂` and then extending scalars adjoins one direction to the
-scalar extension of `M₂`. Applying the right unitor to both factors identifies
-`M₁ ⊗[R] (R × R)` with `M₁ × M₁`, `m₁ ⊗ (a, b) ↦ (a • m₁, b • m₁)`.
+Mathlib's {name}`TensorProduct.prodRight` distributes a tensor product over a binary product. When
+the second factor of the product is the base ring $`R` itself, composing with the right unitor
+{name}`TensorProduct.AlgebraTensorModule.rid` gives the identification
+$`M_1 \otimes_{R} (M_2 \times R) \simeq (M_1 \otimes_{R} M_2) \times M_1`,
+$`m_1 \otimes (m_2, r) \mapsto (m_1 \otimes m_2, r \cdot m_1)`. It is linear over any $`R`-algebra
+$`S` acting on $`M_1`. For $`M_1 = S` this describes the scalar extension of $`M_2 \times R` to
+$`S`: adjoining one direction to $`M_2` and then extending scalars adjoins one direction to the
+scalar extension of $`M_2`. Applying the right unitor to both factors identifies
+$`M_1 \otimes_{R} (R \times R)` with $`M_1 \times M_1`,
+$`m_1 \otimes (a, b) \mapsto (a \cdot m_1, b \cdot m_1)`.
 
-When the structure maps of two `R`-algebras `A` and `B` make `R → A × B` surjective, an
-`A`-module and a `B`-module have trivial tensor product over `R`, and base change to `A` of the
-product `P × Q` of an `A`-module and a `B`-module recovers `P` (and similarly for `B`). When
-`R → A × B` is moreover bijective, so that `R` is the product ring `A × B`, every `R`-module is
-the product of its base changes to `A` and to `B`.
+When the structure maps of two $`R`-algebras $`A` and $`B` make $`R \to A \times B` surjective, an
+$`A`-module and a $`B`-module have trivial tensor product over $`R`, and base change to $`A` of the
+product $`P \times Q` of an $`A`-module and a $`B`-module recovers $`P` (and similarly for $`B`).
+When $`R \to A \times B` is moreover bijective, so that $`R` is the product ring $`A \times B`,
+every $`R`-module is the product of its base changes to $`A` and to $`B`.
 
 ## Main declarations
 
-* `TensorProduct.prodRightRid`: the identification `M₁ ⊗[R] (M₂ × R) ≃ (M₁ ⊗[R] M₂) × M₁`.
-* `TensorProduct.prodRightRid_tmul` and `TensorProduct.prodRightRid_symm_apply`: its values on
-  pure tensors and its inverse.
-* `TensorProduct.prodScalarRight`: the identification `M₁ ⊗[R] (R × R) ≃ M₁ × M₁`, with
-  `TensorProduct.prodScalarRight_tmul` and `TensorProduct.prodScalarRight_symm_apply`.
-* `TensorProduct.subsingleton_of_surjective_prod`: if `R → A × B` is surjective, then
-  `P ⊗[R] Q` is trivial for an `A`-module `P` and a `B`-module `Q`.
-* `TensorProduct.prodRightEquivFstOfSurjective` and
-  `TensorProduct.prodRightEquivSndOfSurjective`: if `R → A × B` is surjective, then
-  `A ⊗[R] (P × Q) ≃ P` and `B ⊗[R] (P × Q) ≃ Q`.
-* `TensorProduct.equivProdOfBijective`: if `R → A × B` is bijective, then
-  `M ≃ (A ⊗[R] M) × (B ⊗[R] M)` for every `R`-module `M`.
-* `TensorProduct.prodRight_rTensor`: `TensorProduct.prodRight` commutes with `f.rTensor` for a
-  linear map `f` of the left factor.
+* {forward}`TensorProduct.prodRightRid`: the identification
+  $`M_1 \otimes_{R} (M_2 \times R) \simeq (M_1 \otimes_{R} M_2) \times M_1`.
+* {forward}`TensorProduct.prodRightRid_tmul` and {forward}`TensorProduct.prodRightRid_symm_apply`:
+  its values on pure tensors and its inverse.
+* {forward}`TensorProduct.prodScalarRight`: the identification
+  $`M_1 \otimes_{R} (R \times R) \simeq M_1 \times M_1`, with
+  {forward}`TensorProduct.prodScalarRight_tmul` and
+  {forward}`TensorProduct.prodScalarRight_symm_apply`.
+* {forward}`TensorProduct.subsingleton_of_surjective_prod`: if $`R \to A \times B` is surjective,
+  then $`P \otimes_{R} Q` is trivial for an $`A`-module $`P` and a $`B`-module $`Q`.
+* {forward}`TensorProduct.prodRightEquivFstOfSurjective` and
+  {forward}`TensorProduct.prodRightEquivSndOfSurjective`: if $`R \to A \times B` is surjective, then
+  $`A \otimes_{R} (P \times Q) \simeq P` and $`B \otimes_{R} (P \times Q) \simeq Q`.
+* {forward}`TensorProduct.equivProdOfBijective`: if $`R \to A \times B` is bijective, then
+  $`M \simeq (A \otimes_{R} M) \times (B \otimes_{R} M)` for every $`R`-module $`M`.
+* {forward}`TensorProduct.prodRight_rTensor`: {name}`TensorProduct.prodRight` commutes with
+  {name}`LinearMap.rTensor` of $`f` for a linear map $`f` of the left factor.
 -/
 
 public section
@@ -54,22 +62,24 @@ variable (R S M₁ M₂ : Type*)
 variable [CommSemiring R] [Semiring S] [Algebra R S] [AddCommMonoid M₁] [AddCommMonoid M₂]
 variable [Module R M₁] [Module S M₁] [IsScalarTower R S M₁] [Module R M₂]
 
-/-- The `S`-linear equivalence `M₁ ⊗[R] (M₂ × R) ≃ (M₁ ⊗[R] M₂) × M₁`,
-`m₁ ⊗ (m₂, r) ↦ (m₁ ⊗ m₂, r • m₁)`, obtained from `TensorProduct.prodRight` and the right
-unitor. -/
+/-- The {lean}`S`-linear equivalence
+$`M_1 \otimes_{R} (M_2 \times R) \simeq (M_1 \otimes_{R} M_2) \times M_1`,
+$`m_1 \otimes (m_2, r) \mapsto (m_1 \otimes m_2, r \cdot m_1)`, obtained from
+{name}`TensorProduct.prodRight` and the right unitor. -/
 noncomputable def prodRightRid : M₁ ⊗[R] (M₂ × R) ≃ₗ[S] (M₁ ⊗[R] M₂) × M₁ :=
   prodRight R S M₁ M₂ R ≪≫ₗ (LinearEquiv.refl S _).prodCongr (AlgebraTensorModule.rid R S M₁)
 
 variable {R S M₁ M₂}
 
-/-- `TensorProduct.prodRightRid` sends `m₁ ⊗ (m₂, r)` to `(m₁ ⊗ m₂, r • m₁)`. -/
+/-- {name}`TensorProduct.prodRightRid` sends $`m_1 \otimes (m_2, r)` to
+$`(m_1 \otimes m_2, r \cdot m_1)`. -/
 @[simp]
 theorem prodRightRid_tmul (m₁ : M₁) (m : M₂ × R) :
     prodRightRid R S M₁ M₂ (m₁ ⊗ₜ m) = (m₁ ⊗ₜ m.1, m.2 • m₁) := by
   simp [prodRightRid]
 
-/-- The inverse of `TensorProduct.prodRightRid` sends `(x, m₁)` to the image of `x` under the
-inclusion `M₂ → M₂ × R`, plus `m₁ ⊗ (0, 1)`. -/
+/-- The inverse of {name}`TensorProduct.prodRightRid` sends $`(x, m_1)` to the image of {lean}`x`
+under the inclusion $`M_2 \to M_2 \times R`, plus $`m_1 \otimes (0, 1)`. -/
 @[simp]
 theorem prodRightRid_symm_apply (x : M₁ ⊗[R] M₂) (m₁ : M₁) :
     (prodRightRid R S M₁ M₂).symm (x, m₁) =
@@ -77,19 +87,22 @@ theorem prodRightRid_symm_apply (x : M₁ ⊗[R] M₂) (m₁ : M₁) :
   simp [prodRightRid, prodRight]
 
 variable (R S M₁) in
-/-- The `S`-linear equivalence `M₁ ⊗[R] (R × R) ≃ M₁ × M₁`, `m₁ ⊗ (a, b) ↦ (a • m₁, b • m₁)`,
-obtained from `TensorProduct.prodRight` and the right unitor on both factors. -/
+/-- The {lean}`S`-linear equivalence $`M_1 \otimes_{R} (R \times R) \simeq M_1 \times M_1`,
+$`m_1 \otimes (a, b) \mapsto (a \cdot m_1, b \cdot m_1)`, obtained from
+{name}`TensorProduct.prodRight` and the right unitor on both factors. -/
 noncomputable def prodScalarRight : M₁ ⊗[R] (R × R) ≃ₗ[S] M₁ × M₁ :=
   prodRight R S M₁ R R ≪≫ₗ
     (AlgebraTensorModule.rid R S M₁).prodCongr (AlgebraTensorModule.rid R S M₁)
 
-/-- `TensorProduct.prodScalarRight` sends `m₁ ⊗ (a, b)` to `(a • m₁, b • m₁)`. -/
+/-- {name}`TensorProduct.prodScalarRight` sends $`m_1 \otimes (a, b)` to
+$`(a \cdot m_1, b \cdot m_1)`. -/
 @[simp]
 theorem prodScalarRight_tmul (m₁ : M₁) (r : R × R) :
     prodScalarRight R S M₁ (m₁ ⊗ₜ r) = (r.1 • m₁, r.2 • m₁) := by
   simp [prodScalarRight]
 
-/-- The inverse of `TensorProduct.prodScalarRight` sends `(m, m')` to `m ⊗ (1, 0) + m' ⊗ (0, 1)`. -/
+/-- The inverse of {name}`TensorProduct.prodScalarRight` sends $`(m, m')` to
+$`m \otimes (1, 0) + m' \otimes (0, 1)`. -/
 @[simp]
 theorem prodScalarRight_symm_apply (m : M₁ × M₁) :
     (prodScalarRight R S M₁).symm m = m.1 ⊗ₜ (1, 0) + m.2 ⊗ₜ (0, 1) := by
@@ -97,11 +110,11 @@ theorem prodScalarRight_symm_apply (m : M₁ × M₁) :
 
 /-! ### Tensor products over a product of rings
 
-If the structure maps of two `R`-algebras `A` and `B` make `R → A × B` surjective, then an
-`A`-module and a `B`-module have trivial tensor product over `R`. -/
+If the structure maps of two $`R`-algebras $`A` and $`B` make $`R \to A \times B` surjective, then
+an $`A`-module and a $`B`-module have trivial tensor product over $`R`. -/
 
-/-- If `R → A × B` is surjective, an `A`-module and a `B`-module have trivial tensor product
-over `R`. -/
+/-- If $`R \to A \times B` is surjective, an {lean}`A`-module and a {lean}`B`-module have trivial
+tensor product over {lean}`R`. -/
 theorem subsingleton_of_surjective_prod {R A B : Type*} [CommSemiring R] [Semiring A]
     [Semiring B] [Algebra R A] [Algebra R B]
     (h : Function.Surjective ((algebraMap R A).prod (algebraMap R B))) {P Q : Type*}
@@ -128,8 +141,8 @@ include h
 variable (P Q : Type*) [AddCommMonoid P] [Module R P] [Module A P] [IsScalarTower R A P]
   [AddCommMonoid Q] [Module R Q] [Module B Q] [IsScalarTower R B Q]
 
-/-- If `R → A × B` is surjective, the base change to `A` of the product of an `A`-module `P` and
-a `B`-module `Q` is `P`. -/
+/-- If $`R \to A \times B` is surjective, the base change to {lean}`A` of the product of an
+{lean}`A`-module {lean}`P` and a {lean}`B`-module {lean}`Q` is {lean}`P`. -/
 noncomputable def prodRightEquivFstOfSurjective : A ⊗[R] (P × Q) ≃ₗ[A] P :=
   haveI := subsingleton_of_surjective_prod h (P := A) (Q := Q)
   letI : Unique (A ⊗[R] Q) := uniqueOfSubsingleton 0
@@ -147,8 +160,8 @@ theorem prodRightEquivFstOfSurjective_symm_apply (p : P) :
     (prodRightEquivFstOfSurjective h P Q).symm p = 1 ⊗ₜ (p, 0) := by
   rw [LinearEquiv.symm_apply_eq, prodRightEquivFstOfSurjective_tmul, one_smul]
 
-/-- If `R → A × B` is surjective, the base change to `B` of the product of an `A`-module `P` and
-a `B`-module `Q` is `Q`. -/
+/-- If $`R \to A \times B` is surjective, the base change to {lean}`B` of the product of an
+{lean}`A`-module {lean}`P` and a {lean}`B`-module {lean}`Q` is {lean}`Q`. -/
 noncomputable def prodRightEquivSndOfSurjective : B ⊗[R] (P × Q) ≃ₗ[B] Q :=
   haveI := subsingleton_of_surjective_prod h (P := P) (Q := B)
   haveI : Subsingleton (B ⊗[R] P) := (TensorProduct.comm R B P).toEquiv.subsingleton
@@ -173,16 +186,16 @@ section Bijective
 
 /-! ### Modules over a product of rings
 
-If the structure maps of two `R`-algebras `A` and `B` make `R → A × B` bijective, then every
-`R`-module is the product of its base changes to `A` and to `B`. -/
+If the structure maps of two $`R`-algebras $`A` and $`B` make $`R \to A \times B` bijective, then
+every $`R`-module is the product of its base changes to $`A` and to $`B`. -/
 
 variable {R A B : Type*} [CommSemiring R] [CommSemiring A] [CommSemiring B] [Algebra R A]
   [Algebra R B] (h : Function.Bijective ((algebraMap R A).prod (algebraMap R B)))
 
 variable (M : Type*) [AddCommMonoid M] [Module R M]
 
-/-- If `R → A × B` is bijective, every `R`-module `M` is the product of its base changes to `A`
-and to `B`, by `m ↦ (1 ⊗ m, 1 ⊗ m)`. -/
+/-- If $`R \to A \times B` is bijective, every {lean}`R`-module {lean}`M` is the product of its base
+changes to {lean}`A` and to {lean}`B`, by $`m \mapsto (1 \otimes m, 1 \otimes m)`. -/
 noncomputable def equivProdOfBijective : M ≃ₗ[R] (A ⊗[R] M) × (B ⊗[R] M) :=
   (TensorProduct.lid R M).symm ≪≫ₗ (Algebra.linearEquivProdOfBijective h).rTensor M
     ≪≫ₗ prodLeft R R A B M
@@ -201,9 +214,9 @@ variable {R S S' M₁ M₁' M₂ M₃ : Type*} [CommSemiring R] [Semiring S] [Se
   [AddCommMonoid M₃] [Module R M₁] [Module S M₁] [IsScalarTower R S M₁] [Module R M₁']
   [Module S' M₁'] [IsScalarTower R S' M₁'] [Module R M₂] [Module R M₃]
 
-/-- **Naturality of `TensorProduct.prodRight` in the left factor.** Distributing
-`M₁ ⊗[R] (M₂ × M₃)` over the product commutes with `f.rTensor` for an `R`-linear map
-`f : M₁ → M₁'`. -/
+/-- *Naturality of {name}`TensorProduct.prodRight` in the left factor.* Distributing
+$`M_1 \otimes_{R} (M_2 \times M_3)` over the product commutes with {name}`LinearMap.rTensor` of $`f`
+for an {lean}`R`-linear map $`f : M_1 \to M_1'`. -/
 theorem prodRight_rTensor (f : M₁ →ₗ[R] M₁') (x : M₁ ⊗[R] (M₂ × M₃)) :
     prodRight R S' M₁' M₂ M₃ (f.rTensor (M₂ × M₃) x) =
       Prod.map (f.rTensor M₂) (f.rTensor M₃) (prodRight R S M₁ M₂ M₃ x) := by

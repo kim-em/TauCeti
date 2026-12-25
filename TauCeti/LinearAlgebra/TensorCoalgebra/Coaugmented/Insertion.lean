@@ -8,78 +8,87 @@ module
 public import TauCeti.Algebra.BigOperators.NatAntidiagonal
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Prepend
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Taylor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inserting letters into tensor words
 
-Every pure tensor word is either the empty word or a letter `x` followed by a shorter pure
-word `w`, written `TauCeti.TensorWords.cons x w`, and the pure words span `Tᶜ(M)`.  This file uses
-the recursion `TauCeti.TensorWords.consRec` on the first letter to build two operations on the
-coaugmented tensor coalgebra `Tᶜ(M)`, and computes their deconcatenations.
+Every pure tensor word is either the empty word or a letter $`x` followed by a shorter pure word
+$`w`, written {name}`TauCeti.TensorWords.cons` $`x` $`w`, and the pure words span $`T^c(M)`. This
+file uses the recursion {name}`TauCeti.TensorWords.consRec` on the first letter to build two
+operations on the coaugmented tensor coalgebra $`T^c(M)`, and computes their deconcatenations.
 
-* `TauCeti.TensorWords.insertions a t` sends a word to the sum of all the words obtained from it by
-  inserting `t` copies of the letter `a`, each of the `n + 1` gaps of a word of length `n` receiving
-  any number of them:
+* {forward}`TauCeti.TensorWords.insertions` $`a` $`t` sends a word to the sum of all the words
+  obtained from it by inserting $`t` copies of the letter $`a`, each of the $`n + 1` gaps of a word
+  of length $`n` receiving any number of them:
 
-  `insertions a t (x₁ ⋯ xₙ) = ∑_{k₀ + ⋯ + kₙ = t} a^{k₀} x₁ a^{k₁} ⋯ xₙ a^{kₙ}`.
+  $`\operatorname{insertions}(a, t)(x_1 \cdots x_n) = \sum_{k_0 + \cdots + k_n = t} a^{k_0} x_1 a^{k_1} \cdots x_n a^{k_n}`.
 
   The family satisfies the coefficientwise coproduct identity
-  `Δ ∘ insertions a t = ∑_{i + j = t} (insertions a i ⊗ insertions a j) ∘ Δ`; this is a property
-  of the family, not of the individual maps.  Summed over all
-  `t`, the insertions would form the coalgebra automorphism of a completed tensor coalgebra with
-  linear part the identity and constant part `a`; keeping the number of inserted letters as a
-  grading keeps every identity finite, and no completion is formed here.
-* `TauCeti.TensorWords.twistedInsert τ c` inserts the single letter `c` into every gap, applying
-  `τ` to the letters before it:
-  `twistedInsert τ c (x₁ ⋯ xₙ) = ∑ᵢ τx₁ ⋯ τxᵢ c xᵢ₊₁ ⋯ xₙ`.  For `τ` a Koszul twist it is the
-  graded coderivation with constant Taylor coefficient `c`, the curvature term of a curved bar
-  differential.
+  $`\Delta \circ \operatorname{insertions}(a, t) = \sum_{i + j = t} (\operatorname{insertions}(a, i) \otimes \operatorname{insertions}(a, j)) \circ \Delta`;
+  this is a property of the family, not of the individual maps. Summed over all $`t`, the insertions
+  would form the coalgebra automorphism of a completed tensor coalgebra with linear part the
+  identity and constant part $`a`; keeping the number of inserted letters as a grading keeps every
+  identity finite, and no completion is formed here.
+* {forward}`TauCeti.TensorWords.twistedInsert` $`\tau` $`c` inserts the single letter $`c`
+  into every gap, applying $`\tau` to the letters before it:
+  $`\operatorname{twistedInsert}(\tau, c)(x_1 \cdots x_n) = \sum_i \tau x_1 \cdots \tau x_i \, c \, x_{i+1} \cdots x_n`.
+  For $`\tau` a Koszul twist it is the graded coderivation with constant Taylor coefficient $`c`,
+  the curvature term of a curved bar differential.
 
-The main result, `TauCeti.TensorWords.IsGradedCoderivation.comp_insertions`, says how a graded
-coderivation `D` passes through the insertions of a letter `a` fixed by the Koszul twist: if the
-coderivations `E v` have Taylor maps `(letter ∘ D) ∘ insertions a v`, then
-`D ∘ insertions a t = ∑_{u + v = t} insertions a u ∘ E v`.  A suspended Maurer--Cartan element has
-degree zero, so the Koszul twist fixes it.  This is the identity behind twisting an `A∞`
-structure by a Maurer--Cartan element `a`: the difference of the two sides is a graded
-coderivation with zero Taylor map, hence zero by
-`TauCeti.TensorWords.IsGradedCoderivation.eq_zero_of_letter_reducedProjection_eq_zero`.
+The main result, {forward}`TauCeti.TensorWords.IsGradedCoderivation.comp_insertions`, says how a
+graded coderivation $`D` passes through the insertions of a letter $`a` fixed by the Koszul twist:
+if the coderivations $`E(v)` have Taylor maps
+$`(\operatorname{letter} \circ D) \circ \operatorname{insertions}(a, v)`, then
+$`D \circ \operatorname{insertions}(a, t) = \sum_{u + v = t} \operatorname{insertions}(a, u) \circ E(v)`.
+A suspended Maurer--Cartan element has degree zero, so the Koszul twist fixes it. This is the
+identity behind twisting an $`A_\infty` structure by a Maurer--Cartan element $`a`: the difference
+of the two sides is a graded coderivation with zero Taylor map, hence zero by
+{name}`TauCeti.TensorWords.IsGradedCoderivation.eq_zero_of_letter_reducedProjection_eq_zero`.
 
 ## Main definitions
 
-* `TauCeti.TensorWords.insertions`: insert `t` copies of a letter in all possible ways.
-* `TauCeti.TensorWords.twistedInsert`: insert a letter once, twisting the letters before it.
-* `TauCeti.TensorWords.gradedCoderiv`: the graded coderivation with a prescribed Taylor map,
-  constant coefficient included.
+* {forward}`TauCeti.TensorWords.insertions`: insert $`t` copies of a letter in all possible ways.
+* {forward}`TauCeti.TensorWords.twistedInsert`: insert a letter once, twisting the letters before
+  it.
+* {forward}`TauCeti.TensorWords.gradedCoderiv`: the graded coderivation with a prescribed Taylor
+  map, constant coefficient included.
 
 ## Main results
 
-* `TauCeti.TensorWords.deconcatenation_insertions`: the coefficientwise coproduct identity for the
-  family of insertions.
-* `TauCeti.TensorWords.map_insertions` and `TauCeti.TensorWords.isHomogeneous_insertions`: the
-  insertions commute with letterwise maps fixing the inserted letter, and inserting `t` copies of
-  a letter of degree `p` raises total degrees by `t * p`.
-* `TauCeti.TensorWords.deconcatenation_twistedInsert` and
-  `TauCeti.TensorWords.isGradedCoderivation_twistedInsert`: the twisted insertion of a letter is a
-  graded coderivation.
-* `TauCeti.TensorWords.IsGradedCoderivation.comp_insertions`: graded coderivations pass through
-  the insertions.
-* `TauCeti.TensorWords.twistedInsert_of_tprod`: the twisted insertion into a pure tensor word.
-* `TauCeti.TensorWords.isGradedCoderivation_gradedCoderiv` and
-  `TauCeti.TensorWords.letter_reducedProjection_gradedCoderiv`: the graded coderivation with a
-  prescribed Taylor map has that Taylor map, constant coefficient included.
-* `TauCeti.TensorWords.IsGradedCoderivation.eq_gradedCoderiv`: every graded coderivation is the
-  graded coderivation with its own Taylor map.
-* `TauCeti.TensorWords.gradedCoderiv_add`, `TauCeti.TensorWords.gradedCoderiv_smul` and
-  `TauCeti.TensorWords.gradedCoderiv_sum`: the graded coderivation is linear in its Taylor map.
-* `TauCeti.TensorWords.isHomogeneous_twistedInsert`: inserting a letter of degree `p` raises total
-  degrees by `p`.
-* `TauCeti.TensorWords.isHomogeneous_gradedCoderiv`: the graded coderivation with a Taylor map of
-  degree `r` has degree `r`.
+* {forward}`TauCeti.TensorWords.deconcatenation_insertions`: the coefficientwise coproduct identity
+  for the family of insertions.
+* {forward}`TauCeti.TensorWords.map_insertions` and
+  {forward}`TauCeti.TensorWords.isHomogeneous_insertions`: the insertions commute with letterwise
+  maps fixing the inserted letter, and inserting $`t` copies of a letter of degree $`p` raises total
+  degrees by $`t \cdot p`.
+* {forward}`TauCeti.TensorWords.deconcatenation_twistedInsert` and
+  {forward}`TauCeti.TensorWords.isGradedCoderivation_twistedInsert`: the twisted insertion of a
+  letter is a graded coderivation.
+* {forward}`TauCeti.TensorWords.IsGradedCoderivation.comp_insertions`: graded coderivations pass
+  through the insertions.
+* {forward}`TauCeti.TensorWords.twistedInsert_of_tprod`: the twisted insertion into a pure tensor
+  word.
+* {forward}`TauCeti.TensorWords.isGradedCoderivation_gradedCoderiv` and
+  {forward}`TauCeti.TensorWords.letter_reducedProjection_gradedCoderiv`: the graded coderivation
+  with a prescribed Taylor map has that Taylor map, constant coefficient included.
+* {forward}`TauCeti.TensorWords.IsGradedCoderivation.eq_gradedCoderiv`: every graded coderivation is
+  the graded coderivation with its own Taylor map.
+* {forward}`TauCeti.TensorWords.gradedCoderiv_add`,
+  {forward}`TauCeti.TensorWords.gradedCoderiv_smul` and
+  {forward}`TauCeti.TensorWords.gradedCoderiv_sum`: the graded coderivation is linear in its Taylor
+  map.
+* {forward}`TauCeti.TensorWords.isHomogeneous_twistedInsert`: inserting a letter of degree $`p`
+  raises total degrees by $`p`.
+* {forward}`TauCeti.TensorWords.isHomogeneous_gradedCoderiv`: the graded coderivation with a Taylor
+  map of degree $`r` has degree $`r`.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 7.6.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 7.6.
 -/
 
 public section
@@ -99,9 +108,9 @@ variable {R : Type uR} {M : Type uM} {N : Type uN} [CommSemiring R] [AddCommMono
 
 /-! ### Inserting copies of a letter -/
 
-/-- The recursion step of `insertions`, acting on the family of its values for all numbers of
-inserted letters: before a letter `x`, insert `k` copies of `a`, and insert the remaining copies
-into the rest of the word. -/
+/-- The recursion step of {forward}`insertions`, acting on the family of its values for all numbers
+of inserted letters: before a letter $`x`, insert $`k` copies of {lean}`a`, and insert the remaining
+copies into the rest of the word. -/
 private noncomputable def insertionsStep (a : M) :
     M →ₗ[R] (ℕ → TensorWords R M) →ₗ[R] (ℕ → TensorWords R M) :=
   LinearMap.mk₂ R
@@ -111,25 +120,28 @@ private noncomputable def insertionsStep (a : M) :
     (fun x φ φ' ↦ by funext t; simp [Finset.sum_add_distrib])
     (fun r x φ ↦ by funext t; simp [Finset.smul_sum])
 
-/-- The family of all `insertions a t`, indexed by the number `t` of inserted letters. -/
+/-- The family of all {forward}`TauCeti.TensorWords.insertions` $`a` $`t`, indexed by the number
+$`t` of inserted letters. -/
 private noncomputable def insertionsFamily (a : M) :
     TensorWords R M →ₗ[R] (ℕ → TensorWords R M) :=
   consRec (fun t ↦ (cons R M a ^ t) 1) 0 (insertionsStep a)
 
 variable (R) in
-/-- **Insertion of `t` copies of a letter.**  The sum of all the words obtained from a word by
-inserting `t` copies of `a`, each gap receiving any number of them:
-`insertions a t (x₁ ⋯ xₙ) = ∑_{k₀ + ⋯ + kₙ = t} a^{k₀} x₁ a^{k₁} ⋯ xₙ a^{kₙ}`. -/
+/-- *Insertion of {lean}`t` copies of a letter.* The sum of all the words obtained from a word by
+inserting {lean}`t` copies of {lean}`a`, each gap receiving any number of them:
+$`\operatorname{insertions}(a, t)(x_1 \cdots x_n) = \sum_{k_0 + \cdots + k_n = t} a^{k_0} x_1 a^{k_1} \cdots x_n a^{k_n}`.
+-/
 noncomputable def insertions (a : M) (t : ℕ) : TensorWords R M →ₗ[R] TensorWords R M :=
   LinearMap.proj t ∘ₗ insertionsFamily a
 
-/-- Inserting `t` copies of `a` into the empty word gives the word `a ⋯ a` of length `t`. -/
+/-- Inserting {lean}`t` copies of {lean}`a` into the empty word gives the word $`a \cdots a` of
+length {lean}`t`. -/
 @[simp]
 theorem insertions_apply_one (a : M) (t : ℕ) : insertions R a t 1 = (cons R M a ^ t) 1 := by
   simp [insertions, insertionsFamily]
 
-/-- Inserting `t` copies of `a` into `x w`: some `k` of them go before `x`, and the others into
-`w`. -/
+/-- Inserting {lean}`t` copies of {lean}`a` into $`x w`: some $`k` of them go before {lean}`x`, and
+the others into {lean}`w`. -/
 @[simp]
 theorem insertions_cons (a : M) (t : ℕ) (x : M) (w : TensorWords R M) :
     insertions R a t (cons R M x w) =
@@ -162,9 +174,9 @@ theorem counit_insertions_succ (a : M) (t : ℕ) (w : TensorWords R M) :
   · simp [pow_succ', mul_apply_eq_comp]
   · simp [insertions_cons]
 
-/-- **The coproduct identity for the insertions**, coefficientwise in the number of inserted
-letters: inserting `t` letters and cutting is the same as cutting and inserting `i` letters on the
-left and `j` on the right, summed over all `i + j = t`. -/
+/-- *The coproduct identity for the insertions*, coefficientwise in the number of inserted letters:
+inserting {lean}`t` letters and cutting is the same as cutting and inserting $`i` letters on the
+left and $`j` on the right, summed over all $`i + j = t`. -/
 theorem deconcatenation_comp_insertions (a : M) (t : ℕ) :
     deconcatenation R M ∘ₗ insertions R a t =
       ∑ p ∈ Finset.antidiagonal t,
@@ -213,7 +225,7 @@ theorem deconcatenation_comp_insertions (a : M) (t : ℕ) :
     rw [Finset.Nat.sum_antidiagonal_sum_antidiagonal_fst t T₁,
       Finset.Nat.sum_antidiagonal_sum_antidiagonal_fst t T₂]
 
-/-- **The coproduct identity for the insertions**, applied to a word. -/
+/-- *The coproduct identity for the insertions*, applied to a word. -/
 theorem deconcatenation_insertions (a : M) (t : ℕ) (w : TensorWords R M) :
     deconcatenation R M (insertions R a t w) =
       ∑ p ∈ Finset.antidiagonal t,
@@ -260,7 +272,7 @@ theorem map_insertions (f : M →ₗ[R] N) (a : M) (t : ℕ) (w : TensorWords R 
   · simp only [LinearMap.comp_apply] at hw ⊢
     simp [insertions_cons, map_cons_pow, map_cons, hw]
 
-/-- Inserting `t` letters into a word of length `n` gives a word of length `n + t`. -/
+/-- Inserting {lean}`t` letters into a word of length {lean}`n` gives a word of length $`n + t`. -/
 theorem insertions_mem_range_of (a : M) (t : ℕ) {n : ℕ} {w : TensorWords R M}
     (hw : w ∈ LinearMap.range (of R M n)) :
     insertions R a t w ∈ LinearMap.range (of R M (n + t)) := by
@@ -285,7 +297,7 @@ theorem insertions_mem_range_of (a : M) (t : ℕ) {n : ℕ} {w : TensorWords R M
 
 /-! ### Inserting a single letter -/
 
-/-- The underlying function of `twistedInsert`, before linearity in the inserted letter. -/
+/-- The underlying function of {forward}`twistedInsert`, before linearity in the inserted letter. -/
 private noncomputable def twistedInsertAux (τ : M →ₗ[R] M) (c : M) :
     TensorWords R M →ₗ[R] TensorWords R M :=
   consRec (cons R M c 1) ((cons R M).compr₂ (cons R M c)) (cons R M ∘ₗ τ)
@@ -300,9 +312,10 @@ private theorem twistedInsertAux_cons (τ : M →ₗ[R] M) (c x : M) (w : Tensor
   simp [twistedInsertAux]
 
 variable (R) in
-/-- **Twisted insertion of a letter.**  Insert the letter `c` once into every gap of a word,
-applying `τ` to each letter before it:
-`twistedInsert τ c (x₁ ⋯ xₙ) = ∑_{i = 0}^{n} τx₁ ⋯ τxᵢ c xᵢ₊₁ ⋯ xₙ`. -/
+/-- *Twisted insertion of a letter.* Insert the letter $`c` once into every gap of a word, applying
+{lean}`τ` to each letter before it:
+$`\operatorname{twistedInsert}(\tau, c)(x_1 \cdots x_n) = \sum_{i = 0}^{n} \tau x_1 \cdots \tau x_i \, c \, x_{i+1} \cdots x_n`.
+-/
 noncomputable def twistedInsert (τ : M →ₗ[R] M) :
     M →ₗ[R] TensorWords R M →ₗ[R] TensorWords R M where
   toFun := twistedInsertAux τ
@@ -321,7 +334,7 @@ noncomputable def twistedInsert (τ : M →ₗ[R] M) :
 theorem twistedInsert_one (τ : M →ₗ[R] M) (c : M) : twistedInsert R τ c 1 = cons R M c 1 :=
   twistedInsertAux_one τ c
 
-/-- Inserting a letter into `x w`: before `x`, or after the twisted letter `τ x`. -/
+/-- Inserting a letter into $`x w`: before {lean}`x`, or after the twisted letter {lean}`τ x`. -/
 @[simp]
 theorem twistedInsert_cons (τ : M →ₗ[R] M) (c x : M) (w : TensorWords R M) :
     twistedInsert R τ c (cons R M x w) =
@@ -344,8 +357,9 @@ theorem letter_reducedProjection_twistedInsert (τ : M →ₗ[R] M) (c : M) (w :
     (f := ReducedTensorWords.letter R M ∘ₗ reducedProjection R M ∘ₗ twistedInsert R τ c)
     (g := (counit R M).smulRight c) (by simp) fun x w _ ↦ by simp [twistedInsert_cons]) w
 
-/-- **The co-Leibniz rule of twisted insertion**: cutting `τx₁ ⋯ τxᵢ c xᵢ₊₁ ⋯ xₙ` puts `c` in
-the left half, or in the right half after the twisted left half. -/
+/-- *The co-Leibniz rule of twisted insertion*: cutting
+$`\tau x_1 \cdots \tau x_i \, c \, x_{i+1} \cdots x_n` puts {lean}`c` in the left half, or in the
+right half after the twisted left half. -/
 theorem deconcatenation_twistedInsert (τ : M →ₗ[R] M) (c : M) (w : TensorWords R M) :
     deconcatenation R M (twistedInsert R τ c w) =
       (twistedInsert R τ c).rTensor (TensorWords R M) (deconcatenation R M w) +
@@ -379,10 +393,10 @@ theorem deconcatenation_twistedInsert (τ : M →ₗ[R] M) (c : M) (w : TensorWo
     simp only [hcomm, LinearMap.rTensor_comp_apply]
     abel
 
-/-- **Twisted insertion into a pure tensor word.**  For the word of the first `n` letters of a
-family `x`, the twisted insertion is the sum over the positions `r ≤ n` of the word with `c`
-inserted at position `r` and the `r` letters before it twisted by `τ`, written through
-`TauCeti.replaceBlock` with an empty replaced block. -/
+/-- *Twisted insertion into a pure tensor word.* For the word of the first {lean}`n` letters of a
+family {lean}`x`, the twisted insertion is the sum over the positions $`r \le n` of the word with
+{lean}`c` inserted at position $`r` and the $`r` letters before it twisted by {lean}`τ`, written
+through {name}`TauCeti.replaceBlock` with an empty replaced block. -/
 theorem twistedInsert_of_tprod (τ : M →ₗ[R] M) (c : M) (x : ℕ → M) (n : ℕ) :
     twistedInsert R τ c (of R M n (PiTensorProduct.tprod R fun i : Fin n ↦ x i)) =
       ∑ r ∈ Finset.range (n + 1), of R M (n + 1) (PiTensorProduct.tprod R fun i : Fin (n + 1) ↦
@@ -436,16 +450,17 @@ theorem isGradedCoderivation_twistedInsert (G : InternalGrading R M ℤ) (q : �
 /-! ### Coderivations with a prescribed Taylor map -/
 
 variable (G) in
-/-- The **graded coderivation with Taylor map `F`** of the coaugmented tensor coalgebra, constant
-coefficient included: the extension by zero on the empty word of the reduced graded coderivation
-of the restriction of `F` to the words of positive length, plus the twisted insertion of `F 1`. -/
+/-- The *graded coderivation with Taylor map {lean}`F`* of the coaugmented tensor coalgebra,
+constant coefficient included: the extension by zero on the empty word of the reduced graded
+coderivation of the restriction of {lean}`F` to the words of positive length, plus the twisted
+insertion of {lean}`F 1`. -/
 noncomputable def gradedCoderiv (F : TensorWords R M →ₗ[R] M) (q : ℤ) :
     TensorWords R M →ₗ[R] TensorWords R M :=
   extendReduced (ReducedTensorWords.gradedCoderiv G (F ∘ₗ reducedInclusion R M) q) +
     twistedInsert R (G.koszulTwist q) (F 1)
 
 variable (G) in
-/-- The graded coderivation with Taylor map `F` is the extended reduced coderivation plus the
+/-- The graded coderivation with Taylor map {lean}`F` is the extended reduced coderivation plus the
 twisted insertion of the constant coefficient. -/
 theorem gradedCoderiv_def (F : TensorWords R M →ₗ[R] M) (q : ℤ) :
     gradedCoderiv G F q =
@@ -454,14 +469,15 @@ theorem gradedCoderiv_def (F : TensorWords R M →ₗ[R] M) (q : ℤ) :
   (rfl)
 
 variable (G) in
-/-- The graded coderivation with Taylor map `F` sends the empty word to the letter `F 1`. -/
+/-- The graded coderivation with Taylor map {lean}`F` sends the empty word to the letter
+{lean}`F 1`. -/
 @[simp]
 theorem gradedCoderiv_one (F : TensorWords R M →ₗ[R] M) (q : ℤ) :
     gradedCoderiv G F q 1 = cons R M (F 1) 1 := by
   rw [gradedCoderiv_def, LinearMap.add_apply, extendReduced_one, twistedInsert_one, zero_add]
 
 variable (G) in
-/-- The graded coderivation with Taylor map `F` is a `q`-twisted graded coderivation. -/
+/-- The graded coderivation with Taylor map {lean}`F` is a {lean}`q`-twisted graded coderivation. -/
 @[simp]
 theorem isGradedCoderivation_gradedCoderiv (F : TensorWords R M →ₗ[R] M) (q : ℤ) :
     IsGradedCoderivation G q (gradedCoderiv G F q) :=
@@ -470,7 +486,8 @@ theorem isGradedCoderivation_gradedCoderiv (F : TensorWords R M →ₗ[R] M) (q 
     (isGradedCoderivation_twistedInsert _ q _)
 
 variable (G) in
-/-- **The Taylor map of `gradedCoderiv G F q` is `F`**, its constant coefficient included. -/
+/-- *The Taylor map of {lean}`gradedCoderiv G F q` is {lean}`F`*, its constant coefficient included.
+-/
 @[simp]
 theorem letter_reducedProjection_gradedCoderiv (F : TensorWords R M →ₗ[R] M) (q : ℤ)
     (w : TensorWords R M) :
@@ -483,7 +500,7 @@ theorem letter_reducedProjection_gradedCoderiv (F : TensorWords R M →ₗ[R] M)
   conv_rhs => rw [← reducedInclusion_reducedProjection_add_algebraMap_counit R M w]
   simp [gradedCoderiv_def, hred, Algebra.algebraMap_eq_smul_one]
 
-/-- **Every graded coderivation is the graded coderivation with its own Taylor map**, constant
+/-- *Every graded coderivation is the graded coderivation with its own Taylor map*, constant
 coefficient included. -/
 theorem IsGradedCoderivation.eq_gradedCoderiv {D : TensorWords R M →ₗ[R] TensorWords R M}
     (hD : IsGradedCoderivation G q D) :
@@ -501,7 +518,7 @@ theorem gradedCoderiv_add (F₁ F₂ : TensorWords R M →ₗ[R] M) (q : ℤ) :
       (congrArg (gradedCoderiv G · q) (LinearMap.ext fun w ↦ by simp))).symm
 
 variable (G) in
-/-- The graded coderivation with a prescribed Taylor map is `R`-linear in the Taylor map. -/
+/-- The graded coderivation with a prescribed Taylor map is {lean}`R`-linear in the Taylor map. -/
 @[simp]
 theorem gradedCoderiv_smul (c : R) (F : TensorWords R M →ₗ[R] M) (q : ℤ) :
     gradedCoderiv G (c • F) q = c • gradedCoderiv G F q :=
@@ -523,14 +540,15 @@ theorem gradedCoderiv_sum {ι : Type*} (s : Finset ι) (F : ι → TensorWords R
   map_sum (AddMonoidHom.mk' (gradedCoderiv G · q) fun F₁ F₂ ↦ gradedCoderiv_add G F₁ F₂ q) F s
 
 variable (G) in
-/-- **A Taylor map with no constant coefficient** gives the extension by zero on the empty word of
+/-- *A Taylor map with no constant coefficient* gives the extension by zero on the empty word of
 the reduced graded coderivation of its restriction to the words of positive length. -/
 theorem gradedCoderiv_of_map_one_eq_zero {F : TensorWords R M →ₗ[R] M} (hF : F 1 = 0) (q : ℤ) :
     gradedCoderiv G F q =
       extendReduced (ReducedTensorWords.gradedCoderiv G (F ∘ₗ reducedInclusion R M) q) := by
   rw [gradedCoderiv_def, hF, map_zero, add_zero]
 
-/-- Inserting a letter of degree `p` along a Koszul twist raises total degrees by `p`. -/
+/-- Inserting a letter of degree {lean}`p` along a Koszul twist raises total degrees by {lean}`p`.
+-/
 theorem twistedInsert_mem_gradedPiece {c : M} {p : ℤ} (hc : c ∈ G.piece p) (q : ℤ) {D : ℤ}
     {w : TensorWords R M} (hw : w ∈ gradedPiece G D) :
     twistedInsert R (G.koszulTwist q) c w ∈ gradedPiece G (D + p) := by
@@ -563,15 +581,17 @@ theorem twistedInsert_mem_gradedPiece {c : M} {p : ℤ} (hc : c ∈ G.piece p) (
     (fun u v _ _ hu hv ↦ by simpa using add_mem hu hv)
     (fun r u _ hu ↦ by simpa using Submodule.smul_mem _ r hu)
 
-/-- Inserting a letter of degree `p` along a Koszul twist is homogeneous of degree `p`. -/
+/-- Inserting a letter of degree {lean}`p` along a Koszul twist is homogeneous of degree {lean}`p`.
+-/
 theorem isHomogeneous_twistedInsert {c : M} {p : ℤ} (hc : c ∈ G.piece p) (q : ℤ) :
     LinearMap.IsHomogeneous (twistedInsert R (G.koszulTwist q) c) (gradedPiece G)
       (gradedPiece G) p :=
   LinearMap.isHomogeneous_def.2 fun _ _ hw ↦ twistedInsert_mem_gradedPiece hc q hw
 
 variable (G) in
-/-- If the Taylor map `F` raises total degrees by `r`, its constant coefficient included, so does
-the graded coderivation `gradedCoderiv G F q`, independently of the twist parameter `q`. -/
+/-- If the Taylor map {lean}`F` raises total degrees by {lean}`r`, its constant coefficient
+included, so does the graded coderivation {lean}`gradedCoderiv G F q`, independently of the twist
+parameter {lean}`q`. -/
 theorem isHomogeneous_gradedCoderiv (F : TensorWords R M →ₗ[R] M) (q r : ℤ)
     (hF : LinearMap.IsHomogeneous F (gradedPiece G) G.piece r) :
     LinearMap.IsHomogeneous (gradedCoderiv G F q) (gradedPiece G) (gradedPiece G) r := by
@@ -582,7 +602,8 @@ theorem isHomogeneous_gradedCoderiv (F : TensorWords R M →ₗ[R] M) (q r : ℤ
       hF.map_mem (mem_gradedPiece_of_reducedInclusion hw)))).add
     (isHomogeneous_twistedInsert h₁ q)
 
-/-- Inserting `t` copies of a letter of degree `p` raises total degrees by `t * p`. -/
+/-- Inserting {lean}`t` copies of a letter of degree {lean}`p` raises total degrees by $`t \cdot p`.
+-/
 theorem insertions_mem_gradedPiece {a : M} {p : ℤ} (ha : a ∈ G.piece p) (t : ℕ) {D : ℤ}
     {w : TensorWords R M} (hw : w ∈ gradedPiece G D) :
     insertions R a t w ∈ gradedPiece G (D + t * p) := by
@@ -612,7 +633,8 @@ theorem insertions_mem_gradedPiece {a : M} {p : ℤ} (ha : a ∈ G.piece p) (t :
     (fun u v _ _ hu hv ↦ by simpa using add_mem hu hv)
     (fun r u _ hu ↦ by simpa using Submodule.smul_mem _ r hu)
 
-/-- Inserting `t` copies of a letter of degree `p` is homogeneous of degree `t * p`. -/
+/-- Inserting {lean}`t` copies of a letter of degree {lean}`p` is homogeneous of degree
+$`t \cdot p`. -/
 theorem isHomogeneous_insertions {a : M} {p : ℤ} (ha : a ∈ G.piece p) (t : ℕ) :
     LinearMap.IsHomogeneous (insertions R a t) (gradedPiece G) (gradedPiece G) (t * p) :=
   LinearMap.isHomogeneous_def.2 fun _ _ hw ↦ insertions_mem_gradedPiece ha t hw
@@ -656,8 +678,8 @@ private theorem deconcatenation_sum_insertions_comp_apply {a : M}
       TensorProduct.map (insertions R a i' ∘ₗ map (G.koszulTwist q)) (insertions R a j' ∘ₗ E v)
         (deconcatenation R M w)
 
-/-- Two coderivations along the insertions which agree for fewer than `t` inserted letters differ by
-a graded coderivation for `t` inserted letters. -/
+/-- Two coderivations along the insertions which agree for fewer than {lean}`t` inserted letters
+differ by a graded coderivation for {lean}`t` inserted letters. -/
 private theorem isGradedCoderivation_sub_of_deconcatenation {a : M}
     {L K : ℕ → TensorWords R M →ₗ[R] TensorWords R M} {t : ℕ}
     (hL : ∀ w, deconcatenation R M (L t w) = ∑ p ∈ Finset.antidiagonal t,
@@ -699,12 +721,13 @@ private theorem isGradedCoderivation_sub_of_deconcatenation {a : M}
         TensorProduct.map_zero_right, LinearMap.zero_apply]]
   simp [LinearMap.rTensor_def, LinearMap.lTensor_def, TensorProduct.map_map]
 
-/-- **Graded coderivations pass through the insertions.**  Let `D` and the `E v` be graded
-coderivations, and suppose that the Taylor map of `E v` is the Taylor map of `D` after inserting
-`v` copies of a letter `a` fixed by the Koszul twist.  Then inserting `t` copies of `a` and applying
-`D` is the sum, over `u + v = t`, of applying `E v` and inserting `u` copies of `a`.  The
-coderivations need not vanish on the empty word: the constant Taylor coefficient of `E v` is the
-value of the Taylor map of `D` on the word `a ⋯ a` of length `v`. -/
+/-- *Graded coderivations pass through the insertions.* Let {lean}`D` and the $`E(v)` be graded
+coderivations, and suppose that the Taylor map of $`E(v)` is the Taylor map of {lean}`D` after
+inserting $`v` copies of a letter {lean}`a` fixed by the Koszul twist. Then inserting {lean}`t`
+copies of {lean}`a` and applying {lean}`D` is the sum, over $`u + v = t`, of applying $`E(v)` and
+inserting $`u` copies of {lean}`a`. The coderivations need not vanish on the empty word: the
+constant Taylor coefficient of $`E(v)` is the value of the Taylor map of {lean}`D` on the word
+$`a \cdots a` of length $`v`. -/
 theorem IsGradedCoderivation.comp_insertions {a : M} (ha : G.koszulTwist q a = a)
     {D : TensorWords R M →ₗ[R] TensorWords R M} {E : ℕ → TensorWords R M →ₗ[R] TensorWords R M}
     (hD : IsGradedCoderivation G q D) (hE : ∀ v, IsGradedCoderivation G q (E v))

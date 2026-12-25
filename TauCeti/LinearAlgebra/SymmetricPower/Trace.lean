@@ -17,44 +17,51 @@ import TauCeti.LinearAlgebra.SymmetricPower.Charpoly
 import TauCeti.LinearAlgebra.SymmetricPower.Coordinates
 import TauCeti.NumberTheory.LucasSequence.Specializations
 import TauCeti.RingTheory.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Traces on symmetric powers
 
-The trace of the endomorphism `Sym^n f` induced on the `n`-th symmetric power by an endomorphism
-`f` of a finite free module is a universal polynomial in the matrix entries of `f`: the matrix of
-`Sym^n f` in the basis `Module.Basis.symmetricPower` is read off from the coordinates of pure
-symmetric tensors. Consequently it is compatible with every ring homomorphism
-(`RingHom.map_trace_symmetricPower_map`), which is how a trace computed over one ring, after
-extension of scalars, is transported to another.
+The trace of the endomorphism $`\operatorname{Sym}^n f` induced on the $`n`-th symmetric power by an
+endomorphism $`f` of a finite free module is a universal polynomial in the matrix entries of $`f`:
+the matrix of $`\operatorname{Sym}^n f` in the basis {name}`Module.Basis.symmetricPower` is read off
+from the coordinates of pure symmetric tensors. Consequently it is compatible with every ring
+homomorphism ({forward}`RingHom.map_trace_symmetricPower_map`), which is how a trace computed over
+one ring, after extension of scalars, is transported to another.
 
-In rank two the trace of `Sym^n f` depends only on the trace `t` and the determinant `d` of `f`,
-through the sequence `h₀ = 1`, `h₁ = t`, `h_{n+2} = t h_{n+1} - d h_n`, which is the Lucas sequence
-`TauCeti.lucasU t d` shifted by one (`LinearMap.trace_symmetricPower_map_eq_lucasU`). If `f` has
-eigenvalues `α` and `β` this is `∑_{i ≤ n} αⁱ β^{n-i}`, the complete homogeneous symmetric
-polynomial `h_n(α, β)`. Over an algebraically closed field this is the sum of the eigenvalues
-`α^{n-j} β^j` of `Sym^n f` (`LinearMap.map_charpoly_symmetricPower_map`), whether or not `f` is
-diagonalizable, and the identity holds over every commutative ring. It is proved for the generic
-matrix over `ℤ[a, b, c, d]`, after extension of scalars to an algebraic closure of its fraction
-field, and then specialized along the ring homomorphism evaluating the generic entries.
+In rank two the trace of $`\operatorname{Sym}^n f` depends only on the trace $`t` and the
+determinant $`d` of $`f`, through the sequence $`h_0 = 1`, $`h_1 = t`,
+$`h_{n+2} = t h_{n+1} - d h_n`, which is the Lucas sequence {name}`TauCeti.lucasU` applied to $`t`
+and $`d` shifted by one ({forward}`LinearMap.trace_symmetricPower_map_eq_lucasU`). If $`f` has
+eigenvalues $`\alpha` and $`\beta` this is $`\sum_{i \le n} \alpha^i \beta^{n-i}`, the complete
+homogeneous symmetric polynomial $`h_n(\alpha, \beta)`. Over an algebraically closed field this is
+the sum of the eigenvalues $`\alpha^{n-j} \beta^j` of $`\operatorname{Sym}^n f`
+({name}`LinearMap.map_charpoly_symmetricPower_map`), whether or not $`f` is diagonalizable, and the
+identity holds over every commutative ring. It is proved for the generic matrix over
+$`\mathbb{Z}[a, b, c, d]`, after extension of scalars to an algebraic closure of its fraction field,
+and then specialized along the ring homomorphism evaluating the generic entries.
 
-These are the traces of the symmetric powers of the rank-two Kloosterman sheaf, whose Frobenius at
-a point has trace `-Kl₂(a)` and determinant `q`; their sum over `a` is the symmetric-power moment
-of Kloosterman sums.
+These are the traces of the symmetric powers of the rank-two Kloosterman sheaf, whose Frobenius at a
+point has trace $`-\operatorname{Kl}_2(a)` and determinant $`q`; their sum over $`a` is the
+symmetric-power moment of Kloosterman sums.
 
 ## Main results
 
-* `RingHom.map_trace_symmetricPower_map`: if the matrix of `f'` is the image of the matrix of `f`
-  under a ring homomorphism `g`, then `g` carries the trace of `Sym^n f` to that of `Sym^n f'`.
-* `LinearMap.trace_symmetricPower_map_eq_lucasU`: for an endomorphism `f` of a free module of
-  rank two, the trace of `Sym^n f` is `lucasU (trace f) (det f) (n + 1)`.
+* {forward}`RingHom.map_trace_symmetricPower_map`: if the matrix of $`f'` is the image of the matrix
+  of $`f` under a ring homomorphism $`g`, then $`g` carries the trace of $`\operatorname{Sym}^n f`
+  to that of $`\operatorname{Sym}^n f'`.
+* {forward}`LinearMap.trace_symmetricPower_map_eq_lucasU`: for an endomorphism $`f` of a free module
+  of rank two, the trace of $`\operatorname{Sym}^n f` is
+  $`\operatorname{lucasU}(\operatorname{trace}(f), \det f, n + 1)`.
 
 ## References
 
-* W. Fulton, J. Harris, *Representation Theory: A First Course*, Springer GTM 129 (1991),
+* W. Fulton, J. Harris, _Representation Theory: A First Course_, Springer GTM 129 (1991),
   Exercise 6.12 and §11.1, for the characters of the symmetric powers of the standard
-  representation of `GL₂`.
-* J. Fresán, C. Sabbah, J.-D. Yu, *Hodge theory of Kloosterman connections*, Duke Math. J. **171**
+  representation of $`\operatorname{GL}_2`.
+* J. Fresán, C. Sabbah, J.-D. Yu, _Hodge theory of Kloosterman connections_, Duke Math. J. *171*
   (2022), §1.1, for the symmetric-power traces of the rank-two Kloosterman sheaf.
 -/
 
@@ -63,10 +70,11 @@ public section
 open Module Finset
 open scoped TensorProduct
 
-/-- **The trace on a symmetric power is compatible with ring homomorphisms.** Let `f` and `f'` be
-endomorphisms of modules with finite bases `b` and `b'` indexed by the same type, over commutative
-semirings `R` and `S`. If `g : R →+* S` carries the matrix of `f` in `b` to the matrix of `f'` in
-`b'`, then `g` carries the trace of `Sym^n f` to the trace of `Sym^n f'`. -/
+/-- *The trace on a symmetric power is compatible with ring homomorphisms.* Let {lean}`f` and
+{lean}`f'` be endomorphisms of modules with finite bases {lean}`b` and {lean}`b'` indexed by the
+same type, over commutative semirings {lean}`R` and {lean}`S`. If {lean}`g : R →+* S` carries the
+matrix of {lean}`f` in {lean}`b` to the matrix of {lean}`f'` in {lean}`b'`, then {lean}`g` carries
+the trace of $`\operatorname{Sym}^n f` to the trace of $`\operatorname{Sym}^n f'`. -/
 theorem RingHom.map_trace_symmetricPower_map {R S M N κ : Type*} [CommSemiring R]
     [CommSemiring S] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module S N] [Fintype κ]
     [DecidableEq κ] (g : R →+* S) (b : Basis κ R M) (b' : Basis κ S N) (f : M →ₗ[R] M)
@@ -86,10 +94,10 @@ section RankTwo
 
 variable {R : Type*} [CommRing R]
 
-/-- Over an algebraically closed field, the trace of the symmetric powers of a `2 × 2` matrix is
-given by the Lucas sequence of its trace and determinant: it is the sum of the eigenvalues
-`α ^ (n - j) β ^ j` of `Sym^n A` (`LinearMap.map_charpoly_symmetricPower_map`), whether or not `A`
-is diagonalizable. -/
+/-- Over an algebraically closed field, the trace of the symmetric powers of a $`2 \times 2` matrix
+is given by the Lucas sequence of its trace and determinant: it is the sum of the eigenvalues
+$`\alpha^{n - j} \beta^j` of $`\operatorname{Sym}^n A`
+({name}`LinearMap.map_charpoly_symmetricPower_map`), whether or not {lean}`A` is diagonalizable. -/
 private theorem trace_map_toLin'_eq_lucasU_of_isAlgClosed {K : Type*} [Field K] [IsAlgClosed K]
     (A : Matrix (Fin 2) (Fin 2) K) (n : ℕ) :
     LinearMap.trace K (Sym[K]^n (Fin 2 → K)) (map (ι := Fin n) (Matrix.toLin' A)) =
@@ -107,8 +115,8 @@ private theorem trace_map_toLin'_eq_lucasU_of_isAlgClosed {K : Type*} [Field K] 
     hαβ, add_comm α, mul_comm α, lucasU_add_mul_succ]
   exact Finset.sum_congr rfl fun _ _ ↦ mul_comm _ _
 
-/-- The defect `trace (Sym^n A) - lucasU (trace A) (det A) (n + 1)` of a `2 × 2` matrix is
-compatible with ring homomorphisms. -/
+/-- The defect {tactic}`trace (Sym^n A) - lucasU (trace A) (det A) (n + 1)` of a $`2 \times 2`
+matrix is compatible with ring homomorphisms. -/
 private theorem map_trace_map_toLin'_sub_lucasU {S : Type*} [CommRing S] (g : R →+* S)
     (A : Matrix (Fin 2) (Fin 2) R) (n : ℕ) :
     g (LinearMap.trace R (Sym[R]^n (Fin 2 → R)) (map (ι := Fin n) (Matrix.toLin' A)) -
@@ -119,9 +127,9 @@ private theorem map_trace_map_toLin'_sub_lucasU {S : Type*} [CommRing S] (g : R 
       (Matrix.toLin' A) (Matrix.toLin' (A.map g)) (by simp) n,
     map_lucasU, AddMonoidHom.map_trace g, RingHom.map_det, RingHom.mapMatrix_apply]
 
-/-- The rank-two trace formula for a `2 × 2` matrix over an arbitrary commutative ring, obtained
-from the generic matrix over `ℤ[a, b, c, d]`: this ring embeds in an algebraically closed field,
-where the formula holds for every matrix. -/
+/-- The rank-two trace formula for a $`2 \times 2` matrix over an arbitrary commutative ring,
+obtained from the generic matrix over $`\mathbb{Z}[a, b, c, d]`: this ring embeds in an
+algebraically closed field, where the formula holds for every matrix. -/
 private theorem trace_map_toLin'_eq_lucasU (A : Matrix (Fin 2) (Fin 2) R) (n : ℕ) :
     LinearMap.trace R (Sym[R]^n (Fin 2 → R)) (map (ι := Fin n) (Matrix.toLin' A)) =
       lucasU A.trace A.det (n + 1) := by
@@ -146,12 +154,13 @@ end RankTwo
 
 end SymmetricPower
 
-/-- **The trace on the symmetric powers of a rank-two module.** For an endomorphism `f` of a free
-module of rank two over a commutative ring, the trace of the induced endomorphism of the `n`-th
-symmetric power is `lucasU (trace f) (det f) (n + 1)`, the value `h_n(t, d)` of the sequence
-`h₀ = 1`, `h₁ = t`, `h_{n+2} = t h_{n+1} - d h_n` at the trace `t` and determinant `d` of `f`.
-When `f` has eigenvalues `α` and `β` this is `∑_{i ≤ n} αⁱ β^{n-i}`
-(`TauCeti.lucasU_add_mul_succ`), not `(α + β) ^ n`. -/
+/-- *The trace on the symmetric powers of a rank-two module.* For an endomorphism {lean}`f` of a
+free module of rank two over a commutative ring, the trace of the induced endomorphism of the
+{lean}`n`-th symmetric power is $`\operatorname{lucasU}(\operatorname{trace}(f), \det f, n + 1)`,
+the value $`h_n(t, d)` of the sequence $`h_0 = 1`, $`h_1 = t`, $`h_{n+2} = t h_{n+1} - d h_n` at the
+trace $`t` and determinant $`d` of {lean}`f`. When {lean}`f` has eigenvalues $`\alpha` and $`\beta`
+this is $`\sum_{i \le n} \alpha^i \beta^{n-i}` ({name}`TauCeti.lucasU_add_mul_succ`), not
+$`(\alpha + \beta)^n`. -/
 theorem LinearMap.trace_symmetricPower_map_eq_lucasU {R M : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] [Module.Free R M] (f : M →ₗ[R] M) (hM : Module.finrank R M = 2) (n : ℕ) :
     LinearMap.trace R (Sym[R]^n M) (SymmetricPower.map (ι := Fin n) f) =

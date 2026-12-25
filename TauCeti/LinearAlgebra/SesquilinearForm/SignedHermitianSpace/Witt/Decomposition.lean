@@ -6,69 +6,80 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Hyperbolic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Witt decomposition and the Witt index of a signed hermitian space
 
-The **Witt index** of a signed hermitian space `(V, h)` over a commutative ring with involution is
-the largest size of a hyperbolic frame of `V`, the largest `r` such that the hyperbolic space
-`H^r` embeds isometrically in `V` (`TauCeti.SignedHermitianSpace.wittIndex`). It is an isometry
-invariant, at most half the rank, and equal to `r` on `H^r`.
+The *Witt index* of a signed hermitian space $`(V, h)` over a commutative ring with involution is
+the largest size of a hyperbolic frame of $`V`, the largest $`r` such that the hyperbolic space
+$`H^r` embeds isometrically in $`V` ({forward}`TauCeti.SignedHermitianSpace.wittIndex`). It is an
+isometry invariant, at most half the rank, and equal to $`r` on $`H^r`.
 
-Over a field whose involution `σ` is not the identity, in every characteristic and for both
-signs, this file proves **Witt's decomposition theorem**: a finite-dimensional signed hermitian
-space is isometric to `H^r ⊥ V_an` with `V_an` anisotropic, where `r` is the Witt index and the
-isometry class of `V_an` is unique (`TauCeti.SignedHermitianSpace.exists_equivalent_hyperbolic_prod`
-and `TauCeti.SignedHermitianSpace.eq_and_equivalent_of_equivalent_hyperbolic_prod`). The Witt
-index is also the largest dimension of a totally isotropic subspace, and it vanishes exactly on
-the anisotropic spaces. A plane is hyperbolic as soon as it is isotropic; in particular
-`⟨a, -a⟩ ≅ H`.
+Over a field whose involution $`\sigma` is not the identity, in every characteristic and for both
+signs, this file proves *Witt's decomposition theorem*: a finite-dimensional signed hermitian space
+is isometric to $`H^r \bot V_{\mathrm{an}}` with $`V_{\mathrm{an}}` anisotropic, where $`r` is the
+Witt index and the isometry class of $`V_{\mathrm{an}}` is unique
+({forward}`TauCeti.SignedHermitianSpace.exists_equivalent_hyperbolic_prod` and
+{forward}`TauCeti.SignedHermitianSpace.eq_and_equivalent_of_equivalent_hyperbolic_prod`). The Witt
+index is also the largest dimension of a totally isotropic subspace, and it vanishes exactly on the
+anisotropic spaces. A plane is hyperbolic as soon as it is isotropic; in particular
+$`\langle a, -a\rangle \cong H`.
 
-Existence: a hyperbolic frame of maximal size `r` splits off, `V ≅ H^r ⊥ Pᗮ`, and `Pᗮ` is
-anisotropic, since an isotropic vector of `Pᗮ` would prolong the isotropic half of the frame to a
-totally isotropic family of size `r + 1`, the first half of a larger hyperbolic frame. Uniqueness:
-if `H^r ⊥ A ≅ H^s ⊥ B` with `r < s`, split `H^r` off the right side as well; Witt cancellation
-then identifies `A` with a complement of `H^r` in `H^s ⊥ B`, which contains an isotropic vector of
-`H^s`. For `r = s` it is cancellation itself
-(`TauCeti.SignedHermitianSpace.equivalent_of_equivalent_prod`).
+Existence: a hyperbolic frame of maximal size $`r` splits off, $`V \cong H^r \bot P^{\perp}`, and
+$`P^{\perp}` is anisotropic, since an isotropic vector of $`P^{\perp}` would prolong the isotropic
+half of the frame to a totally isotropic family of size $`r + 1`, the first half of a larger
+hyperbolic frame. Uniqueness: if $`H^r \bot A \cong H^s \bot B` with $`r < s`, split $`H^r` off the
+right side as well; Witt cancellation then identifies $`A` with a complement of $`H^r` in
+$`H^s \bot B`, which contains an isotropic vector of $`H^s`. For $`r = s` it is cancellation itself
+({name}`TauCeti.SignedHermitianSpace.equivalent_of_equivalent_prod`).
 
 ## Main definitions
 
-* `TauCeti.SignedHermitianSpace.wittIndex`: the Witt index.
+* {forward}`TauCeti.SignedHermitianSpace.wittIndex`: the Witt index.
 
 ## Main statements
 
-* `TauCeti.SignedHermitianSpace.two_mul_wittIndex_le_finrank`: `2 r ≤ dim V`.
-* `TauCeti.SignedHermitianSpace.Equivalent.wittIndex_eq`: the Witt index is an isometry invariant.
-* `TauCeti.SignedHermitianSpace.wittIndex_hyperbolic`: the Witt index of `H^ι` is `|ι|`.
-* `TauCeti.SignedHermitianSpace.exists_equivalent_hyperbolic_prod`: **Witt decomposition**,
+* {forward}`TauCeti.SignedHermitianSpace.two_mul_wittIndex_le_finrank`: $`2 r \le \dim V`.
+* {forward}`TauCeti.SignedHermitianSpace.Equivalent.wittIndex_eq`: the Witt index is an isometry
+  invariant.
+* {forward}`TauCeti.SignedHermitianSpace.wittIndex_hyperbolic`: the Witt index of $`H^{\iota}` is
+  $`|\iota|`.
+* {forward}`TauCeti.SignedHermitianSpace.exists_equivalent_hyperbolic_prod`: *Witt decomposition*,
   existence.
-* `TauCeti.SignedHermitianSpace.eq_and_equivalent_of_equivalent_hyperbolic_prod`: **Witt
-  decomposition**, uniqueness of the number of hyperbolic planes and of the anisotropic part.
-* `TauCeti.SignedHermitianSpace.wittIndex_eq_of_equivalent_hyperbolic_prod`: every Witt
-  decomposition has `wittIndex` hyperbolic planes.
-* `TauCeti.SignedHermitianSpace.wittIndex_hyperbolic_prod`: `wittIndex (H^r ⊥ V) = r + wittIndex V`.
-* `TauCeti.SignedHermitianSpace.wittIndex_eq_zero_iff`: the Witt index vanishes exactly on
+* {forward}`TauCeti.SignedHermitianSpace.eq_and_equivalent_of_equivalent_hyperbolic_prod`: *Witt
+  decomposition*, uniqueness of the number of hyperbolic planes and of the anisotropic part.
+* {forward}`TauCeti.SignedHermitianSpace.wittIndex_eq_of_equivalent_hyperbolic_prod`: every Witt
+  decomposition has {forward (full := TauCeti.SignedHermitianSpace.wittIndex)}`wittIndex` hyperbolic
+  planes.
+* {forward}`TauCeti.SignedHermitianSpace.wittIndex_hyperbolic_prod`:
+  $`\operatorname{wittIndex}(H^r \bot V) = r + \operatorname{wittIndex}(V)`.
+* {forward}`TauCeti.SignedHermitianSpace.wittIndex_eq_zero_iff`: the Witt index vanishes exactly on
   anisotropic spaces.
-* `TauCeti.SignedHermitianSpace.finrank_le_wittIndex`,
-  `TauCeti.SignedHermitianSpace.exists_finrank_eq_wittIndex`: the Witt index is the largest
+* {forward}`TauCeti.SignedHermitianSpace.finrank_le_wittIndex`,
+  {forward}`TauCeti.SignedHermitianSpace.exists_finrank_eq_wittIndex`: the Witt index is the largest
   dimension of a totally isotropic subspace.
-* `TauCeti.SignedHermitianSpace.equivalent_hyperbolic_of_finrank_eq_two`: an isotropic plane is
-  hyperbolic; `TauCeti.SignedHermitianSpace.equivalent_hyperbolic_diagonal`: `⟨a, -a⟩ ≅ H`.
+* {forward}`TauCeti.SignedHermitianSpace.equivalent_hyperbolic_of_finrank_eq_two`: an isotropic
+  plane is hyperbolic; {forward}`TauCeti.SignedHermitianSpace.equivalent_hyperbolic_diagonal`:
+  $`\langle a, -a\rangle \cong H`.
 
 ## Attribution
 
-The bound of a totally isotropic frame by the number of hyperbolic planes is, for
-`U(p, q)` over a CM field, grh-lean's `New.Space.card_le_card_preimage_of_isotropic` and the
-splitting `New.Space.exists_splitting` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright
-2026 Anthropic, PBC, file `src/Lib/Adelic/Witt/IwasawaDecomposition.lean`), proved there through
-signatures and Landherr's theorem. The argument here is the classical one by Witt cancellation.
+The bound of a totally isotropic frame by the number of hyperbolic planes is, for $`U(p, q)` over a
+CM field, grh-lean's lemma bounding the size of an isotropic frame by the size of its preimage and
+its splitting theorem for such spaces (https://github.com/lsernau/grh-lean, Apache 2.0,
+Copyright 2026 Anthropic, PBC, file
+[src/Lib/Adelic/Witt/IwasawaDecomposition.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Adelic/Witt/IwasawaDecomposition.lean)),
+proved there through signatures and Landherr's theorem. The argument here is the classical one by
+Witt cancellation.
 
 ## References
 
-* W. Scharlau, *Quadratic and Hermitian Forms*, Grundlehren der mathematischen Wissenschaften
+* W. Scharlau, _Quadratic and Hermitian Forms_, Grundlehren der mathematischen Wissenschaften
   270, Springer (1985), Chapter 7, §2.
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter I, §4, for the
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter I, §4, for the
   quadratic case.
 -/
 
@@ -86,13 +97,13 @@ variable {K V V₁ V₂ : Type*} [CommRing K] {σ : K →+* K} {ε : ℤˣ} [Add
   [AddCommGroup V₁] [Module K V₁] [AddCommGroup V₂] [Module K V₂]
   (H : SignedHermitianSpace K V σ ε)
 
-/-- The **Witt index** of a signed hermitian space: the largest `k` for which `(V, h)` has a
-hyperbolic frame of size `k`, equivalently an isometric embedding of the hyperbolic space `H^k`.
+/-- The *Witt index* of a signed hermitian space: the largest $`k` for which $`(V, h)` has a
+hyperbolic frame of size $`k`, equivalently an isometric embedding of the hyperbolic space $`H^k`.
 For a finite module over a nontrivial ring this is a maximum
-(`TauCeti.SignedHermitianSpace.exists_isHyperbolicFrame_wittIndex`). For finite-dimensional `V`
-over a field whose involution is not the identity, it is the largest dimension of a totally
-isotropic subspace (`TauCeti.SignedHermitianSpace.finrank_le_wittIndex`,
-`TauCeti.SignedHermitianSpace.exists_finrank_eq_wittIndex`). -/
+({forward}`TauCeti.SignedHermitianSpace.exists_isHyperbolicFrame_wittIndex`). For finite-dimensional
+{lean}`V` over a field whose involution is not the identity, it is the largest dimension of a
+totally isotropic subspace ({forward}`TauCeti.SignedHermitianSpace.finrank_le_wittIndex`,
+{forward}`TauCeti.SignedHermitianSpace.exists_finrank_eq_wittIndex`). -/
 noncomputable def wittIndex : ℕ :=
   sSup {k | ∃ x y : Fin k → V, H.IsHyperbolicFrame x y}
 
@@ -111,7 +122,7 @@ theorem Equivalent.wittIndex_eq {H₁ : SignedHermitianSpace K V₁ σ ε} (h : 
 variable (H) in
 /-- There is a hyperbolic frame whose size is the Witt index. (When the sizes of hyperbolic
 frames are unbounded, as for an infinite orthogonal sum of hyperbolic planes, the Witt index is
-`0` by convention.) -/
+$`0` by convention.) -/
 theorem exists_isHyperbolicFrame_wittIndex :
     ∃ x y : Fin H.wittIndex → V, H.IsHyperbolicFrame x y := by
   by_cases hb : BddAbove {k | ∃ x y : Fin k → V, H.IsHyperbolicFrame x y}
@@ -122,7 +133,7 @@ theorem exists_isHyperbolicFrame_wittIndex :
 
 variable [Module.Finite K V]
 
-/-- A hyperbolic frame of `V` has at most `dim V / 2` members. -/
+/-- A hyperbolic frame of {lean}`V` has at most $`\dim V / 2` members. -/
 theorem IsHyperbolicFrame.two_mul_card_le_finrank [Nontrivial K] {ι : Type*} [Fintype ι]
     [DecidableEq ι] {x y : ι → V} (hxy : H.IsHyperbolicFrame x y) :
     2 * Fintype.card ι ≤ finrank K V := by
@@ -160,7 +171,7 @@ theorem two_mul_wittIndex_le_finrank : 2 * H.wittIndex ≤ finrank K V := by
   · obtain ⟨x, y, hxy⟩ := H.exists_isHyperbolicFrame_wittIndex
     simpa using hxy.two_mul_card_le_finrank
 
-/-- The Witt index of the hyperbolic space `H^ι` is the cardinality of `ι`. -/
+/-- The Witt index of the hyperbolic space $`H^{\iota}` is the cardinality of {lean}`ι`. -/
 theorem wittIndex_hyperbolic [RingHomInvPair σ σ] [Nontrivial K] (ι : Type*) [Fintype ι] :
     (hyperbolic K σ ε ι).wittIndex = Fintype.card ι := by
   classical
@@ -169,7 +180,8 @@ theorem wittIndex_hyperbolic [RingHomInvPair σ σ] [Nontrivial K] (ι : Type*) 
   simp only [finrank_prod, finrank_fintype_fun_eq_card] at this
   lia
 
-/-- A hyperbolic summand raises the Witt index: `|ι| ≤ wittIndex (H^ι ⊥ V)`. -/
+/-- A hyperbolic summand raises the Witt index:
+$`|\iota| \le \operatorname{wittIndex}(H^{\iota} \bot V)`. -/
 theorem card_le_wittIndex_hyperbolic_prod [RingHomInvPair σ σ] [Nontrivial K] (ι : Type*)
     [Fintype ι] (H₁ : SignedHermitianSpace K V₁ σ ε) [Module.Finite K V₁] :
     Fintype.card ι ≤ ((hyperbolic K σ ε ι).prod H₁).wittIndex := by
@@ -185,8 +197,8 @@ variable {K V V₁ V₂ : Type*} [Field K] {σ : K →+* K} [RingHomInvPair σ �
   {H : SignedHermitianSpace K V σ ε}
 
 omit [RingHomInvPair σ σ] in
-/-- A frame `x, y` and a vector `z` orthogonal to its span: `Fin.snoc x z` is totally isotropic
-when `h z z = 0`. -/
+/-- A frame $`x, y` and a vector {lean}`z` orthogonal to its span: {forward_lean}`Fin.snoc x z` is
+totally isotropic when $`h(z, z) = 0`. -/
 private theorem form_snoc_eq_zero {k : ℕ} {x y : Fin k → V} (hxy : H.IsHyperbolicFrame x y)
     {z : V} (hz : z ∈ (LinearMap.range (hyperbolicFrameMap K x y)).orthogonalBilin H.form)
     (hzz : H.form z z = 0) (i j : Fin (k + 1)) :
@@ -196,7 +208,7 @@ private theorem form_snoc_eq_zero {k : ℕ} {x y : Fin k → V} (hxy : H.IsHyper
   induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
     simp [hzz, hxz, H.isRefl _ _ (hxz _), hxy.form_left]
 
-/-- **The complement of a maximal hyperbolic frame is anisotropic.** If `x, y` is a hyperbolic
+/-- *The complement of a maximal hyperbolic frame is anisotropic.* If $`x, y` is a hyperbolic
 frame whose size is the Witt index of a finite-dimensional space, then the orthogonal of its span
 is anisotropic. -/
 theorem IsHyperbolicFrame.anisotropic_restrict_orthogonalBilin [FiniteDimensional K V]
@@ -217,8 +229,8 @@ theorem IsHyperbolicFrame.anisotropic_restrict_orthogonalBilin [FiniteDimensiona
   have := hy'.card_le_wittIndex
   simp at this
 
-/-- **Witt decomposition**, existence. Over a field whose involution is not the identity, a
-finite-dimensional signed hermitian space is isometric to the orthogonal sum of `wittIndex`
+/-- *Witt decomposition*, existence. Over a field whose involution is not the identity, a
+finite-dimensional signed hermitian space is isometric to the orthogonal sum of {name}`wittIndex`
 hyperbolic planes and an anisotropic space. -/
 theorem exists_equivalent_hyperbolic_prod [FiniteDimensional K V] (hσ : ∃ z, σ z ≠ z) :
     ∃ (W : Submodule K V) (hW : (H.form.domRestrict₁₂ W W).SeparatingLeft),
@@ -227,7 +239,7 @@ theorem exists_equivalent_hyperbolic_prod [FiniteDimensional K V] (hσ : ∃ z, 
   obtain ⟨x, y, hxy⟩ := H.exists_isHyperbolicFrame_wittIndex
   exact ⟨_, _, hxy.anisotropic_restrict_orthogonalBilin hσ, hxy.equivalent_hyperbolic_prod⟩
 
-/-- For `r < s` and `A` anisotropic, `H^r ⊥ A` is not isometric to `H^s ⊥ B`. -/
+/-- For $`r < s` and {lean}`A` anisotropic, $`H^r \bot A` is not isometric to $`H^s \bot B`. -/
 private theorem not_equivalent_hyperbolic_prod_of_lt (hσ : ∃ z, σ z ≠ z) {r s : ℕ} (hrs : r < s)
     {A : SignedHermitianSpace K V₁ σ ε} (B : SignedHermitianSpace K V₂ σ ε) (hA : A.Anisotropic) :
     ¬Equivalent ((hyperbolic K σ ε (Fin r)).prod A) ((hyperbolic K σ ε (Fin s)).prod B) := by
@@ -252,8 +264,9 @@ private theorem not_equivalent_hyperbolic_prod_of_lt (hσ : ∃ z, σ z ≠ z) {
     have h1 := congrArg (fun v ↦ v.1.1 ⟨r, hrs⟩) (congrArg Subtype.val h0)
     simp at h1
 
-/-- **Witt decomposition**, uniqueness. Over a field whose involution is not the identity, if
-`H^r ⊥ A ≅ H^s ⊥ B` with `A` and `B` anisotropic, then `r = s` and `A ≅ B`. -/
+/-- *Witt decomposition*, uniqueness. Over a field whose involution is not the identity, if
+$`H^r \bot A \cong H^s \bot B` with {lean}`A` and {lean}`B` anisotropic, then $`r = s` and
+$`A \cong B`. -/
 theorem eq_and_equivalent_of_equivalent_hyperbolic_prod (hσ : ∃ z, σ z ≠ z) {r s : ℕ}
     {A : SignedHermitianSpace K V₁ σ ε} {B : SignedHermitianSpace K V₂ σ ε} (hA : A.Anisotropic)
     (hB : B.Anisotropic)
@@ -264,8 +277,9 @@ theorem eq_and_equivalent_of_equivalent_hyperbolic_prod (hσ : ∃ z, σ z ≠ z
   · exact ⟨rfl, equivalent_of_equivalent_prod hσ h⟩
   · exact (not_equivalent_hyperbolic_prod_of_lt hσ hrs A hB h.symm).elim
 
-/-- Every Witt decomposition `V ≅ H^r ⊥ A`, `A` anisotropic, has `r = wittIndex V`: the
-hyperbolic frames of `V` have at most `r` members. The space need not be finite-dimensional. -/
+/-- Every Witt decomposition $`V \cong H^r \bot A`, {lean}`A` anisotropic, has
+$`r = \operatorname{wittIndex}(V)`: the hyperbolic frames of {lean}`V` have at most {lean}`r`
+members. The space need not be finite-dimensional. -/
 theorem wittIndex_eq_of_equivalent_hyperbolic_prod (hσ : ∃ z, σ z ≠ z) {r : ℕ}
     {A : SignedHermitianSpace K V₁ σ ε} (hA : A.Anisotropic)
     (h : Equivalent H ((hyperbolic K σ ε (Fin r)).prod A)) : H.wittIndex = r := by
@@ -277,8 +291,9 @@ theorem wittIndex_eq_of_equivalent_hyperbolic_prod (hσ : ∃ z, σ z ≠ z) {r 
   exact not_equivalent_hyperbolic_prod_of_lt hσ (not_le.1 hk) _ hA
     (h.symm.trans hxy.equivalent_hyperbolic_prod)
 
-/-- **Adjoining hyperbolic planes raises the Witt index**: over a field whose involution is not
-the identity, `wittIndex (H^r ⊥ V) = r + wittIndex V` for finite-dimensional `V`. -/
+/-- *Adjoining hyperbolic planes raises the Witt index*: over a field whose involution is not the
+identity, $`\operatorname{wittIndex}(H^r \bot V) = r + \operatorname{wittIndex}(V)` for
+finite-dimensional $`V`. -/
 theorem wittIndex_hyperbolic_prod [FiniteDimensional K V₁] (hσ : ∃ z, σ z ≠ z) (r : ℕ)
     (H₁ : SignedHermitianSpace K V₁ σ ε) :
     ((hyperbolic K σ ε (Fin r)).prod H₁).wittIndex = r + H₁.wittIndex := by
@@ -333,7 +348,7 @@ theorem IsHyperbolicFrame.equivalent_hyperbolic [FiniteDimensional K V] {ι : Ty
         simp only [LinearMap.toFun_eq_coe, LinearEquiv.coe_toLinearMap,
           LinearMap.linearEquivOfInjective_apply, hxy.form_hyperbolicFrameMap] }
 
-/-- **Isotropic planes are hyperbolic.** Over a field whose involution is not the identity, a
+/-- *Isotropic planes are hyperbolic.* Over a field whose involution is not the identity, a
 two-dimensional signed hermitian space with an isotropic vector is isometric to the hyperbolic
 plane. -/
 theorem equivalent_hyperbolic_of_finrank_eq_two (hσ : ∃ z, σ z ≠ z) (hV : finrank K V = 2)
@@ -343,8 +358,9 @@ theorem equivalent_hyperbolic_of_finrank_eq_two (hσ : ∃ z, σ z ≠ z) (hV : 
   obtain ⟨y, hy⟩ := hx.exists_isHyperbolicFrame hσ
   exact hy.equivalent_hyperbolic (by simp [hV])
 
-/-- **`⟨a, -a⟩` is the hyperbolic plane.** Over a field whose involution is not the identity, for
-every nonzero `a` with `σ a = ε • a` the diagonal plane `⟨a, -a⟩` is hyperbolic. -/
+/-- *$`\langle a, -a\rangle` is the hyperbolic plane.* Over a field whose involution is not the
+identity, for every nonzero {lean}`a` with {lean}`σ a = ε • a` the diagonal plane
+$`\langle a, -a\rangle` is hyperbolic. -/
 theorem equivalent_hyperbolic_diagonal (hσ : ∃ z, σ z ≠ z) {a : K} (ha : σ a = ε • a)
     (ha₀ : a ≠ 0) :
     Equivalent (hyperbolic K σ ε (Fin 1)) (diagonal σ ε ![a, -a]

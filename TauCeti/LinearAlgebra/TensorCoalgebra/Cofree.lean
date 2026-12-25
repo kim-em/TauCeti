@@ -7,60 +7,68 @@ module
 
 public import TauCeti.LinearAlgebra.TensorCoalgebra.CoalgHom
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Conilpotence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduced tensor coalgebra is cofree among conilpotent coalgebras
 
-Let `Δ : C ⟶ C ⊗ C` be a coassociative conilpotent coproduct (`LinearMap.IsConilpotent`), the
-structure carried by the coaugmentation coideal of a coaugmented conilpotent coalgebra. For every
-module `N`, coalgebra maps `F : C ⟶ Tᶜ(N)` into the reduced tensor coalgebra
-`Tᶜ(N) = ⨁_{n ≥ 1} N^{⊗n}` with reduced deconcatenation, that is linear maps with
-`Δ_{Tᶜ(N)} ∘ F = (F ⊗ F) ∘ Δ`, correspond bijectively to linear maps `f : C ⟶ N`
-(`LinearMap.IsConilpotent.coalgHomEquiv`). The map `F` is recovered from `f` as the *cofree lift*
+Let $`\Delta : C \longrightarrow C \otimes C` be a coassociative conilpotent coproduct
+({name}`LinearMap.IsConilpotent`), the structure carried by the coaugmentation coideal of a
+coaugmented conilpotent coalgebra. For every module $`N`, coalgebra maps
+$`F : C \longrightarrow T^c(N)` into the reduced tensor coalgebra
+$`T^c(N) = \bigoplus_{n \ge 1} N^{\otimes n}` with reduced deconcatenation, that is linear maps with
+$`\Delta_{T^c(N)} \circ F = (F \otimes F) \circ \Delta`, correspond bijectively to linear maps
+$`f : C \longrightarrow N` ({forward}`LinearMap.IsConilpotent.coalgHomEquiv`). The map $`F` is
+recovered from $`f` as the _cofree lift_
 
-`F c = ∑_{n ≥ 0} f^{⊗(n + 1)} (Δ⁽ⁿ⁾ c)`,
+$`F c = \sum_{n \ge 0} f^{\otimes(n + 1)} (\Delta^{(n)} c)`,
 
-whose length-`(n + 1)` component is `f^{⊗(n + 1)} ∘ Δ⁽ⁿ⁾`, where `Δ⁽ⁿ⁾` is the iterated coproduct
-`LinearMap.iteratedComul`. The sum is finite on each element exactly because `Δ` is conilpotent.
-Conversely `f` is the composite of `F` with the projection `Tᶜ(N) ⟶ N` onto single letters.
+whose length-$`(n + 1)` component is $`f^{\otimes(n + 1)} \circ \Delta^{(n)}`, where $`\Delta^{(n)}`
+is the iterated coproduct {name}`LinearMap.iteratedComul`. The sum is finite on each element exactly
+because $`\Delta` is conilpotent. Conversely $`f` is the composite of $`F` with the projection
+$`T^c(N) \longrightarrow N` onto single letters.
 
-That `F` is a coalgebra map is generalized coassociativity (`LinearMap.iteratedComul_succ_add`)
-read one bidegree at a time; that a coalgebra map is determined by its projection to letters
-needs neither coassociativity nor conilpotence. For `C = Tᶜ(M)` itself the cofree lift is the
-Taylor expansion `TauCeti.ReducedTensorWords.coalgHom`
-(`LinearMap.IsConilpotent.cofreeLift_eq_coalgHom`).
+That $`F` is a coalgebra map is generalized coassociativity
+({name}`LinearMap.iteratedComul_succ_add`) read one bidegree at a time; that a coalgebra map is
+determined by its projection to letters needs neither coassociativity nor conilpotence. For
+$`C = T^c(M)` itself the cofree lift is the Taylor expansion
+{name}`TauCeti.ReducedTensorWords.coalgHom`
+({forward}`LinearMap.IsConilpotent.cofreeLift_eq_coalgHom`).
 
-Applied to the reduced bar construction `Tᶜ(sA)` of an algebra `A`, this identifies maps of
-coalgebras from a conilpotent coalgebra `C` into the bar construction with linear maps `C ⟶ sA`;
-the compatibility with differentials then singles out the twisting cochains, which is the bar side
-of the bar–cobar adjunction.
+Applied to the reduced bar construction $`T^c(sA)` of an algebra $`A`, this identifies maps of
+coalgebras from a conilpotent coalgebra $`C` into the bar construction with linear maps
+$`C \longrightarrow sA`; the compatibility with differentials then singles out the twisting
+cochains, which is the bar side of the bar–cobar adjunction.
 
 ## Main definitions
 
-* `LinearMap.IsConilpotent.cofreeLift`: the coalgebra map `C ⟶ Tᶜ(N)` with prescribed projection
-  `f : C ⟶ N` to letters.
-* `LinearMap.IsConilpotent.coalgHomEquiv`: coalgebra maps `C ⟶ Tᶜ(N)` are in bijection with linear
-  maps `C ⟶ N`.
+* {forward}`LinearMap.IsConilpotent.cofreeLift`: the coalgebra map $`C \longrightarrow T^c(N)` with
+  prescribed projection $`f : C \longrightarrow N` to letters.
+* {forward}`LinearMap.IsConilpotent.coalgHomEquiv`: coalgebra maps $`C \longrightarrow T^c(N)` are
+  in bijection with linear maps $`C \longrightarrow N`.
 
 ## Main results
 
-* `LinearMap.IsConilpotent.component_cofreeLift`: the length-`(n + 1)` component of the cofree
-  lift is `f^{⊗(n + 1)} ∘ Δ⁽ⁿ⁾`.
-* `LinearMap.IsConilpotent.letter_cofreeLift`, `LinearMap.IsConilpotent.letter_comp_cofreeLift`:
-  its projection to letters is `f`.
-* `LinearMap.IsConilpotent.deconcatenation_comp_cofreeLift`: for a coassociative coproduct, it is a
-  coalgebra map.
-* `LinearMap.IsConilpotent.eq_cofreeLift`: every coalgebra map into `Tᶜ(N)` is the cofree lift of
-  its projection to letters.
-* `LinearMap.IsConilpotent.cofreeLift_comp`, `LinearMap.IsConilpotent.map_comp_cofreeLift`:
-  naturality in the coalgebra and in the cogenerators.
+* {forward}`LinearMap.IsConilpotent.component_cofreeLift`: the length-$`(n + 1)` component of the
+  cofree lift is $`f^{\otimes(n + 1)} \circ \Delta^{(n)}`.
+* {forward}`LinearMap.IsConilpotent.letter_cofreeLift`,
+  {forward}`LinearMap.IsConilpotent.letter_comp_cofreeLift`: its projection to letters is $`f`.
+* {forward}`LinearMap.IsConilpotent.deconcatenation_comp_cofreeLift`: for a coassociative coproduct,
+  it is a coalgebra map.
+* {forward}`LinearMap.IsConilpotent.eq_cofreeLift`: every coalgebra map into $`T^c(N)` is the cofree
+  lift of its projection to letters.
+* {forward}`LinearMap.IsConilpotent.cofreeLift_comp`,
+  {forward}`LinearMap.IsConilpotent.map_comp_cofreeLift`: naturality in the coalgebra and in the
+  cogenerators.
 
 ## References
 
-* J.-L. Loday and B. Vallette, *Algebraic Operads*, Grundlehren der mathematischen Wissenschaften
+* J.-L. Loday and B. Vallette, _Algebraic Operads_, Grundlehren der mathematischen Wissenschaften
   346, Springer (2012), Proposition 1.2.1 and Section 1.2.6, for the cofree property of the tensor
   coalgebra among conilpotent coalgebras.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Homology, Homotopy and
+* B. Keller, _Introduction to A-infinity algebras and modules_, Homology, Homotopy and
   Applications 3 (2001), Section 3.6.
 -/
 
@@ -78,14 +86,14 @@ variable {R : Type uR} {C : Type uC} {D : Type uD} {N : Type uN} {P : Type uP} [
   [AddCommMonoid C] [Module R C] [AddCommMonoid D] [Module R D] [AddCommMonoid N] [Module R N]
   [AddCommMonoid P] [Module R P] {Δ : C →ₗ[R] C ⊗[R] C}
 
-/-- The summand of length `n + 1` of the cofree lift: `f^{⊗(n + 1)} ∘ Δ⁽ⁿ⁾`, included into reduced
-tensor words. -/
+/-- The summand of length $`n + 1` of the cofree lift: $`f^{\otimes(n + 1)} \circ \Delta^{(n)}`,
+included into reduced tensor words. -/
 private noncomputable def cofreeTerm (Δ : C →ₗ[R] C ⊗[R] C) (f : C →ₗ[R] N) (n : ℕ) :
     C →ₗ[R] ReducedTensorWords R N :=
   of R N ⟨n + 1, n.succ_pos⟩ ∘ₗ PiTensorProduct.map (fun _ ↦ f) ∘ₗ Δ.iteratedComul n
 
-/-- Beyond the vanishing bound of the iterated coproducts of `c`, the summands vanish, so the
-`finsum` defining the cofree lift is the finite sum below that bound. -/
+/-- Beyond the vanishing bound of the iterated coproducts of {lean}`c`, the summands vanish, so the
+{name}`finsum` defining the cofree lift is the finite sum below that bound. -/
 private theorem finsum_cofreeTerm_eq (f : C →ₗ[R] N) {c : C} {n : ℕ}
     (hn : ∀ k, n ≤ k → Δ.iteratedComul k c = 0) :
     ∑ᶠ k, cofreeTerm Δ f k c = ∑ k ∈ Finset.range n, cofreeTerm Δ f k c := by
@@ -94,13 +102,14 @@ private theorem finsum_cofreeTerm_eq (f : C →ₗ[R] N) {c : C} {n : ℕ}
   by_contra h
   exact hk (by simp only [cofreeTerm, LinearMap.comp_apply, hn k (not_lt.mp h), map_zero])
 
-/-- The **cofree lift** of a linear map `f : C ⟶ N` along a conilpotent coproduct `Δ`: the map
-`C ⟶ Tᶜ(N)` sending `c` to `∑_{n ≥ 0} f^{⊗(n + 1)} (Δ⁽ⁿ⁾ c)`, a finite sum by conilpotence. When
-`Δ` is coassociative it is the unique coalgebra map with projection `f` to letters
-(`LinearMap.IsConilpotent.coalgHomEquiv`).
+/-- The *cofree lift* of a linear map $`f : C \longrightarrow N` along a conilpotent coproduct
+{lean}`Δ`: the map $`C \longrightarrow T^c(N)` sending $`c` to
+$`\sum_{n \ge 0} f^{\otimes(n + 1)} (\Delta^{(n)} c)`, a finite sum by conilpotence. When {lean}`Δ`
+is coassociative it is the unique coalgebra map with projection {lean}`f` to letters
+({forward}`LinearMap.IsConilpotent.coalgHomEquiv`).
 
-Its body is sealed; reason about it through `LinearMap.IsConilpotent.cofreeLift_apply` and
-`LinearMap.IsConilpotent.component_cofreeLift`. -/
+Its body is sealed; reason about it through {forward}`LinearMap.IsConilpotent.cofreeLift_apply` and
+{forward}`LinearMap.IsConilpotent.component_cofreeLift`. -/
 noncomputable def cofreeLift (hΔ : Δ.IsConilpotent) (f : C →ₗ[R] N) :
     C →ₗ[R] ReducedTensorWords R N where
   toFun c := ∑ᶠ k, cofreeTerm Δ f k c
@@ -121,14 +130,16 @@ noncomputable def cofreeLift (hΔ : Δ.IsConilpotent) (f : C →ₗ[R] N) :
 
 variable (hΔ : Δ.IsConilpotent) (f : C →ₗ[R] N)
 
-/-- The cofree lift on an element `c` is the finite sum of the terms `f^{⊗(k + 1)} (Δ⁽ᵏ⁾ c)`
-below any bound beyond which the iterated coproducts of `c` vanish. -/
+/-- The cofree lift on an element {lean}`c` is the finite sum of the terms
+$`f^{\otimes(k + 1)} (\Delta^{(k)} c)` below any bound beyond which the iterated coproducts of
+{lean}`c` vanish. -/
 theorem cofreeLift_apply {c : C} {n : ℕ} (hn : ∀ k, n ≤ k → Δ.iteratedComul k c = 0) :
     hΔ.cofreeLift f c = ∑ k ∈ Finset.range n,
       of R N ⟨k + 1, k.succ_pos⟩ (PiTensorProduct.map (fun _ ↦ f) (Δ.iteratedComul k c)) :=
   finsum_cofreeTerm_eq f hn
 
-/-- The length-`(n + 1)` component of the cofree lift is `f^{⊗(n + 1)} ∘ Δ⁽ⁿ⁾`. -/
+/-- The length-$`(n + 1)` component of the cofree lift is $`f^{\otimes(n + 1)} \circ \Delta^{(n)}`.
+-/
 @[simp]
 theorem component_cofreeLift (n : ℕ) (c : C) :
     component R N ⟨n + 1, n.succ_pos⟩ (hΔ.cofreeLift f c) =
@@ -139,34 +150,34 @@ theorem component_cofreeLift (n : ℕ) (c : C) :
   intro k _ hk
   exact component_of_of_ne R N (fun h ↦ hk (by simpa using h)) _
 
-/-- The length-`(n + 1)` component of the cofree lift, as an equality of linear maps. -/
+/-- The length-$`(n + 1)` component of the cofree lift, as an equality of linear maps. -/
 theorem component_comp_cofreeLift (n : ℕ) :
     component R N ⟨n + 1, n.succ_pos⟩ ∘ₗ hΔ.cofreeLift f =
       PiTensorProduct.map (fun _ ↦ f) ∘ₗ Δ.iteratedComul n :=
   LinearMap.ext (hΔ.component_cofreeLift f n)
 
-/-- The length-one projection, presented through the index `⟨0 + 1, _⟩` that
-`LinearMap.IsConilpotent.component_cofreeLift` produces for `n = 0`. The two indices agree by
-definition, since the value of `(1 : {n : ℕ // 0 < n})` is `1` by definition (`Positive.val_one`);
-rewriting along `Positive.val_one` itself is not possible, because the index determines the type
-of the projection. -/
+/-- The length-one projection, presented through the index $`\langle 0 + 1, \_ \rangle` that
+{name}`LinearMap.IsConilpotent.component_cofreeLift` produces for $`n = 0`. The two indices agree by
+definition, since the value of {lean}`(1 : {n : ℕ // 0 < n})` is $`1` by definition
+({name}`Positive.val_one`); rewriting along {name}`Positive.val_one` itself is not possible, because
+the index determines the type of the projection. -/
 private theorem component_one_eq : component R N 1 = component R N ⟨0 + 1, Nat.succ_pos 0⟩ :=
   (rfl)
 
-/-- The projection of the cofree lift of `f` onto single letters is `f`. -/
+/-- The projection of the cofree lift of {lean}`f` onto single letters is {lean}`f`. -/
 @[simp]
 theorem letter_cofreeLift (c : C) : letter R N (hΔ.cofreeLift f c) = f c := by
   rw [letter_apply, component_one_eq, component_cofreeLift, LinearMap.iteratedComul_zero,
     TensorPower.oneEquiv_map, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
 
-/-- The projection of the cofree lift of `f` onto single letters is `f`, as an equality of linear
-maps. -/
+/-- The projection of the cofree lift of {lean}`f` onto single letters is {lean}`f`, as an equality
+of linear maps. -/
 @[simp]
 theorem letter_comp_cofreeLift : letter R N ∘ₗ hΔ.cofreeLift f = f :=
   LinearMap.ext (hΔ.letter_cofreeLift f)
 
-/-- **The cofree lift is a coalgebra map** when the coproduct is coassociative:
-`Δ_{Tᶜ(N)} ∘ F = (F ⊗ F) ∘ Δ`. -/
+/-- *The cofree lift is a coalgebra map* when the coproduct is coassociative:
+$`\Delta_{T^c(N)} \circ F = (F \otimes F) \circ \Delta`. -/
 theorem deconcatenation_comp_cofreeLift
     (hcoassoc : (TensorProduct.assoc R C C C).toLinearMap ∘ₗ Δ.rTensor C ∘ₗ Δ = Δ.lTensor C ∘ₗ Δ) :
     deconcatenation R N ∘ₗ hΔ.cofreeLift f =
@@ -191,8 +202,8 @@ theorem deconcatenation_comp_cofreeLift
   rw [LinearEquiv.symm_apply_eq, ← TensorProduct.map_map]
   exact hmul.symm
 
-/-- The length-`(n + 1)` component of a coalgebra map `F` into `Tᶜ(N)` is
-`(π ∘ F)^{⊗(n + 1)} ∘ Δ⁽ⁿ⁾`, where `π` projects onto single letters. -/
+/-- The length-$`(n + 1)` component of a coalgebra map {lean}`F` into $`T^c(N)` is
+$`(\pi \circ F)^{\otimes(n + 1)} \circ \Delta^{(n)}`, where $`\pi` projects onto single letters. -/
 private theorem component_comp_eq_of_deconcatenation_comp {F : C →ₗ[R] ReducedTensorWords R N}
     (hF : deconcatenation R N ∘ₗ F = TensorProduct.map F F ∘ₗ Δ) (n : ℕ) :
     component R N ⟨n + 1, n.succ_pos⟩ ∘ₗ F =
@@ -220,7 +231,7 @@ private theorem component_comp_eq_of_deconcatenation_comp {F : C →ₗ[R] Reduc
     simp only [← LinearMap.comp_assoc]
     rw [TauCeti.TensorPower.mulEquiv_comp_map_const (n + 1) 1 (letter R N ∘ₗ F)]
 
-/-- **A coalgebra map into `Tᶜ(N)` is the cofree lift of its projection to letters.** This uses
+/-- *A coalgebra map into $`T^c(N)` is the cofree lift of its projection to letters.* This uses
 neither coassociativity nor conilpotence beyond the existence of the cofree lift. -/
 theorem eq_cofreeLift {F : C →ₗ[R] ReducedTensorWords R N}
     (hF : deconcatenation R N ∘ₗ F = TensorProduct.map F F ∘ₗ Δ) :
@@ -228,9 +239,9 @@ theorem eq_cofreeLift {F : C →ₗ[R] ReducedTensorWords R N}
   linearMap_ext_component R N fun n ↦ by
     rw [component_comp_cofreeLift, component_comp_eq_of_deconcatenation_comp hF]
 
-/-- **The cofree property of the reduced tensor coalgebra.** For a coassociative conilpotent
-coproduct `Δ` on `C`, coalgebra maps `C ⟶ Tᶜ(N)` are in bijection with linear maps `C ⟶ N`, by
-projecting onto single letters; the inverse is the cofree lift. -/
+/-- *The cofree property of the reduced tensor coalgebra.* For a coassociative conilpotent coproduct
+{lean}`Δ` on {lean}`C`, coalgebra maps $`C \longrightarrow T^c(N)` are in bijection with linear maps
+$`C \longrightarrow N`, by projecting onto single letters; the inverse is the cofree lift. -/
 noncomputable def coalgHomEquiv
     (hcoassoc : (TensorProduct.assoc R C C C).toLinearMap ∘ₗ Δ.rTensor C ∘ₗ Δ = Δ.lTensor C ∘ₗ Δ) :
     {F : C →ₗ[R] ReducedTensorWords R N //
@@ -254,8 +265,8 @@ theorem coalgHomEquiv_symm_apply
     ((hΔ.coalgHomEquiv hcoassoc).symm f).val = hΔ.cofreeLift f :=
   (rfl)
 
-/-- **Naturality in the coalgebra.** Precomposing a cofree lift with a coalgebra map `g : D ⟶ C`
-gives the cofree lift of `f ∘ g`. -/
+/-- *Naturality in the coalgebra.* Precomposing a cofree lift with a coalgebra map
+$`g : D \longrightarrow C` gives the cofree lift of $`f \circ g`. -/
 theorem cofreeLift_comp {Δ' : D →ₗ[R] D ⊗[R] D} (hΔ' : Δ'.IsConilpotent) {g : D →ₗ[R] C}
     (hg : Δ ∘ₗ g = TensorProduct.map g g ∘ₗ Δ') :
     hΔ.cofreeLift f ∘ₗ g = hΔ'.cofreeLift (f ∘ₗ g) :=
@@ -264,8 +275,8 @@ theorem cofreeLift_comp {Δ' : D →ₗ[R] D ⊗[R] D} (hΔ' : Δ'.IsConilpotent
       LinearMap.comp_assoc, LinearMap.iteratedComul_comp hg, ← LinearMap.comp_assoc,
       ← PiTensorProduct.map_comp]
 
-/-- **Naturality in the cogenerators.** Applying a linear map `g : N ⟶ P` to every letter of a
-cofree lift gives the cofree lift of `g ∘ f`. -/
+/-- *Naturality in the cogenerators.* Applying a linear map $`g : N \longrightarrow P` to every
+letter of a cofree lift gives the cofree lift of $`g \circ f`. -/
 theorem map_comp_cofreeLift (g : N →ₗ[R] P) :
     ReducedTensorWords.map R g ∘ₗ hΔ.cofreeLift f = hΔ.cofreeLift (g ∘ₗ f) :=
   linearMap_ext_component R P fun n ↦ LinearMap.ext fun c ↦ by
@@ -273,8 +284,9 @@ theorem map_comp_cofreeLift (g : N →ₗ[R] P) :
       component_cofreeLift, component_cofreeLift, ← LinearMap.comp_apply (PiTensorProduct.map _),
       ← PiTensorProduct.map_comp]
 
-/-- For the reduced tensor coalgebra `Tᶜ(M)` itself, the cofree lift of `f : Tᶜ(M) ⟶ N` is the
-Taylor expansion `TauCeti.ReducedTensorWords.coalgHom`. -/
+/-- For the reduced tensor coalgebra $`T^c(M)` itself, the cofree lift of
+$`f : T^c(M) \longrightarrow N` is the Taylor expansion {name}`TauCeti.ReducedTensorWords.coalgHom`.
+-/
 theorem cofreeLift_eq_coalgHom {M : Type*} [AddCommMonoid M] [Module R M]
     (f : ReducedTensorWords R M →ₗ[R] N) :
     (isConilpotent_deconcatenation R M).cofreeLift f = coalgHom R f := by

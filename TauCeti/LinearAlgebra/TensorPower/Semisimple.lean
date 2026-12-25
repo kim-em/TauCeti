@@ -11,6 +11,8 @@ import Mathlib.LinearAlgebra.PiTensorProduct.Finite
 import TauCeti.LinearAlgebra.End.TensorProduct
 import TauCeti.LinearAlgebra.PiTensorProduct.Fin
 
+set_option doc.verso true
+
 /-!
 # Semisimple endomorphisms of tensor powers
 

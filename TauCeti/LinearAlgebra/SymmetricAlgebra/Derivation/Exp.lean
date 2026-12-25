@@ -9,42 +9,46 @@ public import Mathlib.RingTheory.Nilpotent.Exp
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Derivation.OfEnd
 public import TauCeti.RingTheory.Derivation.TaylorExp
 import TauCeti.RingTheory.Derivation.LocallyNilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponentials of nilpotent endomorphisms on a symmetric algebra
 
-A linear endomorphism `f` of a module `M` acts on the symmetric algebra `S(M)` in two ways: by the
-algebra endomorphism `SymmetricAlgebra.map f`, and by the derivation
-`SymmetricAlgebra.derivationOfEnd R M f` extending it. When `f` is nilpotent the two are related
-by exponentiation. The derivation `D_f` is then locally nilpotent, because its iterates send the
-generator `ι x` to `ι (fⁿ x)` and the generators span `S(M)` as an algebra. Over a `ℚ`-algebra its
-Taylor exponential `∑ D_fⁿ / n!` is an algebra endomorphism of `S(M)`
-(`Derivation.taylorExp`), and it is the map induced by the endomorphism `exp f` of `M`:
+A linear endomorphism $`f` of a module $`M` acts on the symmetric algebra $`S(M)` in two ways: by
+the algebra endomorphism {name}`SymmetricAlgebra.map` applied to $`f`, and by the derivation
+{name}`SymmetricAlgebra.derivationOfEnd` applied to $`R`, $`M` and $`f` extending it. When $`f` is
+nilpotent the two are related by exponentiation. The derivation $`D_f` is then locally nilpotent,
+because its iterates send the generator $`\iota x` to $`\iota(f^n(x))` and the generators span
+$`S(M)` as an algebra. Over a $`\mathbb{Q}`-algebra its Taylor exponential $`\sum D_f^n / n!` is an
+algebra endomorphism of $`S(M)` ({name}`Derivation.taylorExp`), and it is the map induced by the
+endomorphism $`\exp f` of $`M`:
 
-`map (exp f) = exp D_f`.
+$`\operatorname{map}(\exp f) = \exp D_f`.
 
-Consequently every element of `S(M)` killed by `D_f` is fixed by `map (exp f)`. This is how
-infinitesimal invariance under a Lie algebra acting nilpotently passes to invariance under the
-corresponding unipotent automorphisms: for the adjoint action of a Lie algebra `L`, the
-exponentials `exp (ad x)` generate the group of inner automorphisms of `L`, whose invariant
-polynomial functions Chevalley's restriction theorem describes.
+Consequently every element of $`S(M)` killed by $`D_f` is fixed by $`\operatorname{map}(\exp f)`.
+This is how infinitesimal invariance under a Lie algebra acting nilpotently passes to invariance
+under the corresponding unipotent automorphisms: for the adjoint action of a Lie algebra $`L`, the
+exponentials $`\exp(\operatorname{ad}(x))` generate the group of inner automorphisms of $`L`, whose
+invariant polynomial functions Chevalley's restriction theorem describes.
 
 ## Main results
 
-* `SymmetricAlgebra.exists_iterate_derivationOfEnd_eq_zero`: `D_f` is locally nilpotent when `f`
-  is nilpotent.
-* `SymmetricAlgebra.iterate_derivationOfEnd_prod_ι_eq_zero`: if `f ^ k = 0`, then `D_f` kills
-  every product of `n` generators after `n * (k - 1) + 1` iterations.
-* `SymmetricAlgebra.taylorExp_derivationOfEnd`: `exp D_f = map (exp f)`.
-* `SymmetricAlgebra.map_exp_apply_of_derivationOfEnd_eq_zero`: an element killed by `D_f` is
-  fixed by `map (exp f)`.
+* {forward}`SymmetricAlgebra.exists_iterate_derivationOfEnd_eq_zero`: $`D_f` is locally nilpotent
+  when $`f` is nilpotent.
+* {forward}`SymmetricAlgebra.iterate_derivationOfEnd_prod_ι_eq_zero`: if $`f^k = 0`, then $`D_f`
+  kills every product of $`n` generators after $`n \cdot (k - 1) + 1` iterations.
+* {forward}`SymmetricAlgebra.taylorExp_derivationOfEnd`: $`\exp D_f = \operatorname{map}(\exp f)`.
+* {forward}`SymmetricAlgebra.map_exp_apply_of_derivationOfEnd_eq_zero`: an element killed by $`D_f`
+  is fixed by $`\operatorname{map}(\exp f)`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §2.3, for
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §2.3, for
   exponentials of nilpotent derivations, and §23.1, where the invariance of polynomial functions
   under the inner automorphisms is used.
-* G. Freudenburg, *Algebraic Theory of Locally Nilpotent Derivations*, Chapter 1, for the
+* G. Freudenburg, _Algebraic Theory of Locally Nilpotent Derivations_, Chapter 1, for the
   exponential of a locally nilpotent derivation.
 -/
 
@@ -58,7 +62,7 @@ universe u v
 
 variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- **The derivation induced by a nilpotent endomorphism is locally nilpotent**: some iterate of it
+/-- *The derivation induced by a nilpotent endomorphism is locally nilpotent*: some iterate of it
 kills each element of the symmetric algebra. -/
 theorem exists_iterate_derivationOfEnd_eq_zero {f : Module.End R M} (hf : IsNilpotent f)
     (p : SymmetricAlgebra R M) : ∃ n, (derivationOfEnd R M f)^[n] p = 0 := by
@@ -68,8 +72,8 @@ theorem exists_iterate_derivationOfEnd_eq_zero {f : Module.End R M} (hf : IsNilp
   rintro _ ⟨x, rfl⟩
   exact ⟨n, by rw [iterate_derivationOfEnd_ι, hn, LinearMap.zero_apply, map_zero]⟩
 
-/-- **Nilpotency on products of generators**: if `f ^ k = 0`, then the derivation induced by `f`
-kills every product of `n` generators after `n * (k - 1) + 1` iterations. -/
+/-- *Nilpotency on products of generators*: if $`f^k = 0`, then the derivation induced by {lean}`f`
+kills every product of {lean}`n` generators after $`n \cdot (k - 1) + 1` iterations. -/
 theorem iterate_derivationOfEnd_prod_ι_eq_zero {f : Module.End R M} {k : ℕ} (hf : f ^ k = 0)
     {n : ℕ} (v : Fin n → M) {j : ℕ} (hj : n * (k - 1) < j) :
     (derivationOfEnd R M f)^[j] (∏ i, ι R M (v i)) = 0 := by
@@ -89,8 +93,8 @@ theorem iterate_derivationOfEnd_prod_ι_eq_zero {f : Module.End R M} {k : ℕ} (
 
 variable [Module ℚ M]
 
-/-- **The exponential of the derivation induced by a nilpotent endomorphism** `f` is the algebra
-map induced by `exp f`: `exp D_f = map (exp f)`. -/
+/-- *The exponential of the derivation induced by a nilpotent endomorphism* {lean}`f` is the algebra
+map induced by $`\exp f`: $`\exp D_f = \operatorname{map}(\exp f)`. -/
 theorem taylorExp_derivationOfEnd [Algebra ℚ (SymmetricAlgebra R M)] {f : Module.End R M}
     (hf : IsNilpotent f) :
     (derivationOfEnd R M f).taylorExp (exists_iterate_derivationOfEnd_eq_zero hf) =
@@ -103,9 +107,9 @@ theorem taylorExp_derivationOfEnd [Algebra ℚ (SymmetricAlgebra R M)] {f : Modu
   refine sum_congr rfl fun i _ ↦ ?_
   rw [iterate_derivationOfEnd_ι, LinearMap.smul_apply, map_rat_smul]
 
-/-- **Infinitesimal invariants of a nilpotent endomorphism are fixed by its exponential.** If the
-derivation induced by a nilpotent endomorphism `f` kills `p`, then the algebra map induced by
-`exp f` fixes `p`. -/
+/-- *Infinitesimal invariants of a nilpotent endomorphism are fixed by its exponential.* If the
+derivation induced by a nilpotent endomorphism {lean}`f` kills {lean}`p`, then the algebra map
+induced by $`\exp f` fixes {lean}`p`. -/
 theorem map_exp_apply_of_derivationOfEnd_eq_zero [Algebra ℚ R] {f : Module.End R M}
     (hf : IsNilpotent f) {p : SymmetricAlgebra R M} (hp : derivationOfEnd R M f p = 0) :
     map R (IsNilpotent.exp f) p = p := by

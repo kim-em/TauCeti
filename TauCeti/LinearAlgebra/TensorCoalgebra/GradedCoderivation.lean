@@ -11,79 +11,91 @@ public import TauCeti.Algebra.Ring.NegOnePow
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coderivation
 public import TauCeti.LinearAlgebra.Graded.LinearMap
 public import TauCeti.LinearAlgebra.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded coderivations of the reduced tensor coalgebra
 
-Let `M` carry an internal integer grading `G`, and let `T = ⨁_{n ≥ 1} M^{⊗ n}` be the reduced
-tensor coalgebra of `TauCeti.ReducedTensorWords`.  The ungraded correspondence of
-`TauCeti.ReducedTensorWords.coderivEquivTaylor` matches coderivations with their Taylor components,
-but an operation of degree `q` assembles into a *`q`-twisted* coderivation: it satisfies the
-co-Leibniz rule with a Koszul sign, cutting its value giving the cut halves with `b` applied to
-one half, scaled by the sign `(-1)^(q * |w₁|)` when `b` is applied to the right half `w₂`.  This
-file packages that signed correspondence. Homogeneity of degree `q` is separate, and is recorded
-by `isHomogeneous_gradedCoderiv`.
+Let $`M` carry an internal integer grading $`G`, and let $`T = \bigoplus_{n \ge 1} M^{\otimes n}` be
+the reduced tensor coalgebra of {name}`TauCeti.ReducedTensorWords`. The ungraded correspondence of
+{name}`TauCeti.ReducedTensorWords.coderivEquivTaylor` matches coderivations with their Taylor
+components, but an operation of degree $`q` assembles into a _$`q`-twisted_ coderivation: it
+satisfies the co-Leibniz rule with a Koszul sign, cutting its value giving the cut halves with $`b`
+applied to one half, scaled by the sign $`(-1)^{q \cdot |w_1|}` when $`b` is applied to the right
+half $`w_2`. This file packages that signed correspondence. Homogeneity of degree $`q` is separate,
+and is recorded by
+{forward (full := TauCeti.ReducedTensorWords.isHomogeneous_gradedCoderiv)}`isHomogeneous_gradedCoderiv`.
 
-The sign is not carried by hand.  The Koszul twist `TauCeti.InternalGrading.koszulTwist G q`
-scales each homogeneous element of degree `e` by `(-1)^(q * e)`, and the letterwise extension
-`ReducedTensorWords.map` lifts it to words.  Precomposing each Taylor summand with the twist of the
-letters preceding its collapsed block produces exactly the signs
-`(-1)^(q * (|x₀| + ⋯ + |x_{p - 1}|))` of the classical suspended formula (0-based positions; `p` is
-the number of letters preceding the collapsed block), and the twisted co-Leibniz identity takes
-the sign-free shape
+The sign is not carried by hand. The Koszul twist {name}`TauCeti.InternalGrading.koszulTwist` of
+$`G` and $`q` scales each homogeneous element of degree $`e` by $`(-1)^{q \cdot e}`, and the
+letterwise extension {name (full := TauCeti.ReducedTensorWords.map)}`ReducedTensorWords.map` lifts
+it to words. Precomposing each Taylor summand with the twist of the letters preceding its collapsed
+block produces exactly the signs $`(-1)^{q \cdot (|x_0| + \cdots + |x_{p - 1}|)}` of the classical
+suspended formula (0-based positions; $`p` is the number of letters preceding the collapsed block),
+and the twisted co-Leibniz identity takes the sign-free shape
 
-`Δ ∘ b = (b ⊗ 1) ∘ Δ + (1 ⊗ b) ∘ (τ ⊗ 1) ∘ Δ`
+$`\Delta \circ b = (b \otimes 1) \circ \Delta + (1 \otimes b) \circ (\tau \otimes 1) \circ \Delta`
 
-in which `τ = ReducedTensorWords.map (InternalGrading.koszulTwist G q)` acts on the left half of
-every cut.  For
-`q = 0` this reduces term by term to the ungraded theory: the twist of parameter zero is the
-identity, so a `0`-twisted graded coderivation is exactly an ungraded coderivation.  The predicate
-`IsGradedCoderivation G q` is this `q`-twisted co-Leibniz condition; it does not include
-homogeneity of `b`, and it depends only on the parity of `q`.  Homogeneity is recorded separately
-by `isHomogeneous_gradedCoderiv` and `IsGradedCoderivation.isHomogeneous`.
+in which $`\tau` =
+{forward_lean (ns := TauCeti)}`ReducedTensorWords.map (InternalGrading.koszulTwist G q)` acts on the
+left half of every cut. For $`q = 0` this reduces term by term to the ungraded theory: the twist of
+parameter zero is the identity, so a $`0`-twisted graded coderivation is exactly an ungraded
+coderivation. The predicate {forward}`TauCeti.ReducedTensorWords.IsGradedCoderivation` of $`G` and
+$`q` is this $`q`-twisted co-Leibniz condition; it does not include homogeneity of $`b`, and it
+depends only on the parity of $`q`. Homogeneity is recorded separately by
+{forward (full := TauCeti.ReducedTensorWords.isHomogeneous_gradedCoderiv)}`isHomogeneous_gradedCoderiv`
+and
+{forward (full := TauCeti.ReducedTensorWords.IsGradedCoderivation.isHomogeneous)}`IsGradedCoderivation.isHomogeneous`.
 
 ## Main definitions
 
-* `TauCeti.ReducedTensorWords.gradedCoderiv`: the graded Taylor expansion of a linear map `F` from
-  words to letters, at twist parameter `q`.
-* `TauCeti.ReducedTensorWords.IsGradedCoderivation`: the `q`-twisted co-Leibniz identity of an
-  endomorphism of words.
-* `TauCeti.ReducedTensorWords.gradedPiece`: the words whose letters have total degree `D`.
-* `TauCeti.ReducedTensorWords.gradedCoderivations`: the submodule of `q`-twisted coderivations.
+* {forward}`TauCeti.ReducedTensorWords.gradedCoderiv`: the graded Taylor expansion of a linear map
+  $`F` from words to letters, at twist parameter $`q`.
+* {forward}`TauCeti.ReducedTensorWords.IsGradedCoderivation`: the $`q`-twisted co-Leibniz identity
+  of an endomorphism of words.
+* {forward}`TauCeti.ReducedTensorWords.gradedPiece`: the words whose letters have total degree $`D`.
+* {forward}`TauCeti.ReducedTensorWords.gradedCoderivations`: the submodule of $`q`-twisted
+  coderivations.
 
 ## Main results
 
-* `TauCeti.ReducedTensorWords.isGradedCoderivation_gradedCoderiv`,
-  `TauCeti.ReducedTensorWords.letter_comp_gradedCoderiv`: `gradedCoderiv G F q` is a `q`-twisted
-  coderivation with letter component `F`.
-* `TauCeti.ReducedTensorWords.IsGradedCoderivation.eq_of_letter_comp_eq`: a graded coderivation is
-  determined by its letter component.
-* `TauCeti.ReducedTensorWords.gradedCoderiv_comp_letter_of_tprod`: the coderivation extending a
-  map of letters applies it to one letter at a time, twisting the letters before it.
-* `TauCeti.ReducedTensorWords.iSup_gradedPiece_eq_top`: the total-degree pieces span the reduced
-  tensor coalgebra.
-* `TauCeti.ReducedTensorWords.prepend_mem_gradedPiece`,
-  `TauCeti.ReducedTensorWords.subword_mem_gradedPiece`: prepending a homogeneous letter and taking
-  a block of homogeneous letters have the expected total degrees.
-* `TauCeti.ReducedTensorWords.isHomogeneous_map`: applying a degree-zero homogeneous map to every
-  letter preserves the total degree of a word.
-* `TauCeti.ReducedTensorWords.map_koszulTwist_apply_of_mem`: the letterwise twist has the expected
-  scalar action on each total-degree piece.
-* `LinearMap.IsHomogeneous.map_koszulTwist_comp`: a homogeneous linear map of reduced
+* {forward}`TauCeti.ReducedTensorWords.isGradedCoderivation_gradedCoderiv`,
+  {forward}`TauCeti.ReducedTensorWords.letter_comp_gradedCoderiv`:
+  {name}`TauCeti.ReducedTensorWords.gradedCoderiv` of $`G`, $`F` and $`q` is a $`q`-twisted
+  coderivation with letter component $`F`.
+* {forward}`TauCeti.ReducedTensorWords.IsGradedCoderivation.eq_of_letter_comp_eq`: a graded
+  coderivation is determined by its letter component.
+* {forward}`TauCeti.ReducedTensorWords.gradedCoderiv_comp_letter_of_tprod`: the coderivation
+  extending a map of letters applies it to one letter at a time, twisting the letters before it.
+* {forward}`TauCeti.ReducedTensorWords.iSup_gradedPiece_eq_top`: the total-degree pieces span the
+  reduced tensor coalgebra.
+* {forward}`TauCeti.ReducedTensorWords.prepend_mem_gradedPiece`,
+  {forward}`TauCeti.ReducedTensorWords.subword_mem_gradedPiece`: prepending a homogeneous letter and
+  taking a block of homogeneous letters have the expected total degrees.
+* {forward}`TauCeti.ReducedTensorWords.isHomogeneous_map`: applying a degree-zero homogeneous map to
+  every letter preserves the total degree of a word.
+* {forward}`TauCeti.ReducedTensorWords.map_koszulTwist_apply_of_mem`: the letterwise twist has the
+  expected scalar action on each total-degree piece.
+* {forward}`LinearMap.IsHomogeneous.map_koszulTwist_comp`: a homogeneous linear map of reduced
   tensor words commutes with the letterwise twist up to the sign given by its degree.
-* `TauCeti.ReducedTensorWords.IsGradedCoderivation.isCoderivation_comp_self`: a graded coderivation
-  anticommuting with its letterwise Koszul twist has an ordinary coderivation as its square.
-* `TauCeti.ReducedTensorWords.IsGradedCoderivation.comp_sub_smul_comp`: the graded commutator of
-  homogeneous graded coderivations is a graded coderivation.
-* `TauCeti.ReducedTensorWords.isHomogeneous_gradedCoderiv`: if `F` raises degrees by `r` then so
-  does `gradedCoderiv G F q`, independently of the twist parameter.
-* `TauCeti.ReducedTensorWords.gradedCoderivEquivTaylor`: the `q`-twisted coderivations form a
-  submodule identified, through the letter components, with the maps from tensor words to letters.
+* {forward}`TauCeti.ReducedTensorWords.IsGradedCoderivation.isCoderivation_comp_self`: a graded
+  coderivation anticommuting with its letterwise Koszul twist has an ordinary coderivation as its
+  square.
+* {forward}`TauCeti.ReducedTensorWords.IsGradedCoderivation.comp_sub_smul_comp`: the graded
+  commutator of homogeneous graded coderivations is a graded coderivation.
+* {forward}`TauCeti.ReducedTensorWords.isHomogeneous_gradedCoderiv`: if $`F` raises degrees by $`r`
+  then so does {name}`TauCeti.ReducedTensorWords.gradedCoderiv` of $`G`, $`F` and $`q`,
+  independently of the twist parameter.
+* {forward}`TauCeti.ReducedTensorWords.gradedCoderivEquivTaylor`: the $`q`-twisted coderivations
+  form a submodule identified, through the letter components, with the maps from tensor words to
+  letters.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 3.6.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 3.6.
 -/
 public section
 
@@ -101,23 +113,24 @@ open ReducedTensorWords InternalGrading
 
 variable {R : Type uR} {M : Type uM} [CommRing R] [AddCommMonoid M] [Module R M]
 
-/-- The endomorphism of length-`n` tensor words twisting the first `p` letters: precomposing the
-ungraded Taylor summand at position `p` with it produces the graded, Koszul-signed summand. -/
+/-- The endomorphism of length-{lean}`n` tensor words twisting the first {lean}`p` letters:
+precomposing the ungraded Taylor summand at position {lean}`p` with it produces the graded,
+Koszul-signed summand. -/
 private noncomputable def ReducedTensorWords.gradedTwistFirst (G : InternalGrading R M ℤ) (q : ℤ)
     (n p : ℕ) :
     TensorPower R n M →ₗ[R] TensorPower R n M :=
   PiTensorProduct.map (s := fun _ : Fin n => M) (t := fun _ : Fin n => M)
     fun i => if i.val < p then koszulTwist G q else LinearMap.id
 
-/-- The `(p, d)` summand of the graded Taylor expansion of `F` at twist parameter `q`: the ungraded
-summand, precomposed with the twist of the letters preceding the collapsed block. -/
+/-- The $`(p, d)` summand of the graded Taylor expansion of {lean}`F` at twist parameter {lean}`q`:
+the ungraded summand, precomposed with the twist of the letters preceding the collapsed block. -/
 private noncomputable def ReducedTensorWords.gradedCoderivSummand (G : InternalGrading R M ℤ)
     (F : ReducedTensorWords R M →ₗ[R] M) (q : ℤ) (n p d : ℕ) :
     TensorPower R n M →ₗ[R] ReducedTensorWords R M :=
   coderivSummand R F n p d ∘ₗ gradedTwistFirst G q n p
 
-/-- On a pure tensor word, the graded Taylor summand splices the value of `F` on the collapsed
-block into the tuple whose first `p` letters carry the Koszul twist. -/
+/-- On a pure tensor word, the graded Taylor summand splices the value of {lean}`F` on the collapsed
+block into the tuple whose first {lean}`p` letters carry the Koszul twist. -/
 private theorem ReducedTensorWords.gradedCoderivSummand_tprod (G : InternalGrading R M ℤ)
     (F : ReducedTensorWords R M →ₗ[R] M) (q : ℤ) {n p d : ℕ}
     (x : Fin n → M) :
@@ -140,13 +153,14 @@ private theorem ReducedTensorWords.gradedCoderivSummand_tprod (G : InternalGradi
   simp only [twistedTuple_apply, Nat.zero_le, true_and]
   by_cases hj' : j < p <;> simp [hj']
 
-/-- The graded Taylor expansion of a map `F` from words to single letters, at twist parameter `q`:
-on a tensor word it collapses each block to the letter that `F` produces from it, composed with the
-twist of the letters preceding the block.
+/-- The graded Taylor expansion of a map {lean}`F` from words to single letters, at twist parameter
+{lean}`q`: on a tensor word it collapses each block to the letter that {lean}`F` produces from it,
+composed with the twist of the letters preceding the block.
 
-If the inputs are homogeneous of degrees `𝒟 i`, the collapse at position `p` thus carries the
-Koszul sign `(-1)^(q * (𝒟 0 + ⋯ + 𝒟 (p - 1)))`, because the Koszul twist scales each of those
-letters by its own sign factor; see `gradedCoderiv_of_tprod_of_homogeneous`. -/
+If the inputs are homogeneous of degrees $`\mathcal{D} i`, the collapse at position $`p` thus
+carries the Koszul sign $`(-1)^{q \cdot (\mathcal{D}(0) + \cdots + \mathcal{D}(p - 1))}`, because
+the Koszul twist scales each of those letters by its own sign factor; see
+{forward}`gradedCoderiv_of_tprod_of_homogeneous`. -/
 noncomputable def ReducedTensorWords.gradedCoderiv (G : InternalGrading R M ℤ)
     (F : ReducedTensorWords R M →ₗ[R] M) (q : ℤ) :
     ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M :=
@@ -229,9 +243,10 @@ theorem ReducedTensorWords.splice_twistedTuple_smul (G : InternalGrading R M ℤ
     simpa [deg] using hprod
   · rw [splice_eq_zero R _ e (by tauto), splice_eq_zero R x e (by tauto), smul_zero]
 
-/-- Evaluation of the graded Taylor expansion on a pure tensor of homogeneous letters: each
-summand is the corresponding untwisted splice, scaled by the Koszul sign
-`(-1)^(q * (𝒟 0 + ⋯ + 𝒟 (p - 1)))` of the letters preceding the collapsed block. -/
+/-- Evaluation of the graded Taylor expansion on a pure tensor of homogeneous letters: each summand
+is the corresponding untwisted splice, scaled by the Koszul sign
+$`(-1)^{q \cdot (\mathcal{D}(0) + \cdots + \mathcal{D}(p - 1))}` of the letters preceding the
+collapsed block. -/
 theorem ReducedTensorWords.gradedCoderiv_of_tprod_of_homogeneous (G : InternalGrading R M ℤ)
     (F : ReducedTensorWords R M →ₗ[R] M) (q : ℤ) {n : ℕ} (hn : 0 < n) (x : Fin n → M)
     (𝒟 : Fin n → ℤ) (hx : ∀ i, x i ∈ G.piece (𝒟 i)) :
@@ -243,9 +258,10 @@ theorem ReducedTensorWords.gradedCoderiv_of_tprod_of_homogeneous (G : InternalGr
   refine Finset.sum_congr rfl fun p _ ↦ Finset.sum_congr rfl fun d _ ↦
     splice_twistedTuple_smul G q x 𝒟 hx p d _
 
-/-- Evaluation of the graded Taylor expansion on the first `n` letters of a natural-indexed family
-of homogeneous letters: each summand is the corresponding untwisted splice, scaled by the Koszul
-sign `(-1)^(q * (𝒟 0 + ⋯ + 𝒟 (p - 1)))` of the letters preceding the collapsed block. -/
+/-- Evaluation of the graded Taylor expansion on the first {lean}`n` letters of a natural-indexed
+family of homogeneous letters: each summand is the corresponding untwisted splice, scaled by the
+Koszul sign $`(-1)^{q \cdot (\mathcal{D}(0) + \cdots + \mathcal{D}(p - 1))}` of the letters
+preceding the collapsed block. -/
 theorem ReducedTensorWords.gradedCoderiv_of_tprod_of_homogeneous_nat (G : InternalGrading R M ℤ)
     (F : ReducedTensorWords R M →ₗ[R] M) (q : ℤ) {n : ℕ} (hn : 0 < n) (x : ℕ → M) (𝒟 : ℕ → ℤ)
     (hx : ∀ i < n, x i ∈ G.piece (𝒟 i)) :
@@ -259,8 +275,8 @@ theorem ReducedTensorWords.gradedCoderiv_of_tprod_of_homogeneous_nat (G : Intern
     Finset.sum_congr rfl fun j hj ↦ dite_eq_left (by rw [Finset.mem_range] at hp hj; omega)]
 
 /-- Evaluation of the graded Taylor expansion of a map acting on single letters only: it applies
-`f` to one letter at a time and twists the letters preceding it.  On homogeneous letters the twist
-is the Koszul sign of moving an operation of degree `q` past those letters. -/
+{lean}`f` to one letter at a time and twists the letters preceding it. On homogeneous letters the
+twist is the Koszul sign of moving an operation of degree {lean}`q` past those letters. -/
 theorem ReducedTensorWords.gradedCoderiv_comp_letter_of_tprod (G : InternalGrading R M ℤ)
     (f : M →ₗ[R] M) (q : ℤ) {n : ℕ} (hn : 0 < n) (x : Fin n → M) :
     gradedCoderiv G (f ∘ₗ letter R M) q (of R M ⟨n, hn⟩ (PiTensorProduct.tprod R x)) =
@@ -307,7 +323,7 @@ private theorem ReducedTensorWords.gradedCoderivSummand_tprod_of_eq (G : Interna
       LinearMap.zero_apply, splice_eq_zero_of_not_fits R _ _ (by tauto)]
 
 /-- Evaluation of the graded Taylor expansion on a block of a pure tensor word: the same sums as
-for the ungraded `coderiv_subword`, with each spliced tuple twisted before the block that
+for the ungraded {name}`coderiv_subword`, with each spliced tuple twisted before the block that
 collapses.  The two ranges may be taken as large as convenient, since a summand whose collapsed
 block does not fit vanishes. -/
 theorem ReducedTensorWords.gradedCoderiv_subword (G : InternalGrading R M ℤ)
@@ -338,16 +354,16 @@ theorem ReducedTensorWords.gradedCoderiv_subword (G : InternalGrading R M ℤ)
 
 /-! ### The grading by total letter degree -/
 
-/-- The words of total degree `D`: the span of the pure tensor words whose letters lie in
-homogeneous pieces the degrees of which add up to `D`. -/
+/-- The words of total degree {lean}`D`: the span of the pure tensor words whose letters lie in
+homogeneous pieces the degrees of which add up to {lean}`D`. -/
 noncomputable def ReducedTensorWords.gradedPiece (G : InternalGrading R M ℤ) (D : ℤ) :
     Submodule R (ReducedTensorWords R M) :=
   Submodule.span R {z | ∃ (n : ℕ) (_hn : 0 < n) (𝒟 : Fin n → ℤ) (x : Fin n → M),
     (∀ i, x i ∈ G.piece (𝒟 i)) ∧ (∑ i, 𝒟 i) = D ∧
       z = of R M ⟨n, _hn⟩ (PiTensorProduct.tprod R x)}
 
-/-- Induction on membership in `gradedPiece`: a consumer may apply this in place of
-`Submodule.span_induction`, whose span is sealed behind the definition. -/
+/-- Induction on membership in {name}`gradedPiece`: a consumer may apply this in place of
+{name}`Submodule.span_induction`, whose span is sealed behind the definition. -/
 theorem ReducedTensorWords.gradedPiece_induction {G : InternalGrading R M ℤ} {D : ℤ}
     {motive : ReducedTensorWords R M → Prop} {z : ReducedTensorWords R M}
     (hz : z ∈ gradedPiece G D)
@@ -371,8 +387,8 @@ theorem ReducedTensorWords.gradedPiece_induction {G : InternalGrading R M ℤ} {
   | add u v hu hv ihu ihv => exact add u v hu hv ihu ihv
   | smul a u hu ih => exact smul a u hu ih
 
-/-- A pure tensor word of homogeneous letters of degrees `𝒟 i` lies in the graded piece of total
-degree `∑ i, 𝒟 i`. -/
+/-- A pure tensor word of homogeneous letters of degrees $`\mathcal{D} i` lies in the graded piece
+of total degree {lean}`∑ i, 𝒟 i`. -/
 theorem ReducedTensorWords.mem_gradedPiece_of_tprod (G : InternalGrading R M ℤ) {n : ℕ} (hn : 0 < n)
     (x : Fin n → M) (𝒟 : Fin n → ℤ) (h𝒟 : ∀ i, x i ∈ G.piece (𝒟 i)) :
     of R M ⟨n, hn⟩ (PiTensorProduct.tprod R x) ∈ gradedPiece G (∑ i, 𝒟 i) :=
@@ -385,8 +401,8 @@ theorem ReducedTensorWords.ofLetter_mem_gradedPiece (G : InternalGrading R M ℤ
   rwa [of_tprod_eq_subword R Nat.one_pos, subword_one R M _ Nat.one_pos,
     Fin.sum_univ_one] at h
 
-/-- Prepending a letter of degree `p` to a word of total degree `D` gives a word of total degree
-`p + D`. -/
+/-- Prepending a letter of degree {lean}`p` to a word of total degree {lean}`D` gives a word of
+total degree $`p + D`. -/
 theorem ReducedTensorWords.prepend_mem_gradedPiece {N : Type uN} [AddCommMonoid N] [Module R N]
     {H : InternalGrading R N ℤ} {p D : ℤ} {a : N} (ha : a ∈ H.piece p)
     {w : ReducedTensorWords R N} (hw : w ∈ gradedPiece H D) :
@@ -444,9 +460,9 @@ theorem ReducedTensorWords.isHomogeneous_letter (G : InternalGrading R M ℤ) :
     rw [map_smul]
     exact Submodule.smul_mem _ _ hu
 
-/-- Applying a degree-zero homogeneous map to every letter preserves the total degree of a word:
-the letterwise extension `ReducedTensorWords.map f` is homogeneous of degree zero for the total
-degree gradings. -/
+/-- Applying a degree-zero homogeneous map to every letter preserves the total degree of a word: the
+letterwise extension {lean}`ReducedTensorWords.map (R := R) f` is homogeneous of degree zero for the
+total degree gradings. -/
 theorem ReducedTensorWords.isHomogeneous_map {N : Type uN} [AddCommMonoid N] [Module R N]
     (G : InternalGrading R M ℤ) (H : InternalGrading R N ℤ) {f : M →ₗ[R] N}
     (hf : LinearMap.IsHomogeneous f G.piece H.piece 0) :
@@ -561,8 +577,8 @@ theorem ReducedTensorWords.iSup_gradedPiece_eq_top (G : InternalGrading R M ℤ)
       rw [map_add]
       exact Submodule.add_mem _ hx hy
 
-/-- On the total-degree-`D` piece of reduced tensor words, applying the Koszul twist to every
-letter is scalar multiplication by `(-1)^(q * D)`. -/
+/-- On the total-degree-{lean}`D` piece of reduced tensor words, applying the Koszul twist to every
+letter is scalar multiplication by $`(-1)^{q \cdot D}`. -/
 theorem ReducedTensorWords.map_koszulTwist_apply_of_mem (G : InternalGrading R M ℤ) {D : ℤ}
     {z : ReducedTensorWords R M} (hz : z ∈ gradedPiece G D) (q : ℤ) :
     ReducedTensorWords.map (R := R) (G.koszulTwist q) z =
@@ -618,9 +634,10 @@ theorem _root_.LinearMap.IsHomogeneous.map_koszulTwist_comp
   · intro x y hx hy
     simp only [map_add, hx, hy, smul_add]
 
-/-- If `F` raises total degrees by `r`, so does its graded Taylor expansion, independently of
-the twist parameter `q`: for every `D`, the map `gradedCoderiv G F q` sends `gradedPiece G D`
-into `gradedPiece G (D + r)`. The twist preserves each homogeneous piece. -/
+/-- If {lean}`F` raises total degrees by {lean}`r`, so does its graded Taylor expansion,
+independently of the twist parameter {lean}`q`: for every $`D`, the map {lean}`gradedCoderiv G F q`
+sends $`\operatorname{gradedPiece}(G, D)` into $`\operatorname{gradedPiece}(G, D + r)`. The twist
+preserves each homogeneous piece. -/
 theorem ReducedTensorWords.isHomogeneous_gradedCoderiv (G : InternalGrading R M ℤ)
     (F : ReducedTensorWords R M →ₗ[R] M) (q r : ℤ)
     (hF : LinearMap.IsHomogeneous F (gradedPiece G) (fun e => G.piece e) r) :
@@ -680,21 +697,23 @@ open ReducedTensorWords
 
 variable {R : Type uR} {M : Type uM} [CommRing R] [AddCommMonoid M] [Module R M]
 
-/-- A *graded coderivation* of twist parameter `q` of the reduced tensor coalgebra: an
-endomorphism `b` satisfying the co-Leibniz rule with the Koszul sign of the left cut half,
+/-- A _graded coderivation_ of twist parameter {lean}`q` of the reduced tensor coalgebra: an
+endomorphism {lean}`b` satisfying the co-Leibniz rule with the Koszul sign of the left cut half,
 
-`Δ ∘ b = (b ⊗ 1) ∘ Δ + (1 ⊗ b) ∘ (τ ⊗ 1) ∘ Δ`,
+$`\Delta \circ b = (b \otimes 1) \circ \Delta + (1 \otimes b) \circ (\tau \otimes 1) \circ \Delta`,
 
-in which `τ = ReducedTensorWords.map (InternalGrading.koszulTwist G q)` is the letterwise
-extension of the Koszul twist and acts on the left half of every cut.  This is only the twisted
-co-Leibniz condition, not a homogeneity requirement on `b`; it depends only on the parity of `q`.
-On a word `z` of homogeneous letters, summing over cuts `w₁ ⊗ w₂` of `z`,
+in which $`\tau` =
+{forward_lean (ns := TauCeti)}`ReducedTensorWords.map (InternalGrading.koszulTwist G q)` is the
+letterwise extension of the Koszul twist and acts on the left half of every cut. This is only the
+twisted co-Leibniz condition, not a homogeneity requirement on {lean}`b`; it depends only on the
+parity of {lean}`q`. On a word $`z` of homogeneous letters, summing over cuts $`w_1 \otimes w_2` of
+$`z`,
 
-`Δ (b z) = ∑ (b w₁ ⊗ w₂ + (-1)^(q * |w₁|) • (w₁ ⊗ b w₂))`,
+$`\Delta(b(z)) = \sum \left(b(w_1) \otimes w_2 + (-1)^{q \cdot |w_1|} \cdot (w_1 \otimes b(w_2))\right)`,
 
-the classical signed co-Leibniz rule.  For `q = 0` the twist is the identity and this is plain
-`IsCoderivation`. Homogeneity of degree `r` is recorded by
-`IsGradedCoderivation.isHomogeneous`. -/
+the classical signed co-Leibniz rule.  For $`q = 0` the twist is the identity and this is plain
+{name}`IsCoderivation`. Homogeneity of degree $`r` is recorded by
+{forward}`IsGradedCoderivation.isHomogeneous`. -/
 def ReducedTensorWords.IsGradedCoderivation (G : InternalGrading R M ℤ) (q : ℤ)
     (b : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M) : Prop :=
   deconcatenation R M ∘ₗ b =
@@ -719,8 +738,9 @@ theorem ReducedTensorWords.IsGradedCoderivation.deconcatenation_apply {q : ℤ}
   have h := congrArg (fun f : _ →ₗ[_] _ => f z) hb
   simpa only [LinearMap.coe_comp, Function.comp_apply, LinearMap.add_apply] using h
 
-/-- The co-Leibniz identity of a graded coderivation, as a reusable `Iff`: this exposes the body
-of the predicate to consumers in other modules, for which the definition's body is not exposed. -/
+/-- The co-Leibniz identity of a graded coderivation, as a reusable {name}`Iff`: this exposes the
+body of the predicate to consumers in other modules, for which the definition's body is not exposed.
+-/
 theorem ReducedTensorWords.isGradedCoderivation_iff {q : ℤ}
     {b : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M} :
     IsGradedCoderivation G q b ↔
@@ -746,10 +766,10 @@ private theorem map_twist_subword (G : InternalGrading R M ℤ) (q : ℤ) {n : �
     simp only [twistedTuple_apply, Fin.val_cast]
     rw [ite_eq_left (show a ≤ a + j.val ∧ a + j.val < a + b from by omega)]
 
-/-- A `q`-twisted graded coderivation of the reduced tensor coalgebra is determined by its letter
-component, that is by its composite with the projection onto single letters: two such coderivations
-whose letter components agree are equal.  This is the signed analogue of
-`TauCeti.ReducedTensorWords.IsCoderivation.eq_of_letter_comp_eq`. -/
+/-- A {lean}`q`-twisted graded coderivation of the reduced tensor coalgebra is determined by its
+letter component, that is by its composite with the projection onto single letters: two such
+coderivations whose letter components agree are equal. This is the signed analogue of
+{name}`TauCeti.ReducedTensorWords.IsCoderivation.eq_of_letter_comp_eq`. -/
 theorem ReducedTensorWords.IsGradedCoderivation.eq_of_letter_comp_eq {q : ℤ}
     {b₁ b₂ : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M}
     (h₁ : IsGradedCoderivation G q b₁) (h₂ : IsGradedCoderivation G q b₂)
@@ -759,8 +779,9 @@ theorem ReducedTensorWords.IsGradedCoderivation.eq_of_letter_comp_eq {q : ℤ}
 end Predicate
 
 
-/-- The words `twistedTuple G q x 0 m` and `twistedTuple G q x 0 c` agree on their first `c`
-letters whenever `c ≤ m ≤ n`, since twisting only affects positions below the twist length. -/
+/-- The words {lean}`twistedTuple G q x 0 m` and {lean}`twistedTuple G q x 0 c` agree on their first
+{lean}`c` letters whenever $`c \le m \le n`, since twisting only affects positions below the twist
+length. -/
 private theorem subword_twistedTuple_congr (G : InternalGrading R M ℤ) (q : ℤ) {n : ℕ}
     (x : Fin n → M) {m c : ℕ} (hcm : c ≤ m) (hm : m ≤ n) :
     subword R (twistedTuple G q x 0 m) 0 c = subword R (twistedTuple G q x 0 c) 0 c := by
@@ -769,8 +790,9 @@ private theorem subword_twistedTuple_congr (G : InternalGrading R M ℤ) (q : �
   simp only [twistedTuple_apply, Nat.zero_le, true_and, Nat.zero_add]
   rw [ite_eq_left (show j < m from by omega), ite_eq_left hj]
 
-/-- The tuples `twistedTuple G q x 0 (c + p)` and `twistedTuple G q x c p` agree on every letter
-from position `c` onward, so splices acting on the letters at and after position `c` coincide. -/
+/-- The tuples {lean}`twistedTuple G q x 0 (c + p)` and {lean}`twistedTuple G q x c p` agree on
+every letter from position {lean}`c` onward, so splices acting on the letters at and after position
+{lean}`c` coincide. -/
 private theorem splice_twistedTuple_congr (G : InternalGrading R M ℤ) (q : ℤ) {n : ℕ}
     (x : Fin n → M) {b c p d : ℕ} (hab : c + b ≤ n) (e : M) :
     splice R (twistedTuple G q x 0 (c + p)) c b p d e =
@@ -899,10 +921,11 @@ private theorem sum_subword_twistedTuple_tmul_splice_eq (G : InternalGrading R M
   rw [hcp] at hr
   rw [← hbF, hl, hr]
 
-/-- The graded Taylor expansion of any linear map `F` from tensor words to letters is a
-`q`-twisted coderivation: the signed analogue of `isCoderivation_coderiv`.  The twist of the
-letters preceding each collapsed block produces exactly the Koszul sign `(-1)^(q * |left half|)`
-of the co-Leibniz rule, so the identity holds for an arbitrary `F`, homogeneous or not. -/
+/-- The graded Taylor expansion of any linear map {lean}`F` from tensor words to letters is a
+{lean}`q`-twisted coderivation: the signed analogue of {name}`isCoderivation_coderiv`. The twist of
+the letters preceding each collapsed block produces exactly the Koszul sign
+$`(-1)^{q \cdot |\text{left half}|}` of the co-Leibniz rule, so the identity holds for an arbitrary
+{lean}`F`, homogeneous or not. -/
 @[simp]
 theorem ReducedTensorWords.isGradedCoderivation_gradedCoderiv (G : InternalGrading R M ℤ)
     (F : ReducedTensorWords R M →ₗ[R] M) (q : ℤ) :
@@ -948,8 +971,8 @@ theorem ReducedTensorWords.letter_comp_gradedCoderiv (G : InternalGrading R M �
     · exact letter_splice_self R (twistedTuple G q x 0 0)
         (F (subword R x 0 n)) hn (by omega)
 
-/-- The arity-`n` component of a graded Taylor expansion is the restriction of its defining
-Taylor map to words of length `n`. -/
+/-- The arity-{lean}`n` component of a graded Taylor expansion is the restriction of its defining
+Taylor map to words of length {lean}`n`. -/
 @[simp]
 theorem ReducedTensorWords.taylorComponent_gradedCoderiv (G : InternalGrading R M ℤ)
     (F : ReducedTensorWords R M →ₗ[R] M) (q : ℤ) (n : {n : ℕ // 0 < n}) :
@@ -959,9 +982,9 @@ theorem ReducedTensorWords.taylorComponent_gradedCoderiv (G : InternalGrading R 
   simp only [LinearMap.taylorComponent_apply, LinearMap.comp_apply]
   rw [← LinearMap.comp_apply (letter R M), letter_comp_gradedCoderiv]
 
-/-- A graded coderivation whose letter component raises degrees by `r` raises degrees by `r`:
-being determined by its letter component, it inherits homogeneity from it. The twist parameter
-`q` of the co-Leibniz identity is independent of this shift. -/
+/-- A graded coderivation whose letter component raises degrees by {lean}`r` raises degrees by
+{lean}`r`: being determined by its letter component, it inherits homogeneity from it. The twist
+parameter {lean}`q` of the co-Leibniz identity is independent of this shift. -/
 theorem ReducedTensorWords.IsGradedCoderivation.isHomogeneous {G : InternalGrading R M ℤ}
     {q r : ℤ} {b : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M}
     (hb : IsGradedCoderivation G q b)
@@ -976,8 +999,8 @@ end Letter
 /-! ### Squares of anticommuting graded coderivations -/
 
 /-- The square of a graded coderivation anticommuting with the letterwise Koszul twist is an
-ordinary coderivation.  The anticommutation relation expresses oddness when `q` is odd.  For even
-`q`, the twist is the identity and the hypothesis instead reduces to `b + b = 0`. -/
+ordinary coderivation. The anticommutation relation expresses oddness when {lean}`q` is odd. For
+even {lean}`q`, the twist is the identity and the hypothesis instead reduces to $`b + b = 0`. -/
 theorem ReducedTensorWords.IsGradedCoderivation.isCoderivation_comp_self
     {G : InternalGrading R M ℤ} {q : ℤ}
     {b : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M}
@@ -1004,7 +1027,7 @@ theorem ReducedTensorWords.IsGradedCoderivation.isCoderivation_comp_self
 
 /-! ### Twist parameter zero -/
 
-/-- A `0`-twisted graded coderivation is a coderivation: the twist of parameter zero is the
+/-- A $`0`-twisted graded coderivation is a coderivation: the twist of parameter zero is the
 identity, so the Koszul sign drops out of the co-Leibniz rule. -/
 theorem ReducedTensorWords.IsGradedCoderivation.isCoderivation {G : InternalGrading R M ℤ}
     {b : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M}
@@ -1026,7 +1049,7 @@ theorem ReducedTensorWords.IsCoderivation.isGradedCoderivation_two_mul (G : Inte
   rw [hb, InternalGrading.koszulTwist_two_mul, ReducedTensorWords.map_id, LinearMap.rTensor_id,
     LinearMap.comp_id, ← LinearMap.add_comp]
 
-/-- A coderivation is a `0`-twisted graded coderivation. -/
+/-- A coderivation is a $`0`-twisted graded coderivation. -/
 theorem ReducedTensorWords.IsCoderivation.isGradedCoderivation (G : InternalGrading R M ℤ)
     {b : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M}
     (hb : IsCoderivation R b) : IsGradedCoderivation G 0 b := by
@@ -1046,11 +1069,11 @@ theorem ReducedTensorWords.gradedCoderiv_zero (G : InternalGrading R M ℤ)
 
 /-! ### The submodule of graded coderivations -/
 
-/-- The `q`-twisted coderivations of the reduced tensor coalgebra form an `R`-submodule of its
-endomorphisms: both sides of the twisted co-Leibniz identity depend linearly on the
-endomorphism `b`. Membership is the co-Leibniz condition only; it does not include homogeneity,
-and it depends only on the parity of `q`. See `isHomogeneous_gradedCoderiv` and
-`IsGradedCoderivation.isHomogeneous` for the degree statement. -/
+/-- The {lean}`q`-twisted coderivations of the reduced tensor coalgebra form an {lean}`R`-submodule
+of its endomorphisms: both sides of the twisted co-Leibniz identity depend linearly on the
+endomorphism $`b`. Membership is the co-Leibniz condition only; it does not include homogeneity, and
+it depends only on the parity of {lean}`q`. See {name}`isHomogeneous_gradedCoderiv` and
+{name}`IsGradedCoderivation.isHomogeneous` for the degree statement. -/
 noncomputable def ReducedTensorWords.gradedCoderivations (G : InternalGrading R M ℤ) (q : ℤ) :
     Submodule R (ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M) where
   carrier := {b | IsGradedCoderivation G q b}
@@ -1078,18 +1101,19 @@ noncomputable def ReducedTensorWords.gradedCoderivations (G : InternalGrading R 
       LinearMap.rTensor_smul, LinearMap.lTensor_smul, LinearMap.smul_apply]
     rw [map_smul, hx.deconcatenation_apply, smul_add]
 
-/-- Membership in `gradedCoderivations` is, by definition, being a graded coderivation. -/
+/-- Membership in {name}`gradedCoderivations` is, by definition, being a graded coderivation. -/
 @[simp]
 theorem ReducedTensorWords.mem_gradedCoderivations (G : InternalGrading R M ℤ) {q : ℤ}
     {b : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M} :
     b ∈ gradedCoderivations G q ↔ IsGradedCoderivation G q b :=
   Iff.rfl
 
-/-- The graded coderivation/Taylor correspondence: a `q`-twisted coderivation (the co-Leibniz
-condition, not a homogeneity hypothesis) is determined by its letter component, and every linear
-map from tensor words to letters is the letter component of exactly one such coderivation, namely
-its graded Taylor expansion `gradedCoderiv G F q`. The carrier depends only on the parity of `q`.
-This is the signed analogue of `ReducedTensorWords.coderivEquivTaylor`. -/
+/-- The graded coderivation/Taylor correspondence: a {lean}`q`-twisted coderivation (the co-Leibniz
+condition, not a homogeneity hypothesis) is determined by its letter component, and every linear map
+from tensor words to letters is the letter component of exactly one such coderivation, namely its
+graded Taylor expansion {name}`TauCeti.ReducedTensorWords.gradedCoderiv` of $`G`, $`F` and $`q`. The
+carrier depends only on the parity of {lean}`q`. This is the signed analogue of
+{name}`ReducedTensorWords.coderivEquivTaylor`. -/
 noncomputable def ReducedTensorWords.gradedCoderivEquivTaylor (G : InternalGrading R M ℤ) (q : ℤ) :
     gradedCoderivations G q ≃ₗ[R] (ReducedTensorWords R M →ₗ[R] M) where
   toFun b := letter R M ∘ₗ (b : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M)
@@ -1134,7 +1158,7 @@ theorem ReducedTensorWords.gradedCoderiv_add (G : InternalGrading R M ℤ)
     gradedCoderiv G (F₁ + F₂) q = gradedCoderiv G F₁ q + gradedCoderiv G F₂ q :=
   congrArg Subtype.val (map_add (gradedCoderivEquivTaylor G q).symm F₁ F₂)
 
-/-- The graded Taylor expansion is `R`-linear in the Taylor map. -/
+/-- The graded Taylor expansion is {lean}`R`-linear in the Taylor map. -/
 @[simp]
 theorem ReducedTensorWords.gradedCoderiv_smul (G : InternalGrading R M ℤ) (c : R)
     (F : ReducedTensorWords R M →ₗ[R] M) (q : ℤ) :
@@ -1165,7 +1189,7 @@ variable {R : Type uR} {M : Type uM} [CommRing R] [AddCommGroup M] [Module R M]
   {G : InternalGrading R M ℤ}
 
 /-- The co-Leibniz identity of a graded coderivation, with both terms written through
-`TensorProduct.map`. -/
+{name}`TensorProduct.map`. -/
 theorem ReducedTensorWords.IsGradedCoderivation.deconcatenation_comp_eq {q : ℤ}
     {b : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M}
     (hb : IsGradedCoderivation G q b) :
@@ -1195,9 +1219,10 @@ private theorem ReducedTensorWords.IsGradedCoderivation.deconcatenation_comp_com
     LinearMap.comp_id]
   abel
 
-/-- **The graded commutator of graded coderivations is a graded coderivation.**  If `b₁` and `b₂`
-are graded coderivations of twist parameters `p` and `q`, homogeneous of the degrees `p` and `q`,
-then `b₁ ∘ b₂ - (-1)^(p * q) • b₂ ∘ b₁` is a graded coderivation of twist parameter `p + q`. -/
+/-- *The graded commutator of graded coderivations is a graded coderivation.* If {lean}`b₁` and
+{lean}`b₂` are graded coderivations of twist parameters {lean}`p` and {lean}`q`, homogeneous of the
+degrees {lean}`p` and {lean}`q`, then $`b_1 \circ b_2 - (-1)^{p \cdot q} \cdot b_2 \circ b_1` is a
+graded coderivation of twist parameter $`p + q`. -/
 theorem ReducedTensorWords.IsGradedCoderivation.comp_sub_smul_comp {p q : ℤ}
     {b₁ b₂ : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M}
     (hb₁ : IsGradedCoderivation G p b₁)

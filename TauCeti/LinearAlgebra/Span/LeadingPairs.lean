@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Leading coefficient pairs of two flags
 
@@ -17,8 +19,14 @@ consecutive steps, those linear forms kill every term in a shifted relation exce
 leading terms. This permits lifting coefficient pairs without choosing bases for the flag
 intersections.
 
-The dual test and shift are the algebraic steps in `pairOccursInColumnsAt_of_forall_mul_vecMul_eq`
-and `pairOccursAt_succ` in lsernau/grh-lean, `New/Spanning/Unfolding/Climbing.lean` at `72fead1`.
+The dual test and shift are the algebraic steps in
+[pairOccursInColumnsAt\_of\_forall\_mul\_vecMul\_eq][Climbing-696]
+and the source's successor lemma for pair occurrence in lsernau/grh-lean,
+[New/Spanning/Unfolding/Climbing.lean][Climbing] at commit
+[72fead1](https://github.com/lsernau/grh-lean/commit/72fead1).
+
+[Climbing-696]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Climbing.lean#L696
+[Climbing]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Climbing.lean
 -/
 
 public section
@@ -33,14 +41,15 @@ section Semiring
 
 variable [Semiring K] [AddCommMonoid V] [Module K V]
 
-/-- The two initial segments of `v` and `w` through `j` have a common vector with coefficients
-`a` and `b` at `j`, respectively. The earlier coefficients are unrestricted. -/
+/-- The two initial segments of {lean}`v` and {lean}`w` through {lean}`j` have a common vector with
+coefficients {lean}`a` and {lean}`b` at {lean}`j`, respectively. The earlier coefficients are
+unrestricted. -/
 def PairOccursInColumnsAt (v w : ι → V) (j : ι) (a b : K) : Prop :=
   ∃ x y : ι → K,
     (∑ i ∈ Iio j, x i • v i) + a • v j = (∑ i ∈ Iio j, y i • w i) + b • w j
 
 /-- A leading pair occurs exactly when the two leading terms can be completed to the same
-vector using coefficients at indices strictly below `j`. -/
+vector using coefficients at indices strictly below {lean}`j`. -/
 theorem pairOccursInColumnsAt_iff {v w : ι → V} {j : ι} {a b : K} :
     PairOccursInColumnsAt v w j a b ↔
       ∃ x y : ι → K,
@@ -144,10 +153,10 @@ theorem pairOccursInColumnsAt_iff_forall_dual_apply_eq {v w : ι → V} {j : ι}
 
 variable {n : ℕ} {v w : Fin (n + 1) → V} {a b : K}
 
-/-- A pair occurring at `j.castSucc` also occurs at `j.succ` if, for every common relation
-supported through `j.castSucc`, shifting it by one gives equal values under every linear form
-vanishing on both prefixes through `j.castSucc`. The shift drops the zero coefficient at the
-last index. -/
+/-- A pair occurring at {lean}`j.castSucc` also occurs at {lean}`j.succ` if, for every common
+relation supported through {lean}`j.castSucc`, shifting it by one gives equal values under every
+linear form vanishing on both prefixes through {lean}`j.castSucc`. The shift drops the zero
+coefficient at the last index. -/
 theorem PairOccursInColumnsAt.succ_of_forall_dual_apply_shift_eq {j : Fin n}
     (h : PairOccursInColumnsAt v w j.castSucc a b)
     (hshift : ∀ (x y : Fin (n + 1) → K), (∑ i, x i • v i) = (∑ i, y i • w i) →

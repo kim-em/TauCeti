@@ -7,25 +7,30 @@ module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vectors with finite-dimensional span of images
 
-For a family of linear maps `T : ι → M →ₗ[k] N` over a field, the vectors `x` whose images
-`T i x` span a finite-dimensional subspace form a submodule `TauCeti.finiteSpanRangeSubmodule T`.
-The `G`-finite vectors of a representation `ρ` (`Representation.gFiniteSubmodule`) are the case of
-the family `ρ`. For the family of right translations of continuous functions on a topological
-monoid, this submodule contains the representative functions
-(`TauCeti.finiteDimensional_span_range_comp_mulRight`).
+For a family $`T` of $`k`-linear maps $`T(i) : M \to N`, indexed by $`i \in \iota`, over a field
+$`k`, the vectors $`x` whose images $`T(i)(x)` span a finite-dimensional subspace form a submodule
+{forward}`TauCeti.finiteSpanRangeSubmodule` of $`T`. The $`G`-finite vectors of a representation
+$`\rho` ({name (scope := "TauCeti.RepresentationTheory.GFinite")}`Representation.gFiniteSubmodule`)
+are the case of the family $`\rho`. For the family of right translations of continuous functions on
+a topological monoid, this submodule contains the representative functions
+({name (scope := "TauCeti.RepresentationTheory.Continuous.Representative")}`TauCeti.finiteDimensional_span_range_comp_mulRight`).
 
 ## Main definitions
 
-* `TauCeti.finiteSpanRangeSubmodule T`: the submodule of vectors `x` whose images `T i x` span a
-  finite-dimensional subspace.
+* {forward}`TauCeti.finiteSpanRangeSubmodule` of $`T`: the submodule of vectors $`x` whose images
+  $`T(i)(x)` span a finite-dimensional subspace.
 
 ## Main statements
 
-* `TauCeti.mem_finiteSpanRangeSubmodule`: membership unfolds to finite-dimensionality of the span.
+* {forward}`TauCeti.mem_finiteSpanRangeSubmodule`: membership unfolds to finite-dimensionality of
+  the span.
 -/
 
 public section
@@ -34,8 +39,8 @@ namespace TauCeti
 
 variable {k ι M N : Type*} [Field k] [AddCommGroup M] [Module k M] [AddCommGroup N] [Module k N]
 
-/-- For a family of linear maps `T`, the vectors `x` whose images `T i x` span a finite-dimensional
-subspace form a submodule. -/
+/-- For a family of linear maps {lean}`T`, the vectors $`x` whose images $`T(i)(x)` span a
+finite-dimensional subspace form a submodule. -/
 def finiteSpanRangeSubmodule (T : ι → M →ₗ[k] N) : Submodule k M where
   carrier := {x | FiniteDimensional k (Submodule.span k (Set.range fun i => T i x))}
   zero_mem' := Submodule.finiteDimensional_of_le (S₂ := ⊥)
@@ -55,8 +60,8 @@ def finiteSpanRangeSubmodule (T : ι → M →ₗ[k] N) : Submodule k M where
     simp only [SetLike.mem_coe, map_smul]
     exact Submodule.smul_mem _ c (Submodule.subset_span ⟨i, rfl⟩)
 
-/-- Membership in `finiteSpanRangeSubmodule T`: the images `T i x` span a finite-dimensional
-subspace. -/
+/-- Membership in {lean}`finiteSpanRangeSubmodule T`: the images $`T(i)(x)` span a
+finite-dimensional subspace. -/
 @[simp]
 theorem mem_finiteSpanRangeSubmodule {T : ι → M →ₗ[k] N} {x : M} :
     x ∈ finiteSpanRangeSubmodule T ↔

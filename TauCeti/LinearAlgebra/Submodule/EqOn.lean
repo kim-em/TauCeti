@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise equality on generated submodules
 
 Additive monoid homomorphisms agree on a supremum of submodules exactly when they agree on
-every member of the family (`Submodule.eqOn_iSup_iff`). In particular, a spanning family
-determines such a map (`Submodule.hom_ext_of_iSup_eq_top`).
+every member of the family ({forward}`Submodule.eqOn_iSup_iff`). In particular, a spanning family
+determines such a map ({forward}`Submodule.hom_ext_of_iSup_eq_top`).
 
 For a single new generator it suffices to compare the maps at that generator and on the
 original submodule if both maps also respect scalar multiplication through the same function
-(`Submodule.eqOn_sup_span_singleton_iff`). This applies in particular to semilinear maps.
+({forward}`Submodule.eqOn_sup_span_singleton_iff`). This applies in particular to semilinear maps.
 -/
 
 public section
@@ -49,8 +52,8 @@ theorem hom_ext_of_iSup_eq_top (hA : ⨆ i, A i = ⊤) {f g : F}
 
 end Family
 
-/-- Two additive maps compatible with scalar multiplication through the same `σ` agree on
-`W ⊔ R ∙ x` if and only if they agree on `W` and at `x`. -/
+/-- Two additive maps compatible with scalar multiplication through the same {lean}`σ` agree on
+$`W \sqcup R \cdot x` if and only if they agree on {lean}`W` and at {lean}`x`. -/
 theorem eqOn_sup_span_singleton_iff {S : Type*} [Add N] [SMul S N] {σ : R → S}
     [AddHomClass F M N] [MulActionSemiHomClass F σ M N]
     [AddHomClass G M N] [MulActionSemiHomClass G σ M N]

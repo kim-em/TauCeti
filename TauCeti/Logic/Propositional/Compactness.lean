@@ -9,15 +9,18 @@ public import TauCeti.Logic.Propositional.Clause
 public import Mathlib.Topology.Constructions
 
 import Mathlib.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of propositional clause sets
 
-The assignments of an arbitrary variable type form the compact product space `V → Bool`.
-Satisfying a clause is a closed condition: it is a finite union of conditions on individual
-coordinates. Consequently a clause set has a model if every finite subset has a model.
-Mathlib's `Function.compactSpace` supplies product compactness, and
-`CompactSpace.iInter_nonempty` turns the finite intersection property of the closed clause
+The assignments of an arbitrary variable type form the compact product space
+{forward_lean}`V → Bool`. Satisfying a clause is a closed condition: it is a finite union of
+conditions on individual coordinates. Consequently a clause set has a model if every finite subset
+has a model. Mathlib's {name}`Function.compactSpace` supplies product compactness, and
+{name}`CompactSpace.iInter_nonempty` turns the finite intersection property of the closed clause
 conditions into a common satisfying assignment.
 
 The finite-witness forms for unsatisfiability and entailment allow arguments about arbitrary
@@ -26,11 +29,12 @@ be extended to infinite clause sets using a finite unsatisfiable subset.
 
 ## Main results
 
-* `TauCeti.Propositional.satisfiable_iff_forall_finset`: compactness for clause sets, without
-  any finiteness or decidable-equality assumption on the variable type.
-* `TauCeti.Propositional.not_satisfiable_iff_exists_finset`: an unsatisfiable clause set has
-  a finite unsatisfiable subset.
-* `TauCeti.Propositional.entails_iff_exists_finset`: entailment of a clause has finite premises.
+* {forward}`TauCeti.Propositional.satisfiable_iff_forall_finset`: compactness for clause sets,
+  without any finiteness or decidable-equality assumption on the variable type.
+* {forward}`TauCeti.Propositional.not_satisfiable_iff_exists_finset`: an unsatisfiable clause set
+  has a finite unsatisfiable subset.
+* {forward}`TauCeti.Propositional.entails_iff_exists_finset`: entailment of a clause has finite
+  premises.
 -/
 
 public section
@@ -60,7 +64,7 @@ theorem isClosed_setOfPred_models (S : Set (Clause V)) : IsClosed {τ : V → Bo
   rw [hset]
   exact isClosed_biInter fun C _ ↦ isClosed_setOfPred_satisfies C
 
-/-- **Propositional compactness**: a clause set is satisfiable if and only if every finite
+/-- *Propositional compactness*: a clause set is satisfiable if and only if every finite
 subset is satisfiable. This holds for every variable type, including the empty type. -/
 theorem satisfiable_iff_forall_finset :
     Satisfiable S ↔ ∀ F : CNF V, (F : Set (Clause V)) ⊆ S → Satisfiable (F : Set (Clause V)) := by

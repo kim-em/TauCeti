@@ -7,32 +7,39 @@ module
 
 public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Scalar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar-equivariant natural transformations of linear point functors
 
-The functor `S ↦ (M →ₗ[R] S)` on commutative `R`-algebras is the functor of points of
-`Spec (Sym_R M)`. A natural transformation from the points of `M` to the points of `N`
-that commutes with multiplication by elements of every test algebra comes from a unique
-linear map `N →ₗ[R] M`. Thus scalar equivariance already forces additivity. There is no
-reducedness or characteristic assumption on the base ring, and no freeness or finiteness
-assumption on the modules.
+The functor $`S \mapsto \operatorname{Hom}_R(M, S)` on commutative $`R`-algebras is the functor of
+points of $`\operatorname{Spec}(\operatorname{Sym}_R M)`. A natural transformation from the points
+of $`M` to the points of $`N` that commutes with multiplication by elements of every test algebra
+comes from a unique linear map from $`N` to $`M` over $`R`. Thus scalar equivariance already forces
+additivity. There is no reducedness or characteristic assumption on the base ring, and no freeness
+or finiteness assumption on the modules.
 
-It suffices to check one equality. Extend the universal point `ι : M → Sym_R M` to the
-point `p = C ∘ ι` with values in `(Sym_R M)[X]`. The condition `PreservesUniversalSMul` asks
-that the transformation send `X • p` to `X` times the image of `p` (`preservesUniversalSMul_iff`).
-By naturality this puts its value at `ι` in degree one. The criterion
-`SymmetricAlgebra.existsUnique_map_eq_iff` then recovers the unique linear map. Thus this single
-identity characterizes full scalar equivariance (`preservesUniversalSMul_iff_linearPoints_smul`).
+It suffices to check one equality. Extend the universal point
+$`\iota : M \to \operatorname{Sym}_R M` to the point $`p = C \circ \iota` with values in
+$`(\operatorname{Sym}_R M)[X]`. The condition
+{forward (full := TauCeti.SymmetricAlgebra.PreservesUniversalSMul)}`PreservesUniversalSMul` asks
+that the transformation send $`X \cdot p` to $`X` times the image of $`p`
+({forward (full := TauCeti.SymmetricAlgebra.preservesUniversalSMul_iff)}`preservesUniversalSMul_iff`).
+By naturality this puts its value at $`\iota` in degree one. The criterion
+{name}`SymmetricAlgebra.existsUnique_map_eq_iff` then recovers the unique linear map. Thus this
+single identity characterizes full scalar equivariance
+({forward (full := TauCeti.SymmetricAlgebra.preservesUniversalSMul_iff_linearPoints_smul)}`preservesUniversalSMul_iff_linearPoints_smul`).
 
-Testing only scalars in `R` can fail. For example, over `𝔽_p` the Frobenius `x ↦ x^p` on points
-of the affine line commutes with all base scalars but fails to commute with multiplication
-by `X` in `𝔽_p[X]`.
+Testing only scalars in $`R` can fail. For example, over $`\mathbb{F}_p` the Frobenius
+$`x \mapsto x^p` on points of the affine line commutes with all base scalars but fails to commute
+with multiplication by $`X` in $`\mathbb{F}_p[X]`.
 
 ## References
 
 * The Stacks Project, Tag 01M1 (vector bundles).
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique II*, §1.7.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique II_, §1.7.
 -/
 
 public section
@@ -50,8 +57,8 @@ universe u v
 variable (R : Type u) [CommRing R]
 variable (M : Type v) [AddCommMonoid M] [Module R M]
 
-/-- The functor of points of the affine linear spectrum of `M`: its points over a commutative
-`R`-algebra `S` are the `R`-linear maps `M → S`. -/
+/-- The functor of points of the affine linear spectrum of {lean}`M`: its points over a commutative
+{lean}`R`-algebra $`S` are the {lean}`R`-linear maps $`M \to S`. -/
 -- An abbreviation so that scalar actions on components use the usual linear-map instances.
 abbrev linearPoints : CommAlgCat.{max u v} R ⥤ Type (max u v) where
   obj S := M →ₗ[R] S
@@ -60,7 +67,8 @@ abbrev linearPoints : CommAlgCat.{max u v} R ⥤ Type (max u v) where
   map_comp h k :=
     ConcreteCategory.ext_apply fun g ↦ LinearMap.comp_assoc g h.hom.toLinearMap k.hom.toLinearMap
 
-/-- The points of a linear spectrum over `S` are linear functionals with values in `S`. -/
+/-- The points of a linear spectrum over {lean}`S` are linear functionals with values in {lean}`S`.
+-/
 @[simp]
 theorem linearPoints_obj (S : CommAlgCat.{max u v} R) :
     (linearPoints R M).obj S = (M →ₗ[R] S) := (rfl)
@@ -79,7 +87,8 @@ def linearPointsMap (f : N →ₗ[R] M) : linearPoints R M ⟶ linearPoints R N 
   naturality _ _ h :=
     ConcreteCategory.ext_apply fun g ↦ LinearMap.comp_assoc f g h.hom.toLinearMap
 
-/-- The transformation induced by `f` precomposes every test-algebra-valued functional with `f`. -/
+/-- The transformation induced by {lean}`f` precomposes every test-algebra-valued functional with
+{lean}`f`. -/
 @[simp]
 theorem linearPointsMap_app_apply (f : N →ₗ[R] M)
     (S : CommAlgCat.{max u v} R) (g : M →ₗ[R] S) :
@@ -109,7 +118,7 @@ theorem linearPointsMap_app_smul (f : N →ₗ[R] M)
 
 variable (τ : linearPoints R M ⟶ linearPoints R N)
 
-/-- The value of a transformation at the universal point `M → Sym_R M`. -/
+/-- The value of a transformation at the universal point $`M \to \operatorname{Sym}_R M`. -/
 def linearPointsUniversalValue : N →ₗ[R] SymmetricAlgebra R M :=
   τ.app (.of R (SymmetricAlgebra R M)) (ι R M)
 
@@ -156,8 +165,8 @@ section ScalarEquivariance
 
 open Polynomial
 
-/-- The transformation `τ` commutes with multiplication by `X` at the constant extension
-of the universal point to `(Sym_R M)[X]`. -/
+/-- The transformation {lean}`τ` commutes with multiplication by {name}`X` at the constant extension
+of the universal point to $`(\operatorname{Sym}_R M)[X]`. -/
 def PreservesUniversalSMul : Prop :=
   let A := SymmetricAlgebra R M
   let S := CommAlgCat.of R A[X]
@@ -165,7 +174,8 @@ def PreservesUniversalSMul : Prop :=
   let p := i.toLinearMap.comp (ι R M)
   τ.app S ((X : A[X]) • p) = (X : A[X]) • (τ.app S p : N →ₗ[R] A[X])
 
-/-- The universal scalar test is the equality at the point `C ∘ ι` over `(Sym_R M)[X]`. -/
+/-- The universal scalar test is the equality at the point $`C \circ \iota` over
+$`(\operatorname{Sym}_R M)[X]`. -/
 theorem preservesUniversalSMul_iff :
     PreservesUniversalSMul R τ ↔
       τ.app (.of R (SymmetricAlgebra R M)[X])
@@ -196,7 +206,7 @@ private theorem linearPointsUniversalValue_mem_homogeneousSubmodule (n : N) :
   simpa only [i, LinearMap.comp_apply, AlgHom.toLinearMap_apply, LinearMap.smul_apply,
     CAlgHom_apply, smul_eq_mul] using LinearMap.congr_fun hs.symm n
 
-/-- Commuting with multiplication by `X` at the constant extension of the universal point
+/-- Commuting with multiplication by {name}`X` at the constant extension of the universal point
 suffices for a transformation to be precomposition with a unique linear map. -/
 theorem existsUnique_linearMap_of_preservesUniversalSMul :
     ∃! f : N →ₗ[R] M, τ = linearPointsMap R f := by
@@ -220,7 +230,7 @@ theorem linearPoints_add_of_preservesUniversalSMul
 
 end ScalarEquivariance
 
-/-- Commuting with `X` at the constant extension of the universal point is equivalent to
+/-- Commuting with $`X` at the constant extension of the universal point is equivalent to
 commuting with every scalar at every point over every test algebra. -/
 theorem preservesUniversalSMul_iff_linearPoints_smul :
     PreservesUniversalSMul R τ ↔

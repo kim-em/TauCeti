@@ -10,6 +10,8 @@ public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.TensorProduc
 public import TauCeti.LinearAlgebra.TensorProduct.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Basis
 
+set_option doc.verso true
+
 /-!
 # Coefficients of the pure relation blocks
 
@@ -20,9 +22,9 @@ choosing a basis or assuming the coefficient algebra is finite.
 
 ## Source
 
-Adapted from the unpublished `DGAInfinity-11.1-remaining-milestones` formalisation
+Adapted from the unpublished DGAInfinity-11.1-remaining-milestones formalisation
 by The Tau Ceti contributors, stage 28 (final Git tree
-`6d0dc7a24351c35a40022ed385c50c9c9c1e0fd0`).
+6d0dc7a24351c35a40022ed385c50c9c9c1e0fd0).
 -/
 
 public section
@@ -46,7 +48,7 @@ variable [Ring A] [Algebra k A] [Semiring B] [Algebra k B]
   [IsScalarTower k A V] [IsScalarTower k Aᵐᵒᵖ V] [SMulCommClass A Aᵐᵒᵖ V]
   (R : Relations k A V)
 
-/-- The left block is the image of tensoring the inclusion of `R` with `B`. -/
+/-- The left block is the image of tensoring the inclusion of {lean}`R` with {lean}`B`. -/
 theorem mem_leftRelationBlock_iff_range (z : BalancedTensorProduct k A V V ⊗[k] B) :
     z ∈ leftRelationBlock (B := B) R ↔
       z ∈ LinearMap.range (((Subbimodule.toSubmodule R).restrictScalars k).subtype.rTensor B) := by
@@ -68,7 +70,7 @@ theorem mem_leftRelationBlock_iff_range (z : BalancedTensorProduct k A V V ⊗[k
         Subbimodule.smul_mem (leftRelationBlock (B := B) R) ((1 : A) ⊗ₜ[k] b)
           (tmul_one_mem_leftRelationBlock R hx)
 
-/-- The coefficients in the right factor of a left block tensor all belong to `R`,
+/-- The coefficients in the right factor of a left block tensor all belong to {lean}`R`,
 and under projectivity this characterises the block. -/
 theorem mem_leftRelationBlock_iff_tensorComponent [Module.Projective k B]
     (z : BalancedTensorProduct k A V V ⊗[k] B) :
@@ -88,7 +90,7 @@ variable [Semiring A] [Algebra k A] [Ring B] [Algebra k B]
   [IsScalarTower k B W] [IsScalarTower k Bᵐᵒᵖ W] [SMulCommClass B Bᵐᵒᵖ W]
   (P : Relations k B W)
 
-/-- The right block is the image of tensoring `A` with the inclusion of `P`. -/
+/-- The right block is the image of tensoring {lean}`A` with the inclusion of {lean}`P`. -/
 theorem mem_rightRelationBlock_iff_range (z : A ⊗[k] BalancedTensorProduct k B W W) :
     z ∈ rightRelationBlock (A := A) P ↔
       z ∈ LinearMap.range (((Subbimodule.toSubmodule P).restrictScalars k).subtype.lTensor A) := by
@@ -110,7 +112,7 @@ theorem mem_rightRelationBlock_iff_range (z : A ⊗[k] BalancedTensorProduct k B
         Subbimodule.smul_mem (rightRelationBlock (A := A) P) (a ⊗ₜ[k] (1 : B))
           (one_tmul_mem_rightRelationBlock P hx)
 
-/-- The coefficients in the left factor of a right block tensor all belong to `P`,
+/-- The coefficients in the left factor of a right block tensor all belong to {lean}`P`,
 and under projectivity this characterises the block. -/
 theorem mem_rightRelationBlock_iff_tensorComponent [Module.Projective k A]
     (z : A ⊗[k] BalancedTensorProduct k B W W) :

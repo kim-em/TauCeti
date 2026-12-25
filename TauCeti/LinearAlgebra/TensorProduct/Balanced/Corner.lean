@@ -9,17 +9,19 @@ public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Basic
 public import TauCeti.RingTheory.Idempotents.Corner.Basic
 public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
+set_option doc.verso true
+
 /-!
 # Balanced tensor products with an idempotent ideal
 
-For an idempotent `e` and an arbitrary element `f` of a possibly noncommutative
-`k`-algebra `A`, multiplication identifies `eA ⊗[A] Af` with the corner `eAf`.
-The right ideal `eA` is represented by `Ideal.span {op e}` in the opposite algebra.
-The inverse inserts `e` in the first factor. In particular the tensor product vanishes
-exactly when the corner vanishes.
+For an idempotent $`e` and an arbitrary element $`f` of a possibly noncommutative $`k`-algebra $`A`,
+multiplication identifies $`eA \otimes_{A} Af` with the corner $`eAf`. The right ideal $`eA` is
+represented by {name}`Ideal.span` of $`\{\operatorname{op}(e)\}` in the opposite algebra. The
+inverse inserts $`e` in the first factor. In particular the tensor product vanishes exactly when the
+corner vanishes.
 
 This calculation is the middle-factor identification in products of the bimodules
-`Ae ⊗[k] eA` used in complexes of projective bimodules.
+$`Ae \otimes_{k} eA` used in complexes of projective bimodules.
 
 See Assem--Simson--Skowroński, *Elements of the Representation Theory of
 Associative Algebras*, Vol. 1, Section I.4.
@@ -81,9 +83,9 @@ section Ring
 variable (k : Type*) [CommRing k] {A : Type*} [Ring A] [Algebra k A]
   {e f : A}
 
-/-- For an idempotent `e` and arbitrary `f`, multiplication identifies the balanced tensor
-product `eA ⊗[A] Af` with `eAf`. The first ideal is taken in the opposite algebra to represent
-its right action. -/
+/-- For an idempotent {lean}`e` and arbitrary {lean}`f`, multiplication identifies the balanced
+tensor product $`eA \otimes_{A} Af` with $`eAf`. The first ideal is taken in the opposite algebra to
+represent its right action. -/
 def spanSingletonBalancedTensorProductEquivCorner
     (he : IsIdempotentElem e) :
     BalancedTensorProduct k A (Ideal.span {op e} : Ideal Aᵐᵒᵖ)
@@ -116,7 +118,7 @@ def spanSingletonBalancedTensorProductEquivCorner
           (BalancedTensorProduct.balance k A (unop (m : Aᵐᵒᵖ))
             (spanSingletonGenerator (op e)) n).symm)
 
-/-- On pure tensors the corner identification is multiplication in `A`. -/
+/-- On pure tensors the corner identification is multiplication in {lean}`A`. -/
 @[simp]
 theorem coe_spanSingletonBalancedTensorProductEquivCorner_tmul
     (he : IsIdempotentElem e)
@@ -126,7 +128,7 @@ theorem coe_spanSingletonBalancedTensorProductEquivCorner_tmul
   simp only [spanSingletonBalancedTensorProductEquivCorner, LinearEquiv.coe_ofLinearMap,
     BalancedTensorProduct.lift_tmul, coe_spanSingletonPairing_apply]
 
-/-- The inverse corner identification inserts the right-ideal generator `e`. -/
+/-- The inverse corner identification inserts the right-ideal generator {lean}`e`. -/
 @[simp]
 theorem spanSingletonBalancedTensorProductEquivCorner_symm_apply
     (he : IsIdempotentElem e) (x : cornerSubmodule k e f) :
@@ -138,8 +140,8 @@ theorem spanSingletonBalancedTensorProductEquivCorner_symm_apply
   exact congrArg (BalancedTensorProduct.tmul k A (spanSingletonGenerator (op e)))
     (Subtype.ext (coe_cornerToSpanSingleton_apply k x))
 
-/-- For an idempotent `e` and arbitrary `f`, the tensor product `eA ⊗[A] Af` vanishes exactly
-when the corner `eAf` does. -/
+/-- For an idempotent {lean}`e` and arbitrary {lean}`f`, the tensor product $`eA \otimes_{A} Af`
+vanishes exactly when the corner $`eAf` does. -/
 theorem subsingleton_spanSingleton_balancedTensorProduct_iff_cornerSubmodule_eq_bot
     (he : IsIdempotentElem e) :
     Subsingleton (BalancedTensorProduct k A (Ideal.span {op e} : Ideal Aᵐᵒᵖ)

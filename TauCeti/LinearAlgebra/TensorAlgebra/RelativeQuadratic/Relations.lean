@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Basic
 
+set_option doc.verso true
+
 /-!
 # Left and right modules of quadratic relations
 
@@ -15,9 +17,9 @@ to either copy of the base ring to form one-sided quotients of the balanced tens
 
 ## Source
 
-Adapted from the unpublished `DGAInfinity-11.1-remaining-milestones` formalisation
-by The Tau Ceti contributors, stage 05 (`05-mixed-double-orthogonality.patch`,
-Git tree `7ccad13929f67629b4b46b1d4aab9584addd5a91`).
+Adapted from the unpublished DGAInfinity-11.1-remaining-milestones formalisation
+by The Tau Ceti contributors, stage 05 (05-mixed-double-orthogonality.patch,
+Git tree 7ccad13929f67629b4b46b1d4aab9584addd5a91).
 -/
 
 public section

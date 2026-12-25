@@ -7,47 +7,53 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.Cofree.Basic
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Prepend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concatenation of tensor words
 
-For a module `X`, `TauCeti.TensorWords.tmulConcat` sends `x : X` to the linear map
-`A ⊗ Tᶜ(A) → X ⊗ Tᶜ(A)`, `y ⊗ w ↦ x ⊗ y w`, where `y w` is the word `w` with the letter `y`
-prepended.  On cofree bar comodules `X ⊗ Tᶜ(A)` it is the map through which representable
-`A∞` modules are compared with the underlying complex of a module.
+For a module $`X`, {forward}`TauCeti.TensorWords.tmulConcat` sends $`x : X` to the linear map
+$`A \otimes T^c(A) \to X \otimes T^c(A)`, $`y \otimes w \mapsto x \otimes y w`, where $`y w` is the
+word $`w` with the letter $`y` prepended. On cofree bar comodules $`X \otimes T^c(A)` it is the map
+through which representable $`A_\infty` modules are compared with the underlying complex of a
+module.
 
-`TauCeti.TensorWords.concatLetter` concatenates two words around a letter,
-`w ⊗ x ⊗ v ↦ w x v`, using the multiplication of the tensor algebra.  It maps the cofree bar
-bicomodule `Tᶜ(A) ⊗ A ⊗ Tᶜ(A)` to the nonempty words, and it is the map through which the diagonal
-`A∞` bimodule of an `A∞` algebra is compared with its bar construction.  Its evaluations on blocks
-of one ambient tuple are recorded in the `subword` and `splice` vocabulary of the bar
-construction.
+{forward}`TauCeti.TensorWords.concatLetter` concatenates two words around a letter,
+$`w \otimes x \otimes v \mapsto w x v`, using the multiplication of the tensor algebra. It maps the
+cofree bar bicomodule $`T^c(A) \otimes A \otimes T^c(A)` to the nonempty words, and it is the map
+through which the diagonal $`A_\infty` bimodule of an $`A_\infty` algebra is compared with its bar
+construction. Its evaluations on blocks of one ambient tuple are recorded in the
+{forward_lean (ns := TauCeti.TensorWords)}`subword` and
+{name (full := TauCeti.ReducedTensorWords.splice)}`splice` vocabulary of the bar construction.
 
 ## Main definitions
 
-* `TauCeti.TensorWords.tmulConcat`: concatenation behind a fixed first factor.
-* `TauCeti.TensorWords.concatLetter`: concatenation of two words around a letter.
+* {forward}`TauCeti.TensorWords.tmulConcat`: concatenation behind a fixed first factor.
+* {forward}`TauCeti.TensorWords.concatLetter`: concatenation of two words around a letter.
 
 ## Main results
 
-* `TauCeti.TensorWords.cofreeLift_comp_tmulConcat`: the cofree lift of a linear map after
+* {forward}`TauCeti.TensorWords.cofreeLift_comp_tmulConcat`: the cofree lift of a linear map after
   concatenation splits into the cut before the first letter and the cofree lift of the
   concatenated map.
-* `TauCeti.TensorWords.isHomogeneous_tmulConcat`: concatenation behind an element of degree `q`
-  raises the total degree by `q`.
-* `TauCeti.TensorWords.concatLetter_of_tprod`: concatenation around a letter appends the letter
-  tuples.
-* `TauCeti.TensorWords.concatLetter_subword`, `TauCeti.TensorWords.concatLetter_eq_splice`,
-  `TauCeti.TensorWords.concatLetter_reducedInclusion_splice_left` and
-  `TauCeti.TensorWords.concatLetter_reducedInclusion_splice_right`: concatenating consecutive
-  blocks of a tuple, one of which may carry a collapsed subblock, gives the corresponding block or
-  spliced block.
-* `TauCeti.TensorWords.isHomogeneous_concatLetter`: concatenation around a letter preserves total
-  degrees.
+* {forward}`TauCeti.TensorWords.isHomogeneous_tmulConcat`: concatenation behind an element of degree
+  $`q` raises the total degree by $`q`.
+* {forward}`TauCeti.TensorWords.concatLetter_of_tprod`: concatenation around a letter appends the
+  letter tuples.
+* {forward}`TauCeti.TensorWords.concatLetter_subword`,
+  {forward}`TauCeti.TensorWords.concatLetter_eq_splice`,
+  {forward}`TauCeti.TensorWords.concatLetter_reducedInclusion_splice_left` and
+  {forward}`TauCeti.TensorWords.concatLetter_reducedInclusion_splice_right`: concatenating
+  consecutive blocks of a tuple, one of which may carry a collapsed subblock, gives the
+  corresponding block or spliced block.
+* {forward}`TauCeti.TensorWords.isHomogeneous_concatLetter`: concatenation around a letter preserves
+  total degrees.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 4.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 4.
 -/
 
 public section
@@ -65,8 +71,8 @@ namespace TensorWords
 variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
 
 variable (R A) in
-/-- Concatenation after a fixed first factor: `x` sends `y ⊗ w` to `x ⊗ y w`, where `y w` is the
-word `w` with the letter `y` prepended. -/
+/-- Concatenation after a fixed first factor: $`x` sends $`y \otimes w` to $`x \otimes y w`, where
+$`y w` is the word $`w` with the letter $`y` prepended. -/
 noncomputable def tmulConcat (X : Type uX) [AddCommGroup X] [Module R X] :
     X →ₗ[R] A ⊗[R] TensorWords R A →ₗ[R] X ⊗[R] TensorWords R A :=
   (TensorProduct.mk R X (TensorWords R A)).compl₂
@@ -74,21 +80,21 @@ noncomputable def tmulConcat (X : Type uX) [AddCommGroup X] [Module R X] :
 
 variable {X : Type uX} [AddCommGroup X] [Module R X]
 
-/-- Concatenation behind `x` applies prepending, followed by the inclusion of the nonempty words,
-behind `x`. -/
+/-- Concatenation behind {lean}`x` applies prepending, followed by the inclusion of the nonempty
+words, behind {lean}`x`. -/
 theorem tmulConcat_apply (x : X) (z : A ⊗[R] TensorWords R A) :
     tmulConcat R A X x z = x ⊗ₜ[R] reducedInclusion R A (TensorProduct.lift (prepend R A) z) :=
   (rfl)
 
-/-- Concatenation behind `x` sends `y ⊗ w` to `x ⊗ y w`. -/
+/-- Concatenation behind {lean}`x` sends $`y \otimes w` to $`x \otimes y w`. -/
 @[simp]
 theorem tmulConcat_tmul (x : X) (y : A) (w : TensorWords R A) :
     tmulConcat R A X x (y ⊗ₜ[R] w) = x ⊗ₜ[R] reducedInclusion R A (prepend R A y w) :=
   (rfl)
 
-/-- The cofree lift of `φ` after concatenation behind `z`: the cut before the first letter of the
-concatenated word gives `φ (z ⊗ 1)` in front of the whole word, and every other cut falls inside
-the concatenated word. -/
+/-- The cofree lift of {lean}`φ` after concatenation behind {lean}`z`: the cut before the first
+letter of the concatenated word gives $`\varphi (z \otimes 1)` in front of the whole word, and every
+other cut falls inside the concatenated word. -/
 theorem cofreeLift_comp_tmulConcat {N : Type uN} [AddCommGroup N] [Module R N]
     (φ : X ⊗[R] TensorWords R A →ₗ[R] N) (z : X) :
     (Comodule.Hom.cofreeLift (C := TensorWords R A) φ).toLinearMap ∘ₗ tmulConcat R A X z =
@@ -106,7 +112,7 @@ theorem cofreeLift_comp_tmulConcat {N : Type uN} [AddCommGroup N] [Module R N]
   | tmul u v => simp [cons_apply]
   | add s t hs ht => simp only [map_add, TensorProduct.tmul_add, hs, ht]
 
-/-- Concatenation behind an element of degree `q` raises the total degree by `q`. -/
+/-- Concatenation behind an element of degree {lean}`q` raises the total degree by {lean}`q`. -/
 theorem isHomogeneous_tmulConcat (G : InternalGrading R A ℤ) (H : InternalGrading R X ℤ) {q : ℤ}
     {x : X} (hx : x ∈ H.piece q) :
     LinearMap.IsHomogeneous (tmulConcat R A X x) (G.tensorProduct (grading G)).piece
@@ -130,8 +136,8 @@ section ConcatLetter
 variable {R : Type uR} {A : Type uA} [CommSemiring R] [AddCommMonoid A] [Module R A]
 
 variable (R A) in
-/-- Concatenation of two words around a letter: `w ⊗ x ⊗ v ↦ w x v`, computed with the
-multiplication of the tensor algebra.  The result is a nonempty word. -/
+/-- Concatenation of two words around a letter: $`w \otimes x \otimes v \mapsto w x v`, computed
+with the multiplication of the tensor algebra. The result is a nonempty word. -/
 noncomputable def concatLetter :
     (TensorWords R A ⊗[R] A) ⊗[R] TensorWords R A →ₗ[R] ReducedTensorWords R A :=
   reducedProjection R A ∘ₗ LinearMap.mul' R (TensorWords R A) ∘ₗ
@@ -145,8 +151,8 @@ theorem concatLetter_tmul (w : TensorWords R A) (x : A) (v : TensorWords R A) :
       reducedProjection R A (w * reducedInclusion R A (prepend R A x v)) := by
   simp [concatLetter]
 
-/-- Concatenation around a letter appends the letter tuples: `w ⊗ x ⊗ v` becomes the word of
-`Fin.append w (Fin.cons x v)`. -/
+/-- Concatenation around a letter appends the letter tuples: $`w \otimes x \otimes v` becomes the
+word of {lean}`Fin.append w (Fin.cons x v)`. -/
 theorem concatLetter_of_tprod {l n : ℕ} (w : Fin l → A) (x : A) (v : Fin n → A) :
     concatLetter R A ((of R A l (PiTensorProduct.tprod R w) ⊗ₜ x) ⊗ₜ
         of R A n (PiTensorProduct.tprod R v)) =
@@ -178,8 +184,8 @@ private theorem concatLetter_of_tprod_eq {l n N : ℕ} (w : Fin l → A) (x : A)
       rw [dite_eq_right (by omega), dite_eq_right (by omega)]
       exact congrArg v (Fin.ext (by simp; omega))
 
-/-- Concatenating the block of length `l` at `a`, the letter after it, and the block of length
-`k` after that letter gives the block of length `l + 1 + k` at `a`. -/
+/-- Concatenating the block of length {lean}`l` at {lean}`a`, the letter after it, and the block of
+length {lean}`k` after that letter gives the block of length $`l + 1 + k` at {lean}`a`. -/
 theorem concatLetter_subword {N : ℕ} (y : Fin N → A) {a l k : ℕ} (h : a + l + 1 + k ≤ N) :
     concatLetter R A ((subword R y a l ⊗ₜ y ⟨a + l, by omega⟩) ⊗ₜ subword R y (a + l + 1) k) =
       ReducedTensorWords.subword R y a (l + 1 + k) := by
@@ -191,8 +197,9 @@ theorem concatLetter_subword {N : ℕ} (y : Fin N → A) {a l k : ℕ} (h : a + 
   · exact congrArg y (Fin.ext (by simp only; omega))
   · exact congrArg y (Fin.ext (by simp only; omega))
 
-/-- Concatenating the block of length `j` at `a`, a letter `e`, and the block of length `k` that
-starts `d` letters after the first block ends replaces those `d` letters by `e`. -/
+/-- Concatenating the block of length {lean}`j` at {lean}`a`, a letter {lean}`e`, and the block of
+length {lean}`k` that starts {lean}`d` letters after the first block ends replaces those {lean}`d`
+letters by {lean}`e`. -/
 theorem concatLetter_eq_splice {N : ℕ} (y : Fin N → A) {a j d k : ℕ} (e : A) (hd : 0 < d) :
     concatLetter R A ((subword R y a j ⊗ₜ e) ⊗ₜ subword R y (a + j + d) k) =
       ReducedTensorWords.splice R y a (j + d + k) j d e := by
@@ -207,9 +214,9 @@ theorem concatLetter_eq_splice {N : ℕ} (y : Fin N → A) {a j d k : ℕ} (e : 
   split_ifs <;>
     first | rfl | omega | exact congrArg y (Fin.ext (by simp only; omega))
 
-/-- Concatenating a spliced block of length `l` at `a`, the letter after it, and the block of
-length `k` after that letter gives the spliced block of length `l + 1 + k` at `a`, provided the
-collapsed subblock lies inside the first block. -/
+/-- Concatenating a spliced block of length {lean}`l` at {lean}`a`, the letter after it, and the
+block of length {lean}`k` after that letter gives the spliced block of length $`l + 1 + k` at
+{lean}`a`, provided the collapsed subblock lies inside the first block. -/
 theorem concatLetter_reducedInclusion_splice_left {N : ℕ} (y : Fin N → A) {a l p d k : ℕ}
     (e : A) (hpd : p + d ≤ l) (h : a + l + 1 + k ≤ N) :
     concatLetter R A ((reducedInclusion R A (ReducedTensorWords.splice R y a l p d e) ⊗ₜ
@@ -225,9 +232,9 @@ theorem concatLetter_reducedInclusion_splice_left {N : ℕ} (y : Fin N → A) {a
   split_ifs <;>
     first | rfl | omega | exact congrArg y (Fin.ext (by simp only; omega))
 
-/-- Concatenating the block of length `l` at `a`, the letter after it, and a spliced block of
-length `k` after that letter gives the spliced block of length `l + 1 + k` at `a`, with the
-collapsed subblock moved `l + 1` positions to the right. -/
+/-- Concatenating the block of length {lean}`l` at {lean}`a`, the letter after it, and a spliced
+block of length {lean}`k` after that letter gives the spliced block of length $`l + 1 + k` at
+{lean}`a`, with the collapsed subblock moved $`l + 1` positions to the right. -/
 theorem concatLetter_reducedInclusion_splice_right {N : ℕ} (y : Fin N → A) {a l p d k : ℕ}
     (e : A) (h : a + l + 1 + k ≤ N) :
     concatLetter R A ((subword R y a l ⊗ₜ y ⟨a + l, by omega⟩) ⊗ₜ
@@ -253,8 +260,8 @@ section Grading
 
 variable {R : Type uR} {A : Type uA} [CommRing R] [AddCommGroup A] [Module R A]
 
-/-- Concatenating words of total degrees `D` and `E` around a letter of degree `p` gives a word
-of total degree `D + p + E`. -/
+/-- Concatenating words of total degrees {lean}`D` and {lean}`E` around a letter of degree {lean}`p`
+gives a word of total degree $`D + p + E`. -/
 theorem concatLetter_mem_gradedPiece {G : InternalGrading R A ℤ} {D p E : ℤ}
     {w v : TensorWords R A} {x : A} (hw : w ∈ gradedPiece G D) (hx : x ∈ G.piece p)
     (hv : v ∈ gradedPiece G E) :
@@ -295,9 +302,9 @@ theorem concatLetter_mem_gradedPiece {G : InternalGrading R A ℤ} {D p E : ℤ}
     rw [← TensorProduct.smul_tmul', ← TensorProduct.smul_tmul', map_smul]
     exact Submodule.smul_mem _ _ hu
 
-/-- Concatenation around a letter preserves total degrees: it is homogeneous of degree zero from
-the tensor-product grading of `Tᶜ(A) ⊗ A ⊗ Tᶜ(A)` to the total-letter-degree grading of the
-reduced words. -/
+/-- Concatenation around a letter preserves total degrees: it is homogeneous of degree zero from the
+tensor-product grading of $`T^c(A) \otimes A \otimes T^c(A)` to the total-letter-degree grading of
+the reduced words. -/
 theorem isHomogeneous_concatLetter (G : InternalGrading R A ℤ) :
     LinearMap.IsHomogeneous (concatLetter R A)
       (((grading G).tensorProduct G).tensorProduct (grading G)).piece

@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Module.Submodule.Invariant
 public import TauCeti.LinearAlgebra.TensorProduct.Kernel
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 
+set_option doc.verso true
+
 /-!
 # Invariant submodules under scalar extension
 

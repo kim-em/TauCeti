@@ -7,15 +7,18 @@ module
 
 public import Mathlib.LinearAlgebra.TensorAlgebra.ToTensorPower
 
+set_option doc.verso true
+
 /-!
 # Projection from the tensor algebra to a tensor power
 
-`TensorAlgebra.tensorPowerProjection d` reads the degree-`d` component of the tensor algebra.
-It is a retraction of `TensorPower.toTensorAlgebra` in degree `d` and kills the other degrees.
-In particular, it takes `(ι m)^d` to the pure tensor `m ⊗ ⋯ ⊗ m`. This permits constructions
-using powers in the tensor algebra to take values in an individual tensor power.
+{forward}`TensorAlgebra.tensorPowerProjection` applied to $`d` reads the degree-$`d` component of
+the tensor algebra. It is a retraction of {name}`TensorPower.toTensorAlgebra` in degree $`d` and
+kills the other degrees. In particular, it takes $`(\iota m)^d` to the pure tensor
+$`m \otimes \cdots \otimes m`. This permits constructions using powers in the tensor algebra to take
+values in an individual tensor power.
 
-The construction uses Eric Wieser's `TensorAlgebra.equivDirectSum` and its computation on
+The construction uses Eric Wieser's {name}`TensorAlgebra.equivDirectSum` and its computation on
 pure tensors.
 -/
 
@@ -28,11 +31,12 @@ namespace TensorAlgebra
 variable {R M N : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
   [AddCommMonoid N] [Module R N]
 
-/-- Projection from the tensor algebra to its degree-`d` tensor power. -/
+/-- Projection from the tensor algebra to its degree-{lean}`d` tensor power. -/
 def tensorPowerProjection (d : ℕ) : TensorAlgebra R M →ₗ[R] TensorPower R d M :=
   (DirectSum.component R ℕ (fun n ↦ TensorPower R n M) d).comp toDirectSum.toLinearMap
 
-/-- The degree-`d` projection reads a tensor of length `n`, and vanishes unless `n = d`. -/
+/-- The degree-{lean}`d` projection reads a tensor of length {lean}`n`, and vanishes unless
+$`n = d`. -/
 theorem tensorPowerProjection_tprod (d n : ℕ) (m : Fin n → M) :
     tensorPowerProjection (R := R) d (tprod R M n m) =
       if h : n = d then TensorPower.cast R M h (PiTensorProduct.tprod R m) else 0 := by
@@ -44,7 +48,7 @@ theorem tensorPowerProjection_tprod (d n : ℕ) (m : Fin n → M) :
     simp
   · rfl
 
-/-- A tensor of length `d` is unchanged by the degree-`d` projection. -/
+/-- A tensor of length {lean}`d` is unchanged by the degree-{lean}`d` projection. -/
 @[simp↓]
 theorem tensorPowerProjection_tprod_self (d : ℕ) (m : Fin d → M) :
     tensorPowerProjection (R := R) d (tprod R M d m) = PiTensorProduct.tprod R m := by

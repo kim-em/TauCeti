@@ -8,12 +8,14 @@ module
 public import TauCeti.LinearAlgebra.Dual.BimoduleBidual
 import TauCeti.Algebra.TensorProduct.Module
 
+set_option doc.verso true
+
 /-!
 # The ordered tensor pairing for left bimodule duals
 
-The pairing sends `f ⊗ g` to the functional `v ⊗ w ↦ g (f w •ᵣ v)`, where the scalar
-`f w` acts on the right of `v`. This reverses the order of the dual factors. The comparison
-is an equivalence if the second original factor is finite projective on the left.
+The pairing sends $`f \otimes g` to the functional $`v \otimes w \mapsto g(f(w) \cdot_r v)`, where
+the scalar $`f(w)` acts on the right of $`v`. This reverses the order of the dual factors. The
+comparison is an equivalence if the second original factor is finite projective on the left.
 
 Mixed bidual evaluation on both factors of a balanced tensor identifies this left pairing
 with the original right pairing, with the two arguments interchanged.
@@ -21,9 +23,9 @@ with the original right pairing, with the two arguments interchanged.
 ## Source
 
 The left pairing and mixed tensor comparison are adapted from the unpublished
-`DGAInfinity-11.1-remaining-milestones` formalisation by The Tau Ceti contributors,
-stage 06 (`06-direct-left-quadratic-dual.patch`, Git tree
-`d66d6bb4e5d6d32f0975552067654e80128a4989`).
+DGAInfinity-11.1-remaining-milestones formalisation by The Tau Ceti contributors,
+stage 06 (06-direct-left-quadratic-dual.patch, Git tree
+d66d6bb4e5d6d32f0975552067654e80128a4989).
 -/
 
 public section

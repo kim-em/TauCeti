@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Semisimple
 import TauCeti.LinearAlgebra.End.Aeval
 import TauCeti.LinearAlgebra.TensorPower.Semisimple
 
+set_option doc.verso true
+
 /-!
 # Semisimple endomorphisms of symmetric powers
 

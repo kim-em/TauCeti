@@ -7,30 +7,39 @@ module
 
 public import Mathlib.Data.Nat.Notation
 public import Mathlib.Logic.Function.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded bijectivity of graded families of maps
 
-For a graded family of maps `f n : A n → B n`, `TauCeti.BijectiveUpTo f r` records the first `r`
-conditions in the sequence `f 0` injective, `f 0` surjective, `f 1` injective, `f 1` surjective,
-…. This is the induction hypothesis of the bounded-degree four lemma for long exact sequences.
+For a graded family of maps $`f n : A n \to B n`, {forward_lean}`TauCeti.BijectiveUpTo f r` records
+the first $`r` conditions in the sequence $`f(0)` injective, $`f(0)` surjective, $`f(1)` injective,
+$`f(1)` surjective, …. This is the induction hypothesis of the bounded-degree four lemma for long
+exact sequences.
 
 ## Main definitions
 
-* `TauCeti.BijectiveUpTo`: the first `r` injectivity/surjectivity conditions on `f`.
+* {forward}`TauCeti.BijectiveUpTo`: the first $`r` injectivity/surjectivity conditions on $`f`.
 
 ## Main results
 
-* `TauCeti.forall_bijective_iff_forall_bijectiveUpTo`: `∀ n, Bijective (f n)` is equivalent to
-  `∀ r, BijectiveUpTo f r`.
+* {forward}`TauCeti.forall_bijective_iff_forall_bijectiveUpTo`:
+  $`\forall n, \operatorname{Bijective}(f(n))` is equivalent to
+  {forward_lean (ns := TauCeti.BijectiveUpTo)}`∀ r, BijectiveUpTo f r`.
 
 ## Provenance
 
-Adapted from `New.Variety.BijectiveUpTo` and `New.Variety.allBijective_iff_forall_bijectiveUpTo`
-in `grh/src/Lib/General/Algebra/LongExactSequences.lean` of `lsernau/grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from bundled `AddCommGrpCat` morphisms to
-arbitrary graded families of functions.
+Adapted from the source's definition of bounded bijectivity and the source's corresponding
+equivalence lemma in [grh/src/Lib/General/Algebra/LongExactSequences.lean][LongExactSequences] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), generalized from bundled {name (scope := "Mathlib.Algebra.Category.Grp.Basic")}`AddCommGrpCat`
+morphisms to arbitrary graded families of functions.
+
+[LongExactSequences]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Algebra/LongExactSequences.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -41,44 +50,46 @@ namespace TauCeti
 
 variable {A B : ℕ → Type*}
 
-/-- For a graded family of maps `f n : A n → B n`, the first `r` of the conditions:
-`f 0` injective, `f 0` surjective, `f 1` injective, `f 1` surjective, and so on. -/
+/-- For a graded family of maps $`f n : A n \to B n`, the first {lean}`r` of the conditions:
+{lean}`f 0` injective, {lean}`f 0` surjective, {lean}`f 1` injective, {lean}`f 1` surjective, and so
+on. -/
 def BijectiveUpTo (f : ∀ n : ℕ, A n → B n) (r : ℕ) : Prop :=
   ∀ n : ℕ, (2 * n < r → Injective (f n)) ∧ (2 * n + 1 < r → Surjective (f n))
 
-/-- Unfolding lemma for `BijectiveUpTo`, usable both to construct and to eliminate it. -/
+/-- Unfolding lemma for {name}`BijectiveUpTo`, usable both to construct and to eliminate it. -/
 theorem bijectiveUpTo_def {f : ∀ n : ℕ, A n → B n} {r : ℕ} :
     BijectiveUpTo f r ↔
       ∀ n : ℕ, (2 * n < r → Injective (f n)) ∧ (2 * n + 1 < r → Surjective (f n)) :=
   Iff.rfl
 
-/-- `BijectiveUpTo f 0` holds vacuously for every graded family `f`. -/
+/-- {lean}`BijectiveUpTo f 0` holds vacuously for every graded family {lean}`f`. -/
 @[simp]
 theorem bijectiveUpTo_zero (f : ∀ n : ℕ, A n → B n) : BijectiveUpTo f 0 :=
   fun _ ↦ ⟨fun h ↦ absurd h (Nat.not_lt_zero _), fun h ↦ absurd h (Nat.not_lt_zero _)⟩
 
-/-- If `BijectiveUpTo f r` holds and `2 * n < r`, then `f n` is injective. -/
+/-- If {lean}`BijectiveUpTo f r` holds and $`2 \cdot n < r`, then {lean}`f n` is injective. -/
 theorem BijectiveUpTo.injective {f : ∀ n : ℕ, A n → B n} {r n : ℕ}
     (h : BijectiveUpTo f r) (hn : 2 * n < r) : Injective (f n) :=
   (h n).1 hn
 
-/-- If `BijectiveUpTo f r` holds and `2 * n + 1 < r`, then `f n` is surjective. -/
+/-- If {lean}`BijectiveUpTo f r` holds and $`2 \cdot n + 1 < r`, then {lean}`f n` is surjective. -/
 theorem BijectiveUpTo.surjective {f : ∀ n : ℕ, A n → B n} {r n : ℕ}
     (h : BijectiveUpTo f r) (hn : 2 * n + 1 < r) : Surjective (f n) :=
   (h n).2 hn
 
-/-- If `BijectiveUpTo f r` holds and `2 * n + 1 < r`, then `f n` is bijective. -/
+/-- If {lean}`BijectiveUpTo f r` holds and $`2 \cdot n + 1 < r`, then {lean}`f n` is bijective. -/
 theorem BijectiveUpTo.bijective {f : ∀ n : ℕ, A n → B n} {r n : ℕ}
     (h : BijectiveUpTo f r) (hn : 2 * n + 1 < r) : Bijective (f n) :=
   ⟨h.injective (Nat.lt_of_succ_lt hn), h.surjective hn⟩
 
-/-- `BijectiveUpTo f` is antitone in the bound `r`. -/
+/-- {lean}`BijectiveUpTo f` is antitone in the bound {lean}`r`. -/
 theorem BijectiveUpTo.mono {f : ∀ n : ℕ, A n → B n} {r s : ℕ}
     (h : BijectiveUpTo f r) (hsr : s ≤ r) : BijectiveUpTo f s :=
   fun _ ↦ ⟨fun hn ↦ h.injective (Nat.lt_of_lt_of_le hn hsr),
     fun hn ↦ h.surjective (Nat.lt_of_lt_of_le hn hsr)⟩
 
-/-- Every map `f n` is bijective if and only if `BijectiveUpTo f r` holds for all `r : ℕ`. -/
+/-- Every map $`f(n)` is bijective if and only if {forward_lean}`BijectiveUpTo f r` holds for all
+$`r : \mathbb{N}`. -/
 theorem forall_bijective_iff_forall_bijectiveUpTo {f : ∀ n : ℕ, A n → B n} :
     (∀ n, Bijective (f n)) ↔ ∀ r : ℕ, BijectiveUpTo f r :=
   ⟨fun h _ n ↦ ⟨fun _ ↦ (h n).injective, fun _ ↦ (h n).surjective⟩,

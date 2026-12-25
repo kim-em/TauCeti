@@ -8,11 +8,13 @@ module
 public import Mathlib.RingTheory.PrincipalIdealDomain
 public import TauCeti.LinearAlgebra.Unimodular
 
+set_option doc.verso true
+
 /-!
 # Unimodularity and the gcd of coordinates
 
 Over a Bézout domain the coordinates of a finite vector generate the unit ideal exactly
-when their normalized gcd is one. By `TauCeti.Module.isUnimodular_pi_iff`, this gives a
+when their normalized gcd is one. By {name}`TauCeti.Module.isUnimodular_pi_iff`, this gives a
 criterion for unimodularity. Over the integers it identifies unimodular vectors with
 primitive lattice vectors.
 -/

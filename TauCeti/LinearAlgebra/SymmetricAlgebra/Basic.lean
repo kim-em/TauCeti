@@ -7,35 +7,42 @@ module
 
 public import Mathlib.Algebra.Module.Rat
 public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generators of symmetric algebras
 
-The canonical map from a module over a commutative semiring into its symmetric algebra is
-injective, without a freeness assumption (`SymmetricAlgebra.ι_injective`). Its main application
-is that an abelian Lie algebra embeds in its universal enveloping algebra, which is its symmetric
-algebra (`TauCeti.UniversalEnvelopingAlgebra.ι_injective_of_isLieAbelian`).
+The canonical map from a module over a commutative semiring into its symmetric algebra is injective,
+without a freeness assumption ({forward}`SymmetricAlgebra.ι_injective`). Its main application is
+that an abelian Lie algebra embeds in its universal enveloping algebra, which is its symmetric
+algebra
+({name (scope := "TauCeti.Algebra.Lie.UniversalEnveloping.Abelian")}`TauCeti.UniversalEnvelopingAlgebra.ι_injective_of_isLieAbelian`).
 
-The canonical generators generate the symmetric algebra (`SymmetricAlgebra.adjoin_range_ι`),
-and so do the images of any spanning family
-(`SymmetricAlgebra.adjoin_range_ι_comp_eq_top_of_span_eq_top`).
+The canonical generators generate the symmetric algebra
+({forward}`SymmetricAlgebra.adjoin_range_ι`), and so do the images of any spanning family
+({forward}`SymmetricAlgebra.adjoin_range_ι_comp_eq_top_of_span_eq_top`).
 
 For the symmetric algebra of the base semiring itself, every subset containing the degree-one
-element `ι R R 1` generates the whole algebra (`SymmetricAlgebra.adjoin_eq_top_of_ι_one_mem`).
-An algebra morphism whose range contains this element is therefore surjective, a criterion used
-for coordinate morphisms of additive root subgroups.
+element $`\iota R R 1` generates the whole algebra
+({forward}`SymmetricAlgebra.adjoin_eq_top_of_ι_one_mem`). An algebra morphism whose range contains
+this element is therefore surjective, a criterion used for coordinate morphisms of additive root
+subgroups.
 
 A ring homomorphism out of a symmetric algebra is determined by its values on scalars and on
-generators (`SymmetricAlgebra.ringHom_ext`), even when its target is nonassociative, and an
+generators ({forward}`SymmetricAlgebra.ringHom_ext`), even when its target is nonassociative, and an
 algebra homomorphism into a possibly noncommutative algebra is determined by its restriction to
-generators (`SymmetricAlgebra.hom_ext`). The `ext` tactic reduces equality to agreement on scalars
-and generators for ring homomorphisms and on generators alone for algebra homomorphisms. A linear
-map into a possibly noncommutative algebra lifts to an algebra homomorphism out of
-`SymmetricAlgebra R M` exactly when its values pairwise commute (`SymmetricAlgebra.liftOfCommute`),
-generalizing `SymmetricAlgebra.lift` and its inverse (`SymmetricAlgebra.lift_symm_apply`).
+generators ({forward}`SymmetricAlgebra.hom_ext`). The {tactic}`ext` tactic reduces equality to
+agreement on scalars and generators for ring homomorphisms and on generators alone for algebra
+homomorphisms. A linear map into a possibly noncommutative algebra lifts to an algebra homomorphism
+out of $`\operatorname{SymmetricAlgebra}(R, M)` exactly when its values pairwise commute
+({forward}`SymmetricAlgebra.liftOfCommute`), generalizing {name}`SymmetricAlgebra.lift` and its
+inverse ({forward}`SymmetricAlgebra.lift_symm_apply`).
 
-Over a `ℚ`-algebra the symmetric algebra has unique divisibility
-(`SymmetricAlgebra.instHasUniqueDiv`), being a `ℚ`-vector space through its scalars.
+Over a $`\mathbb{Q}`-algebra the symmetric algebra has unique divisibility
+({forward}`SymmetricAlgebra.instHasUniqueDiv`), being a $`\mathbb{Q}`-vector space through its
+scalars.
 -/
 
 public section
@@ -68,8 +75,8 @@ theorem adjoin_range_ι_comp_eq_top_of_span_eq_top {ι : Type*} (x : ι → M)
   rw [Set.range_comp, ← Algebra.adjoin_span, Submodule.span_image, hx, Submodule.map_top,
     LinearMap.coe_range, adjoin_range_ι]
 
-/-- Every subset of `R[x] = SymmetricAlgebra R R` containing the degree-one generator
-`x = ι R R 1` generates it as an `R`-algebra. -/
+/-- Every subset of $`R[x]` = {lean}`SymmetricAlgebra R R` containing the degree-one generator
+$`x = \iota R R 1` generates it as an {lean}`R`-algebra. -/
 theorem adjoin_eq_top_of_ι_one_mem {s : Set (SymmetricAlgebra R R)} (h : ι R R 1 ∈ s) :
     Algebra.adjoin R s = ⊤ := by
   rw [eq_top_iff, ← adjoin_range_ι R R, Algebra.adjoin_le_iff]
@@ -78,7 +85,7 @@ theorem adjoin_eq_top_of_ι_one_mem {s : Set (SymmetricAlgebra R R)} (h : ι R R
     Subalgebra.smul_mem _ (Algebra.subset_adjoin h) r
 
 /-- A ring homomorphism out of a symmetric algebra is determined by its values on scalars and on
-generators. See note [partially-applied ext lemmas]. -/
+generators. See note \[partially-applied ext lemmas\]. -/
 @[ext high]
 theorem ringHom_ext {A : Type*} [NonAssocSemiring A] {F G : SymmetricAlgebra R M →+* A}
     (h₁ : F.comp (algebraMap R _) = G.comp (algebraMap R _))
@@ -91,14 +98,14 @@ theorem ringHom_ext {A : Type*} [NonAssocSemiring A] {F G : SymmetricAlgebra R M
   | add a b ha hb => rw [map_add, map_add, ha, hb]
 
 /-- Two algebra homomorphisms out of a symmetric algebra into a (possibly noncommutative) algebra
-agree if they agree on generators. See note [partially-applied ext lemmas]. -/
+agree if they agree on generators. See note \[partially-applied ext lemmas\]. -/
 @[ext 1100]
 theorem hom_ext {A : Type*} [Semiring A] [Algebra R A] {F G : SymmetricAlgebra R M →ₐ[R] A}
     (h : F.toLinearMap.comp (ι R M) = G.toLinearMap.comp (ι R M)) : F = G :=
   AlgHom.toRingHom_injective <| ringHom_ext (by ext; simp) fun m ↦ LinearMap.congr_fun h m
 
-/-- The inverse of `SymmetricAlgebra.lift` restricts an algebra morphism to the generators: it
-sends `H` to the linear map `x ↦ H (ι x)`. -/
+/-- The inverse of {name}`SymmetricAlgebra.lift` restricts an algebra morphism to the generators: it
+sends {lean}`H` to the linear map {lean}`fun x => H (ι R M x)`. -/
 @[simp]
 theorem lift_symm_apply {A : Type*} [CommSemiring A] [Algebra R A]
     (H : SymmetricAlgebra R M →ₐ[R] A) : lift.symm H = H.toLinearMap ∘ₗ ι R M :=
@@ -120,9 +127,9 @@ private theorem liftOfCommuteHom_ι {A : Type*} [Semiring A] [Algebra R A] (f : 
   simp only [liftOfCommuteHom, AlgHom.comp_apply, Subalgebra.coe_val, lift_ι_apply]
   exact LinearMap.codRestrict_apply _ _ m
 
-/-- Universal property of `SymmetricAlgebra R M` into a (possibly noncommutative) `R`-algebra `A`:
-`R`-algebra homomorphisms `SymmetricAlgebra R M →ₐ[R] A` correspond bijectively to `R`-linear maps
-`M →ₗ[R] A` with pairwise-commuting values. -/
+/-- Universal property of {lean}`SymmetricAlgebra R M` into a (possibly noncommutative)
+{lean}`R`-algebra {lean}`A`: {lean}`R`-algebra homomorphisms {lean}`SymmetricAlgebra R M →ₐ[R] A`
+correspond bijectively to {lean}`R`-linear maps {lean}`M →ₗ[R] A` with pairwise-commuting values. -/
 def liftOfCommute {A : Type*} [Semiring A] [Algebra R A] :
     {f : M →ₗ[R] A // ∀ x y, Commute (f x) (f y)} ≃ (SymmetricAlgebra R M →ₐ[R] A) where
   toFun f := liftOfCommuteHom f.val f.property
@@ -135,30 +142,32 @@ def liftOfCommute {A : Type*} [Semiring A] [Algebra R A] :
     ext m
     simp [liftOfCommuteHom_ι]
 
-/-- Evaluating `SymmetricAlgebra.liftOfCommute` on a generator returns the underlying linear map. -/
+/-- Evaluating {name}`SymmetricAlgebra.liftOfCommute` on a generator returns the underlying linear
+map. -/
 @[simp]
 theorem liftOfCommute_ι_apply {A : Type*} [Semiring A] [Algebra R A] (f : M →ₗ[R] A)
     (hf : ∀ x y, Commute (f x) (f y)) (m : M) :
     liftOfCommute ⟨f, hf⟩ (ι R M m) = f m :=
   liftOfCommuteHom_ι f hf m
 
-/-- Precomposing `SymmetricAlgebra.liftOfCommute` with `SymmetricAlgebra.ι` recovers the linear
-map. -/
+/-- Precomposing {name}`SymmetricAlgebra.liftOfCommute` with {name}`SymmetricAlgebra.ι` recovers the
+linear map. -/
 @[simp]
 theorem liftOfCommute_comp_ι {A : Type*} [Semiring A] [Algebra R A] (f : M →ₗ[R] A)
     (hf : ∀ x y, Commute (f x) (f y)) :
     (liftOfCommute ⟨f, hf⟩).toLinearMap.comp (ι R M) = f :=
   LinearMap.ext <| liftOfCommute_ι_apply f hf
 
-/-- The inverse of `SymmetricAlgebra.liftOfCommute` restricts an algebra morphism to generators. -/
+/-- The inverse of {name}`SymmetricAlgebra.liftOfCommute` restricts an algebra morphism to
+generators. -/
 @[simp]
 theorem coe_liftOfCommute_symm_apply {A : Type*} [Semiring A] [Algebra R A]
     (F : SymmetricAlgebra R M →ₐ[R] A) :
     (liftOfCommute.symm F : M →ₗ[R] A) = F.toLinearMap.comp (ι R M) :=
   (rfl)
 
-/-- Over a `ℚ`-algebra the symmetric algebra has unique divisibility: it is a `ℚ`-vector space
-through the scalars `ℚ → R`. -/
+/-- Over a $`\mathbb{Q}`-algebra the symmetric algebra has unique divisibility: it is a
+$`\mathbb{Q}`-vector space through the scalars $`\mathbb{Q} \to R`. -/
 instance instHasUniqueDiv {R M : Type*} [CommRing R] [Algebra ℚ R] [AddCommMonoid M]
     [Module R M] : HasUniqueDiv (SymmetricAlgebra R M) :=
   letI : Module ℚ (SymmetricAlgebra R M) := Module.compHom _ (algebraMap ℚ R)

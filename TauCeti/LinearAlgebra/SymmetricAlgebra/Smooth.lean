@@ -8,14 +8,16 @@ module
 public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basis
 public import Mathlib.RingTheory.Smooth.Basic
 
+set_option doc.verso true
+
 /-!
 # Smoothness of symmetric algebras
 
 The symmetric algebra of a finite free module is a polynomial algebra in finitely many
-variables (`SymmetricAlgebra.equivMvPolynomial`), hence a smooth algebra: formally smooth and
+variables ({name}`SymmetricAlgebra.equivMvPolynomial`), hence a smooth algebra: formally smooth and
 finitely presented. This is the smoothness input for the affine group schemes whose coordinate
-algebras are symmetric algebras, such as the additive group `𝔾ₐ` with coordinate algebra
-`SymmetricAlgebra R R`.
+algebras are symmetric algebras, such as the additive group $`\mathbb{G}_a` with coordinate algebra
+$`\operatorname{SymmetricAlgebra}(R, R)`.
 -/
 
 public section

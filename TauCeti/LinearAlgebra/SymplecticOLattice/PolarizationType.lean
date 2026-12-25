@@ -8,32 +8,38 @@ module
 public import TauCeti.LinearAlgebra.SymplecticOLattice.Basic
 public import TauCeti.LinearAlgebra.BilinearForm.ElementaryDivisors
 import TauCeti.LinearAlgebra.BilinearForm.Dual.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual index and the polarization type of a symplectic lattice
 
-Let `L` be a symplectic `O`-lattice with integral alternating pairing `⟨·,·⟩`. The dual index
-`[L^# : L]` is the absolute value of the Gram determinant `det ⟨bᵢ, bⱼ⟩` in any `ℤ`-basis `b` of
-`L` (`SymplecticOLattice.dualIndex_eq_natAbs_det`), by the corresponding statement
-`LinearMap.BilinForm.relIndex_dualSubmodule_eq_natAbs_det` for any integral bilinear form. Since
-the index is finite, the Gram determinant is nonzero, so the integral pairing is nondegenerate
-over `ℤ`
-(`SymplecticOLattice.integralPairing_nondegenerate`).
+Let $`L` be a symplectic $`O`-lattice with integral alternating pairing
+$`\langle \cdot, \cdot \rangle`. The dual index $`[L^\# : L]` is the absolute value of the Gram
+determinant $`\det \langle b_i, b_j\rangle` in any $`\mathbb{Z}`-basis $`b` of $`L`
+({forward (full := TauCeti.SymplecticOLattice.dualIndex_eq_natAbs_det)}`SymplecticOLattice.dualIndex_eq_natAbs_det`),
+by the corresponding statement {name}`LinearMap.BilinForm.relIndex_dualSubmodule_eq_natAbs_det` for
+any integral bilinear form. Since the index is finite, the Gram determinant is nonzero, so the
+integral pairing is nondegenerate over $`\mathbb{Z}`
+({forward (full := TauCeti.SymplecticOLattice.integralPairing_nondegenerate)}`SymplecticOLattice.integralPairing_nondegenerate`).
 
 The elementary divisor theory of nondegenerate integral alternating forms then applies to the
-underlying integral lattice. Its type `d₁ ∣ ⋯ ∣ d_g`, all positive, is
-`SymplecticOLattice.polarizationType`: `L` has a basis `e₁, …, e_g, f₁, …, f_g` with
-`⟨eᵢ, fᵢ⟩ = dᵢ` and all other pairings of basis vectors zero. The order action plays no role here;
-for `O = ℤ` this is the type of the polarization the lattice defines. The dual index is the square
-of the product of the type (`SymplecticOLattice.dualIndex_eq_prod_polarizationType_sq`), so `L` is
-self-dual exactly when every `dᵢ` is one
-(`SymplecticOLattice.dualIndex_eq_one_iff_forall_polarizationType_eq_one`).
+underlying integral lattice. Its type $`d_1 \mid \cdots \mid d_g`, all positive, is
+{forward (full := TauCeti.SymplecticOLattice.polarizationType)}`SymplecticOLattice.polarizationType`:
+$`L` has a basis $`e_1, \ldots, e_g, f_1, \ldots, f_g` with $`\langle e_i, f_i\rangle = d_i` and all
+other pairings of basis vectors zero. The order action plays no role here; for $`O = \mathbb{Z}`
+this is the type of the polarization the lattice defines. The dual index is the square of the
+product of the type
+({forward (full := TauCeti.SymplecticOLattice.dualIndex_eq_prod_polarizationType_sq)}`SymplecticOLattice.dualIndex_eq_prod_polarizationType_sq`),
+so $`L` is self-dual exactly when every $`d_i` is one
+({forward (full := TauCeti.SymplecticOLattice.dualIndex_eq_one_iff_forall_polarizationType_eq_one)}`SymplecticOLattice.dualIndex_eq_one_iff_forall_polarizationType_eq_one`).
 
 ## References
 
-* K.-W. Lan, *Arithmetic compactifications of PEL-type Shimura varieties*, §1.2.1 and
+* K.-W. Lan, _Arithmetic compactifications of PEL-type Shimura varieties_, §1.2.1 and
   Definition 1.4.1.1.
-* C. Birkenhake and H. Lange, *Complex Abelian Varieties*, 2nd ed., Grundlehren 302 (2004),
+* C. Birkenhake and H. Lange, _Complex Abelian Varieties_, 2nd ed., Grundlehren 302 (2004),
   §3.1 (the type of a polarization).
 -/
 
@@ -52,9 +58,9 @@ section DualIndex
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The dual index is the Gram determinant.** In every `ℤ`-basis `b` of the lattice, the index
-`[L^# : L]` is the absolute value of the determinant of the matrix `⟨bᵢ, bⱼ⟩` of the integral
-pairing. -/
+/-- *The dual index is the Gram determinant.* In every $`\mathbb{Z}`-basis {lean}`b` of the lattice,
+the index $`[L^\# : L]` is the absolute value of the determinant of the matrix
+$`\langle b_i, b_j\rangle` of the integral pairing. -/
 theorem dualIndex_eq_natAbs_det (b : Basis ι ℤ L.lattice) :
     L.dualIndex = (LinearMap.BilinForm.toMatrix b L.integralPairing).det.natAbs := by
   rw [← L.pairing.relIndex_dualSubmodule_eq_natAbs_det L.nondegenerate L.lattice
@@ -63,7 +69,7 @@ theorem dualIndex_eq_natAbs_det (b : Basis ι ℤ L.lattice) :
   -- Restricting scalars does not change the underlying additive subgroup.
   rfl
 
-/-- The Gram determinant of the integral pairing is nonzero in every `ℤ`-basis. -/
+/-- The Gram determinant of the integral pairing is nonzero in every $`\mathbb{Z}`-basis. -/
 theorem det_toMatrix_integralPairing_ne_zero (b : Basis ι ℤ L.lattice) :
     (LinearMap.BilinForm.toMatrix b L.integralPairing).det ≠ 0 := by
   rw [← Int.natAbs_ne_zero, ← L.dualIndex_eq_natAbs_det b]
@@ -71,15 +77,16 @@ theorem det_toMatrix_integralPairing_ne_zero (b : Basis ι ℤ L.lattice) :
 
 end DualIndex
 
-/-- The integral pairing is nondegenerate over `ℤ`. -/
+/-- The integral pairing is nondegenerate over $`\mathbb{Z}`. -/
 theorem integralPairing_nondegenerate : L.integralPairing.Nondegenerate :=
   (LinearMap.BilinForm.nondegenerate_iff_det_ne_zero (Free.chooseBasis ℤ L.lattice)).mpr
     (L.det_toMatrix_integralPairing_ne_zero _)
 
-/-- **The polarization type** of a symplectic lattice: the elementary divisors
-`d₁ ∣ d₂ ∣ ⋯ ∣ d_g`, all positive, of its integral alternating pairing, where `2g` is the rank of
-the lattice. In a suitable `ℤ`-basis `e₁, …, e_g, f₁, …, f_g` the pairing has
-`⟨eᵢ, fᵢ⟩ = dᵢ = -⟨fᵢ, eᵢ⟩` and all other pairings zero. The order action is forgotten. -/
+/-- *The polarization type* of a symplectic lattice: the elementary divisors
+$`d_1 \mid d_2 \mid \cdots \mid d_g`, all positive, of its integral alternating pairing, where $`2g`
+is the rank of the lattice. In a suitable $`\mathbb{Z}`-basis $`e_1, \ldots, e_g, f_1, \ldots, f_g`
+the pairing has $`\langle e_i, f_i\rangle = d_i = -\langle f_i, e_i\rangle` and all other pairings
+zero. The order action is forgotten. -/
 def polarizationType : Fin (finrank ℤ L.lattice / 2) → ℤ :=
   L.integralPairing_isAlt.polarizationType L.integralPairing_nondegenerate
 
@@ -97,8 +104,8 @@ theorem polarizationType_dvd {i j : Fin (finrank ℤ L.lattice / 2)} (hij : i �
     L.polarizationType i ∣ L.polarizationType j :=
   L.integralPairing_isAlt.polarizationType_dvd _ hij
 
-/-- The integral pairing has the matrix `[[0, D], [-D, 0]]`, `D` the diagonal of the polarization
-type, in some `ℤ`-basis of the lattice. -/
+/-- The integral pairing has the matrix $`[[0, D], [-D, 0]]`, $`D` the diagonal of the polarization
+type, in some $`\mathbb{Z}`-basis of the lattice. -/
 theorem exists_basis_toMatrix_eq_polarizationType :
     ∃ b : Basis (Fin (finrank ℤ L.lattice / 2) ⊕ Fin (finrank ℤ L.lattice / 2)) ℤ L.lattice,
       LinearMap.BilinForm.toMatrix b L.integralPairing =
@@ -106,9 +113,10 @@ theorem exists_basis_toMatrix_eq_polarizationType :
           (-Matrix.diagonal L.polarizationType) 0 :=
   L.integralPairing_isAlt.exists_basis_toMatrix_eq_polarizationType _
 
-/-- **The polarization type is the unique elementary divisor chain**: if the integral pairing has
-matrix `[[0, D], [-D, 0]]` in a basis indexed by `Fin g ⊕ Fin g`, with `D = diag(d₁, …, d_g)` and
-`d` a nonnegative divisibility chain, then `d` is the polarization type. -/
+/-- *The polarization type is the unique elementary divisor chain*: if the integral pairing has
+matrix $`[[0, D], [-D, 0]]` in a basis indexed by {lean}`Fin g ⊕ Fin g`, with
+$`D = \operatorname{diag}(d_1, \ldots, d_g)` and {lean}`d` a nonnegative divisibility chain, then
+{lean}`d` is the polarization type. -/
 theorem polarizationType_eq {g : ℕ} (hg : finrank ℤ L.lattice / 2 = g)
     {b : Basis (Fin g ⊕ Fin g) ℤ L.lattice} {d : Fin g → ℤ} (hd : ∀ i, 0 ≤ d i)
     (hdd : ∀ i j, i ≤ j → d i ∣ d j)
@@ -117,8 +125,8 @@ theorem polarizationType_eq {g : ℕ} (hg : finrank ℤ L.lattice / 2 = g)
     L.polarizationType = d ∘ Fin.cast hg :=
   L.integralPairing_isAlt.polarizationType_eq _ hg hd hdd hb
 
-/-- **The dual index is the square of the product of the polarization type**:
-`[L^# : L] = (d₁ ⋯ d_g)²`. -/
+/-- *The dual index is the square of the product of the polarization type*:
+$`[L^\# : L] = (d_1 \cdots d_g)^2`. -/
 theorem dualIndex_eq_prod_polarizationType_sq :
     (L.dualIndex : ℤ) = (∏ i, L.polarizationType i) ^ 2 := by
   classical

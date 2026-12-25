@@ -7,38 +7,44 @@ module
 
 public import TauCeti.Logic.Propositional.Resolution.AsymmetricTautology
 import TauCeti.Logic.Propositional.Resolution.Completeness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clausal proofs with deletion
 
-A clausal proof from a formula `F` in conjunctive normal form is a list of steps, each of which
+A clausal proof from a formula $`F` in conjunctive normal form is a list of steps, each of which
 adds a clause to the current formula or deletes a clause from it. In a DRAT proof every added
 clause has the reverse unit propagation property, or is a resolution asymmetric tautology, with
 respect to the formula at that point; deletions need no check.
 
 Each step of a DRAT proof preserves satisfiability, so a DRAT proof that reaches a formula with
-the empty clause refutes `F`. Conversely, a resolution refutation of `F`, read from its oldest
+the empty clause refutes $`F`. Conversely, a resolution refutation of $`F`, read from its oldest
 clause, adds clauses with the reverse unit propagation property only. Thus a formula is
 unsatisfiable exactly when it has a DRAT proof that reaches the empty clause.
 
 ## Main definitions
 
-* `TauCeti.Propositional.ProofStep V`: a step `add C` or `delete C` of a clausal proof.
-* `TauCeti.Propositional.applySteps F π`: the formula obtained from `F` along the steps `π`.
-* `TauCeti.Propositional.IsDRATProof F π`: every clause that `π` adds has the reverse unit
+* {forward_lean}`TauCeti.Propositional.ProofStep V`: a step
+  {forward_lean (ns := TauCeti.Propositional.ProofStep)}`add C` or
+  {forward_lean (ns := TauCeti.Propositional.ProofStep)}`delete C` of a clausal proof.
+* `TauCeti.Propositional.applySteps F π`: the formula obtained from $`F` along the steps $`\pi`.
+* `TauCeti.Propositional.IsDRATProof F π`: every clause that $`\pi` adds has the reverse unit
   propagation property or is a resolution asymmetric tautology at that point.
 
 ## Main results
 
-* `TauCeti.Propositional.satisfiable_applySteps`: a DRAT proof preserves satisfiability.
-* `TauCeti.Propositional.not_satisfiable_of_isDRATProof`: a DRAT proof that reaches the empty
-  clause refutes the formula.
-* `TauCeti.Propositional.exists_forall_isRUP_of_not_satisfiable`: an unsatisfiable set of clauses
-  has a refutation that adds clauses with the reverse unit propagation property only.
-* `TauCeti.Propositional.exists_isDRATProof_of_not_satisfiable`: an unsatisfiable formula has a
-  DRAT proof of `add` steps only that reaches the empty clause.
-* `TauCeti.Propositional.not_satisfiable_iff_exists_isDRATProof`: a formula is unsatisfiable
-  exactly when a DRAT proof from it reaches the empty clause.
+* {forward}`TauCeti.Propositional.satisfiable_applySteps`: a DRAT proof preserves satisfiability.
+* {forward}`TauCeti.Propositional.not_satisfiable_of_isDRATProof`: a DRAT proof that reaches the
+  empty clause refutes the formula.
+* {forward}`TauCeti.Propositional.exists_forall_isRUP_of_not_satisfiable`: an unsatisfiable set of
+  clauses has a refutation that adds clauses with the reverse unit propagation property only.
+* {forward}`TauCeti.Propositional.exists_isDRATProof_of_not_satisfiable`: an unsatisfiable formula
+  has a DRAT proof of {forward (full := TauCeti.Propositional.ProofStep.add)}`add` steps only that
+  reaches the empty clause.
+* {forward}`TauCeti.Propositional.not_satisfiable_iff_exists_isDRATProof`: a formula is
+  unsatisfiable exactly when a DRAT proof from it reaches the empty clause.
 
 ## References
 
@@ -54,21 +60,21 @@ namespace TauCeti.Propositional
 
 /-- A step of a clausal proof adds or deletes a clause. -/
 inductive ProofStep (V : Type*)
-  /-- Add the clause `C`. -/
+  /-- Add the clause {lean}`C`. -/
   | add (C : Clause V)
-  /-- Delete the clause `C`. -/
+  /-- Delete the clause {lean}`C`. -/
   | delete (C : Clause V)
 
 variable {V : Type*} [DecidableEq V]
 
-/-- The formula obtained from `F` by a list of proof steps. -/
+/-- The formula obtained from {lean}`F` by a list of proof steps. -/
 def applySteps (F : CNF V) : List (ProofStep V) → CNF V
   | [] => F
   | .add C :: π => applySteps (insert C F) π
   | .delete C :: π => applySteps (F.erase C) π
 
-/-- A DRAT proof from `F`: every added clause has the reverse unit propagation property or is a
-resolution asymmetric tautology with respect to the formula at that point. -/
+/-- A DRAT proof from {lean}`F`: every added clause has the reverse unit propagation property or is
+a resolution asymmetric tautology with respect to the formula at that point. -/
 def IsDRATProof (F : CNF V) : List (ProofStep V) → Prop
   | [] => True
   | .add C :: π => (IsRUP (F : Set (Clause V)) C ∨ ∃ l, IsRAT (F : Set (Clause V)) C l) ∧
@@ -81,12 +87,12 @@ variable {F : CNF V} {C : Clause V} {π π₁ π₂ : List (ProofStep V)}
 @[simp]
 theorem applySteps_nil (F : CNF V) : applySteps F [] = F := by rw [applySteps]
 
-/-- A step `add C` inserts `C`. -/
+/-- A step {forward_lean (ns := TauCeti.Propositional.ProofStep)}`add C` inserts {lean}`C`. -/
 @[simp]
 theorem applySteps_cons_add : applySteps F (.add C :: π) = applySteps (insert C F) π := by
   rw [applySteps]
 
-/-- A step `delete C` erases `C`. -/
+/-- A step {forward_lean (ns := TauCeti.Propositional.ProofStep)}`delete C` erases {lean}`C`. -/
 @[simp]
 theorem applySteps_cons_delete : applySteps F (.delete C :: π) = applySteps (F.erase C) π := by
   rw [applySteps]
@@ -99,7 +105,8 @@ theorem applySteps_append (F : CNF V) (π₁ π₂ : List (ProofStep V)) :
   | cons s π ih =>
     cases s <;> simp only [List.cons_append, applySteps_cons_add, applySteps_cons_delete, ih]
 
-/-- A list of `add` steps adds its clauses to the formula. -/
+/-- A list of {name (full := TauCeti.Propositional.ProofStep.add)}`add` steps adds its clauses to
+the formula. -/
 theorem applySteps_map_add (F : CNF V) (L : List (Clause V)) :
     applySteps F (L.map .add) = F ∪ L.toFinset := by
   induction L generalizing F with
@@ -110,8 +117,8 @@ theorem applySteps_map_add (F : CNF V) (L : List (Clause V)) :
 @[simp]
 theorem isDRATProof_nil (F : CNF V) : IsDRATProof F [] := trivial
 
-/-- A step `add C` needs `C` to have the reverse unit propagation property or to be a
-resolution asymmetric tautology. -/
+/-- A step {forward_lean (ns := TauCeti.Propositional.ProofStep)}`add C` needs {lean}`C` to have the
+reverse unit propagation property or to be a resolution asymmetric tautology. -/
 @[simp]
 theorem isDRATProof_cons_add :
     IsDRATProof F (.add C :: π) ↔
@@ -119,7 +126,7 @@ theorem isDRATProof_cons_add :
         IsDRATProof (insert C F) π :=
   Iff.rfl
 
-/-- A step `delete C` needs no check. -/
+/-- A step {forward_lean (ns := TauCeti.Propositional.ProofStep)}`delete C` needs no check. -/
 @[simp]
 theorem isDRATProof_cons_delete :
     IsDRATProof F (.delete C :: π) ↔ IsDRATProof (F.erase C) π :=
@@ -137,8 +144,9 @@ theorem isDRATProof_append :
       simp only [List.cons_append, isDRATProof_cons_add, applySteps_cons_add, ih, and_assoc]
     | delete D => simp only [List.cons_append, isDRATProof_cons_delete, applySteps_cons_delete, ih]
 
-/-- A list of `add` steps is a DRAT proof when each added clause has the reverse unit
-propagation property with respect to `F` together with the clauses added before it. -/
+/-- A list of {name (full := TauCeti.Propositional.ProofStep.add)}`add` steps is a DRAT proof when
+each added clause has the reverse unit propagation property with respect to {lean}`F` together with
+the clauses added before it. -/
 theorem isDRATProof_map_add_of_isRUP {L : List (Clause V)}
     (h : ∀ L₁ C L₂, L = L₁ ++ C :: L₂ → IsRUP ((F : Set (Clause V)) ∪ {D | D ∈ L₁}) C) :
     IsDRATProof F (L.map .add) := by
@@ -152,7 +160,7 @@ theorem isDRATProof_map_add_of_isRUP {L : List (Clause V)}
         Set.mem_ofPred_eq, List.mem_cons] at hE ⊢
       tauto
 
-/-- **Soundness of DRAT.** A DRAT proof from a satisfiable formula leads to a satisfiable
+/-- *Soundness of DRAT.* A DRAT proof from a satisfiable formula leads to a satisfiable
 formula. -/
 theorem satisfiable_applySteps {F : CNF V} {π : List (ProofStep V)} (h : IsDRATProof F π)
     (hF : Satisfiable (F : Set (Clause V))) :
@@ -175,14 +183,14 @@ theorem satisfiable_applySteps {F : CNF V} {π : List (ProofStep V)} (h : IsDRAT
       exact ih (isDRATProof_cons_delete.1 h)
         (hF.mono (Finset.coe_subset.2 (Finset.erase_subset D F)))
 
-/-- A DRAT proof that reaches a formula with the empty clause refutes `F`. -/
+/-- A DRAT proof that reaches a formula with the empty clause refutes {lean}`F`. -/
 theorem not_satisfiable_of_isDRATProof (h : IsDRATProof F π) (he : ∅ ∈ applySteps F π) :
     ¬ Satisfiable (F : Set (Clause V)) := fun hF ↦
   not_satisfiable_of_empty_mem (Finset.mem_coe.2 he) (satisfiable_applySteps h hF)
 
-/-- **Completeness of RUP refutations.** An unsatisfiable set `S` of clauses has a list `L` of
+/-- *Completeness of RUP refutations.* An unsatisfiable set {lean}`S` of clauses has a list $`L` of
 clauses that contains the empty clause, in which each clause has the reverse unit propagation
-property with respect to `S` together with the clauses before it. -/
+property with respect to {lean}`S` together with the clauses before it. -/
 theorem exists_forall_isRUP_of_not_satisfiable {S : Set (Clause V)} (h : ¬ Satisfiable S) :
     ∃ L : List (Clause V), ∅ ∈ L ∧ ∀ L₁ C L₂, L = L₁ ++ C :: L₂ → IsRUP (S ∪ {D | D ∈ L₁}) C := by
   obtain ⟨L, hL, he, -⟩ := exists_isDerivation_of_not_satisfiable h
@@ -192,8 +200,9 @@ theorem exists_forall_isRUP_of_not_satisfiable {S : Set (Clause V)} (h : ¬ Sati
   exact hL.isRUP.mono_left
     (Set.union_subset_union (Set.sep_subset _ _) fun D hD ↦ List.mem_reverse.1 hD)
 
-/-- **Completeness of DRAT.** An unsatisfiable formula has a DRAT proof of `add` steps only that
-reaches a formula with the empty clause. -/
+/-- *Completeness of DRAT.* An unsatisfiable formula has a DRAT proof of
+{name (full := TauCeti.Propositional.ProofStep.add)}`add` steps only that reaches a formula with the
+empty clause. -/
 theorem exists_isDRATProof_of_not_satisfiable (h : ¬ Satisfiable (F : Set (Clause V))) :
     ∃ L : List (Clause V), IsDRATProof F (L.map .add) ∧ ∅ ∈ applySteps F (L.map .add) := by
   obtain ⟨L, he, hL⟩ := exists_forall_isRUP_of_not_satisfiable h

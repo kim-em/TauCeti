@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.Submodule.Relation.Regular.Basic
 
+set_option doc.verso true
+
 /-!
 # Maps of regular quotients
 

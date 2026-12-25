@@ -9,15 +9,20 @@ public import Mathlib.Algebra.Category.ModuleCat.Semi
 public import TauCeti.Algebra.Coalgebra.Conilpotent
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coassoc
 public import TauCeti.LinearAlgebra.TensorCoalgebra.ReducedCompleted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonconilpotence of completed reduced tensor words
 
-The iterates `CompletedReducedTensorWords.iteratedDeconcatenation` take values in products over
-positive block lengths, just as `CompletedReducedTensorWords.deconcatenation` does for one cut.
-The coordinate with all block lengths one detects the component of length one more than the
-number of cuts. Thus
-`CompletedReducedTensorWords.not_isConilpotent_of_forall_nontrivial_tensorPower`
+The iterates
+{forward (full := TauCeti.CompletedReducedTensorWords.iteratedDeconcatenation)}`CompletedReducedTensorWords.iteratedDeconcatenation`
+take values in products over positive block lengths, just as
+{name (full := TauCeti.CompletedReducedTensorWords.deconcatenation)}`CompletedReducedTensorWords.deconcatenation`
+does for one cut. The coordinate with all block lengths one detects the component of length one more
+than the number of cuts. Thus
+{forward (full := TauCeti.CompletedReducedTensorWords.not_isConilpotent_of_forall_nontrivial_tensorPower)}`CompletedReducedTensorWords.not_isConilpotent_of_forall_nontrivial_tensorPower`
 follows by taking a completed word with a nonzero component in every positive length.
 -/
 
@@ -65,7 +70,7 @@ theorem cutLength_succ_eq_mk (n : ℕ) (p : Fin (n + 2) → Pos) :
     rw [cutLength_succ, Fin.sum_univ_succ]
     exact congrArg ((p 0).val + ·) (ih (p ∘ Fin.succ))
 
-/-- A tuple of `n + 1` single-letter blocks has total length `n + 1`. -/
+/-- A tuple of $`n + 1` single-letter blocks has total length $`n + 1`. -/
 @[simp] theorem cutLength_const_one (n : ℕ) : cutLength n (fun _ ↦ 1) = ⟨n + 1, n.succ_pos⟩ := by
   apply Subtype.ext
   simp
@@ -89,7 +94,7 @@ noncomputable abbrev cutTarget : (n : ℕ) → (Fin (n + 1) → Pos) → Semimod
 
 -- The same equations compute the inverse using `LinearEquiv.refl_symm` and
 -- `LinearEquiv.trans_symm` and `TensorProduct.congr_symm`.
-/-- Split the tensor power of total length `cutLength n p` into the prescribed blocks. -/
+/-- Split the tensor power of total length {lean}`cutLength n p` into the prescribed blocks. -/
 noncomputable def cutEquiv : (n : ℕ) → (p : Fin (n + 1) → Pos) →
     TensorPower R (cutLength n p).val M ≃ₗ[R] cutTarget R M n p
   | 0, _ => LinearEquiv.refl R _
@@ -106,7 +111,7 @@ noncomputable def cutEquiv : (n : ℕ) → (p : Fin (n + 1) → Pos) →
       (TensorProduct.congr (LinearEquiv.refl R _) (cutEquiv R M n (p ∘ Fin.succ))) := by
   rw [cutEquiv]
 
-/-- The `n`-fold reduced coproduct, with a coordinate for every tuple of `n + 1` positive
+/-- The {lean}`n`-fold reduced coproduct, with a coordinate for every tuple of $`n + 1` positive
 block lengths. -/
 noncomputable def iteratedDeconcatenation (n : ℕ) : CompletedReducedTensorWords R M →ₗ[R]
     ∀ p : Fin (n + 1) → Pos, cutTarget R M n p :=
@@ -127,7 +132,7 @@ theorem iteratedDeconcatenation_eq_cutEquiv (n : ℕ) (x : CompletedReducedTenso
     (p : Fin 1 → Pos) : iteratedDeconcatenation R M 0 x p = x (p 0) := by
   rw [iteratedDeconcatenation_eq_cutEquiv, cutEquiv_zero, LinearEquiv.refl_apply]
 
-/-- Successor iteration cuts off the first block by `deconcatenation` and splits the remaining
+/-- Successor iteration cuts off the first block by {name}`deconcatenation` and splits the remaining
 block into the tail of the tuple of lengths. -/
 theorem iteratedDeconcatenation_succ (n : ℕ) (x : CompletedReducedTensorWords R M)
     (p : Fin (n + 2) → Pos) :
@@ -142,8 +147,8 @@ theorem iteratedDeconcatenation_succ (n : ℕ) (x : CompletedReducedTensorWords 
   rw [eq_of_heq h]
 
 -- Keep the vanishing criterion out of simp to avoid introducing a universal quantifier.
-/-- The `n`-fold reduced coproduct vanishes exactly when all components of length
-greater than `n` vanish. -/
+/-- The {lean}`n`-fold reduced coproduct vanishes exactly when all components of length
+greater than {lean}`n` vanish. -/
 theorem iteratedDeconcatenation_eq_zero_iff (n : ℕ) (x : CompletedReducedTensorWords R M) :
     iteratedDeconcatenation R M n x = 0 ↔ ∀ q : Pos, n < q.val → x q = 0 := by
   constructor
@@ -230,7 +235,7 @@ theorem iteratedDeconcatenation_ofFinite (n : ℕ) (x : ReducedTensorWords R M)
   simpa only [iteratedDeconcatenation_eq_cutEquiv, ofFinite_apply, ReducedTensorWords.component_def,
     ← DirectSum.apply_eq_component, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] using h.symm
 
-/-- The coordinate with all blocks of length one detects the component of length `n + 1`. -/
+/-- The coordinate with all blocks of length one detects the component of length $`n + 1`. -/
 theorem iteratedDeconcatenation_ne_zero_of_component_ne_zero (n : ℕ)
     {x : CompletedReducedTensorWords R M} (h : x ⟨n + 1, n.succ_pos⟩ ≠ 0) :
     iteratedDeconcatenation R M n x ≠ 0 := by
@@ -241,7 +246,8 @@ theorem iteratedDeconcatenation_ne_zero_of_component_ne_zero (n : ℕ)
   exact h hc
 
 /-- A completed reduced tensor coalgebra is conilpotent if some iterate of reduced
-`iteratedDeconcatenation` vanishes on each element, with the iterate allowed to depend on it. -/
+{name}`iteratedDeconcatenation` vanishes on each element, with the iterate allowed to depend on it.
+-/
 def IsConilpotent : Prop :=
   ∀ x : CompletedReducedTensorWords R M, ∃ n, iteratedDeconcatenation R M n x = 0
 
@@ -252,7 +258,7 @@ theorem isConilpotent_iff : IsConilpotent R M ↔
     ∀ x : CompletedReducedTensorWords R M, ∃ n, iteratedDeconcatenation R M n x = 0 :=
   Iff.rfl
 
-/-- If every positive tensor power of `M` is nontrivial, a completed reduced word with a
+/-- If every positive tensor power of {lean}`M` is nontrivial, a completed reduced word with a
 nonzero component in every length survives every iterate of reduced deconcatenation. -/
 theorem not_isConilpotent_of_forall_nontrivial_tensorPower
     (h : ∀ n : ℕ, 0 < n → Nontrivial (TensorPower R n M)) : ¬ IsConilpotent R M := by

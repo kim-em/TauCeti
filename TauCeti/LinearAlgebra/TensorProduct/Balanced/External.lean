@@ -9,6 +9,8 @@ public import TauCeti.Algebra.TensorProduct.External
 public import Mathlib.LinearAlgebra.TensorProduct.Associator
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Unit
 
+set_option doc.verso true
+
 /-!
 # Interchange of external and balanced tensor products
 
@@ -123,12 +125,13 @@ variable (M L N P : Type*)
 
 local notation "C" => A ⊗[k] B
 
-/-- Balancing `M ⊗[k] B` against `A ⊗[k] P` over `A ⊗[k] B` is
-`k`-linearly equivalent to `M ⊗[k] P`. -/
+/-- Balancing $`M \otimes_{k} B` against $`A \otimes_{k} P` over $`A \otimes_{k} B` is
+{lean}`k`-linearly equivalent to $`M \otimes_{k} P`. -/
 def mixedForward : BalancedTensorProduct k C (M ⊗[k] B) (A ⊗[k] P) ≃ₗ[k] M ⊗[k] P :=
   (interchange k A B M B A P).trans (TensorProduct.congr (rid k A M) (lid k B P))
 
-/-- The forward mixed comparison absorbs the right `A` action and the left `B` action. -/
+/-- The forward mixed comparison absorbs the right {lean}`A` action and the left {lean}`B` action.
+-/
 @[simp] theorem mixedForward_tmul (m : M) (b : B) (a : A) (p : P) :
     mixedForward k A B M P (tmul k C (m ⊗ₜ[k] b) (a ⊗ₜ[k] p)) = (op a • m) ⊗ₜ[k] (b • p) := by
   simp [mixedForward]
@@ -140,12 +143,13 @@ def mixedForward : BalancedTensorProduct k C (M ⊗[k] B) (A ⊗[k] P) ≃ₗ[k]
   apply (mixedForward k A B M P).injective
   simp
 
-/-- Balancing `A ⊗[k] L` against `N ⊗[k] B` over `A ⊗[k] B` is
-`k`-linearly equivalent to `N ⊗[k] L`. -/
+/-- Balancing $`A \otimes_{k} L` against $`N \otimes_{k} B` over $`A \otimes_{k} B` is
+{lean}`k`-linearly equivalent to $`N \otimes_{k} L`. -/
 def mixedReverse : BalancedTensorProduct k C (A ⊗[k] L) (N ⊗[k] B) ≃ₗ[k] N ⊗[k] L :=
   (interchange k A B A L N B).trans (TensorProduct.congr (lid k A N) (rid k B L))
 
-/-- The reverse mixed comparison absorbs the left `A` action and the right `B` action. -/
+/-- The reverse mixed comparison absorbs the left {lean}`A` action and the right {lean}`B` action.
+-/
 @[simp] theorem mixedReverse_tmul (a : A) (l : L) (n : N) (b : B) :
     mixedReverse k A B L N (tmul k C (a ⊗ₜ[k] l) (n ⊗ₜ[k] b)) = (a • n) ⊗ₜ[k] (op b • l) := by
   simp [mixedReverse]

@@ -7,24 +7,30 @@ module
 
 public import TauCeti.LinearAlgebra.TotallyReal.Euclidean
 public import TauCeti.LinearAlgebra.TotallyReal.Maslov.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Loops of images of `ℝⁿ` under paths of invertible matrices
+# Loops of images of $`\mathbb{R}^n` under paths of invertible matrices
 
-A continuous path `M` of invertible complex matrices whose images of the real subspace `ℝⁿ ⊆ ℂⁿ`
-close up frames the loop `t ↦ M t ℝⁿ` (`Matrix.realImage`) of maximal totally real subspaces of
-`ℂⁿ`. A continuous two-parameter family of such paths is a homotopy of these loops, along which
-the Maslov index is constant. For an invertible matrix `M`, the Maslov phase of `M ℝⁿ` relative to
-`ℝⁿ` is `det M / conj (det M)`, which is `det U ^ 2` for a unitary matrix `U`.
+A continuous path $`M` of invertible complex matrices whose images of the real subspace
+$`\mathbb{R}^n \subseteq \mathbb{C}^n` close up frames the loop $`t \mapsto M t \mathbb{R}^n`
+({name}`Matrix.realImage`) of maximal totally real subspaces of $`\mathbb{C}^n`. A continuous
+two-parameter family of such paths is a homotopy of these loops, along which the Maslov index is
+constant. For an invertible matrix $`M`, the Maslov phase of $`M \mathbb{R}^n` relative to
+$`\mathbb{R}^n` is $`\det M / \operatorname{conj}(\det M)`, which is $`\det U^2` for a unitary
+matrix $`U`.
 
 ## Main declarations
 
-* `TauCeti.TotallyRealLoop.ofRealImage`: the loop `t ↦ M t ℝⁿ` of a continuous path `M` of
-  invertible matrices whose images of `ℝⁿ` close up.
-* `TauCeti.TotallyRealLoop.maslovIndex_eq_of_realImage_homotopy`: homotopy invariance of the
-  Maslov index along a continuous family of such paths.
-* `Matrix.maslovPhase_eq_det_div_conj_det`: the Maslov phase of `M ℝⁿ` relative to `ℝⁿ`.
-* `Matrix.UnitaryGroup.maslovPhase_eq_det_sq`: its unitary case `det U ^ 2`.
+* {forward}`TauCeti.TotallyRealLoop.ofRealImage`: the loop $`t \mapsto M t \mathbb{R}^n` of a
+  continuous path $`M` of invertible matrices whose images of $`\mathbb{R}^n` close up.
+* {forward}`TauCeti.TotallyRealLoop.maslovIndex_eq_of_realImage_homotopy`: homotopy invariance of
+  the Maslov index along a continuous family of such paths.
+* {forward}`Matrix.maslovPhase_eq_det_div_conj_det`: the Maslov phase of $`M \mathbb{R}^n` relative
+  to $`\mathbb{R}^n`.
+* {forward}`Matrix.UnitaryGroup.maslovPhase_eq_det_sq`: its unitary case $`\det U^2`.
 -/
 
 public section
@@ -38,8 +44,9 @@ namespace TauCeti
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The loop `t ↦ M t ℝⁿ` of maximal totally real subspaces of `ℂⁿ` framed by a continuous path
-`M` of invertible matrices whose images of `ℝⁿ` close up. -/
+/-- The loop $`t \mapsto M t \mathbb{R}^n` of maximal totally real subspaces of $`\mathbb{C}^n`
+framed by a continuous path {lean}`M` of invertible matrices whose images of $`\mathbb{R}^n` close
+up. -/
 def TotallyRealLoop.ofRealImage (M : I → GL n ℂ) (hM : Continuous M)
     (h01 : (M 0 : Matrix n n ℂ).realImage = (M 1 : Matrix n n ℂ).realImage) :
     TotallyRealLoop (EuclideanSpace ℂ n) where
@@ -49,16 +56,18 @@ def TotallyRealLoop.ofRealImage (M : I → GL n ℂ) (hM : Continuous M)
     GeneralLinearGroup.continuous_toEuclideanCLE hM, fun _ ↦ realImage_eq_map_toEuclideanCLE _⟩
   toFun_zero_eq_toFun_one := h01
 
-/-- The loop of images of `ℝⁿ` under `M` at time `t` is `M t ℝⁿ`. -/
+/-- The loop of images of $`\mathbb{R}^n` under {lean}`M` at time {lean}`t` is $`M t \mathbb{R}^n`.
+-/
 @[simp]
 theorem TotallyRealLoop.ofRealImage_apply (M : I → GL n ℂ) (hM : Continuous M)
     (h01 : (M 0 : Matrix n n ℂ).realImage = (M 1 : Matrix n n ℂ).realImage) (t : I) :
     ofRealImage M hM h01 t = (M t : Matrix n n ℂ).realImage :=
   (rfl)
 
-/-- **Homotopy invariance through images of `ℝⁿ`.** Two loops of maximal totally real subspaces of
-`ℂⁿ` have the same Maslov index when they are the loops `t ↦ F (0, t) ℝⁿ` and `t ↦ F (1, t) ℝⁿ`
-of a continuous family `F` of invertible matrices along which every loop `t ↦ F (s, t) ℝⁿ` closes
+/-- *Homotopy invariance through images of $`\mathbb{R}^n`.* Two loops of maximal totally real
+subspaces of $`\mathbb{C}^n` have the same Maslov index when they are the loops
+$`t \mapsto F (0, t) \mathbb{R}^n` and $`t \mapsto F (1, t) \mathbb{R}^n` of a continuous family
+{lean}`F` of invertible matrices along which every loop $`t \mapsto F (s, t) \mathbb{R}^n` closes
 up. -/
 theorem TotallyRealLoop.maslovIndex_eq_of_realImage_homotopy
     (Λ₀ Λ₁ : TotallyRealLoop (EuclideanSpace ℂ n)) (F : I × I → GL n ℂ) (hF : Continuous F)
@@ -82,9 +91,10 @@ open TauCeti
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The Maslov phase of the maximal totally real subspace `M ℝⁿ` relative to `ℝⁿ`, for a matrix
-`M` (necessarily invertible), is `det M / conj (det M)`. The subspace is given as any `L = M ℝⁿ`,
-so that the lemma applies whatever proof of maximal total reality the phase carries. -/
+/-- The Maslov phase of the maximal totally real subspace $`M \mathbb{R}^n` relative to
+$`\mathbb{R}^n`, for a matrix {lean}`M` (necessarily invertible), is {lean}`det M / conj (det M)`.
+The subspace is given as any $`L = M \mathbb{R}^n`, so that the lemma applies whatever proof of
+maximal total reality the phase carries. -/
 theorem maslovPhase_eq_det_div_conj_det (M : Matrix n n ℂ) {L : Submodule ℝ (EuclideanSpace ℂ n)}
     (hL : IsMaximalTotallyReal
       ((LinearMap.lsmul ℂ (EuclideanSpace ℂ n) Complex.I).restrictScalars ℝ) L)
@@ -104,9 +114,10 @@ theorem maslovPhase_eq_det_div_conj_det (M : Matrix n n ℂ) {L : Submodule ℝ 
 
 namespace UnitaryGroup
 
-/-- The Maslov phase of the Lagrangian `U ℝⁿ` relative to `ℝⁿ`, for a unitary matrix `U`, is
-`det U / conj (det U) = det U ^ 2`. The subspace is given as any `L = U ℝⁿ`, so that the lemma
-applies whatever proof of maximal total reality the phase carries. -/
+/-- The Maslov phase of the Lagrangian $`U \mathbb{R}^n` relative to $`\mathbb{R}^n`, for a unitary
+matrix {lean}`U`, is $`\det U / \operatorname{conj}(\det U) = \det U^2`. The subspace is given as
+any $`L = U \mathbb{R}^n`, so that the lemma applies whatever proof of maximal total reality the
+phase carries. -/
 theorem maslovPhase_eq_det_sq (U : unitaryGroup n ℂ) {L : Submodule ℝ (EuclideanSpace ℂ n)}
     (hL : IsMaximalTotallyReal
       ((LinearMap.lsmul ℂ (EuclideanSpace ℂ n) Complex.I).restrictScalars ℝ) L)

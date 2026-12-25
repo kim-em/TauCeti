@@ -10,39 +10,43 @@ public import Mathlib.RingTheory.Bialgebra.Primitive
 public import Mathlib.RingTheory.Bialgebra.SymmetricAlgebra
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.RankOne
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Primitive.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive elements of the rank-one symmetric algebra
 
-The symmetric algebra `SymmetricAlgebra R R` is the polynomial algebra `R[x]` on the primitive
-generator `x = ι R R 1`; with this comultiplication it is the coordinate bialgebra of the additive
-group `𝔾ₐ`. Its primitive elements are the homomorphisms `𝔾ₐ → 𝔾ₐ`, and a bialgebra endomorphism
-of `R[x]` is determined by the primitive element it sends `x` to.
+The symmetric algebra {name}`SymmetricAlgebra` $`R` $`R` is the polynomial algebra $`R[x]` on the
+primitive generator $`x = \iota R R 1`; with this comultiplication it is the coordinate bialgebra of
+the additive group $`\mathbb{G}_a`. Its primitive elements are the homomorphisms
+$`\mathbb{G}_a \to \mathbb{G}_a`, and a bialgebra endomorphism of $`R[x]` is determined by the
+primitive element it sends $`x` to.
 
-Identifying `R[x] ⊗[R] R[x]` with the bivariate polynomial ring `R[X][Y]`
-(`SymmetricAlgebra.tensorEquivBivariate`), the comultiplication
-sends `f(x)` to `f(X + Y)`, so `f(x)` is primitive exactly when `f(X + Y) = f(X) + f(Y)`, the
-additivity identity characterised in `TauCeti.Algebra.Polynomial.AdditivePolynomial`. Over a ring
-of prime characteristic `p` the primitive elements are the `p`-polynomials, the `R`-linear
-combinations of the powers `x ^ p ^ i` (the rank-one case of
-`SymmetricAlgebra.isPrimitiveElem_iff_mem_span_ι_pow`), and every bialgebra endomorphism of `R[x]`
-sends `x` to one of them. Over a `ℚ`-algebra, the primitive elements are the multiples of `x`
-(`SymmetricAlgebra.isPrimitiveElem_iff_mem_range_ι`, for every module).
+Identifying $`R[x] \otimes_{R} R[x]` with the bivariate polynomial ring $`R[X][Y]`
+({name}`SymmetricAlgebra.tensorEquivBivariate`), the comultiplication sends $`f(x)` to $`f(X + Y)`,
+so $`f(x)` is primitive exactly when $`f(X + Y) = f(X) + f(Y)`, the additivity identity
+characterised in {module}`TauCeti.Algebra.Polynomial.AdditivePolynomial`. Over a ring of prime
+characteristic $`p` the primitive elements are the $`p`-polynomials, the $`R`-linear combinations of
+the powers $`x^{p^i}` (the rank-one case of
+{name}`SymmetricAlgebra.isPrimitiveElem_iff_mem_span_ι_pow`), and every bialgebra endomorphism of
+$`R[x]` sends $`x` to one of them. Over a $`\mathbb{Q}`-algebra, the primitive elements are the
+multiples of $`x` ({name}`SymmetricAlgebra.isPrimitiveElem_iff_mem_range_ι`, for every module).
 
 ## Main results
 
-* `SymmetricAlgebra.isPrimitiveElem_aeval_ι_one_iff`: `f(x)` is primitive exactly when
-  `f(X + Y) = f(X) + f(Y)` in `R[X][Y]`.
-* `SymmetricAlgebra.isPrimitiveElem_iff_mem_span_ι_one_pow`: in prime characteristic `p`, the
-  primitive elements of `R[x]` are the `R`-linear combinations of the `x ^ p ^ i`.
-* `BialgHom.apply_ι_one_mem_span_ι_one_pow`: in prime characteristic `p`, a bialgebra endomorphism
-  of `R[x]` sends `x` to such a `p`-polynomial.
+* {forward}`SymmetricAlgebra.isPrimitiveElem_aeval_ι_one_iff`: $`f(x)` is primitive exactly when
+  $`f(X + Y) = f(X) + f(Y)` in $`R[X][Y]`.
+* {forward}`SymmetricAlgebra.isPrimitiveElem_iff_mem_span_ι_one_pow`: in prime characteristic $`p`,
+  the primitive elements of $`R[x]` are the $`R`-linear combinations of the $`x^{p^i}`.
+* {forward}`BialgHom.apply_ι_one_mem_span_ι_one_pow`: in prime characteristic $`p`, a bialgebra
+  endomorphism of $`R[x]` sends $`x` to such a $`p`-polynomial.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups*, Cambridge Studies in Advanced Mathematics 170, Cambridge
+* J. S. Milne, _Algebraic Groups_, Cambridge Studies in Advanced Mathematics 170, Cambridge
   University Press, 2017, Chapter 14 (unipotent groups in nonzero characteristic).
-* D. Goss, *Basic Structures of Function Field Arithmetic*, Springer, 1996, Chapter 1.
+* D. Goss, _Basic Structures of Function Field Arithmetic_, Springer, 1996, Chapter 1.
 -/
 
 public section
@@ -55,8 +59,8 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R] [IsCancelAdd R]
 
-/-- A polynomial `f(x)` in the primitive generator `x = ι R R 1` of the rank-one symmetric algebra
-is primitive exactly when `f(X + Y) = f(X) + f(Y)` in the bivariate polynomial ring. -/
+/-- A polynomial $`f(x)` in the primitive generator $`x = \iota R R 1` of the rank-one symmetric
+algebra is primitive exactly when $`f(X + Y) = f(X) + f(Y)` in the bivariate polynomial ring. -/
 theorem isPrimitiveElem_aeval_ι_one_iff {f : R[X]} :
     IsPrimitiveElem R (aeval (ι R R 1) f) ↔ aeval (C X + Y : R[X][Y]) f = C f + f.map C := by
   let : IsCancelAdd (SymmetricAlgebra R R) :=
@@ -74,9 +78,9 @@ end CommSemiring
 
 variable {R : Type*} [CommRing R]
 
-/-- Over a ring killed by a prime `p`, the primitive elements of the rank-one symmetric
-algebra `R[x]`, `x = ι R R 1`, are the `p`-polynomials: the `R`-linear combinations of the powers
-`x ^ p ^ i`. -/
+/-- Over a ring killed by a prime {lean}`p`, the primitive elements of the rank-one symmetric
+algebra $`R[x]`, $`x = \iota R R 1`, are the {lean}`p`-polynomials: the {lean}`R`-linear
+combinations of the powers $`x^{p^i}`. -/
 theorem isPrimitiveElem_iff_mem_span_ι_one_pow (p : ℕ) [Fact p.Prime] (hR : (p : R) = 0)
     {a : SymmetricAlgebra R R} :
     IsPrimitiveElem R a ↔ a ∈ Submodule.span R (Set.range fun i => ι R R 1 ^ p ^ i) := by
@@ -92,9 +96,10 @@ open SymmetricAlgebra
 
 variable {R : Type*} [CommRing R]
 
-/-- Over a ring killed by a prime `p`, a bialgebra endomorphism of the rank-one symmetric
-algebra `R[x]`, `x = ι R R 1`, sends `x` to a `p`-polynomial, an `R`-linear combination of the
-powers `x ^ p ^ i`: every endomorphism of the additive group is a `p`-polynomial. -/
+/-- Over a ring killed by a prime {lean}`p`, a bialgebra endomorphism of the rank-one symmetric
+algebra $`R[x]`, $`x = \iota R R 1`, sends $`x` to a {lean}`p`-polynomial, an {lean}`R`-linear
+combination of the powers $`x^{p^i}`: every endomorphism of the additive group is a
+{lean}`p`-polynomial. -/
 theorem apply_ι_one_mem_span_ι_one_pow (p : ℕ) [Fact p.Prime] (hR : (p : R) = 0)
     (φ : SymmetricAlgebra R R →ₐc[R] SymmetricAlgebra R R) :
     φ (ι R R 1) ∈ Submodule.span R (Set.range fun i => ι R R 1 ^ p ^ i) := by

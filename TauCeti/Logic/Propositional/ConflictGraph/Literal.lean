@@ -8,6 +8,8 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import TauCeti.Logic.Propositional.Clause
 
+set_option doc.verso true
+
 /-!
 # Conflict graphs of signed literals with clause labels
 

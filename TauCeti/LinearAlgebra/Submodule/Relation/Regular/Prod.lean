@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.Submodule.Relation.Regular.Map
 public import TauCeti.LinearAlgebra.Submodule.Relation.Product
 
+set_option doc.verso true
+
 /-!
 # Regular quotients of binary direct sums
 

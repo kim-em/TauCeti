@@ -8,35 +8,40 @@ module
 public import Mathlib.RingTheory.TensorProduct.Finite
 public import Mathlib.RingTheory.TensorProduct.Free
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars along a ring homomorphism
 
-For a ring homomorphism `f : A →+* B` and an `A`-module `M`, the extension of scalars of `M`
-along `f` is `B ⊗[A] M` for the `A`-algebra structure `f.toAlgebra` on `B`, written
-`B ⊗[A, f] M` in the docstrings. Installing `f.toAlgebra` as an instance is not possible in
-general: when `B = A` and `f` is not the identity it competes with `Algebra.id`, and on
-`A ⊗[A] M` the `A`-module structure acting on the left factor competes with the one acting
-through the base ring. The type synonym `TauCeti.TensorAlong f M` keeps `f.toAlgebra` local and
-carries only the `B`-module structure through the left factor, together with the `B`-module
-topology when `B` is a topological semiring.
+For a ring homomorphism $`f : A \to B` and an $`A`-module $`M`, the extension of scalars of $`M`
+along $`f` is $`B \otimes_{A} M` for the $`A`-algebra structure {name}`RingHom.toAlgebra` of $`f` on
+$`B`, written $`B \otimes_{A, f} M` in the docstrings. Installing {name}`RingHom.toAlgebra` of $`f`
+as an instance is not possible in general: when $`B = A` and $`f` is not the identity it competes
+with {name}`Algebra.id`, and on $`A \otimes_{A} M` the $`A`-module structure acting on the left
+factor competes with the one acting through the base ring. The type synonym
+{forward}`TauCeti.TensorAlong` applied to $`f` and $`M` keeps {name}`RingHom.toAlgebra` of $`f`
+local and carries only the $`B`-module structure through the left factor, together with the
+$`B`-module topology when $`B` is a topological semiring.
 
 ## Main definitions
 
-* `TauCeti.TensorAlong f M`: the extension of scalars `B ⊗[A, f] M` as a `B`-module.
-* `TauCeti.TensorAlong.tmul`: the pure tensor `b ⊗ m`.
-* `TauCeti.TensorAlong.basis`: the basis `1 ⊗ b i` extending a basis `b` of `M`.
-* `TauCeti.TensorAlong.liftAddHom`: the lift of a biadditive map balanced along `f`.
-* `TauCeti.TensorAlong.algebraMapEquiv`: extension of scalars along `algebraMap A B` is
-  `B ⊗[A] M`.
+* {forward}`TauCeti.TensorAlong` applied to $`f` and $`M`: the extension of scalars
+  $`B \otimes_{A, f} M` as a $`B`-module.
+* {forward}`TauCeti.TensorAlong.tmul`: the pure tensor $`b \otimes m`.
+* {forward}`TauCeti.TensorAlong.basis`: the basis $`1 \otimes b i` extending a basis $`b` of $`M`.
+* {forward}`TauCeti.TensorAlong.liftAddHom`: the lift of a biadditive map balanced along $`f`.
+* {forward}`TauCeti.TensorAlong.algebraMapEquiv`: extension of scalars along {name}`algebraMap` from
+  $`A` to $`B` is $`B \otimes_{A} M`.
 
 ## Main statements
 
-* `TauCeti.TensorAlong.inductionOn`: induction over sums of pure tensors.
-* `TauCeti.TensorAlong.ext`: `B`-linear maps out of `B ⊗[A, f] M` agree once they agree on the
-  tensors `1 ⊗ m`.
-* `TauCeti.TensorAlong.addHom_ext`: additive maps out of `B ⊗[A, f] M` agree once they agree on
-  pure tensors.
+* {forward}`TauCeti.TensorAlong.inductionOn`: induction over sums of pure tensors.
+* {forward}`TauCeti.TensorAlong.ext`: $`B`-linear maps out of $`B \otimes_{A, f} M` agree once they
+  agree on the tensors $`1 \otimes m`.
+* {forward}`TauCeti.TensorAlong.addHom_ext`: additive maps out of $`B \otimes_{A, f} M` agree once
+  they agree on pure tensors.
 -/
 
 public section
@@ -49,11 +54,12 @@ namespace TauCeti
 
 variable {A B : Type*} [CommSemiring A] [CommSemiring B]
 
-/-- **Extension of scalars along a ring homomorphism.** For `f : A →+* B` and an `A`-module `M`,
-`TensorAlong f M` is `B ⊗[A] M` for the `A`-algebra structure `f.toAlgebra` on `B`, a `B`-module
-through the left factor. The type synonym keeps the `A`-algebra structure on `B` local, which
-matters when `B = A` and `f` is not the identity. It is `implicit_reducible`, like Mathlib's
-`DirectSum`, so that the additive group and monoid structures agree during instance search. -/
+/-- *Extension of scalars along a ring homomorphism.* For {lean}`f : A →+* B` and an
+{lean}`A`-module {lean}`M`, {lean}`TensorAlong f M` is $`B \otimes_{A} M` for the {lean}`A`-algebra
+structure {lean}`f.toAlgebra` on {lean}`B`, a {lean}`B`-module through the left factor. The type
+synonym keeps the {lean}`A`-algebra structure on {lean}`B` local, which matters when $`B = A` and
+{lean}`f` is not the identity. It is {attr}`implicit_reducible`, like Mathlib's {name}`DirectSum`,
+so that the additive group and monoid structures agree during instance search. -/
 @[expose, implicit_reducible]
 def TensorAlong (f : A →+* B) (M : Type*) [AddCommMonoid M] [Module A M] : Type _ :=
   letI := f.toAlgebra
@@ -81,7 +87,7 @@ instance instModuleFree [Module.Free A M] : Module.Free B (TensorAlong f M) :=
   letI := f.toAlgebra
   (inferInstance : Module.Free B (B ⊗[A] M))
 
-/-- `TensorAlong f M` carries its `B`-module topology. -/
+/-- {lean}`TensorAlong f M` carries its {lean}`B`-module topology. -/
 instance instTopologicalSpace [TopologicalSpace B] : TopologicalSpace (TensorAlong f M) :=
   moduleTopology B (TensorAlong f M)
 
@@ -97,12 +103,13 @@ instance instAddCommGroup {B : Type*} [CommRing B] (f : A →+* B) (M : Type*) [
 
 variable {f : A →+* B} {M : Type*} [AddCommMonoid M] [Module A M]
 
-/-- The pure tensor `b ⊗ m` in `B ⊗[A, f] M`. -/
+/-- The pure tensor $`b \otimes m` in $`B \otimes_{A, f} M`. -/
 def tmul (b : B) (m : M) : TensorAlong f M :=
   letI := f.toAlgebra
   b ⊗ₜ[A] m
 
-/-- `tmul b m` is the pure tensor `b ⊗ₜ[A] m` of `B ⊗[A] M` for `f.toAlgebra`. -/
+/-- {lean}`(tmul b m : TensorAlong f M)` is the pure tensor {lean}`letI := f.toAlgebra; b ⊗ₜ[A] m`
+of $`B \otimes_{A} M` for {lean}`f.toAlgebra`. -/
 theorem tmul_def (b : B) (m : M) :
     (tmul b m : TensorAlong f M) = (letI := f.toAlgebra; (b ⊗ₜ[A] m : B ⊗[A] M)) :=
   (rfl)
@@ -127,19 +134,19 @@ theorem tmul_add (b : B) (m m' : M) :
   letI := f.toAlgebra
   TensorProduct.tmul_add b m m'
 
-/-- `B` acts on `B ⊗[A, f] M` through the left factor. -/
+/-- {lean}`B` acts on $`B \otimes_{A, f} M` through the left factor. -/
 @[simp]
 theorem smul_tmul' (b b' : B) (m : M) : b • (tmul b' m : TensorAlong f M) = tmul (b * b') m :=
   letI := f.toAlgebra
   TensorProduct.smul_tmul' b b' m
 
-/-- Scalars of `A` move across the tensor sign through `f`. -/
+/-- Scalars of {lean}`A` move across the tensor sign through {lean}`f`. -/
 theorem tmul_smul (b : B) (a : A) (m : M) :
     (tmul b (a • m) : TensorAlong f M) = tmul (f a * b) m :=
   letI := f.toAlgebra
   (TensorProduct.smul_tmul a b m).symm
 
-/-- **Induction on `B ⊗[A, f] M`**: a property of pure tensors that is closed under sums holds
+/-- *Induction on $`B \otimes_{A, f} M`*: a property of pure tensors that is closed under sums holds
 everywhere. -/
 @[elab_as_elim]
 theorem inductionOn {motive : TensorAlong f M → Prop} (x : TensorAlong f M)
@@ -148,7 +155,8 @@ theorem inductionOn {motive : TensorAlong f M → Prop} (x : TensorAlong f M)
   letI := f.toAlgebra
   TensorProduct.inductionOn (motive := motive) x tmul add
 
-/-- `B`-linear maps out of `B ⊗[A, f] M` agree once they agree on the tensors `1 ⊗ m`. -/
+/-- {lean}`B`-linear maps out of $`B \otimes_{A, f} M` agree once they agree on the tensors
+$`1 \otimes m`. -/
 @[ext]
 theorem ext {N : Type*} [AddCommMonoid N] [Module B N] {φ ψ : TensorAlong f M →ₗ[B] N}
     (h : ∀ m : M, φ (tmul 1 m) = ψ (tmul 1 m)) : φ = ψ := by
@@ -157,13 +165,13 @@ theorem ext {N : Type*} [AddCommMonoid N] [Module B N] {φ ψ : TensorAlong f M 
   rw [← mul_one b, ← smul_tmul', map_smul, map_smul, h]
 
 variable (f) in
-/-- The basis `1 ⊗ b i` of `B ⊗[A, f] M` extending a basis `b` of `M`. -/
+/-- The basis $`1 \otimes b i` of $`B \otimes_{A, f} M` extending a basis {lean}`b` of {lean}`M`. -/
 def basis {ι : Type*} (b : Module.Basis ι A M) : Module.Basis ι B (TensorAlong f M) :=
   letI := f.toAlgebra
   Algebra.TensorProduct.basis B b
 
-/-- `basis f b` is Mathlib's base-changed basis `Algebra.TensorProduct.basis B b` for
-`f.toAlgebra`. -/
+/-- {lean}`basis f b` is Mathlib's base-changed basis
+{lean}`letI := f.toAlgebra; Algebra.TensorProduct.basis B b` for {lean}`f.toAlgebra`. -/
 theorem basis_def {ι : Type*} (b : Module.Basis ι A M) :
     basis f b = (letI := f.toAlgebra; Algebra.TensorProduct.basis B b) :=
   (rfl)
@@ -174,8 +182,8 @@ theorem basis_apply {ι : Type*} (b : Module.Basis ι A M) (i : ι) :
   letI := f.toAlgebra
   Algebra.TensorProduct.basis_apply b i
 
-/-- The coordinates of `c ⊗ m` in the base-changed basis are `c` times the images under `f` of
-the coordinates of `m`. -/
+/-- The coordinates of $`c \otimes m` in the base-changed basis are {lean}`c` times the images under
+{lean}`f` of the coordinates of {lean}`m`. -/
 @[simp]
 theorem basis_repr_tmul {ι : Type*} (b : Module.Basis ι A M) (c : B) (m : M) :
     (basis f b).repr (tmul c m) = c • Finsupp.mapRange f (map_zero f) (b.repr m) :=
@@ -185,8 +193,8 @@ theorem basis_repr_tmul {ι : Type*} (b : Module.Basis ι A M) (c : B) (m : M) :
 section Lift
 
 variable (f M) in
-/-- The biadditive map `(b, m) ↦ b ⊗ m` into `B ⊗[A, f] M`: Mathlib's `TensorProduct.mk` for
-`f.toAlgebra`, as an additive map. -/
+/-- The biadditive map $`(b, m) \mapsto b \otimes m` into $`B \otimes_{A, f} M`: Mathlib's
+{name}`TensorProduct.mk` for {lean}`f.toAlgebra`, as an additive map. -/
 def mkAddHom : B →+ M →+ TensorAlong f M :=
   letI := f.toAlgebra
   (LinearMap.toAddMonoidHom'.comp (TensorProduct.mk A B M).toAddMonoidHom :
@@ -199,9 +207,9 @@ theorem mkAddHom_apply (b : B) (m : M) : mkAddHom f M b m = tmul b m :=
 variable {P : Type*} [AddCommMonoid P]
 
 variable (f) in
-/-- **The universal property of `B ⊗[A, f] M` for additive maps**: a biadditive map `φ` that is
-balanced along `f`, `φ (f a * b) m = φ b (a • m)`, lifts to `B ⊗[A, f] M`. This is
-`TensorProduct.liftAddHom` for `f.toAlgebra`. -/
+/-- *The universal property of $`B \otimes_{A, f} M` for additive maps*: a biadditive map {lean}`φ`
+that is balanced along {lean}`f`, $`\varphi(f(a) \cdot b, m) = \varphi(b, a \cdot m)`, lifts to
+$`B \otimes_{A, f} M`. This is {name}`TensorProduct.liftAddHom` for {lean}`f.toAlgebra`. -/
 def liftAddHom (φ : B →+ M →+ P) (hφ : ∀ (a : A) (b : B) (m : M), φ (f a * b) m = φ b (a • m)) :
     TensorAlong f M →+ P :=
   letI := f.toAlgebra
@@ -214,8 +222,8 @@ theorem liftAddHom_tmul (φ : B →+ M →+ P)
   letI := f.toAlgebra
   TensorProduct.liftAddHom_tmul _ _ b m
 
-/-- Additive maps out of `B ⊗[A, f] M` agree once they agree on pure tensors: the uniqueness
-half of the universal property `liftAddHom`. -/
+/-- Additive maps out of $`B \otimes_{A, f} M` agree once they agree on pure tensors: the uniqueness
+half of the universal property {name}`liftAddHom`. -/
 @[ext]
 theorem addHom_ext {φ ψ : TensorAlong f M →+ P}
     (h : ∀ (b : B) (m : M), φ (tmul b m) = ψ (tmul b m)) : φ = ψ :=
@@ -227,12 +235,14 @@ section AlgebraMap
 
 variable [Algebra A B]
 
-/-- The map `B ⊗[A] M → B ⊗[A, algebraMap A B] M` that is the identity on pure tensors. -/
+/-- The map $`B \otimes_{A} M \to B \otimes_{A, \operatorname{algebraMap}(A, B)} M` that is the
+identity on pure tensors. -/
 private def toAlgebraMap : B ⊗[A] M →+ TensorAlong (algebraMap A B) M :=
   TensorProduct.liftAddHom (mkAddHom (algebraMap A B) M) fun a b m => by
     rw [mkAddHom_apply, mkAddHom_apply, tmul_smul, Algebra.smul_def]
 
-/-- The map `B ⊗[A, algebraMap A B] M → B ⊗[A] M` that is the identity on pure tensors. -/
+/-- The map $`B \otimes_{A, \operatorname{algebraMap}(A, B)} M \to B \otimes_{A} M` that is the
+identity on pure tensors. -/
 private def ofAlgebraMap : TensorAlong (algebraMap A B) M →+ B ⊗[A] M :=
   liftAddHom (algebraMap A B)
     (LinearMap.toAddMonoidHom'.comp (TensorProduct.mk A B M).toAddMonoidHom) fun a b m => by
@@ -249,10 +259,10 @@ private theorem ofAlgebraMap_tmul (b : B) (m : M) :
   liftAddHom_tmul _ _ b m
 
 variable (A B M) in
-/-- **Extension of scalars along `algebraMap A B` is `B ⊗[A] M`**: the `B`-linear equivalence
-`B ⊗[A] M ≃ B ⊗[A, algebraMap A B] M` that is the identity on pure tensors. It is not the
-identity map, because the `A`-module structure on `B` from `(algebraMap A B).toAlgebra` agrees
-with the given one only propositionally. -/
+/-- *Extension of scalars along {lean}`algebraMap A B` is $`B \otimes_{A} M`*: the {lean}`B`-linear
+equivalence $`B \otimes_{A} M \simeq B \otimes_{A, \operatorname{algebraMap}(A, B)} M` that is the
+identity on pure tensors. It is not the identity map, because the {lean}`A`-module structure on
+{lean}`B` from {lean}`(algebraMap A B).toAlgebra` agrees with the given one only propositionally. -/
 def algebraMapEquiv : B ⊗[A] M ≃ₗ[B] TensorAlong (algebraMap A B) M :=
   AddEquiv.toLinearEquiv
     { toFun := toAlgebraMap

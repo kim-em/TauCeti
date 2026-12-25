@@ -9,13 +9,17 @@ public import Mathlib.Algebra.Module.Injective
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Dual.Basic
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Relations
 
+set_option doc.verso true
+
 /-!
 # Restricting ordered tensors of right duals to quadratic relations
 
-For a relation bimodule `R`, restricting the reversed pairing `BimoduleRightDual.tensorMap`
-to `rightRelations R` gives a linear map from the balanced square of the right dual of the
-letters to the right dual of the relations. Its kernel is `RelativeQuadraticAlgebra.orthogonal R`
-viewed as a submodule over the ground ring.
+For a relation bimodule $`R`, restricting the reversed pairing
+{name (full := TauCeti.BimoduleRightDual.tensorMap)}`BimoduleRightDual.tensorMap` to
+$`\operatorname{rightRelations}(R)` gives a linear map from the balanced square of the right dual of
+the letters to the right dual of the relations. Its kernel is
+{name (full := TauCeti.RelativeQuadraticAlgebra.orthogonal)}`RelativeQuadraticAlgebra.orthogonal` of
+$`R` viewed as a submodule over the ground ring.
 
 Over a right self-injective base every relation functional extends to the ambient square.
 If the letters are finite projective on the right, the restriction map is then surjective.
@@ -23,7 +27,7 @@ In particular, finite generation on the right suffices over a semisimple base.
 
 This is the linear algebra behind the degree-two comparison with Yoneda products.
 Adapted from an unpublished formalization by The Tau Ceti contributors, following
-Beilinson, Ginzburg and Soergel, *Koszul duality patterns in representation theory*,
+Beilinson, Ginzburg and Soergel, _Koszul duality patterns in representation theory_,
 Definition 2.8.1, in the right-module convention.
 -/
 

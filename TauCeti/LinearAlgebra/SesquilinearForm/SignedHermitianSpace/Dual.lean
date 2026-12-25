@@ -18,7 +18,8 @@ set_option doc.verso true
 Let $`K` be a commutative ring with an involution {name}`star`, and let $`\varepsilon = \pm1`. A
 signed hermitian space (a {name}`TauCeti.SignedHermitianSpace` over $`K` with involution
 {name}`starRingEnd` and sign $`\varepsilon`) is a module $`V` with a nondegenerate
-$`\varepsilon`-hermitian form, conjugate-linear in its first argument and linear in its second, with $`h(y, x) = \varepsilon \cdot \operatorname{star}(h(x, y))`. For $`\varepsilon = 1`
+$`\varepsilon`-hermitian form, conjugate-linear in its first argument and linear in its second,
+with $`h(y, x) = \varepsilon \cdot \operatorname{star}(h(x, y))`. For $`\varepsilon = 1`
 these are the hermitian forms, for $`\varepsilon = -1` the skew-hermitian ones; when the involution
 is trivial they are the symmetric and the skew-symmetric bilinear forms. These are the spaces whose
 isometry groups are the unitary, symplectic and orthogonal groups over local fields, as in

@@ -13,6 +13,9 @@ import Mathlib.LinearAlgebra.TensorProduct.Pi
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import Mathlib.RingTheory.Finiteness.Cardinality
 import Mathlib.RingTheory.Finiteness.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of tensor products
@@ -21,13 +24,13 @@ A surjection from an extension of scalars onto a finite module stays surjective 
 of some finitely generated submodule. This does not require faithful flatness: the submodule need
 not be the whole original module. In particular, a scalar extension is finitely generated exactly
 when some finitely generated submodule of the original module already spans it
-(`Submodule.exists_fg_baseChange_eq_top_iff`). Enlarging the submodule preserves this
+({forward}`Submodule.exists_fg_baseChange_eq_top_iff`). Enlarging the submodule preserves this
 surjectivity.
 
 The tensor product of a finitely generated module with a finite module is a finite type.
 
-Along a faithfully flat extension of scalars, a Noetherian submodule of `L ⊗[K] M` has a finitely
-generated inverse image in `M` (`Submodule.finite_comap_mk_one`).
+Along a faithfully flat extension of scalars, a Noetherian submodule of $`L \otimes_{K} M` has a
+finitely generated inverse image in $`M` ({forward}`Submodule.finite_comap_mk_one`).
 -/
 
 public section
@@ -36,9 +39,9 @@ open TensorProduct
 
 namespace TauCeti
 
-/-- If a linear map from a scalar extension `S ⊗[R] M` onto a finite `S`-module is surjective, so is
-its restriction to the scalar extension of some finitely generated submodule of `M`. No flatness or
-finiteness of `M` is assumed. -/
+/-- If a linear map from a scalar extension $`S \otimes_{R} M` onto a finite {lean}`S`-module is
+surjective, so is its restriction to the scalar extension of some finitely generated submodule of
+{lean}`M`. No flatness or finiteness of {lean}`M` is assumed. -/
 theorem _root_.LinearMap.exists_fg_surjective_comp_baseChange_subtype {R S M P : Type*}
     [CommSemiring R] [Semiring S] [Algebra R S] [AddCommMonoid M] [Module R M]
     [AddCommMonoid P] [Module S P] [Module.Finite S P] (c : S ⊗[R] M →ₗ[S] P)
@@ -79,7 +82,7 @@ theorem _root_.LinearMap.surjective_comp_baseChange_subtype_of_le {R S M P : Typ
   exact hc.of_comp
 
 /-- The tensor product of a finitely generated module with a finite module is finite: it is a
-quotient of `(Fin n → R) ⊗[R] N`, that is of `Fin n → N`. -/
+quotient of $`(\operatorname{Fin}(n) \to R) \otimes_R N`, that is of {forward_lean}`Fin n → N`. -/
 instance finite_tensorProduct {R M N : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
     [AddCommMonoid N] [Module R N] [Module.Finite R M] [Finite N] : Finite (M ⊗[R] N) := by
   obtain ⟨n, f, hf⟩ := Module.Finite.exists_fin' R M
@@ -88,8 +91,8 @@ instance finite_tensorProduct {R M N : Type*} [CommSemiring R] [AddCommMonoid M]
       (TensorProduct.piScalarRight R R N (Fin n))).symm.toEquiv
   exact .of_surjective (f.rTensor N) (LinearMap.rTensor_surjective N hf)
 
-/-- The inverse image in `M` of a Noetherian submodule of a faithfully flat scalar extension
-`L ⊗[K] M` is a finite module. In particular, finite-dimensional subspaces pull back to
+/-- The inverse image in {lean}`M` of a Noetherian submodule of a faithfully flat scalar extension
+$`L \otimes_{K} M` is a finite module. In particular, finite-dimensional subspaces pull back to
 finite-dimensional subspaces along a field extension. -/
 theorem _root_.Submodule.finite_comap_mk_one {K L M : Type*} [CommRing K] [CommRing L]
     [Algebra K L] [Module.FaithfullyFlat K L] [AddCommGroup M] [Module K M]

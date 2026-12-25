@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.WeightedCycle.Basic
 public import TauCeti.LinearAlgebra.FixedSubmodule
 public import Mathlib.LinearAlgebra.Basis.Defs
 
+set_option doc.verso true
+
 /-!
 # Fixed vectors of a family of weighted basis cycles
 

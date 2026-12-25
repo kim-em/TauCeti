@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.SymmetricPower.Basis
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.BasisComparison
 import TauCeti.Algebra.MvPolynomial.Monomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric powers as homogeneous symmetric polynomials
@@ -22,9 +25,9 @@ degreewise on the symmetric algebra.
 
 ## Main declarations
 
-* `SymmetricPower.toSymmetricAlgebra` multiplies the generators of a pure symmetric tensor.
-* `SymmetricPower.toHomogeneous` restricts multiplication to its homogeneous component.
-* `SymmetricPower.equivHomogeneous` is the resulting equivalence.
+* {forward}`SymmetricPower.toSymmetricAlgebra` multiplies the generators of a pure symmetric tensor.
+* {forward}`SymmetricPower.toHomogeneous` restricts multiplication to its homogeneous component.
+* {forward}`SymmetricPower.equivHomogeneous` is the resulting equivalence.
 
 ## References
 
@@ -110,10 +113,10 @@ theorem range_toSymmetricAlgebra (n : ℕ) :
 
 /-! ### A left inverse of multiplication
 
-The generators act on the symmetric tensors of all degrees by commuting multiplication
-operators, so the symmetric algebra acts there too. Acting on the degree-zero unit tensor and
-reading off degree `n` gives a left inverse of multiplication on `Sym[R]^n M`, with no
-assumption on `M`. -/
+The generators act on the symmetric tensors of all degrees by commuting multiplication operators, so
+the symmetric algebra acts there too. Acting on the degree-zero unit tensor and reading off degree
+$`n` gives a left inverse of multiplication on $`\operatorname{Sym}[R]^n M`, with no assumption on
+$`M`. -/
 
 /-- The symmetric tensors of all degrees, on which generators act by multiplication. -/
 private abbrev AllDegrees := ∀ k : ℕ, Sym[R]^k M
@@ -186,8 +189,8 @@ private theorem shiftAlgHom_prod_ι_unitTensor (n : ℕ) (m : Fin n → M) :
     rw [Fin.prod_univ_succ, map_mul, Subalgebra.coe_mul, mul_apply_eq_comp, ih,
       coe_shiftAlgHom_ι, shiftMul_single, consMul_tprod, ← Fin.tail_def, Fin.cons_self_tail]
 
-/-- Extraction of the degree-`n` symmetric tensor from the symmetric algebra: a left inverse of
-multiplication. -/
+/-- Extraction of the degree-{lean}`n` symmetric tensor from the symmetric algebra: a left inverse
+of multiplication. -/
 private noncomputable def ofSymmetricAlgebra (n : ℕ) :
     SymmetricAlgebra R M →ₗ[R] Sym[R]^n M :=
   LinearMap.proj n ∘ₗ LinearMap.applyₗ (unitTensor R M) ∘ₗ
@@ -228,7 +231,7 @@ theorem toSymmetricAlgebra_injective (n : ℕ) :
   Function.LeftInverse.injective (g := ofSymmetricAlgebra R M n)
     (LinearMap.congr_fun (ofSymmetricAlgebra_comp_toSymmetricAlgebra R M n))
 
-/-- The symmetric tensor power of a module is canonically its degree-`n` homogeneous
+/-- The symmetric tensor power of a module is canonically its degree-{lean}`n` homogeneous
 symmetric-algebra component. -/
 noncomputable def equivHomogeneous (n : ℕ) :
     Sym[R]^n M ≃ₗ[R] TauCeti.SymmetricAlgebra.homogeneousSubmodule R M n := by

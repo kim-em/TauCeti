@@ -7,24 +7,27 @@ module
 
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Split.Coordinates
 
+set_option doc.verso true
+
 /-!
 # Maps between split Hermitian spaces
 
 Write two split signed Hermitian spaces in the coordinates of
-`TauCeti.SignedHermitianSpace.splitCoordinates` as `M × M∨` and `N × N∨`. A linear map over
-the split algebra acts separately on the two idempotent summands. By biduality its coordinates
-are a pair of ordinary linear maps `A : M → N` and `B : N → M`, acting by
-`(x, ℓ) ↦ (A x, ℓ ∘ B)`. For spaces of the same sign, the adjoint exchanges the two maps.
+{name}`TauCeti.SignedHermitianSpace.splitCoordinates` as $`M \times M\lor` and $`N \times N\lor`. A
+linear map over the split algebra acts separately on the two idempotent summands. By biduality its
+coordinates are a pair of ordinary linear maps $`A : M \to N` and $`B : N \to M`, acting by
+$`(x, \mathcal{l}) \mapsto (A x, \mathcal{l} \circ B)`. For spaces of the same sign, the adjoint
+exchanges the two maps.
 
 These are the Hom coordinates for the split case of the unitary Friedberg–Jacquet symmetric
-representation. Let `g` and `h` be linear automorphisms of the first summands `N` and `M`,
-respectively. The inverse of `TauCeti.SignedHermitianSpace.splitIsometryGroupEquiv` lifts
-`g` and `h⁻¹` to isometries. Postcomposing with the former and precomposing with the latter
-sends `(A, B)` to `(g A h⁻¹, h B g⁻¹)`.
+representation. Let $`g` and $`h` be linear automorphisms of the first summands $`N` and $`M`,
+respectively. The inverse of {name}`TauCeti.SignedHermitianSpace.splitIsometryGroupEquiv` lifts
+$`g` and $`h^{-1}` to isometries. Postcomposing with the former and precomposing with the latter
+sends $`(A, B)` to $`(g A h^{-1}, h B g^{-1})`.
 
 ## References
 
-* S. Leslie, *The endoscopic fundamental lemma for unitary Friedberg–Jacquet periods*, §2.1.
+* S. Leslie, _The endoscopic fundamental lemma for unitary Friedberg–Jacquet periods_, §2.1.
 -/
 
 public section
@@ -69,7 +72,7 @@ section Adjoint
 
 variable (J : SignedHermitianSpace (F × F) W (RingEquiv.prodComm : F × F ≃+* F × F) ε)
 
-/-- The Hermitian adjoint of the map represented by `(A,B)` is represented by `(B,A)`. -/
+/-- The Hermitian adjoint of the map represented by $`(A,B)` is represented by $`(B,A)`. -/
 theorem form_splitHomEquiv_apply
     (p : (splitFst F V →ₗ[F] splitFst F W) × (splitFst F W →ₗ[F] splitFst F V)) (v : V) (w : W) :
     J.form (H.splitHomEquiv J p v) w = H.form v (J.splitHomEquiv H p.swap w) := by
@@ -91,8 +94,8 @@ theorem forall_form_apply_eq_iff_splitHomEquiv_symm_eq_swap (X : V →ₗ[F × F
 
 end Adjoint
 
-/-- In split Hom coordinates, changing the target by `g` and the source by `h` sends
-`(A,B)` to `(g A h⁻¹, h B g⁻¹)`. -/
+/-- In split Hom coordinates, changing the target by {lean}`g` and the source by {lean}`h` sends
+$`(A,B)` to $`(g A h^{-1}, h B g^{-1})`. -/
 theorem splitHomEquiv_conj
     (g : splitFst F W ≃ₗ[F] splitFst F W) (h : splitFst F V ≃ₗ[F] splitFst F V)
     (p : (splitFst F V →ₗ[F] splitFst F W) × (splitFst F W →ₗ[F] splitFst F V)) :

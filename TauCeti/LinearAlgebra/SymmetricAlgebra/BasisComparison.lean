@@ -12,6 +12,9 @@ public import TauCeti.RingTheory.MvPolynomial.Finrank
 import Mathlib.Data.Sym.Card
 import TauCeti.Algebra.MvPolynomial.Division
 import TauCeti.Algebra.MvPolynomial.Monomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous symmetric polynomials in a basis
@@ -27,33 +30,41 @@ another only through the remaining factor.
 
 ## Main results
 
-* `SymmetricAlgebra.equivMvPolynomial_ι`: the basis-induced equivalence sends the generator of `x`
-  to the linear form `∑ᵢ (b.repr x i) Xᵢ`.
-* `map_homogeneousSubmodule_equivMvPolynomial`: the basis-induced equivalence carries the degree
-  `n` part of a symmetric algebra to the degree `n` part of a multivariate polynomial ring.
-* `SymmetricAlgebra.equivMvPolynomial_isHomogeneous_iff`: the degreewise form of that comparison.
-* `Module.Basis.equivMvPolynomial_symmetricAlgebra_apply`: the basis-induced equivalence sends the
-  basis vector `b.symmetricAlgebra d` to the monomial `xᵈ`; these basis vectors are homogeneous of
-  degree `d.degree` and multiply by adding exponents.
-* `Module.Basis.symmetricAlgebra_eq_prod`: the basis vector `b.symmetricAlgebra d` is the monomial
-  `∏ᵢ (b i) ^ d i` in the generators of the basis vectors.
-* `SymmetricAlgebra.equivMvPolynomial_map`: a linear map carrying basis vectors to basis vectors
-  acts on the polynomial rings by renaming variables.
-* `Module.Basis.symmetricAlgebra_reindex`: reindexing a basis reindexes the monomial basis of the
-  symmetric algebra along the induced map on exponent vectors.
-* `SymmetricAlgebra.isRegular_ι_basis`: the generators of basis vectors are nonzerodivisors.
-* `SymmetricAlgebra.ι_basis_pow_dvd_ι_basis_pow_mul_iff`: for distinct basis vectors `b i` and
-  `b j`, a power of `b i` divides a power of `b j` times `a` exactly when it divides `a`.
-* `Sym.equivFinsuppDegree`: degree-`n` multisets are exponent vectors of total degree `n`.
-* `Module.Basis.symmetricAlgebraHomogeneous`: the monomial basis of a homogeneous component of a
-  symmetric algebra induced by a basis of the generating module.
-* `Module.Basis.coe_symmetricAlgebraHomogeneous_apply`: the monomial basis vector indexed by a
-  multiset of basis indices is the product of the corresponding generators.
-* `TauCeti.SymmetricAlgebra.instModuleFreeHomogeneousSubmodule`,
-  `TauCeti.SymmetricAlgebra.instModuleFiniteHomogeneousSubmodule`: the homogeneous components of
-  the symmetric algebra of a finite free module are finite free.
-* `TauCeti.SymmetricAlgebra.finrank_homogeneousSubmodule`: the rank of its degree-`n` component
-  is `(Module.finrank R M).multichoose n`.
+* {forward}`SymmetricAlgebra.equivMvPolynomial_ι`: the basis-induced equivalence sends the generator
+  of $`x` to the linear form $`\sum_i \operatorname{repr}_b(x)(i)\, X_i`.
+* {forward (full := TauCeti.SymmetricAlgebra.map_homogeneousSubmodule_equivMvPolynomial)}`map_homogeneousSubmodule_equivMvPolynomial`:
+  the basis-induced equivalence carries the degree $`n` part of a symmetric algebra to the degree
+  $`n` part of a multivariate polynomial ring.
+* {forward}`SymmetricAlgebra.equivMvPolynomial_isHomogeneous_iff`: the degreewise form of that
+  comparison.
+* {forward}`Module.Basis.equivMvPolynomial_symmetricAlgebra_apply`: the basis-induced equivalence
+  sends the basis vector {name}`Module.Basis.symmetricAlgebra` of $`b` at $`d` to the monomial
+  $`x^d`; these basis vectors are homogeneous of degree {name}`Finsupp.degree` of $`d` and multiply
+  by adding exponents.
+* {forward}`Module.Basis.symmetricAlgebra_eq_prod`: the basis vector
+  {name}`Module.Basis.symmetricAlgebra` of $`b` at $`d` is the monomial $`\prod_i b(i)^{d(i)}` in
+  the generators of the basis vectors.
+* {forward}`SymmetricAlgebra.equivMvPolynomial_map`: a linear map carrying basis vectors to basis
+  vectors acts on the polynomial rings by renaming variables.
+* {forward}`Module.Basis.symmetricAlgebra_reindex`: reindexing a basis reindexes the monomial basis
+  of the symmetric algebra along the induced map on exponent vectors.
+* {forward}`SymmetricAlgebra.isRegular_ι_basis`: the generators of basis vectors are
+  nonzerodivisors.
+* {forward}`SymmetricAlgebra.ι_basis_pow_dvd_ι_basis_pow_mul_iff`: for distinct basis vectors
+  $`b(i)` and $`b(j)`, a power of $`b(i)` divides a power of $`b(j)` times $`a` exactly when it
+  divides $`a`.
+* {forward}`Sym.equivFinsuppDegree`: degree-$`n` multisets are exponent vectors of total degree
+  $`n`.
+* {forward}`Module.Basis.symmetricAlgebraHomogeneous`: the monomial basis of a homogeneous component
+  of a symmetric algebra induced by a basis of the generating module.
+* {forward}`Module.Basis.coe_symmetricAlgebraHomogeneous_apply`: the monomial basis vector indexed
+  by a multiset of basis indices is the product of the corresponding generators.
+* {forward}`TauCeti.SymmetricAlgebra.instModuleFreeHomogeneousSubmodule`,
+  {forward}`TauCeti.SymmetricAlgebra.instModuleFiniteHomogeneousSubmodule`: the homogeneous
+  components of the symmetric algebra of a finite free module are finite free.
+* {forward}`TauCeti.SymmetricAlgebra.finrank_homogeneousSubmodule`: the rank of its degree-$`n`
+  component is {name}`Nat.multichoose` applied to {name}`Module.finrank` of $`R` and $`M`, and to
+  $`n`.
 -/
 
 public section
@@ -67,8 +78,8 @@ universe u v w
 variable (R : Type u) (M : Type v) [CommSemiring R] [AddCommMonoid M] [Module R M]
 
 variable {R M} in
-/-- The algebra equivalence induced by a basis sends the generator of `x` to the linear form with
-the coordinates of `x`. -/
+/-- The algebra equivalence induced by a basis sends the generator of {lean}`x` to the linear form
+with the coordinates of {lean}`x`. -/
 @[simp]
 theorem _root_.SymmetricAlgebra.equivMvPolynomial_ι {ι : Type w} (b : Basis ι R M) (x : M) :
     SymmetricAlgebra.equivMvPolynomial b (SymmetricAlgebra.ι R M x) =
@@ -105,8 +116,8 @@ theorem map_homogeneousSubmodule_equivMvPolynomial {ι : Type w} (b : Basis ι R
   simp only [Function.comp_def, AlgHom.toLinearMap_apply, AlgEquiv.coe_toAlgHom,
     SymmetricAlgebra.equivMvPolynomial_ι_apply]
 
-/-- An element of a symmetric algebra is homogeneous of degree `n` exactly when its image under
-the polynomial equivalence induced by a basis is. -/
+/-- An element of a symmetric algebra is homogeneous of degree {lean}`n` exactly when its image
+under the polynomial equivalence induced by a basis is. -/
 @[simp]
 theorem _root_.SymmetricAlgebra.equivMvPolynomial_isHomogeneous_iff {ι : Type w}
     (b : Basis ι R M) (n : ℕ) (p : SymmetricAlgebra R M) :
@@ -116,16 +127,16 @@ theorem _root_.SymmetricAlgebra.equivMvPolynomial_isHomogeneous_iff {ι : Type w
   simp
 
 variable {R M} in
-/-- The preimage of a polynomial homogeneous of degree `n` under the polynomial equivalence induced
-by a basis is homogeneous of degree `n`. -/
+/-- The preimage of a polynomial homogeneous of degree {lean}`n` under the polynomial equivalence
+induced by a basis is homogeneous of degree {lean}`n`. -/
 theorem _root_.SymmetricAlgebra.equivMvPolynomial_symm_mem_homogeneousSubmodule {ι : Type w}
     (b : Basis ι R M) {n : ℕ} {p : MvPolynomial ι R} (hp : p.IsHomogeneous n) :
     (SymmetricAlgebra.equivMvPolynomial b).symm p ∈ homogeneousSubmodule R M n := by
   rwa [← SymmetricAlgebra.equivMvPolynomial_isHomogeneous_iff R M b, AlgEquiv.apply_symm_apply]
 
 variable {R M} in
-/-- Under the polynomial equivalence induced by `b`, the basis vector `b.symmetricAlgebra d` is the
-monomial `xᵈ`. -/
+/-- Under the polynomial equivalence induced by {lean}`b`, the basis vector
+{lean}`b.symmetricAlgebra d` is the monomial $`x^d`. -/
 @[simp]
 theorem _root_.Module.Basis.equivMvPolynomial_symmetricAlgebra_apply {ι : Type w}
     (b : Basis ι R M) (d : ι →₀ ℕ) :
@@ -133,14 +144,14 @@ theorem _root_.Module.Basis.equivMvPolynomial_symmetricAlgebra_apply {ι : Type 
   simp [Basis.symmetricAlgebra]
 
 variable {R M} in
-/-- The basis vector `b.symmetricAlgebra d` is homogeneous of degree `d.degree`. -/
+/-- The basis vector {lean}`b.symmetricAlgebra d` is homogeneous of degree {lean}`d.degree`. -/
 theorem _root_.Module.Basis.symmetricAlgebra_mem_homogeneousSubmodule {ι : Type w}
     (b : Basis ι R M) (d : ι →₀ ℕ) : b.symmetricAlgebra d ∈ homogeneousSubmodule R M d.degree :=
   (SymmetricAlgebra.equivMvPolynomial_isHomogeneous_iff R M b _ _).1 (by
     simpa using MvPolynomial.isHomogeneous_monomial (1 : R) rfl)
 
 variable {R M} in
-/-- The basis vectors `b.symmetricAlgebra d` multiply by adding exponents. -/
+/-- The basis vectors {lean}`b.symmetricAlgebra d` multiply by adding exponents. -/
 theorem _root_.Module.Basis.symmetricAlgebra_add {ι : Type w} (b : Basis ι R M)
     (d d' : ι →₀ ℕ) :
     b.symmetricAlgebra (d + d') = b.symmetricAlgebra d * b.symmetricAlgebra d' :=
@@ -148,7 +159,7 @@ theorem _root_.Module.Basis.symmetricAlgebra_add {ι : Type w} (b : Basis ι R M
     simp [MvPolynomial.monomial_mul_monomial]
 
 variable {R M} in
-/-- A power of the basis vector `b.symmetricAlgebra d` multiplies its exponent. -/
+/-- A power of the basis vector {lean}`b.symmetricAlgebra d` multiplies its exponent. -/
 theorem _root_.Module.Basis.symmetricAlgebra_pow {ι : Type w} (b : Basis ι R M)
     (d : ι →₀ ℕ) (k : ℕ) :
     b.symmetricAlgebra d ^ k = b.symmetricAlgebra (k • d) :=
@@ -156,16 +167,18 @@ theorem _root_.Module.Basis.symmetricAlgebra_pow {ι : Type w} (b : Basis ι R M
     simp [MvPolynomial.monomial_pow]
 
 variable {R M} in
-/-- The basis vector `b.symmetricAlgebra d` is the monomial `∏ᵢ (b i) ^ d i` in the generators of
-the basis vectors. The algebra is commutative, so no order on `ι` is needed; for an ordered index
-type, `Multiset.prod_map_sort` rewrites it as a product over the sorted support, the form of
-`Module.Basis.exteriorAlgebra_eq_prod_map_sort`. -/
+/-- The basis vector {lean}`b.symmetricAlgebra d` is the monomial $`\prod_i b(i)^{d(i)}` in the
+generators of the basis vectors. The algebra is commutative, so no order on {lean}`ι` is needed; for
+an ordered index type, {name (scope := "TauCeti.Data.Multiset.Sort")}`Multiset.prod_map_sort`
+rewrites it as a product over the sorted support, the form of
+{name (scope := "TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction")}`Module.Basis.exteriorAlgebra_eq_prod_map_sort`.
+-/
 theorem _root_.Module.Basis.symmetricAlgebra_eq_prod {ι : Type w} (b : Basis ι R M)
     (d : ι →₀ ℕ) :
     b.symmetricAlgebra d = d.prod fun i k ↦ SymmetricAlgebra.ι R M (b i) ^ k := by
   simp [Basis.symmetricAlgebra, MvPolynomial.monomial_eq, map_finsuppProd]
 
-/-- The restriction of the polynomial equivalence induced by `b` to homogeneous components. -/
+/-- The restriction of the polynomial equivalence induced by {lean}`b` to homogeneous components. -/
 noncomputable def homogeneousSubmoduleEquivMvPolynomial {ι : Type w} (b : Basis ι R M) (n : ℕ) :
     homogeneousSubmodule R M n ≃ₗ[R] MvPolynomial.homogeneousSubmodule ι R n :=
   (Submodule.equivMapOfInjective (SymmetricAlgebra.equivMvPolynomial b).toLinearMap
@@ -173,7 +186,7 @@ noncomputable def homogeneousSubmoduleEquivMvPolynomial {ι : Type w} (b : Basis
     (LinearEquiv.ofEq _ _ (map_homogeneousSubmodule_equivMvPolynomial R M b n))
 
 /-- The homogeneous-component equivalence is the restriction of
-`SymmetricAlgebra.equivMvPolynomial`. -/
+{name}`SymmetricAlgebra.equivMvPolynomial`. -/
 @[simp]
 theorem coe_homogeneousSubmoduleEquivMvPolynomial_apply {ι : Type w} (b : Basis ι R M)
     (n : ℕ) (x : homogeneousSubmodule R M n) :
@@ -182,8 +195,8 @@ theorem coe_homogeneousSubmoduleEquivMvPolynomial_apply {ι : Type w} (b : Basis
         SymmetricAlgebra.equivMvPolynomial b x := by
   rfl
 
-/-- Degree-`n` multisets of basis indices are equivalent to exponent vectors of total degree
-`n`. -/
+/-- Degree-{lean}`n` multisets of basis indices are equivalent to exponent vectors of total degree
+{lean}`n`. -/
 noncomputable def _root_.Sym.equivFinsuppDegree (ι : Type w) (n : ℕ) :
     Sym ι n ≃ {d : ι →₀ ℕ // d.degree = n} := by
   classical
@@ -191,7 +204,7 @@ noncomputable def _root_.Sym.equivFinsuppDegree (ι : Type w) (n : ℕ) :
     (Equiv.subtypeEquiv (Equiv.refl _) (fun d => by
       simp [Finsupp.degree_eq_weight_one, Finsupp.weight_apply, Function.id_def]))
 
-/-- The exponent vector of a degree-`n` multiset is its multiplicity function. -/
+/-- The exponent vector of a degree-{lean}`n` multiset is its multiplicity function. -/
 @[simp]
 theorem _root_.Sym.coe_equivFinsuppDegree_apply {ι : Type w} [DecidableEq ι] (n : ℕ)
     (s : Sym ι n) :
@@ -205,7 +218,7 @@ theorem _root_.Sym.coe_equivFinsuppDegree_apply {ι : Type w} [DecidableEq ι] (
 
 variable {R M} in
 /-- A basis of a module induces the monomial basis on each homogeneous component of its
-symmetric algebra. The basis vectors are indexed by degree-`n` multisets of basis indices. -/
+symmetric algebra. The basis vectors are indexed by degree-{lean}`n` multisets of basis indices. -/
 noncomputable def _root_.Module.Basis.symmetricAlgebraHomogeneous {ι : Type w}
     (b : Basis ι R M) (n : ℕ) :
     Basis (Sym ι n) R (homogeneousSubmodule R M n) := by
@@ -227,8 +240,9 @@ theorem equivMvPolynomial_symmetricAlgebraHomogeneous_apply {ι : Type w}
   simp [Module.Basis.symmetricAlgebraHomogeneous]
 
 variable {R M} in
-/-- The monomial basis vector of `Symⁿ M` indexed by a degree-`n` multiset `s` of basis indices
-is the product of the generators `ι (b i)` for `i ∈ s`, counted with multiplicity. -/
+/-- The monomial basis vector of $`\operatorname{Sym}^n M` indexed by a degree-{lean}`n` multiset
+{lean}`s` of basis indices is the product of the generators $`\iota(b(i))` for $`i \in s`, counted
+with multiplicity. -/
 theorem _root_.Module.Basis.coe_symmetricAlgebraHomogeneous_apply {ι : Type w}
     (b : Basis ι R M) (n : ℕ) (s : Sym ι n) :
     (b.symmetricAlgebraHomogeneous n s : SymmetricAlgebra R M) =
@@ -240,8 +254,8 @@ theorem _root_.Module.Basis.coe_symmetricAlgebraHomogeneous_apply {ι : Type w}
   rw [TauCeti.prod_map_X_eq_monomial, Sym.coe_equivFinsuppDegree_apply]
 
 variable {R M} in
-/-- A linear map carrying each basis vector `b i` to a basis vector `c (e i)` acts on the
-polynomial rings of the two bases by renaming the variables along `e`. -/
+/-- A linear map carrying each basis vector $`b(i)` to a basis vector $`c(e(i))` acts on the
+polynomial rings of the two bases by renaming the variables along {lean}`e`. -/
 theorem _root_.SymmetricAlgebra.equivMvPolynomial_map {N : Type*} [AddCommMonoid N] [Module R N]
     {ι κ : Type*} (b : Basis ι R M) (c : Basis κ R N) (f : M →ₗ[R] N) (e : ι → κ)
     (h : ∀ i, f (b i) = c (e i)) (x : SymmetricAlgebra R M) :
@@ -277,8 +291,9 @@ theorem _root_.SymmetricAlgebra.isRegular_ι_basis {ι : Type w} (b : Basis ι R
   simpa using congrArg (SymmetricAlgebra.equivMvPolynomial b) h
 
 variable {R M} in
-/-- For distinct basis vectors `b i` and `b j`, a power of the generator of `b i` divides the
-product of a power of the generator of `b j` with `a` exactly when it divides `a`. -/
+/-- For distinct basis vectors {lean}`b i` and {lean}`b j`, a power of the generator of {lean}`b i`
+divides the product of a power of the generator of {lean}`b j` with {lean}`a` exactly when it
+divides {lean}`a`. -/
 theorem _root_.SymmetricAlgebra.ι_basis_pow_dvd_ι_basis_pow_mul_iff {ι : Type w}
     (b : Basis ι R M) {i j : ι} (hij : i ≠ j) {k l : ℕ} {a : SymmetricAlgebra R M} :
     SymmetricAlgebra.ι R M (b i) ^ k ∣ SymmetricAlgebra.ι R M (b j) ^ l * a ↔
@@ -337,21 +352,21 @@ theorem homogeneousSubmoduleMapₛₗ_symmetricAlgebraHomogeneous {ι : Type w}
 end Semilinear
 
 /-- Each homogeneous component of the symmetric algebra of a free module is free, with the
-monomial basis `Module.Basis.symmetricAlgebraHomogeneous`. -/
+monomial basis {name}`Module.Basis.symmetricAlgebraHomogeneous`. -/
 instance instModuleFreeHomogeneousSubmodule [Module.Free R M] (n : ℕ) :
     Module.Free R (homogeneousSubmodule R M n) :=
   .of_basis ((Module.Free.chooseBasis R M).symmetricAlgebraHomogeneous n)
 
 /-- Each homogeneous component of the symmetric algebra of a finite free module is finite: its
-monomial basis is indexed by the degree-`n` multisets of a finite basis. -/
+monomial basis is indexed by the degree-{lean}`n` multisets of a finite basis. -/
 instance instModuleFiniteHomogeneousSubmodule [Module.Free R M] [Module.Finite R M] (n : ℕ) :
     Module.Finite R (homogeneousSubmodule R M n) :=
   .of_basis ((Module.Free.chooseBasis R M).symmetricAlgebraHomogeneous n)
 
 variable [StrongRankCondition R] [Module.Free R M] [Module.Finite R M]
 
-/-- The rank of the degree-`n` symmetric power of a finite free module is the number
-of degree-`n` multisets of its basis indices. The multichoose expression also applies
+/-- The rank of the degree-{lean}`n` symmetric power of a finite free module is the number
+of degree-{lean}`n` multisets of its basis indices. The multichoose expression also applies
 when the module has rank zero. -/
 @[simp]
 theorem finrank_homogeneousSubmodule (n : ℕ) :

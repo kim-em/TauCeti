@@ -8,40 +8,46 @@ module
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Derivation.OfEnd
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral weight decompositions of a symmetric algebra
 
-Let `f` be an endomorphism of a vector space `M` over a field `K` whose eigenspaces at the integers
-span `M`, so `M = ⨁ⱼ M(j)` with `f` acting on `M(j)` by `j`. The derivation `D_f` of the symmetric
-algebra `S(M)` extending `f` (`SymmetricAlgebra.derivationOfEnd`) is then diagonalizable with
-integer eigenvalues as well: a monomial in eigenvectors of weights `j₁, …, jₙ` is an eigenvector of
-`D_f` of weight `j₁ + ⋯ + jₙ`, by the Leibniz rule.
+Let $`f` be an endomorphism of a vector space $`M` over a field $`K` whose eigenspaces at the
+integers span $`M`, so $`M = \bigoplus_j M(j)` with $`f` acting on $`M(j)` by $`j`. The derivation
+$`D_f` of the symmetric algebra $`S(M)` extending $`f` ({name}`SymmetricAlgebra.derivationOfEnd`) is
+then diagonalizable with integer eigenvalues as well: a monomial in eigenvectors of weights
+$`j_1, \ldots, j_n` is an eigenvector of $`D_f` of weight $`j_1 + \cdots + j_n`, by the Leibniz
+rule.
 
-These weights are the characters of the torus action that the grading induces. If `g` is an
-endomorphism of `M` acting on each `M(j)` by `cʲ` for a unit `c`, then the algebra endomorphism
-`SymmetricAlgebra.map g` of `S(M)` acts on the weight-`w` eigenspace of `D_f` by `cʷ`. In
-characteristic zero the integer eigenspaces of `D_f` are independent, so this holds for *every*
-eigenvector of `D_f` of weight `w`, not merely for the monomials. In particular every element of
-`S(M)` killed by `D_f` is fixed by `map g`. This is the multiplicative counterpart of
-`SymmetricAlgebra.map_exp_apply_of_derivationOfEnd_eq_zero`, where `f` is nilpotent and `g` is its
-exponential; here `f` is semisimple and `g` ranges over the cocharacter it integrates to, and no
-exponential is available over a general field.
+These weights are the characters of the torus action that the grading induces. If $`g` is an
+endomorphism of $`M` acting on each $`M(j)` by $`c^j` for a unit $`c`, then the algebra endomorphism
+{name}`SymmetricAlgebra.map` applied to $`g` of $`S(M)` acts on the weight-$`w` eigenspace of $`D_f`
+by $`c^w`. In characteristic zero the integer eigenspaces of $`D_f` are independent, so this holds
+for _every_ eigenvector of $`D_f` of weight $`w`, not merely for the monomials. In particular every
+element of $`S(M)` killed by $`D_f` is fixed by {name}`SymmetricAlgebra.map` of $`g`. This is the
+multiplicative counterpart of
+{name (scope := "TauCeti.LinearAlgebra.SymmetricAlgebra.Derivation.Exp")}`SymmetricAlgebra.map_exp_apply_of_derivationOfEnd_eq_zero`,
+where $`f` is nilpotent and $`g` is its exponential; here $`f` is semisimple and $`g` ranges over
+the cocharacter it integrates to, and no exponential is available over a general field.
 
-For the coadjoint action of an integral semisimple element `h` of a Lie algebra `L` on the
-polynomial functions `S(L*)`, this shows that the polynomial functions killed by `h` are invariant
-under the grading automorphisms of `L` defined by `h`.
+For the coadjoint action of an integral semisimple element $`h` of a Lie algebra $`L` on the
+polynomial functions $`S(L^*)`, this shows that the polynomial functions killed by $`h` are
+invariant under the grading automorphisms of $`L` defined by $`h`.
 
 ## Main results
 
-* `SymmetricAlgebra.iSup_eigenspace_derivationOfEnd_eq_top`: if the integer eigenspaces of `f`
-  span `M`, then the integer eigenspaces of `D_f` span `S(M)`.
-* `SymmetricAlgebra.map_apply_of_derivationOfEnd_eq_smul`: if moreover `g` acts on `M(j)` by
-  `cʲ`, then `map g` acts on every eigenvector of `D_f` of integer weight `w` by `cʷ`.
+* {forward}`SymmetricAlgebra.iSup_eigenspace_derivationOfEnd_eq_top`: if the integer eigenspaces of
+  $`f` span $`M`, then the integer eigenspaces of $`D_f` span $`S(M)`.
+* {forward}`SymmetricAlgebra.map_apply_of_derivationOfEnd_eq_smul`: if moreover $`g` acts on $`M(j)`
+  by $`c^j`, then {name}`SymmetricAlgebra.map` of $`g` acts on every eigenvector of $`D_f` of
+  integer weight $`w` by $`c^w`.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, GTM 21, §16, for the weight decomposition of a
+* J. E. Humphreys, _Linear Algebraic Groups_, GTM 21, §16, for the weight decomposition of a
   torus representation and the induced decomposition of its symmetric algebra.
 -/
 
@@ -55,7 +61,8 @@ universe u v
 
 variable {K : Type u} {M : Type v} [Field K] [AddCommGroup M] [Module K M]
 
-/-- The elements of `S(M)` of weight `w` for `D_f`, on which `map g` acts by `c ^ w`. -/
+/-- The elements of $`S(M)` of weight {lean}`w` for $`D_f`, on which {name}`SymmetricAlgebra.map` of
+$`g` acts by $`c^w`. -/
 private noncomputable def weightSubmodule (f g : End K M) (c : Kˣ) (w : ℤ) :
     Submodule K (SymmetricAlgebra K M) :=
   End.eigenspace (derivationOfEnd K M f : End K (SymmetricAlgebra K M)) (w : K) ⊓
@@ -77,8 +84,8 @@ private theorem mul_mem_weightSubmodule {f g : End K M} {c : Kˣ} {a b : ℤ}
       mul_comm q p, Int.cast_add, add_smul, add_comm]
   · rw [map_mul, hp.2, hq.2, zpow_add, Units.val_mul, smul_mul_smul_comm, mul_comm]
 
-/-- If `f` has integer eigenspaces spanning `M` and `g` acts on `M(j)` by `c ^ j`, then the
-joint weight spaces of `D_f` and `map g` span `S(M)`. -/
+/-- If {lean}`f` has integer eigenspaces spanning {lean}`M` and {lean}`g` acts on $`M(j)` by $`c^j`,
+then the joint weight spaces of $`D_f` and {name}`SymmetricAlgebra.map` of $`g` span $`S(M)`. -/
 private theorem iSup_weightSubmodule_eq_top {f g : End K M}
     (hf : ⨆ j : ℤ, f.eigenspace (j : K) = ⊤) {c : Kˣ}
     (hg : ∀ (j : ℤ), ∀ m ∈ f.eigenspace (j : K), g m = ((c ^ j : Kˣ) : K) • m) :
@@ -106,9 +113,9 @@ private theorem iSup_weightSubmodule_eq_top {f g : End K M}
   | mul p q hp hq => exact hmul hp hq
   | add p q hp hq => exact W.add_mem hp hq
 
-/-- **The induced derivation of an integrally diagonalizable endomorphism is integrally
-diagonalizable.** If the eigenspaces of `f` at the integers span `M`, then the eigenspaces at the
-integers of the derivation `D_f` of `S(M)` extending `f` span `S(M)`. -/
+/-- *The induced derivation of an integrally diagonalizable endomorphism is integrally
+diagonalizable.* If the eigenspaces of {lean}`f` at the integers span {lean}`M`, then the
+eigenspaces at the integers of the derivation $`D_f` of $`S(M)` extending {lean}`f` span $`S(M)`. -/
 theorem iSup_eigenspace_derivationOfEnd_eq_top {f : End K M}
     (hf : ⨆ j : ℤ, f.eigenspace (j : K) = ⊤) :
     ⨆ w : ℤ, End.eigenspace (derivationOfEnd K M f : End K (SymmetricAlgebra K M)) (w : K) = ⊤ :=
@@ -116,10 +123,11 @@ theorem iSup_eigenspace_derivationOfEnd_eq_top {f : End K M}
   eq_top_iff.2 <| (iSup_weightSubmodule_eq_top hf (g := LinearMap.id) (c := 1)
     fun j m _ ↦ by simp).ge.trans <| iSup_mono fun _ ↦ inf_le_left
 
-/-- **The torus attached to an integral weight decomposition acts on weight vectors by
-characters.** Suppose the eigenspaces `M(j)` of `f` at the integers span `M`, and `g` acts on each
-`M(j)` by `c ^ j` for a unit `c`. Then the algebra map `map g` of `S(M)` acts by `c ^ w` on every
-eigenvector of weight `w` of the derivation `D_f` extending `f`. -/
+/-- *The torus attached to an integral weight decomposition acts on weight vectors by characters.*
+Suppose the eigenspaces $`M(j)` of {lean}`f` at the integers span {lean}`M`, and {lean}`g` acts on
+each $`M(j)` by $`c^j` for a unit {lean}`c`. Then the algebra map $`\operatorname{map}(g)` of
+$`S(M)` acts by $`c^w` on every eigenvector of weight {lean}`w` of the derivation $`D_f` extending
+{lean}`f`. -/
 theorem map_apply_of_derivationOfEnd_eq_smul [CharZero K] {f g : End K M}
     (hf : ⨆ j : ℤ, f.eigenspace (j : K) = ⊤) {c : Kˣ}
     (hg : ∀ (j : ℤ), ∀ m ∈ f.eigenspace (j : K), g m = ((c ^ j : Kˣ) : K) • m) {w : ℤ}

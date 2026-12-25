@@ -8,44 +8,49 @@ module
 public import Mathlib.Topology.Algebra.Polynomial
 public import TauCeti.LinearAlgebra.CoordTensor.BorderRank
 public import TauCeti.LinearAlgebra.Tensor.RankLE
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological border rank
 
-The topological border rank of a tensor `T : (∀ p, Fin (n p)) → F` over a topological
-commutative semiring `F` is the least `r` such that `T` is a limit of tensors of rank at most `r`,
-that is, lies in the closure of `{S | IsRankLE r S}` for the product topology. If `T` lies in no
-such closure, which can happen only with no party, it is the junk value `0`.
+The topological border rank of a tensor $`T : (\forall p,\ \operatorname{Fin}(n(p))) \to F` over a
+topological commutative semiring $`F` is the least $`r` such that $`T` is a limit of tensors of rank
+at most $`r`, that is, lies in the closure of $`\{S \mid \operatorname{IsRankLE}(r, S)\}` for the
+product topology. If $`T` lies in no such closure, which can happen only with no party, it is the
+junk value $`0`.
 
-With at least one party, the closures increase with `r` and contain `T` for `r` its tensor rank,
-so `topBorderRank T ≤ r` exactly when `T` lies in the closure of the tensors of rank at most `r`,
-and the topological border rank is at most the tensor rank.
+With at least one party, the closures increase with $`r` and contain $`T` for $`r` its tensor rank,
+so $`\operatorname{topBorderRank}(T) \le r` exactly when $`T` lies in the closure of the tensors of
+rank at most $`r`, and the topological border rank is at most the tensor rank.
 
-The algebraic border rank `TauCeti.CoordTensor.borderRank` counts the terms of an approximate
-decomposition `∑ i, ∏ p, A p (x p) i = Xʰ T x + O(Xʰ⁺¹)` with polynomial factors. Over a
-topological semifield in which `0` is not isolated, evaluating the factors at `ε ≠ 0` and dividing
-the factors of one party by `εʰ` gives tensors of rank at most `r` that tend to `T` as `ε → 0`.
-Hence, with at least one party, the topological border rank is at most the algebraic one.
+The algebraic border rank {name}`TauCeti.CoordTensor.borderRank` counts the terms of an approximate
+decomposition $`\sum_i \prod_p A(p, x(p), i) = X^h T(x) + O(X^{h+1})` with polynomial factors. Over
+a topological semifield in which $`0` is not isolated, evaluating the factors at
+$`\varepsilon \ne 0` and dividing the factors of one party by $`\varepsilon^h` gives tensors of rank
+at most $`r` that tend to $`T` as $`\varepsilon \to 0`. Hence, with at least one party, the
+topological border rank is at most the algebraic one.
 
 ## Main definitions
 
-* `TauCeti.topBorderRank`: the least `r` with `T` in the closure of the tensors of rank at most
-  `r`.
+* {forward}`TauCeti.topBorderRank`: the least $`r` with $`T` in the closure of the tensors of rank
+  at most $`r`.
 
 ## Main results
 
-* `TauCeti.IsRankLE.topBorderRank_le`, `TauCeti.topBorderRank_le_iff`,
-  `TauCeti.topBorderRank_le_tensorRank`: the basic comparisons with the rank.
-* `TauCeti.CoordTensor.HasBorderDecomposition.mem_closure_setOf_isRankLE`: an approximate
-  decomposition with `r` terms makes `T` a limit of tensors of rank at most `r`.
-* `TauCeti.topBorderRank_le_borderRank`: with at least one party, the topological border rank is
-  at most the algebraic border rank.
+* {forward}`TauCeti.IsRankLE.topBorderRank_le`, {forward}`TauCeti.topBorderRank_le_iff`,
+  {forward}`TauCeti.topBorderRank_le_tensorRank`: the basic comparisons with the rank.
+* {forward}`TauCeti.CoordTensor.HasBorderDecomposition.mem_closure_setOf_isRankLE`: an approximate
+  decomposition with $`r` terms makes $`T` a limit of tensors of rank at most $`r`.
+* {forward}`TauCeti.topBorderRank_le_borderRank`: with at least one party, the topological border
+  rank is at most the algebraic border rank.
 
 ## References
 
-* W. Hackbusch, *Tensor Spaces and Numerical Tensor Calculus*, Springer Series in Computational
+* W. Hackbusch, _Tensor Spaces and Numerical Tensor Calculus_, Springer Series in Computational
   Mathematics 42, Springer, 2012: Definition 9.12, p. 255.
-* L.-H. Lim, *Tensors in computations*, Acta Numerica 30 (2021), 555–764: (3.42), p. 619.
+* L.-H. Lim, _Tensors in computations_, Acta Numerica 30 (2021), 555–764: (3.42), p. 619.
 -/
 
 public section
@@ -61,26 +66,26 @@ section Topological
 
 variable {F : Type*} [CommSemiring F] [TopologicalSpace F]
 
-/-- The **topological border rank** of a tensor `T`: the least `r` such that `T` lies in the
-closure of the tensors of rank at most `r`, for the product topology. It is the junk value `0` when
-`T` lies in no such closure, which can happen only with no party. -/
+/-- The *topological border rank* of a tensor {lean}`T`: the least $`r` such that {lean}`T` lies in
+the closure of the tensors of rank at most $`r`, for the product topology. It is the junk value $`0`
+when {lean}`T` lies in no such closure, which can happen only with no party. -/
 noncomputable def topBorderRank (T : (∀ p, Fin (n p)) → F) : ℕ :=
   sInf {r : ℕ | T ∈ closure {S | IsRankLE r S}}
 
-/-- The topological border rank is the least `r` with `T` in the closure of the tensors of rank at
-most `r`. -/
+/-- The topological border rank is the least $`r` with {lean}`T` in the closure of the tensors of
+rank at most $`r`. -/
 theorem topBorderRank_def (T : (∀ p, Fin (n p)) → F) :
     topBorderRank T = sInf {r : ℕ | T ∈ closure {S | IsRankLE r S}} := by
   rw [topBorderRank]
 
-/-- A tensor of rank at most `r` has topological border rank at most `r`. -/
+/-- A tensor of rank at most {lean}`r` has topological border rank at most {lean}`r`. -/
 theorem IsRankLE.topBorderRank_le {r : ℕ} {T : (∀ p, Fin (n p)) → F} (h : IsRankLE r T) :
     topBorderRank T ≤ r := by
   rw [topBorderRank_def]
   exact Nat.sInf_le (subset_closure h)
 
-/-- With at least one party, `topBorderRank T ≤ r` exactly when `T` lies in the closure of the
-tensors of rank at most `r`. -/
+/-- With at least one party, {lean}`topBorderRank T ≤ r` exactly when {lean}`T` lies in the closure
+of the tensors of rank at most {lean}`r`. -/
 theorem topBorderRank_le_iff [Nonempty ι] {r : ℕ} {T : (∀ p, Fin (n p)) → F} :
     topBorderRank T ≤ r ↔ T ∈ closure {S | IsRankLE r S} := by
   refine ⟨fun hr ↦ ?_, fun hT ↦ by rw [topBorderRank_def]; exact Nat.sInf_le hT⟩
@@ -103,9 +108,9 @@ section Semifield
 variable {F : Type*} [Semifield F] [TopologicalSpace F] [IsTopologicalSemiring F]
   [(𝓝[≠] (0 : F)).NeBot]
 
-/-- An approximate decomposition makes a limit: over a topological semifield in which `0` is not
-isolated, a tensor `T` with an approximate decomposition of degree `h` with `r` terms lies in the
-closure of the tensors of rank at most `r`. -/
+/-- An approximate decomposition makes a limit: over a topological semifield in which $`0` is not
+isolated, a tensor {lean}`T` with an approximate decomposition of degree {lean}`h` with {lean}`r`
+terms lies in the closure of the tensors of rank at most {lean}`r`. -/
 theorem CoordTensor.HasBorderDecomposition.mem_closure_setOf_isRankLE
     {T : (∀ p, Fin (n p)) → F} {h r : ℕ}
     (hT : (⟨n, T⟩ : CoordTensor F ι).HasBorderDecomposition h r) :
@@ -147,9 +152,9 @@ theorem CoordTensor.HasBorderDecomposition.mem_closure_setOf_isRankLE
   simp only [prod_mul_distrib, prod_ite_eq' univ p₀, ite_eq_left (mem_univ p₀), ← mul_sum, hev,
     inv_mul_cancel_left₀ hε']
 
-/-- **Topological and algebraic border rank.** Over a topological semifield in which `0` is not
-isolated, such as `ℝ`, `ℂ` or `ℝ≥0`, and with at least one party, the topological border rank of
-a tensor is at most its algebraic border rank. -/
+/-- *Topological and algebraic border rank.* Over a topological semifield in which $`0` is not
+isolated, such as $`\mathbb{R}`, $`\mathbb{C}` or $`\mathbb{R}\ge0`, and with at least one party,
+the topological border rank of a tensor is at most its algebraic border rank. -/
 theorem topBorderRank_le_borderRank [Nonempty ι] (T : (∀ p, Fin (n p)) → F) :
     topBorderRank T ≤ (⟨n, T⟩ : CoordTensor F ι).borderRank := by
   obtain ⟨h, hT⟩ := (CoordTensor.borderRank_le_iff (t := (⟨n, T⟩ : CoordTensor F ι))).1 le_rfl

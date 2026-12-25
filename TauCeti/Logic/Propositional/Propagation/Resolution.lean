@@ -8,12 +8,14 @@ module
 public import TauCeti.Logic.Propositional.Propagation.Basic
 public import TauCeti.Logic.Propositional.UnitResolution
 
+set_option doc.verso true
+
 /-!
 # Unit propagation and unit derivations
 
-Unit resolution on `S` augmented by singleton clauses from `M` derives exactly the clauses
-obtained from a clause in `S` or a singleton from `M` by deleting zero or more literals
-whose negations propagate from `S` and `M`.
+Unit resolution on $`S` augmented by singleton clauses from $`M` derives exactly the clauses
+obtained from a clause in $`S` or a singleton from $`M` by deleting zero or more literals
+whose negations propagate from $`S` and $`M`.
 -/
 
 public section
@@ -49,12 +51,12 @@ private theorem propagated_of_unit_subset {D : Clause V}
   · obtain rfl := Finset.mem_singleton.mp hl
     exact .of_mem hk
 
-/-- Unit resolution on `S` augmented by the singleton clauses from `M` derives `C` exactly
-when `C` comes from a clause in `S` or a singleton from `M` by deleting zero or more literals
-whose negations propagate from `S` and `M`.
+/-- Unit resolution on {lean}`S` augmented by the singleton clauses from {lean}`M` derives {lean}`C`
+exactly when {lean}`C` comes from a clause in {lean}`S` or a singleton from {lean}`M` by deleting
+zero or more literals whose negations propagate from {lean}`S` and {lean}`M`.
 
-For `C = ∅`, simplification gives the refutation criterion for this augmented input:
-every literal of some clause in `S` or singleton from `M` has a propagated negation. -/
+For $`C = \emptyset`, simplification gives the refutation criterion for this augmented input:
+every literal of some clause in {lean}`S` or singleton from {lean}`M` has a propagated negation. -/
 theorem unitDerivable_iff_exists_subset_and_propagated_negate_of_notMem :
     UnitDerivable (S ∪ (fun k ↦ ({k} : Clause V)) '' M) C ↔
       ∃ D ∈ S ∪ (fun k ↦ ({k} : Clause V)) '' M, C ⊆ D ∧
@@ -77,9 +79,9 @@ theorem unitDerivable_iff_exists_subset_and_propagated_negate_of_notMem :
     exact (UnitDerivable.of_mem hD).sdiff fun k hk hd ↦
       (hp k hk (Finset.mem_sdiff.mp hd).2).unitDerivable
 
-/-- A literal `l` propagates from `S` and `M` exactly when `{l}` is unit derivable from
-`S` augmented by the singleton clauses from `M`. Simplification applies this in reverse
-before the image of an empty or singleton assumption set simplifies away. -/
+/-- A literal {lean}`l` propagates from {lean}`S` and {lean}`M` exactly when `{l}` is unit derivable
+from {lean}`S` augmented by the singleton clauses from {lean}`M`. Simplification applies this in
+reverse before the image of an empty or singleton assumption set simplifies away. -/
 @[simp↓ ←]
 theorem propagated_iff_unitDerivable :
     Propagated S M l ↔ UnitDerivable (S ∪ (fun k ↦ ({k} : Clause V)) '' M) {l} := by
@@ -87,8 +89,8 @@ theorem propagated_iff_unitDerivable :
   obtain ⟨D, hD, hs, hp⟩ := unitDerivable_iff_exists_subset_and_propagated_negate_of_notMem.mp h
   exact propagated_of_unit_subset hD (hs (Finset.mem_singleton_self _)) hp
 
-/-- Without initial assumptions, unit resolution refutes `S` exactly when the negations of
-all literals of some clause in `S` propagate from the empty set. -/
+/-- Without initial assumptions, unit resolution refutes {lean}`S` exactly when the negations of
+all literals of some clause in {lean}`S` propagate from the empty set. -/
 theorem unitDerivable_empty_iff_exists_forall_propagated_negate :
     UnitDerivable S ∅ ↔ ∃ D ∈ S, ∀ k ∈ D, Propagated S ∅ k.negate := by
   simpa using unitDerivable_iff_exists_subset_and_propagated_negate_of_notMem

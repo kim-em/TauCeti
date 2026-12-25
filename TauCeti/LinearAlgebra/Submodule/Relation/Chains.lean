@@ -12,15 +12,17 @@ public import TauCeti.LinearAlgebra.Submodule.Relation.MapsTo
 import Mathlib.Order.OrderIsoNat
 import TauCeti.Algebra.Module.Submodule.Finite
 
+set_option doc.verso true
+
 /-!
 # Backward chains of a linear relation
 
-For a linear relation `C`, `C.relFiniteChain` and `C.relInfiniteChain` are the submodules
-usually denoted by C′ and C′′. They are respectively the least and greatest fixed points
-of the action of `C` on submodules. The elements of C′ are reachable from zero in finitely
-many steps. The elements of C′′ are those admitting an infinite backward chain.
-In an Artinian module, an element admits an infinite backward chain if it admits finite
-backward chains of every length.
+For a linear relation $`C`, {name}`Submodule.relFiniteChain` of $`C` and
+{name}`Submodule.relInfiniteChain` of $`C` are the submodules usually denoted by C′ and C′′. They
+are respectively the least and greatest fixed points of the action of $`C` on submodules. The
+elements of C′ are reachable from zero in finitely many steps. The elements of C′′ are those
+admitting an infinite backward chain. In an Artinian module, an element admits an infinite backward
+chain if it admits finite backward chains of every length.
 
 Maps of relations preserve both chain spaces. For graphs we characterise the chain spaces
 using surjectivity and the kernel.
@@ -49,7 +51,7 @@ theorem ωScottContinuous_relImageHom {N : Type*} [AddCommMonoid N] [Module R N]
 
 variable (C : Submodule R (M × M))
 
-/-- Elements reachable from zero by a finite chain of steps in `C`. -/
+/-- Elements reachable from zero by a finite chain of steps in {lean}`C`. -/
 def relFiniteChain : Submodule R M :=
   ⨆ n : ℕ, C.relImage^[n] ⊥
 
@@ -114,7 +116,7 @@ theorem relFiniteChain_le {U : Submodule R M} (h : C.relImage U ≤ U) : C.relFi
 theorem relImage_relFiniteChain : C.relImage C.relFiniteChain = C.relFiniteChain := by
   rw [relFiniteChain_eq_lfp, ← relImageHom_apply, OrderHom.map_lfp]
 
-/-- Elements admitting an infinite chain of predecessors under `C`. -/
+/-- Elements admitting an infinite chain of predecessors under {lean}`C`. -/
 def relInfiniteChain : Submodule R M where
   carrier := {x | ∃ f : ℕ → M, f 0 = x ∧ ∀ n, (f (n + 1), f n) ∈ C}
   zero_mem' := ⟨0, rfl, fun _ ↦ C.zero_mem⟩
@@ -151,7 +153,8 @@ theorem relInfiniteChain_eq_gfp : C.relInfiniteChain = C.relImageHom.gfp := by
     obtain ⟨f, h0, hf⟩ := not_acc_iff_exists_descending_chain.mp (hacc ⟨x, hx⟩)
     exact C.mem_relInfiniteChain.mpr ⟨fun i ↦ (f i).val, congrArg Subtype.val h0, hf⟩
 
-/-- If every element of `U` has a predecessor in `U` under `C`, then `U` is contained in C′′. -/
+/-- If every element of {lean}`U` has a predecessor in {lean}`U` under {lean}`C`, then {lean}`U` is
+contained in C′′. -/
 theorem le_relInfiniteChain {U : Submodule R M} (h : U ≤ C.relImage U) : U ≤ C.relInfiniteChain :=
   (C.relImageHom.le_gfp (a := U) (by rwa [relImageHom_apply])).trans C.relInfiniteChain_eq_gfp.ge
 

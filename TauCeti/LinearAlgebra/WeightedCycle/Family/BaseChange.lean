@@ -9,12 +9,14 @@ public import TauCeti.LinearAlgebra.FixedSubmodule.BaseChange
 public import TauCeti.LinearAlgebra.WeightedCycle.Family.Signed
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of signed cycle families
 
 Positive signed cycles give an integral basis of the fixed submodule. Scalar
 extension preserves these vectors; negative cycles can contribute additional
-fixed vectors when the coefficient ring has nonzero `2`-torsion.
+fixed vectors when the coefficient ring has nonzero $`2`-torsion.
 -/
 
 public section
@@ -40,7 +42,7 @@ private theorem baseChange_signedFamily (j : J) (i : Fin (n j + 1)) :
     TensorProduct.tmul_smul, TensorProduct.smul_tmul']
 
 /-- Signed coordinates of the actual scalar-extended endomorphism retain negative
-`2`-torsion over an arbitrary commutative ring. -/
+$`2`-torsion over an arbitrary commutative ring. -/
 noncomputable def fixedEquivSignedFamilyBaseChange :
     (f.baseChange A).fixedSubmodule ≃ₗ[A]
       ({j // (∏ i, ε j i) = 1} → A) ×
@@ -57,7 +59,7 @@ theorem fixedEquivSignedFamilyBaseChange_apply_pos
   exact (b.baseChange A).fixedEquivSignedFamily_apply_pos e ε hε (f.baseChange A)
     (b.baseChange_signedFamily e ε f h A) v j
 
-/-- Negative scalar-extended coordinates retain the initial coefficient as `2`-torsion. -/
+/-- Negative scalar-extended coordinates retain the initial coefficient as $`2`-torsion. -/
 @[simp]
 theorem fixedEquivSignedFamilyBaseChange_apply_neg
     (v : (f.baseChange A).fixedSubmodule) (j : {j // (∏ i, ε j i) = -1}) :
@@ -78,7 +80,7 @@ theorem fixedEquivSignedFamilyBaseChange_symm_repr_pos
   exact (b.baseChange A).fixedEquivSignedFamily_symm_repr_pos e ε hε (f.baseChange A)
     (b.baseChange_signedFamily e ε f h A) t j i
 
-/-- Inverse scalar-extended coordinates retain the full negative-cycle `2`-torsion terms. -/
+/-- Inverse scalar-extended coordinates retain the full negative-cycle $`2`-torsion terms. -/
 @[simp]
 theorem fixedEquivSignedFamilyBaseChange_symm_repr_neg
     (t : ({j // (∏ i, ε j i) = 1} → A) ×
@@ -90,7 +92,8 @@ theorem fixedEquivSignedFamilyBaseChange_symm_repr_neg
   exact (b.baseChange A).fixedEquivSignedFamily_symm_repr_neg e ε hε (f.baseChange A)
     (b.baseChange_signedFamily e ε f h A) t j i
 
-/-- In signed coordinates the natural fixed-submodule comparison is precisely `u ↦ (u, 0)`. -/
+/-- In signed coordinates the natural fixed-submodule comparison is precisely $`u \mapsto (u, 0)`.
+-/
 theorem fixedEquivSignedFamilyBaseChange_comparison
     (x : A ⊗[ℤ] f.fixedSubmodule) :
     b.fixedEquivSignedFamilyBaseChange e ε hε f h A (f.fixedSubmoduleBaseChange A x) =
@@ -150,7 +153,7 @@ theorem fixedSubmoduleBaseChange_injective :
 
 include b e hε h in
 /-- The natural comparison is surjective exactly when there are no negative cycles or
-the coefficient ring has zero `2`-torsion. -/
+the coefficient ring has zero $`2`-torsion. -/
 theorem fixedSubmoduleBaseChange_surjective_iff :
     Function.Surjective (f.fixedSubmoduleBaseChange A) ↔
       IsEmpty {j // (∏ i, ε j i) = -1} ∨ Submodule.torsionBy A A 2 = ⊥ := by

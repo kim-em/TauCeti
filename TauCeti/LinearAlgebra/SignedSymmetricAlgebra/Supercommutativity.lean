@@ -12,29 +12,35 @@ import Mathlib.GroupTheory.GroupAction.Ring
 import TauCeti.RingTheory.GradedAlgebra.Supercommutativity.Basic
 import TauCeti.RingTheory.GradedAlgebra.Supercommutativity.Generators
 import TauCeti.RingTheory.GradedAlgebra.Supercommutativity.Permutation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Supercommutativity of the signed symmetric algebra
 
-Homogeneous elements of `TauCeti.SignedSym G`, not just its generators, obey the Koszul
-commutation rule `a * b = ((-1 : ℤˣ) ^ (p * q)) • (b * a)`. In particular, over any Koszul-signed
-degree semiring `ι`, every homogeneous element whose degree has Koszul sign `1` (including degree
-`0`) lies in the center of `SignedSym G` over any commutative ring, and every homogeneous element
-whose degree has sign `-1` (including degree `1`) has square zero when `2` is invertible in the
-coefficient ring. For integer-graded modules, passing to `TauCeti.parityGrading` extends these
-identities to elements of pure parity across multiple integer degrees: even-parity elements lie in
-the center of `SignedSym G` over any commutative ring, and every element of odd parity has square
-zero when `2` is invertible in the coefficient ring. These identities allow the signed symmetric
-algebra to serve as a receiving supercommutative algebra in universal properties and tensor
-comparisons, for both integer and parity (`ZMod 2`) gradings. Permuting the factors of a product
-of homogeneous elements multiplies it by the Koszul sign `Equiv.Perm.koszulSign` of their degrees
-(`TauCeti.SignedSym.list_prod_ofFn_comp_perm`), or of their parities for factors of pure parity
-(`TauCeti.SignedSym.list_prod_ofFn_comp_perm_of_mem_parityGrading`).
+Homogeneous elements of {name}`TauCeti.SignedSym` $`G`, not just its generators, obey the Koszul
+commutation rule $`a \cdot b = ((-1 : \mathbb{Z}^x)^{p \cdot q}) \cdot (b \cdot a)`. In
+particular, over any Koszul-signed degree semiring $`\iota`, every homogeneous element whose degree
+has Koszul sign $`1` (including degree $`0`) lies in the center of
+{name (full := TauCeti.SignedSym)}`SignedSym` $`G` over any commutative ring, and every
+homogeneous element whose degree has sign $`-1` (including degree $`1`) has square zero when $`2` is
+invertible in the coefficient ring. For integer-graded modules, passing to
+{name}`TauCeti.parityGrading` extends these identities to elements of pure parity across multiple
+integer degrees: even-parity elements lie in the center of
+{name (full := TauCeti.SignedSym)}`SignedSym` $`G` over any commutative ring, and every element of
+odd parity has square zero when $`2` is invertible in the coefficient ring.
+These identities allow the signed symmetric algebra to serve as a receiving supercommutative algebra
+in universal properties and tensor comparisons, for both integer and parity ({lean}`ZMod 2`)
+gradings. Permuting the factors of a product of homogeneous elements multiplies it by the Koszul
+sign {name}`Equiv.Perm.koszulSign` of their degrees
+({forward}`TauCeti.SignedSym.list_prod_ofFn_comp_perm`), or of their parities for factors of pure
+parity ({forward}`TauCeti.SignedSym.list_prod_ofFn_comp_perm_of_mem_parityGrading`).
 
-The proof instantiates `TauCeti.mul_eq_smul_mul_of_adjoin_range_eq_top_of_isHomogeneous` from
-`TauCeti.RingTheory.GradedAlgebra.Supercommutativity.Generators`.
+The proof instantiates {name}`TauCeti.mul_eq_smul_mul_of_adjoin_range_eq_top_of_isHomogeneous` from
+{module}`TauCeti.RingTheory.GradedAlgebra.Supercommutativity.Generators`.
 The construction follows the supercommutative algebra of J. Pardon,
-*Contact homology and virtual fundamental cycles*, equation (1.1).
+_Contact homology and virtual fundamental cycles_, equation (1.1).
 -/
 
 public section
@@ -66,69 +72,69 @@ theorem mul_eq_uzpow_smul_mul {p q : ι} {a b : SignedSym G}
     (isHomogeneous_signedSymGenerator G)
     (fun hx hy => generator_mul_generator G hx hy) ha hb
 
-/-- Every homogeneous element whose degree has Koszul sign `1` commutes with all of
-`SignedSym G`. -/
+/-- Every homogeneous element whose degree has Koszul sign $`1` commutes with all of
+{lean}`SignedSym G`. -/
 theorem commute_of_uzpow_eq_one {p : ι} {a : SignedSym G} (ha : a ∈ signedSymPiece G p)
     (hp : (-1 : ℤˣ) ^ p = 1) (b : SignedSym G) : Commute a b :=
   TauCeti.commute_of_mul_eq_uzpow_smul_mul (mul_eq_uzpow_smul_mul G) ha hp b
 
-/-- Every homogeneous element whose degree has Koszul sign `1` lies in the center of
-`SignedSym G`. -/
+/-- Every homogeneous element whose degree has Koszul sign $`1` lies in the center of
+{lean}`SignedSym G`. -/
 theorem mem_center_of_uzpow_eq_one {p : ι} {a : SignedSym G} (ha : a ∈ signedSymPiece G p)
     (hp : (-1 : ℤˣ) ^ p = 1) : a ∈ Subalgebra.center R (SignedSym G) :=
   Subalgebra.mem_center_iff.mpr fun b => (commute_of_uzpow_eq_one G ha hp b).symm
 
-/-- Every element of degree `0` (in particular, any even-parity element when `ι = ZMod 2`)
-commutes with all of `SignedSym G`. -/
+/-- Every element of degree $`0` (in particular, any even-parity element when
+{forward_lean}`ι = ZMod 2`) commutes with all of {lean}`SignedSym G`. -/
 theorem commute_of_mem_zero {a : SignedSym G} (ha : a ∈ signedSymPiece G 0) (b : SignedSym G) :
     Commute a b :=
   TauCeti.commute_of_mul_eq_uzpow_smul_mul_of_mem_zero (mul_eq_uzpow_smul_mul G) ha b
 
-/-- Every element of degree `0` (in particular, any even-parity element when `ι = ZMod 2`) lies
-in the center of `SignedSym G`. -/
+/-- Every element of degree $`0` (in particular, any even-parity element when
+{forward_lean}`ι = ZMod 2`) lies in the center of {lean}`SignedSym G`. -/
 theorem mem_center_of_mem_zero {a : SignedSym G} (ha : a ∈ signedSymPiece G 0) :
     a ∈ Subalgebra.center R (SignedSym G) :=
   Subalgebra.mem_center_iff.mpr fun b => (commute_of_mem_zero G ha b).symm
 
-/-- Generators whose degree has Koszul sign `1` are central in `SignedSym G`. -/
+/-- Generators whose degree has Koszul sign $`1` are central in {lean}`SignedSym G`. -/
 theorem generator_mem_center_of_uzpow_eq_one {p : ι} {x : V} (hx : x ∈ G.piece p)
     (hp : (-1 : ℤˣ) ^ p = 1) : generator G x ∈ Subalgebra.center R (SignedSym G) :=
   mem_center_of_uzpow_eq_one G (generator_mem_signedSymPiece G hx) hp
 
-/-- Generators of degree `0` (in particular, even-parity generators when `ι = ZMod 2`) are
-central in `SignedSym G`. -/
+/-- Generators of degree $`0` (in particular, even-parity generators when
+{forward_lean}`ι = ZMod 2`) are central in {lean}`SignedSym G`. -/
 theorem generator_mem_center_of_mem_zero {x : V} (hx : x ∈ G.piece 0) :
     generator G x ∈ Subalgebra.center R (SignedSym G) :=
   mem_center_of_mem_zero G (generator_mem_signedSymPiece G hx)
 
-/-- A homogeneous element whose degree has Koszul sign `-1` squares to its own negative, over any
+/-- A homogeneous element whose degree has Koszul sign $`-1` squares to its own negative, over any
 commutative ring. -/
 theorem sq_eq_neg {p : ι} {a : SignedSym G} (ha : a ∈ signedSymPiece G p)
     (hp : (-1 : ℤˣ) ^ p = -1) : a ^ 2 = -(a ^ 2) := by
   rw [pow_two]
   exact TauCeti.mul_self_eq_neg_of_mul_eq_uzpow_smul_mul (mul_eq_uzpow_smul_mul G) ha hp
 
-/-- Every homogeneous element whose degree has Koszul sign `-1` has square zero when `2` is
-invertible, in particular over `ℚ`. -/
+/-- Every homogeneous element whose degree has Koszul sign $`-1` has square zero when $`2` is
+invertible, in particular over $`\mathbb{Q}`. -/
 theorem sq_eq_zero [Invertible (2 : R)] {p : ι} {a : SignedSym G}
     (ha : a ∈ signedSymPiece G p) (hp : (-1 : ℤˣ) ^ p = -1) : a ^ 2 = 0 :=
   eq_zero_of_eq_neg_of_invertible_two (R := R) (sq_eq_neg G ha hp)
 
-/-- An element of degree `1` (in particular, any odd-parity element when `ι = ZMod 2`) squares to
-its own negative. -/
+/-- An element of degree $`1` (in particular, any odd-parity element when
+{forward_lean}`ι = ZMod 2`) squares to its own negative. -/
 theorem sq_eq_neg_of_mem_one {a : SignedSym G} (ha : a ∈ signedSymPiece G 1) :
     a ^ 2 = -(a ^ 2) :=
   sq_eq_neg G ha (uzpow_one (-1))
 
-/-- An element of degree `1` (in particular, any odd-parity element when `ι = ZMod 2`) has square
-zero when `2` is invertible. -/
+/-- An element of degree $`1` (in particular, any odd-parity element when
+{forward_lean}`ι = ZMod 2`) has square zero when $`2` is invertible. -/
 theorem sq_eq_zero_of_mem_one [Invertible (2 : R)] {a : SignedSym G}
     (ha : a ∈ signedSymPiece G 1) : a ^ 2 = 0 :=
   sq_eq_zero G ha (uzpow_one (-1))
 
-/-- Listing homogeneous elements `a i` of degrees `d i` in the order of a permutation `σ` multiplies
-their product by the Koszul sign `σ.koszulSign d`. In particular this reorders monomials in the
-generators. -/
+/-- Listing homogeneous elements $`a(i)` of degrees $`d(i)` in the order of a permutation {lean}`σ`
+multiplies their product by the Koszul sign {lean}`σ.koszulSign d`. In particular this reorders
+monomials in the generators. -/
 theorem list_prod_ofFn_comp_perm {n : ℕ} {d : Fin n → ι} {a : Fin n → SignedSym G}
     (ha : ∀ i, a i ∈ signedSymPiece G (d i)) (σ : Equiv.Perm (Fin n)) :
     (List.ofFn (a ∘ σ)).prod = σ.koszulSign d • (List.ofFn a).prod :=
@@ -147,9 +153,9 @@ theorem mul_eq_uzpow_smul_mul_of_mem_parityGrading {i j : ZMod 2} {a b : SignedS
     a * b = ((-1 : ℤˣ) ^ (i * j)) • (b * a) :=
   TauCeti.mul_eq_uzpow_smul_mul_of_mem_parityGrading (mul_eq_uzpow_smul_mul G) ha hb
 
-/-- Listing elements `a i` of pure parities `d i` in the order of a permutation `σ` multiplies
-their product by the Koszul sign `σ.koszulSign d` of the parities, even when the factors combine
-multiple integer degrees. -/
+/-- Listing elements $`a(i)` of pure parities $`d(i)` in the order of a permutation {lean}`σ`
+multiplies their product by the Koszul sign {lean}`σ.koszulSign d` of the parities, even when the
+factors combine multiple integer degrees. -/
 theorem list_prod_ofFn_comp_perm_of_mem_parityGrading {n : ℕ} {d : Fin n → ZMod 2}
     {a : Fin n → SignedSym G} (ha : ∀ i, a i ∈ parityGrading (signedSymPiece G) (d i))
     (σ : Equiv.Perm (Fin n)) :
@@ -157,13 +163,13 @@ theorem list_prod_ofFn_comp_perm_of_mem_parityGrading {n : ℕ} {d : Fin n → Z
   list_prod_ofFn_comp_perm_of_mul_eq_uzpow_smul_mul
     (mul_eq_uzpow_smul_mul_of_mem_parityGrading G) ha σ
 
-/-- Every element of even parity commutes with all of `SignedSym G`. -/
+/-- Every element of even parity commutes with all of {lean}`SignedSym G`. -/
 theorem commute_of_mem_parityGrading_zero {a : SignedSym G}
     (ha : a ∈ parityGrading (signedSymPiece G) 0) (b : SignedSym G) : Commute a b :=
   TauCeti.commute_of_mul_eq_uzpow_smul_mul_of_mem_zero
     (mul_eq_uzpow_smul_mul_of_mem_parityGrading G) ha b
 
-/-- Every element of even parity lies in the center of `SignedSym G`. -/
+/-- Every element of even parity lies in the center of {lean}`SignedSym G`. -/
 theorem mem_center_of_mem_parityGrading_zero {a : SignedSym G}
     (ha : a ∈ parityGrading (signedSymPiece G) 0) : a ∈ Subalgebra.center R (SignedSym G) :=
   Subalgebra.mem_center_iff.mpr fun b => (commute_of_mem_parityGrading_zero G ha b).symm
@@ -175,18 +181,18 @@ theorem sq_eq_neg_of_mem_parityGrading_one {a : SignedSym G}
   exact TauCeti.mul_self_eq_neg_of_mul_eq_uzpow_smul_mul_of_mem_one
     (mul_eq_uzpow_smul_mul_of_mem_parityGrading G) ha
 
-/-- Every element of odd parity has square zero when `2` is invertible in the coefficient ring,
+/-- Every element of odd parity has square zero when $`2` is invertible in the coefficient ring,
 even if it sums terms of distinct odd integer degrees. -/
 theorem sq_eq_zero_of_mem_parityGrading_one [Invertible (2 : R)] {a : SignedSym G}
     (ha : a ∈ parityGrading (signedSymPiece G) 1) : a ^ 2 = 0 :=
   eq_zero_of_eq_neg_of_invertible_two (R := R) (sq_eq_neg_of_mem_parityGrading_one G ha)
 
-/-- Generators of even parity are central in `SignedSym G`. -/
+/-- Generators of even parity are central in {lean}`SignedSym G`. -/
 theorem generator_mem_center_of_mem_parityGrading_zero {x : V}
     (hx : x ∈ parityGrading G.piece 0) : generator G x ∈ Subalgebra.center R (SignedSym G) :=
   mem_center_of_mem_parityGrading_zero G (generator_mem_parityGrading G hx)
 
-/-- Generators of odd parity square to zero when `2` is invertible. -/
+/-- Generators of odd parity square to zero when $`2` is invertible. -/
 theorem generator_sq_eq_zero_of_mem_parityGrading_one [Invertible (2 : R)] {x : V}
     (hx : x ∈ parityGrading G.piece 1) : generator G x ^ 2 = 0 :=
   sq_eq_zero_of_mem_parityGrading_one G (generator_mem_parityGrading G hx)

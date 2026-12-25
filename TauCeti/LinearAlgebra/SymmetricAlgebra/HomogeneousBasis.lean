@@ -7,23 +7,28 @@ module
 
 public import TauCeti.LinearAlgebra.DirectSum.Basis
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.DegreeFiltration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous bases of a symmetric algebra and the degree filtration
 
-Let `c` be a basis of `SymmetricAlgebra R M` made of homogeneous elements, `c i` of degree
-`deg i`; for instance the monomial basis `Module.Basis.symmetricAlgebra` induced by a basis of
-`M`, with `deg` the total degree of the exponent
-(`Module.Basis.symmetricAlgebra_mem_homogeneousSubmodule`). Such a basis is adapted to the degree
-filtration: the `k`-th step of the degree filtration (the word filtration of the generators) is
-spanned by the basis vectors of degree at most `k`
-(`TauCeti.SymmetricAlgebra.wordFiltration_eq_span_basis_image`). This is the form consumed by the
-coordinate criterion for total tensor filtrations, `TauCeti.mem_tensorFiltration_iff_of_basis`.
+Let $`c` be a basis of $`\operatorname{SymmetricAlgebra}(R, M)` made of homogeneous elements,
+$`c(i)` of degree $`\deg i`; for instance the monomial basis
+{name (scope := "Mathlib.LinearAlgebra.SymmetricAlgebra.Basis")}`Module.Basis.symmetricAlgebra`
+induced by a basis of $`M`, with $`\deg` the total degree of the exponent
+({name (scope := "TauCeti.LinearAlgebra.SymmetricAlgebra.BasisComparison")}`Module.Basis.symmetricAlgebra_mem_homogeneousSubmodule`).
+Such a basis is adapted to the degree filtration: the $`k`-th step of the degree filtration (the
+word filtration of the generators) is spanned by the basis vectors of degree at most $`k`
+({forward}`TauCeti.SymmetricAlgebra.wordFiltration_eq_span_basis_image`). This is the form consumed
+by the coordinate criterion for total tensor filtrations,
+{name (scope := "TauCeti.LinearAlgebra.TensorProduct.Filtration.Basis")}`TauCeti.mem_tensorFiltration_iff_of_basis`.
 
 ## Main results
 
-* `TauCeti.SymmetricAlgebra.wordFiltration_eq_span_basis_image`: degree `k` is spanned by the
-  homogeneous basis vectors of degree at most `k`.
+* {forward}`TauCeti.SymmetricAlgebra.wordFiltration_eq_span_basis_image`: degree $`k` is spanned by
+  the homogeneous basis vectors of degree at most $`k`.
 -/
 
 public section
@@ -37,9 +42,9 @@ universe u v
 variable {R : Type u} {M : Type v} [CommSemiring R] [AddCommMonoid M] [Module R M]
 variable {ι : Type*} {c : Module.Basis ι R (_root_.SymmetricAlgebra R M)} {deg : ι → ℕ}
 
-/-- **A homogeneous basis is adapted to the degree filtration**: if every basis vector `c i` is
-homogeneous of degree `deg i`, then degree `k` of the symmetric algebra is spanned by the basis
-vectors of degree at most `k`. -/
+/-- *A homogeneous basis is adapted to the degree filtration*: if every basis vector $`c(i)` is
+homogeneous of degree $`\deg i`, then degree {lean}`k` of the symmetric algebra is spanned by the
+basis vectors of degree at most {lean}`k`. -/
 theorem wordFiltration_eq_span_basis_image (hc : ∀ i, c i ∈ homogeneousSubmodule R M (deg i))
     (k : ℕ) :
     wordFiltration (_root_.SymmetricAlgebra.ι R M) k = span R (c '' {i | deg i ≤ k}) := by

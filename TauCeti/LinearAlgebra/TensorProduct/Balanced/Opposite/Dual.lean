@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.LeftDual
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Opposite.Basic
 
+set_option doc.verso true
+
 /-!
 # Changing the handedness of the ordered tensor pairing
 
@@ -17,9 +19,9 @@ arguments, identifies the left pairing with the right pairing over the opposite 
 
 ## Source
 
-Adapted from the unpublished `DGAInfinity-11.1-remaining-milestones` formalisation by
-The Tau Ceti contributors, stage 07 (`07-opposite-and-handedness.patch`, Git tree
-`ad7fc35852ca0d6fa68f4434d8340adbded12535`).
+Adapted from the unpublished DGAInfinity-11.1-remaining-milestones formalisation by
+The Tau Ceti contributors, stage 07 (07-opposite-and-handedness.patch, Git tree
+ad7fc35852ca0d6fa68f4434d8340adbded12535).
 -/
 
 public section
@@ -78,14 +80,14 @@ def leftDualEquiv : O L ≃ₗ[k] D where
       leftDualAddEquiv_apply, carrierAddEquiv_smul, MulOpposite.op_smul]
 
 /-- The change of dual evaluates the original left form on the original vector and applies
-`MulOpposite.op` to the result. -/
+{name}`MulOpposite.op` to the result. -/
 @[simp]
 theorem leftDualEquiv_apply_underlying (f : O L) (x : O V) :
     leftDualEquiv k S V f x = op (c L f (c V x)) :=
   leftDualAddEquiv_apply k S V f x
 
 /-- The inverse change of dual evaluates a right form on the opposite vector and applies
-`MulOpposite.unop` to its value, using the additive carrier identifications. -/
+{name}`MulOpposite.unop` to its value, using the additive carrier identifications. -/
 @[simp]
 theorem leftDualEquiv_symm_apply_underlying (φ : D) (v : V) :
     c L ((leftDualEquiv k S V).symm φ) v = unop (φ ((c V).symm v)) := by

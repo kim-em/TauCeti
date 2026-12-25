@@ -9,22 +9,26 @@ public import Mathlib.Algebra.Module.Submodule.Map
 public import Mathlib.LinearAlgebra.DFinsupp
 public import Mathlib.Order.SupIndep
 import Mathlib.LinearAlgebra.Isomorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independent families of submodules, traces and kernels
 
-The traces `(I i).comap S.subtype` of an independent family of submodules `I` on a submodule `S`
-are independent (`iSupIndep.comap_subtype`). If a linear map carries each member of a spanning
-family into the corresponding member of an independent family, then its kernel is spanned by its
-intersections with the members of the source family, `LinearMap.ker_eq_iSup_inf_of_map_le`
-(for the part of the kernel in the span, `LinearMap.ker_inf_iSup_eq_iSup_inf_of_map_le`).
-Conversely, `iSupIndep.map_of_ker_inf_iSup_le` shows that a semilinear map preserves independence
-when the part of its kernel in the span is spanned by its intersections with the summands.
+The traces $`\operatorname{comap}(\operatorname{subtype}(S), I(i))` of an independent family of
+submodules $`I` on a submodule $`S` are independent ({forward}`iSupIndep.comap_subtype`). If a
+linear map carries each member of a spanning family into the corresponding member of an independent
+family, then its kernel is spanned by its intersections with the members of the source family,
+{forward}`LinearMap.ker_eq_iSup_inf_of_map_le` (for the part of the kernel in the span,
+{forward}`LinearMap.ker_inf_iSup_eq_iSup_inf_of_map_le`). Conversely,
+{forward}`iSupIndep.map_of_ker_inf_iSup_le` shows that a semilinear map preserves independence when
+the part of its kernel in the span is spanned by its intersections with the summands.
 -/
 
 public section
 
-/-- The traces of an independent family of submodules on a submodule `S` are independent. -/
+/-- The traces of an independent family of submodules on a submodule {lean}`S` are independent. -/
 theorem iSupIndep.comap_subtype {R M ι : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
     {S : Submodule R M} {I : ι → Submodule R M} (hI : iSupIndep I) :
     iSupIndep fun i ↦ (I i).comap S.subtype := by
@@ -44,10 +48,10 @@ namespace LinearMap
 variable {R R₂ ι M N : Type*} [Semiring R] [Ring R₂] {σ : R →+* R₂} [RingHomSurjective σ]
   [AddCommMonoid M] [Module R M] [AddCommGroup N] [Module R₂ N]
 
-/-- **The part of the kernel of a map compatible with a decomposition lying in the span is spanned
-by its homogeneous parts.**
-If the submodules `A' i` are independent and `g` carries `A i` into `A' i`, then the intersection of
-the kernel of `g` with the span of the `A i` is the supremum of its intersections with the `A i`. -/
+/-- *The part of the kernel of a map compatible with a decomposition lying in the span is spanned by
+its homogeneous parts.* If the submodules $`A'(i)` are independent and {lean}`g` carries $`A(i)`
+into $`A'(i)`, then the intersection of the kernel of {lean}`g` with the span of the $`A(i)` is the
+supremum of its intersections with the $`A(i)`. -/
 theorem ker_inf_iSup_eq_iSup_inf_of_map_le (g : M →ₛₗ[σ] N) {A : ι → Submodule R M}
     {A' : ι → Submodule R₂ N} (hA' : iSupIndep A') (hg : ∀ i, (A i).map g ≤ A' i) :
     ker g ⊓ (⨆ i, A i) = ⨆ i, ker g ⊓ A i := by
@@ -63,12 +67,14 @@ theorem ker_inf_iSup_eq_iSup_inf_of_map_le (g : M →ₛₗ[σ] N) {A : ι → S
   exact Submodule.sum_mem _ fun i hi ↦
     Submodule.mem_iSup_of_mem i ⟨mem_ker.2 (hzero i hi), hc i⟩
 
-/-- **The kernel of a map compatible with a decomposition is spanned by its homogeneous parts.**
-If the submodules `A i` span the source, the submodules `A' i` are independent, and `g` carries
-`A i` into `A' i`, then the kernel of `g` is the supremum of its intersections with the `A i`.
+/-- *The kernel of a map compatible with a decomposition is spanned by its homogeneous parts.* If
+the submodules $`A(i)` span the source, the submodules $`A'(i)` are independent, and {lean}`g`
+carries $`A(i)` into $`A'(i)`, then the kernel of {lean}`g` is the supremum of its intersections
+with the $`A(i)`.
 
-The hypothesis on the source is only that its family spans; independence there is not used, and
-an internal direct sum supplies it through `DirectSum.IsInternal.submodule_iSup_eq_top`. -/
+The hypothesis on the source is only that its family spans; independence there is not used, and an
+internal direct sum supplies it through
+{name (scope := "Mathlib.Algebra.DirectSum.Module")}`DirectSum.IsInternal.submodule_iSup_eq_top`. -/
 theorem ker_eq_iSup_inf_of_map_le (g : M →ₛₗ[σ] N) {A : ι → Submodule R M}
     {A' : ι → Submodule R₂ N} (hA : ⨆ i, A i = ⊤) (hA' : iSupIndep A')
     (hg : ∀ i, (A i).map g ≤ A' i) :

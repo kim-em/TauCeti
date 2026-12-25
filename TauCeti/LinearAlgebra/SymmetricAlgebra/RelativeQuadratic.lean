@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Homogeneous
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Grading
 
+set_option doc.verso true
+
 /-!
 # The symmetric algebra as a relative quadratic quotient
 
@@ -18,9 +20,9 @@ submodule.
 
 ## Source
 
-Adapted from the unpublished `DGAInfinity-11.2-Koszulity` formalisation by The Tau Ceti
+Adapted from the unpublished DGAInfinity-11.2-Koszulity formalisation by The Tau Ceti
 contributors, version 7, patches 25, 27 and 29
-(Git tree `488a30eed3701ba39a541d9160300b7a878428c7`).
+(Git tree 488a30eed3701ba39a541d9160300b7a878428c7).
 -/
 
 public section

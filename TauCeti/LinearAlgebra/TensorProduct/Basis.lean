@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.Matrix.Basis
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
 public import TauCeti.LinearAlgebra.TensorProduct.Basic
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor-product basis coordinates
@@ -22,54 +25,63 @@ consists of pure tensors.
 
 ## Main declarations
 
-* `TensorProduct.equivFinsuppOfBasisRight_apply_eq_tensorComponent`: the coordinates in a basis of
-  the right factor are contractions against its coordinate functionals.
-* `TensorProduct.tensor_eq_of_forall_tensorComponent_eq`: contractions against a projective right
-  factor detect equality.
-* `TensorProduct.tensor_eq_of_forall_dualDistrib_eq`: pure duals of two projective factors
+* {forward}`TensorProduct.equivFinsuppOfBasisRight_apply_eq_tensorComponent`: the coordinates in a
+  basis of the right factor are contractions against its coordinate functionals.
+* {forward}`TensorProduct.tensor_eq_of_forall_tensorComponent_eq`: contractions against a projective
+  right factor detect equality.
+* {forward}`TensorProduct.tensor_eq_of_forall_dualDistrib_eq`: pure duals of two projective factors
   detect equality of tensors with values in any module.
-* `Submodule.tensor_mem_range_iff_forall_tensorComponent_mem`: contractions against a projective
-  right factor detect membership in the tensor product with a submodule of the left factor.
-* `Module.Basis.dualBasis_tensorProduct_apply`: the dual basis of a tensor product basis is the
-  image of the tensor products of the dual bases under `TensorProduct.dualDistrib`.
-* `Module.Basis.tensorComponent_coord_sum_tmul`: contracting against a coordinate functional of a
-  basis of the right factor recovers the corresponding coefficient.
-* `Module.Basis.equivFinsuppOfBasisLeft_lTensor_apply` and
-  `Module.Basis.lTensor_eq_zero_iff_forall_equivFinsuppOfBasisLeft`: coordinates in a basis of
-  the left factor commute with maps of the right factor, so such a map kills an element exactly
+* {forward}`Submodule.tensor_mem_range_iff_forall_tensorComponent_mem`: contractions against a
+  projective right factor detect membership in the tensor product with a submodule of the left
+  factor.
+* {forward}`Module.Basis.dualBasis_tensorProduct_apply`: the dual basis of a tensor product basis is
+  the image of the tensor products of the dual bases under {name}`TensorProduct.dualDistrib`.
+* {forward}`Module.Basis.tensorComponent_coord_sum_tmul`: contracting against a coordinate
+  functional of a basis of the right factor recovers the corresponding coefficient.
+* {forward}`Module.Basis.equivFinsuppOfBasisLeft_lTensor_apply` and
+  {forward}`Module.Basis.lTensor_eq_zero_iff_forall_equivFinsuppOfBasisLeft`: coordinates in a basis
+  of the left factor commute with maps of the right factor, so such a map kills an element exactly
   when it kills every coordinate.
-* `Module.Basis.mem_range_lTensor_subtype_iff`: an element of `M ⊗ N` lies in `M ⊗ W` exactly
-  when its coordinates in a basis of `M` lie in `W`.
-* `TensorProduct.forall_lTensor_eq_zero_iff_mem_range`: for projective `M`, the common kernel of
-  the maps `1 ⊗ f_j` is `M ⊗ ⋂ ker f_j`.
-* `Module.Basis.baseChange_reindex`: scalar extension of a basis commutes with reindexing it.
-* `Module.Basis.baseChange_repr_tmul_basis`, `Module.Basis.baseChange_repr_tmul_eq_smul_mapRange`,
-  `Module.Basis.baseChange_repr_one_tmul`, `Module.Basis.baseChange_equivFun_one_tmul`,
-  `Module.Basis.baseChange_equivFun_symm_algebraMap`, and
-  `Module.Basis.baseChange_repr_symm_single`: coordinates of pure tensors and single-coordinate
-  inverses in a base-changed basis.
-* `Module.Basis.baseChange_map_equivFun_baseChange`: coordinates in the base change of `b.map f`
-  of the base change of `f`.
-* `Module.Basis.map_baseChange_repr`: applying a scalar map to a coordinate in a base-changed
-  basis agrees with first mapping the tensor and then taking its coordinate.
-* `Module.Basis.eq_baseChange_repr_tmul_of_subsingleton`: over a basis with at most one index,
-  every element of a scalar extension is the pure tensor of its unique coordinate with the
+* {forward}`Module.Basis.mem_range_lTensor_subtype_iff`: an element of $`M \otimes N` lies in
+  $`M \otimes W` exactly when its coordinates in a basis of $`M` lie in $`W`.
+* {forward}`TensorProduct.forall_lTensor_eq_zero_iff_mem_range`: for projective $`M`, the common
+  kernel of the maps $`1 \otimes f_j` is $`M \otimes \bigcap \ker f_j`.
+* {forward}`Module.Basis.baseChange_reindex`: scalar extension of a basis commutes with reindexing
+  it.
+* {forward}`Module.Basis.baseChange_repr_tmul_basis`,
+  {forward}`Module.Basis.baseChange_repr_tmul_eq_smul_mapRange`,
+  {forward}`Module.Basis.baseChange_repr_one_tmul`,
+  {forward}`Module.Basis.baseChange_equivFun_one_tmul`,
+  {forward}`Module.Basis.baseChange_equivFun_symm_algebraMap`, and
+  {forward}`Module.Basis.baseChange_repr_symm_single`: coordinates of pure tensors and
+  single-coordinate inverses in a base-changed basis.
+* {forward}`Module.Basis.baseChange_map_equivFun_baseChange`: coordinates in the base change of
+  the basis $`b` mapped along $`f` of the base change of $`f`.
+* {forward}`Module.Basis.map_baseChange_repr`: applying a scalar map to a coordinate in a
+  base-changed basis agrees with first mapping the tensor and then taking its coordinate.
+* {forward}`Module.Basis.eq_baseChange_repr_tmul_of_subsingleton`: over a basis with at most one
+  index, every element of a scalar extension is the pure tensor of its unique coordinate with the
   corresponding basis vector.
-* `Module.Basis.baseChange_toMatrix_baseChange`: change-of-basis matrices between base-changed
-  bases are obtained by mapping entries.
-* `Module.Basis.toMatrix_map_algebraMap_eq_one`: a change of basis that becomes trivial after
-  extending scalars to `S` maps to `1` over `S`.
-* `Module.Basis.map_toMatrixAlgEquiv_baseChange`: matrices in base-changed bases commute with
-  scalar maps when the represented endomorphisms are intertwined by tensor-product base change.
-* `Module.Basis.toMatrix_baseChange_baseChange`: matrices of scalar-extended linear maps
+* {forward}`Module.Basis.baseChange_toMatrix_baseChange`: change-of-basis matrices between
+  base-changed bases are obtained by mapping entries.
+* {forward}`Module.Basis.toMatrix_map_algebraMap_eq_one`: a change of basis that becomes trivial
+  after extending scalars to $`S` maps to $`1` over $`S`.
+* {forward}`Module.Basis.map_toMatrixAlgEquiv_baseChange`: matrices in base-changed bases commute
+  with scalar maps when the represented endomorphisms are intertwined by tensor-product base change.
+* {forward}`Module.Basis.toMatrix_baseChange_baseChange`: matrices of scalar-extended linear maps
   are obtained by mapping entries.
-* `Module.Basis.baseChange_equivFun_sum_smul`: coordinates in `e.baseChange S` of
-  `∑ i, c i • (1 ⊗ₜ e i)` are `c`.
-* `Module.Basis.baseChange_equivFun_map`: coordinates in `c.baseChange T` of
-  `TensorProduct.map σ f` for `σ : S →ₗ[R] T` and `f : M →ₗ[R] N` are obtained by multiplying the
-  `σ`-twisted `e.baseChange S`-coordinates by `(LinearMap.toMatrix e c f).map (algebraMap R T)`.
-* `TauCeti.piTensorEquiv`: coordinates of `(Fin m → R) ⊗[R] (Fin n → R)` in the reindexed tensor
-  product of standard bases, storing the `(i, j)` coefficient at `finProdFinEquiv (i, j)`.
+* {forward}`Module.Basis.baseChange_equivFun_sum_smul`: coordinates in the
+  {name}`Module.Basis.baseChange` of $`e` to $`S` of $`\sum_i c_i \cdot (1 \otimes e_i)` are $`c`.
+* {forward}`Module.Basis.baseChange_equivFun_map`: coordinates in the base change of $`c` to $`T` of
+  {name}`TensorProduct.map` applied to σ and $`f` for an $`R`-linear map $`\sigma` from $`S` to $`T`
+  and an $`R`-linear map $`f` from $`M` to $`N` are obtained by multiplying the $`\sigma`-twisted
+  {name}`Module.Basis.baseChange` of $`e` to $`S`-coordinates by the matrix
+  {name}`LinearMap.toMatrix` of $`f` in the bases $`e` and $`c` with its entries mapped by
+  {name}`algebraMap` from $`R` to $`T`.
+* {forward}`TauCeti.piTensorEquiv`: coordinates of
+  $`(\operatorname{Fin}(m) \to R) \otimes_R (\operatorname{Fin}(n) \to R)` in the reindexed tensor
+  product of standard bases, storing the $`(i, j)` coefficient at
+  {forward_lean}`finProdFinEquiv (i, j)`.
 -/
 
 public section
@@ -85,8 +97,8 @@ variable {R : Type u} {M : Type v} {N : Type w}
 variable [CommSemiring R] [AddCommMonoid M] [Module R M]
 variable [AddCommMonoid N] [Module R N]
 
-/-- The coordinates of a tensor in a basis `b` of the right factor are its contractions against
-the coordinate functionals of `b`. -/
+/-- The coordinates of a tensor in a basis {lean}`b` of the right factor are its contractions
+against the coordinate functionals of {lean}`b`. -/
 theorem equivFinsuppOfBasisRight_apply_eq_tensorComponent {ι : Type*} [DecidableEq ι]
     (b : Module.Basis ι R N) (x : M ⊗[R] N) (i : ι) :
     equivFinsuppOfBasisRight b x i = _root_.LinearMap.tensorComponent (b.coord i) x := by
@@ -175,8 +187,8 @@ variable {R : Type u} {M : Type v} {N : Type w}
 variable [CommSemiring R] [AddCommMonoid M] [Module R M]
 variable [AddCommMonoid N] [Module R N]
 
-/-- Contracting `∑ⱼ xⱼ ⊗ bⱼ` against the `i`-th coordinate functional of a basis `b` of the right
-factor recovers the coefficient `xᵢ`. -/
+/-- Contracting $`\sum_j x_j \otimes b_j` against the {lean}`i`-th coordinate functional of a basis
+{lean}`b` of the right factor recovers the coefficient $`x_i`. -/
 theorem tensorComponent_coord_sum_tmul {ι : Type*} [Fintype ι] (b : Module.Basis ι R N)
     (x : ι → M) (i : ι) :
     LinearMap.tensorComponent (b.coord i) (∑ j, x j ⊗ₜ[R] b j) = x i := by
@@ -203,8 +215,8 @@ theorem lTensor_eq_zero_iff_forall_equivFinsuppOfBasisLeft (g : N →ₗ[R] P) (
   rw [← (equivFinsuppOfBasisLeft ℬ).map_eq_zero_iff, Finsupp.ext_iff]
   simp
 
-/-- **An element of `M ⊗ N` lies in `M ⊗ W` exactly when its coordinates lie in `W`**, for a
-basis of `M`. -/
+/-- *An element of $`M \otimes N` lies in $`M \otimes W` exactly when its coordinates lie in
+{lean}`W`*, for a basis of {lean}`M`. -/
 theorem mem_range_lTensor_subtype_iff (W : Submodule R N) (x : M ⊗[R] N) :
     x ∈ LinearMap.range (W.subtype.lTensor M) ↔ ∀ i, equivFinsuppOfBasisLeft ℬ x i ∈ W := by
   constructor
@@ -225,7 +237,7 @@ section DualBasis
 variable {ι κ : Type*} [Finite ι] [DecidableEq ι] [Finite κ] [DecidableEq κ]
 
 /-- The dual basis of a tensor product basis is the image of the tensor products of the dual
-bases under `TensorProduct.dualDistrib`. -/
+bases under {name}`TensorProduct.dualDistrib`. -/
 theorem dualBasis_tensorProduct_apply (b : Basis ι R M) (c : Basis κ R N) (i : ι) (j : κ) :
     (b.tensorProduct c).dualBasis (i, j) =
       TensorProduct.dualDistrib R M N (b.dualBasis i ⊗ₜ c.dualBasis j) :=
@@ -252,8 +264,8 @@ private theorem forall_lTensor_eq_zero_iff_mem_range_of_free [Module.Free R M]
     Submodule.mem_iInf, LinearMap.mem_ker]
   exact forall_comm
 
-/-- **The common kernel of the maps `1 ⊗ f_j` on `M ⊗ N` is `M ⊗ ⋂ ker f_j`**, for a projective
-module `M`. -/
+/-- *The common kernel of the maps $`1 \otimes f_j` on $`M \otimes N` is
+$`M \otimes \bigcap \ker f_j`*, for a projective module {lean}`M`. -/
 theorem forall_lTensor_eq_zero_iff_mem_range [Module.Projective R M] (f : ι → N →ₗ[R] P)
     (x : M ⊗[R] N) :
     (∀ j, (f j).lTensor M x = 0) ↔
@@ -294,37 +306,38 @@ theorem baseChange_reindex {ι' : Type*} (b : Basis ι R M) (e : ι ≃ ι') :
     (b.reindex e).baseChange S = (b.baseChange S).reindex e :=
   eq_of_apply_eq fun i => by simp
 
-/-- In a base-changed basis, the coordinate vector of `s ⊗ₜ b i` is `Finsupp.single i s`. -/
+/-- In a base-changed basis, the coordinate vector of {lean}`s ⊗ₜ[R] b i` is
+{lean}`Finsupp.single i s`. -/
 theorem baseChange_repr_tmul_basis (b : Basis ι R M) (s : S) (i : ι) :
     (b.baseChange S).repr (s ⊗ₜ[R] b i) = Finsupp.single i s := by
   have h : s ⊗ₜ[R] b i = s • b.baseChange S i := by
     rw [baseChange_apply, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
   rw [h, map_smul, repr_self, Finsupp.smul_single_one]
 
-/-- In a base-changed basis, the coordinate vector of a pure tensor `s ⊗ₜ m` is `s` times the
-scalar extension of `b.repr m` along `algebraMap R S`. -/
+/-- In a base-changed basis, the coordinate vector of a pure tensor {lean}`s ⊗ₜ[R] m` is {lean}`s`
+times the scalar extension of {lean}`b.repr m` along {lean}`algebraMap R S`. -/
 theorem baseChange_repr_tmul_eq_smul_mapRange (b : Basis ι R M) (s : S) (m : M) :
     (b.baseChange S).repr (s ⊗ₜ[R] m) =
       s • (b.repr m).mapRange (algebraMap R S) (map_zero _) := by
   ext i
   simp [Algebra.smul_def, Algebra.commutes]
 
-/-- In a base-changed basis, the coordinate vector of `1 ⊗ₜ m` is the scalar extension of
-`b.repr m` along `algebraMap R S`. -/
+/-- In a base-changed basis, the coordinate vector of {lean}`(1 : S) ⊗ₜ[R] m` is the scalar
+extension of {lean}`b.repr m` along {lean}`algebraMap R S`. -/
 theorem baseChange_repr_one_tmul (b : Basis ι R M) (m : M) :
     (b.baseChange S).repr ((1 : S) ⊗ₜ[R] m) =
       (b.repr m).mapRange (algebraMap R S) (map_zero _) := by
   rw [b.baseChange_repr_tmul_eq_smul_mapRange, one_smul]
 
-/-- In a base-changed basis, the coordinates of `1 ⊗ₜ m` are those of `m`, mapped along
-`algebraMap R S`. -/
+/-- In a base-changed basis, the coordinates of {lean}`(1 : S) ⊗ₜ[R] m` are those of {lean}`m`,
+mapped along {lean}`algebraMap R S`. -/
 @[simp]
 theorem baseChange_equivFun_one_tmul [Finite ι] (b : Basis ι R M) (m : M) (i : ι) :
     (b.baseChange S).equivFun ((1 : S) ⊗ₜ[R] m) i = algebraMap R S (b.equivFun m i) := by
   simp [baseChange_repr_one_tmul]
 
-/-- In a base-changed basis, the vector with coordinates `algebraMap R S (x i)` is `1 ⊗ₜ v`, where
-`v` has coordinates `x` in the original basis. -/
+/-- In a base-changed basis, the vector with coordinates {name}`algebraMap` from $`R` to $`S`
+applied to $`x(i)` is $`1 \otimes v`, where $`v` has coordinates {lean}`x` in the original basis. -/
 @[simp]
 theorem baseChange_equivFun_symm_algebraMap [Finite ι] (b : Basis ι R M) (x : ι → R) :
     (b.baseChange S).equivFun.symm (fun i => algebraMap R S (x i)) =
@@ -333,8 +346,8 @@ theorem baseChange_equivFun_symm_algebraMap [Finite ι] (b : Basis ι R M) (x : 
   ext i
   simp [baseChange_equivFun_one_tmul]
 
-/-- The coordinates of `f_S x` in the base change of the basis `b.map f` are those of `x` in the
-base change of `b`, for a linear isomorphism `f`. -/
+/-- The coordinates of $`f_S x` in the base change of the basis {lean}`b.map f` are those of
+{lean}`x` in the base change of {lean}`b`, for a linear isomorphism {lean}`f`. -/
 theorem baseChange_map_equivFun_baseChange {N : Type*} [AddCommMonoid N] [Module R N] [Finite ι]
     (b : Basis ι R M) (f : M ≃ₗ[R] N) (x : S ⊗[R] M) :
     ((b.map f).baseChange S).equivFun (f.baseChange R S M N x) = (b.baseChange S).equivFun x := by
@@ -342,8 +355,8 @@ theorem baseChange_map_equivFun_baseChange {N : Type*} [AddCommMonoid N] [Module
   | tmul a v => ext i; simp [baseChange_repr_tmul]
   | add x y hx hy => simp only [map_add, hx, hy]
 
-/-- The inverse coordinate equivalence of a base-changed basis sends `Finsupp.single i s` to
-`s ⊗ₜ b i`. -/
+/-- The inverse coordinate equivalence of a base-changed basis sends {lean}`Finsupp.single i s` to
+{lean}`s ⊗ₜ[R] b i`. -/
 theorem baseChange_repr_symm_single (b : Basis ι R M) (i : ι) (s : S) :
     (b.baseChange S).repr.symm (Finsupp.single i s) = s ⊗ₜ[R] b i := by
   rw [repr_symm_single, baseChange_apply, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
@@ -370,7 +383,8 @@ theorem eq_baseChange_repr_tmul_of_subsingleton [Subsingleton ι] (b : Basis ι 
   rw [Fintype.sum_subsingleton _ i, baseChange_apply, TensorProduct.smul_tmul', smul_eq_mul,
     mul_one]
 
-/-- In `e.baseChange S`, the coordinate vector of `∑ i, c i • (1 ⊗ₜ e i)` is `c`. -/
+/-- In {lean}`e.baseChange S`, the coordinate vector of $`\sum_i c_i \cdot (1 \otimes e_i)` is
+{lean}`c`. -/
 theorem baseChange_equivFun_sum_smul [Fintype ι] (e : Basis ι R M) (c : ι → S) :
     (e.baseChange S).equivFun (∑ i, c i • ((1 : S) ⊗ₜ[R] e i)) = c := by
   simp_rw [← Basis.baseChange_apply]
@@ -392,10 +406,10 @@ of the change-of-basis matrix between the original bases. -/
   ext i j
   simp [toMatrix_apply, baseChange_apply, Algebra.smul_def]
 
-/-- **Changing a lifted basis.** If two bases `b, b'` of `M` agree after extending scalars to `S`,
-that is `1 ⊗ b i = 1 ⊗ b' i` in `S ⊗[R] M`, then the change-of-basis matrix maps to `1` over `S`.
-For `S` the residue field of a local ring, two bases lifting the same residual basis differ by a
-matrix reducing to `1`. -/
+/-- *Changing a lifted basis.* If two bases $`b, b'` of {lean}`M` agree after extending scalars to
+{lean}`S`, that is $`1 \otimes b i = 1 \otimes b' i` in $`S \otimes_{R} M`, then the change-of-basis
+matrix maps to $`1` over {lean}`S`. For {lean}`S` the residue field of a local ring, two bases
+lifting the same residual basis differ by a matrix reducing to $`1`. -/
 theorem toMatrix_map_algebraMap_eq_one [DecidableEq ι] (b b' : Basis ι R M)
     (h : ∀ i, (1 : S) ⊗ₜ[R] b i = 1 ⊗ₜ b' i) :
     (b.toMatrix b').map (algebraMap R S) = 1 := by
@@ -430,9 +444,10 @@ theorem map_toMatrixAlgEquiv_baseChange (b : Basis ι R M) (φ : S →ₐ[R] T)
   simp only [baseChange_apply, TensorProduct.map_tmul, AlgHom.toLinearMap_apply,
     LinearMap.id_apply, map_one]
 
-/-- In `c.baseChange T`, the tensor map `σ ⊗ f` of an `R`-linear map `σ : S →ₗ[R] T` and an
-`R`-linear map `f : M →ₗ[R] N` multiplies the `σ`-twisted `e.baseChange S`-coordinate vector on the
-left by `(LinearMap.toMatrix e c f).map (algebraMap R T)`. -/
+/-- In {lean}`c.baseChange T`, the tensor map $`\sigma \otimes f` of an {lean}`R`-linear map
+{lean}`σ : S →ₗ[R] T` and an {lean}`R`-linear map {lean}`f : M →ₗ[R] N` multiplies the
+{lean}`σ`-twisted {lean}`e.baseChange S`-coordinate vector on the left by
+{lean}`(LinearMap.toMatrix e c f).map (algebraMap R T)`. -/
 theorem baseChange_equivFun_map {κ N : Type*} [Finite κ] [AddCommMonoid N] [Module R N]
     (e : Basis ι R M) (c : Basis κ R N) (σ : S →ₗ[R] T) (f : M →ₗ[R] N) (x : S ⊗[R] M) :
     (c.baseChange T).equivFun (TensorProduct.map σ f x) =
@@ -464,14 +479,16 @@ section PiTensorEquiv
 variable {R : Type*} [CommSemiring R]
 
 variable (R) in
-/-- Coordinates of `(Fin m → R) ⊗[R] (Fin n → R)` in the tensor product of the standard bases,
-reindexed by `finProdFinEquiv` so that the `(i, j)` coefficient sits at `finProdFinEquiv (i, j)`. -/
+/-- Coordinates of {lean}`(Fin m → R) ⊗[R] (Fin n → R)` in the tensor product of the standard bases,
+reindexed by {name}`finProdFinEquiv` so that the $`(i, j)` coefficient sits at
+{forward_lean}`finProdFinEquiv (i, j)`. -/
 noncomputable def piTensorEquiv (m n : ℕ) :
     (Fin m → R) ⊗[R] (Fin n → R) ≃ₗ[R] (Fin (m * n) → R) :=
   (((Pi.basisFun R (Fin m)).tensorProduct (Pi.basisFun R (Fin n))).reindex
     finProdFinEquiv).equivFun
 
-/-- On a pure tensor `u ⊗ₜ v`, the coordinate at `finProdFinEquiv (i, j)` is `u i * v j`. -/
+/-- On a pure tensor {lean}`u ⊗ₜ[R] v`, the coordinate at {lean}`finProdFinEquiv (i, j)` is
+{lean}`u i * v j`. -/
 @[simp] theorem piTensorEquiv_tmul_apply {m n : ℕ} (u : Fin m → R) (v : Fin n → R)
     (i : Fin m) (j : Fin n) :
     piTensorEquiv R m n (u ⊗ₜ v) (finProdFinEquiv (i, j)) = u i * v j := by
@@ -479,8 +496,8 @@ noncomputable def piTensorEquiv (m n : ℕ) :
     Equiv.symm_apply_apply, Module.Basis.tensorProduct_repr_tmul_apply, Pi.basisFun_repr,
     Pi.basisFun_repr, smul_eq_mul, mul_comm]
 
-/-- A single coordinate at `finProdFinEquiv (i, j)` corresponds to the pure tensor of single
-coordinates `Pi.single i r ⊗ₜ Pi.single j 1`. -/
+/-- A single coordinate at {lean}`finProdFinEquiv (i, j)` corresponds to the pure tensor of single
+coordinates {lean}`(Pi.single i r : Fin m → R) ⊗ₜ[R] (Pi.single j 1 : Fin n → R)`. -/
 @[simp] theorem piTensorEquiv_symm_single {m n : ℕ} (i : Fin m) (j : Fin n) (r : R) :
     (piTensorEquiv R m n).symm (Pi.single (finProdFinEquiv (i, j)) r) =
       Pi.single i r ⊗ₜ Pi.single j 1 := by
@@ -491,8 +508,9 @@ coordinates `Pi.single i r ⊗ₜ Pi.single j 1`. -/
   rw [piTensorEquiv_tmul_apply]
   by_cases hi : i' = i <;> by_cases hj : j' = j <;> simp [hi, hj]
 
-/-- In `piTensorEquiv` coordinates, `TensorProduct.map f g` acts on rows by `g` and then on
-columns by `f`, matching the Kronecker-product formula on `Fin (m * n) → R`. -/
+/-- In {name}`piTensorEquiv` coordinates, {lean}`TensorProduct.map f g` acts on rows by {lean}`g`
+and then on columns by {lean}`f`, matching the Kronecker-product formula on {lean}`Fin (m * n) → R`.
+-/
 theorem piTensorEquiv_map_apply {m n m' n' : ℕ} (f : (Fin m → R) →ₗ[R] (Fin m' → R))
     (g : (Fin n → R) →ₗ[R] (Fin n' → R)) (z : (Fin m → R) ⊗[R] (Fin n → R))
     (i : Fin m') (j : Fin n') :

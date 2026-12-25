@@ -8,30 +8,35 @@ module
 public import TauCeti.Algebra.Coalgebra.Comodule.Cofree.Basic
 public import TauCeti.LinearAlgebra.End.LocallyNilpotent
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bijective morphisms of cofree comodules over tensor words
 
-Let `Tᶜ(A)` be the coaugmented tensor coalgebra with deconcatenation.  A morphism of cofree right
-comodules `F : M ⊗ Tᶜ(A) ⟶ N ⊗ Tᶜ(A)` is the cofree lift of its counit component `T`, so
-`F (x ⊗ a₁ ⋯ aₙ) = ∑ᵢ T (x ⊗ a₁ ⋯ aᵢ) ⊗ aᵢ₊₁ ⋯ aₙ`.  The summand with the empty prefix is
-`g x ⊗ a₁ ⋯ aₙ`, where `F (x ⊗ 1) = g x ⊗ 1`, and every other summand has a strictly shorter
-word.  Thus `F` is `g ⊗ 1` up to a map lowering the length of words, and it is bijective as soon
-as `g` is (`TauCeti.Comodule.Hom.bijective_of_apply_tmul_one`).
+Let $`T^c(A)` be the coaugmented tensor coalgebra with deconcatenation. A morphism of cofree right
+comodules $`F : M \otimes T^c(A) \longrightarrow N \otimes T^c(A)` is the cofree lift of its counit
+component $`T`, so
+$`F(x \otimes a_1 \cdots a_n) = \sum_i T(x \otimes a_1 \cdots a_i) \otimes a_{i+1} \cdots a_n`. The
+summand with the empty prefix is $`g x \otimes a_1 \cdots a_n`, where
+$`F (x \otimes 1) = g x \otimes 1`, and every other summand has a strictly shorter word. Thus $`F`
+is $`g \otimes 1` up to a map lowering the length of words, and it is bijective as soon as $`g` is
+({forward}`TauCeti.Comodule.Hom.bijective_of_apply_tmul_one`).
 
-This is the conilpotence argument behind the invertibility of morphisms of `A∞` modules with
-bijective linear part: the bar construction of a right `A∞` module is the cofree comodule
-`sM ⊗ Tᶜ(sA)`.
+This is the conilpotence argument behind the invertibility of morphisms of $`A_\infty` modules with
+bijective linear part: the bar construction of a right $`A_\infty` module is the cofree comodule
+$`sM \otimes T^c(sA)`.
 
 ## Main results
 
-* `TauCeti.Comodule.Hom.bijective_of_apply_tmul_one`: a morphism of cofree `Tᶜ(A)`-comodules
-  is bijective when its restriction to the empty word is.
+* {forward}`TauCeti.Comodule.Hom.bijective_of_apply_tmul_one`: a morphism of cofree
+  $`T^c(A)`-comodules is bijective when its restriction to the empty word is.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 4.
-* K. Lefèvre-Hasegawa, *Sur les A∞-catégories*, thèse de doctorat, Université Paris 7 (2003),
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 4.
+* K. Lefèvre-Hasegawa, _Sur les A∞-catégories_, thèse de doctorat, Université Paris 7 (2003),
   Chapter 2.
 -/
 
@@ -51,7 +56,7 @@ attribute [local instance] Comodule.cofree
 namespace TensorWords
 
 variable (R A M) in
-/-- The elements of `M ⊗ Tᶜ(A)` built from words of length less than `n`. -/
+/-- The elements of $`M \otimes T^c(A)` built from words of length less than {lean}`n`. -/
 private noncomputable def cofreeFiltration (n : ℕ) : Submodule R (M ⊗[R] TensorWords R A) :=
   ⨆ k ∈ Finset.range n, LinearMap.range ((of R A k).lTensor M)
 
@@ -111,8 +116,8 @@ private theorem apply_tmul_subword
     deconcatenation_subword, TensorProduct.tmul_sum, map_sum, map_sum]
   simp only [TensorProduct.assoc_symm_tmul, LinearMap.rTensor_tmul]
 
-/-- A cofree comodule endomorphism fixing the empty words moves a word of length at most `n` by
-words of length less than `n`. -/
+/-- A cofree comodule endomorphism fixing the empty words moves a word of length at most {lean}`n`
+by words of length less than {lean}`n`. -/
 private theorem sub_mem_cofreeFiltration
     {G : Comodule.Hom R (TensorWords R A) (M ⊗[R] TensorWords R A) (M ⊗[R] TensorWords R A)}
     (hG : ∀ x : M, G (x ⊗ₜ 1) = x ⊗ₜ 1) {n : ℕ} {z : M ⊗[R] TensorWords R A}
@@ -159,8 +164,9 @@ end TensorWords
 
 namespace Comodule.Hom
 
-/-- A morphism of cofree comodules over the tensor coalgebra `Tᶜ(A)` is bijective when its
-restriction to the empty word, `x ⊗ 1 ↦ g x ⊗ 1`, is given by a bijective linear map `g`. -/
+/-- A morphism of cofree comodules over the tensor coalgebra $`T^c(A)` is bijective when its
+restriction to the empty word, $`x \otimes 1 \mapsto g x \otimes 1`, is given by a bijective linear
+map {lean}`g`. -/
 theorem bijective_of_apply_tmul_one
     (F : Comodule.Hom R (TensorWords R A) (M ⊗[R] TensorWords R A) (N ⊗[R] TensorWords R A))
     {g : M →ₗ[R] N} (hg : Function.Bijective g) (hF : ∀ x : M, F (x ⊗ₜ 1) = g x ⊗ₜ 1) :

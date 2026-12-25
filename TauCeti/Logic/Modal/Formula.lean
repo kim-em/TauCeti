@@ -6,6 +6,9 @@ Authors: Wentao Li
 module
 
 public import Mathlib.Data.Finset.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modal formulas and their subformulas
@@ -13,29 +16,32 @@ public import Mathlib.Data.Finset.Card
 The primitive connectives are falsity, implication and necessity. Negation and possibility
 expand into this syntax, so their subformulas include the intermediate formulas of the expansion.
 
-* `TauCeti.Modal.Formula.size` counts constructor occurrences, including repeated variables.
-* `TauCeti.Modal.Formula.subformulas` collects distinct subformulas for use in filtrations.
-* `TauCeti.Modal.Formula.subformulas_subset_of_mem` gives closure under taking subformulas.
-* `TauCeti.Modal.IsSubformulaClosed` expresses closure of a set under immediate subformulas.
-* `TauCeti.Modal.Formula.isSubformulaClosed_subformulas` proves this for a single formula's
+* {forward}`TauCeti.Modal.Formula.size` counts constructor occurrences, including repeated
+  variables.
+* {forward}`TauCeti.Modal.Formula.subformulas` collects distinct subformulas for use in filtrations.
+* {forward}`TauCeti.Modal.Formula.subformulas_subset_of_mem` gives closure under taking subformulas.
+* {forward}`TauCeti.Modal.IsSubformulaClosed` expresses closure of a set under immediate
   subformulas.
-* `TauCeti.Modal.Formula.card_subformulas_le` bounds their number by the size of the formula.
+* {forward}`TauCeti.Modal.Formula.isSubformulaClosed_subformulas` proves this for a single formula's
+  subformulas.
+* {forward}`TauCeti.Modal.Formula.card_subformulas_le` bounds their number by the size of the
+  formula.
 
 ## References
 
-* Richard Zach, *Boxes and Diamonds*, Fall 2025, Definitions 1.1–1.3, pp. 4–5, with the
+* Richard Zach, _Boxes and Diamonds_, Fall 2025, Definitions 1.1–1.3, pp. 4–5, with the
   reduced set of primitives of the modal logic roadmap. See Definition 5.1, p. 78, for
   closure under subformulas.
 * The finite-set construction and closure lemmas follow the propositional API in
-  `TauCeti.Logic.Propositional.Formula`. Here necessity is primitive and variables count
-  towards the size.
+  {module -checked}`TauCeti.Logic.Propositional.Formula`. Here necessity is primitive and variables
+  count towards the size.
 -/
 
 public section
 
 namespace TauCeti.Modal
 
-/-- A propositional modal formula with variables in `α`. -/
+/-- A propositional modal formula with variables in {lean}`α`. -/
 inductive Formula (α : Type*) where
   /-- A propositional variable. -/
   | var (p : α)

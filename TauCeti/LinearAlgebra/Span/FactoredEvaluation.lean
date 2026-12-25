@@ -10,36 +10,49 @@ public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.Span.Basic
 import Mathlib.Algebra.Algebra.Tower
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix-factored functional evaluations, subsemiring descent, and almost-invariant spans
 
-This file studies spans `Submodule.span S (Set.range v)` with `S`-linear functionals
-`μ : M →ₗ[S] L` whose scaled evaluations on the generators `v i` factor through a matrix
-`Z : Matrix κ ι B` and coordinates `coords : κ → L`,
-`e * μ (v i) = ∑ ν, coords ν * algebraMap B L (Z ν i)`.
+This file studies spans $`\operatorname{span}_S(\operatorname{range}(v))` with $`S`-linear
+functionals $`\mu` from $`M` to $`L` whose scaled evaluations on the generators $`v(i)` factor
+through a matrix $`Z \in \operatorname{Matrix}(\kappa, \iota, B)` and
+coordinates $`\operatorname{coords} : \kappa \to L`,
+$`e \cdot \mu(v(i)) = \sum_{\nu} \operatorname{coords}(\nu) \cdot \operatorname{algebraMap}_{B,L}(Z(\nu, i))`.
 
 ## Main results
 
-* `TauCeti.mul_map_sum_smul_eq_dotProduct_mulVec`: expands `e * μ (∑ i, c i • v i)` as
-  `coords ⬝ᵥ (algebraMap B L ∘ (Z *ᵥ (algebraMap S B ∘ c)))`.
-* `TauCeti.exists_mem_subsemiring_mul_apply_eq_of_mem_span`: lifts `e * μ y` to `A : Subsemiring B`
-  for every `y ∈ Submodule.span S (Set.range v)` when `algebraMap S B`, `Z`, and `coords` lift to
-  `A`.
-* `TauCeti.smul_sub_apply_sum_mem_of_mulVec_eq_add_smul`: shows
-  `g • μ (∑ i, y i • v i) - μ (∑ i, y i • v i) ∈ W` for a `g`-stable `W : AddSubgroup L` when
-  `Z = D * V` with `coords` and the `algebraMap B L`-images of `D` and `r` fixed by `g`,
-  `V *ᵥ (algebraMap S B ∘ y) = r + ε • w`, and the error terms
-  `coords ν * algebraMap B L (ε * (D ν ⬝ᵥ w))` lie in `W`.
-* `TauCeti.smul_mem_span_almostInvariant_of_mem_span`: transports a coordinate-space span bound
-  for `c₀ • c` to a module-level span bound for `c₀ • x` by `W`-almost-invariant vectors.
+* {forward}`TauCeti.mul_map_sum_smul_eq_dotProduct_mulVec`: expands
+  $`e \cdot \mu\left(\sum_i c(i) \bullet v(i)\right)` as
+  $`\operatorname{coords} \cdot_v (\operatorname{algebraMap}_{B,L} \circ (Z *_v (\operatorname{algebraMap}_{S,B} \circ c)))`.
+* {forward}`TauCeti.exists_mem_subsemiring_mul_apply_eq_of_mem_span`: lifts $`e \cdot \mu(y)` to a
+  subsemiring $`A` of $`B` for every $`y \in \operatorname{span}_S(\operatorname{range}(v))` when
+  $`\operatorname{algebraMap}_{S,B}`, $`Z`, and $`\operatorname{coords}` lift to $`A`.
+* {forward}`TauCeti.smul_sub_apply_sum_mem_of_mulVec_eq_add_smul`: shows
+  $`g \bullet \mu\left(\sum_i y(i) \bullet v(i)\right) - \mu\left(\sum_i y(i) \bullet v(i)\right) \in W`
+  for a $`g`-stable {name}`AddSubgroup` $`W` of $`L` when $`Z = D \cdot V` with
+  $`\operatorname{coords}` and the $`\operatorname{algebraMap}_{B,L}`-images of $`D` and $`r` fixed
+  by $`g`, $`V *_v (\operatorname{algebraMap}_{S,B} \circ y) = r + \varepsilon \bullet w`, and the
+  error terms
+  $`\operatorname{coords}(\nu) \cdot \operatorname{algebraMap}_{B,L}(\varepsilon \cdot (D(\nu) \cdot_v w))`
+  lie in $`W`.
+* {forward}`TauCeti.smul_mem_span_almostInvariant_of_mem_span`: transports a coordinate-space span
+  bound for $`c_0 \cdot c` to a module-level span bound for $`c_0 \cdot x` by $`W`-almost-invariant
+  vectors.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicHodge/Kisin/FrameTheorem.lean` (`pow_smul_mem_span_of_mem_valueFieldPoints` and
-`exists_mem_bicommutant_of_mem_kisinModule`, clauses (b) and (d) of `frame_theorem`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/Kisin/FrameTheorem.lean][FrameTheorem] (the source's lemma on scaled
+span membership for value-field points and the source's lemma on bicommutant membership for
+Kisin-module elements, clauses (b) and (d) of the source's frame theorem).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[FrameTheorem]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/FrameTheorem.lean
 -/
 
 public section
@@ -54,8 +67,10 @@ variable {S B L M ι κ : Type*} [CommSemiring S] [CommSemiring B] [Semiring L]
   [Algebra S B] [Algebra B L] [Algebra S L] [IsScalarTower S B L]
   [AddCommMonoid M] [Module S M] [Fintype κ]
 
-/-- If `e * μ (v i) = ∑ ν, coords ν * algebraMap B L (Z ν i)` for every `i`, then
-`e * μ (∑ i, c i • v i)` equals `coords ⬝ᵥ (algebraMap B L ∘ (Z *ᵥ (algebraMap S B ∘ c)))`. -/
+/-- If
+$`e \cdot \mu(v(i)) = \sum_{\nu} \operatorname{coords}(\nu) \cdot \operatorname{algebraMap}_{B,L}(Z(\nu, i))`
+for every $`i`, then {lean}`e * μ (∑ i, c i • v i)` equals
+{lean}`coords ⬝ᵥ (algebraMap B L ∘ (Z *ᵥ (algebraMap S B ∘ c)))`. -/
 theorem mul_map_sum_smul_eq_dotProduct_mulVec [Fintype ι] {μ : M →ₗ[S] L} {v : ι → M} {e : L}
     {coords : κ → L} {Z : Matrix κ ι B}
     (hZ : ∀ i, e * μ (v i) = ∑ ν, coords ν * algebraMap B L (Z ν i)) (c : ι → S) :
@@ -70,9 +85,10 @@ theorem mul_map_sum_smul_eq_dotProduct_mulVec [Fintype ι] {μ : M →ₗ[S] L} 
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [Algebra.commutes (c i) (μ (v i)), ← mul_assoc, hZ i]
 
-/-- If `algebraMap S B`, every entry of `Z`, and every `coords ν` lift to `A : Subsemiring B`,
-and `e * μ (v i) = ∑ ν, coords ν * algebraMap B L (Z ν i)`, then `e * μ y` lifts to `A` for every
-`y ∈ Submodule.span S (Set.range v)`. -/
+/-- If {lean}`algebraMap S B`, every entry of {lean}`Z`, and every $`\operatorname{coords}(\nu)`
+lift to {lean}`A : Subsemiring B`, and
+$`e \cdot \mu(v(i)) = \sum_{\nu} \operatorname{coords}(\nu) \cdot \operatorname{algebraMap}_{B,L}(Z(\nu, i))`,
+then {lean}`e * μ y` lifts to {lean}`A` for every {lean}`y ∈ Submodule.span S (Set.range v)`. -/
 theorem exists_mem_subsemiring_mul_apply_eq_of_mem_span {A : Subsemiring B}
     {μ : M →ₗ[S] L} {v : ι → M} {e : L} {coords : κ → L} {Z : Matrix κ ι B}
     (hS : ∀ s : S, algebraMap S B s ∈ A) (hZ_mem : ∀ ν i, Z ν i ∈ A)
@@ -103,11 +119,13 @@ variable {S B L M G ι κ η : Type*} [CommSemiring S] [CommSemiring B] [Ring L]
   [AddCommMonoid M] [Module S M] [Monoid G] [MulSemiringAction G L]
   [Fintype ι] [Fintype κ] [Fintype η]
 
-/-- If `μ (v i) = ∑ ν, coords ν * algebraMap B L ((D * V) ν i)` where `g` fixes `coords` and the
-`algebraMap B L`-images of the entries of `D` and `r`, `W : AddSubgroup L` is `g`-stable and
-contains `coords ν * algebraMap B L (ε * (D ν ⬝ᵥ w))` for every `ν`, and
-`V *ᵥ (algebraMap S B ∘ y) = r + ε • w`, then
-`g • μ (∑ i, y i • v i) - μ (∑ i, y i • v i) ∈ W`. -/
+/-- If
+$`\mu(v(i)) = \sum_{\nu} \operatorname{coords}(\nu) \cdot \operatorname{algebraMap}_{B,L}((D \cdot V)(\nu, i))`
+where {lean}`g` fixes {lean}`coords` and the {lean}`algebraMap B L`-images of the entries of
+{lean}`D` and {lean}`r`, {lean}`W : AddSubgroup L` is {lean}`g`-stable and contains
+$`\operatorname{coords}(\nu) \cdot \operatorname{algebraMap}_{B,L}(\varepsilon \cdot (D(\nu) \cdot_v w))`
+for every $`\nu`, and {lean}`V *ᵥ (algebraMap S B ∘ y) = r + ε • w`, then
+{lean}`g • μ (∑ i, y i • v i) - μ (∑ i, y i • v i) ∈ W`. -/
 theorem smul_sub_apply_sum_mem_of_mulVec_eq_add_smul {W : AddSubgroup L} {g : G}
     (hW : ∀ x ∈ W, g • x ∈ W) {μ : M →ₗ[S] L} {v : ι → M} {coords : κ → L}
     {D : Matrix κ η B} {V : Matrix η ι B} {ε : B}
@@ -140,12 +158,13 @@ theorem smul_sub_apply_sum_mem_of_mulVec_eq_add_smul {W : AddSubgroup L} {g : G}
   rw [h_eval, smul_add, hmain_fix, add_sub_add_left_eq_sub]
   exact W.sub_mem (hW err herr_mem) herr_mem
 
-/-- Span transport for almost-invariant elements: if every `μ ∈ F` factors through `D * V` with
-`G`-fixed `coords`, `G`-fixed `algebraMap B L`-images of the entries of `D`, and error controlled in
-a `G`-stable `W : AddSubgroup L`, and `c₀` scales every coordinate vector into the `S`-span of
-vectors whose `V`-image is congruent modulo `ε` to a vector whose entries are fixed by `G` after
-applying `algebraMap B L`, then `c₀ • x` lies in the `S`-span of the `W`-almost-invariant elements
-of `Submodule.span S (Set.range v)`. -/
+/-- Span transport for almost-invariant elements: if every $`\mu \in F` factors through $`D \cdot V`
+with {lean}`G`-fixed $`\operatorname{coords}`, {lean}`G`-fixed {lean}`algebraMap B L`-images of the
+entries of {lean}`D`, and error controlled in a {lean}`G`-stable {lean}`W : AddSubgroup L`, and
+{lean}`c₀` scales every coordinate vector into the {lean}`S`-span of vectors whose {lean}`V`-image
+is congruent modulo {lean}`ε` to a vector whose entries are fixed by {lean}`G` after applying
+{lean}`algebraMap B L`, then $`c_0 \cdot x` lies in the {lean}`S`-span of the
+{lean}`W`-almost-invariant elements of {lean}`Submodule.span S (Set.range v)`. -/
 theorem smul_mem_span_almostInvariant_of_mem_span {R₀ : Type*} [SMul R₀ S] [SMul R₀ M]
     [LinearMap.CompatibleSMul (ι → S) M R₀ S]
     {W : AddSubgroup L} (hW : ∀ g : G, ∀ x ∈ W, g • x ∈ W)

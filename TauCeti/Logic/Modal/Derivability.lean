@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Logic.Modal.Formula
 import Mathlib.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivability in normal modal logic
@@ -14,14 +17,15 @@ import Mathlib.Data.Set.Card
 In a tautological instance, every boxed formula acts as a single propositional atom.
 For an infinite variable type this agrees with substitution in modal-free tautologies.
 
-`Proves` closes the axioms under modus ponens and necessitation. `Derives` encodes a
-finite list of local hypotheses as antecedents of a theorem. This keeps necessitation
-from applying to local hypotheses. The deduction theorem discharges all occurrences
-of one hypothesis, regardless of their position in the list.
+{forward (full := TauCeti.Modal.Proves)}`Proves` closes the axioms under modus ponens and
+necessitation. {forward (full := TauCeti.Modal.Derives)}`Derives` encodes a finite list of local
+hypotheses as antecedents of a theorem. This keeps necessitation from applying to local hypotheses.
+The deduction theorem discharges all occurrences of one hypothesis, regardless of their position in
+the list.
 
 ## References
 
-* Richard Zach, *Boxes and Diamonds*, Fall 2025, Definitions 1.14, 3.1–3.3, 3.10 and 3.36,
+* Richard Zach, _Boxes and Diamonds_, Fall 2025, Definitions 1.14, 3.1–3.3, 3.10 and 3.36,
   Propositions 3.6 and 3.37.
 -/
 
@@ -155,7 +159,7 @@ theorem isTautology_iff_exists_propositionalSubst [Infinite α] (φ : Formula α
     (fun _ h => hf.leftInvOn_invFunOn (Finset.mem_coe.mpr h))
   exact ⟨χ, _, fun v => (eχ v).mpr (h _), hχ⟩
 
-/-- Theorems of the normal modal logic with extra axioms `Ax`. -/
+/-- Theorems of the normal modal logic with extra axioms {lean}`Ax`. -/
 inductive Proves (Ax : Set (Formula α)) : Formula α → Prop where
   /-- Tautological instances are theorems. -/
   | taut {φ} : IsTautology φ → Proves Ax φ

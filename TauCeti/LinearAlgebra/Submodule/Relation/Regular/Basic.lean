@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.Submodule.Relation.Chains
 public import Mathlib.LinearAlgebra.Quotient.Basic
 import TauCeti.LinearAlgebra.Submodule.Quotient
 
+set_option doc.verso true
+
 /-!
 # The regular part of a linear relation
 

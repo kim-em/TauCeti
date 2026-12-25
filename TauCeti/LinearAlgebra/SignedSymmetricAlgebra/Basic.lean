@@ -10,24 +10,26 @@ public import Mathlib.Data.ZMod.IntUnitsPower
 public import Mathlib.LinearAlgebra.TensorAlgebra.Basic
 public import TauCeti.Algebra.Module.GradedModule.Internal
 
+set_option doc.verso true
+
 /-!
 # The signed symmetric algebra of an internally graded module
 
-`TauCeti.SignedSym G` is the quotient of the tensor algebra by the Koszul swap relation
-on homogeneous generators, for an internal grading `G` indexed by any commutative semiring `ι`
-equipped with `Module ι (Additive ℤˣ)` (such as `ℤ`, `ZMod 2`, or `ℕ`). Its universal property
-extends precisely the linear maps whose homogeneous images satisfy that relation. In particular,
-degree-preserving linear maps induce algebra maps, and degree-preserving linear equivalences induce
-algebra equivalences.
+{forward}`TauCeti.SignedSym` of $`G` is the quotient of the tensor algebra by the Koszul swap
+relation on homogeneous generators, for an internal grading $`G` indexed by any commutative semiring
+$`\iota` equipped with a {name}`Module` structure over $`\iota` on {lean}`Additive ℤˣ` (such as
+$`\mathbb{Z}`, {lean}`ZMod 2`, or $`\mathbb{N}`). Its universal property extends precisely the
+linear maps whose homogeneous images satisfy that relation. In particular, degree-preserving linear
+maps induce algebra maps, and degree-preserving linear equivalences induce algebra equivalences.
 
-This is the generator-and-relations construction of the supercommutative orbit algebra in
-J. Pardon, *Contact homology and virtual fundamental cycles*, equation (1.1), covering both
-integer-graded and parity-graded (`ZMod 2`) generating modules. We work over a commutative ring;
-odd squares vanish when `2` is invertible. No grading of the quotient or monomial basis is
-constructed in this file.
+This is the generator-and-relations construction of the supercommutative orbit algebra in J. Pardon,
+_Contact homology and virtual fundamental cycles_, equation (1.1), covering both integer-graded and
+parity-graded ({lean}`ZMod 2`) generating modules. We work over a commutative ring; odd squares
+vanish when $`2` is invertible. No grading of the quotient or monomial basis is constructed in this
+file.
 
-The construction uses Mathlib's `TensorAlgebra.lift` and `RingQuot.liftAlgHom` for the two
-successive universal properties, rather than implementing a new quotient mechanism.
+The construction uses Mathlib's {name}`TensorAlgebra.lift` and {name}`RingQuot.liftAlgHom` for the
+two successive universal properties, rather than implementing a new quotient mechanism.
 -/
 
 public section
@@ -98,7 +100,8 @@ theorem induction {P : SignedSym G → Prop}
   | mul a b ha hb => simpa only [map_mul] using mul _ _ ha hb
   | add a b ha hb => simpa only [map_add] using add _ _ ha hb
 
-/-- The image of the generating module generates the signed symmetric algebra as an `R`-algebra. -/
+/-- The image of the generating module generates the signed symmetric algebra as an
+{lean}`R`-algebra. -/
 @[simp]
 theorem adjoin_range_generator : Algebra.adjoin R (Set.range (generator G)) = ⊤ :=
   top_unique fun a _ => induction G (Subalgebra.algebraMap_mem _)

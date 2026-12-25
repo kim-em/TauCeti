@@ -6,53 +6,58 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Homogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translation of polynomial functions on the dual
 
-Let `M` be a module over a commutative ring `R`. An element `p` of the symmetric algebra
-`SymmetricAlgebra R M` is a polynomial function on the dual of `M`, its value at a linear form `g`
-being `SymmetricAlgebra.lift g p`. Translating the argument by a fixed linear form `f`,
-`g ↦ p (g + f)`, is again such a function, and it is induced by an algebra automorphism of the
-symmetric algebra: the one sending each generator `m` to `m + f m`. This file constructs it,
-`SymmetricAlgebra.translation f`, and proves its evaluation formula
-`p ↦ (g ↦ p (g + f))` (`SymmetricAlgebra.lift_translation`), its group laws in `f`, and its
-interaction with the degree filtration.
+Let $`M` be a module over a commutative ring $`R`. An element $`p` of the symmetric algebra
+$`\operatorname{SymmetricAlgebra}(R, M)` is a polynomial function on the dual of $`M`, its value at
+a linear form $`g` being {name}`SymmetricAlgebra.lift` $`g` applied to $`p`. Translating the
+argument by a fixed linear form $`f`, $`g \mapsto p (g + f)`, is again such a function, and it is
+induced by an algebra automorphism of the symmetric algebra: the one sending each generator $`m` to
+$`m + f(m)`. This file constructs it, {forward}`SymmetricAlgebra.translation` $`f`, and proves its
+evaluation formula $`p \mapsto (g \mapsto p (g + f))`
+({forward}`SymmetricAlgebra.lift_translation`), its group laws in $`f`, and its interaction with the
+degree filtration.
 
-The degree filtration is the word filtration `TauCeti.Algebra.wordFiltration` of the generator map,
-whose step `n` is spanned by the products of at most `n` generators. A translation sends a
-generator to itself plus a scalar, so it preserves every step; and on an element of degree at
-most `n` it changes nothing in degree `n`, the difference `translation f p - p` lying in degree
-strictly less than `n` (`SymmetricAlgebra.translation_sub_self_mem_wordFiltrationPrevious`).
-That is, a translation is unipotent for the filtration, with identity associated graded map.
+The degree filtration is the word filtration {name}`TauCeti.Algebra.wordFiltration` of the generator
+map, whose step $`n` is spanned by the products of at most $`n` generators. A translation sends a
+generator to itself plus a scalar, so it preserves every step; and on an element of degree at most
+$`n` it changes nothing in degree $`n`, the difference $`\operatorname{translation}(f)(p) - p` lying
+in degree strictly less than $`n`
+({forward}`SymmetricAlgebra.translation_sub_self_mem_wordFiltrationPrevious`). That is, a
+translation is unipotent for the filtration, with identity associated graded map.
 
-For a Cartan subalgebra `H` of a semisimple Lie algebra, `S(H)` is the algebra of polynomial
-functions on the weights, and translation by the Weyl vector `ρ` is what relates the
+For a Cartan subalgebra $`H` of a semisimple Lie algebra, $`S(H)` is the algebra of polynomial
+functions on the weights, and translation by the Weyl vector $`\rho` is what relates the
 Harish-Chandra projection to its linear normalization and the dot action of the Weyl group to the
 linear one.
 
 ## Main definitions
 
-* `SymmetricAlgebra.translation f`: the algebra automorphism of `SymmetricAlgebra R M`
-  sending each generator `m` to `m + f m`.
+* {forward}`SymmetricAlgebra.translation` $`f`: the algebra automorphism of
+  $`\operatorname{SymmetricAlgebra}(R, M)` sending each generator $`m` to $`m + f(m)`.
 
 ## Main results
 
-* `SymmetricAlgebra.translation_ι`: its value on a generator.
-* `SymmetricAlgebra.lift_translation`: evaluation after translating by `f` is evaluation at
-  the translated linear form.
-* `SymmetricAlgebra.translation_zero`, `SymmetricAlgebra.translation_trans` and
-  `SymmetricAlgebra.translation_symm`: translation is a homomorphism from the additive
+* {forward}`SymmetricAlgebra.translation_ι`: its value on a generator.
+* {forward}`SymmetricAlgebra.lift_translation`: evaluation after translating by $`f` is evaluation
+  at the translated linear form.
+* {forward}`SymmetricAlgebra.translation_zero`, {forward}`SymmetricAlgebra.translation_trans` and
+  {forward}`SymmetricAlgebra.translation_symm`: translation is a homomorphism from the additive
   group of linear forms to the automorphisms.
-* `SymmetricAlgebra.translation_mem_wordFiltration_iff`: translation preserves every step
+* {forward}`SymmetricAlgebra.translation_mem_wordFiltration_iff`: translation preserves every step
   of the degree filtration.
-* `SymmetricAlgebra.translation_sub_self_mem_wordFiltrationPrevious`: on an element of
-  degree at most `n` it agrees with the identity up to degree strictly less than `n`.
+* {forward}`SymmetricAlgebra.translation_sub_self_mem_wordFiltrationPrevious`: on an element of
+  degree at most $`n` it agrees with the identity up to degree strictly less than $`n`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §23.3, where
-  the translation by `ρ` of polynomial functions on the weights appears in the Harish-Chandra
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §23.3, where
+  the translation by $`\rho` of polynomial functions on the weights appears in the Harish-Chandra
   homomorphism.
 -/
 
@@ -66,11 +71,12 @@ universe u v w
 
 variable {R : Type u} {M : Type v} [CommRing R] [AddCommMonoid M] [Module R M]
 
-/-- **Translation by a linear form** `f`: the algebra automorphism of the symmetric algebra sending
-each generator `m` to `m + f m` (`SymmetricAlgebra.translation_ι`). Reading an element `p`
-of `SymmetricAlgebra R M` as a polynomial function on the dual of `M`, `translation f p` is the
-function `g ↦ p (g + f)` (`SymmetricAlgebra.lift_translation`). Its inverse is translation
-by `-f` (`SymmetricAlgebra.translation_symm`). -/
+/-- *Translation by a linear form* {lean}`f`: the algebra automorphism of the symmetric algebra
+sending each generator $`m` to $`m + f(m)` ({forward}`SymmetricAlgebra.translation_ι`). Reading an
+element $`p` of {lean}`SymmetricAlgebra R M` as a polynomial function on the dual of {lean}`M`,
+$`\operatorname{translation}(f)(p)` is the function $`g \mapsto p (g + f)`
+({forward}`SymmetricAlgebra.lift_translation`). Its inverse is translation by $`-f`
+({forward}`SymmetricAlgebra.translation_symm`). -/
 noncomputable def translation (f : M →ₗ[R] R) :
     SymmetricAlgebra R M ≃ₐ[R] SymmetricAlgebra R M :=
   AlgEquiv.ofAlgHom (lift (ι R M + Algebra.linearMap R (SymmetricAlgebra R M) ∘ₗ f))
@@ -78,15 +84,18 @@ noncomputable def translation (f : M →ₗ[R] R) :
     (algHom_ext <| LinearMap.ext fun m ↦ by simp)
     (algHom_ext <| LinearMap.ext fun m ↦ by simp)
 
-/-- **Translation on a generator**: `translation f` sends the generator `m` to `m + f m`. -/
+/-- *Translation on a generator*: {lean}`translation f` sends the generator {lean}`m` to
+$`m + f(m)`.
+-/
 @[simp]
 theorem translation_ι (f : M →ₗ[R] R) (m : M) :
     translation f (ι R M m) = ι R M m + algebraMap R (SymmetricAlgebra R M) (f m) := by
   simp [translation]
 
-/-- **Evaluation of a translate**: evaluating `translation f p` at a linear form `g` is evaluating
-`p` at `g + f`. The linear form `g` may take values in any commutative `R`-algebra `A`, the
-translation `f` entering through the structure map `R → A`. -/
+/-- *Evaluation of a translate*: evaluating {lean}`translation f p` at a linear form {lean}`g` is
+evaluating {lean}`p` at $`g + f`. The linear form {lean}`g` may take values in any commutative
+{lean}`R`-algebra {lean}`A`, the translation {lean}`f` entering through the structure map
+$`R \to A`. -/
 @[simp]
 theorem lift_translation {A : Type w} [CommSemiring A] [Algebra R A] (g : M →ₗ[R] A)
     (f : M →ₗ[R] R) (p : SymmetricAlgebra R M) :
@@ -95,8 +104,8 @@ theorem lift_translation {A : Type w} [CommSemiring A] [Algebra R A] (g : M →�
     algHom_ext <| LinearMap.ext fun m ↦ by simp
   exact DFunLike.congr_fun h p
 
-/-- **Translations compose additively**: translating by `g` and then by `f` is translating by
-`g + f`. -/
+/-- *Translations compose additively*: translating by {lean}`g` and then by {lean}`f` is translating
+by $`g + f`. -/
 @[simp]
 theorem translation_translation (f g : M →ₗ[R] R) (p : SymmetricAlgebra R M) :
     translation f (translation g p) = translation (g + f) p := by
@@ -112,14 +121,14 @@ theorem translation_translation (f g : M →ₗ[R] R) (p : SymmetricAlgebra R M)
 theorem translation_zero : translation (0 : M →ₗ[R] R) = AlgEquiv.refl :=
   AlgEquiv.coe_toAlgHom_injective <| algHom_ext <| LinearMap.ext fun m ↦ by simp
 
-/-- The bundled form of `SymmetricAlgebra.translation_translation`: translating by `f` and
-then by `g` is translating by `f + g`. -/
+/-- The bundled form of {name}`SymmetricAlgebra.translation_translation`: translating by {lean}`f`
+and then by {lean}`g` is translating by $`f + g`. -/
 @[simp]
 theorem translation_trans (f g : M →ₗ[R] R) :
     (translation f).trans (translation g) = translation (f + g) :=
   AlgEquiv.ext fun p ↦ by rw [AlgEquiv.trans_apply, translation_translation]
 
-/-- **The inverse of a translation** is the translation by the negated linear form. -/
+/-- *The inverse of a translation* is the translation by the negated linear form. -/
 @[simp]
 theorem translation_symm (f : M →ₗ[R] R) : (translation f).symm = translation (-f) :=
   AlgEquiv.ext fun p ↦ (AlgEquiv.symm_apply_eq _).2 <| by
@@ -135,8 +144,8 @@ private theorem translation_ι_mem_wordFiltration_one (f : M →ₗ[R] R) (m : M
   rw [translation_ι]
   exact add_mem (apply_mem_wordFiltration_one _ m) (algebraMap_mem_wordFiltration _ _ 1)
 
-/-- **Translation preserves the degree filtration**: `translation f p` has degree at most `n`
-exactly when `p` does. -/
+/-- *Translation preserves the degree filtration*: {lean}`translation f p` has degree at most
+{lean}`n` exactly when {lean}`p` does. -/
 @[simp]
 theorem translation_mem_wordFiltration_iff (f : M →ₗ[R] R) {n : ℕ} {p : SymmetricAlgebra R M} :
     translation f p ∈ wordFiltration (ι R M) n ↔ p ∈ wordFiltration (ι R M) n := by
@@ -147,8 +156,9 @@ theorem translation_mem_wordFiltration_iff (f : M →ₗ[R] R) {n : ℕ} {p : Sy
   refine ⟨fun h ↦ ?_, hmem f⟩
   simpa using hmem (-f) h
 
-/-- The homogeneous case of `SymmetricAlgebra.translation_sub_self_mem_wordFiltrationPrevious`,
-by induction on products of generators. -/
+/-- The homogeneous case of
+{forward}`SymmetricAlgebra.translation_sub_self_mem_wordFiltrationPrevious`, by induction on
+products of generators. -/
 private theorem translation_sub_self_mem_wordFiltrationPrevious_of_mem_homogeneousSubmodule
     (f : M →ₗ[R] R) {n : ℕ} {p : SymmetricAlgebra R M} (hp : p ∈ homogeneousSubmodule R M n) :
     translation f p - p ∈ wordFiltrationPrevious (ι R M) n := by
@@ -172,9 +182,9 @@ private theorem translation_sub_self_mem_wordFiltrationPrevious_of_mem_homogeneo
       (apply_mem_wordFiltration_one (ι R M) a) ih
     rwa [Nat.add_comm, wordFiltrationPrevious_succ] at h
 
-/-- **A translation is unipotent for the degree filtration**: on an element `p` of degree at most
-`n`, `translation f p - p` has degree strictly less than `n`. In degree zero this says that a
-translation fixes the scalars. -/
+/-- *A translation is unipotent for the degree filtration*: on an element {lean}`p` of degree at
+most {lean}`n`, {lean}`translation f p - p` has degree strictly less than {lean}`n`. In degree zero
+this says that a translation fixes the scalars. -/
 theorem translation_sub_self_mem_wordFiltrationPrevious (f : M →ₗ[R] R) {n : ℕ}
     {p : SymmetricAlgebra R M} (hp : p ∈ wordFiltration (ι R M) n) :
     translation f p - p ∈ wordFiltrationPrevious (ι R M) n := by

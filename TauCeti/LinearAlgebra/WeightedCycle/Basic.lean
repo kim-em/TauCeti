@@ -9,18 +9,22 @@ public import TauCeti.Data.Fin.PartialProd
 public import TauCeti.Logic.Equiv.Fin.Rotate
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.LinearAlgebra.FixedSubmodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed coefficients of a weighted cycle
 
-A weighted cycle sends coordinate `i` to coordinate `finRotate _ i`, multiplying
-by `a i`. Its fixed tuples are determined by coordinate zero: the other coordinates
+A weighted cycle sends coordinate $`i` to coordinate {forward_lean}`finRotate _ i`, multiplying
+by $`a(i)`. Its fixed tuples are determined by coordinate zero: the other coordinates
 are its scalar multiples by the prefix products over every commutative semiring.
-Monodromy `1` gives the coefficient module over every commutative semiring.
-Over a commutative ring, the closing equation is torsion by `(∏ i, a i) - 1`,
-and monodromy `-1` gives its `2`-torsion. The weights are arbitrary.
+Monodromy $`1` gives the coefficient module over every commutative semiring.
+Over a commutative ring, the closing equation is torsion by $`\left(\prod_i a(i)\right) - 1`,
+and monodromy $`-1` gives its $`2`-torsion. The weights are arbitrary.
 
-The basis-facing form of this calculation is in `WeightedCycle.Basis`.
+The basis-facing form of this calculation is in the module
+TauCeti.LinearAlgebra.WeightedCycle.Basis.
 
 -/
 
@@ -46,13 +50,13 @@ theorem linearMap_apply (a : Fin (n + 1) → A) (v : Fin (n + 1) → M)
       v ((finRotate (n + 1)).symm j) := by
   rfl
 
-/-- The coefficient at the successor of `i` comes from `i`. -/
+/-- The coefficient at the successor of {lean}`i` comes from {lean}`i`. -/
 theorem linearMap_apply_rotate (a : Fin (n + 1) → A) (v : Fin (n + 1) → M)
     (i : Fin (n + 1)) :
     linearMap a v (finRotate (n + 1) i) = a i • v i := by
   simp only [linearMap_apply, Equiv.symm_apply_apply]
 
-/-- The coefficient at the cyclic successor of `i` is its weighted source coefficient. -/
+/-- The coefficient at the cyclic successor of {lean}`i` is its weighted source coefficient. -/
 @[simp]
 theorem linearMap_apply_add_one (a : Fin (n + 1) → A) (v : Fin (n + 1) → M)
     (i : Fin (n + 1)) :
@@ -179,7 +183,7 @@ theorem fixedEquivTorsion_symm_apply (a : Fin (n + 1) → A)
     ((fixedEquivTorsion a).symm t).val i = Fin.partialProd (Fin.init a) i • t.val := by
   rfl
 
-/-- A cycle of monodromy minus one contributes the full `2`-torsion submodule. -/
+/-- A cycle of monodromy minus one contributes the full $`2`-torsion submodule. -/
 def fixedEquivOfProdEqNegOne (a : Fin (n + 1) → A) (h : ∏ i, a i = -1) :
     (linearMap a (M := M)).fixedSubmodule ≃ₗ[A] Submodule.torsionBy A M 2 :=
   (fixedEquivTorsion a).trans <| LinearEquiv.ofEq _ _ (by

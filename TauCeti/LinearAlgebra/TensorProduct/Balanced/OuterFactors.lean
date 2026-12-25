@@ -7,26 +7,29 @@ module
 
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Associator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extracting outer factors from a balanced tensor product
 
-For a right `A`-module `M`, a left `A`-module `N`, and ground-ring modules `L`, `P`,
+For a right $`A`-module $`M`, a left $`A`-module $`N`, and ground-ring modules $`L`, $`P`,
 there is a canonical identification
 
-`(M ⊗[k] L) ⊗[A] (N ⊗[k] P) ≃ (M ⊗[A] N) ⊗[k] (L ⊗[k] P)`.
+$`(M \otimes_{k} L) \otimes_{A} (N \otimes_{k} P) \simeq (M \otimes_{A} N) \otimes_{k} (L \otimes_{k} P)`.
 
-Here the displayed `A`-tensor products mean `BalancedTensorProduct`. The `A` actions
-on the ground-ring tensor products act on their first factors, as in Mathlib.
-The identification isolates the middle balanced factor in compositions of bimodules
-of the form `L ⊗[k] M` and `N ⊗[k] P`: first commute the factors of the first
-ground-ring tensor product. In particular, a vanishing middle factor makes the
-whole tensor product vanish.
+Here the displayed $`A`-tensor products mean
+{forward_lean (ns := TauCeti.BalancedTensorProduct)}`BalancedTensorProduct`. The $`A` actions on the
+ground-ring tensor products act on their first factors, as in Mathlib. The identification isolates
+the middle balanced factor in compositions of bimodules of the form $`L \otimes_{k} M` and
+$`N \otimes_{k} P`: first commute the factors of the first ground-ring tensor product. In
+particular, a vanishing middle factor makes the whole tensor product vanish.
 
-We descend Mathlib's `TensorProduct.tensorTensorTensorComm` using the balanced
+We descend Mathlib's {name}`TensorProduct.tensorTensorTensorComm` using the balanced
 universal property. This is an ordinary module identification, with no flatness
 assumption; it does not assert a derived tensor comparison. The tensor composition
-convention follows Keller, *Deriving DG categories*, Section 6.1.
+convention follows Keller, _Deriving DG categories_, Section 6.1.
 -/
 
 public section
@@ -84,7 +87,7 @@ private theorem insertOuterFactors_tmul (m : M) (n : N) (l : L) (p : P) :
   simp [insertOuterFactors]
 
 /-- Extract the two ground-ring factors on which the balancing algebra does not act.
-The actions on `M ⊗ L` and `N ⊗ P` are Mathlib's first-factor actions. -/
+The actions on $`M \otimes L` and $`N \otimes P` are Mathlib's first-factor actions. -/
 def outerFactors :
     BalancedTensorProduct k A (M ⊗[k] L) (N ⊗[k] P) ≃ₗ[k]
       BalancedTensorProduct k A M N ⊗[k] (L ⊗[k] P) :=
@@ -111,16 +114,16 @@ def outerFactors :
         | add y y' hy hy' => simp_all only [tmul_add, map_add]
       | add x x' hx hx' => simp_all only [add_tmul, map_add])
 
-/-- On pure tensors, `outerFactors` separates the balanced factors `m`, `n` from
-the ground-ring factors `l`, `p`. -/
+/-- On pure tensors, {name}`outerFactors` separates the balanced factors {lean}`m`, {lean}`n` from
+the ground-ring factors {lean}`l`, {lean}`p`. -/
 @[simp]
 theorem outerFactors_tmul (m : M) (n : N) (l : L) (p : P) :
     outerFactors k A M N L P (tmul k A (m ⊗ₜ[k] l) (n ⊗ₜ[k] p)) =
       tmul k A m n ⊗ₜ[k] (l ⊗ₜ[k] p) := by
   simp [outerFactors, extractOuterFactors_tmul]
 
-/-- On pure tensors, the inverse of `outerFactors` reinserts the ground-ring factors
-`l`, `p` into the two arguments of the balanced tensor product. -/
+/-- On pure tensors, the inverse of {name}`outerFactors` reinserts the ground-ring factors
+{lean}`l`, {lean}`p` into the two arguments of the balanced tensor product. -/
 @[simp]
 theorem outerFactors_symm_tmul (m : M) (n : N) (l : L) (p : P) :
     (outerFactors k A M N L P).symm (tmul k A m n ⊗ₜ[k] (l ⊗ₜ[k] p)) =

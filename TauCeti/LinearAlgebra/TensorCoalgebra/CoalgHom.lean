@@ -8,58 +8,69 @@ module
 public import TauCeti.LinearAlgebra.End.LocallyNilpotent
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Filtration
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Primitives
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coalgebra morphisms of reduced tensor coalgebras
 
-For `R`-modules `M` and `N`, a linear map `F : Tᶜ(M) ⟶ Tᶜ(N)` between the reduced tensor
-coalgebras `⨁_{n ≥ 1} M^{⊗n}` and `⨁_{n ≥ 1} N^{⊗n}` is a *coalgebra morphism* when it commutes
-with reduced deconcatenation: `Δ ∘ F = (F ⊗ F) ∘ Δ`.  This file proves the concrete correspondence
-between coalgebra morphisms `Tᶜ(M) ⟶ Tᶜ(N)` and their families of Taylor components, obtained by
-composing with the projection `Tᶜ(N) ⟶ N` onto single letters.  As a bijection, it is the case
-`C = Tᶜ(M)` of the cofree property of `Tᶜ(N)` among conilpotent coalgebras,
-`LinearMap.IsConilpotent.coalgHomEquiv`.
+For $`R`-modules $`M` and $`N`, a linear map $`F : T^c(M) \longrightarrow T^c(N)` between the
+reduced tensor coalgebras $`\bigoplus_{n \ge 1} M^{\otimes n}` and
+$`\bigoplus_{n \ge 1} N^{\otimes n}` is a _coalgebra morphism_ when it commutes with reduced
+deconcatenation: $`\Delta \circ F = (F \otimes F) \circ \Delta`. This file proves the concrete
+correspondence between coalgebra morphisms $`T^c(M) \longrightarrow T^c(N)` and their families of
+Taylor components, obtained by composing with the projection $`T^c(N) \longrightarrow N` onto single
+letters. As a bijection, it is the case $`C = T^c(M)` of the cofree property of $`T^c(N)` among
+conilpotent coalgebras,
+{name (scope := "TauCeti.LinearAlgebra.TensorCoalgebra.Cofree")}`LinearMap.IsConilpotent.coalgHomEquiv`.
 
-That a coalgebra morphism is *determined* by its Taylor components is an induction along the
-conilpotence filtration.  That *every* family `f` of components occurs is the Taylor expansion
-`coalgHom f`, which sends a word `x₁ ⋯ xₙ` to the sum, over all ways of cutting it into
-consecutive nonempty blocks `B₁ ⋯ B_k`, of the word `f(B₁) ⋯ f(B_k)`.  It is built recursively
-by splitting off the first block,
-`coalgHom f (x₁ ⋯ xₙ) = f(x₁ ⋯ xₙ) + ∑_{0 < d < n} f(x₁ ⋯ x_d) · coalgHom f (x_{d+1} ⋯ xₙ)`,
-where `·` prepends a letter to a word (`ReducedTensorWords.prepend`).  Deconcatenating a
+That a coalgebra morphism is _determined_ by its Taylor components is an induction along the
+conilpotence filtration. That _every_ family $`f` of components occurs is the Taylor expansion
+{forward}`TauCeti.ReducedTensorWords.coalgHom` of $`f`, which sends a word $`x_1 \cdots x_n` to the
+sum, over all ways of cutting it into consecutive nonempty blocks $`B_1 \cdots B_k`, of the word
+$`f(B_1) \cdots f(B_k)`. It is built recursively by splitting off the first block,
+$`\operatorname{coalgHom}(f)(x_1 \cdots x_n) = f(x_1 \cdots x_n) + \sum_{0 < d < n} f(x_1 \cdots x_d) \cdot \operatorname{coalgHom}(f)(x_{d+1} \cdots x_n)`,
+where {tactic}`·` prepends a letter to a word
+({name (full := TauCeti.ReducedTensorWords.prepend)}`ReducedTensorWords.prepend`). Deconcatenating a
 prepended word either separates the new letter or cuts the remaining word, which is what makes the
 coalgebra-morphism identity an induction on the length of the word.
 
 No sign enters: a coalgebra morphism of a bar construction has degree zero, so this ungraded
-correspondence is the one describing `A∞` morphisms through their components `f_n`.
+correspondence is the one describing $`A_\infty` morphisms through their components $`f_n`.
 
 ## Main definitions
 
-* `TauCeti.ReducedTensorWords.IsCoalgHom`: a linear map commuting with reduced deconcatenation.
-* `TauCeti.ReducedTensorWords.coalgHom`: the coalgebra morphism with prescribed Taylor components.
+* {forward}`TauCeti.ReducedTensorWords.IsCoalgHom`: a linear map commuting with reduced
+  deconcatenation.
+* {forward}`TauCeti.ReducedTensorWords.coalgHom`: the coalgebra morphism with prescribed Taylor
+  components.
 
 ## Main results
 
-* `TauCeti.ReducedTensorWords.coalgHom_subword`: the recursive evaluation rule of `coalgHom f`.
-* `TauCeti.ReducedTensorWords.isCoalgHom_coalgHom` and
-  `TauCeti.ReducedTensorWords.letter_comp_coalgHom`: `coalgHom f` is a coalgebra morphism with
-  Taylor components `f`.
-* `TauCeti.ReducedTensorWords.IsCoalgHom.eq_of_letter_comp_eq`: a coalgebra morphism is determined
-  by its Taylor components, and on the words of length at most `n` by its Taylor components on
-  those words (`TauCeti.ReducedTensorWords.IsCoalgHom.apply_eq_of_mem_filtration`).
-* `TauCeti.ReducedTensorWords.coalgHom_comp_letter`: the letterwise map of a linear map is the
-  coalgebra morphism whose only nonzero Taylor component is that map in arity one.
-* `TauCeti.ReducedTensorWords.IsCoalgHom.mem_filtration`: a coalgebra morphism does not increase
-  tensor length.
-* `TauCeti.ReducedTensorWords.IsCoalgHom.bijective_of_letter_comp_comp_ofLetter_bijective`: a
-  coalgebra morphism with bijective arity-one component is bijective, and
-  `TauCeti.ReducedTensorWords.IsCoalgHom.linearEquiv_symm`: the inverse of a bijective coalgebra
-  morphism is a coalgebra morphism.
+* {forward}`TauCeti.ReducedTensorWords.coalgHom_subword`: the recursive evaluation rule of
+  $`\operatorname{coalgHom}(f)`.
+* {forward}`TauCeti.ReducedTensorWords.isCoalgHom_coalgHom` and
+  {forward}`TauCeti.ReducedTensorWords.letter_comp_coalgHom`:
+  {forward}`TauCeti.ReducedTensorWords.coalgHom` of $`f` is a coalgebra morphism with Taylor
+  components $`f`.
+* {forward}`TauCeti.ReducedTensorWords.IsCoalgHom.eq_of_letter_comp_eq`: a coalgebra morphism is
+  determined by its Taylor components, and on the words of length at most $`n` by its Taylor
+  components on those words
+  ({forward}`TauCeti.ReducedTensorWords.IsCoalgHom.apply_eq_of_mem_filtration`).
+* {forward}`TauCeti.ReducedTensorWords.coalgHom_comp_letter`: the letterwise map of a linear map is
+  the coalgebra morphism whose only nonzero Taylor component is that map in arity one.
+* {forward}`TauCeti.ReducedTensorWords.IsCoalgHom.mem_filtration`: a coalgebra morphism does not
+  increase tensor length.
+* {forward}`TauCeti.ReducedTensorWords.IsCoalgHom.bijective_of_letter_comp_comp_ofLetter_bijective`:
+  a coalgebra morphism with bijective arity-one component is bijective, and
+  {forward}`TauCeti.ReducedTensorWords.IsCoalgHom.linearEquiv_symm`: the inverse of a bijective
+  coalgebra morphism is a coalgebra morphism.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.4 and 3.6.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.4 and 3.6.
 -/
 
 public section
@@ -77,9 +88,10 @@ section CoalgHom
 variable (R : Type uR) {M : Type uM} {N : Type uN} [CommSemiring R] [AddCommMonoid M] [Module R M]
   [AddCommMonoid N] [Module R N]
 
-/-- The length-`n` component of the Taylor expansion `coalgHom f`: split off a nonempty first block
-of `d` letters, apply `f` to it, and prepend the result to the expansion of the remaining letters;
-the block of all `n` letters contributes the single letter `f(x₁ ⋯ xₙ)`. -/
+/-- The length-{lean}`n` component of the Taylor expansion
+{forward}`TauCeti.ReducedTensorWords.coalgHom` of $`f`: split off a nonempty first block of $`d`
+letters, apply {lean}`f` to it, and prepend the result to the expansion of the remaining letters;
+the block of all {lean}`n` letters contributes the single letter $`f(x_1 \cdots x_n)`. -/
 private noncomputable def coalgHomComponent (f : ReducedTensorWords R M →ₗ[R] N) :
     (n : ℕ) → TensorPower R n M →ₗ[R] ReducedTensorWords R N
   | n =>
@@ -91,16 +103,16 @@ private noncomputable def coalgHomComponent (f : ReducedTensorWords R M →ₗ[R
 termination_by n => n
 decreasing_by have := d.isLt; omega
 
-/-- The coalgebra morphism of reduced tensor coalgebras with Taylor components `f`: it sends a word
-`x₁ ⋯ xₙ` to the sum, over all ways of cutting it into consecutive nonempty blocks `B₁ ⋯ B_k`, of
-the word `f(B₁) ⋯ f(B_k)`. -/
+/-- The coalgebra morphism of reduced tensor coalgebras with Taylor components {lean}`f`: it sends a
+word $`x_1 \cdots x_n` to the sum, over all ways of cutting it into consecutive nonempty blocks
+$`B_1 \cdots B_k`, of the word $`f(B_1) \cdots f(B_k)`. -/
 noncomputable def coalgHom (f : ReducedTensorWords R M →ₗ[R] N) :
     ReducedTensorWords R M →ₗ[R] ReducedTensorWords R N :=
   DirectSum.toModule R {n : ℕ // 0 < n} _ fun n ↦ coalgHomComponent R f n.val
 
 variable {R}
 
-/-- The recursive evaluation rule of `coalgHom f` on a pure tensor word. -/
+/-- The recursive evaluation rule of $`\operatorname{coalgHom}(f)` on a pure tensor word. -/
 private theorem coalgHom_of_tprod (f : ReducedTensorWords R M →ₗ[R] N) {n : ℕ} (hn : 0 < n)
     (x : Fin n → M) :
     coalgHom R f (of R M ⟨n, hn⟩ (PiTensorProduct.tprod R x)) =
@@ -125,9 +137,9 @@ private theorem coalgHom_of_tprod (f : ReducedTensorWords R M →ₗ[R] N) {n : 
     congr 3
     exact of_tprod_congr R M hd rfl fun j ↦ congrArg x (Fin.ext (by simp))
 
-/-- The recursive evaluation rule of `coalgHom f` on a block of a tensor word: either the whole
-block is collapsed to the single letter `f(B)`, or a nonempty first block of `d` letters is
-collapsed and prepended to the expansion of the rest.  The summand `d = 0` vanishes. -/
+/-- The recursive evaluation rule of $`\operatorname{coalgHom}(f)` on a block of a tensor word:
+either the whole block is collapsed to the single letter $`f(B)`, or a nonempty first block of $`d`
+letters is collapsed and prepended to the expansion of the rest. The summand $`d = 0` vanishes. -/
 theorem coalgHom_subword (f : ReducedTensorWords R M →ₗ[R] N) {n : ℕ} (x : Fin n → M) (a b : ℕ) :
     coalgHom R f (subword R x a b) =
       ofLetter R N (f (subword R x a b)) +
@@ -156,8 +168,8 @@ theorem coalgHom_subword (f : ReducedTensorWords R M →ₗ[R] N) {n : ℕ} (x :
     · omega
     · rw [subword_eq_zero_of_lt_add R x (a := a + d) (by omega), map_zero, map_zero]
 
-/-- The Taylor expansion of `f` has Taylor components `f`: every word it produces from more than
-one block has length at least two. -/
+/-- The Taylor expansion of {lean}`f` has Taylor components {lean}`f`: every word it produces from
+more than one block has length at least two. -/
 @[simp]
 theorem letter_comp_coalgHom (f : ReducedTensorWords R M →ₗ[R] N) :
     letter R N ∘ₗ coalgHom R f = f := by
@@ -166,7 +178,8 @@ theorem letter_comp_coalgHom (f : ReducedTensorWords R M →ₗ[R] N) :
     letter_ofLetter]
   simp only [letter_prepend, Finset.sum_const_zero, add_zero]
 
-/-- On a single letter, `coalgHom f` is the single letter given by the arity-one component. -/
+/-- On a single letter, {forward}`TauCeti.ReducedTensorWords.coalgHom` of $`f` is the single letter
+given by the arity-one component. -/
 @[simp]
 theorem coalgHom_ofLetter (f : ReducedTensorWords R M →ₗ[R] N) (a : M) :
     coalgHom R f (ofLetter R M a) = ofLetter R N (f (ofLetter R M a)) := by
@@ -176,13 +189,14 @@ theorem coalgHom_ofLetter (f : ReducedTensorWords R M →ₗ[R] N) (a : M) :
   exact h
 
 variable (R) in
-/-- A linear map of reduced tensor coalgebras is a *coalgebra morphism* when it commutes with
+/-- A linear map of reduced tensor coalgebras is a _coalgebra morphism_ when it commutes with
 reduced deconcatenation: cutting its value is the same as cutting first and mapping both halves. -/
 def IsCoalgHom (F : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R N) : Prop :=
   deconcatenation R N ∘ₗ F = TensorProduct.map F F ∘ₗ deconcatenation R M
 
-/-- The defining identity of a coalgebra morphism, as a reusable `Iff`: this exposes the body of
-`IsCoalgHom` to consumers in other modules, for which the definition's body is not exposed. -/
+/-- The defining identity of a coalgebra morphism, as a reusable {name}`Iff`: this exposes the body
+of {name}`IsCoalgHom` to consumers in other modules, for which the definition's body is not exposed.
+-/
 theorem isCoalgHom_iff {F : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R N} :
     IsCoalgHom R F ↔ deconcatenation R N ∘ₗ F = TensorProduct.map F F ∘ₗ deconcatenation R M :=
   Iff.rfl
@@ -194,7 +208,8 @@ theorem IsCoalgHom.deconcatenation_apply
     deconcatenation R N (F z) = TensorProduct.map F F (deconcatenation R M z) :=
   LinearMap.congr_fun hF z
 
-/-- The Taylor expansion `coalgHom f` is a coalgebra morphism. -/
+/-- The Taylor expansion {forward}`TauCeti.ReducedTensorWords.coalgHom` of $`f` is a coalgebra
+morphism. -/
 theorem isCoalgHom_coalgHom (f : ReducedTensorWords R M →ₗ[R] N) :
     IsCoalgHom R (coalgHom R f) := by
   -- By induction on the length `b` of a block: cutting `f(B₁) · coalgHom f (rest)` either
@@ -243,8 +258,8 @@ theorem isCoalgHom_coalgHom (f : ReducedTensorWords R M →ₗ[R] N) :
   exact key x n.val 0
 
 /-- Two coalgebra morphisms of reduced tensor coalgebras whose Taylor components agree on the words
-of length at most `n` agree on those words: the value on a word is determined by its letter and
-its deconcatenation, which only involves shorter words. -/
+of length at most {lean}`n` agree on those words: the value on a word is determined by its letter
+and its deconcatenation, which only involves shorter words. -/
 theorem IsCoalgHom.apply_eq_of_mem_filtration
     {F₁ F₂ : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R N} (h₁ : IsCoalgHom R F₁)
     (h₂ : IsCoalgHom R F₂) {n : ℕ}
@@ -299,15 +314,15 @@ theorem IsCoalgHom.comp {P : Type uP} [AddCommMonoid P] [Module R P]
 theorem isCoalgHom_map (g : M →ₗ[R] N) : IsCoalgHom R (ReducedTensorWords.map (R := R) g) :=
   deconcatenation_natural R g
 
-/-- The letterwise map of `g` is the coalgebra morphism whose Taylor components are `g` in arity one
-and zero in every higher arity. -/
+/-- The letterwise map of {lean}`g` is the coalgebra morphism whose Taylor components are {lean}`g`
+in arity one and zero in every higher arity. -/
 @[simp]
 theorem coalgHom_comp_letter (g : M →ₗ[R] N) :
     coalgHom R (g ∘ₗ letter R M) = ReducedTensorWords.map (R := R) g := by
   rw [(isCoalgHom_map g).eq_coalgHom, letter_comp_map]
 
-/-- Applying a linear map `g` to every letter of the values of the coalgebra morphism with Taylor
-components `f` gives the coalgebra morphism with Taylor components `g ∘ f`. -/
+/-- Applying a linear map {lean}`g` to every letter of the values of the coalgebra morphism with
+Taylor components {lean}`f` gives the coalgebra morphism with Taylor components $`g \circ f`. -/
 theorem map_comp_coalgHom {P : Type uP} [AddCommMonoid P] [Module R P] (g : N →ₗ[R] P)
     (f : ReducedTensorWords R M →ₗ[R] N) :
     ReducedTensorWords.map (R := R) g ∘ₗ coalgHom R f = coalgHom R (g ∘ₗ f) := by
@@ -329,8 +344,8 @@ section Filtration
 variable {R : Type uR} {M : Type uM} {N : Type uN} [CommSemiring R] [AddCommMonoid M] [Module R M]
   [AddCommMonoid N] [Module R N]
 
-/-- The Taylor expansion of `f` does not increase tensor length: it sends a block of `b` letters
-into the words of length at most `b`. -/
+/-- The Taylor expansion of {lean}`f` does not increase tensor length: it sends a block of {lean}`b`
+letters into the words of length at most {lean}`b`. -/
 theorem coalgHom_subword_mem_filtration (f : ReducedTensorWords R M →ₗ[R] N) {n : ℕ}
     (x : Fin n → M) (a b : ℕ) : coalgHom R f (subword R x a b) ∈ filtration R N b := by
   induction b using Nat.strong_induction_on generalizing a with
@@ -348,7 +363,7 @@ theorem coalgHom_subword_mem_filtration (f : ReducedTensorWords R M →ₗ[R] N)
     · exact filtration_monotone R N (by omega)
         (prepend_mem_filtration R N _ (ih (b - d) (by omega) (a + d)))
 
-/-- The Taylor expansion of `f` preserves the conilpotence filtration. -/
+/-- The Taylor expansion of {lean}`f` preserves the conilpotence filtration. -/
 theorem coalgHom_mem_filtration (f : ReducedTensorWords R M →ₗ[R] N) {n : ℕ}
     {z : ReducedTensorWords R M} (hz : z ∈ filtration R M n) :
     coalgHom R f z ∈ filtration R N n := by
@@ -428,7 +443,7 @@ variable {R : Type uR} {M : Type uM} {N : Type uN} [CommRing R] [AddCommGroup M]
   [AddCommMonoid N] [Module R N]
 
 /-- A coalgebra endomorphism of the reduced tensor coalgebra fixing every single letter moves a
-block of `b` letters by a word of length at most `b - 1`. -/
+block of {lean}`b` letters by a word of length at most $`b - 1`. -/
 theorem IsCoalgHom.sub_subword_mem_filtration
     {G : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M} (hG : IsCoalgHom R G)
     (h₁ : G ∘ₗ ofLetter R M = ofLetter R M) {l : ℕ} (x : Fin l → M) (a b : ℕ) :
@@ -486,7 +501,7 @@ theorem IsCoalgHom.sub_subword_mem_filtration
     exact Submodule.add_mem _ (Submodule.add_mem _ hL hP) hS
 
 /-- A coalgebra endomorphism of the reduced tensor coalgebra fixing every single letter moves a
-word of length at most `n + 1` by a word of length at most `n`: it is the identity plus a map
+word of length at most $`n + 1` by a word of length at most {lean}`n`: it is the identity plus a map
 lowering the length filtration. -/
 theorem IsCoalgHom.sub_mem_filtration {G : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M}
     (hG : IsCoalgHom R G) (h₁ : G ∘ₗ ofLetter R M = ofLetter R M) {n : ℕ}

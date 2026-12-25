@@ -7,43 +7,48 @@ module
 
 public import TauCeti.GroupTheory.Perm.Cycle.Coeff
 public import TauCeti.LinearAlgebra.WeightedCycle.Family.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral fixed basis of a signed permutation of a basis
 
-Let `π` be a permutation of `ι` and `s : ι → R` weights in a commutative semiring. If a linear
-endomorphism `f` sends `v i` to `s i • v (π i)`, then `f ^ r` sends `v x` to `c_r • v (π ^ r x)` for
-the cycle coefficients `c_r = Equiv.Perm.cycleCoeff π s x r`
-(`Module.End.pow_apply_of_apply_eq_smul`).
+Let $`\pi` be a permutation of $`\iota` and $`s : \iota \to R` weights in a commutative semiring. If
+a linear endomorphism $`f` sends $`v(i)` to $`s(i) \cdot v(\pi(i))`, then $`f^r` sends $`v(x)` to
+$`c_r \cdot v(\pi^r(x))` for the cycle coefficients $`c_r` given by {name}`Equiv.Perm.cycleCoeff`
+applied to $`\pi`, $`s`, $`x` and $`r` ({forward}`Module.End.pow_apply_of_apply_eq_smul`).
 
-Now let `b` be a basis of a `ℤ`-module indexed by a finite type `ι`, and let
-`f (b i) = s i • b (π i)` with signs `s : ι → ℤˣ`. Choose one representative `rep j` on every cycle
-of `π`. The fixed submodule of `f` is free over `ℤ` (`Module.Basis.fixedBasisSignedPerm`), with
-basis the signed orbit sums `∑_{r < l} c_r • b (π ^ r (rep j))` of the cycles whose monodromy
-`Equiv.Perm.monodromy` is `1` (`Module.Basis.fixedBasisSignedPerm_apply`); the coordinate of a
-fixed vector at such a cycle is its coefficient on the representative
-(`Module.Basis.fixedBasisSignedPerm_repr`). A cycle of monodromy `-1` carries no integral fixed
-vector. This is `Module.Basis.fixedBasisSignedFamily` applied to the enumeration
-`Equiv.Perm.sigmaCycleEquiv` of `ι` along the cycles of `π`. For an unsigned permutation of
-coordinates, compare `Equiv.Perm.permutationFixedBasis`.
+Now let $`b` be a basis of a $`\mathbb{Z}`-module indexed by a finite type $`\iota`, and let
+$`f(b(i)) = s(i) \cdot b(\pi(i))` with signs $`s : \iota \to \mathbb{Z}^x`. Choose one
+representative $`\operatorname{rep}(j)` on every cycle of $`\pi`. The fixed submodule of $`f` is
+free over $`\mathbb{Z}` ({forward}`Module.Basis.fixedBasisSignedPerm`), with basis the signed orbit
+sums $`\sum_{r < l} c_r \cdot b(\pi^r(\operatorname{rep}(j)))` of the cycles whose monodromy
+{name}`Equiv.Perm.monodromy` is $`1` ({forward}`Module.Basis.fixedBasisSignedPerm_apply`); the
+coordinate of a fixed vector at such a cycle is its coefficient on the representative
+({forward}`Module.Basis.fixedBasisSignedPerm_repr`). A cycle of monodromy $`-1` carries no integral
+fixed vector. This is {name}`Module.Basis.fixedBasisSignedFamily` applied to the enumeration
+{name}`Equiv.Perm.sigmaCycleEquiv` of $`\iota` along the cycles of $`\pi`. For an unsigned
+permutation of coordinates, compare
+{name (scope := "TauCeti.LinearAlgebra.FixedSubmodule.Permutation")}`Equiv.Perm.permutationFixedBasis`.
 
 The canonical scalar-extension comparison is injective over every commutative ring, and
-`Module.Basis.fixedSubmoduleBaseChange_signedPerm_surjective_iff` characterizes its
-surjectivity by negative monodromy and `2`-torsion. This uses the signed-family scalar-extension
+{forward}`Module.Basis.fixedSubmoduleBaseChange_signedPerm_surjective_iff` characterizes its
+surjectivity by negative monodromy and $`2`-torsion. This uses the signed-family scalar-extension
 comparison, retaining the extra fixed vectors on negative cycles.
 
 ## Main definitions
 
-* `Module.Basis.fixedBasisSignedPerm`: the integral basis of the fixed submodule of a signed
-  permutation of a basis.
+* {forward}`Module.Basis.fixedBasisSignedPerm`: the integral basis of the fixed submodule of a
+  signed permutation of a basis.
 
 ## Main results
 
-* `Module.End.pow_apply_of_apply_eq_smul`: the iterates of a weighted permutation of a family
-  of vectors.
-* `Module.Basis.fixedBasisSignedPerm_apply`, `Module.Basis.fixedBasisSignedPerm_repr`: the basis
-  vectors are the signed orbit sums, and the coordinates are the coefficients on the
-  representatives.
+* {forward}`Module.End.pow_apply_of_apply_eq_smul`: the iterates of a weighted permutation of a
+  family of vectors.
+* {forward}`Module.Basis.fixedBasisSignedPerm_apply`,
+  {forward}`Module.Basis.fixedBasisSignedPerm_repr`: the basis vectors are the signed orbit sums,
+  and the coordinates are the coefficients on the representatives.
 -/
 
 public section
@@ -56,8 +61,9 @@ namespace Module.End
 
 variable {ι R V : Type*} [CommSemiring R] [AddCommMonoid V] [Module R V]
 
-/-- If `f` sends `v i` to `s i • v (π i)`, then `f ^ r` sends `v x` to `c_r • v (π ^ r x)` for the
-cycle coefficient `c_r = Equiv.Perm.cycleCoeff π s x r`. -/
+/-- If {lean}`f` sends $`v(i)` to $`s(i) \cdot v(\pi(i))`, then $`f^r` sends {lean}`v x` to
+$`c_r \cdot v(\pi^r(x))` for the cycle coefficient $`c_r` given by {name}`Equiv.Perm.cycleCoeff`
+applied to $`\pi`, $`s`, $`x` and $`r`. -/
 theorem pow_apply_of_apply_eq_smul (f : Module.End R V) (π : Equiv.Perm ι) (s : ι → R)
     (v : ι → V) (h : ∀ i, f (v i) = s i • v (π i)) (x : ι) (r : ℕ) :
     (f ^ r) (v x) = π.cycleCoeff s x r • v ((π ^ r) x) := by
@@ -77,7 +83,7 @@ variable {ι V J : Type*} [Finite ι] [AddCommGroup V] (b : Module.Basis ι ℤ 
   (π : Equiv.Perm ι) (s : ι → ℤˣ) (f : V →ₗ[ℤ] V) (h : ∀ i, f (b i) = s i • b (π i))
   (rep : J → ι) (hrep : ∀ x, ∃! j, π.SameCycle (rep j) x)
 
-/-- The signs of `f` along the enumeration of the basis by the cycles of `π`. -/
+/-- The signs of $`f` along the enumeration of the basis by the cycles of {lean}`π`. -/
 private noncomputable def cycleSign (j : J) (i : Fin (minimalPeriod π (rep j) - 1 + 1)) : ℤ :=
   s (π.sigmaCycleEquiv rep hrep ⟨j, i⟩)
 
@@ -101,12 +107,13 @@ private theorem prod_cycleSign_eq_one_iff (j : J) :
   rw [prod_cycleSign, Units.val_eq_one]
 
 include b h hrep in
-/-- **The integral fixed basis of a signed permutation of a basis.** Let `f (b i) = s i • b (π i)`
-for a basis `b` of a `ℤ`-module indexed by a finite type, a permutation `π` and signs `s`, and let
-`rep j` be one point on every cycle of `π`. The fixed submodule of `f` is free with a basis indexed
-by the cycles of monodromy `1`: its vectors are the signed orbit sums
-(`Module.Basis.fixedBasisSignedPerm_apply`), and the coordinates of a fixed vector are its
-coefficients on the representatives (`Module.Basis.fixedBasisSignedPerm_repr`). -/
+/-- *The integral fixed basis of a signed permutation of a basis.* Let
+$`f(b(i)) = s(i) \cdot b(\pi(i))` for a basis {lean}`b` of a $`\mathbb{Z}`-module indexed by a
+finite type, a permutation {lean}`π` and signs {lean}`s`, and let $`\operatorname{rep}(j)` be one
+point on every cycle of {lean}`π`. The fixed submodule of {lean}`f` is free with a basis indexed by
+the cycles of monodromy $`1`: its vectors are the signed orbit sums
+({forward}`Module.Basis.fixedBasisSignedPerm_apply`), and the coordinates of a fixed vector are its
+coefficients on the representatives ({forward}`Module.Basis.fixedBasisSignedPerm_repr`). -/
 noncomputable def fixedBasisSignedPerm :
     Module.Basis {j // π.monodromy s (rep j) = 1} ℤ f.fixedSubmodule :=
   haveI := π.finite_of_existsUnique_sameCycle rep hrep
@@ -115,9 +122,10 @@ noncomputable def fixedBasisSignedPerm :
     (cycleSign_eq_one_or π s rep hrep) f (apply_sigmaCycleEquiv b π s f h rep hrep)).reindex
     (Equiv.subtypeEquivRight (prod_cycleSign_eq_one_iff π s rep hrep))
 
-/-- The basis vector of a cycle of monodromy `1` is its signed orbit sum
-`∑_{r < l} c_r • b (π ^ r (rep j))`, over the length `l` of the cycle and the cycle coefficients
-`c_r = Equiv.Perm.cycleCoeff π s (rep j) r`. -/
+/-- The basis vector of a cycle of monodromy $`1` is its signed orbit sum
+$`\sum_{r < l} c_r \cdot b(\pi^r(\operatorname{rep}(j)))`, over the length $`l` of the cycle and the
+cycle coefficients $`c_r` given by {name}`Equiv.Perm.cycleCoeff` applied to $`\pi`, $`s`,
+$`\operatorname{rep}(j)` and $`r`. -/
 theorem fixedBasisSignedPerm_apply (j : {j // π.monodromy s (rep j) = 1}) :
     (b.fixedBasisSignedPerm π s f h rep hrep j : V) =
       ∑ r ∈ Finset.range (minimalPeriod π (rep j)),
@@ -130,7 +138,7 @@ theorem fixedBasisSignedPerm_apply (j : {j // π.monodromy s (rep j) = 1}) :
     ← Equiv.Perm.sigmaCycleEquiv_apply π rep hrep]
   exact congrArg (· • _) (π.partialProd_init_sigmaCycleEquiv rep hrep (fun x ↦ (s x : ℤ)) j i)
 
-/-- The coordinate of a fixed vector at a cycle of monodromy `1` is its coefficient on the
+/-- The coordinate of a fixed vector at a cycle of monodromy $`1` is its coefficient on the
 representative of the cycle. -/
 @[simp]
 theorem fixedBasisSignedPerm_repr (v : f.fixedSubmodule)
@@ -147,7 +155,7 @@ variable (A : Type*) [CommRing A]
 
 include b π s h in
 /-- Scalar extension embeds the integral fixed lattice of a signed permutation of a basis,
-even when the coefficient ring is not flat over `ℤ`. -/
+even when the coefficient ring is not flat over $`\mathbb{Z}`. -/
 theorem fixedSubmoduleBaseChange_signedPerm_injective :
     Function.Injective (f.fixedSubmoduleBaseChange A) := by
   let rep : Quotient (Equiv.Perm.SameCycle.setoid π) → ι := Quotient.out
@@ -158,7 +166,7 @@ theorem fixedSubmoduleBaseChange_signedPerm_injective :
 
 include b h hrep in
 /-- Scalar extension of a signed-permutation fixed lattice is surjective precisely when there
-are no negative-monodromy cycles or the coefficient ring has no `2`-torsion. -/
+are no negative-monodromy cycles or the coefficient ring has no $`2`-torsion. -/
 theorem fixedSubmoduleBaseChange_signedPerm_surjective_iff :
     Function.Surjective (f.fixedSubmoduleBaseChange A) ↔
       IsEmpty {j // π.monodromy s (rep j) = -1} ∨ Submodule.torsionBy A A 2 = ⊥ := by

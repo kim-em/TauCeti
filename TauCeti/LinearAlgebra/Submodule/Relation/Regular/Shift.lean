@@ -7,11 +7,13 @@ module
 
 public import TauCeti.LinearAlgebra.Submodule.Relation.Regular.Map
 
+set_option doc.verso true
+
 /-!
 # Cyclic shifts of linear relations
 
-The equivalence `Submodule.relRegularShift` defined in
-`TauCeti.LinearAlgebra.Submodule.Relation.Regular.Basic` moves the cut of a periodic
+The equivalence {name}`Submodule.relRegularShift` defined in
+{module}`TauCeti.LinearAlgebra.Submodule.Relation.Regular.Basic` moves the cut of a periodic
 word past its first piece. Moving it past both pieces gives the original monodromy.
 
 The shift intertwines the regular automorphisms and is natural in maps of relations.

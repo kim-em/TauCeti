@@ -8,16 +8,19 @@ module
 public import TauCeti.LinearAlgebra.SignedSymmetricAlgebra.Prod.Basic
 public import TauCeti.Algebra.Homology.DG.Algebra.TensorProduct
 public import TauCeti.LinearAlgebra.SignedSymmetricAlgebra.Derivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentials on the signed symmetric algebra of a product
 
-For differential graded signed symmetric algebras `A(V)` and `A(W)`, the algebra
-`A(V × W)` has the differential determined on generators by the sum of the two
-factor differentials. The equivalence `SignedSym.prodEquiv` identifies it with
-the Koszul tensor differential on `A(V) ᵍ⊗ A(W)`. In particular the factor
-inclusions are DG algebra maps, and the differential on a product of their
-images carries the sign of the degree of the left factor.
+For differential graded signed symmetric algebras $`A(V)` and $`A(W)`, the algebra $`A(V \times W)`
+has the differential determined on generators by the sum of the two factor differentials. The
+equivalence {name (full := TauCeti.SignedSym.prodEquiv)}`SignedSym.prodEquiv` identifies it with the
+Koszul tensor differential on $`A(V) \mathbin{{}^{g}\!\otimes} A(W)`. In particular the factor
+inclusions are DG algebra maps, and the differential on a product of their images carries the sign
+of the degree of the left factor.
 
 The construction transports the existing tensor differential, then identifies
 it with the unique odd extension of the generator assignment. It retains
@@ -26,7 +29,7 @@ used for orbit algebras of disjoint unions.
 
 ## References
 
-* J. Pardon, *Contact homology and virtual fundamental cycles*, (1.22), pp. 8–9.
+* J. Pardon, _Contact homology and virtual fundamental cycles_, (1.22), pp. 8–9.
 -/
 
 public section
@@ -43,8 +46,8 @@ variable {V : Type v} {W : Type w} [AddCommGroup V] [Module R V]
 variable (G : InternalGrading R V ℤ) (H : InternalGrading R W ℤ)
 variable (dV : SignedSym G →ₗ[R] SignedSym G) (dW : SignedSym H →ₗ[R] SignedSym H)
 
-/-- The differential on `A(V × W)`, transported from the Koszul tensor differential.
-For DG factor differentials, `prodDifferential_generator` gives its generator values. -/
+/-- The differential on $`A(V \times W)`, transported from the Koszul tensor differential.
+For DG factor differentials, {forward}`prodDifferential_generator` gives its generator values. -/
 noncomputable def prodDifferential : SignedSym (G.prod H) →ₗ[R] SignedSym (G.prod H) :=
   (toProd G H).toAlgHom.toLinearMap ∘ₗ
     dgTensorDifferential (signedSymPiece G) (signedSymPiece H) dV dW ∘ₗ
@@ -56,14 +59,14 @@ theorem prodDifferential_apply (a : SignedSym (G.prod H)) :
       toProd G H (dgTensorDifferential (signedSymPiece G) (signedSymPiece H) dV dW
         (ofProd G H a)) := (rfl)
 
-/-- `prodEquiv` intertwines the product and tensor differentials. -/
+/-- {name}`prodEquiv` intertwines the product and tensor differentials. -/
 @[simp]
 theorem prodEquiv_prodDifferential (a : SignedSym (G.prod H)) :
     prodEquiv G H (prodDifferential G H dV dW a) =
       dgTensorDifferential (signedSymPiece G) (signedSymPiece H) dV dW (prodEquiv G H a) := by
   simp [prodDifferential_apply]
 
-/-- The inverse of `prodEquiv` intertwines the tensor and product differentials. -/
+/-- The inverse of {name}`prodEquiv` intertwines the tensor and product differentials. -/
 @[simp]
 theorem prodDifferential_prodEquiv_symm (a : signedSymPiece G ᵍ⊗[R] signedSymPiece H) :
     prodDifferential G H dV dW ((prodEquiv G H).symm a) =
@@ -166,28 +169,30 @@ theorem eq_prodDifferential
   ext a
   simpa using LinearMap.congr_fun hcomp (ofProd G H a)
 
-/-- The DG algebra map `A(V) → A(V × W)` induced by the first factor inclusion. -/
+/-- The DG algebra map $`A(V) \to A(V \times W)` induced by the first factor inclusion. -/
 noncomputable def dgInl (hV : IsDGAlgebra (signedSymPiece G) dV)
     (hW : IsDGAlgebra (signedSymPiece H) dW) :
     DGAlgHom hV (isDGAlgebra_prodDifferential hV hW) where
   toGradedAlgHom := inl G H
   map_d' a := prodDifferential_inl hW.map_one_eq_zero a
 
-/-- The DG algebra map `A(W) → A(V × W)` induced by the second factor inclusion. -/
+/-- The DG algebra map $`A(W) \to A(V \times W)` induced by the second factor inclusion. -/
 noncomputable def dgInr (hV : IsDGAlgebra (signedSymPiece G) dV)
     (hW : IsDGAlgebra (signedSymPiece H) dW) :
     DGAlgHom hW (isDGAlgebra_prodDifferential hV hW) where
   toGradedAlgHom := inr G H
   map_d' b := prodDifferential_inr hV.map_one_eq_zero b
 
-/-- The DG algebra map `A(V × W) → A(V) ᵍ⊗ A(W)` lifting `ofProd`. -/
+/-- The DG algebra map $`A(V \times W) \to A(V) \mathbin{{}^{g}\!\otimes} A(W)` lifting
+{name}`ofProd`. -/
 noncomputable def dgOfProd (hV : IsDGAlgebra (signedSymPiece G) dV)
     (hW : IsDGAlgebra (signedSymPiece H) dW) :
     DGAlgHom (isDGAlgebra_prodDifferential hV hW) (isDGAlgebra_gradedTensorGrading hV hW) where
   toGradedAlgHom := ofProd G H
   map_d' _ := by simp
 
-/-- The inverse DG algebra map `A(V) ᵍ⊗ A(W) → A(V × W)` lifting `toProd`. -/
+/-- The inverse DG algebra map $`A(V) \mathbin{{}^{g}\!\otimes} A(W) \to A(V \times W)` lifting
+{name}`toProd`. -/
 noncomputable def dgToProd (hV : IsDGAlgebra (signedSymPiece G) dV)
     (hW : IsDGAlgebra (signedSymPiece H) dW) :
     DGAlgHom (isDGAlgebra_gradedTensorGrading hV hW) (isDGAlgebra_prodDifferential hV hW) where
@@ -275,7 +280,7 @@ theorem dgToProd_comp_dgTensorIncludeRight (hV : IsDGAlgebra (signedSymPiece G) 
   ext b
   simp
 
-/-- The DG product comparisons compose to the identity on `A(V × W)`. -/
+/-- The DG product comparisons compose to the identity on $`A(V \times W)`. -/
 @[simp]
 theorem dgToProd_comp_dgOfProd (hV : IsDGAlgebra (signedSymPiece G) dV)
     (hW : IsDGAlgebra (signedSymPiece H) dW) :

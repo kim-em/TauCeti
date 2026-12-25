@@ -8,11 +8,13 @@ module
 public import Mathlib.Algebra.Algebra.Subalgebra.Tower
 public import Mathlib.LinearAlgebra.Span.Basic
 
+set_option doc.verso true
+
 /-!
 # Spans over a second ring of scalars
 
 An isomorphism of a larger-scalar span transports the original submodule to a submodule
-generating its target. When a scalar `r` takes one coefficient subalgebra into another,
+generating its target. When a scalar $`r` takes one coefficient subalgebra into another,
 the same scalar takes the enlarged span back into the original submodule. These two facts
 let one control lattices over a smaller order from their spans over an overorder.
 -/
@@ -23,8 +25,8 @@ open Pointwise
 
 namespace Submodule
 
-/-- An isomorphism from the larger-scalar span of a submodule to `N` carries the
-original submodule to an isomorphic submodule spanning `N`. -/
+/-- An isomorphism from the larger-scalar span of a submodule to {lean}`N` carries the
+original submodule to an isomorphic submodule spanning {lean}`N`. -/
 theorem exists_span_eq_and_nonempty_linearEquiv {R S V W : Type*} [Semiring R] [Semiring S]
     [SMul R S] [AddCommMonoid V] [Module R V] [Module S V] [IsScalarTower R S V]
     [AddCommMonoid W] [Module R W] [Module S W] [IsScalarTower R S W]
@@ -40,7 +42,8 @@ theorem exists_span_eq_and_nonempty_linearEquiv {R S V W : Type*} [Semiring R] [
         Set.range_comp, map_span]
     _ = N := by simp [M.span_range_inclusionSpan S, g, LinearMap.range_comp]
 
-/-- If `r Γ ⊆ Λ`, multiplication by `r` takes the `Γ`-span of a `Λ`-module back into it. -/
+/-- If $`r \Gamma \subseteq \Lambda`, multiplication by {lean}`r` takes the {lean}`Γ`-span of a
+{lean}`Λ`-module back into it. -/
 theorem smul_restrictScalars_span_le {R A V : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
     [AddCommMonoid V] [Module A V] [Module R V] [IsScalarTower R A V]
     {Λ Γ : Subalgebra R A} (M : Submodule Λ V) {r : R}

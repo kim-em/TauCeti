@@ -16,37 +16,41 @@ import Mathlib.LinearAlgebra.Projection
 import TauCeti.Data.Nat.Cast.Basic
 import TauCeti.LinearAlgebra.Dimension.Submodule
 import TauCeti.LinearAlgebra.LinearIndependent.SpanEq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The number of subspaces of a given dimension, and of complements, over a finite field
 
-For a finite division ring `K` with `q` elements and a finite `K`-vector space `V` of dimension
-`n`, the number of `k`-dimensional subspaces of `V` is the Gaussian binomial coefficient
-`[n k]_q`, evaluated at the integer `q` (not at its image in `K`). For `k > n` both sides are `0`.
+For a finite division ring $`K` with $`q` elements and a finite $`K`-vector space $`V` of dimension
+$`n`, the number of $`k`-dimensional subspaces of $`V` is the Gaussian binomial coefficient
+$`[n k]_q`, evaluated at the integer $`q` (not at its image in $`K`). For $`k > n` both sides are
+$`0`.
 
-The linearly independent `k`-tuples of `V` are counted by `card_linearIndependent`; sending a
-tuple to its span partitions them according to the `k`-dimensional subspace they span, and the
-tuples spanning a given subspace `W` are exactly the linearly independent `k`-tuples of `W`
-(`Submodule.linearIndependentSpanEqEquiv`). The count follows from the product formula
-`TauCeti.gaussianBinomial_mul_prod_pow_sub_pow`.
+The linearly independent $`k`-tuples of $`V` are counted by {name}`card_linearIndependent`; sending
+a tuple to its span partitions them according to the $`k`-dimensional subspace they span, and the
+tuples spanning a given subspace $`W` are exactly the linearly independent $`k`-tuples of $`W`
+({name}`Submodule.linearIndependentSpanEqEquiv`). The count follows from the product formula
+{name}`TauCeti.gaussianBinomial_mul_prod_pow_sub_pow`.
 
-A `k`-dimensional subspace `p` of an `n`-dimensional vector space over a field with `q` elements
-has `q ^ (k (n - k))` complements. The complements correspond to the projections onto `p`
-(`Submodule.isComplEquivProj`), and these form a coset of the space of linear maps to `p` that
-vanish on `p`, which has dimension `k (n - k)`.
+A $`k`-dimensional subspace $`p` of an $`n`-dimensional vector space over a field with $`q` elements
+has $`q^{k (n - k)}` complements. The complements correspond to the projections onto $`p`
+({name}`Submodule.isComplEquivProj`), and these form a coset of the space of linear maps to $`p`
+that vanish on $`p`, which has dimension $`k(n - k)`.
 
 ## Main results
 
-* `TauCeti.card_submodule_finrank_eq_gaussianBinomial`: the number of `k`-dimensional subspaces
-  of `V` is `[finrank K V k]_q`.
-* `TauCeti.card_submodule_le_finrank_eq_gaussianBinomial`: the number of subspaces of dimension
-  `dim U + k` containing a subspace `U` is `[dim V - dim U, k]_q`.
-* `Submodule.natCard_isCompl`: a subspace `p` of `E` has `q ^ (dim p (dim E - dim p))`
+* {forward}`TauCeti.card_submodule_finrank_eq_gaussianBinomial`: the number of $`k`-dimensional
+  subspaces of $`V` is $`[\operatorname{finrank}(K, V), k]_q`.
+* {forward}`TauCeti.card_submodule_le_finrank_eq_gaussianBinomial`: the number of subspaces of
+  dimension $`\dim U + k` containing a subspace $`U` is $`[\dim V - \dim U, k]_q`.
+* {forward}`Submodule.natCard_isCompl`: a subspace $`p` of $`E` has $`q^{\dim(p, \dim E - \dim p)}`
   complements.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics, Volume 1*, 2nd ed., Proposition 1.7.2.
+* R. P. Stanley, _Enumerative Combinatorics, Volume 1_, 2nd ed., Proposition 1.7.2.
 -/
 
 public section
@@ -57,8 +61,10 @@ namespace TauCeti
 
 variable {K V : Type*} [DivisionRing K] [Fintype K] [AddCommGroup V] [Module K V] [Finite V]
 
-/-- **The number of `k`-dimensional subspaces** of a finite vector space `V` over a finite
-division ring `K` with `q` elements is the Gaussian binomial coefficient `[finrank K V k]_q`. -/
+/-- *The number of {lean}`k`-dimensional subspaces* of a finite vector space {lean}`V` over a finite
+division ring {lean}`K` with $`q` elements is the Gaussian binomial coefficient
+$`[\operatorname{finrank}(K, V), k]_q`.
+-/
 theorem card_submodule_finrank_eq_gaussianBinomial (k : ℕ) :
     Nat.card {W : Submodule K V // finrank K W = k} =
       gaussianBinomial (Fintype.card K) (finrank K V) k := by
@@ -96,9 +102,10 @@ theorem card_submodule_finrank_eq_gaussianBinomial (k : ℕ) :
   rw [Nat.cast_mul, hG, Nat.cast_prod_pow_sub_pow hq.le, Nat.cast_prod_pow_sub_pow hq.le]
   exact key.symm
 
-/-- **The number of subspaces of a given dimension containing a fixed subspace.** The subspaces of
-`V` containing `U` of dimension `dim U + k` correspond to the `k`-dimensional subspaces of `V ⧸ U`
-(`Submodule.comapMkQRelIso`), so there are `[dim V - dim U, k]_q` of them. -/
+/-- *The number of subspaces of a given dimension containing a fixed subspace.* The subspaces of
+{lean}`V` containing {lean}`U` of dimension $`\dim U + k` correspond to the {lean}`k`-dimensional
+subspaces of $`V / U` ({name}`Submodule.comapMkQRelIso`), so there are $`[\dim V - \dim U, k]_q` of
+them. -/
 theorem card_submodule_le_finrank_eq_gaussianBinomial (U : Submodule K V) (k : ℕ) :
     Nat.card {W : Submodule K V // U ≤ W ∧ finrank K W = finrank K U + k} =
       gaussianBinomial (Fintype.card K) (finrank K V - finrank K U) k := by
@@ -126,9 +133,10 @@ namespace Submodule
 
 variable {K E : Type*} [Field K] [AddCommGroup E] [Module K E] [FiniteDimensional K E]
 
-/-- **The number of complements of a subspace.** Over a field with `q` elements, a subspace `p`
-of a finite-dimensional space `E` has `q ^ (dim p (dim E - dim p))` complements. Over an infinite
-field `Nat.card K = 0`, and both sides vanish unless `p` is `⊥` or `⊤`. -/
+/-- *The number of complements of a subspace.* Over a field with $`q` elements, a subspace {lean}`p`
+of a finite-dimensional space {lean}`E` has $`q^{\dim(p, \dim E - \dim p)}` complements. Over an
+infinite field {lean}`Nat.card K = 0`, and both sides vanish unless {lean}`p` is
+{lean}`(⊥ : Submodule K E)` or {lean}`(⊤ : Submodule K E)`. -/
 theorem natCard_isCompl (p : Submodule K E) :
     Nat.card {q : Submodule K E // IsCompl p q} =
       Nat.card K ^ (finrank K p * (finrank K E - finrank K p)) := by

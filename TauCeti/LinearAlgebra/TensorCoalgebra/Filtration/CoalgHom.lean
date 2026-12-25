@@ -9,41 +9,51 @@ public import TauCeti.LinearAlgebra.TensorCoalgebra.CoalgHom
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coderivation
 import TauCeti.LinearAlgebra.TensorProduct.Basic
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coalgebra morphisms of reduced tensor coalgebras close to the identity
 
-Let `φ : Tᶜ(M) ⟶ M` vanish on the words of length at most `e`.  The coalgebra morphism
-`F = coalgHom (letter + φ)`, whose Taylor components are those of the identity perturbed by `φ`,
-sends a word to the sum, over all ways of cutting it into consecutive blocks, of the word in which
-some blocks are collapsed by `φ`.  A collapsed block has more than `e` letters, so `F` is the
-identity on the words of length at most `e`, and on a word of length at most `2 e + 1` at most one
-block is collapsed, so `F` agrees there with `id + coderiv φ`, the identity plus the coderivation
-collapsing one block by `φ`.  On a word of length at most `3 e + 2` at most two blocks are
-collapsed, and `2 (F - id - coderiv φ) = D ∘ D - coderiv (φ ∘ D)` there, for `D = coderiv φ`:
-the square `D ∘ D` collapses two disjoint blocks once in each order, and its nested collapses form
-the coderivation of `φ ∘ D`.
+Let $`\varphi : T^c(M) \longrightarrow M` vanish on the words of length at most $`e`. The coalgebra
+morphism $`F = \operatorname{coalgHom}(\operatorname{letter} + \varphi)`, whose Taylor components
+are those of the identity perturbed by $`\varphi`, sends a word to the sum, over all ways of cutting
+it into consecutive blocks, of the word in which some blocks are collapsed by $`\varphi`. A
+collapsed block has more than $`e` letters, so $`F` is the identity on the words of length at most
+$`e`, and on a word of length at most $`2 e + 1` at most one block is collapsed, so $`F` agrees
+there with $`id + \operatorname{coderiv}(\varphi)`, the identity plus the coderivation collapsing
+one block by $`\varphi`. On a word of length at most $`3 e + 2` at most two blocks are collapsed,
+and
+$`2 (F - id - \operatorname{coderiv}(\varphi)) = D \circ D - \operatorname{coderiv}(\varphi \circ D)`
+there, for $`D = \operatorname{coderiv}(\varphi)`: the square $`D \circ D` collapses two disjoint
+blocks once in each order, and its nested collapses form the coderivation of $`\varphi \circ D`.
 
-This is the length bound behind gauge transformations of `A∞` structures: such a transformation
-changes the Taylor map on short words only through one insertion of `φ`.  The second-order bound
-computes the quadratic term of an `A∞` morphism whose linear part is the identity.
+This is the length bound behind gauge transformations of $`A_\infty` structures: such a
+transformation changes the Taylor map on short words only through one insertion of $`\varphi`. The
+second-order bound computes the quadratic term of an $`A_\infty` morphism whose linear part is the
+identity.
 
 ## Main results
 
-* `TauCeti.ReducedTensorWords.coalgHom_letter_add_apply_eq_self_of_mem_filtration`: the coalgebra
-  morphism with Taylor components `letter + φ` is the identity on the words of length at most `e`.
-* `TauCeti.ReducedTensorWords.coalgHom_letter_add_apply_of_mem_filtration`: the coalgebra
-  morphism with Taylor components `letter + φ` is `id + coderiv φ` on the words of length at most
-  `2 e + 1`.
-* `TauCeti.ReducedTensorWords.two_smul_coalgHom_letter_add_apply_sub_of_mem_filtration`: the
-  coalgebra morphism with Taylor components `letter + φ` satisfies
-  `2 (F - id - D) = D ∘ D - coderiv (φ ∘ D)` on the words of length at most `3 e + 2`.
+* {forward}`TauCeti.ReducedTensorWords.coalgHom_letter_add_apply_eq_self_of_mem_filtration`: the
+  coalgebra morphism with Taylor components
+  {forward_lean (ns := TauCeti.ReducedTensorWords)}`letter + φ` is the identity on the words of
+  length at most $`e`.
+* {forward}`TauCeti.ReducedTensorWords.coalgHom_letter_add_apply_of_mem_filtration`: the coalgebra
+  morphism with Taylor components {forward_lean (ns := TauCeti.ReducedTensorWords)}`letter + φ` is
+  $`id + \operatorname{coderiv}(\varphi)` on the words of length at most $`2 e + 1`.
+* {forward}`TauCeti.ReducedTensorWords.two_smul_coalgHom_letter_add_apply_sub_of_mem_filtration`:
+  the coalgebra morphism with Taylor components
+  {forward_lean (ns := TauCeti.ReducedTensorWords)}`letter + φ` satisfies
+  $`2 (F - id - D) = D \circ D - \operatorname{coderiv}(\varphi \circ D)` on the words of length at
+  most $`3 e + 2`.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* T. Kadeishvili, *The structure of the `A(∞)`-algebra, and the Hochschild and Harrison
-  cohomologies*, for gauge transformations of `A∞` structures.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* T. Kadeishvili, *The structure of the $`A(\infty)`-algebra, and the Hochschild and Harrison
+  cohomologies*, for gauge transformations of $`A_\infty` structures.
 -/
 
 public section
@@ -56,9 +66,9 @@ namespace TauCeti.ReducedTensorWords
 
 variable {R : Type uR} {M : Type uM} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- An endomorphism of the reduced tensor coalgebra vanishes on the words of length at most `n`
-when, for every `k < n`, vanishing on the words of length at most `k` forces its values on the
-words of length at most `k + 1` to have zero letter and zero deconcatenation. -/
+/-- An endomorphism of the reduced tensor coalgebra vanishes on the words of length at most
+{lean}`n` when, for every $`k < n`, vanishing on the words of length at most $`k` forces its values
+on the words of length at most $`k + 1` to have zero letter and zero deconcatenation. -/
 private theorem apply_eq_zero_of_mem_filtration_of_succ
     {Y : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M} (n : ℕ)
     (hstep : ∀ k < n, (∀ z ∈ filtration R M k, Y z = 0) → ∀ z ∈ filtration R M (k + 1),
@@ -75,15 +85,16 @@ private theorem apply_eq_zero_of_mem_filtration_of_succ
       exact eq_of_deconcatenation_eq_of_letter_eq R M (by rw [hd, map_zero])
         (by rw [hl, map_zero])
 
-/-- The letter of the value of the coalgebra morphism with Taylor components `letter + φ`. -/
+/-- The letter of the value of the coalgebra morphism with Taylor components
+{forward_lean}`letter + φ`. -/
 private theorem letter_coalgHom_letter_add_apply (φ : ReducedTensorWords R M →ₗ[R] M)
     (z : ReducedTensorWords R M) :
     letter R M (coalgHom R (letter R M + φ) z) = letter R M z + φ z := by
   rw [← LinearMap.comp_apply (letter R M), letter_comp_coalgHom, LinearMap.add_apply]
 
-/-- The coalgebra morphism with Taylor components `letter + φ` is the identity on the words of
-length at most `e`, when `φ` vanishes on them: there its Taylor components are those of the
-identity. -/
+/-- The coalgebra morphism with Taylor components {forward_lean}`letter + φ` is the identity on the
+words of length at most {lean}`e`, when {lean}`φ` vanishes on them: there its Taylor components are
+those of the identity. -/
 theorem coalgHom_letter_add_apply_eq_self_of_mem_filtration
     {φ : ReducedTensorWords R M →ₗ[R] M} {e : ℕ} (hφ : ∀ z ∈ filtration R M e, φ z = 0)
     {z : ReducedTensorWords R M} (hz : z ∈ filtration R M e) :
@@ -99,10 +110,10 @@ co-Leibniz rules of `F` and `coderiv φ` express the deconcatenation of a value 
 shorter words.  This leaves the term `(F - id) ⊗ (F - id)`, which vanishes since every cut of a
 word of length at most `2 e + 1` has a half of length at most `e`, on which `F - id` vanishes. -/
 
-/-- **A coalgebra morphism close to the identity.**  If `φ` vanishes on the words of length at most
-`e`, then the coalgebra morphism with Taylor components `letter + φ` is `id + coderiv φ` on the
-words of length at most `2 e + 1`: collapsing two blocks by `φ` needs at least `2 (e + 1)`
-letters. -/
+/-- *A coalgebra morphism close to the identity.* If {lean}`φ` vanishes on the words of length at
+most {lean}`e`, then the coalgebra morphism with Taylor components {forward_lean}`letter + φ` is
+$`id + \operatorname{coderiv}(\varphi)` on the words of length at most $`2 e + 1`: collapsing two
+blocks by {lean}`φ` needs at least $`2 (e + 1)` letters. -/
 theorem coalgHom_letter_add_apply_of_mem_filtration {φ : ReducedTensorWords R M →ₗ[R] M} {e : ℕ}
     (hφ : ∀ z ∈ filtration R M e, φ z = 0) {z : ReducedTensorWords R M}
     (hz : z ∈ filtration R M (2 * e + 1)) :
@@ -139,9 +150,9 @@ theorem coalgHom_letter_add_apply_of_mem_filtration {φ : ReducedTensorWords R M
       ← hF.deconcatenation_apply, ← hD.deconcatenation_apply] at h
     rw [LinearMap.sub_apply, LinearMap.sub_apply, map_sub, map_sub, LinearMap.id_apply, h]
 
-/-- On cuts, the defect `2 (F - id - D) - (D ∘ D - D')` of the coalgebra morphism `F` from its
-second-order expansion, for coderivations `D` and `D'`, deconcatenates to the defect on either
-half plus twice the terms in which both halves move. -/
+/-- On cuts, the defect $`2 (F - id - D) - (D \circ D - D')` of the coalgebra morphism {lean}`F`
+from its second-order expansion, for coderivations {lean}`D` and {lean}`D'`, deconcatenates to the
+defect on either half plus twice the terms in which both halves move. -/
 private theorem two_smul_map_sub_eq (F D D' : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M)
     (w : ReducedTensorWords R M ⊗[R] ReducedTensorWords R M) :
     (2 : R) • (TensorProduct.map F F w - w -
@@ -174,11 +185,13 @@ deconcatenation is `X ⊗ id + id ⊗ X` plus twice `D ⊗ Y + Y ⊗ D + Y ⊗ Y
 on the words of length at most `3 e + 2`, since `D` vanishes on the words of length at most `e` and
 `Y` on those of length at most `2 e + 1`. -/
 
-/-- **A coalgebra morphism close to the identity, to second order.**  If `φ` vanishes on the words
-of length at most `e`, then on the words of length at most `3 e + 2` the coalgebra morphism `F`
-with Taylor components `letter + φ` satisfies `2 (F - id - D) = D ∘ D - coderiv (φ ∘ D)`, where
-`D = coderiv φ`: there at most two blocks are collapsed by `φ`, and `D ∘ D` collapses two
-disjoint blocks once in each order, while its nested collapses form `coderiv (φ ∘ D)`. -/
+/-- *A coalgebra morphism close to the identity, to second order.* If {lean}`φ` vanishes on the
+words of length at most {lean}`e`, then on the words of length at most $`3 e + 2` the coalgebra
+morphism $`F` with Taylor components {forward_lean}`letter + φ` satisfies
+$`2 (F - id - D) = D \circ D - \operatorname{coderiv}(\varphi \circ D)`, where
+$`D = \operatorname{coderiv}(\varphi)`: there at most two blocks are collapsed by {lean}`φ`, and
+$`D \circ D` collapses two disjoint blocks once in each order, while its nested collapses form
+$`\operatorname{coderiv}(\varphi \circ D)`. -/
 theorem two_smul_coalgHom_letter_add_apply_sub_of_mem_filtration
     {φ : ReducedTensorWords R M →ₗ[R] M} {e : ℕ} (hφ : ∀ z ∈ filtration R M e, φ z = 0)
     {z : ReducedTensorWords R M} (hz : z ∈ filtration R M (3 * e + 2)) :

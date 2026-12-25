@@ -8,24 +8,26 @@ module
 public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Derivation.Jacobian
 
+set_option doc.verso true
+
 /-!
 # Invariant differentials at a regular eigenvector
 
-For an endomorphism `g` of `M`, a point of `Sym M` is a linear form `x : M → R`.
-Suppose `x ∘ g = c x`, and `g` fixes homogeneous polynomials `f i` of degrees `d i`.
-The chain rule makes their differentials at `x` eigenvectors with eigenvalues
-`c⁻¹ ^ (d i - 1)`. If the Jacobian is nonzero at `x`, these differentials give the
-whole characteristic polynomial of `g`, including multiplicities.
+For an endomorphism $`g` of $`M`, a point of $`\operatorname{Sym} M` is a linear form
+$`x : M \to R`. Suppose $`x \circ g = c x`, and $`g` fixes homogeneous polynomials $`f_i` of degrees
+$`d_i`. The chain rule makes their differentials at $`x` eigenvectors with eigenvalues
+$`{c^{-1}}^{d i - 1}`. If the Jacobian is nonzero at $`x`, these differentials give the whole
+characteristic polynomial of $`g`, including multiplicities.
 
 This is the linear-algebra step relating invariant degrees to eigenvalues at a regular
 point. It does not assert existence of a regular eigenvector or identify a Coxeter element.
-The coefficient ring may be any domain, and `c` is required to be a unit.
+The coefficient ring may be any domain, and $`c` is required to be a unit.
 
 ## References
 
-* T. A. Springer, *Regular elements of finite reflection groups*, Invent. Math. 25 (1974),
+* T. A. Springer, _Regular elements of finite reflection groups_, Invent. Math. 25 (1974),
   159–198, §4.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge (1990), §3.17.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge (1990), §3.17.
 -/
 
 public section

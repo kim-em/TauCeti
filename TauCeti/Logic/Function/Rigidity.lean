@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Nat.Init
 
+set_option doc.verso true
+
 /-!
 # Function rigidity from rank
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
+set_option doc.verso true
+
 /-!
 # Spans of indexed families
 

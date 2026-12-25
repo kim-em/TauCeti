@@ -9,10 +9,12 @@ public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.GradedMaps
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.TensorProduct.Basic
 public import TauCeti.RingTheory.GradedAlgebra.BraidedTensorProduct.Grading
 
+set_option doc.verso true
+
 /-!
 # Tensor length and total degree in the product presentation
 
-In the braided product the two families of generators have bidegrees `(1, 0)` and `(0, 1)`,
+In the braided product the two families of generators have bidegrees $`(1, 0)` and $`(0, 1)`,
 so the presentation identifies length with total degree.
 -/
 

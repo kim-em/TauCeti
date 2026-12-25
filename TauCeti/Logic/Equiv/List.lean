@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Logic.Equiv.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Codes of lists
 
-The code of a list over an encodable type depends only on the codes of its entries: it is the
-code of the list of natural numbers obtained by encoding each entry, so mapping the entries along
-a function that preserves their codes preserves the code of the list. Conversely, reading the code
-of a list as a list of natural numbers returns the codes of its entries. If decoding along a map
-`f` of the entries is decoding in the target and keeping the elements that pass a test `p`, then
-decoding lists along `List.map f` is decoding lists in the target and keeping those all of whose
-entries pass `p` (`Encodable.map_listMap_decode`).
+The code of a list over an encodable type depends only on the codes of its entries: it is the code
+of the list of natural numbers obtained by encoding each entry, so mapping the entries along a
+function that preserves their codes preserves the code of the list. Conversely, reading the code of
+a list as a list of natural numbers returns the codes of its entries. If decoding along a map $`f`
+of the entries is decoding in the target and keeping the elements that pass a test $`p`, then
+decoding lists along {forward_lean}`List.map f` is decoding lists in the target and keeping those
+all of whose entries pass $`p` ({forward}`Encodable.map_listMap_decode`).
 -/
 
 public section
@@ -37,9 +40,9 @@ theorem encode_list_map {β : Type*} [Encodable β] {f : α → β} {l : List α
   rw [← encode_list_map_encode (l.map f), List.map_map, ← encode_list_map_encode l]
   exact congrArg encode (List.map_congr_left hf)
 
-/-- Decoding lists along an embedding of the entries: if decoding along `f` keeps exactly the
-elements passing `p`, decoding lists along `List.map f` keeps exactly the lists all of whose
-entries pass `p`. -/
+/-- Decoding lists along an embedding of the entries: if decoding along {lean}`f` keeps exactly the
+elements passing {lean}`p`, decoding lists along {lean}`List.map f` keeps exactly the lists all of
+whose entries pass {lean}`p`. -/
 theorem map_listMap_decode {β : Type*} [Encodable β] {f : α → β} {p : β → Bool}
     (h : ∀ n, (decode n).map f = (decode n).filter p) (n : ℕ) :
     (decode (α := List α) n).map (List.map f) =

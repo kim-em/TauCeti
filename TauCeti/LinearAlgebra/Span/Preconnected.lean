@@ -8,6 +8,8 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.LinearAlgebra.Span.Defs
 
+set_option doc.verso true
+
 /-!
 # Enlarging submodules along a preconnected graph
 
@@ -25,10 +27,10 @@ namespace SimpleGraph
 variable {R V ι : Type*} [Semiring R] [AddCommMonoid V] [Module R V]
   {G : SimpleGraph ι} {v : ι → V}
 
-/-- Suppose `P` is preserved when a submodule containing `v i` is enlarged by adjoining
-`v j` for a neighbor `j` of `i`. Starting with any submodule satisfying `P` and containing
+/-- Suppose {lean}`P` is preserved when a submodule containing $`v(i)` is enlarged by adjoining
+$`v(j)` for a neighbor $`j` of $`i`. Starting with any submodule satisfying {lean}`P` and containing
 one vertex vector, we can enlarge it to contain any specified vector in the span of
-the family while preserving `P`. -/
+the family while preserving {lean}`P`. -/
 theorem Preconnected.exists_extension_of_mem_span (hG : G.Preconnected)
     {P : Submodule R V → Prop}
     (hstep : ∀ U, P U → ∀ ⦃i j⦄, v i ∈ U → G.Adj i j → P (U ⊔ R ∙ v j))

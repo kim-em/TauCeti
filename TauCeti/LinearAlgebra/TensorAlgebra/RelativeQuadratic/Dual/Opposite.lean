@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.LeftDual
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Opposite
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Opposite.Dual
 
+set_option doc.verso true
+
 /-!
 # Quadratic duals over the opposite base
 
@@ -20,9 +22,9 @@ separation hypotheses.
 
 ## Source
 
-Adapted from the unpublished `DGAInfinity-11.1-remaining-milestones` formalisation
-by The Tau Ceti contributors, stage 07 (`07-opposite-and-handedness.patch`,
-Git tree `ad7fc35852ca0d6fa68f4434d8340adbded12535`).
+Adapted from the unpublished DGAInfinity-11.1-remaining-milestones formalisation
+by The Tau Ceti contributors, stage 07 (07-opposite-and-handedness.patch,
+Git tree ad7fc35852ca0d6fa68f4434d8340adbded12535).
 -/
 
 public section

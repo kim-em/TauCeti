@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.LinearAlgebra.Span.Basic
 
+set_option doc.verso true
+
 /-!
 # Spanning by lifts of coordinate vectors
 
@@ -19,9 +21,9 @@ public section
 
 open Submodule
 
-/-- Suppose `E` embeds a module into a finite product and every one-coordinate family
-with value in `S i` at coordinate `i` lifts to an element of `T`. Then an element whose
-coordinates belong to the spans of the corresponding `S i` belongs to the span of `T`. -/
+/-- Suppose {lean}`E` embeds a module into a finite product and every one-coordinate family
+with value in $`S(i)` at coordinate $`i` lifts to an element of {lean}`T`. Then an element whose
+coordinates belong to the spans of the corresponding $`S(i)` belongs to the span of {lean}`T`. -/
 theorem LinearMap.mem_span_of_forall_apply_mem_span {R M ι : Type*} [Semiring R]
     [AddCommMonoid M] [Module R M] [DecidableEq ι] [Finite ι] {V : ι → Type*}
     [∀ i, AddCommMonoid (V i)] [∀ i, Module R (V i)]

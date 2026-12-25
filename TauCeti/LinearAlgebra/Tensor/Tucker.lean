@@ -23,65 +23,71 @@ import TauCeti.LinearAlgebra.Matrix.Rank.Closed
 import TauCeti.LinearAlgebra.Matrix.Rank.Factorization
 public import TauCeti.LinearAlgebra.Matrix.Kronecker.Pi
 import TauCeti.Logic.Equiv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Tucker format of tensors
 
-A tensor of order `d` with dimensions `n : Fin d → ℕ` is a function
-`T : (∀ i, Fin (n i)) → 𝕜`. Its mode-`j` unfolding `modeUnfold T j` is the matrix with rows
-indexed by mode `j` and columns by the other modes; `modeApply j M T` applies a matrix `M` along
-mode `j`, and `kronApply P T` applies one matrix `P j` along every mode `j`. The tensor `T` is in
-the Tucker format `r : Fin d → ℕ`, `IsTuckerLE r T`, when it has a core tensor `C` of
-dimensions `r` and one factor matrix `U j` with `r j` columns per mode:
-`T x = ∑ y, C y * ∏ j, U j (x j) (y j)`.
+A tensor of order $`d` with dimensions {forward_lean (ns := TauCeti)}`(n : Fin d → ℕ)` is a function
+$`T : (\forall i, \operatorname{Fin}(n(i))) \to \Bbbk`. Its mode-$`j` unfolding
+{forward_lean (ns := TauCeti)}`modeUnfold T j` is the matrix with rows indexed by mode $`j` and
+columns by the other modes; $`\operatorname{modeApply}(j, M, T)` applies a matrix $`M` along mode
+$`j`, and $`\operatorname{kronApply}(P, T)` applies one matrix $`P(j)` along every mode $`j`. The
+tensor $`T` is in the Tucker format {forward_lean (ns := TauCeti)}`(r : Fin d → ℕ)`,
+$`\operatorname{IsTuckerLE}(r, T)`, when it has a core tensor $`C` of dimensions $`r` and one factor
+matrix $`U(j)` with $`r(j)` columns per mode: $`T(x) = \sum_y C(y) \cdot \prod_j U(j)(x(j), y(j))`.
 
-Over a field, the Tucker format `r` is the set of tensors whose mode-`j` unfolding has rank at
-most `r j` for every `j` (`TauCeti.isTuckerLE_iff_rank_modeUnfold_le`). One direction factors
-each unfolding through `U j`; for the other, a product `U j * W j` through `Fin (r j)` fixes the
-columns of the `j`-th unfolding, so the Kronecker action of all these products fixes `T`
-(`TauCeti.kronApply_eq_self_of_forall_modeApply_eq_self`), and its core is the action of the
-`W j` on `T`. The Kronecker action is multiplication by the Kronecker product
-`Matrix.kroneckerPi` (`TauCeti.kronApply_eq_kroneckerPi_mulVec`). Since rank is lower
-semicontinuous, the format is closed
-(`TauCeti.isClosed_setOf_isTuckerLE`), and over a proper normed field every tensor has a nearest
-tensor in the Tucker format for the squared Frobenius distance `sqDist`
-(`TauCeti.exists_isMinOn_sqDist_isTuckerLE`).
+Over a field, the Tucker format $`r` is the set of tensors whose mode-$`j` unfolding has rank at
+most $`r(j)` for every $`j` ({forward}`TauCeti.isTuckerLE_iff_rank_modeUnfold_le`). One direction
+factors each unfolding through $`U(j)`; for the other, a product $`U(j) \cdot W(j)` through
+$`\operatorname{Fin}(r(j))` fixes the columns of the $`j`-th unfolding, so the Kronecker action of
+all these products fixes $`T` ({forward}`TauCeti.kronApply_eq_self_of_forall_modeApply_eq_self`),
+and its core is the action of the $`W(j)` on $`T`. The Kronecker action is multiplication by the
+Kronecker product {name}`Matrix.kroneckerPi` ({forward}`TauCeti.kronApply_eq_kroneckerPi_mulVec`).
+Since rank is lower semicontinuous, the format is closed
+({forward}`TauCeti.isClosed_setOf_isTuckerLE`), and over a proper normed field every tensor has a
+nearest tensor in the Tucker format for the squared Frobenius distance
+{forward (full := TauCeti.sqDist)}`sqDist` ({forward}`TauCeti.exists_isMinOn_sqDist_isTuckerLE`).
 
 ## Main definitions
 
-* `TauCeti.sqDist`: the squared Frobenius distance of two tensors.
-* `TauCeti.modeUnfold`: the mode-`j` unfolding of a tensor.
-* `TauCeti.modeApply`: the action of a matrix along mode `j`.
-* `TauCeti.kronApply`: the action of one matrix per mode.
-* `TauCeti.IsTuckerLE`: the Tucker format with core dimensions `r`.
+* {forward}`TauCeti.sqDist`: the squared Frobenius distance of two tensors.
+* {forward}`TauCeti.modeUnfold`: the mode-$`j` unfolding of a tensor.
+* {forward}`TauCeti.modeApply`: the action of a matrix along mode $`j`.
+* {forward}`TauCeti.kronApply`: the action of one matrix per mode.
+* {forward}`TauCeti.IsTuckerLE`: the Tucker format with core dimensions $`r`.
 
 ## Main results
 
-* `TauCeti.sqDist_self`, `TauCeti.sqDist_comm`, `TauCeti.sqDist_eq_zero_iff`: basic properties
-  of the squared Frobenius distance.
-* `TauCeti.exists_isMinOn_sqDist_of_isClosed`: every nonempty closed set of tensors contains a
-  nearest tensor to any given tensor.
-* `TauCeti.sqDist_eq_frobenius_norm_modeUnfold_sub_sq`: unfolding preserves squared Frobenius
-  distances.
-* `TauCeti.modeUnfold_injective`, `TauCeti.modeUnfold_modeApply`, `TauCeti.modeApply_one`,
-  `TauCeti.modeApply_modeApply`: a tensor is determined by its mode-`j` unfolding, on which the
-  action along mode `j` is matrix multiplication.
-* `TauCeti.kronApply_eq_kroneckerPi_mulVec`, `TauCeti.kronApply_kronApply`,
-  `TauCeti.kronApply_one`, `TauCeti.kronApply_mulSingle`: the Kronecker action is multiplication
-  by `Matrix.kroneckerPi`, so it is multiplicative, the identity matrices act trivially, and a
-  single matrix acts along its mode.
-* `TauCeti.isTuckerLE_iff_rank_modeUnfold_le`: Tucker ranks are unfolding ranks.
-* `TauCeti.isClosed_setOf_isTuckerLE`: the Tucker format is closed.
-* `TauCeti.exists_isMinOn_sqDist_isTuckerLE`: every tensor has a best approximation in the
+* {forward}`TauCeti.sqDist_self`, {forward}`TauCeti.sqDist_comm`,
+  {forward}`TauCeti.sqDist_eq_zero_iff`: basic properties of the squared Frobenius distance.
+* {forward}`TauCeti.exists_isMinOn_sqDist_of_isClosed`: every nonempty closed set of tensors
+  contains a nearest tensor to any given tensor.
+* {forward}`TauCeti.sqDist_eq_frobenius_norm_modeUnfold_sub_sq`: unfolding preserves squared
+  Frobenius distances.
+* {forward}`TauCeti.modeUnfold_injective`, {forward}`TauCeti.modeUnfold_modeApply`,
+  {forward}`TauCeti.modeApply_one`, {forward}`TauCeti.modeApply_modeApply`: a tensor is determined
+  by its mode-$`j` unfolding, on which the action along mode $`j` is matrix multiplication.
+* {forward}`TauCeti.kronApply_eq_kroneckerPi_mulVec`, {forward}`TauCeti.kronApply_kronApply`,
+  {forward}`TauCeti.kronApply_one`, {forward}`TauCeti.kronApply_mulSingle`: the Kronecker action is
+  multiplication by {name}`Matrix.kroneckerPi`, so it is multiplicative, the identity matrices act
+  trivially, and a single matrix acts along its mode.
+* {forward}`TauCeti.isTuckerLE_iff_rank_modeUnfold_le`: Tucker ranks are unfolding ranks.
+* {forward}`TauCeti.isClosed_setOf_isTuckerLE`: the Tucker format is closed.
+* {forward}`TauCeti.exists_isMinOn_sqDist_isTuckerLE`: every tensor has a best approximation in the
   Tucker format.
 
-The mode-`j` unfolding is adapted from B. Braams, `lean-NASC`
-(<https://github.com/bjbraams/lean-NASC>), `NASC/LowRankApproximation/Tensors.lean`
-(`modeUnfold`, `modeUnfold_apply`), here written through `Equiv.piSplitAt`.
+The mode-$`j` unfolding is adapted from B. Braams, lean-NASC
+({url}`https://github.com/bjbraams/lean-NASC`), the file NASC/LowRankApproximation/Tensors.lean
+({forward (full := TauCeti.modeUnfold)}`modeUnfold`,
+{forward (full := TauCeti.modeUnfold_apply)}`modeUnfold_apply`), here written through
+{name}`Equiv.piSplitAt`.
 
 ## References
 
-* W. Hackbusch, *Tensor Spaces and Numerical Tensor Calculus*, Springer Series in Computational
+* W. Hackbusch, _Tensor Spaces and Numerical Tensor Calculus_, Springer Series in Computational
   Mathematics 42, Springer, 2012: §8.1, Definition 8.1, Remark 8.4 and Lemma 8.6, pp. 218–219,
   and Theorem 10.8, p. 290.
 -/
@@ -97,12 +103,13 @@ section SqDist
 
 variable {𝕜 : Type*} [SeminormedAddCommGroup 𝕜]
 
-/-- The squared Frobenius distance `∑ x, ‖T x - u x‖ ^ 2` of two tensors `T` and `u`. -/
+/-- The squared Frobenius distance {lean}`∑ x, ‖T x - u x‖ ^ 2` of two tensors {lean}`T` and
+{lean}`u`. -/
 noncomputable def sqDist {ι : Type*} [Fintype ι] [DecidableEq ι] {n : ι → ℕ}
     (T u : (∀ p, Fin (n p)) → 𝕜) : ℝ :=
   ∑ x, ‖T x - u x‖ ^ 2
 
-/-- Unfolding `sqDist`. -/
+/-- Unfolding {name}`sqDist`. -/
 theorem sqDist_def {ι : Type*} [Fintype ι] [DecidableEq ι] {n : ι → ℕ}
     (T u : (∀ p, Fin (n p)) → 𝕜) : sqDist T u = ∑ x, ‖T x - u x‖ ^ 2 := (rfl)
 
@@ -118,7 +125,7 @@ theorem continuous_sqDist {ι : Type*} [Fintype ι] [DecidableEq ι] {n : ι →
   unfold sqDist
   fun_prop
 
-/-- The squared Frobenius distance of a tensor to itself is `0`. -/
+/-- The squared Frobenius distance of a tensor to itself is $`0`. -/
 @[simp]
 theorem sqDist_self {ι : Type*} [Fintype ι] [DecidableEq ι] {n : ι → ℕ}
     (T : (∀ p, Fin (n p)) → 𝕜) : sqDist T T = 0 := by
@@ -162,8 +169,8 @@ theorem tendsto_sqDist_cocompact_atTop {𝕜 : Type*} [NormedAddCommGroup 𝕜] 
     single_le_sum (f := fun x ↦ ‖T x - w x‖ ^ 2) (fun _ _ ↦ by positivity) (mem_univ x)
   linarith [le_abs_self b]
 
-/-- Over a proper normed group, every tensor `T` has a nearest tensor `u`, for the squared
-Frobenius distance, in every nonempty closed set `s` of tensors. -/
+/-- Over a proper normed group, every tensor {lean}`T` has a nearest tensor $`u`, for the squared
+Frobenius distance, in every nonempty closed set {lean}`s` of tensors. -/
 theorem exists_isMinOn_sqDist_of_isClosed {𝕜 : Type*} [NormedAddCommGroup 𝕜] [ProperSpace 𝕜]
     {ι : Type*} [Fintype ι] [DecidableEq ι] {n : ι → ℕ} (T : (∀ i, Fin (n i)) → 𝕜)
     {s : Set ((∀ i, Fin (n i)) → 𝕜)} (hs : IsClosed s) (hne : s.Nonempty) :
@@ -174,31 +181,31 @@ theorem exists_isMinOn_sqDist_of_isClosed {𝕜 : Type*} [NormedAddCommGroup �
 
 variable {𝕜 : Type*} {d : ℕ} {n : Fin d → ℕ}
 
-/-- The mode-`j` unfolding of a tensor `T`: the matrix with rows indexed by mode `j` and columns
-by the other modes, whose entry at `(a, b)` is `T` at the index that is `a` at mode `j` and `b`
-elsewhere. -/
+/-- The mode-{lean}`j` unfolding of a tensor {lean}`T`: the matrix with rows indexed by mode
+{lean}`j` and columns by the other modes, whose entry at $`(a, b)` is {lean}`T` at the index that is
+$`a` at mode {lean}`j` and $`b` elsewhere. -/
 def modeUnfold (T : (∀ i, Fin (n i)) → 𝕜) (j : Fin d) :
     Matrix (Fin (n j)) (∀ k : {k : Fin d // k ≠ j}, Fin (n k.val)) 𝕜 :=
   of fun a b ↦ T ((Equiv.piSplitAt j fun i ↦ Fin (n i)).symm (a, b))
 
-/-- Unfolding `modeUnfold`. -/
+/-- Unfolding {name}`modeUnfold`. -/
 theorem modeUnfold_def (T : (∀ i, Fin (n i)) → 𝕜) (j : Fin d) :
     modeUnfold T j = of fun a b ↦ T ((Equiv.piSplitAt j fun i ↦ Fin (n i)).symm (a, b)) :=
   (rfl)
 
-/-- The entries of the mode-`j` unfolding. -/
+/-- The entries of the mode-{lean}`j` unfolding. -/
 @[simp]
 theorem modeUnfold_apply (T : (∀ i, Fin (n i)) → 𝕜) (j : Fin d) (a : Fin (n j))
     (b : ∀ k : {k : Fin d // k ≠ j}, Fin (n k.val)) :
     modeUnfold T j a b = T ((Equiv.piSplitAt j fun i ↦ Fin (n i)).symm (a, b)) := (rfl)
 
-/-- The entry of the mode-`j` unfolding at the row `x j` and the column given by the other
-coordinates of `x` is `T x`. -/
+/-- The entry of the mode-{lean}`j` unfolding at the row {lean}`x j` and the column given by the
+other coordinates of {lean}`x` is {lean}`T x`. -/
 theorem modeUnfold_apply_self (T : (∀ i, Fin (n i)) → 𝕜) (j : Fin d) (x : ∀ i, Fin (n i)) :
     modeUnfold T j (x j) (fun k ↦ x k.val) = T x := by
   rw [modeUnfold_apply, ← Equiv.piSplitAt_apply, Equiv.symm_apply_apply]
 
-/-- A tensor is determined by its mode-`j` unfolding. -/
+/-- A tensor is determined by its mode-{lean}`j` unfolding. -/
 theorem modeUnfold_injective (j : Fin d) :
     Function.Injective fun T : (∀ i, Fin (n i)) → 𝕜 ↦ modeUnfold T j := by
   intro T u h
@@ -207,7 +214,7 @@ theorem modeUnfold_injective (j : Fin d) :
   exact congrFun₂ h _ _
 
 /-- The squared Frobenius distance of two tensors is the squared Frobenius norm of the difference
-of their mode-`j` unfoldings, for every mode `j`. -/
+of their mode-{lean}`j` unfoldings, for every mode {lean}`j`. -/
 theorem sqDist_eq_frobenius_norm_modeUnfold_sub_sq [SeminormedAddCommGroup 𝕜]
     (T u : (∀ i, Fin (n i)) → 𝕜) (j : Fin d) :
     sqDist T u = ‖modeUnfold T j - modeUnfold u j‖ ^ 2 := by
@@ -215,7 +222,7 @@ theorem sqDist_eq_frobenius_norm_modeUnfold_sub_sq [SeminormedAddCommGroup 𝕜]
     ← (Equiv.piSplitAt j fun i ↦ Fin (n i)).symm.sum_comp, Fintype.sum_prod_type]
   simp only [Matrix.sub_apply, modeUnfold_apply]
 
-/-- The mode-`j` unfolding depends continuously on the tensor. -/
+/-- The mode-{lean}`j` unfolding depends continuously on the tensor. -/
 @[fun_prop]
 theorem continuous_modeUnfold [TopologicalSpace 𝕜] (j : Fin d) :
     Continuous fun T : (∀ i, Fin (n i)) → 𝕜 ↦ modeUnfold T j :=
@@ -225,18 +232,18 @@ section Semiring
 
 variable [NonUnitalNonAssocSemiring 𝕜]
 
-/-- The action of a matrix `M` along mode `j`: the tensor whose mode-`j` unfolding is
-`M * modeUnfold T j`. -/
+/-- The action of a matrix {lean}`M` along mode {lean}`j`: the tensor whose mode-{lean}`j` unfolding
+is {lean}`M * modeUnfold T j`. -/
 def modeApply (j : Fin d) (M : Matrix (Fin (n j)) (Fin (n j)) 𝕜) (T : (∀ i, Fin (n i)) → 𝕜) :
     (∀ i, Fin (n i)) → 𝕜 :=
   fun x ↦ (M * modeUnfold T j) (x j) (fun k ↦ x k.val)
 
-/-- Unfolding `modeApply`. -/
+/-- Unfolding {name}`modeApply`. -/
 theorem modeApply_def (j : Fin d) (M : Matrix (Fin (n j)) (Fin (n j)) 𝕜)
     (T : (∀ i, Fin (n i)) → 𝕜) :
     modeApply j M T = fun x ↦ (M * modeUnfold T j) (x j) (fun k ↦ x k.val) := (rfl)
 
-/-- The mode-`j` unfolding of `modeApply j M T` is `M * modeUnfold T j`. -/
+/-- The mode-{lean}`j` unfolding of {lean}`modeApply j M T` is {lean}`M * modeUnfold T j`. -/
 @[simp]
 theorem modeUnfold_modeApply (j : Fin d) (M : Matrix (Fin (n j)) (Fin (n j)) 𝕜)
     (T : (∀ i, Fin (n i)) → 𝕜) : modeUnfold (modeApply j M T) j = M * modeUnfold T j := by
@@ -245,20 +252,21 @@ theorem modeUnfold_modeApply (j : Fin d) (M : Matrix (Fin (n j)) (Fin (n j)) �
   exact congrArg₂ (M * modeUnfold T j) (Equiv.piSplitAt_symm_apply_self ..)
     (funext fun k ↦ Equiv.piSplitAt_symm_apply_val ..)
 
-/-- A matrix acts trivially along mode `j` exactly when it fixes the mode-`j` unfolding. -/
+/-- A matrix acts trivially along mode {lean}`j` exactly when it fixes the mode-{lean}`j` unfolding.
+-/
 theorem modeApply_eq_self_iff (j : Fin d) (M : Matrix (Fin (n j)) (Fin (n j)) 𝕜)
     (T : (∀ i, Fin (n i)) → 𝕜) : modeApply j M T = T ↔ M * modeUnfold T j = modeUnfold T j := by
   rw [← (modeUnfold_injective j).eq_iff, modeUnfold_modeApply]
 
 end Semiring
 
-/-- The identity matrix acts trivially along mode `j`. -/
+/-- The identity matrix acts trivially along mode {lean}`j`. -/
 @[simp]
 theorem modeApply_one [NonAssocSemiring 𝕜] (j : Fin d) (T : (∀ i, Fin (n i)) → 𝕜) :
     modeApply j 1 T = T :=
   (modeApply_eq_self_iff j 1 T).mpr (Matrix.one_mul _)
 
-/-- Acting by `N` and then by `M` along mode `j` is acting by `M * N`. -/
+/-- Acting by {lean}`N` and then by {lean}`M` along mode {lean}`j` is acting by $`M \cdot N`. -/
 @[simp]
 theorem modeApply_modeApply [NonUnitalSemiring 𝕜] (j : Fin d)
     (M N : Matrix (Fin (n j)) (Fin (n j)) 𝕜) (T : (∀ i, Fin (n i)) → 𝕜) :
@@ -269,23 +277,24 @@ section CommSemiring
 
 variable [CommSemiring 𝕜]
 
-/-- The Kronecker action `(P₀ ⊗ ⋯ ⊗ P_{d-1}) T` of one matrix `P j` along every mode `j`. -/
+/-- The Kronecker action $`(P_0 \otimes \cdots \otimes P_{d-1}) T` of one matrix $`P(j)` along every
+mode $`j`. -/
 def kronApply (P : ∀ j, Matrix (Fin (n j)) (Fin (n j)) 𝕜) (T : (∀ i, Fin (n i)) → 𝕜) :
     (∀ i, Fin (n i)) → 𝕜 :=
   fun x ↦ ∑ y, (∏ j, P j (x j) (y j)) * T y
 
-/-- Unfolding `kronApply`. -/
+/-- Unfolding {name}`kronApply`. -/
 theorem kronApply_def (P : ∀ j, Matrix (Fin (n j)) (Fin (n j)) 𝕜) (T : (∀ i, Fin (n i)) → 𝕜) :
     kronApply P T = fun x ↦ ∑ y, (∏ j, P j (x j) (y j)) * T y := (rfl)
 
-/-- The Kronecker action of the `P j` is multiplication by their Kronecker product. -/
+/-- The Kronecker action of the $`P(j)` is multiplication by their Kronecker product. -/
 theorem kronApply_eq_kroneckerPi_mulVec (P : ∀ j, Matrix (Fin (n j)) (Fin (n j)) 𝕜)
     (T : (∀ i, Fin (n i)) → 𝕜) : kronApply P T = kroneckerPi P *ᵥ T := by
   funext x
   simp only [kronApply_def, mulVec, dotProduct, kroneckerPi_apply]
 
-/-- The Kronecker action is multiplicative: acting by `Q` and then by `P` is acting by the
-products `P j * Q j`. -/
+/-- The Kronecker action is multiplicative: acting by {lean}`Q` and then by {lean}`P` is acting by
+the products $`P(j) \cdot Q(j)`. -/
 theorem kronApply_kronApply (P Q : ∀ j, Matrix (Fin (n j)) (Fin (n j)) 𝕜)
     (T : (∀ i, Fin (n i)) → 𝕜) :
     kronApply P (kronApply Q T) = kronApply (fun j ↦ P j * Q j) T := by
@@ -297,8 +306,8 @@ theorem kronApply_one (T : (∀ i, Fin (n i)) → 𝕜) :
     kronApply (fun j ↦ (1 : Matrix (Fin (n j)) (Fin (n j)) 𝕜)) T = T := by
   rw [kronApply_eq_kroneckerPi_mulVec, kroneckerPi_one, one_mulVec]
 
-/-- A single matrix `M` at mode `j`, with identity matrices at the other modes, acts as
-`modeApply j M`. -/
+/-- A single matrix {lean}`M` at mode {lean}`j`, with identity matrices at the other modes, acts as
+{lean}`modeApply j M`. -/
 @[simp]
 theorem kronApply_mulSingle (j : Fin d) (M : Matrix (Fin (n j)) (Fin (n j)) 𝕜)
     (T : (∀ i, Fin (n i)) → 𝕜) : kronApply (Pi.mulSingle j M) T = modeApply j M T := by
@@ -319,8 +328,8 @@ theorem kronApply_mulSingle (j : Fin d) (M : Matrix (Fin (n j)) (Fin (n j)) 𝕜
     simp only [Fintype.prod_eq_mul_prod_subtype_ne _ j, Equiv.piSplitAt_symm_apply_self,
       Equiv.piSplitAt_symm_apply_val, hone, Pi.mulSingle_eq_same, mul_one]
 
-/-- If each `P j` acts trivially on `T` along mode `j`, then the Kronecker action of all the
-`P j` fixes `T`. -/
+/-- If each $`P(j)` acts trivially on {lean}`T` along mode $`j`, then the Kronecker action of all
+the $`P(j)` fixes {lean}`T`. -/
 theorem kronApply_eq_self_of_forall_modeApply_eq_self
     (P : ∀ j, Matrix (Fin (n j)) (Fin (n j)) 𝕜) (T : (∀ i, Fin (n i)) → 𝕜)
     (h : ∀ j, modeApply j (P j) T = T) : kronApply P T = T := by
@@ -340,14 +349,14 @@ theorem kronApply_eq_self_of_forall_modeApply_eq_self
       rw [hfac, ← kronApply_kronApply, kronApply_mulSingle, h, ih]
   simpa using key univ
 
-/-- `IsTuckerLE r T`: the tensor `T` is in the Tucker format with core dimensions `r`, that is,
-`T x = ∑ y, C y * ∏ j, U j (x j) (y j)` for a core tensor `C` of dimensions `r` and one factor
-matrix `U j` with `r j` columns per mode. -/
+/-- {lean}`IsTuckerLE r T`: the tensor {lean}`T` is in the Tucker format with core dimensions
+{lean}`r`, that is, $`T(x) = \sum_y C(y) \cdot \prod_j U(j)(x(j), y(j))` for a core tensor $`C` of
+dimensions {lean}`r` and one factor matrix $`U(j)` with $`r(j)` columns per mode. -/
 def IsTuckerLE (r : Fin d → ℕ) (T : (∀ i, Fin (n i)) → 𝕜) : Prop :=
   ∃ (C : (∀ j, Fin (r j)) → 𝕜) (U : ∀ j, Matrix (Fin (n j)) (Fin (r j)) 𝕜),
     T = fun x ↦ ∑ y, C y * ∏ j, U j (x j) (y j)
 
-/-- Unfolding `IsTuckerLE`. -/
+/-- Unfolding {name}`IsTuckerLE`. -/
 theorem isTuckerLE_def (r : Fin d → ℕ) (T : (∀ i, Fin (n i)) → 𝕜) :
     IsTuckerLE r T ↔ ∃ (C : (∀ j, Fin (r j)) → 𝕜) (U : ∀ j, Matrix (Fin (n j)) (Fin (r j)) 𝕜),
       T = fun x ↦ ∑ y, C y * ∏ j, U j (x j) (y j) := Iff.rfl
@@ -357,7 +366,8 @@ theorem isTuckerLE_def (r : Fin d → ℕ) (T : (∀ i, Fin (n i)) → 𝕜) :
 theorem isTuckerLE_zero (r : Fin d → ℕ) : IsTuckerLE r (0 : (∀ i, Fin (n i)) → 𝕜) :=
   ⟨0, 0, funext fun _ ↦ by simp⟩
 
-/-- In the Tucker format, the mode-`j` unfolding factors through the factor matrix `U j`. -/
+/-- In the Tucker format, the mode-{lean}`j` unfolding factors through the factor matrix
+{lean}`U j`. -/
 theorem modeUnfold_sum_mul_prod_eq_mul {r : Fin d → ℕ} (C : (∀ j, Fin (r j)) → 𝕜)
     (U : ∀ j, Matrix (Fin (n j)) (Fin (r j)) 𝕜) (j : Fin d) :
     modeUnfold (fun x ↦ ∑ y, C y * ∏ j, U j (x j) (y j)) j =
@@ -373,8 +383,10 @@ theorem modeUnfold_sum_mul_prod_eq_mul {r : Fin d → ℕ} (C : (∀ j, Fin (r j
 
 end CommSemiring
 
-/-- **Tucker ranks are unfolding ranks** (Hackbusch, Remark 8.4). Over a field, `T` is in the
-Tucker format `r` exactly when every mode-`j` unfolding of `T` has rank at most `r j`. -/
+/-- *Tucker ranks are unfolding ranks* (Hackbusch, Remark 8.4). Over a field, {lean}`T` is in the
+Tucker format {lean}`r` exactly when every mode-$`j` unfolding of {lean}`T` has rank at most
+$`r(j)`.
+-/
 theorem isTuckerLE_iff_rank_modeUnfold_le [Field 𝕜] (r : Fin d → ℕ)
     (T : (∀ i, Fin (n i)) → 𝕜) : IsTuckerLE r T ↔ ∀ j, (modeUnfold T j).rank ≤ r j := by
   refine ⟨fun ⟨C, U, hT⟩ j ↦ ?_, fun h ↦ ?_⟩
@@ -391,16 +403,16 @@ theorem isTuckerLE_iff_rank_modeUnfold_le [Field 𝕜] (r : Fin d → ℕ)
   simp only [mulVec, dotProduct, kroneckerPi_apply]
   exact sum_congr rfl fun _ _ ↦ mul_comm _ _
 
-/-- **The Tucker format is closed** (Hackbusch, Lemma 8.6): over a field with continuous ring
-operations and closed points, the Tucker format `r` is a closed set of tensors. -/
+/-- *The Tucker format is closed* (Hackbusch, Lemma 8.6): over a field with continuous ring
+operations and closed points, the Tucker format {lean}`r` is a closed set of tensors. -/
 theorem isClosed_setOf_isTuckerLE [Field 𝕜] [TopologicalSpace 𝕜] [IsTopologicalRing 𝕜]
     [T1Space 𝕜] (r : Fin d → ℕ) : IsClosed {T : (∀ i, Fin (n i)) → 𝕜 | IsTuckerLE r T} := by
   simp_rw [isTuckerLE_iff_rank_modeUnfold_le, Set.ofPred_forall]
   exact isClosed_iInter fun j ↦
     (isClosed_setOfPred_rank_le (r j)).preimage (continuous_modeUnfold j)
 
-/-- **Best approximation in the Tucker format** (Hackbusch, Theorem 10.8): over a proper normed
-field, every tensor `T` has a nearest tensor `u` in the Tucker format `r` for the squared
+/-- *Best approximation in the Tucker format* (Hackbusch, Theorem 10.8): over a proper normed field,
+every tensor {lean}`T` has a nearest tensor $`u` in the Tucker format {lean}`r` for the squared
 Frobenius distance. -/
 theorem exists_isMinOn_sqDist_isTuckerLE [NormedField 𝕜] [ProperSpace 𝕜] (r : Fin d → ℕ)
     (T : (∀ i, Fin (n i)) → 𝕜) :

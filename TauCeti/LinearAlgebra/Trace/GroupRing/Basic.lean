@@ -12,33 +12,40 @@ public import TauCeti.LinearAlgebra.Trace.HattoriStallings
 import TauCeti.Algebra.MonoidAlgebra.Basic
 import TauCeti.Algebra.MonoidAlgebra.Basis
 import TauCeti.Algebra.MonoidAlgebra.CosetBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Group-ring Hattori–Stallings traces
 
-For a group `G` and an arbitrary ring `Λ`, composing the Hattori–Stallings trace of a finite
-projective left `Λ[G]`-module `P` with the identity-coefficient functional
-`TauCeti.MonoidAlgebra.cyclicCoeffOne Λ G : Λ[G] / [Λ[G], Λ[G]] →ₗ[ℤ] Λ / [Λ, Λ]` (from
-`TauCeti.Algebra.MonoidAlgebra.CyclicQuotient`; Stacks Project, Section 64.15, Lemma 64.15.1)
-defines `LinearMap.hattoriStallingsGroupTrace Λ G P` and, over a commutative ring `A`,
-`LinearMap.projectiveGroupTrace A G P : End_{A[G]}(P) →ₗ[A] A` without dividing by `|G|`.
+For a group $`G` and an arbitrary ring $`\Lambda`, composing the Hattori–Stallings trace of a finite
+projective left $`\Lambda[G]`-module $`P` with the identity-coefficient functional
+{name}`TauCeti.MonoidAlgebra.cyclicCoeffOne`
+$`\Lambda[G] / [\Lambda[G], \Lambda[G]] \to_{\mathbb{Z}} \Lambda / [\Lambda, \Lambda]` (from
+{module}`TauCeti.Algebra.MonoidAlgebra.CyclicQuotient`; Stacks Project, Section 64.15, Lemma
+64.15.1) defines {forward}`LinearMap.hattoriStallingsGroupTrace` of $`P` and, over a commutative
+ring $`A`, {forward}`LinearMap.projectiveGroupTrace`
+$`\colon \operatorname{End}_{A[G]}(P) \to_A A` without dividing by $`|G|`.
 
 ## Main definitions and results
 
-* `LinearMap.hattoriStallingsGroupTrace` and `LinearMap.projectiveGroupTrace`: group-ring traces
-  over arbitrary `Λ` and commutative `A`.
-* `LinearMap.hattoriStallingsGroupTrace_balancedExtension_mapDomainRingHom_of_injective`:
-  induction along an injective group homomorphism `p : H →* G` preserves the trace (Lemma 64.15.3).
-* `LinearMap.hattoriStallingsGroupTrace_eq_index_nsmul`: restriction to `H ≤ G` multiplies the
-  trace by `H.index` (Lemma 64.15.2).
-* `LinearMap.hattoriStallingsTrace_eq_card_nsmul_hattoriStallingsGroupTrace_of_eqLocus` and
-  `LinearMap.hattoriStallingsTrace_restrictScalars_eq_card_nsmul_hattoriStallingsGroupTrace`:
-  automorphism-twisted traces and forgetting the `G`-action (`Tr_Λ(u, P) = |G| • Tr_Λ^G(u, P)`).
+* {forward}`LinearMap.hattoriStallingsGroupTrace` and {forward}`LinearMap.projectiveGroupTrace`:
+  group-ring traces over arbitrary $`\Lambda` and commutative $`A`.
+* {forward}`LinearMap.hattoriStallingsGroupTrace_balancedExtension_mapDomainRingHom_of_injective`:
+  induction along an injective group homomorphism $`p` from $`H` to $`G` preserves the trace (Lemma
+  64.15.3).
+* {forward}`LinearMap.hattoriStallingsGroupTrace_eq_index_nsmul`: restriction to $`H \le G`
+  multiplies the trace by {name}`Subgroup.index` of $`H` (Lemma 64.15.2).
+* {forward}`LinearMap.hattoriStallingsTrace_eq_card_nsmul_hattoriStallingsGroupTrace_of_eqLocus` and
+  {forward}`LinearMap.hattoriStallingsTrace_restrictScalars_eq_card_nsmul_hattoriStallingsGroupTrace`:
+  automorphism-twisted traces and forgetting the $`G`-action
+  ($`\operatorname{Tr}_{\Lambda}(u, P) = |G| \cdot \operatorname{Tr}_{\Lambda}^G(u, P)`).
 
 ## References
 
 * The Stacks Project, Section 64.15 (Lemmas 64.15.1–64.15.3).
-* P. Deligne, *Cohomologie étale* (SGA 4½), `[Rapport]`, §3.
+* P. Deligne, _Cohomologie étale_ (SGA 4½), _Rapport_, §3.
 -/
 
 public section
@@ -56,8 +63,10 @@ section NoncommRing
 variable (Λ G P : Type*) [Ring Λ] [Group G] [AddCommGroup P] [Module Λ[G] P]
   [Module.Finite Λ[G] P] [Module.Projective Λ[G] P]
 
-/-- **The group-ring Hattori–Stallings trace** `Tr_Λ^G(u, P) ∈ Λ / [Λ, Λ]` of a `Λ[G]`-linear
-endomorphism `u` of a finite projective left `Λ[G]`-module `P` (Stacks Project, Section 64.15). -/
+/-- *The group-ring Hattori–Stallings trace*
+$`\operatorname{Tr}_{\Lambda}^G(u, P) \in \Lambda / [\Lambda, \Lambda]` of a $`\Lambda[G]`-linear
+endomorphism $`u` of a finite projective left $`\Lambda[G]`-module {lean}`P` (Stacks Project,
+Section 64.15). -/
 def hattoriStallingsGroupTrace : Module.End Λ[G] P →+ TauCeti.cyclicQuotient ℤ Λ :=
   (cyclicCoeffOne Λ G).toAddMonoidHom.comp (hattoriStallingsTrace Λ[G] P)
 
@@ -72,18 +81,19 @@ section TwoModules
 variable {Q : Type*} [AddCommGroup Q] [Module Λ[G] Q]
   [Module.Finite Λ[G] Q] [Module.Projective Λ[G] Q]
 
-/-- Cyclicity of `hattoriStallingsGroupTrace` across finite projective left `Λ[G]`-modules. -/
+/-- Cyclicity of {name}`hattoriStallingsGroupTrace` across finite projective left
+$`\Lambda[G]`-modules. -/
 theorem hattoriStallingsGroupTrace_comp_comm (u : P →ₗ[Λ[G]] Q) (v : Q →ₗ[Λ[G]] P) :
     hattoriStallingsGroupTrace Λ G P (v ∘ₗ u) = hattoriStallingsGroupTrace Λ G Q (u ∘ₗ v) := by
   rw [hattoriStallingsGroupTrace_apply, hattoriStallingsGroupTrace_apply,
     hattoriStallingsTrace_comp_comm]
 
-/-- Conjugation invariance of `hattoriStallingsGroupTrace`. -/
+/-- Conjugation invariance of {name}`hattoriStallingsGroupTrace`. -/
 @[simp] theorem hattoriStallingsGroupTrace_conj (u : Module.End Λ[G] P) (e : P ≃ₗ[Λ[G]] Q) :
     hattoriStallingsGroupTrace Λ G Q (e.conjRingEquiv u) = hattoriStallingsGroupTrace Λ G P u := by
   simp [hattoriStallingsGroupTrace_apply]
 
-/-- Additivity of `hattoriStallingsGroupTrace` on direct products. -/
+/-- Additivity of {name}`hattoriStallingsGroupTrace` on direct products. -/
 @[simp] theorem hattoriStallingsGroupTrace_prodMap (u : Module.End Λ[G] P) (v : Module.End Λ[G] Q) :
     hattoriStallingsGroupTrace Λ G (P × Q) (u.prodMap v) =
       hattoriStallingsGroupTrace Λ G P u + hattoriStallingsGroupTrace Λ G Q v := by
@@ -91,12 +101,12 @@ theorem hattoriStallingsGroupTrace_comp_comm (u : P →ₗ[Λ[G]] Q) (v : Q →�
 
 end TwoModules
 
-/-- On the zero module `hattoriStallingsGroupTrace` vanishes. -/
+/-- On the zero module {name}`hattoriStallingsGroupTrace` vanishes. -/
 @[simp] theorem hattoriStallingsGroupTrace_eq_zero_of_subsingleton [Subsingleton P]
     (u : Module.End Λ[G] P) : hattoriStallingsGroupTrace Λ G P u = 0 := by
   simp [hattoriStallingsGroupTrace_apply]
 
-/-- **Scalar extension along `φ : Λ →+* Λ'`.** -/
+/-- *Scalar extension along {lean}`φ : Λ →+* Λ'`.* -/
 @[simp] theorem hattoriStallingsGroupTrace_balancedExtension_mapRingHom {Λ' : Type*} [Ring Λ']
     (φ : Λ →+* Λ') (u : Module.End Λ[G] P) :
     hattoriStallingsGroupTrace Λ' G (TauCeti.BalancedExtension (mapRingHom G φ) P)
@@ -110,15 +120,18 @@ section RegularAndInduction
 
 variable {Λ G : Type*} [Ring Λ] [Group G]
 
-/-- On the regular left `Λ[G]`-module `Λ[G]`, `Tr_Λ^G(u) = [(u 1).coeff 1]`. -/
+/-- On the regular left $`\Lambda[G]`-module $`\Lambda[G]`, $`\operatorname{Tr}_{\Lambda}^G(u)`
+equals the class of {lean}`(u 1).coeff 1`. -/
 @[simp] theorem hattoriStallingsGroupTrace_regular (u : Module.End Λ[G] Λ[G]) :
     hattoriStallingsGroupTrace Λ G Λ[G] u = Submodule.Quotient.mk ((u 1).coeff 1) := by
   rw [hattoriStallingsGroupTrace_apply,
     hattoriStallingsTrace_eq_of_basis (Module.Basis.singleton Unit Λ[G]),
     Module.Basis.hattoriStallingsTrace_apply, Submodule.mkQ_apply, cyclicCoeffOne_mk]; simp
 
-/-- **Induction along an injective group homomorphism** (Stacks Project, Section 64.15,
-Lemma 64.15.3): `Tr_Λ^G(Λ[G] ⊗_{Λ[H]} u) = Tr_Λ^H(u)`. -/
+/-- *Induction along an injective group homomorphism* (Stacks Project, Section 64.15, Lemma
+64.15.3):
+$`\operatorname{Tr}_{\Lambda}^G(\Lambda[G] \otimes_{\Lambda[H]} u) = \operatorname{Tr}_{\Lambda}^H(u)`.
+-/
 @[simp] theorem hattoriStallingsGroupTrace_balancedExtension_mapDomainRingHom_of_injective
     {H Q : Type*} [Group H] [AddCommGroup Q] [Module Λ[H] Q]
     [Module.Finite Λ[H] Q] [Module.Projective Λ[H] Q]
@@ -134,7 +147,8 @@ end LinearMap
 
 namespace LinearEquiv
 
-/-- **Group-isomorphism transport of `hattoriStallingsGroupTrace`.** -/
+/-- *Group-isomorphism transport of
+{name (full := LinearMap.hattoriStallingsGroupTrace)}`hattoriStallingsGroupTrace`.* -/
 theorem hattoriStallingsGroupTrace_eq_of_mapDomainRingHom {Λ H G P P' : Type*} [Ring Λ] [Group H]
     [Group G] [AddCommGroup P] [Module Λ[H] P] [AddCommGroup P'] [Module Λ[G] P']
     [Module.Finite Λ[H] P] [Module.Projective Λ[H] P] [Module.Finite Λ[G] P']
@@ -165,8 +179,9 @@ private theorem pi_single_smul_eq {r : ℕ} (π : (Fin r → Λ[G]) →ₗ[Λ[G]
       (MonoidAlgebra.single g (1 : Λ) : Λ[G]) • π (Pi.single k 1) := by
   rw [← map_smul π, ← Pi.single_smul', smul_eq_mul, mul_one]
 
-/-- Evaluating `hattoriStallingsGroupTrace Λ H P u_H` on a `Λ[G]`-free retract `(π, i)` of `P` via
-the coset basis `basisCosets Λ H.subtype`. -/
+/-- Evaluating {lean}`hattoriStallingsGroupTrace Λ H P u_H` on a $`\Lambda[G]`-free retract
+$`(\pi, i)` of {lean}`P` via the coset basis
+{lean}`TauCeti.MonoidAlgebra.basisCosets Λ H.subtype`. -/
 theorem hattoriStallingsGroupTrace_eq_mkQ_sum_of_retract (H : Subgroup G)
     [Module Λ[H] P] [Module.Finite Λ[H] P] [Module.Projective Λ[H] P]
     (hP : ∀ (r : Λ[H]) (p : P), r • p = mapDomainRingHom Λ H.subtype r • p)
@@ -201,8 +216,9 @@ theorem hattoriStallingsGroupTrace_eq_mkQ_sum_of_retract (H : Subgroup G)
     simpa [π_H, bPi] using pi_single_smul_eq π k q.out⁻¹
   rw [comp_apply, comp_apply, hπ]; simp [bPi, i_H]
 
-/-- **Subgroup restriction of the group-ring Hattori–Stallings trace** (Stacks Project,
-Section 64.15, Lemma 64.15.2): `Tr_Λ^H(u, P) = H.index • Tr_Λ^G(u, P)`. -/
+/-- *Subgroup restriction of the group-ring Hattori–Stallings trace* (Stacks Project, Section 64.15,
+Lemma 64.15.2): $`\operatorname{Tr}_{\Lambda}^H(u, P)` equals {lean}`H.index` times
+$`\operatorname{Tr}_{\Lambda}^G(u, P)`. -/
 theorem hattoriStallingsGroupTrace_eq_index_nsmul (H : Subgroup G)
     [Module Λ[H] P] [Module.Finite Λ[G] P] [Module.Projective Λ[G] P]
     [Module.Finite Λ[H] P] [Module.Projective Λ[H] P]
@@ -231,9 +247,11 @@ theorem hattoriStallingsGroupTrace_eq_index_nsmul (H : Subgroup G)
     simp [hq]
   · have := H.subsingleton_of_infinite_quotient P hP; simp
 
-/-- **Trace of an automorphism-twisted endomorphism of a finite projective `Λ[G]`-module.** If
-`σ : G ≃* G`, `Z = σ.toMonoidHom.eqLocus (.id G)`, and `φ : P →ₗ[Λ] P` satisfies
-`φ (single g 1 • p) = single (σ g) 1 • φ p`, then `Tr_Λ(φ, P) = |Z| • Tr_Λ^Z(φ, P)`. -/
+/-- *Trace of an automorphism-twisted endomorphism of a finite projective $`\Lambda[G]`-module.* If
+{lean}`σ : G ≃* G`, {lean}`Z = σ.toMonoidHom.eqLocus (.id G)`, and {lean}`φ : P →ₗ[Λ] P` satisfies
+$`\varphi(\operatorname{single}(g, 1) \cdot p) = \operatorname{single}(\sigma(g), 1) \cdot \varphi(p)`,
+then
+$`\operatorname{Tr}_{\Lambda}(\varphi, P) = |Z| \cdot \operatorname{Tr}_{\Lambda}^Z(\varphi, P)`. -/
 theorem hattoriStallingsTrace_eq_card_nsmul_hattoriStallingsGroupTrace_of_eqLocus
     {σ : G ≃* G} {Z : Subgroup G} (hZ : Z = σ.toMonoidHom.eqLocus (.id G)) [Module Λ P]
     [IsScalarTower Λ Λ[G] P] [Module.Finite Λ[G] P] [Module.Projective Λ[G] P]
@@ -283,8 +301,9 @@ theorem hattoriStallingsTrace_eq_card_nsmul_hattoriStallingsGroupTrace_of_eqLocu
       (by rw [hcard]; rfl)
   · have := TauCeti.MonoidAlgebra.subsingleton_of_infinite_group Λ G P; simp
 
-/-- **Forgetting a group action multiplies the group-ring trace by `|G|`** (Stacks Project,
-Lemma 64.15.2 for the trivial subgroup): `Tr_Λ(u, P) = Nat.card G • Tr_Λ^G(u, P)`. -/
+/-- *Forgetting a group action multiplies the group-ring trace by $`|G|`* (Stacks Project, Lemma
+64.15.2 for the trivial subgroup): $`\operatorname{Tr}_{\Lambda}(u, P)` equals {lean}`Nat.card G`
+times $`\operatorname{Tr}_{\Lambda}^G(u, P)`. -/
 theorem hattoriStallingsTrace_restrictScalars_eq_card_nsmul_hattoriStallingsGroupTrace
     [Module Λ P] [IsScalarTower Λ Λ[G] P] [Module.Finite Λ[G] P] [Module.Projective Λ[G] P]
     [Module.Finite Λ P] [Module.Projective Λ P] (u : Module.End Λ[G] P) :
@@ -309,7 +328,8 @@ variable (A G P : Type*) [CommRing A] [Group G] [AddCommGroup P] [Module A P] [M
   [IsScalarTower A A[G] P] [SMulCommClass A[G] A P]
   [Module.Finite A[G] P] [Module.Projective A[G] P]
 
-/-- **The scalar-valued group-ring trace over a commutative ring** `Tr_A^G(u, P) ∈ A`. -/
+/-- *The scalar-valued group-ring trace over a commutative ring*
+$`\operatorname{Tr}_A^G(u, P) \in A`. -/
 def projectiveGroupTrace : Module.End A[G] P →ₗ[A] A where
   toFun u := TauCeti.cyclicQuotientEquivOfComm ℤ A (hattoriStallingsGroupTrace A G P u)
   map_add' _ _ := by simp only [map_add]
@@ -341,17 +361,17 @@ variable {Q : Type*} [AddCommGroup Q] [Module A Q] [Module A[G] Q]
   [IsScalarTower A A[G] Q] [SMulCommClass A[G] A Q]
   [Module.Finite A[G] Q] [Module.Projective A[G] Q]
 
-/-- Cyclicity of `projectiveGroupTrace` across finite projective left `A[G]`-modules. -/
+/-- Cyclicity of {name}`projectiveGroupTrace` across finite projective left $`A[G]`-modules. -/
 theorem projectiveGroupTrace_comp_comm (u : P →ₗ[A[G]] Q) (v : Q →ₗ[A[G]] P) :
     projectiveGroupTrace A G P (v ∘ₗ u) = projectiveGroupTrace A G Q (u ∘ₗ v) := by
   rw [projectiveGroupTrace_apply, projectiveGroupTrace_apply, hattoriStallingsGroupTrace_comp_comm]
 
-/-- Conjugation invariance of `projectiveGroupTrace`. -/
+/-- Conjugation invariance of {name}`projectiveGroupTrace`. -/
 @[simp] theorem projectiveGroupTrace_conj (u : Module.End A[G] P) (e : P ≃ₗ[A[G]] Q) :
     projectiveGroupTrace A G Q (e.conjRingEquiv u) = projectiveGroupTrace A G P u := by
   simp [projectiveGroupTrace_apply]
 
-/-- Additivity of `projectiveGroupTrace` on direct products. -/
+/-- Additivity of {name}`projectiveGroupTrace` on direct products. -/
 @[simp] theorem projectiveGroupTrace_prodMap (u : Module.End A[G] P) (v : Module.End A[G] Q) :
     projectiveGroupTrace A G (P × Q) (u.prodMap v) =
       projectiveGroupTrace A G P u + projectiveGroupTrace A G Q v := by
@@ -359,19 +379,20 @@ theorem projectiveGroupTrace_comp_comm (u : P →ₗ[A[G]] Q) (v : Q →ₗ[A[G]
 
 end TwoModules
 
-/-- On the zero module `projectiveGroupTrace` vanishes. -/
+/-- On the zero module {name}`projectiveGroupTrace` vanishes. -/
 @[simp] theorem projectiveGroupTrace_eq_zero_of_subsingleton [Subsingleton P]
     (u : Module.End A[G] P) : projectiveGroupTrace A G P u = 0 := by
   simp [projectiveGroupTrace_apply]
 
-/-- On the regular left `A[G]`-module `A[G]`, `Tr_A^G(u) = (u 1).coeff 1`. -/
+/-- On the regular left $`A[G]`-module $`A[G]`, $`\operatorname{Tr}_A^G(u)` equals
+{lean}`(u 1).coeff 1`. -/
 @[simp] theorem projectiveGroupTrace_regular (u : Module.End A[G] A[G]) :
     projectiveGroupTrace A G A[G] u = (u 1).coeff 1 := by simp [projectiveGroupTrace_apply]
 
 section
 attribute [local instance low] TauCeti.BalancedExtension.moduleBase
 
-/-- Scalar extension of `projectiveGroupTrace` along `φ : A →+* B`. -/
+/-- Scalar extension of {name}`projectiveGroupTrace` along {lean}`φ : A →+* B`. -/
 @[simp] theorem projectiveGroupTrace_balancedExtension_mapRingHom {B : Type*} [CommRing B]
     (φ : A →+* B) (u : Module.End A[G] P) :
     projectiveGroupTrace B G (TauCeti.BalancedExtension (mapRingHom G φ) P)
@@ -379,7 +400,7 @@ attribute [local instance low] TauCeti.BalancedExtension.moduleBase
       φ (projectiveGroupTrace A G P u) := by
   simp [projectiveGroupTrace_apply]
 
-/-- Induction along an injective group homomorphism preserves `projectiveGroupTrace`. -/
+/-- Induction along an injective group homomorphism preserves {name}`projectiveGroupTrace`. -/
 @[simp] theorem projectiveGroupTrace_balancedExtension_mapDomainRingHom_of_injective
     {H Q : Type*} [Group H] [AddCommGroup Q] [Module A Q] [Module A[H] Q]
     [IsScalarTower A A[H] Q] [SMulCommClass A[H] A Q]
@@ -391,7 +412,7 @@ attribute [local instance low] TauCeti.BalancedExtension.moduleBase
 
 end
 
-/-- Subgroup restriction multiplies `projectiveGroupTrace` by `[G : H]`. -/
+/-- Subgroup restriction multiplies {name}`projectiveGroupTrace` by $`[G : H]`. -/
 theorem projectiveGroupTrace_eq_index_mul (H : Subgroup G)
     [Module A[H] P] [IsScalarTower A A[H] P] [SMulCommClass A[H] A P]
     [Module.Finite A[H] P] [Module.Projective A[H] P]
@@ -402,7 +423,8 @@ theorem projectiveGroupTrace_eq_index_mul (H : Subgroup G)
     congrArg (TauCeti.cyclicQuotientEquivOfComm ℤ A).toAddMonoidHom
       (hattoriStallingsGroupTrace_eq_index_nsmul H hP u u_H hu)
 
-/-- Over a commutative ring `A`, `Tr_A(u, P) = |G| * Tr_A^G(u, P)`. -/
+/-- Over a commutative ring {lean}`A`,
+$`\operatorname{Tr}_A(u, P) = |G| \cdot \operatorname{Tr}_A^G(u, P)`. -/
 theorem projectiveTrace_restrictScalars_eq_card_mul_projectiveGroupTrace
     [Module.Finite A P] [Module.Projective A P]
     (u : Module.End A[G] P) :

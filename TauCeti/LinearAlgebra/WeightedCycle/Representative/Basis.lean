@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.WeightedCycle.Basis
 public import TauCeti.LinearAlgebra.WeightedCycle.Representative.Basic
 
+set_option doc.verso true
+
 /-!
 # Changing the representative in a basis cycle
 

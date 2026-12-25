@@ -11,18 +11,21 @@ public import TauCeti.LinearAlgebra.Unimodular
 import Mathlib.Algebra.Module.Projective
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Surjective lifts of cyclic quotients
 
-Let `M` be a free module of rank at least two over a Bézout domain `R`. Given a surjection
-`π : R →ₗ[R] N`, every surjection `M →ₗ[R] N` lifts along `π` to a surjection `M →ₗ[R] R`.
-In particular every surjective map from an integral lattice of rank at least two to `ℤ/nℤ` is
-the reduction of a primitive integral covector.
+Let $`M` be a free module of rank at least two over a Bézout domain $`R`. Given a surjection
+$`\pi \colon R \to N` of $`R`-modules, every surjection $`M \to N` of $`R`-modules lifts along
+$`\pi` to a surjection $`M \to R` of $`R`-modules. In particular every surjective map from an
+integral lattice of rank at least two to $`\mathbb{Z}/n\mathbb{Z}` is the reduction of a primitive
+integral covector.
 
 Start with an arbitrary lift. Its kernel contains a unimodular vector by a Bézout identity
-on two basis coordinates. Choose a preimage of `π 1` and adjust it along this kernel vector
+on two basis coordinates. Choose a preimage of $`\pi 1` and adjust it along this kernel vector
 so a second functional takes value one there. Adding a multiple of the second functional
-then corrects the value of the lift to one without changing its composite with `π`.
+then corrects the value of the lift to one without changing its composite with $`\pi`.
 
 The rank bound is sharp. Multiplication by two modulo five on the integers is surjective,
 but its integral lifts are multiplications by integers congruent to two, none of them units.

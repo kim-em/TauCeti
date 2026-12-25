@@ -12,56 +12,65 @@ public import TauCeti.Analysis.Normed.Operator.Rotation.Loop
 public import TauCeti.LinearAlgebra.TotallyReal.Graph
 public import TauCeti.LinearAlgebra.TotallyReal.Maslov.Map
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Maslov index of loops of linear symplectic maps through their graphs
 
-Let `E` be a complex inner product space, with its standard symplectic form `ω(x, y) = Im ⟪x, y⟫`.
-A real-linear map `Ψ : E → E` preserving `ω` is a linear symplectic map. Its graph is a Lagrangian
-subspace of `(E × E, -ω ⊕ ω)`, which is totally real for the complex structure `(-i) ⊕ i`. To read
-it as a maximal totally real subspace of a complex space we use a **conjugation** `K` of `E`, a
-real-linear automorphism anticommuting with `i`, such as coordinatewise conjugation on `ℂⁿ`: the
-map `(u, w) ↦ (K u, w)` is complex linear from `(E, -i) × (E, i)` to `E × E`, and carries the
-graph of `Ψ` to
+Let $`E` be a complex inner product space, with its standard symplectic form
+$`\omega(x, y) = \operatorname{Im} \langle x, y \rangle`. A real-linear map $`\Psi : E \to E`
+preserving $`\omega` is a linear symplectic map. Its graph is a Lagrangian subspace of
+$`(E \times E, -\omega \oplus \omega)`, which is totally real for the complex structure
+$`(-i) \oplus i`. To read it as a maximal totally real subspace of a complex space we use a
+*conjugation* $`K` of $`E`, a real-linear automorphism anticommuting with $`i`, such as
+coordinatewise conjugation on $`\mathbb{C}^n`: the map $`(u, w) \mapsto (K u, w)` is complex linear
+from $`(E, -i) \times (E, i)` to $`E \times E`, and carries the graph of $`\Psi` to
 
-`conjGraph K Ψ = {(K z, Ψ z) | z ∈ E}` (`TauCeti.conjGraph`).
+$`\operatorname{conjGraph}(K, \Psi) = \{(K z, \Psi(z)) \mid z \in E\}` ({name}`TauCeti.conjGraph`).
 
-Write `P = Ψ.complexLinearPart` for the complex-linear part of `Ψ`. The symplectic condition makes
-`P` invertible (`ContinuousLinearMap.complexLinearPartEquiv`). The complex-linear automorphism
-`(u, w) ↦ (u, Q u + P w)` of `E × E`, with `Q = (Ψ ∘ K⁻¹).complexLinearPart`, carries the
-conjugate graph of the identity onto the conjugate graph of `Ψ` (`TauCeti.conjGraph_eq_map`). The
-conjugate graph of the identity is maximal totally real, so a continuous loop `Ψ` of linear
-symplectic maps gives a loop of maximal totally real subspaces `t ↦ conjGraph K (Ψ t)`
-(`TauCeti.symplecticGraphLoop`), with frames given by these automorphisms. Its Maslov index is the
-Maslov index of the symplectic loop, normalized as by Robbin and Salamon through the graph.
+Write $`P` ({name}`ContinuousLinearMap.complexLinearPart` of $`\Psi`) for the complex-linear part of
+$`\Psi`. The symplectic condition makes $`P` invertible
+({name}`ContinuousLinearMap.complexLinearPartEquiv`). The complex-linear automorphism
+$`(u, w) \mapsto (u, Q u + P w)` of $`E \times E`, with $`Q`
+({name}`ContinuousLinearMap.complexLinearPart` of $`\Psi \circ K^{-1}`), carries the conjugate graph
+of the identity onto the conjugate graph of $`\Psi` ({name}`TauCeti.conjGraph_eq_map`). The
+conjugate graph of the identity is maximal totally real, so a continuous loop $`\Psi` of linear
+symplectic maps gives a loop of maximal totally real subspaces
+$`t \mapsto \operatorname{conjGraph}(K, \Psi(t))` ({forward}`TauCeti.symplecticGraphLoop`), with
+frames given by these automorphisms. Its Maslov index is the Maslov index of the symplectic loop,
+normalized as by Robbin and Salamon through the graph.
 
-The main theorem computes it: if `det (P t) = |det (P t)| δ t` for a loop `δ` in the circle, then
+The main theorem computes it: if $`\det (P t) = |\det (P t)| \delta t` for a loop $`\delta` in the
+circle, then
 
-`μ(t ↦ conjGraph K (Ψ t)) = 2 deg δ`
+$`\mu(t \mapsto \operatorname{conjGraph}(K, \Psi(t))) = 2 \deg \delta`
 
-(`TauCeti.maslovIndex_symplecticGraphLoop`). The proof deforms the frame
-`(u, w) ↦ (u, s Q u + P w)` to `s = 0`, where the loop is the conjugate graph of the identity moved
-by the automorphisms `id × P t`. Consequences:
+({forward}`TauCeti.maslovIndex_symplecticGraphLoop`). The proof deforms the frame
+$`(u, w) \mapsto (u, s Q u + P w)` to $`s = 0`, where the loop is the conjugate graph of the
+identity moved by the automorphisms $`id \times P t`. Consequences:
 
 * the index does not depend on the conjugation
-  (`TauCeti.maslovIndex_symplecticGraphLoop_congr_conj`);
-* composing with a loop `U` of complex-linear maps on either side adds `2 deg (det U)`
-  (`TauCeti.maslovIndex_symplecticGraphLoop_comp_left`,
-  `TauCeti.maslovIndex_symplecticGraphLoop_comp_right`), which is how the index changes with a
-  unitary trivialization;
-* the full rotation `t ↦ e^{2πit}` of an `n`-dimensional space (`TauCeti.rotationLoop`) has
-  index `2n` (`TauCeti.maslovIndex_symplecticGraphLoop_rotationLoop`);
+  ({forward}`TauCeti.maslovIndex_symplecticGraphLoop_congr_conj`);
+* composing with a loop $`U` of complex-linear maps on either side adds $`2 \deg(\det U)`
+  ({forward}`TauCeti.maslovIndex_symplecticGraphLoop_comp_left`,
+  {forward}`TauCeti.maslovIndex_symplecticGraphLoop_comp_right`), which is how the index changes
+  with a unitary trivialization;
+* the full rotation $`t \mapsto e^{2\pi i t}` of an $`n`-dimensional space
+  ({name}`TauCeti.rotationLoop`) has index $`2n`
+  ({forward}`TauCeti.maslovIndex_symplecticGraphLoop_rotationLoop`);
 * homotopic loops of linear symplectic maps have the same index
-  (`TauCeti.maslovIndex_symplecticGraphLoop_eq_of_homotopy`).
+  ({forward}`TauCeti.maslovIndex_symplecticGraphLoop_eq_of_homotopy`).
 
-A loop `δ` as in the main theorem always exists
-(`TauCeti.exists_path_det_complexLinearPart`).
+A loop $`\delta` as in the main theorem always exists
+({forward}`TauCeti.exists_path_det_complexLinearPart`).
 
 ## References
 
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827–844,
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827–844,
   Section 4 (the Maslov index of symplectic paths through their graphs).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University
   Press, 2017, Section 2.3 (the Maslov index of loops of symplectic matrices).
 -/
 
@@ -113,7 +122,7 @@ private theorem continuous_graphFrame {X : Type*} [TopologicalSpace X] {Ψ : X �
       ((hc.smul (ContinuousLinearMap.continuous_complexLinearPart.comp
         (hΨ.clm_comp continuous_const))).clm_comp continuous_const)))
 
-/-- The frame with `c = 1` carries the conjugate graph of the identity onto that of `Ψ x`. -/
+/-- The frame with $`c = 1` carries the conjugate graph of the identity onto that of {lean}`Ψ x`. -/
 private theorem map_graphFrame_one (hK : ∀ z, K (Complex.I • z) = -(Complex.I • K z))
     {X : Type*} (Ψ : X → E →L[ℝ] E)
     (hsymp : ∀ x u v, (⟪Ψ x u, Ψ x v⟫_ℂ).im = (⟪u, v⟫_ℂ).im) (x : X) :
@@ -130,9 +139,10 @@ private theorem graphFrame_zero_eq_one {Ψ : I → E →L[ℝ] E}
     graphFrame K Ψ hsymp c 0 = graphFrame K Ψ hsymp c 1 := by
   ext p <;> simp [graphFrame_apply, hΨ01]
 
-/-- The **graph loop** of a continuous loop `Ψ` of real-linear maps preserving the symplectic form
-`Im ⟪·, ·⟫`: the loop `t ↦ conjGraph K (Ψ t) = {(K z, Ψ t z)}` of maximal totally real subspaces of
-`E × E`, for a conjugation `K`. Its Maslov index is the Maslov index of the symplectic loop. -/
+/-- The *graph loop* of a continuous loop {lean}`Ψ` of real-linear maps preserving the symplectic
+form $`\operatorname{Im} \langle \cdot, \cdot \rangle`: the loop {lean}`fun t => conjGraph K (Ψ t)`,
+that is $`t \mapsto \{(K z, \Psi(t)(z))\}` of maximal totally real subspaces of $`E \times E`, for a
+conjugation {lean}`K`. Its Maslov index is the Maslov index of the symplectic loop. -/
 def symplecticGraphLoop (K : E ≃L[ℝ] E) (hK : ∀ z, K (Complex.I • z) = -(Complex.I • K z))
     (Ψ : I → E →L[ℝ] E) (hΨ : Continuous Ψ)
     (hsymp : ∀ t x y, (⟪Ψ t x, Ψ t y⟫_ℂ).im = (⟪x, y⟫_ℂ).im) (hΨ01 : Ψ 0 = Ψ 1) :
@@ -150,9 +160,9 @@ theorem symplecticGraphLoop_apply (hK : ∀ z, K (Complex.I • z) = -(Complex.I
     symplecticGraphLoop K hK Ψ hΨ hsymp hΨ01 t = conjGraph K (Ψ t) :=
   (rfl)
 
-/-- **The Maslov index of a loop of linear symplectic maps.** If the determinants of the
-complex-linear parts are `det (P t) = |det (P t)| δ t` for a loop `δ` in the circle, the graph loop
-has Maslov index `2 deg δ`. -/
+/-- *The Maslov index of a loop of linear symplectic maps.* If the determinants of the
+complex-linear parts are $`\det (P t) = |\det (P t)| \delta t` for a loop {lean}`δ` in the circle,
+the graph loop has Maslov index $`2 \deg \delta`. -/
 theorem maslovIndex_symplecticGraphLoop (hK : ∀ z, K (Complex.I • z) = -(Complex.I • K z))
     (Ψ : I → E →L[ℝ] E) (hΨ : Continuous Ψ)
     (hsymp : ∀ t x y, (⟪Ψ t x, Ψ t y⟫_ℂ).im = (⟪x, y⟫_ℂ).im) (hΨ01 : Ψ 0 = Ψ 1)
@@ -190,9 +200,9 @@ theorem maslovIndex_symplecticGraphLoop (hK : ∀ z, K (Complex.I • z) = -(Com
   · rw [graphFrame_zero_eq_one hsymp hΨ01]
 
 omit [FiniteDimensional ℂ E] in
-/-- The complex-linear parts of a loop of linear symplectic maps have a loop `δ` of normalized
-determinants, `det (P t) = |det (P t)| δ t`, as asked for by
-`TauCeti.maslovIndex_symplecticGraphLoop`. -/
+/-- The complex-linear parts of a loop of linear symplectic maps have a loop $`\delta` of normalized
+determinants, $`\det (P t) = |\det (P t)| \delta t`, as asked for by
+{name}`TauCeti.maslovIndex_symplecticGraphLoop`. -/
 theorem exists_path_det_complexLinearPart {Ψ : I → E →L[ℝ] E} (hΨ : Continuous Ψ)
     (hsymp : ∀ t x y, (⟪Ψ t x, Ψ t y⟫_ℂ).im = (⟪x, y⟫_ℂ).im) (hΨ01 : Ψ 0 = Ψ 1) :
     ∃ (x : Circle) (δ : Path x x), ∀ t,
@@ -201,7 +211,7 @@ theorem exists_path_det_complexLinearPart {Ψ : I → E →L[ℝ] E} (hΨ : Cont
   exists_path_det_eq_norm_mul (ContinuousLinearMap.continuous_complexLinearPart.comp hΨ)
     (by rw [hΨ01]) fun t => ContinuousLinearMap.det_complexLinearPart_ne_zero (hsymp t)
 
-/-- **The Maslov index of the graph loop does not depend on the conjugation.** -/
+/-- *The Maslov index of the graph loop does not depend on the conjugation.* -/
 theorem maslovIndex_symplecticGraphLoop_congr_conj
     (hK : ∀ z, K (Complex.I • z) = -(Complex.I • K z)) {K' : E ≃L[ℝ] E}
     (hK' : ∀ z, K' (Complex.I • z) = -(Complex.I • K' z)) (Ψ : I → E →L[ℝ] E) (hΨ : Continuous Ψ)
@@ -212,9 +222,9 @@ theorem maslovIndex_symplecticGraphLoop_congr_conj
   rw [maslovIndex_symplecticGraphLoop hK Ψ hΨ hsymp hΨ01 δ hδ,
     maslovIndex_symplecticGraphLoop hK' Ψ hΨ hsymp hΨ01 δ hδ]
 
-/-- **Composing on the left with a loop of complex-linear maps.** If `U t ∘ Ψ t` is again a loop
-of linear symplectic maps and `det (U t) = |det (U t)| δ t`, the Maslov index of the graph loop
-increases by `2 deg δ`. -/
+/-- *Composing on the left with a loop of complex-linear maps.* If $`U t \circ \Psi t` is again a
+loop of linear symplectic maps and $`\det (U t) = |\det (U t)| \delta t`, the Maslov index of the
+graph loop increases by $`2 \deg \delta`. -/
 theorem maslovIndex_symplecticGraphLoop_comp_left
     (hK : ∀ z, K (Complex.I • z) = -(Complex.I • K z)) (Ψ : I → E →L[ℝ] E) (hΨ : Continuous Ψ)
     (hsymp : ∀ t x y, (⟪Ψ t x, Ψ t y⟫_ℂ).im = (⟪x, y⟫_ℂ).im) (hΨ01 : Ψ 0 = Ψ 1)
@@ -239,9 +249,9 @@ theorem maslovIndex_symplecticGraphLoop_comp_left
     nth_rw 1 [hδ t, hε t]
     ring
 
-/-- **Composing on the right with a loop of complex-linear maps.** If `Ψ t ∘ U t` is again a loop
-of linear symplectic maps and `det (U t) = |det (U t)| δ t`, the Maslov index of the graph loop
-increases by `2 deg δ`. -/
+/-- *Composing on the right with a loop of complex-linear maps.* If $`\Psi t \circ U t` is again a
+loop of linear symplectic maps and $`\det (U t) = |\det (U t)| \delta t`, the Maslov index of the
+graph loop increases by $`2 \deg \delta`. -/
 theorem maslovIndex_symplecticGraphLoop_comp_right
     (hK : ∀ z, K (Complex.I • z) = -(Complex.I • K z)) (Ψ : I → E →L[ℝ] E) (hΨ : Continuous Ψ)
     (hsymp : ∀ t x y, (⟪Ψ t x, Ψ t y⟫_ℂ).im = (⟪x, y⟫_ℂ).im) (hΨ01 : Ψ 0 = Ψ 1)
@@ -266,8 +276,8 @@ theorem maslovIndex_symplecticGraphLoop_comp_right
     nth_rw 1 [hε t, hδ t]
     ring
 
-/-- **Normalization.** The full rotation `t ↦ e^{2πit}` of a complex inner product space of
-dimension `n` has graph loop of Maslov index `2n`. -/
+/-- *Normalization.* The full rotation $`t \mapsto e^{2\pi i t}` of a complex inner product space of
+dimension $`n` has graph loop of Maslov index $`2n`. -/
 theorem maslovIndex_symplecticGraphLoop_rotationLoop
     (hK : ∀ z, K (Complex.I • z) = -(Complex.I • K z)) :
     (symplecticGraphLoop K hK (rotationLoop E) (continuous_rotationLoop E)
@@ -297,7 +307,7 @@ theorem maslovIndex_symplecticGraphLoop_rotationLoop
   rw [hdet, Complex.norm_exp_ofReal_mul_I, Complex.ofReal_one, one_mul]
   exact (Circle.coe_exp _).symm
 
-/-- **Homotopy invariance.** Homotopic loops of linear symplectic maps, through closed loops of
+/-- *Homotopy invariance.* Homotopic loops of linear symplectic maps, through closed loops of
 linear symplectic maps, have graph loops of the same Maslov index. -/
 theorem maslovIndex_symplecticGraphLoop_eq_of_homotopy
     (hK : ∀ z, K (Complex.I • z) = -(Complex.I • K z)) (Ψ : I × I → E →L[ℝ] E)

@@ -6,36 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Logic.Relation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relational powers and Geach convergence of Kripke frames
 
-A Kripke frame is a type `W` of worlds with an accessibility relation `R : W → W → Prop`. The
-Geach formula `◇ʰ□ⁱp → □ʲ◇ᵏp` is valid on a frame exactly when the frame is
-`(h, i, j, k)`-convergent: whenever `y` is reached from `x` in `h` steps and `z` in `j` steps,
-some world is reached from `y` in `i` steps and from `z` in `k` steps. This file develops the
-frame side of that correspondence, which mentions no formula.
+A Kripke frame is a type $`W` of worlds with an accessibility relation
+{forward_lean}`(R : W → W → Prop)`. The Geach formula $`\Diamond^h \Box^i p \to \Box^j \Diamond^k p`
+is valid on a frame exactly when the frame is $`(h, i, j, k)`-convergent: whenever $`y` is reached
+from $`x` in $`h` steps and $`z` in $`j` steps, some world is reached from $`y` in $`i` steps and
+from $`z` in $`k` steps. This file develops the frame side of that correspondence, which mentions no
+formula.
 
-Paths of a fixed length are measured by the relational power `Relation.relPow R n`.
+Paths of a fixed length are measured by the relational power {forward_lean}`Relation.relPow R n`.
 
-* `TauCeti.Modal.Convergent h i j k R` is `(h, i, j, k)`-convergence.
-* `TauCeti.Modal.convergent_iff_comp_le` restates it as an inclusion of relations: the converse of
-  `relPow R h` composed with `relPow R j` is contained in `relPow R i` composed with the converse
-  of `relPow R k`.
-* The parameters `(0, 1, 0, 0)`, `(0, 1, 2, 0)`, `(0, 0, 1, 1)`, `(1, 0, 1, 1)` and `(0, 1, 0, 1)`
-  of the schemas T, 4, B, 5 and D give reflexivity, transitivity, symmetry, the euclidean
-  property and seriality (`convergent_iff_refl`, `convergent_iff_trans`, `convergent_iff_symm`,
-  `convergent_iff_euclidean` and `convergent_iff_serial`).
-* `TauCeti.Modal.equivalence_iff_convergent`: the equivalence relations are exactly the frames
-  convergent for the parameters of T and 5, through the characterisation of equivalence relations
-  as the reflexive euclidean relations, `Relation.equivalence_iff_refl_and_euclidean`.
+* {forward_lean}`TauCeti.Modal.Convergent h i j k R` is $`(h, i, j, k)`-convergence.
+* {forward}`TauCeti.Modal.convergent_iff_comp_le` restates it as an inclusion of relations: the
+  converse of $`\operatorname{relPow}(R, h)` composed with $`\operatorname{relPow}(R, j)` is
+  contained in $`\operatorname{relPow}(R, i)` composed with the converse of
+  $`\operatorname{relPow}(R, k)`.
+* The parameters $`(0, 1, 0, 0)`, $`(0, 1, 2, 0)`, $`(0, 0, 1, 1)`, $`(1, 0, 1, 1)` and
+  $`(0, 1, 0, 1)` of the schemas T, 4, B, 5 and D give reflexivity, transitivity, symmetry, the
+  euclidean property and seriality
+  ({forward (full := TauCeti.Modal.convergent_iff_refl)}`convergent_iff_refl`,
+  {forward (full := TauCeti.Modal.convergent_iff_trans)}`convergent_iff_trans`,
+  {forward (full := TauCeti.Modal.convergent_iff_symm)}`convergent_iff_symm`,
+  {forward (full := TauCeti.Modal.convergent_iff_euclidean)}`convergent_iff_euclidean` and
+  {forward (full := TauCeti.Modal.convergent_iff_serial)}`convergent_iff_serial`).
+* {forward}`TauCeti.Modal.equivalence_iff_convergent`: the equivalence relations are exactly the
+  frames convergent for the parameters of T and 5, through the characterisation of equivalence
+  relations as the reflexive euclidean relations,
+  {name}`Relation.equivalence_iff_refl_and_euclidean`.
 
 ## References
 
-* James Garson, *Modal Logic*, Stanford Encyclopedia of Philosophy, revision of 23 January 2023,
+* James Garson, _Modal Logic_, Stanford Encyclopedia of Philosophy, revision of 23 January 2023,
   §9 (hijk-convergence), reporting the correspondence of Lemmon and Scott.
-* E. J. Lemmon and D. Scott, *An Introduction to Modal Logic*, Blackwell, 1977.
-* Richard Zach, *Boxes and Diamonds*, Fall 2025, Theorems 2.1 and 2.6 and Corollary 2.8,
+* E. J. Lemmon and D. Scott, _An Introduction to Modal Logic_, Blackwell, 1977.
+* Richard Zach, _Boxes and Diamonds_, Fall 2025, Theorems 2.1 and 2.6 and Corollary 2.8,
   pp. 22–28, for the special frame conditions, and Proposition 2.12, p. 31, for reflexive
   euclidean relations.
 -/
@@ -48,52 +58,58 @@ namespace TauCeti.Modal
 
 variable {W : Type*} {R : W → W → Prop}
 
-/-- `(h, i, j, k)`-convergence of a frame: if `y` is reached from `x` in `h` steps and `z` is
-reached from `x` in `j` steps, then some `u` is reached from `y` in `i` steps and from `z` in
-`k` steps. It is the frame condition of the Geach schema `◇ʰ□ⁱφ → □ʲ◇ᵏφ`. -/
+/-- $`(h, i, j, k)`-convergence of a frame: if $`y` is reached from $`x` in {lean}`h` steps and $`z`
+is reached from $`x` in {lean}`j` steps, then some $`u` is reached from $`y` in {lean}`i` steps and
+from $`z` in {lean}`k` steps. It is the frame condition of the Geach schema
+$`\Diamond^h \Box^i \varphi \to \Box^j \Diamond^k \varphi`. -/
 def Convergent (h i j k : ℕ) (R : W → W → Prop) : Prop :=
   ∀ x y z, relPow R h x y → relPow R j x z → ∃ u, relPow R i y u ∧ relPow R k z u
 
-/-- Unfolds `(h, i, j, k)`-convergence to its defining statement about paths. -/
+/-- Unfolds $`(h, i, j, k)`-convergence to its defining statement about paths. -/
 theorem convergent_iff {h i j k : ℕ} :
     Convergent h i j k R ↔
       ∀ x y z, relPow R h x y → relPow R j x z → ∃ u, relPow R i y u ∧ relPow R k z u :=
   Iff.rfl
 
-/-- `(h, i, j, k)`-convergence as an inclusion of relations: the converse of `relPow R h`
-followed by `relPow R j` is contained in `relPow R i` followed by the converse of `relPow R k`. -/
+/-- $`(h, i, j, k)`-convergence as an inclusion of relations: the converse of {lean}`relPow R h`
+followed by {lean}`relPow R j` is contained in {lean}`relPow R i` followed by the converse of
+{lean}`relPow R k`. -/
 theorem convergent_iff_comp_le {h i j k : ℕ} :
     Convergent h i j k R ↔
       Comp (flip (relPow R h)) (relPow R j) ≤ Comp (relPow R i) (flip (relPow R k)) :=
   ⟨fun hR y z ⟨x, hy, hz⟩ => hR x y z hy hz, fun hR x y z hy hz => hR y z ⟨x, hy, hz⟩⟩
 
-/-- The parameters `(0, 1, 0, 0)` of the schema T, `□φ → φ`, give reflexivity. -/
+/-- The parameters $`(0, 1, 0, 0)` of the schema T, $`\Box \varphi \to \varphi`, give reflexivity.
+-/
 @[simp] theorem convergent_iff_refl : Convergent 0 1 0 0 R ↔ ∀ x, R x x := by
   simp [convergent_iff_comp_le, Pi.le_def, Comp, flip]
 
-/-- The parameters `(0, 1, 2, 0)` of the schema 4, `□φ → □□φ`, give transitivity. -/
+/-- The parameters $`(0, 1, 2, 0)` of the schema 4, $`\Box \varphi \to \Box \Box \varphi`, give
+transitivity. -/
 @[simp] theorem convergent_iff_trans :
     Convergent 0 1 2 0 R ↔ ∀ x y z, R x y → R y z → R x z := by
   simp [convergent_iff_comp_le, Pi.le_def, Comp, flip, relPow_succ]
   grind
 
-/-- The parameters `(0, 0, 1, 1)` of the schema B, `φ → □◇φ`, give symmetry. -/
+/-- The parameters $`(0, 0, 1, 1)` of the schema B, $`\varphi \to \Box \Diamond \varphi`, give
+symmetry. -/
 @[simp] theorem convergent_iff_symm : Convergent 0 0 1 1 R ↔ ∀ x y, R x y → R y x := by
   simp [convergent_iff_comp_le, Pi.le_def, Comp, flip]
 
-/-- The parameters `(1, 0, 1, 1)` of the schema 5, `◇φ → □◇φ`, give the euclidean property. -/
+/-- The parameters $`(1, 0, 1, 1)` of the schema 5, $`\Diamond \varphi \to \Box \Diamond \varphi`,
+give the euclidean property. -/
 @[simp] theorem convergent_iff_euclidean :
     Convergent 1 0 1 1 R ↔ ∀ x y z, R x y → R x z → R y z := by
   simp [convergent_iff_comp_le, Pi.le_def, Comp, flip]
   grind
 
-/-- The parameters `(0, 1, 0, 1)` of the schema D, `□φ → ◇φ`, say that every world has a
-successor. -/
+/-- The parameters $`(0, 1, 0, 1)` of the schema D, $`\Box \varphi \to \Diamond \varphi`, say that
+every world has a successor. -/
 @[simp] theorem convergent_iff_serial : Convergent 0 1 0 1 R ↔ ∀ x, ∃ y, R x y := by
   simp [convergent_iff_comp_le, Pi.le_def, Comp, flip]
 
-/-- The equivalence relations are exactly the frames convergent for the parameters `(0, 1, 0, 0)`
-of T and `(1, 0, 1, 1)` of 5. -/
+/-- The equivalence relations are exactly the frames convergent for the parameters $`(0, 1, 0, 0)`
+of T and $`(1, 0, 1, 1)` of 5. -/
 theorem equivalence_iff_convergent :
     Equivalence R ↔ Convergent 0 1 0 0 R ∧ Convergent 1 0 1 1 R := by
   rw [equivalence_iff_refl_and_euclidean, convergent_iff_refl, convergent_iff_euclidean]

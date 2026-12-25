@@ -10,27 +10,34 @@ public import TauCeti.LinearAlgebra.PiTensorProduct.TensorProduct
 public import TauCeti.LinearAlgebra.SymmetricPower.Basic
 public import TauCeti.RepresentationTheory.Symmetric.TensorAction.Basic
 import TauCeti.LinearAlgebra.PiTensorProduct.SumSplit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric powers of a tensor product from pairs of tensor powers
 
-For modules `M` and `N` over a commutative semiring `R` and a finite index type `ι`, multiplying
-the tensor factors in pairs is a linear map
+For modules $`M` and $`N` over a commutative semiring $`R` and a finite index type $`\iota`,
+multiplying the tensor factors in pairs is a linear map
 
-`SymmetricPower.tmulTensorPower : (⨂_ι M) ⊗ (⨂_ι N) → Sym_ι (M ⊗ N)`,
-`(⨂ᵢ xᵢ) ⊗ (⨂ᵢ yᵢ) ↦ ⨂ₛᵢ (xᵢ ⊗ yᵢ)`.
+{forward}`SymmetricPower.tmulTensorPower`
+$`: (\bigotimes_{\iota} M) \otimes (\bigotimes_{\iota} N) \to \operatorname{Sym}_{\iota}(M \otimes N)`,
+$`(\bigotimes_i x_i) \otimes (\bigotimes_i y_i) \mapsto \bigotimes^{s}_i (x_i \otimes y_i)`.
 
 Permuting the factors of both tensor powers by the same permutation does not change the image
-(`SymmetricPower.tmulTensorPower_reindex_tmul_reindex`). Consequently an element `a` of the group
-algebra `R[S_ι]`, acting on the first tensor power, moves across the pairing as its antipode
-`S(a)`, the linear extension of `σ ↦ σ⁻¹` (`SymmetricPower.tmulTensorPower_asAlgebraHom_tmul`).
-The map is natural in `M` and `N` (`SymmetricPower.tmulTensorPower_map_tmul_map`), and it is onto
-(`SymmetricPower.tmulTensorPower_surjective`).
+({forward}`SymmetricPower.tmulTensorPower_reindex_tmul_reindex`). Consequently an element $`a` of
+the group algebra $`R[S_{\iota}]`, acting on the first tensor power, moves across the pairing as its
+antipode $`S(a)`, the linear extension of $`\sigma \mapsto \sigma^{-1}`
+({forward}`SymmetricPower.tmulTensorPower_asAlgebraHom_tmul`). The map is natural in $`M` and $`N`
+({forward}`SymmetricPower.tmulTensorPower_map_tmul_map`), and it is onto
+({forward}`SymmetricPower.tmulTensorPower_surjective`).
 
-For `M = kᵐ`, `N = kⁿ` and `ι = Fin d`, the target is the space of degree-`d` forms in the
-entries of an `m × n` matrix, and the map sends `(⨂ᵢ vᵢ) ⊗ (⨂ᵢ wᵢ)` to the form
-`Z ↦ ∏ᵢ vᵢᵀ Z wᵢ`. Restricted to pairs of Weyl modules of the same shape it gives the summands
-of the Cauchy decomposition (`TauCeti.cauchyDecomposition`).
+For $`M = k^m`, $`N = k^n` and {forward_lean}`ι = Fin d`, the target is the space of degree-$`d`
+forms in the entries of an $`m \times n` matrix, and the map sends
+$`(\bigotimes_i v_i) \otimes (\bigotimes_i w_i)` to the form $`Z \mapsto \prod_i v_i^{T} Z w_i`.
+Restricted to pairs of Weyl modules of the same shape it gives the summands of the Cauchy
+decomposition
+({name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.Howe.Cauchy")}`TauCeti.cauchyDecomposition`).
 -/
 
 public section
@@ -43,9 +50,10 @@ variable (R : Type*) [CommSemiring R] (ι : Type*) (M N : Type*) [AddCommMonoid 
   [AddCommMonoid N] [Module R N]
 
 /-- Multiplying tensor factors in pairs: the linear map
-`(⨂ᵢ xᵢ) ⊗ (⨂ᵢ yᵢ) ↦ ⨂ₛᵢ (xᵢ ⊗ yᵢ)` from the tensor product of two tensor powers to the
-symmetric power of the tensor product. It is the inverse of the distributivity equivalence
-`PiTensorProduct.tensorDistribEquiv` followed by the quotient map onto the symmetric power. -/
+$`(\bigotimes_i x_i) \otimes (\bigotimes_i y_i) \mapsto \bigotimes^{s}_i (x_i \otimes y_i)` from the
+tensor product of two tensor powers to the symmetric power of the tensor product. It is the inverse
+of the distributivity equivalence {name}`PiTensorProduct.tensorDistribEquiv` followed by the
+quotient map onto the symmetric power. -/
 noncomputable def tmulTensorPower [Finite ι] :
     (⨂[R] (_ : ι), M) ⊗[R] (⨂[R] (_ : ι), N) →ₗ[R] Sym[R] ι (M ⊗[R] N) :=
   mk R ι (M ⊗[R] N) ∘ₗ
@@ -60,7 +68,7 @@ theorem tmulTensorPower_tprod_tmul_tprod (x : ι → M) (y : ι → N) :
   simp only [tmulTensorPower, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     PiTensorProduct.tensorDistribEquiv_symm_tmul, tprod, LinearMap.compMultilinearMap_apply]
 
-/-- **Simultaneous permutation invariance**: permuting the factors of both tensor powers by the
+/-- *Simultaneous permutation invariance*: permuting the factors of both tensor powers by the
 same permutation does not change the product. -/
 theorem tmulTensorPower_reindex_tmul_reindex (σ : Equiv.Perm ι) (x : ⨂[R] (_ : ι), M)
     (y : ⨂[R] (_ : ι), N) :
@@ -75,7 +83,7 @@ theorem tmulTensorPower_reindex_tmul_reindex (σ : Equiv.Perm ι) (x : ⨂[R] (_
         tprod_equiv (R := R) σ.symm fun i => x i ⊗ₜ[R] y i
   exact LinearMap.congr_fun h (x ⊗ₜ y)
 
-/-- **Naturality**: applying linear maps in every factor before multiplying is applying their
+/-- *Naturality*: applying linear maps in every factor before multiplying is applying their
 tensor product in every factor of the symmetric power. -/
 theorem tmulTensorPower_map_tmul_map {M' N' : Type*} [AddCommMonoid M'] [Module R M']
     [AddCommMonoid N'] [Module R N'] (f : M →ₗ[R] M') (g : N →ₗ[R] N') (x : ⨂[R] (_ : ι), M)
@@ -94,8 +102,9 @@ tensors of pure tensors. -/
 theorem tmulTensorPower_surjective : Function.Surjective (tmulTensorPower R ι M N) :=
   (LinearMap.range_eq_top.mp (range_mk R ι (M ⊗[R] N))).comp (LinearEquiv.surjective _)
 
-/-- **An element of `R[S_ι]` moves across the pairing as its antipode**: acting by `a` on the
-first tensor power is acting by `S(a)`, the linear extension of `σ ↦ σ⁻¹`, on the second. -/
+/-- *An element of $`R[S_{\iota}]` moves across the pairing as its antipode*: acting by {lean}`a` on
+the first tensor power is acting by $`S(a)`, the linear extension of $`\sigma \mapsto \sigma^{-1}`,
+on the second. -/
 theorem tmulTensorPower_asAlgebraHom_tmul (a : MonoidAlgebra R (Equiv.Perm ι))
     (x : ⨂[R] (_ : ι), M) (y : ⨂[R] (_ : ι), N) :
     tmulTensorPower R ι M N

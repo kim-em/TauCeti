@@ -8,28 +8,34 @@ module
 public import Mathlib.Data.Set.Defs
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Logic.Function.Iterate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterates of self-maps
 
-This file records `Function.iterate_two`, which writes the second iterate `f^[2]` as `f ∘ f`, and a
-criterion for simulating the iterates of one function by another, and
-`Function.LeftInverse.iterate_iterate_of_le` and `Function.LeftInverse.iterate_iterate_of_ge`,
-which cancel `j` steps of a left inverse against `n ≥ j` steps of the map it inverts, and `j`
-steps of a map against `n ≥ j` steps of its left inverse, and
-`Function.iterate_comp_right_apply`, which computes the iterates of precomposition with a map,
-and `Function.setOf_mem_and_apply_eq_of_iterate`, which reads a unique fixed point of `f` off a
-unique fixed point of `f^[n]`, and `Function.setOf_mem_and_iterate_mul_eq`, which identifies the
-fixed points of `f^[k * n]` in a set with those of `f^[n]` when the former are fixed by `f^[n]`.
-For a self-equivalence `e`, `Equiv.iterate_apply_iterate_symm_apply` and
-`Equiv.iterate_symm_apply_iterate_apply` cancel `n` steps of `e` against `n` steps of `e.symm`.
+This file records {forward}`Function.iterate_two`, which writes the second iterate
+{forward_lean}`f^[2]` as $`f \circ f`, and a criterion for simulating the iterates of one function
+by another, and {forward}`Function.LeftInverse.iterate_iterate_of_le` and
+{forward}`Function.LeftInverse.iterate_iterate_of_ge`, which cancel $`j` steps of a left inverse
+against $`n \ge j` steps of the map it inverts, and $`j` steps of a map against $`n \ge j` steps of
+its left inverse, and {forward}`Function.iterate_comp_right_apply`, which computes the iterates of
+precomposition with a map, and {forward}`Function.setOf_mem_and_apply_eq_of_iterate`, which reads a
+unique fixed point of $`f` off a unique fixed point of $`f^n`, and
+{forward}`Function.setOf_mem_and_iterate_mul_eq`, which identifies the fixed points of
+{forward_lean}`f^[k * n]` in a set with those of $`f^n` when the former are fixed by $`f^n`. For a
+self-equivalence $`e`, {forward}`Equiv.iterate_apply_iterate_symm_apply` and
+{forward}`Equiv.iterate_symm_apply_iterate_apply` cancel $`n` steps of $`e` against $`n` steps of
+$`e^{-1}`.
 
-Read `f : α → α` and `g : β → β` as the one-step transitions of two discrete-time systems and
-`Φ : α → β` as a translation of the states of the first into states of the second. Say that `g`
-*simulates* `f` along `Φ` when every single step of `f` is matched by finitely many steps of `g`
-on the translated states. `TauCeti.exists_iterate_of_forall_exists_iterate` says that a
-simulation of the single steps is automatically a simulation of all the iterates, so a run of `f`
-of any length may be replayed as a run of `g`.
+Read $`f : \alpha \to \alpha` and $`g : \beta \to \beta` as the one-step transitions of two
+discrete-time systems and $`\Phi : \alpha \to \beta` as a translation of the states of the first
+into states of the second. Say that $`g` _simulates_ $`f` along $`\Phi` when every single step of
+$`f` is matched by finitely many steps of $`g` on the translated states.
+{forward}`TauCeti.exists_iterate_of_forall_exists_iterate` says that a simulation of the single
+steps is automatically a simulation of all the iterates, so a run of $`f` of any length may be
+replayed as a run of $`g`.
 
 This is the form in which a coarse system is compared with a finer one that refines each of its
 steps into a finite stretch of its own, of a length that may vary from state to state: only the
@@ -37,29 +43,31 @@ single steps have to be inspected, and the lengths of the stretches never have t
 
 ## Main results
 
-* `TauCeti.exists_iterate_of_forall_exists_iterate`: a simulation of single steps is a simulation
-  of iterates.
-* `Function.iterate_two`: the second iterate of a self-map is its composite with itself.
-* `Function.LeftInverse.iterate_iterate_of_le`: `f^[j] (g^[n] x) = g^[n - j] x` for `j ≤ n` when
-  `f` is a left inverse of `g`.
-* `Function.LeftInverse.iterate_iterate_of_ge`: `f^[n] (g^[j] x) = f^[n - j] x` for `j ≤ n` when
-  `f` is a left inverse of `g`.
-* `Function.iterate_comp_right_apply`: the iterates of precomposition with `f` are precomposition
-  with the iterates of `f`.
-* `Function.setOf_mem_and_apply_eq_of_iterate`: a fixed point of `f` that is the only point of `s`
-  fixed by `f^[n]` is the only point of `s` fixed by `f`.
-* `Function.setOf_mem_and_iterate_mul_eq`: if the points of `s` fixed by `f^[k * n]` are fixed by
-  `f^[n]`, the two iterates have the same fixed points in `s`.
-* `Equiv.iterate_apply_iterate_symm_apply`, `Equiv.iterate_symm_apply_iterate_apply`: the
-  iterates of a self-equivalence and of its inverse cancel.
+* {forward}`TauCeti.exists_iterate_of_forall_exists_iterate`: a simulation of single steps is a
+  simulation of iterates.
+* {forward}`Function.iterate_two`: the second iterate of a self-map is its composite with itself.
+* {forward}`Function.LeftInverse.iterate_iterate_of_le`:
+  {forward_lean}`f^[j] (g^[n] x) = g^[n - j] x` for $`j \le n` when $`f` is a left inverse of $`g`.
+* {forward}`Function.LeftInverse.iterate_iterate_of_ge`:
+  {forward_lean}`f^[n] (g^[j] x) = f^[n - j] x` for $`j \le n` when $`f` is a left inverse of $`g`.
+* {forward}`Function.iterate_comp_right_apply`: the iterates of precomposition with $`f` are
+  precomposition with the iterates of $`f`.
+* {forward}`Function.setOf_mem_and_apply_eq_of_iterate`: a fixed point of $`f` that is the only
+  point of $`s` fixed by $`f^n` is the only point of $`s` fixed by $`f`.
+* {forward}`Function.setOf_mem_and_iterate_mul_eq`: if the points of $`s` fixed by
+  {forward_lean}`f^[k * n]` are fixed by $`f^n`, the two iterates have the same fixed points in
+  $`s`.
+* {forward}`Equiv.iterate_apply_iterate_symm_apply`,
+  {forward}`Equiv.iterate_symm_apply_iterate_apply`: the iterates of a self-equivalence and of its
+  inverse cancel.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- If every step of `f` is simulated by finitely many steps of `g` along `Φ`, then so is every
-iterate of `f`. -/
+/-- If every step of {lean}`f` is simulated by finitely many steps of {lean}`g` along {lean}`Φ`,
+then so is every iterate of {lean}`f`. -/
 theorem exists_iterate_of_forall_exists_iterate {α β : Type*} {f : α → α} {g : β → β}
     {Φ : α → β} (h : ∀ a, ∃ m, g^[m] (Φ a) = Φ (f a)) (n : ℕ) (a : α) :
     ∃ m, g^[m] (Φ a) = Φ (f^[n] a) := by
@@ -78,27 +86,31 @@ namespace Function
 theorem iterate_two {α : Type*} (f : α → α) : f^[2] = f ∘ f := by
   rw [iterate_succ, iterate_one]
 
-/-- If `f` is a left inverse of `g`, then `j` steps of `f` undo `j` of the `n ≥ j` steps of `g`. -/
+/-- If {lean}`f` is a left inverse of {lean}`g`, then {lean}`j` steps of {lean}`f` undo {lean}`j` of
+the $`n \ge j` steps of {lean}`g`. -/
 theorem LeftInverse.iterate_iterate_of_le {α : Type*} {f g : α → α} (h : LeftInverse f g)
     {j n : ℕ} (hj : j ≤ n) (x : α) : f^[j] (g^[n] x) = g^[n - j] x := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hj
   rw [Nat.add_sub_cancel_left, iterate_add_apply, h.iterate j]
 
-/-- If `f` is a left inverse of `g`, then `j` of the `n ≥ j` steps of `f` undo `j` steps of `g`. -/
+/-- If {lean}`f` is a left inverse of {lean}`g`, then {lean}`j` of the $`n \ge j` steps of {lean}`f`
+undo {lean}`j` steps of {lean}`g`. -/
 theorem LeftInverse.iterate_iterate_of_ge {α : Type*} {f g : α → α} (h : LeftInverse f g)
     {j n : ℕ} (hj : j ≤ n) (x : α) : f^[n] (g^[j] x) = f^[n - j] x := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hj
   rw [Nat.add_sub_cancel_left, Nat.add_comm, iterate_add_apply, h.iterate j]
 
-/-- The iterates of precomposition with `f` are precomposition with the iterates of `f`. -/
+/-- The iterates of precomposition with {lean}`f` are precomposition with the iterates of {lean}`f`.
+-/
 theorem iterate_comp_right_apply {α β : Type*} (f : α → α) (n : ℕ) (x : α → β) :
     (fun y : α → β ↦ y ∘ f)^[n] x = x ∘ f^[n] := by
   induction n with
   | zero => rfl
   | succ n ih => rw [iterate_succ_apply', ih, iterate_succ, comp_assoc]
 
-/-- If `p` is the only point of `s` fixed by `f^[n]`, and `f` fixes `p`, then `p` is the only point
-of `s` fixed by `f`, since every fixed point of `f` is fixed by `f^[n]`. -/
+/-- If {lean}`p` is the only point of {lean}`s` fixed by $`f^n`, and {lean}`f` fixes {lean}`p`, then
+{lean}`p` is the only point of {lean}`s` fixed by {lean}`f`, since every fixed point of {lean}`f` is
+fixed by $`f^n`. -/
 theorem setOf_mem_and_apply_eq_of_iterate {α : Type*} {f : α → α} {s : Set α} {p : α} {n : ℕ}
     (h : {z | z ∈ s ∧ f^[n] z = z} = {p}) (hp : f p = p) : {z | z ∈ s ∧ f z = z} = {p} := by
   ext z
@@ -106,9 +118,9 @@ theorem setOf_mem_and_apply_eq_of_iterate {α : Type*} {f : α → α} {s : Set 
   have hz' : z ∈ {z | z ∈ s ∧ f^[n] z = z} := ⟨hzs, iterate_fixed hz n⟩
   rwa [h] at hz'
 
-/-- If every point of `s` fixed by `f^[k * n]` is fixed by `f^[n]`, then the points of `s` fixed by
-`f^[k * n]` are those fixed by `f^[n]`, since every fixed point of `f^[n]` is fixed by its
-iterates. -/
+/-- If every point of {lean}`s` fixed by {lean}`f^[k * n]` is fixed by $`f^n`, then the points of
+{lean}`s` fixed by {lean}`f^[k * n]` are those fixed by $`f^n`, since every fixed point of $`f^n` is
+fixed by its iterates. -/
 theorem setOf_mem_and_iterate_mul_eq {α : Type*} {f : α → α} {s : Set α} {k n : ℕ}
     (h : ∀ z ∈ s, f^[k * n] z = z → f^[n] z = z) :
     {z | z ∈ s ∧ f^[k * n] z = z} = {z | z ∈ s ∧ f^[n] z = z} :=
@@ -120,13 +132,13 @@ end Function
 
 namespace Equiv
 
-/-- `n` steps of a self-equivalence `e` cancel `n` steps of `e.symm`. -/
+/-- {lean}`n` steps of a self-equivalence {lean}`e` cancel {lean}`n` steps of {lean}`e.symm`. -/
 @[simp]
 theorem iterate_apply_iterate_symm_apply {α : Type*} (e : α ≃ α) (n : ℕ) (a : α) :
     e^[n] (e.symm^[n] a) = a :=
   e.rightInverse_symm.iterate n a
 
-/-- `n` steps of `e.symm` cancel `n` steps of a self-equivalence `e`. -/
+/-- {lean}`n` steps of {lean}`e.symm` cancel {lean}`n` steps of a self-equivalence {lean}`e`. -/
 @[simp]
 theorem iterate_symm_apply_iterate_apply {α : Type*} (e : α ≃ α) (n : ℕ) (a : α) :
     e.symm^[n] (e^[n] a) = a :=

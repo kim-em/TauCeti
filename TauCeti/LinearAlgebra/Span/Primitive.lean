@@ -13,33 +13,38 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.RingTheory.PrincipalIdealDomain
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.GCDMonoid.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Primitive integer vectors in `ℤ`-spans
+# Primitive integer vectors in $`\mathbb{Z}`-spans
 
-A vector `v` proportional to `m`, in the sense of the cross-product equations
-`m j * v i = m i * v j`, satisfies `m i • v = v i • m` for every `i`
-(`TauCeti.smul_eq_smul_of_forall_mul_eq_mul`).
+A vector $`v` proportional to $`m`, in the sense of the cross-product equations
+$`m(j) \cdot v(i) = m(i) \cdot v(j)`, satisfies $`m i \cdot v = v i \cdot m` for every $`i`
+({forward}`TauCeti.smul_eq_smul_of_forall_mul_eq_mul`).
 
-On a finite index type, integer tuples satisfying these equations for a tuple `m : ι → ℤ` with a
-nonzero coordinate form the `ℤ`-span of the primitive vector `i ↦ m i / gcd(m)`
-(`TauCeti.forall_mul_eq_iff_mem_span_div_gcd`), and likewise for `m : ι → ℕ`
-(`TauCeti.forall_natCast_mul_eq_iff_mem_span_div_gcd`).
+On a finite index type, integer tuples satisfying these equations for a tuple
+$`m : \iota \to \mathbb{Z}` with a nonzero coordinate form the $`\mathbb{Z}`-span of the primitive
+vector $`i \mapsto m i / \gcd(m)` ({forward}`TauCeti.forall_mul_eq_iff_mem_span_div_gcd`), and
+likewise for $`m : \iota \to \mathbb{N}`
+({forward}`TauCeti.forall_natCast_mul_eq_iff_mem_span_div_gcd`).
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A vector `v` proportional to `m`, in the sense that `m j * v i = m i * v j` for all `i` and
-`j`, satisfies `m i • v = v i • m` for every `i`. -/
+/-- A vector {lean}`v` proportional to {lean}`m`, in the sense that
+$`m(j) \cdot v(i) = m(i) \cdot v(j)` for all {lean}`i` and $`j`, satisfies {lean}`m i • v = v i • m`
+for every {lean}`i`. -/
 theorem smul_eq_smul_of_forall_mul_eq_mul {ι K : Type*} [CommMagma K] {m v : ι → K}
     (h : ∀ i j, m j * v i = m i * v j) (i : ι) : m i • v = v i • m :=
   funext fun j ↦ (h j i).trans (mul_comm _ _)
 
-/-- For integers `m : ι → ℤ` on a finite index type with at least one nonzero entry, the
-cross-product equations `m j * v i = m i * v j` hold for all `i, j` if and only if `v` lies in the
-`ℤ`-span of the primitive vector `i ↦ m i / gcd(m)`. -/
+/-- For integers $`m : \iota \to \mathbb{Z}` on a finite index type with at least one nonzero entry,
+the cross-product equations $`m(j) \cdot v(i) = m(i) \cdot v(j)` hold for all $`i, j` if and only if
+{lean}`v` lies in the $`\mathbb{Z}`-span of the primitive vector $`i \mapsto m i / \gcd(m)`. -/
 theorem forall_mul_eq_iff_mem_span_div_gcd {ι : Type*} [Fintype ι] (m : ι → ℤ)
     (hm : ∃ i, m i ≠ 0) (v : ι → ℤ) :
     (∀ i j, m j * v i = m i * v j) ↔
@@ -69,9 +74,10 @@ theorem forall_mul_eq_iff_mem_span_div_gcd {ι : Type*} [Fintype ι] (m : ι →
     rw [ha, hb, Int.mul_ediv_cancel_left _ hg, Int.mul_ediv_cancel_left _ hg]
     ring
 
-/-- For natural numbers `m : ι → ℕ` on a finite index type with at least one nonzero entry, the
-cross-product equations `(m j : ℤ) * v i = (m i : ℤ) * v j` hold for all `i, j` if and only if
-`v` lies in the `ℤ`-span of the primitive vector `i ↦ m i / gcd(m)`. -/
+/-- For natural numbers $`m : \iota \to \mathbb{N}` on a finite index type with at least one nonzero
+entry, the cross-product equations
+$`(m(j) : \mathbb{Z}) \cdot v(i) = (m(i) : \mathbb{Z}) \cdot v(j)` hold for all $`i, j` if and only
+if {lean}`v` lies in the $`\mathbb{Z}`-span of the primitive vector $`i \mapsto m i / \gcd(m)`. -/
 theorem forall_natCast_mul_eq_iff_mem_span_div_gcd {ι : Type*} [Fintype ι]
     (m : ι → ℕ) (hm : ∃ i, m i ≠ 0) (v : ι → ℤ) :
     (∀ i j, (m j : ℤ) * v i = (m i : ℤ) * v j) ↔

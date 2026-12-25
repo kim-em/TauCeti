@@ -7,44 +7,48 @@ module
 
 public import Mathlib.Data.Finset.NAry
 public import TauCeti.Logic.Propositional.Resolution.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Davis–Putnam variable elimination
 
-Eliminating the variable `v` from a formula `F` in conjunctive normal form replaces the clauses of
-`F` in which `v` occurs by all their resolvents on `v`. Precisely, `F.eliminate v` consists of
+Eliminating the variable $`v` from a formula $`F` in conjunctive normal form replaces the clauses of
+$`F` in which $`v` occurs by all their resolvents on $`v`. Precisely, `F.eliminate v` consists of
 
-* the clauses of `F` in which `v` does not occur, and
-* the resolvents `resolve C D (v, true)` of a clause `C ∈ F` containing `(v, true)` but not
-  `(v, false)` with a clause `D ∈ F` containing `(v, false)` but not `(v, true)`.
+* the clauses of $`F` in which $`v` does not occur, and
+* the resolvents `resolve C D (v, true)` of a clause $`C \in F` containing {forward_lean}`(v, true)`
+  but not {forward_lean}`(v, false)` with a clause $`D \in F` containing {forward_lean}`(v, false)`
+  but not {forward_lean}`(v, true)`.
 
-Tautological clauses, which contain both literals of `v`, are dropped, and no resolvent mentions
-`v`. The models of `F.eliminate v` are exactly the assignments that become models of `F` after
-their value at `v` is changed suitably, so the elimination is equisatisfiable with `F`. Its
-variables are variables of `F` other than `v`, so it has fewer variables than `F` whenever `v`
-occurs in `F`. Each of its clauses is derivable from `F` by resolution. Iterating the
+Tautological clauses, which contain both literals of $`v`, are dropped, and no resolvent mentions
+$`v`. The models of `F.eliminate v` are exactly the assignments that become models of $`F` after
+their value at $`v` is changed suitably, so the elimination is equisatisfiable with $`F`. Its
+variables are variables of $`F` other than $`v`, so it has fewer variables than $`F` whenever $`v`
+occurs in $`F`. Each of its clauses is derivable from $`F` by resolution. Iterating the
 elimination over the variables of a finite formula is the classical route to the refutational
 completeness of resolution: an unsatisfiable formula is reduced to one without variables that
 contains the empty clause.
 
 ## Main definitions
 
-* `TauCeti.Propositional.CNF.eliminate F v`: the elimination of the variable `v` from `F`.
+* `TauCeti.Propositional.CNF.eliminate F v`: the elimination of the variable $`v` from $`F`.
 
 ## Main results
 
-* `TauCeti.Propositional.models_eliminate_iff`: `τ` is a model of `F.eliminate v` if and only if
-  `Function.update τ v b` is a model of `F` for some `b : Bool`.
-* `TauCeti.Propositional.satisfiable_eliminate_iff`: `F` and `F.eliminate v` are
+* {forward}`TauCeti.Propositional.models_eliminate_iff`: $`\tau` is a model of `F.eliminate v` if
+  and only if `Function.update τ v b` is a model of $`F` for some `b : Bool`.
+* {forward}`TauCeti.Propositional.satisfiable_eliminate_iff`: $`F` and `F.eliminate v` are
   equisatisfiable.
-* `TauCeti.Propositional.CNF.vars_eliminate_subset`: the variables of `F.eliminate v` are
-  variables of `F` other than `v`.
-* `TauCeti.Propositional.CNF.derivable_of_mem_eliminate`: every clause of `F.eliminate v` is
-  derivable from `F` by resolution.
+* {forward}`TauCeti.Propositional.CNF.vars_eliminate_subset`: the variables of `F.eliminate v` are
+  variables of $`F` other than $`v`.
+* {forward}`TauCeti.Propositional.CNF.derivable_of_mem_eliminate`: every clause of `F.eliminate v`
+  is derivable from $`F` by resolution.
 
 ## References
 
-* M. Davis and H. Putnam, *A computing procedure for quantification theory*, J. ACM **7** (1960),
+* M. Davis and H. Putnam, _A computing procedure for quantification theory_, J. ACM *7* (1960),
   201–215.
 -/
 
@@ -56,10 +60,10 @@ variable {V : Type*} [DecidableEq V] {F : CNF V} {v : V} {τ : V → Bool} {C D 
 
 namespace CNF
 
-/-- The **Davis–Putnam elimination** of the variable `v` from `F`: the clauses of `F` in which
-`v` does not occur, together with the resolvents on `(v, true)` of every clause of `F` containing
-`(v, true)` but not `(v, false)` with every clause of `F` containing `(v, false)` but not
-`(v, true)`. -/
+/-- The *Davis–Putnam elimination* of the variable {lean}`v` from {lean}`F`: the clauses of
+{lean}`F` in which {lean}`v` does not occur, together with the resolvents on {lean}`(v, true)` of
+every clause of {lean}`F` containing {lean}`(v, true)` but not {lean}`(v, false)` with every clause
+of {lean}`F` containing {lean}`(v, false)` but not {lean}`(v, true)`. -/
 def eliminate (F : CNF V) (v : V) : CNF V :=
   F.filter (v ∉ ·.vars) ∪
     Finset.image₂ (resolve · · (v, true)) (F.filter fun C ↦ (v, true) ∈ C ∧ (v, false) ∉ C)
@@ -72,50 +76,51 @@ theorem mem_eliminate :
         ∃ E ∈ F, (v, false) ∈ E ∧ (v, true) ∉ E ∧ resolve C E (v, true) = D := by
   simp only [eliminate, Finset.mem_union, Finset.mem_filter, Finset.mem_image₂, and_assoc]
 
-/-- The clauses of `F` in which `v` does not occur are clauses of `F.eliminate v`. -/
+/-- The clauses of {lean}`F` in which {lean}`v` does not occur are clauses of {lean}`F.eliminate v`.
+-/
 theorem mem_eliminate_of_notMem_vars (hD : D ∈ F) (hv : v ∉ D.vars) : D ∈ F.eliminate v :=
   mem_eliminate.2 (.inl ⟨hD, hv⟩)
 
-/-- The resolvent on `(v, true)` of a clause of `F` containing `(v, true)` but not `(v, false)`
-and a clause of `F` containing `(v, false)` but not `(v, true)` is a clause of
-`F.eliminate v`. -/
+/-- The resolvent on {lean}`(v, true)` of a clause of {lean}`F` containing {lean}`(v, true)` but not
+{lean}`(v, false)` and a clause of {lean}`F` containing {lean}`(v, false)` but not {lean}`(v, true)`
+is a clause of {lean}`F.eliminate v`. -/
 theorem resolve_mem_eliminate (hC : C ∈ F) (hCt : (v, true) ∈ C) (hCf : (v, false) ∉ C)
     (hE : E ∈ F) (hEf : (v, false) ∈ E) (hEt : (v, true) ∉ E) :
     resolve C E (v, true) ∈ F.eliminate v :=
   mem_eliminate.2 (.inr ⟨C, hC, hCt, hCf, E, hE, hEf, hEt, rfl⟩)
 
-/-- Every clause of `F.eliminate v` is derivable from `F` by resolution. -/
+/-- Every clause of {lean}`F.eliminate v` is derivable from {lean}`F` by resolution. -/
 theorem derivable_of_mem_eliminate (hD : D ∈ F.eliminate v) :
     Derivable (F : Set (Clause V)) D := by
   obtain ⟨hD, -⟩ | ⟨C, hC, hCt, -, E, hE, hEf, -, rfl⟩ := mem_eliminate.1 hD
   · exact .of_mem hD
   · exact (Derivable.of_mem hC).resolve (.of_mem hE) hCt (by simpa using hEf)
 
-/-- The variable `v` occurs in no clause of `F.eliminate v`. -/
+/-- The variable {lean}`v` occurs in no clause of {lean}`F.eliminate v`. -/
 theorem notMem_vars_of_mem_eliminate (hD : D ∈ F.eliminate v) : v ∉ D.vars := by
   obtain ⟨-, hv⟩ | ⟨C, -, -, hCf, E, -, -, hEt, rfl⟩ := mem_eliminate.1 hD
   · exact hv
   · exact fst_notMem_vars_resolve hCf hEt
 
-/-- The variables of `F.eliminate v` are variables of `F` other than `v`. -/
+/-- The variables of {lean}`F.eliminate v` are variables of {lean}`F` other than {lean}`v`. -/
 theorem vars_eliminate_subset : (F.eliminate v).vars ⊆ F.vars.erase v := by
   intro w hw
   obtain ⟨D, hD, hwD⟩ := mem_vars.1 hw
   exact Finset.mem_erase.2 ⟨fun h ↦ notMem_vars_of_mem_eliminate hD (h ▸ hwD),
     (derivable_of_mem_eliminate hD).vars_subset hwD⟩
 
-/-- The variable `v` does not occur in `F.eliminate v`. -/
+/-- The variable {lean}`v` does not occur in {lean}`F.eliminate v`. -/
 theorem notMem_vars_eliminate : v ∉ (F.eliminate v).vars :=
   fun h ↦ Finset.notMem_erase v F.vars (vars_eliminate_subset h)
 
-/-- Eliminating a variable of `F` decreases the number of variables. -/
+/-- Eliminating a variable of {lean}`F` decreases the number of variables. -/
 theorem card_vars_eliminate_lt (hv : v ∈ F.vars) : (F.eliminate v).vars.card < F.vars.card :=
   (Finset.card_le_card vars_eliminate_subset).trans_lt (Finset.card_erase_lt_of_mem hv)
 
 end CNF
 
-/-- The models of `F.eliminate v` are the assignments that become models of `F` once their value
-at `v` is suitably changed. -/
+/-- The models of {lean}`F.eliminate v` are the assignments that become models of {lean}`F` once
+their value at {lean}`v` is suitably changed. -/
 theorem models_eliminate_iff :
     Models τ (F.eliminate v) ↔ ∃ b, Models (Function.update τ v b) F := by
   refine ⟨fun h ↦ ?_, fun ⟨b, h⟩ ↦ models_iff.2 fun D hD ↦ ?_⟩

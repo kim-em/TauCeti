@@ -8,30 +8,35 @@ module
 public import TauCeti.Logic.Propositional.Clause
 public import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Fin.Pigeonhole
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pigeonhole formulas
 
-The pigeonhole formula `pigeonhole m n` over the variables `Fin m × Fin n`, with the variable
-`(i, j)` read as "pigeon `i` sits in hole `j`", says that every pigeon sits in some hole and that
-no two pigeons share a hole. It is satisfiable exactly when `m ≤ n`, so for `n < m` it is an
-unsatisfiable formula. It is a standard example formula in the study of resolution proofs.
+The pigeonhole formula {forward_lean (ns := TauCeti.Propositional)}`pigeonhole m n` over the
+variables {forward_lean}`Fin m × Fin n`, with the variable $`(i, j)` read as "pigeon $`i` sits in
+hole $`j`", says that every pigeon sits in some hole and that no two pigeons share a hole. It is
+satisfiable exactly when $`m \le n`, so for $`n < m` it is an unsatisfiable formula. It is a
+standard example formula in the study of resolution proofs.
 
 ## Main definitions
 
-* `TauCeti.Propositional.pigeonhole m n`: the pigeonhole formula for `m` pigeons and `n` holes.
+* {forward_lean}`TauCeti.Propositional.pigeonhole m n`: the pigeonhole formula for $`m` pigeons and
+  $`n` holes.
 
 ## Main results
 
-* `TauCeti.Propositional.mem_pigeonhole`: the clauses of the pigeonhole formula.
-* `TauCeti.Propositional.models_pigeonhole_iff`: the models of the pigeonhole formula.
-* `TauCeti.Propositional.satisfiable_pigeonhole_iff`: the pigeonhole formula is satisfiable
-  exactly when `m ≤ n`.
-* `TauCeti.Propositional.pigeonhole_zero_left`, `TauCeti.Propositional.pigeonhole_zero_right`:
-  with no pigeons the formula is empty, and with no holes and at least one pigeon it is the
-  empty clause alone.
-* `TauCeti.Propositional.card_pigeonhole`: for `n ≠ 0` the pigeonhole formula has
-  `m + n * m.choose 2` clauses.
+* {forward}`TauCeti.Propositional.mem_pigeonhole`: the clauses of the pigeonhole formula.
+* {forward}`TauCeti.Propositional.models_pigeonhole_iff`: the models of the pigeonhole formula.
+* {forward}`TauCeti.Propositional.satisfiable_pigeonhole_iff`: the pigeonhole formula is satisfiable
+  exactly when $`m \le n`.
+* {forward}`TauCeti.Propositional.pigeonhole_zero_left`,
+  {forward}`TauCeti.Propositional.pigeonhole_zero_right`: with no pigeons the formula is empty, and
+  with no holes and at least one pigeon it is the empty clause alone.
+* {forward}`TauCeti.Propositional.card_pigeonhole`: for $`n \ne 0` the pigeonhole formula has
+  $`m + n \binom{m}{2}` clauses.
 -/
 
 public section
@@ -40,16 +45,17 @@ namespace TauCeti.Propositional
 
 variable {m n : ℕ}
 
-/-- The **pigeonhole formula** for `m` pigeons and `n` holes, over the variables `(i, j)` read as
-"pigeon `i` sits in hole `j`". It has the clause `{(i, j) | j}` for each pigeon `i` and the clause
-`{¬(i, j), ¬(i', j)}` for each hole `j` and each pair of pigeons `i < i'`. -/
+/-- The *pigeonhole formula* for {lean}`m` pigeons and {lean}`n` holes, over the variables $`(i, j)`
+read as "pigeon $`i` sits in hole $`j`". It has the clause {forward_lean}`{(i, j) | j}` for each
+pigeon $`i` and the clause $`\{\neg(i, j), \neg(i', j)\}` for each hole $`j` and each pair of
+pigeons $`i < i'`. -/
 def pigeonhole (m n : ℕ) : CNF (Fin m × Fin n) :=
   (Finset.univ.image fun i : Fin m ↦ Finset.univ.image fun j : Fin n ↦ ((i, j), true)) ∪
     ((Finset.univ : Finset (Fin m × Fin m × Fin n)).filter fun t ↦ t.1 < t.2.1).image fun t ↦
       {((t.1, t.2.2), false), ((t.2.1, t.2.2), false)}
 
-/-- A clause of the pigeonhole formula says that the pigeon `i` sits in some hole, or that the
-pigeons `i < i'` do not both sit in the hole `j`. -/
+/-- A clause of the pigeonhole formula says that the pigeon $`i` sits in some hole, or that the
+pigeons $`i < i'` do not both sit in the hole $`j`. -/
 @[simp]
 theorem mem_pigeonhole {C : Clause (Fin m × Fin n)} :
     C ∈ pigeonhole m n ↔
@@ -70,8 +76,8 @@ theorem pigeonhole_zero_right (hm : m ≠ 0) : pigeonhole m 0 = {∅} := by
   ext C
   simp
 
-/-- For at least one hole, the pigeonhole formula has `m` pigeon clauses and `m.choose 2` hole
-clauses for each of the `n` holes. -/
+/-- For at least one hole, the pigeonhole formula has {lean}`m` pigeon clauses and
+{lean}`m.choose 2` hole clauses for each of the {lean}`n` holes. -/
 @[simp]
 theorem card_pigeonhole (hn : n ≠ 0) : (pigeonhole m n).card = m + n * m.choose 2 := by
   have j₀ : Fin n := ⟨0, Nat.pos_of_ne_zero hn⟩
@@ -108,8 +114,8 @@ theorem models_pigeonhole_iff {τ : Fin m × Fin n → Bool} :
     forall_const, Prod.forall, satisfies_insert, satisfies_singleton]
   simp [satisfies_iff]
 
-/-- The pigeonhole formula is satisfiable exactly when the `m` pigeons fit injectively into the
-`n` holes, that is when `m ≤ n`. -/
+/-- The pigeonhole formula is satisfiable exactly when the {lean}`m` pigeons fit injectively into
+the {lean}`n` holes, that is when $`m \le n`. -/
 @[simp]
 theorem satisfiable_pigeonhole_iff (m n : ℕ) :
     Satisfiable (pigeonhole m n : Set (Clause (Fin m × Fin n))) ↔ m ≤ n := by

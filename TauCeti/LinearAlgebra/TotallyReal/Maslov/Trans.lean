@@ -8,36 +8,43 @@ module
 public import TauCeti.LinearAlgebra.TotallyReal.Maslov.Path
 
 import Mathlib.Topology.Subpath
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concatenation and base-point invariance of the Maslov index of loops
 
-Let `E` be a complex normed space. This file proves the two loop-level facts
+Let $`E` be a complex normed space. This file proves the two loop-level facts
 behind the boundary formula for the Maslov index of a bundle pair over a surface with several
 boundary circles, and behind the composition axiom for gluing surfaces along boundary circles.
 
-* **Concatenation.** Two loops `Λ`, `Γ` of maximal totally real subspaces with the same base
-  subspace `Λ 0 = Γ 0` concatenate to a loop `Λ ⬝ Γ` (`TauCeti.TotallyRealLoop.trans`), and
-  `μ(Λ ⬝ Γ) = μ(Λ) + μ(Γ)` (`TauCeti.TotallyRealLoop.maslovIndex_trans`). In particular
-  `μ(Λ ⬝ Λ⁻¹) = 0` (`TauCeti.TotallyRealLoop.maslovIndex_trans_symm`).
-* **Base-point invariance.** The loop `Λ` read from the time `s` onwards, that is `Λ` on `[s, 1]`
-  followed by `Λ` on `[0, s]` (`TauCeti.TotallyRealLoop.shift`), has the same Maslov index as `Λ`
-  (`TauCeti.TotallyRealLoop.maslovIndex_shift`). So the Maslov index of a boundary circle does not
-  depend on where the parametrization of the circle starts.
+* *Concatenation.* Two loops $`\Lambda`, $`\Gamma` of maximal totally real subspaces with the same
+  base subspace $`\Lambda 0 = \Gamma 0` concatenate to a loop $`\Lambda \cdot \Gamma`
+  ({forward}`TauCeti.TotallyRealLoop.trans`), and
+  $`\mu(\Lambda \cdot \Gamma) = \mu(\Lambda) + \mu(\Gamma)`
+  ({forward}`TauCeti.TotallyRealLoop.maslovIndex_trans`). In particular
+  $`\mu(\Lambda \cdot \Lambda^{-1}) = 0`
+  ({forward}`TauCeti.TotallyRealLoop.maslovIndex_trans_symm`).
+* *Base-point invariance.* The loop $`\Lambda` read from the time $`s` onwards, that is $`\Lambda`
+  on $`[s, 1]` followed by $`\Lambda` on $`[0, s]` ({forward}`TauCeti.TotallyRealLoop.shift`), has
+  the same Maslov index as $`\Lambda` ({forward}`TauCeti.TotallyRealLoop.maslovIndex_shift`). So the
+  Maslov index of a boundary circle does not depend on where the parametrization of the circle
+  starts.
 
-Invariance under free homotopies through loops, where the base subspace moves during the
-homotopy, is `TauCeti.TotallyRealLoop.maslovIndex_eq_of_homotopy`: its hypothesis only asks each
-intermediate family `t ↦ A (s, t) L₀` to be closed.
+Invariance under free homotopies through loops, where the base subspace moves during the homotopy,
+is {name}`TauCeti.TotallyRealLoop.maslovIndex_eq_of_homotopy`: its hypothesis only asks each
+intermediate family $`t \mapsto A (s, t) L_0` to be closed.
 
-Paths are cut into pieces with `TauCeti.TotallyRealPath.subpath`, the restriction of a path to the
-segment between two times, and a path with equal endpoints is read as a loop with
-`TauCeti.TotallyRealPath.toTotallyRealLoop`; both are in
-`TauCeti/LinearAlgebra/TotallyReal/Maslov/Path.lean`.
+Paths are cut into pieces with {name}`TauCeti.TotallyRealPath.subpath`, the restriction of a path to
+the segment between two times, and a path with equal endpoints is read as a loop with
+{name}`TauCeti.TotallyRealPath.toTotallyRealLoop`; both are in
+{module}`TauCeti.LinearAlgebra.TotallyReal.Maslov.Path`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix C.3 (the Maslov index of a loop of totally real
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix C.3 (the Maslov index of a loop of totally real
   subspaces, Theorem C.3.5 (composition) and Theorem C.3.6 (the loop formula)).
 -/
 
@@ -55,8 +62,8 @@ section
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℂ E]
 
 /-- The concatenation of two loops of maximal totally real subspaces with the same base subspace
-`Λ 0 = Γ 0`: it runs through `Λ` and then through `Γ`, each at double speed, as
-`TauCeti.TotallyRealPath.trans` does. -/
+{lean}`Λ 0 = Γ 0`: it runs through {lean}`Λ` and then through {lean}`Γ`, each at double speed, as
+{name}`TauCeti.TotallyRealPath.trans` does. -/
 noncomputable def trans (Λ Γ : TotallyRealLoop E) (h : Λ 0 = Γ 0) : TotallyRealLoop E :=
   TotallyRealPath.toTotallyRealLoop
     (Λ.toTotallyRealPath.trans Γ.toTotallyRealPath
@@ -71,7 +78,8 @@ theorem toTotallyRealPath_trans (Λ Γ : TotallyRealLoop E) (h : Λ 0 = Γ 0) :
         (by simpa using Λ.toFun_zero_eq_toFun_one.symm.trans h) := by
   simp [trans]
 
-/-- The concatenation is `Λ` at double speed on `[0, 1 / 2]` and `Γ` at double speed after. -/
+/-- The concatenation is {lean}`Λ` at double speed on $`[0, 1 / 2]` and {lean}`Γ` at double speed
+after. -/
 theorem trans_apply (Λ Γ : TotallyRealLoop E) (h : Λ 0 = Γ 0) (t : I) :
     Λ.trans Γ h t =
       if ht : (t : ℝ) ≤ 1 / 2 then
@@ -86,16 +94,16 @@ theorem trans_apply (Λ Γ : TotallyRealLoop E) (h : Λ 0 = Γ 0) (t : I) :
 theorem trans_zero (Λ Γ : TotallyRealLoop E) (h : Λ 0 = Γ 0) : Λ.trans Γ h 0 = Λ 0 := by
   simp [trans]
 
-/-- The loop `Λ` read from time `s` onwards: `Λ` on `[s, 1]` followed by `Λ` on `[0, s]`, each
-piece reparametrized at double speed. It is based at `Λ s`. -/
+/-- The loop {lean}`Λ` read from time {lean}`s` onwards: {lean}`Λ` on $`[s, 1]` followed by
+{lean}`Λ` on $`[0, s]`, each piece reparametrized at double speed. It is based at {lean}`Λ s`. -/
 noncomputable def shift (Λ : TotallyRealLoop E) (s : I) : TotallyRealLoop E :=
   TotallyRealPath.toTotallyRealLoop
     ((Λ.toTotallyRealPath.subpath s 1).trans (Λ.toTotallyRealPath.subpath 0 s)
       (by simpa using Λ.toFun_zero_eq_toFun_one.symm))
     (by simp)
 
-/-- The loop `Λ` read from time `s` onwards is the catenation of the restrictions of `Λ` to
-`[s, 1]` and to `[0, s]`. -/
+/-- The loop {lean}`Λ` read from time {lean}`s` onwards is the catenation of the restrictions of
+{lean}`Λ` to $`[s, 1]` and to $`[0, s]`. -/
 @[simp]
 theorem toTotallyRealPath_shift (Λ : TotallyRealLoop E) (s : I) :
     (Λ.shift s).toTotallyRealPath =
@@ -103,8 +111,8 @@ theorem toTotallyRealPath_shift (Λ : TotallyRealLoop E) (s : I) :
         (by simpa using Λ.toFun_zero_eq_toFun_one.symm) := by
   simp [shift]
 
-/-- The loop `Λ` read from time `s` onwards is `Λ` on `[s, 1]` at double speed on `[0, 1 / 2]`
-and `Λ` on `[0, s]` at double speed after. -/
+/-- The loop {lean}`Λ` read from time {lean}`s` onwards is {lean}`Λ` on $`[s, 1]` at double speed on
+$`[0, 1 / 2]` and {lean}`Λ` on $`[0, s]` at double speed after. -/
 theorem shift_apply (Λ : TotallyRealLoop E) (s t : I) :
     Λ.shift s t =
       if ht : (t : ℝ) ≤ 1 / 2 then
@@ -115,7 +123,7 @@ theorem shift_apply (Λ : TotallyRealLoop E) (s t : I) :
   simp only [shift, TotallyRealPath.toTotallyRealLoop_apply, TotallyRealPath.trans_apply,
     TotallyRealPath.subpath_apply, toTotallyRealPath_apply]
 
-/-- The loop `Λ` read from time `s` onwards is based at `Λ s`. -/
+/-- The loop {lean}`Λ` read from time {lean}`s` onwards is based at {lean}`Λ s`. -/
 @[simp]
 theorem shift_zero (Λ : TotallyRealLoop E) (s : I) : Λ.shift s 0 = Λ s := by
   simp [shift]
@@ -124,8 +132,8 @@ end
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- **Concatenation of loops adds Maslov indices:** for loops `Λ`, `Γ` with the same base
-subspace, `μ(Λ ⬝ Γ) = μ(Λ) + μ(Γ)`. -/
+/-- *Concatenation of loops adds Maslov indices:* for loops {lean}`Λ`, {lean}`Γ` with the same base
+subspace, $`\mu(\Lambda \cdot \Gamma) = \mu(\Lambda) + \mu(\Gamma)`. -/
 @[simp]
 theorem maslovIndex_trans (Λ Γ : TotallyRealLoop E) (h : Λ 0 = Γ 0) :
     (Λ.trans Γ h).maslovIndex = Λ.maslovIndex + Γ.maslovIndex := by
@@ -149,8 +157,8 @@ theorem maslovIndex_trans_symm (Λ : TotallyRealLoop E) :
     (Λ.trans Λ.symm (by simpa using Λ.toFun_zero_eq_toFun_one)).maslovIndex = 0 := by
   simp
 
-/-- **Base-point invariance of the Maslov index:** the loop `Λ` read from any time `s` onwards
-has the same Maslov index as `Λ`. -/
+/-- *Base-point invariance of the Maslov index:* the loop {lean}`Λ` read from any time {lean}`s`
+onwards has the same Maslov index as {lean}`Λ`. -/
 @[simp]
 theorem maslovIndex_shift (Λ : TotallyRealLoop E) (s : I) :
     (Λ.shift s).maslovIndex = Λ.maslovIndex := by

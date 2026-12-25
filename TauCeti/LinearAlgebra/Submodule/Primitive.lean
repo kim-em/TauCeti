@@ -8,24 +8,27 @@ module
 public import Mathlib.LinearAlgebra.Projection
 public import Mathlib.RingTheory.Flat.EquationalCriterion
 public import Mathlib.RingTheory.Flat.TorsionFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive submodules
 
-A submodule is primitive when its quotient has no torsion, that is, when it contains every
-element of which it contains a multiple by a regular scalar (see
-`Submodule.isTorsionFree_quotient_iff`). For a submodule of a torsion-free module over a
-Dedekind domain whose quotient is finitely generated, this is exactly being a direct summand.
-In particular, an injective homomorphism of finite free abelian groups is primitive precisely
-when its image has a complement.
+A submodule is primitive when its quotient has no torsion, that is, when it contains every element
+of which it contains a multiple by a regular scalar (see
+{name (scope := "TauCeti.LinearAlgebra.Quotient.Basic")}`Submodule.isTorsionFree_quotient_iff`). For
+a submodule of a torsion-free module over a Dedekind domain whose quotient is finitely generated,
+this is exactly being a direct summand. In particular, an injective homomorphism of finite free
+abelian groups is primitive precisely when its image has a complement.
 
 ## Main results
 
-* `Submodule.exists_isCompl_iff_isTorsionFree_quotient`: the direct-summand criterion.
+* {forward}`Submodule.exists_isCompl_iff_isTorsionFree_quotient`: the direct-summand criterion.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.5.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.5.
 -/
 
 public section

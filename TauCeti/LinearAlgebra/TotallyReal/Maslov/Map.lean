@@ -7,48 +7,52 @@ module
 
 public import TauCeti.Analysis.Complex.NormalizedDeterminant
 public import TauCeti.LinearAlgebra.TotallyReal.Maslov.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Maslov index of a loop moved by a loop of automorphisms
 
-Let `Λ` be a loop of maximal totally real subspaces of a complex normed space
-`E` and `B` a loop of complex-linear automorphisms of `E`. The pointwise image
-`t ↦ B t (Λ t)` (`TauCeti.TotallyRealLoop.map`) is again such a loop, and its Maslov index is
+Let $`\Lambda` be a loop of maximal totally real subspaces of a complex normed space $`E` and $`B` a
+loop of complex-linear automorphisms of $`E`. The pointwise image $`t \mapsto B(t)(\Lambda(t))`
+({name}`TauCeti.TotallyRealLoop.map`) is again such a loop, and its Maslov index is
 
-`μ(B Λ) = μ(Λ) + 2 deg (det B)`,
+$`\mu(B \Lambda) = \mu(\Lambda) + 2 \deg(\det B)`,
 
-where `deg (det B)` is the winding number of the loop of determinants, read as the degree of the
-circle loop `t ↦ det (B t) / ‖det (B t)‖` of normalized determinants
-(`ContinuousLinearEquiv.normalizedDet`, `TauCeti.TotallyRealLoop.maslovIndex_map`). The reason is
-that the Maslov phase
-`ρ(L₀, A L₀) = det A / conj (det A)` is multiplicative and that `z / conj z = (z / ‖z‖) ^ 2`
-for `z ≠ 0`. In particular a constant automorphism does not change the Maslov index
-(`TauCeti.TotallyRealLoop.maslovIndex_map_const`), and since the degree is a homotopy invariant,
-the Maslov index of `B Λ` only depends on the free homotopy class of the loop `B`
-(`TauCeti.TotallyRealLoop.maslovIndex_map_eq_of_homotopy`).
+where $`\deg(\det B)` is the winding number of the loop of determinants, read as the degree of the
+circle loop $`t \mapsto \det(B(t)) / \|\det(B(t))\|` of normalized determinants
+({name}`ContinuousLinearEquiv.normalizedDet`, {forward}`TauCeti.TotallyRealLoop.maslovIndex_map`).
+The reason is that the Maslov phase $`\rho(L_0, A(L_0)) = \det A / \operatorname{conj}(\det A)` is
+multiplicative and that $`z / \operatorname{conj}(z) = (z / \|z\|)^2` for $`z \ne 0`. In particular
+a constant automorphism does not change the Maslov index
+({forward}`TauCeti.TotallyRealLoop.maslovIndex_map_const`), and since the degree is a homotopy
+invariant, the Maslov index of $`B \Lambda` only depends on the free homotopy class of the loop $`B`
+({forward}`TauCeti.TotallyRealLoop.maslovIndex_map_eq_of_homotopy`).
 
 This is the product axiom of the Maslov index of totally real loops, complementing homotopy
-invariance and the normalization (`TauCeti.LinearAlgebra.TotallyReal.Maslov.Index`) and the
-direct-sum axiom (`TauCeti.LinearAlgebra.TotallyReal.Maslov.Prod`). It is the formula that
-controls a change of trivialization: the boundary Maslov index of a bundle pair over a surface
-with boundary is computed from the boundary loop in a trivialization, and two trivializations of a
-bundle over a disk differ along the boundary by a loop of automorphisms that extends over the disk,
-whose determinant therefore has degree zero.
+invariance and the normalization ({module}`TauCeti.LinearAlgebra.TotallyReal.Maslov.Index`) and the
+direct-sum axiom ({module -checked}`TauCeti.LinearAlgebra.TotallyReal.Maslov.Prod`). It is the
+formula that controls a change of trivialization: the boundary Maslov index of a bundle pair over a
+surface with boundary is computed from the boundary loop in a trivialization, and two
+trivializations of a bundle over a disk differ along the boundary by a loop of automorphisms that
+extends over the disk, whose determinant therefore has degree zero.
 
 ## Main declarations
 
-* `TauCeti.TotallyRealLoop.maslovIndex_map`: `μ(B Λ) = μ(Λ) + 2 deg (det B)`.
-* `TauCeti.TotallyRealLoop.maslovIndex_map_const`: a constant automorphism preserves the Maslov
-  index.
-* `TauCeti.TotallyRealLoop.maslovIndex_map_sub_maslovIndex`: the shift `μ(B Λ) - μ(Λ)` does not
-  depend on `Λ`.
-* `TauCeti.TotallyRealLoop.maslovIndex_map_eq_of_homotopy`: moving a loop by freely homotopic
-  loops of automorphisms gives loops with the same Maslov index.
+* {forward}`TauCeti.TotallyRealLoop.maslovIndex_map`:
+  $`\mu(B \Lambda) = \mu(\Lambda) + 2 \deg(\det B)`.
+* {forward}`TauCeti.TotallyRealLoop.maslovIndex_map_const`: a constant automorphism preserves the
+  Maslov index.
+* {forward}`TauCeti.TotallyRealLoop.maslovIndex_map_sub_maslovIndex`: the shift
+  $`\mu(B \Lambda) - \mu(\Lambda)` does not depend on $`\Lambda`.
+* {forward}`TauCeti.TotallyRealLoop.maslovIndex_map_eq_of_homotopy`: moving a loop by freely
+  homotopic loops of automorphisms gives loops with the same Maslov index.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix C.3 (the product axiom of the Maslov index of
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix C.3 (the product axiom of the Maslov index of
   loops of totally real subspaces).
 -/
 
@@ -62,9 +66,9 @@ namespace TotallyRealLoop
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (Λ : TotallyRealLoop E)
 
-/-- **The Maslov index under a loop of automorphisms.** If `B` is a loop of complex-linear
-automorphisms and `δ` is the circle loop of normalized determinants,
-`det (B t) = ‖det (B t)‖ δ t`, then `μ(B Λ) = μ(Λ) + 2 deg δ`. -/
+/-- *The Maslov index under a loop of automorphisms.* If {lean}`B` is a loop of complex-linear
+automorphisms and {lean}`δ` is the circle loop of normalized determinants,
+$`\det (B t) = \|\det (B t)\| \delta t`, then $`\mu(B \Lambda) = \mu(\Lambda) + 2 \deg \delta`. -/
 theorem maslovIndex_map (B : I → E ≃L[ℂ] E) (hB : Continuous fun t => (B t : E →L[ℂ] E))
     (hB01 : B 0 = B 1) {x : Circle} (δ : Path x x)
     (hδ : ∀ t, LinearMap.det ((B t).toLinearEquiv : E →ₗ[ℂ] E) =
@@ -91,7 +95,7 @@ theorem maslovIndex_map (B : I → E ≃L[ℂ] E) (hB : Continuous fun t => (B t
     ← Λ.maslovIndex_eq_degree hL₀ Λ.maslovPhasePath Λ.maslovPhasePath_apply]
   ring
 
-/-- **Naturality of the Maslov index.** Moving a loop of maximal totally real subspaces by a fixed
+/-- *Naturality of the Maslov index.* Moving a loop of maximal totally real subspaces by a fixed
 complex-linear automorphism does not change its Maslov index. -/
 @[simp]
 theorem maslovIndex_map_const (A : E ≃L[ℂ] E) :
@@ -99,10 +103,10 @@ theorem maslovIndex_map_const (A : E ≃L[ℂ] E) :
   rw [Λ.maslovIndex_map _ _ _ (Path.refl A.normalizedDet) fun _ => A.det_eq_norm_mul_normalizedDet,
     Circle.degree_refl, mul_zero, add_zero]
 
-/-- **The shift of the Maslov index under a loop of automorphisms does not depend on the loop it
-moves.** For any two loops `Λ` and `Γ` of maximal totally real subspaces,
-`μ(B Λ) - μ(Λ) = μ(B Γ) - μ(Γ)`: both are twice the degree of the loop of normalized determinants
-of `B`. -/
+/-- *The shift of the Maslov index under a loop of automorphisms does not depend on the loop it
+moves.* For any two loops {lean}`Λ` and {lean}`Γ` of maximal totally real subspaces,
+$`\mu(B \Lambda) - \mu(\Lambda) = \mu(B \Gamma) - \mu(\Gamma)`: both are twice the degree of the
+loop of normalized determinants of {lean}`B`. -/
 theorem maslovIndex_map_sub_maslovIndex (Γ : TotallyRealLoop E) (B : I → E ≃L[ℂ] E)
     (hB : Continuous fun t => (B t : E →L[ℂ] E)) (hB01 : B 0 = B 1) :
     (Λ.map B hB hB01).maslovIndex - Λ.maslovIndex =
@@ -116,9 +120,9 @@ theorem maslovIndex_map_sub_maslovIndex (Γ : TotallyRealLoop E) (B : I → E �
     Γ.maslovIndex_map _ _ _ δ fun t => (B t).det_eq_norm_mul_normalizedDet]
   ring
 
-/-- **Homotopy invariance in the frame.** If `B` is a free homotopy of loops of complex-linear
-automorphisms, `B (s, 0) = B (s, 1)` for every `s`, then moving a loop of maximal totally real
-subspaces by `B (0, ·)` or by `B (1, ·)` gives loops with the same Maslov index. -/
+/-- *Homotopy invariance in the frame.* If {lean}`B` is a free homotopy of loops of complex-linear
+automorphisms, $`B(s, 0) = B(s, 1)` for every $`s`, then moving a loop of maximal totally real
+subspaces by $`B (0, \cdot)` or by $`B (1, \cdot)` gives loops with the same Maslov index. -/
 theorem maslovIndex_map_eq_of_homotopy (B : I × I → E ≃L[ℂ] E)
     (hB : Continuous fun p => (B p : E →L[ℂ] E)) (hB01 : ∀ s, B (s, 0) = B (s, 1)) :
     (Λ.map (fun t => B (0, t)) (hB.comp (Continuous.prodMk_right 0)) (hB01 0)).maslovIndex =

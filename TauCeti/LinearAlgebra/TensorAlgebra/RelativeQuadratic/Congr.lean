@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Basic
 
+set_option doc.verso true
+
 /-!
 # Change of bimodule generators in relative quadratic presentations
 
@@ -16,9 +18,9 @@ two relation spaces induces an algebra equivalence.
 
 ## Source
 
-Adapted from the unpublished `DGAInfinity-11.1-remaining-milestones` formalisation
-by The Tau Ceti contributors, stage 06 (`06-direct-left-quadratic-dual.patch`,
-Git tree `d66d6bb4e5d6d32f0975552067654e80128a4989`).
+Adapted from the unpublished DGAInfinity-11.1-remaining-milestones formalisation
+by The Tau Ceti contributors, stage 06 (06-direct-left-quadratic-dual.patch,
+Git tree d66d6bb4e5d6d32f0975552067654e80128a4989).
 -/
 
 public section

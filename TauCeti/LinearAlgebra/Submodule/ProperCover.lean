@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covers by boundedly many proper subspaces have finite character
 
-Let `V` be a finite-dimensional vector space over a division ring `K`, let `A ⊆ V` and `t : ℕ`.
-If every finite subset of `A` is contained in the union of at most `t` proper subspaces of `V`,
-then so is `A` itself. Equivalently, if no `t` proper subspaces cover `A`, then some finite subset
-of `A` already has this property.
+Let $`V` be a finite-dimensional vector space over a division ring $`K`, let $`A \subseteq V` and
+$`t : \mathbb{N}`. If every finite subset of $`A` is contained in the union of at most $`t` proper
+subspaces of $`V`, then so is $`A` itself. Equivalently, if no $`t` proper subspaces cover $`A`,
+then some finite subset of $`A` already has this property.
 
 Finiteness theorems for linear equations in multiplicative groups of finite rank use this to pass
 from finite sets of solutions to the full solution set: a uniform bound for the number of proper
@@ -23,15 +26,15 @@ the ambient group.
 
 The proof follows the span/cover induction of Evertse–Schlickewei–Schmidt, Section 6.
 
-Finite-dimensionality is necessary: if `A` is a basis of an infinite-dimensional space, every
-finite subset of `A` lies in one proper subspace, but `A` spans the whole space.
+Finite-dimensionality is necessary: if $`A` is a basis of an infinite-dimensional space, every
+finite subset of $`A` lies in one proper subspace, but $`A` spans the whole space.
 
 ## Main results
 
-* `Submodule.exists_finite_subset_forall_not_subset_biUnion`: if no family of at most `t` proper
-  subspaces covers `A`, neither does any such family cover some finite subset of `A`.
-* `Submodule.exists_subset_biUnion_iff_forall_finite`: `A` is covered by at most `t` proper
-  subspaces if and only if each of its finite subsets is.
+* {forward}`Submodule.exists_finite_subset_forall_not_subset_biUnion`: if no family of at most $`t`
+  proper subspaces covers $`A`, neither does any such family cover some finite subset of $`A`.
+* {forward}`Submodule.exists_subset_biUnion_iff_forall_finite`: $`A` is covered by at most $`t`
+  proper subspaces if and only if each of its finite subsets is.
 
 ## References
 
@@ -48,9 +51,11 @@ namespace Submodule
 variable {K V : Type*} [DivisionRing K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   {A : Set V} {t : ℕ}
 
-/-- The span/cover induction: if no proper family of at most `t` subspaces covers `A`, then for
-each `k` some finite `F ⊆ A` forces every proper family `𝒲` of at most `t` subspaces covering `F`
-to have measure `∑ W ∈ 𝒲, finrank K (span K (W ∩ F))` at least `k`. -/
+/-- The span/cover induction: if no proper family of at most {lean}`t` subspaces covers {lean}`A`,
+then for each {lean}`k` some finite $`F \subseteq A` forces every proper family $`\mathcal{W}` of at
+most {lean}`t` subspaces covering $`F` to have measure
+$`\sum_{W \in \mathcal{W}} \operatorname{finrank}_K(\operatorname{span}_K(W \cap F))` at least
+{lean}`k`. -/
 private theorem exists_finite_subset_le_sum_finrank_span_inter
     (hA : ∀ 𝒲 : Finset (Submodule K V), #𝒲 ≤ t → (∀ W ∈ 𝒲, W ≠ ⊤) →
       ¬A ⊆ ⋃ W ∈ 𝒲, (W : Set V)) (k : ℕ) :
@@ -102,9 +107,9 @@ private theorem exists_finite_subset_le_sum_finrank_span_inter
       Finset.sum_lt_sum (fun W _ ↦ finrank_mono (hmono W))
         ⟨W₀, hW₀, finrank_lt_finrank_of_lt hlt⟩
 
-/-- **Finite witnesses for non-covering.** In a finite-dimensional vector space, if no family of
-at most `t` proper subspaces covers `A`, then some finite subset of `A` is not covered by any family
-of at most `t` proper subspaces either. -/
+/-- *Finite witnesses for non-covering.* In a finite-dimensional vector space, if no family of at
+most {lean}`t` proper subspaces covers {lean}`A`, then some finite subset of {lean}`A` is not
+covered by any family of at most {lean}`t` proper subspaces either. -/
 theorem exists_finite_subset_forall_not_subset_biUnion
     (hA : ∀ 𝒲 : Finset (Submodule K V), #𝒲 ≤ t → (∀ W ∈ 𝒲, W ≠ ⊤) →
       ¬A ⊆ ⋃ W ∈ 𝒲, (W : Set V)) :
@@ -121,9 +126,9 @@ theorem exists_finite_subset_forall_not_subset_biUnion
   have := hk 𝒲 ht hp hcover
   omega
 
-/-- **Covers by boundedly many proper subspaces have finite character.** In a finite-dimensional
-vector space, `A` is contained in the union of at most `t` proper subspaces if and only if every
-finite subset of `A` is. -/
+/-- *Covers by boundedly many proper subspaces have finite character.* In a finite-dimensional
+vector space, {lean}`A` is contained in the union of at most {lean}`t` proper subspaces if and only
+if every finite subset of {lean}`A` is. -/
 theorem exists_subset_biUnion_iff_forall_finite :
     (∃ 𝒲 : Finset (Submodule K V), #𝒲 ≤ t ∧ (∀ W ∈ 𝒲, W ≠ ⊤) ∧ A ⊆ ⋃ W ∈ 𝒲, (W : Set V)) ↔
       ∀ F ⊆ A, F.Finite → ∃ 𝒲 : Finset (Submodule K V),

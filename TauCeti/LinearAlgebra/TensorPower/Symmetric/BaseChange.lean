@@ -11,14 +11,16 @@ public import TauCeti.RingTheory.DividedPowerAlgebra.Coproduct
 import TauCeti.Algebra.Module.LinearMap.CompHom
 import TauCeti.LinearAlgebra.TensorProduct.Tower
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of symmetric tensors
 
-For projective modules, Roby's comparison `DividedPowerAlgebra.symmetricTensorEquiv`
-transports `DividedPowerAlgebra.baseChangeHomogeneousEquiv` to an equivalence between
+For projective modules, Roby's comparison {name}`DividedPowerAlgebra.symmetricTensorEquiv`
+transports {name}`DividedPowerAlgebra.baseChangeHomogeneousEquiv` to an equivalence between
 the scalar extension of the permutation invariants and the permutation invariants of the
 scalar-extended tensor power. Its underlying tensor-power map applies the coefficient map
-`m ↦ 1 ⊗ m` in every slot. This works over any scalar algebra, in particular for
+$`m \mapsto 1 \otimes m` in every slot. This works over any scalar algebra, in particular for
 restrictions of finite locally free modules to principal opens of an affine base.
 
 The comparison commutes with the bidegree coproduct on symmetric tensors.
@@ -56,8 +58,8 @@ theorem symmetricTensorsBaseChangeEquiv_comp_baseChange_symmetricTensorMap (n : 
     LinearEquiv.trans_apply, ← toLinearMap_symmetricTensorEquiv, ← LinearEquiv.coe_baseChange,
     LinearEquiv.symm_apply_apply]
 
-/-- `symmetricTensorMap` of the scalar extension `baseChangeHomogeneousEquiv` of `s ⊗ x` is the
-comparison applied to `s ⊗ symmetricTensorMap x`. -/
+/-- {name}`symmetricTensorMap` of the scalar extension {name}`baseChangeHomogeneousEquiv` of
+$`s \otimes x` is the comparison applied to $`s \otimes \operatorname{symmetricTensorMap}(x)`. -/
 theorem symmetricTensorMap_baseChangeHomogeneousEquiv_tmul (n : ℕ) (s : S)
     (x : homogeneousSubmodule (R := R) (M := M) n) :
     symmetricTensorMap S (S ⊗[R] M) n (baseChangeHomogeneousEquiv R M S n (s ⊗ₜ x)) =
@@ -119,7 +121,8 @@ theorem coe_symmetricTensorsBaseChangeEquiv_tmul (n : ℕ) (s : S)
     Submodule.subtype_apply, LinearMap.liftBaseChange_tmul, coe_symmetricTensorMap_apply, φ,
     LinearMap.coe_toLinearMapOfCompHom] using LinearMap.congr_fun he (s ⊗ₜ[R] x)
 
-/-- The diagonal tensor of `1 ⊗ m` is the scalar extension of the diagonal tensor of `m`. -/
+/-- The diagonal tensor of $`1 \otimes m` is the scalar extension of the diagonal tensor of
+{lean}`m`. -/
 @[simp]
 theorem symmetricTensorsBaseChangeEquiv_tmul_tprod_const (n : ℕ) (s : S) (m : M) :
     symmetricTensorsBaseChangeEquiv R M S n

@@ -11,6 +11,8 @@ public import TauCeti.RingTheory.DividedPowerAlgebra.Coproduct
 import Mathlib.LinearAlgebra.Contraction
 import TauCeti.LinearAlgebra.ExteriorPower.Basis
 
+set_option doc.verso true
+
 /-!
 # Duality between the symmetric tensor coproduct and symmetric multiplication
 

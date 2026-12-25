@@ -12,6 +12,8 @@ module
 
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Dual.Basic
 
+set_option doc.verso true
+
 /-!
 # Quadratic orthogonality over a finite product ring
 

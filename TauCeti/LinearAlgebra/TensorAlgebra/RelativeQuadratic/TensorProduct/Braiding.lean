@@ -9,11 +9,13 @@ public import TauCeti.Algebra.Group.AddChar.Nat
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Grading
 public import TauCeti.RingTheory.GradedAlgebra.BraidedTensorProduct.Basic
 
+set_option doc.verso true
+
 /-!
 # Braiding relative quadratic algebras by tensor length
 
-Crossing an element of right length `j` with one of left length `i` contributes
-the scalar `q ^ (j * i)`. Parameter one gives the ordinary tensor product,
+Crossing an element of right length $`j` with one of left length $`i` contributes
+the scalar $`q^{j \cdot i}`. Parameter one gives the ordinary tensor product,
 and parameter minus one gives the sign braiding. Checking the four crossings of
 base elements and generators suffices to construct a map out of the product.
 -/

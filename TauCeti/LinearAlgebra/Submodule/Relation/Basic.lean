@@ -7,19 +7,22 @@ module
 
 public import Mathlib.Basic.Rel
 public import Mathlib.LinearAlgebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of linear relations
 
-A submodule of `M × N` is a linear relation from `M` to `N`. Relational composition
-eliminates the shared coordinate. It is associative, has the diagonal as identity,
-and agrees with composition of linear maps on graphs. When a map `(S, T) : Z → X × Y`
-parametrizes the pairs whose images under `A : X → M × N` and `B : Y → N × P` match in `N`,
-the composite of the ranges of `A` and `B` is the range of the induced map `Z → M × P`
-(`Submodule.range_prod_eq_relComp_range`). Unlike a partial linear map,
-a linear relation can have several outputs for one input. The underlying set of the
-composite is Mathlib's `SetRel.comp` of the underlying sets, and the laws below are
-transported from the corresponding `SetRel` lemmas.
+A submodule of $`M \times N` is a linear relation from $`M` to $`N`. Relational composition
+eliminates the shared coordinate. It is associative, has the diagonal as identity, and agrees with
+composition of linear maps on graphs. When a map $`(S, T) : Z \to X \times Y` parametrizes the pairs
+whose images under $`A : X \to M \times N` and $`B : Y \to N \times P` match in $`N`, the composite
+of the ranges of $`A` and $`B` is the range of the induced map $`Z \to M \times P`
+({forward}`Submodule.range_prod_eq_relComp_range`). Unlike a partial linear map, a linear relation
+can have several outputs for one input. The underlying set of the composite is Mathlib's
+{name}`SetRel.comp` of the underlying sets, and the laws below are transported from the
+corresponding {name}`SetRel` lemmas.
 
 This operation is used for the tangent spaces of composed Lagrangian correspondences.
 -/
@@ -34,9 +37,9 @@ variable {R M N P Q : Type*} [Semiring R]
 
 open scoped SetRel
 
-/-- Compose linear relations by eliminating the common coordinate. The first relation
-goes from `M` to `N` and the second from `N` to `P`. The underlying set is the
-`SetRel` composite of the underlying sets. -/
+/-- Compose linear relations by eliminating the common coordinate. The first relation goes from
+{lean}`M` to {lean}`N` and the second from {lean}`N` to {lean}`P`. The underlying set is the
+{name}`SetRel` composite of the underlying sets. -/
 def relComp (L : Submodule R (M × N)) (K : Submodule R (N × P)) :
     Submodule R (M × P) where
   carrier := (L : SetRel M N) ○ (K : SetRel N P)
@@ -48,7 +51,7 @@ def relComp (L : Submodule R (M × N)) (K : Submodule R (N × P)) :
     rintro c x ⟨y, hy, hy'⟩
     exact ⟨c • y, L.smul_mem c hy, K.smul_mem c hy'⟩
 
-/-- The underlying relation of a composite is the `SetRel` composite. -/
+/-- The underlying relation of a composite is the {name}`SetRel` composite. -/
 @[simp]
 theorem coe_relComp (L : Submodule R (M × N)) (K : Submodule R (N × P)) :
     (L.relComp K : SetRel M P) = (L : SetRel M N) ○ (K : SetRel N P) := by
@@ -104,9 +107,9 @@ section Range
 variable {X Y Z : Type*} [AddCommMonoid X] [Module R X] [AddCommMonoid Y] [Module R Y]
   [AddCommMonoid Z] [Module R Z]
 
-/-- If `S` and `T` send every `z` to a pair whose images under `A` and `B` match in the middle
-coordinate, then the outer coordinates of `z ↦ (A (S z), B (T z))` lie in the composite of the
-ranges of `A` and `B`. -/
+/-- If {lean}`S` and {lean}`T` send every $`z` to a pair whose images under {lean}`A` and {lean}`B`
+match in the middle coordinate, then the outer coordinates of {lean}`fun z ↦ (A (S z), B (T z))` lie
+in the composite of the ranges of {lean}`A` and {lean}`B`. -/
 theorem range_prod_le_relComp_range {A : X →ₗ[R] M × N} {B : Y →ₗ[R] N × P} {S : Z →ₗ[R] X}
     {T : Z →ₗ[R] Y} (hST : ∀ z, (A (S z)).2 = (B (T z)).1) :
     LinearMap.range ((LinearMap.fst R M N ∘ₗ A ∘ₗ S).prod (LinearMap.snd R N P ∘ₗ B ∘ₗ T)) ≤
@@ -114,9 +117,10 @@ theorem range_prod_le_relComp_range {A : X →ₗ[R] M × N} {B : Y →ₗ[R] N 
   rintro _ ⟨z, rfl⟩
   exact ⟨(A (S z)).2, ⟨S z, rfl⟩, ⟨T z, by simp [hST]⟩⟩
 
-/-- **Ranges of a fibre-product presentation.** Suppose `(S, T) : Z → X × Y` maps onto the pairs
-`(x, y)` with `(A x).2 = (B y).1`. Then the composite of the ranges of `A` and `B` is exactly
-the range of the map `z ↦ ((A (S z)).1, (B (T z)).2)`. -/
+/-- *Ranges of a fibre-product presentation.* Suppose $`(S, T) : Z \to X \times Y` maps onto the
+pairs $`(x, y)` with {lean}`∀ (x : X) (y : Y), (A x).2 = (B y).1 → True`. Then the composite of the
+ranges of {lean}`A` and {lean}`B` is exactly the range of the map
+{lean}`fun z ↦ ((A (S z)).1, (B (T z)).2)`. -/
 theorem range_prod_eq_relComp_range {A : X →ₗ[R] M × N} {B : Y →ₗ[R] N × P} {S : Z →ₗ[R] X}
     {T : Z →ₗ[R] Y} (hST : ∀ z, (A (S z)).2 = (B (T z)).1)
     (hsurj : ∀ x y, (A x).2 = (B y).1 → ∃ z, S z = x ∧ T z = y) :

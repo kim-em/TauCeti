@@ -9,24 +9,29 @@ public import Mathlib.Data.ZMod.QuotientRing
 public import Mathlib.SetTheory.Cardinal.Finite
 public import TauCeti.LinearAlgebra.Unimodular
 import TauCeti.Data.Fin.VecNotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting unimodular vectors over products of rings
 
-The `Nat.card` of the unimodular coordinate vectors `v : ι → R` is invariant under ring
+The {name}`Nat.card` of the unimodular coordinate vectors $`v : \iota \to R` is invariant under ring
 isomorphisms and multiplicative over a finite family of factors. Each infinite row set contributes
 zero. Through the Chinese remainder theorem this gives multiplicativity in coprime moduli.
 Modulo a prime power with finitely many coordinates, the count is the local-ring count
-`TauCeti.IsLocalRing.card_isUnimodular`.
+{name (scope := "TauCeti.RingTheory.LocalRing.Card")}`TauCeti.IsLocalRing.card_isUnimodular`.
 
 ## Main results
 
-* `TauCeti.Module.card_isUnimodular_congr`: ring isomorphisms preserve the cardinality.
-* `TauCeti.Module.card_isUnimodular_prod`: the binary product formula.
-* `TauCeti.Module.card_isUnimodular_pi`: the product of the `Nat.card` values for a finite family.
-* `TauCeti.Module.infinite_orbitQuotient_unimodular_fin_two`: an infinite semiring has infinitely
-  many unit orbits of unimodular pairs.
-* `TauCeti.Module.card_isUnimodular_zmod_mul`: the `Nat.card` values multiply for coprime moduli.
+* {forward}`TauCeti.Module.card_isUnimodular_congr`: ring isomorphisms preserve the cardinality.
+* {forward}`TauCeti.Module.card_isUnimodular_prod`: the binary product formula.
+* {forward}`TauCeti.Module.card_isUnimodular_pi`: the product of the {name}`Nat.card` values for a
+  finite family.
+* {forward}`TauCeti.Module.infinite_orbitQuotient_unimodular_fin_two`: an infinite semiring has
+  infinitely many unit orbits of unimodular pairs.
+* {forward}`TauCeti.Module.card_isUnimodular_zmod_mul`: the {name}`Nat.card` values multiply for
+  coprime moduli.
 -/
 
 public section
@@ -38,7 +43,7 @@ universe u v
 variable {ι : Type*} {R : Type u} {S : Type v} [Semiring R] [Semiring S]
 
 variable (ι) in
-/-- Ring isomorphisms preserve the `Nat.card` of unimodular coordinate vectors. -/
+/-- Ring isomorphisms preserve the {name}`Nat.card` of unimodular coordinate vectors. -/
 theorem card_isUnimodular_congr (e : R ≃+* S) :
     Nat.card {v : ι → S // Module.IsUnimodular S v} =
       Nat.card {v : ι → R // Module.IsUnimodular R v} :=
@@ -46,8 +51,8 @@ theorem card_isUnimodular_congr (e : R ≃+* S) :
     (e.isUnimodular_comp_iff).symm)).symm
 
 variable (ι) in
-/-- The `Nat.card` of unimodular rows over a finite product of semirings is the product of
-the corresponding `Nat.card` values over its factors, each of which is zero for an infinite row
+/-- The {name}`Nat.card` of unimodular rows over a finite product of semirings is the product of the
+corresponding {name}`Nat.card` values over its factors, each of which is zero for an infinite row
 set. -/
 theorem card_isUnimodular_pi {κ : Type*} [Fintype κ] (B : κ → Type*) [∀ k, Semiring (B k)] :
     Nat.card {v : ι → ∀ k, B k // Module.IsUnimodular (∀ k, B k) v} =
@@ -57,7 +62,7 @@ theorem card_isUnimodular_pi {κ : Type*} [Fintype κ] (B : κ → Type*) [∀ k
     fun _ ↦ isUnimodular_pi_pi_iff).trans Equiv.subtypePiEquivPi)
 
 /-- An infinite semiring has infinitely many unit orbits of unimodular pairs, represented by the
-rows `![x, 1]`. -/
+rows {forward_lean}`![x, 1]`. -/
 theorem infinite_orbitQuotient_unimodular_fin_two (R : Type*) [Semiring R] [Infinite R] :
     Infinite (MulAction.orbitRel.Quotient Rˣ (unimodularSubMulAction R (Fin 2 → R))) := by
   refine Infinite.of_injective (fun x : R ↦ Quotient.mk _ ⟨![x, 1],
@@ -69,8 +74,8 @@ theorem infinite_orbitQuotient_unimodular_fin_two (R : Type*) [Semiring R] [Infi
     simpa only [SubMulAction.val_smul, Units.smul_def] using congrArg Subtype.val hu)
 
 variable (ι R S) in
-/-- The `Nat.card` of unimodular coordinate vectors over a binary product of semirings is the
-product of the corresponding `Nat.card` values over the factors. -/
+/-- The {name}`Nat.card` of unimodular coordinate vectors over a binary product of semirings is the
+product of the corresponding {name}`Nat.card` values over the factors. -/
 theorem card_isUnimodular_prod :
     Nat.card {v : ι → R × S // Module.IsUnimodular (R × S) v} =
       Nat.card {v : ι → R // Module.IsUnimodular R v} *
@@ -80,9 +85,9 @@ theorem card_isUnimodular_prod :
     fun _ ↦ isUnimodular_pi_prod_iff).trans Equiv.subtypeProdEquivProd)
 
 variable (ι) in
-/-- **Chinese remainder theorem for unimodular vectors.** For coprime moduli, the `Nat.card`
-of unimodular coordinate vectors modulo `Q₁ Q₂` is the product of the `Nat.card` values modulo
-`Q₁` and `Q₂`. Each infinite row set has `Nat.card` zero. -/
+/-- *Chinese remainder theorem for unimodular vectors.* For coprime moduli, the {name}`Nat.card` of
+unimodular coordinate vectors modulo $`Q_1 Q_2` is the product of the {name}`Nat.card` values modulo
+{lean}`Q₁` and {lean}`Q₂`. Each infinite row set has {name}`Nat.card` zero. -/
 theorem card_isUnimodular_zmod_mul {Q₁ Q₂ : ℕ} (h : Q₁.Coprime Q₂) :
     Nat.card {v : ι → ZMod (Q₁ * Q₂) // Module.IsUnimodular (ZMod (Q₁ * Q₂)) v} =
       Nat.card {v : ι → ZMod Q₁ // Module.IsUnimodular (ZMod Q₁) v} *

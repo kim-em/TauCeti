@@ -9,6 +9,8 @@ public import Mathlib.Order.Minimal
 public import TauCeti.Logic.Modal.Derivability
 import Mathlib.Order.TeichmullerTukey
 
+set_option doc.verso true
+
 /-!
 # Maximal consistent sets in normal modal logic
 
@@ -19,7 +21,7 @@ types of propositional variables.
 
 ## References
 
-* Richard Zach, *Boxes and Diamonds*, Fall 2025, Definition 3.39, Proposition 3.40,
+* Richard Zach, _Boxes and Diamonds_, Fall 2025, Definition 3.39, Proposition 3.40,
   Definition 4.1, Proposition 4.2, Theorem 4.3 and Corollary 4.4.
 -/
 
@@ -126,7 +128,7 @@ theorem isMaxConsistent_iff_maximal :
     refine ⟨hΓ.prop, fun φ => ?_⟩
     exact (hΓ.prop.insert_or_insert_neg φ).imp (hmem _) (hmem _)
 
-/-- **Lindenbaum's lemma**. Every consistent set extends to a maximal consistent set. -/
+/-- *Lindenbaum's lemma*. Every consistent set extends to a maximal consistent set. -/
 theorem exists_isMaxConsistent_of_consistent (hΓ : Consistent Ax Γ) :
     ∃ Δ, Γ ⊆ Δ ∧ IsMaxConsistent Ax Δ := by
   have hfin : Order.IsOfFiniteCharacter {Δ | Consistent Ax Δ} := by

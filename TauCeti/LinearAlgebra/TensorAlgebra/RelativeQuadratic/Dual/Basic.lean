@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.TensorProduct.Module
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.RightDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right quadratic duals of relative quadratic algebras
@@ -19,10 +22,11 @@ the order-reversing duality equivalence.
 
 ## Source
 
-The lemma `restrictDual_eq_zero_iff` follows the unpublished
-`DGAInfinity-11.1-remaining-milestones` formalisation by The Tau Ceti contributors,
-stage 05 (`05-mixed-double-orthogonality.patch`, Git tree
-`7ccad13929f67629b4b46b1d4aab9584addd5a91`).
+The lemma
+{forward (full := TauCeti.RelativeQuadraticAlgebra.restrictDual_eq_zero_iff)}`restrictDual_eq_zero_iff`
+follows the unpublished DGAInfinity-11.1-remaining-milestones formalisation by The Tau Ceti
+contributors, stage 05 (05-mixed-double-orthogonality.patch, Git tree
+7ccad13929f67629b4b46b1d4aab9584addd5a91).
 -/
 
 public section
@@ -132,7 +136,7 @@ theorem mem_orthogonal_iff (z : U) : z ∈ orthogonal R ↔
     ∀ r ∈ R, BimoduleRightDual.tensorBimoduleMap k S V V z r = 0 := by
   rw [orthogonal, LinearMap.mem_ker, LinearMap.comp_apply, restrictDual_eq_zero_iff]
 
-/-- A pure dual tensor is restricted in the order `f (g x • y)`. -/
+/-- A pure dual tensor is restricted in the order {lean}`f (g x • y)`. -/
 theorem restrictDual_tmul_tmul (f g : D V) (x y : V)
     (hr : BalancedTensorProduct.tmul k S x y ∈ R) :
     restrictDual R (BimoduleRightDual.tensorBimoduleMap k S V V

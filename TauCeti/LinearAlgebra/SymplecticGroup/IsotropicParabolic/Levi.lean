@@ -10,60 +10,69 @@ public import TauCeti.GroupTheory.GroupExtension.Of.Surjective
 public import TauCeti.LinearAlgebra.SymplecticGroup.IsotropicParabolic.Basic
 import Mathlib.Algebra.Group.Submonoid.Units
 import TauCeti.Data.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Levi decomposition of an isotropic parabolic as a semidirect product
 
-Keep the notation of `TauCeti.LinearAlgebra.SymplecticGroup.IsotropicParabolic.Basic`: coordinates
-`ι ⊕ κ ⊕ ι`, the Gram matrix `Ω = [[0, 0, 1], [0, J₀, 0], [-1, 0, 0]]` and the stabilizer `P` of
-the isotropic block `U = R^ι`. Write `Sp(J₀)` for the group of units of the monoid
-`Matrix.isometryMatrices J₀` of matrices `D` with `Dᵀ J₀ D = J₀`.
+Keep the notation of {module}`TauCeti.LinearAlgebra.SymplecticGroup.IsotropicParabolic.Basic`:
+coordinates $`\iota \oplus \kappa \oplus \iota`, the Gram matrix
+$`\Omega = [[0, 0, 1], [0, J_0, 0], [-1, 0, 0]]` and the stabilizer $`P` of the isotropic block
+$`U = R^{\iota}`. Write $`\operatorname{Sp}(J_0)` for the group of units of the monoid
+{name}`Matrix.isometryMatrices` (at $`J_0`) of matrices $`D` with $`D^T J_0 D = J_0`.
 
-The diagonal blocks `(A, D)` of the elements of `P`, in positions `(1, 1)` and `(2, 2)`, are
-multiplicative, because `P` consists of block upper triangular matrices. On the group of units
-of `P` they give the **Levi projection**
+The diagonal blocks $`(A, D)` of the elements of $`P`, in positions $`(1, 1)` and $`(2, 2)`, are
+multiplicative, because $`P` consists of block upper triangular matrices. On the group of units
+of $`P` they give the *Levi projection*
 
-`P → GL_ι(R) × Sp(J₀)`,  `g ↦ (A, D)`
+$`P \to \operatorname{GL}_\iota(R) \times \operatorname{Sp}(J_0)`,  $`g \mapsto (A, D)`
 
-(`TauCeti.IsotropicParabolic.leviProjection`), split by the block diagonal Levi matrices
-`(A, D) ↦ l(A, D) = diag(A, D, A⁻ᵀ)` (`TauCeti.IsotropicParabolic.leviSection`). Its kernel
-`TauCeti.IsotropicParabolic.unipotentSubgroup` consists exactly of the unipotent matrices
-`u(Y, Z)` (`TauCeti.IsotropicParabolic.mem_unipotentSubgroup_iff`). Mathlib's theorem on split
-group extensions, `GroupExtension.Splitting.semidirectProductMulEquiv`, then gives the Levi
-decomposition as a semidirect product
+({forward}`TauCeti.IsotropicParabolic.leviProjection`), split by the block diagonal Levi matrices
+$`(A, D) \mapsto l(A, D) = \operatorname{diag}(A, D, A^{-T})`
+({forward}`TauCeti.IsotropicParabolic.leviSection`). Its kernel
+{forward}`TauCeti.IsotropicParabolic.unipotentSubgroup` consists exactly of the unipotent matrices
+$`u(Y, Z)` ({forward}`TauCeti.IsotropicParabolic.mem_unipotentSubgroup_iff`). Mathlib's theorem on
+split group extensions, {name}`GroupExtension.Splitting.semidirectProductMulEquiv`, then gives the
+Levi decomposition as a semidirect product
 
-`U_P ⋊ (GL_ι(R) × Sp(J₀)) ≃* P`
+$`U_P \rtimes (\operatorname{GL}_\iota(R) \times \operatorname{Sp}(J_0)) \simeq_{*} P`
 
-(`TauCeti.IsotropicParabolic.leviDecompositionMulEquiv`), where the Levi factor acts on the
-unipotent matrices by `(A, D) · u(Y, Z) = u(D Y Aᵀ, A Z Aᵀ)`
-(`TauCeti.IsotropicParabolic.coe_leviConjugation_apply_eq_unipotent`). For `J₀` of non-zero-divisor
-determinant, for instance the standard symplectic form, every element of `P` is a unit
-(`TauCeti.IsotropicParabolic.isUnit_of_isRegular_det`), so this describes the whole stabilizer. As
-in the companion file, no division by `2` occurs, so all of this holds in characteristic `2`.
+({forward}`TauCeti.IsotropicParabolic.leviDecompositionMulEquiv`), where the Levi factor acts on the
+unipotent matrices by $`(A, D) \cdot u(Y, Z) = u(D Y A^T, A Z A^T)`
+({forward}`TauCeti.IsotropicParabolic.coe_leviConjugation_apply_eq_unipotent`). For $`J_0` of
+non-zero-divisor determinant, for instance the standard symplectic form, every element of $`P` is a
+unit ({name}`TauCeti.IsotropicParabolic.isUnit_of_isRegular_det`), so this describes the whole
+stabilizer. As in the companion file, no division by $`2` occurs, so all of this holds in
+characteristic $`2`.
 
 The packaging as a split group extension, its splitting, the conjugation action and the
 semidirect-product equivalence, together with their names, follows the Levi decomposition
-`TauCeti.Cocharacter.leviDecompositionMulEquiv` of the parabolic subgroup of a cocharacter, in
-`TauCeti.Algebra.AlgebraicGroup.Dynamic.LeviDecomposition.Basic`.
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Dynamic.LeviDecomposition.Basic")}`TauCeti.Cocharacter.leviDecompositionMulEquiv`
+of the parabolic subgroup of a cocharacter, in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Dynamic.LeviDecomposition.Basic`.
 
 ## Main definitions
 
-* `TauCeti.IsotropicParabolic.leviPart`: the multiplicative diagonal blocks `(A, D)` of the
-  stabilizer monoid.
-* `TauCeti.IsotropicParabolic.leviProjection` and `TauCeti.IsotropicParabolic.leviSection`: the
-  split projection of the group of units of the stabilizer onto `GL_ι(R) × Sp(J₀)`.
-* `TauCeti.IsotropicParabolic.unipotentSubgroup`: its kernel, with the elements
-  `TauCeti.IsotropicParabolic.unipotentSubgroupMk` given by coordinates `(Y, Z)`.
-* `TauCeti.IsotropicParabolic.leviGroupExtension` and
-  `TauCeti.IsotropicParabolic.leviGroupExtensionSplitting`: the split extension
-  `1 → U_P → P → GL_ι(R) × Sp(J₀) → 1`.
-* `TauCeti.IsotropicParabolic.leviConjugation`: the conjugation action of the Levi factor on the
-  kernel.
-* `TauCeti.IsotropicParabolic.leviDecompositionMulEquiv`: the semidirect-product decomposition.
+* {forward}`TauCeti.IsotropicParabolic.leviPart`: the multiplicative diagonal blocks $`(A, D)` of
+  the stabilizer monoid.
+* {forward}`TauCeti.IsotropicParabolic.leviProjection` and
+  {forward}`TauCeti.IsotropicParabolic.leviSection`: the split projection of the group of units of
+  the stabilizer onto $`\operatorname{GL}_\iota(R) \times \operatorname{Sp}(J_0)`.
+* {forward}`TauCeti.IsotropicParabolic.unipotentSubgroup`: its kernel, with the elements
+  {forward}`TauCeti.IsotropicParabolic.unipotentSubgroupMk` given by coordinates $`(Y, Z)`.
+* {forward}`TauCeti.IsotropicParabolic.leviGroupExtension` and
+  {forward}`TauCeti.IsotropicParabolic.leviGroupExtensionSplitting`: the split extension
+  $`1 \to U_P \to P \to \operatorname{GL}_\iota(R) \times \operatorname{Sp}(J_0) \to 1`.
+* {forward}`TauCeti.IsotropicParabolic.leviConjugation`: the conjugation action of the Levi factor
+  on the kernel.
+* {forward}`TauCeti.IsotropicParabolic.leviDecompositionMulEquiv`: the semidirect-product
+  decomposition.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §24.6 (symplectic groups and isotropic flags).
+* J. S. Milne, _Algebraic Groups_ (2017), §24.6 (symplectic groups and isotropic flags).
 -/
 
 public section
@@ -86,10 +95,10 @@ private theorem toBlocks₂₂_toBlocks₁₁_mul {g h : Matrix (ι ⊕ κ ⊕ �
     toBlocks₁₁_mul_of_toBlocks₂₁_eq_zero (toBlocks₂₁_toBlocks₂₂_eq_zero hh)]
 
 variable (ι J₀) in
-/-- The diagonal blocks `(A, D)` of an element of the stabilizer, in positions `(1, 1)` and
-`(2, 2)`. They are multiplicative because the elements of the stabilizer are block upper
-triangular, and `D` preserves `J₀`
-(`TauCeti.IsotropicParabolic.toBlocks₂₂_toBlocks₁₁_mem_isometryMatrices`). -/
+/-- The diagonal blocks $`(A, D)` of an element of the stabilizer, in positions $`(1, 1)` and
+$`(2, 2)`. They are multiplicative because the elements of the stabilizer are block upper
+triangular, and $`D` preserves {lean}`J₀`
+({name}`TauCeti.IsotropicParabolic.toBlocks₂₂_toBlocks₁₁_mem_isometryMatrices`). -/
 def leviPart : stabilizer ι J₀ →* Matrix ι ι R × isometryMatrices J₀ where
   toFun g := ((g : Matrix (ι ⊕ κ ⊕ ι) (ι ⊕ κ ⊕ ι) R).toBlocks₁₁,
     ⟨(g : Matrix (ι ⊕ κ ⊕ ι) (ι ⊕ κ ⊕ ι) R).toBlocks₂₂.toBlocks₁₁,
@@ -99,15 +108,15 @@ def leviPart : stabilizer ι J₀ →* Matrix ι ι R × isometryMatrices J₀ w
     (toBlocks₁₁_mul_of_toBlocks₂₁_eq_zero (mem_stabilizer_iff.1 h.property).2)
     (Subtype.ext (toBlocks₂₂_toBlocks₁₁_mul g.property h.property))
 
-/-- The first component of `TauCeti.IsotropicParabolic.leviPart` is the block in position
-`(1, 1)`. -/
+/-- The first component of {name}`TauCeti.IsotropicParabolic.leviPart` is the block in position
+$`(1, 1)`. -/
 @[simp]
 theorem leviPart_apply_fst (g : stabilizer ι J₀) :
     (leviPart ι J₀ g).1 = (g : Matrix (ι ⊕ κ ⊕ ι) (ι ⊕ κ ⊕ ι) R).toBlocks₁₁ :=
   (rfl)
 
-/-- The second component of `TauCeti.IsotropicParabolic.leviPart` is the block in position
-`(2, 2)`. -/
+/-- The second component of {name}`TauCeti.IsotropicParabolic.leviPart` is the block in position
+$`(2, 2)`. -/
 @[simp]
 theorem coe_leviPart_apply_snd (g : stabilizer ι J₀) :
     ((leviPart ι J₀ g).2 : Matrix κ κ R) =
@@ -117,19 +126,22 @@ theorem coe_leviPart_apply_snd (g : stabilizer ι J₀) :
 /-! ### The Levi projection and its section -/
 
 variable (ι J₀) in
-/-- **The Levi projection** `P → GL_ι(R) × Sp(J₀)` of the group of units of the stabilizer,
-sending an element to its diagonal blocks `(A, D)` in positions `(1, 1)` and `(2, 2)`. -/
+/-- *The Levi projection* $`P \to \operatorname{GL}_\iota(R) \times \operatorname{Sp}(J_0)` of the
+group of units of the stabilizer, sending an element to its diagonal blocks $`(A, D)` in positions
+$`(1, 1)` and $`(2, 2)`. -/
 noncomputable def leviProjection : (stabilizer ι J₀)ˣ →* GL ι R × (isometryMatrices J₀)ˣ :=
   MulEquiv.prodUnits.toMonoidHom.comp (Units.map (leviPart ι J₀))
 
-/-- The `GL_ι(R)` component of the Levi projection is the block in position `(1, 1)`. -/
+/-- The $`\operatorname{GL}_{\iota}(R)` component of the Levi projection is the block in position
+$`(1, 1)`. -/
 @[simp]
 theorem coe_leviProjection_apply_fst (g : (stabilizer ι J₀)ˣ) :
     ((leviProjection ι J₀ g).1 : Matrix ι ι R) =
       ((g : stabilizer ι J₀) : Matrix (ι ⊕ κ ⊕ ι) (ι ⊕ κ ⊕ ι) R).toBlocks₁₁ :=
   (rfl)
 
-/-- The `Sp(J₀)` component of the Levi projection is the block in position `(2, 2)`. -/
+/-- The $`\operatorname{Sp}(J_0)` component of the Levi projection is the block in position
+$`(2, 2)`. -/
 @[simp]
 theorem coe_leviProjection_apply_snd (g : (stabilizer ι J₀)ˣ) :
     (((leviProjection ι J₀ g).2 : isometryMatrices J₀) : Matrix κ κ R) =
@@ -137,7 +149,7 @@ theorem coe_leviProjection_apply_snd (g : (stabilizer ι J₀)ˣ) :
   (rfl)
 
 /-- An element lies in the kernel of the Levi projection exactly when its diagonal blocks in
-positions `(1, 1)` and `(2, 2)` are identity matrices. -/
+positions $`(1, 1)` and $`(2, 2)` are identity matrices. -/
 theorem leviProjection_eq_one_iff {g : (stabilizer ι J₀)ˣ} :
     leviProjection ι J₀ g = 1 ↔
       ((g : stabilizer ι J₀) : Matrix (ι ⊕ κ ⊕ ι) (ι ⊕ κ ⊕ ι) R).toBlocks₁₁ = 1 ∧
@@ -145,7 +157,8 @@ theorem leviProjection_eq_one_iff {g : (stabilizer ι J₀)ˣ} :
   simp only [Prod.ext_iff, Units.ext_iff, Subtype.ext_iff, coe_leviProjection_apply_fst,
     coe_leviProjection_apply_snd, Prod.fst_one, Prod.snd_one, Units.val_one, OneMemClass.coe_one]
 
-/-- A Levi matrix `l(A, D)` with `D` invertible in `Sp(J₀)`, as a unit of the stabilizer. -/
+/-- A Levi matrix $`l(A, D)` with $`D` invertible in $`\operatorname{Sp}(J_0)`, as a unit of the
+stabilizer. -/
 private noncomputable def leviUnit (x : GL ι R × (isometryMatrices J₀)ˣ) :
     (stabilizer ι J₀)ˣ where
   val := ⟨levi x.1 ((x.2 : isometryMatrices J₀) : Matrix κ κ R),
@@ -161,23 +174,24 @@ private noncomputable def leviUnit (x : GL ι R × (isometryMatrices J₀)ˣ) :
       Submonoid.coe_inv_val_mul_coe_val, levi_one_one, OneMemClass.coe_one]
 
 variable (ι J₀) in
-/-- **The Levi section** `GL_ι(R) × Sp(J₀) → P`, `(A, D) ↦ l(A, D) = diag(A, D, A⁻ᵀ)`, a right
-inverse of `TauCeti.IsotropicParabolic.leviProjection`
-(`TauCeti.IsotropicParabolic.leviProjection_leviSection`). -/
+/-- *The Levi section* $`\operatorname{GL}_\iota(R) \times \operatorname{Sp}(J_0) \to P`,
+$`(A, D) \mapsto l(A, D) = \operatorname{diag}(A, D, A^{-T})`, a right inverse of
+{name}`TauCeti.IsotropicParabolic.leviProjection`
+({forward}`TauCeti.IsotropicParabolic.leviProjection_leviSection`). -/
 noncomputable def leviSection : GL ι R × (isometryMatrices J₀)ˣ →* (stabilizer ι J₀)ˣ where
   toFun := leviUnit
   map_one' := Units.ext <| Subtype.ext <| by simp [leviUnit]
   map_mul' x y := Units.ext <| Subtype.ext <| by simp [leviUnit]
 
-/-- The Levi section sends `(A, D)` to the Levi matrix `l(A, D)`. -/
+/-- The Levi section sends $`(A, D)` to the Levi matrix $`l(A, D)`. -/
 @[simp]
 theorem coe_leviSection_apply (x : GL ι R × (isometryMatrices J₀)ˣ) :
     ((leviSection ι J₀ x : stabilizer ι J₀) : Matrix (ι ⊕ κ ⊕ ι) (ι ⊕ κ ⊕ ι) R) =
       levi x.1 ((x.2 : isometryMatrices J₀) : Matrix κ κ R) :=
   (rfl)
 
-/-- The Levi section is a right inverse of the Levi projection: the diagonal blocks of `l(A, D)`
-are `A` and `D`. -/
+/-- The Levi section is a right inverse of the Levi projection: the diagonal blocks of $`l(A, D)`
+are $`A` and $`D`. -/
 @[simp]
 theorem leviProjection_leviSection (x : GL ι R × (isometryMatrices J₀)ˣ) :
     leviProjection ι J₀ (leviSection ι J₀ x) = x := by
@@ -193,18 +207,18 @@ theorem leviProjection_surjective : Function.Surjective (leviProjection ι J₀)
 /-! ### The unipotent kernel -/
 
 variable (ι J₀) in
-/-- The kernel of the Levi projection. Its elements are exactly the unipotent matrices `u(Y, Z)`
-(`TauCeti.IsotropicParabolic.mem_unipotentSubgroup_iff`). -/
+/-- The kernel of the Levi projection. Its elements are exactly the unipotent matrices $`u(Y, Z)`
+({forward}`TauCeti.IsotropicParabolic.mem_unipotentSubgroup_iff`). -/
 noncomputable def unipotentSubgroup : Subgroup (stabilizer ι J₀)ˣ :=
   (leviProjection ι J₀).ker
 
-/-- `TauCeti.IsotropicParabolic.unipotentSubgroup` is the kernel of the Levi projection, by
+/-- {name}`TauCeti.IsotropicParabolic.unipotentSubgroup` is the kernel of the Levi projection, by
 definition. -/
 theorem unipotentSubgroup_def : unipotentSubgroup ι J₀ = (leviProjection ι J₀).ker :=
   (rfl)
 
-/-- **The unipotent kernel.** A unit of the stabilizer lies in the kernel of the Levi projection
-exactly when it is a unipotent matrix `u(Y, Z)`. -/
+/-- *The unipotent kernel.* A unit of the stabilizer lies in the kernel of the Levi projection
+exactly when it is a unipotent matrix $`u(Y, Z)`. -/
 theorem mem_unipotentSubgroup_iff {g : (stabilizer ι J₀)ˣ} :
     g ∈ unipotentSubgroup ι J₀ ↔ ∃ (Y : Matrix κ ι R) (Z : Matrix ι ι R),
       unipotent J₀ Y Z = ((g : stabilizer ι J₀) : Matrix (ι ⊕ κ ⊕ ι) (ι ⊕ κ ⊕ ι) R) := by
@@ -217,8 +231,8 @@ theorem mem_unipotentSubgroup_iff {g : (stabilizer ι J₀)ˣ} :
   · rintro ⟨Y, Z, h⟩
     simp [← h, unipotent_def]
 
-/-- The unipotent matrix `u(Y, Z)` with `Z - Zᵀ = Yᵀ J₀ Y`, as an element of the unipotent kernel,
-with inverse `u(-Y, -Zᵀ)`. -/
+/-- The unipotent matrix $`u(Y, Z)` with $`Z - Z^T = Y^T J_0 Y`, as an element of the unipotent
+kernel, with inverse $`u(-Y, -Z^T)`. -/
 def unipotentSubgroupMk (hJ₀ : J₀ᵀ = -J₀) {Y : Matrix κ ι R} {Z : Matrix ι ι R}
     (hYZ : Z - Zᵀ = Yᵀ * J₀ * Y) : unipotentSubgroup ι J₀ :=
   ⟨{ val := ⟨unipotent J₀ Y Z, (unipotent_mem_stabilizer_iff hJ₀).2 hYZ⟩
@@ -230,8 +244,8 @@ def unipotentSubgroupMk (hJ₀ : J₀ᵀ = -J₀) {Y : Matrix κ ι R} {Z : Matr
      inv_val := Subtype.ext (unipotent_neg_transpose_mul_unipotent hYZ) },
     mem_unipotentSubgroup_iff.2 ⟨Y, Z, rfl⟩⟩
 
-/-- The element `TauCeti.IsotropicParabolic.unipotentSubgroupMk` of the unipotent kernel is the
-unipotent matrix `u(Y, Z)`. -/
+/-- The element {name}`TauCeti.IsotropicParabolic.unipotentSubgroupMk` of the unipotent kernel is
+the unipotent matrix $`u(Y, Z)`. -/
 @[simp]
 theorem coe_unipotentSubgroupMk (hJ₀ : J₀ᵀ = -J₀) {Y : Matrix κ ι R} {Z : Matrix ι ι R}
     (hYZ : Z - Zᵀ = Yᵀ * J₀ * Y) :
@@ -242,8 +256,9 @@ theorem coe_unipotentSubgroupMk (hJ₀ : J₀ᵀ = -J₀) {Y : Matrix κ ι R} {
 /-! ### The split extension and the Levi decomposition -/
 
 variable (ι J₀) in
-/-- The group of units of the stabilizer is an extension of `GL_ι(R) × Sp(J₀)` by the unipotent
-kernel: `1 → U_P → P → GL_ι(R) × Sp(J₀) → 1`. -/
+/-- The group of units of the stabilizer is an extension of
+$`\operatorname{GL}_\iota(R) \times \operatorname{Sp}(J_0)` by the unipotent kernel:
+$`1 \to U_P \to P \to \operatorname{GL}_\iota(R) \times \operatorname{Sp}(J_0) \to 1`. -/
 noncomputable def leviGroupExtension :
     GroupExtension (unipotentSubgroup ι J₀) (stabilizer ι J₀)ˣ
       (GL ι R × (isometryMatrices J₀)ˣ) :=
@@ -275,8 +290,8 @@ theorem leviGroupExtensionSplitting_apply (x : GL ι R × (isometryMatrices J₀
   (rfl)
 
 variable (ι J₀) in
-/-- The action of the Levi factor `GL_ι(R) × Sp(J₀)` on the unipotent kernel by conjugation
-through the Levi section. -/
+/-- The action of the Levi factor $`\operatorname{GL}_\iota(R) \times \operatorname{Sp}(J_0)` on the
+unipotent kernel by conjugation through the Levi section. -/
 noncomputable def leviConjugation :
     GL ι R × (isometryMatrices J₀)ˣ →* MulAut (unipotentSubgroup ι J₀) :=
   (leviGroupExtensionSplitting ι J₀).conjAct
@@ -290,8 +305,8 @@ theorem coe_leviConjugation_apply (x : GL ι R × (isometryMatrices J₀)ˣ)
   rw [← leviGroupExtension_inl_apply (leviConjugation ι J₀ x u), ← leviGroupExtension_inl_apply u]
   exact (leviGroupExtension ι J₀).inl_conjAct_comm
 
-/-- **The Levi action in coordinates**: `(A, D)` acts on the unipotent matrices by
-`u(Y, Z) ↦ u(D Y Aᵀ, A Z Aᵀ)`. -/
+/-- *The Levi action in coordinates*: $`(A, D)` acts on the unipotent matrices by
+$`u(Y, Z) \mapsto u(D Y A^T, A Z A^T)`. -/
 theorem coe_leviConjugation_apply_eq_unipotent (x : GL ι R × (isometryMatrices J₀)ˣ)
     {u : unipotentSubgroup ι J₀} {Y : Matrix κ ι R} {Z : Matrix ι ι R}
     (hu : unipotent J₀ Y Z = (((u : (stabilizer ι J₀)ˣ) : stabilizer ι J₀) :
@@ -313,15 +328,16 @@ theorem coe_leviConjugation_apply_eq_unipotent (x : GL ι R × (isometryMatrices
   simp [Matrix.mul_assoc, Submonoid.coe_val_mul_coe_inv_val]
 
 variable (ι J₀) in
-/-- **The Levi decomposition of the isotropic parabolic.** The group of units of the stabilizer of
+/-- *The Levi decomposition of the isotropic parabolic.* The group of units of the stabilizer of
 the isotropic subspace is the semidirect product of the unipotent kernel and the Levi factor
-`GL_ι(R) × Sp(J₀)`. -/
+$`\operatorname{GL}_\iota(R) \times \operatorname{Sp}(J_0)`. -/
 noncomputable def leviDecompositionMulEquiv :
     unipotentSubgroup ι J₀ ⋊[leviConjugation ι J₀] (GL ι R × (isometryMatrices J₀)ˣ) ≃*
       (stabilizer ι J₀)ˣ :=
   (leviGroupExtensionSplitting ι J₀).semidirectProductMulEquiv
 
-/-- The Levi decomposition sends `(u, x)` to the product of `u` and the Levi matrix of `x`. -/
+/-- The Levi decomposition sends $`(u, x)` to the product of $`u` and the Levi matrix of {lean}`x`.
+-/
 @[simp]
 theorem leviDecompositionMulEquiv_apply
     (x : unipotentSubgroup ι J₀ ⋊[leviConjugation ι J₀] (GL ι R × (isometryMatrices J₀)ˣ)) :
@@ -334,8 +350,8 @@ theorem leviDecompositionMulEquiv_symm_apply_right (g : (stabilizer ι J₀)ˣ) 
     ((leviDecompositionMulEquiv ι J₀).symm g).right = leviProjection ι J₀ g :=
   leviGroupExtension_rightHom_apply g
 
-/-- The unipotent coordinate of an element `g` is `g · l(A, D)⁻¹`, where `(A, D)` is the Levi
-projection of `g`. -/
+/-- The unipotent coordinate of an element {lean}`g` is $`g \cdot l(A, D)^{-1}`, where $`(A, D)` is
+the Levi projection of {lean}`g`. -/
 @[simp]
 theorem coe_leviDecompositionMulEquiv_symm_apply_left (g : (stabilizer ι J₀)ˣ) :
     (((leviDecompositionMulEquiv ι J₀).symm g).left : (stabilizer ι J₀)ˣ) =

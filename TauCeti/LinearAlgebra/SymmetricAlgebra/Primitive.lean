@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.Bialgebra.Primitive
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.GradedMap
 
 import Mathlib.Algebra.GroupWithZero.Action.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive elements of a symmetric algebra
@@ -18,17 +21,20 @@ Over a commutative rational algebra, the primitive elements of a symmetric
 algebra are exactly its degree-one elements, without a basis assumption on the
 module.
 
-Use `SymmetricAlgebra.isPrimitiveElem_iff_mem_range_ι` to recover an element
-`m : M` with `ι R M m = p` from a primitive symmetric-algebra element `p`.
-Conversely, the same equivalence proves that every image of `ι` is primitive.
+Use {forward}`SymmetricAlgebra.isPrimitiveElem_iff_mem_range_ι` to recover an element
+$`m : M` with $`\iota R M m = p` from a primitive symmetric-algebra element $`p`.
+Conversely, the same equivalence proves that every image of $`\iota` is primitive.
 
 This calculation identifies primitives before applying coalgebra comparisons with
 universal enveloping algebras. The argument uses the doubling endomorphism: on
-symmetric degree `n` it acts by `2 ^ n`, and on primitive elements it acts by `2`.
+symmetric degree $`n` it acts by $`2^n`, and on primitive elements it acts by $`2`.
 
-Adapted from `Mei/LinearAlgebra/SymmetricAlgebra/Primitive.lean` in
+Adapted from [Mei/LinearAlgebra/SymmetricAlgebra/Primitive.lean][Primitive] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`97304cc1bd51a202db1a705709fb4763f61e190a`, licensed under Apache 2.0.
+[97304cc1bd51a202db1a705709fb4763f61e190a][Mei-97304cc], licensed under Apache 2.0.
+
+[Primitive]: https://github.com/yuma-mizuno-lean/Mei/blob/97304cc1bd51a202db1a705709fb4763f61e190a/Mei/LinearAlgebra/SymmetricAlgebra/Primitive.lean
+[Mei-97304cc]: https://github.com/yuma-mizuno-lean/Mei/tree/97304cc1bd51a202db1a705709fb4763f61e190a
 -/
 
 public section

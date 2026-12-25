@@ -6,48 +6,54 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.GradedCoderivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending reduced endomorphisms to tensor words
 
-`TauCeti.TensorWords = ⨆_{n ≥ 0} M^{⊗ n}` is the coaugmented tensor coalgebra and
-`TauCeti.ReducedTensorWords = ⨆_{n ≥ 1} M^{⊗ n}` the reduced one, sitting in it as the summand of
-the words of positive length by `TauCeti.TensorWords.reducedInclusion`, with retraction
-`TauCeti.TensorWords.reducedProjection`.  Any endomorphism of the reduced words therefore has a
+{name}`TauCeti.TensorWords`, $`\bigoplus_{n \ge 0} M^{\otimes n}`, is the coaugmented tensor
+coalgebra and {name}`TauCeti.ReducedTensorWords`, $`\bigoplus_{n \ge 1} M^{\otimes n}`, the
+reduced one, sitting in it as the summand of the words of positive length by
+{name}`TauCeti.TensorWords.reducedInclusion`, with retraction
+{name}`TauCeti.TensorWords.reducedProjection`. Any endomorphism of the reduced words therefore has a
 canonical extension to all tensor words, the one that is zero on the empty word:
-`TauCeti.TensorWords.extendReduced`. Conversely, `TauCeti.TensorWords.restrictReduced`
-compresses an endomorphism to the positive-length words. Restriction retracts extension,
-and recovers an endomorphism whose values have zero counit and which annihilates the empty word.
+{forward}`TauCeti.TensorWords.extendReduced`. Conversely,
+{forward}`TauCeti.TensorWords.restrictReduced` compresses an endomorphism to the positive-length
+words. Restriction retracts extension, and recovers an endomorphism whose values have zero counit
+and which annihilates the empty word.
 
 The extension is what carries the coderivation theory of the reduced coalgebra over to the
 coaugmented one, whose coproduct admits the two degenerate cuts at the ends of a word.  The
 extension preserves the three properties that the module and bimodule theories need from a
-coderivation over `b`: the square-zero law
-`TauCeti.TensorWords.extendReduced_sq`, homogeneity in the total letter degree
-`TauCeti.TensorWords.isHomogeneous_extendReduced`, and the `q`-twisted co-Leibniz identity
-`TauCeti.TensorWords.isGradedCoderivation_extendReduced`.
+coderivation over $`b`: the square-zero law
+{forward}`TauCeti.TensorWords.extendReduced_sq`, homogeneity in the total letter degree
+{forward}`TauCeti.TensorWords.isHomogeneous_extendReduced`, and the $`q`-twisted co-Leibniz identity
+{forward}`TauCeti.TensorWords.isGradedCoderivation_extendReduced`.
 
 ## Main definitions
 
-* `TauCeti.TensorWords.extendReduced`: extend an endomorphism of the reduced words by zero on the
-  empty word.
-* `TauCeti.TensorWords.restrictReduced`: restrict an endomorphism by inclusion and projection.
+* {forward}`TauCeti.TensorWords.extendReduced`: extend an endomorphism of the reduced words by zero
+  on the empty word.
+* {forward}`TauCeti.TensorWords.restrictReduced`: restrict an endomorphism by inclusion and
+  projection.
 
 ## Main results
 
-* `TauCeti.TensorWords.extendReduced_comp_reducedInclusion`: the extension restricts to the
+* {forward}`TauCeti.TensorWords.extendReduced_comp_reducedInclusion`: the extension restricts to the
   endomorphism it extends.
-* `TauCeti.TensorWords.extendReduced_sq`: the extension of a square-zero endomorphism squares to
-  zero.
-* `TauCeti.TensorWords.isHomogeneous_extendReduced`: the extension of a homogeneous endomorphism
-  is homogeneous of the same degree in the total letter degree.
-* `TauCeti.TensorWords.isGradedCoderivation_extendReduced`: the extension of a `q`-twisted graded
-  coderivation of the reduced words is one of the coaugmented words.
+* {forward}`TauCeti.TensorWords.extendReduced_sq`: the extension of a square-zero endomorphism
+  squares to zero.
+* {forward}`TauCeti.TensorWords.isHomogeneous_extendReduced`: the extension of a homogeneous
+  endomorphism is homogeneous of the same degree in the total letter degree.
+* {forward}`TauCeti.TensorWords.isGradedCoderivation_extendReduced`: the extension of a $`q`-twisted
+  graded coderivation of the reduced words is one of the coaugmented words.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.6.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.6.
 -/
 
 public section
@@ -239,8 +245,8 @@ private theorem rTensor_map_comp_reducedInclusion_map (G : InternalGrading R M �
   rw [LinearMap.coe_comp, Function.comp_apply, TensorProduct.map_tmul, LinearMap.rTensor_tmul,
     hmap x, LinearMap.coe_comp, Function.comp_apply, LinearMap.rTensor_tmul, TensorProduct.map_tmul]
 
-/-- The extension of a `q`-twisted graded coderivation of the reduced tensor words is a `q`-twisted
-graded coderivation of the coaugmented ones. -/
+/-- The extension of a {lean}`q`-twisted graded coderivation of the reduced tensor words is a
+{lean}`q`-twisted graded coderivation of the coaugmented ones. -/
 theorem isGradedCoderivation_extendReduced {G : InternalGrading R M ℤ} {q : ℤ}
     {f : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M}
     (hf : ReducedTensorWords.IsGradedCoderivation G q f) :

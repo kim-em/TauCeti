@@ -8,19 +8,25 @@ module
 public import Mathlib.RingTheory.Finiteness.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Tower
 public import TauCeti.LinearAlgebra.Span.Eventual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eventual triviality after extension of scalars
 
-`Filter.eventually_eq_one_of_span_eq_top_of_commute` tests an endomorphism on the
+{forward}`Filter.eventually_eq_one_of_span_eq_top_of_commute` tests an endomorphism on the
 pure tensors of a finite generating set over a second semiring.
 
 ## Provenance
 
-Generalized from the inertia argument in Tau Ceti's period ring theory, adapted from
-`grh-lean` (https://github.com/lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-`src/Lib/PadicHodge/Crystalline/Regularity.lean`.
+Generalized from the inertia argument in Tau Ceti's period ring theory, adapted from grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), [src/Lib/PadicHodge/Crystalline/Regularity.lean][Regularity].
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Regularity]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/Regularity.lean
 -/
 
 public section
@@ -28,9 +34,10 @@ public section
 open Filter Module TensorProduct
 open scoped TensorProduct
 
-/-- Suppose `V` is finite over `R` and `D` spans `B ⊗[A] V` over `B`. If each element of
-`D` is eventually fixed by `σ g`, then eventually every `B`-linear map agreeing with `σ g`
-on `D` and commuting with the base change of the `R`-action is the identity. -/
+/-- Suppose {lean}`V` is finite over {lean}`R` and {lean}`D` spans $`B \otimes_{A} V` over
+{lean}`B`. If each element of {lean}`D` is eventually fixed by $`\sigma g`, then eventually every
+{lean}`B`-linear map agreeing with $`\sigma g` on {lean}`D` and commuting with the base change of
+the {lean}`R`-action is the identity. -/
 theorem Filter.eventually_eq_one_of_span_eq_top_of_commute
     {A B R G V : Type*} [CommSemiring A] [Semiring B] [Algebra A B] [Semiring R]
     [AddCommMonoid V] [Module A V] [Module R V] [SMulCommClass R A V] [Module.Finite R V]

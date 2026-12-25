@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Basic.Logic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universal statements split at two points
@@ -16,8 +19,8 @@ distinguished coordinates are treated separately from the rest.
 
 ## Main results
 
-* `TauCeti.forall_iff_forall_ne_ne_and`: `∀ i, P i` iff `P` holds away from `p` and `q`, at `p`,
-  and at `q`.
+* {forward}`TauCeti.forall_iff_forall_ne_ne_and`: $`\forall i, P(i)` iff $`P` holds away from $`p`
+  and $`q`, at $`p`, and at $`q`.
 -/
 
 public section

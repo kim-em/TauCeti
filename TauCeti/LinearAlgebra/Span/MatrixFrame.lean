@@ -14,21 +14,27 @@ import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.LinearAlgebra.LinearIndependent.Basic
 import Mathlib.LinearAlgebra.Span.Basic
 
+set_option doc.verso true
+
 /-!
 # Spans of matrix-framed families
 
-Module-theoretic properties of a finite family `n : ι → X` framed relative to `L : (ι → A) →ₗ[A] X`
-by `τ • n i = L (Qᵀ i)`, together with saturation comparison, semilinear stability, and coefficient
-and divisibility detection via `M * Z = algebraMap A B c • 1`.
+Module-theoretic properties of a finite family $`n : \iota \to X` framed relative to an
+$`A`-linear map $`L : (\iota \to A) \to X` by $`\tau \cdot n(i) = L(Q^{\mathsf{T}}(i))`, together
+with saturation comparison, semilinear stability, and coefficient and divisibility detection via
+$`M \cdot Z = \operatorname{algebraMap}(A, B, c) \cdot 1`.
 
 These results support frame-type comparisons between a framed lattice and the image of a coordinate
 map up to bounded torsion, as in frame theorems for Kisin modules.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicHodge/Kisin/FrameTheorem.lean`.
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/Kisin/FrameTheorem.lean][FrameTheorem].
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[FrameTheorem]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/FrameTheorem.lean
 -/
 
 public section
@@ -38,7 +44,8 @@ open Matrix Pointwise
 section MatrixFrame
 variable {A X ι : Type*} [CommSemiring A] [AddCommMonoid X] [Module A X]
 
-/-- If `τ • n i = L (Qᵀ i)` for every `i`, then `τ • ∑ i, t i • n i = L (Q *ᵥ t)`. -/
+/-- If $`\tau \cdot n(i) = L(Q^{\mathsf{T}}(i))` for every $`i`, then
+{lean}`τ • ∑ i, t i • n i = L (Q *ᵥ t)`. -/
 theorem smul_sum_eq_map_mulVec [Fintype ι] {L : (ι → A) →ₗ[A] X} {Q : Matrix ι ι A} {τ : A}
     {n : ι → X} (hn : ∀ i, τ • n i = L (Qᵀ i)) (t : ι → A) : τ • ∑ i, t i • n i = L (Q *ᵥ t) := by
   rw [Finset.smul_sum, Matrix.mulVec_eq_sum, map_sum]
@@ -46,7 +53,8 @@ theorem smul_sum_eq_map_mulVec [Fintype ι] {L : (ι → A) →ₗ[A] X} {Q : Ma
   rw [smul_comm, hn i, ← map_smul]; congr 1; ext j
   simp [mul_comm]
 
-/-- If `τ • n i = L (Qᵀ i)`, then `τ` maps `Submodule.span A (Set.range n)` into `range L`. -/
+/-- If $`\tau \cdot n(i) = L(Q^{\mathsf{T}}(i))`, then {lean}`τ` maps
+{lean}`Submodule.span A (Set.range n)` into {lean}`LinearMap.range L`. -/
 theorem smul_mem_range_of_mem_span [Finite ι] {L : (ι → A) →ₗ[A] X} {Q : Matrix ι ι A} {τ : A}
     {n : ι → X} (hn : ∀ i, τ • n i = L (Qᵀ i)) {x : X} (hx : x ∈ Submodule.span A (Set.range n)) :
     τ • x ∈ LinearMap.range L := by
@@ -54,8 +62,9 @@ theorem smul_mem_range_of_mem_span [Finite ι] {L : (ι → A) →ₗ[A] X} {Q :
   obtain ⟨t, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun A).mp hx
   exact ⟨Q *ᵥ t, (smul_sum_eq_map_mulVec hn t).symm⟩
 
-/-- If `τ • n i = L (Qᵀ i)`, `Q * Q' = (τ * τ') • 1`, and `τ` is regular on `X`, then `τ'` maps
-`LinearMap.range L` into `Submodule.span A (Set.range n)`. -/
+/-- If $`\tau \cdot n(i) = L(Q^{\mathsf{T}}(i))`, $`Q \cdot Q' = (\tau \cdot \tau') \cdot 1`, and
+{lean}`τ` is regular on {lean}`X`, then {lean}`τ'` maps {lean}`LinearMap.range L` into
+{lean}`Submodule.span A (Set.range n)`. -/
 theorem smul_mem_span_of_mem_range [Fintype ι] [DecidableEq ι] {L : (ι → A) →ₗ[A] X}
     {Q Q' : Matrix ι ι A} {τ τ' : A} {n : ι → X} (hn : ∀ i, τ • n i = L (Qᵀ i))
     (hQ : Q * Q' = (τ * τ') • 1) (hreg : IsSMulRegular X τ) {x : X} (hx : x ∈ LinearMap.range L) :
@@ -65,8 +74,10 @@ theorem smul_mem_span_of_mem_range [Fintype ι] [DecidableEq ι] {L : (ι → A)
   rw [smul_sum_eq_map_mulVec hn, Matrix.mulVec_mulVec, hQ, Matrix.smul_mulVec, Matrix.one_mulVec,
     map_smul, mul_smul]
 
-/-- Under `Q * Q' = (τ * τ') • 1` with `τ, τ' ∈ M` and `τ` regular on `X`, `span A (range n)` and
-`LinearMap.range L` have the same `M`-saturation. -/
+/-- Under $`Q \cdot Q' = (\tau \cdot \tau') \cdot 1` with $`\tau, \tau' \in M` and {lean}`τ` regular
+on {lean}`X`, {lean}`Submodule.span A (Set.range n)` and {lean}`LinearMap.range L` have the same
+{lean}`M`-saturation.
+-/
 theorem saturation_span_eq_saturation_range [Fintype ι] [DecidableEq ι] {L : (ι → A) →ₗ[A] X}
     {Q Q' : Matrix ι ι A} {τ τ' : A} {n : ι → X} {M : Submonoid A} (hτ : τ ∈ M) (hτ' : τ' ∈ M)
     (hn : ∀ i, τ • n i = L (Qᵀ i)) (hQ : Q * Q' = (τ * τ') • 1) (hreg : IsSMulRegular X τ) :
@@ -75,7 +86,7 @@ theorem saturation_span_eq_saturation_range [Fintype ι] [DecidableEq ι] {L : (
   Submodule.saturation_eq_of_smul_le hτ hτ' (fun _ ↦ smul_mem_range_of_mem_span hn)
     (fun _ ↦ smul_mem_span_of_mem_range hn hQ hreg)
 
-/-- Semilinear stability of `Submodule.span S (Set.range n)` under `E • φX`. -/
+/-- Semilinear stability of {lean}`Submodule.span S (Set.range n)` under {lean}`E • φX`. -/
 theorem smul_apply_mem_span_range [Fintype ι] {S : Type*} [CommSemiring S] [Algebra S A]
     [Module S X] [IsScalarTower S A X] {φS : S →+* S} {φA : A →+* A}
     (hφ : ∀ s, φA (algebraMap S A s) = algebraMap S A (φS s)) {φX : X →ₛₗ[φA] X}
@@ -108,7 +119,8 @@ variable {A B Y X ι : Type*} [CommSemiring A] [CommSemiring B] [CommSemiring Y]
   [Algebra A B] [Algebra B Y] [Algebra A Y] [IsScalarTower A B Y]
   [AddCommMonoid X] [Module A X] [Fintype ι] [DecidableEq ι]
 
-/-- Coefficient detection into a `B`-submodule `W` via `M * Z = algebraMap A B c • 1`. -/
+/-- Coefficient detection into a {lean}`B`-submodule {lean}`W` via
+{lean}`M * Z = algebraMap A B c • 1`. -/
 theorem algebraMap_mul_mem_of_forall_apply_mem {M Z : Matrix ι ι B} {c : A} {d : B}
     (hMZ : M * Z = algebraMap A B c • 1) {F : Set (X →ₗ[A] Y)} {W : Submodule B Y}
     {n : ι → X} {t : ι → A}
@@ -125,7 +137,7 @@ theorem algebraMap_mul_mem_of_forall_apply_mem {M Z : Matrix ι ι B} {c : A} {d
     simp [mul_comm]
   exact heq ▸ hmem
 
-/-- `A'`-linear independence of `n : ι → X'` from the testing-functional pairing. -/
+/-- {lean}`A'`-linear independence of $`n : \iota \to X'` from the testing-functional pairing. -/
 theorem linearIndependent_of_forall_exists_apply_eq {A' X' : Type*} [CommRing A'] [Algebra A' B]
     [Algebra A' Y] [IsScalarTower A' B Y] [AddCommGroup X'] [Module A' X']
     {M Z : Matrix ι ι B} {c : A'} {d : B} (hMZ : M * Z = algebraMap A' B c • 1)
@@ -137,7 +149,8 @@ theorem linearIndependent_of_forall_exists_apply_eq {A' X' : Type*} [CommRing A'
   simpa using algebraMap_mul_mem_of_forall_apply_mem (F := Set.univ) (W := ⊥) hMZ
     (fun ν ↦ (hσ ν).imp fun σ h ↦ ⟨trivial, h t⟩) (fun μ _ ↦ by simp [ht]) i
 
-/-- Divisibility detection `x ∈ δ • Submodule.span A (Set.range n)` via testing functionals. -/
+/-- Divisibility detection {lean}`x ∈ δ • Submodule.span A (Set.range n)` via testing functionals.
+-/
 theorem mem_smul_span_of_forall_apply_mem_span_singleton {M Z : Matrix ι ι B} {c δ e : A} {d : B}
     (hMZ : M * Z = algebraMap A B c • 1) (hBY : Function.Injective (algebraMap B Y))
     (h_cancel : ∀ r : A, algebraMap A B δ ∣ algebraMap A B (c * (e * r)) → δ ∣ r)

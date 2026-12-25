@@ -9,50 +9,57 @@ public import Mathlib.Data.Matrix.Basic
 public import TauCeti.Algebra.Homology.DG.Algebra.Defs
 public import TauCeti.Algebra.Module.GradedModule.KoszulTwist.Algebra
 public import TauCeti.LinearAlgebra.TensorAlgebra.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Koszul-signed derivations of the tensor algebra
 
-Let `G` be an internal `ℤ`-grading of a module `M`, so that the tensor algebra `T(M)` is graded by
-input degree (`TauCeti.tensorAlgebraPiece`), and let `σ` be its Koszul sign automorphism, which
-multiplies an element of degree `p` by `(-1) ^ p`.  An *odd derivation* of `T(M)` is a linear map
-`D` satisfying the Koszul-signed Leibniz rule
+Let $`G` be an internal $`\mathbb{Z}`-grading of a module $`M`, so that the tensor algebra $`T(M)`
+is graded by input degree ({name}`TauCeti.tensorAlgebraPiece`), and let $`\sigma` be its Koszul sign
+automorphism, which multiplies an element of degree $`p` by $`(-1)^p`. An _odd derivation_ of
+$`T(M)` is a linear map $`D` satisfying the Koszul-signed Leibniz rule
 
-`D (x * y) = D x * y + σ x * D y`,
+$`D(x \cdot y) = D(x) \cdot y + \sigma(x) \cdot D(y)`,
 
-which for `x` of degree `p` is the rule `D (x * y) = D x * y + (-1) ^ p • (x * D y)` of a
-differential graded algebra.  Since `T(M)` is free, every linear map `f : M → T(M)` extends
-uniquely to such a derivation, `TauCeti.tensorAlgebraDerivation G f`.  It is built from the
-universal property: the algebra map `T(M) → Mat₂(T(M))` lifting
-`v ↦ !![σ (ι v), f v; 0, ι v]` sends `x` to `!![σ x, D x; 0, x]`, and the Leibniz rule is the
-upper right entry of the multiplicativity of this algebra map.
+which for $`x` of degree $`p` is the rule
+$`D(x \cdot y) = D(x) \cdot y + (-1)^p \cdot (x \cdot D(y))` of a differential graded algebra. Since
+$`T(M)` is free, every linear map $`f : M \to T(M)` extends uniquely to such a derivation,
+{forward}`TauCeti.tensorAlgebraDerivation` applied to $`G` and $`f`. It is built from the universal
+property: the algebra map $`T(M) \to \operatorname{Mat}_2(T(M))` lifting
+$`v \mapsto \begin{pmatrix} \sigma(\iota(v)) & f(v) \\ 0 & \iota(v) \end{pmatrix}` sends $`x` to
+$`\begin{pmatrix} \sigma(x) & D(x) \\ 0 & x \end{pmatrix}`, and the Leibniz rule is the upper right
+entry of the multiplicativity of this algebra map.
 
-If `f` raises degrees by one then so does `D`; it then anticommutes with `σ`, and the two signed
-middle terms of `D (D (x * y))` cancel, so `D ∘ D` is an unsigned derivation.  Hence `D ∘ D = 0`
-as soon as `D (f v) = 0` for every generator `v`, and `T(M)` is then a differential graded
-algebra.  This is how free differential graded algebras, such as cobar constructions, are
-presented: by the values of the differential on generators.  The same construction for path
-algebras of graded quivers, whose generators are arrows rather than the elements of a graded
-module, is `TauCeti.PathAlgebra.liftDerivation`.
+If $`f` raises degrees by one then so does $`D`; it then anticommutes with $`\sigma`, and the two
+signed middle terms of $`D(D(x \cdot y))` cancel, so $`D \circ D` is an unsigned derivation. Hence
+$`D \circ D = 0` as soon as $`D(f(v)) = 0` for every generator $`v`, and $`T(M)` is then a
+differential graded algebra. This is how free differential graded algebras, such as cobar
+constructions, are presented: by the values of the differential on generators. The same construction
+for path algebras of graded quivers, whose generators are arrows rather than the elements of a
+graded module, is
+{name (scope := "TauCeti.RepresentationTheory.Quiver.PathAlgebra.Derivation")}`TauCeti.PathAlgebra.liftDerivation`.
 
 ## Main definitions
 
-* `TauCeti.tensorAlgebraDerivation`: the odd derivation of the tensor algebra extending a linear
-  map on generators.
+* {forward}`TauCeti.tensorAlgebraDerivation`: the odd derivation of the tensor algebra extending a
+  linear map on generators.
 
 ## Main results
 
-* `TauCeti.tensorAlgebraDerivation_ι` and `TauCeti.tensorAlgebraDerivation_mul`: the derivation
-  extends `f` and satisfies the Koszul-signed Leibniz rule; `TauCeti.tensorAlgebraDerivation_unique`
-  says that it is the only such map.
-* `TauCeti.tensorAlgebraDerivation_mem_tensorAlgebraPiece`: it raises degrees by `r` when `f` does.
-* `TauCeti.tensorAlgebraDerivation_tensorAlgebraDerivation`: for `f` of degree one, its square
-  vanishes as soon as it vanishes on generators.
-* `TauCeti.isDGAlgebra_tensorAlgebraDerivation`: the resulting differential graded algebra.
+* {forward}`TauCeti.tensorAlgebraDerivation_ι` and {forward}`TauCeti.tensorAlgebraDerivation_mul`:
+  the derivation extends $`f` and satisfies the Koszul-signed Leibniz rule;
+  {forward}`TauCeti.tensorAlgebraDerivation_unique` says that it is the only such map.
+* {forward}`TauCeti.tensorAlgebraDerivation_mem_tensorAlgebraPiece`: it raises degrees by $`r` when
+  $`f` does.
+* {forward}`TauCeti.tensorAlgebraDerivation_tensorAlgebraDerivation`: for $`f` of degree one, its
+  square vanishes as soon as it vanishes on generators.
+* {forward}`TauCeti.isDGAlgebra_tensorAlgebraDerivation`: the resulting differential graded algebra.
 
 ## References
 
-* J.-L. Loday and B. Vallette, *Algebraic Operads*, Grundlehren der mathematischen Wissenschaften
+* J.-L. Loday and B. Vallette, _Algebraic Operads_, Grundlehren der mathematischen Wissenschaften
   346, Springer (2012), Section 2.2, where the differential of the cobar construction is the
   derivation of a tensor algebra determined by its values on generators.
 -/
@@ -70,8 +77,10 @@ open TensorAlgebra InternalGrading
 
 variable (f : M →ₗ[R] TensorAlgebra R M)
 
-/-- The upper triangular matrix `!![σ (ι v), f v; 0, ι v]` attached to a generator `v`; the algebra
-map out of the tensor algebra it induces carries the derivation in its upper right entry. -/
+/-- The upper triangular matrix
+$`\begin{pmatrix} \sigma(\iota(v)) & f(v) \\ 0 & \iota(v) \end{pmatrix}` attached to a generator
+$`v`; the algebra map out of the tensor algebra it induces carries the derivation in its upper right
+entry. -/
 private noncomputable def derivationMatrix :
     M →ₗ[R] Matrix (Fin 2) (Fin 2) (TensorAlgebra R M) where
   toFun v := !![koszulTwistAlgEquiv (tensorAlgebraPiece G) 1 (ι R v), f v; 0, ι R v]
@@ -82,12 +91,12 @@ private noncomputable def derivationMatrix :
     ext i j
     fin_cases i <;> fin_cases j <;> simp
 
-/-- The algebra map out of the tensor algebra lifting `derivationMatrix`. -/
+/-- The algebra map out of the tensor algebra lifting {name}`derivationMatrix`. -/
 private noncomputable abbrev derivationLift : TensorAlgebra R M →ₐ[R] Matrix (Fin 2) (Fin 2)
     (TensorAlgebra R M) :=
   lift R (derivationMatrix G f)
 
-/-- The lift has `σ x` and `x` on the diagonal and zero below it. -/
+/-- The lift has $`\sigma x` and {lean}`x` on the diagonal and zero below it. -/
 private theorem derivationLift_apply (x : TensorAlgebra R M) :
     derivationLift G f x 0 0 = koszulTwistAlgEquiv (tensorAlgebraPiece G) 1 x ∧
       derivationLift G f x 1 0 = 0 ∧ derivationLift G f x 1 1 = x := by
@@ -100,11 +109,11 @@ private theorem derivationLift_apply (x : TensorAlgebra R M) :
     simp
   | add x y hx hy => simp [hx.1, hx.2.1, hx.2.2, hy.1, hy.2.1, hy.2.2]
 
-/-- The **odd derivation of the tensor algebra** extending a linear map `f : M → T(M)` on
-generators: the unique linear map `D` with `D (ι v) = f v` satisfying the Koszul-signed Leibniz
-rule `D (x * y) = D x * y + σ x * D y`, where `σ` multiplies an element of input degree `p` by
-`(-1) ^ p`.  See `tensorAlgebraDerivation_ι`, `tensorAlgebraDerivation_mul` and
-`tensorAlgebraDerivation_unique`. -/
+/-- The *odd derivation of the tensor algebra* extending a linear map $`f : M \to T(M)` on
+generators: the unique linear map $`D` with $`D(\iota(v)) = f(v)` satisfying the Koszul-signed
+Leibniz rule $`D(x \cdot y) = D(x) \cdot y + \sigma(x) \cdot D(y)`, where $`\sigma` multiplies an
+element of input degree $`p` by $`(-1)^p`. See {forward}`tensorAlgebraDerivation_ι`,
+{forward}`tensorAlgebraDerivation_mul` and {forward}`tensorAlgebraDerivation_unique`. -/
 noncomputable def tensorAlgebraDerivation : TensorAlgebra R M →ₗ[R] TensorAlgebra R M where
   toFun x := derivationLift G f x 0 1
   map_add' x y := by simp
@@ -115,7 +124,7 @@ noncomputable def tensorAlgebraDerivation : TensorAlgebra R M →ₗ[R] TensorAl
 theorem tensorAlgebraDerivation_ι (v : M) : tensorAlgebraDerivation G f (ι R v) = f v := by
   simp [tensorAlgebraDerivation, derivationMatrix]
 
-/-- **The Koszul-signed Leibniz rule** for an arbitrary left factor, whose Koszul automorphism
+/-- *The Koszul-signed Leibniz rule* for an arbitrary left factor, whose Koszul automorphism
 records the sign. -/
 theorem tensorAlgebraDerivation_mul (x y : TensorAlgebra R M) :
     tensorAlgebraDerivation G f (x * y) =
@@ -127,7 +136,7 @@ theorem tensorAlgebraDerivation_mul (x y : TensorAlgebra R M) :
     Fin.sum_univ_two, hx₀, hy₂]
   rw [add_comm]
 
-/-- **The graded Leibniz rule** for a left factor of input degree `p`. -/
+/-- *The graded Leibniz rule* for a left factor of input degree {lean}`p`. -/
 theorem tensorAlgebraDerivation_mul_of_mem {p : ℤ} {x : TensorAlgebra R M}
     (hx : x ∈ tensorAlgebraPiece G p) (y : TensorAlgebra R M) :
     tensorAlgebraDerivation G f (x * y) =
@@ -146,9 +155,9 @@ theorem tensorAlgebraDerivation_algebraMap (r : R) :
 theorem tensorAlgebraDerivation_one : tensorAlgebraDerivation G f 1 = 0 := by
   simpa using tensorAlgebraDerivation_algebraMap G f 1
 
-/-- **An odd derivation of the tensor algebra is determined by its values on generators**: a linear
-map satisfying the Koszul-signed Leibniz rule and agreeing with `f` on generators is
-`tensorAlgebraDerivation G f`. -/
+/-- *An odd derivation of the tensor algebra is determined by its values on generators*: a linear
+map satisfying the Koszul-signed Leibniz rule and agreeing with {lean}`f` on generators is
+{lean}`tensorAlgebraDerivation G f`. -/
 theorem tensorAlgebraDerivation_unique (D : TensorAlgebra R M →ₗ[R] TensorAlgebra R M)
     (hmul : ∀ x y, D (x * y) = D x * y + koszulTwistAlgEquiv (tensorAlgebraPiece G) 1 x * D y)
     (hι : ∀ v, D (ι R v) = f v) : D = tensorAlgebraDerivation G f := by
@@ -163,8 +172,8 @@ theorem tensorAlgebraDerivation_unique (D : TensorAlgebra R M →ₗ[R] TensorAl
 
 variable {G f}
 
-/-- On a product of homogeneous generators the derivation raises the total degree by `r`, when
-`f` does on generators. -/
+/-- On a product of homogeneous generators the derivation raises the total degree by {lean}`r`, when
+{lean}`f` does on generators. -/
 private theorem tensorAlgebraDerivation_tprod_mem {r : ℤ}
     (hf : ∀ {p : ℤ} {v : M}, v ∈ G.piece p → f v ∈ tensorAlgebraPiece G (p + r)) :
     ∀ (n : ℕ) (d : Fin n → ℤ) (x : Fin n → M), (∀ i, x i ∈ G.piece (d i)) →
@@ -187,8 +196,8 @@ private theorem tensorAlgebraDerivation_tprod_mem {r : ℤ}
         (tensorAlgebraDerivation_tprod_mem hf n (fun i ↦ d i.succ) (fun i ↦ x i.succ)
           fun i ↦ hx i.succ)
 
-/-- **The derivation raises degrees by `r`** when `f` sends generators of degree `p` to elements
-of degree `p + r`. -/
+/-- *The derivation raises degrees by {lean}`r`* when {lean}`f` sends generators of degree {lean}`p`
+to elements of degree $`p + r`. -/
 theorem tensorAlgebraDerivation_mem_tensorAlgebraPiece {r : ℤ}
     (hf : ∀ {p : ℤ} {v : M}, v ∈ G.piece p → f v ∈ tensorAlgebraPiece G (p + r)) {p : ℤ}
     {x : TensorAlgebra R M} (hx : x ∈ tensorAlgebraPiece G p) :
@@ -202,7 +211,7 @@ theorem tensorAlgebraDerivation_mem_tensorAlgebraPiece {r : ℤ}
 variable (hf : ∀ {p : ℤ} {v : M}, v ∈ G.piece p → f v ∈ tensorAlgebraPiece G (p + 1))
 include hf
 
-/-- For `f` of degree one, the derivation anticommutes with the Koszul automorphism. -/
+/-- For {lean}`f` of degree one, the derivation anticommutes with the Koszul automorphism. -/
 theorem koszulTwistAlgEquiv_tensorAlgebraDerivation (x : TensorAlgebra R M) :
     koszulTwistAlgEquiv (tensorAlgebraPiece G) 1 (tensorAlgebraDerivation G f x) =
       -tensorAlgebraDerivation G f (koszulTwistAlgEquiv (tensorAlgebraPiece G) 1 x) := by
@@ -215,8 +224,8 @@ theorem koszulTwistAlgEquiv_tensorAlgebraDerivation (x : TensorAlgebra R M) :
   simp only [koszulTwistAlgEquiv_apply, hhom.koszulTwist_apply 1 x, mul_one, Int.negOnePow_one,
     Units.val_neg, Units.val_one, Int.cast_neg, Int.cast_one, neg_one_smul]
 
-/-- For `f` of degree one, the square of the derivation is an unsigned derivation: the signed
-middle terms of `D (D (x * y))` cancel because `D` anticommutes with the Koszul automorphism. -/
+/-- For {lean}`f` of degree one, the square of the derivation is an unsigned derivation: the signed
+middle terms of $`D(D(x \cdot y))` cancel because $`D` anticommutes with the Koszul automorphism. -/
 private theorem tensorAlgebraDerivation_sq_mul (x y : TensorAlgebra R M) :
     tensorAlgebraDerivation G f (tensorAlgebraDerivation G f (x * y)) =
       tensorAlgebraDerivation G f (tensorAlgebraDerivation G f x) * y +
@@ -228,7 +237,7 @@ private theorem tensorAlgebraDerivation_sq_mul (x y : TensorAlgebra R M) :
     tensorAlgebraDerivation_mul, koszulTwistAlgEquiv_tensorAlgebraDerivation hf, hσσ, neg_mul]
   abel
 
-/-- **The square of the derivation vanishes** as soon as it vanishes on generators, for `f` of
+/-- *The square of the derivation vanishes* as soon as it vanishes on generators, for {lean}`f` of
 degree one. -/
 theorem tensorAlgebraDerivation_tensorAlgebraDerivation
     (hsq : ∀ v, tensorAlgebraDerivation G f (f v) = 0) (x : TensorAlgebra R M) :
@@ -239,8 +248,9 @@ theorem tensorAlgebraDerivation_tensorAlgebraDerivation
   | mul x y hx hy => rw [tensorAlgebraDerivation_sq_mul hf, hx, hy, zero_mul, mul_zero, add_zero]
   | add x y hx hy => rw [map_add, map_add, hx, hy, add_zero]
 
-/-- **The tensor algebra, graded by input degree, is a differential graded algebra** for the odd
-derivation extending a degree-one map `f` whose derivation vanishes on the values of `f`. -/
+/-- *The tensor algebra, graded by input degree, is a differential graded algebra* for the odd
+derivation extending a degree-one map {lean}`f` whose derivation vanishes on the values of
+{lean}`f`. -/
 theorem isDGAlgebra_tensorAlgebraDerivation (hsq : ∀ v, tensorAlgebraDerivation G f (f v) = 0) :
     IsDGAlgebra (tensorAlgebraPiece G) (tensorAlgebraDerivation G f) where
   map_mem hx := tensorAlgebraDerivation_mem_tensorAlgebraPiece hf hx

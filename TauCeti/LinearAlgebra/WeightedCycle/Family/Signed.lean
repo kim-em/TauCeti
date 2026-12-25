@@ -10,12 +10,14 @@ public import TauCeti.LinearAlgebra.WeightedCycle.Family.Basic
 public import TauCeti.LinearAlgebra.Pi
 import TauCeti.Algebra.BigOperators.Ring.Finset
 
+set_option doc.verso true
+
 /-!
 # Integral signs and fixed vectors of a basis-cycle family
 
 The monodromy signs partition the cycles over the integers. Positive cycles
 contribute one scalar coordinate; negative cycles contribute the full
-`2`-torsion submodule. This partition is unchanged in characteristic two,
+$`2`-torsion submodule. This partition is unchanged in characteristic two,
 where the two integer signs have the same image in the coefficient ring.
 Over the integers, negative coordinates vanish, and the positive cycles give
 an explicit basis of the fixed submodule.
@@ -64,7 +66,7 @@ private noncomputable def fixedSignedTuplesEquiv (ε : ∀ j, Fin (n j + 1) → 
             (negativeIndexEquiv ε hε)))
 
 /-- The integral monodromy partition identifies the actual fixed module with positive
-scalar coordinates and negative `2`-torsion coordinates over every commutative ring. -/
+scalar coordinates and negative $`2`-torsion coordinates over every commutative ring. -/
 noncomputable def fixedEquivSignedFamily [Finite J] (b : Module.Basis ι A V)
     (e : (Σ j, Fin (n j + 1)) ≃ ι) (ε : ∀ j, Fin (n j + 1) → ℤ)
     (hε : ∀ j i, ε j i = 1 ∨ ε j i = -1) (f : V →ₗ[A] V)
@@ -84,7 +86,7 @@ theorem fixedEquivSignedFamily_apply_pos [Finite J] (b : Module.Basis ι A V)
     (fixedEquivSignedFamily b e ε hε f h v).1 j = b.repr v.val (e ⟨j.val, 0⟩) := by
   simp [fixedEquivSignedFamily, fixedSignedTuplesEquiv]
 
-/-- A negative cycle contributes its initial coefficient, including any nonzero `2`-torsion. -/
+/-- A negative cycle contributes its initial coefficient, including any nonzero $`2`-torsion. -/
 @[simp]
 theorem fixedEquivSignedFamily_apply_neg [Finite J] (b : Module.Basis ι A V)
     (e : (Σ j, Fin (n j + 1)) ≃ ι) (ε : ∀ j, Fin (n j + 1) → ℤ)
@@ -109,7 +111,7 @@ theorem fixedEquivSignedFamily_symm_repr_pos [Finite J] (b : Module.Basis ι A V
       Fin.partialProd (Fin.init (fun k ↦ (ε j.val k : A))) i * t.1 j := by
   simp [fixedEquivSignedFamily, fixedSignedTuplesEquiv, j.property]
 
-/-- Negative cycles retain the full `2`-torsion coordinate in the inverse basis coefficients. -/
+/-- Negative cycles retain the full $`2`-torsion coordinate in the inverse basis coefficients. -/
 @[simp]
 theorem fixedEquivSignedFamily_symm_repr_neg [Finite J] (b : Module.Basis ι A V)
     (e : (Σ j, Fin (n j + 1)) ≃ ι) (ε : ∀ j, Fin (n j + 1) → ℤ)
@@ -127,7 +129,7 @@ theorem fixedEquivSignedFamily_symm_repr_neg [Finite J] (b : Module.Basis ι A V
     Equiv.subtypeEquivRight_apply]
 
 /-- The inverse signed classification is the sum of the positive and negative cycle
-expansions in the original basis, including the negative `2`-torsion terms. -/
+expansions in the original basis, including the negative $`2`-torsion terms. -/
 theorem fixedEquivSignedFamily_symm_apply [Fintype J] (b : Module.Basis ι A V)
     (e : (Σ j, Fin (n j + 1)) ≃ ι) (ε : ∀ j, Fin (n j + 1) → ℤ)
     (hε : ∀ j i, ε j i = 1 ∨ ε j i = -1) (f : V →ₗ[A] V)

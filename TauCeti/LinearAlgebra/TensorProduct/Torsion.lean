@@ -18,56 +18,63 @@ import Mathlib.RingTheory.Flat.TorsionFree
 import TauCeti.Algebra.Module.Torsion.Int
 import TauCeti.Algebra.Module.Torsion.PrimaryComponent
 
+set_option doc.verso true
+
 /-!
 # Torsion in tensor products
 
 An annihilator of either factor annihilates its tensor product with an arbitrary module.
 Similarly, the tensor product of commutative additive monoids is torsion if either factor is
-torsion, and the tensor product of an `S`-torsion module on the left with any module over a
-commuting base semiring is `S`-torsion (`Module.IsTorsion'.tensorProduct_left`).
+torsion, and the tensor product of an $`S`-torsion module on the left with any module over a
+commuting base semiring is $`S`-torsion ({forward}`Module.IsTorsion'.tensorProduct_left`).
 No flatness or finite generation is required. These facts supply the tensor closure properties
 used in Hurewicz theorems modulo a class of abelian groups.
 
-If an ideal `I` kills one factor and the other factor `X` satisfies `I • X = X`, the tensor
-product vanishes. This is how modules killed by an idempotent ideal `m` are seen to be killed by
-`m ⊗ -` in almost mathematics.
+If an ideal $`I` kills one factor and the other factor $`X` satisfies $`I \cdot X = X`, the
+tensor product vanishes. This is how modules killed by an idempotent ideal $`\mathfrak{m}` are
+seen to be killed by $`\mathfrak{m} \otimes -` in almost mathematics.
 
-For an ideal `I` of `R` and an `R`-algebra `S`, scalar extension sends `I`-power torsion to
-`IS`-power torsion, where `IS` is the extended ideal `I.map (algebraMap R S)`: if `J` kills `m`,
-then `JS` kills `1 ⊗ m`. Conversely, for finitely generated `I`, flat scalar extension of a module
-without `I`-power torsion has no `IS`-power torsion.
+For an ideal $`I` of $`R` and an $`R`-algebra $`S`, scalar extension sends $`I`-power torsion to
+$`IS`-power torsion, where $`IS` is the extended ideal, the image of $`I` under {name}`Ideal.map`
+along {name}`algebraMap`: if $`J` kills $`m`, then $`JS` kills $`1 \otimes m`. Conversely, for
+finitely generated $`I`, flat scalar extension of a module without $`I`-power torsion has no
+$`IS`-power torsion.
 
-Extending the scalars of an abelian group `G` to a `ℚ`-vector space `A`, for instance a division
-ring of characteristic zero, kills its elements of finite additive order
-(`TauCeti.tmul_eq_zero_of_isOfFinAddOrder`), so `A ⊗[ℤ] G` sees `G` only modulo torsion; for
-instance `ℝ ⊗[ℤ] H²(X; ℤ)` forgets torsion classes. In particular, when `A` is moreover a ring, a
-set generating `G` modulo torsion spans `A ⊗[ℤ] G` over `A`
-(`TauCeti.span_one_tmul_eq_top_of_isOfFinAddOrder`), and two families generating `G` modulo
-torsion give two spans with sum `A ⊗[ℤ] G`
-(`TauCeti.span_range_one_tmul_sup_span_range_one_tmul_eq_top_of_isOfFinAddOrder`). When `A` is
-a division ring of characteristic zero, which is flat over `ℤ`, the elements of finite additive
-order are the only elements `m` with `1 ⊗ m = 0` (`TauCeti.one_tmul_eq_zero_iff_isOfFinAddOrder`).
-Every vector of `A ⊗[ℤ] G` is a combination of the vectors `1 ⊗ e k` for finitely many
-`ℤ`-linearly independent elements `e k` of `G` (`TauCeti.exists_linearIndependent_eq_sum_tmul`).
+Extending the scalars of an abelian group $`G` to a $`\mathbb{Q}`-vector space $`A`, for instance
+a division ring of characteristic zero, kills its elements of finite additive order
+({forward}`TauCeti.tmul_eq_zero_of_isOfFinAddOrder`), so $`A \otimes_{\mathbb{Z}} G` sees $`G`
+only modulo torsion; for instance $`\mathbb{R} \otimes_{\mathbb{Z}} H^2(X; \mathbb{Z})` forgets
+torsion classes. In particular, when $`A` is moreover a ring, a set generating $`G` modulo torsion
+spans $`A \otimes_{\mathbb{Z}} G` over $`A`
+({forward}`TauCeti.span_one_tmul_eq_top_of_isOfFinAddOrder`), and two families generating $`G`
+modulo torsion give two spans with sum $`A \otimes_{\mathbb{Z}} G`
+({forward}`TauCeti.span_range_one_tmul_sup_span_range_one_tmul_eq_top_of_isOfFinAddOrder`). When
+$`A` is a division ring of characteristic zero, which is flat over $`\mathbb{Z}`, the elements of
+finite additive order are the only elements $`m` with $`1 \otimes m = 0`
+({forward}`TauCeti.one_tmul_eq_zero_iff_isOfFinAddOrder`). Every vector of
+$`A \otimes_{\mathbb{Z}} G` is a combination of the vectors $`1 \otimes e_k` for finitely many
+$`\mathbb{Z}`-linearly independent elements $`e_k` of $`G`
+({forward}`TauCeti.exists_linearIndependent_eq_sum_tmul`).
 
 Over a commutative ring without zero divisors, the tensor product of a nontrivial flat module with
 a nontrivial torsion-free module is nontrivial
-(`TauCeti.nontrivial_tensorProduct_of_flat_left_of_isTorsionFree`).
+({forward}`TauCeti.nontrivial_tensorProduct_of_flat_left_of_isTorsionFree`).
 
-For an `S`-submodule `p : Submodule S A` of an `S`-algebra `A` and an `S`-module `M` annihilated
-by `t : S`, the inclusion `p → A` vanishes after tensoring with `M` when `algebraMap S A t`
-divides every element of `p` (`Submodule.rTensor_subtype_eq_zero_of_dvd`).
+For an $`S`-submodule $`p` of an $`S`-algebra $`A` and an $`S`-module $`M` annihilated by
+$`t \in S`, the inclusion $`p \to A` vanishes after tensoring with $`M` when the image of $`t`
+under {name}`algebraMap` in $`A` divides every element of $`p`
+({forward}`Submodule.rTensor_subtype_eq_zero_of_dvd`).
 
 ## References
 
-* J.-P. Serre, *Groupes d'homotopie et classes de groupes abéliens*, Ann. of Math. 58 (1953).
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Math. 1800, Springer (2003),
+* J.-P. Serre, _Groupes d'homotopie et classes de groupes abéliens_, Ann. of Math. 58 (1953).
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Math. 1800, Springer (2003),
   Remark 2.1.4(i).
-* [ShortProof]: `grh-lean`,
-  https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207,
-  file `src/Lib/PadicComparison/Descent/AlmostDescent.lean`
-  (`New.Variety.rTensor_ideal_subtype_eq_zero`); Apache 2.0, Copyright 2026 Anthropic, PBC.
-  Source of `Submodule.rTensor_subtype_eq_zero_of_dvd`.
+* ShortProof: grh-lean,
+  https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207, file
+  [grh/src/Lib/PadicComparison/Descent/AlmostDescent.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Descent/AlmostDescent.lean#L590)
+  (the source's vanishing of the tensored ideal inclusion, stated inside a proof there); Apache
+  2.0, Copyright 2026 Anthropic, PBC. Source of {forward}`Submodule.rTensor_subtype_eq_zero_of_dvd`.
 -/
 
 public section
@@ -103,8 +110,8 @@ end TauCeti
 
 namespace Module.IsTorsion'
 
-/-- Tensoring an `S`-torsion module on the left with any module over a commuting base semiring
-yields an `S`-torsion module. -/
+/-- Tensoring an {lean}`S`-torsion module on the left with any module over a commuting base semiring
+yields an {lean}`S`-torsion module. -/
 theorem tensorProduct_left {R R₀ M N : Type*} [CommSemiring R] [CommSemiring R₀]
     [AddCommMonoid M] [AddCommMonoid N] [Module R M] [Module R N] [Module R₀ M]
     [SMulCommClass R R₀ M] {S : Submonoid R₀} (hM : Module.IsTorsion' M S) :
@@ -136,8 +143,8 @@ theorem isAddTorsion_tensorProduct_right (h : IsAddTorsion N) : IsAddTorsion (M 
   exact (TensorProduct.comm R N M).toAddMonoidHom.isOfFinAddOrder
     (isAddTorsion_tensorProduct_left h u)
 
-/-- If `I • X = X` and `I` kills `K`, then `X ⊗ K = 0`: for `i ∈ I` one has
-`(i • x) ⊗ k = x ⊗ (i • k) = 0`. -/
+/-- If $`I \cdot X = X` and {lean}`I` kills $`K`, then $`X \otimes K = 0`: for $`i \in I` one has
+$`(i \cdot x) \otimes k = x \otimes (i \cdot k) = 0`. -/
 theorem subsingleton_tensorProduct_of_isTorsionBySet_right {I : Ideal R}
     (hM : I • (⊤ : Submodule R M) = ⊤) (hN : Module.IsTorsionBySet R N I) :
     Subsingleton (M ⊗[R] N) := by
@@ -150,7 +157,7 @@ theorem subsingleton_tensorProduct_of_isTorsionBySet_right {I : Ideal R}
     rw [TensorProduct.smul_tmul, hN (a := ⟨r, hr⟩), TensorProduct.tmul_zero]
   | add x y hx hy => rw [hx, hy, add_zero]
 
-/-- If `I` kills `M` and `I • X = X`, then `M ⊗ X = 0`. -/
+/-- If {lean}`I` kills {lean}`M` and $`I \cdot X = X`, then $`M \otimes X = 0`. -/
 theorem subsingleton_tensorProduct_of_isTorsionBySet_left {I : Ideal R}
     (hM : Module.IsTorsionBySet R M I) (hN : I • (⊤ : Submodule R N) = ⊤) :
     Subsingleton (M ⊗[R] N) :=
@@ -168,7 +175,7 @@ section Semiring
 variable {R S M : Type*} [CommSemiring R] [Semiring S] [Algebra R S] [AddCommMonoid M]
   [Module R M]
 
-/-- If an ideal `J` kills `m`, then the extended ideal `JS` kills `1 ⊗ m`. -/
+/-- If an ideal {lean}`J` kills {lean}`m`, then the extended ideal $`JS` kills $`1 \otimes m`. -/
 theorem map_le_torsionOf_one_tmul {J : Ideal R} {m : M}
     (hm : m ∈ torsionBySet R M J) :
     J.map (algebraMap R S) ≤ Ideal.torsionOf S (S ⊗[R] M) (1 ⊗ₜ m) := by
@@ -182,7 +189,7 @@ end Semiring
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {I : Ideal R}
   {M : Type*} [AddCommGroup M] [Module R M]
 
-/-- Base change sends `I`-power torsion elements to `IS`-power torsion elements. -/
+/-- Base change sends {lean}`I`-power torsion elements to $`IS`-power torsion elements. -/
 theorem one_tmul_mem_primaryComponent_map {m : M} (hm : m ∈ I.primaryComponent M) :
     (1 : S) ⊗ₜ[R] m ∈ (I.map (algebraMap R S)).primaryComponent (S ⊗[R] M) := by
   obtain ⟨n, hn⟩ := (Ideal.primaryComponent_mem _ _ _).mp hm
@@ -190,15 +197,15 @@ theorem one_tmul_mem_primaryComponent_map {m : M} (hm : m ∈ I.primaryComponent
   rw [← Ideal.mem_torsionOf_iff]
   exact map_le_torsionOf_one_tmul hn (by rw [Ideal.map_pow]; exact a.property)
 
-/-- The base change of an `I`-power torsion module is `IS`-power torsion. -/
+/-- The base change of an {lean}`I`-power torsion module is $`IS`-power torsion. -/
 theorem primaryComponent_map_tensorProduct_eq_top (hM : I.primaryComponent M = ⊤) :
     (I.map (algebraMap R S)).primaryComponent (S ⊗[R] M) = ⊤ := by
   refine eq_top_iff.mpr fun x _ ↦ x.inductionOn (fun s m ↦ ?_) fun _ _ ↦ add_mem
   rw [← mul_one s, ← smul_eq_mul, ← smul_tmul']
   exact smul_mem _ s (one_tmul_mem_primaryComponent_map (hM ▸ mem_top))
 
-/-- Flat base change of a module without `I`-power torsion has no `IS`-power torsion, for
-finitely generated `I`. -/
+/-- Flat base change of a module without {lean}`I`-power torsion has no $`IS`-power torsion, for
+finitely generated {lean}`I`. -/
 theorem primaryComponent_map_tensorProduct_eq_bot [Module.Flat R S] (hI : I.FG)
     (hM : I.primaryComponent M = ⊥) :
     (I.map (algebraMap R S)).primaryComponent (S ⊗[R] M) = ⊥ := by
@@ -230,8 +237,9 @@ theorem primaryComponent_map_tensorProduct_eq_bot [Module.Flat R S] (hI : I.FG)
   exact funext hN
 
 /-- An element of finite additive order of an abelian group dies after extending scalars to a
-`ℚ`-vector space, for instance a division ring of characteristic zero: if `n • m = 0` with `n > 0`,
-then `a ⊗ m = (n⁻¹ a) ⊗ (n • m) = 0`. So `A ⊗[ℤ] G` sees `G` only modulo torsion. -/
+$`\mathbb{Q}`-vector space, for instance a division ring of characteristic zero: if $`n \cdot m = 0`
+with $`n > 0`, then $`a \otimes m = (n^{-1} a) \otimes (n \cdot m) = 0`. So
+$`A \otimes_{\mathbb{Z}} G` sees {lean}`G` only modulo torsion. -/
 theorem tmul_eq_zero_of_isOfFinAddOrder {A G : Type*} [AddCommGroup A] [Module ℚ A]
     [AddCommGroup G] (a : A) {m : G} (hm : IsOfFinAddOrder m) : a ⊗ₜ[ℤ] m = 0 := by
   obtain ⟨n, hn, hnm⟩ := isOfFinAddOrder_iff_nsmul_eq_zero.mp hm
@@ -239,9 +247,10 @@ theorem tmul_eq_zero_of_isOfFinAddOrder {A G : Type*} [AddCommGroup A] [Module �
         rw [natCast_zsmul, ← Nat.cast_smul_eq_nsmul ℚ, smul_inv_smul₀ (Nat.cast_ne_zero.mpr hn.ne')]
     _ = 0 := by rw [TensorProduct.smul_tmul, natCast_zsmul, hnm, TensorProduct.tmul_zero]
 
-/-- **Scalar extension to a division ring of characteristic zero detects torsion**: `1 ⊗ m`
-vanishes in `A ⊗[ℤ] G` exactly when `m` has finite additive order. For instance
-`ℝ ⊗[ℤ] H²(X; ℤ)` sees `H²(X; ℤ)` exactly modulo torsion. -/
+/-- *Scalar extension to a division ring of characteristic zero detects torsion*: $`1 \otimes m`
+vanishes in $`A \otimes_{\mathbb{Z}} G` exactly when {lean}`m` has finite additive order. For
+instance $`\mathbb{R} \otimes_{\mathbb{Z}} H^2(X; \mathbb{Z})` sees $`H^2(X; \mathbb{Z})` exactly
+modulo torsion. -/
 theorem one_tmul_eq_zero_iff_isOfFinAddOrder {A G : Type*} [DivisionRing A] [CharZero A]
     [AddCommGroup G] [Module ℤ G] {m : G} : (1 : A) ⊗ₜ[ℤ] m = 0 ↔ IsOfFinAddOrder m := by
   -- `G` has only one `ℤ`-module structure.
@@ -259,10 +268,11 @@ theorem one_tmul_eq_zero_iff_isOfFinAddOrder {A G : Type*} [DivisionRing A] [Cha
     Module.Flat.lTensor_preserves_injective_linearMap (M := A) _ hinj (by simpa using h)
   simpa using congrArg (TensorProduct.rid ℤ A) h1
 
-/-- If a set `s` generates an abelian group `G` modulo torsion, that is, every element of `G`
-differs from an element of the subgroup generated by `s` by an element of finite additive order,
-then the tensors `1 ⊗ x`, `x ∈ s`, span the scalar extension `A ⊗[ℤ] G` to a ring `A` that is a
-`ℚ`-vector space, for instance a division ring of characteristic zero. -/
+/-- If a set {lean}`s` generates an abelian group {lean}`G` modulo torsion, that is, every element
+of {lean}`G` differs from an element of the subgroup generated by {lean}`s` by an element of finite
+additive order, then the tensors $`1 \otimes x`, $`x \in s`, span the scalar extension
+$`A \otimes_{\mathbb{Z}} G` to a ring {lean}`A` that is a $`\mathbb{Q}`-vector space, for instance a
+division ring of characteristic zero. -/
 theorem span_one_tmul_eq_top_of_isOfFinAddOrder {A G : Type*} [Ring A] [Module ℚ A]
     [AddCommGroup G] {s : Set G}
     (hs : ∀ x : G, ∃ y ∈ AddSubgroup.closure s, IsOfFinAddOrder (x - y)) :
@@ -279,10 +289,12 @@ theorem span_one_tmul_eq_top_of_isOfFinAddOrder {A G : Type*} [Ring A] [Module �
       zero_add]
     exact Submodule.tmul_mem_baseChange_of_mem r hy
 
-/-- If every element of an abelian group `G` differs from a combination of the `v i` and the
-`t k` by an element of finite additive order, then the scalar extension `A ⊗[ℤ] G` to a ring `A`
-that is a `ℚ`-vector space, for instance a field of characteristic zero, is the sum of the spans
-of the tensors `1 ⊗ v i` and of the tensors `1 ⊗ t k`. -/
+/-- If every element of an abelian group {lean}`G` differs from a combination of the $`v(i)` and the
+$`t(k)` by an element of finite additive order, then the scalar extension
+$`A \otimes_{\mathbb{Z}} G` to a ring {lean}`A` that is a $`\mathbb{Q}`-vector space, for instance a
+field of characteristic zero, is the sum of the spans of the tensors $`1 \otimes v i` and of the
+tensors $`1 \otimes t k`.
+-/
 theorem span_range_one_tmul_sup_span_range_one_tmul_eq_top_of_isOfFinAddOrder {A G : Type*}
     [Ring A] [Module ℚ A] [AddCommGroup G] [Module ℤ G] {ι κ : Type*} [Fintype ι] [Fintype κ]
     {v : ι → G} {t : κ → G}
@@ -301,9 +313,11 @@ theorem span_range_one_tmul_sup_span_range_one_tmul_eq_top_of_isOfFinAddOrder {A
           zsmul_mem (AddSubgroup.subset_closure (Or.inr ⟨k, rfl⟩)) _), hx⟩
   rwa [Set.image_union, Submodule.span_union, ← Set.range_comp, ← Set.range_comp] at hs
 
-/-- Every vector of the scalar extension `A ⊗[ℤ] G` of an abelian group to a ring that is a
-`ℚ`-vector space is a combination `∑ k, d k ⊗ e k` of the vectors `1 ⊗ e k`, for finitely many
-`ℤ`-linearly independent elements `e k` of `G`. -/
+/-- Every vector of the scalar extension $`A \otimes_{\mathbb{Z}} G` of an abelian group to a ring
+that is a $`\mathbb{Q}`-vector space is a combination $`\sum_k d(k) \otimes e(k)` of the vectors
+$`1 \otimes e k`, for finitely many $`\mathbb{Z}`-linearly independent elements $`e(k)` of
+{lean}`G`.
+-/
 theorem exists_linearIndependent_eq_sum_tmul {A G : Type*} [Ring A] [Module ℚ A]
     [AddCommGroup G] (x : A ⊗[ℤ] G) :
     ∃ (n : ℕ) (e : Fin n → G) (d : Fin n → A), LinearIndependent ℤ e ∧
@@ -344,8 +358,9 @@ section RTensorVanishing
 variable {S A M : Type*} [CommSemiring S] [Semiring A] [Algebra S A]
   [AddCommMonoid M] [Module S M]
 
-/-- If `t : S` annihilates `M` and `algebraMap S A t` divides every element of an `S`-submodule
-`p : Submodule S A`, then the inclusion `p → A` vanishes after tensoring with `M` over `S`. -/
+/-- If $`t : S` annihilates {lean}`M` and {lean}`algebraMap S A t` divides every element of an
+{lean}`S`-submodule {lean}`p : Submodule S A`, then the inclusion $`p \to A` vanishes after
+tensoring with {lean}`M` over {lean}`S`. -/
 theorem rTensor_subtype_eq_zero_of_dvd {t : S} (p : Submodule S A)
     (htM : ∀ z : M, t • z = 0) (hp : ∀ y ∈ p, algebraMap S A t ∣ y) :
     p.subtype.rTensor M = 0 := by

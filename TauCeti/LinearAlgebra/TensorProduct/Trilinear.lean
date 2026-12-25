@@ -7,13 +7,15 @@ module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
 
+set_option doc.verso true
+
 /-!
 # Tensor linearization of trilinear maps
 
 A map semilinear in three slots for a common scalar homomorphism induces a semilinear map
 on the tensor product of its input modules. The construction is linear over the output
 scalar ring and is characterized by its values on triple pure tensors, using
-`TensorProduct.ext_threefold`.
+{name}`TensorProduct.ext_threefold`.
 -/
 
 public noncomputable section

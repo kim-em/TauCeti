@@ -12,6 +12,8 @@ public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Relations
 import TauCeti.LinearAlgebra.Dual.Opposite.Injective
 import TauCeti.LinearAlgebra.Exact
 
+set_option doc.verso true
+
 /-!
 # Mixed double orthogonality for relative quadratic relations
 
@@ -22,9 +24,9 @@ points. The latter holds for a projective quotient, in particular over a semisim
 
 ## Source
 
-Adapted from the unpublished `DGAInfinity-11.1-remaining-milestones` formalisation
-by The Tau Ceti contributors, stage 05 (`05-mixed-double-orthogonality.patch`,
-Git tree `7ccad13929f67629b4b46b1d4aab9584addd5a91`).
+Adapted from the unpublished DGAInfinity-11.1-remaining-milestones formalisation
+by The Tau Ceti contributors, stage 05 (05-mixed-double-orthogonality.patch,
+Git tree 7ccad13929f67629b4b46b1d4aab9584addd5a91).
 -/
 
 public section

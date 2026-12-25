@@ -8,29 +8,37 @@ module
 public import Mathlib.Algebra.Polynomial.Bivariate
 public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basic
 public import Mathlib.RingTheory.PolynomialAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial coordinates on the rank-one symmetric algebra
 
-The symmetric algebra `SymmetricAlgebra R R` of the free module of rank one is the polynomial
-algebra `R[X]` on the generator `ι R R 1`, and its tensor square is the bivariate polynomial
-algebra `R[X][Y]`, the left factor giving the variable `X` and the right factor the variable `Y`.
-This is the univariate counterpart of Mathlib's `SymmetricAlgebra.equivMvPolynomial`, which needs
-a basis and lands in `MvPolynomial`.
+The symmetric algebra $`\operatorname{SymmetricAlgebra}(R, R)` of the free module of rank one is the
+polynomial algebra $`R[X]` on the generator $`\iota R R 1`, and its tensor square is the bivariate
+polynomial algebra $`R[X][Y]`, the left factor giving the variable $`X` and the right factor the
+variable $`Y`. This is the univariate counterpart of Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.SymmetricAlgebra.Basis")}`SymmetricAlgebra.equivMvPolynomial`,
+which needs a basis and lands in {name}`MvPolynomial`.
 
 ## Main definitions
 
-* `SymmetricAlgebra.equivPolynomial`: `SymmetricAlgebra R R ≃ₐ[R] R[X]`, sending `ι R R 1` to `X`.
-* `SymmetricAlgebra.tensorEquivBivariate`:
-  `SymmetricAlgebra R R ⊗[R] SymmetricAlgebra R R ≃ₐ[R] R[X][Y]`.
+* {forward}`SymmetricAlgebra.equivPolynomial`: an $`R`-algebra isomorphism
+  $`\operatorname{SymmetricAlgebra}(R, R) \simeq R[X]`, sending $`\iota R R 1` to $`X`.
+* {forward}`SymmetricAlgebra.tensorEquivBivariate`: an $`R`-algebra isomorphism
+  $`\operatorname{SymmetricAlgebra}(R, R) \otimes_R \operatorname{SymmetricAlgebra}(R, R) \simeq R[X][Y]`.
 
 ## Main results
 
-* `SymmetricAlgebra.equivPolynomial_ι_one`: `ι R R 1` corresponds to `X`.
-* `SymmetricAlgebra.equivPolynomial_ι` sends `ι R R r` to `C r * X`.
-* `SymmetricAlgebra.aeval_equivPolynomial` evaluates a polynomial at the image of the generator.
-* `SymmetricAlgebra.equivPolynomial_symm_apply`: a polynomial `f` corresponds to `f(ι R R 1)`.
-* `SymmetricAlgebra.tensorEquivBivariate_tmul`: `a ⊗ b` corresponds to `a(X) * b(Y)`.
+* {forward}`SymmetricAlgebra.equivPolynomial_ι_one`: $`\iota R R 1` corresponds to $`X`.
+* {forward}`SymmetricAlgebra.equivPolynomial_ι` sends $`\iota R R r` to $`C(r) \cdot X`.
+* {forward}`SymmetricAlgebra.aeval_equivPolynomial` evaluates a polynomial at the image of the
+  generator.
+* {forward}`SymmetricAlgebra.equivPolynomial_symm_apply`: a polynomial $`f` corresponds to
+  $`f(\iota R R 1)`.
+* {forward}`SymmetricAlgebra.tensorEquivBivariate_tmul`: $`a \otimes b` corresponds to
+  $`a(X) \cdot b(Y)`.
 -/
 
 public section
@@ -41,18 +49,18 @@ namespace SymmetricAlgebra
 
 variable {R : Type*} [CommSemiring R]
 
-/-- The rank-one symmetric algebra is the polynomial algebra on `ι R R 1`. -/
+/-- The rank-one symmetric algebra is the polynomial algebra on {lean}`ι R R 1`. -/
 noncomputable def equivPolynomial : SymmetricAlgebra R R ≃ₐ[R] R[X] :=
   .ofAlgHom (lift (LinearMap.toSpanSingleton R R[X] X)) (aeval (ι R R 1))
     (by ext; simp) (by ext; simp)
 
-/-- Under `equivPolynomial`, a polynomial `f` corresponds to `f(ι R R 1)`. -/
+/-- Under {name}`equivPolynomial`, a polynomial {lean}`f` corresponds to $`f(\iota R R 1)`. -/
 theorem equivPolynomial_symm_apply (f : R[X]) :
     equivPolynomial.symm f = aeval (ι R R 1) f := by
   rw [equivPolynomial]
   rfl
 
-/-- Under `equivPolynomial`, the generator `ι R R 1` corresponds to `X`. -/
+/-- Under {name}`equivPolynomial`, the generator {lean}`ι R R 1` corresponds to {name}`X`. -/
 theorem equivPolynomial_ι_one : equivPolynomial (ι R R 1) = X := by
   simp [equivPolynomial]
 
@@ -75,19 +83,21 @@ theorem eval_equivPolynomial (φ : SymmetricAlgebra R R →ₐ[R] R) (x : Symmet
     (equivPolynomial x).eval (φ (ι R R 1)) = φ x := by
   rw [← coe_aeval_eq_eval, aeval_equivPolynomial]
 
-/-- Under `equivPolynomial`, the variable `X` corresponds to the generator `ι R R 1`. -/
+/-- Under {name}`equivPolynomial`, the variable {name}`X` corresponds to the generator
+{lean}`ι R R 1`. -/
 @[simp]
 theorem equivPolynomial_symm_X : equivPolynomial.symm (X : R[X]) = ι R R 1 := by
   simp [equivPolynomial_symm_apply]
 
 /-- The tensor square of the rank-one symmetric algebra is the bivariate polynomial algebra, the
-left factor giving the variable `X` and the right factor the variable `Y`. -/
+left factor giving the variable {name}`X` and the right factor the variable $`Y`. -/
 noncomputable def tensorEquivBivariate :
     SymmetricAlgebra R R ⊗[R] SymmetricAlgebra R R ≃ₐ[R] R[X][Y] :=
   (Algebra.TensorProduct.congr equivPolynomial equivPolynomial).trans
     (polyEquivTensor R R[X]).symm
 
-/-- Under `tensorEquivBivariate`, a pure tensor `a ⊗ b` corresponds to `a(X) * b(Y)`. -/
+/-- Under {name}`tensorEquivBivariate`, a pure tensor $`a \otimes b` corresponds to
+$`a(X) \cdot b(Y)`. -/
 @[simp]
 theorem tensorEquivBivariate_tmul (a b : SymmetricAlgebra R R) :
     tensorEquivBivariate (a ⊗ₜ[R] b) = C (equivPolynomial a) * (equivPolynomial b).map C := by

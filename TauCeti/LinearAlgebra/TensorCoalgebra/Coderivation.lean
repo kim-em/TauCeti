@@ -9,58 +9,64 @@ public import TauCeti.Algebra.BigOperators.Finset.Range
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Basic
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Filtration
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Splice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coderivations of the reduced tensor coalgebra
 
-For an `R`-module `M`, the reduced tensor words `⨁_{n ≥ 1} M^{⊗n}` carry the reduced
-deconcatenation coproduct `Δ` built in `TauCeti.ReducedTensorWords.deconcatenation`.  A
-*coderivation* is a linear endomorphism `b` satisfying the co-Leibniz rule
-`Δ ∘ b = (b ⊗ 1 + 1 ⊗ b) ∘ Δ`.  This file proves that coderivations are exactly their Taylor
-components: composing with the projection `letter` onto single letters is a linear isomorphism
-from the coderivations onto the linear maps `⨁_{n ≥ 1} M^{⊗n} ⟶ M`.
+For an $`R`-module $`M`, the reduced tensor words $`\bigoplus_{n \ge 1} M^{\otimes n}` carry the
+reduced deconcatenation coproduct $`\Delta` built in
+{name}`TauCeti.ReducedTensorWords.deconcatenation`. A _coderivation_ is a linear endomorphism $`b`
+satisfying the co-Leibniz rule $`\Delta \circ b = (b \otimes 1 + 1 \otimes b) \circ \Delta`. This
+file proves that coderivations are exactly their Taylor components: composing with the projection
+{forward_lean (ns := TauCeti.ReducedTensorWords.IsCoderivation)}`letter` onto single letters is a
+linear isomorphism from the coderivations onto the linear maps
+$`\bigoplus_{n \ge 1} M^{\otimes n} \to M`.
 
-That coderivations are *determined* by their Taylor components is an induction on tensor length:
-the component of length `n + 2` is read off from the cut after the first `n + 1` letters, where
-the right-hand side of the co-Leibniz rule only involves components already known by induction.
-That *every* family of components occurs is the explicit Taylor expansion `coderiv`, which
-collapses each nonempty block of letters of a word to the single letter the components produce
-from that block.  Verifying its co-Leibniz rule is a
-reindexing: on both sides the summands are indexed by a cut position together with a collapsed
-block, and a cut never splits a block nor the letter that replaced one.
+That coderivations are _determined_ by their Taylor components is an induction on tensor length: the
+component of length $`n + 2` is read off from the cut after the first $`n + 1` letters, where the
+right-hand side of the co-Leibniz rule only involves components already known by induction. That
+_every_ family of components occurs is the explicit Taylor expansion
+{forward (full := TauCeti.ReducedTensorWords.coderiv)}`coderiv`, which collapses each nonempty block
+of letters of a word to the single letter the components produce from that block. Verifying its
+co-Leibniz rule is a reindexing: on both sides the summands are indexed by a cut position together
+with a collapsed block, and a cut never splits a block nor the letter that replaced one.
 
-This is the encoding in which an `A∞` algebra is a square-zero coderivation of the bar coalgebra of
-a suspended graded module, and its Taylor components are the operations `m_n`
-(`TauCeti.AInfinityAlgebra`).
+This is the encoding in which an $`A_\infty` algebra is a square-zero coderivation of the bar
+coalgebra of a suspended graded module, and its Taylor components are the operations $`m_n`
+({name (scope := "TauCeti.Algebra.Homology.AInfinity.Algebra")}`TauCeti.AInfinityAlgebra`).
 
 ## Main definitions
 
-* `TauCeti.ReducedTensorWords.IsCoderivation`: the co-Leibniz rule.
-* `TauCeti.ReducedTensorWords.coderiv`: the coderivation with prescribed Taylor components.
-* `TauCeti.ReducedTensorWords.coderivations`: the submodule of coderivations.
-* `LinearMap.taylorComponent`: the arity component of a linear endomorphism of reduced tensor
-  words.
+* {forward}`TauCeti.ReducedTensorWords.IsCoderivation`: the co-Leibniz rule.
+* {forward}`TauCeti.ReducedTensorWords.coderiv`: the coderivation with prescribed Taylor components.
+* {forward}`TauCeti.ReducedTensorWords.coderivations`: the submodule of coderivations.
+* {forward}`LinearMap.taylorComponent`: the arity component of a linear endomorphism of reduced
+  tensor words.
 
 ## Main results
 
-* `TauCeti.ReducedTensorWords.IsCoderivation.eq_of_letter_comp_eq`: a coderivation is determined by
-  its Taylor components.
-* `TauCeti.ReducedTensorWords.eq_of_letter_comp_eq`: two maps from any module into `Tᶜ(M)`
-  satisfying the same co-Leibniz rule agree when their projections to letters do.
-* `TauCeti.ReducedTensorWords.isCoderivation_coderiv` and
-  `TauCeti.ReducedTensorWords.letter_comp_coderiv`: `coderiv F` is a coderivation with Taylor
-  components `F`.
-* `TauCeti.ReducedTensorWords.coderiv_filtration_add_le`: a coderivation whose Taylor map
-  vanishes on the words of length at most `j` lowers tensor length by at least `j`.
-* `TauCeti.ReducedTensorWords.coderivEquivTaylor`: coderivations are linearly isomorphic to their
-  Taylor components.
-* `TauCeti.ReducedTensorWords.IsCoderivation.eq_zero_iff_taylorComponent_eq_zero`: a coderivation
-  vanishes exactly when all of its arity components vanish.
+* {forward}`TauCeti.ReducedTensorWords.IsCoderivation.eq_of_letter_comp_eq`: a coderivation is
+  determined by its Taylor components.
+* {forward}`TauCeti.ReducedTensorWords.eq_of_letter_comp_eq`: two maps from any module into
+  $`T^c(M)` satisfying the same co-Leibniz rule agree when their projections to letters do.
+* {forward}`TauCeti.ReducedTensorWords.isCoderivation_coderiv` and
+  {forward}`TauCeti.ReducedTensorWords.letter_comp_coderiv`:
+  {forward}`TauCeti.ReducedTensorWords.coderiv` applied to $`F` is a coderivation with Taylor
+  components $`F`.
+* {forward}`TauCeti.ReducedTensorWords.coderiv_filtration_add_le`: a coderivation whose Taylor map
+  vanishes on the words of length at most $`j` lowers tensor length by at least $`j`.
+* {forward}`TauCeti.ReducedTensorWords.coderivEquivTaylor`: coderivations are linearly isomorphic to
+  their Taylor components.
+* {forward}`TauCeti.ReducedTensorWords.IsCoderivation.eq_zero_iff_taylorComponent_eq_zero`: a
+  coderivation vanishes exactly when all of its arity components vanish.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 3.6.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 3.6.
 -/
 public section
 
@@ -92,17 +98,17 @@ private theorem append_eq_dite {α : Type*} {k l : ℕ} (u : Fin k → α) (v : 
       rw [Fin.append_right, dite_eq_right hj]
       exact congrArg v (Fin.ext hj_sub)
 
-/-- The `(p, d)` summand of the Taylor expansion of a coderivation with components `F`, on tensor
-words of length `n`: collapse the `d` letters at position `p` to the single letter that `F`
-produces from them.
+/-- The $`(p, d)` summand of the Taylor expansion of a coderivation with components {lean}`F`, on
+tensor words of length {lean}`n`: collapse the {lean}`d` letters at position {lean}`p` to the single
+letter that {lean}`F` produces from them.
 
-It is zero unless the collapsed block is nonempty and fits, that is unless `0 < d` and
-`p + d ≤ n`.
+It is zero unless the collapsed block is nonempty and fits, that is unless $`0 < d` and
+$`p + d \le n`.
 
-This is an implementation device for the coderivation/Taylor correspondence, kept public because
-the graded, signed correspondence in
-`TauCeti.LinearAlgebra.TensorCoalgebra.GradedCoderivation` precomposes it with a twist of the
-letters preceding the collapsed block. -/
+This is an implementation device for the coderivation/Taylor correspondence, kept public because the
+graded, signed correspondence in
+{module -checked}`TauCeti.LinearAlgebra.TensorCoalgebra.GradedCoderivation` precomposes it with a
+twist of the letters preceding the collapsed block. -/
 noncomputable def coderivSummand (F : ReducedTensorWords R M →ₗ[R] M) (n p d : ℕ) :
     TensorPower R n M →ₗ[R] ReducedTensorWords R M :=
   if h : 0 < d ∧ p + d ≤ n then
@@ -123,7 +129,7 @@ theorem coderivSummand_eq_zero (F : ReducedTensorWords R M →ₗ[R] M) {n p d :
     (h : ¬(0 < d ∧ p + d ≤ n)) : coderivSummand R F n p d = 0 := by
   rw [coderivSummand, dite_eq_right h]
 
-/-- On a pure tensor word, a Taylor summand is the splice of the value of `F` on the collapsed
+/-- On a pure tensor word, a Taylor summand is the splice of the value of {lean}`F` on the collapsed
 block. -/
 theorem coderivSummand_tprod (F : ReducedTensorWords R M →ₗ[R] M) {n p d : ℕ}
     (x : Fin n → M) :
@@ -156,19 +162,20 @@ theorem coderivSummand_tprod (F : ReducedTensorWords R M →ₗ[R] M) {n p d : �
       exact congrArg x (by simp only [Fin.mk.injEq]; omega)
 
 
-/-- The linear endomorphism of the reduced tensor coalgebra whose Taylor components are `F`: on a
-tensor word it collapses each nonempty block of letters to the single letter that `F` produces
-from that block, and sums over all blocks. -/
+/-- The linear endomorphism of the reduced tensor coalgebra whose Taylor components are {lean}`F`:
+on a tensor word it collapses each nonempty block of letters to the single letter that {lean}`F`
+produces from that block, and sums over all blocks. -/
 noncomputable def coderiv (F : ReducedTensorWords R M →ₗ[R] M) :
     ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M :=
   DirectSum.toModule R {n : ℕ // 0 < n} _ fun n ↦
     ∑ p ∈ Finset.range n.val, ∑ d ∈ Finset.range (n.val + 1), coderivSummand R F n.val p d
 
-/-- Evaluation of `coderiv F` on a homogeneous tensor word `of R M n z`: the sum, over a position
-`p` and a block length `d`, of the Taylor summands collapsing the `d` letters at position `p`.
+/-- Evaluation of {forward}`TauCeti.ReducedTensorWords.coderiv` applied to $`F` on a homogeneous
+tensor word {lean}`of R M n z`: the sum, over a position $`p` and a block length $`d`, of the Taylor
+summands collapsing the $`d` letters at position $`p`.
 
-The public form of this evaluation rule is `TauCeti.ReducedTensorWords.coderiv_subword`, which
-states the same sum in terms of `TauCeti.ReducedTensorWords.splice`. -/
+The public form of this evaluation rule is {forward}`TauCeti.ReducedTensorWords.coderiv_subword`,
+which states the same sum in terms of {name}`TauCeti.ReducedTensorWords.splice`. -/
 private theorem coderiv_of (F : ReducedTensorWords R M →ₗ[R] M) (n : {n : ℕ // 0 < n})
     (z : TensorPower R n.val M) :
     coderiv R F (of R M n z) =
@@ -193,10 +200,10 @@ theorem coderivSummand_tprod_of_eq (F : ReducedTensorWords R M →ₗ[R] M) {n b
       exact congrArg x (by simp only [Fin.mk.injEq]; omega)
   · rw [coderivSummand_eq_zero R F h, LinearMap.zero_apply, splice_eq_zero_of_not_fits R x _ h]
 
-/-- The Taylor expansion of `coderiv F` on a block of a tensor word.  The two ranges may be taken
-as large as convenient, since a summand whose collapsed block does not fit inside the block
-vanishes; that is what lets the expansions of a word and of its two halves be summed over one
-common range. -/
+/-- The Taylor expansion of {forward}`TauCeti.ReducedTensorWords.coderiv` applied to $`F` on a block
+of a tensor word. The two ranges may be taken as large as convenient, since a summand whose
+collapsed block does not fit inside the block vanishes; that is what lets the expansions of a word
+and of its two halves be summed over one common range. -/
 theorem coderiv_subword (F : ReducedTensorWords R M →ₗ[R] M) {n : ℕ} (x : Fin n → M) {a b K : ℕ}
     (hK : b ≤ K) :
     coderiv R F (subword R x a b) =
@@ -221,9 +228,9 @@ theorem coderiv_subword (F : ReducedTensorWords R M →ₗ[R] M) {n : ℕ} (x : 
 
 /-! ### Tensor-length bounds -/
 
-/-- A coderivation whose Taylor map vanishes on the words of length at most `j` lowers tensor
-length by at least `j`: each of its summands collapses a block of more than `j` letters to a single
-letter. -/
+/-- A coderivation whose Taylor map vanishes on the words of length at most {lean}`j` lowers tensor
+length by at least {lean}`j`: each of its summands collapses a block of more than {lean}`j` letters
+to a single letter. -/
 theorem coderiv_filtration_add_le (F : ReducedTensorWords R M →ₗ[R] M) {j : ℕ}
     (hF : ∀ z ∈ filtration R M j, F z = 0) (n : ℕ) :
     Submodule.map (coderiv R F) (filtration R M (n + j)) ≤ filtration R M n := by
@@ -252,15 +259,15 @@ theorem coderiv_mem_filtration (F : ReducedTensorWords R M →ₗ[R] M) {n : ℕ
     coderiv R F z ∈ filtration R M n :=
   coderiv_filtration_add_le R F (apply_eq_zero_of_mem_filtration_zero R M F) n ⟨z, hz, rfl⟩
 
-/-- The `n`-th power of a coderivation with no unary Taylor component kills the words of length at
-most `n`. -/
+/-- The {lean}`n`-th power of a coderivation with no unary Taylor component kills the words of
+length at most {lean}`n`. -/
 theorem pow_coderiv_apply_eq_zero_of_mem_filtration {F : ReducedTensorWords R M →ₗ[R] M}
     (hF : F ∘ₗ ofLetter R M = 0) {n : ℕ} {z : ReducedTensorWords R M}
     (hz : z ∈ filtration R M n) : (coderiv R F ^ n) z = 0 :=
   pow_apply_eq_zero_of_filtration_lowering R M _ (coderiv_filtration_lowering R F hF) hz
 
 
-/-- A linear endomorphism of the reduced tensor coalgebra is a *coderivation* when it satisfies
+/-- A linear endomorphism of the reduced tensor coalgebra is a _coderivation_ when it satisfies
 the co-Leibniz rule: cutting its value is the same as cutting first and applying it to one of the
 two halves. -/
 def IsCoderivation (b : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M) : Prop :=
@@ -279,8 +286,9 @@ theorem IsCoderivation.deconcatenation_apply
         LinearMap.lTensor (ReducedTensorWords R M) b (deconcatenation R M z) :=
   LinearMap.congr_fun hb z
 
-/-- The co-Leibniz identity of a coderivation, as a reusable `Iff`: this exposes the body of
-`IsCoderivation` to consumers in other modules, for which the definition's body is not exposed. -/
+/-- The co-Leibniz identity of a coderivation, as a reusable {name}`Iff`: this exposes the body of
+{name}`IsCoderivation` to consumers in other modules, for which the definition's body is not
+exposed. -/
 theorem isCoderivation_iff {b : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M} :
     IsCoderivation R b ↔
       (deconcatenation R M ∘ₗ b =
@@ -292,12 +300,14 @@ section General
 
 variable {C : Type uC} [AddCommMonoid C] [Module R C]
 
-/-- **Maps into `Tᶜ(M)` satisfying the same co-Leibniz rule are determined by their projections
-to letters.** If `Δ_{Tᶜ(M)} ∘ X = (X ⊗ P) ∘ Δ₁ + (Q ⊗ X) ∘ Δ₂` holds for `X = X₁` and `X = X₂`,
-for fixed linear maps `P`, `Q`, `Δ₁` and `Δ₂`, and `π ∘ X₁ = π ∘ X₂` for the letter projection
-`π`, then the length-`(n + 1)` components of `X₁` and `X₂` agree, by induction on `n`. This is
-the uniqueness behind coderivations along maps out of an arbitrary coalgebra, and needs no
-conilpotence, flatness or grading. -/
+/-- *Maps into $`T^c(M)` satisfying the same co-Leibniz rule are determined by their projections to
+letters.* If
+$`\Delta_{T^c(M)} \circ X = (X \otimes P) \circ \Delta_1 + (Q \otimes X) \circ \Delta_2` holds for
+$`X = X_1` and $`X = X_2`, for fixed linear maps {lean}`P`, {lean}`Q`, {lean}`Δ₁` and {lean}`Δ₂`,
+and $`\pi \circ X_1 = \pi \circ X_2` for the letter projection $`\pi`, then the length-$`(n + 1)`
+components of {lean}`X₁` and {lean}`X₂` agree, by induction on $`n`. This is the uniqueness behind
+coderivations along maps out of an arbitrary coalgebra, and needs no conilpotence, flatness or
+grading. -/
 theorem eq_of_letter_comp_eq {X₁ X₂ P Q : C →ₗ[R] ReducedTensorWords R M}
     {Δ₁ Δ₂ : C →ₗ[R] C ⊗[R] C}
     (h₁ : deconcatenation R M ∘ₗ X₁ =
@@ -338,10 +348,12 @@ theorem eq_of_letter_comp_eq {X₁ X₂ P Q : C →ₗ[R] ReducedTensorWords R M
 end General
 
 /-- Two endomorphisms satisfying the same twisted co-Leibniz identity
-`Δ ∘ b = (b ⊗ 1) ∘ Δ + (1 ⊗ b) ∘ (τ ⊗ 1) ∘ Δ` and agreeing after projection onto letters are
-equal: the case `P = 1`, `Q = τ` of `eq_of_letter_comp_eq`.  This is the determinedness argument
-shared by `IsCoderivation.eq_of_letter_comp_eq` (with `τ = LinearMap.id`) and
-`IsGradedCoderivation.eq_of_letter_comp_eq`. -/
+$`\Delta \circ b = (b \otimes 1) \circ \Delta + (1 \otimes b) \circ (\tau \otimes 1) \circ \Delta`
+and agreeing after projection onto letters are equal: the case $`P = 1`, $`Q = \tau` of
+{name}`eq_of_letter_comp_eq`. This is the determinedness argument shared by
+{forward}`IsCoderivation.eq_of_letter_comp_eq` (with {lean}`τ = LinearMap.id`) and
+{name (scope := "TauCeti.LinearAlgebra.TensorCoalgebra.GradedCoderivation")}`TauCeti.ReducedTensorWords.IsGradedCoderivation.eq_of_letter_comp_eq`.
+-/
 theorem eq_of_letter_comp_eq_of_twist
     {b₁ b₂ τ : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M}
     (h₁ : deconcatenation R M ∘ₗ b₁ =
@@ -370,8 +382,9 @@ theorem IsCoderivation.eq_of_letter_comp_eq
 
 variable (R)
 
-/-- The comultiplication of `coderiv F` on a full word, expanded as the sum over a cut position and
-a collapsed block, with the cut either before or after the block. -/
+/-- The comultiplication of {forward}`TauCeti.ReducedTensorWords.coderiv` applied to $`F` on a full
+word, expanded as the sum over a cut position and a collapsed block, with the cut either before or
+after the block. -/
 private theorem deconcatenation_coderiv_subword_zero (F : ReducedTensorWords R M →ₗ[R] M) {n : ℕ}
     (x : Fin n → M) :
     deconcatenation R M (coderiv R F (subword R x 0 n)) =
@@ -388,8 +401,8 @@ private theorem deconcatenation_coderiv_subword_zero (F : ReducedTensorWords R M
   rw [deconcatenation_splice R x _]
   simp only [Nat.zero_add]
 
-/-- The right-hand side of the co-Leibniz rule for `coderiv F` on a full word, expanded as a sum
-over a cut position and a collapsed block. -/
+/-- The right-hand side of the co-Leibniz rule for {forward}`TauCeti.ReducedTensorWords.coderiv`
+applied to $`F` on a full word, expanded as a sum over a cut position and a collapsed block. -/
 private theorem rTensor_add_lTensor_coderiv_deconcatenation_subword_zero
     (F : ReducedTensorWords R M →ₗ[R] M) {n : ℕ} (x : Fin n → M) :
     LinearMap.rTensor (ReducedTensorWords R M) (coderiv R F)
@@ -418,10 +431,10 @@ private theorem rTensor_add_lTensor_coderiv_deconcatenation_subword_zero
       TensorProduct.tmul_sum]
     exact Finset.sum_congr rfl fun p _ ↦ by rw [TensorProduct.tmul_sum]
 
-/-- `coderiv F` is a coderivation.  Both sides of the co-Leibniz rule are the sum, over a cut
-position and a collapsed block, of the tensor of the two halves with the block collapsed in
-whichever half contains it; a block is never split by a cut, and a cut never splits the new
-letter. -/
+/-- {forward}`TauCeti.ReducedTensorWords.coderiv` applied to $`F` is a coderivation. Both sides of
+the co-Leibniz rule are the sum, over a cut position and a collapsed block, of the tensor of the two
+halves with the block collapsed in whichever half contains it; a block is never split by a cut, and
+a cut never splits the new letter. -/
 @[simp]
 theorem isCoderivation_coderiv (F : ReducedTensorWords R M →ₗ[R] M) :
     IsCoderivation R (coderiv R F) := by
@@ -446,8 +459,9 @@ theorem isCoderivation_coderiv (F : ReducedTensorWords R M →ₗ[R] M) :
     rw [hcp]
 
 
-/-- The Taylor components of `coderiv F` are `F`: the only summand of the expansion that leaves a
-single letter is the one collapsing the whole word. -/
+/-- The Taylor components of {forward}`TauCeti.ReducedTensorWords.coderiv` applied to $`F` are
+{lean}`F`: the only summand of the expansion that leaves a single letter is the one collapsing the
+whole word. -/
 @[simp]
 theorem letter_comp_coderiv (F : ReducedTensorWords R M →ₗ[R] M) :
     letter R M ∘ₗ coderiv R F = F := by
@@ -465,7 +479,7 @@ theorem letter_comp_coderiv (F : ReducedTensorWords R M →ₗ[R] M) :
     · exact fun d _ hd ↦ letter_splice_eq_zero R x _ (by omega)
     · rw [letter_splice_self R x _ hn (by omega), Nat.zero_add]
 
-/-- The single-letter component of `coderiv F y` is `F y`. -/
+/-- The single-letter component of {lean}`coderiv R F y` is {lean}`F y`. -/
 @[simp]
 theorem letter_coderiv_apply (F : ReducedTensorWords R M →ₗ[R] M) (y : ReducedTensorWords R M) :
     letter R M (coderiv R F y) = F y :=
@@ -475,7 +489,7 @@ theorem letter_coderiv_apply (F : ReducedTensorWords R M →ₗ[R] M) (y : Reduc
 variable (M)
 
 /-- The submodule of coderivations of the reduced tensor coalgebra.  Membership in it is
-`TauCeti.ReducedTensorWords.mem_coderivations`. -/
+{forward}`TauCeti.ReducedTensorWords.mem_coderivations`. -/
 def coderivations : Submodule R (ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M) where
   carrier := {b | IsCoderivation R b}
   zero_mem' := by
@@ -499,11 +513,11 @@ theorem mem_coderivations {b : ReducedTensorWords R M →ₗ[R] ReducedTensorWor
 
 /-- Coderivations of the reduced tensor coalgebra are exactly their Taylor components: taking the
 letter of the value is a linear isomorphism onto the maps to single letters, with inverse the
-Taylor expansion `coderiv`.
+Taylor expansion {name}`coderiv`.
 
 Its body is sealed; reason about it through
-`TauCeti.ReducedTensorWords.coderivEquivTaylor_apply` and
-`TauCeti.ReducedTensorWords.coderivEquivTaylor_symm_apply`. -/
+{forward}`TauCeti.ReducedTensorWords.coderivEquivTaylor_apply` and
+{forward}`TauCeti.ReducedTensorWords.coderivEquivTaylor_symm_apply`. -/
 noncomputable def coderivEquivTaylor :
     coderivations R M ≃ₗ[R] (ReducedTensorWords R M →ₗ[R] M) where
   toFun b := letter R M ∘ₗ b.val
@@ -533,8 +547,8 @@ open TauCeti TauCeti.ReducedTensorWords
 
 variable {R : Type uR} {M : Type uM} [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- The arity-`n` piece of the Taylor component `letter R M ∘ₗ b`: restrict to words of length
-`n`, apply the endomorphism, and retain its length-one component. -/
+/-- The arity-{lean}`n` piece of the Taylor component {lean}`letter R M ∘ₗ b`: restrict to words of
+length {lean}`n`, apply the endomorphism, and retain its length-one component. -/
 noncomputable def taylorComponent
     (b : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M) (n : {n : ℕ // 0 < n}) :
     TensorPower R n.val M →ₗ[R] M :=
@@ -555,7 +569,8 @@ theorem taylorComponent_zero (n : {n : ℕ // 0 < n}) :
     taylorComponent (0 : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M) n = 0 := by
   rw [taylorComponent, LinearMap.comp_zero, LinearMap.zero_comp]
 
-/-- The arity components of `coderiv F` are the restrictions of `F` to each tensor length. -/
+/-- The arity components of {forward}`TauCeti.ReducedTensorWords.coderiv` applied to $`F` are the
+restrictions of {lean}`F` to each tensor length. -/
 @[simp]
 theorem taylorComponent_coderiv (F : ReducedTensorWords R M →ₗ[R] M)
     (n : {n : ℕ // 0 < n}) :

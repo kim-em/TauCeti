@@ -10,6 +10,8 @@ public import TauCeti.Order.Filter.AtTopBot.PowerSum
 import TauCeti.Algebra.Module.LinearMap.Defs
 import TauCeti.LinearAlgebra.Unimodular
 
+set_option doc.verso true
+
 /-!
 # Primitive lattice vectors avoiding linear constraints
 
@@ -19,11 +21,12 @@ simultaneously exceed prescribed bounds in absolute value under finitely many no
 linear forms with values in an Archimedean linearly ordered abelian group. In finite rank
 a single sequence of primitive vectors works for every nonzero form.
 
-The growth step uses `TauCeti.tendsto_abs_add_sum_pow_zsmul_atTop`, which combines
-`Archimedean.exists_orderAddMonoidHom_real_injective` and `Polynomial.abs_tendsto_atTop`.
+The growth step uses {name}`TauCeti.tendsto_abs_add_sum_pow_zsmul_atTop`, which combines
+{name (scope := "Mathlib.Basic.Real.Embedding")}`Archimedean.exists_orderAddMonoidHom_real_injective`
+and {name (scope := "Mathlib.Topology.Algebra.Order.Polynomial")}`Polynomial.abs_tendsto_atTop`.
 
 This supplies the lattice estimate used in B. Lawrence and A. Venkatesh,
-*Diophantine problems and p-adic period mappings*, §8.5–8.6.
+_Diophantine problems and p-adic period mappings_, §8.5–8.6.
 -/
 
 public section

@@ -7,22 +7,26 @@ module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Decomposition
 public import TauCeti.Algebra.DirectSum.Component
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of internal decompositions
 
-If `M` and `N` are internal direct sums of families of submodules `A i` and `B j`, then
-`M ⊗ N` is the internal direct sum of the images `A i ⊗ B j`. Mathlib supplies the external
-tensor-product/direct-sum equivalence and the decomposition obtained from one decomposed factor;
-this file records the symmetric two-factor consequence for internal decompositions.
+If $`M` and $`N` are internal direct sums of families of submodules $`A(i)` and $`B(j)`, then
+$`M \otimes N` is the internal direct sum of the images $`A i \otimes B j`. Mathlib supplies the
+external tensor-product/direct-sum equivalence and the decomposition obtained from one decomposed
+factor; this file records the symmetric two-factor consequence for internal decompositions.
 
 ## Main results
 
-* `TauCeti.DirectSum.map_homogeneousProj_comp_mapIncl` and `TauCeti.DirectSum.mapIncl_injective`:
-  for decompositions of both factors, the tensor product of the homogeneous projections is a left
-  inverse of the inclusion of `𝒜 i ⊗ ℬ k`, which is therefore injective.
-* `DirectSum.IsInternal.tensorProduct`: the images of the tensor products of the summands form an
-  internal decomposition of the ambient tensor product.
+* {forward}`TauCeti.DirectSum.map_homogeneousProj_comp_mapIncl` and
+  {forward}`TauCeti.DirectSum.mapIncl_injective`: for decompositions of both factors, the tensor
+  product of the homogeneous projections is a left inverse of the inclusion of
+  $`\mathcal{A} i \otimes \mathcal{B} k`, which is therefore injective.
+* {forward}`DirectSum.IsInternal.tensorProduct`: the images of the tensor products of the summands
+  form an internal decomposition of the ambient tensor product.
 -/
 
 public section
@@ -36,8 +40,8 @@ variable {ι κ R M N : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] [
   (𝒜 : ι → Submodule R M) [DirectSum.Decomposition 𝒜]
   (ℬ : κ → Submodule R N) [DirectSum.Decomposition ℬ]
 
-/-- For decompositions of both factors, tensoring the homogeneous projections onto `𝒜 i` and
-`ℬ k` gives a left inverse of the inclusion `𝒜 i ⊗[R] ℬ k → M ⊗[R] N`. -/
+/-- For decompositions of both factors, tensoring the homogeneous projections onto {lean}`𝒜 i` and
+{lean}`ℬ k` gives a left inverse of the inclusion {lean}`𝒜 i ⊗[R] ℬ k → M ⊗[R] N`. -/
 @[simp]
 theorem map_homogeneousProj_comp_mapIncl (i : ι) (k : κ) :
     TensorProduct.map (homogeneousProj 𝒜 i) (homogeneousProj ℬ k) ∘ₗ
@@ -45,7 +49,8 @@ theorem map_homogeneousProj_comp_mapIncl (i : ι) (k : κ) :
   rw [TensorProduct.mapIncl, ← TensorProduct.map_comp, homogeneousProj_comp_subtype,
     homogeneousProj_comp_subtype, TensorProduct.map_id]
 
-/-- For decompositions of both factors, the inclusion `𝒜 i ⊗[R] ℬ k → M ⊗[R] N` is injective. -/
+/-- For decompositions of both factors, the inclusion {lean}`𝒜 i ⊗[R] ℬ k → M ⊗[R] N` is injective.
+-/
 theorem mapIncl_injective (i : ι) (k : κ) :
     Function.Injective (TensorProduct.mapIncl (𝒜 i) (ℬ k)) :=
   Function.LeftInverse.injective (g := TensorProduct.map (homogeneousProj 𝒜 i)
@@ -63,11 +68,11 @@ variable {M : Type v} {N : Type w} [AddCommMonoid M] [Module K M]
 variable {ι : Type x} {κ : Type y} [DecidableEq ι] [DecidableEq κ]
 variable (A : ι → Submodule K M) (B : κ → Submodule K N)
 
-/-- **Tensor products of internal decompositions are internal.** If `A` and `B` internally
-decompose `M` and `N`, the images of `A i ⊗ B j` under the canonical map internally decompose
-`M ⊗ N`.
+/-- *Tensor products of internal decompositions are internal.* If {lean}`A` and {lean}`B` internally
+decompose {lean}`M` and {lean}`N`, the images of $`A i \otimes B j` under the canonical map
+internally decompose $`M \otimes N`.
 
-The summand is written with `Submodule.map₂` because this is the canonical submodule of the
+The summand is written with {name}`Submodule.map₂` because this is the canonical submodule of the
 ambient tensor product spanned by pure tensors from the two factors. -/
 theorem tensorProduct (hA : DirectSum.IsInternal A) (hB : DirectSum.IsInternal B) :
     DirectSum.IsInternal fun p : ι × κ ↦

@@ -21,48 +21,56 @@ import TauCeti.LinearAlgebra.End.FiniteOrder
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Reverse
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Complete.Basic
 import TauCeti.RingTheory.PowerSeries.Geometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded traces on a symmetric algebra
 
-An endomorphism `f` of a module `M` acts on each homogeneous component `Symⁿ M` of the symmetric
-algebra, by the restriction of `SymmetricAlgebra.map f`. When `f` is diagonal in a finite basis,
-with eigenvalues `aᵢ`, the monomials in that basis are eigenvectors of the induced map, so its
-trace on `Symⁿ M` is the complete homogeneous symmetric polynomial `hₙ(a)`. Collecting these
-traces into a power series gives the **graded trace formula**
+An endomorphism $`f` of a module $`M` acts on each homogeneous component $`\operatorname{Sym}^n M`
+of the symmetric algebra, by the restriction of {name}`SymmetricAlgebra.map` applied to $`f`. When
+$`f` is diagonal in a finite basis, with eigenvalues $`a_i`, the monomials in that basis are
+eigenvectors of the induced map, so its trace on $`\operatorname{Sym}^n M` is the complete
+homogeneous symmetric polynomial $`h_n(a)`. Collecting these traces into a power series gives the
+*graded trace formula*
 
-`∑ₙ tr(f | Symⁿ M) tⁿ = det(1 - t f)⁻¹`,
+$`\sum_n \operatorname{tr}(f \mid \operatorname{Sym}^n M)\, t^n = \det(1 - t f)^{-1}`,
 
-stated as `(∑ₙ tr(f | Symⁿ M) tⁿ) * det(1 - t f) = 1` in `R⟦t⟧`, with `det(1 - t f)` the reverse of
-the characteristic polynomial of `f`. Averaged over a finite group acting on `M = V*`, this is the
-term-by-term content of Molien's formula for the Hilbert series of the invariants of `Sym(V*)`.
+stated as
+$`\left(\sum_n \operatorname{tr}(f \mid \operatorname{Sym}^n M)\, t^n\right) \cdot \det(1 - t f) = 1`
+in $`R[[t]]`, with $`\det(1 - t f)` the reverse of the characteristic polynomial of $`f`. Averaged
+over a finite group acting on $`M = V^*`, this is the term-by-term content of Molien's formula for
+the Hilbert series of the invariants of $`\operatorname{Sym}(V^*)`.
 
 ## Main results
 
-* `Module.Basis.homogeneousSubmoduleMapₛₗ_symmetricAlgebraHomogeneous_of_apply`: an endomorphism
-  diagonal in a basis is diagonal in the induced monomial basis of `Symⁿ M`.
-* `Module.Basis.trace_homogeneousSubmoduleMapₛₗ_of_apply`: its trace on `Symⁿ M` is the sum of
-  the eigenvalue products over the degree-`n` multisets of basis indices.
-* `Module.Basis.mk_trace_homogeneousSubmoduleMapₛₗ_mul_reverse_charpoly_of_apply`: the graded
-  trace formula.
-* `Module.End.mk_trace_homogeneousSubmoduleMapₛₗ_mul_reverse_charpoly_of_iSup_eigenspace_eq_top`:
+* {forward}`Module.Basis.homogeneousSubmoduleMapₛₗ_symmetricAlgebraHomogeneous_of_apply`: an
+  endomorphism diagonal in a basis is diagonal in the induced monomial basis of
+  $`\operatorname{Sym}^n M`.
+* {forward}`Module.Basis.trace_homogeneousSubmoduleMapₛₗ_of_apply`: its trace on
+  $`\operatorname{Sym}^n M` is the sum of the eigenvalue products over the degree-$`n` multisets of
+  basis indices.
+* {forward}`Module.Basis.mk_trace_homogeneousSubmoduleMapₛₗ_mul_reverse_charpoly_of_apply`: the
+  graded trace formula.
+* {forward}`Module.End.mk_trace_homogeneousSubmoduleMapₛₗ_mul_reverse_charpoly_of_iSup_eigenspace_eq_top`:
   the graded trace formula for an endomorphism of a finite-dimensional vector space whose
   eigenspaces span, which therefore has an eigenbasis.
-* `Module.End.IsSemisimple.mk_trace_homogeneousSubmoduleMapₛₗ_mul_reverse_charpoly`: the case of
-  a semisimple endomorphism over an algebraically closed field.
-* `Module.End.trace_homogeneousSubmoduleMapₛₗ_baseChange`: the trace on `Symⁿ M` commutes with
-  scalar extension.
-* `Module.End.mk_trace_homogeneousSubmoduleMapₛₗ_mul_reverse_charpoly_of_pow_eq_one`: the graded
-  trace formula for an endomorphism of finite order `n`, with `n` nonzero in the field, over an
-  arbitrary field. Such an endomorphism is diagonalizable over an algebraic closure, and the
+* {forward}`Module.End.IsSemisimple.mk_trace_homogeneousSubmoduleMapₛₗ_mul_reverse_charpoly`: the
+  case of a semisimple endomorphism over an algebraically closed field.
+* {forward}`Module.End.trace_homogeneousSubmoduleMapₛₗ_baseChange`: the trace on
+  $`\operatorname{Sym}^n M` commutes with scalar extension.
+* {forward}`Module.End.mk_trace_homogeneousSubmoduleMapₛₗ_mul_reverse_charpoly_of_pow_eq_one`: the
+  graded trace formula for an endomorphism of finite order $`n`, with $`n` nonzero in the field,
+  over an arbitrary field. Such an endomorphism is diagonalizable over an algebraic closure, and the
   formula descends because both of its factors commute with scalar extension.
 
 ## References
 
-* T. Molien, *Über die Invarianten der linearen Substitutionsgruppen*, Sitzungsber. Königl.
+* T. Molien, _Über die Invarianten der linearen Substitutionsgruppen_, Sitzungsber. Königl.
   Preuss. Akad. Wiss. (1897), 1152–1156.
-* R. P. Stanley, *Invariants of finite groups and their applications to combinatorics*,
-  Bull. Amer. Math. Soc. (N.S.) **1** (1979), 475–511, Theorem 2.1.
+* R. P. Stanley, _Invariants of finite groups and their applications to combinatorics_,
+  Bull. Amer. Math. Soc. (N.S.) *1* (1979), 475–511, Theorem 2.1.
 -/
 
 public section
@@ -78,9 +86,9 @@ section CommSemiring
 
 variable [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- **An endomorphism diagonal in a basis is diagonal in the monomial basis of `Symⁿ M`**: the
-monomial indexed by `s` is an eigenvector of the induced map, with eigenvalue the product of the
-eigenvalues listed by `s`. -/
+/-- *An endomorphism diagonal in a basis is diagonal in the monomial basis of
+$`\operatorname{Sym}^n M`*: the monomial indexed by {lean}`s` is an eigenvector of the induced map,
+with eigenvalue the product of the eigenvalues listed by {lean}`s`. -/
 theorem _root_.Module.Basis.homogeneousSubmoduleMapₛₗ_symmetricAlgebraHomogeneous_of_apply
     (b : Basis κ R M) (f : M →ₗ[R] M) (a : κ → R) (hf : ∀ i, f (b i) = a i • b i) (n : ℕ)
     (s : Sym κ n) :
@@ -90,9 +98,9 @@ theorem _root_.Module.Basis.homogeneousSubmoduleMapₛₗ_symmetricAlgebraHomoge
   simp [b.coe_symmetricAlgebraHomogeneous_apply, map_multiset_prod, hf, Algebra.smul_def,
     ← Multiset.prod_map_mul]
 
-/-- **The trace on `Symⁿ M` of an endomorphism diagonal in a finite basis** is the sum, over the
-degree-`n` multisets of basis indices, of the product of the corresponding eigenvalues: the
-complete homogeneous symmetric polynomial `hₙ` evaluated at the eigenvalues. -/
+/-- *The trace on $`\operatorname{Sym}^n M` of an endomorphism diagonal in a finite basis* is the
+sum, over the degree-{lean}`n` multisets of basis indices, of the product of the corresponding
+eigenvalues: the complete homogeneous symmetric polynomial $`h_n` evaluated at the eigenvalues. -/
 theorem _root_.Module.Basis.trace_homogeneousSubmoduleMapₛₗ_of_apply [Fintype κ] [DecidableEq κ]
     (b : Basis κ R M) (f : M →ₗ[R] M) (a : κ → R) (hf : ∀ i, f (b i) = a i • b i) (n : ℕ) :
     LinearMap.trace R (homogeneousSubmodule R M n) (homogeneousSubmoduleMapₛₗ f n) =
@@ -108,10 +116,11 @@ section CommRing
 
 variable [CommRing R] [AddCommGroup M] [Module R M] [Module.Free R M] [Module.Finite R M]
 
-/-- **The graded trace formula.** If `f` is diagonal in a finite basis, the generating function
+/-- *The graded trace formula.* If {lean}`f` is diagonal in a finite basis, the generating function
 of its traces on the homogeneous components of the symmetric algebra is the inverse of
-`det(1 - t f)`, the reverse of the characteristic polynomial of `f`:
-`(∑ₙ tr(f | Symⁿ M) tⁿ) * det(1 - t f) = 1`. -/
+$`\det(1 - t f)`, the reverse of the characteristic polynomial of {lean}`f`:
+$`\left(\sum_n \operatorname{tr}(f \mid \operatorname{Sym}^n M)\, t^n\right) \cdot \det(1 - t f) = 1`.
+-/
 theorem _root_.Module.Basis.mk_trace_homogeneousSubmoduleMapₛₗ_mul_reverse_charpoly_of_apply
     (b : Basis κ R M) (f : M →ₗ[R] M) (a : κ → R) (hf : ∀ i, f (b i) = a i • b i) :
     PowerSeries.mk (fun n ↦
@@ -139,8 +148,9 @@ theorem _root_.Module.Basis.mk_trace_homogeneousSubmoduleMapₛₗ_mul_reverse_c
   rw [hmk, hrev, ← Finset.prod_mul_distrib]
   exact Finset.prod_eq_one fun i _ ↦ TauCeti.powerSeries_mk_pow_mul_one_sub_C_mul_X_eq_one (a i)
 
-/-- **Graded traces commute with scalar extension**: the trace of `f ⊗ 1` on `Symⁿ (S ⊗[R] M)`
-is the image in `S` of the trace of `f` on `Symⁿ M`. -/
+/-- *Graded traces commute with scalar extension*: the trace of $`f \otimes 1` on
+$`\operatorname{Sym}^n (S \otimes_{R} M)` is the image in {lean}`S` of the trace of {lean}`f` on
+$`\operatorname{Sym}^n M`. -/
 @[simp]
 theorem _root_.Module.End.trace_homogeneousSubmoduleMapₛₗ_baseChange (f : M →ₗ[R] M) (n : ℕ)
     (S : Type*) [CommRing S] [Algebra R S] :
@@ -174,8 +184,10 @@ open TauCeti.SymmetricAlgebra
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
-/-- **The graded trace formula for a diagonalizable endomorphism** of a finite-dimensional vector
-space, one whose eigenspaces span: `(∑ₙ tr(f | Symⁿ V) tⁿ) * det(1 - t f) = 1`. -/
+/-- *The graded trace formula for a diagonalizable endomorphism* of a finite-dimensional vector
+space, one whose eigenspaces span:
+$`\left(\sum_n \operatorname{tr}(f \mid \operatorname{Sym}^n V)\, t^n\right) \cdot \det(1 - t f) = 1`.
+-/
 theorem mk_trace_homogeneousSubmoduleMapₛₗ_mul_reverse_charpoly_of_iSup_eigenspace_eq_top
     (f : Module.End K V) (h : ⨆ μ, eigenspace f μ = ⊤) :
     PowerSeries.mk (fun n ↦
@@ -189,8 +201,10 @@ theorem mk_trace_homogeneousSubmoduleMapₛₗ_mul_reverse_charpoly_of_iSup_eige
     |>.mk_trace_homogeneousSubmoduleMapₛₗ_mul_reverse_charpoly_of_apply f Sigma.fst
     fun i ↦ Module.End.mem_eigenspace_iff.mp (hint.collectedBasis_mem _ i)
 
-/-- **The graded trace formula for a semisimple endomorphism** of a finite-dimensional vector
-space over an algebraically closed field: `(∑ₙ tr(f | Symⁿ V) tⁿ) * det(1 - t f) = 1`. -/
+/-- *The graded trace formula for a semisimple endomorphism* of a finite-dimensional vector space
+over an algebraically closed field:
+$`\left(\sum_n \operatorname{tr}(f \mid \operatorname{Sym}^n V)\, t^n\right) \cdot \det(1 - t f) = 1`.
+-/
 theorem IsSemisimple.mk_trace_homogeneousSubmoduleMapₛₗ_mul_reverse_charpoly
     [IsAlgClosed K] {f : Module.End K V} (hf : f.IsSemisimple) :
     PowerSeries.mk (fun n ↦
@@ -199,13 +213,14 @@ theorem IsSemisimple.mk_trace_homogeneousSubmoduleMapₛₗ_mul_reverse_charpoly
   mk_trace_homogeneousSubmoduleMapₛₗ_mul_reverse_charpoly_of_iSup_eigenspace_eq_top f
     hf.iSup_eigenspace_eq_top
 
-/-- **The graded trace formula for an endomorphism of finite order** of a finite-dimensional
-vector space over an arbitrary field: if `f ^ n = 1` with `n` nonzero in `K`, then
-`(∑ₘ tr(f | Symᵐ V) tᵐ) * det(1 - t f) = 1`.
+/-- *The graded trace formula for an endomorphism of finite order* of a finite-dimensional vector
+space over an arbitrary field: if $`f^n = 1` with {lean}`n` nonzero in {lean}`K`, then
+$`\left(\sum_m \operatorname{tr}(f \mid \operatorname{Sym}^m V)\, t^m\right) \cdot \det(1 - t f) = 1`.
 
-No eigenvalue of `f` need lie in `K`: over an algebraic closure `f` becomes diagonalizable, and
-both factors commute with scalar extension
-(`Module.End.trace_homogeneousSubmoduleMapₛₗ_baseChange`, `LinearMap.charpoly_baseChange`). -/
+No eigenvalue of {lean}`f` need lie in {lean}`K`: over an algebraic closure {lean}`f` becomes
+diagonalizable, and both factors commute with scalar extension
+({name}`Module.End.trace_homogeneousSubmoduleMapₛₗ_baseChange`,
+{name}`LinearMap.charpoly_baseChange`). -/
 theorem mk_trace_homogeneousSubmoduleMapₛₗ_mul_reverse_charpoly_of_pow_eq_one
     {f : Module.End K V} {n : ℕ} (hn : (n : K) ≠ 0) (hf : f ^ n = 1) :
     PowerSeries.mk (fun m ↦

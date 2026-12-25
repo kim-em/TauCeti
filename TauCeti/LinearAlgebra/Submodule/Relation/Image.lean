@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.Submodule.Relation.Basic
 
+set_option doc.verso true
+
 /-!
 # Inverse and image of a linear relation
 

@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common complements of subspaces
@@ -15,9 +18,9 @@ they have the same dimension. In particular, kernels of two surjective linear ma
 equal-dimensional spaces admit a common transverse subspace. In differential geometry this
 lets one choose a slice transverse to both the source and target fibres of a groupoid.
 
-Parametrising such a common complement, two surjective linear maps `f g : V → W` out of a
-finite-dimensional space are both injective along a common linear map `L : W → V`
-(`LinearMap.exists_injective_comp_of_surjective`).
+Parametrising such a common complement, two surjective linear maps $`f g : V \to W` out of a
+finite-dimensional space are both injective along a common linear map $`L : W \to V`
+({forward}`LinearMap.exists_injective_comp_of_surjective`).
 
 The argument works over any division ring, including finite fields. Choose a maximal subspace
 disjoint from both given subspaces. If neither sum is the whole space, a vector outside the
@@ -96,8 +99,8 @@ open Module
 variable {K V W : Type*} [DivisionRing K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   [AddCommGroup W] [Module K W]
 
-/-- Two surjective linear maps `f g : V → W` out of a finite-dimensional space are both injective
-along a common linear map `L : W → V`, whose range is a common complement of their kernels. -/
+/-- Two surjective linear maps $`f g : V \to W` out of a finite-dimensional space are both injective
+along a common linear map $`L : W \to V`, whose range is a common complement of their kernels. -/
 theorem exists_injective_comp_of_surjective {f g : V →ₗ[K] W} (hf : Function.Surjective f)
     (hg : Function.Surjective g) :
     ∃ L : W →ₗ[K] V, Function.Injective (f ∘ₗ L) ∧ Function.Injective (g ∘ₗ L) := by

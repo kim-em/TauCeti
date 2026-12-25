@@ -9,20 +9,22 @@ public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.TensorProduc
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.BinaryProduct
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.External
 
+set_option doc.verso true
+
 /-!
 # The four components of the quadratic generator square of a product
 
-For bases `A` and `B` with generator bimodules `V` and `W`, the product
-generators are `(V ⊗ B) × (A ⊗ W)`. Balancing their square over `A ⊗ B`
+For bases $`A` and $`B` with generator bimodules $`V` and $`W`, the product
+generators are $`(V \otimes B) \times (A \otimes W)`. Balancing their square over $`A \otimes B`
 gives two pure components and two independently labeled mixed components.
 Both outer actions operate componentwise, so the splitting is linear over
-the enveloping algebra of `A ⊗ B`.
+the enveloping algebra of $`A \otimes B`.
 
 ## Source
 
 The square induction principle, mixed decomposition and action formulas are adapted
-from the unpublished `DGAInfinity-11.1-remaining-milestones` formalisation by The Tau Ceti
-contributors, stages 24, 25 and 28 (final Git tree `6d0dc7a24351c35a40022ed385c50c9c9c1e0fd0`).
+from the unpublished DGAInfinity-11.1-remaining-milestones formalisation by The Tau Ceti
+contributors, stages 24, 25 and 28 (final Git tree 6d0dc7a24351c35a40022ed385c50c9c9c1e0fd0).
 -/
 
 public section
@@ -80,9 +82,9 @@ local notation "Y" => A ⊗[k] W
 local notation "VX" => BalancedTensorProduct k A V V
 local notation "WY" => BalancedTensorProduct k B W W
 
-/-- The `k`-linear equivalence splitting the balanced square of the combined generator bimodule
-into the pure left, forward mixed, reverse mixed, and pure right blocks,
-in the order `((LL, LR), (RL, RR))`. -/
+/-- The {lean}`k`-linear equivalence splitting the balanced square of the combined generator
+bimodule into the pure left, forward mixed, reverse mixed, and pure right blocks, in the order
+$`((\mathrm{LL}, \mathrm{LR}), (\mathrm{RL}, \mathrm{RR}))`. -/
 def fourBlocks : U ≃ₗ[k]
     ((VX ⊗[k] B) × (V ⊗[k] W)) × ((V ⊗[k] W) × (A ⊗[k] WY)) :=
   (BalancedTensorProduct.congr (generatorEquiv k A B V W) (generatorEquiv k A B V W)
@@ -169,7 +171,7 @@ def fourBlocksBimodule : U ≃ₗ[E] (L × M) × (M × J) where
 @[simp] theorem fourBlocksBimodule_apply (z : U) :
     fourBlocksBimodule k A B V W z = F z := (rfl)
 
-/-- The inverse bimodule equivalence assembles the four coordinates via `fourBlocks`. -/
+/-- The inverse bimodule equivalence assembles the four coordinates via {name}`fourBlocks`. -/
 @[simp] theorem fourBlocksBimodule_symm_apply (x : (L × M) × (M × J)) :
     (fourBlocksBimodule k A B V W).symm x = (F).symm x := (rfl)
 

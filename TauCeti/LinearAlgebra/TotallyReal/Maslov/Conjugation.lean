@@ -8,13 +8,15 @@ module
 public import TauCeti.LinearAlgebra.TotallyReal.Maslov.Phase
 import TauCeti.LinearAlgebra.Determinant.Semilinear
 
+set_option doc.verso true
+
 /-!
 # Maslov phase as a determinant of real-form conjugations
 
-If two maximal totally real subspaces are related by the complex-linear equivalence `A`, their
-canonical conjugations satisfy `K₁ = A ∘ K₀ ∘ A⁻¹`. Thus the complex determinant of `K₁ ∘ K₀`
-is `det A / conj (det A)`, the relative Maslov phase in the order from the reference subspace
-to the second subspace. Reversing the order inverts that phase.
+If two maximal totally real subspaces are related by the complex-linear equivalence $`A`, their
+canonical conjugations satisfy $`K_1 = A \circ K_0 \circ A^{-1}`. Thus the complex determinant of
+$`K_1 \circ K_0` is $`\det A / \operatorname{conj}(\det A)`, the relative Maslov phase in the order
+from the reference subspace to the second subspace. Reversing the order inverts that phase.
 -/
 
 public noncomputable section

@@ -8,36 +8,45 @@ module
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Finsupp
 public import Mathlib.LinearAlgebra.Finsupp.Pi
 public import Mathlib.Algebra.BigOperators.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balanced tensor products with a finite free left module
 
-Tensoring a right module `M` with the free left module `P → A` on a finite set `P` returns the
-module `P → M` of `M`-valued functions on `P`: the identification sends `m ⊗ g` to
-`fun y ↦ m · g y`, and its inverse sends `f` to `∑ x, f x ⊗ e_x` with `e_x` the coordinate
-functions. It is the finite specialization of `finsuppScalarRight` through
-`Finsupp.linearEquivFunOnFinite`. For `P` a point this is the unit identification
-`TauCeti.BalancedTensorProduct.rid`.
+Tensoring a right module $`M` with the free left module $`P \to A` on a finite set $`P` returns the
+module $`P \to M` of $`M`-valued functions on $`P`: the identification sends $`m \otimes g` to
+$`y \mapsto m \cdot g(y)`, and its inverse sends $`f` to $`\sum_x f(x) \otimes e_x` with $`e_x` the
+coordinate functions. It is the finite specialization of
+{forward_lean (ns := TauCeti.BalancedTensorProduct)}`finsuppScalarRight` through
+{name}`Finsupp.linearEquivFunOnFinite`. For $`P` a point this is the unit identification
+{name (scope := "TauCeti.LinearAlgebra.TensorProduct.Balanced.Unit")}`TauCeti.BalancedTensorProduct.rid`.
 
-Symmetrically, tensoring the free right module `P → Aᵐᵒᵖ` with a left module `N` returns
-`P → N`, through `g ⊗ n ↦ fun y ↦ g y · n`.
+Symmetrically, tensoring the free right module $`P \to A^{mop}` with a left module $`N` returns
+$`P \to N`, through $`g \otimes n \mapsto (y \mapsto g(y) \cdot n)`.
 
-For `piRight`, the ground-ring action on `A` only needs to be compatible with its right action on
-`M`: the two actions on `M` commute and form a scalar tower, and an algebra structure on `A` is not
-required. `piLeft` uses one, so that the ground ring acts compatibly on `Aᵐᵒᵖ`.
+For {forward (full := TauCeti.BalancedTensorProduct.piRight)}`piRight`, the ground-ring action on
+$`A` only needs to be compatible with its right action on $`M`: the two actions on $`M` commute and
+form a scalar tower, and an algebra structure on $`A` is not required.
+{forward (full := TauCeti.BalancedTensorProduct.piLeft)}`piLeft` uses one, so that the ground ring
+acts compatibly on $`A^{mop}`.
 
 ## Main definitions
 
-* `TauCeti.BalancedTensorProduct.piRight`: the linear equivalence
-  `BalancedTensorProduct k A M (P → A) ≃ₗ[k] (P → M)`, with `piRight_tmul`, `piRight_tmul_single`
-  and `piRight_symm_apply`.
-* `TauCeti.BalancedTensorProduct.piLeft`: the linear equivalence
-  `BalancedTensorProduct k A (P → Aᵐᵒᵖ) N ≃ₗ[k] (P → N)`, natural in `N` (`piLeft_lTensor` and
-  `piLeft_symm_comp`).
+* {forward}`TauCeti.BalancedTensorProduct.piRight`: the linear equivalence
+  $`\operatorname{BalancedTensorProduct}(k, A, M, P \to A) \simeq_{k} (P \to M)`, with
+  {forward (full := TauCeti.BalancedTensorProduct.piRight_tmul)}`piRight_tmul`,
+  {forward (full := TauCeti.BalancedTensorProduct.piRight_tmul_single)}`piRight_tmul_single` and
+  {forward (full := TauCeti.BalancedTensorProduct.piRight_symm_apply)}`piRight_symm_apply`.
+* {forward}`TauCeti.BalancedTensorProduct.piLeft`: the linear equivalence
+  $`\operatorname{BalancedTensorProduct}(k, A, P \to A^{mop}, N) \simeq_{k} (P \to N)`, natural in
+  $`N` ({forward (full := TauCeti.BalancedTensorProduct.piLeft_lTensor)}`piLeft_lTensor` and
+  {forward (full := TauCeti.BalancedTensorProduct.piLeft_symm_comp)}`piLeft_symm_comp`).
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 6.1.
+* B. Keller, _Deriving DG categories_, Section 6.1.
 -/
 
 public section
@@ -53,16 +62,18 @@ variable (k A : Type*) [CommRing k] [Ring A] [Module k A]
 variable [SMulCommClass k Aᵐᵒᵖ M] [IsScalarTower k Aᵐᵒᵖ M]
 
 open scoped Classical in
-/-- **Tensoring a right module with a finite free left module gives the functions into it**:
-`m ⊗ g ↦ fun y ↦ m · g y`, with inverse `f ↦ ∑ x, f x ⊗ e_x`.  This is
-`TauCeti.BalancedTensorProduct.rid` with a finite set of coordinates. -/
+/-- *Tensoring a right module with a finite free left module gives the functions into it*:
+$`m \otimes g \mapsto (y \mapsto m \cdot g(y))`, with inverse $`f \mapsto \sum_x f(x) \otimes e_x`.
+This is
+{name (scope := "TauCeti.LinearAlgebra.TensorProduct.Balanced.Unit")}`TauCeti.BalancedTensorProduct.rid`
+with a finite set of coordinates. -/
 noncomputable def piRight : BalancedTensorProduct k A M (P → A) ≃ₗ[k] (P → M) :=
   (congr (LinearEquiv.refl k M) (Finsupp.linearEquivFunOnFinite k A P)
       (by intros; rfl) (by intros; rfl)).symm ≪≫ₗ
     finsuppScalarRight k A M P ≪≫ₗ Finsupp.linearEquivFunOnFinite k M P
 
 open scoped Classical in
-/-- `piRight` is the finite specialization of `finsuppScalarRight` through the
+/-- {name}`piRight` is the finite specialization of {name}`finsuppScalarRight` through the
 finite-support/function equivalences. -/
 theorem piRight_eq_finsuppScalarRight :
     piRight k A M P =
@@ -70,7 +81,7 @@ theorem piRight_eq_finsuppScalarRight :
         (by intros; rfl) (by intros; rfl)).symm ≪≫ₗ
         finsuppScalarRight k A M P ≪≫ₗ Finsupp.linearEquivFunOnFinite k M P := (rfl)
 
-/-- A pure tensor `m ⊗ g` goes to the function `y ↦ m · g y`. -/
+/-- A pure tensor $`m \otimes g` goes to the function $`y \mapsto m \cdot g y`. -/
 @[simp]
 theorem piRight_tmul (m : M) (g : P → A) :
     piRight k A M P (tmul k A m g) = fun y ↦ op (g y) • m := by
@@ -83,14 +94,14 @@ theorem piRight_tmul (m : M) (g : P → A) :
     Finsupp.linearEquivFunOnFinite_symm_apply]
 
 /-- A tensor with a coordinate function is the function supported at that coordinate.  Not a
-`simp` lemma: `piRight_tmul` already normalizes its left-hand side. -/
+{tactic}`simp` lemma: {name}`piRight_tmul` already normalizes its left-hand side. -/
 theorem piRight_tmul_single [DecidableEq P] (x : P) (m : M) :
     piRight k A M P (tmul k A m (Pi.single x 1)) = Pi.single x m := by
   ext y
   simp +contextual [piRight_tmul, Pi.single_apply, apply_ite]
 
-/-- The inverse of `piRight` sends `f` to the sum `∑ x, f x ⊗ e_x` over the coordinate
-functions. -/
+/-- The inverse of {name}`piRight` sends {lean}`f` to the sum $`\sum_x f(x) \otimes e_x` over the
+coordinate functions. -/
 @[simp]
 theorem piRight_symm_apply [DecidableEq P] (f : P → M) :
     (piRight k A M P).symm f = ∑ x : P, tmul k A (f x) (Pi.single x 1) := by
@@ -110,7 +121,8 @@ variable (k A : Type*) [CommRing k] [Ring A] [Algebra k A]
   (N : Type*) [AddCommGroup N] [Module k N] [Module A N] [IsScalarTower k A N]
   (P : Type*)
 
-/-- The balanced bilinear map `g ⊗ n ↦ fun y ↦ g y · n` underlying `piLeft`. -/
+/-- The balanced bilinear map $`g \otimes n \mapsto (y \mapsto g(y) \cdot n)` underlying
+{forward}`piLeft`. -/
 private def piLeftBilinear : (P → Aᵐᵒᵖ) →ₗ[k] N →ₗ[k] (P → N) :=
   LinearMap.mk₂ k (fun g n y ↦ (g y).unop • n)
     (fun g g' n ↦ by ext y; simp [add_smul])
@@ -130,10 +142,12 @@ private theorem piLeftBilinear_balanced (a : A) (g : P → Aᵐᵒᵖ) (n : N) :
 variable [Fintype P]
 
 open scoped Classical in
-/-- **Tensoring a finite free right module with a left module gives the functions into it**:
-`g ⊗ n ↦ fun y ↦ g y · n`, with inverse `f ↦ ∑ x, e_x ⊗ f x`. The free right `A`-module on `P` is
-`P → Aᵐᵒᵖ`, on which `Aᵐᵒᵖ` acts by left multiplication. For `P` a point this is the unit
-identification `TauCeti.BalancedTensorProduct.lid`. -/
+/-- *Tensoring a finite free right module with a left module gives the functions into it*:
+$`g \otimes n \mapsto (y \mapsto g(y) \cdot n)`, with inverse $`f \mapsto \sum_x e_x \otimes f(x)`.
+The free right {lean}`A`-module on {lean}`P` is $`P \to A^{mop}`, on which $`A^{mop}` acts by left
+multiplication. For {lean}`P` a point this is the unit identification
+{name (scope := "TauCeti.LinearAlgebra.TensorProduct.Balanced.Unit")}`TauCeti.BalancedTensorProduct.lid`.
+-/
 noncomputable def piLeft : BalancedTensorProduct k A (P → Aᵐᵒᵖ) N ≃ₗ[k] (P → N) :=
   LinearEquiv.ofLinearMap
     (lift (piLeftBilinear k A N P) (piLeftBilinear_balanced k A N P))
@@ -150,15 +164,15 @@ noncomputable def piLeft : BalancedTensorProduct k A (P → Aᵐᵒᵖ) N ≃ₗ
       simp only [LinearMap.comp_apply, lift_tmul, LinearMap.sum_apply, LinearMap.proj_apply,
         mk_apply, piLeftBilinear_apply, h, ← sum_tmul, Finset.univ_sum_single, LinearMap.id_apply])
 
-/-- A pure tensor `g ⊗ n` goes to the function `y ↦ g y · n`. -/
+/-- A pure tensor $`g \otimes n` goes to the function $`y \mapsto g y \cdot n`. -/
 @[simp]
 theorem piLeft_tmul (g : P → Aᵐᵒᵖ) (n : N) :
     piLeft k A N P (tmul k A g n) = fun y ↦ (g y).unop • n := by
   ext y
   simp [piLeft, piLeftBilinear_apply]
 
-/-- The inverse of `piLeft` sends `f` to the sum `∑ x, e_x ⊗ f x` over the coordinate
-functions. -/
+/-- The inverse of {name}`piLeft` sends {lean}`f` to the sum $`\sum_x e_x \otimes f(x)` over the
+coordinate functions. -/
 @[simp]
 theorem piLeft_symm_apply [DecidableEq P] (f : P → N) :
     (piLeft k A N P).symm f = ∑ x : P, tmul k A (Pi.single x 1 : P → Aᵐᵒᵖ) (f x) := by
@@ -167,8 +181,8 @@ theorem piLeft_symm_apply [DecidableEq P] (f : P → N) :
   simp [Pi.single_apply, apply_ite unop]
 
 variable {k A N P} in
-/-- `piLeft` is natural in the left module: an `A`-linear map `φ` acts on the functions by
-postcomposition. -/
+/-- {name}`piLeft` is natural in the left module: an {lean}`A`-linear map {lean}`φ` acts on the
+functions by postcomposition. -/
 theorem piLeft_lTensor {N' : Type*} [AddCommGroup N'] [Module k N'] [Module A N']
     [IsScalarTower k A N'] (φ : N →ₗ[A] N') (x : BalancedTensorProduct k A (P → Aᵐᵒᵖ) N) :
     piLeft k A N' P (lTensor k (P → Aᵐᵒᵖ) φ x) = φ ∘ piLeft k A N P x := by
@@ -177,8 +191,8 @@ theorem piLeft_lTensor {N' : Type*} [AddCommGroup N'] [Module k N'] [Module A N'
   | ha x x' hx hx' => rw [map_add, map_add, hx, hx', map_add]; ext y; simp
 
 variable {k A N P} in
-/-- The inverse of `piLeft` is natural in the left module: postcomposition of the functions with an
-`A`-linear map `φ` corresponds to `1 ⊗ φ`. -/
+/-- The inverse of {name}`piLeft` is natural in the left module: postcomposition of the functions
+with an {lean}`A`-linear map {lean}`φ` corresponds to $`1 \otimes \varphi`. -/
 theorem piLeft_symm_comp {N' : Type*} [AddCommGroup N'] [Module k N'] [Module A N']
     [IsScalarTower k A N'] (φ : N →ₗ[A] N') (v : P → N) :
     (piLeft k A N' P).symm (φ ∘ v) = lTensor k (P → Aᵐᵒᵖ) φ ((piLeft k A N P).symm v) := by

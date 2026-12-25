@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Completed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending bounded-length maps to completed tensor words
 
 A linear map on finite tensor words extends to their length completion if each output
 coordinate depends on a bounded initial segment of the input. Here the bound is uniform:
-the output of length `k` depends only on input lengths below `k + 1 + c`. The extension
+the output of length $`k` depends only on input lengths below $`k + 1 + c`. The extension
 is defined by finite truncation, agrees with the original map, and sends filtration
-degree `n + c` into degree `n`. Over a commutative semiring, any linear map with a
+degree $`n + c` into degree $`n`. Over a commutative semiring, any linear map with a
 uniform filtration bound and the same values on finite words is equal to this extension,
 even if its bound is different.
 
@@ -24,8 +27,9 @@ finite-arity bar differentials. The coderivation identity and the length bound o
 particular Taylor expansion are separate inputs; arbitrary Taylor maps need not extend
 to the length completion.
 
-The length-completion convention follows J.-L. Loday and B. Vallette, *Algebraic Operads*,
-Chapters 9--10. The construction uses the finite truncations of `CompletedTensorWords`.
+The length-completion convention follows J.-L. Loday and B. Vallette, _Algebraic Operads_, Chapters
+9--10. The construction uses the finite truncations of
+{forward_lean (ns := TauCeti.CompletedTensorWords.HasLengthBound)}`CompletedTensorWords`.
 -/
 
 public section
@@ -39,9 +43,9 @@ variable {R : Type uR} [CommSemiring R]
   [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
   [AddCommMonoid P] [Module R P]
 
-/-- A finite-word map has length bound `c` if its length-`k` output depends only on
-input lengths below `k + 1 + c`. Equivalently, it lowers the descending
-length filtration by at most `c`. -/
+/-- A finite-word map has length bound {lean}`c` if its length-$`k` output depends only on
+input lengths below $`k + 1 + c`. Equivalently, it lowers the descending
+length filtration by at most {lean}`c`. -/
 def HasLengthBound (c : ℕ) (f : TensorWords R M →ₗ[R] TensorWords R N) : Prop :=
   ∀ k (x : TensorWords R M), f (truncate R M (k + 1 + c) x) k = f x k
 
@@ -78,7 +82,7 @@ theorem HasLengthBound.component_comp_of_eq_zero {c : ℕ}
   rw [← hf k (TensorWords.of R M i x), ht, map_zero, DFinsupp.zero_apply]
 
 /-- A length bound can be checked on individual tensor powers: an input of length at least
-`k + 1 + c` contributes nothing to the output of length `k`. -/
+$`k + 1 + c` contributes nothing to the output of length $`k`. -/
 theorem hasLengthBound_iff_component_of_eq_zero (c : ℕ)
     (f : TensorWords R M →ₗ[R] TensorWords R N) :
     HasLengthBound c f ↔ ∀ k n, k + 1 + c ≤ n →
@@ -100,8 +104,8 @@ theorem hasLengthBound_iff_component_of_eq_zero (c : ℕ)
       ((LinearMap.congr_fun h x).trans (TensorWords.component_apply R N k _))
 
 /-- Construct a linear map on completed tensor words by reading each output coordinate
-from a finite truncation of the input. It agrees with `f` on finite words when `f` has
-length bound `c`. -/
+from a finite truncation of the input. It agrees with {lean}`f` on finite words when {lean}`f` has
+length bound {lean}`c`. -/
 noncomputable def extend (c : ℕ) (f : TensorWords R M →ₗ[R] TensorWords R N) :
     CompletedTensorWords R M →ₗ[R] CompletedTensorWords R N :=
   LinearMap.pi fun k ↦ TensorWords.component R N k ∘ₗ f ∘ₗ truncate R M (k + 1 + c)
@@ -261,7 +265,7 @@ theorem extend_eq (c d : ℕ) (f : TensorWords R M →ₗ[R] TensorWords R N)
     (extend_apply_eq_of_le d f hd x k (k + 1 + max c d) (by omega)).symm
 
 /-- The coordinate locality condition is equivalent to lowering the
-descending length filtration by at most `c` on finite words. -/
+descending length filtration by at most {lean}`c` on finite words. -/
 theorem hasLengthBound_iff_truncate_eq_zero (c : ℕ)
     (f : TensorWords R M →ₗ[R] TensorWords R N) :
     HasLengthBound c f ↔ ∀ n (x : TensorWords R M),

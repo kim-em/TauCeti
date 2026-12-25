@@ -9,58 +9,67 @@ public import Mathlib.Algebra.Ring.Action.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Associator
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
 public import TauCeti.Algebra.Algebra.SMulDistribClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagonal action on a tensor product of semilinear modules
 
-Let a monoid `G` act on a commutative semiring `L` by ring endomorphisms, and semilinearly on two
-`L`-modules `D` and `D'`: `g • (a • x) = (g • a) • (g • x)` (Mathlib's
-`SMulDistribClass G L D`). Then `G` acts on `D ⊗[L] D'` diagonally,
-`g • (x ⊗ y) = (g • x) ⊗ (g • y)`, and this action is again semilinear. This is the tensor
-product of semilinear representations, as in Fontaine's tensor categories of `(φ, N, G_K)`-modules
-or of `B`-semilinear representations of a Galois group.
+Let a monoid $`G` act on a commutative semiring $`L` by ring endomorphisms, and semilinearly on two
+$`L`-modules $`D` and $`D'`: $`g \cdot (a \cdot x) = (g \cdot a) \cdot (g \cdot x)` (Mathlib's
+{name}`SMulDistribClass` for $`G`, $`L` and $`D`). Then $`G` acts on $`D \otimes_{L} D'` diagonally,
+$`g \cdot (x \otimes y) = (g \cdot x) \otimes (g \cdot y)`, and this action is again semilinear.
+This is the tensor product of semilinear representations, as in Fontaine's tensor categories of
+$`(\varphi, N, G_K)`-modules or of $`B`-semilinear representations of a Galois group.
 
-Mathlib's `D ⊗[L] D'` already carries an action of `G`, on the left factor only
-(`TensorProduct.leftDistribMulAction`), defined when `G` acts `L`-linearly on `D`. When `G` acts
-trivially on `L` both actions are defined and they differ, so the diagonal action lives on the
-type synonym `TauCeti.SemilinearTensor L D D'` of `D ⊗[L] D'`, identified with it by the
-`L`-linear equivalence `TauCeti.SemilinearTensor.equiv`.
+Mathlib's $`D \otimes_{L} D'` already carries an action of $`G`, on the left factor only
+({name}`TensorProduct.leftDistribMulAction`), defined when $`G` acts $`L`-linearly on $`D`. When
+$`G` acts trivially on $`L` both actions are defined and they differ, so the diagonal action lives
+on {forward}`TauCeti.SemilinearTensor` of $`L`, $`D` and $`D'`, a type synonym of
+$`D \otimes_{L} D'` identified with it by the $`L`-linear equivalence
+{forward}`TauCeti.SemilinearTensor.equiv`.
 
 ## Main definitions
 
-* `TauCeti.SemilinearTensor L D D'`: the tensor product `D ⊗[L] D'`, carrying the diagonal action
-  of every monoid acting semilinearly on `D` and `D'`, with pure tensors
-  `TauCeti.SemilinearTensor.tmul L x y`.
-* `TauCeti.SemilinearTensor.map f f'`: the tensor product of two `τ`-semilinear maps.
-* `TauCeti.SemilinearTensor.comm`, `TauCeti.SemilinearTensor.lid`,
-  `TauCeti.SemilinearTensor.rid`, `TauCeti.SemilinearTensor.assoc`: the symmetry, unitors and
-  associator of `L`-modules on semilinear tensor products.
+* {forward}`TauCeti.SemilinearTensor` of $`L`, $`D` and $`D'`: the tensor product
+  $`D \otimes_{L} D'`, carrying the diagonal action of every monoid acting semilinearly on $`D` and
+  $`D'`, with pure tensors {forward}`TauCeti.SemilinearTensor.tmul` of $`L`, $`x` and $`y`.
+* {forward}`TauCeti.SemilinearTensor.map` of $`f` and $`f'`: the tensor product of two
+  $`\tau`-semilinear maps.
+* {forward}`TauCeti.SemilinearTensor.comm`, {forward}`TauCeti.SemilinearTensor.lid`,
+  {forward}`TauCeti.SemilinearTensor.rid`, {forward}`TauCeti.SemilinearTensor.assoc`: the symmetry,
+  unitors and associator of $`L`-modules on semilinear tensor products.
 
 ## Main results
 
-* `TauCeti.SemilinearTensor.smul_tmul`: `g • (x ⊗ y) = (g • x) ⊗ (g • y)`, and the
-  `SMulDistribClass G L (SemilinearTensor L D D')` instance: the diagonal action is semilinear.
-* `TauCeti.SemilinearTensor.map_bijective`: the tensor product of bijective semilinear maps is
-  bijective.
-* `TauCeti.SemilinearTensor.map_smul`, `TauCeti.SemilinearTensor.comm_smul`,
-  `TauCeti.SemilinearTensor.lid_smul`, `TauCeti.SemilinearTensor.rid_smul`,
-  `TauCeti.SemilinearTensor.assoc_smul`: these maps commute with the diagonal actions.
+* {forward}`TauCeti.SemilinearTensor.smul_tmul`:
+  $`g \cdot (x \otimes y) = (g \cdot x) \otimes (g \cdot y)`, and the
+  {name}`SMulDistribClass` instance {forward}`TauCeti.SemilinearTensor.instSMulDistribClass`: the
+  diagonal action is semilinear.
+* {forward}`TauCeti.SemilinearTensor.map_bijective`: the tensor product of bijective semilinear maps
+  is bijective.
+* {forward}`TauCeti.SemilinearTensor.map_smul`, {forward}`TauCeti.SemilinearTensor.comm_smul`,
+  {forward}`TauCeti.SemilinearTensor.lid_smul`, {forward}`TauCeti.SemilinearTensor.rid_smul`,
+  {forward}`TauCeti.SemilinearTensor.assoc_smul`: these maps commute with the diagonal actions.
 
 ## Implementation notes
 
-The action of `g` is built directly from `TensorProduct.liftAddHom` and the elements `g • x`,
-rather than from `TauCeti.SemilinearTensor.map`, which records the ring homomorphism
-`MulSemiringAction.toRingHom G L g` in its type. For a submonoid `H` of `G`, the action of `H`
-on `SemilinearTensor L D D'` by restriction and its diagonal action through the restricted
-actions on `D` and `D'` are then equal up to reducible and instance unfolding (checked by an
-`example` after the instances), so the two instances do not form a diamond.
-`TauCeti.SemilinearTensor.smul_eq_map` recovers the description by `map`.
+The action of $`g` is built directly from {name}`TensorProduct.liftAddHom` and the elements
+$`g \cdot x`, rather than from {forward}`TauCeti.SemilinearTensor.map`, which records the ring
+homomorphism {name}`MulSemiringAction.toRingHom` applied to $`G`, $`L` and $`g` in its type. For a
+submonoid $`H` of $`G`, the action of $`H` on {forward}`TauCeti.SemilinearTensor` of $`L`, $`D` and
+$`D'` by restriction and its diagonal action through the restricted actions on $`D` and $`D'` are
+then equal up to reducible and instance unfolding (checked by an {lit}`example` after the
+instances), so the two instances do not form a diamond.
+{forward}`TauCeti.SemilinearTensor.smul_eq_map` recovers the description by
+{forward (full := TauCeti.SemilinearTensor.map)}`map`.
 
 ## References
 
-* J.-M. Fontaine, *Représentations ℓ-adiques potentiellement semi-stables*, Astérisque 223
+* J.-M. Fontaine, _Représentations ℓ-adiques potentiellement semi-stables_, Astérisque 223
   (1994), 321–347, §4.2.
-* L. A. Betts and J. Stix, *Galois sections and p-adic period mappings*, Definition 2.6 and §2.2.3.
+* L. A. Betts and J. Stix, _Galois sections and p-adic period mappings_, Definition 2.6 and §2.2.3.
 -/
 
 public section
@@ -72,10 +81,11 @@ namespace TauCeti
 variable (L : Type*) [CommSemiring L] (D D' D'' : Type*) [AddCommMonoid D] [Module L D]
   [AddCommMonoid D'] [Module L D'] [AddCommMonoid D''] [Module L D'']
 
-/-- The **semilinear tensor product** of two `L`-modules: a type synonym for `D ⊗[L] D'`, on
-which every monoid `G` acting semilinearly on `D` and on `D'` acts diagonally,
-`g • (x ⊗ y) = (g • x) ⊗ (g • y)` (`TauCeti.SemilinearTensor.smul_tmul`). It is identified with
-`D ⊗[L] D'` by `TauCeti.SemilinearTensor.equiv`. -/
+/-- The *semilinear tensor product* of two {lean}`L`-modules: a type synonym for
+$`D \otimes_{L} D'`, on which every monoid $`G` acting semilinearly on {lean}`D` and on {lean}`D'`
+acts diagonally, $`g \cdot (x \otimes y) = (g \cdot x) \otimes (g \cdot y)`
+({forward}`TauCeti.SemilinearTensor.smul_tmul`). It is identified with $`D \otimes_{L} D'` by
+{forward}`TauCeti.SemilinearTensor.equiv`. -/
 def SemilinearTensor : Type _ :=
   D ⊗[L] D'
 
@@ -99,17 +109,17 @@ instance {R : Type*} [Semiring R] [SMul R L] [Module R D] [SMulCommClass L R D]
     [IsScalarTower R L D] : IsScalarTower R L (SemilinearTensor L D D') :=
   inferInstanceAs (IsScalarTower R L (D ⊗[L] D'))
 
-/-- The identification of the semilinear tensor product with `D ⊗[L] D'`. -/
+/-- The identification of the semilinear tensor product with $`D \otimes_{L} D'`. -/
 def equiv : SemilinearTensor L D D' ≃ₗ[L] D ⊗[L] D' :=
   LinearEquiv.refl L (D ⊗[L] D')
 
-/-- The pure tensors of the semilinear tensor product, as an `L`-bilinear map. -/
+/-- The pure tensors of the semilinear tensor product, as an {lean}`L`-bilinear map. -/
 def mk : D →ₗ[L] D' →ₗ[L] SemilinearTensor L D D' :=
   (TensorProduct.mk L D D').compr₂ (equiv L D D').symm.toLinearMap
 
 variable {D D'}
 
-/-- The **pure tensor** `x ⊗ y` in the semilinear tensor product. -/
+/-- The *pure tensor* $`x \otimes y` in the semilinear tensor product. -/
 def tmul (x : D) (y : D') : SemilinearTensor L D D' :=
   mk L D D' x y
 
@@ -149,7 +159,7 @@ theorem zero_tmul (y : D') : tmul L (0 : D) y = 0 :=
 theorem tmul_zero (x : D) : tmul L x (0 : D') = 0 :=
   TensorProduct.tmul_zero D' x
 
-/-- **Induction on pure tensors** in the semilinear tensor product. -/
+/-- *Induction on pure tensors* in the semilinear tensor product. -/
 @[elab_as_elim, induction_eliminator]
 theorem induction_on {motive : SemilinearTensor L D D' → Prop} (z : SemilinearTensor L D D')
     (tmul : ∀ x y, motive (tmul L x y))
@@ -172,7 +182,8 @@ section Map
 variable {E E' : Type*} [AddCommMonoid E] [Module L E] [AddCommMonoid E'] [Module L E']
   {τ : L →+* L}
 
-/-- The **tensor product** `f ⊗ f'` of two `τ`-semilinear maps, on semilinear tensor products. -/
+/-- The *tensor product* $`f \otimes f'` of two {lean}`τ`-semilinear maps, on semilinear tensor
+products. -/
 def map (f : D →ₛₗ[τ] E) (f' : D' →ₛₗ[τ] E') :
     SemilinearTensor L D D' →ₛₗ[τ] SemilinearTensor L E E' :=
   (equiv L E E').symm.toLinearMap.comp ((TensorProduct.map f f').comp (equiv L D D').toLinearMap)
@@ -213,8 +224,8 @@ section Action
 variable {G : Type*} [Monoid G] [MulSemiringAction G L] [DistribMulAction G D]
   [SMulDistribClass G L D] [DistribMulAction G D'] [SMulDistribClass G L D']
 
-/-- The **diagonal action** `g • (x ⊗ y) = (g • x) ⊗ (g • y)` on the semilinear tensor
-product. -/
+/-- The *diagonal action* $`g \cdot (x \otimes y) = (g \cdot x) \otimes (g \cdot y)` on the
+semilinear tensor product. -/
 instance : SMul G (SemilinearTensor L D D') where
   smul g z := (equiv L D D').symm <| TensorProduct.liftAddHom
     { toFun x :=
@@ -225,8 +236,8 @@ instance : SMul G (SemilinearTensor L D D') where
       map_add' x x' := by ext y; simp [TensorProduct.add_tmul] }
     (fun a x y ↦ by simp [smul_distrib_smul, TensorProduct.smul_tmul]) (equiv L D D' z)
 
-/-- The action of `g` on the semilinear tensor product is the tensor product of the actions of
-`g` on the factors. -/
+/-- The action of {lean}`g` on the semilinear tensor product is the tensor product of the actions of
+{lean}`g` on the factors. -/
 theorem smul_eq_map (g : G) (z : SemilinearTensor L D D') :
     g • z =
       map L (DistribMulAction.toSemilinearMap L D g) (DistribMulAction.toSemilinearMap L D' g) z :=
@@ -241,8 +252,8 @@ theorem smul_eq_map (g : G) (z : SemilinearTensor L D D') :
 theorem smul_tmul (g : G) (x : D) (y : D') : g • tmul L x y = tmul L (g • x) (g • y) :=
   (rfl)
 
-/-- The diagonal action distributes over addition. This is `smul_add` once the `DistribMulAction`
-instance below is available, and is used to construct that instance. -/
+/-- The diagonal action distributes over addition. This is {name}`smul_add` once the
+{name}`DistribMulAction` instance below is available, and is used to construct that instance. -/
 private theorem smul_add_aux (g : G) (z z' : SemilinearTensor L D D') :
     g • (z + z') = g • z + g • z' := by
   rw [smul_eq_map, map_add, ← smul_eq_map, ← smul_eq_map]
@@ -294,19 +305,20 @@ section Iso
 
 variable (D D')
 
-/-- The **symmetry** `x ⊗ y ↦ y ⊗ x` of the semilinear tensor product. -/
+/-- The *symmetry* $`x \otimes y \mapsto y \otimes x` of the semilinear tensor product. -/
 def comm : SemilinearTensor L D D' ≃ₗ[L] SemilinearTensor L D' D :=
   (equiv L D D').trans ((TensorProduct.comm L D D').trans (equiv L D' D).symm)
 
-/-- The **left unitor** `a ⊗ x ↦ a • x` of the semilinear tensor product. -/
+/-- The *left unitor* $`a \otimes x \mapsto a \cdot x` of the semilinear tensor product. -/
 def lid : SemilinearTensor L L D ≃ₗ[L] D :=
   (equiv L L D).trans (TensorProduct.lid L D)
 
-/-- The **right unitor** `x ⊗ a ↦ a • x` of the semilinear tensor product. -/
+/-- The *right unitor* $`x \otimes a \mapsto a \cdot x` of the semilinear tensor product. -/
 def rid : SemilinearTensor L D L ≃ₗ[L] D :=
   (equiv L D L).trans (TensorProduct.rid L D)
 
-/-- The **associator** `(x ⊗ y) ⊗ z ↦ x ⊗ (y ⊗ z)` of the semilinear tensor product. -/
+/-- The *associator* $`(x \otimes y) \otimes z \mapsto x \otimes (y \otimes z)` of the semilinear
+tensor product. -/
 def assoc :
     SemilinearTensor L (SemilinearTensor L D D') D'' ≃ₗ[L]
       SemilinearTensor L D (SemilinearTensor L D' D'') :=

@@ -8,6 +8,8 @@ module
 public import TauCeti.Logic.Propositional.Propagation.Resolution
 public import TauCeti.Logic.Propositional.ReverseUnitPropagation
 
+set_option doc.verso true
+
 /-!
 # Ordered hints for reverse unit propagation
 
@@ -20,7 +22,7 @@ A tautological candidate can pass solely because these assumptions contradict ea
 For every other candidate, the test succeeds exactly when there is a list of hints.
 
 The ordering of hints follows L. Cruz-Filipe, M. Heule, W. Hunt, M. Kaufmann and
-P. Schneider-Kamp, *Efficient certified RAT verification*, CADE 2017, Sections 1 and 3.
+P. Schneider-Kamp, _Efficient certified RAT verification_, CADE 2017, Sections 1 and 3.
 -/
 
 public section
@@ -29,7 +31,7 @@ namespace TauCeti.Propositional
 
 variable {V : Type*} [DecidableEq V]
 
-/-- Starting with the literals in `M`, read clauses from left to right. A falsified clause
+/-- Starting with the literals in $`M`, read clauses from left to right. A falsified clause
 ends the chain successfully, ignoring any remaining hints. Otherwise a hint must supply a
 literal whose companions are all false, and the chain continues with that literal added. -/
 def UnitChain : Finset (Literal V) → List (Clause V) → Prop
@@ -136,7 +138,7 @@ theorem exists_unitChain_iff :
     exact ⟨[D], by simp [hd], unitChain_cons_iff.mpr (.inl hf)⟩
 
 /-- Reverse unit propagation succeeds exactly when propagation from the negations of
-`C` falsifies an input clause or one of the added unit clauses. -/
+{lean}`C` falsifies an input clause or one of the added unit clauses. -/
 theorem isRUP_iff_exists_forall_propagated_negate :
     IsRUP S C ↔
       ∃ D ∈ S ∪ (fun k ↦ ({k} : Clause V)) '' (C.image Literal.negate : Set (Literal V)),

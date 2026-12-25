@@ -7,17 +7,19 @@ module
 
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Completed.Basic
 
+set_option doc.verso true
+
 /-!
 # Completed reduced tensor coalgebras
 
 The length completion of reduced tensor words is the product of the positive tensor powers.
-Its reduced coproduct has a `(p,q)` coordinate for each pair of positive lengths, obtained by
-cutting the component of length `p+q`. In particular, words of length one are primitive.
+Its reduced coproduct has a $`(p,q)` coordinate for each pair of positive lengths, obtained by
+cutting the component of length $`p+q`. In particular, words of length one are primitive.
 The coproduct takes values in a product of tensor products, rather than the algebraic tensor
 square of the product. This is the completed reduced coalgebra used by continuous bar
 coderivations.
 
-The length-completion convention follows J.-L. Loday and B. Vallette, *Algebraic Operads*,
+The length-completion convention follows J.-L. Loday and B. Vallette, _Algebraic Operads_,
 Chapters 9--10. Reduced deconcatenation is coassociative in each triple of positive lengths.
 -/
 
@@ -31,7 +33,7 @@ universe u v
 
 variable (R : Type u) (M : Type v) [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- The product of the positive tensor powers of `M`, completed in tensor length. -/
+/-- The product of the positive tensor powers of {lean}`M`, completed in tensor length. -/
 abbrev CompletedReducedTensorWords :=
   ∀ n : {n : ℕ // 0 < n}, TensorPower R n.val M
 
@@ -190,7 +192,7 @@ theorem deconcatenation_coassoc (x : CompletedReducedTensorWords R M)
   simpa only [deconcatenation_eq_completed] using
     CompletedTensorWords.deconcatenation_coassoc R M (toCompleted R M x) p.val q.val r.val
 
-/-- The length filtration consists of completed reduced words with no components below `n`. -/
+/-- The length filtration consists of completed reduced words with no components below {lean}`n`. -/
 noncomputable def filtration (n : ℕ) : Submodule R (CompletedReducedTensorWords R M) :=
   (CompletedTensorWords.filtration R M n).comap (toCompleted R M)
 
@@ -223,7 +225,8 @@ theorem filtration_antitone : Antitone (filtration R M) := by
   apply toCompleted_injective R M
   simpa only [Submodule.mem_comap, Submodule.mem_bot, map_zero] using hx
 
-/-- Deconcatenation of a word filtered in degree `n` vanishes in total length below `n`. -/
+/-- Deconcatenation of a word filtered in degree {lean}`n` vanishes in total length below {lean}`n`.
+-/
 theorem deconcatenation_eq_zero_of_mem_filtration
     {x : CompletedReducedTensorWords R M} {n : ℕ}
     {p q : {k : ℕ // 0 < k}} (hx : x ∈ filtration R M n) (hpq : p.val + q.val < n) :
@@ -232,7 +235,7 @@ theorem deconcatenation_eq_zero_of_mem_filtration
     (mem_filtration R M x n).mp hx ⟨p.val + q.val, by omega⟩ hpq]
   exact map_zero _
 
-/-- Keep only the components of positive length below `n`, as a finite reduced word. -/
+/-- Keep only the components of positive length below {lean}`n`, as a finite reduced word. -/
 noncomputable def truncate (n : ℕ) : CompletedReducedTensorWords R M →ₗ[R]
     ReducedTensorWords R M :=
   TensorWords.reducedProjection R M ∘ₗ

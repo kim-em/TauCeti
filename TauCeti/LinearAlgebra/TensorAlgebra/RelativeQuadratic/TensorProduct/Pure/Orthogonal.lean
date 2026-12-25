@@ -10,6 +10,8 @@ public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.TensorProduc
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.TensorProduct.Pure.Pairing
 import TauCeti.LinearAlgebra.TensorProduct.Basis
 
+set_option doc.verso true
+
 /-!
 # Pure blocks of the right orthogonal
 
@@ -21,9 +23,9 @@ crossing identifies the preimage of the entire orthogonal.
 
 ## Source
 
-Adapted from the unpublished `DGAInfinity-11.1-remaining-milestones` formalisation
+Adapted from the unpublished DGAInfinity-11.1-remaining-milestones formalisation
 by The Tau Ceti contributors, stage 30 (Git tree
-`6d0dc7a24351c35a40022ed385c50c9c9c1e0fd0`).
+6d0dc7a24351c35a40022ed385c50c9c9c1e0fd0).
 -/
 
 public section
@@ -123,7 +125,7 @@ theorem mem_rightRelationBlock_orthogonal_iff [Module.Projective k A]
       hz _ (one_tmul_mem_rightRelationBlock P hr), map_zero, map_zero]
 
 /-- Pulling the orthogonal of the product relations back along the dual generator map
-gives the product of the orthogonals with crossing parameter `-q`. Injectivity of the
+gives the product of the orthogonals with crossing parameter $`-q`. Injectivity of the
 external pairing suffices, even when the generator comparison is not invertible. -/
 theorem dualSquareMap_mem_orthogonal_iff [Module.Projective k A] [Module.Projective k B]
     (R : Relations k A V) (P : Relations k B W) (q : k)

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Logic.Propositional.Tseitin
 
+set_option doc.verso true
+
 /-!
 # The Plaisted–Greenbaum transformation
 
@@ -16,7 +18,7 @@ assignment, although names of subformulas need no longer be uniquely determined.
 
 ## References
 
-* D. A. Plaisted and S. Greenbaum, *A structure-preserving clause form translation*,
+* D. A. Plaisted and S. Greenbaum, _A structure-preserving clause form translation_,
   Journal of Symbolic Computation 2 (1986), 293–304.
 -/
 

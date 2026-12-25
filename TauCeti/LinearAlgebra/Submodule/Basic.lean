@@ -11,14 +11,17 @@ public import Mathlib.RingTheory.Finiteness.Defs
 import Mathlib.Data.SetLike.Fintype
 import Mathlib.RingTheory.Finiteness.Cardinality
 import Mathlib.RingTheory.Noetherian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic submodule lemmas
 
-Membership in a submodule splits into membership of the parts scaled by `r` and `1 - r`,
-without requiring `r` to be idempotent. Over a finite semiring, a finite module has finitely many
-submodules (`Submodule.finite_of_finite`), and conversely a module with finitely many submodules
-is finite (`TauCeti.finite_of_finite_submodule`).
+Membership in a submodule splits into membership of the parts scaled by $`r` and $`1 - r`, without
+requiring $`r` to be idempotent. Over a finite semiring, a finite module has finitely many
+submodules ({forward}`Submodule.finite_of_finite`), and conversely a module with finitely many
+submodules is finite ({forward}`TauCeti.finite_of_finite_submodule`).
 -/
 
 public section

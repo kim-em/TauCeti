@@ -9,30 +9,41 @@ public import TauCeti.LinearAlgebra.TensorProduct.Balanced.DualHom
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Uncurry
 import TauCeti.LinearAlgebra.Dual.Opposite.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Balanced.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transposition along the right dual of a bimodule
 
-For an `(E,D)`-bimodule `M`, let `Mᴿ = Hom_{Dᵐᵒᵖ}(M,D)`. If `M` is finite projective
-on the right then `M ⊗[D] X ≃ Hom_D(Mᴿ,X)` as left `E`-modules. Thus a map
-`Z → M ⊗[D] X` transposes to a map `Mᴿ ⊗[E] Z → X`. This ground-linear equivalence
-preserves commuting squares in both directions. In particular, the inclusion of a kernel
-at a sink gives an arrow in the reverse direction. The forward transpose needs
+For an $`(E,D)`-bimodule $`M`, let $`M^{R} = \operatorname{Hom}_{D^{\mathrm{op}}}(M,D)`. If $`M` is
+finite projective on the right then $`M \otimes_{D} X \simeq \operatorname{Hom}_D(M^{R},X)` as left
+$`E`-modules. Thus a map $`Z \to M \otimes_{D} X` transposes to a map $`M^{R} \otimes_{E} Z \to X`.
+This ground-linear equivalence preserves commuting squares in both directions. In particular, the
+inclusion of a kernel at a sink gives an arrow in the reverse direction. The forward transpose needs
 no projectivity, and projectivity alone suffices to detect equality of tensors.
 
-The graded tensor action uses `rightDualHomEquivBase` directly. Here `rightDualHomEquiv`
-upgrades that comparison to respect the outer action. Taking `k = ℤ` works for unrelated rings.
+The graded tensor action uses
+{forward (full := TauCeti.BalancedTensorProduct.rightDualHomEquivBase)}`rightDualHomEquivBase`
+directly. Here
+{forward (full := TauCeti.BalancedTensorProduct.rightDualHomEquiv)}`rightDualHomEquiv` upgrades that
+comparison to respect the outer action. Taking $`k = \mathbb{Z}` works for unrelated rings.
 
 The two rings can differ, so the precomposition action generalizes
-`TauCeti.BimoduleRightDual.rightModule` to unrelated endpoints. Open `TauCeti.OppositeDual` and use
-`rightDualModule` and `rightDualModule_smulCommClass` locally for the reversed tensor
-product and `homModule` for its Hom space. For the outer tensor action, use
-`leftModule` with `smulCommClass_of_isScalarTower` for the ground action.
-These actions can compete with actions on the codomain, so they are not global instances.
+{name (scope := "TauCeti.LinearAlgebra.TensorProduct.Balanced.RightDual")}`TauCeti.BimoduleRightDual.rightModule`
+to unrelated endpoints. After {syntax command}`open TauCeti.OppositeDual`, use
+{name (full := TauCeti.OppositeDual.rightDualModule)}`rightDualModule` and
+{name (full := TauCeti.OppositeDual.rightDualModule_smulCommClass)}`rightDualModule_smulCommClass`
+locally for the reversed tensor product and
+{name (full := TauCeti.OppositeDual.homModule)}`homModule` for its Hom space. For the outer tensor
+action, use {name (full := TauCeti.BalancedTensorProduct.leftModule)}`leftModule` with
+{name (full := TauCeti.smulCommClass_of_isScalarTower)}`smulCommClass_of_isScalarTower` for the
+ground action. These actions can compete with actions on the codomain, so they are not global
+instances.
 
 ## References
 
-* S. Oppermann, *Auslander-Reiten Theory of Representation-Directed Artinian Rings*,
+* S. Oppermann, _Auslander-Reiten Theory of Representation-Directed Artinian Rings_,
   Construction 5.6, p. 26.
 * P. Dowbor, C. M. Ringel and D. Simson, *Hereditary artinian rings of finite
   representation type*, §1, p. 233, translated to left modules.
@@ -256,7 +267,7 @@ variable (g : letI : SMulCommClass E k M := smulCommClass_of_isScalarTower Dᵐ�
               Z' →ₗ[E] BalancedTensorProduct k D M X')
 
 /-- A commuting square of maps into tensor products transposes to a commuting square.
-The vertex maps `a` and `b` stay fixed. -/
+The vertex maps {lean}`a` and {lean}`b` stay fixed. -/
 theorem rightDualTranspose_comm {f g}
     (a : X →ₗ[D] X') (b : Z →ₗ[E] Z') (h : ∀ z, lTensor k M a (f z) = g (b z)) (t : U) :
     a (rightDualTranspose k E D M f t) = rightDualTranspose k E D M g (lTensor k F b t) := by

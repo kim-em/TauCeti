@@ -8,6 +8,8 @@ module
 public import TauCeti.Logic.Modal.Consistency
 public import TauCeti.Logic.Modal.Semantics
 
+set_option doc.verso true
+
 /-!
 # The canonical model of a normal modal logic
 
@@ -18,7 +20,7 @@ then puts its box in the original world. This gives the modal step of the truth 
 
 ## References
 
-* Richard Zach, *Boxes and Diamonds*, Fall 2025, Lemma 4.7, Proposition 4.8,
+* Richard Zach, _Boxes and Diamonds_, Fall 2025, Lemma 4.7, Proposition 4.8,
   Definition 4.11 and Proposition 4.12.
 -/
 
@@ -66,8 +68,8 @@ theorem dia_mem_iff_exists_canonicalRel :
   rw [not_forall]
   exact exists_congr fun Δ => by rw [Classical.not_imp, Δ.property.neg_mem_iff, not_not]
 
-/-- **Truth lemma**. Truth at a canonical world coincides with membership.
-The higher priority lets this rule apply before `sat_box` and `sat_imp` expand satisfaction. -/
+/-- *Truth lemma*. Truth at a canonical world coincides with membership. The higher priority lets
+this rule apply before {name}`sat_box` and {name}`sat_imp` expand satisfaction. -/
 @[simp high] theorem sat_canonical_iff (Ax : Set (Formula α)) (Γ : CanonicalWorld Ax)
     (φ : Formula α) :
     Sat (canonicalRel Ax) (canonicalVal Ax) Γ φ ↔ φ ∈ Γ.val := by

@@ -19,31 +19,36 @@ import TauCeti.Algebra.CentralSimple.End
 import TauCeti.Algebra.CentralSimple.BaseChange
 import TauCeti.Algebra.Subalgebra.Center.Basic
 import TauCeti.LinearAlgebra.Trace.Nondegenerate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Descending `End_K(V)` along traces
+# Descending $`\operatorname{End}_K(V)` along traces
 
-Let `F ⊆ K` be a subfield and `B` an `F`-subalgebra of `End_K(V)`, `V` finite-dimensional over
-`K`. If `B` spans `End_K(V)` over `K` and every element of `B` has trace in `F`, then `B` is an
-`F`-form of `End_K(V)`: multiplication `K ⊗_F B → End_K(V)` is an isomorphism. Consequently `B` is
-central over `F`, simple when `V ≠ 0`, and of dimension `(dim_K V)²` over `F`.
+Let $`F \subseteq K` be a subfield and $`B` an $`F`-subalgebra of $`\operatorname{End}_K(V)`, $`V`
+finite-dimensional over $`K`. If $`B` spans $`\operatorname{End}_K(V)` over $`K` and every element
+of $`B` has trace in $`F`, then $`B` is an $`F`-form of $`\operatorname{End}_K(V)`: multiplication
+$`K \otimes_F B \to \operatorname{End}_K(V)` is an isomorphism. Consequently $`B` is central over
+$`F`, simple when $`V \ne 0`, and of dimension $`(\dim_K V)^2` over $`F`.
 
-A `K`-basis `b` of `End_K(V)` taken inside `B` has Gram matrix `(tr (bᵢ bⱼ))` with entries in `F`,
-invertible because the trace pairing on `End_K(V)` is nondegenerate. The coordinates of `x ∈ B`
-solve a linear system with this matrix and right-hand side `(tr (x bⱼ))` in `F`, so they lie in
-`F`, and `B` is contained in the `F`-span of `b`. Hence `dim_F B ≤ (dim_K V)²`, while
-`K ⊗_F B → End_K(V)` is onto, so it is an isomorphism by counting dimensions.
+A $`K`-basis $`b` of $`\operatorname{End}_K(V)` taken inside $`B` has Gram matrix $`(tr(b_i(b_j)))`
+with entries in $`F`, invertible because the trace pairing on $`\operatorname{End}_K(V)` is
+nondegenerate. The coordinates of $`x \in B` solve a linear system with this matrix and right-hand
+side $`(tr(x(b_j)))` in $`F`, so they lie in $`F`, and $`B` is contained in the $`F`-span of $`b`.
+Hence $`\dim_F B \le (\dim_K V)^2`, while $`K \otimes_F B \to \operatorname{End}_K(V)` is onto, so
+it is an isomorphism by counting dimensions.
 
 This is the descent behind the image algebra of an absolutely irreducible representation,
-`TauCeti/RepresentationTheory/ImageAlgebra.lean`.
+{module -checked}`TauCeti.RepresentationTheory.ImageAlgebra`.
 
 ## Main results
 
-* `Subalgebra.tensorMulEndAlgEquiv`: a spanning subalgebra with traces in `F` is an
-  `F`-form of `End_K(V)`.
-* `Subalgebra.finrank_of_trace_mem`: it has dimension `(dim_K V)²` over `F`.
-* `Subalgebra.isCentral_of_trace_mem`, `Subalgebra.isSimpleRing_of_trace_mem`:
-  it is central simple over `F`.
+* {forward}`Subalgebra.tensorMulEndAlgEquiv`: a spanning subalgebra with traces in $`F` is an
+  $`F`-form of $`\operatorname{End}_K(V)`.
+* {forward}`Subalgebra.finrank_of_trace_mem`: it has dimension $`(\dim_K V)^2` over $`F`.
+* {forward}`Subalgebra.isCentral_of_trace_mem`, {forward}`Subalgebra.isSimpleRing_of_trace_mem`:
+  it is central simple over $`F`.
 -/
 
 public section
@@ -56,9 +61,10 @@ namespace Subalgebra
 variable {k K V : Type*} [Field k] [Field K] [Algebra k K] [AddCommGroup V] [Module K V]
   [FiniteDimensional K V] {F : IntermediateField k K}
 
-/-- **Coordinates descend.** Let `B` be an `F`-subalgebra of `End_K(V)` all of whose elements have
-trace in `F`, and `b` a `K`-basis of `End_K(V)` with members in `B`. Then every element of `B` is an
-`F`-linear combination of `b`. -/
+/-- *Coordinates descend.* Let {lean}`B` be an {lean}`F`-subalgebra of $`\operatorname{End}_K(V)`
+all of whose elements have trace in {lean}`F`, and {lean}`b` a {lean}`K`-basis of
+$`\operatorname{End}_K(V)` with members in {lean}`B`. Then every element of {lean}`B` is an
+{lean}`F`-linear combination of {lean}`b`. -/
 private theorem mem_span_of_trace_mem {ι : Type*} [Finite ι] (B : Subalgebra F (End K V))
     (htr : ∀ x ∈ B, LinearMap.trace K V x ∈ F) (b : Basis ι K (End K V)) (hbB : ∀ i, b i ∈ B)
     {x : End K V} (hx : x ∈ B) : x ∈ Submodule.span F (Set.range b) := by
@@ -102,7 +108,8 @@ private theorem mem_span_of_trace_mem {ι : Type*} [Finite ι] (B : Subalgebra F
   exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
 
 omit [FiniteDimensional K V] in
-/-- The multiplication map `K ⊗_F B → End_K(V)` of an `F`-subalgebra `B`. -/
+/-- The multiplication map $`K \otimes_F B \to \operatorname{End}_K(V)` of an {lean}`F`-subalgebra
+{lean}`B`. -/
 noncomputable def tensorMulEndAlgHom (B : Subalgebra F (End K V)) :
     K ⊗[F] B →ₐ[K] End K V :=
   Algebra.TensorProduct.lift (Algebra.ofId K (End K V)) B.val fun a _ => by
@@ -119,8 +126,9 @@ variable (B : Subalgebra F (End K V)) (hspan : Submodule.span K (B : Set (End K 
   (htr : ∀ x ∈ B, LinearMap.trace K V x ∈ F)
 
 include hspan htr in
-/-- A subalgebra spanning `End_K(V)` with traces in `F` lies in the `F`-span of a `K`-basis of
-`End_K(V)`; in particular it is finite-dimensional over `F` of dimension at most `n²`. -/
+/-- A subalgebra spanning $`\operatorname{End}_K(V)` with traces in {lean}`F` lies in the
+{lean}`F`-span of a {lean}`K`-basis of $`\operatorname{End}_K(V)`; in particular it is
+finite-dimensional over {lean}`F` of dimension at most $`n^2`. -/
 private theorem exists_basis_le_span :
     ∃ (T : Set (End K V)) (_ : Fintype T) (b : Basis T K (End K V)),
       Subalgebra.toSubmodule B ≤ Submodule.span F (Set.range b) := by
@@ -132,7 +140,8 @@ private theorem exists_basis_le_span :
   exact mem_span_of_trace_mem B htr b (fun i => by simpa [b] using hTB i.property) hx
 
 include hspan htr in
-/-- A subalgebra spanning `End_K(V)` with traces in `F` is finite-dimensional over `F`. -/
+/-- A subalgebra spanning $`\operatorname{End}_K(V)` with traces in {lean}`F` is finite-dimensional
+over {lean}`F`. -/
 theorem finiteDimensional_of_trace_mem : FiniteDimensional F B := by
   obtain ⟨T, _, b, hle⟩ := exists_basis_le_span B hspan htr
   have : FiniteDimensional F (Submodule.span F (Set.range b)) :=
@@ -140,8 +149,9 @@ theorem finiteDimensional_of_trace_mem : FiniteDimensional F B := by
   exact Submodule.finiteDimensional_of_le hle
 
 include hspan htr in
-/-- **A spanning subalgebra with traces in `F` is an `F`-form of `End_K(V)`**: the multiplication
-map `K ⊗_F B → End_K(V)` is bijective. -/
+/-- *A spanning subalgebra with traces in {lean}`F` is an {lean}`F`-form of
+$`\operatorname{End}_K(V)`*: the multiplication map $`K \otimes_F B \to \operatorname{End}_K(V)` is
+bijective. -/
 theorem tensorMulEndAlgHom_bijective :
     Function.Bijective (tensorMulEndAlgHom B) := by
   have := finiteDimensional_of_trace_mem B hspan htr
@@ -168,8 +178,8 @@ theorem tensorMulEndAlgHom_bijective :
   exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank heq
     (f := (tensorMulEndAlgHom B).toLinearMap)).mpr hsurj
 
-/-- **A spanning subalgebra with traces in `F` is an `F`-form of `End_K(V)`**: multiplication
-`K ⊗_F B ≃ End_K(V)`. -/
+/-- *A spanning subalgebra with traces in {lean}`F` is an {lean}`F`-form of
+$`\operatorname{End}_K(V)`*: multiplication $`K \otimes_F B \simeq \operatorname{End}_K(V)`. -/
 noncomputable def tensorMulEndAlgEquiv : K ⊗[F] B ≃ₐ[K] End K V :=
   AlgEquiv.ofBijective (tensorMulEndAlgHom B)
     (tensorMulEndAlgHom_bijective B hspan htr)
@@ -180,7 +190,7 @@ theorem tensorMulEndAlgEquiv_tmul (a : K) (x : B) :
   tensorMulEndAlgHom_tmul B a x
 
 include hspan htr in
-/-- A spanning subalgebra with traces in `F` has dimension `(dim_K V)²` over `F`. -/
+/-- A spanning subalgebra with traces in {lean}`F` has dimension $`(\dim_K V)^2` over {lean}`F`. -/
 theorem finrank_of_trace_mem : finrank F B = finrank K V ^ 2 := by
   have := finiteDimensional_of_trace_mem B hspan htr
   rw [← Module.finrank_baseChange (R := K),
@@ -188,14 +198,14 @@ theorem finrank_of_trace_mem : finrank F B = finrank K V ^ 2 := by
     Module.finrank_linearMap, sq]
 
 include hspan htr in
-/-- A spanning subalgebra with traces in `F` is central over `F`. -/
+/-- A spanning subalgebra with traces in {lean}`F` is central over {lean}`F`. -/
 theorem isCentral_of_trace_mem : Algebra.IsCentral F B :=
   have : Algebra.IsCentral K (K ⊗[F] B) :=
     Algebra.IsCentral.of_algEquiv' K (tensorMulEndAlgEquiv B hspan htr).symm
   Algebra.IsCentral.of_baseChange (L := K)
 
 include hspan htr in
-/-- A spanning subalgebra with traces in `F` is a simple ring when `V ≠ 0`. -/
+/-- A spanning subalgebra with traces in {lean}`F` is a simple ring when $`V \ne 0`. -/
 theorem isSimpleRing_of_trace_mem [Nontrivial V] : IsSimpleRing B :=
   have : IsSimpleRing (K ⊗[F] B) :=
     IsSimpleRing.of_ringEquiv (tensorMulEndAlgEquiv B hspan htr).symm.toRingEquiv

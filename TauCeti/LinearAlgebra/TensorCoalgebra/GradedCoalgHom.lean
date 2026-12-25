@@ -9,89 +9,96 @@ public import TauCeti.Algebra.Module.GradedModule.TensorProduct.Basic
 public import TauCeti.LinearAlgebra.TensorCoalgebra.CoalgHom
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Basic
 public import TauCeti.LinearAlgebra.TensorCoalgebra.GradedCoderivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded coalgebra morphisms of reduced tensor coalgebras
 
-Let `M` and `N` carry internal integer gradings `G` and `H`, and give their reduced tensor
-coalgebras `Tᶜ(M)` and `Tᶜ(N)` the total letter degree.  This file combines the ungraded
-correspondence between coalgebra morphisms `Tᶜ(M) ⟶ Tᶜ(N)` and their Taylor components
-(`LinearMap.IsConilpotent.coalgHomEquiv` for `Δ = TauCeti.ReducedTensorWords.deconcatenation`)
-with the grading, and with graded coderivations.
+Let $`M` and $`N` carry internal integer gradings $`G` and $`H`, and give their reduced tensor
+coalgebras $`T^c(M)` and $`T^c(N)` the total letter degree. This file combines the ungraded
+correspondence between coalgebra morphisms $`T^c(M) \longrightarrow T^c(N)` and their Taylor
+components
+({name (scope := "TauCeti.LinearAlgebra.TensorCoalgebra.Cofree")}`LinearMap.IsConilpotent.coalgHomEquiv`
+for {forward_lean}`Δ = TauCeti.ReducedTensorWords.deconcatenation`) with the grading, and with
+graded coderivations.
 
-Two statements hold for maps `F : C ⟶ Tᶜ(N)` out of an arbitrary coalgebra `(C, Δ)` and are
-proved one length component at a time, so they need neither coassociativity nor conilpotence.
-A coalgebra map into `Tᶜ(N)` has degree zero as soon as its projection to letters has, for any
-grading of `C` preserved by `Δ`; and a coalgebra map intertwines a twisted coderivation of `C`
-with a graded coderivation of `Tᶜ(N)` as soon as it does so on letters, because two maps into
-`Tᶜ(N)` satisfying the same co-Leibniz rule agree as soon as their projections to letters do
-(`TauCeti.ReducedTensorWords.eq_of_letter_comp_eq`).
+Two statements hold for maps $`F : C \longrightarrow T^c(N)` out of an arbitrary coalgebra
+$`(C, \Delta)` and are proved one length component at a time, so they need neither coassociativity
+nor conilpotence. A coalgebra map into $`T^c(N)` has degree zero as soon as its projection to
+letters has, for any grading of $`C` preserved by $`\Delta`; and a coalgebra map intertwines a
+twisted coderivation of $`C` with a graded coderivation of $`T^c(N)` as soon as it does so on
+letters, because two maps into $`T^c(N)` satisfying the same co-Leibniz rule agree as soon as their
+projections to letters do ({name}`TauCeti.ReducedTensorWords.eq_of_letter_comp_eq`).
 
-First, the Taylor expansion `coalgHom f` of a degree-zero family of components `f` is itself of
-degree zero: each word `f(B₁) ⋯ f(B_k)` produced from a cut of a homogeneous word into blocks has
-the total degree of the word.
+First, the Taylor expansion $`\operatorname{coalgHom}(f)` of a degree-zero family of components $`f`
+is itself of degree zero: each word $`f(B_1) \cdots f(B_k)` produced from a cut of a homogeneous
+word into blocks has the total degree of the word.
 
-Second, for linear maps `F F' : Tᶜ(M) ⟶ Tᶜ(N)`, a *coderivation along* `F` and `F'` with twist
-parameter `q` is a linear map `D : Tᶜ(M) ⟶ Tᶜ(N)` satisfying
+Second, for linear maps $`F F' : T^c(M) \longrightarrow T^c(N)`, a _coderivation along_ $`F` and
+$`F'` with twist parameter $`q` is a linear map $`D : T^c(M) \longrightarrow T^c(N)` satisfying
 
-`Δ ∘ D = (D ⊗ F') ∘ Δ + (F ⊗ D) ∘ (τ ⊗ 1) ∘ Δ`,
+$`\Delta \circ D = (D \otimes F') \circ \Delta + (F \otimes D) \circ (\tau \otimes 1) \circ \Delta`,
 
-with `τ` the letterwise Koszul twist of `Tᶜ(M)` of parameter `q`.  Such a map is determined by its
-letter component, whatever `F` and `F'` are.
-Coderivations along a pair of maps are stable under composition with coalgebra morphisms on
-either side.  Three instances drive the applications: if `F` and `F'` are coalgebra morphisms then
-`F - F'` is an untwisted coderivation along `F` and `F'`; if `F` has degree zero and `b_M`, `b_N`
-are graded coderivations then `b_N ∘ F` and `F ∘ b_M` are coderivations along `F` and `F`; and if
-`D` is an odd coderivation along `F` and `F'`, and both maps intertwine odd coderivations `b_M` and
-`b_N`, then `b_N ∘ D + D ∘ b_M` is an untwisted coderivation along `F` and `F'`.  More generally,
-if `D` has degree `p` and twist parameter `p`, and `b_M`, `b_N` have degree and twist parameter
-one, then the graded commutator `b_N ∘ D - (-1)^p D ∘ b_M` is a coderivation along `F` and `F'`
-with twist parameter `p + 1`; this is the differential of the complex of coderivations along `F`
-and `F'`.
+with $`\tau` the letterwise Koszul twist of $`T^c(M)` of parameter $`q`. Such a map is determined by
+its letter component, whatever $`F` and $`F'` are. Coderivations along a pair of maps are stable
+under composition with coalgebra morphisms on either side. Three instances drive the applications:
+if $`F` and $`F'` are coalgebra morphisms then $`F - F'` is an untwisted coderivation along $`F` and
+$`F'`; if $`F` has degree zero and $`b_M`, $`b_N` are graded coderivations then $`b_N \circ F` and
+$`F \circ b_M` are coderivations along $`F` and $`F`; and if $`D` is an odd coderivation along $`F`
+and $`F'`, and both maps intertwine odd coderivations $`b_M` and $`b_N`, then
+$`b_N \circ D + D \circ b_M` is an untwisted coderivation along $`F` and $`F'`. More generally, if
+$`D` has degree $`p` and twist parameter $`p`, and $`b_M`, $`b_N` have degree and twist parameter
+one, then the graded commutator $`b_N \circ D - (-1)^p D \circ b_M` is a coderivation along $`F` and
+$`F'` with twist parameter $`p + 1`; this is the differential of the complex of coderivations along
+$`F` and $`F'`.
 
-Hence a degree-zero coalgebra morphism `F` intertwines two `q`-twisted graded coderivations
-`b_M` of `Tᶜ(M)` and `b_N` of `Tᶜ(N)` as soon as it does so after projection onto single letters:
-`b_N ∘ F = F ∘ b_M` if and only if `π ∘ b_N ∘ F = π ∘ F ∘ b_M`, where `π : Tᶜ(N) ⟶ N` is the
-letter projection.  Applied to bar constructions, this is the statement that an `A∞` morphism is
-determined by, and may be constructed from, Taylor components satisfying the suspended component
-equation.  In the same way, the homotopy equation `F - F' = b_N ∘ D + D ∘ b_M` for an odd
-coderivation `D` along coalgebra morphisms holds as soon as it holds on letter components; this
-is the component equation of a homotopy between `A∞` morphisms.
+Hence a degree-zero coalgebra morphism $`F` intertwines two $`q`-twisted graded coderivations $`b_M`
+of $`T^c(M)` and $`b_N` of $`T^c(N)` as soon as it does so after projection onto single letters:
+$`b_N \circ F = F \circ b_M` if and only if $`\pi \circ b_N \circ F = \pi \circ F \circ b_M`, where
+$`\pi : T^c(N) \longrightarrow N` is the letter projection. Applied to bar constructions, this is
+the statement that an $`A_\infty` morphism is determined by, and may be constructed from, Taylor
+components satisfying the suspended component equation. In the same way, the homotopy equation
+$`F - F' = b_N \circ D + D \circ b_M` for an odd coderivation $`D` along coalgebra morphisms holds
+as soon as it holds on letter components; this is the component equation of a homotopy between
+$`A_\infty` morphisms.
 
 ## Main definitions
 
-* `TauCeti.ReducedTensorWords.IsGradedCoderivationAlong`: the co-Leibniz rule of a coderivation
-  along a pair of maps.
+* {forward}`TauCeti.ReducedTensorWords.IsGradedCoderivationAlong`: the co-Leibniz rule of a
+  coderivation along a pair of maps.
 
 ## Main results
 
-* `TauCeti.ReducedTensorWords.isHomogeneous_iff_isHomogeneous_letter_comp`: for gradings
-  preserved by `Δ`, a coalgebra map into `Tᶜ(N)` has degree zero exactly when its projection to
-  letters has.
-* `TauCeti.ReducedTensorWords.comp_eq_comp_iff_letter_comp_eq`: a coalgebra map into `Tᶜ(N)`
-  intertwines a twisted coderivation of `C` with a graded coderivation of `Tᶜ(N)` exactly when it
-  does so after projecting onto letters.
-* `TauCeti.ReducedTensorWords.isHomogeneous_coalgHom`: the Taylor expansion of degree-zero
+* {forward}`TauCeti.ReducedTensorWords.isHomogeneous_iff_isHomogeneous_letter_comp`: for gradings
+  preserved by $`\Delta`, a coalgebra map into $`T^c(N)` has degree zero exactly when its projection
+  to letters has.
+* {forward}`TauCeti.ReducedTensorWords.comp_eq_comp_iff_letter_comp_eq`: a coalgebra map into
+  $`T^c(N)` intertwines a twisted coderivation of $`C` with a graded coderivation of $`T^c(N)`
+  exactly when it does so after projecting onto letters.
+* {forward}`TauCeti.ReducedTensorWords.isHomogeneous_coalgHom`: the Taylor expansion of degree-zero
   components has degree zero.
-* `TauCeti.ReducedTensorWords.IsGradedCoderivationAlong.eq_of_letter_comp_eq`: a coderivation
-  along a pair of maps is determined by its letter component.
-* `TauCeti.ReducedTensorWords.IsCoalgHom.isGradedCoderivationAlong_sub`: the difference of two
-  coalgebra morphisms is a coderivation along them.
-* `TauCeti.ReducedTensorWords.IsGradedCoderivationAlong.comp_sub_negOnePow_smul_comp`: the graded
-  commutator of a coderivation along a pair of maps with coderivations intertwined by them.
-* `TauCeti.ReducedTensorWords.IsGradedCoderivationAlong.comp_add_comp`: its special case for an
-  odd coderivation along a pair of maps and odd coderivations intertwined by them.
-* `TauCeti.ReducedTensorWords.IsCoalgHom.comp_eq_comp_iff_letter_comp_eq`: a degree-zero coalgebra
-  morphism intertwines two graded coderivations exactly when it does so on letter components.
-* `TauCeti.ReducedTensorWords.IsGradedCoderivationAlong.sub_eq_comp_add_comp_iff`: the homotopy
-  equation holds exactly when it holds on letter components.
-* `TauCeti.ReducedTensorWords.IsCoalgHom.isHomogeneous_linearEquiv_symm`: the inverse of a
+* {forward}`TauCeti.ReducedTensorWords.IsGradedCoderivationAlong.eq_of_letter_comp_eq`: a
+  coderivation along a pair of maps is determined by its letter component.
+* {forward}`TauCeti.ReducedTensorWords.IsCoalgHom.isGradedCoderivationAlong_sub`: the difference of
+  two coalgebra morphisms is a coderivation along them.
+* {forward}`TauCeti.ReducedTensorWords.IsGradedCoderivationAlong.comp_sub_negOnePow_smul_comp`: the
+  graded commutator of a coderivation along a pair of maps with coderivations intertwined by them.
+* {forward}`TauCeti.ReducedTensorWords.IsGradedCoderivationAlong.comp_add_comp`: its special case
+  for an odd coderivation along a pair of maps and odd coderivations intertwined by them.
+* {forward}`TauCeti.ReducedTensorWords.IsCoalgHom.comp_eq_comp_iff_letter_comp_eq`: a degree-zero
+  coalgebra morphism intertwines two graded coderivations exactly when it does so on letter
+  components.
+* {forward}`TauCeti.ReducedTensorWords.IsGradedCoderivationAlong.sub_eq_comp_add_comp_iff`: the
+  homotopy equation holds exactly when it holds on letter components.
+* {forward}`TauCeti.ReducedTensorWords.IsCoalgHom.isHomogeneous_linearEquiv_symm`: the inverse of a
   degree-zero coalgebra automorphism is homogeneous of degree zero.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.4 and 3.6.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.4 and 3.6.
 -/
 
 public section
@@ -107,15 +114,16 @@ namespace ReducedTensorWords
 variable {R : Type uR} {M : Type uM} {N : Type uN} [CommRing R] [AddCommMonoid M] [Module R M]
   [AddCommMonoid N] [Module R N] {G : InternalGrading R M ℤ} {H : InternalGrading R N ℤ}
 
-/-! ### Coalgebra maps into `Tᶜ(N)` from an arbitrary coalgebra -/
+/-! ### Coalgebra maps into $`T^c(N)` from an arbitrary coalgebra -/
 
 section General
 
 variable {C : Type uC} [AddCommMonoid C] [Module R C] {Δ : C →ₗ[R] C ⊗[R] C}
 
-/-- **A coalgebra map into `Tᶜ(N)` is homogeneous of degree zero exactly when its projection to
-letters is.** Here `C` carries a grading for which its coproduct `Δ` has degree zero, and `Tᶜ(N)`
-carries the total degree of the letters. Neither coassociativity nor conilpotence is needed. -/
+/-- *A coalgebra map into $`T^c(N)` is homogeneous of degree zero exactly when its projection to
+letters is.* Here {lean}`C` carries a grading for which its coproduct {lean}`Δ` has degree zero, and
+$`T^c(N)` carries the total degree of the letters. Neither coassociativity nor conilpotence is
+needed. -/
 theorem isHomogeneous_iff_isHomogeneous_letter_comp {G : InternalGrading R C ℤ}
     (hΔ : LinearMap.IsHomogeneous Δ G.piece (G.tensorProduct G).piece 0)
     {F : C →ₗ[R] ReducedTensorWords R N}
@@ -163,14 +171,16 @@ theorem isHomogeneous_iff_isHomogeneous_letter_comp {G : InternalGrading R C ℤ
   exact LinearMap.isHomogeneous_def.2 fun p c hc ↦
     mem_of_forall_of_component_mem R N fun n ↦ by simpa only [add_zero] using key n p c hc
 
-/-- **A coalgebra map into `Tᶜ(N)` intertwines differentials as soon as it does so on letters.**
-Let `τ` be an endomorphism of a coalgebra `(C, Δ)`, typically a Koszul twist, which `F` carries to
-the letterwise Koszul twist of parameter `q` of `Tᶜ(N)`, and let `d` be a coderivation of `C`
-twisted by `τ`, so that `Δ ∘ d = (d ⊗ 1 + τ ⊗ d) ∘ Δ`. For a `q`-twisted graded coderivation `b`
-of `Tᶜ(N)`, a coalgebra map `F : C ⟶ Tᶜ(N)` then satisfies `b ∘ F = F ∘ d` if and only if
-`π ∘ b ∘ F = π ∘ F ∘ d` for the letter projection `π`: both sides are coderivations along `F`
-and `F` in the same sense. For `C = Tᶜ(M)` this is
-`TauCeti.ReducedTensorWords.IsCoalgHom.comp_eq_comp_iff_letter_comp_eq`. -/
+/-- *A coalgebra map into $`T^c(N)` intertwines differentials as soon as it does so on letters.* Let
+{lean}`τ` be an endomorphism of a coalgebra $`(C, \Delta)`, typically a Koszul twist, which
+{lean}`F` carries to the letterwise Koszul twist of parameter {lean}`q` of $`T^c(N)`, and let
+{lean}`d` be a coderivation of {lean}`C` twisted by {lean}`τ`, so that
+$`\Delta \circ d = (d \otimes 1 + \tau \otimes d) \circ \Delta`. For a {lean}`q`-twisted graded
+coderivation {lean}`b` of $`T^c(N)`, a coalgebra map $`F : C \longrightarrow T^c(N)` then satisfies
+$`b \circ F = F \circ d` if and only if $`\pi \circ b \circ F = \pi \circ F \circ d` for the letter
+projection $`\pi`: both sides are coderivations along {lean}`F` and {lean}`F` in the same sense. For
+$`C = T^c(M)` this is
+{forward}`TauCeti.ReducedTensorWords.IsCoalgHom.comp_eq_comp_iff_letter_comp_eq`. -/
 theorem comp_eq_comp_iff_letter_comp_eq {F : C →ₗ[R] ReducedTensorWords R N}
     (hF : deconcatenation R N ∘ₗ F = TensorProduct.map F F ∘ₗ Δ) {q : ℤ} {τ d : C →ₗ[R] C}
     (hτ : ReducedTensorWords.map (R := R) (H.koszulTwist q) ∘ₗ F = F ∘ₗ τ)
@@ -204,7 +214,7 @@ theorem comp_eq_comp_iff_letter_comp_eq {F : C →ₗ[R] ReducedTensorWords R N}
 end General
 
 /-- The Taylor expansion of components of degree zero has degree zero: every word
-`f(B₁) ⋯ f(B_k)` it produces from a homogeneous word has the total degree of that word. -/
+$`f(B_1) \cdots f(B_k)` it produces from a homogeneous word has the total degree of that word. -/
 theorem isHomogeneous_coalgHom {f : ReducedTensorWords R M →ₗ[R] N}
     (hf : LinearMap.IsHomogeneous f (gradedPiece G) H.piece 0) :
     LinearMap.IsHomogeneous (coalgHom R f) (gradedPiece G) (gradedPiece H) 0 := by
@@ -253,19 +263,21 @@ theorem isHomogeneous_coalgHom {f : ReducedTensorWords R M →ₗ[R] N}
 
 /-! ### Coderivations along coalgebra morphisms -/
 
-/-- A *graded coderivation along* `F` and `F'` with twist parameter `q`, also called an
-`(F, F')`-coderivation: a linear map `D : Tᶜ(M) ⟶ Tᶜ(N)` satisfying the co-Leibniz rule
+/-- A _graded coderivation along_ {lean}`F` and {lean}`F'` with twist parameter {lean}`q`, also
+called an $`(F, F')`-coderivation: a linear map $`D : T^c(M) \longrightarrow T^c(N)` satisfying the
+co-Leibniz rule
 
-`Δ ∘ D = (D ⊗ F') ∘ Δ + (F ⊗ D) ∘ (τ ⊗ 1) ∘ Δ`,
+$`\Delta \circ D = (D \otimes F') \circ \Delta + (F \otimes D) \circ (\tau \otimes 1) \circ \Delta`,
 
-in which `τ = ReducedTensorWords.map (InternalGrading.koszulTwist G q)` is the letterwise Koszul
-twist of the source and acts on the left half of every cut.  On a word `z` of homogeneous letters,
-summing over the cuts `w₁ ⊗ w₂` of `z`,
+in which $`\tau` is the letterwise Koszul twist
+{lean}`ReducedTensorWords.map (R := R) (InternalGrading.koszulTwist G q)` of the source and acts
+on the left half of every cut.  On a word $`z` of homogeneous letters,
+summing over the cuts $`w_1 \otimes w_2` of $`z`,
 
-`Δ (D z) = ∑ (D w₁ ⊗ F' w₂ + (-1)^(q * |w₁|) • (F w₁ ⊗ D w₂))`.
+$`\Delta(D(z)) = \sum \left(D(w_1) \otimes F'(w_2) + (-1)^{q |w_1|} \cdot (F(w_1) \otimes D(w_2))\right)`.
 
-For `F = F' = id` this is `IsGradedCoderivation G q`.  Homogeneity of `D` is not part of the
-condition. -/
+For $`F = F' = \operatorname{id}` this is {lean}`IsGradedCoderivation G q`. Homogeneity of {lean}`D`
+is not part of the condition. -/
 def IsGradedCoderivationAlong (G : InternalGrading R M ℤ) (q : ℤ)
     (F F' D : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R N) : Prop :=
   deconcatenation R N ∘ₗ D =
@@ -274,7 +286,7 @@ def IsGradedCoderivationAlong (G : InternalGrading R M ℤ) (q : ℤ)
         LinearMap.rTensor (ReducedTensorWords R M)
           (ReducedTensorWords.map (R := R) (G.koszulTwist q)) ∘ₗ deconcatenation R M
 
-/-- The co-Leibniz identity of a coderivation along a pair of maps, as a reusable `Iff`: this
+/-- The co-Leibniz identity of a coderivation along a pair of maps, as a reusable {name}`Iff`: this
 exposes the body of the predicate to consumers in other modules. -/
 theorem isGradedCoderivationAlong_iff {q : ℤ}
     {F F' D : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R N} :
@@ -306,8 +318,8 @@ theorem isGradedCoderivationAlong_id_id_iff {q : ℤ}
 
 /-- A coderivation along a pair of maps is determined by its letter component: two
 coderivations along the same pair of maps whose letter components agree are equal.  This holds
-for arbitrary `F` and `F'`; it is the case `C = Tᶜ(M)` of
-`TauCeti.ReducedTensorWords.eq_of_letter_comp_eq`. -/
+for arbitrary {lean}`F` and {lean}`F'`; it is the case $`C = T^c(M)` of
+{name}`TauCeti.ReducedTensorWords.eq_of_letter_comp_eq`. -/
 theorem IsGradedCoderivationAlong.eq_of_letter_comp_eq {q : ℤ}
     {F F' D₁ D₂ : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R N}
     (h₁ : IsGradedCoderivationAlong G q F F' D₁) (h₂ : IsGradedCoderivationAlong G q F F' D₂)
@@ -349,8 +361,8 @@ theorem IsGradedCoderivationAlong.smul {q : ℤ}
   rw [TensorProduct.map_smul_left, TensorProduct.map_smul_right, LinearMap.comp_smul, hD,
     LinearMap.smul_comp, LinearMap.smul_comp, smul_add]
 
-/-- Following a coderivation along `F` and `F'` by a coalgebra morphism `K` gives a coderivation
-along `K ∘ F` and `K ∘ F'`. -/
+/-- Following a coderivation along {lean}`F` and {lean}`F'` by a coalgebra morphism {lean}`K` gives
+a coderivation along $`K \circ F` and $`K \circ F'`. -/
 theorem IsCoalgHom.comp_isGradedCoderivationAlong {P : Type uP} [AddCommMonoid P] [Module R P]
     {K : ReducedTensorWords R N →ₗ[R] ReducedTensorWords R P} (hK : IsCoalgHom R K) {q : ℤ}
     {F F' D : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R N}
@@ -363,9 +375,9 @@ theorem IsCoalgHom.comp_isGradedCoderivationAlong {P : Type uP} [AddCommMonoid P
     (TensorProduct.map K K), ← TensorProduct.map_comp, ← LinearMap.comp_apply
     (TensorProduct.map K K), ← TensorProduct.map_comp]
 
-/-- Precomposing a coderivation along `F` and `F'` with a degree-zero coalgebra morphism `K`
-gives a coderivation along `F ∘ K` and `F' ∘ K`: the morphism commutes with the letterwise Koszul
-twists. -/
+/-- Precomposing a coderivation along {lean}`F` and {lean}`F'` with a degree-zero coalgebra morphism
+{lean}`K` gives a coderivation along $`F \circ K` and $`F' \circ K`: the morphism commutes with the
+letterwise Koszul twists. -/
 theorem IsGradedCoderivationAlong.comp_isCoalgHom {L : Type uL} [AddCommMonoid L] [Module R L]
     {E : InternalGrading R L ℤ} {q : ℤ}
     {F F' D : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R N}
@@ -389,8 +401,8 @@ theorem IsGradedCoderivationAlong.comp_isCoalgHom {L : Type uL} [AddCommMonoid L
       simp only [map_add] at hu hv ⊢
       rw [add_add_add_comm, hu, hv, add_add_add_comm]
 
-/-- A coalgebra morphism `F` followed by a graded coderivation of the target is a coderivation
-along `F` and `F`, provided `F` has degree zero. -/
+/-- A coalgebra morphism {lean}`F` followed by a graded coderivation of the target is a coderivation
+along {lean}`F` and {lean}`F`, provided {lean}`F` has degree zero. -/
 theorem IsGradedCoderivation.comp_isCoalgHom {q : ℤ}
     {b : ReducedTensorWords R N →ₗ[R] ReducedTensorWords R N} (hb : IsGradedCoderivation H q b)
     {F : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R N} (hF : IsCoalgHom R F)
@@ -399,8 +411,8 @@ theorem IsGradedCoderivation.comp_isCoalgHom {q : ℤ}
   simpa only [LinearMap.id_comp] using
     ((isGradedCoderivationAlong_id_id_iff (G := H)).2 hb).comp_isCoalgHom hF hF₀
 
-/-- A graded coderivation of the source followed by a coalgebra morphism `F` is a coderivation
-along `F` and `F`. -/
+/-- A graded coderivation of the source followed by a coalgebra morphism {lean}`F` is a coderivation
+along {lean}`F` and {lean}`F`. -/
 theorem IsCoalgHom.comp_isGradedCoderivation {q : ℤ}
     {F : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R N} (hF : IsCoalgHom R F)
     {b : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M} (hb : IsGradedCoderivation G q b) :
@@ -410,10 +422,10 @@ theorem IsCoalgHom.comp_isGradedCoderivation {q : ℤ}
 
 /-! ### Intertwining graded coderivations -/
 
-/-- A degree-zero coalgebra morphism intertwines a `q`-twisted graded coderivation of `Tᶜ(M)`
-with one of `Tᶜ(N)` if and only if it does so after projection onto single letters.  This is the
-case `C = Tᶜ(M)` of `TauCeti.ReducedTensorWords.comp_eq_comp_iff_letter_comp_eq`: a degree-zero
-map carries the letterwise Koszul twist of `Tᶜ(M)` to that of `Tᶜ(N)`. -/
+/-- A degree-zero coalgebra morphism intertwines a {lean}`q`-twisted graded coderivation of
+$`T^c(M)` with one of $`T^c(N)` if and only if it does so after projection onto single letters. This
+is the case $`C = T^c(M)` of {name}`TauCeti.ReducedTensorWords.comp_eq_comp_iff_letter_comp_eq`: a
+degree-zero map carries the letterwise Koszul twist of $`T^c(M)` to that of $`T^c(N)`. -/
 theorem IsCoalgHom.comp_eq_comp_iff_letter_comp_eq
     {F : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R N} (hF : IsCoalgHom R F)
     (hF₀ : LinearMap.IsHomogeneous F (gradedPiece G) (gradedPiece H) 0) {q : ℤ}
@@ -428,8 +440,8 @@ theorem IsCoalgHom.comp_eq_comp_iff_letter_comp_eq
   · rw [← LinearMap.lTensor_comp_rTensor, LinearMap.add_comp]
     exact isGradedCoderivation_iff.1 hbM
 
-/-- A degree-zero coalgebra morphism intertwines a `q`-twisted graded coderivation of `Tᶜ(M)`
-with one of `Tᶜ(N)` as soon as it does so after projection onto single letters. -/
+/-- A degree-zero coalgebra morphism intertwines a {lean}`q`-twisted graded coderivation of
+$`T^c(M)` with one of $`T^c(N)` as soon as it does so after projection onto single letters. -/
 theorem IsCoalgHom.comp_eq_comp_of_letter_comp_eq
     {F : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R N} (hF : IsCoalgHom R F)
     (hF₀ : LinearMap.IsHomogeneous F (gradedPiece G) (gradedPiece H) 0) {q : ℤ}
@@ -446,8 +458,9 @@ section Difference
 variable {R : Type uR} {M : Type uM} {N : Type uN} [CommRing R] [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N] {G : InternalGrading R M ℤ} {H : InternalGrading R N ℤ}
 
-/-- The difference of two coalgebra morphisms `F` and `F'` is an untwisted coderivation along `F`
-and `F'`: `Δ (F - F') = ((F - F') ⊗ F' + F ⊗ (F - F')) Δ`. -/
+/-- The difference of two coalgebra morphisms {lean}`F` and {lean}`F'` is an untwisted coderivation
+along {lean}`F` and {lean}`F'`:
+$`\Delta (F - F') = ((F - F') \otimes F' + F \otimes (F - F')) \Delta`. -/
 theorem IsCoalgHom.isGradedCoderivationAlong_sub
     {F F' : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R N} (hF : IsCoalgHom R F)
     (hF' : IsCoalgHom R F') : IsGradedCoderivationAlong G 0 F F' (F - F') := by
@@ -465,14 +478,15 @@ theorem IsCoalgHom.isGradedCoderivationAlong_sub
       simp only [map_add] at hu hv ⊢
       convert congrArg₂ (· + ·) hu hv using 1 <;> abel
 
-/-- Let `D` be a coderivation along `F` and `F'` with twist parameter `t` and of degree `r`, where
-`F` has degree zero and both `F` and `F'` intertwine coderivations `b_M` of `Tᶜ(M)` and `b_N` of
-`Tᶜ(N)` with twist parameter `q`, with `b_M` of degree `s`.  If `(-1)^(t s) = (-1)^(q r)`, then the
-graded commutator `b_N ∘ D - (-1)^(q r) D ∘ b_M` is a coderivation along `F` and `F'` with twist
-parameter `t + q`.  On each cut, the cross terms cancel in pairs because `D` commutes with the
-twist of parameter `q`, and `b_M` with that of parameter `t`, up to this common sign.  For
-transformations of degree `p` this is the differential of the complex of coderivations along `F`
-and `F'`. -/
+/-- Let {lean}`D` be a coderivation along {lean}`F` and {lean}`F'` with twist parameter {lean}`t`
+and of degree {lean}`r`, where {lean}`F` has degree zero and both {lean}`F` and {lean}`F'`
+intertwine coderivations $`b_M` of $`T^c(M)` and $`b_N` of $`T^c(N)` with twist parameter {lean}`q`,
+with $`b_M` of degree {lean}`s`. If $`(-1)^{t s} = (-1)^{q r}`, then the graded commutator
+$`b_N \circ D - (-1)^{q r} D \circ b_M` is a coderivation along {lean}`F` and {lean}`F'` with twist
+parameter $`t + q`. On each cut, the cross terms cancel in pairs because {lean}`D` commutes with the
+twist of parameter {lean}`q`, and $`b_M` with that of parameter {lean}`t`, up to this common sign.
+For transformations of degree $`p` this is the differential of the complex of coderivations along
+{lean}`F` and {lean}`F'`. -/
 theorem IsGradedCoderivationAlong.comp_sub_negOnePow_smul_comp {t q r s : ℤ}
     {F F' D : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R N}
     {bM : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M}
@@ -537,11 +551,11 @@ theorem IsGradedCoderivationAlong.comp_sub_negOnePow_smul_comp {t q r s : ℤ}
       simp only [map_add, smul_add] at hu hv ⊢
       convert congrArg₂ (· + ·) hu hv using 1 <;> abel
 
-/-- Let `D` be an odd coderivation along `F` and `F'`, where `F` has degree zero and both `F` and
-`F'` intertwine odd graded coderivations `b_M` of `Tᶜ(M)` and `b_N` of `Tᶜ(N)`.  Then
-`b_N ∘ D + D ∘ b_M` is an untwisted coderivation along `F` and `F'`.  This is the case of
-`IsGradedCoderivationAlong.comp_sub_negOnePow_smul_comp` where all twists agree and both signs
-are `-1`. -/
+/-- Let {lean}`D` be an odd coderivation along {lean}`F` and {lean}`F'`, where {lean}`F` has degree
+zero and both {lean}`F` and {lean}`F'` intertwine odd graded coderivations $`b_M` of $`T^c(M)` and
+$`b_N` of $`T^c(N)`. Then $`b_N \circ D + D \circ b_M` is an untwisted coderivation along {lean}`F`
+and {lean}`F'`. This is the case of {name}`IsGradedCoderivationAlong.comp_sub_negOnePow_smul_comp`
+where all twists agree and both signs are $`-1`. -/
 theorem IsGradedCoderivationAlong.comp_add_comp {q r s : ℤ}
     {F F' D : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R N}
     {bM : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M}
@@ -566,9 +580,10 @@ theorem IsGradedCoderivationAlong.comp_add_comp {q r s : ℤ}
       InternalGrading.koszulTwist_zero]
   rwa [isGradedCoderivationAlong_iff, hτ, ← isGradedCoderivationAlong_iff] at h
 
-/-- **The homotopy equation is determined by its letter component.**  Under the hypotheses of
-`IsGradedCoderivationAlong.comp_add_comp`, if `F'` is also a coalgebra morphism, then
-`F - F' = b_N ∘ D + D ∘ b_M` holds as soon as it holds after projection onto single letters. -/
+/-- *The homotopy equation is determined by its letter component.* Under the hypotheses of
+{name}`IsGradedCoderivationAlong.comp_add_comp`, if {lean}`F'` is also a coalgebra morphism, then
+$`F - F' = b_N \circ D + D \circ b_M` holds as soon as it holds after projection onto single
+letters. -/
 theorem IsGradedCoderivationAlong.sub_eq_comp_add_comp_iff {q r s : ℤ}
     {F F' D : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R N}
     {bM : ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M}

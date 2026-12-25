@@ -8,30 +8,37 @@ module
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Split.Basic
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Witt.Decomposition
 import TauCeti.Algebra.Ring.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Witt decomposition over the split quadratic algebra `F × F`
+# The Witt decomposition over the split quadratic algebra $`F \times F`
 
-Let `F` be a field and `E = F × F` with the involution `σ (a, b) = (b, a)`. A finite free
-`ε`-hermitian space `(V, h)` over `E` is isometric to `Eⁿ` with the form
-`h a b = ∑ σ (a i) * (ε, 1) * b i`
-(`TauCeti.SignedHermitianSpace.exists_linearEquiv_form_eq_sum_split`).
-Writing `a = (a₁, a₂)` with `a₁, a₂ ∈ Fⁿ`, this form is `(ε a₂ ⬝ b₁, a₁ ⬝ b₂)`: the two halves
-`Fⁿ × 0` and `0 × Fⁿ` are totally isotropic and put in duality by the dot product. This file
-proves the **Witt decomposition over `F × F`**: the Witt index of a space of rank `n` is
-`⌊n / 2⌋`, the space is `H^⌊n/2⌋ ⊥ A` for every space `A` of rank `n % 2`, and a space is
-anisotropic exactly when its rank is at most one. The anisotropic part is thus `0` or the line
-`⟨(ε, 1)⟩`, which for `ε = 1` is the standard line `⟨1⟩`.
+Let $`F` be a field and $`E = F \times F` with the involution $`\sigma (a, b) = (b, a)`. A finite
+free $`\varepsilon`-hermitian space $`(V, h)` over $`E` is isometric to $`E^n` with the form
+$`h(a, b) = \sum_i \sigma(a_i) \cdot (\varepsilon, 1) \cdot b_i`
+({name}`TauCeti.SignedHermitianSpace.exists_linearEquiv_form_eq_sum_split`). Writing
+$`a = (a_1, a_2)` with $`a_1, a_2 \in F^n`, this form is
+$`(\varepsilon a_2 \cdot b_1, a_1 \cdot b_2)`: the two halves $`F^n \times 0` and $`0 \times F^n`
+are totally isotropic and put in duality by the dot product. This file proves the *Witt
+decomposition over $`F \times F`*: the Witt index of a space of rank $`n` is
+$`\lfloor n / 2\rfloor`, the space is $`H^{\lfloor n/2\rfloor} \perp A` for every space $`A` of rank
+{forward_lean}`n % 2`, and a space is anisotropic exactly when its rank is at most one. The
+anisotropic part is thus $`0` or the line $`\langle(\varepsilon, 1)\rangle`, which for
+$`\varepsilon = 1` is the standard line $`\langle1\rangle`.
 
 ## Main statements
 
-* `TauCeti.SignedHermitianSpace.wittIndex_split`: the Witt index is `⌊n / 2⌋`.
-* `TauCeti.SignedHermitianSpace.equivalent_hyperbolic_prod_split`: the Witt decomposition.
-* `TauCeti.SignedHermitianSpace.anisotropic_split_iff`: anisotropic spaces have rank at most one.
+* {forward}`TauCeti.SignedHermitianSpace.wittIndex_split`: the Witt index is
+  $`\lfloor n / 2\rfloor`.
+* {forward}`TauCeti.SignedHermitianSpace.equivalent_hyperbolic_prod_split`: the Witt decomposition.
+* {forward}`TauCeti.SignedHermitianSpace.anisotropic_split_iff`: anisotropic spaces have rank at
+  most one.
 
 ## References
 
-* W. Scharlau, *Quadratic and Hermitian Forms*, Grundlehren der mathematischen Wissenschaften
+* W. Scharlau, _Quadratic and Hermitian Forms_, Grundlehren der mathematischen Wissenschaften
   270, Springer (1985), Chapter 7.
 -/
 
@@ -45,25 +52,25 @@ namespace SignedHermitianSpace
 
 variable {F : Type*} [Field F] {σ : F × F →+* F × F} {ε : ℤˣ}
 
-/-! ### The model space `(F × F)ⁿ` -/
+/-! ### The model space $`(F \times F)^n` -/
 
 section Model
 
 variable {n : ℕ}
 
-/-- The first components `a₁` of `a : (F × F)ⁿ`. -/
+/-- The first components $`a_1` of $`a : (F \times F)^n`. -/
 private def fst₁ : (Fin n → F × F) →ₗ[F] Fin n → F :=
   LinearMap.pi fun i ↦ LinearMap.fst F F F ∘ₗ LinearMap.proj i
 
-/-- The second components `a₂` of `a : (F × F)ⁿ`. -/
+/-- The second components $`a_2` of $`a : (F \times F)^n`. -/
 private def snd₁ : (Fin n → F × F) →ₗ[F] Fin n → F :=
   LinearMap.pi fun i ↦ LinearMap.snd F F F ∘ₗ LinearMap.proj i
 
-/-- The vector `(u, 0)` of `(F × F)ⁿ`. -/
+/-- The vector $`(u, 0)` of $`(F \times F)^n`. -/
 private def inl₁ : (Fin n → F) →ₗ[F] Fin n → F × F :=
   LinearMap.pi fun i ↦ LinearMap.inl F F F ∘ₗ LinearMap.proj i
 
-/-- The vector `(0, u)` of `(F × F)ⁿ`. -/
+/-- The vector $`(0, u)` of $`(F \times F)^n`. -/
 private def inr₁ : (Fin n → F) →ₗ[F] Fin n → F × F :=
   LinearMap.pi fun i ↦ LinearMap.inr F F F ∘ₗ LinearMap.proj i
 
@@ -78,7 +85,9 @@ private theorem smul_eq_inl₁ (a : Fin n → F × F) : ((1, 0) : F × F) • a 
 private theorem smul_eq_inr₁ (a : Fin n → F × F) : ((0, 1) : F × F) • a = inr₁ (snd₁ a) :=
   funext fun i ↦ Prod.ext (by simp [inr₁_apply]) (by simp [inr₁_apply, snd₁_apply])
 
-/-- The form of the model: `∑ σ (a i) * (ε, 1) * b i = (ε a₂ ⬝ b₁, a₁ ⬝ b₂)`. -/
+/-- The form of the model:
+$`\sum_i \sigma(a_i) \cdot (\varepsilon, 1) \cdot b_i = (\varepsilon a_2 \cdot b_1, a_1 \cdot b_2)`.
+-/
 private theorem sum_split_eq (hσ : ∀ x, σ x = x.swap) (a b : Fin n → F × F) :
     ∑ i, σ (a i) * (((ε : ℤ) : F), 1) * b i =
       (((ε : ℤ) : F) * (snd₁ a ⬝ᵥ fst₁ b), fst₁ a ⬝ᵥ snd₁ b) := by
@@ -93,12 +102,13 @@ end Model
 variable {V : Type*} [AddCommGroup V] [Module (F × F) V] [Module.Free (F × F) V]
   [Module.Finite (F × F) V] (H : SignedHermitianSpace (F × F) V σ ε)
 
-/-- The Gram-diagonal line `⟨(ε, 1)⟩` has `σ (ε, 1) = ε • (ε, 1)` for the swap `σ`. -/
+/-- The Gram-diagonal line $`\langle(\varepsilon, 1)\rangle` has
+$`\sigma (\varepsilon, 1) = \varepsilon \cdot (\varepsilon, 1)` for the swap {lean}`σ`. -/
 private theorem apply_split_unit (hσ : ∀ x, σ x = x.swap) :
     σ (((ε : ℤ) : F), 1) = ε • (((ε : ℤ) : F), (1 : F)) := by
   rcases Int.units_eq_one_or ε with rfl | rfl <;> ext <;> simp [hσ]
 
-/-- A space over `F × F` of rank at most one is anisotropic. -/
+/-- A space over $`F \times F` of rank at most one is anisotropic. -/
 private theorem anisotropic_of_finrank_le_one (hσ : ∀ x, σ x = x.swap)
     (h : finrank (F × F) V ≤ 1) : H.Anisotropic := by
   obtain ⟨T, hT⟩ := H.exists_linearEquiv_form_eq_sum_split hσ rfl
@@ -125,9 +135,10 @@ private theorem anisotropic_of_finrank_le_one (hσ : ∀ x, σ x = x.swap)
     rw [← map_smul, smul_eq_inr₁, hb]
     simp
 
-/-- **Witt decomposition over `F × F`.** Let `σ` be the involution `(a, b) ↦ (b, a)` of
-`F × F`. A finite free `ε`-hermitian space `V` of rank `n` over `F × F` is isometric to
-`H^⌊n/2⌋ ⊥ A` for every space `A` of rank `n % 2`. -/
+/-- *Witt decomposition over $`F \times F`.* Let {lean}`σ` be the involution
+$`(a, b) \mapsto (b, a)` of $`F \times F`. A finite free {lean}`ε`-hermitian space {lean}`V` of rank
+$`n` over $`F \times F` is isometric to $`H^{\lfloor n/2\rfloor} \perp A` for every space $`A` of
+rank {forward_lean}`n % 2`. -/
 theorem equivalent_hyperbolic_prod_split [RingHomInvPair σ σ] (hσ : ∀ x, σ x = x.swap)
     {V' : Type*} [AddCommGroup V'] [Module (F × F) V'] [Module.Free (F × F) V']
     [Module.Finite (F × F) V'] (H' : SignedHermitianSpace (F × F) V' σ ε)
@@ -135,8 +146,9 @@ theorem equivalent_hyperbolic_prod_split [RingHomInvPair σ σ] (hσ : ∀ x, σ
     Equivalent H ((hyperbolic (F × F) σ ε (Fin (finrank (F × F) V / 2))).prod H') :=
   H.equivalent_of_finrank_eq_split hσ _ (by simp [finrank_prod, h]; lia)
 
-/-- **The Witt index over `F × F`.** Let `σ` be the involution `(a, b) ↦ (b, a)` of `F × F`. A
-finite free `ε`-hermitian space of rank `n` over `F × F` has Witt index `⌊n / 2⌋`. -/
+/-- *The Witt index over $`F \times F`.* Let {lean}`σ` be the involution $`(a, b) \mapsto (b, a)` of
+$`F \times F`. A finite free {lean}`ε`-hermitian space of rank $`n` over $`F \times F` has Witt
+index $`\lfloor n / 2\rfloor`. -/
 theorem wittIndex_split (hσ : ∀ x, σ x = x.swap) :
     H.wittIndex = finrank (F × F) V / 2 := by
   have := RingHomInvPair.of_forall_eq_swap hσ
@@ -149,9 +161,9 @@ theorem wittIndex_split (hσ : ∀ x, σ x = x.swap) :
   simpa using card_le_wittIndex_hyperbolic_prod (K := F × F) (σ := σ) (ε := ε)
     (Fin (finrank (F × F) V / 2)) A
 
-/-- **Anisotropic spaces over `F × F`.** Let `σ` be the involution `(a, b) ↦ (b, a)` of
-`F × F`. A finite free `ε`-hermitian space over `F × F` is anisotropic exactly when its rank is at
-most one. -/
+/-- *Anisotropic spaces over $`F \times F`.* Let {lean}`σ` be the involution
+$`(a, b) \mapsto (b, a)` of $`F \times F`. A finite free {lean}`ε`-hermitian space over
+$`F \times F` is anisotropic exactly when its rank is at most one. -/
 theorem anisotropic_split_iff (hσ : ∀ x, σ x = x.swap) :
     H.Anisotropic ↔ finrank (F × F) V ≤ 1 := by
   have := RingHomInvPair.of_forall_eq_swap hσ

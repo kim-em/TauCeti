@@ -8,21 +8,23 @@ module
 public import Mathlib.Algebra.Algebra.RestrictScalars
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Actions
 
+set_option doc.verso true
+
 /-!
 # Changing the ground ring of a balanced tensor product
 
-For an `S`-algebra `A` and a map of commutative ground rings `R → S`, compatible actions on
-the factors give two balanced tensor products over `A`. The one formed using `R` is canonically
-the restriction of scalars of the one formed using `S`. In particular the underlying abelian group
-can be computed with ground ring `ℤ`.
+For an $`S`-algebra $`A` and a map of commutative ground rings $`R \to S`, compatible actions on
+the factors give two balanced tensor products over $`A`. The one formed using $`R` is canonically
+the restriction of scalars of the one formed using $`S`. In particular the underlying abelian group
+can be computed with ground ring $`\mathbb{Z}`.
 
-The balancing identity for the image of `s : S` in `A` identifies the two induced `S`-actions on
-pure tensors. This makes the pure tensor map over `R` bilinear over `S` once its target takes the
+The balancing identity for the image of $`s : S` in $`A` identifies the two induced $`S`-actions on
+pure tensors. This makes the pure tensor map over $`R` bilinear over $`S` once its target takes the
 outer action from the first factor.
 
 ## References
 
-* S. Mac Lane, *Categories for the Working Mathematician*, 2nd ed., §IX.6, p. 226,
+* S. Mac Lane, _Categories for the Working Mathematician_, 2nd ed., §IX.6, p. 226,
   for the description of the tensor product over an arbitrary ring by additive balancing.
 -/
 
@@ -73,8 +75,9 @@ private def changeBaseInverse :
   -- The restricted module is the same additive group with the same `R`-action.
   exact (g.restrictScalars R).comp (LinearEquiv.refl R (BalancedTensorProduct S A M N)).toLinearMap
 
-/-- Changing the ground ring along `R → S` identifies the two balanced tensor products over `A`
-by an `R`-linear equivalence. It sends a pure tensor to the pure tensor of the same factors. -/
+/-- Changing the ground ring along $`R \to S` identifies the two balanced tensor products over
+{lean}`A` by an {lean}`R`-linear equivalence. It sends a pure tensor to the pure tensor of the same
+factors. -/
 def changeBaseLinearEquiv : BalancedTensorProduct R A M N ≃ₗ[R]
     RestrictScalars R S (BalancedTensorProduct S A M N) := by
   letI := leftModule (k := R) (A := A) (M := M) (N := N) S
@@ -127,7 +130,7 @@ variable {M' N' : Type*}
   [IsScalarTower R S N'] [IsScalarTower S A N']
 
 /-- The ground-ring comparison commutes with tensoring equivariant maps as an equality of
-`R`-linear maps. On the `S`-side the tensor map is restricted to `R`. -/
+{lean}`R`-linear maps. On the {lean}`S`-side the tensor map is restricted to {lean}`R`. -/
 theorem changeBaseLinearEquiv_map (f : M →ₗ[S] M') (g : N →ₗ[S] N')
     (hf : ∀ (a : A) m, f (op a • m) = op a • f m)
     (hg : ∀ (a : A) n, g (a • n) = a • g n) :

@@ -7,20 +7,25 @@ module
 
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Order.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered pairs as pairs above the diagonal, pairs below it and the diagonal
 
-For a linear order `α`, every pair `(a, b)` in `α × α` lies either above the diagonal (`a < b`),
-below it (`b < a`), or on it (`a = b`). Naming a pair below the diagonal by its transpose, which
-lies above it, gives the equivalence `Equiv.prodEquivStrictUpperSum α` of `α × α` with two copies of
-the pairs above the diagonal and a copy of `α`. For `α = Fin n` the pairs above the diagonal are
-`TauCeti.FinStrictUpper n`, the strict upper positions of a square matrix.
+For a linear order $`\alpha`, every pair $`(a, b)` in $`\alpha \times \alpha` lies either above the
+diagonal ($`a < b`), below it ($`b < a`), or on it ($`a = b`). Naming a pair below the diagonal by
+its transpose, which lies above it, gives the equivalence
+{forward}`Equiv.prodEquivStrictUpperSum` of $`\alpha \times \alpha` with two copies of the pairs
+above the diagonal and a copy of $`\alpha`. For {forward_lean}`α = Fin n` the pairs above the
+diagonal are {forward}`TauCeti.FinStrictUpper` of $`n`, the strict upper positions of a square
+matrix.
 
 ## Main definitions
 
-* `Equiv.prodEquivStrictUpperSum α`: `α × α` as the pairs `ab` with `ab.1 < ab.2`, the transposes
-  of such pairs, and the diagonal.
+* {forward}`Equiv.prodEquivStrictUpperSum`: $`\alpha \times \alpha` as the pairs $`ab` with
+  $`a < b` for $`ab = (a, b)`, the transposes of such pairs, and the diagonal.
 -/
 
 public section
@@ -29,8 +34,8 @@ namespace Equiv
 
 variable (α : Type*) [LinearOrder α]
 
-/-- The pairs `(a, b)` of a linear order `α` as the pairs above the diagonal, the pairs below it
-(each given by its transpose, which lies above the diagonal) and the diagonal. -/
+/-- The pairs $`(a, b)` of a linear order {lean}`α` as the pairs above the diagonal, the pairs below
+it (each given by its transpose, which lies above the diagonal) and the diagonal. -/
 def prodEquivStrictUpperSum :
     α × α ≃ ({ab : α × α // ab.1 < ab.2} ⊕ {ab : α × α // ab.1 < ab.2}) ⊕ α where
   toFun ab :=
@@ -63,7 +68,7 @@ theorem prodEquivStrictUpperSum_apply_of_gt {a b : α} (h : b < a) :
     prodEquivStrictUpperSum α (a, b) = .inl (.inr ⟨(b, a), h⟩) := by
   simp [prodEquivStrictUpperSum, h, h.not_gt]
 
-/-- A pair `(a, a)` on the diagonal is sent to `a`. -/
+/-- A pair $`(a, a)` on the diagonal is sent to {lean}`a`. -/
 @[simp]
 theorem prodEquivStrictUpperSum_apply_self (a : α) :
     prodEquivStrictUpperSum α (a, a) = .inr a := by

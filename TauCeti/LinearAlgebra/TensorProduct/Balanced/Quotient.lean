@@ -8,14 +8,16 @@ module
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Extension
 public import Mathlib.RingTheory.Ideal.Maps
 
+set_option doc.verso true
+
 /-!
 # Inducing a quotient of the regular module
 
-For a homomorphism `f : R →+* S` of arbitrary rings and a left ideal `N` of `R`,
-extending the regular quotient `R ⧸ N` gives `S ⧸ S f(N)`. Here `S f(N)` denotes the
-left span of the image of `N`, without requiring it to be a two-sided ideal.
-The equivalence sends `s ⊗ [r]` to `[s * f r]`, and its inverse sends `[s]` to `s ⊗ [1]`.
-This describes induced modules presented by relations without a flatness assumption.
+For a homomorphism $`f` from $`R` to $`S` of arbitrary rings and a left ideal $`N` of $`R`,
+extending the regular quotient $`R / N` gives $`S / S f(N)`. Here $`S f(N)` denotes the left span of
+the image of $`N`, without requiring it to be a two-sided ideal. The equivalence sends
+$`s \otimes [r]` to $`[s \cdot f(r)]`, and its inverse sends $`[s]` to $`s \otimes [1]`. This
+describes induced modules presented by relations without a flatness assumption.
 -/
 
 public section
@@ -58,7 +60,7 @@ private theorem quotientBackward_mk (s : S) :
     one_apply_eq_self, smul_tmul, mul_one]
 
 /-- Inducing a quotient of the regular module identifies it with the quotient by the left
-span of the placed relations. No injectivity or flatness assumption on `f` is needed. -/
+span of the placed relations. No injectivity or flatness assumption on {lean}`f` is needed. -/
 def quotientEquiv : BalancedExtension f (R ⧸ N) ≃ₗ[S] S ⧸ Ideal.map f N :=
   LinearEquiv.ofLinearMap (quotientForward f N) (quotientBackward f N)
     (by

@@ -6,26 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Fin.VecNotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alternating universal and existential quantifiers
 
-For a relation `P` between `k`-tuples, `TauCeti.ForallExistsAlt k P` is the statement
-`∀ x₀ ∃ y₀ ∀ x₁ ∃ y₁ … ∀ x_{k-1} ∃ y_{k-1}, P x y` with `k` alternations of quantifiers. This is
-the prefix of a positive sentence in prenex form, where each existential witness may depend on
-the universal variables to its left and on no others.
+For a relation $`P` between $`k`-tuples, {forward_lean}`TauCeti.ForallExistsAlt k P` is the
+statement
+$`\forall x_0\, \exists y_0\, \forall x_1\, \exists y_1 \ldots \forall x_{k-1}\, \exists y_{k-1},\ P(x, y)`
+with $`k` alternations of quantifiers. This is the prefix of a positive sentence in prenex form,
+where each existential witness may depend on the universal variables to its left and on no others.
 
-That dependence is made explicit by Skolem functions: the alternation holds exactly when there is
-a function `f` from tuples `x` to tuples `y` with `P x (f x)` for all `x`, such that the `i`-th
-coordinate of `f x` depends only on the coordinates `x j` with `j ≤ i`.
+That dependence is made explicit by Skolem functions: the alternation holds exactly when there is a
+function $`f` from tuples $`x` to tuples $`y` with $`P(x, f(x))` for all $`x`, such that the $`i`-th
+coordinate of $`f(x)` depends only on the coordinates $`x(j)` with $`j \le i`.
 
 ## Main definitions
 
-* `TauCeti.ForallExistsAlt k P`: the alternation `∀ x₀ ∃ y₀ … ∀ x_{k-1} ∃ y_{k-1}, P x y`.
+* {forward_lean}`TauCeti.ForallExistsAlt k P`: the alternation
+  $`\forall x_0\, \exists y_0 \ldots \forall x_{k-1}\, \exists y_{k-1},\ P(x, y)`.
 
 ## Main results
 
-* `TauCeti.forallExistsAlt_iff_exists_skolem`: the alternation holds exactly when it has
+* {forward}`TauCeti.forallExistsAlt_iff_exists_skolem`: the alternation holds exactly when it has
   Skolem functions respecting the order of the quantifiers.
 -/
 
@@ -35,8 +40,9 @@ namespace TauCeti
 
 variable {α β : Type*} {k : ℕ}
 
-/-- The alternation of quantifiers `∀ x₀ ∃ y₀ ∀ x₁ ∃ y₁ … ∀ x_{k-1} ∃ y_{k-1}, P x y`, for a
-relation `P` between the tuple `x` of universally quantified values and the tuple `y` of
+/-- The alternation of quantifiers
+$`\forall x_0\, \exists y_0\, \forall x_1\, \exists y_1 \ldots \forall x_{k-1}\, \exists y_{k-1},\ P(x, y)`,
+for a relation $`P` between the tuple $`x` of universally quantified values and the tuple $`y` of
 existentially quantified ones. -/
 def ForallExistsAlt : (k : ℕ) → ((Fin k → α) → (Fin k → β) → Prop) → Prop
   | 0, P => P ![] ![]
@@ -54,7 +60,7 @@ theorem forallExistsAlt_succ {P : (Fin (k + 1) → α) → (Fin (k + 1) → β) 
       ∀ x, ∃ y, ForallExistsAlt k fun xs ys => P (Fin.cons x xs) (Fin.cons y ys) :=
   Iff.rfl
 
-/-- A single alternation is `∀ x ∃ y, P x y`. -/
+/-- A single alternation is $`\forall x\, \exists y,\ P(x, y)`. -/
 theorem forallExistsAlt_one {P : (Fin 1 → α) → (Fin 1 → β) → Prop} :
     ForallExistsAlt 1 P ↔ ∀ x, ∃ y, P ![x] ![y] :=
   Iff.rfl
@@ -76,9 +82,10 @@ theorem ForallExistsAlt.mono {P Q : (Fin k → α) → (Fin k → β) → Prop}
   | zero => exact hPQ _ _ h
   | succ k ih => exact fun x => (h x).imp fun y hy => ih hy fun xs ys => hPQ _ _
 
-/-- Skolem functions respecting the order of the quantifiers witness an alternation: if the
-`i`-th coordinate of `f x` depends only on the coordinates `x j` with `j ≤ i`, and `P x (f x)`
-holds for every `x`, then `∀ x₀ ∃ y₀ … ∀ x_{k-1} ∃ y_{k-1}, P x y`. -/
+/-- Skolem functions respecting the order of the quantifiers witness an alternation: if the $`i`-th
+coordinate of $`f(x)` depends only on the coordinates $`x(j)` with $`j \le i`, and $`P(x, f(x))`
+holds for every $`x`, then
+$`\forall x_0\, \exists y_0 \ldots \forall x_{k-1}\, \exists y_{k-1},\ P(x, y)`. -/
 theorem forallExistsAlt_of_skolem {P : (Fin k → α) → (Fin k → β) → Prop}
     (f : (Fin k → α) → Fin k → β)
     (hf : ∀ i x x', (∀ j ≤ i, x j = x' j) → f x i = f x' i) (hP : ∀ x, P x (f x)) :
@@ -99,9 +106,9 @@ theorem forallExistsAlt_of_skolem {P : (Fin k → α) → (Fin k → β) → Pro
       rw [← Fin.cons_self_tail (f (Fin.cons x xs))] at hx
       rwa [h0]
 
-/-- An alternation of quantifiers has Skolem functions respecting the order of the quantifiers:
-a function `f` with `P x (f x)` for every `x` such that the `i`-th coordinate of `f x` depends
-only on the coordinates `x j` with `j ≤ i`. -/
+/-- An alternation of quantifiers has Skolem functions respecting the order of the quantifiers: a
+function $`f` with $`P(x, f(x))` for every $`x` such that the $`i`-th coordinate of $`f(x)` depends
+only on the coordinates $`x(j)` with $`j \le i`. -/
 theorem ForallExistsAlt.exists_skolem {P : (Fin k → α) → (Fin k → β) → Prop}
     (h : ForallExistsAlt k P) :
     ∃ f : (Fin k → α) → Fin k → β,
@@ -122,9 +129,10 @@ theorem ForallExistsAlt.exists_skolem {P : (Fin k → α) → (Fin k → β) →
         exact hg (x 0) i _ _ fun j hj => hxx' j.succ (Fin.succ_le_succ_iff.mpr hj)
     · simpa using hgP (x 0) (Fin.tail x)
 
-/-- An alternation `∀ x₀ ∃ y₀ … ∀ x_{k-1} ∃ y_{k-1}, P x y` holds exactly when it has Skolem
-functions respecting the order of the quantifiers: a function `f` with `P x (f x)` for every `x`
-such that the `i`-th coordinate of `f x` depends only on the coordinates `x j` with `j ≤ i`. -/
+/-- An alternation $`\forall x_0\, \exists y_0 \ldots \forall x_{k-1}\, \exists y_{k-1},\ P(x, y)`
+holds exactly when it has Skolem functions respecting the order of the quantifiers: a function $`f`
+with $`P(x, f(x))` for every $`x` such that the $`i`-th coordinate of $`f(x)` depends only on the
+coordinates $`x(j)` with $`j \le i`. -/
 theorem forallExistsAlt_iff_exists_skolem {P : (Fin k → α) → (Fin k → β) → Prop} :
     ForallExistsAlt k P ↔
       ∃ f : (Fin k → α) → Fin k → β,

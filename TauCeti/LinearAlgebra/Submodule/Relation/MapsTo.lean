@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.Submodule.Relation.Image
 
+set_option doc.verso true
+
 /-!
 # Maps of linear relations
 
@@ -27,7 +29,7 @@ variable {R M N P M' N' P' : Type*} [Semiring R]
   [AddCommMonoid P] [Module R P] [AddCommMonoid M'] [Module R M']
   [AddCommMonoid N'] [Module R N'] [AddCommMonoid P'] [Module R P']
 
-/-- The linear maps on inputs and outputs take every pair in `C` to a pair in `D`. -/
+/-- The linear maps on inputs and outputs take every pair in {lean}`C` to a pair in {lean}`D`. -/
 def RelMapsTo (C : Submodule R (M × N)) (D : Submodule R (M' × N'))
     (f : M →ₗ[R] M') (g : N →ₗ[R] N') : Prop :=
   ∀ ⦃x y⦄, (x, y) ∈ C → (f x, g y) ∈ D

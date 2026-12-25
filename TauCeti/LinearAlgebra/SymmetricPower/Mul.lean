@@ -12,14 +12,16 @@ import Mathlib.LinearAlgebra.TensorProduct.Basis
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.LinearAlgebra.PiTensorProduct.SumSplit
 
+set_option doc.verso true
+
 /-!
 # Products of symmetric powers
 
 Transport the graded multiplication of the symmetric algebra along
-`SymmetricPower.equivHomogeneous` to Mathlib's permutation quotients. The product
-concatenates words and commutes with pairing tensor factors slot by slot.
-This lets one transpose multiplication against pairings with invariant tensors.
-The graded product uses `DirectSum.gMulLHom` as in `ModuleCat.symmetricPower.mul`,
+{name}`SymmetricPower.equivHomogeneous` to Mathlib's permutation quotients. The product concatenates
+words and commutes with pairing tensor factors slot by slot. This lets one transpose multiplication
+against pairings with invariant tensors. The graded product uses {name}`DirectSum.gMulLHom` as in
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.SymmetricPower.Mul")}`ModuleCat.symmetricPower.mul`,
 transported here to the quotient over a commutative semiring.
 -/
 

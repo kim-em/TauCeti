@@ -9,6 +9,8 @@ public import TauCeti.Combinatorics.SimpleGraph.VertexCover
 public import TauCeti.Logic.Propositional.ConflictGraph.Basic
 import TauCeti.Combinatorics.SimpleGraph.Clique.Basic
 
+set_option doc.verso true
+
 /-!
 # Cliques and vertex covers for clause occurrences
 

@@ -9,22 +9,27 @@ public import Mathlib.Logic.Function.Iterate
 public import Mathlib.Order.SetNotation
 public import TauCeti.Logic.Modal.Formula
 import Mathlib.Data.Set.Lattice.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geach schemas and the six classical normal modal systems
 
-Each of T, 4, B and 5 is a Geach schema. `ModalSystem.axioms_eq_geachSystemAxioms`
-expresses the extra axioms of each system as the union of the corresponding schemas.
-Thus results for arbitrary sets of Geach parameters specialize to the six systems.
+Each of T, 4, B and 5 is a Geach schema.
+{forward (full := TauCeti.Modal.ModalSystem.axioms_eq_geachSystemAxioms)}`ModalSystem.axioms_eq_geachSystemAxioms`
+expresses the extra axioms of each system as the union of the corresponding schemas. Thus results
+for arbitrary sets of Geach parameters specialize to the six systems.
 
-`ModalSystem.frameClass` gives the corresponding classes of Kripke frames.
-Every equivalence frame meets the conditions of all six systems.
+{forward (full := TauCeti.Modal.ModalSystem.frameClass)}`ModalSystem.frameClass` gives the
+corresponding classes of Kripke frames. Every equivalence frame meets the conditions of all six
+systems.
 
 ## References
 
-* Richard Zach, *Boxes and Diamonds*, Fall 2025, Table 2.1 and Definition 3.29.
+* Richard Zach, _Boxes and Diamonds_, Fall 2025, Table 2.1 and Definition 3.29.
   Here S5 uses T and 5. See also Corollary 2.8 and Theorem 4.17 for the frame classes.
-* James Garson, *Modal Logic*, Stanford Encyclopedia of Philosophy, §9.
+* James Garson, _Modal Logic_, Stanford Encyclopedia of Philosophy, §9.
 -/
 
 public section
@@ -35,7 +40,7 @@ open Formula
 
 variable {α : Type*}
 
-/-- The Geach formula `◇ʰ□ⁱφ → □ʲ◇ᵏφ`. -/
+/-- The Geach formula $`\Diamond^h \Box^i \varphi \to \Box^j \Diamond^k \varphi`. -/
 def geachFormula (h i j k : ℕ) (φ : Formula α) : Formula α :=
   imp (dia^[h] (box^[i] φ)) (box^[j] (dia^[k] φ))
 
@@ -82,22 +87,22 @@ theorem geachSystemAxioms_subset_iff {S : Set (ℕ × ℕ × ℕ × ℕ)} {T : S
       ∃ h i j k, (h, i, j, k) ∈ S ∧ ∃ φ, geachFormula h i j k φ = ψ := by
   simp only [geachSystemAxioms_def, Set.mem_iUnion, mem_geachAxioms, Prod.exists, exists_prop]
 
-/-- The schema T, `□φ → φ`. -/
+/-- The schema T, $`\Box \varphi \to \varphi`. -/
 def axT : Set (Formula α) := Set.range fun φ => imp (box φ) φ
 
 theorem axT_def : (axT : Set (Formula α)) = Set.range fun φ => imp (box φ) φ := (rfl)
 
-/-- The schema 4, `□φ → □□φ`. -/
+/-- The schema 4, $`\Box \varphi \to \Box \Box \varphi`. -/
 def ax4 : Set (Formula α) := Set.range fun φ => imp (box φ) (box (box φ))
 
 theorem ax4_def : (ax4 : Set (Formula α)) = Set.range fun φ => imp (box φ) (box (box φ)) := (rfl)
 
-/-- The schema B, `φ → □◇φ`. -/
+/-- The schema B, $`\varphi \to \Box \Diamond \varphi`. -/
 def axB : Set (Formula α) := Set.range fun φ => imp φ (box (dia φ))
 
 theorem axB_def : (axB : Set (Formula α)) = Set.range fun φ => imp φ (box (dia φ)) := (rfl)
 
-/-- The schema 5, `◇φ → □◇φ`. -/
+/-- The schema 5, $`\Diamond \varphi \to \Box \Diamond \varphi`. -/
 def ax5 : Set (Formula α) := Set.range fun φ => imp (dia φ) (box (dia φ))
 
 theorem ax5_def : (ax5 : Set (Formula α)) = Set.range fun φ => imp (dia φ) (box (dia φ)) := (rfl)

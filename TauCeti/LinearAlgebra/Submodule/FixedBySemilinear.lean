@@ -13,30 +13,41 @@ import Mathlib.LinearAlgebra.StdBasis
 import Mathlib.Order.Filter.Finite
 import TauCeti.LinearAlgebra.Basis.FixedBySemilinear
 import TauCeti.LinearAlgebra.Finsupp.SupportMinimal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closure of submodules spanned by vectors fixed by semilinear maps
 
-Let `ρ g` (`g : G`) be ring endomorphisms of a commutative ring `B` without zero divisors, and
-fix a filter `F` on `G`. Assuming every `F`-invariant fraction `b / c` of `B` satisfies `c ∣ b`:
+Let $`\rho g` ($`g : G`) be ring endomorphisms of a commutative ring $`B` without zero divisors, and
+fix a filter $`F` on $`G`. Assuming every $`F`-invariant fraction $`b / c` of $`B` satisfies
+$`c \mid b`:
 
-* `TauCeti.exists_smul_eq_of_eventually_mapRange_eq`: an `F`-invariant ratio `w / b` in `ι →₀ B`
-  factors as `b • a = w` with `a.support ⊆ w.support`.
-* `TauCeti.exists_smul_eq_and_eventually_mapRange_eq`: moreover `a` is `F`-fixed, when
-  `ρ g b ≠ 0` for `F`-almost all `g`.
-* `TauCeti.le_of_fixed_mem_of_saturated`: a saturated, `F`-stable submodule of `ι →₀ B` is
-  contained in any submodule holding all its `F`-fixed elements.
-* `TauCeti.span_fixed_eq_top_of_retraction`: closure of "spanned by `F`-fixed vectors" under
-  retractions into finite products of torsion-free `B`-modules.
+* {forward}`TauCeti.exists_smul_eq_of_eventually_mapRange_eq`: an $`F`-invariant ratio $`w / b` in
+  $`\iota \to_0 B` factors as $`b \cdot a = w` with
+  $`\operatorname{support}(a) \subseteq \operatorname{support}(w)`.
+* {forward}`TauCeti.exists_smul_eq_and_eventually_mapRange_eq`: moreover $`a` is $`F`-fixed, when
+  $`\rho g b \ne 0` for $`F`-almost all $`g`.
+* {forward}`TauCeti.le_of_fixed_mem_of_saturated`: a saturated, $`F`-stable submodule of
+  $`\iota \to_0 B` is contained in any submodule holding all its $`F`-fixed elements.
+* {forward}`TauCeti.span_fixed_eq_top_of_retraction`: closure of "spanned by $`F`-fixed vectors"
+  under retractions into finite products of torsion-free $`B`-modules.
 
 ## References
 
-* O. Brinon and B. Conrad, *CMI Summer School notes on p-adic Hodge theory* (2009), ch. 5.
-* J.-M. Fontaine, *Représentations p-adiques semi-stables*, Astérisque 223 (1994), 113–184.
-* Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache-2.0 license),
-  `Lib/PadicHodge/Crystalline/Regularity.lean` (`New.Period.fontaine_regularity`,
-  `New.Period.le_of_fixed_mem_of_saturated`, `New.Period.IsAdmissible.of_retraction`).
+* O. Brinon and B. Conrad, _CMI Summer School notes on p-adic Hodge theory_ (2009), ch. 5.
+* J.-M. Fontaine, _Représentations p-adiques semi-stables_, Astérisque 223 (1994), 113–184.
+* Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache-2.0 license),
+  [Lib/PadicHodge/Crystalline/Regularity.lean][Regularity]
+  ([New.Period.fontaine\_regularity][Regularity-157], the
+  source's version of {forward}`TauCeti.le_of_fixed_mem_of_saturated`, the source's lemma on
+  admissibility under retractions).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Regularity]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/Regularity.lean
+[Regularity-157]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/Regularity.lean#L157
 -/
 
 public section
@@ -49,9 +60,11 @@ section Divisible
 
 variable {G B ι : Type*} [CommSemiring B] {ρ : G → B →+* B} {F : Filter G}
 
-/-- Assuming every `F`-invariant fraction `x / y` (`y ≠ 0`) of `B` satisfies `y ∣ x` (`hfrac`), if
-`w : ι →₀ B` and `b ≠ 0` satisfy `b • mapRange (ρ g) w = ρ g b • w` for `F`-almost all `g`, then
-`b • a = w` for some `a : ι →₀ B` with `a.support ⊆ w.support`. -/
+/-- Assuming every {lean}`F`-invariant fraction $`x / y` ($`y \ne 0`) of {lean}`B` satisfies
+$`y \mid x` ({lean}`hfrac`), if {lean}`w : ι →₀ B` and $`b \ne 0` satisfy
+$`b \cdot \operatorname{mapRange}(\rho(g), w) = \rho(g, b) \cdot w` for {lean}`F`-almost all $`g`,
+then $`b \cdot a = w` for some $`a` in {lean}`ι →₀ B` with
+$`\operatorname{support}(a) \subseteq \operatorname{support}(w)`. -/
 theorem exists_smul_eq_of_eventually_mapRange_eq
     (hfrac : ∀ ⦃x y : B⦄, y ≠ 0 → (∀ᶠ g in F, ρ g x * y = x * ρ g y) → y ∣ x)
     {b : B} (w : ι →₀ B) (hb : b ≠ 0)
@@ -76,11 +89,14 @@ section Saturated
 
 variable {G B ι : Type*} [CommRing B] [IsCancelMulZero B] {ρ : G → B →+* B} {F : Filter G}
 
-/-- **Fixed fractions lie in `B`.** Assume that every `F`-invariant fraction `x / y` (`y ≠ 0`) of
-`B` satisfies `y ∣ x` (`hfrac`), and that `ρ g b ≠ 0` for `F`-almost all `g` (`hρb`, which holds
-when the `ρ g` are injective). If `w : ι →₀ B` and `b ≠ 0` satisfy
-`b • mapRange (ρ g) w = ρ g b • w` for `F`-almost all `g`, then `w = b • a` for some `a : ι →₀ B`
-with `a.support ⊆ w.support` that is fixed by `mapRange (ρ g)` for `F`-almost all `g`. -/
+/-- *Fixed fractions lie in {lean}`B`.* Assume that every {lean}`F`-invariant fraction $`x / y`
+($`y \ne 0`) of {lean}`B` satisfies $`y \mid x` ({lean}`hfrac`), and that $`\rho g b \ne 0` for
+{lean}`F`-almost all $`g` ({lean}`hρb`, which holds when the $`\rho g` are injective). If
+{lean}`w : ι →₀ B` and $`b \ne 0` satisfy
+$`b \cdot \operatorname{mapRange}(\rho(g), w) = \rho(g, b) \cdot w` for {lean}`F`-almost all $`g`,
+then $`w = b \cdot a` for some $`a` in {lean}`ι →₀ B` with
+$`\operatorname{support}(a) \subseteq \operatorname{support}(w)` that is fixed by
+$`\operatorname{mapRange}(\rho(g))` for {lean}`F`-almost all $`g`. -/
 theorem exists_smul_eq_and_eventually_mapRange_eq
     (hfrac : ∀ ⦃x y : B⦄, y ≠ 0 → (∀ᶠ g in F, ρ g x * y = x * ρ g y) → y ∣ x)
     {b : B} (w : ι →₀ B) (hb : b ≠ 0) (hρb : ∀ᶠ g in F, ρ g b ≠ 0)
@@ -95,10 +111,11 @@ theorem exists_smul_eq_and_eventually_mapRange_eq
   rw [Finsupp.mapRange_apply]
   exact mul_left_cancel₀ hgb (mul_left_cancel₀ hb (hgi.trans (mul_left_comm _ _ _)))
 
-/-- Assuming every `F`-invariant fraction `b / c` (`c ≠ 0`) of `B` satisfies `c ∣ b` (`hfrac`), if
-`W : Submodule B (ι →₀ B)` is saturated (`b • w ∈ W` with `b ≠ 0` implies `w ∈ W`) and `F`-stable
-under `Finsupp.mapRange (ρ g)`, then any submodule `W'` containing all `F`-fixed elements of `W`
-satisfies `W ≤ W'`. -/
+/-- Assuming every {lean}`F`-invariant fraction $`b / c` ($`c \ne 0`) of {lean}`B` satisfies
+$`c \mid b` ({lean}`hfrac`), if {lean}`W : Submodule B (ι →₀ B)` is saturated ($`b \cdot w \in W`
+with $`b \ne 0` implies $`w \in W`) and {lean}`F`-stable under $`\operatorname{mapRange}(\rho(g))`,
+then any submodule {lean}`W'` containing all {lean}`F`-fixed elements of {lean}`W` satisfies
+$`W \le W'`. -/
 theorem le_of_fixed_mem_of_saturated
     (hfrac : ∀ ⦃b c : B⦄, c ≠ 0 → (∀ᶠ g in F, ρ g b * c = b * ρ g c) → c ∣ b)
     {W W' : Submodule B (ι →₀ B)}
@@ -146,11 +163,12 @@ theorem le_of_fixed_mem_of_saturated
       (W.sub_mem hv (W.smul_mem _ haW)) rfl
   simpa only [sub_add_cancel] using W'.add_mem hv'W' (W'.smul_mem (v k) (hfixed a haW hafix))
 
-/-- **Closure under retractions into finite products.** Assuming every `F`-invariant fraction
-`b / c` (`c ≠ 0`) of `B` satisfies `c ∣ b` (`hfrac`), if finitely many torsion-free `B`-modules
-`M i` are spanned by their `F`-fixed vectors and `Φ i : W →ₗ[B] M i` are `F`-eventually
-equivariant maps whose product `LinearMap.pi Φ` has a `B`-linear left inverse `Ψ`, then `W` is
-spanned by its `F`-fixed vectors. -/
+/-- *Closure under retractions into finite products.* Assuming every {lean}`F`-invariant fraction
+$`b / c` ($`c \ne 0`) of {lean}`B` satisfies $`c \mid b` ({lean}`hfrac`), if finitely many
+torsion-free {lean}`B`-modules $`M(i)` are spanned by their {lean}`F`-fixed vectors and
+{lean}`(Φ : ∀ i, W →ₗ[B] M i)` are {lean}`F`-eventually equivariant maps whose product
+{lean}`LinearMap.pi Φ` has a {lean}`B`-linear left inverse {lean}`Ψ`, then {lean}`W` is spanned by
+its {lean}`F`-fixed vectors. -/
 theorem span_fixed_eq_top_of_retraction {W κ : Type*} [Finite κ]
     [AddCommGroup W] [Module B W] {σ : (g : G) → W →ₛₗ[ρ g] W}
     {M : κ → Type*} [∀ i, AddCommGroup (M i)] [∀ i, Module B (M i)] [∀ i, IsTorsionFree B (M i)]

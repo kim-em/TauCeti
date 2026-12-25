@@ -13,49 +13,57 @@ public import Mathlib.Order.Interval.Finset.Nat
 public import TauCeti.Algebra.BigOperators.Finset.Range
 public import TauCeti.LinearAlgebra.DirectSum.TensorProduct
 public import TauCeti.LinearAlgebra.TensorPower.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced tensor words and deconcatenation
 
-For an `R`-module `M`, reduced tensor words are the direct sum of its positive tensor powers.  This
-file constructs that module, `TauCeti.ReducedTensorWords`, and its reduced deconcatenation map,
-which cuts a positive word at every nontrivial position.  It also defines blocks of consecutive
-letters in a tensor word, used to express iterated cuts.  The tensor words that also carry the
-empty word are the separate type `TauCeti.TensorWords`, built in
-`TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Basic`.
+For an $`R`-module $`M`, reduced tensor words are the direct sum of its positive tensor powers. This
+file constructs that module, {forward}`TauCeti.ReducedTensorWords`, and its reduced deconcatenation
+map, which cuts a positive word at every nontrivial position. It also defines blocks of consecutive
+letters in a tensor word, used to express iterated cuts. The tensor words that also carry the empty
+word are the separate type
+{name (scope := "TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Basic")}`TauCeti.TensorWords`,
+built in {module -checked}`TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Basic`.
 
-The construction uses Mathlib's `TensorPower` and direct-sum/tensor-product equivalences, together
-with `TensorPower.splitAt`.  It is the coalgebra-side input for the suspended bar construction of
-`A∞` algebras (`TauCeti.AInfinityAlgebra`).
+The construction uses Mathlib's {name}`TensorPower` and direct-sum/tensor-product equivalences,
+together with {name}`TensorPower.splitAt`. It is the coalgebra-side input for the suspended bar
+construction of $`A_\infty` algebras
+({name (scope := "TauCeti.Algebra.Homology.AInfinity.Algebra")}`TauCeti.AInfinityAlgebra`).
 
 ## Main definitions
 
-* `TauCeti.ReducedTensorWords`: the direct sum of positive tensor powers.
-* `TauCeti.ReducedTensorWords.deconcatenation`: sum over every nontrivial cut of a tensor word.
-* `TauCeti.ReducedTensorWords.subword`: a block of consecutive letters in a tensor word.
-* `TauCeti.ReducedTensorWords.prepend`: prepend a letter to a reduced tensor word.
+* {forward}`TauCeti.ReducedTensorWords`: the direct sum of positive tensor powers.
+* {forward}`TauCeti.ReducedTensorWords.deconcatenation`: sum over every nontrivial cut of a tensor
+  word.
+* {forward}`TauCeti.ReducedTensorWords.subword`: a block of consecutive letters in a tensor word.
+* {forward}`TauCeti.ReducedTensorWords.prepend`: prepend a letter to a reduced tensor word.
 
 ## Main results
 
-* `TauCeti.ReducedTensorWords.of_tprod_congr`: a pure tensor word depends only on its letters,
-  even when the two sides present its length by different arithmetic expressions.
-* `TauCeti.ReducedTensorWords.linearMap_ext_component`,
-  `TauCeti.ReducedTensorWords.tensor_ext_component`: maps into reduced tensor words, and elements
-  of their tensor square, are determined by their length components.
-* `TauCeti.ReducedTensorWords.subword_congr`: equal-length blocks in different ambient tuples or
-  at different offsets agree when their letters agree.
-* `TauCeti.ReducedTensorWords.subword_tail`: blocks of the tail of a tuple.
-* `TauCeti.ReducedTensorWords.subword_shift_zero_eq`,
-  `TauCeti.ReducedTensorWords.subword_shift_right_eq`: complementary cut blocks of a cyclically
-  shifted tuple.
-* `TauCeti.ReducedTensorWords.prepend_subword`: prepending the preceding letter extends a block.
-* `TauCeti.ReducedTensorWords.map_subword`: mapping a block applies the map to each of its letters.
-* `TauCeti.ReducedTensorWords.deconcatenation_subword`: deconcatenation of a block.
+* {forward}`TauCeti.ReducedTensorWords.of_tprod_congr`: a pure tensor word depends only on its
+  letters, even when the two sides present its length by different arithmetic expressions.
+* {forward}`TauCeti.ReducedTensorWords.linearMap_ext_component`,
+  {forward}`TauCeti.ReducedTensorWords.tensor_ext_component`: maps into reduced tensor words, and
+  elements of their tensor square, are determined by their length components.
+* {forward}`TauCeti.ReducedTensorWords.subword_congr`: equal-length blocks in different ambient
+  tuples or at different offsets agree when their letters agree.
+* {forward}`TauCeti.ReducedTensorWords.subword_tail`: blocks of the tail of a tuple.
+* {forward}`TauCeti.ReducedTensorWords.subword_shift_zero_eq`,
+  {forward}`TauCeti.ReducedTensorWords.subword_shift_right_eq`: complementary cut blocks of a
+  cyclically shifted tuple.
+* {forward}`TauCeti.ReducedTensorWords.prepend_subword`: prepending the preceding letter extends a
+  block.
+* {forward}`TauCeti.ReducedTensorWords.map_subword`: mapping a block applies the map to each of its
+  letters.
+* {forward}`TauCeti.ReducedTensorWords.deconcatenation_subword`: deconcatenation of a block.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 3.6.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 3.6.
 -/
 
 public section
@@ -141,7 +149,7 @@ noncomputable def component (n : {n : ℕ // 0 < n}) :
     ReducedTensorWords R M →ₗ[R] TensorPower R n.val M :=
   DirectSum.component R {n : ℕ // 0 < n} (fun n ↦ TensorPower R n.val M) n
 
-/-- The length-`n` projection is the direct-sum component projection. -/
+/-- The length-{lean}`n` projection is the direct-sum component projection. -/
 theorem component_def (n : {n : ℕ // 0 < n}) :
     component R M n = DirectSum.component R {n : ℕ // 0 < n} (fun n ↦ TensorPower R n.val M) n :=
   (rfl)
@@ -191,7 +199,7 @@ theorem mem_of_forall_of_component_mem {S : Submodule R (ReducedTensorWords R M)
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero hk.ne'
   simpa only [← DirectSum.lof_eq_of R, ← of_def, apply_eq_component] using h n
 
-/-- An element of `Tᶜ(M) ⊗ Tᶜ(M)` is determined by its bihomogeneous components. -/
+/-- An element of $`T^c(M) \otimes T^c(M)` is determined by its bihomogeneous components. -/
 theorem tensor_ext_component {z w : ReducedTensorWords R M ⊗[R] ReducedTensorWords R M}
     (h : ∀ p q : {n : ℕ // 0 < n}, TensorProduct.map (component R M p) (component R M q) z =
       TensorProduct.map (component R M p) (component R M q) w) : z = w :=
@@ -258,10 +266,11 @@ section Subword
 
 variable {M : Type uM} [AddCommMonoid M] [Module R M]
 
-/-- The tensor word `x a ⊗ ⋯ ⊗ x (a + b - 1)`, of length `b` and starting at position `a`.
+/-- The tensor word $`x a \otimes \cdots \otimes x (a + b - 1)`, of length {lean}`b` and starting at
+position {lean}`a`.
 
-It is zero when the requested block is empty or runs past the end of `x`; the intended range of
-the definition is `0 < b` and `a + b ≤ n`. -/
+It is zero when the requested block is empty or runs past the end of {lean}`x`; the intended range
+of the definition is $`0 < b` and $`a + b \le n`. -/
 noncomputable def subword {n : ℕ} (x : Fin n → M) (a b : ℕ) : ReducedTensorWords R M :=
   if h : 0 < b ∧ a + b ≤ n then
     of R M ⟨b, h.1⟩ (PiTensorProduct.tprod R fun j : Fin b ↦ x ⟨a + j.val,
@@ -321,8 +330,8 @@ theorem subword_tail {n : ℕ} (z : Fin (n + 1) → M) (a b : ℕ) :
   else by
     rw [subword_eq_zero_of_lt_add R _ (by omega), subword_eq_zero_of_lt_add R z (by omega)]
 
-/-- In a tuple cyclically shifted by `d` steps, the initial block of length `n - d` is the trailing
-block of `x` starting at `d`. -/
+/-- In a tuple cyclically shifted by {lean}`d` steps, the initial block of length $`n - d` is the
+trailing block of {lean}`x` starting at {lean}`d`. -/
 theorem subword_shift_zero_eq {n : ℕ} (x : Fin n → M) (d : Fin n) :
     subword R (fun i : Fin n ↦ x (i + d)) 0 (n - d) = subword R x d (n - d) :=
   subword_congr R _ x (by omega) (by omega) fun j hj ↦ congrArg x <| Fin.ext <| by
@@ -331,8 +340,8 @@ theorem subword_shift_zero_eq {n : ℕ} (x : Fin n → M) (d : Fin n) :
     rw [Nat.zero_add, Nat.mod_eq_of_lt (by omega)]
     omega
 
-/-- In a tuple cyclically shifted by `d` steps, the trailing block of length `d` starting at `n - d`
-is the initial block of `x` of length `d`. -/
+/-- In a tuple cyclically shifted by {lean}`d` steps, the trailing block of length {lean}`d`
+starting at $`n - d` is the initial block of {lean}`x` of length {lean}`d`. -/
 theorem subword_shift_right_eq {n : ℕ} (x : Fin n → M) (d : Fin n) :
     subword R (fun i : Fin n ↦ x (i + d)) (n - d) d = subword R x 0 d :=
   subword_congr R _ x (by omega) (by omega) fun j hj ↦ congrArg x <| Fin.ext <| by
@@ -400,7 +409,8 @@ section Prepend
 
 variable (R : Type uR) (N : Type uN) [CommSemiring R] [AddCommMonoid N] [Module R N]
 
-/-- Prepend a letter to a reduced tensor word: `a` and `y₁ ⋯ y_k` give `a y₁ ⋯ y_k`. -/
+/-- Prepend a letter to a reduced tensor word: $`a` and $`y_1 \cdots y_k` give $`a y_1 \cdots y_k`.
+-/
 noncomputable def prepend : N →ₗ[R] ReducedTensorWords R N →ₗ[R] ReducedTensorWords R N :=
   (DirectSum.toModule R {n : ℕ // 0 < n} (N →ₗ[R] ReducedTensorWords R N) fun k ↦
     ((TensorProduct.mk R (TensorPower R 1 N) (TensorPower R k.val N)).compr₂
@@ -419,8 +429,8 @@ theorem prepend_of_tprod (a : N) (k : {n : ℕ // 0 < n}) (y : Fin k.val → N) 
     Fin.append_left_eq_cons]
   exact of_tprod_congr R N _ (Nat.add_comm 1 k.val) fun _ ↦ rfl
 
-/-- Prepending a letter to a word of length `k` is the tensor-power product with that letter,
-read as a word of length `1 + k`. -/
+/-- Prepending a letter to a word of length {lean}`k` is the tensor-power product with that letter,
+read as a word of length $`1 + k`. -/
 theorem prepend_of (a : N) (k : {n : ℕ // 0 < n}) (t : TensorPower R k.val N) :
     prepend R N a (of R N k t) = of R N ⟨1 + k.val, by omega⟩
       (TensorPower.mulEquiv ((TauCeti.TensorPower.oneEquiv R N).symm a ⊗ₜ t)) := by
@@ -439,7 +449,7 @@ theorem prepend_of_tprod_cons (u : N) {n : ℕ} (hn : 0 < n) (z : ℕ → N) :
   | zero => rfl
   | succ i => rfl
 
-/-- Prepending the letter at position `a` to the block that starts right after it extends the
+/-- Prepending the letter at position {lean}`a` to the block that starts right after it extends the
 block by that letter. -/
 theorem prepend_subword {n : ℕ} (z : Fin n → N) {a b : ℕ} (ha : a < n) (hb : 0 < b) :
     prepend R N (z ⟨a, ha⟩) (subword R z (a + 1) b) = subword R z a (b + 1) := by

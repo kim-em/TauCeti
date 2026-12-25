@@ -8,28 +8,34 @@ module
 public import TauCeti.LinearAlgebra.TensorProduct.Filtration.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
 import TauCeti.LinearAlgebra.TensorProduct.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The total tensor filtration in coordinates
 
-Let `b` be a basis of `M` and `deg` a degree on its indices, such that the `k`-th step `F k` of a
-filtration of `M` is spanned by the basis vectors of degree at most `k`; for instance a basis of a
-graded module made of homogeneous elements, with the filtration by degree. Every `t ∈ M ⊗ N` is
-uniquely `∑ᵢ bᵢ ⊗ tᵢ` (`TensorProduct.equivFinsuppOfBasisLeft`). For an increasing family `G` of
-submodules of `N`, `t` has total degree at most `n` exactly when every coefficient `tᵢ` lies in
-`G (n - deg i)`, and vanishes if `deg i > n` (`TauCeti.mem_tensorFiltration_iff_of_basis`).
+Let $`b` be a basis of $`M` and $`\deg` a degree on its indices, such that the $`k`-th step $`F(k)`
+of a filtration of $`M` is spanned by the basis vectors of degree at most $`k`; for instance a basis
+of a graded module made of homogeneous elements, with the filtration by degree. Every
+$`t \in M \otimes N` is uniquely $`\sum_i b_i \otimes t_i`
+({name}`TensorProduct.equivFinsuppOfBasisLeft`). For an increasing family $`G` of submodules of
+$`N`, $`t` has total degree at most $`n` exactly when every coefficient $`t_i` lies in
+$`G(n - \deg i)`, and vanishes if $`\deg i > n`
+({forward}`TauCeti.mem_tensorFiltration_iff_of_basis`).
 
-Consequently the total filtration is **strict** for an injective map `f : N' → N` on the second
-factor: `t ∈ M ⊗ N'` has total degree at most `n` for the restricted family `f⁻¹(G j)` exactly
-when its image `(id ⊗ f) t` has total degree at most `n` for `G`
-(`TauCeti.lTensor_mem_tensorFiltration_iff_of_basis`). Without the basis this can fail, since
-`(id ⊗ f) t` may be a sum of pure tensors of low degree that do not come from `M ⊗ N'`.
+Consequently the total filtration is *strict* for an injective map $`f : N' \to N` on the second
+factor: $`t \in M \otimes N'` has total degree at most $`n` for the restricted family $`f^{-1}(G j)`
+exactly when its image $`(id \otimes f) t` has total degree at most $`n` for $`G`
+({forward}`TauCeti.lTensor_mem_tensorFiltration_iff_of_basis`). Without the basis this can fail,
+since $`(id \otimes f) t` may be a sum of pure tensors of low degree that do not come from
+$`M \otimes N'`.
 
 ## Main results
 
-* `TauCeti.mem_tensorFiltration_iff_of_basis`: the coefficient criterion.
-* `TauCeti.lTensor_mem_tensorFiltration_iff_of_basis`: strictness along an injective map of the
-  second factor.
+* {forward}`TauCeti.mem_tensorFiltration_iff_of_basis`: the coefficient criterion.
+* {forward}`TauCeti.lTensor_mem_tensorFiltration_iff_of_basis`: strictness along an injective map of
+  the second factor.
 -/
 
 public section
@@ -47,9 +53,10 @@ section Basis
 
 variable {ι : Type*} [DecidableEq ι] (b : Module.Basis ι R M) (deg : ι → ℕ)
 
-/-- **Coefficient criterion for the total filtration.** If `F k` is spanned by the basis vectors
-`b i` with `deg i ≤ k`, and `G` is increasing, then `t = ∑ᵢ bᵢ ⊗ tᵢ` has total degree at most
-`n` exactly when `tᵢ ∈ G (n - deg i)` for `deg i ≤ n`, and `tᵢ = 0` for `deg i > n`. -/
+/-- *Coefficient criterion for the total filtration.* If $`F(k)` is spanned by the basis vectors
+$`b_i` with $`\deg i \le k`, and {lean}`G` is increasing, then $`t = \sum_i b_i \otimes t_i` has
+total degree at most {lean}`n` exactly when $`t_i \in G(n - \deg i)` for $`\deg i \le n`, and
+$`t_i = 0` for $`\deg i > n`. -/
 theorem mem_tensorFiltration_iff_of_basis {F : ℕ → Submodule R M}
     (hF : ∀ k, F k = span R (b '' {i | deg i ≤ k})) {G : ℕ → Submodule R N} (hG : Monotone G)
     {n : ℕ} {t : M ⊗[R] N} :
@@ -84,10 +91,10 @@ theorem mem_tensorFiltration_iff_of_basis {F : ℕ → Submodule R M}
     · exact absurd ((mem_bot R).mp hc) (Finsupp.mem_support_iff.mp hi)
 
 omit [DecidableEq ι] in
-/-- **Strictness of the total filtration along an injective map of the second factor.** If
-`F k` is spanned by the basis vectors of degree at most `k`, `G` is increasing and `f` is
-injective, then `t ∈ M ⊗ N'` has total degree at most `n` for the family `f⁻¹(G j)` exactly when
-`(id ⊗ f) t` has total degree at most `n` for `G`. -/
+/-- *Strictness of the total filtration along an injective map of the second factor.* If $`F(k)` is
+spanned by the basis vectors of degree at most $`k`, {lean}`G` is increasing and {lean}`f` is
+injective, then $`t \in M \otimes N'` has total degree at most {lean}`n` for the family
+$`f^{-1}(G j)` exactly when $`(id \otimes f) t` has total degree at most {lean}`n` for {lean}`G`. -/
 theorem lTensor_mem_tensorFiltration_iff_of_basis {N' : Type*} [AddCommMonoid N'] [Module R N']
     {F : ℕ → Submodule R M} (hF : ∀ k, F k = span R (b '' {i | deg i ≤ k}))
     {G : ℕ → Submodule R N} (hG : Monotone G) {f : N' →ₗ[R] N} (hf : Function.Injective f)

@@ -7,23 +7,28 @@ module
 
 public import Mathlib.LinearAlgebra.StdBasis
 public import Mathlib.LinearAlgebra.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Traces on finite products
 
-The trace of an endomorphism `T` of a finite dependent product of finite free modules is the
-sum of the traces of its diagonal blocks `proj i ∘ₗ T ∘ₗ single k M i`. In particular, the
-trace of a coordinatewise endomorphism is the sum of the component traces.
+The trace of an endomorphism $`T` of a finite dependent product of finite free modules is the sum of
+the traces of its diagonal blocks
+$`\operatorname{proj}(i) \circ T \circ \operatorname{single}(k, M, i)`. In particular, the trace of
+a coordinatewise endomorphism is the sum of the component traces.
 
 The results are linear-algebra inputs for character formulas of induced representations and
 finite direct sums of representations.
 
 ## Main results
 
-* `LinearMap.trace_pi`: the trace of an arbitrary endomorphism of a finite dependent product of
-  finite free modules is the sum of the traces of its diagonal blocks.
-* `LinearMap.trace_piMap`: the trace of a coordinatewise endomorphism `LinearMap.piMap f` of a
-  finite dependent product is the sum of the traces of its components.
+* {forward}`LinearMap.trace_pi`: the trace of an arbitrary endomorphism of a finite dependent
+  product of finite free modules is the sum of the traces of its diagonal blocks.
+* {forward}`LinearMap.trace_piMap`: the trace of a coordinatewise endomorphism
+  {name}`LinearMap.piMap` applied to $`f` of a finite dependent product is the sum of the traces of
+  its components.
 -/
 
 public section
@@ -49,8 +54,8 @@ theorem trace_pi [DecidableEq ι] (T : ((i : ι) → M i) →ₗ[k] (i : ι) →
   rw [trace_eq_matrix_trace k (b i), Matrix.trace]
   simp [toMatrix_apply]
 
-/-- The trace of the coordinatewise endomorphism `LinearMap.piMap f` of a finite dependent product
-of finite free modules is the sum of the traces of the `f i`. -/
+/-- The trace of the coordinatewise endomorphism {lean}`LinearMap.piMap f` of a finite dependent
+product of finite free modules is the sum of the traces of the $`f(i)`. -/
 @[simp]
 theorem trace_piMap (f : ∀ i, M i →ₗ[k] M i) :
     trace k ((i : ι) → M i) (piMap f) = ∑ i, trace k (M i) (f i) := by

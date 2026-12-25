@@ -11,57 +11,63 @@ public import Mathlib.LinearAlgebra.Unimodular
 public import Mathlib.RingTheory.LocalRing.Module
 import TauCeti.LinearAlgebra.Projection
 import TauCeti.LinearAlgebra.Basis.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completing a unimodular vector to a basis over a PID or a local ring
 
-A vector `v` of an `R`-module `M` is unimodular when some linear functional `f` takes the value
-one at `v`. Then `M` is the internal direct sum of the line `R ∙ v` and the kernel of `f`
-(`LinearMap.isCompl_span_singleton_ker`), so the quotient `M ⧸ R ∙ v` is a direct summand of `M`.
-In particular it is projective when `M` is (`Module.IsUnimodular.projective_quotient`).
+A vector $`v` of an $`R`-module $`M` is unimodular when some linear functional $`f` takes the value
+one at $`v`. Then $`M` is the internal direct sum of the line $`R \cdot v` and the kernel of $`f`
+({name}`LinearMap.isCompl_span_singleton_ker`), so the quotient $`M / R \cdot v` is a direct summand
+of $`M`. In particular it is projective when $`M` is
+({forward}`Module.IsUnimodular.projective_quotient`).
 
-Over a local ring or a principal ideal domain, finite projective modules are free, so for `M`
-finite and free the quotient `M ⧸ R ∙ v` is free as well
-(`Module.IsUnimodular.free_quotient_of_isLocalRing`,
-`Module.IsUnimodular.free_quotient_of_isPrincipalIdealRing`). Whenever the quotient is free, `v`
-followed by lifts of a basis of the quotient is a basis of `M`: the quotient has rank one less than
-`M`, and `v` is the first vector of a basis of `M` indexed by `Fin (n + 1)`. Mathlib proves the
-last statement in rank two over every commutative ring (`Module.IsUnimodular.exists_basis_zero_eq`);
-over a general commutative ring it fails in higher rank, because a stably free module need not be
-free.
+Over a local ring or a principal ideal domain, finite projective modules are free, so for $`M`
+finite and free the quotient $`M / R \cdot v` is free as well
+({forward}`Module.IsUnimodular.free_quotient_of_isLocalRing`,
+{forward}`Module.IsUnimodular.free_quotient_of_isPrincipalIdealRing`). Whenever the quotient is
+free, $`v` followed by lifts of a basis of the quotient is a basis of $`M`: the quotient has rank
+one less than $`M`, and $`v` is the first vector of a basis of $`M` indexed by
+{forward_lean}`Fin (n + 1)`. Mathlib proves the last statement in rank two over every commutative
+ring ({name}`Module.IsUnimodular.exists_basis_zero_eq`); over a general commutative ring it fails in
+higher rank, because a stably free module need not be free.
 
-The main application is to an `R`-algebra `A` which is free of finite rank as an `R`-module. Its
-unit is unimodular (`Module.Free.isUnimodular_one`), and the scalar map `r ↦ r • 1` is injective
-when `A` is nonzero (`FaithfulSMul.algebraMap_injective`). Over a local ring or a principal ideal
-domain, the quotient of `A` by its scalars `(1 : Submodule R A) = R ∙ 1` is free, its rank is one
-less than that of `A` (`Module.Free.finrank_quotient_one_add_one`), and `1` is the first vector
-of a basis of `A` (`Module.Free.exists_basis_zero_eq_one`). For a cubic ring over `ℤ` or `ℤ_[p]`
-these are the bases `⟨1, ω, θ⟩` through which a binary cubic form is attached to the ring.
+The main application is to an $`R`-algebra $`A` which is free of finite rank as an $`R`-module. Its
+unit is unimodular ({name}`Module.Free.isUnimodular_one`), and the scalar map $`r \mapsto r \cdot 1`
+is injective when $`A` is nonzero ({name}`FaithfulSMul.algebraMap_injective`). Over a local ring or
+a principal ideal domain, the quotient of $`A` by its scalars $`1 = R \cdot 1` (the submodule $`1`
+of $`A`, as a submodule over $`R`) is free, its rank is one less than that of $`A`
+({forward}`Module.Free.finrank_quotient_one_add_one`), and $`1` is the first vector of a basis of
+$`A` ({forward}`Module.Free.exists_basis_zero_eq_one`). For a cubic ring over $`\mathbb{Z}` or
+$`\mathbb{Z}_p` these are the bases $`\langle1, \omega, \theta\rangle` through which a binary cubic
+form is attached to the ring.
 
 ## Main results
 
-* `LinearMap.quotientSpanSingletonEquivKer`: if `f v = 1`, then `M ⧸ R ∙ v` is isomorphic to
-  `ker f`, the class of `x` corresponding to `x - f x • v`.
-* `Module.IsUnimodular.projective_quotient`: the quotient of a projective module by the line
-  through a unimodular vector is projective.
-* `Module.IsUnimodular.free_quotient_of_isLocalRing`,
-  `Module.IsUnimodular.free_quotient_of_isPrincipalIdealRing`: over a local ring or a principal
-  ideal domain, that quotient of a finite free module is free.
-* `Module.IsUnimodular.finrank_quotient_add_one`,
-  `Module.IsUnimodular.exists_basis_zero_eq_of_free_quotient`: when the quotient is free, it has
-  rank one less, and the unimodular vector is the first vector of a basis.
-* `Module.free_quotient_one_of_isLocalRing`, `Module.free_quotient_one_of_isPrincipalIdealRing`:
-  over a local ring or a principal ideal domain, the quotient of a finite free algebra by its
-  scalars is free.
-* `Module.free_quotient_one_iff`: the quotients `A ⧸ (1 : Submodule R A)` and `A ⧸ R ∙ 1` are
-  free together.
-* `Module.Free.finrank_quotient_one_add_one`, `Module.Free.exists_basis_zero_eq_one`: when that
-  quotient is free, it has rank one less than the algebra, and `1` is the first vector of a
-  basis.
+* {forward}`LinearMap.quotientSpanSingletonEquivKer`: if $`f(v) = 1`, then $`M / R \cdot v` is
+  isomorphic to $`\ker f`, the class of $`x` corresponding to $`x - f x \cdot v`.
+* {forward}`Module.IsUnimodular.projective_quotient`: the quotient of a projective module by the
+  line through a unimodular vector is projective.
+* {forward}`Module.IsUnimodular.free_quotient_of_isLocalRing`,
+  {forward}`Module.IsUnimodular.free_quotient_of_isPrincipalIdealRing`: over a local ring or a
+  principal ideal domain, that quotient of a finite free module is free.
+* {forward}`Module.IsUnimodular.finrank_quotient_add_one`,
+  {forward}`Module.IsUnimodular.exists_basis_zero_eq_of_free_quotient`: when the quotient is free,
+  it has rank one less, and the unimodular vector is the first vector of a basis.
+* {forward}`Module.free_quotient_one_of_isLocalRing`,
+  {forward}`Module.free_quotient_one_of_isPrincipalIdealRing`: over a local ring or a principal
+  ideal domain, the quotient of a finite free algebra by its scalars is free.
+* {forward}`Module.free_quotient_one_iff`: the quotients $`A / 1` (by the unit submodule $`1` of
+  $`A` over $`R`) and $`A / R \cdot 1` are free together.
+* {forward}`Module.Free.finrank_quotient_one_add_one`,
+  {forward}`Module.Free.exists_basis_zero_eq_one`: when that quotient is free, it has rank one less
+  than the algebra, and $`1` is the first vector of a basis.
 
 ## References
 
-* B. H. Gross and M. Lucianovic, *On cubic rings and quaternion rings*, J. Number Theory 129
+* B. H. Gross and M. Lucianovic, _On cubic rings and quaternion rings_, J. Number Theory 129
   (2009), 1468–1478, Lemma 1.1 and its proof: over a principal ideal domain or a local ring, the
   quotient of a free algebra of finite rank by its scalars is free.
 -/
@@ -74,28 +80,29 @@ section Ring
 
 variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
 
-/-- If a linear functional `f` takes the value one at `v`, then the quotient `M ⧸ R ∙ v` is
-isomorphic to the kernel of `f`: the class of `x` corresponds to `x - f x • v`, and the inverse is
-induced by the inclusion of the kernel. -/
+/-- If a linear functional {lean}`f` takes the value one at {lean}`v`, then the quotient
+$`M / R \cdot v` is isomorphic to the kernel of {lean}`f`: the class of $`x` corresponds to
+$`x - f x \cdot v`, and the inverse is induced by the inclusion of the kernel. -/
 noncomputable def LinearMap.quotientSpanSingletonEquivKer {f : M →ₗ[R] R} {v : M} (hf : f v = 1) :
     (M ⧸ R ∙ v) ≃ₗ[R] LinearMap.ker f :=
   Submodule.quotientEquivOfIsCompl _ _ (LinearMap.isCompl_span_singleton_ker hf)
 
-/-- The vector of `ker f` attached to a class of `M ⧸ R ∙ v` lies in that class. -/
+/-- The vector of $`\ker f` attached to a class of $`M / R \cdot v` lies in that class. -/
 @[simp]
 theorem LinearMap.mk_quotientSpanSingletonEquivKer_apply {f : M →ₗ[R] R} {v : M} (hf : f v = 1)
     (x : M ⧸ R ∙ v) : Submodule.Quotient.mk (quotientSpanSingletonEquivKer hf x : M) = x :=
   Submodule.mk_quotientEquivOfIsCompl_apply _ x
 
-/-- The class of `x` in `M ⧸ R ∙ v` corresponds to the vector `x - f x • v` of `ker f`. -/
+/-- The class of {lean}`x` in $`M / R \cdot v` corresponds to the vector {lean}`x - f x • v` of
+$`\ker f`. -/
 @[simp]
 theorem LinearMap.quotientSpanSingletonEquivKer_apply_mk {f : M →ₗ[R] R} {v : M} (hf : f v = 1)
     (x : M) : (quotientSpanSingletonEquivKer hf (Submodule.Quotient.mk x) : M) = x - f x • v := by
   rw [quotientSpanSingletonEquivKer, Submodule.quotientEquivOfIsCompl_apply_mk,
     Submodule.coe_projectionOnto_apply, Submodule.projection_ker_span_singleton_apply hf]
 
-/-- The inverse of `LinearMap.quotientSpanSingletonEquivKer` sends a vector of `ker f` to its class
-in `M ⧸ R ∙ v`. -/
+/-- The inverse of {name}`LinearMap.quotientSpanSingletonEquivKer` sends a vector of $`\ker f` to
+its class in $`M / R \cdot v`. -/
 @[simp]
 theorem LinearMap.quotientSpanSingletonEquivKer_symm_apply {f : M →ₗ[R] R} {v : M}
     (hf : f v = 1) (y : LinearMap.ker f) :
@@ -120,8 +127,8 @@ theorem projective_quotient [Module.Projective R M] (hv : IsUnimodular R v) :
     ((LinearMap.ker f).subtype ∘ₗ (LinearMap.quotientSpanSingletonEquivKer hf).toLinearMap)
     (R ∙ v).mkQ (LinearMap.ext fun x ↦ by simp)
 
-/-- A unimodular vector `v` followed by lifts of the vectors of any basis `b` of `M ⧸ R ∙ v` is a
-basis of `M`. -/
+/-- A unimodular vector {lean}`v` followed by lifts of the vectors of any basis {lean}`b` of
+$`M / R \cdot v` is a basis of {lean}`M`. -/
 theorem exists_basis_finCons (hv : IsUnimodular R v) {m : ℕ} (b : Basis (Fin m) R (M ⧸ R ∙ v)) :
     ∃ e : Basis (Fin (m + 1)) R M, e 0 = v ∧ ∀ i, (R ∙ v).mkQ (e i.succ) = b i := by
   obtain ⟨f, hf⟩ := isUnimodular_iff.mp hv
@@ -159,11 +166,13 @@ theorem finrank_quotient_add_one [Nontrivial R] [Module.Finite R M] [Module.Free
   obtain ⟨e, -, -⟩ := hv.exists_basis_finCons (finBasis R (M ⧸ R ∙ v))
   rw [finrank_eq_card_basis e, Fintype.card_fin]
 
-/-- If the quotient of a finite module of rank `n + 1` by the line through a unimodular vector `v`
-is free, then `v` is the first vector of a basis indexed by `Fin (n + 1)`. Over a local ring or a
-principal ideal domain the quotient is free (`Module.IsUnimodular.free_quotient_of_isLocalRing`,
-`Module.IsUnimodular.free_quotient_of_isPrincipalIdealRing`); in rank two `v` is the first vector
-of a basis over every commutative ring (`Module.IsUnimodular.exists_basis_zero_eq`). -/
+/-- If the quotient of a finite module of rank $`n + 1` by the line through a unimodular vector
+{lean}`v` is free, then {lean}`v` is the first vector of a basis indexed by {lean}`Fin (n + 1)`.
+Over a local ring or a principal ideal domain the quotient is free
+({name}`Module.IsUnimodular.free_quotient_of_isLocalRing`,
+{name}`Module.IsUnimodular.free_quotient_of_isPrincipalIdealRing`); in rank two {lean}`v` is the
+first vector of a basis over every commutative ring
+({name}`Module.IsUnimodular.exists_basis_zero_eq`). -/
 theorem exists_basis_zero_eq_of_free_quotient [Module.Finite R M] [Module.Free R (M ⧸ R ∙ v)]
     {n : ℕ} (hM : finrank R M = n + 1) (hv : IsUnimodular R v) :
     ∃ e : Basis (Fin (n + 1)) R M, e 0 = v := by
@@ -187,9 +196,9 @@ namespace Module
 
 variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
-/-- The scalars `(1 : Submodule R A)` are the line `R ∙ 1`, so the two quotients are free
-together. This moves the freeness instances below to `A ⧸ R ∙ 1`, the quotient in which
-`Module.IsUnimodular.exists_basis_finCons` places the images of a basis. -/
+/-- The scalars {lean}`(1 : Submodule R A)` are the line $`R \cdot 1`, so the two quotients are free
+together. This moves the freeness instances below to $`A / R \cdot 1`, the quotient in which
+{name}`Module.IsUnimodular.exists_basis_finCons` places the images of a basis. -/
 theorem free_quotient_one_iff :
     Module.Free R (A ⧸ (1 : Submodule R A)) ↔ Module.Free R (A ⧸ R ∙ (1 : A)) := by
   rw [Submodule.one_eq_span]
@@ -221,9 +230,9 @@ theorem finrank_quotient_one_add_one [Module.Finite R A] [Nontrivial A] :
   rw [Submodule.one_eq_span]
   exact isUnimodular_one.finrank_quotient_add_one
 
-/-- In a free algebra of rank `n + 1` whose quotient by the scalars is free (for instance over a
-local ring or a principal ideal domain), `1` is the first vector of a basis indexed by
-`Fin (n + 1)`. -/
+/-- In a free algebra of rank $`n + 1` whose quotient by the scalars is free (for instance over a
+local ring or a principal ideal domain), $`1` is the first vector of a basis indexed by
+{lean}`Fin (n + 1)`. -/
 theorem exists_basis_zero_eq_one {n : ℕ} (hA : finrank R A = n + 1) :
     ∃ b : Basis (Fin (n + 1)) R A, b 0 = 1 := by
   rcases subsingleton_or_nontrivial R with _ | _

@@ -7,24 +7,30 @@ module
 
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Basic
 public import TauCeti.LinearAlgebra.Submodule.CompleteFiltration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed tensor coalgebras
 
-The tensor-length completion of tensor words is the product `∏ n, M^{⊗n}`. Its coproduct
-has values in the completed tensor product `∏ p q, M^{⊗p} ⊗ M^{⊗q}`: the `(p,q)` coordinate
-splits the length-`p+q` component. We prove coassociativity and both counit identities in
-coordinates, including the empty blocks. This is a completed coalgebra, not an ordinary
-`Coalgebra` with coproduct in the algebraic tensor square.
+The tensor-length completion of tensor words is the product $`\prod_{n} M^{\otimes n}`. Its
+coproduct has values in the completed tensor product
+$`\prod_{p, q} M^{\otimes p} \otimes M^{\otimes q}`: the $`(p,q)` coordinate splits the
+length-$`p+q` component. We prove coassociativity and both counit identities in coordinates,
+including the empty blocks. This is a completed coalgebra, not an ordinary {name}`Coalgebra` with
+coproduct in the algebraic tensor square.
 
-Finite tensor words embed by `DFinsupp.coeFnLinearMap R`. Their coproduct agrees with the
-completed one after projecting to each bidegree. The length filtration is separated, and
+Finite tensor words embed by {name}`DFinsupp.coeFnLinearMap` over $`R`. Their coproduct agrees with
+the completed one after projecting to each bidegree. The length filtration is separated, and
 compatible finite truncations determine a unique completed word, so the length filtration is
-complete and separated (`isCompleteFiltration_filtration`). Thus the product permits
-infinite length support whereas `TensorWords` is the direct-sum coalgebra.
+complete and separated
+({forward (full := TauCeti.CompletedTensorWords.isCompleteFiltration_filtration)}`isCompleteFiltration_filtration`).
+Thus the product permits infinite length support whereas
+{forward_lean (ns := TauCeti.CompletedTensorWords)}`TensorWords` is the direct-sum coalgebra.
 
-The length-completion convention follows J.-L. Loday and B. Vallette, *Algebraic Operads*,
-Chapters 9--10. All tensor-power identifications reuse Mathlib's `TensorPower.mulEquiv`.
+The length-completion convention follows J.-L. Loday and B. Vallette, _Algebraic Operads_,
+Chapters 9--10. All tensor-power identifications reuse Mathlib's {name}`TensorPower.mulEquiv`.
 -/
 
 public section
@@ -121,7 +127,8 @@ theorem counit_coe (x : TensorWords R M) :
   rw [counit_apply, TensorWords.counit_apply, TensorWords.component_apply]
   rfl
 
-/-- Discard all components of length at least `n`, producing an ordinary finite tensor word. -/
+/-- Discard all components of length at least {lean}`n`, producing an ordinary finite tensor word.
+-/
 noncomputable def truncate (n : ℕ) : CompletedTensorWords R M →ₗ[R] TensorWords R M :=
   DFinsupp.lmk (Finset.range n) ∘ₗ LinearMap.pi fun i ↦ LinearMap.proj i.val
 
@@ -177,7 +184,7 @@ theorem truncate_of (n k : ℕ) (z : TensorPower R k M) :
         (TensorWords.component_of_of_ne R M hkj z)
     split_ifs <;> simp [hz]
 
-/-- The descending length filtration consists of words whose components below `n` vanish. -/
+/-- The descending length filtration consists of words whose components below {lean}`n` vanish. -/
 def filtration (n : ℕ) : Submodule R (CompletedTensorWords R M) :=
   ⨅ k : Fin n, LinearMap.ker (LinearMap.proj k.val)
 
@@ -216,8 +223,8 @@ theorem iInf_filtration_eq_bot : ⨅ n, filtration R M n = ⊥ := by
   exact (mem_filtration R M x (k + 1)).mp (hx' (k + 1)) k
     (Nat.lt_succ_self k)
 
-/-- A word in filtration degree `n` has no coproduct coordinates of total length below `n`.
-This expresses continuity of deconcatenation for the total-length filtration. -/
+/-- A word in filtration degree {lean}`n` has no coproduct coordinates of total length below
+{lean}`n`. This expresses continuity of deconcatenation for the total-length filtration. -/
 theorem deconcatenation_eq_zero_of_mem_filtration {x : CompletedTensorWords R M} {n p q : ℕ}
     (hx : x ∈ filtration R M n) (hpq : p + q < n) :
     deconcatenation R M x p q = 0 := by
@@ -225,7 +232,7 @@ theorem deconcatenation_eq_zero_of_mem_filtration {x : CompletedTensorWords R M}
 
 /-- Completeness for tensor length: every compatible family of finite truncations comes from
 exactly one completed word. The compatibility equation also requires each finite word to be
-supported below its stated cutoff (take `n = m`). -/
+supported below its stated cutoff (take $`n = m`). -/
 theorem existsUnique_of_compatible_truncations (x : ℕ → TensorWords R M)
     (hx : ∀ n m, n ≤ m → truncate R M n (x m) = x n) :
     ∃! y : CompletedTensorWords R M, ∀ n, truncate R M n y = x n := by

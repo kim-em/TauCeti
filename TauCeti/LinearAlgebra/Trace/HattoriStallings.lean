@@ -12,26 +12,28 @@ public import TauCeti.Algebra.Algebra.CyclicQuotient
 public import TauCeti.LinearAlgebra.Basis.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Extension
 public import TauCeti.LinearAlgebra.Trace.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hattori–Stallings trace
 
-For a finite projective left module over an arbitrary ring `R`, the Hattori–Stallings trace
-of an endomorphism takes values in the additive cyclic quotient `R / [R, R]`, implemented
-as `TauCeti.cyclicQuotient ℤ R`. Compute it on a finite free retract by summing the diagonal
-coefficients. The answer is independent of the retract and of its basis, and is cyclic
-across different finite projective modules. In particular it is invariant under linear
-equivalences, commutes with extension of scalars along any ring homomorphism and with
-semilinear equivalences along ring isomorphisms, and is additive on products and split exact
-sequences.
+For a finite projective left module over an arbitrary ring $`R`, the Hattori–Stallings trace of an
+endomorphism takes values in the additive cyclic quotient $`R / [R, R]`, implemented as
+$`\operatorname{cyclicQuotient}(\mathbb{Z}, R)`. Compute it on a finite free retract by summing the
+diagonal coefficients. The answer is independent of the retract and of its basis, and is cyclic
+across different finite projective modules. In particular it is invariant under linear equivalences,
+commutes with extension of scalars along any ring homomorphism and with semilinear equivalences
+along ring isomorphisms, and is additive on products and split exact sequences.
 
-Right modules are covered by taking `R` to be an opposite ring. No commutativity of `R`,
+Right modules are covered by taking $`R` to be an opposite ring. No commutativity of $`R`,
 constant-rank hypothesis, or division by a group order is involved.
 
 ## References
 
 * The Stacks Project, Sections 64.4–64.5, traces on finite projective modules.
-* H. Bass, *Algebraic K-theory*, Chapter II, Section 4 (the universal trace).
+* H. Bass, _Algebraic K-theory_, Chapter II, Section 4 (the universal trace).
 -/
 
 public section
@@ -48,7 +50,7 @@ variable {R : Type*} [Ring R]
 variable {M N : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
 /-- The diagonal sum in the additive cyclic quotient, computed in a finite basis.
-Over a noncommutative ring the codomain is an additive group, not an `R`-module. -/
+Over a noncommutative ring the codomain is an additive group, not an {lean}`R`-module. -/
 def hattoriStallingsTrace {ι : Type*} [Fintype ι] (b : Basis ι R M) :
     Module.End R M →+ TauCeti.cyclicQuotient ℤ R where
   toFun f := (TauCeti.commutatorSubmodule ℤ R).mkQ (∑ i, b.repr (f (b i)) i)
@@ -114,7 +116,7 @@ variable {M N : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R 
 
 variable (R M) in
 /-- The Hattori–Stallings trace of an endomorphism of a finite projective left module.
-It is characterized by `hattoriStallingsTrace_eq_of_retract`, so does not depend on the
+It is characterized by {forward}`hattoriStallingsTrace_eq_of_retract`, so does not depend on the
 finite free retract chosen in its construction. -/
 def hattoriStallingsTrace [Module.Finite R M] [Module.Projective R M] :
     Module.End R M →+ TauCeti.cyclicQuotient ℤ R := by
@@ -230,10 +232,10 @@ theorem hattoriStallingsTrace_eq_zero_of_subsingleton [Module.Finite R M]
     hattoriStallingsTrace R M f = 0 := by
   rw [Subsingleton.elim f 0, map_zero]
 
-/-- **Extension of scalars commutes with the Hattori–Stallings trace.** For any ring homomorphism
-`φ : R →+* S` of possibly noncommutative rings and any endomorphism `f` of a finite projective left
-`R`-module `M`, the Hattori–Stallings trace of `S ⊗_R f` on `S ⊗_R M` is the image under `φ` of the
-Hattori–Stallings trace of `f`. -/
+/-- *Extension of scalars commutes with the Hattori–Stallings trace.* For any ring homomorphism
+{lean}`φ : R →+* S` of possibly noncommutative rings and any endomorphism {lean}`f` of a finite
+projective left {lean}`R`-module {lean}`M`, the Hattori–Stallings trace of $`S \otimes_R f` on
+$`S \otimes_R M` is the image under {lean}`φ` of the Hattori–Stallings trace of {lean}`f`. -/
 @[simp]
 theorem hattoriStallingsTrace_balancedExtension_map {S : Type*} [Ring S] (φ : R →+* S)
     [Module.Finite R M] [Module.Projective R M] (f : Module.End R M) :
@@ -267,10 +269,11 @@ variable {R S M M' : Type*} [Ring R] [Ring S]
   [Module.Finite R M] [Module.Projective R M] [Module.Finite S M'] [Module.Projective S M']
   {σ : R →+* S} {σ' : S →+* R} [RingHomInvPair σ σ'] [RingHomInvPair σ' σ]
 
-/-- **Semilinear equivalences twist the Hattori–Stallings trace.** If `j : M ≃ₛₗ[σ] M'` is a
-semilinear equivalence along mutually inverse ring homomorphisms `σ : R →+* S` and `σ' : S →+* R`,
-and `T : M →ₗ[R] M` and `T' : M' →ₗ[S] M'` satisfy `T' (j x) = j (T x)`, then
-`Tr_HS(T') = σ(Tr_HS(T))`. -/
+/-- *Semilinear equivalences twist the Hattori–Stallings trace.* If {lean}`j : M ≃ₛₗ[σ] M'` is a
+semilinear equivalence along mutually inverse ring homomorphisms {lean}`σ : R →+* S` and
+{lean}`σ' : S →+* R`, and {lean}`T : M →ₗ[R] M` and {lean}`T' : M' →ₗ[S] M'` satisfy
+{lean}`∀ x, T' (j x) = j (T x)`, then
+$`\operatorname{Tr}_{HS}(T') = \sigma(\operatorname{Tr}_{HS}(T))`. -/
 theorem hattoriStallingsTrace_eq_cyclicQuotientRingHomMap (j : M ≃ₛₗ[σ] M')
     {T : M →ₗ[R] M} {T' : M' →ₗ[S] M'} (h : ∀ x, T' (j x) = j (T x)) :
     LinearMap.hattoriStallingsTrace S M' T' =
@@ -302,8 +305,8 @@ theorem hattoriStallingsTrace_eq_projectiveTrace (f : Module.End R M) :
   simp only [Matrix.trace, Matrix.diag_apply, LinearMap.toMatrix_apply]
 
 open TauCeti (BalancedExtension) in
-/-- For an `R`-algebra `S` (not necessarily commutative), the Hattori–Stallings trace commutes
-with `LinearMap.baseChange`. -/
+/-- For an {lean}`R`-algebra {lean}`S` (not necessarily commutative), the Hattori–Stallings trace
+commutes with {name}`LinearMap.baseChange`. -/
 @[simp]
 theorem hattoriStallingsTrace_baseChange {S : Type*} [Ring S] [Algebra R S]
     (f : Module.End R M) :

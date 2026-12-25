@@ -9,64 +9,77 @@ public import Mathlib.LinearAlgebra.FixedSubmodule
 public import Mathlib.LinearAlgebra.TensorPower.Basic
 public import TauCeti.LinearAlgebra.PiTensorProduct.Basis.Basic
 public import TauCeti.LinearAlgebra.TensorPower.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric tensors
 
-For a module `M` over a commutative semiring `R` and `n : ℕ`, the symmetric tensors of degree `n`
-are the tensors in `⨂[R]^n M` fixed by every permutation of the `n` factors. They form the
-submodule `TensorPower.symmetricTensors R M n`, the intersection over `σ : Equiv.Perm (Fin n)` of
-the fixed submodules of the reindexing equivalences; over a ring this is the intersection of the
-kernels of `reindex σ - id`.
+For a module $`M` over a commutative semiring $`R` and $`n : \mathbb{N}`, the symmetric tensors of
+degree $`n` are the tensors in $`\bigotimes[R]^n M` fixed by every permutation of the $`n` factors.
+They form the submodule {forward}`TensorPower.symmetricTensors` of $`R`, $`M` and $`n`, the
+intersection over {forward_lean (ns := TensorPower)}`(σ : Equiv.Perm (Fin n))` of the fixed
+submodules of the reindexing equivalences; over a ring this is the intersection of the kernels of
+$`\operatorname{reindex}(\sigma) - id`.
 
-These are the invariants of the symmetric group acting on `⨂[R]^n M`, not the coinvariants: the
-latter are Mathlib's symmetric power `Sym[R]^n M`, a quotient of `⨂[R]^n M`. The two differ
-integrally: for `M = ℤ e ⊕ ℤ f`, the symmetric tensors of degree `2` are spanned by `e ⊗ e`,
-`e ⊗ f + f ⊗ e` and `f ⊗ f`, whose images in `Sym[ℤ]^2 M` do not span the class of `e ⊗ f`.
-For the binary tensor product `M ⊗[R] M`, the tensors fixed by the flip are
-`TauCeti.symmetricTensors`.
+These are the invariants of the symmetric group acting on $`\bigotimes[R]^n M`, not the
+coinvariants: the latter are Mathlib's symmetric power $`\operatorname{Sym}[R]^n M`, a quotient of
+$`\bigotimes[R]^n M`. The two differ integrally: for $`M = \mathbb{Z} e \oplus \mathbb{Z} f`, the
+symmetric tensors of degree $`2` are spanned by $`e \otimes e`, $`e \otimes f + f \otimes e` and
+$`f \otimes f`, whose images in $`\operatorname{Sym}[\mathbb{Z}]^2 M` do not span the class of
+$`e \otimes f`. For the binary tensor product $`M \otimes_{R} M`, the tensors fixed by the flip are
+{name (scope := "TauCeti.LinearAlgebra.TensorProduct.Symmetric")}`TauCeti.symmetricTensors`.
 
-For a basis `b` of `M`, the coordinates of a tensor in the product basis `b ⊗ ⋯ ⊗ b` are indexed
-by words `w : Fin n → κ`, and a tensor is symmetric exactly when its coordinates are invariant under
-reindexing the words (`TensorPower.mem_symmetricTensors_iff_repr`). This rests on
-`Basis.piTensorProduct_repr_reindex`: reindexing the factors of a tensor reindexes its coordinates.
-In particular, over a nontrivial ring, the pure tensor `b (w 0) ⊗ ⋯ ⊗ b (w (n - 1))` is symmetric
-only when the word `w` is constant, so `e₀ ⊗ e₁` is not symmetric.
+For a basis $`b` of $`M`, the coordinates of a tensor in the product basis
+$`b \otimes \cdots \otimes b` are indexed by words
+{forward_lean (ns := TensorPower)}`(w : Fin n → κ)`, and a tensor is symmetric exactly when its
+coordinates are invariant under reindexing the words
+({forward}`TensorPower.mem_symmetricTensors_iff_repr`). This rests on
+{name}`Basis.piTensorProduct_repr_reindex`: reindexing the factors of a tensor reindexes its
+coordinates. In particular, over a nontrivial ring, the pure tensor
+$`b (w 0) \otimes \cdots \otimes b (w (n - 1))` is symmetric only when the word $`w` is constant, so
+$`e_0 \otimes e_1` is not symmetric.
 
 In degrees zero and one there is no nontrivial permutation, so every tensor is symmetric, and the
-symmetric tensors are identified with the scalars and with `M` respectively.
+symmetric tensors are identified with the scalars and with $`M` respectively.
 
-A linear map `f : M → N` induces `TensorPower.mapSymmetricTensors f n`, applying `f` to every
-factor. This is functorial, sends `m ⊗ ⋯ ⊗ m` to `f m ⊗ ⋯ ⊗ f m`, and is homogeneous of degree `n`
-in `f`: in degree zero every `f` induces the identity of the scalars, while in positive degree the
-zero map induces zero.
+A linear map $`f : M \to N` induces {forward}`TensorPower.mapSymmetricTensors` of $`f` in degree
+$`n`, applying $`f` to every factor. This is functorial, sends $`m \otimes \cdots \otimes m` to
+$`f m \otimes \cdots \otimes f m`, and is homogeneous of degree $`n` in $`f`: in degree zero every
+$`f` induces the identity of the scalars, while in positive degree the zero map induces zero.
 
 ## Main declarations
 
-* `TensorPower.symmetricTensors R M n`: the submodule of symmetric tensors, with membership
-  criterion `TensorPower.mem_symmetricTensors`.
-* `TensorPower.tprod_const_mem_symmetricTensors`: the tensor `m ⊗ ⋯ ⊗ m` is symmetric.
-* `TensorPower.mem_symmetricTensors_iff_repr`: symmetric tensors are those whose coordinates in a
-  product basis are invariant under permutations of the words.
-* `TensorPower.tprod_basis_mem_symmetricTensors_iff`: over a nontrivial ring, a pure tensor of
-  basis vectors is symmetric exactly when all its letters agree.
-* `TensorPower.symmetricTensors_eq_top_of_le_one`, `TensorPower.symmetricTensorsZeroEquiv`,
-  `TensorPower.symmetricTensorsOneEquiv`: the symmetric tensors of degree zero and one.
-* `TensorPower.mapSymmetricTensors f n`: the map induced by a linear map `f`, with
-  `TensorPower.mapSymmetricTensors_id`, `TensorPower.mapSymmetricTensors_comp` and
-  `TensorPower.mapSymmetricTensors_smul`.
-* `TensorPower.subtype_comp_mapSymmetricTensors`: the inclusion into the ordinary tensor power
-  commutes with the induced maps.
+* {forward}`TensorPower.symmetricTensors` of $`R`, $`M` and $`n`: the submodule of symmetric
+  tensors, with membership criterion {forward}`TensorPower.mem_symmetricTensors`.
+* {forward}`TensorPower.tprod_const_mem_symmetricTensors`: the tensor $`m \otimes \cdots \otimes m`
+  is symmetric.
+* {forward}`TensorPower.mem_symmetricTensors_iff_repr`: symmetric tensors are those whose
+  coordinates in a product basis are invariant under permutations of the words.
+* {forward}`TensorPower.tprod_basis_mem_symmetricTensors_iff`: over a nontrivial ring, a pure tensor
+  of basis vectors is symmetric exactly when all its letters agree.
+* {forward}`TensorPower.symmetricTensors_eq_top_of_le_one`,
+  {forward}`TensorPower.symmetricTensorsZeroEquiv`, {forward}`TensorPower.symmetricTensorsOneEquiv`:
+  the symmetric tensors of degree zero and one.
+* {forward}`TensorPower.mapSymmetricTensors` of $`f` in degree $`n`: the map induced by a linear map
+  $`f`, with {forward}`TensorPower.mapSymmetricTensors_id`,
+  {forward}`TensorPower.mapSymmetricTensors_comp` and
+  {forward}`TensorPower.mapSymmetricTensors_smul`.
+* {forward}`TensorPower.subtype_comp_mapSymmetricTensors`: the inclusion into the ordinary tensor
+  power commutes with the induced maps.
 
-* `TensorPower.completedSymmetricTensors R M`: the product of `TensorPower.symmetricTensors R M n`
-  over all degrees, with projections `LinearMap.proj`, finite restriction
-  `TensorPower.truncateCompletedSymmetricTensors` and degree filtration
-  `TensorPower.completedSymmetricTensorsFiltration`. This is a degree completion, not an
+* {forward}`TensorPower.completedSymmetricTensors` of $`R` and $`M`: the product of
+  {forward_lean}`TensorPower.symmetricTensors R M n` over all degrees, with projections
+  {name}`LinearMap.proj`, finite restriction
+  {forward}`TensorPower.truncateCompletedSymmetricTensors` and degree filtration
+  {forward}`TensorPower.completedSymmetricTensorsFiltration`. This is a degree completion, not an
   identification with an adic completion.
 
 ## References
 
-* [N. Roby, *Lois polynômes et lois formelles en théorie des modules* (1963), III §5][Roby-1963]
+* {cite "Roby-1963"}[N. Roby, _Lois polynômes et lois formelles en théorie des modules_ (1963), III
+  §5]
 -/
 
 public section
@@ -79,23 +92,24 @@ variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
 namespace TensorPower
 
 variable (R M) in
-/-- The symmetric tensors of degree `n`: the tensors in `⨂[R]^n M` fixed by every permutation of
-the factors. -/
+/-- The symmetric tensors of degree {lean}`n`: the tensors in $`\bigotimes[R]^n M` fixed by every
+permutation of the factors. -/
 def symmetricTensors (n : ℕ) : Submodule R (⨂[R]^n M) :=
   ⨅ σ : Equiv.Perm (Fin n), (reindex R (fun _ ↦ M) σ).toLinearMap.fixedSubmodule
 
 variable (R M) in
 /-- The degree completion of symmetric tensors, the product of the invariant modules
-`symmetricTensors R M n` over all degrees `n`. -/
+{name}`symmetricTensors` of {lean}`R`, {lean}`M` and $`n` over all degrees $`n`. -/
 abbrev completedSymmetricTensors := ∀ n : ℕ, symmetricTensors R M n
 
-/-- The `R`-linear restriction of `completedSymmetricTensors R M` to degrees `0` through `N`. -/
+/-- The {lean}`R`-linear restriction of {lean}`completedSymmetricTensors R M` to degrees $`0`
+through {lean}`N`. -/
 def truncateCompletedSymmetricTensors (N : ℕ) :
     completedSymmetricTensors R M →ₗ[R] (∀ j : Fin (N + 1), symmetricTensors R M j.val) :=
   LinearMap.pi fun j ↦ LinearMap.proj j.val
 
-/-- The coefficient at `j` in the finite truncation is the original coefficient at degree
-`j.val`. -/
+/-- The coefficient at {lean}`j` in the finite truncation is the original coefficient at degree
+{lean}`j.val`. -/
 @[simp]
 theorem truncateCompletedSymmetricTensors_apply {N : ℕ} (x : completedSymmetricTensors R M)
     (j : Fin (N + 1)) : truncateCompletedSymmetricTensors N x j = x j.val := by
@@ -104,7 +118,7 @@ theorem truncateCompletedSymmetricTensors_apply {N : ℕ} (x : completedSymmetri
       LinearMap.pi_apply (fun i : Fin (N + 1) ↦ LinearMap.proj i.val) x j
     _ = x j.val := LinearMap.proj_apply j.val x
 
-/-- As linear maps, restriction along `Fin.castLE` composed with the larger truncation
+/-- As linear maps, restriction along {name}`Fin.castLE` composed with the larger truncation
 is the smaller truncation. -/
 @[simp]
 theorem truncateCompletedSymmetricTensors_castLE_comp {N N' : ℕ} (h : N ≤ N') :
@@ -115,12 +129,12 @@ theorem truncateCompletedSymmetricTensors_castLE_comp {N N' : ℕ} (h : N ≤ N'
     Fin.val_castLE]
 
 variable (R M) in
-/-- The degree filtration on `completedSymmetricTensors R M`: the submodule of series whose
-coefficients through degree `N` vanish. -/
+/-- The degree filtration on {lean}`completedSymmetricTensors R M`: the submodule of series whose
+coefficients through degree {lean}`N` vanish. -/
 def completedSymmetricTensorsFiltration (N : ℕ) : Submodule R (completedSymmetricTensors R M) :=
   LinearMap.ker (truncateCompletedSymmetricTensors N)
 
-/-- Membership in the degree filtration is equivalent to vanishing through degree `N`. -/
+/-- Membership in the degree filtration is equivalent to vanishing through degree {lean}`N`. -/
 @[simp]
 theorem mem_completedSymmetricTensorsFiltration_iff {N : ℕ} {x : completedSymmetricTensors R M} :
     x ∈ completedSymmetricTensorsFiltration R M N ↔ ∀ n ≤ N, x n = 0 := by
@@ -149,13 +163,13 @@ theorem reindex_comp_subtype_symmetricTensors (σ : Equiv.Perm (Fin n)) :
       (symmetricTensors R M n).subtype :=
   LinearMap.ext fun t ↦ mem_symmetricTensors.mp t.property σ
 
-/-- The tensor `m ⊗ ⋯ ⊗ m` is symmetric. -/
+/-- The tensor $`m \otimes \cdots \otimes m` is symmetric. -/
 theorem tprod_const_mem_symmetricTensors (m : M) :
     (tprod R fun _ : Fin n ↦ m) ∈ symmetricTensors R M n :=
   mem_symmetricTensors.mpr fun σ ↦ by rw [reindex_tprod]
 
-/-- A tensor is symmetric exactly when its coordinates in the product basis of a basis `b` of `M`
-are invariant under reindexing the words by permutations. -/
+/-- A tensor is symmetric exactly when its coordinates in the product basis of a basis {lean}`b` of
+{lean}`M` are invariant under reindexing the words by permutations. -/
 theorem mem_symmetricTensors_iff_repr {κ : Type*} (b : Basis κ R M) {t : ⨂[R]^n M} :
     t ∈ symmetricTensors R M n ↔ ∀ (σ : Equiv.Perm (Fin n)) (w : Fin n → κ),
       (Basis.piTensorProduct fun _ ↦ b).repr t (w ∘ σ) =
@@ -190,8 +204,8 @@ theorem symmetricTensors_eq_top_of_le_one (hn : n ≤ 1) : symmetricTensors R M 
   rw [Subsingleton.elim σ (Equiv.refl _), reindex_refl, LinearEquiv.refl_apply]
 
 variable (R M) in
-/-- The symmetric tensors of degree zero are the scalars: every tensor of degree zero is
-symmetric, and `⨂[R]^0 M` is identified with `R` by `TensorPower.algebraMap₀`. -/
+/-- The symmetric tensors of degree zero are the scalars: every tensor of degree zero is symmetric,
+and $`\bigotimes[R]^0 M` is identified with {lean}`R` by {name}`TensorPower.algebraMap₀`. -/
 def symmetricTensorsZeroEquiv : symmetricTensors R M 0 ≃ₗ[R] R :=
   (LinearEquiv.ofTop _ (symmetricTensors_eq_top_of_le_one zero_le_one)).trans algebraMap₀.symm
 
@@ -200,15 +214,16 @@ theorem symmetricTensorsZeroEquiv_apply (t : symmetricTensors R M 0) :
     symmetricTensorsZeroEquiv R M t = algebraMap₀.symm (t : ⨂[R]^0 M) :=
   (rfl)
 
-/-- The symmetric tensor of degree zero with scalar `r` is the tensor `algebraMap₀ r`. -/
+/-- The symmetric tensor of degree zero with scalar {lean}`r` is the tensor
+{lean}`(algebraMap₀ r : ⨂[R]^0 M)`. -/
 @[simp]
 theorem coe_symmetricTensorsZeroEquiv_symm_apply (r : R) :
     ((symmetricTensorsZeroEquiv R M).symm r : ⨂[R]^0 M) = algebraMap₀ r :=
   (rfl)
 
 variable (R M) in
-/-- The symmetric tensors of degree one are the vectors: every tensor of degree one is
-symmetric, and `⨂[R]^1 M` is identified with `M` by `TauCeti.TensorPower.oneEquiv`. -/
+/-- The symmetric tensors of degree one are the vectors: every tensor of degree one is symmetric,
+and $`\bigotimes[R]^1 M` is identified with {lean}`M` by {name}`TauCeti.TensorPower.oneEquiv`. -/
 noncomputable def symmetricTensorsOneEquiv : symmetricTensors R M 1 ≃ₗ[R] M :=
   (LinearEquiv.ofTop _ (symmetricTensors_eq_top_of_le_one le_rfl)).trans
     (TauCeti.TensorPower.oneEquiv R M)
@@ -237,8 +252,8 @@ theorem map_mem_symmetricTensors (f : M →ₗ[R] N) {t : ⨂[R]^n M}
   mem_symmetricTensors.mpr fun σ ↦ by
     rw [← map_reindex (fun _ ↦ f) σ t, mem_symmetricTensors.mp ht σ]
 
-/-- A linear map `f : M → N` induces the linear map between symmetric tensors of degree `n` that
-applies `f` to every tensor factor. -/
+/-- A linear map $`f : M \to N` induces the linear map between symmetric tensors of degree {lean}`n`
+that applies {lean}`f` to every tensor factor. -/
 def mapSymmetricTensors (f : M →ₗ[R] N) (n : ℕ) :
     symmetricTensors R M n →ₗ[R] symmetricTensors R N n :=
   (PiTensorProduct.map fun _ ↦ f).restrict fun _ ↦ map_mem_symmetricTensors f
@@ -255,7 +270,8 @@ theorem subtype_comp_mapSymmetricTensors (f : M →ₗ[R] N) (n : ℕ) :
       PiTensorProduct.map (fun _ : Fin n ↦ f) ∘ₗ (symmetricTensors R M n).subtype :=
   LinearMap.ext fun t ↦ coe_mapSymmetricTensors_apply f t
 
-/-- The map on symmetric tensors sends the diagonal tensor `m ⊗ ⋯ ⊗ m` to `f m ⊗ ⋯ ⊗ f m`. -/
+/-- The map on symmetric tensors sends the diagonal tensor $`m \otimes \cdots \otimes m` to
+$`f m \otimes \cdots \otimes f m`. -/
 @[simp]
 theorem mapSymmetricTensors_tprod_const (f : M →ₗ[R] N) (m : M) :
     mapSymmetricTensors f n ⟨tprod R fun _ ↦ m, tprod_const_mem_symmetricTensors m⟩ =
@@ -278,8 +294,8 @@ theorem mapSymmetricTensors_comp (f : M →ₗ[R] N) (g : N →ₗ[R] P) (n : �
   ext t
   simp [PiTensorProduct.map_comp]
 
-/-- Scaling a linear map by `c` scales the induced map on symmetric tensors of degree `n` by
-`c ^ n`. -/
+/-- Scaling a linear map by {lean}`c` scales the induced map on symmetric tensors of degree
+{lean}`n` by $`c^n`. -/
 theorem mapSymmetricTensors_smul (c : R) (f : M →ₗ[R] N) (n : ℕ) :
     mapSymmetricTensors (c • f) n = c ^ n • mapSymmetricTensors f n := by
   ext t
@@ -289,7 +305,7 @@ theorem mapSymmetricTensors_smul (c : R) (f : M →ₗ[R] N) (n : ℕ) :
   simp [h]
 
 /-- The zero map induces zero on symmetric tensors of every positive degree. In degree zero it
-induces the identity instead (`symmetricTensorsZeroEquiv_mapSymmetricTensors`). -/
+induces the identity instead ({forward}`symmetricTensorsZeroEquiv_mapSymmetricTensors`). -/
 theorem mapSymmetricTensors_zero (hn : n ≠ 0) :
     mapSymmetricTensors (0 : M →ₗ[R] N) n = 0 := by
   rw [← zero_smul R (0 : M →ₗ[R] N), mapSymmetricTensors_smul, zero_pow hn, zero_smul]
@@ -302,7 +318,7 @@ theorem symmetricTensorsZeroEquiv_mapSymmetricTensors (f : M →ₗ[R] N)
       symmetricTensorsZeroEquiv R M t := by
   simp [symmetricTensorsZeroEquiv_apply]
 
-/-- In degree one the induced map is `f`, through the identification with the vectors. -/
+/-- In degree one the induced map is {lean}`f`, through the identification with the vectors. -/
 @[simp]
 theorem symmetricTensorsOneEquiv_mapSymmetricTensors (f : M →ₗ[R] N)
     (t : symmetricTensors R M 1) :

@@ -9,22 +9,25 @@ public import TauCeti.Logic.Modal.Semantics
 public import Mathlib.Data.Set.Card
 public import Mathlib.Order.Setoid.Basic
 import Mathlib.Data.Fintype.Powerset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filtrations of Kripke models
 
-A filtration identifies worlds satisfying the same formulas in a set `Φ`. The accessibility
+A filtration identifies worlds satisfying the same formulas in a set $`\Phi`. The accessibility
 relation on the quotient can vary, subject to two conditions. It must retain each original
-arrow and respect the obligations imposed by boxed formulas in `Φ`.
+arrow and respect the obligations imposed by boxed formulas in $`\Phi`.
 
-* `TauCeti.Modal.sat_filtration_iff` proves that all such relations preserve the truth
-  of formulas in `Φ` when `Φ` is closed under subformulas.
-* `TauCeti.Modal.card_quotient_agreeSetoid_le` bounds the number of classes for finite `Φ`
-  by counting possible subsets of true formulas. This bound needs no closure assumption.
+* {forward}`TauCeti.Modal.sat_filtration_iff` proves that all such relations preserve the truth
+  of formulas in $`\Phi` when $`\Phi` is closed under subformulas.
+* {forward}`TauCeti.Modal.card_quotient_agreeSetoid_le` bounds the number of classes for finite
+  $`\Phi` by counting possible subsets of true formulas. This bound needs no closure assumption.
 
 ## References
 
-* Richard Zach, *Boxes and Diamonds*, Fall 2025, Definitions 5.2 and 5.4,
+* Richard Zach, _Boxes and Diamonds_, Fall 2025, Definitions 5.2 and 5.4,
   Theorem 5.5 and Proposition 5.12, pp. 79–85. There is no separate diamond
   clause here since possibility abbreviates a formula in necessity and negation.
 -/
@@ -39,7 +42,7 @@ variable {α W : Type*}
 
 variable (R : W → W → Prop) (V : α → Set W) (Φ : Set (Formula α))
 
-/-- Worlds are identified when they agree on the truth of all formulas in `Φ`. -/
+/-- Worlds are identified when they agree on the truth of all formulas in {lean}`Φ`. -/
 def agreeSetoid : Setoid W :=
   Setoid.ker fun x => {φ : Φ | Sat R V x φ}
 
@@ -47,12 +50,12 @@ def agreeSetoid : Setoid W :=
 def filtrationVal (p : α) : Set (Quotient (agreeSetoid R V Φ)) :=
   Quotient.mk _ '' V p
 
-/-- The accessibility relation on a filtration through `Φ`. -/
+/-- The accessibility relation on a filtration through {lean}`Φ`. -/
 structure IsFiltration
     (R' : Quotient (agreeSetoid R V Φ) → Quotient (agreeSetoid R V Φ) → Prop) : Prop where
   /-- Each original arrow descends to an arrow on classes. -/
   map_rel : ∀ {x y}, R x y → R' (Quotient.mk _ x) (Quotient.mk _ y)
-  /-- Boxed formulas in `Φ` constrain every successor of their class. -/
+  /-- Boxed formulas in {lean}`Φ` constrain every successor of their class. -/
   sat_of_box : ∀ {x y φ}, R' (Quotient.mk _ x) (Quotient.mk _ y) →
     box φ ∈ Φ → Sat R V x (box φ) → Sat R V y φ
 
@@ -73,19 +76,19 @@ variable {R V Φ}
   rw [agreeSetoid, Setoid.ker_def]
   simp only [Set.ext_iff, Set.mem_ofPred_eq, Subtype.forall]
 
-/-- Two quotient classes coincide exactly when the representatives agree on `Φ`. -/
+/-- Two quotient classes coincide exactly when the representatives agree on {lean}`Φ`. -/
 @[simp] theorem agreeSetoid_mk_eq_iff {x y : W} :
     Quotient.mk (agreeSetoid R V Φ) x = Quotient.mk _ y ↔
       ∀ φ ∈ Φ, (Sat R V x φ ↔ Sat R V y φ) :=
   Quotient.eq.trans agreeSetoid_iff
 
 /-- Membership in the filtered valuation is witnessed by a representative, whether
-or not `var p` belongs to `Φ`. -/
+or not {lean}`var p` belongs to {lean}`Φ`. -/
 theorem mem_filtrationVal_iff {p : α} {q : Quotient (agreeSetoid R V Φ)} :
     q ∈ filtrationVal R V Φ p ↔ ∃ x ∈ V p, Quotient.mk _ x = q :=
   Set.mem_image _ _ _
 
-/-- For a variable in `Φ`, the valuation at a class can be read at any representative. -/
+/-- For a variable in {lean}`Φ`, the valuation at a class can be read at any representative. -/
 @[simp] theorem mem_filtrationVal_iff_of_mem {p : α} (hp : var p ∈ Φ) (x : W) :
     Quotient.mk _ x ∈ filtrationVal R V Φ p ↔ x ∈ V p := by
   rw [mem_filtrationVal_iff]

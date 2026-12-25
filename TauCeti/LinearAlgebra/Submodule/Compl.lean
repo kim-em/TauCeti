@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.Projection
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.RingTheory.LocalRing.Module
 import Mathlib.LinearAlgebra.Dimension.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complementary submodules under restriction, quotients and products
@@ -17,47 +20,52 @@ import Mathlib.LinearAlgebra.Dimension.Localization
 Complementarity under restriction, quotients and products, and finite free complements over
 local rings.
 
-**Restriction to a subspace.** Mathlib's `Submodule.isCompl_comap_subtype_of_isCompl_of_le`
+*Restriction to a subspace.* Mathlib's {name}`Submodule.isCompl_comap_subtype_of_isCompl_of_le`
 restricts a complementary pair to a subspace that contains one of the two. This file characterises
-complementarity of the restrictions of an arbitrary pair to a subspace `U`: the two intersections
-with `U` must be disjoint and span `U`. For a general `U` spanning is a genuine condition, not a
+complementarity of the restrictions of an arbitrary pair to a subspace $`U`: the two intersections
+with $`U` must be disjoint and span $`U`. For a general $`U` spanning is a genuine condition, not a
 consequence of the pair spanning the ambient module.
 
-**Quotients.** The images of two submodules `A` and `B` in `M ⧸ p` are complementary exactly when
-`A ⊔ p` and `B ⊔ p` meet in `p` and `A`, `B` and `p` together span `M`. This is the form in which
-opposedness of filtrations induced on a graded piece is checked in the ambient module. Read through
-complements, the isomorphism of quotients `M ⧸ p ≃ M' ⧸ q` induced by a linear isomorphism carrying
-`p` to `q` is the restriction of that isomorphism to the complements.
+*Quotients.* The images of two submodules $`A` and $`B` in $`M / p` are complementary exactly when
+$`A \sqcup p` and $`B \sqcup p` meet in $`p` and $`A`, $`B` and $`p` together span $`M`. This is the
+form in which opposedness of filtrations induced on a graded piece is checked in the ambient module.
+Read through complements, the isomorphism of quotients $`M / p \simeq M' / q` induced by a linear
+isomorphism carrying $`p` to $`q` is the restriction of that isomorphism to the complements.
 
-**Products.** Complementarity is also preserved by products: a complementary pair in `E` and one in
-`F` give a complementary pair in `E × F` (`IsCompl.prod`), and complementary pairs in every
-factor of a family give a complementary pair of products of submodules (`IsCompl.pi`). This is
-what lets a direct-sum decomposition be built factor by factor, and it is used that way for the
-doubled totally real modules in `TauCeti/LinearAlgebra/TotallyReal/Basic.lean`.
+*Products.* Complementarity is also preserved by products: a complementary pair in $`E` and one in
+$`F` give a complementary pair in $`E \times F` ({forward}`IsCompl.prod`), and complementary pairs
+in every factor of a family give a complementary pair of products of submodules
+({forward}`IsCompl.pi`). This is what lets a direct-sum decomposition be built factor by factor, and
+it is used that way for the doubled totally real modules in
+{module -checked}`TauCeti.LinearAlgebra.TotallyReal.Basic`.
 
 A complement in a finite flat module over a local ring is finite free
-(`Submodule.finite_free_of_isCompl`). In particular this applies to finite free ambient modules.
-So a complemented submodule of full rank is the whole module
-(`Submodule.eq_top_of_isCompl_of_finrank_eq`).
+({forward}`Submodule.finite_free_of_isCompl`). In particular this applies to finite free ambient
+modules. So a complemented submodule of full rank is the whole module
+({forward}`Submodule.eq_top_of_isCompl_of_finrank_eq`).
 
 ## Main results
 
-* `Submodule.isCompl_comap_subtype_iff`: two submodules restrict to a complementary pair of
-  submodules of `U` exactly when their intersections with `U` are disjoint and span `U`.
-* `Submodule.isCompl_map_mkQ_iff`: complementarity of images in a quotient, read in the
+* {forward}`Submodule.isCompl_comap_subtype_iff`: two submodules restrict to a complementary pair of
+  submodules of $`U` exactly when their intersections with $`U` are disjoint and span $`U`.
+* {forward}`Submodule.isCompl_map_mkQ_iff`: complementarity of images in a quotient, read in the
   ambient module.
-* `Submodule.quotientEquiv_trans_quotientEquivOfIsCompl`: an isomorphism of quotients induced by a
-  linear isomorphism, read through matching complements, is its restriction to the complements.
-* `IsCompl.prod`: a product of complementary pairs is complementary.
-* `LinearEquiv.exists_isCompl_of_prod`: a product splitting `e : V ≃ₗ[R] H × W` identifying `H`
-  with `H × {0}` induces a complement `Z` of `H` and an equivalence `W ≃ₗ[R] Z` matching `e.symm`.
-* `IsCompl.pi`: the products of the members of a family of complementary pairs are complementary.
-* `Submodule.finite_free_of_isCompl`: a direct summand of a finite flat module over a local ring
-  is finite free.
-* `Submodule.eq_top_of_isCompl_of_finrank_eq`: over a local ring, a complemented submodule of a
-  finite flat module with the module's rank is the whole module.
-* `Submodule.finrank_lt_of_isCompl_of_ne_bot`: over a domain satisfying rank-nullity, a nonzero
-  summand of a finite torsion-free module has a complement of strictly smaller rank.
+* {forward}`Submodule.quotientEquiv_trans_quotientEquivOfIsCompl`: an isomorphism of quotients
+  induced by a linear isomorphism, read through matching complements, is its restriction to the
+  complements.
+* {forward}`IsCompl.prod`: a product of complementary pairs is complementary.
+* {forward}`LinearEquiv.exists_isCompl_of_prod`: a product splitting $`e`, an $`R`-linear
+  equivalence from $`V` to $`H \times W`, identifying $`H` with $`H \times \{0\}` induces a
+  complement $`Z` of $`H` and an equivalence of $`R`-modules from $`W` to $`Z` matching
+  {name}`LinearEquiv.symm` of $`e`.
+* {forward}`IsCompl.pi`: the products of the members of a family of complementary pairs are
+  complementary.
+* {forward}`Submodule.finite_free_of_isCompl`: a direct summand of a finite flat module over a local
+  ring is finite free.
+* {forward}`Submodule.eq_top_of_isCompl_of_finrank_eq`: over a local ring, a complemented submodule
+  of a finite flat module with the module's rank is the whole module.
+* {forward}`Submodule.finrank_lt_of_isCompl_of_ne_bot`: over a domain satisfying rank-nullity, a
+  nonzero summand of a finite torsion-free module has a complement of strictly smaller rank.
 -/
 
 public section
@@ -66,16 +74,16 @@ universe u v
 
 namespace Submodule
 
-/-- The traces of `A` and `B` on a subspace `U` are complementary in `U` exactly when the two
-intersections with `U` are disjoint and together span `U`. -/
+/-- The traces of {lean}`A` and {lean}`B` on a subspace {lean}`U` are complementary in {lean}`U`
+exactly when the two intersections with {lean}`U` are disjoint and together span {lean}`U`. -/
 theorem isCompl_comap_subtype_iff {R : Type u} {M : Type v} [Semiring R] [AddCommMonoid M]
     [Module R M] {U A B : Submodule R M} :
     IsCompl (A.comap U.subtype) (B.comap U.subtype) ↔
       Disjoint (U ⊓ A) (U ⊓ B) ∧ U ≤ U ⊓ A ⊔ U ⊓ B := by
   simp [U.mapIic.isCompl_iff, Set.Iic.isCompl_iff, le_antisymm_iff]
 
-/-- The images of two submodules in the quotient by `p` are complementary exactly when, after
-adding `p`, they meet in `p`, and together with `p` they span the whole module. -/
+/-- The images of two submodules in the quotient by {lean}`p` are complementary exactly when, after
+adding {lean}`p`, they meet in {lean}`p`, and together with {lean}`p` they span the whole module. -/
 theorem isCompl_map_mkQ_iff {R : Type u} {M : Type v} [Ring R]
     [AddCommGroup M] [Module R M]
     {p A B : Submodule R M} :
@@ -85,9 +93,9 @@ theorem isCompl_map_mkQ_iff {R : Type u} {M : Type v} [Ring R]
     Submodule.comap_map_mkQ, Submodule.comap_map_mkQ, Submodule.comap_bot, Submodule.ker_mkQ]
   exact and_congr_left' ⟨le_of_eq, fun h ↦ le_antisymm h (le_inf le_sup_left le_sup_left)⟩
 
-/-- The isomorphism of quotients `M ⧸ p ≃ M' ⧸ q` induced by `e : M ≃ M'` with `e (p) = q`, read
-through complements `H` of `p` and `H'` of `q` with `e (H) = H'`, is the restriction of `e` to
-`H`. -/
+/-- The isomorphism of quotients $`M / p \simeq M' / q` induced by $`e : M \simeq M'` with
+$`e(p) = q`, read through complements {lean}`H` of {lean}`p` and {lean}`H'` of {lean}`q` with
+$`e(H) = H'`, is the restriction of {lean}`e` to {lean}`H`. -/
 theorem quotientEquiv_trans_quotientEquivOfIsCompl {R M M' : Type*} [Ring R] [AddCommGroup M]
     [Module R M] [AddCommGroup M'] [Module R M'] {p H : Submodule R M} {q H' : Submodule R M'}
     (e : M ≃ₗ[R] M') (hpq : p.map (e : M →ₗ[R] M') = q) (hH : IsCompl p H) (hH' : IsCompl q H')
@@ -115,9 +123,12 @@ theorem IsCompl.prod (hL : IsCompl L₁ L₂) (hM : IsCompl M₁ M₂) :
   · rw [Submodule.prod_inf_prod, hL.inf_eq_bot, hM.inf_eq_bot, Submodule.prod_bot]
   · rw [Submodule.prod_sup_prod, hL.sup_eq_top, hM.sup_eq_top, Submodule.prod_top]
 
-/-- Given a linear equivalence `e : V ≃ₗ[R] H × W` identifying `H` with `H × {0}`, the image
-`Z = range (e.symm ∘ₗ inr)` is a complement of `H` in `V` equipped with a linear equivalence
-`eW : W ≃ₗ[R] Z` such that `(H.prodEquivOfIsCompl Z hHZ) (h, eW w) = e.symm (h, w)`. -/
+/-- Given a linear equivalence {lean}`e : V ≃ₗ[R] H × W` identifying {lean}`H` with
+$`H \times \{0\}`, the image $`Z` =
+{lean}`LinearMap.range (e.symm.toLinearMap ∘ₗ LinearMap.inr R H W)` is a complement of {lean}`H` in
+{lean}`V` equipped with a linear equivalence $`eW` from $`W` to $`Z` such that the map
+{name}`Submodule.prodEquivOfIsCompl` for $`H`, $`Z` and $`hHZ` sends $`(h, eW(w))` to
+$`e^{-1}(h, w)`. -/
 theorem LinearEquiv.exists_isCompl_of_prod {R V W : Type*} [Ring R] [AddCommGroup V] [Module R V]
     [AddCommMonoid W] [Module R W] {H : Submodule R V}
     (e : V ≃ₗ[R] H × W) (he : ∀ h : H, e h = (h, 0)) :
@@ -172,10 +183,10 @@ theorem finite_free_of_isCompl {R M : Type*} [CommRing R] [IsLocalRing R]
     (S.projectionOnto T h) (by ext; simp)
   exact ⟨inferInstance, Module.free_of_flat_of_isLocalRing⟩
 
-/-- **A complemented submodule of full rank is everything**, over a local ring: if `T` has a
-complement `T'` in a finite flat module `M` and `T` has the rank of `M`, then `T = M`. Without
-the complement this fails: over a discrete valuation ring with uniformizer `ϖ`, the submodule
-`ϖ M` has the rank of `M`. -/
+/-- *A complemented submodule of full rank is everything*, over a local ring: if {lean}`T` has a
+complement {lean}`T'` in a finite flat module {lean}`M` and {lean}`T` has the rank of {lean}`M`,
+then $`T = M`. Without the complement this fails: over a discrete valuation ring with uniformizer
+$`\varpi`, the submodule $`\varpi M` has the rank of {lean}`M`. -/
 theorem eq_top_of_isCompl_of_finrank_eq {R M : Type*} [CommRing R] [IsLocalRing R]
     [AddCommGroup M] [Module R M] [Module.Finite R M] [Module.Flat R M]
     {T T' : Submodule R M} (hcompl : IsCompl T T') (h : Module.finrank R T = Module.finrank R M) :

@@ -7,26 +7,30 @@ module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Associator
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced deconcatenation is coassociative
 
-`TauCeti.ReducedTensorWords.deconcatenation` cuts a nonempty tensor word at every nontrivial
+{name}`TauCeti.ReducedTensorWords.deconcatenation` cuts a nonempty tensor word at every nontrivial
 position. This file proves that it is coassociative by including a reduced word into
-`TauCeti.TensorWords`, using coassociativity of full deconcatenation there, and projecting every
-tensor factor back to positive length. The two degenerate cuts contain an empty-word factor and
-therefore vanish under the projection, leaving exactly reduced deconcatenation.
+{name}`TauCeti.TensorWords`, using coassociativity of full deconcatenation there, and projecting
+every tensor factor back to positive length. The two degenerate cuts contain an empty-word factor
+and therefore vanish under the projection, leaving exactly reduced deconcatenation.
 
 ## Main results
 
-* `TauCeti.ReducedTensorWords.deconcatenation_coassoc`: reduced deconcatenation is coassociative.
-* `TauCeti.ReducedTensorWords.comp_deconcatenation_eq_of_lTensor_eq_assoc_rTensor`: coassociativity
-  comparison criterion for linear maps precomposed with reduced deconcatenation.
+* {forward}`TauCeti.ReducedTensorWords.deconcatenation_coassoc`: reduced deconcatenation is
+  coassociative.
+* {forward}`TauCeti.ReducedTensorWords.comp_deconcatenation_eq_of_lTensor_eq_assoc_rTensor`:
+  coassociativity comparison criterion for linear maps precomposed with reduced deconcatenation.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 3.6.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 3.6.
 -/
 
 public section
@@ -114,8 +118,10 @@ theorem deconcatenation_coassoc :
             (TensorWords.deconcatenation R M (TensorWords.reducedInclusion R M w))) := congrArg _ h
     _ = _ := map_reducedProjection_lTensor_deconcatenation R M w
 
-/-- Two linear maps precomposed with reduced deconcatenation agree once they factor through a
-common trilinear map via `lTensor deconcatenation` and `assoc ∘ₗ rTensor deconcatenation`. -/
+/-- Two linear maps precomposed with reduced deconcatenation agree once they factor through a common
+trilinear map via {lean}`LinearMap.lTensor (ReducedTensorWords R M) (deconcatenation R M)` and
+{lean}`(TensorProduct.assoc R (ReducedTensorWords R M) (ReducedTensorWords R M) (ReducedTensorWords R M)).toLinearMap ∘ₗ LinearMap.rTensor (ReducedTensorWords R M) (deconcatenation R M)`.
+-/
 theorem comp_deconcatenation_eq_of_lTensor_eq_assoc_rTensor
     {N : Type*} [AddCommMonoid N] [Module R N]
     {f g : ReducedTensorWords R M ⊗[R] ReducedTensorWords R M →ₗ[R] N}

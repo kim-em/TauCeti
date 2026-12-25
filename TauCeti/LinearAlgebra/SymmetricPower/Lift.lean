@@ -7,36 +7,43 @@ module
 
 public import TauCeti.LinearAlgebra.SymmetricPower.Basic
 import Mathlib.GroupTheory.Perm.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal property of the symmetric tensor power
 
-A multilinear map `f : Mⁱ → N` that is unchanged by permuting its arguments factors uniquely
+A multilinear map $`f : M^i \to N` that is unchanged by permuting its arguments factors uniquely
 through the symmetric tensor power. This file builds that factorization,
-`SymmetricPower.lift`, as the descent of `PiTensorProduct.lift f` through the quotient map
-`SymmetricPower.mk`: the defining relation of the quotient identifies a pure tensor with each of
-its reorderings, and `f` takes the same value on all of them.
+{forward}`SymmetricPower.lift`, as the descent of {name}`PiTensorProduct.lift` applied to $`f`
+through the quotient map {name}`SymmetricPower.mk`: the defining relation of the quotient identifies
+a pure tensor with each of its reorderings, and $`f` takes the same value on all of them.
 
-Together with `SymmetricPower.ext`, which says that a linear map out of the symmetric power is
-determined by its values on pure symmetric tensors, this says that composing with the pure
-symmetric tensor `⨂ₛ` is a bijection from the linear maps `Sym[R] ι M →ₗ[R] N` onto the
-permutation-invariant multilinear maps `Mⁱ → N`, for every `N`.
+Together with {name}`SymmetricPower.ext`, which says that a linear map out of the symmetric power is
+determined by its values on pure symmetric tensors, this says that composing with the pure symmetric
+tensor $`\bigotimes_s` is a bijection from the linear maps from the symmetric power
+$`\operatorname{Sym}[R]^{\iota} M` to $`N` (linear over $`R`) onto the permutation-invariant
+multilinear maps $`M^i \to N`, for every $`N`.
 
 As a first use, prepending a fixed factor to a pure tensor is permutation-invariant in the remaining
-factors, so it lifts to `SymmetricPower.consMul : M →ₗ[R] Sym[R]^k M →ₗ[R] Sym[R]^(k + 1) M`.
+factors, so it lifts to {forward}`SymmetricPower.consMul`, which for each $`k` is an $`R`-linear map
+from $`M` to the $`R`-linear maps $`\operatorname{Sym}[R]^k M \to \operatorname{Sym}[R]^{k+1} M`.
 
 ## Main definitions
 
-* `SymmetricPower.lift`: the linear map on the symmetric power induced by a permutation-invariant
-  multilinear map.
-* `SymmetricPower.consMul`: multiplication of a symmetric tensor of degree `k` by one more
+* {forward}`SymmetricPower.lift`: the linear map on the symmetric power induced by a
+  permutation-invariant multilinear map.
+* {forward}`SymmetricPower.consMul`: multiplication of a symmetric tensor of degree $`k` by one more
   factor, the lift of the pure tensor with that factor prepended.
 
 ## Main results
 
-* `SymmetricPower.lift_tprod`: `lift f` agrees with `f` on pure symmetric tensors.
-* `SymmetricPower.consMul_tprod` and `SymmetricPower.consMul_comm`: `consMul` prepends a factor
-  to a pure tensor, and multiplications by two factors commute.
+* {forward}`SymmetricPower.lift_tprod`: {forward (full := SymmetricPower.lift)}`lift` $`f` agrees
+  with $`f` on pure symmetric tensors.
+* {forward}`SymmetricPower.consMul_tprod` and {forward}`SymmetricPower.consMul_comm`:
+  {forward (full := SymmetricPower.consMul)}`consMul` prepends a factor to a pure tensor, and
+  multiplications by two factors commute.
 -/
 
 public section
@@ -68,7 +75,7 @@ private theorem lift_rel (hf : ∀ e : Equiv.Perm ι, f.domDomCongr e = f) :
       simp only [LinearMap.toAddMonoidHom_coe, PiTensorProduct.lift.tprod]
       exact (congrFun (congrArg DFunLike.coe (hf e)) m).symm
 
-/-- **The universal property of the symmetric tensor power**: a multilinear map that is unchanged
+/-- *The universal property of the symmetric tensor power*: a multilinear map that is unchanged
 by permuting its arguments descends to a linear map on the symmetric power. -/
 noncomputable def lift (hf : ∀ e : Equiv.Perm ι, f.domDomCongr e = f) : Sym[R] ι M →ₗ[R] N where
   toFun := (addConGen (Rel R ι M)).lift (PiTensorProduct.lift f).toAddMonoidHom (lift_rel f hf)
@@ -110,7 +117,7 @@ theorem tprod_cons_perm_invariant (k : ℕ) (m : M) (e : Equiv.Perm (Fin k)) :
   | succ i => simp [Equiv.Perm.decomposeFin_symm_apply_succ]
 
 variable (R M) in
-/-- Multiplying a symmetric tensor of degree `k` by one more factor, prepended to every pure
+/-- Multiplying a symmetric tensor of degree {lean}`k` by one more factor, prepended to every pure
 tensor. -/
 noncomputable def consMul (k : ℕ) : M →ₗ[R] Sym[R]^k M →ₗ[R] Sym[R]^(k + 1) M where
   toFun m := lift ((tprod R).curryLeft m) (tprod_cons_perm_invariant k m)

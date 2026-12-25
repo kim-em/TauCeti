@@ -8,16 +8,19 @@ module
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.Span.Defs
 public import Mathlib.Order.Directed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spans of sequences
 
-An element of the span of a sequence `g : ℕ → M` already lies in the span of finitely many of its
-first terms (`Submodule.exists_mem_span_image_Iio_of_mem_span_range`).
+An element of the span of a sequence $`g : \mathbb{N} \to M` already lies in the span of finitely
+many of its first terms ({forward}`Submodule.exists_mem_span_image_Iio_of_mem_span_range`).
 
-The span of the first `n + 1` terms is the span of the first `n` terms with `g n` adjoined
-(`Submodule.span_image_Iio_succ`), and the span of the first `n` terms has rank at most `n`
-(`Submodule.rank_span_image_Iio_le`).
+The span of the first $`n + 1` terms is the span of the first $`n` terms with $`g(n)` adjoined
+({forward}`Submodule.span_image_Iio_succ`), and the span of the first $`n` terms has rank at most
+$`n` ({forward}`Submodule.rank_span_image_Iio_le`).
 -/
 
 public section
@@ -26,8 +29,8 @@ namespace Submodule
 
 variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
-/-- An element of the span of the sequence `g` lies in the span of `g 0, …, g (N - 1)` for some
-`N`. -/
+/-- An element of the span of the sequence {lean}`g` lies in the span of $`g 0, \ldots, g (N - 1)`
+for some $`N`. -/
 theorem exists_mem_span_image_Iio_of_mem_span_range {g : ℕ → M} {f : M}
     (hf : f ∈ span R (Set.range g)) : ∃ N, f ∈ span R (g '' Set.Iio N) := by
   have hrange : Set.range g = ⋃ N, g '' Set.Iio N := by
@@ -38,13 +41,14 @@ theorem exists_mem_span_image_Iio_of_mem_span_range {g : ℕ → M} {f : M}
   · exact hf
   · exact Monotone.directed_le fun N N' h => span_mono (Set.image_mono (Set.Iio_subset_Iio h))
 
-/-- The span of `g 0, …, g n` is the span of `g 0, …, g (n - 1)` with `g n` adjoined. -/
+/-- The span of $`g 0, \ldots, g n` is the span of $`g 0, \ldots, g (n - 1)` with {lean}`g n`
+adjoined. -/
 theorem span_image_Iio_succ (g : ℕ → M) (n : ℕ) :
     span R (g '' Set.Iio (n + 1)) = span R (g '' Set.Iio n) ⊔ R ∙ g n := by
   rw [← Order.succ_eq_add_one, Order.Iio_succ_eq_insert, Set.image_insert_eq, span_insert,
     sup_comm]
 
-/-- The span of `g 0, …, g (n - 1)` has rank at most `n`. -/
+/-- The span of $`g 0, \ldots, g (n - 1)` has rank at most {lean}`n`. -/
 theorem rank_span_image_Iio_le [StrongRankCondition R] (g : ℕ → M) (n : ℕ) :
     Module.rank R (span R (g '' Set.Iio n)) ≤ n := by
   classical

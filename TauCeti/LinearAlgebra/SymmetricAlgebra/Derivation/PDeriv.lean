@@ -12,35 +12,42 @@ public import TauCeti.LinearAlgebra.SymmetricAlgebra.Derivation.Basic
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Functoriality
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Grading
 import TauCeti.LinearAlgebra.SymmetricAlgebra.BasisComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial derivatives in a symmetric algebra
 
-A linear form `φ` on a module `M` over a commutative semiring `R` extends uniquely to a derivation
-`SymmetricAlgebra.pderiv φ` of the symmetric algebra `Sym M`, sending each generator `ι m` to
-the scalar `φ m`. For the polynomial functions `Sym(V*)` on a vector space `V`, the derivative
-along the evaluation at `v ∈ V` is the directional derivative along `v`. In the coordinates of a
-basis `b` of `M`, the derivative along the coordinate form `b.coord j` is Mathlib's partial
-derivative `MvPolynomial.pderiv j` (`SymmetricAlgebra.equivMvPolynomial_pderiv_coord`).
+A linear form $`\varphi` on a module $`M` over a commutative semiring $`R` extends uniquely to a
+derivation {forward_lean}`SymmetricAlgebra.pderiv φ` of the symmetric algebra
+$`\operatorname{Sym} M`, sending each generator $`\iota m` to the scalar $`\varphi m`.
+For the polynomial functions $`\operatorname{Sym}(V^*)` on a vector space $`V`,
+the derivative along the evaluation at $`v \in V`
+is the directional derivative along $`v`. In the coordinates of a basis $`b` of $`M`, the derivative
+along the coordinate form {name}`Module.Basis.coord` of $`b` at $`j` is Mathlib's partial derivative
+{name}`MvPolynomial.pderiv` in the variable $`j`
+({forward}`SymmetricAlgebra.equivMvPolynomial_pderiv_coord`).
 
 ## Main definitions
 
-* `SymmetricAlgebra.pderiv`: the derivative of `Sym M` along a linear form on `M`.
+* {forward}`SymmetricAlgebra.pderiv`: the derivative of $`\operatorname{Sym} M` along a linear form
+  on $`M`.
 
 ## Main results
 
-* `SymmetricAlgebra.pderiv_map`: the chain rule for the derivatives along linear forms.
-* `SymmetricAlgebra.pderiv_mem_homogeneousSubmodule`: a derivative lowers degrees by one.
-* `SymmetricAlgebra.lift_pderiv_comp_of_map_eq_self`: the scaled chain rule for a homogeneous
-  fixed polynomial evaluated at an eigenpoint.
-* `SymmetricAlgebra.pderiv_eq_sum`: a derivative along a linear form expands along the
+* {forward}`SymmetricAlgebra.pderiv_map`: the chain rule for the derivatives along linear forms.
+* {forward}`SymmetricAlgebra.pderiv_mem_homogeneousSubmodule`: a derivative lowers degrees by one.
+* {forward}`SymmetricAlgebra.lift_pderiv_comp_of_map_eq_self`: the scaled chain rule for a
+  homogeneous fixed polynomial evaluated at an eigenpoint.
+* {forward}`SymmetricAlgebra.pderiv_eq_sum`: a derivative along a linear form expands along the
   derivatives along the coordinate forms of a finite basis.
-* `SymmetricAlgebra.equivMvPolynomial_pderiv_coord`: in coordinates, the derivatives along the
-  coordinate forms are the partial derivatives of polynomials.
+* {forward}`SymmetricAlgebra.equivMvPolynomial_pderiv_coord`: in coordinates, the derivatives along
+  the coordinate forms are the partial derivatives of polynomials.
 
 ## References
 
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge University Press (1990),
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge University Press (1990),
   Chapter 3 (partial derivatives of polynomial functions).
 -/
 
@@ -52,21 +59,22 @@ namespace SymmetricAlgebra
 
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- The derivative of `Sym M` along a linear form `φ` on `M`: the derivation sending each
-generator `ι m` to the scalar `φ m`. In the coordinates of a basis `b` of `M`, the derivative
-along the coordinate form `b.coord j` is the partial derivative in the variable `b j`. -/
+/-- The derivative of {lean}`Sym M` along a linear form $`\varphi` on {lean}`M`: the derivation
+sending each generator $`\iota m` to the scalar $`\varphi m`. In the coordinates of a basis $`b` of
+{lean}`M`, the derivative along the coordinate form {name}`Module.Basis.coord` of $`b` at $`j` is
+the partial derivative in the variable $`b(j)`. -/
 noncomputable def pderiv :
     Module.Dual R M →ₗ[R] Derivation R (SymmetricAlgebra R M) (SymmetricAlgebra R M) :=
   mkDerivation ∘ₗ LinearMap.llcomp R M R _ (Algebra.linearMap R (SymmetricAlgebra R M))
 
-/-- The derivative along `φ` sends the generator `ι m` to the scalar `φ m`. -/
+/-- The derivative along {lean}`φ` sends the generator $`\iota m` to the scalar {lean}`φ m`. -/
 @[simp]
 theorem pderiv_ι (φ : Module.Dual R M) (m : M) :
     pderiv φ (ι R M m) = algebraMap R (SymmetricAlgebra R M) (φ m) := by
   simp [pderiv]
 
-/-- **The chain rule.** Differentiating the image of `p` under the map induced by `g : M → N`
-along `φ` is the image of the derivative of `p` along `φ ∘ g`. -/
+/-- *The chain rule.* Differentiating the image of {lean}`p` under the map induced by $`g : M \to N`
+along {lean}`φ` is the image of the derivative of {lean}`p` along $`\varphi \circ g`. -/
 theorem pderiv_map {N : Type*} [AddCommMonoid N] [Module R N] (g : M →ₗ[R] N)
     (φ : Module.Dual R N) (p : SymmetricAlgebra R M) :
     pderiv φ (map R g p) = map R g (pderiv (φ ∘ₗ g) p) := by
@@ -76,8 +84,8 @@ theorem pderiv_map {N : Type*} [AddCommMonoid N] [Module R N] (g : M →ₗ[R] N
   | mul a b ha hb => simp [Derivation.leibniz, ha, hb]
   | add a b ha hb => simp [ha, hb]
 
-/-- A derivative along a linear form lowers degrees by one: it sends the degree-`n` part of
-`Sym M` to the degree-`(n - 1)` part. -/
+/-- A derivative along a linear form lowers degrees by one: it sends the degree-{lean}`n` part of
+{lean}`Sym M` to the degree-$`(n - 1)` part. -/
 theorem pderiv_mem_homogeneousSubmodule (φ : Module.Dual R M) {n : ℕ}
     {p : SymmetricAlgebra R M} (hp : p ∈ homogeneousSubmodule R M n) :
     pderiv φ p ∈ homogeneousSubmodule R M (n - 1) := by
@@ -110,16 +118,18 @@ theorem lift_pderiv_comp_of_map_eq_self (p : SymmetricAlgebra R M)
     _ = _ := lift_smul_of_mem_homogeneousSubmodule R M x c
       (pderiv_mem_homogeneousSubmodule _ hp)
 
-/-- A derivative along a linear form `φ` expands along the derivatives along the coordinate forms
-of a finite basis `b`, with coefficients the values `φ (b j)`. -/
+/-- A derivative along a linear form {lean}`φ` expands along the derivatives along the coordinate
+forms of a finite basis {lean}`b`, with coefficients the values $`\varphi(b(j))`. -/
 theorem pderiv_eq_sum {n : Type*} [Fintype n] (b : Module.Basis n R M) (φ : Module.Dual R M)
     (p : SymmetricAlgebra R M) :
     pderiv φ p = ∑ j, algebraMap R _ (φ (b j)) * pderiv (b.coord j) p := by
   conv_lhs => rw [← b.sum_dual_apply_smul_coord φ]
   simp [-Module.Basis.sum_dual_apply_smul_coord, Algebra.smul_def]
 
-/-- In the coordinates of a basis `b`, the derivative along the coordinate form `b.coord i` is
-Mathlib's partial derivative `MvPolynomial.pderiv i` in the variable `i`. -/
+/-- In the coordinates of a basis {lean}`b`, the derivative along the coordinate form
+{lean}`b.coord i` is Mathlib's partial derivative {name}`MvPolynomial.pderiv` $`i` in the variable
+{lean}`i`.
+-/
 theorem equivMvPolynomial_pderiv_coord {n : Type*} (b : Module.Basis n R M)
     (i : n) (p : SymmetricAlgebra R M) :
     equivMvPolynomial b (pderiv (b.coord i) p) = MvPolynomial.pderiv i (equivMvPolynomial b p) := by

@@ -9,13 +9,15 @@ public import TauCeti.LinearAlgebra.Submodule.Compl
 public import TauCeti.LinearAlgebra.Pi.Map
 public import Mathlib.LinearAlgebra.Projection
 
+set_option doc.verso true
+
 /-!
 # Totally real linear subspaces
 
 This file supplies the linear-algebra notion of a (maximal) totally real subspace with respect to
-a linear endomorphism `J` over an arbitrary scalar semiring.  This is the algebraic pointwise
+a linear endomorphism $`J` over an arbitrary scalar semiring.  This is the algebraic pointwise
 model for totally real boundary conditions in analytic Heegaard Floer theory: a boundary tangent
-space `L` is totally real when it is disjoint from its `J`-image, and maximal totally real when
+space $`L` is totally real when it is disjoint from its $`J`-image, and maximal totally real when
 the two are moreover complementary.  The terminology is borrowed from the usual
 real-linear situation, but the complement API itself is purely module-theoretic.
 
@@ -36,22 +38,24 @@ variable [Semiring R]
 variable [AddCommMonoid E] [Module R E]
 variable [AddCommMonoid F] [Module R F]
 
-/-- A submodule is totally real with respect to `J` if it is disjoint from its `J`-image. -/
+/-- A submodule is totally real with respect to {lean}`J` if it is disjoint from its
+{lean}`J`-image. -/
 def IsTotallyReal (J : E →ₗ[R] E) (L : Submodule R E) : Prop :=
   Disjoint L (L.map J)
 
-/-- The totally real predicate unfolds to disjointness of `L` and its `J`-image. -/
+/-- The totally real predicate unfolds to disjointness of {lean}`L` and its {lean}`J`-image. -/
 @[simp, grind =]
 theorem isTotallyReal_iff (J : E →ₗ[R] E) (L : Submodule R E) :
     IsTotallyReal J L ↔ Disjoint L (L.map J) :=
   Iff.rfl
 
-/-- A submodule is maximal totally real with respect to `J` if it is complementary to its
-`J`-image. -/
+/-- A submodule is maximal totally real with respect to {lean}`J` if it is complementary to its
+{lean}`J`-image. -/
 def IsMaximalTotallyReal (J : E →ₗ[R] E) (L : Submodule R E) : Prop :=
   IsCompl L (L.map J)
 
-/-- The maximal totally real predicate unfolds to complementarity of `L` and its `J`-image. -/
+/-- The maximal totally real predicate unfolds to complementarity of {lean}`L` and its
+{lean}`J`-image. -/
 @[simp, grind =]
 theorem isMaximalTotallyReal_iff (J : E →ₗ[R] E) (L : Submodule R E) :
     IsMaximalTotallyReal J L ↔ IsCompl L (L.map J) :=
@@ -61,15 +65,15 @@ namespace IsTotallyReal
 
 variable {J : E →ₗ[R] E} {L : Submodule R E}
 
-/-- A totally real submodule is disjoint from its `J`-image. -/
+/-- A totally real submodule is disjoint from its {lean}`J`-image. -/
 theorem disjoint (hL : IsTotallyReal J L) : Disjoint L (L.map J) :=
   hL
 
-/-- The intersection of a totally real submodule with its `J`-image is bottom. -/
+/-- The intersection of a totally real submodule with its {lean}`J`-image is bottom. -/
 theorem inf_eq_bot (hL : IsTotallyReal J L) : L ⊓ L.map J = ⊥ :=
   hL.disjoint.eq_bot
 
-/-- The zero submodule is totally real for any `J`. -/
+/-- The zero submodule is totally real for any {lean}`J`. -/
 theorem bot (J : E →ₗ[R] E) : IsTotallyReal J (⊥ : Submodule R E) :=
   disjoint_bot_left
 
@@ -78,15 +82,16 @@ theorem mono (hL : IsTotallyReal J L) {L' : Submodule R E} (h : L' ≤ L) :
     IsTotallyReal J L' :=
   hL.disjoint.mono h (Submodule.map_mono h)
 
-/-- Products of totally real submodules are totally real for `LinearMap.prodMap`. -/
+/-- Products of totally real submodules are totally real for {name}`LinearMap.prodMap`. -/
 theorem prod {K : F →ₗ[R] F} {M : Submodule R F} (hL : IsTotallyReal J L) (hM : IsTotallyReal K M) :
     IsTotallyReal (LinearMap.prodMap J K) (L.prod M) := by
   rw [isTotallyReal_iff, LinearMap.prodMap_map_prod, disjoint_iff, Submodule.prod_inf_prod,
     hL.inf_eq_bot, hM.inf_eq_bot, Submodule.prod_bot]
 
-/-- An injective linear map intertwining `J` and `K` sends `J`-totally real submodules to
-`K`-totally real submodules. For real-linear maps between complex vector spaces, with `J` and `K`
-multiplication by `i`, the intertwining condition says that the map is complex-linear. -/
+/-- An injective linear map intertwining {lean}`J` and {lean}`K` sends {lean}`J`-totally real
+submodules to {lean}`K`-totally real submodules. For real-linear maps between complex vector spaces,
+with {lean}`J` and {lean}`K` multiplication by $`i`, the intertwining condition says that the map is
+complex-linear. -/
 theorem map {K : F →ₗ[R] F} (hL : IsTotallyReal J L) {f : E →ₗ[R] F}
     (hf : Function.Injective f) (hfJ : f ∘ₗ J = K ∘ₗ f) : IsTotallyReal K (L.map f) := by
   rw [isTotallyReal_iff, ← Submodule.map_comp, ← hfJ, Submodule.map_comp]
@@ -102,11 +107,11 @@ variable {J : E →ₗ[R] E} {K : F →ₗ[R] F} {L L' : Submodule R E} {M : Sub
 theorem range_subtype (hL : IsMaximalTotallyReal J L) : IsMaximalTotallyReal J L.subtype.range := by
   simpa only [Submodule.range_subtype] using hL
 
-/-- A maximal totally real submodule is complementary to its `J`-image. -/
+/-- A maximal totally real submodule is complementary to its {lean}`J`-image. -/
 theorem isCompl (hL : IsMaximalTotallyReal J L) : IsCompl L (L.map J) :=
   hL
 
-/-- A maximal totally real submodule is disjoint from its `J`-image. -/
+/-- A maximal totally real submodule is disjoint from its {lean}`J`-image. -/
 theorem disjoint (hL : IsMaximalTotallyReal J L) : Disjoint L (L.map J) :=
   hL.isCompl.disjoint
 
@@ -114,19 +119,20 @@ theorem disjoint (hL : IsMaximalTotallyReal J L) : Disjoint L (L.map J) :=
 theorem isTotallyReal (hL : IsMaximalTotallyReal J L) : IsTotallyReal J L :=
   hL.disjoint
 
-/-- The intersection of a maximal totally real submodule with its `J`-image is bottom. -/
+/-- The intersection of a maximal totally real submodule with its {lean}`J`-image is bottom. -/
 theorem inf_eq_bot (hL : IsMaximalTotallyReal J L) : L ⊓ L.map J = ⊥ :=
   hL.isCompl.inf_eq_bot
 
-/-- A maximal totally real submodule spans codisjointly with its `J`-image. -/
+/-- A maximal totally real submodule spans codisjointly with its {lean}`J`-image. -/
 theorem codisjoint (hL : IsMaximalTotallyReal J L) : Codisjoint L (L.map J) :=
   hL.isCompl.codisjoint
 
-/-- A maximal totally real submodule and its `J`-image span the whole module. -/
+/-- A maximal totally real submodule and its {lean}`J`-image span the whole module. -/
 theorem sup_eq_top (hL : IsMaximalTotallyReal J L) : L ⊔ L.map J = ⊤ :=
   hL.isCompl.sup_eq_top
 
-/-- Products of maximal totally real submodules are maximal totally real for `LinearMap.prodMap`. -/
+/-- Products of maximal totally real submodules are maximal totally real for
+{name}`LinearMap.prodMap`. -/
 theorem prod (hL : IsMaximalTotallyReal J L) (hM : IsMaximalTotallyReal K M) :
     IsMaximalTotallyReal (LinearMap.prodMap J K) (L.prod M) := by
   rw [isMaximalTotallyReal_iff]
@@ -134,7 +140,7 @@ theorem prod (hL : IsMaximalTotallyReal J L) (hM : IsMaximalTotallyReal K M) :
   exact IsCompl.prod hL.isCompl hM.isCompl
 
 /-- Products of families of maximal totally real submodules are maximal totally real for
-`LinearMap.piMap`. -/
+{name}`LinearMap.piMap`. -/
 theorem pi {ι : Type*} {φ : ι → Type*} [∀ i, AddCommMonoid (φ i)] [∀ i, Module R (φ i)]
     {J : (i : ι) → φ i →ₗ[R] φ i} {L : (i : ι) → Submodule R (φ i)}
     (hL : ∀ i, IsMaximalTotallyReal (J i) (L i)) :
@@ -144,8 +150,9 @@ theorem pi {ι : Type*} {φ : ι → Type*} [∀ i, AddCommMonoid (φ i)] [∀ i
 
 end IsMaximalTotallyReal
 
-/-- A linear equivalence intertwining `J` and `K` identifies the maximal totally real submodules
-for `J` with those for `K`. This is how maximal total reality is read in a change of frame. -/
+/-- A linear equivalence intertwining {lean}`J` and {lean}`K` identifies the maximal totally real
+submodules for {lean}`J` with those for {lean}`K`. This is how maximal total reality is read in a
+change of frame. -/
 theorem _root_.LinearEquiv.isMaximalTotallyReal_map_iff {J : E →ₗ[R] E} {K : F →ₗ[R] F}
     {L : Submodule R E} (e : E ≃ₗ[R] F) (he : K ∘ₗ e.toLinearMap = e.toLinearMap ∘ₗ J) :
     IsMaximalTotallyReal K (L.map e.toLinearMap) ↔ IsMaximalTotallyReal J L := by
@@ -197,8 +204,8 @@ theorem map_prod_bot_top_skewSwap : ((⊥ : Submodule R E).prod (⊤ : Submodule
     refine ⟨(0, -x.1), by simp, ?_⟩
     ext <;> simp [hx2]
 
-/-- The first factor in `E × E` is maximal totally real for the standard doubled-module complex
-structure. -/
+/-- The first factor in $`E \times E` is maximal totally real for the standard doubled-module
+complex structure. -/
 theorem isMaximalTotallyReal_prod_top_bot_skewSwap :
     IsMaximalTotallyReal (LinearEquiv.skewSwap R E E).toLinearMap
       ((⊤ : Submodule R E).prod (⊥ : Submodule R E)) := by
@@ -206,8 +213,8 @@ theorem isMaximalTotallyReal_prod_top_bot_skewSwap :
   rw [map_prod_top_bot_skewSwap]
   exact IsCompl.prod isCompl_top_bot isCompl_bot_top
 
-/-- The second factor in `E × E` is maximal totally real for the standard doubled-module complex
-structure. -/
+/-- The second factor in $`E \times E` is maximal totally real for the standard doubled-module
+complex structure. -/
 theorem isMaximalTotallyReal_prod_bot_top_skewSwap :
     IsMaximalTotallyReal (LinearEquiv.skewSwap R E E).toLinearMap
       ((⊥ : Submodule R E).prod (⊤ : Submodule R E)) := by
@@ -226,22 +233,23 @@ variable [AddCommGroup E] [Module R E]
 
 variable {J : E →ₗ[R] E} {L : Submodule R E}
 
-/-- If `J² = -1`, applying `J` twice to a submodule returns the original submodule.
+/-- If $`J^2 = -1`, applying {lean}`J` twice to a submodule returns the original submodule.
 
-This is a local helper for the image lemmas below; it is `private` because it is not part of the
+This is a local helper for the image lemmas below; it is private because it is not part of the
 totally real subspace API surface. -/
 private theorem map_map_eq (hJ : J.comp J = -LinearMap.id) : (L.map J).map J = L := by
   rw [← Submodule.map_comp J J L, hJ, Submodule.map_neg, Submodule.map_id]
 
 namespace IsTotallyReal
 
-/-- If `J² = -1`, the image `J(L)` is totally real whenever `L` is totally real. -/
+/-- If $`J^2 = -1`, the image $`J(L)` is totally real whenever {lean}`L` is totally real. -/
 theorem image (hL : IsTotallyReal J L) (hJ : J.comp J = -LinearMap.id) :
     IsTotallyReal J (L.map J) := by
   rw [isTotallyReal_iff, map_map_eq hJ]
   exact hL.disjoint.symm
 
-/-- Under `J² = -1`, `L` is totally real if and only if its image `J(L)` is totally real. -/
+/-- Under $`J^2 = -1`, {lean}`L` is totally real if and only if its image $`J(L)` is totally real.
+-/
 theorem image_iff (hJ : J.comp J = -LinearMap.id) :
     IsTotallyReal J (L.map J) ↔ IsTotallyReal J L := by
   constructor
@@ -255,14 +263,14 @@ end IsTotallyReal
 
 namespace IsMaximalTotallyReal
 
-/-- If `J² = -1`, the image `J(L)` is maximal totally real whenever `L` is maximal totally
+/-- If $`J^2 = -1`, the image $`J(L)` is maximal totally real whenever {lean}`L` is maximal totally
 real. -/
 theorem image (hL : IsMaximalTotallyReal J L) (hJ : J.comp J = -LinearMap.id) :
     IsMaximalTotallyReal J (L.map J) := by
   rw [isMaximalTotallyReal_iff, map_map_eq hJ]
   exact hL.isCompl.symm
 
-/-- Under `J² = -1`, `L` is maximal totally real if and only if its image `J(L)` is maximal
+/-- Under $`J^2 = -1`, {lean}`L` is maximal totally real if and only if its image $`J(L)` is maximal
 totally real. -/
 theorem image_iff (hJ : J.comp J = -LinearMap.id) :
     IsMaximalTotallyReal J (L.map J) ↔ IsMaximalTotallyReal J L := by
@@ -279,12 +287,13 @@ namespace IsMaximalTotallyReal
 
 variable {J : E →ₗ[R] E} {L : Submodule R E}
 
-/-- Every vector decomposes uniquely as an element of `L` plus an element of `J(L)`. -/
+/-- Every vector decomposes uniquely as an element of {lean}`L` plus an element of $`J(L)`. -/
 theorem existsUnique_add (hL : IsMaximalTotallyReal J L) (x : E) :
     ∃! y : L × L.map J, (y.1 : E) + y.2 = x :=
   Submodule.existsUnique_add_of_isCompl_prod hL.isCompl x
 
-/-- The projection onto `L` along `J L` vanishes on the `J`-image of a vector of `L`. -/
+/-- The projection onto {lean}`L` along $`J L` vanishes on the {lean}`J`-image of a vector of
+{lean}`L`. -/
 theorem projection_map_of_mem (hL : IsMaximalTotallyReal J L) {b : E} (hb : b ∈ L) :
     L.projection (L.map J) hL.isCompl (J b) = 0 :=
   Submodule.projection_apply_of_mem_right hL.isCompl (Submodule.mem_map_of_mem hb)
@@ -292,9 +301,9 @@ theorem projection_map_of_mem (hL : IsMaximalTotallyReal J L) {b : E} (hb : b �
 variable (hJ : J ∘ₗ J = -LinearMap.id)
 include hJ
 
-/-- Writing `v = P v + J b` with `b ∈ L`, where `P` is the projection onto `L` along `J L`, the
-projection of `J v` is `-b`, so every vector is recovered from the projections of itself and of
-its `J`-image. -/
+/-- Writing $`v = P(v) + J(b)` with $`b \in L`, where $`P` is the projection onto {lean}`L` along
+$`J L`, the projection of {lean}`J v` is $`-b`, so every vector is recovered from the projections of
+itself and of its {lean}`J`-image. -/
 theorem sub_map_projection_map (hL : IsMaximalTotallyReal J L) (v : E) :
     L.projection (L.map J) hL.isCompl v - J (L.projection (L.map J) hL.isCompl (J v)) = v := by
   set P := L.projection (L.map J) hL.isCompl
@@ -309,7 +318,8 @@ theorem sub_map_projection_map (hL : IsMaximalTotallyReal J L) (v : E) :
     Submodule.projection_apply_of_mem_left hL.isCompl hb, zero_sub, map_neg, sub_neg_eq_add, hbv,
     add_sub_cancel]
 
-/-- The projection onto `L` along `J L` takes `J (J v)` to minus the projection of `v`. -/
+/-- The projection onto {lean}`L` along $`J L` takes {lean}`J (J v)` to minus the projection of
+{lean}`v`. -/
 theorem projection_map_map (hL : IsMaximalTotallyReal J L) (v : E) :
     L.projection (L.map J) hL.isCompl (J (J v)) = -L.projection (L.map J) hL.isCompl v := by
   rw [show J (J v) = -v from LinearMap.congr_fun hJ v, map_neg]

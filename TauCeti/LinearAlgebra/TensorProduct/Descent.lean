@@ -11,16 +11,18 @@ public import TauCeti.LinearAlgebra.TensorProduct.Intersection
 import TauCeti.LinearAlgebra.Dual.BaseChange
 import TauCeti.LinearAlgebra.TensorProduct.ScalarExtension
 
+set_option doc.verso true
+
 /-!
 # Pulling back tensor products of subspaces
 
-Let `K` be a field and `L` a commutative `K`-algebra. Subspaces of `L ⊗[K] M` and
-`L ⊗[K] N` pull back to subspaces of `M` and `N`. If a tensor defined over `K` belongs to
+Let $`K` be a field and $`L` a commutative $`K`-algebra. Subspaces of $`L \otimes_{K} M` and
+$`L \otimes_{K} N` pull back to subspaces of $`M` and $`N`. If a tensor defined over $`K` belongs to
 the tensor product of the larger subspaces after scalar extension, it belongs to the tensor
-product of their pullbacks. Contractions by linear functionals extended from `K` to `L` detect
+product of their pullbacks. Contractions by linear functionals extended from $`K` to $`L` detect
 this membership. This permits descent of comultiplication stability without requiring either
 larger subspace itself to descend. Scalar extension of a tensor is expressed by Mathlib's
-`TensorProduct.AlgebraTensorModule.distribBaseChange`.
+{name}`TensorProduct.AlgebraTensorModule.distribBaseChange`.
 -/
 
 public section
@@ -36,7 +38,7 @@ variable {K L M N : Type*} [CommRing K] [CommSemiring L] [Algebra K L]
   [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N] [Module.Projective K N]
 
 /-- If every contraction of a scalar-extended tensor by an extended ground-field functional
-lies in `P`, the original tensor lies in the tensor product with the pullback of `P`. -/
+lies in {lean}`P`, the original tensor lies in the tensor product with the pullback of {lean}`P`. -/
 theorem tensor_mem_range_comap_rTensor_of_forall_tensorComponent_mem
     (P : Submodule L (L ⊗[K] M)) (z : M ⊗[K] N)
     (hz : ∀ φ : Module.Dual K N,
@@ -56,9 +58,9 @@ section TensorMembership
 variable {K L M N : Type*} [Field K] [CommRing L] [Algebra K L]
   [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N]
 
-/-- If a tensor over `K` lies in `P ⊗ Q` after extending scalars to a commutative `K`-algebra `L`,
-it lies in the tensor product of the pullbacks of `P` and `Q`. Neither subspace is assumed to
-descend. -/
+/-- If a tensor over {lean}`K` lies in $`P \otimes Q` after extending scalars to a commutative
+{lean}`K`-algebra {lean}`L`, it lies in the tensor product of the pullbacks of {lean}`P` and
+{lean}`Q`. Neither subspace is assumed to descend. -/
 theorem tensor_mem_range_comap_of_baseChange
     (P : Submodule L (L ⊗[K] M)) (Q : Submodule L (L ⊗[K] N)) (z : M ⊗[K] N)
     (hz : AlgebraTensorModule.distribBaseChange K L M N ((1 : L) ⊗ₜ[K] z) ∈

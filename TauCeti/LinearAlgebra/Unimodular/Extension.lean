@@ -14,57 +14,66 @@ public import Mathlib.LinearAlgebra.Transvection.Basic
 public import TauCeti.LinearAlgebra.Prod
 public import TauCeti.LinearAlgebra.Basis.Fin
 public import TauCeti.LinearAlgebra.Unimodular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivalence of unimodular vectors and the unimodular extension property
 
-Two vectors `v w : ι → R` are *equivalent*, `TauCeti.UnimodularEquiv v w`, when an invertible
-matrix carries one to the other: `P *ᵥ v = w` for some `P : GL ι R`. A commutative ring `R` has
-the *unimodular extension property*, `TauCeti.HasUnimodularExtension R`, when every unimodular
-vector `v : Fin (n + 1) → R` (its entries generate the unit ideal) is equivalent to the first
-standard basis vector `Pi.single 0 1`; equivalently, every unimodular vector is the first column
-of an invertible matrix, or the first vector of a basis of `Fin (n + 1) → R`.
+Two vectors $`v w : \iota \to R` are _equivalent_, {forward}`TauCeti.UnimodularEquiv` of $`v` and
+$`w`, when an invertible matrix carries one to the other: $`P \cdot v = w` for some
+$`P : \operatorname{GL} \iota R`. A commutative ring $`R` has the _unimodular extension property_,
+{forward}`TauCeti.HasUnimodularExtension` of $`R`, when every unimodular vector
+$`v : \operatorname{Fin}(n + 1) \to R` (its entries generate the unit ideal) is equivalent to the
+first standard basis vector {name}`Pi.single` applied to $`0` and $`1`; equivalently, every
+unimodular vector is the first column of an invertible matrix, or the first vector of a basis of
+{forward_lean}`Fin (n + 1) → R`.
 
-The main theorem is `TauCeti.hasUnimodularExtension_iff`: `R` has the unimodular extension
-property if and only if every finite stably free `R`-module is free (Lang, *Algebra*, XXI.3.6,
+The main theorem is {forward}`TauCeti.hasUnimodularExtension_iff`: $`R` has the unimodular extension
+property if and only if every finite stably free $`R`-module is free (Lang, _Algebra_, XXI.3.6,
 for the forward direction). Together with Horrocks' theorem over polynomial rings this is the
 algebraic input of the rigid-analytic Quillen–Suslin theorem, where a finite projective module
 is first shown to be stably free and then free.
 
 ## Main definitions
 
-* `TauCeti.UnimodularEquiv v w`: some `P : GL ι R` has `P *ᵥ v = w`.
-* `TauCeti.HasUnimodularExtension R`: every unimodular `v : Fin (n + 1) → R` is equivalent to
-  `Pi.single 0 1`.
+* {forward}`TauCeti.UnimodularEquiv` of $`v` and $`w`: some $`P : \operatorname{GL} \iota R` has
+  $`P \cdot v = w`.
+* {forward}`TauCeti.HasUnimodularExtension` of $`R`: every unimodular
+  $`v : \operatorname{Fin}(n + 1) \to R` is equivalent to $`\operatorname{single}(0, 1)`.
 
 ## Main results
 
-* `TauCeti.UnimodularEquiv.equivalence`, `TauCeti.unimodularEquiv_iff_mem_orbit`: equivalence of
-  vectors is an equivalence relation, namely lying in one orbit of `GL ι R`.
-* `TauCeti.unimodularEquiv_iff_exists_linearEquiv`: equivalent vectors are those related by a
-  linear automorphism of `ι → R`; `TauCeti.unimodularEquiv_single_iff_exists_basis`: a vector is
-  equivalent to `Pi.single i 1` iff it is the `i`-th vector of a basis.
-* `TauCeti.UnimodularEquiv.isUnimodular_iff`, `TauCeti.UnimodularEquiv.map`: equivalence
-  preserves unimodularity and is carried along ring homomorphisms.
-* `TauCeti.UnimodularEquiv.of_apply_eq_one`: two vectors at which a common linear functional takes
-  the value `1` are equivalent, by a transvection.
-* `TauCeti.UnimodularEquiv.self_add_smul`: adding to `v` a multiple `φ v • w` with `φ w = 0`, for
-  instance multiples of one entry to the others, gives an equivalent vector.
-* `TauCeti.unimodularEquiv_single_of_isUnit`: a vector with a unit entry is equivalent to every
-  standard basis vector; `TauCeti.unimodularEquiv_single_of_card_eq_two`: so is every unimodular
-  vector of length two.
-* `IsLocalRing.hasUnimodularExtension`: local rings, in particular fields, have the unimodular
-  extension property; `RingEquiv.hasUnimodularExtension_iff`: the property is invariant under
-  ring isomorphisms.
-* `TauCeti.HasUnimodularExtension.free_of_isStablyFree`: under the unimodular extension property,
-  every finite stably free module is free.
-* `TauCeti.hasUnimodularExtension_iff`: the unimodular extension property holds iff every finite
-  stably free module is free.
+* {forward}`TauCeti.UnimodularEquiv.equivalence`, {forward}`TauCeti.unimodularEquiv_iff_mem_orbit`:
+  equivalence of vectors is an equivalence relation, namely lying in one orbit of
+  $`\operatorname{GL} \iota R`.
+* {forward}`TauCeti.unimodularEquiv_iff_exists_linearEquiv`: equivalent vectors are those related by
+  a linear automorphism of $`\iota \to R`;
+  {forward}`TauCeti.unimodularEquiv_single_iff_exists_basis`: a vector is equivalent to
+  $`\operatorname{single}(i, 1)` iff it is the $`i`-th vector of a basis.
+* {forward}`TauCeti.UnimodularEquiv.isUnimodular_iff`, {forward}`TauCeti.UnimodularEquiv.map`:
+  equivalence preserves unimodularity and is carried along ring homomorphisms.
+* {forward}`TauCeti.UnimodularEquiv.of_apply_eq_one`: two vectors at which a common linear
+  functional takes the value $`1` are equivalent, by a transvection.
+* {forward}`TauCeti.UnimodularEquiv.self_add_smul`: adding to $`v` a multiple $`\varphi v \cdot w`
+  with $`\varphi w = 0`, for instance multiples of one entry to the others, gives an equivalent
+  vector.
+* {forward}`TauCeti.unimodularEquiv_single_of_isUnit`: a vector with a unit entry is equivalent to
+  every standard basis vector; {forward}`TauCeti.unimodularEquiv_single_of_card_eq_two`: so is every
+  unimodular vector of length two.
+* {forward}`IsLocalRing.hasUnimodularExtension`: local rings, in particular fields, have the
+  unimodular extension property; {forward}`RingEquiv.hasUnimodularExtension_iff`: the property is
+  invariant under ring isomorphisms.
+* {forward}`TauCeti.HasUnimodularExtension.free_of_isStablyFree`: under the unimodular extension
+  property, every finite stably free module is free.
+* {forward}`TauCeti.hasUnimodularExtension_iff`: the unimodular extension property holds iff every
+  finite stably free module is free.
 
 ## References
 
-* S. Lang, *Algebra*, 3rd ed., GTM 211, Springer, 2002, Chapter XXI, §3, Theorem 3.6.
-* K. S. Kedlaya, *Full faithfulness for overconvergent F-isocrystals*, Propositions 6.4 and 6.6,
+* S. Lang, _Algebra_, 3rd ed., GTM 211, Springer, 2002, Chapter XXI, §3, Theorem 3.6.
+* K. S. Kedlaya, _Full faithfulness for overconvergent F-isocrystals_, Propositions 6.4 and 6.6,
   which apply it to Monsky–Washnitzer algebras.
 -/
 
@@ -86,18 +95,18 @@ section Semiring
 
 variable [Semiring R] [Fintype ι] [DecidableEq ι]
 
-/-- Two vectors `v w : ι → R` are *equivalent* when some invertible matrix `P` carries `v` to `w`,
-`P *ᵥ v = w`. -/
+/-- Two vectors $`v w : \iota \to R` are _equivalent_ when some invertible matrix $`P` carries
+{lean}`v` to {lean}`w`, $`P \cdot v = w`. -/
 def UnimodularEquiv (v w : ι → R) : Prop :=
   ∃ P : GL ι R, (P : Matrix ι ι R) *ᵥ v = w
 
-/-- Restatement of the definition of `TauCeti.UnimodularEquiv`. -/
+/-- Restatement of the definition of {name}`TauCeti.UnimodularEquiv`. -/
 theorem unimodularEquiv_iff {v w : ι → R} :
     UnimodularEquiv v w ↔ ∃ P : GL ι R, (P : Matrix ι ι R) *ᵥ v = w :=
   Iff.rfl
 
-/-- Two vectors are equivalent exactly when they lie in one orbit of `GL ι R`, acting on
-`ι → R` through `Matrix.mulVec`. -/
+/-- Two vectors are equivalent exactly when they lie in one orbit of {lean}`GL ι R`, acting on
+$`\iota \to R` through {name}`Matrix.mulVec`. -/
 theorem unimodularEquiv_iff_mem_orbit {v w : ι → R} :
     UnimodularEquiv v w ↔ w ∈ MulAction.orbit (GL ι R) v := by
   simp [unimodularEquiv_iff, MulAction.mem_orbit_iff, Units.smul_def]
@@ -109,7 +118,7 @@ namespace UnimodularEquiv
 theorem refl (v : ι → R) : UnimodularEquiv v v :=
   ⟨1, by simp⟩
 
-/-- Every vector is equivalent to itself (implicit-argument form of `refl`). -/
+/-- Every vector is equivalent to itself (implicit-argument form of {name}`refl`). -/
 theorem rfl {v : ι → R} : UnimodularEquiv v v :=
   refl v
 
@@ -119,7 +128,7 @@ theorem symm {v w : ι → R} (h : UnimodularEquiv v w) : UnimodularEquiv w v :=
   obtain ⟨P, rfl⟩ := h
   exact ⟨P⁻¹, by simp [mulVec_mulVec]⟩
 
-/-- Equivalence of vectors is symmetric, as an `Iff`. -/
+/-- Equivalence of vectors is symmetric, as an {name}`Iff`. -/
 theorem comm {v w : ι → R} : UnimodularEquiv v w ↔ UnimodularEquiv w v :=
   ⟨symm, symm⟩
 
@@ -144,8 +153,8 @@ section CommRing
 
 variable [CommRing R] [Fintype ι] [DecidableEq ι]
 
-/-- Two vectors are equivalent exactly when a linear automorphism of `ι → R` carries one to the
-other. -/
+/-- Two vectors are equivalent exactly when a linear automorphism of $`\iota \to R` carries one to
+the other. -/
 theorem unimodularEquiv_iff_exists_linearEquiv {v w : ι → R} :
     UnimodularEquiv v w ↔ ∃ g : (ι → R) ≃ₗ[R] (ι → R), g v = w := by
   constructor
@@ -172,7 +181,7 @@ theorem map {S : Type*} [CommRing S] (f : R →+* S) {v w : ι → R} (h : Unimo
   refine ⟨GeneralLinearGroup.map f P, funext fun i ↦ ?_⟩
   simp [RingHom.map_mulVec]
 
-/-- Two vectors at which a common linear functional takes the value `1` are equivalent. -/
+/-- Two vectors at which a common linear functional takes the value $`1` are equivalent. -/
 theorem of_apply_eq_one {f : (ι → R) →ₗ[R] R} {v w : ι → R} (hv : f v = 1) (hw : f w = 1) :
     UnimodularEquiv v w := by
   -- The transvection `x ↦ x + f x • (w - v)` carries `v` to `w`.
@@ -181,9 +190,9 @@ theorem of_apply_eq_one {f : (ι → R) →ₗ[R] R} {v w : ι → R} (hv : f v 
     ⟨LinearEquiv.transvection hfvw, by
       rw [LinearEquiv.transvection.apply, hv, one_smul, add_sub_cancel]⟩
 
-/-- Adding to a vector `v` the multiple `φ v • w` of a vector `w` with `φ w = 0` gives an
-equivalent vector. For `φ` a coordinate projection `v ↦ v i` and `w i = 0`, this adds multiples
-of the entry `v i` to the other entries. -/
+/-- Adding to a vector {lean}`v` the multiple {lean}`φ v • w` of a vector {lean}`w` with
+{lean}`φ w = 0` gives an equivalent vector. For {lean}`φ` a coordinate projection $`v \mapsto v i`
+and $`w(i) = 0`, this adds multiples of the entry $`v(i)` to the other entries. -/
 theorem self_add_smul (φ : (ι → R) →ₗ[R] R) {w : ι → R} (hw : φ w = 0) (v : ι → R) :
     UnimodularEquiv v (v + φ v • w) :=
   unimodularEquiv_iff_exists_linearEquiv.mpr
@@ -217,8 +226,9 @@ theorem unimodularEquiv_single_of_isUnit {v : ι → R} {i : ι} (hi : IsUnit (v
   rw [hsmul]
   exact .units_smul_left _ _
 
-/-- A vector is equivalent to the standard basis vector `Pi.single i 1` exactly when it is the
-`i`-th vector of a basis of `ι → R`, that is, the `i`-th column of an invertible matrix. -/
+/-- A vector is equivalent to the standard basis vector {name}`Pi.single` applied to $`i` and $`1`
+exactly when it is the {lean}`i`-th vector of a basis of $`\iota \to R`, that is, the {lean}`i`-th
+column of an invertible matrix. -/
 theorem unimodularEquiv_single_iff_exists_basis {v : ι → R} (i : ι) :
     UnimodularEquiv v (Pi.single i 1) ↔ ∃ b : Basis ι R (ι → R), b i = v := by
   rw [UnimodularEquiv.comm, unimodularEquiv_iff_exists_linearEquiv]
@@ -230,7 +240,8 @@ theorem unimodularEquiv_single_iff_exists_basis {v : ι → R} (i : ι) :
       simpa using (Pi.basisFun R ι).equiv_apply i b (Equiv.refl ι)⟩
 
 /-- Every unimodular vector of length two is equivalent to every standard basis vector. This is
-`Module.IsUnimodular.exists_basis_zero_eq` for `ι → R` with `ι` of cardinality two. -/
+{name}`Module.IsUnimodular.exists_basis_zero_eq` for $`\iota \to R` with {lean}`ι` of cardinality
+two. -/
 theorem unimodularEquiv_single_of_card_eq_two (hι : Fintype.card ι = 2) {v : ι → R}
     (hv : IsUnimodular R v) (j : ι) : UnimodularEquiv v (Pi.single j 1) := by
   cases subsingleton_or_nontrivial R
@@ -248,10 +259,11 @@ end CommRing
 /-! ### The unimodular extension property -/
 
 variable (R) in
-/-- A commutative ring `R` has the *unimodular extension property* when every unimodular vector
-`v : Fin (n + 1) → R` is equivalent to the first standard basis vector `Pi.single 0 1`;
-equivalently (`TauCeti.unimodularEquiv_single_iff_exists_basis`), every unimodular vector is the
-first column of an invertible matrix. -/
+/-- A commutative ring {lean}`R` has the _unimodular extension property_ when every unimodular
+vector $`v : \operatorname{Fin}(n + 1) \to R` is equivalent to the first standard basis vector
+{name}`Pi.single` applied to $`0` and $`1`; equivalently
+({name}`TauCeti.unimodularEquiv_single_iff_exists_basis`), every unimodular vector is the first
+column of an invertible matrix. -/
 def HasUnimodularExtension [CommRing R] : Prop :=
   ∀ (n : ℕ) (v : Fin (n + 1) → R), IsUnimodular R v → UnimodularEquiv v (Pi.single 0 1)
 
@@ -259,12 +271,13 @@ section CommRing
 
 variable [CommRing R]
 
-/-- Restatement of the definition of `TauCeti.HasUnimodularExtension`. -/
+/-- Restatement of the definition of {name}`TauCeti.HasUnimodularExtension`. -/
 theorem hasUnimodularExtension_def : HasUnimodularExtension R ↔
     ∀ (n : ℕ) (v : Fin (n + 1) → R), IsUnimodular R v → UnimodularEquiv v (Pi.single 0 1) :=
   Iff.rfl
 
-/-- Over the zero ring every vector equals `Pi.single 0 1`, so the property holds. -/
+/-- Over the zero ring every vector equals {name}`Pi.single` applied to $`0` and $`1`, so the
+property holds. -/
 theorem hasUnimodularExtension_of_subsingleton [Subsingleton R] : HasUnimodularExtension R :=
   fun _ v _ ↦ Subsingleton.elim v (Pi.single 0 1) ▸ .rfl
 
@@ -299,8 +312,8 @@ namespace HasUnimodularExtension
 variable (h : HasUnimodularExtension R)
 include h
 
-/-- Under the unimodular extension property a free factor `R` cancels: if `M` is finite and
-`M × R` is free, then `M` is free. -/
+/-- Under the unimodular extension property a free factor {lean}`R` cancels: if {lean}`M` is finite
+and $`M \times R` is free, then {lean}`M` is free. -/
 theorem free_of_free_prod (M : Type*) [AddCommGroup M] [Module R M] [Module.Finite R M]
     [Module.Free R (M × R)] : Module.Free R M := by
   -- The image `v` of `(0, 1)` under a basis isomorphism `M × R ≃ Rⁿ⁺¹` is unimodular, so an
@@ -330,7 +343,7 @@ theorem free_of_free_prod (M : Type*) [AddCommGroup M] [Module R M] [Module.Fini
   exact Module.Free.of_equiv ψ.symm
 
 /-- Under the unimodular extension property, every finite stably free module is free (Lang,
-*Algebra*, XXI.3.6). -/
+_Algebra_, XXI.3.6). -/
 theorem free_of_isStablyFree (M : Type*) [AddCommGroup M] [Module R M] [Module.Finite R M]
     [IsStablyFree R M] : Module.Free R M := by
   -- Cancel the free complement `Rᵏ` one factor at a time with `free_of_free_prod`.
@@ -356,8 +369,8 @@ theorem free_of_isStablyFree (M : Type*) [AddCommGroup M] [Module R M] [Module.F
 
 end HasUnimodularExtension
 
-/-- If every finite stably free `R`-module is free, then `R` has the unimodular extension
-property. -/
+/-- If every finite stably free {lean}`R`-module is free, then {lean}`R` has the unimodular
+extension property. -/
 theorem hasUnimodularExtension_of_forall_free {R : Type u} [CommRing R]
     (h : ∀ (M : Type u) [AddCommGroup M] [Module R M], Module.Finite R M → IsStablyFree R M →
       Module.Free R M) :
@@ -382,8 +395,8 @@ theorem hasUnimodularExtension_of_forall_free {R : Type u} [CommRing R]
     (finBasisOfFinrankEq R K hrank)
   exact (unimodularEquiv_single_iff_exists_basis 0).mpr ⟨c, hc⟩
 
-/-- **Unimodular extension and stably free modules.** A commutative ring has the unimodular
-extension property exactly when every finite stably free module over it is free (Lang, *Algebra*,
+/-- *Unimodular extension and stably free modules.* A commutative ring has the unimodular
+extension property exactly when every finite stably free module over it is free (Lang, _Algebra_,
 XXI.3.6, for the forward direction). -/
 theorem hasUnimodularExtension_iff {R : Type u} [CommRing R] :
     HasUnimodularExtension R ↔ ∀ (M : Type u) [AddCommGroup M] [Module R M],

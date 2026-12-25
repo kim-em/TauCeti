@@ -6,50 +6,56 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.TotallyReal.Maslov.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative Maslov index of paths of totally real subspaces
 
-In a complex normed space, for two paths `Λ`, `Γ` of maximal totally real
-subspaces with the same endpoints, the Maslov phases `t ↦ ρ(Γ t, Λ t)` form a loop in the circle
-based at `1`. Its degree is the **relative Maslov index** `μ(Λ, Γ)`, an integer measuring the
-relative homotopy class detected by the Maslov phases; the crossing-form index for a single path
-is a further construction.
+In a complex normed space, for two paths $`\Lambda`, $`\Gamma` of maximal totally real subspaces
+with the same endpoints, the Maslov phases $`t \mapsto \rho(\Gamma t, \Lambda t)` form a loop in the
+circle based at $`1`. Its degree is the *relative Maslov index* $`\mu(\Lambda, \Gamma)`, an integer
+measuring the relative homotopy class detected by the Maslov phases; the crossing-form index for a
+single path is a further construction.
 
 The relative index has the formal properties of the Robbin--Salamon Maslov index for paths:
 
-* it vanishes on the diagonal, `μ(Λ, Λ) = 0`, and is antisymmetric, `μ(Γ, Λ) = -μ(Λ, Γ)`
-  (`TauCeti.TotallyRealPath.relativeMaslovIndex_swap`);
-* it is a cocycle, `μ(Λ, Γ) + μ(Γ, Δ) = μ(Λ, Δ)`
-  (`TauCeti.TotallyRealPath.relativeMaslovIndex_add`);
+* it vanishes on the diagonal, $`\mu(\Lambda, \Lambda) = 0`, and is antisymmetric,
+  $`\mu(\Gamma, \Lambda) = -\mu(\Lambda, \Gamma)`
+  ({forward}`TauCeti.TotallyRealPath.relativeMaslovIndex_swap`);
+* it is a cocycle, $`\mu(\Lambda, \Gamma) + \mu(\Gamma, \Delta) = \mu(\Lambda, \Delta)`
+  ({forward}`TauCeti.TotallyRealPath.relativeMaslovIndex_add`);
 * it is additive under catenation of paths,
-  `μ(Λ₁ ⬝ Λ₂, Γ₁ ⬝ Γ₂) = μ(Λ₁, Γ₁) + μ(Λ₂, Γ₂)`
-  (`TauCeti.TotallyRealPath.relativeMaslovIndex_trans`), and reversing both paths negates it
-  (`TauCeti.TotallyRealPath.relativeMaslovIndex_symm`);
-* it is natural: moving both paths by the same continuous path of complex-linear automorphisms
-  does not change it (`TauCeti.TotallyRealPath.relativeMaslovIndex_map`), and neither does
+  $`\mu(\Lambda_1 \cdot \Lambda_2, \Gamma_1 \cdot \Gamma_2) = \mu(\Lambda_1, \Gamma_1) + \mu(\Lambda_2, \Gamma_2)`
+  ({forward}`TauCeti.TotallyRealPath.relativeMaslovIndex_trans`), and reversing both paths negates
+  it ({forward}`TauCeti.TotallyRealPath.relativeMaslovIndex_symm`);
+* it is natural: moving both paths by the same continuous path of complex-linear automorphisms does
+  not change it ({forward}`TauCeti.TotallyRealPath.relativeMaslovIndex_map`), and neither does
   transporting both to another space along a complex-linear isomorphism
-  (`TauCeti.TotallyRealPath.relativeMaslovIndex_mapEquiv`); both are cases of its invariance
-  under pointwise complex-linear isomorphisms
-  (`TauCeti.TotallyRealPath.relativeMaslovIndex_eq_of_map_linearEquiv`);
+  ({forward}`TauCeti.TotallyRealPath.relativeMaslovIndex_mapEquiv`); both are cases of its
+  invariance under pointwise complex-linear isomorphisms
+  ({forward}`TauCeti.TotallyRealPath.relativeMaslovIndex_eq_of_map_linearEquiv`);
 * it is invariant under homotopies of the pair, given by continuous two-parameter frames, during
   which the two paths keep common endpoints
-  (`TauCeti.TotallyRealPath.relativeMaslovIndex_eq_of_homotopy`);
-* it is additive under direct sums, `μ(Λ ⊕ Λ', Γ ⊕ Γ') = μ(Λ, Γ) + μ(Λ', Γ')`
-  (`TauCeti.TotallyRealPath.relativeMaslovIndex_prod`, in
-  `TauCeti/LinearAlgebra/TotallyReal/Maslov/Prod.lean`);
+  ({forward}`TauCeti.TotallyRealPath.relativeMaslovIndex_eq_of_homotopy`);
+* it is additive under direct sums,
+  $`\mu(\Lambda \oplus \Lambda', \Gamma \oplus \Gamma') = \mu(\Lambda, \Gamma) + \mu(\Lambda', \Gamma')`
+  ({name (scope := "TauCeti.LinearAlgebra.TotallyReal.Maslov.Prod")}`TauCeti.TotallyRealPath.relativeMaslovIndex_prod`,
+  in {module -checked}`TauCeti.LinearAlgebra.TotallyReal.Maslov.Prod`);
 * for two loops with the same base subspace it is the difference of their Maslov indices,
-  `μ(Λ, Γ) = μ(Λ) - μ(Γ)` (`TauCeti.TotallyRealLoop.relativeMaslovIndex_toTotallyRealPath`).
+  $`\mu(\Lambda, \Gamma) = \mu(\Lambda) - \mu(\Gamma)`
+  ({forward}`TauCeti.TotallyRealLoop.relativeMaslovIndex_toTotallyRealPath`).
 
-The paths are given, like loops, by continuous frames of complex-linear automorphisms acting on
-one maximal totally real subspace; reversal (`TauCeti.TotallyRealPath.symm`), catenation
-(`TauCeti.TotallyRealPath.trans`), restriction to a segment of times
-(`TauCeti.TotallyRealPath.subpath`), the pointwise image under a path of automorphisms
-(`TauCeti.TotallyRealPath.map`) and the image under an isomorphism onto another space
-(`TauCeti.TotallyRealPath.mapEquiv`) are constructed on such frames. These basic path constructions
-are defined for complex seminormed spaces; the Maslov phase and index theory below is for complex
-normed spaces. In an infinite-dimensional space every Maslov phase is `1` and every Maslov index
-vanishes (`TauCeti.TotallyRealPath.relativeMaslovIndex_of_not_finite`).
+The paths are given, like loops, by continuous frames of complex-linear automorphisms acting on one
+maximal totally real subspace; reversal ({forward}`TauCeti.TotallyRealPath.symm`), catenation
+({forward}`TauCeti.TotallyRealPath.trans`), restriction to a segment of times
+({forward}`TauCeti.TotallyRealPath.subpath`), the pointwise image under a path of automorphisms
+({forward}`TauCeti.TotallyRealPath.map`) and the image under an isomorphism onto another space
+({forward}`TauCeti.TotallyRealPath.mapEquiv`) are constructed on such frames. These basic path
+constructions are defined for complex seminormed spaces; the Maslov phase and index theory below is
+for complex normed spaces. In an infinite-dimensional space every Maslov phase is $`1` and every
+Maslov index vanishes ({forward}`TauCeti.TotallyRealPath.relativeMaslovIndex_of_not_finite`).
 
 The Maslov phase and its loop degree follow McDuff--Salamon, *J-holomorphic Curves and Symplectic
 Topology*, 2nd ed., Appendix C.3. The relative path viewpoint and the naturality, catenation,
@@ -57,23 +63,26 @@ homotopy and direct-sum properties are those of the Robbin--Salamon Maslov index
 
 ## Main declarations
 
-* `TauCeti.TotallyRealPath`: paths of maximal totally real subspaces.
-* `TauCeti.TotallyRealPath.symm`, `TauCeti.TotallyRealPath.trans`: reversal and catenation.
-* `TauCeti.TotallyRealPath.subpath`: the restriction of a path to the segment between two times.
-* `TauCeti.TotallyRealPath.map`: the pointwise image under a path of automorphisms.
-* `TauCeti.TotallyRealPath.mapEquiv`: the image under an isomorphism onto another space.
-* `TauCeti.TotallyRealLoop.toTotallyRealPath`: a loop, read as a path.
-* `TauCeti.TotallyRealPath.toTotallyRealLoop`: a path with equal endpoints, read as a loop.
-* `TauCeti.TotallyRealPath.relativeMaslovPhasePath`: the loop `t ↦ ρ(Γ t, Λ t)`.
-* `TauCeti.TotallyRealPath.relativeMaslovIndex`: its degree.
-* `TauCeti.TotallyRealPath.relativeMaslovIndex_eq_degree`: the relative index is the degree of
-  every loop of the circle with the values `ρ(Γ t, Λ t)`.
+* {forward}`TauCeti.TotallyRealPath`: paths of maximal totally real subspaces.
+* {forward}`TauCeti.TotallyRealPath.symm`, {forward}`TauCeti.TotallyRealPath.trans`: reversal and
+  catenation.
+* {forward}`TauCeti.TotallyRealPath.subpath`: the restriction of a path to the segment between two
+  times.
+* {forward}`TauCeti.TotallyRealPath.map`: the pointwise image under a path of automorphisms.
+* {forward}`TauCeti.TotallyRealPath.mapEquiv`: the image under an isomorphism onto another space.
+* {forward}`TauCeti.TotallyRealLoop.toTotallyRealPath`: a loop, read as a path.
+* {forward}`TauCeti.TotallyRealPath.toTotallyRealLoop`: a path with equal endpoints, read as a loop.
+* {forward}`TauCeti.TotallyRealPath.relativeMaslovPhasePath`: the loop
+  $`t \mapsto \rho(\Gamma t, \Lambda t)`.
+* {forward}`TauCeti.TotallyRealPath.relativeMaslovIndex`: its degree.
+* {forward}`TauCeti.TotallyRealPath.relativeMaslovIndex_eq_degree`: the relative index is the degree
+  of every loop of the circle with the values $`\rho(\Gamma t, \Lambda t)`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix C.3.
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827--844,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix C.3.
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827--844,
   Theorem 2.3 (the axioms of the Maslov index for paths, including naturality, catenation,
   homotopy invariance and the direct sum).
 -/
@@ -93,7 +102,7 @@ variable (E : Type*) [SeminormedAddCommGroup E] [NormedSpace ℂ E]
 continuous family of complex-linear changes of frame applied to one maximal totally real
 subspace. -/
 structure TotallyRealPath where
-  /-- The subspace at time `t`. -/
+  /-- The subspace at time $`t`. -/
   toFun : I → Submodule ℝ E
   /-- The path is given by a continuous family of complex-linear automorphisms. -/
   exists_frame : ∃ L₀ : Submodule ℝ E,
@@ -123,7 +132,7 @@ theorem isMaximalTotallyReal (Λ : TotallyRealPath E) (t : I) :
   rw [hA t]
   exact hL₀.map_linearEquiv (A t).toLinearEquiv
 
-/-- The reverse `t ↦ Λ (1 - t)` of a path of maximal totally real subspaces. -/
+/-- The reverse $`t \mapsto \Lambda (1 - t)` of a path of maximal totally real subspaces. -/
 def symm (Λ : TotallyRealPath E) : TotallyRealPath E where
   toFun t := Λ (σ t)
   exists_frame := by
@@ -134,8 +143,8 @@ def symm (Λ : TotallyRealPath E) : TotallyRealPath E where
 theorem symm_apply (Λ : TotallyRealPath E) (t : I) : Λ.symm t = Λ (σ t) :=
   (rfl)
 
-/-- The catenation of a path `Λ` ending at the start of a path `Γ`: it runs through `Λ` and then
-through `Γ`, each at double speed, as `Path.trans` does. -/
+/-- The catenation of a path {lean}`Λ` ending at the start of a path {lean}`Γ`: it runs through
+{lean}`Λ` and then through {lean}`Γ`, each at double speed, as {name}`Path.trans` does. -/
 noncomputable def trans (Λ Γ : TotallyRealPath E) (h : Λ 1 = Γ 0) : TotallyRealPath E where
   toFun t :=
     if ht : (t : ℝ) ≤ 1 / 2 then Λ ⟨2 * t, (unitInterval.mul_pos_mem_iff zero_lt_two).2
@@ -177,7 +186,8 @@ noncomputable def trans (Λ Γ : TotallyRealPath E) (h : Λ 1 = Γ 0) : TotallyR
       · exact hA _
       · exact (hC _).symm
 
-/-- The catenation is `Λ` at double speed on `[0, 1 / 2]` and `Γ` at double speed after. -/
+/-- The catenation is {lean}`Λ` at double speed on $`[0, 1 / 2]` and {lean}`Γ` at double speed
+after. -/
 theorem trans_apply (Λ Γ : TotallyRealPath E) (h : Λ 1 = Γ 0) (t : I) :
     Λ.trans Γ h t =
       if ht : (t : ℝ) ≤ 1 / 2 then
@@ -205,8 +215,8 @@ theorem trans_one (Λ Γ : TotallyRealPath E) (h : Λ 1 = Γ 0) : Λ.trans Γ h 
     ext
     norm_num
 
-/-- The restriction of a path of maximal totally real subspaces to the segment from time `a` to
-time `b`, reparametrized by `[0, 1]`: `t ↦ Λ ((1 - t) a + t b)`. -/
+/-- The restriction of a path of maximal totally real subspaces to the segment from time {lean}`a`
+to time {lean}`b`, reparametrized by $`[0, 1]`: $`t \mapsto \Lambda ((1 - t) a + t b)`. -/
 def subpath (Λ : TotallyRealPath E) (a b : I) : TotallyRealPath E where
   toFun t := Λ (Set.Icc.convexComb a b t)
   exists_frame := by
@@ -218,18 +228,18 @@ theorem subpath_apply (Λ : TotallyRealPath E) (a b t : I) :
     Λ.subpath a b t = Λ (Set.Icc.convexComb a b t) :=
   (rfl)
 
-/-- The restriction of a path to `[a, b]` starts at `Λ a`. -/
+/-- The restriction of a path to $`[a, b]` starts at {lean}`Λ a`. -/
 @[simp]
 theorem subpath_zero (Λ : TotallyRealPath E) (a b : I) : Λ.subpath a b 0 = Λ a :=
   congrArg Λ (Set.Icc.convexComb_zero a b)
 
-/-- The restriction of a path to `[a, b]` ends at `Λ b`. -/
+/-- The restriction of a path to $`[a, b]` ends at {lean}`Λ b`. -/
 @[simp]
 theorem subpath_one (Λ : TotallyRealPath E) (a b : I) : Λ.subpath a b 1 = Λ b :=
   congrArg Λ (Set.Icc.convexComb_one a b)
 
-/-- The pointwise image `t ↦ B t (Λ t)` of a path of maximal totally real subspaces under a
-continuous path `B` of complex-linear automorphisms. -/
+/-- The pointwise image $`t \mapsto B(t)(\Lambda(t))` of a path of maximal totally real subspaces
+under a continuous path {lean}`B` of complex-linear automorphisms. -/
 noncomputable def map (Λ : TotallyRealPath E) (B : I → E ≃L[ℂ] E)
     (hB : Continuous fun t => (B t : E →L[ℂ] E)) : TotallyRealPath E where
   toFun t := (Λ t).map (((B t).toLinearEquiv : E →ₗ[ℂ] E).restrictScalars ℝ)
@@ -245,8 +255,8 @@ section mapEquiv
 
 variable {F : Type*} [SeminormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- The image `t ↦ e (Λ t)` of a path of maximal totally real subspaces of `E` under a
-complex-linear isomorphism `e` onto another space `F`. -/
+/-- The image $`t \mapsto e(\Lambda(t))` of a path of maximal totally real subspaces of {lean}`E`
+under a complex-linear isomorphism {lean}`e` onto another space {lean}`F`. -/
 noncomputable def mapEquiv (Λ : TotallyRealPath E) (e : E ≃L[ℂ] F) : TotallyRealPath F where
   toFun t := (Λ t).map ((e.toLinearEquiv : E →ₗ[ℂ] F).restrictScalars ℝ)
   exists_frame := by
@@ -303,8 +313,8 @@ theorem continuous_maslovPhase_maslovPhase (Λ Γ : TotallyRealPath E) :
   exact (Λ.continuous_maslovPhase hL).div₀ (Γ.continuous_maslovPhase hL) fun t =>
     hL.maslovPhase_ne_zero _
 
-/-- The path of Maslov phases of `Λ` relative to a maximal totally real reference, as a continuous
-map to the circle. -/
+/-- The path of Maslov phases of {lean}`Λ` relative to a maximal totally real reference, as a
+continuous map to the circle. -/
 noncomputable def maslovPhasePath (Λ : TotallyRealPath E) {L₀ : Submodule ℝ E}
     (hL₀ : IsMaximalTotallyReal ((LinearMap.lsmul ℂ E Complex.I).restrictScalars ℝ) L₀) :
     C(I, Circle) where
@@ -319,8 +329,8 @@ theorem maslovPhasePath_apply (Λ : TotallyRealPath E) {L₀ : Submodule ℝ E}
     ((Λ.maslovPhasePath hL₀ t : Circle) : ℂ) = hL₀.maslovPhase (Λ.isMaximalTotallyReal t) :=
   (rfl)
 
-/-- The loop of relative Maslov phases `t ↦ ρ(Γ t, Λ t)` of two paths with the same endpoints,
-based at `1`. -/
+/-- The loop of relative Maslov phases $`t \mapsto \rho(\Gamma t, \Lambda t)` of two paths with the
+same endpoints, based at $`1`. -/
 noncomputable def relativeMaslovPhasePath (Λ Γ : TotallyRealPath E)
     (h₀ : Λ 0 = Γ 0) (h₁ : Λ 1 = Γ 1) : Path (1 : Circle) 1 where
   toFun t := ⟨(Γ.isMaximalTotallyReal t).maslovPhase (Λ.isMaximalTotallyReal t),
@@ -341,7 +351,7 @@ theorem relativeMaslovPhasePath_apply (Λ Γ : TotallyRealPath E)
   (rfl)
 
 /-- The relative Maslov index of two paths with the same endpoints is the degree of the loop
-`t ↦ ρ(Γ t, Λ t)` of their relative Maslov phases. -/
+$`t \mapsto \rho(\Gamma t, \Lambda t)` of their relative Maslov phases. -/
 noncomputable def relativeMaslovIndex (Λ Γ : TotallyRealPath E)
     (h₀ : Λ 0 = Γ 0) (h₁ : Λ 1 = Γ 1) : ℤ :=
   Circle.degree (Λ.relativeMaslovPhasePath Γ h₀ h₁)
@@ -352,8 +362,8 @@ theorem relativeMaslovIndex_def (Λ Γ : TotallyRealPath E)
     relativeMaslovIndex Λ Γ h₀ h₁ = Circle.degree (Λ.relativeMaslovPhasePath Γ h₀ h₁) := by
   rw [relativeMaslovIndex]
 
-/-- The relative Maslov index is the degree of every loop of the circle whose value at `t` is the
-Maslov phase `ρ(Γ t, Λ t)`. -/
+/-- The relative Maslov index is the degree of every loop of the circle whose value at $`t` is the
+Maslov phase $`\rho(\Gamma t, \Lambda t)`. -/
 theorem relativeMaslovIndex_eq_degree (Λ Γ : TotallyRealPath E)
     (h₀ : Λ 0 = Γ 0) (h₁ : Λ 1 = Γ 1) {x : Circle} (γ : Path x x)
     (hγ : ∀ t, (γ t : ℂ) = (Γ.isMaximalTotallyReal t).maslovPhase (Λ.isMaximalTotallyReal t)) :
@@ -375,14 +385,14 @@ theorem relativeMaslovIndex_congr_right {Λ Γ Γ' : TotallyRealPath E} (h : Γ 
   subst h
   rfl
 
-/-- In an infinite-dimensional space every relative Maslov index is `0`. -/
+/-- In an infinite-dimensional space every relative Maslov index is $`0`. -/
 @[simp]
 theorem relativeMaslovIndex_of_not_finite (h : ¬ Module.Finite ℂ E) (Λ Γ : TotallyRealPath E)
     (h₀ : Λ 0 = Γ 0) (h₁ : Λ 1 = Γ 1) : relativeMaslovIndex Λ Γ h₀ h₁ = 0 :=
   (relativeMaslovIndex_eq_degree Λ Γ h₀ h₁ (Path.refl 1)
     fun t ↦ by simp [h]).trans (Circle.degree_refl _)
 
-/-- **Antisymmetry of the relative Maslov index:** `μ(Γ, Λ) = -μ(Λ, Γ)`. -/
+/-- *Antisymmetry of the relative Maslov index:* $`\mu(\Gamma, \Lambda) = -\mu(\Lambda, \Gamma)`. -/
 theorem relativeMaslovIndex_swap (Λ Γ : TotallyRealPath E)
     (h₀ : Λ 0 = Γ 0) (h₁ : Λ 1 = Γ 1) :
     relativeMaslovIndex Γ Λ h₀.symm h₁.symm = -relativeMaslovIndex Λ Γ h₀ h₁ := by
@@ -390,7 +400,8 @@ theorem relativeMaslovIndex_swap (Λ Γ : TotallyRealPath E)
     fun t => by simp [(Λ.isMaximalTotallyReal t).maslovPhase_symm], Circle.degree_inv,
     relativeMaslovIndex]
 
-/-- **The relative Maslov index is a cocycle:** `μ(Λ, Γ) + μ(Γ, Δ) = μ(Λ, Δ)`. -/
+/-- *The relative Maslov index is a cocycle:*
+$`\mu(\Lambda, \Gamma) + \mu(\Gamma, \Delta) = \mu(\Lambda, \Delta)`. -/
 theorem relativeMaslovIndex_add (Λ Γ Δ : TotallyRealPath E)
     (h₀ : Λ 0 = Γ 0) (h₁ : Λ 1 = Γ 1) (h₀' : Γ 0 = Δ 0) (h₁' : Γ 1 = Δ 1) :
     relativeMaslovIndex Λ Γ h₀ h₁ + relativeMaslovIndex Γ Δ h₀' h₁' =
@@ -401,8 +412,9 @@ theorem relativeMaslovIndex_add (Λ Γ Δ : TotallyRealPath E)
         (Γ.isMaximalTotallyReal t) (Λ.isMaximalTotallyReal t),
     Circle.degree_mul, relativeMaslovIndex, relativeMaslovIndex]
 
-/-- **Catenation property of the relative Maslov index:**
-`μ(Λ₁ ⬝ Λ₂, Γ₁ ⬝ Γ₂) = μ(Λ₁, Γ₁) + μ(Λ₂, Γ₂)`. -/
+/-- *Catenation property of the relative Maslov index:*
+$`\mu(\Lambda_1 \cdot \Lambda_2, \Gamma_1 \cdot \Gamma_2) = \mu(\Lambda_1, \Gamma_1) + \mu(\Lambda_2, \Gamma_2)`.
+-/
 theorem relativeMaslovIndex_trans (Λ₁ Λ₂ Γ₁ Γ₂ : TotallyRealPath E)
     (hΛ : Λ₁ 1 = Λ₂ 0) (hΓ : Γ₁ 1 = Γ₂ 0) (h₀ : Λ₁ 0 = Γ₁ 0) (h : Λ₁ 1 = Γ₁ 1)
     (h₁ : Λ₂ 1 = Γ₂ 1) :
@@ -420,7 +432,7 @@ theorem relativeMaslovIndex_trans (Λ₁ Λ₂ Γ₁ Γ₂ : TotallyRealPath E)
     ((Γ₁.trans Γ₂ hΓ).isMaximalTotallyReal t) _ (by simp only [trans_apply, ht, ↓reduceDIte])).trans
     (IsMaximalTotallyReal.maslovPhase_congr _ _ _ (by simp only [trans_apply, ht, ↓reduceDIte]))
 
-/-- **Reversal of the relative Maslov index:** reversing both paths negates the relative index. -/
+/-- *Reversal of the relative Maslov index:* reversing both paths negates the relative index. -/
 theorem relativeMaslovIndex_symm (Λ Γ : TotallyRealPath E)
     (h₀ : Λ 0 = Γ 0) (h₁ : Λ 1 = Γ 1) :
     relativeMaslovIndex Λ.symm Γ.symm (by simpa using h₁) (by simpa using h₀) =
@@ -432,9 +444,10 @@ theorem relativeMaslovIndex_symm (Λ Γ : TotallyRealPath E)
     (symm_apply Γ t).symm).trans
     (IsMaximalTotallyReal.maslovPhase_congr _ _ _ (symm_apply Λ t).symm)
 
-/-- **Invariance of the relative Maslov index under pointwise isomorphisms:** if `Λ'` and `Γ'`
-are the images of `Λ` and `Γ` under the same complex-linear isomorphism `B t : E ≃ₗ[ℂ] F` at each
-time `t`, then `μ(Λ', Γ') = μ(Λ, Γ)`. -/
+/-- *Invariance of the relative Maslov index under pointwise isomorphisms:* if {lean}`Λ'` and
+{lean}`Γ'` are the images of {lean}`Λ` and {lean}`Γ` under the same complex-linear isomorphism
+$`B(t)` from {lean}`E` onto {lean}`F` at each time $`t`, then
+$`\mu(\Lambda', \Gamma') = \mu(\Lambda, \Gamma)`. -/
 theorem relativeMaslovIndex_eq_of_map_linearEquiv {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℂ F] (Λ Γ : TotallyRealPath E) (Λ' Γ' : TotallyRealPath F)
     (B : I → E ≃ₗ[ℂ] F) (hΛ : ∀ t, Λ' t = (Λ t).map ((B t : E →ₗ[ℂ] F).restrictScalars ℝ))
@@ -448,9 +461,9 @@ theorem relativeMaslovIndex_eq_of_map_linearEquiv {F : Type*} [NormedAddCommGrou
   exact (IsMaximalTotallyReal.maslovPhase_congr_left _ (Γ'.isMaximalTotallyReal t) _
     (hΓ t).symm).trans (IsMaximalTotallyReal.maslovPhase_congr _ _ _ (hΛ t).symm)
 
-/-- **Naturality of the relative Maslov index:** moving both paths by the same continuous path
-`B` of complex-linear automorphisms does not change their relative index,
-`μ(B Λ, B Γ) = μ(Λ, Γ)`. -/
+/-- *Naturality of the relative Maslov index:* moving both paths by the same continuous path
+{lean}`B` of complex-linear automorphisms does not change their relative index,
+$`\mu(B \Lambda, B \Gamma) = \mu(\Lambda, \Gamma)`. -/
 @[simp]
 theorem relativeMaslovIndex_map (Λ Γ : TotallyRealPath E) (B : I → E ≃L[ℂ] E)
     (hB : Continuous fun t => (B t : E →L[ℂ] E)) (h₀ : Λ 0 = Γ 0) (h₁ : Λ 1 = Γ 1) :
@@ -459,8 +472,9 @@ theorem relativeMaslovIndex_map (Λ Γ : TotallyRealPath E) (B : I → E ≃L[�
   relativeMaslovIndex_eq_of_map_linearEquiv Λ Γ _ _ (fun t => (B t).toLinearEquiv)
     (map_apply Λ B hB) (map_apply Γ B hB) h₀ h₁ _ _
 
-/-- **Transport of the relative Maslov index:** carrying both paths to another space along the
-same complex-linear isomorphism does not change their relative index, `μ(e Λ, e Γ) = μ(Λ, Γ)`. -/
+/-- *Transport of the relative Maslov index:* carrying both paths to another space along the same
+complex-linear isomorphism does not change their relative index,
+$`\mu(e \Lambda, e \Gamma) = \mu(\Lambda, \Gamma)`. -/
 @[simp]
 theorem relativeMaslovIndex_mapEquiv {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
     (Λ Γ : TotallyRealPath E) (e : E ≃L[ℂ] F) (h₀ : Λ 0 = Γ 0) (h₁ : Λ 1 = Γ 1) :
@@ -469,11 +483,11 @@ theorem relativeMaslovIndex_mapEquiv {F : Type*} [NormedAddCommGroup F] [NormedS
   relativeMaslovIndex_eq_of_map_linearEquiv Λ Γ _ _ (fun _ => e.toLinearEquiv)
     (mapEquiv_apply Λ e) (mapEquiv_apply Γ e) h₀ h₁ _ _
 
-/-- **Homotopy invariance of the relative Maslov index.** Let `A (s, t)` and `B (s, t)` be
-continuous two-parameter families of complex-linear automorphisms and `L₀` a maximal totally real
-subspace such that, for every `s`, the paths `t ↦ A (s, t) L₀` and `t ↦ B (s, t) L₀` have the same
-endpoints; the common endpoints may move with `s`. Then the relative index of the two paths at
-`s = 0` equals that at `s = 1`. -/
+/-- *Homotopy invariance of the relative Maslov index.* Let $`A(s, t)` and $`B(s, t)` be continuous
+two-parameter families of complex-linear automorphisms and {lean}`L₀` a maximal totally real
+subspace such that, for every $`s`, the paths $`t \mapsto A (s, t) L_0` and
+$`t \mapsto B (s, t) L_0` have the same endpoints; the common endpoints may move with $`s`. Then the
+relative index of the two paths at $`s = 0` equals that at $`s = 1`. -/
 theorem relativeMaslovIndex_eq_of_homotopy (Λ₀ Γ₀ Λ₁ Γ₁ : TotallyRealPath E)
     {L₀ : Submodule ℝ E}
     (hL₀ : IsMaximalTotallyReal ((LinearMap.lsmul ℂ E Complex.I).restrictScalars ℝ) L₀)
@@ -529,7 +543,7 @@ theorem relativeMaslovIndex_eq_of_homotopy (Λ₀ Γ₀ Λ₁ Γ₁ : TotallyRea
     fun s => (hF s 0 (hAB₀ s)).trans (hF s 1 (hAB₁ s)).symm
 
 /-- Compute the relative Maslov index from continuous angle lifts of the two Maslov phase paths.
-If the change in the difference of the angles is `2π n`, the relative index is `n`. -/
+If the change in the difference of the angles is $`2\pi n`, the relative index is {lean}`n`. -/
 theorem relativeMaslovIndex_eq_of_angle_lifts (Λ Γ : TotallyRealPath E)
     (h₀ : Λ 0 = Γ 0) (h₁ : Λ 1 = Γ 1) {θΛ θΓ : I → ℝ}
     (hθΛ : Continuous θΛ) (hθΓ : Continuous θΓ)
@@ -598,8 +612,9 @@ namespace TotallyRealLoop
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- For two loops of maximal totally real subspaces with the same base subspace, the relative
-Maslov index is the difference of their Maslov indices: `μ(Λ, Γ) = μ(Λ) - μ(Γ)`. -/
+/-- For two loops of maximal totally real subspaces with the same base subspace, the relative Maslov
+index is the difference of their Maslov indices:
+$`\mu(\Lambda, \Gamma) = \mu(\Lambda) - \mu(\Gamma)`. -/
 theorem relativeMaslovIndex_toTotallyRealPath (Λ Γ : TotallyRealLoop E) (h : Λ 0 = Γ 0) :
     Λ.toTotallyRealPath.relativeMaslovIndex Γ.toTotallyRealPath (by simpa using h)
       (by simpa [← Λ.toFun_zero_eq_toFun_one, ← Γ.toFun_zero_eq_toFun_one] using h) =

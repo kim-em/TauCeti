@@ -10,15 +10,18 @@ public import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.LinearAlgebra.Complex.Module
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 
+set_option doc.verso true
+
 /-!
 # Restricting subspaces to base-field coordinates
 
-Let `ι` be a finite index type. For an algebra `S` over `R`, the vectors in `ι → R` whose
-coordinatewise images belong to an `S`-submodule `W` form
-`(W.restrictScalars R).comap (Pi.algebraMap ι R S)`. A proper `W` gives a proper submodule over `R`:
-containing every base-ring vector would force `W` to contain the standard basis over `S`.
-For a faithful algebra of commutative rings with `S` a domain,
-restriction cannot increase `Module.finrank`, although it can strictly decrease it.
+Let $`\iota` be a finite index type. For an algebra $`S` over $`R`, the vectors in $`\iota \to R`
+whose coordinatewise images belong to an $`S`-submodule $`W` form {name}`Submodule.comap` along
+{name}`Pi.algebraMap` (for ι, $`R`, $`S`) of {name}`Submodule.restrictScalars` applied to $`R` and
+$`W`. A proper $`W` gives a proper submodule over $`R`: containing every base-ring vector would
+force $`W` to contain the standard basis over $`S`. For a faithful algebra of commutative rings with
+$`S` a domain, restriction cannot increase {name}`Module.finrank`, although it can strictly decrease
+it.
 
 Finite covers by proper subspaces therefore pull back to finite covers by proper subspaces,
 without increasing the number of subspaces. This is the linear-algebra step in descent of
@@ -26,7 +29,7 @@ exceptional subspaces from a coefficient field to the field of the points.
 
 ## References
 
-E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Remark 7.2.3.
+E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Remark 7.2.3.
 -/
 
 public section
@@ -35,9 +38,9 @@ namespace Submodule
 
 variable {ι R S : Type*} [Finite ι] [CommSemiring R] [Semiring S] [Algebra R S]
 
-/-- For a finite index type `ι`, the restriction of an `S`-submodule of `ι → S` to
-base-ring coordinates is the whole coordinate module if and only if the original submodule is.
-In particular, restriction to base-ring coordinates preserves properness. -/
+/-- For a finite index type {lean}`ι`, the restriction of an {lean}`S`-submodule of $`\iota \to S`
+to base-ring coordinates is the whole coordinate module if and only if the original submodule is. In
+particular, restriction to base-ring coordinates preserves properness. -/
 @[simp]
 theorem comap_piAlgebraMap_eq_top_iff (W : Submodule S (ι → S)) :
     (W.restrictScalars R).comap (Pi.algebraMap ι R S) = ⊤ ↔ W = ⊤ := by
@@ -63,10 +66,10 @@ namespace Submodule
 variable (R : Type*) {ι S : Type*} [Finite ι] [CommRing R] [CommRing S]
   [Algebra R S] [FaithfulSMul R S] [IsDomain S]
 
-/-- For a finite index type `ι` and a faithful algebra of commutative rings with `S` a domain,
-the `R`-finrank of the restriction of `W : Submodule S (ι → S)` to `ι → R` is at most the
-`S`-finrank of `W`. In particular, over fields no finiteness assumption on the extension is
-needed. -/
+/-- For a finite index type {lean}`ι` and a faithful algebra of commutative rings with {lean}`S` a
+domain, the {lean}`R`-finrank of the restriction of {lean}`W : Submodule S (ι → S)` to
+$`\iota \to R` is at most the {lean}`S`-finrank of {lean}`W`. In particular, over fields no
+finiteness assumption on the extension is needed. -/
 theorem finrank_comap_piAlgebraMap_le (W : Submodule S (ι → S)) :
     Module.finrank R ((W.restrictScalars R).comap (Pi.algebraMap ι R S)) ≤
       Module.finrank S W := by
@@ -91,9 +94,10 @@ namespace Finset
 
 variable (R : Type*) {ι S : Type*} [Finite ι] [CommSemiring R] [Semiring S] [Algebra R S]
 
-/-- For a finite index type `ι`, a finite family of proper `S`-submodules of `ι → S` restricts
-to a family of proper `R`-submodules of `ι → R`, with the same covered base-ring vectors and no
-larger cardinality. Distinct submodules are allowed to have the same restriction. -/
+/-- For a finite index type {lean}`ι`, a finite family of proper {lean}`S`-submodules of
+$`\iota \to S` restricts to a family of proper {lean}`R`-submodules of $`\iota \to R`, with the same
+covered base-ring vectors and no larger cardinality. Distinct submodules are allowed to have the
+same restriction. -/
 theorem exists_finset_submodule_card_le_and_piAlgebraMap_mem_iff (T : Finset (Submodule S (ι → S)))
     (hT : ∀ W ∈ T, W ≠ ⊤) :
     ∃ T₀ : Finset (Submodule R (ι → R)), T₀.card ≤ T.card ∧

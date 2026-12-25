@@ -9,34 +9,39 @@ public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basis
 public import Mathlib.RingTheory.Ideal.Height
 import Mathlib.RingTheory.KrullDimension.Polynomial
 import TauCeti.RingTheory.KrullDimension.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krull dimension of the symmetric algebra of a finite free module
 
-Let `M` be a finite free module over a Noetherian ring `R`. A basis of `M` identifies the symmetric
-algebra `Sym M` with a polynomial ring over `R` in `finrank R M` variables
-(`SymmetricAlgebra.equivMvPolynomial`). Transporting the corresponding facts about polynomial rings,
-`Sym M` has Krull dimension `dim R + finrank R M`. Over a field `k` this is `finrank k M`, and so is
-the height of each maximal ideal of `Sym M`. In particular this applies to the irrelevant ideal of
-elements with zero constant term, the ideal of the origin when `M = V*`, so the local ring of the
-affine space `V` at the origin has dimension `dim V`.
+Let $`M` be a finite free module over a Noetherian ring $`R`. A basis of $`M` identifies the
+symmetric algebra $`\operatorname{Sym} M` with a polynomial ring over $`R` in
+$`\operatorname{finrank}(R, M)` variables ({name}`SymmetricAlgebra.equivMvPolynomial`). Transporting
+the corresponding facts about polynomial rings, $`\operatorname{Sym} M` has Krull dimension
+$`\dim R + \operatorname{finrank}(R, M)`. Over a field $`k` this is $`\operatorname{finrank}(k, M)`,
+and so is the height of each maximal ideal of $`\operatorname{Sym} M`. In particular this applies to
+the irrelevant ideal of elements with zero constant term, the ideal of the origin when $`M = V^*`,
+so the local ring of the affine space $`V` at the origin has dimension $`\dim V`.
 
 ## Main results
 
-* `TauCeti.SymmetricAlgebra.ringKrullDim_of_isNoetherianRing`: over a Noetherian ring `R`, the
-  symmetric algebra of a finite free module `M` has Krull dimension `dim R + finrank R M`.
-* `TauCeti.SymmetricAlgebra.ringKrullDim_eq_finrank`: over a field `k`, `Sym M` has Krull
-  dimension `finrank k M`.
-* `Ideal.height_symmetricAlgebra_eq_finrank_of_isMaximal`: over a field `k`, every maximal ideal
-  of `Sym M` has height `finrank k M`.
+* {forward}`TauCeti.SymmetricAlgebra.ringKrullDim_of_isNoetherianRing`: over a Noetherian ring $`R`,
+  the symmetric algebra of a finite free module $`M` has Krull dimension
+  $`\dim R + \operatorname{finrank}(R, M)`.
+* {forward}`TauCeti.SymmetricAlgebra.ringKrullDim_eq_finrank`: over a field $`k`,
+  $`\operatorname{Sym} M` has Krull dimension $`\operatorname{finrank}(k, M)`.
+* {forward}`Ideal.height_symmetricAlgebra_eq_finrank_of_isMaximal`: over a field $`k`, every maximal
+  ideal of $`\operatorname{Sym} M` has height $`\operatorname{finrank}(k, M)`.
 -/
 
 public section
 
 namespace TauCeti.SymmetricAlgebra
 
-/-- Over a Noetherian ring `R`, the symmetric algebra of a finite free module `M` has Krull
-dimension `dim R + finrank R M`. -/
+/-- Over a Noetherian ring {lean}`R`, the symmetric algebra of a finite free module {lean}`M` has
+Krull dimension $`\dim R + \operatorname{finrank}(R, M)`. -/
 theorem ringKrullDim_of_isNoetherianRing (R M : Type*) [CommRing R] [IsNoetherianRing R]
     [AddCommMonoid M] [Module R M] [Module.Free R M] [Module.Finite R M] :
     ringKrullDim (SymmetricAlgebra R M) = ringKrullDim R + Module.finrank R M := by

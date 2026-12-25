@@ -8,25 +8,30 @@ module
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Homogeneous
 public import Mathlib.Data.Nat.Factorial.NatCast
 import TauCeti.LinearAlgebra.Multilinear.Polarization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pure powers span the symmetric algebra
 
-When `n!` is invertible, the degree-`n` homogeneous submodule of a symmetric
-algebra is spanned by powers `ι(x)^n`. Over a commutative rational algebra,
-pure powers in all degrees therefore span the whole symmetric algebra, without
-freeness or finite generation assumptions on the module.
-`linearMap_ext_ι_pow` compares linear maps on these spanning powers. This permits checking
-linear identities, such as compatibility with a coproduct, on pure powers.
+When $`n!` is invertible, the degree-$`n` homogeneous submodule of a symmetric algebra is spanned by
+powers $`\iota(x)^n`. Over a commutative rational algebra, pure powers in all degrees therefore span
+the whole symmetric algebra, without freeness or finite generation assumptions on the module.
+{forward (full := TauCeti.SymmetricAlgebra.linearMap_ext_ι_pow)}`linearMap_ext_ι_pow` compares
+linear maps on these spanning powers. This permits checking linear identities, such as compatibility
+with a coproduct, on pure powers.
 
 Polarization expresses symmetric monomials as linear combinations of pure powers,
-using `MultilinearMap.sum_neg_one_pow_card_smul_apply_sum_compl`.
+using {name}`MultilinearMap.sum_neg_one_pow_card_smul_apply_sum_compl`.
 For the classical polarization identity, see
-Fulton and Harris, *Representation Theory: A First Course*, Appendix B.1.
+Fulton and Harris, _Representation Theory: A First Course_, Appendix B.1.
 
 Adapted from [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `bac6f02d25746bc1c2ec808601d4e9284911c475` (Apache 2.0).
+commit [bac6f02d25746bc1c2ec808601d4e9284911c475][Mei-bac6f02] (Apache 2.0).
 Modified for the Tau Ceti API.
+
+[Mei-bac6f02]: https://github.com/yuma-mizuno-lean/Mei/tree/bac6f02d25746bc1c2ec808601d4e9284911c475
 -/
 
 public section
@@ -39,8 +44,8 @@ open scoped BigOperators
 
 variable (R M : Type*) [CommRing R] [AddCommMonoid M] [Module R M]
 
-/-- If `n!` is invertible, pure `n`th powers of generators span the entire
-degree-`n` homogeneous submodule, even for modules without a basis. -/
+/-- If $`n!` is invertible, pure {lean}`n`th powers of generators span the entire
+degree-{lean}`n` homogeneous submodule, even for modules without a basis. -/
 theorem span_range_ι_pow (n : ℕ) (hn : IsUnit (n.factorial : R)) :
     Submodule.span R (Set.range fun x : M => ι R M x ^ n) =
       TauCeti.SymmetricAlgebra.homogeneousSubmodule R M n := by

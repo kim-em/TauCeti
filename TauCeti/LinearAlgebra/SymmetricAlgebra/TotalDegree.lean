@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basic
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import TauCeti.RingTheory.GradedAlgebra.Generators
 
+set_option doc.verso true
+
 /-!
 # Total-degree grading of the symmetric algebra of a graded module
 
@@ -18,17 +20,21 @@ of its symmetric algebra. The degree of a product is the sum of the original deg
 its factors, not its word length. The homogeneous pieces are the spans of such products.
 No basis, flatness, or positivity assumption is needed.
 
-This grading is used to compare homogeneous components under PBW symmetrization. The
-construction follows Mathlib's `TensorAlgebra.gradedAlgebra`: lift the homogeneous
-generators into the external direct sum, using the symmetric algebra's universal property,
-and show that the resulting map is inverse to recomposition.
+This grading is used to compare homogeneous components under PBW symmetrization. The construction
+follows Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.TensorAlgebra.Grading")}`TensorAlgebra.gradedAlgebra`: lift
+the homogeneous generators into the external direct sum, using the symmetric algebra's universal
+property, and show that the resulting map is inverse to recomposition.
 
-The word-span construction and decomposition proof use `TauCeti.GradedAlgebra.wordSpan` in
-`TauCeti.RingTheory.GradedAlgebra.Generators`, generalized from
-`TauCeti.Algebra.Lie.UniversalEnveloping.Grading`, itself adapted from
-`Mei/Algebra/Lie/UniversalEnveloping/Grading.lean` in
+The word-span construction and decomposition proof use {name}`TauCeti.GradedAlgebra.wordSpan` in
+{module}`TauCeti.RingTheory.GradedAlgebra.Generators`, generalized from
+{module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Grading`, itself adapted from
+[Mei/Algebra/Lie/UniversalEnveloping/Grading.lean][Grading] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`68536122a97fed8e87bc6870b9427151971b9ab2` (Apache 2.0).
+[68536122a97fed8e87bc6870b9427151971b9ab2][Mei-6853612] (Apache 2.0).
+
+[Grading]: https://github.com/yuma-mizuno-lean/Mei/blob/68536122a97fed8e87bc6870b9427151971b9ab2/Mei/Algebra/Lie/UniversalEnveloping/Grading.lean
+[Mei-6853612]: https://github.com/yuma-mizuno-lean/Mei/tree/68536122a97fed8e87bc6870b9427151971b9ab2
 -/
 
 public section
@@ -42,7 +48,7 @@ open _root_.SymmetricAlgebra
 variable {Γ R M : Type*} [AddCommMonoid Γ] [CommSemiring R]
   [AddCommMonoid M] [Module R M] (ℳ : Γ → Submodule R M)
 
-/-- Products of homogeneous generators with total degree `n`, and their linear span. -/
+/-- Products of homogeneous generators with total degree {lean}`n`, and their linear span. -/
 def totalDegreeSubmodule (n : Γ) : Submodule R (SymmetricAlgebra R M) :=
   TauCeti.GradedAlgebra.wordSpan R (fun x : Σ i, ℳ i => ι R M (x.2 : M)) Sigma.fst n
 

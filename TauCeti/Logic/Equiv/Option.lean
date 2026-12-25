@@ -8,25 +8,30 @@ module
 public import Mathlib.Logic.Equiv.Option
 public import Mathlib.Data.Fintype.Perm
 public import Mathlib.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending a matching of the complements of two points
 
 A relation between two index types that holds along an equivalence of the complements of two
 points, and also holds at those two points, is realised by an equivalence of the whole types
-(`Equiv.exists_equiv_forall_of_equiv_subtype_ne`).
+({forward}`Equiv.exists_equiv_forall_of_equiv_subtype_ne`).
 
-Conversely, `Equiv.optionSubtype` identifies the equivalences sending one point to another with
-the equivalences of their complements, so between two types with `m + 1` elements there are `m!`
-equivalences sending a given point to a given point (`Nat.card_subtype_equiv_apply_eq`).
+Conversely, {name}`Equiv.optionSubtype` identifies the equivalences sending one point to another
+with the equivalences of their complements, so between two types with $`m + 1` elements there are
+$`m!` equivalences sending a given point to a given point
+({forward}`Nat.card_subtype_equiv_apply_eq`).
 -/
 
 public section
 
 namespace Equiv
 
-/-- A relation `R` between two types that holds along an equivalence of the complements of `i₀`
-and `j₀` and also holds at `i₀, j₀` is realised by an equivalence of the whole types. -/
+/-- A relation {lean}`R` between two types that holds along an equivalence of the complements of
+{lean}`i₀` and {lean}`j₀` and also holds at $`i_0, j_0` is realised by an equivalence of the whole
+types. -/
 theorem exists_equiv_forall_of_equiv_subtype_ne {ι κ : Type*}
     {R : ι → κ → Prop} {i₀ : ι} {j₀ : κ} (e : {i // i ≠ i₀} ≃ {j // j ≠ j₀}) (h₀ : R i₀ j₀)
     (h : ∀ i : {i // i ≠ i₀}, R i (e i)) : ∃ e' : ι ≃ κ, ∀ i, R i (e' i) := by
@@ -46,8 +51,8 @@ theorem exists_equiv_forall_of_equiv_subtype_ne {ι κ : Type*}
 end Equiv
 
 open Equiv in
-/-- Between two finite types of the same cardinality, the equivalences sending `a` to `b` are
-counted by the factorial of the number of remaining points. -/
+/-- Between two finite types of the same cardinality, the equivalences sending {lean}`a` to
+{lean}`b` are counted by the factorial of the number of remaining points. -/
 theorem Nat.card_subtype_equiv_apply_eq {α β : Type*} [Finite α]
     (hαβ : Nat.card α = Nat.card β) (a : α) (b : β) :
     Nat.card {e : α ≃ β // e a = b} = (Nat.card α - 1).factorial := by

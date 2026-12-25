@@ -10,67 +10,74 @@ public import TauCeti.LinearAlgebra.TotallyReal.Maslov.Euclidean
 public import TauCeti.LinearAlgebra.TotallyReal.Maslov.Path
 public import TauCeti.LinearAlgebra.TotallyReal.Maslov.Prod
 public import TauCeti.Topology.Algebra.Matrix.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Maslov index of paths with endpoints transverse to `ℝⁿ`
+# The Maslov index of paths with endpoints transverse to $`\mathbb{R}^n`
 
-For a real `n × n` matrix `S`, the real subspace `{S y + i y | y ∈ ℝⁿ}` of `ℂⁿ`
-(`Matrix.lagrangianChart`, in `TauCeti.LinearAlgebra.TotallyReal.Euclidean`) is the image of `ℝⁿ`
-under the complex matrix `S + i`. It meets `ℝⁿ` only in `0`, it determines `S`, and for symmetric
-`S` it is Lagrangian for the standard symplectic form `Im ⟪·, ·⟫` of `ℂⁿ`. For a scalar matrix it
-is a rotation of `ℝⁿ` (`Matrix.lagrangianChart_smul_one`), whose Maslov phase is computed in
-`Matrix.maslovPhase_realImage_smul_one` (in `TauCeti.LinearAlgebra.TotallyReal.Maslov.Euclidean`).
-The symmetric matrices form a convex set, so these chart subspaces form a contractible cell; paths
-of symmetric matrices are handled in `TauCeti.Topology.Algebra.Matrix.Symmetric`.
+For a real $`n \times n` matrix $`S`, the real subspace $`\{S y + i y \mid y \in \mathbb{R}^n\}` of
+$`\mathbb{C}^n` ({name}`Matrix.lagrangianChart`, in
+{module}`TauCeti.LinearAlgebra.TotallyReal.Euclidean`) is the image of $`\mathbb{R}^n` under the
+complex matrix $`S + i`. It meets $`\mathbb{R}^n` only in $`0`, it determines $`S`, and for
+symmetric $`S` it is Lagrangian for the standard symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle` of $`\mathbb{C}^n`. For a scalar matrix it is a
+rotation of $`\mathbb{R}^n` ({name}`Matrix.lagrangianChart_smul_one`), whose Maslov phase is
+computed in {name}`Matrix.maslovPhase_realImage_smul_one` (in
+{module}`TauCeti.LinearAlgebra.TotallyReal.Maslov.Euclidean`). The symmetric matrices form a convex
+set, so these chart subspaces form a contractible cell; paths of symmetric matrices are handled in
+{module}`TauCeti.Topology.Algebra.Matrix.Symmetric`.
 
-A continuous path `S t` of symmetric matrices gives a path of maximal totally real subspaces
-(`TauCeti.TotallyRealPath.ofLagrangianChart`). Any two such paths with the same endpoints have
-relative Maslov index zero (`TauCeti.TotallyRealPath.relativeMaslovIndex_ofLagrangianChart`): the
-straight-line homotopy between them stays in the chart.
+A continuous path $`S(t)` of symmetric matrices gives a path of maximal totally real subspaces
+({forward}`TauCeti.TotallyRealPath.ofLagrangianChart`). Any two such paths with the same endpoints
+have relative Maslov index zero
+({forward}`TauCeti.TotallyRealPath.relativeMaslovIndex_ofLagrangianChart`): the straight-line
+homotopy between them stays in the chart.
 
-This makes the following definition independent of choices. Let `Λ` be a path of maximal totally
-real subspaces of `ℂⁿ` from `S₀ + i` to `S₁ + i` (meaning the chart subspaces of the symmetric
-matrices `S₀` and `S₁`). Its **Maslov index relative to `ℝⁿ`**
-(`TauCeti.TotallyRealPath.transverseMaslovIndex`) is the relative Maslov index of `Λ` against the
-chart path of the segment from `S₀` to `S₁`; every other chart path with these endpoints gives the
-same value. It has the following properties, which are the axioms of the Robbin–Salamon Maslov
-index for paths relative to the Lagrangian `ℝⁿ`, restricted to endpoints of this form, with the
-convention that a positive crossing counts `+1`:
+This makes the following definition independent of choices. Let $`\Lambda` be a path of maximal
+totally real subspaces of $`\mathbb{C}^n` from $`S_0 + i` to $`S_1 + i` (meaning the chart subspaces
+of the symmetric matrices $`S_0` and $`S_1`). Its *Maslov index relative to $`\mathbb{R}^n`*
+({forward}`TauCeti.TotallyRealPath.transverseMaslovIndex`) is the relative Maslov index of
+$`\Lambda` against the chart path of the segment from $`S_0` to $`S_1`; every other chart path with
+these endpoints gives the same value. It has the following properties, which are the axioms of the
+Robbin–Salamon Maslov index for paths relative to the Lagrangian $`\mathbb{R}^n`, restricted to
+endpoints of this form, with the convention that a positive crossing counts $`+1`:
 
-* **zero:** a path in the chart, which stays transverse to `ℝⁿ`, has index zero
-  (`TauCeti.TotallyRealPath.transverseMaslovIndex_ofLagrangianChart`);
-* **catenation:** the index is additive under catenation
-  (`TauCeti.TotallyRealPath.transverseMaslovIndex_trans`), and reversal negates it
-  (`TauCeti.TotallyRealPath.transverseMaslovIndex_symm`);
-* **homotopy:** homotopies with fixed endpoints, given by two-parameter frames, preserve it
-  (`TauCeti.TotallyRealPath.transverseMaslovIndex_eq_of_homotopy`);
-* **normalization:** the rotation `t ↦ e^{iπ(2t - 1)/4} ℝⁿ`, which crosses `ℝⁿ` once in the
-  positive direction, from the chart subspace of `-1` to that of `1`, has index `n`
-  (`TauCeti.TotallyRealPath.transverseMaslovIndex_rotation`); for `n = 1` this is the
-  normalization axiom;
-* **naturality:** a real orthogonal change of coordinates `O`, which preserves `ℝⁿ` and moves the
-  chart subspace of `S` to that of `O S Oᵀ`, does not change the index
-  (`TauCeti.TotallyRealPath.transverseMaslovIndex_eq_of_orthogonal`);
-* **direct sum:** the direct sum `Λ ⊕ Λ'` of paths in `ℂⁿ` and `ℂᵐ`
-  (`TauCeti.TotallyRealPath.sum`), a path in `ℂ^{n ⊕ m}` between the chart subspaces of
-  block-diagonal matrices, has index the sum of the two indices
-  (`TauCeti.TotallyRealPath.transverseMaslovIndex_sum`), as is the relative index of two direct
-  sums (`TauCeti.TotallyRealPath.relativeMaslovIndex_sum`).
+* *zero:* a path in the chart, which stays transverse to $`\mathbb{R}^n`, has index zero
+  ({forward}`TauCeti.TotallyRealPath.transverseMaslovIndex_ofLagrangianChart`);
+* *catenation:* the index is additive under catenation
+  ({forward}`TauCeti.TotallyRealPath.transverseMaslovIndex_trans`), and reversal negates it
+  ({forward}`TauCeti.TotallyRealPath.transverseMaslovIndex_symm`);
+* *homotopy:* homotopies with fixed endpoints, given by two-parameter frames, preserve it
+  ({forward}`TauCeti.TotallyRealPath.transverseMaslovIndex_eq_of_homotopy`);
+* *normalization:* the rotation $`t \mapsto e^{i\pi(2t - 1)/4} \mathbb{R}^n`, which crosses
+  $`\mathbb{R}^n` once in the positive direction, from the chart subspace of $`-1` to that of $`1`,
+  has index $`n` ({forward}`TauCeti.TotallyRealPath.transverseMaslovIndex_rotation`); for $`n = 1`
+  this is the normalization axiom;
+* *naturality:* a real orthogonal change of coordinates $`O`, which preserves $`\mathbb{R}^n` and
+  moves the chart subspace of $`S` to that of $`O S O^T`, does not change the index
+  ({forward}`TauCeti.TotallyRealPath.transverseMaslovIndex_eq_of_orthogonal`);
+* *direct sum:* the direct sum $`\Lambda \oplus \Lambda'` of paths in $`\mathbb{C}^n` and
+  $`\mathbb{C}^m` ({forward}`TauCeti.TotallyRealPath.sum`), a path in $`\mathbb{C}^{n \oplus m}`
+  between the chart subspaces of block-diagonal matrices, has index the sum of the two indices
+  ({forward}`TauCeti.TotallyRealPath.transverseMaslovIndex_sum`), as is the relative index of two
+  direct sums ({forward}`TauCeti.TotallyRealPath.relativeMaslovIndex_sum`).
 
 For a loop based at a chart subspace it is the Maslov index of the loop
-(`TauCeti.TotallyRealLoop.transverseMaslovIndex_toTotallyRealPath`).
+({forward}`TauCeti.TotallyRealLoop.transverseMaslovIndex_toTotallyRealPath`).
 
 The comparison with Souriau's spectral index of paths of unitary frames, and through it the
-localization axiom and the crossing-form formula for paths of graphs `{x + i A x}`, are in
-`TauCeti.Analysis.Matrix.UnitaryGroup.Maslov.Transverse`. The extension to endpoints that are not
-transverse is not treated here.
+localization axiom and the crossing-form formula for paths of graphs $`\{x + i A x\}`, are in
+{module -checked}`TauCeti.Analysis.Matrix.UnitaryGroup.Maslov.Transverse`. The extension to
+endpoints that are not transverse is not treated here.
 
 ## References
 
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827--844,
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827--844,
   Theorem 2.3 (the axioms of the Maslov index for paths, including naturality and the direct
   sum).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University
   Press, 2017, Section 2.3 (the Lagrangian Grassmannian, the open cell of Lagrangians transverse
   to a fixed one as symmetric matrices, and the Maslov index of paths).
 -/
@@ -90,8 +97,9 @@ open Matrix
 
 namespace TotallyRealPath
 
-/-- The path `t ↦ {S t y + i y | y ∈ ℝⁿ}` of the chart subspaces of a path `S` of symmetric real
-matrices. It is a path of Lagrangian subspaces transverse to `ℝⁿ`. -/
+/-- The path $`t \mapsto \{S(t) y + i y \mid y \in \mathbb{R}^n\}` of the chart subspaces of a path
+{lean}`S` of symmetric real matrices. It is a path of Lagrangian subspaces transverse to
+$`\mathbb{R}^n`. -/
 def ofLagrangianChart {S₀ S₁ : Matrix n n ℝ} (S : Path S₀ S₁) (hS : ∀ t, (S t).IsSymm) :
     TotallyRealPath (EuclideanSpace ℂ n) where
   toFun t := (S t).lagrangianChart
@@ -132,7 +140,7 @@ theorem ofLagrangianChart_trans {S₀ S₁ S₂ : Matrix n n ℝ} (S : Path S₀
   rw [trans_apply, ofLagrangianChart_apply, Path.trans_apply]
   split_ifs <;> rw [ofLagrangianChart_apply]
 
-/-- **Paths in the chart have relative Maslov index zero.** Two chart paths of paths of symmetric
+/-- *Paths in the chart have relative Maslov index zero.* Two chart paths of paths of symmetric
 matrices with the same endpoints are joined by the straight-line homotopy of the matrices, which
 stays in the chart; so their relative Maslov index vanishes. -/
 theorem relativeMaslovIndex_ofLagrangianChart {S₀ S₁ : Matrix n n ℝ} (S T : Path S₀ S₁)
@@ -161,22 +169,23 @@ theorem relativeMaslovIndex_ofLagrangianChart {S₀ S₁ : Matrix n n ℝ} (S T 
     (fun s ↦ by simp [A, B, H])
   exact h.trans (relativeMaslovIndex_self _)
 
-/-- The **Maslov index relative to `ℝⁿ`** of a path `Λ` of maximal totally real subspaces of `ℂⁿ`
-from the chart subspace `{S₀ y + i y}` of a symmetric matrix `S₀` to the chart subspace of a
-symmetric matrix `S₁`; these endpoints are Lagrangian and transverse to `ℝⁿ`. It is the relative
-Maslov index of `Λ` against the chart path of the segment from `S₀` to `S₁`, and any other path of
-symmetric matrices from `S₀` to `S₁` gives the same value
-(`TauCeti.TotallyRealPath.transverseMaslovIndex_eq_relativeMaslovIndex`). It satisfies the axioms
-of the Robbin–Salamon index relative to `ℝⁿ` for such endpoints: zero, catenation, homotopy and
-normalization. -/
+/-- The *Maslov index relative to $`\mathbb{R}^n`* of a path {lean}`Λ` of maximal totally real
+subspaces of $`\mathbb{C}^n` from the chart subspace $`\{S_0 y + i y\}` of a symmetric matrix
+{lean}`S₀` to the chart subspace of a symmetric matrix {lean}`S₁`; these endpoints are Lagrangian
+and transverse to $`\mathbb{R}^n`. It is the relative Maslov index of {lean}`Λ` against the chart
+path of the segment from {lean}`S₀` to {lean}`S₁`, and any other path of symmetric matrices from
+{lean}`S₀` to {lean}`S₁` gives the same value
+({forward}`TauCeti.TotallyRealPath.transverseMaslovIndex_eq_relativeMaslovIndex`). It satisfies the
+axioms of the Robbin–Salamon index relative to $`\mathbb{R}^n` for such endpoints: zero, catenation,
+homotopy and normalization. -/
 def transverseMaslovIndex (Λ : TotallyRealPath (EuclideanSpace ℂ n)) {S₀ S₁ : Matrix n n ℝ}
     (hS₀ : S₀.IsSymm) (hS₁ : S₁.IsSymm) (h₀ : Λ 0 = S₀.lagrangianChart)
     (h₁ : Λ 1 = S₁.lagrangianChart) : ℤ :=
   relativeMaslovIndex Λ (ofLagrangianChart (Path.segment S₀ S₁) (isSymm_segment hS₀ hS₁))
     (by simpa using h₀) (by simpa using h₁)
 
-/-- The Maslov index relative to `ℝⁿ` may be computed against the chart path of any path of
-symmetric matrices with the same endpoints. -/
+/-- The Maslov index relative to $`\mathbb{R}^n` may be computed against the chart path of any path
+of symmetric matrices with the same endpoints. -/
 theorem transverseMaslovIndex_eq_relativeMaslovIndex (Λ : TotallyRealPath (EuclideanSpace ℂ n))
     {S₀ S₁ : Matrix n n ℝ} (S : Path S₀ S₁) (hS : ∀ t, (S t).IsSymm)
     (h₀ : Λ 0 = S₀.lagrangianChart) (h₁ : Λ 1 = S₁.lagrangianChart) :
@@ -186,8 +195,8 @@ theorem transverseMaslovIndex_eq_relativeMaslovIndex (Λ : TotallyRealPath (Eucl
     (by simpa using h₀) (by simpa using h₁) (by simp) (by simp),
     relativeMaslovIndex_ofLagrangianChart, add_zero]
 
-/-- **Zero axiom.** A path of chart subspaces of symmetric matrices, which stays transverse to
-`ℝⁿ`, has Maslov index zero relative to `ℝⁿ`. -/
+/-- *Zero axiom.* A path of chart subspaces of symmetric matrices, which stays transverse to
+$`\mathbb{R}^n`, has Maslov index zero relative to $`\mathbb{R}^n`. -/
 @[simp]
 theorem transverseMaslovIndex_ofLagrangianChart {S₀ S₁ : Matrix n n ℝ} (S : Path S₀ S₁)
     (hS : ∀ t, (S t).IsSymm) :
@@ -195,8 +204,8 @@ theorem transverseMaslovIndex_ofLagrangianChart {S₀ S₁ : Matrix n n ℝ} (S 
       (by simpa using hS 1) (by simp) (by simp) = 0 := by
   rw [transverseMaslovIndex_eq_relativeMaslovIndex _ S hS, relativeMaslovIndex_self]
 
-/-- **Catenation axiom.** The Maslov index relative to `ℝⁿ` is additive under catenation of paths
-whose common point is a chart subspace. -/
+/-- *Catenation axiom.* The Maslov index relative to $`\mathbb{R}^n` is additive under catenation of
+paths whose common point is a chart subspace. -/
 theorem transverseMaslovIndex_trans (Λ₁ Λ₂ : TotallyRealPath (EuclideanSpace ℂ n))
     (h : Λ₁ 1 = Λ₂ 0) {S₀ S₁ S₂ : Matrix n n ℝ} (hS₀ : S₀.IsSymm) (hS₁ : S₁.IsSymm)
     (hS₂ : S₂.IsSymm) (h₀ : Λ₁ 0 = S₀.lagrangianChart) (h₁ : Λ₁ 1 = S₁.lagrangianChart)
@@ -212,7 +221,7 @@ theorem transverseMaslovIndex_trans (Λ₁ Λ₂ : TotallyRealPath (EuclideanSpa
     (relativeMaslovIndex_trans Λ₁ Λ₂ _ _ h (by simp) (by simpa using h₀) (by simpa using h₁)
       (by simpa using h₂))
 
-/-- **Reversal.** Reversing a path negates its Maslov index relative to `ℝⁿ`. -/
+/-- *Reversal.* Reversing a path negates its Maslov index relative to $`\mathbb{R}^n`. -/
 theorem transverseMaslovIndex_symm (Λ : TotallyRealPath (EuclideanSpace ℂ n))
     {S₀ S₁ : Matrix n n ℝ} (hS₀ : S₀.IsSymm) (hS₁ : S₁.IsSymm) (h₀ : Λ 0 = S₀.lagrangianChart)
     (h₁ : Λ 1 = S₁.lagrangianChart) :
@@ -223,9 +232,9 @@ theorem transverseMaslovIndex_symm (Λ : TotallyRealPath (EuclideanSpace ℂ n))
   exact (relativeMaslovIndex_congr_right (ofLagrangianChart_symm _ _).symm _ _).trans
     (relativeMaslovIndex_symm _ _ _ _)
 
-/-- **Homotopy axiom.** Two paths joined by a homotopy of paths whose endpoints stay at fixed chart
-subspaces have the same Maslov index relative to `ℝⁿ`. The homotopy is given by a continuous
-two-parameter family of complex-linear automorphisms moving `ℝⁿ`. -/
+/-- *Homotopy axiom.* Two paths joined by a homotopy of paths whose endpoints stay at fixed chart
+subspaces have the same Maslov index relative to $`\mathbb{R}^n`. The homotopy is given by a
+continuous two-parameter family of complex-linear automorphisms moving $`\mathbb{R}^n`. -/
 theorem transverseMaslovIndex_eq_of_homotopy (Λ₀ Λ₁ : TotallyRealPath (EuclideanSpace ℂ n))
     {S₀ S₁ : Matrix n n ℝ} (hS₀ : S₀.IsSymm) (hS₁ : S₁.IsSymm)
     (A : I × I → EuclideanSpace ℂ n ≃L[ℂ] EuclideanSpace ℂ n)
@@ -254,9 +263,10 @@ theorem transverseMaslovIndex_eq_of_homotopy (Λ₀ Λ₁ : TotallyRealPath (Euc
 
 /-! ### Normalization -/
 
-/-- **Normalization.** The rotation `t ↦ e^{iπ(2t - 1)/4} ℝⁿ` from the chart subspace of `-1` to
-that of `1` crosses `ℝⁿ` once, at `t = 1/2`, in the positive direction; its Maslov index relative to
-`ℝⁿ` is `n`. For `n = 1` this is the normalization axiom of Robbin and Salamon. -/
+/-- *Normalization.* The rotation $`t \mapsto e^{i\pi(2t - 1)/4} \mathbb{R}^n` from the chart
+subspace of $`-1` to that of $`1` crosses $`\mathbb{R}^n` once, at $`t = 1/2`, in the positive
+direction; its Maslov index relative to $`\mathbb{R}^n` is {lean}`n`. For $`n = 1` this is the
+normalization axiom of Robbin and Salamon. -/
 theorem transverseMaslovIndex_rotation (Λ : TotallyRealPath (EuclideanSpace ℂ n))
     (hΛ : ∀ t : I, Λ t =
       (Complex.exp ((π * (2 * t - 1) / 4 : ℝ) * Complex.I) • (1 : Matrix n n ℂ)).realImage) :
@@ -300,10 +310,11 @@ theorem transverseMaslovIndex_rotation (Λ : TotallyRealPath (EuclideanSpace ℂ
 
 /-! ### Naturality and direct sums -/
 
-/-- **Naturality.** A real orthogonal change of coordinates `O` of `ℂⁿ` preserves `ℝⁿ` and carries
-the chart subspace of `S` to that of `O S Oᵀ`
-(`Matrix.lagrangianChart_mul_mul_transpose`). If `Γ` is the image of `Λ` under `O`, then the
-Maslov index of `Γ` relative to `ℝⁿ`, between the conjugated endpoints, is that of `Λ`. -/
+/-- *Naturality.* A real orthogonal change of coordinates {lean}`O` of $`\mathbb{C}^n` preserves
+$`\mathbb{R}^n` and carries the chart subspace of $`S` to that of $`O S O^T`
+({name}`Matrix.lagrangianChart_mul_mul_transpose`). If {lean}`Γ` is the image of {lean}`Λ` under
+{lean}`O`, then the Maslov index of {lean}`Γ` relative to $`\mathbb{R}^n`, between the conjugated
+endpoints, is that of {lean}`Λ`. -/
 theorem transverseMaslovIndex_eq_of_orthogonal (Λ Γ : TotallyRealPath (EuclideanSpace ℂ n))
     {O : Matrix n n ℝ} (hO : O ∈ orthogonalGroup n ℝ)
     (hΓ : ∀ t, Γ t = (Λ t).map (((toEuclideanCLM (𝕜 := ℂ) (O.map ((↑) : ℝ → ℂ)) :
@@ -349,8 +360,9 @@ section Sum
 variable {m : Type*} [Fintype m] [DecidableEq m]
 
 omit [DecidableEq n] [DecidableEq m] in
-/-- The **direct sum** `Λ ⊕ Λ'` of paths of maximal totally real subspaces of `ℂⁿ` and `ℂᵐ`, as a
-path in `ℂ^{n ⊕ m}`: the product path, transported along `ℂⁿ × ℂᵐ ≃ ℂ^{n ⊕ m}`. -/
+/-- The *direct sum* $`\Lambda \oplus \Lambda'` of paths of maximal totally real subspaces of
+$`\mathbb{C}^n` and $`\mathbb{C}^m`, as a path in $`\mathbb{C}^{n \oplus m}`: the product path,
+transported along $`\mathbb{C}^n \times \mathbb{C}^m \simeq \mathbb{C}^{n \oplus m}`. -/
 noncomputable def sum (Λ : TotallyRealPath (EuclideanSpace ℂ n))
     (Λ' : TotallyRealPath (EuclideanSpace ℂ m)) :
     TotallyRealPath (EuclideanSpace ℂ (n ⊕ m)) :=
@@ -367,8 +379,10 @@ theorem sum_apply (Λ : TotallyRealPath (EuclideanSpace ℂ n))
   rw [sum, mapEquiv_apply, prod_apply]
 
 omit [DecidableEq n] [DecidableEq m] in
-/-- The relative Maslov index is additive under the direct sum of paths in `ℂⁿ` and `ℂᵐ`:
-`μ(Λ ⊕ Λ', Γ ⊕ Γ') = μ(Λ, Γ) + μ(Λ', Γ')`. -/
+/-- The relative Maslov index is additive under the direct sum of paths in $`\mathbb{C}^n` and
+$`\mathbb{C}^m`:
+$`\mu(\Lambda \oplus \Lambda', \Gamma \oplus \Gamma') = \mu(\Lambda, \Gamma) + \mu(\Lambda', \Gamma')`.
+-/
 @[simp]
 theorem relativeMaslovIndex_sum (Λ Γ : TotallyRealPath (EuclideanSpace ℂ n))
     (Λ' Γ' : TotallyRealPath (EuclideanSpace ℂ m)) (h₀ : Λ 0 = Γ 0) (h₁ : Λ 1 = Γ 1)
@@ -377,10 +391,10 @@ theorem relativeMaslovIndex_sum (Λ Γ : TotallyRealPath (EuclideanSpace ℂ n))
       relativeMaslovIndex Λ Γ h₀ h₁ + relativeMaslovIndex Λ' Γ' h₀' h₁' :=
   (relativeMaslovIndex_mapEquiv _ _ _ _ _).trans (relativeMaslovIndex_prod _ _ _ _ _ _ _ _)
 
-/-- **Direct-sum axiom.** The Maslov index relative to `ℝ^{n ⊕ m}` of the direct sum of paths
-between chart subspaces is the sum of their Maslov indices relative to `ℝⁿ` and `ℝᵐ`; the endpoints
-of the direct sum are the chart subspaces of the block-diagonal matrices
-(`Matrix.lagrangianChart_fromBlocks_diagonal`). -/
+/-- *Direct-sum axiom.* The Maslov index relative to $`\mathbb{R}^{n \oplus m}` of the direct sum of
+paths between chart subspaces is the sum of their Maslov indices relative to $`\mathbb{R}^n` and
+$`\mathbb{R}^m`; the endpoints of the direct sum are the chart subspaces of the block-diagonal
+matrices ({name}`Matrix.lagrangianChart_fromBlocks_diagonal`). -/
 theorem transverseMaslovIndex_sum (Λ : TotallyRealPath (EuclideanSpace ℂ n))
     (Λ' : TotallyRealPath (EuclideanSpace ℂ m)) {S₀ S₁ : Matrix n n ℝ} {T₀ T₁ : Matrix m m ℝ}
     (hS₀ : S₀.IsSymm) (hS₁ : S₁.IsSymm) (hT₀ : T₀.IsSymm) (hT₁ : T₁.IsSymm)
@@ -412,8 +426,8 @@ end TotallyRealPath
 
 namespace TotallyRealLoop
 
-/-- **Loops.** For a loop based at the chart subspace of a symmetric matrix, the Maslov index
-relative to `ℝⁿ` is the Maslov index of the loop. -/
+/-- *Loops.* For a loop based at the chart subspace of a symmetric matrix, the Maslov index
+relative to $`\mathbb{R}^n` is the Maslov index of the loop. -/
 theorem transverseMaslovIndex_toTotallyRealPath (Λ : TotallyRealLoop (EuclideanSpace ℂ n))
     {S₀ : Matrix n n ℝ} (hS₀ : S₀.IsSymm) (h₀ : Λ 0 = S₀.lagrangianChart) :
     Λ.toTotallyRealPath.transverseMaslovIndex hS₀ hS₀ (by simpa using h₀)

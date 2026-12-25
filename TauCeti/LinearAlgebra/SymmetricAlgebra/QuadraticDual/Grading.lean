@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.QuadraticDual.Basic
 
+set_option doc.verso true
+
 /-!
 # The exterior grading on the quadratic dual of the symmetric algebra
 
@@ -16,9 +18,9 @@ degree to a linear equivalence from the tensor-length component to the exterior 
 
 ## Source
 
-The grading comparison adapts the unpublished `DGAInfinity-11.2-Koszulity` formalisation by
+The grading comparison adapts the unpublished DGAInfinity-11.2-Koszulity formalisation by
 The Tau Ceti contributors, version 7, patch 29
-(Git tree `488a30eed3701ba39a541d9160300b7a878428c7`).
+(Git tree 488a30eed3701ba39a541d9160300b7a878428c7).
 -/
 
 public section
@@ -34,8 +36,8 @@ variable (k V : Type*) [CommRing k] [AddCommGroup V] [Module k V] [Module kᵐ�
 
 local notation "C" => scalarCommutatorRelations k V
 
-/-- The length-`n` component of the right quadratic dual maps onto the whole
-`n`-th exterior power of the ordinary dual. -/
+/-- The length-{lean}`n` component of the right quadratic dual maps onto the whole
+{lean}`n`-th exterior power of the ordinary dual. -/
 theorem map_lengthPiece_symmetricQuadraticDualEquiv (n : ℕ) :
     (lengthPiece (orthogonal C) n).map (symmetricQuadraticDualEquiv k V).toLinearMap =
       ⋀[k]^n (Module.Dual k V) := by

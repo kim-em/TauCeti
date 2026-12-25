@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Category.GradedModuleCat.Idempotent.Head
 public import TauCeti.LinearAlgebra.Graded.ExtendByZero
 public import TauCeti.Algebra.Module.GradedModule.Opposite
 
+set_option doc.verso true
+
 /-!
 # The integer grading and augmentation of a symmetric algebra
 
@@ -37,7 +39,7 @@ local notation "P" => homogeneousSubmodule k V
 abbrev integerPiece : ℤ → Submodule k S := Graded.extendByZero P
 
 /-- In nonnegative degrees the integer grading agrees with the total-degree grading.
-The generic `Graded.extendByZero_natCast` simp lemma already simplifies this abbreviation. -/
+The generic {name}`Graded.extendByZero_natCast` simp lemma already simplifies this abbreviation. -/
 theorem integerPiece_natCast (n : ℕ) : integerPiece k V (n : ℤ) = P n :=
   Graded.extendByZero_natCast P n
 

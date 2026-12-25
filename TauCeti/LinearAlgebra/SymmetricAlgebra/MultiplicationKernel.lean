@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.RelativeQuadratic
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Square
 
+set_option doc.verso true
+
 /-!
 # The quadratic multiplication kernel of the symmetric algebra
 
@@ -19,10 +21,11 @@ relation space used in quadratic duality without freeness or finiteness assumpti
 ## Source
 
 The multiplication map and its formula on pure tensors adapt the unpublished
-`DGAInfinity-11.2-Koszulity` formalisation by The Tau Ceti contributors, version 8,
-patch 08 (Git tree `93b6c5a27cf9e5678839f6ffb7d1815961c5c55d`).
-The kernel and range follow from `ker_eval₂_base_ι` and `range_eval₂_base_ι` for relative
-quadratic algebras.
+DGAInfinity-11.2-Koszulity formalisation by The Tau Ceti contributors, version 8, patch 08 (Git
+tree 93b6c5a27cf9e5678839f6ffb7d1815961c5c55d). The kernel and range follow from
+{name (full := TauCeti.RelativeQuadraticAlgebra.ker_eval₂_base_ι)}`ker_eval₂_base_ι` and
+{name (full := TauCeti.RelativeQuadraticAlgebra.range_eval₂_base_ι)}`range_eval₂_base_ι` for
+relative quadratic algebras.
 -/
 
 public noncomputable section

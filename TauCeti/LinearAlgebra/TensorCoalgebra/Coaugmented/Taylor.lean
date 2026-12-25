@@ -7,6 +7,9 @@ module
 
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Extension
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Primitives
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taylor correspondence for coaugmentation-preserving coderivations
@@ -23,16 +26,20 @@ of homogeneity, as in the reduced correspondence.
 
 ## Main declarations
 
-* `gradedCoderivEquivTaylor`: the linear equivalence with positive-arity Taylor maps.
-* `IsGradedCoderivation.eq_extendReduced_gradedCoderiv`: reconstruction from those maps.
-* `IsGradedCoderivation.isHomogeneous_iff`: homogeneity is detected on Taylor maps.
-* `IsGradedCoderivation.eq_zero_of_letter_reducedProjection_eq_zero`: a signed coderivation, not
-  necessarily annihilating the empty word, vanishes when its letter component does.
+* {forward (full := TauCeti.TensorWords.gradedCoderivEquivTaylor)}`gradedCoderivEquivTaylor`: the
+  linear equivalence with positive-arity Taylor maps.
+* {forward (full := TauCeti.TensorWords.IsGradedCoderivation.eq_extendReduced_gradedCoderiv)}`IsGradedCoderivation.eq_extendReduced_gradedCoderiv`:
+  reconstruction from those maps.
+* {forward (full := TauCeti.TensorWords.IsGradedCoderivation.isHomogeneous_iff)}`IsGradedCoderivation.isHomogeneous_iff`:
+  homogeneity is detected on Taylor maps.
+* {forward (full := TauCeti.TensorWords.IsGradedCoderivation.eq_zero_of_letter_reducedProjection_eq_zero)}`IsGradedCoderivation.eq_zero_of_letter_reducedProjection_eq_zero`:
+  a signed coderivation, not necessarily annihilating the empty word, vanishes when its letter
+  component does.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.6.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.6.
 -/
 
 public section
@@ -212,7 +219,7 @@ theorem gradedCoderivEquivTaylor_symm_apply (G : InternalGrading R M ℤ) (q : �
 
 /-! ### The constant Taylor coefficient -/
 
-/-- **A graded coderivation is determined by its Taylor map**, including its constant coefficient:
+/-- *A graded coderivation is determined by its Taylor map*, including its constant coefficient:
 a graded coderivation with vanishing letter component is zero. -/
 theorem IsGradedCoderivation.eq_zero_of_letter_reducedProjection_eq_zero
     {δ : TensorWords R M →ₗ[R] TensorWords R M} (hδ : IsGradedCoderivation G q δ)

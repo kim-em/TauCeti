@@ -9,25 +9,31 @@ public import Mathlib.LinearAlgebra.TensorAlgebra.Grading
 public import TauCeti.LinearAlgebra.SignedSymmetricAlgebra.Grading
 import TauCeti.Algebra.Algebra.Operations
 import TauCeti.Algebra.DirectSum.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Word length in the signed symmetric algebra
 
 The Koszul relations preserve word length, independently of the input degrees (over any
-Koszul-signed degree semiring `ι`, such as `ℤ` or `ZMod 2`). Consequently
-`TauCeti.SignedSym.lengthPiece G n`, the span of products of exactly `n` generators, gives an
-internal natural-number grading. Mathlib's `GradedAlgebra.proj` supplies its linear projections.
-The length-zero projection is the canonical augmentation followed by the coefficient inclusion;
-the length-one projection retains generators. These distinguish constant and linear terms in
-an orbit-algebra differential, which need not preserve word length. When `V` is concentrated in a
-single degree `d`, input degrees outside `{n * d | n : ℕ}` vanish
-(`TauCeti.SignedSym.signedSymPiece_eq_bot_of_piece_eq_bot_of_forall_mul_ne`), and over a
-characteristic-zero right-cancellative degree semiring (`[IsRightCancelMulZero ι] [CharZero ι]`,
-such as `ℤ` or `ℕ`) when `d ≠ 0`, `signedSymPiece G (n * d)` coincides with `lengthPiece G n`
-(`TauCeti.SignedSym.signedSymPiece_eq_lengthPiece_of_piece_eq_bot`).
+Koszul-signed degree semiring $`\iota`, such as $`\mathbb{Z}` or {lean}`ZMod 2`). Consequently
+{forward}`TauCeti.SignedSym.lengthPiece` applied to $`G` and $`n`, the span of products of exactly
+$`n` generators, gives an internal natural-number grading. Mathlib's {name}`GradedAlgebra.proj`
+supplies its linear projections. The length-zero projection is the canonical augmentation followed
+by the coefficient inclusion; the length-one projection retains generators. These distinguish
+constant and linear terms in an orbit-algebra differential, which need not preserve word length.
+When $`V` is concentrated in a single degree $`d`, input degrees outside
+{forward_lean}`{n * d | n : ℕ}` vanish
+({forward}`TauCeti.SignedSym.signedSymPiece_eq_bot_of_piece_eq_bot_of_forall_mul_ne`), and over a
+characteristic-zero right-cancellative degree semiring ({name}`IsRightCancelMulZero` and
+{name}`CharZero` instances on ι, such as $`\mathbb{Z}` or $`\mathbb{N}`) when $`d \ne 0`,
+$`\operatorname{signedSymPiece}(G, n \cdot d)` coincides with
+{forward}`TauCeti.SignedSym.lengthPiece` applied to $`G` and $`n`
+({forward}`TauCeti.SignedSym.signedSymPiece_eq_lengthPiece_of_piece_eq_bot`).
 
 This is the word decomposition of the free supercommutative algebra in J. Pardon,
-*Contact homology and virtual fundamental cycles*, equation (1.1). We use Mathlib's tensor
+_Contact homology and virtual fundamental cycles_, equation (1.1). We use Mathlib's tensor
 word-length grading and the homogeneous-ideal quotient construction to descend it. No basis or
 assumption on the characteristic of the coefficient ring is needed.
 -/
@@ -40,11 +46,12 @@ variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
 variable {ι : Type*} [DecidableEq ι] [CommSemiring ι] [Module ι (Additive ℤˣ)]
 variable (G : InternalGrading R V ι)
 
-/-- The length-`n` piece is the `n`-th submodule power of the generating module's image. -/
+/-- The length-{lean}`n` piece is the {lean}`n`-th submodule power of the generating module's image.
+-/
 def lengthPiece (n : ℕ) : Submodule R (SignedSym G) :=
   (generator G).range ^ n
 
-/-- The length-`n` piece is the `n`-th power of the generator range. -/
+/-- The length-{lean}`n` piece is the {lean}`n`-th power of the generator range. -/
 theorem lengthPiece_def (n : ℕ) : lengthPiece G n = (generator G).range ^ n := (rfl)
 
 /-- Word-length pieces are the images of the native tensor word-length pieces. -/
@@ -112,13 +119,13 @@ theorem length_induction {P : ℕ → SignedSym G → Prop}
     obtain ⟨x, rfl⟩ := ha
     exact cons n x b hb
 
-/-- An ordered product of `n` generators has word length `n`. -/
+/-- An ordered product of {lean}`n` generators has word length {lean}`n`. -/
 theorem word_mem_lengthPiece {n : ℕ} (x : Fin n → V) :
     (List.ofFn fun i => generator G (x i)).prod ∈ lengthPiece G n := by
   simpa using SetLike.list_prod_ofFn_mem_graded (fun _ : Fin n => (1 : ℕ))
     (fun i => generator G (x i)) (fun i => generator_mem_lengthPiece G (x i))
 
-/-- The length-`n` piece is spanned by ordered products of exactly `n` generators. -/
+/-- The length-{lean}`n` piece is spanned by ordered products of exactly {lean}`n` generators. -/
 theorem lengthPiece_eq_span (n : ℕ) :
     lengthPiece G n = Submodule.span R {a | ∃ x : Fin n → V,
       a = (List.ofFn fun i => generator G (x i)).prod} := by
@@ -217,7 +224,8 @@ end Map
 
 section SingleDegree
 
-/-- When `V` is concentrated in degree `d`, words of length `n` have input degree `n * d`. -/
+/-- When {lean}`V` is concentrated in degree {lean}`d`, words of length {lean}`n` have input degree
+$`n \cdot d`. -/
 theorem lengthPiece_le_signedSymPiece_of_piece_eq_bot {d : ι}
     (hG : ∀ p, p ≠ d → G.piece p = ⊥) (n : ℕ) :
     lengthPiece G n ≤ signedSymPiece G (n * d) := by
@@ -231,8 +239,8 @@ theorem lengthPiece_le_signedSymPiece_of_piece_eq_bot {d : ι}
     exact SetLike.mul_mem_graded
       (generator_mem_signedSymPiece G (G.mem_piece_of_piece_eq_bot hG x)) hb
 
-/-- When `V` is concentrated in degree `d`, input degrees not of the form `n * d` (`n : ℕ`)
-vanish in `SignedSym G`. -/
+/-- When {lean}`V` is concentrated in degree {lean}`d`, input degrees not of the form $`n \cdot d`
+($`n : \mathbb{N}`) vanish in {lean}`SignedSym G`. -/
 theorem signedSymPiece_eq_bot_of_piece_eq_bot_of_forall_mul_ne {d p : ι}
     (hG : ∀ q, q ≠ d → G.piece q = ⊥) (hp : ∀ n : ℕ, (n : ι) * d ≠ p) :
     signedSymPiece G p = ⊥ :=
@@ -240,9 +248,9 @@ theorem signedSymPiece_eq_bot_of_piece_eq_bot_of_forall_mul_ne {d p : ι}
     DirectSum.Decomposition.eq_zero_of_mem_of_forall_ne (lengthPiece G) (signedSymPiece G)
       (fun m ↦ lengthPiece_le_signedSymPiece_of_piece_eq_bot G hG m) hp ha
 
-/-- When `V` is concentrated in a nonzero degree `d` of a characteristic-zero right-cancellative
-degree semiring (such as `ℤ` or `ℕ`), the input-degree piece `n * d` coincides with the
-word-length piece `lengthPiece G n`. -/
+/-- When {lean}`V` is concentrated in a nonzero degree {lean}`d` of a characteristic-zero
+right-cancellative degree semiring (such as $`\mathbb{Z}` or $`\mathbb{N}`), the input-degree piece
+$`n \cdot d` coincides with the word-length piece {lean}`lengthPiece G n`. -/
 theorem signedSymPiece_eq_lengthPiece_of_piece_eq_bot [IsRightCancelMulZero ι] [CharZero ι]
     {d : ι} (hd : d ≠ 0) (hG : ∀ q, q ≠ d → G.piece q = ⊥) (n : ℕ) :
     signedSymPiece G (n * d) = lengthPiece G n :=

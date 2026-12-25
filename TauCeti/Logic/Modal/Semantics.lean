@@ -8,6 +8,8 @@ module
 public import TauCeti.Logic.Modal.Formula
 public import TauCeti.Logic.Relation
 
+set_option doc.verso true
+
 /-!
 # Kripke semantics and universal frames
 
@@ -20,7 +22,7 @@ universality.
 
 ## References
 
-* Richard Zach, *Boxes and Diamonds*, Fall 2025, Definitions 1.7, 1.23 and 2.4,
+* Richard Zach, _Boxes and Diamonds_, Fall 2025, Definitions 1.7, 1.23 and 2.4,
   Propositions 1.8, 1.19 and 2.14, and §2.5.
 -/
 
@@ -34,7 +36,8 @@ open Formula
 
 variable {α : Type u} {W : Type v}
 
-/-- Truth at a world in a Kripke model with accessibility relation `R` and valuation `V`. -/
+/-- Truth at a world in a Kripke model with accessibility relation {lean}`R` and valuation
+{lean}`V`. -/
 def Sat (R : W → W → Prop) (V : α → Set W) : W → Formula α → Prop
   | w, var p => w ∈ V p
   | _, bot => False
@@ -73,8 +76,8 @@ variable (R : W → W → Prop) (V : α → Set W) (w : W)
     Sat R V w φ.dia ↔ ∃ y, R w y ∧ Sat R V y φ := by
   simp [dia_def]
 
-/-- `□ⁿφ` is true at `w` if and only if `φ` is true at every world reached from `w` in `n`
-steps. -/
+/-- $`\Box^n \varphi` is true at {lean}`w` if and only if {lean}`φ` is true at every world reached
+from {lean}`w` in {lean}`n` steps. -/
 @[simp] theorem sat_box_iterate (n : ℕ) (φ : Formula α) :
     Sat R V w (box^[n] φ) ↔ ∀ u, Relation.relPow R n w u → Sat R V u φ := by
   induction n generalizing w with
@@ -83,8 +86,8 @@ steps. -/
     simp only [Function.iterate_succ_apply', sat_box, ih, Relation.relPow_succ_iff]
     exact ⟨fun h u ⟨y, hy, hyu⟩ => h y hy u hyu, fun h y hy u hyu => h u ⟨y, hy, hyu⟩⟩
 
-/-- `◇ⁿφ` is true at `w` if and only if `φ` is true at some world reached from `w` in `n`
-steps. -/
+/-- $`\Diamond^n \varphi` is true at {lean}`w` if and only if {lean}`φ` is true at some world
+reached from {lean}`w` in {lean}`n` steps. -/
 @[simp] theorem sat_dia_iterate (n : ℕ) (φ : Formula α) :
     Sat R V w (dia^[n] φ) ↔ ∃ u, Relation.relPow R n w u ∧ Sat R V u φ := by
   induction n generalizing w with

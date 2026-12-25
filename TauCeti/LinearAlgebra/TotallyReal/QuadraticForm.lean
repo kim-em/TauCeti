@@ -7,38 +7,41 @@ module
 
 public import Mathlib.LinearAlgebra.QuadraticForm.Signature
 public import TauCeti.LinearAlgebra.TotallyReal.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonpositive subspaces of quadratic forms are totally real
 
-Let `Q` be a quadratic form over a commutative semiring whose partial order is compatible with
-addition, and `J` a linear endomorphism. If `Q(v) + Q(Jv)` is positive for every nonzero `v`, then
-every submodule on which `Q` is nonpositive is totally real for `J`. No almost-complex identity,
-finite-dimensionality, division, linear order, or inner product is required. Over such a field
-in finite dimension, `J` is then automatically injective on such a subspace, so the subspace has
-at most half the ambient dimension. With a linear order, the negative index of inertia of `Q`
+Let $`Q` be a quadratic form over a commutative semiring whose partial order is compatible with
+addition, and $`J` a linear endomorphism. If $`Q(v) + Q(Jv)` is positive for every nonzero $`v`,
+then every submodule on which $`Q` is nonpositive is totally real for $`J`. No almost-complex
+identity, finite-dimensionality, division, linear order, or inner product is required. Over such a
+field in finite dimension, $`J` is then automatically injective on such a subspace, so the subspace
+has at most half the ambient dimension. With a linear order, the negative index of inertia of $`Q`
 has the same bound, also without finite-dimensionality, where it holds trivially because
-`Module.finrank` and the negative index are both `0`. The inertia bound applies the subspace
+{name}`Module.finrank` and the negative index are both $`0`. The inertia bound applies the subspace
 bound to the maximal negative-definite subspace provided by Mathlib's
-`QuadraticForm.exists_finrank_eq_sigNeg_and_negDef`.
+{name (scope := "Mathlib.LinearAlgebra.QuadraticForm.Signature")}`QuadraticForm.exists_finrank_eq_sigNeg_and_negDef`.
 
 The complex-dimension consequences for almost complex structures are in
-`TauCeti.Geometry.Symplectic.QuadraticForm`.
+{module -checked}`TauCeti.Geometry.Symplectic.QuadraticForm`.
 
 ## Main declarations
 
-* `QuadraticForm.isTotallyReal_of_add_comp_posDef`: a nonpositive submodule is totally real for a
-  linear endomorphism `J` when the sum of a quadratic form and its pullback by `J` is positive
-  definite.
-* `QuadraticForm.two_mul_finrank_le_of_add_comp_posDef`: such a nonpositive subspace has at most
-  half the ambient dimension.
-* `QuadraticForm.two_mul_sigNeg_le_finrank_of_add_comp_posDef`: the negative index of inertia has
-  the same bound.
+* {forward}`QuadraticForm.isTotallyReal_of_add_comp_posDef`: a nonpositive submodule is totally real
+  for a linear endomorphism $`J` when the sum of a quadratic form and its pullback by $`J` is
+  positive definite.
+* {forward}`QuadraticForm.two_mul_finrank_le_of_add_comp_posDef`: such a nonpositive subspace has at
+  most half the ambient dimension.
+* {forward}`QuadraticForm.two_mul_sigNeg_le_finrank_of_add_comp_posDef`: the negative index of
+  inertia has the same bound.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, Section 7.
-* R. Hain, *Notes on the Morse theory of complex manifolds*, Section 2.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, Section 7.
+* R. Hain, _Notes on the Morse theory of complex manifolds_, Section 2.
 -/
 
 public section
@@ -54,8 +57,8 @@ variable [AddCommMonoid E] [Module R E]
 variable (Q : QuadraticForm R E)
 variable {W : Submodule R E}
 
-/-- A submodule on which `Q` is nonpositive is totally real for a linear endomorphism `J` if
-`Q(v) + Q(Jv)` is positive for every nonzero `v`. -/
+/-- A submodule on which {lean}`Q` is nonpositive is totally real for a linear endomorphism
+{lean}`J` if $`Q(v) + Q(Jv)` is positive for every nonzero $`v`. -/
 theorem isTotallyReal_of_add_comp_posDef (J : E →ₗ[R] E)
     (hQJ : (Q + Q.comp J).PosDef)
     (hW : ∀ v ∈ W, Q v ≤ 0) :
@@ -75,8 +78,8 @@ variable [AddCommGroup E] [Module K E] [FiniteDimensional K E]
 variable (Q : QuadraticForm K E)
 variable {W : Submodule K E}
 
-/-- Every subspace on which `Q` is nonpositive has at most half the dimension of `E` if
-`Q(v) + Q(Jv)` is positive for every nonzero `v`, for a linear endomorphism `J`. -/
+/-- Every subspace on which {lean}`Q` is nonpositive has at most half the dimension of {lean}`E` if
+$`Q(v) + Q(Jv)` is positive for every nonzero $`v`, for a linear endomorphism {lean}`J`. -/
 theorem two_mul_finrank_le_of_add_comp_posDef (J : E →ₗ[K] E)
     (hQJ : (Q + Q.comp J).PosDef)
     (hW : ∀ v ∈ W, Q v ≤ 0) :
@@ -98,8 +101,8 @@ variable {K E : Type*} [Field K] [LinearOrder K] [IsOrderedAddMonoid K]
 variable [AddCommGroup E] [Module K E]
 variable (Q : QuadraticForm K E)
 
-/-- If `Q(v) + Q(Jv)` is positive for every nonzero `v`, for a linear endomorphism `J`, then twice
-the negative index of inertia of `Q` is at most the dimension of `E`. -/
+/-- If $`Q(v) + Q(Jv)` is positive for every nonzero $`v`, for a linear endomorphism {lean}`J`, then
+twice the negative index of inertia of {lean}`Q` is at most the dimension of {lean}`E`. -/
 theorem two_mul_sigNeg_le_finrank_of_add_comp_posDef (J : E →ₗ[K] E)
     (hQJ : (Q + Q.comp J).PosDef) :
     2 * sigNeg Q ≤ finrank K E := by

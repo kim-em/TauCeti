@@ -8,41 +8,51 @@ module
 public import TauCeti.Algebra.Module.GradedModule.Prod
 public import TauCeti.LinearAlgebra.SignedSymmetricAlgebra.Supercommutativity
 public import TauCeti.RingTheory.GradedAlgebra.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signed symmetric algebra of a product
 
-For internally graded modules `V` and `W` over any Koszul-signed degree semiring `ι` (such as `ℤ`
-or `ZMod 2`), give `V × W` the componentwise grading. Its signed symmetric algebra is Mathlib's
-Koszul-signed graded tensor product of the signed symmetric algebras of `V` and `W`:
+For internally graded modules $`V` and $`W` over any Koszul-signed degree semiring $`\iota` (such as
+$`\mathbb{Z}` or {lean}`ZMod 2`), give $`V \times W` the componentwise grading. Its signed symmetric
+algebra is Mathlib's Koszul-signed graded tensor product of the signed symmetric algebras of $`V`
+and $`W`:
 
-`A(V × W) ≃ A(V) ᵍ⊗ A(W)`, `(x, y) ↦ x ᵍ⊗ₜ 1 + 1 ᵍ⊗ₜ y`.
+$`A(V \times W) \simeq A(V) \mathbin{{}^{g}\!\otimes} A(W)`,
+$`(x, y) \mapsto x \mathbin{{}^{g}\!\otimes_{t}} 1 + 1 \mathbin{{}^{g}\!\otimes_{t}} y`.
 
-Both directions upgrade to `GradedAlgHom`s for the total-degree grading
-`TauCeti.gradedTensorGrading`, so the equivalence identifies homogeneous pieces degree by degree
-over any Koszul-signed degree semiring `ι`. The multiplication on the right is Mathlib's
-`GradedTensorProduct`, so for odd `x` and `y` the product `(1 ᵍ⊗ₜ y) * (x ᵍ⊗ₜ 1)` is
-`-(x ᵍ⊗ₜ y)`.
+Both directions upgrade to {name}`GradedAlgHom`s for the total-degree grading
+{name}`TauCeti.gradedTensorGrading`, so the equivalence identifies homogeneous pieces degree by
+degree over any Koszul-signed degree semiring $`\iota`. The multiplication on the right is Mathlib's
+{name}`GradedTensorProduct`, so for odd $`x` and $`y` the product
+$`(1 \mathbin{{}^{g}\!\otimes_{t}} y) \cdot (x \mathbin{{}^{g}\!\otimes_{t}} 1)` is
+$`-(x \mathbin{{}^{g}\!\otimes_{t}} y)`.
 
-This is the disjoint-orbit comparison of orbit algebras with the super tensor product in
-J. Pardon, *Contact homology and virtual fundamental cycles*, §1 (equation (1.22) and pp. 8–9).
-The construction mirrors Mathlib's `CliffordAlgebra.prodEquiv`, upgraded to graded algebra maps.
+This is the disjoint-orbit comparison of orbit algebras with the super tensor product in J. Pardon,
+_Contact homology and virtual fundamental cycles_, §1 (equation (1.22) and pp. 8–9). The
+construction mirrors Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.CliffordAlgebra.Prod")}`CliffordAlgebra.prodEquiv`, upgraded
+to graded algebra maps.
 
 ## Main definitions
 
-* `TauCeti.SignedSym.inl` and `TauCeti.SignedSym.inr`: the graded algebra maps `A(V) → A(V × W)`
-  and `A(W) → A(V × W)` induced by the two inclusions.
-* `TauCeti.SignedSym.ofProd` and `TauCeti.SignedSym.toProd`: the mutually inverse graded algebra
-  maps between `A(V × W)` and `A(V) ᵍ⊗ A(W)` over any Koszul-signed grading index semiring `ι`.
-* `TauCeti.SignedSym.prodEquiv`: the algebra equivalence `A(V × W) ≃ₐ[R] A(V) ᵍ⊗ A(W)`.
+* {forward}`TauCeti.SignedSym.inl` and {forward}`TauCeti.SignedSym.inr`: the graded algebra maps
+  $`A(V) \to A(V \times W)` and $`A(W) \to A(V \times W)` induced by the two inclusions.
+* {forward}`TauCeti.SignedSym.ofProd` and {forward}`TauCeti.SignedSym.toProd`: the mutually inverse
+  graded algebra maps between $`A(V \times W)` and $`A(V) \mathbin{{}^{g}\!\otimes} A(W)` over any
+  Koszul-signed grading index semiring $`\iota`.
+* {forward}`TauCeti.SignedSym.prodEquiv`: the algebra equivalence
+  $`A(V \times W) \overset{R\text{-alg}}{\simeq} A(V) \mathbin{{}^{g}\!\otimes} A(W)`.
 
 ## Main results
 
-* `TauCeti.SignedSym.inl_mul_inr`: homogeneous images of the two factors supercommute in
-  `A(V × W)`.
-* `TauCeti.SignedSym.toProd_comp_ofProd` and `TauCeti.SignedSym.ofProd_comp_toProd`: the two
-  graded algebra maps are mutually inverse.
-* `TauCeti.SignedSym.prodEquiv_mem_iff`: the equivalence identifies the degree-`p` pieces.
+* {forward}`TauCeti.SignedSym.inl_mul_inr`: homogeneous images of the two factors supercommute in
+  $`A(V \times W)`.
+* {forward}`TauCeti.SignedSym.toProd_comp_ofProd` and
+  {forward}`TauCeti.SignedSym.ofProd_comp_toProd`: the two graded algebra maps are mutually inverse.
+* {forward}`TauCeti.SignedSym.prodEquiv_mem_iff`: the equivalence identifies the degree-$`p` pieces.
 -/
 
 public section
@@ -60,28 +70,28 @@ variable (G : InternalGrading R V ι) (H : InternalGrading R W ι)
 
 /-! ### The two inclusions -/
 
-/-- The graded algebra map `A(V) → A(V × W)` induced by the first inclusion. -/
+/-- The graded algebra map $`A(V) \to A(V \times W)` induced by the first inclusion. -/
 noncomputable def inl : signedSymPiece G →ₐᵍ[R] signedSymPiece (G.prod H) :=
   gradedMap G (G.prod H) (LinearMap.inl R V W)
     (G.prod_piece_eq H ▸ LinearMap.isHomogeneous_inl G.piece H.piece)
 
-/-- The graded algebra map `A(W) → A(V × W)` induced by the second inclusion. -/
+/-- The graded algebra map $`A(W) \to A(V \times W)` induced by the second inclusion. -/
 noncomputable def inr : signedSymPiece H →ₐᵍ[R] signedSymPiece (G.prod H) :=
   gradedMap H (G.prod H) (LinearMap.inr R V W)
     (G.prod_piece_eq H ▸ LinearMap.isHomogeneous_inr G.piece H.piece)
 
-/-- The first inclusion sends the generator of `x` to the generator of `(x, 0)`. -/
+/-- The first inclusion sends the generator of {lean}`x` to the generator of $`(x, 0)`. -/
 @[simp]
 theorem inl_generator (x : V) : inl G H (generator G x) = generator (G.prod H) (x, 0) := by
   simp [inl]
 
-/-- The second inclusion sends the generator of `y` to the generator of `(0, y)`. -/
+/-- The second inclusion sends the generator of {lean}`y` to the generator of $`(0, y)`. -/
 @[simp]
 theorem inr_generator (y : W) : inr G H (generator H y) = generator (G.prod H) (0, y) := by
   simp [inr]
 
 variable {G H} in
-/-- Homogeneous images of the two factors supercommute in `A(V × W)`, with the Koszul sign of
+/-- Homogeneous images of the two factors supercommute in $`A(V \times W)`, with the Koszul sign of
 their degrees. -/
 theorem inl_mul_inr {p q : ι} {a : SignedSym G} {b : SignedSym H}
     (ha : a ∈ signedSymPiece G p) (hb : b ∈ signedSymPiece H q) :
@@ -90,7 +100,9 @@ theorem inl_mul_inr {p q : ι} {a : SignedSym G} {b : SignedSym H}
 
 /-! ### The graded tensor product equivalence -/
 
-/-- The generator assignment `(x, y) ↦ x ᵍ⊗ₜ 1 + 1 ᵍ⊗ₜ y` defining `ofProd` and `prodEquiv`. -/
+/-- The generator assignment
+$`(x, y) \mapsto x \mathbin{{}^{g}\!\otimes_{t}} 1 + 1 \mathbin{{}^{g}\!\otimes_{t}} y` defining
+{forward}`ofProd` and {forward}`prodEquiv`. -/
 private noncomputable def ofProdGenerator :
     V × W →ₗ[R] signedSymPiece G ᵍ⊗[R] signedSymPiece H :=
   LinearMap.coprod
@@ -104,7 +116,7 @@ private theorem ofProdGenerator_apply (z : V × W) :
     ofProdGenerator G H z = generator G z.1 ᵍ⊗ₜ[R] 1 + 1 ᵍ⊗ₜ[R] generator H z.2 :=
   (rfl)
 
-/-- The values of `ofProdGenerator` satisfy the Koszul relation. -/
+/-- The values of {name}`ofProdGenerator` satisfy the Koszul relation. -/
 private theorem ofProdGenerator_mul_comm (p q : ι) (z z' : V × W)
     (hz : z ∈ (G.prod H).piece p) (hz' : z' ∈ (G.prod H).piece q) :
     ofProdGenerator G H z * ofProdGenerator G H z' =
@@ -134,7 +146,7 @@ private theorem ofProdGenerator_mul_comm (p q : ι) (z z' : V × W)
   rw [add_mul, mul_add, mul_add, h₁₁, h₁₂, h₂₁, h₂₂]
   simp only [add_mul, mul_add, Units.smul_def, zsmul_add]
 
-/-- The generator assignment of `ofProd` preserves degree. -/
+/-- The generator assignment of {forward}`ofProd` preserves degree. -/
 private theorem isHomogeneous_ofProdGenerator :
     LinearMap.IsHomogeneous (ofProdGenerator G H) (G.prod H).piece
       (gradedTensorGrading (signedSymPiece G) (signedSymPiece H)) 0 := by
@@ -147,14 +159,16 @@ private theorem isHomogeneous_ofProdGenerator :
   · simpa using tmul_mem_gradedTensorGrading _ _ (SetLike.one_mem_graded (signedSymPiece G))
       (generator_mem_signedSymPiece H hz.2)
 
-/-- The graded algebra map `A(V) ᵍ⊗ A(W) → A(V × W)`, `a ᵍ⊗ₜ b ↦ inl a * inr b`. -/
+/-- The graded algebra map $`A(V) \mathbin{{}^{g}\!\otimes} A(W) \to A(V \times W)`,
+$`a \mathbin{{}^{g}\!\otimes_{t}} b \mapsto \operatorname{inl}(a) \cdot \operatorname{inr}(b)`. -/
 noncomputable def toProd :
     gradedTensorGrading (signedSymPiece G) (signedSymPiece H) →ₐᵍ[R]
       signedSymPiece (G.prod H) :=
   gradedTensorLift _ _ _ (inl G H) (inr G H) fun _ _ a b ↦ by
     simpa only [mul_comm] using inl_mul_inr a.property b.property
 
-/-- The graded algebra map `A(V × W) → A(V) ᵍ⊗ A(W)`, `(x, y) ↦ x ᵍ⊗ₜ 1 + 1 ᵍ⊗ₜ y`. -/
+/-- The graded algebra map $`A(V \times W) \to A(V) \mathbin{{}^{g}\!\otimes} A(W)`,
+$`(x, y) \mapsto x \mathbin{{}^{g}\!\otimes_{t}} 1 + 1 \mathbin{{}^{g}\!\otimes_{t}} y`. -/
 noncomputable def ofProd :
     signedSymPiece (G.prod H) →ₐᵍ[R]
       gradedTensorGrading (signedSymPiece G) (signedSymPiece H) :=
@@ -162,8 +176,8 @@ noncomputable def ofProd :
     (isHomogeneous_ofProdGenerator G H)
 
 /-- The signed symmetric algebra of a product is the Koszul-signed graded tensor product of the
-signed symmetric algebras of the factors. `prodEquiv_mem_iff` records that it identifies the
-total-degree pieces. -/
+signed symmetric algebras of the factors. {forward}`prodEquiv_mem_iff` records that it identifies
+the total-degree pieces. -/
 noncomputable def prodEquiv :
     SignedSym (G.prod H) ≃ₐ[R] signedSymPiece G ᵍ⊗[R] signedSymPiece H :=
   AlgEquiv.ofAlgHom (ofProd G H).toAlgHom (toProd G H).toAlgHom
@@ -173,31 +187,33 @@ noncomputable def prodEquiv :
     (hom_ext (G.prod H) fun z ↦ by
       simp [toProd, ofProd, ofProdGenerator_apply, ← map_add (generator (G.prod H))])
 
-/-- The underlying algebra map of `ofProd` is `prodEquiv`. -/
+/-- The underlying algebra map of {name}`ofProd` is {name}`prodEquiv`. -/
 @[simp]
 theorem ofProd_toAlgHom : (ofProd G H).toAlgHom = (prodEquiv G H).toAlgHom := (rfl)
 
-/-- `ofProd` agrees pointwise with `prodEquiv`. -/
+/-- {name}`ofProd` agrees pointwise with {name}`prodEquiv`. -/
 @[simp]
 theorem ofProd_apply (a : SignedSym (G.prod H)) : ofProd G H a = prodEquiv G H a := (rfl)
 
-/-- The underlying algebra map of `toProd` is `(prodEquiv G H).symm`. -/
+/-- The underlying algebra map of {name}`toProd` is {lean}`(prodEquiv G H).symm`. -/
 @[simp]
 theorem toProd_toAlgHom : (toProd G H).toAlgHom = (prodEquiv G H).symm.toAlgHom := (rfl)
 
-/-- `toProd` agrees pointwise with `(prodEquiv G H).symm`. -/
+/-- {name}`toProd` agrees pointwise with {lean}`(prodEquiv G H).symm`. -/
 @[simp]
 theorem toProd_apply (x : signedSymPiece G ᵍ⊗[R] signedSymPiece H) :
     toProd G H x = (prodEquiv G H).symm x := (rfl)
 
-/-- `prodEquiv` sends the generator of `(x, y)` to `x ᵍ⊗ₜ 1 + 1 ᵍ⊗ₜ y`. -/
+/-- {name}`prodEquiv` sends the generator of $`(x, y)` to
+$`x \mathbin{{}^{g}\!\otimes_{t}} 1 + 1 \mathbin{{}^{g}\!\otimes_{t}} y`. -/
 @[simp]
 theorem prodEquiv_generator (z : V × W) :
     prodEquiv G H (generator (G.prod H) z) =
       generator G z.1 ᵍ⊗ₜ[R] 1 + 1 ᵍ⊗ₜ[R] generator H z.2 := by
   rw [← ofProd_apply, ofProd, gradedLift_generator, ofProdGenerator_apply]
 
-/-- `prodEquiv` restricts to the left factor inclusion `a ↦ a ᵍ⊗ₜ 1` on `A(V)`. -/
+/-- {name}`prodEquiv` restricts to the left factor inclusion
+$`a \mapsto a \mathbin{{}^{g}\!\otimes_{t}} 1` on $`A(V)`. -/
 @[simp]
 theorem prodEquiv_inl (a : SignedSym G) : prodEquiv G H (inl G H a) = a ᵍ⊗ₜ[R] 1 := by
   have h : (prodEquiv G H).toAlgHom.comp (inl G H).toAlgHom =
@@ -206,7 +222,8 @@ theorem prodEquiv_inl (a : SignedSym G) : prodEquiv G H (inl G H a) = a ᵍ⊗�
     simp
   exact AlgHom.congr_fun h a
 
-/-- `prodEquiv` restricts to the right factor inclusion `b ↦ 1 ᵍ⊗ₜ b` on `A(W)`. -/
+/-- {name}`prodEquiv` restricts to the right factor inclusion
+$`b \mapsto 1 \mathbin{{}^{g}\!\otimes_{t}} b` on $`A(W)`. -/
 @[simp]
 theorem prodEquiv_inr (b : SignedSym H) : prodEquiv G H (inr G H b) = 1 ᵍ⊗ₜ[R] b := by
   have h : (prodEquiv G H).toAlgHom.comp (inr G H).toAlgHom =
@@ -215,28 +232,29 @@ theorem prodEquiv_inr (b : SignedSym H) : prodEquiv G H (inr G H b) = 1 ᵍ⊗�
     simp
   exact AlgHom.congr_fun h b
 
-/-- The inverse of `prodEquiv` sends a pure tensor `a ᵍ⊗ₜ b` to `inl a * inr b`. -/
+/-- The inverse of {name}`prodEquiv` sends a pure tensor $`a \mathbin{{}^{g}\!\otimes_{t}} b` to
+{lean}`inl G H a * inr G H b`. -/
 @[simp]
 theorem prodEquiv_symm_tmul (a : SignedSym G) (b : SignedSym H) :
     (prodEquiv G H).symm (a ᵍ⊗ₜ[R] b) = inl G H a * inr G H b :=
   gradedTensorLift_tmul _ _ _ _ _ _ a b
 
-/-- `toProd` is a left inverse of `ofProd`. -/
+/-- {name}`toProd` is a left inverse of {name}`ofProd`. -/
 @[simp]
 theorem toProd_comp_ofProd :
     (toProd G H).comp (ofProd G H) = GradedAlgHom.id R (signedSymPiece (G.prod H)) := by
   ext z
   simp [← map_add (generator (G.prod H))]
 
-/-- `ofProd` is a left inverse of `toProd`. -/
+/-- {name}`ofProd` is a left inverse of {name}`toProd`. -/
 @[simp]
 theorem ofProd_comp_toProd :
     (ofProd G H).comp (toProd G H) =
       GradedAlgHom.id R (gradedTensorGrading (signedSymPiece G) (signedSymPiece H)) := by
   ext <;> simp
 
-/-- The equivalence identifies the degree-`p` piece of `A(V × W)` with the total-degree-`p` piece
-of `A(V) ᵍ⊗ A(W)`. -/
+/-- The equivalence identifies the degree-{lean}`p` piece of $`A(V \times W)` with the
+total-degree-{lean}`p` piece of $`A(V) \mathbin{{}^{g}\!\otimes} A(W)`. -/
 theorem prodEquiv_mem_iff {p : ι} {a : SignedSym (G.prod H)} :
     prodEquiv G H a ∈ gradedTensorGrading (signedSymPiece G) (signedSymPiece H) p ↔
       a ∈ signedSymPiece (G.prod H) p := by

@@ -9,25 +9,27 @@ public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 public import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
 import TauCeti.Algebra.Module.ZMod.Annihilator
 
-/-!
-# Orthogonal complements in finite pairings over `ℤ/n`
+set_option doc.verso true
 
-For a pairing `B : M × N → ℤ/n` identifying `N` with the dual of `M`, the orthogonal
-complement of a submodule `S` has `Nat.card` equal to that of `M / S`. Consequently
-`Nat.card S * Nat.card S⊥ = Nat.card M`, without assuming finiteness. When `M` is finite,
-an orthogonal submodule is the entire annihilator precisely when its order has this value.
-For a perfect pairing of finite modules, taking orthogonal complements twice recovers the
-original submodule, with the flipped pairing on the second step.
+/-!
+# Orthogonal complements in finite pairings over $`\mathbb{Z}/n`
+
+For a pairing $`B : M \times N \to \mathbb{Z}/n` identifying $`N` with the dual of $`M`, the
+orthogonal complement of a submodule $`S` has {name}`Nat.card` equal to that of $`M / S`.
+Consequently $`|S| \cdot |S^\perp| = |M|`, without assuming finiteness. When $`M` is
+finite, an orthogonal submodule is the entire annihilator precisely when its order has this value.
+For a perfect pairing of finite modules, taking orthogonal complements twice recovers the original
+submodule, with the flipped pairing on the second step.
 
 These cardinality criteria apply to local duality pairings, where orthogonality of
 local conditions and their orders are established separately. No freeness or
-primality of the modulus is required. We use Mathlib's `Submodule.orthogonalBilin`,
+primality of the modulus is required. We use Mathlib's {name}`Submodule.orthogonalBilin`,
 reinterpreting the pairing as a biadditive map to apply the subgroup-annihilator count in
-`TauCeti.Algebra.Module.ZMod.Annihilator`.
+{module}`TauCeti.Algebra.Module.ZMod.Annihilator`.
 
 ## References
 
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I, §2–3.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I, §2–3.
 -/
 
 public section
@@ -39,14 +41,14 @@ variable {n : ℕ} [NeZero n] {M N : Type*} [AddCommGroup M] [AddCommGroup N]
   (B : M →ₗ[ZMod n] N →ₗ[ZMod n] ZMod n)
 
 omit [Finite M] in
-/-- A pairing over `ℤ/n` with bijective right adjoint has left and right modules of
+/-- A pairing over $`\mathbb{Z}/n` with bijective right adjoint has left and right modules of
 equal order. -/
 theorem natCard_eq_of_bijective_flip_zmod (hB : Function.Bijective B.flip) :
     Nat.card N = Nat.card M :=
   (Nat.card_congr (LinearEquiv.ofBijective B.flip hB).toEquiv).trans
     (AddEquiv.refl (ZMod n)).natCard_linearMap_zmod
 
-/-- The right module of a pairing over `ℤ/n` with bijective right adjoint is finite
+/-- The right module of a pairing over $`\mathbb{Z}/n` with bijective right adjoint is finite
 if the left module is finite. -/
 theorem finite_of_bijective_flip_zmod (hB : Function.Bijective B.flip) : Finite N := by
   apply Nat.finite_of_card_ne_zero
@@ -62,7 +64,7 @@ variable {n : ℕ} [NeZero n] {M N : Type*} [AddCommGroup M] [AddCommGroup N]
   (S : Submodule (ZMod n) M) (B : M →ₗ[ZMod n] N →ₗ[ZMod n] ZMod n)
 
 omit [Finite M] in
-/-- The orthogonal complement has `Nat.card` equal to that of the quotient if the right
+/-- The orthogonal complement has {name}`Nat.card` equal to that of the quotient if the right
 adjoint of the pairing is bijective. Neither module need be finite. -/
 theorem natCard_orthogonalBilin_zmod (hB : Function.Bijective B.flip) :
     Nat.card (S.orthogonalBilin B) = Nat.card (M ⧸ S) := by
@@ -84,8 +86,9 @@ theorem natCard_orthogonalBilin_zmod (hB : Function.Bijective B.flip) :
   exact h
 
 omit [Finite M] in
-/-- The `Nat.card`s of a submodule and its orthogonal complement multiply to the `Nat.card`
-of the left module if the right adjoint is bijective. Neither module need be finite. -/
+/-- The {name}`Nat.card`s of a submodule and its orthogonal complement multiply to the
+{name}`Nat.card` of the left module if the right adjoint is bijective. Neither module need be
+finite. -/
 theorem natCard_mul_natCard_orthogonalBilin_zmod (hB : Function.Bijective B.flip) :
     Nat.card S * Nat.card (S.orthogonalBilin B) = Nat.card M := by
   rw [S.natCard_orthogonalBilin_zmod B hB]
@@ -107,7 +110,7 @@ theorem eq_orthogonalBilin_iff_natCard_mul_eq_zmod (hB : Function.Bijective B.fl
     -- A submodule and its underlying additive subgroup have the same carrier type.
     exact (Nat.mul_left_cancel (Nat.card_pos (α := S)) (hcard.trans h.symm)).ge
 
-/-- Under a perfect pairing of finite `ℤ/n`-modules, the double orthogonal complement
+/-- Under a perfect pairing of finite $`\mathbb{Z}/n`-modules, the double orthogonal complement
 is the original submodule. The pairing is flipped on the second step. -/
 @[simp]
 theorem orthogonalBilin_flip_orthogonalBilin_zmod [B.IsPerfPair] :

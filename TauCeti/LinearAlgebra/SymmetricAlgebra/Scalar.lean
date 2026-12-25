@@ -9,26 +9,31 @@ public import TauCeti.LinearAlgebra.SymmetricAlgebra.GradedMap
 public import TauCeti.RingTheory.GradedAlgebra.Polynomial
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 
+set_option doc.verso true
+
 /-!
 # Scalar-equivariant morphisms of symmetric algebras
 
-The universal scalar action on the affine scheme `Spec (Sym M)` has comorphism
-`scalarCoaction : Sym M →ₐ[R] (Sym M)[X]`, sending `ι m` to `(ι m) X`. It records the standard
-grading: an element of degree `n` maps to its product with `Xⁿ`.
+The universal scalar action on the affine scheme $`\operatorname{Spec}(\operatorname{Sym} M)` has
+comorphism the scalar coaction, an $`R`-algebra homomorphism from $`\operatorname{Sym} M` to
+$`(\operatorname{Sym} M)[X]`, sending $`\iota m` to $`(\iota m) X`. It records the standard grading:
+an element of degree $`n` maps to its product with $`X^n`.
 
-An algebra homomorphism `Sym M → Sym N` intertwines these scalar coactions if and only if it
-preserves the grading, and if and only if it is induced by a unique linear map `M →ₗ[R] N`.
-This is the affine algebraic recognition of linear morphisms between linear schemes. No
-freeness, finiteness, or characteristic assumption is needed. Equivariance is an identity in a
-polynomial ring; testing only the scalars in `R` would not suffice over finite rings.
+An algebra homomorphism $`\operatorname{Sym} M \to \operatorname{Sym} N` intertwines these scalar
+coactions if and only if it preserves the grading, and if and only if it is induced by a unique
+linear map from $`M` to $`N` over $`R`. This is the affine algebraic recognition of linear morphisms
+between linear schemes. No freeness, finiteness, or characteristic assumption is needed.
+Equivariance is an identity in a polynomial ring; testing only the scalars in $`R` would not suffice
+over finite rings.
 
-The construction uses the universal property of `SymmetricAlgebra.lift` and the identification
-`TauCeti.SymmetricAlgebra.homogeneousSubmoduleOneEquiv` of the degree-one part with the module.
+The construction uses the universal property of {name}`SymmetricAlgebra.lift` and the identification
+{name}`TauCeti.SymmetricAlgebra.homogeneousSubmoduleOneEquiv` of the degree-one part with the
+module.
 
 ## References
 
 * The Stacks Project, [Tag 01M1](https://stacks.math.columbia.edu/tag/01M1).
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique II*, §1.7.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique II_, §1.7.
 -/
 
 public section
@@ -42,8 +47,9 @@ open Polynomial TauCeti.SymmetricAlgebra TauCeti.GradedAlgebra
 variable (R : Type*) [CommSemiring R]
 variable (M : Type*) [AddCommMonoid M] [Module R M]
 
-/-- The comorphism of universal scalar multiplication on `Spec (Sym M)`, sending a generator
-`ι m` to the polynomial `(ι m) X`. -/
+/-- The comorphism of universal scalar multiplication on
+$`\operatorname{Spec}(\operatorname{Sym} M)`, sending a generator $`\iota m` to the polynomial
+$`(\iota m) X`. -/
 def scalarCoaction : SymmetricAlgebra R M →ₐ[R] (SymmetricAlgebra R M)[X] :=
   lift (((monomial 1).restrictScalars R).comp (ι R M))
 
@@ -65,14 +71,15 @@ theorem scalarCoaction_apply (a : SymmetricAlgebra R M) :
   | add a b ha hb => simp only [map_add, ha, hb]
   | mul a b ha hb => simp only [map_mul, ha, hb]
 
-/-- A homogeneous element of degree `n` transforms by the `n`th power of the universal scalar. -/
+/-- A homogeneous element of degree {lean}`n` transforms by the {lean}`n`th power of the universal
+scalar. -/
 theorem scalarCoaction_of_mem {n : ℕ} {a : SymmetricAlgebra R M}
     (ha : a ∈ homogeneousSubmodule R M n) :
     scalarCoaction R M a = monomial n a := by
   rw [scalarCoaction_apply, toPolynomial_of_mem ha]
 
-/-- On points valued in any commutative `R`-algebra, specializing the universal scalar to `c`
-multiplies the corresponding linear functional by `c`. -/
+/-- On points valued in any commutative {lean}`R`-algebra, specializing the universal scalar to
+{lean}`c` multiplies the corresponding linear functional by {lean}`c`. -/
 @[simp]
 theorem eval₂_scalarCoaction {S : Type*} [CommSemiring S] [Algebra R S]
     (φ : SymmetricAlgebra R M →ₐ[R] S) (c : S) (a : SymmetricAlgebra R M) :

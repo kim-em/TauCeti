@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basis
 public import TauCeti.RingTheory.MvPolynomial.Prime
 
+set_option doc.verso true
+
 /-!
 # Regularity of differences of basis generators
 

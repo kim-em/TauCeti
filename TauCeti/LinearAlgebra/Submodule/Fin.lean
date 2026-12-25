@@ -8,20 +8,24 @@ module
 public import Mathlib.LinearAlgebra.Pi
 
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting the first coordinate of a submodule
 
-The inverse image of a submodule of `Fin N → M` under deletion of coordinate zero
-is the product of a copy of `M` and that submodule. For `M = R`, this is the fibrewise
+The inverse image of a submodule of {forward_lean}`Fin N → M` under deletion of coordinate zero
+is the product of a copy of $`M` and that submodule. For $`M = R`, this is the fibrewise
 coordinate splitting for adjoining a first trivial line to a plane. The construction
-restricts Mathlib's `Fin.consLinearEquiv`.
+restricts Mathlib's {name}`Fin.consLinearEquiv`.
 
-Over a commutative ring `R`, let `P` be a submodule of `R^(n+1)` which contains `a e_0` and whose
-elements all have first coordinate divisible by `a`. Then `P` is determined by its image under
-`Fin.tail`: a vector lies in `P` exactly when its first coordinate is divisible by `a` and its tail
-lies in that image (`Submodule.mem_iff_dvd_apply_zero_and_funLeft_succ_mem_map`). This is the
-inductive step in the diagonalisation of submodules of `R^n` one row and column at a time.
+Over a commutative ring $`R`, let $`P` be a submodule of $`R^{n+1}` which contains $`a e_0` and
+whose elements all have first coordinate divisible by $`a`. Then $`P` is determined by its image
+under {name}`Fin.tail`: a vector lies in $`P` exactly when its first coordinate is divisible by $`a`
+and its tail lies in that image
+({forward}`Submodule.mem_iff_dvd_apply_zero_and_funLeft_succ_mem_map`). This is the inductive step
+in the diagonalisation of submodules of $`R^n` one row and column at a time.
 -/
 
 public section
@@ -33,7 +37,7 @@ section Semiring
 variable {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M] {N : ℕ}
 
 /-- Splitting off coordinate zero identifies the inverse image of a submodule under
-`Fin.tail` with a copy of the coordinate module followed by that submodule. -/
+{name}`Fin.tail` with a copy of the coordinate module followed by that submodule. -/
 def finConsEquiv (V : Submodule R (Fin N → M)) :
     (M × V) ≃ₗ[R] V.comap (LinearMap.funLeft R M Fin.succ) where
   toFun p := ⟨Fin.cons p.1 p.2.val, by
@@ -66,9 +70,10 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- **Splitting off the first coordinate.** If `P ≤ R^(n+1)` contains `a e_0` and the first
-coordinate of each of its elements is divisible by `a`, then `P` consists of the vectors whose
-first coordinate is divisible by `a` and whose tail lies in the image of `P` under `Fin.tail`. -/
+/-- *Splitting off the first coordinate.* If $`P \le R^{n+1}` contains $`a e_0` and the first
+coordinate of each of its elements is divisible by {lean}`a`, then {lean}`P` consists of the vectors
+whose first coordinate is divisible by {lean}`a` and whose tail lies in the image of {lean}`P` under
+{name}`Fin.tail`. -/
 theorem mem_iff_dvd_apply_zero_and_funLeft_succ_mem_map {n : ℕ} {P : Submodule R (Fin (n + 1) → R)}
     {a : R} (ha : Pi.single 0 a ∈ P) (hdvd : ∀ k ∈ P, a ∣ k 0) (y : Fin (n + 1) → R) :
     y ∈ P ↔ a ∣ y 0 ∧

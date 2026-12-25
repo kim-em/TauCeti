@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Completed.TensorProduct
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.GradedCoderivation
 
+set_option doc.verso true
+
 /-!
 # Signed co-Leibniz identities after tensor-length completion
 
@@ -21,8 +23,8 @@ The length bound is essential: an arbitrary infinite-arity Taylor expansion need
 not act on the product completion. This result provides the coalgebra compatibility
 of bounded bar differentials, separately from their square-zero law.
 
-The signs follow Getzler--Jones, *A-infinity algebras and the cyclic bar complex*,
-Sections 1--2, and Keller, *Introduction to A-infinity algebras and modules*, Section 3.6.
+The signs follow Getzler--Jones, _A-infinity algebras and the cyclic bar complex_,
+Sections 1--2, and Keller, _Introduction to A-infinity algebras and modules_, Section 3.6.
 -/
 
 public section

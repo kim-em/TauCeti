@@ -7,20 +7,25 @@ module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import TauCeti.Algebra.Module.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality and equivariance of base-change transport
 
-Given a commutative `k`-algebra `K`, a `K`-linear map `J : K ⊗[k] V₁ →ₗ[K] H`, and a `k`-linear
-equivalence `e : V₁ ≃ₗ[k] V₂`, Mathlib's `(e.baseChange k K V₁ V₂).congrLeft H K J` transports `J`
-along `1 ⊗ e⁻¹` to a `K`-linear map `K ⊗[k] V₂ →ₗ[K] H`. This file records pointwise evaluation
-(`LinearEquiv.congrLeft_baseChange_apply`), naturality along compatible linear maps
-(`LinearEquiv.congrLeft_baseChange_comp_baseChange`), and `(σ, g)`-equivariance on pure tensors
-(`LinearEquiv.congrLeft_baseChange_tmul_equivariant`).
+Given a commutative $`k`-algebra $`K`, a $`K`-linear map $`J` from $`K \otimes_k V_1` to $`H`, and a
+$`k`-linear equivalence $`e` from $`V_1` to $`V_2`, Mathlib's {name}`LinearEquiv.congrLeft` (with
+arguments H, K, J) applied to {name}`LinearEquiv.baseChange` of e (with arguments k, K, V₁, V₂)
+transports $`J` along $`1 \otimes e^{-1}` to a $`K`-linear map from $`K \otimes_k V_2` to $`H`. This
+file records pointwise evaluation ({forward}`LinearEquiv.congrLeft_baseChange_apply`), naturality
+along compatible linear maps ({forward}`LinearEquiv.congrLeft_baseChange_comp_baseChange`), and
+$`(\sigma, g)`-equivariance on pure tensors
+({forward}`LinearEquiv.congrLeft_baseChange_tmul_equivariant`).
 
 ## Provenance
 
-* Inspired by the period-map transport architecture in `grh-lean`
+* Inspired by the period-map transport architecture in grh-lean
   (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
@@ -36,14 +41,16 @@ variable {k K V₁ V₂ H : Type*} [CommSemiring k] [CommSemiring K] [Algebra k 
   [AddCommMonoid V₁] [Module k V₁] [AddCommMonoid V₂] [Module k V₂]
   [AddCommMonoid H] [Module K H]
 
-/-- Pointwise evaluation of `(e.baseChange k K V₁ V₂).congrLeft H K J`. -/
+/-- Pointwise evaluation of {lean}`(e.baseChange k K V₁ V₂).congrLeft H K J`. -/
 theorem congrLeft_baseChange_apply (e : V₁ ≃ₗ[k] V₂) (J : K ⊗[k] V₁ →ₗ[K] H) (t : K ⊗[k] V₂) :
     (e.baseChange k K V₁ V₂).congrLeft H K J t = J (e.symm.baseChange k K V₂ V₁ t) := by
   rw [LinearEquiv.congrLeft_apply_apply, ← LinearEquiv.baseChange_symm]
 
-/-- Naturality of base-change transport: if `e₁, e₂` intertwine `fV : V₁ →ₗ[k] V₁'` with
-`fW : V₂ →ₗ[k] V₂'` and `J₁, J₂` intertwine `1 ⊗ fV` with `fH : H →ₗ[K] H'`, then the transported
-maps `(eᵢ.baseChange k K _ _).congrLeft _ K Jᵢ` intertwine `1 ⊗ fW` with `fH`. -/
+/-- Naturality of base-change transport: if $`e_1, e_2` intertwine {lean}`fV : V₁ →ₗ[k] V₁'` with
+{lean}`fW : V₂ →ₗ[k] V₂'` and $`J_1, J_2` intertwine {lean}`fV.baseChange K` with
+{lean}`fH : H →ₗ[K] H'`, then the transported maps $`J_i` transported by
+{name}`LinearEquiv.congrLeft` along {name}`LinearEquiv.baseChange` of $`e_i` intertwine
+{lean}`fW.baseChange K` with {lean}`fH`. -/
 theorem congrLeft_baseChange_comp_baseChange {V₁' V₂' H' : Type*}
     [AddCommMonoid V₁'] [Module k V₁'] [AddCommMonoid V₂'] [Module k V₂']
     [AddCommMonoid H'] [Module K H']
@@ -64,8 +71,9 @@ theorem congrLeft_baseChange_comp_baseChange {V₁' V₂' H' : Type*}
     simpa only [LinearMap.comp_apply, LinearMap.baseChange_tmul, congrLeft_baseChange_apply,
       LinearEquiv.baseChange_tmul, hsymm] using hJ'
 
-/-- Equivariance of a transported map `(e.baseChange k K V₁ V₂).congrLeft H K J` under a
-pure-tensor action `(a, y) ↦ σ a ⊗ gW y` and a target map `β : H → H`. -/
+/-- Equivariance of a transported map {lean}`(e.baseChange k K V₁ V₂).congrLeft H K J` under a
+pure-tensor action {lean}`fun (a : K) (y : V₂) => σ a ⊗ₜ[k] gW y` and a target map
+$`\beta : H \to H`. -/
 theorem congrLeft_baseChange_tmul_equivariant (e : V₁ ≃ₗ[k] V₂) (J : K ⊗[k] V₁ →ₗ[K] H)
     (σ : K → K) (gV : V₁ → V₁) (gW : V₂ → V₂) (β : H → H)
     (he : ∀ x : V₁, e (gV x) = gW (e x))

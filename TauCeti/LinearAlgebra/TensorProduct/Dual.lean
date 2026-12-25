@@ -9,31 +9,36 @@ public import TauCeti.LinearAlgebra.TensorProduct.Basic
 import Mathlib.LinearAlgebra.LeftExact
 import TauCeti.LinearAlgebra.Exact
 import TauCeti.LinearAlgebra.TensorProduct.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of tensor duality
 
-The canonical map `E* ⊗ F* → (E ⊗ F)*` commutes with precomposition in both variables.
-In particular it transports the tensor product of transposed endomorphisms to the transpose
-of their tensor product. This applies to grading operators as well as algebra actions.
-Dually to a map `Δ : M → N₁ ⊗ N₂`, tensor duality gives the bilinear cup product
-`a ∪ b = (a ⊗ b) ∘ Δ` of linear forms on `N₁` and on `N₂` (`LinearMap.cupProduct`), natural in
-maps intertwining the diagonals (`LinearMap.cupProduct_comp_comp`).
-Without any finiteness, the map is injective as soon as `F*` is free, in particular over a field
-(`TensorProduct.dualDistrib_injective`). For finite projective modules it is Mathlib's equivalence
-`TensorProduct.dualDistribEquiv`, and for linear isomorphisms `α` and `β` naturality reads:
-pairing with dual factors transported by `α⁻¹` and `β⁻¹` is pairing after `(α ⊗ β)⁻¹`
-(`TensorProduct.dualDistribEquiv_map_symm_dualMap_apply`).
+The canonical map $`E^* \otimes F^* \to (E \otimes F)^*` commutes with precomposition in both
+variables. In particular it transports the tensor product of transposed endomorphisms to the
+transpose of their tensor product. This applies to grading operators as well as algebra actions.
+Dually to a map $`\Delta : M \to N_1 \otimes N_2`, tensor duality gives the bilinear cup product
+$`a \cup b = (a \otimes b) \circ \Delta` of linear forms on $`N_1` and on $`N_2`
+({forward}`LinearMap.cupProduct`), natural in maps intertwining the diagonals
+({forward}`LinearMap.cupProduct_comp_comp`). Without any finiteness, the map is injective as soon as
+$`F^*` is free, in particular over a field ({forward}`TensorProduct.dualDistrib_injective`). For
+finite projective modules it is Mathlib's equivalence {name}`TensorProduct.dualDistribEquiv`, and
+for linear isomorphisms $`\alpha` and $`\beta` naturality reads: pairing with dual factors
+transported by $`\alpha^{-1}` and $`\beta^{-1}` is pairing after $`(\alpha \otimes \beta)^{-1}`
+({forward}`TensorProduct.dualDistribEquiv_map_symm_dualMap_apply`).
 
-For finite projective modules `L` and `M`, swapping the factors and identifying `L` with its
-double dual gives the canonical isomorphism `L ⊗ M^* ≃ (M ⊗ L^*)^*`
-(`TensorProduct.dualFlipEquiv`), which pairs `l ⊗ μ` with `m ⊗ θ` to `μ m * θ l`. It is natural
-in both modules (`TensorProduct.dualFlipEquiv_congr`).
+For finite projective modules $`L` and $`M`, swapping the factors and identifying $`L` with its
+double dual gives the canonical isomorphism $`L \otimes M^* \simeq (M \otimes L^*)^*`
+({forward}`TensorProduct.dualFlipEquiv`), which pairs $`l \otimes \mu` with $`m \otimes \theta` to
+$`\mu(m) \cdot \theta(l)`. It is natural in both modules
+({forward}`TensorProduct.dualFlipEquiv_congr`).
 
-For a finite projective module `N`, the tensor product `N ⊗ T` is the module of linear maps from the
-dual of `N` to `T` (`TauCeti.tensorEquivDualHom`). So for a map `d : N → P` of finite projective
-modules, the kernel of `d ⊗ T` is the module of linear maps to `T` from the cokernel of the dual map
-of `d` (`TauCeti.kerRTensorEquivHomDualCokernel`).
+For a finite projective module $`N`, the tensor product $`N \otimes T` is the module of linear maps
+from the dual of $`N` to $`T` ({forward}`TauCeti.tensorEquivDualHom`). So for a map $`d : N \to P`
+of finite projective modules, the kernel of $`d \otimes T` is the module of linear maps to $`T` from
+the cokernel of the dual map of $`d` ({forward}`TauCeti.kerRTensorEquivHomDualCokernel`).
 -/
 
 public section
@@ -54,16 +59,18 @@ theorem dualDistrib_comp_map_dualMap (f : E →ₗ[R] E') (g : F →ₗ[R] F') :
   ext φ ψ e w
   simp
 
-/-- **The cup product along `Δ`.** For a linear map `Δ : M → N₁ ⊗ N₂`, the `R`-bilinear product
-of linear forms `a ∪ b = (a ⊗ b) ∘ Δ` on `N₁` and on `N₂`, a linear form on `M`, through the
-evaluation `TensorProduct.dualDistrib` of `a ⊗ b` on tensors. Dual to a diagonal of chain
+/-- *The cup product along {lean}`Δ`.* For a linear map $`\Delta : M \to N_1 \otimes N_2`, the
+{lean}`R`-bilinear product of linear forms $`a \cup b = (a \otimes b) \circ \Delta` on {lean}`N₁`
+and on {lean}`N₂`, a linear form on {lean}`M`, through the evaluation
+{name}`TensorProduct.dualDistrib` of $`a \otimes b` on tensors. Dual to a diagonal of chain
 complexes, it is a cup product of cochains. -/
 noncomputable def cupProduct {M N₁ N₂ : Type*} [AddCommMonoid M] [Module R M] [AddCommMonoid N₁]
     [Module R N₁] [AddCommMonoid N₂] [Module R N₂] (Δ : M →ₗ[R] N₁ ⊗[R] N₂) :
     (N₁ →ₗ[R] R) →ₗ[R] (N₂ →ₗ[R] R) →ₗ[R] M →ₗ[R] R :=
   (TensorProduct.mk R _ _).compr₂ (Δ.dualMap ∘ₗ TensorProduct.dualDistrib R _ _)
 
-/-- The cup product `a ∪ b` along `Δ` is `μ ∘ (a ⊗ b) ∘ Δ`, for the multiplication `μ` of `R`. -/
+/-- The cup product $`a \cup b` along {lean}`Δ` is $`\mu \circ (a \otimes b) \circ \Delta`, for the
+multiplication $`\mu` of {lean}`R`. -/
 theorem cupProduct_apply {M N₁ N₂ : Type*} [AddCommMonoid M] [Module R M] [AddCommMonoid N₁]
     [Module R N₁] [AddCommMonoid N₂] [Module R N₂] (Δ : M →ₗ[R] N₁ ⊗[R] N₂) (a : N₁ →ₗ[R] R)
     (b : N₂ →ₗ[R] R) :
@@ -73,10 +80,11 @@ theorem cupProduct_apply {M N₁ N₂ : Type*} [AddCommMonoid M] [Module R M] [A
   rw [cupProduct, compr₂_apply, TensorProduct.mk_apply, comp_apply, h, dualMap_apply',
     comp_assoc]
 
-/-- **The cup product with a linear form on the left.** For a linear form `ε` on `N₁`, the cup
-product `ε ∪ b` along `Δ` is `b` composed with `(ε ⊗ 1) ∘ Δ : M → R ⊗ N₂ ≃ N₂`. In particular `ε`
-is a left unit for the cup product when `(ε ⊗ 1) ∘ Δ` is the identity, a left counit law for
-`Δ`. -/
+/-- *The cup product with a linear form on the left.* For a linear form {lean}`ε` on {lean}`N₁`, the
+cup product $`\varepsilon \cup b` along {lean}`Δ` is {lean}`b` composed with
+$`(\varepsilon \otimes 1) \circ \Delta : M \to R \otimes N_2 \simeq N_2`. In particular {lean}`ε` is
+a left unit for the cup product when $`(\varepsilon \otimes 1) \circ \Delta` is the identity, a left
+counit law for {lean}`Δ`. -/
 theorem cupProduct_apply_eq_comp_lid_rTensor {M N₁ N₂ : Type*} [AddCommMonoid M] [Module R M]
     [AddCommMonoid N₁] [Module R N₁] [AddCommMonoid N₂] [Module R N₂] (Δ : M →ₗ[R] N₁ ⊗[R] N₂)
     (ε : N₁ →ₗ[R] R) (b : N₂ →ₗ[R] R) :
@@ -86,10 +94,11 @@ theorem cupProduct_apply_eq_comp_lid_rTensor {M N₁ N₂ : Type*} [AddCommMonoi
     TensorProduct.ext' fun _ _ ↦ by simp
   rw [cupProduct_apply, ← comp_assoc, h, comp_assoc, comp_assoc]
 
-/-- **The cup product with a linear form on the right.** For a linear form `ε` on `N₂`, the cup
-product `a ∪ ε` along `Δ` is `a` composed with `(1 ⊗ ε) ∘ Δ : M → N₁ ⊗ R ≃ N₁`. In particular `ε`
-is a right unit for the cup product when `(1 ⊗ ε) ∘ Δ` is the identity, a right counit law for
-`Δ`. -/
+/-- *The cup product with a linear form on the right.* For a linear form {lean}`ε` on {lean}`N₂`,
+the cup product $`a \cup \varepsilon` along {lean}`Δ` is {lean}`a` composed with
+$`(1 \otimes \varepsilon) \circ \Delta : M \to N_1 \otimes R \simeq N_1`. In particular {lean}`ε` is
+a right unit for the cup product when $`(1 \otimes \varepsilon) \circ \Delta` is the identity, a
+right counit law for {lean}`Δ`. -/
 theorem cupProduct_apply_eq_comp_rid_lTensor {M N₁ N₂ : Type*} [AddCommMonoid M] [Module R M]
     [AddCommMonoid N₁] [Module R N₁] [AddCommMonoid N₂] [Module R N₂] (Δ : M →ₗ[R] N₁ ⊗[R] N₂)
     (a : N₁ →ₗ[R] R) (ε : N₂ →ₗ[R] R) :
@@ -99,9 +108,10 @@ theorem cupProduct_apply_eq_comp_rid_lTensor {M N₁ N₂ : Type*} [AddCommMonoi
     TensorProduct.ext' fun _ _ ↦ by simp [mul_comm]
   rw [cupProduct_apply, ← comp_assoc, h, comp_assoc, comp_assoc]
 
-/-- **Naturality of the cup product.** If linear maps `g₀`, `g₁` and `g₂` intertwine two diagonals,
-`(g₁ ⊗ g₂) ∘ Δ = Δ' ∘ g₀`, then the cup product along `Δ` of linear forms pulled back along `g₁`
-and `g₂` is the pullback along `g₀` of their cup product along `Δ'`. -/
+/-- *Naturality of the cup product.* If linear maps {lean}`g₀`, {lean}`g₁` and {lean}`g₂` intertwine
+two diagonals, $`(g_1 \otimes g_2) \circ \Delta = \Delta' \circ g_0`, then the cup product along
+{lean}`Δ` of linear forms pulled back along {lean}`g₁` and {lean}`g₂` is the pullback along
+{lean}`g₀` of their cup product along {lean}`Δ'`. -/
 theorem cupProduct_comp_comp {M N₁ N₂ M' N₁' N₂' : Type*} [AddCommMonoid M] [Module R M]
     [AddCommMonoid N₁] [Module R N₁] [AddCommMonoid N₂] [Module R N₂] [AddCommMonoid M']
     [Module R M'] [AddCommMonoid N₁'] [Module R N₁'] [AddCommMonoid N₂'] [Module R N₂']
@@ -126,9 +136,10 @@ variable {R E F E' F' : Type*} [CommSemiring R]
   [Module.Finite R E] [Projective R E] [Module.Finite R F] [Projective R F]
   [Module.Finite R E'] [Projective R E'] [Module.Finite R F'] [Projective R F']
 
-/-- Pairing through `dualDistribEquiv` with dual factors transported by the inverses of linear
-isomorphisms `α` and `β` is pairing after the inverse of `α ⊗ β`. This is the pointwise form of
-`LinearMap.dualDistrib_comp_map_dualMap` for `α⁻¹` and `β⁻¹`. -/
+/-- Pairing through {name}`dualDistribEquiv` with dual factors transported by the inverses of linear
+isomorphisms {lean}`α` and {lean}`β` is pairing after the inverse of $`\alpha \otimes \beta`. This
+is the pointwise form of {name}`LinearMap.dualDistrib_comp_map_dualMap` for $`\alpha^{-1}` and
+$`\beta^{-1}`. -/
 theorem dualDistribEquiv_map_symm_dualMap_apply (α : E ≃ₗ[R] E') (β : F ≃ₗ[R] F')
     (ψ : Dual R E ⊗[R] Dual R F) (t : E' ⊗[R] F') :
     dualDistribEquiv R E' F' (map α.symm.dualMap.toLinearMap β.symm.dualMap.toLinearMap ψ) t =
@@ -146,8 +157,8 @@ section Injectivity
 variable {R M N : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
   [AddCommMonoid N] [Module R N]
 
-/-- Tensor duality `M^* ⊗ N^* → (M ⊗ N)^*` is injective when `N^*` is free, for instance over a
-field, with no finiteness assumption on `M` or `N`. -/
+/-- Tensor duality $`M^* \otimes N^* \to (M \otimes N)^*` is injective when $`N^*` is free, for
+instance over a field, with no finiteness assumption on {lean}`M` or {lean}`N`. -/
 theorem dualDistrib_injective [Module.Free R (Dual R N)] :
     Function.Injective (dualDistrib R M N) := by
   classical
@@ -175,23 +186,25 @@ section DualFlip
 variable (R L M : Type*) [CommRing R] [AddCommGroup L] [Module R L] [AddCommGroup M] [Module R M]
   [Module.Finite R L] [Projective R L] [Module.Finite R M] [Projective R M]
 
-/-- The canonical isomorphism `L ⊗ M^* ≃ (M ⊗ L^*)^*` of finite projective modules, pairing
-`l ⊗ μ` with `m ⊗ θ` to `μ m * θ l`. -/
+/-- The canonical isomorphism $`L \otimes M^* \simeq (M \otimes L^*)^*` of finite projective
+modules, pairing $`l \otimes \mu` with $`m \otimes \theta` to $`\mu(m) \cdot \theta(l)`. -/
 noncomputable def dualFlipEquiv : L ⊗[R] Dual R M ≃ₗ[R] Dual R (M ⊗[R] Dual R L) :=
   TensorProduct.comm R L (Dual R M) ≪≫ₗ (evalEquiv R L).lTensor (Dual R M) ≪≫ₗ
     dualDistribEquiv R M (Dual R L)
 
 variable {R L M}
 
-/-- `TensorProduct.dualFlipEquiv` pairs `l ⊗ μ` with `m ⊗ θ` to `μ m * θ l`. -/
+/-- {name}`TensorProduct.dualFlipEquiv` pairs $`l \otimes \mu` with $`m \otimes \theta` to
+{lean}`μ m * θ l`. -/
 @[simp]
 theorem dualFlipEquiv_tmul_tmul (l : L) (μ : Dual R M) (m : M) (θ : Dual R L) :
     dualFlipEquiv R L M (l ⊗ₜ μ) (m ⊗ₜ θ) = μ m * θ l := by
   simp [dualFlipEquiv, mul_comm]
 
-/-- `TensorProduct.dualFlipEquiv` is natural in both modules: transporting `L ⊗ M^*` along linear
-isomorphisms `eL : L ≃ L'` and `eM : M ≃ M'` corresponds to transporting `(M ⊗ L^*)^*` along the
-inverse transpose of the induced isomorphism `M ⊗ L^* ≃ M' ⊗ L'^*`. -/
+/-- {name}`TensorProduct.dualFlipEquiv` is natural in both modules: transporting $`L \otimes M^*`
+along linear isomorphisms {lean}`eL : L ≃ L'` and {lean}`eM : M ≃ M'` corresponds to transporting
+$`(M \otimes L^*)^*` along the inverse transpose of the induced isomorphism
+$`M \otimes L^* \simeq M' \otimes L'^*`. -/
 theorem dualFlipEquiv_congr {L' M' : Type*} [AddCommGroup L'] [Module R L'] [AddCommGroup M']
     [Module R M'] [Module.Finite R L'] [Projective R L'] [Module.Finite R M'] [Projective R M']
     (eL : L ≃ₗ[R] L') (eM : M ≃ₗ[R] M') (t : L ⊗[R] Dual R M) :
@@ -217,9 +230,10 @@ variable (B N : Type*) {P : Type*} (T : Type*) [CommSemiring B]
   [AddCommMonoid N] [Module B N] [Module.Finite B N] [Projective B N]
   [AddCommMonoid P] [Module B P] [AddCommMonoid T] [Module B T]
 
-/-- For a finite projective module `N`, the tensor product `N ⊗ T` is the module of linear maps from
-the dual of `N` to `T`. The tensor `n ⊗ t` is the map `φ ↦ φ n • t`. This is
-`LinearMap.tensorComponentEquiv` with the finite projective module as the left factor. -/
+/-- For a finite projective module {lean}`N`, the tensor product $`N \otimes T` is the module of
+linear maps from the dual of {lean}`N` to {lean}`T`. The tensor $`n \otimes t` is the map
+$`\varphi \mapsto \varphi n \cdot t`. This is {name}`LinearMap.tensorComponentEquiv` with the finite
+projective module as the left factor. -/
 noncomputable def tensorEquivDualHom : N ⊗[B] T ≃ₗ[B] (Dual B N →ₗ[B] T) :=
   (TensorProduct.comm B N T).trans LinearMap.tensorComponentEquiv
 
@@ -230,7 +244,7 @@ theorem tensorEquivDualHom_tmul (n : N) (t : T) (φ : Dual B N) :
     tensorEquivDualHom B N T (n ⊗ₜ t) φ = φ n • t := by
   simp [tensorEquivDualHom]
 
-/-- The isomorphism `tensorEquivDualHom` is natural in the finite projective module. -/
+/-- The isomorphism {name}`tensorEquivDualHom` is natural in the finite projective module. -/
 @[simp]
 theorem tensorEquivDualHom_rTensor [Module.Finite B P] [Projective B P] (d : N →ₗ[B] P)
     (x : N ⊗[B] T) :
@@ -239,7 +253,7 @@ theorem tensorEquivDualHom_rTensor [Module.Finite B P] [Projective B P] (d : N �
   simp [tensorEquivDualHom, ← LinearMap.lTensor_comm, LinearMap.lTensor_def,
     LinearMap.dualMap_apply']
 
-/-- The isomorphism `tensorEquivDualHom` is natural in the coefficient module. -/
+/-- The isomorphism {name}`tensorEquivDualHom` is natural in the coefficient module. -/
 @[simp]
 theorem tensorEquivDualHom_lTensor {T' : Type*} [AddCommMonoid T'] [Module B T'] (g : T →ₗ[B] T')
     (x : N ⊗[B] T) :
@@ -247,8 +261,9 @@ theorem tensorEquivDualHom_lTensor {T' : Type*} [AddCommMonoid T'] [Module B T']
   ext φ
   simp [tensorEquivDualHom, ← LinearMap.rTensor_comm]
 
-/-- An element of `N ⊗ T` is in the kernel of `d ⊗ T` exactly when the linear map on the dual of `N`
-kills the image of the dual map of `d`. The target of `d` is projective and need not be finite. -/
+/-- An element of $`N \otimes T` is in the kernel of $`d \otimes T` exactly when the linear map on
+the dual of {lean}`N` kills the image of the dual map of {lean}`d`. The target of {lean}`d` is
+projective and need not be finite. -/
 theorem mem_ker_rTensor_iff_range_dualMap_le [Projective B P] (d : N →ₗ[B] P) (x : N ⊗[B] T) :
     x ∈ LinearMap.ker (d.rTensor T) ↔
       LinearMap.range d.dualMap ≤ LinearMap.ker (tensorEquivDualHom B N T x) := by
@@ -273,8 +288,8 @@ variable {B N P : Type*} (T : Type*) [CommRing B]
   [AddCommGroup P] [Module B P] [Projective B P]
   [AddCommGroup T] [Module B T] (d : N →ₗ[B] P)
 
-/-- The kernel of `d ⊗ T` is the module of linear maps to `T` from the cokernel of the dual map of
-`d`. -/
+/-- The kernel of $`d \otimes T` is the module of linear maps to {lean}`T` from the cokernel of the
+dual map of {lean}`d`. -/
 noncomputable def kerRTensorEquivHomDualCokernel :
     LinearMap.ker (d.rTensor T) ≃ₗ[B] (Dual B N ⧸ LinearMap.range d.dualMap →ₗ[B] T) :=
   ((tensorEquivDualHom B N T).ofSubmodules _ (LinearMap.ker (LinearMap.lcomp B T d.dualMap)) (by
@@ -286,7 +301,8 @@ noncomputable def kerRTensorEquivHomDualCokernel :
     (Submodule.mkQ_surjective _)).linearEquivOfInjective
       (LinearMap.lcomp_injective_of_surjective _ (Submodule.mkQ_surjective _))).symm
 
-/-- The kernel tensor of a linear map `f` on the cokernel of the dual map has the values of `f`. -/
+/-- The kernel tensor of a linear map {lean}`f` on the cokernel of the dual map has the values of
+{lean}`f`. -/
 @[simp]
 theorem tensorEquivDualHom_kerRTensorEquivHomDualCokernel_symm
     (f : Dual B N ⧸ LinearMap.range d.dualMap →ₗ[B] T) (φ : Dual B N) :

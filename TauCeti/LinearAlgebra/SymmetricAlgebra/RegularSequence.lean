@@ -7,20 +7,23 @@ module
 
 public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basis
 public import TauCeti.RingTheory.MvPolynomial.RegularSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generators of a basis form a weakly regular sequence of the symmetric algebra
 
-Let `M` be a module over a commutative ring `R` with a basis `b` indexed by `Fin n`. The basis
-identifies the symmetric algebra `Sym M` with a polynomial ring over `R` in `n` variables
-(`SymmetricAlgebra.equivMvPolynomial`), carrying the generators `ι (b i)` to the variables. The
-variables of a polynomial ring form a weakly regular sequence
-(`MvPolynomial.isWeaklyRegular_map_X`), so the generators do too.
+Let $`M` be a module over a commutative ring $`R` with a basis $`b` indexed by
+{forward_lean}`Fin n`. The basis identifies the symmetric algebra $`\operatorname{Sym} M` with a
+polynomial ring over $`R` in $`n` variables ({name}`SymmetricAlgebra.equivMvPolynomial`), carrying
+the generators $`\iota(b(i))` to the variables. The variables of a polynomial ring form a weakly
+regular sequence ({name}`MvPolynomial.isWeaklyRegular_map_X`), so the generators do too.
 
 ## Main results
 
-* `Module.Basis.isWeaklyRegular_ofFn_symmetricAlgebra_ι`: the generators of a basis indexed by
-  `Fin n` form a weakly regular sequence of the symmetric algebra.
+* {forward}`Module.Basis.isWeaklyRegular_ofFn_symmetricAlgebra_ι`: the generators of a basis indexed
+  by {forward_lean}`Fin n` form a weakly regular sequence of the symmetric algebra.
 -/
 
 public section
@@ -29,9 +32,10 @@ namespace Module.Basis
 
 open RingTheory.Sequence
 
-/-- **The generators of a basis form a weakly regular sequence.** For a basis `b` of `M` indexed
-by `Fin n`, the generators `ι (b i)` form a weakly regular sequence of `Sym M`: the basis
-identifies `Sym M` with a polynomial ring in which they are the variables. -/
+/-- *The generators of a basis form a weakly regular sequence.* For a basis {lean}`b` of {lean}`M`
+indexed by {lean}`Fin n`, the generators $`\iota(b(i))` form a weakly regular sequence of
+{lean}`Sym M`: the basis identifies {lean}`Sym M` with a polynomial ring in which they are the
+variables. -/
 theorem isWeaklyRegular_ofFn_symmetricAlgebra_ι {R M : Type*} [CommRing R] [AddCommMonoid M]
     [Module R M] {n : ℕ} (b : Module.Basis (Fin n) R M) :
     IsWeaklyRegular (_root_.SymmetricAlgebra R M)

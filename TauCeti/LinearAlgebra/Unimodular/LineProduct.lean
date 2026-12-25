@@ -10,42 +10,50 @@ public import Mathlib.RingTheory.LocalRing.Basic
 
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import TauCeti.RingTheory.LocalRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unimodularity and fibre of the projective line-product map
 
-Given scalars `a : ι → A` whose pairwise differences `a i - a j` (`i ≠ j`) are units, a unimodular
-vector `v : ι → A` (its entries generate the unit left ideal), and a unimodular pair `(u₀, u₁)`
-(generating the unit left ideal), consider the vector with coordinates `u₀ * ∑ i, v i` and
-`(u₁ - a i * u₀) * v i` for `i : ι`. Over a `ℚ`-algebra with `ι = Fin (d + 1)` and `a i = i`,
-this defines the morphism `ℙ^d × ℙ¹ → ℙ^{d + 1}` used in projective space dimension induction.
+Given scalars $`a : \iota \to A` whose pairwise differences $`a(i) - a(j)` ($`i \ne j`) are units, a
+unimodular vector $`v : \iota \to A` (its entries generate the unit left ideal), and a unimodular
+pair $`(u_0, u_1)` (generating the unit left ideal), consider the vector with coordinates
+$`u_0 \cdot \sum_i v(i)` and $`(u_1 - a(i) \cdot u_0) \cdot v(i)` for $`i : \iota`. Over a
+$`\mathbb{Q}`-algebra with {forward_lean}`ι = Fin (d + 1)` and $`a(i) = i`, this defines the
+morphism $`\mathbb{P}^d \times \mathbb{P}^1 \to \mathbb{P}^{d + 1}` used in projective space
+dimension induction.
 
 We prove that:
-* over a possibly noncommutative local ring, if `(u₁ - a i * u₀) * v i = 0` for all `i`, then for
-  some `j`, `v j` and `u₀` are units, `a j * u₀ = u₁`, and `v i = 0` for `i ≠ j`;
-* over any commutative ring with finite `ι`, the entries `u₀ * ∑ i, v i` and
-  `(u₁ - a i * u₀) * v i` generate the unit ideal, and in particular `u₀ * ∑ i, v i` is a unit
-  whenever `(u₁ - a i * u₀) * v i = 0` for all `i`.
+* over a possibly noncommutative local ring, if $`(u_1 - a(i) \cdot u_0) \cdot v(i) = 0` for all
+  $`i`, then for some $`j`, $`v(j)` and $`u_0` are units, $`a(j) \cdot u_0 = u_1`, and $`v(i) = 0`
+  for $`i \ne j`;
+* over any commutative ring with finite $`\iota`, the entries $`u_0 \cdot \sum_i v(i)` and
+  $`(u_1 - a(i) \cdot u_0) \cdot v(i)` generate the unit ideal, and in particular
+  $`u_0 \cdot \sum_i v(i)` is a unit whenever $`(u_1 - a(i) \cdot u_0) \cdot v(i) = 0` for all $`i`.
 
 ## Main results
 
-* `TauCeti.LineProduct.exists_isUnit_of_mul_eq_zero_of_span_eq_top`: over a local ring, vanishing
-  of all `(u₁ - a i * u₀) * v i` forces `v` to be supported at a single unit coordinate `j` and
-  `a j * u₀ = u₁` with `u₀` a unit.
-* `TauCeti.LineProduct.span_insert_mul_sum_eq_top`: over a commutative ring with finite `ι`, the
-  line-product coordinates generate the unit ideal.
-* `TauCeti.LineProduct.isUnit_mul_sum_of_mul_eq_zero_of_span_eq_top`: over a commutative ring with
-  finite `ι`, vanishing of all `(u₁ - a i * u₀) * v i` forces `u₀ * ∑ i, v i` to be a unit.
+* {forward}`TauCeti.LineProduct.exists_isUnit_of_mul_eq_zero_of_span_eq_top`: over a local ring,
+  vanishing of all $`(u_1 - a(i) \cdot u_0) \cdot v(i)` forces $`v` to be supported at a single unit
+  coordinate $`j` and $`a(j) \cdot u_0 = u_1` with $`u_0` a unit.
+* {forward}`TauCeti.LineProduct.span_insert_mul_sum_eq_top`: over a commutative ring with finite
+  $`\iota`, the line-product coordinates generate the unit ideal.
+* {forward}`TauCeti.LineProduct.isUnit_mul_sum_of_mul_eq_zero_of_span_eq_top`: over a commutative
+  ring with finite $`\iota`, vanishing of all $`(u_1 - a(i) \cdot u_0) \cdot v(i)` forces
+  $`u_0 \cdot \sum_i v(i)` to be a unit.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`e4a38e1fd292c45690e455458c58cca52d646a87`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/Cohomology/PointClass/ProjectiveSpace.lean`
-(`New.Variety.projSpace.exists_isUnit_coord_of_mul_eq_zero`,
-`New.Variety.projSpace.isUnit_mul_sum_of_mul_eq_zero`,
-`New.Variety.projSpace.span_range_cons_mul_eq_top`), generalized from `Fin (d + 1)` over a
-`ℚ`-algebra to an arbitrary family of scalars with pairwise unit differences.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+e4a38e1fd292c45690e455458c58cca52d646a87, Apache 2.0, Copyright 2026 Anthropic, PBC), file
+[src/Lib/Cohomology/PointClass/ProjectiveSpace.lean](https://github.com/lsernau/grh-lean/blob/e4a38e1fd292c45690e455458c58cca52d646a87/src/Lib/Cohomology/PointClass/ProjectiveSpace.lean)
+({name (scope := "TauCeti.Algebra.Category.CommAlgCat.ProjectiveSpace")}`New.Variety.projSpace.exists_isUnit_coord_of_mul_eq_zero`,
+{name (scope := "TauCeti.Algebra.Category.CommAlgCat.ProjectiveSpace")}`New.Variety.projSpace.isUnit_mul_sum_of_mul_eq_zero`,
+{name (scope := "TauCeti.Algebra.Category.CommAlgCat.ProjectiveSpace")}`New.Variety.projSpace.span_range_cons_mul_eq_top`),
+generalized from {forward_lean}`Fin (d + 1)` over a $`\mathbb{Q}`-algebra to an arbitrary family of
+scalars with pairwise unit differences.
 -/
 
 public section
@@ -54,10 +62,10 @@ namespace TauCeti.LineProduct
 
 open Ideal
 
-/-- Over a possibly noncommutative local ring `A`, let `a : ι → A` have pairwise unit differences,
-and let `v : ι → A` and `{u₀, u₁}` each generate the unit left ideal. If `(u₁ - a i * u₀) * v i = 0`
-for every `i`, then for some `j`, `v j` and `u₀` are units, `a j * u₀ = u₁`, and `v i = 0` for
-`i ≠ j`. -/
+/-- Over a possibly noncommutative local ring {lean}`A`, let $`a : \iota \to A` have pairwise unit
+differences, and let $`v : \iota \to A` and {lean}`({u₀, u₁} : Set A)` each generate the unit left
+ideal. If $`(u_1 - a(i) \cdot u_0) \cdot v(i) = 0` for every $`i`, then for some $`j`, $`v(j)` and
+{lean}`u₀` are units, $`a(j) \cdot u_0 = u_1`, and $`v(i) = 0` for $`i \ne j`. -/
 theorem exists_isUnit_of_mul_eq_zero_of_span_eq_top {A ι : Type*} [Ring A] [IsLocalRing A]
     {a v : ι → A} {u₀ u₁ : A} (ha : Pairwise fun i j ↦ IsUnit (a i - a j))
     (hv : span (Set.range v) = ⊤) (hu : span {u₀, u₁} = ⊤)
@@ -86,9 +94,10 @@ theorem exists_isUnit_of_mul_eq_zero_of_span_eq_top {A ι : Type*} [Ring A] [IsL
     _ = (u₁ - a i * u₀) * v i := by rw [hu1]
     _ = 0 := h i
 
-/-- Over a commutative ring `A` with finite `ι`, let `a : ι → A` have pairwise unit differences,
-and let `v : ι → A` and `{u₀, u₁}` each generate the unit ideal. Then the line-product entries
-`u₀ * ∑ i, v i` and `(u₁ - a i * u₀) * v i` (`i : ι`) generate the unit ideal. -/
+/-- Over a commutative ring {lean}`A` with finite {lean}`ι`, let $`a : \iota \to A` have pairwise
+unit differences, and let $`v : \iota \to A` and {lean}`({u₀, u₁} : Set A)` each generate the unit
+ideal. Then the line-product entries {lean}`u₀ * ∑ i, v i` and $`(u_1 - a(i) \cdot u_0) \cdot v(i)`
+($`i : \iota`) generate the unit ideal. -/
 theorem span_insert_mul_sum_eq_top {A ι : Type*} [CommRing A] [Fintype ι]
     {a v : ι → A} {u₀ u₁ : A} (ha : Pairwise fun i j ↦ IsUnit (a i - a j))
     (hv : span (Set.range v) = ⊤) (hu : span {u₀, u₁} = ⊤) :
@@ -115,9 +124,10 @@ theorem span_insert_mul_sum_eq_top {A ι : Type*} [CommRing A] [Fintype ι]
   rw [map_mul, map_sum, Fintype.sum_eq_single j hzero] at hsum
   exact (hu0.mul hj).ne_zero hsum
 
-/-- Over a commutative ring `A` with finite `ι`, let `a : ι → A` have pairwise unit differences,
-and let `v : ι → A` and `{u₀, u₁}` each generate the unit ideal. If `(u₁ - a i * u₀) * v i = 0`
-for every `i`, then `u₀ * ∑ i, v i` is a unit. -/
+/-- Over a commutative ring {lean}`A` with finite {lean}`ι`, let $`a : \iota \to A` have pairwise
+unit differences, and let $`v : \iota \to A` and {lean}`({u₀, u₁} : Set A)` each generate the unit
+ideal. If $`(u_1 - a(i) \cdot u_0) \cdot v(i) = 0` for every $`i`, then {lean}`u₀ * ∑ i, v i` is a
+unit. -/
 theorem isUnit_mul_sum_of_mul_eq_zero_of_span_eq_top {A ι : Type*} [CommRing A] [Fintype ι]
     {a v : ι → A} {u₀ u₁ : A} (ha : Pairwise fun i j ↦ IsUnit (a i - a j))
     (hv : span (Set.range v) = ⊤) (hu : span {u₀, u₁} = ⊤)

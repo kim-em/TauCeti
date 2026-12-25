@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.TensorProduct.Factors
 
+set_option doc.verso true
+
 /-!
 # Quadratic presentation of the tensor-length product
 

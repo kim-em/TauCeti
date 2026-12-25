@@ -6,50 +6,60 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.SymplecticGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The block embedding of a symplectic group in the next one
 
-The standard symplectic space `R^{2(n+1)}`, with coordinates indexed by `Fin (n + 1) ⊕ Fin (n + 1)`
-and form `Matrix.J`, is the orthogonal direct sum of the standard symplectic space `R^{2n}` on
-the coordinates `(inl i, inr i)` with `i < n` and the hyperbolic plane spanned by the last pair of
-coordinates `(inl (last n), inr (last n))`.  A symplectic matrix of size `2n` therefore becomes one
-of size `2(n+1)` by acting on the first summand and fixing the plane pointwise.  This file builds
-that **block inclusion** `TauCeti.symplecticBlockSucc : Sp(2n, R) →* Sp(2(n+1), R)`, the step of the
-chain `Sp(2, R) ⊂ Sp(4, R) ⊂ ⋯` along which representations of the symplectic groups are
-restricted; it is the symplectic counterpart of `TauCeti.orthogonalBlockSucc`.
+The standard symplectic space $`R^{2(n+1)}`, with coordinates indexed by
+{forward_lean}`Fin (n + 1) ⊕ Fin (n + 1)` and form {name}`Matrix.J`, is the orthogonal direct sum of
+the standard symplectic space $`R^{2n}` on the coordinates
+$`(\operatorname{inl}(i), \operatorname{inr}(i))` with $`i < n` and the hyperbolic plane spanned by
+the last pair of coordinates
+$`(\operatorname{inl}(\operatorname{last}(n)), \operatorname{inr}(\operatorname{last}(n)))`. A
+symplectic matrix of size $`2n` therefore becomes one of size $`2(n+1)` by acting on the first
+summand and fixing the plane pointwise. This file builds that *block inclusion*
+{forward}`TauCeti.symplecticBlockSucc`, a group homomorphism from $`\operatorname{Sp}(2n, R)` to
+$`\operatorname{Sp}(2(n+1), R)`, the step of the chain
+$`\operatorname{Sp}(2, R) \subset \operatorname{Sp}(4, R) \subset \cdots` along which
+representations of the symplectic groups are restricted; it is the symplectic counterpart of
+{name (scope := "TauCeti.LinearAlgebra.Matrix.OrthogonalGroup.BlockSucc")}`TauCeti.orthogonalBlockSucc`.
 
-The splitting of the coordinates is the equivalence `TauCeti.finSuccSumFinSuccEquiv` of
-`Fin (n + 1) ⊕ Fin (n + 1)` with `(Fin n ⊕ Fin n) ⊕ (Fin 1 ⊕ Fin 1)`.  Read through it,
-`Matrix.J` is the block-diagonal matrix with blocks the `Matrix.J` of the two summands
-(`TauCeti.fromBlocks_J_submatrix_finSuccSumFinSuccEquiv`), and the extension `Matrix.sumBlockSucc M`
-of a matrix `M` is the block-diagonal matrix with blocks `M` and `1`.
+The splitting of the coordinates is the equivalence {forward}`TauCeti.finSuccSumFinSuccEquiv` of
+{forward_lean}`Fin (n + 1) ⊕ Fin (n + 1)` with {forward_lean}`(Fin n ⊕ Fin n) ⊕ (Fin 1 ⊕ Fin 1)`.
+Read through it, {name}`Matrix.J` is the block-diagonal matrix with blocks the {name}`Matrix.J` of
+the two summands ({forward}`TauCeti.fromBlocks_J_submatrix_finSuccSumFinSuccEquiv`), and the
+extension {forward}`Matrix.sumBlockSucc` applied to $`M` of a matrix $`M` is the block-diagonal
+matrix with blocks $`M` and $`1`.
 
 The image of the inclusion is exactly the pointwise stabilizer of the last hyperbolic plane
-(`TauCeti.exists_symplecticBlockSucc_eq_iff_mulVec_single`).  As for the orthogonal group, the form
-does real work here: fixing the two last basis vectors says only that the two last *columns* of the
-matrix are those basis vectors, and it takes `Aᵀ * J * A = J` to read off that the two last *rows*
-are too.
+({forward}`TauCeti.exists_symplecticBlockSucc_eq_iff_mulVec_single`). As for the orthogonal group,
+the form does real work here: fixing the two last basis vectors says only that the two last
+_columns_ of the matrix are those basis vectors, and it takes $`A^T \cdot J \cdot A = J` to read off
+that the two last _rows_ are too.
 
 ## Main definitions
 
-* `TauCeti.finSuccSumFinSuccEquiv`: the splitting of the coordinates of `R^{2(n+1)}` into those of
-  `R^{2n}` and those of the last hyperbolic plane.
-* `Matrix.sumBlockSucc`: the extension of a matrix indexed by `Fin n ⊕ Fin n` by the identity on
-  the last hyperbolic plane.
-* `TauCeti.symplecticBlockSucc`: the induced group homomorphism
-  `Matrix.symplecticGroup (Fin n) R →* Matrix.symplecticGroup (Fin (n + 1)) R`.
+* {forward}`TauCeti.finSuccSumFinSuccEquiv`: the splitting of the coordinates of $`R^{2(n+1)}` into
+  those of $`R^{2n}` and those of the last hyperbolic plane.
+* {forward}`Matrix.sumBlockSucc`: the extension of a matrix indexed by {forward_lean}`Fin n ⊕ Fin n`
+  by the identity on the last hyperbolic plane.
+* {forward}`TauCeti.symplecticBlockSucc`: the induced group homomorphism from
+  {name}`Matrix.symplecticGroup` for $`\operatorname{Fin}(n)` and $`R` to
+  {name}`Matrix.symplecticGroup` for $`\operatorname{Fin}(n + 1)` and $`R`.
 
 ## Main results
 
-* `TauCeti.fromBlocks_J_submatrix_finSuccSumFinSuccEquiv`: the standard symplectic form of
-  `R^{2(n+1)}` is the orthogonal sum of those of `R^{2n}` and of the last hyperbolic plane.
-* `Matrix.sumBlockSucc_mem_symplecticGroup_iff`: the extension of a matrix is symplectic exactly
-  when the matrix is.
-* `TauCeti.symplecticBlockSucc_injective`: the block inclusion is injective.
-* `TauCeti.exists_symplecticBlockSucc_eq_iff_mulVec_single`: a symplectic matrix of size
-  `2(n+1)` is an extension exactly when it fixes the two last basis vectors.
-* `Matrix.trace_sumBlockSucc`: extending a matrix adds `2` to its trace.
+* {forward}`TauCeti.fromBlocks_J_submatrix_finSuccSumFinSuccEquiv`: the standard symplectic form of
+  $`R^{2(n+1)}` is the orthogonal sum of those of $`R^{2n}` and of the last hyperbolic plane.
+* {forward}`Matrix.sumBlockSucc_mem_symplecticGroup_iff`: the extension of a matrix is symplectic
+  exactly when the matrix is.
+* {forward}`TauCeti.symplecticBlockSucc_injective`: the block inclusion is injective.
+* {forward}`TauCeti.exists_symplecticBlockSucc_eq_iff_mulVec_single`: a symplectic matrix of size
+  $`2(n+1)` is an extension exactly when it fixes the two last basis vectors.
+* {forward}`Matrix.trace_sumBlockSucc`: extending a matrix adds $`2` to its trace.
 -/
 
 public section
@@ -64,9 +74,10 @@ variable (n : ℕ)
 
 /-! ### Splitting the coordinates -/
 
-/-- **The splitting of the coordinates of `R^{2(n+1)}`**: an index `inl i` or `inr i` with
-`i < n` is an index of `R^{2n}`, and the two indices `inl (last n)` and `inr (last n)` are those of
-the last hyperbolic plane, indexed by `Fin 1 ⊕ Fin 1`. -/
+/-- *The splitting of the coordinates of $`R^{2(n+1)}`*: an index $`\operatorname{inl}(i)` or
+$`\operatorname{inr}(i)` with $`i < n` is an index of $`R^{2n}`, and the two indices
+$`\operatorname{inl}(\operatorname{last}(n))` and $`\operatorname{inr}(\operatorname{last}(n))` are
+those of the last hyperbolic plane, indexed by {lean}`Fin 1 ⊕ Fin 1`. -/
 def finSuccSumFinSuccEquiv : Fin (n + 1) ⊕ Fin (n + 1) ≃ (Fin n ⊕ Fin n) ⊕ (Fin 1 ⊕ Fin 1) :=
   (Equiv.sumCongr finSumFinEquiv.symm finSumFinEquiv.symm).trans
     (Equiv.sumSumSumComm (Fin n) (Fin 1) (Fin n) (Fin 1))
@@ -113,9 +124,10 @@ theorem finSuccSumFinSuccEquiv_symm_inr_inr (i : Fin 1) :
 
 variable (R : Type u) [CommRing R]
 
-/-- **The standard symplectic form splits along the last hyperbolic plane**: read through
-`TauCeti.finSuccSumFinSuccEquiv`, the matrix `Matrix.J` of `R^{2(n+1)}` is block diagonal, with the
-`Matrix.J` of `R^{2n}` and the `Matrix.J` of the plane as its blocks. -/
+/-- *The standard symplectic form splits along the last hyperbolic plane*: read through
+{name}`TauCeti.finSuccSumFinSuccEquiv`, the matrix {name}`Matrix.J` of $`R^{2(n+1)}` is block
+diagonal, with the {name}`Matrix.J` of $`R^{2n}` and the {name}`Matrix.J` of the plane as its
+blocks. -/
 theorem fromBlocks_J_submatrix_finSuccSumFinSuccEquiv :
     (fromBlocks (J (Fin n) R) 0 0 (J (Fin 1) R)).submatrix (finSuccSumFinSuccEquiv n)
         (finSuccSumFinSuccEquiv n) = J (Fin (n + 1)) R := by
@@ -133,9 +145,10 @@ open TauCeti
 
 variable {n : ℕ} {R : Type u} [Semiring R]
 
-/-- **The extension of a matrix on `R^{2n}` to `R^{2(n+1)}`** that acts by `M` on the coordinates
-`inl i` and `inr i` with `i < n` and by the identity on the two last coordinates: read through
-`TauCeti.finSuccSumFinSuccEquiv`, it is the block-diagonal matrix with blocks `M` and `1`. -/
+/-- *The extension of a matrix on $`R^{2n}` to $`R^{2(n+1)}`* that acts by {lean}`M` on the
+coordinates $`\operatorname{inl}(i)` and $`\operatorname{inr}(i)` with $`i < n` and by the identity
+on the two last coordinates: read through {name}`TauCeti.finSuccSumFinSuccEquiv`, it is the
+block-diagonal matrix with blocks {lean}`M` and $`1`. -/
 def sumBlockSucc (M : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) R) :
     Matrix (Fin (n + 1) ⊕ Fin (n + 1)) (Fin (n + 1) ⊕ Fin (n + 1)) R :=
   (fromBlocks M 0 0 1).submatrix (finSuccSumFinSuccEquiv n) (finSuccSumFinSuccEquiv n)
@@ -145,8 +158,8 @@ theorem sumBlockSucc_def (M : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) R) :
       (fromBlocks M 0 0 1).submatrix (finSuccSumFinSuccEquiv n) (finSuccSumFinSuccEquiv n) :=
   (rfl)
 
-/-- Read through `TauCeti.finSuccSumFinSuccEquiv`, the extension is the block-diagonal matrix with
-blocks `M` and `1`. -/
+/-- Read through {name}`TauCeti.finSuccSumFinSuccEquiv`, the extension is the block-diagonal matrix
+with blocks {lean}`M` and $`1`. -/
 @[simp]
 theorem sumBlockSucc_submatrix_symm (M : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) R) :
     (sumBlockSucc M).submatrix (finSuccSumFinSuccEquiv n).symm (finSuccSumFinSuccEquiv n).symm =
@@ -173,7 +186,7 @@ theorem sumBlockSucc_injective :
     (fun X => X.submatrix (finSuccSumFinSuccEquiv n).symm (finSuccSumFinSuccEquiv n).symm) h
   simpa [fromBlocks_inj] using this
 
-/-- On the coordinates of `R^{2n}` the extension acts by `M`. -/
+/-- On the coordinates of $`R^{2n}` the extension acts by {lean}`M`. -/
 @[simp]
 theorem sumBlockSucc_mulVec_symm_inl (M : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) R)
     (v : Fin (n + 1) ⊕ Fin (n + 1) → R) (x : Fin n ⊕ Fin n) :
@@ -189,7 +202,7 @@ theorem sumBlockSucc_mulVec_symm_inr (M : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fi
       v ((finSuccSumFinSuccEquiv n).symm (Sum.inr x)) := by
   simp [sumBlockSucc_def, submatrix_mulVec_equiv, fromBlocks_mulVec, Function.comp_def]
 
-/-- Extending a matrix adds the trace `2` of the identity on the last hyperbolic plane. -/
+/-- Extending a matrix adds the trace $`2` of the identity on the last hyperbolic plane. -/
 theorem trace_sumBlockSucc (M : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) R) :
     (sumBlockSucc M).trace = M.trace + 2 := by
   simp only [sumBlockSucc_def, trace, diag_apply, submatrix_apply]
@@ -202,8 +215,8 @@ namespace TauCeti
 
 variable (n : ℕ) (R : Type u) [CommRing R]
 
-/-- **A matrix read through the splitting is symplectic** exactly when, in the split coordinates,
-it preserves the block-diagonal form `fromBlocks J 0 0 J`. -/
+/-- *A matrix read through the splitting is symplectic* exactly when, in the split coordinates,
+it preserves the block-diagonal form $`\operatorname{fromBlocks}(J, 0, 0, J)`. -/
 theorem submatrix_finSuccSumFinSuccEquiv_mem_symplecticGroup_iff
     (X : Matrix ((Fin n ⊕ Fin n) ⊕ (Fin 1 ⊕ Fin 1)) ((Fin n ⊕ Fin n) ⊕ (Fin 1 ⊕ Fin 1)) R) :
     X.submatrix (finSuccSumFinSuccEquiv n) (finSuccSumFinSuccEquiv n) ∈
@@ -224,7 +237,7 @@ open TauCeti
 
 variable {n : ℕ} {R : Type u} [CommRing R]
 
-/-- **The extension of a matrix is symplectic exactly when the matrix is.** -/
+/-- *The extension of a matrix is symplectic exactly when the matrix is.* -/
 @[simp]
 theorem sumBlockSucc_mem_symplecticGroup_iff {M : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) R} :
     sumBlockSucc M ∈ symplecticGroup (Fin (n + 1)) R ↔ M ∈ symplecticGroup (Fin n) R := by
@@ -240,10 +253,13 @@ namespace TauCeti
 
 variable (n : ℕ) (R : Type u) [CommRing R]
 
-/-- **The symplectic block inclusion** `Sp(2n, R) →* Sp(2(n+1), R)`: a symplectic matrix acts on
-the coordinates of `R^{2n}` and the last hyperbolic plane is fixed pointwise.  This is the step of
-the chain `Sp(2, R) ⊂ Sp(4, R) ⊂ ⋯` along which representations of the symplectic groups are
-restricted, the symplectic counterpart of `TauCeti.orthogonalBlockSucc`. -/
+/-- *The symplectic block inclusion* from $`\operatorname{Sp}(2n, R)` to
+$`\operatorname{Sp}(2(n+1), R)`, a group homomorphism: a symplectic matrix acts on the coordinates
+of $`R^{2n}` and the last hyperbolic plane is fixed pointwise. This is the step of the chain
+$`\operatorname{Sp}(2, R) \subset \operatorname{Sp}(4, R) \subset \cdots` along which
+representations of the symplectic groups are restricted, the symplectic counterpart of
+{name (scope := "TauCeti.LinearAlgebra.Matrix.OrthogonalGroup.BlockSucc")}`TauCeti.orthogonalBlockSucc`.
+-/
 def symplecticBlockSucc :
     symplecticGroup (Fin n) R →* symplecticGroup (Fin (n + 1)) R where
   toFun g := ⟨sumBlockSucc (g : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) R),
@@ -258,13 +274,14 @@ theorem coe_symplecticBlockSucc (g : symplecticGroup (Fin n) R) :
       sumBlockSucc (g : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) R) :=
   (rfl)
 
-/-- The symplectic block inclusion is injective, so the chain `Sp(2, R) ⊂ Sp(4, R) ⊂ ⋯` is a chain
-of subgroups. -/
+/-- The symplectic block inclusion is injective, so the chain
+$`\operatorname{Sp}(2, R) \subset \operatorname{Sp}(4, R) \subset \cdots` is a chain of subgroups.
+-/
 theorem symplecticBlockSucc_injective : Function.Injective (symplecticBlockSucc n R) :=
   fun _ _ hgh => Subtype.ext (sumBlockSucc_injective (congrArg Subtype.val hgh))
 
-/-- **The image of the symplectic block inclusion is the pointwise stabilizer of the last
-hyperbolic plane**: a symplectic matrix of size `2(n+1)` lies in the image exactly when it fixes
+/-- *The image of the symplectic block inclusion is the pointwise stabilizer of the last
+hyperbolic plane*: a symplectic matrix of size $`2(n+1)` lies in the image exactly when it fixes
 the two last standard basis vectors. -/
 theorem exists_symplecticBlockSucc_eq_iff_mulVec_single (g : symplecticGroup (Fin (n + 1)) R) :
     (∃ h : symplecticGroup (Fin n) R, symplecticBlockSucc n R h = g) ↔

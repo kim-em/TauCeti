@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.Projection
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 public import TauCeti.LinearAlgebra.TensorProduct.Submodule
 import TauCeti.LinearAlgebra.TensorProduct.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ranges after extension of scalars
@@ -19,43 +22,44 @@ If the coefficient algebra is faithfully flat, membership of a vector in the ran
 can be checked after extension of scalars.  This is the linear-algebraic descent step used when an
 equation acquires a solution after passing to a larger field.
 
-Membership in a submodule is the case of a cyclic submodule in `Submodule.baseChange_le_iff` from
-`Mathlib/RingTheory/Flat/FaithfullyFlat/Basic.lean`: faithfully flat extension of scalars reflects
-inclusions of submodules.  The statement for ranges follows because extension of scalars commutes
-with ranges, `LinearMap.range_baseChange`.
+Membership in a submodule is the case of a cyclic submodule in {name}`Submodule.baseChange_le_iff`
+from {module}`Mathlib.RingTheory.Flat.FaithfullyFlat.Basic`: faithfully flat extension of scalars
+reflects inclusions of submodules. The statement for ranges follows because extension of scalars
+commutes with ranges, {name}`LinearMap.range_baseChange`.
 
-Without any flatness, extension of scalars still behaves well on a submodule `p` with a
-complement: the projection onto `p` along the complement is a left inverse of the inclusion, so the
-inclusion stays injective after extension of scalars and `p.baseChange A` is a copy of `A ⊗[R] p`.
-When `p` is free its rank is therefore unchanged by every extension of scalars to a nontrivial
-commutative coefficient algebra. For a submodule without a complement this fails: the submodule
-`2ℤ` of `ℤ` is free of rank one, while its extension to `ZMod 2` is zero.
+Without any flatness, extension of scalars still behaves well on a submodule $`p` with a complement:
+the projection onto $`p` along the complement is a left inverse of the inclusion, so the inclusion
+stays injective after extension of scalars and {name}`Submodule.baseChange` of $`p` to $`A` is a
+copy of $`A \otimes_{R} p`. When $`p` is free its rank is therefore unchanged by every extension of
+scalars to a nontrivial commutative coefficient algebra. For a submodule without a complement this
+fails: the submodule $`2\mathbb{Z}` of $`\mathbb{Z}` is free of rank one, while its extension to
+{lean}`ZMod 2` is zero.
 
-Applied to the range of a linear map `f`, this says that when the range of `f` is a free direct
-summand of the target, `f.baseChange A` has the same rank as `f`. If moreover the source of `f` is
-finite free, then `f.baseChange A` is injective exactly when `f` is: in the converse direction the
-ranks show that the surjection of `f` onto its range is a surjection between finite free modules
-of the same rank, hence bijective.
+Applied to the range of a linear map $`f`, this says that when the range of $`f` is a free direct
+summand of the target, {name}`LinearMap.baseChange` of $`f` to $`A` has the same rank as $`f`. If
+moreover the source of $`f` is finite free, then {name}`LinearMap.baseChange` of $`f` to $`A` is
+injective exactly when $`f` is: in the converse direction the ranks show that the surjection of $`f`
+onto its range is a surjection between finite free modules of the same rank, hence bijective.
 
 ## Main results
 
-* `Submodule.one_tmul_mem_baseChange_iff`: a vector belongs to a submodule exactly when its
+* {forward}`Submodule.one_tmul_mem_baseChange_iff`: a vector belongs to a submodule exactly when its
   canonical image belongs to the extended submodule, for a faithfully flat coefficient algebra.
-* `LinearMap.one_tmul_mem_range_baseChange_iff`: a vector belongs to a range exactly when its
-  canonical image belongs to the extended range, for a faithfully flat coefficient algebra.
-* `Submodule.baseChange_subtype_injective_of_isComplemented`: the inclusion of a complemented
-  submodule stays injective after extension of scalars.
-* `LinearMap.lTensor_injective_of_isComplemented`,
-  `LinearMap.baseChange_injective_of_isComplemented`: so does every injective linear map with
-  complemented range, after tensoring with any module.
-* `Submodule.rank_baseChange_of_isComplemented`, `Submodule.finrank_baseChange_of_isComplemented`:
-  extension of scalars to a nontrivial commutative coefficient algebra preserves the rank of a free
-  complemented submodule.
-* `LinearMap.finrank_range_baseChange_of_isComplemented`: the same for the rank of a linear map
-  whose range is a free direct summand.
-* `LinearMap.baseChange_injective_iff_of_isComplemented`: a linear map from a finite free module
-  whose range is a free direct summand is injective after extension of scalars to a nontrivial
-  commutative coefficient algebra if and only if it is injective.
+* {forward}`LinearMap.one_tmul_mem_range_baseChange_iff`: a vector belongs to a range exactly when
+  its canonical image belongs to the extended range, for a faithfully flat coefficient algebra.
+* {forward}`Submodule.baseChange_subtype_injective_of_isComplemented`: the inclusion of a
+  complemented submodule stays injective after extension of scalars.
+* {forward}`LinearMap.lTensor_injective_of_isComplemented`,
+  {forward}`LinearMap.baseChange_injective_of_isComplemented`: so does every injective linear map
+  with complemented range, after tensoring with any module.
+* {forward}`Submodule.rank_baseChange_of_isComplemented`,
+  {forward}`Submodule.finrank_baseChange_of_isComplemented`: extension of scalars to a nontrivial
+  commutative coefficient algebra preserves the rank of a free complemented submodule.
+* {forward}`LinearMap.finrank_range_baseChange_of_isComplemented`: the same for the rank of a linear
+  map whose range is a free direct summand.
+* {forward}`LinearMap.baseChange_injective_iff_of_isComplemented`: a linear map from a finite free
+  module whose range is a free direct summand is injective after extension of scalars to a
+  nontrivial commutative coefficient algebra if and only if it is injective.
 -/
 
 public section
@@ -94,9 +98,10 @@ theorem baseChange_subtype_injective_of_isComplemented [Semiring A] [Algebra R A
   obtain ⟨q, hpq⟩ := hp
   exact (LinearMap.baseChange_leftInverse (projectionOnto_comp_subtype hpq)).injective
 
-/-- **Extension of scalars preserves the rank of a free complemented submodule**: the extension
-`p.baseChange A ⊆ A ⊗[R] M` of a complemented submodule `p` that is free over `R` has the same rank
-over any nontrivial commutative coefficient algebra `A` as `p` has over `R`. -/
+/-- *Extension of scalars preserves the rank of a free complemented submodule*: the extension
+{lean}`(p.baseChange A : Submodule A (A ⊗[R] M))` of a complemented submodule {lean}`p` that is free
+over {lean}`R` has the same rank over any nontrivial commutative coefficient algebra {lean}`A` as
+{lean}`p` has over {lean}`R`. -/
 theorem rank_baseChange_of_isComplemented [CommSemiring A] [Nontrivial A] [Algebra R A]
     (p : Submodule R M) [Module.Free R p] (hp : IsComplemented p) :
     Module.rank A (p.baseChange A) = Cardinal.lift.{v} (Module.rank R p) := by
@@ -157,18 +162,18 @@ theorem baseChange_injective_of_isComplemented [Semiring A] [Algebra R A] (f : M
   rw [baseChange_eq_lTensor]
   exact f.lTensor_injective_of_isComplemented hf hc
 
-/-- **The rank of a map with free split range is invariant under extension of scalars.** If the
-range of a linear map `f` is a free direct summand of its target, then `f.baseChange A` has the
-same rank as `f` over every nontrivial commutative `R`-algebra `A`. -/
+/-- *The rank of a map with free split range is invariant under extension of scalars.* If the range
+of a linear map {lean}`f` is a free direct summand of its target, then {lean}`f.baseChange A` has
+the same rank as {lean}`f` over every nontrivial commutative {lean}`R`-algebra {lean}`A`. -/
 theorem finrank_range_baseChange_of_isComplemented (f : M →ₗ[R] N) [Module.Free R (range f)]
     (hf : IsComplemented (range f)) (A : Type*) [CommSemiring A] [Nontrivial A] [Algebra R A] :
     Module.finrank A (range (f.baseChange A)) = Module.finrank R (range f) := by
   rw [range_baseChange, (range f).finrank_baseChange_of_isComplemented hf]
 
-/-- **Injectivity of a map with free split range is invariant under extension of scalars.** A
-linear map `f` from a finite free module, whose range is a free direct summand of its target, is
-injective after extension of scalars to a nontrivial commutative `R`-algebra `A` if and only if it
-is injective. -/
+/-- *Injectivity of a map with free split range is invariant under extension of scalars.* A linear
+map {lean}`f` from a finite free module, whose range is a free direct summand of its target, is
+injective after extension of scalars to a nontrivial commutative {lean}`R`-algebra {lean}`A` if and
+only if it is injective. -/
 theorem baseChange_injective_iff_of_isComplemented [Module.Finite R M] [Module.Free R M]
     (f : M →ₗ[R] N) [Module.Free R (range f)] (hf : IsComplemented (range f)) (A : Type*)
     [CommSemiring A] [Nontrivial A] [Algebra R A] :

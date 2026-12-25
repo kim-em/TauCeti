@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.Trace.Basic
 public import TauCeti.Algebra.Module.EvenFunction
 import Mathlib.LinearAlgebra.Dimension.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace of pullback by negation
@@ -17,12 +20,12 @@ space of characteristic different from two, pullback by negation has trace one: 
 functions only the delta function at zero is fixed.
 This nonzero trace fixes the scalar ambiguity of parity in the finite Weil representation.
 
-Since the even projector `TauCeti.evenPart` is the average of the identity and this pullback, its
-trace, which is the dimension of the even functions, is `(|X| + 1) / 2`
-(`TauCeti.two_mul_finrank_range_evenPart`, and
-`TauCeti.finrank_add_one_eq_two_mul_finrank_range_evenPart` on a vector space). The gap of one
-between `|X|` and twice this dimension is what makes the parity-determinant normalization of the
-finite Weil representation unique.
+Since the even projector {name}`TauCeti.evenPart` is the average of the identity and this pullback,
+its trace, which is the dimension of the even functions, is $`(|X| + 1) / 2`
+({forward}`TauCeti.two_mul_finrank_range_evenPart`, and
+{forward}`TauCeti.finrank_add_one_eq_two_mul_finrank_range_evenPart` on a vector space). The gap of
+one between $`|X|` and twice this dimension is what makes the parity-determinant normalization of
+the finite Weil representation unique.
 -/
 
 public section
@@ -50,10 +53,10 @@ end LinearMap
 
 namespace TauCeti
 
-/-- **The dimension of the even functions.** On functions on a finite additive group without
+/-- *The dimension of the even functions.* On functions on a finite additive group without
 nonzero elements of order two, such as a finite vector space of characteristic different from two,
-the even functions have dimension `(|X| + 1) / 2`: twice the rank of the even projector is
-`|X| + 1`. -/
+the even functions have dimension $`(|X| + 1) / 2`: twice the rank of the even projector is
+$`|X| + 1`. -/
 theorem two_mul_finrank_range_evenPart (K : Type*) {X : Type*} [Field K] [CharZero K]
     [Invertible (2 : K)] [AddCommGroup X] [Finite X] (h2 : ∀ x : X, x + x = 0 → x = 0) :
     2 * Module.finrank K (LinearMap.range (evenPart K X K)) = Nat.card X + 1 := by
@@ -67,9 +70,9 @@ theorem two_mul_finrank_range_evenPart (K : Type*) {X : Type*} [Field K] [CharZe
   push_cast
   rw [← hrank, htr, ← mul_assoc, mul_invOf_self, one_mul]
 
-/-- **The dimension of the even functions on a vector space.** On functions on a finite module `X`
-over a ring in which `2` is invertible, such as a finite vector space of characteristic different
-from two, twice the dimension of the even functions is one more than the dimension of all
+/-- *The dimension of the even functions on a vector space.* On functions on a finite module
+{lean}`X` over a ring in which $`2` is invertible, such as a finite vector space of characteristic
+different from two, twice the dimension of the even functions is one more than the dimension of all
 functions. -/
 theorem finrank_add_one_eq_two_mul_finrank_range_evenPart (k : Type*) {X K : Type*} [Semiring k]
     [AddCommGroup X] [Module k X] [Invertible (2 : k)] [Finite X] [Field K] [CharZero K]

@@ -7,33 +7,36 @@ module
 
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Taylor
 public import TauCeti.LinearAlgebra.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Odd squares of coderivations of the coaugmented tensor coalgebra
 
-A `q`-twisted graded coderivation `b` of the coaugmented tensor coalgebra `Tᶜ(M)` is *odd* when it
-anticommutes with the letterwise Koszul twist `τ` of parameter `q`. Its square is then a graded
-coderivation of twist parameter zero, that is an ordinary coderivation: in the co-Leibniz
-expansion of `Δ ∘ b ∘ b` the two mixed terms cancel. So the square is determined by its letter
-component, the constant term on the empty word included, and it vanishes as soon as that letter
-component does.
+A $`q`-twisted graded coderivation $`b` of the coaugmented tensor coalgebra $`T^c(M)` is _odd_ when
+it anticommutes with the letterwise Koszul twist $`\tau` of parameter $`q`. Its square is then a
+graded coderivation of twist parameter zero, that is an ordinary coderivation: in the co-Leibniz
+expansion of $`\Delta \circ b \circ b` the two mixed terms cancel. So the square is determined by
+its letter component, the constant term on the empty word included, and it vanishes as soon as that
+letter component does.
 
 This is the coaugmented counterpart of
-`TauCeti.ReducedTensorWords.IsGradedCoderivation.isCoderivation_comp_self_of_isHomogeneous`. It is
-needed for coderivations which do not annihilate the empty word, such as the bar differential of a
-curved `A∞` algebra, whose value on the empty word is the curvature.
+{name (scope := "TauCeti.LinearAlgebra.TensorCoalgebra.OddSquare")}`TauCeti.ReducedTensorWords.IsGradedCoderivation.isCoderivation_comp_self_of_isHomogeneous`.
+It is needed for coderivations which do not annihilate the empty word, such as the bar differential
+of a curved $`A_\infty` algebra, whose value on the empty word is the curvature.
 
 ## Main results
 
-* `TauCeti.TensorWords.IsGradedCoderivation.comp_self`: the square of an odd graded coderivation
-  is a graded coderivation of twist parameter zero.
-* `TauCeti.TensorWords.IsGradedCoderivation.comp_self_eq_zero_iff`: an odd graded coderivation
-  squares to zero exactly when the letter component of its square vanishes.
+* {forward}`TauCeti.TensorWords.IsGradedCoderivation.comp_self`: the square of an odd graded
+  coderivation is a graded coderivation of twist parameter zero.
+* {forward}`TauCeti.TensorWords.IsGradedCoderivation.comp_self_eq_zero_iff`: an odd graded
+  coderivation squares to zero exactly when the letter component of its square vanishes.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.6.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.6.
 -/
 
 public section
@@ -49,9 +52,9 @@ namespace TensorWords
 variable {R : Type uR} {M : Type uM} [CommRing R] [AddCommGroup M] [Module R M]
   {G : InternalGrading R M ℤ} {q : ℤ} {b : TensorWords R M →ₗ[R] TensorWords R M}
 
-/-- **The square of an odd graded coderivation is a coderivation.** If a `q`-twisted graded
-coderivation anticommutes with the letterwise Koszul twist of parameter `q`, its square is a graded
-coderivation of twist parameter zero. -/
+/-- *The square of an odd graded coderivation is a coderivation.* If a {lean}`q`-twisted graded
+coderivation anticommutes with the letterwise Koszul twist of parameter {lean}`q`, its square is a
+graded coderivation of twist parameter zero. -/
 theorem IsGradedCoderivation.comp_self (hb : IsGradedCoderivation G q b)
     (hodd : b ∘ₗ map (G.koszulTwist q) + map (G.koszulTwist q) ∘ₗ b = 0) :
     IsGradedCoderivation G 0 (b ∘ₗ b) := by
@@ -70,8 +73,8 @@ theorem IsGradedCoderivation.comp_self (hb : IsGradedCoderivation G q b)
     ← LinearMap.rTensor_add_lTensor_comp_rTensor_comp_self_of_comp_self_eq_id b _ b hτ hodd]
   rw [← LinearMap.comp_assoc, hP, LinearMap.comp_assoc, hP, LinearMap.comp_assoc]
 
-/-- **An odd graded coderivation squares to zero exactly when the letter component of its square
-vanishes**, on every word, the empty word included. -/
+/-- *An odd graded coderivation squares to zero exactly when the letter component of its square
+vanishes*, on every word, the empty word included. -/
 theorem IsGradedCoderivation.comp_self_eq_zero_iff (hb : IsGradedCoderivation G q b)
     (hodd : b ∘ₗ map (G.koszulTwist q) + map (G.koszulTwist q) ∘ₗ b = 0) :
     b ∘ₗ b = 0 ↔ ∀ w, ReducedTensorWords.letter R M (reducedProjection R M (b (b w))) = 0 := by

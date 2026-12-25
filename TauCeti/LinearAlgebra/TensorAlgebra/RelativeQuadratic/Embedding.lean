@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Basic
 import Mathlib.Algebra.TrivSqZeroExt.Basic
 
+set_option doc.verso true
+
 /-!
 # Embedding the base and generators in a relative quadratic algebra
 

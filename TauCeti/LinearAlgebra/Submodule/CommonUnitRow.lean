@@ -12,30 +12,38 @@ public import Mathlib.Basic.Finite.Defs
 import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Algebra.Module.Submodule.Basic
 import Mathlib.Data.Fintype.EquivFin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rows reading as unit vectors under finitely many ring maps
 
-Let `N` be a submodule of the rows `ι → A` over a ring `A`, let `η e : A →+* B` (`e ∈ E`) be
-finitely many ring maps and `c : κ → ι` a finite family of coordinates. If, for each `e` and each
-`i : κ`, some row of `N` has coordinates `w (c j)` that `η e` reads as the unit vector `i`, then
-for each `i` a single row of `N` does so for all `e` at once
-(`Submodule.exists_mem_forall_map_eq_ite`). The row is built one map at a time: correcting a row
-on a new map `η e` by the rows for `e` leaves its readings under the earlier maps unchanged, since
-the correction is a combination of rows that `η e` reads as unit vectors and the coefficients are
-read by `η e'` through the unit vectors of `η e'`.
+Let $`N` be a submodule of the rows $`\iota \to A` over a ring $`A`, let $`\eta e`, ring
+homomorphisms from $`A` to $`B`, ($`e \in E`) be finitely many ring maps and $`c : \kappa \to \iota`
+a finite family of coordinates. If, for each $`e` and each $`i : \kappa`, some row of $`N` has
+coordinates $`w(c(j))` that $`\eta e` reads as the unit vector $`i`, then for each $`i` a single row
+of $`N` does so for all $`e` at once ({forward}`Submodule.exists_mem_forall_map_eq_ite`). The row is
+built one map at a time: correcting a row on a new map $`\eta e` by the rows for $`e` leaves its
+readings under the earlier maps unchanged, since the correction is a combination of rows that
+$`\eta e` reads as unit vectors and the coefficients are read by $`\eta e'` through the unit vectors
+of $`\eta e'`.
 
 ## Main results
 
-* `Submodule.exists_mem_forall_map_eq_ite`: unit rows for each of finitely many ring maps glue to
-  one unit row for all of them.
+* {forward}`Submodule.exists_mem_forall_map_eq_ite`: unit rows for each of finitely many ring maps
+  glue to one unit row for all of them.
 
 ## Provenance
 
-`Submodule.exists_mem_forall_map_eq_ite` follows `New.Selmer.exists_common_unit_row` in grh-lean
-(https://github.com/lsernau/grh-lean, at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), file `src/New/Congruences/FirstOrder/FittingBlock.lean`,
-stated here for arbitrary ring maps.
+{forward}`Submodule.exists_mem_forall_map_eq_ite` follows the source's common-unit-row lemma in
+grh-lean (https://github.com/lsernau/grh-lean, at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/New/Congruences/FirstOrder/FittingBlock.lean][FittingBlock], stated here for
+arbitrary ring maps.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[FittingBlock]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/FittingBlock.lean
 -/
 
 public section
@@ -46,9 +54,9 @@ namespace Submodule
 
 variable {A B E κ ι : Type*} [Ring A] [Ring B]
 
-/-- If for each of finitely many ring maps `η e` and each `i` some `w ∈ N` has coordinates
-`w (c j)` that `η e` sends to the unit vector `i`, then for each `i` one `w ∈ N` does so for all
-`e` at once. -/
+/-- If for each of finitely many ring maps $`\eta e` and each {lean}`i` some $`w \in N` has
+coordinates $`w(c(j))` that $`\eta e` sends to the unit vector {lean}`i`, then for each {lean}`i`
+one $`w \in N` does so for all $`e` at once. -/
 theorem exists_mem_forall_map_eq_ite [Finite E] [Finite κ] [DecidableEq κ]
     (N : Submodule A (ι → A)) (η : E → A →+* B) (c : κ → ι)
     (h : ∀ e i, ∃ w ∈ N, ∀ j, η e (w (c j)) = if j = i then 1 else 0) (i : κ) :

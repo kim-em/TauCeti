@@ -9,22 +9,25 @@ public import TauCeti.Algebra.WordFiltration.Basic
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Prod
 public import TauCeti.LinearAlgebra.TensorProduct.Filtration.Basic
 import TauCeti.Algebra.WordFiltration.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degrees under products of symmetric algebras
 
 The degree filtration of a symmetric algebra is the word filtration of its generators
-`SymmetricAlgebra.ι`. The algebra equivalence
-`SymmetricAlgebra.prodEquiv : S(M × N) ≃ S(M) ⊗ S(N)` carries degree to total degree, for the
-degree filtrations of the two factors
-(`TauCeti.SymmetricAlgebra.prodEquiv_mem_tensorFiltration_iff`), as the word filtration of the
-generators `x ⊗ 1 + 1 ⊗ y` of a tensor product is the total filtration
-(`TauCeti.Algebra.wordFiltration_tensorGenerators`).
+{name}`SymmetricAlgebra.ι`. The algebra equivalence {name}`SymmetricAlgebra.prodEquiv`
+$`: S(M \times N) \simeq S(M) \otimes S(N)` carries degree to total degree, for the degree
+filtrations of the two factors
+({forward}`TauCeti.SymmetricAlgebra.prodEquiv_mem_tensorFiltration_iff`), as the word filtration of
+the generators $`x \otimes 1 + 1 \otimes y` of a tensor product is the total filtration
+({name}`TauCeti.Algebra.wordFiltration_tensorGenerators`).
 
 ## Main results
 
-* `TauCeti.SymmetricAlgebra.prodEquiv_mem_tensorFiltration_iff`: `S(M × N) ≃ S(M) ⊗ S(N)`
-  identifies degree with total degree.
+* {forward}`TauCeti.SymmetricAlgebra.prodEquiv_mem_tensorFiltration_iff`:
+  $`S(M \times N) \simeq S(M) \otimes S(N)` identifies degree with total degree.
 -/
 
 public section
@@ -39,9 +42,9 @@ section
 
 variable {K : Type*} [CommSemiring K]
 
-/-- **`S(M × N) ≃ S(M) ⊗ S(N)` carries degree to total degree**: `q ∈ S(M × N)` has degree at most
-`n` exactly when its image has total degree at most `n` for the degree filtrations of the
-factors. -/
+/-- *$`S(M \times N) \simeq S(M) \otimes S(N)` carries degree to total degree*:
+$`q \in S(M \times N)` has degree at most {lean}`n` exactly when its image has total degree at most
+{lean}`n` for the degree filtrations of the factors. -/
 theorem prodEquiv_mem_tensorFiltration_iff {M N : Type*} [AddCommMonoid M] [Module K M]
     [AddCommMonoid N] [Module K N] {n : ℕ} {q : _root_.SymmetricAlgebra K (M × N)} :
     _root_.SymmetricAlgebra.prodEquiv K M N q ∈

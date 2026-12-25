@@ -8,29 +8,35 @@ module
 public import Mathlib.RingTheory.Trace.Defs
 
 import TauCeti.LinearAlgebra.Trace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace along a tower of scalars
 
-Let `A` be a commutative `R`-algebra that is free as an `R`-module, and let `M` be a free
-`A`-module. An `A`-linear endomorphism `f` of `M` has a trace over `A`, and, viewed as an
-`R`-linear endomorphism, a trace over `R`. The second is the algebra trace from `A` to `R` of the
-first. This is the module version of the transitivity of the algebra trace
-`Algebra.trace_trace_of_basis`, and the additive counterpart of `LinearMap.det_restrictScalars`.
+Let $`A` be a commutative $`R`-algebra that is free as an $`R`-module, and let $`M` be a free
+$`A`-module. An $`A`-linear endomorphism $`f` of $`M` has a trace over $`A`, and, viewed as an
+$`R`-linear endomorphism, a trace over $`R`. The second is the algebra trace from $`A` to $`R` of
+the first. This is the module version of the transitivity of the algebra trace
+{name}`Algebra.trace_trace_of_basis`, and the additive counterpart of
+{name (scope := "Mathlib.RingTheory.Norm.Transitivity")}`LinearMap.det_restrictScalars`.
 
 ## Main results
 
-* `TauCeti.Algebra.trace_eq_zero_of_not_finite`: the algebra trace vanishes when the extension is
-  not finite as a module.
-* `TauCeti.Algebra.finite_of_trace_ne_zero`: over a finite base ring, an element of nonzero trace
-  forces the algebra to be finite.
-* `TauCeti.Algebra.trace_one_smul`: scalar multiplication by `Tr_{A/R}(1)` on any `R`-module is
-  multiplication by `finrank R A`.
-* `LinearMap.trace_restrictScalars`: `tr_R(f) = Tr_{A/R}(tr_A(f))`.
-* `TauCeti.Algebra.trace_trace_of_free`: `Tr_{A/R}(Tr_{B/A}(b)) = Tr_{B/R}(b)` in any tower of free
-  extensions, without finiteness hypotheses.
-* `TauCeti.Algebra.trace_algebraMap_tower`: `Tr_{B/R}(x) = [B : A] • Tr_{A/R}(x)` for `x : A` in
-  any tower of free extensions, without finiteness hypotheses.
+* {forward}`TauCeti.Algebra.trace_eq_zero_of_not_finite`: the algebra trace vanishes when the
+  extension is not finite as a module.
+* {forward}`TauCeti.Algebra.finite_of_trace_ne_zero`: over a finite base ring, an element of nonzero
+  trace forces the algebra to be finite.
+* {forward}`TauCeti.Algebra.trace_one_smul`: scalar multiplication by $`\operatorname{Tr}_{A/R}(1)`
+  on any $`R`-module is multiplication by $`\operatorname{finrank}(R, A)`.
+* {forward}`LinearMap.trace_restrictScalars`: $`tr_R(f) = \operatorname{Tr}_{A/R}(tr_A(f))`.
+* {forward}`TauCeti.Algebra.trace_trace_of_free`:
+  $`\operatorname{Tr}_{A/R}(\operatorname{Tr}_{B/A}(b)) = \operatorname{Tr}_{B/R}(b)` in any tower
+  of free extensions, without finiteness hypotheses.
+* {forward}`TauCeti.Algebra.trace_algebraMap_tower`:
+  $`\operatorname{Tr}_{B/R}(x) = [B : A] \cdot \operatorname{Tr}_{A/R}(x)` for $`x : A` in any tower
+  of free extensions, without finiteness hypotheses.
 -/
 
 public section
@@ -49,8 +55,9 @@ theorem finite_of_trace_ne_zero {R A : Type*} [CommRing R] [CommRing A] [Algebra
   exact hx (by rw [trace_eq_zero_of_not_finite fun _ ↦ hA (Module.finite_of_finite R),
     LinearMap.zero_apply])
 
-/-- Scalar multiplication by `Tr_{A/R}(1)` on any `R`-module is multiplication by `finrank R A`,
-without nontriviality or finiteness assumptions on `R` or `A`. -/
+/-- Scalar multiplication by $`\operatorname{Tr}_{A/R}(1)` on any {lean}`R`-module is multiplication
+by $`\operatorname{finrank}(R, A)`, without nontriviality or finiteness assumptions on {lean}`R` or
+{lean}`A`. -/
 theorem trace_one_smul {R A M : Type*} [CommRing R] [CommRing A] [Algebra R A] [Module.Free R A]
     [AddCommMonoid M] [Module R M] (m : M) :
     _root_.Algebra.trace R A 1 • m = Module.finrank R A • m := by
@@ -68,8 +75,9 @@ open Module
 variable {R A M : Type*} [CommRing R] [CommRing A] [Algebra R A] [Module.Free R A]
   [AddCommMonoid M] [Module R M] [Module A M] [IsScalarTower R A M] [Module.Free A M]
 
-/-- **The trace along a tower of scalars.** For a free `A`-module `M`, where `A` is a free
-`R`-algebra, the `R`-trace of an `A`-linear endomorphism is the algebra trace of its `A`-trace. -/
+/-- *The trace along a tower of scalars.* For a free {lean}`A`-module {lean}`M`, where {lean}`A` is
+a free {lean}`R`-algebra, the {lean}`R`-trace of an {lean}`A`-linear endomorphism is the algebra
+trace of its {lean}`A`-trace. -/
 theorem trace_restrictScalars (f : M →ₗ[A] M) :
     trace R M (f.restrictScalars R) = Algebra.trace R A (trace A M f) := by
   classical
@@ -96,7 +104,7 @@ end LinearMap
 
 namespace TauCeti.Algebra
 
-/-- **Transitivity of the algebra trace along a tower of free extensions**, without finiteness
+/-- *Transitivity of the algebra trace along a tower of free extensions*, without finiteness
 assumptions: when either step is infinite-rank, both sides vanish. -/
 theorem trace_trace_of_free {R A B : Type*} [CommRing R] [CommRing A] [CommRing B]
     [Algebra R A] [Module.Free R A] [Algebra A B] [Module.Free A B] [Algebra R B]
@@ -107,9 +115,10 @@ theorem trace_trace_of_free {R A B : Type*} [CommRing R] [CommRing A] [CommRing 
   rw [_root_.Algebra.trace_apply (R := R) (S := B), ← hlmul, LinearMap.trace_restrictScalars,
     _root_.Algebra.trace_apply (R := A) (S := B)]
 
-/-- **The trace of a scalar from the middle of a tower.** For `x` in `A`, where `A` is free over
-`R` and `B` is free over `A`, the trace from `B` to `R` of the image of `x` is `finrank A B` times
-the trace from `A` to `R` of `x`. No finiteness or nontriviality assumptions are needed. -/
+/-- *The trace of a scalar from the middle of a tower.* For {lean}`x` in {lean}`A`, where {lean}`A`
+is free over {lean}`R` and {lean}`B` is free over {lean}`A`, the trace from {lean}`B` to {lean}`R`
+of the image of {lean}`x` is $`\operatorname{finrank}(A, B)` times the trace from {lean}`A` to
+{lean}`R` of {lean}`x`. No finiteness or nontriviality assumptions are needed. -/
 theorem trace_algebraMap_tower {R A B : Type*} [CommRing R] [CommRing A] [CommRing B]
     [Algebra R A] [Module.Free R A] [Algebra A B] [Module.Free A B] [Algebra R B]
     [IsScalarTower R A B] (x : A) :

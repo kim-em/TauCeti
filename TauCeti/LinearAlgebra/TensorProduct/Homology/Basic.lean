@@ -11,48 +11,59 @@ public import Mathlib.RingTheory.Flat.Basic
 import TauCeti.LinearAlgebra.TensorProduct.TensorKer
 import TauCeti.LinearAlgebra.TensorProduct.Tower
 import TauCeti.RingTheory.Flat.Extensions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homology of a complex of modules after extension of scalars
 
-The homology of a complex `M₁ --f--> M₂ --g--> M₃` of `R`-modules at `M₂` is written
-`(ker g).map (range f).mkQ`: the image of the cycles `ker g` in the cokernel `M₂ ⧸ range f`.
-For an `R`-algebra `S` there is a canonical `S`-linear base change map
+The homology of a complex $`M_1 --f-\to M_2 --g-\to M_3` of $`R`-modules at $`M_2` is written
+$`\operatorname{map}_{\operatorname{mkQ}(\operatorname{range} f)}(\ker g)`: the image of the cycles
+$`\ker g` in the cokernel $`M_2 / \operatorname{range} f`. For an $`R`-algebra $`S` there is a
+canonical $`S`-linear base change map
 
-`S ⊗[R] H(M₁ → M₂ → M₃) → H(S ⊗[R] M₁ → S ⊗[R] M₂ → S ⊗[R] M₃)`,
+$`S \otimes_{R} H(M_1 \to M_2 \to M_3) \to H(S \otimes_{R} M_1 \to S \otimes_{R} M_2 \to S \otimes_{R} M_3)`,
 
-sending `s ⊗ [m]` to `[s ⊗ m]` (`LinearMap.homologyBaseChange`). It is defined through the
-identification `LinearMap.cokernelBaseChangeEquiv` of `S ⊗[R] (M₂ ⧸ range f)` with the cokernel
-of `f.baseChange S`. In general it is neither injective nor surjective. This file proves that it
-is surjective when the cokernel `M₃ ⧸ range g` is flat, injective when the image `range g` is
-flat, and hence bijective for every `S` when `M₃` and `M₃ ⧸ range g` are both flat.
+sending $`s \otimes [m]` to $`[s \otimes m]` ({forward}`LinearMap.homologyBaseChange`). It is
+defined through the identification {name}`LinearMap.cokernelBaseChangeEquiv` of
+$`S \otimes_R (M_2 / \operatorname{range} f)` with the cokernel of the base change
+$`S \otimes_R f` of $`f`. In general it
+is neither injective nor surjective. This file proves that it is surjective when the cokernel
+$`M_3 / \operatorname{range} g` is flat, injective when the image $`\operatorname{range} g` is flat,
+and hence bijective for every $`S` when $`M_3` and $`M_3 / \operatorname{range} g` are both flat.
 
-When the homology of `M₁ → M₂ → M₃` computes the cohomology `Hⁱ(X, F)` of a family `X → Spec R`
-and its base changes, these maps are the base change maps `R' ⊗ Hⁱ(X, F) → Hⁱ(X_{R'}, F_{R'})` of
-cohomology and base change.
+When the homology of $`M_1 \to M_2 \to M_3` computes the cohomology $`H^i(X, F)` of a family
+$`X \to \operatorname{Spec} R` and its base changes, these maps are the base change maps
+$`R' \otimes H^i(X, F) \to H^i(X_{R'}, F_{R'})` of cohomology and base change.
 
 ## Main declarations
 
-* `LinearMap.homologyBaseChange`: the base change map on homology.
-* `LinearMap.homologyBaseChange_surjective_iff`: surjectivity is equivalent to injectivity
+* {forward}`LinearMap.homologyBaseChange`: the base change map on homology.
+* {forward}`LinearMap.homologyBaseChange_surjective_iff`: surjectivity is equivalent to injectivity
   of the base-changed inclusion of the outgoing image.
-* `LinearMap.homologyBaseChange_injective_iff`: injectivity is equivalent to injectivity
+* {forward}`LinearMap.homologyBaseChange_injective_iff`: injectivity is equivalent to injectivity
   of the base-changed inclusion of homology into the incoming cokernel.
-* `LinearMap.homologyBaseChange_surjective`: it is surjective when `M₃ ⧸ range g` is flat.
-* `LinearMap.homologyBaseChange_injective`: it is injective when `range g` is flat.
-* `LinearMap.homologyBaseChange_bijective`: it is bijective when `M₃` and `M₃ ⧸ range g` are flat.
-* `LinearMap.quotientRangeToRange`, `LinearMap.exact_subtype_quotientRangeToRange`: the short
-  exact sequence `0 → H → M₂ ⧸ range f → range g → 0` presenting homology.
-* `LinearMap.injective_baseChange_liftQ_iff`: the homology of the base-changed complex vanishes
-  exactly when the base change of the map `M₂ ⧸ range f → M₃` induced by `g` is injective.
-* `LinearMap.flat_homology`, `LinearMap.finite_homology`, `LinearMap.finitePresentation_homology`:
-  flatness and finiteness of homology, from the short exact sequence
-  `0 → H → M₂ ⧸ range f → range g → 0`.
+* {forward}`LinearMap.homologyBaseChange_surjective`: it is surjective when
+  $`M_3 / \operatorname{range} g` is flat.
+* {forward}`LinearMap.homologyBaseChange_injective`: it is injective when $`\operatorname{range} g`
+  is flat.
+* {forward}`LinearMap.homologyBaseChange_bijective`: it is bijective when $`M_3` and
+  $`M_3 / \operatorname{range} g` are flat.
+* {forward}`LinearMap.quotientRangeToRange`,
+  {forward}`LinearMap.exact_subtype_quotientRangeToRange`: the short exact sequence
+  $`0 \to H \to M_2 / \operatorname{range} f \to \operatorname{range} g \to 0` presenting homology.
+* {forward}`LinearMap.injective_baseChange_liftQ_iff`: the homology of the base-changed complex
+  vanishes exactly when the base change of the map $`M_2 / \operatorname{range} f \to M_3` induced
+  by $`g` is injective.
+* {forward}`LinearMap.flat_homology`, {forward}`LinearMap.finite_homology`,
+  {forward}`LinearMap.finitePresentation_homology`: flatness and finiteness of homology, from the
+  short exact sequence $`0 \to H \to M_2 / \operatorname{range} f \to \operatorname{range} g \to 0`.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §5.
-* R. Hartshorne, *Algebraic Geometry*, §III.12.
+* D. Mumford, _Abelian Varieties_, §5.
+* R. Hartshorne, _Algebraic Geometry_, §III.12.
 -/
 
 public section
@@ -65,9 +76,11 @@ variable {R : Type*} (S : Type*) {M₁ M₂ M₃ : Type*} [CommRing R] [CommRing
   [AddCommGroup M₁] [Module R M₁] [AddCommGroup M₂] [Module R M₂] [AddCommGroup M₃] [Module R M₃]
   (f : M₁ →ₗ[R] M₂) (g : M₂ →ₗ[R] M₃)
 
-/-- The base change map on homology: for a complex `M₁ --f--> M₂ --g--> M₃` and an `R`-algebra
-`S`, the `S`-linear map `S ⊗[R] H(M₁ → M₂ → M₃) → H(S ⊗[R] M₁ → S ⊗[R] M₂ → S ⊗[R] M₃)` sending
-`s ⊗ [m]` to `[s ⊗ m]`. Homology is the image of the cycles in the cokernel of the incoming map. -/
+/-- The base change map on homology: for a complex $`M_1 --f-\to M_2 --g-\to M_3` and an
+{lean}`R`-algebra {lean}`S`, the {lean}`S`-linear map
+$`S \otimes_{R} H(M_1 \to M_2 \to M_3) \to H(S \otimes_{R} M_1 \to S \otimes_{R} M_2 \to S \otimes_{R} M_3)`
+sending $`s \otimes [m]` to $`[s \otimes m]`. Homology is the image of the cycles in the cokernel of
+the incoming map. -/
 noncomputable def homologyBaseChange :
     S ⊗[R] (ker g).map (range f).mkQ →ₗ[S]
       (ker (g.baseChange S)).map (range (f.baseChange S)).mkQ :=
@@ -79,8 +92,8 @@ noncomputable def homologyBaseChange :
       obtain ⟨_, ⟨m, hm, rfl⟩⟩ := x
       exact ⟨s ⊗ₜ m, by simp_all, by simp⟩
 
-/-- The base change map on homology sends `s ⊗ x` to the image of `s ⊗ x` under the
-identification of `S ⊗[R] (M₂ ⧸ range f)` with the cokernel of `f.baseChange S`. -/
+/-- The base change map on homology sends $`s \otimes x` to the image of $`s \otimes x` under the
+identification of {lean}`S ⊗[R] (M₂ ⧸ range f)` with the cokernel of {lean}`f.baseChange S`. -/
 @[simp]
 theorem coe_homologyBaseChange_tmul (s : S) (x : (ker g).map (range f).mkQ) :
     (homologyBaseChange S f g (s ⊗ₜ x) : (S ⊗[R] M₂) ⧸ range (f.baseChange S)) =
@@ -88,8 +101,8 @@ theorem coe_homologyBaseChange_tmul (s : S) (x : (ker g).map (range f).mkQ) :
   (rfl)
 
 /-- The base change map on homology, followed by the inclusion into the cokernel of
-`f.baseChange S`, is the base change of the inclusion of homology into `M₂ ⧸ range f`, followed
-by `cokernelBaseChangeEquiv`. -/
+{lean}`f.baseChange S`, is the base change of the inclusion of homology into {lean}`M₂ ⧸ range f`,
+followed by {name}`cokernelBaseChangeEquiv`. -/
 theorem subtype_comp_homologyBaseChange :
     ((ker (g.baseChange S)).map (range (f.baseChange S)).mkQ).subtype ∘ₗ
         homologyBaseChange S f g =
@@ -99,39 +112,44 @@ theorem subtype_comp_homologyBaseChange :
 
 variable {f g}
 
-/-- The surjection `M₂ ⧸ range f → range g` induced by `g`. Its kernel is the homology
-(`LinearMap.ker_quotientRangeToRange`), so homology sits in a short exact sequence
-`0 → H → M₂ ⧸ range f → range g → 0` (`LinearMap.exact_subtype_quotientRangeToRange`). -/
+/-- The surjection {lean}`M₂ ⧸ range f → range g` induced by {lean}`g`. Its kernel is the homology
+({forward}`LinearMap.ker_quotientRangeToRange`), so homology sits in a short exact sequence
+$`0 \to H \to M_2 / \operatorname{range} f \to \operatorname{range} g \to 0`
+({forward}`LinearMap.exact_subtype_quotientRangeToRange`). -/
 noncomputable def quotientRangeToRange (hfg : g ∘ₗ f = 0) : M₂ ⧸ range f →ₗ[R] range g :=
   (range f).liftQ g.rangeRestrict (by rw [ker_rangeRestrict]; exact range_le_ker_iff.2 hfg)
 
-/-- The map `M₂ ⧸ range f → range g` induced by `g` sends the class of `m` to `g m`. -/
+/-- The map {lean}`M₂ ⧸ range f → range g` induced by {lean}`g` sends the class of {lean}`m` to
+{lean}`g m`. -/
 @[simp]
 theorem coe_quotientRangeToRange_mk (hfg : g ∘ₗ f = 0) (m : M₂) :
     (quotientRangeToRange hfg (Submodule.Quotient.mk m) : M₃) = g m :=
   (rfl)
 
-/-- The map `M₂ ⧸ range f → range g` induced by `g` is surjective. -/
+/-- The map {lean}`M₂ ⧸ range f → range g` induced by {lean}`g` is surjective. -/
 theorem quotientRangeToRange_surjective (hfg : g ∘ₗ f = 0) :
     Function.Surjective (quotientRangeToRange hfg) := by
   rintro ⟨_, ⟨m, rfl⟩⟩
   exact ⟨Submodule.Quotient.mk m, Subtype.ext (coe_quotientRangeToRange_mk hfg m)⟩
 
-/-- The kernel of the map `M₂ ⧸ range f → range g` induced by `g` is the homology
-`(ker g).map (range f).mkQ`. -/
+/-- The kernel of the map {lean}`M₂ ⧸ range f → range g` induced by {lean}`g` is the homology
+{lean}`(ker g).map (range f).mkQ`. -/
 theorem ker_quotientRangeToRange (hfg : g ∘ₗ f = 0) :
     ker (quotientRangeToRange hfg) = (ker g).map (range f).mkQ := by
   rw [quotientRangeToRange, Submodule.ker_liftQ, ker_rangeRestrict]
 
-/-- Homology sits in a short exact sequence `0 → H → M₂ ⧸ range f → range g → 0`: the inclusion
-of homology into `M₂ ⧸ range f` is exact at `M₂ ⧸ range f` with the map induced by `g`. -/
+/-- Homology sits in a short exact sequence
+$`0 \to H \to M_2 / \operatorname{range} f \to \operatorname{range} g \to 0`: the inclusion of
+homology into {lean}`M₂ ⧸ range f` is exact at {lean}`M₂ ⧸ range f` with the map induced by
+{lean}`g`. -/
 theorem exact_subtype_quotientRangeToRange (hfg : g ∘ₗ f = 0) :
     Function.Exact ((ker g).map (range f).mkQ).subtype (quotientRangeToRange hfg) := by
   rw [exact_iff, Submodule.range_subtype, ker_quotientRangeToRange]
 
-/-- For a complex `M₁ → M₂ → M₃`, the map `M₂ ⧸ range f → M₃` induced by `g` stays injective after
-base change to `S` exactly when the homology of the base-changed complex vanishes. This is the case
-`P = S` of `LinearMap.exact_lTensor_iff_injective_lTensor_liftQ`. -/
+/-- For a complex $`M_1 \to M_2 \to M_3`, the map {lean}`M₂ ⧸ range f → M₃` induced by {lean}`g`
+stays injective after base change to {lean}`S` exactly when the homology of the base-changed complex
+vanishes. This is the case $`P = S` of {name}`LinearMap.exact_lTensor_iff_injective_lTensor_liftQ`.
+-/
 theorem injective_baseChange_liftQ_iff (hfg : g ∘ₗ f = 0) :
     Function.Injective (((range f).liftQ g (range_le_ker_iff.2 hfg)).baseChange S) ↔
       Subsingleton ((ker (g.baseChange S)).map (range (f.baseChange S)).mkQ) := by
@@ -203,9 +221,10 @@ theorem homologyBaseChange_surjective_iff (hfg : g ∘ₗ f = 0) :
     ← h]
   exact EquivLike.comp_surjective _ e₁
 
-/-- **The base change map on homology is surjective when the outgoing cokernel is flat.** For a
-complex `M₁ → M₂ → M₃` with `M₃ ⧸ range g` flat, every homology class of
-`S ⊗[R] M₁ → S ⊗[R] M₂ → S ⊗[R] M₃` comes from `S ⊗[R] H(M₁ → M₂ → M₃)`, for every `S`. -/
+/-- *The base change map on homology is surjective when the outgoing cokernel is flat.* For a
+complex $`M_1 \to M_2 \to M_3` with {lean}`M₃ ⧸ range g` flat, every homology class of
+$`S \otimes_{R} M_1 \to S \otimes_{R} M_2 \to S \otimes_{R} M_3` comes from
+$`S \otimes_{R} H(M_1 \to M_2 \to M_3)`, for every {lean}`S`. -/
 theorem homologyBaseChange_surjective [Module.Flat R (M₃ ⧸ range g)] (hfg : g ∘ₗ f = 0) :
     Function.Surjective (homologyBaseChange S f g) :=
   (homologyBaseChange_surjective_iff S hfg).2
@@ -223,19 +242,20 @@ theorem homologyBaseChange_injective_iff :
     funext (DFunLike.congr_fun (subtype_comp_homologyBaseChange S f g))
   rw [← Function.Injective.of_comp_iff Subtype.val_injective, h, EquivLike.comp_injective]
 
-/-- **The base change map on homology is injective when the image of the outgoing map is
-flat.** For a complex `M₁ → M₂ → M₃` with `range g` flat, the map
-`S ⊗[R] H(M₁ → M₂ → M₃) → H(S ⊗[R] M₁ → S ⊗[R] M₂ → S ⊗[R] M₃)` is injective for every `S`. -/
+/-- *The base change map on homology is injective when the image of the outgoing map is flat.* For a
+complex $`M_1 \to M_2 \to M_3` with {lean}`range g` flat, the map
+$`S \otimes_{R} H(M_1 \to M_2 \to M_3) \to H(S \otimes_{R} M_1 \to S \otimes_{R} M_2 \to S \otimes_{R} M_3)`
+is injective for every {lean}`S`. -/
 theorem homologyBaseChange_injective [Module.Flat R (range g)] (hfg : g ∘ₗ f = 0) :
     Function.Injective (homologyBaseChange S f g) :=
   (homologyBaseChange_injective_iff S).2 <|
     lTensor_injective_of_exact_of_flat _ (quotientRangeToRange_surjective hfg) _
       (Submodule.injective_subtype _) (exact_subtype_quotientRangeToRange hfg) S
 
-/-- **Homology commutes with every base change when the outgoing terms are flat.** For a complex
-`M₁ → M₂ → M₃` with `M₃` and `M₃ ⧸ range g` flat, the base change map
-`S ⊗[R] H(M₁ → M₂ → M₃) → H(S ⊗[R] M₁ → S ⊗[R] M₂ → S ⊗[R] M₃)` is bijective for every
-`R`-algebra `S`. -/
+/-- *Homology commutes with every base change when the outgoing terms are flat.* For a complex
+$`M_1 \to M_2 \to M_3` with {lean}`M₃` and {lean}`M₃ ⧸ range g` flat, the base change map
+$`S \otimes_{R} H(M_1 \to M_2 \to M_3) \to H(S \otimes_{R} M_1 \to S \otimes_{R} M_2 \to S \otimes_{R} M_3)`
+is bijective for every {lean}`R`-algebra {lean}`S`. -/
 theorem homologyBaseChange_bijective [Module.Flat R M₃] [Module.Flat R (M₃ ⧸ range g)]
     (hfg : g ∘ₗ f = 0) : Function.Bijective (homologyBaseChange S f g) := by
   have := (range g).flat_of_flat_quotient

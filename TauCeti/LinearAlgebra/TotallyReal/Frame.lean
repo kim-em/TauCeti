@@ -8,22 +8,29 @@ module
 public import Mathlib.LinearAlgebra.Basis.Prod
 public import TauCeti.LinearAlgebra.TotallyReal.Basic
 import TauCeti.Data.Fin.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Doubled frames for totally real subspaces
 
-For a linear parametrization `A : F →ₗ[R] E` of a subspace and an endomorphism `J`, the
-map `(x, y) ↦ A x + J (A y)` is the doubled frame. Its bijectivity expresses maximal total
-reality of the image of `A`, provided both `A` and `J ∘ A` are injective. This is the linear
-invertibility criterion for coordinates adapted to a totally real submanifold.
+For a linear parametrization an $`R`-linear map $`A` from $`F` to $`E` of a subspace and an
+endomorphism $`J`, the map $`(x, y) \mapsto A(x) + J(A(y))` is the doubled frame. Its bijectivity
+expresses maximal total reality of the image of $`A`, provided both $`A` and $`J \circ A` are
+injective. This is the linear invertibility criterion for coordinates adapted to a totally real
+submanifold.
 
-No square identity for `J` is needed: injectivity on the parametrized subspace suffices.
+No square identity for $`J` is needed: injectivity on the parametrized subspace suffices.
 
-A basis `a` of a maximal totally real submodule `L` on which `J` is injective therefore doubles to a
-basis `(a i, J (a i))` of the ambient module (`TauCeti.IsMaximalTotallyReal.doubledBasis`), indexed
-by `ι × Fin 2`. When `J` is multiplication by `i` on a complex vector space, `a` is also a complex
-basis of the ambient space (`TauCeti.IsMaximalTotallyReal.complexBasis`), and the doubled basis is
-its underlying real basis `(a i, i • a i)` (`Module.Basis.complexToReal`).
+A basis $`a` of a maximal totally real submodule $`L` on which $`J` is injective therefore doubles
+to a basis $`(a(i), J(a(i)))` of the ambient module
+({forward}`TauCeti.IsMaximalTotallyReal.doubledBasis`), indexed by {forward_lean}`ι × Fin 2`. When
+$`J` is multiplication by $`i` on a complex vector space, $`a` is also a complex basis of the
+ambient space
+({name (scope := "TauCeti.LinearAlgebra.TotallyReal.Complex")}`TauCeti.IsMaximalTotallyReal.complexBasis`),
+and the doubled basis is its underlying real basis $`(a i, i \cdot a i)`
+({name (scope := "TauCeti.LinearAlgebra.Complex.Orientation")}`Module.Basis.complexToReal`).
 -/
 
 public section
@@ -50,7 +57,7 @@ theorem isMaximalTotallyReal_range_of_bijective_coprod
   simpa only [← LinearMap.range_comp, he, LinearMap.coprod_inl,
     LinearMap.coprod_inr] using hc
 
-/-- Complementarity of the image and its `J`-image makes the doubled frame bijective when
+/-- Complementarity of the image and its {lean}`J`-image makes the doubled frame bijective when
 each half is injective. -/
 theorem IsMaximalTotallyReal.bijective_coprod
     (h : IsMaximalTotallyReal J (LinearMap.range A))
@@ -77,11 +84,11 @@ namespace IsMaximalTotallyReal
 
 variable {L : Submodule R E}
 
-/-- The **doubled basis** of a basis `a` of a maximal totally real submodule `L`: the basis of the
-ambient module whose pair of vectors indexed by `(i, 0)` and `(i, 1)` is `(a i, J (a i))`
-(`TauCeti.IsMaximalTotallyReal.doubledBasis_apply_zero`,
-`TauCeti.IsMaximalTotallyReal.doubledBasis_apply_one`). It is the image of the product basis
-of `L × L` under the bijective doubled frame `(x, y) ↦ x + J y`. -/
+/-- The *doubled basis* of a basis {lean}`a` of a maximal totally real submodule {lean}`L`: the
+basis of the ambient module whose pair of vectors indexed by $`(i, 0)` and $`(i, 1)` is
+$`(a(i), J(a(i)))` ({forward}`TauCeti.IsMaximalTotallyReal.doubledBasis_apply_zero`,
+{forward}`TauCeti.IsMaximalTotallyReal.doubledBasis_apply_one`). It is the image of the product
+basis of $`L \times L` under the bijective doubled frame $`(x, y) \mapsto x + J y`. -/
 noncomputable def doubledBasis (hL : IsMaximalTotallyReal J L)
     (hJ : Function.Injective (J.domRestrict L)) {ι : Type*} (a : Module.Basis ι R L) :
     Module.Basis (ι × Fin 2) R E :=
@@ -93,13 +100,13 @@ noncomputable def doubledBasis (hL : IsMaximalTotallyReal J L)
 variable (hL : IsMaximalTotallyReal J L) (hJ : Function.Injective (J.domRestrict L))
   {ι : Type*} (a : Module.Basis ι R L)
 
-/-- The vector of the doubled basis indexed by `(i, 0)` is the basis vector `a i`. -/
+/-- The vector of the doubled basis indexed by $`(i, 0)` is the basis vector {lean}`a i`. -/
 @[simp]
 theorem doubledBasis_apply_zero (i : ι) : hL.doubledBasis hJ a (i, 0) = a i := by
   simp [doubledBasis, ← sumEquivProdFinTwo_inl, Module.Basis.prod_apply]
 
-/-- The vector of the doubled basis indexed by `(i, 1)` is the image `J (a i)` of the basis vector
-`a i`. -/
+/-- The vector of the doubled basis indexed by $`(i, 1)` is the image {lean}`J (a i)` of the basis
+vector {lean}`a i`. -/
 @[simp]
 theorem doubledBasis_apply_one (i : ι) : hL.doubledBasis hJ a (i, 1) = J (a i) := by
   simp [doubledBasis, ← sumEquivProdFinTwo_inr, Module.Basis.prod_apply]

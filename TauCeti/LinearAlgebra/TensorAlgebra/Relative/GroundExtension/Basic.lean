@@ -8,19 +8,21 @@ module
 public import TauCeti.RingTheory.TensorProduct.CentralBaseChange
 public import TauCeti.LinearAlgebra.TensorAlgebra.Relative.Basic
 
+set_option doc.verso true
+
 /-!
 # The relative tensor algebra of scalar-extended generators
 
-The two actions on `K ⊗[k] V` extend to the possibly noncommutative base `K ⊗[k] S`.
+The two actions on $`K \otimes_{k} V` extend to the possibly noncommutative base $`K \otimes_{k} S`.
 The universal property identifies the resulting relative tensor algebra with the scalar extension
-`K ⊗[k] RelativeTensorAlgebra k S V` as `K`-algebras.
+$`K \otimes_{k} \operatorname{RelativeTensorAlgebra}(k, S, V)` as $`K`-algebras.
 
 ## Using the extended actions
 
-Use `open scoped TauCeti.CentralBaseChange` to activate the right action and
-register `TauCeti.CentralBaseChange.module` as a local instance for the left action.
-For the regular bimodule `V = S`, use
-`attribute [local instance high] TauCeti.CentralBaseChange.module` so tensor notation
+Use {lit}`open scoped TauCeti.CentralBaseChange` to activate the right action and
+register {name}`TauCeti.CentralBaseChange.module` as a local instance for the left action.
+For the regular bimodule $`V = S`, use
+{lit}`attribute [local instance high] TauCeti.CentralBaseChange.module` so tensor notation
 selects the transported action consistently with the comparison maps.
 -/
 
@@ -82,7 +84,7 @@ private theorem fromGenerators_ι (a : K) (v : V) :
     fromGenerators k K S V (gen₁ (a ⊗ₜ[k] v)) = a ⊗ₜ[k] gen₀ v := by
   simp only [fromGenerators, RelativeTensorAlgebra.lift_ι_apply, LinearMap.baseChange_tmul]
 
-/-- Restrict the new tensor algebra along the ground-ring extension `k → K`. -/
+/-- Restrict the new tensor algebra along the ground-ring extension $`k \to K`. -/
 local instance : Algebra k G := _root_.Algebra.compHom G (algebraMap k K)
 -- `Algebra.compHom` takes the composite as its algebra map.
 local instance : IsScalarTower k K G := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
@@ -107,8 +109,8 @@ private theorem intoExtended_ι (v : V) :
   simp only [intoExtended, RelativeTensorAlgebra.lift_ι_apply, LinearMap.comp_apply,
     LinearMap.restrictScalars_apply, TensorProduct.mk_apply]
 
-/-- The relative tensor algebra of `K ⊗[k] V` over `K ⊗[k] S` is equivalent as a `K`-algebra
-to the scalar extension `K ⊗[k] RelativeTensorAlgebra k S V`. -/
+/-- The relative tensor algebra of $`K \otimes_{k} V` over $`K \otimes_{k} S` is equivalent as a
+{lean}`K`-algebra to the scalar extension {lean}`K ⊗[k] RelativeTensorAlgebra k S V`. -/
 def tensorAlgebraEquiv : G ≃ₐ[K] C := by
   let f := fromGenerators k K S V
   let g := AlgHom.liftEquiv k K F G (intoExtended k K S V)

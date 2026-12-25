@@ -7,32 +7,38 @@ module
 
 public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basic
 public import Mathlib.RingTheory.Derivation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations of symmetric algebras
 
-A derivation of `SymmetricAlgebra R M` is determined by its values on the canonical generators.
-Conversely, every linear map from `M` to a module over its symmetric algebra extends uniquely to a
-derivation. This file packages the extension and the resulting linear equivalence.
+A derivation of $`\operatorname{SymmetricAlgebra}(R, M)` is determined by its values on the
+canonical generators. Conversely, every linear map from $`M` to a module over its symmetric algebra
+extends uniquely to a derivation. This file packages the extension and the resulting linear
+equivalence.
 
-The public interface follows Mathlib's analogous `Polynomial.mkDerivation` and
-`MvPolynomial.mkDerivation` APIs.
+The public interface follows Mathlib's analogous
+{name (scope := "Mathlib.Algebra.Polynomial.Derivation")}`Polynomial.mkDerivation` and
+{name (scope := "Mathlib.Algebra.MvPolynomial.Derivation")}`MvPolynomial.mkDerivation` APIs.
 
 ## Main definitions and results
 
-* `SymmetricAlgebra.mkDerivation`: extend prescribed values on the canonical generators.
-* `SymmetricAlgebra.derivation_ext`: symmetric-algebra derivations agree when they agree on the
-  canonical generators.
-* `SymmetricAlgebra.derivation_ext_single`: derivations of the symmetric algebra on `α →₀ M`
-  agree when they agree on the generators `ι (single a x)`.
-* `SymmetricAlgebra.mkDerivationEquiv`: derivations are linearly equivalent to their restrictions
-  to the canonical generators.
+* {forward}`SymmetricAlgebra.mkDerivation`: extend prescribed values on the canonical generators.
+* {forward}`SymmetricAlgebra.derivation_ext`: symmetric-algebra derivations agree when they agree on
+  the canonical generators.
+* {forward}`SymmetricAlgebra.derivation_ext_single`: derivations of the symmetric algebra on
+  $`\alpha \to_0 M` agree when they agree on the generators $`\iota(\operatorname{single}(a, x))`.
+* {forward}`SymmetricAlgebra.mkDerivationEquiv`: derivations are linearly equivalent to their
+  restrictions to the canonical generators.
 
 ## Implementation notes
 
-The construction uses the trivial square-zero extension. A prescribed value `f x` is paired with
-the generator `SymmetricAlgebra.ι R M x`; the universal property of the symmetric algebra extends
-this pair multiplicatively, and projection to the square-zero component gives the derivation.
+The construction uses the trivial square-zero extension. A prescribed value $`f(x)` is paired with
+the generator {name}`SymmetricAlgebra.ι` applied to $`R`, $`M` and $`x`; the universal property of
+the symmetric algebra extends this pair multiplicatively, and projection to the square-zero
+component gives the derivation.
 -/
 
 public section
@@ -56,8 +62,8 @@ local instance commCentralScalar (S A : Type*) [CommSemiring S] [AddCommMonoid A
     IsCentralScalar S A where
   op_smul_eq_smul _ _ := rfl
 
-/-- The algebra map into the square-zero extension sending each generator `ι R M x` to
-`ι R M x + ε f x`. -/
+/-- The algebra map into the square-zero extension sending each generator $`\iota R M x` to
+$`\iota R M x + \varepsilon f x`. -/
 private def derivationLift (f : M →ₗ[R] A) :
     SymmetricAlgebra R M →ₐ[R] TrivSqZeroExt (SymmetricAlgebra R M) A :=
   lift <| (TrivSqZeroExt.inlAlgHom R (SymmetricAlgebra R M) A).toLinearMap ∘ₗ ι R M +
@@ -82,8 +88,8 @@ theorem derivation_ext {D₁ D₂ : Derivation R (SymmetricAlgebra R M) A}
   | mul a b ha hb => simp only [Derivation.leibniz, ha, hb]
   | add a b ha hb => simp only [map_add, ha, hb]
 
-/-- The derivation on `SymmetricAlgebra R M` taking the prescribed value `f x` on each canonical
-generator `SymmetricAlgebra.ι R M x`. -/
+/-- The derivation on {lean}`SymmetricAlgebra R M` taking the prescribed value $`f(x)` on each
+canonical generator {name}`SymmetricAlgebra.ι` applied to $`R`, $`M` and $`x`. -/
 def mkDerivation : (M →ₗ[R] A) →ₗ[R] Derivation R (SymmetricAlgebra R M) A where
   toFun f :=
     { toLinearMap :=
@@ -94,7 +100,7 @@ def mkDerivation : (M →ₗ[R] A) →ₗ[R] Derivation R (SymmetricAlgebra R M)
   map_add' f g := derivation_ext fun x => by simp [derivationLift]
   map_smul' r f := derivation_ext fun x => by simp [derivationLift]
 
-/-- `mkDerivation` takes the prescribed value on a canonical symmetric-algebra generator. -/
+/-- {name}`mkDerivation` takes the prescribed value on a canonical symmetric-algebra generator. -/
 @[simp]
 theorem mkDerivation_ι (f : M →ₗ[R] A) (x : M) : mkDerivation f (ι R M x) = f x := by
   simp [mkDerivation, derivationLift]
@@ -127,8 +133,8 @@ variable {R M A α : Type*}
 variable [CommSemiring R] [AddCommMonoid M] [Module R M]
 variable [AddCommMonoid A] [Module R A] [Module (SymmetricAlgebra R (α →₀ M)) A]
 
-/-- Two derivations of the symmetric algebra on `α →₀ M` are equal if they agree on the generators
-`ι (single a x)`. -/
+/-- Two derivations of the symmetric algebra on {lean}`α →₀ M` are equal if they agree on the
+generators $`\iota(\operatorname{single}(a, x))`. -/
 theorem derivation_ext_single {D₁ D₂ : Derivation R (SymmetricAlgebra R (α →₀ M)) A}
     (h : ∀ a x, D₁ (ι R (α →₀ M) (Finsupp.single a x)) = D₂ (ι R (α →₀ M) (Finsupp.single a x))) :
     D₁ = D₂ :=

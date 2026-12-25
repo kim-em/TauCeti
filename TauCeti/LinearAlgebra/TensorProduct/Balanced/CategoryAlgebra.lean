@@ -9,46 +9,57 @@ public import TauCeti.Algebra.Category.ModuleCat.Basic
 public import TauCeti.CategoryTheory.Preadditive.ModCat.CategoryAlgebra
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Tensor.Linear
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coend tensor product over a category with finitely many objects
 
-Let `C` be a preadditive category with finitely many objects and `Λ = CategoryAlgebra C` its
-category algebra. By Mitchell's theorem, left `Λ`-modules `N` are left `C`-modules `x ↦ e_x N`
-(`TauCeti.CategoryAlgebra.moduleCatEquivModCat`), and right `Λ`-modules `M` are right
-`C`-modules `x ↦ M e_x` (`TauCeti.CategoryAlgebra.moduleCatMulOppositeEquivModCatOp`), where
-`e_x = single x x (𝟙 x)`. This file shows that these equivalences carry the coend tensor product
-over `C` to the balanced tensor product over `Λ`, formed over `ℤ`:
+Let $`C` be a preadditive category with finitely many objects and
+$`\Lambda = \operatorname{CategoryAlgebra}(C)` its category algebra. By Mitchell's theorem, left
+$`\Lambda`-modules $`N` are left $`C`-modules $`x \mapsto e_x N`
+({name}`TauCeti.CategoryAlgebra.moduleCatEquivModCat`), and right $`\Lambda`-modules $`M` are right
+$`C`-modules $`x \mapsto M e_x` ({name}`TauCeti.CategoryAlgebra.moduleCatMulOppositeEquivModCatOp`),
+where $`e_x = \operatorname{single}(x, x, \mathbb{1}_x)`. This file shows that these equivalences
+carry the coend tensor product over $`C` to the balanced tensor product over $`\Lambda`, formed over
+$`\mathbb{Z}`:
 
-  `(x ↦ M e_x) ⊗_C (x ↦ e_x N) ≅ M ⊗_Λ N`.
+  $`(x \mapsto M e_x) \otimes_C (x \mapsto e_x N) \cong M \otimes_\Lambda N`.
 
-The comparison sends the class of a pure tensor `m ⊗ n` at `x`, with `m ∈ M e_x` and
-`n ∈ e_x N`, to `m ⊗ n`; its inverse sends `m ⊗ n` to `∑_x (m e_x) ⊗ (e_x n)`. It is natural in
-both modules (`ModuleCat.tensorObjCategoryAlgebraIso_naturality`).
+The comparison sends the class of a pure tensor $`m \otimes n` at $`x`, with $`m \in M e_x` and
+$`n \in e_x N`, to $`m \otimes n`; its inverse sends $`m \otimes n` to
+$`\sum_x (m e_x) \otimes (e_x n)`. It is natural in both modules
+({forward}`ModuleCat.tensorObjCategoryAlgebraIso_naturality`).
 
-When `C` is linear over a commutative ring `R`, the category algebra is an `R`-algebra, and the
-underlying abelian group of the `R`-module `M ⊗_Λ N` is identified in the same way with the coend
-tensor product, naturally in both modules (`TauCeti.CategoryAlgebra.functorForgetIso`). Since the
-scalar endomorphisms `r • 𝟙 x` act on the pieces `e_x N` as the scalars `r • 1` of `Λ`, this
-comparison is `R`-linear: the `R`-module `M ⊗_Λ N` is the `R`-linear coend tensor product
-`ModCat.linearTensor R` (`TauCeti.CategoryAlgebra.functorLinearIso`). Deriving these comparisons in
-the left module compares `Tor` over `C` with `Tor` over `Λ`.
+When $`C` is linear over a commutative ring $`R`, the category algebra is an $`R`-algebra, and the
+underlying abelian group of the $`R`-module $`M \otimes_\Lambda N` is identified in the same way
+with the coend tensor product, naturally in both modules
+({forward}`TauCeti.CategoryAlgebra.functorForgetIso`). Since the scalar endomorphisms $`r \cdot 𝟙 x`
+act on the pieces $`e_x N` as the scalars $`r \cdot 1` of $`\Lambda`, this comparison is
+$`R`-linear: the $`R`-module $`M \otimes_\Lambda N` is the $`R`-linear coend tensor product
+{name (full := TauCeti.ModCat.linearTensor)}`ModCat.linearTensor` of $`R`
+({forward}`TauCeti.CategoryAlgebra.functorLinearIso`). Deriving these comparisons in the left module
+compares $`\operatorname{Tor}` over $`C` with $`\operatorname{Tor}` over $`\Lambda`.
 
-For the one-object category `SingleObj Aᵐᵒᵖ` of a ring `A`, the analogous comparison with the
-balanced tensor product over `A` is `ModuleCat.tensorObjSingleObjIso`.
+For the one-object category $`\operatorname{SingleObj}(A^{\mathrm{mop}})` of a ring $`A`, the
+analogous comparison with the balanced tensor product over $`A` is
+{name (scope := "TauCeti.LinearAlgebra.TensorProduct.Balanced.SingleObj")}`ModuleCat.tensorObjSingleObjIso`.
 
 ## Main definitions
 
-* `ModuleCat.tensorObjCategoryAlgebraIso M N`: the isomorphism
-  `(x ↦ M e_x) ⊗_C (x ↦ e_x N) ≅ M ⊗_Λ N`.
-* `TauCeti.CategoryAlgebra.functorForgetIso R C`: the balanced tensor product bifunctor over `Λ`,
-  formed over `R` and valued in abelian groups, is the coend tensor product bifunctor over `C`.
-* `TauCeti.CategoryAlgebra.functorLinearIso R C`: the balanced tensor product bifunctor over `Λ`,
-  valued in `R`-modules, is the `R`-linear coend tensor product bifunctor over `C`.
+* {forward}`ModuleCat.tensorObjCategoryAlgebraIso` applied to $`M` and $`N`: the isomorphism
+  $`(x \mapsto M e_x) \otimes_C (x \mapsto e_x N) \cong M \otimes_\Lambda N`.
+* {forward}`TauCeti.CategoryAlgebra.functorForgetIso` applied to $`R` and $`C`: the balanced tensor
+  product bifunctor over $`\Lambda`, formed over $`R` and valued in abelian groups, is the coend
+  tensor product bifunctor over $`C`.
+* {forward}`TauCeti.CategoryAlgebra.functorLinearIso` applied to $`R` and $`C`: the balanced tensor
+  product bifunctor over $`\Lambda`, valued in $`R`-modules, is the $`R`-linear coend tensor product
+  bifunctor over $`C`.
 
 ## References
 
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), 1–161, §6, pp. 26–27 (the
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), 1–161, §6, pp. 26–27 (the
   tensor product of functors) and §7, Theorem 7.1, p. 33, and p. 37 (the category algebra of a
   category with finitely many objects, under which the tensor product of functors becomes the
   tensor product of modules); §11, pp. 50–52 (modules and tensor products over a category linear
@@ -70,19 +81,21 @@ open BalancedTensorProduct (balance lift_tmul tmul)
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Finite C]
   {M : ModuleCat.{w} (CategoryAlgebra C)ᵐᵒᵖ} {N : ModuleCat.{w} (CategoryAlgebra C)}
 
-/-- The right `C`-module `x ↦ M e_x` of a right module `M` over the category algebra. -/
+/-- The right {lean}`C`-module $`x \mapsto M e_x` of a right module {lean}`M` over the category
+algebra. -/
 private abbrev rightFunctor (M : ModuleCat.{w} (CategoryAlgebra C)ᵐᵒᵖ) : ModCat.{w} Cᵒᵖ :=
   (moduleCatMulOppositeEquivModCatOp C).functor.obj M
 
-/-- The left `C`-module `x ↦ e_x N` of a left module `N` over the category algebra. -/
+/-- The left {lean}`C`-module $`x \mapsto e_x N` of a left module {lean}`N` over the category
+algebra. -/
 private abbrev leftFunctor (N : ModuleCat.{w} (CategoryAlgebra C)) : ModCat.{w} C :=
   (moduleCatEquivModCat C).functor.obj N
 
-/-- The inclusion of the piece `e_x N` into `N`. -/
+/-- The inclusion of the piece $`e_x N` into {lean}`N`. -/
 private def leftVal (x : C) : (leftFunctor N).obj.obj (op x) →ₗ[ℤ] N :=
   Submodule.subtype _
 
-/-- Left multiplication by `e_x`, as a map from `N` onto its piece `e_x N`. -/
+/-- Left multiplication by $`e_x`, as a map from {lean}`N` onto its piece $`e_x N`. -/
 private def leftCorner (x : C) : N →ₗ[ℤ] (leftFunctor N).obj.obj (op x) :=
   smulTopRetraction (S := ℤ) (single x x (𝟙 x))
 
@@ -94,8 +107,8 @@ private theorem leftVal_leftCorner (x : C) (n : N) :
     leftVal x (leftCorner x n) = single x x (𝟙 x) • n :=
   coe_smulTopRetraction_apply _ n
 
-/-- A morphism `f : x ⟶ y` acts on the left `C`-module `x ↦ e_x N` by left multiplication by
-the matrix unit of `f`. -/
+/-- A morphism $`f : x \longrightarrow y` acts on the left {lean}`C`-module $`x \mapsto e_x N` by
+left multiplication by the matrix unit of {lean}`f`. -/
 private theorem leftVal_map {x y : C} (f : x ⟶ y) (n : (leftFunctor N).obj.obj (op y)) :
     leftVal x ((leftFunctor N).obj.map f.op n) = single x y f • leftVal y n := by
   rw [leftVal_apply, leftVal_apply]
@@ -123,7 +136,7 @@ private theorem leftCorner_single_smul_of_ne {x y z : C} (h : x ≠ y) (f : y �
     leftCorner x (single y z f • n) = 0 :=
   smulTopRetraction_single_id_single_smul_of_ne h f n
 
-/-- The bilinear maps `(m, n) ↦ m ⊗ n` on the pieces `M e_x` and `e_x N`. -/
+/-- The bilinear maps $`(m, n) \mapsto m \otimes n` on the pieces $`M e_x` and $`e_x N`. -/
 private def fromCoendBilinear (x : C) : (rightFunctor M).obj.obj (op (op x)) →ₗ[ℤ]
     (leftFunctor N).obj.obj (op x) →ₗ[ℤ] BalancedTensorProduct ℤ (CategoryAlgebra C) M N :=
   -- `(BalancedTensorProduct.mk ℤ _).compl₁₂` needs `SMulCommClass ℤ ℤ` for the quotient's own
@@ -139,7 +152,8 @@ private theorem fromCoendBilinear_apply (x : C) (m : (rightFunctor M).obj.obj (o
 
 variable [EssentiallySmall.{w} C]
 
-/-- The comparison map `m ⊗ n ↦ m ⊗ n` from the coend tensor product to the balanced one. -/
+/-- The comparison map $`m \otimes n \mapsto m \otimes n` from the coend tensor product to the
+balanced one. -/
 private def fromCoend : ModCat.tensorObj (rightFunctor M) (leftFunctor N) ⟶
     AddCommGrpCat.of (BalancedTensorProduct ℤ (CategoryAlgebra C) M N) :=
   ModCat.tensorDesc (fromCoendBilinear (M := M) (N := N)) fun x y f m n ↦ by
@@ -153,7 +167,8 @@ private theorem fromCoend_tmul (x : C) (m : (rightFunctor M).obj.obj (op (op x))
   unfold fromCoend
   exact (ModCat.tensorDesc_tmul _ _ x m n).trans (fromCoendBilinear_apply x m n)
 
-/-- The bilinear map `(m, n) ↦ ∑_x (m e_x) ⊗ (e_x n)` into the coend tensor product. -/
+/-- The bilinear map $`(m, n) \mapsto \sum_x (m e_x) \otimes (e_x n)` into the coend tensor product.
+-/
 private def toCoendBilinear :
     M →ₗ[ℤ] N →ₗ[ℤ] ModCat.tensorObj (rightFunctor M) (leftFunctor N) :=
   ∑ᶠ x, (ModCat.tmulLinear x).compl₁₂ (rightPieceRetraction M x) (leftCorner x)
@@ -162,7 +177,7 @@ private theorem toCoendBilinear_apply [Fintype C] (m : M) (n : N) :
     toCoendBilinear m n = ∑ x, ModCat.tmul x (rightPieceRetraction M x m) (leftCorner x n) := by
   simp [toCoendBilinear, finsum_eq_sum_of_fintype, LinearMap.sum_apply]
 
-/-- The bilinear map `toCoendBilinear` is balanced over the category algebra. -/
+/-- The bilinear map {name}`toCoendBilinear` is balanced over the category algebra. -/
 private theorem toCoendBilinear_balance (a : CategoryAlgebra C) (m : M) (n : N) :
     toCoendBilinear (MulOpposite.op a • m) n = toCoendBilinear m (a • n) := by
   have := Fintype.ofFinite C
@@ -177,7 +192,7 @@ private theorem toCoendBilinear_balance (a : CategoryAlgebra C) (m : M) (n : N) 
         rw [leftCorner_single_smul_of_ne hx, ModCat.tmul_zero]) (by simp),
       rightPieceRetraction_op_single_smul, ModCat.tmul_balance, map_leftCorner]
 
-/-- The inverse comparison map `m ⊗ n ↦ ∑_x (m e_x) ⊗ (e_x n)`. -/
+/-- The inverse comparison map $`m \otimes n \mapsto \sum_x (m e_x) \otimes (e_x n)`. -/
 private def toCoend : AddCommGrpCat.of (BalancedTensorProduct ℤ (CategoryAlgebra C) M N) ⟶
     ModCat.tensorObj (rightFunctor M) (leftFunctor N) :=
   AddCommGrpCat.ofHom
@@ -188,12 +203,14 @@ private theorem toCoend_tmul (m : M) (n : N) :
   lift_tmul toCoendBilinear toCoendBilinear_balance m n
 
 variable (M N) in
-/-- **The coend tensor product over a category with finitely many objects is the balanced tensor
-product over its category algebra.** For a right module `M` and a left module `N` over the
-category algebra `Λ` of `C`, the tensor product over `C` of the right `C`-module `x ↦ M e_x` and
-the left `C`-module `x ↦ e_x N` is `M ⊗_Λ N`, formed over `ℤ`. A pure tensor `m ⊗ n` at `x`
-corresponds to `m ⊗ n` (`ModuleCat.tensorObjCategoryAlgebraIso_hom_tmul`), and `m ⊗ n`
-corresponds to `∑_x (m e_x) ⊗ (e_x n)` (`ModuleCat.tensorObjCategoryAlgebraIso_inv_tmul`). -/
+/-- *The coend tensor product over a category with finitely many objects is the balanced tensor
+product over its category algebra.* For a right module {lean}`M` and a left module {lean}`N` over
+the category algebra $`\Lambda` of {lean}`C`, the tensor product over {lean}`C` of the right
+{lean}`C`-module $`x \mapsto M e_x` and the left {lean}`C`-module $`x \mapsto e_x N` is
+$`M \otimes_\Lambda N`, formed over $`\mathbb{Z}`. A pure tensor $`m \otimes n` at $`x` corresponds
+to $`m \otimes n` ({forward}`ModuleCat.tensorObjCategoryAlgebraIso_hom_tmul`), and $`m \otimes n`
+corresponds to $`\sum_x (m e_x) \otimes (e_x n)`
+({forward}`ModuleCat.tensorObjCategoryAlgebraIso_inv_tmul`). -/
 def tensorObjCategoryAlgebraIso :
     ModCat.tensorObj ((moduleCatMulOppositeEquivModCatOp C).functor.obj M)
         ((moduleCatEquivModCat C).functor.obj N) ≅
@@ -222,7 +239,7 @@ def tensorObjCategoryAlgebraIso :
     | ha x y hx hy => rw [map_add, map_add, hx, hy]
 
 -- Apply the pure-tensor rules before simplifying the functors in their left-hand sides.
-/-- The comparison sends the class of a pure tensor at `x` to the balanced pure tensor. -/
+/-- The comparison sends the class of a pure tensor at {lean}`x` to the balanced pure tensor. -/
 @[simp↓]
 theorem tensorObjCategoryAlgebraIso_hom_tmul (x : C)
     (m : ((moduleCatMulOppositeEquivModCatOp C).functor.obj M).obj.obj (op (op x)))
@@ -232,7 +249,7 @@ theorem tensorObjCategoryAlgebraIso_hom_tmul (x : C)
   rw [← leftVal_apply]
   exact fromCoend_tmul x m n
 
-/-- The inverse comparison sends `m ⊗ n` to `∑_x (m e_x) ⊗ (e_x n)`. -/
+/-- The inverse comparison sends $`m \otimes n` to $`\sum_x (m e_x) \otimes (e_x n)`. -/
 @[simp↓]
 theorem tensorObjCategoryAlgebraIso_inv_tmul [Fintype C] (m : M) (n : N) :
     (tensorObjCategoryAlgebraIso M N).inv (tmul ℤ (CategoryAlgebra C) m n) =
@@ -274,10 +291,11 @@ variable (R : Type*) [CommRing R] {C : Type u} [Category.{v} C] [Preadditive C] 
   [Linear R C] [EssentiallySmall.{w} C]
 
 variable (C) in
-/-- **The balanced tensor product over the category algebra is the coend tensor product.** The
-balanced tensor product bifunctor over `CategoryAlgebra C`, formed over `R` and valued in abelian
-groups, is the coend tensor product bifunctor over `C` along Mitchell's equivalences
-`moduleCatMulOppositeEquivModCatOp` and `moduleCatEquivModCat`, naturally in both modules. -/
+/-- *The balanced tensor product over the category algebra is the coend tensor product.* The
+balanced tensor product bifunctor over {lean}`CategoryAlgebra C`, formed over {lean}`R` and valued
+in abelian groups, is the coend tensor product bifunctor over {lean}`C` along Mitchell's
+equivalences {name}`moduleCatMulOppositeEquivModCatOp` and {name}`moduleCatEquivModCat`, naturally
+in both modules. -/
 def functorForgetIso :
     BalancedTensorProduct.functor.{w} R (CategoryAlgebra C) ⋙
         (Functor.whiskeringRight _ _ _).obj (forget₂ (ModuleCat.{w} R) AddCommGrpCat.{w}) ≅
@@ -302,8 +320,8 @@ theorem functorForgetIso_inv_app_app (M : ModuleCat.{w} (CategoryAlgebra C)ᵐ�
         (BalancedTensorProduct.tensorObjForgetIntIso R M N).inv :=
   BalancedTensorProduct.functorForgetIsoOfIntIso_inv_app_app R _ _ _ M N
 
-/-- The inverse of `functorForgetIso` sends the class of a pure tensor at `x` to the balanced pure
-tensor. -/
+/-- The inverse of {name}`functorForgetIso` sends the class of a pure tensor at {lean}`x` to the
+balanced pure tensor. -/
 @[simp↓]
 theorem functorForgetIso_inv_app_app_tmul (M : ModuleCat.{w} (CategoryAlgebra C)ᵐᵒᵖ)
     (N : ModuleCat.{w} (CategoryAlgebra C)) (x : C)
@@ -321,8 +339,9 @@ theorem functorForgetIso_inv_app_app_tmul (M : ModuleCat.{w} (CategoryAlgebra C)
       (BalancedTensorProduct.tensorObjForgetIntIso_inv_tmul R M N _ _)
 
 /-- The comparison from the coend tensor product to the balanced tensor product over the category
-algebra commutes with the actions of `R`: on the coend side `r` acts through `r • 𝟙` on the left
-`C`-module, on the balanced side through `algebraMap R Λ r` on the left `Λ`-module. -/
+algebra commutes with the actions of {lean}`R`: on the coend side {lean}`r` acts through
+$`r \cdot 𝟙` on the left {lean}`C`-module, on the balanced side through
+$`\operatorname{algebraMap}(R, \Lambda, r)` on the left $`\Lambda`-module. -/
 private theorem functorForgetIso_inv_app_app_smul (M : ModuleCat.{w} (CategoryAlgebra C)ᵐᵒᵖ)
     (N : ModuleCat.{w} (CategoryAlgebra C)) (r : R)
     (y : ((ModCat.linearTensor R).obj ((moduleCatMulOppositeEquivModCatOp.{w} C).functor.obj M)).obj
@@ -348,8 +367,9 @@ private theorem functorForgetIso_inv_app_app_smul (M : ModuleCat.{w} (CategoryAl
   rw [ModCat.linearTensor_smul]
   exact ConcreteCategory.congr_hom key y
 
-/-- The comparison `functorForgetIso` from the coend side, at a fixed right module, as a natural
-isomorphism of abelian-group functors whose source is the `R`-linear coend tensor product. -/
+/-- The comparison {name}`functorForgetIso` from the coend side, at a fixed right module, as a
+natural isomorphism of abelian-group functors whose source is the {lean}`R`-linear coend tensor
+product. -/
 private abbrev functorForgetIsoInvApp (M : ModuleCat.{w} (CategoryAlgebra C)ᵐᵒᵖ) :
     Functor.moduleCoeff ((moduleCatEquivModCat.{w} C).functor ⋙
         (ModCat.linearTensor R).obj ((moduleCatMulOppositeEquivModCatOp.{w} C).functor.obj M)) ≅
@@ -372,12 +392,14 @@ private theorem functorForgetIsoInvApp_inv_app_apply (M : ModuleCat.{w} (Categor
   ModCat.linearTensorForgetIso_inv_app_app_apply R _ _ _
 
 variable (C) in
-/-- **The balanced tensor product over the category algebra is the `R`-linear coend tensor
-product.** For an `R`-linear category `C` with finitely many objects, the balanced tensor product
-bifunctor over `Λ = CategoryAlgebra C`, valued in `R`-modules, is the `R`-linear coend tensor
-product bifunctor `ModCat.linearTensor R` over `C` along Mitchell's equivalences
-`moduleCatMulOppositeEquivModCatOp` and `moduleCatEquivModCat`, naturally in both modules. Its
-underlying maps are those of `functorForgetIso` (`functorLinearIso_hom_app_app_apply`). -/
+/-- *The balanced tensor product over the category algebra is the {lean}`R`-linear coend tensor
+product.* For an {lean}`R`-linear category {lean}`C` with finitely many objects, the balanced tensor
+product bifunctor over $`\Lambda = \operatorname{CategoryAlgebra}(C)`, valued in {lean}`R`-modules,
+is the {lean}`R`-linear coend tensor product bifunctor
+{name (full := TauCeti.ModCat.linearTensor)}`ModCat.linearTensor` of $`R` over {lean}`C` along
+Mitchell's equivalences {name}`moduleCatMulOppositeEquivModCatOp` and {name}`moduleCatEquivModCat`,
+naturally in both modules. Its underlying maps are those of {name}`functorForgetIso`
+({forward}`functorLinearIso_hom_app_app_apply`). -/
 def functorLinearIso :
     BalancedTensorProduct.functor.{w} R (CategoryAlgebra C) ≅
       (moduleCatMulOppositeEquivModCatOp.{w} C).functor ⋙ ModCat.linearTensor R ⋙
@@ -398,8 +420,8 @@ def functorLinearIso :
           ((ModCat.linearTensor_flip_map_hom_apply R _ _ _).symm.trans
             (congrArg _ (functorForgetIsoInvApp_inv_app_apply R _ N z).symm)))
 
-/-- The `R`-linear comparison `functorLinearIso` has the same underlying maps as
-`functorForgetIso`. -/
+/-- The {lean}`R`-linear comparison {name}`functorLinearIso` has the same underlying maps as
+{name}`functorForgetIso`. -/
 theorem functorLinearIso_hom_app_app_apply (M : ModuleCat.{w} (CategoryAlgebra C)ᵐᵒᵖ)
     (N : ModuleCat.{w} (CategoryAlgebra C))
     (z : ((BalancedTensorProduct.functor R (CategoryAlgebra C)).obj M).obj N) :
@@ -407,8 +429,8 @@ theorem functorLinearIso_hom_app_app_apply (M : ModuleCat.{w} (CategoryAlgebra C
   (Functor.isoOfModuleCoeffIso_inv_app_apply (functorForgetIsoInvApp R M) _ N z).trans
     (functorForgetIsoInvApp_inv_app_apply R M N z)
 
-/-- The inverse of the `R`-linear comparison `functorLinearIso` has the same underlying maps as
-the inverse of `functorForgetIso`. -/
+/-- The inverse of the {lean}`R`-linear comparison {name}`functorLinearIso` has the same underlying
+maps as the inverse of {name}`functorForgetIso`. -/
 theorem functorLinearIso_inv_app_app_apply (M : ModuleCat.{w} (CategoryAlgebra C)ᵐᵒᵖ)
     (N : ModuleCat.{w} (CategoryAlgebra C))
     (y : (((ModCat.linearTensor R).obj

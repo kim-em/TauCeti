@@ -12,22 +12,26 @@ public import TauCeti.LinearAlgebra.TensorAlgebra.Grading
 public import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Quotient
 import TauCeti.Algebra.GradedMonoid
 
+set_option doc.verso true
+
 /-!
 # The input-degree grading of the signed symmetric algebra
 
-The images of the input-degree pieces of the tensor algebra form an internal grading of
-`TauCeti.SignedSym G` over any commutative semiring `ι` equipped with `Module ι (Additive ℤˣ)`
-(such as `ℤ` or `ZMod 2`). Equivalently, its degree-`p` piece is spanned by words of homogeneous
-generators whose degrees sum to `p`. Homogeneous induction retains this total input degree.
-Multiplication adds degrees, generators preserve parity, and a degree-preserving (or
-coarsened-degree-compatible) linear map satisfying the Koszul relations extends homogeneously, in
-particular to a graded algebra map.
+The images of the input-degree pieces of the tensor algebra form an internal grading of the
+signed symmetric algebra {name}`TauCeti.SignedSym` of an input grading $`G` over any commutative
+semiring $`\iota` equipped with a {name}`Module` structure on $`\iota` over {name}`Additive`
+$`\mathbb{Z}^\times` (such as $`\mathbb{Z}` or
+{lean}`ZMod 2`). Equivalently, its degree-$`p` piece is spanned by words of homogeneous generators
+whose degrees sum to $`p`. Homogeneous induction retains this total input degree. Multiplication
+adds degrees, generators preserve parity, and a degree-preserving (or coarsened-degree-compatible)
+linear map satisfying the Koszul relations extends homogeneously, in particular to a graded algebra
+map.
 
-The construction of the free supercommutative algebra follows J. Pardon,
-*Contact homology and virtual fundamental cycles*, equation (1.1). Grading descent uses
-`TwoSidedIdeal.homogeneous_span` and `TauCeti.GradedAlgebra.isInternal_quotientPiece`, transported
-back to the actual `RingQuot` carrier by Mathlib's first isomorphism theorem. The grading and
-its universal property require no basis, flatness, or restriction on the characteristic.
+The construction of the free supercommutative algebra follows J. Pardon, _Contact homology and
+virtual fundamental cycles_, equation (1.1). Grading descent uses
+{name}`TwoSidedIdeal.homogeneous_span` and {name}`TauCeti.GradedAlgebra.isInternal_quotientPiece`,
+transported back to the actual {name}`RingQuot` carrier by Mathlib's first isomorphism theorem. The
+grading and its universal property require no basis, flatness, or restriction on the characteristic.
 -/
 
 public section
@@ -62,8 +66,8 @@ theorem isHomogeneous_ker_quotient :
 
 end SignedSym
 
-/-- The degree-`p` piece of the signed symmetric algebra: the image of the input-degree-`p`
-piece of the tensor algebra. -/
+/-- The degree-{lean}`p` piece of the signed symmetric algebra: the image of the
+input-degree-{lean}`p` piece of the tensor algebra. -/
 def signedSymPiece (G : InternalGrading R V ι) (p : ι) :
     Submodule R (SignedSym G) :=
   (tensorAlgebraPiece G p).map (SignedSym.quotient G).toLinearMap
@@ -182,7 +186,8 @@ theorem isHomogeneous_signedSymGenerator :
   LinearMap.isHomogeneous_def.2 fun _ _ hx => by
     simpa only [add_zero] using generator_mem_signedSymPiece G hx
 
-/-- The degree-`p` component of a generator is the generator of its degree-`p` component. -/
+/-- The degree-{lean}`p` component of a generator is the generator of its degree-{lean}`p`
+component. -/
 @[simp]
 theorem decompose_signedSymGenerator (x : V) (p : ι) :
     (DirectSum.decompose (signedSymPiece G) (SignedSym.generator G x) p : SignedSym G) =
@@ -218,8 +223,9 @@ theorem isHomogeneous_lift [SetLike.GradedMonoid 𝒜] (f : V →ₗ[R] A)
   simpa only [AlgHom.toLinearMap_apply, lift_quotient] using
     (isHomogeneous_tensorAlgebraLift G 𝒜 hf).map_mem hx
 
-/-- The universal extension is homogeneous of degree zero for a grading `ℬ` along an additive
-homomorphism `φ` from `ι` to `κ` when each degree-`p` generator maps into `ℬ (φ p)`. -/
+/-- The universal extension is homogeneous of degree zero for a grading {lean}`ℬ` along an additive
+homomorphism {lean}`φ` from {lean}`ι` to {lean}`κ` when each degree-{lean}`p` generator maps into
+$`\mathcal{B}(\varphi(p))`. -/
 theorem isHomogeneous_lift_coarsenGrading {κ : Type*} {F : Type*} [AddMonoid κ]
     [FunLike F ι κ] [AddMonoidHomClass F ι κ]
     (φ : F) (ℬ : κ → Submodule R A) [SetLike.GradedMonoid ℬ] (f : V →ₗ[R] A)
@@ -242,7 +248,7 @@ theorem isHomogeneous_lift_coarsenGrading {κ : Type*} {F : Type*} [AddMonoid κ
 variable [GradedAlgebra 𝒜]
 
 /-- The graded universal extension of a degree-preserving generator assignment satisfying
-the Koszul relations. Its underlying algebra map is `SignedSym.lift`. -/
+the Koszul relations. Its underlying algebra map is {name}`SignedSym.lift`. -/
 noncomputable def gradedLift (f : V →ₗ[R] A)
     (hr : ∀ (p q : ι) (x y : V), x ∈ G.piece p → y ∈ G.piece q →
       f x * f y = ((-1 : ℤˣ) ^ (p * q)) • (f y * f x))
@@ -297,7 +303,7 @@ theorem isHomogeneous_map (f : V →ₗ[R] W)
   simpa only [add_zero] using (isHomogeneous_signedSymGenerator H).comp hf
 
 /-- A degree-preserving linear map induces a graded algebra map of signed symmetric algebras.
-Its underlying algebra map is `SignedSym.map`. -/
+Its underlying algebra map is {name}`SignedSym.map`. -/
 noncomputable def gradedMap (f : V →ₗ[R] W) (hf : LinearMap.IsHomogeneous f G.piece H.piece 0) :
     signedSymPiece G →ₐᵍ[R] signedSymPiece H where
   toAlgHom := map G H f hf

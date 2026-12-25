@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of automorphisms that are the identity
 
-For nonzero vector spaces `V` and `W`, the tensor product `g ⊗ h` of two linear automorphisms is
-the identity of `V ⊗ W` exactly when `g` and `h` are multiplication by mutually inverse scalars
-(`TensorProduct.congr_eq_refl_iff`). The proof contracts `g v ⊗ h w = v ⊗ w` against dual
-vectors `φ`, `χ` with `φ v₀ = χ w₀ = 1`.
+For nonzero vector spaces $`V` and $`W`, the tensor product $`g \otimes h` of two linear
+automorphisms is the identity of $`V \otimes W` exactly when $`g` and $`h` are multiplication by
+mutually inverse scalars ({forward}`TensorProduct.congr_eq_refl_iff`). The proof contracts
+$`g v \otimes h w = v \otimes w` against dual vectors $`\varphi`, $`\chi` with
+$`\varphi v_0 = \chi w_0 = 1`.
 -/
 
 public section
@@ -24,8 +28,8 @@ namespace TensorProduct
 
 variable {K V W : Type*} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
 
-/-- For nonzero vector spaces `V` and `W`, the tensor product `g ⊗ h` of two automorphisms is the
-identity exactly when `g` and `h` are mutually inverse scalars. -/
+/-- For nonzero vector spaces {lean}`V` and {lean}`W`, the tensor product $`g \otimes h` of two
+automorphisms is the identity exactly when {lean}`g` and {lean}`h` are mutually inverse scalars. -/
 theorem congr_eq_refl_iff [Nontrivial V] [Nontrivial W] {g : V ≃ₗ[K] V} {h : W ≃ₗ[K] W} :
     TensorProduct.congr g h = LinearEquiv.refl K (V ⊗[K] W) ↔
       ∃ a : Kˣ, (∀ v, g v = (a : K) • v) ∧ ∀ w, h w = (a : K)⁻¹ • w := by

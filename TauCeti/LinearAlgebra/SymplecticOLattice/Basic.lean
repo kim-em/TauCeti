@@ -8,26 +8,31 @@ module
 public import TauCeti.LinearAlgebra.BilinearForm.Dual.Lattice
 public import TauCeti.LinearAlgebra.BilinearForm.BaseChange
 public import TauCeti.LinearAlgebra.Determinant.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symplectic lattices with an adjoint order action
 
-A `SymplecticOLattice O V` is a full integral lattice in a rational vector space `V`,
-stable under an action of a ring `O` with involution. Its rational alternating form is
-nondegenerate and makes the actions of `a` and `star a` adjoint. Integrality of the
-rational form gives the integer-valued pairing `SymplecticOLattice.integralPairing`.
+A {forward}`TauCeti.SymplecticOLattice` $`O` $`V` is a full integral lattice in a rational vector
+space $`V`, stable under an action of a ring $`O` with involution. Its rational alternating form is
+nondegenerate and makes the actions of $`a` and $`\operatorname{star}(a)` adjoint. Integrality of
+the rational form gives the integer-valued pairing
+{forward (full := TauCeti.SymplecticOLattice.integralPairing)}`SymplecticOLattice.integralPairing`.
 
 The ambient-space presentation retains the rationalization explicitly:
-`Submodule.rationalizationEquiv` identifies `ℚ ⊗[ℤ] L.lattice` with `V`.
+{name}`Submodule.rationalizationEquiv` identifies
+$`\mathbb{Q} \otimes_{\mathbb{Z}} L.\mathrm{lattice}` with $`V`.
 The action need not be faithful, and the zero lattice is permitted.
 
-The dual is constructed from `LinearMap.BilinForm.dualSubmodule`. Adjointness makes
-it an `O`-submodule. It is a full lattice containing the original lattice, with finite
-index, and its natural pairing with the original lattice is perfect over `ℤ`.
+The dual is constructed from {name}`LinearMap.BilinForm.dualSubmodule`. Adjointness makes
+it an $`O`-submodule. It is a full lattice containing the original lattice, with finite
+index, and its natural pairing with the original lattice is perfect over $`\mathbb{Z}`.
 
 ## References
 
-* K.-W. Lan, *Arithmetic compactifications of PEL-type Shimura varieties*, §1.2.1.
+* K.-W. Lan, _Arithmetic compactifications of PEL-type Shimura varieties_, §1.2.1.
 -/
 
 public section
@@ -41,8 +46,8 @@ namespace TauCeti
 variable (O V : Type*) [Ring O] [StarRing O] [AddCommGroup V] [Module ℚ V]
   [Module O V]
 
-/-- A full `O`-stable lattice in a rational vector space, equipped with an integral,
-nondegenerate alternating form for which `a` and `star a` are adjoint. -/
+/-- A full {lean}`O`-stable lattice in a rational vector space, equipped with an integral,
+nondegenerate alternating form for which $`a` and $`\operatorname{star}(a)` are adjoint. -/
 structure SymplecticOLattice where
   /-- The underlying order-stable submodule. -/
   toSubmodule : Submodule O V

@@ -12,85 +12,104 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Sum
 public import TauCeti.LinearAlgebra.Matrix.OfReal
 public import TauCeti.LinearAlgebra.TotallyReal.Complex
 import TauCeti.Analysis.Matrix.Cayley
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The real subspace of `ℂⁿ` and its images under matrices
+# The real subspace of $`\mathbb{C}^n` and its images under matrices
 
-The real subspace `ℝⁿ ⊆ ℂⁿ` of vectors with real coordinates (`TauCeti.realSubspace`) is maximal
-totally real. Its image `M ℝⁿ` under a complex matrix (`Matrix.realImage`) is the real span of the
-columns of `M`. It is again maximal totally real exactly when `M` is invertible, and it only
-depends on `M` up to right multiplication by an invertible real matrix: two invertible matrices
-with the same image of `ℝⁿ` differ by such a matrix, which is orthogonal when both have columns
-orthonormal for the real inner product `Re ⟪·, ·⟫`. For unitary `M` it is moreover isotropic for
-the standard symplectic form `Im ⟪·, ·⟫` of `ℂⁿ`, hence Lagrangian.
+The real subspace $`\mathbb{R}^n \subseteq \mathbb{C}^n` of vectors with real coordinates
+({forward}`TauCeti.realSubspace`) is maximal totally real. Its image $`M \mathbb{R}^n` under a
+complex matrix ({forward}`Matrix.realImage`) is the real span of the columns of $`M`. It is again
+maximal totally real exactly when $`M` is invertible, and it only depends on $`M` up to right
+multiplication by an invertible real matrix: two invertible matrices with the same image of
+$`\mathbb{R}^n` differ by such a matrix, which is orthogonal when both have columns orthonormal for
+the real inner product $`\operatorname{Re} \langle \cdot, \cdot \rangle`. For unitary $`M` it is
+moreover isotropic for the standard symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle` of $`\mathbb{C}^n`, hence Lagrangian.
 
-For a real matrix `S`, the image of `ℝⁿ` under `S + i` is the subspace `{S y + i y | y ∈ ℝⁿ}`. It
-meets `ℝⁿ` only in `0` and determines `S`, and for symmetric `S` it is Lagrangian. Every
-Lagrangian subspace transverse to `ℝⁿ` arises in this way, as the graph of a symmetric matrix over
-`i ℝⁿ` (McDuff–Salamon, Section 2.3), although that surjectivity is not needed and not proved here.
+For a real matrix $`S`, the image of $`\mathbb{R}^n` under $`S + i` is the subspace
+$`\{S y + i y \mid y \in \mathbb{R}^n\}`. It meets $`\mathbb{R}^n` only in $`0` and determines $`S`,
+and for symmetric $`S` it is Lagrangian. Every Lagrangian subspace transverse to $`\mathbb{R}^n`
+arises in this way, as the graph of a symmetric matrix over $`i \mathbb{R}^n` (McDuff–Salamon,
+Section 2.3), although that surjectivity is not needed and not proved here.
 
 ## Main declarations
 
-* `TauCeti.realSubspace`: the real subspace `ℝⁿ ⊆ ℂⁿ`, which is maximal totally real
-  (`TauCeti.isMaximalTotallyReal_realSubspace`). It is the orthogonal complement of `i ℝⁿ` for
-  the real inner product `Re ⟪·, ·⟫`
-  (`TauCeti.forall_re_inner_I_smul_eq_zero_iff_mem_realSubspace`).
-* `Matrix.realImage`: the image `M ℝⁿ` of `ℝⁿ` under a complex matrix `M`, maximal totally real
-  exactly for invertible `M` (`Matrix.isMaximalTotallyReal_realImage_iff`).
-* `Matrix.realImage_mul_map_ofReal`, `Matrix.exists_eq_mul_map_ofReal`: `M ℝⁿ` determines an
-  invertible `M` up to right multiplication by an invertible real matrix; in particular a nonzero
-  real scalar does not change it (`Matrix.realImage_smul`).
-* `Matrix.exists_mem_orthogonalGroup_eq_mul_map_ofReal`: for frames orthonormal for `Re ⟪·, ·⟫`,
-  that real matrix is orthogonal.
-* `Matrix.realImage_map_star_eq_of_realImage_eq`: conjugating the entries of `M` conjugates
-  `M ℝⁿ`, so the image of `ℝⁿ` under `M.map star` depends only on `M ℝⁿ`.
-* `Matrix.finrank_realImage_mul_inf_realImage`: an invertible `A` preserves the dimension of
-  intersections, so `A M ℝⁿ ∩ A ℝⁿ` and `M ℝⁿ ∩ ℝⁿ` have the same dimension.
-* `Matrix.realImage_symplecticSum_congr`: the image of the real points under a symplectic direct
-  sum of invertible matrices only depends on their images under the blocks.
-* `Matrix.realImage_submatrix`: reindexing `M` along an equivalence of the index types permutes the
-  coordinates of `M ℝⁿ`.
-* `Matrix.GeneralLinearGroup.realImage_ofEuclideanCLE`: the image of `ℝⁿ` under the matrix of a
-  continuous linear automorphism of `ℂⁿ` is its image under the automorphism.
-* `TauCeti.im_inner_eq_zero_of_mem_realImage`: the subspace `U ℝⁿ` is isotropic for
-  `Im ⟪·, ·⟫` when `U` is unitary; in matrix form, the columns of a unitary `U` are orthonormal
-  for `Re ⟪·, ·⟫` and orthogonal for `Im ⟪·, ·⟫`
-  (`Matrix.map_re_conjTranspose_mul_self_of_mem_unitaryGroup`,
-  `Matrix.map_im_conjTranspose_mul_self_of_mem_unitaryGroup`).
-* `Matrix.det_ne_zero_of_map_im_conjTranspose_mul_self_eq_zero`: a frame whose columns are
-  real-linearly independent and orthogonal for `Im ⟪·, ·⟫` is invertible.
-* `Matrix.lagrangianChartFrame`: the complex matrix `S + i` of a real matrix `S`, invertible for
-  symmetric `S` (`Matrix.det_lagrangianChartFrame_ne_zero`).
-* `Matrix.lagrangianChart`: the subspace `{S y + i y | y ∈ ℝⁿ}`, with its membership criterion
-  (`Matrix.mem_lagrangianChart`). It meets `ℝⁿ` only in `0`
-  (`Matrix.lagrangianChart_inf_realSubspace`) and determines `S` (`Matrix.lagrangianChart_inj`).
-  For symmetric `S` it is maximal totally real (`Matrix.isMaximalTotallyReal_lagrangianChart`) and
-  isotropic for `Im ⟪·, ·⟫` (`Matrix.im_inner_eq_zero_of_mem_lagrangianChart`), hence Lagrangian.
-* `Matrix.lagrangianChartCLE`: for symmetric `S`, the automorphism `S + i` of `ℂⁿ`, mapping `ℝⁿ`
-  onto the chart subspace (`Matrix.map_lagrangianChartCLE`) and continuous in `S`
-  (`Matrix.continuous_lagrangianChartCLE`).
-* `Matrix.lagrangianChart_smul_one`: the chart subspace of a scalar matrix `s` is the rotation
-  `e^{iα} ℝⁿ` of `ℝⁿ` by the angle `α = π / 2 - arctan s` of `s + i`.
-* `Matrix.lagrangianChart_mul_mul_inv`: an invertible real matrix `P` maps the chart subspace of
-  `S` onto that of `P S P⁻¹`; for orthogonal `O` this is the chart of `O S Oᵀ`
-  (`Matrix.lagrangianChart_mul_mul_transpose`).
-* `Matrix.realImage_one_add_I_smul_eq_lagrangianChart_inv`: the graph `{x + i A x}` of an
-  invertible real matrix `A` is the chart subspace of `A⁻¹`.
-* `Matrix.lagrangianChart_fromBlocks_diagonal`: the chart subspace of a block-diagonal matrix is the
-  direct sum of the chart subspaces of its blocks.
-* `Matrix.complexFrame`: the real linear map `x ↦ X x + i Y x` from `ℝⁿ` to `ℂⁿ` of two real
-  matrices, on which `Im ⟪·, ·⟫` reads `⟨X u, Y' u'⟩ - ⟨Y u, X' u'⟩`
-  (`Matrix.im_inner_complexFrame`). The frame `x ↦ X x + i Y x` sends exactly the kernel of `Y`
-  into `ℝⁿ` (`Matrix.comap_complexFrame_realSubspace`).
-* `Matrix.realImage_one_add_I_smul_eq_range_complexFrame`: the graph `{x + i A x}` of a real
-  matrix `A` is the range of the frame `x ↦ x + i A x`.
-* `Matrix.realImage_one_add_I_smul_inf_realImage_one_add_I_smul`,
-  `Matrix.finrank_realImage_one_add_I_smul_inf_realImage_one_add_I_smul`: the graphs of `A` and `B`
-  meet in the image of the kernel of `A - B`, of the same dimension.
+* {forward}`TauCeti.realSubspace`: the real subspace $`\mathbb{R}^n \subseteq \mathbb{C}^n`, which
+  is maximal totally real ({forward}`TauCeti.isMaximalTotallyReal_realSubspace`). It is the
+  orthogonal complement of $`i \mathbb{R}^n` for the real inner product
+  $`\operatorname{Re} \langle \cdot, \cdot \rangle`
+  ({forward}`TauCeti.forall_re_inner_I_smul_eq_zero_iff_mem_realSubspace`).
+* {forward}`Matrix.realImage`: the image $`M \mathbb{R}^n` of $`\mathbb{R}^n` under a complex matrix
+  $`M`, maximal totally real exactly for invertible $`M`
+  ({forward}`Matrix.isMaximalTotallyReal_realImage_iff`).
+* {forward}`Matrix.realImage_mul_map_ofReal`, {forward}`Matrix.exists_eq_mul_map_ofReal`:
+  $`M \mathbb{R}^n` determines an invertible $`M` up to right multiplication by an invertible real
+  matrix; in particular a nonzero real scalar does not change it ({forward}`Matrix.realImage_smul`).
+* {forward}`Matrix.exists_mem_orthogonalGroup_eq_mul_map_ofReal`: for frames orthonormal for
+  $`\operatorname{Re} \langle \cdot, \cdot \rangle`, that real matrix is orthogonal.
+* {forward}`Matrix.realImage_map_star_eq_of_realImage_eq`: conjugating the entries of $`M`
+  conjugates $`M \mathbb{R}^n`, so the image of $`\mathbb{R}^n` under {name}`Matrix.map` of $`M`
+  with {name}`star` depends only on $`M \mathbb{R}^n`.
+* {forward}`Matrix.finrank_realImage_mul_inf_realImage`: an invertible $`A` preserves the dimension
+  of intersections, so $`A M \mathbb{R}^n \cap A \mathbb{R}^n` and
+  $`M \mathbb{R}^n \cap \mathbb{R}^n` have the same dimension.
+* {forward}`Matrix.realImage_symplecticSum_congr`: the image of the real points under a symplectic
+  direct sum of invertible matrices only depends on their images under the blocks.
+* {forward}`Matrix.realImage_submatrix`: reindexing $`M` along an equivalence of the index types
+  permutes the coordinates of $`M \mathbb{R}^n`.
+* {forward}`Matrix.GeneralLinearGroup.realImage_ofEuclideanCLE`: the image of $`\mathbb{R}^n` under
+  the matrix of a continuous linear automorphism of $`\mathbb{C}^n` is its image under the
+  automorphism.
+* {forward}`TauCeti.im_inner_eq_zero_of_mem_realImage`: the subspace $`U \mathbb{R}^n` is isotropic
+  for $`\operatorname{Im} \langle \cdot, \cdot \rangle` when $`U` is unitary; in matrix form, the
+  columns of a unitary $`U` are orthonormal for $`\operatorname{Re} \langle \cdot, \cdot \rangle`
+  and orthogonal for $`\operatorname{Im} \langle \cdot, \cdot \rangle`
+  ({forward}`Matrix.map_re_conjTranspose_mul_self_of_mem_unitaryGroup`,
+  {forward}`Matrix.map_im_conjTranspose_mul_self_of_mem_unitaryGroup`).
+* {forward}`Matrix.det_ne_zero_of_map_im_conjTranspose_mul_self_eq_zero`: a frame whose columns are
+  real-linearly independent and orthogonal for $`\operatorname{Im} \langle \cdot, \cdot \rangle` is
+  invertible.
+* {forward}`Matrix.lagrangianChartFrame`: the complex matrix $`S + i` of a real matrix $`S`,
+  invertible for symmetric $`S` ({forward}`Matrix.det_lagrangianChartFrame_ne_zero`).
+* {forward}`Matrix.lagrangianChart`: the subspace $`\{S y + i y \mid y \in \mathbb{R}^n\}`, with its
+  membership criterion ({forward}`Matrix.mem_lagrangianChart`). It meets $`\mathbb{R}^n` only in
+  $`0` ({forward}`Matrix.lagrangianChart_inf_realSubspace`) and determines $`S`
+  ({forward}`Matrix.lagrangianChart_inj`). For symmetric $`S` it is maximal totally real
+  ({forward}`Matrix.isMaximalTotallyReal_lagrangianChart`) and isotropic for
+  $`\operatorname{Im} \langle \cdot, \cdot \rangle`
+  ({forward}`Matrix.im_inner_eq_zero_of_mem_lagrangianChart`), hence Lagrangian.
+* {forward}`Matrix.lagrangianChartCLE`: for symmetric $`S`, the automorphism $`S + i` of
+  $`\mathbb{C}^n`, mapping $`\mathbb{R}^n` onto the chart subspace
+  ({forward}`Matrix.map_lagrangianChartCLE`) and continuous in $`S`
+  ({forward}`Matrix.continuous_lagrangianChartCLE`).
+* {forward}`Matrix.lagrangianChart_smul_one`: the chart subspace of a scalar matrix $`s` is the
+  rotation $`e^{i\alpha} \mathbb{R}^n` of $`\mathbb{R}^n` by the angle
+  $`\alpha = \pi / 2 - \operatorname{arctan}(s)` of $`s + i`.
+* {forward}`Matrix.lagrangianChart_mul_mul_inv`: an invertible real matrix $`P` maps the chart
+  subspace of $`S` onto that of $`P S P^{-1}`; for orthogonal $`O` this is the chart of $`O S O^T`
+  ({forward}`Matrix.lagrangianChart_mul_mul_transpose`).
+* {forward}`Matrix.realImage_one_add_I_smul_eq_lagrangianChart_inv`: the graph $`\{x + i A x\}` of
+  an invertible real matrix $`A` is the chart subspace of $`A^{-1}`.
+* {forward}`Matrix.lagrangianChart_fromBlocks_diagonal`: the chart subspace of a block-diagonal
+  matrix is the direct sum of the chart subspaces of its blocks.
+* {forward}`Matrix.complexFrame`: the real linear map $`x \mapsto X x + i Y x` from $`\mathbb{R}^n`
+  to $`\mathbb{C}^n` of two real matrices, on which
+  $`\operatorname{Im} \langle \cdot, \cdot \rangle` reads
+  $`\langle X u, Y' u'\rangle - \langle Y u, X' u'\rangle`
+  ({forward}`Matrix.im_inner_complexFrame`). The frame $`x \mapsto X x + i Y x` sends exactly the
+  kernel of $`Y` into $`\mathbb{R}^n` ({forward}`Matrix.comap_complexFrame_realSubspace`).
+* {forward}`Matrix.realImage_one_add_I_smul_eq_range_complexFrame`: the graph $`\{x + i A x\}` of a
+  real matrix $`A` is the range of the frame $`x \mapsto x + i A x`.
+* {forward}`Matrix.realImage_one_add_I_smul_inf_realImage_one_add_I_smul`,
+  {forward}`Matrix.finrank_realImage_one_add_I_smul_inf_realImage_one_add_I_smul`: the graphs of
+  $`A` and $`B` meet in the image of the kernel of $`A - B`, of the same dimension.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University
   Press, 2017, Section 2.3 (the open cell of Lagrangians transverse to a fixed one as symmetric
   matrices).
 -/
@@ -103,7 +122,7 @@ namespace TauCeti
 
 variable (n : Type*)
 
-/-- The real subspace `ℝⁿ ⊆ ℂⁿ` of vectors with real coordinates. -/
+/-- The real subspace $`\mathbb{R}^n \subseteq \mathbb{C}^n` of vectors with real coordinates. -/
 def realSubspace : Submodule ℝ (EuclideanSpace ℂ n) where
   carrier := {v | ∀ i, (v i).im = 0}
   add_mem' {v w} hv hw i := by simp [hv i, hw i]
@@ -112,13 +131,13 @@ def realSubspace : Submodule ℝ (EuclideanSpace ℂ n) where
 
 variable {n}
 
-/-- A vector lies in `ℝⁿ` exactly when all its coordinates are real. -/
+/-- A vector lies in $`\mathbb{R}^n` exactly when all its coordinates are real. -/
 @[simp]
 theorem mem_realSubspace {v : EuclideanSpace ℂ n} : v ∈ realSubspace n ↔ ∀ i, (v i).im = 0 :=
   Iff.rfl
 
-/-- The real subspace `ℝⁿ` is maximal totally real in `ℂⁿ`: every vector is uniquely the sum of
-a real vector and `i` times a real vector. -/
+/-- The real subspace $`\mathbb{R}^n` is maximal totally real in $`\mathbb{C}^n`: every vector is
+uniquely the sum of a real vector and $`i` times a real vector. -/
 theorem isMaximalTotallyReal_realSubspace :
     IsMaximalTotallyReal ((LinearMap.lsmul ℂ (EuclideanSpace ℂ n) Complex.I).restrictScalars ℝ)
       (realSubspace n) := by
@@ -142,8 +161,10 @@ theorem isMaximalTotallyReal_realSubspace :
     apply Complex.ext <;> simp [re, im]
 
 open scoped InnerProductSpace in
-/-- For the real subspace `ℝⁿ ⊆ ℂⁿ`, a vector `w` satisfies `Re ⟪i v, w⟫ = 0` for all `v ∈ ℝⁿ`
-exactly when `w ∈ ℝⁿ`: the orthogonal complement of `i ℝⁿ` for `Re ⟪·, ·⟫` is `ℝⁿ`. -/
+/-- For the real subspace $`\mathbb{R}^n \subseteq \mathbb{C}^n`, a vector {lean}`w` satisfies
+$`\operatorname{Re} \langle i v, w \rangle = 0` for all $`v \in \mathbb{R}^n` exactly when
+$`w \in \mathbb{R}^n`: the orthogonal complement of $`i \mathbb{R}^n` for
+$`\operatorname{Re} \langle \cdot, \cdot \rangle` is $`\mathbb{R}^n`. -/
 theorem forall_re_inner_I_smul_eq_zero_iff_mem_realSubspace [Fintype n]
     {w : EuclideanSpace ℂ n} :
     (∀ v ∈ realSubspace n, (⟪Complex.I • v, w⟫_ℂ).re = 0) ↔ w ∈ realSubspace n := by
@@ -163,19 +184,19 @@ open TauCeti
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The image `M ℝⁿ` of the real subspace `ℝⁿ ⊆ ℂⁿ` under a complex matrix `M`, the real span of
-the columns of `M`. -/
+/-- The image $`M \mathbb{R}^n` of the real subspace $`\mathbb{R}^n \subseteq \mathbb{C}^n` under a
+complex matrix {lean}`M`, the real span of the columns of {lean}`M`. -/
 def realImage (M : Matrix n n ℂ) : Submodule ℝ (EuclideanSpace ℂ n) :=
   (realSubspace n).map
     (((toEuclideanCLM (𝕜 := ℂ) M : EuclideanSpace ℂ n →L[ℂ] EuclideanSpace ℂ n) :
       EuclideanSpace ℂ n →ₗ[ℂ] EuclideanSpace ℂ n).restrictScalars ℝ)
 
-/-- The vectors of `M ℝⁿ` are the images under `M` of the real vectors. -/
+/-- The vectors of $`M \mathbb{R}^n` are the images under {lean}`M` of the real vectors. -/
 theorem mem_realImage {M : Matrix n n ℂ} {v : EuclideanSpace ℂ n} :
     v ∈ M.realImage ↔ ∃ x ∈ realSubspace n, toEuclideanCLM (𝕜 := ℂ) M x = v := by
   simp [realImage]
 
-/-- The vectors of `M ℝⁿ` are the vectors `M x` for `x` with real coordinates. -/
+/-- The vectors of $`M \mathbb{R}^n` are the vectors $`M x` for $`x` with real coordinates. -/
 theorem mem_realImage_iff_exists_mulVec {M : Matrix n n ℂ} {v : EuclideanSpace ℂ n} :
     v ∈ M.realImage ↔ ∃ x : n → ℝ, WithLp.toLp 2 (M *ᵥ fun k ↦ (x k : ℂ)) = v := by
   rw [mem_realImage]
@@ -188,7 +209,7 @@ theorem mem_realImage_iff_exists_mulVec {M : Matrix n n ℂ} {v : EuclideanSpace
     exact ⟨WithLp.toLp 2 fun k ↦ (x k : ℂ), mem_realSubspace.2 fun _ ↦ by simp,
       by simp [toEuclideanCLM_apply, toLpLin_apply]⟩
 
-/-- The image of `ℝⁿ` under an invertible matrix is its image under the continuous linear
+/-- The image of $`\mathbb{R}^n` under an invertible matrix is its image under the continuous linear
 equivalence of the matrix. -/
 theorem realImage_eq_map_toEuclideanCLE {M : Matrix n n ℂ} (hM : M.det ≠ 0) :
     M.realImage = (realSubspace n).map
@@ -199,14 +220,14 @@ theorem realImage_eq_map_toEuclideanCLE {M : Matrix n n ℂ} (hM : M.det ≠ 0) 
   ext v
   simp
 
-/-- The image of `ℝⁿ` under an invertible matrix is maximal totally real. -/
+/-- The image of $`\mathbb{R}^n` under an invertible matrix is maximal totally real. -/
 theorem isMaximalTotallyReal_realImage {M : Matrix n n ℂ} (hM : M.det ≠ 0) :
     IsMaximalTotallyReal ((LinearMap.lsmul ℂ (EuclideanSpace ℂ n) Complex.I).restrictScalars ℝ)
       M.realImage := by
   rw [realImage_eq_map_toEuclideanCLE hM]
   exact isMaximalTotallyReal_realSubspace.map_linearEquiv _
 
-/-- The image of `ℝⁿ` under a matrix is maximal totally real exactly when the matrix is
+/-- The image of $`\mathbb{R}^n` under a matrix is maximal totally real exactly when the matrix is
 invertible. -/
 theorem isMaximalTotallyReal_realImage_iff {M : Matrix n n ℂ} :
     IsMaximalTotallyReal ((LinearMap.lsmul ℂ (EuclideanSpace ℂ n) Complex.I).restrictScalars ℝ)
@@ -228,9 +249,10 @@ theorem isMaximalTotallyReal_realImage_iff {M : Matrix n n ℂ} :
   obtain ⟨x, hx⟩ := hle (h.sup_eq_top ▸ Submodule.mem_top : WithLp.toLp 2 w ∈ _)
   exact ⟨x.ofLp, by simpa using congrArg WithLp.ofLp hx⟩
 
-/-- **A Lagrangian frame is invertible.** If the columns of `M` are pairwise orthogonal for the
-symplectic form `Im ⟪·, ·⟫`, so that `M ℝⁿ` is isotropic, and linearly independent over `ℝ`, then
-`M` is invertible: `M ℝⁿ` is then Lagrangian, hence totally real. -/
+/-- *A Lagrangian frame is invertible.* If the columns of {lean}`M` are pairwise orthogonal for the
+symplectic form $`\operatorname{Im} \langle \cdot, \cdot \rangle`, so that $`M \mathbb{R}^n` is
+isotropic, and linearly independent over $`\mathbb{R}`, then {lean}`M` is invertible:
+$`M \mathbb{R}^n` is then Lagrangian, hence totally real. -/
 theorem det_ne_zero_of_map_im_conjTranspose_mul_self_eq_zero {M : Matrix n n ℂ}
     (hM : (Mᴴ * M).map Complex.im = 0)
     (hinj : ∀ x : n → ℝ, M *ᵥ (fun k ↦ (x k : ℂ)) = 0 → x = 0) : M.det ≠ 0 := by
@@ -269,20 +291,22 @@ theorem det_ne_zero_of_map_im_conjTranspose_mul_self_eq_zero {M : Matrix n n ℂ
     · simpa [x] using congrFun hx k
     · simpa [y] using congrFun hy k)
 
-/-- The columns of a unitary matrix are orthonormal for `Re ⟪·, ·⟫`. -/
+/-- The columns of a unitary matrix are orthonormal for
+$`\operatorname{Re} \langle \cdot, \cdot \rangle`. -/
 theorem map_re_conjTranspose_mul_self_of_mem_unitaryGroup {U : Matrix n n ℂ}
     (hU : U ∈ unitaryGroup n ℂ) : (Uᴴ * U).map Complex.re = 1 := by
   rw [← star_eq_conjTranspose, Unitary.star_mul_self_of_mem hU,
     Matrix.map_one _ Complex.zero_re Complex.one_re]
 
-/-- The columns of a unitary matrix are orthogonal for the symplectic form `Im ⟪·, ·⟫`. -/
+/-- The columns of a unitary matrix are orthogonal for the symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`. -/
 theorem map_im_conjTranspose_mul_self_of_mem_unitaryGroup {U : Matrix n n ℂ}
     (hU : U ∈ unitaryGroup n ℂ) : (Uᴴ * U).map Complex.im = 0 := by
   rw [← star_eq_conjTranspose, Unitary.star_mul_self_of_mem hU]
   ext i j
   by_cases h : i = j <;> simp [h]
 
-/-- A real matrix maps `ℝⁿ` into itself. -/
+/-- A real matrix maps $`\mathbb{R}^n` into itself. -/
 theorem realImage_map_ofReal_le (N : Matrix n n ℝ) :
     (N.map ((↑) : ℝ → ℂ)).realImage ≤ realSubspace n := by
   rintro _ ⟨v, hv, rfl⟩ i
@@ -291,8 +315,8 @@ theorem realImage_map_ofReal_le (N : Matrix n n ℝ) :
     Complex.ofReal_im, zero_mul, add_zero]
   simp [(mem_realSubspace.1 hv)]
 
-/-- The image of `ℝⁿ` under a product is the image under the left factor of its image under the
-right factor. -/
+/-- The image of $`\mathbb{R}^n` under a product is the image under the left factor of its image
+under the right factor. -/
 theorem realImage_mul (M N : Matrix n n ℂ) :
     (M * N).realImage = N.realImage.map
       (((toEuclideanCLM (𝕜 := ℂ) M : EuclideanSpace ℂ n →L[ℂ] EuclideanSpace ℂ n) :
@@ -302,8 +326,8 @@ theorem realImage_mul (M N : Matrix n n ℂ) :
   ext v
   simp [map_mul]
 
-/-- An invertible matrix `A` carries `M ℝⁿ ∩ ℝⁿ` onto `A M ℝⁿ ∩ A ℝⁿ`, so the two intersections
-have the same dimension. -/
+/-- An invertible matrix {lean}`A` carries $`M \mathbb{R}^n \cap \mathbb{R}^n` onto
+$`A M \mathbb{R}^n \cap A \mathbb{R}^n`, so the two intersections have the same dimension. -/
 theorem finrank_realImage_mul_inf_realImage {A : Matrix n n ℂ} (hA : A.det ≠ 0)
     (M : Matrix n n ℂ) :
     Module.finrank ℝ ((A * M).realImage ⊓ A.realImage : Submodule ℝ (EuclideanSpace ℂ n)) =
@@ -320,7 +344,7 @@ theorem finrank_realImage_mul_inf_realImage {A : Matrix n n ℂ} (hA : A.det ≠
     exact congrArg (fun f ↦ (realSubspace n).map f) (LinearMap.ext fun v ↦ by simp [e])
   rw [hAM, hA', ← Submodule.map_inf _ e.injective, LinearEquiv.finrank_map_eq]
 
-/-- An invertible real matrix maps `ℝⁿ` onto itself. -/
+/-- An invertible real matrix maps $`\mathbb{R}^n` onto itself. -/
 @[simp]
 theorem realImage_map_ofReal {N : Matrix n n ℝ} (hN : IsUnit N) :
     (N.map ((↑) : ℝ → ℂ)).realImage = realSubspace n := by
@@ -333,14 +357,15 @@ theorem realImage_map_ofReal {N : Matrix n n ℝ} (hN : IsUnit N) :
   refine ⟨_, realImage_map_ofReal_le N⁻¹ ⟨v, hv, rfl⟩, ?_⟩
   simpa using h
 
-/-- Multiplying on the right by an invertible real matrix does not change `M ℝⁿ`. -/
+/-- Multiplying on the right by an invertible real matrix does not change $`M \mathbb{R}^n`. -/
 @[simp]
 theorem realImage_mul_map_ofReal (M : Matrix n n ℂ) {N : Matrix n n ℝ} (hN : IsUnit N) :
     (M * N.map ((↑) : ℝ → ℂ)).realImage = M.realImage := by
   rw [realImage_mul, realImage_map_ofReal hN, realImage]
 
-/-- **Reindexing permutes the image of `ℝⁿ`.** Reindexing a matrix `M` along an equivalence
-`e : m ≃ n` of the index types reindexes the coordinates of `M ℝⁿ` along `e`. -/
+/-- *Reindexing permutes the image of $`\mathbb{R}^n`.* Reindexing a matrix {lean}`M` along an
+equivalence $`e : m \simeq n` of the index types reindexes the coordinates of $`M \mathbb{R}^n`
+along {lean}`e`. -/
 theorem realImage_submatrix {m : Type*} [Fintype m] [DecidableEq m] (M : Matrix n n ℂ)
     (e : m ≃ n) :
     (M.submatrix e e).realImage = M.realImage.map
@@ -358,9 +383,10 @@ theorem realImage_submatrix {m : Type*} [Fintype m] [DecidableEq m] (M : Matrix 
     ext i
     simp [submatrix_mulVec_equiv, Function.comp_def]
 
-/-- **Conjugating the entries preserves equality of the images of `ℝⁿ`.** On a real vector `x`,
-the matrix `M.map star` takes the value `conj (M x)`, so `(M.map star) ℝⁿ` is the conjugate of
-`M ℝⁿ` and depends only on it. -/
+/-- *Conjugating the entries preserves equality of the images of $`\mathbb{R}^n`.* On a real vector
+$`x`, the matrix {lean}`M.map star` takes the value $`\operatorname{conj}(M(x))`, so the image of
+$`\mathbb{R}^n` under {lean}`M.map star` is the conjugate of $`M \mathbb{R}^n` and depends only on
+it. -/
 theorem realImage_map_star_eq_of_realImage_eq {M N : Matrix n n ℂ}
     (h : M.realImage = N.realImage) : (M.map star).realImage = (N.map star).realImage := by
   have hval (P : Matrix n n ℂ) {x : EuclideanSpace ℂ n} (hx : x ∈ realSubspace n) (i : n) :
@@ -379,7 +405,7 @@ theorem realImage_map_star_eq_of_realImage_eq {M N : Matrix n n ℂ}
     rw [hval N hy, hyx, hval M hx]
   exact le_antisymm (key h.le) (key h.ge)
 
-/-- Multiplying by a nonzero real scalar does not change `M ℝⁿ`. -/
+/-- Multiplying by a nonzero real scalar does not change $`M \mathbb{R}^n`. -/
 @[simp]
 theorem realImage_smul (M : Matrix n n ℂ) {r : ℝ} (hr : r ≠ 0) :
     (r • M).realImage = M.realImage := by
@@ -387,8 +413,8 @@ theorem realImage_smul (M : Matrix n n ℂ) {r : ℝ} (hr : r ≠ 0) :
     rw [Matrix.map_smul _ _ (by simp), Matrix.map_one _ (by simp) (by simp), mul_smul_comm, mul_one]
   rw [h, realImage_mul_map_ofReal _ ((isUnit_iff_isUnit_det _).2 (by simp [hr]))]
 
-/-- Two invertible complex matrices with the same image of `ℝⁿ` differ by a real matrix on the
-right. -/
+/-- Two invertible complex matrices with the same image of $`\mathbb{R}^n` differ by a real matrix
+on the right. -/
 theorem exists_eq_mul_map_ofReal {M M' : GL n ℂ}
     (h : (M : Matrix n n ℂ).realImage = (M' : Matrix n n ℂ).realImage) :
     ∃ O : Matrix n n ℝ, (M' : Matrix n n ℂ) = M * O.map ((↑) : ℝ → ℂ) := by
@@ -415,8 +441,10 @@ theorem exists_eq_mul_map_ofReal {M M' : GL n ℂ}
     apply Complex.ext <;> simp [hX i j]
   rw [hX', ← mul_assoc, Units.mul_inv, one_mul]
 
-/-- Two invertible complex matrices with the same image of `ℝⁿ`, whose columns are orthonormal for
-the real inner product `Re ⟪·, ·⟫`, differ by a real orthogonal matrix on the right. -/
+/-- Two invertible complex matrices with the same image of $`\mathbb{R}^n`, whose columns are
+orthonormal for the real inner product $`\operatorname{Re} \langle \cdot, \cdot \rangle`, differ by
+a real orthogonal matrix on the right.
+-/
 theorem exists_mem_orthogonalGroup_eq_mul_map_ofReal {M M' : GL n ℂ}
     (h : (M : Matrix n n ℂ).realImage = (M' : Matrix n n ℂ).realImage)
     (hM : ((M : Matrix n n ℂ)ᴴ * M).map Complex.re = 1)
@@ -427,8 +455,8 @@ theorem exists_mem_orthogonalGroup_eq_mul_map_ofReal {M M' : GL n ℂ}
   have := map_re_conjTranspose_mul_self_mul_map_ofReal (M : Matrix n n ℂ) O
   rwa [← hO, hM', hM, mul_one, eq_comm] at this
 
-/-- The image of `ℝ^{(n ⊕ m) ⊕ (n ⊕ m)}` under a symplectic direct sum of invertible matrices only
-depends on the images of the real points under the two blocks. -/
+/-- The image of $`\mathbb{R}^{(n \oplus m) \oplus (n \oplus m)}` under a symplectic direct sum of
+invertible matrices only depends on the images of the real points under the two blocks. -/
 theorem realImage_symplecticSum_congr {m : Type*} [Fintype m] [DecidableEq m]
     {M M' : GL (n ⊕ n) ℂ} {N N' : GL (m ⊕ m) ℂ}
     (hM : (M : Matrix (n ⊕ n) (n ⊕ n) ℂ).realImage =
@@ -456,8 +484,8 @@ theorem realImage_symplecticSum_congr {m : Type*} [Fintype m] [DecidableEq m]
     exact Submodule.map_mono (realImage_map_ofReal_le _)
   exact le_antisymm (key hM.symm hN.symm) (key hM hN)
 
-/-- The image of `ℝⁿ` under the matrix of a continuous linear automorphism of `ℂⁿ` is its image
-under the automorphism. -/
+/-- The image of $`\mathbb{R}^n` under the matrix of a continuous linear automorphism of
+$`\mathbb{C}^n` is its image under the automorphism. -/
 theorem GeneralLinearGroup.realImage_ofEuclideanCLE
     (D : EuclideanSpace ℂ n ≃L[ℂ] EuclideanSpace ℂ n) :
     (GeneralLinearGroup.ofEuclideanCLE D : Matrix n n ℂ).realImage =
@@ -473,8 +501,9 @@ open Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The image of `ℝⁿ` under a unitary matrix is isotropic for the standard symplectic form
-`Im ⟪·, ·⟫` of `ℂⁿ`; being maximal totally real, it is a Lagrangian subspace. -/
+/-- The image of $`\mathbb{R}^n` under a unitary matrix is isotropic for the standard symplectic
+form $`\operatorname{Im} \langle \cdot, \cdot \rangle` of $`\mathbb{C}^n`; being maximal totally
+real, it is a Lagrangian subspace. -/
 theorem im_inner_eq_zero_of_mem_realImage {U : Matrix n n ℂ} (hU : U ∈ unitaryGroup n ℂ)
     {v w : EuclideanSpace ℂ n} (hv : v ∈ U.realImage) (hw : w ∈ U.realImage) :
     (inner ℂ v w).im = 0 := by
@@ -493,24 +522,25 @@ open TauCeti
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The complex matrix `S + i` of a real matrix `S`. It maps `ℝⁿ` onto the subspace
-`{S y + i y | y ∈ ℝⁿ}`, and it is invertible when `S` is symmetric. -/
+/-- The complex matrix $`S + i` of a real matrix {lean}`S`. It maps $`\mathbb{R}^n` onto the
+subspace $`\{S y + i y \mid y \in \mathbb{R}^n\}`, and it is invertible when {lean}`S` is symmetric.
+-/
 def lagrangianChartFrame (S : Matrix n n ℝ) : Matrix n n ℂ :=
   S.map ((↑) : ℝ → ℂ) + Complex.I • 1
 
 omit [Fintype n] in
-/-- The complex matrix `S + i` is `S` cast to `ℂ` plus `i` times the identity. -/
+/-- The complex matrix $`S + i` is {lean}`S` cast to $`\mathbb{C}` plus $`i` times the identity. -/
 theorem lagrangianChartFrame_def (S : Matrix n n ℝ) :
     S.lagrangianChartFrame = S.map ((↑) : ℝ → ℂ) + Complex.I • 1 :=
   (rfl)
 
 omit [Fintype n] in
-/-- The entries of `S + i`. -/
+/-- The entries of $`S + i`. -/
 theorem lagrangianChartFrame_apply (S : Matrix n n ℝ) (i j : n) :
     S.lagrangianChartFrame i j = S i j + Complex.I * (1 : Matrix n n ℂ) i j := by
   simp [lagrangianChartFrame]
 
-/-- `(S + i) (S - i) = S² + 1`. -/
+/-- $`(S + i) (S - i) = S^2 + 1`. -/
 theorem lagrangianChartFrame_mul (S : Matrix n n ℝ) :
     S.lagrangianChartFrame * (S.map ((↑) : ℝ → ℂ) - Complex.I • 1) =
       (S * S + 1).map ((↑) : ℝ → ℂ) := by
@@ -518,8 +548,8 @@ theorem lagrangianChartFrame_mul (S : Matrix n n ℝ) :
   simp [add_mul, mul_sub, smul_smul]
   abel
 
-/-- For a symmetric real matrix `S`, the matrix `S + i = i (1 - i S)` is invertible, as `1 - i S`
-is for the Hermitian matrix `S`. -/
+/-- For a symmetric real matrix {lean}`S`, the matrix $`S + i = i (1 - i S)` is invertible, as
+$`1 - i S` is for the Hermitian matrix {lean}`S`. -/
 theorem det_lagrangianChartFrame_ne_zero {S : Matrix n n ℝ} (hS : S.IsSymm) :
     S.lagrangianChartFrame.det ≠ 0 := by
   have h : S.lagrangianChartFrame = Complex.I • (1 - Complex.I • S.map ((↑) : ℝ → ℂ)) := by
@@ -529,24 +559,26 @@ theorem det_lagrangianChartFrame_ne_zero {S : Matrix n n ℝ} (hS : S.IsSymm) :
   exact mul_ne_zero (pow_ne_zero _ Complex.I_ne_zero)
     (isHermitian_iff_isSymm.2 hS).map_ofReal.isUnit_det_one_sub_I_smul.ne_zero
 
-/-- The subspace `{S y + i y | y ∈ ℝⁿ}` of `ℂⁿ`, the image of `ℝⁿ` under `S + i`. For symmetric
-`S` it is a Lagrangian subspace transverse to `ℝⁿ`. -/
+/-- The subspace $`\{S y + i y \mid y \in \mathbb{R}^n\}` of $`\mathbb{C}^n`, the image of
+$`\mathbb{R}^n` under $`S + i`. For symmetric {lean}`S` it is a Lagrangian subspace transverse to
+$`\mathbb{R}^n`. -/
 def lagrangianChart (S : Matrix n n ℝ) : Submodule ℝ (EuclideanSpace ℂ n) :=
   S.lagrangianChartFrame.realImage
 
-/-- The subspace `{S y + i y | y ∈ ℝⁿ}` is the image of `ℝⁿ` under `S + i`. -/
+/-- The subspace $`\{S y + i y \mid y \in \mathbb{R}^n\}` is the image of $`\mathbb{R}^n` under
+$`S + i`. -/
 theorem lagrangianChart_def (S : Matrix n n ℝ) :
     S.lagrangianChart = S.lagrangianChartFrame.realImage :=
   (rfl)
 
-/-- The coordinates of `(S + i) x`. -/
+/-- The coordinates of $`(S + i) x`. -/
 private theorem lagrangianChartFrame_mulVec_apply (S : Matrix n n ℝ) (x : n → ℂ) (i : n) :
     (S.lagrangianChartFrame *ᵥ x) i = ∑ j, (S i j : ℂ) * x j + Complex.I * x i := by
   simp [lagrangianChartFrame, mulVec, dotProduct, add_mul, Finset.sum_add_distrib,
     Matrix.one_apply]
 
-/-- A vector lies in `{S y + i y | y ∈ ℝⁿ}` exactly when its real part is `S` applied to its
-imaginary part. -/
+/-- A vector lies in $`\{S y + i y \mid y \in \mathbb{R}^n\}` exactly when its real part is
+{lean}`S` applied to its imaginary part. -/
 theorem mem_lagrangianChart {S : Matrix n n ℝ} {v : EuclideanSpace ℂ n} :
     v ∈ S.lagrangianChart ↔ ∀ i, (v i).re = ∑ j, S i j * (v j).im := by
   rw [lagrangianChart, mem_realImage]
@@ -562,7 +594,7 @@ theorem mem_lagrangianChart {S : Matrix n n ℝ} {v : EuclideanSpace ℂ n} :
     · simp [lagrangianChartFrame_mulVec_apply, y, hv i, Complex.re_sum]
     · simp [lagrangianChartFrame_mulVec_apply, y, Complex.im_sum]
 
-/-- The subspace `{S y + i y | y ∈ ℝⁿ}` meets `ℝⁿ` only in `0`. -/
+/-- The subspace $`\{S y + i y \mid y \in \mathbb{R}^n\}` meets $`\mathbb{R}^n` only in $`0`. -/
 theorem lagrangianChart_inf_realSubspace (S : Matrix n n ℝ) :
     S.lagrangianChart ⊓ realSubspace n = ⊥ := by
   refine (Submodule.eq_bot_iff _).2 fun v ⟨hv, hv'⟩ ↦ ?_
@@ -572,7 +604,7 @@ theorem lagrangianChart_inf_realSubspace (S : Matrix n n ℝ) :
   · simp [mem_lagrangianChart.1 hv i, him]
   · simp [him i]
 
-/-- The subspace `{S y + i y | y ∈ ℝⁿ}` determines `S`. -/
+/-- The subspace $`\{S y + i y \mid y \in \mathbb{R}^n\}` determines $`S`. -/
 theorem lagrangianChart_injective :
     Function.Injective (lagrangianChart : Matrix n n ℝ → Submodule ℝ (EuclideanSpace ℂ n)) := by
   intro S T h
@@ -585,13 +617,15 @@ theorem lagrangianChart_injective :
   have := (mem_lagrangianChart.1 (h ▸ hv)) i
   simpa [v, apply_ite] using this
 
-/-- Two chart subspaces `{S y + i y | y ∈ ℝⁿ}` agree exactly when the matrices agree. -/
+/-- Two chart subspaces $`\{S y + i y \mid y \in \mathbb{R}^n\}` agree exactly when the matrices
+agree. -/
 @[simp]
 theorem lagrangianChart_inj {S T : Matrix n n ℝ} : S.lagrangianChart = T.lagrangianChart ↔ S = T :=
   lagrangianChart_injective.eq_iff
 
-/-- For symmetric `S`, the subspace `{S y + i y | y ∈ ℝⁿ}` is isotropic for the standard symplectic
-form `Im ⟪·, ·⟫` of `ℂⁿ`; being maximal totally real, it is Lagrangian. -/
+/-- For symmetric {lean}`S`, the subspace $`\{S y + i y \mid y \in \mathbb{R}^n\}` is isotropic for
+the standard symplectic form $`\operatorname{Im} \langle \cdot, \cdot \rangle` of $`\mathbb{C}^n`;
+being maximal totally real, it is Lagrangian. -/
 theorem im_inner_eq_zero_of_mem_lagrangianChart {S : Matrix n n ℝ} (hS : S.IsSymm)
     {v w : EuclideanSpace ℂ n} (hv : v ∈ S.lagrangianChart) (hw : w ∈ S.lagrangianChart) :
     (inner ℂ v w).im = 0 := by
@@ -609,41 +643,43 @@ theorem im_inner_eq_zero_of_mem_lagrangianChart {S : Matrix n n ℝ} (hS : S.IsS
     ring
   simp only [Finset.sum_add_distrib, key, mul_neg, Finset.sum_neg_distrib, neg_add_cancel]
 
-/-- For symmetric `S`, the subspace `{S y + i y | y ∈ ℝⁿ}` is maximal totally real. -/
+/-- For symmetric {lean}`S`, the subspace $`\{S y + i y \mid y \in \mathbb{R}^n\}` is maximal
+totally real. -/
 theorem isMaximalTotallyReal_lagrangianChart {S : Matrix n n ℝ} (hS : S.IsSymm) :
     IsMaximalTotallyReal ((LinearMap.lsmul ℂ (EuclideanSpace ℂ n) Complex.I).restrictScalars ℝ)
       S.lagrangianChart :=
   isMaximalTotallyReal_realImage (det_lagrangianChartFrame_ne_zero hS)
 
-/-- For symmetric `S`, the continuous linear automorphism `S + i` of `ℂⁿ`. It maps `ℝⁿ` onto
-`{S y + i y | y ∈ ℝⁿ}` (`Matrix.map_lagrangianChartCLE`). -/
+/-- For symmetric {lean}`S`, the continuous linear automorphism $`S + i` of $`\mathbb{C}^n`. It maps
+$`\mathbb{R}^n` onto $`\{S y + i y \mid y \in \mathbb{R}^n\}`
+({forward}`Matrix.map_lagrangianChartCLE`). -/
 def lagrangianChartCLE {S : Matrix n n ℝ} (hS : S.IsSymm) :
     EuclideanSpace ℂ n ≃L[ℂ] EuclideanSpace ℂ n :=
   S.lagrangianChartFrame.toEuclideanCLE (det_lagrangianChartFrame_ne_zero hS)
 
-/-- The automorphism `S + i` maps `ℝⁿ` onto `{S y + i y | y ∈ ℝⁿ}`. -/
+/-- The automorphism $`S + i` maps $`\mathbb{R}^n` onto $`\{S y + i y \mid y \in \mathbb{R}^n\}`. -/
 @[simp]
 theorem map_lagrangianChartCLE {S : Matrix n n ℝ} (hS : S.IsSymm) :
     (realSubspace n).map (((lagrangianChartCLE hS).toLinearEquiv :
       EuclideanSpace ℂ n →ₗ[ℂ] EuclideanSpace ℂ n).restrictScalars ℝ) = S.lagrangianChart :=
   (realImage_eq_map_toEuclideanCLE _).symm
 
-/-- The automorphism `S + i` acts as the matrix `S + i`. -/
+/-- The automorphism $`S + i` acts as the matrix $`S + i`. -/
 @[simp]
 theorem lagrangianChartCLE_apply {S : Matrix n n ℝ} (hS : S.IsSymm) (x : EuclideanSpace ℂ n) :
     lagrangianChartCLE hS x = S.lagrangianChartFrame.toEuclideanLin x :=
   toEuclideanCLE_apply _ _ x
 
-/-- The automorphism `S + i`, as a continuous linear map, is the continuous linear map of the
-matrix `S + i`. -/
+/-- The automorphism $`S + i`, as a continuous linear map, is the continuous linear map of the
+matrix $`S + i`. -/
 @[simp]
 theorem coe_lagrangianChartCLE {S : Matrix n n ℝ} (hS : S.IsSymm) :
     (lagrangianChartCLE hS : EuclideanSpace ℂ n →L[ℂ] EuclideanSpace ℂ n) =
       toEuclideanCLM (𝕜 := ℂ) S.lagrangianChartFrame :=
   coe_toEuclideanCLE _ _
 
-/-- The automorphisms `S x + i` of `ℂⁿ` depend continuously on a continuous family `S x` of
-symmetric real matrices. -/
+/-- The automorphisms $`S(x) + i` of $`\mathbb{C}^n` depend continuously on a continuous family
+$`S(x)` of symmetric real matrices. -/
 theorem continuous_lagrangianChartCLE {X : Type*} [TopologicalSpace X] {S : X → Matrix n n ℝ}
     (hS : Continuous S) (hS' : ∀ x, (S x).IsSymm) :
     Continuous fun x ↦
@@ -653,21 +689,23 @@ theorem continuous_lagrangianChartCLE {X : Type*} [TopologicalSpace X] {S : X �
     ((hS.matrix_map Complex.continuous_ofReal).add continuous_const)
 
 omit [Fintype n] in
-/-- The complex matrix `S + i` of a scalar matrix `s` is the scalar `s + i`. -/
+/-- The complex matrix $`S + i` of a scalar matrix {lean}`s` is the scalar $`s + i`. -/
 theorem lagrangianChartFrame_smul_one (s : ℝ) :
     (s • (1 : Matrix n n ℝ)).lagrangianChartFrame = ((s : ℂ) + Complex.I) • 1 := by
   ext i j
   by_cases hij : i = j <;> simp [lagrangianChartFrame, hij]
 
-/-- For a nonzero scalar `z`, the rotated subspace `z ℝⁿ` is maximal totally real. -/
+/-- For a nonzero scalar {lean}`z`, the rotated subspace $`z \mathbb{R}^n` is maximal totally real.
+-/
 theorem isMaximalTotallyReal_realImage_smul_one {z : ℂ} (hz : z ≠ 0) :
     IsMaximalTotallyReal ((LinearMap.lsmul ℂ (EuclideanSpace ℂ n) Complex.I).restrictScalars ℝ)
       (z • (1 : Matrix n n ℂ)).realImage :=
   isMaximalTotallyReal_realImage (by simp [hz])
 
 open Real in
-/-- The chart subspace `{s y + i y | y ∈ ℝⁿ}` of a scalar matrix is the rotation `e^{iα} ℝⁿ` of
-`ℝⁿ` by the angle `α = π / 2 - arctan s ∈ (0, π)` of `s + i`. -/
+/-- The chart subspace $`\{s y + i y \mid y \in \mathbb{R}^n\}` of a scalar matrix is the rotation
+$`e^{i\alpha} \mathbb{R}^n` of $`\mathbb{R}^n` by the angle
+$`\alpha = \pi / 2 - \operatorname{arctan}(s) \in (0, \pi)` of $`s + i`. -/
 theorem lagrangianChart_smul_one (s : ℝ) :
     (s • (1 : Matrix n n ℝ)).lagrangianChart =
       (Complex.exp ((π / 2 - arctan s : ℝ) * Complex.I) • (1 : Matrix n n ℂ)).realImage := by
@@ -681,7 +719,7 @@ theorem lagrangianChart_smul_one (s : ℝ) :
     ← smul_smul, Complex.coe_smul, realImage_smul _ (by positivity)]
 
 open Real in
-/-- The chart subspace of `1` is `e^{iπ/4} ℝⁿ`. -/
+/-- The chart subspace of $`1` is $`e^{i\pi/4} \mathbb{R}^n`. -/
 theorem lagrangianChart_one :
     (1 : Matrix n n ℝ).lagrangianChart =
       (Complex.exp ((π / 4 : ℝ) * Complex.I) • (1 : Matrix n n ℂ)).realImage := by
@@ -689,7 +727,7 @@ theorem lagrangianChart_one :
     show π / 2 - π / 4 = π / 4 by ring]
 
 open Real in
-/-- The chart subspace of `-1` is `e^{-iπ/4} ℝⁿ`. -/
+/-- The chart subspace of $`-1` is $`e^{-i\pi/4} \mathbb{R}^n`. -/
 theorem lagrangianChart_neg_one :
     (-1 : Matrix n n ℝ).lagrangianChart =
       (Complex.exp ((-(π / 4) : ℝ) * Complex.I) • (1 : Matrix n n ℂ)).realImage := by
@@ -703,9 +741,9 @@ theorem lagrangianChart_neg_one :
   rw [← neg_one_smul ℝ (1 : Matrix n n ℝ), lagrangianChart_smul_one, arctan_neg, arctan_one, h,
     ← smul_smul, Complex.coe_smul, realImage_smul _ (by norm_num)]
 
-/-- **A real change of coordinates conjugates the chart.** For an invertible real matrix `P`, the
-complex matrix of `P`, which preserves `ℝⁿ`, maps `{S y + i y | y ∈ ℝⁿ}` onto
-`{P S P⁻¹ y + i y | y ∈ ℝⁿ}`. -/
+/-- *A real change of coordinates conjugates the chart.* For an invertible real matrix {lean}`P`,
+the complex matrix of {lean}`P`, which preserves $`\mathbb{R}^n`, maps
+$`\{S y + i y \mid y \in \mathbb{R}^n\}` onto $`\{P S P^{-1} y + i y \mid y \in \mathbb{R}^n\}`. -/
 theorem lagrangianChart_mul_mul_inv {P : Matrix n n ℝ} (hP : IsUnit P) (S : Matrix n n ℝ) :
     (P * S * P⁻¹).lagrangianChart = S.lagrangianChart.map
       (((toEuclideanCLM (𝕜 := ℂ) (P.map ((↑) : ℝ → ℂ)) :
@@ -725,9 +763,10 @@ theorem lagrangianChart_mul_mul_inv {P : Matrix n n ℝ} (hP : IsUnit P) (S : Ma
   rw [lagrangianChart_def, ← realImage_mul_map_ofReal _ hP, hframe, realImage_mul,
     lagrangianChart_def]
 
-/-- **A real orthogonal change of coordinates conjugates the chart.** For a real orthogonal
-matrix `O`, the complex matrix of `O` maps `{S y + i y | y ∈ ℝⁿ}` onto
-`{O S Oᵀ y + i y | y ∈ ℝⁿ}`: this is `Matrix.lagrangianChart_mul_mul_inv` with `O⁻¹ = Oᵀ`. -/
+/-- *A real orthogonal change of coordinates conjugates the chart.* For a real orthogonal matrix
+{lean}`O`, the complex matrix of {lean}`O` maps $`\{S y + i y \mid y \in \mathbb{R}^n\}` onto
+$`\{O S O^T y + i y \mid y \in \mathbb{R}^n\}`: this is {name}`Matrix.lagrangianChart_mul_mul_inv`
+with $`O^{-1} = O^T`. -/
 theorem lagrangianChart_mul_mul_transpose {O : Matrix n n ℝ} (hO : O ∈ orthogonalGroup n ℝ)
     (S : Matrix n n ℝ) :
     (O * S * Oᵀ).lagrangianChart = S.lagrangianChart.map
@@ -738,9 +777,10 @@ theorem lagrangianChart_mul_mul_transpose {O : Matrix n n ℝ} (hO : O ∈ ortho
   rw [← inv_eq_left_inv hO']
   exact lagrangianChart_mul_mul_inv ((isUnit_iff_isUnit_det O).2 (isUnit_det_of_left_inverse hO')) S
 
-/-- **The graph of an invertible matrix is a chart subspace.** For an invertible real matrix `A`,
-the graph `{x + i A x | x ∈ ℝⁿ}`, the image of `ℝⁿ` under `1 + i A`, is the subspace
-`{A⁻¹ y + i y | y ∈ ℝⁿ}`, since `1 + i A = (A⁻¹ + i) A` and `A` maps `ℝⁿ` onto itself. -/
+/-- *The graph of an invertible matrix is a chart subspace.* For an invertible real matrix
+{lean}`A`, the graph $`\{x + i A x \mid x \in \mathbb{R}^n\}`, the image of $`\mathbb{R}^n` under
+$`1 + i A`, is the subspace $`\{A^{-1} y + i y \mid y \in \mathbb{R}^n\}`, since
+$`1 + i A = (A^{-1} + i) A` and {lean}`A` maps $`\mathbb{R}^n` onto itself. -/
 theorem realImage_one_add_I_smul_eq_lagrangianChart_inv {A : Matrix n n ℝ} (hA : IsUnit A) :
     (1 + Complex.I • A.map ((↑) : ℝ → ℂ)).realImage = A⁻¹.lagrangianChart := by
   have h : (1 : Matrix n n ℂ) + Complex.I • A.map (↑) =
@@ -754,9 +794,10 @@ section Sum
 
 variable {m : Type*} [Fintype m] [DecidableEq m]
 
-/-- **The chart of a block-diagonal matrix is the direct sum of the charts.** Under the splitting
-`ℂ^{n ⊕ m} ≃ ℂⁿ × ℂᵐ`, the subspace `{S y + i y}` of the block-diagonal matrix with blocks `S`
-and `T` is the product of the subspaces of `S` and of `T`. -/
+/-- *The chart of a block-diagonal matrix is the direct sum of the charts.* Under the splitting
+$`\mathbb{C}^{n \oplus m} \simeq \mathbb{C}^n \times \mathbb{C}^m`, the subspace $`\{S y + i y\}` of
+the block-diagonal matrix with blocks {lean}`S` and {lean}`T` is the product of the subspaces of
+{lean}`S` and of {lean}`T`. -/
 theorem lagrangianChart_fromBlocks_diagonal (S : Matrix n n ℝ) (T : Matrix m m ℝ) :
     (fromBlocks S 0 0 T).lagrangianChart =
       (S.lagrangianChart.prod T.lagrangianChart).map
@@ -779,7 +820,7 @@ end Sum
 
 end Matrix
 
-/-! ### Frames `X + i Y` in `ℂⁿ` -/
+/-! ### Frames $`X + i Y` in $`\mathbb{C}^n` -/
 
 namespace Matrix
 
@@ -787,14 +828,14 @@ open TauCeti
 
 variable {n : Type*} [Fintype n]
 
-/-- The real linear map `x ↦ X x + i Y x` from `ℝⁿ` to `ℂⁿ` given by two real matrices: a frame
-of the real subspace it spans, read in real and imaginary parts. -/
+/-- The real linear map $`x \mapsto X x + i Y x` from $`\mathbb{R}^n` to $`\mathbb{C}^n` given by
+two real matrices: a frame of the real subspace it spans, read in real and imaginary parts. -/
 def complexFrame (X Y : Matrix n n ℝ) : (n → ℝ) →ₗ[ℝ] EuclideanSpace ℂ n where
   toFun x := WithLp.toLp 2 fun i ↦ ⟨(X *ᵥ x) i, (Y *ᵥ x) i⟩
   map_add' x y := PiLp.ext fun i ↦ Complex.ext (by simp [mulVec_add]) (by simp [mulVec_add])
   map_smul' c x := PiLp.ext fun i ↦ Complex.ext (by simp [mulVec_smul]) (by simp [mulVec_smul])
 
-/-- The coordinates of `X x + i Y x`. -/
+/-- The coordinates of $`X x + i Y x`. -/
 @[simp]
 theorem complexFrame_apply (X Y : Matrix n n ℝ) (x : n → ℝ) (i : n) :
     complexFrame X Y x i = ⟨(X *ᵥ x) i, (Y *ᵥ x) i⟩ :=
@@ -806,8 +847,9 @@ theorem complexFrame_smul (c : ℝ) (X Y : Matrix n n ℝ) :
   ext x i
   apply Complex.ext <;> simp [smul_mulVec]
 
-/-- **The symplectic form `Im ⟪·, ·⟫` in frames.**
-`Im ⟪X u + i Y u, X' u' + i Y' u'⟫ = ⟨X u, Y' u'⟩ - ⟨Y u, X' u'⟩`. -/
+/-- *The symplectic form $`\operatorname{Im} \langle \cdot, \cdot \rangle` in frames.*
+$`\operatorname{Im} \langle X u + i Y u, X' u' + i Y' u' \rangle = \langle X u, Y' u' \rangle - \langle Y u, X' u' \rangle`.
+-/
 theorem im_inner_complexFrame (X Y X' Y' : Matrix n n ℝ) (u u' : n → ℝ) :
     (inner ℂ (complexFrame X Y u) (complexFrame X' Y' u')).im =
       X *ᵥ u ⬝ᵥ Y' *ᵥ u' - Y *ᵥ u ⬝ᵥ X' *ᵥ u' := by
@@ -816,8 +858,9 @@ theorem im_inner_complexFrame (X Y X' Y' : Matrix n n ℝ) (u u' : n → ℝ) :
   simp [Complex.mul_im]
   ring
 
-/-- The frame `x ↦ X x + i Y x` sends exactly the kernel of `Y` into the real subspace `ℝⁿ`. For
-the frame `x ↦ x + i A x` of the graph of `A` this is the kernel of `A`. -/
+/-- The frame $`x \mapsto X x + i Y x` sends exactly the kernel of {lean}`Y` into the real subspace
+$`\mathbb{R}^n`. For the frame $`x \mapsto x + i A x` of the graph of $`A` this is the kernel of
+$`A`. -/
 theorem comap_complexFrame_realSubspace (X Y : Matrix n n ℝ) :
     (realSubspace n).comap (complexFrame X Y) = LinearMap.ker Y.mulVecLin := by
   ext x
@@ -827,8 +870,8 @@ theorem comap_complexFrame_realSubspace (X Y : Matrix n n ℝ) :
 
 variable [DecidableEq n]
 
-/-- The frames `x ↦ x + i A x` and `y ↦ y + i B y` of two graphs agree at `x` and `y` exactly when
-`x = y` and `A x = B y`. -/
+/-- The frames $`x \mapsto x + i A x` and $`y \mapsto y + i B y` of two graphs agree at {lean}`x`
+and {lean}`y` exactly when $`x = y` and $`A x = B y`. -/
 @[simp]
 theorem complexFrame_one_apply_eq_complexFrame_one_apply_iff {A B : Matrix n n ℝ}
     {x y : n → ℝ} : complexFrame 1 A x = complexFrame 1 B y ↔ x = y ∧ A *ᵥ x = B *ᵥ y := by
@@ -839,12 +882,12 @@ theorem complexFrame_one_apply_eq_complexFrame_one_apply_iff {A B : Matrix n n �
   · rintro ⟨rfl, h⟩
     exact PiLp.ext fun i ↦ by simp [h]
 
-/-- The frame `x ↦ x + i A x` of the graph of `A` is injective. -/
+/-- The frame $`x \mapsto x + i A x` of the graph of {lean}`A` is injective. -/
 theorem complexFrame_one_injective (A : Matrix n n ℝ) : Function.Injective (complexFrame 1 A) :=
   fun _ _ h ↦ (complexFrame_one_apply_eq_complexFrame_one_apply_iff.1 h).1
 
-/-- The graph `{x + i A x}` of a real matrix `A`, the image of `ℝⁿ` under `1 + i A`, is the range
-of the frame `x ↦ x + i A x`. -/
+/-- The graph $`\{x + i A x\}` of a real matrix {lean}`A`, the image of $`\mathbb{R}^n` under
+$`1 + i A`, is the range of the frame $`x \mapsto x + i A x`. -/
 theorem realImage_one_add_I_smul_eq_range_complexFrame (A : Matrix n n ℝ) :
     (1 + Complex.I • A.map ((↑) : ℝ → ℂ)).realImage = LinearMap.range (complexFrame 1 A) := by
   ext v
@@ -854,8 +897,8 @@ theorem realImage_one_add_I_smul_eq_range_complexFrame (A : Matrix n n ℝ) :
       complexFrame 1 A x by rw [h]
   refine PiLp.ext fun i ↦ Complex.ext ?_ ?_ <;> simp [add_mulVec, smul_mulVec]
 
-/-- **The intersection of two graphs.** The graphs `{x + i A x}` and `{x + i B x}` of real
-matrices meet in the image of the kernel of `A - B` under the frame `x ↦ x + i A x`. -/
+/-- *The intersection of two graphs.* The graphs $`\{x + i A x\}` and $`\{x + i B x\}` of real
+matrices meet in the image of the kernel of $`A - B` under the frame $`x \mapsto x + i A x`. -/
 theorem realImage_one_add_I_smul_inf_realImage_one_add_I_smul (A B : Matrix n n ℝ) :
     (1 + Complex.I • A.map ((↑) : ℝ → ℂ)).realImage ⊓
         (1 + Complex.I • B.map ((↑) : ℝ → ℂ)).realImage =
@@ -871,8 +914,8 @@ theorem realImage_one_add_I_smul_inf_realImage_one_add_I_smul (A B : Matrix n n 
   · rintro ⟨x, hx, rfl⟩
     exact ⟨⟨x, rfl⟩, x, complexFrame_one_apply_eq_complexFrame_one_apply_iff.2 ⟨rfl, hx.symm⟩⟩
 
-/-- The graphs `{x + i A x}` and `{x + i B x}` of real matrices meet in a subspace of the
-dimension of the kernel of `A - B`. -/
+/-- The graphs $`\{x + i A x\}` and $`\{x + i B x\}` of real matrices meet in a subspace of the
+dimension of the kernel of $`A - B`. -/
 theorem finrank_realImage_one_add_I_smul_inf_realImage_one_add_I_smul (A B : Matrix n n ℝ) :
     Module.finrank ℝ ((1 + Complex.I • A.map ((↑) : ℝ → ℂ)).realImage ⊓
         (1 + Complex.I • B.map ((↑) : ℝ → ℂ)).realImage : Submodule ℝ (EuclideanSpace ℂ n)) =

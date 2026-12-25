@@ -11,17 +11,20 @@ import Mathlib.Algebra.MvPolynomial.Nilpotent
 import Mathlib.LinearAlgebra.SymmetricAlgebra.Basis
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Functoriality
 
+set_option doc.verso true
+
 /-!
 # Reducedness of symmetric algebras
 
 The symmetric algebra of a free module over a reduced commutative ring is a polynomial algebra
-(`SymmetricAlgebra.equivMvPolynomial`), hence reduced. A projective module is a direct summand of
-a free module, and a split injection of modules induces an injection of symmetric algebras, so
+({name}`SymmetricAlgebra.equivMvPolynomial`), hence reduced. A projective module is a direct summand
+of a free module, and a split injection of modules induces an injection of symmetric algebras, so
 the symmetric algebra of a projective module over a reduced commutative ring is reduced too. This
-covers the coordinate algebra `SymmetricAlgebra R R` of the additive group `𝔾ₐ`.
+covers the coordinate algebra $`\operatorname{SymmetricAlgebra}(R, R)` of the additive group
+$`\mathbb{G}_a`.
 
-Some hypothesis on the module is needed: over `R = ℚ[t]` the symmetric algebra of `R ⧸ (t²)` is
-`R[x] ⧸ (t² x)`, in which `t x` is a nonzero nilpotent.
+Some hypothesis on the module is needed: over $`R = \mathbb{Q}[t]` the symmetric algebra of
+$`R / (t^2)` is $`R[x] / (t^2 x)`, in which $`t x` is a nonzero nilpotent.
 -/
 
 public section

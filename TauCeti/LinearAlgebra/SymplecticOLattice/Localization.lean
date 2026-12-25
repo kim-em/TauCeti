@@ -11,6 +11,8 @@ import TauCeti.LinearAlgebra.BilinearForm.Dual.BaseChange
 -- The defining equation of `dualIndex` as a relative index is private to Basic.
 import all TauCeti.LinearAlgebra.SymplecticOLattice.Basic
 
+set_option doc.verso true
+
 /-!
 # Local self-duality of symplectic order-lattices
 
@@ -18,13 +20,13 @@ Inside the completed rational space, the localization of the dual lattice is the
 for the extended pairing. Thus the lattice is self-dual at a prime precisely when that
 prime does not divide the dual index. This is the lattice condition in passing from
 integral to good reduction data. Since the dual index is the square of the product of the
-polarization type, the lattice is self-dual at `p` exactly when `p` divides no entry of its
-polarization type; for instance the plane of weight `d` is self-dual at `p` exactly when
-`p ∤ d`.
+polarization type, the lattice is self-dual at $`p` exactly when $`p` divides no entry of its
+polarization type; for instance the plane of weight $`d` is self-dual at $`p` exactly when
+$`p \nmid d`.
 
 ## References
 
-* K.-W. Lan, *Arithmetic compactifications of PEL-type Shimura varieties*, §1.2.1
+* K.-W. Lan, _Arithmetic compactifications of PEL-type Shimura varieties_, §1.2.1
   and Definition 1.4.1.1.
 -/
 
@@ -35,8 +37,8 @@ namespace TauCeti.SymplecticOLattice
 variable {O V : Type*} [Ring O] [StarRing O] [AddCommGroup V] [Module ℚ V] [Module O V]
   (L : SymplecticOLattice O V) (p : ℕ) [Fact p.Prime]
 
-/-- A symplectic order-lattice is self-dual at `p` when it and its dual have the same
-`ℤ_p`-span in `ℚ_p ⊗[ℚ] V`. -/
+/-- A symplectic order-lattice is self-dual at {lean}`p` when it and its dual have the same
+$`\mathbb{Z}_p`-span in $`\mathbb{Q}_p \otimes_{\mathbb{Q}} V`. -/
 def IsSelfDualAt : Prop :=
   L.lattice.padicLocalization p = (L.dual.restrictScalars ℤ).padicLocalization p
 
@@ -80,8 +82,8 @@ theorem forall_isSelfDualAt_iff :
   rw [← Submodule.eq_iff_forall_padicLocalization_eq, eq_comm]
   simp only [SetLike.ext_iff, Submodule.restrictScalars_mem, mem_lattice]
 
-/-- A symplectic order-lattice is self-dual at a prime `p` exactly when `p` divides no entry of
-its polarization type. -/
+/-- A symplectic order-lattice is self-dual at a prime {lean}`p` exactly when {lean}`p` divides no
+entry of its polarization type. -/
 theorem isSelfDualAt_iff_forall_not_dvd_polarizationType :
     L.IsSelfDualAt p ↔ ∀ i, ¬(p : ℤ) ∣ L.polarizationType i := by
   have hp : Prime (p : ℤ) := Nat.prime_iff_prime_int.mp Fact.out
@@ -89,7 +91,8 @@ theorem isSelfDualAt_iff_forall_not_dvd_polarizationType :
     dualIndex_eq_prod_polarizationType_sq, hp.dvd_pow_iff_dvd two_ne_zero, hp.dvd_finsetProd_iff]
   simp only [Finset.mem_univ, true_and, not_exists]
 
-/-- The plane of weight `d` is self-dual at a prime `p` exactly when `p` does not divide `d`. -/
+/-- The plane of weight {lean}`d` is self-dual at a prime {lean}`p` exactly when {lean}`p` does not
+divide {lean}`d`. -/
 theorem isSelfDualAt_plane_iff {d : ℤ} (hd : d ≠ 0) :
     (plane d hd).IsSelfDualAt p ↔ ¬(p : ℤ) ∣ d := by
   rw [isSelfDualAt_iff_forall_not_dvd_polarizationType, polarizationType_plane]

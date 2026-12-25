@@ -8,35 +8,40 @@ module
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import TauCeti.Algebra.Module.LinearMap.Basic
 public import TauCeti.LinearAlgebra.TotallyReal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dimension of a totally real subspace
 
-A totally real subspace `L` for a linear endomorphism `J` is disjoint from its `J`-image, and a
-maximal totally real subspace is complementary to it (`TauCeti.LinearAlgebra.TotallyReal.Basic`).
-When `J` is injective on `L`, `L` and `J(L)` have the same dimension, so these two conditions
-become dimension statements: a totally real subspace has at most half the dimension of the
-ambient space, and a maximal totally real subspace has *exactly* half
-(`TauCeti.IsTotallyReal.isMaximalTotallyReal_iff_two_mul_finrank_eq`).
+A totally real subspace $`L` for a linear endomorphism $`J` is disjoint from its $`J`-image, and a
+maximal totally real subspace is complementary to it
+({module}`TauCeti.LinearAlgebra.TotallyReal.Basic`). When $`J` is injective on $`L`, $`L` and
+$`J(L)` have the same dimension, so these two conditions become dimension statements: a totally real
+subspace has at most half the dimension of the ambient space, and a maximal totally real subspace
+has _exactly_ half ({forward}`TauCeti.IsTotallyReal.isMaximalTotallyReal_iff_two_mul_finrank_eq`).
 
-This is the linear-algebra half of the statement that the totally real tori `T_α`, `T_β` in the
-symmetric product `Sym^g(Σ)` of a Heegaard surface are `g`-dimensional in the `2g`-dimensional
-`Sym^g(Σ)` (Ozsváth--Szabó, [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), Section 2);
-the corresponding half-dimensionality of Lagrangian subspaces is the same count. Nothing here
-needs a symplectic form or an almost complex structure: only injectivity of `J` on `L` is used,
-which is automatic when `J² = -1`.
+This is the linear-algebra half of the statement that the totally real tori $`T_{\alpha}`,
+$`T_{\beta}` in the symmetric product $`\operatorname{Sym}^g(\Sigma)` of a Heegaard surface are
+$`g`-dimensional in the $`2g`-dimensional $`\operatorname{Sym}^g(\Sigma)` (Ozsváth--Szabó,
+[arXiv:math/0101206](https://arxiv.org/abs/math/0101206), Section 2); the corresponding
+half-dimensionality of Lagrangian subspaces is the same count. Nothing here needs a symplectic form
+or an almost complex structure: only injectivity of $`J` on $`L` is used, which is automatic when
+$`J^2 = -1`.
 
 ## Main declarations
 
-* `TauCeti.IsTotallyReal.two_mul_finrank_le`: a totally real subspace satisfies
-  `2 * finrank R L ≤ finrank R E`.
-* `TauCeti.IsMaximalTotallyReal.two_mul_finrank_eq`: a maximal totally real subspace satisfies
-  `2 * finrank R L = finrank R E`, hence `TauCeti.IsMaximalTotallyReal.finrank_eq_half` and
-  `TauCeti.IsMaximalTotallyReal.even_finrank`.
-* `TauCeti.IsTotallyReal.isMaximalTotallyReal_iff_two_mul_finrank_eq`: a totally real subspace is
-  maximal totally real exactly when it has half the ambient dimension.
-* `TauCeti.isMaximalTotallyReal_span_singleton`: if `J² = -1`, every line of a two-dimensional
-  space over an ordered field is maximal totally real.
+* {forward}`TauCeti.IsTotallyReal.two_mul_finrank_le`: a totally real subspace satisfies
+  $`2 \cdot \operatorname{finrank}(R, L) \le \operatorname{finrank}(R, E)`.
+* {forward}`TauCeti.IsMaximalTotallyReal.two_mul_finrank_eq`: a maximal totally real subspace
+  satisfies $`2 \cdot \operatorname{finrank}(R, L) = \operatorname{finrank}(R, E)`, hence
+  {forward}`TauCeti.IsMaximalTotallyReal.finrank_eq_half` and
+  {forward}`TauCeti.IsMaximalTotallyReal.even_finrank`.
+* {forward}`TauCeti.IsTotallyReal.isMaximalTotallyReal_iff_two_mul_finrank_eq`: a totally real
+  subspace is maximal totally real exactly when it has half the ambient dimension.
+* {forward}`TauCeti.isMaximalTotallyReal_span_singleton`: if $`J^2 = -1`, every line of a
+  two-dimensional space over an ordered field is maximal totally real.
 -/
 
 public section
@@ -62,7 +67,7 @@ theorem two_mul_finrank_le (hL : IsTotallyReal J L) (hJ : Function.Injective (J.
   omega
 
 /-- A totally real subspace of exactly half the ambient dimension is maximal totally real: the
-dimension count forces the sum `L ⊔ J(L)` to be everything. -/
+dimension count forces the sum $`L \sqcup J(L)` to be everything. -/
 theorem isMaximalTotallyReal (hL : IsTotallyReal J L) (hJ : Function.Injective (J.domRestrict L))
     (hdim : 2 * finrank R L = finrank R E) : IsMaximalTotallyReal J L := by
   rw [isMaximalTotallyReal_iff]
@@ -76,7 +81,8 @@ namespace IsMaximalTotallyReal
 
 omit [FiniteDimensional R E] in
 /-- A maximal totally real subspace has exactly half the dimension of the ambient space. (An
-infinite-dimensional space has both dimensions `0`, since `L` and `J L` span it.) -/
+infinite-dimensional space has both dimensions $`0`, since {lean}`L` and {lean}`L.map J` span it.)
+-/
 theorem two_mul_finrank_eq (hL : IsMaximalTotallyReal J L)
     (hJ : Function.Injective (J.domRestrict L)) :
     2 * finrank R L = finrank R E := by
@@ -135,8 +141,8 @@ section OrderedField
 variable [Field R] [LinearOrder R] [IsStrictOrderedRing R] [AddCommGroup E] [Module R E]
   {J : E →ₗ[R] E}
 
-/-- Over an ordered field, if `J² = -1`, every line is totally real for `J`: no multiple of a
-nonzero vector `v` is `J v`, since `J` has no eigenvalue. -/
+/-- Over an ordered field, if $`J^2 = -1`, every line is totally real for {lean}`J`: no multiple of
+a nonzero vector {lean}`v` is {lean}`J v`, since {lean}`J` has no eigenvalue. -/
 theorem isTotallyReal_span_singleton (hJ : J.comp J = -LinearMap.id) (v : E) :
     IsTotallyReal J (R ∙ v) := by
   rw [isTotallyReal_iff, Submodule.map_span, Set.image_singleton,
@@ -149,8 +155,8 @@ theorem isTotallyReal_span_singleton (hJ : J.comp J = -LinearMap.id) (v : E) :
   have hv' : v = 0 := (smul_eq_zero.1 hv).resolve_left (by nlinarith [sq_nonneg c])
   rw [← hc, hv', smul_zero]
 
-/-- Over an ordered field, in a two-dimensional space every line is maximal totally real for `J`
-with `J² = -1`. -/
+/-- Over an ordered field, in a two-dimensional space every line is maximal totally real for
+{lean}`J` with $`J^2 = -1`. -/
 theorem isMaximalTotallyReal_span_singleton (hJ : J.comp J = -LinearMap.id)
     (hE : finrank R E = 2) {v : E} (hv : v ≠ 0) :
     IsMaximalTotallyReal J (R ∙ v) := by

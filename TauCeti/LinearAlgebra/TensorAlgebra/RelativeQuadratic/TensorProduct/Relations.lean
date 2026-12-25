@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.TensorProduct.Square
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Basic
 
+set_option doc.verso true
+
 /-!
 # Pure and mixed quadratic relations in a tensor product presentation
 

@@ -8,45 +8,53 @@ module
 public import TauCeti.LinearAlgebra.TotallyReal.Loop
 public import TauCeti.LinearAlgebra.TotallyReal.Maslov.Continuity
 public import TauCeti.Topology.Circle.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Maslov index of a loop of totally real subspaces
 
-Let `E` be a complex normed space and `Λ` a loop of maximal totally real
-subspaces of `E` (`TauCeti.TotallyRealLoop`): a family `Λ : [0, 1] → Submodule ℝ E` with
-`Λ 0 = Λ 1` of the form `Λ t = A t L₀`, where `L₀` is maximal totally real and `A` is a continuous
-path of complex-linear automorphisms of `E`.
+Let $`E` be a complex normed space and $`\Lambda` a loop of maximal totally real subspaces of $`E`
+({name}`TauCeti.TotallyRealLoop`): a family
+$`\Lambda : [0, 1] \to \operatorname{Submodule}_{\mathbb{R}}(E)` with $`\Lambda 0 = \Lambda 1` of
+the form $`\Lambda t = A t L_0`, where $`L_0` is maximal totally real and $`A` is a continuous path
+of complex-linear automorphisms of $`E`.
 
-Its **Maslov index** `μ(Λ)` (`TauCeti.TotallyRealLoop.maslovIndex`) is the degree
-(`Circle.degree`) of the loop of Maslov phases `t ↦ ρ(Λ 0, Λ t)` of the circle, read as a path
-(`TauCeti.TotallyRealLoop.maslovPhasePath`), where
-`ρ(L₀, A L₀) = det A / conj (det A)` is `TauCeti.IsMaximalTotallyReal.maslovPhase`. If `E` is
-infinite-dimensional every determinant is `1`, every phase is `1` and the index is `0`
-(`TauCeti.TotallyRealLoop.maslovIndex_of_not_finite`).
+Its *Maslov index* $`\mu(\Lambda)` ({forward}`TauCeti.TotallyRealLoop.maslovIndex`) is the degree
+({name}`Circle.degree`) of the loop of Maslov phases $`t \mapsto \rho(\Lambda 0, \Lambda t)` of the
+circle, read as a path ({forward}`TauCeti.TotallyRealLoop.maslovPhasePath`), where
+$`\rho(L_0, A(L_0)) = \det A / \operatorname{conj}(\det A)` is
+{name}`TauCeti.IsMaximalTotallyReal.maslovPhase`. If $`E` is infinite-dimensional every determinant
+is $`1`, every phase is $`1` and the index is $`0`
+({forward}`TauCeti.TotallyRealLoop.maslovIndex_of_not_finite`).
 
-* It does not depend on the reference subspace: for any maximal totally real `L₀` the phases
-  `ρ(L₀, Λ t)` differ from `ρ(Λ 0, Λ t)` by the constant factor `ρ(L₀, Λ 0)`, so `μ(Λ)` is the
-  degree of `t ↦ ρ(L₀, Λ t)` (`TauCeti.TotallyRealLoop.maslovIndex_eq_degree`), and every
-  continuous angle function `θ` of it satisfies `θ 1 - θ 0 = 2π μ(Λ)`
-  (`TauCeti.TotallyRealLoop.sub_eq_maslovIndex_mul`).
-* It counts half-turns of the determinant of a frame: if `Λ t = A t L₀` and
-  `det (A t) = |det (A t)| e^{i φ t}` with `φ` continuous, then `φ 1 - φ 0 = π μ(Λ)`
-  (`TauCeti.TotallyRealLoop.sub_eq_maslovIndex_mul_pi`).
+* It does not depend on the reference subspace: for any maximal totally real $`L_0` the phases
+  $`\rho(L_0, \Lambda t)` differ from $`\rho(\Lambda 0, \Lambda t)` by the constant factor
+  $`\rho(L_0, \Lambda 0)`, so $`\mu(\Lambda)` is the degree of $`t \mapsto \rho(L_0, \Lambda t)`
+  ({forward}`TauCeti.TotallyRealLoop.maslovIndex_eq_degree`), and every continuous angle function
+  $`\theta` of it satisfies $`\theta 1 - \theta 0 = 2\pi \mu(\Lambda)`
+  ({forward}`TauCeti.TotallyRealLoop.sub_eq_maslovIndex_mul`).
+* It counts half-turns of the determinant of a frame: if $`\Lambda t = A t L_0` and
+  $`\det(A t) = |\det(A t)| e^{i \varphi t}` with $`\varphi` continuous, then
+  $`\varphi 1 - \varphi 0 = \pi \mu(\Lambda)`
+  ({forward}`TauCeti.TotallyRealLoop.sub_eq_maslovIndex_mul_pi`).
 * It is invariant under homotopies of loops given by continuous two-parameter frames
-  (`TauCeti.TotallyRealLoop.maslovIndex_eq_of_homotopy`).
-* The Maslov phase relative to a fixed maximal totally real subspace varies continuously along
-  any continuous frame over a topological space
-  (`TauCeti.IsMaximalTotallyReal.continuous_maslovPhase_of_frame`), in particular along a loop
-  (`TauCeti.TotallyRealLoop.continuous_maslovPhase`), which is why `maslovPhasePath` is well
-  defined.
-* It is normalized: the half-turn `t ↦ e^{iπt} L₀`, which closes up since `-L₀ = L₀`, has Maslov
-  index `n = dim_ℂ E` (`TauCeti.TotallyRealLoop.maslovIndex_rotation`); for `E = ℂ` and `L₀ = ℝ`
-  this is the loop `e^{iπt} ℝ` of Maslov index one. More generally the `k`-fold half-turn
-  `t ↦ e^{iπkt} L₀` has Maslov index `k n` for every integer `k`
-  (`TauCeti.TotallyRealLoop.maslovIndex_rotationZPow`). The constant loop has Maslov index zero
-  (`TauCeti.TotallyRealLoop.maslovIndex_const`).
+  ({forward}`TauCeti.TotallyRealLoop.maslovIndex_eq_of_homotopy`).
+* The Maslov phase relative to a fixed maximal totally real subspace varies continuously along any
+  continuous frame over a topological space
+  ({name}`TauCeti.IsMaximalTotallyReal.continuous_maslovPhase_of_frame`), in particular along a loop
+  ({forward}`TauCeti.TotallyRealLoop.continuous_maslovPhase`), which is why
+  {forward (full := TauCeti.TotallyRealLoop.maslovPhasePath)}`maslovPhasePath` is well defined.
+* It is normalized: the half-turn $`t \mapsto e^{i\pi t} L_0`, which closes up since $`-L_0 = L_0`,
+  has Maslov index $`n = \dim_{\mathbb{C}} E`
+  ({forward}`TauCeti.TotallyRealLoop.maslovIndex_rotation`); for $`E = \mathbb{C}` and
+  $`L_0 = \mathbb{R}` this is the loop $`e^{i\pi t} \mathbb{R}` of Maslov index one. More generally
+  the $`k`-fold half-turn $`t \mapsto e^{i\pi k t} L_0` has Maslov index $`k n` for every integer
+  $`k` ({forward}`TauCeti.TotallyRealLoop.maslovIndex_rotationZPow`). The constant loop has Maslov
+  index zero ({forward}`TauCeti.TotallyRealLoop.maslovIndex_const`).
 * It changes sign when the loop is traversed backwards
-  (`TauCeti.TotallyRealLoop.maslovIndex_symm`).
+  ({forward}`TauCeti.TotallyRealLoop.maslovIndex_symm`).
 
 The boundary Maslov index of a bundle pair, which enters the Riemann--Roch formula for
 Cauchy--Riemann operators with totally real boundary conditions, is the Maslov index of the loop of
@@ -54,11 +62,11 @@ boundary subspaces in a trivialization.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix C.3 (the Maslov index of a loop of totally real
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix C.3 (the Maslov index of a loop of totally real
   subspaces and the boundary Maslov index of a bundle pair).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, Section 2.3 (the Maslov index
-  of loops of Lagrangian subspaces as the degree of `det² : Λ(n) → S¹`).
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, Section 2.3 (the Maslov index
+  of loops of Lagrangian subspaces as the degree of $`\det^2 : \Lambda(n) \to S^1`).
 -/
 
 public section
@@ -80,7 +88,8 @@ theorem continuous_maslovPhase {L₀ : Submodule ℝ E}
   obtain ⟨L₁, hL₁, A, hAc, hA⟩ := Λ.exists_frame
   exact IsMaximalTotallyReal.continuous_maslovPhase_of_frame hL₀ hL₁ (Λ.isMaximalTotallyReal) hAc hA
 
-/-- The loop of Maslov phases `t ↦ ρ(Λ 0, Λ t)`, as a loop in the circle based at `1`. -/
+/-- The loop of Maslov phases $`t \mapsto \rho(\Lambda 0, \Lambda t)`, as a loop in the circle based
+at $`1`. -/
 noncomputable def maslovPhasePath : Path (1 : Circle) 1 where
   toFun t := ⟨(Λ.isMaximalTotallyReal 0).maslovPhase (Λ.isMaximalTotallyReal t),
     mem_sphere_zero_iff_norm.2 (IsMaximalTotallyReal.norm_maslovPhase _ _)⟩
@@ -93,27 +102,27 @@ noncomputable def maslovPhasePath : Path (1 : Circle) 1 where
       (Λ.isMaximalTotallyReal 0) Λ.toFun_zero_eq_toFun_one.symm,
       IsMaximalTotallyReal.maslovPhase_self]
 
-/-- The Maslov phase of `Λ t` relative to `Λ 0`, read as a complex number. -/
+/-- The Maslov phase of {lean}`Λ t` relative to {lean}`Λ 0`, read as a complex number. -/
 @[simp]
 theorem maslovPhasePath_apply (t : I) :
     (Λ.maslovPhasePath t : ℂ) = (Λ.isMaximalTotallyReal 0).maslovPhase (Λ.isMaximalTotallyReal t) :=
   (rfl)
 
-/-- The **Maslov index** of a loop of maximal totally real subspaces: the degree of its loop of
-Maslov phases `t ↦ ρ(Λ 0, Λ t)` in the circle. In an infinite-dimensional `E` every Maslov phase is
-the junk value `1`, so the index is `0` there. -/
+/-- The *Maslov index* of a loop of maximal totally real subspaces: the degree of its loop of Maslov
+phases $`t \mapsto \rho(\Lambda 0, \Lambda t)` in the circle. In an infinite-dimensional {lean}`E`
+every Maslov phase is the junk value $`1`, so the index is $`0` there. -/
 noncomputable def maslovIndex : ℤ :=
   Circle.degree Λ.maslovPhasePath
 
-/-- In an infinite-dimensional space the Maslov index of every loop is `0`. -/
+/-- In an infinite-dimensional space the Maslov index of every loop is $`0`. -/
 @[simp]
 theorem maslovIndex_of_not_finite (h : ¬ Module.Finite ℂ E) : Λ.maslovIndex = 0 :=
   (Circle.degree_congr _ (Path.refl 1) fun t ↦ Circle.ext (by simp [h])).trans
     (Circle.degree_refl 1)
 
 /-- The Maslov index read off a continuous angle function of the Maslov phases relative to an
-arbitrary maximal totally real reference subspace `L₀`: if `e^{i θ t} = ρ(L₀, Λ t)`, then
-`θ 1 - θ 0 = 2π μ(Λ)`. -/
+arbitrary maximal totally real reference subspace {lean}`L₀`: if
+$`e^{i \theta t} = \rho(L_0, \Lambda t)`, then $`\theta 1 - \theta 0 = 2\pi \mu(\Lambda)`. -/
 theorem sub_eq_maslovIndex_mul {L₀ : Submodule ℝ E}
     (hL₀ : IsMaximalTotallyReal ((LinearMap.lsmul ℂ E Complex.I).restrictScalars ℝ) L₀)
     {θ : I → ℝ} (hθ : Continuous θ)
@@ -141,8 +150,8 @@ theorem maslovIndex_eq_of_sub_eq {L₀ : Submodule ℝ E}
   have h' := (Λ.sub_eq_maslovIndex_mul hL₀ hθ h).symm.trans hn
   exact_mod_cast mul_right_cancel₀ (by positivity : (2 * π : ℝ) ≠ 0) h'
 
-/-- The Maslov index is the degree of the loop of Maslov phases `t ↦ ρ(L₀, Λ t)` relative to any
-maximal totally real reference subspace `L₀`. -/
+/-- The Maslov index is the degree of the loop of Maslov phases $`t \mapsto \rho(L_0, \Lambda t)`
+relative to any maximal totally real reference subspace {lean}`L₀`. -/
 theorem maslovIndex_eq_degree {L₀ : Submodule ℝ E}
     (hL₀ : IsMaximalTotallyReal ((LinearMap.lsmul ℂ E Complex.I).restrictScalars ℝ) L₀)
     {x : Circle} (γ : Path x x) (hγ : ∀ t, (γ t : ℂ) = hL₀.maslovPhase (Λ.isMaximalTotallyReal t)) :
@@ -154,11 +163,11 @@ theorem maslovIndex_eq_degree {L₀ : Submodule ℝ E}
     (Circle.sub_eq_degree_mul γ θ.continuous hθγ)
   rw [← Circle.coe_exp, hθγ, hγ]
 
-/-- **Homotopy invariance of the Maslov index.** Let `A (s, t)` be a continuous two-parameter
-family of complex-linear automorphisms and `L₀` a subspace such that every
-`t ↦ A (s, t) L₀` is a closed loop (`L₀` is then automatically maximal totally real, since
-`A (0, 0)` carries it to the maximal totally real `Λ₀ 0`). Then the loops `Λ₀ t = A (0, t) L₀`
-and `Λ₁ t = A (1, t) L₀` have the same Maslov index. -/
+/-- *Homotopy invariance of the Maslov index.* Let $`A(s, t)` be a continuous two-parameter family
+of complex-linear automorphisms and {lean}`L₀` a subspace such that every $`t \mapsto A (s, t) L_0`
+is a closed loop ({lean}`L₀` is then automatically maximal totally real, since {lean}`A (0, 0)`
+carries it to the maximal totally real {lean}`Λ₀ 0`). Then the loops $`\Lambda_0 t = A (0, t) L_0`
+and $`\Lambda_1 t = A (1, t) L_0` have the same Maslov index. -/
 theorem maslovIndex_eq_of_homotopy (Λ₀ Λ₁ : TotallyRealLoop E) {L₀ : Submodule ℝ E}
     (A : I × I → E ≃L[ℂ] E) (hA : Continuous fun p => (A p : E →L[ℂ] E))
     (h₀ : ∀ t, Λ₀ t = L₀.map (((A (0, t)).toLinearEquiv : E →ₗ[ℂ] E).restrictScalars ℝ))
@@ -190,8 +199,9 @@ theorem maslovIndex_eq_of_homotopy (Λ₀ Λ₁ : TotallyRealLoop E) {L₀ : Sub
   rw [hμ₀, hμ₁]
   exact Circle.degree_eq_of_homotopy (γ 0) (γ 1) F (fun _ => rfl) (fun _ => rfl) hF
 
-/-- The Maslov index counts half-turns of the determinant of a frame: if `Λ t = A t L₀` and
-`det (A t) = |det (A t)| e^{i φ t}` with `φ` continuous, then `φ 1 - φ 0 = π μ(Λ)`. -/
+/-- The Maslov index counts half-turns of the determinant of a frame: if $`\Lambda t = A t L_0` and
+$`\det(A t) = |\det(A t)| e^{i \varphi t}` with {lean}`φ` continuous, then
+$`\varphi 1 - \varphi 0 = \pi \mu(\Lambda)`. -/
 theorem sub_eq_maslovIndex_mul_pi {L₀ : Submodule ℝ E}
     (A : I → E ≃ₗ[ℂ] E) (hA : ∀ t, Λ t = L₀.map ((A t : E →ₗ[ℂ] E).restrictScalars ℝ))
     {φ : I → ℝ} (hφ : Continuous φ)
@@ -224,9 +234,9 @@ theorem maslovIndex_const {L₀ : Submodule ℝ E}
       simp)
     (by simp)
 
-/-- **Normalization of the Maslov index, `k`-fold version.** The `k`-fold half-turn
-`t ↦ e^{iπkt} L₀` of a maximal totally real subspace of an `n`-dimensional complex space has
-Maslov index `k n`, for every integer `k`. -/
+/-- *Normalization of the Maslov index, {lean}`k`-fold version.* The {lean}`k`-fold half-turn
+$`t \mapsto e^{i\pi k t} L_0` of a maximal totally real subspace of an $`n`-dimensional complex
+space has Maslov index $`k n`, for every integer {lean}`k`. -/
 @[simp]
 theorem maslovIndex_rotationZPow {L₀ : Submodule ℝ E}
     (hL₀ : IsMaximalTotallyReal ((LinearMap.lsmul ℂ E Complex.I).restrictScalars ℝ) L₀) (k : ℤ) :
@@ -257,15 +267,15 @@ theorem maslovIndex_rotationZPow {L₀ : Submodule ℝ E}
     linarith
   exact_mod_cast (mul_right_cancel₀ hπ key').symm
 
-/-- **Normalization of the Maslov index.** The half-turn `t ↦ e^{iπt} L₀` of a maximal totally
-real subspace of an `n`-dimensional complex space has Maslov index `n`. -/
+/-- *Normalization of the Maslov index.* The half-turn $`t \mapsto e^{i\pi t} L_0` of a maximal
+totally real subspace of an $`n`-dimensional complex space has Maslov index $`n`. -/
 @[simp]
 theorem maslovIndex_rotation {L₀ : Submodule ℝ E}
     (hL₀ : IsMaximalTotallyReal ((LinearMap.lsmul ℂ E Complex.I).restrictScalars ℝ) L₀) :
     (rotation hL₀).maslovIndex = finrank ℂ E := by
   simpa only [rotationZPow_one, Int.cast_one, one_mul] using maslovIndex_rotationZPow hL₀ 1
 
-/-- **Reversing a loop negates its Maslov index**: traversing the boundary the other way turns the
+/-- *Reversing a loop negates its Maslov index*: traversing the boundary the other way turns the
 loop of Maslov phases around. -/
 @[simp]
 theorem maslovIndex_symm : Λ.symm.maslovIndex = -Λ.maslovIndex := by

@@ -7,25 +7,30 @@ module
 
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.TensorProduct.Grading
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.TensorProduct.Pure.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right quadratic duals of tensor products
 
-The dual of the product with crossing `yx = q • (xy)` is the product of the right
-quadratic duals with parameter `-q`. In particular, the dual of the ordinary product
-has crossing sign `(-1) ^ (i * j)` in lengths `i` and `j`. The dual of the signed
-product is the ordinary tensor product. No inverse of `q` is needed.
+The dual of the product with crossing $`yx = q \cdot (xy)` is the product of the right
+quadratic duals with parameter $`-q`. In particular, the dual of the ordinary product
+has crossing sign $`(-1)^{i \cdot j}` in lengths $`i` and $`j`. The dual of the signed
+product is the ordinary tensor product. No inverse of $`q` is needed.
 
-The two comparison hypotheses separate the identification of generators from
-detection of mixed relations. For finitely generated projective right modules
-they follow from `generatorDualEquiv` and `BimoduleRightDual.external_bijective`.
+The two comparison hypotheses separate the identification of generators from detection of mixed
+relations. For finitely generated projective right modules they follow from
+{forward_lean (ns := TauCeti.RelativeQuadraticAlgebra.TensorProductPresentation)}`generatorDualEquiv`
+and
+{name (full := TauCeti.BimoduleRightDual.external_bijective)}`BimoduleRightDual.external_bijective`.
 Projectivity of the coefficient algebras over the ground ring controls the pure blocks.
 
 ## Source
 
-Adapted from the unpublished `DGAInfinity-11.1-remaining-milestones` formalisation
+Adapted from the unpublished DGAInfinity-11.1-remaining-milestones formalisation
 by The Tau Ceti contributors, stages 27 and 30 (final Git tree
-`6d0dc7a24351c35a40022ed385c50c9c9c1e0fd0`).
+6d0dc7a24351c35a40022ed385c50c9c9c1e0fd0).
 -/
 
 public section

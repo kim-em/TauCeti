@@ -10,24 +10,29 @@ public import Mathlib.RingTheory.GradedAlgebra.AlgHom
 public import TauCeti.Algebra.Module.GradedModule.Coarsen
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Grading
 import TauCeti.Algebra.DirectSum.HomogeneousExtend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The input-degree grading of a tensor algebra
 
-An internal grading `G` of a module `M` by an additive commutative monoid `ι` induces a grading of
-the tensor algebra `TensorAlgebra R M` by input degree: a product `ι x₁ * ⋯ * ι xₙ` of homogeneous
-generators of degrees `d₁, …, dₙ` has degree `d₁ + ⋯ + dₙ`. Unlike Mathlib's
-`TensorAlgebra.gradedAlgebra`, which grades by word length, this grading sees the degrees of the
-generators, such as integer degrees or parities in `ZMod 2`. It is the grading that descends to
-quotients of the tensor algebra by homogeneous relations, such as the Koszul sign relations
-defining free graded-commutative algebras.
+An internal grading $`G` of a module $`M` by an additive commutative monoid $`\iota` induces a
+grading of the tensor algebra {name}`TensorAlgebra` $`R` $`M` by input degree: a product
+$`\iota(x_1) \cdot \cdots \cdot \iota(x_n)` of homogeneous generators of degrees $`d_1, \ldots, d_n`
+has degree $`d_1 + \cdots + d_n`. Unlike Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.TensorAlgebra.Grading")}`TensorAlgebra.gradedAlgebra`, which
+grades by word length, this grading sees the degrees of the generators, such as integer degrees or
+parities in {lean}`ZMod 2`. It is the grading that descends to quotients of the tensor algebra by
+homogeneous relations, such as the Koszul sign relations defining free graded-commutative algebras.
 
-The degree-`p` piece `TauCeti.tensorAlgebraPiece G p` is the submodule spanned by the products of
-homogeneous generators of total degree `p`. Internality is proved from the universal property of
-the tensor algebra via `GradedAlgebra.ofAlgHom`, over any commutative semiring and with no freeness
-or flatness assumption on `M`. For integer gradings over a commutative ring, this agrees with the
-total-letter-degree piece `TauCeti.TensorWords.gradedPiece G p` transported along Eric Wieser's
-isomorphism `TensorAlgebra.equivDirectSum` (`TauCeti.mem_tensorAlgebraPiece_iff`).
+The degree-$`p` piece {forward}`TauCeti.tensorAlgebraPiece` $`G` $`p` is the submodule spanned by
+the products of homogeneous generators of total degree $`p`. Internality is proved from the
+universal property of the tensor algebra via {name}`GradedAlgebra.ofAlgHom`, over any commutative
+semiring and with no freeness or flatness assumption on $`M`. For integer gradings over a
+commutative ring, this agrees with the total-letter-degree piece
+{name}`TauCeti.TensorWords.gradedPiece` $`G` $`p` transported along Eric Wieser's isomorphism
+{name}`TensorAlgebra.equivDirectSum` ({forward}`TauCeti.mem_tensorAlgebraPiece_iff`).
 
 The universal property of the tensor algebra is compatible with the grading: a linear map into a
 graded algebra preserving degrees lifts to a graded algebra map, and graded algebra maps out of
@@ -36,26 +41,27 @@ along an additive homomorphism coarsens the tensor-algebra grading accordingly.
 
 ## Main definitions
 
-* `TauCeti.tensorAlgebraPiece`: the degree-`p` piece of the input-degree grading.
-* `TauCeti.tensorAlgebraGradedLift`: the graded algebra map induced by a degree-preserving linear
-  map into a graded algebra.
+* {forward}`TauCeti.tensorAlgebraPiece`: the degree-$`p` piece of the input-degree grading.
+* {forward}`TauCeti.tensorAlgebraGradedLift`: the graded algebra map induced by a degree-preserving
+  linear map into a graded algebra.
 
 ## Main results
 
-* `TauCeti.tensorAlgebraPiece_eq_span`: the degree-`p` piece is spanned by the products of
-  homogeneous generators of total degree `p`.
-* `TauCeti.isInternal_tensorAlgebraPiece`: the pieces form an internal direct sum.
-* The instance `GradedAlgebra (tensorAlgebraPiece G)`.
-* `TauCeti.coarsenGrading_tensorAlgebraPiece` and `TauCeti.parityGrading_tensorAlgebraPiece`:
-  coarsening the input-degree grading agrees with the input-degree grading of the coarsened module.
-* `TauCeti.decompose_tensorAlgebra_ι`: the homogeneous components of a generator are the
+* {forward}`TauCeti.tensorAlgebraPiece_eq_span`: the degree-$`p` piece is spanned by the products of
+  homogeneous generators of total degree $`p`.
+* {forward}`TauCeti.isInternal_tensorAlgebraPiece`: the pieces form an internal direct sum.
+* The instance {name}`GradedAlgebra` on {forward}`TauCeti.tensorAlgebraPiece` $`G`.
+* {forward}`TauCeti.coarsenGrading_tensorAlgebraPiece` and
+  {forward}`TauCeti.parityGrading_tensorAlgebraPiece`: coarsening the input-degree grading agrees
+  with the input-degree grading of the coarsened module.
+* {forward}`TauCeti.decompose_tensorAlgebra_ι`: the homogeneous components of a generator are the
   generators of its homogeneous components.
-* `TauCeti.koszulTwist_tensorAlgebraPiece_ι`: for `ℤ`-gradings, the Koszul twist of the tensor
-  algebra twists each generator.
-* `TauCeti.isHomogeneous_tensorAlgebraLift`: the lift of a degree-preserving linear map into a
-  graded algebra preserves input degree.
-* `TauCeti.tensorAlgebraGradedAlgHom_ext`: graded algebra maps out of the tensor algebra agree
-  when they agree on generators.
+* {forward}`TauCeti.koszulTwist_tensorAlgebraPiece_ι`: for $`\mathbb{Z}`-gradings, the Koszul twist
+  of the tensor algebra twists each generator.
+* {forward}`TauCeti.isHomogeneous_tensorAlgebraLift`: the lift of a degree-preserving linear map
+  into a graded algebra preserves input degree.
+* {forward}`TauCeti.tensorAlgebraGradedAlgHom_ext`: graded algebra maps out of the tensor algebra
+  agree when they agree on generators.
 -/
 
 public section
@@ -71,16 +77,17 @@ section Semiring
 variable {R : Type uR} {M : Type uM} {ι : Type uι} [CommSemiring R] [AddCommMonoid M] [Module R M]
   [DecidableEq ι] [AddCommMonoid ι]
 
-/-- The degree-`p` piece of the input-degree grading of `TensorAlgebra R M` induced by an
-internal grading `G` of `M`. It is spanned by the products `ι x₁ * ⋯ * ι xₙ` of homogeneous
-generators whose degrees add up to `p` (`tensorAlgebraPiece_eq_span`). -/
+/-- The degree-{lean}`p` piece of the input-degree grading of {lean}`TensorAlgebra R M` induced by
+an internal grading {lean}`G` of {lean}`M`. It is spanned by the products
+$`\iota(x_1) \cdot \cdots \cdot \iota(x_n)` of homogeneous generators whose degrees add up to
+{lean}`p` ({forward}`tensorAlgebraPiece_eq_span`). -/
 def tensorAlgebraPiece (G : InternalGrading R M ι) (p : ι) :
     Submodule R (TensorAlgebra R M) :=
   Submodule.span R {z | ∃ (n : ℕ) (d : Fin n → ι) (x : Fin n → M),
     (∀ i, x i ∈ G.piece (d i)) ∧ ∑ i, d i = p ∧ z = TensorAlgebra.tprod R M n x}
 
-/-- The degree-`p` piece of the tensor algebra is spanned by the products of homogeneous
-generators whose degrees add up to `p`. -/
+/-- The degree-{lean}`p` piece of the tensor algebra is spanned by the products of homogeneous
+generators whose degrees add up to {lean}`p`. -/
 theorem tensorAlgebraPiece_eq_span (G : InternalGrading R M ι) (p : ι) :
     tensorAlgebraPiece G p = Submodule.span R {z | ∃ (n : ℕ) (d : Fin n → ι) (x : Fin n → M),
       (∀ i, x i ∈ G.piece (d i)) ∧ ∑ i, d i = p ∧ z = TensorAlgebra.tprod R M n x} :=
@@ -92,14 +99,14 @@ theorem tprod_mem_tensorAlgebraPiece (G : InternalGrading R M ι) {n : ℕ} (d :
     TensorAlgebra.tprod R M n x ∈ tensorAlgebraPiece G (∑ i, d i) :=
   Submodule.subset_span ⟨n, d, x, hx, rfl, rfl⟩
 
-/-- A generator of degree `p` lies in the degree-`p` piece of the tensor algebra. -/
+/-- A generator of degree {lean}`p` lies in the degree-{lean}`p` piece of the tensor algebra. -/
 theorem ι_mem_tensorAlgebraPiece (G : InternalGrading R M ι) {p : ι} {x : M}
     (hx : x ∈ G.piece p) : TensorAlgebra.ι R x ∈ tensorAlgebraPiece G p := by
   simpa [TensorAlgebra.tprod_apply] using
     tprod_mem_tensorAlgebraPiece G (fun _ : Fin 1 ↦ p) (fun _ ↦ x) fun _ ↦ hx
 
-/-- A submodule containing every product of homogeneous generators of total degree `p` contains
-the degree-`p` piece of the tensor algebra. -/
+/-- A submodule containing every product of homogeneous generators of total degree {lean}`p`
+contains the degree-{lean}`p` piece of the tensor algebra. -/
 theorem tensorAlgebraPiece_le {G : InternalGrading R M ι} {p : ι}
     {C : Submodule R (TensorAlgebra R M)}
     (h : ∀ (n : ℕ) (d : Fin n → ι) (x : Fin n → M), (∀ i, x i ∈ G.piece (d i)) →
@@ -230,7 +237,8 @@ theorem isHomogeneous_tensorAlgebra_ι (G : InternalGrading R M ι) :
   LinearMap.isHomogeneous_def.2 fun _ _ hx ↦ by
     simpa only [add_zero] using ι_mem_tensorAlgebraPiece G hx
 
-/-- The degree-`p` component of a generator is the generator of the degree-`p` component. -/
+/-- The degree-{lean}`p` component of a generator is the generator of the degree-{lean}`p`
+component. -/
 @[simp]
 theorem decompose_tensorAlgebra_ι (G : InternalGrading R M ι) (x : M) (p : ι) :
     (DirectSum.decompose (tensorAlgebraPiece G) (TensorAlgebra.ι R x) p : TensorAlgebra R M) =
@@ -260,7 +268,7 @@ theorem isHomogeneous_tensorAlgebraLift (G : InternalGrading R M ι) (𝒜 : ι 
 variable (G : InternalGrading R M ι) (𝒜 : ι → Submodule R A) [GradedAlgebra 𝒜]
 
 /-- The graded algebra map out of the tensor algebra induced by a degree-preserving linear map into
-a graded algebra. Its underlying algebra map is `TensorAlgebra.lift R f`. -/
+a graded algebra. Its underlying algebra map is {lean}`TensorAlgebra.lift R f`. -/
 noncomputable def tensorAlgebraGradedLift (f : M →ₗ[R] A)
     (hf : LinearMap.IsHomogeneous f G.piece 𝒜 0) : tensorAlgebraPiece G →ₐᵍ[R] 𝒜 where
   toAlgHom := TensorAlgebra.lift R f
@@ -297,8 +305,8 @@ section Int
 
 variable {R : Type uR} {M : Type uM} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- An element of the tensor algebra has integer input degree `p` exactly when its image in the
-direct sum of tensor powers has total letter degree `p`. -/
+/-- An element of the tensor algebra has integer input degree {lean}`p` exactly when its image in
+the direct sum of tensor powers has total letter degree {lean}`p`. -/
 theorem mem_tensorAlgebraPiece_iff {G : InternalGrading R M ℤ} {p : ℤ} {x : TensorAlgebra R M} :
     x ∈ tensorAlgebraPiece G p ↔ TensorAlgebra.toDirectSum x ∈ TensorWords.gradedPiece G p := by
   refine ⟨fun hx ↦ ?_, fun hx ↦ ?_⟩
@@ -319,7 +327,7 @@ theorem mem_tensorAlgebraPiece_iff {G : InternalGrading R M ℤ} {p : ℤ} {x : 
 
 /-- The Koszul twist of the tensor algebra, graded by input degree, twists each generator by the
 Koszul twist of the grading of the generators.  This is the value on generators of the Koszul
-automorphism `koszulTwistAlgEquiv (tensorAlgebraPiece G) n`. -/
+automorphism $`\operatorname{koszulTwistAlgEquiv}(\operatorname{tensorAlgebraPiece}(G), n)`. -/
 @[simp]
 theorem koszulTwist_tensorAlgebraPiece_ι (G : InternalGrading R M ℤ) (n : ℤ) (x : M) :
     (InternalGrading.ofDecomposition (tensorAlgebraPiece G)).koszulTwist n (TensorAlgebra.ι R x) =

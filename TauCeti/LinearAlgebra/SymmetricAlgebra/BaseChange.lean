@@ -9,40 +9,46 @@ public import TauCeti.Algebra.Bialgebra.SymmetricAlgebra.BaseChange
 public import TauCeti.LinearAlgebra.TensorProduct.Submodule
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Grading
 public import Mathlib.RingTheory.GradedAlgebra.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded base change of symmetric algebras
 
-The canonical equivalence `S ⊗[R] Sym(M) ≃ Sym(S ⊗[R] M)` identifies the scalar extension
-of every homogeneous piece with the corresponding homogeneous piece over `S`. Both directions
-are bundled as graded algebra maps, so the equivalence can be used on projective spectra.
+The canonical equivalence
+$`S \otimes_{R} \operatorname{Sym}(M) \simeq \operatorname{Sym}(S \otimes_{R} M)` identifies the
+scalar extension of every homogeneous piece with the corresponding homogeneous piece over $`S`. Both
+directions are bundled as graded algebra maps, so the equivalence can be used on projective spectra.
 This supplies the homogeneous-coordinate comparison needed to construct families of projective
 linear transformations. No freeness, flatness, or finite generation of the module is required.
 
-The underlying equivalence is `SymmetricAlgebra.scalarTensorBialgEquiv`; the grading
-on its source is Mathlib's `GradedAlgebra.baseChange`.
+The underlying equivalence is {name}`SymmetricAlgebra.scalarTensorBialgEquiv`; the grading
+on its source is Mathlib's {name}`GradedAlgebra.baseChange`.
 
 The image computation follows the image-of-powers argument in
-`ExteriorAlgebra.baseChangeEquiv_symm_map_exteriorPower`, and the tensor-product comparison
-restricts the graded comparison to each homogeneous component, using
-`Submodule.baseChange_map` and `Submodule.baseChange_pow` over commutative semirings.
+{name (scope := "TauCeti.LinearAlgebra.ExteriorPower.BaseChange")}`ExteriorAlgebra.baseChangeEquiv_symm_map_exteriorPower`,
+and the tensor-product comparison restricts the graded comparison to each homogeneous component,
+using {name}`Submodule.baseChange_map` and {name}`Submodule.baseChange_pow` over commutative
+semirings.
 
 ## Main declarations
 
-* `TauCeti.SymmetricAlgebra.homogeneousSubmoduleEquivBaseChange`: symmetric powers commute
+* {forward}`TauCeti.SymmetricAlgebra.homogeneousSubmoduleEquivBaseChange`: symmetric powers commute
   with scalar extension, in tensor-product form.
-* `TauCeti.SymmetricAlgebra.homogeneousSubmoduleBaseChangeEquiv`: the equivalence between
+* {forward}`TauCeti.SymmetricAlgebra.homogeneousSubmoduleBaseChangeEquiv`: the equivalence between
   homogeneous submodules of the ambient algebras.
-* `TauCeti.SymmetricAlgebra.scalarTensorGradedAlgHom` and
-  `TauCeti.SymmetricAlgebra.scalarTensorGradedAlgHomSymm`: the mutually inverse graded maps.
-* `TensorProduct.scalarTensorBialgEquiv_mem_homogeneousSubmodule_iff` and
-  `SymmetricAlgebra.scalarTensorBialgEquiv_symm_mem_baseChange_iff`: preservation and reflection
-  of homogeneous degree in both directions.
-* `TauCeti.SymmetricAlgebra.scalarTensorGradedAlgHom_gradedZeroRingHom_comp_algebraMap` and
+* {forward}`TauCeti.SymmetricAlgebra.scalarTensorGradedAlgHom` and
+  {forward}`TauCeti.SymmetricAlgebra.scalarTensorGradedAlgHomSymm`: the mutually inverse graded
+  maps.
+* {forward}`TensorProduct.scalarTensorBialgEquiv_mem_homogeneousSubmodule_iff` and
+  {forward}`SymmetricAlgebra.scalarTensorBialgEquiv_symm_mem_baseChange_iff`: preservation and
+  reflection of homogeneous degree in both directions.
+* {forward}`TauCeti.SymmetricAlgebra.scalarTensorGradedAlgHom_gradedZeroRingHom_comp_algebraMap` and
   its inverse counterpart: the degree-zero comparisons preserve scalars.
 
-Naturality is provided by `LinearMap.scalarTensorBialgEquiv_comp_map` in
-`TauCeti.Algebra.Bialgebra.SymmetricAlgebra.BaseChange`.
+Naturality is provided by {name}`LinearMap.scalarTensorBialgEquiv_comp_map` in
+{module}`TauCeti.Algebra.Bialgebra.SymmetricAlgebra.BaseChange`.
 -/
 
 public section
@@ -55,8 +61,8 @@ namespace TauCeti.SymmetricAlgebra
 variable {R S M : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S]
   [AddCommMonoid M] [Module R M]
 
-/-- The image of the scalar-extended degree-`n` piece is exactly the degree-`n` piece of the
-symmetric algebra on the scalar-extended module. -/
+/-- The image of the scalar-extended degree-{lean}`n` piece is exactly the degree-{lean}`n` piece of
+the symmetric algebra on the scalar-extended module. -/
 -- Compare degrees before `Submodule.baseChange_pow` expands the source piece.
 @[simp↓]
 theorem map_scalarTensorBialgEquiv_baseChange_homogeneousSubmodule (n : ℕ) :
@@ -119,7 +125,7 @@ namespace TauCeti.SymmetricAlgebra
 variable {R S M : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S]
   [AddCommMonoid M] [Module R M]
 
-/-- Scalar extension identifies the degree-`n` homogeneous pieces as `S`-modules. -/
+/-- Scalar extension identifies the degree-{lean}`n` homogeneous pieces as {lean}`S`-modules. -/
 noncomputable def homogeneousSubmoduleBaseChangeEquiv (n : ℕ) :
     (homogeneousSubmodule R M n).baseChange S ≃ₗ[S]
       homogeneousSubmodule S (S ⊗[R] M) n :=
@@ -244,7 +250,7 @@ theorem scalarTensorGradedAlgHom_leftInverse :
   simp only [TensorProduct.scalarTensorGradedAlgHom_apply,
     _root_.SymmetricAlgebra.scalarTensorGradedAlgHomSymm_apply, BialgEquiv.symm_apply_apply]
 
-/-- On degree zero, the forward comparison preserves each scalar from `S`. -/
+/-- On degree zero, the forward comparison preserves each scalar from {lean}`S`. -/
 @[simp]
 theorem scalarTensorGradedAlgHom_gradedZeroRingHom_algebraMap (s : S) :
     scalarTensorGradedAlgHom.toGradedRingHom.gradedZeroRingHom
@@ -259,7 +265,7 @@ theorem scalarTensorGradedAlgHom_gradedZeroRingHom_algebraMap (s : S) :
   rw [TensorProduct.scalarTensorGradedAlgHom_apply]
   exact (scalarTensorBialgEquiv (k := R) (K := S)).toAlgEquiv.commutes s
 
-/-- On degree zero, the inverse comparison preserves each scalar from `S`. -/
+/-- On degree zero, the inverse comparison preserves each scalar from {lean}`S`. -/
 @[simp]
 theorem scalarTensorGradedAlgHomSymm_gradedZeroRingHom_algebraMap (s : S) :
     scalarTensorGradedAlgHomSymm.toGradedRingHom.gradedZeroRingHom
@@ -273,7 +279,7 @@ theorem scalarTensorGradedAlgHomSymm_gradedZeroRingHom_algebraMap (s : S) :
   rw [_root_.SymmetricAlgebra.scalarTensorGradedAlgHomSymm_apply]
   exact (scalarTensorBialgEquiv (k := R) (K := S)).symm.toAlgEquiv.commutes s
 
-/-- On degree zero, the forward comparison preserves the scalar map from `S`. -/
+/-- On degree zero, the forward comparison preserves the scalar map from {lean}`S`. -/
 theorem scalarTensorGradedAlgHom_gradedZeroRingHom_comp_algebraMap :
     scalarTensorGradedAlgHom.toGradedRingHom.gradedZeroRingHom.comp
         (algebraMap S ((homogeneousSubmodule R M 0).baseChange S)) =
@@ -282,7 +288,7 @@ theorem scalarTensorGradedAlgHom_gradedZeroRingHom_comp_algebraMap :
   intro s
   exact scalarTensorGradedAlgHom_gradedZeroRingHom_algebraMap (R := R) (M := M) s
 
-/-- On degree zero, the inverse comparison preserves the scalar map from `S`. -/
+/-- On degree zero, the inverse comparison preserves the scalar map from {lean}`S`. -/
 theorem scalarTensorGradedAlgHomSymm_gradedZeroRingHom_comp_algebraMap :
     scalarTensorGradedAlgHomSymm.toGradedRingHom.gradedZeroRingHom.comp
         (algebraMap S (homogeneousSubmodule S (S ⊗[R] M) 0)) =

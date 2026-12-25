@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Actions
 
+set_option doc.verso true
+
 /-!
 # Associativity of balanced tensor products
 

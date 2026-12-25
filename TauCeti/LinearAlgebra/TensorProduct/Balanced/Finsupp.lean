@@ -8,18 +8,21 @@ module
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Basic
 public import Mathlib.LinearAlgebra.Finsupp.LSum
 
+set_option doc.verso true
+
 /-!
 # Balanced tensor products with free left modules
 
-For any set `P`, tensoring a right `A`-module `M` with the free left module `P →₀ A`
-gives `P →₀ M`. The equivalence sends `m ⊗ g` to the finite sum of the vectors
-`single x (m · g x)`. Its inverse sends `single x m` to `m ⊗ single x 1`.
-This finite-support version works without a finiteness assumption on the basis and is
-used to tensor row-finite twisted free modules with coefficient modules.
+For any set $`P`, tensoring a right $`A`-module $`M` with the free left module $`P \to_0 A` gives
+$`P \to_0 M`. The equivalence sends $`m \otimes g` to the finite sum of the vectors
+$`\operatorname{single}(x, m \cdot g(x))`. Its inverse sends $`\operatorname{single}(x, m)` to
+$`m \otimes \operatorname{single}(x, 1)`. This finite-support version works without a finiteness
+assumption on the basis and is used to tensor row-finite twisted free modules with coefficient
+modules.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 6.1.
+* B. Keller, _Deriving DG categories_, Section 6.1.
 -/
 
 public noncomputable section

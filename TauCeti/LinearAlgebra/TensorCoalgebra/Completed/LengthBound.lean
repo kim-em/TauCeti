@@ -8,21 +8,23 @@ module
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Completed.Map
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Extension
 
+set_option doc.verso true
+
 /-!
 # Length bounds for finite-arity Taylor expansions
 
-A Taylor map supported in arities at most `c + 1` replaces at most `c + 1` letters
-by one letter. Its signed coderivation therefore shortens tensor length by at most `c`.
-The extension by zero on the empty word has `CompletedTensorWords.HasLengthBound c`,
-so it extends uniquely to the tensor-length completion. No homogeneity hypothesis is
-needed: the Koszul twists change coefficients but preserve tensor length.
+A Taylor map supported in arities at most $`c + 1` replaces at most $`c + 1` letters by one letter.
+Its signed coderivation therefore shortens tensor length by at most $`c`. The extension by zero on
+the empty word has {forward}`TauCeti.CompletedTensorWords.HasLengthBound` with bound $`c`, so it
+extends uniquely to the tensor-length completion. No homogeneity hypothesis is needed: the Koszul
+twists change coefficients but preserve tensor length.
 
 This supplies the length estimate used to complete finite-arity bar differentials.
 Unbounded-arity Taylor maps require additional convergence data and are not covered.
 
 The Taylor expansion follows Getzler--Jones, *A-infinity algebras and the cyclic bar
 complex*, Sections 1--2; the length completion follows Loday--Vallette,
-*Algebraic Operads*, Chapters 9--10.
+_Algebraic Operads_, Chapters 9--10.
 -/
 
 public section
@@ -37,7 +39,7 @@ variable {R : Type uR} {M : Type uM} [CommRing R] [AddCommMonoid M] [Module R M]
 
 namespace ReducedTensorWords
 
-/-- An arity-bounded graded Taylor expansion cannot contribute to a length more than `c`
+/-- An arity-bounded graded Taylor expansion cannot contribute to a length more than {lean}`c`
 below its input length. -/
 theorem component_gradedCoderiv_of_eq_zero (G : InternalGrading R M ℤ)
     (F : ReducedTensorWords R M →ₗ[R] M) (q : ℤ) (c : ℕ)

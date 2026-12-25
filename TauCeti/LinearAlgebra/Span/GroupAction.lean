@@ -7,14 +7,18 @@ module
 
 public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import Mathlib.LinearAlgebra.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithful actions on spanning invariant subsets
 
-Scalar operators preserving zero and addition (`DistribSMul`) and commuting with a module's scalar
-multiplication (`SMulCommClass`) are determined by their values on any spanning subset.
+Scalar operators preserving zero and addition ({name}`DistribSMul`) and commuting with a module's
+scalar multiplication ({name}`SMulCommClass`) are determined by their values on any spanning subset.
 Consequently, restricting such a faithful action to an invariant subset spanning the module remains
-faithful (`SubMulAction.faithfulSMul_of_span_eq_top`). The acting type needs no monoid structure.
+faithful ({forward}`SubMulAction.faithfulSMul_of_span_eq_top`). The acting type needs no monoid
+structure.
 -/
 
 public section

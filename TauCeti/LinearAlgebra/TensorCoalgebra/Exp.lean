@@ -13,54 +13,65 @@ import TauCeti.Algebra.Group.Semiconj
 import TauCeti.Data.Nat.Choose.Cast
 import TauCeti.LinearAlgebra.BilinearMap.Sum
 import TauCeti.LinearAlgebra.End.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponentials of length-lowering coderivations
 
-Let `φ : Tᶜ(M) ⟶ M` be a family of Taylor components with no unary component, over a
-`ℚ`-algebra `R`.  The coderivation `D = coderiv φ` of the reduced tensor coalgebra collapses a block
-of at least two letters to a single letter, so it strictly lowers tensor length and every word of
-length at most `n` is killed by `Dⁿ`.  Its **exponential**
+Let $`\varphi : T^c(M) \longrightarrow M` be a family of Taylor components with no unary component,
+over a $`\mathbb{Q}`-algebra $`R`. The coderivation $`D = \operatorname{coderiv}(\varphi)` of the
+reduced tensor coalgebra collapses a block of at least two letters to a single letter, so it
+strictly lowers tensor length and every word of length at most $`n` is killed by $`D^n`. Its
+*exponential*
 
-```text
+```
 exp D = ∑ Dʳ / r!
 ```
 
-is therefore a finite sum on each word.  Since `D` satisfies the co-Leibniz rule
-`Δ ∘ D = (D ⊗ 1 + 1 ⊗ D) ∘ Δ`, the binomial theorem for the commuting endomorphisms `D ⊗ 1` and
-`1 ⊗ D` gives `Δ ∘ Dʳ = ∑ (r choose a) (Dᵃ ⊗ Dʳ⁻ᵃ) ∘ Δ`, and after division by `r!` this says that
-`exp D` is a coalgebra endomorphism.  It fixes every single letter, so it is bijective
-(`TauCeti.ReducedTensorWords.IsCoalgHom.bijective_of_comp_ofLetter_eq`), and it commutes with every
-endomorphism commuting with `D`.
+is therefore a finite sum on each word. Since $`D` satisfies the co-Leibniz rule
+$`\Delta \circ D = (D \otimes 1 + 1 \otimes D) \circ \Delta`, the binomial theorem for the commuting
+endomorphisms $`D \otimes 1` and $`1 \otimes D` gives
+$`\Delta \circ D^r = \sum \binom{r}{a} (D^a \otimes D^{r-a}) \circ \Delta`, and after division by
+$`r!` this says that $`\exp D` is a coalgebra endomorphism. It fixes every single letter, so it is
+bijective ({name}`TauCeti.ReducedTensorWords.IsCoalgHom.bijective_of_comp_ofLetter_eq`), and it
+commutes with every endomorphism commuting with $`D`.
 
-This is the exponential gauge of `A∞` structures over a `ℚ`-algebra: when `φ` is a Hochschild
-cocycle of an `A∞` algebra that is homogeneous of degree zero for the shifted grading, `D` commutes
-with the bar differential and `exp D` is an `A∞` automorphism.
+This is the exponential gauge of $`A_\infty` structures over a $`\mathbb{Q}`-algebra: when
+$`\varphi` is a Hochschild cocycle of an $`A_\infty` algebra that is homogeneous of degree zero for
+the shifted grading, $`D` commutes with the bar differential and $`\exp D` is an $`A_\infty`
+automorphism.
 
 ## Main definitions
 
-* `TauCeti.ReducedTensorWords.expCoderiv`: the exponential of the coderivation of `φ`.
+* {forward}`TauCeti.ReducedTensorWords.expCoderiv`: the exponential of the coderivation of
+  $`\varphi`.
 
 ## Main results
 
-* `TauCeti.ReducedTensorWords.expCoderiv_apply_eq_sum` and
-  `TauCeti.ReducedTensorWords.expCoderiv_apply_eq_sum_of_pow_apply_eq_zero`: on a word killed by
-  `Dⁿ`, the exponential is the sum of the first `n` terms of its series.
-* `TauCeti.ReducedTensorWords.deconcatenation_comp_pow_coderiv`: the binomial expansion
-  `Δ ∘ Dʳ = ∑ (r choose a) (Dᵃ ⊗ Dʳ⁻ᵃ) ∘ Δ`, for any coderivation `D = coderiv φ`.
-* `TauCeti.ReducedTensorWords.isCoalgHom_expCoderiv`: the exponential is a coalgebra morphism.
-* `TauCeti.ReducedTensorWords.expCoderiv_comp_ofLetter`: it fixes single letters.
-* `TauCeti.ReducedTensorWords.expCoderiv_apply_of_mem_filtration`: it is `id + D` on the words of
-  length at most `2 e`, when `φ` vanishes on the words of length at most `e`.
-* `TauCeti.ReducedTensorWords.commute_expCoderiv`: it commutes with every endomorphism commuting
-  with `D`.
-* `TauCeti.ReducedTensorWords.isHomogeneous_expCoderiv`: it has degree zero when `φ` does.
+* {forward}`TauCeti.ReducedTensorWords.expCoderiv_apply_eq_sum` and
+  {forward}`TauCeti.ReducedTensorWords.expCoderiv_apply_eq_sum_of_pow_apply_eq_zero`: on a word
+  killed by $`D^n`, the exponential is the sum of the first $`n` terms of its series.
+* {forward}`TauCeti.ReducedTensorWords.deconcatenation_comp_pow_coderiv`: the binomial expansion
+  $`\Delta \circ D^r = \sum \binom{r}{a} (D^a \otimes D^{r-a}) \circ \Delta`, for any coderivation
+  $`D = \operatorname{coderiv}(\varphi)`.
+* {forward}`TauCeti.ReducedTensorWords.isCoalgHom_expCoderiv`: the exponential is a coalgebra
+  morphism.
+* {forward}`TauCeti.ReducedTensorWords.expCoderiv_comp_ofLetter`: it fixes single letters.
+* {forward}`TauCeti.ReducedTensorWords.expCoderiv_apply_of_mem_filtration`: it is
+  $`\operatorname{id} + D` on the words of length at most $`2e`, when $`\varphi` vanishes on the
+  words of length at most $`e`.
+* {forward}`TauCeti.ReducedTensorWords.commute_expCoderiv`: it commutes with every endomorphism
+  commuting with $`D`.
+* {forward}`TauCeti.ReducedTensorWords.isHomogeneous_expCoderiv`: it has degree zero when $`\varphi`
+  does.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2,
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2,
   for coderivations of the bar construction.
-* G. Freudenburg, *Algebraic Theory of Locally Nilpotent Derivations*, Encyclopaedia of
+* G. Freudenburg, _Algebraic Theory of Locally Nilpotent Derivations_, Encyclopaedia of
   Mathematical Sciences 136, Springer (2006), Chapter 1, for exponentials of locally nilpotent
   derivations, whose coalgebra version this is.
 -/
@@ -77,8 +88,8 @@ variable {R : Type uR} {M : Type uM} [CommSemiring R] [AddCommMonoid M] [Module 
 
 /-! ### Powers of a coderivation -/
 
-/-- The binomial expansion of a power of a coderivation `D` against the deconcatenation:
-`Δ ∘ Dʳ = ∑_{a + b = r} (r choose a) (Dᵃ ⊗ Dᵇ) ∘ Δ`. -/
+/-- The binomial expansion of a power of a coderivation $`D` against the deconcatenation:
+$`\Delta \circ D^r = \sum_{a + b = r} \binom{r}{a} (D^a \otimes D^b) \circ \Delta`. -/
 theorem deconcatenation_comp_pow_coderiv {φ : ReducedTensorWords R M →ₗ[R] M} (r : ℕ) :
     deconcatenation R M ∘ₗ coderiv R φ ^ r =
       (∑ ij ∈ Finset.antidiagonal r, r.choose ij.1 •
@@ -108,10 +119,10 @@ theorem deconcatenation_comp_pow_coderiv {φ : ReducedTensorWords R M →ₗ[R] 
 variable [Algebra ℚ R]
 
 variable (R) in
-/-- The **exponential** `exp D = ∑ Dʳ / r!` of the coderivation `D = coderiv φ`, for Taylor
-components `φ` with no unary component.  Such a `D` lowers tensor length, so on the words of
-length `n` the terms with `r ≥ n` vanish and the series is truncated there; this truncation is the
-definition, for an arbitrary `φ`. -/
+/-- The *exponential* $`\exp D = \sum D^r / r!` of the coderivation
+$`D = \operatorname{coderiv}(\varphi)`, for Taylor components {lean}`φ` with no unary component.
+Such a $`D` lowers tensor length, so on the words of length $`n` the terms with $`r \ge n` vanish
+and the series is truncated there; this truncation is the definition, for an arbitrary {lean}`φ`. -/
 noncomputable def expCoderiv (φ : ReducedTensorWords R M →ₗ[R] M) :
     ReducedTensorWords R M →ₗ[R] ReducedTensorWords R M :=
   DirectSum.toModule R {n : ℕ // 0 < n} _ fun n ↦
@@ -119,8 +130,9 @@ noncomputable def expCoderiv (φ : ReducedTensorWords R M →ₗ[R] M) :
 
 variable {φ : ReducedTensorWords R M →ₗ[R] M}
 
-/-- **The exponential on a short word.**  On a word of length at most `n` the exponential of a
-coderivation with no unary Taylor component is the sum of the first `n` terms of its series. -/
+/-- *The exponential on a short word.* On a word of length at most {lean}`n` the exponential of a
+coderivation with no unary Taylor component is the sum of the first {lean}`n` terms of its series.
+-/
 theorem expCoderiv_apply_eq_sum (hφ : φ ∘ₗ ofLetter R M = 0) {n : ℕ}
     {z : ReducedTensorWords R M} (hz : z ∈ filtration R M n) :
     expCoderiv R φ z =
@@ -138,9 +150,9 @@ theorem expCoderiv_apply_eq_sum (hφ : φ ∘ₗ ofLetter R M = 0) {n : ℕ}
       smul_zero]
   simpa only [LinearMap.mem_eqLocus, LinearMap.sum_apply, LinearMap.smul_apply] using h hz
 
-/-- **The exponential on a word killed by a power.**  If `Dᵏ` kills `z`, for `D` a coderivation
-with no unary Taylor component, then the exponential of `D` at `z` is the sum of the first `k`
-terms of its series. -/
+/-- *The exponential on a word killed by a power.* If $`D^k` kills {lean}`z`, for $`D` a
+coderivation with no unary Taylor component, then the exponential of $`D` at {lean}`z` is the sum of
+the first {lean}`k` terms of its series. -/
 theorem expCoderiv_apply_eq_sum_of_pow_apply_eq_zero (hφ : φ ∘ₗ ofLetter R M = 0) {k : ℕ}
     {z : ReducedTensorWords R M} (hk : (coderiv R φ ^ k) z = 0) :
     expCoderiv R φ z =
@@ -171,9 +183,10 @@ theorem expCoderiv_comp_ofLetter (hφ : φ ∘ₗ ofLetter R M = 0) :
     Finset.sum_range_one, pow_zero, one_apply_eq_self, Nat.factorial_zero, Nat.cast_one,
     inv_one, map_one, one_smul]
 
-/-- **The exponential to first order.**  If `φ` vanishes on the words of length at most `e`, for
-some `e ≥ 1`, then the exponential of `D = coderiv φ` is `id + D` on the words of length at most
-`2 e`: there `D ∘ D` vanishes, since each application of `D` shortens a word by at least `e`. -/
+/-- *The exponential to first order.* If {lean}`φ` vanishes on the words of length at most
+{lean}`e`, for some $`e \ge 1`, then the exponential of $`D = \operatorname{coderiv}(\varphi)` is
+$`\operatorname{id} + D` on the words of length at most $`2e`: there $`D \circ D` vanishes, since
+each application of $`D` shortens a word by at least {lean}`e`. -/
 theorem expCoderiv_apply_of_mem_filtration {e : ℕ} (he : 1 ≤ e)
     (hφ : ∀ z ∈ filtration R M e, φ z = 0) {z : ReducedTensorWords R M}
     (hz : z ∈ filtration R M (2 * e)) :
@@ -190,10 +203,10 @@ theorem expCoderiv_apply_of_mem_filtration {e : ℕ} (he : 1 ≤ e)
     Finset.sum_range_one, pow_zero, pow_one, one_apply_eq_self]
   simp
 
-/-- **The exponential commutes with what commutes with the coderivation.**  An endomorphism `T` of
-the reduced tensor coalgebra commuting with a coderivation `D` with no unary Taylor component
-commutes with its exponential.  No length condition on `T` is needed: `Dᵏ` kills `T z` as soon as
-it kills `z`. -/
+/-- *The exponential commutes with what commutes with the coderivation.* An endomorphism {lean}`T`
+of the reduced tensor coalgebra commuting with a coderivation $`D` with no unary Taylor component
+commutes with its exponential. No length condition on {lean}`T` is needed: $`D^k` kills $`T(z)` as
+soon as it kills $`z`. -/
 theorem commute_expCoderiv (hφ : φ ∘ₗ ofLetter R M = 0)
     {T : Module.End R (ReducedTensorWords R M)} (hT : Commute T (coderiv R φ)) :
     Commute T (expCoderiv R φ) := by
@@ -207,9 +220,9 @@ theorem commute_expCoderiv (hφ : φ ∘ₗ ofLetter R M = 0)
     expCoderiv_apply_eq_sum_of_pow_apply_eq_zero hφ hTz, map_sum]
   simp only [map_smul, hTr]
 
-/-- On the cuts of an element of filtration level `N`, the tensor square of the exponential of a
-coderivation is the double sum, over `a, b < N`, of the tensor products of its Taylor terms
-`Dᵃ ⊗ Dᵇ`, each divided by `a! b!`. -/
+/-- On the cuts of an element of filtration level {lean}`N`, the tensor square of the exponential of
+a coderivation is the double sum, over $`a, b < N`, of the tensor products of its Taylor terms
+$`D^a \otimes D^b`, each divided by $`a!\, b!`. -/
 theorem map_expCoderiv_deconcatenation_eq_sum (hφ : φ ∘ₗ ofLetter R M = 0)
     {z : ReducedTensorWords R M} {N : ℕ} (hN : z ∈ filtration R M N) :
     TensorProduct.map (expCoderiv R φ) (expCoderiv R φ) (deconcatenation R M z) =
@@ -239,9 +252,9 @@ theorem map_expCoderiv_deconcatenation_eq_sum (hφ : φ ∘ₗ ofLetter R M = 0)
   simp only [LinearMap.sum_apply, LinearMap.smul_apply, TensorProduct.mapBilinear_apply,
     smul_smul, c]
 
-/-- **The exponential of a coderivation is a coalgebra morphism**, when the coderivation has no
-unary Taylor component.  This is the binomial theorem for the commuting endomorphisms `D ⊗ 1` and
-`1 ⊗ D` of `Tᶜ(M) ⊗ Tᶜ(M)`, divided by factorials. -/
+/-- *The exponential of a coderivation is a coalgebra morphism*, when the coderivation has no unary
+Taylor component. This is the binomial theorem for the commuting endomorphisms $`D \otimes 1` and
+$`1 \otimes D` of $`T^c(M) \otimes T^c(M)`, divided by factorials. -/
 theorem isCoalgHom_expCoderiv (hφ : φ ∘ₗ ofLetter R M = 0) :
     IsCoalgHom R (expCoderiv R φ) := by
   rw [isCoalgHom_iff]

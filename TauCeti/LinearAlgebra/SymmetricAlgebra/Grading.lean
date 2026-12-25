@@ -9,11 +9,14 @@ public import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
 public import Mathlib.RingTheory.Nilpotent.Lemmas
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Homogeneous
 import Mathlib.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The grading of a symmetric algebra
 
-Let `M` be a module over a commutative semiring. The powers of the image of `M` in its symmetric
+Let $`M` be a module over a commutative semiring. The powers of the image of $`M` in its symmetric
 algebra are not merely a spanning family: they form an internal direct sum. Thus every element of
 the symmetric algebra has a unique finite decomposition into homogeneous terms.
 
@@ -24,31 +27,37 @@ then it is injective as soon as all of those restrictions are.
 
 Directness comes from the universal property: the external direct sum of the homogeneous pieces is
 again a commutative algebra, so sending a generator to its degree-one copy produces an algebra map
-splitting the recomposition map. No freeness of `M` is needed. This argument follows Mathlib's
-`TensorAlgebra.gradedAlgebra`, in `Mathlib/LinearAlgebra/TensorAlgebra/Grading.lean`, which grades
-the tensor algebra the same way.
+splitting the recomposition map. No freeness of $`M` is needed. This argument follows Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.TensorAlgebra.Grading")}`TensorAlgebra.gradedAlgebra`, in
+{module -checked}`Mathlib.LinearAlgebra.TensorAlgebra.Grading`, which grades the tensor algebra the
+same way.
 
-The degree-zero projection is the augmentation `SymmetricAlgebra.algebraMapInv`, which sends every
-generator to zero. Hence the irrelevant ideal of elements with zero constant term is the kernel of
-the augmentation, and it is a radical ideal over a reduced base, a prime ideal over a domain and
-a maximal ideal over a field.
+The degree-zero projection is the augmentation {name}`SymmetricAlgebra.algebraMapInv`, which sends
+every generator to zero. Hence the irrelevant ideal of elements with zero constant term is the
+kernel of the augmentation, and it is a radical ideal over a reduced base, a prime ideal over a
+domain and a maximal ideal over a field.
 
 ## Main results
 
-* `gradedAlgebra`: the homogeneous pieces grade the symmetric algebra, so in particular they
-  decompose it.
-* `toIdeal_irrelevant_eq_ker_algebraMapInv`: the irrelevant ideal is the kernel of the
-  augmentation.
-* `irrelevant_eq_span_ι`: over a ring the images of any spanning family generate the
-  irrelevant ideal.
-* `isRadical_toIdeal_irrelevant`: over a reduced base, the irrelevant ideal is radical.
-* `isPrime_toIdeal_irrelevant` and `isMaximal_toIdeal_irrelevant`: over a domain, respectively a
-  field, the irrelevant ideal is prime, respectively maximal.
-* `isMaximal_ker_algebraMapInv`: over a field, the augmentation ideal is maximal.
-* `Ideal.IsHomogeneous.le_ker_algebraMapInv`: over a field, a proper homogeneous ideal lies in the
-  augmentation ideal.
-* `sub_decompose_mem_wordFiltrationPrevious`: an element of degree at most `n` in the degree
-  filtration agrees with its homogeneous component of degree `n` up to lower degree.
+* {forward (full := TauCeti.SymmetricAlgebra.gradedAlgebra)}`gradedAlgebra`: the homogeneous pieces
+  grade the symmetric algebra, so in particular they decompose it.
+* {forward (full := TauCeti.SymmetricAlgebra.toIdeal_irrelevant_eq_ker_algebraMapInv)}`toIdeal_irrelevant_eq_ker_algebraMapInv`:
+  the irrelevant ideal is the kernel of the augmentation.
+* {forward (full := TauCeti.SymmetricAlgebra.irrelevant_eq_span_ι)}`irrelevant_eq_span_ι`: over a
+  ring the images of any spanning family generate the irrelevant ideal.
+* {forward (full := TauCeti.SymmetricAlgebra.isRadical_toIdeal_irrelevant)}`isRadical_toIdeal_irrelevant`:
+  over a reduced base, the irrelevant ideal is radical.
+* {forward (full := TauCeti.SymmetricAlgebra.isPrime_toIdeal_irrelevant)}`isPrime_toIdeal_irrelevant`
+  and
+  {forward (full := TauCeti.SymmetricAlgebra.isMaximal_toIdeal_irrelevant)}`isMaximal_toIdeal_irrelevant`:
+  over a domain, respectively a field, the irrelevant ideal is prime, respectively maximal.
+* {forward (full := TauCeti.SymmetricAlgebra.isMaximal_ker_algebraMapInv)}`isMaximal_ker_algebraMapInv`:
+  over a field, the augmentation ideal is maximal.
+* {forward}`Ideal.IsHomogeneous.le_ker_algebraMapInv`: over a field, a proper homogeneous ideal lies
+  in the augmentation ideal.
+* {forward (full := TauCeti.SymmetricAlgebra.sub_decompose_mem_wordFiltrationPrevious)}`sub_decompose_mem_wordFiltrationPrevious`:
+  an element of degree at most $`n` in the degree filtration agrees with its homogeneous component
+  of degree $`n` up to lower degree.
 -/
 
 public section
@@ -63,20 +72,21 @@ universe u v
 
 variable (R : Type u) (M : Type v) [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- A version of `SymmetricAlgebra.ι` that maps directly into the graded structure. This is
-primarily an auxiliary construction used to provide `gradedAlgebra`. -/
+/-- A version of {name}`SymmetricAlgebra.ι` that maps directly into the graded structure. This is
+primarily an auxiliary construction used to provide {forward}`gradedAlgebra`. -/
 noncomputable def GradedAlgebra.ι : M →ₗ[R] ⨁ n, homogeneousSubmodule R M n :=
   DirectSum.lof R ℕ (fun n ↦ homogeneousSubmodule R M n) 1 ∘ₗ
     (SymmetricAlgebra.ι R M).codRestrict _ (ι_mem_homogeneousSubmodule R M)
 
-/-- The defining formula for `GradedAlgebra.ι`. -/
+/-- The defining formula for {name}`GradedAlgebra.ι`. -/
 theorem GradedAlgebra.ι_apply (m : M) :
     GradedAlgebra.ι R M m = DirectSum.of (fun n ↦ homogeneousSubmodule R M n) 1
       ⟨SymmetricAlgebra.ι R M m, ι_mem_homogeneousSubmodule R M m⟩ :=
   (rfl)
 
-/-- A symmetric algebra is graded by its homogeneous pieces, without a freeness assumption on `M`.
-This supplies both the canonical decomposition and the multiplicative graded-algebra API. -/
+/-- A symmetric algebra is graded by its homogeneous pieces, without a freeness assumption on
+{lean}`M`. This supplies both the canonical decomposition and the multiplicative graded-algebra API.
+-/
 noncomputable instance gradedAlgebra : GradedAlgebra (homogeneousSubmodule R M) :=
   GradedAlgebra.ofAlgHom _ (SymmetricAlgebra.lift (GradedAlgebra.ι R M))
     (by
@@ -99,7 +109,7 @@ noncomputable instance gradedAlgebra : GradedAlgebra (homogeneousSubmodule R M) 
           exact DirectSum.of_eq_of_gradedMonoid_eq (Sigma.subtype_ext (add_comm _ _) rfl)
 
 /-- The degree-zero projection of a symmetric algebra is the augmentation
-`SymmetricAlgebra.algebraMapInv`, followed by the inclusion of the scalars. -/
+{name}`SymmetricAlgebra.algebraMapInv`, followed by the inclusion of the scalars. -/
 theorem projZeroRingHom_eq_algebraMap_comp_algebraMapInv :
     GradedRing.projZeroRingHom (homogeneousSubmodule R M) =
       (algebraMap R (SymmetricAlgebra R M)).comp
@@ -113,7 +123,7 @@ theorem projZeroRingHom_eq_algebraMap_comp_algebraMapInv :
       SymmetricAlgebra.algebraMapInv_ι]
 
 /-- The irrelevant ideal of a symmetric algebra, of the elements with zero degree-zero component,
-is the kernel of the augmentation `SymmetricAlgebra.algebraMapInv`. -/
+is the kernel of the augmentation {name}`SymmetricAlgebra.algebraMapInv`. -/
 theorem toIdeal_irrelevant_eq_ker_algebraMapInv :
     (HomogeneousIdeal.irrelevant (homogeneousSubmodule R M)).toIdeal =
       RingHom.ker ((SymmetricAlgebra.algebraMapInv : SymmetricAlgebra R M →ₐ[R] R) :
@@ -174,8 +184,8 @@ instance isPrime_toIdeal_irrelevant [IsDomain R] :
   rw [toIdeal_irrelevant_eq_ker_algebraMapInv]
   exact RingHom.ker_isPrime _
 
-/-- Over a field, the kernel of the augmentation `SymmetricAlgebra.algebraMapInv` of a symmetric
-algebra, the augmentation ideal, is maximal: the quotient by it is the base field. -/
+/-- Over a field, the kernel of the augmentation {name}`SymmetricAlgebra.algebraMapInv` of a
+symmetric algebra, the augmentation ideal, is maximal: the quotient by it is the base field. -/
 instance isMaximal_ker_algebraMapInv (K : Type*) [Field K] [Module K M] :
     (RingHom.ker ((SymmetricAlgebra.algebraMapInv : SymmetricAlgebra K M →ₐ[K] K) :
       SymmetricAlgebra K M →+* K)).IsMaximal :=
@@ -190,7 +200,7 @@ instance isMaximal_toIdeal_irrelevant (K : Type*) [Field K] [Module K M] :
 
 variable {M} in
 /-- Over a field, a proper homogeneous ideal of a symmetric algebra lies in the kernel of the
-augmentation `SymmetricAlgebra.algebraMapInv`: every element of a proper homogeneous ideal has
+augmentation {name}`SymmetricAlgebra.algebraMapInv`: every element of a proper homogeneous ideal has
 zero constant term. -/
 theorem _root_.Ideal.IsHomogeneous.le_ker_algebraMapInv {K : Type*} [Field K] [Module K M]
     {I : Ideal (SymmetricAlgebra K M)} (hI : I.IsHomogeneous (homogeneousSubmodule K M))
@@ -215,10 +225,11 @@ open TauCeti.Algebra
 
 variable {R : Type*} {M : Type*} [CommRing R] [AddCommMonoid M] [Module R M]
 
-/-- **An element of degree at most `n` agrees with its degree-`n` component up to lower degree**:
-if `p` lies in the `n`-th step of the degree filtration, the word filtration of the generators,
-then `p` minus its homogeneous component of degree `n` has degree strictly less than `n`. In
-degree zero this says that an element of degree zero is its own constant term. -/
+/-- *An element of degree at most {lean}`n` agrees with its degree-{lean}`n` component up to lower
+degree*: if {lean}`p` lies in the {lean}`n`-th step of the degree filtration, the word filtration of
+the generators, then {lean}`p` minus its homogeneous component of degree {lean}`n` has degree
+strictly less than {lean}`n`. In degree zero this says that an element of degree zero is its own
+constant term. -/
 theorem sub_decompose_mem_wordFiltrationPrevious {n : ℕ} {p : SymmetricAlgebra R M}
     (hp : p ∈ wordFiltration (SymmetricAlgebra.ι R M) n) :
     p - (DirectSum.decompose (homogeneousSubmodule R M) p n : SymmetricAlgebra R M) ∈

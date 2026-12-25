@@ -7,18 +7,20 @@ module
 
 public import TauCeti.LinearAlgebra.TensorProduct.Submodule
 
+set_option doc.verso true
+
 /-!
 # Total filtration on a tensor product
 
-For submodule families `F` and `G`, the total degree `n` part of their tensor product is
-spanned by `x ⊗ y` with `x ∈ F i`, `y ∈ G j`, and `i + j ≤ n`. No flatness is needed:
-we use the images of the tensor factors, not an asserted embedding of their tensor product.
-Tensoring maps that preserve the factor families preserves the total filtration, and tensoring
-with a linear equivalence that matches them in both directions identifies the total filtrations.
-Multiplicative families give a multiplicative total filtration. This allows coproduct degree
-bounds to be stated with the sum of the two degrees, rather than separate bounds on each leg.
-Exhaustive factor families give an exhaustive tensor filtration. If the
-algebra filtrations start at the scalars, their total tensor filtration does too.
+For submodule families $`F` and $`G`, the total degree $`n` part of their tensor product is spanned
+by $`x \otimes y` with $`x \in F i`, $`y \in G j`, and $`i + j \le n`. No flatness is needed: we use
+the images of the tensor factors, not an asserted embedding of their tensor product. Tensoring maps
+that preserve the factor families preserves the total filtration, and tensoring with a linear
+equivalence that matches them in both directions identifies the total filtrations. Multiplicative
+families give a multiplicative total filtration. This allows coproduct degree bounds to be stated
+with the sum of the two degrees, rather than separate bounds on each leg. Exhaustive factor families
+give an exhaustive tensor filtration. If the algebra filtrations start at the scalars, their total
+tensor filtration does too.
 -/
 
 public section
@@ -30,7 +32,7 @@ namespace TauCeti
 variable {R M N : Type*} [CommSemiring R]
 variable [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
 
-/-- Total tensor degree at most `n`, formed from two families of submodules. -/
+/-- Total tensor degree at most {lean}`n`, formed from two families of submodules. -/
 def tensorFiltration (F : ℕ → Submodule R M) (G : ℕ → Submodule R N)
     (n : ℕ) : Submodule R (M ⊗[R] N) :=
   ⨆ (i : ℕ) (j : ℕ) (_ : i + j ≤ n),
@@ -48,7 +50,7 @@ theorem tensorFiltration_le_iff {F : ℕ → Submodule R M} {G : ℕ → Submodu
       ∀ i j, i + j ≤ n → ∀ x ∈ F i, ∀ y ∈ G j, x ⊗ₜ[R] y ∈ P := by
   simp only [tensorFiltration, iSup_le_iff, Submodule.map₂_le, TensorProduct.mk_apply]
 
-/-- Pure tensors whose degrees sum to at most `n` belong to total degree `n`. -/
+/-- Pure tensors whose degrees sum to at most {lean}`n` belong to total degree {lean}`n`. -/
 theorem tmul_mem_tensorFiltration {F : ℕ → Submodule R M} {G : ℕ → Submodule R N}
     {i j n : ℕ} {x : M} {y : N} (hij : i + j ≤ n) (hx : x ∈ F i) (hy : y ∈ G j) :
     x ⊗ₜ[R] y ∈ tensorFiltration F G n :=
@@ -103,8 +105,9 @@ theorem exists_mem_tensorFiltration (F : ℕ → Submodule R M) (G : ℕ → Sub
     iSup_tensorFiltration_eq_top F G hFtop hGtop]
   exact Submodule.mem_top
 
-/-- A linear equivalence `e` matching families `G` and `G'` on its source and target in both
-directions matches the total filtrations of `F, G` and `F, G'` under `id ⊗ e`. -/
+/-- A linear equivalence {lean}`e` matching families {lean}`G` and {lean}`G'` on its source and
+target in both directions matches the total filtrations of $`F, G` and $`F, G'` under
+$`id \otimes e`. -/
 theorem lTensor_mem_tensorFiltration_iff_of_linearEquiv {N' : Type*} [AddCommMonoid N']
     [Module R N'] (e : N ≃ₗ[R] N') {F : ℕ → Submodule R M} {G : ℕ → Submodule R N}
     {G' : ℕ → Submodule R N'} (he : ∀ j x, e x ∈ G' j ↔ x ∈ G j) {n : ℕ} {t : M ⊗[R] N} :

@@ -7,33 +7,40 @@ module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Map
 public import TauCeti.LinearAlgebra.LinearMap.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composing adjacent bilinear steps on a tensor product
 
-Given bilinear steps `b j : S j →ₗ[R] M j →ₗ[R] M (j + 1)` over a commutative semiring `R`,
-`TauCeti.TensorChain.liftInPairs b i` composes the two adjacent steps `b (2 * i)` and
-`b (2 * i + 1)` into a single linear map on `S (2 * i) ⊗[R] S (2 * i + 1)`, sending `s ⊗ₜ s'` to
-`b (2 * i + 1) s' ∘ₗ b (2 * i) s`.
+Given bilinear steps $`b(j)`, an $`R`-bilinear map from $`S(j)` and $`M(j)` to $`M(j + 1)` over a
+commutative semiring $`R`, {forward}`TauCeti.TensorChain.liftInPairs` applied to $`b` and $`i`
+composes the two adjacent steps $`b(2 \cdot i)` and $`b(2 \cdot i + 1)` into a single linear map on
+$`S(2 \cdot i) \otimes_{R} S(2 \cdot i + 1)`, sending $`s \otimes s'` to
+$`b(2 \cdot i + 1)(s') \circ b(2 \cdot i)(s)`.
 
 ## Main definitions
 
-* `TauCeti.TensorChain.liftInPairs`: composing two adjacent bilinear steps into a single linear map
-  on the tensor product of their data.
+* {forward}`TauCeti.TensorChain.liftInPairs`: composing two adjacent bilinear steps into a single
+  linear map on the tensor product of their data.
 
 ## Main results
 
-* `TauCeti.TensorChain.liftInPairs_tmul`, `TauCeti.TensorChain.liftInPairs_comp_map`: evaluation
-  on pure pairs and precomposition with `TensorProduct.map`.
-* `TauCeti.TensorChain.linearMapCompUpTo_liftInPairs_tmul`: composing the double steps on pure
-  pairs `f (2 * i) ⊗ₜ f (2 * i + 1)` with `LinearMap.compUpTo` agrees with composing the `2 * p`
-  single steps `b j (f j)`.
+* {forward}`TauCeti.TensorChain.liftInPairs_tmul`,
+  {forward}`TauCeti.TensorChain.liftInPairs_comp_map`: evaluation on pure pairs and precomposition
+  with {name}`TensorProduct.map`.
+* {forward}`TauCeti.TensorChain.linearMapCompUpTo_liftInPairs_tmul`: composing the double steps on
+  pure pairs $`f(2 \cdot i) \otimes f(2 \cdot i + 1)` with {name}`LinearMap.compUpTo` agrees with
+  composing the $`2 \cdot p` single steps $`b(j)(f(j))`.
 
 ## Provenance
 
-Adapted from `grh-lean` (`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright 2026
-Anthropic PBC), `grh/src/Lib/General/LinearAlgebra/TensorChains.lean` (`New.TensorChain` and its
-API), generalized to modules over an arbitrary commutative semiring `R`.
+Adapted from grh-lean ([https://github.com/lsernau/grh-lean][grhlean], Apache 2.0, Copyright 2026
+Anthropic PBC), the file grh/src/Lib/General/LinearAlgebra/TensorChains.lean (the source's
+New.TensorChain and its API), generalized to modules over an arbitrary commutative semiring $`R`.
+
+[grhlean]: https://github.com/lsernau/grh-lean
 -/
 
 public section
@@ -47,9 +54,9 @@ variable {R : Type*} [CommSemiring R]
   {S' : ℕ → Type*} [∀ j, AddCommMonoid (S' j)] [∀ j, Module R (S' j)]
   {M : ℕ → Type*} [∀ j, AddCommMonoid (M j)] [∀ j, Module R (M j)]
 
-/-- Composing two adjacent steps `b (2 * i)` and `b (2 * i + 1)` into a single linear map from
-`S (2 * i) ⊗[R] S (2 * i + 1)` to `M (2 * i) →ₗ[R] M (2 * (i + 1))` sending `s ⊗ₜ s'` to
-`b (2 * i + 1) s' ∘ₗ b (2 * i) s`. -/
+/-- Composing two adjacent steps {lean}`b (2 * i)` and {lean}`b (2 * i + 1)` into a single linear
+map from {lean}`S (2 * i) ⊗[R] S (2 * i + 1)` to {lean}`M (2 * i) →ₗ[R] M (2 * (i + 1))` sending
+$`s \otimes s'` to $`b(2 \cdot i + 1)(s') \circ b(2 \cdot i)(s)`. -/
 def liftInPairs (b : ∀ j : ℕ, S j →ₗ[R] M j →ₗ[R] M (j + 1)) (i : ℕ) :
     S (2 * i) ⊗[R] S (2 * i + 1) →ₗ[R] M (2 * i) →ₗ[R] M (2 * (i + 1)) :=
   -- `2 * (i + 1)` is definitionally `(2 * i + 1) + 1`.
@@ -57,7 +64,8 @@ def liftInPairs (b : ∀ j : ℕ, S j →ₗ[R] M j →ₗ[R] M (j + 1)) (i : �
     ((LinearMap.llcomp R (M (2 * i)) (M (2 * i + 1)) (M (2 * i + 1 + 1))).compl₁₂
       (b (2 * i + 1)) (b (2 * i))).flip
 
-/-- The double step with pure datum `s ⊗ₜ s'` is the composite `b (2 * i + 1) s' ∘ₗ b (2 * i) s`. -/
+/-- The double step with pure datum $`s \otimes s'` is the composite
+{lean}`b (2 * i + 1) s' ∘ₗ b (2 * i) s`. -/
 @[simp]
 theorem liftInPairs_tmul (b : ∀ j : ℕ, S j →ₗ[R] M j →ₗ[R] M (j + 1)) (i : ℕ)
     (s : S (2 * i)) (s' : S (2 * i + 1)) :
@@ -67,17 +75,17 @@ theorem liftInPairs_tmul (b : ∀ j : ℕ, S j →ₗ[R] M j →ₗ[R] M (j + 1)
   ext y
   simp [liftInPairs]
 
-/-- Precomposing `liftInPairs b i` with `TensorProduct.map (t (2 * i)) (t (2 * i + 1))` replaces
-each bilinear step `b j` by `b j ∘ₗ t j`. -/
+/-- Precomposing {lean}`liftInPairs b i` with {lean}`TensorProduct.map (t (2 * i)) (t (2 * i + 1))`
+replaces each bilinear step $`b(j)` by $`b(j) \circ t(j)`. -/
 theorem liftInPairs_comp_map (b : ∀ j : ℕ, S' j →ₗ[R] M j →ₗ[R] M (j + 1))
     (t : ∀ j : ℕ, S j →ₗ[R] S' j) (i : ℕ) :
     liftInPairs b i ∘ₗ TensorProduct.map (t (2 * i)) (t (2 * i + 1)) =
       liftInPairs (fun j ↦ b j ∘ₗ t j) i :=
   TensorProduct.ext' fun _ _ ↦ LinearMap.ext fun _ ↦ by simp
 
-/-- Composing the double steps `liftInPairs b i (f (2 * i) ⊗ₜ f (2 * i + 1))` for `i < p` with
-`LinearMap.compUpTo` gives the same value at `x` as composing the single steps `b j (f j)` for
-`j < 2 * p`. -/
+/-- Composing the double steps {lean}`fun i ↦ liftInPairs b i (f (2 * i) ⊗ₜ[R] f (2 * i + 1))` for
+$`i < p` with {name}`LinearMap.compUpTo` gives the same value at {lean}`x` as composing the single
+steps $`b(j)(f(j))` for $`j < 2 \cdot p`. -/
 theorem linearMapCompUpTo_liftInPairs_tmul (b : ∀ j : ℕ, S j →ₗ[R] M j →ₗ[R] M (j + 1))
     (f : ∀ j : ℕ, S j) (p : ℕ) (x : M 0) :
     LinearMap.compUpTo (M := fun i ↦ M (2 * i))

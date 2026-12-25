@@ -9,16 +9,19 @@ public import TauCeti.Algebra.Group.Action.Basic
 public import TauCeti.LinearAlgebra.Dual.Opposite.Actions
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Actions
 
+set_option doc.verso true
+
 /-!
 # Tensor–Hom adjunction for a balanced tensor product
 
-For a `(D,E)`-bimodule `V`, maps from `V ⊗[E] Z` to a left `D`-module `X` correspond
-to `E`-linear maps from `Z` to `Hom_D(V,X)`. The latter carries the left action
-`OppositeDual.homModule` by precomposition with the right action on `V`.
+For a $`(D,E)`-bimodule $`V`, maps from $`V \otimes_{E} Z` to a left $`D`-module $`X` correspond to
+$`E`-linear maps from $`Z` to $`\operatorname{Hom}_D(V,X)`. The latter carries the left action
+{name (full := TauCeti.OppositeDual.homModule)}`OppositeDual.homModule` by precomposition with the
+right action on $`V`.
 
-The correspondence is linear over the ground ring `k`. The two towers through
-`E` ensure that balancing over `E` implies balancing over `k`. Individual
-`D`-linear maps need not preserve the ground action.
+The correspondence is linear over the ground ring $`k`. The two towers through
+$`E` ensure that balancing over $`E` implies balancing over $`k`. Individual
+$`D`-linear maps need not preserve the ground action.
 -/
 
 public section
@@ -72,7 +75,7 @@ end
 
 variable [Module k X] [SMulCommClass D k X]
 
-/-- Uncurrying identifies `E`-linear families of `D`-linear maps with `D`-linear
+/-- Uncurrying identifies {lean}`E`-linear families of {lean}`D`-linear maps with {lean}`D`-linear
 maps out of the balanced tensor product. -/
 def uncurryEquiv :
     let _ : SMulCommClass D k V := smulCommClass_of_isScalarTower Eᵐᵒᵖ

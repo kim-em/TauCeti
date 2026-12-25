@@ -8,26 +8,30 @@ module
 public import Mathlib.Analysis.Normed.Ring.Lemmas
 public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.LinearAlgebra.Tensor.RankLE
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable limits of tensors of bounded rank
 
-The tensors of rank at most `r ≥ 2` need not form a closed set: a limit of sums of `r` products
+The tensors of rank at most $`r \ge 2` need not form a closed set: a limit of sums of $`r` products
 may need more terms, and then the factors of the approximating sums are unbounded. Conversely,
-a limit of tensors with `r`-term representations whose factor entries stay in a fixed compact set
-has rank at most `r`, since a cluster point of the factors represents the limit.
+a limit of tensors with $`r`-term representations whose factor entries stay in a fixed compact set
+has rank at most $`r`, since a cluster point of the factors represents the limit.
 
 ## Main results
 
-* `TauCeti.isRankLE_of_tendsto_of_mem_isCompact`: along any nontrivial filter, over a Hausdorff
-  topological commutative semiring, a limit of tensors with `r`-term representations whose
-  factor entries lie in a fixed compact set has rank at most `r`.
-* `TauCeti.isRankLE_of_tendsto_of_bounded`: for sequences over a proper normed commutative ring,
-  such as `ℝ` or `ℂ`, it suffices that the factor entries are bounded uniformly.
+* {forward}`TauCeti.isRankLE_of_tendsto_of_mem_isCompact`: along any nontrivial filter, over a
+  Hausdorff topological commutative semiring, a limit of tensors with $`r`-term representations
+  whose factor entries lie in a fixed compact set has rank at most $`r`.
+* {forward}`TauCeti.isRankLE_of_tendsto_of_bounded`: for sequences over a proper normed commutative
+  ring, such as $`\mathbb{R}` or $`\mathbb{C}`, it suffices that the factor entries are bounded
+  uniformly.
 
 ## References
 
-* W. Hackbusch, *Tensor Spaces and Numerical Tensor Calculus*, Springer Series in Computational
+* W. Hackbusch, _Tensor Spaces and Numerical Tensor Calculus_, Springer Series in Computational
   Mathematics 42, Springer, 2012: Definition 9.15, p. 256, and Proposition 9.16, p. 257.
 -/
 
@@ -40,10 +44,10 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] {n : ι → ℕ}
 
-/-- **Stable limits.** Over a Hausdorff topological commutative semiring, let `T` tend to `T₀`
-along a nontrivial filter `l`, where each `T k` is the sum of the `r` products of the columns of
-factor matrices `A k p` whose entries lie in a fixed compact set `K`. Then `T₀` has rank at most
-`r`. -/
+/-- *Stable limits.* Over a Hausdorff topological commutative semiring, let {lean}`T` tend to
+{lean}`T₀` along a nontrivial filter {lean}`l`, where each $`T(k)` is the sum of the {lean}`r`
+products of the columns of factor matrices $`A(k, p)` whose entries lie in a fixed compact set
+{lean}`K`. Then {lean}`T₀` has rank at most {lean}`r`. -/
 theorem isRankLE_of_tendsto_of_mem_isCompact {F : Type*} [CommSemiring F] [TopologicalSpace F]
     [IsTopologicalSemiring F] [T2Space F] {α : Type*} {l : Filter α} [l.NeBot] {r : ℕ}
     {K : Set F} (hK : IsCompact K) (T : α → (∀ p, Fin (n p)) → F)
@@ -69,9 +73,10 @@ theorem isRankLE_of_tendsto_of_mem_isCompact {F : Type*} [CommSemiring F] [Topol
   have hB₀ := (hB.map hcont.continuousAt hlim).neBot
   exact isRankLE_iff.2 ⟨B, (eq_of_nhds_neBot hB₀).symm⟩
 
-/-- **Stable limits of sequences** (Hackbusch, Proposition 9.16). Over a proper normed
-commutative ring such as `ℝ` or `ℂ`, a limit of a sequence of tensors with `r`-term
-representations whose factor entries are bounded by a common constant `C` has rank at most `r`. -/
+/-- *Stable limits of sequences* (Hackbusch, Proposition 9.16). Over a proper normed commutative
+ring such as $`\mathbb{R}` or $`\mathbb{C}`, a limit of a sequence of tensors with {lean}`r`-term
+representations whose factor entries are bounded by a common constant {lean}`C` has rank at most
+{lean}`r`. -/
 theorem isRankLE_of_tendsto_of_bounded {𝕜 : Type*} [NormedCommRing 𝕜] [ProperSpace 𝕜] {r : ℕ}
     {C : ℝ} (T : ℕ → (∀ p, Fin (n p)) → 𝕜) (A : ℕ → ∀ p, Matrix (Fin (n p)) (Fin r) 𝕜)
     (hA : ∀ k, T k = fun x ↦ ∑ i, ∏ p, A k p (x p) i) (hC : ∀ k p a i, ‖A k p a i‖ ≤ C)

@@ -7,23 +7,27 @@ module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 import TauCeti.Algebra.Module.Submodule.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products and directed unions of submodules
 
-Let a nonempty directed family of submodules of `M` have the whole module as its supremum. Then
-every finite set of tensors in `A ⊗[R] M` lies in the image of `A ⊗[R] P` for one member `P` of the
-family. No flatness is needed.
+Let a nonempty directed family of submodules of $`M` have the whole module as its supremum. Then
+every finite set of tensors in $`A \otimes_{R} M` lies in the image of $`A \otimes_{R} P` for one
+member $`P` of the family. No flatness is needed.
 
 ## Main results
 
-* `TensorProduct.exists_subset_range_lTensor_subtype_of_directed`: the statement for a finite set
-  of tensors.
-* `TensorProduct.exists_mem_range_lTensor_subtype_of_directed`: the statement for one tensor.
+* {forward}`TensorProduct.exists_subset_range_lTensor_subtype_of_directed`: the statement for a
+  finite set of tensors.
+* {forward}`TensorProduct.exists_mem_range_lTensor_subtype_of_directed`: the statement for one
+  tensor.
 
 ## References
 
-* M. Temkin, *Tame distillation and desingularization by p-alterations*, Ann. of Math. (2) 186
+* M. Temkin, _Tame distillation and desingularization by p-alterations_, Ann. of Math. (2) 186
   (2017), Lemma 2.4.2, p. 107, for the application to filtered unions.
 -/
 

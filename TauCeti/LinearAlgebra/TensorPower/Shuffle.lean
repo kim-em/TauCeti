@@ -8,59 +8,72 @@ module
 public import TauCeti.Data.Fin.Shuffle
 public import TauCeti.LinearAlgebra.PiTensorProduct.Basic
 public import TauCeti.LinearAlgebra.TensorPower.Symmetric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shuffle product of tensors
 
-For a module `M` over a commutative semiring `R`, the shuffle product of `x : ⨂[R]^m M` and
-`y : ⨂[R]^n M` is the sum, over the `(m, n)`-shuffles `e` (`TauCeti.finShuffles m n`), of the
-tensor `x ⊗ y` with its `m + n` factors placed along `e`. On pure tensors,
-`(a₀ ⊗ ⋯ ⊗ a_{m-1}) * (b₀ ⊗ ⋯ ⊗ b_{n-1})` is the sum of the `(m + n).choose m` interleavings of the
-two words that keep the order of the letters within each word. This is
-`TensorPower.shuffle : ⨂[R]^m M →ₗ[R] ⨂[R]^n M →ₗ[R] ⨂[R]^(m + n) M`.
+For a module $`M` over a commutative semiring $`R`, the shuffle product of $`x : \bigotimes[R]^m M`
+and $`y : \bigotimes[R]^n M` is the sum, over the $`(m, n)`-shuffles $`e`
+({forward_lean}`TauCeti.finShuffles m n`), of the tensor $`x \otimes y` with its $`m + n` factors
+placed along $`e`. On pure tensors,
+$`(a_0 \otimes \cdots \otimes a_{m-1}) \cdot (b_0 \otimes \cdots \otimes b_{n-1})` is the sum of the
+$`\binom{m+n}{m}` interleavings of the two words that keep the order of the letters within each
+word. This is {forward}`TensorPower.shuffle`, an $`R`-linear map
+$`\bigotimes[R]^m M \to_R (\bigotimes[R]^n M \to_R \bigotimes[R]^{m+n} M)`.
 
 The shuffle product is commutative, associative and unital, up to the casts identifying the tensor
-powers of equal degrees (`TensorPower.cast`). The symmetric tensors are closed under it, and on
-them it is the multiplication of the algebra of symmetric tensors: the sum over the cosets of
-`S_m × S_n` in `S_{m+n}` of the permuted tensors `x ⊗ y`, with one representative per coset.
-This makes `⨁ n, TensorPower.symmetricTensors R M n` a commutative graded `R`-algebra, with the
-empty tensor as unit and the scalars in degree zero.
+powers of equal degrees ({name}`TensorPower.cast`). The symmetric tensors are closed under it, and
+on them it is the multiplication of the algebra of symmetric tensors: the sum over the cosets of
+$`S_m \times S_n` in $`S_{m+n}` of the permuted tensors $`x \otimes y`, with one representative per
+coset. This makes the direct sum over $`n` of the modules {name}`TensorPower.symmetricTensors` of
+$`R`, $`M` and $`n` a commutative graded $`R`-algebra, with the empty tensor as unit and the scalars
+in degree zero.
 
-No factorial is inverted. The diagonal tensors `v^[n] = v ⊗ ⋯ ⊗ v` satisfy
-`v^[m] * v^[n] = (m + n).choose m • v^[m + n]` (`TensorPower.shuffle_tprod_const`), the
-multiplication rule of divided powers. So `v^[1] * v^[1] = 2 • v^[2]`, which vanishes over `𝔽₂`
-although `v^[2]` does not; the concatenation product of the tensor algebra would give `v^[2]`.
+No factorial is inverted. The diagonal tensors $`v^n = v \otimes \cdots \otimes v` satisfy
+$`v^m \cdot v^n = \binom{m+n}{m} \cdot v^{m+n}` ({forward}`TensorPower.shuffle_tprod_const`), the
+multiplication rule of divided powers. So $`v^1 \cdot v^1 = 2 \cdot v^2`, which vanishes over
+$`\mathbb{F}_2` although {forward_lean}`v^[2]` does not; the concatenation product of the tensor
+algebra would give {forward_lean}`v^[2]`.
 
 ## Main declarations
 
-* `TensorPower.shuffle`: the shuffle product, with `TensorPower.shuffle_tprod_tprod` on pure
-  tensors.
-* `TensorPower.shuffle_comm`, `TensorPower.shuffle_assoc`, `TensorPower.one_shuffle` and
-  `TensorPower.shuffle_one`: the shuffle product is commutative, associative and unital.
-* `TensorPower.shuffle_tprod_const`: the multiplication rule `v^[m] * v^[n] = (m + n).choose m •
-  v^[m + n]` of diagonal tensors.
-* `TensorPower.shuffle_mem_symmetricTensors`: symmetric tensors are closed under the shuffle
-  product, and `TensorPower.shuffleSymmetricTensors` is the restricted bilinear map.
-* `TensorPower.map_shuffle`, `TensorPower.mapSymmetricTensors_shuffleSymmetricTensors`: the shuffle
-  product commutes with the maps induced by a linear map `M →ₗ[R] N`.
-* `TensorPower.symmetricTensors.gCommSemiring`, `TensorPower.symmetricTensors.gAlgebra`: the
-  symmetric tensors of all degrees form a commutative graded `R`-algebra, so that
-  `⨁ n, TensorPower.symmetricTensors R M n` is a commutative `R`-algebra.
-* `TensorPower.symmetricTensors.gMul_def`, `TensorPower.symmetricTensors.algebraMap_apply`: the
-  product of that algebra is the shuffle product, and its scalars sit in degree zero.
-* `TensorPower.of_tprod_const_pow`: in that algebra, the `k`-th power of a vector `v` in degree
-  one is `k! • v^[k]`.
+* {forward}`TensorPower.shuffle`: the shuffle product, with
+  {forward}`TensorPower.shuffle_tprod_tprod` on pure tensors.
+* {forward}`TensorPower.shuffle_comm`, {forward}`TensorPower.shuffle_assoc`,
+  {forward}`TensorPower.one_shuffle` and {forward}`TensorPower.shuffle_one`: the shuffle product is
+  commutative, associative and unital.
+* {forward}`TensorPower.shuffle_tprod_const`: the multiplication rule
+  $`v^m \cdot v^n = \binom{m+n}{m} \cdot v^{m+n}` of diagonal tensors.
+* {forward}`TensorPower.shuffle_mem_symmetricTensors`: symmetric tensors are closed under the
+  shuffle product, and {forward}`TensorPower.shuffleSymmetricTensors` is the restricted bilinear
+  map.
+* {forward}`TensorPower.map_shuffle`,
+  {forward}`TensorPower.mapSymmetricTensors_shuffleSymmetricTensors`: the shuffle product commutes
+  with the maps induced by a linear map from $`M` to $`N` over $`R`.
+* {forward}`TensorPower.symmetricTensors.gCommSemiring`,
+  {forward}`TensorPower.symmetricTensors.gAlgebra`: the symmetric tensors of all degrees form a
+  commutative graded $`R`-algebra, so that the direct sum over $`n` of the modules
+  {name}`TensorPower.symmetricTensors` of $`R`, $`M` and $`n` is a commutative $`R`-algebra.
+* {forward}`TensorPower.symmetricTensors.gMul_def`,
+  {forward}`TensorPower.symmetricTensors.algebraMap_apply`: the product of that algebra is the
+  shuffle product, and its scalars sit in degree zero.
+* {forward}`TensorPower.of_tprod_const_pow`: in that algebra, the $`k`-th power of a vector $`v` in
+  degree one is $`k! \cdot v^k`.
 
 ## Implementation notes
 
 The algebraic laws are proved on pure tensors by multilinear extensionality, where they reduce to
-the combinatorial identities for shuffles in `TauCeti.Data.Fin.Shuffle`. This, and the structure
-of the graded instances, follows Mathlib's concatenation algebra of tensor powers
-(`TensorPower.mul_assoc`, `TensorPower.gsemiring`, `TensorPower.galgebra`).
+the combinatorial identities for shuffles in {module}`TauCeti.Data.Fin.Shuffle`. This, and the
+structure of the graded instances, follows Mathlib's concatenation algebra of tensor powers
+({name}`TensorPower.mul_assoc`, {name}`TensorPower.gsemiring`, {name}`TensorPower.galgebra`).
 
 ## References
 
-* [N. Roby, *Lois polynômes et lois formelles en théorie des modules* (1963), III §§5–6][Roby-1963]
+* {cite "Roby-1963"}[N. Roby, _Lois polynômes et lois formelles en théorie des modules_ (1963), III
+  §§5–6]
 -/
 
 public section
@@ -76,13 +89,14 @@ namespace TensorPower
 
 variable {m n p : ℕ}
 
-/-- The shuffle product `⨂[R]^m M × ⨂[R]^n M → ⨂[R]^(m + n) M`: the sum over the `(m, n)`-shuffles
-`e` of the tensor `x ⊗ y`, indexed by `Fin m ⊕ Fin n`, with its factors placed along `e`. -/
+/-- The shuffle product $`\bigotimes[R]^m M \times \bigotimes[R]^n M \to \bigotimes[R]^{m + n} M`:
+the sum over the $`(m, n)`-shuffles $`e` of the tensor $`x \otimes y`, indexed by
+{lean}`Fin m ⊕ Fin n`, with its factors placed along $`e`. -/
 def shuffle : ⨂[R]^m M →ₗ[R] ⨂[R]^n M →ₗ[R] ⨂[R]^(m + n) M :=
   ∑ e ∈ finShuffles m n, (TensorProduct.mk R _ _).compr₂
     ((reindex R (fun _ ↦ M) e).toLinearMap ∘ₗ (tmulEquiv R M).toLinearMap)
 
-/-- The shuffle product is the sum over the shuffles `e` of `x ⊗ y` reindexed along `e`. -/
+/-- The shuffle product is the sum over the shuffles $`e` of $`x \otimes y` reindexed along $`e`. -/
 theorem shuffle_apply (x : ⨂[R]^m M) (y : ⨂[R]^n M) :
     shuffle x y = ∑ e ∈ finShuffles m n, reindex R (fun _ ↦ M) e (tmulEquiv R M (x ⊗ₜ y)) := by
   simp [shuffle, LinearMap.sum_apply]
@@ -95,8 +109,8 @@ theorem shuffle_tprod_tprod (a : Fin m → M) (b : Fin n → M) :
       ∑ e ∈ finShuffles m n, tprod R (Sum.elim a b ∘ e.symm) := by
   simp only [shuffle_apply, tmulEquiv_apply, reindex_tprod, Function.comp_def]
 
-/-- The shuffle product is commutative, up to the cast identifying `⨂[R]^(n + m) M` with
-`⨂[R]^(m + n) M`. -/
+/-- The shuffle product is commutative, up to the cast identifying $`\bigotimes[R]^{n + m} M` with
+$`\bigotimes[R]^{m + n} M`. -/
 theorem shuffle_comm (x : ⨂[R]^m M) (y : ⨂[R]^n M) :
     cast R M (add_comm n m) (shuffle y x) = shuffle x y := by
   suffices h : (shuffle (R := R) (M := M) (m := n) (n := m)).flip.compr₂
@@ -134,8 +148,8 @@ theorem shuffle_one (x : ⨂[R]^m M) :
   rw [← shuffle_comm x (tprod R Fin.elim0), cast_cast]
   exact one_shuffle x
 
-/-- The shuffle product is associative, up to the cast identifying `⨂[R]^(m + n + p) M` with
-`⨂[R]^(m + (n + p)) M`. -/
+/-- The shuffle product is associative, up to the cast identifying $`\bigotimes[R]^{m + n + p} M`
+with $`\bigotimes[R]^{m + (n + p)} M`. -/
 theorem shuffle_assoc (x : ⨂[R]^m M) (y : ⨂[R]^n M) (z : ⨂[R]^p M) :
     cast R M (add_assoc m n p) (shuffle (shuffle x y) z) = shuffle x (shuffle y z) := by
   suffices h : (LinearMap.llcomp R _ _ _
@@ -166,13 +180,13 @@ theorem shuffle_assoc (x : ⨂[R]^m M) (y : ⨂[R]^n M) (z : ⨂[R]^p M) :
       Equiv.sumCongr_apply, Equiv.refl_symm]
     rcases e.symm i with j | j <;> simp
 
-/-- Shuffling the scalar `r` in degree zero into a tensor multiplies it by `r`. -/
+/-- Shuffling the scalar {lean}`r` in degree zero into a tensor multiplies it by {lean}`r`. -/
 theorem algebraMap₀_shuffle (r : R) (x : ⨂[R]^n M) :
     cast R M (zero_add n) (shuffle (algebraMap₀ r) x) = r • x := by
   rw [algebraMap₀_eq_smul_one, map_smul, LinearMap.smul_apply, map_smul, gOne_def, one_shuffle]
 
-/-- The diagonal tensors `v^[n] = v ⊗ ⋯ ⊗ v` multiply like divided powers:
-`v^[m] * v^[n] = (m + n).choose m • v^[m + n]`. -/
+/-- The diagonal tensors $`v^n = v \otimes \cdots \otimes v` multiply like divided powers:
+$`v^m \cdot v^n = \binom{m+n}{m} \cdot v^{m+n}`. -/
 theorem shuffle_tprod_const (v : M) :
     shuffle (tprod R fun _ : Fin m ↦ v) (tprod R fun _ : Fin n ↦ v) =
       (m + n).choose m • tprod R fun _ ↦ v := by
@@ -249,7 +263,7 @@ end map
 
 /-! ### The algebra of symmetric tensors -/
 
-/-- The symmetric tensors have the empty tensor `1 : ⨂[R]^0 M` in degree zero. -/
+/-- The symmetric tensors have the empty tensor $`1 : \bigotimes[R]^0 M` in degree zero. -/
 instance symmetricTensors.gOne : GradedMonoid.GOne fun n ↦ symmetricTensors R M n where
   one := ⟨tprod R Fin.elim0, by simp⟩
 
@@ -272,7 +286,7 @@ theorem symmetricTensors.coe_gMul (x : symmetricTensors R M m) (y : symmetricTen
       shuffle (x : ⨂[R]^m M) y :=
   coe_shuffleSymmetricTensors_apply x y
 
-/-- The graded multiplication of the symmetric tensors is `shuffleSymmetricTensors`. -/
+/-- The graded multiplication of the symmetric tensors is {name}`shuffleSymmetricTensors`. -/
 theorem symmetricTensors.gMul_def (x : symmetricTensors R M m) (y : symmetricTensors R M n) :
     @GradedMonoid.GMul.mul ℕ (fun n ↦ symmetricTensors R M n) _ _ _ _ x y =
       shuffleSymmetricTensors x y :=
@@ -361,8 +375,8 @@ theorem symmetricTensors.algebraMap_apply (r : R) :
       DirectSum.of (fun n ↦ symmetricTensors R M n) 0 ((symmetricTensorsZeroEquiv R M).symm r) :=
   (rfl)
 
-/-- In the algebra of symmetric tensors, the `k`-th power of a vector `v` in degree one is
-`k! • v^[k]`, where `v^[k] = v ⊗ ⋯ ⊗ v` is the diagonal tensor. -/
+/-- In the algebra of symmetric tensors, the {lean}`k`-th power of a vector {lean}`v` in degree one
+is $`k! \cdot v^k`, where $`v^k = v \otimes \cdots \otimes v` is the diagonal tensor. -/
 theorem of_tprod_const_pow (v : M) (k : ℕ) :
     DirectSum.of (fun n ↦ symmetricTensors R M n) 1
         ⟨tprod R fun _ ↦ v, tprod_const_mem_symmetricTensors v⟩ ^ k =

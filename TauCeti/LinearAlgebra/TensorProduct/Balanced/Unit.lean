@@ -9,18 +9,20 @@ public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Actions
 public import Mathlib.Algebra.Algebra.Opposite
 public import Mathlib.Algebra.Algebra.Tower
 
+set_option doc.verso true
+
 /-!
 # Unit identifications for balanced tensor products
 
 Tensoring a module with the regular bimodule over a noncommutative algebra returns
-the original module. The identifications send `a ⊗ n` to `a • n` and `m ⊗ a` to
-`m a`. Their inverses insert `1`. These identifications preserve the outer actions
+the original module. The identifications send $`a \otimes n` to $`a \cdot n` and $`m \otimes a` to
+$`m a`. Their inverses insert $`1`. These identifications preserve the outer actions
 and hence are the unit identifications for composition of bimodules, before introducing
 gradings or differentials. A semiring algebra over
-`k` can use these identifications by installing `Algebra.semiringToRing k` locally.
+$`k` can use these identifications by installing {name}`Algebra.semiringToRing` for $`k` locally.
 
 The construction follows the ordinary tensor product underlying Keller,
-*Deriving DG categories*, Section 6.1. Scalar actions use Mathlib's `Algebra.lsmul`.
+_Deriving DG categories_, Section 6.1. Scalar actions use Mathlib's {name}`Algebra.lsmul`.
 -/
 
 public section
@@ -31,7 +33,7 @@ open MulOpposite
 
 variable (k A : Type*) [CommRing k] [Ring A] [Algebra k A]
 
-/-- A pure tensor with first factor in the regular right module is `1 ⊗ a • n`. -/
+/-- A pure tensor with first factor in the regular right module is $`1 \otimes a \cdot n`. -/
 theorem tmul_eq_one_tmul {N : Type*} [AddCommGroup N] [Module k N] [Module A N] (a : A) (n : N) :
     tmul k A a n = tmul k A (1 : A) (a • n) := by
   rw [← balance, op_smul_eq_mul, one_mul]

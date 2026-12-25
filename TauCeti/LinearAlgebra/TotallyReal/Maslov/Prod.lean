@@ -9,45 +9,49 @@ public import Mathlib.Analysis.Normed.Operator.Prod
 public import TauCeti.LinearAlgebra.TotallyReal.Complex
 public import TauCeti.LinearAlgebra.TotallyReal.Maslov.Path
 import TauCeti.LinearAlgebra.Determinant.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Maslov index is additive under the direct sum
 
-The Maslov index `μ(Λ)` of a loop of maximal totally real subspaces is a winding number, and a
-winding number adds over a direct sum. This file proves the corresponding **direct-sum axiom**
+The Maslov index $`\mu(\Lambda)` of a loop of maximal totally real subspaces is a winding number,
+and a winding number adds over a direct sum. This file proves the corresponding *direct-sum axiom*
 
-`μ(Λ ⊕ Λ') = μ(Λ) + μ(Λ')`,
+$`\mu(\Lambda \oplus \Lambda') = \mu(\Lambda) + \mu(\Lambda')`,
 
-where `Λ ⊕ Λ'` is the loop `t ↦ Λ t ⊕ Λ' t` of coordinate subspaces of `E × E'`, packaged as
-`TauCeti.TotallyRealLoop.prod`, and its counterpart for the relative Maslov index of two paths with
-common endpoints,
+where $`\Lambda \oplus \Lambda'` is the loop $`t \mapsto \Lambda t \oplus \Lambda' t` of coordinate
+subspaces of $`E \times E'`, packaged as {forward}`TauCeti.TotallyRealLoop.prod`, and its
+counterpart for the relative Maslov index of two paths with common endpoints,
 
-`μ(Λ ⊕ Λ', Γ ⊕ Γ') = μ(Λ, Γ) + μ(Λ', Γ')`,
+$`\mu(\Lambda \oplus \Lambda', \Gamma \oplus \Gamma') = \mu(\Lambda, \Gamma) + \mu(\Lambda', \Gamma')`,
 
-where `TauCeti.TotallyRealPath.prod` is the direct sum of two paths. The direct sum of two loops
-is built from the direct sum of the underlying paths. These direct-sum constructions are defined
-for complex seminormed spaces; the Maslov index results use finite-dimensional complex normed
-spaces.
+where {forward}`TauCeti.TotallyRealPath.prod` is the direct sum of two paths. The direct sum of two
+loops is built from the direct sum of the underlying paths. These direct-sum constructions are
+defined for complex seminormed spaces; the Maslov index results use finite-dimensional complex
+normed spaces.
 
 The two ingredients are multiplicative. The Maslov phase of a direct sum is the product of the two
-phases, `ρ(L₀ ⊕ L₀', L ⊕ L') = ρ(L₀, L) ρ(L₀', L')`, because an automorphism carrying `L₀` to `L`
-and `L₀'` to `L'` is carried out blockwise, its determinant is the product of the two block
-determinants, and the determinant phase is multiplicative. And the degree of a pointwise product of
-loops in the circle is the sum of the degrees. Composing the two, and reading the Maslov index as
-the degree of the loop of phases relative to an arbitrary reference subspace, gives the axiom; for
-paths, the relative phase loop of the direct sum is likewise the product of the two relative phase
-loops.
+phases, $`\rho(L_0 \oplus L_0', L \oplus L') = \rho(L_0, L) \rho(L_0', L')`, because an automorphism
+carrying $`L_0` to $`L` and $`L_0'` to $`L'` is carried out blockwise, its determinant is the
+product of the two block determinants, and the determinant phase is multiplicative. And the degree
+of a pointwise product of loops in the circle is the sum of the degrees. Composing the two, and
+reading the Maslov index as the degree of the loop of phases relative to an arbitrary reference
+subspace, gives the axiom; for paths, the relative phase loop of the direct sum is likewise the
+product of the two relative phase loops.
 
-The linear-algebra input, that a coordinate submodule `L.prod M` of a product of complex modules is
-maximal totally real whenever the two summands are, is
-`TauCeti.IsMaximalTotallyReal.isMaximalTotallyReal_prod`
-(`TauCeti/LinearAlgebra/TotallyReal/Complex.lean`), and rests on
-`TauCeti.LinearMap.lsmul_restrictScalars_prodMap` (`TauCeti/LinearAlgebra/Prod.lean`), which says
-that multiplication by a scalar on a product is the product map of the two multiplications.
+The linear-algebra input, that a coordinate submodule $`L \times M` of a product of complex modules
+is maximal totally real whenever the two summands are, is
+{name}`TauCeti.IsMaximalTotallyReal.isMaximalTotallyReal_prod`
+({module}`TauCeti.LinearAlgebra.TotallyReal.Complex`), and rests on
+{name}`TauCeti.LinearMap.lsmul_restrictScalars_prodMap` ({module}`TauCeti.LinearAlgebra.Prod`),
+which says that multiplication by a scalar on a product is the product map of the two
+multiplications.
 
 The axiom is the additivity half of the standard list of properties of the Maslov index
-(Robbin--Salamon, *The Maslov index for paths*, Topology **32** (1993); McDuff--Salamon,
-*J-holomorphic Curves and Symplectic Topology*, Appendix C.3). It combines two loops that vary
+(Robbin--Salamon, _The Maslov index for paths_, Topology *32* (1993); McDuff--Salamon,
+_J-holomorphic Curves and Symplectic Topology_, Appendix C.3). It combines two loops that vary
 independently: it is the statement needed whenever a totally real boundary condition, or a pair of
 complex bundles, is a direct sum of two such conditions or bundles, each with its own loop of
 totally real subspaces. Summing over the separate boundary components of a Cauchy--Riemann operator
@@ -55,25 +59,25 @@ on a surface, each of which carries a loop of its own, is a further step built o
 
 ## Main declarations
 
-* `TauCeti.IsMaximalTotallyReal.maslovPhase_prod`: the Maslov phase of a direct sum is the product
-  of the two phases.
-* `TauCeti.TotallyRealPath.prod`, `TauCeti.TotallyRealLoop.prod`: the path, respectively loop,
-  of coordinate subspaces of a pair of paths or loops.
-* `TauCeti.TotallyRealPath.relativeMaslovIndex_prod`: the direct-sum axiom of the relative
+* {forward}`TauCeti.IsMaximalTotallyReal.maslovPhase_prod`: the Maslov phase of a direct sum is the
+  product of the two phases.
+* {forward}`TauCeti.TotallyRealPath.prod`, {forward}`TauCeti.TotallyRealLoop.prod`: the path,
+  respectively loop, of coordinate subspaces of a pair of paths or loops.
+* {forward}`TauCeti.TotallyRealPath.relativeMaslovIndex_prod`: the direct-sum axiom of the relative
   Maslov index.
-* `TauCeti.TotallyRealLoop.maslovPhasePath_prod_apply`: the loop of Maslov phases of a direct sum
-  is the product of the two loops of Maslov phases.
-* `TauCeti.TotallyRealLoop.maslovIndex_prod`: **the direct-sum axiom** of the Maslov index of
+* {forward}`TauCeti.TotallyRealLoop.maslovPhasePath_prod_apply`: the loop of Maslov phases of a
+  direct sum is the product of the two loops of Maslov phases.
+* {forward}`TauCeti.TotallyRealLoop.maslovIndex_prod`: *the direct-sum axiom* of the Maslov index of
   loops.
-* `TauCeti.TotallyRealLoop.maslovIndex_prod_rotation`: the two half-turns, taken in the two
+* {forward}`TauCeti.TotallyRealLoop.maslovIndex_prod_rotation`: the two half-turns, taken in the two
   summands, have Maslov index the sum of the two complex dimensions.
 
 ## References
 
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), the axioms of
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), the axioms of
   the Maslov index of a loop of Lagrangian subspaces, one of which is the direct-sum axiom.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix C.3 (the Maslov index of a loop of totally real
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix C.3 (the Maslov index of a loop of totally real
   subspaces, and the boundary Maslov index of a bundle pair).
 -/
 
@@ -92,8 +96,8 @@ variable {E E' : Type*} [AddCommGroup E] [Module ℝ E] [Module ℂ E] [IsScalar
 
 variable [FiniteDimensional ℂ E] [FiniteDimensional ℂ E']
 
-/-- **The Maslov phase of a direct sum is the product of the two phases:**
-`ρ(L₀ ⊕ L₀', L ⊕ L') = ρ(L₀, L) ρ(L₀', L')`. -/
+/-- *The Maslov phase of a direct sum is the product of the two phases:*
+$`\rho(L_0 \oplus L_0', L \oplus L') = \rho(L_0, L) \rho(L_0', L')`. -/
 theorem maslovPhase_prod {L' : Submodule ℝ E} {M' : Submodule ℝ E'}
     (hL : IsMaximalTotallyReal ((LinearMap.lsmul ℂ E Complex.I).restrictScalars ℝ) L)
     (hM : IsMaximalTotallyReal ((LinearMap.lsmul ℂ E' Complex.I).restrictScalars ℝ) M)
@@ -141,7 +145,8 @@ variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℂ E]
   {E' : Type*} [SeminormedAddCommGroup E'] [NormedSpace ℂ E']
 
 /-- The path of coordinate subspaces of a pair of paths of maximal totally real subspaces: the
-direct sum `Λ ⊕ Λ'` of `t ↦ Λ t` and `t ↦ Λ' t`, in the product of the ambient spaces. -/
+direct sum $`\Lambda \oplus \Lambda'` of $`t \mapsto \Lambda t` and $`t \mapsto \Lambda' t`, in the
+product of the ambient spaces. -/
 noncomputable def prod (Λ : TotallyRealPath E) (Λ' : TotallyRealPath E') :
     TotallyRealPath (E × E') where
   toFun t := (Λ t).prod (Λ' t)
@@ -176,8 +181,9 @@ end
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℂ E'] [FiniteDimensional ℂ E']
 
-/-- **The direct-sum axiom of the relative Maslov index:**
-`μ(Λ ⊕ Λ', Γ ⊕ Γ') = μ(Λ, Γ) + μ(Λ', Γ')`. -/
+/-- *The direct-sum axiom of the relative Maslov index:*
+$`\mu(\Lambda \oplus \Lambda', \Gamma \oplus \Gamma') = \mu(\Lambda, \Gamma) + \mu(\Lambda', \Gamma')`.
+-/
 @[simp]
 theorem relativeMaslovIndex_prod (Λ Γ : TotallyRealPath E) (Λ' Γ' : TotallyRealPath E')
     (h₀ : Λ 0 = Γ 0) (h₁ : Λ 1 = Γ 1) (h₀' : Λ' 0 = Γ' 0) (h₁' : Λ' 1 = Γ' 1) :
@@ -202,7 +208,8 @@ variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℂ E]
   {E' : Type*} [SeminormedAddCommGroup E'] [NormedSpace ℂ E']
 
 /-- The loop of coordinate subspaces of a pair of loops of maximal totally real subspaces: the
-direct sum `Λ ⊕ Λ'` of `t ↦ Λ t` and `t ↦ Λ' t`, in the product of the ambient spaces. -/
+direct sum $`\Lambda \oplus \Lambda'` of $`t \mapsto \Lambda t` and $`t \mapsto \Lambda' t`, in the
+product of the ambient spaces. -/
 noncomputable def prod (Λ : TotallyRealLoop E) (Λ' : TotallyRealLoop E') :
     TotallyRealLoop (E × E') where
   toFun t := (Λ t).prod (Λ' t)
@@ -222,9 +229,9 @@ end
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℂ E'] [FiniteDimensional ℂ E']
 
-/-- **The loop of Maslov phases of a direct sum is the product of the two loops of Maslov
-phases:** read as a complex number, the phase of the direct sum at `t` is the product of the two
-phases at `t`. -/
+/-- *The loop of Maslov phases of a direct sum is the product of the two loops of Maslov phases:*
+read as a complex number, the phase of the direct sum at {lean}`t` is the product of the two phases
+at {lean}`t`. -/
 /- The equation is stated on the complex numbers rather than between the two paths because `Path`
 has no `Monoid` instance and `1 * 1` is not `1` in `Circle` definitionally, so
 `Λ.maslovPhasePath.mul Λ'.maslovPhasePath` is a `Path (1 * 1) (1 * 1)` while
@@ -241,7 +248,7 @@ theorem maslovPhasePath_prod_apply (Λ : TotallyRealLoop E) (Λ' : TotallyRealLo
   exact IsMaximalTotallyReal.maslovPhase_prod (Λ.isMaximalTotallyReal 0)
     (Λ'.isMaximalTotallyReal 0) (Λ.isMaximalTotallyReal t) (Λ'.isMaximalTotallyReal t)
 
-/-- **The direct-sum axiom of the Maslov index.** The Maslov index of the direct sum of two loops
+/-- *The direct-sum axiom of the Maslov index.* The Maslov index of the direct sum of two loops
 of maximal totally real subspaces is the sum of their Maslov indices. -/
 @[simp]
 theorem maslovIndex_prod (Λ : TotallyRealLoop E) (Λ' : TotallyRealLoop E') :

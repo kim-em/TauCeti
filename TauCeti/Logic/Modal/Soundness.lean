@@ -9,6 +9,9 @@ public import TauCeti.Logic.Modal.Derivability
 public import TauCeti.Logic.Modal.Semantics
 public import TauCeti.Logic.Modal.System
 import TauCeti.Logic.Modal.Correspondence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong soundness for normal modal logic
@@ -18,13 +21,14 @@ uses the induction hypothesis at all successors, which is legitimate for
 theorems. The finite list of local premises in a derivation is then discharged
 at the original world, so the premises need only be true there.
 
-For the six classical systems, reflexivity, transitivity, symmetry and
-the Euclidean property give validity of T, 4, B and 5 respectively.
-`ModalSystem.entails_of_derives` specializes soundness to each frame class.
+For the six classical systems, reflexivity, transitivity, symmetry and the Euclidean property give
+validity of T, 4, B and 5 respectively.
+{forward (full := TauCeti.Modal.ModalSystem.entails_of_derives)}`ModalSystem.entails_of_derives`
+specializes soundness to each frame class.
 
 ## References
 
-* Richard Zach, *Boxes and Diamonds*, Fall 2025, Proposition 1.16, Corollary 2.8
+* Richard Zach, _Boxes and Diamonds_, Fall 2025, Proposition 1.16, Corollary 2.8
   and Theorem 3.31.
 -/
 
@@ -81,21 +85,22 @@ theorem entails_of_derives {C : (X : Type u) → (X → X → Prop) → Prop}
 
 variable {R : W → W → Prop}
 
-/-- Reflexivity validates every instance of T, `□φ → φ`. -/
+/-- Reflexivity validates every instance of T, $`\Box\varphi \to \varphi`. -/
 theorem frameValid_of_mem_axT (hR : ∀ x, R x x) (hφ : φ ∈ axT) : FrameValid R φ :=
   (convergent_iff_refl.mpr hR).frameValid_of_mem_geachAxioms (geachAxioms_eq_axT ▸ hφ)
 
-/-- Transitivity validates every instance of 4, `□φ → □□φ`. -/
+/-- Transitivity validates every instance of 4, $`\Box\varphi \to \Box\Box\varphi`. -/
 theorem frameValid_of_mem_ax4 (hR : ∀ x y z, R x y → R y z → R x z)
     (hφ : φ ∈ ax4) : FrameValid R φ :=
   (convergent_iff_trans.mpr hR).frameValid_of_mem_geachAxioms (geachAxioms_eq_ax4 ▸ hφ)
 
-/-- Symmetry validates every instance of B, `φ → □◇φ`. -/
+/-- Symmetry validates every instance of B, $`\varphi \to \Box\Diamond\varphi`. -/
 theorem frameValid_of_mem_axB (hR : ∀ x y, R x y → R y x) (hφ : φ ∈ axB) :
     FrameValid R φ :=
   (convergent_iff_symm.mpr hR).frameValid_of_mem_geachAxioms (geachAxioms_eq_axB ▸ hφ)
 
-/-- The Euclidean property validates every instance of 5, `◇φ → □◇φ`. -/
+/-- The Euclidean property validates every instance of 5,
+$`\Diamond\varphi \to \Box\Diamond\varphi`. -/
 theorem frameValid_of_mem_ax5 (hR : ∀ x y z, R x y → R x z → R y z)
     (hφ : φ ∈ ax5) : FrameValid R φ :=
   (convergent_iff_euclidean.mpr hR).frameValid_of_mem_geachAxioms (geachAxioms_eq_ax5 ▸ hφ)

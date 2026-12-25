@@ -18,7 +18,7 @@ set_option doc.verso true
 
 Let $`(V, h)` be a signed hermitian space over a commutative ring $`E` with involution, and let $`F`
 be a ring whose image in $`E` is fixed by the involution. The skew-adjoint endomorphisms $`X` of
-$`V`, `h (X x) y = -h x (X y)`, form an $`F`-subspace of $`\operatorname{End}_E V`
+$`V`, $`h(X(x), y) = -h(x, X(y))`, form an $`F`-subspace of $`\operatorname{End}_E V`
 ({forward}`TauCeti.SignedHermitianSpace.skewAdjointSubmodule`): the Lie algebra of the unitary group
 of $`(V, h)`.
 
@@ -56,8 +56,8 @@ variable {F E V : Type*} [CommRing F] [StarMul F] [TrivialStar F] [CommRing E] [
 
 variable (F) in
 /-- The skew-adjoint endomorphisms $`X` of a signed hermitian space $`(V, h)` over {lean}`E`,
-`h (X x) y = -h x (X y)`, as a subspace over a ring {lean}`F` whose image in {lean}`E` is fixed by
-the involution. -/
+$`h(X(x), y) = -h(x, X(y))`, as a subspace over a ring {lean}`F` whose image in {lean}`E` is fixed
+by the involution. -/
 def skewAdjointSubmodule : Submodule F (Module.End E V) where
   toAddSubmonoid := H.form.skewAdjointAddSubgroup.toAddSubmonoid
   smul_mem' r X hX := by
@@ -74,7 +74,7 @@ theorem mem_skewAdjointSubmodule_iff {X : Module.End E V} :
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- In a basis, with $`U = u \cdot G` a hermitian rescaling of the Gram matrix by a unit {lean}`u`,
-an endomorphism {lean}`X` is skew-adjoint exactly when `U [X]` is skew-hermitian. -/
+an endomorphism {lean}`X` is skew-adjoint exactly when $`U [X]` is skew-hermitian. -/
 private theorem mem_skewAdjointSubmodule_iff_mul_toMatrix_mem (b : Basis ι E V) {u : Eˣ}
     (hu : ((u : E) • LinearMap.toMatrix₂ b b H.form)ᴴ = (u : E) • LinearMap.toMatrix₂ b b H.form)
     (X : Module.End E V) :
@@ -96,7 +96,7 @@ private theorem mem_skewAdjointSubmodule_iff_mul_toMatrix_mem (b : Basis ι E V)
     LinearMap.mem_skewAdjointAddSubgroup_iff_basis b]
   simp
 
-/-- *Hermitian coordinates on the skew-adjoint endomorphisms.* In a basis, with `U = u G` the Gram
+/-- *Hermitian coordinates on the skew-adjoint endomorphisms.* In a basis, with $`U = u G` the Gram
 matrix rescaled by a unit $`u` to be hermitian, $`X \mapsto U [X]` is an {lean}`F`-linear
 equivalence from the skew-adjoint endomorphisms onto the skew-hermitian matrices. The rescaling
 exists given a unit {lean}`t` with {lean}`star t = -t`, and $`U` is invertible over an artinian

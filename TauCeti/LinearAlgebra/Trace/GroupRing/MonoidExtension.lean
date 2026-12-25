@@ -12,35 +12,46 @@ public import TauCeti.GroupTheory.GroupExtension.MonoidExtension
 public import TauCeti.LinearAlgebra.Trace.GroupRing.Basic
 import TauCeti.Algebra.MonoidAlgebra.CosetBasis
 import TauCeti.Algebra.MonoidAlgebra.MapDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hattori–Stallings traces for monoid extensions over `ℕ`
+# Hattori–Stallings traces for monoid extensions over $`\mathbb{N}`
 
-Let `1 → G → Γtilde → ℤ` be an exact sequence with `G` finite (`ι : G →* Γtilde` injective,
-`deg : Γtilde →* Multiplicative ℤ`, `ι.range = deg.ker`, without assuming `deg` surjective), and
-`Γ = nonnegSubmonoid deg = deg⁻¹(ℕ)` (from `TauCeti.GroupTheory.GroupExtension.MonoidExtension`).
-For a ring `Λ` and a left
-`Λ[Γ]`-module `P` that is finite projective over `Λ[G]`, restricting `P` to
-`Z_γ = centralizerSubgroup ι γ.1` makes the action of `γ ∈ Γ` `Λ[Z_γ]`-linear, giving
-`centralizerGroupTrace Λ ι deg hker hPG γ ∈ Λ / [Λ, Λ]` without dividing by `|G|` or `|Z_γ|`.
+Let $`1 \to G \to \tilde{\Gamma} \to \mathbb{Z}` be an exact sequence with $`G` finite ($`\iota` a
+monoid homomorphism from $`G` to $`\tilde{\Gamma}` injective, $`\deg` a monoid homomorphism from
+$`\tilde{\Gamma}` to $`\operatorname{Multiplicative}(\mathbb{Z})`,
+$`\operatorname{range}(\iota) = \ker(\deg)`, without assuming $`\deg` surjective), and
+$`\Gamma = \operatorname{nonnegSubmonoid}(\deg) = \deg^{-1}(\mathbb{N})` (from
+{module}`TauCeti.GroupTheory.GroupExtension.MonoidExtension`). For a ring $`\Lambda` and a left
+$`\Lambda[\Gamma]`-module $`P` that is finite projective over $`\Lambda[G]`, restricting $`P` to
+$`Z_{\gamma} = \operatorname{centralizerSubgroup}(\iota, \gamma)` makes the action of
+$`\gamma \in \Gamma` $`\Lambda[Z_{\gamma}]`-linear, giving
+$`\operatorname{centralizerGroupTrace}(\Lambda, \iota, \deg, \mathrm{hker}, \mathrm{hPG}, \gamma) \in \Lambda / [\Lambda, \Lambda]`
+without dividing by $`|G|` or $`|Z_{\gamma}|`.
 
 ## Main definitions and results
 
-* `TauCeti.MonoidExtension.centralizerEnd`, `TauCeti.MonoidExtension.centralizerGroupTrace`,
-  `TauCeti.MonoidExtension.centralizerProjectiveGroupTrace`: the `Λ[Z_γ]`-linear action of `γ` and
-  its trace `Tr_Λ^{Z_γ}(γ, P)`.
-* `TauCeti.MonoidExtension.hattoriStallingsTrace_singleOneSMulLinearMap_eq_card_centralizer_nsmul`,
-  `TauCeti.MonoidExtension.projectiveTrace_singleOneSMulLinearMap_eq_card_centralizer_mul`:
-  `Tr_Λ(γ, P) = |Z_γ| • Tr_Λ^{Z_γ}(γ, P)` (Stacks Project, Section 64.15, Lemma 64.15.4).
-* `TauCeti.MonoidExtension.coinvariantEnd`, `TauCeti.MonoidExtension.conjClassGroupTrace`,
-  `TauCeti.MonoidExtension.hattoriStallingsTrace_coinvariantEnd_eq_sum_conjClasses`:
-  `Tr_Λ(γ₀, P_G) = ∑_{[γ]} Tr_Λ^{Z_γ}(γ, P)` over `G`-conjugacy classes in `deg⁻¹(d)` (Stacks
-  Project, Section 64.15, Lemma 64.15.5).
+* {forward}`TauCeti.MonoidExtension.centralizerEnd`,
+  {forward}`TauCeti.MonoidExtension.centralizerGroupTrace`,
+  {forward}`TauCeti.MonoidExtension.centralizerProjectiveGroupTrace`: the
+  $`\Lambda[Z_{\gamma}]`-linear action of $`\gamma` and its trace
+  $`\operatorname{Tr}_{\Lambda}^{Z_{\gamma}}(\gamma, P)`.
+* {forward}`TauCeti.MonoidExtension.hattoriStallingsTrace_singleOneSMulLinearMap_eq_card_centralizer_nsmul`,
+  {forward}`TauCeti.MonoidExtension.projectiveTrace_singleOneSMulLinearMap_eq_card_centralizer_mul`:
+  $`\operatorname{Tr}_{\Lambda}(\gamma, P) = |Z_{\gamma}| \cdot \operatorname{Tr}_{\Lambda}^{Z_{\gamma}}(\gamma, P)`
+  (Stacks Project, Section 64.15, Lemma 64.15.4).
+* {forward}`TauCeti.MonoidExtension.coinvariantEnd`,
+  {forward}`TauCeti.MonoidExtension.conjClassGroupTrace`,
+  {forward}`TauCeti.MonoidExtension.hattoriStallingsTrace_coinvariantEnd_eq_sum_conjClasses`:
+  $`\operatorname{Tr}_{\Lambda}(\gamma_0, P_G) = \sum_{[\gamma]} \operatorname{Tr}_{\Lambda}^{Z_{\gamma}}(\gamma, P)`
+  over $`G`-conjugacy classes in $`\deg^{-1}(d)` (Stacks Project, Section 64.15, Lemma 64.15.5).
 
 ## References
 
 * The Stacks Project, Section 64.15 (Lemmas 64.15.4 and 64.15.5);
-  P. Deligne, *Cohomologie étale* (SGA 4½), `[Rapport]`, §3.
+  P. Deligne, _Cohomologie étale_ (SGA 4½), \[Rapport\], §3.
 -/
 
 public section
@@ -71,8 +82,8 @@ private theorem single_mul_toNonnegSubmonoid_smul (γ : nonnegSubmonoid deg) (g 
   rw [hPG, mapDomainRingHom_apply, mapDomain_single, ← mul_smul, single_mul_single, one_mul]
 
 include hPG in
-/-- On any `Λ[Γ]`-module `P` with compatible `Λ[G]`-action, `singleOneSMulLinearMap Λ P γ` twists
-the `G`-action by `MonoidHom.conjNormal`. -/
+/-- On any $`\Lambda[\Gamma]`-module {lean}`P` with compatible $`\Lambda[G]`-action,
+{lean}`singleOneSMulLinearMap Λ P γ` twists the {lean}`G`-action by {name}`MonoidHom.conjNormal`. -/
 theorem singleOneSMulLinearMap_single_smul [Module Λ P]
     [IsScalarTower Λ Λ[nonnegSubmonoid deg] P] (hι : Function.Injective ι)
     (γ : nonnegSubmonoid deg) (g : G) (p : P) :
@@ -89,7 +100,8 @@ variable (γ : nonnegSubmonoid deg) [Module Λ[centralizerSubgroup ι γ.val] P]
   (hPZ : ∀ (r : Λ[centralizerSubgroup ι γ.val]) (p : P),
     r • p = mapDomainRingHom Λ (centralizerSubgroup ι γ.val).subtype r • p)
 
-/-- The action of `single γ 1` as a `Λ[Z_γ]`-linear endomorphism of `P`. -/
+/-- The action of {lean}`single γ 1` as a $`\Lambda[Z_{\gamma}]`-linear endomorphism of {lean}`P`.
+-/
 def centralizerEnd : Module.End Λ[centralizerSubgroup ι γ.val] P :=
   ((toNonnegSubmonoid ι deg hker).comp (centralizerSubgroup ι γ.val).subtype).singleSMulLinearMap
     (commute_toNonnegSubmonoid_comp_subtype ι deg hker γ) P fun r p ↦ by
@@ -102,8 +114,8 @@ end CentralizerEnd
 section ConjSemilinearEquiv
 attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEquiv_symm
 
-/-- Conjugation by `k : G` on a `Λ[G]`-module `P`, as a semilinear equivalence over
-`mapDomainRingEquiv Λ (conjCentralizerEquiv ι deg k γ)`. -/
+/-- Conjugation by $`k : G` on a $`\Lambda[G]`-module {lean}`P`, as a semilinear equivalence over
+{lean}`mapDomainRingEquiv Λ (conjCentralizerEquiv ι deg k γ)`. -/
 def conjCentralizerSemilinearEquiv (Λ : Type*) [Semiring Λ] (ι : G →* Γtilde)
     (deg : Γtilde →* Multiplicative ℤ) (k : G) (γ : nonnegSubmonoid deg)
     {P : Type*} [AddCommMonoid P] [Module Λ[G] P]
@@ -191,8 +203,10 @@ private theorem centralizer_finite_projective (γ : nonnegSubmonoid deg) :
   have ⟨_, _, hfin, hproj⟩ := Subgroup.restrictSubgroup_compHom_finite_projective (R := Λ) Z P
   exact ⟨hfin, hproj⟩
 
-/-- **The centralizer group-ring trace** `Tr_Λ^{Z_γ}(γ, P) ∈ Λ / [Λ, Λ]` of `γ ∈ Γ` on `P`,
-restricted to `Z_γ = centralizerSubgroup ι γ.val`. -/
+/-- *The centralizer group-ring trace*
+$`\operatorname{Tr}_{\Lambda}^{Z_{\gamma}}(\gamma, P) \in \Lambda / [\Lambda, \Lambda]` of
+$`\gamma \in \Gamma` on {lean}`P`, restricted to
+$`Z_{\gamma} = \operatorname{centralizerSubgroup}(\iota, \gamma)`. -/
 def centralizerGroupTrace (γ : nonnegSubmonoid deg) : TauCeti.cyclicQuotient ℤ Λ :=
   let Z := centralizerSubgroup ι γ.val
   let _ : Module Λ[Z] P := Module.compHom P (mapDomainRingHom Λ Z.subtype)
@@ -203,8 +217,8 @@ def centralizerGroupTrace (γ : nonnegSubmonoid deg) : TauCeti.cyclicQuotient �
 section Implicit
 variable {Λ ι deg hker}
 
-/-- Agreement of `centralizerGroupTrace` with `hattoriStallingsGroupTrace` whenever `P` already
-carries a compatible `Λ[Z_γ]`-module structure. -/
+/-- Agreement of {name}`centralizerGroupTrace` with {name}`LinearMap.hattoriStallingsGroupTrace`
+whenever {lean}`P` already carries a compatible $`\Lambda[Z_{\gamma}]`-module structure. -/
 theorem centralizerGroupTrace_eq_hattoriStallingsGroupTrace (γ : nonnegSubmonoid deg)
     [instZ : Module Λ[centralizerSubgroup ι γ.val] P]
     [Module.Finite Λ[centralizerSubgroup ι γ.val] P]
@@ -222,7 +236,8 @@ theorem centralizerGroupTrace_eq_hattoriStallingsGroupTrace (γ : nonnegSubmonoi
   dsimp only [centralizerGroupTrace]
   rw [hu]
 
-/-- Expanding `centralizerGroupTrace` on a `Λ[G]`-free retract `(π, i)` of `P`. -/
+/-- Expanding {name}`centralizerGroupTrace` on a $`\Lambda[G]`-free retract $`(\pi, i)` of
+{lean}`P`. -/
 private theorem centralizerGroupTrace_eq_mkQ_sum_of_retract
     {r : ℕ} (π : (Fin r → Λ[G]) →ₗ[Λ[G]] P) (i : P →ₗ[Λ[G]] Fin r → Λ[G]) (hπi : π ∘ₗ i = .id)
     (γ : nonnegSubmonoid deg) [Fintype (G ⧸ (centralizerSubgroup ι γ.val).subtype.range)] :
@@ -240,8 +255,9 @@ private theorem centralizerGroupTrace_eq_mkQ_sum_of_retract
     LinearMap.hattoriStallingsGroupTrace_eq_mkQ_sum_of_retract Z (fun _ _ ↦ rfl) π i hπi uZ]
   simp only [uZ, Z, centralizerEnd_apply]
 
-/-- **Monoid-extension trace identity** (Stacks Project, Section 64.15, Lemma 64.15.4):
-`Tr_Λ(γ, P) = |Z_γ| • Tr_Λ^{Z_γ}(γ, P)`. -/
+/-- *Monoid-extension trace identity* (Stacks Project, Section 64.15, Lemma 64.15.4):
+$`\operatorname{Tr}_{\Lambda}(\gamma, P) = |Z_{\gamma}| \cdot \operatorname{Tr}_{\Lambda}^{Z_{\gamma}}(\gamma, P)`.
+-/
 theorem hattoriStallingsTrace_singleOneSMulLinearMap_eq_card_centralizer_nsmul
     (hι : Function.Injective ι) [Module Λ P] [IsScalarTower Λ Λ[G] P]
     [IsScalarTower Λ Λ[nonnegSubmonoid deg] P] [Module.Finite Λ P] [Module.Projective Λ P]
@@ -260,7 +276,7 @@ theorem hattoriStallingsTrace_singleOneSMulLinearMap_eq_card_centralizer_nsmul
     centralizerGroupTrace_eq_hattoriStallingsGroupTrace hPG γ (fun _ _ ↦ rfl) φ_Z
       (centralizerEnd_apply hPG γ _)]
 
-/-- **`G`-conjugation invariance of `centralizerGroupTrace`.** -/
+/-- *{lean}`G`-conjugation invariance of {name}`centralizerGroupTrace`.* -/
 @[simp]
 theorem centralizerGroupTrace_conjNonneg (k : G) (γ : nonnegSubmonoid deg) :
     centralizerGroupTrace Λ ι deg hker hPG (conjNonneg ι deg k γ) =
@@ -288,7 +304,8 @@ theorem centralizerGroupTrace_conjNonneg (k : G) (γ : nonnegSubmonoid deg) :
   exact j.hattoriStallingsGroupTrace_eq_of_mapDomainRingHom hE hinter
 end Implicit
 
-/-- The centralizer group-ring trace descended to `G`-conjugacy classes in `DegreeFiber deg d`. -/
+/-- The centralizer group-ring trace descended to {lean}`G`-conjugacy classes in
+{lean}`DegreeFiber deg d`. -/
 def conjClassGroupTrace (d : ℕ) : ConjClasses ι deg d → TauCeti.cyclicQuotient ℤ Λ :=
   Quotient.lift (fun γ ↦ centralizerGroupTrace Λ ι deg hker hPG γ.val) fun a b hab ↦ by
     obtain ⟨k, hk⟩ := (conjSetoid_rel ι deg d a b).1 hab
@@ -300,12 +317,13 @@ def conjClassGroupTrace (d : ℕ) : ConjClasses ι deg d → TauCeti.cyclicQuoti
       centralizerGroupTrace Λ ι deg hker hPG γ.val := by rfl
 end CentralizerTrace
 
-/-! ### `G`-coinvariants and Lemma 64.15.5 -/
+/-! ### $`G`-coinvariants and Lemma 64.15.5 -/
 
 section Coinvariants
 variable [Module Λ P] [IsScalarTower Λ Λ[nonnegSubmonoid deg] P]
 
-/-- The `Λ`-linear endomorphism of `Coinvariants Λ G P` induced by `γ₀ ∈ Γ`. -/
+/-- The {lean}`Λ`-linear endomorphism of {lean}`Coinvariants Λ G P` induced by
+$`\gamma_0 \in \Gamma`. -/
 def coinvariantEnd (γ₀ : nonnegSubmonoid deg) : Module.End Λ (Coinvariants Λ G P) :=
   Coinvariants.lift ((Coinvariants.mk Λ G P).comp (singleOneSMulLinearMap Λ P γ₀)) fun g p ↦ by
     obtain ⟨g', hg'⟩ := (hker ▸ deg.normal_ker).conj_mem (ι g) ⟨g, rfl⟩ γ₀.val
@@ -331,7 +349,8 @@ def coinvariantEnd (γ₀ : nonnegSubmonoid deg) : Module.End Λ (Coinvariants �
       coinvariantEnd Λ ι deg hker hPG γ₁ ∘ₗ coinvariantEnd Λ ι deg hker hPG γ₂ := by
   ext p; simp [← mul_smul]
 
-/-- Naturality of `coinvariantEnd` with respect to `Λ[G]`-linear maps commuting with `γ₀`. -/
+/-- Naturality of {name}`coinvariantEnd` with respect to $`\Lambda[G]`-linear maps commuting with
+{lean}`γ₀`. -/
 theorem map_comp_coinvariantEnd [IsScalarTower Λ Λ[G] P]
     {Q : Type*} [AddCommGroup Q] [Module Λ Q] [Module Λ[nonnegSubmonoid deg] Q]
     [IsScalarTower Λ Λ[nonnegSubmonoid deg] Q] [Module Λ[G] Q] [IsScalarTower Λ Λ[G] Q]
@@ -341,7 +360,8 @@ theorem map_comp_coinvariantEnd [IsScalarTower Λ Λ[G] P]
     Coinvariants.map (Λ := Λ) f ∘ₗ coinvariantEnd Λ ι deg hker hPG γ₀ =
       coinvariantEnd Λ ι deg hker hQG γ₀ ∘ₗ Coinvariants.map (Λ := Λ) f := by ext p; simp [hf]
 
-/-- Elements of `Γ` of the same degree induce the same endomorphism on `Coinvariants Λ G P`. -/
+/-- Elements of $`\Gamma` of the same degree induce the same endomorphism on
+{lean}`Coinvariants Λ G P`. -/
 theorem coinvariantEnd_eq_of_deg_eq {γ₁ γ₀ : nonnegSubmonoid deg} (hdeg : deg γ₁.val = deg γ₀.val) :
     coinvariantEnd Λ ι deg hker hPG γ₁ = coinvariantEnd Λ ι deg hker hPG γ₀ := by
   obtain ⟨g, hg⟩ := MonoidHom.mem_range.1 (hker.symm ▸ deg.div_mem_ker_iff.2 hdeg)
@@ -400,8 +420,10 @@ private theorem conjClassGroupTrace_eq_mkQ_sum_cosets [Finite G] (hι : Function
       smul_eq_mul]
   simp [himg, gγ, γ, degreeFiberEquivGroup_conj hι γ₀ γ q.out]
 
-/-- **Coinvariant trace over `G`-conjugacy classes** (Stacks Project, Section 64.15,
-Lemma 64.15.5): `Tr_Λ(γ₀, P_G) = ∑_{[γ] ∈ deg⁻¹(d) / G} Tr_Λ^{Z_γ}(γ, P)`. -/
+/-- *Coinvariant trace over {lean}`G`-conjugacy classes* (Stacks Project, Section 64.15, Lemma
+64.15.5):
+$`\operatorname{Tr}_{\Lambda}(\gamma_0, P_G) = \sum_{[\gamma] \in \deg^{-1}(d) / G} \operatorname{Tr}_{\Lambda}^{Z_{\gamma}}(\gamma, P)`.
+-/
 theorem hattoriStallingsTrace_coinvariantEnd_eq_sum_conjClasses [Finite G]
     (hι : Function.Injective ι) {d : ℕ} (γ₀ : DegreeFiber deg d) :
     LinearMap.hattoriStallingsTrace Λ (Coinvariants Λ G P)
@@ -442,11 +464,12 @@ variable (A : Type*) [CommRing A] [Finite G] (ι : G →* Γtilde) (deg : Γtild
   [Module A[G] P] [Module.Finite A[G] P] [Module.Projective A[G] P]
   (hPG : ∀ (r : A[G]) (p : P), r • p = mapDomainRingHom A (toNonnegSubmonoid ι deg hker) r • p)
 
-/-- Scalar-valued centralizer group-ring trace `Tr_A^{Z_γ}(γ, P) ∈ A`. -/
+/-- Scalar-valued centralizer group-ring trace $`\operatorname{Tr}_A^{Z_{\gamma}}(\gamma, P) \in A`.
+-/
 def centralizerProjectiveGroupTrace (γ : nonnegSubmonoid deg) : A :=
   TauCeti.cyclicQuotientEquivOfComm ℤ A (centralizerGroupTrace A ι deg hker hPG γ)
 
-/-- Scalar-valued centralizer group-ring trace descended to `ConjClasses ι deg d`. -/
+/-- Scalar-valued centralizer group-ring trace descended to {lean}`ConjClasses ι deg d`. -/
 def conjClassProjectiveGroupTrace (d : ℕ) (c : ConjClasses ι deg d) : A :=
   TauCeti.cyclicQuotientEquivOfComm ℤ A (conjClassGroupTrace A ι deg hker hPG d c)
 
@@ -473,8 +496,8 @@ theorem conjClassGroupTrace_eq_mkQ_conjClassProjectiveGroupTrace (d : ℕ) (c : 
   simp [Submodule.mkQ_apply, conjClassProjectiveGroupTrace_apply,
     ← TauCeti.cyclicQuotientEquivOfComm_symm_apply]
 
-/-- Agreement of `centralizerProjectiveGroupTrace` with `projectiveGroupTrace` whenever `P` already
-carries a compatible `A[Z_γ]`-module structure. -/
+/-- Agreement of {name}`centralizerProjectiveGroupTrace` with {name}`LinearMap.projectiveGroupTrace`
+whenever {lean}`P` already carries a compatible $`A[Z_{\gamma}]`-module structure. -/
 theorem centralizerProjectiveGroupTrace_eq_projectiveGroupTrace (γ : nonnegSubmonoid deg)
     [Module A P] [Module A[centralizerSubgroup ι γ.val] P]
     [IsScalarTower A A[centralizerSubgroup ι γ.val] P]
@@ -490,15 +513,16 @@ theorem centralizerProjectiveGroupTrace_eq_projectiveGroupTrace (γ : nonnegSubm
   rw [centralizerProjectiveGroupTrace_apply, LinearMap.projectiveGroupTrace_apply,
     centralizerGroupTrace_eq_hattoriStallingsGroupTrace hPG γ hPZ u_Z huZ]
 
-/-- **`G`-conjugation invariance of `centralizerProjectiveGroupTrace`.** -/
+/-- *{lean}`G`-conjugation invariance of {name}`centralizerProjectiveGroupTrace`.* -/
 @[simp]
 theorem centralizerProjectiveGroupTrace_conjNonneg (k : G) (γ : nonnegSubmonoid deg) :
     centralizerProjectiveGroupTrace A ι deg hker hPG (conjNonneg ι deg k γ) =
       centralizerProjectiveGroupTrace A ι deg hker hPG γ := by
   simp only [centralizerProjectiveGroupTrace_apply, centralizerGroupTrace_conjNonneg]
 
-/-- Scalar-valued form of Lemma 64.15.4 over a commutative ring `A`:
-`Tr_A(γ, P) = |Z_γ| * Tr_A^{Z_γ}(γ, P)`. -/
+/-- Scalar-valued form of Lemma 64.15.4 over a commutative ring {lean}`A`:
+$`\operatorname{Tr}_A(\gamma, P) = |Z_{\gamma}| \cdot \operatorname{Tr}_A^{Z_{\gamma}}(\gamma, P)`.
+-/
 theorem projectiveTrace_singleOneSMulLinearMap_eq_card_centralizer_mul
     (hι : Function.Injective ι) [Module A P] [IsScalarTower A A[G] P]
     [IsScalarTower A A[nonnegSubmonoid deg] P] [Module.Finite A P] [Module.Projective A P]
@@ -511,8 +535,9 @@ theorem projectiveTrace_singleOneSMulLinearMap_eq_card_centralizer_mul
     congrArg (TauCeti.cyclicQuotientEquivOfComm ℤ A).toAddMonoidHom
       (hattoriStallingsTrace_singleOneSMulLinearMap_eq_card_centralizer_nsmul hPG hι γ)
 
-/-- Scalar-valued form of Lemma 64.15.5 over a commutative ring `A`:
-`Tr_A(γ₀, P_G) = ∑_{[γ] ∈ deg⁻¹(d) / G} Tr_A^{Z_γ}(γ, P)`. -/
+/-- Scalar-valued form of Lemma 64.15.5 over a commutative ring {lean}`A`:
+$`\operatorname{Tr}_A(\gamma_0, P_G) = \sum_{[\gamma] \in \deg^{-1}(d) / G} \operatorname{Tr}_A^{Z_{\gamma}}(\gamma, P)`.
+-/
 theorem projectiveTrace_coinvariantEnd_eq_sum_conjClasses
     (hι : Function.Injective ι) [Module A P] [IsScalarTower A A[G] P]
     [IsScalarTower A A[nonnegSubmonoid deg] P] {d : ℕ} (γ₀ : DegreeFiber deg d) :

@@ -12,58 +12,63 @@ public import Mathlib.Logic.Equiv.Set
 public import Mathlib.Logic.Function.Basic
 public import Mathlib.Logic.Function.DependsOn
 public import Mathlib.Tactic.Coe
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending functions along injections
 
-A function `a` on `ℕ` extends to `ℤ` along the cast `ℕ → ℤ` by `Function.extend`, with a
-fallback function `e` supplying the values off the range of the cast. This file records that the
-negative integers lie off that range, so the extension agrees with the fallback there.
-Translated extensions can be checked before the anchor and at natural-number offsets.
-For a function constant before a natural anchor, extending its tail and translating gives
-the same integer function as extending the original function.
+A function $`a` on $`\mathbb{N}` extends to $`\mathbb{Z}` along the cast
+$`\mathbb{N} \to \mathbb{Z}` by {name}`Function.extend`, with a fallback function $`e` supplying the
+values off the range of the cast. This file records that the negative integers lie off that range,
+so the extension agrees with the fallback there. Translated extensions can be checked before the
+anchor and at natural-number offsets. For a function constant before a natural anchor, extending its
+tail and translating gives the same integer function as extending the original function.
 
-A function `g` on a subset `t` extends to the whole type along `Subtype.val`, for instance by
-zero. Restricting `g` to a smaller subset `s` before extending does not change the extension at
-the points which lie in `s` as soon as they lie in `t`.
+A function $`g` on a subset $`t` extends to the whole type along {name}`Subtype.val`, for instance
+by zero. Restricting $`g` to a smaller subset $`s` before extending does not change the extension at
+the points which lie in $`s` as soon as they lie in $`t`.
 
-A dependent function on the range of an injection `f` extends to the whole index type by a
-fallback function off the range (`Function.Injective.piExtend`), so restriction
-`g ↦ fun i ↦ g (f i)` of dependent functions along `f` is surjective.
+A dependent function on the range of an injection $`f` extends to the whole index type by a
+fallback function off the range ({forward}`Function.Injective.piExtend`), so restriction
+$`g \mapsto (i \mapsto g(f(i)))` of dependent functions along $`f` is surjective.
 
 Extensions by zero along postcomposition vanish on functions having a value outside the
 range of the postcomposed map.
 
 ## Main results
 
-* `Function.extend_apply_of_mem_range`: on the range of any map, extension evaluates the
-  original function at the preimage chosen by `Function.invFun`.
-* `Function.extend_natCast_of_neg`: the extension of `a` along `ℕ → ℤ` with fallback `e` takes
-  the value `e n` at every negative integer `n`.
-* `Function.Injective.extend_comp_extend`: extension along a composite `f₂₃ ∘ f₁₂` is the iterated
-  extension, provided only the outer map `f₂₃` is injective.
-* `Function.extend_eq_of_forall`, `Function.extend_subtypeVal_eq`, and
-  `Function.extend_prodMap_subtypeVal_eq`: `Function.extend` evaluates to the fallback at a point
-  whenever the extended function agrees with the fallback on every preimage of that point (including
-  vacuously off the range).
-* `Function.extend_subtypeVal_comp_inclusion`: extending a function on `t` and extending its
-  restriction to `s ⊆ t` agree at every point of `s` and every point outside `t`.
-* `Function.extend_comp_eq_of_forall_notMem_range`: a function agreeing with the fallback off
-  the range of a map is the extension of its restriction.
-* `Function.FactorsThrough.apply_extend_eq_apply`: gluing. Functions given on blocks of
+* {forward}`Function.extend_apply_of_mem_range`: on the range of any map, extension evaluates the
+  original function at the preimage chosen by {name}`Function.invFun`.
+* {forward}`Function.extend_natCast_of_neg`: the extension of $`a` along
+  $`\mathbb{N} \to \mathbb{Z}` with fallback $`e` takes the value $`e(n)` at every negative integer
+  $`n`.
+* {forward}`Function.Injective.extend_comp_extend`: extension along a composite
+  $`f_{23} \circ f_{12}` is the iterated extension, provided only the outer map $`f_{23}` is
+  injective.
+* {forward}`Function.extend_eq_of_forall`, {forward}`Function.extend_subtypeVal_eq`, and
+  {forward}`Function.extend_prodMap_subtypeVal_eq`: {name}`Function.extend` evaluates to the
+  fallback at a point whenever the extended function agrees with the fallback on every preimage of
+  that point (including vacuously off the range).
+* {forward}`Function.extend_subtypeVal_comp_inclusion`: extending a function on $`t` and extending
+  its restriction to $`s \subseteq t` agree at every point of $`s` and every point outside $`t`.
+* {forward}`Function.extend_comp_eq_of_forall_notMem_range`: a function agreeing with the fallback
+  off the range of a map is the extension of its restriction.
+* {forward}`Function.FactorsThrough.apply_extend_eq_apply`: gluing. Functions given on blocks of
   coordinates that agree where the blocks meet glue to one function, at which every functional
   of one block takes its value at that block's function.
-* `Function.Injective.surjective_pi_comp_right`: restriction of dependent functions along an
-  injection is surjective.
+* {forward}`Function.Injective.surjective_pi_comp_right`: restriction of dependent functions along
+  an injection is surjective.
 -/
 
 public section
 
 namespace Function
 
-/-- On the range of `e`, the extension `Function.extend e f g` is `f` composed with the chosen
-preimage `Function.invFun e`: both are defined through `Classical.choose` of the same existence
-statement `∃ a, e a = j`. -/
+/-- On the range of {lean}`e`, the extension {lean}`Function.extend e f g` is {lean}`f` composed
+with the chosen preimage {lean}`Function.invFun e`: both are defined through
+{name}`Classical.choose` of the same existence statement {lean}`∃ a, e a = j`. -/
 theorem extend_apply_of_mem_range {α : Sort*} {β : Type*} {γ : Sort*} [Nonempty α]
     (e : α → β) (f : α → γ) (g : β → γ) {j : β} (h : j ∈ Set.range e) :
     Function.extend e f g j = f (Function.invFun e j) := by
@@ -83,8 +88,8 @@ theorem extend_mem {α β : Sort*} {γ : Type*} (f : α → β) {u : α → γ} 
     simpa only [h.choose_spec] using hu h.choose
   · exact hv b
 
-/-- The extension of a function on `ℕ` along the cast to `ℤ` agrees with the fallback at
-negative integers. -/
+/-- The extension of a function on $`\mathbb{N}` along the cast to $`\mathbb{Z}` agrees with the
+fallback at negative integers. -/
 theorem extend_natCast_of_neg {α : Sort*} (a : ℕ → α) (e : ℤ → α) {n : ℤ} (hn : n < 0) :
     extend ((↑) : ℕ → ℤ) a e n = e n :=
   extend_apply' _ _ _ fun ⟨_, _⟩ => by omega
@@ -104,8 +109,8 @@ theorem extend_natCast_sub_induction {α : Sort*} (a : ℕ → α) (e : α) (s n
     rw [hoff, Injective.extend_apply (fun _ _ h => Int.natCast_inj.mp h)]
     exact hadd k
 
-/-- If a natural-indexed function is constant before `s`, its integer extension is
-obtained by extending its tail and translating the index by `s`. -/
+/-- If a natural-indexed function is constant before {lean}`s`, its integer extension is
+obtained by extending its tail and translating the index by {lean}`s`. -/
 theorem extend_natCast_sub_natCast {α : Sort*} (a : ℕ → α) (e : α) (s : ℕ)
     (ha : ∀ k < s, a k = e) (n : ℤ) :
     extend ((↑) : ℕ → ℤ) (fun k => a (s + k)) (fun _ => e) (n - (s : ℤ)) =
@@ -122,8 +127,8 @@ theorem extend_natCast_sub_natCast {α : Sort*} (a : ℕ → α) (e : α) (s : �
     have hcast : (s : ℤ) + (k : ℤ) = ((s + k : ℕ) : ℤ) := by omega
     rw [hcast, Injective.extend_apply (fun _ _ h => Int.natCast_inj.mp h)]
 
-/-- If `g` agrees with the fallback `e` at every preimage of `b` under `f` (including vacuously
-when `b` has no preimage), then `Function.extend f g e b = e b`. -/
+/-- If {lean}`g` agrees with the fallback {lean}`e` at every preimage of {lean}`b` under {lean}`f`
+(including vacuously when {lean}`b` has no preimage), then {lean}`Function.extend f g e b = e b`. -/
 theorem extend_eq_of_forall {α β γ : Sort*} {f : α → β} (g : α → γ) (e : β → γ) {b : β}
     (hb : ∀ a, f a = b → g a = e b) :
     extend f g e b = e b := by
@@ -133,8 +138,9 @@ theorem extend_eq_of_forall {α β γ : Sort*} {f : α → β} (g : α → γ) (
     exact hb _ (Classical.choose_spec h)
   · exact extend_apply' g e b h
 
-/-- Extending `g : Subtype p → γ` along `Subtype.val` with fallback `e` gives `e x` whenever `g`
-agrees with `e x` on every witness of `p x` (including vacuously when `¬ p x`). -/
+/-- Extending {lean}`g : Subtype p → γ` along {name}`Subtype.val` with fallback {lean}`e` gives
+{lean}`e x` whenever {lean}`g` agrees with {lean}`e x` on every witness of {lean}`p x` (including
+vacuously when {lean}`¬ p x`). -/
 theorem extend_subtypeVal_eq {α γ : Sort*} {p : α → Prop} (g : Subtype p → γ) (e : α → γ) {x : α}
     (hg : ∀ hx : p x, g ⟨x, hx⟩ = e x) :
     extend Subtype.val g e x = e x := by
@@ -142,9 +148,9 @@ theorem extend_subtypeVal_eq {α γ : Sort*} {p : α → Prop} (g : Subtype p �
   rintro ⟨_, hx⟩ rfl
   exact hg hx
 
-/-- Extending `g : Subtype p × β → γ` along `Prod.map Subtype.val id` with fallback `e` gives
-`e (x, y)` whenever `g (⟨x, hx⟩, y) = e (x, y)` for every `hx : p x` (including vacuously when
-`¬ p x`). -/
+/-- Extending {lean}`g : Subtype p × β → γ` along {lean}`Prod.map Subtype.val id` with fallback
+{lean}`e` gives {lean}`e (x, y)` whenever $`g (\langle x, hx\rangle, y) = e (x, y)` for every
+proof $`hx` of {lean}`p x` (including vacuously when {lean}`¬ p x`). -/
 theorem extend_prodMap_subtypeVal_eq {α β : Type*} {γ : Sort*} {p : α → Prop}
     (g : Subtype p × β → γ) (e : α × β → γ) {x : α} (y : β)
     (hg : ∀ hx : p x, g (⟨x, hx⟩, y) = e (x, y)) :
@@ -153,9 +159,11 @@ theorem extend_prodMap_subtypeVal_eq {α β : Type*} {γ : Sort*} {p : α → Pr
     obtain ⟨rfl, rfl⟩ := Prod.ext_iff.1 h
     exact hg hx
 
-/-- Extending a function on `t` along `Subtype.val`, or first restricting it to a subset `s ⊆ t`,
-gives the same value at a point `a` that lies in `s` whenever it lies in `t`: both are `g a` if
-`a ∈ s`, and both are the fallback `e a` if `a ∉ t`. -/
+/-- Extending a function on {lean}`t` along {name}`Subtype.val`, or first restricting it to a subset
+$`s \subseteq t`, gives the same value at a point {lean}`a` that lies in {lean}`s` whenever it lies
+in {lean}`t`: both are $`g(a)` if $`a \in s`, and both are the fallback {lean}`e a` if
+$`a \notin t`.
+-/
 theorem extend_subtypeVal_comp_inclusion {α β : Type*} {s t : Set α} (h : s ⊆ t) (g : t → β)
     (e : α → β) {a : α} (ha : a ∈ t → a ∈ s) :
     extend Subtype.val (g ∘ Set.inclusion h) e a = extend Subtype.val g e a := by
@@ -166,10 +174,11 @@ theorem extend_subtypeVal_comp_inclusion {α β : Type*} {s t : Set α} (h : s �
     rw [extend_apply' _ _ _ fun ⟨b, hb⟩ ↦ has (hb ▸ b.property),
       extend_apply' _ _ _ fun ⟨b, hb⟩ ↦ hat (hb ▸ b.property)]
 
-/-- `Function.extend` along a composite `f₂₃ ∘ f₁₂` is the iterated extension, provided only the
-outer map `f₂₃` is injective. The inner extension of `g` along `f₁₂` uses the fallback `e' ∘ f₂₃`,
-and the outer extension uses the fallback `e'`. This generalizes Mathlib's
-`Function.Injective.extend_comp`, dropping injectivity of the inner map `f₁₂`. -/
+/-- {name}`Function.extend` along a composite $`f_{23} \circ f_{12}` is the iterated extension,
+provided only the outer map {lean}`f₂₃` is injective. The inner extension of {lean}`g` along
+{lean}`f₁₂` uses the fallback $`e' \circ f_{23}`, and the outer extension uses the fallback
+{lean}`e'`. This generalizes Mathlib's {name}`Function.Injective.extend_comp`, dropping injectivity
+of the inner map {lean}`f₁₂`. -/
 theorem Injective.extend_comp_extend {α β γ δ : Type*} {f₁₂ : α → β} {f₂₃ : β → γ}
     (h : Function.Injective f₂₃) (g : α → δ) (e' : γ → δ) :
     extend (f₂₃ ∘ f₁₂) g e' = extend f₂₃ (extend f₁₂ g (e' ∘ f₂₃)) e' := by
@@ -188,10 +197,10 @@ theorem Injective.extend_comp_extend {α β γ δ : Type*} {f₁₂ : α → β}
         extend_apply' _ _ _ (fun ⟨a, ha⟩ => hx ⟨a, h.eq_iff.1 ha⟩)]
   · rw [extend_apply' _ _ _ hk, extend_apply' _ _ _ (fun ⟨a, ha⟩ => hk ⟨_, ha⟩)]
 
-/-- A function `v` that agrees with the fallback `e` off the range of a map `f` is the extension
-along `f` of its restriction `v ∘ f`, with fallback `e`. For instance, a vector vanishing off the
-range of `f` is the extension by zero of its restriction. No injectivity is needed, since `v ∘ f`
-always factors through `f`. -/
+/-- A function {lean}`v` that agrees with the fallback {lean}`e` off the range of a map {lean}`f` is
+the extension along {lean}`f` of its restriction $`v \circ f`, with fallback {lean}`e`. For
+instance, a vector vanishing off the range of {lean}`f` is the extension by zero of its restriction.
+No injectivity is needed, since $`v \circ f` always factors through {lean}`f`. -/
 theorem extend_comp_eq_of_forall_notMem_range {α γ : Sort*} {β : Type*} {f : α → β}
     {v e : β → γ} (hv : ∀ b ∉ Set.range f, v b = e b) :
     extend f (v ∘ f) e = v := by
@@ -201,11 +210,12 @@ theorem extend_comp_eq_of_forall_notMem_range {α γ : Sort*} {β : Type*} {f : 
     exact FactorsThrough.extend_apply (fun _ _ h => congrArg v h) e a
   · rw [extend_apply' _ _ _ hb, hv b hb]
 
-/-- Gluing along `e : κ → α` the functions `V i` given on the blocks `e '' (p ⁻¹' {i})`, which
-agree wherever two blocks meet (`fun k => V (p k) (e k)` factors through `e`; for instance, the
-blocks are pairwise disjoint when `p` factors through `e`). The function that takes the value
-`V (p k) (e k)` at each `e k`, and the value of a fallback `f` off the range of `e`, has the same
-image as `V i` under every `F` that depends only on the values on block `i`. -/
+/-- Gluing along $`e : \kappa \to \alpha` the functions {lean}`V i` given on the blocks
+{lean}`e '' (p ⁻¹' {i})`, which agree wherever two blocks meet ({lean}`fun k => V (p k) (e k)`
+factors through {lean}`e`; for instance, the blocks are pairwise disjoint when {lean}`p` factors
+through {lean}`e`). The function that takes the value $`V(p(k), e(k))` at each $`e(k)`, and the
+value of a fallback {lean}`f` off the range of {lean}`e`, has the same image as {lean}`V i` under
+every {lean}`F` that depends only on the values on block {lean}`i`. -/
 theorem FactorsThrough.apply_extend_eq_apply {ι κ α β γ : Type*} {p : κ → ι} {e : κ → α}
     {V : ι → α → β} (hV : (fun k => V (p k) (e k)).FactorsThrough e) (f : α → β)
     {F : (α → β) → γ} {i : ι} (hF : DependsOn F (e '' (p ⁻¹' {i}))) :
@@ -213,10 +223,10 @@ theorem FactorsThrough.apply_extend_eq_apply {ι κ α β γ : Type*} {p : κ �
   hF <| Set.forall_mem_image.2 fun k hk => by
     rw [hV.extend_apply f k, Set.mem_singleton_iff.1 hk]
 
-/-- The dependent extension of a family `k : ∀ i, G (f i)` along an injective map `f`, equal to `k`
-on the range of `f` (`Function.Injective.piExtend_apply`) and to a fallback `g₀` off it
-(`Function.Injective.piExtend_apply_of_notMem`). This is a dependent version of Mathlib's
-`Function.extend`. -/
+/-- The dependent extension of a family {lean}`k : ∀ i, G (f i)` along an injective map {lean}`f`,
+equal to {lean}`k` on the range of {lean}`f` ({forward}`Function.Injective.piExtend_apply`) and to a
+fallback {lean}`g₀` off it ({forward}`Function.Injective.piExtend_apply_of_notMem`). This is a
+dependent version of Mathlib's {name}`Function.extend`. -/
 noncomputable def Injective.piExtend {σ τ : Type*} {G : τ → Sort*} {f : σ → τ} (hf : Injective f)
     (k : ∀ i, G (f i)) (g₀ : ∀ j, G j) : ∀ j, G j := by
   classical
@@ -234,10 +244,10 @@ theorem Injective.piExtend_apply_of_notMem {σ τ : Type*} {G : τ → Sort*} {f
     hf.piExtend k g₀ j = g₀ j := by
   simp only [piExtend, hj, ↓reduceDIte]
 
-/-- Restriction `g ↦ fun i ↦ g (f i)` of dependent functions along an injective map `f` is
-surjective: extend by a fallback `g₀` off the range of `f`. This is the dependent version of
-Mathlib's `Function.Injective.surjective_comp_right'`; Mathlib's `Subtype.surjective_restrict` is
-the case of `Subtype.val`. -/
+/-- Restriction $`g \mapsto (i \mapsto g(f(i)))` of dependent functions along an injective map
+{lean}`f` is surjective: extend by a fallback {lean}`g₀` off the range of {lean}`f`. This is the
+dependent version of Mathlib's {name}`Function.Injective.surjective_comp_right'`; Mathlib's
+{name}`Subtype.surjective_restrict` is the case of {name}`Subtype.val`. -/
 theorem Injective.surjective_pi_comp_right {σ τ : Type*} {G : τ → Sort*} {f : σ → τ}
     (hf : Injective f) (g₀ : ∀ j, G j) : Surjective fun (g : ∀ j, G j) i ↦ g (f i) := fun k ↦
   ⟨hf.piExtend k g₀, funext (hf.piExtend_apply k g₀)⟩

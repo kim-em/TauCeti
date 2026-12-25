@@ -11,54 +11,62 @@ public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import Mathlib.LinearAlgebra.Pi
 import TauCeti.LinearAlgebra.Submodule.Prod.Index
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums over the submodules of finite index
 
-For a module `N` over a ring `R`, the *submodule zeta function* is
-`ζ_N(s) = ∑_M [N : M]^(-s)`, the sum over the submodules `M` of finite index in `N`, with values
-in `[0, ∞]` (`Module.submoduleZeta`). For `N = R` it is the sum over the left ideals of finite
-index.
+For a module $`N` over a ring $`R`, the _submodule zeta function_ is
+$`\zeta_N(s) = \sum_M [N : M]^{-s}`, the sum over the submodules $`M` of finite index in $`N`, with
+values in $`[0, \infty]` ({forward}`Module.submoduleZeta`). For $`N = R` it is the sum over the left
+ideals of finite index.
 
-Suppose that every left ideal of finite index in `R` is principal. A submodule `M` of finite index
-of `R × N` is then determined by the ideal `R ∙ g` of its first coordinates, by its intersection
-`M'` with `N`, and by the class modulo `M'` of some `n` with `(g, n) ∈ M`. Since
-`[R × N : M] = [R : R ∙ g] [N : M']` and there are `[N : M']` classes, this gives
-`ζ_{R × N}(s + 1) ≤ ζ_R(s + 1) ζ_N(s)` (`Module.submoduleZeta_prod_le`), and by induction on the
-rank `ζ_{R^r}(r + μ) ≤ ζ_R(μ)^r` (`Module.submoduleZeta_pi_le`). Both bounds are proved here
-only under the principality hypothesis. When `R` is a ring of integers or one of its completions,
-Hey's formula computes the left side exactly; that formula is not proved here.
+Suppose that every left ideal of finite index in $`R` is principal. A submodule $`M` of finite index
+of $`R \times N` is then determined by the ideal $`R \cdot g` of its first coordinates, by its
+intersection $`M'` with $`N`, and by the class modulo $`M'` of some $`n` with $`(g, n) \in M`. Since
+$`[R \times N : M] = [R : R \cdot g] [N : M']` and there are $`[N : M']` classes, this gives
+$`\zeta_{R \times N}(s + 1) \le \zeta_R(s + 1) \zeta_N(s)`
+({forward}`Module.submoduleZeta_prod_le`), and by induction on the rank
+$`\zeta_{R^r}(r + \mu) \le \zeta_R(\mu)^r` ({forward}`Module.submoduleZeta_pi_le`). Both bounds are
+proved here only under the principality hypothesis. When $`R` is a ring of integers or one of its
+completions, Hey's formula computes the left side exactly; that formula is not proved here.
 
-The same induction, over a commutative ring, shows that a submodule `M` of finite index in `R^r`
-is the image of a lower triangular matrix `A` whose diagonal entries generate ideals of finite
-index, and that `[R^r : M] = ∏ᵢ [R : (A i i)]`
-(`Submodule.exists_isLowerTriangular_range_mulVecLin_eq`).
+The same induction, over a commutative ring, shows that a submodule $`M` of finite index in $`R^r`
+is the image of a lower triangular matrix $`A` whose diagonal entries generate ideals of finite
+index, and that $`[R^r : M] = \prod_i [R : (A(i, i))]`
+({forward}`Submodule.exists_isLowerTriangular_range_mulVecLin_eq`).
 
 ## Main declarations
 
-* `Module.submoduleZeta`: the sum of `[N : M]^(-s)` over the submodules of finite index.
-* `Module.countable_of_submoduleZeta_ne_top`: if `ζ_N(s)` is finite, then `N` has only countably
-  many submodules of finite index.
-* `Module.submoduleZeta_le_of_surjective`: a quotient has the smaller zeta function.
-* `Module.submoduleZeta_prod_le`: `ζ_{R × N}(s + 1) ≤ ζ_R(s + 1) ζ_N(s)`.
-* `Module.submoduleZeta_pi_le`: `ζ_{R^r}(r + μ) ≤ ζ_R(μ)^r`.
-* `Submodule.exists_isLowerTriangular_range_mulVecLin_eq`: a submodule of finite index in `R^r` has
-  a lower triangular basis matrix, and its index is the product of the indices of the diagonal
-  entries.
+* {forward}`Module.submoduleZeta`: the sum of $`[N : M]^{-s}` over the submodules of finite index.
+* {forward}`Module.countable_of_submoduleZeta_ne_top`: if $`\zeta_N(s)` is finite, then $`N` has
+  only countably many submodules of finite index.
+* {forward}`Module.submoduleZeta_le_of_surjective`: a quotient has the smaller zeta function.
+* {forward}`Module.submoduleZeta_prod_le`:
+  $`\zeta_{R \times N}(s + 1) \le \zeta_R(s + 1) \zeta_N(s)`.
+* {forward}`Module.submoduleZeta_pi_le`: $`\zeta_{R^r}(r + \mu) \le \zeta_R(\mu)^r`.
+* {forward}`Submodule.exists_isLowerTriangular_range_mulVecLin_eq`: a submodule of finite index in
+  $`R^r` has a lower triangular basis matrix, and its index is the product of the indices of the
+  diagonal entries.
 
 ## References
 
-* E. Hey, *Analytische Zahlentheorie in Systemen hyperkomplexer Zahlen*, Dissertation,
+* E. Hey, _Analytische Zahlentheorie in Systemen hyperkomplexer Zahlen_, Dissertation,
   Göttingen, 1929 (the zeta function of a lattice).
-* L. Solomon, *Zeta functions and integral representation theory*, Advances in Math. 26 (1977),
+* L. Solomon, _Zeta functions and integral representation theory_, Advances in Math. 26 (1977),
   306–326.
 
 ## Attribution
 
-`Module.submoduleZeta`, `Module.submoduleZeta_le_of_surjective`, `Module.submoduleZeta_prod_le`
-and `Module.submoduleZeta_pi_le` are adapted from `submoduleZeta`,
-`submoduleZeta_le_of_surjective`, `submoduleZeta_prod_le` and `submoduleZeta_pi_le` in the file
-`src/New/Spanning/RemainingTerms/Discriminants.lean` of grh-lean
+{forward}`Module.submoduleZeta`, {forward}`Module.submoduleZeta_le_of_surjective`,
+{forward}`Module.submoduleZeta_prod_le` and {forward}`Module.submoduleZeta_pi_le` are adapted from
+{forward (full := Module.submoduleZeta)}`submoduleZeta`,
+{forward (full := Module.submoduleZeta_le_of_surjective)}`submoduleZeta_le_of_surjective`,
+{forward (full := Module.submoduleZeta_prod_le)}`submoduleZeta_prod_le` and
+{forward (full := Module.submoduleZeta_pi_le)}`submoduleZeta_pi_le` in the file
+src/New/Spanning/RemainingTerms/Discriminants.lean of grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). The triangular
 basis is new here; grh-lean obtains a basis of a submodule of finite index from a Hermite normal
 form over the integral finite adeles.
@@ -72,10 +80,10 @@ namespace Submodule
 
 variable {R N : Type*} [Ring R] [AddCommGroup N] [Module R N]
 
-/-- Let `M` be a submodule of finite index of `R × N` and suppose that its ideal of first
-coordinates is principal. Then there are `g : R` and `n : N` with `(g, n) ∈ M`, the ideal of
-first coordinates is `R ∙ g`, `M` is spanned by `(g, n)` and its intersection `M'` with `N`, and
-`[R × N : M] = [R : R ∙ g] [N : M']`. -/
+/-- Let {lean}`M` be a submodule of finite index of $`R \times N` and suppose that its ideal of
+first coordinates is principal. Then there are $`g : R` and $`n : N` with $`(g, n) \in M`, the ideal
+of first coordinates is $`R \cdot g`, {lean}`M` is spanned by $`(g, n)` and its intersection $`M'`
+with {lean}`N`, and $`[R \times N : M] = [R : R \cdot g] [N : M']`. -/
 private theorem exists_prod_decomposition {M : Submodule R (R × N)}
     (h : (M.map (LinearMap.fst R R N)).IsPrincipal) :
     ∃ (g : R) (n : N), (g, n) ∈ M ∧ M.map (LinearMap.fst R R N) = R ∙ g ∧
@@ -93,9 +101,10 @@ namespace Module
 
 variable (R N : Type*) [Ring R] [AddCommGroup N] [Module R N]
 
-/-- The **submodule zeta function** `ζ_N(s) = ∑_M [N : M]^(-s)` of an `R`-module `N`: the sum over
-the submodules `M` of finite index in `N` (those with `M.cardQuot ≠ 0`), with values in
-`[0, ∞]`. For `N = R` it is the sum over the left ideals of finite index of `R`. -/
+/-- The *submodule zeta function* $`\zeta_N(s) = \sum_M [N : M]^{-s}` of an {lean}`R`-module
+{lean}`N`: the sum over the submodules $`M` of finite index in {lean}`N` (those with
+{name}`Submodule.cardQuot` of $`M` nonzero), with values in $`[0, \infty]`. For $`N = R` it is the
+sum over the left ideals of finite index of {lean}`R`. -/
 noncomputable def submoduleZeta (s : ℕ) : ℝ≥0∞ :=
   ∑' M : {M : Submodule R N // M.cardQuot ≠ 0}, (M.val.cardQuot : ℝ≥0∞)⁻¹ ^ s
 
@@ -111,14 +120,15 @@ theorem submoduleZeta_antitone : Antitone (submoduleZeta R N) := fun _ _ hst ↦
 
 variable {R N} {N' : Type*} [AddCommGroup N'] [Module R N']
 
-/-- If the zeta function of `N` is finite at some exponent, then `N` has only countably many
-submodules of finite index, since each of them contributes a positive term to the sum. -/
+/-- If the zeta function of {lean}`N` is finite at some exponent, then {lean}`N` has only countably
+many submodules of finite index, since each of them contributes a positive term to the sum. -/
 theorem countable_of_submoduleZeta_ne_top {s : ℕ} (h : submoduleZeta R N s ≠ ∞) :
     Countable {M : Submodule R N // M.cardQuot ≠ 0} :=
   Set.countable_univ_iff.1 <| (Summable.countable_support_ennreal h).mono fun _ _ ↦
     pow_ne_zero _ (ENNReal.inv_ne_zero.2 (ENNReal.natCast_ne_top _))
 
-/-- If `N` maps onto `N'`, then the zeta function of `N'` is at most that of `N`. -/
+/-- If {lean}`N` maps onto {lean}`N'`, then the zeta function of {lean}`N'` is at most that of
+{lean}`N`. -/
 theorem submoduleZeta_le_of_surjective {f : N →ₗ[R] N'} (hf : Function.Surjective f) (s : ℕ) :
     submoduleZeta R N' s ≤ submoduleZeta R N s := by
   -- Pulling back is an injection of the submodules of finite index that keeps the index.
@@ -139,16 +149,16 @@ theorem submoduleZeta_congr (e : N ≃ₗ[R] N') (s : ℕ) :
   le_antisymm (submoduleZeta_le_of_surjective e.symm.surjective s)
     (submoduleZeta_le_of_surjective e.surjective s)
 
-/-- Summing `[N : M]^(-(s + 1))` over the `[N : M]` classes modulo a submodule `M` of finite
-index gives `[N : M]^(-s)`. -/
+/-- Summing $`[N : M]^{-(s + 1)}` over the $`[N : M]` classes modulo a submodule {lean}`M` of finite
+index gives $`[N : M]^{-s}`. -/
 private theorem tsum_quotient_cardQuot_inv_pow {M : Submodule R N} (hM : M.cardQuot ≠ 0) (s : ℕ) :
     ∑' _ : N ⧸ M, (M.cardQuot : ℝ≥0∞)⁻¹ ^ (s + 1) = (M.cardQuot : ℝ≥0∞)⁻¹ ^ s := by
   rw [ENNReal.tsum_const, Submodule.enatCard_quotient_eq_cardQuot hM, ENat.toENNReal_coe,
     pow_succ', ← mul_assoc,
     ENNReal.mul_inv_cancel (Nat.cast_ne_zero.2 hM) (ENNReal.natCast_ne_top _), one_mul]
 
-/-- **The zeta function of `R × N`.** If every left ideal of finite index of `R` is principal,
-then `ζ_{R × N}(s + 1) ≤ ζ_R(s + 1) ζ_N(s)`. -/
+/-- *The zeta function of $`R \times N`.* If every left ideal of finite index of {lean}`R` is
+principal, then $`\zeta_{R \times N}(s + 1) \le \zeta_R(s + 1) \zeta_N(s)`. -/
 theorem submoduleZeta_prod_le
     (h_principal : ∀ I : Submodule R R, I.cardQuot ≠ 0 → I.IsPrincipal) (s : ℕ) :
     submoduleZeta R (R × N) (s + 1) ≤ submoduleZeta R R (s + 1) * submoduleZeta R N s := by
@@ -190,10 +200,10 @@ theorem submoduleZeta_prod_le
       simp only [Data, weight, tsum_sigma', ENNReal.tsum_mul_left, ENNReal.tsum_mul_right,
         submoduleZeta_def, h_classes]
 
-/-- **Sums over the submodules of finite index of `R^r`.** If every left ideal of finite index
-of `R` is principal, then `∑_M [R^r : M]^(-(r + μ)) ≤ (∑_I [R : I]^(-μ))^r`, the sums running
-over the submodules `M` of finite index of `R^r` and over the left ideals `I` of finite index of
-`R`. -/
+/-- *Sums over the submodules of finite index of $`R^r`.* If every left ideal of finite index of
+{lean}`R` is principal, then $`\sum_M [R^r : M]^{-(r + \mu)} \le (\sum_I [R : I]^{-\mu})^r`, the
+sums running over the submodules $`M` of finite index of $`R^r` and over the left ideals $`I` of
+finite index of {lean}`R`. -/
 theorem submoduleZeta_pi_le
     (h_principal : ∀ I : Submodule R R, I.cardQuot ≠ 0 → I.IsPrincipal) (r μ : ℕ) :
     submoduleZeta R (Fin r → R) (r + μ) ≤ submoduleZeta R R μ ^ r := by
@@ -220,8 +230,8 @@ namespace Submodule
 
 variable {R : Type*} [CommRing R] {r : ℕ}
 
-/-- The matrix with first column `e (g, n)` and further columns `e (0, A'.col j)`, where
-`e : R × R^r ≃ R^(r+1)` puts a first coordinate in front. -/
+/-- The matrix with first column $`e(g, n)` and further columns $`e(0, \operatorname{col}(A', j))`,
+where $`e : R \times R^r \simeq R^{r+1}` puts a first coordinate in front. -/
 private def consMatrix (g : R) (n : Fin r → R) (A' : Matrix (Fin r) (Fin r) R) :
     Matrix (Fin (r + 1)) (Fin (r + 1)) R :=
   Matrix.of fun i j ↦
@@ -248,8 +258,8 @@ private theorem isLowerTriangular_consMatrix (g : R) (n : Fin r → R)
     | zero => exact consMatrix_zero_succ g n A' j
     | succ i => exact (consMatrix_succ_succ g n A' i j).trans (hA' (Fin.succ_lt_succ_iff.1 hij))
 
-/-- The columns of `consMatrix g n A'` span the image under `R × R^r ≃ R^(r+1)` of the span of
-`(g, n)` and of the image of `A'` in the second factor. -/
+/-- The columns of {lean}`consMatrix g n A'` span the image under $`R \times R^r \simeq R^{r+1}` of
+the span of $`(g, n)` and of the image of {lean}`A'` in the second factor. -/
 private theorem range_mulVecLin_consMatrix (g : R) (n : Fin r → R)
     (A' : Matrix (Fin r) (Fin r) R) :
     LinearMap.range (consMatrix g n A').mulVecLin =
@@ -267,10 +277,10 @@ private theorem range_mulVecLin_consMatrix (g : R) (n : Fin r → R)
   simp only [LinearEquiv.coe_toLinearMap, LinearMap.coe_comp, Function.comp_def,
       LinearMap.inr_apply]
 
-/-- **A triangular basis of a submodule of finite index.** Let `R` be a commutative ring whose
-ideals of finite index are principal, and `M` a submodule of finite index of `R^r`. Then `M` is
-the image of a lower triangular `r × r` matrix `A`, and `[R^r : M]` is the product of the indices
-`[R : (A i i)]` of the ideals generated by its diagonal entries. -/
+/-- *A triangular basis of a submodule of finite index.* Let {lean}`R` be a commutative ring whose
+ideals of finite index are principal, and {lean}`M` a submodule of finite index of $`R^r`. Then
+{lean}`M` is the image of a lower triangular $`r \times r` matrix $`A`, and $`[R^r : M]` is the
+product of the indices $`[R : (A(i, i))]` of the ideals generated by its diagonal entries. -/
 theorem exists_isLowerTriangular_range_mulVecLin_eq
     (h_principal : ∀ I : Ideal R, I.cardQuot ≠ 0 → I.IsPrincipal) (M : Submodule R (Fin r → R))
     (hM : M.cardQuot ≠ 0) :

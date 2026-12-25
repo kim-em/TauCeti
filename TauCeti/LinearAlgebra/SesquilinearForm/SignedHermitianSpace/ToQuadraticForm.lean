@@ -10,29 +10,34 @@ public import TauCeti.LinearAlgebra.QuadraticForm.Radical
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Hyperbolic
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.SkewHermitian
 import TauCeti.RingTheory.Norm.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic form of a Hermitian space
 
-Let `E/F` be a field extension with an `F`-automorphism `σ`, and let `h` be a Hermitian form for
-`σ` on an `E`-vector space `V`. When `2 ≠ 0` in `F`, half the field trace of the diagonal values,
-`x ↦ ½ Tr_{E/F} (h x x)`, is a quadratic form on the underlying `F`-vector space
-(`TauCeti.SignedHermitianSpace.toQuadraticForm`). It is built from the trace form
-`TauCeti.SignedHermitianSpace.traceForm`, which is its polar form
-(`TauCeti.SignedHermitianSpace.polarBilin_toQuadraticForm`). Hermitian isometries are isometries of
-the quadratic forms (`TauCeti.SignedHermitianSpace.IsometryEquiv.toQuadraticForm`), and orthogonal
-sums go to orthogonal sums (`TauCeti.SignedHermitianSpace.toQuadraticForm_prod`). For a finite
+Let $`E/F` be a field extension with an $`F`-automorphism $`\sigma`, and let $`h` be a Hermitian
+form for $`\sigma` on an $`E`-vector space $`V`. When $`2 \ne 0` in $`F`, half the field trace of
+the diagonal values, $`x \mapsto \tfrac{1}{2} \operatorname{Tr}_{E/F}(h(x, x))`, is a quadratic form
+on the underlying $`F`-vector space ({forward}`TauCeti.SignedHermitianSpace.toQuadraticForm`). It is
+built from the trace form {name}`TauCeti.SignedHermitianSpace.traceForm`, which is its polar form
+({forward}`TauCeti.SignedHermitianSpace.polarBilin_toQuadraticForm`). Hermitian isometries are
+isometries of the quadratic forms
+({forward}`TauCeti.SignedHermitianSpace.IsometryEquiv.toQuadraticForm`), and orthogonal sums go to
+orthogonal sums ({forward}`TauCeti.SignedHermitianSpace.toQuadraticForm_prod`). For a finite
 separable extension the quadratic form is nondegenerate
-(`TauCeti.SignedHermitianSpace.nondegenerate_toQuadraticForm`), by the nondegeneracy of the trace
-form, `TauCeti.SignedHermitianSpace.nondegenerate_traceForm_trace`.
+({forward}`TauCeti.SignedHermitianSpace.nondegenerate_toQuadraticForm`), by the nondegeneracy of the
+trace form, {name}`TauCeti.SignedHermitianSpace.nondegenerate_traceForm_trace`.
 
-For a quadratic extension with its nontrivial conjugation `σ`, the quadratic form recovers the
-Hermitian diagonal values (`TauCeti.SignedHermitianSpace.algebraMap_toQuadraticForm`), so the two
-forms have the same isotropic vectors. For the identity automorphism this fails: then `h x x` need
-not be fixed by the nontrivial conjugation `τ` of `E/F`, so the image `½ (h x x + τ (h x x))` of
-`½ Tr (h x x)` in `E` need not equal `h x x`. Jacobson's theorem, that the quadratic form
-determines the Hermitian isometry class, is in
-`TauCeti/LinearAlgebra/SesquilinearForm/SignedHermitianSpace/Jacobson.lean`.
+For a quadratic extension with its nontrivial conjugation $`\sigma`, the quadratic form recovers the
+Hermitian diagonal values ({forward}`TauCeti.SignedHermitianSpace.algebraMap_toQuadraticForm`), so
+the two forms have the same isotropic vectors. For the identity automorphism this fails: then
+$`h(x, x)` need not be fixed by the nontrivial conjugation $`\tau` of $`E/F`, so the image
+$`\tfrac{1}{2} (h(x, x) + \tau(h(x, x)))` of $`\tfrac{1}{2} \operatorname{Tr}(h(x, x))` in $`E` need
+not equal $`h(x, x)`. Jacobson's theorem, that the quadratic form determines the Hermitian isometry
+class, is in
+{module -checked}`TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Jacobson`.
 -/
 
 public section
@@ -45,11 +50,12 @@ variable {F E V W : Type*} [Field F] [Field E] [Algebra F E] {σ : E ≃ₐ[F] E
   [AddCommGroup V] [Module E V] [Module F V] [IsScalarTower F E V]
   [AddCommGroup W] [Module E W] [Module F W] [IsScalarTower F E W]
 
-/-- The quadratic form `x ↦ ½ Tr_{E/F} (h x x)` of a Hermitian space on the underlying base-field
-space, half the quadratic map of the trace form `TauCeti.SignedHermitianSpace.traceForm`. Its
-values are given by `TauCeti.SignedHermitianSpace.toQuadraticForm_apply`. For a quadratic extension
-with nontrivial conjugation `σ`, `TauCeti.SignedHermitianSpace.algebraMap_toQuadraticForm` shows
-that its values map to the Hermitian diagonal values. -/
+/-- The quadratic form $`x \mapsto \tfrac{1}{2} \operatorname{Tr}_{E/F}(h(x, x))` of a Hermitian
+space on the underlying base-field space, half the quadratic map of the trace form
+{name}`TauCeti.SignedHermitianSpace.traceForm`. Its values are given by
+{forward}`TauCeti.SignedHermitianSpace.toQuadraticForm_apply`. For a quadratic extension with
+nontrivial conjugation {lean}`σ`, {forward}`TauCeti.SignedHermitianSpace.algebraMap_toQuadraticForm`
+shows that its values map to the Hermitian diagonal values. -/
 noncomputable def toQuadraticForm [NeZero (2 : F)]
     (H : SignedHermitianSpace E V (σ : E →+* E) 1) :
     QuadraticForm F V :=
@@ -58,7 +64,8 @@ noncomputable def toQuadraticForm [NeZero (2 : F)]
 
 variable (H : SignedHermitianSpace E V (σ : E →+* E) 1)
 
-/-- The trace form of a Hermitian space is symmetric, since the trace is invariant under `σ`. -/
+/-- The trace form of a Hermitian space is symmetric, since the trace is invariant under {lean}`σ`.
+-/
 theorem isSymm_traceForm_trace : (H.traceForm (Algebra.trace F E) σ.commutes).IsSymm :=
   ⟨fun x y ↦ by
     rw [H.traceForm_apply _ σ.commutes x y, H.traceForm_apply _ σ.commutes y x,
@@ -96,8 +103,8 @@ theorem associated_toQuadraticForm [Invertible (2 : F)] :
 
 /-- The quadratic form of a Hermitian space for a finite separable extension is nondegenerate when
 the base field has characteristic different from two: by
-`LinearMap.BilinForm.nondegenerate_toQuadraticMap_iff`, this is the nondegeneracy of the symmetric
-trace form, `TauCeti.SignedHermitianSpace.nondegenerate_traceForm_trace`. -/
+{name}`LinearMap.BilinForm.nondegenerate_toQuadraticMap_iff`, this is the nondegeneracy of the
+symmetric trace form, {name}`TauCeti.SignedHermitianSpace.nondegenerate_traceForm_trace`. -/
 theorem nondegenerate_toQuadraticForm [FiniteDimensional F E] [Algebra.IsSeparable F E]
     [NeZero (2 : F)] : (H.toQuadraticForm (F := F)).Nondegenerate := by
   let _ : Invertible (2 : F) := invertibleOfNonzero (NeZero.ne _)
@@ -139,9 +146,9 @@ theorem toQuadraticForm_prod (H' : SignedHermitianSpace E W (σ : E →+* E) 1) 
 
 variable (H) [Algebra.IsQuadraticExtension F E]
 
-/-- For a quadratic extension with nontrivial conjugation `σ`, the algebra-map image of the
-quadratic value is exactly the Hermitian diagonal value: the trace is `z ↦ z + σ z`, and `h x x`
-is fixed by `σ`. -/
+/-- For a quadratic extension with nontrivial conjugation {lean}`σ`, the algebra-map image of the
+quadratic value is exactly the Hermitian diagonal value: the trace is $`z \mapsto z + \sigma z`, and
+$`h(x, x)` is fixed by {lean}`σ`. -/
 @[simp]
 theorem algebraMap_toQuadraticForm (hσ : σ ≠ 1) (x : V) :
     algebraMap F E (H.toQuadraticForm x) = H.form x x := by
@@ -151,13 +158,13 @@ theorem algebraMap_toQuadraticForm (hσ : σ ≠ 1) (x : V) :
   rw [toQuadraticForm_apply, map_mul, Algebra.IsQuadraticExtension.algebraMap_trace_eq_add F E hσ,
     hfixed, ← two_mul, map_inv₀, map_ofNat, inv_mul_cancel_left₀ htwo]
 
-/-- For a quadratic extension with nontrivial conjugation `σ`, Hermitian and quadratic isotropy
-have the same witnesses: nonzero vectors on which the form vanishes. -/
+/-- For a quadratic extension with nontrivial conjugation {lean}`σ`, Hermitian and quadratic
+isotropy have the same witnesses: nonzero vectors on which the form vanishes. -/
 theorem isIsotropic_iff_toQuadraticForm_eq_zero_and_ne_zero (hσ : σ ≠ 1) {x : V} :
     H.IsIsotropic x ↔ H.toQuadraticForm x = 0 ∧ x ≠ 0 := by
   rw [isIsotropic_iff, ← H.algebraMap_toQuadraticForm hσ x, map_eq_zero]
 
-/-- For a quadratic extension with nontrivial conjugation `σ`, a Hermitian space is isotropic
+/-- For a quadratic extension with nontrivial conjugation {lean}`σ`, a Hermitian space is isotropic
 exactly when its quadratic form is isotropic. -/
 theorem exists_isIsotropic_iff_not_toQuadraticForm_anisotropic (hσ : σ ≠ 1) :
     (∃ x, H.IsIsotropic x) ↔ ¬(H.toQuadraticForm (F := F)).Anisotropic := by

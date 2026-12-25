@@ -8,6 +8,8 @@ module
 public import TauCeti.Logic.Propositional.Formula
 public import TauCeti.Logic.Propositional.Clause
 
+set_option doc.verso true
+
 /-!
 # Distributive translation of propositional formulas to clauses
 
@@ -27,7 +29,7 @@ variable {V : Type*} [DecidableEq V]
 
 namespace PropForm
 
-/-- Translate a formula at polarity `b` to clauses over its original variables. -/
+/-- Translate a formula at polarity $`b` to clauses over its original variables. -/
 def toCNF : Bool → PropForm V → CNF V
   | b, var v => {{(v, b)}}
   | true, tru => ∅
@@ -94,7 +96,8 @@ theorem toCNF_or_false (φ ψ : PropForm V) :
     (or φ ψ).toCNF false = φ.toCNF false ∪ ψ.toCNF false := by
   simp only [toCNF]
 
-/-- The clauses at polarity `b` describe exactly assignments where the formula has value `b`. -/
+/-- The clauses at polarity {lean}`b` describe exactly assignments where the formula has value
+{lean}`b`. -/
 @[simp]
 theorem models_toCNF (τ : V → Bool) (b : Bool) (φ : PropForm V) :
     Models τ (φ.toCNF b) ↔ φ.eval τ = b := by

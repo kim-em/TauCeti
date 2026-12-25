@@ -8,58 +8,64 @@ module
 public import TauCeti.Analysis.Matrix.EckartYoung
 public import TauCeti.LinearAlgebra.Tensor.TensorTrain.Basic
 import TauCeti.LinearAlgebra.Matrix.StarProjection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # TT-SVD truncation of tensors
 
-For frames `U k` with `r k` columns, indexed by the row modes of the inner cuts `0 < k < d` of a
-tensor `T : (∀ i, Fin (n i)) → 𝕜` of order `d`, the TT-SVD truncation `TauCeti.ttTruncate U T`
-applies the projections `U k * (U k)ᴴ` on the row side of the cuts `k = d - 1, …, 1`, in this
-order, the cut `d - 1` first.
+For frames $`U_k` with $`r_k` columns, indexed by the row modes of the inner cuts $`0 < k < d` of a
+tensor $`T \colon \prod_i \operatorname{Fin}(n_i) \to \Bbbk` of order $`d`, the TT-SVD truncation
+{forward}`TauCeti.ttTruncate` applied to $`U` and $`T` applies the projections
+$`U_k U_k^{\mathsf{H}}` on the row side of the cuts $`k = d - 1, \ldots, 1`, in this order, the cut
+$`d - 1` first.
 
 Over a field with a star operation and whatever the frames, the truncation is a tensor train with
-bond dimensions `r` when `d ≥ 1` and the end ranks are trivial
-(`TauCeti.hasTensorTrain_ttTruncate`): the projection at the cut `k` bounds the rank of the
-unfolding at the cut `k` by `r k`, and the projections applied after it act on row modes of the
-cut `k` only, by left multiplication (`TauCeti.exists_cutUnfold_cutApply_eq_mul`), which does not
-raise that rank.
+bond dimensions $`r` when $`d \ge 1` and the end ranks are trivial
+({forward}`TauCeti.hasTensorTrain_ttTruncate`): the projection at the cut $`k` bounds the rank of
+the unfolding at the cut $`k` by $`r_k`, and the projections applied after it act on row modes of
+the cut $`k` only, by left multiplication ({name}`TauCeti.exists_cutUnfold_cutApply_eq_mul`), which
+does not raise that rank.
 
-Over `ℝ` or `ℂ`, a star projection `P` at the cut `k` satisfies
-`‖T - P W‖² ≤ ‖T - P T‖² + ‖T - W‖²` (`TauCeti.sqDist_cutApply_le`), so when every `U k * (U k)ᴴ`
-is a star projection, for instance for frames with orthonormal columns, the squared error of the
-truncation is at most the sum over the inner cuts of the errors of the single projections
-(`TauCeti.sqDist_ttTruncate_le_sum`). When the columns of `U k` are orthonormal leading left
-singular vectors of the unfolding `T_[k]` at the cut `k`, each of these errors is the squared
-tail of the singular values of `T_[k]` (`TauCeti.sqDist_cutApply_mul_conjTranspose_eq_tailSq`),
-which gives the error bound of the TT-SVD, `TauCeti.sqDist_ttTruncate_le`. By the
-Eckart–Young–Mirsky theorem each tail is at most the squared distance from `T` to any tensor
-train with bond dimensions `r`, so for `d ≥ 1` the TT-SVD is quasi-optimal with the factor
-`d - 1` (`TauCeti.ttTruncate_quasi_optimal`).
+Over $`\mathbb{R}` or $`\mathbb{C}`, a star projection $`P` at the cut $`k` satisfies
+$`\|T - P W\|^2 \le \|T - P T\|^2 + \|T - W\|^2` ({forward}`TauCeti.sqDist_cutApply_le`), so when
+every $`U_k U_k^{\mathsf{H}}` is a star projection, for instance for frames with orthonormal
+columns, the squared error of the truncation is at most the sum over the inner cuts of the errors
+of the single projections ({forward}`TauCeti.sqDist_ttTruncate_le_sum`). When the columns of $`U_k`
+are orthonormal leading left singular vectors of the unfolding $`T_k` at the cut $`k`, each of these
+errors is the squared tail of the singular values of $`T_k`
+({forward}`TauCeti.sqDist_cutApply_mul_conjTranspose_eq_tailSq`), which gives the error bound of the
+TT-SVD, {forward}`TauCeti.sqDist_ttTruncate_le`. By the Eckart–Young–Mirsky theorem each tail is at
+most the squared distance from $`T` to any tensor train with bond dimensions $`r`, so for $`d \ge 1`
+the TT-SVD is quasi-optimal with the factor $`d - 1` ({forward}`TauCeti.ttTruncate_quasi_optimal`).
 
 ## Main definitions
 
-* `TauCeti.ttTruncate U T`: the projections `U k * (U k)ᴴ` applied at the inner cuts
-  `k = d - 1, …, 1`; `TauCeti.ttTruncate_of_le_one`: with at most one mode it is `T`.
+* {forward}`TauCeti.ttTruncate` applied to $`U` and $`T`: the projections $`U_k U_k^{\mathsf{H}}`
+  applied at the inner cuts $`k = d - 1, \ldots, 1`; {forward}`TauCeti.ttTruncate_of_le_one`: with
+  at most one mode it is $`T`.
 
 ## Main results
 
-* `TauCeti.hasTensorTrain_ttTruncate`: the truncation is a tensor train with bond dimensions `r`.
-* `TauCeti.sqDist_cutApply_le`: `‖T - P W‖² ≤ ‖T - P T‖² + ‖T - W‖²` for a star projection `P`
-  at a cut.
-* `TauCeti.sqDist_ttTruncate_le_sum`: the squared error of the truncation is at most the sum of
-  the squared errors of the single projections.
-* `TauCeti.sqDist_cutApply_mul_conjTranspose_eq_tailSq`: the error of the projection onto
+* {forward}`TauCeti.hasTensorTrain_ttTruncate`: the truncation is a tensor train with bond
+  dimensions $`r`.
+* {forward}`TauCeti.sqDist_cutApply_le`: $`\|T - P W\|^2 \le \|T - P T\|^2 + \|T - W\|^2` for a star
+  projection $`P` at a cut.
+* {forward}`TauCeti.sqDist_ttTruncate_le_sum`: the squared error of the truncation is at most the
+  sum of the squared errors of the single projections.
+* {forward}`TauCeti.sqDist_cutApply_mul_conjTranspose_eq_tailSq`: the error of the projection onto
   leading left singular vectors of the unfolding at a cut is the squared tail of its singular
   values.
-* `TauCeti.sqDist_ttTruncate_le`: the TT-SVD error bound
-  `‖T - ttTruncate U T‖² ≤ ∑_{0 < k < d} ∑_{i ≥ r k} σᵢ(T_[k])²`.
-* `TauCeti.tailSq_cutUnfold_le_sqDist`: Eckart–Young at a cut.
-* `TauCeti.ttTruncate_quasi_optimal`: for `d ≥ 1`, the squared error of the TT-SVD is at most
-  `d - 1` times the squared distance from `T` to any tensor train with bond dimensions `r`.
+* {forward}`TauCeti.sqDist_ttTruncate_le`: the TT-SVD error bound
+  $`\|T - \operatorname{ttTruncate}(U, T)\|^2 \le \sum_{0 < k < d} \sum_{i \ge r_k} \sigma_i(T_k)^2`.
+* {forward}`TauCeti.tailSq_cutUnfold_le_sqDist`: Eckart–Young at a cut.
+* {forward}`TauCeti.ttTruncate_quasi_optimal`: for $`d \ge 1`, the squared error of the TT-SVD is at
+  most $`d - 1` times the squared distance from $`T` to any tensor train with bond dimensions $`r`.
 
 ## References
 
-* W. Hackbusch, *Tensor Spaces and Numerical Tensor Calculus*, Springer Series in Computational
+* W. Hackbusch, _Tensor Spaces and Numerical Tensor Calculus_, Springer Series in Computational
   Mathematics 42, Springer, 2012: Theorem 11.58, (11.60) and (11.61), p. 357, and §12.2.7,
   p. 379.
 -/
@@ -73,16 +79,16 @@ namespace TauCeti
 
 variable {𝕜 : Type*} {d : ℕ} {n : Fin d → ℕ}
 
-/-- The TT-SVD truncation: the projections `U k * (U k)ᴴ` on the row side of the inner cuts
-`0 < k < d`, applied in the order `k = d - 1, …, 1`, the cut `d - 1` first. For `d ≤ 1` there is
-no inner cut and the truncation is `T`. -/
+/-- The TT-SVD truncation: the projections $`U_k U_k^{\mathsf{H}}` on the row side of the inner cuts
+$`0 < k < d`, applied in the order $`k = d - 1, \ldots, 1`, the cut $`d - 1` first. For $`d \le 1`
+there is no inner cut and the truncation is {lean}`T`. -/
 def ttTruncate [NonUnitalNonAssocSemiring 𝕜] [Star 𝕜] {r : Fin (d + 1) → ℕ}
     (U : ∀ k : Fin (d + 1), Matrix (∀ j : {j : Fin d // j.val < k.val}, Fin (n j.val))
       (Fin (r k)) 𝕜) (T : (∀ i, Fin (n i)) → 𝕜) : (∀ i, Fin (n i)) → 𝕜 :=
   ((List.finRange (d + 1)).filter fun k ↦ 0 < k.val ∧ k.val < d).foldr
     (fun k S ↦ cutApply S k.val (U k * (U k)ᴴ)) T
 
-/-- Unfolding `ttTruncate`. -/
+/-- Unfolding {name}`ttTruncate`. -/
 theorem ttTruncate_def [NonUnitalNonAssocSemiring 𝕜] [Star 𝕜] {r : Fin (d + 1) → ℕ}
     (U : ∀ k : Fin (d + 1), Matrix (∀ j : {j : Fin d // j.val < k.val}, Fin (n j.val))
       (Fin (r k)) 𝕜) (T : (∀ i, Fin (n i)) → 𝕜) :
@@ -90,7 +96,8 @@ theorem ttTruncate_def [NonUnitalNonAssocSemiring 𝕜] [Star 𝕜] {r : Fin (d 
       (fun k S ↦ cutApply S k.val (U k * (U k)ᴴ)) T :=
   (rfl)
 
-/-- With at most one mode there is no inner cut, and the TT-SVD truncation of `T` is `T`. -/
+/-- With at most one mode there is no inner cut, and the TT-SVD truncation of {lean}`T` is
+{lean}`T`. -/
 theorem ttTruncate_of_le_one [NonUnitalNonAssocSemiring 𝕜] [Star 𝕜] {r : Fin (d + 1) → ℕ}
     (h : d ≤ 1)
     (U : ∀ k : Fin (d + 1), Matrix (∀ j : {j : Fin d // j.val < k.val}, Fin (n j.val))
@@ -98,8 +105,9 @@ theorem ttTruncate_of_le_one [NonUnitalNonAssocSemiring 𝕜] [Star 𝕜] {r : F
   rw [ttTruncate_def, List.filter_eq_nil_iff.2 fun k _ ↦ by simp only [decide_eq_true_eq]; omega,
     List.foldr_nil]
 
-/-- **The TT-SVD truncation is a tensor train.** For any frames `U k` with `r k` columns, at least
-one mode and trivial end ranks, `ttTruncate U T` has a tensor train with bond dimensions `r`. -/
+/-- *The TT-SVD truncation is a tensor train.* For any frames $`U_k` with $`r_k` columns, at least
+one mode and trivial end ranks, {lean}`ttTruncate U T` has a tensor train with bond dimensions
+{lean}`r`. -/
 theorem hasTensorTrain_ttTruncate [Field 𝕜] [Star 𝕜] {r : Fin (d + 1) → ℕ} (h : 0 < d)
     (h₀ : r 0 = 1) (hd : r (Fin.last d) = 1)
     (U : ∀ k : Fin (d + 1), Matrix (∀ j : {j : Fin d // j.val < k.val}, Fin (n j.val))
@@ -140,9 +148,9 @@ private theorem sum_map_filter_finRange (g : Fin (d + 1) → ℝ) :
 
 variable [RCLike 𝕜]
 
-/-- A star projection `P` acting on the row side of the cut `k`: the squared distance from `T` to
-`P W` is at most the squared distance from `T` to `P T` plus the squared distance from `T` to
-`W`. -/
+/-- A star projection {lean}`P` acting on the row side of the cut {lean}`k`: the squared distance
+from {lean}`T` to $`P W` is at most the squared distance from {lean}`T` to $`P T` plus the squared
+distance from {lean}`T` to {lean}`W`. -/
 theorem sqDist_cutApply_le (k : ℕ)
     {P : Matrix (∀ j : {j : Fin d // j.val < k}, Fin (n j.val))
       (∀ j : {j : Fin d // j.val < k}, Fin (n j.val)) 𝕜}
@@ -151,10 +159,10 @@ theorem sqDist_cutApply_le (k : ℕ)
   simp only [sqDist_eq_frobenius_norm_cutUnfold_sub_sq _ _ k, cutUnfold_cutApply]
   exact hP.frobenius_norm_sub_mul_sq_le _ _
 
-/-- **The error of successive projections at the cuts.** If `U k * (U k)ᴴ` is a star projection
-at every inner cut, for instance for frames `U k` with orthonormal columns, the squared distance
-from `T` to its TT-SVD truncation is at most the sum over the inner cuts `k` of the squared
-distances from `T` to its projection at the cut `k` alone. -/
+/-- *The error of successive projections at the cuts.* If $`U_k U_k^{\mathsf{H}}` is a star
+projection at every inner cut, for instance for frames $`U_k` with orthonormal columns, the squared
+distance from {lean}`T` to its TT-SVD truncation is at most the sum over the inner cuts $`k` of the
+squared distances from {lean}`T` to its projection at the cut $`k` alone. -/
 theorem sqDist_ttTruncate_le_sum {r : Fin (d + 1) → ℕ}
     (U : ∀ k : Fin (d + 1), Matrix (∀ j : {j : Fin d // j.val < k.val}, Fin (n j.val))
       (Fin (r k)) 𝕜) (T : (∀ i, Fin (n i)) → 𝕜)
@@ -176,9 +184,10 @@ theorem sqDist_ttTruncate_le_sum {r : Fin (d + 1) → ℕ}
   exact (key _ fun k hk ↦ by simpa using (List.mem_filter.1 hk).2).trans_eq
     (sum_map_filter_finRange _)
 
-/-- If the columns of `U` are orthonormal and are eigenvectors of `T_[k] T_[k]ᴴ` for the first
-`r` squared singular values of the unfolding `T_[k]` at the cut `k`, then the squared distance
-from `T` to its projection `U * Uᴴ` at the cut `k` is the squared tail `∑_{i ≥ r} σᵢ(T_[k])²`. -/
+/-- If the columns of {lean}`U` are orthonormal and are eigenvectors of $`T_k T_k^{\mathsf{H}}` for
+the first {lean}`r` squared singular values of the unfolding $`T_k` at the cut {lean}`k`, then the
+squared distance from {lean}`T` to its projection {lean}`U * Uᴴ` at the cut {lean}`k` is the squared
+tail $`\sum_{i \ge r} \sigma_i(T_k)^2`. -/
 theorem sqDist_cutApply_mul_conjTranspose_eq_tailSq (T : (∀ i, Fin (n i)) → 𝕜) (k : ℕ) {r : ℕ}
     (U : Matrix (∀ j : {j : Fin d // j.val < k}, Fin (n j.val)) (Fin r) 𝕜) (hU : Uᴴ * U = 1)
     (hcut : cutUnfold T k * (cutUnfold T k)ᴴ * U =
@@ -188,10 +197,11 @@ theorem sqDist_cutApply_mul_conjTranspose_eq_tailSq (T : (∀ i, Fin (n i)) → 
   rw [sqDist_eq_frobenius_norm_cutUnfold_sub_sq _ _ k, cutUnfold_cutApply]
   exact frobenius_norm_sub_mul_conjTranspose_mul_sq _ U hU hcut
 
-/-- **The TT-SVD error** (Hackbusch, Theorem 11.58, (11.61), with §12.2.7). If, for every inner
-cut `0 < k < d`, the columns of `U k` are orthonormal and are eigenvectors of `T_[k] T_[k]ᴴ` for
-the first `r k` squared singular values of the unfolding `T_[k]` at the cut `k`, then
-`‖T - ttTruncate U T‖² ≤ ∑_{0 < k < d} ∑_{i ≥ r k} σᵢ(T_[k])²`. -/
+/-- *The TT-SVD error* (Hackbusch, Theorem 11.58, (11.61), with §12.2.7). If, for every inner cut
+$`0 < k < d`, the columns of $`U_k` are orthonormal and are eigenvectors of $`T_k T_k^{\mathsf{H}}`
+for the first $`r_k` squared singular values of the unfolding $`T_k` at the cut $`k`, then
+$`\|T - \operatorname{ttTruncate}(U, T)\|^2 \le \sum_{0 < k < d} \sum_{i \ge r_k} \sigma_i(T_k)^2`.
+-/
 theorem sqDist_ttTruncate_le {r : Fin (d + 1) → ℕ}
     (U : ∀ k : Fin (d + 1), Matrix (∀ j : {j : Fin d // j.val < k.val}, Fin (n j.val))
       (Fin (r k)) 𝕜) (T : (∀ i, Fin (n i)) → 𝕜)
@@ -208,18 +218,19 @@ theorem sqDist_ttTruncate_le {r : Fin (d + 1) → ℕ}
     exact sqDist_cutApply_mul_conjTranspose_eq_tailSq T k.val (U k) (hU k hk₀ hkd)
       (hcut k hk₀ hkd)
 
-/-- **Eckart–Young at a cut.** For every tensor `w` whose unfolding at the cut `k` has rank at
-most `r`, the squared tail `∑_{i ≥ r} σᵢ(T_[k])²` of the singular values of the unfolding of `T`
-at the cut `k` is at most the squared distance from `T` to `w`. -/
+/-- *Eckart–Young at a cut.* For every tensor {lean}`w` whose unfolding at the cut {lean}`k` has
+rank at most {lean}`r`, the squared tail $`\sum_{i \ge r} \sigma_i(T_k)^2` of the singular values of
+the unfolding of {lean}`T` at the cut {lean}`k` is at most the squared distance from {lean}`T` to
+{lean}`w`. -/
 theorem tailSq_cutUnfold_le_sqDist (T w : (∀ i, Fin (n i)) → 𝕜) (k : ℕ) {r : ℕ}
     (hw : (cutUnfold w k).rank ≤ r) : tailSq (cutUnfold T k) r ≤ sqDist T w := by
   rw [sqDist_eq_frobenius_norm_cutUnfold_sub_sq T w k]
   exact (isLeast_rankApproximation_frobenius_sq _ _).2 ⟨_, hw, rfl⟩
 
-/-- **Quasi-optimality of the TT-SVD** (Hackbusch, §12.2.7). Under the hypotheses of
-`TauCeti.sqDist_ttTruncate_le` and for at least one mode, the squared error of the TT-SVD is at
-most `d - 1` times the squared distance from `T` to any tensor `w` with a tensor train with bond
-dimensions `r`. -/
+/-- *Quasi-optimality of the TT-SVD* (Hackbusch, §12.2.7). Under the hypotheses of
+{name}`TauCeti.sqDist_ttTruncate_le` and for at least one mode, the squared error of the TT-SVD is
+at most $`d - 1` times the squared distance from {lean}`T` to any tensor {lean}`w` with a tensor
+train with bond dimensions {lean}`r`. -/
 theorem ttTruncate_quasi_optimal {r : Fin (d + 1) → ℕ} (h : 0 < d)
     (U : ∀ k : Fin (d + 1), Matrix (∀ j : {j : Fin d // j.val < k.val}, Fin (n j.val))
       (Fin (r k)) 𝕜) (T : (∀ i, Fin (n i)) → 𝕜)

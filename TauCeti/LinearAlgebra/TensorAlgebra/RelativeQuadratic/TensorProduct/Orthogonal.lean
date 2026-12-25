@@ -9,23 +9,27 @@ public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.TensorProduc
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.TensorProduct.Generators
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.TensorProduct.RelationBlocks
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.Dual.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The right orthogonal of the product relations
 
-The ordered right-dual pairing exchanges the two mixed components. On the graph
-`(-q • x, x)` it evaluates the difference of the forward dual component and `q` times
-the reverse one. The pairing and the complementary crossing inclusion need no
-projectivity. Injectivity of the external pairing makes vanishing a test for equality,
-in particular when both generator modules are finite projective on the right.
-Thus `mem_orthogonal_productRelations_iff` separates the two pure restrictions and
-changes the crossing parameter from `q` to `-q`, without inverting it.
+The ordered right-dual pairing exchanges the two mixed components. On the graph $`(-q \cdot x, x)`
+it evaluates the difference of the forward dual component and $`q` times the reverse one. The
+pairing and the complementary crossing inclusion need no projectivity. Injectivity of the external
+pairing makes vanishing a test for equality, in particular when both generator modules are finite
+projective on the right. Thus
+{forward (full := TauCeti.RelativeQuadraticAlgebra.TensorProductPresentation.mem_orthogonal_productRelations_iff)}`mem_orthogonal_productRelations_iff`
+separates the two pure restrictions and changes the crossing parameter from $`q` to $`-q`, without
+inverting it.
 
 ## Source
 
-Adapted from the unpublished `DGAInfinity-11.1-remaining-milestones` formalisation
+Adapted from the unpublished DGAInfinity-11.1-remaining-milestones formalisation
 by The Tau Ceti contributors, stages 24, 26 and 27 (final Git tree
-`6d0dc7a24351c35a40022ed385c50c9c9c1e0fd0`).
+6d0dc7a24351c35a40022ed385c50c9c9c1e0fd0).
 -/
 
 public section
@@ -171,8 +175,8 @@ theorem mem_orthogonal_productRelations_iff_external (z : Ud) :
       LinearMap.zero_apply, add_zero]
 
 /-- When the external pairing is injective, the mixed condition is precisely the
-crossing with parameter `-q`. For finite projective right modules the injectivity
-hypothesis follows from `BimoduleRightDual.external_bijective`. -/
+crossing with parameter $`-q`. For finite projective right modules the injectivity
+hypothesis follows from {name}`BimoduleRightDual.external_bijective`. -/
 theorem mem_orthogonal_productRelations_iff
     (hinj : Function.Injective values) (z : Ud) :
     ds z ∈ orthogonal (productRelations R P q) ↔

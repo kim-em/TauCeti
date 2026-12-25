@@ -10,40 +10,47 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import TauCeti.LinearAlgebra.TotallyReal.Complex
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import TauCeti.Analysis.Complex.FixedLine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Loops of totally real subspaces
 
-Let `E` be a complex seminormed space. A *loop of maximal totally real subspaces* of `E`
-(`TauCeti.TotallyRealLoop`) is a family `Λ : [0, 1] → Submodule ℝ E` with `Λ 0 = Λ 1` of the form
-`Λ t = A t L₀`, where `L₀` is maximal totally real and `A` is a continuous path of complex-linear
-automorphisms of `E`. In finite-dimensional normed spaces, this is the usual notion of a
-continuous loop in the totally real Grassmannian `GL(n, ℂ) / GL(n, ℝ)`, since paths in that
-homogeneous space lift to `GL(n, ℂ)`. Such loops give boundary conditions for Cauchy--Riemann
-operators.
+Let $`E` be a complex seminormed space. A _loop of maximal totally real subspaces_ of $`E`
+({forward}`TauCeti.TotallyRealLoop`) is a family
+$`\Lambda : [0, 1] \to \operatorname{Submodule}_{\mathbb{R}}(E)` with $`\Lambda 0 = \Lambda 1` of
+the form $`\Lambda t = A t L_0`, where $`L_0` is maximal totally real and $`A` is a continuous path
+of complex-linear automorphisms of $`E`. In finite-dimensional normed spaces, this is the usual
+notion of a continuous loop in the totally real Grassmannian
+$`\operatorname{GL}(n, \mathbb{C}) / \operatorname{GL}(n, \mathbb{R})`, since paths in that
+homogeneous space lift to $`\operatorname{GL}(n, \mathbb{C})`. Such loops give boundary conditions
+for Cauchy--Riemann operators.
 
 ## Main declarations
 
-* `TauCeti.TotallyRealLoop`: loops of maximal totally real subspaces.
-* `TauCeti.TotallyRealLoop.isMaximalTotallyReal`: every subspace of such a loop is maximal
+* {forward}`TauCeti.TotallyRealLoop`: loops of maximal totally real subspaces.
+* {forward}`TauCeti.TotallyRealLoop.isMaximalTotallyReal`: every subspace of such a loop is maximal
   totally real.
-* `TauCeti.TotallyRealLoop.const`: the constant loop at a maximal totally real subspace.
-* `TauCeti.exists_frame_map`: composing a frame with a continuous family of automorphisms gives a
-  frame of the image.
-* `TauCeti.TotallyRealLoop.map`: the pointwise image `t ↦ B t (Λ t)` under a loop `B` of
-  complex-linear automorphisms.
-* `TauCeti.TotallyRealLoop.symm`: the loop `t ↦ Λ (1 - t)` traversed backwards.
-* `TauCeti.TotallyRealLoop.rotation`: the half-turn `t ↦ e^{iπt} L₀`, which closes up since
-  `-L₀ = L₀`.
-* `TauCeti.TotallyRealLoop.rotationZPow`: the `k`-fold half-turn `t ↦ e^{iπkt} L₀` for an integer
-  `k`, which closes up since `e^{iπk} = ±1`.
-* `TauCeti.TotallyRealLoop.mem_rotationZPow_span_one_iff`: at the point `e^{2πit}` of the unit
-  circle, the `k`-fold half-turn of the real line `ℝ ⊆ ℂ` is the line `v = e^{2πit} ^ k * conj v`.
+* {forward}`TauCeti.TotallyRealLoop.const`: the constant loop at a maximal totally real subspace.
+* {forward}`TauCeti.exists_frame_map`: composing a frame with a continuous family of automorphisms
+  gives a frame of the image.
+* {forward}`TauCeti.TotallyRealLoop.map`: the pointwise image $`t \mapsto B(t)(\Lambda(t))` under a
+  loop $`B` of complex-linear automorphisms.
+* {forward}`TauCeti.TotallyRealLoop.symm`: the loop $`t \mapsto \Lambda (1 - t)` traversed
+  backwards.
+* {forward}`TauCeti.TotallyRealLoop.rotation`: the half-turn $`t \mapsto e^{i\pi t} L_0`, which
+  closes up since $`-L_0 = L_0`.
+* {forward}`TauCeti.TotallyRealLoop.rotationZPow`: the $`k`-fold half-turn
+  $`t \mapsto e^{i\pi k t} L_0` for an integer $`k`, which closes up since $`e^{i\pi k} = \pm 1`.
+* {forward}`TauCeti.TotallyRealLoop.mem_rotationZPow_span_one_iff`: at the point $`e^{2\pi i t}` of
+  the unit circle, the $`k`-fold half-turn of the real line $`\mathbb{R} \subseteq \mathbb{C}` is
+  the line $`v = (e^{2\pi i t})^k \cdot \overline{v}`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix C.3 (loops of totally real subspaces as boundary
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix C.3 (loops of totally real subspaces as boundary
   conditions).
 -/
 
@@ -56,9 +63,9 @@ namespace TauCeti
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- Composing a frame with a continuous family of complex-linear automorphisms gives a frame of
-the image: if `Λ x = A x L₀` for a continuous family `A`, then `B x (Λ x) = (B x ∘ A x) L₀`, and
-`x ↦ B x ∘ A x` is again continuous. -/
+/-- Composing a frame with a continuous family of complex-linear automorphisms gives a frame of the
+image: if $`\Lambda x = A x L_0` for a continuous family $`A`, then
+$`B(x)(\Lambda(x)) = (B(x) \circ A(x)) L_0`, and $`x \mapsto B x \circ A x` is again continuous. -/
 theorem exists_frame_map {X : Type*} [TopologicalSpace X] {Λ : X → Submodule ℝ E}
     (hΛ : ∃ L₀ : Submodule ℝ E,
       IsMaximalTotallyReal ((LinearMap.lsmul ℂ E Complex.I).restrictScalars ℝ) L₀ ∧
@@ -83,11 +90,12 @@ theorem exists_frame_map {X : Type*} [TopologicalSpace X] {Λ : X → Submodule 
     rfl
 
 variable (E) in
-/-- A **loop of maximal totally real subspaces** of a complex seminormed space `E`, parametrized by
-the unit interval: a family `Λ t` with `Λ 0 = Λ 1` of the form `Λ t = A t L₀` for a maximal
-totally real subspace `L₀` and a continuous path `A` of complex-linear automorphisms. -/
+/-- A *loop of maximal totally real subspaces* of a complex seminormed space {lean}`E`, parametrized
+by the unit interval: a family $`\Lambda t` with $`\Lambda 0 = \Lambda 1` of the form
+$`\Lambda t = A t L_0` for a maximal totally real subspace $`L_0` and a continuous path $`A` of
+complex-linear automorphisms. -/
 structure TotallyRealLoop where
-  /-- The subspace at time `t`. -/
+  /-- The subspace at time $`t`. -/
   toFun : I → Submodule ℝ E
   /-- The loop is moved by a continuous frame of complex-linear automorphisms from a maximal
   totally real subspace. -/
@@ -135,8 +143,8 @@ theorem const_apply {L₀ : Submodule ℝ E}
     const hL₀ t = L₀ :=
   (rfl)
 
-/-- The pointwise image `t ↦ B t (Λ t)` of a loop of maximal totally real subspaces under a loop
-`B` of complex-linear automorphisms. -/
+/-- The pointwise image $`t \mapsto B(t)(\Lambda(t))` of a loop of maximal totally real subspaces
+under a loop {lean}`B` of complex-linear automorphisms. -/
 noncomputable def map (B : I → E ≃L[ℂ] E) (hB : Continuous fun t => (B t : E →L[ℂ] E))
     (hB01 : B 0 = B 1) : TotallyRealLoop E where
   toFun t := (Λ t).map (((B t).toLinearEquiv : E →ₗ[ℂ] E).restrictScalars ℝ)
@@ -150,8 +158,8 @@ theorem map_apply (B : I → E ≃L[ℂ] E) (hB : Continuous fun t => (B t : E �
     Λ.map B hB hB01 t = (Λ t).map (((B t).toLinearEquiv : E →ₗ[ℂ] E).restrictScalars ℝ) :=
   (rfl)
 
-/-- The reverse `t ↦ Λ (1 - t)` of a loop of maximal totally real subspaces: the same loop
-traversed backwards. -/
+/-- The reverse $`t \mapsto \Lambda (1 - t)` of a loop of maximal totally real subspaces: the same
+loop traversed backwards. -/
 def symm : TotallyRealLoop E where
   toFun t := Λ (σ t)
   exists_frame := by
@@ -170,8 +178,9 @@ theorem symm_apply (t : I) : Λ.symm t = Λ (σ t) :=
 theorem symm_symm : Λ.symm.symm = Λ :=
   ext fun t => by simp
 
-/-- The frame `t ↦ e^{iat} • id` of the rotations `TauCeti.TotallyRealLoop.rotation` (`a = π`) and
-`TauCeti.TotallyRealLoop.rotationZPow` (`a = πk`). -/
+/-- The frame $`t \mapsto e^{iat} \cdot \operatorname{id}` of the rotations
+{forward}`TauCeti.TotallyRealLoop.rotation` ($`a = \pi`) and
+{forward}`TauCeti.TotallyRealLoop.rotationZPow` ($`a = \pi k`). -/
 private noncomputable def rotationFrame (a : ℝ) (t : I) : E ≃L[ℂ] E :=
   ContinuousLinearEquiv.smulLeft
     (Units.mk0 (Complex.exp ((a * t : ℝ) * Complex.I)) (Complex.exp_ne_zero _))
@@ -191,8 +200,8 @@ private theorem continuous_rotationFrame (a : ℝ) :
   simp_rw [h]
   fun_prop
 
-/-- The loop `t ↦ e^{iπt} L₀`, `t ∈ [0, 1]`, turning a maximal totally real subspace `L₀` through
-half a revolution; it closes up because `-L₀ = L₀`. -/
+/-- The loop $`t \mapsto e^{i\pi t} L_0`, $`t \in [0, 1]`, turning a maximal totally real subspace
+{lean}`L₀` through half a revolution; it closes up because $`-L_0 = L_0`. -/
 noncomputable def rotation {L₀ : Submodule ℝ E}
     (hL₀ : IsMaximalTotallyReal ((LinearMap.lsmul ℂ E Complex.I).restrictScalars ℝ) L₀) :
     TotallyRealLoop E where
@@ -221,11 +230,11 @@ theorem rotation_apply {L₀ : Submodule ℝ E}
       L₀.map ((LinearMap.lsmul ℂ E (Complex.exp ((π * t : ℝ) * Complex.I))).restrictScalars ℝ) :=
   (rfl)
 
-/-- The loop `t ↦ e^{iπkt} L₀`, `t ∈ [0, 1]`, turning a maximal totally real subspace `L₀` through
-`k` half revolutions, for an integer `k`; it closes up because `e^{iπk} = ±1` and `-L₀ = L₀`. For
-`k = 1` it is the half-turn `TauCeti.TotallyRealLoop.rotation`
-(`TauCeti.TotallyRealLoop.rotationZPow_one`). On the unit circle `θ = 2πt`, this is the loop
-`θ ↦ e^{ikθ/2} L₀`. -/
+/-- The loop $`t \mapsto e^{i\pi k t} L_0`, $`t \in [0, 1]`, turning a maximal totally real subspace
+{lean}`L₀` through {lean}`k` half revolutions, for an integer {lean}`k`; it closes up because
+$`e^{i\pi k} = \pm 1` and $`-L_0 = L_0`. For $`k = 1` it is the half-turn
+{name}`TauCeti.TotallyRealLoop.rotation` ({forward}`TauCeti.TotallyRealLoop.rotationZPow_one`). On
+the unit circle $`\theta = 2\pi t`, this is the loop $`\theta \mapsto e^{ik\theta/2} L_0`. -/
 noncomputable def rotationZPow {L₀ : Submodule ℝ E}
     (hL₀ : IsMaximalTotallyReal ((LinearMap.lsmul ℂ E Complex.I).restrictScalars ℝ) L₀) (k : ℤ) :
     TotallyRealLoop E where
@@ -266,8 +275,9 @@ theorem rotationZPow_apply {L₀ : Submodule ℝ E}
       ((LinearMap.lsmul ℂ E (Complex.exp ((π * k * t : ℝ) * Complex.I))).restrictScalars ℝ) :=
   (rfl)
 
-/-- At the point `e^{2πit}` of the unit circle, the `k`-fold half-turn of the real line is the line
-`{v | v = e^{2πit} ^ k * conj v}` of the rotating-line boundary condition. -/
+/-- At the point $`e^{2\pi i t}` of the unit circle, the {lean}`k`-fold half-turn of the real line
+is the line $`\{v \mid v = (e^{2\pi i t})^k \cdot \overline{v}\}` of the rotating-line boundary
+condition. -/
 theorem mem_rotationZPow_span_one_iff (k : ℤ) (t : I) {v : ℂ} :
     v ∈ rotationZPow isMaximalTotallyReal_span_one k t ↔
       v = Complex.exp (2 * π * t * Complex.I) ^ k * conj v := by
@@ -286,7 +296,7 @@ theorem mem_rotationZPow_span_one_iff (k : ℤ) (t : I) {v : ℂ} :
   · rintro ⟨a, rfl⟩
     exact ⟨(a : ℂ), Submodule.mem_span_singleton.2 ⟨a, by simp⟩, by simp [mul_comm]⟩
 
-/-- The single half-turn is the half-turn `TauCeti.TotallyRealLoop.rotation`. -/
+/-- The single half-turn is the half-turn {name}`TauCeti.TotallyRealLoop.rotation`. -/
 @[simp]
 theorem rotationZPow_one {L₀ : Submodule ℝ E}
     (hL₀ : IsMaximalTotallyReal ((LinearMap.lsmul ℂ E Complex.I).restrictScalars ℝ) L₀) :

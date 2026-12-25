@@ -6,46 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Coaugmented.Insertion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inserting a list of operations into consecutive blocks of a word
 
-Following Getzler and Jones, the operations `g₁, …, gᵣ : Tᶜ(M) → M` of the reduced tensor coalgebra
-of a module `M` with an internal `ℤ`-grading `G` can be inserted, in this order, into disjoint
-blocks of consecutive letters of a word, each `gᵢ` carrying the Koszul sign of passing the letters
-before its block.  These insertions form an endomorphism of words,
-`TauCeti.TensorWords.braceInsertion G L`, defined on the coaugmented tensor coalgebra by recursion
-on the list `L` of operations, each with its twist parameter, and on the first letter of a word
-(`TauCeti.TensorWords.consRec`): the first letter either opens the block of the first operation or
-lies before every block.  Its structural property is the **coproduct identity**
-`deconcatenation_comp_braceInsertion`: cutting the result is the same as cutting the word and
-inserting the first `i` operations into the left half and the others into the right half, the left
-half being twisted by the twist parameters of the operations that pass it.  For a single operation
-this is the co-Leibniz rule, so inserting one operation is its graded Taylor expansion.
+Following Getzler and Jones, the operations $`g_1, \ldots, g_r : T^c(M) \to M` of the reduced tensor
+coalgebra of a module $`M` with an internal $`\mathbb{Z}`-grading $`G` can be inserted, in this
+order, into disjoint blocks of consecutive letters of a word, each $`g_i` carrying the Koszul sign
+of passing the letters before its block. These insertions form an endomorphism of words,
+{forward}`TauCeti.TensorWords.braceInsertion` applied to $`G` and $`L`, defined on the coaugmented
+tensor coalgebra by recursion on the list $`L` of operations, each with its twist parameter, and on
+the first letter of a word ({name}`TauCeti.TensorWords.consRec`): the first letter either opens the
+block of the first operation or lies before every block. Its structural property is the *coproduct
+identity*
+{forward (full := TauCeti.TensorWords.deconcatenation_comp_braceInsertion)}`deconcatenation_comp_braceInsertion`:
+cutting the result is the same as cutting the word and inserting the first $`i` operations into the
+left half and the others into the right half, the left half being twisted by the twist parameters of
+the operations that pass it. For a single operation this is the co-Leibniz rule, so inserting one
+operation is its graded Taylor expansion.
 
 The multi-brace built from these insertions is in
-`TauCeti.LinearAlgebra.TensorCoalgebra.MultiBrace`.
+{module -checked}`TauCeti.LinearAlgebra.TensorCoalgebra.MultiBrace`.
 
 ## Main definitions
 
-* `TauCeti.TensorWords.braceInsertion`: insert a list of operations into consecutive blocks.
+* {forward}`TauCeti.TensorWords.braceInsertion`: insert a list of operations into consecutive
+  blocks.
 
 ## Main results
 
-* `TauCeti.TensorWords.braceInsertion_cons_cons`: the recursion on the first letter.
-* `TauCeti.TensorWords.deconcatenation_comp_braceInsertion`: the coproduct of an insertion.
-* `TauCeti.TensorWords.letter_reducedProjection_braceInsertion_singleton`,
-  `TauCeti.TensorWords.letter_reducedProjection_braceInsertion_cons_cons` and
-  `TauCeti.TensorWords.counit_braceInsertion_cons`: the letter and empty-word components.
-* `TauCeti.TensorWords.braceInsertion_singleton` and
-  `TauCeti.TensorWords.restrictReduced_braceInsertion_singleton`: inserting a single operation is
-  its graded Taylor expansion.
-* `TauCeti.TensorWords.braceInsertion_pair_cons_cons_one`: the Koszul sign of two operations on
-  two letters.
+* {forward}`TauCeti.TensorWords.braceInsertion_cons_cons`: the recursion on the first letter.
+* {forward}`TauCeti.TensorWords.deconcatenation_comp_braceInsertion`: the coproduct of an insertion.
+* {forward}`TauCeti.TensorWords.letter_reducedProjection_braceInsertion_singleton`,
+  {forward}`TauCeti.TensorWords.letter_reducedProjection_braceInsertion_cons_cons` and
+  {forward}`TauCeti.TensorWords.counit_braceInsertion_cons`: the letter and empty-word components.
+* {forward}`TauCeti.TensorWords.braceInsertion_singleton` and
+  {forward}`TauCeti.TensorWords.restrictReduced_braceInsertion_singleton`: inserting a single
+  operation is its graded Taylor expansion.
+* {forward}`TauCeti.TensorWords.braceInsertion_pair_cons_cons_one`: the Koszul sign of two
+  operations on two letters.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Illinois
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Illinois
   Journal of Mathematics 34 (1990), 256--283, Section 1.
 -/
 
@@ -62,10 +68,10 @@ namespace TensorWords
 variable {R : Type uR} {M : Type uM} [CommRing R] [AddCommGroup M] [Module R M]
   (G : InternalGrading R M ℤ)
 
-/-- The recursion step of `braceInsertion` in which the first letter `x` of a word opens the block
-of the first operation `g`: for every cut `u ⊗ v` of the rest of the word, `g` is applied to the
-block `x u`, twisted by the parameter `q` of the later operations, and the later operations,
-inserted by `Φ`, are applied to `v`. -/
+/-- The recursion step of {forward}`braceInsertion` in which the first letter $`x` of a word opens
+the block of the first operation {lean}`g`: for every cut $`u \otimes v` of the rest of the word,
+{lean}`g` is applied to the block $`x u`, twisted by the parameter {lean}`q` of the later
+operations, and the later operations, inserted by {lean}`Φ`, are applied to $`v`. -/
 private noncomputable def blockStep (g : ReducedTensorWords R M →ₗ[R] M) (q : ℤ)
     (Φ : TensorWords R M →ₗ[R] TensorWords R M) :
     M →ₗ[R] TensorWords R M →ₗ[R] TensorWords R M where
@@ -88,12 +94,13 @@ private theorem blockStep_apply (g : ReducedTensorWords R M →ₗ[R] M) (q : �
         (deconcatenation R M w) :=
   rfl
 
-/-- **Insertion of a list of operations into consecutive blocks.**  For a list
-`L = [(g₁, q₁), …, (gᵣ, qᵣ)]` of Taylor maps `gᵢ : Tᶜ(M) → M` with twist parameters `qᵢ`,
-`braceInsertion G L` sends a word `x₁ ⋯ xₙ` to the signed sum, over all choices of `r` disjoint
-nonempty blocks of consecutive letters in this order, of the word obtained by replacing the `i`-th
-block `b` by the letter `gᵢ(b)`; the sign is the Koszul sign `(-1)^(qᵢ (|x₁| + ⋯ + |xₖ|))` of each
-`gᵢ` passing the letters `x₁, …, xₖ` before its block.  The empty list inserts nothing. -/
+/-- *Insertion of a list of operations into consecutive blocks.* For a list
+$`L = [(g_1, q_1), \ldots, (g_r, q_r)]` of Taylor maps $`g_i : T^c(M) \to M` with twist parameters
+$`q_i`, {name}`braceInsertion` applied to $`G` and $`L` sends a word $`x_1 \cdots x_n` to the signed
+sum, over all choices of $`r` disjoint nonempty blocks of consecutive letters in this order, of the
+word obtained by replacing the $`i`-th block $`b` by the letter $`g_i(b)`; the sign is the Koszul
+sign $`(-1)^{q_i (|x_1| + \cdots + |x_k|)}` of each $`g_i` passing the letters $`x_1, \ldots, x_k`
+before its block. The empty list inserts nothing. -/
 noncomputable def braceInsertion :
     List ((ReducedTensorWords R M →ₗ[R] M) × ℤ) → TensorWords R M →ₗ[R] TensorWords R M
   | [] => LinearMap.id
@@ -113,10 +120,10 @@ theorem braceInsertion_cons_one (g : ReducedTensorWords R M →ₗ[R] M) (q : �
     braceInsertion G ((g, q) :: L) 1 = 0 := by
   rw [braceInsertion, consRec_one]
 
-/-- **The recursion of `braceInsertion` on the first letter.**  In a word `x w`, either `x`
-opens the block of the first operation `g`, whose block is `x u` for a cut `u ⊗ v` of `w`, the
-remaining operations being inserted into `v`; or `x` lies before every block, and is twisted by
-the total twist parameter of all the operations. -/
+/-- *The recursion of {name}`braceInsertion` on the first letter.* In a word $`x w`, either
+{lean}`x` opens the block of the first operation {lean}`g`, whose block is $`x u` for a cut
+$`u \otimes v` of {lean}`w`, the remaining operations being inserted into $`v`; or {lean}`x` lies
+before every block, and is twisted by the total twist parameter of all the operations. -/
 theorem braceInsertion_cons_cons (g : ReducedTensorWords R M →ₗ[R] M) (q : ℤ)
     (L : List ((ReducedTensorWords R M →ₗ[R] M) × ℤ)) (x : M) (w : TensorWords R M) :
     braceInsertion G ((g, q) :: L) (cons R M x w) =
@@ -153,7 +160,7 @@ theorem counit_braceInsertion_cons (g : ReducedTensorWords R M →ₗ[R] M) (q :
     ← LinearMap.comp_apply (counit R M), counit_comp_lift_compl₁₂_cons, LinearMap.zero_apply,
     LinearMap.zero_apply]
 
-/-- **The letter component of a single inserted operation** is the operation itself. -/
+/-- *The letter component of a single inserted operation* is the operation itself. -/
 @[simp]
 theorem letter_reducedProjection_braceInsertion_singleton
     (g : ReducedTensorWords R M →ₗ[R] M) (q : ℤ) (w : TensorWords R M) :
@@ -171,7 +178,7 @@ theorem letter_reducedProjection_braceInsertion_singleton
     hε, letter_reducedProjection_cons, counit_braceInsertion_cons, zero_smul, add_zero]
   simp
 
-/-- **The letter component of at least two inserted operations vanishes**, since each of them
+/-- *The letter component of at least two inserted operations vanishes*, since each of them
 contributes its own letter. -/
 @[simp]
 theorem letter_reducedProjection_braceInsertion_cons_cons
@@ -205,8 +212,8 @@ private theorem map_koszulTwist_map_koszulTwist (a b : ℤ) (w : TensorWords R M
     map (G.koszulTwist a) (map (G.koszulTwist b) w) = map (G.koszulTwist (a + b)) w := by
   rw [← LinearMap.comp_apply, ← map_comp, InternalGrading.koszulTwist_comp]
 
-/-- Applying a tensor product of maps to the cuts of `x w`: the cut before `x`, and the cuts of `w`
-with `x` prepended to the left half. -/
+/-- Applying a tensor product of maps to the cuts of $`x w`: the cut before {lean}`x`, and the cuts
+of {lean}`w` with {lean}`x` prepended to the left half. -/
 private theorem map_deconcatenation_cons (A B : TensorWords R M →ₗ[R] TensorWords R M) (x : M)
     (w : TensorWords R M) :
     TensorProduct.map A B (deconcatenation R M (cons R M x w)) =
@@ -216,7 +223,7 @@ private theorem map_deconcatenation_cons (A B : TensorWords R M →ₗ[R] Tensor
     (TensorProduct.map A B), LinearMap.map_comp_rTensor]
 
 /-- The map of triples of blocks behind the coproduct of a block step: the outer block step with the
-operations after position `j` split off. -/
+operations after position {lean}`j` split off. -/
 private noncomputable def blockSplit (g : ReducedTensorWords R M →ₗ[R] M)
     (L : List ((ReducedTensorWords R M →ₗ[R] M) × ℤ)) (x : M) (j : ℕ) :
     TensorWords R M ⊗[R] (TensorWords R M ⊗[R] TensorWords R M) →ₗ[R]
@@ -255,9 +262,9 @@ private theorem map_blockStep_deconcatenation (g : ReducedTensorWords R M →ₗ
   rw [← LinearMap.comp_apply ((deconcatenation R M).lTensor _), ← deconcatenation_coassoc, key]
   simp only [LinearMap.comp_apply]
 
-/-- **The coproduct of a block step.**  Cutting the result of the block step for `g` before the
-remaining operations `L` either cuts before the whole word, or cuts after the operations of
-`L.take j`, which then share the left half with `g`. -/
+/-- *The coproduct of a block step.*  Cutting the result of the block step for {lean}`g` before the
+remaining operations {lean}`L` either cuts before the whole word, or cuts after the operations of
+a prefix of {lean}`L` (the first $`j` of them), which then share the left half with {lean}`g`. -/
 private theorem deconcatenation_blockStep (g : ReducedTensorWords R M →ₗ[R] M)
     (L : List ((ReducedTensorWords R M →ₗ[R] M) × ℤ))
     (hL : deconcatenation R M ∘ₗ braceInsertion G L =
@@ -298,7 +305,7 @@ private theorem deconcatenation_blockStep (g : ReducedTensorWords R M →ₗ[R] 
     simp only [map_add, hy, hy', TensorProduct.tmul_add, Finset.sum_add_distrib]
     abel
 
-/-- The recursion of `braceInsertion` on the first letter, in terms of the block step. -/
+/-- The recursion of {name}`braceInsertion` on the first letter, in terms of the block step. -/
 private theorem braceInsertion_cons_cons_eq_blockStep (g : ReducedTensorWords R M →ₗ[R] M)
     (q : ℤ) (L : List ((ReducedTensorWords R M →ₗ[R] M) × ℤ)) (x : M) (w : TensorWords R M) :
     braceInsertion G ((g, q) :: L) (cons R M x w) =
@@ -307,7 +314,7 @@ private theorem braceInsertion_cons_cons_eq_blockStep (g : ReducedTensorWords R 
           (braceInsertion G ((g, q) :: L) w) := by
   rw [braceInsertion_cons_cons, blockStep_apply]
 
-/-- The recursion of `braceInsertion` on the first letter, after a letterwise Koszul twist. -/
+/-- The recursion of {name}`braceInsertion` on the first letter, after a letterwise Koszul twist. -/
 private theorem braceInsertion_comp_map_koszulTwist_comp_cons (g : ReducedTensorWords R M →ₗ[R] M)
     (q : ℤ) (L : List ((ReducedTensorWords R M →ₗ[R] M) × ℤ)) (d : ℤ) (x : M) :
     braceInsertion G ((g, q) :: L) ∘ₗ map (G.koszulTwist d) ∘ₗ cons R M x =
@@ -320,10 +327,10 @@ private theorem braceInsertion_comp_map_koszulTwist_comp_cons (g : ReducedTensor
     braceInsertion_cons_cons_eq_blockStep, ← LinearMap.comp_apply (G.koszulTwist _),
     InternalGrading.koszulTwist_comp]
 
-/-- **The coproduct of an insertion.**  Cutting a word into which the operations of `L` have been
-inserted is the same as cutting the original word and inserting the first `i` operations into the
-left half and the others into the right half, for every `i`; the left half is twisted by the total
-twist parameter of the operations inserted into the right half, which pass it.  For a single
+/-- *The coproduct of an insertion.* Cutting a word into which the operations of {lean}`L` have been
+inserted is the same as cutting the original word and inserting the first $`i` operations into the
+left half and the others into the right half, for every $`i`; the left half is twisted by the total
+twist parameter of the operations inserted into the right half, which pass it. For a single
 operation this is the co-Leibniz rule of a graded coderivation. -/
 theorem deconcatenation_comp_braceInsertion (L : List ((ReducedTensorWords R M →ₗ[R] M) × ℤ)) :
     deconcatenation R M ∘ₗ braceInsertion G L =
@@ -361,7 +368,8 @@ theorem deconcatenation_comp_braceInsertion (L : List ((ReducedTensorWords R M �
 
 /-! ### A single operation -/
 
-/-- Inserting a single operation of twist parameter `q` is a `q`-twisted graded coderivation. -/
+/-- Inserting a single operation of twist parameter {lean}`q` is a {lean}`q`-twisted graded
+coderivation. -/
 theorem isGradedCoderivation_braceInsertion_singleton (g : ReducedTensorWords R M →ₗ[R] M)
     (q : ℤ) : IsGradedCoderivation G q (braceInsertion G [(g, q)]) := by
   rw [isGradedCoderivation_iff, deconcatenation_comp_braceInsertion]
@@ -369,7 +377,7 @@ theorem isGradedCoderivation_braceInsertion_singleton (g : ReducedTensorWords R 
     Finset.sum_empty, zero_add]
   simp [add_comm, LinearMap.rTensor_def]
 
-/-- **Inserting a single operation is its graded Taylor expansion**: the graded coderivation of the
+/-- *Inserting a single operation is its graded Taylor expansion*: the graded coderivation of the
 coaugmented tensor coalgebra whose Taylor map is the operation, extended by zero on the empty
 word. -/
 theorem braceInsertion_singleton (g : ReducedTensorWords R M →ₗ[R] M) (q : ℤ) :
@@ -378,7 +386,7 @@ theorem braceInsertion_singleton (g : ReducedTensorWords R M →ₗ[R] M) (q : �
     congrArg (gradedCoderiv G · q) (LinearMap.ext fun w ↦ by simp)
 
 /-- On the words of positive length, inserting a single operation is the graded Taylor expansion
-`TauCeti.ReducedTensorWords.gradedCoderiv` of the reduced tensor coalgebra. -/
+{name}`TauCeti.ReducedTensorWords.gradedCoderiv` of the reduced tensor coalgebra. -/
 @[simp]
 theorem restrictReduced_braceInsertion_singleton (g : ReducedTensorWords R M →ₗ[R] M) (q : ℤ) :
     restrictReduced (braceInsertion G [(g, q)]) = ReducedTensorWords.gradedCoderiv G g q := by
@@ -386,10 +394,10 @@ theorem restrictReduced_braceInsertion_singleton (g : ReducedTensorWords R M →
     restrictReduced_extendReduced, LinearMap.comp_assoc, reducedProjection_comp_reducedInclusion,
     LinearMap.comp_id]
 
-/-- **The Koszul sign of two operations on two letters.**  Inserting `g` and then `h` into the word
-`x y` applies `g` to `x` and `h` to `y`, with the sign `(-1)^(p e)` of the operation `h` of twist
-parameter `p` passing the letter `x` of degree `e`; no sign comes from `g`, which passes no
-letter. -/
+/-- *The Koszul sign of two operations on two letters.* Inserting {lean}`g` and then {lean}`h` into
+the word $`x y` applies {lean}`g` to {lean}`x` and {lean}`h` to {lean}`y`, with the sign
+$`(-1)^{p e}` of the operation {lean}`h` of twist parameter {lean}`p` passing the letter {lean}`x`
+of degree {lean}`e`; no sign comes from {lean}`g`, which passes no letter. -/
 theorem braceInsertion_pair_cons_cons_one (g h : ReducedTensorWords R M →ₗ[R] M) (q p : ℤ)
     {x : M} {e : ℤ} (hx : x ∈ G.piece e) (y : M) :
     braceInsertion G [(g, q), (h, p)] (cons R M x (cons R M y 1)) =

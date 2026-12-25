@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.TensorProduct.Relations
 
+set_option doc.verso true
+
 /-!
 # Ordered words in the product presentation
 

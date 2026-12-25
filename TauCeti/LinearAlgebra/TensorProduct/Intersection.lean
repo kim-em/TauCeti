@@ -8,42 +8,47 @@ module
 public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 public import Mathlib.RingTheory.Flat.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of submodules as intersections
 
-Let `P ≤ M` and `Q ≤ N` be submodules. Inside `M ⊗[R] N` the image of `P ⊗[R] Q` is always
-contained in both the image of `M ⊗[R] Q` and the image of `P ⊗[R] N`. Over a field the three
-images satisfy
+Let $`P \le M` and $`Q \le N` be submodules. Inside $`M \otimes_{R} N` the image of
+$`P \otimes_{R} Q` is always contained in both the image of $`M \otimes_{R} Q` and the image of
+$`P \otimes_{R} N`. Over a field the three images satisfy
 
-```text
+```
 P ⊗ Q = (M ⊗ Q) ∩ (P ⊗ N),
 ```
 
-and the same holds over any commutative ring as soon as `M ⧸ P` is flat, or more generally
-whenever `(M ⧸ P) ⊗[R] Q → (M ⧸ P) ⊗[R] N` is injective. This is the step that upgrades a
+and the same holds over any commutative ring as soon as $`M / P` is flat, or more generally whenever
+$`(M / P) \otimes_{R} Q \to (M / P) \otimes_{R} N` is injective. This is the step that upgrades a
 submodule of a coalgebra whose comultiplication lands in both one-sided tensor products to a
 subcoalgebra.
 
-For linear maps `f : M → M'` and `g : N → N'` the same identity computes a common kernel: when the
-modules involved are flat, the kernel of `f ⊗ 1` is the image of `ker f ⊗ N` and the kernel of
-`1 ⊗ g` is the image of `M ⊗ ker g`, so
+For linear maps $`f : M \to M'` and $`g : N \to N'` the same identity computes a common kernel: when
+the modules involved are flat, the kernel of $`f \otimes 1` is the image of $`\ker f \otimes N` and
+the kernel of $`1 \otimes g` is the image of $`M \otimes \ker g`, so
 
-```text
+```
 ker (f ⊗ 1) ∩ ker (1 ⊗ g) = ker f ⊗ ker g.
 ```
 
 ## Main results
 
-* `Submodule.range_map_subtype_subtype`: the image of `P ⊗[R] Q` in `M ⊗[R] N` is the
-  intersection of the images of `M ⊗[R] Q` and `P ⊗[R] N`, when `(M ⧸ P) ⊗[R] Q → (M ⧸ P) ⊗[R] N`
-  is injective, for instance when `M ⧸ P` is flat.
-* `LinearMap.ker_rTensor_inf_ker_lTensor`: the common kernel of `f ⊗ 1` and `1 ⊗ g` is the image
-  of `ker f ⊗[R] ker g`, when `M`, `N` and `M ⧸ ker f` are flat.
+* {forward}`Submodule.range_map_subtype_subtype`: the image of $`P \otimes_{R} Q` in
+  $`M \otimes_{R} N` is the intersection of the images of $`M \otimes_{R} Q` and $`P \otimes_{R} N`,
+  when $`(M / P) \otimes_{R} Q \to (M / P) \otimes_{R} N` is injective, for instance when $`M / P`
+  is flat.
+* {forward}`LinearMap.ker_rTensor_inf_ker_lTensor`: the common kernel of $`f \otimes 1` and
+  $`1 \otimes g` is the image of $`\ker f \otimes_{R} \ker g`, when $`M`, $`N` and $`M / \ker f` are
+  flat.
 
 ## References
 
-* [N. Bourbaki, *Algebra I, Chapters 1-3*][bourbaki1989], Chapter II, §3, n°7, for the
+* {cite "bourbaki1989"}[N. Bourbaki, _Algebra I, Chapters 1-3_], Chapter II, §3, n°7, for the
   corresponding statement for vector spaces.
 -/
 
@@ -58,9 +63,10 @@ universe u v w
 variable {R : Type u} {M : Type v} {N : Type w}
 variable [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- If `(M ⧸ P) ⊗[R] Q → (M ⧸ P) ⊗[R] N` is injective, the image of `P ⊗[R] Q` in `M ⊗[R] N` is
-the intersection of the images of `M ⊗[R] Q` and `P ⊗[R] N`. The injectivity holds for instance
-when `M ⧸ P` is flat (so for all submodules over a field), or when `Q` is a direct summand of `N`.
+/-- If $`(M / P) \otimes_{R} Q \to (M / P) \otimes_{R} N` is injective, the image of
+$`P \otimes_{R} Q` in $`M \otimes_{R} N` is the intersection of the images of $`M \otimes_{R} Q` and
+$`P \otimes_{R} N`. The injectivity holds for instance when $`M / P` is flat (so for all submodules
+over a field), or when {lean}`Q` is a direct summand of {lean}`N`.
 -/
 theorem range_map_subtype_subtype (P : Submodule R M) (Q : Submodule R N)
     (hPQ : Function.Injective (Q.subtype.lTensor (M ⧸ P))) :
@@ -88,8 +94,8 @@ namespace LinearMap
 variable {R : Type*} {M M' N N' : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   [AddCommGroup M'] [Module R M'] [AddCommGroup N] [Module R N] [AddCommGroup N'] [Module R N']
 
-/-- The common kernel of `f ⊗ 1` and `1 ⊗ g` is the image of `ker f ⊗[R] ker g`, when `M`, `N`
-and `M ⧸ ker f` are flat; over a field every module is flat. -/
+/-- The common kernel of $`f \otimes 1` and $`1 \otimes g` is the image of {lean}`ker f ⊗[R] ker g`,
+when {lean}`M`, {lean}`N` and {lean}`M ⧸ ker f` are flat; over a field every module is flat. -/
 theorem ker_rTensor_inf_ker_lTensor (f : M →ₗ[R] M') (g : N →ₗ[R] N') [Module.Flat R M]
     [Module.Flat R N] [Module.Flat R (M ⧸ ker f)] :
     ker (f.rTensor N) ⊓ ker (g.lTensor M) =

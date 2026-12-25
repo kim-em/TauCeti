@@ -32,8 +32,8 @@ codimension $`2 r + 1`:
   times the original ones ({forward}`TauCeti.SignedHermitianSpace.RelevantFrame.rescale`). The
   isotropic flag spanned by the $`x_j` and the line vector $`e` are unchanged, as are the pairings
   $`h(y_j, v)` ({forward}`TauCeti.SignedHermitianSpace.RelevantFrame.form_rescale_y`), while the
-  line norm $`h(e, e)` is multiplied by $`c`. Rescaling frames satisfies identity and composition laws
-  ({forward}`TauCeti.SignedHermitianSpace.RelevantFrame.rescale_one`,
+  line norm $`h(e, e)` is multiplied by $`c`. Rescaling frames satisfies identity and composition
+  laws ({forward}`TauCeti.SignedHermitianSpace.RelevantFrame.rescale_one`,
   {forward}`TauCeti.SignedHermitianSpace.RelevantFrame.rescale_rescale`), and is a bijection between
   the frames for the two forms
   ({forward}`TauCeti.SignedHermitianSpace.RelevantFrame.unitsSMulEquiv`).

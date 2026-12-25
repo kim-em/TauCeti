@@ -7,6 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.Pi
 
+set_option doc.verso true
+
 /-!
 # Coordinate idempotents and product submodules
 
@@ -22,7 +24,7 @@ variable {ι : Type*} {R : Type*} [Semiring R] {M : ι → Type*}
 
 namespace Submodule
 
-/-- Restricting a product submodule to an axis indexed by a member of `I`
+/-- Restricting a product submodule to an axis indexed by a member of {lean}`I`
 recovers the corresponding factor. -/
 @[simp]
 theorem comap_single_pi [DecidableEq ι] (P : ∀ i, Submodule R (M i))

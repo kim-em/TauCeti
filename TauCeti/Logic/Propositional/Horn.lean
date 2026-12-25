@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Logic.Propositional.Clause
 
+set_option doc.verso true
+
 /-!
 # Horn clauses and infima of models
 

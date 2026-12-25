@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.Prod
 public import Mathlib.Order.SupIndep
 public import Mathlib.RingTheory.Finiteness.Prod
 import Mathlib.RingTheory.Finiteness.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of submodules
@@ -18,12 +21,12 @@ exactly when both families of factors are.
 
 ## Main declarations
 
-* `Submodule.fg_prod_iff`: a product is finitely generated exactly when both factors are.
-* `TauCeti.iSup_prod_submodule`: products commute with indexed suprema.
-* `TauCeti.iSupIndep_prod_iff`, `iSupIndep.prod`: a family of products is independent exactly
-  when both families of factors are.
-* `Submodule.map_top_prod_sup_eq_top_of_map_top_prod_sup_eq_top`: transversality of a family of
-  linear maps passes to a family inverse to it at each parameter.
+* {forward}`Submodule.fg_prod_iff`: a product is finitely generated exactly when both factors are.
+* {forward}`TauCeti.iSup_prod_submodule`: products commute with indexed suprema.
+* {forward}`TauCeti.iSupIndep_prod_iff`, {forward}`iSupIndep.prod`: a family of products is
+  independent exactly when both families of factors are.
+* {forward}`Submodule.map_top_prod_sup_eq_top_of_map_top_prod_sup_eq_top`: transversality of a
+  family of linear maps passes to a family inverse to it at each parameter.
 -/
 
 public section
@@ -40,10 +43,11 @@ variable {R M N : Type*} [Semiring R] [AddCommMonoid M] [AddCommMonoid N] [Modul
   · simpa only [prod_map_fst] using h.map (LinearMap.fst R M N)
   · simpa only [prod_map_snd] using h.map (LinearMap.snd R M N)
 
-/-- **Reversing a transverse family of linear maps.** Let `D : P × N → N'` and `D' : P × N' → N`
-be linear maps with `D' (μ, D (μ, v)) = v`, as for the derivatives of two families of maps that
-are inverse to each other at each parameter `μ`. If the vectors `D (μ, a)`, `a ∈ A`, span `N'`
-together with `B`, then the vectors `D' (μ, b)`, `b ∈ B`, span `N` together with `A`. -/
+/-- *Reversing a transverse family of linear maps.* Let $`D : P \times N \to N'` and
+$`D' : P \times N' \to N` be linear maps with $`D' (\mu, D (\mu, v)) = v`, as for the derivatives of
+two families of maps that are inverse to each other at each parameter $`\mu`. If the vectors
+$`D (\mu, a)`, $`a \in A`, span {lean}`N'` together with {lean}`B`, then the vectors $`D' (\mu, b)`,
+$`b \in B`, span {lean}`N` together with {lean}`A`. -/
 theorem map_top_prod_sup_eq_top_of_map_top_prod_sup_eq_top {R P N N' : Type*} [Ring R]
     [AddCommGroup P] [Module R P] [AddCommGroup N] [Module R N] [AddCommGroup N'] [Module R N']
     {D : P × N →ₗ[R] N'} {D' : P × N' →ₗ[R] N}

@@ -7,38 +7,43 @@ module
 
 public import TauCeti.LinearAlgebra.TotallyReal.Lagrangian
 public import TauCeti.LinearAlgebra.TotallyReal.Maslov.RealImage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deforming loops of totally real subspaces to Lagrangian loops
 
-A loop `Λ t = A t L₀` of maximal totally real subspaces of `ℂⁿ` (`TauCeti.TotallyRealLoop`) has
-the Maslov index of a loop `t ↦ U t ℝⁿ` with every `U t` unitary
-(`TauCeti.TotallyRealLoop.exists_unitary_maslovIndex_eq`). Each `U t ℝⁿ` is Lagrangian for the
-standard symplectic form `Im ⟪·, ·⟫` of `ℂⁿ` (`TauCeti.im_inner_eq_zero_of_mem_realImage`). This
-is how the Maslov index of a totally real boundary condition is compared with invariants defined
-only for Lagrangian loops, such as the Robbin–Salamon index of their closed-loop specialization.
+A loop $`\Lambda t = A t L_0` of maximal totally real subspaces of $`\mathbb{C}^n`
+({name}`TauCeti.TotallyRealLoop`) has the Maslov index of a loop $`t \mapsto U t \mathbb{R}^n` with
+every $`U t` unitary ({forward}`TauCeti.TotallyRealLoop.exists_unitary_maslovIndex_eq`). Each
+$`U t \mathbb{R}^n` is Lagrangian for the standard symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle` of $`\mathbb{C}^n`
+({name}`TauCeti.im_inner_eq_zero_of_mem_realImage`). This is how the Maslov index of a totally real
+boundary condition is compared with invariants defined only for Lagrangian loops, such as the
+Robbin–Salamon index of their closed-loop specialization.
 
 The two loops are joined by a homotopy through loops of maximal totally real subspaces with
-continuous frames. Write `Λ t = M t ℝⁿ` (`Matrix.realImage`) for a continuous path `M` of
-invertible matrices. The closed frame `M` deforms through closed frames to a path `U` of unitary
-matrices, by orthonormalizing its real frames and then contracting the positive factor of their
-polar decomposition (`TauCeti.exists_realImage_homotopy_unitaryGroup`). Homotopy invariance of the
-Maslov index (`TauCeti.TotallyRealLoop.maslovIndex_eq_of_realImage_homotopy`) then compares the
-two loops.
+continuous frames. Write $`\Lambda t = M t \mathbb{R}^n` ({name}`Matrix.realImage`) for a continuous
+path $`M` of invertible matrices. The closed frame $`M` deforms through closed frames to a path $`U`
+of unitary matrices, by orthonormalizing its real frames and then contracting the positive factor of
+their polar decomposition ({name}`TauCeti.exists_realImage_homotopy_unitaryGroup`). Homotopy
+invariance of the Maslov index
+({name}`TauCeti.TotallyRealLoop.maslovIndex_eq_of_realImage_homotopy`) then compares the two loops.
 
 ## Main declarations
 
-* `TauCeti.TotallyRealLoop.exists_unitary_maslovIndex_eq`: every loop of maximal totally real
-  subspaces of `ℂⁿ` has the Maslov index of a loop `t ↦ U t ℝⁿ` with `U` a continuous path of
-  unitary matrices.
+* {forward}`TauCeti.TotallyRealLoop.exists_unitary_maslovIndex_eq`: every loop of maximal totally
+  real subspaces of $`\mathbb{C}^n` has the Maslov index of a loop $`t \mapsto U t \mathbb{R}^n`
+  with $`U` a continuous path of unitary matrices.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix C.3 (loops of totally real subspaces, their
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix C.3 (loops of totally real subspaces, their
   Maslov index, and the comparison with Lagrangian loops).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University
-  Press, 2017, Section 2.3 (the Lagrangian Grassmannian `U(n) / O(n)` and its Maslov index).
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University
+  Press, 2017, Section 2.3 (the Lagrangian Grassmannian $`U(n) / O(n)` and its Maslov index).
 -/
 
 public section
@@ -52,11 +57,12 @@ namespace TauCeti
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-! ### Loops of totally real subspaces of `ℂⁿ` -/
+/-! ### Loops of totally real subspaces of $`\mathbb{C}^n` -/
 
-/-- **Loops of totally real subspaces deform to Lagrangian loops.** Every loop `Λ` of maximal
-totally real subspaces of `ℂⁿ` has the Maslov index of a loop `t ↦ U t ℝⁿ` of Lagrangian
-subspaces, for a continuous path `U` of unitary matrices. -/
+/-- *Loops of totally real subspaces deform to Lagrangian loops.* Every loop {lean}`Λ` of maximal
+totally real subspaces of $`\mathbb{C}^n` has the Maslov index of a loop
+$`t \mapsto U t \mathbb{R}^n` of Lagrangian subspaces, for a continuous path $`U` of unitary
+matrices. -/
 theorem TotallyRealLoop.exists_unitary_maslovIndex_eq
     (Λ : TotallyRealLoop (EuclideanSpace ℂ n)) :
     ∃ U : I → unitaryGroup n ℂ, Continuous U ∧

@@ -9,20 +9,24 @@ public import TauCeti.Algebra.Module.GradedModule.BaseChange
 public import TauCeti.LinearAlgebra.SignedSymmetricAlgebra.Grading
 public import Mathlib.RingTheory.GradedAlgebra.TensorProduct
 import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of signed symmetric algebras
 
-`SignedSym.baseChangeEquiv` identifies scalar extension of the signed symmetric algebra with
-the signed symmetric algebra on the scalar-extended internally graded module. The comparison
-sends a pure tensor of a generator to the generator of that tensor, preserves input degree,
-and is natural in degree-preserving linear maps.
-It works over arbitrary commutative rings, without flatness, freeness, or an invertible 2.
+{forward (full := TauCeti.SignedSym.baseChangeEquiv)}`SignedSym.baseChangeEquiv` identifies scalar
+extension of the signed symmetric algebra with the signed symmetric algebra on the scalar-extended
+internally graded module. The comparison sends a pure tensor of a generator to the generator of that
+tensor, preserves input degree, and is natural in degree-preserving linear maps. It works over
+arbitrary commutative rings, without flatness, freeness, or an invertible 2.
 
-The signed quotient follows J. Pardon, *Contact homology and virtual fundamental cycles*,
-equation (1.1). The two universal-property maps and their generator computations adapt the
-construction of Mathlib's `ExteriorAlgebra.baseChangeEquiv` by Nailin Guan, using the signed
-swap relation in place of the alternating relation.
+The signed quotient follows J. Pardon, _Contact homology and virtual fundamental cycles_, equation
+(1.1). The two universal-property maps and their generator computations adapt the construction of
+Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.ExteriorAlgebra.BaseChange")}`ExteriorAlgebra.baseChangeEquiv`
+by Nailin Guan, using the signed swap relation in place of the alternating relation.
 -/
 
 public section

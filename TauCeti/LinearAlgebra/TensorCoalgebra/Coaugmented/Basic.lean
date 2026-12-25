@@ -7,62 +7,67 @@ module
 
 public import Mathlib.RingTheory.Coalgebra.GroupLike
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coaugmented tensor coalgebra
 
-For an `R`-module `M`, the tensor words `⨁_{n ≥ 0} M^{⊗n}` carry the deconcatenation coproduct
-`Δ (x₁ ⋯ x_n) = ∑_{c = 0}^{n} (x₁ ⋯ x_c) ⊗ (x_{c+1} ⋯ x_n)`, whose outer two summands use the
-empty word.  Together with the counit that reads off the length-zero coefficient this makes the
-tensor words a genuine `Coalgebra` in Mathlib's sense, coaugmented by `r ↦ r · 1`, where the empty
-word `1` is group-like.
+For an $`R`-module $`M`, the tensor words $`\bigoplus_{n \ge 0} M^{\otimes n}` carry the
+deconcatenation coproduct
+$`\Delta (x_1 \cdots x_n) = \sum_{c = 0}^n (x_1 \cdots x_c) \otimes (x_{c+1} \cdots x_n)`, whose
+outer two summands use the empty word. Together with the counit that reads off the length-zero
+coefficient this makes the tensor words a genuine {name}`Coalgebra` in Mathlib's sense, coaugmented
+by $`r \mapsto r \cdot 1`, where the empty word $`1` is group-like.
 
 This is the counital (coaugmented) extension of the reduced tensor coalgebra
-`TauCeti.ReducedTensorWords`, which only admits the nontrivial cuts and is therefore not
-counital.  The comparison is
-`TauCeti.TensorWords.deconcatenation_comp_reducedInclusion`: the coproduct of a word `x` of
-positive length is `1 ⊗ x + x ⊗ 1` together with the reduced coproduct of `x`, and the reduced
-words map onto exactly the kernel `ker ε` of the counit. Both facts are what makes the two
-presentations interchangeable downstream: an `A∞` structure is a square-zero coderivation of the
-reduced coalgebra, while an `A∞` morphism is a morphism of the coaugmented ones.
+{name}`TauCeti.ReducedTensorWords`, which only admits the nontrivial cuts and is therefore not
+counital. The comparison is {forward}`TauCeti.TensorWords.deconcatenation_comp_reducedInclusion`:
+the coproduct of a word $`x` of positive length is $`1 \otimes x + x \otimes 1` together with the
+reduced coproduct of $`x`, and the reduced words map onto exactly the kernel $`\ker \varepsilon` of
+the counit. Both facts are what makes the two presentations interchangeable downstream: an
+$`A_\infty` structure is a square-zero coderivation of the reduced coalgebra, while an $`A_\infty`
+morphism is a morphism of the coaugmented ones.
 
 The combinatorics is the same as in the reduced case and is again organised through blocks of
-consecutive letters, `TauCeti.TensorWords.subword`.  In both cases the two iterated coproducts are
-indexed by the triangle `0 ≤ d ≤ c ≤ n` of nested cuts and are compared after extending them to
-the full square.  The one difference is that an empty block is now the empty word rather than
-zero, so the degenerate summands outside the triangle no longer vanish: the extension is not free
-as it is in the reduced case, and it is carried out by `Finset.sum_filter`, which keeps the
-constraint `d ≤ c` as an explicit `if`.  Coassociativity is then `Finset.sum_comm` all the same.
+consecutive letters, {forward}`TauCeti.TensorWords.subword`. In both cases the two iterated
+coproducts are indexed by the triangle $`0 \le d \le c \le n` of nested cuts and are compared after
+extending them to the full square. The one difference is that an empty block is now the empty word
+rather than zero, so the degenerate summands outside the triangle no longer vanish: the extension is
+not free as it is in the reduced case, and it is carried out by {name}`Finset.sum_filter`, which
+keeps the constraint $`d \le c` as an explicit {tactic}`if`. Coassociativity is then
+{name}`Finset.sum_comm` all the same.
 
 ## Main definitions
 
-* `TauCeti.TensorWords`: the direct sum of all tensor powers, the empty one included.
-* `TauCeti.TensorWords.deconcatenation`: the sum over every cut of a tensor word.
-* `TauCeti.TensorWords.counit`: the length-zero coefficient.
-* `TauCeti.TensorWords.coaugmentation`: the algebra map, bundled as a coalgebra morphism.
-* `TauCeti.TensorWords.reducedInclusion` and `TauCeti.TensorWords.reducedProjection`: the
-  positive-length words as a direct summand.
-* `TauCeti.TensorWords.map`: apply a linear map to every letter of a tensor word.
+* {forward}`TauCeti.TensorWords`: the direct sum of all tensor powers, the empty one included.
+* {forward}`TauCeti.TensorWords.deconcatenation`: the sum over every cut of a tensor word.
+* {forward}`TauCeti.TensorWords.counit`: the length-zero coefficient.
+* {forward}`TauCeti.TensorWords.coaugmentation`: the algebra map, bundled as a coalgebra morphism.
+* {forward}`TauCeti.TensorWords.reducedInclusion` and
+  {forward}`TauCeti.TensorWords.reducedProjection`: the positive-length words as a direct summand.
+* {forward}`TauCeti.TensorWords.map`: apply a linear map to every letter of a tensor word.
 
 ## Main results
 
-* `TauCeti.TensorWords.instCoalgebra`: tensor words are a coalgebra.
-* `TauCeti.TensorWords.isGroupLikeElem_one`: the empty word is group-like.
-* `TauCeti.TensorWords.deconcatenation_comp_reducedInclusion`: on a word of positive length the
-  coproduct is the reduced coproduct together with its two degenerate cuts.
-* `TauCeti.TensorWords.ker_counit`: the kernel of the counit is the image of the positive-length
-  words under `TauCeti.TensorWords.reducedInclusion`.
-* `TauCeti.TensorWords.map_id`, `TauCeti.TensorWords.map_comp`,
-  `TauCeti.TensorWords.deconcatenation_natural` and `TauCeti.TensorWords.counit_comp_map`: the
-  letterwise maps are homomorphisms, and deconcatenation and the counit are natural with respect to
-  them.
-* `TauCeti.TensorWords.map_comp_reducedInclusion`: on the words of positive length a letterwise map
-  is the inclusion of the corresponding reduced one.
+* {forward}`TauCeti.TensorWords.instCoalgebra`: tensor words are a coalgebra.
+* {forward}`TauCeti.TensorWords.isGroupLikeElem_one`: the empty word is group-like.
+* {forward}`TauCeti.TensorWords.deconcatenation_comp_reducedInclusion`: on a word of positive length
+  the coproduct is the reduced coproduct together with its two degenerate cuts.
+* {forward}`TauCeti.TensorWords.ker_counit`: the kernel of the counit is the image of the
+  positive-length words under {forward}`TauCeti.TensorWords.reducedInclusion`.
+* {forward}`TauCeti.TensorWords.map_id`, {forward}`TauCeti.TensorWords.map_comp`,
+  {forward}`TauCeti.TensorWords.deconcatenation_natural` and
+  {forward}`TauCeti.TensorWords.counit_comp_map`: the letterwise maps are homomorphisms, and
+  deconcatenation and the counit are natural with respect to them.
+* {forward}`TauCeti.TensorWords.map_comp_reducedInclusion`: on the words of positive length a
+  letterwise map is the inclusion of the corresponding reduced one.
 
 ## References
 
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.1 and 3.6.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.1 and 3.6.
 -/
 
 public section
@@ -320,10 +325,12 @@ section Subword
 
 variable {M : Type uM} [AddCommMonoid M] [Module R M]
 
-/-- The tensor word `x a ⊗ ⋯ ⊗ x (a + b - 1)`, of length `b` and starting at position `a`.
+/-- The tensor word $`x a \otimes \cdots \otimes x (a + b - 1)`, of length {lean}`b` and starting at
+position {lean}`a`.
 
-It is zero when the requested block runs past the end of `x`, and is `1` when the block is empty
-and starts inside the tuple (`a ≤ n`); the intended range of the definition is `a + b ≤ n`. -/
+It is zero when the requested block runs past the end of {lean}`x`, and is $`1` when the block is
+empty and starts inside the tuple ($`a \le n`); the intended range of the definition is
+$`a + b \le n`. -/
 noncomputable def subword {n : ℕ} (x : Fin n → M) (a b : ℕ) : TensorWords R M :=
   if h : a + b ≤ n then
     of R M b (PiTensorProduct.tprod R fun j : Fin b ↦ x ⟨a + j.val, by have := j.isLt; omega⟩)
@@ -430,7 +437,7 @@ private theorem rTensor_deconcatenation_subword {n : ℕ} (y : Fin n → M) (a b
   simp only [Finset.mem_range, Finset.mem_filter]
   omega
 
-/-- Cutting the right block again gives the sum over the absolute position `q` of the second cut,
+/-- Cutting the right block again gives the sum over the absolute position $`q` of the second cut,
 written over the full range of cut positions. -/
 private theorem lTensor_deconcatenation_subword {n : ℕ} (y : Fin n → M) (a b : ℕ) {c : ℕ}
     (hc : c ∈ Finset.range (b + 1)) :
@@ -489,7 +496,7 @@ theorem deconcatenation_coassoc :
   rw [of_tprod_eq_subword R y]
   exact deconcatenation_coassoc_subword R y 0 k
 
-/-- `counit` is a left counit for deconcatenation; only the cut with an empty left block
+/-- {name}`counit` is a left counit for deconcatenation; only the cut with an empty left block
 survives. -/
 theorem rTensor_counit_comp_deconcatenation :
     LinearMap.rTensor (TensorWords R M) (counit R M) ∘ₗ deconcatenation R M =
@@ -507,7 +514,7 @@ theorem rTensor_counit_comp_deconcatenation :
   · intro h
     exact absurd (Finset.mem_range.2 (by omega)) h
 
-/-- `counit` is a right counit for deconcatenation; only the cut with an empty right block
+/-- {name}`counit` is a right counit for deconcatenation; only the cut with an empty right block
 survives. -/
 theorem lTensor_counit_comp_deconcatenation :
     LinearMap.lTensor (TensorWords R M) (counit R M) ∘ₗ deconcatenation R M =
@@ -629,7 +636,7 @@ theorem reducedInclusion_of (n : {n : ℕ // 0 < n}) (z : TensorPower R n.val M)
     subst k
     simp [component_of_of_ne R M n.property.ne']
 
-/-- The retraction of `TauCeti.TensorWords.reducedInclusion` that deletes the empty word. -/
+/-- The retraction of {name}`TauCeti.TensorWords.reducedInclusion` that deletes the empty word. -/
 noncomputable def reducedProjection : TensorWords R M →ₗ[R] ReducedTensorWords R M :=
   DirectSum.toModule R ℕ _ fun n ↦
     if h : 0 < n then ReducedTensorWords.of R M ⟨n, h⟩ else 0
@@ -735,7 +742,7 @@ theorem reducedInclusion_reducedProjection_add_algebraMap_counit (w : TensorWord
     Algebra.linearMap_apply] using h
 
 /-- The kernel of the counit is exactly the image of the positive-length words under
-`TauCeti.TensorWords.reducedInclusion`. -/
+{name}`TauCeti.TensorWords.reducedInclusion`. -/
 theorem ker_counit :
     LinearMap.ker (counit R M) = LinearMap.range (reducedInclusion R M) := by
   apply le_antisymm
@@ -893,8 +900,8 @@ namespace TensorWords
 
 /-- The letters of a tensor word are primitive.
 
-This fires ahead of `TauCeti.TensorWords.deconcatenation_of`, whose right-hand side
-`deconcatenationComponent` has no computation rule for an abstract tensor power. -/
+This fires ahead of {name}`TauCeti.TensorWords.deconcatenation_of`, whose right-hand side
+{name}`deconcatenationComponent` has no computation rule for an abstract tensor power. -/
 @[simp high]
 theorem deconcatenation_of_length_one (z : TensorPower R 1 M) :
     deconcatenation R M (of R M 1 z) =

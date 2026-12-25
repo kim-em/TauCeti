@@ -9,32 +9,37 @@ public import TauCeti.LinearAlgebra.SymmetricAlgebra.Functoriality
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Grading
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Homogeneous
 import TauCeti.Algebra.DirectSum.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semilinear functoriality of symmetric algebras
 
-Let `φ : R →+* S` be a morphism of commutative semirings, `M` an `R`-module and `N` an
-`S`-module. A `φ`-semilinear map `f : M →ₛₗ[φ] N` induces a ring homomorphism
-`SymmetricAlgebra R M →+* SymmetricAlgebra S N`, which is `φ` on scalars and sends the generator
-of `m` to the generator of `f m`. It preserves the homogeneous pieces.
+Let $`\varphi : R \to S` be a morphism of commutative semirings, $`M` an $`R`-module and $`N` an
+$`S`-module. A $`\varphi`-semilinear map $`f : M \to N` induces a ring homomorphism from
+{name}`SymmetricAlgebra` of $`R` and $`M` to {name}`SymmetricAlgebra` of $`S` and $`N`, which is
+$`\varphi` on scalars and sends the generator of $`m` to the generator of $`f(m)`. It preserves the
+homogeneous pieces.
 
-This is the change-of-rings version of `SymmetricAlgebra.map`. For a presheaf of modules over a
-presheaf of rings, the restriction maps are semilinear over the restriction maps of the rings, so
+This is the change-of-rings version of {name}`SymmetricAlgebra.map`. For a presheaf of modules over
+a presheaf of rings, the restriction maps are semilinear over the restriction maps of the rings, so
 this construction is what makes the sectionwise symmetric algebras and symmetric powers of a
 presheaf of modules into presheaves.
 
 ## Main declarations
 
-* `SymmetricAlgebra.mapₛₗ`: the ring homomorphism induced by a semilinear map;
-* `SymmetricAlgebra.mapₛₗ_comp_mapₛₗ`, `SymmetricAlgebra.mapₛₗ_mapₛₗ_eq` and
-  `SymmetricAlgebra.mapₛₗ_eq_id`: functoriality, with the ring homomorphisms and semilinear maps
-  related by pointwise equations, so that they apply to maps that only agree propositionally (as
-  for the restriction maps of a presheaf);
-* `TauCeti.SymmetricAlgebra.mapₛₗ_mem_homogeneousSubmodule` and
-  `TauCeti.SymmetricAlgebra.map_mem_homogeneousSubmodule`: the induced maps preserve degrees;
-* `SymmetricAlgebra.map_decompose`: the algebra map induced by a linear map commutes with
+* {forward}`SymmetricAlgebra.mapₛₗ`: the ring homomorphism induced by a semilinear map;
+* {forward}`SymmetricAlgebra.mapₛₗ_comp_mapₛₗ`, {forward}`SymmetricAlgebra.mapₛₗ_mapₛₗ_eq` and
+  {forward}`SymmetricAlgebra.mapₛₗ_eq_id`: functoriality, with the ring homomorphisms and semilinear
+  maps related by pointwise equations, so that they apply to maps that only agree propositionally
+  (as for the restriction maps of a presheaf);
+* {forward}`TauCeti.SymmetricAlgebra.mapₛₗ_mem_homogeneousSubmodule` and
+  {forward}`TauCeti.SymmetricAlgebra.map_mem_homogeneousSubmodule`: the induced maps preserve
+  degrees;
+* {forward}`SymmetricAlgebra.map_decompose`: the algebra map induced by a linear map commutes with
   taking homogeneous components;
-* `TauCeti.SymmetricAlgebra.homogeneousSubmoduleMapₛₗ`: the induced semilinear map between
+* {forward}`TauCeti.SymmetricAlgebra.homogeneousSubmoduleMapₛₗ`: the induced semilinear map between
   homogeneous pieces of the same degree.
 -/
 
@@ -51,8 +56,9 @@ variable [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module S N] [AddCommM
   [Module T P]
 variable {φ : R →+* S} {ψ : S →+* T} {χ : R →+* T}
 
-/-- The ring homomorphism between symmetric algebras induced by a semilinear map `f : M →ₛₗ[φ] N`:
-it is `φ` on scalars and sends the generator of `m` to the generator of `f m`. -/
+/-- The ring homomorphism between symmetric algebras induced by a semilinear map
+{lean}`f : M →ₛₗ[φ] N`: it is {lean}`φ` on scalars and sends the generator of $`m` to the generator
+of $`f(m)`. -/
 noncomputable def mapₛₗ (f : M →ₛₗ[φ] N) : SymmetricAlgebra R M →+* SymmetricAlgebra S N :=
   letI : Algebra R (SymmetricAlgebra S N) :=
     ((algebraMap S (SymmetricAlgebra S N)).comp φ).toAlgebra
@@ -84,7 +90,7 @@ theorem mapₛₗ_smul (f : M →ₛₗ[φ] N) (r : R) (x : SymmetricAlgebra R M
     mapₛₗ f (r • x) = φ r • mapₛₗ f x := by
   rw [Algebra.smul_def, map_mul, mapₛₗ_algebraMap, ← Algebra.smul_def]
 
-/-- For a linear map, the induced ring homomorphism underlies `SymmetricAlgebra.map`. -/
+/-- For a linear map, the induced ring homomorphism underlies {name}`SymmetricAlgebra.map`. -/
 theorem mapₛₗ_eq_map {N' : Type*} [AddCommMonoid N'] [Module R N'] (f : M →ₗ[R] N') :
     mapₛₗ f = (map R f : SymmetricAlgebra R M →+* SymmetricAlgebra R N') := by
   ext x <;> simp
@@ -105,7 +111,7 @@ theorem mapₛₗ_comp_mapₛₗ (f : M →ₛₗ[φ] N) (g : N →ₛₗ[ψ] P)
 
 /-- Two composites of ring homomorphisms induced by semilinear maps agree when the composite ring
 homomorphisms agree and the composite semilinear maps agree pointwise. Unlike
-`SymmetricAlgebra.mapₛₗ_comp_mapₛₗ`, it needs no semilinear map over the composite ring
+{name}`SymmetricAlgebra.mapₛₗ_comp_mapₛₗ`, it needs no semilinear map over the composite ring
 homomorphism. -/
 theorem mapₛₗ_mapₛₗ_eq {S' N' : Type*} [CommSemiring S'] [AddCommMonoid N'] [Module S' N']
     {φ' : R →+* S'} {ψ' : S' →+* T} (f : M →ₛₗ[φ] N) (g : N →ₛₗ[ψ] P) (f' : M →ₛₗ[φ'] N')
@@ -139,8 +145,8 @@ theorem mapₛₗ_mem_homogeneousSubmodule (f : M →ₛₗ[φ] N) {n : ℕ}
       rw [map_mul, mapₛₗ_ι, Nat.succ_eq_add_one, Nat.add_comm]
       exact SetLike.mul_mem_graded (ι_mem_homogeneousSubmodule S N (f y)) ih
 
-/-- The semilinear map between degree-`n` homogeneous pieces induced by a semilinear map: the
-restriction of `SymmetricAlgebra.mapₛₗ`. -/
+/-- The semilinear map between degree-{lean}`n` homogeneous pieces induced by a semilinear map: the
+restriction of {name}`SymmetricAlgebra.mapₛₗ`. -/
 noncomputable def homogeneousSubmoduleMapₛₗ (f : M →ₛₗ[φ] N) (n : ℕ) :
     homogeneousSubmodule R M n →ₛₗ[φ] homogeneousSubmodule S N n where
   toFun x := ⟨mapₛₗ f x, mapₛₗ_mem_homogeneousSubmodule f x.property⟩
@@ -148,7 +154,7 @@ noncomputable def homogeneousSubmoduleMapₛₗ (f : M →ₛₗ[φ] N) (n : ℕ
   map_smul' r x := Subtype.ext (_root_.SymmetricAlgebra.mapₛₗ_smul f r x.val)
 
 /-- The map between homogeneous pieces induced by a semilinear map is computed in the symmetric
-algebra by `SymmetricAlgebra.mapₛₗ`. -/
+algebra by {name}`SymmetricAlgebra.mapₛₗ`. -/
 @[simp]
 theorem coe_homogeneousSubmoduleMapₛₗ_apply (f : M →ₛₗ[φ] N) (n : ℕ)
     (x : homogeneousSubmodule R M n) :
@@ -172,8 +178,9 @@ open TauCeti.SymmetricAlgebra (homogeneousSubmodule map_mem_homogeneousSubmodule
 variable {R : Type u₁} {M : Type v₁} {N : Type v₂} [CommSemiring R] [AddCommMonoid M] [Module R M]
   [AddCommMonoid N] [Module R N]
 
-/-- The algebra homomorphism induced by a linear map commutes with taking homogeneous components:
-it maps the degree-`n` component of `x` to the degree-`n` component of the image of `x`. -/
+/-- The algebra homomorphism induced by a linear map commutes with taking homogeneous components: it
+maps the degree-{lean}`n` component of {lean}`x` to the degree-{lean}`n` component of the image of
+{lean}`x`. -/
 @[simp]
 theorem map_decompose (f : M →ₗ[R] N) (x : SymmetricAlgebra R M) (n : ℕ) :
     map R f (DirectSum.decompose (homogeneousSubmodule R M) x n : SymmetricAlgebra R M) =

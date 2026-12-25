@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.TensorProduct.Generators
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.TensorProduct.Braiding
 
+set_option doc.verso true
+
 /-!
 # Factor maps into a quadratic tensor product presentation
 
@@ -62,7 +64,7 @@ private theorem eval₂_leftFactor_eq_zero (z : BalancedTensorProduct k A V V) (
       (eval₂_base_ι_eq_zero Q (left_mem_productRelations R P q hz))
 
 /-- The left quadratic quotient maps to the combined presentation by descending its base
-and generator inclusions with `lift`. -/
+and generator inclusions with {name}`lift`. -/
 def includeLeftFactor : RelativeQuadraticAlgebra R →ₐ[k] RelativeQuadraticAlgebra Q :=
   lift R ((base Q).comp iA) ((ι Q).comp l)
     (leftFactorGenerator_smul R P q) (leftFactorGenerator_op_smul R P q)
@@ -97,7 +99,7 @@ private theorem eval₂_rightFactor_eq_zero (z : BalancedTensorProduct k B W W) 
       (eval₂_base_ι_eq_zero Q (right_mem_productRelations R P q hz))
 
 /-- The right quadratic quotient maps to the combined presentation by descending its base
-and generator inclusions with `lift`. -/
+and generator inclusions with {name}`lift`. -/
 def includeRightFactor : RelativeQuadraticAlgebra P →ₐ[k] RelativeQuadraticAlgebra Q :=
   lift P ((base Q).comp iB) ((ι Q).comp r)
     (rightFactorGenerator_smul R P q) (rightFactorGenerator_op_smul R P q)

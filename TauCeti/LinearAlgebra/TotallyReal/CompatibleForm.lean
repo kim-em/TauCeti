@@ -7,35 +7,40 @@ module
 
 public import TauCeti.LinearAlgebra.TotallyReal.Basic
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bilinear forms compatible with a maximal totally real subspace
 
-Let `J` be a linear endomorphism with `J ∘ J = -1` and `L` a maximal totally real subspace, so
-that every vector is uniquely `a + J b` with `a, b ∈ L`. Write `P` for the projection onto `L`
-along `J L`, that is `L.projection (L.map J) hL.isCompl`. For a bilinear form `g`, the form
+Let $`J` be a linear endomorphism with $`J \circ J = -1` and $`L` a maximal totally real subspace,
+so that every vector is uniquely $`a + J b` with $`a, b \in L`. Write $`P` for the projection onto
+$`L` along $`J L`, that is {name}`Submodule.projection` of $`L` along {name}`Submodule.map` of $`L`
+by $`J`, using the complement {name}`TauCeti.IsMaximalTotallyReal.isCompl` given by hL. For a
+bilinear form $`g`, the form
 
-`g'(v, w) = g(P v, P w) + g(P J v, P J w)`
+$`g'(v, w) = g(P v, P w) + g(P J v, P J w)`
 
-is `J`-invariant, agrees with `g` on `L`, and makes `L` and `J L` orthogonal. It is the only
-bilinear form with these three properties, and it is positive definite when `g` is positive on
-`L`; then `J L` is exactly the orthogonal complement of `L`. This is the pointwise step in the
-construction of a Hermitian metric with `J F = F^⊥` along a totally real subbundle `F`.
+is $`J`-invariant, agrees with $`g` on $`L`, and makes $`L` and $`J L` orthogonal. It is the only
+bilinear form with these three properties, and it is positive definite when $`g` is positive on
+$`L`; then $`J L` is exactly the orthogonal complement of $`L`. This is the pointwise step in the
+construction of a Hermitian metric with $`J F = F^{\perp}` along a totally real subbundle $`F`.
 
 ## Main declarations
 
-* `TauCeti.IsMaximalTotallyReal.compatibleForm`: the form `g'` above.
-* `TauCeti.IsMaximalTotallyReal.compatibleForm_map_map`: `g'` is `J`-invariant.
-* `TauCeti.IsMaximalTotallyReal.eq_compatibleForm`: a `J`-invariant form agreeing with `g` on
-  `L` and making `L` orthogonal to `J L` is `g'`.
-* `TauCeti.IsMaximalTotallyReal.orthogonal_compatibleForm`: `J L` is the `g'`-orthogonal
-  complement of `L` when `g` is positive on `L`.
-* `TauCeti.IsMaximalTotallyReal.orthogonal_eq_map`: `J L` is the orthogonal complement of `L` for
-  every `J`-invariant form, positive on `L`, making `L` orthogonal to `J L`.
+* {forward}`TauCeti.IsMaximalTotallyReal.compatibleForm`: the form $`g'` above.
+* {forward}`TauCeti.IsMaximalTotallyReal.compatibleForm_map_map`: $`g'` is $`J`-invariant.
+* {forward}`TauCeti.IsMaximalTotallyReal.eq_compatibleForm`: a $`J`-invariant form agreeing with
+  $`g` on $`L` and making $`L` orthogonal to $`J L` is $`g'`.
+* {forward}`TauCeti.IsMaximalTotallyReal.orthogonal_compatibleForm`: $`J L` is the $`g'`-orthogonal
+  complement of $`L` when $`g` is positive on $`L`.
+* {forward}`TauCeti.IsMaximalTotallyReal.orthogonal_eq_map`: $`J L` is the orthogonal complement of
+  $`L` for every $`J`-invariant form, positive on $`L`, making $`L` orthogonal to $`J L`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   AMS (2012), Section C.1.
 -/
 
@@ -50,8 +55,8 @@ open LinearMap (BilinForm)
 variable {R E : Type*} [CommRing R] [AddCommGroup E] [Module R E]
   {J : E →ₗ[R] E} {L : Submodule R E}
 
-/-- The bilinear form `g'(v, w) = g(P v, P w) + g(P J v, P J w)` built from `g` and the
-projection `P` onto `L` along `J L`. -/
+/-- The bilinear form $`g'(v, w) = g(P v, P w) + g(P J v, P J w)` built from {lean}`g` and the
+projection $`P` onto {lean}`L` along $`J L`. -/
 def compatibleForm (hL : IsMaximalTotallyReal J L) (g : BilinForm R E) : BilinForm R E :=
   g.compl₁₂ (L.projection (L.map J) hL.isCompl) (L.projection (L.map J) hL.isCompl) +
     g.compl₁₂ (L.projection (L.map J) hL.isCompl ∘ₗ J) (L.projection (L.map J) hL.isCompl ∘ₗ J)
@@ -64,7 +69,7 @@ theorem compatibleForm_apply (hL : IsMaximalTotallyReal J L) (g : BilinForm R E)
         g (L.projection (L.map J) hL.isCompl (J v)) (L.projection (L.map J) hL.isCompl (J w)) := by
   simp [compatibleForm]
 
-/-- The compatible form of a form symmetric on `L` is symmetric. -/
+/-- The compatible form of a form symmetric on {lean}`L` is symmetric. -/
 theorem isSymm_compatibleForm (hL : IsMaximalTotallyReal J L) {g : BilinForm R E}
     (hg : ∀ a ∈ L, ∀ b ∈ L, g a b = g b a) : (hL.compatibleForm g).IsSymm :=
   LinearMap.BilinForm.isSymm_def.2 fun v w ↦ by
@@ -72,18 +77,19 @@ theorem isSymm_compatibleForm (hL : IsMaximalTotallyReal J L) {g : BilinForm R E
     rw [hg _ (L.projection_apply_mem hL.isCompl v) _ (L.projection_apply_mem hL.isCompl w),
       hg _ (L.projection_apply_mem hL.isCompl (J v)) _ (L.projection_apply_mem hL.isCompl (J w))]
 
-/-- On `L`, the compatible form pairs a vector of `L` with `w` through the projection of `w`. -/
+/-- On {lean}`L`, the compatible form pairs a vector of {lean}`L` with {lean}`w` through the
+projection of {lean}`w`. -/
 theorem compatibleForm_apply_of_mem (hL : IsMaximalTotallyReal J L) (g : BilinForm R E)
     {a : E} (ha : a ∈ L) (w : E) :
     hL.compatibleForm g a w = g a (L.projection (L.map J) hL.isCompl w) := by
   simp [Submodule.projection_apply_of_mem_left hL.isCompl ha, hL.projection_map_of_mem ha]
 
-/-- The compatible form agrees with `g` on `L`. -/
+/-- The compatible form agrees with {lean}`g` on {lean}`L`. -/
 theorem compatibleForm_apply_of_mem_of_mem (hL : IsMaximalTotallyReal J L) (g : BilinForm R E)
     {a b : E} (ha : a ∈ L) (hb : b ∈ L) : hL.compatibleForm g a b = g a b := by
   rw [hL.compatibleForm_apply_of_mem g ha, Submodule.projection_apply_of_mem_left hL.isCompl hb]
 
-/-- The compatible form makes `L` orthogonal to `J L`. -/
+/-- The compatible form makes {lean}`L` orthogonal to $`J L`. -/
 theorem compatibleForm_apply_map (hL : IsMaximalTotallyReal J L) (g : BilinForm R E)
     {a b : E} (ha : a ∈ L) (hb : b ∈ L) : hL.compatibleForm g a (J b) = 0 := by
   rw [hL.compatibleForm_apply_of_mem g ha, hL.projection_map_of_mem hb, map_zero]
@@ -91,7 +97,7 @@ theorem compatibleForm_apply_map (hL : IsMaximalTotallyReal J L) (g : BilinForm 
 variable (hJ : J ∘ₗ J = -LinearMap.id)
 
 include hJ in
-/-- The compatible form is invariant under `J`. -/
+/-- The compatible form is invariant under {lean}`J`. -/
 theorem compatibleForm_map_map (hL : IsMaximalTotallyReal J L) (g : BilinForm R E) (v w : E) :
     hL.compatibleForm g (J v) (J w) = hL.compatibleForm g v w := by
   simp only [compatibleForm_apply, hL.projection_map_map hJ, map_neg, LinearMap.neg_apply,
@@ -99,8 +105,9 @@ theorem compatibleForm_map_map (hL : IsMaximalTotallyReal J L) (g : BilinForm R 
   exact add_comm _ _
 
 include hJ in
-/-- **Uniqueness of the compatible form.** A `J`-invariant bilinear form which agrees with `g`
-on `L` and makes `L` orthogonal to `J L` is the compatible form of `g`. -/
+/-- *Uniqueness of the compatible form.* A {lean}`J`-invariant bilinear form which agrees with
+{lean}`g` on {lean}`L` and makes {lean}`L` orthogonal to $`J L` is the compatible form of {lean}`g`.
+-/
 theorem eq_compatibleForm (hL : IsMaximalTotallyReal J L) {g h : BilinForm R E}
     (hJh : ∀ v w, h (J v) (J w) = h v w) (hLg : ∀ a ∈ L, ∀ b ∈ L, h a b = g a b)
     (hLJ : ∀ a ∈ L, ∀ b ∈ L, h a (J b) = 0) : h = hL.compatibleForm g := by
@@ -118,8 +125,8 @@ theorem eq_compatibleForm (hL : IsMaximalTotallyReal J L) {g h : BilinForm R E}
     hJL _ _ hb ha']
   ring
 
-/-- The compatible form is characterized by `J`-invariance, agreement with `g` on `L`, and
-orthogonality of `L` and `J L`. -/
+/-- The compatible form is characterized by {lean}`J`-invariance, agreement with {lean}`g` on
+{lean}`L`, and orthogonality of {lean}`L` and $`J L`. -/
 theorem eq_compatibleForm_iff (hL : IsMaximalTotallyReal J L) (hJ : J ∘ₗ J = -LinearMap.id)
     {g h : BilinForm R E} :
     h = hL.compatibleForm g ↔ (∀ v w, h (J v) (J w) = h v w) ∧
@@ -135,7 +142,7 @@ section Ordered
 variable [PartialOrder R]
 
 include hJ in
-/-- The compatible form is positive definite when `g` is positive on `L`. -/
+/-- The compatible form is positive definite when {lean}`g` is positive on {lean}`L`. -/
 theorem compatibleForm_pos [IsOrderedAddMonoid R] (hL : IsMaximalTotallyReal J L)
     {g : BilinForm R E} (hg : ∀ a ∈ L, a ≠ 0 → 0 < g a a) {v : E} (hv : v ≠ 0) :
     0 < hL.compatibleForm g v v := by
@@ -154,8 +161,8 @@ theorem compatibleForm_pos [IsOrderedAddMonoid R] (hL : IsMaximalTotallyReal J L
   · exact add_pos_of_pos_of_nonneg (hg _ (L.projection_apply_mem hL.isCompl v) hP)
       (hnn _ (L.projection_apply_mem hL.isCompl _))
 
-/-- **`J L = L^⊥`.** When `g` is positive on `L`, the `J`-image of `L` is the orthogonal
-complement of `L` for the compatible form. -/
+/-- *$`J L = L^{\perp}`.* When {lean}`g` is positive on {lean}`L`, the {lean}`J`-image of {lean}`L`
+is the orthogonal complement of {lean}`L` for the compatible form. -/
 theorem orthogonal_compatibleForm (hL : IsMaximalTotallyReal J L) {g : BilinForm R E}
     (hg : ∀ a ∈ L, a ≠ 0 → 0 < g a a) :
     (hL.compatibleForm g).orthogonal L = L.map J := by
@@ -171,8 +178,9 @@ theorem orthogonal_compatibleForm (hL : IsMaximalTotallyReal J L) {g : BilinForm
     exact hL.compatibleForm_apply_map g ha hb
 
 include hJ in
-/-- **`J L = L^⊥` for a `J`-invariant form.** If a `J`-invariant form `h`, positive on `L`, makes
-`L` orthogonal to `J L`, then `J L` is the whole orthogonal complement of `L` for `h`. -/
+/-- *$`J L = L^{\perp}` for a {lean}`J`-invariant form.* If a {lean}`J`-invariant form {lean}`h`,
+positive on {lean}`L`, makes {lean}`L` orthogonal to $`J L`, then $`J L` is the whole orthogonal
+complement of {lean}`L` for {lean}`h`. -/
 theorem orthogonal_eq_map (hL : IsMaximalTotallyReal J L) {h : BilinForm R E}
     (hJh : ∀ v w, h (J v) (J w) = h v w) (hLJ : ∀ a ∈ L, ∀ b ∈ L, h a (J b) = 0)
     (hpos : ∀ a ∈ L, a ≠ 0 → 0 < h a a) : h.orthogonal L = L.map J := by

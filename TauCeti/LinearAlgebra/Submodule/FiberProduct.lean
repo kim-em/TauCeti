@@ -8,35 +8,39 @@ module
 public import Mathlib.Algebra.Module.Submodule.Range
 import Mathlib.LinearAlgebra.Span.Defs
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transversality of iterated linear fibre products
 
-Let `a : U → P`, `b : V → P`, `c : V → Q` and `d : W → Q` be linear maps. The fibre product of
-`a` and `b` consists of the pairs `(u, v)` with `a u = b v`; the vectors `v` occurring in it form
-the submodule `b⁻¹(range a)`. So `c` maps the fibre product of `a` and `b` onto
-`c (b⁻¹(range a))`, and the second iterated fibre product, of this map with `d`, is transverse
-when
+Let $`a : U \to P`, $`b : V \to P`, $`c : V \to Q` and $`d : W \to Q` be linear maps. The fibre
+product of $`a` and $`b` consists of the pairs $`(u, v)` with $`a(u) = b(v)`; the vectors $`v`
+occurring in it form the submodule $`b^{-1}(\operatorname{range} a)`. So $`c` maps the fibre product
+of $`a` and $`b` onto $`c(b^{-1}(\operatorname{range} a))`, and the second iterated fibre product,
+of this map with $`d`, is transverse when
 
-`c (b⁻¹(range a)) + range d = Q`.
+$`c(b^{-1}(\operatorname{range} a)) + \operatorname{range} d = Q`.
 
-Regrouping the three spaces the other way, the map `b` sends the fibre product of `c` and `d`
-onto `b (c⁻¹(range d))`, and the other iterated fibre product is transverse when
+Regrouping the three spaces the other way, the map $`b` sends the fibre product of $`c` and $`d`
+onto $`b(c^{-1}(\operatorname{range} d))`, and the other iterated fibre product is transverse when
 
-`range a + b (c⁻¹(range d)) = P`.
+$`\operatorname{range} a + b(c^{-1}(\operatorname{range} d)) = P`.
 
-If `a` and `b` are transverse, `range a + range b = P`, the first condition implies the second
-(`LinearMap.range_sup_map_comap_range_eq_top`). So when both inner pairs are transverse, the two
-outer conditions are equivalent (`LinearMap.map_comap_range_sup_range_eq_top_iff`): each says
-that `(u, v, w) ↦ (a u - b v, c v - d w)` is onto `P × Q`. This is the tangent-space content of
-the associativity of transverse composition of correspondences.
+If $`a` and $`b` are transverse, $`\operatorname{range} a + \operatorname{range} b = P`, the first
+condition implies the second ({forward}`LinearMap.range_sup_map_comap_range_eq_top`). So when both
+inner pairs are transverse, the two outer conditions are equivalent
+({forward}`LinearMap.map_comap_range_sup_range_eq_top_iff`): each says that
+$`(u, v, w) \mapsto (a u - b v, c v - d w)` is onto $`P \times Q`. This is the tangent-space content
+of the associativity of transverse composition of correspondences.
 
 ## Main results
 
-* `LinearMap.range_sup_map_comap_range_eq_top`: transversality of the iterated fibre product in
-  one grouping gives it in the other, when the first pair is transverse.
-* `LinearMap.map_comap_range_sup_range_eq_top_iff`: the two groupings are equivalent when both
-  inner pairs are transverse.
+* {forward}`LinearMap.range_sup_map_comap_range_eq_top`: transversality of the iterated fibre
+  product in one grouping gives it in the other, when the first pair is transverse.
+* {forward}`LinearMap.map_comap_range_sup_range_eq_top_iff`: the two groupings are equivalent when
+  both inner pairs are transverse.
 -/
 
 public section
@@ -47,9 +51,11 @@ variable {R U V W P Q : Type*} [Ring R] [AddCommGroup U] [AddCommGroup V] [AddCo
   [AddCommGroup P] [AddCommGroup Q] [Module R U] [Module R V] [Module R W] [Module R P]
   [Module R Q]
 
-/-- **Regrouping a transverse iterated fibre product.** Let `a : U → P`, `b : V → P`,
-`c : V → Q` and `d : W → Q` be linear maps with `range a + range b = P`. If
-`c (b⁻¹(range a)) + range d = Q`, then `range a + b (c⁻¹(range d)) = P`. -/
+/-- *Regrouping a transverse iterated fibre product.* Let $`a : U \to P`, $`b : V \to P`,
+$`c : V \to Q` and $`d : W \to Q` be linear maps with
+$`\operatorname{range} a + \operatorname{range} b = P`. If
+$`c(b^{-1}(\operatorname{range} a)) + \operatorname{range} d = Q`, then
+$`\operatorname{range} a + b(c^{-1}(\operatorname{range} d)) = P`. -/
 theorem range_sup_map_comap_range_eq_top (a : U →ₗ[R] P) (b : V →ₗ[R] P) (c : V →ₗ[R] Q)
     (d : W →ₗ[R] Q) (hab : range a ⊔ range b = ⊤)
     (h : ((range a).comap b).map c ⊔ range d = ⊤) :
@@ -67,10 +73,12 @@ theorem range_sup_map_comap_range_eq_top (a : U →ₗ[R] P) (b : V →ₗ[R] P)
   · rw [map_add, map_sub, hu₁]
     abel
 
-/-- **The transversality of an iterated linear fibre product is independent of the grouping.**
-For linear maps `a : U → P`, `b : V → P`, `c : V → Q` and `d : W → Q` with
-`range a + range b = P` and `range c + range d = Q`, the condition
-`c (b⁻¹(range a)) + range d = Q` holds exactly when `range a + b (c⁻¹(range d)) = P`. -/
+/-- *The transversality of an iterated linear fibre product is independent of the grouping.* For
+linear maps $`a : U \to P`, $`b : V \to P`, $`c : V \to Q` and $`d : W \to Q` with
+$`\operatorname{range} a + \operatorname{range} b = P` and
+$`\operatorname{range} c + \operatorname{range} d = Q`, the condition
+$`c(b^{-1}(\operatorname{range} a)) + \operatorname{range} d = Q` holds exactly when
+$`\operatorname{range} a + b(c^{-1}(\operatorname{range} d)) = P`. -/
 theorem map_comap_range_sup_range_eq_top_iff {a : U →ₗ[R] P} {b : V →ₗ[R] P} {c : V →ₗ[R] Q}
     {d : W →ₗ[R] Q} (hab : range a ⊔ range b = ⊤) (hcd : range c ⊔ range d = ⊤) :
     ((range a).comap b).map c ⊔ range d = ⊤ ↔ range a ⊔ ((range d).comap c).map b = ⊤ :=

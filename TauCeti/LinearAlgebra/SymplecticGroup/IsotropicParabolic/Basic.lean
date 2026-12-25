@@ -11,76 +11,86 @@ public import TauCeti.LinearAlgebra.Matrix.ColumnRowPartitioned
 public import TauCeti.LinearAlgebra.Matrix.IsometryMatrices.Basic
 import Mathlib.Algebra.Group.Submonoid.Units
 import TauCeti.Data.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stabilizer of an isotropic subspace in a symplectic group
 
-Let `R` be a commutative ring and split the coordinates of a free module as `ι ⊕ κ ⊕ ι`. On the
-middle block fix a Gram matrix `J₀` with `J₀ᵀ = -J₀`, and on the whole module the Gram matrix
+Let $`R` be a commutative ring and split the coordinates of a free module as
+$`\iota \oplus \kappa \oplus \iota`. On the middle block fix a Gram matrix $`J_0` with
+$`J_0^T = -J_0`, and on the whole module the Gram matrix
 
-```text
+```
          [  0   0   1 ]
     Ω =  [  0   J₀  0 ]      (`TauCeti.IsotropicParabolic.form ι J₀`).
          [ -1   0   0 ]
 ```
 
-The first block `U = R^ι` (`TauCeti.IsotropicParabolic.isotropicSubmodule`) is isotropic for `Ω`;
-when `Ω` is nondegenerate its orthogonal is `U ⊕ R^κ`. For instance, for `m = r + s`, `ι = Fin r`,
-`κ = Fin (2 * s)` and `J₀ = [[0, 1], [-1, 0]]`, the form `Ω` is the standard alternating form of
-rank `2m` written in a symplectic basis `u₁, …, u_r, u_{r+1}, …, u_m, f_{r+1}, …, f_m, f₁, …, f_r`
-with `ω(uᵢ, fᵢ) = 1`, and `U` is spanned by `u₁, …, u_r`.
+The first block $`U = R^{\iota}` ({forward}`TauCeti.IsotropicParabolic.isotropicSubmodule`) is
+isotropic for $`\Omega`; when $`\Omega` is nondegenerate its orthogonal is $`U \oplus R^{\kappa}`.
+For instance, for $`m = r + s`, {forward_lean}`ι = Fin r`, {forward_lean}`κ = Fin (2 * s)` and
+$`J_0 = [[0, 1], [-1, 0]]`, the form $`\Omega` is the standard alternating form of rank $`2m`
+written in a symplectic basis
+$`u_1, \ldots, u_r, u_{r+1}, \ldots, u_m, f_{r+1}, \ldots, f_m, f_1, \ldots, f_r` with
+$`\omega(u_i, f_i) = 1`, and $`U` is spanned by $`u_1, \ldots, u_r`.
 
-The matrices `g` with `gᵀ Ω g = Ω` mapping `U` into itself form the submonoid
-`TauCeti.IsotropicParabolic.stabilizer ι J₀`, the stabilizer `P` of `U`. Its elements are
-exactly the block upper triangular symplectic matrices: a symplectic matrix preserving `U` also
-preserves `U ⊕ R^κ` (`TauCeti.IsotropicParabolic.toBlocks₂₁_toBlocks₂₂_eq_zero`). This file
-proves that `P` is the product of a Levi part and a unipotent part:
+The matrices $`g` with $`g^T \Omega g = \Omega` mapping $`U` into itself form the submonoid
+{forward}`TauCeti.IsotropicParabolic.stabilizer` (applied to $`\iota` and $`J_0`), the stabilizer
+$`P` of $`U`. Its elements are exactly the block upper triangular symplectic matrices: a
+symplectic matrix preserving $`U` also preserves
+$`U \oplus R^{\kappa}` ({forward}`TauCeti.IsotropicParabolic.toBlocks₂₁_toBlocks₂₂_eq_zero`). This
+file proves that $`P` is the product of a Levi part and a unipotent part:
 
-```text
+```
                 [ A  0      0   ]                [ 1  Yᵀ J₀  Z ]
     l(A, D)  =  [ 0  D      0   ],   u(Y, Z)  =  [ 0  1      Y ],
                 [ 0  0   A⁻ᵀ    ]                [ 0  0      1 ]
 ```
 
-(`TauCeti.IsotropicParabolic.levi` and `TauCeti.IsotropicParabolic.unipotent`). Here `l(A, D)`
-lies in `P` exactly when `Dᵀ J₀ D = J₀`, and `u(Y, Z)` exactly when `Z - Zᵀ = Yᵀ J₀ Y`. Every
-element of `P` is uniquely a product `u(Y, Z) l(A, D)`, whose coordinates are read off its blocks.
-The unipotent matrices multiply by `(Y, Z)(Y', Z') = (Y + Y', Z + Z' + Yᵀ J₀ Y')`, with inverse
-`(-Y, -Zᵀ)`, and the Levi part normalizes them:
-`l(A, D) u(Y, Z) = u(D Y Aᵀ, A Z Aᵀ) l(A, D)`.
+({forward}`TauCeti.IsotropicParabolic.levi` and {forward}`TauCeti.IsotropicParabolic.unipotent`).
+Here $`l(A, D)` lies in $`P` exactly when $`D^T J_0 D = J_0`, and $`u(Y, Z)` exactly when
+$`Z - Z^T = Y^T J_0 Y`. Every element of $`P` is uniquely a product $`u(Y, Z) l(A, D)`, whose
+coordinates are read off its blocks. The unipotent matrices multiply by
+$`(Y, Z)(Y', Z') = (Y + Y', Z + Z' + Y^T J_0 Y')`, with inverse $`(-Y, -Z^T)`, and the Levi part
+normalizes them: $`l(A, D) u(Y, Z) = u(D Y A^T, A Z A^T) l(A, D)`.
 
-When `J₀` is alternating, so is `Yᵀ J₀ Y`, and it is `Z₀ - Z₀ᵀ` for its strictly upper triangular
-part `Z₀` (`TauCeti.IsotropicParabolic.unipotentBase`). Thus `u(Y, Z)` lies in `P` exactly when
-`Z - Z₀` is symmetric, and `(Y, Z) ↦ (Y, Z - Z₀)` identifies the unipotent part of `P` with the
-pairs of a matrix `Y` and a symmetric matrix (`TauCeti.IsotropicParabolic.unipotentEquiv`). These
-are affine coordinates in every characteristic: no division by `2` is used.
+When $`J_0` is alternating, so is $`Y^T J_0 Y`, and it is $`Z_0 - Z_0^T` for its strictly upper
+triangular part $`Z_0` ({forward}`TauCeti.IsotropicParabolic.unipotentBase`). Thus $`u(Y, Z)` lies
+in $`P` exactly when $`Z - Z_0` is symmetric, and $`(Y, Z) \mapsto (Y, Z - Z_0)` identifies the
+unipotent part of $`P` with the pairs of a matrix $`Y` and a symmetric matrix
+({forward}`TauCeti.IsotropicParabolic.unipotentEquiv`). These are affine coordinates in every
+characteristic: no division by $`2` is used.
 
 ## Main definitions
 
-* `TauCeti.IsotropicParabolic.form`: the Gram matrix `Ω`.
-* `TauCeti.IsotropicParabolic.isotropicSubmodule`: the isotropic subspace `U`.
-* `TauCeti.IsotropicParabolic.stabilizer`: the matrices preserving `Ω` and mapping `U` into `U`.
-* `TauCeti.IsotropicParabolic.levi` and `TauCeti.IsotropicParabolic.unipotent`: the Levi and
-  unipotent matrices `l(A, D)` and `u(Y, Z)`.
-* `TauCeti.IsotropicParabolic.unipotentEquiv`: the affine coordinates of the unipotent part.
+* {forward}`TauCeti.IsotropicParabolic.form`: the Gram matrix $`\Omega`.
+* {forward}`TauCeti.IsotropicParabolic.isotropicSubmodule`: the isotropic subspace $`U`.
+* {forward}`TauCeti.IsotropicParabolic.stabilizer`: the matrices preserving $`\Omega` and mapping
+  $`U` into $`U`.
+* {forward}`TauCeti.IsotropicParabolic.levi` and {forward}`TauCeti.IsotropicParabolic.unipotent`:
+  the Levi and unipotent matrices $`l(A, D)` and $`u(Y, Z)`.
+* {forward}`TauCeti.IsotropicParabolic.unipotentEquiv`: the affine coordinates of the unipotent
+  part.
 
 ## Main results
 
-* `TauCeti.IsotropicParabolic.mem_stabilizer_iff_exists_unipotent_mul_levi`: the elements of
-  `P` are the products `u(Y, Z) l(A, D)` with `Z - Zᵀ = Yᵀ J₀ Y` and `Dᵀ J₀ D = J₀`.
-* `TauCeti.IsotropicParabolic.unipotent_mul_levi_eq`: the factors of an element of `P`, read off
-  its blocks.
-* `TauCeti.IsotropicParabolic.unipotent_mul_levi_inj`: the factorization is unique.
-* `TauCeti.IsotropicParabolic.unipotent_mul_unipotent`,
-  `TauCeti.IsotropicParabolic.unipotent_mul_unipotent_neg_transpose` and
-  `TauCeti.IsotropicParabolic.levi_mul_unipotent`: the multiplication, inverse and conjugation
-  laws of the unipotent part.
-* `TauCeti.IsotropicParabolic.isUnit_of_isRegular_det`: when `det J₀` is a non-zero-divisor,
-  every element of `P` is a unit.
+* {forward}`TauCeti.IsotropicParabolic.mem_stabilizer_iff_exists_unipotent_mul_levi`: the elements
+  of $`P` are the products $`u(Y, Z) l(A, D)` with $`Z - Z^T = Y^T J_0 Y` and $`D^T J_0 D = J_0`.
+* {forward}`TauCeti.IsotropicParabolic.unipotent_mul_levi_eq`: the factors of an element of $`P`,
+  read off its blocks.
+* {forward}`TauCeti.IsotropicParabolic.unipotent_mul_levi_inj`: the factorization is unique.
+* {forward}`TauCeti.IsotropicParabolic.unipotent_mul_unipotent`,
+  {forward}`TauCeti.IsotropicParabolic.unipotent_mul_unipotent_neg_transpose` and
+  {forward}`TauCeti.IsotropicParabolic.levi_mul_unipotent`: the multiplication, inverse and
+  conjugation laws of the unipotent part.
+* {forward}`TauCeti.IsotropicParabolic.isUnit_of_isRegular_det`: when $`\det J_0` is a
+  non-zero-divisor, every element of $`P` is a unit.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §24.6 (symplectic groups and isotropic flags).
+* J. S. Milne, _Algebraic Groups_ (2017), §24.6 (symplectic groups and isotropic flags).
 -/
 
 public section
@@ -94,36 +104,38 @@ variable {R ι κ : Type*} [CommRing R]
 section Definitions
 
 variable (ι) in
-/-- The Gram matrix `[[0, 0, 1], [0, J₀, 0], [-1, 0, 0]]` on the coordinates `ι ⊕ κ ⊕ ι`. The
-first block of coordinates is isotropic for it
-(`TauCeti.IsotropicParabolic.dotProduct_form_mulVec_eq_zero`). -/
+/-- The Gram matrix $`[[0, 0, 1], [0, J_0, 0], [-1, 0, 0]]` on the coordinates
+$`\iota \oplus \kappa \oplus \iota`. The first block of coordinates is isotropic for it
+({forward}`TauCeti.IsotropicParabolic.dotProduct_form_mulVec_eq_zero`). -/
 def form [DecidableEq ι] (J₀ : Matrix κ κ R) : Matrix (ι ⊕ κ ⊕ ι) (ι ⊕ κ ⊕ ι) R :=
   fromBlocks 0 (fromCols 0 1) (fromRows 0 (-1)) (fromBlocks J₀ 0 0 0)
 
-/-- The unipotent matrix `u(Y, Z) = [[1, Yᵀ J₀, Z], [0, 1, Y], [0, 0, 1]]`. For `J₀ᵀ = -J₀` it
-preserves `TauCeti.IsotropicParabolic.form` exactly when `Z - Zᵀ = Yᵀ J₀ Y`
-(`TauCeti.IsotropicParabolic.unipotent_mem_stabilizer_iff`). -/
+/-- The unipotent matrix $`u(Y, Z) = [[1, Y^T J_0, Z], [0, 1, Y], [0, 0, 1]]`. For $`J_0^T = -J_0`
+it preserves {name}`TauCeti.IsotropicParabolic.form` exactly when $`Z - Z^T = Y^T J_0 Y`
+({forward}`TauCeti.IsotropicParabolic.unipotent_mem_stabilizer_iff`). -/
 def unipotent [DecidableEq ι] [Fintype κ] [DecidableEq κ] (J₀ : Matrix κ κ R) (Y : Matrix κ ι R)
     (Z : Matrix ι ι R) : Matrix (ι ⊕ κ ⊕ ι) (ι ⊕ κ ⊕ ι) R :=
   fromBlocks 1 (fromCols (Yᵀ * J₀) Z) 0 (fromBlocks 1 Y 0 1)
 
-/-- The block diagonal matrix `l(A, D) = diag(A, D, A⁻ᵀ)`. It preserves
-`TauCeti.IsotropicParabolic.form` exactly when `Dᵀ J₀ D = J₀`
-(`TauCeti.IsotropicParabolic.levi_mem_stabilizer_iff`). -/
+/-- The block diagonal matrix $`l(A, D) = \operatorname{diag}(A, D, A^{-T})`. It preserves
+{name}`TauCeti.IsotropicParabolic.form` exactly when $`D^T J_0 D = J_0`
+({forward}`TauCeti.IsotropicParabolic.levi_mem_stabilizer_iff`). -/
 noncomputable def levi [Fintype ι] [DecidableEq ι] (A : GL ι R) (D : Matrix κ κ R) :
     Matrix (ι ⊕ κ ⊕ ι) (ι ⊕ κ ⊕ ι) R :=
   fromBlocks A 0 0 (fromBlocks D 0 0 (A : Matrix ι ι R)⁻¹ᵀ)
 
 variable (R ι κ) in
-/-- The submodule of vectors supported on the first block of `ι ⊕ κ ⊕ ι`, isotropic for
-`TauCeti.IsotropicParabolic.form` (`TauCeti.IsotropicParabolic.dotProduct_form_mulVec_eq_zero`). -/
+/-- The submodule of vectors supported on the first block of $`\iota \oplus \kappa \oplus \iota`,
+isotropic for {name}`TauCeti.IsotropicParabolic.form`
+({forward}`TauCeti.IsotropicParabolic.dotProduct_form_mulVec_eq_zero`). -/
 def isotropicSubmodule : Submodule R (ι ⊕ κ ⊕ ι → R) :=
   ⨅ j : κ ⊕ ι, LinearMap.ker (LinearMap.proj (R := R) (φ := fun _ => R) (Sum.inr j))
 
 variable (ι) in
-/-- The stabilizer `P` of the isotropic subspace `TauCeti.IsotropicParabolic.isotropicSubmodule`
-in the symplectic monoid `Matrix.isometryMatrices` of `TauCeti.IsotropicParabolic.form ι J₀`: the
-matrices `g` with `gᵀ Ω g = Ω` mapping the first block into itself. -/
+/-- The stabilizer $`P` of the isotropic subspace
+{name}`TauCeti.IsotropicParabolic.isotropicSubmodule` in the symplectic monoid
+{name}`Matrix.isometryMatrices` of {lean}`TauCeti.IsotropicParabolic.form ι J₀`: the matrices $`g`
+with $`g^T \Omega g = \Omega` mapping the first block into itself. -/
 def stabilizer [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (J₀ : Matrix κ κ R) :
     Submonoid (Matrix (ι ⊕ κ ⊕ ι) (ι ⊕ κ ⊕ ι) R) where
   carrier := {g | g ∈ isometryMatrices (form ι J₀) ∧
@@ -136,24 +148,24 @@ def stabilizer [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (J₀
 
 end Definitions
 
-/-- The blocks of the Gram matrix `TauCeti.IsotropicParabolic.form`. -/
+/-- The blocks of the Gram matrix {name}`TauCeti.IsotropicParabolic.form`. -/
 theorem form_def [DecidableEq ι] (J₀ : Matrix κ κ R) :
     form ι J₀ = fromBlocks 0 (fromCols 0 1) (fromRows 0 (-1)) (fromBlocks J₀ 0 0 0) :=
   (rfl)
 
-/-- The blocks of the unipotent matrix `u(Y, Z)`. -/
+/-- The blocks of the unipotent matrix $`u(Y, Z)`. -/
 theorem unipotent_def [DecidableEq ι] [Fintype κ] [DecidableEq κ] (J₀ : Matrix κ κ R)
     (Y : Matrix κ ι R) (Z : Matrix ι ι R) :
     unipotent J₀ Y Z = fromBlocks 1 (fromCols (Yᵀ * J₀) Z) 0 (fromBlocks 1 Y 0 1) :=
   (rfl)
 
-/-- The blocks of the Levi matrix `l(A, D)`. -/
+/-- The blocks of the Levi matrix $`l(A, D)`. -/
 theorem levi_def [Fintype ι] [DecidableEq ι] (A : GL ι R) (D : Matrix κ κ R) :
     levi A D = fromBlocks A 0 0 (fromBlocks D 0 0 (A : Matrix ι ι R)⁻¹ᵀ) :=
   (rfl)
 
-/-- A vector lies in `TauCeti.IsotropicParabolic.isotropicSubmodule` exactly when its coordinates
-outside the first block vanish. -/
+/-- A vector lies in {name}`TauCeti.IsotropicParabolic.isotropicSubmodule` exactly when its
+coordinates outside the first block vanish. -/
 @[simp]
 theorem mem_isotropicSubmodule {v : ι ⊕ κ ⊕ ι → R} :
     v ∈ isotropicSubmodule R ι κ ↔ ∀ j, v (Sum.inr j) = 0 := by
@@ -161,8 +173,8 @@ theorem mem_isotropicSubmodule {v : ι ⊕ κ ⊕ ι → R} :
 
 variable [Fintype ι] [DecidableEq ι] [Fintype κ]
 
-/-- The subspace `TauCeti.IsotropicParabolic.isotropicSubmodule` is isotropic for
-`TauCeti.IsotropicParabolic.form`. -/
+/-- The subspace {name}`TauCeti.IsotropicParabolic.isotropicSubmodule` is isotropic for
+{name}`TauCeti.IsotropicParabolic.form`. -/
 theorem dotProduct_form_mulVec_eq_zero (J₀ : Matrix κ κ R) {v w : ι ⊕ κ ⊕ ι → R}
     (hv : v ∈ isotropicSubmodule R ι κ) (hw : w ∈ isotropicSubmodule R ι κ) :
     v ⬝ᵥ (form ι J₀ *ᵥ w) = 0 := by
@@ -203,7 +215,7 @@ theorem mem_stabilizer_iff {J₀ : Matrix κ κ R} {g : Matrix (ι ⊕ κ ⊕ ι
 /-! ### The form on block upper triangular matrices -/
 
 omit [DecidableEq κ] in
-/-- The Gram matrix `gᵀ Ω g` of a matrix `g` whose lower left block vanishes. -/
+/-- The Gram matrix $`g^T \Omega g` of a matrix $`g` whose lower left block vanishes. -/
 private theorem transpose_mul_form_mul_fromBlocks (J₀ : Matrix κ κ R) (a : Matrix ι ι R)
     (b : Matrix ι κ R) (c : Matrix ι ι R) (e : Matrix κ κ R) (f : Matrix κ ι R)
     (h : Matrix ι κ R) (k : Matrix ι ι R) :
@@ -217,9 +229,9 @@ private theorem transpose_mul_form_mul_fromBlocks (J₀ : Matrix κ κ R) (a : M
     fromBlocks_add, fromRows_add]
   simp [fromCols_mul_fromBlocks, Matrix.mul_assoc, sub_eq_add_neg, add_comm]
 
-/-- The equations that `gᵀ Ω g = Ω` imposes on the blocks of a matrix `g` whose lower left block
-vanishes: the block `h` vanishes too, so that `g` also preserves the orthogonal of the first
-block, and the remaining blocks are related as stated. -/
+/-- The equations that $`g^T \Omega g = \Omega` imposes on the blocks of a matrix $`g` whose lower
+left block vanishes: the block {lean}`h` vanishes too, so that $`g` also preserves the orthogonal of
+the first block, and the remaining blocks are related as stated. -/
 private theorem block_eqs {J₀ : Matrix κ κ R} {a : Matrix ι ι R}
     {b : Matrix ι κ R} {c : Matrix ι ι R} {e : Matrix κ κ R} {f : Matrix κ ι R}
     {h : Matrix ι κ R} {k : Matrix ι ι R}
@@ -244,8 +256,8 @@ private theorem eq_fromBlocks_of_toBlocks₂₁_eq_zero {g : Matrix (ι ⊕ κ �
         g.toBlocks₂₂.toBlocks₂₂) := by
   rw [fromCols_toCols, fromBlocks_toBlocks, ← hg, fromBlocks_toBlocks]
 
-/-- A symplectic matrix preserving the isotropic subspace `U` also preserves its orthogonal
-`U ⊕ R^κ`: its block in position `(3, 2)` vanishes. -/
+/-- A symplectic matrix preserving the isotropic subspace $`U` also preserves its orthogonal
+$`U \oplus R^{\kappa}`: its block in position $`(3, 2)` vanishes. -/
 theorem toBlocks₂₁_toBlocks₂₂_eq_zero {J₀ : Matrix κ κ R}
     {g : Matrix (ι ⊕ κ ⊕ ι) (ι ⊕ κ ⊕ ι) R} (hg : g ∈ stabilizer ι J₀) :
     g.toBlocks₂₂.toBlocks₂₁ = 0 := by
@@ -261,8 +273,8 @@ theorem isUnit_toBlocks₁₁ {J₀ : Matrix κ κ R} {g : Matrix (ι ⊕ κ ⊕
   · simpa [transpose_mul] using congrArg transpose h₂
   · simpa [transpose_mul] using congrArg transpose h₁
 
-/-- The middle diagonal block of an element of the stabilizer, in position `(2, 2)`, preserves
-`J₀`. -/
+/-- The middle diagonal block of an element of the stabilizer, in position $`(2, 2)`, preserves
+{lean}`J₀`. -/
 theorem toBlocks₂₂_toBlocks₁₁_mem_isometryMatrices {J₀ : Matrix κ κ R}
     {g : Matrix (ι ⊕ κ ⊕ ι) (ι ⊕ κ ⊕ ι) R} (hg : g ∈ stabilizer ι J₀) :
     g.toBlocks₂₂.toBlocks₁₁ ∈ isometryMatrices J₀ := by
@@ -272,7 +284,7 @@ theorem toBlocks₂₂_toBlocks₁₁_mem_isometryMatrices {J₀ : Matrix κ κ 
 /-! ### Levi and unipotent matrices -/
 
 omit [DecidableEq κ] in
-/-- The blocks of the product `u(Y, Z) l(A, D)`. -/
+/-- The blocks of the product $`u(Y, Z) l(A, D)`. -/
 theorem unipotent_mul_levi (J₀ : Matrix κ κ R) (Y : Matrix κ ι R) (Z : Matrix ι ι R)
     (A : GL ι R) (D : Matrix κ κ R) [DecidableEq κ] :
     unipotent J₀ Y Z * levi A D =
@@ -280,8 +292,8 @@ theorem unipotent_mul_levi (J₀ : Matrix κ κ R) (Y : Matrix κ ι R) (Z : Mat
         (fromBlocks D (Y * (A : Matrix ι ι R)⁻¹ᵀ) 0 (A : Matrix ι ι R)⁻¹ᵀ) := by
   simp [unipotent, levi, fromBlocks_multiply, fromCols_mul_fromBlocks]
 
-/-- The Levi part normalizes the unipotent part: `l(A, D) u(Y, Z) = u(D Y Aᵀ, A Z Aᵀ) l(A, D)`
-when `Dᵀ J₀ D = J₀`. -/
+/-- The Levi part normalizes the unipotent part: $`l(A, D) u(Y, Z) = u(D Y A^T, A Z A^T) l(A, D)`
+when $`D^T J_0 D = J_0`. -/
 theorem levi_mul_unipotent {J₀ : Matrix κ κ R} {D : Matrix κ κ R} (hD : Dᵀ * J₀ * D = J₀)
     (A : GL ι R) (Y : Matrix κ ι R) (Z : Matrix ι ι R) :
     levi A D * unipotent J₀ Y Z =
@@ -302,13 +314,13 @@ private theorem transpose_mul_form_mul_unipotent_eq_iff {J₀ : Matrix κ κ R} 
     sub_zero, neg_add_cancel, sub_self, Matrix.one_mul, Matrix.mul_assoc, fromBlocks_inj, true_and]
   rw [sub_eq_zero, sub_eq_iff_eq_add', eq_comm]
 
-/-- The unipotent matrix `u(Y, Z)` lies in the stabilizer exactly when `Z - Zᵀ = Yᵀ J₀ Y`. -/
+/-- The unipotent matrix $`u(Y, Z)` lies in the stabilizer exactly when $`Z - Z^T = Y^T J_0 Y`. -/
 theorem unipotent_mem_stabilizer_iff {J₀ : Matrix κ κ R} (hJ₀ : J₀ᵀ = -J₀) {Y : Matrix κ ι R}
     {Z : Matrix ι ι R} : unipotent J₀ Y Z ∈ stabilizer ι J₀ ↔ Z - Zᵀ = Yᵀ * J₀ * Y := by
   rw [mem_stabilizer_iff, mem_isometryMatrices, transpose_mul_form_mul_unipotent_eq_iff hJ₀]
   simp [unipotent]
 
-/-- The Levi matrix `l(A, D)` lies in the stabilizer exactly when `Dᵀ J₀ D = J₀`. -/
+/-- The Levi matrix $`l(A, D)` lies in the stabilizer exactly when $`D^T J_0 D = J_0`. -/
 theorem levi_mem_stabilizer_iff {J₀ : Matrix κ κ R} {A : GL ι R} {D : Matrix κ κ R} :
     levi A D ∈ stabilizer ι J₀ ↔ Dᵀ * J₀ * D = J₀ := by
   rw [mem_stabilizer_iff, mem_isometryMatrices, levi, ← fromCols_zero,
@@ -346,10 +358,10 @@ private theorem factor_blocks {J₀ : Matrix κ κ R} {a : Matrix ι ι R}
     rw [unipotent_mul_levi, hinv, hA, hb, Matrix.mul_assoc c, h₁, Matrix.mul_one,
       Matrix.mul_assoc f, h₁, Matrix.mul_one]
 
-/-- **The coordinates of an element of the stabilizer.** An element `g` of the stabilizer is
-`u(Y, Z) l(A, D)`, where `A` and `D` are its diagonal blocks in positions `(1, 1)` and `(2, 2)`,
-and `Y` and `Z` are its blocks in positions `(2, 3)` and `(1, 3)` multiplied on the right by
-`Aᵀ`. -/
+/-- *The coordinates of an element of the stabilizer.* An element {lean}`g` of the stabilizer is
+$`u(Y, Z) l(A, D)`, where {lean}`A` and $`D` are its diagonal blocks in positions $`(1, 1)` and
+$`(2, 2)`, and $`Y` and $`Z` are its blocks in positions $`(2, 3)` and $`(1, 3)` multiplied on the
+right by $`A^T`. -/
 theorem unipotent_mul_levi_eq {J₀ : Matrix κ κ R} {g : Matrix (ι ⊕ κ ⊕ ι) (ι ⊕ κ ⊕ ι) R}
     (hg : g ∈ stabilizer ι J₀) (A : GL ι R) (hA : (A : Matrix ι ι R) = g.toBlocks₁₁) :
     unipotent J₀ (g.toBlocks₂₂.toBlocks₁₂ * g.toBlocks₁₁ᵀ) (g.toBlocks₁₂.toCols₂ * g.toBlocks₁₁ᵀ) *
@@ -358,9 +370,9 @@ theorem unipotent_mul_levi_eq {J₀ : Matrix κ κ R} {g : Matrix (ι ⊕ κ ⊕
   rw [h] at hg
   exact (factor_blocks hg A hA).2.2.trans h.symm
 
-/-- **Levi decomposition of the stabilizer of an isotropic subspace.** A matrix lies in the
-stabilizer exactly when it is a product `u(Y, Z) l(A, D)` of a unipotent matrix with
-`Z - Zᵀ = Yᵀ J₀ Y` and a Levi matrix with `Dᵀ J₀ D = J₀`. -/
+/-- *Levi decomposition of the stabilizer of an isotropic subspace.* A matrix lies in the
+stabilizer exactly when it is a product $`u(Y, Z) l(A, D)` of a unipotent matrix with
+$`Z - Z^T = Y^T J_0 Y` and a Levi matrix with $`D^T J_0 D = J_0`. -/
 theorem mem_stabilizer_iff_exists_unipotent_mul_levi {J₀ : Matrix κ κ R} (hJ₀ : J₀ᵀ = -J₀)
     {g : Matrix (ι ⊕ κ ⊕ ι) (ι ⊕ κ ⊕ ι) R} :
     g ∈ stabilizer ι J₀ ↔ ∃ (Y : Matrix κ ι R) (Z : Matrix ι ι R) (A : GL ι R) (D : Matrix κ κ R),
@@ -375,7 +387,7 @@ theorem mem_stabilizer_iff_exists_unipotent_mul_levi {J₀ : Matrix κ κ R} (hJ
   · rintro ⟨Y, Z, A, D, hYZ, hD, rfl⟩
     exact mul_mem ((unipotent_mem_stabilizer_iff hJ₀).2 hYZ) (levi_mem_stabilizer_iff.2 hD)
 
-/-- **Uniqueness of the Levi decomposition.** The factors of `u(Y, Z) l(A, D)` are determined by
+/-- *Uniqueness of the Levi decomposition.* The factors of $`u(Y, Z) l(A, D)` are determined by
 the product. -/
 theorem unipotent_mul_levi_inj {J₀ : Matrix κ κ R} {Y Y' : Matrix κ ι R} {Z Z' : Matrix ι ι R}
     {A A' : GL ι R} {D D' : Matrix κ κ R} :
@@ -395,12 +407,12 @@ theorem unipotent_mul_levi_inj {J₀ : Matrix κ κ R} {Y Y' : Matrix κ ι R} {
 /-! ### The group laws -/
 
 omit [Fintype ι] in
-/-- The unipotent matrix with coordinates `(0, 0)` is the identity. -/
+/-- The unipotent matrix with coordinates $`(0, 0)` is the identity. -/
 @[simp]
 theorem unipotent_zero_zero (J₀ : Matrix κ κ R) : unipotent J₀ (0 : Matrix κ ι R) 0 = 1 := by
   simp [unipotent, ← fromBlocks_one]
 
-/-- The multiplication law `(Y, Z)(Y', Z') = (Y + Y', Z + Z' + Yᵀ J₀ Y')` of the unipotent
+/-- The multiplication law $`(Y, Z)(Y', Z') = (Y + Y', Z + Z' + Y^T J_0 Y')` of the unipotent
 matrices. -/
 @[simp]
 theorem unipotent_mul_unipotent (J₀ : Matrix κ κ R) (Y Y' : Matrix κ ι R) (Z Z' : Matrix ι ι R) :
@@ -410,7 +422,7 @@ theorem unipotent_mul_unipotent (J₀ : Matrix κ κ R) (Y Y' : Matrix κ ι R) 
     transpose_add, Matrix.add_mul, Matrix.mul_assoc, fromCols_add]
   congr 2 <;> abel
 
-/-- The inverse `(Y, Z)⁻¹ = (-Y, -Zᵀ)` of a unipotent matrix in the stabilizer. -/
+/-- The inverse $`(Y, Z)^{-1} = (-Y, -Z^T)` of a unipotent matrix in the stabilizer. -/
 theorem unipotent_mul_unipotent_neg_transpose {J₀ : Matrix κ κ R} {Y : Matrix κ ι R}
     {Z : Matrix ι ι R} (hYZ : Z - Zᵀ = Yᵀ * J₀ * Y) :
     unipotent J₀ Y Z * unipotent J₀ (-Y) (-Zᵀ) = 1 := by
@@ -420,7 +432,7 @@ theorem unipotent_mul_unipotent_neg_transpose {J₀ : Matrix κ κ R} {Y : Matri
   · rw [Matrix.mul_neg, ← hYZ]
     abel
 
-/-- The inverse `(Y, Z)⁻¹ = (-Y, -Zᵀ)` of a unipotent matrix in the stabilizer, on the left. -/
+/-- The inverse $`(Y, Z)^{-1} = (-Y, -Z^T)` of a unipotent matrix in the stabilizer, on the left. -/
 theorem unipotent_neg_transpose_mul_unipotent {J₀ : Matrix κ κ R} {Y : Matrix κ ι R}
     {Z : Matrix ι ι R} (hYZ : Z - Zᵀ = Yᵀ * J₀ * Y) :
     unipotent J₀ (-Y) (-Zᵀ) * unipotent J₀ Y Z = 1 := by
@@ -431,13 +443,13 @@ theorem unipotent_neg_transpose_mul_unipotent {J₀ : Matrix κ κ R} {Y : Matri
     abel
 
 omit [Fintype κ] in
-/-- The Levi matrix with coordinates `(1, 1)` is the identity. -/
+/-- The Levi matrix with coordinates $`(1, 1)` is the identity. -/
 @[simp]
 theorem levi_one_one : levi (1 : GL ι R) (1 : Matrix κ κ R) = 1 := by
   simp [levi, ← fromBlocks_one]
 
 omit [DecidableEq κ] in
-/-- The Levi matrices multiply coordinatewise: `l(A, D) l(A', D') = l(A A', D D')`. -/
+/-- The Levi matrices multiply coordinatewise: $`l(A, D) l(A', D') = l(A A', D D')`. -/
 @[simp]
 theorem levi_mul_levi (A A' : GL ι R) (D D' : Matrix κ κ R) :
     levi A D * levi A' D' = levi (A * A') (D * D') := by
@@ -445,8 +457,8 @@ theorem levi_mul_levi (A A' : GL ι R) (D D' : Matrix κ κ R) :
 
 /-! ### Every element of the stabilizer is a unit -/
 
-/-- If the determinant of `J₀` is a non-zero-divisor, as for the standard symplectic form, every
-element of the stabilizer is invertible in it, so the stabilizer monoid is a group. -/
+/-- If the determinant of {lean}`J₀` is a non-zero-divisor, as for the standard symplectic form,
+every element of the stabilizer is invertible in it, so the stabilizer monoid is a group. -/
 theorem isUnit_of_isRegular_det {J₀ : Matrix κ κ R} (hdet : IsRegular J₀.det)
     (g : stabilizer ι J₀) : IsUnit g := by
   obtain ⟨g, hg⟩ := g
@@ -481,22 +493,23 @@ variable [LinearOrder ι]
 
 omit [DecidableEq ι] [DecidableEq κ] in
 variable (J₀ : Matrix κ κ R) (Y : Matrix κ ι R) in
-/-- The strictly upper triangular part `Z₀` of `Yᵀ J₀ Y`. For alternating `J₀` it satisfies
-`Z₀ - Z₀ᵀ = Yᵀ J₀ Y` (`TauCeti.IsotropicParabolic.unipotentBase_sub_transpose`), so it is a
-base point of the matrices `Z` with `u(Y, Z)` in the stabilizer. -/
+/-- The strictly upper triangular part $`Z_0` of $`Y^T J_0 Y`. For alternating {lean}`J₀` it
+satisfies $`Z_0 - Z_0^T = Y^T J_0 Y`
+({forward}`TauCeti.IsotropicParabolic.unipotentBase_sub_transpose`), so it is a base point of the
+matrices $`Z` with $`u(Y, Z)` in the stabilizer. -/
 def unipotentBase : Matrix ι ι R :=
   of fun i j => if i < j then (Yᵀ * J₀ * Y) i j else 0
 
 omit [Fintype ι] [DecidableEq ι] [DecidableEq κ] in
-/-- The entries of `Z₀`: those of `Yᵀ J₀ Y` strictly above the diagonal, and `0` elsewhere. -/
+/-- The entries of $`Z_0`: those of $`Y^T J_0 Y` strictly above the diagonal, and $`0` elsewhere. -/
 @[simp]
 theorem unipotentBase_apply (J₀ : Matrix κ κ R) (Y : Matrix κ ι R) (i j : ι) :
     unipotentBase J₀ Y i j = if i < j then (Yᵀ * J₀ * Y) i j else 0 :=
   (rfl)
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- For alternating `J₀`, the strictly upper triangular part `Z₀` of `Yᵀ J₀ Y` satisfies
-`Z₀ - Z₀ᵀ = Yᵀ J₀ Y`. -/
+/-- For alternating {lean}`J₀`, the strictly upper triangular part $`Z_0` of $`Y^T J_0 Y` satisfies
+$`Z_0 - Z_0^T = Y^T J_0 Y`. -/
 theorem unipotentBase_sub_transpose {J₀ : Matrix κ κ R} (hJ₀ : J₀.toBilin'.IsAlt)
     (Y : Matrix κ ι R) : unipotentBase J₀ Y - (unipotentBase J₀ Y)ᵀ = Yᵀ * J₀ * Y := by
   -- `Yᵀ J₀ Y` is skew because `J₀` is; its diagonal entry at `i` is the pullback of `J₀` along
@@ -516,8 +529,8 @@ theorem unipotentBase_sub_transpose {J₀ : Matrix κ κ R} (hJ₀ : J₀.toBili
     simp only [transpose_apply, Matrix.neg_apply] at this
     rw [this, neg_neg]
 
-/-- For alternating `J₀`, the unipotent matrix `u(Y, Z)` lies in the stabilizer exactly when
-`Z - Z₀` is symmetric, where `Z₀` is the strictly upper triangular part of `Yᵀ J₀ Y`. -/
+/-- For alternating {lean}`J₀`, the unipotent matrix $`u(Y, Z)` lies in the stabilizer exactly when
+$`Z - Z_0` is symmetric, where $`Z_0` is the strictly upper triangular part of $`Y^T J_0 Y`. -/
 theorem unipotent_mem_stabilizer_iff_isSymm {J₀ : Matrix κ κ R} (hJ₀ : J₀.toBilin'.IsAlt)
     {Y : Matrix κ ι R} {Z : Matrix ι ι R} :
     unipotent J₀ Y Z ∈ stabilizer ι J₀ ↔ (Z - unipotentBase J₀ Y).IsSymm := by
@@ -525,9 +538,9 @@ theorem unipotent_mem_stabilizer_iff_isSymm {J₀ : Matrix κ κ R} (hJ₀ : J�
     ← unipotentBase_sub_transpose hJ₀ Y, IsSymm, transpose_sub,
     sub_eq_sub_iff_sub_eq_sub (a := Zᵀ), ← neg_inj, neg_sub, neg_sub]
 
-/-- **Affine coordinates on the unipotent part.** For alternating `J₀`, the pairs `(Y, Z)` with
-`u(Y, Z)` in the stabilizer correspond to the pairs of a matrix `Y` and a symmetric matrix
-`S = Z - Z₀`. -/
+/-- *Affine coordinates on the unipotent part.* For alternating {lean}`J₀`, the pairs $`(Y, Z)` with
+$`u(Y, Z)` in the stabilizer correspond to the pairs of a matrix $`Y` and a symmetric matrix
+$`S = Z - Z_0`. -/
 def unipotentEquiv {J₀ : Matrix κ κ R} (hJ₀ : J₀.toBilin'.IsAlt) :
     {p : Matrix κ ι R × Matrix ι ι R // unipotent J₀ p.fst p.snd ∈ stabilizer ι J₀} ≃
       Matrix κ ι R × {S : Matrix ι ι R // S.IsSymm} where
@@ -538,7 +551,7 @@ def unipotentEquiv {J₀ : Matrix κ κ R} (hJ₀ : J₀.toBilin'.IsAlt) :
   left_inv p := by ext <;> simp
   right_inv q := by ext <;> simp
 
-/-- The coordinates `(Y, Z - Z₀)` of a unipotent element. -/
+/-- The coordinates $`(Y, Z - Z_0)` of a unipotent element. -/
 @[simp]
 theorem unipotentEquiv_apply {J₀ : Matrix κ κ R} (hJ₀ : J₀.toBilin'.IsAlt)
     (p : {p : Matrix κ ι R × Matrix ι ι R // unipotent J₀ p.fst p.snd ∈ stabilizer ι J₀}) :
@@ -546,7 +559,7 @@ theorem unipotentEquiv_apply {J₀ : Matrix κ κ R} (hJ₀ : J₀.toBilin'.IsAl
       (unipotent_mem_stabilizer_iff_isSymm hJ₀).1 p.property⟩) :=
   (rfl)
 
-/-- The unipotent element `(Y, S + Z₀)` with given affine coordinates `(Y, S)`. -/
+/-- The unipotent element $`(Y, S + Z_0)` with given affine coordinates $`(Y, S)`. -/
 @[simp]
 theorem coe_unipotentEquiv_symm_apply {J₀ : Matrix κ κ R} (hJ₀ : J₀.toBilin'.IsAlt)
     (q : Matrix κ ι R × {S : Matrix ι ι R // S.IsSymm}) :

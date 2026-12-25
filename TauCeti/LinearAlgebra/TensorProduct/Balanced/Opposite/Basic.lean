@@ -8,22 +8,25 @@ module
 public import TauCeti.Algebra.Module.Opposite
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Actions
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Opposite.Congr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reversal of balanced tensors over the opposite base
 
-Over the opposite base the old right action becomes a left action. The new right
-action is the old left action transported through the double-opposite ring equivalence.
-Reversing factors gives a ground-linear equivalence of the balanced tensor products
-(`TauCeti.OppositeBimodule.tensorEquiv`). When the second factor already carries the compatible
-right action over the opposite base, the reversal lands in the original modules
-(`TauCeti.BalancedTensorProduct.reverseEquiv`).
+Over the opposite base the old right action becomes a left action. The new right action is the old
+left action transported through the double-opposite ring equivalence. Reversing factors gives a
+ground-linear equivalence of the balanced tensor products
+({forward}`TauCeti.OppositeBimodule.tensorEquiv`). When the second factor already carries the
+compatible right action over the opposite base, the reversal lands in the original modules
+({forward}`TauCeti.BalancedTensorProduct.reverseEquiv`).
 
 ## Source
 
-Adapted from the unpublished `DGAInfinity-11.1-remaining-milestones` formalisation by
-The Tau Ceti contributors, stage 07 (`07-opposite-and-handedness.patch`, Git tree
-`ad7fc35852ca0d6fa68f4434d8340adbded12535`).
+Adapted from the unpublished DGAInfinity-11.1-remaining-milestones formalisation by
+The Tau Ceti contributors, stage 07 (07-opposite-and-handedness.patch, Git tree
+ad7fc35852ca0d6fa68f4434d8340adbded12535).
 -/
 
 public section
@@ -100,10 +103,10 @@ variable (k : Type u) (S : Type v) {V : Type w} {W : Type x} [CommRing k] [Semir
   [AddCommGroup V] [AddCommGroup W] [Module k V] [Module k W] [Module Sᵐᵒᵖ V] [Module S W]
   [Module Sᵐᵒᵖᵐᵒᵖ W]
 
-/-- Reversing the factors identifies `V ⊗_S W` with `W ⊗_{Sᵐᵒᵖ} V`, for a left `S`-module `W` that
-already carries the compatible right `Sᵐᵒᵖ`-action (the action of `op (op s)` is that of `s`). This
-is `OppositeBimodule.tensorEquiv` followed by the identification of the opposite bimodules with the
-original modules. -/
+/-- Reversing the factors identifies $`V \otimes_S W` with $`W \otimes_{S^{mop}} V`, for a left
+{lean}`S`-module {lean}`W` that already carries the compatible right $`S^{mop}`-action (the action
+of {forward_lean}`op (op s)` is that of $`s`). This is {name}`OppositeBimodule.tensorEquiv` followed
+by the identification of the opposite bimodules with the original modules. -/
 def reverseEquiv (h : ∀ (s : S) (w : W), op (op s) • w = s • w) :
     BalancedTensorProduct k S V W ≃ₗ[k] BalancedTensorProduct k Sᵐᵒᵖ W V :=
   (OppositeBimodule.tensorEquiv k S V W).trans
@@ -124,7 +127,7 @@ theorem reverseEquiv_symm_tmul (h : ∀ (s : S) (w : W), op (op s) • w = s •
     (reverseEquiv k S h).symm (tmul k Sᵐᵒᵖ w v) = tmul k S v w := by
   simp [reverseEquiv]
 
-/-- Reversing the factors is natural: reversing `f ⊗ g` gives `g ⊗ f`. -/
+/-- Reversing the factors is natural: reversing $`f \otimes g` gives $`g \otimes f`. -/
 theorem reverseEquiv_map {V' : Type*} {W' : Type*} [AddCommGroup V'] [AddCommGroup W']
     [Module k V'] [Module k W'] [Module Sᵐᵒᵖ V'] [Module S W'] [Module Sᵐᵒᵖᵐᵒᵖ W']
     (h : ∀ (s : S) (w : W), op (op s) • w = s • w)

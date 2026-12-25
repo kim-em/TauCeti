@@ -15,33 +15,37 @@ import TauCeti.LinearAlgebra.SymmetricAlgebra.BasisComparison
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Evaluation
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Functoriality
 import TauCeti.RingTheory.MvPolynomial.Polarization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polarization in a symmetric algebra
 
-Let `V` be a finite-dimensional vector space over a field `K` of characteristic zero. The
-symmetric algebra `S(V*)` of its dual is the algebra of polynomial functions on `V`: a vector `v`
-evaluates `p : S(V*)` through `SymmetricAlgebra.lift (Module.Dual.eval K V v)`. Call a set
-`S ⊆ V` polynomially dense when the only polynomial function vanishing at every point of `S` is
-zero.
+Let $`V` be a finite-dimensional vector space over a field $`K` of characteristic zero. The
+symmetric algebra $`S(V^*)` of its dual is the algebra of polynomial functions on $`V`: a vector
+$`v` evaluates $`p : S(V^*)` through
+{lean}`fun (K V : Type) [Field K] [AddCommGroup V] [Module K V] (v : V) => SymmetricAlgebra.lift (Module.Dual.eval K V v)`
+(applied to $`K`, $`V` and $`v`). Call a set $`S \subseteq V` polynomially dense when the only
+polynomial function vanishing at every point of $`S` is zero.
 
-The `n`-th powers `v ^ n` of the vectors of a polynomially dense set span the whole degree-`n`
-component of `S(V)`. This is the coordinate-free form of
-`TauCeti.MvPolynomial.span_sum_smul_X_pow_eq_homogeneousSubmodule`, to which it is reduced by a
-basis of `V` and its dual basis: the first identifies `S(V)` with a polynomial ring in which
-`v ^ n` becomes the `n`-th power of the linear form with the coordinates of `v`, and the second
-identifies the polynomial functions on `V` with polynomials in those coordinates.
+The $`n`-th powers $`v^n` of the vectors of a polynomially dense set span the whole degree-$`n`
+component of $`S(V)`. This is the coordinate-free form of
+{name}`TauCeti.MvPolynomial.span_sum_smul_X_pow_eq_homogeneousSubmodule`, to which it is reduced by
+a basis of $`V` and its dual basis: the first identifies $`S(V)` with a polynomial ring in which
+$`v^n` becomes the $`n`-th power of the linear form with the coordinates of $`v`, and the second
+identifies the polynomial functions on $`V` with polynomials in those coordinates.
 
 ## Main results
 
-* `TauCeti.SymmetricAlgebra.span_pow_eq_homogeneous_of_polynomial_vanishing`: the `n`-th powers of
-  the vectors of a polynomially dense set span the degree-`n` component of `S(V)`.
-* `TauCeti.SymmetricAlgebra.span_pow_eq_homogeneousSubmodule`: the `n`-th powers of all vectors
-  span it, for a space `V` of any dimension.
+* {forward}`TauCeti.SymmetricAlgebra.span_pow_eq_homogeneous_of_polynomial_vanishing`: the $`n`-th
+  powers of the vectors of a polynomially dense set span the degree-$`n` component of $`S(V)`.
+* {forward}`TauCeti.SymmetricAlgebra.span_pow_eq_homogeneousSubmodule`: the $`n`-th powers of all
+  vectors span it, for a space $`V` of any dimension.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §23.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §23.1.
 -/
 
 public section
@@ -54,10 +58,10 @@ section FiniteDimensional
 
 variable [AddCommGroup V] [Module K V]
 
-/-- **Polarization.** Over a field of characteristic zero, let `S` be a polynomially dense subset
-of a finite-dimensional space `V`: the only polynomial function `p : S(V*)` vanishing at every
-point of `S` is zero. Then the `n`-th powers of the vectors of `S` span the degree-`n` component
-of the symmetric algebra `S(V)`. -/
+/-- *Polarization.* Over a field of characteristic zero, let {lean}`S` be a polynomially dense
+subset of a finite-dimensional space {lean}`V`: the only polynomial function $`p : S(V^*)` vanishing
+at every point of {lean}`S` is zero. Then the {lean}`n`-th powers of the vectors of {lean}`S` span
+the degree-{lean}`n` component of the symmetric algebra $`S(V)`. -/
 theorem span_pow_eq_homogeneous_of_polynomial_vanishing [FiniteDimensional K V] (S : Set V)
     (hS : ∀ p : SymmetricAlgebra K (Module.Dual K V),
       (∀ v ∈ S, SymmetricAlgebra.lift (Module.Dual.eval K V v) p = 0) → p = 0) (n : ℕ) :
@@ -83,8 +87,9 @@ theorem span_pow_eq_homogeneous_of_polynomial_vanishing [FiniteDimensional K V] 
   rw [Submodule.map_span, himage, map_homogeneousSubmodule_equivMvPolynomial,
     TauCeti.MvPolynomial.span_sum_smul_X_pow_eq_homogeneousSubmodule _ hS' n]
 
-/-- In a finite-dimensional space the whole space is polynomially dense, since `K` is infinite,
-so the `n`-th powers of all vectors span the degree-`n` component of `S(V)`. -/
+/-- In a finite-dimensional space the whole space is polynomially dense, since {lean}`K` is
+infinite, so the {lean}`n`-th powers of all vectors span the degree-{lean}`n` component of $`S(V)`.
+-/
 private theorem span_pow_eq_homogeneousSubmodule_of_finiteDimensional [FiniteDimensional K V]
     (n : ℕ) :
     Submodule.span K (Set.range fun v ↦ SymmetricAlgebra.ι K V v ^ n) =
@@ -103,9 +108,10 @@ end FiniteDimensional
 
 variable [AddCommMonoid V] [Module K V]
 
-/-- **The `n`-th powers span `Sⁿ(V)`.** Over a field of characteristic zero, the `n`-th powers of
-all vectors of `V` span the degree-`n` component of `S(V)`. A product of `n` vectors lies in the
-symmetric algebra of their finite-dimensional span, where the whole space is polynomially dense. -/
+/-- *The {lean}`n`-th powers span $`S^n(V)`.* Over a field of characteristic zero, the {lean}`n`-th
+powers of all vectors of {lean}`V` span the degree-{lean}`n` component of $`S(V)`. A product of
+{lean}`n` vectors lies in the symmetric algebra of their finite-dimensional span, where the whole
+space is polynomially dense. -/
 theorem span_pow_eq_homogeneousSubmodule (n : ℕ) :
     Submodule.span K (Set.range fun v ↦ SymmetricAlgebra.ι K V v ^ n) =
       homogeneousSubmodule K V n := by

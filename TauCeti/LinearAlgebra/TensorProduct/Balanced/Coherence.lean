@@ -7,6 +7,9 @@ module
 
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Associator
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherence of balanced tensor products
@@ -21,18 +24,21 @@ The associativity results only require semirings acting on ground-ring modules. 
 results use algebras, so that their actions are ground-ring linear. No grading, differential,
 flatness, or finiteness assumption is needed for these carrier identities.
 
-The graded counterparts are `GradedModuleCat.bimoduleTensorAssociator_naturality`,
-`GradedModuleCat.bimoduleTensorAssociator_pentagon`,
-`GradedModuleCat.bimoduleTensorAssociator_triangle`, and the graded unitor naturality laws in
-`GradedModuleCat/BimoduleTensor`. Those results use enveloping-module carriers and a lifted
-regular bimodule; these carrier laws also apply without a grading or outer algebra actions.
+The graded counterparts are
+{name (scope := "TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Associator")}`TauCeti.GradedModuleCat.bimoduleTensorAssociator_naturality`,
+{name (scope := "TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Monoidal")}`TauCeti.GradedModuleCat.bimoduleTensorAssociator_pentagon`,
+{name (scope := "TauCeti.Algebra.Category.GradedModuleCat.BimoduleTensor.Monoidal")}`TauCeti.GradedModuleCat.bimoduleTensorAssociator_triangle`,
+and the graded unitor naturality laws in the GradedModuleCat BimoduleTensor files. Those results use
+enveloping-module carriers and a lifted regular bimodule; these carrier laws also apply without a
+grading or outer algebra actions.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Section 6.1 (composition by balanced tensor products).
-* The ordinary tensor-product counterparts are Mathlib's
-  `TensorProduct.map_map_comp_assoc_eq` and `SemimoduleCat.MonoidalCategory.pentagon` and
-  `triangle`.
+* B. Keller, _Deriving DG categories_, Section 6.1 (composition by balanced tensor products).
+* The ordinary tensor-product counterparts are Mathlib's {name}`TensorProduct.map_map_comp_assoc_eq`
+  and
+  {name (scope := "Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic")}`SemimoduleCat.MonoidalCategory.pentagon`
+  and {forward (full := TauCeti.BalancedTensorProduct.triangle)}`triangle`.
 -/
 
 public section
@@ -59,8 +65,8 @@ variable {D Q : Type*} [Semiring D]
   [SMulCommClass C Dᵐᵒᵖ P]
   [AddCommGroup Q] [Module k Q] [Module D Q]
 
-/-- The two reassociation paths from `((M ⊗_B N) ⊗_C P) ⊗_D Q` to
-`M ⊗_B (N ⊗_C (P ⊗_D Q))` agree. -/
+/-- The two reassociation paths from $`((M \otimes_B N) \otimes_C P) \otimes_D Q` to
+$`M \otimes_B (N \otimes_C (P \otimes_D Q))` agree. -/
 theorem pentagon :
     map LinearMap.id (assoc (k := k) (B := C) (C := D)
         (M := N) (N := P) (P := Q)).toLinearMap

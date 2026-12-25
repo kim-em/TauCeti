@@ -8,38 +8,44 @@ module
 public import Mathlib.LinearAlgebra.Dimension.Free
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Isometry
 import TauCeti.RingTheory.Artinian.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Signed hermitian spaces over the split quadratic algebra `F × F`
+# Signed hermitian spaces over the split quadratic algebra $`F \times F`
 
-Let `F` be a field and `E = F × F` the split quadratic étale `F`-algebra, with the involution
-`σ (a, b) = (b, a)` exchanging the factors. (This is not Mathlib's componentwise `star` on a
-product, which is why the involution is an explicit ring homomorphism.) Over `E`, signed hermitian
-spaces have no invariant besides their rank: a finite free `ε`-hermitian space `(V, h)` of rank `n`
-is isometric to `E^n` with the form `h a b = ∑ σ (a i) * (ε, 1) * b i`
-(`TauCeti.SignedHermitianSpace.exists_linearEquiv_form_eq_sum_split`), so any two of the same
-rank are isometric (`TauCeti.SignedHermitianSpace.equivalent_of_finrank_eq_split`). Witt
-cancellation over `E` follows by counting ranks
-(`TauCeti.SignedHermitianSpace.equivalent_of_equivalent_prod_split`). For `ε = 1` the model is
-the standard form `∑ σ (a i) * b i`.
+Let $`F` be a field and $`E = F \times F` the split quadratic étale $`F`-algebra, with the
+involution $`\sigma (a, b) = (b, a)` exchanging the factors. (This is not Mathlib's componentwise
+{name}`star` on a product, which is why the involution is an explicit ring homomorphism.) Over $`E`,
+signed hermitian spaces have no invariant besides their rank: a finite free $`\varepsilon`-hermitian
+space $`(V, h)` of rank $`n` is isometric to $`E^n` with the form
+$`h(a, b) = \sum_i \sigma(a(i)) \cdot (\varepsilon, 1) \cdot b(i)`
+({forward}`TauCeti.SignedHermitianSpace.exists_linearEquiv_form_eq_sum_split`), so any two of the
+same rank are isometric ({forward}`TauCeti.SignedHermitianSpace.equivalent_of_finrank_eq_split`).
+Witt cancellation over $`E` follows by counting ranks
+({forward}`TauCeti.SignedHermitianSpace.equivalent_of_equivalent_prod_split`). For
+$`\varepsilon = 1` the model is the standard form $`\sum_i \sigma(a(i)) \cdot b(i)`.
 
-The proof uses the idempotents `e₁ = (1, 0)` and `e₂ = (0, 1)`, which `σ` exchanges, so that
-`h (e₁ x) (e₁ y) = e₂ e₁ h x y = 0`: the summands `e₁ V` and `e₂ V` are totally isotropic, and `h`
-pairs them perfectly. For a basis `cᵢ` of `V`, choose `dⱼ` with `h cᵢ dⱼ = δᵢⱼ`; then the vectors
-`fᵢ = e₁ cᵢ + e₂ dᵢ` satisfy `h fᵢ fⱼ = δᵢⱼ (ε, 1)`. The vectors `dⱼ` exist, and the `fᵢ` form a
-basis, because an injective linear map between free `E`-modules of the same finite rank is
-bijective (`E` is artinian, `IsArtinian.bijective_of_injective_of_linearEquiv`).
+The proof uses the idempotents $`e_1 = (1, 0)` and $`e_2 = (0, 1)`, which $`\sigma` exchanges, so
+that $`h(e_1 x, e_1 y) = e_2 e_1 h(x, y) = 0`: the summands $`e_1 V` and $`e_2 V` are totally
+isotropic, and $`h` pairs them perfectly. For a basis $`c_i` of $`V`, choose $`d_j` with
+$`h c_i d_j = \delta_{ij}`; then the vectors $`f_i = e_1 c_i + e_2 d_i` satisfy
+$`h f_i f_j = \delta_{ij} (\varepsilon, 1)`. The vectors $`d_j` exist, and the $`f_i` form a basis,
+because an injective linear map between free $`E`-modules of the same finite rank is bijective ($`E`
+is artinian, {name}`IsArtinian.bijective_of_injective_of_linearEquiv`).
 
 ## Main statements
 
-* `TauCeti.SignedHermitianSpace.exists_linearEquiv_form_eq_sum_split`: the diagonal model.
-* `TauCeti.SignedHermitianSpace.equivalent_of_finrank_eq_split`: classification by the rank.
-* `TauCeti.SignedHermitianSpace.equivalent_of_equivalent_prod_split`: Witt cancellation over
-  `F × F`.
+* {forward}`TauCeti.SignedHermitianSpace.exists_linearEquiv_form_eq_sum_split`: the diagonal model.
+* {forward}`TauCeti.SignedHermitianSpace.equivalent_of_finrank_eq_split`: classification by the
+  rank.
+* {forward}`TauCeti.SignedHermitianSpace.equivalent_of_equivalent_prod_split`: Witt cancellation
+  over $`F \times F`.
 
 ## References
 
-* W. Scharlau, *Quadratic and Hermitian Forms*, Grundlehren der mathematischen Wissenschaften
+* W. Scharlau, _Quadratic and Hermitian Forms_, Grundlehren der mathematischen Wissenschaften
   270, Springer (1985), Chapter 7.
 -/
 
@@ -57,7 +63,7 @@ variable {F V : Type*} [Field F] [AddCommGroup V] [Module (F × F) V] [Module.Fr
 
 omit [Module.Free (F × F) V] [Module.Finite (F × F) V] in
 include H in
-/-- A vector paired to `0` with every vector of a basis is `0`. -/
+/-- A vector paired to $`0` with every vector of a basis is $`0`. -/
 private theorem eq_zero_of_forall_basis {ι : Type*} (c : Basis ι (F × F) V) {d : V}
     (hd : ∀ i, H.form (c i) d = 0) : d = 0 :=
   H.separatingRight d fun x ↦ by
@@ -65,7 +71,7 @@ private theorem eq_zero_of_forall_basis {ι : Type*} (c : Basis ι (F × F) V) {
     simpa using LinearMap.congr_fun this x
 
 omit [Module.Free (F × F) V] in
-/-- For a basis `c`, the vectors `dⱼ` with `h cᵢ dⱼ = δᵢⱼ`. -/
+/-- For a basis {lean}`c`, the vectors $`d_j` with $`h c_i d_j = \delta_{ij}`. -/
 private theorem exists_form_apply_eq_ite_split {n : ℕ} (c : Basis (Fin n) (F × F) V) (j : Fin n) :
     ∃ d, ∀ i, H.form (c i) d = if i = j then 1 else 0 := by
   let Φ : V →ₗ[F × F] Fin n → F × F := LinearMap.pi fun i ↦ H.form (c i)
@@ -75,9 +81,10 @@ private theorem exists_form_apply_eq_ite_split {n : ℕ} (c : Basis (Fin n) (F �
     (IsArtinian.bijective_of_injective_of_linearEquiv c.equivFun Φ hΦ).2 (Pi.single j 1)
   exact ⟨d, fun i ↦ by simpa [Φ, Pi.single_apply] using congrFun hd i⟩
 
-/-- **The diagonal model of a space over `F × F`.** Let `σ` be the involution `(a, b) ↦ (b, a)` of
-`F × F`. A finite free `ε`-hermitian space `(V, h)` over `F × F` of rank `n` is isometric to
-`(F × F)ⁿ` with the form `∑ σ (a i) * (ε, 1) * b i`. -/
+/-- *The diagonal model of a space over $`F \times F`.* Let {lean}`σ` be the involution
+$`(a, b) \mapsto (b, a)` of $`F \times F`. A finite free {lean}`ε`-hermitian space $`(V, h)` over
+$`F \times F` of rank {lean}`n` is isometric to $`(F \times F)^n` with the form
+$`\sum_i \sigma(a(i)) \cdot (\varepsilon, 1) \cdot b(i)`. -/
 theorem exists_linearEquiv_form_eq_sum_split (hσ : ∀ x, σ x = x.swap) {n : ℕ}
     (hn : finrank (F × F) V = n) :
     ∃ T : (Fin n → F × F) ≃ₗ[F × F] V, ∀ a b,
@@ -121,8 +128,9 @@ theorem exists_linearEquiv_form_eq_sum_split (hσ : ∀ x, σ x = x.swap) {n : �
   exact ⟨LinearEquiv.ofBijective T
     (IsArtinian.bijective_of_injective_of_linearEquiv c.equivFun.symm T hinj), hTf⟩
 
-/-- **Classification over `F × F`.** Let `σ` be the involution `(a, b) ↦ (b, a)` of `F × F`. Two
-finite free `ε`-hermitian spaces over `F × F` of the same rank are isometric. -/
+/-- *Classification over $`F \times F`.* Let {lean}`σ` be the involution $`(a, b) \mapsto (b, a)` of
+$`F \times F`. Two finite free {lean}`ε`-hermitian spaces over $`F \times F` of the same rank are
+isometric. -/
 theorem equivalent_of_finrank_eq_split {V' : Type*} [AddCommGroup V'] [Module (F × F) V']
     [Module.Free (F × F) V'] [Module.Finite (F × F) V'] (hσ : ∀ x, σ x = x.swap)
     (H' : SignedHermitianSpace (F × F) V' σ ε) (h : finrank (F × F) V = finrank (F × F) V') :
@@ -133,8 +141,9 @@ theorem equivalent_of_finrank_eq_split {V' : Type*} [AddCommGroup V'] [Module (F
   simp only [LinearEquiv.toFun_eq_coe, LinearEquiv.trans_apply, hT']
   rw [← hT, LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply]
 
-/-- **Witt cancellation over `F × F`.** Let `σ` be the involution `(a, b) ↦ (b, a)` of `F × F`.
-For finite free `ε`-hermitian spaces over `F × F`, `U ⊥ V ≅ U ⊥ V'` implies `V ≅ V'`. -/
+/-- *Witt cancellation over $`F \times F`.* Let {lean}`σ` be the involution $`(a, b) \mapsto (b, a)`
+of $`F \times F`. For finite free {lean}`ε`-hermitian spaces over $`F \times F`,
+$`U \bot V \cong U \bot V'` implies $`V \cong V'`. -/
 theorem equivalent_of_equivalent_prod_split {V₀ V' : Type*} [AddCommGroup V₀]
     [Module (F × F) V₀] [Module.Free (F × F) V₀] [Module.Finite (F × F) V₀] [AddCommGroup V']
     [Module (F × F) V'] [Module.Free (F × F) V'] [Module.Finite (F × F) V']

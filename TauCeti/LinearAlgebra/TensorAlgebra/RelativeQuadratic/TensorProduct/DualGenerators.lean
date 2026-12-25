@@ -8,19 +8,21 @@ module
 public import TauCeti.LinearAlgebra.TensorAlgebra.RelativeQuadratic.TensorProduct.Module
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.RightDual.External
 
+set_option doc.verso true
+
 /-!
 # Right dual of the generating bimodule of a tensor product
 
 The dual generators of the two factors act on product generators by the external
 pairing. The regular coefficients act by left multiplication. This map respects both
-actions, so it induces a map of balanced squares. When `V` and `W` are finitely generated
-projective as right modules over `A` and `B`, respectively, both maps are equivalences.
+actions, so it induces a map of balanced squares. When $`V` and $`W` are finitely generated
+projective as right modules over $`A` and $`B`, respectively, both maps are equivalences.
 
 ## Source
 
-Adapted from the unpublished `DGAInfinity-11.1-remaining-milestones` formalisation
+Adapted from the unpublished DGAInfinity-11.1-remaining-milestones formalisation
 by The Tau Ceti contributors, stages 23 and 26 (final Git tree
-`6d0dc7a24351c35a40022ed385c50c9c9c1e0fd0`).
+6d0dc7a24351c35a40022ed385c50c9c9c1e0fd0).
 -/
 
 public section
@@ -128,9 +130,9 @@ section FiniteProjective
 variable [Module.Projective Aᵐᵒᵖ V] [Module.Finite Aᵐᵒᵖ V]
   [Module.Projective Bᵐᵒᵖ W] [Module.Finite Bᵐᵒᵖ W]
 
-/-- For `V` and `W` finitely generated projective as right modules over `A` and `B`,
-respectively, the product of the dual generators identifies with the right dual of
-the product generators. -/
+/-- For {lean}`V` and {lean}`W` finitely generated projective as right modules over {lean}`A` and
+{lean}`B`, respectively, the product of the dual generators identifies with the right dual of the
+product generators. -/
 def generatorDualEquiv : Gd ≃ₗ[k] BimoduleRightDual C G := by
   refine LinearEquiv.ofBijective e ?_
   let : Module.Finite Aᵐᵒᵖ A := .equiv (opLinearEquiv Aᵐᵒᵖ).symm

@@ -11,6 +11,8 @@ import Mathlib.Data.Fintype.Perm
 import TauCeti.LinearAlgebra.TensorProduct.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Pi.Basic
 
+set_option doc.verso true
+
 /-!
 # Independent permutation invariance in tensor powers
 

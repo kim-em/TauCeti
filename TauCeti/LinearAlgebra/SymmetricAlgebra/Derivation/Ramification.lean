@@ -10,22 +10,25 @@ public import TauCeti.LinearAlgebra.SymmetricAlgebra.DividedDifference
 public import TauCeti.RingTheory.Invariant.SemiInvariant
 import TauCeti.LinearAlgebra.Determinant.RankOne
 
+set_option doc.verso true
+
 /-!
 # Hyperplane factors in Jacobians of invariant polynomials
 
-Let `σ` be the identity modulo a line `K ∙ ℓ`, with determinant a primitive `e`-th root
-of unity. The Jacobian of polynomials fixed by `σ` is divisible by `ℓ ^ (e - 1)`.
+Let $`\sigma` be the identity modulo a line $`K \cdot \mathcal{l}`, with determinant a primitive
+$`e`-th root of unity. The Jacobian of polynomials fixed by $`\sigma` is divisible by
+$`\mathcal{l}^{e - 1}`.
 
-Indeed `σ` acts on `ℓ` by its determinant, is the identity modulo `(ℓ)` on the entire
-symmetric algebra, and acts on the Jacobian by the inverse determinant character.
-The vanishing-order argument for semi-invariants then gives the full power, including
-when `e > 2`. Neither a choice of complementary coordinates nor a polynomial
-presentation of the invariant algebra is required.
+Indeed $`\sigma` acts on $`\mathcal{l}` by its determinant, is the identity modulo $`(\mathcal{l})`
+on the entire symmetric algebra, and acts on the Jacobian by the inverse determinant character. The
+vanishing-order argument for semi-invariants then gives the full power, including when $`e > 2`.
+Neither a choice of complementary coordinates nor a polynomial presentation of the invariant algebra
+is required.
 
 ## References
 
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge (1990), Chapter 3.
-* R. Kane, *Reflection Groups and Invariant Theory*, Springer (2001), §18.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge (1990), Chapter 3.
+* R. Kane, _Reflection Groups and Invariant Theory_, Springer (2001), §18.
 -/
 
 public section
@@ -35,8 +38,9 @@ namespace SymmetricAlgebra
 variable {K M : Type*} [Field K] [AddCommGroup M] [Module K M] [FiniteDimensional K M]
   {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- If `σ` is the identity modulo `K ∙ ℓ` and its determinant is a primitive `e`-th
-root of unity, then `ℓ ^ (e - 1)` divides the Jacobian of any family fixed by `σ`. -/
+/-- If {lean}`σ` is the identity modulo $`K \cdot \mathcal{l}` and its determinant is a primitive
+{lean}`e`-th root of unity, then $`\mathcal{l}^{e - 1}` divides the Jacobian of any family fixed by
+{lean}`σ`. -/
 theorem ι_pow_sub_one_dvd_jacobian (b : Module.Basis n K M) {σ : M →ₗ[K] M}
     {ℓ : M} (hℓ : ℓ ≠ 0) (hσ : ∀ m, m - σ m ∈ K ∙ ℓ)
     {e : ℕ} (he : 0 < e) (hζ : IsPrimitiveRoot (LinearMap.det σ) e)
