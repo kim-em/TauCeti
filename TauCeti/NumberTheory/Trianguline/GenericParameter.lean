@@ -8,81 +8,94 @@ module
 public import TauCeti.NumberTheory.Padics.NormUnitPartCharacter
 public import TauCeti.RingTheory.AlgebraicCharacter
 import TauCeti.NumberTheory.Padics.AlgebraicCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generic and regular parameters of trianguline representations
 
-Let `K` be a finite extension of `ℚ_p` and `E` a coefficient field containing the images of the
-embeddings `σ : K → E`. A trianguline representation has a *parameter*: an ordered tuple
-`δ = (δ_i)` of characters `δ_i : Kˣ → Eˣ`, the characters of the rank-one graded pieces of a
-triangulation of its `(φ, Γ)`-module. The cohomology of a rank-one `(φ, Γ)`-module `R(δ)` is
-exceptional exactly when `δ = ∏_σ x_σ ^ (-a_σ)` (nonzero `H⁰`) or `δ = ε ∏_σ x_σ ^ a_σ` (nonzero
-`H²`) with all `a_σ ≥ 0`, where `x_σ` is the character of the embedding `σ` and
-`ε = N_{K/ℚ_p} |N_{K/ℚ_p}|` (`TauCeti.normUnitPartCharacter`). Breuil, Hellmann and Schraen
-impose two conditions on parameters by excluding such ratios.
+Let $`K` be a finite extension of $`\mathbb{Q}_p` and $`E` a coefficient field containing the images
+of the embeddings $`\sigma : K \to E`. A trianguline representation has a _parameter_: an ordered
+tuple $`\delta = (\delta_i)` of characters $`\delta_i : K^x \to E^x`, the characters of the rank-one
+graded pieces of a triangulation of its $`(\varphi, \Gamma)`-module. The cohomology of a rank-one
+$`(\varphi, \Gamma)`-module $`R(\delta)` is exceptional exactly when
+$`\delta = \prod_{\sigma} x_{\sigma}^{-a_{\sigma}}` (nonzero $`H^0`) or
+$`\delta = \varepsilon \prod_{\sigma} x_{\sigma}^{a_{\sigma}}` (nonzero $`H^2`) with all
+$`a_{\sigma} \ge 0`, where $`x_{\sigma}` is the character of the embedding $`\sigma` and
+$`\varepsilon = N_{K/\mathbb{Q}_p} |N_{K/\mathbb{Q}_p}|` ({name}`TauCeti.normUnitPartCharacter`).
+Breuil, Hellmann and Schraen impose two conditions on parameters by excluding such ratios.
 
-* `δ` is **regular** (`TauCeti.IsRegularTriangulineParameter`, the locus `T_regⁿ`) if for all
-  `i ≠ j` the ratio `δ_i / δ_j` is neither `∏_σ x_σ ^ (-a_σ)` nor `ε ∏_σ x_σ ^ a_σ` with all
-  `a_σ ≥ 0`: then the extension groups `Ext¹(R(δ_j), R(δ_i))` all have the generic dimension.
-* `δ` is **generic** (`TauCeti.IsGenericTriangulineParameter`, the locus `T₀ⁿ`) if for all
-  `i ≠ j` neither `δ_i / δ_j` nor `ε δ_j / δ_i` is an algebraic character, that is, `δ_i / δ_j`
-  is neither an algebraic character nor `ε` times one, whatever the signs of the exponents. This
-  is the condition under which the local model of the trianguline variety is established.
+* $`\delta` is *regular* ({forward}`TauCeti.IsRegularTriangulineParameter`, the locus
+  $`T_{\mathrm{reg}}^n`) if for all $`i \ne j` the ratio $`\delta_i / \delta_j` is neither
+  $`\prod_{\sigma} x_{\sigma}^{-a_{\sigma}}` nor
+  $`\varepsilon \prod_{\sigma} x_{\sigma}^{a_{\sigma}}` with all $`a_{\sigma} \ge 0`: then the
+  extension groups $`\operatorname{Ext}^1(R(\delta_j), R(\delta_i))` all have the generic dimension.
+* $`\delta` is *generic* ({forward}`TauCeti.IsGenericTriangulineParameter`, the locus $`T_0^n`) if
+  for all $`i \ne j` neither $`\delta_i / \delta_j` nor $`\varepsilon \delta_j / \delta_i` is an
+  algebraic character, that is, $`\delta_i / \delta_j` is neither an algebraic character nor
+  $`\varepsilon` times one, whatever the signs of the exponents. This is the condition under which
+  the local model of the trianguline variety is established.
 
-Both conditions are imposed on ordered pairs `i ≠ j`, and both exceptional sets are tested. In
+Both conditions are imposed on ordered pairs $`i \ne j`, and both exceptional sets are tested. In
 particular genericity implies regularity
-(`TauCeti.IsGenericTriangulineParameter.isRegularTriangulineParameter`), but not conversely: over
-`ℚ_p` the pair `(μ_p, 1)`, with `μ_p` the unramified character sending `p` to `p`, is regular but
-not generic, since `ε μ_p` is the identity character
-(`TauCeti.isRegularTriangulineParameter_unramifiedCharacter_one_iff`,
-`TauCeti.isGenericTriangulineParameter_unramifiedCharacter_one_iff`). Neither condition is Newton
-and Thorne's ordered regularity, which only excludes `δ_i / δ_j = ∏_σ x_σ ^ a_σ`, `a_σ ≥ 0`, for
-`i < j`.
+({forward}`TauCeti.IsGenericTriangulineParameter.isRegularTriangulineParameter`), but not
+conversely: over $`\mathbb{Q}_p` the pair $`(\mu_p, 1)`, with $`\mu_p` the unramified character
+sending $`p` to $`p`, is regular but not generic, since $`\varepsilon \mu_p` is the identity
+character ({forward}`TauCeti.isRegularTriangulineParameter_unramifiedCharacter_one_iff`,
+{forward}`TauCeti.isGenericTriangulineParameter_unramifiedCharacter_one_iff`). Neither condition is
+Newton and Thorne's ordered regularity, which only excludes
+$`\delta_i / \delta_j = \prod_{\sigma} x_{\sigma}^{a_{\sigma}}`, $`a_{\sigma} \ge 0`, for $`i < j`.
 
-The parameters are indexed by an arbitrary type `ι`, in practice `Fin n`. Both conditions are
-vacuous in rank one, depend only on the ratios `δ_i / δ_j`, are inherited by subfamilies and are
-invariant under permutation of the indices.
+The parameters are indexed by an arbitrary type $`\iota`, in practice {forward_lean}`Fin n`. Both
+conditions are vacuous in rank one, depend only on the ratios $`\delta_i / \delta_j`, are inherited
+by subfamilies and are invariant under permutation of the indices.
 
 ## Main definitions
 
-* `TauCeti.IsGenericTriangulineParameter p δ`: the tuple `δ` lies in `T₀ⁿ`.
-* `TauCeti.IsRegularTriangulineParameter p δ`: the tuple `δ` lies in `T_regⁿ`.
+* {forward}`TauCeti.IsGenericTriangulineParameter` of $`p` and $`\delta`: the tuple $`\delta`
+  lies in $`T_0^n`.
+* {forward}`TauCeti.IsRegularTriangulineParameter` of $`p` and $`\delta`: the tuple $`\delta`
+  lies in $`T_{\mathrm{reg}}^n`.
 
 ## Main results
 
-* `TauCeti.IsGenericTriangulineParameter.isRegularTriangulineParameter`: `T₀ⁿ ⊆ T_regⁿ`.
-* `TauCeti.IsRegularTriangulineParameter.ne_normUnitPartCharacter_mul`,
-  `TauCeti.IsGenericTriangulineParameter.ne_normUnitPartCharacter_mul`: in a regular, in
-  particular a generic, parameter no entry is `ε` times another.
-* `TauCeti.isGenericTriangulineParameter_comp_equiv`,
-  `TauCeti.isRegularTriangulineParameter_comp_equiv`: both conditions are invariant under
+* {forward}`TauCeti.IsGenericTriangulineParameter.isRegularTriangulineParameter`:
+  $`T_0^n \subseteq T_{\mathrm{reg}}^n`.
+* {forward}`TauCeti.IsRegularTriangulineParameter.ne_normUnitPartCharacter_mul`,
+  {forward}`TauCeti.IsGenericTriangulineParameter.ne_normUnitPartCharacter_mul`: in a regular, in
+  particular a generic, parameter no entry is $`\varepsilon` times another.
+* {forward}`TauCeti.isGenericTriangulineParameter_comp_equiv`,
+  {forward}`TauCeti.isRegularTriangulineParameter_comp_equiv`: both conditions are invariant under
   reindexing, in particular under permutations.
-* `TauCeti.isGenericTriangulineParameter_mul_right_iff`,
-  `TauCeti.isRegularTriangulineParameter_mul_right_iff`: both conditions depend only on the ratios
-  `δ_i / δ_j`.
-* `TauCeti.isGenericTriangulineParameter_pair_iff`,
-  `TauCeti.isRegularTriangulineParameter_pair_iff`: the conditions for a pair `(δ₁, δ₂)`.
-* `TauCeti.isGenericTriangulineParameter_unramifiedCharacter_one_iff`,
-  `TauCeti.isRegularTriangulineParameter_unramifiedCharacter_one_iff`: over `ℚ_p`, the pair
-  `(μ_a, 1)` is generic exactly when `a ∉ {1, p, p⁻¹}` and regular exactly when `a ≠ 1`.
+* {forward}`TauCeti.isGenericTriangulineParameter_mul_right_iff`,
+  {forward}`TauCeti.isRegularTriangulineParameter_mul_right_iff`: both conditions depend only on the
+  ratios $`\delta_i / \delta_j`.
+* {forward}`TauCeti.isGenericTriangulineParameter_pair_iff`,
+  {forward}`TauCeti.isRegularTriangulineParameter_pair_iff`: the conditions for a pair
+  $`(\delta_1, \delta_2)`.
+* {forward}`TauCeti.isGenericTriangulineParameter_unramifiedCharacter_one_iff`,
+  {forward}`TauCeti.isRegularTriangulineParameter_unramifiedCharacter_one_iff`: over
+  $`\mathbb{Q}_p`, the pair $`(\mu_a, 1)` is generic exactly when $`a \notin \{1, p, p^{-1}\}` and
+  regular exactly when $`a \ne 1`.
 
 ## Implementation notes
 
-Division of characters `Kˣ →* Eˣ` elaborates through the pointwise division `MonoidHom.instDiv`,
-which does not unify at instance transparency with the division of the group structure
-`MonoidHom.instCommGroup`. So `rw` and `simp` cannot use generic group lemmas about `/`, such as
-`mul_div_mul_right_eq_div`, on these characters; the proofs apply such lemmas explicitly, with
-their arguments, instead.
+Division of characters from $`K^x` to $`E^x` (monoid homomorphisms) elaborates through the pointwise
+division {name}`MonoidHom.instDiv`, which does not unify at instance transparency with the division
+of the group structure {name}`MonoidHom.instCommGroup`. So {tactic}`rw` and {tactic}`simp` cannot
+use generic group lemmas about {name}`HDiv.hDiv`, such as {name}`mul_div_mul_right_eq_div`, on these
+characters; the proofs apply such lemmas explicitly, with their arguments, instead.
 
 ## References
 
 * C. Breuil, E. Hellmann and B. Schraen, *A local model for the trianguline variety and
-  applications*, Publ. Math. IHÉS 130 (2019), §3.4 (the locus `T₀ⁿ`) and §3.7 (the locus
-  `T_regⁿ`).
+  applications*, Publ. Math. IHÉS 130 (2019), §3.4 (the locus $`T_0^n`) and §3.7 (the locus
+  $`T_{\mathrm{reg}}^n`).
 * C. Breuil, E. Hellmann and B. Schraen, *Une interprétation modulaire de la variété
   trianguline*, Math. Ann. 367 (2017), §2.2.
 * K. S. Kedlaya, J. Pottharst and L. Xiao, *Cohomology of arithmetic families of
-  `(φ, Γ)`-modules*, J. Amer. Math. Soc. 27 (2014), Proposition 6.2.8.
+  $`(\varphi, \Gamma)`-modules*, J. Amer. Math. Soc. 27 (2014), Proposition 6.2.8.
 -/
 
 public section
@@ -94,17 +107,20 @@ namespace TauCeti
 variable (p : ℕ) [Fact p.Prime] {K E : Type*} [Ring K] [Algebra ℚ_[p] K] [CommRing E]
   [Algebra ℚ_[p] E] [Fintype (K →ₐ[ℚ_[p]] E)] {ι : Type*}
 
-/-- A tuple `δ = (δ_i)` of characters of `Kˣ` is a **generic parameter**, that is, lies in the
-locus `T₀ⁿ` of Breuil, Hellmann and Schraen, if for all `i ≠ j` neither `δ_i / δ_j` nor
-`ε δ_j / δ_i` is an algebraic character, where `ε = N_{K/ℚ_p} |N_{K/ℚ_p}|`. -/
+/-- A tuple $`\delta = (\delta_i)` of characters of $`K^x` is a *generic parameter*, that is, lies
+in the locus $`T_0^n` of Breuil, Hellmann and Schraen, if for all $`i \ne j` neither
+$`\delta_i / \delta_j` nor $`\varepsilon \delta_j / \delta_i` is an algebraic character, where
+$`\varepsilon = N_{K/\mathbb{Q}_p} |N_{K/\mathbb{Q}_p}|`. -/
 def IsGenericTriangulineParameter (δ : ι → Kˣ →* Eˣ) : Prop :=
   ∀ ⦃i j : ι⦄, i ≠ j → δ i / δ j ∉ algebraicCharacters ℚ_[p] K E ∧
     normUnitPartCharacter p K E * δ j / δ i ∉ algebraicCharacters ℚ_[p] K E
 
-/-- A tuple `δ = (δ_i)` of characters of `Kˣ` is a **regular parameter**, that is, lies in the
-locus `T_regⁿ` of Breuil, Hellmann and Schraen, if for all `i ≠ j` and all nonnegative integers
-`a_σ` the ratio `δ_i / δ_j` is neither `∏_σ x_σ ^ (-a_σ)` nor `ε ∏_σ x_σ ^ a_σ`, where
-`ε = N_{K/ℚ_p} |N_{K/ℚ_p}|`. -/
+/-- A tuple $`\delta = (\delta_i)` of characters of $`K^x` is a *regular parameter*, that is, lies
+in the locus $`T_{\mathrm{reg}}^n` of Breuil, Hellmann and Schraen, if for all $`i \ne j` and all
+nonnegative integers $`a_{\sigma}` the ratio $`\delta_i / \delta_j` is neither
+$`\prod_{\sigma} x_{\sigma}^{-a_{\sigma}}` nor
+$`\varepsilon \prod_{\sigma} x_{\sigma}^{a_{\sigma}}`, where
+$`\varepsilon = N_{K/\mathbb{Q}_p} |N_{K/\mathbb{Q}_p}|`. -/
 def IsRegularTriangulineParameter (δ : ι → Kˣ →* Eˣ) : Prop :=
   ∀ ⦃i j : ι⦄, i ≠ j → ∀ a : (K →ₐ[ℚ_[p]] E) → ℕ,
     δ i / δ j ≠ algebraicCharacter ℚ_[p] K E (fun σ ↦ -(a σ : ℤ)) ∧
@@ -116,16 +132,17 @@ section Basic
 
 variable {δ : ι → Kˣ →* Eˣ}
 
-/-- Unfolds `IsGenericTriangulineParameter`: for all `i ≠ j` neither `δ_i / δ_j` nor
-`ε δ_j / δ_i` is an algebraic character. -/
+/-- Unfolds {name}`IsGenericTriangulineParameter`: for all $`i \ne j` neither $`\delta_i / \delta_j`
+nor $`\varepsilon \delta_j / \delta_i` is an algebraic character. -/
 theorem isGenericTriangulineParameter_iff :
     IsGenericTriangulineParameter p δ ↔ ∀ ⦃i j : ι⦄, i ≠ j →
       δ i / δ j ∉ algebraicCharacters ℚ_[p] K E ∧
         normUnitPartCharacter p K E * δ j / δ i ∉ algebraicCharacters ℚ_[p] K E :=
   Iff.rfl
 
-/-- Unfolds `IsRegularTriangulineParameter`: for all `i ≠ j` and all nonnegative integers `a_σ`
-the ratio `δ_i / δ_j` is neither `∏_σ x_σ ^ (-a_σ)` nor `ε ∏_σ x_σ ^ a_σ`. -/
+/-- Unfolds {name}`IsRegularTriangulineParameter`: for all $`i \ne j` and all nonnegative integers
+$`a_{\sigma}` the ratio $`\delta_i / \delta_j` is neither $`\prod_{\sigma} x_{\sigma}^{-a_{\sigma}}`
+nor $`\varepsilon \prod_{\sigma} x_{\sigma}^{a_{\sigma}}`. -/
 theorem isRegularTriangulineParameter_iff :
     IsRegularTriangulineParameter p δ ↔ ∀ ⦃i j : ι⦄, i ≠ j → ∀ a : (K →ₐ[ℚ_[p]] E) → ℕ,
       δ i / δ j ≠ algebraicCharacter ℚ_[p] K E (fun σ ↦ -(a σ : ℤ)) ∧
@@ -133,15 +150,17 @@ theorem isRegularTriangulineParameter_iff :
           normUnitPartCharacter p K E * algebraicCharacter ℚ_[p] K E (fun σ ↦ (a σ : ℤ)) :=
   Iff.rfl
 
-/-- `x / y = ε χ` gives `ε y / x = ε / (x / y) = χ⁻¹`. The group lemmas are applied explicitly
-because `rw` cannot use them on `Kˣ →* Eˣ` (see the implementation notes). -/
+/-- $`x / y = \varepsilon \chi` gives $`\varepsilon y / x = \varepsilon / (x / y) = \chi^{-1}`. The
+group lemmas are applied explicitly because {tactic}`rw` cannot use them on {lean}`Kˣ →* Eˣ` (see
+the implementation notes). -/
 private theorem mul_div_eq_inv_of_div_eq_mul {ε x y χ : Kˣ →* Eˣ} (h : x / y = ε * χ) :
     ε * y / x = χ⁻¹ :=
   (div_div_eq_mul_div ε x y).symm.trans ((congrArg (ε / ·) h).trans (div_mul_cancel_left ε χ))
 
-/-- **`T₀ⁿ ⊆ T_regⁿ`.** A generic parameter is regular: the regular exceptional ratios
-`∏_σ x_σ ^ (-a_σ)` and `ε ∏_σ x_σ ^ a_σ` are among the algebraic characters and their products
-with `ε`. -/
+/-- *$`T_0^n \subseteq T_{\mathrm{reg}}^n`.* A generic parameter is regular: the regular exceptional
+ratios $`\prod_{\sigma} x_{\sigma}^{-a_{\sigma}}` and
+$`\varepsilon \prod_{\sigma} x_{\sigma}^{a_{\sigma}}` are among the algebraic characters and their
+products with $`\varepsilon`. -/
 theorem IsGenericTriangulineParameter.isRegularTriangulineParameter
     (h : IsGenericTriangulineParameter p δ) : IsRegularTriangulineParameter p δ := fun _ _ hij _ ↦
   ⟨fun he ↦ (h hij).1 (he ▸ algebraicCharacter_mem_algebraicCharacters _), fun he ↦ (h hij).2 <|
@@ -159,8 +178,8 @@ theorem IsRegularTriangulineParameter.injective (h : IsRegularTriangulineParamet
   -- `rw [div_self']` does not fire on `Kˣ →* Eˣ`; see the implementation notes.
   exact div_self' (δ j)
 
-/-- **No entry of a regular parameter is `ε` times another**: for `i ≠ j` the ratio `δ_i / δ_j` is
-not `ε`. -/
+/-- *No entry of a regular parameter is $`\varepsilon` times another*: for $`i \ne j` the ratio
+$`\delta_i / \delta_j` is not $`\varepsilon`. -/
 theorem IsRegularTriangulineParameter.ne_normUnitPartCharacter_mul
     (h : IsRegularTriangulineParameter p δ) {i j : ι} (hij : i ≠ j) :
     δ i ≠ normUnitPartCharacter p K E * δ j := by
@@ -172,8 +191,8 @@ theorem IsRegularTriangulineParameter.ne_normUnitPartCharacter_mul
   exact (mul_div_cancel_right (normUnitPartCharacter p K E) (δ j)).trans
     (mul_one (normUnitPartCharacter p K E)).symm
 
-/-- **No entry of a generic parameter is `ε` times another**: for `i ≠ j` the ratio `δ_i / δ_j` is
-not `ε`. -/
+/-- *No entry of a generic parameter is $`\varepsilon` times another*: for $`i \ne j` the ratio
+$`\delta_i / \delta_j` is not $`\varepsilon`. -/
 theorem IsGenericTriangulineParameter.ne_normUnitPartCharacter_mul
     (h : IsGenericTriangulineParameter p δ) {i j : ι} (hij : i ≠ j) :
     δ i ≠ normUnitPartCharacter p K E * δ j :=
@@ -207,7 +226,7 @@ theorem IsRegularTriangulineParameter.comp (h : IsRegularTriangulineParameter p 
   fun _ _ hij ↦ h (hf.ne hij)
 
 variable (δ) in
-/-- **Genericity is invariant under permutation.** Reindexing a tuple along a bijection, in
+/-- *Genericity is invariant under permutation.* Reindexing a tuple along a bijection, in
 particular permuting its entries, does not change whether it is generic. -/
 theorem isGenericTriangulineParameter_comp_equiv {ι' : Type*} (e : ι' ≃ ι) :
     IsGenericTriangulineParameter p (δ ∘ e) ↔ IsGenericTriangulineParameter p δ :=
@@ -215,7 +234,7 @@ theorem isGenericTriangulineParameter_comp_equiv {ι' : Type*} (e : ι' ≃ ι) 
     fun h ↦ h.comp e.injective⟩
 
 variable (δ) in
-/-- **Regularity is invariant under permutation.** Reindexing a tuple along a bijection, in
+/-- *Regularity is invariant under permutation.* Reindexing a tuple along a bijection, in
 particular permuting its entries, does not change whether it is regular. -/
 theorem isRegularTriangulineParameter_comp_equiv {ι' : Type*} (e : ι' ≃ ι) :
     IsRegularTriangulineParameter p (δ ∘ e) ↔ IsRegularTriangulineParameter p δ :=
@@ -223,8 +242,8 @@ theorem isRegularTriangulineParameter_comp_equiv {ι' : Type*} (e : ι' ≃ ι) 
     fun h ↦ h.comp e.injective⟩
 
 variable (δ) in
-/-- Genericity depends only on the ratios `δ_i / δ_j`: twisting every entry by a common character
-`χ` does not change it. -/
+/-- Genericity depends only on the ratios $`\delta_i / \delta_j`: twisting every entry by a common
+character {lean}`χ` does not change it. -/
 @[simp]
 theorem isGenericTriangulineParameter_mul_right_iff (χ : Kˣ →* Eˣ) :
     IsGenericTriangulineParameter p (fun i ↦ δ i * χ) ↔ IsGenericTriangulineParameter p δ := by
@@ -238,8 +257,8 @@ theorem isGenericTriangulineParameter_mul_right_iff (χ : Kˣ →* Eˣ) :
   simp only [IsGenericTriangulineParameter, h₁, h₂]
 
 variable (δ) in
-/-- Regularity depends only on the ratios `δ_i / δ_j`: twisting every entry by a common character
-`χ` does not change it. -/
+/-- Regularity depends only on the ratios $`\delta_i / \delta_j`: twisting every entry by a common
+character {lean}`χ` does not change it. -/
 @[simp]
 theorem isRegularTriangulineParameter_mul_right_iff (χ : Kˣ →* Eˣ) :
     IsRegularTriangulineParameter p (fun i ↦ δ i * χ) ↔ IsRegularTriangulineParameter p δ := by
@@ -251,9 +270,10 @@ end Basic
 
 section Pair
 
-/-- **Generic pairs.** A pair `(δ₁, δ₂)` is generic exactly when neither `δ₁ / δ₂` nor
-`ε δ₂ / δ₁` nor `ε δ₁ / δ₂` is an algebraic character. Since the algebraic characters form a
-group, the condition on `δ₂ / δ₁` coincides with the one on `δ₁ / δ₂`. -/
+/-- *Generic pairs.* A pair $`(\delta_1, \delta_2)` is generic exactly when neither
+$`\delta_1 / \delta_2` nor $`\varepsilon \delta_2 / \delta_1` nor $`\varepsilon \delta_1 / \delta_2`
+is an algebraic character. Since the algebraic characters form a group, the condition on
+$`\delta_2 / \delta_1` coincides with the one on $`\delta_1 / \delta_2`. -/
 theorem isGenericTriangulineParameter_pair_iff (δ₁ δ₂ : Kˣ →* Eˣ) :
     IsGenericTriangulineParameter p ![δ₁, δ₂] ↔
       δ₁ / δ₂ ∉ algebraicCharacters ℚ_[p] K E ∧
@@ -267,8 +287,10 @@ theorem isGenericTriangulineParameter_pair_iff (δ₁ δ₂ : Kˣ →* Eˣ) :
     and_true, hinv]
   tauto
 
-/-- **Regular pairs.** A pair `(δ₁, δ₂)` is regular exactly when, for all nonnegative integers
-`a_σ`, neither `δ₁ / δ₂` nor `δ₂ / δ₁` is `∏_σ x_σ ^ (-a_σ)` or `ε ∏_σ x_σ ^ a_σ`. -/
+/-- *Regular pairs.* A pair $`(\delta_1, \delta_2)` is regular exactly when, for all nonnegative
+integers $`a_{\sigma}`, neither $`\delta_1 / \delta_2` nor $`\delta_2 / \delta_1` is
+$`\prod_{\sigma} x_{\sigma}^{-a_{\sigma}}` or $`\varepsilon \prod_{\sigma} x_{\sigma}^{a_{\sigma}}`.
+-/
 theorem isRegularTriangulineParameter_pair_iff (δ₁ δ₂ : Kˣ →* Eˣ) :
     IsRegularTriangulineParameter p ![δ₁, δ₂] ↔
       ∀ a : (K →ₐ[ℚ_[p]] E) → ℕ,
@@ -284,19 +306,19 @@ theorem isRegularTriangulineParameter_pair_iff (δ₁ δ₂ : Kˣ →* Eˣ) :
     and_true]
   exact ⟨fun h a ↦ ⟨h.1 a, h.2 a⟩, fun h ↦ ⟨fun a ↦ (h a).1, fun a ↦ (h a).2⟩⟩
 
-/-- If `δ₂ / δ₁` is an algebraic character, the pair `(δ₁, δ₂)` is not generic: the ordered
-condition on `δ₁ / δ₂` already detects the reversed ratio. -/
+/-- If $`\delta_2 / \delta_1` is an algebraic character, the pair $`(\delta_1, \delta_2)` is not
+generic: the ordered condition on $`\delta_1 / \delta_2` already detects the reversed ratio. -/
 theorem not_isGenericTriangulineParameter_pair_of_div_mem {δ₁ δ₂ : Kˣ →* Eˣ}
     (h : δ₂ / δ₁ ∈ algebraicCharacters ℚ_[p] K E) : ¬IsGenericTriangulineParameter p ![δ₁, δ₂] := by
   rw [isGenericTriangulineParameter_pair_iff]
   exact fun h' ↦ h'.1 ((Subgroup.div_mem_comm_iff (H := algebraicCharacters ℚ_[p] K E)).mp h)
 
-/-- A pair whose ratio is `ε` is not regular. -/
+/-- A pair whose ratio is $`\varepsilon` is not regular. -/
 theorem not_isRegularTriangulineParameter_pair_normUnitPartCharacter_mul (δ : Kˣ →* Eˣ) :
     ¬IsRegularTriangulineParameter p ![normUnitPartCharacter p K E * δ, δ] :=
   fun h ↦ h.ne_normUnitPartCharacter_mul (i := 0) (j := 1) zero_ne_one (by simp)
 
-/-- A pair whose ratio is `ε` is not generic. -/
+/-- A pair whose ratio is $`\varepsilon` is not generic. -/
 theorem not_isGenericTriangulineParameter_pair_normUnitPartCharacter_mul (δ : Kˣ →* Eˣ) :
     ¬IsGenericTriangulineParameter p ![normUnitPartCharacter p K E * δ, δ] :=
   fun h ↦ not_isRegularTriangulineParameter_pair_normUnitPartCharacter_mul δ
@@ -306,16 +328,17 @@ end Pair
 
 section Padic
 
-/-! ### Unramified pairs over `ℚ_p`
+/-! ### Unramified pairs over $`\mathbb{Q}_p`
 
-Over `K = E = ℚ_p` the algebraic characters are the powers `x ↦ x ^ m`. A character of `ℚ_pˣ`
-sending `p` to `c` and every `u ∈ ℤ_pˣ` to `u ^ n` is algebraic exactly when `c = p ^ n`
-(`TauCeti.mem_algebraicCharacters_padic_iff`). This decides the genericity and regularity of the
-pairs `(μ_a, 1)`, where `μ_a` is the unramified character sending `p` to `a`. The values at `p`
-and on `ℤ_pˣ` of the four ratios involved are recorded once below; on `ℤ_pˣ` the unramified
-character is kept folded, so that `TauCeti.unramifiedCharacter_padicIntUnitsInclusion` applies. -/
+Over $`K = E = \mathbb{Q}_p` the algebraic characters are the powers $`x \mapsto x^m`. A character
+of $`\mathbb{Q}_p^x` sending $`p` to $`c` and every $`u \in \mathbb{Z}_p^x` to $`u^n` is algebraic
+exactly when $`c = p^n` ({name}`TauCeti.mem_algebraicCharacters_padic_iff`). This decides the
+genericity and regularity of the pairs $`(\mu_a, 1)`, where $`\mu_a` is the unramified character
+sending $`p` to $`a`. The values at $`p` and on $`\mathbb{Z}_p^x` of the four ratios involved are
+recorded once below; on $`\mathbb{Z}_p^x` the unramified character is kept folded, so that
+{name}`TauCeti.unramifiedCharacter_padicIntUnitsInclusion` applies. -/
 
-/-- `μ_a / 1` sends `p` to `a` and is trivial on `ℤ_pˣ`. -/
+/-- $`\mu_a / 1` sends {lean}`p` to {lean}`a` and is trivial on $`\mathbb{Z}_p^x`. -/
 private theorem unramifiedCharacter_div_one_values (a : ℚ_[p]ˣ) :
     ((unramifiedCharacter ℚ_[p] a : ℚ_[p]ˣ →* ℚ_[p]ˣ) / 1) (padicPrimeUnit p) = a ∧
       ∀ u : ℤ_[p]ˣ, ((unramifiedCharacter ℚ_[p] a : ℚ_[p]ˣ →* ℚ_[p]ˣ) / 1)
@@ -323,7 +346,7 @@ private theorem unramifiedCharacter_div_one_values (a : ℚ_[p]ˣ) :
   ⟨by simp, fun u ↦ by
     simp [-unramifiedCharacter_apply, unramifiedCharacter_padicIntUnitsInclusion]⟩
 
-/-- `1 / μ_a` sends `p` to `a⁻¹` and is trivial on `ℤ_pˣ`. -/
+/-- $`1 / \mu_a` sends {lean}`p` to $`a^{-1}` and is trivial on $`\mathbb{Z}_p^x`. -/
 private theorem one_div_unramifiedCharacter_values (a : ℚ_[p]ˣ) :
     (1 / (unramifiedCharacter ℚ_[p] a : ℚ_[p]ˣ →* ℚ_[p]ˣ)) (padicPrimeUnit p) = a⁻¹ ∧
       ∀ u : ℤ_[p]ˣ, (1 / (unramifiedCharacter ℚ_[p] a : ℚ_[p]ˣ →* ℚ_[p]ˣ))
@@ -331,7 +354,8 @@ private theorem one_div_unramifiedCharacter_values (a : ℚ_[p]ˣ) :
   ⟨by simp, fun u ↦ by
     simp [-unramifiedCharacter_apply, unramifiedCharacter_padicIntUnitsInclusion]⟩
 
-/-- `ε · 1 / μ_a` sends `p` to `a⁻¹` and is the identity on `ℤ_pˣ`. -/
+/-- $`\varepsilon \cdot 1 / \mu_a` sends {lean}`p` to $`a^{-1}` and is the identity on
+$`\mathbb{Z}_p^x`. -/
 private theorem normUnitPartCharacter_mul_one_div_unramifiedCharacter_values (a : ℚ_[p]ˣ) :
     (normUnitPartCharacter p ℚ_[p] ℚ_[p] * 1 / (unramifiedCharacter ℚ_[p] a : ℚ_[p]ˣ →* ℚ_[p]ˣ))
         (padicPrimeUnit p) = a⁻¹ ∧
@@ -341,7 +365,8 @@ private theorem normUnitPartCharacter_mul_one_div_unramifiedCharacter_values (a 
   ⟨by simp, fun u ↦ by
     simp [-unramifiedCharacter_apply, unramifiedCharacter_padicIntUnitsInclusion]⟩
 
-/-- `ε μ_a / 1` sends `p` to `a` and is the identity on `ℤ_pˣ`. -/
+/-- $`\varepsilon \mu_a / 1` sends {lean}`p` to {lean}`a` and is the identity on $`\mathbb{Z}_p^x`.
+-/
 private theorem normUnitPartCharacter_mul_unramifiedCharacter_div_one_values (a : ℚ_[p]ˣ) :
     (normUnitPartCharacter p ℚ_[p] ℚ_[p] * (unramifiedCharacter ℚ_[p] a : ℚ_[p]ˣ →* ℚ_[p]ˣ) / 1)
         (padicPrimeUnit p) = a ∧
@@ -351,9 +376,10 @@ private theorem normUnitPartCharacter_mul_unramifiedCharacter_div_one_values (a 
   ⟨by simp, fun u ↦ by
     simp [-unramifiedCharacter_apply, unramifiedCharacter_padicIntUnitsInclusion]⟩
 
-/-- If `ε y / x` is the identity on `ℤ_pˣ`, then `x / y` is not `ε` times an algebraic character
-`t ↦ t ^ k` with `k ≥ 0`: that would make `ε y / x` the character `t ↦ t ^ (-k)`, which is not the
-identity on `ℤ_pˣ`. -/
+/-- If $`\varepsilon y / x` is the identity on $`\mathbb{Z}_p^x`, then $`x / y` is not
+$`\varepsilon` times an algebraic character $`t \mapsto t^k` with $`k \ge 0`: that would make
+$`\varepsilon y / x` the character $`t \mapsto t^{-k}`, which is not the identity on
+$`\mathbb{Z}_p^x`. -/
 private theorem div_ne_normUnitPartCharacter_mul_algebraicCharacter {x y : ℚ_[p]ˣ →* ℚ_[p]ˣ}
     {c : ℚ_[p]ˣ} (hp : (normUnitPartCharacter p ℚ_[p] ℚ_[p] * y / x) (padicPrimeUnit p) = c)
     (hu : ∀ u : ℤ_[p]ˣ, (normUnitPartCharacter p ℚ_[p] ℚ_[p] * y / x)
@@ -368,8 +394,9 @@ private theorem div_ne_normUnitPartCharacter_mul_algebraicCharacter {x y : ℚ_[
   simp only [Pi.neg_apply] at this
   omega
 
-/-- **Generic unramified pairs over `ℚ_p`.** The pair `(μ_a, 1)`, where `μ_a` is the unramified
-character `x ↦ a ^ v(x)` of `ℚ_pˣ`, is generic exactly when `a` is none of `1`, `p` and `p⁻¹`. -/
+/-- *Generic unramified pairs over $`\mathbb{Q}_p`.* The pair $`(\mu_a, 1)`, where $`\mu_a` is the
+unramified character $`x \mapsto a^v(x)` of $`\mathbb{Q}_p^x`, is generic exactly when {lean}`a` is
+none of $`1`, {lean}`p` and $`p^{-1}`. -/
 theorem isGenericTriangulineParameter_unramifiedCharacter_one_iff (a : ℚ_[p]ˣ) :
     IsGenericTriangulineParameter p ![(unramifiedCharacter ℚ_[p] a : ℚ_[p]ˣ →* ℚ_[p]ˣ), 1] ↔
       a ≠ 1 ∧ a ≠ padicPrimeUnit p ∧ a ≠ (padicPrimeUnit p)⁻¹ := by
@@ -381,8 +408,9 @@ theorem isGenericTriangulineParameter_unramifiedCharacter_one_iff (a : ℚ_[p]ˣ
     zpow_zero, zpow_one, inv_eq_iff_eq_inv]
   tauto
 
-/-- **Regular unramified pairs over `ℚ_p`.** The pair `(μ_a, 1)`, where `μ_a` is the unramified
-character `x ↦ a ^ v(x)` of `ℚ_pˣ`, is regular exactly when `a ≠ 1`. -/
+/-- *Regular unramified pairs over $`\mathbb{Q}_p`.* The pair $`(\mu_a, 1)`, where $`\mu_a` is the
+unramified character $`x \mapsto a^v(x)` of $`\mathbb{Q}_p^x`, is regular exactly when $`a \ne 1`.
+-/
 theorem isRegularTriangulineParameter_unramifiedCharacter_one_iff (a : ℚ_[p]ˣ) :
     IsRegularTriangulineParameter p ![(unramifiedCharacter ℚ_[p] a : ℚ_[p]ˣ →* ℚ_[p]ˣ), 1] ↔
       a ≠ 1 := by
@@ -404,9 +432,9 @@ theorem isRegularTriangulineParameter_unramifiedCharacter_one_iff (a : ℚ_[p]ˣ
   · -- `μ_a⁻¹ = ε x ^ k` would give `ε μ_a = x ^ (-k)`, of exponent `1`.
     exact div_ne_normUnitPartCharacter_mul_algebraicCharacter h₄.1 h₄.2 m he
 
-/-- **`T₀ⁿ` is strictly smaller than `T_regⁿ`, regular half.** Over `ℚ_p`, the pair `(μ_p, 1)` is
-regular; it is not generic by
-`TauCeti.not_isGenericTriangulineParameter_unramifiedCharacter_padicPrimeUnit`. -/
+/-- *$`T_0^n` is strictly smaller than $`T_{\mathrm{reg}}^n`, regular half.* Over $`\mathbb{Q}_p`,
+the pair $`(\mu_p, 1)` is regular; it is not generic by
+{forward}`TauCeti.not_isGenericTriangulineParameter_unramifiedCharacter_padicPrimeUnit`. -/
 theorem isRegularTriangulineParameter_unramifiedCharacter_padicPrimeUnit :
     IsRegularTriangulineParameter p
       ![(unramifiedCharacter ℚ_[p] (padicPrimeUnit p) : ℚ_[p]ˣ →* ℚ_[p]ˣ), 1] := by
@@ -416,9 +444,10 @@ theorem isRegularTriangulineParameter_unramifiedCharacter_padicPrimeUnit :
   rw [coe_padicPrimeUnit, Units.val_one] at h'
   exact (Fact.out : p.Prime).one_lt.ne' (by exact_mod_cast h')
 
-/-- **`T₀ⁿ` is strictly smaller than `T_regⁿ`, non-generic half.** Over `ℚ_p`, the pair
-`(μ_p, 1)` is not generic, since `ε μ_p` is the identity character; it is regular by
-`TauCeti.isRegularTriangulineParameter_unramifiedCharacter_padicPrimeUnit`. -/
+/-- *$`T_0^n` is strictly smaller than $`T_{\mathrm{reg}}^n`, non-generic half.* Over
+$`\mathbb{Q}_p`, the pair $`(\mu_p, 1)` is not generic, since $`\varepsilon \mu_p` is the identity
+character; it is regular by
+{name}`TauCeti.isRegularTriangulineParameter_unramifiedCharacter_padicPrimeUnit`. -/
 theorem not_isGenericTriangulineParameter_unramifiedCharacter_padicPrimeUnit :
     ¬IsGenericTriangulineParameter p
       ![(unramifiedCharacter ℚ_[p] (padicPrimeUnit p) : ℚ_[p]ˣ →* ℚ_[p]ˣ), 1] := by

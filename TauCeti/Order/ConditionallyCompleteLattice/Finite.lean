@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.ConditionallyCompleteLattice.Finset
 import Mathlib.Data.Fintype.Order
 
+set_option doc.verso true
+
 /-!
 # Maximizers of finite families
 
@@ -19,8 +21,8 @@ public section
 
 namespace TauCeti
 
-/-- For a family `x` bounded above and a nonempty finite index type `κ`, the maximum of `x ∘ k`
-equals the supremum of `x` exactly when some `k j` maximizes `x`. -/
+/-- For a family {lean}`x` bounded above and a nonempty finite index type {lean}`κ`, the maximum of
+$`x \circ k` equals the supremum of {lean}`x` exactly when some $`k(j)` maximizes {lean}`x`. -/
 theorem ciSup_comp_eq_ciSup_iff {α ι κ : Type*} [ConditionallyCompleteLinearOrder α]
     [Nonempty κ] [Finite κ] {x : ι → α} (hx : BddAbove (Set.range x)) (k : κ → ι) :
     ⨆ j, x (k j) = ⨆ l, x l ↔ ∃ j, x (k j) = ⨆ l, x l := by

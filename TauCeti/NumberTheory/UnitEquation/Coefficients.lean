@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.UnitEquation.Nondegenerate
 
 import TauCeti.RingTheory.DedekindDomain.SInteger.Unit.FiniteSupport
 
+set_option doc.verso true
+
 /-!
 # Absorbing coefficients in S-unit equations
 
@@ -29,9 +31,9 @@ open IsDedekindDomain
 
 namespace TauCeti
 
-/-- In one finite enlargement `T` of `S`, every coefficient `a i` is a `T`-unit, and
-coordinatewise multiplication by `a` sends every nondegenerate weighted `S`-unit solution
-to a nondegenerate `T`-unit solution with all coefficients equal to one. -/
+/-- In one finite enlargement $`T` of {lean}`S`, every coefficient $`a(i)` is a $`T`-unit, and
+coordinatewise multiplication by {lean}`a` sends every nondegenerate weighted {lean}`S`-unit
+solution to a nondegenerate $`T`-unit solution with all coefficients equal to one. -/
 theorem exists_finset_superset_mapsTo_mul_of_isNondegenerateSolution
     (R : Type*) {K ι : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K]
     [IsFractionRing R K] [Fintype ι] (S : Finset (HeightOneSpectrum R)) (a : ι → Kˣ) :

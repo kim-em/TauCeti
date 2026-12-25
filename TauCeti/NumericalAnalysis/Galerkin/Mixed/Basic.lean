@@ -15,60 +15,66 @@ import TauCeti.Analysis.Normed.Module.Dual.Reflexive.Basic
 import TauCeti.NumericalAnalysis.Galerkin.DiscreteInfSup
 import TauCeti.Topology.MetricSpace.HausdorffDistance
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed Galerkin approximation of saddle-point problems
 
-Let `A : V →L[𝕜] V⋆` and `B : V →L[𝕜] Q⋆` bundle bounded bilinear forms `a(u, v) = A u v` and
-`b(v, q) = B v q`, as in `TauCeti.IsMixedSolution`. A mixed Galerkin method poses the
-saddle-point problem on a pair of subspaces `V_h ⊆ V` and `Q_h ⊆ Q`, with test functions in the
-same subspaces: find `(u_h, p_h) ∈ V_h × Q_h` with
+Let $`A`, a continuous $`\Bbbk`-linear map from $`V` to $`V^\star`, and $`B`, a continuous
+$`\Bbbk`-linear map from $`V` to $`Q^\star`, bundle bounded bilinear forms $`a(u, v) = A(u)(v)` and
+$`b(v, q) = B(v)(q)`, as in {name}`TauCeti.IsMixedSolution`. A mixed Galerkin method poses the
+saddle-point problem on a pair of subspaces $`V_h \subseteq V` and $`Q_h \subseteq Q`, with test
+functions in the same subspaces: find $`(u_h, p_h) \in V_h \times Q_h` with
 
-* `a(u_h, v) + b(v, p_h) = f(v)` for all `v ∈ V_h`, and
-* `b(u_h, q) = g(q)` for all `q ∈ Q_h`.
+* $`a(u_h, v) + b(v, p_h) = f(v)` for all $`v \in V_h`, and
+* $`b(u_h, q) = g(q)` for all $`q \in Q_h`.
 
 Its stability is governed by the discrete kernel
-`K_h = {v ∈ V_h | b(v, q) = 0 for all q ∈ Q_h}`: by an inf-sup condition
-`α_h ‖v‖ ≤ ‖a(v, ·)|_{K_h}‖` on `K_h`, and by the discrete inf-sup condition
-`β_h ‖q‖ ≤ ‖b(·, q)|_{V_h}‖` on `Q_h`. This file shows that for finite-dimensional `V_h` and
-`Q_h` these two conditions characterise unique solvability of the discrete problem, and proves the
-error estimates of the method in terms of the two constants, which reduce the error analysis of
-mixed finite element methods to approximation estimates.
+$`K_h = \{v \in V_h \mid b(v, q) = 0 \text{ for all } q \in Q_h\}`: by an inf-sup condition
+$`\alpha_h \|v\| \le \|a(v, \cdot)|_{K_h}\|` on $`K_h`, and by the discrete inf-sup condition
+$`\beta_h \|q\| \le \|b(\cdot, q)|_{V_h}\|` on $`Q_h`. This file shows that for finite-dimensional
+$`V_h` and $`Q_h` these two conditions characterise unique solvability of the discrete problem, and
+proves the error estimates of the method in terms of the two constants, which reduce the error
+analysis of mixed finite element methods to approximation estimates.
 
 ## Main definitions and results
 
-* `TauCeti.discreteKernel B Vh Qh`: the discrete kernel `K_h`.
-* `TauCeti.IsDiscreteMixedSolution A B Vh Qh f g uh ph`: `(uh, ph)` solves the discrete problem.
-* `TauCeti.existsUnique_isDiscreteMixedSolution_iff`: **discrete well-posedness**. For
-  finite-dimensional `V_h` and `Q_h`, the discrete problem has exactly one solution for all data
+* {forward}`TauCeti.discreteKernel` applied to $`B`, $`Vh` and $`Qh`: the discrete kernel $`K_h`.
+* {forward}`TauCeti.IsDiscreteMixedSolution` applied to $`A`, $`B`, $`Vh`, $`Qh`, $`f`, $`g`, $`uh`
+  and $`ph`: $`(uh, ph)` solves the discrete problem.
+* {forward}`TauCeti.existsUnique_isDiscreteMixedSolution_iff`: *discrete well-posedness*. For
+  finite-dimensional $`V_h` and $`Q_h`, the discrete problem has exactly one solution for all data
   if and only if both inf-sup conditions hold with positive constants. The sufficiency half,
-  `TauCeti.existsUnique_isDiscreteMixedSolution_of_infSup`, holds over any complete nontrivially
-  normed field; the equivalence is stated over `ℝ` or `ℂ` (`RCLike`), where every functional on
-  `K_h` extends to `V` by the Hahn–Banach theorem.
-* `TauCeti.norm_sub_le_of_isDiscreteMixedSolution`: for every `vh ∈ V_h` with
-  `b(vh, q) = b(u, q)` for `q ∈ Q_h` and every `qh ∈ Q_h`,
-  `‖u - u_h‖ ≤ (1 + ‖A‖ / α_h) ‖u - vh‖ + (‖B‖ / α_h) ‖p - qh‖` and
-  `‖p - p_h‖ ≤ (1 + ‖A‖ / α_h) (‖A‖ / β_h) ‖u - vh‖
-    + (1 + ‖B‖ / β_h + (‖B‖ / α_h) (‖A‖ / β_h)) ‖p - qh‖`.
-* `TauCeti.norm_sub_le_of_isDiscreteMixedSolution_of_le_ker`: when `K_h ⊆ ker B`, the pressure
-  term drops out of the velocity bound.
-* `TauCeti.exists_mem_discreteConstraint_norm_sub_le`: when `V_h` is reflexive (for instance
-  finite-dimensional), every `wh ∈ V_h` can be corrected to some `vh ∈ V_h` with
-  `b(vh, q) = b(u, q)` for `q ∈ Q_h` and `‖u - vh‖ ≤ (1 + ‖B‖ / β_h) ‖u - wh‖`, so the error
-  bounds above control the error by best approximation from `V_h` and `Q_h`.
-* `TauCeti.norm_sub_le_infDist_of_isDiscreteMixedSolution`: **quasi-optimality**. Combining the
-  two, the errors `‖u - u_h‖` and `‖p - p_h‖` are bounded by explicit multiples of the best
-  approximation errors `infDist u V_h` and `infDist p Q_h`.
-* `TauCeti.exists_mixed_quasi_optimal_constant`: when the two inf-sup conditions hold with fixed
-  constants `α₀, β₀ > 0`, one constant `C`, depending only on `α₀`, `β₀`, `‖A‖` and `‖B‖`, gives
-  `‖u - u_h‖ + ‖p - p_h‖ ≤ C (infDist u V_h + infDist p Q_h)` for every admissible pair of
-  subspaces, so convergence of the best approximation errors gives convergence of the method.
+  {forward}`TauCeti.existsUnique_isDiscreteMixedSolution_of_infSup`, holds over any complete
+  nontrivially normed field; the equivalence is stated over $`\mathbb{R}` or $`\mathbb{C}`
+  ({name}`RCLike`), where every functional on $`K_h` extends to $`V` by the Hahn–Banach theorem.
+* {forward}`TauCeti.norm_sub_le_of_isDiscreteMixedSolution`: for every $`vh \in V_h` with
+  $`b(vh, q) = b(u, q)` for $`q \in Q_h` and every $`qh \in Q_h`,
+  $`\|u - u_h\| \le (1 + \|A\| / \alpha_h) \|u - vh\| + (\|B\| / \alpha_h) \|p - qh\|` and
+  $`\|p - p_h\| \le (1 + \|A\| / \alpha_h) (\|A\| / \beta_h) \|u - vh\| + (1 + \|B\| / \beta_h + (\|B\| / \alpha_h) (\|A\| / \beta_h)) \|p - qh\|`.
+* {forward}`TauCeti.norm_sub_le_of_isDiscreteMixedSolution_of_le_ker`: when $`K_h \subseteq \ker B`,
+  the pressure term drops out of the velocity bound.
+* {forward}`TauCeti.exists_mem_discreteConstraint_norm_sub_le`: when $`V_h` is reflexive (for
+  instance finite-dimensional), every $`wh \in V_h` can be corrected to some $`vh \in V_h` with
+  $`b(vh, q) = b(u, q)` for $`q \in Q_h` and $`\|u - vh\| \le (1 + \|B\| / \beta_h) \|u - wh\|`, so
+  the error bounds above control the error by best approximation from $`V_h` and $`Q_h`.
+* {forward}`TauCeti.norm_sub_le_infDist_of_isDiscreteMixedSolution`: *quasi-optimality*. Combining
+  the two, the errors $`\|u - u_h\|` and $`\|p - p_h\|` are bounded by explicit multiples of the
+  best approximation errors $`\operatorname{infDist}(u, V_h)` and $`\operatorname{infDist}(p, Q_h)`.
+* {forward}`TauCeti.exists_mixed_quasi_optimal_constant`: when the two inf-sup conditions hold with
+  fixed constants $`\alpha_0, \beta_0 > 0`, one constant $`C`, depending only on $`\alpha_0`,
+  $`\beta_0`, $`\|A\|` and $`\|B\|`, gives
+  $`\|u - u_h\| + \|p - p_h\| \le C (\operatorname{infDist}(u, V_h) + \operatorname{infDist}(p, Q_h))`
+  for every admissible pair of subspaces, so convergence of the best approximation errors gives
+  convergence of the method.
 
 ## References
 
 * A. Ern and J.-L. Guermond, *Finite Elements II: Galerkin Approximation, Elliptic and Mixed
   PDEs*, Springer, 2021: Proposition 50.1, Lemmas 50.2 and 50.3, Corollary 50.5 and Remark 50.6.
-* D. Boffi, F. Brezzi and M. Fortin, *Mixed Finite Element Methods and Applications*,
+* D. Boffi, F. Brezzi and M. Fortin, _Mixed Finite Element Methods and Applications_,
   Springer, 2013, §5.2.
 -/
 
@@ -86,13 +92,13 @@ variable {𝕜 V Q : Type*} [NontriviallyNormedField 𝕜]
   {Qh : Submodule 𝕜 Q} {f : StrongDual 𝕜 V} {g : StrongDual 𝕜 Q} {u uh : V} {p ph : Q}
 
 variable (B Vh Qh) in
-/-- The discrete kernel `K_h = {v ∈ V_h | b(v, q) = 0 for all q ∈ Q_h}` of the bilinear form
-`b(v, q) = B v q` on the pair of subspaces `V_h ⊆ V` and `Q_h ⊆ Q`
-(`TauCeti.mem_discreteKernel`). -/
+/-- The discrete kernel $`K_h = \{v \in V_h \mid b(v, q) = 0 \text{ for all } q \in Q_h\}` of the
+bilinear form $`b(v, q) = B(v)(q)` on the pair of subspaces $`V_h \subseteq V` and
+$`Q_h \subseteq Q` ({forward}`TauCeti.mem_discreteKernel`). -/
 noncomputable def discreteKernel : Submodule 𝕜 V :=
   Vh ⊓ ⨅ q : Qh, (B.flip (q : Q)).ker
 
-/-- Membership in the discrete kernel: `v ∈ V_h` and `b(v, q) = 0` for all `q ∈ Q_h`. -/
+/-- Membership in the discrete kernel: $`v \in V_h` and $`b(v, q) = 0` for all $`q \in Q_h`. -/
 @[simp]
 theorem mem_discreteKernel {v : V} :
     v ∈ discreteKernel B Vh Qh ↔ v ∈ Vh ∧ ∀ q ∈ Qh, B v q = 0 := by
@@ -106,24 +112,24 @@ theorem discreteKernel_le : discreteKernel B Vh Qh ≤ Vh :=
 instance [FiniteDimensional 𝕜 Vh] : FiniteDimensional 𝕜 (discreteKernel B Vh Qh) :=
   Submodule.finiteDimensional_of_le discreteKernel_le
 
-/-- For the full spaces, the discrete kernel is the kernel of `B`. -/
+/-- For the full spaces, the discrete kernel is the kernel of {lean}`B`. -/
 @[simp]
 theorem discreteKernel_top_top : discreteKernel B ⊤ ⊤ = B.ker := by
   ext v
   simp [ContinuousLinearMap.ext_iff]
 
 variable (A B Vh Qh f g uh ph) in
-/-- `(uh, ph)` solves the saddle-point problem with data `(f, g)` posed on the pair of subspaces
-`V_h ⊆ V` and `Q_h ⊆ Q`: `uh ∈ V_h`, `ph ∈ Q_h`, `a(uh, v) + b(v, ph) = f(v)` for all `v ∈ V_h`
-and `b(uh, q) = g(q)` for all `q ∈ Q_h`. -/
+/-- {lean}`(uh, ph)` solves the saddle-point problem with data $`(f, g)` posed on the pair of
+subspaces $`V_h \subseteq V` and $`Q_h \subseteq Q`: $`uh \in V_h`, $`ph \in Q_h`,
+$`a(uh, v) + b(v, ph) = f(v)` for all $`v \in V_h` and $`b(uh, q) = g(q)` for all $`q \in Q_h`. -/
 structure IsDiscreteMixedSolution : Prop where
-  /-- The discrete velocity lies in `V_h`. -/
+  /-- The discrete velocity lies in $`V_h`. -/
   mem_left : uh ∈ Vh
-  /-- The discrete pressure lies in `Q_h`. -/
+  /-- The discrete pressure lies in $`Q_h`. -/
   mem_right : ph ∈ Qh
-  /-- The first equation, `a(uh, v) + b(v, ph) = f(v)`, tested on `V_h`. -/
+  /-- The first equation, $`a(uh, v) + b(v, ph) = f(v)`, tested on $`V_h`. -/
   first : ∀ v ∈ Vh, A uh v + B v ph = f v
-  /-- The second equation, `b(uh, q) = g(q)`, tested on `Q_h`. -/
+  /-- The second equation, $`b(uh, q) = g(q)`, tested on $`Q_h`. -/
   second : ∀ q ∈ Qh, B uh q = g q
 
 /-- On the full spaces, the discrete problem is the saddle-point problem itself. -/
@@ -134,8 +140,8 @@ theorem isDiscreteMixedSolution_top_top_iff :
   exact ⟨fun h ↦ ⟨fun v ↦ h.first v trivial, fun q ↦ h.second q trivial⟩,
     fun h ↦ ⟨trivial, trivial, fun v _ ↦ h.1 v, fun q _ ↦ h.2 q⟩⟩
 
-/-- **Galerkin orthogonality** for mixed problems: the error `(u - uh, p - ph)` of a discrete
-solution satisfies the homogeneous equations when tested on `V_h × Q_h`. -/
+/-- *Galerkin orthogonality* for mixed problems: the error {lean}`(u - uh, p - ph)` of a discrete
+solution satisfies the homogeneous equations when tested on $`V_h \times Q_h`. -/
 theorem IsDiscreteMixedSolution.galerkin_orthogonality (hu : IsMixedSolution A B f g u p)
     (huh : IsDiscreteMixedSolution A B Vh Qh f g uh ph) :
     (∀ v ∈ Vh, A (u - uh) v + B v (p - ph) = 0) ∧ ∀ q ∈ Qh, B (u - uh) q = 0 := by
@@ -160,8 +166,8 @@ theorem IsDiscreteMixedSolution.sub {f' : StrongDual 𝕜 V} {g' : StrongDual �
     abel
   second q hq := by simp [h.second q hq, h'.second q hq]
 
-/-- **Uniqueness for the discrete problem.** If `w ∈ K_h` with `a(w, v) = 0` for all `v ∈ K_h`
-forces `w = 0`, and `q ∈ Q_h` with `b(v, q) = 0` for all `v ∈ V_h` forces `q = 0`, then the
+/-- *Uniqueness for the discrete problem.* If $`w \in K_h` with $`a(w, v) = 0` for all $`v \in K_h`
+forces $`w = 0`, and $`q \in Q_h` with $`b(v, q) = 0` for all $`v \in V_h` forces $`q = 0`, then the
 discrete problem has at most one solution for given data. -/
 theorem IsDiscreteMixedSolution.unique
     (hA : ∀ w ∈ discreteKernel B Vh Qh, (∀ v ∈ discreteKernel B Vh Qh, A w v = 0) → w = 0)
@@ -178,9 +184,9 @@ theorem IsDiscreteMixedSolution.unique
   refine ⟨sub_eq_zero.1 hu, sub_eq_zero.1 (hB _ hd.mem_right fun v hv ↦ ?_)⟩
   simpa [hu] using hd.first v hv
 
-/-- The velocity part of the error analysis. If `vh ∈ V_h` satisfies the discrete constraint of
-`u` and the functionals `b(z, ·)`, `z ∈ K_h`, agree on `q'` and `ph`, then
-`α_h ‖uh - vh‖ ≤ ‖A‖ ‖u - vh‖ + ‖B‖ ‖p - q'‖`. -/
+/-- The velocity part of the error analysis. If $`vh \in V_h` satisfies the discrete constraint of
+{lean}`u` and the functionals $`b(z, \cdot)`, $`z \in K_h`, agree on {lean}`q'` and {lean}`ph`, then
+$`\alpha_h \|uh - vh\| \le \|A\| \|u - vh\| + \|B\| \|p - q'\|`. -/
 private theorem mul_norm_sub_le_aux {αh : ℝ}
     (hA : ∀ v : discreteKernel B Vh Qh,
       αh * ‖v‖ ≤ ‖(A v).comp (discreteKernel B Vh Qh).subtypeL‖)
@@ -210,7 +216,8 @@ private theorem mul_norm_sub_le_aux {αh : ℝ}
     _ = (‖A‖ * ‖u - vh‖ + ‖B‖ * ‖p - q'‖) * ‖z‖ := by rw [Submodule.norm_coe]; ring
 
 /-- The pressure part of the error analysis:
-`‖p - ph‖ ≤ (‖A‖ / β_h) ‖u - uh‖ + (1 + ‖B‖ / β_h) ‖p - qh‖` for every `qh ∈ Q_h`. -/
+$`\|p - ph\| \le (\|A\| / \beta_h) \|u - uh\| + (1 + \|B\| / \beta_h) \|p - qh\|` for every
+$`qh \in Q_h`. -/
 private theorem norm_sub_le_aux {βh : ℝ} (hβh : 0 < βh)
     (hB : ∀ q : Qh, βh * ‖q‖ ≤ ‖(B.flip q).comp Vh.subtypeL‖)
     (hu : IsMixedSolution A B f g u p) (huh : IsDiscreteMixedSolution A B Vh Qh f g uh ph)
@@ -238,14 +245,13 @@ private theorem norm_sub_le_aux {βh : ℝ} (hβh : 0 < βh)
     _ ≤ ‖p - qh‖ + (‖A‖ * ‖u - uh‖ + ‖B‖ * ‖p - qh‖) / βh := by grw [hr']
     _ = ‖A‖ / βh * ‖u - uh‖ + (1 + ‖B‖ / βh) * ‖p - qh‖ := by ring
 
-/-- **Error bounds for mixed Galerkin approximation.** Let `(u, p)` solve the saddle-point
-problem and `(uh, ph)` its Galerkin approximation on `V_h × Q_h`, where `a` satisfies the
-inf-sup condition with constant `α_h > 0` on the discrete kernel `K_h` and `b` the discrete
-inf-sup condition with constant `β_h > 0`. Then for every `vh ∈ V_h` with `b(vh, q) = b(u, q)`
-for `q ∈ Q_h`, and every `qh ∈ Q_h`,
-`‖u - uh‖ ≤ (1 + ‖A‖ / α_h) ‖u - vh‖ + (‖B‖ / α_h) ‖p - qh‖` and
-`‖p - ph‖ ≤ (1 + ‖A‖ / α_h) (‖A‖ / β_h) ‖u - vh‖
-  + (1 + ‖B‖ / β_h + (‖B‖ / α_h) (‖A‖ / β_h)) ‖p - qh‖`.
+/-- *Error bounds for mixed Galerkin approximation.* Let $`(u, p)` solve the saddle-point problem
+and {lean}`(uh, ph)` its Galerkin approximation on $`V_h \times Q_h`, where $`a` satisfies the
+inf-sup condition with constant $`\alpha_h > 0` on the discrete kernel $`K_h` and $`b` the discrete
+inf-sup condition with constant $`\beta_h > 0`. Then for every $`vh \in V_h` with
+$`b(vh, q) = b(u, q)` for $`q \in Q_h`, and every $`qh \in Q_h`,
+$`\|u - uh\| \le (1 + \|A\| / \alpha_h) \|u - vh\| + (\|B\| / \alpha_h) \|p - qh\|` and
+$`\|p - ph\| \le (1 + \|A\| / \alpha_h) (\|A\| / \beta_h) \|u - vh\| + (1 + \|B\| / \beta_h + (\|B\| / \alpha_h) (\|A\| / \beta_h)) \|p - qh\|`.
 Ern–Guermond II, Lemma 50.2. -/
 theorem norm_sub_le_of_isDiscreteMixedSolution {αh βh : ℝ} (hαh : 0 < αh) (hβh : 0 < βh)
     (hA : ∀ v : discreteKernel B Vh Qh,
@@ -272,11 +278,11 @@ theorem norm_sub_le_of_isDiscreteMixedSolution {αh βh : ℝ} (hαh : 0 < αh) 
     _ = (1 + ‖A‖ / αh) * ‖A‖ / βh * ‖u - vh‖ +
         (1 + ‖B‖ / βh + ‖B‖ / αh * ‖A‖ / βh) * ‖p - qh‖ := by ring
 
-/-- **Error bounds for a conforming discrete kernel.** If, in addition to the hypotheses of
-`TauCeti.norm_sub_le_of_isDiscreteMixedSolution`, the discrete kernel lies in `ker B`, the
-pressure term drops out of the velocity bound:
-`‖u - uh‖ ≤ (1 + ‖A‖ / α_h) ‖u - vh‖` and
-`‖p - ph‖ ≤ (1 + ‖A‖ / α_h) (‖A‖ / β_h) ‖u - vh‖ + (1 + ‖B‖ / β_h) ‖p - qh‖`.
+/-- *Error bounds for a conforming discrete kernel.* If, in addition to the hypotheses of
+{name}`TauCeti.norm_sub_le_of_isDiscreteMixedSolution`, the discrete kernel lies in $`\ker B`, the
+pressure term drops out of the velocity bound: $`\|u - uh\| \le (1 + \|A\| / \alpha_h) \|u - vh\|`
+and
+$`\|p - ph\| \le (1 + \|A\| / \alpha_h) (\|A\| / \beta_h) \|u - vh\| + (1 + \|B\| / \beta_h) \|p - qh\|`.
 Ern–Guermond II, Lemma 50.2. -/
 theorem norm_sub_le_of_isDiscreteMixedSolution_of_le_ker {αh βh : ℝ}
     (hker : discreteKernel B Vh Qh ≤ B.ker) (hαh : 0 < αh) (hβh : 0 < βh)
@@ -310,10 +316,10 @@ section WellPosedness
 variable {𝕜 V Q : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedAddCommGroup Q] [NormedSpace 𝕜 Q]
 
-/-- **Discrete well-posedness, sufficiency.** Let `V_h` and `Q_h` be finite-dimensional, let `a`
-satisfy the inf-sup condition with constant `α_h > 0` on the discrete kernel `K_h` and `b` the
-discrete inf-sup condition with constant `β_h > 0` on `V_h × Q_h`. Then the discrete problem has
-exactly one solution for all data. Ern–Guermond II, Proposition 50.1. -/
+/-- *Discrete well-posedness, sufficiency.* Let $`V_h` and $`Q_h` be finite-dimensional, let $`a`
+satisfy the inf-sup condition with constant $`\alpha_h > 0` on the discrete kernel $`K_h` and $`b`
+the discrete inf-sup condition with constant $`\beta_h > 0` on $`V_h \times Q_h`. Then the discrete
+problem has exactly one solution for all data. Ern–Guermond II, Proposition 50.1. -/
 theorem existsUnique_isDiscreteMixedSolution_of_infSup (A : V →L[𝕜] StrongDual 𝕜 V)
     (B : V →L[𝕜] StrongDual 𝕜 Q) {Vh : Submodule 𝕜 V} {Qh : Submodule 𝕜 Q}
     [FiniteDimensional 𝕜 Vh] [FiniteDimensional 𝕜 Qh] {αh βh : ℝ} (hαh : 0 < αh)
@@ -367,10 +373,10 @@ section WellPosednessIff
 variable {𝕜 V Q : Type*} [RCLike 𝕜]
   [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedAddCommGroup Q] [NormedSpace 𝕜 Q]
 
-/-- **Discrete well-posedness.** For finite-dimensional `V_h` and `Q_h`, the discrete problem has
-exactly one solution for all data if and only if `a` satisfies the inf-sup condition with some
-constant `α_h > 0` on the discrete kernel `K_h` and `b` the discrete inf-sup condition with some
-constant `β_h > 0` on `V_h × Q_h`. Ern–Guermond II, Proposition 50.1. -/
+/-- *Discrete well-posedness.* For finite-dimensional $`V_h` and $`Q_h`, the discrete problem has
+exactly one solution for all data if and only if $`a` satisfies the inf-sup condition with some
+constant $`\alpha_h > 0` on the discrete kernel $`K_h` and $`b` the discrete inf-sup condition with
+some constant $`\beta_h > 0` on $`V_h \times Q_h`. Ern–Guermond II, Proposition 50.1. -/
 theorem existsUnique_isDiscreteMixedSolution_iff (A : V →L[𝕜] StrongDual 𝕜 V)
     (B : V →L[𝕜] StrongDual 𝕜 Q) (Vh : Submodule 𝕜 V) (Qh : Submodule 𝕜 Q)
     [FiniteDimensional 𝕜 Vh] [FiniteDimensional 𝕜 Qh] :
@@ -417,12 +423,12 @@ section BestApproximation
 variable {𝕜 V Q : Type*} [RCLike 𝕜]
   [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedAddCommGroup Q] [NormedSpace 𝕜 Q]
 
-/-- **Best approximation under the discrete constraint.** Let `V_h` be reflexive (for instance
-finite-dimensional) and let `b` satisfy the discrete inf-sup condition with constant
-`β_h > 0` on `V_h × Q_h`. Then every `wh ∈ V_h` can be corrected to some `vh ∈ V_h` with
-`b(vh, q) = b(u, q)` for all `q ∈ Q_h` and `‖u - vh‖ ≤ (1 + ‖B‖ / β_h) ‖u - wh‖`.
+/-- *Best approximation under the discrete constraint.* Let $`V_h` be reflexive (for instance
+finite-dimensional) and let $`b` satisfy the discrete inf-sup condition with constant $`\beta_h > 0`
+on $`V_h \times Q_h`. Then every $`wh \in V_h` can be corrected to some $`vh \in V_h` with
+$`b(vh, q) = b(u, q)` for all $`q \in Q_h` and $`\|u - vh\| \le (1 + \|B\| / \beta_h) \|u - wh\|`.
 Ern–Guermond II, Lemma 50.3 and Remark 50.6; the correction is the lifting of
-`q ↦ b(u - wh, q)` on `Q_h` through `b` restricted to `V_h × Q_h`. -/
+$`q \mapsto b(u - wh, q)` on $`Q_h` through $`b` restricted to $`V_h \times Q_h`. -/
 theorem exists_mem_discreteConstraint_norm_sub_le (B : V →L[𝕜] StrongDual 𝕜 Q)
     {Vh : Submodule 𝕜 V} {Qh : Submodule 𝕜 Q} (hVh : Surjective (inclusionInDoubleDual 𝕜 Vh))
     {βh : ℝ} (hβh : 0 < βh) (hB : ∀ q : Qh, βh * ‖q‖ ≤ ‖(B.flip q).comp Vh.subtypeL‖) (u : V)
@@ -468,14 +474,15 @@ variable {𝕜 V Q : Type*} [RCLike 𝕜]
   {A : V →L[𝕜] StrongDual 𝕜 V} {B : V →L[𝕜] StrongDual 𝕜 Q} {Vh : Submodule 𝕜 V}
   {Qh : Submodule 𝕜 Q} {f : StrongDual 𝕜 V} {g : StrongDual 𝕜 Q} {u uh : V} {p ph : Q}
 
-/-- **Quasi-optimality of mixed Galerkin approximation.** Let `(u, p)` solve the saddle-point
-problem and `(uh, ph)` its Galerkin approximation on `V_h × Q_h`, with `V_h` reflexive (for
-instance finite-dimensional), `a` satisfying the inf-sup condition with constant `α_h > 0` on the
-discrete kernel `K_h` and `b` the discrete inf-sup condition with constant `β_h > 0`. Then the
-errors are bounded by the best approximation errors `infDist u V_h` and `infDist p Q_h`:
-`‖u - uh‖ ≤ (1 + ‖A‖ / α_h) (1 + ‖B‖ / β_h) infDist u V_h + (‖B‖ / α_h) infDist p Q_h` and
-`‖p - ph‖ ≤ (1 + ‖A‖ / α_h) (‖A‖ / β_h) (1 + ‖B‖ / β_h) infDist u V_h
-  + (1 + ‖B‖ / β_h + (‖B‖ / α_h) (‖A‖ / β_h)) infDist p Q_h`.
+/-- *Quasi-optimality of mixed Galerkin approximation.* Let $`(u, p)` solve the saddle-point problem
+and {lean}`(uh, ph)` its Galerkin approximation on $`V_h \times Q_h`, with $`V_h` reflexive (for
+instance finite-dimensional), $`a` satisfying the inf-sup condition with constant $`\alpha_h > 0` on
+the discrete kernel $`K_h` and $`b` the discrete inf-sup condition with constant $`\beta_h > 0`.
+Then the errors are bounded by the best approximation errors $`\operatorname{infDist}(u, V_h)` and
+$`\operatorname{infDist}(p, Q_h)`:
+$`\|u - uh\| \le (1 + \|A\| / \alpha_h) (1 + \|B\| / \beta_h) \operatorname{infDist}(u, V_h) + (\|B\| / \alpha_h) \operatorname{infDist}(p, Q_h)`
+and
+$`\|p - ph\| \le (1 + \|A\| / \alpha_h) (\|A\| / \beta_h) (1 + \|B\| / \beta_h) \operatorname{infDist}(u, V_h) + (1 + \|B\| / \beta_h + (\|B\| / \alpha_h) (\|A\| / \beta_h)) \operatorname{infDist}(p, Q_h)`.
 Ern–Guermond II, Lemmas 50.2 and 50.3. -/
 theorem norm_sub_le_infDist_of_isDiscreteMixedSolution
     (hVh : Surjective (inclusionInDoubleDual 𝕜 Vh)) {αh βh : ℝ} (hαh : 0 < αh) (hβh : 0 < βh)
@@ -508,13 +515,15 @@ theorem norm_sub_le_infDist_of_isDiscreteMixedSolution
       fun wh hwh qh hqh ↦ (key wh hwh qh hqh).2⟩
 
 variable (A B) in
-/-- **Quasi-optimality under uniform inf-sup constants.** Given `α₀, β₀ > 0`, there is a constant
-`C`, depending only on `α₀`, `β₀`, `‖A‖` and `‖B‖`, such that for every pair of subspaces
-`V_h ⊆ V` and `Q_h ⊆ Q`, with `V_h` reflexive (for instance finite-dimensional, by
-`TauCeti.surjective_inclusionInDoubleDual_of_finiteDimensional`), on which `a` satisfies the
-inf-sup condition with constant `α₀` on the discrete kernel and `b` the discrete inf-sup condition
-with constant `β₀`, every discrete solution `(uh, ph)` satisfies
-`‖u - uh‖ + ‖p - ph‖ ≤ C (infDist u V_h + infDist p Q_h)`. Ern–Guermond II, Corollary 50.5. -/
+/-- *Quasi-optimality under uniform inf-sup constants.* Given $`\alpha_0, \beta_0 > 0`, there is a
+constant $`C`, depending only on {lean}`α₀`, {lean}`β₀`, $`\|A\|` and $`\|B\|`, such that for every
+pair of subspaces $`V_h \subseteq V` and $`Q_h \subseteq Q`, with $`V_h` reflexive (for instance
+finite-dimensional, by {name}`TauCeti.surjective_inclusionInDoubleDual_of_finiteDimensional`), on
+which $`a` satisfies the inf-sup condition with constant {lean}`α₀` on the discrete kernel and $`b`
+the discrete inf-sup condition with constant {lean}`β₀`, every discrete solution $`(uh, ph)`
+satisfies
+$`\|u - uh\| + \|p - ph\| \le C (\operatorname{infDist}(u, V_h) + \operatorname{infDist}(p, Q_h))`.
+Ern–Guermond II, Corollary 50.5. -/
 theorem exists_mixed_quasi_optimal_constant {α₀ β₀ : ℝ} (hα₀ : 0 < α₀) (hβ₀ : 0 < β₀) :
     ∃ C ≥ (0 : ℝ), ∀ (Vh : Submodule 𝕜 V) (Qh : Submodule 𝕜 Q),
       Surjective (inclusionInDoubleDual 𝕜 Vh) →

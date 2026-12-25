@@ -9,48 +9,51 @@ public import TauCeti.NumericalAnalysis.FloatingPoint.Rounding.Error
 public import TauCeti.NumericalAnalysis.FloatingPoint.TwoSum
 import Mathlib.Algebra.Order.BigOperators.Group.List
 import TauCeti.NumericalAnalysis.FloatingPoint.Rounding.StandardModel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cascaded summation
 
-Cascaded summation adds the numbers `x₀, x₁, …, x_m` of a floating-point format recursively, and
-corrects the result by the rounding errors of the additions. Knuth's 2Sum (`TauCeti.twoSum`)
-returns the rounding error `eᵢ` of the `i`-th addition exactly; the errors are added in a second
-accumulator `e` in ordinary rounded arithmetic, and the result is the rounded sum of the two
-accumulators. Pichat and Neumaier independently introduced this two-accumulator scheme.
-Ogita, Rump and Oishi use 2Sum in place of a magnitude test and Fast2Sum.
+Cascaded summation adds the numbers $`x_0, x_1, \ldots, x_m` of a floating-point format recursively,
+and corrects the result by the rounding errors of the additions. Knuth's 2Sum
+({name}`TauCeti.twoSum`) returns the rounding error $`e_i` of the $`i`-th addition exactly; the
+errors are added in a second accumulator $`e` in ordinary rounded arithmetic, and the result is the
+rounded sum of the two accumulators. Pichat and Neumaier independently introduced this
+two-accumulator scheme. Ogita, Rump and Oishi use 2Sum in place of a magnitude test and Fast2Sum.
 
-With rounding to nearest, any tie rule, and `m u < 1` for the unit roundoff `u`, the result `σ`
-satisfies, with `S = ∑ xᵢ` and `γ_m = m u / (1 - m u)`,
+With rounding to nearest, any tie rule, and $`m u < 1` for the unit roundoff $`u`, the result
+$`\sigma` satisfies, with $`S = \sum x_i` and $`\gamma_m = m u / (1 - m u)`,
 
-  `|σ - S| ≤ u |S| + γ_m² ∑ |xᵢ|`,
+  $`|\sigma - S| \le u |S| + \gamma_m^2 \sum |x_i|`,
 
-where for fixed `m` the coefficient `γ_m²` is quadratic in `u` as `u` tends to zero.
-Underflow is allowed.
-The sums `s + xᵢ` of the first accumulator and the last sum `s + e` must not exceed the largest
-finite number in magnitude. Nothing is assumed about the other operations: 2Sum is exact for every
-round-to-nearest function in the sense of `TauCeti.FloatingPointFormat.IsRoundToNearest`, which
-saturates outside the finite range, and the second accumulator cannot overflow, because the errors
-`eᵢ` are at most the spacing of the numbers in the top binade and there are few of them.
+where for fixed $`m` the coefficient $`\gamma_m^2` is quadratic in $`u` as $`u` tends to zero.
+Underflow is allowed. The sums $`s + x_i` of the first accumulator and the last sum $`s + e` must
+not exceed the largest finite number in magnitude. Nothing is assumed about the other operations:
+2Sum is exact for every round-to-nearest function in the sense of
+{name}`TauCeti.FloatingPointFormat.IsRoundToNearest`, which saturates outside the finite range, and
+the second accumulator cannot overflow, because the errors $`e_i` are at most the spacing of the
+numbers in the top binade and there are few of them.
 
 ## Main definitions
 
-* `TauCeti.cascadedStep`: one step `(s, e) ↦ (∘(s + x), ∘(e + eᵢ))`.
-* `TauCeti.cascadedStepArgs`: the seven exact results that a step rounds.
-* `TauCeti.cascadedSum rnd x₀ xs`: the cascaded sum of `x₀ :: xs`.
+* {forward}`TauCeti.cascadedStep`: one step $`(s, e) \mapsto (\circ(s + x), \circ(e + e_i))`.
+* {forward}`TauCeti.cascadedStepArgs`: the seven exact results that a step rounds.
+* {forward}`TauCeti.cascadedSum`: the cascaded sum of $`x_0 :: xs` with rounding $`\circ`.
 
 ## Main results
 
-* `TauCeti.FloatingPointFormat.IsRoundToNearest.cascadedStepArgs_bounded_iff`: for nearest rounding
-  with representable first accumulator and incoming term, three range checks suffice for all
-  seven operations.
-* `TauCeti.FloatingPointFormat.abs_cascadedSum_sub_sum_le`: the error bound.
+* {forward}`TauCeti.FloatingPointFormat.IsRoundToNearest.cascadedStepArgs_bounded_iff`: for nearest
+  rounding with representable first accumulator and incoming term, three range checks suffice for
+  all seven operations.
+* {forward}`TauCeti.FloatingPointFormat.abs_cascadedSum_sub_sum_le`: the error bound.
 
 ## References
 
-* T. Ogita, S. M. Rump and S. Oishi, *Accurate sum and dot product*, SIAM Journal on Scientific
+* T. Ogita, S. M. Rump and S. Oishi, _Accurate sum and dot product_, SIAM Journal on Scientific
   Computing 26 (2005), 1955–1988.
-* J.-M. Muller et al., *Handbook of Floating-Point Arithmetic*, 2nd ed., Birkhäuser, 2018,
+* J.-M. Muller et al., _Handbook of Floating-Point Arithmetic_, 2nd ed., Birkhäuser, 2018,
   Algorithm 5.11 and Theorem 5.7, p. 182.
 -/
 
@@ -62,12 +65,12 @@ namespace TauCeti
 
 /-! ### The algorithm -/
 
-/-- One step of cascaded summation on the state `p = (s, e)`: `(s, eᵢ) = 2Sum(s, x)` and
-`e = ∘(e + eᵢ)`. -/
+/-- One step of cascaded summation on the state $`p = (s, e)`:
+$`(s, e_i) = \operatorname{2Sum}(s, x)` and $`e = \circ(e + e_i)`. -/
 def cascadedStep (rnd : ℝ → ℝ) (p : ℝ × ℝ) (x : ℝ) : ℝ × ℝ :=
   ((twoSum rnd p.1 x).1, rnd (p.2 + (twoSum rnd p.1 x).2))
 
-/-- The state after adding `x` and accumulating its 2Sum correction. -/
+/-- The state after adding {lean}`x` and accumulating its 2Sum correction. -/
 theorem cascadedStep_def (rnd : ℝ → ℝ) (p : ℝ × ℝ) (x : ℝ) :
     cascadedStep rnd p x = ((twoSum rnd p.1 x).1, rnd (p.2 + (twoSum rnd p.1 x).2)) :=
   (rfl)
@@ -89,7 +92,7 @@ of the second accumulator and the correction. -/
 def cascadedStepArgs (rnd : ℝ → ℝ) (p : ℝ × ℝ) (x : ℝ) : List ℝ :=
   twoSumArgs rnd p.1 x ++ [p.2 + (twoSum rnd p.1 x).2]
 
-/-- The defining formula of `cascadedStepArgs`. -/
+/-- The defining formula of {name}`cascadedStepArgs`. -/
 theorem cascadedStepArgs_def (rnd : ℝ → ℝ) (p : ℝ × ℝ) (x : ℝ) :
     cascadedStepArgs rnd p x = twoSumArgs rnd p.1 x ++ [p.2 + (twoSum rnd p.1 x).2] :=
   (rfl)
@@ -101,13 +104,13 @@ theorem mem_cascadedStepArgs_iff {rnd : ℝ → ℝ} {p : ℝ × ℝ} {x z : ℝ
       z = p.2 + (twoSum rnd p.1 x).2 := by
   rw [cascadedStepArgs_def, List.mem_append, List.mem_singleton]
 
-/-- Cascaded summation of `x₀ :: xs`: the steps start from the state `(x₀, 0)`, and the result is
-the rounded sum `∘(s + e)` of the final state. -/
+/-- Cascaded summation of $`x_0 :: xs`: the steps start from the state $`(x_0, 0)`, and the result
+is the rounded sum $`\circ(s + e)` of the final state. -/
 def cascadedSum (rnd : ℝ → ℝ) (x₀ : ℝ) (xs : List ℝ) : ℝ :=
   let p := xs.foldl (cascadedStep rnd) (x₀, 0)
   rnd (p.1 + p.2)
 
-/-- The defining formula of `cascadedSum`. -/
+/-- The defining formula of {name}`cascadedSum`. -/
 theorem cascadedSum_def (rnd : ℝ → ℝ) (x₀ : ℝ) (xs : List ℝ) :
     cascadedSum rnd x₀ xs = rnd ((xs.foldl (cascadedStep rnd) (x₀, 0)).1 +
       (xs.foldl (cascadedStep rnd) (x₀, 0)).2) :=
@@ -118,7 +121,7 @@ theorem cascadedSum_def (rnd : ℝ → ℝ) (x₀ : ℝ) (xs : List ℝ) :
 theorem cascadedSum_nil (rnd : ℝ → ℝ) (x₀ : ℝ) : cascadedSum rnd x₀ [] = rnd x₀ := by
   rw [cascadedSum_def, List.foldl_nil, add_zero]
 
-/-- For a nonempty tail the remaining fold starts at the state after adding `x`. -/
+/-- For a nonempty tail the remaining fold starts at the state after adding {lean}`x`. -/
 theorem cascadedSum_cons (rnd : ℝ → ℝ) (x₀ x : ℝ) (xs : List ℝ) :
     cascadedSum rnd x₀ (x :: xs) =
       let p := xs.foldl (cascadedStep rnd) (cascadedStep rnd (x₀, 0) x)
@@ -131,7 +134,7 @@ variable {F : FloatingPointFormat} {rnd : ℝ → ℝ}
 
 /-- For nearest rounding with representable first accumulator and incoming term,
 the seven operations of a step of cascaded summation stay in range
-exactly when the two sums `s + x` and `e + eᵢ` and the first subtraction of 2Sum do. -/
+exactly when the two sums $`s + x` and $`e + e_i` and the first subtraction of 2Sum do. -/
 theorem IsRoundToNearest.cascadedStepArgs_bounded_iff (h : F.IsRoundToNearest rnd) {p : ℝ × ℝ}
     {x : ℝ} (hp : p.1 ∈ F.numbers) (hx : x ∈ F.numbers) :
     (∀ z ∈ cascadedStepArgs rnd p x, |z| ≤ F.maxFinite) ↔
@@ -142,8 +145,8 @@ theorem IsRoundToNearest.cascadedStepArgs_bounded_iff (h : F.IsRoundToNearest rn
 
 /-! ### The second accumulator does not overflow -/
 
-/-- A bound of `k` top-binade spacings on the magnitude of the second accumulator becomes
-a bound of `k + 1` spacings when the correction is at most one spacing in magnitude and
+/-- A bound of {lean}`k` top-binade spacings on the magnitude of the second accumulator becomes
+a bound of $`k + 1` spacings when the correction is at most one spacing in magnitude and
 the new bound is representable. -/
 private theorem abs_rnd_add_le (h : F.IsRoundToNearest rnd) {k : ℕ} {e d : ℝ}
     (hk : (k + 1 : ℤ) < (F.radix : ℤ) ^ F.precision) (he : |e| ≤ F.value k F.emax)
@@ -168,9 +171,10 @@ private theorem abs_rnd_add_le (h : F.IsRoundToNearest rnd) {k : ℕ} {e d : ℝ
 
 /-! ### The error bound -/
 
-/-- What the analysis maintains for the state `p = (s, e)` after `k` steps: both accumulators are
-numbers, and there are the exact sum `E` of the corrections and the sum `A` of their magnitudes
-with `s + E = S`. Here `S` is the sum of the terms so far and `T` that of their magnitudes. -/
+/-- What the analysis maintains for the state $`p = (s, e)` after {lean}`k` steps: both accumulators
+are numbers, and there are the exact sum {lean}`E` of the corrections and the sum {lean}`A` of their
+magnitudes with $`s + E = S`. Here {lean}`S` is the sum of the terms so far and {lean}`T` that of
+their magnitudes. -/
 private structure StateBounds (F : FloatingPointFormat) (p : ℝ × ℝ) (k : ℕ) (S T E A : ℝ) :
     Prop where
   fst_mem : p.1 ∈ F.numbers
@@ -182,7 +186,7 @@ private structure StateBounds (F : FloatingPointFormat) (p : ℝ × ℝ) (k : �
   abs_snd_sub_le : |p.2 - E| ≤ ((1 + F.unitRoundoff .nearest) ^ (k - 1) - 1) * A
   abs_snd_le : |p.2| ≤ F.value k F.emax
 
-/-- One step of cascaded summation maintains `StateBounds`. -/
+/-- One step of cascaded summation maintains {name}`StateBounds`. -/
 private theorem StateBounds.step (h : F.IsRoundToNearest rnd) {p : ℝ × ℝ} {k : ℕ}
     {S T E A x : ℝ} (hp : StateBounds F p k S T E A) (hx : x ∈ F.numbers)
     (hk : ((k + 1 : ℕ) : ℝ) * F.unitRoundoff .nearest < 1) (hΩ : |p.1 + x| ≤ F.maxFinite) :
@@ -230,7 +234,7 @@ private theorem StateBounds.step (h : F.IsRoundToNearest rnd) {p : ℝ × ℝ} {
   · rw [cascadedStep_snd]
     exact_mod_cast hrange.2
 
-/-- The bounds for the state of cascaded summation after all terms of `xs`. -/
+/-- The bounds for the state of cascaded summation after all terms of {lean}`xs`. -/
 private theorem exists_stateBounds (h : F.IsRoundToNearest rnd) {x₀ : ℝ} (hx₀ : x₀ ∈ F.numbers)
     (xs : List ℝ) (hxs : ∀ x ∈ xs, x ∈ F.numbers)
     (hn : (xs.length : ℝ) * F.unitRoundoff .nearest < 1)
@@ -253,11 +257,12 @@ private theorem exists_stateBounds (h : F.IsRoundToNearest rnd) {x₀ : ℝ} (hx
       List.map_nil, ← add_assoc]
     exact ⟨_, _, hp.step h (hxs x (by simp)) hn hlast⟩
 
-/-- **The error of cascaded summation** (Ogita, Rump and Oishi). Let `rnd` round to nearest, with
-any tie rule, let `x₀` and the `m` terms of `xs` be numbers of the format, and let `m u < 1`. If
-no sum of the first accumulator and the next term, and not the final sum of the two accumulators,
-exceeds the largest finite number in magnitude, then the cascaded sum `σ` of `x₀ :: xs` satisfies
-`|σ - S| ≤ u |S| + γ_m² (|x₀| + ∑ |xᵢ|)`, where `S = x₀ + ∑ xᵢ`. Underflow is allowed. -/
+/-- *The error of cascaded summation* (Ogita, Rump and Oishi). Let {lean}`rnd` round to nearest,
+with any tie rule, let {lean}`x₀` and the $`m` terms of {lean}`xs` be numbers of the format, and let
+$`m u < 1`. If no sum of the first accumulator and the next term, and not the final sum of the two
+accumulators, exceeds the largest finite number in magnitude, then the cascaded sum $`\sigma` of
+$`x_0 :: xs` satisfies $`|\sigma - S| \le u |S| + \gamma_m^2 (|x_0| + \sum |x_i|)`, where
+$`S = x_0 + \sum x_i`. Underflow is allowed. -/
 theorem abs_cascadedSum_sub_sum_le (F : FloatingPointFormat) {rnd : ℝ → ℝ}
     (h : F.IsRoundToNearest rnd) {x₀ : ℝ} {xs : List ℝ} (hx₀ : x₀ ∈ F.numbers)
     (hxs : ∀ x ∈ xs, x ∈ F.numbers) (hn : (xs.length : ℝ) * F.unitRoundoff .nearest < 1)

@@ -10,42 +10,48 @@ public import TauCeti.Analysis.Complex.Schwarz
 
 import Mathlib.Analysis.Complex.ExponentialBounds
 import TauCeti.Algebra.CharZero.RatCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The analytic bound for Schneider's auxiliary function
 
-Let `β ∈ ℂ` be irrational, `λ ∈ ℂ`, and let
+Let $`\beta \in \mathbb{C}` be irrational, $`\lambda \in \mathbb{C}`, and let
 
-`F(z) = ∑_{i < D₁, j < D₂} a_{ij} z ^ i exp (j λ z)`
+$`F(z) = \sum_{i < D_1, j < D_2} a_{ij} z^i \exp (j \lambda z)`
 
-be an exponential polynomial with complex coefficients that vanishes at the `L²` distinct points
-`u + v β` of the grid `1 ≤ u, v ≤ L`. This is Schneider's auxiliary function from the proof of
-the Gelfond–Schneider theorem, whose coefficients are produced by Siegel's lemma in
-`RingHom.exists_schneider_auxiliary`. This file shows that `F` is very small on the larger grid
-`0 ≤ u, v ≤ c L`: the extrapolation estimate of Evertse's Lemma 4.27.
+be an exponential polynomial with complex coefficients that vanishes at the $`L^2` distinct points
+$`u + v \beta` of the grid $`1 \le u, v \le L`. This is Schneider's auxiliary function from the
+proof of the Gelfond–Schneider theorem, whose coefficients are produced by Siegel's lemma in
+{name (scope := "TauCeti.NumberTheory.Transcendental.GelfondSchneider.SchneiderAuxiliary")}`RingHom.exists_schneider_auxiliary`.
+This file shows that $`F` is very small on the larger grid $`0 \le u, v \le c L`: the extrapolation
+estimate of Evertse's Lemma 4.27.
 
-The proof applies Schwarz's lemma with prescribed zeros (`TauCeti.norm_le_mul_three_mul_div_pow`)
-on discs of radii `R` and `T = 3 e R`, where `R` bounds the moduli of all the grid points. On the
-circle of radius `T` the function `F` is trivially bounded by `D₁ D₂ A T ^ D₁ exp (D₂ |λ| T)`,
-where `A` bounds the coefficients, and the `L²` zeros contribute the factor `exp (-L²)`.
+The proof applies Schwarz's lemma with prescribed zeros
+({name}`TauCeti.norm_le_mul_three_mul_div_pow`) on discs of radii $`R` and $`T = 3 e R`, where $`R`
+bounds the moduli of all the grid points. On the circle of radius $`T` the function $`F` is
+trivially bounded by $`D_1 D_2 A T^{D_1} \exp (D_2 |\lambda| T)`, where $`A` bounds the
+coefficients, and the $`L^2` zeros contribute the factor $`\exp (-L^2)`.
 
-In the proof of the Gelfond–Schneider theorem the values `F(u + v β)` are the images of algebraic
-numbers whose houses and denominators are bounded by `exp (O(L^{3/2} log L))`. The factor
-`exp (-L²)` here then forces those algebraic numbers to vanish, by Liouville's inequality.
+In the proof of the Gelfond–Schneider theorem the values $`F(u + v \beta)` are the images of
+algebraic numbers whose houses and denominators are bounded by $`\exp (O(L^{3/2} \log L))`. The
+factor $`\exp (-L^2)` here then forces those algebraic numbers to vanish, by Liouville's inequality.
 
 ## Main results
 
-* `TauCeti.norm_schneider_auxiliary_le`: the bound
-  `‖F z‖ ≤ D₁ D₂ A T ^ D₁ exp (D₂ ‖λ‖ T) (3 R / T) ^ (L ^ 2)` for `‖z‖ ≤ R`.
-* `TauCeti.exists_norm_schneider_auxiliary_le_exp`: if `|a_{ij}| ≤ exp (c₁ (D₁ log L + D₂ L))`,
-  then `|F(u + v β)| ≤ exp (C (D₁ log L + D₂ L) - L ^ 2)` for `0 ≤ u, v ≤ c L`.
-* `TauCeti.exists_norm_schneider_auxiliary_le_exp_rpow`: for Schneider's parameters
-  `L = 2 d M²`, `D₁ = (2 d)² M³`, `D₂ = 2 d M`, the bound
-  `|F(u + v β)| ≤ exp (c₄ L ^ (3 / 2) log L - L ^ 2)` of Lemma 4.27.
+* {forward}`TauCeti.norm_schneider_auxiliary_le`: the bound
+  $`\|F(z)\| \le D_1 D_2 A T^{D_1} \exp (D_2 \|\lambda\| T) (3 R / T)^{L^2}` for $`\|z\| \le R`.
+* {forward}`TauCeti.exists_norm_schneider_auxiliary_le_exp`: if
+  $`|a_{ij}| \le \exp (c_1 (D_1 \log L + D_2 L))`, then
+  $`|F(u + v \beta)| \le \exp (C (D_1 \log L + D_2 L) - L^2)` for $`0 \le u, v \le c L`.
+* {forward}`TauCeti.exists_norm_schneider_auxiliary_le_exp_rpow`: for Schneider's parameters
+  $`L = 2 d M^2`, $`D_1 = (2 d)^2 M^3`, $`D_2 = 2 d M`, the bound
+  $`|F(u + v \beta)| \le \exp (c_4 L^{3 / 2} \log L - L^2)` of Lemma 4.27.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), ch. 4, §4.4, Lemmas 4.26
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), ch. 4, §4.4, Lemmas 4.26
   and 4.27.
 -/
 
@@ -55,8 +61,8 @@ open Finset Metric
 
 namespace TauCeti
 
-/-- The trivial bound for Schneider's auxiliary function on a disc: if `‖a_{ij}‖ ≤ A`, `1 ≤ T`
-and `‖w‖ ≤ T`, then `‖F w‖ ≤ D₁ D₂ A T ^ D₁ exp (D₂ ‖λ‖ T)`. -/
+/-- The trivial bound for Schneider's auxiliary function on a disc: if $`\|a_{ij}\| \le A`,
+$`1 \le T` and $`\|w\| \le T`, then $`\|F(w)\| \le D_1 D_2 A T^{D_1} \exp (D_2 \|\lambda\| T)`. -/
 private theorem norm_schneider_auxiliary_le_of_norm_le (l : ℂ) {D₁ D₂ : ℕ}
     {a : Fin D₁ → Fin D₂ → ℂ} {A T : ℝ} (ha : ∀ i j, ‖a i j‖ ≤ A) (hT : 1 ≤ T) {w : ℂ}
     (hw : ‖w‖ ≤ T) :
@@ -86,10 +92,11 @@ private theorem norm_schneider_auxiliary_le_of_norm_le (l : ℂ) {D₁ D₂ : �
         simp only [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
         ring
 
-/-- **Schwarz's lemma for Schneider's auxiliary function.** Let `β ∈ ℂ` be irrational and let
-`F(z) = ∑_{i < D₁, j < D₂} a_{ij} z ^ i exp (j λ z)` vanish at `u + v β` for `1 ≤ u, v ≤ L`. If
-`‖a_{ij}‖ ≤ A`, `L (1 + ‖β‖) ≤ R`, `3 R ≤ T` and `1 ≤ T`, then on the disc `‖z‖ ≤ R`
-`‖F z‖ ≤ D₁ D₂ A T ^ D₁ exp (D₂ ‖λ‖ T) (3 R / T) ^ (L ^ 2)`. -/
+/-- *Schwarz's lemma for Schneider's auxiliary function.* Let $`\beta \in \mathbb{C}` be irrational
+and let $`F(z) = \sum_{i < D_1, j < D_2} a_{ij} z^i \exp (j \lambda z)` vanish at $`u + v \beta` for
+$`1 \le u, v \le L`. If $`\|a_{ij}\| \le A`, $`L (1 + \|\beta\|) \le R`, $`3 R \le T` and
+$`1 \le T`, then on the disc $`\|z\| \le R`
+$`\|F(z)\| \le D_1 D_2 A T^{D_1} \exp (D_2 \|\lambda\| T) (3 R / T)^{L^2}`. -/
 theorem norm_schneider_auxiliary_le {β : ℂ} (hβ : ∀ q : ℚ, (q : ℂ) ≠ β) {l : ℂ} {L D₁ D₂ : ℕ}
     {a : Fin D₁ → Fin D₂ → ℂ} {A R T : ℝ} (ha : ∀ i j, ‖a i j‖ ≤ A)
     (hzero : ∀ u v : ℕ, 1 ≤ u → u ≤ L → 1 ≤ v → v ≤ L →
@@ -129,9 +136,10 @@ theorem norm_schneider_auxiliary_le {β : ℂ} (hβ : ∀ q : ℚ, (q : ℂ) ≠
     (fun x _ ↦ hf.analyticAt x) hk hsR hRT hM (mem_closedBall_zero_iff.2 hz)
   simpa only [sum_const, smul_eq_mul, mul_one, hs] using this
 
-/-- The size estimate behind `exists_norm_schneider_auxiliary_le_exp`: for `L ≥ 2`, `κ ≥ 1` and
-`μ ≥ 0`, with `E = D₁ log L + D₂ L`,
-`D₁ D₂ exp (c₁ E) (κ L) ^ D₁ exp (D₂ μ κ L) ≤ exp ((3 + |c₁| + 2 log κ + μ κ) E)`. -/
+/-- The size estimate behind {forward}`exists_norm_schneider_auxiliary_le_exp`: for $`L \ge 2`,
+$`\kappa \ge 1` and $`\mu \ge 0`, with $`E = D_1 \log L + D_2 L`,
+$`D_1 D_2 \exp (c_1 E) (\kappa L)^D_1 \exp (D_2 \mu \kappa L) \le \exp ((3 + |c_1| + 2 \log \kappa + \mu \kappa) E)`.
+-/
 private theorem schneider_circle_bound_le_exp {c₁ κ μ : ℝ} {L D₁ D₂ : ℕ} (hL : 2 ≤ L)
     (hκ : 1 ≤ κ) (hμ : 0 ≤ μ) :
     (D₁ : ℝ) * D₂ * Real.exp (c₁ * (D₁ * Real.log L + D₂ * L)) * (κ * L) ^ D₁ *
@@ -172,12 +180,13 @@ private theorem schneider_circle_bound_le_exp {c₁ κ μ : ℝ} {L D₁ D₂ : 
         simp only [E] at h₈ ⊢
         nlinarith [abs_nonneg c₁, mul_nonneg hμ (by linarith : (0 : ℝ) ≤ κ)]
 
-/-- **Extrapolation of Schneider's auxiliary function**, the estimate of Evertse's Lemma 4.27 for
-arbitrary parameters. Let `β ∈ ℂ` be irrational, `λ ∈ ℂ`, `c₁ ∈ ℝ` and `c ∈ ℕ`. There is
-`C ≥ 0` such that the following holds for all `L ≥ 2` and `D₁, D₂`. If
-`F(z) = ∑_{i < D₁, j < D₂} a_{ij} z ^ i exp (j λ z)` has coefficients
-`‖a_{ij}‖ ≤ exp (c₁ (D₁ log L + D₂ L))` and vanishes at `u + v β` for `1 ≤ u, v ≤ L`, then
-`‖F(u + v β)‖ ≤ exp (C (D₁ log L + D₂ L) - L ^ 2)` for all `0 ≤ u, v ≤ c L`. -/
+/-- *Extrapolation of Schneider's auxiliary function*, the estimate of Evertse's Lemma 4.27 for
+arbitrary parameters. Let $`\beta \in \mathbb{C}` be irrational, $`\lambda \in \mathbb{C}`,
+$`c_1 \in \mathbb{R}` and $`c \in \mathbb{N}`. There is $`C \ge 0` such that the following holds for
+all $`L \ge 2` and $`D_1, D_2`. If $`F(z) = \sum_{i < D_1, j < D_2} a_{ij} z^i \exp (j \lambda z)`
+has coefficients $`\|a_{ij}\| \le \exp (c_1 (D_1 \log L + D_2 L))` and vanishes at $`u + v \beta`
+for $`1 \le u, v \le L`, then $`\|F(u + v \beta)\| \le \exp (C (D_1 \log L + D_2 L) - L^2)` for all
+$`0 \le u, v \le c L`. -/
 theorem exists_norm_schneider_auxiliary_le_exp {β : ℂ} (hβ : ∀ q : ℚ, (q : ℂ) ≠ β) (l : ℂ)
     (c₁ : ℝ) (c : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ L D₁ D₂ : ℕ, 2 ≤ L → ∀ a : Fin D₁ → Fin D₂ → ℂ,
@@ -228,8 +237,8 @@ theorem exists_norm_schneider_auxiliary_le_exp {β : ℂ} (hβ : ∀ q : ℚ, (q
   gcongr
   exact schneider_circle_bound_le_exp hL hκ (norm_nonneg l)
 
-/-- Schneider's parameters `L = 2 d M²`, `D₁ = (2 d)² M³`, `D₂ = 2 d M` satisfy
-`D₁ = √(2 d) L ^ (3 / 2)` and `D₂ L = √(2 d) L ^ (3 / 2)`. -/
+/-- Schneider's parameters $`L = 2 d M^2`, $`D_1 = (2 d)^2 M^3`, $`D_2 = 2 d M` satisfy
+$`D_1 = \sqrt{2 d} L^{3 / 2}` and $`D_2 L = \sqrt{2 d} L^{3 / 2}`. -/
 private theorem schneider_params {d M L D₁ D₂ : ℕ} (hL : L = 2 * d * M ^ 2)
     (hD₁ : D₁ = (2 * d) ^ 2 * M ^ 3) (hD₂ : D₂ = 2 * d * M) :
     (D₁ : ℝ) = √(2 * d) * (L : ℝ) ^ (3 / 2 : ℝ) ∧
@@ -246,12 +255,14 @@ private theorem schneider_params {d M L D₁ D₂ : ℕ} (hL : L = 2 * d * M ^ 2
   push_cast
   constructor <;> linear_combination (-(2 * (d : ℝ) * M ^ 3)) * hs
 
-/-- **Extrapolation of Schneider's auxiliary function, Lemma 4.27 form** (Evertse, Lemma 4.27).
-Let `β ∈ ℂ` be irrational, `λ ∈ ℂ`, `c₁ ∈ ℝ` and `d, c ∈ ℕ`. There is `c₄` such that, for
-Schneider's parameters `L = 2 d M²`, `D₁ = (2 d)² M³`, `D₂ = 2 d M` with `M ≥ 1`, every
-`F(z) = ∑_{i < D₁, j < D₂} a_{ij} z ^ i exp (j λ z)` with coefficients
-`‖a_{ij}‖ ≤ exp (c₁ (D₁ log L + D₂ L))` vanishing at `u + v β` for `1 ≤ u, v ≤ L` satisfies
-`‖F(u + v β)‖ ≤ exp (c₄ L ^ (3 / 2) log L - L ^ 2)` for all `0 ≤ u, v ≤ c L`. -/
+/-- *Extrapolation of Schneider's auxiliary function, Lemma 4.27 form* (Evertse, Lemma 4.27). Let
+$`\beta \in \mathbb{C}` be irrational, $`\lambda \in \mathbb{C}`, $`c_1 \in \mathbb{R}` and
+$`d, c \in \mathbb{N}`. There is $`c_4` such that, for Schneider's parameters $`L = 2 d M^2`,
+$`D_1 = (2 d)^2 M^3`, $`D_2 = 2 d M` with $`M \ge 1`, every
+$`F(z) = \sum_{i < D_1, j < D_2} a_{ij} z^i \exp (j \lambda z)` with coefficients
+$`\|a_{ij}\| \le \exp (c_1 (D_1 \log L + D_2 L))` vanishing at $`u + v \beta` for
+$`1 \le u, v \le L` satisfies $`\|F(u + v \beta)\| \le \exp (c_4 L^{3 / 2} \log L - L^2)` for all
+$`0 \le u, v \le c L`. -/
 theorem exists_norm_schneider_auxiliary_le_exp_rpow {β : ℂ} (hβ : ∀ q : ℚ, (q : ℂ) ≠ β) (l : ℂ)
     (d : ℕ) (c₁ : ℝ) (c : ℕ) :
     ∃ c₄ : ℝ, ∀ M L D₁ D₂ : ℕ, 1 ≤ M → L = 2 * d * M ^ 2 → D₁ = (2 * d) ^ 2 * M ^ 3 →

@@ -10,26 +10,30 @@ import TauCeti.Algebra.Order.Ring.Int.Basic
 import TauCeti.Analysis.Fourier.AddCircle
 import TauCeti.Analysis.Normed.Lp.WeightedSum
 import TauCeti.Topology.Algebra.InfiniteSum.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The error of trigonometric interpolation in `L²`
+# The error of trigonometric interpolation in $`L^2`
 
-On the `2N` equispaced nodes of the circle with period `2π`, the symmetric interpolant
-`trigInterpolant N u` of a continuous input `u` has squared `L²` error, measured against
-normalized Haar measure, at most `C N ^ (-2m) ∑ₖ |k| ^ (2m) |ûₖ|²`, for real `m > 1 / 2` and
-`N ≥ 1`. In the interior of the frequency band, only the
-noncentral aliases contribute to the coefficient error. At the two endpoint frequencies
-the half-weight also leaves a contribution from the corresponding endpoint coefficient.
-Every contribution comes from a frequency of absolute value at least `N`.
+On the $`2N` equispaced nodes of the circle with period $`2\pi`, the symmetric interpolant
+{forward_lean (ns := TauCeti)}`trigInterpolant N u` of a continuous input $`u` has squared $`L^2`
+error, measured against normalized Haar measure, at most $`C N^{-2m} \sum_k |k|^{2m} |\hat{u}_k|^2`,
+for real $`m > 1 / 2` and $`N \ge 1`. In the interior of the frequency band, only the noncentral
+aliases contribute to the coefficient error. At the two endpoint frequencies the half-weight also
+leaves a contribution from the corresponding endpoint coefficient. Every contribution comes from a
+frequency of absolute value at least $`N`.
 
 ## References
 
-* J. Shen, T. Tang and L.-L. Wang, *Spectral Methods: Algorithms, Analysis and Applications*,
+* J. Shen, T. Tang and L.-L. Wang, _Spectral Methods: Algorithms, Analysis and Applications_,
   Springer, 2011, Theorem 2.3, (2.52)–(2.53), p. 36.
 * C. Canuto, M. Y. Hussaini, A. Quarteroni and T. A. Zang, *Spectral Methods: Fundamentals in
-  Single Domains*, Springer, 2006, (5.1.16), p. 272, for `m ≥ 1`.
-* For the underlying sampling identity, see `TauCeti.hasSum_sampleDFT_and_norm_sub_le`,
-  adapted from `fourierCoeffOn_aliasing` in `NASC/DiscreteFourier/SamplingAndTransforms.lean`
+  Single Domains*, Springer, 2006, (5.1.16), p. 272, for $`m \ge 1`.
+* For the underlying sampling identity, see {name}`TauCeti.hasSum_sampleDFT_and_norm_sub_le`,
+  adapted from the source's aliasing lemma for Fourier coefficients in
+  [NASC/DiscreteFourier/SamplingAndTransforms.lean](https://github.com/bjbraams/lean-NASC/blob/main/NASC/DiscreteFourier/SamplingAndTransforms.lean)
   of [lean-NASC](https://github.com/bjbraams/lean-NASC).
 -/
 
@@ -43,9 +47,9 @@ namespace TauCeti
 
 local instance instFactTwoPiPosTrigInterpolationError : Fact (0 < 2 * π) := ⟨Real.two_pi_pos⟩
 
-/-- For a continuous input with summable Fourier coefficients and a positive grid size, the
-error in an interpolant coefficient with `|k| ≤ N` is bounded by the sum of the norms of the
-coefficients at frequencies congruent to `k` modulo `2N` with absolute value at least `N`. -/
+/-- For a continuous input with summable Fourier coefficients and a positive grid size, the error in
+an interpolant coefficient with $`|k| \le N` is bounded by the sum of the norms of the coefficients
+at frequencies congruent to {lean}`k` modulo $`2N` with absolute value at least {lean}`N`. -/
 theorem eNorm_fourierCoeff_trigInterpolant_sub_le {N : ℕ} [NeZero N] {u : AddCircle (2 * π) → ℂ}
     (hu : Continuous u) (hs : Summable (AddCircle.fourierCoeff u))
     {k : ℤ} (hk : |k| ≤ N) :
@@ -79,10 +83,10 @@ theorem eNorm_fourierCoeff_trigInterpolant_sub_le {N : ℕ} [NeZero N] {u : AddC
       _ ≤ _ := Int.mul_abs_le_abs_add_mul_two_mul hk l
     simp only [ite_eq_right hl, ite_eq_left hlN, sub_zero, le_rfl]
 
-/-- For real `m > 1 / 2`, there is a nonnegative constant `C` depending only on `m` such that, for
-a continuous input with summable Fourier coefficients and a positive grid size, the squared
-coefficient errors of the interpolant on the band `[-N, N]` sum to at most `C N ^ (-2m)` times
-the squared homogeneous Sobolev seminorm of order `m`. -/
+/-- For real $`m > 1 / 2`, there is a nonnegative constant $`C` depending only on {lean}`m` such
+that, for a continuous input with summable Fourier coefficients and a positive grid size, the
+squared coefficient errors of the interpolant on the band $`[-N, N]` sum to at most $`C N^{-2m}`
+times the squared homogeneous Sobolev seminorm of order {lean}`m`. -/
 theorem exists_sum_Icc_eNorm_fourierCoeff_trigInterpolant_sub_sq_le {m : ℝ}
     (hm : 1 / 2 < m) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {u : AddCircle (2 * π) → ℂ} {N : ℕ} [NeZero N],
@@ -113,10 +117,11 @@ theorem exists_sum_Icc_eNorm_fourierCoeff_trigInterpolant_sub_sq_le {m : ℝ}
       congr 1
       rw [ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_ofNat]
 
-/-- For real `m > 1 / 2`, there is a nonnegative constant depending only on `m` such that the
-squared `L²` error of symmetric trigonometric interpolation on `2N` nodes, for any continuous input
-and `N ≥ 1`, is at most `C N ^ (-2m)` times the squared homogeneous Sobolev seminorm of order
-`m`. The integral uses normalized Haar measure, and the coefficient sum may be infinite. -/
+/-- For real $`m > 1 / 2`, there is a nonnegative constant depending only on {lean}`m` such that the
+squared $`L^2` error of symmetric trigonometric interpolation on $`2N` nodes, for any continuous
+input and $`N \ge 1`, is at most $`C N^{-2m}` times the squared homogeneous Sobolev seminorm of
+order {lean}`m`. The integral uses normalized Haar measure, and the coefficient sum may be infinite.
+-/
 theorem exists_trigInterpolant_error_le {m : ℝ} (hm : 1 / 2 < m) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (u : C(AddCircle (2 * π), ℂ)) (N : ℕ), 1 ≤ N →
       ∫⁻ x, ‖trigInterpolant N u x - u x‖ₑ ^ 2 ∂haarAddCircle ≤

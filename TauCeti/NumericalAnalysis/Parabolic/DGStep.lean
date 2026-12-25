@@ -10,30 +10,37 @@ import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.RingTheory.Polynomial.DegreeLT
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operator-valued discontinuous Galerkin time steps
 
-The discontinuous Galerkin method for `u' + A u = f` represents the solution on each time
-interval by a polynomial with coefficients in the spatial trial space. `IsDGStep` expresses
-the tested equation after rescaling the interval to `[0, 1]`, including the jump from the
-previous nodal value. It requires a positive degree bound and integrable tested load moments.
-`IsDGSolution` joins these steps through their right endpoint values.
+The discontinuous Galerkin method for $`u' + A u = f` represents the solution on each time interval
+by a polynomial with coefficients in the spatial trial space.
+{forward (full := TauCeti.IsDGStep)}`IsDGStep` expresses the tested equation after rescaling the
+interval to $`[0, 1]`, including the jump from the previous nodal value. It requires a positive
+degree bound and integrable tested load moments.
+{forward (full := TauCeti.IsDGSolution)}`IsDGSolution` joins these steps through their right
+endpoint values.
 
-`isDGStep_of_isDGHeatStep` reduces a homogeneous step along an eigenvector of `A` to the
-scalar step. `isDGSolution_of_isDGHeatStep` iterates this construction: at the nodes the
-amplification factor is the scalar polynomial's value at `1`. No self-adjointness or
-finite-dimensionality is needed for this reduction.
+{forward (full := TauCeti.isDGStep_of_isDGHeatStep)}`isDGStep_of_isDGHeatStep` reduces a homogeneous
+step along an eigenvector of $`A` to the scalar step.
+{forward (full := TauCeti.isDGSolution_of_isDGHeatStep)}`isDGSolution_of_isDGHeatStep` iterates this
+construction: at the nodes the amplification factor is the scalar polynomial's value at $`1`. No
+self-adjointness or finite-dimensionality is needed for this reduction.
 
-The one-coefficient case is characterized by `isDGStep_one_iff`: it is the backward Euler
-resolvent equation with the time-averaged forcing. For a finite-dimensional trial space,
-`existsUnique_isDGStep` establishes unique solvability with integrable forcing when the
-operator is symmetric positive semidefinite, the step length is nonnegative and the degree
-bound is positive.
+The one-coefficient case is characterized by
+{forward (full := TauCeti.isDGStep_one_iff)}`isDGStep_one_iff`: it is the backward Euler resolvent
+equation with the time-averaged forcing. For a finite-dimensional trial space,
+{forward (full := TauCeti.existsUnique_isDGStep)}`existsUnique_isDGStep` establishes unique
+solvability with integrable forcing when the operator is symmetric positive semidefinite, the step
+length is nonnegative and the degree bound is positive.
 
 ## References
 
-* V. Thomée, *Galerkin Finite Element Methods for Parabolic Problems*, 2nd ed., Springer,
+* V. Thomée, _Galerkin Finite Element Methods for Parabolic Problems_, 2nd ed., Springer,
   2006, (12.4), p. 204, and the unique solvability argument and (12.6), p. 205;
   the eigenvector reduction is on p. 206.
 * The scalar DG form and its nondegeneracy are from the preceding scalar step theory,
@@ -53,11 +60,11 @@ section Polynomial
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {q : ℕ}
 
-/-- The local polynomial with coefficients `c`, in the rescaled time variable. -/
+/-- The local polynomial with coefficients {lean}`c`, in the rescaled time variable. -/
 def dgPoly (c : Fin q → E) (τ : ℝ) : E :=
   ∑ i : Fin q, τ ^ (i : ℕ) • c i
 
-/-- The derivative polynomial of `dgPoly c`. -/
+/-- The derivative polynomial of {lean}`dgPoly c`. -/
 def dgPolyDeriv (c : Fin q → E) (τ : ℝ) : E :=
   ∑ i : Fin q, ((i : ℕ) * τ ^ ((i : ℕ) - 1)) • c i
 
@@ -85,7 +92,7 @@ theorem dgPoly_apply_zero (hq : 0 < q) (c : Fin q → E) :
 theorem dgPoly_apply_one (c : Fin q → E) : dgPoly c 1 = ∑ i, c i := by
   simp [dgPoly_apply]
 
-/-- The derivative of the local DG polynomial is `dgPolyDeriv`. -/
+/-- The derivative of the local DG polynomial is {name}`dgPolyDeriv`. -/
 theorem hasDerivAt_dgPoly (c : Fin q → E) (τ : ℝ) :
     HasDerivAt (dgPoly c) (dgPolyDeriv c τ) τ := by
   unfold dgPoly dgPolyDeriv
@@ -212,10 +219,10 @@ section Step
 variable {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
   {A : S →L[ℝ] S} {k : ℝ} {g : ℝ → S} {U₀ : S} {q : ℕ} {c : Fin q → S}
 
-/-- A DG step of degree less than `q` for `u' + A u = f`, of length `k` and starting from
-`U₀`, rescaled to `[0, 1]`. The load `g` is the forcing in the rescaled variable, and the
-equation is tested against every monomial of degree less than `q` and every spatial vector.
-The degree bound is positive and all tested load moments are interval integrable. -/
+/-- A DG step of degree less than {lean}`q` for $`u' + A u = f`, of length {lean}`k` and starting
+from {lean}`U₀`, rescaled to $`[0, 1]`. The load {lean}`g` is the forcing in the rescaled variable,
+and the equation is tested against every monomial of degree less than {lean}`q` and every spatial
+vector. The degree bound is positive and all tested load moments are interval integrable. -/
 def IsDGStep (A : S →L[ℝ] S) (k : ℝ) (g : ℝ → S) (U₀ : S) {q : ℕ}
     (c : Fin q → S) : Prop :=
   0 < q ∧
@@ -340,7 +347,7 @@ theorem isDGStep_of_isDGHeatStep (A : S →L[ℝ] S) {lam : ℝ} {x : S}
     rw [h, zero_mul]
 
 /-- A DG equation tested in a left eigenmode of the spatial operator gives the scalar
-upwind form, with arbitrary scalar polynomial tests of degree less than `q`. -/
+upwind form, with arbitrary scalar polynomial tests of degree less than {lean}`q`. -/
 theorem IsDGStep.dgHeatForm_inner (hc : IsDGStep A k g U₀ c) {ψ : S} {lam : ℝ}
     (hmode : ∀ y, ⟪ψ, A y⟫_ℝ = lam * ⟪ψ, y⟫_ℝ)
     {p : ℝ[X]} (hp : p ∈ degreeLT ℝ q) :
@@ -619,7 +626,7 @@ theorem dgNodal_zero (v : S) (c : ℕ → Fin q → S) : dgNodal v c 0 = v := (r
 theorem dgNodal_succ (v : S) (c : ℕ → Fin q → S) (n : ℕ) :
     dgNodal v c (n + 1) = dgPoly (c n) 1 := (rfl)
 
-/-- Iterating the same scalar step along a vector multiplies its nodal value by `P(1)`
+/-- Iterating the same scalar step along a vector multiplies its nodal value by $`P(1)`
 at each step. -/
 theorem dgNodal_coeff_smul {P : ℝ[X]} (hP : P.natDegree < q) (x : S) (n : ℕ) :
     dgNodal x (fun n (i : Fin q) ↦ P.eval 1 ^ n • (P.coeff i • x)) n =
@@ -638,7 +645,8 @@ section Solution
 
 variable {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] {q : ℕ}
 
-/-- A DG solution on uniform time steps, with initial value `v` and physical-time forcing `f`. -/
+/-- A DG solution on uniform time steps, with initial value {lean}`v` and physical-time forcing
+{lean}`f`. -/
 def IsDGSolution (A : S →L[ℝ] S) (k : ℝ) (f : ℝ → S) (v : S)
     {q : ℕ} (c : ℕ → Fin q → S) : Prop :=
   ∀ n : ℕ, IsDGStep A k (fun τ ↦ f ((n + τ) * k)) (dgNodal v c n) (c n)

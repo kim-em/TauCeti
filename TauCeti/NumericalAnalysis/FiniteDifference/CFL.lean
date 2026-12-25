@@ -10,47 +10,57 @@ public import Mathlib.Order.Filter.AtTopBot.Defs
 public import Mathlib.Topology.Order.Real
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import TauCeti.Analysis.Calculus.BumpFunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Courant–Friedrichs–Lewy condition
 
-A one-step scheme `S : (ℤ → ℝ) → ℤ → ℝ` on grid functions is *local with radius `r`*
-(`TauCeti.IsLocalScheme S r`) if the updated value at `i` depends only on the old values at the
-points `j` with `|j - i| ≤ r`; no linearity is assumed. The composition of schemes of radii `s` and
-`r` has radius `s + r`, so `k` steps of a scheme of radius `r` have radius `k r`: this is the
-numerical domain of dependence.
+A one-step scheme $`S : (\mathbb{Z} \to \mathbb{R}) \to \mathbb{Z} \to \mathbb{R}` on grid functions
+is _local with radius $`r`_ ({forward_lean}`TauCeti.IsLocalScheme S r`) if the updated value at $`i`
+depends only on the old values at the points $`j` with $`|j - i| \le r`; no linearity is assumed.
+The composition of schemes of radii $`s` and $`r` has radius $`s + r`, so $`k` steps of a scheme of
+radius $`r` have radius $`k r`: this is the numerical domain of dependence.
 
-For the advection equation `u_t + a u_x = 0`, whose solution at `(0, T)` is `f (-aT)`, take
-`T > 0` and `μ > 0` and run `k + 1` steps of size `Δt = T/(k + 1)` on the grid `Δx = Δt/μ`.
-The computed value at `x = 0` depends on
-the initial function `f` only on `[-rT/μ, rT/μ]`. If it converges to `f (-aT)` for every smooth
-`f`, then the exact domain of dependence `{-aT}` lies in this interval: `|a| μ ≤ r`, the
-**Courant–Friedrichs–Lewy condition**. Otherwise a smooth bump at `-aT` vanishing on the interval
-gives the same computed values as `f = 0`, with the different limit `1`.
+For the advection equation $`u_t + a u_x = 0`, whose solution at $`(0, T)` is $`f(-aT)`, take
+$`T > 0` and $`\mu > 0` and run $`k + 1` steps of size $`\Delta t = T/(k + 1)` on the grid
+$`\Delta x = \Delta t/\mu`. The computed value at $`x = 0` depends on the initial function $`f` only
+on $`[-rT/\mu, rT/\mu]`. If it converges to $`f(-aT)` for every smooth $`f`, then the exact domain
+of dependence $`\{-aT\}` lies in this interval: $`|a| \mu \le r`, the *Courant–Friedrichs–Lewy
+condition*. Otherwise a smooth bump at $`-aT` vanishing on the interval gives the same computed
+values as $`f = 0`, with the different limit $`1`.
 
-The condition is necessary, not sufficient: the centred explicit scheme has radius `1` but is
-unstable for every `ν = μa ≠ 0`.
+The condition is necessary, not sufficient: the centred explicit scheme has radius $`1` but is
+unstable for every $`\nu = \mu a \ne 0`.
 
 ## Main definitions
 
-* `TauCeti.IsLocalScheme S r`: the scheme `S` is local with radius `r`.
+* {forward_lean}`TauCeti.IsLocalScheme S r`: the scheme $`S` is local with radius $`r`.
 
 ## Main results
 
-* `TauCeti.IsLocalScheme.comp`: composing schemes of radii `s` and `r` gives radius `s + r`.
-* `TauCeti.IsLocalScheme.iterate`: `k` steps of a scheme of radius `r` have radius `k r`.
-* `TauCeti.abs_mul_le_of_tendsto`: convergence for every smooth initial function forces the
-  Courant–Friedrichs–Lewy condition `|a| μ ≤ r`.
+* {forward}`TauCeti.IsLocalScheme.comp`: composing schemes of radii $`s` and $`r` gives radius
+  $`s + r`.
+* {forward}`TauCeti.IsLocalScheme.iterate`: $`k` steps of a scheme of radius $`r` have radius
+  $`k r`.
+* {forward}`TauCeti.abs_mul_le_of_tendsto`: convergence for every smooth initial function forces the
+  Courant–Friedrichs–Lewy condition $`|a| \mu \le r`.
 
 ## References
 
-* R. J. LeVeque, *Finite Volume Methods for Hyperbolic Problems*, Cambridge University Press,
+* R. J. LeVeque, _Finite Volume Methods for Hyperbolic Problems_, Cambridge University Press,
   2002, §4.4, pp. 68–69.
-* B. Gustafsson, H.-O. Kreiss and J. Oliger, *Time-Dependent Problems and Difference Methods*,
+* B. Gustafsson, H.-O. Kreiss and J. Oliger, _Time-Dependent Problems and Difference Methods_,
   2nd ed., Wiley, 2013, §1.3, pp. 23–24.
-* Prior radius-one formalization: [lean-NASC](https://github.com/bjbraams/lean-NASC),
-  commit `609a366`, `NASC/FiniteDifferences.lean`, `NASC.cfl_of_threePoint_convergence`.
-  The present proof uses the same smooth-bump argument for arbitrary radius.
+* Prior radius-one formalization: [lean-NASC](https://github.com/bjbraams/lean-NASC), commit
+  [609a366][leanNASC-609a366], [NASC/FiniteDifferences.lean][FiniteDifferences],
+  [NASC.cfl\_of\_threePoint\_convergence][FiniteDifferences-530]. The present proof uses the same
+  smooth-bump argument for arbitrary radius.
+
+[leanNASC-609a366]: https://github.com/bjbraams/lean-NASC/tree/609a3666274affdcb167952718103215fe94431e
+[FiniteDifferences]: https://github.com/bjbraams/lean-NASC/blob/609a3666274affdcb167952718103215fe94431e/NASC/FiniteDifferences.lean
+[FiniteDifferences-530]: https://github.com/bjbraams/lean-NASC/blob/609a3666274affdcb167952718103215fe94431e/NASC/FiniteDifferences.lean#L530
 -/
 
 public section
@@ -60,18 +70,18 @@ open scoped ContDiff
 
 namespace TauCeti
 
-/-- A one-step scheme on grid functions `ℤ → ℝ` is **local with radius `r`** if the updated value
-at `i` depends only on the old values at the points `j` with `|j - i| ≤ r`. No linearity is
-assumed. -/
+/-- A one-step scheme on grid functions $`\mathbb{Z} \to \mathbb{R}` is *local with radius
+{lean}`r`* if the updated value at $`i` depends only on the old values at the points $`j` with
+$`|j - i| \le r`. No linearity is assumed. -/
 def IsLocalScheme (S : (ℤ → ℝ) → ℤ → ℝ) (r : ℕ) : Prop :=
   ∀ (u v : ℤ → ℝ) (i : ℤ), (∀ j, |j - i| ≤ r → u j = v j) → S u i = S v i
 
-/-- The defining property of `IsLocalScheme`. -/
+/-- The defining property of {name}`IsLocalScheme`. -/
 theorem isLocalScheme_iff {S : (ℤ → ℝ) → ℤ → ℝ} {r : ℕ} :
     IsLocalScheme S r ↔
       ∀ (u v : ℤ → ℝ) (i : ℤ), (∀ j, |j - i| ≤ r → u j = v j) → S u i = S v i := Iff.rfl
 
-/-- The identity scheme is local with radius `0`. -/
+/-- The identity scheme is local with radius $`0`. -/
 theorem isLocalScheme_id : IsLocalScheme id 0 :=
   fun _ _ i h ↦ h i (by simp)
 
@@ -79,11 +89,12 @@ namespace IsLocalScheme
 
 variable {S S' : (ℤ → ℝ) → ℤ → ℝ} {r s : ℕ}
 
-/-- A scheme of radius `r` has every larger radius. -/
+/-- A scheme of radius {lean}`r` has every larger radius. -/
 theorem mono (hS : IsLocalScheme S r) (hrs : r ≤ s) : IsLocalScheme S s :=
   fun u v i h ↦ hS u v i fun j hj ↦ h j (hj.trans (by exact_mod_cast hrs))
 
-/-- Running a scheme of radius `r` and then one of radius `s` gives a scheme of radius `s + r`. -/
+/-- Running a scheme of radius {lean}`r` and then one of radius {lean}`s` gives a scheme of radius
+$`s + r`. -/
 theorem comp (hS' : IsLocalScheme S' s) (hS : IsLocalScheme S r) :
     IsLocalScheme (S' ∘ S) (s + r) := by
   refine fun u v i h ↦ hS' _ _ i fun j hj ↦ hS u v j fun l hl ↦ h l ?_
@@ -92,7 +103,8 @@ theorem comp (hS' : IsLocalScheme S' s) (hS : IsLocalScheme S r) :
   push_cast
   omega
 
-/-- **Numerical domain of dependence**: `k` steps of a scheme of radius `r` have radius `k r`. -/
+/-- *Numerical domain of dependence*: {lean}`k` steps of a scheme of radius {lean}`r` have radius
+$`k r`. -/
 theorem iterate (hS : IsLocalScheme S r) (k : ℕ) : IsLocalScheme S^[k] (k * r) := by
   induction k with
   | zero => simpa using isLocalScheme_id
@@ -100,11 +112,11 @@ theorem iterate (hS : IsLocalScheme S r) (k : ℕ) : IsLocalScheme S^[k] (k * r)
 
 end IsLocalScheme
 
-/-- **The Courant–Friedrichs–Lewy condition is necessary for convergence**: if schemes of
-radius `r`, run for `k + 1` steps of size `Δt = T/(k + 1)` on the grid `Δx = Δt/μ`, converge at
-`x = 0` to the exact value `f (-aT)` of the solution of `u_t + a u_x = 0` for every smooth initial
-function `f`, then `|a| μ ≤ r`. The time `T ≠ 0` may be negative; for `μ ≤ 0` the conclusion is
-trivial. -/
+/-- *The Courant–Friedrichs–Lewy condition is necessary for convergence*: if schemes of radius
+{lean}`r`, run for $`k + 1` steps of size $`\Delta t = T/(k + 1)` on the grid
+$`\Delta x = \Delta t/\mu`, converge at $`x = 0` to the exact value $`f(-aT)` of the solution of
+$`u_t + a u_x = 0` for every smooth initial function $`f`, then $`|a| \mu \le r`. The time
+$`T \ne 0` may be negative; for $`\mu \le 0` the conclusion is trivial. -/
 theorem abs_mul_le_of_tendsto (S : ℕ → (ℤ → ℝ) → ℤ → ℝ) {r : ℕ}
     (hS : ∀ k, IsLocalScheme (S k) r) {a T μ : ℝ} (hT : T ≠ 0)
     (hconv : ∀ f : ℝ → ℝ, ContDiff ℝ ∞ f →

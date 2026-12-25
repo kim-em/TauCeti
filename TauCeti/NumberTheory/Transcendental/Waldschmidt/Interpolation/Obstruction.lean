@@ -8,55 +8,63 @@ module
 public import TauCeti.NumberTheory.Transcendental.Waldschmidt.Interpolation.Residual
 import TauCeti.LinearAlgebra.FreeModule.BoxPoints
 import TauCeti.LinearAlgebra.Quotient.IntPointCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The subgroup obstruction of Waldschmidt's rank argument
 
 In the rank argument of Waldschmidt's lower bound for linear forms in logarithms (W00 §9.2.3), a
-zero estimate on the algebraic group `G = W × 𝔾ₘ` is applied, where `W = V · y + K e₀` is spanned
-by the grid points of a residual subspace `V` of dimension `d` (`TauCeti.IsWaldschmidtResidual`)
-and by the direction `e₀` of the derivatives, so that `dim W = d`. The points are
-`γ(s) = (s · y, α₁^(s₁) ⋯ αₘ^(sₘ))` for the indices `s` in `Σ₀ = (S - S) ∩ V`, and the
-derivatives are taken along `(e₀, 1)`. If the interpolation matrix does not have full rank,
-Philippon's zero estimate (W00, Chapter 5) produces a connected algebraic subgroup `G* ≠ G` with
+zero estimate on the algebraic group $`G = W \times \mathbb{G}_m` is applied, where
+$`W = V \cdot y + K e_0` is spanned by the grid points of a residual subspace $`V` of dimension $`d`
+({name}`TauCeti.IsWaldschmidtResidual`) and by the direction $`e_0` of the derivatives, so that
+$`\dim W = d`. The points are $`\gamma(s) = (s \cdot y, \alpha_1^{s_1} \cdots \alpha_m^{s_m})` for
+the indices $`s` in $`\Sigma_0 = (S - S) \cap V`, and the derivatives are taken along $`(e_0, 1)`.
+If the interpolation matrix does not have full rank, Philippon's zero estimate (W00, Chapter 5)
+produces a connected algebraic subgroup $`G^* \ne G` with
 
-`binom(S₀ + ℓ*, ℓ*) · #((Σ₀ + G*) / G*) · H(G*; T₀, 2T₁) ≤ H(G; T₀, 2T₁)`,
+$`\binom{S_0 + \ell^*}{\ell^*} \cdot \#((\Sigma_0 + G^*) / G^*) \cdot H(G^*; T_0, 2T_1) \le H(G; T_0, 2T_1)`,
 
-where `ℓ*` is `0` if `(e₀, 1)` is tangent to `G*` and `1` otherwise, and `H` is the degree of the
-closure in `ℙ^d × ℙ¹` for the bidegree `(T₀, 2T₁)` of the auxiliary polynomials:
-`H(G; T₀, 2T₁) = (d + 1) T₀^d (2T₁)`. The connected algebraic subgroups of `W × 𝔾ₘ` are the
-products `U × 𝔾ₘ` and `U × {1}` with `U ≤ W` a subspace, of degrees `(dim U + 1) T₀^(dim U) (2T₁)`
-and `T₀^(dim U)`. This file shows that, under the hypotheses of the rank argument, no proper one
+where $`\mathcal{l}^*` is $`0` if $`(e_0, 1)` is tangent to $`G^*` and $`1` otherwise, and $`H` is
+the degree of the closure in $`\mathbb{P}^d \times \mathbb{P}^1` for the bidegree $`(T_0, 2T_1)` of
+the auxiliary polynomials: $`H(G; T_0, 2T_1) = (d + 1) T_0^d (2T_1)`. The connected algebraic
+subgroups of $`W \times \mathbb{G}_m` are the products $`U \times \mathbb{G}_m` and
+$`U \times \{1\}` with $`U \le W` a subspace, of degrees $`(\dim U + 1) T_0^{\dim U} (2T_1)` and
+$`T_0^{\dim U}`. This file shows that, under the hypotheses of the rank argument, no proper one
 satisfies this inequality:
 
-* for `U × 𝔾ₘ` with `e₀ ∈ U ≠ W` (so `ℓ* = 0`) it follows from the count
-  `TauCeti.mul_pow_lt_mul_ncard_image_mkQ_waldschmidtPoint` on the residual subspace;
-* for `U × 𝔾ₘ` with `e₀ ∉ U` (so `ℓ* = 1`) it follows from that count applied to `U + K e₀`,
-  together with `S₀ + 1 ≥ 2 T₀`;
-* for `U × {1}` (so `ℓ* = 1`) it follows from `(S₀ + 1) #S > (m + 1) T₀^m (2T₁)`, which the
-  residual inequality transfers to `(S₀ + 1) #Σ₀ > (d + 1) T₀^d (2T₁)`. Two points of `Σ₀` in the
-  same coset of `U × {1}` differ by an exponent vector `v` with `α^v = 1`; when the `α_j` have
-  multiplicative rank at least `m - 1` these lie on a line, and since `‖s‖∞ < T₀ / 4` on `S` a
-  coset meets `Σ₀` in at most `T₀` points. For `U = 0` the cosets are single points, because the
-  grid point map is injective on `Σ₀` when `β₀ ≠ 0` or `(S - S)[2]` meets the line through the
-  coefficient vector `c = (β₁, …, β_{m-1}, -1)` only in `0` (`TauCeti.injOn_waldschmidtPoint`).
+* for $`U \times \mathbb{G}_m` with $`e_0 \in U \ne W` (so $`\mathcal{l}^* = 0`) it follows from the
+  count {name}`TauCeti.mul_pow_lt_mul_ncard_image_mkQ_waldschmidtPoint` on the residual subspace;
+* for $`U \times \mathbb{G}_m` with $`e_0 \notin U` (so $`\mathcal{l}^* = 1`) it follows from that
+  count applied to $`U + K e_0`, together with $`S_0 + 1 \ge 2 T_0`;
+* for $`U \times \{1\}` (so $`\mathcal{l}^* = 1`) it follows from
+  $`(S_0 + 1) \#S > (m + 1) T_0^m (2T_1)`, which the residual inequality transfers to
+  $`(S_0 + 1) \#\Sigma_0 > (d + 1) T_0^d (2T_1)`. Two points of $`\Sigma_0` in the same coset of
+  $`U \times \{1\}` differ by an exponent vector $`v` with $`\alpha^v = 1`; when the $`\alpha_j`
+  have multiplicative rank at least $`m - 1` these lie on a line, and since $`\|s\|\infty < T_0 / 4`
+  on $`S` a coset meets $`\Sigma_0` in at most $`T_0` points. For $`U = 0` the cosets are single
+  points, because the grid point map is injective on $`\Sigma_0` when $`\beta_0 \ne 0` or
+  $`(S - S)[2]` meets the line through the coefficient vector
+  $`c = (\beta_1, \ldots, \beta_{m-1}, -1)` only in $`0` ({name}`TauCeti.injOn_waldschmidtPoint`).
 
 The zero estimate itself is not proved here.
 
 ## Main results
 
-* `TauCeti.mul_pow_lt_add_one_mul_mul_pow_mul_ncard_image_mkQ_waldschmidtPoint`: for every
-  subspace `U`, `(d + 1) T₀^d < (S₀ + 1) (dim U + 1) T₀^(dim U) #π_U(Σ₀ · y)`; for `U ≤ W` with
-  `e₀ ∉ U` this says that `U × 𝔾ₘ` violates Philippon's inequality.
-* `TauCeti.mul_pow_mul_lt_add_one_mul_ncard_image_mul_pow`: for every subspace `U`,
-  `(d + 1) T₀^d (2T₁) < (S₀ + 1) #((Σ₀ + U × {1}) / (U × {1})) T₀^(dim U)`, that is, `U × {1}`
-  violates Philippon's inequality.
+* {forward}`TauCeti.mul_pow_lt_add_one_mul_mul_pow_mul_ncard_image_mkQ_waldschmidtPoint`: for every
+  subspace $`U`, $`(d + 1) T_0^d < (S_0 + 1) (\dim U + 1) T_0^{\dim U} \#\pi_U(\Sigma_0 \cdot y)`;
+  for $`U \le W` with $`e_0 \notin U` this says that $`U \times \mathbb{G}_m` violates Philippon's
+  inequality.
+* {forward}`TauCeti.mul_pow_mul_lt_add_one_mul_ncard_image_mul_pow`: for every subspace $`U`,
+  $`(d + 1) T_0^d (2T_1) < (S_0 + 1) \#((\Sigma_0 + U \times \{1\}) / (U \times \{1\})) T_0^{\dim U}`,
+  that is, $`U \times \{1\}` violates Philippon's inequality.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Springer (2000),
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Springer (2000),
   Chapter 5 (by D. Roy) and §9.2.3, Proposition 9.16.
-* P. Philippon, *Lemmes de zéros dans les groupes algébriques commutatifs*, Bull. Soc. Math.
+* P. Philippon, _Lemmes de zéros dans les groupes algébriques commutatifs_, Bull. Soc. Math.
   France 114 (1986), 355–383.
 -/
 
@@ -67,8 +75,8 @@ open scoped Pointwise
 
 namespace TauCeti
 
-/-- For `U₁ ≤ U₂`, the classes of the grid points modulo `U₂` are the images of their classes
-modulo `U₁` under the induced map `K^m / U₁ → K^m / U₂`. -/
+/-- For $`U_1 \le U_2`, the classes of the grid points modulo {lean}`U₂` are the images of their
+classes modulo {lean}`U₁` under the induced map $`K^m / U_1 \to K^m / U_2`. -/
 private theorem image_mkQ_waldschmidtPoint_eq_image_factor {n : ℕ} {R : Type*} [CommRing R]
     (b : Fin (n + 1) → R) (A : Set (Fin (n + 1) → ℤ)) {U₁ U₂ : Submodule R (Fin (n + 1) → R)}
     (h : U₁ ≤ U₂) :
@@ -77,8 +85,8 @@ private theorem image_mkQ_waldschmidtPoint_eq_image_factor {n : ℕ} {R : Type*}
   rw [image_image]
   simp only [Submodule.factor_mk]
 
-/-- Under the hypothesis on `β₀` and `(S - S)[2]` of the rank argument, the classes of the grid
-points of `S - S` modulo the zero subspace `U = 0` are pairwise distinct. -/
+/-- Under the hypothesis on $`\beta_0` and $`(S - S)[2]` of the rank argument, the classes of the
+grid points of $`S - S` modulo the zero subspace $`U = 0` are pairwise distinct. -/
 private theorem injOn_mkQ_waldschmidtPoint {n : ℕ} {R : Type*} [CommRing R] [NoZeroDivisors R]
     [CharZero R] {b : Fin (n + 1) → R} {S : Set (Fin (n + 1) → ℤ)}
     (hb : b 0 ≠ 0 ∨ ∀ v ∈ 2 • (S - S),
@@ -94,9 +102,10 @@ private theorem injOn_mkQ_waldschmidtPoint {n : ℕ} {R : Type*} [CommRing R] [N
 
 variable {n : ℕ} {K : Type*} [Field K]
 
-/-- The residual count in the form `(d + 1) T₀^d ≤ (d' + 1) T₀^(d') #π_{W'}(Σ₀ · y)`, for every
-subspace `W'` of `W = V · y + K e₀` containing `e₀`, of dimension `d'`; for `W' = W` both sides
-are `(d + 1) T₀^d`. -/
+/-- The residual count in the form
+$`(d + 1) T_0^d \le (d' + 1) T_0^{d'} \#\pi_{W'}(\Sigma_0 \cdot y)`, for every subspace {lean}`W'`
+of $`W = V \cdot y + K e_0` containing $`e_0`, of dimension $`d'`; for $`W' = W` both sides are
+$`(d + 1) T_0^d`. -/
 private theorem mul_pow_le_mul_pow_mul_ncard_image_mkQ_waldschmidtPoint (b : Fin (n + 1) → K)
     {S : Set (Fin (n + 1) → ℤ)} (hS : 0 < S.ncard) {T₀ : ℕ}
     {V : Submodule K (Fin (n + 1) → K)}
@@ -124,8 +133,8 @@ private theorem mul_pow_le_mul_pow_mul_ncard_image_mkQ_waldschmidtPoint (b : Fin
   · rw [finrank_map_waldschmidtPointMap_sup b hV.mem]
     exact Nat.le_mul_of_pos_right _ ((hAne.image _).ncard_pos (hAfin.image _))
 
-/-- The case `U ≤ W = V · y + K e₀` of
-`TauCeti.mul_pow_lt_add_one_mul_mul_pow_mul_ncard_image_mkQ_waldschmidtPoint`. -/
+/-- The case $`U \le W = V \cdot y + K e_0` of
+{forward}`TauCeti.mul_pow_lt_add_one_mul_mul_pow_mul_ncard_image_mkQ_waldschmidtPoint`. -/
 private theorem mul_pow_lt_add_one_mul_mul_pow_mul_ncard_image_mkQ_waldschmidtPoint_of_le
     [CharZero K] (b : Fin (n + 1) → K) {S : Set (Fin (n + 1) → ℤ)} {T₀ T₁ S₀ : ℕ}
     (hT₀ : 0 < T₀) (hT₁ : 0 < T₁) (hS₀ : 2 * T₀ ≤ S₀ + 1)
@@ -185,18 +194,20 @@ private theorem mul_pow_lt_add_one_mul_mul_pow_mul_ncard_image_mkQ_waldschmidtPo
           ((fun s ↦ U.mkQ (waldschmidtPoint b s)) '' A).ncard) := by ring
       _ ≤ _ := Nat.mul_le_mul_right _ hS₀
 
-/-- **The subgroups `U × 𝔾ₘ` are no obstruction.** Let `V` be a residual subspace of dimension
-`d` for `c = (β₁, …, β_{m-1}, -1)` (`TauCeti.IsWaldschmidtResidual`), set `Σ₀ = (S - S) ∩ V`,
-and suppose that `T₀, T₁ ≥ 1`, `S₀ + 1 ≥ 2 T₀`, `(S₀ + 1) #S > (m + 1) T₀^m (2T₁)`, and that
-`β₀ ≠ 0` or `(S - S)[2]` meets the line `K c` only in `0`. Then for every subspace `U`, the grid
-points of `Σ₀` modulo `U` satisfy
+/-- *The subgroups $`U \times \mathbb{G}_m` are no obstruction.* Let {lean}`V` be a residual
+subspace of dimension $`d` for $`c = (\beta_1, \ldots, \beta_{m-1}, -1)`
+({name}`TauCeti.IsWaldschmidtResidual`), set $`\Sigma_0 = (S - S) \cap V`, and suppose that
+$`T_0, T_1 \ge 1`, $`S_0 + 1 \ge 2 T_0`, $`(S_0 + 1) \#S > (m + 1) T_0^m (2T_1)`, and that
+$`\beta_0 \ne 0` or $`(S - S)[2]` meets the line $`K c` only in $`0`. Then for every subspace
+{lean}`U`, the grid points of $`\Sigma_0` modulo {lean}`U` satisfy
 
-`(d + 1) T₀^d < (S₀ + 1) (dim U + 1) T₀^(dim U) #π_U(Σ₀ · y)`.
+$`(d + 1) T_0^d < (S_0 + 1) (\dim U + 1) T_0^{\dim U} \#\pi_U(\Sigma_0 \cdot y)`.
 
-For `U ≤ W = V · y + K e₀` with `e₀ ∉ U`, after multiplying by `2T₁`, this says that the subgroup
-`U × 𝔾ₘ` of `W × 𝔾ₘ`, to which the derivation `(e₀, 1)` is not tangent, violates Philippon's
-inequality. (When `e₀ ∈ U ≠ W` the stronger bound without the factor `S₀ + 1` follows from
-`TauCeti.mul_pow_lt_mul_ncard_image_mkQ_waldschmidtPoint`.) -/
+For $`U \le W = V \cdot y + K e_0` with $`e_0 \notin U`, after multiplying by $`2T_1`, this says
+that the subgroup $`U \times \mathbb{G}_m` of $`W \times \mathbb{G}_m`, to which the derivation
+$`(e_0, 1)` is not tangent, violates Philippon's inequality. (When $`e_0 \in U \ne W` the stronger
+bound without the factor $`S_0 + 1` follows from
+{name}`TauCeti.mul_pow_lt_mul_ncard_image_mkQ_waldschmidtPoint`.) -/
 theorem mul_pow_lt_add_one_mul_mul_pow_mul_ncard_image_mkQ_waldschmidtPoint [CharZero K]
     (b : Fin (n + 1) → K) {S : Set (Fin (n + 1) → ℤ)} {T₀ T₁ S₀ : ℕ}
     (hT₀ : 0 < T₀) (hT₁ : 0 < T₁) (hS₀ : 2 * T₀ ≤ S₀ + 1)
@@ -233,17 +244,20 @@ theorem mul_pow_lt_add_one_mul_mul_pow_mul_ncard_image_mkQ_waldschmidtPoint [Cha
   have hdim : finrank K ↥(U ⊓ W) ≤ finrank K U := Submodule.finrank_mono inf_le_left
   exact Nat.mul_le_mul (by omega) (Nat.pow_le_pow_right hT₀ hdim)
 
-/-- **The subgroups `U × {1}` are no obstruction.** Let `V` satisfy the residual inequality
-`(d + 1) #π_V(S) ≤ (m + 1) T₀^(m-d)`, where `d = dim V`, and set `Σ₀ = (S - S) ∩ V`. Suppose
-that `α₁, …, αₘ` generate a subgroup of `Kˣ` of rank at least `m - 1`, that `‖s‖∞ < T₀ / 4` on `S`,
-that `(S₀ + 1) #S > (m + 1) T₀^m (2T₁)`, and that `β₀ ≠ 0` or `(S - S)[2]` meets the line through
-`c = (β₁, …, β_{m-1}, -1)` only in `0`. Then for every subspace `U`, the classes of the points
-`(s · y, α^s)`, `s ∈ Σ₀`, modulo `U × {1}` satisfy
+/-- *The subgroups $`U \times \{1\}` are no obstruction.* Let {lean}`V` satisfy the residual
+inequality $`(d + 1) \#\pi_V(S) \le (m + 1) T_0^{m-d}`, where $`d = \dim V`, and set
+$`\Sigma_0 = (S - S) \cap V`. Suppose that $`\alpha_1, \ldots, \alpha_m` generate a subgroup of
+$`K^x` of rank at least $`m - 1`, that $`\|s\|\infty < T_0 / 4` on {lean}`S`, that
+$`(S_0 + 1) \#S > (m + 1) T_0^m (2T_1)`, and that $`\beta_0 \ne 0` or $`(S - S)[2]` meets the line
+through $`c = (\beta_1, \ldots, \beta_{m-1}, -1)` only in $`0`. Then for every subspace {lean}`U`,
+the classes of the points $`(s \cdot y, \alpha^s)`, $`s \in \Sigma_0`, modulo $`U \times \{1\}`
+satisfy
 
-`(d + 1) T₀^d (2T₁) < (S₀ + 1) · #{(π_U(s · y), α^s) : s ∈ Σ₀} · T₀^(dim U)`.
+$`(d + 1) T_0^d (2T_1) < (S_0 + 1) \cdot \#\{(\pi_U(s \cdot y), \alpha^s) : s \in \Sigma_0\} \cdot T_0^{\dim U}`.
 
-For `U ≤ W = V · y + K e₀` this says that the subgroup `U × {1}` of `W × 𝔾ₘ`, to which the
-derivation `(e₀, 1)` is not tangent, violates Philippon's inequality. -/
+For $`U \le W = V \cdot y + K e_0` this says that the subgroup $`U \times \{1\}` of
+$`W \times \mathbb{G}_m`, to which the derivation $`(e_0, 1)` is not tangent, violates Philippon's
+inequality. -/
 theorem mul_pow_mul_lt_add_one_mul_ncard_image_mul_pow [CharZero K] (b : Fin (n + 1) → K)
     (α : Fin (n + 1) → Kˣ)
     (hα : n + 1 ≤ finrank ℤ (Submodule.span ℤ (range fun j ↦ Additive.ofMul (α j))) + 1)

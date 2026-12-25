@@ -12,24 +12,26 @@ import TauCeti.Analysis.Fourier.ZMod
 import TauCeti.Data.ZMod.FinEquiv
 import TauCeti.Data.ZMod.Ico
 
+set_option doc.verso true
+
 /-!
 # Trigonometric interpolation on an even grid
 
-The trigonometric interpolant on the `2N` equispaced nodes of the circle uses the frequencies
-`-N, …, N`. The two endpoint frequencies agree on the grid, so each receives half the discrete
-Fourier coefficient of their common residue modulo `2N`. The interpolant is continuous and
-agrees with the sampled function at each node for positive `N`. Its continuous Fourier
+The trigonometric interpolant on the $`2N` equispaced nodes of the circle uses the frequencies
+$`-N, \ldots, N`. The two endpoint frequencies agree on the grid, so each receives half the discrete
+Fourier coefficient of their common residue modulo $`2N`. The interpolant is continuous and
+agrees with the sampled function at each node for positive $`N`. Its continuous Fourier
 coefficients are the weighted discrete coefficients on the band and vanish outside it.
 For a positive grid size and a continuous input with summable Fourier coefficients, each
 discrete coefficient is the sum of the continuous coefficients over one residue class
-modulo `2N`. The discrete coefficients themselves are periodic modulo `2N`.
+modulo $`2N`. The discrete coefficients themselves are periodic modulo $`2N`.
 
 ## References
 
-* J. Shen, T. Tang and L.-L. Wang, *Spectral Methods: Algorithms, Analysis and Applications*,
+* J. Shen, T. Tang and L.-L. Wang, _Spectral Methods: Algorithms, Analysis and Applications_,
   Springer, 2011, (2.50)–(2.51), pp. 35–36, for the symmetric interpolant and its coefficients.
-* The related half-open-band interpolation theorem `NASC.existsUnique_trigonometric_interpolant`
-  in [lean-NASC](https://github.com/bjbraams/lean-NASC).
+* The related half-open-band interpolation theorem on the existence and uniqueness of trigonometric
+  interpolants in [lean-NASC](https://github.com/bjbraams/lean-NASC).
 -/
 
 public section
@@ -41,10 +43,11 @@ open scoped Real
 
 namespace TauCeti
 
-/-- The collection of nodes `πj/N` on the circle of period `2π`, indexed by `j : ℕ`. -/
+/-- The collection of nodes $`\pi j/N` on the circle of period $`2\pi`, indexed by
+$`j : \mathbb{N}`. -/
 def trigNode (N j : ℕ) : AddCircle (2 * π) := ((π * j / N : ℝ) : AddCircle (2 * π))
 
-/-- The real representative `πj/N` of `trigNode N j`. -/
+/-- The real representative $`\pi j/N` of {lean}`trigNode N j`. -/
 theorem trigNode_def (N j : ℕ) :
     trigNode N j = ((π * j / N : ℝ) : AddCircle (2 * π)) := (rfl)
 
@@ -64,8 +67,8 @@ private theorem fourier_trigNode_val (N : ℕ) [NeZero N] (j : ZMod (2 * N)) (k 
   rw [trigNode_eq_coe_two_pi_mul_div]
   exact ZMod.fourier_mul_val_div_eq_stdAddChar (ne_of_gt Real.two_pi_pos) j k
 
-/-- The discrete Fourier coefficient at `k`, normalized by `2N`, from the samples of `u` at
-the `2N` equispaced nodes on the circle. The empty grid gives coefficient zero. -/
+/-- The discrete Fourier coefficient at {lean}`k`, normalized by $`2N`, from the samples of
+{lean}`u` at the $`2N` equispaced nodes on the circle. The empty grid gives coefficient zero. -/
 def discreteCoeff (N : ℕ) (u : AddCircle (2 * π) → ℂ) (k : ℤ) : ℂ :=
   if h : N = 0 then 0 else
     letI : NeZero N := ⟨h⟩
@@ -76,8 +79,8 @@ def discreteCoeff (N : ℕ) (u : AddCircle (2 * π) → ℂ) (k : ℤ) : ℂ :=
 theorem discreteCoeff_zero_left (u : AddCircle (2 * π) → ℂ) (k : ℤ) : discreteCoeff 0 u k = 0 := by
   simp [discreteCoeff]
 
-/-- For `N > 0`, the discrete coefficient is `sampleDFT` of the periodic lift to `ℝ` on the
-grid of size `2N`. -/
+/-- For $`N > 0`, the discrete coefficient is {name}`sampleDFT` of the periodic lift to
+$`\mathbb{R}` on the grid of size $`2N`. -/
 theorem discreteCoeff_eq_sampleDFT (N : ℕ) [NeZero N] (u : AddCircle (2 * π) → ℂ) (k : ℤ) :
     discreteCoeff N u k = sampleDFT (2 * N) (fun x : ℝ ↦ u (x : AddCircle (2 * π))) k := by
   simp only [discreteCoeff, dite_eq_right (NeZero.ne N)]
@@ -100,7 +103,7 @@ theorem discreteCoeff_def (N : ℕ) (u : AddCircle (2 * π) → ℂ) (k : ℤ) :
   congr 1
   exact sum_congr rfl fun _ _ ↦ mul_comm _ _
 
-/-- The discrete coefficients are periodic in the frequency with period `2N`. -/
+/-- The discrete coefficients are periodic in the frequency with period $`2N`. -/
 @[simp]
 theorem discreteCoeff_add_mul_two_mul (N : ℕ) (u : AddCircle (2 * π) → ℂ) (k l : ℤ) :
     discreteCoeff N u (k + l * (2 * N)) = discreteCoeff N u k := by
@@ -110,8 +113,8 @@ theorem discreteCoeff_add_mul_two_mul (N : ℕ) (u : AddCircle (2 * π) → ℂ)
   simpa only [discreteCoeff_eq_sampleDFT, Nat.cast_mul, Nat.cast_ofNat] using
     sampleDFT_add_mul_natCast (2 * N) (fun x : ℝ ↦ u (x : AddCircle (2 * π))) k l
 
-/-- The degree-`N` trigonometric interpolant of the samples of `u` on the `2N` equispaced nodes.
-The frequencies `-N` and `N` each carry half their discrete coefficient. -/
+/-- The degree-{lean}`N` trigonometric interpolant of the samples of {lean}`u` on the $`2N`
+equispaced nodes. The frequencies $`-N` and {lean}`N` each carry half their discrete coefficient. -/
 def trigInterpolant (N : ℕ) (u : AddCircle (2 * π) → ℂ) (x : AddCircle (2 * π)) : ℂ :=
   ∑ k ∈ Icc (-(N : ℤ)) N,
     (discreteCoeff N u k / (if |k| = N then 2 else 1)) * AddCircle.fourier k x
@@ -135,7 +138,7 @@ theorem continuous_trigInterpolant (N : ℕ) (u : AddCircle (2 * π) → ℂ) :
   exact continuous_sum_fourier_smul _ _
 
 /-- The continuous Fourier coefficients of the interpolant are the discrete coefficients on
-`[-N, N]`, halved at the endpoints, and zero outside that band. -/
+$`[-N, N]`, halved at the endpoints, and zero outside that band. -/
 @[simp]
 theorem fourierCoeff_trigInterpolant (N : ℕ) (u : AddCircle (2 * π) → ℂ) (k : ℤ) :
     @AddCircle.fourierCoeff (2 * π) ⟨Real.two_pi_pos⟩ ℂ _ _ (trigInterpolant N u) k =
@@ -144,7 +147,7 @@ theorem fourierCoeff_trigInterpolant (N : ℕ) (u : AddCircle (2 * π) → ℂ) 
   rw [trigInterpolant_eq_sum_fourier_smul, fourierCoeff_sum_fourier_smul]
   simp only [Set.indicator_apply, mem_coe, mem_Icc, abs_le]
 
-/-- The trigonometric interpolant agrees with the input at every node `j < 2N`. -/
+/-- The trigonometric interpolant agrees with the input at every node $`j < 2N`. -/
 @[simp]
 theorem trigInterpolant_trigNode {N : ℕ} (u : AddCircle (2 * π) → ℂ) {j : ℕ}
     (hj : j < 2 * N) : trigInterpolant N u (trigNode N j) = u (trigNode N j) := by
@@ -181,9 +184,9 @@ theorem trigInterpolant_trigNode {N : ℕ} (u : AddCircle (2 * π) → ℂ) {j :
 
 local instance instFactTwoPiPosTrigInterpolation : Fact (0 < 2 * π) := ⟨Real.two_pi_pos⟩
 
-/-- For a positive grid size and a continuous input with summable Fourier coefficients, the
-discrete coefficient at `k` is the sum of the continuous coefficients with frequencies congruent
-to `k` modulo `2N`. -/
+/-- For a positive grid size and a continuous input with summable Fourier coefficients, the discrete
+coefficient at {lean}`k` is the sum of the continuous coefficients with frequencies congruent to
+{lean}`k` modulo $`2N`. -/
 theorem hasSum_discreteCoeff (N : ℕ) [NeZero N] {u : AddCircle (2 * π) → ℂ}
     (hu : Continuous u) (hs : Summable (AddCircle.fourierCoeff u)) (k : ℤ) :
     HasSum (fun l : ℤ ↦ AddCircle.fourierCoeff u (k + l * (2 * N))) (discreteCoeff N u k) := by

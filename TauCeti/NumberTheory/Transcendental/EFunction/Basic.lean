@@ -14,72 +14,81 @@ public import TauCeti.RingTheory.PowerSeries.DFinite.Borel
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import TauCeti.Algebra.Order.GroupWithZero.Pow
 import Mathlib.Order.Filter.AtTopBot.Floor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Siegel's E-functions
 
-Siegel introduced E-functions in 1929 to generalize the Lindemann–Weierstrass theorem and prove
-the transcendence and algebraic independence over `algebraicClosure ℚ ℂ` of values at algebraic
-points of entire solutions to linear differential equations with rational function coefficients
-over `algebraicClosure ℚ ℂ` — including exponential, Bessel, and confluent hypergeometric
-functions (the Siegel–Shidlovskii theorem and its refinements by André and Beukers).
+Siegel introduced E-functions in 1929 to generalize the Lindemann–Weierstrass theorem and prove the
+transcendence and algebraic independence over {lean}`algebraicClosure ℚ ℂ` of values at algebraic
+points of entire solutions to linear differential equations with rational function coefficients over
+{lean}`algebraicClosure ℚ ℂ` — including exponential, Bessel, and confluent hypergeometric functions
+(the Siegel–Shidlovskii theorem and its refinements by André and Beukers).
 
 Following Beukers and Fischler–Rivoal (the geometric-growth refinement of Siegel's 1929
 definition), an analytic function
 
-  `eFun a z = ∑' n, aₙ * zⁿ / n!`
+  $`\operatorname{eFun}(a, z) = \sum_{n} a_n z^n / n!`
 
-is an *E-function* (`TauCeti.IsEFunction a`) when its normalized coefficient sequence `a : ℕ → ℂ`
-satisfies four arithmetic-differential conditions:
+is an _E-function_ ({forward_lean}`TauCeti.IsEFunction a`) when its normalized coefficient sequence
+$`a : \mathbb{N} \to \mathbb{C}` satisfies four arithmetic-differential conditions:
 
-1. Every `aₙ` is algebraic over `ℚ`.
-2. The formal series `ePowerSeries a = ∑ (aₙ / n!) Xⁿ` is D-finite over `algebraicClosure ℚ ℂ`.
-3. There exists `C > 0` such that every Galois conjugate of `aₙ` has modulus at most `C ^ (n + 1)`
-   (equivalently, `TauCeti.house (aₙ) ≤ C ^ (n + 1)`).
-4. There exist `D > 0` and positive integers `dₙ ≤ D ^ (n + 1)` such that `dₙ * aₘ` is an
-   algebraic integer for all `m ≤ n`.
+1. Every $`a_n` is algebraic over $`\mathbb{Q}`.
+2. The formal series $`\operatorname{ePowerSeries}(a) = \sum (a_n / n!) X^n` is D-finite over
+   {lean}`algebraicClosure ℚ ℂ`.
+3. There exists $`C > 0` such that every Galois conjugate of $`a_n` has modulus at most $`C^{n + 1}`
+   (equivalently, $`\operatorname{house}(a_n) \le C^{n + 1}`).
+4. There exist $`D > 0` and positive integers $`d_n \le D^{n + 1}` such that $`d_n \cdot a_m` is an
+   algebraic integer for all $`m \le n`.
 
 All coefficients of an E-function lie in a single number field
-(`TauCeti.IsEFunction.exists_numberField`), `eFun a` is an entire analytic function on `ℂ`, and the
-class of E-functions is closed under sums, differences, algebraic scalar multiples, Hurwitz
+({forward}`TauCeti.IsEFunction.exists_numberField`),
+{forward_lean (ns := TauCeti.IsEFunction)}`eFun a` is an entire analytic function on $`\mathbb{C}`,
+and the class of E-functions is closed under sums, differences, algebraic scalar multiples, Hurwitz
 products (analytic multiplication), forward shifts (analytic differentiation), algebraic rescaling
-`z ↦ α z`, and coefficientwise ring endomorphisms of `ℂ` (Galois conjugation).
+$`z \mapsto \alpha z`, and coefficientwise ring endomorphisms of $`\mathbb{C}` (Galois conjugation).
 
-When an E-function `a` vanishes at `1` (`eFun a 1 = 0`), the general quotient sequence
-`divOneSubSeq a` defined in `TauCeti.NumberTheory.Transcendental.EFunction.Series` satisfies the
-analytic quotient identity `(1 - z) * eFun (divOneSubSeq a) z = eFun a z`
-(`TauCeti.IsEFunction.one_sub_mul_eFun_divOneSubSeq`). When `a` also has rational coefficients,
-`divOneSubSeq a` is itself an E-function (`TauCeti.IsEFunction.divOneSubSeq`), providing the base
-case for factoring out linear divisors at nonzero algebraic zeros in Beukers's proof of the refined
-Siegel–Shidlovskii theorem.
+When an E-function $`a` vanishes at $`1` ({forward_lean (ns := TauCeti.IsEFunction)}`eFun a 1 = 0`),
+the general quotient sequence {forward_lean (ns := TauCeti.IsEFunction)}`divOneSubSeq a` defined in
+{module}`TauCeti.NumberTheory.Transcendental.EFunction.Series` satisfies the analytic quotient
+identity {forward_lean (ns := TauCeti.IsEFunction)}`(1 - z) * eFun (divOneSubSeq a) z = eFun a z`
+({forward}`TauCeti.IsEFunction.one_sub_mul_eFun_divOneSubSeq`). When $`a` also has rational
+coefficients, {forward_lean (ns := TauCeti.IsEFunction)}`divOneSubSeq a` is itself an E-function
+({forward}`TauCeti.IsEFunction.divOneSubSeq`), providing the base case for factoring out linear
+divisors at nonzero algebraic zeros in Beukers's proof of the refined Siegel–Shidlovskii theorem.
 
 ## Main definitions
 
-* `TauCeti.IsEFunction a`: the E-function predicate on a coefficient sequence `a : ℕ → ℂ`.
+* {forward_lean}`TauCeti.IsEFunction a`: the E-function predicate on a coefficient sequence
+  $`a : \mathbb{N} \to \mathbb{C}`.
 
 ## Main results
 
-* `TauCeti.IsEFunction.exists_numberField`: all coefficients of an E-function lie in a common
-  number field.
-* `TauCeti.IsEFunction.add`, `TauCeti.IsEFunction.sub`, `TauCeti.IsEFunction.hurwitzMul`,
-  `TauCeti.IsEFunction.shift`, `TauCeti.IsEFunction.comp_add_right`,
-  `TauCeti.IsEFunction.rescale`, `TauCeti.IsEFunction.comp_ringHom`: closure of E-functions.
-* `TauCeti.IsEFunction.one_sub_mul_eFun_divOneSubSeq`, `TauCeti.IsEFunction.divOneSubSeq`:
-  E-function specializations for the quotient by `1 - z` at a zero at `1`.
-* `TauCeti.isEFunction_const_one`, `TauCeti.isEFunction_natCast_sub_one`,
-  `TauCeti.not_isEFunction_factorial`, `TauCeti.not_exists_isEFunction_eFun_eq_exp_sq`: concrete
-  examples and non-examples (`exp z` and `(z - 1) exp z` are E-functions; `1 / (1 - z)` and
-  `exp (z ^ 2)` are not).
+* {forward}`TauCeti.IsEFunction.exists_numberField`: all coefficients of an E-function lie in a
+  common number field.
+* {forward}`TauCeti.IsEFunction.add`, {forward}`TauCeti.IsEFunction.sub`,
+  {forward}`TauCeti.IsEFunction.hurwitzMul`, {forward}`TauCeti.IsEFunction.shift`,
+  {forward}`TauCeti.IsEFunction.comp_add_right`, {forward}`TauCeti.IsEFunction.rescale`,
+  {forward}`TauCeti.IsEFunction.comp_ringHom`: closure of E-functions.
+* {forward}`TauCeti.IsEFunction.one_sub_mul_eFun_divOneSubSeq`,
+  {forward}`TauCeti.IsEFunction.divOneSubSeq`: E-function specializations for the quotient by
+  $`1 - z` at a zero at $`1`.
+* {forward}`TauCeti.isEFunction_const_one`, {forward}`TauCeti.isEFunction_natCast_sub_one`,
+  {forward}`TauCeti.not_isEFunction_factorial`,
+  {forward}`TauCeti.not_exists_isEFunction_eFun_eq_exp_sq`: concrete examples and non-examples
+  ($`\exp z` and $`(z - 1) \exp z` are E-functions; $`1 / (1 - z)` and $`\exp (z^2)` are not).
 
 ## References
 
-* C. L. Siegel, *Über einige Anwendungen diophantischer Approximationen*, Abh. Preuß. Akad. Wiss.,
+* C. L. Siegel, _Über einige Anwendungen diophantischer Approximationen_, Abh. Preuß. Akad. Wiss.,
   Phys.-Math. Kl. 1929, Nr. 1.
-* F. Beukers, *A refined version of the Siegel–Shidlovskii theorem*, Ann. of Math. (2) **163**
+* F. Beukers, _A refined version of the Siegel–Shidlovskii theorem_, Ann. of Math. (2) *163*
   (2006), 369–379, §1–2, Corollary 2.2.
-* F. Beukers, *E-functions and G-functions*, lecture notes, Arizona Winter School, 2008, §3.1–3.4,
+* F. Beukers, _E-functions and G-functions_, lecture notes, Arizona Winter School, 2008, §3.1–3.4,
   Proposition 3.2.1, Corollary 3.4.2.
-* S. Fischler and T. Rivoal, *On Siegel's problem for E-functions*, Math. Z. **301** (2022),
+* S. Fischler and T. Rivoal, _On Siegel's problem for E-functions_, Math. Z. *301* (2022),
   1429–1453 (arXiv:1910.06817), Definition 1.
 -/
 
@@ -92,23 +101,24 @@ namespace TauCeti
 
 /-! ### Siegel's E-functions -/
 
-/-- A sequence `a : ℕ → ℂ` defines an *E-function* `eFun a` when its terms are algebraic over `ℚ`,
-`ePowerSeries a` is D-finite over `algebraicClosure ℚ ℂ`, the Galois conjugates of `aₙ` are
-bounded by `C ^ (n + 1)`, and positive integers `dₙ ≤ D ^ (n + 1)` clear the denominators of
-`a₀, …, aₙ` simultaneously. -/
+/-- A sequence $`a : \mathbb{N} \to \mathbb{C}` defines an _E-function_ {lean}`eFun a` when its
+terms are algebraic over $`\mathbb{Q}`, {lean}`ePowerSeries a` is D-finite over
+{lean}`algebraicClosure ℚ ℂ`, the Galois conjugates of $`a_n` are bounded by $`C^{n + 1}`, and
+positive integers $`d_n \le D^{n + 1}` clear the denominators of $`a_0, \ldots, a_n` simultaneously.
+-/
 structure IsEFunction (a : ℕ → ℂ) : Prop where
-  /-- Every normalized Taylor coefficient `aₙ` is algebraic over `ℚ`. -/
+  /-- Every normalized Taylor coefficient $`a_n` is algebraic over $`\mathbb{Q}`. -/
   isAlgebraic : ∀ n, IsAlgebraic ℚ (a n)
-  /-- The factorial-divided formal power series `ePowerSeries a = ∑ (aₙ / n!) Xⁿ` satisfies a
-  nonzero linear differential equation with polynomial coefficients over
-  `algebraicClosure ℚ ℂ`. -/
+  /-- The factorial-divided formal power series
+  $`\operatorname{ePowerSeries}(a) = \sum (a_n / n!) X^n` satisfies a nonzero linear differential
+  equation with polynomial coefficients over {lean}`algebraicClosure ℚ ℂ`. -/
   isDFinite : PowerSeries.IsDFinite (algebraicClosure ℚ ℂ) (ePowerSeries a)
-  /-- Geometric house bound: every complex root of `minpoly ℚ (aₙ)` has modulus at most
-  `C ^ (n + 1)` for a uniform constant `C > 0` (using exponent `n + 1` so `n = 0` is included
-  without an extra multiplicative factor). -/
+  /-- Geometric house bound: every complex root of $`\operatorname{minpoly}(\mathbb{Q}, a_n)` has
+  modulus at most $`C^{n + 1}` for a uniform constant $`C > 0` (using exponent $`n + 1` so $`n = 0`
+  is included without an extra multiplicative factor). -/
   size_le : ∃ C : ℝ, 0 < C ∧ ∀ n, ∀ z ∈ (minpoly ℚ (a n)).aroots ℂ, ‖z‖ ≤ C ^ (n + 1)
-  /-- Geometric common-denominator bound: positive integers `dₙ ≤ D ^ (n + 1)` make `dₙ * aₘ`
-  an algebraic integer simultaneously for all `m ≤ n`. -/
+  /-- Geometric common-denominator bound: positive integers $`d_n \le D^{n + 1}` make
+  $`d_n \cdot a_m` an algebraic integer simultaneously for all $`m \le n`. -/
   den_le : ∃ D : ℝ, 0 < D ∧ ∃ d : ℕ → ℕ,
     ∀ n, 1 ≤ d n ∧ (d n : ℝ) ≤ D ^ (n + 1) ∧ ∀ m ≤ n, IsIntegral ℤ ((d n : ℂ) * a m)
 
@@ -121,7 +131,7 @@ theorem exists_house_le {a : ℕ → ℂ} (ha : IsEFunction a) :
   refine ⟨C, hC, fun n ↦ (house_le_iff (by positivity)).mpr fun z hz ↦ ?_⟩
   exact hsize n z (Polynomial.mem_aroots'.mpr (Polynomial.mem_rootSet'.mp hz))
 
-/-- Construct `IsEFunction a` using a geometric bound on `TauCeti.house (a n)`. -/
+/-- Construct {lean}`IsEFunction a` using a geometric bound on $`\operatorname{house}(a_n)`. -/
 theorem of_house_le {a : ℕ → ℂ} (halg : ∀ n, IsAlgebraic ℚ (a n))
     (hdf : PowerSeries.IsDFinite (algebraicClosure ℚ ℂ) (ePowerSeries a))
     (hhouse : ∃ C : ℝ, 0 < C ∧ ∀ n, house (a n) ≤ C ^ (n + 1))
@@ -133,100 +143,105 @@ theorem of_house_le {a : ℕ → ℂ} (halg : ∀ n, IsAlgebraic ℚ (a n))
   refine ⟨C, hC, fun n z hz ↦ (norm_le_house_of_mem_rootSet ?_).trans (hC' n)⟩
   exact Polynomial.mem_rootSet'.mpr (Polynomial.mem_aroots'.mp hz)
 
-/-- The complex moduli `‖a n‖` of an E-function grow at most geometrically. -/
+/-- The complex moduli $`\|a n\|` of an E-function grow at most geometrically. -/
 theorem exists_norm_le {a : ℕ → ℂ} (ha : IsEFunction a) :
     ∃ C : ℝ, 0 < C ∧ ∀ n, ‖a n‖ ≤ C ^ (n + 1) := by
   obtain ⟨C, hC, hh⟩ := ha.exists_house_le
   exact ⟨C, hC, fun n ↦ (norm_le_house (ha.isAlgebraic n)).trans (hh n)⟩
 
-/-- All coefficients of an E-function lie in a single number field inside `ℂ`. -/
+/-- All coefficients of an E-function lie in a single number field inside $`\mathbb{C}`. -/
 theorem exists_numberField {a : ℕ → ℂ} (ha : IsEFunction a) :
     ∃ (K : IntermediateField ℚ ℂ) (_ : NumberField K), ∀ n, a n ∈ K := by
   simpa using
     ((isDFinite_ePowerSeries_iff (k := algebraicClosure ℚ ℂ) a).mp ha.isDFinite).exists_numberField
       (by simpa using ha.isAlgebraic)
 
-/-- The formal series `ePowerSeries a` of an E-function has infinite convergence radius. -/
+/-- The formal series {lean}`ePowerSeries a` of an E-function has infinite convergence radius. -/
 theorem radius_ePowerSeries {a : ℕ → ℂ} (ha : IsEFunction a) :
     (ePowerSeries a).radius = ⊤ := by
   obtain ⟨_, _, hnorm⟩ := ha.exists_norm_le
   exact radius_ePowerSeries_of_norm_le hnorm
 
-/-- The formal series `ePowerSeries a` of an E-function is entire. -/
+/-- The formal series {lean}`ePowerSeries a` of an E-function is entire. -/
 theorem isEntire_ePowerSeries {a : ℕ → ℂ} (ha : IsEFunction a) :
     (ePowerSeries a).IsEntire :=
   PowerSeries.radius_eq_top_iff.mp ha.radius_ePowerSeries
 
-/-- The series `∑ aₙ zⁿ / n!` of an E-function is summable at every `z : ℂ`. -/
+/-- The series $`\sum a_n z^n / n!` of an E-function is summable at every $`z : \mathbb{C}`. -/
 theorem summable_eFun_term {a : ℕ → ℂ} (ha : IsEFunction a) (z : ℂ) :
     Summable fun n : ℕ ↦ a n * z ^ n / n.factorial := by
   obtain ⟨_, _, hnorm⟩ := ha.exists_norm_le
   exact summable_eFun_term_of_norm_le hnorm z
 
-/-- The series `∑ aₙ zⁿ / n!` of an E-function converges to `eFun a z` at every `z : ℂ`. -/
+/-- The series $`\sum a_n z^n / n!` of an E-function converges to {lean}`eFun a z` at every
+$`z : \mathbb{C}`. -/
 theorem hasSum_eFun {a : ℕ → ℂ} (ha : IsEFunction a) (z : ℂ) :
     HasSum (fun n : ℕ ↦ a n * z ^ n / n.factorial) (eFun a z) := by
   obtain ⟨_, _, hnorm⟩ := ha.exists_norm_le
   exact hasSum_eFun_of_norm_le hnorm z
 
-/-- An E-function is represented by its formal Taylor series on the open ball of radius `⊤`. -/
+/-- An E-function is represented by its formal Taylor series on the open ball of radius
+{lean}`(⊤ : ENNReal)`. -/
 theorem hasFPowerSeriesOnBall_eFun {a : ℕ → ℂ} (ha : IsEFunction a) :
     HasFPowerSeriesOnBall (eFun a)
       (FormalMultilinearSeries.ofScalars ℂ fun n ↦ a n / n.factorial) 0 ⊤ := by
   obtain ⟨_, _, hnorm⟩ := ha.exists_norm_le
   exact hasFPowerSeriesOnBall_eFun_of_norm_le hnorm
 
-/-- For an E-function `a`, `eFun a` is analytic on all of `ℂ`. -/
+/-- For an E-function {lean}`a`, {lean}`eFun a` is analytic on all of $`\mathbb{C}`. -/
 theorem analyticOnNhd_eFun {a : ℕ → ℂ} (ha : IsEFunction a) :
     AnalyticOnNhd ℂ (eFun a) Set.univ := by
   obtain ⟨_, _, hnorm⟩ := ha.exists_norm_le
   exact analyticOnNhd_eFun_of_norm_le hnorm
 
-/-- For an E-function `a`, `eFun a` is entire (differentiable everywhere on `ℂ`). -/
+/-- For an E-function {lean}`a`, {lean}`eFun a` is entire (differentiable everywhere on
+$`\mathbb{C}`). -/
 theorem differentiable_eFun {a : ℕ → ℂ} (ha : IsEFunction a) :
     Differentiable ℂ (eFun a) := by
   obtain ⟨_, _, hnorm⟩ := ha.exists_norm_le
   exact differentiable_eFun_of_norm_le hnorm
 
-/-- For an E-function `a`, `eFun a` has complex derivative `eFun (fun n ↦ a (n + 1)) z` at every
-`z : ℂ`. -/
+/-- For an E-function {lean}`a`, {lean}`eFun a` has complex derivative
+{lean}`eFun (fun n ↦ a (n + 1)) z` at every $`z : \mathbb{C}`. -/
 theorem hasDerivAt_eFun {a : ℕ → ℂ} (ha : IsEFunction a) (z : ℂ) :
     HasDerivAt (eFun a) (eFun (fun n ↦ a (n + 1)) z) z := by
   obtain ⟨_, _, hnorm⟩ := ha.exists_norm_le
   exact hasDerivAt_eFun_of_norm_le hnorm z
 
-/-- Complex differentiation of `eFun a` shifts the coefficients of an E-function by `1`. -/
+/-- Complex differentiation of {lean}`eFun a` shifts the coefficients of an E-function by $`1`. -/
 theorem deriv_eFun {a : ℕ → ℂ} (ha : IsEFunction a) :
     deriv (eFun a) = eFun fun n ↦ a (n + 1) := by
   obtain ⟨_, _, hnorm⟩ := ha.exists_norm_le
   exact deriv_eFun_of_norm_le hnorm
 
-/-- The `m`-th complex derivative of `eFun a` shifts the coefficients of an E-function by `m`. -/
+/-- The {lean}`m`-th complex derivative of {lean}`eFun a` shifts the coefficients of an E-function
+by {lean}`m`. -/
 theorem iteratedDeriv_eFun {a : ℕ → ℂ} (ha : IsEFunction a) (m : ℕ) :
     iteratedDeriv m (eFun a) = eFun fun n ↦ a (n + m) := by
   obtain ⟨_, _, hnorm⟩ := ha.exists_norm_le
   exact iteratedDeriv_eFun_of_norm_le hnorm m
 
-/-- Applying the `m`-th derivative of `eFun a` at `0` recovers `a m`. -/
+/-- Applying the {lean}`m`-th derivative of {lean}`eFun a` at $`0` recovers {lean}`a m`. -/
 theorem iteratedDeriv_eFun_apply_zero {a : ℕ → ℂ} (ha : IsEFunction a) (m : ℕ) :
     iteratedDeriv m (eFun a) 0 = a m := by
   rw [ha.iteratedDeriv_eFun m, eFun_apply_zero, zero_add]
 
-/-- For two E-functions `a` and `b`, `eFun (a + b) z = eFun a z + eFun b z`. -/
+/-- For two E-functions {lean}`a` and {lean}`b`, {lean}`eFun (a + b) z = eFun a z + eFun b z`. -/
 theorem eFun_add {a b : ℕ → ℂ} (ha : IsEFunction a) (hb : IsEFunction b) (z : ℂ) :
     eFun (a + b) z = eFun a z + eFun b z := by
   obtain ⟨_, _, hna⟩ := ha.exists_norm_le
   obtain ⟨_, _, hnb⟩ := hb.exists_norm_le
   exact eFun_add_of_norm_le hna hnb z
 
-/-- For two E-functions `a` and `b`, `eFun (a - b) z = eFun a z - eFun b z`. -/
+/-- For two E-functions {lean}`a` and {lean}`b`, {lean}`eFun (a - b) z = eFun a z - eFun b z`. -/
 theorem eFun_sub {a b : ℕ → ℂ} (ha : IsEFunction a) (hb : IsEFunction b) (z : ℂ) :
     eFun (a - b) z = eFun a z - eFun b z := by
   obtain ⟨_, _, hna⟩ := ha.exists_norm_le
   obtain ⟨_, _, hnb⟩ := hb.exists_norm_le
   exact eFun_sub_of_norm_le hna hnb z
 
-/-- For two E-functions `a` and `b`, `eFun (hurwitzMul a b) z = eFun a z * eFun b z`. -/
+/-- For two E-functions {lean}`a` and {lean}`b`,
+{lean}`eFun (hurwitzMul a b) z = eFun a z * eFun b z`. -/
 theorem eFun_hurwitzMul {a b : ℕ → ℂ} (ha : IsEFunction a) (hb : IsEFunction b) (z : ℂ) :
     eFun (hurwitzMul a b) z = eFun a z * eFun b z := by
   obtain ⟨_, _, hna⟩ := ha.exists_norm_le
@@ -246,7 +261,8 @@ theorem isEFunction_zero : IsEFunction 0 :=
     ⟨1, one_pos, fun _ ↦ by simp⟩
     ⟨1, one_pos, fun _ ↦ 1, fun _ ↦ ⟨le_rfl, by simp, fun _ _ ↦ by simp [isIntegral_zero]⟩⟩
 
-/-- Any sequence supported at a single index `k` with an algebraic value `c` is an E-function. -/
+/-- Any sequence supported at a single index {lean}`k` with an algebraic value {lean}`c` is an
+E-function. -/
 theorem isEFunction_single (k : ℕ) {c : ℂ} (hc : IsAlgebraic ℚ c) :
     IsEFunction (Pi.single k c) := by
   refine IsEFunction.of_house_le ?_ ?_ ?_ ?_
@@ -276,12 +292,12 @@ theorem isEFunction_single (k : ℕ) {c : ℂ} (hc : IsAlgebraic ℚ c) :
       · subst hmk; simpa using hqint
       · simp [Pi.single_eq_of_ne hmk, isIntegral_zero]
 
-/-- A constant algebraic term at index `0` defines an E-function. -/
+/-- A constant algebraic term at index $`0` defines an E-function. -/
 theorem isEFunction_single_zero {c : ℂ} (hc : IsAlgebraic ℚ c) :
     IsEFunction (Pi.single 0 c) :=
   isEFunction_single 0 hc
 
-/-- The constant-one sequence (representing `Complex.exp`) is an E-function. -/
+/-- The constant-one sequence (representing {name}`Complex.exp`) is an E-function. -/
 @[simp]
 theorem isEFunction_const_one : IsEFunction (fun _ ↦ 1) :=
   IsEFunction.of_house_le
@@ -416,7 +432,7 @@ private theorem house_hurwitzMul_le {a b : ℕ → ℂ} {C₁ C₂ : ℝ} (hC₁
         exact mul_le_mul (pow_le_pow_right₀ (by norm_num) (Nat.le_succ n))
           (pow_le_pow_right₀ hB1 (by omega)) (by positivity) (by positivity)
 
-/-- **Products of E-functions are E-functions.** The Hurwitz convolution of two E-functions is an
+/-- *Products of E-functions are E-functions.* The Hurwitz convolution of two E-functions is an
 E-function. -/
 protected theorem hurwitzMul {a b : ℕ → ℂ} (ha : IsEFunction a) (hb : IsEFunction b) :
     IsEFunction (TauCeti.hurwitzMul a b) := by
@@ -446,8 +462,8 @@ protected theorem hurwitzMul {a b : ℕ → ℂ} (ha : IsEFunction a) (hb : IsEF
     exact (isIntegral_natCast _).mul (((hd₁ n).2.2 k (hkm.trans hm)).mul
       ((hd₂ n).2.2 (m - k) ((Nat.sub_le m k).trans hm)))
 
-/-- **Derivatives of E-functions are E-functions.** Shifting the coefficient sequence by `1`
-preserves `IsEFunction`. -/
+/-- *Derivatives of E-functions are E-functions.* Shifting the coefficient sequence by $`1`
+preserves {name}`IsEFunction`. -/
 protected theorem shift {a : ℕ → ℂ} (ha : IsEFunction a) :
     IsEFunction fun n ↦ a (n + 1) := by
   obtain ⟨C, hC, hha⟩ := ha.exists_house_le
@@ -460,8 +476,8 @@ protected theorem shift {a : ℕ → ℂ} (ha : IsEFunction a) :
     · exact ((hd (n + 1)).2.1).trans (pow_le_max_one_pow_pow hD.le (by omega))
     · exact fun m hm ↦ (hd (n + 1)).2.2 (m + 1) (Nat.succ_le_succ hm)
 
-/-- **Iterated derivatives of E-functions are E-functions.** Shifting the coefficient sequence by
-`m` preserves `IsEFunction`. -/
+/-- *Iterated derivatives of E-functions are E-functions.* Shifting the coefficient sequence by
+{lean}`m` preserves {name}`IsEFunction`. -/
 protected theorem comp_add_right {a : ℕ → ℂ} (ha : IsEFunction a) (m : ℕ) :
     IsEFunction fun n ↦ a (n + m) := by
   induction m generalizing a with
@@ -469,7 +485,8 @@ protected theorem comp_add_right {a : ℕ → ℂ} (ha : IsEFunction a) (m : ℕ
   | succ m ih =>
     simpa only [Nat.add_assoc, Nat.add_comm 1 m] using ih ha.shift
 
-/-- Rescaling the variable by an algebraic number `α` (`aₙ ↦ αⁿ aₙ`) preserves `IsEFunction`. -/
+/-- Rescaling the variable by an algebraic number {lean}`α` ($`a_n \mapsto \alpha^n a_n`) preserves
+{name}`IsEFunction`. -/
 protected theorem rescale {α : ℂ} (hα : IsAlgebraic ℚ α) {a : ℕ → ℂ} (ha : IsEFunction a) :
     IsEFunction fun n ↦ α ^ n * a n := by
   obtain ⟨C, hC, hha⟩ := ha.exists_house_le
@@ -507,7 +524,7 @@ protected theorem rescale {α : ℂ} (hα : IsAlgebraic ℚ α) {a : ℕ → ℂ
       rw [hsplit]
       exact (((isIntegral_natCast q).pow _).mul (hqint.pow m)).mul ((hd n).2.2 m hm)
 
-/-- **Galois conjugation of E-functions.** Applying any ring endomorphism `σ : ℂ →+* ℂ`
+/-- *Galois conjugation of E-functions.* Applying any ring endomorphism {lean}`σ : ℂ →+* ℂ`
 coefficientwise to an E-function gives an E-function. -/
 protected theorem comp_ringHom {a : ℕ → ℂ} (ha : IsEFunction a) (σ : ℂ →+* ℂ) :
     IsEFunction (σ ∘ a) := by
@@ -529,14 +546,15 @@ protected theorem comp_ringHom {a : ℕ → ℂ} (ha : IsEFunction a) (σ : ℂ 
 
 end IsEFunction
 
-/-- The sequence `n ↦ α ^ n` (representing `z ↦ exp (α z)`) is an E-function for algebraic `α`. -/
+/-- The sequence $`n \mapsto \alpha^n` (representing $`z \mapsto \exp(\alpha z)`) is an E-function
+for algebraic {lean}`α`. -/
 theorem isEFunction_pow {α : ℂ} (hα : IsAlgebraic ℚ α) : IsEFunction (α ^ ·) := by
   simpa using isEFunction_const_one.rescale hα
 
-/-! ### Division by `1 - z` at a zero at `1` -/
+/-! ### Division by $`1 - z` at a zero at $`1` -/
 
-/-- **Quotient by `1 - z` at a zero.** If `a` is an E-function with rational coefficients and
-`eFun a 1 = 0`, then `divOneSubSeq a` is an E-function. -/
+/-- *Quotient by $`1 - z` at a zero.* If {lean}`a` is an E-function with rational coefficients and
+{lean}`eFun a 1 = 0`, then {lean}`divOneSubSeq a` is an E-function. -/
 protected theorem IsEFunction.divOneSubSeq {a : ℕ → ℂ} (ha : IsEFunction a)
     (hrat : ∀ n, ∃ q : ℚ, a n = q) (hz : eFun a 1 = 0) :
     IsEFunction (divOneSubSeq a) := by
@@ -569,8 +587,9 @@ protected theorem IsEFunction.divOneSubSeq {a : ℕ → ℂ} (ha : IsEFunction a
     rw [hdiv]
     exact (isIntegral_natCast u).mul ((hd n).2.2 k (hkm.trans hm))
 
-/-- For an E-function `a` vanishing at `1` (`eFun a 1 = 0`), the quotient sequence `divOneSubSeq a`
-satisfies `(1 - z) * eFun (divOneSubSeq a) z = eFun a z` for all `z : ℂ`. -/
+/-- For an E-function {lean}`a` vanishing at $`1` ({lean}`eFun a 1 = 0`), the quotient sequence
+{lean}`divOneSubSeq a` satisfies {lean}`(1 - z) * eFun (divOneSubSeq a) z = eFun a z` for all
+$`z : \mathbb{C}`. -/
 theorem IsEFunction.one_sub_mul_eFun_divOneSubSeq {a : ℕ → ℂ} (ha : IsEFunction a)
     (hz : eFun a 1 = 0) (z : ℂ) :
     (1 - z) * eFun (divOneSubSeq a) z = eFun a z := by
@@ -587,7 +606,8 @@ private theorem natCast_sub_one_eq_hurwitzMul :
   | zero => simp
   | succ n => simp [hurwitzMul_single_left]
 
-/-- The sequence `n ↦ (n : ℂ) - 1` evaluates under `eFun` to `(z - 1) * Complex.exp z`. -/
+/-- The sequence $`n \mapsto (n : \mathbb{C}) - 1` evaluates under {name}`eFun` to
+{lean}`(z - 1) * Complex.exp z`. -/
 theorem eFun_natCast_sub_one (z : ℂ) :
     eFun (fun n ↦ (n : ℂ) - 1) z = (z - 1) * Complex.exp z := by
   have hp1 : IsEFunction (Pi.single 1 (1 : ℂ) - Pi.single 0 1) :=
@@ -598,14 +618,15 @@ theorem eFun_natCast_sub_one (z : ℂ) :
   rw [natCast_sub_one_eq_hurwitzMul, hp1.eFun_hurwitzMul isEFunction_const_one z, hp1_eval,
     eFun_const_one]
 
-/-- The sequence `n ↦ (n : ℂ) - 1` (representing `(z - 1) * exp z`) is an E-function. -/
+/-- The sequence $`n \mapsto (n : \mathbb{C}) - 1` (representing $`(z - 1) \cdot \exp z`) is an
+E-function. -/
 theorem isEFunction_natCast_sub_one : IsEFunction fun n ↦ (n : ℂ) - 1 := by
   rw [natCast_sub_one_eq_hurwitzMul]
   exact ((isEFunction_single 1 isAlgebraic_one).sub
     (isEFunction_single_zero isAlgebraic_one)).hurwitzMul isEFunction_const_one
 
-/-- The factorial sequence `n ↦ (n! : ℂ)` (the normalized E-coefficients of `1 / (1 - z)`) is not an
-E-function. -/
+/-- The factorial sequence $`n \mapsto (n! : \mathbb{C})` (the normalized E-coefficients of
+$`1 / (1 - z)`) is not an E-function. -/
 theorem not_isEFunction_factorial : ¬IsEFunction fun n ↦ (n.factorial : ℂ) := by
   intro ha
   obtain ⟨C, _, hnorm⟩ := ha.exists_norm_le
@@ -682,9 +703,9 @@ private theorem not_isEFunction_expSqSeq : ¬IsEFunction expSqSeq := by
       (by positivity) (Nat.succ_ne_zero m)
   linarith
 
-/-- The entire D-finite function `z ↦ Complex.exp (z ^ 2)` is not represented by any E-function
-`eFun a`: its normalized Taylor coefficients at even indices `2k` equal `(2k)! / k!`, which grow
-faster than geometric powers. -/
+/-- The entire D-finite function {lean}`fun z : ℂ ↦ Complex.exp (z ^ 2)` is not represented by any
+E-function {forward_lean}`eFun a`: its normalized Taylor coefficients at even indices $`2k` equal
+$`(2k)! / k!`, which grow faster than geometric powers. -/
 theorem not_exists_isEFunction_eFun_eq_exp_sq :
     ¬∃ a : ℕ → ℂ, IsEFunction a ∧ ∀ z : ℂ, eFun a z = Complex.exp (z ^ 2) := by
   rintro ⟨a, ha, heq⟩

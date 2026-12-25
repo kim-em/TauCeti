@@ -8,41 +8,45 @@ module
 public import TauCeti.NumberTheory.WeilNumber.WeightDecomposition
 
 import TauCeti.LinearAlgebra.Charpoly.Aeval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weights under a finite extension of the base field
 
-Let `F` be an endomorphism of a finite-dimensional vector space `V` over a field `K` of
-characteristic zero, `q ≥ 0` a real number and `r ≥ 1`. Passing from a finite field `𝔽_q` to its
-extension of degree `r` replaces the geometric Frobenius `F` by `F ^ r` and `q` by `q ^ r`; at a
-closed point of degree `r`, the local Frobenius `F ^ r` is measured against `q ^ r`. This file
-shows that this substitution changes no weight.
+Let $`F` be an endomorphism of a finite-dimensional vector space $`V` over a field $`K` of
+characteristic zero, $`q \ge 0` a real number and $`r \ge 1`. Passing from a finite field
+$`\mathbb{F}_q` to its extension of degree $`r` replaces the geometric Frobenius $`F` by $`F^r` and
+$`q` by $`q^r`; at a closed point of degree $`r`, the local Frobenius $`F^r` is measured against
+$`q^r`. This file shows that this substitution changes no weight.
 
-The characteristic roots of `F ^ r` are the `r`-th powers of those of `F`, with multiplicity, and
-`α` is a Weil `q`-number of weight `n` exactly when `α ^ r` is a Weil `q ^ r`-number of weight `n`.
-So `F` is pure of weight `n` relative to `q` exactly when `F ^ r` is pure of weight `n` relative
-to `q ^ r`. Purity is reflected even when taking `r`-th powers merges distinct characteristic
-roots, as for the roots `± √q` of `X ^ 2 - q`, whose squares agree. Likewise, for a field
-embedding `ι` into `ℂ`, the `ι`-weights of the characteristic roots of `F ^ r` relative to `q ^ r`
-are those of `F` relative to `q`, with multiplicity. Finally the weight decomposition itself does
-not change: the weight-`n` part of `F ^ r` relative to `q ^ r` is the weight-`n` part of `F`
-relative to `q`.
+The characteristic roots of $`F^r` are the $`r`-th powers of those of $`F`, with multiplicity, and
+$`\alpha` is a Weil $`q`-number of weight $`n` exactly when $`\alpha^r` is a Weil $`q^r`-number of
+weight $`n`. So $`F` is pure of weight $`n` relative to $`q` exactly when $`F^r` is pure of weight
+$`n` relative to $`q^r`. Purity is reflected even when taking $`r`-th powers merges distinct
+characteristic roots, as for the roots $`\pm \sqrt{q}` of $`X^2 - q`, whose squares agree. Likewise,
+for a field embedding $`\iota` into $`\mathbb{C}`, the $`\iota`-weights of the characteristic roots
+of $`F^r` relative to $`q^r` are those of $`F` relative to $`q`, with multiplicity. Finally the
+weight decomposition itself does not change: the weight-$`n` part of $`F^r` relative to $`q^r` is
+the weight-$`n` part of $`F` relative to $`q`.
 
 ## Main results
 
-* `TauCeti.isPure_pow_iff`: `F ^ r` is pure of weight `n` relative to `q ^ r` exactly when `F` is
-  pure of weight `n` relative to `q`.
-* `TauCeti.map_iotaWeight_aroots_charpoly_pow`: the `ι`-weights of the characteristic roots of
-  `F ^ r` relative to `q ^ r` are those of `F` relative to `q`, with multiplicity.
-* `TauCeti.forall_isIotaPure_aroots_charpoly_pow_iff`: the characteristic roots of `F ^ r` are all
-  `ι`-pure of weight `β` relative to `q ^ r` exactly when those of `F` are relative to `q`.
-* `TauCeti.weightPart_pow`: the weight-`n` part of `F ^ r` relative to `q ^ r` is the weight-`n`
-  part of `F` relative to `q`.
+* {forward}`TauCeti.isPure_pow_iff`: $`F^r` is pure of weight $`n` relative to $`q^r` exactly when
+  $`F` is pure of weight $`n` relative to $`q`.
+* {forward}`TauCeti.map_iotaWeight_aroots_charpoly_pow`: the $`\iota`-weights of the characteristic
+  roots of $`F^r` relative to $`q^r` are those of $`F` relative to $`q`, with multiplicity.
+* {forward}`TauCeti.forall_isIotaPure_aroots_charpoly_pow_iff`: the characteristic roots of $`F^r`
+  are all $`\iota`-pure of weight $`\beta` relative to $`q^r` exactly when those of $`F` are
+  relative to $`q`.
+* {forward}`TauCeti.weightPart_pow`: the weight-$`n` part of $`F^r` relative to $`q^r` is the
+  weight-$`n` part of $`F` relative to $`q`.
 
 ## References
 
-* P. Deligne, *La conjecture de Weil. I*, Publ. Math. IHÉS 43 (1974), §1, (1.5.1).
-* P. Deligne, *La conjecture de Weil. II*, Publ. Math. IHÉS 52 (1980), §1.1, (1.1.13).
+* P. Deligne, _La conjecture de Weil. I_, Publ. Math. IHÉS 43 (1974), §1, (1.5.1).
+* P. Deligne, _La conjecture de Weil. II_, Publ. Math. IHÉS 52 (1980), §1.1, (1.1.13).
 -/
 
 public section
@@ -58,17 +62,17 @@ section Pure
 
 variable [Algebra ℚ K] {q : ℝ} {n : ℤ}
 
-/-- For `r ≠ 0` and `q ≥ 0`, the endomorphism `F ^ r` is pure of weight `n` relative to `q ^ r`
-exactly when `F` is pure of weight `n` relative to `q`: replacing a finite base field by a finite
-extension does not change the weight. This holds even when distinct characteristic roots of `F`
-have the same `r`-th power. -/
+/-- For $`r \ne 0` and $`q \ge 0`, the endomorphism $`F^r` is pure of weight {lean}`n` relative to
+$`q^r` exactly when {lean}`F` is pure of weight {lean}`n` relative to {lean}`q`: replacing a finite
+base field by a finite extension does not change the weight. This holds even when distinct
+characteristic roots of {lean}`F` have the same {lean}`r`-th power. -/
 theorem isPure_pow_iff (hr : r ≠ 0) (hq : 0 ≤ q) : IsPure (q ^ r) n (F ^ r) ↔ IsPure q n F := by
   simp only [isPure_iff_forall_mem_aroots (AlgebraicClosure K),
     LinearMap.aroots_charpoly_pow F (IsAlgClosed.splits _),
     Multiset.forall_mem_map_iff, isWeilNumber_pow_iff hr hq]
 
-/-- For `r ≠ 0` and `q ≥ 0`, the weight-`n` part of `F ^ r` relative to `q ^ r` is the weight-`n`
-part of `F` relative to `q`. -/
+/-- For $`r \ne 0` and $`q \ge 0`, the weight-{lean}`n` part of $`F^r` relative to $`q^r` is the
+weight-{lean}`n` part of {lean}`F` relative to {lean}`q`. -/
 theorem weightPart_pow (hr : r ≠ 0) (hq : 0 ≤ q) :
     weightPart (q ^ r) n (F ^ r) = weightPart q n F := by
   refine le_antisymm ?_ ?_
@@ -92,9 +96,10 @@ section IotaWeight
 
 variable {Ω : Type*} [Field Ω] [Algebra K Ω] (ι : Ω →+* ℂ)
 
-/-- If the characteristic polynomial of `F` splits over `Ω`, then for every field embedding
-`ι : Ω → ℂ` and `r ≠ 0`, the `ι`-weights relative to `q ^ r` of the characteristic roots of `F ^ r`
-in `Ω` are the `ι`-weights relative to `q` of those of `F`, with multiplicity. -/
+/-- If the characteristic polynomial of {lean}`F` splits over {lean}`Ω`, then for every field
+embedding $`\iota : \Omega \to \mathbb{C}` and $`r \ne 0`, the {lean}`ι`-weights relative to $`q^r`
+of the characteristic roots of $`F^r` in {lean}`Ω` are the {lean}`ι`-weights relative to {lean}`q`
+of those of {lean}`F`, with multiplicity. -/
 theorem map_iotaWeight_aroots_charpoly_pow (hF : (F.charpoly.map (algebraMap K Ω)).Splits)
     (hr : r ≠ 0) (q : ℝ) :
     ((F ^ r).charpoly.aroots Ω).map (iotaWeight ι (q ^ r)) =
@@ -104,9 +109,10 @@ theorem map_iotaWeight_aroots_charpoly_pow (hF : (F.charpoly.map (algebraMap K �
 
 variable {ι}
 
-/-- If the characteristic polynomial of `F` splits over `Ω` and `r ≠ 0`, every characteristic root
-of `F ^ r` in `Ω` is `ι`-pure of weight `β` relative to `q ^ r` exactly when every characteristic
-root of `F` in `Ω` is `ι`-pure of weight `β` relative to `q`. -/
+/-- If the characteristic polynomial of {lean}`F` splits over {lean}`Ω` and $`r \ne 0`, every
+characteristic root of $`F^r` in {lean}`Ω` is {lean}`ι`-pure of weight {lean}`β` relative to $`q^r`
+exactly when every characteristic root of {lean}`F` in {lean}`Ω` is {lean}`ι`-pure of weight
+{lean}`β` relative to {lean}`q`. -/
 theorem forall_isIotaPure_aroots_charpoly_pow_iff (hF : (F.charpoly.map (algebraMap K Ω)).Splits)
     (hr : r ≠ 0) {q β : ℝ} :
     (∀ μ ∈ (F ^ r).charpoly.aroots Ω, IsIotaPure ι (q ^ r) β μ) ↔

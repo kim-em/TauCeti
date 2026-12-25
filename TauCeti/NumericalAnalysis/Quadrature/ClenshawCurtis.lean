@@ -15,55 +15,63 @@ import TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.DiscreteOrthogo
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Integral
 import TauCeti.NumericalAnalysis.Quadrature.Steklov
 import TauCeti.RingTheory.Polynomial.Reductum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clenshaw–Curtis quadrature
 
-The `(n + 1)`-point Clenshaw–Curtis rule on `[-1, 1]` takes as nodes the Chebyshev points
-`x_j = cos (jπ/n)`, `j = 0, …, n` (`TauCeti.ccNode`, Mathlib's `Polynomial.Chebyshev.node`), and
-as weights the integrals over `[-1, 1]`, against `TauCeti.legendreMeasure`, of the Lagrange basis
-polynomials of these nodes (`TauCeti.ccWeight`), so that it integrates every polynomial of degree
-at most `n` exactly.
+The $`(n + 1)`-point Clenshaw–Curtis rule on $`[-1, 1]` takes as nodes the Chebyshev points
+$`x_j = \cos(j\pi/n)`, $`j = 0, \ldots, n` ({forward}`TauCeti.ccNode`, Mathlib's
+{name}`Polynomial.Chebyshev.node`), and as weights the integrals over $`[-1, 1]`, against
+{name}`TauCeti.legendreMeasure`, of the Lagrange basis polynomials of these nodes
+({forward}`TauCeti.ccWeight`), so that it integrates every polynomial of degree at most $`n`
+exactly.
 
-With `c_k = 1` for `k = 0, n` and `c_k = 2` for `0 < k < n`, the discrete orthogonality of the
-Chebyshev polynomials at the nodes gives, for `n ≠ 0`, the explicit weights
+With $`c_k = 1` for $`k = 0, n` and $`c_k = 2` for $`0 < k < n`, the discrete orthogonality of the
+Chebyshev polynomials at the nodes gives, for $`n \ne 0`, the explicit weights
 
-`w_j = c_j / (2n) · ∑_{k=0}^{n} c_k T_k(x_j) ∫_{-1}^{1} T_k`,
+$`w_j = c_j / (2n) \cdot \sum_{k=0}^n c_k T_k(x_j) \int_{-1}^1 T_k`,
 
-where `∫_{-1}^{1} T_k = 2/(1 − k²)` for even `k` and `0` for odd `k`
-(`TauCeti.integral_chebyshevT`). Since `∑_{k even, 2 ≤ k ≤ n} 4/(k² − 1) < 2`, the term `k = 0`
-dominates and every weight is positive (Imhof's theorem). The weights are symmetric, so the rule
-vanishes on every odd monomial; for even `n ≥ 2` it is therefore also exact on `x^{n+1}`, hence
-on every polynomial of degree at most `n + 1`. Positivity and
-exactness give, through Steklov's theorem, the convergence of the rules for every continuous
-function on `[-1, 1]`.
+where $`\int_{-1}^1 T_k = 2/(1 - k^2)` for even $`k` and $`0` for odd $`k`
+({name}`TauCeti.integral_chebyshevT`). Since
+$`\sum_{k \text{ even},\, 2 \le k \le n} 4/(k^2 - 1) < 2`, the term $`k = 0` dominates and every
+weight is positive (Imhof's theorem). The weights are symmetric, so the rule vanishes on every odd
+monomial; for even $`n \ge 2` it is therefore also exact on $`x^{n+1}`, hence on every polynomial of
+degree at most $`n + 1`. Positivity and exactness give, through Steklov's theorem, the convergence
+of the rules for every continuous function on $`[-1, 1]`.
 
-At `n = 0` the single node is `cos 0 = 1` with weight `2`; the rule then has degree of exactness
-zero: it integrates constants exactly but fails on `x`. So the explicit weights and the exactness
-in degree `n + 1` assume `n ≠ 0`.
+At $`n = 0` the single node is $`\cos 0 = 1` with weight $`2`; the rule then has degree of exactness
+zero: it integrates constants exactly but fails on $`x`. So the explicit weights and the exactness
+in degree $`n + 1` assume $`n \ne 0`.
 
 ## Main definitions
 
-* `TauCeti.ccNode n j`: the Chebyshev point `cos (jπ/n)`, `j : Fin (n + 1)`.
-* `TauCeti.ccWeight n j`: the Clenshaw–Curtis weight, `∫ ℓ_j` against `legendreMeasure`.
+* {forward_lean}`TauCeti.ccNode n j`: the Chebyshev point $`\cos(j\pi/n)`,
+  {forward_lean}`(j : Fin (n + 1))`.
+* {forward_lean}`TauCeti.ccWeight n j`: the Clenshaw–Curtis weight, $`\int \ell_j` against
+  {forward_lean (ns := TauCeti)}`legendreMeasure`.
 
 ## Main results
 
-* `TauCeti.integral_eq_sum_ccWeight_mul`: the rule is exact on polynomials of degree at most `n`.
-* `TauCeti.ccWeight_eq_sum`: the explicit weights.
-* `TauCeti.ccWeight_pos`, `TauCeti.ccWeight_rev`: the weights are positive and symmetric.
-* `TauCeti.sum_ccWeight_mul_pow_of_odd`: for `n ≠ 0` the rule vanishes on odd monomials.
-* `TauCeti.integral_eq_sum_ccWeight_mul_of_even`: for even `n ≠ 0` the rule is exact on
-  polynomials of degree at most `n + 1`.
-* `TauCeti.ccWeight_pos_and_exact`: the four properties together, for `n ≥ 1`.
-* `TauCeti.tendsto_clenshawCurtis`: the rules converge for every function continuous on
-  `[-1, 1]`.
+* {forward}`TauCeti.integral_eq_sum_ccWeight_mul`: the rule is exact on polynomials of degree at
+  most $`n`.
+* {forward}`TauCeti.ccWeight_eq_sum`: the explicit weights.
+* {forward}`TauCeti.ccWeight_pos`, {forward}`TauCeti.ccWeight_rev`: the weights are positive and
+  symmetric.
+* {forward}`TauCeti.sum_ccWeight_mul_pow_of_odd`: for $`n \ne 0` the rule vanishes on odd monomials.
+* {forward}`TauCeti.integral_eq_sum_ccWeight_mul_of_even`: for even $`n \ne 0` the rule is exact on
+  polynomials of degree at most $`n + 1`.
+* {forward}`TauCeti.ccWeight_pos_and_exact`: the four properties together, for $`n \ge 1`.
+* {forward}`TauCeti.tendsto_clenshawCurtis`: the rules converge for every function continuous on
+  $`[-1, 1]`.
 
 ## References
 
-* H. Brass, K. Petras, *Quadrature Theory*, Mathematical Surveys and Monographs 178, AMS, 2011,
+* H. Brass, K. Petras, _Quadrature Theory_, Mathematical Surveys and Monographs 178, AMS, 2011,
   Definition 5.3.1 (p. 110) and Theorem 5.4.1 (Imhof, p. 115).
-* L. N. Trefethen, *Approximation Theory and Approximation Practice*, SIAM, 2013, Chapter 19,
+* L. N. Trefethen, _Approximation Theory and Approximation Practice_, SIAM, 2013, Chapter 19,
   (19.6).
 -/
 
@@ -75,19 +83,19 @@ open MeasureTheory Filter Topology Set Finset Polynomial Real
 
 namespace TauCeti
 
-/-- The `n + 1` Clenshaw–Curtis nodes, the Chebyshev points `cos (jπ/n)`, `j = 0, …, n`. For
-`n = 0` the only node is `cos 0 = 1`. -/
+/-- The $`n + 1` Clenshaw–Curtis nodes, the Chebyshev points $`\cos(j\pi/n)`, $`j = 0, \ldots, n`.
+For $`n = 0` the only node is {lean}`cos 0 = 1`. -/
 def ccNode (n : ℕ) (j : Fin (n + 1)) : ℝ := Chebyshev.node n j
 
-/-- The defining formula of `TauCeti.ccNode`. -/
+/-- The defining formula of {name}`TauCeti.ccNode`. -/
 theorem ccNode_def (n : ℕ) (j : Fin (n + 1)) : ccNode n j = Chebyshev.node n j := (rfl)
 
-/-- The first Clenshaw–Curtis node is `1`. -/
+/-- The first Clenshaw–Curtis node is $`1`. -/
 @[simp]
 theorem ccNode_zero (n : ℕ) : ccNode n 0 = 1 := by
   rw [ccNode_def, Fin.val_zero, Chebyshev.node_eq_one]
 
-/-- The Clenshaw–Curtis nodes lie in `[-1, 1]`. -/
+/-- The Clenshaw–Curtis nodes lie in $`[-1, 1]`. -/
 theorem ccNode_mem_Icc (n : ℕ) (j : Fin (n + 1)) : ccNode n j ∈ Icc (-1 : ℝ) 1 := by
   rw [ccNode_def]
   exact Chebyshev.node_mem_Icc
@@ -97,7 +105,7 @@ theorem ccNode_injective (n : ℕ) : Function.Injective (ccNode n) := fun i j h 
   rw [ccNode_def, ccNode_def] at h
   exact Fin.ext <| (Chebyshev.strictAntiOn_node n).injOn (by simp [i.is_lt]) (by simp [j.is_lt]) h
 
-/-- For `n ≠ 0` the Clenshaw–Curtis nodes are symmetric about `0`. -/
+/-- For $`n \ne 0` the Clenshaw–Curtis nodes are symmetric about $`0`. -/
 @[simp]
 theorem ccNode_rev {n : ℕ} (hn : n ≠ 0) (j : Fin (n + 1)) : ccNode n j.rev = -ccNode n j := by
   have hj : n + 1 - (j + 1) = n - j := by omega
@@ -105,18 +113,19 @@ theorem ccNode_rev {n : ℕ} (hn : n ≠ 0) (j : Fin (n + 1)) : ccNode n j.rev =
   exact Chebyshev.node_sub hn (by omega)
 
 /-- The Clenshaw–Curtis weights, the interpolatory weights of the Chebyshev points for
-`legendreMeasure`: `w_j = ∫ ℓ_j` against `legendreMeasure`, where `ℓ_j` is the Lagrange basis
-polynomial of the node `x_j` among the `n + 1` Chebyshev points. -/
+{name}`legendreMeasure`: $`w_j = \int \ell_j` against {name}`legendreMeasure`, where
+$`\mathcal{l}_j` is the Lagrange basis polynomial of the node $`x_j` among the $`n + 1` Chebyshev
+points. -/
 def ccWeight (n : ℕ) (j : Fin (n + 1)) : ℝ :=
   interpWeight legendreMeasure (ccNode n) j
 
-/-- The defining formula of `TauCeti.ccWeight`. -/
+/-- The defining formula of {name}`TauCeti.ccWeight`. -/
 theorem ccWeight_def (n : ℕ) (j : Fin (n + 1)) :
     ccWeight n j = ∫ t, (Lagrange.basis univ (ccNode n) j).eval t ∂legendreMeasure :=
   interpWeight_def _ _ _
 
-/-- The Clenshaw–Curtis rule with `n + 1` points integrates every polynomial of degree at most `n`
-exactly. -/
+/-- The Clenshaw–Curtis rule with $`n + 1` points integrates every polynomial of degree at most
+{lean}`n` exactly. -/
 theorem integral_eq_sum_ccWeight_mul {n : ℕ} {q : ℝ[X]} (hq : q.natDegree ≤ n) :
     ∫ x in (-1 : ℝ)..1, q.eval x = ∑ j, ccWeight n j * q.eval (ccNode n j) := by
   have hdeg : q.degree < #(univ : Finset (Fin (n + 1))) := by
@@ -126,16 +135,16 @@ theorem integral_eq_sum_ccWeight_mul {n : ℕ} {q : ℝ[X]} (hq : q.natDegree �
   refine sum_congr rfl fun j _ ↦ ?_
   rw [ccWeight_def, integral_legendreMeasure, mul_comm]
 
-/-- The Clenshaw–Curtis weights sum to `2`, the length of `[-1, 1]`. -/
+/-- The Clenshaw–Curtis weights sum to $`2`, the length of $`[-1, 1]`. -/
 @[simp]
 theorem sum_ccWeight (n : ℕ) : ∑ j, ccWeight n j = 2 := by
   have h := integral_eq_sum_ccWeight_mul (n := n) (q := 1) (by simp)
   simp only [eval_one, mul_one, intervalIntegral.integral_const, smul_eq_mul] at h
   linarith
 
-/-- **The explicit Clenshaw–Curtis weights.** For `n ≠ 0`,
-`w_j = c_j / (2n) · ∑_{k=0}^{n} c_k T_k(x_j) ∫_{-1}^{1} T_k`, where `c_k = 1` for `k = 0, n`
-and `c_k = 2` for `0 < k < n`. -/
+/-- *The explicit Clenshaw–Curtis weights.* For $`n \ne 0`,
+$`w_j = c_j / (2n) \cdot \sum_{k=0}^n c_k T_k(x_j) \int_{-1}^1 T_k`, where $`c_k = 1` for
+$`k = 0, n` and $`c_k = 2` for $`0 < k < n`. -/
 theorem ccWeight_eq_sum {n : ℕ} (hn : n ≠ 0) (j : Fin (n + 1)) :
     ccWeight n j = (if (j : ℕ) = 0 ∨ (j : ℕ) = n then 1 else 2) / (2 * n) *
       ∑ k ∈ range (n + 1), (if k = 0 ∨ k = n then (1 : ℝ) else 2) *
@@ -158,8 +167,8 @@ theorem ccWeight_eq_sum {n : ℕ} (hn : n ≠ 0) (j : Fin (n + 1)) :
   have hnR : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hn
   split_ifs <;> field_simp
 
-/-- **Imhof's theorem** (Brass–Petras, Theorem 5.4.1): the Clenshaw–Curtis weights are positive.
-For `n = 0` the single weight is `2`. -/
+/-- *Imhof's theorem* (Brass–Petras, Theorem 5.4.1): the Clenshaw–Curtis weights are positive.
+For $`n = 0` the single weight is $`2`. -/
 theorem ccWeight_pos (n : ℕ) (j : Fin (n + 1)) : 0 < ccWeight n j := by
   rcases eq_or_ne n 0 with rfl | hn
   · rw [Fin.fin_one_eq_zero j, ← Fin.sum_univ_one (ccWeight 0), sum_ccWeight]
@@ -193,7 +202,7 @@ theorem ccWeight_pos (n : ℕ) (j : Fin (n + 1)) : 0 < ccWeight n j := by
   rw [sum_range_succ', h0]
   linarith
 
-/-- The Clenshaw–Curtis weights are symmetric: `w_{n-j} = w_j`. -/
+/-- The Clenshaw–Curtis weights are symmetric: $`w_{n-j} = w_j`. -/
 @[simp]
 theorem ccWeight_rev (n : ℕ) (j : Fin (n + 1)) : ccWeight n j.rev = ccWeight n j := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -210,7 +219,7 @@ theorem ccWeight_rev (n : ℕ) (j : Fin (n + 1)) : ccWeight n j.rev = ccWeight n
         one_mul]
     · simp only [ite_eq_right hk, mul_zero]
 
-/-- For `n ≠ 0` the Clenshaw–Curtis rule gives `0` on every odd monomial `x^m`, since the nodes
+/-- For $`n \ne 0` the Clenshaw–Curtis rule gives $`0` on every odd monomial $`x^m`, since the nodes
 and weights are symmetric. -/
 theorem sum_ccWeight_mul_pow_of_odd {n m : ℕ} (hn : n ≠ 0) (hm : Odd m) :
     ∑ j, ccWeight n j * ccNode n j ^ m = 0 := by
@@ -219,8 +228,8 @@ theorem sum_ccWeight_mul_pow_of_odd {n m : ℕ} (hn : n ≠ 0) (hm : Odd m) :
   simp only [ccWeight_rev, ccNode_rev hn, hm.neg_pow, mul_neg, sum_neg_distrib] at h
   linarith
 
-/-- For even `n ≠ 0` the Clenshaw–Curtis rule with `n + 1` points integrates every polynomial of
-degree at most `n + 1` exactly. -/
+/-- For even $`n \ne 0` the Clenshaw–Curtis rule with $`n + 1` points integrates every polynomial of
+degree at most $`n + 1` exactly. -/
 theorem integral_eq_sum_ccWeight_mul_of_even {n : ℕ} (hn : n ≠ 0) (he : Even n) {q : ℝ[X]}
     (hq : q.natDegree ≤ n + 1) :
     ∫ x in (-1 : ℝ)..1, q.eval x = ∑ j, ccWeight n j * q.eval (ccNode n j) := by
@@ -239,9 +248,9 @@ theorem integral_eq_sum_ccWeight_mul_of_even {n : ℕ} (hn : n ≠ 0) (he : Even
     hX, integral_eq_sum_ccWeight_mul hrdeg]
   simp only [mul_left_comm _ a, ← mul_sum, sum_ccWeight_mul_pow_of_odd hn he.add_one]
 
-/-- **Clenshaw–Curtis weights.** For `n ≥ 1` the Clenshaw–Curtis weights are positive
+/-- *Clenshaw–Curtis weights.* For $`n \ge 1` the Clenshaw–Curtis weights are positive
 (Brass–Petras, Theorem 5.4.1) and symmetric, and the rule is exact for every polynomial of degree
-at most `n`, and of degree at most `n + 1` when `n` is even. -/
+at most {lean}`n`, and of degree at most $`n + 1` when {lean}`n` is even. -/
 theorem ccWeight_pos_and_exact {n : ℕ} (hn : 1 ≤ n) :
     (∀ j, 0 < ccWeight n j) ∧ (∀ j, ccWeight n j = ccWeight n j.rev) ∧
       (∀ q : ℝ[X], q.natDegree ≤ n →
@@ -252,8 +261,8 @@ theorem ccWeight_pos_and_exact {n : ℕ} (hn : 1 ≤ n) :
   exact ⟨ccWeight_pos n, fun j ↦ (ccWeight_rev n j).symm,
     fun _ ↦ integral_eq_sum_ccWeight_mul, fun he _ ↦ integral_eq_sum_ccWeight_mul_of_even hn' he⟩
 
-/-- **Convergence of Clenshaw–Curtis quadrature.** The Clenshaw–Curtis rules converge to the
-integral of every function continuous on `[-1, 1]`, by Steklov's theorem: the weights are positive
+/-- *Convergence of Clenshaw–Curtis quadrature.* The Clenshaw–Curtis rules converge to the
+integral of every function continuous on $`[-1, 1]`, by Steklov's theorem: the weights are positive
 and the rules are eventually exact on every polynomial. -/
 theorem tendsto_clenshawCurtis {f : ℝ → ℝ} (hf : ContinuousOn f (Icc (-1) 1)) :
     Tendsto (fun n ↦ ∑ j, ccWeight n j * f (ccNode n j)) atTop

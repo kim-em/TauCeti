@@ -13,44 +13,54 @@ import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Topology.Algebra.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hermite's integral
 
-For a complex polynomial `f` and `z : ℂ`, Hermite's integral is
-`F_f(z) = z ∫₀¹ exp (z (1 - t)) f(z t) dt`, the integral of `exp (z - u) f(u)` along the segment
-from `0` to `z`. Integration by parts evaluates it in terms of the sum of all derivatives
-`sumIDeriv f = f + f' + f'' + ⋯`:
-`F_f(z) = exp z * (sumIDeriv f)(0) - (sumIDeriv f)(z)` (`Polynomial.hermiteIntegral_eq_sumIDeriv`).
+For a complex polynomial $`f` and $`z : \mathbb{C}`, Hermite's integral is
+$`F_f(z) = z \int_0^1 \exp(z (1 - t)) f(z t) \, dt`, the integral of $`\exp(z - u) f(u)` along the
+segment from $`0` to $`z`. Integration by parts evaluates it in terms of the sum of all derivatives
+$`\operatorname{sumIDeriv}(f) = f + f' + f'' + \cdots`:
+$`F_f(z) = \exp z \cdot (\operatorname{sumIDeriv}(f))(0) - (\operatorname{sumIDeriv}(f))(z)`
+({forward}`Polynomial.hermiteIntegral_eq_sumIDeriv`).
 
-This identity is the analytic input to Hermite's proof of the transcendence of `e` and to the
+This identity is the analytic input to Hermite's proof of the transcendence of $`e` and to the
 Hermite–Lindemann proof of the Lindemann–Weierstrass theorem. For a vanishing exponential relation
-`∑ δⱼ exp γⱼ = 0` it shows that the polynomial expression `-∑ δⱼ (sumIDeriv f)(γⱼ)` (an algebraic
-number when the coefficients of `f`, the weights `δⱼ` and the points `γⱼ` are algebraic) equals the
-analytic quantity `∑ δⱼ F_f(γⱼ)` (`Polynomial.sum_mul_hermiteIntegral_of_sum_mul_exp_eq_zero`),
-which the elementary estimate `‖F_f(z)‖ ≤ ‖z‖ exp ‖z‖ C` (`Polynomial.norm_hermiteIntegral_le`)
-makes small for well-chosen auxiliary polynomials `f`.
+$`\sum_j \delta_j \exp \gamma_j = 0` it shows that the polynomial expression
+$`-\sum_j \delta_j (\operatorname{sumIDeriv}(f))(\gamma_j)` (an algebraic number when the
+coefficients of $`f`, the weights $`\delta_j` and the points $`\gamma_j` are algebraic) equals the
+analytic quantity $`\sum_j \delta_j F_f(\gamma_j)`
+({forward}`Polynomial.sum_mul_hermiteIntegral_of_sum_mul_exp_eq_zero`), which the elementary
+estimate $`\|F_f(z)\| \le \|z\| \exp \|z\| C` ({forward}`Polynomial.norm_hermiteIntegral_le`) makes
+small for well-chosen auxiliary polynomials $`f`.
 
 ## Main declarations
 
-* `Polynomial.hermiteIntegral f z`: Hermite's integral `z ∫₀¹ exp (z (1 - t)) f(z t) dt`.
-* `Polynomial.hermiteIntegral_eq_sumIDeriv`: the evaluation by integration by parts.
-* `Polynomial.hermiteIntegral_eq_exp_mul_integral`: the equivalent form with kernel `exp (-t z)`.
-* `Polynomial.norm_hermiteIntegral_le`: the bound `‖F_f(z)‖ ≤ ‖z‖ exp ‖z‖ C`.
-* `Polynomial.sum_mul_hermiteIntegral_of_sum_mul_exp_eq_zero`: the value of `∑ δⱼ F_f(γⱼ)` along
-  a vanishing exponential relation.
+* {forward_lean}`Polynomial.hermiteIntegral f z`: Hermite's integral
+  $`z \int_0^1 \exp(z (1 - t)) f(z t) \, dt`.
+* {forward}`Polynomial.hermiteIntegral_eq_sumIDeriv`: the evaluation by integration by parts.
+* {forward}`Polynomial.hermiteIntegral_eq_exp_mul_integral`: the equivalent form with kernel
+  $`\exp(-t(z))`.
+* {forward}`Polynomial.norm_hermiteIntegral_le`: the bound $`\|F_f(z)\| \le \|z\| \exp \|z\| C`.
+* {forward}`Polynomial.sum_mul_hermiteIntegral_of_sum_mul_exp_eq_zero`: the value of
+  $`\sum_j \delta_j F_f(\gamma_j)` along a vanishing exponential relation.
 
 ## Implementation notes
 
-Mathlib's `Mathlib.NumberTheory.Transcendental.Lindemann.AnalyticalPart` (Y. Zhao) proves the same
-integration by parts for the kernel `exp (-t z)` in its module-private lemmas
-`LindemannWeierstrass.hasDerivAt_cexp_mul_sumIDeriv` and
-`LindemannWeierstrass.integral_exp_mul_eval`; the derivative computation here follows them.
-Since they are not exported, this file states Hermite's integral and its estimates as public API.
+Mathlib's {module -checked}`Mathlib.NumberTheory.Transcendental.Lindemann.AnalyticalPart` (Y. Zhao)
+proves the same integration by parts for the kernel $`\exp(-t(z))` in its module-private lemmas
+{name (scope := "Mathlib.NumberTheory.Transcendental.Lindemann.AnalyticalPart")}`LindemannWeierstrass.hasDerivAt_cexp_mul_sumIDeriv`
+and
+{name (scope := "Mathlib.NumberTheory.Transcendental.Lindemann.AnalyticalPart")}`LindemannWeierstrass.integral_exp_mul_eval`;
+the derivative computation here follows them. Since they are not exported, this file states
+Hermite's integral and its estimates as public API.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation* (2019), ch. 4, §4.1, Lemma 4.2, Corollary 4.3 and
+* J.-H. Evertse, _Diophantine Approximation_ (2019), ch. 4, §4.1, Lemma 4.2, Corollary 4.3 and
   Lemma 4.4, and §4.2, Lemma 4.12.
 -/
 
@@ -60,13 +70,13 @@ open Complex intervalIntegral
 
 namespace Polynomial
 
-/-- Hermite's integral `F_f(z) = z ∫₀¹ exp ((1 - t) z) f(t z) dt` of a complex polynomial `f`,
-the integral of `exp (z - u) f(u)` along the segment from `0` to `z`. -/
+/-- Hermite's integral $`F_f(z) = z \int_0^1 \exp((1 - t) z) f(t z) \, dt` of a complex polynomial
+{lean}`f`, the integral of $`\exp(z - u) f(u)` along the segment from $`0` to {lean}`z`. -/
 noncomputable def hermiteIntegral (f : ℂ[X]) (z : ℂ) : ℂ :=
   z * ∫ t in (0 : ℝ)..1, cexp ((1 - t) • z) * f.eval (t • z)
 
-/-- The integrand of Hermite's integral, multiplied by `z`, is the derivative of
-`t ↦ -exp ((1 - t) z) (sumIDeriv f)(t z)`. -/
+/-- The integrand of Hermite's integral, multiplied by {lean}`z`, is the derivative of
+$`t \mapsto -\exp((1 - t) z) (\operatorname{sumIDeriv}(f))(t z)`. -/
 private theorem hasDerivAt_neg_cexp_mul_eval_sumIDeriv (f : ℂ[X]) (z : ℂ) (t : ℝ) :
     HasDerivAt (fun t : ℝ ↦ -(cexp ((1 - t) • z) * (sumIDeriv f).eval (t • z)))
       (z * (cexp ((1 - t) • z) * f.eval (t • z))) t := by
@@ -79,8 +89,8 @@ private theorem hasDerivAt_neg_cexp_mul_eval_sumIDeriv (f : ℂ[X]) (z : ℂ) (t
   simp only [neg_smul, one_smul, eval_add, Function.comp_apply]
   ring
 
-/-- **Hermite's identity**: integration by parts evaluates Hermite's integral as
-`F_f(z) = exp z * (sumIDeriv f)(0) - (sumIDeriv f)(z)`. -/
+/-- *Hermite's identity*: integration by parts evaluates Hermite's integral as
+$`F_f(z) = \exp z \cdot (\operatorname{sumIDeriv}(f))(0) - (\operatorname{sumIDeriv}(f))(z)`. -/
 theorem hermiteIntegral_eq_sumIDeriv (f : ℂ[X]) (z : ℂ) :
     hermiteIntegral f z = cexp z * (sumIDeriv f).eval 0 - (sumIDeriv f).eval z := by
   rw [hermiteIntegral, ← integral_const_mul,
@@ -89,16 +99,16 @@ theorem hermiteIntegral_eq_sumIDeriv (f : ℂ[X]) (z : ℂ) :
   simp only [sub_self, zero_smul, one_smul, sub_zero, Complex.exp_zero, one_mul]
   ring
 
-/-- Hermite's integral with the kernel `exp (-t z)`:
-`F_f(z) = exp z * (z ∫₀¹ exp (-t z) f(t z) dt)`. -/
+/-- Hermite's integral with the kernel $`\exp(-t(z))`:
+$`F_f(z) = \exp z \cdot \left(z \int_0^1 \exp(-t z) f(t z) \, dt\right)`. -/
 theorem hermiteIntegral_eq_exp_mul_integral (f : ℂ[X]) (z : ℂ) :
     hermiteIntegral f z = cexp z * (z * ∫ t in (0 : ℝ)..1, cexp (-(t • z)) * f.eval (t • z)) := by
   rw [hermiteIntegral, mul_left_comm (cexp z), ← integral_const_mul (cexp z)]
   refine congrArg (z * ·) (integral_congr fun t _ ↦ ?_)
   rw [← mul_assoc, ← Complex.exp_add, sub_smul, one_smul, sub_eq_add_neg]
 
-/-- **Hermite's estimate**: if `C` bounds `‖f‖` on the closed disc of radius `‖z‖`, then
-`‖F_f(z)‖ ≤ ‖z‖ exp ‖z‖ C`. -/
+/-- *Hermite's estimate*: if {name}`C` bounds $`\|f\|` on the closed disc of radius $`\|z\|`, then
+$`\|F_f(z)\| \le \|z\| \exp \|z\| C`. -/
 theorem norm_hermiteIntegral_le {f : ℂ[X]} {z : ℂ} {C : ℝ}
     (hC : ∀ u : ℂ, ‖u‖ ≤ ‖z‖ → ‖f.eval u‖ ≤ C) :
     ‖hermiteIntegral f z‖ ≤ ‖z‖ * Real.exp ‖z‖ * C := by
@@ -119,7 +129,7 @@ theorem norm_hermiteIntegral_le {f : ℂ[X]} {z : ℂ} {C : ℝ}
   gcongr
   simpa using norm_integral_le_of_norm_le_const hpt
 
-/-- Hermite's integral vanishes at `z = 0`. -/
+/-- Hermite's integral vanishes at $`z = 0`. -/
 @[simp]
 theorem hermiteIntegral_zero_right (f : ℂ[X]) : hermiteIntegral f 0 = 0 := by
   simp [hermiteIntegral]
@@ -136,8 +146,9 @@ theorem hermiteIntegral_add (f g : ℂ[X]) (z : ℂ) :
   simp only [hermiteIntegral_eq_sumIDeriv, map_add, eval_add]
   ring
 
-/-- Hermite's integral is homogeneous in the polynomial, for any scalars acting on `ℂ` through
-multiplication (such as `ℕ`, `ℤ`, `ℚ`, `ℝ` or `ℂ` itself). -/
+/-- Hermite's integral is homogeneous in the polynomial, for any scalars acting on $`\mathbb{C}`
+through multiplication (such as $`\mathbb{N}`, $`\mathbb{Z}`, $`\mathbb{Q}`, $`\mathbb{R}` or
+$`\mathbb{C}` itself). -/
 @[simp]
 theorem hermiteIntegral_smul {S : Type*} [SMulZeroClass S ℂ] [IsScalarTower S ℂ ℂ] (c : S)
     (f : ℂ[X]) (z : ℂ) : hermiteIntegral (c • f) z = c • hermiteIntegral f z := by
@@ -146,7 +157,7 @@ theorem hermiteIntegral_smul {S : Type*} [SMulZeroClass S ℂ] [IsScalarTower S 
   simp only [hermiteIntegral_eq_sumIDeriv, map_smul, eval_smul, smul_eq_mul]
   ring
 
-/-- Hermite's integral of `C c * f` is `c` times that of `f`. -/
+/-- Hermite's integral of {lean}`C c * f` is {lean}`c` times that of {lean}`f`. -/
 @[simp]
 theorem hermiteIntegral_C_mul (c : ℂ) (f : ℂ[X]) (z : ℂ) :
     hermiteIntegral (C c * f) z = c * hermiteIntegral f z := by
@@ -171,18 +182,18 @@ theorem hermiteIntegral_sum {ι : Type*} (s : Finset ι) (f : ι → ℂ[X]) (z 
   simp only [hermiteIntegral_eq_sumIDeriv, map_sum, eval_finsetSum, Finset.mul_sum,
     Finset.sum_sub_distrib]
 
-/-- Hermite's integral of a constant `c` is `c (exp z - 1)`. -/
+/-- Hermite's integral of a constant {lean}`c` is $`c(\exp z - 1)`. -/
 @[simp]
 theorem hermiteIntegral_C (c : ℂ) (z : ℂ) : hermiteIntegral (C c) z = c * (cexp z - 1) := by
   rw [hermiteIntegral_eq_sumIDeriv, sumIDeriv_C, eval_C, eval_C]
   ring
 
-/-- Hermite's integral of the constant polynomial `1` is `exp z - 1`. -/
+/-- Hermite's integral of the constant polynomial $`1` is {lean}`exp z - 1`. -/
 @[simp]
 theorem hermiteIntegral_one (z : ℂ) : hermiteIntegral 1 z = cexp z - 1 := by
   simpa using hermiteIntegral_C 1 z
 
-/-- Hermite's integral of `X` is `exp z - z - 1`. -/
+/-- Hermite's integral of {name}`X` is {lean}`exp z - z - 1`. -/
 @[simp]
 theorem hermiteIntegral_X (z : ℂ) : hermiteIntegral X z = cexp z - z - 1 := by
   -- `Polynomial.sumIDeriv_X` is stated over `ℕ` only, so unfold one step of `sumIDeriv` instead.
@@ -191,10 +202,10 @@ theorem hermiteIntegral_X (z : ℂ) : hermiteIntegral X z = cexp z - z - 1 := by
   simp only [eval_add, eval_X, eval_C]
   ring
 
-/-- **Hermite's integral along an exponential relation**: if `∑ δⱼ exp γⱼ = 0`, then
-`∑ δⱼ F_f(γⱼ) = -∑ δⱼ (sumIDeriv f)(γⱼ)`, so that the right-hand side (algebraic when the
-coefficients of `f`, the weights `δⱼ` and the points `γⱼ` are algebraic) is controlled by the
-analytic left-hand side. -/
+/-- *Hermite's integral along an exponential relation*: if $`\sum_j \delta_j \exp \gamma_j = 0`,
+then $`\sum_j \delta_j F_f(\gamma_j) = -\sum_j \delta_j (\operatorname{sumIDeriv}(f))(\gamma_j)`, so
+that the right-hand side (algebraic when the coefficients of {lean}`f`, the weights $`\delta_j` and
+the points $`\gamma_j` are algebraic) is controlled by the analytic left-hand side. -/
 theorem sum_mul_hermiteIntegral_of_sum_mul_exp_eq_zero {ι : Type*} (s : Finset ι)
     (δ γ : ι → ℂ) (h : ∑ j ∈ s, δ j * cexp (γ j) = 0) (f : ℂ[X]) :
     ∑ j ∈ s, δ j * hermiteIntegral f (γ j) = -∑ j ∈ s, δ j * (sumIDeriv f).eval (γ j) := by

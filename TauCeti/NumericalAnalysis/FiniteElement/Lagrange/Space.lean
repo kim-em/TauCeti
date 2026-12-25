@@ -8,29 +8,32 @@ module
 public import TauCeti.NumericalAnalysis.FiniteElement.Lagrange.Element
 public import TauCeti.NumericalAnalysis.FiniteElement.Mesh
 import TauCeti.Analysis.Convex.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global Lagrange finite element spaces
 
 The Lagrange space on a conforming simplicial mesh consists of functions that vanish outside
-the mesh region and are polynomial of degree at most `k` on each closed cell. Continuity on
+the mesh region and are polynomial of degree at most $`k` on each closed cell. Continuity on
 the mesh region follows from continuity on the finitely many closed cells. Each cell polynomial
 is uniquely determined, even at degree zero, since the cells have nonempty topological interior.
 For the same reason a Lagrange function is determined by its values almost everywhere on the open
-mesh domain (`TauCeti.SimplicialMesh.eq_of_ae_eq_of_mem_lagrangeSpace`).
+mesh domain ({forward}`TauCeti.SimplicialMesh.eq_of_ae_eq_of_mem_lagrangeSpace`).
 
 For positive degree the global degrees of freedom are evaluations at the union of all local
 Lagrange nodes. The local interpolants of common nodal data agree on cell intersections by
 face unisolvence and conformity. Consequently the global Lagrange element, the Ciarlet element
 with the Lagrange space as shape functions and evaluations at the global nodes as degrees of
 freedom, is unisolvent. Its nodal equivalence, nodal basis and interpolation operator are those
-of `TauCeti.CiarletElement`, and the dimension of the space is the number of global nodes.
+of {name}`TauCeti.CiarletElement`, and the dimension of the space is the number of global nodes.
 
 ## References
 
-* A. Ern and J.-L. Guermond, *Finite Elements I: Approximation and Interpolation*, Springer,
+* A. Ern and J.-L. Guermond, _Finite Elements I: Approximation and Interpolation_, Springer,
   2021, Proposition 19.4 (global unisolvence).
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer, 2008, Section 3.3.
 -/
 
@@ -46,7 +49,7 @@ variable {d : ℕ} (M : SimplicialMesh d) (k : ℕ)
 
 namespace SimplicialMesh
 
-/-- The continuous piecewise polynomial space of degree at most `k` on the mesh, represented
+/-- The continuous piecewise polynomial space of degree at most {lean}`k` on the mesh, represented
 by functions defined to be zero outside the mesh region. Continuity on the region is a consequence
 of the closed-cell polynomial restrictions. -/
 def lagrangeSpace : Submodule ℝ (EuclideanSpace ℝ (Fin d) → ℝ) where
@@ -68,7 +71,7 @@ def lagrangeSpace : Submodule ℝ (EuclideanSpace ℝ (Fin d) → ℝ) where
       exact ⟨a • q, Submodule.smul_mem _ _ hq, fun x hx ↦ by simp [Pi.smul_apply, hfq hx]⟩
 
 variable {k} in
-/-- Membership means vanishing outside the mesh region and agreement with a degree-at-most-`k`
+/-- Membership means vanishing outside the mesh region and agreement with a degree-at-most-{lean}`k`
 polynomial function on every closed cell. -/
 theorem mem_lagrangeSpace_iff {f : EuclideanSpace ℝ (Fin d) → ℝ} :
     f ∈ M.lagrangeSpace k ↔ EqOn f 0 M.domainᶜ ∧
@@ -92,7 +95,7 @@ theorem continuousOn_of_mem_lagrangeSpace {f : EuclideanSpace ℝ (Fin d) → �
   exact (contDiff_of_mem_polynomialsDegLE (n := 0) hq).continuous.continuousOn.congr heq
 
 /-- Every cell of a Lagrange function has a unique polynomial extension of degree at most
-`k` to the ambient space. -/
+{lean}`k` to the ambient space. -/
 theorem existsUnique_cellPolynomial (f : M.lagrangeSpace k) (i : Fin M.numCells) :
     ∃! q : polynomialsDegLE (Fin d) k, EqOn (f : EuclideanSpace ℝ (Fin d) → ℝ)
       (q : EuclideanSpace ℝ (Fin d) → ℝ) (M.cell i).closedInterior := by
@@ -293,8 +296,8 @@ theorem exists_mem_lagrangeSpace_of_compatible
       _ _ _ fun ⟨y, hy⟩ ↦ hx (hy ▸ y.property), fun i ↦ ⟨q i, (q i).property, heq i⟩⟩
   exact ⟨⟨f, hf⟩, heq⟩
 
-/-- The global Lagrange element of degree `k` on the mesh: the Lagrange space as shape functions
-and evaluations at the global nodes as degrees of freedom, defined on every function. -/
+/-- The global Lagrange element of degree {lean}`k` on the mesh: the Lagrange space as shape
+functions and evaluations at the global nodes as degrees of freedom, defined on every function. -/
 def lagrangeGlobalElement :
     CiarletElement ℝ (EuclideanSpace ℝ (Fin d) → ℝ) (M.globalNodes k) where
   P := M.lagrangeSpace k
@@ -389,7 +392,7 @@ theorem exists_mem_lagrangeSpace_eqOn_nodes (hk : 0 < k) (f : EuclideanSpace ℝ
   simpa only [CiarletElement.evalDof_apply, M.lagrangeGlobalElement_dof_apply, w,
     Submodule.coe_inclusion] using h
 
-/-- **Global unisolvence:** for positive degree, evaluation at the global nodes is bijective, so
+/-- *Global unisolvence:* for positive degree, evaluation at the global nodes is bijective, so
 the global Lagrange element is unisolvent. -/
 theorem isUnisolvent_lagrangeGlobalElement (hk : 0 < k) :
     (M.lagrangeGlobalElement k).IsUnisolvent :=

@@ -7,39 +7,51 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import TauCeti.Analysis.Fourier.ZMod.CirculantNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stencils, their symbols and their matrices on periodic grids
 
-A constant-coefficient finite difference operator on the line is given by a *stencil*, a finitely
-supported `a : ℤ →₀ ℂ`: it sends a grid function `u` to `j ↦ ∑ₘ aₘ u (j + m)`. This file sets up
-the two objects of von Neumann's stability analysis of such operators.
+A constant-coefficient finite difference operator on the line is given by a _stencil_, a finitely
+supported {forward_lean (ns := TauCeti)}`(a : ℤ →₀ ℂ)`: it sends a grid function $`u` to
+$`j \mapsto \sum_m a_m u(j + m)`. This file sets up the two objects of von Neumann's stability
+analysis of such operators.
 
-* The *symbol* `TauCeti.stencilSymbol a θ = ∑ₘ aₘ e^(imθ)`, a `2π`-periodic trigonometric
-  polynomial: the factor by which the operator multiplies the Fourier mode `j ↦ e^(ijθ)`.
-* The *stencil matrix* `TauCeti.stencilMatrix a N`, the matrix of the operator on the periodic
-  grid `ZMod N`. It is the circulant matrix whose first column has entry `∑ {aₘ : -m ≡ r}` at `r`.
+* The _symbol_ {forward_lean}`TauCeti.stencilSymbol a θ` $`= \sum_m a_m e^{im\theta}`, a
+  $`2\pi`-periodic trigonometric polynomial: the factor by which the operator multiplies the
+  Fourier mode $`j \mapsto e^{ij\theta}`.
+* The _stencil matrix_ {forward_lean}`TauCeti.stencilMatrix a N`, the matrix of the operator on the
+  periodic grid {forward_lean}`ZMod N`. It is the circulant matrix whose first column has entry
+  $`\sum \{a_m : -m \equiv r\}` at $`r`.
 
-The discrete Fourier transform of that first column at `k : ZMod N` is the symbol at the grid
-frequency `θₖ = 2π k.val / N`, so the character `j ↦ e^(2πijk/N)` is an eigenvector of the
-stencil matrix with eigenvalue `ρ_a(θₖ)`. For a two-level scheme `B uⁿ⁺¹ = A uⁿ` with stencils `b`
-and `a` and a symbol `ρ_b` without zeros at the grid frequencies, the `ℓ²` operator norm of the
-`n`-th power of its step matrix `B⁻¹ A` is therefore the `n`-th power of the largest modulus of the
-amplification factor `ρ_a / ρ_b` at the grid frequencies.
+The discrete Fourier transform of that first column at {forward_lean (ns := TauCeti)}`(k : ZMod N)`
+is the symbol at the grid frequency $`\theta_k = 2\pi \operatorname{val}(k) / N`, so the character
+$`j \mapsto e^{2\pi i j k/N}` is an eigenvector of the stencil matrix with eigenvalue
+$`\rho_a(\theta_k)`. For a two-level scheme $`B u^{n+1} = A u^n` with stencils $`b` and $`a` and a
+symbol $`\rho_b` without zeros at the grid frequencies, the $`\mathcal{l}^2` operator norm of the
+$`n`-th power of its step matrix $`B^{-1} A` is therefore the $`n`-th power of the largest modulus
+of the amplification factor $`\rho_a / \rho_b` at the grid frequencies.
 
 ## Main definitions
 
-* `TauCeti.stencilSymbol a θ`: the symbol `∑ₘ aₘ e^(imθ)` of the stencil `a`.
-* `TauCeti.stencilMatrix a N`: the matrix of the stencil `a` on `ZMod N`.
+* {forward_lean}`TauCeti.stencilSymbol a θ`: the symbol $`\sum_m a_m e^{im\theta}` of the stencil
+  $`a`.
+* {forward_lean}`TauCeti.stencilMatrix a N`: the matrix of the stencil $`a` on
+  {forward_lean}`ZMod N`.
 
 ## Main results
 
-* `TauCeti.stencilMatrix_mulVec_apply`: the stencil matrix sends `u` to `j ↦ ∑ₘ aₘ u (j + m)`.
-* `TauCeti.stencilMatrix_mulVec_stdAddChar_mul`: the characters are eigenvectors of the stencil
-  matrix, with the symbol at the grid frequencies as eigenvalues.
-* `TauCeti.norm_toEuclideanCLM_inv_stencilMatrix_mul_stencilMatrix_pow`: the `ℓ²` operator norm
-  of `(B⁻¹ A) ^ n` on `ZMod N` is the `n`-th power of the largest modulus of `ρ_a(θₖ) / ρ_b(θₖ)`.
-* `TauCeti.norm_toEuclideanCLM_stencilMatrix_pow`: the same for an explicit scheme, `B = 1`.
+* {forward}`TauCeti.stencilMatrix_mulVec_apply`: the stencil matrix sends $`u` to
+  $`j \mapsto \sum_m a_m u(j + m)`.
+* {forward}`TauCeti.stencilMatrix_mulVec_stdAddChar_mul`: the characters are eigenvectors of the
+  stencil matrix, with the symbol at the grid frequencies as eigenvalues.
+* {forward}`TauCeti.norm_toEuclideanCLM_inv_stencilMatrix_mul_stencilMatrix_pow`: the
+  $`\mathcal{l}^2` operator norm of $`(B^{-1} A)^n` on {forward_lean}`ZMod N` is the $`n`-th power
+  of the largest modulus of $`\rho_a(\theta_k) / \rho_b(\theta_k)`.
+* {forward}`TauCeti.norm_toEuclideanCLM_stencilMatrix_pow`: the same for an explicit scheme,
+  $`B = 1`.
 
 ## References
 
@@ -55,11 +67,12 @@ namespace TauCeti
 
 /-! ### The symbol of a stencil -/
 
-/-- The symbol of the stencil `a`: the trigonometric polynomial `θ ↦ ∑ₘ aₘ e^(imθ)`. -/
+/-- The symbol of the stencil {lean}`a`: the trigonometric polynomial
+$`\theta \mapsto \sum_m a_m e^{im\theta}`. -/
 noncomputable def stencilSymbol (a : ℤ →₀ ℂ) (θ : ℝ) : ℂ :=
   a.sum fun m c => c * Complex.exp (m * θ * Complex.I)
 
-/-- The symbol at `θ` is the linear combination of the Fourier modes `e^(imθ)` with the
+/-- The symbol at {lean}`θ` is the linear combination of the Fourier modes $`e^{im\theta}` with the
 coefficients of the stencil. -/
 theorem stencilSymbol_eq_linearCombination (a : ℤ →₀ ℂ) (θ : ℝ) :
     stencilSymbol a θ =
@@ -100,7 +113,7 @@ theorem continuous_stencilSymbol (a : ℤ →₀ ℂ) : Continuous (stencilSymbo
   unfold stencilSymbol Finsupp.sum
   fun_prop
 
-/-- The symbol of a stencil has period `2π`. -/
+/-- The symbol of a stencil has period $`2\pi`. -/
 theorem stencilSymbol_periodic (a : ℤ →₀ ℂ) : Function.Periodic (stencilSymbol a) (2 * π) := by
   intro θ
   unfold stencilSymbol Finsupp.sum
@@ -114,9 +127,9 @@ theorem stencilSymbol_periodic (a : ℤ →₀ ℂ) : Function.Periodic (stencil
 
 /-! ### The matrix of a stencil on a periodic grid -/
 
-/-- The matrix of the stencil `a` on the periodic grid `ZMod N`, which sends `u` to
-`j ↦ ∑ₘ aₘ u (j + m)` (`TauCeti.stencilMatrix_mulVec_apply`): the circulant matrix whose first
-column has entry `∑ {aₘ : -m ≡ r}` at `r`. -/
+/-- The matrix of the stencil {lean}`a` on the periodic grid {lean}`ZMod N`, which sends $`u` to
+$`j \mapsto \sum_m a_m u(j + m)` ({forward}`TauCeti.stencilMatrix_mulVec_apply`): the circulant
+matrix whose first column has entry $`\sum \{a_m : -m \equiv r\}` at $`r`. -/
 noncomputable def stencilMatrix (a : ℤ →₀ ℂ) (N : ℕ) : Matrix (ZMod N) (ZMod N) ℂ :=
   circulant ⇑(a.mapDomain fun m : ℤ => ((-m : ℤ) : ZMod N))
 
@@ -135,7 +148,7 @@ theorem stencilMatrix_single (m : ℤ) (c : ℂ) :
   classical
   rw [stencilMatrix_eq_circulant, Finsupp.mapDomain_single, Finsupp.coe_single]
 
-/-- The stencil `δ₀` acts as the identity. -/
+/-- The stencil $`\delta_0` acts as the identity. -/
 @[simp]
 theorem stencilMatrix_single_zero_one : stencilMatrix (Finsupp.single 0 1) N = 1 := by
   classical
@@ -162,7 +175,8 @@ theorem stencilMatrix_smul (c : ℂ) (a : ℤ →₀ ℂ) :
 
 variable [NeZero N]
 
-/-- The stencil matrix of `a` sends a grid function `u` on `ZMod N` to `j ↦ ∑ₘ aₘ u (j + m)`. -/
+/-- The stencil matrix of {lean}`a` sends a grid function {lean}`u` on {lean}`ZMod N` to
+$`j \mapsto \sum_m a_m u(j + m)`. -/
 theorem stencilMatrix_mulVec_apply (a : ℤ →₀ ℂ) (u : ZMod N → ℂ) (j : ZMod N) :
     (stencilMatrix a N *ᵥ u) j = a.sum fun m c => c * u (j + m) := by
   classical
@@ -179,8 +193,10 @@ theorem stencilMatrix_mulVec_apply (a : ℤ →₀ ℂ) (u : ZMod N → ℂ) (j 
     simp only [mulVec, dotProduct, circulant_apply, Pi.single_apply, h, ite_mul, zero_mul,
       Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
-/-- The discrete Fourier transform of the first column of the stencil matrix of `a` is the symbol
-of `a` at the grid frequencies: its value at `k : ZMod N` is `ρ_a(2π k.val / N)`. -/
+/-- The discrete Fourier transform of the first column of the stencil matrix of {lean}`a` is the
+symbol of {lean}`a` at the grid frequencies: its value at {lean}`k : ZMod N` is
+$`\rho_a(2\pi \operatorname{val}(k) / N)`.
+-/
 theorem dft_mapDomain_neg_intCast (a : ℤ →₀ ℂ) (k : ZMod N) :
     ZMod.dft ⇑(a.mapDomain fun m : ℤ => ((-m : ℤ) : ZMod N)) k =
       stencilSymbol a (2 * π * k.val / N) := by
@@ -200,17 +216,20 @@ theorem dft_mapDomain_neg_intCast (a : ℤ →₀ ℂ) (k : ZMod N) :
     push_cast
     field_simp
 
-/-- The character `j ↦ e^(2πijk/N)` on `ZMod N` is an eigenvector of the stencil matrix of `a`,
-with eigenvalue the symbol of `a` at the grid frequency `2π k.val / N`. -/
+/-- The character $`j \mapsto e^{2\pi i j k/N}` on {lean}`ZMod N` is an eigenvector of the stencil
+matrix of {lean}`a`, with eigenvalue the symbol of {lean}`a` at the grid frequency
+$`2\pi \operatorname{val}(k) / N`. -/
 theorem stencilMatrix_mulVec_stdAddChar_mul (a : ℤ →₀ ℂ) (k : ZMod N) :
     stencilMatrix a N *ᵥ (fun j => (ZMod.stdAddChar (j * k) : ℂ)) =
       stencilSymbol a (2 * π * k.val / N) • fun j => (ZMod.stdAddChar (j * k) : ℂ) := by
   rw [stencilMatrix_eq_circulant, circulant_mulVec_stdAddChar_mul, dft_mapDomain_neg_intCast]
 
-/-- **The `ℓ²` norm of the powers of a two-level scheme on a periodic grid.** If the symbol of
-`b` does not vanish at the grid frequencies `θₖ = 2π k.val / N`, the `ℓ²` operator norm of the
-`n`-th power of the step matrix `B⁻¹ A` of the scheme `B uⁿ⁺¹ = A uⁿ` on `ZMod N` is the `n`-th
-power of the largest modulus of the amplification factor `ρ_a(θₖ) / ρ_b(θₖ)`. -/
+/-- *The $`\mathcal{l}^2` norm of the powers of a two-level scheme on a periodic grid.* If the
+symbol of {lean}`b` does not vanish at the grid frequencies
+$`\theta_k = 2\pi \operatorname{val}(k) / N`, the $`\mathcal{l}^2` operator norm of the {lean}`n`-th
+power of the step matrix $`B^{-1} A` of the scheme $`B u^{n+1} = A u^n` on {lean}`ZMod N` is the
+{lean}`n`-th power of the largest modulus of the amplification factor
+$`\rho_a(\theta_k) / \rho_b(\theta_k)`. -/
 theorem norm_toEuclideanCLM_inv_stencilMatrix_mul_stencilMatrix_pow (a b : ℤ →₀ ℂ)
     (hb : ∀ k : ZMod N, stencilSymbol b (2 * π * k.val / N) ≠ 0) (n : ℕ) :
     ‖toEuclideanCLM (n := ZMod N) (𝕜 := ℂ) (((stencilMatrix b N)⁻¹ * stencilMatrix a N) ^ n)‖ =
@@ -219,9 +238,9 @@ theorem norm_toEuclideanCLM_inv_stencilMatrix_mul_stencilMatrix_pow (a b : ℤ �
   simp_rw [stencilMatrix_eq_circulant, ← dft_mapDomain_neg_intCast] at hb ⊢
   exact norm_toEuclideanCLM_inv_circulant_mul_circulant_pow _ _ hb n
 
-/-- The `ℓ²` operator norm of the `n`-th power of the stencil matrix of `a` on `ZMod N` is the
-`n`-th power of the largest modulus of the symbol of `a` at the grid frequencies
-`2π k.val / N`. -/
+/-- The $`\mathcal{l}^2` operator norm of the {lean}`n`-th power of the stencil matrix of {lean}`a`
+on {lean}`ZMod N` is the {lean}`n`-th power of the largest modulus of the symbol of {lean}`a` at the
+grid frequencies $`2\pi \operatorname{val}(k) / N`. -/
 theorem norm_toEuclideanCLM_stencilMatrix_pow (a : ℤ →₀ ℂ) (n : ℕ) :
     ‖toEuclideanCLM (n := ZMod N) (𝕜 := ℂ) (stencilMatrix a N ^ n)‖ =
       ‖fun k : ZMod N => stencilSymbol a (2 * π * k.val / N)‖ ^ n := by

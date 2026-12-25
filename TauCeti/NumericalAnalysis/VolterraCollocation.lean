@@ -15,57 +15,65 @@ import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Partition
 import TauCeti.Order.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Piecewise polynomial collocation for Volterra equations
 
-Let `0 = t₀ < t₁ < ⋯ < t_N = T` be a mesh of `[0, T]` and `c₁, …, cₘ` distinct collocation
-parameters in `[0, 1]`. The collocation solution of the Volterra equation
-`y(t) = g(t) + ∫₀ᵗ W(t, s) y(s) ds` is, on each cell `(tᵢ, tᵢ₊₁]`, a polynomial `pᵢ` of degree
-less than `m` such that the equation holds at the `m` collocation points `tᵢ + c_j (tᵢ₊₁ - tᵢ)`
-of the cell, earlier cells entering through their full integrals. The collocation solution need
-not be continuous at the mesh points.
+Let $`0 = t_0 < t_1 < \cdots < t_N = T` be a mesh of $`[0, T]` and $`c_1, \ldots, c_m` distinct
+collocation parameters in $`[0, 1]`. The collocation solution of the Volterra equation
+$`y(t) = g(t) + \int_0^t W(t, s) y(s) \, ds` is, on each cell $`(t_i, t_{i+1}]`, a polynomial $`p_i`
+of degree less than $`m` such that the equation holds at the $`m` collocation points
+$`t_i + c_j (t_{i+1} - t_i)` of the cell, earlier cells entering through their full integrals. The
+collocation solution need not be continuous at the mesh points.
 
-For `m > 0` and the kernel `W(t, s) = (t - s)^(-α) K(t, s)` with `α < 1` and `K` continuous on
-the triangle `0 ≤ s ≤ t ≤ T`, the collocation equations have exactly one solution, for every `g`,
-on every mesh fine enough. On each cell the equations are an `m × m` linear system
-`I − h^(1 − α) Bᵢ`, with `Bᵢ` bounded uniformly in the mesh: in the Lagrange coordinates of the
-cell, a polynomial of degree less than `m` is bounded on the cell by the Lebesgue constant of `c`
-on `[0, 1]` times the sum of its absolute values at the collocation points
-(`TauCeti.abs_eval_le_lebesgueConstant_mul_sum_abs_eval`). So the homogeneous equations have
-only the trivial solution, cell by cell, and the whole square linear system is invertible.
+For $`m > 0` and the kernel $`W(t, s) = (t - s)^{-\alpha} K(t, s)` with $`\alpha < 1` and $`K`
+continuous on the triangle $`0 \le s \le t \le T`, the collocation equations have exactly one
+solution, for every $`g`, on every mesh fine enough. On each cell the equations are an $`m \times m`
+linear system $`I - h^{1 - \alpha} B_i`, with $`B_i` bounded uniformly in the mesh: in the Lagrange
+coordinates of the cell, a polynomial of degree less than $`m` is bounded on the cell by the
+Lebesgue constant of $`c` on $`[0, 1]` times the sum of its absolute values at the collocation
+points ({name}`TauCeti.abs_eval_le_lebesgueConstant_mul_sum_abs_eval`). So the homogeneous equations
+have only the trivial solution, cell by cell, and the whole square linear system is invertible.
 
-For `W = K` of class `Cᵐ` on the triangle and `g` of class `Cᵐ` on `[0, T]`, we compare each
-polynomial with the continuous solution `y`. The maximum error on each closed cell is bounded
-by the interpolation remainder plus a multiple of the maximum nodal error. That error
-depends on all cells up to and including the current one. For small enough mesh width, the
-current-cell term can be absorbed on the left, and the discrete Grönwall inequality
-`TauCeti.le_mul_exp_of_le_add_mul_sum` bounds the remaining propagation independently of the mesh.
+For $`W = K` of class $`C^m` on the triangle and $`g` of class $`C^m` on $`[0, T]`, we compare each
+polynomial with the continuous solution $`y`. The maximum error on each closed cell is bounded by
+the interpolation remainder plus a multiple of the maximum nodal error. That error depends on all
+cells up to and including the current one. For small enough mesh width, the current-cell term can be
+absorbed on the left, and the discrete Grönwall inequality
+{name}`TauCeti.le_mul_exp_of_le_add_mul_sum` bounds the remaining propagation independently of the
+mesh.
 
 ## Main definitions
 
-* `TauCeti.IsVolterraMesh T h t`: `t` is a mesh of `[0, T]` with widths at most `h`.
-* `TauCeti.IsVolterraCollocation t c W g p`: the polynomials `p` solve the collocation equations.
+* {forward_lean}`TauCeti.IsVolterraMesh T h t`: $`t` is a mesh of $`[0, T]` with widths at most
+  $`h`.
+* {forward_lean}`TauCeti.IsVolterraCollocation t c W g p`: the polynomials $`p` solve the
+  collocation equations.
 
 ## Main results
 
-* `TauCeti.IsVolterraMesh.nonneg`, `TauCeti.IsVolterraMesh.le`, `TauCeti.IsVolterraMesh.sub_pos`,
-  `TauCeti.IsVolterraMesh.mono`: the nodes lie in `[0, T]`, the cells have positive width, and
-  the width bound can be enlarged.
-* `TauCeti.existsUnique_volterraCollocation`: unique solvability of the collocation equations on
-  fine meshes.
-* `TauCeti.IsVolterraMesh.le_of_volterra_error_recurrence`: a discrete Grönwall bound for an
-  implicit recurrence with sufficiently small weighted widths through the cell of interest.
-* `TauCeti.IsVolterraCollocation.sub_eval_eq` and `TauCeti.IsVolterraCollocation.abs_sub_eval_le`:
-  the error at a collocation point as integrals of the kernel row at that point times the
-  cell errors, and a bound for it.
-* `TauCeti.IsVolterraCollocation.abs_sub_eval_le_of_continuousOn`: the nodal bound on a mesh
-  for a continuous kernel and a continuous solution.
-* `TauCeti.exists_volterraCollocation_error_le`: global order `m` for `Cᵐ` data.
+* {forward}`TauCeti.IsVolterraMesh.nonneg`, {forward}`TauCeti.IsVolterraMesh.le`,
+  {forward}`TauCeti.IsVolterraMesh.sub_pos`, {forward}`TauCeti.IsVolterraMesh.mono`: the nodes lie
+  in $`[0, T]`, the cells have positive width, and the width bound can be enlarged.
+* {forward}`TauCeti.existsUnique_volterraCollocation`: unique solvability of the collocation
+  equations on fine meshes.
+* {forward}`TauCeti.IsVolterraMesh.le_of_volterra_error_recurrence`: a discrete Grönwall bound for
+  an implicit recurrence with sufficiently small weighted widths through the cell of interest.
+* {forward}`TauCeti.IsVolterraCollocation.sub_eval_eq` and
+  {forward}`TauCeti.IsVolterraCollocation.abs_sub_eval_le`: the error at a collocation point as
+  integrals of the kernel row at that point times the cell errors, and a bound for it.
+* {forward}`TauCeti.IsVolterraCollocation.abs_sub_eval_le_of_continuousOn`: the nodal bound on a
+  mesh for a continuous kernel and a continuous solution.
+* {forward}`TauCeti.exists_volterraCollocation_error_le`: global order $`m` for $`C^m` data.
 
-The definitions follow `IsVolterraCollocation` in `NASC/IntegralEquations/Volterra.lean` of
-B. Braams, `lean-NASC` (<https://github.com/bjbraams/lean-NASC>), where the solvability theorem
-is stated. The solvability proof was written with AI assistance (Claude).
+The definitions follow {forward (full := TauCeti.IsVolterraCollocation)}`IsVolterraCollocation` in
+the file NASC/IntegralEquations/Volterra.lean of B. Braams,
+[bjbraams/lean-NASC](https://github.com/bjbraams/lean-NASC)
+({url}`https://github.com/bjbraams/lean-NASC`), where the solvability theorem is stated. The
+solvability proof was written with AI assistance (Claude).
 
 ## References
 
@@ -82,11 +90,11 @@ open Polynomial Finset Set MeasureTheory
 
 namespace TauCeti
 
-/-- A mesh `0 = t₀ < t₁ < ⋯ < t_N = T` of `[0, T]` with all widths at most `h`. -/
+/-- A mesh $`0 = t_0 < t_1 < \cdots < t_N = T` of $`[0, T]` with all widths at most {lean}`h`. -/
 def IsVolterraMesh (T h : ℝ) {N : ℕ} (t : Fin (N + 1) → ℝ) : Prop :=
   StrictMono t ∧ t 0 = 0 ∧ t (Fin.last N) = T ∧ ∀ i : Fin N, t i.succ - t i.castSucc ≤ h
 
-/-- The defining property of `TauCeti.IsVolterraMesh`. -/
+/-- The defining property of {name}`TauCeti.IsVolterraMesh`. -/
 theorem isVolterraMesh_iff {T h : ℝ} {N : ℕ} {t : Fin (N + 1) → ℝ} :
     IsVolterraMesh T h t ↔
       StrictMono t ∧ t 0 = 0 ∧ t (Fin.last N) = T ∧ ∀ i : Fin N, t i.succ - t i.castSucc ≤ h :=
@@ -100,23 +108,23 @@ variable {T h : ℝ} {N : ℕ} {t : Fin (N + 1) → ℝ}
 theorem strictMono (ht : IsVolterraMesh T h t) : StrictMono t :=
   (isVolterraMesh_iff.1 ht).1
 
-/-- The cells of a mesh have widths at most `h`. -/
+/-- The cells of a mesh have widths at most {lean}`h`. -/
 theorem sub_le (ht : IsVolterraMesh T h t) (i : Fin N) : t i.succ - t i.castSucc ≤ h :=
   (isVolterraMesh_iff.1 ht).2.2.2 i
 
-/-- The first node of a mesh of `[0, T]` is `0`. -/
+/-- The first node of a mesh of $`[0, T]` is $`0`. -/
 theorem apply_zero (ht : IsVolterraMesh T h t) : t 0 = 0 :=
   (isVolterraMesh_iff.1 ht).2.1
 
-/-- The last node of a mesh of `[0, T]` is `T`. -/
+/-- The last node of a mesh of $`[0, T]` is {lean}`T`. -/
 theorem apply_last (ht : IsVolterraMesh T h t) : t (Fin.last N) = T :=
   (isVolterraMesh_iff.1 ht).2.2.1
 
-/-- The nodes of a mesh of `[0, T]` are nonnegative. -/
+/-- The nodes of a mesh of $`[0, T]` are nonnegative. -/
 theorem nonneg (ht : IsVolterraMesh T h t) (k : Fin (N + 1)) : 0 ≤ t k :=
   ht.apply_zero ▸ ht.strictMono.monotone (Fin.zero_le k)
 
-/-- The nodes of a mesh of `[0, T]` are at most `T`. -/
+/-- The nodes of a mesh of $`[0, T]` are at most {lean}`T`. -/
 theorem le (ht : IsVolterraMesh T h t) (k : Fin (N + 1)) : t k ≤ T :=
   ht.apply_last ▸ ht.strictMono.monotone (Fin.le_last k)
 
@@ -124,17 +132,17 @@ theorem le (ht : IsVolterraMesh T h t) (k : Fin (N + 1)) : t k ≤ T :=
 theorem sub_pos (ht : IsVolterraMesh T h t) (i : Fin N) : 0 < t i.succ - t i.castSucc :=
   _root_.sub_pos.2 (ht.strictMono (Fin.castSucc_lt_succ (i := i)))
 
-/-- A mesh with widths at most `h` has widths at most every `h' ≥ h`. -/
+/-- A mesh with widths at most {lean}`h` has widths at most every $`h' \ge h`. -/
 theorem mono {h' : ℝ} (ht : IsVolterraMesh T h t) (hh : h ≤ h') : IsVolterraMesh T h' t :=
   isVolterraMesh_iff.2
     ⟨ht.strictMono, ht.apply_zero, ht.apply_last, fun i ↦ (ht.sub_le i).trans hh⟩
 
 end IsVolterraMesh
 
-/-- **The collocation equations** for `y = g + ∫₀ᵗ W(t, s) y(s) ds`: on each cell
-`(tᵢ, tᵢ₊₁]` the solution is the polynomial `p i` of degree less than `m`, and the equation holds
-at the points `tᵢ + c_j (tᵢ₊₁ - tᵢ)`; earlier cells enter by their full integrals and the current
-cell by its integral up to the collocation point. -/
+/-- *The collocation equations* for $`y = g + \int_0^t W(t, s) y(s) \, ds`: on each cell
+$`(t_i, t_{i+1}]` the solution is the polynomial $`p_i` of degree less than {lean}`m`, and the
+equation holds at the points $`t_i + c_j (t_{i+1} - t_i)`; earlier cells enter by their full
+integrals and the current cell by its integral up to the collocation point. -/
 def IsVolterraCollocation {N m : ℕ} (t : Fin (N + 1) → ℝ) (c : Fin m → ℝ) (W : ℝ → ℝ → ℝ)
     (g : ℝ → ℝ) (p : Fin N → ℝ[X]) : Prop :=
   (∀ i, (p i).natDegree < m) ∧ ∀ (i : Fin N) (j : Fin m),
@@ -145,7 +153,7 @@ def IsVolterraCollocation {N m : ℕ} (t : Fin (N + 1) → ℝ) (c : Fin m → �
       ∫ s in t i.castSucc..(t i.castSucc + c j * (t i.succ - t i.castSucc)),
         W (t i.castSucc + c j * (t i.succ - t i.castSucc)) s * (p i).eval s
 
-/-- The defining property of `TauCeti.IsVolterraCollocation`. -/
+/-- The defining property of {name}`TauCeti.IsVolterraCollocation`. -/
 theorem isVolterraCollocation_iff {N m : ℕ} {t : Fin (N + 1) → ℝ} {c : Fin m → ℝ}
     {W : ℝ → ℝ → ℝ} {g : ℝ → ℝ} {p : Fin N → ℝ[X]} :
     IsVolterraCollocation t c W g p ↔ (∀ i, (p i).natDegree < m) ∧ ∀ (i : Fin N) (j : Fin m),
@@ -157,10 +165,10 @@ theorem isVolterraCollocation_iff {N m : ℕ} {t : Fin (N + 1) → ℝ} {c : Fin
           W (t i.castSucc + c j * (t i.succ - t i.castSucc)) s * (p i).eval s :=
   Iff.rfl
 
-/-- **One cell**: if `q` of degree less than `m` solves the homogeneous collocation equations of
-the kernel `(τ - s)^(-α) K(τ, s)` on the cell `[a, b]`, with `|K| ≤ C` there and
-`m C Λ (b - a)^(1 - α) / (1 - α) < 1` with `Λ` the Lebesgue constant of `c` on `[0, 1]`, then
-`q = 0`. -/
+/-- *One cell*: if {lean}`q` of degree less than {lean}`m` solves the homogeneous collocation
+equations of the kernel $`(\tau - s)^{-\alpha} K(\tau, s)` on the cell $`[a, b]`, with $`|K| \le C`
+there and $`m C \Lambda (b - a)^{1 - \alpha} / (1 - \alpha) < 1` with $`\Lambda` the Lebesgue
+constant of {lean}`c` on $`[0, 1]`, then $`q = 0`. -/
 private theorem eq_zero_of_eval_eq_integral {m : ℕ} {c : Fin m → ℝ}
     (hc : Function.Injective c) (hc01 : ∀ j, c j ∈ Icc (0 : ℝ) 1)
     {α C a b : ℝ} (hα1 : α < 1) (hC0 : 0 ≤ C) {K : ℝ → ℝ → ℝ} (hab : a < b)
@@ -209,12 +217,12 @@ private theorem eq_zero_of_eval_eq_integral {m : ℕ} {c : Fin m → ℝ}
   rw [hM, mul_zero] at this
   exact abs_nonpos_iff.1 this
 
-/-- The `j`-th collocation point `tᵢ + c_j (tᵢ₊₁ - tᵢ)` of the cell `i`. -/
+/-- The {lean}`j`-th collocation point $`t_i + c_j (t_{i+1} - t_i)` of the cell {lean}`i`. -/
 private def collocationPoint {N m : ℕ} (t : Fin (N + 1) → ℝ) (c : Fin m → ℝ) (i : Fin N)
     (j : Fin m) : ℝ :=
   t i.castSucc + c j * (t i.succ - t i.castSucc)
 
-/-- The left side minus the integral terms of the collocation equations, without `g`. -/
+/-- The left side minus the integral terms of the collocation equations, without $`g`. -/
 private def collocationResidual {N m : ℕ} (t : Fin (N + 1) → ℝ) (c : Fin m → ℝ)
     (W : ℝ → ℝ → ℝ) (p : Fin N → ℝ[X]) (i : Fin N) (j : Fin m) : ℝ :=
   (p i).eval (collocationPoint t c i j) -
@@ -222,7 +230,8 @@ private def collocationResidual {N m : ℕ} (t : Fin (N + 1) → ℝ) (c : Fin m
         W (collocationPoint t c i j) s * (p k).eval s) +
       ∫ s in t i.castSucc..collocationPoint t c i j, W (collocationPoint t c i j) s * (p i).eval s)
 
-/-- The collocation equations as `collocationResidual t c W p = g` at the collocation points. -/
+/-- The collocation equations as {lean}`collocationResidual t c W p` $`= g` at the collocation
+points. -/
 private theorem isVolterraCollocation_iff_collocationResidual {N m : ℕ}
     {t : Fin (N + 1) → ℝ} {c : Fin m → ℝ} {W : ℝ → ℝ → ℝ} {g : ℝ → ℝ} {p : Fin N → ℝ[X]} :
     IsVolterraCollocation t c W g p ↔ (∀ i, (p i).natDegree < m) ∧
@@ -230,7 +239,7 @@ private theorem isVolterraCollocation_iff_collocationResidual {N m : ℕ}
   simp only [isVolterraCollocation_iff, funext_iff, collocationResidual, collocationPoint,
     sub_eq_iff_eq_add, add_assoc]
 
-/-- `collocationResidual` is additive when the integrands are integrable. -/
+/-- {name}`collocationResidual` is additive when the integrands are integrable. -/
 private theorem collocationResidual_add {N m : ℕ} {t : Fin (N + 1) → ℝ} {c : Fin m → ℝ}
     {W : ℝ → ℝ → ℝ}
     (hfull : ∀ i j, ∀ k < i, ∀ q : ℝ[X], IntervalIntegrable
@@ -248,7 +257,7 @@ private theorem collocationResidual_add {N m : ℕ} {t : Fin (N + 1) → ℝ} {c
     intervalIntegral.integral_add (hcur i j _) (hcur i j _)]
   ring
 
-/-- `collocationResidual` is homogeneous. -/
+/-- {name}`collocationResidual` is homogeneous. -/
 private theorem collocationResidual_smul {N m : ℕ} {t : Fin (N + 1) → ℝ} {c : Fin m → ℝ}
     {W : ℝ → ℝ → ℝ} (a : ℝ) (p : Fin N → ℝ[X]) :
     collocationResidual t c W (a • p) = a • collocationResidual t c W p := by
@@ -264,8 +273,8 @@ private theorem collocationPoint_mem {N m : ℕ} {t : Fin (N + 1) → ℝ} (ht :
   have := sub_pos.2 (ht (Fin.castSucc_lt_succ (i := i)))
   constructor <;> simp only [collocationPoint] <;> nlinarith [(hc01 j).1, (hc01 j).2]
 
-/-- **Uniqueness, cell by cell**: on a mesh whose cells are small enough for
-`eq_zero_of_eval_eq_integral`, the homogeneous collocation equations have only the trivial
+/-- *Uniqueness, cell by cell*: on a mesh whose cells are small enough for
+{name}`eq_zero_of_eval_eq_integral`, the homogeneous collocation equations have only the trivial
 solution. -/
 private theorem eq_zero_of_collocationResidual_eq_zero {N m : ℕ} {t : Fin (N + 1) → ℝ}
     (ht : StrictMono t) {c : Fin m → ℝ} (hc : Function.Injective c)
@@ -289,9 +298,10 @@ private theorem eq_zero_of_collocationResidual_eq_zero {N m : ℕ} {t : Fin (N +
     rw [sum_eq_zero fun k hk ↦ by simp [ih k (mem_filter.1 hk).2]] at this
     linarith
 
-/-- **Unique solvability of the collocation equations**: for `K` continuous on the triangle and
-`α < 1` there is `hbar > 0` such that on every mesh of width below `hbar` the collocation
-equations of the kernel `(t - s)^(-α) K(t, s)` have exactly one solution, for every `g`. -/
+/-- *Unique solvability of the collocation equations*: for {lean}`K` continuous on the triangle and
+$`\alpha < 1` there is $`\mathit{hbar} > 0` such that on every mesh of width below $`\mathit{hbar}`
+the collocation equations of the kernel $`(t - s)^{-\alpha} K(t, s)` have exactly one solution, for
+every $`g`. -/
 theorem existsUnique_volterraCollocation {m : ℕ} (hm : 0 < m) {T α : ℝ} (hα1 : α < 1)
     {c : Fin m → ℝ} (hc : Function.Injective c) (hc01 : ∀ j, c j ∈ Icc (0 : ℝ) 1) {K : ℝ → ℝ → ℝ}
     (hK : ContinuousOn (Function.uncurry K) (volterraTriangle T)) :
@@ -353,10 +363,11 @@ theorem existsUnique_volterraCollocation {m : ℕ} (hm : 0 < m) {T α : ℝ} (h�
 variable {N m : ℕ} {T h : ℝ} {t : Fin (N + 1) → ℝ} {c : Fin m → ℝ}
   {K : ℝ → ℝ → ℝ} {g y : ℝ → ℝ} {p : Fin N → ℝ[X]}
 
-/-- Let the knots be nondecreasing starting at zero. At a collocation point `τ ≥ tᵢ` where
-`y` satisfies the integral equation, the error `y(τ) − pᵢ(τ)` is the sum of the integrals of
-`K(τ, s) (y(s) − pₖ(s))` over each earlier cell `k < i` and over `[tᵢ, τ]` for `k = i`.
-Only the kernel row at `τ` and its product with `y` need to be integrable on `[0, τ]`. -/
+/-- Let the knots be nondecreasing starting at zero. At a collocation point $`\tau \ge t_i` where
+{lean}`y` satisfies the integral equation, the error $`y(\tau) - p_i(\tau)` is the sum of the
+integrals of $`K(\tau, s) (y(s) - p_k(s))` over each earlier cell $`k < i` and over $`[t_i, \tau]`
+for $`k = i`. Only the kernel row at {lean}`τ` and its product with {lean}`y` need to be integrable
+on $`[0, \tau]`. -/
 theorem IsVolterraCollocation.sub_eval_eq (hp : IsVolterraCollocation t c K g p)
     (ht : Monotone t) (h0 : t 0 = 0) {i : Fin N} {j : Fin m} {τ : ℝ}
     (hτ : t i.castSucc + c j * (t i.succ - t i.castSucc) = τ) (ha : t i.castSucc ≤ τ)
@@ -387,11 +398,11 @@ theorem IsVolterraCollocation.sub_eval_eq (hp : IsVolterraCollocation t c K g p)
   rw [sum_sub_distrib] at hsum
   linear_combination hsum + hsub i τ (Set.uIcc_subset_uIcc_right (hmem ha))
 
-/-- Let the knots be nondecreasing starting at zero. Suppose `y` solves the equation
-at a collocation point `τ` in cell `i` and the kernel row and its product with `y` are
-integrable up to `τ`. If the row is bounded by `B` in absolute value there, the nodal error
-is at most `B` times the sum of the cell error bounds weighted by the full cell widths through
-cell `i`. On cell `i` the error bound need only hold up to `τ`. -/
+/-- Let the knots be nondecreasing starting at zero. Suppose {lean}`y` solves the equation at a
+collocation point {lean}`τ` in cell {lean}`i` and the kernel row and its product with {lean}`y` are
+integrable up to {lean}`τ`. If the row is bounded by {lean}`B` in absolute value there, the nodal
+error is at most {lean}`B` times the sum of the cell error bounds weighted by the full cell widths
+through cell {lean}`i`. On cell {lean}`i` the error bound need only hold up to {lean}`τ`. -/
 theorem IsVolterraCollocation.abs_sub_eval_le (hp : IsVolterraCollocation t c K g p)
     (ht : Monotone t) (h0 : t 0 = 0) {i : Fin N} {j : Fin m} {τ B : ℝ}
     (hτ : t i.castSucc + c j * (t i.succ - t i.castSucc) = τ)
@@ -429,10 +440,10 @@ theorem IsVolterraCollocation.abs_sub_eval_le (hp : IsVolterraCollocation t c K 
   obtain ⟨hk₁, hk₂⟩ := ht.succ_mem_Icc_of_lt hki hi.1
   exact hcell k hki.le hk₁ le_rfl hk₂
 
-/-- On a Volterra mesh with parameters in `[0, 1]`, let `y` be a continuous solution and
-let the continuous kernel be bounded in absolute value by `B` on the triangle. At every
-collocation point of cell `i`, the error is at most `B` times the sum of the cell error
-bounds through `i`, weighted by the cell widths. -/
+/-- On a Volterra mesh with parameters in $`[0, 1]`, let {lean}`y` be a continuous solution and
+let the continuous kernel be bounded in absolute value by {lean}`B` on the triangle. At every
+collocation point of cell {lean}`i`, the error is at most {lean}`B` times the sum of the cell error
+bounds through {lean}`i`, weighted by the cell widths. -/
 theorem IsVolterraCollocation.abs_sub_eval_le_of_continuousOn
     (hp : IsVolterraCollocation t c K g p) (ht : IsVolterraMesh T h t)
     (hc01 : ∀ j, c j ∈ Icc (0 : ℝ) 1)
@@ -455,10 +466,10 @@ theorem IsVolterraCollocation.abs_sub_eval_le_of_continuousOn
   simpa only [mul_one] using hK.intervalIntegrable_volterra_mul (y := fun _ ↦ 1)
     continuousOn_const hτ
 
-/-- Discrete Grönwall estimate on a Volterra mesh. Suppose `A ≥ 0` and for every `k ≤ i`
-the errors satisfy `0 ≤ e k ≤ D + A ∑_{j ≤ k} (t_{j+1} − t_j) e j`. The sum includes the
-current cell `k`. If each width through `i` times `A` is at most `1/2`, then
-`e i ≤ 2 D exp (2 A T)`. -/
+/-- Discrete Grönwall estimate on a Volterra mesh. Suppose $`A \ge 0` and for every $`k \le i`
+the errors satisfy $`0 \le e k \le D + A \sum_{j \le k} (t_{j+1} - t_j) e j`. The sum includes the
+current cell $`k`. If each width through {lean}`i` times {lean}`A` is at most $`1/2`, then
+{lean}`e i ≤ 2 * D * Real.exp (2 * A * T)`. -/
 theorem IsVolterraMesh.le_of_volterra_error_recurrence (ht : IsVolterraMesh T h t)
     {A D : ℝ} (hA : 0 ≤ A) {e : Fin N → ℝ} (i : Fin N)
     (hh : ∀ k ≤ i, A * (t k.succ - t k.castSucc) ≤ 1 / 2)
@@ -472,10 +483,10 @@ theorem IsVolterraMesh.le_of_volterra_error_recurrence (ht : IsVolterraMesh T h 
   simp only [prefixSum_of_le le_rfl, Fin.sum_univ_succ_sub_castSucc t, ht.apply_last,
     ht.apply_zero, sub_zero]
 
-/-- **Global order of Volterra collocation** (Brunner, Theorem 2.2.3).
-For `m` distinct parameters in `[0, 1]`, a `Cᵐ` kernel on the triangle and `Cᵐ` data on `[0, T]`,
-the error relative to a continuous solution is at most `C hᵐ` on every closed cell of every
-sufficiently fine mesh. Both traces at a shared endpoint satisfy the same bound. -/
+/-- *Global order of Volterra collocation* (Brunner, Theorem 2.2.3). For {lean}`m` distinct
+parameters in $`[0, 1]`, a $`C^m` kernel on the triangle and $`C^m` data on $`[0, T]`, the error
+relative to a continuous solution is at most $`C h^m` on every closed cell of every sufficiently
+fine mesh. Both traces at a shared endpoint satisfy the same bound. -/
 theorem exists_volterraCollocation_error_le
     (hc : Function.Injective c) (hc01 : ∀ j, c j ∈ Icc (0 : ℝ) 1)
     (hK : ContDiffOn ℝ m (Function.uncurry K) (volterraTriangle T))

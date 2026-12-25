@@ -13,56 +13,64 @@ import TauCeti.RingTheory.MvPolynomial.RestrictTotalDegree
 import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditionally positive definite kernels and interpolation with polynomial augmentation
 
-A finitely supported coefficient vector `c : ℝᵈ →₀ ℝ` *annihilates the polynomials of degree
-`< m`* (`TauCeti.AnnihilatesPolynomials m c`) when `∑ₓ c(x) p(x) = 0` for every polynomial `p` of
-total degree `< m`. A kernel `K` on `ℝᵈ` is *conditionally positive semidefinite*, respectively
-*definite*, of order `m` (`TauCeti.IsCondPosSemidef`, `TauCeti.IsCondPosDef`) when the form
-`∑ₓ ∑_y c(x) K(x, y) c(y)` is nonnegative, respectively positive for `c ≠ 0`, on every such `c`.
-For a symmetric kernel, order `0` is positive semidefiniteness, respectively definiteness
-(`TauCeti.isCondPosSemidef_zero_iff`, `TauCeti.isCondPosDef_zero_iff`), and order `m` implies
-order `m + 1`, since there are fewer admissible coefficient vectors.
+A finitely supported coefficient vector $`c \colon \mathbb{R}^d \to \mathbb{R}` *annihilates the
+polynomials of degree $`< m`* ({forward_lean}`TauCeti.AnnihilatesPolynomials m c`) when
+$`\sum_x c(x) p(x) = 0` for every polynomial $`p` of total degree $`< m`. A kernel $`K` on
+$`\mathbb{R}^d` is _conditionally positive semidefinite_, respectively _definite_, of order $`m`
+({forward}`TauCeti.IsCondPosSemidef`, {forward}`TauCeti.IsCondPosDef`) when the form
+$`\sum_x \sum_y c(x) K(x, y) c(y)` is nonnegative, respectively positive for $`c \ne 0`, on every
+such $`c`. For a symmetric kernel, order $`0` is positive semidefiniteness, respectively
+definiteness ({forward}`TauCeti.isCondPosSemidef_zero_iff`,
+{forward}`TauCeti.isCondPosDef_zero_iff`), and order $`m` implies order $`m + 1`, since there are
+fewer admissible coefficient vectors.
 
-For a conditionally positive definite kernel of order `m` and distinct centres `x₁, …, x_N` on
-which a polynomial of degree `< m` vanishing at every centre is zero, the interpolation problem
+For a conditionally positive definite kernel of order $`m` and distinct centres $`x_1, \ldots, x_N`
+on which a polynomial of degree $`< m` vanishing at every centre is zero, the interpolation problem
 with polynomial augmentation has exactly one solution
-(`TauCeti.existsUnique_augmentedInterpolant`): for every data vector `y` there is exactly one pair
-`(α, p)` with `p = 0` when `m = 0` and `p` of degree `< m` otherwise, `α` annihilating the
-polynomials of degree `< m`, and `∑ⱼ αⱼ K(xᵢ, xⱼ) + p(xᵢ) = yᵢ` for every `i`. The square linear map
-`(α, p) ↦ (Aα + Pp, Pᵀα)` is injective, because a null vector has `αᵀAα = -(Pᵀα)(p) = 0`, so
-`α = 0` and then `p = 0` by unisolvence; by dimension count it is bijective. In particular the
-augmented interpolant reproduces the polynomials of degree `< m`
-(`TauCeti.eq_zero_and_eq_of_augmentedInterpolant_eval`).
+({forward}`TauCeti.existsUnique_augmentedInterpolant`): for every data vector $`y` there is exactly
+one pair $`(\alpha, p)` with $`p = 0` when $`m = 0` and $`p` of degree $`< m` otherwise, $`\alpha`
+annihilating the polynomials of degree $`< m`, and $`\sum_j \alpha_j K(x_i, x_j) + p(x_i) = y_i` for
+every $`i`. The square linear map $`(\alpha, p) \mapsto (A\alpha + Pp, P^\top \alpha)` is injective,
+because a null vector has $`\alpha^\top A \alpha = -(P^\top \alpha)(p) = 0`, so $`\alpha = 0` and
+then $`p = 0` by unisolvence; by dimension count it is bijective. In particular the augmented
+interpolant reproduces the polynomials of degree $`< m`
+({forward}`TauCeti.eq_zero_and_eq_of_augmentedInterpolant_eval`).
 
 ## Main definitions
 
-* `TauCeti.AnnihilatesPolynomials m c`: `c` annihilates the polynomials of degree `< m`.
-* `TauCeti.IsCondPosSemidef m K`, `TauCeti.IsCondPosDef m K`: conditional positive
-  (semi)definiteness of order `m`.
+* {forward_lean}`TauCeti.AnnihilatesPolynomials m c`: $`c` annihilates the polynomials of degree
+  $`< m`.
+* {forward_lean}`TauCeti.IsCondPosSemidef m K`, {forward_lean}`TauCeti.IsCondPosDef m K`:
+  conditional positive (semi)definiteness of order $`m`.
 
 ## Main results
 
-* `TauCeti.annihilatesPolynomials_iff`, `TauCeti.isCondPosSemidef_iff`,
-  `TauCeti.isCondPosDef_iff`: the defining conditions.
-* `TauCeti.isCondPosSemidef_zero_iff`, `TauCeti.isCondPosDef_zero_iff`: order `0` is
-  `Matrix.PosSemidef`, respectively `Matrix.PosDef`, for a symmetric kernel.
-* `TauCeti.IsCondPosSemidef.mono`, `TauCeti.IsCondPosDef.mono`: order `m` implies order `n ≥ m`.
-* `TauCeti.annihilatesPolynomials_one_iff`: order `1` means `∑ₓ c(x) = 0`.
-* `TauCeti.AnnihilatesPolynomials.sum_sum_mul_eval_mul_eq_zero`,
-  `TauCeti.AnnihilatesPolynomials.sum_sum_mul_norm_sub_sq_pow_mul_eq_zero`: a vector annihilating
-  the polynomials of degree `< m` annihilates the kernels that are polynomials of total degree
-  `< 2 m` in `(x, y)`, in particular the powers `(‖x - y‖²) ^ j`, `j < m`.
-* `TauCeti.IsCondPosSemidef.sum_sum_nonneg`, `TauCeti.IsCondPosDef.sum_sum_pos`: the quadratic
-  form at centres indexed by a finite type.
-* `TauCeti.existsUnique_augmentedInterpolant`: unique solvability of the augmented system.
-* `TauCeti.eq_zero_and_eq_of_augmentedInterpolant_eval`: polynomial reproduction.
+* {forward}`TauCeti.annihilatesPolynomials_iff`, {forward}`TauCeti.isCondPosSemidef_iff`,
+  {forward}`TauCeti.isCondPosDef_iff`: the defining conditions.
+* {forward}`TauCeti.isCondPosSemidef_zero_iff`, {forward}`TauCeti.isCondPosDef_zero_iff`: order $`0`
+  is {name}`Matrix.PosSemidef`, respectively {name}`Matrix.PosDef`, for a symmetric kernel.
+* {forward}`TauCeti.IsCondPosSemidef.mono`, {forward}`TauCeti.IsCondPosDef.mono`: order $`m` implies
+  order $`n \ge m`.
+* {forward}`TauCeti.annihilatesPolynomials_one_iff`: order $`1` means $`\sum_x c(x) = 0`.
+* {forward}`TauCeti.AnnihilatesPolynomials.sum_sum_mul_eval_mul_eq_zero`,
+  {forward}`TauCeti.AnnihilatesPolynomials.sum_sum_mul_norm_sub_sq_pow_mul_eq_zero`: a vector
+  annihilating the polynomials of degree $`< m` annihilates the kernels that are polynomials of
+  total degree $`< 2m` in $`(x, y)`, in particular the powers $`(\|x - y\|^2)^j`, $`j < m`.
+* {forward}`TauCeti.IsCondPosSemidef.sum_sum_nonneg`, {forward}`TauCeti.IsCondPosDef.sum_sum_pos`:
+  the quadratic form at centres indexed by a finite type.
+* {forward}`TauCeti.existsUnique_augmentedInterpolant`: unique solvability of the augmented system.
+* {forward}`TauCeti.eq_zero_and_eq_of_augmentedInterpolant_eval`: polynomial reproduction.
 
 ## References
 
-* H. Wendland, *Scattered Data Approximation*, Cambridge Monographs on Applied and Computational
+* H. Wendland, _Scattered Data Approximation_, Cambridge Monographs on Applied and Computational
   Mathematics 17, Cambridge University Press, 2004, Definition 8.1, p. 97, and Theorem 8.21,
   p. 117.
 -/
@@ -77,41 +85,42 @@ namespace TauCeti
 
 variable {d : ℕ}
 
-/-- The coefficient vector `c` *annihilates the polynomials of total degree `< m`*:
-`∑ₓ c(x) p(x) = 0` for every polynomial `p` with `totalDegree p < m`. -/
+/-- The coefficient vector {lean}`c` _annihilates the polynomials of total degree $`< m`_:
+$`\sum_x c(x) p(x) = 0` for every polynomial $`p` with $`\operatorname{totalDegree}(p) < m`. -/
 def AnnihilatesPolynomials (m : ℕ) (c : EuclideanSpace ℝ (Fin d) →₀ ℝ) : Prop :=
   ∀ p : MvPolynomial (Fin d) ℝ, p.totalDegree < m →
     (c.sum fun x a ↦ a * MvPolynomial.eval (⇑x) p) = 0
 
-/-- *Conditional positive semidefiniteness* of order `m` of a real kernel on `ℝᵈ`: the form
-`∑ₓ ∑_y c(x) K(x, y) c(y)` is nonnegative on coefficient vectors annihilating the polynomials of
-degree `< m`. -/
+/-- _Conditional positive semidefiniteness_ of order {lean}`m` of a real kernel on $`\mathbb{R}^d`:
+the form $`\sum_x \sum_y c(x) K(x, y) c(y)` is nonnegative on coefficient vectors annihilating the
+polynomials of degree $`< m`. -/
 def IsCondPosSemidef (m : ℕ) (K : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ) :
     Prop :=
   ∀ c : EuclideanSpace ℝ (Fin d) →₀ ℝ, AnnihilatesPolynomials m c →
     0 ≤ c.sum fun x a ↦ c.sum fun y b ↦ a * K x y * b
 
-/-- *Conditional positive definiteness* of order `m`: the form `∑ₓ ∑_y c(x) K(x, y) c(y)` is
-positive on every nonzero coefficient vector annihilating the polynomials of degree `< m`. -/
+/-- _Conditional positive definiteness_ of order {lean}`m`: the form
+$`\sum_x \sum_y c(x) K(x, y) c(y)` is positive on every nonzero coefficient vector annihilating the
+polynomials of degree $`< m`. -/
 def IsCondPosDef (m : ℕ) (K : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ) :
     Prop :=
   ∀ c : EuclideanSpace ℝ (Fin d) →₀ ℝ, c ≠ 0 → AnnihilatesPolynomials m c →
     0 < c.sum fun x a ↦ c.sum fun y b ↦ a * K x y * b
 
-/-- The defining condition of `AnnihilatesPolynomials`. -/
+/-- The defining condition of {name}`AnnihilatesPolynomials`. -/
 theorem annihilatesPolynomials_iff {m : ℕ} {c : EuclideanSpace ℝ (Fin d) →₀ ℝ} :
     AnnihilatesPolynomials m c ↔ ∀ p : MvPolynomial (Fin d) ℝ, p.totalDegree < m →
       (c.sum fun x a ↦ a * MvPolynomial.eval (⇑x) p) = 0 :=
   Iff.rfl
 
-/-- The defining condition of `IsCondPosSemidef`. -/
+/-- The defining condition of {name}`IsCondPosSemidef`. -/
 theorem isCondPosSemidef_iff {m : ℕ}
     {K : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ} :
     IsCondPosSemidef m K ↔ ∀ c : EuclideanSpace ℝ (Fin d) →₀ ℝ, AnnihilatesPolynomials m c →
       0 ≤ c.sum fun x a ↦ c.sum fun y b ↦ a * K x y * b :=
   Iff.rfl
 
-/-- The defining condition of `IsCondPosDef`. -/
+/-- The defining condition of {name}`IsCondPosDef`. -/
 theorem isCondPosDef_iff {m : ℕ}
     {K : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ} :
     IsCondPosDef m K ↔ ∀ c : EuclideanSpace ℝ (Fin d) →₀ ℝ, c ≠ 0 →
@@ -124,7 +133,7 @@ section Annihilates
 
 variable {m n : ℕ} {c : EuclideanSpace ℝ (Fin d) →₀ ℝ}
 
-/-- Every coefficient vector annihilates the polynomials of degree `< 0`: there are none. -/
+/-- Every coefficient vector annihilates the polynomials of degree $`< 0`: there are none. -/
 @[simp]
 theorem _root_.Finsupp.annihilatesPolynomials_zero (c : EuclideanSpace ℝ (Fin d) →₀ ℝ) :
     AnnihilatesPolynomials 0 c :=
@@ -137,7 +146,7 @@ theorem annihilatesPolynomials_zero_right :
   intro p _
   simp
 
-/-- Adding coefficient vectors preserves annihilation of polynomials of degree `< m`. -/
+/-- Adding coefficient vectors preserves annihilation of polynomials of degree $`< m`. -/
 theorem AnnihilatesPolynomials.add {c' : EuclideanSpace ℝ (Fin d) →₀ ℝ}
     (hc : AnnihilatesPolynomials m c) (hc' : AnnihilatesPolynomials m c') :
     AnnihilatesPolynomials m (c + c') := by
@@ -145,7 +154,7 @@ theorem AnnihilatesPolynomials.add {c' : EuclideanSpace ℝ (Fin d) →₀ ℝ}
   rw [Finsupp.sum_add_index' (by simp) (fun _ _ _ ↦ add_mul _ _ _), hc p hp, hc' p hp,
     add_zero]
 
-/-- Scaling a coefficient vector preserves annihilation of polynomials of degree `< m`. -/
+/-- Scaling a coefficient vector preserves annihilation of polynomials of degree $`< m`. -/
 theorem AnnihilatesPolynomials.smul (hc : AnnihilatesPolynomials m c) (a : ℝ) :
     AnnihilatesPolynomials m (a • c) := by
   intro p hp
@@ -153,25 +162,25 @@ theorem AnnihilatesPolynomials.smul (hc : AnnihilatesPolynomials m c) (a : ℝ) 
     (h := fun (x : EuclideanSpace ℝ (Fin d)) b ↦ b * eval (⇑x) p) (by simp)]
   simp [mul_assoc, ← Finsupp.mul_sum, hc p hp]
 
-/-- Negating a coefficient vector preserves annihilation of polynomials of degree `< m`. -/
+/-- Negating a coefficient vector preserves annihilation of polynomials of degree $`< m`. -/
 theorem AnnihilatesPolynomials.neg (hc : AnnihilatesPolynomials m c) :
     AnnihilatesPolynomials m (-c) := by
   simpa using hc.smul (-1)
 
-/-- Subtracting coefficient vectors preserves annihilation of polynomials of degree `< m`. -/
+/-- Subtracting coefficient vectors preserves annihilation of polynomials of degree $`< m`. -/
 theorem AnnihilatesPolynomials.sub {c' : EuclideanSpace ℝ (Fin d) →₀ ℝ}
     (hc : AnnihilatesPolynomials m c) (hc' : AnnihilatesPolynomials m c') :
     AnnihilatesPolynomials m (c - c') := by
   simpa [sub_eq_add_neg] using hc.add hc'.neg
 
-/-- Annihilating the polynomials of degree `< n` implies annihilating those of degree `< m` for
-`m ≤ n`. -/
+/-- Annihilating the polynomials of degree $`< n` implies annihilating those of degree $`< m` for
+$`m \le n`. -/
 theorem AnnihilatesPolynomials.mono (hmn : m ≤ n) (hc : AnnihilatesPolynomials n c) :
     AnnihilatesPolynomials m c :=
   fun p hp ↦ hc p (hp.trans_le hmn)
 
-/-- A coefficient vector annihilates the polynomials of degree `< 1`, the constants, exactly when
-its coefficients sum to `0`. -/
+/-- A coefficient vector annihilates the polynomials of degree $`< 1`, the constants, exactly when
+its coefficients sum to $`0`. -/
 theorem annihilatesPolynomials_one_iff :
     AnnihilatesPolynomials 1 c ↔ (c.sum fun _ a ↦ a) = 0 := by
   refine ⟨fun h ↦ by simpa using h 1 (by simp), fun h p hp ↦ ?_⟩
@@ -181,10 +190,11 @@ theorem annihilatesPolynomials_one_iff :
   simp only [eval_C]
   rw [← Finsupp.sum_mul, h, zero_mul]
 
-/-- A coefficient vector `c` annihilating the polynomials of degree `< m` annihilates, in both
-arguments together, the polynomial kernels of total degree `< 2 m`: if `P` is a polynomial in the
-coordinates of `x` and `y` of total degree `< 2 m`, then `∑ₓ ∑_y c(x) P(x, y) c(y) = 0`. Indeed,
-each monomial of `P` has degree `< m` in `x` or in `y`. -/
+/-- A coefficient vector {lean}`c` annihilating the polynomials of degree $`< m` annihilates, in
+both arguments together, the polynomial kernels of total degree $`< 2m`: if {lean}`P` is a
+polynomial in the coordinates of $`x` and $`y` of total degree $`< 2m`, then
+$`\sum_x \sum_y c(x) P(x, y) c(y) = 0`. Indeed, each monomial of {lean}`P` has degree $`< m` in $`x`
+or in $`y`. -/
 theorem AnnihilatesPolynomials.sum_sum_mul_eval_mul_eq_zero (hc : AnnihilatesPolynomials m c)
     {P : MvPolynomial (Fin d ⊕ Fin d) ℝ} (hP : P.totalDegree < 2 * m) :
     (c.sum fun x a ↦ c.sum fun y b ↦ a * eval (Sum.elim ⇑x ⇑y) P * b) = 0 := by
@@ -214,8 +224,8 @@ theorem AnnihilatesPolynomials.sum_sum_mul_eval_mul_eq_zero (hc : AnnihilatesPol
   · rw [hmon _ h, zero_mul, mul_zero]
   · rw [hmon (fun i ↦ s (Sum.inr i)) (by omega), mul_zero, mul_zero]
 
-/-- A coefficient vector annihilating the polynomials of degree `< m` annihilates the powers
-`(‖x - y‖²) ^ j`, `j < m`: `∑ₓ ∑_y c(x) (‖x - y‖²) ^ j c(y) = 0`. -/
+/-- A coefficient vector annihilating the polynomials of degree $`< m` annihilates the powers
+$`(\|x - y\|^2)^j`, $`j < m`: $`\sum_x \sum_y c(x) (\|x - y\|^2)^j c(y) = 0`. -/
 theorem AnnihilatesPolynomials.sum_sum_mul_norm_sub_sq_pow_mul_eq_zero
     (hc : AnnihilatesPolynomials m c) {j : ℕ} (hj : j < m) :
     (c.sum fun x a ↦ c.sum fun y b ↦ a * (‖x - y‖ ^ 2) ^ j * b) = 0 := by
@@ -239,11 +249,12 @@ section Kernel
 
 variable {m n : ℕ} {K : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ}
 
-/-- Conditional positive semidefiniteness of order `m` implies that of every order `n ≥ m`. -/
+/-- Conditional positive semidefiniteness of order {lean}`m` implies that of every order $`n \ge m`.
+-/
 theorem IsCondPosSemidef.mono (hmn : m ≤ n) (hK : IsCondPosSemidef m K) : IsCondPosSemidef n K :=
   fun c hc ↦ hK c (hc.mono hmn)
 
-/-- Conditional positive definiteness of order `m` implies that of every order `n ≥ m`. -/
+/-- Conditional positive definiteness of order {lean}`m` implies that of every order $`n \ge m`. -/
 theorem IsCondPosDef.mono (hmn : m ≤ n) (hK : IsCondPosDef m K) : IsCondPosDef n K :=
   fun c hc0 hc ↦ hK c hc0 (hc.mono hmn)
 
@@ -255,8 +266,8 @@ theorem IsCondPosDef.isCondPosSemidef (hK : IsCondPosDef m K) : IsCondPosSemidef
   · simp
   · exact (hK c hc0 hc).le
 
-/-- The push-forward along `x` of a family `α` on a finite type annihilates the polynomials of
-degree `< m` when `∑ⱼ αⱼ p(xⱼ) = 0` for every such `p`. -/
+/-- The push-forward along {lean}`x` of a family {lean}`α` on a finite type annihilates the
+polynomials of degree $`< m` when $`\sum_j \alpha_j p(x_j) = 0` for every such {lean}`p`. -/
 private theorem annihilatesPolynomials_mapDomain {ι : Type*} [Fintype ι]
     (x : ι → EuclideanSpace ℝ (Fin d)) {α : ι → ℝ}
     (hann : ∀ p : MvPolynomial (Fin d) ℝ, p.totalDegree < m →
@@ -268,7 +279,7 @@ private theorem annihilatesPolynomials_mapDomain {ι : Type*} [Fintype ι]
 
 /-- At centres indexed by a finite type, a conditionally positive semidefinite kernel has a
 nonnegative quadratic form on every coefficient family annihilating the polynomials of degree
-`< m`. -/
+$`< m`. -/
 theorem IsCondPosSemidef.sum_sum_nonneg (hK : IsCondPosSemidef m K) {ι : Type*} [Fintype ι]
     (x : ι → EuclideanSpace ℝ (Fin d)) {α : ι → ℝ}
     (hann : ∀ p : MvPolynomial (Fin d) ℝ, p.totalDegree < m →
@@ -279,7 +290,7 @@ theorem IsCondPosSemidef.sum_sum_nonneg (hK : IsCondPosSemidef m K) {ι : Type*}
 
 /-- At distinct centres indexed by a finite type, a conditionally positive definite kernel has
 a positive quadratic form on every nonzero coefficient family annihilating the polynomials of
-degree `< m`. -/
+degree $`< m`. -/
 theorem IsCondPosDef.sum_sum_pos (hK : IsCondPosDef m K) {ι : Type*} [Fintype ι]
     {x : ι → EuclideanSpace ℝ (Fin d)} (hx : Function.Injective x) {α : ι → ℝ} (hα0 : α ≠ 0)
     (hann : ∀ p : MvPolynomial (Fin d) ℝ, p.totalDegree < m →
@@ -291,8 +302,9 @@ theorem IsCondPosDef.sum_sum_pos (hK : IsCondPosDef m K) {ι : Type*} [Fintype �
   rw [← Finsupp.sum_sum_mapDomain_equivFunOnFinite_symm α x K]
   exact hK _ hc0 (annihilatesPolynomials_mapDomain x hann)
 
-/-- **Order `0` is positive semidefiniteness.** A symmetric kernel is conditionally positive
-semidefinite of order `0` exactly when it is positive semidefinite as a matrix indexed by `ℝᵈ`. -/
+/-- *Order $`0` is positive semidefiniteness.* A symmetric kernel is conditionally positive
+semidefinite of order $`0` exactly when it is positive semidefinite as a matrix indexed by
+$`\mathbb{R}^d`. -/
 theorem isCondPosSemidef_zero_iff (hK : ∀ x y, K x y = K y x) :
     IsCondPosSemidef 0 K ↔ Matrix.PosSemidef K := by
   have hherm : Matrix.IsHermitian (K : Matrix _ _ ℝ) :=
@@ -300,8 +312,8 @@ theorem isCondPosSemidef_zero_iff (hK : ∀ x y, K x y = K y x) :
   exact ⟨fun h ↦ ⟨hherm, fun c ↦ by simpa using h c c.annihilatesPolynomials_zero⟩,
     fun h c _ ↦ by simpa using h.2 c⟩
 
-/-- **Order `0` is positive definiteness.** A symmetric kernel is conditionally positive definite
-of order `0` exactly when it is positive definite as a matrix indexed by `ℝᵈ`. -/
+/-- *Order $`0` is positive definiteness.* A symmetric kernel is conditionally positive definite
+of order $`0` exactly when it is positive definite as a matrix indexed by $`\mathbb{R}^d`. -/
 theorem isCondPosDef_zero_iff (hK : ∀ x y, K x y = K y x) :
     IsCondPosDef 0 K ↔ Matrix.PosDef K := by
   have hherm : Matrix.IsHermitian (K : Matrix _ _ ℝ) :=
@@ -317,8 +329,8 @@ section Augmented
 
 variable {m N : ℕ} {x : Fin N → EuclideanSpace ℝ (Fin d)}
 
-/-- The square linear map `(α, p) ↦ (Aα + Pp, Pᵀα)` of the augmented system, with values in
-`(Fin N → ℝ) × Dual (totalDegreeLT (Fin d) ℝ m)`. -/
+/-- The square linear map $`(\alpha, p) \mapsto (A\alpha + Pp, P^\top \alpha)` of the augmented
+system, with values in {lean}`(Fin N → ℝ) × Module.Dual ℝ (totalDegreeLT (Fin d) ℝ m)`. -/
 private def augmentedMap (K : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ)
     (x : Fin N → EuclideanSpace ℝ (Fin d)) (m : ℕ) :
     (Fin N → ℝ) × totalDegreeLT (Fin d) ℝ m →ₗ[ℝ]
@@ -377,12 +389,13 @@ private theorem augmentedMap_injective
   · exact hp
   · exact huni _ hp h1
 
-/-- **Interpolation with polynomial augmentation** (Wendland, Theorem 8.21). Let `K` be
-conditionally positive definite of order `m`, and let the distinct centres `x` be unisolvent for
-the polynomials of degree `< m`: such a polynomial vanishing at every centre is `0`. Then for every
-data vector `y` there is exactly one pair `(α, p)`, with `p = 0` when `m = 0` and `p` of degree
-`< m` otherwise, and `α` annihilating the polynomials of degree `< m`, such that
-`∑ⱼ αⱼ K(xᵢ, xⱼ) + p(xᵢ) = yᵢ` for every `i`. The symmetry of `K` is not needed. -/
+/-- *Interpolation with polynomial augmentation* (Wendland, Theorem 8.21). Let {lean}`K` be
+conditionally positive definite of order {lean}`m`, and let the distinct centres {lean}`x` be
+unisolvent for the polynomials of degree $`< m`: such a polynomial vanishing at every centre is
+$`0`. Then for every data vector {lean}`y` there is exactly one pair $`(\alpha, p)`, with $`p = 0`
+when $`m = 0` and $`p` of degree $`< m` otherwise, and $`\alpha` annihilating the polynomials of
+degree $`< m`, such that $`\sum_j \alpha_j K(x_i, x_j) + p(x_i) = y_i` for every $`i`. The symmetry
+of {lean}`K` is not needed. -/
 theorem existsUnique_augmentedInterpolant (m : ℕ)
     {K : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ} (hK : IsCondPosDef m K)
     {N : ℕ} {x : Fin N → EuclideanSpace ℝ (Fin d)} (hx : Function.Injective x)
@@ -424,9 +437,10 @@ theorem existsUnique_augmentedInterpolant (m : ℕ)
   -- `s = ⟨r, hr⟩`, whose coercion to a polynomial is `r`.
   rfl
 
-/-- **Polynomial reproduction.** Under the hypotheses of `existsUnique_augmentedInterpolant`, for
-data `yᵢ = q(xᵢ)` given by a polynomial `q` of degree `< m`, the solution of the augmented system
-is `(0, q)`: the augmented interpolant reproduces the polynomials of degree `< m`. -/
+/-- *Polynomial reproduction.* Under the hypotheses of {name}`existsUnique_augmentedInterpolant`,
+for data $`y_i = q(x_i)` given by a polynomial {lean}`q` of degree $`< m`, the solution of the
+augmented system is $`(0, q)`: the augmented interpolant reproduces the polynomials of degree
+$`< m`. -/
 theorem eq_zero_and_eq_of_augmentedInterpolant_eval
     {K : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ} (hK : IsCondPosDef m K)
     (hx : Function.Injective x)

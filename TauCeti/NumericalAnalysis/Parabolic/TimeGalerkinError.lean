@@ -14,6 +14,8 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
 import TauCeti.Analysis.Calculus.IteratedDeriv.Integral
 import TauCeti.Analysis.InnerProductSpace.CourantFischer.Basic
 
+set_option doc.verso true
+
 /-!
 # Nodal error of discontinuous Galerkin time stepping
 
@@ -26,7 +28,7 @@ dimension, the operator, and its eigenvalues.
 
 ## References
 
-* V. Thomée, *Galerkin Finite Element Methods for Parabolic Problems*, 2nd ed., Springer,
+* V. Thomée, _Galerkin Finite Element Methods for Parabolic Problems_, 2nd ed., Springer,
   2006, Theorem 12.1, pp. 207–209.
 -/
 
@@ -40,7 +42,7 @@ open scoped InnerProductSpace
 namespace TauCeti
 
 /-- For a continuously differentiable scalar profile, the upwind derivative part of its
-right Radau projection agrees with that of the profile against tests of degree at most `m`,
+right Radau projection agrees with that of the profile against tests of degree at most {lean}`m`,
 leaving only the reaction defect. -/
 theorem dgHeatForm_rightRadauProjection {m : ℕ} (z : ℝ) {u : ℝ → ℝ} (hu : ContDiff ℝ 1 u)
     {p : ℝ[X]} (hp : p ∈ degreeLT ℝ (m + 1)) :
@@ -69,7 +71,7 @@ theorem dgHeatForm_rightRadauProjection {m : ℕ} (z : ℝ) {u : ℝ → ℝ} (h
 /-- For a continuously differentiable exact scalar profile, one DG step bounds the
 squared right-endpoint error by the previous squared nodal error plus the scaled
 squared integral norm of the right Radau projection defect. The scaled reaction
-coefficient `z` is nonnegative. -/
+coefficient {lean}`z` is nonnegative. -/
 theorem sq_eval_one_sub_le_of_dgHeatForm {m : ℕ} {z x : ℝ} (hz : 0 ≤ z)
     {u : ℝ → ℝ} (hu : ContDiff ℝ 1 u) (P : degreeLT ℝ (m + 1))
     (h : ∀ p ∈ degreeLT ℝ (m + 1),
@@ -137,11 +139,11 @@ theorem IsDGStep.sq_inner_sub_le (hc : IsDGStep A k g x c)
 
 end ModeError
 
-/-- For DG degree bound `m + 1`, a positive step length and a nonnegative left
+/-- For DG degree bound $`m + 1`, a positive step length and a nonnegative left
 eigenvalue, the squared error in that eigenmode at the end of one physical-time
 step is bounded by the incoming squared error plus a multiple of the integral
-of the squared `(m + 1)`st derivative of the exact scalar profile of class `C^(m + 1)`.
-The constant depends only on `m`. -/
+of the squared $`(m + 1)`st derivative of the exact scalar profile of class $`C^{m + 1}`.
+The constant depends only on {lean}`m`. -/
 theorem exists_dgStep_sq_inner_error_le (m : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (S : Type*) [NormedAddCommGroup S] [InnerProductSpace ℝ S]
       (A : S →L[ℝ] S) (ψ : S) (lam : ℝ), 0 ≤ lam →
@@ -187,11 +189,11 @@ theorem exists_dgStep_sq_inner_error_le (m : ℕ) :
   rw [hsc] at hfinal
   simpa [v] using hfinal
 
-/-- For DG degree bound `m + 1`, positive step length and a nonnegative left
+/-- For DG degree bound $`m + 1`, positive step length and a nonnegative left
 eigenvalue, the squared nodal error in that eigenmode is bounded by the squared
-initial error plus a constant times `k^(2(m+1))`, the eigenvalue and the integral
-of the squared `(m+1)`st derivative of the exact solution of class `C^(m+1)` in that mode.
-The constant depends only on `m`. -/
+initial error plus a constant times $`k^{2(m+1)}`, the eigenvalue and the integral
+of the squared $`(m+1)`st derivative of the exact solution of class $`C^{m+1}` in that mode.
+The constant depends only on {lean}`m`. -/
 theorem exists_dgNodal_sq_inner_error_le (m : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (S : Type*) [NormedAddCommGroup S] [InnerProductSpace ℝ S]
       (A : S →L[ℝ] S) (ψ : S) (lam : ℝ), 0 ≤ lam →
@@ -245,12 +247,12 @@ theorem exists_dgNodal_sq_inner_error_le (m : ℕ) :
   simpa only [hder (m + 1) le_rfl, w, inner_sub_right] using hbound N
 
 /-- Global squared nodal error estimate for the discontinuous Galerkin time discretization
-of `u' + A u = f` with positive degree bound `q` and positive uniform step length `k`.
-For a `C^q` exact solution and a symmetric positive semidefinite operator on a
+of $`u' + A u = f` with positive degree bound {lean}`q` and positive uniform step length $`k`.
+For a $`C^q` exact solution and a symmetric positive semidefinite operator on a
 finite-dimensional real inner product space, with the DG solution initialized at the
-exact initial value, the bound is of order `k^(2q)` times
-the integrated energy of the `q`th time derivative. The constant depends only on
-`q`, not on the operator or the dimension. -/
+exact initial value, the bound is of order $`k^{2q}` times
+the integrated energy of the {lean}`q`th time derivative. The constant depends only on
+{lean}`q`, not on the operator or the dimension. -/
 theorem exists_dg_error_sq_le (q : ℕ) (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (S : Type*) [NormedAddCommGroup S] [InnerProductSpace ℝ S]
       [FiniteDimensional ℝ S] (A : S →L[ℝ] S), (A : S →ₗ[ℝ] S).IsSymmetric →

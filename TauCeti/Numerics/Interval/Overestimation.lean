@@ -12,6 +12,9 @@ public import Mathlib.Topology.EMetricSpace.Lipschitz
 public import TauCeti.Numerics.Interval.Expression
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear overestimation of the natural interval extension
@@ -28,24 +31,27 @@ distance from any attained value tend to zero.
 
 ## Main definitions
 
-* `TauCeti.IntervalExpr.LipschitzOnEnclosures`: each unary function is Lipschitz on its argument
-  enclosure over a box.
+* {forward}`TauCeti.IntervalExpr.LipschitzOnEnclosures`: each unary function is Lipschitz on its
+  argument enclosure over a box.
 
 ## Main results
 
-* `TauCeti.IntervalExpr.exists_enclosure_width_le`: any two values of the extension over a
-  sub-box `Y ≤ X` differ by at most `L ‖w(Y)‖_∞`.
-* `TauCeti.IntervalExpr.exists_diam_enclosure_le`: the diameter of the extension over a
-  sub-box `Y ≤ X` is at most `L ‖w(Y)‖_∞`.
-* `TauCeti.IntervalExpr.exists_abs_sub_eval_le`: every value of the extension over a sub-box
-  is within `L ‖w(Y)‖_∞` of every value attained by the expression on that sub-box.
+* {forward}`TauCeti.IntervalExpr.exists_enclosure_width_le`: any two values of the extension over a
+  sub-box $`Y \le X` differ by at most $`L \|w(Y)\|_{\infty}`.
+* {forward}`TauCeti.IntervalExpr.exists_diam_enclosure_le`: the diameter of the extension over a
+  sub-box $`Y \le X` is at most $`L \|w(Y)\|_{\infty}`.
+* {forward}`TauCeti.IntervalExpr.exists_abs_sub_eval_le`: every value of the extension over a
+  sub-box is within $`L \|w(Y)\|_{\infty}` of every value attained by the expression on that
+  sub-box.
 
 The linear order of overestimation for small radii is illustrated by the bounded ratios of
-widths in S. M. Rump, *Verification methods: rigorous results using floating-point arithmetic*,
+widths in S. M. Rump, _Verification methods: rigorous results using floating-point arithmetic_,
 Acta Numerica 19 (2010), Tables 11.1–11.2, pp. 370–371.
 
-The proofs are adapted from `NASC/VerifiedComputation/IntervalArithmetic.lean`
-(`LipschitzOnEnclosures`, `exists_diam_enclosure_le`, `exists_enclosure_width_le`) in
+The proofs are adapted from the file NASC/VerifiedComputation/IntervalArithmetic.lean
+({forward (full := TauCeti.IntervalExpr.LipschitzOnEnclosures)}`LipschitzOnEnclosures`,
+{forward (full := TauCeti.IntervalExpr.exists_diam_enclosure_le)}`exists_diam_enclosure_le`,
+{forward (full := TauCeti.IntervalExpr.exists_enclosure_width_le)}`exists_enclosure_width_le`) in
 [lean-NASC](https://github.com/bjbraams/lean-NASC).
 -/
 
@@ -60,7 +66,7 @@ namespace IntervalExpr
 variable {ι : Type*}
 
 /-- Every unary function of the expression is Lipschitz, with some constant, on the natural
-extension of its argument over the box `X`. -/
+extension of its argument over the box {lean}`X`. -/
 def LipschitzOnEnclosures (X : ι → NonemptyInterval ℝ) : IntervalExpr ι → Prop
   | .var _ | .const _ => True
   | .add a b | .sub a b | .mul a b | .div a b =>
@@ -98,8 +104,8 @@ variable (X : ι → NonemptyInterval ℝ)
     (div a b).LipschitzOnEnclosures X ↔
       a.LipschitzOnEnclosures X ∧ b.LipschitzOnEnclosures X := Iff.rfl
 
-/-- `f a` satisfies the Lipschitz condition exactly when `a` does and `f` is Lipschitz on
-the extension of `a`. -/
+/-- {lean}`unary f dom a` satisfies the Lipschitz condition exactly when {lean}`a` does and
+{lean}`f` is Lipschitz on the extension of {lean}`a`. -/
 @[simp] theorem lipschitzOnEnclosures_unary_iff (f : ℝ → ℝ) (dom : Set ℝ) (a : IntervalExpr ι) :
     (unary f dom a).LipschitzOnEnclosures X ↔
       a.LipschitzOnEnclosures X ∧ ∃ K, LipschitzOnWith K f (a.enclosure X) := Iff.rfl
@@ -122,7 +128,7 @@ theorem LipschitzOnEnclosures.mono {e : IntervalExpr ι} {X Y : ι → NonemptyI
     obtain ⟨K, hK⟩ := h.2
     exact ⟨ha h.1, K, hK.mono (a.enclosure_mono hXY)⟩
 
-/-- A binary operation that is `C¹` on the product of the natural extensions of two admissible
+/-- A binary operation that is $`C^1` on the product of the natural extensions of two admissible
 expressions is Lipschitz there, since these extensions are compact intervals. -/
 private theorem exists_lipschitzOnWith_prod_enclosure {g : ℝ → ℝ → ℝ} {a b : IntervalExpr ι}
     {X : ι → NonemptyInterval ℝ} (ha : a.Admissible X) (hb : b.Admissible X)
@@ -136,8 +142,8 @@ private theorem exists_lipschitzOnWith_prod_enclosure {g : ℝ → ℝ → ℝ} 
 variable [Fintype ι]
 
 /-- A binary operation that is Lipschitz on the product of the natural extensions of two
-expressions over `X` preserves a linear bound of the width of the extension by the sup norm
-of the coordinate widths on the sub-boxes of `X`. -/
+expressions over {lean}`X` preserves a linear bound of the width of the extension by the sup norm
+of the coordinate widths on the sub-boxes of {lean}`X`. -/
 private theorem exists_image2_width_le {g : ℝ → ℝ → ℝ} {a b : IntervalExpr ι}
     {X : ι → NonemptyInterval ℝ}
     (hg : ∃ K, LipschitzOnWith K (fun p : ℝ × ℝ ↦ g p.1 p.2) (a.enclosure X ×ˢ b.enclosure X))
@@ -167,11 +173,11 @@ private theorem exists_image2_width_le {g : ℝ → ℝ → ℝ} {a b : Interval
     (u, v) (Set.mem_prod.mpr ⟨a.enclosure_mono hY hu, b.enclosure_mono hY hv⟩)).trans
       (by gcongr)
 
-/-- **Linear overestimation of the natural extension.** Let the natural extension of `e` be
-admissible on the reference box `X`, with every unary function Lipschitz on its argument
-enclosure over `X`. Then there is `L ≥ 0` such that, on every sub-box `Y ≤ X`, any two values
-of the natural extension differ by at most `L` times the sup norm of the coordinate widths
-of `Y`. -/
+/-- *Linear overestimation of the natural extension.* Let the natural extension of {lean}`e` be
+admissible on the reference box {lean}`X`, with every unary function Lipschitz on its argument
+enclosure over {lean}`X`. Then there is $`L \ge 0` such that, on every sub-box $`Y \le X`, any two
+values of the natural extension differ by at most $`L` times the sup norm of the coordinate widths
+of $`Y`. -/
 theorem exists_enclosure_width_le (e : IntervalExpr ι) (X : ι → NonemptyInterval ℝ)
     (h : e.Admissible X) (hL : e.LipschitzOnEnclosures X) :
     ∃ L : ℝ, 0 ≤ L ∧ ∀ Y : ι → NonemptyInterval ℝ, (∀ i, Y i ≤ X i) →
@@ -224,9 +230,9 @@ theorem exists_enclosure_width_le (e : IntervalExpr ι) (X : ι → NonemptyInte
     gcongr
     exact hCa Y hY x hx y hy
 
-/-- Under the hypotheses of `exists_enclosure_width_le`, there is `L ≥ 0` such that, on every
-sub-box `Y ≤ X`, the diameter of the natural extension is at most `L` times the sup norm
-of the coordinate widths of `Y`. -/
+/-- Under the hypotheses of {name}`exists_enclosure_width_le`, there is $`L \ge 0` such that, on
+every sub-box $`Y \le X`, the diameter of the natural extension is at most $`L` times the sup norm
+of the coordinate widths of $`Y`. -/
 theorem exists_diam_enclosure_le (e : IntervalExpr ι) (X : ι → NonemptyInterval ℝ)
     (h : e.Admissible X) (hL : e.LipschitzOnEnclosures X) :
     ∃ L : ℝ, 0 ≤ L ∧ ∀ Y : ι → NonemptyInterval ℝ, (∀ i, Y i ≤ X i) →
@@ -236,10 +242,10 @@ theorem exists_diam_enclosure_le (e : IntervalExpr ι) (X : ι → NonemptyInter
   exact Metric.diam_le_of_forall_dist_le (by positivity) fun s hs t ht ↦
     (Real.dist_eq s t).symm ▸ hLe Y hY s hs t ht
 
-/-- **Distance from the natural extension to the range.** Under the hypotheses of
-`exists_enclosure_width_le`, there is `L ≥ 0` such that every value of the natural extension
-on a sub-box `Y ≤ X` differs from every value attained by `e` on that sub-box by at most `L`
-times the sup norm of the coordinate widths of `Y`. -/
+/-- *Distance from the natural extension to the range.* Under the hypotheses of
+{name}`exists_enclosure_width_le`, there is $`L \ge 0` such that every value of the natural
+extension on a sub-box $`Y \le X` differs from every value attained by {lean}`e` on that sub-box by
+at most $`L` times the sup norm of the coordinate widths of $`Y`. -/
 theorem exists_abs_sub_eval_le (e : IntervalExpr ι)
     (X : ι → NonemptyInterval ℝ) (h : e.Admissible X) (hL : e.LipschitzOnEnclosures X) :
     ∃ L : ℝ, 0 ≤ L ∧ ∀ Y : ι → NonemptyInterval ℝ, (∀ i, Y i ≤ X i) →

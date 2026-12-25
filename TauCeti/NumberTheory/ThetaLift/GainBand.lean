@@ -7,15 +7,17 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
+set_option doc.verso true
+
 /-!
 # The band and bottom-weight box for local theta gains
 
 The local gain estimates exclude prime powers near the transition between the cap regimes. The
-band must contain each local exclusion interval, yet have half-width at most `x⁻²` in relative
+band must contain each local exclusion interval, yet have half-width at most $`x^{-2}` in relative
 coordinates so that the excluded primes have small total logarithmic weight. The same budget
 bounds the interval of bottom weights available for meeting all local depth constraints.
 
-The band formula is from Levent Alpöge's `Formalism.MainNotions.G.rhoB` in
+The band formula is from Levent Alpöge's definition Formalism.MainNotions.G.rhoB in
 [`IsResidueClassZero.lean`][band].
 
 [band]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SharpRestriction/GrowthBounds/IsResidueClassZero.lean
@@ -27,8 +29,9 @@ open Filter Real
 
 namespace TauCeti
 
-/-- Relative half-width of the band excluded in the local gain construction, where `δ` is the
-top density, `Λ` is the logarithmic size, and `f` and `k` are the host degree and source rank. -/
+/-- Relative half-width of the band excluded in the local gain construction, where {lean}`δ` is the
+top density, {lean}`Λ` is the logarithmic size, and {lean}`f` and {lean}`k` are the host degree and
+source rank. -/
 noncomputable def thetaChainGainBand (x ε C δ Λ : ℝ) (f k : ℕ) : ℝ :=
   (4 * f * δ * x ^ ε + C * log x) * Λ / k
 
@@ -36,8 +39,8 @@ noncomputable def thetaChainGainBand (x ε C δ Λ : ℝ) (f k : ℕ) : ℝ :=
 theorem thetaChainGainBand_def (x ε C δ Λ : ℝ) (f k : ℕ) :
     thetaChainGainBand x ε C δ Λ f k = (4 * f * δ * x ^ ε + C * log x) * Λ / k := (rfl)
 
-/-- The explicit band half-width is at most `x⁻²` for all large `x`, uniformly over the host,
-rank, density and logarithmic size in their bounds. The host exponent `A` may vary with `x`. -/
+/-- The explicit band half-width is at most $`x^{-2}` for all large $`x`, uniformly over the host,
+rank, density and logarithmic size in their bounds. The host exponent $`A` may vary with $`x`. -/
 theorem eventually_thetaChainGainBand_le {ε : ℝ} (hε : ε < 1 / 6) (C : ℝ) :
     ∀ᶠ x : ℝ in atTop, ∀ {A δ Λ : ℝ} {f k : ℕ}, 0 ≤ A → δ ≤ 1 → 0 ≤ Λ →
       Λ ≤ x ^ (2 * ε) → (f : ℝ) ≤ 4 * x ^ A → x ^ (A + 5 / 2) ≤ k →
@@ -82,7 +85,7 @@ theorem eventually_thetaChainGainBand_le {ε : ℝ} (hε : ε < 1 / 6) (C : ℝ)
     _ ≤ _ := mul_le_of_le_one_right (by positivity)
       ((div_le_one (rpow_pos_of_pos hx₀ _)).mpr hconst)
 
-/-- Width of the permitted interval for a bottom-weight entry, where `b` is the base bottom
+/-- Width of the permitted interval for a bottom-weight entry, where {lean}`b` is the base bottom
 weight. -/
 noncomputable def thetaChainBottomBox (x ε δ Λ b : ℝ) (f k : ℕ) : ℝ :=
   f * δ * x ^ ε * Λ * b / k
@@ -100,7 +103,7 @@ theorem thetaChainGainBand_eq_add_bottomBox {x ε C δ Λ b : ℝ} (hb : b ≠ 0
     mul_div_cancel_right₀ _ hb]
   ring
 
-/-- The input local exclusion half-width `2δ_I` is bounded by the global band half-width. -/
+/-- The input local exclusion half-width $`2\delta_I` is bounded by the global band half-width. -/
 theorem two_mul_thetaChainLocalWidth_le_gainBand {x ε C δ Λ b H s : ℝ} {f k : ℕ}
     (hb : b ≠ 0) (hΛ : 0 ≤ Λ) (hs : 2 * H * s ≤ C * log x) :
     2 * (H * s * Λ / k + 2 * (thetaChainBottomBox x ε δ Λ b f k / b)) ≤
@@ -109,7 +112,7 @@ theorem two_mul_thetaChainLocalWidth_le_gainBand {x ε C δ Λ b H s : ℝ} {f k
   have h := div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hs hΛ) (Nat.cast_nonneg k)
   linarith only [h, (by ring : (2 * H * s) * Λ / k = 2 * (H * s * Λ / k))]
 
-/-- If the logarithmic contribution is nonnegative, a band of half-width at most `2` makes the
+/-- If the logarithmic contribution is nonnegative, a band of half-width at most $`2` makes the
 bottom-weight interval at most half its base weight. -/
 theorem thetaChainBottomBox_le_half {x ε C δ Λ b : ℝ} {f k : ℕ} (hb : 0 ≤ b)
     (hlog : 0 ≤ C * log x * Λ) (hband : thetaChainGainBand x ε C δ Λ f k ≤ 2) :
@@ -121,8 +124,9 @@ theorem thetaChainBottomBox_le_half {x ε C δ Λ b : ℝ} {f k : ℕ} (hb : 0 �
   have hdiv : thetaChainBottomBox x ε δ Λ b f k / b ≤ 1 / 2 := by linarith
   exact ((div_le_iff₀ hb).mp hdiv).trans_eq (by ring)
 
-/-- The bottom-weight box fits a good orbit's local depth requirement once `x^ε ≥ 80Y` and the
-number `n` of selected tops on that orbit is at most `80 f δ`. -/
+/-- The bottom-weight box fits a good orbit's local depth requirement once
+$`x^{\varepsilon} \ge 80Y` and the number {lean}`n` of selected tops on that orbit is at most
+$`80 f \delta`. -/
 theorem mul_le_thetaChainBottomBox {x ε δ Λ b Y : ℝ} {f k n : ℕ} (hΛ : 0 ≤ Λ) (hb : 0 ≤ b)
     (hY : 0 ≤ Y) (hYx : 80 * Y ≤ x ^ ε) (hn : (n : ℝ) ≤ 80 * f * δ) :
     Y * n * Λ * b / k ≤ thetaChainBottomBox x ε δ Λ b f k := by

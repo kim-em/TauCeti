@@ -15,38 +15,52 @@ import Mathlib.NumberTheory.NumberField.Norm
 import Mathlib.RingTheory.Int.Basic
 import Mathlib.Topology.Algebra.Order.Floor
 import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The auxiliary values of the Lindemann–Weierstrass theorem
 
-Let `x = ∑ δ_γ' [γ']` be a formal exponential sum over a field `K`, with support `S` of
-cardinality `t`, and let `f = auxPoly S l p γ` be the auxiliary polynomial of Hermite's proof of
-the Lindemann–Weierstrass theorem. The auxiliary value is
-`auxValue x l p γ = -∑_{γ' ∈ S} δ_γ' (sumIDeriv f)(γ')`, an element of `K`.
+Let $`x = \sum \delta_{\gamma'} [\gamma']` be a formal exponential sum over a field $`K`, with
+support $`S` of cardinality $`t`, and let $`f = \operatorname{auxPoly}(S, l, p, \gamma)` be the
+auxiliary polynomial of Hermite's proof of the Lindemann–Weierstrass theorem. The auxiliary value is
+$`\operatorname{auxValue}(x, l, p, \gamma) = -\sum_{\gamma' \in S} \delta_{\gamma'} (\operatorname{sumIDeriv} f)(\gamma')`,
+an element of $`K`.
 
-In Hermite's proof it is an algebraic integer, nonzero for large primes `p`, whose conjugates are
-small once `∑ δ_γ' exp γ' = 0`. This file proves these four properties.
+In Hermite's proof it is an algebraic integer, nonzero for large primes $`p`, whose conjugates are
+small once $`\sum \delta_{\gamma'} \exp(\gamma') = 0`. This file proves these four properties.
 
-* `algebraMap_auxValue_eq_sum_hermiteIntegral`: if `∑ δ_γ' exp γ' = 0`, then the image of
-  `auxValue x l p γ` in `ℂ` is `∑ δ_γ' F_f(γ')`, where `F_f` is Hermite's integral.
-* `auxValue_galConj`: conjugating `x` by an automorphism `τ` conjugates its auxiliary values,
-  `auxValue (galConj τ x) l p (τ γ) = τ (auxValue x l p γ)`. In particular `τ` permutes the
-  auxiliary values of a Galois-invariant sum.
-* `exists_auxValue_eq`, `isIntegral_auxValue`: if the coefficients `δ_γ'` and the numbers `l γ'`
-  are algebraic integers and `γ ∈ S`, then `auxValue x l p γ` is `-δ_γ A ^ p` modulo `p` times the
-  algebraic integers, where `A = l ^ t ∏_{γ' ∈ S, γ' ≠ γ} (γ - γ')`; in particular it is an
+* {forward (full := TauCeti.LindemannWeierstrass.algebraMap_auxValue_eq_sum_hermiteIntegral)}`algebraMap_auxValue_eq_sum_hermiteIntegral`:
+  if $`\sum \delta_{\gamma'} \exp(\gamma') = 0`, then the image of
+  $`\operatorname{auxValue}(x, l, p, \gamma)` in $`\mathbb{C}` is
+  $`\sum \delta_{\gamma'} F_f(\gamma')`, where $`F_f` is Hermite's integral.
+* {forward (full := TauCeti.LindemannWeierstrass.auxValue_galConj)}`auxValue_galConj`: conjugating
+  $`x` by an automorphism $`\tau` conjugates its auxiliary values,
+  $`\operatorname{auxValue}(\operatorname{galConj}(\tau, x), l, p, \tau(\gamma)) = \tau(\operatorname{auxValue}(x, l, p, \gamma))`.
+  In particular $`\tau` permutes the auxiliary values of a Galois-invariant sum.
+* {forward (full := TauCeti.LindemannWeierstrass.exists_auxValue_eq)}`exists_auxValue_eq`,
+  {forward (full := TauCeti.LindemannWeierstrass.isIntegral_auxValue)}`isIntegral_auxValue`: if the
+  coefficients $`\delta_{\gamma}'` and the numbers $`l \gamma'` are algebraic integers and
+  $`\gamma \in S`, then $`\operatorname{auxValue}(x, l, p, \gamma)` is $`-\delta_{\gamma} A^p`
+  modulo $`p` times the algebraic integers, where
+  $`A = l^t \prod_{\gamma' \in S, \gamma' \ne \gamma} (\gamma - \gamma')`; in particular it is an
   algebraic integer.
-* `auxValue_ne_zero`: under the same hypotheses and `l ≠ 0`, over a number field,
-  `auxValue x l p γ ≠ 0` for every prime `p` with `|N(δ_γ A)| < p`.
-* `norm_auxValue_le`, `eventually_norm_auxValue_lt_one`: if `∑ δ_γ' exp γ' = 0`, then the
-  auxiliary values are bounded by `C c ^ p / (p - 1)!`, so that they all have absolute value less
-  than `1` for large `p`.
+* {forward (full := TauCeti.LindemannWeierstrass.auxValue_ne_zero)}`auxValue_ne_zero`: under the
+  same hypotheses and $`l \ne 0`, over a number field,
+  $`\operatorname{auxValue}(x, l, p, \gamma) \ne 0` for every prime $`p` with
+  $`|N(\delta_{\gamma} A)| < p`.
+* {forward (full := TauCeti.LindemannWeierstrass.norm_auxValue_le)}`norm_auxValue_le`,
+  {forward (full := TauCeti.LindemannWeierstrass.eventually_norm_auxValue_lt_one)}`eventually_norm_auxValue_lt_one`:
+  if $`\sum \delta_{\gamma'} \exp(\gamma') = 0`, then the auxiliary values are bounded by
+  $`C c^p / (p - 1)!`, so that they all have absolute value less than $`1` for large $`p`.
 
-The polynomial estimate behind the bound is `norm_eval_auxPoly_le`.
+The polynomial estimate behind the bound is
+{forward (full := TauCeti.LindemannWeierstrass.norm_eval_auxPoly_le)}`norm_eval_auxPoly_le`.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation* (2019), ch. 4, §4.2, the proof of Theorem 4.11 and
+* J.-H. Evertse, _Diophantine Approximation_ (2019), ch. 4, §4.2, the proof of Theorem 4.11 and
   Lemmas 4.12, 4.14 and 4.15.
 -/
 
@@ -62,13 +76,15 @@ section auxValue
 
 variable {K : Type*} [Field K] [DecidableEq K]
 
-/-- The auxiliary value `-∑_{γ' ∈ S} δ_γ' (sumIDeriv f)(γ')` of Hermite's proof of the
-Lindemann–Weierstrass theorem, for the formal exponential sum `x = ∑ δ_γ' [γ']` with support `S`
-and the auxiliary polynomial `f = auxPoly S l p γ`. -/
+/-- The auxiliary value
+$`-\sum_{\gamma' \in S} \delta_{\gamma'} (\operatorname{sumIDeriv} f)(\gamma')` of Hermite's proof
+of the Lindemann–Weierstrass theorem, for the formal exponential sum
+$`x = \sum \delta_{\gamma'} [\gamma']` with support $`S` and the auxiliary polynomial
+$`f = \operatorname{auxPoly}(S, l, p, \gamma)`. -/
 noncomputable def auxValue (x : K[K]) (l p : ℕ) (γ : K) : K :=
   -∑ γ' ∈ x.coeff.support, x.coeff γ' * (sumIDeriv (auxPoly x.coeff.support l p γ)).eval γ'
 
-/-- The defining formula of `auxValue x l p γ`. -/
+/-- The defining formula of {lean}`auxValue x l p γ`. -/
 theorem auxValue_def (x : K[K]) (l p : ℕ) (γ : K) :
     auxValue x l p γ =
       -∑ γ' ∈ x.coeff.support, x.coeff γ' * (sumIDeriv (auxPoly x.coeff.support l p γ)).eval γ' :=
@@ -79,8 +95,8 @@ theorem auxValue_def (x : K[K]) (l p : ℕ) (γ : K) :
 theorem auxValue_zero (l p : ℕ) (γ : K) : auxValue (0 : K[K]) l p γ = 0 := by
   simp [auxValue]
 
-/-- Conjugating a formal exponential sum by an automorphism `τ` conjugates its auxiliary values:
-`auxValue (galConj τ x) l p (τ γ) = τ (auxValue x l p γ)`. -/
+/-- Conjugating a formal exponential sum by an automorphism {lean}`τ` conjugates its auxiliary
+values: {lean}`auxValue (galConj τ x) l p (τ γ) = τ (auxValue x l p γ)`. -/
 theorem auxValue_galConj {F : Type*} [CommSemiring F] [Algebra F K] (τ : K ≃ₐ[F] K) (x : K[K])
     (l p : ℕ) (γ : K) : auxValue (galConj τ x) l p (τ γ) = τ (auxValue x l p γ) := by
   have hS : (galConj τ x).coeff.support = x.coeff.support.image (τ : K →+* K) := by
@@ -97,9 +113,10 @@ theorem auxValue_galConj {F : Type*} [CommSemiring F] [Algebra F K] (τ : K ≃�
 
 variable [CharZero K]
 
-/-- If the coefficients of `x` and the numbers `l γ'` for `γ'` in the support `S` of `x` are
-algebraic integers, `γ ∈ S` and `p ≠ 0`, then `auxValue x l p γ = -(δ_γ A ^ p + p w)` for an
-algebraic integer `w`, where `A = l ^ t ∏_{γ' ∈ S, γ' ≠ γ} (γ - γ')`. -/
+/-- If the coefficients of {lean}`x` and the numbers $`l \gamma'` for $`\gamma'` in the support $`S`
+of {lean}`x` are algebraic integers, $`\gamma \in S` and $`p \ne 0`, then
+$`\operatorname{auxValue}(x, l, p, \gamma) = -(\delta_{\gamma} A^p + p w)` for an algebraic integer
+$`w`, where $`A = l^t \prod_{\gamma' \in S, \gamma' \ne \gamma} (\gamma - \gamma')`. -/
 theorem exists_auxValue_eq {x : K[K]} {l p : ℕ} {γ : K} (hγ : γ ∈ x.coeff.support) (hp : p ≠ 0)
     (hx : ∀ γ', IsIntegral ℤ (x.coeff γ'))
     (hl : ∀ γ' ∈ x.coeff.support, IsIntegral ℤ ((l : K) * γ')) :
@@ -115,9 +132,9 @@ theorem exists_auxValue_eq {x : K[K]} {l p : ℕ} {γ : K} (hγ : γ ∈ x.coeff
   congr 2
   exact sum_congr rfl fun _ _ ↦ by ring
 
-/-- If the coefficients of `x` and the numbers `l γ'` for `γ'` in the support of `x` are algebraic
-integers, then the auxiliary value `auxValue x l p γ` at a point `γ` of the support is an algebraic
-integer. -/
+/-- If the coefficients of {lean}`x` and the numbers $`l \gamma'` for $`\gamma'` in the support of
+{lean}`x` are algebraic integers, then the auxiliary value {lean}`auxValue x l p γ` at a point
+{lean}`γ` of the support is an algebraic integer. -/
 theorem isIntegral_auxValue {x : K[K]} {l p : ℕ} {γ : K} (hγ : γ ∈ x.coeff.support)
     (hx : ∀ γ', IsIntegral ℤ (x.coeff γ'))
     (hl : ∀ γ' ∈ x.coeff.support, IsIntegral ℤ ((l : K) * γ')) :
@@ -130,10 +147,12 @@ theorem isIntegral_auxValue {x : K[K]} {l p : ℕ} {γ : K} (hγ : γ ∈ x.coef
   exact ((hx γ).mul ((isIntegral_pow_card_mul_prod_sub hγ (isIntegral_natCast l) hl).pow p)).add
     ((isIntegral_natCast p).mul hw) |>.neg
 
-/-- **Nonvanishing of the auxiliary values**. Let `K` be a number field, let the coefficients of
-`x` and the numbers `l γ'` for `γ'` in the support `S` of `x` be algebraic integers, `l ≠ 0` and
-`γ ∈ S`. Then `auxValue x l p γ ≠ 0` for every prime `p` exceeding `|N(δ_γ A)|`, where
-`A = l ^ t ∏_{γ' ∈ S, γ' ≠ γ} (γ - γ')` and `N` is the norm from `K` to `ℚ`. -/
+/-- *Nonvanishing of the auxiliary values*. Let {lean}`K` be a number field, let the coefficients of
+{lean}`x` and the numbers $`l \gamma'` for $`\gamma'` in the support $`S` of {lean}`x` be algebraic
+integers, $`l \ne 0` and $`\gamma \in S`. Then {lean}`auxValue x l p γ ≠ 0` for every prime
+{lean}`p` exceeding $`|N(\delta_{\gamma} A)|`, where
+$`A = l^t \prod_{\gamma' \in S, \gamma' \ne \gamma} (\gamma - \gamma')` and $`N` is the norm from
+{lean}`K` to $`\mathbb{Q}`. -/
 theorem auxValue_ne_zero [NumberField K] {x : K[K]} {l p : ℕ} {γ : K}
     (hγ : γ ∈ x.coeff.support) (hx : ∀ γ', IsIntegral ℤ (x.coeff γ')) (hl₀ : l ≠ 0)
     (hl : ∀ γ' ∈ x.coeff.support, IsIntegral ℤ ((l : K) * γ')) (hp : p.Prime)
@@ -180,9 +199,10 @@ end auxValue
 
 section norm
 
-/-- **The size of the auxiliary polynomial**. If `γ ∈ S` and all the points of `S` have absolute
-value at most `R`, then `|auxPoly S l p γ (u)| ≤ (l (2 R + 1)) ^ (t p) / (p - 1)!` for every `u`
-with `|u| ≤ R`, where `t` is the cardinality of `S`. -/
+/-- *The size of the auxiliary polynomial*. If $`\gamma \in S` and all the points of {lean}`S` have
+absolute value at most {lean}`R`, then
+$`|\operatorname{auxPoly}(S, l, p, \gamma)(u)| \le (l (2 R + 1))^{t p} / (p - 1)!` for every
+{lean}`u` with $`|u| \le R`, where $`t` is the cardinality of {lean}`S`. -/
 theorem norm_eval_auxPoly_le {𝕜 : Type*} [RCLike 𝕜] [DecidableEq 𝕜] {S : Finset 𝕜} (l p : ℕ)
     {γ : 𝕜} (hγ : γ ∈ S) {R : ℝ} (hS : ∀ γ' ∈ S, ‖γ'‖ ≤ R) {u : 𝕜} (hu : ‖u‖ ≤ R) :
     ‖(auxPoly S l p γ).eval u‖ ≤ (l * (2 * R + 1)) ^ (#S * p) / (p - 1)! := by
@@ -218,10 +238,11 @@ theorem norm_eval_auxPoly_le {𝕜 : Type*} [RCLike 𝕜] [DecidableEq 𝕜] {S 
 
 variable {K : Type*} [Field K] [DecidableEq K] [Algebra K ℂ]
 
-/-- **Hermite's analytic expression for the auxiliary values**. If the formal exponential sum
-`x = ∑ δ_γ' [γ']` with support `S` satisfies `∑ δ_γ' exp γ' = 0`, then the image of
-`auxValue x l p γ` in `ℂ` is `∑_{γ' ∈ S} δ_γ' F_f(γ')`, where `F_f` is Hermite's integral of
-`f = auxPoly S l p γ`. -/
+/-- *Hermite's analytic expression for the auxiliary values*. If the formal exponential sum
+$`x = \sum \delta_{\gamma'} [\gamma']` with support $`S` satisfies
+$`\sum \delta_{\gamma'} \exp(\gamma') = 0`, then the image of {lean}`auxValue x l p γ` in
+$`\mathbb{C}` is $`\sum_{\gamma' \in S} \delta_{\gamma}' F_f(\gamma')`, where $`F_f` is Hermite's
+integral of $`f = \operatorname{auxPoly}(S, l, p, \gamma)`. -/
 theorem algebraMap_auxValue_eq_sum_hermiteIntegral {x : K[K]} (hx : expEval K x = 0)
     (l p : ℕ) (γ : K) :
     algebraMap K ℂ (auxValue x l p γ) = ∑ γ' ∈ x.coeff.support, algebraMap K ℂ (x.coeff γ') *
@@ -231,10 +252,12 @@ theorem algebraMap_auxValue_eq_sum_hermiteIntegral {x : K[K]} (hx : expEval K x 
     auxValue, map_neg, map_sum]
   simp only [map_mul, sumIDeriv_map, eval_map, eval₂_at_apply]
 
-/-- **The size of the auxiliary values**. If the formal exponential sum `x = ∑ δ_γ' [γ']` with
-support `S` satisfies `∑ δ_γ' exp γ' = 0`, `γ ∈ S` and all the points of `S` have absolute value
-at most `R`, then `|auxValue x l p γ| ≤ (∑ |δ_γ'|) R exp(R) (l (2 R + 1)) ^ (t p) / (p - 1)!`,
-where `t` is the cardinality of `S`. -/
+/-- *The size of the auxiliary values*. If the formal exponential sum
+$`x = \sum \delta_{\gamma'} [\gamma']` with support $`S` satisfies
+$`\sum \delta_{\gamma'} \exp(\gamma') = 0`, $`\gamma \in S` and all the points of $`S` have absolute
+value at most {lean}`R`, then
+$`|\operatorname{auxValue}(x, l, p, \gamma)| \le (\sum |\delta_{\gamma'}|) R \exp(R) (l (2 R + 1))^{t p} / (p - 1)!`,
+where $`t` is the cardinality of $`S`. -/
 theorem norm_auxValue_le {x : K[K]} (hx : expEval K x = 0) (l p : ℕ) {γ : K}
     (hγ : γ ∈ x.coeff.support) {R : ℝ}
     (hR : ∀ γ' ∈ x.coeff.support, ‖algebraMap K ℂ γ'‖ ≤ R) :
@@ -258,9 +281,9 @@ theorem norm_auxValue_le {x : K[K]} (hx : expEval K x = 0) (l p : ℕ) {γ : K}
   · exact hR γ' hγ'
   · exact hR γ' hγ'
 
-/-- If the formal exponential sum `x` satisfies `∑ δ_γ' exp γ' = 0`, then for all large `p` the
-auxiliary values `auxValue x l p γ` at the points `γ` of the support of `x` have absolute value
-less than `1`. -/
+/-- If the formal exponential sum {lean}`x` satisfies $`\sum \delta_{\gamma'} \exp(\gamma') = 0`,
+then for all large $`p` the auxiliary values $`\operatorname{auxValue}(x, l, p, \gamma)` at the
+points $`\gamma` of the support of {lean}`x` have absolute value less than $`1`. -/
 theorem eventually_norm_auxValue_lt_one {x : K[K]} (hx : expEval K x = 0) (l : ℕ) :
     ∀ᶠ p in atTop, ∀ γ ∈ x.coeff.support, ‖algebraMap K ℂ (auxValue x l p γ)‖ < 1 := by
   set S := x.coeff.support

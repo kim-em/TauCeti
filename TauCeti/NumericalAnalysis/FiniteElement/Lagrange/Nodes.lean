@@ -12,20 +12,23 @@ public import Mathlib.LinearAlgebra.AffineSpace.Simplex.Basic
 public import TauCeti.LinearAlgebra.AffineSpace.Simplex.AffineBasis
 public import TauCeti.LinearAlgebra.AffineSpace.Simplex.Basic
 import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lagrange nodes on simplices
 
-Over a field of characteristic zero, the positive-degree Lagrange nodes have barycentric
-coordinates `α i / k`, where `α` is a nonnegative integer multi-index of sum `k`; relative to a
-simplex spanning the space these are the coordinates of the node in the affine basis of its
-vertices (`Affine.Simplex.coord_affineBasis_node`). Of two distinct multi-indices of the same
+Over a field of characteristic zero, the positive-degree Lagrange nodes have barycentric coordinates
+$`\alpha i / k`, where $`\alpha` is a nonnegative integer multi-index of sum $`k`; relative to a
+simplex spanning the space these are the coordinates of the node in the affine basis of its vertices
+({forward}`Affine.Simplex.coord_affineBasis_node`). Of two distinct multi-indices of the same
 degree, each has an entry smaller than the corresponding entry of the other
-(`TauCeti.LatticeIndex.exists_lt_of_ne`). Different
-multi-indices give distinct nodes, and at positive degree the nodes commute with injective affine
-maps. Over an ordered field, positive-degree nodes lie in the closed simplex and belong to a face
-exactly when their coordinates outside that face vanish. These facts identify the degrees of
-freedom shared by adjacent simplicial finite elements.
+({forward}`TauCeti.LatticeIndex.exists_lt_of_ne`). Different multi-indices give distinct nodes, and
+at positive degree the nodes commute with injective affine maps. Over an ordered field,
+positive-degree nodes lie in the closed simplex and belong to a face exactly when their coordinates
+outside that face vanish. These facts identify the degrees of freedom shared by adjacent simplicial
+finite elements.
 
 The definition uses a vector space as ambient space: at degree zero the sole node is the
 origin, so affine transport and containment are asserted only for positive degree.
@@ -33,9 +36,9 @@ No norm or full-dimensionality assumption is needed.
 
 ## References
 
-* A. Ern and J.-L. Guermond, *Finite Elements I: Approximation and Interpolation*,
+* A. Ern and J.-L. Guermond, _Finite Elements I: Approximation and Interpolation_,
   Proposition 7.12 and Lemma 7.13.
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_,
   third edition, Section 3.1 and (3.4.4).
 -/
 
@@ -47,7 +50,7 @@ open Finset
 
 namespace TauCeti
 
-/-- The integer barycentric multi-indices for the degree-`k` nodes of a `d`-simplex. -/
+/-- The integer barycentric multi-indices for the degree-{lean}`k` nodes of a {lean}`d`-simplex. -/
 abbrev LatticeIndex (d k : ℕ) :=
   {α : Fin (d + 1) → ℕ // α ∈ Finset.Nat.antidiagonalTuple (d + 1) k}
 
@@ -55,7 +58,7 @@ namespace LatticeIndex
 
 variable {d k : ℕ}
 
-/-- The number of degree-`k` multi-indices for a `d`-simplex. -/
+/-- The number of degree-{lean}`k` multi-indices for a {lean}`d`-simplex. -/
 theorem card (d k : ℕ) : Fintype.card (LatticeIndex d k) = (k + d).choose d := by
   classical
   let e : LatticeIndex d k ≃ ↥((univ : Finset (Fin (d + 1))).finsuppAntidiag k) :=
@@ -169,7 +172,7 @@ open TauCeti
 variable {R V W : Type*} [Field R] [AddCommGroup V] [Module R V]
   [AddCommGroup W] [Module R W] {d k : ℕ}
 
-/-- The Lagrange node indexed by `α`, with weighted-sum coefficients `α i / k`,
+/-- The Lagrange node indexed by {lean}`α`, with weighted-sum coefficients $`\alpha i / k`,
 which are barycentric weights at positive degree in characteristic zero.
 At degree zero this is the origin. -/
 def node (K : Affine.Simplex R V d) (k : ℕ) (α : LatticeIndex d k) : V :=
@@ -201,8 +204,8 @@ theorem node_mem_closedInterior [LinearOrder R] [IsStrictOrderedRing R]
     K.affineCombination_mem_closedInterior_iff (α.sum_div_eq_one (R := R) hk)]
   exact α.div_mem_Icc (R := R)
 
-/-- At positive degree, the barycentric coordinates of the node indexed by `α` relative to a
-spanning simplex are `α i / k`. -/
+/-- At positive degree, the barycentric coordinates of the node indexed by {lean}`α` relative to a
+spanning simplex are $`\alpha i / k`. -/
 @[simp]
 theorem coord_affineBasis_node [CharZero R] (K : Affine.Simplex R V d)
     (hK : affineSpan R (Set.range K.points) = ⊤) (hk : 0 < k) (α : LatticeIndex d k)

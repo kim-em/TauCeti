@@ -11,38 +11,43 @@ import Mathlib.Analysis.Normed.Group.Real
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 import TauCeti.Algebra.Order.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contractive and total variation diminishing schemes
 
-An operator `S` on real grid functions is an `ℓ¹` contraction on the data with values in a set
-`I` (`TauCeti.IsL1ContractiveOn`) if `∑ ‖S v - S w‖ₑ ≤ ∑ ‖v - w‖ₑ` in `ℝ≥0∞`, total variation
-diminishing on `I` (`TauCeti.IsTVDOn`) if `gridTV (S v) ≤ gridTV v`, and monotonicity preserving
-on `I` (`TauCeti.IsMonotonicityPreservingOn`) if it maps monotone (antitone) data of finite
-variation to monotone (antitone) grid functions. Monotonicity on `I` is written, as in
-`TauCeti.NumericalAnalysis.ConservationLaws.MonotoneScheme`, as `MonotoneOn` the set
-`Set.univ.pi fun _ ↦ I` of grid functions.
+An operator $`S` on real grid functions is an $`\mathcal{l}^1` contraction on the data with values
+in a set $`I` ({forward}`TauCeti.IsL1ContractiveOn`) if
+$`\sum \|S(v) - S(w)\|_e \le \sum \|v - w\|_e` in $`\mathbb{R}\ge0\infty`, total variation
+diminishing on $`I` ({forward}`TauCeti.IsTVDOn`) if
+$`\operatorname{gridTV}(S(v)) \le \operatorname{gridTV}(v)`, and monotonicity preserving on $`I`
+({forward}`TauCeti.IsMonotonicityPreservingOn`) if it maps monotone (antitone) data of finite
+variation to monotone (antitone) grid functions. Monotonicity on $`I` is written, as in
+{module -checked}`TauCeti.NumericalAnalysis.ConservationLaws.MonotoneScheme`, as {name}`MonotoneOn`
+the set {forward_lean}`Set.univ.pi fun _ ↦ I` of grid functions.
 
 ## Main results
 
-* `TauCeti.IsTVDOn.iterate`: the iterates of a total variation diminishing operator that preserves
-  the admissible data are total variation diminishing.
-* `TauCeti.conservativeUpdate_mem_Icc_of_monotoneOn`: a conservative update monotone on the data
-  with values in `[m, M]` maps such data to such data.
-* `TauCeti.isL1ContractiveOn_of_monotoneOn` (Crandall–Tartar): a conservative update with
-  locally Lipschitz flux that is monotone on the data with values in `[m, M]` is an `ℓ¹`
-  contraction there.
-* `TauCeti.isTVDOn_of_isL1ContractiveOn`: an `ℓ¹` contraction that commutes with translation is
-  total variation diminishing.
-* `TauCeti.isMonotonicityPreservingOn_of_isTVDOn`: a total variation diminishing conservative
-  update with continuous flux preserves monotonicity.
+* {forward}`TauCeti.IsTVDOn.iterate`: the iterates of a total variation diminishing operator that
+  preserves the admissible data are total variation diminishing.
+* {forward}`TauCeti.conservativeUpdate_mem_Icc_of_monotoneOn`: a conservative update monotone on the
+  data with values in $`[m, M]` maps such data to such data.
+* {forward}`TauCeti.isL1ContractiveOn_of_monotoneOn` (Crandall–Tartar): a conservative update with
+  locally Lipschitz flux that is monotone on the data with values in $`[m, M]` is an
+  $`\mathcal{l}^1` contraction there.
+* {forward}`TauCeti.isTVDOn_of_isL1ContractiveOn`: an $`\mathcal{l}^1` contraction that commutes
+  with translation is total variation diminishing.
+* {forward}`TauCeti.isMonotonicityPreservingOn_of_isTVDOn`: a total variation diminishing
+  conservative update with continuous flux preserves monotonicity.
 
 The monotonicity of the Lax–Friedrichs scheme under the CFL condition is
-`TauCeti.monotoneOn_conservativeUpdate_laxFriedrichsFlux`.
+{name (scope := "TauCeti.NumericalAnalysis.ConservationLaws.MonotoneScheme")}`TauCeti.monotoneOn_conservativeUpdate_laxFriedrichsFlux`.
 
 ## References
 
-* H. Holden and N. H. Risebro, *Front Tracking for Hyperbolic Conservation Laws*, 2nd ed.,
+* H. Holden and N. H. Risebro, _Front Tracking for Hyperbolic Conservation Laws_, 2nd ed.,
   Springer, 2015: Lemma 2.13, p. 82 (Crandall–Tartar), Theorem 3.6, pp. 107–108.
 * M. G. Crandall and L. Tartar, *Some relations between nonexpansive and order preserving
   mappings*, Proceedings of the American Mathematical Society 78 (1980), 385–390.
@@ -57,28 +62,28 @@ namespace TauCeti
 
 section Properties
 
-/-- A grid operator is an `ℓ¹` contraction on the data with values in `I`. -/
+/-- A grid operator is an $`\mathcal{l}^1` contraction on the data with values in {lean}`I`. -/
 def IsL1ContractiveOn (S : (ℤ → ℝ) → ℤ → ℝ) (I : Set ℝ) : Prop :=
   ∀ v w : ℤ → ℝ, (∀ j, v j ∈ I) → (∀ j, w j ∈ I) →
     ∑' j, ‖S v j - S w j‖ₑ ≤ ∑' j, ‖v j - w j‖ₑ
 
-/-- The defining condition of `IsL1ContractiveOn`. -/
+/-- The defining condition of {name}`IsL1ContractiveOn`. -/
 theorem isL1ContractiveOn_iff {S : (ℤ → ℝ) → ℤ → ℝ} {I : Set ℝ} :
     IsL1ContractiveOn S I ↔ ∀ v w : ℤ → ℝ, (∀ j, v j ∈ I) → (∀ j, w j ∈ I) →
       ∑' j, ‖S v j - S w j‖ₑ ≤ ∑' j, ‖v j - w j‖ₑ :=
   Iff.rfl
 
-/-- A grid operator is total variation diminishing on the data with values in `I`. -/
+/-- A grid operator is total variation diminishing on the data with values in {lean}`I`. -/
 def IsTVDOn (S : (ℤ → ℝ) → ℤ → ℝ) (I : Set ℝ) : Prop :=
   ∀ v : ℤ → ℝ, (∀ j, v j ∈ I) → gridTV (S v) ≤ gridTV v
 
-/-- The defining condition of `IsTVDOn`. -/
+/-- The defining condition of {name}`IsTVDOn`. -/
 theorem isTVDOn_iff {S : (ℤ → ℝ) → ℤ → ℝ} {I : Set ℝ} :
     IsTVDOn S I ↔ ∀ v : ℤ → ℝ, (∀ j, v j ∈ I) → gridTV (S v) ≤ gridTV v :=
   Iff.rfl
 
-/-- If `S` is total variation diminishing on the data with values in `I` and maps such data to such
-data, then so are its iterates. -/
+/-- If {lean}`S` is total variation diminishing on the data with values in {lean}`I` and maps such
+data to such data, then so are its iterates. -/
 theorem IsTVDOn.iterate {S : (ℤ → ℝ) → ℤ → ℝ} {I : Set ℝ} (hS : IsTVDOn S I)
     (hI : MapsTo S (univ.pi fun _ ↦ I) (univ.pi fun _ ↦ I)) (n : ℕ) : IsTVDOn S^[n] I := by
   refine isTVDOn_iff.2 fun v hv ↦ ?_
@@ -89,12 +94,12 @@ theorem IsTVDOn.iterate {S : (ℤ → ℝ) → ℤ → ℝ} {I : Set ℝ} (hS : 
     exact (isTVDOn_iff.1 hS _ fun j ↦ hI.iterate n (fun j _ ↦ hv j) j (mem_univ j)).trans ih
 
 /-- A grid operator preserves the monotonicity of data of finite variation with values
-in `I`. -/
+in {lean}`I`. -/
 def IsMonotonicityPreservingOn (S : (ℤ → ℝ) → ℤ → ℝ) (I : Set ℝ) : Prop :=
   ∀ v : ℤ → ℝ, (∀ j, v j ∈ I) → gridTV v ≠ ⊤ →
     (Monotone v → Monotone (S v)) ∧ (Antitone v → Antitone (S v))
 
-/-- The defining condition of `IsMonotonicityPreservingOn`. -/
+/-- The defining condition of {name}`IsMonotonicityPreservingOn`. -/
 theorem isMonotonicityPreservingOn_iff {S : (ℤ → ℝ) → ℤ → ℝ} {I : Set ℝ} :
     IsMonotonicityPreservingOn S I ↔ ∀ v : ℤ → ℝ, (∀ j, v j ∈ I) → gridTV v ≠ ⊤ →
       (Monotone v → Monotone (S v)) ∧ (Antitone v → Antitone (S v)) :=
@@ -106,7 +111,7 @@ section CrandallTartar
 
 variable {p q : ℕ}
 
-/-- A conservative update monotone on the data with values in `[m, M]` maps such data to such
+/-- A conservative update monotone on the data with values in $`[m, M]` maps such data to such
 data, since constants are fixed points. -/
 theorem conservativeUpdate_mem_Icc_of_monotoneOn {R : Type*} [NonUnitalNonAssocRing R] [Preorder R]
     {F : (Fin (p + q + 1) → R) → R} {μ m M : R}
@@ -120,8 +125,9 @@ theorem conservativeUpdate_mem_Icc_of_monotoneOn {R : Type*} [NonUnitalNonAssocR
 
 variable {F : (Fin (p + q + 1) → ℝ) → ℝ} {μ : ℝ}
 
-/-- **Crandall–Tartar.** A conservative update monotone on data with values in `[m, M]` is an
-`ℓ¹` contraction there if the flux is locally Lipschitz on the corresponding stencil box. -/
+/-- *Crandall–Tartar.* A conservative update monotone on data with values in $`[m, M]` is an
+$`\mathcal{l}^1` contraction there if the flux is locally Lipschitz on the corresponding stencil
+box. -/
 theorem isL1ContractiveOn_of_monotoneOn {m M : ℝ}
     (hF : LocallyLipschitzOn (univ.pi fun _ ↦ Icc m M) F)
     (hmono : MonotoneOn (conservativeUpdate p q F μ) (univ.pi fun _ ↦ Icc m M)) :
@@ -153,7 +159,8 @@ theorem isL1ContractiveOn_of_monotoneOn {m M : ℝ}
 
 end CrandallTartar
 
-/-- An `ℓ¹` contraction that commutes with translation is total variation diminishing. -/
+/-- An $`\mathcal{l}^1` contraction that commutes with translation is total variation diminishing.
+-/
 theorem isTVDOn_of_isL1ContractiveOn {S : (ℤ → ℝ) → ℤ → ℝ} {I : Set ℝ}
     (hS : ∀ v j, S (fun i ↦ v (i + 1)) j = S v (j + 1)) (hL : IsL1ContractiveOn S I) :
     IsTVDOn S I := by

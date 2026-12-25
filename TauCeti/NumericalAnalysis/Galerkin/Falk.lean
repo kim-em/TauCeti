@@ -7,42 +7,48 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Normed.Operator.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Falk's estimate for variational inequalities
 
-Let `A : V →L[ℝ] StrongDual ℝ V` be a bounded bilinear form on a real seminormed space, coercive
-with constant `α > 0`, and let `f` be a bounded linear functional. If `u` solves the
-variational inequality `f (v - u) ≤ A u (v - u)` for all `v ∈ K` and `u_h` solves it on a second
-set `K_h` (possibly outside `K`), then for all `v ∈ K` and `v_h ∈ K_h`
+Let $`A`, a continuous $`\mathbb{R}`-linear map from $`V` to its strong dual, be a bounded bilinear
+form on a real seminormed space, coercive with constant $`\alpha > 0`, and let $`f` be a bounded
+linear functional. If $`u` solves the variational inequality $`f (v - u) \le A u (v - u)` for all
+$`v \in K` and $`u_h` solves it on a second set $`K_h` (possibly outside $`K`), then for all
+$`v \in K` and $`v_h \in K_h`
 
-  `(α / 2) ‖u - u_h‖² ≤ ‖A u - f‖ (‖u_h - v‖ + ‖u - v_h‖) + (‖A‖² / (2 α)) ‖u - v_h‖²`.
+  $`(\alpha / 2) \|u - u_h\|^2 \le \|A u - f\| (\|u_h - v\| + \|u - v_h\|) + (\|A\|^2 / (2 \alpha)) \|u - v_h\|^2`.
 
-The ambient and pivot seminorms need not separate points.
-The sets `K` and `K_h` are arbitrary: convexity is what makes the variational inequalities
-solvable, but the estimate does not use it. Both estimates below are instances of
-`TauCeti.falk_error_le_of_abs_residual_le`, in which the residual `A u - f` is measured by an
-arbitrary function `ρ` that bounds its absolute values. The statements also allow `α = 0`,
-where `‖A‖² / (2 α) = 0` and they hold trivially.
+The ambient and pivot seminorms need not separate points. The sets $`K` and $`K_h` are arbitrary:
+convexity is what makes the variational inequalities solvable, but the estimate does not use it.
+Both estimates below are instances of {forward}`TauCeti.falk_error_le_of_abs_residual_le`, in which
+the residual $`A u - f` is measured by an arbitrary function $`\rho` that bounds its absolute
+values. The statements also allow $`\alpha = 0`, where $`\|A\|^2 / (2 \alpha) = 0` and they hold
+trivially.
 
 ## Main results
 
-* `TauCeti.falk_error_le_of_abs_residual_le`: Falk's estimate with the residual bounded by an
-  arbitrary function `ρ`.
-* `TauCeti.falk_obstacle_error_le`: Falk's estimate, with the residual measured in the dual norm.
-* `TauCeti.falk_obstacle_error_le_of_pivot`: if `A u - f = ⟪g, J ·⟫` for a bounded linear map
-  `J : V → H` into a real inner product space, the residual terms are measured in `H`.
+* {forward}`TauCeti.falk_error_le_of_abs_residual_le`: Falk's estimate with the residual bounded by
+  an arbitrary function $`\rho`.
+* {forward}`TauCeti.falk_obstacle_error_le`: Falk's estimate, with the residual measured in the dual
+  norm.
+* {forward}`TauCeti.falk_obstacle_error_le_of_pivot`: if $`A u - f = \langle g, J \cdot \rangle` for
+  a bounded linear map $`J : V \to H` into a real inner product space, the residual terms are
+  measured in $`H`.
 
 ## References
 
-* S. Bartels, *Numerical Approximation of Partial Differential Equations*, Springer, 2016,
+* S. Bartels, _Numerical Approximation of Partial Differential Equations_, Springer, 2016,
   Theorem 5.7 and Remark 5.4.
-* R. S. Falk, *Error estimates for the approximation of a class of variational inequalities*,
+* R. S. Falk, _Error estimates for the approximation of a class of variational inequalities_,
   Math. Comp. 28 (1974), 963–971.
 
-The proof is adapted from `NASC.falk_obstacle_error_le` in
-`NASC/VariationalEigenproblems/ErrorEstimates.lean` of lean-NASC
-(https://github.com/bjbraams/lean-NASC).
+The proof is adapted from the source's corresponding Falk estimate in
+[NASC/VariationalEigenproblems/ErrorEstimates.lean](https://github.com/bjbraams/lean-NASC/blob/main/NASC/VariationalEigenproblems/ErrorEstimates.lean)
+of lean-NASC (https://github.com/bjbraams/lean-NASC).
 -/
 
 public section
@@ -53,12 +59,13 @@ namespace TauCeti
 
 variable {V : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **Falk's estimate** with an arbitrary bound `ρ` on the residual: if `|(A u - f) w| ≤ ρ w` for
-all `w`, `A` is coercive with constant `α ≥ 0`, `f (v - u) ≤ A u (v - u)` and
-`f (v_h - u_h) ≤ A u_h (v_h - u_h)`, then
-`(α / 2) ‖u - u_h‖² ≤ ρ (u_h - v) + ρ (u - v_h) + (‖A‖² / (2 α)) ‖u - v_h‖²`. For `α = 0` the
-last term is `0` (division by zero) and the estimate only says that the right side is
-nonnegative. -/
+/-- *Falk's estimate* with an arbitrary bound {lean}`ρ` on the residual: if
+$`|(A u - f) w| \le \rho w` for all $`w`, {lean}`A` is coercive with constant $`\alpha \ge 0`,
+{lean}`f (v - u) ≤ A u (v - u)` and $`f (v_h - u_h) \le A u_h (v_h - u_h)`, then
+$`(\alpha / 2) \|u - u_h\|^2 \le \rho(u_h - v) + \rho(u - v_h) + (\|A\|^2 / (2 \alpha)) \|u - v_h\|^2`.
+For $`\alpha = 0` the last term is $`0` (division by zero) and the estimate only says that the right
+side is nonnegative.
+-/
 theorem falk_error_le_of_abs_residual_le (A : V →L[ℝ] StrongDual ℝ V) (f : StrongDual ℝ V)
     {α : ℝ} (hα : 0 ≤ α) (hcoerce : ∀ v, α * ‖v‖ ^ 2 ≤ A v v) {u uh v vh : V} {ρ : V → ℝ}
     (hρ : ∀ w, |(A u - f) w| ≤ ρ w) (hsol : f (v - u) ≤ A u (v - u))
@@ -95,11 +102,12 @@ theorem falk_error_le_of_abs_residual_le (A : V →L[ℝ] StrongDual ℝ V) (f :
     nlinarith [sq_nonneg (α * ‖e‖ - ‖A‖ * ‖d‖)]
   linarith only [hcoerce e, hre, hrd, hAe, hdis, he₁, he₂, hyoung]
 
-/-- **Falk's estimate**: for a coercive bounded form `A` with constant `α ≥ 0`, a solution `u` of
-the variational inequality on `K`, a solution `u_h` of the variational inequality on a second set
-`K_h` (not necessarily contained in `K`), and any `v ∈ K`, `v_h ∈ K_h`,
-`(α / 2) ‖u - u_h‖² ≤ ‖A u - f‖ (‖u_h - v‖ + ‖u - v_h‖) + (‖A‖² / (2 α)) ‖u - v_h‖²`; for
-`α = 0` the last term is `0` and the estimate is trivial. -/
+/-- *Falk's estimate*: for a coercive bounded form {lean}`A` with constant $`\alpha \ge 0`, a
+solution {lean}`u` of the variational inequality on {lean}`K`, a solution $`u_h` of the variational
+inequality on a second set $`K_h` (not necessarily contained in {lean}`K`), and any $`v \in K`,
+$`v_h \in K_h`,
+$`(\alpha / 2) \|u - u_h\|^2 \le \|A u - f\| (\|u_h - v\| + \|u - v_h\|) + (\|A\|^2 / (2 \alpha)) \|u - v_h\|^2`;
+for $`\alpha = 0` the last term is $`0` and the estimate is trivial. -/
 theorem falk_obstacle_error_le (A : V →L[ℝ] StrongDual ℝ V) (f : StrongDual ℝ V) {α : ℝ}
     (hα : 0 ≤ α) (hcoerce : ∀ v, α * ‖v‖ ^ 2 ≤ A v v) (K Kh : Set V) {u uh : V}
     (hsol : ∀ v ∈ K, f (v - u) ≤ A u (v - u))
@@ -112,11 +120,11 @@ theorem falk_obstacle_error_le (A : V →L[ℝ] StrongDual ℝ V) (f : StrongDua
     (fun w ↦ by simpa only [Real.norm_eq_abs] using (A u - f).le_opNorm w) (hsol v hv)
     (hdisc vh hvh)
 
-/-- **Falk's estimate with a pivot space**: if the residual `A u - f` is represented as
-`w ↦ ⟪g, J w⟫` by some `g ∈ H` through a bounded linear map `J : V → H` into a real seminormed
-inner product space, the residual terms are measured in `H`:
-`(α / 2) ‖u - u_h‖² ≤ ‖g‖ (‖J (u_h - v)‖ + ‖J (u - v_h)‖) + (‖A‖² / (2 α)) ‖u - v_h‖²`,
-for a coercive bounded form `A` with constant `α ≥ 0` (trivial for `α = 0`). -/
+/-- *Falk's estimate with a pivot space*: if the residual {lean}`A u - f` is represented as
+{lean}`fun w ↦ ⟪g, J w⟫_ℝ` by some $`g \in H` through a bounded linear map $`J : V \to H` into a
+real seminormed inner product space, the residual terms are measured in {lean}`H`:
+$`(\alpha / 2) \|u - u_h\|^2 \le \|g\| (\|J(u_h - v)\| + \|J(u - v_h)\|) + (\|A\|^2 / (2 \alpha)) \|u - v_h\|^2`,
+for a coercive bounded form {lean}`A` with constant $`\alpha \ge 0` (trivial for $`\alpha = 0`). -/
 theorem falk_obstacle_error_le_of_pivot {H : Type*} [SeminormedAddCommGroup H]
     [InnerProductSpace ℝ H] (A : V →L[ℝ] StrongDual ℝ V) (f : StrongDual ℝ V) {α : ℝ}
     (hα : 0 ≤ α) (hcoerce : ∀ v, α * ‖v‖ ^ 2 ≤ A v v) (J : V →L[ℝ] H) (K Kh : Set V) {u uh : V}

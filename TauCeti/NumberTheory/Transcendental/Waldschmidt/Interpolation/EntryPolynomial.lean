@@ -11,61 +11,69 @@ import TauCeti.Algebra.MvPolynomial.Degrees
 import TauCeti.Algebra.MvPolynomial.PDeriv
 import TauCeti.Data.Nat.Choose.Bounds
 import TauCeti.RingTheory.MvPolynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The entries of Waldschmidt's interpolation matrix as polynomials in the coefficients
 
-The entry of the operator `P(∂/∂z₀)` on Waldschmidt's auxiliary function
-`F(z) exp(t (z₀ + λ₁ z₁ + ⋯ + λ_{m-1} z_{m-1}))` at the grid point `s · y` is
+The entry of the operator $`P(\partial/\partial z_0)` on Waldschmidt's auxiliary function
+$`F(z) \exp(t (z_0 + \lambda_1 z_1 + \cdots + \lambda_{m-1} z_{m-1}))` at the grid point
+$`s \cdot y` is
 
-`γ_P = (∑ₖ P^{[k]}(t) (∂ᵏF/∂z₀ᵏ)(s · y)) α₁^(t s₁) ⋯ αₘ^(t sₘ)`
+$`\gamma_P = \left(\sum_k P^{[k]}(t) \frac{\partial^k F}{\partial z_0^k}(s \cdot y)\right) \alpha_1^{t s_1} \cdots \alpha_m^{t s_m}`
 
-(`TauCeti.waldschmidtOperatorEntry_eq_sum_hasseDeriv`). The coordinates `sₘ β₀` and
-`sⱼ + sₘ βⱼ` of the grid point are polynomials of degree at most one in the coefficients
-`β = (β₀, …, β_{m-1})` of the normalized linear form, so the first factor is the value at `β` of
-a polynomial `E_P` in `m` variables: the polynomial obtained by substituting
-`X₀ ↦ sₘ X₀` and `Xⱼ ↦ sⱼ + sₘ Xⱼ` into `∑ₖ P^{[k]}(t) ∂ᵏF/∂X₀ᵏ`
-(`TauCeti.waldschmidtEntryPolynomial t s P F`). For the arithmetic lower bound on a nonzero minor
-of the interpolation matrix, Liouville's inequality is applied to polynomials in `β` and the
-`αⱼ` (`Height.logHeight₁_aeval_le`); it needs the total degree, a common denominator and the
-length (the sum of the absolute values of the coefficients) of `E_P`. This file supplies the
-three, following Waldschmidt's Lemma 9.11:
+({name}`TauCeti.waldschmidtOperatorEntry_eq_sum_hasseDeriv`). The coordinates $`s_m \beta_0` and
+$`s_j + s_m \beta_j` of the grid point are polynomials of degree at most one in the coefficients
+$`\beta = (\beta_0, \ldots, \beta_{m-1})` of the normalized linear form, so the first factor is the
+value at $`\beta` of a polynomial $`E_P` in $`m` variables: the polynomial obtained by substituting
+$`X_0 \mapsto s_m X_0` and $`X_j \mapsto s_j + s_m X_j` into
+$`\sum_k P^{[k]}(t) \, \partial^k F/\partial X_0^k` ({forward}`TauCeti.waldschmidtEntryPolynomial`
+applied to $`t`, $`s`, $`P` and $`F`). For the arithmetic lower bound on a nonzero minor of the
+interpolation matrix, Liouville's inequality is applied to polynomials in $`\beta` and the
+$`\alpha_j`
+({name (scope := "TauCeti.NumberTheory.Height.Evaluation")}`Height.logHeight₁_aeval_le`); it needs
+the total degree, a common denominator and the length (the sum of the absolute values of the
+coefficients) of $`E_P`. This file supplies the three, following Waldschmidt's Lemma 9.11:
 
-* **degree:** `E_P` has total degree at most that of `F`
-  (`TauCeti.totalDegree_waldschmidtEntryPolynomial_le`);
-* **denominator:** if `F` has coefficients in a subring `A` and degree at most `T` in `X₀`, and
-  `c P^{[k]}(t) ∈ A` for `k ≤ T`, then `c E_P` has coefficients in `A`
-  (`Subring.coeff_smul_waldschmidtEntryPolynomial_mem`);
-* **length:** over a seminormed ring, if `‖P^{[k]}(t)‖ ≤ H` for all `k`, then
-  `ℓ(E_P) ≤ H ∑_μ ‖F_μ‖ (μ₀ + ‖sₘ‖) ^ μ₀ ∏_{1 ≤ j < m} (‖sⱼ‖ + ‖sₘ‖) ^ μⱼ`
-  (`TauCeti.l1Norm_waldschmidtEntryPolynomial_le`).
+* *degree:* $`E_P` has total degree at most that of $`F`
+  ({forward}`TauCeti.totalDegree_waldschmidtEntryPolynomial_le`);
+* *denominator:* if $`F` has coefficients in a subring $`A` and degree at most $`T` in $`X_0`, and
+  $`c P^{[k]}(t) \in A` for $`k \le T`, then $`c E_P` has coefficients in $`A`
+  ({forward}`Subring.coeff_smul_waldschmidtEntryPolynomial_mem`);
+* *length:* over a seminormed ring, if $`\|P^{[k]}(t)\| \le H` for all $`k`, then
+  $`\mathcal{l}(E_P) \le H \sum_{\mu} \|F_{\mu}\| (\mu_0 + \|s_m\|)^{\mu}_0 \prod_{1 \le j < m} (\|s_j\| + \|s_m\|)^{\mu}_j`
+  ({forward}`TauCeti.l1Norm_waldschmidtEntryPolynomial_le`).
 
-The degree and the length do not depend on the coefficients `β`, which enter Liouville's
+The degree and the length do not depend on the coefficients $`\beta`, which enter Liouville's
 inequality only through their heights.
 
-For the columns `δ_k(∂/∂z₀; σ)` built from Baker's binomial polynomials, the Hasse derivatives
-`δ_k^{[κ]}(t; σ)` are bounded by `TauCeti.abs_eval_hasseDeriv_waldschmidtDeltaOperator_le` and
-have the denominators of
-`TauCeti.pow_mul_eval_hasseDeriv_waldschmidtDeltaOperator_mem_range_intCast`; combining gives the
-length and denominator of the entry polynomials of the general case of the measure, whose rows are
-polynomials with integral coefficients, such as the monomials `z^τ`
-(`TauCeti.l1Norm_waldschmidtEntryPolynomial_waldschmidtDeltaOperator_le` and
-`TauCeti.coeff_pow_smul_waldschmidtEntryPolynomial_waldschmidtDeltaOperator_mem_range_intCast`).
+For the columns $`\delta_k(\partial/\partial z_0; \sigma)` built from Baker's binomial polynomials,
+the Hasse derivatives $`\delta_k^{[\kappa]}(t; \sigma)` are bounded by
+{name}`TauCeti.abs_eval_hasseDeriv_waldschmidtDeltaOperator_le` and have the denominators of
+{name}`TauCeti.pow_mul_eval_hasseDeriv_waldschmidtDeltaOperator_mem_range_intCast`; combining gives
+the length and denominator of the entry polynomials of the general case of the measure, whose rows
+are polynomials with integral coefficients, such as the monomials $`z^{\tau}`
+({forward}`TauCeti.l1Norm_waldschmidtEntryPolynomial_waldschmidtDeltaOperator_le` and
+{forward}`TauCeti.coeff_pow_smul_waldschmidtEntryPolynomial_waldschmidtDeltaOperator_mem_range_intCast`).
 
 ## Main definitions
 
-* `TauCeti.waldschmidtEntryPolynomial t s P`: the linear map `F ↦ E_P`.
+* {forward}`TauCeti.waldschmidtEntryPolynomial` applied to $`t`, $`s` and $`P`: the linear map
+  $`F \mapsto E_P`.
 
 ## Main results
 
-* `TauCeti.waldschmidtOperatorEntry_map_algebraMap`: the entry is `E_P(β) α₁^(t s₁) ⋯ αₘ^(t sₘ)`.
-* `TauCeti.totalDegree_waldschmidtEntryPolynomial_le`: the total degree bound.
-* `Subring.coeff_smul_waldschmidtEntryPolynomial_mem`: the denominator bound.
-* `TauCeti.l1Norm_waldschmidtEntryPolynomial_le`: the length bound.
+* {forward}`TauCeti.waldschmidtOperatorEntry_map_algebraMap`: the entry is
+  $`E_P(\beta) \alpha_1^{t s_1} \cdots \alpha_m^{t s_m}`.
+* {forward}`TauCeti.totalDegree_waldschmidtEntryPolynomial_le`: the total degree bound.
+* {forward}`Subring.coeff_smul_waldschmidtEntryPolynomial_mem`: the denominator bound.
+* {forward}`TauCeti.l1Norm_waldschmidtEntryPolynomial_le`: the length bound.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Springer (2000),
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Springer (2000),
   §9.2.1, Lemma 9.11, and §9.3.2.
 -/
 
@@ -81,18 +89,20 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- The entry of the operator `P(∂/∂z₀)` of Waldschmidt's interpolation matrix, on the row of the
-polynomial `F` with exponent `t` and at the grid point `s · y`, as a polynomial in the
-coefficients `β = (β₀, …, β_{m-1})`: the polynomial `∑ₖ P^{[k]}(t) (∂ᵏF/∂X₀ᵏ)(s · X)`, where
-`s · X = (sₘ X₀, s₁ + sₘ X₁, …, s_{m-1} + sₘ X_{m-1})` is the grid point with indeterminate
-coefficients. It is linear in `F`. Its value at `β`, times `α₁^(t s₁) ⋯ αₘ^(t sₘ)`, is the entry
-`TauCeti.waldschmidtOperatorEntry` (`TauCeti.waldschmidtOperatorEntry_map_algebraMap`). -/
+/-- The entry of the operator $`P(\partial/\partial z_0)` of Waldschmidt's interpolation matrix, on
+the row of the polynomial $`F` with exponent {lean}`t` and at the grid point $`s \cdot y`, as a
+polynomial in the coefficients $`\beta = (\beta_0, \ldots, \beta_{m-1})`: the polynomial
+$`\sum_k P^{[k]}(t) \frac{\partial^k F}{\partial X_0^k}(s \cdot X)`, where
+$`s \cdot X = (s_m X_0, s_1 + s_m X_1, \ldots, s_{m-1} + s_m X_{m-1})` is the grid point with
+indeterminate coefficients. It is linear in $`F`. Its value at $`\beta`, times
+$`\alpha_1^{t s_1} \cdots \alpha_m^{t s_m}`, is the entry {name}`TauCeti.waldschmidtOperatorEntry`
+({forward}`TauCeti.waldschmidtOperatorEntry_map_algebraMap`). -/
 noncomputable def waldschmidtEntryPolynomial (t : ℤ) (s : Fin (n + 1) → ℤ) (P : Polynomial R) :
     MvPolynomial (Fin (n + 1)) R →ₗ[R] MvPolynomial (Fin (n + 1)) R :=
   ∑ k ∈ range (P.natDegree + 1), (Polynomial.hasseDeriv k P).eval (t : R) •
     ((aeval (waldschmidtPoint X s)).toLinearMap ∘ₗ (pderiv 0).toLinearMap ^ k)
 
-/-- The defining formula of `waldschmidtEntryPolynomial t s P F`. -/
+/-- The defining formula of {lean}`waldschmidtEntryPolynomial t s P F`. -/
 theorem waldschmidtEntryPolynomial_apply (t : ℤ) (s : Fin (n + 1) → ℤ) (P : Polynomial R)
     (F : MvPolynomial (Fin (n + 1)) R) :
     waldschmidtEntryPolynomial t s P F = ∑ k ∈ range (P.natDegree + 1),
@@ -118,8 +128,8 @@ private theorem totalDegree_waldschmidtPoint_X_le (s : Fin (n + 1) → ℤ) (i :
     rw [waldschmidtPoint_apply_succ]
     exact (totalDegree_add _ _).trans (max_le ((hz _).trans_le zero_le_one) (hCX _ k.succ))
 
-/-- **The degree of the entry polynomials.** The entry polynomial of `F` has total degree at most
-that of `F`. -/
+/-- *The degree of the entry polynomials.* The entry polynomial of {lean}`F` has total degree at
+most that of {lean}`F`. -/
 theorem totalDegree_waldschmidtEntryPolynomial_le (t : ℤ) (s : Fin (n + 1) → ℤ)
     (P : Polynomial R) (F : MvPolynomial (Fin (n + 1)) R) :
     (waldschmidtEntryPolynomial t s P F).totalDegree ≤ F.totalDegree := by
@@ -128,10 +138,11 @@ theorem totalDegree_waldschmidtEntryPolynomial_le (t : ℤ) (s : Fin (n + 1) →
   exact aeval_mem_restrictTotalDegree _ (fun i _ ↦ totalDegree_waldschmidtPoint_X_le s i)
     ((mem_restrictTotalDegree _ _ _).2 ((totalDegree_iterate_pderiv_le 0 k F).trans tsub_le_self))
 
-/-- **The entry as a value of the entry polynomial.** Let `K` be a field that is an algebra over
-`R`. The entry of the operator `P(∂/∂z₀)` on the row of `F` with exponent `t`, at the grid point
-`s · y` built from `b = (β₀, …, β_{m-1})`, is the value at `b` of the entry polynomial of `F`
-times `α₁^(t s₁) ⋯ αₘ^(t sₘ)`. -/
+/-- *The entry as a value of the entry polynomial.* Let {lean}`K` be a field that is an algebra over
+{lean}`R`. The entry of the operator $`P(\partial/\partial z_0)` on the row of {lean}`F` with
+exponent {lean}`t`, at the grid point $`s \cdot y` built from $`b = (\beta_0, \ldots, \beta_{m-1})`,
+is the value at {lean}`b` of the entry polynomial of {lean}`F` times
+$`\alpha_1^{t s_1} \cdots \alpha_m^{t s_m}`. -/
 theorem waldschmidtOperatorEntry_map_algebraMap {K : Type*} [Field K] [Algebra R K]
     (α b : Fin (n + 1) → K) (t : ℤ) (s : Fin (n + 1) → ℤ) (F : MvPolynomial (Fin (n + 1)) R)
     (P : Polynomial R) :
@@ -153,9 +164,10 @@ theorem waldschmidtOperatorEntry_map_algebraMap {K : Type*} [Field K] [Algebra R
     simp [Algebra.smul_def, Polynomial.hasseDeriv_map, aeval_def, Polynomial.aeval_def,
       Polynomial.eval₂_at_intCast]
 
-/-- The entry of the operator `P(∂/∂z₀)` on the row of `F` with exponent `t`, at the grid point
-`s · y` built from `b = (β₀, …, β_{m-1})`, is the value at `b` of the entry polynomial of `F`
-times `α₁^(t s₁) ⋯ αₘ^(t sₘ)`. -/
+/-- The entry of the operator $`P(\partial/\partial z_0)` on the row of {lean}`F` with exponent
+{lean}`t`, at the grid point $`s \cdot y` built from $`b = (\beta_0, \ldots, \beta_{m-1})`, is the
+value at {lean}`b` of the entry polynomial of {lean}`F` times
+$`\alpha_1^{t s_1} \cdots \alpha_m^{t s_m}`. -/
 theorem waldschmidtOperatorEntry_eq_aeval {K : Type*} [Field K] (α b : Fin (n + 1) → K) (t : ℤ)
     (s : Fin (n + 1) → ℤ) (F : MvPolynomial (Fin (n + 1)) K) (P : Polynomial K) :
     waldschmidtOperatorEntry α b t s F P =
@@ -168,8 +180,8 @@ section Length
 
 variable {R : Type*} [SeminormedCommRing R] [NormOneClass R]
 
-/-- The length of the entry polynomial of a monomial `X^μ`, given a bound `H` on the Hasse
-derivatives of the operator at `t`. -/
+/-- The length of the entry polynomial of a monomial $`X^{\mu}`, given a bound {lean}`H` on the
+Hasse derivatives of the operator at {lean}`t`. -/
 private theorem l1Norm_waldschmidtEntryPolynomial_monomial_le {t : ℤ} {P : Polynomial R} {H : ℝ}
     (hP : ∀ k, ‖(Polynomial.hasseDeriv k P).eval (t : R)‖ ≤ H) (s : Fin (n + 1) → ℤ)
     (μ : Fin (n + 1) →₀ ℕ) :
@@ -225,9 +237,11 @@ private theorem l1Norm_waldschmidtEntryPolynomial_monomial_le {t : ℤ} {P : Pol
     _ ≤ (μ 0 + a) ^ μ 0 * B :=
         mul_le_mul_of_nonneg_right (Nat.sum_range_descFactorial_mul_pow_le _ _ (norm_nonneg _)) hB
 
-/-- **The length of the entry polynomials.** If the Hasse derivatives of the operator `P` at `t`
-have norm at most `H`, then the entry polynomial of `F = ∑_μ F_μ X^μ` has length at most
-`H ∑_μ ‖F_μ‖ (μ₀ + ‖sₘ‖) ^ μ₀ ∏_{1 ≤ j < m} (‖sⱼ‖ + ‖sₘ‖) ^ μⱼ`. -/
+/-- *The length of the entry polynomials.* If the Hasse derivatives of the operator {lean}`P` at
+{lean}`t` have norm at most {lean}`H`, then the entry polynomial of
+$`F = \sum_{\mu} F_{\mu} X^{\mu}` has length at most
+$`H \sum_{\mu} \|F_{\mu}\| (\mu_0 + \|s_m\|)^{\mu}_0 \prod_{1 \le j < m} (\|s_j\| + \|s_m\|)^{\mu}_j`.
+-/
 theorem l1Norm_waldschmidtEntryPolynomial_le {t : ℤ} {P : Polynomial R} {H : ℝ}
     (hP : ∀ k, ‖(Polynomial.hasseDeriv k P).eval (t : R)‖ ≤ H) (s : Fin (n + 1) → ℤ)
     (F : MvPolynomial (Fin (n + 1)) R) :
@@ -250,10 +264,10 @@ open TauCeti
 
 variable {n : ℕ} {R : Type*} [CommRing R] (A : Subring R)
 
-/-- **The denominator of the entry polynomials.** Let `F` have coefficients in the subring `A`
-and degree at most `T` in `X₀`, and let `c` clear the denominators of the Hasse derivatives of the
-operator at `t`, in the sense that `c P^{[k]}(t) ∈ A` for `k ≤ T`. Then `c` times the entry
-polynomial of `F` has coefficients in `A`. -/
+/-- *The denominator of the entry polynomials.* Let {lean}`F` have coefficients in the subring
+{lean}`A` and degree at most {lean}`T` in $`X_0`, and let {lean}`c` clear the denominators of the
+Hasse derivatives of the operator at {lean}`t`, in the sense that $`c P^{[k]}(t) \in A` for
+$`k \le T`. Then {lean}`c` times the entry polynomial of {lean}`F` has coefficients in {lean}`A`. -/
 theorem coeff_smul_waldschmidtEntryPolynomial_mem {t : ℤ} {s : Fin (n + 1) → ℤ}
     {P : Polynomial R} {F : MvPolynomial (Fin (n + 1)) R} {T : ℕ} {c : R}
     (hF : ∀ m, F.coeff m ∈ A) (hFT : F.degreeOf 0 ≤ T)
@@ -291,10 +305,10 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- **The denominator of the entry polynomials with delta-operator columns.** Let `F` have
-integral coefficients and degree at most `T` in `X₀`, let `k > 0` and let `L` be an integer
-divisible by each of `1, …, k`. Then `L ^ T` times the entry polynomial of `F` for the operator
-`δ_k(∂/∂z₀; σ)` has integral coefficients. -/
+/-- *The denominator of the entry polynomials with delta-operator columns.* Let {lean}`F` have
+integral coefficients and degree at most {lean}`T` in $`X_0`, let $`k > 0` and let {lean}`L` be an
+integer divisible by each of $`1, \ldots, k`. Then $`L^T` times the entry polynomial of {lean}`F`
+for the operator $`\delta_k(\partial/\partial z_0; \sigma)` has integral coefficients. -/
 theorem coeff_pow_smul_waldschmidtEntryPolynomial_waldschmidtDeltaOperator_mem_range_intCast
     {k : ℕ} (hk : 0 < k) {L : ℤ} (hL : ∀ j ∈ Icc 1 k, (j : ℤ) ∣ L)
     {F : MvPolynomial (Fin (n + 1)) ℚ} (hF : ∀ m, F.coeff m ∈ Set.range (Int.cast : ℤ → ℚ))
@@ -310,11 +324,12 @@ theorem coeff_pow_smul_waldschmidtEntryPolynomial_waldschmidtDeltaOperator_mem_r
   exact mul_mem (pow_mem (intCast_mem _ _) _) (hA.2
     (pow_mul_eval_hasseDeriv_waldschmidtDeltaOperator_mem_range_intCast hk hL σ κ t))
 
-/-- **The length of the entry polynomials with delta-operator columns.** Let `|t| ≤ N` and write
-`σ = k q + r` with `0 ≤ r < k`. Then the entry polynomial of `F = ∑_μ F_μ X^μ` for the operator
-`δ_k(∂/∂z₀; σ)` has length at most
-`2 ^ (q (N + k + 1) + (N + r + 1)) ∑_μ ‖F_μ‖ (μ₀ + ‖sₘ‖) ^ μ₀ ∏_{1 ≤ j < m} (‖sⱼ‖ + ‖sₘ‖) ^ μⱼ`,
-where `‖·‖` is the absolute value of `ℚ`. -/
+/-- *The length of the entry polynomials with delta-operator columns.* Let $`|t| \le N` and write
+$`\sigma = k q + r` with $`0 \le r < k`. Then the entry polynomial of
+$`F = \sum_{\mu} F_{\mu} X^{\mu}` for the operator $`\delta_k(\partial/\partial z_0; \sigma)` has
+length at most
+$`2^{q (N + k + 1) + (N + r + 1)} \sum_{\mu} \|F_{\mu}\| (\mu_0 + \|s_m\|)^{\mu}_0 \prod_{1 \le j < m} (\|s_j\| + \|s_m\|)^{\mu}_j`,
+where $`\|\cdot\|` is the absolute value of $`\mathbb{Q}`. -/
 theorem l1Norm_waldschmidtEntryPolynomial_waldschmidtDeltaOperator_le {N : ℕ} {t : ℤ}
     (ht : t.natAbs ≤ N) (k σ : ℕ) (s : Fin (n + 1) → ℤ) (F : MvPolynomial (Fin (n + 1)) ℚ) :
     (waldschmidtEntryPolynomial t s (waldschmidtDeltaOperator k σ) F).l1Norm ≤

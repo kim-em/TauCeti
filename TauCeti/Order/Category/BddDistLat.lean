@@ -7,13 +7,17 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Types.Filtered
 public import Mathlib.Order.Category.BddDistLat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filtered colimits of bounded distributive lattices
 
 The forgetful functor from bounded distributive lattices to types reflects filtered colimits: a
-cocone over a filtered diagram of bounded distributive lattices whose underlying cocone of types
-is a colimit is a colimit cocone in `BddDistLat` (`BddDistLat.isColimitOfIsColimitForget`).
+cocone over a filtered diagram of bounded distributive lattices whose underlying cocone of types is
+a colimit is a colimit cocone in {name}`BddDistLat`
+({forward}`BddDistLat.isColimitOfIsColimitForget`).
 
 Any two elements of such a colimit come from a common stage of the diagram, where the bounded
 lattice homomorphisms of the cocone carry their join and meet to the join and meet in the colimit.
@@ -34,7 +38,8 @@ namespace BddDistLat
 variable {J : Type v} [Category.{w} J] {F : J ⥤ BddDistLat.{u}}
   {c : Cocone F} (hc : IsColimit ((forget BddDistLat).mapCocone c))
 
-/-- The map of sets out of the cone point induced by a cocone `s`, through the colimit of types. -/
+/-- The map of sets out of the cone point induced by a cocone {lean}`s`, through the colimit of
+types. -/
 private noncomputable def descFun (s : Cocone F) : c.pt → s.pt :=
   fun x ↦ hc.desc ((forget BddDistLat).mapCocone s) x
 

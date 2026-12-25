@@ -9,41 +9,48 @@ public import TauCeti.Analysis.Matrix.GrowthFactor
 public import TauCeti.NumericalAnalysis.BackwardError.LU.Basic
 public import TauCeti.NumericalAnalysis.BackwardError.Triangular
 import TauCeti.Analysis.Matrix.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Backward error of the solution of a linear system by LU factorization
 
-A square system `A x = b` is solved in floating-point arithmetic by computing LU factors `L̂`, `Û`
-of `A` (`TauCeti.IsRoundedLU`), then solving `L̂ y = b` by forward substitution without divisions
-(`TauCeti.IsRoundedUnitForwardSubstitution`) and `Û x = y` by back substitution
-(`TauCeti.IsRoundedBackSubstitution`), every inner sum being evaluated in any order. If the
-diagonal of `Û` has no zero and `n u < 1`, the computed `x̂` solves a nearby system exactly:
-`(A + ΔA) x̂ = b` with `|ΔA| ≤ (3 γₙ + γₙ²) |L̂| |Û|` entrywise, where `γₙ = n u / (1 - n u)`.
+A square system $`A x = b` is solved in floating-point arithmetic by computing LU factors
+$`\hat{L}`, {forward_lean}`Û` of $`A` ({name}`TauCeti.IsRoundedLU`), then solving $`\hat{L} y = b`
+by forward substitution without divisions ({name}`TauCeti.IsRoundedUnitForwardSubstitution`) and
+$`\hat{U} x = y` by back substitution ({name}`TauCeti.IsRoundedBackSubstitution`), every inner sum
+being evaluated in any order. If the diagonal of {forward_lean}`Û` has no zero and $`n u < 1`, the
+computed $`\hat{x}` solves a nearby system exactly: $`(A + \Delta A) \hat{x} = b` with
+$`|\Delta A| \le (3 \gamma_n + \gamma_n^2) |\hat{L}| |\hat{U}|` entrywise, where
+$`\gamma_n = n u / (1 - n u)`.
 
-The right side involves the computed factors. It is replaced by a bound in terms of `A` in two
+The right side involves the computed factors. It is replaced by a bound in terms of $`A` in two
 cases: for nonnegative factors, where the solution has a small componentwise relative backward
-error, and for factors with `|l̂ᵢⱼ| ≤ 1` and `|ûᵢⱼ| ≤ ρ max |aₖₗ|`, where it has a small normwise
-backward error as long as `ρ` is moderate.
+error, and for factors with $`|\hat{l}_{ij}| \le 1` and $`|\hat{u}_{ij}| \le \rho \max |a_{kl}|`,
+where it has a small normwise backward error as long as $`\rho` is moderate.
 
 For Gaussian elimination with row interchanges, the results apply to the row-permuted matrix and
-right-hand side, as `TauCeti.IsRoundedLU` does.
+right-hand side, as {name}`TauCeti.IsRoundedLU` does.
 
 ## Main results
 
-* `TauCeti.IsRoundedLU.exists_solve_backwardError`: `|ΔA| ≤ (3 γₙ + γₙ²) |L̂| |Û|`.
-* `TauCeti.IsRoundedLU.exists_solve_backwardError_of_nonneg`: for nonnegative factors and
-  `n u < 1/2`, `|ΔA| ≤ (3 γₙ + γₙ²) / (1 - γₙ) · |A|`.
-* `TauCeti.IsRoundedLU.exists_solve_norm_le`: if `|l̂ᵢⱼ| ≤ 1` and `|ûᵢⱼ| ≤ ρ max |aₖₗ|`, then
-  `‖ΔA‖∞ ≤ n² (3 γₙ + γₙ²) ρ ‖A‖∞`.
+* {forward}`TauCeti.IsRoundedLU.exists_solve_backwardError`:
+  $`|\Delta A| \le (3 \gamma_n + \gamma_n^2) |\hat{L}| |\hat{U}|`.
+* {forward}`TauCeti.IsRoundedLU.exists_solve_backwardError_of_nonneg`: for nonnegative factors and
+  $`n u < 1/2`, $`|\Delta A| \le (3 \gamma_n + \gamma_n^2) / (1 - \gamma_n) \cdot |A|`.
+* {forward}`TauCeti.IsRoundedLU.exists_solve_norm_le`: if $`|\hat{l}_{ij}| \le 1` and
+  $`|\hat{u}_{ij}| \le \rho \max |a_{kl}|`, then
+  $`\|\Delta A\|_\infty \le n^2 (3 \gamma_n + \gamma_n^2) \rho \|A\|_\infty`.
 
 ## References
 
-* N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, 1st ed., SIAM, 1996,
-  Theorem 9.4 and its proof, pp. 175–176, and (9.8), p. 176. Theorem 9.4 states the constant
-  `2 γₙ` in place of `3 γₙ + γₙ²`; its proof applies the row bound of the perturbation of `Û` to
-  the rows of the product `L̂ Û`.
-* L. N. Trefethen and D. Bau, *Numerical Linear Algebra*, SIAM, 1997, Theorem 22.2, p. 165 (the
-  normwise bound, in `O(ε)` form).
+* N. J. Higham, _Accuracy and Stability of Numerical Algorithms_, 1st ed., SIAM, 1996, Theorem 9.4
+  and its proof, pp. 175–176, and (9.8), p. 176. Theorem 9.4 states the constant $`2 \gamma_n` in
+  place of $`3 \gamma_n + \gamma_n^2`; its proof applies the row bound of the perturbation of
+  {forward_lean}`Û` to the rows of the product $`\hat{L} \hat{U}`.
+* L. N. Trefethen and D. Bau, _Numerical Linear Algebra_, SIAM, 1997, Theorem 22.2, p. 165 (the
+  normwise bound, in $`O(\varepsilon)` form).
 -/
 
 public section
@@ -56,10 +63,11 @@ open Matrix
 
 variable {rnd : ℝ → ℝ} {u : ℝ} {n : ℕ} {A L U : Matrix (Fin n) (Fin n) ℝ} {b y x : Fin n → ℝ}
 
-/-- **Solution of a linear system by LU factorization.** Let `L`, `U` be computed LU factors of a
-square matrix `A`, let `y` be computed from `L y = b` by forward substitution and `x` from
-`U x = y` by back substitution. If the diagonal of `U` has no zero and `n u < 1`, then
-`(A + ΔA) x = b` for some `ΔA` with `|ΔA| ≤ (3 γₙ + γₙ²) |L| |U|` entrywise. -/
+/-- *Solution of a linear system by LU factorization.* Let {lean}`L`, {lean}`U` be computed LU
+factors of a square matrix {lean}`A`, let {lean}`y` be computed from $`L y = b` by forward
+substitution and {lean}`x` from $`U x = y` by back substitution. If the diagonal of {lean}`U` has no
+zero and $`n u < 1`, then $`(A + \Delta A) x = b` for some $`\Delta A` with
+$`|\Delta A| \le (3 \gamma_n + \gamma_n^2) |L| |U|` entrywise. -/
 theorem IsRoundedLU.exists_solve_backwardError (h : IsRoundedLU rnd u le_rfl A L U)
     (hy : IsRoundedUnitForwardSubstitution rnd u L b y)
     (hx : IsRoundedBackSubstitution rnd u U y x) (hdiag : ∀ j, U j j ≠ 0)
@@ -77,10 +85,11 @@ theorem IsRoundedLU.exists_solve_backwardError (h : IsRoundedLU rnd u le_rfl A L
       (roundingGamma_mono (hx.unitRoundoff_nonneg i) i.isLt.le hn) (abs_nonneg _))) hΔU hΔU'
   exact ⟨ΔA, hA, fun i j ↦ (hΔA i j).trans_eq (by ring)⟩
 
-/-- **Componentwise relative backward error for nonnegative factors.** If the computed LU factors
-of `A` are nonnegative, the diagonal of `U` has no zero and `n u < 1/2`, then the solution `x` of
-`A x = b` computed by the two substitutions satisfies `(A + ΔA) x = b` for some `ΔA` with
-`|ΔA| ≤ (3 γₙ + γₙ²) / (1 - γₙ) · |A|` entrywise. -/
+/-- *Componentwise relative backward error for nonnegative factors.* If the computed LU factors of
+{lean}`A` are nonnegative, the diagonal of {lean}`U` has no zero and $`n u < 1/2`, then the solution
+{lean}`x` of $`A x = b` computed by the two substitutions satisfies $`(A + \Delta A) x = b` for some
+$`\Delta A` with $`|\Delta A| \le (3 \gamma_n + \gamma_n^2) / (1 - \gamma_n) \cdot |A|` entrywise.
+-/
 theorem IsRoundedLU.exists_solve_backwardError_of_nonneg (h : IsRoundedLU rnd u le_rfl A L U)
     (hy : IsRoundedUnitForwardSubstitution rnd u L b y)
     (hx : IsRoundedBackSubstitution rnd u U y x) (hdiag : ∀ j, U j j ≠ 0)
@@ -100,10 +109,12 @@ section Norm
 
 open scoped Matrix.Norms.Operator
 
-/-- **Normwise stability and the growth factor.** Let the computed LU factors of `A` satisfy
-`|lᵢⱼ| ≤ 1` and `|uᵢⱼ| ≤ ρ maxₖₗ |aₖₗ|`, let the diagonal of `U` have no zero and `n u < 1`. Then
-the solution `x` of `A x = b` computed by the two substitutions satisfies `(A + ΔA) x = b` for
-some `ΔA` with `‖ΔA‖∞ ≤ n² (3 γₙ + γₙ²) ρ ‖A‖∞`, in the operator norm of the maximum norm. -/
+/-- *Normwise stability and the growth factor.* Let the computed LU factors of {lean}`A` satisfy
+$`|l_{ij}| \le 1` and $`|u_{ij}| \le \rho \max_{kl} |a_{kl}|`, let the diagonal of {lean}`U` have no
+zero and $`n u < 1`. Then the solution {lean}`x` of $`A x = b` computed by the two substitutions
+satisfies $`(A + \Delta A) x = b` for some $`\Delta A` with
+$`\|\Delta A\|_\infty \le n^2 (3 \gamma_n + \gamma_n^2) \rho \|A\|_\infty`, in the operator norm of
+the maximum norm. -/
 theorem IsRoundedLU.exists_solve_norm_le {ρ : ℝ} (h : IsRoundedLU rnd u le_rfl A L U)
     (hy : IsRoundedUnitForwardSubstitution rnd u L b y)
     (hx : IsRoundedBackSubstitution rnd u U y x) (hdiag : ∀ j, U j j ≠ 0)

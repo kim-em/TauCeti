@@ -8,40 +8,45 @@ module
 public import TauCeti.NumberTheory.Transcendental.GelfondSchneider.Gelfond.Auxiliary
 
 import TauCeti.NumberTheory.Height.House
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Liouville's lower bound for the value of Gelfond's auxiliary function
 
-Let `K` be a number field of degree `h` and `α, β, γ ∈ K`. Gelfond's auxiliary function has
-coefficients `η_{ab} ∈ 𝓞 K`, `a, b < q`, with `house η_{ab} ≤ c ^ n n ^ ((n + 1) / 2)`, where
-`q ^ 2 = 2 m n` (`TauCeti.exists_gelfond_auxiliary_algebraic`). Its first nonvanishing derivative
-at one of the points `t₀ ≤ m` (`RingHom.exists_iteratedDeriv_gelfond_auxiliary_ne_zero`), of order
-`r ≥ n`, is `λ ^ r σ ρ` with
+Let $`K` be a number field of degree $`h` and $`\alpha, \beta, \gamma \in K`. Gelfond's auxiliary
+function has coefficients $`\eta_{ab} \in \mathcal{O} K`, $`a, b < q`, with
+$`\operatorname{house}(\eta_{ab}) \le c^n n^{(n + 1) / 2}`, where $`q^2 = 2 m n`
+({name}`TauCeti.exists_gelfond_auxiliary_algebraic`). Its first nonvanishing derivative at one of
+the points $`t_0 \le m` ({name}`RingHom.exists_iteratedDeriv_gelfond_auxiliary_ne_zero`), of order
+$`r \ge n`, is $`\lambda^r \sigma \rho` with
 
-`ρ = ∑_{a, b} η_{ab} ((a + 1) + (b + 1) β) ^ r α ^ ((a + 1) t₀) γ ^ ((b + 1) t₀) ∈ K`.
+$`\rho = \sum_{a, b} \eta_{ab} ((a + 1) + (b + 1) \beta)^r \alpha^{(a + 1) t_0} \gamma^{(b + 1) t_0} \in K`.
 
-This file bounds `|σ ρ|` from below for nonzero `ρ`, which is the arithmetic half of the final
-contradiction in Gelfond's proof of the Gelfond–Schneider theorem. If `c₀ α`, `c₀ β`, `c₀ γ` are
-algebraic integers, then `c₀ ^ (r + 2 q m) ρ` is a nonzero algebraic integer, of house at most
-`X ^ r r ^ r` for a constant `X`, so Liouville's inequality for a number of known size
-(`NumberField.one_le_pow_mul_norm_embedding_mul_pow`) gives
+This file bounds $`|\sigma \rho|` from below for nonzero $`\rho`, which is the arithmetic half of
+the final contradiction in Gelfond's proof of the Gelfond–Schneider theorem. If $`c_0 \alpha`,
+$`c_0 \beta`, $`c_0 \gamma` are algebraic integers, then $`c_0^{r + 2 q m} \rho` is a nonzero
+algebraic integer, of house at most $`X^r r^r` for a constant $`X`, so Liouville's inequality for a
+number of known size ({name}`NumberField.one_le_pow_mul_norm_embedding_mul_pow`) gives
 
-`1 ≤ c₂ ^ r r ^ ((h - 1) r) |σ ρ|`
+$`1 \le c_2^r r^{(h - 1) r} |\sigma \rho|`
 
-for a constant `c₂` depending only on `K`, `α`, `β`, `γ`, `m` and `c`
-(`TauCeti.exists_one_le_pow_mul_norm_gelfond_value`). The analytic upper bound for `|σ ρ|`,
-which contradicts this for `m > 2 h + 1` and large `r`, is not part of this file.
+for a constant $`c_2` depending only on $`K`, $`\alpha`, $`\beta`, $`\gamma`, $`m` and $`c`
+({forward}`TauCeti.exists_one_le_pow_mul_norm_gelfond_value`). The analytic upper bound for
+$`|\sigma \rho|`, which contradicts this for $`m > 2 h + 1` and large $`r`, is not part of this
+file.
 
 ## Main results
 
-* `TauCeti.exists_one_le_pow_mul_norm_gelfond_value`: the lower bound above, uniform over the
-  embeddings `σ : K →+* ℂ`.
+* {forward}`TauCeti.exists_one_le_pow_mul_norm_gelfond_value`: the lower bound above, uniform over
+  the embeddings $`\sigma`, ring homomorphisms from $`K` to $`\mathbb{C}`.
 
 ## References
 
-* M. Karatarakis and F. Wiedijk, *A formalization of the Gelfond–Schneider theorem*,
+* M. Karatarakis and F. Wiedijk, _A formalization of the Gelfond–Schneider theorem_,
   arXiv:2603.24823 (2026), §3.
-* K. Soundararajan (notes by I. Petrow), *Transcendental number theory*, Stanford Math 249A
+* K. Soundararajan (notes by I. Petrow), _Transcendental number theory_, Stanford Math 249A
   course notes (2011).
 -/
 
@@ -51,9 +56,9 @@ open Finset Module NumberField
 
 namespace TauCeti
 
-/-- The house bound for Gelfond's value `ρ`: if `q ^ 2 = 2 m n` with `m, n ≥ 1` and `n ≤ r`, the
-bound `q ^ 2 (c ^ n n ^ ((n + 1) / 2)) (q ^ r H ^ (r + 2 q m))` is at most `X ^ r r ^ r` with
-`X = 16 m ^ 2 max(1, |c|) H ^ (1 + 4 m ^ 2)`. -/
+/-- The house bound for Gelfond's value $`\rho`: if $`q^2 = 2 m n` with $`m, n \ge 1` and
+$`n \le r`, the bound $`q^2 (c^n n^{(n + 1) / 2}) (q^r H^{r + 2 q m})` is at most $`X^r r^r` with
+$`X = 16 m^2 \max(1, |c|) H^{1 + 4 m^2}`. -/
 private theorem gelfond_value_bound_le {c H : ℝ} {m n q r : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n)
     (hq : q * q = 2 * m * n) (hnr : n ≤ r) (hH : 1 ≤ H) :
     ((q * q : ℕ) : ℝ) * (c ^ n * (n : ℝ) ^ (((n : ℝ) + 1) / 2)) *
@@ -134,14 +139,15 @@ private theorem gelfond_value_bound_le {c H : ℝ} {m n q r : ℕ} (hm : 1 ≤ m
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Liouville's lower bound for Gelfond's values** (Karatarakis–Wiedijk, §3). Let `K` be a
-number field of degree `h`, `α, β, γ ∈ K`, `m ∈ ℕ` and `c ∈ ℝ`. There is `c₂ ≥ 1` with the
-following property. Let `q ^ 2 = 2 m n`, `r ≥ n` and `t₀ ≤ m`, and let
-`η_{ab} ∈ 𝓞 K`, `a, b < q`, have house at most `c ^ n n ^ ((n + 1) / 2)`, as for Gelfond's
-auxiliary function. If
-`ρ = ∑_{a, b} η_{ab} ((a + 1) + (b + 1) β) ^ r α ^ ((a + 1) t₀) γ ^ ((b + 1) t₀)` is nonzero, then
-`1 ≤ c₂ ^ r r ^ ((h - 1) r) |σ ρ|` for every embedding `σ : K →+* ℂ`. In particular
-`|σ ρ| ≥ c₂ ^ (-r) r ^ (-(h - 1) (r + 1))`. -/
+/-- *Liouville's lower bound for Gelfond's values* (Karatarakis–Wiedijk, §3). Let {lean}`K` be a
+number field of degree $`h`, $`\alpha, \beta, \gamma \in K`, $`m \in \mathbb{N}` and
+$`c \in \mathbb{R}`. There is $`c_2 \ge 1` with the following property. Let $`q^2 = 2 m n`,
+$`r \ge n` and $`t_0 \le m`, and let $`\eta_{ab} \in \mathcal{O} K`, $`a, b < q`, have house at most
+$`c^n n^{(n + 1) / 2}`, as for Gelfond's auxiliary function. If
+$`\rho = \sum_{a, b} \eta_{ab} ((a + 1) + (b + 1) \beta)^r \alpha^{(a + 1) t_0} \gamma^{(b + 1) t_0}`
+is nonzero, then $`1 \le c_2^r r^{(h - 1) r} |\sigma \rho|` for every embedding $`\sigma`, ring
+homomorphisms from $`K` to $`\mathbb{C}`. In particular
+$`|\sigma \rho| \ge c_2^{-r} r^{-(h - 1) (r + 1)}`. -/
 theorem exists_one_le_pow_mul_norm_gelfond_value (α β γ : K) (m : ℕ) (c : ℝ) :
     ∃ c₂ : ℝ, 1 ≤ c₂ ∧ ∀ (σ : K →+* ℂ) (n q r t₀ : ℕ) (η : Fin q → Fin q → 𝓞 K),
       q ^ 2 = 2 * m * n → n ≤ r → t₀ ≤ m →

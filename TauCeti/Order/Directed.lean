@@ -10,37 +10,40 @@ public import Mathlib.Order.Minimal
 public import Mathlib.Data.Set.Finite.Basic
 import Mathlib.Data.ENat.Lattice
 import Mathlib.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A directed family in a well-founded order attains its infimum
 
 In a partial order whose strict order is well founded, a nonempty downward-directed family has a
-least member: a minimal member is below every other member, by directedness. Whenever `sInf`
-returns greatest lower bounds that exist (`OrderInfSet`), for instance in a complete
+least member: a minimal member is below every other member, by directedness. Whenever {name}`sInf`
+returns greatest lower bounds that exist ({name}`OrderInfSet`), for instance in a complete
 meet-semilattice, that least member is therefore the infimum of the family.
 
-Mathlib's nearest statement is `CompleteLattice.IsSupClosedCompact`, which concludes `sSup s ∈ s`
-from `WellFoundedGT` for a set closed under binary suprema. It is phrased for sup-closed sets, so
-it does not directly cover an arbitrary directed family — a chain is directed but rarely closed —
-and a directed family is what a descending filtration supplies.
+Mathlib's nearest statement is `CompleteLattice.IsSupClosedCompact`, which concludes
+$`\operatorname{sSup}(s) \in s` from {name}`WellFoundedGT` for a set closed under binary suprema. It
+is phrased for sup-closed sets, so it does not directly cover an arbitrary directed family — a chain
+is directed but rarely closed — and a directed family is what a descending filtration supplies.
 
 A downward-directed family of sets need not attain its intersection, but it does as soon as one
 member is finite: a member with the fewest elements lies inside every other member.
 
 ## Main results
 
-* `Directed.exists_eq_iInf`: a nonempty downward-directed family in a partial order with
-  `WellFoundedLT` and an `OrderInfSet` structure attains its infimum.
-* `Directed.exists_eq_iInter_of_finite`: a downward-directed family of sets with a finite member
-  has a member equal to its intersection.
+* {forward}`Directed.exists_eq_iInf`: a nonempty downward-directed family in a partial order with
+  {name}`WellFoundedLT` and an {name}`OrderInfSet` structure attains its infimum.
+* {forward}`Directed.exists_eq_iInter_of_finite`: a downward-directed family of sets with a finite
+  member has a member equal to its intersection.
 -/
 
 public section
 
-/-- **A nonempty downward-directed family in a well-founded partial order attains its infimum.**
+/-- *A nonempty downward-directed family in a well-founded partial order attains its infimum.*
 
-The only property of `sInf` used is that it returns a greatest lower bound whenever one exists
-(`OrderInfSet`), so this covers every complete meet-semilattice, in particular every complete
+The only property of {name}`sInf` used is that it returns a greatest lower bound whenever one exists
+({name}`OrderInfSet`), so this covers every complete meet-semilattice, in particular every complete
 lattice.
 
 Nonemptiness of the index is needed: over an empty index there is no member to attain the
@@ -52,7 +55,7 @@ theorem Directed.exists_eq_iInf {α : Type*} [PartialOrder α] [OrderInfSet α] 
   -- By directedness, a minimal member of the range is its least element, hence its infimum.
   exact ⟨i, (hf.directedOn_range.minimal_iff_isLeast.mp hmin).isGLB.iInf_eq.symm⟩
 
-/-- **A downward-directed family of sets with a finite member attains its intersection**: some
+/-- *A downward-directed family of sets with a finite member attains its intersection*: some
 member equals the intersection of all members.
 
 The finite member is needed: the sets `Set.Ici n` of natural numbers form a downward-directed

@@ -12,44 +12,50 @@ import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.NumberTheory.Transcendental.GelfondSchneider.Gelfond.AnalyticBound
 import TauCeti.NumberTheory.Transcendental.GelfondSchneider.Gelfond.Value
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gelfond–Schneider theorem for complex numbers
 
-This file proves the Gelfond–Schneider theorem in its complex form: if `λ ≠ 0` is a complex number
-with `exp λ` algebraic and `β` is an algebraic number that is not rational, then `exp (β λ)` is
-transcendental (`TauCeti.transcendental_exp_mul`). In particular, for algebraic `α ≠ 0, 1` and
-algebraic irrational `β`, every value `exp (β log α)` of `α ^ β` is transcendental; for the
-principal branch `α ^ β` this is `TauCeti.transcendental_cpow`.
+This file proves the Gelfond–Schneider theorem in its complex form: if $`\lambda \ne 0` is a complex
+number with $`\exp \lambda` algebraic and $`\beta` is an algebraic number that is not rational, then
+$`\exp(\beta \lambda)` is transcendental ({forward}`TauCeti.transcendental_exp_mul`). In particular,
+for algebraic $`\alpha \ne 0, 1` and algebraic irrational $`\beta`, every value
+$`\exp(\beta \log \alpha)` of $`\alpha^{\beta}` is transcendental; for the principal branch
+$`\alpha^{\beta}` this is {forward}`TauCeti.transcendental_cpow`.
 
-The proof is Gelfond's. Suppose that `γ = exp (β λ)` is algebraic and let `K = ℚ(exp λ, β, γ)`,
-a number field of degree `h` embedded in `ℂ` by `σ`, and put `m = 2 h + 2`. For `q ^ 2 = 2 m n`,
-Siegel's lemma gives algebraic integers `η_{ab}`, not all zero, of house at most
-`c ^ n n ^ ((n + 1) / 2)`, such that the values
-`y_k(t) = ∑_{a, b} η_{ab} ((a + 1) + (b + 1) β) ^ k (exp λ) ^ ((a + 1) t) γ ^ ((b + 1) t)` vanish
-for `k < n` and `1 ≤ t ≤ m` (`TauCeti.exists_gelfond_auxiliary_algebraic`). Let `r` be the first
-order with `ρ = y_r(t₀) ≠ 0` for some `1 ≤ t₀ ≤ m` (`TauCeti.exists_gelfond_value_ne_zero`), so
-that `r ≥ n`. Then
+The proof is Gelfond's. Suppose that $`\gamma = \exp(\beta \lambda)` is algebraic and let
+$`K = \mathbb{Q}(\exp \lambda, \beta, \gamma)`, a number field of degree $`h` embedded in
+$`\mathbb{C}` by $`\sigma`, and put $`m = 2 h + 2`. For $`q^2 = 2 m n`, Siegel's lemma gives
+algebraic integers $`\eta_{ab}`, not all zero, of house at most $`c^n n^{(n + 1) / 2}`, such that
+the values
+$`y_k(t) = \sum_{a, b} \eta_{ab} ((a + 1) + (b + 1) \beta)^k (\exp \lambda)^{(a + 1) t} \gamma^{(b + 1) t}`
+vanish for $`k < n` and $`1 \le t \le m` ({name}`TauCeti.exists_gelfond_auxiliary_algebraic`). Let
+$`r` be the first order with $`\rho = y_r(t_0) \ne 0` for some $`1 \le t_0 \le m`
+({name}`TauCeti.exists_gelfond_value_ne_zero`), so that $`r \ge n`. Then
 
-* `1 ≤ c₂ ^ r r ^ ((h - 1) r) |σ ρ|` by Liouville's inequality
-  (`TauCeti.exists_one_le_pow_mul_norm_gelfond_value`);
-* `|σ ρ| ≤ c₃ ^ r r ^ (((3 - m) r + 1) / 2)` by Schwarz's lemma
-  (`RingHom.exists_norm_gelfond_value_le`).
+* $`1 \le c_2^r r^{(h - 1) r} |\sigma \rho|` by Liouville's inequality
+  ({name}`TauCeti.exists_one_le_pow_mul_norm_gelfond_value`);
+* $`|\sigma \rho| \le c_3^r r^{((3 - m) r + 1) / 2}` by Schwarz's lemma
+  ({name}`RingHom.exists_norm_gelfond_value_le`).
 
-Since `m = 2 h + 2`, together they give `1 ≤ (c₂ c₃) ^ r r ^ ((1 - r) / 2)`, which fails once `n`,
-and hence `r`, is at least `4 (c₂ c₃) ^ 2` (`Real.pow_mul_rpow_lt_one_of_four_mul_sq_le`).
+Since $`m = 2 h + 2`, together they give $`1 \le (c_2 c_3)^r r^{(1 - r) / 2}`, which fails once
+$`n`, and hence $`r`, is at least $`4 (c_2 c_3)^2`
+({name}`Real.pow_mul_rpow_lt_one_of_four_mul_sq_le`).
 
 ## Main results
 
-* `TauCeti.transcendental_exp_mul`: the Gelfond–Schneider theorem for an arbitrary nonzero
-  logarithm `λ` of an algebraic number.
-* `TauCeti.transcendental_cpow`: the Gelfond–Schneider theorem for `Complex.cpow`.
+* {forward}`TauCeti.transcendental_exp_mul`: the Gelfond–Schneider theorem for an arbitrary nonzero
+  logarithm $`\lambda` of an algebraic number.
+* {forward}`TauCeti.transcendental_cpow`: the Gelfond–Schneider theorem for {name}`Complex.cpow`.
 
 ## References
 
-* M. Karatarakis and F. Wiedijk, *A formalization of the Gelfond–Schneider theorem*,
+* M. Karatarakis and F. Wiedijk, _A formalization of the Gelfond–Schneider theorem_,
   arXiv:2603.24823 (2026), §3.
-* K. Soundararajan (notes by I. Petrow), *Transcendental number theory*, Stanford Math 249A
+* K. Soundararajan (notes by I. Petrow), _Transcendental number theory_, Stanford Math 249A
   course notes (2011).
 -/
 
@@ -59,8 +65,10 @@ open Finset Module NumberField
 
 namespace TauCeti
 
-/-- **Gelfond's contradiction.** No number field `K` with an embedding `σ : K →+* ℂ` contains
-elements `α, β, γ` with `β` irrational, `σ α = exp λ` and `σ γ = exp (σ β λ)` for some `λ ≠ 0`. -/
+/-- *Gelfond's contradiction.* No number field {lean}`K` with an embedding {lean}`σ : K →+* ℂ`
+contains elements $`\alpha, \beta, \gamma` with {lean}`β` irrational,
+$`\sigma(\alpha) = \exp \lambda` and $`\sigma(\gamma) = \exp(\sigma(\beta) \lambda)` for some
+$`\lambda \ne 0`. -/
 private theorem gelfond_false {K : Type*} [Field K] [NumberField K] (σ : K →+* ℂ) {l : ℂ}
     (hl : l ≠ 0) {α β γ : K} (hα : σ α = Complex.exp l) (hγ : σ γ = Complex.exp (σ β * l))
     (hβ : ∀ r : ℚ, (r : K) ≠ β) : False := by
@@ -111,9 +119,9 @@ private theorem gelfond_false {K : Type*} [Field K] [NumberField K] (σ : K →+
         rw [← hexp, Real.rpow_add hr₀, Real.rpow_natCast, mul_pow]
         ring
 
-/-- **The Gelfond–Schneider theorem** (Karatarakis–Wiedijk, §3). Let `λ ≠ 0` be a complex number
-such that `exp λ` is algebraic, and let `β` be an algebraic number that is not rational. Then
-`exp (β λ)` is transcendental. -/
+/-- *The Gelfond–Schneider theorem* (Karatarakis–Wiedijk, §3). Let $`\lambda \ne 0` be a complex
+number such that $`\exp \lambda` is algebraic, and let {lean}`β` be an algebraic number that is not
+rational. Then $`\exp(\beta \lambda)` is transcendental. -/
 theorem transcendental_exp_mul {l β : ℂ} (hl : l ≠ 0) (hα : IsAlgebraic ℚ (Complex.exp l))
     (hβ : IsAlgebraic ℚ β) (hirr : ∀ q : ℚ, β ≠ q) :
     Transcendental ℚ (Complex.exp (β * l)) := by
@@ -131,9 +139,9 @@ theorem transcendental_exp_mul {l β : ℂ} (hl : l ≠ 0) (hα : IsAlgebraic �
     hirr q ?_
   simpa [β'] using congrArg Subtype.val hq.symm
 
-/-- **The Gelfond–Schneider theorem for `Complex.cpow`.** If `α ≠ 0, 1` and `β` are algebraic
-numbers and `β` is not rational, then the principal value `α ^ β = exp (β log α)` is
-transcendental. -/
+/-- *The Gelfond–Schneider theorem for {name}`Complex.cpow`.* If $`\alpha \ne 0, 1` and {lean}`β`
+are algebraic numbers and {lean}`β` is not rational, then the principal value
+{lean}`α ^ β = Complex.exp (β * Complex.log α)` is transcendental. -/
 theorem transcendental_cpow {α β : ℂ} (hα : IsAlgebraic ℚ α) (h0 : α ≠ 0) (h1 : α ≠ 1)
     (hβ : IsAlgebraic ℚ β) (hirr : ∀ q : ℚ, β ≠ q) : Transcendental ℚ (α ^ β) := by
   have hl : Complex.log α ≠ 0 := fun h ↦ h1 (by rw [← Complex.exp_log h0, h, Complex.exp_zero])

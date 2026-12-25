@@ -11,34 +11,44 @@ public import TauCeti.NumberTheory.Transcendental.Lindemann.ExpSum
 
 import Mathlib.NumberTheory.NumberField.House
 import TauCeti.NumberTheory.Transcendental.Lindemann.AuxValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak Lindemann–Weierstrass theorem over a Galois number field
 
-Let `K` be a number field, Galois over `ℚ`, together with an embedding of `K` into `ℂ` (an
-`Algebra K ℂ` structure). A formal exponential sum `x = ∑ δ_γ [γ] ∈ K[K]` evaluates to the complex
-number `expEval K x = ∑ δ_γ exp γ`.
+Let $`K` be a number field, Galois over $`\mathbb{Q}`, together with an embedding of $`K` into
+$`\mathbb{C}` (an {lean}`(K : Type) → [Field K] → Algebra K ℂ` structure). A formal exponential sum
+$`x = \sum \delta_\gamma [\gamma] \in K[K]` evaluates to the complex number
+$`\operatorname{expEval}(K, x) = \sum \delta_\gamma \exp(\gamma)`.
 
-* `expEval_ne_zero_of_forall_galConj_eq`: the weak Lindemann–Weierstrass theorem. A nonzero
-  formal sum fixed by the conjugations `galConj τ`, `τ ∈ Gal(K/ℚ)`, does not evaluate to `0`.
+* {forward (full := TauCeti.LindemannWeierstrass.expEval_ne_zero_of_forall_galConj_eq)}`expEval_ne_zero_of_forall_galConj_eq`:
+  the weak Lindemann–Weierstrass theorem. A nonzero formal sum fixed by the conjugations
+  $`\operatorname{galConj}(\tau)`, $`\tau \in \operatorname{Gal}(K/\mathbb{Q})`, does not evaluate
+  to $`0`.
 
-The injectivity of `expEval K` for every field `K` algebraic over `ℚ`, derived from Mathlib's
-`Complex.linearIndependent_exp`, is in
-`TauCeti.NumberTheory.Transcendental.Lindemann.LinearIndependent`.
+The injectivity of $`\operatorname{expEval}(K)` for every field $`K` algebraic over $`\mathbb{Q}`,
+derived from Mathlib's
+{name (scope := "Mathlib.NumberTheory.Transcendental.Lindemann.Basic")}`Complex.linearIndependent_exp`,
+is in {module -checked}`TauCeti.NumberTheory.Transcendental.Lindemann.LinearIndependent`.
 
-The weak theorem follows Hermite's argument. After clearing denominators, the coefficients `δ_γ`
-are algebraic integers and `l γ` is an algebraic integer for a positive integer `l` and every
-`γ` in the support `S` of `x`. Fix `γ₀ ∈ S`. For large primes `p` the auxiliary value
-`a = auxValue x l p γ₀` is a nonzero algebraic integer (`auxValue_ne_zero`,
-`isIntegral_auxValue`), so some complex conjugate of `a` has absolute value at least `1`
-(`NumberField.exists_conjugate_one_le_norm`). Since `K / ℚ` is normal and `x` is
-Galois-invariant, the conjugates of `a` are the auxiliary values at the conjugates of `γ₀`
-(`auxValue_galConj`), and if `expEval K x = 0` these all have absolute value less than `1` for
-large `p` (`eventually_norm_auxValue_lt_one`).
+The weak theorem follows Hermite's argument. After clearing denominators, the coefficients
+$`\delta_{\gamma}` are algebraic integers and $`l \gamma` is an algebraic integer for a positive
+integer $`l` and every $`\gamma` in the support $`S` of $`x`. Fix $`\gamma_0 \in S`. For large
+primes $`p` the auxiliary value $`a = \operatorname{auxValue}(x, l, p, \gamma_0)` is a nonzero
+algebraic integer ({name (full := TauCeti.LindemannWeierstrass.auxValue_ne_zero)}`auxValue_ne_zero`,
+{name (full := TauCeti.LindemannWeierstrass.isIntegral_auxValue)}`isIntegral_auxValue`), so some
+complex conjugate of $`a` has absolute value at least $`1`
+({name}`NumberField.exists_conjugate_one_le_norm`). Since $`K / \mathbb{Q}` is normal and $`x` is
+Galois-invariant, the conjugates of $`a` are the auxiliary values at the conjugates of $`\gamma_0`
+({name (full := TauCeti.LindemannWeierstrass.auxValue_galConj)}`auxValue_galConj`), and if
+$`\operatorname{expEval}(K, x) = 0` these all have absolute value less than $`1` for large $`p`
+({name (full := TauCeti.LindemannWeierstrass.eventually_norm_auxValue_lt_one)}`eventually_norm_auxValue_lt_one`).
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation* (2019), ch. 4, §4.2, Theorem 4.11 and its proof.
+* J.-H. Evertse, _Diophantine Approximation_ (2019), ch. 4, §4.2, Theorem 4.11 and its proof.
 -/
 
 public section
@@ -96,9 +106,11 @@ private theorem expEval_ne_zero_of_forall_galConj_eq_of_isIntegral {x : K[K]} (h
       (σ.toRatAlgHom.restrictNormal_commutes K a).symm
   exact (hp₀ p (le_of_max_le_left hp_ge) _ (hτS τ)).not_ge (hτ ▸ hσ)
 
-/-- **The weak Lindemann–Weierstrass theorem.** Let `K` be a number field, Galois over `ℚ` and
-embedded in `ℂ`. If a nonzero formal exponential sum `x = ∑ δ_γ [γ] ∈ K[K]` is fixed by the
-conjugation `galConj τ` for every `τ ∈ Gal(K/ℚ)`, then `∑ δ_γ exp γ ≠ 0`. -/
+/-- *The weak Lindemann–Weierstrass theorem.* Let {lean}`K` be a number field, Galois over
+$`\mathbb{Q}` and embedded in $`\mathbb{C}`. If a nonzero formal exponential sum
+$`x = \sum \delta_\gamma [\gamma] \in K[K]` is fixed by the conjugation
+$`\operatorname{galConj}(\tau)` for every $`\tau \in \operatorname{Gal}(K/\mathbb{Q})`, then
+$`\sum \delta_\gamma \exp(\gamma) \ne 0`. -/
 theorem expEval_ne_zero_of_forall_galConj_eq {x : K[K]} (hx : x ≠ 0)
     (hfix : ∀ τ : K ≃ₐ[ℚ] K, galConj τ x = x) : expEval K x ≠ 0 := by
   classical

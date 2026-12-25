@@ -10,6 +10,9 @@ public import TauCeti.NumberTheory.Chebyshev.Mertens.Basic
 public import TauCeti.NumberTheory.Chebyshev.PrimeTail
 public import TauCeti.NumberTheory.Chebyshev.RoundedLog
 import TauCeti.NumberTheory.Chebyshev.FinitePrimeSums
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Summing local losses in theta-lift chains
@@ -17,20 +20,20 @@ import TauCeti.NumberTheory.Chebyshev.FinitePrimeSums
 The local gain estimates charge a rounded logarithm at every eligible prime and a separate
 quadratic rounding cost for the sandwich exponents. Below the intermediate cutoff there
 are additional losses, with different formulas below and above the depth threshold. The
-bounds here sum all three types of losses with weight `log p`, over any eligible subset
+bounds here sum all three types of losses with weight $`\log p`, over any eligible subset
 of the primes. The rounding and sandwich bounds combine into one weighted budget for a local
 loss dominated by an extra cost per top, the rounded cost per top, and the floor cost per lift
-(`TauCeti.sum_two_log_mul_thetaChainLocalLoss_le`).
+({forward}`TauCeti.sum_two_log_mul_thetaChainLocalLoss_le`).
 
 All sources are in L. Alpöge's Lean formalization of the Riemann hypothesis for Dirichlet
-L-functions. The rounding and sandwich estimates bound the two served-prime sums of his
-`Formalism.MainNotions.AuxBlock8.WeightedPrimeSumBound` in [`SmallOrderPrimes.lean`][small-order].
-The decomposition of the losses below the intermediate cutoff, with the `log 4 * P` and
-`log 4 * X` budgets, follows his `Formalism.MainNotions.AuxBlock8.Pf.G5.PrimeSumNumericFacts` in
+L-functions. The rounding and sandwich estimates bound the two served-prime sums of his the lemma
+Formalism.MainNotions.AuxBlock8.WeightedPrimeSumBound in [`SmallOrderPrimes.lean`][small-order]. The
+decomposition of the losses below the intermediate cutoff, with the $`\log 4 \cdot P` and
+$`\log 4 \cdot X` budgets, follows his the lemma
+Formalism.MainNotions.AuxBlock8.Pf.G5.PrimeSumNumericFacts in
 [`SecondConstantNonneg.lean`][second-constant]. The combined local-loss decomposition of
-`TauCeti.sum_two_log_mul_thetaChainLocalLoss_le` follows his
-`Formalism.RankGapBounds.WeightedMeanData.Data.LoP` in
-[`MeanBoundSecondForm.lean`][mean-bound].
+{forward}`TauCeti.sum_two_log_mul_thetaChainLocalLoss_le` follows his the declaration
+Formalism.RankGapBounds.WeightedMeanData.Data.LoP in [`MeanBoundSecondForm.lean`][mean-bound].
 
 [mean-bound]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/RankGapBounds/MeanBoundSecondForm.lean
 [second-constant]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SharpRestriction/GrowthBounds/LogarithmicSums/SecondConstantNonneg.lean
@@ -43,9 +46,10 @@ open Finset Real
 
 namespace TauCeti
 
-/-- The total loss from a uniform local cost `C * (Sc + k + ϑ)` multiplied by
-`1 + ⌊log_p(2*a)⌋` is at most `3*C*b`, when `X*(Sc+k+ϑ)*log(2*a) ≤ b`.
-Here `L` stands for `Sc + k + ϑ`. -/
+/-- The total loss from a uniform local cost $`C \cdot (\mathit{Sc} + k + \vartheta)` multiplied by
+$`1 + \lfloor\log_p(2\cdot a)\rfloor` is at most $`3\cdot C\cdot b`, when
+$`X \cdot (\mathit{Sc} + k + \vartheta) \cdot \log(2 \cdot a) \le b`. Here {lean}`L` stands for
+$`\mathit{Sc} + k + \vartheta`. -/
 theorem sum_log_mul_thetaChainRoundingLoss_le {s : Finset ℕ} {a X C L b : ℝ}
     (ha : 1 ≤ a) (hX : 0 ≤ X) (hs : s ⊆ Nat.primesLE ⌊X⌋₊)
     (hCL : 0 ≤ C * L) (hC : 0 ≤ C) (hb : X * L * log (2 * a) ≤ b) :
@@ -62,9 +66,9 @@ theorem sum_log_mul_thetaChainRoundingLoss_le {s : Finset ℕ} {a X C L b : ℝ}
     _ = 3 * C * (X * L * log (2 * a)) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left hb (by positivity)
 
-/-- Sum the sandwich and rounding loss over the served primes. The coefficient `F` includes
-both the uniform local constant and the number of places; `N` bounds the lattice ranks.
-The estimate does not require `X ≤ 2*a`. -/
+/-- Sum the sandwich and rounding loss over the served primes. The coefficient {lean}`F` includes
+both the uniform local constant and the number of places; {lean}`N` bounds the lattice ranks.
+The estimate does not require $`X \le 2\cdot a`. -/
 theorem sum_log_mul_thetaChainSandwichLoss_le {s : Finset ℕ} {a X F N : ℝ}
     (ha : 1 ≤ a) (hX : 0 ≤ X) (hs : s ⊆ Nat.primesLE ⌊X⌋₊) (hF : 0 ≤ F) :
     ∑ p ∈ s, log p * (F * (N ^ 2 * ((⌊logb p (2 * a)⌋₊ : ℝ) + 1) +
@@ -103,7 +107,7 @@ theorem sum_log_mul_thetaChainSandwichLoss_le {s : Finset ℕ} {a X F N : ℝ}
     _ = _ := by dsimp [A]; ring
 
 /-- The small-prime depth remainder: the rounded exponent makes each denominator at
-least `D`. The constant cost and this remainder both sum against Chebyshev's `θ`. -/
+least {lean}`D`. The constant cost and this remainder both sum against Chebyshev's $`\theta`. -/
 private theorem sum_log_mul_small_gain_loss_le {s : Finset ℕ} {P S H D : ℝ}
     (hP : 0 ≤ P) (hs : s ⊆ Nat.primesLE ⌊P⌋₊) (hH : 0 ≤ H) (hD : 0 < D)
     (hcost : 0 ≤ S + H / D) :
@@ -125,12 +129,13 @@ private theorem sum_log_mul_small_gain_loss_le {s : Finset ℕ} {P S H D : ℝ}
       rw [← sum_mul]
       exact mul_le_mul_of_nonneg_right hθ hcost
 
-/-- The finite prime-sum bound for the losses below the intermediate cutoff `X`.
-Here `P` is the depth threshold, `S` and `M` are the constant costs on either side of `P`,
-`B/p` is the common reciprocal-prime cost, and `H` scales the depth remainders. The small-prime
-exponent is chosen from `D` (equal to `k² Y_II³` in the gain estimate). In particular one can
-include the cost `C * b' / x` in `M`: when `X * b' = x * b`, its contribution to
-`log 4 * X * M` is `C * log 4 * b`. -/
+/-- The finite prime-sum bound for the losses below the intermediate cutoff {lean}`X`. Here
+{lean}`P` is the depth threshold, {lean}`S` and {lean}`M` are the constant costs on either side of
+{lean}`P`, $`B/p` is the common reciprocal-prime cost, and {lean}`H` scales the depth remainders.
+The small-prime exponent is chosen from {lean}`D` (equal to $`k^2 Y_{II}^3` in the gain estimate).
+In particular one can include the cost $`C \cdot b' / x` in {lean}`M`: when
+$`X \cdot b' = x \cdot b`, its contribution to {lean}`log 4 * X * M` is $`C \cdot \log 4 \cdot b`.
+-/
 theorem sum_log_mul_thetaChainSmallMediumLoss_le {s : Finset ℕ} {P X S M H D B : ℝ}
     (hP : 0 < P) (hX : 1 ≤ X) (hs : s ⊆ Nat.primesLE ⌊X⌋₊)
     (hS : 0 ≤ S + H / D) (hM : 0 ≤ M) (hH : 0 ≤ H) (hD : 0 < D) (hB : 0 ≤ B) :
@@ -186,12 +191,13 @@ theorem sum_log_mul_thetaChainSmallMediumLoss_le {s : Finset ℕ} {P X S M H D B
   linarith only [sum_log_mul_small_gain_loss_le hP.le hsmall hH hD hS, hcommon, hmedium]
 
 /-- The weighted local loss of a theta chain. Suppose each local loss is at most
-`m * (P * (short p + C * L * r p) + C * f * (N ^ 2 * r p + r p ^ 2))`, where
-`r p = ⌊log_p (2 * a)⌋ + 1`, `m` is the number of lifts, `P` the positive number of tops,
-`short p` an extra cost, `C * L * r p` the common rounded cost and the last term the per-lift
-floor cost. If the extra cost has weighted budget `B * b` and
-`X * (L * log (2 * a) + f * (N ^ 2 * log (2 * a) + log (2 * a) ^ 2)) ≤ b`, the weighted sum
-over any set of primes up to `X` is at most `2 * (B + 9 * C) * (m * P * b)`. -/
+$`m \cdot (P \cdot (\operatorname{short}(p) + C \cdot L \cdot r(p)) + C \cdot f \cdot (N^2 \cdot r(p) + r(p)^2))`,
+where $`r(p) = \lfloor\log_p(2 \cdot a)\rfloor + 1`, {lean}`m` is the number of lifts, {lean}`P` the
+positive number of tops, $`\operatorname{short}(p)` an extra cost, $`C \cdot L \cdot r(p)` the
+common rounded cost and the last term the per-lift floor cost. If the extra cost has weighted budget
+$`B \cdot b` and {lean}`X * (L * log (2 * a) + f * (N ^ 2 * log (2 * a) + log (2 * a) ^ 2)) ≤ b`,
+the weighted sum over any set of primes up to {lean}`X` is at most
+$`2 \cdot (B + 9 \cdot C) \cdot (m \cdot P \cdot b)`. -/
 theorem sum_two_log_mul_thetaChainLocalLoss_le {a X L b B C : ℝ} {P m f N : ℕ}
     (s : Finset ℕ) (short loss : ℕ → ℝ) (ha : 1 ≤ a) (hX : 0 ≤ X)
     (hs : s ⊆ Nat.primesLE ⌊X⌋₊) (hP : 0 < P) (hC : 0 ≤ C) (hL : 0 ≤ L)

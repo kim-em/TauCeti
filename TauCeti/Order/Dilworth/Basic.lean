@@ -16,42 +16,46 @@ import Mathlib.Order.Antisymmetrization
 import Mathlib.Order.Preorder.Finite
 import TauCeti.Order.Chain
 import TauCeti.Order.Partition.Finpartition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dilworth's theorem and antichain width for finite orders
 
-For any binary relation `r` on a type, an `r`-antichain meets each `r`-chain in at most one
+For any binary relation $`r` on a type, an $`r`-antichain meets each $`r`-chain in at most one
 element, so its cardinality is bounded above by the size of any chain cover
-(`IsAntichain.card_le_card_of_chainCover`). When a finite set carries a transitive relation `r`
-(in particular, any preorder, partial order, or strict order), **Dilworth's theorem**
-(`Finset.exists_isAntichain_chainPartition` and its `(· ≤ ·)` specialization
-`TauCeti.finite_dilworth`) asserts that this bound is attained: there exist an `r`-antichain `A`
-and a partition `C` into nonempty `r`-chains with `A.card = C.card`.
+({forward}`IsAntichain.card_le_card_of_chainCover`). When a finite set carries a transitive relation
+$`r` (in particular, any preorder, partial order, or strict order), *Dilworth's theorem*
+({forward}`Finset.exists_isAntichain_chainPartition` and its `(· ≤ ·)` specialization
+{forward}`TauCeti.finite_dilworth`) asserts that this bound is attained: there exist an
+$`r`-antichain $`A` and a partition $`C` into nonempty $`r`-chains with `A.card = C.card`.
 
-We also define the finite antichain width `Finset.antichainWidth s r` for an arbitrary binary
-relation `r` and prove its basic API together with
-`Finset.exists_chainPartition_card_eq_antichainWidth`.
+We also define the finite antichain width {forward_lean}`Finset.antichainWidth s r` for an arbitrary
+binary relation $`r` and prove its basic API together with
+{forward}`Finset.exists_chainPartition_card_eq_antichainWidth`.
 
 ## Main definitions
 
-* `Finset.antichainWidth`: the maximum cardinality of an `r`-antichain contained in a finite
-  set `s`.
+* {forward}`Finset.antichainWidth`: the maximum cardinality of an $`r`-antichain contained in a
+  finite set $`s`.
 
 ## Main results
 
-* `IsAntichain.card_le_card_of_chainCover` and
-  `IsAntichain.existsUnique_mem_of_chainCover_of_card_le`: weak duality between antichains and
-  chain covers, and unique intersection at equality.
-* `Finset.exists_isAntichain_chainPartition` and `TauCeti.finite_dilworth`: Dilworth's theorem
-  for finite subsets of a transitive relation and for finite types, proved by Galvin's induction.
-* `Finset.exists_chainPartition_card_eq_antichainWidth`: every finite set with a transitive
-  relation `r` admits a partition into `s.antichainWidth r` nonempty `r`-chains.
+* {forward}`IsAntichain.card_le_card_of_chainCover` and
+  {forward}`IsAntichain.existsUnique_mem_of_chainCover_of_card_le`: weak duality between antichains
+  and chain covers, and unique intersection at equality.
+* {forward}`Finset.exists_isAntichain_chainPartition` and {forward}`TauCeti.finite_dilworth`:
+  Dilworth's theorem for finite subsets of a transitive relation and for finite types, proved by
+  Galvin's induction.
+* {forward}`Finset.exists_chainPartition_card_eq_antichainWidth`: every finite set with a transitive
+  relation $`r` admits a partition into `s.antichainWidth r` nonempty $`r`-chains.
 
 ## References
 
-* R. P. Dilworth, *A decomposition theorem for partially ordered sets*, Ann. of Math. **51**
+* R. P. Dilworth, _A decomposition theorem for partially ordered sets_, Ann. of Math. *51*
   (1950), 161–166.
-* F. Galvin, *A proof of Dilworth's chain decomposition theorem*, Amer. Math. Monthly **101**
+* F. Galvin, _A proof of Dilworth's chain decomposition theorem_, Amer. Math. Monthly *101*
   (1994), 352–353.
 -/
 
@@ -61,7 +65,7 @@ section WeakDuality
 
 namespace IsAntichain
 
-/-- **Weak duality between antichains and chain covers.** An antichain covered by a finite family
+/-- *Weak duality between antichains and chain covers.* An antichain covered by a finite family
 of chains has cardinality at most the number of chains, for any binary relation. -/
 theorem card_le_card_of_chainCover {α : Type*} {r : α → α → Prop}
     {A : Finset α} {C : Finset (Finset α)}
@@ -72,7 +76,7 @@ theorem card_le_card_of_chainCover {α : Type*} {r : α → α → Prop}
   Finset.card_le_card_of_forall_subsingleton (· ∈ ·) hcov fun c hc ↦
     inter_subsingleton_of_isAntichain_of_isChain hA (hC c hc)
 
-/-- **Tightness of weak duality.** When an antichain covered by a finite family of chains has
+/-- *Tightness of weak duality.* When an antichain covered by a finite family of chains has
 cardinality at least the number of chains, every chain in the cover meets the antichain in a
 unique element. -/
 theorem existsUnique_mem_of_chainCover_of_card_le {α : Type*} {r : α → α → Prop}
@@ -108,9 +112,9 @@ section PartialOrderHelpers
 
 variable {α : Type*} [PartialOrder α] [DecidableEq α]
 
-/-- Given a tight antichain and chain partition of `s'`, choosing in each chain its greatest element
-belonging to some maximum-size antichain yields an antichain `X` of the same cardinality whose
-elements dominate all maximum-antichain elements in their respective chains. -/
+/-- Given a tight antichain and chain partition of {lean}`s'`, choosing in each chain its greatest
+element belonging to some maximum-size antichain yields an antichain $`X` of the same cardinality
+whose elements dominate all maximum-antichain elements in their respective chains. -/
 private theorem exists_top_antichain_of_chainPartition {s' A' : Finset α} {C' : Finset (Finset α)}
     (hA's : A' ⊆ s') (hA' : IsAntichain (· ≤ ·) (A' : Set α))
     (hC' : ∀ c ∈ C', IsChain (· ≤ ·) (c : Set α))
@@ -164,8 +168,9 @@ private theorem exists_top_antichain_of_chainPartition {s' A' : Finset α} {C' :
     obtain ⟨c, -, rfl⟩ := mem_image.mp hx
     exact ⟨c.val, c.property, hf_mem c, hf_max c⟩
 
-/-- In Galvin's induction step, when a maximal element `m` lies above the chosen top element `x₀`,
-removing the chain `insert m (c₀.filter (· ≤ x₀))` strictly drops the maximum antichain size. -/
+/-- In Galvin's induction step, when a maximal element {lean}`m` lies above the chosen top element
+{lean}`x₀`, removing the chain {lean}`insert m (c₀.filter (· ≤ x₀))` strictly drops the maximum
+antichain size. -/
 private theorem card_lt_of_subset_sdiff_topChain [DecidableRel ((· ≤ ·) : α → α → Prop)]
     {s : Finset α} {m x₀ : α}
     {C' : Finset (Finset α)} {c₀ : Finset α}
@@ -191,8 +196,9 @@ private theorem card_lt_of_subset_sdiff_topChain [DecidableRel ((· ≤ ·) : α
   have hyle : y ≤ x₀ := hx₀_max y hyc₀ ⟨B, hBs', hB, hcard, hyB⟩
   exact (mem_sdiff.mp (hBsub hyB)).2 (mem_insert_of_mem (mem_filter.mpr ⟨hyc₀, hyle⟩))
 
-/-- Case 1 of Galvin's induction: when no element of the top antichain `X` lies below `m`,
-adjoining `m` to `X` and `{m}` to `C'` increases both cardinalities by one. -/
+/-- Case 1 of Galvin's induction: when no element of the top antichain {lean}`X` lies below
+{lean}`m`, adjoining {lean}`m` to {lean}`X` and `{m}` to {lean}`C'` increases both cardinalities by
+one. -/
 private theorem galvin_case_incomparable {s X : Finset α} {m : α}
     {C' : Finset (Finset α)}
     (hm : Maximal (· ∈ s) m)
@@ -228,8 +234,8 @@ private theorem galvin_case_incomparable {s X : Finset α} {m : α}
   · rw [biUnion_insert, id_eq, hC'cov, singleton_union, insert_erase hm.prop]
   · rw [card_insert_of_notMem hmX, card_insert_of_notMem hmC', hXcard]
 
-/-- Case 2 of Galvin's induction: when some `x₀ ∈ X` satisfies `x₀ ≤ m`, merging
-`insert m (c₀.filter (· ≤ x₀))` with a tight chain partition of its complement matches the
+/-- Case 2 of Galvin's induction: when some $`x_0 \in X` satisfies $`x_0 \le m`, merging
+{lean}`insert m (c₀.filter (· ≤ x₀))` with a tight chain partition of its complement matches the
 cardinality of the top antichain. -/
 private theorem galvin_case_comparable [DecidableRel ((· ≤ ·) : α → α → Prop)]
     {s : Finset α} {m : α}
@@ -316,8 +322,8 @@ private theorem exists_isAntichain_chainPartition_partialOrder (s : Finset α) :
 
 end PartialOrderHelpers
 
-/-- Private wrapper equipping a transitive relation `r` with its reflexive closure as a
-`Preorder`. -/
+/-- Private wrapper equipping a transitive relation {lean}`r` with its reflexive closure as a
+{name}`Preorder`. -/
 private structure ReflClosure {α : Type*} (r : α → α → Prop) where
   val : α
 
@@ -335,7 +341,8 @@ private theorem ReflClosure.le_iff {α : Type*} {r : α → α → Prop} [IsTran
     (x y : ReflClosure r) : x ≤ y ↔ x.val = y.val ∨ r x.val y.val :=
   Iff.rfl
 
-/-- Quotient map sending `a : α` into the antisymmetrization of the reflexive closure of `r`. -/
+/-- Quotient map sending $`a : \alpha` into the antisymmetrization of the reflexive closure of
+{lean}`r`. -/
 private def toAntisymmRefl {α : Type*} (r : α → α → Prop) [IsTrans α r] (a : α) :
     Antisymmetrization (ReflClosure r) (· ≤ ·) :=
   toAntisymmetrization (· ≤ ·) ⟨a⟩
@@ -345,8 +352,9 @@ private theorem toAntisymmRefl_le_iff {α : Type*} (r : α → α → Prop) [IsT
   (toAntisymmetrization_le_toAntisymmetrization_iff (a := (⟨a⟩ : ReflClosure r))
     (b := ⟨b⟩)).trans (ReflClosure.le_iff ⟨a⟩ ⟨b⟩)
 
-/-- Pulling back a chain partition of the antisymmetrization of `ReflClosure r` along
-`toAntisymmRefl r` yields an `r`-chain partition of `s` of the same cardinality. -/
+/-- Pulling back a chain partition of the antisymmetrization of {lean}`ReflClosure r` along
+{lean}`toAntisymmRefl r` yields an {lean}`r`-chain partition of {lean}`s` of the same cardinality.
+-/
 private theorem fiber_chainPartition_reflClosure {α : Type*} (r : α → α → Prop) [IsTrans α r]
     [DecidableEq α] [DecidableEq (Antisymmetrization (ReflClosure r) (· ≤ ·))] {s : Finset α}
     {C' : Finset (Finset (Antisymmetrization (ReflClosure r) (· ≤ ·)))}
@@ -381,10 +389,10 @@ private theorem fiber_chainPartition_reflClosure {α : Type*} (r : α → α →
   · exact Or.inl (((toAntisymmRefl_le_iff r a₁ a₂).mp h).resolve_left hne)
   · exact Or.inr (((toAntisymmRefl_le_iff r a₂ a₁).mp h).resolve_left hne.symm)
 
-/-- **Dilworth's theorem for finite subsets of a transitive relation.** Every finite subset `s` of
-a type equipped with a transitive relation `r` (in particular, any preorder, partial order, or
-strict order) admits an `r`-antichain `A ⊆ s` and a partition `C` of `s` into nonempty `r`-chains
-with `A.card = C.card`. -/
+/-- *Dilworth's theorem for finite subsets of a transitive relation.* Every finite subset {lean}`s`
+of a type equipped with a transitive relation {lean}`r` (in particular, any preorder, partial order,
+or strict order) admits an {lean}`r`-antichain $`A \subseteq s` and a partition $`C` of {lean}`s`
+into nonempty {lean}`r`-chains with `A.card = C.card`. -/
 theorem exists_isAntichain_chainPartition {α : Type*} (s : Finset α) (r : α → α → Prop)
     [IsTrans α r] [DecidableEq α] :
     ∃ (A : Finset α) (C : Finset (Finset α)),
@@ -408,8 +416,8 @@ end Finset
 
 namespace TauCeti
 
-/-- **Dilworth's theorem for finite orders.** Every finite type equipped with a transitive relation
-`≤` (in particular, any finite partial order) has an antichain `A` and a partition `C` into
+/-- *Dilworth's theorem for finite orders.* Every finite type equipped with a transitive relation
+`≤` (in particular, any finite partial order) has an antichain $`A` and a partition $`C` into
 nonempty chains with `A.card = C.card`. -/
 theorem finite_dilworth {α : Type*} [LE α] [IsTrans α (· ≤ ·)] [Fintype α] [DecidableEq α] :
     ∃ (A : Finset α) (C : Finset (Finset α)),
@@ -432,24 +440,25 @@ namespace Finset
 variable {α : Type*}
 
 open scoped Classical in
-/-- The maximum cardinality of an `r`-antichain contained in `s`. -/
+/-- The maximum cardinality of an {lean}`r`-antichain contained in {lean}`s`. -/
 noncomputable def antichainWidth (s : Finset α) (r : α → α → Prop) : ℕ :=
   (s.powerset.filter fun A : Finset α ↦ IsAntichain r (A : Set α)).sup Finset.card
 
-/-- Every `r`-antichain contained in `s` has cardinality at most `s.antichainWidth r`. -/
+/-- Every {lean}`r`-antichain contained in {lean}`s` has cardinality at most
+{lean}`s.antichainWidth r`. -/
 theorem card_le_antichainWidth {s A : Finset α} {r : α → α → Prop} (hAs : A ⊆ s)
     (hA : IsAntichain r (A : Set α)) : A.card ≤ s.antichainWidth r := by
   classical
   exact Finset.le_sup (f := Finset.card) (mem_filter.mpr ⟨mem_powerset.mpr hAs, hA⟩)
 
-/-- `s.antichainWidth r ≤ n` if and only if every `r`-antichain in `s` has cardinality at most
-`n`. -/
+/-- {lean}`s.antichainWidth r ≤ n` if and only if every {lean}`r`-antichain in {lean}`s` has
+cardinality at most {lean}`n`. -/
 theorem antichainWidth_le_iff {s : Finset α} {r : α → α → Prop} {n : ℕ} :
     s.antichainWidth r ≤ n ↔ ∀ A ⊆ s, IsAntichain r (A : Set α) → A.card ≤ n := by
   classical
   simp only [antichainWidth, Finset.sup_le_iff, mem_filter, mem_powerset, and_imp]
 
-/-- Some `r`-antichain contained in `s` attains `s.antichainWidth r`. -/
+/-- Some {lean}`r`-antichain contained in {lean}`s` attains {lean}`s.antichainWidth r`. -/
 theorem exists_isAntichain_card_eq_antichainWidth (s : Finset α) (r : α → α → Prop) :
     ∃ A ⊆ s, IsAntichain r (A : Set α) ∧ A.card = s.antichainWidth r := by
   classical
@@ -458,8 +467,8 @@ theorem exists_isAntichain_card_eq_antichainWidth (s : Finset α) (r : α → α
   obtain ⟨A, hA, hEq⟩ := Finset.exists_mem_eq_sup _ hne Finset.card
   exact ⟨A, mem_powerset.mp (mem_filter.mp hA).1, (mem_filter.mp hA).2, hEq.symm⟩
 
-/-- `n ≤ s.antichainWidth r` if and only if some `r`-antichain in `s` has cardinality at least
-`n`. -/
+/-- {lean}`n ≤ s.antichainWidth r` if and only if some {lean}`r`-antichain in {lean}`s` has
+cardinality at least {lean}`n`. -/
 theorem le_antichainWidth_iff {s : Finset α} {r : α → α → Prop} {n : ℕ} :
     n ≤ s.antichainWidth r ↔ ∃ A ⊆ s, IsAntichain r (A : Set α) ∧ n ≤ A.card := by
   refine ⟨fun h ↦ ?_, fun ⟨_, hAs, hA, hn⟩ ↦ hn.trans (card_le_antichainWidth hAs hA)⟩
@@ -482,7 +491,7 @@ theorem antichainWidth_singleton (a : α) (r : α → α → Prop) :
     exact (card_le_card hA).trans (by simp)
   · exact (card_singleton a) ▸ card_le_antichainWidth Subset.rfl (by simp)
 
-/-- The `r`-antichain width of `s` is zero if and only if `s` is empty. -/
+/-- The {lean}`r`-antichain width of {lean}`s` is zero if and only if {lean}`s` is empty. -/
 @[simp]
 theorem antichainWidth_eq_zero_iff {s : Finset α} {r : α → α → Prop} :
     s.antichainWidth r = 0 ↔ s = ∅ := by
@@ -492,13 +501,13 @@ theorem antichainWidth_eq_zero_iff {s : Finset α} {r : α → α → Prop} :
     (card_singleton a) ▸ card_le_antichainWidth (singleton_subset_iff.mpr ha) (by simp)
   omega
 
-/-- The `r`-antichain width of `s` is positive if and only if `s` is nonempty. -/
+/-- The {lean}`r`-antichain width of {lean}`s` is positive if and only if {lean}`s` is nonempty. -/
 @[simp]
 theorem antichainWidth_pos_iff {s : Finset α} {r : α → α → Prop} :
     0 < s.antichainWidth r ↔ s.Nonempty := by
   rw [Nat.pos_iff_ne_zero, ne_eq, antichainWidth_eq_zero_iff, ← ne_empty_iff_nonempty]
 
-/-- The `r`-antichain width of `s` is at most the cardinality of `s`. -/
+/-- The {lean}`r`-antichain width of {lean}`s` is at most the cardinality of {lean}`s`. -/
 theorem antichainWidth_le_card (s : Finset α) (r : α → α → Prop) : s.antichainWidth r ≤ s.card :=
   antichainWidth_le_iff.mpr fun _ hAs _ ↦ card_le_card hAs
 
@@ -507,7 +516,8 @@ theorem antichainWidth_mono {s t : Finset α} {r : α → α → Prop} (h : s �
     s.antichainWidth r ≤ t.antichainWidth r :=
   antichainWidth_le_iff.mpr fun _ hAs hA ↦ card_le_antichainWidth (hAs.trans h) hA
 
-/-- The `r`-antichain width of `s` equals `s.card` if and only if `s` is an `r`-antichain. -/
+/-- The {lean}`r`-antichain width of {lean}`s` equals {lean}`s.card` if and only if {lean}`s` is an
+{lean}`r`-antichain. -/
 theorem antichainWidth_eq_card_iff {s : Finset α} {r : α → α → Prop} :
     s.antichainWidth r = s.card ↔ IsAntichain r (s : Set α) := by
   constructor
@@ -517,7 +527,8 @@ theorem antichainWidth_eq_card_iff {s : Finset α} {r : α → α → Prop} :
     exact heq ▸ hA
   · exact fun hs ↦ le_antisymm (antichainWidth_le_card s r) (card_le_antichainWidth Subset.rfl hs)
 
-/-- The `r`-antichain width of `s` equals one if and only if `s` is a nonempty `r`-chain. -/
+/-- The {lean}`r`-antichain width of {lean}`s` equals one if and only if {lean}`s` is a nonempty
+{lean}`r`-chain. -/
 theorem antichainWidth_eq_one_iff {s : Finset α} {r : α → α → Prop} :
     s.antichainWidth r = 1 ↔ s.Nonempty ∧ IsChain r (s : Set α) := by
   constructor
@@ -571,7 +582,7 @@ theorem antichainWidth_lt_eq_le [PartialOrder α] (s : Finset α) :
   · exact card_le_antichainWidth hAs ((hiff A).mp hA)
   · exact card_le_antichainWidth hAs ((hiff A).mpr hA)
 
-/-- Any `r`-chain cover of `s` has at least `s.antichainWidth r` chains. -/
+/-- Any {lean}`r`-chain cover of {lean}`s` has at least {lean}`s.antichainWidth r` chains. -/
 theorem antichainWidth_le_card_of_chainCover {s : Finset α} {r : α → α → Prop}
     {C : Finset (Finset α)} (hC : ∀ c ∈ C, IsChain r (c : Set α))
     (hcov : ∀ x ∈ s, ∃ c ∈ C, x ∈ c) :
@@ -579,8 +590,8 @@ theorem antichainWidth_le_card_of_chainCover {s : Finset α} {r : α → α → 
   antichainWidth_le_iff.mpr fun _ hAs hA ↦
     hA.card_le_card_of_chainCover hC fun a ha ↦ hcov a (hAs ha)
 
-/-- Every finite subset of a transitive relation `r` admits a partition into `s.antichainWidth r`
-nonempty `r`-chains. -/
+/-- Every finite subset of a transitive relation {lean}`r` admits a partition into
+{lean}`s.antichainWidth r` nonempty {lean}`r`-chains. -/
 theorem exists_chainPartition_card_eq_antichainWidth (s : Finset α) (r : α → α → Prop)
     [IsTrans α r] [DecidableEq α] :
     ∃ C : Finset (Finset α),

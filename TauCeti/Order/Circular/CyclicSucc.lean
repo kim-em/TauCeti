@@ -10,35 +10,38 @@ public import Mathlib.Logic.Equiv.Fin.Rotate
 public import Mathlib.Order.Circular
 public import Mathlib.Order.Circular.ZMod
 import Mathlib.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cyclic successor in a finite subset of a circular order
 
-In a circularly ordered type `α`, such as the circle `AddCircle p` read in the positive direction,
-every point `x` of a finite set `s` has a next point of `s`: the point `y` of `s` such that no point
-of `s` lies strictly between `x` and `y`. When `s` has at least two points, `y` is the unique such
-point different from `x`; when `s` is a single point, it is `x` itself. This file constructs this
-successor map as a permutation `Set.cyclicSucc s` of `s` and shows that it runs once through all of
-`s`: it is a single cycle on `s`.
+In a circularly ordered type $`\alpha`, such as the circle $`\operatorname{AddCircle}(p)` read in
+the positive direction, every point $`x` of a finite set $`s` has a next point of $`s`: the point
+$`y` of $`s` such that no point of $`s` lies strictly between $`x` and $`y`. When $`s` has at least
+two points, $`y` is the unique such point different from $`x`; when $`s` is a single point, it is
+$`x` itself. This file constructs this successor map as a permutation {forward}`Set.cyclicSucc` $`s`
+of $`s` and shows that it runs once through all of $`s`: it is a single cycle on $`s`.
 
 This is how the intersection points on an oriented circle are put in cyclic order, for instance the
 points where an attaching circle of a Heegaard diagram meets the curves of the other family.
 
 ## Main declarations
 
-* `TauCeti.sbtw_or_sbtw_of_ne`: of three distinct points, the middle one lies strictly between
-  the other two in one of the two cyclic orders.
-* `Set.cyclicSucc`: the cyclic successor in a finite set, as a permutation of the set.
-* `Set.sbtw_cyclicSucc_of_ne`: the successor of `x` lies strictly between `x` and any other
-  point of `s` that is not the successor.
-* `Set.cyclicSucc_eq_iff`: `y` is the successor of `x` exactly when no point of `s` lies strictly
-  between `x` and `y`, and `y ≠ x` unless `s` has at most one point.
-* `Set.not_sbtw_cyclicSucc` and `Set.cyclicSucc_eq_self_iff`: the two halves of this
-  characterization for the successor itself.
-* `Set.cyclicSucc_symm_eq_iff`: the same characterization of the cyclic predecessor.
-* `Set.isCycleOn_cyclicSucc`: the successor is a single cycle on `s`.
-* `Set.cyclicSucc_univ_fin`: in `Fin n` with its circular order, the successor in the whole type
-  is `finRotate n`.
+* {forward}`TauCeti.sbtw_or_sbtw_of_ne`: of three distinct points, the middle one lies strictly
+  between the other two in one of the two cyclic orders.
+* {forward}`Set.cyclicSucc`: the cyclic successor in a finite set, as a permutation of the set.
+* {forward}`Set.sbtw_cyclicSucc_of_ne`: the successor of $`x` lies strictly between $`x` and any
+  other point of $`s` that is not the successor.
+* {forward}`Set.cyclicSucc_eq_iff`: $`y` is the successor of $`x` exactly when no point of $`s` lies
+  strictly between $`x` and $`y`, and $`y \ne x` unless $`s` has at most one point.
+* {forward}`Set.not_sbtw_cyclicSucc` and {forward}`Set.cyclicSucc_eq_self_iff`: the two halves of
+  this characterization for the successor itself.
+* {forward}`Set.cyclicSucc_symm_eq_iff`: the same characterization of the cyclic predecessor.
+* {forward}`Set.isCycleOn_cyclicSucc`: the successor is a single cycle on $`s`.
+* {forward}`Set.cyclicSucc_univ_fin`: in {forward_lean}`Fin n` with its circular order, the
+  successor in the whole type is {forward_lean}`finRotate n`.
 -/
 
 public section
@@ -47,8 +50,8 @@ variable {α : Type*} [CircularOrder α]
 
 namespace TauCeti
 
-/-- Of three distinct points of a circular order, `b` lies strictly between `a` and `c` either in
-the order `a, b, c` or in the order `c, b, a`. -/
+/-- Of three distinct points of a circular order, {lean}`b` lies strictly between {lean}`a` and
+{lean}`c` either in the order $`a, b, c` or in the order $`c, b, a`. -/
 theorem sbtw_or_sbtw_of_ne {a b c : α} (hab : a ≠ b) (hbc : b ≠ c) (hca : c ≠ a) :
     sbtw a b c ∨ sbtw c b a := by
   rcases btw_total a b c with h | h
@@ -67,8 +70,9 @@ namespace Set
 
 variable (s : Set α) [Finite s]
 
-/-- Every point `x` of a finite set `s` has a successor `y` in `s`: no point of `s` lies strictly
-between `x` and `y`, and `y` differs from `x` unless `s` has at most one point. -/
+/-- Every point {lean}`x` of a finite set {lean}`s` has a successor $`y` in {lean}`s`: no point of
+{lean}`s` lies strictly between {lean}`x` and $`y`, and $`y` differs from {lean}`x` unless {lean}`s`
+has at most one point. -/
 private theorem exists_cyclicSucc_spec (x : s) :
     ∃ y : s, (y = x → s.Subsingleton) ∧ ∀ z ∈ s, ¬sbtw (x : α) z y := by
   by_cases h : ∃ y : s, y ≠ x
@@ -113,15 +117,16 @@ private theorem cyclicSuccFun_injective : Function.Injective s.cyclicSuccFun := 
   · exact (cyclicSuccFun_spec s a).2 b b.property (hab ▸ h)
   · exact (cyclicSuccFun_spec s b).2 a a.property h.cyclic_left
 
-/-- The **cyclic successor** in a finite subset `s` of a circular order: the permutation of `s`
-sending `x` to the next point of `s` after `x`, the point `y` of `s` such that no point of `s` lies
-strictly between `x` and `y`. If `s` has a single point, it is fixed. -/
+/-- The *cyclic successor* in a finite subset {lean}`s` of a circular order: the permutation of
+{lean}`s` sending $`x` to the next point of {lean}`s` after $`x`, the point $`y` of {lean}`s` such
+that no point of {lean}`s` lies strictly between $`x` and $`y`. If {lean}`s` has a single point, it
+is fixed. -/
 noncomputable def cyclicSucc : Equiv.Perm s :=
   Equiv.ofBijective s.cyclicSuccFun (Finite.injective_iff_bijective.1 (cyclicSuccFun_injective s))
 
 variable {s}
 
-/-- No point of `s` lies strictly between a point and its cyclic successor. -/
+/-- No point of {lean}`s` lies strictly between a point and its cyclic successor. -/
 theorem not_sbtw_cyclicSucc (x : s) {z : α} (hz : z ∈ s) : ¬sbtw (x : α) z (s.cyclicSucc x) :=
   (cyclicSuccFun_spec s x).2 z hz
 
@@ -134,8 +139,8 @@ theorem cyclicSucc_eq_self_iff {x : s} : s.cyclicSucc x = x ↔ s.Subsingleton :
 theorem cyclicSucc_ne_self (hs : s.Nontrivial) (x : s) : s.cyclicSucc x ≠ x :=
   fun h => hs.not_subsingleton (cyclicSucc_eq_self_iff.1 h)
 
-/-- The cyclic successor of `x` lies strictly between `x` and any point `y` of `s` other than `x`
-and its successor. -/
+/-- The cyclic successor of {lean}`x` lies strictly between {lean}`x` and any point {lean}`y` of
+{lean}`s` other than {lean}`x` and its successor. -/
 theorem sbtw_cyclicSucc_of_ne {x y : s} (hxy : x ≠ y) (hcy : s.cyclicSucc x ≠ y) :
     sbtw (x : α) (s.cyclicSucc x) y := by
   have hs : ¬s.Subsingleton := fun h => hxy (Subtype.ext (h x.property y.property))
@@ -146,9 +151,9 @@ theorem sbtw_cyclicSucc_of_ne {x y : s} (hxy : x ≠ y) (hcy : s.cyclicSucc x �
   · exact h
   · exact (not_sbtw_cyclicSucc x y.property h.cyclic_left.cyclic_left).elim
 
-/-- The **characterization of the cyclic successor**: `y` is the successor of `x` exactly when no
-point of `s` lies strictly between `x` and `y`, and `y` differs from `x` unless `s` has at most one
-point. -/
+/-- The *characterization of the cyclic successor*: {lean}`y` is the successor of {lean}`x` exactly
+when no point of {lean}`s` lies strictly between {lean}`x` and {lean}`y`, and {lean}`y` differs from
+{lean}`x` unless {lean}`s` has at most one point. -/
 theorem cyclicSucc_eq_iff {x y : s} :
     s.cyclicSucc x = y ↔ (y = x → s.Subsingleton) ∧ ∀ z ∈ s, ¬sbtw (x : α) z y := by
   refine ⟨fun h => h ▸ ⟨cyclicSucc_eq_self_iff.1, fun z hz => not_sbtw_cyclicSucc x hz⟩, ?_⟩
@@ -159,25 +164,26 @@ theorem cyclicSucc_eq_iff {x y : s} :
   exact hy _ (s.cyclicSucc x).property
     (sbtw_cyclicSucc_of_ne (fun h => hs (hyx h.symm)) hcy)
 
-/-- A point of `s` other than `x` with no point of `s` strictly between `x` and it is the cyclic
-successor of `x`. -/
+/-- A point of {lean}`s` other than {lean}`x` with no point of {lean}`s` strictly between {lean}`x`
+and it is the cyclic successor of {lean}`x`. -/
 theorem cyclicSucc_eq_of_ne {x y : s} (hyx : y ≠ x) (hy : ∀ z ∈ s, ¬sbtw (x : α) z y) :
     s.cyclicSucc x = y :=
   cyclicSucc_eq_iff.2 ⟨fun h => (hyx h).elim, hy⟩
 
-/-- No point of `s` lies strictly between the cyclic predecessor of a point and the point. -/
+/-- No point of {lean}`s` lies strictly between the cyclic predecessor of a point and the point. -/
 theorem not_sbtw_cyclicSucc_symm (x : s) {z : α} (hz : z ∈ s) :
     ¬sbtw (s.cyclicSucc.symm x : α) z x := by
   simpa using not_sbtw_cyclicSucc (s.cyclicSucc.symm x) hz
 
-/-- The **characterization of the cyclic predecessor**: `y` is the predecessor of `x` exactly when
-no point of `s` lies strictly between `y` and `x`, and `y` differs from `x` unless `s` has at most
-one point. -/
+/-- The *characterization of the cyclic predecessor*: {lean}`y` is the predecessor of {lean}`x`
+exactly when no point of {lean}`s` lies strictly between {lean}`y` and {lean}`x`, and {lean}`y`
+differs from {lean}`x` unless {lean}`s` has at most one point. -/
 theorem cyclicSucc_symm_eq_iff {x y : s} :
     s.cyclicSucc.symm x = y ↔ (y = x → s.Subsingleton) ∧ ∀ z ∈ s, ¬sbtw (y : α) z x := by
   rw [Equiv.symm_apply_eq, eq_comm, cyclicSucc_eq_iff, eq_comm (a := x)]
 
-/-- Starting from a point `x` of `s`, the cyclic successor reaches every point `y` of `s`. -/
+/-- Starting from a point {lean}`x` of {lean}`s`, the cyclic successor reaches every point {lean}`y`
+of {lean}`s`. -/
 theorem exists_pow_cyclicSucc_apply_eq (x y : s) : ∃ k : ℕ, (s.cyclicSucc ^ k) x = y := by
   have hfin : {w : α | w ∈ s}.Finite := s.toFinite
   -- Induct on the number of points of `s` strictly between `x` and `y`, which drops with each step.
@@ -203,14 +209,14 @@ theorem exists_pow_cyclicSucc_apply_eq (x y : s) : ∃ k : ℕ, (s.cyclicSucc ^ 
   obtain ⟨k, hk⟩ := ih _ hlt c rfl
   exact ⟨k + 1, by rw [pow_succ, Equiv.Perm.mul_apply, ← hc, hk]⟩
 
-/-- The cyclic successor runs once through all of `s`: it is a single cycle on `s`. -/
+/-- The cyclic successor runs once through all of {lean}`s`: it is a single cycle on {lean}`s`. -/
 theorem isCycleOn_cyclicSucc : s.cyclicSucc.IsCycleOn Set.univ := by
   refine ⟨s.cyclicSucc.bijective.bijOn_univ, fun x _ y _ => ?_⟩
   obtain ⟨k, hk⟩ := exists_pow_cyclicSucc_apply_eq x y
   exact ⟨k, by simpa using hk⟩
 
-/-- In `Fin n`, with the circular order of its linear order, the cyclic successor in the whole type
-is `finRotate n`. -/
+/-- In {lean}`Fin n`, with the circular order of its linear order, the cyclic successor in the whole
+type is {lean}`finRotate n`. -/
 @[simp]
 theorem cyclicSucc_univ_fin {n : ℕ} (x : Fin n) :
     (Set.univ : Set (Fin n)).cyclicSucc ⟨x, trivial⟩ = ⟨finRotate n x, trivial⟩ := by

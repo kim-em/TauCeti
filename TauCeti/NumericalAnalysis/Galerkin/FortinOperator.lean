@@ -7,41 +7,46 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of Fortin operators
 
-Let `A : V →L[𝕜] StrongDual 𝕜 H` be a bounded bilinear form, `A v w = a(v, w)`, on a normed
-trial space `V` and an inner product test space `H`, and let `X ≤ V` and `Y ≤ H` be subspaces.
-A *Fortin operator* for `(X, Y)` is a map `P : H → Y` with `a(v, P w) = a(v, w)` for all `v ∈ X`
-and `w ∈ H`, and `γ ‖P w‖ ≤ ‖w‖` for some `γ > 0`. Fortin's criterion says that such an
-operator transfers an inf-sup condition on `V × H` to the discrete pair `X × Y`, with the
-constant multiplied by `γ`.
+Let $`A`, a continuous $`\Bbbk`-linear map from $`V` to {name}`StrongDual` $`\Bbbk` $`H`, be a
+bounded bilinear form, $`A(v)(w) = a(v, w)`, on a normed trial space $`V` and an inner product test
+space $`H`, and let $`X \le V` and $`Y \le H` be subspaces. A _Fortin operator_ for $`(X, Y)` is a
+map $`P : H \to Y` with $`a(v, P w) = a(v, w)` for all $`v \in X` and $`w \in H`, and
+$`\gamma \|P w\| \le \|w\|` for some $`\gamma > 0`. Fortin's criterion says that such an operator
+transfers an inf-sup condition on $`V \times H` to the discrete pair $`X \times Y`, with the
+constant multiplied by $`\gamma`.
 
-This file proves the converse: if `X` is finite-dimensional, `Y` is complete and the discrete
-inf-sup condition `α ‖v‖ ≤ ‖(A v).comp Y.subtypeL‖` holds on `X` with `α > 0`, there is a
-continuous linear idempotent Fortin operator with `γ = α / ‖A‖` when `A ≠ 0`. If `A = 0`,
-the discrete condition forces `X = ⊥` and the zero operator works with any positive `γ`.
-Together with Fortin's criterion, and given a positive inf-sup constant on `V × H`, the discrete
-inf-sup condition is therefore equivalent to the existence of a Fortin operator, with the
+This file proves the converse: if $`X` is finite-dimensional, $`Y` is complete and the discrete
+inf-sup condition $`\alpha \|v\| \le \|A(v) \circ \iota\|`, with $`\iota` the inclusion
+{name}`Submodule.subtypeL` of $`Y`, holds on $`X` with $`\alpha > 0`, there is a continuous linear
+idempotent Fortin operator with $`\gamma = \alpha / \|A\|` when $`A \ne 0`. If $`A = 0`, the
+discrete condition forces $`X = \bot` and the zero operator works with any positive $`\gamma`.
+Together with Fortin's criterion, and given a positive inf-sup constant on $`V \times H`, the
+discrete inf-sup condition is therefore equivalent to the existence of a Fortin operator, with the
 constants controlling each other.
 
-The operator is built from the map `T : Y → X^*`, `T y = a(·, y)`. The discrete inf-sup
-condition makes its transpose injective, so `T` is onto because `X` is finite-dimensional, and
-`T` restricts to an isomorphism from the orthogonal complement in `Y` of its kernel onto `X^*`.
-Then `P w` is the preimage of `a(·, w)` under this isomorphism. Every element `y` of that
-complement is the Riesz representative of `a(v₀, ·)` on `Y` for some `v₀ ∈ X`, which gives
-`α ‖P w‖ ≤ ‖A‖ ‖w‖`.
+The operator is built from the map $`T : Y \to X^*`, $`T y = a(\cdot, y)`. The discrete inf-sup
+condition makes its transpose injective, so $`T` is onto because $`X` is finite-dimensional, and
+$`T` restricts to an isomorphism from the orthogonal complement in $`Y` of its kernel onto $`X^*`.
+Then $`P w` is the preimage of $`a(\cdot, w)` under this isomorphism. Every element $`y` of that
+complement is the Riesz representative of $`a(v_0, \cdot)` on $`Y` for some $`v_0 \in X`, which
+gives $`\alpha \|P w\| \le \|A\| \|w\|`.
 
 ## Main results
 
-* `ContinuousLinearMap.exists_fortin_of_infSup`: the converse of Fortin's criterion.
+* {forward}`ContinuousLinearMap.exists_fortin_of_infSup`: the converse of Fortin's criterion.
 
-The completeness of `Y` cannot be dropped: if `H = ℓ²`, `Y` is the dense subspace of finitely
-supported sequences, `h ∈ ℓ² \ Y` and `a(v, w) = v ⟪h, w⟫` on `V = X = ℝ`, the discrete inf-sup
-condition holds with `α = ‖h‖ = ‖A‖`, but a Fortin operator with `‖P w‖ ≤ ‖w‖` would force
-`h ∈ Y`. Finite-dimensional subspaces are complete, so the statement covers finite-dimensional
-`Y`.
+The completeness of $`Y` cannot be dropped: if $`H = \mathcal{l}^2`, $`Y` is the dense subspace of
+finitely supported sequences, $`h \in \ell^2 \setminus Y` and $`a(v, w) = v \langle h, w \rangle` on
+$`V = X = \mathbb{R}`, the discrete inf-sup condition holds with $`\alpha = \|h\| = \|A\|`, but a
+Fortin operator with $`\|P w\| \le \|w\|` would force $`h \in Y`. Finite-dimensional subspaces are
+complete, so the statement covers finite-dimensional $`Y`.
 
 ## References
 
@@ -60,7 +65,8 @@ namespace ContinuousLinearMap
 variable {𝕜 V H : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [NormedSpace 𝕜 V]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- The map `w ↦ a(·, w)` from the test space to the algebraic dual of the trial space `X`. -/
+/-- The map $`w \mapsto a(\cdot, w)` from the test space to the algebraic dual of the trial space
+{lean}`X`. -/
 private noncomputable def testMap (A : V →L[𝕜] StrongDual 𝕜 H) (X : Submodule 𝕜 V) :
     H →ₗ[𝕜] Dual 𝕜 X :=
   coeLM 𝕜 ∘ₗ ((A.comp X.subtypeL).flip : H →ₗ[𝕜] StrongDual 𝕜 X)
@@ -69,8 +75,9 @@ private theorem testMap_apply (A : V →L[𝕜] StrongDual 𝕜 H) (X : Submodul
     (v : X) : testMap A X w v = A v w := by
   simp [testMap]
 
-/-- Under the discrete inf-sup condition on a finite-dimensional `X`, every linear functional on
-`X` is `a(·, y)` for some `y ∈ Y`: the transpose `v ↦ a(v, ·)|_Y` is injective. -/
+/-- Under the discrete inf-sup condition on a finite-dimensional {lean}`X`, every linear functional
+on {lean}`X` is $`a(\cdot, y)` for some $`y \in Y`: the transpose $`v \mapsto a(v, \cdot)|_Y` is
+injective. -/
 private theorem surjective_testMap_comp (A : V →L[𝕜] StrongDual 𝕜 H) (X : Submodule 𝕜 V)
     (Y : Submodule 𝕜 H) [FiniteDimensional 𝕜 X] {α : ℝ} (hα : 0 < α)
     (hstab : ∀ v : X, α * ‖v‖ ≤ ‖(A v).comp Y.subtypeL‖) :
@@ -84,8 +91,8 @@ private theorem surjective_testMap_comp (A : V →L[𝕜] StrongDual 𝕜 H) (X 
   rw [h0, norm_zero] at this
   exact norm_le_zero_iff.1 (nonpos_of_mul_nonpos_right this hα)
 
-/-- An element of `Y` orthogonal to every `y ∈ Y` with `a(·, y) = 0` on `X` is the Riesz
-representative of `a(v₀, ·)` on `Y` for some `v₀ ∈ X`. -/
+/-- An element of {lean}`Y` orthogonal to every $`y \in Y` with $`a(\cdot, y) = 0` on {lean}`X` is
+the Riesz representative of $`a(v_0, \cdot)` on {lean}`Y` for some $`v_0 \in X`. -/
 private theorem exists_apply_eq_inner_of_mem_orthogonal (A : V →L[𝕜] StrongDual 𝕜 H)
     (X : Submodule 𝕜 V) (Y : Submodule 𝕜 H) [FiniteDimensional 𝕜 X] {y : Y}
     (hy : y ∈ (LinearMap.ker (testMap A X ∘ₗ Y.subtype))ᗮ) :
@@ -98,9 +105,10 @@ private theorem exists_apply_eq_inner_of_mem_orthogonal (A : V →L[𝕜] Strong
   obtain ⟨v₀, hv₀⟩ := hmem
   exact ⟨v₀, fun z ↦ by simpa [testMap_apply] using LinearMap.congr_fun hv₀ z⟩
 
-/-- The stability estimate behind the converse of Fortin's criterion: under the discrete
-inf-sup condition, an element `y` of the orthogonal complement in `Y` of the kernel of
-`y ↦ a(·, y)` with `a(·, y) = a(·, w)` on `X` satisfies `α ‖y‖ ≤ ‖A‖ ‖w‖`. -/
+/-- The stability estimate behind the converse of Fortin's criterion: under the discrete inf-sup
+condition, an element {lean}`y` of the orthogonal complement in {lean}`Y` of the kernel of
+$`y \mapsto a(\cdot, y)` with $`a(\cdot, y) = a(\cdot, w)` on {lean}`X` satisfies
+$`\alpha \|y\| \le \|A\| \|w\|`. -/
 private theorem mul_norm_le_of_mem_orthogonal (A : V →L[𝕜] StrongDual 𝕜 H)
     (X : Submodule 𝕜 V) (Y : Submodule 𝕜 H) [FiniteDimensional 𝕜 X] {α : ℝ} (hα : 0 < α)
     (hstab : ∀ v : X, α * ‖v‖ ≤ ‖(A v).comp Y.subtypeL‖) {y : Y}
@@ -122,11 +130,11 @@ private theorem mul_norm_le_of_mem_orthogonal (A : V →L[𝕜] StrongDual 𝕜 
     _ = ‖A‖ * ‖w‖ * (α * ‖v₀‖) := by ring
     _ ≤ ‖A‖ * ‖w‖ * ‖y‖ := by gcongr
 
-/-- **Converse of Fortin's criterion.** Let `X ≤ V` be finite-dimensional and `Y ≤ H` a
-complete subspace of an inner product space, and let the discrete inf-sup condition
-`α ‖v‖ ≤ ‖(A v).comp Y.subtypeL‖` hold on `X` with `α > 0`. Then there is a continuous linear
-Fortin operator `P : H →L[𝕜] Y`: it is idempotent, `a(v, P w) = a(v, w)` for `v ∈ X`, and
-`(α / ‖A‖) ‖P w‖ ≤ ‖w‖`. -/
+/-- *Converse of Fortin's criterion.* Let $`X \le V` be finite-dimensional and $`Y \le H` a complete
+subspace of an inner product space, and let the discrete inf-sup condition
+{lean}`∀ v : X, α * ‖v‖ ≤ ‖(A v).comp Y.subtypeL‖` hold on {lean}`X` with $`\alpha > 0`. Then there
+is a continuous linear Fortin operator $`P`, a continuous $`\Bbbk`-linear map from $`H` to $`Y`: it
+is idempotent, $`a(v, P w) = a(v, w)` for $`v \in X`, and $`(\alpha / \|A\|) \|P w\| \le \|w\|`. -/
 theorem exists_fortin_of_infSup (A : V →L[𝕜] StrongDual 𝕜 H) (X : Submodule 𝕜 V)
     (Y : Submodule 𝕜 H) [FiniteDimensional 𝕜 X] [CompleteSpace Y] {α : ℝ} (hα : 0 < α)
     (hstab : ∀ v : X, α * ‖v‖ ≤ ‖(A v).comp Y.subtypeL‖) :

@@ -13,6 +13,8 @@ import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Data.Set.Card.Arithmetic
 import TauCeti.NumberTheory.UnitEquation.Homogeneous
 
+set_option doc.verso true
+
 /-!
 # Counting small-height solutions from coordinate-ratio covers
 
@@ -25,8 +27,8 @@ small-height solutions.
 
 ## References
 
-* W. M. Schmidt, *Heights of points on subvarieties of G_m^n*, Theorem 4.
-* E. Bombieri and U. Zannier, *Algebraic points on subvarieties of G_m^n*, Theorem 1.
+* W. M. Schmidt, _Heights of points on subvarieties of $`\mathbb{G}_m^n`_, Theorem 4.
+* E. Bombieri and U. Zannier, _Algebraic points on subvarieties of $`\mathbb{G}_m^n`_, Theorem 1.
 -/
 
 public section
@@ -76,10 +78,10 @@ private theorem encard_normalized_ratio_fiber_le [DecidableEq ι] (a : ι → K)
       rw [hx.2, hy.2, hagree q hpq.symm]
     · exact hagree i hi
 
-/-- The number of nondegenerate homogeneous solutions with `x k = 1` and scalar-sum height
-below `H` is bounded by the product of the coordinate-ratio cover bounds in arities `3`
-through `card ι`. At each such arity `m`, the hypothesis asks for a cover by at most `N m`
-fixed coordinate-ratio loci for equations whose coefficients are all nonzero. -/
+/-- The number of nondegenerate homogeneous solutions with $`x(k) = 1` and scalar-sum height below
+{lean}`H` is bounded by the product of the coordinate-ratio cover bounds in arities $`3` through
+$`\operatorname{card} \iota`. At each such arity $`m`, the hypothesis asks for a cover by at most
+$`N(m)` fixed coordinate-ratio loci for equations whose coefficients are all nonzero. -/
 theorem encard_isNondegenerateHomogeneousSolution_le_of_ratio_cover (H : ℝ) (N : ℕ → ℕ)
     (hcover : ∀ (κ : Type u) [Fintype κ], 3 ≤ Fintype.card κ → Fintype.card κ ≤ Fintype.card ι →
       ∀ (k : κ) (a : κ → K), (∀ i, a i ≠ 0) →

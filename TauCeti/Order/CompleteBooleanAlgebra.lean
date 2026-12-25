@@ -8,16 +8,20 @@ module
 public import Mathlib.Data.Set.Pairwise.Lattice
 public import Mathlib.Order.CompleteBooleanAlgebra
 public import Mathlib.Order.Zorn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frames and complete Boolean algebras
 
 This file adds facts about frames and complete Boolean algebras that are not in Mathlib.
 
-In a complete Boolean algebra every set `s` has a *disjoint refinement with the same supremum*: a
-pairwise disjoint set `t`, each member of which lies below some member of `s`, with
-`sSup t = sSup s` (`exists_pairwiseDisjoint_isCofinalFor_sSup_eq`). It is obtained from a maximal
-pairwise disjoint set below `s`, by Zorn's lemma.
+In a complete Boolean algebra every set $`s` has a _disjoint refinement with the same supremum_: a
+pairwise disjoint set $`t`, each member of which lies below some member of $`s`, with
+$`\operatorname{sSup}(t) = \operatorname{sSup}(s)`
+({forward (full := TauCeti.exists_pairwiseDisjoint_isCofinalFor_sSup_eq)}`exists_pairwiseDisjoint_isCofinalFor_sSup_eq`).
+It is obtained from a maximal pairwise disjoint set below $`s`, by Zorn's lemma.
 
 This is the step that turns an arbitrary supremum into a supremum over an antichain, as in the
 proof of the maximum principle for Boolean-valued models, where a witness is glued together
@@ -25,14 +29,14 @@ along such an antichain.
 
 ## Main declarations
 
-* `TauCeti.le_iSup_inf_of_le_iSup`: in a frame, an element below the supremum of a family lies
-  below the supremum of its meets with the members of the family.
-* `TauCeti.exists_pairwiseDisjoint_isCofinalFor_sSup_eq`: in a complete Boolean algebra, every
-  set has a pairwise disjoint refinement with the same supremum.
+* {forward}`TauCeti.le_iSup_inf_of_le_iSup`: in a frame, an element below the supremum of a family
+  lies below the supremum of its meets with the members of the family.
+* {forward}`TauCeti.exists_pairwiseDisjoint_isCofinalFor_sSup_eq`: in a complete Boolean algebra,
+  every set has a pairwise disjoint refinement with the same supremum.
 
 ## References
 
-* John L. Bell, *Set Theory: Boolean-Valued Models and Independence Proofs*, third edition,
+* John L. Bell, _Set Theory: Boolean-Valued Models and Independence Proofs_, third edition,
   Oxford University Press (2005), Chapter 1.
 -/
 
@@ -42,18 +46,18 @@ open Set
 
 namespace TauCeti
 
-/-- In a frame, an element `a ≤ ⨆ k, f k` lies below the supremum of its meets `a ⊓ f k` with the
-members of `f`. For opens of a space: an open inside the union of a family is covered by its
-intersections with the members of the family. -/
+/-- In a frame, an element {lean}`a ≤ ⨆ k, f k` lies below the supremum of its meets $`a \sqcap f k`
+with the members of {lean}`f`. For opens of a space: an open inside the union of a family is covered
+by its intersections with the members of the family. -/
 theorem le_iSup_inf_of_le_iSup {α : Type*} {ι : Sort*} [Order.Frame α] {a : α} {f : ι → α}
     (h : a ≤ ⨆ k, f k) : a ≤ ⨆ k, a ⊓ f k :=
   (le_inf le_rfl h).trans (inf_iSup_eq a f).le
 
 variable {α : Type*} [CompleteBooleanAlgebra α]
 
-/-- In a complete Boolean algebra, every set `s` has a pairwise disjoint refinement with the same
-supremum: a pairwise disjoint set `t`, each member of which lies below some member of `s`, with
-`sSup t = sSup s`. -/
+/-- In a complete Boolean algebra, every set {lean}`s` has a pairwise disjoint refinement with the
+same supremum: a pairwise disjoint set $`t`, each member of which lies below some member of
+{lean}`s`, with $`\operatorname{sSup}(t) = \operatorname{sSup}(s)`. -/
 theorem exists_pairwiseDisjoint_isCofinalFor_sSup_eq (s : Set α) :
     ∃ t : Set α, t.PairwiseDisjoint id ∧ IsCofinalFor t s ∧ sSup t = sSup s := by
   obtain ⟨t, ht⟩ := zorn_subset {t : Set α | t.PairwiseDisjoint id ∧ IsCofinalFor t s}

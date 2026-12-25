@@ -16,41 +16,46 @@ import TauCeti.Analysis.SpecialFunctions.Exp.ExponentialPolynomial
 import TauCeti.NumberTheory.Height.House
 import TauCeti.NumberTheory.Transcendental.GelfondSchneider.AnalyticBound
 import TauCeti.NumberTheory.Transcendental.GelfondSchneider.SchneiderAuxiliary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gelfond–Schneider theorem for real numbers
 
-This file proves the Gelfond–Schneider theorem in the real case: if `α > 0` and `β` are real
-algebraic numbers with `α ≠ 1` and `β` irrational, then `α ^ β = exp (β log α)` is transcendental
-(`TauCeti.transcendental_rpow`).
+This file proves the Gelfond–Schneider theorem in the real case: if $`\alpha > 0` and $`\beta` are
+real algebraic numbers with $`\alpha \ne 1` and $`\beta` irrational, then
+$`\alpha^{\beta} = \exp(\beta \log \alpha)` is transcendental
+({forward}`TauCeti.transcendental_rpow`).
 
-The proof is Schneider's. Suppose that `γ = α ^ β` is algebraic, and let `K = ℚ(α, β, γ) ⊂ ℝ`,
-a number field of degree `d`. For an integer `M ≥ 2` put `L = 2 d M²`, `D₁ = (2 d)² M³` and
-`D₂ = 2 d M`, so that `D₁ D₂ = 2 d L²`. Siegel's lemma gives integers `a_{ij}`, not all zero, such
-that the auxiliary function `F(z) = ∑_{i < D₁, j < D₂} a_{ij} z ^ i exp (j z log α)` vanishes at
-the `L²` points `u + v β`, `1 ≤ u, v ≤ L` (`RingHom.exists_schneider_auxiliary`). On the larger
-grid `1 ≤ u, v ≤ 2 d L`:
+The proof is Schneider's. Suppose that $`\gamma = \alpha^{\beta}` is algebraic, and let
+$`K = \mathbb{Q}(\alpha, \beta, \gamma) \subset \mathbb{R}`, a number field of degree $`d`. For an
+integer $`M \ge 2` put $`L = 2 d M^2`, $`D_1 = (2 d)^2 M^3` and $`D_2 = 2 d M`, so that
+$`D_1 D_2 = 2 d L^2`. Siegel's lemma gives integers $`a_{ij}`, not all zero, such that the auxiliary
+function $`F(z) = \sum_{i < D_1, j < D_2} a_{ij} z^i \exp(j z \log \alpha)` vanishes at the $`L^2`
+points $`u + v \beta`, $`1 \le u, v \le L` ({name}`RingHom.exists_schneider_auxiliary`). On the
+larger grid $`1 \le u, v \le 2 d L`:
 
-* `F(u + v β)` is the image of an element `y_{uv}` of `K` whose house is at most
-  `exp (O (L ^ (3 / 2) log L))` and which becomes an algebraic integer after multiplication by an
-  integer of size `exp (O (L ^ (3 / 2)))` (`TauCeti.exists_house_schneider_value_le_exp_rpow`,
-  `TauCeti.isIntegral_intCast_pow_mul_schneider_value`,
-  `TauCeti.exists_abs_pow_schneider_exponent_le_exp_rpow`);
-* `|F(u + v β)| ≤ exp (O (L ^ (3 / 2) log L) - L ²)` by Schwarz's lemma
-  (`TauCeti.exists_norm_schneider_auxiliary_le_exp_rpow`).
+* $`F(u + v \beta)` is the image of an element $`y_{uv}` of $`K` whose house is at most
+  $`\exp (O (L^{3 / 2} \log L))` and which becomes an algebraic integer after multiplication by an
+  integer of size $`\exp (O (L^{3 / 2}))` ({name}`TauCeti.exists_house_schneider_value_le_exp_rpow`,
+  {name}`TauCeti.isIntegral_intCast_pow_mul_schneider_value`,
+  {name}`TauCeti.exists_abs_pow_schneider_exponent_le_exp_rpow`);
+* $`|F(u + v \beta)| \le \exp(O(L^{3 / 2} \log L) - L^2)` by Schwarz's lemma
+  ({name}`TauCeti.exists_norm_schneider_auxiliary_le_exp_rpow`).
 
-By Liouville's inequality (`NumberField.eq_zero_of_norm_le_exp_of_house_le_exp`), these bounds
-force `y_{uv} = 0` once `M` is large. Then the real exponential polynomial `F` has `(2 d L)²` real
-zeros, whereas it has at most `D₁ D₂ - 1 = 2 d L² - 1` of them
-(`TauCeti.card_lt_of_sum_eval_mul_exp_eq_zero`); this is the contradiction.
+By Liouville's inequality ({name}`NumberField.eq_zero_of_norm_le_exp_of_house_le_exp`), these bounds
+force $`y_{uv} = 0` once $`M` is large. Then the real exponential polynomial $`F` has $`(2 d L)^2`
+real zeros, whereas it has at most $`D_1 D_2 - 1 = 2 d L^2 - 1` of them
+({name}`TauCeti.card_lt_of_sum_eval_mul_exp_eq_zero`); this is the contradiction.
 
 ## Main results
 
-* `TauCeti.transcendental_rpow`: the Gelfond–Schneider theorem for `Real.rpow`.
+* {forward}`TauCeti.transcendental_rpow`: the Gelfond–Schneider theorem for {name}`Real.rpow`.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), ch. 4, §4.4, Theorem 4.21
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), ch. 4, §4.4, Theorem 4.21
   and its proof.
 -/
 
@@ -60,9 +65,10 @@ open Filter Finset Module NumberField Polynomial
 
 namespace TauCeti
 
-/-- **Few real zeros of Schneider's auxiliary function.** Let `λ ≠ 0` and let `β` be irrational. If
-the real function `F(x) = ∑_{i < D₁, j < D₂} a_{ij} x ^ i exp (j λ x)` with real coefficients, not
-all zero, vanishes at the `B²` distinct points `u + v β`, `1 ≤ u, v ≤ B`, then `B² < D₁ D₂`. -/
+/-- *Few real zeros of Schneider's auxiliary function.* Let $`\lambda \ne 0` and let {lean}`β` be
+irrational. If the real function $`F(x) = \sum_{i < D_1, j < D_2} a_{ij} x^i \exp(j \lambda x)` with
+real coefficients, not all zero, vanishes at the $`B^2` distinct points $`u + v \beta`,
+$`1 \le u, v \le B`, then $`B^2 < D_1 D_2`. -/
 private theorem sq_lt_mul_of_schneider_eq_zero {l β : ℝ} (hl : l ≠ 0) (hβ : Irrational β)
     {D₁ D₂ B : ℕ} {a : Fin D₁ → Fin D₂ → ℝ} (ha : a ≠ 0)
     (hzero : ∀ u v : ℕ, 1 ≤ u → u ≤ B → 1 ≤ v → v ≤ B →
@@ -110,8 +116,8 @@ private theorem sq_lt_mul_of_schneider_eq_zero {l β : ℝ} (hl : l ≠ 0) (hβ 
     _ = D₁ * D₂ := by rw [sum_const, card_univ, Fintype.card_fin, smul_eq_mul, mul_comm]
 
 /-- The exponent in Liouville's inequality for Schneider's values is eventually negative: for
-real `c₄`, `c₅`, `c₆` and `e ≥ 0`, with `X = x ^ (3 / 2)`,
-`c₆ X + (c₄ X log x - x²) + e (c₆ X + c₅ X log x) < 0` for all large `x`. -/
+real {lean}`c₄`, {lean}`c₅`, {lean}`c₆` and $`e \ge 0`, with $`X = x^{3 / 2}`,
+$`c_6 X + (c_4 X \log x - x^2) + e (c_6 X + c_5 X \log x) < 0` for all large $`x`. -/
 private theorem eventually_schneider_exponent_neg (c₄ c₅ c₆ : ℝ) {e : ℝ} (he : 0 ≤ e) :
     ∀ᶠ x : ℝ in atTop, c₆ * x ^ (3 / 2 : ℝ) + (c₄ * x ^ (3 / 2 : ℝ) * Real.log x - x ^ 2) +
       e * (c₆ * x ^ (3 / 2 : ℝ) + c₅ * x ^ (3 / 2 : ℝ) * Real.log x) < 0 := by
@@ -147,11 +153,13 @@ private theorem eventually_schneider_exponent_neg (c₄ c₅ c₆ : ℝ) {e : �
     mul_lt_of_lt_one_left (pow_pos hx0 2) ((div_lt_one (by positivity)).2 (by linarith))
   linarith [mul_le_mul_of_nonneg_left h₆ he, mul_le_mul_of_nonneg_left h₅ he]
 
-/-- **Schneider's auxiliary function with more zeros than coefficients.** Let `K` be a number field
-with an embedding `σ : K →+* ℂ`, let `λ ∈ ℂ` and `α, β, γ ∈ K` with `σ α = exp λ`,
-`σ γ = exp (σ β λ)` and `σ β` irrational. Then there are `D₁`, `D₂`, `B` with `D₁ D₂ ≤ B²` and
-integers `a_{ij}`, `i < D₁`, `j < D₂`, not all zero, such that
-`F(z) = ∑_{i, j} a_{ij} z ^ i exp (j λ z)` vanishes at `u + v σ β` for all `1 ≤ u, v ≤ B`. -/
+/-- *Schneider's auxiliary function with more zeros than coefficients.* Let {lean}`K` be a number
+field with an embedding {lean}`σ : K →+* ℂ`, let $`\lambda \in \mathbb{C}` and
+$`\alpha, \beta, \gamma \in K` with $`\sigma(\alpha) = \exp(\lambda)`,
+$`\sigma(\gamma) = \exp(\sigma(\beta) \lambda)` and {lean}`σ β` irrational. Then there are $`D_1`,
+$`D_2`, $`B` with $`D_1 D_2 \le B^2` and integers $`a_{ij}`, $`i < D_1`, $`j < D_2`, not all zero,
+such that $`F(z) = \sum_{i, j} a_{ij} z^i \exp(j \lambda z)` vanishes at $`u + v \sigma \beta` for
+all $`1 \le u, v \le B`. -/
 private theorem exists_schneider_auxiliary_mul_le_sq {K : Type*} [Field K] [NumberField K]
     (σ : K →+* ℂ) {l : ℂ} {α β γ : K} (hα : σ α = Complex.exp l)
     (hγ : σ γ = Complex.exp (σ β * l)) (hβ : ∀ q : ℚ, (q : ℂ) ≠ σ β) :
@@ -201,8 +209,9 @@ private theorem exists_schneider_auxiliary_mul_le_sq {K : Type*} [Field K] [Numb
     (hc₅ M L _ _ (by omega) rfl rfl rfl a ha u v hu hv) (hc₆ M L _ _ rfl rfl rfl) hneg
   rw [← RingHom.map_schneider_value σ hα hγ, hval, map_zero]
 
-/-- **The Gelfond–Schneider theorem for real numbers** (Evertse, Theorem 4.21). If `α > 0` and `β`
-are real algebraic numbers with `α ≠ 1` and `β` irrational, then `α ^ β` is transcendental. -/
+/-- *The Gelfond–Schneider theorem for real numbers* (Evertse, Theorem 4.21). If $`\alpha > 0` and
+{lean}`β` are real algebraic numbers with $`\alpha \ne 1` and {lean}`β` irrational, then
+$`\alpha^{\beta}` is transcendental. -/
 theorem transcendental_rpow {α β : ℝ} (hα : IsAlgebraic ℚ α) (hβ : IsAlgebraic ℚ β) (h0 : 0 < α)
     (h1 : α ≠ 1) (hirr : Irrational β) : Transcendental ℚ (α ^ β) := by
   intro hγ

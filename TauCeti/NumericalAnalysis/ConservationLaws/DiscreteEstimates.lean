@@ -8,28 +8,32 @@ module
 public import TauCeti.NumericalAnalysis.ConservationLaws.TVDScheme
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import TauCeti.Topology.EMetricSpace.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete estimates for iterated conservative schemes
 
-Bounds, uniform in the number `n` of time steps, for the iterates of a conservative update that is
-monotone on the grid functions with values in `[m, M]` and whose flux is Lipschitz there: the
-iterates keep their values in `[m, M]`, their grid variation is at most that of the initial data,
-and one further step moves them in `ℓ¹` by at most a constant times that variation. All sums are
-taken in `ℝ≥0∞`, and the initial data may have infinite variation.
+Bounds, uniform in the number $`n` of time steps, for the iterates of a conservative update that is
+monotone on the grid functions with values in $`[m, M]` and whose flux is Lipschitz there: the
+iterates keep their values in $`[m, M]`, their grid variation is at most that of the initial data,
+and one further step moves them in $`\mathcal{l}^1` by at most a constant times that variation. All
+sums are taken in $`\mathbb{R}\ge0\infty`, and the initial data may have infinite variation.
 
 ## Main results
 
-* `TauCeti.tsum_eNorm_numericalFlux_sub_le`: the sum of the flux differences across all cells is at
-  most `K (p + q + 1)` times the grid variation, for a flux `K`-Lipschitz on the stencil values.
-* `TauCeti.tsum_eNorm_conservativeUpdate_sub_self_le`: one step of the conservative update moves
-  the data in `ℓ¹` by at most `‖μ‖ K (p + q + 1)` times their grid variation.
-* `TauCeti.iterate_conservativeUpdate_bounds`: the three bounds for the iterates of a monotone
-  scheme.
+* {forward}`TauCeti.tsum_eNorm_numericalFlux_sub_le`: the sum of the flux differences across all
+  cells is at most $`K(p + q + 1)` times the grid variation, for a flux $`K`-Lipschitz on the
+  stencil values.
+* {forward}`TauCeti.tsum_eNorm_conservativeUpdate_sub_self_le`: one step of the conservative update
+  moves the data in $`\mathcal{l}^1` by at most $`\|\mu\| K (p + q + 1)` times their grid variation.
+* {forward}`TauCeti.iterate_conservativeUpdate_bounds`: the three bounds for the iterates of a
+  monotone scheme.
 
 ## References
 
-* H. Holden and N. H. Risebro, *Front Tracking for Hyperbolic Conservation Laws*, 2nd ed.,
+* H. Holden and N. H. Risebro, _Front Tracking for Hyperbolic Conservation Laws_, 2nd ed.,
   Springer, 2015, Theorem 3.8, p. 109.
 -/
 
@@ -42,9 +46,9 @@ namespace TauCeti
 
 variable {p q : ℕ}
 
-/-- If the flux `F` is `K`-Lipschitz, for the sup norm on the stencil, on the states in `s`, then
-for grid functions `v` with values in `s` the flux differences across the cells have
-`∑ⱼ ‖F_{j+1/2} - F_{j-1/2}‖ ≤ K (p + q + 1) ∑ⱼ ‖v (j + 1) - v j‖`. -/
+/-- If the flux {lean}`F` is {lean}`K`-Lipschitz, for the sup norm on the stencil, on the states in
+{lean}`s`, then for grid functions {lean}`v` with values in {lean}`s` the flux differences across
+the cells have $`\sum_j \|F_{j+1/2} - F_{j-1/2}\| \le K (p + q + 1) \sum_j \|v(j + 1) - v(j)\|`. -/
 theorem tsum_eNorm_numericalFlux_sub_le {E G : Type*} [SeminormedAddCommGroup E]
     [SeminormedAddCommGroup G] {F : (Fin (p + q + 1) → E) → G} {s : Set E} {K : ℝ≥0}
     (hF : LipschitzOnWith K F (univ.pi fun _ ↦ s)) {v : ℤ → E} (hv : ∀ j, v j ∈ s) :
@@ -75,9 +79,10 @@ theorem tsum_eNorm_numericalFlux_sub_le {E G : Type*} [SeminormedAddCommGroup E]
       rw [ENNReal.tsum_mul_left, Summable.tsum_finsetSum fun _ _ ↦ CompleteLattice.summable]
       simp [hshift, mul_assoc]
 
-/-- One step of the conservative update with mesh ratio `μ` moves grid functions `v` with values
-in `s` in `ℓ¹` by at most `‖μ‖ K (p + q + 1)` times their variation, if the flux is `K`-Lipschitz
-on the states in `s` for the sup norm on the stencil. -/
+/-- One step of the conservative update with mesh ratio {lean}`μ` moves grid functions {lean}`v`
+with values in {lean}`s` in $`\mathcal{l}^1` by at most $`\|\mu\| K (p + q + 1)` times their
+variation, if the flux is {lean}`K`-Lipschitz on the states in {lean}`s` for the sup norm on the
+stencil. -/
 theorem tsum_eNorm_conservativeUpdate_sub_self_le {R : Type*} [NonUnitalSeminormedRing R]
     {F : (Fin (p + q + 1) → R) → R} {s : Set R} {K : ℝ≥0}
     (hF : LipschitzOnWith K F (univ.pi fun _ ↦ s)) (μ : R) {v : ℤ → R} (hv : ∀ j, v j ∈ s) :
@@ -89,11 +94,11 @@ theorem tsum_eNorm_conservativeUpdate_sub_self_le {R : Type*} [NonUnitalSeminorm
   simp only [eNorm_eq_nnNorm]
   exact_mod_cast nnNorm_mul_le _ _
 
-/-- **Discrete estimates for monotone schemes.** Suppose that the conservative update is monotone
-on the grid functions with values in `[m, M]`, and that its flux is `L`-Lipschitz on the stencil
-values in `[m, M]` for the sup norm. Then every iterate of data `v` with values in `[m, M]` has
-values in `[m, M]` and at most the variation of `v`, and one further step moves it in `ℓ¹` by at
-most `|μ| L (p + q + 1)` times the variation of `v`. -/
+/-- *Discrete estimates for monotone schemes.* Suppose that the conservative update is monotone on
+the grid functions with values in $`[m, M]`, and that its flux is {lean}`L`-Lipschitz on the stencil
+values in $`[m, M]` for the sup norm. Then every iterate of data {lean}`v` with values in $`[m, M]`
+has values in $`[m, M]` and at most the variation of {lean}`v`, and one further step moves it in
+$`\mathcal{l}^1` by at most $`|\mu| L (p + q + 1)` times the variation of {lean}`v`. -/
 theorem iterate_conservativeUpdate_bounds {F : (Fin (p + q + 1) → ℝ) → ℝ} {μ m M : ℝ} {L : ℝ≥0}
     (hF : LipschitzOnWith L F (univ.pi fun _ ↦ Icc m M))
     (hmono : MonotoneOn (conservativeUpdate p q F μ) (univ.pi fun _ ↦ Icc m M)) {v : ℤ → ℝ}

@@ -8,37 +8,40 @@ module
 public import TauCeti.Analysis.Matrix.Frobenius
 public import TauCeti.Analysis.Matrix.HoffmanWielandt
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Backward stability of sequences of unitary similarity transformations
 
-Many eigenvalue algorithms (Householder tridiagonalization, Jacobi sweeps, QR sweeps by
-reflectors or rotations) apply a sequence of two-sided steps `B_(k+1) = P_k (B_k + E_k) P_kᴴ`
-with unitary (real orthogonal) `P_k`, where `E_k` is the error made by the computed step. If
-every step has relative Frobenius error `‖E_k‖ ≤ ζ ‖B_k‖`, then the final matrix is an exact
-unitary similarity `Q (B_0 + ΔA) Qᴴ`, `Q = P_(N-1) ⋯ P_0`, of a perturbation with
-`‖ΔA‖ ≤ ((1 + ζ)^N - 1) ‖B_0‖`. When the steps diagonalize a real symmetric matrix `A`, the
-diagonal entries, sorted decreasingly, differ from the eigenvalues of `A` by at most that bound.
-All norms are Frobenius norms (`open scoped Matrix.Norms.Frobenius`).
+Many eigenvalue algorithms (Householder tridiagonalization, Jacobi sweeps, QR sweeps by reflectors
+or rotations) apply a sequence of two-sided steps $`B_{k+1} = P_k (B_k + E_k) P_k^H` with unitary
+(real orthogonal) $`P_k`, where $`E_k` is the error made by the computed step. If every step has
+relative Frobenius error $`\|E_k\| \le \zeta \|B_k\|`, then the final matrix is an exact unitary
+similarity $`Q (B_0 + \Delta A) Q^H`, $`Q = P_{N-1} \cdots P_0`, of a perturbation with
+$`\|\Delta A\| \le ((1 + \zeta)^N - 1) \|B_0\|`. When the steps diagonalize a real symmetric matrix
+$`A`, the diagonal entries, sorted decreasingly, differ from the eigenvalues of $`A` by at most that
+bound. All norms are Frobenius norms ({syntax command}`open scoped Matrix.Norms.Frobenius`).
 
 ## Main results
 
-* `TauCeti.exists_eq_conj_of_two_sided_steps`: accumulation of two-sided unitary steps.
-* `TauCeti.abs_eigenvalues₀_sub_le_of_two_sided_steps`: backward stability of a symmetric
+* {forward}`TauCeti.exists_eq_conj_of_two_sided_steps`: accumulation of two-sided unitary steps.
+* {forward}`TauCeti.abs_eigenvalues₀_sub_le_of_two_sided_steps`: backward stability of a symmetric
   diagonalization, with the eigenvalue bound from the Hoffman–Wielandt inequality.
 
 ## References
 
-* J. W. Demmel, *Applied Numerical Linear Algebra*, SIAM, 1997, Theorem 3.5, p. 124, and the
+* J. W. Demmel, _Applied Numerical Linear Algebra_, SIAM, 1997, Theorem 3.5, p. 124, and the
   remark on backward stability, p. 198.
-* L. N. Trefethen and D. Bau, *Numerical Linear Algebra*, SIAM, 1997, Theorem 29.1, p. 223.
-* N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, 1st ed., SIAM, 1996,
+* L. N. Trefethen and D. Bau, _Numerical Linear Algebra_, SIAM, 1997, Theorem 29.1, p. 223.
+* N. J. Higham, _Accuracy and Stability of Numerical Algorithms_, 1st ed., SIAM, 1996,
   Lemma 18.3, p. 367.
-* Related prior formalizations in [lean-NASC](https://github.com/bjbraams/lean-NASC)
-  (Apache 2.0), not ported: the one-sided step
-  `NASC.exists_frobenius_norm_mul_sub_le_of_orthogonal_step` (`NASC/DirectMethods/QR.lean`) and
-  the composition of two unitary reductions in the operator norm,
-  `NASC.norm_conjTranspose_mul_sub_le_of_reductions` (`NASC/EigenvalueMethods/QRIteration.lean`).
+* Related prior formalizations in [lean-NASC](https://github.com/bjbraams/lean-NASC) (Apache 2.0),
+  not ported: lean-NASC's Frobenius-norm bound for a one-sided orthogonal step (file
+  NASC/DirectMethods/QR.lean) and the composition of two unitary reductions in the operator norm,
+  lean-NASC's lemma on the composition of two reductions (file
+  NASC/EigenvalueMethods/QRIteration.lean).
 -/
 
 public section
@@ -50,10 +53,11 @@ namespace TauCeti
 
 variable {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι]
 
-/-- **Accumulation of two-sided unitary steps.** Let `B_(k+1) = P_k (B_k + E_k) P_kᴴ` for
-`k < N`, with `P_kᴴ P_k = 1` and `‖E_k‖ ≤ ζ ‖B_k‖` in the Frobenius norm. Then
-`B_N = Q (B_0 + ΔA) Qᴴ` with `Q = P_(N-1) ⋯ P_0` and `‖ΔA‖ ≤ ((1 + ζ)^N - 1) ‖B_0‖`. No sign
-condition on `ζ` is needed: for `ζ < 0` and `N > 0` the hypotheses force `B_0 = 0`. -/
+/-- *Accumulation of two-sided unitary steps.* Let $`B_{k+1} = P_k (B_k + E_k) P_k^H` for $`k < N`,
+with $`P_k^H P_k = 1` and $`\|E_k\| \le \zeta \|B_k\|` in the Frobenius norm. Then
+$`B_N = Q (B_0 + \Delta A) Q^H` with $`Q = P_{N-1} \cdots P_0` and
+$`\|\Delta A\| \le ((1 + \zeta)^N - 1) \|B_0\|`. No sign condition on {lean}`ζ` is needed: for
+$`\zeta < 0` and $`N > 0` the hypotheses force $`B_0 = 0`. -/
 theorem exists_eq_conj_of_two_sided_steps {N : ℕ} {ζ : ℝ}
     (P : Fin N → Matrix ι ι 𝕜) (hP : ∀ k, (P k)ᴴ * P k = 1)
     (B : Fin (N + 1) → Matrix ι ι 𝕜) (E : Fin N → Matrix ι ι 𝕜)
@@ -109,12 +113,13 @@ theorem exists_eq_conj_of_two_sided_steps {N : ℕ} {ζ : ℝ}
             rw [pow_succ]
             nlinarith
 
-/-- **Backward stability of a symmetric diagonalization.** Let `A` be real symmetric and
-`B_0 = A, …, B_N = diag(d)` a sequence of two-sided orthogonal steps
-`B_(k+1) = P_k (B_k + E_k) P_kᵀ` with `‖E_k‖ ≤ ζ ‖B_k‖` in the Frobenius norm. Then
-`A + ΔA = Qᵀ diag(d) Q` is symmetric for `Q = P_(N-1) ⋯ P_0` and some `ΔA` with
-`‖ΔA‖ ≤ ((1 + ζ)^N - 1) ‖A‖`, and the entries of `d`, sorted decreasingly, differ from the
-decreasingly sorted eigenvalues of `A` by at most the same bound. -/
+/-- *Backward stability of a symmetric diagonalization.* Let {lean}`A` be real symmetric and
+$`B_0 = A, \ldots, B_N = \operatorname{diag}(d)` a sequence of two-sided orthogonal steps
+$`B_{k+1} = P_k (B_k + E_k) P_k^T` with $`\|E_k\| \le \zeta \|B_k\|` in the Frobenius norm. Then
+$`A + \Delta A = Q^T \operatorname{diag}(d) Q` is symmetric for $`Q = P_{N-1} \cdots P_0` and some
+$`\Delta A` with $`\|\Delta A\| \le ((1 + \zeta)^N - 1) \|A\|`, and the entries of {lean}`d`, sorted
+decreasingly, differ from the decreasingly sorted eigenvalues of {lean}`A` by at most the same
+bound. -/
 theorem abs_eigenvalues₀_sub_le_of_two_sided_steps {N : ℕ} {ζ : ℝ}
     {A : Matrix ι ι ℝ} (hA : A.IsHermitian)
     (P : Fin N → Matrix ι ι ℝ) (hP : ∀ k, (P k)ᵀ * P k = 1)

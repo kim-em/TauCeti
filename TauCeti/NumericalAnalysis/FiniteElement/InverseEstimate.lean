@@ -14,58 +14,64 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.InverseEstimate
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Lp
 import TauCeti.Analysis.SpecialFunctions.Pow.Scaling
 import TauCeti.MeasureTheory.Measure.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local inverse estimates and discrete trace inequalities on shape-regular cells
 
-Let `P̂` be a set of `Cˡ` functions on `ℝᵈ`, such as the reference space of shape functions of a
-finite element, and for a `d`-simplex `K` of `ℝᵈ` let `P_K` be the functions `v` with
-`v ∘ F_K ∈ P̂`, where `F_K` is the cell map from the reference simplex `K̂` onto `K`. Suppose that
-`m ≤ l` and that an inverse inequality
+Let $`\hat{P}` be a set of $`C^l` functions on $`\mathbb{R}^d`, such as the reference space of shape
+functions of a finite element, and for a $`d`-simplex $`K` of $`\mathbb{R}^d` let $`P_K` be the
+functions $`v` with $`v \circ F_K \in \hat{P}`, where $`F_K` is the cell map from the reference
+simplex $`\hat{K}` onto $`K`. Suppose that $`m \le l` and that an inverse inequality
 
-`‖Dˡ w‖_{Lᵠ(K̂)} ≤ C₀ ‖Dᵐ w‖_{Lᵖ(K̂)}` for `w ∈ P̂`
+$`\|D^l w\|_{L^q(\hat{K})} \le C_0 \|D^m w\|_{L^p(\hat{K})}` for $`w \in \hat{P}`
 
-holds on the reference simplex. Then the **local inverse estimate**
+holds on the reference simplex. Then the *local inverse estimate*
 
-`‖Dˡ v‖_{Lᵠ(K)} ≤ C h_K ^ (m - l + d (1/q - 1/p)) ‖Dᵐ v‖_{Lᵖ(K)}` for `v ∈ P_K`
+$`\|D^l v\|_{L^q(K)} \le C h_K^{m - l + d (1/q - 1/p)} \|D^m v\|_{L^p(K)}` for $`v \in P_K`
 
-holds on every cell `K` with `h_K ≤ σ ρ_K`, with a constant `C` depending only on `C₀`, `l`, `m`,
-`p`, `q`, `σ` and `d` (`TauCeti.exists_inverse_estimate_of_fullSimplex`). Here `h_K` is the
-diameter of the closed cell, `ρ_K` that of its inscribed ball, derivatives are classical
-(`iteratedFDeriv`), the norms are `eLpNorm` against Lebesgue measure on the closed cell, and
-`1/p` is `0` at `p = ∞`.
+holds on every cell $`K` with $`h_K \le \sigma \rho_K`, with a constant $`C` depending only on
+$`C_0`, $`l`, $`m`, $`p`, $`q`, $`\sigma` and $`d`
+({forward}`TauCeti.exists_inverse_estimate_of_fullSimplex`). Here $`h_K` is the diameter of the
+closed cell, $`\rho_K` that of its inscribed ball, derivatives are classical
+({name}`iteratedFDeriv`), the norms are {name}`MeasureTheory.eLpNorm` against Lebesgue measure on
+the closed cell, and $`1/p` is $`0` at $`p = \infty`.
 
-The estimate is transferred from `K̂` to `K` by the affine scaling of the cell map: the `l`-th
-derivative costs `‖J_K⁻¹‖ˡ ≲ h_K⁻ˡ`, the `m`-th one gains `‖J_K‖ᵐ ≲ h_Kᵐ`, and the change of
-variables contributes `|det J_K| ^ (1/q - 1/p)` with `|det J_K| ≈ h_Kᵈ`, whatever the sign of
-`1/q - 1/p`.
+The estimate is transferred from $`\hat{K}` to $`K` by the affine scaling of the cell map: the
+$`l`-th derivative costs $`\|J_K^{-1}\|^l \lesssim h_K^{-l}`, the $`m`-th one gains
+$`\|J_K\|^m \lesssim h_K^m`, and the change of variables contributes $`|\det J_K|^{1/q - 1/p}` with
+$`|\det J_K| \approx h_K^d`, whatever the sign of $`1/q - 1/p`.
 
-For the Lagrange element `P̂` is the space of polynomials of degree at most `k`, on which the
-reference inverse inequality holds because the space is finite-dimensional and, since `m ≤ l`,
-every polynomial `w` with `Dᵐ w = 0` also has `Dˡ w = 0`, so that on it the seminorm `‖Dᵐ ·‖`
-controls `‖Dˡ ·‖` (`TauCeti.exists_eLpNorm_iteratedFDeriv_le_mul_eLpNorm_iteratedFDeriv`). There
-`P_K` is the same space, polynomials being invariant under affine changes of variables, which
-gives the local inverse estimate for polynomials (`TauCeti.exists_inverse_estimate`).
+For the Lagrange element $`\hat{P}` is the space of polynomials of degree at most $`k`, on which the
+reference inverse inequality holds because the space is finite-dimensional and, since $`m \le l`,
+every polynomial $`w` with $`D^m w = 0` also has $`D^l w = 0`, so that on it the seminorm
+$`\|D^m \cdot\|` controls $`\|D^l \cdot\|`
+({name}`TauCeti.exists_eLpNorm_iteratedFDeriv_le_mul_eLpNorm_iteratedFDeriv`). There $`P_K` is the
+same space, polynomials being invariant under affine changes of variables, which gives the local
+inverse estimate for polynomials ({forward}`TauCeti.exists_inverse_estimate`).
 
-The same two steps give the **discrete trace inequality** (`TauCeti.exists_discrete_trace`): for
-`1 ≤ p ≤ ∞`, a polynomial `v` of degree at most `k` and a facet `F` of a cell `K` with
-`h_K ≤ σ ρ_K`,
+The same two steps give the *discrete trace inequality* ({forward}`TauCeti.exists_discrete_trace`):
+for $`1 \le p \le \infty`, a polynomial $`v` of degree at most $`k` and a facet $`F` of a cell $`K`
+with $`h_K \le \sigma \rho_K`,
 
-`‖v‖_{Lᵖ(F)} ≤ C h_K ^ (-1/p) ‖v‖_{Lᵖ(K)}`,
+$`\|v\|_{L^p(F)} \le C h_K^{-1/p} \|v\|_{L^p(K)}`,
 
-where `F` carries the `(d - 1)`-dimensional Hausdorff measure. On `K̂` the norm on a facet is
-controlled by the norm on `K̂` by finite-dimensionality. The cell map carries the facets of `K̂`
-onto those of `K` and is `‖J_K‖`-Lipschitz, so it costs at most `‖J_K‖ᵈ⁻¹ ≲ h_Kᵈ⁻¹` in the
-`(d - 1)`-dimensional measure, while the volume changes by `|det J_K| ≈ h_Kᵈ`. Such inequalities
-bound the face terms of nonconforming and discontinuous Galerkin methods.
+where $`F` carries the $`(d - 1)`-dimensional Hausdorff measure. On $`\hat{K}` the norm on a facet
+is controlled by the norm on $`\hat{K}` by finite-dimensionality. The cell map carries the facets of
+$`\hat{K}` onto those of $`K` and is $`\|J_K\|`-Lipschitz, so it costs at most
+$`\|J_K\|^{d-1} \lesssim h_K^{d-1}` in the $`(d - 1)`-dimensional measure, while the volume changes
+by $`|\det J_K| \approx h_K^d`. Such inequalities bound the face terms of nonconforming and
+discontinuous Galerkin methods.
 
 ## References
 
-* A. Ern and J.-L. Guermond, *Finite Elements I: Approximation and Interpolation*, Springer,
+* A. Ern and J.-L. Guermond, _Finite Elements I: Approximation and Interpolation_, Springer,
   2021, Lemma 12.1, and Lemma 12.8 for the discrete trace inequality.
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer, 2008, Lemma 4.5.3.
-* D. A. Di Pietro and A. Ern, *Mathematical Aspects of Discontinuous Galerkin Methods*, Springer,
+* D. A. Di Pietro and A. Ern, _Mathematical Aspects of Discontinuous Galerkin Methods_, Springer,
   2012, Lemma 1.46.
 -/
 
@@ -76,9 +82,9 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- Transfer of an inverse inequality from the reference simplex to a cell `K`: an estimate
-`‖Dˡ(v ∘ F_K)‖_{Lᵠ(K̂)} ≤ C₀ ‖Dᵐ(v ∘ F_K)‖_{Lᵖ(K̂)}` gives
-`‖Dˡ v‖_{Lᵠ(K)} ≤ C₀ ‖J_K⁻¹‖ˡ ‖J_K‖ᵐ |det J_K|^(1/q - 1/p) ‖Dᵐ v‖_{Lᵖ(K)}`. -/
+/-- Transfer of an inverse inequality from the reference simplex to a cell {lean}`K`: an estimate
+$`\|D^l(v \circ F_K)\|_{L^q(\hat{K})} \le C_0 \|D^m(v \circ F_K)\|_{L^p(\hat{K})}` gives
+$`\|D^l v\|_{L^q(K)} \le C_0 \|J_K^{-1}\|^l \|J_K\|^m |\det J_K|^{1/q - 1/p} \|D^m v\|_{L^p(K)}`. -/
 private theorem eLpNorm_iteratedFDeriv_le_of_comp_cellMap {d : ℕ} {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] (K : Simplex ℝ (EuclideanSpace ℝ (Fin d)) d)
     {v : EuclideanSpace ℝ (Fin d) → F} {l m : ℕ} (hv : ContDiff ℝ l v) (hml : m ≤ l)
@@ -133,11 +139,13 @@ private theorem eLpNorm_iteratedFDeriv_le_of_comp_cellMap {d : ℕ} {F : Type*}
           ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_mul (by positivity)]
         ring
 
-/-- **Local inverse estimate** on shape-regular cells. Let `P̂` be a set of `Cˡ` functions on `ℝᵈ`
-with `d ≥ 1`, let `m ≤ l`, and suppose that `‖Dˡ w‖_{Lᵠ(K̂)} ≤ C₀ ‖Dᵐ w‖_{Lᵖ(K̂)}` for every
-`w ∈ P̂` on the reference simplex `K̂`. Then for every real `σ` there is `C ≥ 0` such that for
-every `d`-simplex `K` of `ℝᵈ` with `h_K ≤ σ ρ_K` and every function `v` with `v ∘ F_K ∈ P̂`,
-`‖Dˡ v‖_{Lᵠ(K)} ≤ C h_K ^ (m - l + d (1/q - 1/p)) ‖Dᵐ v‖_{Lᵖ(K)}`. -/
+/-- *Local inverse estimate* on shape-regular cells. Let $`\hat{P}` be a set of $`C^l` functions on
+$`\mathbb{R}^d` with $`d \ge 1`, let $`m \le l`, and suppose that
+$`\|D^l w\|_{L^q(\hat{K})} \le C_0 \|D^m w\|_{L^p(\hat{K})}` for every $`w \in \hat{P}` on the
+reference simplex $`\hat{K}`. Then for every real {lean}`σ` there is $`C \ge 0` such that for every
+{lean}`d`-simplex $`K` of $`\mathbb{R}^d` with $`h_K \le \sigma \rho_K` and every function $`v` with
+$`v \circ F_K \in \hat{P}`,
+$`\|D^l v\|_{L^q(K)} \le C h_K^{m - l + d (1/q - 1/p)} \|D^m v\|_{L^p(K)}`. -/
 theorem exists_inverse_estimate_of_fullSimplex {d : ℕ} [NeZero d] {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {X : Set (EuclideanSpace ℝ (Fin d) → F)} {l m : ℕ}
     (hX : ∀ w ∈ X, ContDiff ℝ l w) (hml : m ≤ l) {p q : ℝ≥0∞} {C₀ : ℝ} (hC₀ : 0 ≤ C₀)
@@ -195,10 +203,11 @@ theorem exists_inverse_estimate_of_fullSimplex {d : ℕ} [NeZero d] {F : Type*}
         field_simp
         ring
 
-/-- **Local inverse estimate** for polynomials on shape-regular cells. Let `m ≤ l`,
-`1 ≤ p, q ≤ ∞` and `d ≥ 1`. For every real `σ` there is `C ≥ 0` such that for every `d`-simplex
-`K` of `ℝᵈ` with `h_K ≤ σ ρ_K` and every polynomial `v` of total degree at most `k`,
-`‖Dˡ v‖_{Lᵠ(K)} ≤ C h_K ^ (m - l + d (1/q - 1/p)) ‖Dᵐ v‖_{Lᵖ(K)}`. -/
+/-- *Local inverse estimate* for polynomials on shape-regular cells. Let $`m \le l`,
+$`1 \le p, q \le \infty` and $`d \ge 1`. For every real {lean}`σ` there is $`C \ge 0` such that for
+every {lean}`d`-simplex $`K` of $`\mathbb{R}^d` with $`h_K \le \sigma \rho_K` and every polynomial
+$`v` of total degree at most {lean}`k`,
+$`\|D^l v\|_{L^q(K)} \le C h_K^{m - l + d (1/q - 1/p)} \|D^m v\|_{L^p(K)}`. -/
 theorem exists_inverse_estimate {d : ℕ} [NeZero d] (k : ℕ) {l m : ℕ} (hml : m ≤ l)
     {p q : ℝ≥0∞} (hp : 1 ≤ p) (hq : 1 ≤ q) (σ : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ K : Simplex ℝ (EuclideanSpace ℝ (Fin d)) d,
@@ -215,10 +224,11 @@ theorem exists_inverse_estimate {d : ℕ} [NeZero d] (k : ℕ) {l m : ℕ} (hml 
     (fun w hw ↦ by simpa only [ENNReal.ofReal_coe_nnreal] using hC₀ w hw) σ
   exact ⟨C, hC, fun K hK v hv ↦ hCK K hK v (comp_affineMap_mem_polynomialsDegLE hv K.cellMap)⟩
 
-/-- Transfer of a trace inequality from the reference simplex to a cell `K`: an estimate
-`‖v ∘ F_K‖_{Lᵖ(F̂ᵢ)} ≤ C₀ ‖v ∘ F_K‖_{Lᵖ(K̂)}` on the facet `F̂ᵢ` of `K̂` opposite its vertex `i`
-gives `‖v‖_{Lᵖ(Fᵢ)} ≤ (‖J_K‖ⁿ |det J_K|⁻¹) ^ (1/p) C₀ ‖v‖_{Lᵖ(K)}` on the facet `Fᵢ` of `K`, both
-facets carrying the `n`-dimensional Hausdorff measure. -/
+/-- Transfer of a trace inequality from the reference simplex to a cell {lean}`K`: an estimate
+$`\|v \circ F_K\|_{L^p(\hat{F}_i)} \le C_0 \|v \circ F_K\|_{L^p(\hat{K})}` on the facet $`\hat{F}_i`
+of $`\hat{K}` opposite its vertex {lean}`i` gives
+$`\|v\|_{L^p(F_i)} \le (\|J_K\|^n |\det J_K|^{-1})^{1/p} C_0 \|v\|_{L^p(K)}` on the facet $`F_i` of
+{lean}`K`, both facets carrying the {lean}`n`-dimensional Hausdorff measure. -/
 private theorem eLpNorm_faceOpposite_le_of_comp_cellMap {n : ℕ}
     (K : Simplex ℝ (EuclideanSpace ℝ (Fin (n + 1))) (n + 1)) (i : Fin (n + 2))
     {v : EuclideanSpace ℝ (Fin (n + 1)) → ℝ} (hv : Continuous v) {p : ℝ≥0∞} {C₀ : ℝ≥0}
@@ -257,11 +267,11 @@ private theorem eLpNorm_faceOpposite_le_of_comp_cellMap {n : ℕ}
           ← hJ]
         ring
 
-/-- **Discrete trace inequality** on shape-regular cells. Let `1 ≤ p ≤ ∞` and `d ≥ 1`. For every
-real `σ` there is `C ≥ 0` such that for every `d`-simplex `K` of `ℝᵈ` with `h_K ≤ σ ρ_K`, every
-polynomial `v` of total degree at most `k` and every facet `F` of `K`,
-`‖v‖_{Lᵖ(F)} ≤ C h_K ^ (-1/p) ‖v‖_{Lᵖ(K)}`, where `F` carries the `(d - 1)`-dimensional Hausdorff
-measure. -/
+/-- *Discrete trace inequality* on shape-regular cells. Let $`1 \le p \le \infty` and $`d \ge 1`.
+For every real {lean}`σ` there is $`C \ge 0` such that for every {lean}`d`-simplex $`K` of
+$`\mathbb{R}^d` with $`h_K \le \sigma \rho_K`, every polynomial $`v` of total degree at most
+{lean}`k` and every facet $`F` of $`K`, $`\|v\|_{L^p(F)} \le C h_K^{-1/p} \|v\|_{L^p(K)}`, where
+$`F` carries the $`(d - 1)`-dimensional Hausdorff measure. -/
 theorem exists_discrete_trace {d : ℕ} [NeZero d] (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p) (σ : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ K : Simplex ℝ (EuclideanSpace ℝ (Fin d)) d,
       K.cellDiam ≤ σ * K.cellInball → ∀ v ∈ polynomialsDegLE (Fin d) k, ∀ i : Fin (d + 1),

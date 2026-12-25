@@ -12,42 +12,47 @@ public import TauCeti.NumericalAnalysis.QuasiMonteCarlo.Nets
 import TauCeti.Algebra.Order.Floor.Digits
 import TauCeti.Data.Fin.Tuple.NatAntidiagonal
 import TauCeti.MeasureTheory.Constructions.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The star discrepancy of nets
 
-A `(t, m, s)`-net in base `b` has star discrepancy `O((log n)^{s-1} / n)` in its number
-`n = b ^ m` of points:
+A $`(t, m, s)`-net in base $`b` has star discrepancy $`O((\log n)^{s-1} / n)` in its number
+$`n = b^m` of points:
 
-  `D*(P) ≤ (m + 1)^{s-1} b^{t+s-1} / b^m`.
+  $`D^*(P) \le (m + 1)^{s-1} b^{t+s-1} / b^m`.
 
 This is the classical reason nets are low-discrepancy point sets, and with the Koksma–Hlawka
-inequality it gives the error rate `O((log n)^{s-1} / n)` of quasi-Monte Carlo rules on nets.
+inequality it gives the error rate $`O((\log n)^{s-1} / n)` of quasi-Monte Carlo rules on nets.
 
-The proof splits the anchored box `[0, x]` along the base-`b` digits of its corner `x`. By
-`TauCeti.IsNet.mono` the net counts every elementary box of volume at least `b^{t-m}` exactly. In
-coordinate `j` a point `y ≤ x` of `[0, 1)^s` agrees with `x` in its first `hⱼ` base-`b` digits and,
-unless it agrees in the first `m - t`, has a smaller digit at place `hⱼ + 1`. The points with
-`∑ⱼ (hⱼ + 1) ≤ m - t` fill a disjoint union of elementary boxes of volume at least `b^{t-m}`, on
-which the count is exact. Every other point agrees with `x` in `eⱼ ≤ hⱼ` digits for some depths
-`e` with `∑ⱼ eⱼ = m - t + 1 - s`, so it lies in one of the at most `(m + 1)^{s-1}` elementary boxes
-of volume `b^{t+s-1-m}` that contain the corner (the top box in a coordinate with `xⱼ = 1`).
-These bound both the count and the volume of the remainder.
+The proof splits the anchored box $`[0, x]` along the base-$`b` digits of its corner $`x`. By
+{name}`TauCeti.IsNet.mono` the net counts every elementary box of volume at least $`b^{t-m}`
+exactly. In coordinate $`j` a point $`y \le x` of $`[0, 1)^s` agrees with $`x` in its first $`h_j`
+base-$`b` digits and, unless it agrees in the first $`m - t`, has a smaller digit at place
+$`h_j + 1`. The points with $`\sum_j (h_j + 1) \le m - t` fill a disjoint union of elementary boxes
+of volume at least $`b^{t-m}`, on which the count is exact. Every other point agrees with $`x` in
+$`e_j \le h_j` digits for some depths $`e` with $`\sum_j e_j = m - t + 1 - s`, so it lies in one of
+the at most $`(m + 1)^{s-1}` elementary boxes of volume $`b^{t+s-1-m}` that contain the corner (the
+top box in a coordinate with $`x_j = 1`). These bound both the count and the volume of the
+remainder.
 
 ## Main results
 
-* `TauCeti.volume_real_elementaryBox`: an elementary box with depths `d` has volume
-  `b^{-∑ⱼ dⱼ}`.
-* `TauCeti.IsNet.starDiscrepancy_le`: `D*(P) ≤ (m + 1)^{s-1} b^{t+s-1} / b^m` for every
-  `(t, m, s)`-net `P` in a base `b ≥ 1`.
-* `TauCeti.starDiscrepancy_net_le`: for `b ≥ 2` there is `C` with
-  `D*(P) ≤ C (log n)^{s-1} / n`, `n = b ^ m`, for every `(t, m, s)`-net in base `b` with `m ≥ 1`.
+* {forward}`TauCeti.volume_real_elementaryBox`: an elementary box with depths $`d` has volume
+  $`b^{-\sum_j d_j}`.
+* {forward}`TauCeti.IsNet.starDiscrepancy_le`: $`D^*(P) \le (m + 1)^{s-1} b^{t+s-1} / b^m` for every
+  $`(t, m, s)`-net $`P` in a base $`b \ge 1`.
+* {forward}`TauCeti.starDiscrepancy_net_le`: for $`b \ge 2` there is $`C` with
+  $`D^*(P) \le C (\log n)^{s-1} / n`, $`n = b^m`, for every $`(t, m, s)`-net in base $`b` with
+  $`m \ge 1`.
 
 ## References
 
-* J. Dick, F. Y. Kuo, I. H. Sloan, *High-dimensional integration: the quasi-Monte Carlo way*,
+* J. Dick, F. Y. Kuo, I. H. Sloan, _High-dimensional integration: the quasi-Monte Carlo way_,
   Acta Numerica 22 (2013), 133–288, Definition 2.11 and §2.3.
-* H. Niederreiter, *Random Number Generation and Quasi-Monte Carlo Methods*, CBMS-NSF Regional
+* H. Niederreiter, _Random Number Generation and Quasi-Monte Carlo Methods_, CBMS-NSF Regional
   Conference Series in Applied Mathematics 63, SIAM, 1992, §4.1.
 -/
 
@@ -77,7 +82,7 @@ theorem volume_elementaryBox_ne_top (b : ℕ) (d a : Fin s → ℕ) :
   rw [elementaryBox_def, Real.volume_pi_Ico]
   exact ENNReal.prod_ne_top fun _ _ ↦ ENNReal.ofReal_ne_top
 
-/-- An elementary box with depths `d` has volume `b^{-∑ⱼ dⱼ}`. -/
+/-- An elementary box with depths {lean}`d` has volume $`b^{-\sum_j d_j}`. -/
 theorem volume_real_elementaryBox (hb : 0 < b) (d a : Fin s → ℕ) :
     volume.real (elementaryBox b d a) = ((b : ℝ) ^ ∑ j, d j)⁻¹ := by
   have hB (j : Fin s) : (0 : ℝ) < (b : ℝ) ^ d j := by positivity
@@ -87,8 +92,8 @@ theorem volume_real_elementaryBox (hb : 0 < b) (d a : Fin s → ℕ) :
   refine Finset.prod_congr rfl fun j _ ↦ ?_
   rw [← sub_div, add_sub_cancel_left, one_div]
 
-/-- A `(t, m, s)`-net counts every elementary box of volume at least `b^{t-m}` exactly:
-the box holds `b ^ m` times its volume of the points. -/
+/-- A $`(t, m, s)`-net counts every elementary box of volume at least $`b^{t-m}` exactly:
+the box holds $`b^m` times its volume of the points. -/
 private theorem particleCount_elementaryBox {P : Fin (b ^ m) → Fin s → ℝ} (hb : 0 < b)
     (hP : IsNet b t m s P) {d a : Fin s → ℕ} (hd : ∑ j, d j ≤ m - t) (ha : ∀ j, a j < b ^ d j) :
     (particleCount P (elementaryBox b d a) : ℝ) =
@@ -101,9 +106,9 @@ private theorem particleCount_elementaryBox {P : Fin (b ^ m) → Fin s → ℝ} 
 
 /-! ### The decomposition of an anchored box -/
 
-/-- The indices `(h, c)` of the inner boxes of the decomposition of `[0, x]` at precision `k`:
-coordinate `j` agrees with the corner in its first `hⱼ` base-`b` digits and has digit string `cⱼ`
-of length `hⱼ + 1`, whose last digit is smaller than that of the corner. -/
+/-- The indices $`(h, c)` of the inner boxes of the decomposition of $`[0, x]` at precision
+{lean}`k`: coordinate $`j` agrees with the corner in its first $`h_j` base-{lean}`b` digits and has
+digit string $`c_j` of length $`h_j + 1`, whose last digit is smaller than that of the corner. -/
 private def innerIdx (b k : ℕ) (x : Fin s → _root_.unitInterval) :
     Finset ((Fin s → ℕ) × (Fin s → ℕ)) :=
   ((Fintype.piFinset fun _ ↦ Finset.range k) ×ˢ
@@ -111,7 +116,7 @@ private def innerIdx (b k : ℕ) (x : Fin s → _root_.unitInterval) :
       ∑ j, (p.1 j + 1) ≤ k ∧ ∀ j, p.2 j / b = unitInterval.cellIdx (b ^ p.1 j) (x j) ∧
         p.2 j < unitInterval.cellIdx (b ^ (p.1 j + 1)) (x j)
 
-/-- The inner box with index `p = (h, c)`: depths `hⱼ + 1` and indices `cⱼ`. -/
+/-- The inner box with index $`p = (h, c)`: depths $`h_j + 1` and indices $`c_j`. -/
 private def innerBox (b : ℕ) (p : (Fin s → ℕ) × (Fin s → ℕ)) : Set (Fin s → ℝ) :=
   elementaryBox b (fun j ↦ p.1 j + 1) p.2
 
@@ -122,8 +127,8 @@ private theorem mem_innerIdx {k : ℕ} {x : Fin s → _root_.unitInterval}
         p.2 j < unitInterval.cellIdx (b ^ (p.1 j + 1)) (x j) := by
   simp [innerIdx, Fintype.mem_piFinset]
 
-/-- A point of an inner box agrees with the corner in the first `hⱼ` digits of each coordinate
-and falls below it at digit `hⱼ + 1`. -/
+/-- A point of an inner box agrees with the corner in the first $`h_j` digits of each coordinate
+and falls below it at digit $`h_j + 1`. -/
 private theorem digits_of_mem_innerBox (hb : 0 < b) {k : ℕ} {x : Fin s → _root_.unitInterval}
     {p : (Fin s → ℕ) × (Fin s → ℕ)} (hp : p ∈ innerIdx b k x) {y : Fin s → ℝ}
     (hy : y ∈ innerBox b p) (j : Fin s) :
@@ -150,7 +155,7 @@ private theorem pairwiseDisjoint_innerBox (hb : 0 < b) (k : ℕ) (x : Fin s → 
     ← ((mem_elementaryBox_iff_floor_eq hb).1 hyq j).2]
   simp only [h1]
 
-/-- The part `[0, x] ∩ [0, 1)^s` of the anchored box that can contain points of `[0, 1)^s`. -/
+/-- The part $`[0, x] \cap [0, 1)^s` of the anchored box that can contain points of $`[0, 1)^s`. -/
 private def lowerBox (x : Fin s → _root_.unitInterval) : Set (Fin s → ℝ) :=
   Set.pi Set.univ fun j ↦ Icc 0 (x j : ℝ) ∩ Iio 1
 
@@ -163,13 +168,13 @@ private theorem innerBox_subset_lowerBox (hb : 0 < b) {k : ℕ} {x : Fin s → _
   have hyx := unitInterval.lt_of_floor_mul_lt_cellIdx (n := b ^ _) (by exact_mod_cast hd.2.2)
   exact ⟨⟨hd.1, hyx.le⟩, hyx.trans_le (x j).property.2⟩
 
-/-- The corner box with depths `e`: the elementary box of volume `b^{-∑ⱼ eⱼ}` containing the
-corner, or the top one in coordinates `j` with `xⱼ = 1`. -/
+/-- The corner box with depths {lean}`e`: the elementary box of volume $`b^{-\sum_j e_j}` containing
+the corner, or the top one in coordinates $`j` with $`x_j = 1`. -/
 private def cornerBox (b : ℕ) (x : Fin s → _root_.unitInterval) (e : Fin s → ℕ) : Set (Fin s → ℝ) :=
   elementaryBox b e fun j ↦ unitInterval.cellIdx (b ^ e j) (x j)
 
-/-- Every point of `[0, x] ∩ [0, 1)^s` lies in an inner box at precision `k` or in a corner box
-whose depths sum to `k + 1 - s`. -/
+/-- Every point of $`[0, x] \cap [0, 1)^s` lies in an inner box at precision {lean}`k` or in a
+corner box whose depths sum to $`k + 1 - s`. -/
 private theorem mem_inner_or_mem_cornerBox (hb : 0 < b) (k : ℕ) (x : Fin s → _root_.unitInterval)
     {y : Fin s → ℝ} (hy : y ∈ lowerBox x) :
     y ∈ ⋃ p ∈ innerIdx b k x, innerBox b p ∨
@@ -232,7 +237,7 @@ private theorem volume_real_lowerBox (x : Fin s → _root_.unitInterval) :
   rw [measureReal_def, volume_lowerBox, ENNReal.toReal_prod]
   exact Finset.prod_congr rfl fun j _ ↦ ENNReal.toReal_ofReal (x j).property.1
 
-/-- The union of the inner boxes at precision `k`. -/
+/-- The union of the inner boxes at precision {lean}`k`. -/
 private def innerSet (b k : ℕ) (x : Fin s → _root_.unitInterval) : Set (Fin s → ℝ) :=
   ⋃ p ∈ innerIdx b k x, innerBox b p
 
@@ -244,7 +249,7 @@ private theorem innerSet_subset_lowerBox (hb : 0 < b) (k : ℕ) (x : Fin s → _
     innerSet b k x ⊆ lowerBox x :=
   iUnion₂_subset fun _ hp ↦ innerBox_subset_lowerBox hb hp
 
-/-- A `(t, m, s)`-net counts the inner boxes at precision `m - t` exactly. -/
+/-- A $`(t, m, s)`-net counts the inner boxes at precision $`m - t` exactly. -/
 private theorem count_innerSet {P : Fin (b ^ m) → Fin s → ℝ} (hb : 0 < b) (hP : IsNet b t m s P)
     (x : Fin s → _root_.unitInterval) :
     (particleCount P (innerSet b (m - t) x) : ℝ) =
@@ -257,7 +262,7 @@ private theorem count_innerSet {P : Fin (b ^ m) → Fin s → ℝ} (hb : 0 < b) 
     particleCount_elementaryBox hb hP (by have := (mem_innerIdx.1 hp).2.1; omega) fun j ↦ ?_
   exact ((mem_innerIdx.1 hp).2.2 j).2.trans (unitInterval.cellIdx_lt (pow_pos hb _) _)
 
-/-- Outside the inner boxes, `[0, x] ∩ [0, 1)^s` is covered by the corner boxes. -/
+/-- Outside the inner boxes, $`[0, x] \cap [0, 1)^s` is covered by the corner boxes. -/
 private theorem lowerBox_sdiff_innerSet_subset (hb : 0 < b) (k : ℕ)
     (x : Fin s → _root_.unitInterval) :
     lowerBox x \ innerSet b k x ⊆
@@ -271,7 +276,7 @@ private theorem volume_real_cornerBox (hb : 0 < b) (x : Fin s → _root_.unitInt
     volume.real (cornerBox b x e) = ((b : ℝ) ^ K)⁻¹ := by
   rw [cornerBox, volume_real_elementaryBox hb, Finset.Nat.mem_antidiagonalTuple.1 he]
 
-/-- A `(t, m, s)`-net counts each corner box at precision `m - t` exactly. -/
+/-- A $`(t, m, s)`-net counts each corner box at precision $`m - t` exactly. -/
 private theorem count_cornerBox {P : Fin (b ^ m) → Fin s → ℝ} (hb : 0 < b) (hP : IsNet b t m s P)
     (x : Fin s → _root_.unitInterval) {e : Fin s → ℕ}
     (he : e ∈ Finset.Nat.antidiagonalTuple s (m - t + 1 - s)) :
@@ -286,8 +291,8 @@ private theorem count_cornerBox {P : Fin (b ^ m) → Fin s → ℝ} (hb : 0 < b)
   rw [← volume_real_cornerBox hb x he, cornerBox,
     particleCount_elementaryBox hb hP hK fun j ↦ unitInterval.cellIdx_lt (pow_pos hb _) _]
 
-/-- The points of a `(t, m, s)`-net in `[0, x]` outside the inner boxes number at most
-`N b^{m-K}`, where `N` is the number of corner boxes and `K = m - t + 1 - s`. -/
+/-- The points of a $`(t, m, s)`-net in $`[0, x]` outside the inner boxes number at most
+$`N b^{m-K}`, where $`N` is the number of corner boxes and $`K = m - t + 1 - s`. -/
 private theorem count_lowerBox_sdiff_le {P : Fin (b ^ m) → Fin s → ℝ} (hb : 0 < b)
     (hP : IsNet b t m s P) (x : Fin s → _root_.unitInterval) :
     (particleCount P (lowerBox x \ innerSet b (m - t) x) : ℝ) ≤
@@ -301,8 +306,8 @@ private theorem count_lowerBox_sdiff_le {P : Fin (b ^ m) → Fin s → ℝ} (hb 
         rw [Finset.sum_congr rfl fun e he ↦ count_cornerBox hb hP x he, Finset.sum_const,
           nsmul_eq_mul]
 
-/-- The part of `[0, x] ∩ [0, 1)^s` outside the inner boxes at precision `k` has volume at most
-`N b^{-K}`, where `N` is the number of corner boxes and `K = k + 1 - s`. -/
+/-- The part of $`[0, x] \cap [0, 1)^s` outside the inner boxes at precision {lean}`k` has volume at
+most $`N b^{-K}`, where $`N` is the number of corner boxes and $`K = k + 1 - s`. -/
 private theorem volume_real_lowerBox_sdiff_le (hb : 0 < b) (k : ℕ)
     (x : Fin s → _root_.unitInterval) :
     volume.real (lowerBox x \ innerSet b k x) ≤
@@ -319,8 +324,8 @@ private theorem volume_real_lowerBox_sdiff_le (hb : 0 < b) (k : ℕ)
         rw [Finset.sum_congr rfl fun e he ↦ volume_real_cornerBox hb x he, Finset.sum_const,
           nsmul_eq_mul]
 
-/-- The local discrepancy of a `(t, m, s)`-net is at most the number `N` of corner boxes times
-their volume `b^{-K}`, `K = m - t + 1 - s`. -/
+/-- The local discrepancy of a $`(t, m, s)`-net is at most the number $`N` of corner boxes times
+their volume $`b^{-K}`, $`K = m - t + 1 - s`. -/
 private theorem abs_localDiscrepancy_le_of_isNet {P : Fin (b ^ m) → Fin s → ℝ} (hb : 0 < b)
     (hP : IsNet b t m s P) {x : Fin s → ℝ} (hx : x ∈ Icc 0 1) :
     |localDiscrepancy P x| ≤ (Finset.Nat.antidiagonalTuple s (m - t + 1 - s)).card *
@@ -357,8 +362,8 @@ private theorem abs_localDiscrepancy_le_of_isNet {P : Fin (b ^ m) → Fin s → 
   rw [div_le_iff₀ hB]
   linarith [count_lowerBox_sdiff_le hb hP xI]
 
-/-- **Discrepancy of nets.** A `(t, m, s)`-net in a base `b ≥ 1` has star discrepancy at most
-`(m + 1)^{s-1} b^{t+s-1} / b^m`. -/
+/-- *Discrepancy of nets.* A $`(t, m, s)`-net in a base $`b \ge 1` has star discrepancy at most
+$`(m + 1)^{s-1} b^{t+s-1} / b^m`. -/
 theorem IsNet.starDiscrepancy_le {P : Fin (b ^ m) → Fin s → ℝ} (hb : 0 < b)
     (hP : IsNet b t m s P) :
     starDiscrepancy P ≤
@@ -388,9 +393,9 @@ theorem IsNet.starDiscrepancy_le {P : Fin (b ^ m) → Fin s → ℝ} (hb : 0 < b
   rw [mul_div_assoc]
   exact mul_le_mul hN hpow (by positivity) (by positivity)
 
-/-- **Discrepancy of nets**, in terms of the number `n = b ^ m` of points: for a base `b ≥ 2` and
-`t, s` there is `C` such that every `(t, m, s)`-net in base `b` with `m ≥ 1` has
-`D*(P) ≤ C (log n)^{s-1} / n`. -/
+/-- *Discrepancy of nets*, in terms of the number $`n = b^m` of points: for a base $`b \ge 2` and
+$`t, s` there is $`C` such that every $`(t, m, s)`-net in base {lean}`b` with $`m \ge 1` has
+$`D^*(P) \le C (\log n)^{s-1} / n`. -/
 theorem starDiscrepancy_net_le {b : ℕ} (hb : 2 ≤ b) (t s : ℕ) :
     ∃ C : ℝ, ∀ m : ℕ, 1 ≤ m → ∀ P : Fin (b ^ m) → Fin s → ℝ, IsNet b t m s P →
       starDiscrepancy P ≤ ENNReal.ofReal (C * Real.log ((b : ℝ) ^ m) ^ (s - 1) / (b : ℝ) ^ m) := by

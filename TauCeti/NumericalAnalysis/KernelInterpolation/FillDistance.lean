@@ -6,19 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fill distance
 
-The fill distance `fillDistance domain centres` takes the supremum of `Metric.infEDist`
-over the domain. The bound lemmas `infEDist_le_fillDistance` and `fillDistance_le_iff`
-relate it to pointwise distances. Taking the closure of the centres preserves the fill
-distance (`fillDistance_closure_right`). The fill distance is zero exactly when the closure of
-the centres contains the domain (`fillDistance_eq_zero_iff`).
+The fill distance {forward (full := TauCeti.fillDistance)}`fillDistance` of the domain $`domain` and
+the centres $`centres` takes the supremum of {name}`Metric.infEDist` over the domain. The bound
+lemmas {forward (full := TauCeti.infEDist_le_fillDistance)}`infEDist_le_fillDistance` and
+{forward (full := TauCeti.fillDistance_le_iff)}`fillDistance_le_iff` relate it to pointwise
+distances. Taking the closure of the centres preserves the fill distance
+({forward (full := TauCeti.fillDistance_closure_right)}`fillDistance_closure_right`). The fill
+distance is zero exactly when the closure of the centres contains the domain
+({forward (full := TauCeti.fillDistance_eq_zero_iff)}`fillDistance_eq_zero_iff`).
 
 ## References
 
-* H. Wendland, *Scattered Data Approximation*, Definition 1.4.
+* H. Wendland, _Scattered Data Approximation_, Definition 1.4.
 -/
 
 public section
@@ -29,13 +35,13 @@ namespace TauCeti
 
 variable {α : Type*} [PseudoEMetricSpace α]
 
-/-- The fill distance from `domain` to `centres` is the supremum over `domain`
-of the infimal extended distance to `centres` (Wendland, Definition 1.4). -/
+/-- The fill distance from {lean}`domain` to {lean}`centres` is the supremum over {lean}`domain`
+of the infimal extended distance to {lean}`centres` (Wendland, Definition 1.4). -/
 noncomputable def fillDistance (domain centres : Set α) : ℝ≥0∞ :=
   ⨆ x ∈ domain, Metric.infEDist x centres
 
-/-- The defining supremum for `fillDistance`. Use this equation explicitly so that
-`simp` can apply the fill-distance normal forms without unfolding the definition. -/
+/-- The defining supremum for {name}`fillDistance`. Use this equation explicitly so that
+{tactic}`simp` can apply the fill-distance normal forms without unfolding the definition. -/
 theorem fillDistance_def (domain centres : Set α) :
     fillDistance domain centres = ⨆ x ∈ domain, Metric.infEDist x centres := by
   rw [fillDistance]
@@ -68,7 +74,7 @@ theorem fillDistance_antitone_right {domain : Set α} :
 theorem fillDistance_empty_left {centres : Set α} : fillDistance ∅ centres = 0 :=
   nonpos_iff_eq_zero.mp (fillDistance_le_iff.mpr fun _ hx => (Set.notMem_empty _ hx).elim)
 
-/-- The fill distance on a nonempty `domain` is infinite when the set of centres is empty. -/
+/-- The fill distance on a nonempty {lean}`domain` is infinite when the set of centres is empty. -/
 @[simp]
 theorem fillDistance_empty_right {domain : Set α} (h : domain.Nonempty) :
     fillDistance domain ∅ = ∞ := by
@@ -90,7 +96,7 @@ theorem fillDistance_eq_zero_iff {domain centres : Set α} :
   simp only [← nonpos_iff_eq_zero, fillDistance_le_iff, Set.subset_def,
     Metric.mem_closure_iff_infEDist_zero]
 
-/-- The fill distance is zero if `centres` contains `domain`. -/
+/-- The fill distance is zero if {lean}`centres` contains {lean}`domain`. -/
 theorem fillDistance_eq_zero_of_subset {domain centres : Set α} (h : domain ⊆ centres) :
     fillDistance domain centres = 0 :=
   fillDistance_eq_zero_iff.mpr (h.trans subset_closure)

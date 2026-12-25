@@ -8,40 +8,45 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 public import TauCeti.Analysis.PositiveDefinite.Kernel.Kolmogorov
 public import TauCeti.NumericalAnalysis.KernelInterpolation.Interpolant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel interpolation in the native space
 
-Let `K : X → X → ℝ` be a positive semidefinite kernel with native space `H = hK.KolmogorovSpace`,
-whose elements are functions on `X` and whose kernel sections are `k_a = hK.kolmogorovFeature a`,
-so that `⟪k_a, f⟫ = f a`. For centres `x : Fin N → X` let `S` be the closed span of the kernel
-sections `k_{xⱼ}`. With an invertible Gram matrix, the orthogonal projection of `f ∈ H` onto `S`
-is the kernel interpolant of the data `(f(xⱼ))ⱼ` and the power function is the distance of `k_z`
-from `S`; the pointwise error of interpolation is at most `P(z) ‖f‖`.
-The minimum-norm results also allow complex kernels and arbitrary centre indices.
+Let $`K : X \to X \to \mathbb{R}` be a positive semidefinite kernel with native space $`H` =
+{name}`Matrix.PosSemidef.KolmogorovSpace` of $`hK`, whose elements are functions on $`X` and whose
+kernel sections are $`k_a` = {name}`Matrix.PosSemidef.kolmogorovFeature` of $`hK` applied to $`a`,
+so that $`\langle k_a, f \rangle = f(a)`. For centres {forward_lean}`(x : Fin N → X)` let $`S` be
+the closed span of the kernel sections $`k_{x_j}`. With an invertible Gram matrix, the orthogonal
+projection of $`f \in H` onto $`S` is the kernel interpolant of the data $`(f(x_j))_j` and the power
+function is the distance of $`k_z` from $`S`; the pointwise error of interpolation is at most
+$`P(z) \|f\|`. The minimum-norm results also allow complex kernels and arbitrary centre indices.
 
 ## Main results
 
-* `Matrix.PosSemidef.starProjection_apply_eq_kernelInterpolant`: the projection of `f` onto `S`,
-  as a function, is the kernel interpolant of `(f(xⱼ))ⱼ`.
-* `Matrix.PosSemidef.powerFunction_eq_norm_sub_starProjection`: `P(z) = ‖k_z - Π k_z‖`.
-* `Matrix.PosSemidef.abs_apply_sub_kernelInterpolant_le`: `|f(z) - s(z)| ≤ P(z) ‖f‖` for
-  `s = kernelInterpolant K x (fun j ↦ f (x j))`. For a singular Gram matrix,
-  `s = 0` and it can fail to match the samples.
-* `TauCeti.abs_sub_kernelInterpolant_le`: the three statements together, for a positive definite
-  Gram matrix.
-* `Matrix.PosSemidef.norm_starProjection_le_of_forall_apply_eq` and
-  `Matrix.PosSemidef.eq_starProjection_of_forall_apply_eq_of_norm_le` (in
-  `TauCeti.Analysis.PositiveDefinite.Kernel.Kolmogorov`): among all `g ∈ H` that agree with `f`
-  at the centres, the projection of `f` onto `S` has the least norm, uniquely.
+* {forward}`Matrix.PosSemidef.starProjection_apply_eq_kernelInterpolant`: the projection of $`f`
+  onto $`S`, as a function, is the kernel interpolant of $`(f(x_j))_j`.
+* {forward}`Matrix.PosSemidef.powerFunction_eq_norm_sub_starProjection`:
+  $`P(z) = \|k_z - \Pi k_z\|`.
+* {forward}`Matrix.PosSemidef.abs_apply_sub_kernelInterpolant_le`: $`|f(z) - s(z)| \le P(z) \|f\|`
+  for $`s` = {name}`TauCeti.kernelInterpolant` applied to $`K`, $`x` and the samples
+  $`j \mapsto f(x_j)`. For a singular Gram matrix, $`s = 0` and it can fail to match the samples.
+* {forward}`TauCeti.abs_sub_kernelInterpolant_le`: the three statements together, for a positive
+  definite Gram matrix.
+* {name}`Matrix.PosSemidef.norm_starProjection_le_of_forall_apply_eq` and
+  {name}`Matrix.PosSemidef.eq_starProjection_of_forall_apply_eq_of_norm_le` (in
+  {module}`TauCeti.Analysis.PositiveDefinite.Kernel.Kolmogorov`): among all $`g \in H` that agree
+  with $`f` at the centres, the projection of $`f` onto $`S` has the least norm, uniquely.
 
 ## References
 
 * Prior formalization: [lean-NASC](https://github.com/bjbraams/lean-NASC), by B. Braams,
-  `lean-NASC`, `NASC/SplinesAndKernels/PositiveDefiniteKernels.lean`
-  (`abs_kernelInterpolation_error_le`). The Cauchy–Schwarz step of the error bound follows the
-  statement formalized there.
-* H. Wendland, *Scattered Data Approximation*, Cambridge Monographs on Applied and Computational
+  [bjbraams/lean-NASC](https://github.com/bjbraams/lean-NASC), file
+  NASC/SplinesAndKernels/PositiveDefiniteKernels.lean (its power-function error bound). The
+  Cauchy–Schwarz step of the error bound follows the statement formalized there.
+* H. Wendland, _Scattered Data Approximation_, Cambridge Monographs on Applied and Computational
   Mathematics 17, Cambridge University Press, 2004: Lemma 11.3, p. 174; Theorem 11.4, p. 176.
 -/
 
@@ -56,10 +61,10 @@ namespace TauCeti
 
 variable {X : Type*} {N : ℕ} {K : X → X → ℝ}
 
-/-- **The interpolant is an orthogonal projection** (Wendland, Lemma 11.3). In the native space
-of a positive semidefinite kernel with invertible Gram matrix at the centres, the orthogonal
-projection of `f` onto the closed span of the kernel sections at the centres is, as a function,
-the kernel interpolant of the data `(f(xⱼ))ⱼ`. -/
+/-- *The interpolant is an orthogonal projection* (Wendland, Lemma 11.3). In the native space of a
+positive semidefinite kernel with invertible Gram matrix at the centres, the orthogonal projection
+of {lean}`f` onto the closed span of the kernel sections at the centres is, as a function, the
+kernel interpolant of the data $`(f(x_j))_j`. -/
 theorem _root_.Matrix.PosSemidef.starProjection_apply_eq_kernelInterpolant
     (hK : Matrix.PosSemidef K) (x : Fin N → X)
     (hA : IsUnit (gramMatrix K x).det) (f : hK.KolmogorovSpace) (w : X) :
@@ -87,9 +92,9 @@ theorem _root_.Matrix.PosSemidef.starProjection_apply_eq_kernelInterpolant
   rw [hval w]
   exact congrFun (eq_kernelInterpolant_of_forall_sum_eq K x hA hcenter) w
 
-/-- **The power function is a distance in the native space** (Wendland, Theorem 11.4). For a
-positive semidefinite kernel with invertible Gram matrix at the centres, `P(z)` is the distance
-of the kernel section at `z` from the closed span of the kernel sections at the centres. -/
+/-- *The power function is a distance in the native space* (Wendland, Theorem 11.4). For a
+positive semidefinite kernel with invertible Gram matrix at the centres, $`P(z)` is the distance
+of the kernel section at {lean}`z` from the closed span of the kernel sections at the centres. -/
 theorem _root_.Matrix.PosSemidef.powerFunction_eq_norm_sub_starProjection
     (hK : Matrix.PosSemidef K) (x : Fin N → X)
     (hA : IsUnit (gramMatrix K x).det) (z : X) :
@@ -117,11 +122,12 @@ theorem _root_.Matrix.PosSemidef.powerFunction_eq_norm_sub_starProjection
       rw [Submodule.starProjection_orthogonal_val] at hp
       linarith
 
-/-- **The error bound of kernel interpolation** (Wendland, Theorem 11.4). For a positive
-semidefinite kernel and `f` in the native space, the function
-`s = kernelInterpolant K x (fun j ↦ f (x j))` satisfies `|f(z) - s(z)| ≤ P(z) ‖f‖`.
-For a singular Gram matrix `s = 0`, which can fail to match the samples, and
-`P(z) = √(K(z, z))`; the bound is the Cauchy–Schwarz inequality for `f(z) = ⟪k_z, f⟫`. -/
+/-- *The error bound of kernel interpolation* (Wendland, Theorem 11.4). For a positive semidefinite
+kernel and {lean}`f` in the native space, the function $`s` = {name}`TauCeti.kernelInterpolant`
+applied to $`K`, $`x` and the samples $`j \mapsto f(x_j)` satisfies $`|f(z) - s(z)| \le P(z) \|f\|`.
+For a singular Gram matrix $`s = 0`, which can fail to match the samples, and
+$`P(z) = \sqrt{K(z, z)}`; the bound is the Cauchy–Schwarz inequality for
+$`f(z) = \langle k_z, f \rangle`. -/
 theorem _root_.Matrix.PosSemidef.abs_apply_sub_kernelInterpolant_le
     (hK : Matrix.PosSemidef K) (x : Fin N → X) (z : X)
     (f : hK.KolmogorovSpace) :
@@ -141,9 +147,9 @@ theorem _root_.Matrix.PosSemidef.abs_apply_sub_kernelInterpolant_le
       abs_real_inner_le_norm (hK.kolmogorovFeature z) f
 
 /-- (Wendland, Lemma 11.3 and Theorem 11.4 (without derivatives)) In the native space
-`hK.KolmogorovSpace` of `K`, the interpolant of `f` is the orthogonal projection of `f` onto the
-span of the kernel sections at the centres, `P(z)` is the distance of the kernel section at `z`
-from that span, and `|f(z) - s_{f,X}(z)| ≤ P(z) ‖f‖`. -/
+{lean}`hK.KolmogorovSpace` of {lean}`K`, the interpolant of $`f` is the orthogonal projection of
+$`f` onto the span of the kernel sections at the centres, $`P(z)` is the distance of the kernel
+section at {lean}`z` from that span, and $`|f(z) - s_{f,X}(z)| \le P(z) \|f\|`. -/
 theorem abs_sub_kernelInterpolant_le (K : X → X → ℝ) (hK : Matrix.PosSemidef K)
     {N : ℕ} (x : Fin N → X) (hA : (gramMatrix K x).PosDef) (z : X) :
     let S : Submodule ℝ hK.KolmogorovSpace :=

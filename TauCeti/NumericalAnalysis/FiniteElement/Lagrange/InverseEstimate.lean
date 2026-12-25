@@ -10,19 +10,21 @@ import TauCeti.NumericalAnalysis.FiniteElement.InverseEstimate
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Lp
 import TauCeti.MeasureTheory.Function.LpSeminorm.AddMeasure
 
+set_option doc.verso true
+
 /-!
 # Global inverse estimate for Lagrange finite element functions
 
 On a shape-regular, quasi-uniform family of simplicial meshes, the weak gradient of a Lagrange
 finite element function satisfies the inverse estimate
-`‖∇v‖_{Lᵖ} ≤ C h⁻¹ ‖v‖_{Lᵖ}`, where `h` is the mesh size (the largest cell diameter for a nonempty
-mesh, and zero for an empty mesh) and the constant is independent of the mesh. This holds also
-for `p = ∞`: the same cellwise bounds combine in the essential supremum rather than in the sum
-of the integrals.
+$`\|\nabla v\|_{L^p} \le C h^{-1} \|v\|_{L^p}`, where $`h` is the mesh size (the largest cell
+diameter for a nonempty mesh, and zero for an empty mesh) and the constant is independent of the
+mesh. This holds also for $`p = \infty`: the same cellwise bounds combine in the essential supremum
+rather than in the sum of the integrals.
 
 ## References
 
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer, 2008, (4.5.11), p. 112.
 -/
 
@@ -35,11 +37,11 @@ namespace TauCeti
 
 variable {d : ℕ} [NeZero d] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Global inverse estimate.** For a positive dimension, `1 ≤ p ≤ ∞`, a polynomial degree bound
-`k`, and real shape-regularity and quasi-uniformity parameters `σ` and `τ`, there is a nonnegative
-constant `C` such that on every mesh of every family satisfying these two bounds,
-`‖∇u‖_{Lᵖ} ≤ C h⁻¹ ‖u‖_{Lᵖ}` for every Sobolev Lagrange function of degree at most `k`,
-where `h` is the mesh size. -/
+/-- *Global inverse estimate.* For a positive dimension, $`1 \le p \le \infty`, a polynomial degree
+bound {lean}`k`, and real shape-regularity and quasi-uniformity parameters {lean}`σ` and {lean}`τ`,
+there is a nonnegative constant $`C` such that on every mesh of every family satisfying these two
+bounds, $`\|\nabla u\|_{L^p} \le C h^{-1} \|u\|_{L^p}` for every Sobolev Lagrange function of degree
+at most {lean}`k`, where $`h` is the mesh size. -/
 theorem exists_global_inverse_estimate (σ τ : ℝ) (k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ T : ℕ → SimplicialMesh d, IsShapeRegular T σ → IsQuasiUniform T τ →
       ∀ n, ∀ u ∈ (T n).lagrangeSubmoduleW1p k (T n).domainOpens p,

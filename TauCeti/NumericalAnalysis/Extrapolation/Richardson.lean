@@ -8,36 +8,40 @@ module
 public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Algebra.BigOperators.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Richardson extrapolation
 
-For values `A j = A(h_j)` of a quantity computed on the geometric steps `h_j = q^j h₀` and
-exponents `p 0, p 1, …`, the *Richardson tableau* is `T_{j,0} = A j` and
-`T_{j,k+1} = T_{j,k} + (T_{j,k} - T_{j-1,k}) / (q^{-p k} - 1)`. Column `k + 1` eliminates the
-term `h^{p k}` from column `k`: if `A j` has the asymptotic expansion
-`a₀ + Σ_{i<k} c_i h_j^{p i} + O(h_j^{p k})` for every `k ≤ K`, then
-`T_{j+k,k} - a₀ = O(h_j^{p k})` for every `k ≤ K`. This implies convergence to `a₀` when
-`0 < q < 1` and `p k > 0`.
+For values $`A j = A(h_j)` of a quantity computed on the geometric steps $`h_j = q^j h_0` and
+exponents $`p 0, p 1, \ldots`, the _Richardson tableau_ is $`T_{j,0} = A j` and
+$`T_{j,k+1} = T_{j,k} + (T_{j,k} - T_{j-1,k}) / (q^{-p k} - 1)`. Column $`k + 1` eliminates the
+term $`h^{p k}` from column $`k`: if $`A(j)` has the asymptotic expansion
+$`a_0 + \Sigma_{i<k} c_i h_j^{p i} + O(h_j^{p k})` for every $`k \le K`, then
+$`T_{j+k,k} - a_0 = O(h_j^{p k})` for every $`k \le K`. This implies convergence to $`a_0` when
+$`0 < q < 1` and $`p(k) > 0`.
 
-The proof follows the surviving terms: in column `k` the coefficient of `h^{p i}` is multiplied by
-`∏_{l<k} (q^{-p l} - q^{-p i}) / (q^{-p l} - 1)`, which vanishes for `i < k`. No ordering of the
-exponents and no bound `q < 1` is needed for the error bound, only `q > 0` and `p k ≠ 0` for the
-columns that are formed.
+The proof follows the surviving terms: in column $`k` the coefficient of $`h^{p i}` is multiplied by
+$`\prod_{l<k} (q^{-p l} - q^{-p i}) / (q^{-p l} - 1)`, which vanishes for $`i < k`. No ordering of
+the exponents and no bound $`q < 1` is needed for the error bound, only $`q > 0` and $`p k \ne 0`
+for the columns that are formed.
 
 ## Main definitions
 
-* `TauCeti.richardsonTableau A q p j k`: the Richardson tableau `T_{j,k}`.
+* {forward_lean}`TauCeti.richardsonTableau A q p j k`: the Richardson tableau $`T_{j,k}`.
 
 ## Main statements
 
-* `TauCeti.richardsonTableau_sub_sum_isBigO`: column `k` of the tableau has the expansion of `A`
-  with the terms `h^{p i}`, `i < k`, removed and the others rescaled.
-* `TauCeti.richardsonTableau_sub_isBigO`: column `k ≤ K` has error `O(h_j^{p k})` relative to `a₀`.
+* {forward}`TauCeti.richardsonTableau_sub_sum_isBigO`: column $`k` of the tableau has the expansion
+  of $`A` with the terms $`h^{p i}`, $`i < k`, removed and the others rescaled.
+* {forward}`TauCeti.richardsonTableau_sub_isBigO`: column $`k \le K` has error $`O(h_j^{p k})`
+  relative to $`a_0`.
 
 ## References
 
-* W. Gautschi, *Numerical Analysis*, 2nd ed., Birkhäuser, 2012: §3.2.7, (3.84) and (3.87),
+* W. Gautschi, _Numerical Analysis_, 2nd ed., Birkhäuser, 2012: §3.2.7, (3.84) and (3.87),
   and Theorem 3.2.2, p. 191.
 -/
 
@@ -47,9 +51,9 @@ open Filter Asymptotics Finset
 
 namespace TauCeti
 
-/-- The **Richardson tableau** of a sequence `A j = A(h_j)` on the geometric steps
-`h_j = q^j h₀`, eliminating the exponents `p 0, p 1, …` in turn: `T_{j,0} = A j` and
-`T_{j,k+1} = T_{j,k} + (T_{j,k} - T_{j-1,k}) / (q^{-p k} - 1)`. It is used for `j ≥ k`. -/
+/-- The *Richardson tableau* of a sequence $`A j = A(h_j)` on the geometric steps
+$`h_j = q^j h_0`, eliminating the exponents $`p 0, p 1, \ldots` in turn: $`T_{j,0} = A j` and
+$`T_{j,k+1} = T_{j,k} + (T_{j,k} - T_{j-1,k}) / (q^{-p k} - 1)`. It is used for $`j \ge k`. -/
 noncomputable def richardsonTableau (A : ℕ → ℝ) (q : ℝ) (p : ℕ → ℝ) : ℕ → ℕ → ℝ
   | j, 0 => A j
   | j, k + 1 => richardsonTableau A q p j k +
@@ -57,7 +61,7 @@ noncomputable def richardsonTableau (A : ℕ → ℝ) (q : ℝ) (p : ℕ → ℝ
 
 variable (A : ℕ → ℝ) (q : ℝ) (p : ℕ → ℝ)
 
-/-- Column `0` of the Richardson tableau is the sequence itself. -/
+/-- Column $`0` of the Richardson tableau is the sequence itself. -/
 @[simp]
 theorem richardsonTableau_zero (j : ℕ) : richardsonTableau A q p j 0 = A j := by
   rw [richardsonTableau]
@@ -68,7 +72,7 @@ theorem richardsonTableau_succ (j k : ℕ) :
       (richardsonTableau A q p j k - richardsonTableau A q p (j - 1) k) / (q ^ (-p k) - 1) := by
   rw [richardsonTableau]
 
-/-- For `q = 1` every denominator `1 ^ (-p k) - 1` is `0`, so every column of the tableau is the
+/-- For $`q = 1` every denominator $`1^{-p k} - 1` is $`0`, so every column of the tableau is the
 sequence itself. -/
 @[simp]
 theorem richardsonTableau_one (j k : ℕ) : richardsonTableau A 1 p j k = A j := by
@@ -78,10 +82,11 @@ theorem richardsonTableau_one (j k : ℕ) : richardsonTableau A 1 p j k = A j :=
 
 variable {A q p}
 
-/-- **The surviving terms of the Richardson tableau.** Let `q > 0` and `q^{-p l} ≠ 1` for `l < k`,
-and let `A j - (a₀ + Σ_{i<m} c_i (q^j)^{p i}) = O((q^j)^{p m})`. Then for
-`k ≤ m`, `T_{j+k,k} - a₀` equals `Σ_{k≤i<m} c_i ρ_{k,i} (q^{j+k})^{p i} + O((q^j)^{p m})`
-with `ρ_{k,i} = ∏_{l<k} (q^{-p l} - q^{-p i}) / (q^{-p l} - 1)`. -/
+/-- *The surviving terms of the Richardson tableau.* Let $`q > 0` and $`q^{-p l} \ne 1` for
+$`l < k`, and let $`A j - (a_0 + \Sigma_{i<m} c_i (q^j)^{p i}) = O((q^j)^{p m})`. Then for
+$`k \le m`, $`T_{j+k,k} - a_0` equals
+$`\Sigma_{k\le i<m} c_i \rho_{k,i} (q^{j+k})^{p i} + O((q^j)^{p m})` with
+$`\rho_{k,i} = \prod_{l<k} (q^{-p l} - q^{-p i}) / (q^{-p l} - 1)`. -/
 theorem richardsonTableau_sub_sum_isBigO (hq0 : 0 < q) {a₀ : ℝ} {c : ℕ → ℝ} {k m : ℕ}
     (hp : ∀ l < k, q ^ (-p l) ≠ 1)
     (hA : (fun j ↦ A j - (a₀ + ∑ i ∈ range m, c i * (q ^ j) ^ p i)) =O[atTop]
@@ -133,11 +138,11 @@ theorem richardsonTableau_sub_sum_isBigO (hq0 : 0 < q) {a₀ : ℝ} {c : ℕ →
     simp only [prod_range_succ, ← hsum, E]
     ring
 
-/-- **Repeated Richardson extrapolation** (Gautschi, *Numerical Analysis*, Theorem 3.2.2): if
-`A j` has the asymptotic expansion `a₀ + Σ_i c_i h_j^{p i}` through the exponent `p K`, with
-`h_j = q^j`, `q > 0` and `p k ≠ 0` for `k < K`, then column `k ≤ K` has error
-`T_{j+k,k} - a₀ = O(h_j^{p k})`. Thus it converges to `a₀` with that order when `0 < q < 1`
-and `p k > 0`. -/
+/-- *Repeated Richardson extrapolation* (Gautschi, _Numerical Analysis_, Theorem 3.2.2): if $`A(j)`
+has the asymptotic expansion $`a_0 + \Sigma_i c_i h_j^{p i}` through the exponent {lean}`p K`, with
+$`h_j = q^j`, $`q > 0` and {lean}`p k ≠ 0` for $`k < K`, then column $`k \le K` has error
+$`T_{j+k,k} - a_0 = O(h_j^{p k})`. Thus it converges to {lean}`a₀` with that order when $`0 < q < 1`
+and {lean}`p k > 0`. -/
 theorem richardsonTableau_sub_isBigO (hq0 : 0 < q) {a₀ : ℝ} {c : ℕ → ℝ} {K : ℕ}
     (hp : ∀ k < K, p k ≠ 0)
     (hA : ∀ k ≤ K, (fun j ↦ A j - (a₀ + ∑ i ∈ range k, c i * (q ^ j) ^ p i)) =O[atTop]

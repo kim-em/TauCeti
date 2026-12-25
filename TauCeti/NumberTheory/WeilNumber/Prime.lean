@@ -14,53 +14,59 @@ import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 import TauCeti.RingTheory.DedekindDomain.SInteger.Localization
 import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `l`-Weil numbers
+# $`l`-Weil numbers
 
-Fix a natural number `l > 1`, in practice a prime, and an integer `w`. An element `α` of a field
-of characteristic zero is an *`l`-Weil number of weight `w`* if it is a Weil `l`-number of weight
-`w` (every complex conjugate of `α` has absolute value `l ^ (w / 2)`) and it is a unit at every
-finite place not above `l`. The unit condition is stated without a choice of number field: some
-`l ^ n * α` and `l ^ n * α⁻¹` are algebraic integers, that is, `α` is a unit of the integral
-closure of `ℤ[1/l]`. For `α` in a number field `K` this is the condition that `α` is an `S`-unit
-for the set `S` of height-one primes of `𝓞 K` containing `l`, that is, `α` has valuation one at
-every prime not containing `l` (`TauCeti.isPrimeWeilNumber_iff_mem_unit`). Since field
-homomorphisms preserve and reflect the whole predicate (`TauCeti.isPrimeWeilNumber_map_iff`), it
-does not depend on the number field containing `α`. Negative weights are allowed, and `α` need not
-be integral at `l`.
+Fix a natural number $`l > 1`, in practice a prime, and an integer $`w`. An element $`\alpha` of a
+field of characteristic zero is an _$`l`-Weil number of weight $`w`_ if it is a Weil $`l`-number of
+weight $`w` (every complex conjugate of $`\alpha` has absolute value $`l^{w / 2}`) and it is a unit
+at every finite place not above $`l`. The unit condition is stated without a choice of number field:
+some $`l^n \cdot \alpha` and $`l^n \cdot \alpha^{-1}` are algebraic integers, that is, $`\alpha` is
+a unit of the integral closure of $`\mathbb{Z}[1/l]`. For $`\alpha` in a number field $`K` this is
+the condition that $`\alpha` is an $`S`-unit for the set $`S` of height-one primes of
+$`\mathcal{O} K` containing $`l`, that is, $`\alpha` has valuation one at every prime not containing
+$`l` ({forward}`TauCeti.isPrimeWeilNumber_iff_mem_unit`). Since field homomorphisms preserve and
+reflect the whole predicate ({forward}`TauCeti.isPrimeWeilNumber_map_iff`), it does not depend on
+the number field containing $`\alpha`. Negative weights are allowed, and $`\alpha` need not be
+integral at $`l`.
 
-These numbers are the eigenvalues allowed for an `l`-Weil point of a linear algebraic group over
-`ℚ`, a rational point all of whose eigenvalues in a faithful representation are `l`-Weil numbers.
-The eigenvalues of a geometric Frobenius on `H¹` of an abelian variety over a finite field of
-characteristic `p` are `p`-Weil numbers.
+These numbers are the eigenvalues allowed for an $`l`-Weil point of a linear algebraic group over
+$`\mathbb{Q}`, a rational point all of whose eigenvalues in a faithful representation are $`l`-Weil
+numbers. The eigenvalues of a geometric Frobenius on $`H^1` of an abelian variety over a finite
+field of characteristic $`p` are $`p`-Weil numbers.
 
 ## Main definitions
 
-* `TauCeti.IsPrimeWeilNumber l w α`: `α` is an `l`-Weil number of weight `w`.
-* `TauCeti.primeWeilNumbers l K`: the subgroup of `Kˣ` of `l`-Weil numbers of all weights.
+* {forward}`TauCeti.IsPrimeWeilNumber` l w α: $`\alpha` is an $`l`-Weil number of weight $`w`.
+* {forward}`TauCeti.primeWeilNumbers` l K: the subgroup of $`K^x` of $`l`-Weil numbers of all
+  weights.
 
 ## Main results
 
-* `TauCeti.IsPrimeWeilNumber.unique`: the weight is unique.
-* `TauCeti.isPrimeWeilNumber_map_iff`: field homomorphisms preserve and reflect `l`-Weil
+* {forward}`TauCeti.IsPrimeWeilNumber.unique`: the weight is unique.
+* {forward}`TauCeti.isPrimeWeilNumber_map_iff`: field homomorphisms preserve and reflect $`l`-Weil
   numbers.
-* `TauCeti.IsPrimeWeilNumber.of_aeval_minpoly_eq_zero`: Galois conjugates of an `l`-Weil number
-  are `l`-Weil numbers of the same weight.
-* `TauCeti.IsPrimeWeilNumber.mul`, `TauCeti.IsPrimeWeilNumber.inv`,
-  `TauCeti.IsPrimeWeilNumber.zpow`: weights add under products and are negated by inverses.
-* `TauCeti.isPrimeWeilNumber_of_pow_eq_one`: roots of unity are `l`-Weil numbers of weight `0`.
-* `TauCeti.IsWeilNumber.isPrimeWeilNumber`: an algebraic integer that is a Weil `l`-number is an
-  `l`-Weil number of the same weight.
-* `TauCeti.isPrimeWeilNumber_iff_mem_unit`: in a number field, the unit condition is
-  membership in the `S`-units for the primes `S` containing `l`.
-* `TauCeti.isPrimeWeilNumber_natCast`, `TauCeti.not_isPrimeWeilNumber_natCast`: `l` is an
-  `l`-Weil number of weight `2`, while a prime `q` not dividing `l` is an `l`-Weil number of no
-  weight, although it is a Weil `q`-number of weight `2`.
+* {forward}`TauCeti.IsPrimeWeilNumber.of_aeval_minpoly_eq_zero`: Galois conjugates of an $`l`-Weil
+  number are $`l`-Weil numbers of the same weight.
+* {forward}`TauCeti.IsPrimeWeilNumber.mul`, {forward}`TauCeti.IsPrimeWeilNumber.inv`,
+  {forward}`TauCeti.IsPrimeWeilNumber.zpow`: weights add under products and are negated by inverses.
+* {forward}`TauCeti.isPrimeWeilNumber_of_pow_eq_one`: roots of unity are $`l`-Weil numbers of weight
+  $`0`.
+* {forward}`TauCeti.IsWeilNumber.isPrimeWeilNumber`: an algebraic integer that is a Weil $`l`-number
+  is an $`l`-Weil number of the same weight.
+* {forward}`TauCeti.isPrimeWeilNumber_iff_mem_unit`: in a number field, the unit condition is
+  membership in the $`S`-units for the primes $`S` containing $`l`.
+* {forward}`TauCeti.isPrimeWeilNumber_natCast`, {forward}`TauCeti.not_isPrimeWeilNumber_natCast`:
+  $`l` is an $`l`-Weil number of weight $`2`, while a prime $`q` not dividing $`l` is an $`l`-Weil
+  number of no weight, although it is a Weil $`q`-number of weight $`2`.
 
 ## References
 
-* M. Kisin, K. Madapusi Pera and S. W. Shin, *Honda–Tate theory for Shimura varieties*, Duke
+* M. Kisin, K. Madapusi Pera and S. W. Shin, _Honda–Tate theory for Shimura varieties_, Duke
   Math. J. 171 (2022), §2.2.1.
 -/
 
@@ -75,44 +81,45 @@ namespace TauCeti
 variable {K L : Type*} [Field K] [Algebra ℚ K] [Field L] [Algebra ℚ L]
   {l : ℕ} {w w' : ℤ} {α β : K}
 
-/-- An element `α` of a field of characteristic zero is an *`l`-Weil number of weight `w`* if it is
-a Weil `l`-number of weight `w` and a unit at every finite place not above `l`: some `l ^ n * α`
-and `l ^ n * α⁻¹` are algebraic integers. -/
+/-- An element {lean}`α` of a field of characteristic zero is an _{lean}`l`-Weil number of weight
+{lean}`w`_ if it is a Weil {lean}`l`-number of weight {lean}`w` and a unit at every finite place not
+above {lean}`l`: some $`l^n \cdot \alpha` and $`l^n \cdot \alpha^{-1}` are algebraic integers. -/
 structure IsPrimeWeilNumber (l : ℕ) (w : ℤ) (α : K) : Prop where
-  /-- An `l`-Weil number of weight `w` is a Weil `l`-number of weight `w`. -/
+  /-- An {lean}`l`-Weil number of weight {lean}`w` is a Weil {lean}`l`-number of weight {lean}`w`.
+-/
   isWeilNumber : IsWeilNumber l w α
-  /-- An `l`-Weil number is a unit away from `l`: some `l ^ n * α` and `l ^ n * α⁻¹` are
-  algebraic integers. -/
+  /-- An {lean}`l`-Weil number is a unit away from {lean}`l`: some $`l^n \cdot \alpha` and
+  $`l^n \cdot \alpha^{-1}` are algebraic integers. -/
   exists_isIntegral : ∃ n : ℕ, IsIntegral ℤ ((l : K) ^ n * α) ∧ IsIntegral ℤ ((l : K) ^ n * α⁻¹)
 
-/-- Unbundled form of the definition of an `l`-Weil number. -/
+/-- Unbundled form of the definition of an {lean}`l`-Weil number. -/
 theorem isPrimeWeilNumber_iff : IsPrimeWeilNumber l w α ↔ IsWeilNumber l w α ∧
     ∃ n : ℕ, IsIntegral ℤ ((l : K) ^ n * α) ∧ IsIntegral ℤ ((l : K) ^ n * α⁻¹) :=
   ⟨fun h ↦ ⟨h.isWeilNumber, h.exists_isIntegral⟩, fun ⟨h₁, h₂⟩ ↦ ⟨h₁, h₂⟩⟩
 
 namespace IsPrimeWeilNumber
 
-/-- The base of an `l`-Weil number is greater than `1`. -/
+/-- The base of an {lean}`l`-Weil number is greater than $`1`. -/
 theorem one_lt (h : IsPrimeWeilNumber l w α) : 1 < l := by
   exact_mod_cast h.isWeilNumber.one_lt
 
-/-- An `l`-Weil number is nonzero. -/
+/-- An {lean}`l`-Weil number is nonzero. -/
 theorem ne_zero (h : IsPrimeWeilNumber l w α) : α ≠ 0 :=
   h.isWeilNumber.ne_zero
 
-/-- The weight of an `l`-Weil number is unique. -/
+/-- The weight of an {lean}`l`-Weil number is unique. -/
 theorem unique (h : IsPrimeWeilNumber l w α) (h' : IsPrimeWeilNumber l w' α) : w = w' :=
   h.isWeilNumber.unique h'.isWeilNumber
 
 end IsPrimeWeilNumber
 
-/-- Zero is an `l`-Weil number of no weight. -/
+/-- Zero is an {lean}`l`-Weil number of no weight. -/
 @[simp]
 theorem not_isPrimeWeilNumber_zero : ¬IsPrimeWeilNumber l w (0 : K) :=
   fun h ↦ h.ne_zero rfl
 
-/-- Field homomorphisms preserve and reflect `l`-Weil numbers. In particular the predicate does
-not depend on the field containing `α`. -/
+/-- Field homomorphisms preserve and reflect {lean}`l`-Weil numbers. In particular the predicate
+does not depend on the field containing {lean}`α`. -/
 @[simp]
 theorem isPrimeWeilNumber_map_iff {F : Type*} [FunLike F K L] [RingHomClass F K L] (f : F) :
     IsPrimeWeilNumber l w (f α) ↔ IsPrimeWeilNumber l w α := by
@@ -123,9 +130,9 @@ theorem isPrimeWeilNumber_map_iff {F : Type*} [FunLike F K L] [RingHomClass F K 
 
 namespace IsPrimeWeilNumber
 
-/-- **Galois conjugates of an `l`-Weil number.** A root `β`, in any field of characteristic zero,
-of the minimal polynomial of an `l`-Weil number `α` of weight `w` is an `l`-Weil number of weight
-`w`. -/
+/-- *Galois conjugates of an {lean}`l`-Weil number.* A root {lean}`β`, in any field of
+characteristic zero, of the minimal polynomial of an {lean}`l`-Weil number {lean}`α` of weight
+{lean}`w` is an {lean}`l`-Weil number of weight {lean}`w`. -/
 theorem of_aeval_minpoly_eq_zero (h : IsPrimeWeilNumber l w α) {β : L}
     (hβ : aeval β (minpoly ℚ α) = 0) : IsPrimeWeilNumber l w β := by
   have hα := h.isWeilNumber.isIntegral
@@ -139,8 +146,8 @@ theorem of_aeval_minpoly_eq_zero (h : IsPrimeWeilNumber l w α) {β : L}
   rw [← hψ]
   exact (isPrimeWeilNumber_map_iff ψ).2 hgen
 
-/-- The product of `l`-Weil numbers of weights `w` and `w'` is an `l`-Weil number of weight
-`w + w'`. -/
+/-- The product of {lean}`l`-Weil numbers of weights {lean}`w` and {lean}`w'` is an {lean}`l`-Weil
+number of weight $`w + w'`. -/
 theorem mul (hα : IsPrimeWeilNumber l w α) (hβ : IsPrimeWeilNumber l w' β) :
     IsPrimeWeilNumber l (w + w') (α * β) := by
   obtain ⟨n, hn, hn'⟩ := hα.exists_isIntegral
@@ -152,16 +159,18 @@ theorem mul (hα : IsPrimeWeilNumber l w α) (hβ : IsPrimeWeilNumber l w' β) :
     rw [mul_inv]
     ring
 
-/-- The inverse of an `l`-Weil number of weight `w` is an `l`-Weil number of weight `-w`. -/
+/-- The inverse of an {lean}`l`-Weil number of weight {lean}`w` is an {lean}`l`-Weil number of
+weight $`-w`. -/
 theorem inv (h : IsPrimeWeilNumber l w α) : IsPrimeWeilNumber l (-w) α⁻¹ := by
   obtain ⟨n, hn, hn'⟩ := h.exists_isIntegral
   exact ⟨h.isWeilNumber.inv, n, hn', by simpa using hn⟩
 
 end IsPrimeWeilNumber
 
-/-- **An algebraic integer that is a Weil `l`-number is an `l`-Weil number.** For an embedding `σ`
-into `ℂ`, the number `l ^ w / σ α` is the complex conjugate of `σ α`, so it is an algebraic
-integer. Hence `α` is a unit at every finite place not above `l`. -/
+/-- *An algebraic integer that is a Weil {lean}`l`-number is an {lean}`l`-Weil number.* For an
+embedding $`\sigma` into $`\mathbb{C}`, the number $`l^w / \sigma \alpha` is the complex conjugate
+of $`\sigma \alpha`, so it is an algebraic integer. Hence {lean}`α` is a unit at every finite place
+not above {lean}`l`. -/
 theorem IsWeilNumber.isPrimeWeilNumber (h : IsWeilNumber l w α) (hα : IsIntegral ℤ α) :
     IsPrimeWeilNumber l w α := by
   have hαℚ := h.isIntegral
@@ -196,13 +205,13 @@ theorem IsWeilNumber.isPrimeWeilNumber (h : IsWeilNumber l w α) (hα : IsIntegr
   rw [hpow]
   exact ((isIntegral_natCast l).pow _).mul hinv
 
-/-- The inverse `α⁻¹` is an `l`-Weil number of weight `w` if and only if `α` is an `l`-Weil
-number of weight `-w`. -/
+/-- The inverse $`\alpha^{-1}` is an {lean}`l`-Weil number of weight {lean}`w` if and only if
+{lean}`α` is an {lean}`l`-Weil number of weight $`-w`. -/
 @[simp]
 theorem isPrimeWeilNumber_inv_iff : IsPrimeWeilNumber l w α⁻¹ ↔ IsPrimeWeilNumber l (-w) α :=
   ⟨fun h ↦ by simpa only [inv_inv] using h.inv, fun h ↦ by simpa only [neg_neg] using h.inv⟩
 
-/-- A root of unity is an `l`-Weil number of weight `0` for every `l > 1`. -/
+/-- A root of unity is an {lean}`l`-Weil number of weight $`0` for every $`l > 1`. -/
 theorem isPrimeWeilNumber_of_pow_eq_one {k : ℕ} (hl : 1 < l) (hk : k ≠ 0) (hα : α ^ k = 1) :
     IsPrimeWeilNumber l 0 α := by
   have hint {x : K} (hx : x ^ k = 1) : IsIntegral ℤ x :=
@@ -211,21 +220,21 @@ theorem isPrimeWeilNumber_of_pow_eq_one {k : ℕ} (hl : 1 < l) (hk : k ≠ 0) (h
   · simpa using hint hα
   · simpa using hint (by rw [inv_pow, hα, inv_one])
 
-/-- The element `1` is an `l`-Weil number of weight `0` for every `l > 1`. -/
+/-- The element $`1` is an {lean}`l`-Weil number of weight $`0` for every $`l > 1`. -/
 theorem isPrimeWeilNumber_one (hl : 1 < l) : IsPrimeWeilNumber l 0 (1 : K) :=
   isPrimeWeilNumber_of_pow_eq_one hl one_ne_zero (one_pow 1)
 
 namespace IsPrimeWeilNumber
 
-/-- A natural power `α ^ k` of an `l`-Weil number `α` of weight `w` is an `l`-Weil number of
-weight `k * w`. -/
+/-- A natural power $`\alpha^k` of an {lean}`l`-Weil number {lean}`α` of weight {lean}`w` is an
+{lean}`l`-Weil number of weight $`k \cdot w`. -/
 theorem pow (h : IsPrimeWeilNumber l w α) (k : ℕ) : IsPrimeWeilNumber l (k * w) (α ^ k) := by
   induction k with
   | zero => simpa using isPrimeWeilNumber_one h.one_lt
   | succ k ih => simpa [pow_succ, add_mul] using ih.mul h
 
-/-- An integer power `α ^ k` of an `l`-Weil number `α` of weight `w` is an `l`-Weil number of
-weight `k * w`. -/
+/-- An integer power $`\alpha^k` of an {lean}`l`-Weil number {lean}`α` of weight {lean}`w` is an
+{lean}`l`-Weil number of weight $`k \cdot w`. -/
 theorem zpow (h : IsPrimeWeilNumber l w α) (k : ℤ) : IsPrimeWeilNumber l (k * w) (α ^ k) := by
   cases k with
   | ofNat k => simpa using h.pow k
@@ -236,8 +245,8 @@ theorem zpow (h : IsPrimeWeilNumber l w α) (k : ℤ) : IsPrimeWeilNumber l (k *
 
 end IsPrimeWeilNumber
 
-/-- The `l`-Weil numbers of all weights in `K` form a subgroup of `Kˣ`; weights add under
-products (`TauCeti.IsPrimeWeilNumber.mul`). -/
+/-- The {lean}`l`-Weil numbers of all weights in {lean}`K` form a subgroup of $`K^x`; weights add
+under products ({name}`TauCeti.IsPrimeWeilNumber.mul`). -/
 def primeWeilNumbers (l : ℕ) (K : Type*) [Field K] [Algebra ℚ K] [Fact (1 < l)] :
     Subgroup Kˣ where
   carrier := {u | ∃ w, IsPrimeWeilNumber l w (u : K)}
@@ -245,8 +254,8 @@ def primeWeilNumbers (l : ℕ) (K : Type*) [Field K] [Algebra ℚ K] [Fact (1 < 
   one_mem' := ⟨0, by simpa using isPrimeWeilNumber_one (K := K) Fact.out⟩
   inv_mem' := fun ⟨w, h⟩ ↦ ⟨-w, by simpa using h.inv⟩
 
-/-- A unit of `K` lies in `primeWeilNumbers l K` exactly when it is an `l`-Weil number of some
-weight. -/
+/-- A unit of {lean}`K` lies in {lean}`primeWeilNumbers l K` exactly when it is an {lean}`l`-Weil
+number of some weight. -/
 @[simp]
 theorem mem_primeWeilNumbers [Fact (1 < l)] {u : Kˣ} :
     u ∈ primeWeilNumbers l K ↔ ∃ w, IsPrimeWeilNumber l w (u : K) :=
@@ -258,10 +267,12 @@ section NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **The unit condition in a number field.** A unit `u` of a number field `K` is an `l`-Weil
-number of weight `w` exactly when it is a Weil `l`-number of weight `w` and an `S`-unit for the
-set `S` of height-one primes of `𝓞 K` containing `l`, that is, `u` has valuation one at every
-finite place of `K` not above `l` (`Set.mem_unit_iff`). -/
+/-- *The unit condition in a number field.* A unit {lean}`u` of a number field {lean}`K` is an
+{lean}`l`-Weil number of weight {lean}`w` exactly when it is a Weil {lean}`l`-number of weight
+{lean}`w` and an $`S`-unit for the set $`S` of height-one primes of {lean}`𝓞 K` containing
+{lean}`l`, that is, {lean}`u` has valuation one at every finite place of {lean}`K` not above
+{lean}`l` ({name (scope := "TauCeti.RingTheory.DedekindDomain.SInteger.Unit")}`Set.mem_unit_iff`).
+-/
 theorem isPrimeWeilNumber_iff_mem_unit {u : Kˣ} :
     IsPrimeWeilNumber l w (u : K) ↔ IsWeilNumber l w (u : K) ∧
       u ∈ {v : HeightOneSpectrum (𝓞 K) | (l : 𝓞 K) ∈ v.asIdeal}.unit K := by
@@ -292,7 +303,7 @@ end NumberField
 
 /-! ### Examples -/
 
-/-- For `l > 1`, the natural number `l` is an `l`-Weil number of weight `2`. -/
+/-- For $`l > 1`, the natural number {lean}`l` is an {lean}`l`-Weil number of weight $`2`. -/
 theorem isPrimeWeilNumber_natCast (hl : 1 < l) : IsPrimeWeilNumber l 2 (l : K) := by
   have := algebraRat.charZero K
   have hl0 : (l : K) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
@@ -301,8 +312,9 @@ theorem isPrimeWeilNumber_natCast (hl : 1 < l) : IsPrimeWeilNumber l 2 (l : K) :
   · exact (isIntegral_natCast l).pow 1 |>.mul (isIntegral_natCast l)
   · simpa [hl0] using isIntegral_one (R := ℤ) (B := K)
 
-/-- A prime `q` not dividing `l` is an `l`-Weil number of no weight: it is not a unit at `q`.
-It is a Weil `q`-number of weight `2` (`TauCeti.isWeilNumber_ratCast`). -/
+/-- A prime {lean}`q` not dividing {lean}`l` is an {lean}`l`-Weil number of no weight: it is not a
+unit at {lean}`q`. It is a Weil {lean}`q`-number of weight $`2`
+({name}`TauCeti.isWeilNumber_ratCast`). -/
 theorem not_isPrimeWeilNumber_natCast {q : ℕ} (hq : q.Prime) (hql : ¬q ∣ l) :
     ¬IsPrimeWeilNumber l w (q : K) := by
   rintro ⟨-, n, -, hn⟩

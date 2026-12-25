@@ -7,48 +7,55 @@ module
 
 public import TauCeti.NumberTheory.Padics.Exp.Elimination
 public import TauCeti.NumberTheory.Transcendental.Baker.Padic.Delta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eliminating a logarithm from Yu's auxiliary function
 
-In Yu's `p`-adic method the auxiliary function of the main inductive argument is
+In Yu's $`p`-adic method the auxiliary function of the main inductive argument is
 
-`φ(z, τ) = ∑_λ p(λ) Λ(z, τ) ∏ j, (β j ^ N ζ ^ r j) ^ (λ j z)`,
+$`\varphi(z, \tau) = \sum_\lambda p(\lambda) \Lambda(z, \tau) \prod_j (\beta_j^N \zeta^{r_j})^{\lambda_j z}`,
 
-where `β j` are the algebraic numbers of the linear form (Yu's `α j`), `N = p ^ κ`, and `ζ` is a
-root of unity chosen so that each `β j ^ N ζ ^ r j` lies in the exponential disc, and
+where $`\beta j` are the algebraic numbers of the linear form (Yu's $`\alpha j`), $`N = p^{\kappa}`,
+and $`\zeta` is a root of unity chosen so that each $`\beta j^N \zeta^r j` lies in the exponential
+disc, and
 
-`Λ(z, τ) = Δ(q⁻ᴶ z + λ₋₁; L₋₁ + 1, λ₀ + 1, τ₀) ∏ j, Δ(b_n λ j - b j λ_n; τ j)`
+$`\Lambda(z, \tau) = \Delta(q^{-J} z + \lambda_{-1}; L_{-1} + 1, \lambda_0 + 1, \tau_0) \prod_j \Delta(b_n \lambda_j - b_j \lambda_n; \tau_j)`
 
-is a product of Baker's binomial polynomials and their divided derivatives. Yu's Lemma 2.2
-compares `φ` with the function `f` in which the logarithm of the distinguished number `β_n` is
-eliminated through `γ j = λ j - (b j / b_n) λ_n`: if `Θ = ∏ j, β j ^ b j - 1`, then
+is a product of Baker's binomial polynomials and their divided derivatives. Yu's Lemma 2.2 compares
+$`\varphi` with the function $`f` in which the logarithm of the distinguished number $`\beta_n` is
+eliminated through $`\gamma_j = \lambda_j - (b_j / b_n) \lambda_n`: if
+$`\Theta = \prod_j \beta_j^{b_j} - 1`, then
 
-`v_p(φ(y, τ) - f(y, τ)) ≥ v_p(Θ) - T log (L₋₁ + 1) / log p - v_p(b_n)`
+$`v_p(\varphi(y, \tau) - f(y, \tau)) \ge v_p(\Theta) - T \log (L_{-1} + 1) / \log p - v_p(b_n)`
 
-for every `p`-adic integer `y`. This file proves this estimate in norm form,
-`‖φ(y, τ) - f(y, τ)‖ ≤ (L₋₁ + 1) ^ τ₀ ‖Θ‖ / ‖b_n‖`
-(`Finset.norm_sum_mul_aeval_hasseDeriv_mul_exp_sub_sum_mul_exp_eliminate_log_le`).
+for every $`p`-adic integer $`y`. This file proves this estimate in norm form,
+$`\|\varphi(y, \tau) - f(y, \tau)\| \le (L_{-1} + 1)^{\tau}_0 \|\Theta\| / \|b_n\|`
+({forward}`Finset.norm_sum_mul_aeval_hasseDeriv_mul_exp_sub_sum_mul_exp_eliminate_log_le`).
 It combines three inputs:
 
-* the exponential comparison `Finset.norm_sum_mul_exp_sub_sum_mul_exp_eliminate_log_le`, which
-  bounds the change by `‖∏ j, (β j ^ N ζ ^ r j) ^ b j - 1‖ / ‖b_n‖`;
-* `Finset.norm_prod_pow_mul_pow_zpow_sub_one_le`: this product differs from `1` by at most
-  `‖Θ‖`, because the root of unity `ζ ^ (∑ j, r j b j)` in it is `1` when `Θ` is small;
-* the `p`-adic size bound `PadicInt.norm_aeval_hasseDeriv_multichoose_X_add_one_pow_le` for
-  `Λ(y, τ)`, whose first factor is evaluated at the `p`-adic integer `q⁻ᴶ y + λ₋₁`.
+* the exponential comparison {name}`Finset.norm_sum_mul_exp_sub_sum_mul_exp_eliminate_log_le`, which
+  bounds the change by $`\|\prod_j (\beta_j^N \zeta^{r_j})^{b_j} - 1\| / \|b_n\|`;
+* {name}`Finset.norm_prod_pow_mul_pow_zpow_sub_one_le`: this product differs from $`1` by at most
+  $`\|\Theta\|`, because the root of unity $`\zeta^{\sum_j r_j b_j}` in it is $`1` when $`\Theta` is
+  small;
+* the $`p`-adic size bound {name}`PadicInt.norm_aeval_hasseDeriv_multichoose_X_add_one_pow_le` for
+  $`\Lambda(y, \tau)`, whose first factor is evaluated at the $`p`-adic integer
+  $`q^{-J} y + \lambda_{-1}`.
 
-The polynomial factors are stated at arbitrary `p`-adic integer points, and the coefficients
-`p(λ)` may be any elements bounded by `C`; in Yu's application `C = 1`.
+The polynomial factors are stated at arbitrary $`p`-adic integer points, and the coefficients
+$`p(\lambda)` may be any elements bounded by $`C`; in Yu's application $`C = 1`.
 
 ## Main results
 
-* `Finset.norm_sum_mul_aeval_hasseDeriv_mul_exp_sub_sum_mul_exp_eliminate_log_le`:
+* {forward}`Finset.norm_sum_mul_aeval_hasseDeriv_mul_exp_sub_sum_mul_exp_eliminate_log_le`:
   Yu's Lemma 2.2.
 
 ## References
 
-* K. Yu, *Linear forms in p-adic logarithms. II*, Compositio Math. 74 (1990), 15–113,
+* K. Yu, _Linear forms in p-adic logarithms. II_, Compositio Math. 74 (1990), 15–113,
   (2.21)–(2.24), (2.50), (2.71)–(2.73) and Lemma 2.2.
 -/
 
@@ -63,21 +70,26 @@ namespace Yu
 variable {p : ℕ} [Fact p.Prime] {K : Type*} [NormedField K] [NormedAlgebra ℚ_[p] K]
   [CompleteSpace K] {ι : Type*} [Fintype ι]
 
-/-- **Yu's Lemma 2.2.** Let `ζ` be a root of unity such that each `α j = β j ^ N ζ ^ r j` lies
-in the exponential disc, let `‖b (some j)‖ ≤ ‖b none‖ ≠ 0` and `Θ = ∏ j, β j ^ b j - 1`, and
-let `‖y‖ ≤ 1`. Consider the sum over `λ ∈ s` of `p(λ) Λ(λ) ∏ j, α j ^ (λ j y)`, where
-`‖p(λ)‖ ≤ C` and
+/-- *Yu's Lemma 2.2.* Let {lean}`ζ` be a root of unity such that each
+$`\alpha j = \beta j^N \zeta^r j` lies in the exponential disc, let
+{lean}`∀ j : ι, ‖(b (some j) : K)‖ ≤ ‖(b none : K)‖` with {lean}`(b none : K) ≠ 0` and
+$`\Theta = \prod_j \beta_j^{b_j} - 1`, and let $`\|y\| \le 1`. Consider the sum over
+$`\lambda \in s` of $`p(\lambda) \Lambda(\lambda) \prod_j \alpha(j)^{\lambda(j) y}`, where
+$`\|p(\lambda)\| \le C` and
 
-`Λ(λ) = Δ(x λ; M, e λ, τ₀) ∏ j, Δ(z λ j; τ j)`
+$`\Lambda(\lambda) = \Delta(x(\lambda); M, e(\lambda), \tau_0) \prod_j \Delta(z(\lambda, j); \tau(j))`
 
-at `p`-adic integer points `x λ` and `z λ j`. Replacing the exponents `λ j` by
-`γ j = λ j - (b j / b none) λ none` for `j ≠ none` changes it by at most
-`C M ^ τ₀ ‖Θ‖ / ‖b none‖`.
+at {lean}`p`-adic integer points $`x(\lambda)` and $`z(\lambda, j)`. Replacing the exponents
+$`\lambda(j)` by
+$`\gamma(j) = \lambda(j) - (b(j) / b(\operatorname{none})) \lambda(\operatorname{none})` for
+{forward_lean}`j ≠ none` changes it by at most
+$`C M^{\tau_0} \|\Theta\| / \|b(\operatorname{none})\|`.
 
-In Yu's notation (with `C = 1`), `none` is the index `n`, `N = p ^ κ`, `M = L₋₁ + 1`,
-`e λ = λ₀ + 1`, `x λ = q⁻ᴶ y + λ₋₁` and `z λ j = b_n λ j - b j λ_n`. Then this is
-`v_p(φ_{J,t}(y, τ) - f_{J,t}(y, τ)) ≥ v_p(Θ) - T log (L₋₁ + 1) / log p - v_p(b_n)`, since
-`τ₀ ≤ T`. -/
+In Yu's notation (with $`C = 1`), {name}`none` is the index $`n`, $`N = p^{\kappa}`,
+$`M = L_{-1} + 1`, $`e(\lambda) = \lambda_0 + 1`, $`x(\lambda) = q^{-J} y + \lambda_{-1}` and
+$`z(\lambda, j) = b_n \lambda(j) - b(j) \lambda_n`. Then this is
+$`v_p(\varphi_{J,t}(y, \tau) - f_{J,t}(y, \tau)) \ge v_p(\Theta) - T \log (L_{-1} + 1) / \log p - v_p(b_n)`,
+since $`\tau_0 \le T`. -/
 theorem _root_.Finset.norm_sum_mul_aeval_hasseDeriv_mul_exp_sub_sum_mul_exp_eliminate_log_le
     {κ : Type*} (s : Finset κ)
     {β : Option ι → K} {ζ : K} (hζ : IsOfFinOrder ζ) {N : ℕ} {r : Option ι → ℕ}

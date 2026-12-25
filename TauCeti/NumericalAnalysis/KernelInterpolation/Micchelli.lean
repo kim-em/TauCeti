@@ -9,43 +9,49 @@ public import TauCeti.Analysis.CompletelyMonotone.Basic
 public import TauCeti.NumericalAnalysis.KernelInterpolation.ConditionallyPositiveDefinite
 import TauCeti.Analysis.Bochner.Gaussian.Measure
 import TauCeti.Analysis.CompletelyMonotone.Bernstein.OpenHalfLine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Micchelli's theorem: conditionally positive definite radial kernels
 
-Let `φ` be continuous on `[0, ∞)` and `m` times continuously differentiable on `(0, ∞)`, and let
-`(-1) ^ m φ⁽ᵐ⁾` be completely monotone on `(0, ∞)`. Then the kernel `φ (‖x - y‖²)` is conditionally
-positive semidefinite of order `m` on every `ℝᵈ`
-(`TauCeti.isCondPosSemidef_of_completelyMonotone`), and it is conditionally positive definite of
-order `m` unless `φ` agrees on `[0, ∞)` with a polynomial of degree at most `m`
-(`TauCeti.isCondPosDef_of_completelyMonotone`). This is the sufficiency half of Micchelli's theorem.
-The converse, that a function with this property for every `d` has `(-1) ^ m φ⁽ᵐ⁾` completely
-monotone, is not proved here.
+Let $`\varphi` be continuous on $`[0, \infty)` and $`m` times continuously differentiable on
+$`(0, \infty)`, and let $`(-1)^m \varphi^{(m)}` be completely monotone on $`(0, \infty)`. Then the
+kernel $`\varphi(\|x - y\|^2)` is conditionally positive semidefinite of order $`m` on every
+$`\mathbb{R}^d` ({forward}`TauCeti.isCondPosSemidef_of_completelyMonotone`), and it is conditionally
+positive definite of order $`m` unless $`\varphi` agrees on $`[0, \infty)` with a polynomial of
+degree at most $`m` ({forward}`TauCeti.isCondPosDef_of_completelyMonotone`). This is the sufficiency
+half of Micchelli's theorem. The converse, that a function with this property for every $`d` has
+$`(-1)^m \varphi^{(m)}` completely monotone, is not proved here.
 
 ## Proof
 
-By the theorem of Hausdorff, Bernstein and Widder, `(-1) ^ m φ⁽ᵐ⁾` is the Laplace transform of a
-measure `μ` on `[0, ∞)`, which may be infinite. For `ε > 0` the shift `t ↦ φ (t + ε)` is smooth up
-to `0`, and integrating `m` times from `0` gives, for `t ≥ 0`,
-`φ (t + ε) = q t + ∫ p, e ^ (-ε p) R p t ∂μ` with a polynomial `q` of degree `< m` and
-`p ^ m R p t = e ^ (-p t) + (a polynomial of degree < m in t)`. The side conditions on the
-coefficient vector `c` annihilate the polynomials of degree `< m` in `‖x - y‖²`, so for `p > 0` the
-quadratic form `G p` of `R p (‖x - y‖²)` at `c` is `p ^ (-m)` times that of the Gaussian kernel,
-which is positive for `c ≠ 0`; and `G 0 ≥ 0` by continuity. Hence the form of `φ (‖x - y‖² + ε)` is
-`∫ p, e ^ (-ε p) G p ∂μ ≥ 0`. It increases as `ε` decreases to `0`, and its limit is the form of
-`φ (‖x - y‖²)`. If this is `0`, then `μ` has no mass on `(0, ∞)`, and then `φ` is a polynomial of
-degree at most `m`.
+By the theorem of Hausdorff, Bernstein and Widder, $`(-1)^m \varphi^{(m)}` is the Laplace transform
+of a measure $`\mu` on $`[0, \infty)`, which may be infinite. For $`\varepsilon > 0` the shift
+$`t \mapsto \varphi (t + \varepsilon)` is smooth up to $`0`, and integrating $`m` times from $`0`
+gives, for $`t \ge 0`,
+$`\varphi(t + \varepsilon) = q(t) + \int e^{-\varepsilon p} R(p, t) \, d\mu(p)` with a polynomial
+$`q` of degree $`< m` and
+$`p^m R(p, t) = e^{-p t} + (\text{a polynomial of degree } < m \text{ in } t)`. The side conditions
+on the coefficient vector $`c` annihilate the polynomials of degree $`< m` in $`\|x - y\|^2`, so for
+$`p > 0` the quadratic form $`G(p)` of $`R(p, \|x - y\|^2)` at $`c` is $`p^{-m}` times that of the
+Gaussian kernel, which is positive for $`c \ne 0`; and $`G 0 \ge 0` by continuity. Hence the form of
+$`\varphi(\|x - y\|^2 + \varepsilon)` is $`\int e^{-\varepsilon p} G(p) \, d\mu(p) \ge 0`. It
+increases as $`\varepsilon` decreases to $`0`, and its limit is the form of $`\varphi(\|x - y\|^2)`.
+If this is $`0`, then $`\mu` has no mass on $`(0, \infty)`, and then $`\varphi` is a polynomial of
+degree at most $`m`.
 
 ## Main results
 
-* `TauCeti.isCondPosSemidef_of_completelyMonotone`: the semidefinite form.
-* `TauCeti.isCondPosDef_of_completelyMonotone`: the definite form.
+* {forward}`TauCeti.isCondPosSemidef_of_completelyMonotone`: the semidefinite form.
+* {forward}`TauCeti.isCondPosDef_of_completelyMonotone`: the definite form.
 
 ## References
 
 * C. A. Micchelli, *Interpolation of scattered data: distance matrices and conditionally positive
   definite functions*, Constructive Approximation 2 (1986), 11–22.
-* H. Wendland, *Scattered Data Approximation*, Cambridge Monographs on Applied and Computational
+* H. Wendland, _Scattered Data Approximation_, Cambridge Monographs on Applied and Computational
   Mathematics 17, Cambridge University Press, 2004, Theorem 8.19, p. 113, and Corollary 8.20,
   p. 115.
 -/
@@ -59,14 +65,14 @@ namespace TauCeti
 
 /-! ### The iterated integrals of the exponential -/
 
-/-- The `m`-fold iterated integral from `0` of `t ↦ e ^ (-p t)`, with the sign `(-1) ^ m`. Its
-`m`-th derivative in `t` is `(-1) ^ m e ^ (-p t)`, and its derivatives of lower order vanish at
-`0`. -/
+/-- The $`m`-fold iterated integral from $`0` of $`t \mapsto e^{-p t}`, with the sign $`(-1)^m`. Its
+$`m`-th derivative in $`t` is $`(-1)^m e^{-p t}`, and its derivatives of lower order vanish at
+$`0`. -/
 private noncomputable def expRemainder : ℕ → ℝ → ℝ → ℝ
   | 0, p, t => Real.exp (-(p * t))
   | m + 1, p, t => -∫ u in (0)..t, expRemainder m p u
 
-/-- The iterated integrals are jointly continuous in `p` and `t`. -/
+/-- The iterated integrals are jointly continuous in $`p` and $`t`. -/
 private theorem continuous_expRemainder (m : ℕ) :
     Continuous fun z : ℝ × ℝ ↦ expRemainder m z.1 z.2 := by
   induction m with
@@ -77,7 +83,7 @@ private theorem continuous_expRemainder (m : ℕ) :
       (f := fun (z : ℝ × ℝ) u ↦ expRemainder m z.1 u) ?_ continuous_snd).neg
     exact ih.comp (by fun_prop : Continuous fun w : (ℝ × ℝ) × ℝ ↦ (w.1.1, w.2))
 
-/-- For `p, t ≥ 0` the `m`-fold iterated integral is at most `t ^ m` in absolute value. -/
+/-- For $`p, t \ge 0` the {lean}`m`-fold iterated integral is at most $`t^m` in absolute value. -/
 private theorem abs_expRemainder_le (m : ℕ) {p t : ℝ} (hp : 0 ≤ p) (ht : 0 ≤ t) :
     |expRemainder m p t| ≤ t ^ m := by
   induction m generalizing t with
@@ -92,7 +98,7 @@ private theorem abs_expRemainder_le (m : ℕ) {p t : ℝ} (hp : 0 ≤ p) (ht : 0
     simpa only [Real.norm_eq_abs, sub_zero, abs_of_nonneg ht] using
       intervalIntegral.norm_integral_le_of_norm_le_const hle
 
-/-- At `p = 0` the iterated integral is a monomial. -/
+/-- At $`p = 0` the iterated integral is a monomial. -/
 private theorem exists_expRemainder_zero (m : ℕ) :
     ∃ a : ℝ, ∀ t, expRemainder m 0 t = a * t ^ m := by
   induction m with
@@ -105,7 +111,7 @@ private theorem exists_expRemainder_zero (m : ℕ) :
 
 /-! ### The Taylor expansion with a Laplace transform as remainder -/
 
-/-- The iterated integrals are integrable in `p` against an integrable density. -/
+/-- The iterated integrals are integrable in $`p` against an integrable density. -/
 private theorem integrable_mul_expRemainder {μ : Measure ℝ≥0} {w : ℝ≥0 → ℝ}
     (hw : Integrable w μ) (m : ℕ) {t : ℝ} (ht : 0 ≤ t) :
     Integrable (fun p : ℝ≥0 ↦ w p * expRemainder m p t) μ := by
@@ -115,7 +121,7 @@ private theorem integrable_mul_expRemainder {μ : Measure ℝ≥0} {w : ℝ≥0 
     ae_of_all _ fun p ↦ abs_expRemainder_le m p.coe_nonneg ht
   exact hw.mul_bdd hcont.aestronglyMeasurable hbound
 
-/-- Integration in `t` raises the order of the remainder. -/
+/-- Integration in {lean}`t` raises the order of the remainder. -/
 private theorem integral_integral_mul_expRemainder {μ : Measure ℝ≥0} [SFinite μ]
     {w : ℝ≥0 → ℝ} (hw : Integrable w μ) (m : ℕ) {t : ℝ} (ht : 0 ≤ t) :
     ∫ u in (0)..t, ∫ p : ℝ≥0, w p * expRemainder m p u ∂μ =
@@ -133,8 +139,9 @@ private theorem integral_integral_mul_expRemainder {μ : Measure ℝ≥0} [SFini
       (ae_restrict_mem (μ := volume) measurableSet_Ioc)] with z hz
     exact (abs_expRemainder_le m z.2.coe_nonneg hz.1.le).trans (pow_le_pow_left₀ hz.1.le hz.2 m)
 
-/-- If `(-1) ^ m ψ⁽ᵐ⁾` is on `[0, ∞)` the Laplace transform of a measure with density `w`, then `ψ`
-is there a polynomial of degree `< m` plus the integral of the `m`-fold iterated integrals. -/
+/-- If $`(-1)^m \psi^{(m)}` is on $`[0, \infty)` the Laplace transform of a measure with density
+{lean}`w`, then {lean}`ψ` is there a polynomial of degree $`< m` plus the integral of the
+{lean}`m`-fold iterated integrals. -/
 private theorem exists_eq_sum_add_integral_expRemainder {μ : Measure ℝ≥0} [SFinite μ]
     {w : ℝ≥0 → ℝ} (hw : Integrable w μ) (m : ℕ) {a : ℝ} (ha : a < 0) {ψ : ℝ → ℝ}
     (hψ : ContDiffOn ℝ m ψ (Ioi a))
@@ -186,8 +193,8 @@ private theorem exists_eq_sum_add_integral_expRemainder {μ : Measure ℝ≥0} [
     rw [hsum]
     linarith
 
-/-- For `p ≥ 0`, `p ^ m` times the `m`-fold iterated integral of `t ↦ e ^ (-p t)` differs from
-`e ^ (-p t)` by a polynomial in `t` of degree `< m`. -/
+/-- For $`p \ge 0`, $`p^m` times the {lean}`m`-fold iterated integral of $`t \mapsto e^{-p t}`
+differs from $`e^{-p t}` by a polynomial in $`t` of degree $`< m`. -/
 private theorem exists_exp_eq_sum_add_expRemainder (m : ℕ) (p : ℝ≥0) :
     ∃ b : ℕ → ℝ, ∀ t, 0 ≤ t →
       Real.exp (-(p * t)) =
@@ -207,39 +214,39 @@ section Form
 
 variable {d m : ℕ} {c : EuclideanSpace ℝ (Fin d) →₀ ℝ}
 
-/-- The quadratic form at `c` of the kernel `f (‖x - y‖²)`. -/
+/-- The quadratic form at {lean}`c` of the kernel $`f(\|x - y\|^2)`. -/
 private noncomputable def radialForm (c : EuclideanSpace ℝ (Fin d) →₀ ℝ) (f : ℝ → ℝ) : ℝ :=
   c.sum fun x a ↦ c.sum fun y b ↦ a * f (‖x - y‖ ^ 2) * b
 
-/-- The form as a double sum over the support of `c`. -/
+/-- The form as a double sum over the support of {lean}`c`. -/
 private theorem radialForm_eq (c : EuclideanSpace ℝ (Fin d) →₀ ℝ) (f : ℝ → ℝ) :
     radialForm c f = ∑ x ∈ c.support, ∑ y ∈ c.support, c x * f (‖x - y‖ ^ 2) * c y :=
   rfl
 
-/-- The form is the quadratic form of `IsCondPosSemidef` and `IsCondPosDef` for the kernel
-`f (‖x - y‖²)`. -/
+/-- The form is the quadratic form of {name}`IsCondPosSemidef` and {name}`IsCondPosDef` for the
+kernel $`f(\|x - y\|^2)`. -/
 private theorem radialForm_def (c : EuclideanSpace ℝ (Fin d) →₀ ℝ) (f : ℝ → ℝ) :
     radialForm c f = c.sum fun x a ↦ c.sum fun y b ↦ a * f (‖x - y‖ ^ 2) * b :=
   rfl
 
-/-- The form depends only on the values of `f` on `[0, ∞)`. -/
+/-- The form depends only on the values of {lean}`f` on $`[0, \infty)`. -/
 private theorem radialForm_congr {f g : ℝ → ℝ} (h : ∀ t, 0 ≤ t → f t = g t) :
     radialForm c f = radialForm c g := by
   simp only [radialForm_eq]
   exact Finset.sum_congr rfl fun x _ ↦ Finset.sum_congr rfl fun y _ ↦ by rw [h _ (sq_nonneg _)]
 
-/-- The form is additive in `f`. -/
+/-- The form is additive in {lean}`f`. -/
 private theorem radialForm_add (f g : ℝ → ℝ) :
     radialForm c (fun t ↦ f t + g t) = radialForm c f + radialForm c g := by
   simp only [radialForm_eq, mul_add, add_mul, Finset.sum_add_distrib]
 
-/-- The form is homogeneous in `f`. -/
+/-- The form is homogeneous in {lean}`f`. -/
 private theorem radialForm_const_mul (a : ℝ) (f : ℝ → ℝ) :
     radialForm c (fun t ↦ a * f t) = a * radialForm c f := by
   simp only [radialForm_eq, Finset.mul_sum]
   exact Finset.sum_congr rfl fun x _ ↦ Finset.sum_congr rfl fun y _ ↦ by ring
 
-/-- The form commutes with integration over a parameter of `f`. -/
+/-- The form commutes with integration over a parameter of {lean}`f`. -/
 private theorem integrable_radialForm {α : Type*} [MeasurableSpace α] {μ : Measure α}
     {f : α → ℝ → ℝ} (hf : ∀ t, 0 ≤ t → Integrable (fun p ↦ f p t) μ) :
     Integrable (fun p ↦ radialForm c (f p)) μ ∧
@@ -254,7 +261,7 @@ private theorem integrable_radialForm {α : Type*} [MeasurableSpace α] {μ : Me
   rw [integral_finsetSum _ fun y _ ↦ hi x y]
   exact Finset.sum_congr rfl fun y _ ↦ by rw [integral_mul_const, integral_const_mul]
 
-/-- The form of a polynomial of degree `< m` vanishes under the side conditions. -/
+/-- The form of a polynomial of degree $`< m` vanishes under the side conditions. -/
 private theorem radialForm_sum_eq_zero (hc : AnnihilatesPolynomials m c) (b : ℕ → ℝ) :
     radialForm c (fun t ↦ ∑ j ∈ Finset.range m, b j * t ^ j) = 0 := by
   have h (j : ℕ) (hj : j ∈ Finset.range m) : radialForm c (fun t ↦ b j * t ^ j) = 0 := by
@@ -264,8 +271,8 @@ private theorem radialForm_sum_eq_zero (hc : AnnihilatesPolynomials m c) (b : �
   simp only [radialForm_eq, Finset.mul_sum, Finset.sum_mul]
   exact (Finset.sum_congr rfl fun x _ ↦ Finset.sum_comm).trans Finset.sum_comm
 
-/-- The form of the `m`-fold iterated integral of `t ↦ e ^ (-p t)` is positive for `p > 0`, by the
-strict positive definiteness of the Gaussian kernel. -/
+/-- The form of the {lean}`m`-fold iterated integral of $`t \mapsto e^{-p t}` is positive for
+$`p > 0`, by the strict positive definiteness of the Gaussian kernel. -/
 private theorem radialForm_expRemainder_pos (hc : AnnihilatesPolynomials m c) (hc0 : c ≠ 0)
     {p : ℝ≥0} (hp : 0 < p) : 0 < radialForm c (expRemainder m p) := by
   obtain ⟨b, hb⟩ := exists_exp_eq_sum_add_expRemainder m p
@@ -276,7 +283,8 @@ private theorem radialForm_expRemainder_pos (hc : AnnihilatesPolynomials m c) (h
     radialForm_const_mul] at hG
   exact pos_of_mul_pos_right hG (by positivity)
 
-/-- The form of the `m`-fold iterated integral of `t ↦ e ^ (-p t)` is continuous in `p`. -/
+/-- The form of the {lean}`m`-fold iterated integral of $`t \mapsto e^{-p t}` is continuous in $`p`.
+-/
 private theorem continuous_radialForm_expRemainder :
     Continuous fun p : ℝ≥0 ↦ radialForm c (expRemainder m p) := by
   simp only [radialForm_eq]
@@ -284,8 +292,8 @@ private theorem continuous_radialForm_expRemainder :
   exact (continuous_const.mul ((continuous_expRemainder m).comp
     (by fun_prop : Continuous fun p : ℝ≥0 ↦ ((p : ℝ), ‖x - y‖ ^ 2)))).mul continuous_const
 
-/-- The form of the `m`-fold iterated integral of `t ↦ e ^ (-p t)` is nonnegative for `p ≥ 0`; at
-`p = 0` this is the limit of the case `p > 0`. -/
+/-- The form of the {lean}`m`-fold iterated integral of $`t \mapsto e^{-p t}` is nonnegative for
+$`p \ge 0`; at $`p = 0` this is the limit of the case $`p > 0`. -/
 private theorem radialForm_expRemainder_nonneg (hc : AnnihilatesPolynomials m c) (p : ℝ≥0) :
     0 ≤ radialForm c (expRemainder m p) := by
   rcases eq_or_ne c 0 with rfl | hc0
@@ -305,8 +313,8 @@ section Micchelli
 
 variable {φ : ℝ → ℝ} {m d : ℕ}
 
-/-- The expansion of the shift of `φ` by `ε > 0`, when the Laplace transform of `μ` is
-`(-1) ^ m φ⁽ᵐ⁾`. -/
+/-- The expansion of the shift of {lean}`φ` by $`\varepsilon > 0`, when the Laplace transform of
+{lean}`μ` is $`(-1)^m \varphi^{(m)}`. -/
 private theorem exists_shift_eq {μ : Measure ℝ≥0} (hs : ContDiffOn ℝ m φ (Ioi 0))
     (hμ : RepresentsLaplaceOnIoi μ fun t ↦ (-1) ^ m * iteratedDeriv m φ t) {ε : ℝ} (hε : 0 < ε) :
     ∃ b : ℕ → ℝ, ∀ t, 0 ≤ t → φ (t + ε) = ∑ j ∈ Finset.range m, b j * t ^ j +
@@ -323,8 +331,8 @@ private theorem exists_shift_eq {μ : Measure ℝ≥0} (hs : ContDiffOn ℝ m φ
     rw [← Real.exp_add]
     ring_nf
 
-/-- The quadratic form of the shift of `φ` by `ε > 0`, as an integral over the measure of the
-Laplace representation. -/
+/-- The quadratic form of the shift of {lean}`φ` by $`\varepsilon > 0`, as an integral over the
+measure of the Laplace representation. -/
 private theorem radialForm_shift_eq {c : EuclideanSpace ℝ (Fin d) →₀ ℝ} {μ : Measure ℝ≥0}
     (hs : ContDiffOn ℝ m φ (Ioi 0))
     (hμ : RepresentsLaplaceOnIoi μ fun t ↦ (-1) ^ m * iteratedDeriv m φ t)
@@ -339,7 +347,7 @@ private theorem radialForm_shift_eq {c : EuclideanSpace ℝ (Fin d) →₀ ℝ} 
   simp only [radialForm_const_mul] at h
   exact ⟨h.1, by rw [radialForm_congr hb, radialForm_add, radialForm_sum_eq_zero hc, zero_add, h.2]⟩
 
-/-- The quadratic form of `φ` is at least that of its shift by `1`. -/
+/-- The quadratic form of {lean}`φ` is at least that of its shift by $`1`. -/
 private theorem radialForm_shift_one_le {c : EuclideanSpace ℝ (Fin d) →₀ ℝ} {μ : Measure ℝ≥0}
     (hφ : ContinuousOn φ (Ici 0)) (hs : ContDiffOn ℝ m φ (Ioi 0))
     (hμ : RepresentsLaplaceOnIoi μ fun t ↦ (-1) ^ m * iteratedDeriv m φ t)
@@ -367,8 +375,8 @@ private theorem radialForm_shift_one_le {c : EuclideanSpace ℝ (Fin d) →₀ �
   dsimp only
   gcongr
 
-/-- If the measure of the Laplace representation has no mass on `(0, ∞)`, then `φ` is a polynomial
-of degree at most `m`. -/
+/-- If the measure of the Laplace representation has no mass on $`(0, \infty)`, then {lean}`φ` is a
+polynomial of degree at most {lean}`m`. -/
 private theorem exists_polynomial_of_ae_eq_zero {μ : Measure ℝ≥0}
     (hφ : ContinuousOn φ (Ici 0)) (hs : ContDiffOn ℝ m φ (Ioi 0))
     (hμ : RepresentsLaplaceOnIoi μ fun t ↦ (-1) ^ m * iteratedDeriv m φ t)
@@ -406,9 +414,11 @@ private theorem exists_polynomial_of_ae_eq_zero {μ : Measure ℝ≥0}
     exact (hφr ((le_max_left _ _).trans hu)).symm.trans (hφq ((le_max_right _ _).trans hu))
   exact hqr ▸ hφr self_mem_Ici
 
-/-- **Micchelli's theorem, sufficiency.** Let `φ` be continuous on `[0, ∞)` and `C ^ m` on
-`(0, ∞)`, with `(-1) ^ m φ⁽ᵐ⁾` completely monotone on `(0, ∞)`. Then the kernel `φ (‖x - y‖²)` is
-conditionally positive semidefinite of order `m` on every `ℝᵈ`. -/
+/-- *Micchelli's theorem, sufficiency.* Let {lean}`φ` be continuous on $`[0, \infty)` and $`C^m` on
+$`(0, \infty)`, with $`(-1)^m \varphi^{(m)}` completely monotone on $`(0, \infty)`. Then the kernel
+$`\varphi(\|x - y\|^2)` is conditionally positive semidefinite of order {lean}`m` on every
+$`\mathbb{R}^d`.
+-/
 theorem isCondPosSemidef_of_completelyMonotone (φ : ℝ → ℝ) (m : ℕ) (hφ : ContinuousOn φ (Ici 0))
     (hs : ContDiffOn ℝ m φ (Ioi 0))
     (hcm : IsCompletelyMonotoneOnIoi fun t ↦ (-1) ^ m * iteratedDeriv m φ t) (d : ℕ) :
@@ -421,10 +431,11 @@ theorem isCondPosSemidef_of_completelyMonotone (φ : ℝ → ℝ) (m : ℕ) (hφ
   exact integral_nonneg fun p ↦
     mul_nonneg (Real.exp_pos _).le (radialForm_expRemainder_nonneg hc p)
 
-/-- **Micchelli's theorem, sufficiency with strictness.** Let `φ` be continuous on `[0, ∞)` and
-`C ^ m` on `(0, ∞)`, with `(-1) ^ m φ⁽ᵐ⁾` completely monotone on `(0, ∞)`. If `φ` agrees on
-`[0, ∞)` with no polynomial of degree at most `m`, then the kernel `φ (‖x - y‖²)` is conditionally
-positive definite of order `m` on every `ℝᵈ`. -/
+/-- *Micchelli's theorem, sufficiency with strictness.* Let {lean}`φ` be continuous on
+$`[0, \infty)` and $`C^m` on $`(0, \infty)`, with $`(-1)^m \varphi^{(m)}` completely monotone on
+$`(0, \infty)`. If {lean}`φ` agrees on $`[0, \infty)` with no polynomial of degree at most
+{lean}`m`, then the kernel $`\varphi(\|x - y\|^2)` is conditionally positive definite of order
+{lean}`m` on every $`\mathbb{R}^d`. -/
 theorem isCondPosDef_of_completelyMonotone (φ : ℝ → ℝ) (m : ℕ) (hφ : ContinuousOn φ (Ici 0))
     (hs : ContDiffOn ℝ m φ (Ioi 0))
     (hcm : IsCompletelyMonotoneOnIoi fun t ↦ (-1) ^ m * iteratedDeriv m φ t)

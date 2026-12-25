@@ -7,30 +7,39 @@ module
 
 public import TauCeti.NumberTheory.WeilPolynomial.Basic
 public import TauCeti.NumberTheory.WeilPolynomial.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real Weil polynomial criterion
 
-For `0 < q`, a monic `q`-symmetric polynomial `P` of genus `g` is a Weil `q`-polynomial exactly
-when every complex root of its real Weil polynomial `h_P` is a real number in
-`[-2 √q, 2 √q]`. The roots correspond through `P(z) = z ^ g * h_P(z + q / z)`
-(`TauCeti.IsWeilSymmetric.aeval_eq_pow_mul_aeval_add`): for a root `z` of `P`, `z + q / z` is a
-root of `h_P`, and for a root `u` of `h_P`, the roots of `z ^ 2 - u z + q` are roots of `P`.
+For $`0 < q`, a monic $`q`-symmetric polynomial $`P` of genus $`g` is a Weil $`q`-polynomial exactly
+when every complex root of its real Weil polynomial $`h_P` is a real number in
+$`[-2 \sqrt{q}, 2 \sqrt{q}]`. The roots correspond through $`P(z) = z^g \cdot h_P(z + q / z)`
+({name}`TauCeti.IsWeilSymmetric.aeval_eq_pow_mul_aeval_add`): for a root $`z` of $`P`, $`z + q / z`
+is a root of $`h_P`, and for a root $`u` of $`h_P`, the roots of $`z^2 - u z + q` are roots of $`P`.
 
 ## Main statements
 
-* `TauCeti.isWeilPolynomial_iff_realWeilPolynomial`: for `0 < q` and a monic `q`-symmetric `P` of
-  genus `g`, `IsWeilPolynomial q P` holds if and only if every
-  `z ∈ (realWeilPolynomial q g P).aroots ℂ` has `z.im = 0` and `|z.re| ≤ 2 * √q`.
-* `TauCeti.IsWeilSymmetric.norm_eq_sqrt_of_mem_aroots`: for `0 < q` and a `q`-symmetric `P` of
-  genus `g`, not necessarily monic, if every complex root of `realWeilPolynomial q g P` is real in
-  `[-2 √q, 2 √q]`, then every complex root of `P` has absolute value `√q`.
-* `TauCeti.isWeilPolynomial_weilLift`: for a monic `h ∈ ℤ[X]` whose complex roots are real numbers
-  in `[-2 √q, 2 √q]`, the Weil lift `TauCeti.weilLift q h.natDegree h` is a Weil `q`-polynomial.
+* {forward}`TauCeti.isWeilPolynomial_iff_realWeilPolynomial`: for $`0 < q` and a monic
+  $`q`-symmetric $`P` of genus $`g`,
+  {forward_lean (ns := TauCeti.IsWeilSymmetric)}`IsWeilPolynomial q P` holds if and only if every
+  {forward_lean (ns := TauCeti.IsWeilSymmetric)}`z ∈ (realWeilPolynomial q g P).aroots ℂ` has
+  {forward_lean (ns := TauCeti.IsWeilSymmetric)}`(z : ℂ).im = 0` and
+  {forward_lean (ns := TauCeti.IsWeilSymmetric)}`|(z : ℂ).re| ≤ 2 * √((q : ℕ) : ℝ)`.
+* {forward}`TauCeti.IsWeilSymmetric.norm_eq_sqrt_of_mem_aroots`: for $`0 < q` and a $`q`-symmetric
+  $`P` of genus $`g`, not necessarily monic, if every complex root of
+  {forward_lean (ns := TauCeti.IsWeilSymmetric)}`realWeilPolynomial q g P` is real in
+  $`[-2 \sqrt{q}, 2 \sqrt{q}]`, then every complex root of $`P` has absolute value $`\sqrt{q}`.
+* {forward}`TauCeti.isWeilPolynomial_weilLift`: for a monic $`h \in \mathbb{Z}[X]` whose complex
+  roots are real numbers in $`[-2 \sqrt{q}, 2 \sqrt{q}]`, the Weil lift
+  {forward_lean (ns := TauCeti)}`TauCeti.weilLift ((q : ℕ) : ℤ) (h : Polynomial ℤ).natDegree h` is a
+  Weil $`q`-polynomial.
 
 ## References
 
-* W. C. Waterhouse, *Abelian varieties over finite fields*, Ann. Sci. ÉNS (4) 2 (1969), 521–560,
+* W. C. Waterhouse, _Abelian varieties over finite fields_, Ann. Sci. ÉNS (4) 2 (1969), 521–560,
   Chapter 2, pp. 527–528.
 -/
 
@@ -42,9 +51,10 @@ open Polynomial
 
 variable {q g : ℕ} {P : ℤ[X]}
 
-/-- For `0 < q` and a `q`-symmetric polynomial `P` of genus `g`, not necessarily monic: if every
-complex root of the real Weil polynomial `h_P` is a real number in `[-2 √q, 2 √q]`, then every
-complex root of `P` has absolute value `√q`. -/
+/-- For $`0 < q` and a {lean}`q`-symmetric polynomial {lean}`P` of genus {lean}`g`, not necessarily
+monic: if every complex root of the real Weil polynomial $`h_P` is a real number in
+$`[-2 \sqrt{q}, 2 \sqrt{q}]`, then every complex root of {lean}`P` has absolute value $`\sqrt{q}`.
+-/
 theorem IsWeilSymmetric.norm_eq_sqrt_of_mem_aroots (hq : 0 < q)
     (hP : IsWeilSymmetric q g P)
     (H : ∀ u ∈ (realWeilPolynomial q g P).aroots ℂ, u.im = 0 ∧ |u.re| ≤ 2 * √q) {z : ℂ}
@@ -70,9 +80,9 @@ theorem IsWeilSymmetric.norm_eq_sqrt_of_mem_aroots (hq : 0 < q)
   exact norm_eq_sqrt_of_im_add_div_eq_zero (Nat.cast_nonneg q) hz0 (by simpa using him)
     (by simpa using hre)
 
-/-- **The real Weil polynomial criterion.** For `0 < q`, a monic `q`-symmetric polynomial `P` of
-genus `g` is a Weil `q`-polynomial if and only if every complex root of its real Weil polynomial
-is a real number in `[-2 √q, 2 √q]`. -/
+/-- *The real Weil polynomial criterion.* For $`0 < q`, a monic {lean}`q`-symmetric polynomial
+{lean}`P` of genus {lean}`g` is a Weil {lean}`q`-polynomial if and only if every complex root of its
+real Weil polynomial is a real number in $`[-2 \sqrt{q}, 2 \sqrt{q}]`. -/
 theorem isWeilPolynomial_iff_realWeilPolynomial (hq : 0 < q) (hP : IsWeilSymmetric q g P)
     (hm : P.Monic) : IsWeilPolynomial q P ↔
       ∀ z ∈ (realWeilPolynomial q g P).aroots ℂ, z.im = 0 ∧ |z.re| ≤ 2 * √q := by
@@ -85,9 +95,10 @@ theorem isWeilPolynomial_iff_realWeilPolynomial (hq : 0 < q) (hP : IsWeilSymmetr
   rw [hP.aeval_eq_pow_mul_aeval_add hq (y := u - z) (by linear_combination -hz), add_sub_cancel,
     hu, mul_zero]
 
-/-- **The Weil lift of a polynomial with roots in `[-2 √q, 2 √q]` is a Weil polynomial.** If
-`h ∈ ℤ[X]` is monic and every complex root of `h` is a real number in `[-2 √q, 2 √q]`, then
-`weilLift q h.natDegree h` is a Weil `q`-polynomial. -/
+/-- *The Weil lift of a polynomial with roots in $`[-2 \sqrt{q}, 2 \sqrt{q}]` is a Weil polynomial.*
+If $`h \in \mathbb{Z}[X]` is monic and every complex root of {lean}`h` is a real number in
+$`[-2 \sqrt{q}, 2 \sqrt{q}]`, then {lean}`weilLift (q : ℤ) h.natDegree h` is a Weil
+{lean}`q`-polynomial. -/
 theorem isWeilPolynomial_weilLift {h : ℤ[X]} (hh : h.Monic)
     (H : ∀ u ∈ h.aroots ℂ, u.im = 0 ∧ |u.re| ≤ 2 * √q) :
     IsWeilPolynomial q (weilLift (q : ℤ) h.natDegree h) := by

@@ -10,35 +10,51 @@ public import Mathlib.Analysis.Complex.Exponential
 
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal exponential sums
 
-A formal exponential sum with coefficients and exponents in a commutative ring `K` is an element
-`x = ∑ δ_γ [γ]` of the additive monoid algebra `K[K]`, where `[γ] * [γ'] = [γ + γ']`. This file
-develops the two operations on such sums used in the Hermite–Lindemann proof of the
-Lindemann–Weierstrass theorem.
+A formal exponential sum with coefficients and exponents in a commutative ring $`K` is an element
+$`x = \sum \delta_\gamma [\gamma]` of the additive monoid algebra $`K[K]`, where
+$`[\gamma] \cdot [\gamma'] = [\gamma + \gamma']`. This file develops the two operations on such sums
+used in the Hermite–Lindemann proof of the Lindemann–Weierstrass theorem.
 
-* `expEval K : K[K] →ₐ[K] ℂ` evaluates a formal sum at the exponential function,
-  `∑ δ_γ [γ] ↦ ∑ δ_γ exp γ`, for any `K`-algebra structure on `ℂ`. It is the algebra lift of the
-  exponential character, so it is multiplicative by construction. For an intermediate field
-  `L` of `ℂ / ℚ` the Lindemann–Weierstrass theorem states that `expEval L` is injective when `L`
-  consists of algebraic numbers; it is not injective for `L = ⊤`, since `exp (2πi) = exp 0`.
-* `galConj τ : K[K] ≃ₐ[F] K[K]` is the conjugation `∑ δ_γ [γ] ↦ ∑ τ(δ_γ) [τ γ]` by an
-  automorphism `τ` of the `F`-algebra `K`, acting simultaneously on coefficients and exponents.
-  It is a group homomorphism in `τ`, and a sum is fixed by every `galConj τ` exactly when each
-  `τ` sends its coefficient at `γ` to its coefficient at `τ γ` (`forall_galConj_eq_iff`).
-  Taking the product of all conjugates produces fixed sums (`galConj_prod_galConj`), the step of
-  Hermite's proof that reduces the general theorem to Galois-invariant exponential relations.
+* {forward (full := TauCeti.LindemannWeierstrass.expEval)}`expEval` $`K`, a $`K`-algebra
+  homomorphism $`K[K] \to \mathbb{C}`, evaluates a formal sum at the exponential function,
+  $`\sum \delta_\gamma [\gamma] \mapsto \sum \delta_\gamma \exp(\gamma)`, for any $`K`-algebra
+  structure on $`\mathbb{C}`. It is the algebra lift of the exponential character, so it is
+  multiplicative by construction. For an intermediate field $`L` of $`\mathbb{C} / \mathbb{Q}` the
+  Lindemann–Weierstrass theorem states that {forward}`TauCeti.LindemannWeierstrass.expEval` $`L` is
+  injective when $`L` consists of algebraic numbers; it is not injective for $`L = \top`, since
+  $`\exp(2\pi i) = \exp(0)`.
+* {forward (full := TauCeti.LindemannWeierstrass.galConj)}`galConj` $`\tau`, an $`F`-algebra
+  automorphism of $`K[K]`, is the conjugation
+  $`\sum \delta_\gamma [\gamma] \mapsto \sum \tau(\delta_\gamma) [\tau(\gamma)]` by an automorphism
+  $`\tau` of the $`F`-algebra $`K`, acting simultaneously on coefficients and exponents. It is a
+  group homomorphism in $`\tau`, and a sum is fixed by every
+  {forward (full := TauCeti.LindemannWeierstrass.galConj)}`galConj` $`\tau` exactly when each
+  $`\tau` sends its coefficient at $`\gamma` to its coefficient at $`\tau \gamma`
+  ({forward (full := TauCeti.LindemannWeierstrass.forall_galConj_eq_iff)}`forall_galConj_eq_iff`).
+  Taking the product of all conjugates produces fixed sums
+  ({forward (full := TauCeti.LindemannWeierstrass.galConj_prod_galConj)}`galConj_prod_galConj`), the
+  step of Hermite's proof that reduces the general theorem to Galois-invariant exponential
+  relations.
 
-The evaluation is not Galois-equivariant: `expEval` of `galConj τ x` is in general a different
-complex number from `expEval x`.
+The evaluation is not Galois-equivariant:
+{forward (full := TauCeti.LindemannWeierstrass.expEval)}`expEval` of
+{forward (full := TauCeti.LindemannWeierstrass.galConj)}`galConj` $`\tau` applied to $`x` is in
+general a different complex number from {forward}`TauCeti.LindemannWeierstrass.expEval` of $`x`.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation* (2019), ch. 4, §4.2, Theorem 4.11.
-* Y. Zhao, formalization of the Lindemann–Weierstrass theorem in Lean, `Basic.lean`, the proof of
-  `algebraicIndependent_exp`, which works with exponential sums in `AddMonoidAlgebra`.
+* J.-H. Evertse, _Diophantine Approximation_ (2019), ch. 4, §4.2, Theorem 4.11.
+* Y. Zhao, formalization of the Lindemann–Weierstrass theorem in Lean,
+  {module -checked}`TauCeti.NumberTheory.Basic`, the proof of
+  {name (scope := "Mathlib.NumberTheory.Transcendental.Lindemann.Basic")}`algebraicIndependent_exp`,
+  which works with exponential sums in {name}`AddMonoidAlgebra`.
 -/
 
 public section
@@ -51,25 +67,27 @@ section galConj
 
 variable {F K : Type*} [CommSemiring F] [Semiring K] [Algebra F K]
 
-/-- Conjugation of formal exponential sums `∑ δ_γ [γ] ↦ ∑ τ(δ_γ) [τ γ]` by an automorphism `τ`
-of the `F`-algebra `K`, acting on coefficients and exponents simultaneously. -/
+/-- Conjugation of formal exponential sums
+$`\sum \delta_\gamma [\gamma] \mapsto \sum \tau(\delta_\gamma) [\tau(\gamma)]` by an automorphism
+{lean}`τ` of the {lean}`F`-algebra {lean}`K`, acting on coefficients and exponents simultaneously.
+-/
 noncomputable def galConj (τ : K ≃ₐ[F] K) : K[K] ≃ₐ[F] K[K] :=
   (domCongr F K τ.toAddEquiv).trans (mapAlgEquiv F K τ)
 
-/-- The coefficient of `galConj τ x` at `γ` is the conjugate of the coefficient of `x` at
-`τ⁻¹ γ`. -/
+/-- The coefficient of {lean}`galConj τ x` at {lean}`γ` is the conjugate of the coefficient of
+{lean}`x` at {lean}`τ⁻¹ γ`. -/
 @[simp]
 theorem coeff_galConj (τ : K ≃ₐ[F] K) (x : K[K]) (γ : K) :
     (galConj τ x).coeff γ = τ (x.coeff (τ.symm γ)) := by
   simp [galConj]
 
-/-- The coefficient of `galConj τ x` at `τ γ` is the conjugate of the coefficient of `x`
-at `γ`. -/
+/-- The coefficient of {lean}`galConj τ x` at {lean}`τ γ` is the conjugate of the coefficient of
+{lean}`x` at {lean}`γ`. -/
 theorem coeff_galConj_apply (τ : K ≃ₐ[F] K) (x : K[K]) (γ : K) :
     (galConj τ x).coeff (τ γ) = τ (x.coeff γ) := by
   simp
 
-/-- Conjugation sends the monomial `δ [γ]` to `τ(δ) [τ γ]`. -/
+/-- Conjugation sends the monomial $`\delta [\gamma]` to $`\tau(\delta) [\tau \gamma]`. -/
 @[simp]
 theorem galConj_single (τ : K ≃ₐ[F] K) (γ δ : K) :
     galConj τ (single γ δ) = single (τ γ) (τ δ) := by
@@ -86,12 +104,12 @@ theorem galConj_trans (τ σ : K ≃ₐ[F] K) :
     galConj (τ.trans σ) = (galConj τ).trans (galConj σ) := by
   ext; simp
 
-/-- The inverse of conjugation by `τ` is conjugation by `τ⁻¹`. -/
+/-- The inverse of conjugation by {lean}`τ` is conjugation by $`\tau^{-1}`. -/
 @[simp]
 theorem galConj_symm (τ : K ≃ₐ[F] K) : (galConj τ).symm = galConj τ.symm := by
   ext; simp [galConj]
 
-/-- Conjugation moves the support of a formal sum by `τ`. -/
+/-- Conjugation moves the support of a formal sum by {lean}`τ`. -/
 @[simp]
 theorem support_galConj (τ : K ≃ₐ[F] K) (x : K[K]) :
     (galConj τ x).coeff.support = x.coeff.support.map (τ : K ≃ K).toEmbedding := by
@@ -99,7 +117,7 @@ theorem support_galConj (τ : K ≃ₐ[F] K) (x : K[K]) :
   simp [Finset.mem_map_equiv]
 
 /-- A formal sum is fixed by every conjugation exactly when each automorphism maps its
-coefficient at `γ` to its coefficient at `τ γ`. -/
+coefficient at $`\gamma` to its coefficient at $`\tau \gamma`. -/
 theorem forall_galConj_eq_iff {x : K[K]} :
     (∀ τ : K ≃ₐ[F] K, galConj τ x = x) ↔
       ∀ (τ : K ≃ₐ[F] K) (γ : K), x.coeff (τ γ) = τ (x.coeff γ) := by
@@ -127,20 +145,21 @@ section expEval
 variable (K : Type*) [CommSemiring K] [Algebra K ℂ]
 
 /-- Evaluation of formal exponential sums at the exponential function,
-`∑ δ_γ [γ] ↦ ∑ δ_γ exp γ`. -/
+$`\sum \delta_\gamma [\gamma] \mapsto \sum \delta_\gamma \exp(\gamma)`. -/
 noncomputable def expEval : K[K] →ₐ[K] ℂ :=
   lift K ℂ K
     (expMonoidHom.comp (AddMonoidHom.toMultiplicative (algebraMap K ℂ).toAddMonoidHom))
 
 variable {K}
 
-/-- The exponential evaluation of the monomial `c [γ]` is `c * exp γ`. -/
+/-- The exponential evaluation of the monomial $`c [\gamma]` is $`c \cdot \exp \gamma`. -/
 @[simp]
 theorem expEval_single (γ c : K) :
     expEval K (single γ c) = algebraMap K ℂ c * exp (algebraMap K ℂ γ) := by
   simp [expEval, Algebra.smul_def, expMonoidHom]
 
-/-- The exponential evaluation of `∑ δ_γ [γ]` is the finite sum `∑ δ_γ exp γ`. -/
+/-- The exponential evaluation of $`\sum \delta_\gamma [\gamma]` is the finite sum
+$`\sum \delta_\gamma \exp(\gamma)`. -/
 theorem expEval_apply (x : K[K]) :
     expEval K x =
       ∑ γ ∈ x.coeff.support, algebraMap K ℂ (x.coeff γ) * exp (algebraMap K ℂ γ) := by

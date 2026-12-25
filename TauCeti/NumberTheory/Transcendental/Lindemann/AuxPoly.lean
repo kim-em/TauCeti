@@ -10,36 +10,46 @@ public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 
 import Mathlib.Algebra.Polynomial.Lifts
 import TauCeti.Algebra.Polynomial.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The auxiliary polynomials of the Lindemann–Weierstrass theorem
 
-For a finite set `S` of `t` elements of a field `K`, natural numbers `l` and `p`, and `γ ∈ K`,
-`auxPoly S l p γ` is the polynomial
-`f = l ^ (t p) / (p - 1)! * (X - γ) ^ (p - 1) * ∏_{γ' ∈ S, γ' ≠ γ} (X - γ') ^ p`.
-In Hermite's proof of the Lindemann–Weierstrass theorem `S` is the support of a vanishing
-exponential sum `∑ δ_γ' exp γ'` with algebraic `δ_γ'` and `γ'`, `l` is a common denominator of the
-exponents and `p` is a large prime. The number `∑_γ' δ_γ' (sumIDeriv f)(γ')` is then a nonzero
+For a finite set $`S` of $`t` elements of a field $`K`, natural numbers $`l` and $`p`, and
+$`\gamma \in K`, $`\operatorname{auxPoly}(S, l, p, \gamma)` is the polynomial
+$`f = l^{t p} / (p - 1)! \cdot (X - \gamma)^{p - 1} \cdot \prod_{\gamma' \in S, \gamma' \ne \gamma} (X - \gamma')^p`.
+In Hermite's proof of the Lindemann–Weierstrass theorem $`S` is the support of a vanishing
+exponential sum $`\sum \delta_{\gamma'} \exp(\gamma')` with algebraic $`\delta_{\gamma}'` and
+$`\gamma'`, $`l` is a common denominator of the exponents and $`p` is a large prime. The number
+$`\sum_{\gamma'} \delta_{\gamma'} (\operatorname{sumIDeriv}(f))(\gamma')` is then a nonzero
 algebraic integer all of whose conjugates have absolute value less than one, which is impossible.
 
-This file proves the algebraic half of that argument: the values of the derivatives of `f` at the
-points of `S`. With `A = l ^ t ∏_{γ' ∈ S, γ' ≠ γ} (γ - γ')`,
+This file proves the algebraic half of that argument: the values of the derivatives of $`f` at the
+points of $`S`. With $`A = l^t \prod_{\gamma' \in S, \gamma' \ne \gamma} (\gamma - \gamma')`,
 
-* `eval_iterate_derivative_auxPoly_self`: `f⁽ᵖ⁻¹⁾(γ) = A ^ p`;
-* `eval_iterate_derivative_auxPoly_self_of_lt`, `eval_iterate_derivative_auxPoly_of_ne`: all other
-  derivatives of order `< p` vanish at the points of `S`;
-* `isIntegral_eval_iterate_derivative_auxPoly_div`: if `l γ'` is an algebraic integer for every
-  `γ' ∈ S` and `γ ∈ S`, then for `j ≥ p` the value `f⁽ʲ⁾(z) / p` is an algebraic integer whenever
-  `l z` is;
-* `exists_eval_sumIDeriv_auxPoly_eq`: consequently `(sumIDeriv f)(γ')` is `A ^ p` at `γ' = γ`, and
-  `0` at the other points of `S`, up to `p` times an algebraic integer.
+* {forward (full := TauCeti.LindemannWeierstrass.eval_iterate_derivative_auxPoly_self)}`eval_iterate_derivative_auxPoly_self`:
+  $`f^{(p-1)}(\gamma) = A^p`;
+* {forward (full := TauCeti.LindemannWeierstrass.eval_iterate_derivative_auxPoly_self_of_lt)}`eval_iterate_derivative_auxPoly_self_of_lt`,
+  {forward (full := TauCeti.LindemannWeierstrass.eval_iterate_derivative_auxPoly_of_ne)}`eval_iterate_derivative_auxPoly_of_ne`:
+  all other derivatives of order $`< p` vanish at the points of $`S`;
+* {forward (full := TauCeti.LindemannWeierstrass.isIntegral_eval_iterate_derivative_auxPoly_div)}`isIntegral_eval_iterate_derivative_auxPoly_div`:
+  if $`l \gamma'` is an algebraic integer for every $`\gamma' \in S` and $`\gamma \in S`, then for
+  $`j \ge p` the value $`f^{(j)}(z) / p` is an algebraic integer whenever $`l z` is;
+* {forward (full := TauCeti.LindemannWeierstrass.exists_eval_sumIDeriv_auxPoly_eq)}`exists_eval_sumIDeriv_auxPoly_eq`:
+  consequently $`(\operatorname{sumIDeriv}(f))(\gamma')` is $`A^p` at $`\gamma' = \gamma`, and $`0`
+  at the other points of $`S`, up to $`p` times an algebraic integer.
 
-We also record the degree `t p - 1` of `f` (`natDegree_auxPoly`) and the compatibility of `auxPoly`
-with field homomorphisms (`auxPoly_map`), used to conjugate it by Galois automorphisms.
+We also record the degree $`t p - 1` of $`f`
+({forward (full := TauCeti.LindemannWeierstrass.natDegree_auxPoly)}`natDegree_auxPoly`) and the
+compatibility of {forward (full := TauCeti.LindemannWeierstrass.auxPoly)}`auxPoly` with field
+homomorphisms ({forward (full := TauCeti.LindemannWeierstrass.auxPoly_map)}`auxPoly_map`), used to
+conjugate it by Galois automorphisms.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation* (2019), ch. 4, §4.2, the proof of Theorem 4.11 and
+* J.-H. Evertse, _Diophantine Approximation_ (2019), ch. 4, §4.2, the proof of Theorem 4.11 and
   Lemma 4.13.
 -/
 
@@ -52,28 +62,30 @@ namespace TauCeti.LindemannWeierstrass
 
 variable {K : Type*} [Field K] [DecidableEq K]
 
-/-- The auxiliary polynomial `l ^ (t p) / (p - 1)! * (X - γ) ^ (p - 1) * ∏ (X - γ') ^ p` of
-Hermite's proof of the Lindemann–Weierstrass theorem, where `t` is the cardinality of `S` and the
-product runs over the elements `γ' ≠ γ` of `S`. -/
+/-- The auxiliary polynomial
+$`l^{t p} / (p - 1)! \cdot (X - \gamma)^{p - 1} \cdot \prod (X - \gamma')^p` of Hermite's proof of
+the Lindemann–Weierstrass theorem, where $`t` is the cardinality of {lean}`S` and the product runs
+over the elements $`\gamma' \ne \gamma` of {lean}`S`. -/
 noncomputable def auxPoly (S : Finset K) (l p : ℕ) (γ : K) : K[X] :=
   C ((l : K) ^ (#S * p) / (p - 1)!) * (X - C γ) ^ (p - 1) * ∏ γ' ∈ S.erase γ, (X - C γ') ^ p
 
-/-- The defining formula of `auxPoly S l p γ`. -/
+/-- The defining formula of {lean}`auxPoly S l p γ`. -/
 theorem auxPoly_def (S : Finset K) (l p : ℕ) (γ : K) :
     auxPoly S l p γ =
       C ((l : K) ^ (#S * p) / (p - 1)!) * (X - C γ) ^ (p - 1) * ∏ γ' ∈ S.erase γ, (X - C γ') ^ p :=
   (rfl)
 
-/-- Applying a field homomorphism to the coefficients of `auxPoly S l p γ` replaces `S` and `γ` by
-their images. -/
+/-- Applying a field homomorphism to the coefficients of {lean}`auxPoly S l p γ` replaces {lean}`S`
+and {lean}`γ` by their images. -/
 @[simp]
 theorem auxPoly_map {L : Type*} [Field L] [DecidableEq L] (φ : K →+* L) (S : Finset K)
     (l p : ℕ) (γ : K) : (auxPoly S l p γ).map φ = auxPoly (S.image φ) l p (φ γ) := by
   simp [auxPoly, Polynomial.map_prod, card_image_of_injective _ φ.injective,
     ← image_erase φ.injective, prod_image φ.injective.injOn]
 
-/-- For `γ ∈ S` and nonzero `l`, the polynomial `auxPoly S l p γ` has natural degree `t p - 1`,
-where `t` is the cardinality of `S`. This includes `p = 0`, when the polynomial is `1`. -/
+/-- For $`\gamma \in S` and nonzero {lean}`l`, the polynomial {lean}`auxPoly S l p γ` has natural
+degree $`t p - 1`, where $`t` is the cardinality of {lean}`S`. This includes $`p = 0`, when the
+polynomial is $`1`. -/
 theorem natDegree_auxPoly [CharZero K] {S : Finset K} {l p : ℕ} {γ : K} (hγ : γ ∈ S)
     (hl : l ≠ 0) : (auxPoly S l p γ).natDegree = #S * p - 1 := by
   by_cases hp : p = 0
@@ -91,8 +103,8 @@ theorem natDegree_auxPoly [CharZero K] {S : Finset K} {l p : ℕ} {γ : K} (hγ 
   rw [Nat.sub_mul, one_mul]
   omega
 
-/-- The `(p - 1)`-st derivative of `auxPoly S l p γ` at `γ` is
-`(l ^ t ∏_{γ' ∈ S, γ' ≠ γ} (γ - γ')) ^ p`. -/
+/-- The $`(p - 1)`-st derivative of {lean}`auxPoly S l p γ` at {lean}`γ` is
+$`(l^t \prod_{\gamma' \in S, \gamma' \ne \gamma} (\gamma - \gamma'))^p`. -/
 theorem eval_iterate_derivative_auxPoly_self [CharZero K] (S : Finset K) (l p : ℕ) (γ : K) :
     (derivative^[p - 1] (auxPoly S l p γ)).eval γ =
       ((l : K) ^ #S * ∏ γ' ∈ S.erase γ, (γ - γ')) ^ p := by
@@ -105,7 +117,7 @@ theorem eval_iterate_derivative_auxPoly_self [CharZero K] (S : Finset K) (l p : 
   have : ((p - 1)! : K) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
   field_simp
 
-/-- The derivatives of `auxPoly S l p γ` of order less than `p - 1` vanish at `γ`. -/
+/-- The derivatives of {lean}`auxPoly S l p γ` of order less than $`p - 1` vanish at {lean}`γ`. -/
 theorem eval_iterate_derivative_auxPoly_self_of_lt (S : Finset K) (l : ℕ) {p j : ℕ} (γ : K)
     (hj : j < p - 1) : (derivative^[j] (auxPoly S l p γ)).eval γ = 0 := by
   have h := aeval_iterate_derivative_of_lt (auxPoly S l p γ) (p - 1) γ
@@ -113,8 +125,8 @@ theorem eval_iterate_derivative_auxPoly_self_of_lt (S : Finset K) (l : ℕ) {p j
     (by rw [Algebra.algebraMap_self, Polynomial.map_id, auxPoly]; ring) hj
   rwa [coe_aeval_eq_eval] at h
 
-/-- The derivatives of `auxPoly S l p γ` of order less than `p` vanish at every point of `S` other
-than `γ`. -/
+/-- The derivatives of {lean}`auxPoly S l p γ` of order less than {lean}`p` vanish at every point of
+{lean}`S` other than {lean}`γ`. -/
 theorem eval_iterate_derivative_auxPoly_of_ne {S : Finset K} (l : ℕ) {p j : ℕ} {γ γ' : K}
     (hγ' : γ' ∈ S) (hne : γ' ≠ γ) (hj : j < p) :
     (derivative^[j] (auxPoly S l p γ)).eval γ' = 0 := by
@@ -127,9 +139,9 @@ theorem eval_iterate_derivative_auxPoly_of_ne {S : Finset K} (l : ℕ) {p j : �
       ring) hj
   rwa [coe_aeval_eq_eval] at h
 
-/-- The key computation behind the integrality of the derivatives of `auxPoly S l p γ`: every
-derivative satisfies `(p - 1)! f⁽ʲ⁾(z) = j! y` for an algebraic integer `y`, provided that `l z` is
-an algebraic integer. -/
+/-- The key computation behind the integrality of the derivatives of {lean}`auxPoly S l p γ`: every
+derivative satisfies $`(p - 1)! f^{(j)}(z) = j! y` for an algebraic integer $`y`, provided that
+$`l z` is an algebraic integer. -/
 private theorem exists_isIntegral_factorial_mul_eval_iterate_derivative_auxPoly [CharZero K]
     {S : Finset K} {l p : ℕ} {γ : K} (hγ : γ ∈ S) (hp : p ≠ 0)
     (hS : ∀ γ' ∈ S, IsIntegral ℤ ((l : K) * γ')) {z : K} (hz : IsIntegral ℤ ((l : K) * z))
@@ -181,9 +193,9 @@ private theorem exists_isIntegral_factorial_mul_eval_iterate_derivative_auxPoly 
   field_simp
   linear_combination -(l : K) * hder
 
-/-- If `γ ∈ S` and `l γ'` is an algebraic integer for every `γ' ∈ S`, then for `j ≥ p` the `j`-th
-derivative of `auxPoly S l p γ` takes values in `p` times the algebraic integers at every `z` for
-which `l z` is an algebraic integer. -/
+/-- If $`\gamma \in S` and $`l \gamma'` is an algebraic integer for every $`\gamma' \in S`, then for
+$`j \ge p` the {lean}`j`-th derivative of {lean}`auxPoly S l p γ` takes values in {lean}`p` times
+the algebraic integers at every {lean}`z` for which $`l z` is an algebraic integer. -/
 theorem isIntegral_eval_iterate_derivative_auxPoly_div [CharZero K] {S : Finset K} {l p : ℕ}
     {γ : K} (hγ : γ ∈ S) (hS : ∀ γ' ∈ S, IsIntegral ℤ ((l : K) * γ')) {z : K}
     (hz : IsIntegral ℤ ((l : K) * z)) {j : ℕ} (hj : p ≤ j) :
@@ -208,9 +220,11 @@ theorem isIntegral_eval_iterate_derivative_auxPoly_div [CharZero K] {S : Finset 
   rw [this]
   exact (isIntegral_natCast m).mul hy
 
-/-- If `γ ∈ S`, `p ≠ 0` and `l γ'` is an algebraic integer for every `γ' ∈ S`, then at every point
-`γ'` of `S` the sum of all derivatives of `auxPoly S l p γ` is, up to `p` times an algebraic
-integer, equal to `(l ^ t ∏_{γ'' ∈ S, γ'' ≠ γ} (γ - γ'')) ^ p` if `γ' = γ` and to `0` otherwise. -/
+/-- If $`\gamma \in S`, $`p \ne 0` and $`l \gamma'` is an algebraic integer for every
+$`\gamma' \in S`, then at every point {lean}`γ'` of {lean}`S` the sum of all derivatives of
+{lean}`auxPoly S l p γ` is, up to {lean}`p` times an algebraic integer, equal to
+$`(l^t \prod_{\gamma'' \in S, \gamma'' \ne \gamma} (\gamma - \gamma''))^p` if $`\gamma' = \gamma`
+and to $`0` otherwise. -/
 theorem exists_eval_sumIDeriv_auxPoly_eq [CharZero K] {S : Finset K} {l p : ℕ} {γ : K}
     (hγ : γ ∈ S) (hp : p ≠ 0) (hS : ∀ γ' ∈ S, IsIntegral ℤ ((l : K) * γ')) {γ' : K}
     (hγ' : γ' ∈ S) :

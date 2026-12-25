@@ -8,41 +8,45 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Analysis.Normed.Module.Dual.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discrete inf-sup condition
 
-Let `A : V →L[𝕜] StrongDual 𝕜 W` be a bounded bilinear form, `A v w = a(v, w)`, and let
-`X ≤ V` (the trial space) and `Y ≤ W` (the test space) be subspaces. The Galerkin, or
-Petrov–Galerkin, approximation of `A u = ℓ` asks for `u_h ∈ X` with `a(u_h, w) = ℓ(w)` for
-every `w ∈ Y`, that is `(A u_h).comp Y.subtypeL = ℓ.comp Y.subtypeL`. The relevant operator is
-`v ↦ (A v).comp Y.subtypeL` from `X` to `Y⋆`, and the norm of `(A v).comp Y.subtypeL` is the
-supremum of `|a(v, w)| / ‖w‖` over nonzero `w ∈ Y` when `Y` is nontrivial.
-For the zero test space this norm is zero. The *discrete inf-sup condition* with constant `α`
-is `α ‖v‖ ≤ ‖(A v).comp Y.subtypeL‖` for every `v ∈ X`.
+Let $`A`, a continuous $`\Bbbk`-linear map from $`V` to {name}`StrongDual` $`\Bbbk` $`W`, be a
+bounded bilinear form, $`A(v)(w) = a(v, w)`, and let $`X \le V` (the trial space) and $`Y \le W`
+(the test space) be subspaces. The Galerkin, or Petrov–Galerkin, approximation of
+$`A u = \mathcal{l}` asks for $`u_h \in X` with $`a(u_h, w) = \mathcal{l}(w)` for every $`w \in Y`,
+that is $`A(u_h)|_Y = \ell|_Y`. The relevant operator is $`v \mapsto A(v)|_Y` from $`X` to
+$`Y^\star`, and the norm of $`A(v)|_Y` is the supremum of $`|a(v, w)| / \|w\|` over nonzero
+$`w \in Y` when $`Y` is nontrivial. For the zero test space this norm is zero. The _discrete inf-sup
+condition_ with constant $`\alpha` is $`\alpha \|v\| \le \|A(v)|_Y\|` for every $`v \in X`.
 
 ## Main results
 
-* `ContinuousLinearMap.injective_restrict_iff`: for finite-dimensional `X`, the discrete operator
-  is injective if and only if the discrete inf-sup condition holds with some `α > 0`.
-* `ContinuousLinearMap.sub_mul_norm_le_norm_starProjection_of_le_re_inner`: a test operator
+* {forward}`ContinuousLinearMap.injective_restrict_iff`: for finite-dimensional $`X`, the discrete
+  operator is injective if and only if the discrete inf-sup condition holds with some $`\alpha > 0`.
+* {forward}`ContinuousLinearMap.sub_mul_norm_le_norm_starProjection_of_le_re_inner`: a test operator
   gives a discrete inf-sup bound on a real or complex inner product space.
-* `ContinuousLinearMap.bijective_restrict_iff`: for finite-dimensional `X` and `Y`, the discrete
-  problem is uniquely solvable for all data if and only if `X` and `Y` have the same dimension and
-  the discrete inf-sup condition holds with some `α > 0`.
-* `ContinuousLinearMap.infSup_restrict_of_coercive`: a coercive form satisfies the discrete
-  inf-sup condition on every subspace `X`, with `Y = X` and the coercivity constant.
-* `ContinuousLinearMap.infSup_restrict_of_fortin`: **Fortin's criterion**. If `A` satisfies the
-  inf-sup condition with constant `α` on `X` and `P : W → Y` preserves `a(v, ·)` for `v ∈ X`
-  with `γ ‖P w‖ ≤ ‖w‖`, the discrete bound holds for arbitrary `γ` and gives a positive
-  inf-sup constant `γ α` when `γ > 0`. No linearity of `P` is needed.
+* {forward}`ContinuousLinearMap.bijective_restrict_iff`: for finite-dimensional $`X` and $`Y`, the
+  discrete problem is uniquely solvable for all data if and only if $`X` and $`Y` have the same
+  dimension and the discrete inf-sup condition holds with some $`\alpha > 0`.
+* {forward}`ContinuousLinearMap.infSup_restrict_of_coercive`: a coercive form satisfies the discrete
+  inf-sup condition on every subspace $`X`, with $`Y = X` and the coercivity constant.
+* {forward}`ContinuousLinearMap.infSup_restrict_of_fortin`: *Fortin's criterion*. If $`A` satisfies
+  the inf-sup condition with constant $`\alpha` on $`X` and $`P : W \to Y` preserves $`a(v, \cdot)`
+  for $`v \in X` with $`\gamma \|P w\| \le \|w\|`, the discrete bound holds for arbitrary $`\gamma`
+  and gives a positive inf-sup constant $`\gamma \alpha` when $`\gamma > 0`. No linearity of $`P` is
+  needed.
 
 ## References
 
 * A. Ern and J.-L. Guermond, *Finite Elements II: Galerkin Approximation, Elliptic and Mixed
   PDEs*, Springer, 2021: Theorem 26.6 (discrete well-posedness), Example 26.4 (coercive forms)
   and Lemma 26.9 (i) (Fortin's criterion).
-* D. Boffi, F. Brezzi and M. Fortin, *Mixed Finite Element Methods and Applications*,
+* D. Boffi, F. Brezzi and M. Fortin, _Mixed Finite Element Methods and Applications_,
   Springer, 2013, Proposition 5.4.2.
 -/
 
@@ -57,9 +61,9 @@ section CompleteField
 variable {𝕜 V W : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedAddCommGroup W] [NormedSpace 𝕜 W]
 
-/-- **Injectivity is the discrete inf-sup condition.** For a finite-dimensional trial space
-`X ≤ V`, the discrete operator `v ↦ (A v).comp Y.subtypeL` from `X` to `Y⋆` is injective if and
-only if the discrete inf-sup condition holds with some `α > 0`. -/
+/-- *Injectivity is the discrete inf-sup condition.* For a finite-dimensional trial space
+$`X \le V`, the discrete operator $`v \mapsto A(v)|_Y` from {lean}`X` to $`Y^\star` is injective if
+and only if the discrete inf-sup condition holds with some $`\alpha > 0`. -/
 theorem injective_restrict_iff (A : V →L[𝕜] StrongDual 𝕜 W) (X : Submodule 𝕜 V)
     (Y : Submodule 𝕜 W) [FiniteDimensional 𝕜 X] :
     Injective (fun v : X ↦ (A v).comp Y.subtypeL) ↔
@@ -73,9 +77,10 @@ theorem injective_restrict_iff (A : V →L[𝕜] StrongDual 𝕜 W) (X : Submodu
   exact ⟨fun ⟨K, _, hK⟩ ↦ ⟨K, hK⟩,
     fun ⟨K, hK⟩ ↦ ⟨K + 1, by positivity, fun x y ↦ (hK x y).trans (by gcongr; simp)⟩⟩
 
-/-- **Discrete well-posedness.** For finite-dimensional subspaces `X ≤ V` and `Y ≤ W`, the
-discrete operator `v ↦ (A v).comp Y.subtypeL` from `X` to `Y⋆` is bijective if and only if
-`finrank X = finrank Y` and the discrete inf-sup condition holds with some `α > 0`. -/
+/-- *Discrete well-posedness.* For finite-dimensional subspaces $`X \le V` and $`Y \le W`, the
+discrete operator $`v \mapsto A(v)|_Y` from {lean}`X` to $`Y^\star` is bijective if and only if
+$`\operatorname{finrank}(X) = \operatorname{finrank}(Y)` and the discrete inf-sup condition holds
+with some $`\alpha > 0`. -/
 theorem bijective_restrict_iff (A : V →L[𝕜] StrongDual 𝕜 W) (X : Submodule 𝕜 V)
     (Y : Submodule 𝕜 W) [FiniteDimensional 𝕜 X] [FiniteDimensional 𝕜 Y] :
     Bijective (fun v : X ↦ (A v).comp Y.subtypeL) ↔
@@ -100,10 +105,11 @@ section Field
 variable {𝕜 V W : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup V] [NormedSpace 𝕜 V] [SeminormedAddCommGroup W] [NormedSpace 𝕜 W]
 
-/-- **Fortin's criterion.** Let `A` satisfy the inf-sup condition `α ‖v‖ ≤ ‖A v‖` on the trial
-space `X`, with `α > 0`, and let `P : W → Y` be a Fortin operator: `A v (P w) = A v w` for
-`v ∈ X` and `γ ‖P w‖ ≤ ‖w‖`. The discrete bound holds for arbitrary `γ` and yields a positive
-inf-sup constant `γ α` when `γ > 0`. The map `P` need not be linear. -/
+/-- *Fortin's criterion.* Let {lean}`A` satisfy the inf-sup condition $`\alpha \|v\| \le \|A v\|` on
+the trial space {lean}`X`, with $`\alpha > 0`, and let $`P : W \to Y` be a Fortin operator:
+{lean}`∀ (v : X) (w : W), A v (P w) = A v w` for $`v \in X` and $`\gamma \|P w\| \le \|w\|`. The
+discrete bound holds for arbitrary {lean}`γ` and yields a positive inf-sup constant $`\gamma \alpha`
+when $`\gamma > 0`. The map {lean}`P` need not be linear. -/
 theorem infSup_restrict_of_fortin (A : V →L[𝕜] StrongDual 𝕜 W) (X : Submodule 𝕜 V)
     (Y : Submodule 𝕜 W) (P : W → Y) {α γ : ℝ} (hα : 0 < α)
     (hA : ∀ v : X, α * ‖v‖ ≤ ‖A v‖) (hP : ∀ w, γ * ‖P w‖ ≤ ‖w‖)
@@ -132,9 +138,9 @@ section Real
 
 variable {V : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **Coercivity passes to subspaces.** If `α ‖v‖ ^ 2 ≤ B v v` for every `v`, then on every
-subspace `X` the discrete inf-sup condition holds with the same constant and test space `Y = X`:
-`α ‖v‖ ≤ ‖(B v).comp X.subtypeL‖` for `v ∈ X`. -/
+/-- *Coercivity passes to subspaces.* If $`\alpha \|v\|^2 \le B v v` for every {lean}`v`, then on
+every subspace {lean}`X` the discrete inf-sup condition holds with the same constant and test space
+$`Y = X`: {lean}`∀ v : X, α * ‖v‖ ≤ ‖(B v).comp X.subtypeL‖` for $`v \in X`. -/
 theorem infSup_restrict_of_coercive (B : V →L[ℝ] StrongDual ℝ V) (X : Submodule ℝ V) {α : ℝ}
     (hB : ∀ v, α * ‖v‖ ^ 2 ≤ B v v) :
     ∀ v : X, α * ‖v‖ ≤ ‖(B v).comp X.subtypeL‖ := fun v ↦
@@ -148,9 +154,10 @@ open scoped InnerProductSpace
 
 variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- **A discrete inf-sup bound from a test operator.** Let `α ‖v‖² ≤ re ⟪v - C v, B v⟫` for all
-`v`, and let `P` be the orthogonal projection onto a subspace `X`. Then for `v ∈ X`,
-`(α - ‖(P - 1) C‖ ‖B‖) ‖v‖ ≤ ‖1 - C‖ ‖P B v‖`. -/
+/-- *A discrete inf-sup bound from a test operator.* Let
+$`\alpha \|v\|^2 \le \operatorname{re} \langle v - C v, B v \rangle` for all {lean}`v`, and let $`P`
+be the orthogonal projection onto a subspace {lean}`X`. Then for $`v \in X`,
+$`(\alpha - \|(P - 1) C\| \|B\|) \|v\| \le \|1 - C\| \|P B v\|`. -/
 theorem sub_mul_norm_le_norm_starProjection_of_le_re_inner (B C : H →L[𝕜] H)
     (X : Submodule 𝕜 H) [X.HasOrthogonalProjection] {α : ℝ}
     (hC : ∀ v, α * ‖v‖ ^ 2 ≤ RCLike.re ⟪v - C v, B v⟫_𝕜) {v : H} (hv : v ∈ X) :

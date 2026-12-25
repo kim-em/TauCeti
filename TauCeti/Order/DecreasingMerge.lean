@@ -8,50 +8,54 @@ module
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Data.Fintype.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generalized decreasing merge of two sequences
 
-For bounded sequences `a b : ℕ → α` in a conditionally complete lattice `α` (such as `ℝ≥0`), the
-generalized decreasing merge `TauCeti.decreasingMerge a b` is the sequence of generalized
-decreasing order statistics of the multiset union of the entries of `a` and `b`: its `n`-th term
-is the supremum of the thresholds `r` attained by at least `n + 1` distinct entries, that is, the
-supremum of those `r` for which some injective `q : Fin (n + 1) → ℕ ⊕ ℕ` has
-`r ≤ Sum.elim a b (q i)` for every `i`. In the documentation below this term is written
+For bounded sequences $`a b : \mathbb{N} \to \alpha` in a conditionally complete lattice $`\alpha`
+(such as $`\mathbb{R}\ge0`), the generalized decreasing merge `TauCeti.decreasingMerge a b` is the
+sequence of generalized decreasing order statistics of the multiset union of the entries of $`a` and
+$`b`: its $`n`-th term is the supremum of the thresholds $`r` attained by at least $`n + 1` distinct
+entries, that is, the supremum of those $`r` for which some injective `q : Fin (n + 1) → ℕ ⊕ ℕ` has
+`r ≤ Sum.elim a b (q i)` for every $`i`. In the documentation below this term is written
 `(a ⊔↓ b)ₙ`.
 
-This is the operation that computes the approximation numbers of an orthogonal block sum from
-those of its blocks (see `TauCeti.Analysis.OperatorIdeal.ApproximationNumber.BlockSum`). It is not
-required to enumerate every entry of the union: if `a` is constant with value `1` and `b` is
-constant with value `0`, then the merge is constant with value `1`, and the entries of `b` never
-appear. This is the right behaviour for noncompact blocks, whose approximation numbers can have an
-infinite plateau.
+This is the operation that computes the approximation numbers of an orthogonal block sum from those
+of its blocks (see {module -checked}`TauCeti.Analysis.OperatorIdeal.ApproximationNumber.BlockSum`).
+It is not required to enumerate every entry of the union: if $`a` is constant with value $`1` and
+$`b` is constant with value $`0`, then the merge is constant with value $`1`, and the entries of
+$`b` never appear. This is the right behaviour for noncompact blocks, whose approximation numbers
+can have an infinite plateau.
 
 For antitone sequences in a conditionally complete linear order the threshold condition only
-involves initial segments, so the merge is computed by splitting `n + 1 = i + j` between the two
+involves initial segments, so the merge is computed by splitting $`n + 1 = i + j` between the two
 sequences:
 
-* `TauCeti.exists_injective_forall_le_sumElim_iff`: for antitone `a` and `b`, a threshold is
-  attained by `n + 1` distinct entries exactly when it bounds the first `i` terms of `a` and the
-  first `j` terms of `b` for some `i + j = n + 1`;
-* `TauCeti.not_exists_add_eq_forall_le_iff`: in a linear order, no such split exists for `s`
-  exactly when `aᵢ < s` and `bⱼ < s` for some `i + j ≤ n`;
-* `TauCeti.le_decreasingMerge_iff`: `r ≤ (a ⊔↓ b)ₙ` exactly when, for some `i + j = n + 1`, the
-  first `i` terms of `a` and the first `j` terms of `b` are all at least `r`;
-* `TauCeti.decreasingMerge_lt_iff`: `(a ⊔↓ b)ₙ < s` exactly when `aᵢ < s` and `bⱼ < s` for some
-  `i + j ≤ n`.
+* {forward}`TauCeti.exists_injective_forall_le_sumElim_iff`: for antitone $`a` and $`b`, a threshold
+  is attained by $`n + 1` distinct entries exactly when it bounds the first $`i` terms of $`a` and
+  the first $`j` terms of $`b` for some $`i + j = n + 1`;
+* {forward}`TauCeti.not_exists_add_eq_forall_le_iff`: in a linear order, no such split exists for
+  $`s` exactly when $`a_i < s` and $`b_j < s` for some $`i + j \le n`;
+* {forward}`TauCeti.le_decreasingMerge_iff`: `r ≤ (a ⊔↓ b)ₙ` exactly when, for some
+  $`i + j = n + 1`, the first $`i` terms of $`a` and the first $`j` terms of $`b` are all at least
+  $`r`;
+* {forward}`TauCeti.decreasingMerge_lt_iff`: `(a ⊔↓ b)ₙ < s` exactly when $`a_i < s` and $`b_j < s`
+  for some $`i + j \le n`.
 
 In particular the supremum defining the merge is attained for antitone sequences.
 
-The merge is symmetric (`TauCeti.decreasingMerge_comm`) and antitone for bounded sequences
-(`TauCeti.antitone_decreasingMerge`), and for antitone sequences its zeroth term is
-`max (a 0) (b 0)` (`TauCeti.decreasingMerge_zero`).
+The merge is symmetric ({forward}`TauCeti.decreasingMerge_comm`) and antitone for bounded sequences
+({forward}`TauCeti.antitone_decreasingMerge`), and for antitone sequences its zeroth term is
+$`\max(a(0), b(0))` ({forward}`TauCeti.decreasingMerge_zero`).
 
 ## References
 
-* I. C. Gohberg, M. G. Krein, *Introduction to the Theory of Linear Nonselfadjoint Operators*,
+* I. C. Gohberg, M. G. Krein, _Introduction to the Theory of Linear Nonselfadjoint Operators_,
   Translations of Mathematical Monographs 18, AMS (1969), Chapter II.
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge Studies in Advanced Mathematics 13,
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge Studies in Advanced Mathematics 13,
   Cambridge University Press (1987), Chapter 2.
 -/
 
@@ -65,23 +69,24 @@ section Lattice
 
 variable [ConditionallyCompleteLattice α] {a b : ℕ → α} {n : ℕ} {r : α}
 
-/-- The **generalized decreasing merge** of two sequences `a b : ℕ → α`: its `n`-th term is the
-supremum of the thresholds `r` attained by at least `n + 1` distinct entries of the multiset union
-of `a` and `b`, that is, by `Sum.elim a b` at `n + 1` distinct indices of `ℕ ⊕ ℕ`.
+/-- The *generalized decreasing merge* of two sequences $`a b : \mathbb{N} \to \alpha`: its
+{lean}`n`-th term is the supremum of the thresholds $`r` attained by at least $`n + 1` distinct
+entries of the multiset union of {lean}`a` and {lean}`b`, that is, by {lean}`Sum.elim a b` at
+$`n + 1` distinct indices of $`\mathbb{N} \oplus \mathbb{N}`.
 
 It is meaningful for bounded sequences; for antitone sequences in a linear order it is computed by
-`TauCeti.le_decreasingMerge_iff` and `TauCeti.decreasingMerge_lt_iff`. -/
+{forward}`TauCeti.le_decreasingMerge_iff` and {forward}`TauCeti.decreasingMerge_lt_iff`. -/
 noncomputable def decreasingMerge (a b : ℕ → α) (n : ℕ) : α :=
   sSup {r | ∃ q : Fin (n + 1) → ℕ ⊕ ℕ, Function.Injective q ∧ ∀ i, r ≤ Sum.elim a b (q i)}
 
-/-- Unfolding `TauCeti.decreasingMerge`. -/
+/-- Unfolding {name}`TauCeti.decreasingMerge`. -/
 theorem decreasingMerge_def (a b : ℕ → α) (n : ℕ) :
     decreasingMerge a b n =
       sSup {r | ∃ q : Fin (n + 1) → ℕ ⊕ ℕ, Function.Injective q ∧ ∀ i, r ≤ Sum.elim a b (q i)} :=
   (rfl)
 
-/-- A threshold attained by `n + 1` distinct entries of two bounded sequences is at most the
-`n`-th term of their merge. -/
+/-- A threshold attained by $`n + 1` distinct entries of two bounded sequences is at most the
+{lean}`n`-th term of their merge. -/
 theorem le_decreasingMerge (ha : BddAbove (Set.range a)) (hb : BddAbove (Set.range b))
     {q : Fin (n + 1) → ℕ ⊕ ℕ} (hq : Function.Injective q) (hr : ∀ i, r ≤ Sum.elim a b (q i)) :
     r ≤ decreasingMerge a b n := by
@@ -105,8 +110,8 @@ theorem decreasingMerge_comm (a b : ℕ → α) : decreasingMerge a b = decreasi
   rw [decreasingMerge_def, decreasingMerge_def]
   exact congrArg sSup (Set.ext fun r ↦ ⟨key, key⟩)
 
-/-- The `n`-th term of the merge is at most every common upper bound of the thresholds attained
-by `n + 1` distinct entries. -/
+/-- The {lean}`n`-th term of the merge is at most every common upper bound of the thresholds
+attained by $`n + 1` distinct entries. -/
 theorem decreasingMerge_le {c : α}
     (h : ∀ r (q : Fin (n + 1) → ℕ ⊕ ℕ), Function.Injective q →
       (∀ i, r ≤ Sum.elim a b (q i)) → r ≤ c) :
@@ -129,8 +134,9 @@ section Preorder
 
 variable [Preorder α] {a b : ℕ → α} {n : ℕ} {r : α}
 
-/-- For antitone sequences, a threshold is attained by `n + 1` distinct entries exactly when it
-bounds the first `i` terms of `a` and the first `j` terms of `b` for some `i + j = n + 1`. -/
+/-- For antitone sequences, a threshold is attained by $`n + 1` distinct entries exactly when it
+bounds the first $`i` terms of {lean}`a` and the first $`j` terms of {lean}`b` for some
+$`i + j = n + 1`. -/
 theorem exists_injective_forall_le_sumElim_iff (ha : Antitone a) (hb : Antitone b) :
     (∃ q : Fin (n + 1) → ℕ ⊕ ℕ, Function.Injective q ∧ ∀ i, r ≤ Sum.elim a b (q i)) ↔
       ∃ i j, i + j = n + 1 ∧ (∀ k < i, r ≤ a k) ∧ ∀ k < j, r ≤ b k := by
@@ -170,8 +176,8 @@ theorem exists_injective_forall_le_sumElim_iff (ha : Antitone a) (hb : Antitone 
 
 end Preorder
 
-/-- No split `i + j = n + 1` has `s` bounding the first `i` terms of `a` and the first `j` terms
-of `b` exactly when `aᵢ < s` and `bⱼ < s` for some `i + j ≤ n`. -/
+/-- No split $`i + j = n + 1` has {lean}`s` bounding the first $`i` terms of {lean}`a` and the first
+$`j` terms of {lean}`b` exactly when $`a_i < s` and $`b_j < s` for some $`i + j \le n`. -/
 theorem not_exists_add_eq_forall_le_iff [LinearOrder α] {a b : ℕ → α} {n : ℕ} {s : α} :
     (¬∃ i j, i + j = n + 1 ∧ (∀ k < i, s ≤ a k) ∧ ∀ k < j, s ≤ b k) ↔
       ∃ i j, i + j ≤ n ∧ a i < s ∧ b j < s := by
@@ -201,9 +207,9 @@ section LinearOrder
 
 variable [ConditionallyCompleteLinearOrder α] {a b : ℕ → α} {n : ℕ} {r s : α}
 
-/-- For antitone sequences, `r ≤ (a ⊔↓ b)ₙ` exactly when `r` bounds the first `i` terms of `a` and
-the first `j` terms of `b` for some `i + j = n + 1`. In particular the supremum defining the merge
-is attained. -/
+/-- For antitone sequences, `r ≤ (a ⊔↓ b)ₙ` exactly when {lean}`r` bounds the first $`i` terms of
+{lean}`a` and the first $`j` terms of {lean}`b` for some $`i + j = n + 1`. In particular the
+supremum defining the merge is attained. -/
 theorem le_decreasingMerge_iff (ha : Antitone a) (hb : Antitone b) :
     r ≤ decreasingMerge a b n ↔ ∃ i j, i + j = n + 1 ∧ (∀ k < i, r ≤ a k) ∧ ∀ k < j, r ≤ b k := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -235,8 +241,8 @@ theorem decreasingMerge_zero (ha : Antitone a) (hb : Antitone b) :
   · exact (le_decreasingMerge_iff ha hb).mpr ⟨0, 1, rfl, fun _ h ↦ absurd h (Nat.not_lt_zero _),
       fun k hk ↦ by rw [Nat.lt_one_iff.mp hk]⟩
 
-/-- For antitone sequences, `(a ⊔↓ b)ₙ < s` exactly when `aᵢ < s` and `bⱼ < s` for some
-`i + j ≤ n`. -/
+/-- For antitone sequences, `(a ⊔↓ b)ₙ < s` exactly when $`a_i < s` and $`b_j < s` for some
+$`i + j \le n`. -/
 theorem decreasingMerge_lt_iff (ha : Antitone a) (hb : Antitone b) :
     decreasingMerge a b n < s ↔ ∃ i j, i + j ≤ n ∧ a i < s ∧ b j < s := by
   rw [← not_le, le_decreasingMerge_iff ha hb, not_exists_add_eq_forall_le_iff]

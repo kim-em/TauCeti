@@ -15,48 +15,54 @@ import TauCeti.Analysis.Complex.ExpPolynomial.TaylorCoeff
 import TauCeti.NumberTheory.Transcendental.AuxiliaryFunction
 import TauCeti.NumberTheory.Transcendental.Baker.TaylorCoeff
 import TauCeti.NumberTheory.Transcendental.SchneiderLang.Liouville
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schneider–Lang auxiliary function and its first vanishing
 
-The transcendence criterion of Schneider and Lang on `ℂ^d₀ × (ℂˣ)^d₁` is proved by an auxiliary
-function `F(z) = ∑_λ p_λ z ^ {τ_λ} exp ((t_λ x) · z)` with integer coefficients, built from
-exponential monomials whose exponents `τ_λ` live on the first `d₀` coordinates and are at most
-`T₀`, and whose frequency multipliers `t_λ` are at most `T₁`. This file carries out steps 3 and 4
-of Waldschmidt's direct proof: the construction of `F` and its first vanishing.
+The transcendence criterion of Schneider and Lang on $`\mathbb{C}^d_0 \times (\mathbb{C}^x)^d_1` is
+proved by an auxiliary function
+$`F(z) = \sum_{\lambda} p_{\lambda} z^{\tau_{\lambda}} \exp((t_{\lambda} x) \cdot z)` with integer
+coefficients, built from exponential monomials whose exponents $`\tau_{\lambda}` live on the first
+$`d_0` coordinates and are at most $`T_0`, and whose frequency multipliers $`t_{\lambda}` are at
+most $`T_1`. This file carries out steps 3 and 4 of Waldschmidt's direct proof: the construction of
+$`F` and its first vanishing.
 
-Fix a constant `c₁ ≥ 1` for Liouville's estimate (4.14). Under Waldschmidt's conditions (4.15)
-and (4.17) on the integer parameters `T₀, T₁, S₀, S₁` and the real `E ≥ e`, the small-value
-construction (`TauCeti.exists_ne_zero_int_norm_sum_le`) on the polydiscs of radii `c₂ S₁` and
-`c₂ S₁ E` gives integers `p_λ`, not all zero, with `|p_λ| ≤ e ^ N`, such that
-`|F| ≤ e ^ (-U)` on the polydisc of radius `c₂ S₁`, where `U = c₃ L ^ (1 / n) log E` and
-`N = U / (2 c₁)`. The linear independence of exponential monomials makes `F` nonzero. At a grid
-point `s y = ∑ⱼ sⱼ yⱼ` with all `sⱼ < S₁`, Cauchy's inequality
-(`TauCeti.Baker.norm_mDeriv_le`) bounds `|D^σ F(s y)|` by `S₀ ^ ‖σ‖ e ^ (-U)` when every
-`σ_v < S₀`. Liouville's estimate bounds a nonzero value from below, and (4.17) makes the two
-incompatible, so `D^σ F(s y) = 0`
-(`TauCeti.SchneiderLang.exists_ne_zero_int_mDeriv_eq_zero`). Condition (4.18) bounds the
-coefficient budget `N` by `(S₀ S₁ / (2 n)) log E'` for every `E' ≥ E`, the form in which the
+Fix a constant $`c_1 \ge 1` for Liouville's estimate (4.14). Under Waldschmidt's conditions (4.15)
+and (4.17) on the integer parameters $`T_0, T_1, S_0, S_1` and the real $`E \ge e`, the small-value
+construction ({name}`TauCeti.exists_ne_zero_int_norm_sum_le`) on the polydiscs of radii $`c_2 S_1`
+and $`c_2 S_1 E` gives integers $`p_{\lambda}`, not all zero, with $`|p_{\lambda}| \le e^{N}`, such
+that $`|F| \le e^{-U}` on the polydisc of radius $`c_2 S_1`, where $`U = c_3 L^{1 / n} \log E` and
+$`N = U / (2 c_1)`. The linear independence of exponential monomials makes $`F` nonzero. At a grid
+point $`s y = \sum_j s_j y_j` with all $`s_j < S_1`, Cauchy's inequality
+({name}`TauCeti.Baker.norm_mDeriv_le`) bounds $`|D^{\sigma} F(s y)|` by $`S_0^{\|\sigma\|} e^{-U}`
+when every $`\sigma_v < S_0`. Liouville's estimate bounds a nonzero value from below, and (4.17)
+makes the two incompatible, so $`D^{\sigma} F(s y) = 0`
+({forward}`TauCeti.SchneiderLang.exists_ne_zero_int_mDeriv_eq_zero`). Condition (4.18) bounds the
+coefficient budget $`N` by $`(S_0 S_1 / (2 n)) \log E'` for every $`E' \ge E`, the form in which the
 extrapolation step uses it.
 
 The construction is stated for any finite family of exponential monomials with distinct
-exponent–multiplier pairs, of total degree at most `d₀ T₀`, with multipliers at most `T₁` and at
-most `(T₀ + 1) ^ d₀ (T₁ + 1) ^ d₁` members, given a Liouville constant for that family. The two
-budgets `T₀` and `T₁` stay independent. For the family of the criterion, indexed by
-`(Fin d₀ → Fin (T₀ + 1)) × (Fin d₁ → Fin (T₁ + 1))`, and for `T₁ ≥ 2`, the constant is supplied by
-`TauCeti.SchneiderLang.exists_le_log_norm_mDeriv_auxiliaryExponent`, a specialization of
-`TauCeti.SchneiderLang.exists_le_log_norm_mDeriv`.
+exponent–multiplier pairs, of total degree at most $`d_0 T_0`, with multipliers at most $`T_1` and
+at most $`(T_0 + 1)^d_0 (T_1 + 1)^d_1` members, given a Liouville constant for that family. The two
+budgets $`T_0` and $`T_1` stay independent. For the family of the criterion, indexed by
+{forward_lean}`(Fin d₀ → Fin (T₀ + 1)) × (Fin d₁ → Fin (T₁ + 1))`, and for $`T_1 \ge 2`, the
+constant is supplied by
+{forward}`TauCeti.SchneiderLang.exists_le_log_norm_mDeriv_auxiliaryExponent`, a specialization of
+{name}`TauCeti.SchneiderLang.exists_le_log_norm_mDeriv`.
 
 ## Main results
 
-* `TauCeti.SchneiderLang.exists_ne_zero_int_mDeriv_eq_zero`: the auxiliary function, its
+* {forward}`TauCeti.SchneiderLang.exists_ne_zero_int_mDeriv_eq_zero`: the auxiliary function, its
   smallness and its vanishing on the grid (Waldschmidt, §4.6, steps 3 and 4).
-* `TauCeti.SchneiderLang.exists_le_log_norm_mDeriv_auxiliaryExponent`: Liouville's
-  estimate (4.14) for the auxiliary family with independent budgets `T₀` and `T₁`.
+* {forward}`TauCeti.SchneiderLang.exists_le_log_norm_mDeriv_auxiliaryExponent`: Liouville's
+  estimate (4.14) for the auxiliary family with independent budgets $`T_0` and $`T_1`.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Grundlehren der
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Grundlehren der
   mathematischen Wissenschaften 326, Springer, 2000, §4.6, pp. 136–139.
 -/
 
@@ -69,7 +75,7 @@ namespace TauCeti.SchneiderLang
 
 /-! ### The numerical consequences of the parameter conditions -/
 
-/-- The choice `c₃ = c₄ ^ (1 / n) 6 ^ (-1 - 1 / n)` gives `c₃ ^ n 6 ^ (n + 1) = c₄`. -/
+/-- The choice $`c_3 = c_4^{1 / n} 6^{-1 - 1 / n}` gives $`c_3^n 6^{n + 1} = c_4`. -/
 private theorem rpow_inv_mul_rpow_pow_mul_pow {n : ℕ} (hn : n ≠ 0) {c : ℝ} (hc : 0 ≤ c) :
     (c ^ (n⁻¹ : ℝ) * 6 ^ (-1 - (n⁻¹ : ℝ))) ^ n * 6 ^ (n + 1) = c := by
   have hn' : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.2 hn
@@ -81,8 +87,8 @@ private theorem rpow_inv_mul_rpow_pow_mul_pow {n : ℕ} (hn : n ≠ 0) {c : ℝ}
     ring
   rw [this, Real.rpow_zero, mul_one]
 
-/-- If `c₃ ^ n 6 ^ (n + 1) = c₄`, `c₄ c₁ = 1 / 2` and `L ≥ 6 ^ (2n + 2) n ^ (2n) c₁`, then
-`c₃ L ^ (1 / n) ≥ 6`. -/
+/-- If $`c_3^n 6^{n + 1} = c_4`, $`c_4 c_1 = 1 / 2` and $`L \ge 6^{2n + 2} n^{2n} c_1`, then
+$`c_3 L^{1 / n} \ge 6`. -/
 private theorem six_le_mul_rpow_inv {n : ℕ} (hn : n ≠ 0) {c₁ c₃ c₄ L : ℝ} (hc₃ : 0 ≤ c₃)
     (hc₃n : c₃ ^ n * 6 ^ (n + 1) = c₄) (hc₄c₁ : c₄ * c₁ = 1 / 2)
     (hL : 6 ^ (2 * n + 2) * n ^ (2 * n) * c₁ ≤ L) :
@@ -109,9 +115,9 @@ private theorem six_le_mul_rpow_inv {n : ℕ} (hn : n ≠ 0) {c₁ c₃ c₄ L :
   exact (pow_le_pow_iff_left₀ (by norm_num) (by positivity) hn).1
     (le_of_mul_le_mul_right hpow (by positivity))
 
-/-- The counting condition of the small-value construction: with `U = c₃ L ^ (1 / n) λ`,
-`N = c₄ U`, `c₃ ^ n 6 ^ (n + 1) = c₄` and `c₄ ≤ 1`, one has
-`(2 (N + U + U)) ^ (n + 1) ≤ L N λ ^ n`. -/
+/-- The counting condition of the small-value construction: with $`U = c_3 L^{1 / n} \lambda`,
+$`N = c_4 U`, $`c_3^n 6^{n + 1} = c_4` and $`c_4 \le 1`, one has
+$`(2 (N + U + U))^{n + 1} \le L N \lambda^{n}`. -/
 private theorem two_mul_add_add_pow_le {n : ℕ} {c₃ c₄ L lE U N : ℝ}
     (hc₄1 : c₄ ≤ 1) (hc₃n : c₃ ^ n * 6 ^ (n + 1) = c₄) (hL0 : 0 ≤ L) (hU0 : 0 ≤ U)
     (hU : U = c₃ * L ^ (n⁻¹ : ℝ) * lE) (hN : N = c₄ * U) (hc₄0 : 0 ≤ c₄) :
@@ -128,9 +134,9 @@ private theorem two_mul_add_add_pow_le {n : ℕ} {c₃ c₄ L lE U N : ℝ}
     _ ≤ 6 ^ (n + 1) * (U ^ n * U) := by gcongr; linarith
     _ = L * N * lE ^ n := by rw [hUn, hN, ← hc₃n]; ring
 
-/-- The growth exponent of the auxiliary family on the polydisc of radius `R = c₂ X` is at most
-`c₆ (T₀ log X + T₁ X)`, where `c₆ = c₂ (d₀ + d₁ + A)`, as soon as `c₂ ≥ 2` and
-`log X ≥ 1 + log 2`. -/
+/-- The growth exponent of the auxiliary family on the polydisc of radius $`R = c_2 X` is at most
+$`c_6 (T_0 \log X + T_1 X)`, where $`c_6 = c_2 (d_0 + d_1 + A)`, as soon as $`c_2 \ge 2` and
+$`\log X \ge 1 + \log 2`. -/
 private theorem growth_exponent_le {d₀ d₁ T₀ T₁ : ℕ} {c₂ A X : ℝ} (hc₂ : 2 ≤ c₂) (hA : 0 ≤ A)
     (hX0 : 0 < X) (hX : 1 + Real.log 2 ≤ Real.log X) :
     d₀ * T₀ * Real.log (2 * (c₂ * X)) + (d₁ * T₁ + T₁ * A * (c₂ * X)) ≤
@@ -159,9 +165,9 @@ private theorem growth_exponent_le {d₀ d₁ T₀ T₁ : ℕ} {c₂ A X : ℝ} 
     positivity
   linarith
 
-/-- **The growth budget.** Under `L ≤ (T₀ + 1) ^ d₀ (T₁ + 1) ^ d₁`, the sum over the `L` terms of
-the auxiliary family of their bounds on the polydisc of radius `R = c₂ X` is at most `exp U`
-whenever `c₆ (T₀ log X + T₁ X) ≤ U`, with `c₆ = c₂ (d₀ + d₁ + A)`. -/
+/-- *The growth budget.* Under $`L \le (T_0 + 1)^d_0 (T_1 + 1)^d_1`, the sum over the {lean}`L`
+terms of the auxiliary family of their bounds on the polydisc of radius $`R = c_2 X` is at most
+$`\exp U` whenever $`c_6 (T_0 \log X + T_1 X) \le U`, with $`c_6 = c_2 (d_0 + d_1 + A)`. -/
 private theorem mul_pow_mul_exp_le_exp {d₀ d₁ T₀ T₁ : ℕ} {L c₂ A X U : ℝ}
     (hL : L ≤ ((T₀ + 1 : ℕ) : ℝ) ^ d₀ * ((T₁ + 1 : ℕ) : ℝ) ^ d₁) (hc₂ : 2 ≤ c₂) (hA : 0 ≤ A)
     (hX0 : 0 < X) (hX : 1 + Real.log 2 ≤ Real.log X)
@@ -187,9 +193,9 @@ private theorem mul_pow_mul_exp_le_exp {d₀ d₁ T₀ T₁ : ℕ} {L c₂ A X U
         ring
     _ ≤ Real.exp U := Real.exp_le_exp.2 ((growth_exponent_le hc₂ hA hX0 hX).trans h)
 
-/-- **The term bounds.** On the polydisc of radius `R = c₂ S₁ E`, each exponential monomial of
-the family is bounded by `R ^ (d₀ T₀) exp (T₁ (∑ ‖x‖) R)`, and under `(4.15)` the sum of these
-bounds over the family is at most `exp U`. -/
+/-- *The term bounds.* On the polydisc of radius $`R = c_2 S_1 E`, each exponential monomial of the
+family is bounded by $`R^{d_0 T_0} \exp(T_1 (\sum \|x\|) R)`, and under $`(4.15)` the sum of these
+bounds over the family is at most $`\exp U`. -/
 private theorem norm_le_and_sum_le_exp {n d₀ d₁ : ℕ} {Λ : Type*} [Fintype Λ]
     {τ : Λ → Fin n → ℕ} {t : Λ → Fin d₁ → ℕ} {x : Fin d₁ → Fin n → ℂ} {T₀ T₁ S₁ : ℕ}
     (hτ : ∀ a, ∑ v, τ a v ≤ d₀ * T₀) (ht : ∀ a i, t a i ≤ T₁)
@@ -218,8 +224,9 @@ private theorem norm_le_and_sum_le_exp {n d₀ d₁ : ℕ} {Λ : Type*} [Fintype
   exact mul_pow_mul_exp_le_exp (by exact_mod_cast hcard) hc₂ (by positivity) (by positivity)
     hX h415
 
-/-- The terms of the upper bound for a derivative of order `k ≤ n S₀` on the grid are absorbed by
-the matching terms of the left side of `(4.17)`, with the factor `c₁ (n + 1 + log (n + 1))`. -/
+/-- The terms of the upper bound for a derivative of order $`k \le n S_0` on the grid are absorbed
+by the matching terms of the left side of $`(4.17)`, with the factor $`c_1 (n + 1 + \log (n + 1))`.
+-/
 private theorem add_mul_le_mul_mul {n T₀ T₁ S₀ S₁ k : ℕ} {c₁ E : ℝ} (hk : k ≤ n * S₀)
     (hS₀ : 1 ≤ S₀) (hS₁ : 1 ≤ S₁) (hT₁ : 1 ≤ T₁) (hE : Real.exp 1 ≤ E) (hc₁ : 1 ≤ c₁) :
     k * Real.log S₀ + c₁ * (k * Real.log T₁ + T₀ * Real.log (S₁ + k) + T₁ * S₁) ≤
@@ -262,8 +269,9 @@ private theorem add_mul_le_mul_mul {n T₀ T₁ S₀ S₁ k : ℕ} {c₁ E : ℝ
       (le_mul_of_one_le_left (by positivity) (by linarith))
   nlinarith
 
-/-- The final comparison of the first vanishing: an upper bound `log |D^σ F(s y)| ≤ k log S₀ - U`
-and Liouville's lower bound are incompatible with `(4.17)`, for `k = ‖σ‖ ≤ n S₀`. -/
+/-- The final comparison of the first vanishing: an upper bound
+$`\log |D^{\sigma} F(s y)| \le k \log S_0 - U` and Liouville's lower bound are incompatible with
+$`(4.17)`, for $`k = \|\sigma\| \le n S_0`. -/
 private theorem false_of_le_sub {n T₀ T₁ S₀ S₁ k : ℕ} {c₁ c₃ c₇ ℓ E U N : ℝ} (hk : k ≤ n * S₀)
     (hS₀ : 1 ≤ S₀) (hS₁ : 1 ≤ S₁) (hT₁ : 1 ≤ T₁) (hE : Real.exp 1 ≤ E) (hc₁ : 1 ≤ c₁)
     (hc₃ : 0 < c₃) (hc₇ : 2 * c₁ / c₃ * (n + 1 + Real.log (n + 1)) ≤ c₇)
@@ -291,10 +299,10 @@ private theorem false_of_le_sub {n T₀ T₁ S₀ S₁ k : ℕ} {c₁ c₃ c₇ 
 
 /-! ### The three steps -/
 
-/-- **The construction.** With `U = c₃ L ^ (1 / n) log E`, `N = c₄ U` and the growth condition
-`c₆ (T₀ log (S₁ E) + T₁ S₁ E) ≤ U`, the small-value construction on the polydiscs of radii
-`c₂ S₁` and `c₂ S₁ E` gives integers `p_λ`, not all zero, with `|p_λ| ≤ e ^ N` and
-`|F_p| ≤ e ^ (-U)` on the closed polydisc of radius `c₂ S₁`. -/
+/-- *The construction.* With $`U = c_3 L^{1 / n} \log E`, $`N = c_4 U` and the growth condition
+$`c_6 (T_0 \log (S_1 E) + T_1 S_1 E) \le U`, the small-value construction on the polydiscs of radii
+$`c_2 S_1` and $`c_2 S_1 E` gives integers $`p_{\lambda}`, not all zero, with
+$`|p_{\lambda}| \le e^{N}` and $`|F_p| \le e^{-U}` on the closed polydisc of radius $`c_2 S_1`. -/
 private theorem exists_ne_zero_int_norm_le_exp_neg {n d₀ d₁ : ℕ} {Λ : Type*}
     [Fintype Λ] {τ : Λ → Fin n → ℕ} {t : Λ → Fin d₁ → ℕ} {x : Fin d₁ → Fin n → ℂ}
     {T₀ T₁ S₁ : ℕ} (hτ : ∀ a, ∑ v, τ a v ≤ d₀ * T₀) (ht : ∀ a i, t a i ≤ T₁)
@@ -348,10 +356,10 @@ private theorem exists_ne_zero_int_norm_le_exp_neg {n d₀ d₁ : ℕ} {Λ : Typ
       exact two_mul_add_add_pow_le hc₄1 hc₃n hL0 (by linarith) hU hN hc₄0)
   exact ⟨p, hp0, hpN, fun z hz ↦ hsmall z (mem_closedBall_zero_iff.2 hz)⟩
 
-/-- **Vanishing on the grid.** Let `f` be entire with `|f| ≤ e ^ (-U)` on the closed polydisc of
-radius `c₂ S₁ ≥ (∑ⱼ ‖yⱼ‖ + 2) S₁`, and let `σ, s ∈ ℕⁿ` with every `σ_v < S₀` and every `sⱼ < S₁`.
-If Liouville's lower bound holds for a nonzero `D^σ f(s y)`, then (4.17) forces
-`D^σ f(s y) = 0`. -/
+/-- *Vanishing on the grid.* Let {lean}`f` be entire with $`|f| \le e^{-U}` on the closed polydisc
+of radius $`c_2 S_1 \ge (\sum_j \|y_j\| + 2) S_1`, and let $`\sigma, s \in \mathbb{N}^n` with every
+$`\sigma_v < S_0` and every $`s_j < S_1`. If Liouville's lower bound holds for a nonzero
+$`D^{\sigma} f(s y)`, then (4.17) forces $`D^{\sigma} f(s y) = 0`. -/
 private theorem mDeriv_eq_zero_of_norm_le_exp_neg {n : ℕ} (hn : 0 < n)
     {f : (Fin n → ℂ) → ℂ} (hf : Differentiable ℂ f) {y : Fin n → Fin n → ℂ} {T₀ T₁ S₀ S₁ : ℕ}
     {c₁ c₂ c₃ c₇ ℓ E U N : ℝ} (hT₁ : 1 ≤ T₁) (hc₁ : 1 ≤ c₁) (hc₂ : ∑ j, ‖y j‖ + 2 ≤ c₂)
@@ -404,9 +412,9 @@ private theorem mDeriv_eq_zero_of_norm_le_exp_neg {n : ℕ} (hn : 0 < n)
     simpa using Finset.sum_le_card_nsmul univ σ S₀ fun v _ ↦ (hσ v).le
   exact false_of_le_sub hk hS₀ hS₁ hT₁ hE hc₁ hc₃ hc₇ h417 hU hN ((hlow hne).trans hlog)
 
-/-- The dimension is positive: in `ℂ⁰` there are no `ℚ`-linearly independent vectors, so a family
-of exponential monomials with distinct exponent–multiplier pairs has at most one member, while
-`L ≥ 6 ^ (2n + 2) n ^ (2n) c₁ ≥ 36` when `n = 0`. -/
+/-- The dimension is positive: in $`\mathbb{C}^0` there are no $`\mathbb{Q}`-linearly independent
+vectors, so a family of exponential monomials with distinct exponent–multiplier pairs has at most
+one member, while $`L \ge 6^{2n + 2} n^{2n} c_1 \ge 36` when $`n = 0`. -/
 private theorem pos_of_linearIndependent {n d₁ : ℕ} {Λ : Type*} [Fintype Λ]
     {τ : Λ → Fin n → ℕ} {t : Λ → Fin d₁ → ℕ} (hτt : Function.Injective fun a ↦ (τ a, t a))
     {x : Fin d₁ → Fin n → ℂ} (hx : LinearIndependent ℚ x) {c₁ : ℝ} (hc₁ : 1 ≤ c₁)
@@ -422,27 +430,31 @@ private theorem pos_of_linearIndependent {n d₁ : ℕ} {Λ : Type*} [Fintype Λ
 
 /-! ### The auxiliary function and its first vanishing -/
 
-/-- **The auxiliary function of the Schneider–Lang criterion and its first vanishing**
-(Waldschmidt, §4.6, steps 3 and 4). Let `F_p(z) = ∑_λ p_λ z ^ {τ_λ} exp ((t_λ x) · z)` for
-`p : Λ → ℤ`, where `t_λ x = ∑ᵢ t_{λ,i} xᵢ`, the `xᵢ ∈ ℂⁿ` are `ℚ`-linearly independent, the pairs
-`(τ_λ, t_λ)` are pairwise distinct, every `τ_λ` has total degree at most `d₀ T₀`, every `t_{λ,i}`
-is at most `T₁ ≥ 1`, and `L = card Λ ≤ (T₀ + 1) ^ d₀ (T₁ + 1) ^ d₁`. Fix `c₁ ≥ 1` for which
-Liouville's estimate (4.14) holds for this family at coefficient budget `N` and grid points
-`s y = ∑ⱼ sⱼ yⱼ` with all `sⱼ < S₁` (for the family of the criterion and `T₁ ≥ 2` this is
-`TauCeti.SchneiderLang.exists_le_log_norm_mDeriv_auxiliaryExponent`). Put `c₄ = 1 / (2 c₁)`,
-`c₃ = c₄ ^ (1 / n) 6 ^ (-1 - 1 / n)`, take `c₂ ≥ ∑ⱼ ‖yⱼ‖ + 2` (sup norms),
-`c₇ ≥ (2 c₁ / c₃) (n + 1 + log (n + 1))` and `c₈ ≥ 2 n c₃`, and let `S₁ ≥ 2`, `E ≥ e` and
-`L ≥ 6 ^ (2n + 2) n ^ (2n) c₁` satisfy Waldschmidt's conditions
+/-- *The auxiliary function of the Schneider–Lang criterion and its first vanishing* (Waldschmidt,
+§4.6, steps 3 and 4). Let
+$`F_p(z) = \sum_{\lambda} p_{\lambda} z^{\tau_{\lambda}} \exp((t_{\lambda} x) \cdot z)` for
+$`p : \Lambda \to \mathbb{Z}`, where $`t_{\lambda} x = \sum_i t_{\lambda,i} x_i`, the
+$`x_i \in \mathbb{C}^n` are $`\mathbb{Q}`-linearly independent, the pairs
+$`(\tau_{\lambda}, t_{\lambda})` are pairwise distinct, every $`\tau_{\lambda}` has total degree at
+most $`d_0 T_0`, every $`t_{\lambda,i}` is at most $`T_1 \ge 1`, and
+$`L = \operatorname{card} \Lambda \le (T_0 + 1)^d_0 (T_1 + 1)^d_1`. Fix $`c_1 \ge 1` for which
+Liouville's estimate (4.14) holds for this family at coefficient budget {lean}`N` and grid points
+$`s y = \sum_j s_j y_j` with all $`s_j < S_1` (for the family of the criterion and $`T_1 \ge 2` this
+is {forward}`TauCeti.SchneiderLang.exists_le_log_norm_mDeriv_auxiliaryExponent`). Put
+$`c_4 = 1 / (2 c_1)`, $`c_3 = c_4^{1 / n} 6^{-1 - 1 / n}`, take $`c_2 \ge \sum_j \|y_j\| + 2` (sup
+norms), $`c_7 \ge (2 c_1 / c_3) (n + 1 + \log (n + 1))` and $`c_8 \ge 2 n c_3`, and let
+$`S_1 \ge 2`, $`E \ge e` and $`L \ge 6^{2n + 2} n^{2n} c_1` satisfy Waldschmidt's conditions
 
-* (4.15) `T₀ log (S₁ E) + T₁ S₁ E ≤ c₅ L ^ (1 / n) log E`, with `c₅ = c₃ / c₆` and
-  `c₆ = c₂ (d₀ + d₁ + ∑ᵢ ∑_v ‖x_{i,v}‖)`,
-* (4.17) `c₇ (S₀ log (S₀ T₁) + T₀ log (S₀ S₁ E) + T₁ S₁ E) < L ^ (1 / n) log E`,
-* (4.18) `c₈ L ^ (1 / n) ≤ S₀ S₁`.
+* (4.15) $`T_0 \log (S_1 E) + T_1 S_1 E \le c_5 L^{1 / n} \log E`, with $`c_5 = c_3 / c_6` and
+  $`c_6 = c_2 (d_0 + d_1 + \sum_i \sum_v \|x_{i,v}\|)`,
+* (4.17) $`c_7 (S_0 \log (S_0 T_1) + T_0 \log (S_0 S_1 E) + T_1 S_1 E) < L^{1 / n} \log E`,
+* (4.18) $`c_8 L^{1 / n} \le S_0 S_1`.
 
-With `U = c₃ L ^ (1 / n) log E` and `N = c₄ U` there are integers `p_λ`, not all zero, with
-`|p_λ| ≤ e ^ N`, such that `F_p` is not identically zero, `|F_p| ≤ e ^ (-U)` on the closed
-polydisc of radius `c₂ S₁`, and `D^σ F_p(s y) = 0` for all `σ, s ∈ ℕⁿ` with every `σ_v < S₀` and
-every `sⱼ < S₁`. Moreover `N ≤ (S₀ S₁ / (2 n)) log E'` for every `E' ≥ E`. -/
+With $`U = c_3 L^{1 / n} \log E` and $`N = c_4 U` there are integers $`p_{\lambda}`, not all zero,
+with $`|p_{\lambda}| \le e^{N}`, such that $`F_p` is not identically zero, $`|F_p| \le e^{-U}` on
+the closed polydisc of radius $`c_2 S_1`, and $`D^{\sigma} F_p(s y) = 0` for all
+$`\sigma, s \in \mathbb{N}^n` with every $`\sigma_v < S_0` and every $`s_j < S_1`. Moreover
+$`N \le (S_0 S_1 / (2 n)) \log E'` for every $`E' \ge E`. -/
 theorem exists_ne_zero_int_mDeriv_eq_zero {n d₀ d₁ : ℕ} {Λ : Type*} [Fintype Λ]
     {τ : Λ → Fin n → ℕ} {t : Λ → Fin d₁ → ℕ} (hτt : Function.Injective fun a ↦ (τ a, t a))
     {x : Fin d₁ → Fin n → ℂ} (hx : LinearIndependent ℚ x) (y : Fin n → Fin n → ℂ)
@@ -529,14 +541,16 @@ theorem exists_ne_zero_int_mDeriv_eq_zero {n d₀ d₁ : ℕ} {Λ : Type*} [Fint
 
 /-! ### Liouville's estimate for the family with two budgets -/
 
-/-- **Waldschmidt's Liouville estimate (4.14) for the auxiliary family with two budgets.** The
-family consists of the exponential monomials `z ^ τ exp ((t x) · z)` whose exponents `τ`, at most
-`T₀`, live on the first `d₀` coordinates, and whose frequency multipliers `t` are at most `T₁`.
-Suppose that the coordinates of the `xᵢ`, the numbers `exp (xᵢ · yⱼ)` and the first `d₀`
-coordinates of the `yⱼ` are the images of elements of a number field under `φ`. Then one
-constant `c₁ ≥ 1` works for all `T₀`, all `T₁ ≥ 2`, all `S₁`, all integer coefficient vectors
-bounded by `exp N`, all derivative orders `σ` and all grid points `s` with `sⱼ < S₁`: a nonzero
-`D^σ F(s y)` satisfies `log |D^σ F(s y)| ≥ -c₁ (N + ‖σ‖ log T₁ + T₀ log (S₁ + ‖σ‖) + T₁ S₁)`. -/
+/-- *Waldschmidt's Liouville estimate (4.14) for the auxiliary family with two budgets.* The family
+consists of the exponential monomials $`z^{\tau} \exp ((t x) \cdot z)` whose exponents $`\tau`, at
+most $`T_0`, live on the first {lean}`d₀` coordinates, and whose frequency multipliers $`t` are at
+most $`T_1`. Suppose that the coordinates of the $`x_i`, the numbers $`\exp (x_i \cdot y_j)` and the
+first {lean}`d₀` coordinates of the $`y_j` are the images of elements of a number field under
+{lean}`φ`. Then one constant $`c_1 \ge 1` works for all $`T_0`, all $`T_1 \ge 2`, all $`S_1`, all
+integer coefficient vectors bounded by $`\exp N`, all derivative orders $`\sigma` and all grid
+points $`s` with $`s_j < S_1`: a nonzero $`D^{\sigma} F(s y)` satisfies
+$`\log |D^{\sigma} F(s y)| \ge -c_1 (N + \|\sigma\| \log T_1 + T_0 \log (S_1 + \|\sigma\|) + T_1 S_1)`.
+-/
 theorem exists_le_log_norm_mDeriv_auxiliaryExponent {K : Type*} [Field K] [NumberField K]
     (φ : K →+* ℂ) {n d₀ d₁ : ℕ} (h : d₀ ≤ n) {x : Fin d₁ → Fin n → ℂ}
     {xK : Fin d₁ → Fin n → K} (hx : ∀ i v, φ (xK i v) = x i v) {y : Fin n → Fin n → ℂ}

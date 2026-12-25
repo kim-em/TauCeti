@@ -12,6 +12,8 @@ import TauCeti.LinearAlgebra.Matrix.MvPolynomial.SupportCollision
 import TauCeti.NumberTheory.Height.PowerVanishing
 import TauCeti.NumberTheory.UnitEquation.SmallSolutions.DeterminantCutoff
 
+set_option doc.verso true
+
 /-!
 # A uniform count for normalized homogeneous unit equations at small height
 
@@ -22,8 +24,8 @@ to be eliminated on each locus, keeping the coordinate normalized to one.
 
 ## References
 
-* E. Bombieri and U. Zannier, *Algebraic points on subvarieties of G_m^n*, Theorem 1.
-* W. M. Schmidt, *Heights of points on subvarieties of G_m^n*, Theorem 4.
+* E. Bombieri and U. Zannier, _Algebraic points on subvarieties of $`\mathbb{G}_m^n`_, Theorem 1.
+* W. M. Schmidt, _Heights of points on subvarieties of $`\mathbb{G}_m^n`_, Theorem 4.
 * J.-H. Evertse, H. P. Schlickewei and W. M. Schmidt, *Linear equations in variables which lie
   in a multiplicative group*, Annals of Mathematics 155 (2002), Proposition 11.1.
 -/
@@ -36,7 +38,7 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [CharZero K] {ι : Type*} [Fintype ι]
 
-/-- Reindexing the generic determinant to use `Fin` variables preserves the estimates
+/-- Reindexing the generic determinant to use {name}`Fin` variables preserves the estimates
 needed in the small-height monomial collision theorem. -/
 private theorem det_cutoff_of_row_height [DecidableEq ι] {m N : ℕ} {H : ℝ}
     (e : ι × ι ≃ Fin m) (y : Fin m → K)
@@ -119,9 +121,9 @@ private theorem exists_ratio_cover_of_small_height (k : ι) (a : ι → K) (ha :
   simp only [Finsupp.prod_mapDomain_index_inj e.injective, Equiv.symm_apply_apply] at hpow
   exact ⟨u', hu', v', hv', fun h ↦ huv (congrArg _ h), hpow⟩
 
-/-- A homogeneous equation in at most `n + 1` coordinates has at most
-`exp ((4n)^(3n))` nondegenerate unit-valued solutions whose `k`-th coordinate is one
-and whose scalar-sum height is below `exp ((4n)^(3n))⁻¹`. The bound is independent
+/-- A homogeneous equation in at most $`n + 1` coordinates has at most
+$`\exp ((4n)^{3n})` nondegenerate unit-valued solutions whose {lean}`k`-th coordinate is one
+and whose scalar-sum height is below $`\exp ((4n)^{3n})^{-1}`. The bound is independent
 of the coefficient heights and of the degrees of the solutions. -/
 theorem encard_isNondegenerateHomogeneousSolution_le_of_small_height {n : ℕ} (hn : 0 < n)
     (hdim : Fintype.card ι ≤ n + 1) (k : ι) (a : ι → K) :

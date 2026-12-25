@@ -7,30 +7,34 @@ module
 
 public import Mathlib.Order.Bounds.Basic
 public import Mathlib.Order.Directed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tail bounds of monotone and antitone families
 
-In a directed preorder, the greatest lower bound of an antitone family indexed by `{r // r₀ ≤ r}`
-agrees with the greatest lower bound of any tail `{r // s ≤ r}` with `r₀ ≤ s`
-(`TauCeti.isGLB_antitone_tail_iff`). Dually, the least upper bound of a monotone family agrees with
-the least upper bound of any tail (`TauCeti.isLUB_monotone_tail_iff`).
+In a directed preorder, the greatest lower bound of an antitone family indexed by
+$`\{r \mid r_0 \le r\}` agrees with the greatest lower bound of any tail $`\{r \mid s \le r\}` with
+$`r_0 \le s` ({forward}`TauCeti.isGLB_antitone_tail_iff`). Dually, the least upper bound of a
+monotone family agrees with the least upper bound of any tail
+({forward}`TauCeti.isLUB_monotone_tail_iff`).
 
 ## Main results
 
-* `TauCeti.isGLB_antitone_tail_iff`: the greatest lower bound of an antitone family over `r ≥ r₀`
-  coincides with that over any tail `r ≥ s` (`r₀ ≤ s`).
-* `TauCeti.isLUB_monotone_tail_iff`: the least upper bound of a monotone family over `r ≥ r₀`
-  coincides with that over any tail `r ≥ s` (`r₀ ≤ s`).
+* {forward}`TauCeti.isGLB_antitone_tail_iff`: the greatest lower bound of an antitone family over
+  $`r \ge r_0` coincides with that over any tail $`r \ge s` ($`r_0 \le s`).
+* {forward}`TauCeti.isLUB_monotone_tail_iff`: the least upper bound of a monotone family over
+  $`r \ge r_0` coincides with that over any tail $`r \ge s` ($`r_0 \le s`).
 -/
 
 public section
 
 namespace TauCeti
 
-/-- An antitone family indexed by `{r : ι // r₀ ≤ r}` in a directed preorder has greatest lower
-bound `a` if and only if its restriction to any tail `{r : ι // s ≤ r}` (`r₀ ≤ s`) has greatest
-lower bound `a`. -/
+/-- An antitone family indexed by {lean}`{r : ι // r₀ ≤ r}` in a directed preorder has greatest
+lower bound {lean}`a` if and only if its restriction to any tail {lean}`{r : ι // s ≤ r}`
+($`r_0 \le s`) has greatest lower bound {lean}`a`. -/
 theorem isGLB_antitone_tail_iff {ι α : Type*} [Preorder ι] [IsDirectedOrder ι] [Preorder α]
     {r₀ s : ι} (hs : r₀ ≤ s) (f : ∀ r : ι, r₀ ≤ r → α)
     (hf : ∀ {r r'} (hr : r₀ ≤ r) (hrr' : r ≤ r'), f r' (hr.trans hrr') ≤ f r hr) (a : α) :
@@ -48,9 +52,9 @@ theorem isGLB_antitone_tail_iff {ι α : Type*} [Preorder ι] [IsDirectedOrder �
   exact isGLB_congr (le_antisymm (lowerBounds_mono_set hsub)
     (lowerBounds_mono_of_isCoinitialFor hco))
 
-/-- A monotone family indexed by `{r : ι // r₀ ≤ r}` in a directed preorder has least upper
-bound `a` if and only if its restriction to any tail `{r : ι // s ≤ r}` (`r₀ ≤ s`) has least
-upper bound `a`. -/
+/-- A monotone family indexed by {lean}`{r : ι // r₀ ≤ r}` in a directed preorder has least upper
+bound {lean}`a` if and only if its restriction to any tail {lean}`{r : ι // s ≤ r}` ($`r_0 \le s`)
+has least upper bound {lean}`a`. -/
 theorem isLUB_monotone_tail_iff {ι α : Type*} [Preorder ι] [IsDirectedOrder ι] [Preorder α]
     {r₀ s : ι} (hs : r₀ ≤ s) (f : ∀ r : ι, r₀ ≤ r → α)
     (hf : ∀ {r r'} (hr : r₀ ≤ r) (hrr' : r ≤ r'), f r hr ≤ f r' (hr.trans hrr')) (a : α) :

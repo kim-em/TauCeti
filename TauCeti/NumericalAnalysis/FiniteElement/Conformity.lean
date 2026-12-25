@@ -11,38 +11,41 @@ import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import TauCeti.Analysis.Convex.Combination
 import TauCeti.Analysis.Sobolev.W1p.Lipschitz.Basic
 import TauCeti.Analysis.Sobolev.W1p.VanishingBoundary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev conformity of piecewise Lipschitz functions on a mesh
 
 A function on Euclidean space that is Lipschitz on every closed cell of a simplicial mesh, with a
-common constant, lies in the Sobolev space `W^{1,p}` of the open mesh domain for every
-`1 ≤ p ≤ ∞`, and its weak gradient is its classical gradient. Continuity across the faces shared
-by two cells is built in, because the function is a single function on the union of the closed
-cells. If the function also vanishes on the frontier of the mesh region and `p < ∞`, it lies in
-`W^{1,p}_0`.
+common constant, lies in the Sobolev space $`W^{1,p}` of the open mesh domain for every
+$`1 \le p \le \infty`, and its weak gradient is its classical gradient. Continuity across the faces
+shared by two cells is built in, because the function is a single function on the union of the
+closed cells. If the function also vanishes on the frontier of the mesh region and $`p < \infty`, it
+lies in $`W^{1,p}_0`.
 
-Functions that are `C¹` on each closed cell, in particular functions agreeing on each closed cell
+Functions that are $`C^1` on each closed cell, in particular functions agreeing on each closed cell
 with a polynomial, have such a common Lipschitz constant. So continuous piecewise polynomials on a
-mesh, the functions of the Lagrange finite element spaces, are conforming in `W^{1,p}`, which is
+mesh, the functions of the Lagrange finite element spaces, are conforming in $`W^{1,p}`, which is
 what lets them serve as discrete spaces of a conforming Galerkin method for second-order elliptic
 problems.
 
 ## Main results
 
-* `TauCeti.SimplicialMesh.exists_lipschitzOnWith_of_contDiffOn`: a function that is `C^n`, for
-  some `n ≠ 0`, on each closed cell has a common Lipschitz constant on the closed cells.
-* `TauCeti.SimplicialMesh.exists_W1p_of_lipschitzOnWith`: a function with a common Lipschitz
-  constant on the closed cells is the value of an element of `W^{1,p}` of the open domain, whose
-  weak gradient is its classical gradient.
-* `TauCeti.SimplicialMesh.exists_W1p0_of_lipschitzOnWith`: for `p < ∞`, if it also vanishes on
-  the frontier of the mesh region, it is the value of an element of `W^{1,p}_0`.
+* {forward}`TauCeti.SimplicialMesh.exists_lipschitzOnWith_of_contDiffOn`: a function that is $`C^n`,
+  for some $`n \ne 0`, on each closed cell has a common Lipschitz constant on the closed cells.
+* {forward}`TauCeti.SimplicialMesh.exists_W1p_of_lipschitzOnWith`: a function with a common
+  Lipschitz constant on the closed cells is the value of an element of $`W^{1,p}` of the open
+  domain, whose weak gradient is its classical gradient.
+* {forward}`TauCeti.SimplicialMesh.exists_W1p0_of_lipschitzOnWith`: for $`p < \infty`, if it also
+  vanishes on the frontier of the mesh region, it is the value of an element of $`W^{1,p}_0`.
 
 ## References
 
-* A. Ern and J.-L. Guermond, *Finite Elements I: Approximation and Interpolation*, Springer,
+* A. Ern and J.-L. Guermond, _Finite Elements I: Approximation and Interpolation_, Springer,
   2021, Theorem 18.8.
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer, 2008, Section 3.3, (3.3.17).
 -/
 
@@ -57,8 +60,8 @@ namespace SimplicialMesh
 
 variable {d : ℕ} (M : SimplicialMesh d)
 
-/-- A function that is `C^n`, for some `n ≠ 0`, on each closed cell of a mesh is Lipschitz on every
-closed cell with one common constant. -/
+/-- A function that is $`C^n`, for some $`n \ne 0`, on each closed cell of a mesh is Lipschitz on
+every closed cell with one common constant. -/
 theorem exists_lipschitzOnWith_of_contDiffOn {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {f : EuclideanSpace ℝ (Fin d) → F} {n : WithTop ℕ∞}
     (hf : ∀ i, ContDiffOn ℝ n f (M.cell i).closedInterior) (hn : n ≠ 0) :
@@ -69,9 +72,9 @@ theorem exists_lipschitzOnWith_of_contDiffOn {F : Type*} [NormedAddCommGroup F]
 
 variable {f : EuclideanSpace ℝ (Fin d) → ℝ} {K : ℝ≥0} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Conformity in `W^{1,p}`.** A function that is `K`-Lipschitz on each closed cell of a mesh is
-the value of an element of `W^{1,p}` of the open mesh domain, for every `1 ≤ p ≤ ∞`, and its weak
-gradient is its classical gradient almost everywhere. -/
+/-- *Conformity in $`W^{1,p}`.* A function that is {lean}`K`-Lipschitz on each closed cell of a mesh
+is the value of an element of $`W^{1,p}` of the open mesh domain, for every $`1 \le p \le \infty`,
+and its weak gradient is its classical gradient almost everywhere. -/
 theorem exists_W1p_of_lipschitzOnWith (hf : ∀ i, LipschitzOnWith K f (M.cell i).closedInterior) :
     ∃ u : W1p volume M.domainOpens p, W1p.value u =ᵐ[volume.restrict M.domainOpens] f ∧
       W1p.gradient u =ᵐ[volume.restrict M.domainOpens] ∇ f := by
@@ -80,10 +83,10 @@ theorem exists_W1p_of_lipschitzOnWith (hf : ∀ i, LipschitzOnWith K f (M.cell i
     (M.isCompact_domain.isBounded.subset M.domainOpens_subset_domain) fun x hx =>
       mem_iUnion.2 (M.mem_domain.1 (M.domainOpens_subset_domain hx))
 
-/-- **Conformity in `W^{1,p}_0`.** For `1 ≤ p < ∞`, a function that is `K`-Lipschitz on each
-closed cell of a mesh and vanishes on the frontier of the mesh region is the value of an element of
-`W^{1,p}_0` of the open mesh domain, and its weak gradient is its classical gradient almost
-everywhere. -/
+/-- *Conformity in $`W^{1,p}_0`.* For $`1 \le p < \infty`, a function that is {lean}`K`-Lipschitz on
+each closed cell of a mesh and vanishes on the frontier of the mesh region is the value of an
+element of $`W^{1,p}_0` of the open mesh domain, and its weak gradient is its classical gradient
+almost everywhere. -/
 theorem exists_W1p0_of_lipschitzOnWith (hp : p ≠ ∞)
     (hf : ∀ i, LipschitzOnWith K f (M.cell i).closedInterior)
     (h0 : EqOn f 0 (frontier M.domain)) :

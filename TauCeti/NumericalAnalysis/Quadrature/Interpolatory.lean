@@ -8,42 +8,47 @@ module
 public import Mathlib.LinearAlgebra.Lagrange
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Function.PolynomialMemLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interpolatory quadrature rules for a measure
 
-For distinct nodes `x_i`, `i ∈ ι`, and a measure `μ` on `ℝ`, the *interpolatory weights* are
-`w_i = ∫ ℓ_i dμ`, where `ℓ_i` is the Lagrange basis polynomial of the node `x_i`
-(`TauCeti.interpWeight`). If the moments of `μ` of order less than the number `m` of
-nodes are finite, the rule `∑_i w_i f(x_i)` integrates every polynomial of degree less than `m`
-exactly, and its weights are the only ones that do.
+For distinct nodes $`x_i`, $`i \in \iota`, and a measure $`\mu` on $`\mathbb{R}`, the _interpolatory
+weights_ are $`w_i = \int \ell_i \, d\mu`, where $`\mathcal{l}_i` is the Lagrange basis polynomial
+of the node $`x_i` ({forward}`TauCeti.interpWeight`). If the moments of $`\mu` of order less than
+the number $`m` of nodes are finite, the rule $`\sum_i w_i f(x_i)` integrates every polynomial of
+degree less than $`m` exactly, and its weights are the only ones that do.
 
-The rule can be exact in higher degree. With `ω = ∏_i (X − x_i)` the node polynomial, it is exact
-for every polynomial of degree less than `m + k` iff `∫ ω s dμ = 0` for every polynomial `s` of
-degree less than `k`, provided the moments of order less than `m + k` are finite (Jacobi;
-Gautschi, Theorem 1.45). The Gauss rule is the case `k = m`, and the Gauss–Radau and
-Gauss–Lobatto rules, which prescribe one or both endpoints as nodes, are obtained from it with
-`k = m − 1` and `k = m − 2`.
+The rule can be exact in higher degree. With $`\omega = \prod_i (X - x_i)` the node polynomial, it
+is exact for every polynomial of degree less than $`m + k` iff $`\int \omega s \, d\mu = 0` for
+every polynomial $`s` of degree less than $`k`, provided the moments of order less than $`m + k` are
+finite (Jacobi; Gautschi, Theorem 1.45). The Gauss rule is the case $`k = m`, and the Gauss–Radau
+and Gauss–Lobatto rules, which prescribe one or both endpoints as nodes, are obtained from it with
+$`k = m - 1` and $`k = m - 2`.
 
 ## Main definitions
 
-* `TauCeti.interpWeight μ x i`: the interpolatory weight `∫ ℓ_i dμ` of the node `x i`.
+* $`\operatorname{interpWeight}(\mu, x, i)`: the interpolatory weight $`\int \ell_i \, d\mu` of the
+  node $`x_i`.
 
 ## Main results
 
-* `TauCeti.integral_eval_eq_sum_interpWeight_mul`: the interpolatory rule is exact on polynomials
-  of degree less than the number of nodes.
-* `TauCeti.interpWeight_eq_of_forall_integral_eq_sum`: the interpolatory weights are the only
-  weights with this exactness.
-* `TauCeti.interpWeight_pos`: the interpolatory weights are positive when the rule is exact in
-  degree `2(m − 1)` and `∫ p² dμ > 0` for nonzero polynomials `p` of degree less than `m`.
-* `TauCeti.forall_integral_eval_eq_sum_interpWeight_mul_iff`: the rule is exact on polynomials of
-  degree less than `m + k` iff the node polynomial is orthogonal to the polynomials of degree less
-  than `k`.
+* {forward}`TauCeti.integral_eval_eq_sum_interpWeight_mul`: the interpolatory rule is exact on
+  polynomials of degree less than the number of nodes.
+* {forward}`TauCeti.interpWeight_eq_of_forall_integral_eq_sum`: the interpolatory weights are the
+  only weights with this exactness.
+* {forward}`TauCeti.interpWeight_pos`: the interpolatory weights are positive when the rule is exact
+  in degree $`2(m - 1)` and $`\int p^2 \, d\mu > 0` for nonzero polynomials $`p` of degree less than
+  $`m`.
+* {forward}`TauCeti.forall_integral_eval_eq_sum_interpWeight_mul_iff`: the rule is exact on
+  polynomials of degree less than $`m + k` iff the node polynomial is orthogonal to the polynomials
+  of degree less than $`k`.
 
 ## References
 
-* W. Gautschi, *Orthogonal Polynomials: Computation and Approximation*, Oxford University Press,
+* W. Gautschi, _Orthogonal Polynomials: Computation and Approximation_, Oxford University Press,
   2004, §1.4.1, Theorem 1.45, p. 22.
 -/
 
@@ -57,12 +62,13 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The interpolatory weight of the node `x i` for the measure `μ`: the integral `∫ ℓ_i dμ` of the
-Lagrange basis polynomial `ℓ_i` of `x i` among the nodes `x`. -/
+/-- The interpolatory weight of the node {lean}`x i` for the measure {lean}`μ`: the integral
+$`\int \ell_i \, d\mu` of the Lagrange basis polynomial $`\mathcal{l}_i` of {lean}`x i` among the
+nodes {lean}`x`. -/
 def interpWeight (μ : Measure ℝ) (x : ι → ℝ) (i : ι) : ℝ :=
   ∫ t, (Lagrange.basis univ x i).eval t ∂μ
 
-/-- The defining formula of `TauCeti.interpWeight`. -/
+/-- The defining formula of {name}`TauCeti.interpWeight`. -/
 theorem interpWeight_def (μ : Measure ℝ) (x : ι → ℝ) (i : ι) :
     interpWeight μ x i = ∫ t, (Lagrange.basis univ x i).eval t ∂μ :=
   (rfl)
@@ -84,8 +90,8 @@ theorem interpWeight_eq_of_forall_integral_eq_sum (hx : Function.Injective x) {w
     (by simp), Lagrange.eval_basis_self hx.injOn (mem_univ i), mul_one]
 
 omit [DecidableEq ι] in
-/-- The degree form of `TauCeti.integral_eval_eq_sum_interpWeight_mul`, which also covers `q = 0`
-for an empty set of nodes. -/
+/-- The degree form of {forward}`TauCeti.integral_eval_eq_sum_interpWeight_mul`, which also covers
+$`q = 0` for an empty set of nodes. -/
 private theorem integral_eval_eq_sum_interpWeight_mul_of_degree_lt [DecidableEq ι]
     (hint : ∀ j < Fintype.card ι, Integrable (fun t : ℝ ↦ t ^ j) μ)
     (hx : Function.Injective x) {q : ℝ[X]} (hq : q.degree < Fintype.card ι) :
@@ -100,7 +106,7 @@ private theorem integral_eval_eq_sum_interpWeight_mul_of_degree_lt [DecidableEq 
   rw [integral_finsetSum _ fun i _ ↦ (hie i).const_mul _]
   simp_rw [integral_const_mul, interpWeight_def, mul_comm]
 
-/-- **Exactness of interpolatory quadrature.** For distinct nodes and a measure whose moments of
+/-- *Exactness of interpolatory quadrature.* For distinct nodes and a measure whose moments of
 order less than the number of nodes are finite, the interpolatory rule integrates every polynomial
 of degree less than the number of nodes exactly. -/
 theorem integral_eval_eq_sum_interpWeight_mul
@@ -110,9 +116,9 @@ theorem integral_eval_eq_sum_interpWeight_mul
   integral_eval_eq_sum_interpWeight_mul_of_degree_lt hint hx
     (degree_le_natDegree.trans_lt (by exact_mod_cast hq))
 
-/-- **Positivity of interpolatory weights.** If `∫ p² dμ > 0` for every nonzero polynomial `p` of
-degree less than the number `m` of nodes, and the interpolatory rule at distinct nodes is exact
-for every polynomial of degree at most `2(m − 1)`, then all of its weights are positive. -/
+/-- *Positivity of interpolatory weights.* If $`\int p^2 \, d\mu > 0` for every nonzero polynomial
+$`p` of degree less than the number $`m` of nodes, and the interpolatory rule at distinct nodes is
+exact for every polynomial of degree at most $`2(m - 1)`, then all of its weights are positive. -/
 theorem interpWeight_pos (hx : Function.Injective x)
     (hpos : ∀ p : ℝ[X], p ≠ 0 → p.natDegree < Fintype.card ι →
       0 < ∫ t, p.eval t * p.eval t ∂μ)
@@ -131,10 +137,10 @@ theorem interpWeight_pos (hx : Function.Injective x)
   rw [← h]
   simpa only [eval_mul] using hpos ℓ (Lagrange.basis_ne_zero hx.injOn (mem_univ i)) (by omega)
 
-/-- **Jacobi's theorem on interpolatory quadrature** (Gautschi, Theorem 1.45). For `m` distinct
-nodes with node polynomial `ω = ∏_i (X − x_i)` and a measure whose moments of order less than
-`m + k` are finite, the interpolatory rule integrates every polynomial of degree less than `m + k`
-exactly iff `∫ ω s dμ = 0` for every polynomial `s` of degree less than `k`. -/
+/-- *Jacobi's theorem on interpolatory quadrature* (Gautschi, Theorem 1.45). For $`m` distinct nodes
+with node polynomial $`\omega = \prod_i (X - x_i)` and a measure whose moments of order less than
+$`m + k` are finite, the interpolatory rule integrates every polynomial of degree less than $`m + k`
+exactly iff $`\int \omega s \, d\mu = 0` for every polynomial $`s` of degree less than {lean}`k`. -/
 theorem forall_integral_eval_eq_sum_interpWeight_mul_iff (k : ℕ)
     (hint : ∀ j < Fintype.card ι + k, Integrable (fun t : ℝ ↦ t ^ j) μ)
     (hx : Function.Injective x) :

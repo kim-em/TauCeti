@@ -9,58 +9,67 @@ public import Mathlib.Analysis.Normed.Operator.NNNorm
 public import Mathlib.Data.ENat.Lattice
 import TauCeti.Analysis.Normed.Module.Quotient
 import TauCeti.Analysis.Normed.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algorithms, minimal errors and information complexity
 
-In information-based complexity, a solution operator `S : E → G` is approximated on a set
-`F ⊆ E` of problem elements from `n` pieces of information: an algorithm is a composition
-`φ ∘ N` of the information map `N f = (L₁ f, …, Lₙ f)`, with continuous linear functionals `Lᵢ`
-from a class `Λ`, and an arbitrary map `φ : ℝⁿ → G`. Its worst-case error is
-`sup_{f ∈ F} ‖S f - φ (N f)‖`, the minimal error `e(n)` is the infimum of the worst-case errors of
-all such algorithms, the initial error is `sup_{f ∈ F} ‖S f‖`, and the information complexity
-`n(ε)` is the least `n` with an algorithm of error at most `ε`. Errors are `ℝ≥0∞`-valued and
-information complexities `ℕ∞`-valued, so that an empty infimum is `⊤`.
+In information-based complexity, a solution operator $`S : E \to G` is approximated on a set
+$`F \subseteq E` of problem elements from $`n` pieces of information: an algorithm is a composition
+$`\varphi \circ N` of the information map $`N f = (L_1 f, \ldots, L_n f)`, with continuous linear
+functionals $`L_i` from a class $`\Lambda`, and an arbitrary map $`\varphi : \mathbb{R}^n \to G`.
+Its worst-case error is $`\sup_{f \in F} \|S f - \varphi (N f)\|`, the minimal error $`e(n)` is the
+infimum of the worst-case errors of all such algorithms, the initial error is
+$`\sup_{f \in F} \|S f\|`, and the information complexity $`n(\varepsilon)` is the least $`n` with
+an algorithm of error at most $`\varepsilon`. Errors are $`\mathbb{R}\ge0\infty`-valued and
+information complexities {lean}`ℕ∞`-valued, so that an empty infimum is $`\top`.
 
-The minimal error is an infimum that need not be attained: `e(n) ≤ ε` does not give an algorithm
-with error at most `ε`, whereas `n(ε) ≤ n` does (`TauCeti.informationComplexity_le_iff`). The two
-are compared by `TauCeti.informationComplexity_le_of_minimalError_lt` and
-`TauCeti.minimalError_le_of_informationComplexity_le`.
+The minimal error is an infimum that need not be attained: $`e(n) \le \varepsilon` does not give an
+algorithm with error at most $`\varepsilon`, whereas $`n(\varepsilon) \le n` does
+({forward}`TauCeti.informationComplexity_le_iff`). The two are compared by
+{forward}`TauCeti.informationComplexity_le_of_minimalError_lt` and
+{forward}`TauCeti.minimalError_le_of_informationComplexity_le`.
 
 ## Main definitions
 
-* `TauCeti.algorithmError S F L φ`: the worst-case error of the algorithm `φ ∘ N`.
-* `TauCeti.minimalError S F Λ n`: the minimal error `e(n)` of algorithms using `n` functionals
-  from `Λ`.
-* `TauCeti.initialError S F`: the initial error `sup_{f ∈ F} ‖S f‖`.
-* `TauCeti.informationComplexity S F Λ ε`: the information complexity `n(ε)`.
+* {forward}`TauCeti.algorithmError` $`S\ F\ L\ \varphi`: the worst-case error of the algorithm
+  $`\varphi \circ N`.
+* {forward}`TauCeti.minimalError` $`S\ F\ \Lambda\ n`: the minimal error $`e(n)` of algorithms
+  using $`n` functionals from $`\Lambda`.
+* {forward}`TauCeti.initialError` $`S\ F`: the initial error $`\sup_{f \in F} \|S f\|`.
+* {forward}`TauCeti.informationComplexity` $`S\ F\ \Lambda\ \varepsilon`: the information
+  complexity $`n(\varepsilon)`.
 
 ## Main results
 
-* `TauCeti.minimalError_le_algorithmError`, `TauCeti.le_minimalError_iff`,
-  `TauCeti.informationComplexity_le`: the basic comparisons.
-* `TauCeti.informationComplexity_le_iff`, `TauCeti.lt_informationComplexity_iff`,
-  `TauCeti.informationComplexity_eq_top_iff`: `n(ε)` in terms of algorithms.
-* `TauCeti.informationComplexity_le_of_minimalError_lt`,
-  `TauCeti.minimalError_le_of_informationComplexity_le`: `e(n) < ε` gives `n(ε) ≤ n`, and
-  `n(ε) ≤ n` gives `e(n) ≤ ε` for a nonempty class `Λ`.
-* `TauCeti.algorithmError_extend_castLE`, `TauCeti.minimalError_antitone`: an algorithm using `m`
-  functionals is one using `n ≥ m` functionals, so for a nonempty class `Λ` the minimal error
-  decreases with the number of functionals.
-* `TauCeti.informationComplexity_antitone`, `TauCeti.minimalError_le_of_subset`,
-  `TauCeti.informationComplexity_le_of_subset`: monotonicity in the tolerance and in the class.
-* `TauCeti.algorithmError_zero`, `TauCeti.minimalError_le_initialError`: when subtraction by zero
-  preserves outputs (`SubNegZeroMonoid`), the zero algorithm has the initial error, so
-  `e(n) ≤ e(0) ≤ sup_{f ∈ F} ‖S f‖` for a nonempty class `Λ`.
-* `TauCeti.initialError_mono`, `TauCeti.algorithmError_mono`, `TauCeti.minimalError_mono`,
-  `TauCeti.informationComplexity_mono`: restricting the input set does not increase errors or
-  information complexity.
-* `TauCeti.minimalError_zero`, `TauCeti.informationComplexity_eq_zero_iff`: with no information,
-  algorithms are constant outputs.
-* `TauCeti.initialError_inter_ker_le`: for symmetric inputs and an odd solution map, the initial
-  error on the measurement kernel is a lower bound for every decoder's worst-case error.
-* `ContinuousLinearMap.initialError_closedBall`: the initial error of a bounded linear map on the
-  unit ball is its operator norm.
+* {forward}`TauCeti.minimalError_le_algorithmError`, {forward}`TauCeti.le_minimalError_iff`,
+  {forward}`TauCeti.informationComplexity_le`: the basic comparisons.
+* {forward}`TauCeti.informationComplexity_le_iff`, {forward}`TauCeti.lt_informationComplexity_iff`,
+  {forward}`TauCeti.informationComplexity_eq_top_iff`: $`n(\varepsilon)` in terms of algorithms.
+* {forward}`TauCeti.informationComplexity_le_of_minimalError_lt`,
+  {forward}`TauCeti.minimalError_le_of_informationComplexity_le`: $`e(n) < \varepsilon` gives
+  $`n(\varepsilon) \le n`, and $`n(\varepsilon) \le n` gives $`e(n) \le \varepsilon` for a nonempty
+  class $`\Lambda`.
+* {forward}`TauCeti.algorithmError_extend_castLE`, {forward}`TauCeti.minimalError_antitone`: an
+  algorithm using $`m` functionals is one using $`n \ge m` functionals, so for a nonempty class
+  $`\Lambda` the minimal error decreases with the number of functionals.
+* {forward}`TauCeti.informationComplexity_antitone`, {forward}`TauCeti.minimalError_le_of_subset`,
+  {forward}`TauCeti.informationComplexity_le_of_subset`: monotonicity in the tolerance and in the
+  class.
+* {forward}`TauCeti.algorithmError_zero`, {forward}`TauCeti.minimalError_le_initialError`: when
+  subtraction by zero preserves outputs ({name}`SubNegZeroMonoid`), the zero algorithm has the
+  initial error, so $`e(n) \le e(0) \le \sup_{f \in F} \|S f\|` for a nonempty class $`\Lambda`.
+* {forward}`TauCeti.initialError_mono`, {forward}`TauCeti.algorithmError_mono`,
+  {forward}`TauCeti.minimalError_mono`, {forward}`TauCeti.informationComplexity_mono`: restricting
+  the input set does not increase errors or information complexity.
+* {forward}`TauCeti.minimalError_zero`, {forward}`TauCeti.informationComplexity_eq_zero_iff`: with
+  no information, algorithms are constant outputs.
+* {forward}`TauCeti.initialError_inter_ker_le`: for symmetric inputs and an odd solution map, the
+  initial error on the measurement kernel is a lower bound for every decoder's worst-case error.
+* {forward}`ContinuousLinearMap.initialError_closedBall`: the initial error of a bounded linear map
+  on the unit ball is its operator norm.
 
 ## References
 
@@ -82,8 +91,8 @@ section InitialError
 
 variable {E G : Type*} [ENorm G] {S : E → G} {F : Set E} {c : ℝ≥0∞}
 
-/-- The initial error `sup_{f ∈ F} ‖S f‖`. When subtraction by zero preserves outputs,
-`algorithmError_zero` identifies it with the error of the zero algorithm. -/
+/-- The initial error $`\sup_{f \in F} \|S f\|`. When subtraction by zero preserves outputs,
+{forward}`algorithmError_zero` identifies it with the error of the zero algorithm. -/
 def initialError (S : E → G) (F : Set E) : ℝ≥0∞ :=
   ⨆ f ∈ F, ‖S f‖ₑ
 
@@ -91,11 +100,11 @@ def initialError (S : E → G) (F : Set E) : ℝ≥0∞ :=
 theorem initialError_def (S : E → G) (F : Set E) : initialError S F = ⨆ f ∈ F, ‖S f‖ₑ :=
   (rfl)
 
-/-- The initial error is at most `c` exactly when `‖S f‖ₑ ≤ c` at every `f ∈ F`. -/
+/-- The initial error is at most {lean}`c` exactly when $`\|S(f)\|_e \le c` at every $`f \in F`. -/
 theorem initialError_le_iff : initialError S F ≤ c ↔ ∀ f ∈ F, ‖S f‖ₑ ≤ c := by
   rw [initialError_def, iSup₂_le_iff]
 
-/-- The value `‖S f‖ₑ` at each `f ∈ F` is at most the initial error. -/
+/-- The value {lean}`‖S f‖ₑ` at each $`f \in F` is at most the initial error. -/
 theorem enorm_le_initialError {f : E} (hf : f ∈ F) : ‖S f‖ₑ ≤ initialError S F :=
   initialError_le_iff.1 le_rfl f hf
 
@@ -114,23 +123,25 @@ section Definitions
 
 variable {E G : Type*} [AddCommMonoid E] [TopologicalSpace E] [Module ℝ E] [Sub G] [ENorm G]
 
-/-- The worst-case error `sup_{f ∈ F} ‖S f - φ (L₁ f, …, Lₙ f)‖` of the algorithm `φ ∘ N` that
-uses the functionals `L₁, …, Lₙ`, as an extended nonnegative real. -/
+/-- The worst-case error $`\sup_{f \in F} \|S f - \varphi (L_1 f, \ldots, L_n f)\|` of the algorithm
+$`\varphi \circ N` that uses the functionals $`L_1, \ldots, L_n`, as an extended nonnegative real.
+-/
 def algorithmError {n : ℕ} (S : E → G) (F : Set E) (L : Fin n → StrongDual ℝ E)
     (φ : (Fin n → ℝ) → G) : ℝ≥0∞ :=
   ⨆ f ∈ F, ‖S f - φ (fun i ↦ L i f)‖ₑ
 
-/-- The minimal worst-case error `e(n)` of the algorithms that use `n` functionals from the class
-`Λ`: an infimum that need not be attained, so `e(n) ≤ ε` does not give an algorithm with error at
-most `ε`. It is `⊤` when `Λ` is empty and `n ≥ 1`. -/
+/-- The minimal worst-case error $`e(n)` of the algorithms that use {lean}`n` functionals from the
+class {lean}`Λ`: an infimum that need not be attained, so $`e(n) \le \varepsilon` does not give an
+algorithm with error at most $`\varepsilon`. It is $`\top` when {lean}`Λ` is empty and $`n \ge 1`.
+-/
 def minimalError (S : E → G) (F : Set E) (Λ : Set (StrongDual ℝ E)) (n : ℕ) : ℝ≥0∞ :=
   ⨅ (L : Fin n → StrongDual ℝ E) (_ : ∀ i, L i ∈ Λ) (φ : (Fin n → ℝ) → G),
     algorithmError S F L φ
 
-/-- The information complexity `n(ε)`: the least `n` for which some algorithm using `n`
-functionals from `Λ` has worst-case error at most `ε`, and `⊤` when there is none. Unlike
-`minimalError`, it asks for an actual algorithm attaining the tolerance. The normalized
-criterion is `informationComplexity S F Λ (ε * initialError S F)`. -/
+/-- The information complexity $`n(\varepsilon)`: the least $`n` for which some algorithm using $`n`
+functionals from {lean}`Λ` has worst-case error at most {lean}`ε`, and $`\top` when there is none.
+Unlike {name}`minimalError`, it asks for an actual algorithm attaining the tolerance. The normalized
+criterion is {lean}`informationComplexity S F Λ (ε * initialError S F)`. -/
 def informationComplexity (S : E → G) (F : Set E) (Λ : Set (StrongDual ℝ E)) (ε : ℝ≥0∞) : ℕ∞ :=
   ⨅ (n : ℕ) (_ : ∃ L : Fin n → StrongDual ℝ E, (∀ i, L i ∈ Λ) ∧
     ∃ φ : (Fin n → ℝ) → G, algorithmError S F L φ ≤ ε), (n : ℕ∞)
@@ -156,7 +167,7 @@ theorem informationComplexity_def (S : E → G) (F : Set E) (Λ : Set (StrongDua
       (∀ i, L i ∈ Λ) ∧ ∃ φ : (Fin n → ℝ) → G, algorithmError S F L φ ≤ ε), (n : ℕ∞) :=
   (rfl)
 
-/-- The worst-case error is at most `c` exactly when the error at every `f ∈ F` is. -/
+/-- The worst-case error is at most {lean}`c` exactly when the error at every $`f \in F` is. -/
 theorem algorithmError_le_iff {L : Fin n → StrongDual ℝ E} {φ : (Fin n → ℝ) → G} {c : ℝ≥0∞} :
     algorithmError S F L φ ≤ c ↔ ∀ f ∈ F, ‖S f - φ (fun i ↦ L i f)‖ₑ ≤ c := by
   rw [algorithmError_def, iSup₂_le_iff]
@@ -177,8 +188,9 @@ theorem algorithmError_empty (S : E → G) (L : Fin n → StrongDual ℝ E)
     (φ : (Fin n → ℝ) → G) : algorithmError S ∅ L φ = 0 := by
   simp [algorithmError_def]
 
-/-- An algorithm using `m ≤ n` functionals is one using `n` functionals: extend `L` along
-`Fin.castLE` by any functionals `L₀`, and let the algorithm read only the first `m` values. -/
+/-- An algorithm using $`m \le n` functionals is one using {lean}`n` functionals: extend {lean}`L`
+along {name}`Fin.castLE` by any functionals {lean}`L₀`, and let the algorithm read only the first
+{lean}`m` values. -/
 theorem algorithmError_extend_castLE (h : m ≤ n) (L : Fin m → StrongDual ℝ E)
     (L₀ : Fin n → StrongDual ℝ E) (φ : (Fin m → ℝ) → G) :
     algorithmError S F (Function.extend (Fin.castLE h) L L₀) (fun y ↦ φ (y ∘ Fin.castLE h)) =
@@ -200,20 +212,21 @@ theorem minimalError_empty [Nonempty G] (S : E → G)
   exact bot_unique ((minimalError_le_algorithmError hL (fun _ ↦ g)).trans_eq
     (algorithmError_empty S L _))
 
-/-- `c ≤ e(n)` exactly when every admissible algorithm has worst-case error at least `c`. -/
+/-- $`c \le e(n)` exactly when every admissible algorithm has worst-case error at least {lean}`c`.
+-/
 theorem le_minimalError_iff {c : ℝ≥0∞} :
     c ≤ minimalError S F Λ n ↔
       ∀ L : Fin n → StrongDual ℝ E, (∀ i, L i ∈ Λ) → ∀ φ, c ≤ algorithmError S F L φ := by
   simp only [minimalError_def, le_iInf_iff]
 
-/-- The minimal error is strictly below `c` exactly when an admissible algorithm has
-worst-case error strictly below `c`. This does not require the infimum to be attained. -/
+/-- The minimal error is strictly below {lean}`c` exactly when an admissible algorithm has
+worst-case error strictly below {lean}`c`. This does not require the infimum to be attained. -/
 theorem minimalError_lt_iff {c : ℝ≥0∞} :
     minimalError S F Λ n < c ↔ ∃ L : Fin n → StrongDual ℝ E,
       (∀ i, L i ∈ Λ) ∧ ∃ φ : (Fin n → ℝ) → G, algorithmError S F L φ < c := by
   simp only [minimalError_def, iInf_lt_iff, exists_prop]
 
-/-- With an empty class and a positive budget there is no algorithm, so `e(n + 1) = ⊤`. -/
+/-- With an empty class and a positive budget there is no algorithm, so $`e(n + 1) = \top`. -/
 @[simp]
 theorem minimalError_empty_succ : minimalError S F ∅ (n + 1) = ⊤ :=
   top_le_iff.1 <| le_minimalError_iff.2 fun _ hL ↦ (hL 0).elim
@@ -236,8 +249,8 @@ theorem minimalError_zero : minimalError S F Λ 0 = ⨅ c : G, ⨆ f ∈ F, ‖S
   · refine (iInf_le _ (φ Fin.elim0)).trans_eq ?_
     simp only [algorithmError_def, Subsingleton.elim (fun i ↦ L i _) Fin.elim0]
 
-/-- **More information does not hurt.** For a nonempty class `Λ`, an algorithm using `m`
-functionals is also one using `n ≥ m` functionals, the others ignored, so `e(n) ≤ e(m)`. -/
+/-- *More information does not hurt.* For a nonempty class {lean}`Λ`, an algorithm using $`m`
+functionals is also one using $`n \ge m` functionals, the others ignored, so $`e(n) \le e(m)`. -/
 theorem minimalError_antitone (hΛ : Λ.Nonempty) : Antitone (minimalError S F Λ) := by
   intro m n hmn
   obtain ⟨ℓ, hℓ⟩ := hΛ
@@ -249,8 +262,8 @@ theorem minimalError_antitone (hΛ : Λ.Nonempty) : Antitone (minimalError S F �
   exact (minimalError_le_algorithmError hL' _).trans_eq
     (algorithmError_extend_castLE hmn L (fun _ ↦ ℓ) φ)
 
-/-- An algorithm using `n` functionals from `Λ` with worst-case error at most `ε` gives
-`n(ε) ≤ n`. -/
+/-- An algorithm using {lean}`n` functionals from {lean}`Λ` with worst-case error at most {lean}`ε`
+gives $`n(\varepsilon) \le n`. -/
 theorem informationComplexity_le {L : Fin n → StrongDual ℝ E} (hL : ∀ i, L i ∈ Λ)
     {φ : (Fin n → ℝ) → G} (h : algorithmError S F L φ ≤ ε) :
     informationComplexity S F Λ ε ≤ n := by
@@ -265,8 +278,8 @@ theorem informationComplexity_empty [Nonempty G] (S : E → G) (Λ : Set (Strong
   exact bot_unique (informationComplexity_le (L := Fin.elim0) (fun i ↦ i.elim0)
     (φ := fun _ ↦ g) (by simp))
 
-/-- `n(ε) ≤ n` exactly when some algorithm using `m ≤ n` functionals from `Λ` has worst-case
-error at most `ε`: a finite information complexity is attained. -/
+/-- $`n(\varepsilon) \le n` exactly when some algorithm using $`m \le n` functionals from {lean}`Λ`
+has worst-case error at most {lean}`ε`: a finite information complexity is attained. -/
 theorem informationComplexity_le_iff :
     informationComplexity S F Λ ε ≤ n ↔ ∃ m ≤ n, ∃ L : Fin m → StrongDual ℝ E,
       (∀ i, L i ∈ Λ) ∧ ∃ φ : (Fin m → ℝ) → G, algorithmError S F L φ ≤ ε := by
@@ -295,28 +308,28 @@ theorem informationComplexity_eq_zero_iff :
     exact ⟨0, le_rfl, Fin.elim0, (fun i ↦ i.elim0), (fun _ ↦ c),
       algorithmError_le_iff.2 hc⟩
 
-/-- `n < n(ε)` exactly when every algorithm using `m ≤ n` functionals from `Λ` has worst-case
-error greater than `ε`. -/
+/-- $`n < n(\varepsilon)` exactly when every algorithm using $`m \le n` functionals from {lean}`Λ`
+has worst-case error greater than {lean}`ε`. -/
 theorem lt_informationComplexity_iff :
     n < informationComplexity S F Λ ε ↔ ∀ m ≤ n, ∀ L : Fin m → StrongDual ℝ E,
       (∀ i, L i ∈ Λ) → ∀ φ : (Fin m → ℝ) → G, ε < algorithmError S F L φ := by
   simp only [← not_le, informationComplexity_le_iff, not_exists, not_and]
 
-/-- `n(ε) = ⊤` exactly when no algorithm using functionals from `Λ` has worst-case error at most
-`ε`. -/
+/-- $`n(\varepsilon) = \top` exactly when no algorithm using functionals from {lean}`Λ` has
+worst-case error at most {lean}`ε`. -/
 theorem informationComplexity_eq_top_iff :
     informationComplexity S F Λ ε = ⊤ ↔ ∀ (m : ℕ) (L : Fin m → StrongDual ℝ E),
       (∀ i, L i ∈ Λ) → ∀ φ : (Fin m → ℝ) → G, ε < algorithmError S F L φ := by
   simp [informationComplexity_def, iInf_eq_top]
 
-/-- A strict bound `e(n) < ε` on the minimal error gives an algorithm with error below `ε`, so
-`n(ε) ≤ n`. -/
+/-- A strict bound $`e(n) < \varepsilon` on the minimal error gives an algorithm with error below
+{lean}`ε`, so $`n(\varepsilon) \le n`. -/
 theorem informationComplexity_le_of_minimalError_lt (h : minimalError S F Λ n < ε) :
     informationComplexity S F Λ ε ≤ n := by
   obtain ⟨L, hL, φ, hφ⟩ := minimalError_lt_iff.1 h
   exact informationComplexity_le hL hφ.le
 
-/-- For a nonempty class `Λ`, `n(ε) ≤ n` gives `e(n) ≤ ε`. -/
+/-- For a nonempty class {lean}`Λ`, $`n(\varepsilon) \le n` gives $`e(n) \le \varepsilon`. -/
 theorem minimalError_le_of_informationComplexity_le (hΛ : Λ.Nonempty)
     (h : informationComplexity S F Λ ε ≤ n) : minimalError S F Λ n ≤ ε := by
   obtain ⟨m, hm, L, hL, φ, hφ⟩ := informationComplexity_le_iff.1 h
@@ -360,14 +373,14 @@ theorem minimalError_zero_le_initialError : minimalError S F Λ 0 ≤ initialErr
   (minimalError_le_algorithmError (L := Fin.elim0) (fun i ↦ i.elim0) 0).trans_eq
     (algorithmError_zero _)
 
-/-- For a nonempty class `Λ`, the minimal error `e(n)` is at most the initial error. -/
+/-- For a nonempty class {lean}`Λ`, the minimal error $`e(n)` is at most the initial error. -/
 theorem minimalError_le_initialError (hΛ : Λ.Nonempty) (n : ℕ) :
     minimalError S F Λ n ≤ initialError S F :=
   (minimalError_antitone hΛ n.zero_le).trans minimalError_zero_le_initialError
 
 end Zero
 
-/-- **Radius of information.** For a symmetric input set and an odd solution map, the initial
+/-- *Radius of information.* For a symmetric input set and an odd solution map, the initial
 error on the kernel of an additive measurement map is at most the worst-case error of every
 decoder. No topology or scalar action is required on the input or measurement spaces. -/
 theorem initialError_inter_ker_le {E V G : Type*} [AddGroup E] [AddGroup V]
@@ -388,7 +401,7 @@ namespace ContinuousLinearMap
 
 open TauCeti
 
-/-- **The initial error on the unit ball** of a bounded semilinear map over an isometric
+/-- *The initial error on the unit ball* of a bounded semilinear map over an isometric
 scalar homomorphism is its operator norm. -/
 @[simp]
 theorem initialError_closedBall {𝕜 𝕜₂ E G : Type*} [DenselyNormedField 𝕜]

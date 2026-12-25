@@ -7,42 +7,51 @@ module
 
 public import Mathlib.Algebra.Order.Interval.Basic
 public import TauCeti.Numerics.Interval.MeanValue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mean-value form
 
-Let `f` be a real function on a box `X = X₁ × ⋯ × Xₙ`, and let `D i` be intervals, one for each
-coordinate. With `m` the midpoint of the box, the mean-value form is the set
-`{f(m) + ∑ aᵢ (xᵢ - mᵢ) : a ∈ D, x ∈ X}`, which interval arithmetic computes exactly as
-`f(m) + ∑ Dᵢ · (Xᵢ - mᵢ)`. If `f` has a derivative `A x` within the box at every point `x` of the
-box, and the values `A x (Pi.single i 1)` lie in `D i`, the form encloses the range of `f` on the
-box. When `f` is differentiable at every point of the box, `A x` can be `fderiv ℝ f x`, in which
-case the values to enclose are the partial derivatives `∂ᵢf(x)`. The width bound
-`meanValueForm_excess_le` requires `fderiv ℝ f x (Pi.single i 1) ∈ D i` for every point `x` of the
-box and every `i`, with `fderiv` taken in the whole space. When every `D i` has width at most `L'`
-times the largest width `‖w(X)‖` of the box (taken to be `0` when `n = 0`), the width of the form
-exceeds that of the range by at most `2 n L' ‖w(X)‖²`. This bound needs no differentiability,
-because if `f` is not differentiable at some point `x` of the box, the junk value
-`fderiv ℝ f x = 0` and the enclosure hypothesis on `fderiv` force `0 ∈ D i` for every `i`.
-The midpoint is written out as `((X i).fst + (X i).snd) / 2`.
+Let $`f` be a real function on a box $`X = X_1 \times \cdots \times X_n`, and let $`D(i)` be
+intervals, one for each coordinate. With $`m` the midpoint of the box, the mean-value form is the
+set $`\{f(m) + \sum a_i (x_i - m_i) : a \in D, x \in X\}`, which interval arithmetic computes
+exactly as $`f(m) + \sum D_i \cdot (X_i - m_i)`. If $`f` has a derivative $`A(x)` within the box at
+every point $`x` of the box, and the values $`A(x)` applied to {name}`Pi.single` $`i` $`1` lie in
+$`D(i)`, the form encloses the range of $`f` on the box. When $`f` is differentiable at every point
+of the box, $`A(x)` can be $`\operatorname{fderiv}(\mathbb{R}, f, x)`, in which case the values to
+enclose are the partial derivatives $`\partial_i f(x)`. The width bound
+{forward (full := TauCeti.meanValueForm_excess_le)}`meanValueForm_excess_le` requires
+$`\operatorname{fderiv}(\mathbb{R}, f, x)(\operatorname{Pi.single}(i, 1)) \in D(i)`
+for every point $`x` of the box and every $`i`, with {name}`fderiv` taken in the whole space.
+When every $`D(i)` has width at most $`L'` times the
+largest width $`\|w(X)\|` of the box (taken to be $`0` when $`n = 0`), the width of the form exceeds
+that of the range by at most $`2 n L' \|w(X)\|^2`. This bound needs no differentiability, because if
+$`f` is not differentiable at some point $`x` of the box, the junk value
+$`\operatorname{fderiv}(\mathbb{R}, f, x) = 0` and the enclosure hypothesis on {name}`fderiv` force
+$`0 \in D i` for every $`i`. The midpoint is written out as
+{lean}`fun (X : ℕ → NonemptyInterval ℝ) i ↦ ((X i).fst + (X i).snd) / 2`.
 
 ## Main definitions
 
-* `TauCeti.meanValueForm`: the mean-value form of `f` on the box `X` with derivative
-  enclosures `D`.
+* {forward}`TauCeti.meanValueForm`: the mean-value form of $`f` on the box $`X` with derivative
+  enclosures $`D`.
 
 ## Main results
 
-* `TauCeti.image_subset_meanValueForm`: if `f` has a derivative `A x` within the box at every point
-  `x` of the box, with `A x (Pi.single i 1) ∈ D i` for all `i`, then the mean-value form encloses
-  the range of `f` on the box.
-* `TauCeti.meanValueForm_excess_le`: suppose `fderiv ℝ f x (Pi.single i 1) ∈ D i` for every
-  `x ∈ box X` and every `i`, with `fderiv` taken in the whole space. If each `D i` has width at
-  most `L' ‖w(X)‖`, the width of the form exceeds that of the range by at most `2 n L' ‖w(X)‖²`.
+  every point $`x` of the box, with $`A(x)(\operatorname{Pi.single}(i, 1)) \in D(i)` for all $`i`,
+  then the mean-value form encloses the range of $`f` on the box.
+* {forward}`TauCeti.meanValueForm_excess_le`: suppose
+  $`\operatorname{fderiv}(\mathbb{R}, f, x)(\operatorname{Pi.single}(i, 1)) \in D(i)`
+  for every $`x \in \operatorname{box}(X)` and every $`i`, with {name}`fderiv` taken in the whole
+  space. If
+  each $`D(i)` has width at most $`L' \|w(X)\|`, the width of the form exceeds that of the range by
+  at most $`2 n L' \|w(X)\|^2`.
 
 ## References
 
-* S. M. Rump, *Verification methods: rigorous results using floating-point arithmetic*,
+* S. M. Rump, _Verification methods: rigorous results using floating-point arithmetic_,
   Acta Numerica 19 (2010), 287–449, (11.10), p. 370 (the centred form).
 -/
 
@@ -54,8 +63,8 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The mean-value form `f(m) + ∑ᵢ Dᵢ (Xᵢ - mᵢ)` of `f` on the box `X`, with `m` the midpoint of
-the box, as the set that interval arithmetic computes. -/
+/-- The mean-value form $`f(m) + \sum_i D_i (X_i - m_i)` of {lean}`f` on the box {lean}`X`, with
+$`m` the midpoint of the box, as the set that interval arithmetic computes. -/
 def meanValueForm (f : (ι → ℝ) → ℝ) (X D : ι → NonemptyInterval ℝ) : Set ℝ :=
   {y | ∃ a ∈ box D, ∃ x ∈ box X,
     y = f (fun i ↦ ((X i).fst + (X i).snd) / 2) + ∑ i, a i * (x i - ((X i).fst + (X i).snd) / 2)}
@@ -81,11 +90,13 @@ theorem apply_mid_mem_meanValueForm (f : (ι → ℝ) → ℝ) (X D : ι → Non
 
 variable [DecidableEq ι]
 
-/-- **The mean-value form encloses the range.** Let `f` have the derivative `A x` within the box `X`
-at every point `x` of the box, with `A x (Pi.single i 1) ∈ D i` for every such `x` and every `i`.
-Then the values of `f` on the box lie in the mean-value form. If `f` is differentiable at every
-point of the box, this applies with `A x = fderiv ℝ f x`, and the values `A x (Pi.single i 1)` are
-the partial derivatives `∂ᵢf(x)`. -/
+/-- *The mean-value form encloses the range.* Let {lean}`f` have the derivative $`A(x)` within the
+box {lean}`X` at every point $`x` of the box, with $`A(x)(\operatorname{Pi.single}(i, 1)) \in D(i)`
+for every such $`x` and every $`i`. Then the values of {lean}`f` on the box lie in the mean-value
+form. If {lean}`f` is
+differentiable at every point of the box, this applies with
+$`A(x) = \operatorname{fderiv}(\mathbb{R}, f, x)`, and the values $`A(x)` applied to
+{name}`Pi.single` $`i` $`1` are the partial derivatives $`\partial_i f(x)`. -/
 theorem image_subset_meanValueForm (f : (ι → ℝ) → ℝ) (X D : ι → NonemptyInterval ℝ)
     {A : (ι → ℝ) → (ι → ℝ) →L[ℝ] ℝ} (hf : ∀ x ∈ box X, HasFDerivWithinAt f (A x) (box X) x)
     (hD : ∀ x ∈ box X, ∀ i, A x (Pi.single i 1) ∈ D i) :
@@ -95,8 +106,8 @@ theorem image_subset_meanValueForm (f : (ι → ℝ) → ℝ) (X D : ι → None
   exact mem_meanValueForm.mpr ⟨a, ha, x, hx, by linarith⟩
 
 omit [DecidableEq ι] in
-/-- **Width of the mean-value form.** For every `g` in the box `D`, two values of the
-mean-value form differ by at most `∑ w(Xᵢ) (|gᵢ| + w(Dᵢ))`. -/
+/-- *Width of the mean-value form.* For every {lean}`g` in the box {lean}`D`, two values of the
+mean-value form differ by at most $`\sum w(X_i) (|g_i| + w(D_i))`. -/
 theorem sub_le_of_mem_meanValueForm {f : (ι → ℝ) → ℝ} {X D : ι → NonemptyInterval ℝ}
     {g : ι → ℝ} (hg : g ∈ box D) {s t : ℝ} (hs : s ∈ meanValueForm f X D)
     (ht : t ∈ meanValueForm f X D) :
@@ -121,11 +132,14 @@ theorem sub_le_of_mem_meanValueForm {f : (ι → ℝ) → ℝ} {X D : ι → Non
   have h₂ := (neg_le_abs _).trans (hterm (mem_box.mp hb i) (mem_box.mp hy i))
   linarith
 
-/-- **Corners of the box.** If the values `fderiv ℝ f x (Pi.single i 1)` on the box `X` lie in
-the intervals `D i`, then for every `g` in the box `D` there are points `x, y` of the box with
-`f x - f y ≥ ∑ w(Xᵢ) (|gᵢ| - w(Dᵢ))`. No differentiability is assumed: if `f` is not
-differentiable at some point of the box, the junk value `fderiv ℝ f x = 0` puts `0` in every
-`D i`, and the sum is at most `0`. -/
+/-- *Corners of the box.* If the values
+$`\operatorname{fderiv}(\mathbb{R}, f, x)(\operatorname{Pi.single}(i, 1))` on the box {lean}`X`
+lie in the intervals $`D(i)`, then for every {lean}`g` in the box {lean}`D` there are points
+$`x, y` of the
+box with $`f(x) - f(y) \ge \sum w(X_i) (|g_i| - w(D_i))`. No differentiability is assumed: if
+{lean}`f` is not differentiable at some point of the box, the junk value
+$`\operatorname{fderiv}(\mathbb{R}, f, x) = 0` puts $`0` in every $`D(i)`, and the sum is at most
+$`0`. -/
 theorem exists_sum_le_sub {f : (ι → ℝ) → ℝ} {X D : ι → NonemptyInterval ℝ}
     (hD : ∀ x ∈ box X, ∀ i, fderiv ℝ f x (Pi.single i 1) ∈ D i) {g : ι → ℝ} (hg : g ∈ box D) :
     ∃ x ∈ box X, ∃ y ∈ box X,
@@ -164,13 +178,14 @@ theorem exists_sum_le_sub {f : (ι → ℝ) → ℝ} {X D : ι → NonemptyInter
   · rw [abs_of_neg (not_le.mp h)]
     nlinarith
 
-/-- **Quadratic overestimation of the mean-value form.** For each `i`, let `D i` enclose
-`fderiv ℝ f x (Pi.single i 1)` at every point `x` of the box `X`, with `fderiv` taken in the
-whole space. Suppose each `D i` has width at most `L'` times the largest width `‖w(X)‖` of
-the box. Then there are points `x, y` of the box with `s - t ≤ f x - f y + 2 n L' ‖w(X)‖²` for
-all `s, t` in the mean-value form, where `n` is the number of variables: the width of the form
-exceeds that of the range by at most `2 n L' ‖w(X)‖²`. No differentiability is assumed (see
-`exists_sum_le_sub`). -/
+/-- *Quadratic overestimation of the mean-value form.* For each $`i`, let $`D(i)` enclose
+$`\operatorname{fderiv}(\mathbb{R}, f, x)(\operatorname{Pi.single}(i, 1))` at every point $`x` of
+the box {lean}`X`, with {name}`fderiv` taken in the whole space. Suppose each $`D(i)` has width at
+most {lean}`L'` times the largest width
+$`\|w(X)\|` of the box. Then there are points $`x, y` of the box with
+$`s - t \le f(x) - f(y) + 2 n L' \|w(X)\|^2` for all $`s, t` in the mean-value form, where $`n` is
+the number of variables: the width of the form exceeds that of the range by at most
+$`2 n L' \|w(X)\|^2`. No differentiability is assumed (see {name}`exists_sum_le_sub`). -/
 theorem meanValueForm_excess_le (f : (ι → ℝ) → ℝ) (X D : ι → NonemptyInterval ℝ)
     (hD : ∀ x ∈ box X, ∀ i, fderiv ℝ f x (Pi.single i 1) ∈ D i) {L' : ℝ}
     (hw : ∀ i, (D i).length ≤ L' * ‖fun j ↦ (X j).length‖) :

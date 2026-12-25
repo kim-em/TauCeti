@@ -7,41 +7,48 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Log.AddMulLog
 public import TauCeti.NumberTheory.NumberField.Units.House
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An explicit exponent bound for the unit equation
 
-Let `K` be a number field of degree `d`, let `u` be a family of `rank K` units of maximal rank,
-and let `α, β ∈ Kˣ`. We bound the exponents of the solutions `x, y ∈ (𝓞 K)ˣ` of the unit
-equation `α x + β y = 1`, assuming a lower bound for linear forms in logarithms in its
-multiplicative form: for some `C ≥ 0`, every complex embedding `σ`, every
-`γ ∈ {α ζ, β ζ : ζ ∈ torsion K}` and every `e ∈ ℤ^r` with `σ (γ * ∏ j, u j ^ e j) ≠ 1`,
+Let $`K` be a number field of degree $`d`, let $`u` be a family of $`\operatorname{rank} K` units of
+maximal rank, and let $`\alpha, \beta \in K^x`. We bound the exponents of the solutions
+$`x, y \in (\mathcal{O} K)^x` of the unit equation $`\alpha x + \beta y = 1`, assuming a lower bound
+for linear forms in logarithms in its multiplicative form: for some $`C \ge 0`, every complex
+embedding $`\sigma`, every
+$`\gamma \in \{\alpha \zeta, \beta \zeta : \zeta \in \operatorname{torsion} K\}` and every
+$`e \in \mathbb{Z}^r` with $`\sigma(\gamma \cdot \prod_j u(j)^{e(j)}) \ne 1`,
 
-  `|σ (γ * ∏ j, u j ^ e j) - 1| ≥ (exp 1 * max(1, maxⱼ |e j|)) ^ (-C)`.
+  $`|\sigma(\gamma \cdot \prod_j u(j)^{e(j)}) - 1| \ge (\exp(1) \cdot \max(1, \max_j |e(j)|))^{-C}`.
 
-Baker's theorem supplies such a `C`. Writing `x = ζₓ * ∏ j, u j ^ e j` and
-`y = ζ_y * ∏ j, u j ^ f j` with `ζₓ, ζ_y` roots of unity, the bound is
-`maxⱼ max(|e j|, |f j|) ≤ max(1, 2 A + 2 B₀ (log (2 B₀) - 1))`, where
-`κ = 2 (d - 1) κ(u)`, `κ(u)` is the operator norm of the coordinate map of the logarithmic
-space on the basis given by `u`, `H = max(house α, house β)`, `A = κ (d - 1) (log H + C)` and
-`B₀ = κ (d - 1) C`.
+Baker's theorem supplies such a $`C`. Writing $`x = \zeta_x \cdot \prod_j u(j)^{e(j)}` and
+$`y = \zeta_y \cdot \prod_j u(j)^{f(j)}` with $`\zeta_x, \zeta_y` roots of unity, the bound is
+$`\max_j \max(|e j|, |f j|) \le \max(1, 2 A + 2 B_0 (\log (2 B_0) - 1))`, where
+$`\kappa = 2 (d - 1) \kappa(u)`, $`\kappa(u)` is the operator norm of the coordinate map of the
+logarithmic space on the basis given by $`u`,
+$`H = \max(\operatorname{house}(\alpha), \operatorname{house}(\beta))`,
+$`A = \kappa (d - 1) (\log H + C)` and $`B_0 = \kappa (d - 1) C`.
 
-The proof bounds the houses of both unknowns. A unit `y` has a conjugate `σ y` of absolute value
-at most `house y ^ (-1 / (d - 1))`, so `σ (α x) - 1 = -σ (β y)` is small, and the lower bound
-gives `log (house y) ≤ (d - 1) (log H + C (1 + log M))`, where `M = max(1, B)` and
-`B = maxⱼ max(|e j|, |f j|)` is the largest exponent. The exponent bound `|e j| ≤ κ log (house x)`
-for units turns this into `B ≤ A + B₀ log M`. If `B ≤ 1` the final bound is immediate; otherwise
-`M = B`, and `B ≤ A + B₀ log B` is solved for `B`. With `C` a Baker constant for the finitely
-many relevant tuples, the bound confines the solutions of the unit equation to an explicit finite
-region.
+The proof bounds the houses of both unknowns. A unit $`y` has a conjugate $`\sigma y` of absolute
+value at most $`\operatorname{house}(y)^{-1 / (d - 1)}`, so
+$`\sigma(\alpha x) - 1 = -\sigma(\beta y)` is small, and the lower bound gives
+$`\log(\operatorname{house}(y)) \le (d - 1)(\log H + C(1 + \log M))`, where $`M = \max(1, B)` and
+$`B = \max_j \max(|e j|, |f j|)` is the largest exponent. The exponent bound
+$`|e(j)| \le \kappa \log(\operatorname{house}(x))` for units turns this into
+$`B \le A + B_0 \log M`. If $`B \le 1` the final bound is immediate; otherwise $`M = B`, and
+$`B \le A + B_0 \log B` is solved for $`B`. With $`C` a Baker constant for the finitely many
+relevant tuples, the bound confines the solutions of the unit equation to an explicit finite region.
 
 ## Main results
 
-* `TauCeti.NumberField.Units.max_abs_le_of_mul_add_mul_eq_one`: the exponent bound above.
+* {forward}`TauCeti.NumberField.Units.max_abs_le_of_mul_add_mul_eq_one`: the exponent bound above.
 
 ## References
 
-* [J.-H. Evertse, *Diophantine Approximation*, lecture notes, Leiden/Mastermath, 2019],
+* \[J.-H. Evertse, _Diophantine Approximation_, lecture notes, Leiden/Mastermath, 2019\],
   Chapter 5, Theorem 5.12 and its proof, pp. 94–95.
 -/
 
@@ -55,9 +62,9 @@ namespace TauCeti.NumberField.Units
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- Let `z + δ y = 1` with `y` a unit, `δ ≠ 0` and `house δ ≤ H`. If
-`|σ z - 1| ≥ (exp 1 * M) ^ (-C)` whenever `σ z ≠ 1`, then
-`log (house y) ≤ (d - 1) (log H + C (1 + log M))`. -/
+/-- Let $`z + \delta y = 1` with {lean}`y` a unit, $`\delta \ne 0` and {lean}`house δ ≤ H`. If
+$`|\sigma(z) - 1| \ge (\exp(1) \cdot M)^{-C}` whenever $`\sigma z \ne 1`, then
+$`\log(\operatorname{house}(y)) \le (d - 1)(\log H + C(1 + \log M))`. -/
 private theorem log_house_le_of_add_mul_eq_one (hd : 2 ≤ finrank ℚ K) {z δ : K} (hδ : δ ≠ 0)
     {H : ℝ} (hδH : house δ ≤ H) {y : (𝓞 K)ˣ} (h : z + δ * y = 1) {C M : ℝ} (hM : 0 < M)
     (hLB : ∀ σ : K →+* ℂ, σ z ≠ 1 → (Real.exp 1 * M) ^ (-C) ≤ ‖σ z - 1‖) :
@@ -93,9 +100,9 @@ private theorem log_house_le_of_add_mul_eq_one (hd : 2 ≤ finrank ℚ K) {z δ 
   linarith [Real.log_le_log hδpos hδH]
 
 open scoped Classical in
-/-- Under the hypotheses of `log_house_le_of_add_mul_eq_one`, if `y = ζ ∏ j, u j ^ e j` with `ζ` a
-root of unity and `u` of maximal rank, then
-`|e j| ≤ 2 (d - 1) κ(u) ((d - 1) (log H + C (1 + log M)))`. -/
+/-- Under the hypotheses of {name}`log_house_le_of_add_mul_eq_one`, if
+{lean}`y = ζ * ∏ j, u j ^ e j` with {lean}`ζ` a root of unity and {lean}`u` of maximal rank, then
+$`|e j| \le 2 (d - 1) \kappa(u) ((d - 1) (\log H + C (1 + \log M)))`. -/
 private theorem abs_le_of_add_mul_eq_one {u : Fin (rank K) → (𝓞 K)ˣ} (hu : IsMaxRank u)
     (hd : 2 ≤ finrank ℚ K) {z δ : K} (hδ : δ ≠ 0) {H : ℝ} (hδH : house δ ≤ H)
     {y ζ : (𝓞 K)ˣ} (hζ : ζ ∈ torsion K) {e : Fin (rank K) → ℤ} (hy : y = ζ * ∏ j, u j ^ e j)
@@ -112,8 +119,8 @@ private theorem abs_le_of_add_mul_eq_one {u : Fin (rank K) → (𝓞 K)ˣ} (hu :
       (by positivity))
 
 open scoped Classical in
-/-- The multiplicative lower bound for linear forms in logarithms, with `max 1 (maxⱼ |e j|)`
-enlarged to `max 1 Bn` for a bound `Bn` on the exponents. -/
+/-- The multiplicative lower bound for linear forms in logarithms, with $`\max 1 (\max_j |e j|)`
+enlarged to {lean}`max 1 Bn` for a bound {lean}`Bn` on the exponents. -/
 private theorem lowerBound_of_sup_le {u : Fin (rank K) → (𝓞 K)ˣ} {α β : K} {C : ℝ} (hC : 0 ≤ C)
     (hLB : ∀ σ : K →+* ℂ, ∀ γ ∈ ({α, β} : Set K), ∀ ζ ∈ torsion K, ∀ e : Fin (rank K) → ℤ,
       σ (γ * ζ * ∏ j, (u j : K) ^ e j) ≠ 1 →
@@ -134,15 +141,19 @@ private theorem lowerBound_of_sup_le {u : Fin (rank K) → (𝓞 K)ˣ} {α β : 
   gcongr
 
 open scoped Classical in
-/-- **Exponent bound for the unit equation.** Let `u` be a family of units of maximal rank in a
-number field `K` of degree `d`, let `α, β ≠ 0`, and let `C ≥ 0` be such that for every complex
-embedding `σ`, every `γ ∈ {α, β}`, every root of unity `ζ` and every `e ∈ ℤ^r`,
-`|σ (γ ζ ∏ j, u j ^ e j) - 1| ≥ (exp 1 * max(1, maxⱼ |e j|)) ^ (-C)` unless
-`σ (γ ζ ∏ j, u j ^ e j) = 1`. If `α x + β y = 1` with `x = ζₓ ∏ j, u j ^ e j` and
-`y = ζ_y ∏ j, u j ^ f j` for roots of unity `ζₓ, ζ_y`, then
-`max(|e j|, |f j|) ≤ max(1, 2 A + 2 B₀ (log (2 B₀) - 1))` for every `j`, where
-`κ = 2 (d - 1) ‖(basisOfIsMaxRank hu).equivFunL‖`, `A = κ (d - 1) (log H + C)` with
-`H = max(house α, house β)`, and `B₀ = κ (d - 1) C`. -/
+/-- *Exponent bound for the unit equation.* Let {lean}`u` be a family of units of maximal rank in a
+number field {lean}`K` of degree $`d`, let $`\alpha, \beta \ne 0`, and let $`C \ge 0` be such that
+for every complex embedding $`\sigma`, every $`\gamma \in \{\alpha, \beta\}`, every root of unity
+$`\zeta` and every $`e \in \mathbb{Z}^r`,
+$`|\sigma(\gamma \zeta \prod_j u(j)^{e(j)}) - 1| \ge (\exp(1) \cdot \max(1, \max_j |e(j)|))^{-C}`
+unless $`\sigma(\gamma \zeta \prod_j u(j)^{e(j)}) = 1`. If $`\alpha x + \beta y = 1` with
+$`x = \zeta_x \prod_j u(j)^{e(j)}` and $`y = \zeta_y \prod_j u(j)^{f(j)}` for roots of unity
+$`\zeta_x, \zeta_y`, then $`\max(|e j|, |f j|) \le \max(1, 2 A + 2 B_0 (\log (2 B_0) - 1))` for
+every {lean}`j`, where $`\kappa = 2 (d - 1)` times
+{lean}`‖((basisOfIsMaxRank hu).equivFunL : logSpace K →L[ℝ] Fin (rank K) → ℝ)‖`,
+$`A = \kappa (d - 1) (\log H + C)` with
+$`H = \max(\operatorname{house}(\alpha), \operatorname{house}(\beta))`, and
+$`B_0 = \kappa (d - 1) C`. -/
 theorem max_abs_le_of_mul_add_mul_eq_one {u : Fin (rank K) → (𝓞 K)ˣ} (hu : IsMaxRank u)
     {α β : K} (hα : α ≠ 0) (hβ : β ≠ 0) {C : ℝ} (hC : 0 ≤ C)
     (hLB : ∀ σ : K →+* ℂ, ∀ γ ∈ ({α, β} : Set K), ∀ ζ ∈ torsion K, ∀ e : Fin (rank K) → ℤ,

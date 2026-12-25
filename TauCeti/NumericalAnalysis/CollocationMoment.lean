@@ -8,35 +8,39 @@ module
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 import TauCeti.Analysis.Polynomial.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonality integrals of collocation parameters
 
-For collocation parameters `c₁, …, cₘ` the orthogonality integrals are
-`J(ν) = ∫₀¹ s^ν ∏ᵢ (s - cᵢ) ds`, `ν = 0, 1, …`. The number `κ` of leading moments that vanish
-governs the superconvergence of collocation methods for Volterra integral equations at the mesh
-points. If `J(ν) = 0` for all `ν < κ`, then `κ ≤ m`, and `κ ≤ m - 1` when `1` is one of the
-parameters: the degree-`m` polynomial `p = ∏ᵢ (X - cᵢ)` is orthogonal on `[0, 1]` to every
-polynomial of degree `< κ`, so it cannot be orthogonal to itself, and if `p = (X - 1) q` it cannot
-be orthogonal to `q`, since `(s - 1) q(s)² ≤ 0` on `[0, 1]`. The parameters need not be distinct
-or lie in `[0, 1]`.
+For collocation parameters $`c_1, \ldots, c_m` the orthogonality integrals are
+$`J(\nu) = \int_0^1 s^\nu \prod_i (s - c_i) \, ds`, $`\nu = 0, 1, \ldots`. The number $`\kappa` of
+leading moments that vanish governs the superconvergence of collocation methods for Volterra
+integral equations at the mesh points. If $`J(\nu) = 0` for all $`\nu < \kappa`, then
+$`\kappa \le m`, and $`\kappa \le m - 1` when $`1` is one of the parameters: the degree-$`m`
+polynomial $`p = \prod_i (X - c_i)` is orthogonal on $`[0, 1]` to every polynomial of degree
+$`< \kappa`, so it cannot be orthogonal to itself, and if $`p = (X - 1) q` it cannot be orthogonal
+to $`q`, since $`(s - 1) q(s)^2 \le 0` on $`[0, 1]`. The parameters need not be distinct or lie in
+$`[0, 1]`.
 
 ## Main definitions
 
-* `TauCeti.collocationMoment c ν`: the integral `J(ν)`.
+* {forward_lean}`TauCeti.collocationMoment c ν`: the integral $`J(\nu)`.
 
 ## Main results
 
-* `TauCeti.collocationMoment_order_le`: if `J(ν) = 0` for all `ν < κ`, then `κ ≤ m`, and
-  `κ ≤ m - 1` when `1` is a collocation parameter.
-* `TauCeti.quadrature_order_le`: an `m`-point quadrature rule that is exact on the monomials of
-  degree `< p` over `[0, 1]` has `p ≤ 2 m`.
+* {forward}`TauCeti.collocationMoment_order_le`: if $`J(\nu) = 0` for all $`\nu < \kappa`, then
+  $`\kappa \le m`, and $`\kappa \le m - 1` when $`1` is a collocation parameter.
+* {forward}`TauCeti.quadrature_order_le`: an $`m`-point quadrature rule that is exact on the
+  monomials of degree $`< p` over $`[0, 1]` has $`p \le 2 m`.
 
 ## References
 
 * H. Brunner, *Collocation Methods for Volterra Integral and Related Functional Differential
   Equations*, Cambridge University Press, 2004, (2.2.42) and Theorem 2.2.6, p. 98.
-* J. C. Butcher, *B-Series: Algebraic Analysis of Numerical Methods*, Springer, 2021,
+* J. C. Butcher, _B-Series: Algebraic Analysis of Numerical Methods_, Springer, 2021,
   Section 5.6, p. 202.
 -/
 
@@ -46,18 +50,18 @@ open Polynomial Finset
 
 namespace TauCeti
 
-/-- The orthogonality integrals `J(ν) = ∫₀¹ s^ν ∏ᵢ (s - cᵢ) ds` of collocation parameters
-`c : Fin m → ℝ`. -/
+/-- The orthogonality integrals $`J(\nu) = \int_0^1 s^\nu \prod_i (s - c_i) \, ds` of collocation
+parameters {lean}`c : Fin m → ℝ`. -/
 noncomputable def collocationMoment {m : ℕ} (c : Fin m → ℝ) (ν : ℕ) : ℝ :=
   ∫ s in (0 : ℝ)..1, s ^ ν * ∏ i, (s - c i)
 
-/-- The defining formula of `TauCeti.collocationMoment`. -/
+/-- The defining formula of {name}`TauCeti.collocationMoment`. -/
 theorem collocationMoment_def {m : ℕ} (c : Fin m → ℝ) (ν : ℕ) :
     collocationMoment c ν = ∫ s in (0 : ℝ)..1, s ^ ν * ∏ i, (s - c i) :=
   (rfl)
 
-/-- **How many collocation moments vanish.** If `J(ν) = 0` for all `ν < κ`, then `κ ≤ m`, and
-`κ ≤ m - 1` when `1` is a collocation parameter. -/
+/-- *How many collocation moments vanish.* If $`J(\nu) = 0` for all $`\nu < \kappa`, then
+$`\kappa \le m`, and $`\kappa \le m - 1` when $`1` is a collocation parameter. -/
 theorem collocationMoment_order_le {m : ℕ} (c : Fin m → ℝ) {κ : ℕ}
     (hJ : ∀ ν < κ, collocationMoment c ν = 0) : κ ≤ m ∧ (1 ∈ Set.range c → κ ≤ m - 1) := by
   classical
@@ -96,9 +100,9 @@ theorem collocationMoment_order_le {m : ℕ} (c : Fin m → ℝ) {κ : ℕ}
     rw [← hpq, horth q hqdeg, neg_zero] at hpos
     exact lt_irrefl _ hpos
 
-/-- **The degree bound for quadrature rules.** If an `m`-point rule with weights `b` and nodes `c`
-integrates the monomials `x ^ q`, `q < p`, exactly over `[0, 1]`, then `p ≤ 2 m`. The nodes need
-not be distinct and the weights need not be positive. -/
+/-- *The degree bound for quadrature rules.* If an {lean}`m`-point rule with weights {lean}`b` and
+nodes {lean}`c` integrates the monomials $`x^q`, $`q < p`, exactly over $`[0, 1]`, then
+$`p \le 2 m`. The nodes need not be distinct and the weights need not be positive. -/
 theorem quadrature_order_le {m p : ℕ} {b c : Fin m → ℝ}
     (h : ∀ q < p, ∑ i, b i * c i ^ q = 1 / (q + 1)) : p ≤ 2 * m := by
   by_contra! hp

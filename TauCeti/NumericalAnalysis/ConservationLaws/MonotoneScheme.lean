@@ -9,48 +9,54 @@ public import Mathlib.Analysis.Convex.Combination
 public import TauCeti.Algebra.Order.Pi
 public import TauCeti.NumericalAnalysis.ConservationLaws.ConservativeScheme
 public import TauCeti.NumericalAnalysis.ConservationLaws.Grid.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monotone schemes and Harten's lemma
 
-This file uses `TauCeti.gridTV` from
-`TauCeti.NumericalAnalysis.ConservationLaws.Grid.Basic`. A grid operator `S` is monotone on
-the data with values in a set `I` of states if it is
-`MonotoneOn` the set `Set.univ.pi fun _ ↦ I` of grid functions.
+This file uses {name}`TauCeti.gridTV` from
+{module}`TauCeti.NumericalAnalysis.ConservationLaws.Grid.Basic`. A grid operator $`S` is monotone on
+the data with values in a set $`I` of states if it is
+{name}`MonotoneOn` the set {forward_lean}`Set.univ.pi fun _ ↦ I` of grid functions.
 
 ## Main results
 
-* `TauCeti.gridTV_incremental_le` (Harten's lemma): the incremental form
-  `u j - A (j - 1) • (u j - u (j - 1)) + B j • (u (j + 1) - u j)` does not increase the total
-  variation if `A j, B j ≥ 0` and `A j + B j ≤ 1`.
-* `TauCeti.incremental_mem_of_convex`: the incremental update preserves convex sets containing
-  its three input states when the off-centre coefficients are nonnegative with sum at most one.
-* `TauCeti.incremental_mem_Icc` (maximum principle): if `A (j - 1), B j ≥ 0` and
-  `A (j - 1) + B j ≤ 1`, the value of the incremental form at `j` lies in every interval that
-  contains `u (j - 1)`, `u j` and `u (j + 1)`.
-* `TauCeti.monotoneOn_conservativeUpdate_laxFriedrichsFlux`: the Lax–Friedrichs update is
-  monotone on the data with values in `I` if `f` is `L`-Lipschitz on `I`, `μ ≥ 0` and `μ L ≤ 1`.
-* `TauCeti.monotoneUpdate_entropy_inequality` (Crandall–Majda): for a conservative update
-  monotone on grid data valued in `I`, grid data valued in `I` and entropy levels `k ∈ I`
-  satisfy the cell entropy inequality `|S v j - k| ≤ |v j - k| - μ (G_{j+1/2} - G_{j-1/2})`
-  for the Kruzhkov entropies, with the numerical entropy flux `G = F (v ⊔ k) - F (v ⊓ k)`.
-  It follows from `MonotoneOn.abs_apply_sub_le` in `TauCeti.Algebra.Order.Pi`.
+* {forward}`TauCeti.gridTV_incremental_le` (Harten's lemma): the incremental form
+  $`u j - A (j - 1) \cdot (u j - u (j - 1)) + B j \cdot (u (j + 1) - u j)` does not increase the
+  total variation if $`A j, B j \ge 0` and $`A j + B j \le 1`.
+* {forward}`TauCeti.incremental_mem_of_convex`: the incremental update preserves convex sets
+  containing its three input states when the off-centre coefficients are nonnegative with sum at
+  most one.
+* {forward}`TauCeti.incremental_mem_Icc` (maximum principle): if $`A (j - 1), B j \ge 0` and
+  $`A (j - 1) + B j \le 1`, the value of the incremental form at $`j` lies in every interval that
+  contains $`u(j - 1)`, $`u(j)` and $`u(j + 1)`.
+* {forward}`TauCeti.monotoneOn_conservativeUpdate_laxFriedrichsFlux`: the Lax–Friedrichs update is
+  monotone on the data with values in $`I` if $`f` is $`L`-Lipschitz on $`I`, $`\mu \ge 0` and
+  $`\mu L \le 1`.
+* {forward}`TauCeti.monotoneUpdate_entropy_inequality` (Crandall–Majda): for a conservative update
+  monotone on grid data valued in $`I`, grid data valued in $`I` and entropy levels $`k \in I`
+  satisfy the cell entropy inequality $`|S v j - k| \le |v j - k| - \mu (G_{j+1/2} - G_{j-1/2})` for
+  the Kruzhkov entropies, with the numerical entropy flux $`G = F (v \sqcup k) - F (v \sqcap k)`. It
+  follows from {name}`MonotoneOn.abs_apply_sub_le` in {module}`TauCeti.Algebra.Order.Pi`.
 
 ## References
 
-* H. Holden and N. H. Risebro, *Front Tracking for Hyperbolic Conservation Laws*, 2nd ed.,
+* H. Holden and N. H. Risebro, _Front Tracking for Hyperbolic Conservation Laws_, 2nd ed.,
   Springer, 2015: Example 3.7, p. 109 (Lax–Friedrichs), (3.32)–(3.33), p. 111 (the cell entropy
   inequality), Lemma 3.12, p. 118 (Harten's lemma).
-* R. J. LeVeque, *Finite Volume Methods for Hyperbolic Problems*, Cambridge University Press,
+* R. J. LeVeque, _Finite Volume Methods for Hyperbolic Problems_, Cambridge University Press,
   2002, Theorem 6.1, p. 116.
 * E. Godlewski and P.-A. Raviart, *Numerical Approximation of Hyperbolic Systems of
   Conservation Laws*, 2nd ed., Springer, 2021, Chapter IV, Proposition 1.3, p. 221.
 * M. G. Crandall and A. Majda, *Monotone difference approximations for scalar conservation
   laws*, Mathematics of Computation 34 (1980), 1–21.
 
-The cell entropy inequality is adapted from `monotoneUpdate_entropy_inequality` (the three-point
-case) in `NASC/ConservationLaws/Basic.lean` of B. Braams, `lean-NASC`,
-<https://github.com/bjbraams/lean-NASC>.
+The cell entropy inequality is adapted from
+{forward (full := TauCeti.monotoneUpdate_entropy_inequality)}`monotoneUpdate_entropy_inequality`
+(the three-point case) in the file NASC/ConservationLaws/Basic.lean of B. Braams,
+[lean-NASC](https://github.com/bjbraams/lean-NASC), {url}`https://github.com/bjbraams/lean-NASC`.
 -/
 
 public section
@@ -64,10 +70,10 @@ section GridVariation
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Harten's lemma, variation.** With `A j` and `B j` the coefficients of the interface
-`j + 1/2`, the incremental form
-`u j - A (j - 1) • (u j - u (j - 1)) + B j • (u (j + 1) - u j)` does
-not increase the total variation if `A j, B j ≥ 0` and `A j + B j ≤ 1` for all `j`. -/
+/-- *Harten's lemma, variation.* With $`A(j)` and $`B(j)` the coefficients of the interface
+$`j + 1/2`, the incremental form
+$`u j - A (j - 1) \cdot (u j - u (j - 1)) + B j \cdot (u (j + 1) - u j)` does
+not increase the total variation if $`A j, B j \ge 0` and $`A j + B j \le 1` for all $`j`. -/
 theorem gridTV_incremental_le (u : ℤ → E) (A B : ℤ → ℝ) (hA : ∀ j, 0 ≤ A j) (hB : ∀ j, 0 ≤ B j)
     (hAB : ∀ j, A j + B j ≤ 1) :
     gridTV (fun j ↦ u j - A (j - 1) • (u j - u (j - 1)) + B j • (u (j + 1) - u j)) ≤
@@ -133,9 +139,10 @@ theorem incremental_mem_of_convex {𝕜 E : Type*} [Field 𝕜] [LinearOrder �
   convert h using 1
   module
 
-/-- **Harten's lemma, maximum principle.** If `A (j - 1), B j ≥ 0` and `A (j - 1) + B j ≤ 1`,
-the value `u j - A (j - 1) (u j - u (j - 1)) + B j (u (j + 1) - u j)` of the incremental form
-lies in every interval `[m, M]` that contains `u (j - 1)`, `u j` and `u (j + 1)`. -/
+/-- *Harten's lemma, maximum principle.* If $`A (j - 1), B j \ge 0` and {lean}`A (j - 1) + B j ≤ 1`,
+the value {lean}`u j - A (j - 1) * (u j - u (j - 1)) + B j * (u (j + 1) - u j)` of the incremental
+form lies in every interval $`[m, M]` that contains {lean}`u (j - 1)`, {lean}`u j` and
+{lean}`u (j + 1)`. -/
 theorem incremental_mem_Icc (u A B : ℤ → ℝ) {m M : ℝ} (j : ℤ) (hA : 0 ≤ A (j - 1))
     (hB : 0 ≤ B j) (hAB : A (j - 1) + B j ≤ 1) (hu₁ : u (j - 1) ∈ Icc m M)
     (hu₂ : u j ∈ Icc m M) (hu₃ : u (j + 1) ∈ Icc m M) :
@@ -149,9 +156,9 @@ section Monotone
 
 variable {p q : ℕ}
 
-/-- **The Lax–Friedrichs scheme is monotone under the CFL condition.** If `f` is `L`-Lipschitz
-on `I`, `μ ≥ 0` and `μ L ≤ 1`, the Lax–Friedrichs update is monotone on the grid functions with
-values in `I`. -/
+/-- *The Lax–Friedrichs scheme is monotone under the CFL condition.* If {lean}`f` is
+{lean}`L`-Lipschitz on {lean}`I`, $`\mu \ge 0` and $`\mu L \le 1`, the Lax–Friedrichs update is
+monotone on the grid functions with values in {lean}`I`. -/
 theorem monotoneOn_conservativeUpdate_laxFriedrichsFlux {f : ℝ → ℝ} {L : ℝ≥0} {I : Set ℝ}
     {μ : ℝ} (hf : LipschitzOnWith L f I) (hμ : 0 ≤ μ) (hCFL : μ * L ≤ 1) :
     MonotoneOn (conservativeUpdate 0 1 (laxFriedrichsFlux f μ) μ) (Set.univ.pi fun _ ↦ I) := by
@@ -177,11 +184,11 @@ theorem monotoneOn_conservativeUpdate_laxFriedrichsFlux {f : ℝ → ℝ} {L : �
 
 variable {R : Type*} [NonUnitalNonAssocRing R] [LinearOrder R] [IsOrderedAddMonoid R]
 
-/-- **The cell entropy inequality of Crandall and Majda.** For a conservative update that is
-monotone on the grid functions with values in `I`, data `v` with values in `I` and `k ∈ I`, the
-Kruzhkov entropy `|v - k|` satisfies the discrete entropy inequality
-`|S v j - k| ≤ |v j - k| - μ (G_{j+1/2} - G_{j-1/2})` with the numerical entropy flux
-`G = F (v ⊔ k) - F (v ⊓ k)`. -/
+/-- *The cell entropy inequality of Crandall and Majda.* For a conservative update that is monotone
+on the grid functions with values in {lean}`I`, data {lean}`v` with values in {lean}`I` and
+$`k \in I`, the Kruzhkov entropy $`|v - k|` satisfies the discrete entropy inequality
+$`|S v j - k| \le |v j - k| - \mu (G_{j+1/2} - G_{j-1/2})` with the numerical entropy flux
+$`G = F (v \sqcup k) - F (v \sqcap k)`. -/
 theorem monotoneUpdate_entropy_inequality {F : (Fin (p + q + 1) → R) → R} {μ : R} {I : Set R}
     (hmono : MonotoneOn (conservativeUpdate p q F μ) (Set.univ.pi fun _ ↦ I))
     {v : ℤ → R} (hv : ∀ j, v j ∈ I) {k : R} (hk : k ∈ I) (j : ℤ) :

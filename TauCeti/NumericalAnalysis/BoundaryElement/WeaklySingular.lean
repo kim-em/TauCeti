@@ -10,37 +10,41 @@ public import TauCeti.Analysis.Sobolev.LipschitzDomain.C2Domain.Basic
 public import TauCeti.MeasureTheory.Integral.Kernel.ContinuousMap
 import TauCeti.Analysis.Sobolev.LipschitzDomain.SurfaceMeasure.Growth
 import TauCeti.MeasureTheory.Integral.Kernel.WeaklySingular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weakly singular kernels on a boundary
 
-Let `Ω ⊆ ℝ × E` be a Lipschitz domain, for instance a domain of class `C²`, with compact boundary
-`Γ = ∂Ω` of dimension `m = dim E` and surface measure `σ = TauCeti.boundaryMeasure Ω`, seen on the
-subtype `Γ` as `TauCeti.surfaceMeasure Ω`. Small balls centred on `Γ` carry surface measure at
-most a constant times `r^m`, so every ball does, with another constant. Two consequences are the
+Let $`\Omega \subseteq \mathbb{R} \times E` be a Lipschitz domain, for instance a domain of class
+$`C^2`, with compact boundary $`\Gamma = \partial\Omega` of dimension $`m = \dim E` and surface
+measure $`\sigma` = {name}`TauCeti.boundaryMeasure` of $`\Omega`, seen on the subtype $`\Gamma` as
+$`\operatorname{surfaceMeasure}(\Omega)`. Small balls centred on $`\Gamma` carry surface measure at
+most a constant times $`r^m`, so every ball does, with another constant. Two consequences are the
 tools of the classical theory of boundary integral equations:
 
-* the **surface estimate**: for `α > 0` the integral of `|x - y|^(α - m)` over the boundary points
-  `y` with `|x - y| < r` is at most `C r^α`, for every point `x` of the ambient space and every
-  radius `r`;
-* **weakly singular kernels are compact**: a kernel `k` on `Γ` continuous off the diagonal with
-  `|k(x, y)| ≤ M |x - y|^(α - m)`, `α > 0`, is the kernel of a compact integral operator on the
-  continuous functions on `Γ` (Kress, Theorem 2.30), when `m ≥ 1`.
+* the *surface estimate*: for $`\alpha > 0` the integral of $`|x - y|^{\alpha - m}` over the
+  boundary points $`y` with $`|x - y| < r` is at most $`C r^{\alpha}`, for every point $`x` of the
+  ambient space and every radius $`r`;
+* *weakly singular kernels are compact*: a kernel $`k` on $`\Gamma` continuous off the diagonal with
+  $`|k(x, y)| \le M |x - y|^{\alpha - m}`, $`\alpha > 0`, is the kernel of a compact integral
+  operator on the continuous functions on $`\Gamma` (Kress, Theorem 2.30), when $`m \ge 1`.
 
-Kress states the compactness for `α ≤ m`; for `α > m` the kernel is bounded and the theorem holds
-as well.
+Kress states the compactness for $`\alpha \le m`; for $`\alpha > m` the kernel is bounded and the
+theorem holds as well.
 
 ## Main results
 
-* `Set.IsLipschitzDomainWith.exists_isKernelOperator_isCompactOperator_of_weaklySingular`:
+* {forward}`Set.IsLipschitzDomainWith.exists_isKernelOperator_isCompactOperator_of_weaklySingular`:
   compactness of weakly singular kernels on the boundary of a Lipschitz domain.
-* `TauCeti.exists_isKernelOperator_isCompactOperator_of_weaklySingular`: the same on a `C²`
-  boundary.
-* `TauCeti.lintegral_rpow_le_of_isC2Domain`: the surface estimate on a `C²` boundary.
+* {forward}`TauCeti.exists_isKernelOperator_isCompactOperator_of_weaklySingular`: the same on a
+  $`C^2` boundary.
+* {forward}`TauCeti.lintegral_rpow_le_of_isC2Domain`: the surface estimate on a $`C^2` boundary.
 
 ## References
 
-* R. Kress, *Linear Integral Equations*, 3rd ed., Springer, 2014, (2.9) and Theorem 2.30.
+* R. Kress, _Linear Integral Equations_, 3rd ed., Springer, 2014, (2.9) and Theorem 2.30.
 -/
 
 public section
@@ -57,12 +61,13 @@ namespace Set
 
 open TauCeti
 
-/-- **Weakly singular kernels on a Lipschitz boundary are compact.** Let `Ω ⊆ ℝ × E` be a
-Lipschitz domain with compact frontier, where `m = dim E ≥ 1` is the dimension of the boundary.
-A kernel `k` on the frontier that is continuous off the diagonal and satisfies
-`|k(x, y)| ≤ M |x - y|^(α - m)` for `x ≠ y`, with `α > 0`, is the kernel of a compact integral
-operator on the continuous functions on the frontier, for the surface measure. Each kernel
-section multiplied by a continuous density is integrable. -/
+/-- *Weakly singular kernels on a Lipschitz boundary are compact.* Let
+$`\Omega \subseteq \mathbb{R} \times E` be a Lipschitz domain with compact frontier, where
+$`m = \dim E \ge 1` is the dimension of the boundary. A kernel {lean}`k` on the frontier that is
+continuous off the diagonal and satisfies $`|k(x, y)| \le M |x - y|^{\alpha - m}` for $`x \ne y`,
+with $`\alpha > 0`, is the kernel of a compact integral operator on the continuous functions on the
+frontier, for the surface measure. Each kernel section multiplied by a continuous density is
+integrable. -/
 theorem IsLipschitzDomainWith.exists_isKernelOperator_isCompactOperator_of_weaklySingular
     [Nontrivial E] {L : ℝ≥0} (hΩ : Ω.IsLipschitzDomainWith L) [CompactSpace (frontier Ω)]
     (k : frontier Ω → frontier Ω → 𝕜) (hk : ContinuousOn (Function.uncurry k) {p | p.1 ≠ p.2})
@@ -89,11 +94,12 @@ end Set
 
 namespace TauCeti
 
-/-- **Weakly singular kernels on a `C²` boundary are compact** (Kress, Theorem 2.30). Let
-`Ω ⊆ ℝ × E` be a domain of class `C²` with compact frontier, where `m = dim E ≥ 1` is the
-dimension of the boundary. A kernel `k` on the frontier that is continuous off the diagonal and
-satisfies `|k(x, y)| ≤ M |x - y|^(α - m)` for `x ≠ y`, with `α > 0`, is the kernel of a compact
-integral operator on the continuous functions on the frontier, for the surface measure. -/
+/-- *Weakly singular kernels on a $`C^2` boundary are compact* (Kress, Theorem 2.30). Let
+$`\Omega \subseteq \mathbb{R} \times E` be a domain of class $`C^2` with compact frontier, where
+$`m = \dim E \ge 1` is the dimension of the boundary. A kernel {lean}`k` on the frontier that is
+continuous off the diagonal and satisfies $`|k(x, y)| \le M |x - y|^{\alpha - m}` for $`x \ne y`,
+with $`\alpha > 0`, is the kernel of a compact integral operator on the continuous functions on the
+frontier, for the surface measure. -/
 theorem exists_isKernelOperator_isCompactOperator_of_weaklySingular [Nontrivial E]
     (hΩ : Ω.IsC2Domain) [CompactSpace (frontier Ω)] (k : frontier Ω → frontier Ω → 𝕜)
     (hk : ContinuousOn (Function.uncurry k) {p | p.1 ≠ p.2}) {M α : ℝ} (hα : 0 < α)
@@ -103,10 +109,11 @@ theorem exists_isKernelOperator_isCompactOperator_of_weaklySingular [Nontrivial 
   ((hΩ.isLipschitzDomainWith one_pos).exists_isKernelOperator_isCompactOperator_of_weaklySingular
     k hk hα hkM).2
 
-/-- **The surface estimate** on a `C²` boundary. Let `Ω ⊆ ℝ × E` be a domain of class `C²` with
-compact frontier, `m = dim E` the dimension of the boundary and `α > 0`. There is a constant `C`
-such that for every point `x` of the ambient space and every radius `r` the integral of
-`|x - y|^(α - m)` over the boundary points `y` with `|x - y| < r` is at most `C r^α`. -/
+/-- *The surface estimate* on a $`C^2` boundary. Let $`\Omega \subseteq \mathbb{R} \times E` be a
+domain of class $`C^2` with compact frontier, $`m = \dim E` the dimension of the boundary and
+$`\alpha > 0`. There is a constant $`C` such that for every point $`x` of the ambient space and
+every radius $`r` the integral of $`|x - y|^{\alpha - m}` over the boundary points $`y` with
+$`|x - y| < r` is at most $`C r^{\alpha}`. -/
 theorem lintegral_rpow_le_of_isC2Domain (hΩ : Ω.IsC2Domain) [CompactSpace (frontier Ω)] {α : ℝ}
     (hα : 0 < α) :
     ∃ C : ℝ, ∀ (x : WithLp 2 (ℝ × E)) (r : ℝ),

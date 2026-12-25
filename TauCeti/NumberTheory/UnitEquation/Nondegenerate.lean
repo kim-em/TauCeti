@@ -16,41 +16,48 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Tactic.NormNum
 import TauCeti.Algebra.BigOperators.Finset.Powerset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegenerate solutions of linear unit equations
 
-The unit equation theorem says that for nonzero coefficients `α₁, …, αₙ` in a field of
-characteristic zero and a finitely generated subgroup `Γ` of its multiplicative group, the equation
-`α₁ x₁ + ⋯ + αₙ xₙ = 1` has only finitely many solutions `x ∈ Γⁿ` for which no nonempty subsum
-`∑ i ∈ I, αᵢ xᵢ` vanishes.  The restriction is necessary: once a subsum vanishes, multiplying all
-of its coordinates by a common element of `Γ` gives another solution, so an infinite `Γ` yields
-infinitely many.  The homogeneous form of the theorem treats
-`∑ αᵢ xᵢ = 0` with no vanishing proper nonempty subsum, up to scaling.
+The unit equation theorem says that for nonzero coefficients $`\alpha_1, \ldots, \alpha_n` in a
+field of characteristic zero and a finitely generated subgroup $`\Gamma` of its multiplicative
+group, the equation $`\alpha_1 x_1 + \cdots + \alpha_n x_n = 1` has only finitely many solutions
+$`x \in \Gamma^n` for which no nonempty subsum $`\sum_{i \in I} \alpha_i x_i` vanishes. The
+restriction is necessary: once a subsum vanishes, multiplying all of its coordinates by a common
+element of $`\Gamma` gives another solution, so an infinite $`\Gamma` yields infinitely many. The
+homogeneous form of the theorem treats $`\sum_i \alpha_i x_i = 0` with no vanishing proper nonempty
+subsum, up to scaling.
 
 This file defines both nondegeneracy conditions, over an arbitrary semiring so that they can be
 transported along specialization homomorphisms out of finitely generated rings, and proves the
 elementary manipulations used to reduce general solutions to nondegenerate ones:
 
-* `TauCeti.IsNondegenerateSolution α x`: `∑ αᵢ xᵢ = 1` and no nonempty subsum vanishes;
-* `TauCeti.IsNondegenerateHomogeneousSolution α x`: `∑ αᵢ xᵢ = 0` and no proper nonempty
-  subsum vanishes;
-* `TauCeti.isNondegenerateSolution_mul_iff`, `TauCeti.isNondegenerateHomogeneousSolution_mul_iff`:
-  factors of the coefficients may be moved to the unknowns;
-* `TauCeti.exists_sum_eq_zero_and_isNondegenerateSolution_compl`: every solution of
-  `∑ αᵢ xᵢ = 1` restricts to a nondegenerate solution on the complement of a vanishing subsum;
-* `TauCeti.isNondegenerateHomogeneousSolution_option_iff`: dehomogenization, adjoining the term
-  `-1 · 1`;
-* `TauCeti.IsNondegenerateHomogeneousSolution.merge`: two proportional unknowns may be merged into
-  one, as in the induction proving finiteness of the ratios `xᵢ / xⱼ`;
-* `TauCeti.isNondegenerateSolution_div_of_minimal`: dividing a minimal vanishing subsum by one of
-  its terms gives a nondegenerate solution in fewer unknowns;
-* `TauCeti.IsNondegenerateSolution.merge`: the terms of a nondegenerate solution over a set of
-  indices may be merged into one of them.
+* {forward}`TauCeti.IsNondegenerateSolution` of $`\alpha` and $`x`: $`\sum_i \alpha_i x_i = 1` and
+  no nonempty subsum vanishes;
+* {forward}`TauCeti.IsNondegenerateHomogeneousSolution` of $`\alpha` and $`x`:
+  $`\sum_i \alpha_i x_i = 0` and no proper nonempty subsum vanishes;
+* {forward}`TauCeti.isNondegenerateSolution_mul_iff`,
+  {forward}`TauCeti.isNondegenerateHomogeneousSolution_mul_iff`: factors of the coefficients may be
+  moved to the unknowns;
+* {forward}`TauCeti.exists_sum_eq_zero_and_isNondegenerateSolution_compl`: every solution of
+  $`\sum_i \alpha_i x_i = 1` restricts to a nondegenerate solution on the complement of a vanishing
+  subsum;
+* {forward}`TauCeti.isNondegenerateHomogeneousSolution_option_iff`: dehomogenization, adjoining the
+  term $`-1 \cdot 1`;
+* {forward}`TauCeti.IsNondegenerateHomogeneousSolution.merge`: two proportional unknowns may be
+  merged into one, as in the induction proving finiteness of the ratios $`x_i / x_j`;
+* {forward}`TauCeti.isNondegenerateSolution_div_of_minimal`: dividing a minimal vanishing subsum by
+  one of its terms gives a nondegenerate solution in fewer unknowns;
+* {forward}`TauCeti.IsNondegenerateSolution.merge`: the terms of a nondegenerate solution over a set
+  of indices may be merged into one of them.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), Chapter 8, Section 8.3.
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), Chapter 8, Section 8.3.
 * J.-H. Evertse, H. P. Schlickewei, W. M. Schmidt, *Linear equations in variables which lie in a
   multiplicative group*, Ann. of Math. 155 (2002), Section 3.
 -/
@@ -68,13 +75,13 @@ section Defs
 
 variable [Semiring R]
 
-/-- A solution `x` of the linear equation `∑ αᵢ xᵢ = 1` is *nondegenerate* if no nonempty
-subsum `∑ i ∈ I, αᵢ xᵢ` vanishes. -/
+/-- A solution {lean}`x` of the linear equation $`\sum_i \alpha_i x_i = 1` is _nondegenerate_ if no
+nonempty subsum $`\sum_{i \in I} \alpha_i x_i` vanishes. -/
 def IsNondegenerateSolution (α x : ι → R) : Prop :=
   ∑ i, α i * x i = 1 ∧ ∀ I : Finset ι, I.Nonempty → ∑ i ∈ I, α i * x i ≠ 0
 
-/-- A solution `x` of the homogeneous linear equation `∑ αᵢ xᵢ = 0` is *nondegenerate* if no
-proper nonempty subsum `∑ i ∈ I, αᵢ xᵢ` vanishes. -/
+/-- A solution {lean}`x` of the homogeneous linear equation $`\sum_i \alpha_i x_i = 0` is
+_nondegenerate_ if no proper nonempty subsum $`\sum_{i \in I} \alpha_i x_i` vanishes. -/
 def IsNondegenerateHomogeneousSolution (α x : ι → R) : Prop :=
   ∑ i, α i * x i = 0 ∧ ∀ I : Finset ι, I.Nonempty → I ≠ univ → ∑ i ∈ I, α i * x i ≠ 0
 
@@ -108,9 +115,9 @@ theorem subsum_ne_zero (h : IsNondegenerateSolution α x) {I : Finset ι} (hI : 
 theorem ne_zero (h : IsNondegenerateSolution α x) (i : ι) : α i * x i ≠ 0 := by
   simpa using h.subsum_ne_zero (singleton_nonempty i)
 
-/-- A nondegenerate solution stays nondegenerate under a ring homomorphism that is injective on
-the subsums `∑ i ∈ I, αᵢ xᵢ`.  This is how nondegenerate solutions in a finitely generated ring
-are specialized. -/
+/-- A nondegenerate solution stays nondegenerate under a ring homomorphism that is injective on the
+subsums $`\sum_{i \in I} \alpha_i x_i`. This is how nondegenerate solutions in a finitely generated
+ring are specialized. -/
 theorem map [Semiring S] (h : IsNondegenerateSolution α x) (φ : R →+* S)
     (hφ : Set.InjOn φ (Set.range fun I : Finset ι ↦ ∑ i ∈ I, α i * x i)) :
     IsNondegenerateSolution (φ ∘ α) (φ ∘ x) := by
@@ -134,8 +141,9 @@ theorem _root_.TauCeti.isNondegenerateSolution_map_iff [Semiring S] {φ : R →+
   simp only [isNondegenerateSolution_iff, Function.comp_apply, ← map_mul, ← map_sum,
     hφ.eq_iff' (map_one φ), ne_eq, map_eq_zero_iff φ hφ]
 
-/-- If a solution of `∑ αᵢ xᵢ = 1` has a vanishing subsum over `I` and no vanishing nonempty
-subsum disjoint from `I`, then its restriction to the complement of `I` is nondegenerate. -/
+/-- If a solution of $`\sum_i \alpha_i x_i = 1` has a vanishing subsum over {lean}`I` and no
+vanishing nonempty subsum disjoint from {lean}`I`, then its restriction to the complement of
+{lean}`I` is nondegenerate. -/
 theorem restrict [DecidableEq ι] {I : Finset ι} (h : ∑ i, α i * x i = 1)
     (hI : ∑ i ∈ I, α i * x i = 0)
     (hJ : ∀ J : Finset ι, J.Nonempty → Disjoint J I → ∑ i ∈ J, α i * x i ≠ 0) :
@@ -150,16 +158,16 @@ theorem restrict [DecidableEq ι] {I : Finset ι} (h : ∑ i, α i * x i = 1)
 
 end Semiring
 
-/-- Moving factors `cᵢ` from the coefficients to the unknowns: `x` is a nondegenerate solution of
-`∑ αᵢ cᵢ xᵢ = 1` exactly when `c x` is one of `∑ αᵢ yᵢ = 1`, since the terms
-`(αᵢ cᵢ) xᵢ = αᵢ (cᵢ xᵢ)` agree. -/
+/-- Moving factors $`c_i` from the coefficients to the unknowns: {lean}`x` is a nondegenerate
+solution of $`\sum_i \alpha_i c_i x_i = 1` exactly when {lean}`c * x` is one of
+$`\sum_i \alpha_i y_i = 1`, since the terms $`(\alpha_i c_i) x_i = \alpha_i (c_i x_i)` agree. -/
 theorem _root_.TauCeti.isNondegenerateSolution_mul_iff [Semiring R] {α c x : ι → R} :
     IsNondegenerateSolution (α * c) x ↔ IsNondegenerateSolution α (c * x) := by
   have h (i : ι) : (α * c) i * x i = α i * (c * x) i := by
     simp only [Pi.mul_apply, mul_assoc]
   simp only [isNondegenerateSolution_iff, h]
 
-/-- With a single unknown, `α x = 1` is a nondegenerate solution. -/
+/-- With a single unknown, $`\alpha x = 1` is a nondegenerate solution. -/
 theorem _root_.TauCeti.isNondegenerateSolution_of_subsingleton [Semiring R] [Nontrivial R]
     [Subsingleton ι] {α x : ι → R} (i : ι) (h : α i * x i = 1) :
     IsNondegenerateSolution α x := by
@@ -182,9 +190,9 @@ theorem eq_of_subsingleton [Semiring R] [IsDedekindFiniteMonoid R] [Subsingleton
 
 end IsNondegenerateSolution
 
-/-- Multiplying by the coefficient tuple `a` sends nondegenerate solutions in `Γ` to
-nondegenerate solutions with all coefficients equal to one in a subgroup `Δ` containing `Γ`
-and `a`. -/
+/-- Multiplying by the coefficient tuple {lean}`a` sends nondegenerate solutions in {lean}`Γ` to
+nondegenerate solutions with all coefficients equal to one in a subgroup {lean}`Δ` containing
+{lean}`Γ` and {lean}`a`. -/
 theorem mapsTo_mul_of_isNondegenerateSolution [Semiring R] {Γ Δ : Subgroup (ι → Rˣ)}
     (hΓΔ : Γ ≤ Δ) {a : ι → Rˣ} (ha : a ∈ Δ) :
     Set.MapsTo (a * ·)
@@ -200,8 +208,8 @@ section Semiring
 
 variable [Semiring R] {α x : ι → R}
 
-/-- Every solution of `∑ αᵢ xᵢ = 1` has a vanishing subsum over some `I` such that its
-restriction to `Iᶜ` is a nondegenerate solution. -/
+/-- Every solution of $`\sum_i \alpha_i x_i = 1` has a vanishing subsum over some $`I` such that its
+restriction to $`I^c` is a nondegenerate solution. -/
 theorem exists_sum_eq_zero_and_isNondegenerateSolution_compl [DecidableEq ι]
     (h : ∑ i, α i * x i = 1) :
     ∃ I : Finset ι, ∑ i ∈ I, α i * x i = 0 ∧
@@ -242,9 +250,9 @@ theorem ne_zero [Nontrivial ι] (h : IsNondegenerateHomogeneousSolution α x) (i
     α i * x i ≠ 0 := by
   simpa using h.subsum_ne_zero (singleton_nonempty i) (singleton_ne_univ i)
 
-/-- Merging two proportional unknowns: if `x p = β * x q` with `p ≠ q`, dropping the unknown
-`x p` and replacing the coefficient `α q` by `α q + α p * β` gives a nondegenerate homogeneous
-solution in one unknown fewer. -/
+/-- Merging two proportional unknowns: if {lean}`x p = β * x q` with $`p \ne q`, dropping the
+unknown {lean}`x p` and replacing the coefficient {lean}`α q` by {lean}`α q + α p * β` gives a
+nondegenerate homogeneous solution in one unknown fewer. -/
 theorem merge [DecidableEq ι] (h : IsNondegenerateHomogeneousSolution α x) {p q : ι}
     (hpq : p ≠ q) {β : R} (hx : x p = β * x q) :
     IsNondegenerateHomogeneousSolution
@@ -298,9 +306,9 @@ theorem isNondegenerateHomogeneousSolution_smul_iff [CommSemiring R] [NoZeroDivi
     simp [mul_sum, mul_left_comm]
   simp only [isNondegenerateHomogeneousSolution_iff, hsum, mul_eq_zero, hc, false_or, ne_eq]
 
-/-- Moving factors `cᵢ` from the coefficients to the unknowns: `x` is a nondegenerate solution of
-`∑ αᵢ cᵢ xᵢ = 0` exactly when `c x` is one of `∑ αᵢ yᵢ = 0`, since the terms
-`(αᵢ cᵢ) xᵢ = αᵢ (cᵢ xᵢ)` agree. -/
+/-- Moving factors $`c_i` from the coefficients to the unknowns: {lean}`x` is a nondegenerate
+solution of $`\sum_i \alpha_i c_i x_i = 0` exactly when {lean}`c * x` is one of
+$`\sum_i \alpha_i y_i = 0`, since the terms $`(\alpha_i c_i) x_i = \alpha_i (c_i x_i)` agree. -/
 theorem isNondegenerateHomogeneousSolution_mul_iff [Semiring R] {α c x : ι → R} :
     IsNondegenerateHomogeneousSolution (α * c) x ↔
       IsNondegenerateHomogeneousSolution α (c * x) := by
@@ -330,8 +338,9 @@ theorem isNondegenerateHomogeneousSolution_fin_two_iff [Semiring R] {α x : Fin 
   · simpa using h1
   · exact absurd rfl hIu
 
-/-- Dehomogenization: adjoining the term `(-1) · 1` turns nondegenerate solutions of
-`∑ αᵢ xᵢ = 1` into nondegenerate solutions of the homogeneous equation, and conversely. -/
+/-- Dehomogenization: adjoining the term $`(-1) \cdot 1` turns nondegenerate solutions of
+$`\sum_i \alpha_i x_i = 1` into nondegenerate solutions of the homogeneous equation, and conversely.
+-/
 theorem isNondegenerateHomogeneousSolution_option_iff [Ring R] {α x : Option κ → R}
     (hα : α none = -1) (hx : x none = 1) :
     IsNondegenerateHomogeneousSolution α x ↔
@@ -374,9 +383,10 @@ section DivisionRing
 variable {K : Type*}
 
 omit [Fintype ι] in
-/-- Dividing a minimal vanishing subsum by one of its terms: if `∑_{i ∈ I} cᵢyᵢ = 0` with
-`2 ≤ |I|` and no nonempty proper subsum vanishes, then for `i₁ ∈ I` the ratios `zᵢ = yᵢ / yᵢ₁`
-form a nondegenerate solution of `∑_{i ∈ I \ {i₁}} (-cᵢ / cᵢ₁) zᵢ = 1`. -/
+/-- Dividing a minimal vanishing subsum by one of its terms: if $`\sum_{i \in I} c_iy_i = 0` with
+$`2 \le |I|` and no nonempty proper subsum vanishes, then for $`i_1 \in I` the ratios
+$`z_i = y_i / y_{i1}` form a nondegenerate solution of
+$`\sum_{i \in I \setminus \{i_1\}} (-c_i / c_{i_1}) z_i = 1`. -/
 theorem isNondegenerateSolution_div_of_minimal [Field K] [DecidableEq ι] {c y : ι → K}
     {I : Finset ι} {i₁ : ι} (hi₁ : i₁ ∈ I) (hI : 2 ≤ #I) (hI0 : ∑ i ∈ I, c i * y i = 0)
     (hmin : ∀ J ⊂ I, J.Nonempty → ∑ i ∈ J, c i * y i ≠ 0) :
@@ -408,11 +418,12 @@ theorem isNondegenerateSolution_div_of_minimal [Field K] [DecidableEq ι] {c y :
     obtain ⟨j, -, rfl⟩ := mem_map.mp hi
     exact j.property
 
-/-- Merging the terms over `insert i₁ I` of a nondegenerate solution `y` of `∑ αᵢ yᵢ = 1` into
-the term at `i₁`: the unknowns `yᵢ` for `i ∉ I \ {i₁}` form a nondegenerate solution of the
-equation whose coefficient at `i₁` is `αᵢ₁ + ∑_{i ∈ I \ {i₁}} αᵢ yᵢ / yᵢ₁` and whose other
-coefficients are the `αᵢ`. The argument adapts that of
-`TauCeti.IsNondegenerateHomogeneousSolution.merge`. -/
+/-- Merging the terms over {lean}`insert i₁ I` of a nondegenerate solution {lean}`y` of
+$`\sum_i \alpha_i y_i = 1` into the term at {lean}`i₁`: the unknowns $`y_i` for
+$`i \notin I \setminus \{i_1\}` form a nondegenerate solution of the equation whose coefficient at
+{lean}`i₁` is $`\alpha_{i_1} + \sum_{i \in I \setminus \{i_1\}} \alpha_i y_i / y_{i_1}` and whose
+other coefficients are the $`\alpha_i`. The argument adapts that of
+{name}`TauCeti.IsNondegenerateHomogeneousSolution.merge`. -/
 theorem IsNondegenerateSolution.merge [DivisionSemiring K] [DecidableEq ι] {α y : ι → K}
     (hy : IsNondegenerateSolution α y) (I : Finset ι) (i₁ : ι) :
     IsNondegenerateSolution

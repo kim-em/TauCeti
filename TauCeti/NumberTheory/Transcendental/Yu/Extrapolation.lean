@@ -14,61 +14,69 @@ import TauCeti.RingTheory.PowerSeries.GaussNorm.FiniteSum
 import TauCeti.RingTheory.PowerSeries.HasseDeriv.GaussNorm
 import TauCeti.NumberTheory.Padics.IntegerGrid
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extrapolation of Yu's auxiliary functions
 
-In the main inductive argument of Yu's `p`-adic method for linear forms in logarithms, the
+In the main inductive argument of Yu's $`p`-adic method for linear forms in logarithms, the
 auxiliary function is split, according to the Kummer classes of its exponents, into functions of
 the shape
 
-`f(z; τ₀, τ) = ∑_l a_l (D⁽τ₀⁾ P_l)(z) ∏ i, Δ(w_{l i}; τ i) exp (z x_l)`,
-`x_l = ∑ i, w_{l i} ℓ i`,
+$`f(z; \tau_0, \tau) = \sum_l a_l (D^{(\tau_0)} P_l)(z) \prod_i \Delta(w_{l i}; \tau(i)) \exp(z x_l)`,
+$`x_l = \sum_i w_{l i} \ell(i)`,
 
-where `Δ(X; k) = (X + 1) ⋯ (X + k) / k!` is Baker's binomial polynomial, `D⁽τ₀⁾` is the
-`τ₀`-th Hasse derivative and the `w_{l i}` are `p`-adic integers. Up to the unit factor
-`q ^ (J τ₀)`, Yu's function `f_{J,t}(z, τ)` of (2.72) is of this shape: `l` runs over the exponent
-vectors `λ` of the class `t`, `a_l = p⁽ᴶ⁾(λ)`, `P_l = Δ(q⁻ᴶ X + λ₋₁; L₋₁ + 1) ^ (λ₀ + 1)`,
-`w_{l i} = b_n λ_i - b_i λ_n` and `ℓ i = log (α_i ^ (p ^ κ) ζ ^ (r i)) / b_n`, so that
-`x_l = ∑ i, γ_i log (α_i ^ (p ^ κ) ζ ^ (r i))` with Yu's `γ_i = λ_i - (b_i / b_n) λ_n`. Each step
-of Yu's Lemma 2.3 assumes that these functions vanish on a grid of integers for all orders
-`τ₀ + ∑ i, τ i ≤ T` and bounds them at every other `p`-adic integer, for the smaller orders, by
-the Schwarz lemma; these upper bounds are then compared with Liouville-type lower bounds for
-nonzero algebraic values. This file proves the upper bounds.
+where $`\Delta(X; k) = (X + 1) \cdots (X + k) / k!` is Baker's binomial polynomial, $`D^(\tau_0^)`
+is the $`\tau_0`-th Hasse derivative and the $`w_{l i}` are $`p`-adic integers. Up to the unit
+factor $`q^{J \tau_0}`, Yu's function $`f_{J,t}(z, \tau)` of (2.72) is of this shape: $`l` runs over
+the exponent vectors $`\lambda` of the class $`t`, $`a_l = p^{(J)}(\lambda)`,
+$`P_l = \Delta(q^{-J} X + \lambda_{-1}; L_{-1} + 1)^{\lambda_0 + 1}`,
+$`w_{l i} = b_n \lambda_i - b_i \lambda_n` and
+$`\mathcal{l} i = \log (\alpha_i^{p^{\kappa}} \zeta^{r i}) / b_n`, so that
+$`x_l = \sum_i \gamma_i \log(\alpha_i^{p^{\kappa}} \zeta^{r(i)})` with Yu's
+$`\gamma_i = \lambda_i - (b_i / b_n) \lambda_n`. Each step of Yu's Lemma 2.3 assumes that these
+functions vanish on a grid of integers for all orders $`\tau_0 + \sum_i \tau(i) \le T` and bounds
+them at every other $`p`-adic integer, for the smaller orders, by the Schwarz lemma; these upper
+bounds are then compared with Liouville-type lower bounds for nonzero algebraic values. This file
+proves the upper bounds.
 
-* **Transfer to the derivatives.** By the Leibniz rule, the `t`-th Hasse derivative of
-  `z ↦ f(z; τ₀, τ)` at `b` is a combination of the sums
-  `∑_l a_l (D⁽ᵘ⁺τ₀⁾ P_l)(b) ∏ i, Δ(w_{l i}; τ i) x_l ^ v exp (b x_l)` with `u + v = t`. The power
-  `x_l ^ v` is a polynomial of degree `v` in `w_l`, and the products `∏ i, Δ(X i; k i)` with
-  `∑ i, k i ≤ N` span the polynomials of total degree at most `N`
-  (`Polynomial.Sequence.span_prod_aeval_X_eq_restrictTotalDegree` for
-  `TauCeti.bakerDeltaSequence`). So the vanishing of `f(b; τ₀', τ')` for `τ₀' + ∑ i, τ' i ≤ T`
-  makes these derivatives vanish whenever `t + τ₀ + ∑ i, τ i ≤ T`
-  (`TauCeti.sum_algebraMap_prod_aeval_multichoose_mul_pow_mul_eq_zero`).
-* **Schwarz lemma.** If `‖x_l‖ c < p ^ (-1 / (p - 1))`, then `z ↦ f(z; τ₀, τ)` is the value of a
-  power series restricted at `c` whose Gauss norm is at most `c⁻τ₀ A`, for any bound
-  `‖a_l‖ ‖[Xʲ] P_l‖ cʲ ≤ A`, because `‖Δ(w; k)‖ ≤ 1` at `p`-adic integers `w`. The Schwarz lemma
-  `PowerSeries.IsRestricted.norm_evalAt_le_gaussNorm_mul_prod_pow_of_norm_le_imp` then gives
-  `‖f(z; τ₀, τ)‖ ≤ c⁻τ₀ A ∏_{b ∈ g} (‖z - b‖ / c) ^ (T + 1 - τ₀ - ∑ i, τ i)` on the closed disc of
-  radius `c`. In Yu's normalization the radius `c` is `p ^ θ`, where the rescaled function
-  `F_{J,t}(z, τ)` of (2.81) is normal.
+* *Transfer to the derivatives.* By the Leibniz rule, the $`t`-th Hasse derivative of
+  $`z \mapsto f(z; \tau_0, \tau)` at $`b` is a combination of the sums
+  $`\sum_l a_l (D^{(u + \tau_0)} P_l)(b) \prod_i \Delta(w_{l i}; \tau(i)) x_l^v \exp(b x_l)` with
+  $`u + v = t`. The power $`x_l^v` is a polynomial of degree $`v` in $`w_l`, and the products
+  $`\prod_i \Delta(X(i); k(i))` with $`\sum_i k(i) \le N` span the polynomials of total degree at
+  most $`N` ({name}`Polynomial.Sequence.span_prod_aeval_X_eq_restrictTotalDegree` for
+  {name}`TauCeti.bakerDeltaSequence`). So the vanishing of $`f(b; \tau_0', \tau')` for
+  $`\tau_0' + \sum_i \tau'(i) \le T` makes these derivatives vanish whenever
+  $`t + \tau_0 + \sum_i \tau(i) \le T`
+  ({name}`TauCeti.sum_algebraMap_prod_aeval_multichoose_mul_pow_mul_eq_zero`).
+* *Schwarz lemma.* If $`\|x_l\| c < p^{-1 / (p - 1)}`, then $`z \mapsto f(z; \tau_0, \tau)` is the
+  value of a power series restricted at $`c` whose Gauss norm is at most $`c^-\tau_0 A`, for any
+  bound $`\|a_l\| \|[X^j] P_l\| c^j \le A`, because $`\|\Delta(w; k)\| \le 1` at $`p`-adic integers
+  $`w`. The Schwarz lemma
+  {name}`PowerSeries.IsRestricted.norm_evalAt_le_gaussNorm_mul_prod_pow_of_norm_le_imp` then gives
+  $`\|f(z; \tau_0, \tau)\| \le c^{-\tau_0} A \prod_{b \in g} (\|z - b\| / c)^{T + 1 - \tau_0 - \sum_i \tau(i)}`
+  on the closed disc of radius $`c`. In Yu's normalization the radius $`c` is $`p^{\theta}`, where
+  the rescaled function $`F_{J,t}(z, \tau)` of (2.81) is normal.
 
-On Yu's grid of the integers `0 ≤ j < N` not divisible by an auxiliary integer `q` prime to `p`,
-the interpolation denominator is at most `‖⌊N / q⌋!‖ ^ (q - 1)`
-(`PadicInt.norm_prod_filter_not_dvd_sub_le`), and
-`PowerSeries.IsRestricted.norm_evalAt_le_gaussNorm_mul_norm_factorial_pow` gives the bound in the
-form of Yu's Lemma 1.2.
+On Yu's grid of the integers $`0 \le j < N` not divisible by an auxiliary integer $`q` prime to
+$`p`, the interpolation denominator is at most $`\|\lfloor N / q\rfloor!\|^{q - 1}`
+({name}`PadicInt.norm_prod_filter_not_dvd_sub_le`), and
+{name}`PowerSeries.IsRestricted.norm_evalAt_le_gaussNorm_mul_norm_factorial_pow` gives the bound in
+the form of Yu's Lemma 1.2.
 
 ## Main results
 
-* `TauCeti.Yu.norm_sum_mul_eval_hasseDeriv_mul_prod_aeval_multichoose_mul_exp_le`: the
+* {forward}`TauCeti.Yu.norm_sum_mul_eval_hasseDeriv_mul_prod_aeval_multichoose_mul_exp_le`: the
   extrapolation bound on a closed disc, for an arbitrary finite set of vanishing points.
-* `Yu.norm_sum_mul_eval_hasseDeriv_mul_prod_aeval_multichoose_mul_exp_le_mul_norm_factorial_pow`
-  (in `TauCeti`): its explicit form on Yu's grid, at `p`-adic integers.
+* {forward (full := TauCeti.Yu.norm_sum_mul_eval_hasseDeriv_mul_prod_aeval_multichoose_mul_exp_le_mul_norm_factorial_pow)}`Yu.norm_sum_mul_eval_hasseDeriv_mul_prod_aeval_multichoose_mul_exp_le_mul_norm_factorial_pow`
+  (in namespace TauCeti): its explicit form on Yu's grid, at $`p`-adic integers.
 
 ## References
 
-* K. Yu, *Linear forms in p-adic logarithms. II*, Compositio Math. 74 (1990), 15–113, §2.4,
+* K. Yu, _Linear forms in p-adic logarithms. II_, Compositio Math. 74 (1990), 15–113, §2.4,
   (2.72), Lemma 2.3 and (2.80)–(2.85) in its proof, and Lemma 1.2.
 -/
 
@@ -81,8 +89,8 @@ namespace TauCeti
 
 namespace Yu
 
-/-- The weighted coefficients at radius `c` of `r b D⁽τ₀⁾ P`, with `‖r‖ ≤ 1`, are at most `c⁻τ₀`
-times any common bound for those of `b P`. -/
+/-- The weighted coefficients at radius {lean}`c` of $`r b D^(\tau_0^) P`, with $`\|r\| \le 1`, are
+at most $`c^-\tau_0` times any common bound for those of {lean}`C b * P`. -/
 private theorem norm_coeff_C_mul_hasseDeriv_mul_pow_le {K : Type*} [NormedField K]
     [IsUltrametricDist K] {c : ℝ} (hc : 0 < c) {r b : K} (hr : ‖r‖ ≤ 1) {P : K[X]} {A : ℝ}
     (hA : ∀ j, ‖b‖ * ‖P.coeff j‖ * c ^ j ≤ A) (τ₀ j : ℕ) :
@@ -99,9 +107,9 @@ variable {p : ℕ} [Fact p.Prime] {K : Type*} [NormedField K] [Algebra ℚ K] [N
   [CompleteSpace K] {ι κ : Type*} [Fintype ι]
 
 omit [Algebra ℚ K] [CompleteSpace K] in
-/-- If Yu's auxiliary functions `f(b; τ₀, τ)` vanish at a point `b` for `τ₀ + ∑ i, τ i ≤ T`, then
-the Leibniz expansion at `b` of the `t`-th Hasse derivative of `z ↦ f(z; τ₀, τ)` vanishes as soon
-as `t + τ₀ + ∑ i, τ i ≤ T`. -/
+/-- If Yu's auxiliary functions $`f(b; \tau_0, \tau)` vanish at a point {lean}`b` for
+{lean}`τ₀ + ∑ i, τ i ≤ T`, then the Leibniz expansion at {lean}`b` of the {lean}`t`-th Hasse
+derivative of $`z \mapsto f(z; \tau_0, \tau)` vanishes as soon as {lean}`t + τ₀ + ∑ i, τ i ≤ T`. -/
 private theorem sum_sum_eval_hasseDeriv_mul_div_mul_exp_eq_zero {s : Finset κ}
     {w : κ → ι → ℤ_[p]} {ℓ : ι → K} {a : κ → K} {P : κ → K[X]} {T : ℕ} {b : K}
     (hzero : ∀ (τ₀ : ℕ) (τ : ι → ℕ), τ₀ + ∑ i, τ i ≤ T →
@@ -137,10 +145,10 @@ private theorem sum_sum_eval_hasseDeriv_mul_div_mul_exp_eq_zero {s : Finset κ}
     eval_natCast, hd_def]
   ring
 
-/-- On the closed disc of radius `c`, the function `z ↦ f(z; τ₀, τ)` is the value of a power series
-`F` restricted at `c`, with Gauss norm at most `c⁻τ₀ A`, whose Hasse derivatives of order
-`t < T + 1 - τ₀ - ∑ i, τ i` vanish at every point `b` of the disc at which `f(b; τ₀', τ')` vanishes
-for all orders `τ₀' + ∑ i, τ' i ≤ T`. -/
+/-- On the closed disc of radius {lean}`c`, the function $`z \mapsto f(z; \tau_0, \tau)` is the
+value of a power series $`F` restricted at {lean}`c`, with Gauss norm at most $`c^-\tau_0 A`, whose
+Hasse derivatives of order $`t < T + 1 - \tau_0 - \sum_i \tau(i)` vanish at every point $`b` of the
+disc at which $`f(b; \tau_0', \tau')` vanishes for all orders $`\tau_0' + \sum_i \tau'(i) \le T`. -/
 private theorem exists_isRestricted_gaussNorm_le_and_evalAt_eq {s : Finset κ} {c : ℝ} (hc : 0 < c)
     {w : κ → ι → ℤ_[p]} {ℓ : ι → K}
     (hx : ∀ l ∈ s, ‖∑ i, algebraMap ℚ_[p] K (w l i) * ℓ i‖ * c <
@@ -198,23 +206,23 @@ private theorem exists_isRestricted_gaussNorm_le_and_evalAt_eq {s : Finset κ} {
   · -- the vanishing of the derivatives at `b` comes from that of `f(b; ·)` for higher orders
     exact (heval t hb).trans (sum_sum_eval_hasseDeriv_mul_div_mul_exp_eq_zero hzero (by omega))
 
-/-- **The extrapolation bound for Yu's auxiliary functions.** Consider, for `τ₀ ∈ ℕ` and
-`τ ∈ ℕ ^ ι`, the functions
+/-- *The extrapolation bound for Yu's auxiliary functions.* Consider, for $`\tau_0 \in \mathbb{N}`
+and $`\tau \in \mathbb{N}^{\iota}`, the functions
 
-`f(z; τ₀, τ) = ∑_l a_l (D⁽τ₀⁾ P_l)(z) ∏ i, Δ(w_{l i}; τ i) exp (z x_l)`,
-`x_l = ∑ i, w_{l i} ℓ i`,
+$`f(z; \tau_0, \tau) = \sum_l a_l (D^{(\tau_0)} P_l)(z) \prod_i \Delta(w_{l i}; \tau(i)) \exp(z x_l)`,
+$`x_l = \sum_i w_{l i} \ell(i)`,
 
-where the `w_{l i}` are `p`-adic integers, `Δ(X; k) = (X + 1) ⋯ (X + k) / k!` is Baker's binomial
-polynomial, `D⁽τ₀⁾` is the `τ₀`-th Hasse derivative and the polynomials `P_l` satisfy
-`‖a_l‖ ‖[Xʲ] P_l‖ cʲ ≤ A`. Suppose that `‖x_l‖ c < p ^ (-1 / (p - 1))`, so that the
-exponentials converge on the closed disc of radius `c`, and that `f(b; τ₀, τ) = 0` for every
-point `b` of a finite set `g` and every `(τ₀, τ)` with `τ₀ + ∑ i, τ i ≤ T`. Then at every point
-`z` of the disc,
+where the $`w_{l i}` are {lean}`p`-adic integers, $`\Delta(X; k) = (X + 1) \cdots (X + k) / k!` is
+Baker's binomial polynomial, $`D^(\tau_0^)` is the {lean}`τ₀`-th Hasse derivative and the
+polynomials $`P_l` satisfy $`\|a_l\| \|[X^j] P_l\| c^j \le A`. Suppose that
+$`\|x_l\| c < p^{-1 / (p - 1)}`, so that the exponentials converge on the closed disc of radius
+{lean}`c`, and that $`f(b; \tau_0, \tau) = 0` for every point $`b` of a finite set {lean}`g` and
+every $`(\tau_0, \tau)` with {lean}`τ₀ + ∑ i, τ i ≤ T`. Then at every point {lean}`z` of the disc,
 
-`‖f(z; τ₀, τ)‖ ≤ c⁻τ₀ A ∏_{b ∈ g} (‖z - b‖ / c) ^ (T + 1 - τ₀ - ∑ i, τ i)`.
+$`\|f(z; \tau_0, \tau)\| \le c^{-\tau_0} A \prod_{b \in g} (\|z - b\| / c)^{T + 1 - \tau_0 - \sum_i \tau(i)}`.
 
-The exponent is a truncated subtraction. Points of `g` outside the disc contribute factors at
-least `1`, so only the vanishing at the points of the disc matters. -/
+The exponent is a truncated subtraction. Points of {lean}`g` outside the disc contribute factors at
+least $`1`, so only the vanishing at the points of the disc matters. -/
 theorem norm_sum_mul_eval_hasseDeriv_mul_prod_aeval_multichoose_mul_exp_le {s : Finset κ}
     {c : ℝ} (hc : 0 < c) {w : κ → ι → ℤ_[p]} {ℓ : ι → K}
     (hx : ∀ l ∈ s, ‖∑ i, algebraMap ℚ_[p] K (w l i) * ℓ i‖ * c <
@@ -240,16 +248,16 @@ theorem norm_sum_mul_eval_hasseDeriv_mul_prod_aeval_multichoose_mul_exp_le {s : 
   simp only [Algebra.algebraMap_self, RingHom.id_apply, hFeval z hz] at h
   exact h.trans (by gcongr)
 
-/-- **The extrapolation bound for Yu's auxiliary functions on Yu's grid.** In the setting of
-`TauCeti.Yu.norm_sum_mul_eval_hasseDeriv_mul_prod_aeval_multichoose_mul_exp_le`, let `c ≥ 1` and
-let `q` be a positive integer prime to `p`. If `f(j; τ₀, τ) = 0` at every integer `0 ≤ j < N` not
-divisible by `q`, a grid of `S` points, and for every `(τ₀, τ)` with `τ₀ + ∑ i, τ i ≤ T`, then at
-every `p`-adic integer `z`
+/-- *The extrapolation bound for Yu's auxiliary functions on Yu's grid.* In the setting of
+{name}`TauCeti.Yu.norm_sum_mul_eval_hasseDeriv_mul_prod_aeval_multichoose_mul_exp_le`, let
+$`c \ge 1` and let {lean}`q` be a positive integer prime to {lean}`p`. If $`f(j; \tau_0, \tau) = 0`
+at every integer $`0 \le j < N` not divisible by {lean}`q`, a grid of $`S` points, and for every
+$`(\tau_0, \tau)` with {lean}`τ₀ + ∑ i, τ i ≤ T`, then at every {lean}`p`-adic integer {lean}`z`
 
-`‖f(z; τ₀, τ)‖ ≤ c⁻τ₀ A (‖⌊N / q⌋!‖ ^ (q - 1) / c ^ S) ^ (T + 1 - τ₀ - ∑ i, τ i)`.
+$`\|f(z; \tau_0, \tau)\| \le c^{-\tau_0} A \left(\|\lfloor N / q \rfloor !\|^{q - 1} / c^S\right)^{T + 1 - \tau_0 - \sum_i \tau(i)}`.
 
-The exponents are truncated subtractions. For Yu's grid of the integers in `[1, R]` prime to a
-prime `q ≠ p` take `N = R + 1`. -/
+The exponents are truncated subtractions. For Yu's grid of the integers in $`[1, R]` prime to a
+prime $`q \ne p` take $`N = R + 1`. -/
 theorem norm_sum_mul_eval_hasseDeriv_mul_prod_aeval_multichoose_mul_exp_le_mul_norm_factorial_pow
     {s : Finset κ} {c : ℝ} (hc : 1 ≤ c) {w : κ → ι → ℤ_[p]} {ℓ : ι → K}
     (hx : ∀ l ∈ s, ‖∑ i, algebraMap ℚ_[p] K (w l i) * ℓ i‖ * c <

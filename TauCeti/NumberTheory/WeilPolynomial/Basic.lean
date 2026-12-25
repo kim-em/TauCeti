@@ -8,30 +8,44 @@ module
 public import TauCeti.NumberTheory.WeilNumber.Basic
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.NumberTheory.WeilNumber.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weil polynomials
 
-An `IsWeilPolynomial q P` is a monic integer polynomial whose complex roots have modulus
-`Real.sqrt q`. Monicity gives nonvanishing via `Polynomial.Monic.ne_zero` and integrality
-of the roots via `IsWeilPolynomial.isIntegral_of_mem_aroots`. For `1 ≤ q`, the roots
-are nonzero by `IsWeilPolynomial.ne_zero_of_mem_aroots`. Over `ℂ` the polynomial splits, and
-`IsAlgClosed.card_aroots_eq_natDegree` counts its roots with multiplicity.
+An {forward_lean (ns := TauCeti.IsWeilPolynomial)}`IsWeilPolynomial q P` is a monic integer
+polynomial whose complex roots have modulus {forward_lean}`Real.sqrt q`. Monicity gives nonvanishing
+via {name}`Polynomial.Monic.ne_zero` and integrality of the roots via
+{forward (full := TauCeti.IsWeilPolynomial.isIntegral_of_mem_aroots)}`IsWeilPolynomial.isIntegral_of_mem_aroots`.
+For $`1 \le q`, the roots are nonzero by
+{forward (full := TauCeti.IsWeilPolynomial.ne_zero_of_mem_aroots)}`IsWeilPolynomial.ne_zero_of_mem_aroots`.
+Over $`\mathbb{C}` the polynomial splits, and {name}`IsAlgClosed.card_aroots_eq_natDegree` counts
+its roots with multiplicity.
 
-For `1 < q`, `isWeilPolynomial_iff_isWeilNumber_of_one_lt` expresses the modulus condition
-in terms of the weight-one case of `IsWeilNumber`.
+For $`1 < q`,
+{forward (full := TauCeti.isWeilPolynomial_iff_isWeilNumber_of_one_lt)}`isWeilPolynomial_iff_isWeilNumber_of_one_lt`
+expresses the modulus condition in terms of the weight-one case of {name}`TauCeti.IsWeilNumber`.
 
-Weil `q`-polynomials are closed under products (`IsWeilPolynomial.mul`,
-`isWeilPolynomial_multiset_prod`) and under passing to monic divisors in `ℤ[X]`
-(`IsWeilPolynomial.of_dvd`). The norms of the complex roots, counted with multiplicity, are
-`P.natDegree` copies of `√q` (`IsWeilPolynomial.map_norm_roots_map`). Hence the modulus is
-recovered from the constant term, `(P.coeff 0) ^ 2 = q ^ P.natDegree`
-(`IsWeilPolynomial.coeff_zero_sq`), so a Weil polynomial of positive degree determines `q`
-(`IsWeilPolynomial.unique`). The Mahler measure is computed in
-`TauCeti.NumberTheory.WeilPolynomial.MahlerMeasure`.
-For `q = 0` the Weil polynomials are exactly the powers of `X`
-(`isWeilPolynomial_zero_iff_exists_eq_X_pow`); the case `q = 1` is Kronecker's theorem, in
-`TauCeti.NumberTheory.WeilPolynomial.Cyclotomic`.
+Weil $`q`-polynomials are closed under products
+({forward (full := TauCeti.IsWeilPolynomial.mul)}`IsWeilPolynomial.mul`,
+{forward (full := TauCeti.isWeilPolynomial_multiset_prod)}`isWeilPolynomial_multiset_prod`) and
+under passing to monic divisors in $`\mathbb{Z}[X]`
+({forward (full := TauCeti.IsWeilPolynomial.of_dvd)}`IsWeilPolynomial.of_dvd`). The norms of the
+complex roots, counted with multiplicity, are {name}`Polynomial.natDegree` of $`P` copies of
+$`\sqrt{q}`
+({forward (full := TauCeti.IsWeilPolynomial.map_norm_roots_map)}`IsWeilPolynomial.map_norm_roots_map`).
+Hence the modulus is recovered from the constant term,
+$`\operatorname{coeff}(P, 0)^2 = q^{\operatorname{natDegree}(P)}`
+({forward (full := TauCeti.IsWeilPolynomial.coeff_zero_sq)}`IsWeilPolynomial.coeff_zero_sq`), so a
+Weil polynomial of positive degree determines $`q`
+({forward (full := TauCeti.IsWeilPolynomial.unique)}`IsWeilPolynomial.unique`). The Mahler measure
+is computed in {module -checked}`TauCeti.NumberTheory.WeilPolynomial.MahlerMeasure`. For $`q = 0`
+the Weil polynomials are exactly the powers of $`X`
+({forward (full := TauCeti.isWeilPolynomial_zero_iff_exists_eq_X_pow)}`isWeilPolynomial_zero_iff_exists_eq_X_pow`);
+the case $`q = 1` is Kronecker's theorem, in
+{module -checked}`TauCeti.NumberTheory.WeilPolynomial.Cyclotomic`.
 -/
 
 public section
@@ -40,17 +54,17 @@ namespace TauCeti
 
 open Polynomial
 
-/-- A Weil `q`-polynomial is a monic polynomial over `ℤ` all of whose complex roots have
-absolute value `Real.sqrt q`. The parameter `q` may be any natural number. -/
+/-- A Weil {lean}`q`-polynomial is a monic polynomial over $`\mathbb{Z}` all of whose complex roots
+have absolute value {lean}`Real.sqrt q`. The parameter {lean}`q` may be any natural number. -/
 structure IsWeilPolynomial (q : ℕ) (P : ℤ[X]) : Prop where
   /-- A Weil polynomial is monic, hence nonzero. -/
   monic : P.Monic
-  /-- All complex roots of a Weil `q`-polynomial have modulus `Real.sqrt q`. -/
+  /-- All complex roots of a Weil {lean}`q`-polynomial have modulus {lean}`Real.sqrt q`. -/
   norm_eq_of_mem_aroots ⦃z : ℂ⦄ : z ∈ P.aroots ℂ → ‖z‖ = Real.sqrt q
 
 -- Intentionally not `@[simp]`: preserve the named predicate for use with its API.
-/-- A polynomial is a Weil `q`-polynomial exactly when it is monic and its complex roots
-all have modulus `Real.sqrt q`. -/
+/-- A polynomial is a Weil {lean}`q`-polynomial exactly when it is monic and its complex roots
+all have modulus {lean}`Real.sqrt q`. -/
 theorem isWeilPolynomial_iff {q : ℕ} {P : ℤ[X]} :
     IsWeilPolynomial q P ↔ P.Monic ∧ ∀ z ∈ P.aroots ℂ, ‖z‖ = Real.sqrt q := by
   constructor
@@ -59,12 +73,12 @@ theorem isWeilPolynomial_iff {q : ℕ} {P : ℤ[X]} :
   · rintro ⟨hmonic, hnorm⟩
     exact ⟨hmonic, hnorm⟩
 
-/-- Every complex root of a Weil polynomial is integral over `ℤ`. -/
+/-- Every complex root of a Weil polynomial is integral over $`\mathbb{Z}`. -/
 theorem IsWeilPolynomial.isIntegral_of_mem_aroots {q : ℕ} {P : ℤ[X]}
     (hP : IsWeilPolynomial q P) {z : ℂ} (hz : z ∈ P.aroots ℂ) : IsIntegral ℤ z :=
   ⟨P, hP.monic, (mem_aroots.mp hz).2⟩
 
-/-- If `1 ≤ q`, every complex root of a Weil `q`-polynomial is nonzero. -/
+/-- If $`1 \le q`, every complex root of a Weil {lean}`q`-polynomial is nonzero. -/
 theorem IsWeilPolynomial.ne_zero_of_mem_aroots {q : ℕ} {P : ℤ[X]}
     (hP : IsWeilPolynomial q P) (hq : 1 ≤ q) {z : ℂ} (hz : z ∈ P.aroots ℂ) : z ≠ 0 := by
   have hqReal : (0 : ℝ) < q := by exact_mod_cast Nat.succ_le_iff.mp hq
@@ -72,8 +86,8 @@ theorem IsWeilPolynomial.ne_zero_of_mem_aroots {q : ℕ} {P : ℤ[X]}
   rw [hP.norm_eq_of_mem_aroots hz]
   exact Real.sqrt_pos.mpr hqReal
 
-/-- For `1 < q`, a polynomial over `ℤ` is a Weil `q`-polynomial if and only if it is
-monic and all its complex roots are Weil numbers of weight `1`. -/
+/-- For $`1 < q`, a polynomial over $`\mathbb{Z}` is a Weil {lean}`q`-polynomial if and only if it
+is monic and all its complex roots are Weil numbers of weight $`1`. -/
 theorem isWeilPolynomial_iff_isWeilNumber_of_one_lt {q : ℕ} (hq : 1 < q) {P : ℤ[X]} :
     IsWeilPolynomial q P ↔ P.Monic ∧ ∀ z ∈ P.aroots ℂ, IsWeilNumber (q : ℝ) 1 z := by
   have hqReal : (1 : ℝ) < q := by exact_mod_cast hq
@@ -87,32 +101,33 @@ theorem isWeilPolynomial_iff_isWeilNumber_of_one_lt {q : ℕ} (hq : 1 < q) {P : 
   exact ⟨fun h ↦ ⟨h.monic, hroots.mpr h.norm_eq_of_mem_aroots⟩,
     fun ⟨hP, hnorm⟩ ↦ ⟨hP, hroots.mp hnorm⟩⟩
 
-/-- The polynomial `1` is a Weil `q`-polynomial for every `q`: it has no roots. -/
+/-- The polynomial $`1` is a Weil {lean}`q`-polynomial for every {lean}`q`: it has no roots. -/
 @[simp]
 theorem isWeilPolynomial_one (q : ℕ) : IsWeilPolynomial q 1 :=
   ⟨monic_one, by simp⟩
 
-/-- A product of Weil `q`-polynomials is a Weil `q`-polynomial. -/
+/-- A product of Weil {lean}`q`-polynomials is a Weil {lean}`q`-polynomial. -/
 theorem IsWeilPolynomial.mul {q : ℕ} {P Q : ℤ[X]} (hP : IsWeilPolynomial q P)
     (hQ : IsWeilPolynomial q Q) : IsWeilPolynomial q (P * Q) := by
   refine ⟨hP.monic.mul hQ.monic, fun z hz ↦ ?_⟩
   rw [aroots_mul (hP.monic.mul hQ.monic).ne_zero, Multiset.mem_add] at hz
   exact hz.elim (hP.norm_eq_of_mem_aroots ·) (hQ.norm_eq_of_mem_aroots ·)
 
-/-- A finite product of Weil `q`-polynomials is a Weil `q`-polynomial. -/
+/-- A finite product of Weil {lean}`q`-polynomials is a Weil {lean}`q`-polynomial. -/
 theorem isWeilPolynomial_multiset_prod {q : ℕ} {s : Multiset ℤ[X]}
     (hs : ∀ P ∈ s, IsWeilPolynomial q P) : IsWeilPolynomial q s.prod :=
   Multiset.prod_induction _ s (fun _ _ ↦ IsWeilPolynomial.mul) (isWeilPolynomial_one q) hs
 
-/-- A monic divisor in `ℤ[X]` of a Weil `q`-polynomial is a Weil `q`-polynomial. -/
+/-- A monic divisor in $`\mathbb{Z}[X]` of a Weil {lean}`q`-polynomial is a Weil
+{lean}`q`-polynomial. -/
 theorem IsWeilPolynomial.of_dvd {q : ℕ} {P Q : ℤ[X]} (hP : IsWeilPolynomial q P)
     (hQ : Q.Monic) (hQP : Q ∣ P) : IsWeilPolynomial q Q := by
   refine ⟨hQ, fun z hz ↦ hP.norm_eq_of_mem_aroots ?_⟩
   rw [aroots_def] at hz ⊢
   exact Multiset.mem_of_le (roots.le_of_dvd ((hP.monic.map _).ne_zero) (map_dvd _ hQP)) hz
 
-/-- The norms of the complex roots of a Weil `q`-polynomial `P`, counted with multiplicity, are
-`P.natDegree` copies of `Real.sqrt q`. -/
+/-- The norms of the complex roots of a Weil {lean}`q`-polynomial {lean}`P`, counted with
+multiplicity, are {lean}`P.natDegree` copies of {lean}`Real.sqrt q`. -/
 theorem IsWeilPolynomial.map_norm_roots_map {q : ℕ} {P : ℤ[X]} (hP : IsWeilPolynomial q P) :
     (P.map (Int.castRingHom ℂ)).roots.map (‖·‖) =
       Multiset.replicate P.natDegree (Real.sqrt q) := by
@@ -121,7 +136,7 @@ theorem IsWeilPolynomial.map_norm_roots_map {q : ℕ} {P : ℤ[X]} (hP : IsWeilP
   simp only [Multiset.mem_map, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂]
   exact fun z hz ↦ hP.norm_eq_of_mem_aroots (by rwa [aroots_def, algebraMap_int_eq])
 
-/-- The square of the constant term of a Weil `q`-polynomial is `q ^ P.natDegree`. -/
+/-- The square of the constant term of a Weil {lean}`q`-polynomial is {lean}`q ^ P.natDegree`. -/
 theorem IsWeilPolynomial.coeff_zero_sq {q : ℕ} {P : ℤ[X]} (hP : IsWeilPolynomial q P) :
     P.coeff 0 ^ 2 = (q : ℤ) ^ P.natDegree := by
   have hnorm : ‖(P.coeff 0 : ℂ)‖ = Real.sqrt q ^ P.natDegree := by
@@ -134,13 +149,13 @@ theorem IsWeilPolynomial.coeff_zero_sq {q : ℕ} {P : ℤ[X]} (hP : IsWeilPolyno
     simp
   exact_mod_cast hsq
 
-/-- A Weil polynomial of positive degree determines its modulus `q`. -/
+/-- A Weil polynomial of positive degree determines its modulus {lean}`q`. -/
 theorem IsWeilPolynomial.unique {q q' : ℕ} {P : ℤ[X]} (hP : IsWeilPolynomial q P)
     (hP' : IsWeilPolynomial q' P) (hdeg : 0 < P.natDegree) : q = q' := by
   have h : (q : ℤ) ^ P.natDegree = (q' : ℤ) ^ P.natDegree := hP.coeff_zero_sq ▸ hP'.coeff_zero_sq
   exact Nat.pow_left_injective hdeg.ne' (by exact_mod_cast h)
 
-/-- The Weil `0`-polynomials are exactly the powers of `X`. -/
+/-- The Weil $`0`-polynomials are exactly the powers of {name}`X`. -/
 theorem isWeilPolynomial_zero_iff_exists_eq_X_pow {P : ℤ[X]} :
     IsWeilPolynomial 0 P ↔ ∃ n : ℕ, P = X ^ n := by
   refine ⟨fun hP ↦ ⟨P.natDegree, ?_⟩, ?_⟩

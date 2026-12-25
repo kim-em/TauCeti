@@ -8,45 +8,55 @@ module
 public import TauCeti.NumericalAnalysis.FloatingPoint.Rounding.Error
 import TauCeti.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rounding errors of Horner's rule
 
-Horner's rule evaluates `p(x) = ∑ᵢ aᵢ xⁱ` of degree `n` by `qₙ = aₙ`, `qᵢ = x qᵢ₊₁ + aᵢ`, and
-returns `q₀`. In floating-point arithmetic every step rounds twice, `qᵢ = ∘(∘(x qᵢ₊₁) + aᵢ)`,
-or once with a fused multiply-add, `qᵢ = ∘(x qᵢ₊₁ + aᵢ)`. Under the standard model of
-floating-point arithmetic the computed value is the exact value of a polynomial with relatively
-perturbed coefficients, and this gives the forward error bound.
+Horner's rule evaluates $`p(x) = \sum_i a_i x^i` of degree $`n` by $`q_n = a_n`,
+$`q_i = x q_{i+1} + a_i`, and returns $`q_0`. In floating-point arithmetic every step rounds twice,
+$`q_i = \circ(\circ(x q_{i+1}) + a_i)`, or once with a fused multiply-add,
+$`q_i = \circ(x q_{i+1} + a_i)`. Under the standard model of floating-point arithmetic the computed
+value is the exact value of a polynomial with relatively perturbed coefficients, and this gives the
+forward error bound.
 
 ## Main definitions
 
-* `TauCeti.horner rnd x n a`, `TauCeti.hornerFMA rnd x n a`: Horner's rule with the rounding map
-  `rnd`, for the coefficients `a : Fin (n + 1) → ℝ`, without and with a fused multiply-add.
-* `TauCeti.HornerStable rnd u x n a`, `TauCeti.HornerFMAStable rnd u x n a`: the standard model
-  with unit roundoff `u` at every rounding of the computation.
+* {forward}`TauCeti.horner` applied to $`\operatorname{rnd}`, $`x`, $`n`, $`a`,
+  {forward}`TauCeti.hornerFMA` applied to $`\operatorname{rnd}`, $`x`, $`n`, $`a`: Horner's rule
+  with the rounding map $`\operatorname{rnd}`, for the coefficients
+  $`a : \operatorname{Fin}(n + 1) \to \mathbb{R}`, without and with a fused multiply-add.
+* {forward}`TauCeti.HornerStable` applied to $`\operatorname{rnd}`, $`u`, $`x`, $`n`, $`a`,
+  {forward}`TauCeti.HornerFMAStable` applied to $`\operatorname{rnd}`, $`u`, $`x`, $`n`, $`a`: the
+  standard model with unit roundoff $`u` at every rounding of the computation.
 
 ## Main results
 
-* `TauCeti.horner_id`, `TauCeti.hornerFMA_id`: with exact arithmetic both rules return `p(x)`.
-* `TauCeti.HornerStable.mono`, `TauCeti.HornerFMAStable.mono`: the standard model persists
-  when the roundoff bound is enlarged.
-* `TauCeti.HornerStable.nonneg`, `TauCeti.HornerFMAStable.nonneg`: the standard model at a
-  positive degree forces `0 ≤ u`.
-* `TauCeti.hornerStable_of_forall_hasRelativeError`,
-  `TauCeti.hornerFMAStable_of_forall_hasRelativeError`: a rounding map with relative error at most
-  `u` at every input satisfies the standard model throughout either rule.
+* {forward}`TauCeti.horner_id`, {forward}`TauCeti.hornerFMA_id`: with exact arithmetic both rules
+  return $`p(x)`.
+* {forward}`TauCeti.HornerStable.mono`, {forward}`TauCeti.HornerFMAStable.mono`: the standard model
+  persists when the roundoff bound is enlarged.
+* {forward}`TauCeti.HornerStable.nonneg`, {forward}`TauCeti.HornerFMAStable.nonneg`: the standard
+  model at a positive degree forces $`0 \le u`.
+* {forward}`TauCeti.hornerStable_of_forall_hasRelativeError`,
+  {forward}`TauCeti.hornerFMAStable_of_forall_hasRelativeError`: a rounding map with relative error
+  at most $`u` at every input satisfies the standard model throughout either rule.
 
-* `TauCeti.horner_backward`: **Horner's rule**. Under the standard model with `2 n u < 1`, the
-  computed value is `∑ (1 + θᵢ) aᵢ xⁱ` with `|θᵢ| ≤ γ_{2i+1}` for `i < n` and `|θₙ| ≤ γ_{2n}`,
-  hence `|p(x) - q₀| ≤ γ_{2n} ∑ |aᵢ| |x|ⁱ`.
-* `TauCeti.hornerFMA_backward`: **Horner's rule with a fused multiply-add**. With `n u < 1`,
-  `|θᵢ| ≤ γ_{i+1}` for `i < n`, `|θₙ| ≤ γ_n`, and `|p(x) - q₀| ≤ γ_n ∑ |aᵢ| |x|ⁱ`.
+* {forward}`TauCeti.horner_backward`: *Horner's rule*. Under the standard model with $`2 n u < 1`,
+  the computed value is $`\sum_i (1 + \theta_i) a_i x^i` with $`|\theta_i| \le \gamma_{2i+1}` for
+  $`i < n` and $`|\theta_n| \le \gamma_{2n}`, hence
+  $`|p(x) - q_0| \le \gamma_{2n} \sum_i |a_i| |x|^i`.
+* {forward}`TauCeti.hornerFMA_backward`: *Horner's rule with a fused multiply-add*. With $`n u < 1`,
+  $`|\theta_i| \le \gamma_{i+1}` for $`i < n`, $`|\theta_n| \le \gamma_n`, and
+  $`|p(x) - q_0| \le \gamma_n \sum_i |a_i| |x|^i`.
 
 ## References
 
-* N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, 1st ed., SIAM, 1996, (5.2),
+* N. J. Higham, _Accuracy and Stability of Numerical Algorithms_, 1st ed., SIAM, 1996, (5.2),
   p. 104, and (5.3), p. 105.
-* J.-M. Muller et al., *Handbook of Floating-Point Arithmetic*, 2nd ed., Birkhäuser, 2018,
+* J.-M. Muller et al., _Handbook of Floating-Point Arithmetic_, 2nd ed., Birkhäuser, 2018,
   Algorithm 5.3, p. 167, (5.7) and the remark on the fused multiply-add, p. 168.
 -/
 
@@ -60,18 +70,18 @@ open Finset
 
 /-! ### Horner's rule -/
 
-/-- Horner's rule `qₙ = aₙ`, `qᵢ = ∘(∘(x qᵢ₊₁) + aᵢ)` with the rounding map `rnd`, for
-`p(x) = ∑ aᵢ xⁱ` of degree `n`. -/
+/-- Horner's rule $`q_n = a_n`, $`q_i = \circ(\circ(x q_{i+1}) + a_i)` with the rounding map
+{lean}`rnd`, for $`p(x) = \sum_i a_i x^i` of degree {lean}`n`. -/
 def horner (rnd : ℝ → ℝ) (x : ℝ) : (n : ℕ) → (Fin (n + 1) → ℝ) → ℝ
   | 0, a => a 0
   | n + 1, a => rnd (rnd (x * horner rnd x n (fun i ↦ a i.succ)) + a 0)
 
-/-- Horner's rule with one fused multiply-add per step, `qᵢ = ∘(x qᵢ₊₁ + aᵢ)`. -/
+/-- Horner's rule with one fused multiply-add per step, $`q_i = \circ(x q_{i+1} + a_i)`. -/
 def hornerFMA (rnd : ℝ → ℝ) (x : ℝ) : (n : ℕ) → (Fin (n + 1) → ℝ) → ℝ
   | 0, a => a 0
   | n + 1, a => rnd (x * hornerFMA rnd x n (fun i ↦ a i.succ) + a 0)
 
-/-- The standard model with unit roundoff `u` at both operations of every Horner step. -/
+/-- The standard model with unit roundoff {lean}`u` at both operations of every Horner step. -/
 def HornerStable (rnd : ℝ → ℝ) (u x : ℝ) : (n : ℕ) → (Fin (n + 1) → ℝ) → Prop
   | 0, _ => True
   | n + 1, a =>
@@ -79,7 +89,8 @@ def HornerStable (rnd : ℝ → ℝ) (u x : ℝ) : (n : ℕ) → (Fin (n + 1) �
     HornerStable rnd u x n (fun i ↦ a i.succ) ∧ HasRelativeError u (x * q) (rnd (x * q)) ∧
       HasRelativeError u (rnd (x * q) + a 0) (rnd (rnd (x * q) + a 0))
 
-/-- The standard model with unit roundoff `u` at the fused multiply-add of every Horner step. -/
+/-- The standard model with unit roundoff {lean}`u` at the fused multiply-add of every Horner step.
+-/
 def HornerFMAStable (rnd : ℝ → ℝ) (u x : ℝ) : (n : ℕ) → (Fin (n + 1) → ℝ) → Prop
   | 0, _ => True
   | n + 1, a =>
@@ -112,7 +123,7 @@ theorem hornerFMA_succ (rnd : ℝ → ℝ) (x : ℝ) (n : ℕ) (a : Fin (n + 2) 
 theorem hornerStable_zero (rnd : ℝ → ℝ) (u x : ℝ) (a : Fin 1 → ℝ) : HornerStable rnd u x 0 a :=
   trivial
 
-/-- Unfolding `HornerStable` at a step. -/
+/-- Unfolding {name}`HornerStable` at a step. -/
 @[simp, grind =]
 theorem hornerStable_succ_iff {rnd : ℝ → ℝ} {u x : ℝ} {n : ℕ} {a : Fin (n + 2) → ℝ} :
     HornerStable rnd u x (n + 1) a ↔ HornerStable rnd u x n (fun i ↦ a i.succ) ∧
@@ -128,7 +139,7 @@ theorem hornerFMAStable_zero (rnd : ℝ → ℝ) (u x : ℝ) (a : Fin 1 → ℝ)
     HornerFMAStable rnd u x 0 a :=
   trivial
 
-/-- Unfolding `HornerFMAStable` at a step. -/
+/-- Unfolding {name}`HornerFMAStable` at a step. -/
 @[simp, grind =]
 theorem hornerFMAStable_succ_iff {rnd : ℝ → ℝ} {u x : ℝ} {n : ℕ} {a : Fin (n + 2) → ℝ} :
     HornerFMAStable rnd u x (n + 1) a ↔ HornerFMAStable rnd u x n (fun i ↦ a i.succ) ∧
@@ -136,13 +147,13 @@ theorem hornerFMAStable_succ_iff {rnd : ℝ → ℝ} {u x : ℝ} {n : ℕ} {a : 
         (rnd (x * hornerFMA rnd x n (fun i ↦ a i.succ) + a 0)) :=
   Iff.rfl
 
-/-- The standard model at a positive degree forces `0 ≤ u`. -/
+/-- The standard model at a positive degree forces $`0 \le u`. -/
 theorem HornerStable.nonneg {rnd : ℝ → ℝ} {u x : ℝ} {n : ℕ} {a : Fin (n + 1) → ℝ}
     (h : HornerStable rnd u x n a) (hn : n ≠ 0) : 0 ≤ u := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero hn
   exact (hornerStable_succ_iff.1 h).2.1.nonneg
 
-/-- The standard model with a fused multiply-add at a positive degree forces `0 ≤ u`. -/
+/-- The standard model with a fused multiply-add at a positive degree forces $`0 \le u`. -/
 theorem HornerFMAStable.nonneg {rnd : ℝ → ℝ} {u x : ℝ} {n : ℕ} {a : Fin (n + 1) → ℝ}
     (h : HornerFMAStable rnd u x n a) (hn : n ≠ 0) : 0 ≤ u := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero hn
@@ -186,16 +197,17 @@ theorem hornerFMAStable_of_forall_hasRelativeError {rnd : ℝ → ℝ} {u : ℝ}
 
 /-! ### Backward and forward error -/
 
-/-- `γ` at the index `if p then N else k` is at most `γ_N` for `N u < 1`, provided that `0 ≤ u`
-and `k ≤ N` whenever `p` fails. -/
+/-- $`\gamma` at the index {lean}`if p then N else k` is at most $`\gamma_N` for
+{lean}`(N : ℝ) * u < 1`, provided that $`0 \le u` and $`k \le N` whenever {lean}`p` fails. -/
 private theorem roundingGamma_ite_le {p : Prop} [Decidable p] {u : ℝ} {k N : ℕ}
     (h : ¬p → 0 ≤ u ∧ k ≤ N) (hN : (N : ℝ) * u < 1) :
     roundingGamma u (if p then N else k) ≤ roundingGamma u N := by
   split_ifs with hp
   exacts [le_rfl, roundingGamma_mono (h hp).1 (h hp).2 hN]
 
-/-- One Horner step on the perturbed sum: with the factor `1 + d` on `a₀` and the factors
-`(1 + θᵢ) c` on the tail, the sum is `(1 + d) a₀ + x (∑ (1 + θᵢ) aᵢ₊₁ xⁱ) c`. -/
+/-- One Horner step on the perturbed sum: with the factor $`1 + d` on $`a_0` and the factors
+$`(1 + \theta_i) c` on the tail, the sum is
+$`(1 + d) a_0 + x \left(\sum_i (1 + \theta_i) a_{i+1} x^i\right) c`. -/
 private theorem sum_cons_mul_pow {n : ℕ} (x d c : ℝ) (θ : Fin (n + 1) → ℝ)
     (a : Fin (n + 2) → ℝ) :
     ∑ i, (1 + (Fin.cons d (fun i ↦ (1 + θ i) * c - 1) : Fin (n + 2) → ℝ) i) * a i *
@@ -262,9 +274,9 @@ private theorem exists_hornerFMA_eq_sum {rnd : ℝ → ℝ} {u x : ℝ} {n : ℕ
         (hδ.trans (le_roundingGamma_one hu1)))
       rwa [Fin.cons_succ, hidx]
 
-/-- **Horner's rule** [H, (5.2)–(5.3)]: under the standard model with `2 n u < 1`, the computed
-value is `q₀ = ∑ (1 + θᵢ) aᵢ xⁱ` with `|θᵢ| ≤ γ_{2i+1}` for `i < n` and `|θₙ| ≤ γ_{2n}`, hence
-`|p(x) - q₀| ≤ γ_{2n} ∑ |aᵢ| |x|ⁱ`. -/
+/-- *Horner's rule* \[H, (5.2)–(5.3)\]: under the standard model with $`2 n u < 1`, the computed
+value is $`q_0 = \sum_i (1 + \theta_i) a_i x^i` with $`|\theta_i| \le \gamma_{2i+1}` for $`i < n`
+and $`|\theta_n| \le \gamma_{2n}`, hence $`|p(x) - q_0| \le \gamma_{2n} \sum_i |a_i| |x|^i`. -/
 theorem horner_backward {rnd : ℝ → ℝ} {u x : ℝ} {n : ℕ} {a : Fin (n + 1) → ℝ}
     (hn : ((2 * n : ℕ) : ℝ) * u < 1) (h : HornerStable rnd u x n a) :
     (∃ θ : Fin (n + 1) → ℝ, horner rnd x n a = ∑ i, (1 + θ i) * a i * x ^ (i : ℕ) ∧
@@ -280,9 +292,9 @@ theorem horner_backward {rnd : ℝ → ℝ} {u x : ℝ} {n : ℕ} {a : Fin (n + 
   simpa only [heq, mul_assoc, abs_mul, abs_pow] using
     abs_sum_sub_sum_one_add_mul_le (f := fun i ↦ a i * x ^ (i : ℕ)) univ fun i _ ↦ hγ i
 
-/-- **Horner's rule with a fused multiply-add** [M, p. 168]: with `n u < 1`, the computed value
-is `q₀ = ∑ (1 + θᵢ) aᵢ xⁱ` with `|θᵢ| ≤ γ_{i+1}` for `i < n` and `|θₙ| ≤ γ_n`, hence
-`|p(x) - q₀| ≤ γ_n ∑ |aᵢ| |x|ⁱ`. -/
+/-- *Horner's rule with a fused multiply-add* \[M, p. 168\]: with $`n u < 1`, the computed value
+is $`q_0 = \sum_i (1 + \theta_i) a_i x^i` with $`|\theta_i| \le \gamma_{i+1}` for $`i < n` and
+$`|\theta_n| \le \gamma_n`, hence $`|p(x) - q_0| \le \gamma_n \sum_i |a_i| |x|^i`. -/
 theorem hornerFMA_backward {rnd : ℝ → ℝ} {u x : ℝ} {n : ℕ} {a : Fin (n + 1) → ℝ}
     (hn : (n : ℝ) * u < 1) (h : HornerFMAStable rnd u x n a) :
     (∃ θ : Fin (n + 1) → ℝ, hornerFMA rnd x n a = ∑ i, (1 + θ i) * a i * x ^ (i : ℕ) ∧

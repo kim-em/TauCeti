@@ -7,45 +7,49 @@ module
 
 public import TauCeti.NumberTheory.NumberField.SUnits.Packing
 public import TauCeti.NumberTheory.UnitEquation.SmallSolutions.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting small-height solutions over algebraic fields
 
-Let `Γ` be a group of `n`-tuples of units in an algebraic extension of `ℚ`, of rank at most `r`,
-and let `q ≥ 1`. Evertse, Schlickewei and Schmidt split the solutions `y = x z` of a unit equation,
-with `x ∈ Γ` and `z` a small perturbation, into those with `x` of small height and those with `x`
-of large height. This file bounds the number of nondegenerate solutions in the first regime,
-where `h_aff(x) ≤ 4 n log n` and the scalar-sum height satisfies `h_s(z) < 1 / (2 q)`.
+Let $`\Gamma` be a group of $`n`-tuples of units in an algebraic extension of $`\mathbb{Q}`, of rank
+at most $`r`, and let $`q \ge 1`. Evertse, Schlickewei and Schmidt split the solutions $`y = x z` of
+a unit equation, with $`x \in \Gamma` and $`z` a small perturbation, into those with $`x` of small
+height and those with $`x` of large height. This file bounds the number of nondegenerate solutions
+in the first regime, where $`h_{\operatorname{aff}}(x) \le 4 n \log n` and the scalar-sum height
+satisfies $`h_s(z) < 1 / (2 q)`.
 
-For `n ≥ 1` the packing bound
-`TauCeti.exists_finset_scalarSumHeight_div_lt_of_absoluteLogHeightAff_le`
-gives at most `(16 n³ q) ^ r` centres `b ∈ Γ` such that each such `x` has `h_s(x / b) < 1 / (2 q)`
-for one of them. Then `y = b w` with `w = (x / b) z`, and `h_s(w) < 1 / q` by subadditivity of
-`h_s`. The general count `TauCeti.encard_isNondegenerateSolution_le_card_mul` turns this into the
-bound: the solutions `y` number at most `⌊(16 n³ q) ^ r⌋` times the supremum in `ℕ∞`, over
-`b ∈ Γ`, of the numbers of nondegenerate solutions of scalar-sum height less than `1 / q` of the
-translated equation `∑ aᵢ bᵢ wᵢ = 1`. For `n = 0` there are no solutions, since the equation
-reads `0 = 1`, so the bound holds without the packing. Both sides are cardinalities in `ℕ∞`, and
-the statement holds unconditionally.
+For $`n \ge 1` the packing bound
+{name}`TauCeti.exists_finset_scalarSumHeight_div_lt_of_absoluteLogHeightAff_le` gives at most
+$`(16 n^3 q)^r` centres $`b \in \Gamma` such that each such $`x` has $`h_s(x / b) < 1 / (2 q)` for
+one of them. Then $`y = b w` with $`w = (x / b) z`, and $`h_s(w) < 1 / q` by subadditivity of
+$`h_s`. The general count {name}`TauCeti.encard_isNondegenerateSolution_le_card_mul` turns this into
+the bound: the solutions $`y` number at most $`\lfloor(16 n^3 q)^r\rfloor` times the supremum in
+{lean}`ℕ∞`, over $`b \in \Gamma`, of the numbers of nondegenerate solutions of scalar-sum height
+less than $`1 / q` of the translated equation $`\sum_i a_i b_i w_i = 1`. For $`n = 0` there are no
+solutions, since the equation reads $`0 = 1`, so the bound holds without the packing. Both sides are
+cardinalities in {lean}`ℕ∞`, and the statement holds unconditionally.
 
-For `n ≥ 2` and `q = exp ((4 n) ^ (3 n))`, Evertse, Schlickewei and Schmidt bound the
-second factor by `q` in Proposition 11.1, using Schmidt's theorem on small points of subvarieties
-of tori. Combining Proposition 11.1 with the result below gives the bound `q (16 n³ q) ^ r`.
+For $`n \ge 2` and $`q = \exp ((4 n)^{3 n})`, Evertse, Schlickewei and Schmidt bound the
+second factor by $`q` in Proposition 11.1, using Schmidt's theorem on small points of subvarieties
+of tori. Combining Proposition 11.1 with the result below gives the bound $`q (16 n^3 q)^r`.
 
 ## Main results
 
-* `TauCeti.encard_isNondegenerateSolution_le_of_absoluteLogHeightAff_le`: the
-  nondegenerate solutions `y = x z` with `x ∈ Γ`, `h_aff(x) ≤ 4 n log n` and `h_s(z) < 1 / (2 q)`
-  number at most `⌊(16 n³ q) ^ r⌋` times the supremum in `ℕ∞`, over `b ∈ Γ`, of the numbers of
-  nondegenerate solutions `w` with `h_s(w) < 1 / q` of the translated equation
-  `∑ aᵢ bᵢ wᵢ = 1`.
+* {forward}`TauCeti.encard_isNondegenerateSolution_le_of_absoluteLogHeightAff_le`: the nondegenerate
+  solutions $`y = x z` with $`x \in \Gamma`, $`h_{\operatorname{aff}}(x) \le 4 n \log n` and
+  $`h_s(z) < 1 / (2 q)` number at most $`\lfloor(16 n^3 q)^r\rfloor` times the supremum in
+  {lean}`ℕ∞`, over $`b \in \Gamma`, of the numbers of nondegenerate solutions $`w` with
+  $`h_s(w) < 1 / q` of the translated equation $`\sum_i a_i b_i w_i = 1`.
 
 ## References
 
 * J.-H. Evertse, H. P. Schlickewei and W. M. Schmidt, *Linear equations in variables
   which lie in a multiplicative group*, Annals of Mathematics 155 (2002), §§7–8, Lemma 11.2 and
   Corollary 11.3.
-* W. M. Schmidt, *Heights of points on subvarieties of 𝔾ₘⁿ*, in: Number Theory (Paris 1993–94),
+* W. M. Schmidt, _Heights of points on subvarieties of 𝔾ₘⁿ_, in: Number Theory (Paris 1993–94),
   London Math. Soc. Lecture Note Ser. 235, Cambridge University Press (1996), 157–187.
 -/
 
@@ -57,13 +61,13 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [CharZero K] [Algebra.IsAlgebraic ℚ K]
 
-/-- **The nondegenerate solutions of small height.** Let `Γ` be a group of `n`-tuples of units in
-an algebraic extension of `ℚ`, of rank at most `r`, and let `q ≥ 1`. The nondegenerate solutions
-of `∑ aᵢ yᵢ = 1` of the form `y = x z`, with `x ∈ Γ` of absolute affine logarithmic height
-at most `4 n log n` and `h_s(z) < 1 / (2 q)`, number at most `⌊(16 n³ q) ^ r⌋` times the
-supremum in `ℕ∞`, over `b ∈ Γ`, of the numbers of nondegenerate solutions `w` with scalar-sum
-height `h_s(w) < 1 / q` of the translated equation `∑ aᵢ bᵢ wᵢ = 1`.
-For `n = 0` the solution set is empty. -/
+/-- *The nondegenerate solutions of small height.* Let {lean}`Γ` be a group of {lean}`n`-tuples of
+units in an algebraic extension of $`\mathbb{Q}`, of rank at most {lean}`r`, and let $`q \ge 1`. The
+nondegenerate solutions of $`\sum_i a_i y_i = 1` of the form $`y = x z`, with $`x \in \Gamma` of
+absolute affine logarithmic height at most $`4 n \log n` and $`h_s(z) < 1 / (2 q)`, number at most
+$`\lfloor(16 n^3 q)^r\rfloor` times the supremum in {lean}`ℕ∞`, over $`b \in \Gamma`, of the numbers
+of nondegenerate solutions $`w` with scalar-sum height $`h_s(w) < 1 / q` of the translated equation
+$`\sum_i a_i b_i w_i = 1`. For $`n = 0` the solution set is empty. -/
 theorem encard_isNondegenerateSolution_le_of_absoluteLogHeightAff_le {n : ℕ}
     {Γ : Subgroup (Fin n → Kˣ)} {r : ℕ}
     (hr : Module.rank ℤ (Additive Γ) ≤ r) {q : ℝ} (hq : 1 ≤ q) (a : Fin n → K) :

@@ -14,24 +14,28 @@ import TauCeti.LinearAlgebra.Dual.Lemmas
 import TauCeti.LinearAlgebra.Projectivization.Basic
 import TauCeti.NumberTheory.DiophantineApproximation.Subspace.AffineProd
 import TauCeti.NumberTheory.DiophantineApproximation.Subspace.Theorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of the two-variable S-unit equation
 
-Given a finite set `S` of finite places of a number field, `finite_setOf_unit_add_unit_eq_one`
-shows that there are finitely many pairs `(x, y)` satisfying `a x + b y = 1` for which both
-coordinates have absolute value one at every finite place outside `S`. The coefficients `a`
-and `b` can be any nonzero elements of the number field.
+Given a finite set $`S` of finite places of a number field,
+{forward (full := TauCeti.NumberField.finite_setOf_unit_add_unit_eq_one)}`finite_setOf_unit_add_unit_eq_one`
+shows that there are finitely many pairs $`(x, y)` satisfying $`a x + b y = 1` for which both
+coordinates have absolute value one at every finite place outside $`S`. The coefficients $`a` and
+$`b` can be any nonzero elements of the number field.
 
 Siegel's identity reduces the simultaneous S-unit conditions on three pairwise nonproportional
 linear forms to this equation. The resulting finiteness theorem for primitive integer pairs is
-`finite_setOf_isCoprime_linear_mem_unit`.
+{forward (full := TauCeti.NumberField.finite_setOf_isCoprime_linear_mem_unit)}`finite_setOf_isCoprime_linear_mem_unit`.
 
 ## References
 
-* J.-H. Evertse, *Notes on Diophantine Approximation*, Theorem 11.1.6 (Lang's theorem).
+* J.-H. Evertse, _Notes on Diophantine Approximation_, Theorem 11.1.6 (Lang's theorem).
 * Zannier's largest-coordinate argument, as presented by E. Bombieri and W. Gubler,
-  *Heights in Diophantine Geometry*, Cambridge University Press, 2006, proof of Theorem 7.4.2.
+  _Heights in Diophantine Geometry_, Cambridge University Press, 2006, proof of Theorem 7.4.2.
 -/
 
 public section
@@ -42,8 +46,10 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K]
 
-/-- Replace the coordinate form at `j` by the equation form. This is the coordinate-replacement
-case of `TauCeti.unitEquationForms` in two variables with arbitrary coefficients. -/
+/-- Replace the coordinate form at {lean}`j` by the equation form. This is the
+coordinate-replacement case of
+{name (scope := "TauCeti.NumberTheory.UnitEquation.LargeSolutions")}`TauCeti.unitEquationForms` in
+two variables with arbitrary coefficients. -/
 private def twoVariableForms (a b : K) (j : Fin 2) : Fin 2 → Dual K (Fin 2 → K) :=
   Function.update LinearMap.proj j (dotProductEquiv K (Fin 2) ![a, b])
 
@@ -151,8 +157,8 @@ private theorem exists_finset_submodule_of_unitEquation
   obtain ⟨W, hW, huW⟩ := hT j _ (fun h ↦ (u 0).ne_zero (congrFun h 0)) hApprox
   exact ⟨W, mem_biUnion.mpr ⟨j, mem_univ _, hW⟩, huW⟩
 
-/-- The two-variable S-unit equation (Siegel, Mahler, Lang). For nonzero coefficients `a` and
-`b`, only finitely many pairs of S-units over a number field satisfy `a x + b y = 1`. -/
+/-- The two-variable S-unit equation (Siegel, Mahler, Lang). For nonzero coefficients {lean}`a` and
+{lean}`b`, only finitely many pairs of S-units over a number field satisfy $`a x + b y = 1`. -/
 theorem finite_setOf_unit_add_unit_eq_one (S : Finset (HeightOneSpectrum (𝓞 K))) (a b : Kˣ) :
     {p : Kˣ × Kˣ | p.1 ∈ (S : Set (HeightOneSpectrum (𝓞 K))).unit K ∧
       p.2 ∈ (S : Set (HeightOneSpectrum (𝓞 K))).unit K ∧

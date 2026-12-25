@@ -10,24 +10,27 @@ public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.Order.Compact
 public import TauCeti.Numerics.Interval.Box
 public import TauCeti.Topology.ContinuousOn.Image2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Natural interval extensions of real expressions
 
-An `IntervalExpr` records arithmetic operations and unary functions with their domains.
-Its `enclosure` evaluates each occurrence of a variable independently over an input interval.
-This contains the actual range, is monotone under restriction of the input box, and is exactly
-the range when no variable occurs twice. Admissibility rules out zero denominators and
-ensures continuity of unary functions; under this condition the enclosure is a nonempty
-compact interval.
+An {forward (full := TauCeti.IntervalExpr)}`IntervalExpr` records arithmetic operations and unary
+functions with their domains. Its {forward (full := TauCeti.IntervalExpr.enclosure)}`enclosure`
+evaluates each occurrence of a variable independently over an input interval. This contains the
+actual range, is monotone under restriction of the input box, and is exactly the range when no
+variable occurs twice. Admissibility rules out zero denominators and ensures continuity of unary
+functions; under this condition the enclosure is a nonempty compact interval.
 
 These are the set-valued fundamental properties of interval arithmetic, as in S. M. Rump,
-*Verification methods: rigorous results using floating-point arithmetic*, Acta Numerica 19
+_Verification methods: rigorous results using floating-point arithmetic_, Acta Numerica 19
 (2010), (5.16)–(5.17), p. 314, and Theorem 8.1, p. 321. The set-valued formulation separates
 these properties from the endpoint formulas for individual operations.
 
 The expression definitions and inclusion property also follow J.-M. Muller et al.,
-*Handbook of Floating-Point Arithmetic*, 2nd ed. (2018), Chapter 12, Definitions 12.2–12.3
+_Handbook of Floating-Point Arithmetic_, 2nd ed. (2018), Chapter 12, Definitions 12.2–12.3
 and Theorem 12.1, pp. 454–455. Inclusion isotonicity is described in M. T. Nakao,
 M. Plum and Y. Watanabe, *Numerical Verification Methods and Computer-Assisted Proofs for
 Partial Differential Equations* (2019), §12.3.3, p. 431.
@@ -53,7 +56,7 @@ namespace IntervalExpr
 
 variable {ι : Type*}
 
-/-- Total real evaluation. The predicate `DefinedAt` records domain restrictions. -/
+/-- Total real evaluation. The predicate {forward}`DefinedAt` records domain restrictions. -/
 @[simp]
 def eval (x : ι → ℝ) : IntervalExpr ι → ℝ
   | .var i => x i
@@ -103,8 +106,8 @@ def occurrences : IntervalExpr ι → List ι
 
 section Unfold
 
-/-! The bodies of `enclosure` and `Admissible` are not exposed, so importing modules unfold them
-through the following lemmas. -/
+/-! The bodies of {forward}`enclosure` and {forward}`Admissible` are not exposed, so importing
+modules unfold them through the following lemmas. -/
 
 variable (X : ι → NonemptyInterval ℝ)
 
@@ -130,7 +133,8 @@ variable (X : ι → NonemptyInterval ℝ)
 @[simp] theorem enclosure_div (a b : IntervalExpr ι) :
     (div a b).enclosure X = Set.image2 (· / ·) (a.enclosure X) (b.enclosure X) := (rfl)
 
-/-- The natural extension of `f a` is the image under `f` of the extension of `a`. -/
+/-- The natural extension of {lean}`unary f dom a` is the image under {lean}`f` of the extension of
+{lean}`a`. -/
 @[simp] theorem enclosure_unary (f : ℝ → ℝ) (dom : Set ℝ) (a : IntervalExpr ι) :
     (unary f dom a).enclosure X = f '' a.enclosure X := (rfl)
 
@@ -153,13 +157,13 @@ variable (X : ι → NonemptyInterval ℝ)
     (mul a b).Admissible X ↔ a.Admissible X ∧ b.Admissible X := Iff.rfl
 
 /-- A quotient is admissible exactly when both operands are and the extension of the
-denominator avoids `0`. -/
+denominator avoids $`0`. -/
 @[simp] theorem admissible_div_iff (a b : IntervalExpr ι) :
     (div a b).Admissible X ↔ a.Admissible X ∧ b.Admissible X ∧ (0 : ℝ) ∉ b.enclosure X :=
   Iff.rfl
 
-/-- `f a` is admissible exactly when `a` is, the extension of `a` lies in the domain of `f`,
-and `f` is continuous on its domain. -/
+/-- {lean}`unary f dom a` is admissible exactly when {lean}`a` is, the extension of {lean}`a` lies
+in the domain of {lean}`f`, and {lean}`f` is continuous on its domain. -/
 @[simp] theorem admissible_unary_iff (f : ℝ → ℝ) (dom : Set ℝ) (a : IntervalExpr ι) :
     (unary f dom a).Admissible X ↔
       a.Admissible X ∧ a.enclosure X ⊆ dom ∧ ContinuousOn f dom := Iff.rfl

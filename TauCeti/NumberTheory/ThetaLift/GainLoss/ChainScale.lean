@@ -9,16 +9,18 @@ public import TauCeti.NumberTheory.ThetaLift.GainLoss.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.Bounds
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 
+set_option doc.verso true
+
 /-!
 # The served-prime loss at the chain scale
 
-At the intermediate cutoff `X = exp (x ^ (ε / 3))`, the medium-prime cost `b' / x`
-uses the full scale `b = exp (x ^ ε)` when summed against `log p`, because `X * b' = x * b`.
-The depth, reciprocal-prime and square-root costs also fit in a constant multiple of
-`b`, uniformly in the subset of primes served.
+At the intermediate cutoff $`X = \exp (x^{\varepsilon / 3})`, the medium-prime cost $`b' / x` uses
+the full scale $`b = \exp (x^{\varepsilon})` when summed against $`\log p`, because
+$`X \cdot b' = x \cdot b`. The depth, reciprocal-prime and square-root costs also fit in a constant
+multiple of $`b`, uniformly in the subset of primes served.
 
-The split into small and medium primes follows L. Alpöge's
-`Formalism.MainNotions.AuxBlock8.Pf.G5.PrimeSumNumericFacts` in
+The split into small and medium primes follows L. Alpöge's the source's auxiliary lemmas on numeric
+facts for prime sums (block G5 of its eighth auxiliary block of main notions) in
 [`SecondConstantNonneg.lean`][alpoege].
 
 [alpoege]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SharpRestriction/GrowthBounds/LogarithmicSums/SecondConstantNonneg.lean
@@ -143,12 +145,13 @@ private theorem thetaChainWidthCost_le {x b X f t A : ℝ} (hx : 2 ≤ x) (hX : 
     _ = b / x := by field_simp
 
 open scoped NNReal Topology in
-/-- The extra small- and medium-prime losses, beyond the common rounded logarithmic loss,
-sum to at most `(23 * C + 2) * b` with weight `log p`, where `C` is the common cost coefficient
-and the square-root term has coefficient one. The depth threshold is `k²Y` and the depth
-denominator is `k²Y³`. The medium-prime width is the thin weight
-`b / (X * f)` plus the auxiliary rank `t`, where `f` is the host group size; the top density
-is `x ^ (-ε/8)`. The threshold in `x` is uniform in the prime subset and the remaining inputs. -/
+/-- The extra small- and medium-prime losses, beyond the common rounded logarithmic loss, sum to at
+most $`(23 \cdot C + 2) \cdot b` with weight $`\log p`, where {lean}`C` is the common cost
+coefficient and the square-root term has coefficient one. The depth threshold is $`k^2Y` and the
+depth denominator is $`k^2Y^3`. The medium-prime width is the thin weight $`b / (X \cdot f)` plus
+the auxiliary rank $`t`, where $`f` is the host group size; the top density is
+$`x^{-\varepsilon/8}`. The threshold in $`x` is uniform in the prime subset and the remaining
+inputs. -/
 theorem eventually_sum_log_mul_thetaChainSmallMediumLoss_le {ε : ℝ} (hε : 0 < ε)
     (hε' : ε ≤ 1 / 4) (A : ℝ) (C : ℝ≥0) :
     ∀ᶠ x : ℝ in atTop,

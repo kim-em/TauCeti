@@ -11,56 +11,63 @@ import TauCeti.Algebra.Polynomial.Lifts
 import TauCeti.Algebra.MvPolynomial.Eval
 import TauCeti.Algebra.MvPolynomial.PDeriv
 import TauCeti.RingTheory.Subring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Denominators of Waldschmidt's interpolation matrix
 
 The entries of Waldschmidt's interpolation matrix are the coefficient-field factors
 
-`γ_P = (∑ₖ P^{[k]}(t) (∂ᵏF/∂z₀ᵏ)(s · y)) α₁^(t s₁) ⋯ αₘ^(t sₘ)`
+$`\gamma_P = \left(\sum_k P^{[k]}(t) \, \frac{\partial^k F}{\partial z_0^k}(s \cdot y)\right) \alpha_1^{t s_1} \cdots \alpha_m^{t s_m}`
 
-of the differential operators `P(∂/∂z₀)` applied to the auxiliary functions
-`F(z) exp(t (z₀ + λ₁ z₁ + ⋯))` at the grid points `s · y`
-(`TauCeti.waldschmidtOperatorEntry_eq_sum_hasseDeriv`). For the lower bound of Liouville type on
-a nonzero minor of the matrix, these algebraic numbers are made integral by a common denominator.
-This file computes such a denominator, relative to an arbitrary subring `A` of the coefficient
-field `K` (in the application, the ring of integers of a number field). It is a product of three
+of the differential operators $`P(\partial/\partial z_0)` applied to the auxiliary functions
+$`F(z) \exp(t (z_0 + \lambda_1 z_1 + \cdots))` at the grid points $`s \cdot y`
+({name}`TauCeti.waldschmidtOperatorEntry_eq_sum_hasseDeriv`). For the lower bound of Liouville type
+on a nonzero minor of the matrix, these algebraic numbers are made integral by a common denominator.
+This file computes such a denominator, relative to an arbitrary subring $`A` of the coefficient
+field $`K` (in the application, the ring of integers of a number field). It is a product of three
 factors, one for each part of the entry.
 
-* **The polynomial.** If `F` has coefficients in `A` and total degree at most `T`, and `d ∈ A` is
-  a common denominator of `β₀, …, β_{m-1}`, then `d` is a common denominator of the coordinates
-  `sₘ β₀` and `sⱼ + sₘ βⱼ` of the grid point, so `d ^ T` clears the denominators of all the
-  values `(∂ᵏF/∂z₀ᵏ)(s · y)`, which vanish for `k > T`.
-* **The operator.** If `c P^{[k]}(t) ∈ A` for `k ≤ T`, then `c` clears the denominators of the
-  operator. For the iterated derivatives `P = X^σ` the values `P^{[k]}(t) = (σ choose k) t^(σ - k)`
-  are integers and `c = 1`. For powers of Baker's binomial polynomial `P = Δ(X; k) ^ l` one may
-  take `c = L ^ T` with `L` any integer divisible by `1, …, k`, by Baker's denominator bound
-  `TauCeti.pow_mul_eval_hasseDeriv_multichoose_X_add_one_pow_mem_range_intCast`.
-* **The exponential factor.** If `aⱼ ∈ A` is a common denominator of `αⱼ` and `αⱼ⁻¹` and
-  `|t sⱼ| ≤ Nⱼ`, then `∏ⱼ aⱼ ^ Nⱼ` clears the denominator of `α₁^(t s₁) ⋯ αₘ^(t sₘ)`
-  (`Subring.prod_pow_mul_prod_zpow_mem`).
+* *The polynomial.* If $`F` has coefficients in $`A` and total degree at most $`T`, and $`d \in A`
+  is a common denominator of $`\beta_0, \ldots, \beta_{m-1}`, then $`d` is a common denominator of
+  the coordinates $`s_m \beta_0` and $`s_j + s_m \beta_j` of the grid point, so $`d^T` clears the
+  denominators of all the values $`\frac{\partial^k F}{\partial z_0^k}(s \cdot y)`, which vanish for
+  $`k > T`.
+* *The operator.* If $`c P^{[k]}(t) \in A` for $`k \le T`, then $`c` clears the denominators of the
+  operator. For the iterated derivatives $`P = X^{\sigma}` the values
+  $`P^{[k]}(t) = \binom{\sigma}{k} t^{\sigma - k}` are integers and $`c = 1`. For powers of Baker's
+  binomial polynomial $`P = \Delta(X; k)^l` one may take $`c = L^T` with $`L` any integer divisible
+  by $`1, \ldots, k`, by Baker's denominator bound
+  {name}`TauCeti.pow_mul_eval_hasseDeriv_multichoose_X_add_one_pow_mem_range_intCast`.
+* *The exponential factor.* If $`a_j \in A` is a common denominator of $`\alpha_j` and
+  $`\alpha_j^{-1}` and $`|t s_j| \le N_j`, then $`\prod_j a_j^{N_j}` clears the denominator of
+  $`\alpha_1^{t s_1} \cdots \alpha_m^{t s_m}` ({name}`Subring.prod_pow_mul_prod_zpow_mem`).
 
-When the rows have `|t| ≤ T₁` and the columns have `|sⱼ| ≤ Sⱼ`, the exponents `Nⱼ = T₁ Sⱼ`
-serve for all entries at once, so a single element of `A` clears the denominators of every entry
-of the matrix (`Subring.mul_waldschmidtInterpolationMatrix_mem`).
+When the rows have $`|t| \le T_1` and the columns have $`|s_j| \le S_j`, the exponents
+$`N_j = T_1 S_j` serve for all entries at once, so a single element of $`A` clears the denominators
+of every entry of the matrix ({forward}`Subring.mul_waldschmidtInterpolationMatrix_mem`).
 
 ## Main results
 
-* `Subring.mul_waldschmidtOperatorEntry_mem`: `c d ^ T e γ_P ∈ A`, for denominators `c` of the
-  operator, `d` of the coefficients `βᵢ` and `e` of the exponential factor.
-* `Subring.mul_waldschmidtEntry_mem`: for the iterated derivatives, `d ^ T e γ ∈ A`.
-* `Subring.mul_waldschmidtOperatorEntry_prod_aeval_X_mem`: denominators of the entries of a
-  separated row `∏ᵢ Qᵢ(zᵢ)`, in terms of the denominators of the operator and of the factors `Qᵢ`.
-* `Subring.pow_mul_waldschmidtOperatorEntry_multichoose_mem`: for the operators `Δ(∂/∂z₀; k) ^ l`
-  built from Baker's binomial polynomial, `L ^ T d ^ T e γ ∈ A`.
-* `Subring.mul_waldschmidtInterpolationMatrix_mem`: a common denominator of all the entries of
-  the interpolation matrix.
+* {forward}`Subring.mul_waldschmidtOperatorEntry_mem`: $`c d^T e \gamma_P \in A`, for denominators
+  $`c` of the operator, $`d` of the coefficients $`\beta_i` and $`e` of the exponential factor.
+* {forward}`Subring.mul_waldschmidtEntry_mem`: for the iterated derivatives, $`d^T e \gamma \in A`.
+* {forward}`Subring.mul_waldschmidtOperatorEntry_prod_aeval_X_mem`: denominators of the entries of a
+  separated row $`\prod_i Q_i(z_i)`, in terms of the denominators of the operator and of the factors
+  $`Q_i`.
+* {forward}`Subring.pow_mul_waldschmidtOperatorEntry_multichoose_mem`: for the operators
+  $`\Delta(\partial/\partial z_0; k)^l` built from Baker's binomial polynomial,
+  $`L^T d^T e \gamma \in A`.
+* {forward}`Subring.mul_waldschmidtInterpolationMatrix_mem`: a common denominator of all the entries
+  of the interpolation matrix.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Springer (2000),
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Springer (2000),
   §§9.2.1, 9.3.2.
-* A. Baker, *A sharpening of the bounds for linear forms in logarithms*, Acta Arith. **21**
+* A. Baker, _A sharpening of the bounds for linear forms in logarithms_, Acta Arith. *21*
   (1972), 117–129.
 -/
 
@@ -72,8 +79,9 @@ namespace Subring
 
 variable {n : ℕ}
 
-/-- A common denominator `d` of the coefficients `β₀, …, β_{m-1}` is a common denominator of the
-coordinates `sₘ β₀` and `sⱼ + sₘ βⱼ` of every grid point `s · y`. -/
+/-- A common denominator {lean}`d` of the coefficients $`\beta_0, \ldots, \beta_{m-1}` is a common
+denominator of the coordinates $`s_m \beta_0` and $`s_j + s_m \beta_j` of every grid point
+$`s \cdot y`. -/
 theorem mul_waldschmidtPoint_mem {R : Type*} [CommRing R] (A : Subring R) {b : Fin (n + 1) → R}
     {d : R} (hd : d ∈ A) (hb : ∀ i, d * b i ∈ A) (s : Fin (n + 1) → ℤ) (i : Fin (n + 1)) :
     d * waldschmidtPoint b s i ∈ A := by
@@ -87,11 +95,11 @@ theorem mul_waldschmidtPoint_mem {R : Type*} [CommRing R] (A : Subring R) {b : F
 
 variable {K : Type*} [Field K] (A : Subring K)
 
-/-- **Denominators of the operator entries.** Let `F` have coefficients in the subring `A` and
-total degree at most `T`, let `d ∈ A` with `d βᵢ ∈ A` for all `i`, let `c` clear the
-denominators of the Hasse derivatives of the operator at `t`, in the sense that
-`c P^{[k]}(t) ∈ A` for `k ≤ T`, and let `e` clear the denominator of the exponential factor
-`α₁^(t s₁) ⋯ αₘ^(t sₘ)`. Then `c d ^ T e γ_P ∈ A`. -/
+/-- *Denominators of the operator entries.* Let {lean}`F` have coefficients in the subring {lean}`A`
+and total degree at most {lean}`T`, let $`d \in A` with $`d \beta_i \in A` for all $`i`, let
+{lean}`c` clear the denominators of the Hasse derivatives of the operator at {lean}`t`, in the sense
+that $`c P^{[k]}(t) \in A` for $`k \le T`, and let {lean}`e` clear the denominator of the
+exponential factor $`\alpha_1^{t s_1} \cdots \alpha_m^{t s_m}`. Then $`c d^T e \gamma_P \in A`. -/
 theorem mul_waldschmidtOperatorEntry_mem {α b : Fin (n + 1) → K} {t : ℤ} {s : Fin (n + 1) → ℤ}
     {F : MvPolynomial (Fin (n + 1)) K} {P : Polynomial K} {T : ℕ} {c d e : K}
     (hF : ∀ m, F.coeff m ∈ A) (hFT : F.totalDegree ≤ T) (hd : d ∈ A) (hb : ∀ i, d * b i ∈ A)
@@ -110,9 +118,11 @@ theorem mul_waldschmidtOperatorEntry_mem {α b : Fin (n + 1) → K} {t : ℤ} {s
       ((degreeOf_le_totalDegree F 0).trans_lt (hFT.trans_lt hk)), map_zero, mul_zero, mul_zero]
     exact zero_mem A
 
-/-- **Denominators of the derivative entries.** For the iterated derivatives `∂^σ/∂z₀^σ`, the
-Hasse derivatives `(σ choose k) t^(σ - k)` of `X^σ` at `t` are integers, so `d ^ T e γ ∈ A`
-under the hypotheses of `Subring.mul_waldschmidtOperatorEntry_mem` on `F`, `d` and `e`. -/
+/-- *Denominators of the derivative entries.* For the iterated derivatives
+$`\partial^{\sigma}/\partial z_0^{\sigma}`, the Hasse derivatives
+$`\binom{\sigma}{k} t^{\sigma - k}` of $`X^{\sigma}` at {lean}`t` are integers, so
+$`d^T e \gamma \in A` under the hypotheses of {name}`Subring.mul_waldschmidtOperatorEntry_mem` on
+{lean}`F`, {lean}`d` and {lean}`e`. -/
 theorem mul_waldschmidtEntry_mem {α b : Fin (n + 1) → K} {t : ℤ} {s : Fin (n + 1) → ℤ}
     {F : MvPolynomial (Fin (n + 1)) K} {T : ℕ} {d e : K} (hF : ∀ m, F.coeff m ∈ A)
     (hFT : F.totalDegree ≤ T) (hd : d ∈ A) (hb : ∀ i, d * b i ∈ A)
@@ -125,12 +135,13 @@ theorem mul_waldschmidtEntry_mem {α b : Fin (n + 1) → K} {t : ℤ} {s : Fin (
     Polynomial.eval_monomial, one_mul, mul_one]
   exact mul_mem (natCast_mem A _) (pow_mem (intCast_mem A _) _)
 
-/-- **Denominators of the entries of a separated row.** Let `x = s · y`. Suppose that `u` clears
-the denominators of the derivatives of the operator, `u P⁽ᵏ⁾(t) ∈ A`, and `c` those of the Hasse
-derivatives of the first factor, `c Q₀^{[k]}(x₀) ∈ A`, for `k ≤ deg Q₀`; that `dᵢ Qᵢ(xᵢ) ∈ A` for
-the other factors; and that `e` clears the denominator of the exponential factor
-`α₁^(t s₁) ⋯ αₘ^(t sₘ)`. Then `u c (∏ᵢ dᵢ) e γ_P ∈ A` for the entry `γ_P` of the operator
-`P(∂/∂z₀)` on the row `∏ᵢ Qᵢ(zᵢ)`. -/
+/-- *Denominators of the entries of a separated row.* Let $`x = s \cdot y`. Suppose that {lean}`u`
+clears the denominators of the derivatives of the operator, $`u P^{(k)}(t) \in A`, and {lean}`c`
+those of the Hasse derivatives of the first factor, $`c Q_0^{[k]}(x_0) \in A`, for
+$`k \le \deg Q_0`; that $`d_i Q_i(x_i) \in A` for the other factors; and that {lean}`e` clears the
+denominator of the exponential factor $`\alpha_1^{t s_1} \cdots \alpha_m^{t s_m}`. Then
+$`u c \left(\prod_i d_i\right) e \gamma_P \in A` for the entry $`\gamma_P` of the operator
+$`P(\partial/\partial z_0)` on the row $`\prod_i Q_i(z_i)`. -/
 theorem mul_waldschmidtOperatorEntry_prod_aeval_X_mem {α b : Fin (n + 1) → K} {t : ℤ}
     {s : Fin (n + 1) → ℤ} {Q : Fin (n + 1) → Polynomial K} {P : Polynomial K} {u c e : K}
     {d : Fin n → K}
@@ -152,11 +163,11 @@ theorem mul_waldschmidtOperatorEntry_prod_aeval_X_mem {α b : Fin (n + 1) → K}
       mul_zero]
     exact zero_mem A
 
-/-- **Denominators of Baker's operator entries.** Let `L` be an integer divisible by each of
-`1, …, k`. For the operator `Δ(∂/∂z₀; k) ^ l`, the `l`-th power of Baker's binomial polynomial
-`Δ(X; k) = (X + 1) ⋯ (X + k) / k!`, the number `L ^ T` clears the denominators of the operator,
-so `L ^ T d ^ T e γ ∈ A` under the hypotheses of `Subring.mul_waldschmidtOperatorEntry_mem` on
-`F`, `d` and `e`. -/
+/-- *Denominators of Baker's operator entries.* Let {lean}`L` be an integer divisible by each of
+$`1, \ldots, k`. For the operator $`\Delta(\partial/\partial z_0; k)^l`, the {lean}`l`-th power of
+Baker's binomial polynomial $`\Delta(X; k) = (X + 1) \cdots (X + k) / k!`, the number $`L^T` clears
+the denominators of the operator, so $`L^T d^T e \gamma \in A` under the hypotheses of
+{name}`Subring.mul_waldschmidtOperatorEntry_mem` on {lean}`F`, {lean}`d` and {lean}`e`. -/
 theorem pow_mul_waldschmidtOperatorEntry_multichoose_mem [CharZero K] {α b : Fin (n + 1) → K}
     {t : ℤ} {s : Fin (n + 1) → ℤ} {F : MvPolynomial (Fin (n + 1)) K} {T : ℕ} {d e : K}
     (hF : ∀ m, F.coeff m ∈ A) (hFT : F.totalDegree ≤ T) (hd : d ∈ A) (hb : ∀ i, d * b i ∈ A)
@@ -168,13 +179,13 @@ theorem pow_mul_waldschmidtOperatorEntry_multichoose_mem [CharZero K] {α b : Fi
   exact pow_mul_eval_hasseDeriv_map_mem A
     (pow_mul_eval_hasseDeriv_multichoose_X_add_one_pow_mem_range_intCast hL l κ t) hκ
 
-/-- **A common denominator of the interpolation matrix.** Let the rows have polynomials `F r`
-with coefficients in `A` and total degree at most `T` and exponents `|t r| ≤ T₁`, let the columns
-have grid points with `|sⱼ| ≤ Sⱼ`, and let `u` clear the denominators of the operators of all
-columns at all the exponents of the rows, in the sense that `u (P c)^{[k]}(t r) ∈ A` for
-`k ≤ T`. If `d ∈ A` is a common denominator of the `βᵢ` and `aⱼ ∈ A` a common denominator of `αⱼ`
-and `αⱼ⁻¹`, then `u d ^ T ∏ⱼ aⱼ ^ (T₁ Sⱼ)` times every entry of the interpolation matrix lies
-in `A`. -/
+/-- *A common denominator of the interpolation matrix.* Let the rows have polynomials {lean}`F r`
+with coefficients in {lean}`A` and total degree at most {lean}`T` and exponents {lean}`|t r| ≤ T₁`,
+let the columns have grid points with $`|s_j| \le S_j`, and let {lean}`u` clear the denominators of
+the operators of all columns at all the exponents of the rows, in the sense that
+$`u (P c)^{[k]}(t r) \in A` for $`k \le T`. If $`d \in A` is a common denominator of the $`\beta_i`
+and $`a_j \in A` a common denominator of $`\alpha_j` and $`\alpha_j^{-1}`, then
+$`u d^T \prod_j a_j^{T_1 S_j}` times every entry of the interpolation matrix lies in {lean}`A`. -/
 theorem mul_waldschmidtInterpolationMatrix_mem {ι κ : Type*} {α a b : Fin (n + 1) → K}
     {F : ι → MvPolynomial (Fin (n + 1)) K} {t : ι → ℤ} {P : κ → Polynomial K}
     {s : κ → Fin (n + 1) → ℤ} {T T₁ : ℕ} {S : Fin (n + 1) → ℕ} {u d : K}

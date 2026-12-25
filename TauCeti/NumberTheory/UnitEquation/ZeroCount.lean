@@ -10,6 +10,9 @@ public import TauCeti.NumberTheory.UnitEquation.RecurrenceZeros
 public import TauCeti.NumberTheory.UnitEquation.SolutionCount
 
 import TauCeti.GroupTheory.Subgroup.AdditiveRank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform bounds for zeros of simple exponential sums
@@ -17,15 +20,15 @@ import TauCeti.GroupTheory.Subgroup.AdditiveRank
 The unit-equation reduction partitions the terms of a vanishing exponential sum into minimal
 vanishing subsums. Each block contributes a unit equation in a cyclic group, with one fewer
 unknown than terms. Applying the rank-one case of the Evertse–Schlickewei–Schmidt bound to each
-block gives at most `exp ((6n)^(3n))` residue classes for a nonempty sum of `n` nonzero terms.
+block gives at most $`\exp ((6n)^{3n})` residue classes for a nonempty sum of $`n` nonzero terms.
 For nonzero nondegenerate sums the same expression bounds the number of zeros, even if some
 coefficients vanish.
 
 The results assume the explicit unit-equation subspace cover over the algebraic closure of
-`ℚ`. The arithmetic input is `IsUnitEquationCoverBound` with the constants of the unperturbed
-case of the Evertse–Schlickewei–Schmidt theorem. The bounds use
-`encard_isNondegenerateSolution_le_floor_exp_of_subspaceCover_of_isAlgClosed` to transfer that
-input to the coefficient field.
+$`\mathbb{Q}`. The arithmetic input is {forward_lean (ns := TauCeti)}`IsUnitEquationCoverBound` with
+the constants of the unperturbed case of the Evertse–Schlickewei–Schmidt theorem. The bounds use
+{name (full := TauCeti.encard_isNondegenerateSolution_le_floor_exp_of_subspaceCover_of_isAlgClosed)}`encard_isNondegenerateSolution_le_floor_exp_of_subspaceCover_of_isAlgClosed`
+to transfer that input to the coefficient field.
 
 ## References
 
@@ -51,8 +54,8 @@ private theorem monotone_floor_exp_zero_bound :
     (pow_le_pow_left₀ (by positivity) (by gcongr) _).trans
       (pow_le_pow_right₀ (by linarith) (by gcongr)))
 
-/-- The cost of at most `n ^ n` block patterns, each with at most `n` blocks of at most
-`n - 1` unknowns, fits inside the uniform zero bound. -/
+/-- The cost of at most $`n^n` block patterns, each with at most {lean}`n` blocks of at most
+$`n - 1` unknowns, fits inside the uniform zero bound. -/
 private theorem block_count_le (n : ℕ) (hn : 1 ≤ n) :
     (n : ℝ) ^ n * exp ((6 * n : ℝ) ^ (3 * (n - 1)) * 2) ^ n ≤
       exp ((6 * n : ℝ) ^ (3 * n)) := by
@@ -142,9 +145,10 @@ private theorem sum_block_encard_le_floor_exp [DecidableEq ι]
       gcongr
       exact Nat.floor_le (exp_pos _).le
 
-/-- Given the explicit unit-equation subspace cover over the algebraic closure of `ℚ`, the
-integer zero set of a simple exponential sum with `n` nonzero terms is a union of at most
-`⌊exp ((6n)^(3n))⌋₊` residue classes. A residue class of modulus zero denotes a singleton. -/
+/-- Given the explicit unit-equation subspace cover over the algebraic closure of $`\mathbb{Q}`, the
+integer zero set of a simple exponential sum with $`n` nonzero terms is a union of at most
+$`\lfloor\exp ((6n)^{3n})\rfloor_+` residue classes. A residue class of modulus zero denotes a
+singleton. -/
 theorem exists_setOf_sum_mul_zpow_eq_zero_eq_biUnion_modEq_of_subspaceCover
     (hcover : IsUnitEquationCoverBound (AlgebraicClosure ℚ)
       fun m s ↦ ⌊exp ((5 * m : ℝ) ^ (3 * m) * (s + 1))⌋₊)
@@ -157,10 +161,10 @@ theorem exists_setOf_sum_mul_zpow_eq_zero_eq_biUnion_modEq_of_subspaceCover
 
 end
 
-/-- Given the explicit unit-equation subspace cover over the algebraic closure of `ℚ`, a
-simple exponential sum with `n` terms and at least one nonzero coefficient has at most
-`⌊exp ((6n)^(3n))⌋₊` integer zeros if every quotient of bases at distinct indices with
-nonzero coefficients has infinite order. -/
+/-- Given the explicit unit-equation subspace cover over the algebraic closure of $`\mathbb{Q}`, a
+simple exponential sum with $`n` terms and at least one nonzero coefficient has at most
+$`\lfloor\exp ((6n)^{3n})\rfloor_+` integer zeros if every quotient of bases at distinct indices
+with nonzero coefficients has infinite order. -/
 theorem encard_setOf_sum_mul_zpow_eq_zero_le_floor_exp_of_subspaceCover
     (hcover : IsUnitEquationCoverBound (AlgebraicClosure ℚ)
       fun m s ↦ ⌊exp ((5 * m : ℝ) ^ (3 * m) * (s + 1))⌋₊)

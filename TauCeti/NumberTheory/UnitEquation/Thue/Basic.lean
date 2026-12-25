@@ -15,64 +15,74 @@ import TauCeti.NumberTheory.Height.House
 import TauCeti.NumberTheory.Height.NumberField
 import TauCeti.NumberTheory.Height.Rat
 import TauCeti.NumberTheory.NumberField.Units.Height
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Thue equations via unit equations
 
-Let `K` be a number field, let `u` be a family of `rank K` units of maximal rank, and let
-`θ₀, θ₁, θ₂, x, y, m ∈ 𝓞 K` with `θ₁ ≠ θ₀`, `m ≠ 0` and each `x - θᵢ y` dividing `m`. By the
-balancing argument (`TauCeti.NumberField.Units.exists_mem_boundedDivisors_of_dvd`), each factor
-is `x - θᵢ y = εᵢ μᵢ` with `εᵢ` a unit and `μᵢ` in the finite set `boundedDivisors u m`. Siegel's
-identity
+Let $`K` be a number field, let $`u` be a family of $`\operatorname{rank} K` units of maximal rank,
+and let $`\theta_0, \theta_1, \theta_2, x, y, m \in \mathcal{O} K` with $`\theta_1 \ne \theta_0`,
+$`m \ne 0` and each $`x - \theta_i y` dividing $`m`. By the balancing argument
+({name}`TauCeti.NumberField.Units.exists_mem_boundedDivisors_of_dvd`), each factor is
+$`x - \theta_i y = \varepsilon_i \mu_i` with $`\varepsilon_i` a unit and $`\mu_i` in the finite set
+$`\operatorname{boundedDivisors}(u, m)`. Siegel's identity
 
-  `(θ₁ - θ₂) (x - θ₀ y) + (θ₂ - θ₀) (x - θ₁ y) + (θ₀ - θ₁) (x - θ₂ y) = 0`
+  $`(\theta_1 - \theta_2) (x - \theta_0 y) + (\theta_2 - \theta_0) (x - \theta_1 y) + (\theta_0 - \theta_1) (x - \theta_2 y) = 0`
 
-then shows that the pair of units `(ε₀ / ε₂, ε₁ / ε₂)` solves the unit equation `a X + b Y = 1`
-with coefficients
+then shows that the pair of units $`(\varepsilon_0 / \varepsilon_2, \varepsilon_1 / \varepsilon_2)`
+solves the unit equation $`a X + b Y = 1` with coefficients
 
-  `a = (θ₁ - θ₂) / (θ₁ - θ₀) · μ₀ / μ₂`,  `b = (θ₂ - θ₀) / (θ₁ - θ₀) · μ₁ / μ₂`.
+  $`a = (\theta_1 - \theta_2) / (\theta_1 - \theta_0) \cdot \mu_0 / \mu_2`,
+  $`b = (\theta_2 - \theta_0) / (\theta_1 - \theta_0) \cdot \mu_1 / \mu_2`.
 
-As `μ` ranges over the finite set `(boundedDivisors u m)³`, only finitely many such unit
-equations occur. Conversely, if `y ≠ 0` and `θ₀ ≠ θ₂`, the quotient
-`t = (x - θ₀ y) / (x - θ₂ y) = (μ₀ / μ₂) (ε₀ / ε₂)` determines `x / y = (θ₀ - t θ₂) / (1 - t)`.
-The field identities behind both directions, `TauCeti.siegel_identity` and
-`TauCeti.div_eq_sub_mul_div_one_sub_of_mul_sub_mul_eq`, are in
-`TauCeti/Algebra/Field/LinearFractional.lean`.
+As $`\mu` ranges over the finite set $`(\operatorname{boundedDivisors}(u, m))^3`, only finitely many
+such unit equations occur. Conversely, if $`y \ne 0` and $`\theta_0 \ne \theta_2`, the quotient
+$`t = (x - \theta_0 y) / (x - \theta_2 y) = (\mu_0 / \mu_2) (\varepsilon_0 / \varepsilon_2)`
+determines $`x / y = (\theta_0 - t \theta_2) / (1 - t)`. The field identities behind both
+directions, {name}`TauCeti.siegel_identity` and
+{name}`TauCeti.div_eq_sub_mul_div_one_sub_of_mul_sub_mul_eq`, are in
+{module}`TauCeti.Algebra.Field.LinearFractional`.
 
-This applies to the Thue equation `G(x, y) = m` with `x, y, m ∈ ℤ`, `m ≠ 0`, and `G` the
-homogenization of a polynomial `g ∈ ℤ[X]` with three distinct roots `θ₀, θ₁, θ₂ ∈ 𝓞 K`: each
-`x - θᵢ y` divides `G(x, y)` in `𝓞 K`. An exponent bound for the solutions of unit equations,
-such as `TauCeti.NumberField.Units.max_abs_le_of_mul_add_mul_eq_one`, then bounds the units
-`ε₀ / ε₂` and `ε₁ / ε₂`, and hence the ratio `x / y`.
+This applies to the Thue equation $`G(x, y) = m` with $`x, y, m \in \mathbb{Z}`, $`m \ne 0`, and
+$`G` the homogenization of a polynomial $`g \in \mathbb{Z}[X]` with three distinct roots
+$`\theta_0, \theta_1, \theta_2 \in \mathcal{O} K`: each $`x - \theta_i y` divides $`G(x, y)` in
+$`\mathcal{O} K`. An exponent bound for the solutions of unit equations, such as
+{name (scope := "TauCeti.NumberTheory.UnitEquation.ExponentBound")}`TauCeti.NumberField.Units.max_abs_le_of_mul_add_mul_eq_one`,
+then bounds the units $`\varepsilon_0 / \varepsilon_2` and $`\varepsilon_1 / \varepsilon_2`, and
+hence the ratio $`x / y`.
 
-Explicitly, take `u = fundSystem K` and `c₁ = rank K * ∑ j, ‖log u j‖`, and suppose that the
-exponents of `ε₀ / ε₂ = ζ ∏ j, u j ^ e j` (with `ζ` a root of unity) satisfy `|e j| ≤ B` for every
-solution of each of these unit equations. The height of `ε₀ / ε₂` is then at most
-`[K : ℚ] B ∑ j, log (house (u j))`, each `μᵢ` has house at most `exp c₁ · |m|` and so height at
-most `[K : ℚ] (c₁ + log |m|)`, and the formula for `x / y` bounds its height over `ℚ`:
+Explicitly, take $`u = \operatorname{fundSystem}(K)` and
+$`c_1 = \operatorname{rank}(K) \cdot \sum_j \|\log(u(j))\|`, and suppose that the exponents of
+$`\varepsilon_0 / \varepsilon_2 = \zeta \prod_j u(j)^{e(j)}` (with $`\zeta` a root of unity) satisfy
+$`|e j| \le B` for every solution of each of these unit equations. The height of
+$`\varepsilon_0 / \varepsilon_2` is then at most
+$`[K : \mathbb{Q}] B \sum_j \log(\operatorname{house}(u(j)))`, each $`\mu_i` has house at most
+$`\exp c_1 \cdot |m|` and so height at most $`[K : \mathbb{Q}] (c_1 + \log |m|)`, and the formula
+for $`x / y` bounds its height over $`\mathbb{Q}`:
 
-  `h(x / y) ≤ 4 (c₁ + log |m|) + 2 B ∑ j, log (house (u j)) + log⁺ (house θ₀) +
-    log⁺ (house θ₂) + 2 log 2`.
+  $`h(x / y) \le 4 (c_1 + \log |m|) + 2 B \sum_j \log(\operatorname{house}(u(j))) + \log^+(\operatorname{house}(\theta_0)) + \log^+(\operatorname{house}(\theta_2)) + 2 \log 2`.
 
-Since `gcd(x, y) ^ deg G` divides `m`, this bounds `max(|x|, |y|)` by
-`|m| ^ (1 / deg G)` times the exponential of the right-hand side, so the solutions of the Thue
+Since $`\gcd(x, y)^{\deg G}` divides $`m`, this bounds $`\max(|x|, |y|)` by
+$`|m|^{1 / \deg G}` times the exponential of the right-hand side, so the solutions of the Thue
 equation lie in an explicit finite box.
 
 ## Main results
 
-* `TauCeti.NumberField.Units.exists_mem_boundedDivisors_mul_add_mul_eq_one`: if each
-  `x - θᵢ y` divides `m ≠ 0`, the factors are units times bounded divisors of `m`, and the
-  unit quotients solve one of finitely many unit equations.
-* `TauCeti.NumberField.Units.exists_mem_boundedDivisors_mul_add_mul_eq_one_of_eval_homogenize_eq`:
-  the same conclusion for an integer solution of a Thue equation `G(x, y) = m`.
-* `TauCeti.NumberField.Units.logHeight₁_div_le_of_eval_homogenize_eq`: the height bound for
-  `x / y` above, given the exponent bound `B` for the unit equations.
-* `TauCeti.NumberField.Units.max_abs_le_of_eval_homogenize_eq`: the resulting bound for
-  `max(|x|, |y|)`.
+* {forward}`TauCeti.NumberField.Units.exists_mem_boundedDivisors_mul_add_mul_eq_one`: if each
+  $`x - \theta_i y` divides $`m \ne 0`, the factors are units times bounded divisors of $`m`, and
+  the unit quotients solve one of finitely many unit equations.
+* {forward}`TauCeti.NumberField.Units.exists_mem_boundedDivisors_mul_add_mul_eq_one_of_eval_homogenize_eq`:
+  the same conclusion for an integer solution of a Thue equation $`G(x, y) = m`.
+* {forward}`TauCeti.NumberField.Units.logHeight₁_div_le_of_eval_homogenize_eq`: the height bound for
+  $`x / y` above, given the exponent bound $`B` for the unit equations.
+* {forward}`TauCeti.NumberField.Units.max_abs_le_of_eval_homogenize_eq`: the resulting bound for
+  $`\max(|x|, |y|)`.
 
 ## References
 
-* [J.-H. Evertse, *Diophantine Approximation*, lecture notes, Leiden/Mastermath, 2019],
+* \[J.-H. Evertse, _Diophantine Approximation_, lecture notes, Leiden/Mastermath, 2019\],
   Chapter 5, Theorem 5.13 and its proof, pp. 96–98.
 -/
 
@@ -87,12 +97,14 @@ namespace NumberField.Units
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Reduction to unit equations** (Evertse, proof of Theorem 5.13). Let `u` be a family of
-units of maximal rank, `θ : Fin 3 → 𝓞 K` with `θ 1 ≠ θ 0`, and `x, y, m ∈ 𝓞 K` with `m ≠ 0`
-such that each `x - θ i * y` divides `m`. Then `x - θ i * y = ε i * μ i` with `μ i` in the
-finite set `boundedDivisors u m` and `ε i` units, and the units `ε 0 / ε 2` and `ε 1 / ε 2` solve
-the unit equation `a X + b Y = 1` with `a = (θ 1 - θ 2) / (θ 1 - θ 0) · μ 0 / μ 2` and
-`b = (θ 2 - θ 0) / (θ 1 - θ 0) · μ 1 / μ 2`. -/
+/-- *Reduction to unit equations* (Evertse, proof of Theorem 5.13). Let {lean}`u` be a family of
+units of maximal rank, {lean}`θ : Fin 3 → 𝓞 K` with {lean}`θ 1 ≠ θ 0`, and
+$`x, y, m \in \mathcal{O} K` with $`m \ne 0` such that each $`x - \theta(i) \cdot y` divides
+{lean}`m`. Then $`x - \theta(i) \cdot y = \varepsilon(i) \cdot \mu(i)` with $`\mu i` in the finite
+set {lean}`boundedDivisors u m` and $`\varepsilon i` units, and the units
+$`\varepsilon 0 / \varepsilon 2` and $`\varepsilon 1 / \varepsilon 2` solve the unit equation
+$`a X + b Y = 1` with $`a = (\theta 1 - \theta 2) / (\theta 1 - \theta 0) \cdot \mu 0 / \mu 2` and
+$`b = (\theta 2 - \theta 0) / (\theta 1 - \theta 0) \cdot \mu 1 / \mu 2`. -/
 theorem exists_mem_boundedDivisors_mul_add_mul_eq_one {u : Fin (rank K) → (𝓞 K)ˣ}
     (hu : IsMaxRank u) {θ : Fin 3 → 𝓞 K} (hθ : θ 1 ≠ θ 0) {x y m : 𝓞 K} (hm : m ≠ 0)
     (hdvd : ∀ i, x - θ i * y ∣ m) :
@@ -121,12 +133,15 @@ theorem exists_mem_boundedDivisors_mul_add_mul_eq_one {u : Fin (rank K) → (�
   rw [hdiv, hdiv, ← h]
   ring
 
-/-- **Thue equations reduce to unit equations** (Evertse, Theorem 5.13). Let `g ∈ ℤ[X]` have
-roots `θ 0, θ 1, θ 2 ∈ 𝓞 K` with `θ 1 ≠ θ 0`, let `n ≥ natDegree g`, and let `G` be the
-homogenization of `g` of degree `n`. If `x, y ∈ ℤ` solve the Thue equation `G(x, y) = m` with
-`m ≠ 0`, then `x - θ i * y = ε i * μ i` with `μ i` in the finite set `boundedDivisors u m` and
-`ε i` units, and `ε 0 / ε 2`, `ε 1 / ε 2` solve the unit equation `a X + b Y = 1` with
-`a = (θ 1 - θ 2) / (θ 1 - θ 0) · μ 0 / μ 2` and `b = (θ 2 - θ 0) / (θ 1 - θ 0) · μ 1 / μ 2`. -/
+/-- *Thue equations reduce to unit equations* (Evertse, Theorem 5.13). Let $`g \in \mathbb{Z}[X]`
+have roots $`\theta 0, \theta 1, \theta 2 \in \mathcal{O} K` with {lean}`θ 1 ≠ θ 0`, let
+$`n \ge \operatorname{natDegree}(g)`, and let $`G` be the homogenization of {lean}`g` of degree
+{lean}`n`. If $`x, y \in \mathbb{Z}` solve the Thue equation $`G(x, y) = m` with $`m \ne 0`, then
+$`x - \theta(i) \cdot y = \varepsilon(i) \cdot \mu(i)` with $`\mu i` in the finite set
+{lean}`boundedDivisors u m` and $`\varepsilon i` units, and $`\varepsilon 0 / \varepsilon 2`,
+$`\varepsilon 1 / \varepsilon 2` solve the unit equation $`a X + b Y = 1` with
+$`a = (\theta 1 - \theta 2) / (\theta 1 - \theta 0) \cdot \mu 0 / \mu 2` and
+$`b = (\theta 2 - \theta 0) / (\theta 1 - \theta 0) \cdot \mu 1 / \mu 2`. -/
 theorem exists_mem_boundedDivisors_mul_add_mul_eq_one_of_eval_homogenize_eq
     {u : Fin (rank K) → (𝓞 K)ˣ} (hu : IsMaxRank u) {g : ℤ[X]} {n : ℕ} (hn : g.natDegree ≤ n)
     {θ : Fin 3 → 𝓞 K} (hg : ∀ i, Polynomial.aeval (θ i) g = 0) (hθ : θ 1 ≠ θ 0) {m : ℤ}
@@ -156,21 +171,22 @@ open Height
 open scoped Real
 
 open scoped Classical in
-/-- **A height bound for the solutions of a Thue equation** (Evertse, Theorem 5.13). Let
-`g ∈ ℤ[X]` have roots `θ 0, θ 1, θ 2 ∈ 𝓞 K` with `θ 1 ≠ θ 0` and `θ 0 ≠ θ 2`, let
-`n ≥ natDegree g`, let `G` be the homogenization of `g` of degree `n`, and let `m ≠ 0`. Write
-`u = fundSystem K` and `c₁ = rank K * ∑ j, ‖log u j‖`. Suppose that every solution `(X, Y)` of
-each of the finitely many unit equations `a X + b Y = 1` given by
-`exists_mem_boundedDivisors_mul_add_mul_eq_one_of_eval_homogenize_eq`, with
-`μ ∈ (boundedDivisors u m)³`, has `X = ζ ∏ j, u j ^ e j` with all `|e j| ≤ B`. Then every
-integer solution of `G(x, y) = m` satisfies
+/-- *A height bound for the solutions of a Thue equation* (Evertse, Theorem 5.13). Let
+$`g \in \mathbb{Z}[X]` have roots $`\theta 0, \theta 1, \theta 2 \in \mathcal{O} K` with
+{lean}`θ 1 ≠ θ 0` and {lean}`θ 0 ≠ θ 2`, let $`n \ge \operatorname{natDegree}(g)`, let $`G` be the
+homogenization of {lean}`g` of degree {lean}`n`, and let $`m \ne 0`. Write
+$`u = \operatorname{fundSystem}(K)` and $`c_1 = \operatorname{rank}(K) \cdot \sum_j \|\log(u(j))\|`.
+Suppose that every solution $`(X, Y)` of each of the finitely many unit equations $`a X + b Y = 1`
+given by {name}`exists_mem_boundedDivisors_mul_add_mul_eq_one_of_eval_homogenize_eq`, with
+$`\mu \in (\operatorname{boundedDivisors}(u, m))^3`, has $`X = \zeta \prod_j u(j)^{e(j)}` with all
+$`|e j| \le B`. Then every integer solution of $`G(x, y) = m` satisfies
 
-`h(x / y) ≤ 4 (c₁ + log |m|) + 2 B ∑ j, log (house (u j)) + log⁺ (house (θ 0)) +
-  log⁺ (house (θ 2)) + 2 log 2`,
+$`h(x / y) \le 4 (c_1 + \log |m|) + 2 B \sum_j \log(\operatorname{house}(u(j))) + \log^+(\operatorname{house}(\theta(0))) + \log^+(\operatorname{house}(\theta(2))) + 2 \log 2`,
 
-where `h` is the logarithmic height over `ℚ`. An exponent bound for the unit equations, such as
-`TauCeti.NumberField.Units.max_abs_le_of_mul_add_mul_eq_one` with a constant from Baker's theory,
-supplies `B`. -/
+where $`h` is the logarithmic height over $`\mathbb{Q}`. An exponent bound for the unit equations,
+such as
+{name (scope := "TauCeti.NumberTheory.UnitEquation.ExponentBound")}`TauCeti.NumberField.Units.max_abs_le_of_mul_add_mul_eq_one`
+with a constant from Baker's theory, supplies {lean}`B`. -/
 theorem logHeight₁_div_le_of_eval_homogenize_eq {g : ℤ[X]} {n : ℕ} (hn : g.natDegree ≤ n)
     {θ : Fin 3 → 𝓞 K} (hg : ∀ i, Polynomial.aeval (θ i) g = 0) (hθ₁₀ : θ 1 ≠ θ 0)
     (hθ₀₂ : θ 0 ≠ θ 2) {m : ℤ} (hm : m ≠ 0) {B : ℝ}
@@ -243,10 +259,10 @@ theorem logHeight₁_div_le_of_eval_homogenize_eq {g : ℤ[X]} {n : ℕ} (hn : g
   linear_combination 2 * hth + hθh 0 + hθh 2
 
 open scoped Classical in
-/-- **A bound for the solutions of a Thue equation** (Evertse, Theorem 5.13). Under the
-hypotheses of `logHeight₁_div_le_of_eval_homogenize_eq`, every integer solution of
-`G(x, y) = m` satisfies `max(|x|, |y|) ≤ |m| ^ (1 / n) * exp h_T`, where `h_T` is the height
-bound for `x / y` given there. Hence the solutions lie in an explicit finite box. -/
+/-- *A bound for the solutions of a Thue equation* (Evertse, Theorem 5.13). Under the hypotheses of
+{name}`logHeight₁_div_le_of_eval_homogenize_eq`, every integer solution of $`G(x, y) = m` satisfies
+$`\max(|x|, |y|) \le |m|^{1 / n} \cdot \exp h_T`, where $`h_T` is the height bound for $`x / y`
+given there. Hence the solutions lie in an explicit finite box. -/
 theorem max_abs_le_of_eval_homogenize_eq {g : ℤ[X]} {n : ℕ} (hn : g.natDegree ≤ n)
     {θ : Fin 3 → 𝓞 K} (hg : ∀ i, Polynomial.aeval (θ i) g = 0) (hθ₁₀ : θ 1 ≠ θ 0)
     (hθ₀₂ : θ 0 ≠ θ 2) {m : ℤ} (hm : m ≠ 0) {B : ℝ}

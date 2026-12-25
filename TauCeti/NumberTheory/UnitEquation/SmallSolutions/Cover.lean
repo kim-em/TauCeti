@@ -10,20 +10,22 @@ public import TauCeti.NumberTheory.UnitEquation.SmallSolutions.Algebraic
 import TauCeti.NumberTheory.UnitEquation.Degenerate
 import TauCeti.NumberTheory.UnitEquation.PerturbedConstants
 
+set_option doc.verso true
+
 /-!
 # Subspace covers for the small-height regime of perturbed unit equations
 
-Let `q₀ = exp ((4 n) ^ (3 n))`. For `n ≥ 2` and a group of `n`-tuples of units of rank at most `r`
-over a number field, the small-height perturbed solutions lie in finitely many proper subspaces.
-The cover uses at most `2 ^ n` subsum hyperplanes for the degenerate solutions and at most
-`⌊(16 n³ q₀) ^ r⌋` times the largest nondegenerate solution count on a translated hyperplane
-for the other solutions. Each translated equation is restricted to scalar-sum height below
-`1 / q₀`, so all its counts are bounded by the same finite Northcott sublevel set.
+Let $`q_0 = \exp ((4 n)^{3 n})`. For $`n \ge 2` and a group of $`n`-tuples of units of rank at most
+$`r` over a number field, the small-height perturbed solutions lie in finitely many proper
+subspaces. The cover uses at most $`2^n` subsum hyperplanes for the degenerate solutions and at most
+$`\lfloor(16 n^3 q_0)^r\rfloor` times the largest nondegenerate solution count on a translated
+hyperplane for the other solutions. Each translated equation is restricted to scalar-sum height
+below $`1 / q_0`, so all its counts are bounded by the same finite Northcott sublevel set.
 
 The count comes from
-`TauCeti.encard_isNondegenerateSolution_le_of_absoluteLogHeightAff_le`.
+{name}`TauCeti.encard_isNondegenerateSolution_le_of_absoluteLogHeightAff_le`.
 The cover bound retains the actual counts over the number field. Proposition 11.1 of ESS02
-would replace the largest count by a bound depending only on `n`.
+would replace the largest count by a bound depending only on $`n`.
 
 ## References
 
@@ -40,10 +42,10 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- For `n ≥ 2`, the small-height perturbed solutions over a number field lie in a finite set
-of proper subspaces. For `q₀ = exp ((4 n) ^ (3 n))`, the size is bounded by `2 ^ n` plus
-`⌊(16 n³ q₀) ^ r⌋` times the supremum, over `b ∈ Γ`, of the nondegenerate solution counts for
-`∑ aᵢ bᵢ wᵢ = 1` with scalar-sum height below `1 / q₀`. -/
+/-- For $`n \ge 2`, the small-height perturbed solutions over a number field lie in a finite set of
+proper subspaces. For $`q_0 = \exp ((4 n)^{3 n})`, the size is bounded by $`2^n` plus
+$`\lfloor(16 n^3 q_0)^r\rfloor` times the supremum, over $`b \in \Gamma`, of the nondegenerate
+solution counts for $`\sum_i a_i b_i w_i = 1` with scalar-sum height below $`1 / q_0`. -/
 theorem exists_finset_submodule_of_absoluteLogHeightAff_le {n r : ℕ} (hn : 2 ≤ n)
     {Γ : Subgroup (Fin n → Kˣ)}
     (hr : Module.rank ℤ (Additive Γ) ≤ r) {a : Fin n → K} (ha : ∀ i, a i ≠ 0) :

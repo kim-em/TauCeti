@@ -17,52 +17,61 @@ import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Topology.Algebra.Order.Floor
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import TauCeti.RingTheory.IntegralClosure.Rat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galochkin's condition
 
-Let `R` be a commutative `ℚ`-algebra, `T ∈ R[X]` and `M` a square matrix over `R[X]`, and let
-`Pₘ` be the scaled divided iterates of the system `T F' = M F`
-(`TauCeti.scaledDividedSystemIterates`), so that `Tᵐ F⁽ᵐ⁾ = m! Pₘ F` for every solution `F`.
-**Galochkin's condition** (`TauCeti.GalochkinCondition T M`) asks that `T ≠ 0` and that the
-denominators of the `Pₘ` grow at most geometrically: there is `C > 0` such that for every `s ≥ 1`
-some positive integer `q ≤ Cˢ` makes every coefficient of `q Pₘ`, `m ≤ s`, integral over `ℤ`.
-It is the arithmetic hypothesis of the Galochkin–Chudnovsky theorem on the linear independence of
-values of G-functions, and by Chudnovsky's theorem it holds for every system satisfied by
-G-functions that are independent over `ℂ(z)`.
+Let $`R` be a commutative $`\mathbb{Q}`-algebra, $`T \in R[X]` and $`M` a square matrix over
+$`R[X]`, and let $`P_m` be the scaled divided iterates of the system $`T F' = M F`
+({name}`TauCeti.scaledDividedSystemIterates`), so that $`T^m F^{(m)} = m! P_m F` for every solution
+$`F`. *Galochkin's condition* ({forward}`TauCeti.GalochkinCondition` applied to $`T` and $`M`) asks
+that $`T \ne 0` and that the denominators of the $`P_m` grow at most geometrically: there is
+$`C > 0` such that for every $`s \ge 1` some positive integer $`q \le C^s` makes every coefficient
+of $`q P_m`, $`m \le s`, integral over $`\mathbb{Z}`. It is the arithmetic hypothesis of the
+Galochkin–Chudnovsky theorem on the linear independence of values of G-functions, and by
+Chudnovsky's theorem it holds for every system satisfied by G-functions that are independent over
+$`\mathbb{C}(z)`.
 
-For fixed `s`, the positive integers `q` with this property are the positive multiples of a least
-one, `TauCeti.galochkinDenominator T M s`, the least common multiple of the denominators
-(`Algebra.natDenominator`) of all these coefficients (`TauCeti.galochkinDenominator_dvd_iff`). It
-is `0` when no such `q` exists, for instance when some coefficient is transcendental. Galochkin's
-condition is therefore the geometric growth of these least denominators
-(`TauCeti.galochkinCondition_iff`).
+For fixed $`s`, the positive integers $`q` with this property are the positive multiples of a least
+one, {forward}`TauCeti.galochkinDenominator` applied to $`T`, $`M` and $`s`, the least common
+multiple of the denominators ({name}`Algebra.natDenominator`) of all these coefficients
+({forward}`TauCeti.galochkinDenominator_dvd_iff`). It is $`0` when no such $`q` exists, for instance
+when some coefficient is transcendental. Galochkin's condition is therefore the geometric growth of
+these least denominators ({forward}`TauCeti.galochkinCondition_iff`).
 
-The system `y' = y / (1 - z)` (`T = 1 - z`, `M = 1`) has `Pₘ = 1` and satisfies the condition,
-as does `y' = 0`. The system `y' = y` (`T = M = 1`) has `Pₘ = 1 / m!` and does not: its least
-denominators `s!` grow faster than every geometric sequence.
+The system $`y' = y / (1 - z)` ($`T = 1 - z`, $`M = 1`) has $`P_m = 1` and satisfies the condition,
+as does $`y' = 0`. The system $`y' = y` ($`T = M = 1`) has $`P_m = 1 / m!` and does not: its least
+denominators $`s!` grow faster than every geometric sequence.
 
 ## Main definitions
 
-* `TauCeti.galochkinDenominator T M s`: the least positive integer making the coefficients of
-  `P₀, …, Pₛ` integral over `ℤ`, or `0` if there is none.
-* `TauCeti.GalochkinCondition T M`: Galochkin's condition on the system `T F' = M F`.
+* {forward}`TauCeti.galochkinDenominator` applied to $`T`, $`M` and $`s`: the least positive integer
+  making the coefficients of $`P_0, \ldots, P_s` integral over $`\mathbb{Z}`, or $`0` if there is
+  none.
+* {forward}`TauCeti.GalochkinCondition` applied to $`T` and $`M`: Galochkin's condition on the
+  system $`T F' = M F`.
 
 ## Main results
 
-* `TauCeti.galochkinDenominator_dvd_iff`: the multipliers are exactly the multiples of
-  `galochkinDenominator T M s`.
-* `TauCeti.galochkinCondition_iff`: Galochkin's condition in terms of the least denominators.
-* `TauCeti.galochkinCondition_one_sub_X_one`, `TauCeti.galochkinCondition_one_zero` and
-  `TauCeti.not_galochkinCondition_one_one`: the systems `y' = y / (1 - z)` and `y' = 0` satisfy
-  the condition, and `y' = y` does not.
+* {forward}`TauCeti.galochkinDenominator_dvd_iff`: the multipliers are exactly the multiples of
+  {forward (full := TauCeti.galochkinDenominator)}`galochkinDenominator` applied to $`T`, $`M` and
+  $`s`.
+* {forward}`TauCeti.galochkinCondition_iff`: Galochkin's condition in terms of the least
+  denominators.
+* {forward}`TauCeti.galochkinCondition_one_sub_X_one`,
+  {forward}`TauCeti.galochkinCondition_one_zero` and
+  {forward}`TauCeti.not_galochkinCondition_one_one`: the systems $`y' = y / (1 - z)` and $`y' = 0`
+  satisfy the condition, and $`y' = y` does not.
 
 ## References
 
-* F. Beukers, *E-functions and G-functions*, lecture notes, Southwestern Center for Arithmetic
+* F. Beukers, _E-functions and G-functions_, lecture notes, Southwestern Center for Arithmetic
   Geometry, 2008, §4.4, Definition 4.4.1 and Theorem 4.4.2, and §5.2, Lemma 5.2.1.
 * A. I. Galochkin, *Estimates from below of polynomials in the values of analytic functions of a
-  certain class*, Math. USSR Sbornik **24** (1974), 385–407.
+  certain class*, Math. USSR Sbornik *24* (1974), 385–407.
 -/
 
 public section
@@ -75,16 +84,16 @@ namespace TauCeti
 variable {R : Type*} [CommRing R] [Algebra ℚ R] {ι : Type*} [Fintype ι] [DecidableEq ι]
   {T : R[X]} {M : Matrix ι ι R[X]}
 
-/-- The least positive integer `q` making every coefficient of `q Pₘ`, `m ≤ s`, integral over `ℤ`,
-where `Pₘ` are the scaled divided iterates of `T F' = M F`; it is `0` if there is no such `q`.
-It is the least common multiple of the denominators of these coefficients. -/
+/-- The least positive integer $`q` making every coefficient of $`q P_m`, $`m \le s`, integral over
+$`\mathbb{Z}`, where $`P_m` are the scaled divided iterates of $`T F' = M F`; it is $`0` if there is
+no such $`q`. It is the least common multiple of the denominators of these coefficients. -/
 noncomputable def galochkinDenominator (T : R[X]) (M : Matrix ι ι R[X]) (s : ℕ) : ℕ :=
   (Finset.range (s + 1)).lcm fun m ↦ Finset.univ.lcm fun ij : ι × ι ↦
     (scaledDividedSystemIterates T M m ij.1 ij.2).support.lcm fun k ↦
       Algebra.natDenominator ((scaledDividedSystemIterates T M m ij.1 ij.2).coeff k)
 
-/-- The integers `q` making every coefficient of `q Pₘ`, `m ≤ s`, integral over `ℤ` are exactly
-the multiples of `galochkinDenominator T M s`. -/
+/-- The integers {lean}`q` making every coefficient of $`q P_m`, $`m \le s`, integral over
+$`\mathbb{Z}` are exactly the multiples of {lean}`galochkinDenominator T M s`. -/
 theorem galochkinDenominator_dvd_iff {s q : ℕ} :
     galochkinDenominator T M s ∣ q ↔
       ∀ m ≤ s, ∀ i j k, IsIntegral ℤ (q • (scaledDividedSystemIterates T M m i j).coeff k) := by
@@ -97,33 +106,34 @@ theorem galochkinDenominator_dvd_iff {s q : ℕ} :
   · simpa [hk] using isIntegral_zero
   · exact h hk
 
-/-- The least denominator of `P₀, …, Pₛ` divides that of `P₀, …, Pₜ` for `s ≤ t`. -/
+/-- The least denominator of $`P_0, \ldots, P_s` divides that of $`P_0, \ldots, P_t` for $`s \le t`.
+-/
 theorem galochkinDenominator_dvd_galochkinDenominator {s t : ℕ} (hst : s ≤ t) :
     galochkinDenominator T M s ∣ galochkinDenominator T M t :=
   galochkinDenominator_dvd_iff.2 fun m hm ↦
     galochkinDenominator_dvd_iff.1 dvd_rfl m (hm.trans hst)
 
 variable (T M) in
-/-- **Galochkin's condition** on the system `T F' = M F`: `T ≠ 0`, and the denominators of its
-scaled divided iterates `Pₘ` grow at most geometrically, that is, there is `C > 0` such that for
-every `s ≥ 1` some positive integer `q ≤ Cˢ` makes every coefficient of `q Pₘ`, `m ≤ s`, integral
-over `ℤ`. -/
+/-- *Galochkin's condition* on the system $`T F' = M F`: $`T \ne 0`, and the denominators of its
+scaled divided iterates $`P_m` grow at most geometrically, that is, there is $`C > 0` such that for
+every $`s \ge 1` some positive integer $`q \le C^s` makes every coefficient of $`q P_m`, $`m \le s`,
+integral over $`\mathbb{Z}`. -/
 def GalochkinCondition : Prop :=
   T ≠ 0 ∧ ∃ C : ℝ, 0 < C ∧ ∀ s, 1 ≤ s → ∃ q : ℕ, 0 < q ∧ (q : ℝ) ≤ C ^ s ∧
     ∀ m ≤ s, ∀ i j k, IsIntegral ℤ (q • (scaledDividedSystemIterates T M m i j).coeff k)
 
-/-- Unfolding `GalochkinCondition`. -/
+/-- Unfolding {name}`GalochkinCondition`. -/
 theorem galochkinCondition_def :
     GalochkinCondition T M ↔ T ≠ 0 ∧ ∃ C : ℝ, 0 < C ∧ ∀ s, 1 ≤ s → ∃ q : ℕ, 0 < q ∧
       (q : ℝ) ≤ C ^ s ∧
         ∀ m ≤ s, ∀ i j k, IsIntegral ℤ (q • (scaledDividedSystemIterates T M m i j).coeff k) :=
   Iff.rfl
 
-/-- Galochkin's condition includes `T ≠ 0`. -/
+/-- Galochkin's condition includes $`T \ne 0`. -/
 theorem GalochkinCondition.ne_zero (h : GalochkinCondition T M) : T ≠ 0 :=
   h.1
 
-/-- Galochkin's condition says that `T ≠ 0` and that the least denominators of the scaled divided
+/-- Galochkin's condition says that $`T \ne 0` and that the least denominators of the scaled divided
 iterates are positive and grow at most geometrically. -/
 theorem galochkinCondition_iff :
     GalochkinCondition T M ↔ T ≠ 0 ∧ ∃ C : ℝ, 0 < C ∧ ∀ s, 1 ≤ s →
@@ -135,19 +145,19 @@ theorem galochkinCondition_iff :
   exact ⟨Nat.pos_of_dvd_of_pos hdvd hq,
     (Nat.cast_le.2 (Nat.le_of_dvd hq hdvd)).trans hqC⟩
 
-/-- With `T = 0` the system reads `0 = M F` and is not a differential system; Galochkin's
-condition fails for every `M`. -/
+/-- With $`T = 0` the system reads $`0 = M F` and is not a differential system; Galochkin's
+condition fails for every {lean}`M`. -/
 theorem not_galochkinCondition_zero : ¬GalochkinCondition (0 : R[X]) M :=
   fun h ↦ h.ne_zero rfl
 
-/-- A system whose scaled divided iterates all have coefficients integral over `ℤ` satisfies
-Galochkin's condition with `q = 1` as soon as `T ≠ 0`. -/
+/-- A system whose scaled divided iterates all have coefficients integral over $`\mathbb{Z}`
+satisfies Galochkin's condition with $`q = 1` as soon as $`T \ne 0`. -/
 private theorem galochkinCondition_of_isIntegral (hT : T ≠ 0)
     (h : ∀ m i j k, IsIntegral ℤ ((scaledDividedSystemIterates T M m i j).coeff k)) :
     GalochkinCondition T M :=
   ⟨hT, 1, one_pos, fun s _ ↦ ⟨1, one_pos, by simp, fun m _ i j k ↦ by simpa using h m i j k⟩⟩
 
-/-- The system `y' = y / (1 - z)` satisfies Galochkin's condition: all its scaled divided iterates
+/-- The system $`y' = y / (1 - z)` satisfies Galochkin's condition: all its scaled divided iterates
 are the identity. -/
 theorem galochkinCondition_one_sub_X_one [Nontrivial R] :
     GalochkinCondition (1 - Polynomial.X : R[X]) (1 : Matrix ι ι R[X]) := by
@@ -158,7 +168,7 @@ theorem galochkinCondition_one_sub_X_one [Nontrivial R] :
     split_ifs <;> simp [Polynomial.coeff_one, apply_ite (IsIntegral ℤ), isIntegral_one,
       isIntegral_zero]
 
-/-- The system `y' = 0` satisfies Galochkin's condition: its scaled divided iterates are the
+/-- The system $`y' = 0` satisfies Galochkin's condition: its scaled divided iterates are the
 identity and then zero. -/
 theorem galochkinCondition_one_zero [Nontrivial R] :
     GalochkinCondition (1 : R[X]) (0 : Matrix ι ι R[X]) := by
@@ -169,8 +179,8 @@ theorem galochkinCondition_one_zero [Nontrivial R] :
       isIntegral_zero]
   · simp [scaledDividedSystemIterates_one_zero_succ, isIntegral_zero]
 
-/-- The system `y' = y` fails Galochkin's condition: its scaled divided iterates are `1 / m!`, so
-the least denominators `s!` grow faster than every geometric sequence. -/
+/-- The system $`y' = y` fails Galochkin's condition: its scaled divided iterates are $`1 / m!`, so
+the least denominators $`s!` grow faster than every geometric sequence. -/
 theorem not_galochkinCondition_one_one [Nontrivial R] [Nonempty ι] :
     ¬GalochkinCondition (1 : R[X]) (1 : Matrix ι ι R[X]) := by
   rintro ⟨-, C, -, hC⟩

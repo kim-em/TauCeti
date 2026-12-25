@@ -8,41 +8,45 @@ module
 public import Mathlib.Order.KrullDimension
 
 import Mathlib.Data.Nat.Cast.Order.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Catenary orders
 
-A preorder is *catenary* when, between any two of its elements, strict chains have bounded length
+A preorder is _catenary_ when, between any two of its elements, strict chains have bounded length
 and all saturated chains (chains whose consecutive members are covering pairs) have the same
 length. Applied to the prime spectrum of a commutative ring this is the notion of a catenary ring
 (Stacks, Definition 10.105.1 (00NI)); applied to the specialization order of a sober topological
 space it is the notion of a catenary space (Stacks, Definition 5.11.4 (02I1)). Every property used
 to transport catenarity between rings is order-theoretic, so it is developed here for preorders.
 
-Saturated chains are Mathlib's `RelSeries {(a, b) : α × α | a ⋖ b}`, the target of
-`LTSeries.exists_relSeries_covBy`, and strict chains are `LTSeries α`.
+Saturated chains are Mathlib's {name}`RelSeries` α on
+$`\{(a, b) : \alpha \times \alpha \mid a \lessdot b\}`, with a, b, α as written, the target of
+{name}`LTSeries.exists_relSeries_covBy`, and strict chains are {name}`LTSeries` α.
 
 ## Main definitions and results
 
-* `TauCeti.Order.IsCatenary α`: strict chains between two fixed elements have bounded length, and
-  saturated chains with the same endpoints have the same length.
-* `OrderEmbedding.isCatenary`: catenarity passes along an order embedding whose
+* {forward}`TauCeti.Order.IsCatenary` α: strict chains between two fixed elements have bounded
+  length, and saturated chains with the same endpoints have the same length.
+* {forward}`OrderEmbedding.isCatenary`: catenarity passes along an order embedding whose
   range is order-connected; in particular to order-connected subsets and along order
   isomorphisms.
-* `TauCeti.Order.IsCatenary.of_forall_exists_ordConnected`: a preorder is catenary as soon as any
-  two comparable elements lie in a common catenary order-connected subset.
+* {forward}`TauCeti.Order.IsCatenary.of_forall_exists_ordConnected`: a preorder is catenary as soon
+  as any two comparable elements lie in a common catenary order-connected subset.
 * An order of Krull dimension at most one is catenary.
-* `TauCeti.Order.IsCatenary.exists_covBy_series_of_lt`: in a catenary preorder any `a < b` are
-  joined by a saturated chain; `TauCeti.Order.IsCatenary.exists_covBy_series` is the form for
-  `a ≤ b` in a catenary partial order.
-* `TauCeti.Order.IsCatenary.krullDim_Icc_eq_length`: in a catenary preorder every saturated chain
-  from `a` to `b` has length the Krull dimension of the interval `[a, b]`.
-* `TauCeti.Order.krullDim_Icc_eq_length_of_add`: the same conclusion in any preorder where Krull
-  dimension is additive on intervals.
-* `TauCeti.Order.isCatenary_iff_krullDim_Icc_add`: a preorder is catenary if and only if its
-  intervals have finite Krull dimension and Krull dimension is additive on intervals,
-  `dim [a, c] = dim [a, b] + dim [b, c]` for `a ≤ b ≤ c`. This is the form in which catenarity is
-  usually verified, for instance through a dimension formula.
+* {forward}`TauCeti.Order.IsCatenary.exists_covBy_series_of_lt`: in a catenary preorder any $`a < b`
+  are joined by a saturated chain; {forward}`TauCeti.Order.IsCatenary.exists_covBy_series` is the
+  form for $`a \le b` in a catenary partial order.
+* {forward}`TauCeti.Order.IsCatenary.krullDim_Icc_eq_length`: in a catenary preorder every saturated
+  chain from $`a` to $`b` has length the Krull dimension of the interval $`[a, b]`.
+* {forward}`TauCeti.Order.krullDim_Icc_eq_length_of_add`: the same conclusion in any preorder where
+  Krull dimension is additive on intervals.
+* {forward}`TauCeti.Order.isCatenary_iff_krullDim_Icc_add`: a preorder is catenary if and only if
+  its intervals have finite Krull dimension and Krull dimension is additive on intervals,
+  $`\dim [a, c] = \dim [a, b] + \dim [b, c]` for $`a \le b \le c`. This is the form in which
+  catenarity is usually verified, for instance through a dimension formula.
 -/
 
 public section
@@ -51,11 +55,11 @@ namespace TauCeti.Order
 
 variable {α β : Type*} [Preorder α] [Preorder β]
 
-/-- A preorder is *catenary* if, for any two elements `a` and `b`, the lengths of the strict chains
-`a = a₀ < a₁ < ⋯ < aₙ = b` are bounded, and any two saturated chains from `a` to `b`, that is
-chains `a = a₀ ⋖ a₁ ⋖ ⋯ ⋖ aₙ = b` of covering pairs, have the same length. Both conditions are
-vacuous unless `a ≤ b`. For the prime spectrum of a ring this is Stacks, Definition 10.105.1
-(00NI). -/
+/-- A preorder is _catenary_ if, for any two elements $`a` and $`b`, the lengths of the strict
+chains $`a = a_0 < a_1 < \cdots < a_n = b` are bounded, and any two saturated chains from $`a` to
+$`b`, that is chains $`a = a_0 \lessdot a_1 \lessdot \cdots \lessdot a_n = b` of covering pairs,
+have the same length. Both conditions are vacuous unless $`a \le b`. For the prime spectrum of a
+ring this is Stacks, Definition 10.105.1 (00NI). -/
 class IsCatenary (α : Type*) [Preorder α] : Prop where
   /-- The strict chains between two fixed elements have bounded length. -/
   exists_length_le (a b : α) :
@@ -71,7 +75,7 @@ namespace OrderEmbedding
 variable {α β : Type*} [Preorder α] [Preorder β]
 
 /-- Catenarity passes along an order embedding with order-connected range: strict and saturated
-chains of `α` map to strict and saturated chains of `β` with the same length. -/
+chains of {lean}`α` map to strict and saturated chains of {lean}`β` with the same length. -/
 theorem isCatenary [TauCeti.Order.IsCatenary β] (f : α ↪o β)
     (hf : (Set.range f).OrdConnected) : TauCeti.Order.IsCatenary α where
   exists_length_le a b := by
@@ -111,9 +115,9 @@ namespace TauCeti.Order.IsCatenary
 
 variable {α : Type*} [Preorder α]
 
-/-- Catenarity is local: a preorder is catenary as soon as any two elements `a ≤ b` lie in a common
-catenary order-connected subset. Every chain from `a` to `b` lies in such a subset, and covering
-pairs there are covering pairs of `α`. -/
+/-- Catenarity is local: a preorder is catenary as soon as any two elements $`a \le b` lie in a
+common catenary order-connected subset. Every chain from $`a` to $`b` lies in such a subset, and
+covering pairs there are covering pairs of {lean}`α`. -/
 theorem of_forall_exists_ordConnected
     (h : ∀ a b : α, a ≤ b → ∃ S : Set α, S.OrdConnected ∧ a ∈ S ∧ b ∈ S ∧ IsCatenary S) :
     IsCatenary α := by
@@ -168,8 +172,8 @@ namespace TauCeti.Order
 variable {α : Type*} [Preorder α] {a b : α}
 
 open _root_.Order in
-/-- An interval `[a, b]` between equivalent elements `a ≤ b ≤ a` has Krull dimension zero: it is
-nonempty and all its elements are equivalent. -/
+/-- An interval $`[a, b]` between equivalent elements $`a \le b \le a` has Krull dimension zero: it
+is nonempty and all its elements are equivalent. -/
 theorem krullDim_Icc_eq_zero_of_le_of_le (hab : a ≤ b) (hba : b ≤ a) :
     krullDim (Set.Icc a b) = 0 :=
   have : Nonempty (Set.Icc a b) := ⟨⟨a, le_rfl, hab⟩⟩
@@ -206,7 +210,7 @@ section Preorder
 variable {α : Type*} [Preorder α] [IsCatenary α]
 
 /-- In a catenary preorder, a strict chain of greatest length between the endpoints of a given
-strict chain `t₀` is saturated. -/
+strict chain {lean}`t₀` is saturated. -/
 private theorem exists_covBy_series_forall_length_le {a b : α} (t₀ : LTSeries α)
     (ht₀a : t₀.head = a) (ht₀b : t₀.last = b) :
     ∃ s : RelSeries {(x, y) : α × α | x ⋖ y}, s.head = a ∧ s.last = b ∧
@@ -228,9 +232,9 @@ private theorem exists_covBy_series_forall_length_le {a b : α} (t₀ : LTSeries
   have := hmax u (by simp [u, hta]) (by simp [u, htb])
   simp [u] at this
 
-/-- In a catenary preorder, any `a < b` are joined by a saturated chain. This is the preorder
-form of `exists_covBy_series`: if `a ≤ b`, `b ≤ a` and `a ≠ b`, then no saturated chain joins
-`a` to `b`. -/
+/-- In a catenary preorder, any $`a < b` are joined by a saturated chain. This is the preorder form
+of {forward}`exists_covBy_series`: if $`a \le b`, $`b \le a` and $`a \ne b`, then no saturated chain
+joins {lean}`a` to {lean}`b`. -/
 theorem exists_covBy_series_of_lt {a b : α} (hab : a < b) :
     ∃ s : RelSeries {(x, y) : α × α | x ⋖ y}, s.head = a ∧ s.last = b :=
   let ⟨s, hsa, hsb, _⟩ := exists_covBy_series_forall_length_le
@@ -316,10 +320,10 @@ theorem krullDim_Icc_eq_length_of_add
     push_cast
     exact add_comm _ _
 
-/-- A preorder is catenary if and only if every interval `[a, b]` has finite Krull dimension and
-Krull dimension is additive on intervals: `dim [a, c] = dim [a, b] + dim [b, c]` whenever
-`a ≤ b ≤ c`. For the specialization order of a topological space this is the characterisation of
-catenary spaces by additivity of codimension (Stacks, Lemma 5.11.6 (02I6)). -/
+/-- A preorder is catenary if and only if every interval $`[a, b]` has finite Krull dimension and
+Krull dimension is additive on intervals: $`\dim [a, c] = \dim [a, b] + \dim [b, c]` whenever
+$`a \le b \le c`. For the specialization order of a topological space this is the characterisation
+of catenary spaces by additivity of codimension (Stacks, Lemma 5.11.6 (02I6)). -/
 theorem isCatenary_iff_krullDim_Icc_add :
     IsCatenary α ↔ (∀ a b : α, a ≤ b → krullDim (Set.Icc a b) ≠ ⊤) ∧
       ∀ a b c : α, a ≤ b → b ≤ c →

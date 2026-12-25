@@ -13,6 +13,8 @@ import TauCeti.Algebra.LinearRecurrence.ClosedForm
 import TauCeti.GroupTheory.OrderOfElement.PowInjective
 import TauCeti.NumberTheory.UnitEquation.SkolemMahlerLech
 
+set_option doc.verso true
+
 /-!
 # Periodic zero sets of simple exponential sums
 
@@ -24,7 +26,7 @@ This also describes the natural-number zero sets of solutions of simple linear r
 
 ## References
 
-* C. Lech, *A note on recurring series*, Arkiv för Matematik 2 (1953), 417–421.
+* C. Lech, _A note on recurring series_, Arkiv för Matematik 2 (1953), 417–421.
 * J.-H. Evertse, H. P. Schlickewei, and W. M. Schmidt, *Linear equations in variables which lie
   in a multiplicative group*, Ann. of Math. 155 (2002), 807–836, §1, discussion preceding
   Theorem 1.2.

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.CompactlyGenerated.Basic
 import Mathlib.Order.Bounds.OrderIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact elements and independent families
@@ -17,24 +20,24 @@ families realizing a compact element.
 
 ## Main declarations
 
-* `Set.exists_maximal_sSupIndep`: every set in a compactly generated lattice contains a
+* {forward}`Set.exists_maximal_sSupIndep`: every set in a compactly generated lattice contains a
   maximal independent subset.
-* `iSupIndep.finite_ne_bot_of_isCompactElement`: an independent family whose supremum
+* {forward}`iSupIndep.finite_ne_bot_of_isCompactElement`: an independent family whose supremum
   is a compact element has only finitely many nonzero members. Compactness confines the whole
-  family to a finite subfamily, and independence then forces every index outside it to be `⊥`.
+  family to a finite subfamily, and independence then forces every index outside it to be $`\bot`.
   This is the compactness variant of Mathlib's
-  `WellFoundedGT.finite_ne_bot_of_iSupIndep`, which instead assumes the ascending
+  {name}`WellFoundedGT.finite_ne_bot_of_iSupIndep`, which instead assumes the ascending
   chain condition.
-* `iSupIndep.iSup₂_inf_iSup_eq_iSup₂`: a partial supremum of an independent family
+* {forward}`iSupIndep.iSup₂_inf_iSup_eq_iSup₂`: a partial supremum of an independent family
   meets the total supremum of a pointwise dominated family in its corresponding partial supremum.
-* `iSupIndep.iSup₂_inf_iSup₂_eq_iSup₂_and`: two partial suprema of an independent
+* {forward}`iSupIndep.iSup₂_inf_iSup₂_eq_iSup₂_and`: two partial suprema of an independent
   family meet in the supremum over the intersection of their index predicates.
-* `OrderIso.isCompactElement` and `OrderIso.isCompactElement_iff`: an order isomorphism of
-  preorders preserves and reflects compactness of elements.
-* `OrderIso.isCompactlyGenerated` and `OrderIso.isCompactlyGenerated_iff`: an order isomorphism
-  of preorders transfers compact generation in both directions.
-* `IsCompactElement.exists_fin_iSup_eq_of_sSup_eq`: a compact element that is the supremum of a set
-  is the supremum of an irredundant finite family of its members.
+* {forward}`OrderIso.isCompactElement` and {forward}`OrderIso.isCompactElement_iff`: an order
+  isomorphism of preorders preserves and reflects compactness of elements.
+* {forward}`OrderIso.isCompactlyGenerated` and {forward}`OrderIso.isCompactlyGenerated_iff`: an
+  order isomorphism of preorders transfers compact generation in both directions.
+* {forward}`IsCompactElement.exists_fin_iSup_eq_of_sSup_eq`: a compact element that is the supremum
+  of a set is the supremum of an irredundant finite family of its members.
 -/
 
 public section
@@ -88,10 +91,10 @@ theorem iSupIndep.finite_ne_bot_of_isCompactElement {α ι : Type*} [CompleteLat
   by_contra his
   exact hi ((ha.disjoint_biSup his).eq_bot_of_le ((le_iSup a i).trans hs))
 
-/-- **A subfamily of an independent family truncates a dominated supremum.** If `B i ≤ A i` for
-every `i` and the `A i` are independent, then the total supremum of the `B` meets the partial
-supremum of the `A` over the indices satisfying `P` in exactly the partial supremum of the `B` over
-those indices. -/
+/-- *A subfamily of an independent family truncates a dominated supremum.* If $`B i \le A i` for
+every $`i` and the $`A i` are independent, then the total supremum of the {lean}`B` meets the
+partial supremum of the {lean}`A` over the indices satisfying {lean}`P` in exactly the partial
+supremum of the {lean}`B` over those indices. -/
 theorem iSupIndep.iSup₂_inf_iSup_eq_iSup₂ {α ι : Type*} [CompleteLattice α]
     [IsModularLattice α] [IsCompactlyGenerated α] {A B : ι → α}
     (hA : iSupIndep A) (hB : ∀ i, B i ≤ A i) (P : ι → Prop) :
@@ -115,9 +118,9 @@ theorem iSupIndep.iSup₂_inf_iSup₂_eq_iSup₂_and {α ι : Type*} [CompleteLa
   simpa only [iSup_and] using
     hA.iSup₂_inf_iSup_eq_iSup₂ (B := fun i ↦ ⨆ _ : Q i, A i) (fun _ ↦ iSup_le fun _ ↦ le_rfl) P
 
-/-- **An irredundant finite family realizing a compact element.** If a compact element `a` is the
-supremum of a set `s`, then `a` is the supremum of finitely many members of `s` none of which can
-be omitted. -/
+/-- *An irredundant finite family realizing a compact element.* If a compact element {lean}`a` is
+the supremum of a set {lean}`s`, then {lean}`a` is the supremum of finitely many members of
+{lean}`s` none of which can be omitted. -/
 theorem IsCompactElement.exists_fin_iSup_eq_of_sSup_eq {α : Type*} [CompleteLattice α] {a : α}
     (ha : IsCompactElement a) {s : Set α} (hs : sSup s = a) :
     ∃ (n : ℕ) (u : Fin n → α), (∀ i, u i ∈ s) ∧ ⨆ i, u i = a ∧

@@ -13,6 +13,8 @@ import TauCeti.Analysis.Convex.Measure
 import TauCeti.Analysis.Convex.Combination
 import Mathlib.Topology.MetricSpace.Thickening
 
+set_option doc.verso true
+
 /-!
 # Approximation of compactly supported smooth functions by Lagrange elements
 
@@ -22,7 +24,7 @@ test functions, as needed for convergence of the Dirichlet Galerkin method.
 
 ## References
 
-* A. Ern and J.-L. Guermond, *Finite Elements I: Approximation and Interpolation*, Springer,
+* A. Ern and J.-L. Guermond, _Finite Elements I: Approximation and Interpolation_, Springer,
   2021, Corollary 19.8.
 -/
 

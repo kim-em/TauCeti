@@ -8,6 +8,9 @@ module
 public import TauCeti.NumericalAnalysis.FloatingPoint.Rounding.Basic
 import TauCeti.Order.Interval.Set.UnorderedInterval
 import TauCeti.NumericalAnalysis.FloatingPoint.Spacing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rounding to nearest, ties to even
@@ -17,27 +20,30 @@ close to the input as the rounded value, the rounded value has an even canonical
 significand. There is exactly one such function.
 
 The key fact is that two adjacent numbers of the format have integral significands of opposite
-parity. For `0 < x < maxFinite`, the successor of `x` is `x + quantum x`. Either the significand
-grows by one inside the binade, or `x` has significand `β ^ p - 1` and its successor is
-the power `β ^ (e + 1)`, with significand `β ^ (p - 1)` in the next binade. Since `p ≥ 2`,
-exactly one of `β ^ p - 1` and `β ^ (p - 1)` is even, for either parity of `β`. A tie is a midpoint
-of two adjacent numbers, so exactly one of the two nearest numbers is admissible.
+parity. For $`0 < x < \operatorname{maxFinite}`, the successor of $`x` is
+$`x + \operatorname{quantum}(x)`. Either the significand grows by one inside the binade, or $`x` has
+significand $`\beta^p - 1` and its successor is the power $`\beta^{e + 1}`, with significand
+$`\beta^{p - 1}` in the next binade. Since $`p \ge 2`, exactly one of $`\beta^p - 1` and
+$`\beta^{p - 1}` is even, for either parity of $`\beta`. A tie is a midpoint of two adjacent
+numbers, so exactly one of the two nearest numbers is admissible.
 
 ## Main definitions
 
-* `TauCeti.FloatingPointFormat.IsTiesToEven`: rounding to nearest with ties broken to an even
-  integral significand.
+* {forward}`TauCeti.FloatingPointFormat.IsTiesToEven`: rounding to nearest with ties broken to an
+  even integral significand.
 
 ## Main results
 
-* `TauCeti.FloatingPointFormat.IsTiesToEven.unique`: two round-to-nearest-even functions agree.
-* `TauCeti.FloatingPointFormat.existsUnique_isTiesToEven`: there is exactly one
+* {forward}`TauCeti.FloatingPointFormat.IsTiesToEven.unique`: two round-to-nearest-even functions
+  agree.
+* {forward}`TauCeti.FloatingPointFormat.existsUnique_isTiesToEven`: there is exactly one
   round-to-nearest-even function.
-* `TauCeti.FloatingPointFormat.IsTiesToEven.apply_neg`: it is odd, `RN (-x) = -RN x`.
+* {forward}`TauCeti.FloatingPointFormat.IsTiesToEven.apply_neg`: it is odd,
+  $`\operatorname{RN}(-x) = -\operatorname{RN}(x)`.
 
 ## References
 
-* J.-M. Muller et al., *Handbook of Floating-Point Arithmetic*, 2nd ed., §2.2.1, p. 23.
+* J.-M. Muller et al., _Handbook of Floating-Point Arithmetic_, 2nd ed., §2.2.1, p. 23.
 * IEEE Std 754-2019, §4.3.1 (roundTiesToEven).
 -/
 
@@ -93,7 +99,7 @@ theorem IsTiesToEven.unique {r₁ r₂ : ℝ → ℝ} (h₁ : F.IsTiesToEven r�
       (fun t ht ↦ h₁.isRoundToNearest.abs_sub_le x ht) heq)).1 he₁ he₂
 
 variable (F) in
-/-- **Ties to even.** There is exactly one round-to-nearest function that breaks ties to an even
+/-- *Ties to even.* There is exactly one round-to-nearest function that breaks ties to an even
 integral significand. -/
 theorem existsUnique_isTiesToEven : ∃! rnd : ℝ → ℝ, F.IsTiesToEven rnd := by
   -- The nearest numbers to `x`.
@@ -116,7 +122,8 @@ theorem existsUnique_isTiesToEven : ∃! rnd : ℝ → ℝ, F.IsTiesToEven rnd :
     exact he (hev x ⟨t, ⟨ht, fun s hs ↦ heq ▸ (hrnd x).2 s hs⟩, not_not.1 (mt hpar.2 he)⟩)
   exact ⟨rnd, hte, fun r hr ↦ hr.unique hte⟩
 
-/-- **Oddness.** The round-to-nearest-even function is odd: `RN (-x) = -RN x`. -/
+/-- *Oddness.* The round-to-nearest-even function is odd:
+$`\operatorname{RN}(-x) = -\operatorname{RN}(x)`. -/
 theorem IsTiesToEven.apply_neg {rnd : ℝ → ℝ} (h : F.IsTiesToEven rnd) (x : ℝ) :
     rnd (-x) = -rnd x := by
   -- `x ↦ -rnd (-x)` is also a round-to-nearest-even function.

@@ -7,40 +7,45 @@ module
 
 public import TauCeti.NumberTheory.Transcendental.Waldschmidt.Interpolation.Matrix
 import TauCeti.Algebra.MvPolynomial.PDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank of Waldschmidt's interpolation matrix
 
-Waldschmidt's interpolation matrix `TauCeti.waldschmidtInterpolationMatrix` has a row for each
-monomial `z^τ` of total degree at most `T₀` and each exponent `t` in a finite set `T` (in the
-application `T = [-T₁, T₁]`), and a column for each differential operator `P(∂/∂z₀)` and grid point
-`s · y`. If the grid points and the direction `e₀` of the derivatives lie in a subspace `W ⊆ Kᵐ`,
-its rank is at most `L = (T₀ + dim W choose dim W) · #T`
-(`TauCeti.rank_waldschmidtInterpolationMatrix_le_of_mem`): a row only depends on `t` and on the
-restriction of `z^τ` to `W`.
+Waldschmidt's interpolation matrix {name}`TauCeti.waldschmidtInterpolationMatrix` has a row for each
+monomial $`z^{\tau}` of total degree at most $`T_0` and each exponent $`t` in a finite set $`T` (in
+the application $`T = [-T_1, T_1]`), and a column for each differential operator
+$`P(\partial/\partial z_0)` and grid point $`s \cdot y`. If the grid points and the direction $`e_0`
+of the derivatives lie in a subspace $`W \subseteq K^m`, its rank is at most
+$`L = \binom{T_0 + \dim W}{\dim W} \cdot \#T`
+({name}`TauCeti.rank_waldschmidtInterpolationMatrix_le_of_mem`): a row only depends on $`t` and on
+the restriction of $`z^{\tau}` to $`W`.
 
 In the rank argument of Waldschmidt's proof (W00 §9.2.3), this bound is attained because of a zero
-estimate. This file proves the linear algebra connecting the two, when the field `K` is infinite:
-the rank is exactly `L` if and only if the conclusion of the zero estimate holds, namely that
-every family `(G_t)_{t ∈ T}` of polynomials of total degree at most `T₀` whose combined entries
-`∑_{t ∈ T} waldschmidtOperatorEntry α b t (s c) (G t) (P c)` vanish on all columns `c` consists of
-polynomials vanishing on `W`. In the language of the proof: no auxiliary polynomial
-`∑_t G_t(z) Y^t` on `W × 𝔾ₘ` that is nonzero there vanishes to the prescribed order at the
-points of the grid. The zero estimate itself, the torus and additive-group multiplicity
-argument of W00 §9.2.3, is not proved here.
+estimate. This file proves the linear algebra connecting the two, when the field $`K` is infinite:
+the rank is exactly $`L` if and only if the conclusion of the zero estimate holds, namely that every
+family $`(G_t)_{t \in T}` of polynomials of total degree at most $`T_0` whose combined entries
+$`\sum_{t \in T} \operatorname{waldschmidtOperatorEntry}(\alpha, b, t, s(c), G_t, P(c))` vanish on
+all columns $`c` consists of polynomials vanishing on $`W`. In the language of the proof: no
+auxiliary polynomial $`\sum_t G_t(z) Y^t` on $`W \times \mathbb{G}_m` that is nonzero there vanishes
+to the prescribed order at the points of the grid. The zero estimate itself, the torus and
+additive-group multiplicity argument of W00 §9.2.3, is not proved here.
 
 ## Main results
 
-* `TauCeti.rank_waldschmidtInterpolationMatrix_eq_iff_of_mem`: if the grid points and `e₀` lie
-  in `W`, the rank is `(T₀ + dim W choose dim W) · #T` if and only if the conclusion of the zero
-  estimate holds on `W`.
-* `TauCeti.rank_waldschmidtInterpolationMatrix_eq_iff`: for column indices in a subspace `V`
-  containing the coefficient vector, the rank is `L_d = (T₀ + d choose d) · #T` with
-  `d = dim V` if and only if the conclusion of the zero estimate holds on `W = V · y + K e₀`.
+* {forward}`TauCeti.rank_waldschmidtInterpolationMatrix_eq_iff_of_mem`: if the grid points and
+  $`e_0` lie in $`W`, the rank is $`\binom{T_0 + \dim W}{\dim W} \cdot \#T` if and only if the
+  conclusion of the zero estimate holds on $`W`.
+* {forward}`TauCeti.rank_waldschmidtInterpolationMatrix_eq_iff`: for column indices in a subspace
+  $`V` containing the coefficient vector, the rank is $`L_d = \binom{T_0 + d}{d} \cdot \#T` with
+  $`d = \dim V` if and only if the conclusion of the zero estimate holds on
+  $`W = V \cdot y + K e_0`.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Springer (2000),
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Springer (2000),
   §9.2.3, Proposition 9.16.
 -/
 
@@ -53,8 +58,10 @@ namespace TauCeti
 variable {n : ℕ} {K : Type*} [Field K]
 
 /-- The rows of the interpolation matrix with the monomial rows span the image of the linear map
-sending a family `(G_t)_{t ∈ T}` of polynomials of total degree at most `T₀` to its combined
-entries `c ↦ ∑_{t ∈ T} waldschmidtOperatorEntry α b t (s c) (G t) (P c)`. -/
+sending a family $`(G_t)_{t \in T}` of polynomials of total degree at most {lean}`T₀` to its
+combined entries
+$`c \mapsto \sum_{t \in T} \operatorname{waldschmidtOperatorEntry}(\alpha, b, t, s(c), G_t, P(c))`.
+-/
 private theorem span_row_waldschmidtInterpolationMatrix_monomial {κ : Type*}
     (α b : Fin (n + 1) → K) (P : κ → Polynomial K) (s : κ → Fin (n + 1) → ℤ) (T₀ : ℕ)
     (T : Finset ℤ) :
@@ -86,14 +93,15 @@ private theorem span_row_waldschmidtInterpolationMatrix_monomial {κ : Type*}
   exact ⟨fun ⟨⟨τ, t⟩, h⟩ ↦ ⟨⟨t, τ⟩, (hrow τ t).symm.trans h⟩,
     fun ⟨⟨t, τ⟩, h⟩ ↦ ⟨(τ, t), (hrow τ t).trans h⟩⟩
 
-/-- **The rank of the interpolation matrix and the zero estimate.** Take the monomial rows
-`z^τ exp(t (z₀ + λ₁ z₁ + ⋯))`, `τ` of total degree at most `T₀` and `t ∈ T`, and columns
-`(P c, s c)` whose grid points `s c · y` lie in a subspace `W ⊆ Kᵐ` containing the direction `e₀`
-of the derivatives. Then the interpolation matrix has the largest possible rank
-`(T₀ + dim W choose dim W) · #T` if and only if the conclusion of a zero estimate on `W` holds:
-whenever polynomials `G_t` of total degree at most `T₀` have vanishing combined entries
-`∑_{t ∈ T} waldschmidtOperatorEntry α b t (s c) (G t) (P c)` on every column `c`, each `G_t`
-vanishes on `W`. -/
+/-- *The rank of the interpolation matrix and the zero estimate.* Take the monomial rows
+$`z^{\tau} \exp(t (z_0 + \lambda_1 z_1 + \cdots))`, $`\tau` of total degree at most {lean}`T₀` and
+$`t \in T`, and columns $`(P(c), s(c))` whose grid points $`s c \cdot y` lie in a subspace
+$`W \subseteq K^m` containing the direction $`e_0` of the derivatives. Then the interpolation matrix
+has the largest possible rank $`\binom{T_0 + \dim W}{\dim W} \cdot \#T` if and only if the
+conclusion of a zero estimate on {lean}`W` holds: whenever polynomials $`G_t` of total degree at
+most {lean}`T₀` have vanishing combined entries
+$`\sum_{t \in T} \operatorname{waldschmidtOperatorEntry}(\alpha, b, t, s(c), G_t, P(c))` on every
+column $`c`, each $`G_t` vanishes on {lean}`W`. -/
 theorem rank_waldschmidtInterpolationMatrix_eq_iff_of_mem [Infinite K] {κ : Type*} [Finite κ]
     (α b : Fin (n + 1) → K) (P : κ → Polynomial K) {s : κ → Fin (n + 1) → ℤ} (T₀ : ℕ)
     (T : Finset ℤ) {W : Submodule K (Fin (n + 1) → K)} (hW : Pi.single 0 1 ∈ W)
@@ -157,13 +165,13 @@ theorem rank_waldschmidtInterpolationMatrix_eq_iff_of_mem [Infinite K] {κ : Typ
     have := Submodule.finrank_mono hle
     lia
 
-/-- **Rank of the interpolation matrix on a residual subspace.** Take the monomial rows, `τ` of
-total degree at most `T₀` and `t ∈ T`, and let the column indices `s c` lie in a subspace
-`V ⊆ Kᵐ` containing the coefficient vector `(β₁, …, β_{m-1}, -1)` of the normalized linear form.
-Then the interpolation matrix has rank `(T₀ + d choose d) · #T` with `d = dim V` (for
-`T = [-T₁, T₁]` this is `L_d = (T₀ + d choose d) (2 T₁ + 1)`) if and only if the conclusion of a
-zero estimate holds on `W = V · y + K e₀`, the subspace spanned by the grid points and the
-direction of the derivatives. -/
+/-- *Rank of the interpolation matrix on a residual subspace.* Take the monomial rows, $`\tau` of
+total degree at most {lean}`T₀` and $`t \in T`, and let the column indices $`s(c)` lie in a subspace
+$`V \subseteq K^m` containing the coefficient vector $`(\beta_1, \ldots, \beta_{m-1}, -1)` of the
+normalized linear form. Then the interpolation matrix has rank $`\binom{T_0 + d}{d} \cdot \#T` with
+$`d = \dim V` (for $`T = [-T_1, T_1]` this is $`L_d = \binom{T_0 + d}{d} (2 T_1 + 1)`) if and only
+if the conclusion of a zero estimate holds on $`W = V \cdot y + K e_0`, the subspace spanned by the
+grid points and the direction of the derivatives. -/
 theorem rank_waldschmidtInterpolationMatrix_eq_iff [Infinite K] {κ : Type*} [Finite κ]
     (α b : Fin (n + 1) → K) (P : κ → Polynomial K) {s : κ → Fin (n + 1) → ℤ} (T₀ : ℕ)
     (T : Finset ℤ) {V : Submodule K (Fin (n + 1) → K)}

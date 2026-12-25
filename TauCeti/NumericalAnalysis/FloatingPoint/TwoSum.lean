@@ -7,31 +7,34 @@ module
 
 public import TauCeti.NumericalAnalysis.FloatingPoint.Rounding.SumError
 import TauCeti.NumericalAnalysis.FloatingPoint.Rounding.StandardModel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Knuth's error-free 2Sum transformation
 
-Given two floating-point numbers `a` and `b`, 2Sum returns their rounded sum `s` and the
-exact residual `a + b - s`. This permits a second accumulator to collect the errors of a
+Given two floating-point numbers $`a` and $`b`, 2Sum returns their rounded sum $`s` and the
+exact residual $`a + b - s`. This permits a second accumulator to collect the errors of a
 sequence of additions. The order of the inputs is arbitrary.
 
-Write `x = rnd (s - b)`. The two differences `s - x` and `a - x` are representable. For
-an inexact `s - b`, both `s` and `x` have higher exponents than `b`, yet their difference has
-magnitude at most `2 |b|`. A similar argument handles `a - x`, using the relative error
-bound when the inputs have the same exponent. The other two operations recover the
-negated rounding error of `s - b` and the rounding error of `a + b`, both representable.
+Write $`x = \operatorname{rnd}(s - b)`. The two differences $`s - x` and $`a - x` are representable.
+For an inexact $`s - b`, both $`s` and $`x` have higher exponents than $`b`, yet their difference
+has magnitude at most $`2 |b|`. A similar argument handles $`a - x`, using the relative error bound
+when the inputs have the same exponent. The other two operations recover the negated rounding error
+of $`s - b` and the rounding error of $`a + b`, both representable.
 
-* `TauCeti.FloatingPointFormat.twoSum_add` proves the identity in every radix, with gradual
+* {forward}`TauCeti.FloatingPointFormat.twoSum_add` proves the identity in every radix, with gradual
   underflow and any nearest-point tie rule. It also covers saturation at the endpoints of
   the finite format. This extension does not model overflow to infinity.
-* `TauCeti.FloatingPointFormat.IsRoundToNearest.twoSumArgs_bounded_iff` reduces the six
+* {forward}`TauCeti.FloatingPointFormat.IsRoundToNearest.twoSumArgs_bounded_iff` reduces the six
   no-overflow checks to the first two.
 
 ## References
 
-* J.-M. Muller et al., *Handbook of Floating-Point Arithmetic*, 2nd ed., 2018,
+* J.-M. Muller et al., _Handbook of Floating-Point Arithmetic_, 2nd ed., 2018,
   Algorithm 4.4, p. 108, after D. E. Knuth.
-* S. M. Rump, *Verification methods: rigorous results using floating-point arithmetic*,
+* S. M. Rump, _Verification methods: rigorous results using floating-point arithmetic_,
   Acta Numerica 19 (2010), Algorithm 3.1 and Theorem 3.2, p. 305.
 -/
 
@@ -161,7 +164,7 @@ theorem twoSumArgs_bounded_iff (h : F.IsRoundToNearest rnd) (ha : a ∈ F.number
 
 end IsRoundToNearest
 
-/-- **2Sum is an error-free transformation.** For any radix, operand order and tie rule,
+/-- *2Sum is an error-free transformation.* For any radix, operand order and tie rule,
 the two outputs sum to the exact input sum. Even if an intermediate result leaves the
 finite range this holds for nearest rounding with saturation. -/
 theorem twoSum_add (h : F.IsRoundToNearest rnd) (ha : a ∈ F.numbers) (hb : b ∈ F.numbers) :

@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.Height.ProjectiveTuple
 import Mathlib.LinearAlgebra.Matrix.Determinant.TotallyUnimodular
 import TauCeti.NumberTheory.Height.Kronecker
 
+set_option doc.verso true
+
 /-!
 # Coefficient height of the forms for large unit-equation solutions
 
@@ -22,7 +24,7 @@ subspace cover, uniformly over the number field of the solutions.
 
 * J.-H. Evertse, H. P. Schlickewei and W. M. Schmidt, *Linear equations in variables which lie in
   a multiplicative group*, Annals of Mathematics 155 (2002), §§9–10.
-* J.-H. Evertse and R. G. Ferretti, *A further improvement of the quantitative Subspace Theorem*,
+* J.-H. Evertse and R. G. Ferretti, _A further improvement of the quantitative Subspace Theorem_,
   Annals of Mathematics 177 (2013), (2.12) and Theorem 2.1.
 -/
 
@@ -32,8 +34,8 @@ namespace TauCeti
 
 open Matrix
 
-/-- If each form in `A` is a coordinate form or the sum of the coordinates, the tuple
-of determinants indexed by the selections of `n` distinct forms from `A` has absolute
+/-- If each form in {lean}`A` is a coordinate form or the sum of the coordinates, the tuple
+of determinants indexed by the selections of {lean}`n` distinct forms from {lean}`A` has absolute
 projective height one. This includes the empty determinant tuple. -/
 theorem absoluteProjectiveTupleHeight_det_eq_one_of_coordinate_or_sum
     {F : Type*} [Field F] [CharZero F] {n : ℕ} (A : Finset (Fin n → F))

@@ -14,53 +14,64 @@ import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.RingTheory.Algebraic.Basic
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `ι`-weights of elements of a coefficient field
+# $`\iota`-weights of elements of a coefficient field
 
-Let `E` be a field, `ι : E →+* ℂ` a field embedding and `q` a real number. The *`ι`-weight* of
-`α ∈ E` relative to `q` is the real number `w_{ι,q}(α) = 2 log_q ‖ι α‖`, so that
-`‖ι α‖ = q ^ (w_{ι,q}(α) / 2)` when `α ≠ 0` and `q > 0`, `q ≠ 1`. An element `α` is *`ι`-pure of
-weight `β`* if it is nonzero and its `ι`-weight is `β`. In Deligne's proof of the Weil
-conjectures, `E` is an algebraic closure of `ℚ_ℓ` (or a finite extension of `ℚ_ℓ`), `ι` an
-abstract field embedding into `ℂ`, which is neither canonical nor continuous, and `q` the size of
-the finite base field; the real weights of a Frobenius module are the `ι`-weights of the
-eigenvalues of geometric Frobenius.
+Let $`E` be a field, {lean}`fun (E : Type) [Field E] (ι : E →+* ℂ) => ι` a field embedding and $`q`
+a real number. The _$`\iota`-weight_ of $`\alpha \in E` relative to $`q` is the real number
+$`w_{\iota,q}(\alpha) = 2 \log_q \|\iota \alpha\|`, so that
+$`\|\iota \alpha\| = q^{w_{\iota,q}(\alpha) / 2}` when $`\alpha \ne 0` and $`q > 0`, $`q \ne 1`. An
+element $`\alpha` is *$`\iota`-pure of weight $`\beta`* if it is nonzero and its $`\iota`-weight is
+$`\beta`. In Deligne's proof of the Weil conjectures, $`E` is an algebraic closure of
+$`\mathbb{Q}_{\mathcal{l}}` (or a finite extension of $`\mathbb{Q}_{\mathcal{l}}`), $`\iota` an
+abstract field embedding into $`\mathbb{C}`, which is neither canonical nor continuous, and $`q` the
+size of the finite base field; the real weights of a Frobenius module are the $`\iota`-weights of
+the eigenvalues of geometric Frobenius.
 
-On nonzero elements the `ι`-weight is a group homomorphism from `Eˣ` to `ℝ`: it adds under
-products and changes sign under inverses. Raising both `α` and `q` to the same nonzero power, as
-in a finite extension of the base field, does not change it, and it transports along
-compositions of field embeddings. A positive rational `q ≠ 1` has weight `2` relative to itself,
-so the Tate line, on which geometric Frobenius acts by `q⁻¹`, has weight `-2`; roots of unity
-have weight `0`.
+On nonzero elements the $`\iota`-weight is a group homomorphism from $`E^x` to $`\mathbb{R}`: it
+adds under products and changes sign under inverses. Raising both $`\alpha` and $`q` to the same
+nonzero power, as in a finite extension of the base field, does not change it, and it transports
+along compositions of field embeddings. A positive rational $`q \ne 1` has weight $`2` relative to
+itself, so the Tate line, on which geometric Frobenius acts by $`q^{-1}`, has weight $`-2`; roots of
+unity have weight $`0`.
 
-The `ι`-weight depends on `ι`: in `ℚ(√2)` the element `1 + √2` has weights `2 log₂ (1 + √2)` and
-`-2 log₂ (1 + √2)` relative to `2` at the two real embeddings. An element of integer `ι`-weight
-need not be algebraic: an embedding of `ℚ(t)` sending `t` to a transcendental complex number of
-absolute value `√2` gives `t` the weight `1` relative to `2`. Both examples close the file.
+The $`\iota`-weight depends on $`\iota`: in $`\mathbb{Q}(\sqrt{2})` the element $`1 + \sqrt{2}` has
+weights $`2 \log_2 (1 + \sqrt{2})` and $`-2 \log_2 (1 + \sqrt{2})` relative to $`2` at the two real
+embeddings. An element of integer $`\iota`-weight need not be algebraic: an embedding of
+$`\mathbb{Q}(t)` sending $`t` to a transcendental complex number of absolute value $`\sqrt{2}` gives
+$`t` the weight $`1` relative to $`2`. Both examples close the file.
 
 ## Main definitions
 
-* `TauCeti.iotaWeight ι q α`: the `ι`-weight `2 log_q ‖ι α‖` of `α` relative to `q`.
-* `TauCeti.IsIotaPure ι q β α`: `α` is nonzero and has `ι`-weight `β` relative to `q`.
+* {forward}`TauCeti.iotaWeight` ι q α: the $`\iota`-weight $`2 \log_q \|\iota \alpha\|` of $`\alpha`
+  relative to $`q`.
+* {forward}`TauCeti.IsIotaPure` ι q β α: $`\alpha` is nonzero and has $`\iota`-weight $`\beta`
+  relative to $`q`.
 
 ## Main results
 
-* `TauCeti.norm_apply_eq_rpow_iotaWeight`: for `α ≠ 0`, `‖ι α‖ = q ^ (w_{ι,q}(α) / 2)`.
-* `TauCeti.isIotaPure_iff_norm_apply_eq`: `α` is `ι`-pure of weight `β` exactly when
-  `‖ι α‖ = q ^ (β / 2)`.
-* `TauCeti.iotaWeight_mul`, `TauCeti.iotaWeight_inv`, `TauCeti.iotaWeight_zpow`: weights add under
-  products of nonzero elements, and are negated by inverses.
-* `TauCeti.iotaWeight_pow_pow`: replacing `α` and `q` by `α ^ r` and `q ^ r` for `r ≠ 0` does not
-  change the weight.
-* `TauCeti.iotaWeight_comp`: the weight at `ι ∘ τ` of `α` is the weight at `ι` of `τ α`.
-* `TauCeti.isIotaPure_ratCast_self_zpow`: for a positive rational `q ≠ 1`, `q ^ k` is `ι`-pure of
-  weight `2 * k` relative to `q`.
-* `TauCeti.isIotaPure_zero_of_pow_eq_one`: roots of unity are `ι`-pure of weight `0`.
+* {forward}`TauCeti.norm_apply_eq_rpow_iotaWeight`: for $`\alpha \ne 0`,
+  $`\|\iota \alpha\| = q^{w_{\iota,q}(\alpha) / 2}`.
+* {forward}`TauCeti.isIotaPure_iff_norm_apply_eq`: $`\alpha` is $`\iota`-pure of weight $`\beta`
+  exactly when $`\|\iota \alpha\| = q^{\beta / 2}`.
+* {forward}`TauCeti.iotaWeight_mul`, {forward}`TauCeti.iotaWeight_inv`,
+  {forward}`TauCeti.iotaWeight_zpow`: weights add under products of nonzero elements, and are
+  negated by inverses.
+* {forward}`TauCeti.iotaWeight_pow_pow`: replacing $`\alpha` and $`q` by $`\alpha^r` and $`q^r` for
+  $`r \ne 0` does not change the weight.
+* {forward}`TauCeti.iotaWeight_comp`: the weight at $`\iota \circ \tau` of $`\alpha` is the weight
+  at $`\iota` of $`\tau \alpha`.
+* {forward}`TauCeti.isIotaPure_ratCast_self_zpow`: for a positive rational $`q \ne 1`, $`q^k` is
+  $`\iota`-pure of weight $`2 \cdot k` relative to $`q`.
+* {forward}`TauCeti.isIotaPure_zero_of_pow_eq_one`: roots of unity are $`\iota`-pure of weight $`0`.
 
 ## References
 
-* P. Deligne, *La conjecture de Weil. II*, Publ. Math. IHÉS 52 (1980), §1.2, (1.2.6) and
+* P. Deligne, _La conjecture de Weil. II_, Publ. Math. IHÉS 52 (1980), §1.2, (1.2.6) and
   Remarque (1.2.8).
 -/
 
@@ -72,21 +83,21 @@ namespace TauCeti
 
 variable {E F : Type*} [Field E] [Field F] (ι : E →+* ℂ) {q β γ : ℝ} {α α' : E}
 
-/-- The *`ι`-weight* of `α` relative to `q`: the real number `2 log_q ‖ι α‖`. When `q > 0`,
-`q ≠ 1` and `α ≠ 0`, it is the unique real `w` with `‖ι α‖ = q ^ (w / 2)`. Its value at `α = 0`
-is the junk value `0`. -/
+/-- The _{lean}`ι`-weight_ of {lean}`α` relative to {lean}`q`: the real number
+$`2 \log_q \|\iota \alpha\|`. When $`q > 0`, $`q \ne 1` and $`\alpha \ne 0`, it is the unique real
+$`w` with $`\|\iota \alpha\| = q^{w / 2}`. Its value at $`\alpha = 0` is the junk value $`0`. -/
 noncomputable def iotaWeight (q : ℝ) (α : E) : ℝ :=
   2 * logb q ‖ι α‖
 
 theorem iotaWeight_def (q : ℝ) (α : E) : iotaWeight ι q α = 2 * logb q ‖ι α‖ :=
   (rfl)
 
-/-- An element `α` is *`ι`-pure of weight `β`* relative to `q` if it is nonzero and its
-`ι`-weight relative to `q` is `β`. -/
+/-- An element {lean}`α` is _{lean}`ι`-pure of weight {lean}`β`_ relative to {lean}`q` if it is
+nonzero and its {lean}`ι`-weight relative to {lean}`q` is {lean}`β`. -/
 structure IsIotaPure (q β : ℝ) (α : E) : Prop where
-  /-- An `ι`-pure element is nonzero. -/
+  /-- An {lean}`ι`-pure element is nonzero. -/
   ne_zero : α ≠ 0
-  /-- The `ι`-weight of an `ι`-pure element of weight `β` is `β`. -/
+  /-- The {lean}`ι`-weight of an {lean}`ι`-pure element of weight {lean}`β` is {lean}`β`. -/
   iotaWeight_eq : iotaWeight ι q α = β
 
 variable {ι}
@@ -94,33 +105,33 @@ variable {ι}
 theorem isIotaPure_iff : IsIotaPure ι q β α ↔ α ≠ 0 ∧ iotaWeight ι q α = β :=
   ⟨fun h ↦ ⟨h.ne_zero, h.iotaWeight_eq⟩, fun h ↦ ⟨h.1, h.2⟩⟩
 
-/-- A nonzero element is `ι`-pure of its own `ι`-weight. -/
+/-- A nonzero element is {lean}`ι`-pure of its own {lean}`ι`-weight. -/
 theorem isIotaPure_iotaWeight (hα : α ≠ 0) : IsIotaPure ι q (iotaWeight ι q α) α :=
   ⟨hα, rfl⟩
 
-/-- An element has at most one `ι`-weight. -/
+/-- An element has at most one {lean}`ι`-weight. -/
 theorem IsIotaPure.unique (h : IsIotaPure ι q β α) (h' : IsIotaPure ι q γ α) : β = γ :=
   h.iotaWeight_eq.symm.trans h'.iotaWeight_eq
 
 /-! ### Weights and absolute values -/
 
-/-- For `q > 0`, `q ≠ 1` and `α ≠ 0`, the absolute value of `ι α` is `q` raised to half the
-`ι`-weight of `α`. -/
+/-- For $`q > 0`, $`q \ne 1` and $`\alpha \ne 0`, the absolute value of {lean}`ι α` is {lean}`q`
+raised to half the {lean}`ι`-weight of {lean}`α`. -/
 theorem norm_apply_eq_rpow_iotaWeight (hq₀ : 0 < q) (hq₁ : q ≠ 1) (hα : α ≠ 0) :
     ‖ι α‖ = q ^ (iotaWeight ι q α / 2) := by
   rw [iotaWeight_def, mul_div_cancel_left₀ _ two_ne_zero,
     rpow_logb hq₀ hq₁ (norm_pos_iff.mpr ((map_ne_zero ι).mpr hα))]
 
-/-- For `q > 0`, `q ≠ 1` and `α ≠ 0`, the `ι`-weight of `α` is `β` exactly when
-`‖ι α‖ = q ^ (β / 2)`. -/
+/-- For $`q > 0`, $`q \ne 1` and $`\alpha \ne 0`, the {lean}`ι`-weight of {lean}`α` is {lean}`β`
+exactly when {lean}`‖ι α‖ = q ^ (β / 2)`. -/
 theorem iotaWeight_eq_iff (hq₀ : 0 < q) (hq₁ : q ≠ 1) (hα : α ≠ 0) :
     iotaWeight ι q α = β ↔ ‖ι α‖ = q ^ (β / 2) := by
   rw [iotaWeight_def, eq_comm (a := ‖ι α‖),
     ← logb_eq_iff_rpow_eq hq₀ hq₁ (norm_pos_iff.mpr ((map_ne_zero ι).mpr hα))]
   constructor <;> intro h <;> linarith
 
-/-- For `q > 0` and `q ≠ 1`, `α` is `ι`-pure of weight `β` relative to `q` exactly when
-`‖ι α‖ = q ^ (β / 2)`. The modulus condition forces `α ≠ 0`. -/
+/-- For $`q > 0` and $`q \ne 1`, {lean}`α` is {lean}`ι`-pure of weight {lean}`β` relative to
+{lean}`q` exactly when {lean}`‖ι α‖ = q ^ (β / 2)`. The modulus condition forces $`\alpha \ne 0`. -/
 theorem isIotaPure_iff_norm_apply_eq (hq₀ : 0 < q) (hq₁ : q ≠ 1) :
     IsIotaPure ι q β α ↔ ‖ι α‖ = q ^ (β / 2) := by
   refine ⟨fun h ↦ (iotaWeight_eq_iff hq₀ hq₁ h.ne_zero).mp h.iotaWeight_eq, fun h ↦ ?_⟩
@@ -140,46 +151,48 @@ theorem iotaWeight_zero : iotaWeight ι q 0 = 0 := by
 theorem iotaWeight_one : iotaWeight ι q 1 = 0 := by
   simp [iotaWeight_def]
 
-/-- The `ι`-weight of a product of nonzero elements is the sum of their weights. -/
+/-- The {lean}`ι`-weight of a product of nonzero elements is the sum of their weights. -/
 theorem iotaWeight_mul (hα : α ≠ 0) (hα' : α' ≠ 0) :
     iotaWeight ι q (α * α') = iotaWeight ι q α + iotaWeight ι q α' := by
   simp only [iotaWeight_def, map_mul, norm_mul]
   rw [logb_mul (norm_ne_zero_iff.mpr ((map_ne_zero ι).mpr hα))
     (norm_ne_zero_iff.mpr ((map_ne_zero ι).mpr hα')), mul_add]
 
-/-- The `ι`-weight of an inverse is the negative of the weight. -/
+/-- The {lean}`ι`-weight of an inverse is the negative of the weight. -/
 @[simp]
 theorem iotaWeight_inv (α : E) : iotaWeight ι q α⁻¹ = -iotaWeight ι q α := by
   simp [iotaWeight_def, logb_inv]
 
-/-- The `ι`-weight of a quotient of nonzero elements is the difference of their weights. -/
+/-- The {lean}`ι`-weight of a quotient of nonzero elements is the difference of their weights. -/
 theorem iotaWeight_div (hα : α ≠ 0) (hα' : α' ≠ 0) :
     iotaWeight ι q (α / α') = iotaWeight ι q α - iotaWeight ι q α' := by
   rw [div_eq_mul_inv, iotaWeight_mul hα (inv_ne_zero hα'), iotaWeight_inv, sub_eq_add_neg]
 
-/-- The `ι`-weight of `α ^ n` is `n` times the weight of `α`. -/
+/-- The {lean}`ι`-weight of $`\alpha^n` is {lean}`n` times the weight of {lean}`α`. -/
 @[simp]
 theorem iotaWeight_pow (α : E) (n : ℕ) : iotaWeight ι q (α ^ n) = n * iotaWeight ι q α := by
   simp only [iotaWeight_def, map_pow, norm_pow, logb_pow]
   ring
 
-/-- The `ι`-weight of `α ^ n` is `n` times the weight of `α`, for every integer `n`. -/
+/-- The {lean}`ι`-weight of $`\alpha^n` is {lean}`n` times the weight of {lean}`α`, for every
+integer {lean}`n`. -/
 @[simp]
 theorem iotaWeight_zpow (α : E) (n : ℤ) : iotaWeight ι q (α ^ n) = n * iotaWeight ι q α := by
   simp only [iotaWeight_def, map_zpow₀, norm_zpow, logb, log_zpow]
   ring
 
-/-- Raising both `α` and `q` to the same nonzero power `r` does not change the `ι`-weight. This is
-the effect on weights of replacing a finite base field with `q` elements by its extension of
-degree `r`, which replaces geometric Frobenius by its `r`-th power. -/
+/-- Raising both {lean}`α` and {lean}`q` to the same nonzero power {lean}`r` does not change the
+{lean}`ι`-weight. This is the effect on weights of replacing a finite base field with {lean}`q`
+elements by its extension of degree {lean}`r`, which replaces geometric Frobenius by its
+{lean}`r`-th power. -/
 theorem iotaWeight_pow_pow (α : E) {r : ℕ} (hr : r ≠ 0) :
     iotaWeight ι (q ^ r) (α ^ r) = iotaWeight ι q α := by
   have hr' : (r : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hr
   simp only [iotaWeight_def, map_pow, norm_pow, logb, log_pow]
   rw [mul_div_mul_left _ _ hr']
 
-/-- The `ι`-weight transports along compositions of field embeddings: the weight of `α` at
-`ι ∘ τ` is the weight of `τ α` at `ι`. -/
+/-- The {lean}`ι`-weight transports along compositions of field embeddings: the weight of {lean}`α`
+at $`\iota \circ \tau` is the weight of {lean}`τ α` at {lean}`ι`. -/
 @[simp]
 theorem iotaWeight_comp (τ : F →+* E) (q : ℝ) (α : F) :
     iotaWeight (ι.comp τ) q α = iotaWeight ι q (τ α) :=
@@ -187,45 +200,51 @@ theorem iotaWeight_comp (τ : F →+* E) (q : ℝ) (α : F) :
 
 /-! ### Purity under the weight calculus -/
 
-/-- The product of elements `ι`-pure of weights `β` and `γ` is `ι`-pure of weight `β + γ`. -/
+/-- The product of elements {lean}`ι`-pure of weights {lean}`β` and {lean}`γ` is {lean}`ι`-pure of
+weight $`\beta + \gamma`. -/
 theorem IsIotaPure.mul (h : IsIotaPure ι q β α) (h' : IsIotaPure ι q γ α') :
     IsIotaPure ι q (β + γ) (α * α') :=
   ⟨mul_ne_zero h.ne_zero h'.ne_zero, by
     rw [iotaWeight_mul h.ne_zero h'.ne_zero, h.iotaWeight_eq, h'.iotaWeight_eq]⟩
 
-/-- The inverse of an element `ι`-pure of weight `β` is `ι`-pure of weight `-β`. -/
+/-- The inverse of an element {lean}`ι`-pure of weight {lean}`β` is {lean}`ι`-pure of weight
+$`-\beta`. -/
 theorem IsIotaPure.inv (h : IsIotaPure ι q β α) : IsIotaPure ι q (-β) α⁻¹ :=
   ⟨inv_ne_zero h.ne_zero, by rw [iotaWeight_inv, h.iotaWeight_eq]⟩
 
-/-- The `n`-th power of an element `ι`-pure of weight `β` is `ι`-pure of weight `n * β`. -/
+/-- The {lean}`n`-th power of an element {lean}`ι`-pure of weight {lean}`β` is {lean}`ι`-pure of
+weight $`n \cdot \beta`. -/
 theorem IsIotaPure.zpow (h : IsIotaPure ι q β α) (n : ℤ) : IsIotaPure ι q (n * β) (α ^ n) :=
   ⟨zpow_ne_zero n h.ne_zero, by rw [iotaWeight_zpow, h.iotaWeight_eq]⟩
 
-/-- The `n`-th power of an element `ι`-pure of weight `β` is `ι`-pure of weight `n * β`. -/
+/-- The {lean}`n`-th power of an element {lean}`ι`-pure of weight {lean}`β` is {lean}`ι`-pure of
+weight $`n \cdot \beta`. -/
 theorem IsIotaPure.pow (h : IsIotaPure ι q β α) (n : ℕ) : IsIotaPure ι q (n * β) (α ^ n) :=
   ⟨pow_ne_zero n h.ne_zero, by rw [iotaWeight_pow, h.iotaWeight_eq]⟩
 
-/-- The quotient of elements `ι`-pure of weights `β` and `γ` is `ι`-pure of weight `β - γ`. -/
+/-- The quotient of elements {lean}`ι`-pure of weights {lean}`β` and {lean}`γ` is {lean}`ι`-pure of
+weight $`\beta - \gamma`. -/
 theorem IsIotaPure.div (h : IsIotaPure ι q β α) (h' : IsIotaPure ι q γ α') :
     IsIotaPure ι q (β - γ) (α / α') := by
   rw [div_eq_mul_inv, sub_eq_add_neg]
   exact h.mul h'.inv
 
-/-- For `r ≠ 0`, `α ^ r` is `ι`-pure of weight `β` relative to `q ^ r` exactly when `α` is
-`ι`-pure of weight `β` relative to `q`. -/
+/-- For $`r \ne 0`, $`\alpha^r` is {lean}`ι`-pure of weight {lean}`β` relative to $`q^r` exactly
+when {lean}`α` is {lean}`ι`-pure of weight {lean}`β` relative to {lean}`q`. -/
 theorem isIotaPure_pow_pow_iff {r : ℕ} (hr : r ≠ 0) :
     IsIotaPure ι (q ^ r) β (α ^ r) ↔ IsIotaPure ι q β α := by
   rw [isIotaPure_iff, isIotaPure_iff, iotaWeight_pow_pow α hr, pow_ne_zero_iff hr]
 
-/-- `α` is `ι ∘ τ`-pure of weight `β` exactly when `τ α` is `ι`-pure of weight `β`. -/
+/-- {lean}`α` is $`\iota \circ \tau`-pure of weight {lean}`β` exactly when {lean}`τ α` is
+{lean}`ι`-pure of weight {lean}`β`. -/
 @[simp]
 theorem isIotaPure_comp_iff (τ : F →+* E) {α : F} :
     IsIotaPure (ι.comp τ) q β α ↔ IsIotaPure ι q β (τ α) := by
   rw [isIotaPure_iff, isIotaPure_iff, iotaWeight_comp, _root_.map_ne_zero]
 
-/-! ### Rational powers of `q` and roots of unity -/
+/-! ### Rational powers of $`q` and roots of unity -/
 
-/-- A positive rational number `q ≠ 1` has `ι`-weight `2` relative to itself. -/
+/-- A positive rational number $`q \ne 1` has {lean}`ι`-weight $`2` relative to itself. -/
 theorem iotaWeight_ratCast_self {q : ℚ} (hq₀ : 0 < q) (hq₁ : q ≠ 1) :
     iotaWeight ι q (q : E) = 2 := by
   have hnorm : ‖ι q‖ = q := by simp [hq₀.le]
@@ -233,9 +252,9 @@ theorem iotaWeight_ratCast_self {q : ℚ} (hq₀ : 0 < q) (hq₁ : q ≠ 1) :
   have hq₁' : (q : ℝ) ≠ 1 := by exact_mod_cast hq₁
   rw [iotaWeight_def, hnorm, logb_self_eq_one_iff.mpr ⟨hq₀'.ne', hq₁', by linarith⟩, mul_one]
 
-/-- For a positive rational number `q ≠ 1`, `q ^ k` is `ι`-pure of weight `2 * k` relative to `q`.
-With `k = -1` this is the weight `-2` of the Tate line, on which geometric Frobenius acts by
-`q⁻¹`. -/
+/-- For a positive rational number $`q \ne 1`, $`q^k` is {lean}`ι`-pure of weight $`2 \cdot k`
+relative to {lean}`q`. With $`k = -1` this is the weight $`-2` of the Tate line, on which geometric
+Frobenius acts by $`q^{-1}`. -/
 theorem isIotaPure_ratCast_self_zpow {q : ℚ} (hq₀ : 0 < q) (hq₁ : q ≠ 1) (k : ℤ) :
     IsIotaPure ι q (2 * k) ((q : E) ^ k) := by
   have := ι.charZero
@@ -243,7 +262,7 @@ theorem isIotaPure_ratCast_self_zpow {q : ℚ} (hq₀ : 0 < q) (hq₁ : q ≠ 1)
   have h := (isIotaPure_iotaWeight (ι := ι) (q := (q : ℝ)) hq0).zpow k
   rwa [iotaWeight_ratCast_self hq₀ hq₁, mul_comm (k : ℝ)] at h
 
-/-- A root of unity has `ι`-weight `0` for every `ι` and every `q`. -/
+/-- A root of unity has {lean}`ι`-weight $`0` for every {lean}`ι` and every {lean}`q`. -/
 theorem isIotaPure_zero_of_pow_eq_one {n : ℕ} (hn : n ≠ 0) (hα : α ^ n = 1) :
     IsIotaPure ι q 0 α := by
   refine ⟨fun h ↦ by simp [h, zero_pow hn] at hα, ?_⟩

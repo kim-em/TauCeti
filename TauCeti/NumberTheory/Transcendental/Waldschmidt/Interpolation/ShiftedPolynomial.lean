@@ -9,24 +9,28 @@ public import TauCeti.NumberTheory.Transcendental.Waldschmidt.Interpolation.Mult
 public import TauCeti.NumberTheory.Transcendental.Waldschmidt.Interpolation.Rank
 import TauCeti.RingTheory.Polynomial.DegreeLT
 import Mathlib.Algebra.CharZero.Infinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shifted polynomial representatives of Waldschmidt Laurent families
 
 The interpolation entries describe differential conditions on Laurent polynomials
-`∑ Gₜ(z) Yᵗ`. Multiplication by a power of `Y` clears negative exponents.
-The invariant direction `D = ∂/∂z₀ + Y ∂/∂Y` then acts on the coefficient
-of `Yᵏ` as `∂/∂z₀ + k`. This identifies the interpolation conditions with
-ordinary directional jet ideals in the ambient polynomial ring.
+$`\sum G_t(z) Y^t`. Multiplication by a power of $`Y` clears negative exponents. The invariant
+direction $`D = \partial/\partial z_0 + Y \partial/\partial Y` then acts on the coefficient of
+$`Y^k` as $`\partial/\partial z_0 + k`. This identifies the interpolation conditions with ordinary
+directional jet ideals in the ambient polynomial ring.
 
-For `T = [-T₁, T₁]` take `q = T₁`: the torus degree is then at most `2T₁`,
-and each coefficient retains its additive total-degree bound.
-`rank_waldschmidtInterpolationMatrix_eq_iff_curveJet` connects the resulting
-jet conditions and vanishing on `W × 𝔾ₘ` to maximal matrix rank.
+For $`T = [-T_1, T_1]` take $`q = T_1`: the torus degree is then at most $`2T_1`, and each
+coefficient retains its additive total-degree bound.
+{forward (full := TauCeti.rank_waldschmidtInterpolationMatrix_eq_iff_curveJet)}`rank_waldschmidtInterpolationMatrix_eq_iff_curveJet`
+connects the resulting jet conditions and vanishing on $`W \times \mathbb{G}_m` to maximal matrix
+rank.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*,
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_,
   Springer (2000), §9.2.3, Proposition 9.16.
 -/
 
@@ -42,9 +46,9 @@ section Semiring
 
 variable {R : Type*} [CommSemiring R]
 
-/-- A finite Laurent family with every exponent shifted by `q`, represented in the
+/-- A finite Laurent family with every exponent shifted by {lean}`q`, represented in the
 ambient polynomial ring, as a linear map on coefficient families. The exponents are
-`(t + q).toNat`; the shift is faithful when `0 ≤ t + q` for every `t ∈ T`. -/
+{name}`Int.toNat` of $`t + q`; the shift is faithful when $`0 \le t + q` for every $`t \in T`. -/
 noncomputable def waldschmidtShiftedPolynomial (T : Finset ℤ) (q : ℤ) :
     (T → MvPolynomial (Fin (n + 1)) R) →ₗ[R] MvPolynomial (Option (Fin (n + 1))) R where
   toFun G := ∑ t : T, rename some (G t) * X none ^ (t.val + q).toNat
@@ -153,8 +157,8 @@ section Field
 
 variable {K : Type*} [Field K]
 
-/-- Applying an operator to the shifted family multiplies its entries by `α^(qs)`
-and translates the operator by `q`. Thus clearing negative torus exponents preserves
+/-- Applying an operator to the shifted family multiplies its entries by $`\alpha^{qs}`
+and translates the operator by {lean}`q`. Thus clearing negative torus exponents preserves
 all directional vanishing conditions of a fixed order. -/
 theorem eval_aeval_waldschmidtDerivation_waldschmidtShiftedPolynomial
     (α b : Fin (n + 1) → K) (hα : ∀ j, α j ≠ 0) (T : Finset ℤ) (q : ℤ)
@@ -181,7 +185,7 @@ theorem eval_aeval_waldschmidtDerivation_waldschmidtShiftedPolynomial
     mul_assoc, Function.comp_def]
 
 /-- Clearing negative exponents preserves the complete system of interpolation
-conditions of order below `N`, expressed as membership in the directional jet ideal. -/
+conditions of order below {lean}`N`, expressed as membership in the directional jet ideal. -/
 theorem waldschmidtDerivation_curveJet_waldschmidtShiftedPolynomial_eq_zero_iff [CharZero K]
     (α b : Fin (n + 1) → K) (hα : ∀ j, α j ≠ 0) (T : Finset ℤ) (q : ℤ)
     (hq : ∀ t ∈ T, 0 ≤ t + q) (G : T → MvPolynomial (Fin (n + 1)) K)
@@ -220,8 +224,8 @@ theorem waldschmidtDerivation_curveJet_waldschmidtShiftedPolynomial_eq_zero_iff 
     rw [hrel, h _ (Polynomial.taylor_mem_degreeLT.2 hP), zero_mul]
 
 /-- Maximal rank is equivalent to a zero estimate for genuine polynomials of
-additive degree at most `T₀`, with directional jets at the grid points. The exponent
-shift `q` clears the Laurent powers; the conclusion is vanishing on `W × 𝔾ₘ`.
+additive degree at most {lean}`T₀`, with directional jets at the grid points. The exponent
+shift {lean}`q` clears the Laurent powers; the conclusion is vanishing on $`W \times \mathbb{G}_m`.
 This is an equivalence with the zero estimate, not a proof of that estimate. -/
 theorem rank_waldschmidtInterpolationMatrix_eq_iff_curveJet [CharZero K]
     (α b : Fin (n + 1) → K) (hα : ∀ j, α j ≠ 0) (T : Finset ℤ) (q : ℤ)

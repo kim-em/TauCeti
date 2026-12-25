@@ -15,6 +15,8 @@ import TauCeti.NumberTheory.LocalField.FiniteExtension.Basic
 import TauCeti.NumberTheory.Padics.AlgebraicClosure.IntermediateField
 import TauCeti.NumberTheory.Padics.FinitelyGeneratedField
 
+set_option doc.verso true
+
 /-!
 # Zero sets of nondegenerate linear recurrences
 
@@ -23,7 +25,7 @@ integer zeros if distinct bases remain distinct under every positive power. The 
 generated field of the polynomial coefficients and bases embeds into a finite extension
 of a p-adic field with all bases mapping to units, where p-adic interpolation gives finiteness.
 
-The closed form `LinearRecurrence.exists_eq_sum_eval_mul_pow` over the algebraic closure
+The closed form {name}`LinearRecurrence.exists_eq_sum_eval_mul_pow` over the algebraic closure
 then gives finiteness of the zero set of any nonzero solution of a nondegenerate linear
 recurrence, including recurrences with repeated characteristic roots. In particular, such
 a sequence can serve as a denominator in a coefficientwise quotient at every sufficiently
@@ -31,7 +33,7 @@ large index.
 
 ## References
 
-* C. Lech, *A note on recurring series*, Arkiv för Matematik 2 (1953), 417–421, §§1–5.
+* C. Lech, _A note on recurring series_, Arkiv för Matematik 2 (1953), 417–421, §§1–5.
 -/
 
 public section
@@ -123,7 +125,7 @@ end TauCeti
 
 namespace LinearRecurrence
 
-/-- **Skolem–Mahler–Lech for nondegenerate recurrences.** A nonzero solution of a
+/-- *Skolem–Mahler–Lech for nondegenerate recurrences.* A nonzero solution of a
 nondegenerate linear recurrence over a characteristic-zero field has finitely many zeros.
 Characteristic roots may have arbitrary multiplicities. -/
 theorem IsNondegenerate.finite_setOf_eq_zero {K : Type*} [Field K] [CharZero K]

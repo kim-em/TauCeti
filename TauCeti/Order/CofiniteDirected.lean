@@ -9,37 +9,40 @@ public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Order.Interval.Finset.Defs
 public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.Order.Cofinal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cofinite directed refinements of directed orders
 
-A directed set is *cofinite* if every element has only finitely many elements below it.
+A directed set is _cofinite_ if every element has only finitely many elements below it.
 Cofinite directed sets are the index sets on which inverse systems can be built, and maps
 into them constructed, by induction on the finitely many predecessors of an index: for
 instance the matching objects of a pro-object at an index are finite limits.
 
-Every directed preorder `α` receives a monotone map with cofinal range from a cofinite
-directed partial order: the finite subsets of `α` that have a greatest element, ordered by
+Every directed preorder $`\alpha` receives a monotone map with cofinal range from a cofinite
+directed partial order: the finite subsets of $`\alpha` that have a greatest element, ordered by
 inclusion, and mapped to a chosen greatest element.
 
 ## Main declarations
 
-* `TauCeti.FinsetWithGreatest α`: the finite subsets of `α` with a greatest element, ordered
-  by inclusion.
-* `TauCeti.FinsetWithGreatest.greatest`: a chosen greatest element.
-* `TauCeti.FinsetWithGreatest.greatest_monotone` and
-  `TauCeti.FinsetWithGreatest.isCofinal_range_greatest`: the chosen greatest element is a
+* {forward}`TauCeti.FinsetWithGreatest` of $`\alpha`: the finite subsets of $`\alpha` with a
+  greatest element, ordered by inclusion.
+* {forward}`TauCeti.FinsetWithGreatest.greatest`: a chosen greatest element.
+* {forward}`TauCeti.FinsetWithGreatest.greatest_monotone` and
+  {forward}`TauCeti.FinsetWithGreatest.isCofinal_range_greatest`: the chosen greatest element is a
   monotone map with cofinal range.
-* `TauCeti.FinsetWithGreatest.finite_Iic`: the order is cofinite, and so a locally finite
-  order with respect to lower intervals (`LocallyFiniteOrderBot`).
+* {forward}`TauCeti.FinsetWithGreatest.finite_Iic`: the order is cofinite, and so a locally finite
+  order with respect to lower intervals ({name}`LocallyFiniteOrderBot`).
 
 ## References
 
-* M. Artin and B. Mazur, *Étale homotopy*, Lecture Notes in Math. 100, Appendix, §2.
+* M. Artin and B. Mazur, _Étale homotopy_, Lecture Notes in Math. 100, Appendix, §2.
 * D. A. Edwards and H. M. Hastings, *Čech and Steenrod homotopy theories with applications to
   geometric topology*, Lecture Notes in Mathematics 542, §2.1.
-* S. Mardešić and J. Segal, *Shape theory*, Chapter I, §1.2, Theorem 2.
-* D. Isaksen, *A model structure on the category of pro-simplicial sets*, Trans. Amer. Math.
+* S. Mardešić and J. Segal, _Shape theory_, Chapter I, §1.2, Theorem 2.
+* D. Isaksen, _A model structure on the category of pro-simplicial sets_, Trans. Amer. Math.
   Soc. 353 (2001), §2.
 -/
 
@@ -55,8 +58,8 @@ section LE
 
 variable [LE α]
 
-/-- The finite subsets of an ordered type `α` that have a greatest element. They are ordered by
-inclusion; when `α` is directed they form a cofinite directed set refining `α`. -/
+/-- The finite subsets of an ordered type {lean}`α` that have a greatest element. They are ordered
+by inclusion; when {lean}`α` is directed they form a cofinite directed set refining {lean}`α`. -/
 @[ext]
 structure FinsetWithGreatest where
   /-- The underlying finite subset. -/
@@ -100,7 +103,7 @@ theorem finite_Iic (s : FinsetWithGreatest α) : (Set.Iic s).Finite :=
   (s.toFinset.powerset.finite_toSet.preimage toFinset_injective.injOn).subset
     fun _ ht ↦ Finset.mem_coe.2 (Finset.mem_powerset.2 ht)
 
-/-- Every element has finitely many elements below it (`finite_Iic`), so finite subsets with a
+/-- Every element has finitely many elements below it ({name}`finite_Iic`), so finite subsets with a
 greatest element form a locally finite order with respect to lower intervals. -/
 noncomputable instance : LocallyFiniteOrderBot (FinsetWithGreatest α) := by
   classical
@@ -123,7 +126,7 @@ theorem greatest_eq {α : Type*} [PartialOrder α] {s : FinsetWithGreatest α} {
 theorem greatest_monotone : Monotone (greatest : FinsetWithGreatest α → α) :=
   fun _ t hst ↦ le_greatest (s := t) (hst (greatest_mem _))
 
-/-- The singleton `{a}`, whose greatest element is `a`. -/
+/-- The singleton {lean}`({a} : Finset α)`, whose greatest element is {lean}`a`. -/
 def singleton (a : α) : FinsetWithGreatest α :=
   ⟨{a}, a, by simp⟩
 
@@ -134,16 +137,16 @@ theorem toFinset_singleton (a : α) : (singleton a).toFinset = {a} := (rfl)
 theorem greatest_singleton (a : α) : (singleton a).greatest = a :=
   Finset.mem_singleton.1 (greatest_mem (singleton a))
 
-/-- Every element of `α` is the chosen greatest element of some finite subset, so the range
-of `greatest` is cofinal. -/
+/-- Every element of {lean}`α` is the chosen greatest element of some finite subset, so the range
+of {name}`greatest` is cofinal. -/
 theorem isCofinal_range_greatest : IsCofinal (Set.range (greatest : FinsetWithGreatest α → α)) :=
   fun a ↦ ⟨a, ⟨singleton a, greatest_singleton a⟩, le_rfl⟩
 
 instance [Nonempty α] : Nonempty (FinsetWithGreatest α) :=
   ⟨singleton (Classical.arbitrary α)⟩
 
-/-- Two finite subsets with greatest elements `a` and `b` both lie in their union with an
-upper bound of `a` and `b`, which is the greatest element of that union. -/
+/-- Two finite subsets with greatest elements $`a` and $`b` both lie in their union with an
+upper bound of $`a` and $`b`, which is the greatest element of that union. -/
 instance [IsDirected α (· ≤ ·)] : IsDirected (FinsetWithGreatest α) (· ≤ ·) := by
   classical
   refine ⟨fun s t ↦ ?_⟩

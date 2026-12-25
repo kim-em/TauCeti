@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumericalAnalysis.FloatingPoint.Rounding.SumError
 
+set_option doc.verso true
+
 /-!
 # Fast2Sum in binary and ternary arithmetic
 
@@ -22,9 +24,9 @@ one common quantum, and the reconstructed summand still fits, possibly as a radi
 
 ## References
 
-* J.-M. Muller et al., *Handbook of Floating-Point Arithmetic*, 2nd ed., 2018,
+* J.-M. Muller et al., _Handbook of Floating-Point Arithmetic_, 2nd ed., 2018,
   Theorem 4.3 and Algorithm 4.3, pp. 104–107.
-* S. M. Rump, *Verification methods: rigorous results using floating-point arithmetic*,
+* S. M. Rump, _Verification methods: rigorous results using floating-point arithmetic_,
   Acta Numerica 19 (2010), Algorithm 3.3 and Theorem 3.4, p. 305 (binary64).
 -/
 
@@ -119,8 +121,8 @@ private theorem sub_mem_of_abs_sub_le_quantum {s : ℝ} (ha : a ∈ F.numbers)
   have := F.one_lt_significand_bound
   nlinarith [show (2 : ℤ) ≤ F.radix by exact_mod_cast F.two_le_radix]
 
-/-- In radix two or three, the first subtraction in Fast2Sum is exact for representable
-inputs `a` and `b` when `b = 0` or `F.exponent b ≤ F.exponent a`. This holds even when
+/-- In radix two or three, the first subtraction in Fast2Sum is exact for representable inputs
+{lean}`a` and {lean}`b` when $`b = 0` or {lean}`F.exponent b ≤ F.exponent a`. This holds even when
 the rounded sum saturates at a finite endpoint. -/
 theorem round_add_sub_mem_numbers (h : F.IsRoundToNearest rnd) (hβ : F.radix ≤ 3)
     (ha : a ∈ F.numbers) (hb : b ∈ F.numbers)
@@ -150,9 +152,9 @@ theorem round_add_sub_mem_numbers (h : F.IsRoundToNearest rnd) (hβ : F.radix �
 
 end IsRoundToNearest
 
-/-- In radix two or three, **Fast2Sum** recovers the exact sum of representable inputs
-`a` and `b` when `b = 0` or `F.exponent b ≤ F.exponent a`. Rounding to nearest may break
-ties arbitrarily and saturates at the endpoints outside the finite range. -/
+/-- In radix two or three, *Fast2Sum* recovers the exact sum of representable inputs {lean}`a` and
+{lean}`b` when $`b = 0` or {lean}`F.exponent b ≤ F.exponent a`. Rounding to nearest may break ties
+arbitrarily and saturates at the endpoints outside the finite range. -/
 theorem fastTwoSum_add (h : F.IsRoundToNearest rnd) (hβ : F.radix ≤ 3)
     (ha : a ∈ F.numbers) (hb : b ∈ F.numbers)
     (he : b = 0 ∨ F.exponent b ≤ F.exponent a) :

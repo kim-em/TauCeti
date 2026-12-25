@@ -10,58 +10,70 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import TauCeti.Analysis.Calculus.Taylor.Lagrange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The five-point Laplacian: truncation error, maximum principle and convergence
 
-Grid functions on the unit square with mesh `h = 1 / N` are functions `v : ℕ → ℕ → ℝ`, where
-`v i j` is the value at the point `(i / N, j / N)` and only the values with `i, j ≤ N` matter.
-The five-point Laplacian is the difference quotient
-`Δ_h v (i, j) = h⁻² (v (i + 1, j) + v (i - 1, j) + v (i, j + 1) + v (i, j - 1) - 4 v (i, j))`.
-It is meant for the interior points `0 < i, j < N`: natural number subtraction makes
-`v (i - 1) j = v i j` at `i = 0`.
+Grid functions on the unit square with mesh $`h = 1 / N` are functions
+$`v : \mathbb{N} \to \mathbb{N} \to \mathbb{R}`, where $`v(i, j)` is the value at the point
+$`(i / N, j / N)` and only the values with $`i, j \le N` matter. The five-point Laplacian is the
+difference quotient
+$`\Delta_h v (i, j) = h^{-2} (v (i + 1, j) + v (i - 1, j) + v (i, j + 1) + v (i, j - 1) - 4 v (i, j))`.
+It is meant for the interior points $`0 < i, j < N`: natural number subtraction makes
+$`v(i - 1, j) = v(i, j)` at $`i = 0`.
 
 ## Main definitions
 
-* `TauCeti.fivePointLaplacian N v i j`: the five-point Laplacian of the grid function `v` at
-  `(i, j)` for the mesh `1 / N`.
+* {forward_lean}`TauCeti.fivePointLaplacian N v i j`: the five-point Laplacian of the grid function
+  $`v` at $`(i, j)` for the mesh $`1 / N`.
 
 ## Main results
 
-* `TauCeti.fivePointLaplacian_zero`, `TauCeti.fivePointLaplacian_add`,
-  `TauCeti.fivePointLaplacian_neg`, `TauCeti.fivePointLaplacian_sub`,
-  `TauCeti.fivePointLaplacian_smul`: the five-point Laplacian is linear in the grid function.
-* `TauCeti.abs_fivePointLaplacian_sub_le`: the truncation error. If the two line sections of `u`
-  through an interior grid point are `C⁴` on `[0, 1]`, with fourth derivatives bounded by `Mx` and
-  `My` between the neighbouring grid points, then `|Δ_h u - Δu| ≤ h² (Mx + My) / 12` there.
-* `TauCeti.le_of_fivePointLaplacian_nonneg`: the discrete maximum principle. If `Δ_h v ≥ 0` at the
-  interior points and `v ≤ M` at the boundary points, then `v ≤ M` at every grid point.
-* `TauCeti.abs_le_of_abs_fivePointLaplacian_le`: the a priori estimate. If `|Δ_h v| ≤ τ` at the
-  interior points and `|v| ≤ β` at the boundary points, then `|v| ≤ β + τ / 8` at every grid
-  point. The proof compares `v` with the barrier `(x (1 - x) + y (1 - y)) / 4`, whose five-point
-  Laplacian is exactly `-1`.
-* `TauCeti.eq_of_fivePointLaplacian_eq` and `TauCeti.exists_fivePoint_solution`: the discrete
-  Dirichlet problem `-Δ_h U = f` at the interior points, `U = g` at the boundary points, has a
-  solution, unique on the grid.
-* `TauCeti.abs_sub_le_of_fivePoint`: convergence of the five-point scheme. The discrete solution
-  differs from a solution `u` with bounded fourth derivatives by at most `h² (Mx + My) / 96` at
-  every grid point, and in the Euclidean norm scaled by `h`.
+* {forward}`TauCeti.fivePointLaplacian_zero`, {forward}`TauCeti.fivePointLaplacian_add`,
+  {forward}`TauCeti.fivePointLaplacian_neg`, {forward}`TauCeti.fivePointLaplacian_sub`,
+  {forward}`TauCeti.fivePointLaplacian_smul`: the five-point Laplacian is linear in the grid
+  function.
+* {forward}`TauCeti.abs_fivePointLaplacian_sub_le`: the truncation error. If the two line sections
+  of $`u` through an interior grid point are $`C^4` on $`[0, 1]`, with fourth derivatives bounded by
+  $`\mathit{Mx}` and $`\mathit{My}` between the neighbouring grid points, then
+  $`|\Delta_h u - \Delta u| \le h^2 (\mathit{Mx} + \mathit{My}) / 12` there.
+* {forward}`TauCeti.le_of_fivePointLaplacian_nonneg`: the discrete maximum principle. If
+  $`\Delta_h v \ge 0` at the interior points and $`v \le M` at the boundary points, then $`v \le M`
+  at every grid point.
+* {forward}`TauCeti.abs_le_of_abs_fivePointLaplacian_le`: the a priori estimate. If
+  $`|\Delta_h v| \le \tau` at the interior points and $`|v| \le \beta` at the boundary points, then
+  $`|v| \le \beta + \tau / 8` at every grid point. The proof compares $`v` with the barrier
+  $`(x(1 - x) + y(1 - y)) / 4`, whose five-point Laplacian is exactly $`-1`.
+* {forward}`TauCeti.eq_of_fivePointLaplacian_eq` and {forward}`TauCeti.exists_fivePoint_solution`:
+  the discrete Dirichlet problem $`-\Delta_h U = f` at the interior points, $`U = g` at the boundary
+  points, has a solution, unique on the grid.
+* {forward}`TauCeti.abs_sub_le_of_fivePoint`: convergence of the five-point scheme. The discrete
+  solution differs from a solution $`u` with bounded fourth derivatives by at most
+  $`h^2 (\mathit{Mx} + \mathit{My}) / 96` at every grid point, and in the Euclidean norm scaled by
+  $`h`.
 
 ## References
 
-* J. Stoer and R. Bulirsch, *Introduction to Numerical Analysis*, 3rd ed., Springer, 2002,
+* J. Stoer and R. Bulirsch, _Introduction to Numerical Analysis_, 3rd ed., Springer, 2002,
   (7.4.11), p. 585, for the second difference quotient.
-* A. Iserles, *A First Course in the Numerical Analysis of Differential Equations*, 2nd ed.,
+* A. Iserles, _A First Course in the Numerical Analysis of Differential Equations_, 2nd ed.,
   Cambridge University Press, 2008, (8.16), p. 149, for the order of the five-point formula.
-* A. Quarteroni, R. Sacco and F. Saleri, *Numerical Mathematics*, 2nd ed., Springer, 2007,
+* A. Quarteroni, R. Sacco and F. Saleri, _Numerical Mathematics_, 2nd ed., Springer, 2007,
   pp. 541–542, for the one-dimensional form of the maximum principle.
 * Stoer and Bulirsch, Theorem (7.4.10), p. 585, for the comparison argument behind the
   convergence bound, in one dimension.
-* The proof of the maximum principle is adapted from B. Braams, `lean-NASC`
-  (<https://github.com/bjbraams/lean-NASC>), `NASC/FiniteDifferences/Stability.lean`,
-  `NASC.fivePoint_nonpos_of_boundary_nonpos`. The comparison step of the convergence bound, from a
-  bound on the defect to the constant `1 / 96`, follows `NASC.fivePoint_error_le_of_defect` in
-  the same repository.
+* The proof of the maximum principle is adapted from B. Braams,
+  [bjbraams/lean-NASC](https://github.com/bjbraams/lean-NASC)
+  ({url}`https://github.com/bjbraams/lean-NASC`), [NASC/FiniteDifferences/Stability.lean][NASC-Stability],
+  [NASC.fivePoint\_nonpos\_of\_boundary\_nonpos][NASC-Stability-179]. The comparison step of the
+  convergence bound, from a bound on the defect to the constant $`1 / 96`, follows the source's
+  lemma bounding the error by the defect in the same repository.
+
+[NASC-Stability]: https://github.com/bjbraams/lean-NASC/blob/e3d2bb762f29fb8e5e385a4442b55f0983e73661/NASC/FiniteDifferences/Stability.lean
+[NASC-Stability-179]: https://github.com/bjbraams/lean-NASC/blob/e3d2bb762f29fb8e5e385a4442b55f0983e73661/NASC/FiniteDifferences/Stability.lean#L179
 -/
 
 public section
@@ -70,14 +82,14 @@ open Set
 
 namespace TauCeti
 
-/-- The five-point Laplacian `Δ_h v` of a grid function `v` at `(i, j)` for the mesh `h = 1 / N`.
-Natural number subtraction makes `v (i - 1) j = v i j` at `i = 0`, so it is meant for interior
-points only. -/
+/-- The five-point Laplacian $`\Delta_h v` of a grid function {lean}`v` at $`(i, j)` for the mesh
+$`h = 1 / N`. Natural number subtraction makes {lean}`v (i - 1) j = v i j` at $`i = 0`, so it is
+meant for interior points only. -/
 def fivePointLaplacian (N : ℕ) (v : ℕ → ℕ → ℝ) (i j : ℕ) : ℝ :=
   (N : ℝ) ^ 2 * (v (i + 1) j + v (i - 1) j + v i (j + 1) + v i (j - 1) - 4 * v i j)
 
-/-- The defining formula of `fivePointLaplacian`, with natural number subtraction in `i - 1` and
-`j - 1`. -/
+/-- The defining formula of {name}`fivePointLaplacian`, with natural number subtraction in $`i - 1`
+and $`j - 1`. -/
 theorem fivePointLaplacian_def (N : ℕ) (v : ℕ → ℕ → ℝ) (i j : ℕ) :
     fivePointLaplacian N v i j =
       (N : ℝ) ^ 2 * (v (i + 1) j + v (i - 1) j + v i (j + 1) + v i (j - 1) - 4 * v i j) :=
@@ -116,9 +128,9 @@ theorem fivePointLaplacian_smul (N : ℕ) (c : ℝ) (v : ℕ → ℕ → ℝ) (i
   simp only [fivePointLaplacian_def, Pi.smul_apply, smul_eq_mul]
   ring
 
-/-- The second difference quotient on the grid of mesh `1 / N` at an interior point `k / N` of
-`[0, 1]`: it differs from the second derivative by at most `M / (12 N²)`, where `M` bounds the
-fourth derivative between the two neighbouring grid points. -/
+/-- The second difference quotient on the grid of mesh $`1 / N` at an interior point $`k / N` of
+$`[0, 1]`: it differs from the second derivative by at most $`M / (12 N^2)`, where {lean}`M` bounds
+the fourth derivative between the two neighbouring grid points. -/
 private theorem abs_gridSecondDifference_sub_le {g : ℝ → ℝ} {M : ℝ} {N k : ℕ} (hk : 0 < k)
     (hkN : k < N) (hg : ContDiffOn ℝ 4 g (Icc 0 1))
     (hM : ∀ x ∈ Ioo (((k : ℝ) - 1) / N) (((k : ℝ) + 1) / N),
@@ -146,11 +158,11 @@ private theorem abs_gridSecondDifference_sub_le {g : ℝ → ℝ} {M : ℝ} {N k
   rw [e₁, e₂]
   exact h
 
-/-- **The truncation error of the five-point formula.** Let `(i / N, j / N)` be an interior grid
-point of the unit square. If the two line sections of `u` through it are `C⁴` on `[0, 1]`, with
-fourth derivatives bounded in absolute value by `Mx` and `My` between the neighbouring grid points,
-then `|Δ_h u - Δu| ≤ h² (Mx + My) / 12` there, for `h = 1 / N`. The derivatives are taken within
-`[0, 1]`. -/
+/-- *The truncation error of the five-point formula.* Let $`(i / N, j / N)` be an interior grid
+point of the unit square. If the two line sections of {lean}`u` through it are $`C^4` on $`[0, 1]`,
+with fourth derivatives bounded in absolute value by {lean}`Mx` and {lean}`My` between the
+neighbouring grid points, then $`|\Delta_h u - \Delta u| \le h^2 (\mathit{Mx} + \mathit{My}) / 12`
+there, for $`h = 1 / N`. The derivatives are taken within $`[0, 1]`. -/
 theorem abs_fivePointLaplacian_sub_le {u : ℝ → ℝ → ℝ} {Mx My : ℝ} (N : ℕ) {i j : ℕ}
     (hx : ContDiffOn ℝ 4 (fun x => u x (j / N)) (Icc 0 1))
     (hMx : ∀ x ∈ Ioo (((i : ℝ) - 1) / N) (((i : ℝ) + 1) / N),
@@ -170,9 +182,9 @@ theorem abs_fivePointLaplacian_sub_le {u : ℝ → ℝ → ℝ} {Mx My : ℝ} (N
   rw [fivePointLaplacian_def]
   ring
 
-/-- **The discrete maximum principle.** If the five-point Laplacian of a grid function `v` is
-nonnegative at the interior points `0 < i, j < N` and `v ≤ M` at the boundary points of the grid,
-then `v ≤ M` at every grid point. -/
+/-- *The discrete maximum principle.* If the five-point Laplacian of a grid function {lean}`v` is
+nonnegative at the interior points $`0 < i, j < N` and $`v \le M` at the boundary points of the
+grid, then $`v \le M` at every grid point. -/
 theorem le_of_fivePointLaplacian_nonneg (N : ℕ) (v : ℕ → ℕ → ℝ) (M : ℝ)
     (hsub : ∀ i j, 0 < i → i < N → 0 < j → j < N → 0 ≤ fivePointLaplacian N v i j)
     (hbdry : ∀ i j, i ≤ N → j ≤ N → (i = 0 ∨ i = N ∨ j = 0 ∨ j = N) → v i j ≤ M) :
@@ -202,11 +214,12 @@ theorem le_of_fivePointLaplacian_nonneg (N : ℕ) (v : ℕ → ℕ → ℝ) (M :
 
 /-! ### The discrete Dirichlet problem -/
 
-/-- The barrier `φ (x, y) = (x (1 - x) + y (1 - y)) / 4` at the grid point `(i / N, j / N)`. -/
+/-- The barrier $`\varphi (x, y) = (x (1 - x) + y (1 - y)) / 4` at the grid point $`(i / N, j / N)`.
+-/
 private noncomputable def barrier (N : ℕ) (i j : ℕ) : ℝ :=
   ((i : ℝ) * (N - i) + j * (N - j)) / (4 * (N : ℝ) ^ 2)
 
-/-- The barrier satisfies `Δ_h φ = -1` exactly at the interior points. -/
+/-- The barrier satisfies $`\Delta_h \varphi = -1` exactly at the interior points. -/
 private theorem fivePointLaplacian_barrier {N i j : ℕ} (hi : 0 < i) (hiN : i < N) (hj : 0 < j) :
     fivePointLaplacian N (barrier N) i j = -1 := by
   have hN : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (by lia)
@@ -215,7 +228,7 @@ private theorem fivePointLaplacian_barrier {N i j : ℕ} (hi : 0 < i) (hiN : i <
   field_simp
   ring
 
-/-- The barrier lies between `0` and `1 / 8` on the grid. -/
+/-- The barrier lies between $`0` and $`1 / 8` on the grid. -/
 private theorem barrier_mem_Icc {N i j : ℕ} (hi : i ≤ N) (hj : j ≤ N) :
     barrier N i j ∈ Icc 0 (1 / 8) := by
   have hi' : (i : ℝ) ≤ N := mod_cast hi
@@ -227,8 +240,8 @@ private theorem barrier_mem_Icc {N i j : ℕ} (hi : i ≤ N) (hj : j ≤ N) :
   rw [barrier, div_le_iff₀ (mul_pos four_pos (pow_pos hN' 2))]
   nlinarith [sq_nonneg ((N : ℝ) - 2 * i), sq_nonneg ((N : ℝ) - 2 * j)]
 
-/-- The one-sided a priori estimate: if `Δ_h v ≥ -τ` at the interior points and `v ≤ β` at the
-boundary points, then `v ≤ β + τ / 8` at every grid point. -/
+/-- The one-sided a priori estimate: if $`\Delta_h v \ge -\tau` at the interior points and
+$`v \le \beta` at the boundary points, then $`v \le \beta + \tau / 8` at every grid point. -/
 private theorem le_add_of_neg_le_fivePointLaplacian (N : ℕ) (v : ℕ → ℕ → ℝ) {β τ : ℝ}
     (hτ : 0 ≤ τ) (hΔ : ∀ i j, 0 < i → i < N → 0 < j → j < N → -τ ≤ fivePointLaplacian N v i j)
     (hbdry : ∀ i j, i ≤ N → j ≤ N → (i = 0 ∨ i = N ∨ j = 0 ∨ j = N) → v i j ≤ β)
@@ -245,9 +258,9 @@ private theorem le_add_of_neg_le_fivePointLaplacian (N : ℕ) (v : ℕ → ℕ �
   simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at h
   linarith [mul_le_mul_of_nonneg_left (barrier_mem_Icc hi hj).2 hτ]
 
-/-- **The a priori estimate for the five-point Laplacian.** If `|Δ_h v| ≤ τ` at the interior
-points and `|v| ≤ β` at the boundary points of the grid, then `|v| ≤ β + τ / 8` at every grid
-point. -/
+/-- *The a priori estimate for the five-point Laplacian.* If $`|\Delta_h v| \le \tau` at the
+interior points and $`|v| \le \beta` at the boundary points of the grid, then
+$`|v| \le \beta + \tau / 8` at every grid point. -/
 theorem abs_le_of_abs_fivePointLaplacian_le (N : ℕ) (v : ℕ → ℕ → ℝ) {β τ : ℝ} (hτ : 0 ≤ τ)
     (hΔ : ∀ i j, 0 < i → i < N → 0 < j → j < N → |fivePointLaplacian N v i j| ≤ τ)
     (hbdry : ∀ i j, i ≤ N → j ≤ N → (i = 0 ∨ i = N ∨ j = 0 ∨ j = N) → |v i j| ≤ β)
@@ -263,7 +276,7 @@ theorem abs_le_of_abs_fivePointLaplacian_le (N : ℕ) (v : ℕ → ℕ → ℝ) 
   simp only [Pi.neg_apply] at h
   linarith
 
-/-- **Uniqueness for the discrete Dirichlet problem.** Two grid functions with the same
+/-- *Uniqueness for the discrete Dirichlet problem.* Two grid functions with the same
 five-point Laplacian at the interior points and the same values at the boundary points agree at
 every grid point. -/
 theorem eq_of_fivePointLaplacian_eq (N : ℕ) {U V : ℕ → ℕ → ℝ}
@@ -277,7 +290,8 @@ theorem eq_of_fivePointLaplacian_eq (N : ℕ) {U V : ℕ → ℕ → ℝ}
   simp only [zero_add, zero_div, abs_nonpos_iff, Pi.sub_apply, sub_eq_zero] at h
   exact h
 
-/-- The grid function on `ℕ × ℕ` extending a function on the grid `{0, …, N}²` by `0`. -/
+/-- The grid function on $`\mathbb{N} \times \mathbb{N}` extending a function on the grid
+$`\{0, \dots, N\}^2` by $`0`. -/
 private def extendGrid (N : ℕ) : ((Fin (N + 1) × Fin (N + 1)) → ℝ) →ₗ[ℝ] ℕ → ℕ → ℝ where
   toFun w i j := if h : i ≤ N ∧ j ≤ N then
     w (⟨i, Nat.lt_succ_of_le h.1⟩, ⟨j, Nat.lt_succ_of_le h.2⟩) else 0
@@ -295,8 +309,8 @@ private theorem extendGrid_apply {N i j : ℕ} (w : (Fin (N + 1) × Fin (N + 1))
     extendGrid N w i j = w (⟨i, Nat.lt_succ_of_le hi⟩, ⟨j, Nat.lt_succ_of_le hj⟩) := by
   simp [extendGrid, hi, hj]
 
-/-- The linear map of the discrete Dirichlet problem on the grid `{0, …, N}²`: `-Δ_h` at the
-interior points and the value at the boundary points. -/
+/-- The linear map of the discrete Dirichlet problem on the grid $`\{0, \dots, N\}^2`: $`-\Delta_h`
+at the interior points and the value at the boundary points. -/
 private def dirichletMap (N : ℕ) :
     ((Fin (N + 1) × Fin (N + 1)) → ℝ) →ₗ[ℝ] (Fin (N + 1) × Fin (N + 1)) → ℝ where
   toFun w p := if 0 < (p.1 : ℕ) ∧ (p.1 : ℕ) < N ∧ 0 < (p.2 : ℕ) ∧ (p.2 : ℕ) < N then
@@ -330,9 +344,10 @@ private theorem dirichletMap_apply_of_boundary {N i j : ℕ} (w : (Fin (N + 1) �
     dirichletMap N w (⟨i, by lia⟩, ⟨j, by lia⟩) = extendGrid N w i j := by
   rw [dirichletMap_apply, ite_eq_right (by dsimp only; lia), extendGrid_apply w hi hj]
 
-/-- **Existence for the discrete Dirichlet problem.** For all interior data `f` and boundary data
-`g`, some grid function `U` satisfies `-Δ_h U = f` at the interior points and `U = g` at the
-boundary points. By `TauCeti.eq_of_fivePointLaplacian_eq`, its values on the grid are unique. -/
+/-- *Existence for the discrete Dirichlet problem.* For all interior data {lean}`f` and boundary
+data {lean}`g`, some grid function $`U` satisfies $`-\Delta_h U = f` at the interior points and
+$`U = g` at the boundary points. By {name}`TauCeti.eq_of_fivePointLaplacian_eq`, its values on the
+grid are unique. -/
 theorem exists_fivePoint_solution (N : ℕ) (f g : ℕ → ℕ → ℝ) :
     ∃ U : ℕ → ℕ → ℝ, (∀ i j, 0 < i → i < N → 0 < j → j < N →
         -fivePointLaplacian N U i j = f i j) ∧
@@ -360,8 +375,8 @@ theorem exists_fivePoint_solution (N : ℕ) (f g : ℕ → ℕ → ℝ) :
   · have := congrFun hw (⟨i, by lia⟩, ⟨j, by lia⟩)
     rwa [dirichletMap_apply_of_boundary w hi hj hb, ite_eq_right (by dsimp only; lia)] at this
 
-/-- The Euclidean norm, scaled by `1 / N`, of a grid function bounded by `c` at the interior
-points is at most `c`: it sums at most `N²` squares. -/
+/-- The Euclidean norm, scaled by $`1 / N`, of a grid function bounded by {lean}`c` at the interior
+points is at most {lean}`c`: it sums at most $`N^2` squares. -/
 private theorem scaled_sqrt_sum_sq_le {N : ℕ} {e : ℕ → ℕ → ℝ} {c : ℝ} (hc : 0 ≤ c)
     (he : ∀ i j, 0 < i → i < N → 0 < j → j < N → |e i j| ≤ c) :
     1 / (N : ℝ) * √(∑ i ∈ Finset.Ioo 0 N, ∑ j ∈ Finset.Ioo 0 N, e i j ^ 2) ≤ c := by
@@ -384,12 +399,13 @@ private theorem scaled_sqrt_sum_sq_le {N : ℕ} {e : ℕ → ℕ → ℝ} {c : �
         exact Real.sqrt_le_iff.2 ⟨by positivity, hsum⟩
     _ = c := by field_simp
 
-/-- **Convergence of the five-point scheme.** Let the line sections of `u` along the interior grid
-lines be `C⁴` on `[0, 1]`, with fourth derivatives bounded in absolute value on `(0, 1)` by `Mx`
-and `My`. If the grid function `U` satisfies `Δ_h U = Δu` at the interior points and `U = u` at
-the boundary points, then `|u - U| ≤ h² (Mx + My) / 96` at every grid point, and so does the
-scaled Euclidean norm `h (∑ |u - U|²)^(1/2)` of the error at the interior points, for
-`h = 1 / N`. The derivatives are taken within `[0, 1]`. -/
+/-- *Convergence of the five-point scheme.* Let the line sections of {lean}`u` along the interior
+grid lines be $`C^4` on $`[0, 1]`, with fourth derivatives bounded in absolute value on $`(0, 1)` by
+{lean}`Mx` and {lean}`My`. If the grid function {lean}`U` satisfies $`\Delta_h U = \Delta u` at the
+interior points and $`U = u` at the boundary points, then
+$`|u - U| \le h^2 (\mathit{Mx} + \mathit{My}) / 96` at every grid point, and so does the scaled
+Euclidean norm $`h \left(\sum |u - U|^2\right)^{1/2}` of the error at the interior points, for
+$`h = 1 / N`. The derivatives are taken within $`[0, 1]`. -/
 theorem abs_sub_le_of_fivePoint {u : ℝ → ℝ → ℝ} {Mx My : ℝ} (N : ℕ) (hM : 0 ≤ Mx + My)
     (hx : ∀ j, 0 < j → j < N → ContDiffOn ℝ 4 (fun x => u x (j / N)) (Icc 0 1) ∧
       ∀ x ∈ Ioo (0 : ℝ) 1, |iteratedDerivWithin 4 (fun x => u x (j / N)) (Icc 0 1) x| ≤ Mx)

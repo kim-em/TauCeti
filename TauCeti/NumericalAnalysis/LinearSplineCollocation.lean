@@ -17,48 +17,54 @@ import TauCeti.Analysis.Normed.Operator.Compact.CollectivelyCompact
 import TauCeti.Analysis.Normed.Operator.Compact.Spectrum
 import TauCeti.Analysis.Normed.Operator.ProjectionMethod
 import TauCeti.Order.Interval.Set.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Piecewise linear interpolation and collocation with linear splines
 
-Let `a = t₀ < t₁ < ⋯ < t_N = b` be a mesh of `[a, b]`. Piecewise linear interpolation sends a
-continuous function `φ` on `[a, b]` to the continuous function that agrees with `φ` at the nodes
-`tᵢ` and is affine on every cell `[tᵢ, tᵢ₊₁]`. On `C([a, b], 𝕜)` with the sup norm it is a
-projection of norm at most `1`, and the interpolation error is at most the oscillation of `φ`
-over a cell. So on meshes whose widths tend to `0` the interpolation operators `Pₙ` converge
-pointwise to the identity.
+Let $`a = t_0 < t_1 < \cdots < t_N = b` be a mesh of $`[a, b]`. Piecewise linear interpolation sends
+a continuous function $`\varphi` on $`[a, b]` to the continuous function that agrees with $`\varphi`
+at the nodes $`t_i` and is affine on every cell $`[t_i, t_{i+1}]`. On $`C([a, b], \mathbb{k})` with
+the sup norm it is a projection of norm at most $`1`, and the interpolation error is at most the
+oscillation of $`\varphi` over a cell. So on meshes whose widths tend to $`0` the interpolation
+operators $`P_n` converge pointwise to the identity.
 
-This is what the collocation method for the second-kind equation `φ - A φ = f` needs: it asks
-for a piecewise linear `φₙ` satisfying the equation at the nodes, that is
-`φₙ - Pₙ A φₙ = Pₙ f`. For a compact operator `A`, pointwise convergence of `Pₙ` gives
-`‖A - Pₙ A‖ → 0`, and the projection method then shows that for `1 - A` injective the
+This is what the collocation method for the second-kind equation $`\varphi - A \varphi = f` needs:
+it asks for a piecewise linear $`\varphi_n` satisfying the equation at the nodes, that is
+$`\varphi_n - P_n A \varphi_n = P_n f`. For a compact operator $`A`, pointwise convergence of $`P_n`
+gives $`\|A - P_n A\| \to 0`, and the projection method then shows that for $`1 - A` injective the
 collocation equations are eventually uniquely solvable, with uniformly bounded inverses, and that
-`‖φₙ - φ‖ ≤ C ‖Pₙ φ - φ‖`: the collocation solution converges as fast as the interpolant of the
-exact solution.
+$`\|\varphi_n - \varphi\| \le C \|P_n \varphi - \varphi\|`: the collocation solution converges as
+fast as the interpolant of the exact solution.
 
 ## Main definitions
 
-* `TauCeti.IsPiecewiseLinearInterpolation hab t P`: the operator `P` on `C([a, b], 𝕜)` is
-  piecewise linear interpolation on the mesh `t`.
-* `TauCeti.pwLinearInterpolation 𝕜 hab t`: the piecewise linear interpolation operator.
+* {forward}`TauCeti.IsPiecewiseLinearInterpolation` applied to hab, $`t` and $`P`: the operator $`P`
+  on $`C([a, b], \mathbb{k})` is piecewise linear interpolation on the mesh $`t`.
+* {forward}`TauCeti.pwLinearInterpolation` applied to 𝕜, hab and $`t`: the piecewise linear
+  interpolation operator.
 
 ## Main results
 
-* `TauCeti.isPiecewiseLinearInterpolation_iff_eq_pwLinearInterpolation`: on a mesh of `[a, b]`,
-  `pwLinearInterpolation` is the only piecewise linear interpolation operator.
-* `TauCeti.IsPiecewiseLinearInterpolation.comp_self`,
-  `TauCeti.IsPiecewiseLinearInterpolation.norm_le_one`: it is a projection of norm at most `1`.
-* `TauCeti.IsPiecewiseLinearInterpolation.norm_sub_le`: the interpolation error is at most the
-  oscillation of `φ` over distances up to the mesh width.
-* `TauCeti.tendsto_pwLinearInterpolation`: on meshes whose widths tend to `0` the interpolation
-  operators converge pointwise to the identity.
-* `TauCeti.pwLinear_collocation_tendsto`: convergence of collocation with linear splines.
+* {forward}`TauCeti.isPiecewiseLinearInterpolation_iff_eq_pwLinearInterpolation`: on a mesh of
+  $`[a, b]`, {forward (full := TauCeti.pwLinearInterpolation)}`pwLinearInterpolation` is the only
+  piecewise linear interpolation operator.
+* {forward}`TauCeti.IsPiecewiseLinearInterpolation.comp_self`,
+  {forward}`TauCeti.IsPiecewiseLinearInterpolation.norm_le_one`: it is a projection of norm at most
+  $`1`.
+* {forward}`TauCeti.IsPiecewiseLinearInterpolation.norm_sub_le`: the interpolation error is at most
+  the oscillation of $`\varphi` over distances up to the mesh width.
+* {forward}`TauCeti.tendsto_pwLinearInterpolation`: on meshes whose widths tend to $`0` the
+  interpolation operators converge pointwise to the identity.
+* {forward}`TauCeti.pwLinear_collocation_tendsto`: convergence of collocation with linear splines.
 
 ## References
 
-* R. Kress, *Linear Integral Equations*, 3rd ed., Springer, 2014, Theorem 13.10 and the
+* R. Kress, _Linear Integral Equations_, 3rd ed., Springer, 2014, Theorem 13.10 and the
   discussion before Theorem 13.14.
-* K. E. Atkinson, *The Numerical Solution of Integral Equations of the Second Kind*, Cambridge
+* K. E. Atkinson, _The Numerical Solution of Integral Equations of the Second Kind_, Cambridge
   University Press, 1997, Section 3.2.
 -/
 
@@ -72,9 +78,10 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [RCLike 𝕜] {a b : ℝ} {N : ℕ}
 
-/-- The operator `P` on `C([a, b], 𝕜)` is **piecewise linear interpolation** on the mesh `t`:
-on every cell `[t i.castSucc, t i.succ]`, `P φ` is the affine function that agrees with `φ` at the
-two endpoints. Values of `φ` at the nodes are read through `Set.IccExtend`. -/
+/-- The operator {lean}`P` on $`C([a, b], \mathbb{k})` is *piecewise linear interpolation* on the
+mesh {lean}`t`: on every cell $`[t_i, t_{i+1}]`, $`P \varphi` is the affine function that
+agrees with $`\varphi` at the two endpoints. Values of $`\varphi` at the nodes are read through
+{name}`Set.IccExtend`. -/
 def IsPiecewiseLinearInterpolation (hab : a ≤ b) (t : Fin (N + 1) → ℝ)
     (P : C(Icc a b, 𝕜) →L[𝕜] C(Icc a b, 𝕜)) : Prop :=
   ∀ (φ : C(Icc a b, 𝕜)) (i : Fin N) (s : Icc a b), t i.castSucc ≤ s → (s : ℝ) ≤ t i.succ →
@@ -110,8 +117,8 @@ theorem IsPiecewiseLinearInterpolation.iccExtend_apply_node (hab : a < b) (ht : 
     simp only [sub_self, zero_div, div_self hne, RCLike.ofReal_zero, RCLike.ofReal_one, zero_mul,
       one_mul, zero_add]
 
-/-- If the values of `φ` at the two ends of each cell lie in a closed ball, so does the value of
-its piecewise linear interpolant at any point of that cell. -/
+/-- If the values of {lean}`φ` at the two ends of each cell lie in a closed ball, so does the value
+of its piecewise linear interpolant at any point of that cell. -/
 private lemma IsPiecewiseLinearInterpolation.apply_mem_closedBall (hab : a < b)
     (ht : StrictMono t) (ht0 : t 0 = a) (ht1 : t (Fin.last N) = b)
     (hP : IsPiecewiseLinearInterpolation hab.le t P) (φ : C(Icc a b, 𝕜)) (s : Icc a b) {c : 𝕜}
@@ -139,7 +146,7 @@ theorem IsPiecewiseLinearInterpolation.comp_self (hab : a < b) (ht : StrictMono 
   rw [ContinuousLinearMap.comp_apply, hP _ i s hi₁ hi₂, hP φ i s hi₁ hi₂,
     hP.iccExtend_apply_node hab ht ht0 ht1, hP.iccExtend_apply_node hab ht ht0 ht1]
 
-/-- Piecewise linear interpolation on a mesh has operator norm at most `1`. -/
+/-- Piecewise linear interpolation on a mesh has operator norm at most $`1`. -/
 theorem IsPiecewiseLinearInterpolation.norm_le_one (hab : a < b) (ht : StrictMono t)
     (ht0 : t 0 = a) (ht1 : t (Fin.last N) = b) (hP : IsPiecewiseLinearInterpolation hab.le t P) :
     ‖P‖ ≤ 1 := by
@@ -151,9 +158,9 @@ theorem IsPiecewiseLinearInterpolation.norm_le_one (hab : a < b) (ht : StrictMon
     exact φ.norm_coe_le_norm _
   simpa using hP.apply_mem_closedBall hab ht ht0 ht1 φ s fun _ _ _ ↦ ⟨hnode _, hnode _⟩
 
-/-- **Error of piecewise linear interpolation.** If every cell of the mesh has width at most
-`h` and `φ` varies by at most `ε` over distances at most `h`, then the interpolant is within `ε`
-of `φ` in the sup norm. -/
+/-- *Error of piecewise linear interpolation.* If every cell of the mesh has width at most {lean}`h`
+and {lean}`φ` varies by at most {lean}`ε` over distances at most {lean}`h`, then the interpolant is
+within {lean}`ε` of {lean}`φ` in the sup norm. -/
 theorem IsPiecewiseLinearInterpolation.norm_sub_le (hab : a < b) (ht : StrictMono t)
     (ht0 : t 0 = a) (ht1 : t (Fin.last N) = b) (hP : IsPiecewiseLinearInterpolation hab.le t P)
     {φ : C(Icc a b, 𝕜)} {h ε : ℝ} (hwidth : ∀ i : Fin N, t i.succ - t i.castSucc ≤ h)
@@ -187,11 +194,12 @@ end Mesh
 section Construction
 
 variable (𝕜) in
-/-- The **piecewise linear interpolation** operator on the mesh `t` of `[a, b]`,
-`φ ↦ φ(t₀) + ∑ᵢ (φ(tᵢ₊₁) - φ(tᵢ)) rᵢ`, where the ramp `rᵢ` (`TauCeti.ramp`) rises linearly from
-`0` at `tᵢ` to `1` at `tᵢ₊₁` and is constant outside the cell. Nodes are evaluated through
-`Set.projIcc`. For a strictly increasing `t` it is piecewise linear interpolation
-(`TauCeti.isPiecewiseLinearInterpolation_pwLinearInterpolation`). -/
+/-- The *piecewise linear interpolation* operator on the mesh {lean}`t` of $`[a, b]`,
+$`\varphi \mapsto \varphi(t_0) + \sum_i (\varphi(t_{i+1}) - \varphi(t_i))\, r_i`, where the ramp
+$`r_i` ({name}`TauCeti.ramp`) rises linearly from $`0` at $`t_i` to $`1` at $`t_{i+1}` and is
+constant outside the cell. Nodes are evaluated through {name}`Set.projIcc`. For a strictly
+increasing {lean}`t` it is piecewise linear interpolation
+({forward}`TauCeti.isPiecewiseLinearInterpolation_pwLinearInterpolation`). -/
 def pwLinearInterpolation (hab : a ≤ b) (t : Fin (N + 1) → ℝ) :
     C(Icc a b, 𝕜) →L[𝕜] C(Icc a b, 𝕜) :=
   (ContinuousMap.evalCLM 𝕜 (projIcc a b hab (t 0))).smulRight 1 +
@@ -201,8 +209,9 @@ def pwLinearInterpolation (hab : a ≤ b) (t : Fin (N + 1) → ℝ) :
       ⟨fun s ↦ ((ramp (t i.castSucc) (t i.succ - t i.castSucc) s : ℝ) : 𝕜),
         by fun_prop⟩
 
-/-- The value of `pwLinearInterpolation 𝕜 hab t φ` at `s`: `φ(t₀) + ∑ᵢ (φ(tᵢ₊₁) - φ(tᵢ)) rᵢ(s)`,
-with nodes evaluated through `Set.projIcc` and `rᵢ` the ramp of the `i`-th cell. -/
+/-- The value of {lean}`pwLinearInterpolation 𝕜 hab t φ` at {lean}`s`:
+$`\varphi(t_0) + \sum_i (\varphi(t_{i+1}) - \varphi(t_i))\, r_i(s)`, with nodes evaluated through
+{name}`Set.projIcc` and $`r_i` the ramp of the $`i`-th cell. -/
 theorem pwLinearInterpolation_apply (hab : a ≤ b) (t : Fin (N + 1) → ℝ) (φ : C(Icc a b, 𝕜))
     (s : Icc a b) :
     pwLinearInterpolation 𝕜 hab t φ s = φ (projIcc a b hab (t 0)) +
@@ -210,8 +219,8 @@ theorem pwLinearInterpolation_apply (hab : a ≤ b) (t : Fin (N + 1) → ℝ) (�
         ((ramp (t i.castSucc) (t i.succ - t i.castSucc) s : ℝ) : 𝕜) := by
   simp [pwLinearInterpolation, sum_apply]
 
-/-- For a strictly increasing `t`, `pwLinearInterpolation 𝕜 hab t` is piecewise linear
-interpolation on `t`. -/
+/-- For a strictly increasing {lean}`t`, {lean}`pwLinearInterpolation 𝕜 hab t` is piecewise linear
+interpolation on {lean}`t`. -/
 theorem isPiecewiseLinearInterpolation_pwLinearInterpolation (hab : a ≤ b)
     {t : Fin (N + 1) → ℝ} (ht : StrictMono t) :
     IsPiecewiseLinearInterpolation hab t (pwLinearInterpolation 𝕜 hab t) := by
@@ -248,8 +257,8 @@ theorem isPiecewiseLinearInterpolation_pwLinearInterpolation (hab : a ≤ b)
   push_cast
   ring
 
-/-- On a mesh of `[a, b]`, an operator is piecewise linear interpolation exactly when it is
-`pwLinearInterpolation 𝕜 hab.le t`. -/
+/-- On a mesh of $`[a, b]`, an operator is piecewise linear interpolation exactly when it is
+{lean}`pwLinearInterpolation 𝕜 hab.le t`. -/
 theorem isPiecewiseLinearInterpolation_iff_eq_pwLinearInterpolation (hab : a < b)
     {t : Fin (N + 1) → ℝ} (ht : StrictMono t) (ht0 : t 0 = a) (ht1 : t (Fin.last N) = b)
     {P : C(Icc a b, 𝕜) →L[𝕜] C(Icc a b, 𝕜)} :
@@ -259,9 +268,9 @@ theorem isPiecewiseLinearInterpolation_iff_eq_pwLinearInterpolation (hab : a < b
 
 end Construction
 
-/-- **Convergence of piecewise linear interpolation.** On meshes of `[a, b]` whose widths tend to
-`0`, the piecewise linear interpolation operators are projections of norm at most `1` and converge
-pointwise to the identity on `C([a, b], 𝕜)`. -/
+/-- *Convergence of piecewise linear interpolation.* On meshes of $`[a, b]` whose widths tend to
+$`0`, the piecewise linear interpolation operators are projections of norm at most $`1` and converge
+pointwise to the identity on $`C([a, b], \mathbb{k})`. -/
 theorem tendsto_pwLinearInterpolation (hab : a < b) {ι : Type*} {l : Filter ι} {N : ι → ℕ}
     {t : (n : ι) → Fin (N n + 1) → ℝ} (ht : ∀ n, StrictMono (t n)) (ht0 : ∀ n, t n 0 = a)
     (ht1 : ∀ n, t n (Fin.last (N n)) = b)
@@ -284,11 +293,12 @@ theorem tendsto_pwLinearInterpolation (hab : a < b) {ι : Type*} {l : Filter ι}
     linarith
   simpa only [dist_eq_norm] using (hφ hd).le
 
-/-- **Collocation with linear splines.** Let `A` be a compact operator on `C([a, b], 𝕜)` with
-`1 - A` injective, and let `Pₙ` be piecewise linear interpolation on meshes of `[a, b]` whose
-widths tend to `0`. Then for large `n` the collocation equation `φₙ - Pₙ A φₙ = Pₙ f` is uniquely
-solvable, the inverses of `1 - Pₙ A` are uniformly bounded, and the collocation solution
-`φₙ = (1 - Pₙ A)⁻¹ (Pₙ f)` of `φ - A φ = f` satisfies `‖φₙ - φ‖ ≤ C ‖Pₙ φ - φ‖`. -/
+/-- *Collocation with linear splines.* Let {lean}`A` be a compact operator on
+$`C([a, b], \mathbb{k})` with $`1 - A` injective, and let $`P_n` be piecewise linear interpolation
+on meshes of $`[a, b]` whose widths tend to $`0`. Then for large $`n` the collocation equation
+$`\varphi_n - P_n A \varphi_n = P_n f` is uniquely solvable, the inverses of $`1 - P_n A` are
+uniformly bounded, and the collocation solution $`\varphi_n = (1 - P_n A)^{-1} (P_n f)` of
+$`\varphi - A \varphi = f` satisfies $`\|\varphi_n - \varphi\| \le C \|P_n \varphi - \varphi\|`. -/
 theorem pwLinear_collocation_tendsto (hab : a < b) {N : ℕ → ℕ}
     {t : (n : ℕ) → Fin (N n + 1) → ℝ} (ht : ∀ n, StrictMono (t n)) (ht0 : ∀ n, t n 0 = a)
     (ht1 : ∀ n, t n (Fin.last (N n)) = b)

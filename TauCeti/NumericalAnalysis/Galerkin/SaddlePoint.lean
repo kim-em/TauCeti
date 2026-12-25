@@ -10,55 +10,62 @@ public import Mathlib.Analysis.Normed.Operator.Bilinear
 import TauCeti.Analysis.Normed.Module.Dual.Reflexive.Basic
 import TauCeti.Analysis.Normed.Module.Dual.Reflexive.Submodule
 import TauCeti.NumericalAnalysis.Galerkin.WellPosedness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Saddle-point problems
 
-Given bounded bilinear forms `a` on `V × V` and `b` on `V × Q`, bundled as
-`A : V →L[𝕜] V⋆` and `B : V →L[𝕜] Q⋆` (so `A u v = a(u, v)` and `B v q = b(v, q)`), and data
-`f ∈ V⋆`, `g ∈ Q⋆`, the saddle-point (or mixed) problem asks for `(u, p) ∈ V × Q` with
+Given bounded bilinear forms $`a` on $`V \times V` and $`b` on $`V \times Q`, bundled as $`A`, a
+continuous $`\Bbbk`-linear map from $`V` to $`V^\star` and $`B`, a continuous $`\Bbbk`-linear map
+from $`V` to $`Q^\star` (so $`A(u)(v) = a(u, v)` and $`B(v)(q) = b(v, q)`), and data
+$`f \in V^\star`, $`g \in Q^\star`, the saddle-point (or mixed) problem asks for
+$`(u, p) \in V \times Q` with
 
-* `a(u, v) + b(v, p) = f(v)` for all `v ∈ V`, and
-* `b(u, q) = g(q)` for all `q ∈ Q`.
+* $`a(u, v) + b(v, p) = f(v)` for all $`v \in V`, and
+* $`b(u, q) = g(q)` for all $`q \in Q`.
 
 This is the abstract form of mixed formulations such as the Stokes problem and the mixed form
 of a diffusion problem, and its Galerkin approximation on pairs of subspaces gives mixed finite
 element methods.
 
 The stability of the problem is governed by two inf-sup conditions with explicit constants:
-`α ‖v‖ ≤ ‖a(v, ·)‖` on the kernel `ker B` (the norm being that of the restriction to `ker B`),
-and `β ‖q‖ ≤ ‖b(·, q)‖` on `Q`.
+$`\alpha \|v\| \le \|a(v, \cdot)\|` on the kernel $`\ker B` (the norm being that of the restriction
+to $`\ker B`), and $`\beta \|q\| \le \|b(\cdot, q)\|` on $`Q`.
 
 ## Main definitions and results
 
-* `TauCeti.IsMixedSolution A B f g u p`: `(u, p)` solves the saddle-point problem with data
-  `(f, g)`; `TauCeti.isMixedSolution_iff` states it pointwise.
-* `TauCeti.IsMixedSolution.unique`: if `w ↦ a(w, ·)` is injective as a map from `ker B` to
-  functionals on `ker B`, and `q ↦ b(·, q)` is injective, solutions are unique.
-* `TauCeti.existsUnique_isMixedSolution_iff`: the **Babuška–Brezzi theorem**. For `V` reflexive
-  and `Q` complete, the problem has exactly one solution for all data if and only if `a` satisfies
-  on `ker B` the two conditions of the Banach–Nečas–Babuška theorem and `b` satisfies the inf-sup
-  condition.
-* `TauCeti.existsUnique_isMixedSolution_of_coercive`: over the reals, coercivity of `a` on
-  `ker B` and the inf-sup condition on `b` give exactly one solution for all data.
-* `TauCeti.norm_le_of_isMixedSolution`: the a priori bounds
-  `‖u‖ ≤ ‖f‖ / α + (1 + ‖A‖ / α) ‖g‖ / β` and
-  `‖p‖ ≤ (1 + ‖A‖ / α) ‖f‖ / β + (‖A‖ / β²) (1 + ‖A‖ / α) ‖g‖`
-  when `V` is reflexive and both inf-sup conditions hold.
+* {forward}`TauCeti.IsMixedSolution` applied to $`A, B, f, g, u, p`: $`(u, p)` solves the
+  saddle-point problem with data $`(f, g)`; {forward}`TauCeti.isMixedSolution_iff` states it
+  pointwise.
+* {forward}`TauCeti.IsMixedSolution.unique`: if $`w \mapsto a(w, \cdot)` is injective as a map from
+  $`\ker B` to functionals on $`\ker B`, and $`q \mapsto b(\cdot, q)` is injective, solutions are
+  unique.
+* {forward}`TauCeti.existsUnique_isMixedSolution_iff`: the *Babuška–Brezzi theorem*. For $`V`
+  reflexive and $`Q` complete, the problem has exactly one solution for all data if and only if $`a`
+  satisfies on $`\ker B` the two conditions of the Banach–Nečas–Babuška theorem and $`b` satisfies
+  the inf-sup condition.
+* {forward}`TauCeti.existsUnique_isMixedSolution_of_coercive`: over the reals, coercivity of $`a` on
+  $`\ker B` and the inf-sup condition on $`b` give exactly one solution for all data.
+* {forward}`TauCeti.norm_le_of_isMixedSolution`: the a priori bounds
+  $`\|u\| \le \|f\| / \alpha + (1 + \|A\| / \alpha) \|g\| / \beta` and
+  $`\|p\| \le (1 + \|A\| / \alpha) \|f\| / \beta + (\|A\| / \beta^2) (1 + \|A\| / \alpha) \|g\|`
+  when $`V` is reflexive and both inf-sup conditions hold.
 
-The a priori bounds and the existence half of the Babuška–Brezzi theorem lift `g` through `B` by
-`TauCeti.exists_apply_eq_and_mul_norm_le_of_mul_norm_le_norm_flip`, which needs the
-reflexivity of `V` only. Existence then solves the problem on `ker B` by the Banach–Nečas–Babuška
-theorem `ContinuousLinearMap.bijective_iff_infSup` and recovers `p` from
-`TauCeti.range_flip_eq_orthogonalBilin_ker`: a functional vanishing on `ker B` is `b(·, q)` for
-some `q`. Conversely, unique solvability makes `B` onto `Q⋆`, and the open mapping theorem turns
-this into the inf-sup condition for `b`.
+The a priori bounds and the existence half of the Babuška–Brezzi theorem lift $`g` through $`B` by
+{name}`TauCeti.exists_apply_eq_and_mul_norm_le_of_mul_norm_le_norm_flip`, which needs the
+reflexivity of $`V` only. Existence then solves the problem on $`\ker B` by the Banach–Nečas–Babuška
+theorem {name}`ContinuousLinearMap.bijective_iff_infSup` and recovers $`p` from
+{name}`TauCeti.range_flip_eq_orthogonalBilin_ker`: a functional vanishing on $`\ker B` is
+$`b(\cdot, q)` for some $`q`. Conversely, unique solvability makes $`B` onto $`Q^\star`, and the
+open mapping theorem turns this into the inf-sup condition for $`b`.
 
 ## References
 
 * A. Ern and J.-L. Guermond, *Finite Elements II: Galerkin Approximation, Elliptic and Mixed
   PDEs*, Springer, 2021: Theorem 49.13 and (49.38).
-* D. Boffi, F. Brezzi and M. Fortin, *Mixed Finite Element Methods and Applications*,
+* D. Boffi, F. Brezzi and M. Fortin, _Mixed Finite Element Methods and Applications_,
   Springer, 2013, §4.2.
 -/
 
@@ -76,18 +83,18 @@ variable {𝕜 V Q : Type*} [NontriviallyNormedField 𝕜]
   {f f' : StrongDual 𝕜 V} {g g' : StrongDual 𝕜 Q} {u u' : V} {p p' : Q}
 
 variable (A B f g u p) in
-/-- `(u, p)` solves the saddle-point problem with data `(f, g)` for the bilinear forms
-`a(u, v) = A u v` and `b(v, q) = B v q`: `a(u, v) + b(v, p) = f(v)` for all `v` and
-`b(u, q) = g(q)` for all `q`. Both equations are stated as equalities of functionals;
-`TauCeti.isMixedSolution_iff` gives the pointwise form. -/
+/-- $`(u, p)` solves the saddle-point problem with data $`(f, g)` for the bilinear forms
+$`a(u, v) = A(u)(v)` and $`b(v, q) = B(v)(q)`: $`a(u, v) + b(v, p) = f(v)` for all $`v` and
+$`b(u, q) = g(q)` for all $`q`. Both equations are stated as equalities of functionals;
+{forward}`TauCeti.isMixedSolution_iff` gives the pointwise form. -/
 structure IsMixedSolution : Prop where
-  /-- The first equation, `a(u, ·) + b(·, p) = f`. -/
+  /-- The first equation, $`a(u, \cdot) + b(\cdot, p) = f`. -/
   first : A u + B.flip p = f
-  /-- The second equation (the constraint), `b(u, ·) = g`. -/
+  /-- The second equation (the constraint), $`b(u, \cdot) = g`. -/
   second : B u = g
 
-/-- The pointwise form of the saddle-point problem: `a(u, v) + b(v, p) = f(v)` for all `v` and
-`b(u, q) = g(q)` for all `q`. -/
+/-- The pointwise form of the saddle-point problem: $`a(u, v) + b(v, p) = f(v)` for all $`v` and
+$`b(u, q) = g(q)` for all $`q`. -/
 theorem isMixedSolution_iff :
     IsMixedSolution A B f g u p ↔ (∀ v, A u v + B v p = f v) ∧ ∀ q, B u q = g q := by
   refine ⟨fun h ↦ ⟨fun v ↦ ?_, fun q ↦ ?_⟩, fun h ↦ ⟨?_, ?_⟩⟩
@@ -106,9 +113,9 @@ theorem IsMixedSolution.sub (h : IsMixedSolution A B f g u p)
   first := by rw [map_sub, map_sub, ← h.first, ← h'.first]; abel
   second := by rw [map_sub, h.second, h'.second]
 
-/-- **Uniqueness for the saddle-point problem.** If `w ∈ ker B` with `a(w, v) = 0` for all
-`v ∈ ker B` forces `w = 0`, and `q ↦ b(·, q)` is injective, then the saddle-point problem has at
-most one solution for given data. -/
+/-- *Uniqueness for the saddle-point problem.* If $`w \in \ker B` with $`a(w, v) = 0` for all
+$`v \in \ker B` forces $`w = 0`, and $`q \mapsto b(\cdot, q)` is injective, then the saddle-point
+problem has at most one solution for given data. -/
 theorem IsMixedSolution.unique
     (hA : ∀ w ∈ B.ker, (∀ v ∈ B.ker, A w v = 0) → w = 0)
     (hB : Injective B.flip) (h : IsMixedSolution A B f g u p)
@@ -132,11 +139,12 @@ variable {𝕜 V Q : Type*} [RCLike 𝕜]
   {A : V →L[𝕜] StrongDual 𝕜 V} {B : V →L[𝕜] StrongDual 𝕜 Q}
   {f : StrongDual 𝕜 V} {g : StrongDual 𝕜 Q} {u : V} {p : Q}
 
-/-- **A priori bounds for the saddle-point problem.** Let `V` be reflexive, let `a` satisfy the
-inf-sup condition `α ‖v‖ ≤ ‖a(v, ·)|_{ker B}‖` on `ker B`, and let `b` satisfy the inf-sup
-condition `β ‖q‖ ≤ ‖b(·, q)‖` with `0 < α` and `0 < β`. Then every solution `(u, p)` with data
-`(f, g)` satisfies `‖u‖ ≤ ‖f‖ / α + (1 + ‖A‖ / α) ‖g‖ / β` and
-`‖p‖ ≤ (1 + ‖A‖ / α) ‖f‖ / β + (‖A‖ / β²) (1 + ‖A‖ / α) ‖g‖`.
+/-- *A priori bounds for the saddle-point problem.* Let {lean}`V` be reflexive, let $`a` satisfy the
+inf-sup condition $`\alpha \|v\| \le \|a(v, \cdot)|_{\ker B}\|` on $`\ker B`, and let $`b` satisfy
+the inf-sup condition $`\beta \|q\| \le \|b(\cdot, q)\|` with $`0 < \alpha` and $`0 < \beta`. Then
+every solution $`(u, p)` with data $`(f, g)` satisfies
+$`\|u\| \le \|f\| / \alpha + (1 + \|A\| / \alpha) \|g\| / \beta` and
+$`\|p\| \le (1 + \|A\| / \alpha) \|f\| / \beta + (\|A\| / \beta^2) (1 + \|A\| / \alpha) \|g\|`.
 Ern–Guermond II, Theorem 49.13, (49.38a) and (49.38b). -/
 theorem norm_le_of_isMixedSolution (hV : Surjective (inclusionInDoubleDual 𝕜 V)) {α β : ℝ}
     (hα : 0 < α) (hβ : 0 < β)
@@ -187,7 +195,7 @@ variable {𝕜 V Q : Type*} [RCLike 𝕜]
   {A : V →L[𝕜] StrongDual 𝕜 V} {B : V →L[𝕜] StrongDual 𝕜 Q}
 
 variable (A B) in
-/-- The restriction `w ↦ a(w, ·)|_{ker B}` of `a` to `ker B × ker B`. -/
+/-- The restriction $`w \mapsto a(w, \cdot)|_{\ker B}` of $`a` to $`\ker B \times \ker B`. -/
 private noncomputable def kerRestrict : B.ker →L[𝕜] StrongDual 𝕜 B.ker :=
   (ContinuousLinearMap.precomp 𝕜 B.ker.subtypeL).comp (A.comp B.ker.subtypeL)
 
@@ -196,8 +204,8 @@ private theorem kerRestrict_apply (v : B.ker) : kerRestrict A B v = (A v).comp B
   ext
   simp [kerRestrict]
 
-/-- On a reflexive `V`, the conditions on `a` in the Babuška–Brezzi theorem are the conditions of
-the Banach–Nečas–Babuška theorem for the restriction of `a` to `ker B`. -/
+/-- On a reflexive {lean}`V`, the conditions on $`a` in the Babuška–Brezzi theorem are the
+conditions of the Banach–Nečas–Babuška theorem for the restriction of $`a` to $`\ker B`. -/
 private theorem bijective_kerRestrict_iff (hV : Surjective (inclusionInDoubleDual 𝕜 V)) :
     Bijective (kerRestrict A B) ↔
       (∃ α > 0, ∀ v : B.ker, α * ‖v‖ ≤ ‖(A v).comp B.ker.subtypeL‖) ∧
@@ -208,8 +216,8 @@ private theorem bijective_kerRestrict_iff (hV : Surjective (inclusionInDoubleDua
   rw [(kerRestrict A B).bijective_iff_infSup (B.ker.surjective_inclusionInDoubleDual hK hV)]
   simp
 
-/-- Under the inf-sup condition on `b`, the first equation can be solved for `p` once `a(u, ·) - f`
-vanishes on `ker B`. -/
+/-- Under the inf-sup condition on $`b`, the first equation can be solved for $`p` once
+$`a(u, \cdot) - f` vanishes on $`\ker B`. -/
 private theorem exists_add_flip_eq [CompleteSpace Q] (hV : Surjective (inclusionInDoubleDual 𝕜 V))
     {β : ℝ} (hβ : 0 < β) (hB : ∀ q, β * ‖q‖ ≤ ‖B.flip q‖) {f : StrongDual 𝕜 V} {u : V}
     (hu : ∀ v ∈ B.ker, A u v = f v) : ∃ p, A u + B.flip p = f := by
@@ -222,7 +230,7 @@ private theorem exists_add_flip_eq [CompleteSpace Q] (hV : Surjective (inclusion
   exact ⟨p, by rw [ContinuousLinearMap.coe_coe] at hp; rw [hp, add_sub_cancel]⟩
 
 /-- The forward half of the Babuška–Brezzi theorem: unique solvability for all data makes the
-restriction of `a` to `ker B` bijective and gives the inf-sup condition for `b`. -/
+restriction of $`a` to $`\ker B` bijective and gives the inf-sup condition for $`b`. -/
 private theorem bijective_kerRestrict_of_existsUnique [CompleteSpace Q]
     (hV : Surjective (inclusionInDoubleDual 𝕜 V))
     (hsol : ∀ f g, ∃! up : V × Q, IsMixedSolution A B f g up.1 up.2) :
@@ -249,8 +257,8 @@ private theorem bijective_kerRestrict_of_existsUnique [CompleteSpace Q]
     rw [← hf v]
     simpa [hv] using congr($(h.first) (v : V))
 
-/-- The reverse half of the Babuška–Brezzi theorem: if the restriction of `a` to `ker B` is
-bijective and `b` satisfies the inf-sup condition, the problem is uniquely solvable. -/
+/-- The reverse half of the Babuška–Brezzi theorem: if the restriction of $`a` to $`\ker B` is
+bijective and $`b` satisfies the inf-sup condition, the problem is uniquely solvable. -/
 private theorem existsUnique_of_bijective_kerRestrict [CompleteSpace Q]
     (hV : Surjective (inclusionInDoubleDual 𝕜 V)) (hbij : Bijective (kerRestrict A B)) {β : ℝ}
     (hβ : 0 < β) (hB : ∀ q, β * ‖q‖ ≤ ‖B.flip q‖) (f : StrongDual 𝕜 V) (g : StrongDual 𝕜 Q) :
@@ -275,13 +283,14 @@ private theorem existsUnique_of_bijective_kerRestrict [CompleteSpace Q]
 
 variable [CompleteSpace Q]
 
-/-- **The Babuška–Brezzi theorem.** Let `V` be reflexive and `Q` complete. The saddle-point
-problem has exactly one solution for all data `(f, g)` if and only if
+/-- *The Babuška–Brezzi theorem.* Let {lean}`V` be reflexive and {lean}`Q` complete. The
+saddle-point problem has exactly one solution for all data $`(f, g)` if and only if
 
-* `a` satisfies on `ker B` the two conditions of the Banach–Nečas–Babuška theorem: the inf-sup
-  condition `α ‖v‖ ≤ ‖a(v, ·)|_{ker B}‖` for `v ∈ ker B` with some `α > 0`, and, for
-  `w ∈ ker B`, `a(v, w) = 0` for all `v ∈ ker B` forces `w = 0`; and
-* `b` satisfies the inf-sup condition `β ‖q‖ ≤ ‖b(·, q)‖` with some `β > 0`.
+* $`a` satisfies on $`\ker B` the two conditions of the Banach–Nečas–Babuška theorem: the inf-sup
+  condition $`\alpha \|v\| \le \|a(v, \cdot)|_{\ker B}\|` for $`v \in \ker B` with some
+  $`\alpha > 0`, and, for $`w \in \ker B`, $`a(v, w) = 0` for all $`v \in \ker B` forces $`w = 0`;
+  and
+* $`b` satisfies the inf-sup condition $`\beta \|q\| \le \|b(\cdot, q)\|` with some $`\beta > 0`.
 
 Ern–Guermond II, Theorem 49.13, which assumes both spaces reflexive. -/
 theorem existsUnique_isMixedSolution_iff (hV : Surjective (inclusionInDoubleDual 𝕜 V))
@@ -301,10 +310,10 @@ section Coercive
 variable {V Q : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup Q]
   [NormedSpace ℝ Q] [CompleteSpace Q]
 
-/-- **Well-posedness under coercivity on the kernel.** Let `V` be a reflexive real space and `Q`
-complete. If `a` is coercive on `ker B`, `α ‖v‖² ≤ a(v, v)` with `α > 0`, and `b` satisfies the
-inf-sup condition `β ‖q‖ ≤ ‖b(·, q)‖` with `β > 0`, then the saddle-point problem has exactly one
-solution for all data. -/
+/-- *Well-posedness under coercivity on the kernel.* Let {lean}`V` be a reflexive real space and
+{lean}`Q` complete. If $`a` is coercive on $`\ker B`, $`\alpha \|v\|^2 \le a(v, v)` with
+$`\alpha > 0`, and $`b` satisfies the inf-sup condition $`\beta \|q\| \le \|b(\cdot, q)\|` with
+$`\beta > 0`, then the saddle-point problem has exactly one solution for all data. -/
 theorem existsUnique_isMixedSolution_of_coercive (hV : Surjective (inclusionInDoubleDual ℝ V))
     (A : V →L[ℝ] StrongDual ℝ V) (B : V →L[ℝ] StrongDual ℝ Q) {α β : ℝ} (hα : 0 < α)
     (hβ : 0 < β) (hA : ∀ v ∈ B.ker, α * ‖v‖ ^ 2 ≤ A v v) (hB : ∀ q, β * ‖q‖ ≤ ‖B.flip q‖)

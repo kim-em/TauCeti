@@ -11,52 +11,56 @@ public import TauCeti.NumberTheory.UnitEquation.SubspaceCover
 
 import TauCeti.Analysis.SpecialFunctions.Choose
 import TauCeti.NumberTheory.UnitEquation.Specialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The explicit bound for nondegenerate solutions of unit equations
 
-Evertse, Schlickewei and Schmidt prove that over a field `K` of characteristic zero, for a
-subgroup `Γ ≤ (Kˣ)ⁿ` of rank at most `r`, the equation `a₁x₁ + ⋯ + aₙxₙ = 1` has at most
-`exp ((6n)^(3n) (r + 1))` nondegenerate solutions `x ∈ Γ` (their Theorem 1.1). They deduce it
-from their subspace theorem for unit equations over the algebraic closure `Q` of `ℚ` (their
-Theorem 2.1, at zero perturbation): for `m ≥ 2` and a subgroup of `(Qˣ)ᵐ` of rank at most `s`,
-the solutions of `y₁ + ⋯ + yₘ = 1` lie in at most `exp ((5m)^(3m) (s + 1))` proper linear
-subspaces of `Qᵐ`.
+Evertse, Schlickewei and Schmidt prove that over a field $`K` of characteristic zero, for a subgroup
+$`\Gamma \le (K^x)^n` of rank at most $`r`, the equation $`a_1x_1 + \cdots + a_nx_n = 1` has at most
+$`\exp ((6n)^{3n} (r + 1))` nondegenerate solutions $`x \in \Gamma` (their Theorem 1.1). They deduce
+it from their subspace theorem for unit equations over the algebraic closure $`Q` of $`\mathbb{Q}`
+(their Theorem 2.1, at zero perturbation): for $`m \ge 2` and a subgroup of $`(Q^x)^m` of rank at
+most $`s`, the solutions of $`y_1 + \cdots + y_m = 1` lie in at most $`\exp ((5m)^{3m} (s + 1))`
+proper linear subspaces of $`Q^m`.
 
-`TauCeti.encard_isNondegenerateSolution_le_of_subspaceCover` performs the combinatorial
-deduction for any cover bound `N`, producing the recursive bound
-`TauCeti.unitEquationNondegenerateBound N n r`. This file evaluates that recursion for a cover
-bound `N m s ≤ exp ((5m)^(3m) (s + 1))` and shows that it stays below
-`exp ((6n)^(3n) (r + 1))`. Each step of the recursion, in `n` unknowns and rank `r`, multiplies
-the cover bound in `n` unknowns at rank `r + 1` by a sum over the possible index sets `I` of a
+{name}`TauCeti.encard_isNondegenerateSolution_le_of_subspaceCover` performs the combinatorial
+deduction for any cover bound $`N`, producing the recursive bound
+{forward_lean}`TauCeti.unitEquationNondegenerateBound N n r`. This file evaluates that recursion for
+a cover bound $`N m s \le \exp ((5m)^{3m} (s + 1))` and shows that it stays below
+$`\exp ((6n)^{3n} (r + 1))`. Each step of the recursion, in $`n` unknowns and rank $`r`, multiplies
+the cover bound in $`n` unknowns at rank $`r + 1` by a sum over the possible index sets $`I` of a
 minimal vanishing subsum of the homogeneous linear relation supplied by a covering subspace. There
-are at most `2ⁿ` such index sets, and the summand for `I` is the product of the two bounds at rank
-`r + 1` in `|I| - 1` and `n - |I| + 1` unknowns. The increase of the base from `5n` to `6n` absorbs
-these factors and the increase of the rank.
+are at most $`2^n` such index sets, and the summand for $`I` is the product of the two bounds at
+rank $`r + 1` in $`|I| - 1` and $`n - |I| + 1` unknowns. The increase of the base from $`5n` to
+$`6n` absorbs these factors and the increase of the rank.
 
-The subspace theorem enters as a hypothesis, `TauCeti.IsUnitEquationCoverBound` for the cover bound
-`⌊exp ((5m)^(3m) (s + 1))⌋₊`: this file does not prove it, and it does not extend to arbitrary
-fields of positive characteristic. The bound is stated twice. The first version is conditional on a
-cover bound over the field `K` itself. The second assumes the cover bound only over an algebraically
-closed field `L`, such as `AlgebraicClosure ℚ` as in the cited Theorem 2.1, and transfers the
-resulting bound to every domain `K` sharing a subfield with `L` by specialization
-(`TauCeti.encard_isNondegenerateSolution_le_of_isAlgClosed`). Each version bounds the whole solution
-set by `⌊exp ((6n)^(3n) (r + 1))⌋₊` and then every finite set of solutions by
-`exp ((6n)^(3n) (r + 1))`.
+The subspace theorem enters as a hypothesis, {name}`TauCeti.IsUnitEquationCoverBound` for the cover
+bound $`\lfloor\exp ((5m)^{3m} (s + 1))\rfloor_+`: this file does not prove it, and it does not
+extend to arbitrary fields of positive characteristic. The bound is stated twice. The first version
+is conditional on a cover bound over the field $`K` itself. The second assumes the cover bound only
+over an algebraically closed field $`L`, such as the algebraic closure of $`\mathbb{Q}` as in the
+cited Theorem 2.1, and transfers the resulting bound to every domain $`K` sharing a subfield with
+$`L` by specialization ({name}`TauCeti.encard_isNondegenerateSolution_le_of_isAlgClosed`). Each
+version bounds the whole solution set by $`\lfloor\exp ((6n)^{3n} (r + 1))\rfloor_+` and then every
+finite set of solutions by $`\exp ((6n)^{3n} (r + 1))`.
 
 ## Main results
 
-* `TauCeti.unitEquationNondegenerateBound_le_exp`: if `N m s ≤ exp ((5m)^(3m) (s + 1))` for
-  `2 ≤ m ≤ n` and `m + s ≤ n + r + 1`, then
-  `unitEquationNondegenerateBound N n r ≤ exp ((6n)^(3n) (r + 1))`.
-* `TauCeti.encard_isNondegenerateSolution_le_floor_exp_of_subspaceCover`: the
-  Evertse–Schlickewei–Schmidt bound `⌊exp ((6n)^(3n) (r + 1))⌋₊` for the set of nondegenerate
-  solutions in `Γ ≤ (Kˣ)ⁿ` of rank at most `r`, assuming their cover bound over `K`.
-* `TauCeti.card_isNondegenerateSolution_le_exp_of_subspaceCover`: its corollary
-  `#M ≤ exp ((6n)^(3n) (r + 1))` for every finite set `M` of such solutions.
-* `TauCeti.encard_isNondegenerateSolution_le_floor_exp_of_subspaceCover_of_isAlgClosed` and
-  `TauCeti.card_isNondegenerateSolution_le_exp_of_subspaceCover_of_isAlgClosed`: the same bounds
-  over a domain `K`, assuming the cover bound over an algebraically closed field `L`, both
+* {forward}`TauCeti.unitEquationNondegenerateBound_le_exp`: if $`N m s \le \exp ((5m)^{3m} (s + 1))`
+  for $`2 \le m \le n` and $`m + s \le n + r + 1`, then
+  {forward_lean (ns := TauCeti)}`unitEquationNondegenerateBound N n r ≤ Real.exp ((6 * n) ^ (3 * n) * (r + 1))`.
+* {forward}`TauCeti.encard_isNondegenerateSolution_le_floor_exp_of_subspaceCover`: the
+  Evertse–Schlickewei–Schmidt bound $`\lfloor\exp ((6n)^{3n} (r + 1))\rfloor_+` for the set of
+  nondegenerate solutions in $`\Gamma \le (K^x)^n` of rank at most $`r`, assuming their cover bound
+  over $`K`.
+* {forward}`TauCeti.card_isNondegenerateSolution_le_exp_of_subspaceCover`: its corollary
+  $`\#M \le \exp ((6n)^{3n} (r + 1))` for every finite set $`M` of such solutions.
+* {forward}`TauCeti.encard_isNondegenerateSolution_le_floor_exp_of_subspaceCover_of_isAlgClosed` and
+  {forward}`TauCeti.card_isNondegenerateSolution_le_exp_of_subspaceCover_of_isAlgClosed`: the same
+  bounds over a domain $`K`, assuming the cover bound over an algebraically closed field $`L`, both
   algebras over a common field.
 
 ## References
@@ -74,8 +78,8 @@ namespace TauCeti
 
 universe u v w
 
-/-- The numerical inequality behind one step of the recursion, in `n + 2` unknowns:
-`2 (5(n+2))^(3(n+2)) + (n + 2) + 4 (6(n+1))^(3(n+1)) ≤ (6(n+2))^(3(n+2))`. -/
+/-- The numerical inequality behind one step of the recursion, in $`n + 2` unknowns:
+$`2 (5(n+2))^{3(n+2)} + (n + 2) + 4 (6(n+1))^{3(n+1)} \le (6(n+2))^{3(n+2)}`. -/
 private lemma two_mul_five_mul_pow_add_le_six_mul_pow (n : ℕ) :
     2 * (5 * (n + 2 : ℕ) : ℝ) ^ (3 * (n + 2)) + (n + 2 : ℕ) +
         4 * (6 * (n + 1 : ℕ) : ℝ) ^ (3 * (n + 1)) ≤
@@ -117,11 +121,11 @@ private lemma two_mul_five_mul_pow_add_le_six_mul_pow (n : ℕ) :
   rw [hQ]
   linarith [hn]
 
-/-- **The explicit Evertse–Schlickewei–Schmidt bound.** If the cover bound in `m` unknowns and
-rank `s` is at most `exp ((5m)^(3m) (s + 1))` whenever `2 ≤ m ≤ n` and `m + s ≤ n + r + 1`, a
+/-- *The explicit Evertse–Schlickewei–Schmidt bound.* If the cover bound in $`m` unknowns and rank
+$`s` is at most $`\exp ((5m)^{3m} (s + 1))` whenever $`2 \le m \le n` and $`m + s \le n + r + 1`, a
 range containing all cases the recursion reaches, then the bound
-`unitEquationNondegenerateBound N n r` for the number of nondegenerate solutions in `n` unknowns
-and rank `r` is at most `exp ((6n)^(3n) (r + 1))`. -/
+{lean}`unitEquationNondegenerateBound N n r` for the number of nondegenerate solutions in {lean}`n`
+unknowns and rank {lean}`r` is at most $`\exp ((6n)^{3n} (r + 1))`. -/
 theorem unitEquationNondegenerateBound_le_exp {N : ℕ → ℕ → ℕ} (n r : ℕ)
     (hN : ∀ m s, 2 ≤ m → m ≤ n → m + s ≤ n + r + 1 →
       (N m s : ℝ) ≤ exp ((5 * m : ℝ) ^ (3 * m) * (s + 1))) :
@@ -176,14 +180,16 @@ theorem unitEquationNondegenerateBound_le_exp {N : ℕ → ℕ → ℕ} (n r : �
         nlinarith [mul_le_mul_of_nonneg_right hkey (by positivity : (0 : ℝ) ≤ r + 1),
           (Nat.cast_nonneg _ : (0 : ℝ) ≤ (n + 2 : ℕ)), (r.cast_nonneg : (0 : ℝ) ≤ r)]
 
-/-- **The Evertse–Schlickewei–Schmidt bound, from the subspace theorem for unit equations.**
-Suppose that `⌊exp ((5m)^(3m) (s + 1))⌋₊` bounds the subspace covers for unit equations over `K`
-(`TauCeti.IsUnitEquationCoverBound`): for every `m ≥ 2` and every subgroup of `(Fin m → Kˣ)` of
-rank at most `s` over `ℤ`, the nondegenerate solutions `y` of `y₁ + ⋯ + yₘ = 1` in it lie in the
-union of at most `exp ((5m)^(3m) (s + 1))` proper subspaces of `Fin m → K`. Then for a subgroup
-`Γ ≤ (ι → Kˣ)` of rank at most `r` and any coefficients `a`, the set of nondegenerate solutions
-`x ∈ Γ` of `∑ aᵢxᵢ = 1` has at most `⌊exp ((6n)^(3n) (r + 1))⌋₊` elements, where `n` is the
-number of unknowns. The cover bound is a hypothesis, not proved here. -/
+/-- *The Evertse–Schlickewei–Schmidt bound, from the subspace theorem for unit equations.* Suppose
+that $`\lfloor\exp ((5m)^{3m} (s + 1))\rfloor_+` bounds the subspace covers for unit equations over
+{lean}`K` ({name}`TauCeti.IsUnitEquationCoverBound`): for every $`m \ge 2` and every subgroup of
+$`(\operatorname{Fin}(m) \to K^\times)` of rank at most $`s` over $`\mathbb{Z}`, the nondegenerate
+solutions $`y` of $`y_1 + \cdots + y_m = 1` in it lie in the union of at most
+$`\exp ((5m)^{3m} (s + 1))` proper subspaces of {forward_lean}`Fin m → K`. Then for a subgroup
+$`\Gamma \le (\iota \to K^x)` of rank at most {lean}`r` and any coefficients {lean}`a`, the set of
+nondegenerate solutions $`x \in \Gamma` of $`\sum_i a_i x_i = 1` has at most
+$`\lfloor\exp ((6n)^{3n} (r + 1))\rfloor_+` elements, where $`n` is the number of unknowns. The
+cover bound is a hypothesis, not proved here. -/
 theorem encard_isNondegenerateSolution_le_floor_exp_of_subspaceCover {K : Type u} [Field K]
     (hN : IsUnitEquationCoverBound K fun m s ↦ ⌊exp ((5 * m : ℝ) ^ (3 * m) * (s + 1))⌋₊)
     {ι : Type v} [Fintype ι] (Γ : Subgroup (ι → Kˣ)) {r : ℕ}
@@ -194,11 +200,12 @@ theorem encard_isNondegenerateSolution_le_floor_exp_of_subspaceCover {K : Type u
     Nat.le_floor <| unitEquationNondegenerateBound_le_exp _ r fun _ _ _ _ _ ↦
       Nat.floor_le (exp_pos _).le
 
-/-- **The Evertse–Schlickewei–Schmidt bound for finite sets of solutions.** Under the cover
-hypothesis of `TauCeti.encard_isNondegenerateSolution_le_floor_exp_of_subspaceCover`, for a
-subgroup `Γ ≤ (ι → Kˣ)` of rank at most `r` and any coefficients `a`, every finite set of
-nondegenerate solutions `x ∈ Γ` of `∑ aᵢxᵢ = 1` has at most `exp ((6n)^(3n) (r + 1))` elements,
-where `n` is the number of unknowns. The cover bound is a hypothesis, not proved here. -/
+/-- *The Evertse–Schlickewei–Schmidt bound for finite sets of solutions.* Under the cover hypothesis
+of {name}`TauCeti.encard_isNondegenerateSolution_le_floor_exp_of_subspaceCover`, for a subgroup
+$`\Gamma \le (\iota \to K^x)` of rank at most {lean}`r` and any coefficients {lean}`a`, every finite
+set of nondegenerate solutions $`x \in \Gamma` of $`\sum_i a_i x_i = 1` has at most
+$`\exp ((6n)^{3n} (r + 1))` elements, where $`n` is the number of unknowns. The cover bound is a
+hypothesis, not proved here. -/
 theorem card_isNondegenerateSolution_le_exp_of_subspaceCover {K : Type u} [Field K]
     (hN : IsUnitEquationCoverBound K fun m s ↦ ⌊exp ((5 * m : ℝ) ^ (3 * m) * (s + 1))⌋₊)
     {ι : Type v} [Fintype ι] (Γ : Subgroup (ι → Kˣ)) {r : ℕ}
@@ -208,17 +215,22 @@ theorem card_isNondegenerateSolution_le_exp_of_subspaceCover {K : Type u} [Field
   (Nat.le_floor_iff (exp_pos _).le).mp <| Nat.cast_le.mp <| (M.card_le_encard hM).trans
     (encard_isNondegenerateSolution_le_floor_exp_of_subspaceCover hN Γ hΓ a)
 
-/-- **The Evertse–Schlickewei–Schmidt bound over every domain, from the subspace theorem over an
-algebraically closed field.** Let `K` be a domain and `L` an algebraically closed field, both
-algebras over a common field `k`; for instance `K` a field of characteristic zero,
-`L = AlgebraicClosure ℚ` and `k = ℚ`. Suppose that `⌊exp ((5m)^(3m) (s + 1))⌋₊` bounds the
-subspace covers for unit equations over `L` (`TauCeti.IsUnitEquationCoverBound`): for every
-`m ≥ 2` and every subgroup of `(Fin m → Lˣ)` of rank at most `s`, the nondegenerate solutions of
-`y₁ + ⋯ + yₘ = 1` in it lie in the union of at most `exp ((5m)^(3m) (s + 1))` proper subspaces.
-Then for a subgroup `Γ ≤ (ι → Kˣ)` of rank at most `r` and any coefficients `a`, the set of
-nondegenerate solutions `x ∈ Γ` of `∑ aᵢxᵢ = 1` has at most `⌊exp ((6n)^(3n) (r + 1))⌋₊`
-elements, where `n` is the number of unknowns. The cover bound over `L` is a hypothesis, not
-proved here. -/
+/-- *The Evertse–Schlickewei–Schmidt bound over every domain, from the subspace theorem over an
+algebraically closed field.* Let {lean}`K` be a domain and {lean}`L` an algebraically closed field,
+both algebras over a common field {lean}`k`; for instance {lean}`K` a field of characteristic zero,
+{lean}`L` the algebraic closure of $`\mathbb{Q}` (Mathlib's [AlgebraicClosure][AlgebraicClosure])
+and $`k = \mathbb{Q}`. Suppose that
+$`\lfloor\exp ((5m)^{3m} (s + 1))\rfloor_+` bounds the subspace covers for unit equations over
+{lean}`L` ({name}`TauCeti.IsUnitEquationCoverBound`): for every $`m \ge 2` and every subgroup of
+$`(\operatorname{Fin}(m) \to L^\times)` of rank at most $`s`, the nondegenerate solutions of
+$`y_1 + \cdots + y_m = 1` in it lie in the union of at most $`\exp ((5m)^{3m} (s + 1))` proper
+subspaces. Then for a subgroup $`\Gamma \le (\iota \to K^x)` of rank at most {lean}`r` and any
+coefficients {lean}`a`, the set of nondegenerate solutions $`x \in \Gamma` of $`\sum_i a_i x_i = 1`
+has at most $`\lfloor\exp ((6n)^{3n} (r + 1))\rfloor_+` elements, where $`n` is the number of
+unknowns. The cover bound over {lean}`L` is a hypothesis, not proved here.
+
+[AlgebraicClosure]: https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/IsAlgClosed/AlgebraicClosure.html#AlgebraicClosure
+-/
 theorem encard_isNondegenerateSolution_le_floor_exp_of_subspaceCover_of_isAlgClosed (k : Type*)
     [Field k] {K : Type u} {L : Type w} [CommRing K] [IsDomain K] [Field L] [IsAlgClosed L]
     [Algebra k K] [Algebra k L]
@@ -230,12 +242,12 @@ theorem encard_isNondegenerateSolution_le_floor_exp_of_subspaceCover_of_isAlgClo
   encard_isNondegenerateSolution_le_of_isAlgClosed k
     (fun b Δ hΔ ↦ encard_isNondegenerateSolution_le_floor_exp_of_subspaceCover hN Δ hΔ b) a Γ hΓ
 
-/-- **The Evertse–Schlickewei–Schmidt bound for finite sets of solutions over every domain.**
-Under the hypotheses of
-`TauCeti.encard_isNondegenerateSolution_le_floor_exp_of_subspaceCover_of_isAlgClosed`, every
-finite set of nondegenerate solutions `x ∈ Γ` of `∑ aᵢxᵢ = 1` has at most
-`exp ((6n)^(3n) (r + 1))` elements, where `n` is the number of unknowns. The cover bound over `L`
-is a hypothesis, not proved here. -/
+/-- *The Evertse–Schlickewei–Schmidt bound for finite sets of solutions over every domain.* Under
+the hypotheses of
+{name}`TauCeti.encard_isNondegenerateSolution_le_floor_exp_of_subspaceCover_of_isAlgClosed`, every
+finite set of nondegenerate solutions $`x \in \Gamma` of $`\sum_i a_i x_i = 1` has at most
+$`\exp ((6n)^{3n} (r + 1))` elements, where $`n` is the number of unknowns. The cover bound over
+{lean}`L` is a hypothesis, not proved here. -/
 theorem card_isNondegenerateSolution_le_exp_of_subspaceCover_of_isAlgClosed (k : Type*)
     [Field k] {K : Type u} {L : Type w} [CommRing K] [IsDomain K] [Field L] [IsAlgClosed L]
     [Algebra k K] [Algebra k L]

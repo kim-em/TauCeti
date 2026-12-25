@@ -11,38 +11,43 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.Tactic.Positivity
 import TauCeti.Data.Nat.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hierarchical basis of sparse grids
 
-For a level vector `l : Fin d → ℕ` and an index vector `i : Fin d → ℕ`, the tensor-product hat
-function is `φ_{l,i}(x) = ∏ⱼ φ(2^{lⱼ} xⱼ − iⱼ)`, where `φ` is the hat function
-`TauCeti.hatFunction`. It is the piecewise multilinear nodal function of the grid point
-`x_{l,i} = (iⱼ 2^{-lⱼ})ⱼ` on the grid of mesh widths `2^{-lⱼ}`: it is `1` there and vanishes at
-all other points of that grid. The hierarchical increment `W_l` is spanned by the `φ_{l,i}` whose
-indices `iⱼ < 2^{lⱼ}` are all odd; these belong to the grid points of level `l` in the open unit
-cube that are in no coarser grid. For levels `lⱼ ≥ 1` the increment has dimension
-`2^{|l|₁ − d}`.
+For a level vector $`l : \operatorname{Fin}(d) \to \mathbb{N}` and an index vector
+$`i : \operatorname{Fin}(d) \to \mathbb{N}`, the tensor-product hat function is
+$`\varphi_{l,i}(x) = \prod_j \varphi(2^{l_j} x_j - i_j)`, where $`\varphi` is the hat function
+{name}`TauCeti.hatFunction`. It is the piecewise multilinear nodal function of the grid point
+$`x_{l,i} = (i_j 2^{-l_j})_j` on the grid of mesh widths $`2^{-l_j}`: it is $`1` there and vanishes
+at all other points of that grid. The hierarchical increment $`W_l` is spanned by the
+$`\varphi_{l,i}` whose indices $`i_j < 2^{l_j}` are all odd; these belong to the grid points of
+level $`l` in the open unit cube that are in no coarser grid. For levels $`l_j \ge 1` the increment
+has dimension $`2^{|l|_1 - d}`.
 
 ## Main definitions
 
-* `TauCeti.tensorHat l i`: the tensor-product hat function `φ_{l,i}`.
-* `TauCeti.hierarchicalIndices l`: the index set `I_l` of odd `i` with `iⱼ < 2^{lⱼ}`.
-* `TauCeti.incrementSpace l`: the hierarchical increment `W_l`.
+* {forward_lean}`TauCeti.tensorHat l i`: the tensor-product hat function $`\varphi_{l,i}`.
+* {forward_lean}`TauCeti.hierarchicalIndices l`: the index set $`I_l` of odd $`i` with
+  $`i_j < 2^{l_j}`.
+* {forward_lean}`TauCeti.incrementSpace l`: the hierarchical increment $`W_l`.
 
 ## Main results
 
-* `TauCeti.tensorHat_natCast_div_two_pow`: `φ_{l,i}(x_{l,i'})` is `1` if `i = i'` and `0`
-  otherwise.
-* `TauCeti.linearIndependent_tensorHat`: for a fixed level, the functions `φ_{l,i}`, over all
-  index vectors `i`, are linearly independent.
-* `TauCeti.card_hierarchicalIndices`: `#I_l = ∏ⱼ 2^{lⱼ} / 2`.
-* `TauCeti.finrank_incrementSpace`: `dim W_l = 2^{|l|₁ − d}` if all `lⱼ ≥ 1`.
-* `TauCeti.incrementSpace_eq_bot`: `W_l = 0` if some `lⱼ = 0`.
+* {forward}`TauCeti.tensorHat_natCast_div_two_pow`: $`\varphi_{l,i}(x_{l,i'})` is $`1` if $`i = i'`
+  and $`0` otherwise.
+* {forward}`TauCeti.linearIndependent_tensorHat`: for a fixed level, the functions $`\varphi_{l,i}`,
+  over all index vectors $`i`, are linearly independent.
+* {forward}`TauCeti.card_hierarchicalIndices`: $`\#I_l = \prod_j 2^{l_j} / 2`.
+* {forward}`TauCeti.finrank_incrementSpace`: $`\dim W_l = 2^{|l|_1 - d}` if all $`l_j \ge 1`.
+* {forward}`TauCeti.incrementSpace_eq_bot`: $`W_l = 0` if some $`l_j = 0`.
 
 ## References
 
-* H.-J. Bungartz, M. Griebel, *Sparse grids*, Acta Numerica 13 (2004), 147–269, §3:
+* H.-J. Bungartz, M. Griebel, _Sparse grids_, Acta Numerica 13 (2004), 147–269, §3:
   (3.7)–(3.9), p. 156, (3.11) and (3.13), p. 157, and (3.20), p. 158.
 -/
 
@@ -54,8 +59,8 @@ namespace TauCeti
 
 variable {d : ℕ}
 
-/-- The tensor-product hat function `φ_{l,i}(x) = ∏ⱼ φ(2^{lⱼ} xⱼ − iⱼ)` of level `l` and index
-`i`, where `φ` is the hat function `hatFunction`. -/
+/-- The tensor-product hat function $`\varphi_{l,i}(x) = \prod_j \varphi(2^{l_j} x_j - i_j)` of
+level {lean}`l` and index {lean}`i`, where $`\varphi` is the hat function {name}`hatFunction`. -/
 noncomputable def tensorHat (l i : Fin d → ℕ) (x : Fin d → ℝ) : ℝ :=
   ∏ j, hatFunction ((2 : ℝ) ^ l j * x j - i j)
 
@@ -63,9 +68,9 @@ noncomputable def tensorHat (l i : Fin d → ℕ) (x : Fin d → ℝ) : ℝ :=
 theorem tensorHat_def (l i : Fin d → ℕ) (x : Fin d → ℝ) :
     tensorHat l i x = ∏ j, hatFunction ((2 : ℝ) ^ l j * x j - i j) := (rfl)
 
-/-- The tensor-product hat function `φ_{l,i}` is the nodal function of the grid point
-`x_{l,i} = (iⱼ 2^{-lⱼ})ⱼ` among the grid points of level `l`: it is `1` at `x_{l,i}` and `0` at
-`x_{l,i'}` for `i' ≠ i`. -/
+/-- The tensor-product hat function $`\varphi_{l,i}` is the nodal function of the grid point
+$`x_{l,i} = (i_j 2^{-l_j})_j` among the grid points of level {lean}`l`: it is $`1` at $`x_{l,i}` and
+$`0` at $`x_{l,i'}` for $`i' \ne i`. -/
 @[simp]
 theorem tensorHat_natCast_div_two_pow [DecidableEq (Fin d → ℕ)] (l i i' : Fin d → ℕ) :
     tensorHat l i (fun j ↦ (i' j : ℝ) / 2 ^ l j) = if i = i' then 1 else 0 := by
@@ -82,9 +87,9 @@ theorem tensorHat_natCast_div_two_pow [DecidableEq (Fin d → ℕ)] (l i i' : Fi
     exact prod_eq_zero (mem_univ j)
       (hatFunction_intCast_eq_zero (sub_ne_zero.mpr (by exact_mod_cast hj.symm)))
 
-/-- For a fixed level `l`, the tensor-product hat functions `φ_{l,i}`, over all index vectors
-`i`, are linearly independent: evaluation at the grid point `x_{l,i}` isolates the coefficient
-of `φ_{l,i}`. -/
+/-- For a fixed level {lean}`l`, the tensor-product hat functions $`\varphi_{l,i}`, over all index
+vectors $`i`, are linearly independent: evaluation at the grid point $`x_{l,i}` isolates the
+coefficient of $`\varphi_{l,i}`. -/
 theorem linearIndependent_tensorHat (l : Fin d → ℕ) :
     LinearIndependent ℝ (tensorHat l : (Fin d → ℕ) → (Fin d → ℝ) → ℝ) := by
   classical
@@ -95,23 +100,23 @@ theorem linearIndependent_tensorHat (l : Fin d → ℕ) :
   · intro i
     simp
 
-/-- The index set `I_l` of the hierarchical increment of level `l`: the index vectors `i` with
-`iⱼ < 2^{lⱼ}` and `iⱼ` odd for all `j`. -/
+/-- The index set $`I_l` of the hierarchical increment of level {lean}`l`: the index vectors $`i`
+with $`i_j < 2^{l_j}` and $`i_j` odd for all $`j`. -/
 def hierarchicalIndices (l : Fin d → ℕ) : Finset (Fin d → ℕ) :=
   Fintype.piFinset fun j ↦ (range (2 ^ l j)).filter Odd
 
-/-- The defining formula of the index set `I_l`. -/
+/-- The defining formula of the index set $`I_l`. -/
 theorem hierarchicalIndices_def (l : Fin d → ℕ) :
     hierarchicalIndices l = Fintype.piFinset fun j ↦ (range (2 ^ l j)).filter Odd := (rfl)
 
-/-- An index vector is in `I_l` if and only if every `iⱼ` is odd and less than `2^{lⱼ}`. -/
+/-- An index vector is in $`I_l` if and only if every $`i_j` is odd and less than $`2^{l_j}`. -/
 @[simp]
 theorem mem_hierarchicalIndices {l i : Fin d → ℕ} :
     i ∈ hierarchicalIndices l ↔ ∀ j, i j < 2 ^ l j ∧ Odd (i j) := by
   simp [hierarchicalIndices_def]
 
-/-- The index set `I_l` has `∏ⱼ 2^{lⱼ} / 2` elements, with the division of natural numbers: no
-element if some `lⱼ = 0`. -/
+/-- The index set $`I_l` has $`\prod_j 2^{l_j} / 2` elements, with the division of natural numbers:
+no element if some $`l_j = 0`. -/
 @[simp]
 theorem card_hierarchicalIndices (l : Fin d → ℕ) :
     #(hierarchicalIndices l) = ∏ j, 2 ^ l j / 2 := by
@@ -128,8 +133,8 @@ theorem hierarchicalIndices_eq_empty {l : Fin d → ℕ} {j : Fin d} (hj : l j =
   obtain ⟨h0, hodd⟩ := h
   simp [h0] at hodd
 
-/-- The hierarchical increment `W_l` of level `l`: the span of the tensor-product hat functions
-`φ_{l,i}` with `i` in the index set `I_l`. -/
+/-- The hierarchical increment $`W_l` of level {lean}`l`: the span of the tensor-product hat
+functions $`\varphi_{l,i}` with $`i` in the index set $`I_l`. -/
 noncomputable def incrementSpace (l : Fin d → ℕ) : Submodule ℝ ((Fin d → ℝ) → ℝ) :=
   Submodule.span ℝ (tensorHat l '' (hierarchicalIndices l : Set (Fin d → ℕ)))
 
@@ -137,8 +142,8 @@ noncomputable def incrementSpace (l : Fin d → ℕ) : Submodule ℝ ((Fin d →
 theorem incrementSpace_def (l : Fin d → ℕ) : incrementSpace l =
     Submodule.span ℝ (tensorHat l '' (hierarchicalIndices l : Set (Fin d → ℕ))) := (rfl)
 
-/-- The tensor-product hat functions with index in `I_l` are in the hierarchical increment
-`W_l`. -/
+/-- The tensor-product hat functions with index in $`I_l` are in the hierarchical increment
+$`W_l`. -/
 theorem tensorHat_mem_incrementSpace {l i : Fin d → ℕ} (hi : i ∈ hierarchicalIndices l) :
     tensorHat l i ∈ incrementSpace l :=
   Submodule.subset_span (Set.mem_image_of_mem _ hi)
@@ -155,8 +160,8 @@ theorem mem_incrementSpace_iff {l : Fin d → ℕ} {f : (Fin d → ℝ) → ℝ}
   rw [incrementSpace_def]
   exact Submodule.mem_span_image_finset_iff_exists_fun ℝ
 
-/-- The hierarchical increment `W_l` has dimension `#I_l = ∏ⱼ 2^{lⱼ} / 2`, with the division of
-natural numbers, for every level vector `l`. -/
+/-- The hierarchical increment $`W_l` has dimension $`\#I_l = \prod_j 2^{l_j} / 2`, with the
+division of natural numbers, for every level vector {lean}`l`. -/
 theorem finrank_incrementSpace_eq_prod (l : Fin d → ℕ) :
     finrank ℝ (incrementSpace l) = ∏ j, 2 ^ l j / 2 := by
   have hli : LinearIndependent ℝ
@@ -165,8 +170,8 @@ theorem finrank_incrementSpace_eq_prod (l : Fin d → ℕ) :
   rw [incrementSpace_def, Set.image_eq_range, finrank_span_eq_card hli]
   simp
 
-/-- **The dimension of a hierarchical increment**: if all levels `lⱼ` are at least `1`, then
-`W_l` has dimension `2^{|l|₁ − d}`. -/
+/-- *The dimension of a hierarchical increment*: if all levels $`l_j` are at least $`1`, then
+$`W_l` has dimension $`2^{|l|_1 - d}`. -/
 theorem finrank_incrementSpace (l : Fin d → ℕ) (hl : ∀ j, 1 ≤ l j) :
     finrank ℝ (incrementSpace l) = 2 ^ (∑ j, l j - d) := by
   have hsum : ∑ j, l j - d = ∑ j, (l j - 1) := by
@@ -176,8 +181,8 @@ theorem finrank_incrementSpace (l : Fin d → ℕ) (hl : ∀ j, 1 ≤ l j) :
   refine prod_congr rfl fun j _ ↦ ?_
   exact (Nat.pow_sub_one (by decide) (Nat.ne_of_gt (hl j))).symm
 
-/-- If some level `lⱼ` is `0`, the index set `I_l` is empty and the hierarchical increment `W_l`
-is zero: the levels of the dimension formula `finrank_incrementSpace` are one-based. -/
+/-- If some level $`l_j` is $`0`, the index set $`I_l` is empty and the hierarchical increment
+$`W_l` is zero: the levels of the dimension formula {name}`finrank_incrementSpace` are one-based. -/
 theorem incrementSpace_eq_bot {l : Fin d → ℕ} {j : Fin d} (hj : l j = 0) :
     incrementSpace l = ⊥ := by
   simp [incrementSpace_def, hierarchicalIndices_eq_empty hj]

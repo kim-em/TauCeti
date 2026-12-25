@@ -13,34 +13,39 @@ import TauCeti.Analysis.Normed.Lp.ProdLp
 import TauCeti.Analysis.Sobolev.LipschitzDomain.SurfaceMeasure.Growth
 import TauCeti.MeasureTheory.Measure.Typeclasses.Finite
 import TauCeti.Topology.ContinuousOn.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Layer potentials on a `C²` boundary
+# Layer potentials on a $`C^2` boundary
 
-Let `Ω ⊆ ℝ × E` be a `C²` domain with compact boundary `Γ = ∂Ω`, in the plane or in space
-(`dim E = 1` or `2`), with surface measure `σ = TauCeti.boundaryMeasure Ω` and outer unit normal
-`ν = Set.outerUnitNormal Ω`. For a continuous density `φ` on `Γ`, extended by `0` off the boundary
-(`TauCeti.extendBoundary φ`), the single- and double-layer potentials `S φ` and `D φ` are harmonic
-off the boundary, and `S φ` is continuous on the whole space (Kress, Definition 6.14 and the
-remark after it, and Theorem 6.15).
+Let $`\Omega \subseteq \mathbb{R} \times E` be a $`C^2` domain with compact boundary
+$`\Gamma = \partial\Omega`, in the plane or in space ($`\dim E = 1` or $`2`), with surface measure
+$`\sigma` = {name}`TauCeti.boundaryMeasure` $`\Omega` and outer unit normal $`\nu` =
+{name}`Set.outerUnitNormal` $`\Omega`. For a continuous density $`\varphi` on $`\Gamma`, extended by
+$`0` off the boundary ($`\operatorname{extendBoundary}(\varphi)`), the single- and double-layer
+potentials $`S \varphi` and $`D \varphi` are harmonic off the boundary, and $`S \varphi` is
+continuous on the whole space (Kress, Definition 6.14 and the remark after it, and Theorem 6.15).
 
-We apply `TauCeti.harmonicOnNhd_singleLayerPotential`,
-`TauCeti.harmonicOnNhd_doubleLayerPotential` and `TauCeti.continuous_singleLayerPotential` to
-the surface measure carried by the compact boundary. A `C²` domain is a Lipschitz domain, so
-small balls centred on the boundary carry surface measure at most `C r^(d - 1)`, `d = dim ℝ × E`
-(`Set.IsLipschitzDomainWith.exists_boundaryMeasure_closedBall_le`). This exponent exceeds
-`d - 2`, as the continuity of `S φ` requires, and makes `σ` finite. The extended density is
-bounded and continuous on `Γ`, and the outer normal is a continuous unit vector field on `Γ`, so
-`φ` and `φ ν` are bounded and measurable for `σ`.
+We apply {name}`TauCeti.harmonicOnNhd_singleLayerPotential`,
+{name}`TauCeti.harmonicOnNhd_doubleLayerPotential` and
+{name}`TauCeti.continuous_singleLayerPotential` to the surface measure carried by the compact
+boundary. A $`C^2` domain is a Lipschitz domain, so small balls centred on the boundary carry
+surface measure at most $`C r^{d - 1}`, $`d = \dim \mathbb{R} \times E`
+({name}`Set.IsLipschitzDomainWith.exists_boundaryMeasure_closedBall_le`). This exponent exceeds
+$`d - 2`, as the continuity of $`S \varphi` requires, and makes $`\sigma` finite. The extended
+density is bounded and continuous on $`\Gamma`, and the outer normal is a continuous unit vector
+field on $`\Gamma`, so $`\varphi` and $`\varphi \nu` are bounded and measurable for $`\sigma`.
 
 ## Main results
 
-* `TauCeti.harmonicOnNhd_layerPotentials`: on a `C²` domain with compact boundary the layer
-  potentials are harmonic off the boundary, and the single-layer potential is continuous.
+* {forward}`TauCeti.harmonicOnNhd_layerPotentials`: on a $`C^2` domain with compact boundary the
+  layer potentials are harmonic off the boundary, and the single-layer potential is continuous.
 
 ## References
 
-* R. Kress, *Linear Integral Equations*, 3rd ed., Springer, 2014: Definition 6.14 and the remark
+* R. Kress, _Linear Integral Equations_, 3rd ed., Springer, 2014: Definition 6.14 and the remark
   after it, Theorem 6.15.
 -/
 
@@ -56,11 +61,11 @@ open scoped ENNReal NNReal
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {Ω : Set (WithLp 2 (ℝ × E))}
 
-/-- **Layer potentials on a `C²` boundary** in the plane and in space: for a continuous density
-`φ` on the compact boundary of a `C²` domain `Ω ⊆ ℝ × E`, extended by `0`, the single- and
-double-layer potentials against the surface measure (the latter with the outer unit normal) are
-harmonic off the boundary, and the single-layer potential is continuous on the whole space
-(Kress, Definition 6.14 and the remark after it, and Theorem 6.15). -/
+/-- *Layer potentials on a $`C^2` boundary* in the plane and in space: for a continuous density
+{lean}`φ` on the compact boundary of a $`C^2` domain $`\Omega \subseteq \mathbb{R} \times E`,
+extended by $`0`, the single- and double-layer potentials against the surface measure (the latter
+with the outer unit normal) are harmonic off the boundary, and the single-layer potential is
+continuous on the whole space (Kress, Definition 6.14 and the remark after it, and Theorem 6.15). -/
 theorem harmonicOnNhd_layerPotentials (hΩ : Ω.IsC2Domain)
     (hdim : finrank ℝ E = 1 ∨ finrank ℝ E = 2) [CompactSpace (frontier Ω)]
     (φ : C(frontier Ω, ℝ)) :

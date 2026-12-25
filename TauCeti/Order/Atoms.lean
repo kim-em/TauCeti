@@ -10,30 +10,35 @@ public import Mathlib.Order.SupIndep
 public import Mathlib.Order.ModularLattice
 public import Mathlib.Data.Fintype.Powerset
 public import Mathlib.Data.Finset.Max
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite atom decompositions in a complemented modular lattice
 
 In a bounded modular lattice that is complemented and satisfies the descending chain condition,
-every element is the supremum of a finite independent family of atoms: split off an atom `a` of
-the element `x`, meet a complement of `a` with `x`, which the modular law makes a complement of
-`a` inside `x`, and recurse on that strictly smaller element.
+every element is the supremum of a finite independent family of atoms: split off an atom $`a` of
+the element $`x`, meet a complement of $`a` with $`x`, which the modular law makes a complement of
+$`a` inside $`x`, and recurse on that strictly smaller element.
 
-Mathlib proves the corresponding statement for a *complete* lattice, where complementedness gives
+Mathlib proves the corresponding statement for a _complete_ lattice, where complementedness gives
 atomisticity and the decomposition is an arbitrary supremum
-(`exists_sSupIndep_of_sSup_atoms`, made finite by `WellFoundedGT.finite_of_sSupIndep`). The
+({name (scope := "Mathlib.Order.CompactlyGenerated.Basic")}`exists_sSupIndep_of_sSup_atoms`, made
+finite by
+{name (scope := "Mathlib.Order.CompactlyGenerated.Basic")}`WellFoundedGT.finite_of_sSupIndep`). The
 descending chain condition makes the family finite from the start, which is what lattices without
 arbitrary suprema — lattices of subobjects closed under finite meets and joins only — need.
 
 ## Main declarations
 
-* `TauCeti.exists_finset_isAtom_sup_eq`: in a complemented modular lattice satisfying the
+* {forward}`TauCeti.exists_finset_isAtom_sup_eq`: in a complemented modular lattice satisfying the
   descending chain condition, every element is the supremum of a finite independent family of
   atoms.
-* `TauCeti.exists_isCompl_finset_sup_of_isAtom`: if a finite family of atoms has supremum `⊤`, every
-  element has a complement that is the supremum of a subfamily.
-* `TauCeti.exists_subset_supIndep_sup_eq_of_isAtom`: in a modular lattice, a finite family of atoms
-  has an independent subfamily with the same supremum.
+* {forward}`TauCeti.exists_isCompl_finset_sup_of_isAtom`: if a finite family of atoms has supremum
+  $`\top`, every element has a complement that is the supremum of a subfamily.
+* {forward}`TauCeti.exists_subset_supIndep_sup_eq_of_isAtom`: in a modular lattice, a finite family
+  of atoms has an independent subfamily with the same supremum.
 -/
 
 public section
@@ -43,9 +48,9 @@ namespace TauCeti
 variable {L : Type*} [Lattice L] [BoundedOrder L] [IsModularLattice L] [ComplementedLattice L]
   [WellFoundedLT L]
 
-/-- **Finite atom decomposition.** In a bounded modular lattice which is complemented and
+/-- *Finite atom decomposition.* In a bounded modular lattice which is complemented and
 satisfies the descending chain condition, every element is the supremum of a finite independent
-family of atoms. This is semisimplicity for a lattice of subobjects: `x` is the direct sum of
+family of atoms. This is semisimplicity for a lattice of subobjects: {lean}`x` is the direct sum of
 finitely many simple subobjects. -/
 theorem exists_finset_isAtom_sup_eq (x : L) :
     ∃ s : Finset L, (∀ a ∈ s, IsAtom a) ∧ s.SupIndep id ∧ s.sup id = x := by
@@ -68,9 +73,10 @@ section Complement
 
 variable {α : Type*} [Lattice α] [BoundedOrder α] [IsModularLattice α]
 
-/-- **Complements from a generating family of atoms.** In a bounded modular lattice, if a finite
-family of atoms has supremum `⊤`, then every element has a complement that is the supremum of a
-subfamily: a subfamily maximal among those whose supremum is disjoint from the element. -/
+/-- *Complements from a generating family of atoms.* In a bounded modular lattice, if a finite
+family of atoms has supremum {lean}`(⊤ : α)`, then every element has a complement that is the
+supremum of a subfamily: a subfamily maximal among those whose supremum is disjoint from the
+element. -/
 theorem exists_isCompl_finset_sup_of_isAtom {ι : Type*} [Fintype ι] {N : ι → α}
     (hN : ∀ i, IsAtom (N i)) (htop : Finset.univ.sup N = ⊤) (x : α) :
     ∃ s : Finset ι, IsCompl x (s.sup N) := by
@@ -96,7 +102,7 @@ theorem exists_isCompl_finset_sup_of_isAtom {ι : Type*} [Fintype ι] {N : ι �
 
 end Complement
 
-/-- **Independent subfamilies of atoms.** In a modular lattice with a bottom element, a finite
+/-- *Independent subfamilies of atoms.* In a modular lattice with a bottom element, a finite
 family of atoms has an independent subfamily with the same supremum. -/
 theorem exists_subset_supIndep_sup_eq_of_isAtom {α ι : Type*} [Lattice α] [OrderBot α]
     [IsModularLattice α] {N : ι → α} (s : Finset ι) (hN : ∀ i ∈ s, IsAtom (N i)) :

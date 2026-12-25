@@ -13,27 +13,32 @@ import TauCeti.RingTheory.Polynomial.DegreeLT
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Topology.Algebra.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Nodal superconvergence of the scalar discontinuous Galerkin step
 
 For the scalar heat equation on the unit time interval, the discontinuous Galerkin approximation
-of degree less than `q` has error bounded by `C z^q` in the integral norm and by
-`C z^(2q)` at the right endpoint, both for `z ≥ 0`. The latter is a scalar local error estimate
+of degree less than $`q` has error bounded by $`C z^q` in the integral norm and by
+$`C z^{2q}` at the right endpoint, both for $`z \ge 0`. The latter is a scalar local error estimate
 underlying nodal superconvergence in time.
 
 The proof first compares the trial polynomial with the Taylor polynomial of the exact solution.
-The residual of that Taylor polynomial is a fixed monomial times a scalar of order `z^q`.
+The residual of that Taylor polynomial is a fixed monomial times a scalar of order $`z^q`.
 The energy identity controls the response to this residual by comparison with the dG form
 at parameter zero. Testing the error equation with the Taylor polynomial of the adjoint
-exponential then yields another factor of `z^q` at the endpoint.
+exponential then yields another factor of $`z^q` at the endpoint.
 
 ## References
 
-* V. Thomée, *Galerkin Finite Element Methods for Parabolic Problems*, 2nd ed., Springer, 2006,
+* V. Thomée, _Galerkin Finite Element Methods for Parabolic Problems_, 2nd ed., Springer, 2006,
   Chapter 12, especially the duality argument of Theorem 12.3, pp. 211–213.
 * The scalar endpoint estimate is also stated in the prior formalization
-  [lean-NASC](https://github.com/bjbraams/lean-NASC), in `NASC/TimeDependentGalerkin.lean`
-  at commit `92a6dba`.
+  [lean-NASC](https://github.com/bjbraams/lean-NASC), in
+  [NASC/TimeDependentGalerkin.lean][TimeDependentGalerkin] at commit [92a6dba][leanNASC-92a6dba].
+
+[TimeDependentGalerkin]: https://github.com/bjbraams/lean-NASC/blob/92a6dbabd2a62bc8ba107c8959ee0b90a54f70e0/NASC/TimeDependentGalerkin.lean
+[leanNASC-92a6dba]: https://github.com/bjbraams/lean-NASC/tree/92a6dbabd2a62bc8ba107c8959ee0b90a54f70e0
 -/
 
 public section
@@ -44,8 +49,8 @@ open Polynomial Set MeasureTheory
 
 namespace TauCeti
 
-/-- If `U` satisfies the dG variational equation against `p`, the endpoint error times
-`p(1)` equals the integral of the error against `p' - z p`. -/
+/-- If {lean}`U` satisfies the dG variational equation against {lean}`p`, the endpoint error times
+$`p(1)` equals the integral of the error against $`p' - z p`. -/
 theorem sub_exp_mul_eval_one_eq_integral_of_dgHeatForm_eq {z : ℝ} {U p : ℝ[X]}
     (h : dgHeatForm z U p = p.eval 0) :
     (U.eval 1 - Real.exp (-z)) * p.eval 1 =
@@ -70,8 +75,8 @@ theorem sub_exp_mul_eval_one_eq_integral_of_dgHeatForm_eq {z : ℝ} {U p : ℝ[X
   simp only [mul_zero, Real.exp_zero, mul_one] at hFTC
   linarith
 
-/-- The dG form applied to the Taylor polynomial of `exp (-z X)` of degree at most `n`
-equals `p(0)` minus the residual coefficient `(-z)^(n+1)/n!` times the moment against `t^n`. -/
+/-- The dG form applied to the Taylor polynomial of $`\exp(-z(X))` of degree at most {lean}`n`
+equals $`p(0)` minus the residual coefficient $`(-z)^{n+1}/n!` times the moment against $`t^n`. -/
 theorem dgHeatForm_trunc_rescale_neg_exp (z : ℝ) (n : ℕ) (p : ℝ[X]) :
     dgHeatForm z (PowerSeries.trunc (n + 1) (PowerSeries.rescale (-z) (PowerSeries.exp ℝ))) p =
       p.eval 0 - ((-z) ^ (n + 1) / n.factorial) * ∫ t in (0 : ℝ)..1, t ^ n * p.eval t := by
@@ -85,10 +90,10 @@ theorem dgHeatForm_trunc_rescale_neg_exp (z : ℝ) (n : ℕ) (p : ℝ[X]) :
     intervalIntegral.integral_const_mul]
   ring
 
-/-- For `z ≥ 0`, the integral of the absolute difference between the dG solution of order
-`n + 1` and the degree-`n` Taylor polynomial is bounded by `z^(n+1) √(∫ D²)`, where `D`
-has degree less than `n + 1` and solves the zero-parameter variational equation with right-hand
-side `p ↦ ∫ t^n p`. -/
+/-- For $`z \ge 0`, the integral of the absolute difference between the dG solution of order
+$`n + 1` and the degree-{lean}`n` Taylor polynomial is bounded by $`z^{n+1} \sqrt{\int D^2}`, where
+{lean}`D` has degree less than $`n + 1` and solves the zero-parameter variational equation with
+right-hand side $`p \mapsto \int t^n p`. -/
 private theorem integral_abs_sub_taylor_le {n : ℕ} {z : ℝ} (hz : 0 ≤ z) {U D : ℝ[X]}
     (hU : IsDGHeatStep (n + 1) z U) (hD : D.natDegree < n + 1)
     (hm : ∀ p : ℝ[X], p.natDegree < n + 1 →
@@ -121,8 +126,8 @@ private theorem integral_abs_sub_taylor_le {n : ℕ} {z : ℝ} (hz : 0 ≤ z) {U
       rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs]
     _ ≤ _ := mul_le_mul_of_nonneg_right ha (Real.sqrt_nonneg _)
 
-/-- For every order `q`, the integral of the absolute error of the scalar dG step on
-the unit interval is at most a constant depending only on `q` times `z^q`, for `z ≥ 0`. -/
+/-- For every order {lean}`q`, the integral of the absolute error of the scalar dG step on
+the unit interval is at most a constant depending only on {lean}`q` times $`z^q`, for $`z \ge 0`. -/
 theorem exists_integral_abs_dgHeatStep_error_le_pow (q : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ z ≥ 0, ∀ U : ℝ[X], IsDGHeatStep q z U →
       (∫ t in (0 : ℝ)..1, |U.eval t - Real.exp (-z * t)|) ≤ C * z ^ q := by
@@ -171,8 +176,8 @@ theorem exists_integral_abs_dgHeatStep_error_le_pow (q : ℕ) :
           simp only [T]
           nlinarith only [hb]
 
-/-- **Scalar nodal superconvergence.** For every order `q`, the error at the right endpoint of a
-scalar dG step is at most `C z^(2q)` for `z ≥ 0`, with `C` depending only on `q`. -/
+/-- *Scalar nodal superconvergence.* For every order {lean}`q`, the error at the right endpoint of a
+scalar dG step is at most $`C z^{2q}` for $`z \ge 0`, with {name}`C` depending only on {lean}`q`. -/
 theorem exists_dgHeatStep_error_le_pow (q : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ z ≥ 0, ∀ U : ℝ[X], IsDGHeatStep q z U →
       |U.eval 1 - Real.exp (-z)| ≤ C * z ^ (2 * q) := by

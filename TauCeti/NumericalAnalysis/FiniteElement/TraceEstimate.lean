@@ -10,12 +10,14 @@ public import TauCeti.NumericalAnalysis.FiniteElement.AffineScaling
 import TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables.Affine
 import TauCeti.MeasureTheory.Measure.Hausdorff
 
+set_option doc.verso true
+
 /-!
 # Scaled Sobolev trace bounds on simplex facets
 
 On a shape-regular simplex, the Sobolev trace on each facet is bounded by the sum of
 the cell's value norm and its diameter times the gradient norm, multiplied by a
-uniform constant and the diameter to the power `-1/p`. This is the facet estimate
+uniform constant and the diameter to the power $`-1/p`. This is the facet estimate
 used to control averaged interpolation coefficients and to compare neighbouring
 cell polynomial approximants across their common facet.
 
@@ -23,7 +25,7 @@ cell polynomial approximants across their common facet.
 
 * L. R. Scott and S. Zhang, *Finite element interpolation of nonsmooth functions
   satisfying boundary conditions*, Math. Comp. 54 (1990), pp. 488–489, (3.5)–(3.6).
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_,
   3rd ed., Springer, 2008, §4.8.
 -/
 
@@ -123,11 +125,11 @@ end Affine.Simplex
 
 namespace TauCeti
 
-/-- Let `1 ≤ p < ∞` and let a full-dimensional simplex of dimension `n + 1` have cell
-diameter `h` and inscribed ball diameter `ρ` with `h ≤ σ * ρ`. The `Lᵖ` norm of the trace
-on each facet, for normalized Hausdorff measure, is bounded by
-`C h^(-1/p) (‖u‖_{Lᵖ} + h ‖∇u‖_{Lᵖ})`, with the two norms on the right taken on the open cell.
-The constant depends only on `n`, `p` and `σ`. -/
+/-- Let $`1 \le p < \infty` and let a full-dimensional simplex of dimension $`n + 1` have cell
+diameter $`h` and inscribed ball diameter $`\rho` with $`h \le \sigma \cdot \rho`. The $`L^p` norm
+of the trace on each facet, for normalized Hausdorff measure, is bounded by
+$`C h^{-1/p} (\|u\|_{L^p} + h \|\nabla u\|_{L^p})`, with the two norms on the right taken on the
+open cell. The constant depends only on {lean}`n`, {lean}`p` and {lean}`σ`. -/
 theorem exists_norm_facetTrace_le (hp : p ≠ ⊤) (σ : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ K : Simplex ℝ 𝔼 (n + 1), K.cellDiam ≤ σ * K.cellInball →
       ∀ (i : Fin (n + 2)) (u : W1p volume K.cellOpen p),

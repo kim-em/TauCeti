@@ -10,65 +10,76 @@ public import TauCeti.NumberTheory.Transcendental.GelfondSchneider.SchneiderAuxi
 
 import TauCeti.Algebra.CharZero.RatCast
 import TauCeti.LinearAlgebra.Vandermonde
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gelfond's auxiliary function and its first nonvanishing derivative
 
-Let `K` be a field of characteristic zero with an embedding `σ : K →+* ℂ`, let `λ ∈ ℂ` and let
-`α, β, γ ∈ K` with `σ α = exp λ`, `σ γ = exp (σ β λ)` and `β` irrational. In Gelfond's proof of
-the Gelfond–Schneider theorem the auxiliary function is the exponential sum
+Let $`K` be a field of characteristic zero with an embedding $`\sigma`, a ring homomorphism from
+$`K` to $`\mathbb{C}`,, let $`\lambda \in \mathbb{C}` and let $`\alpha, \beta, \gamma \in K` with
+$`\sigma(\alpha) = \exp(\lambda)`, $`\sigma(\gamma) = \exp(\sigma(\beta) \lambda)` and $`\beta`
+irrational. In Gelfond's proof of the Gelfond–Schneider theorem the auxiliary function is the
+exponential sum
 
-`R(z) = ∑_{a, b = 1}^{q} η_{ab} exp ((a + b σ β) λ z)`
+$`R(z) = \sum_{a, b = 1}^{q} \eta_{ab} \exp((a + b \sigma(\beta)) \lambda z)`
 
-with coefficients `η_{ab} ∈ K` (written `σ η_{ab}` once embedded in `ℂ`). Its derivatives at the
-natural numbers lie in `σ(K)` after factoring out a power of `λ`: since `exp ((a + b σ β) λ t)` is
-`σ (α ^ (a t) γ ^ (b t))`,
+with coefficients $`\eta_{ab} \in K` (written $`\sigma \eta_{ab}` once embedded in $`\mathbb{C}`).
+Its derivatives at the natural numbers lie in $`\sigma(K)` after factoring out a power of
+$`\lambda`: since $`\exp((a + b \sigma(\beta)) \lambda t)` is $`\sigma (\alpha^{a t} \gamma^{b t})`,
 
-`R⁽ᵏ⁾(t) = λ ^ k σ (y_k(t))`, where `y_k(t) = ∑_{a, b} η_{ab} (a + b β) ^ k α ^ (a t) γ ^ (b t)`.
+$`R^{(k)}(t) = \lambda^k \sigma(y_k(t))`, where
+$`y_k(t) = \sum_{a, b} \eta_{ab} (a + b \beta)^k \alpha^{a t} \gamma^{b t}`.
 
-In the application, `K` is a number field containing the algebraic numbers `α, β, γ`, and the
-coefficients `η` are algebraic integers chosen by Siegel's lemma so that `R` vanishes to a high
-order `n` at the points `t = 1, …, m`. Gelfond's argument then uses the first derivative order `r`
-at which `R` fails to vanish at one of these points, say at `t₀`: the number `ρ = y_r(t₀) ∈ K` is
-nonzero, so in that number-field setting (after clearing the denominators of `α, β, γ`) it
-satisfies Liouville's lower bound, while the vanishing of all lower derivatives gives an analytic
-upper bound for `|R⁽ʳ⁾(t₀)| = |λ| ^ r |σ ρ|`.
+In the application, $`K` is a number field containing the algebraic numbers
+$`\alpha, \beta, \gamma`, and the coefficients $`\eta` are algebraic integers chosen by Siegel's
+lemma so that $`R` vanishes to a high order $`n` at the points $`t = 1, \ldots, m`. Gelfond's
+argument then uses the first derivative order $`r` at which $`R` fails to vanish at one of these
+points, say at $`t_0`: the number $`\rho = y_r(t_0) \in K` is nonzero, so in that number-field
+setting (after clearing the denominators of $`\alpha, \beta, \gamma`) it satisfies Liouville's lower
+bound, while the vanishing of all lower derivatives gives an analytic upper bound for
+$`|R^{(r)}(t_0)| = |\lambda|^r |\sigma(\rho)|`.
 
-**Construction.** For a number field `K` and `m ≥ 1`, the conditions `y_k(t) = 0` for `k < n`
-and `1 ≤ t ≤ m` are `m n` linear equations in the `q ^ 2` unknowns `η_{ab}`. When `q ^ 2 = 2 m n`,
-the linear form of Siegel's lemma over `𝓞 K` (`NumberField.exists_siegelConstant_linear`, built
-on Mathlib's `NumberField.house.exists_ne_zero_int_vec_house_le`) solves them with algebraic
-integers of house at most `c ^ n n ^ ((n + 1) / 2)`, for a constant `c` depending only on `K`,
-`α`, `β`, `γ` and `m`. To apply it, each equation is multiplied by `c₀ ^ (n - 1 + 2 q m)` for a
-nonzero integer `c₀` such that `c₀ α`, `c₀ β` and `c₀ γ` are algebraic integers; the entries of
-the resulting system have house at most `q ^ (n - 1) H ^ (n - 1 + 2 q m)`.
+*Construction.* For a number field $`K` and $`m \ge 1`, the conditions $`y_k(t) = 0` for $`k < n`
+and $`1 \le t \le m` are $`m n` linear equations in the $`q^2` unknowns $`\eta_{ab}`. When
+$`q^2 = 2 m n`, the linear form of Siegel's lemma over $`\mathcal{O} K`
+({name}`NumberField.exists_siegelConstant_linear`, built on Mathlib's
+{name}`NumberField.house.exists_ne_zero_int_vec_house_le`) solves them with algebraic integers of
+house at most $`c^n n^{(n + 1) / 2}`, for a constant $`c` depending only on $`K`, $`\alpha`,
+$`\beta`, $`\gamma` and $`m`. To apply it, each equation is multiplied by $`c_0^{n - 1 + 2 q m}` for
+a nonzero integer $`c_0` such that $`c_0 \alpha`, $`c_0 \beta` and $`c_0 \gamma` are algebraic
+integers; the entries of the resulting system have house at most $`q^{n - 1} H^{n - 1 + 2 q m}`.
 
-**First nonvanishing derivative.** This part makes no arithmetic assumption on `K`: it proves
-that such `r` and `t₀` exist, with `n ≤ r < q ^ 2`, as soon as `λ ≠ 0` and `η ≠ 0`. For each fixed
-`t`, the values `y_k(t)` are the
-power sums `∑ w_{ab} θ_{ab} ^ k` with weights `w_{ab} = η_{ab} α ^ (a t) γ ^ (b t)` and nodes
-`θ_{ab} = a + b β`. The nodes are pairwise distinct because `β` is irrational, so the Vandermonde
-matrix of the nodes is invertible and one of the first `q ^ 2` power sums is nonzero. In Lean the
-indices `a, b` run over `Fin q`, and the frequencies are written `(a + 1) + (b + 1) β`.
+*First nonvanishing derivative.* This part makes no arithmetic assumption on $`K`: it proves that
+such $`r` and $`t_0` exist, with $`n \le r < q^2`, as soon as $`\lambda \ne 0` and $`\eta \ne 0`.
+For each fixed $`t`, the values $`y_k(t)` are the power sums $`\sum w_{ab} \theta_{ab}^k` with
+weights $`w_{ab} = \eta_{ab} \alpha^{a t} \gamma^{b t}` and nodes $`\theta_{ab} = a + b \beta`. The
+nodes are pairwise distinct because $`\beta` is irrational, so the Vandermonde matrix of the nodes
+is invertible and one of the first $`q^2` power sums is nonzero. In Lean the indices $`a, b` run
+over {forward_lean}`Fin q`, and the frequencies are written $`(a + 1) + (b + 1) \beta`.
 
 ## Main results
 
-* `TauCeti.exists_gelfond_auxiliary_algebraic`: algebraic integers `η_{ab}`, not all zero, with
-  `house η_{ab} ≤ c ^ n n ^ ((n + 1) / 2)`, such that `y_k(t) = 0` for `k < n` and `1 ≤ t ≤ m`.
-* `RingHom.exists_gelfond_auxiliary`: the same coefficients make `R` vanish to order `n` at
-  `1, …, m`.
-* `TauCeti.exists_gelfond_value_ne_zero`: for `η ≠ 0` and a nonempty finite set `T ⊆ ℕ`, there
-  are `r < q ^ 2` and `t₀ ∈ T` with `y_k(t) = 0` for all `k < r` and `t ∈ T`, and `y_r(t₀) ≠ 0`.
-* `RingHom.iteratedDeriv_gelfond_auxiliary_natCast`: `R⁽ᵏ⁾(t) = λ ^ k σ (y_k(t))`.
-* `RingHom.exists_iteratedDeriv_gelfond_auxiliary_ne_zero`: if `λ ≠ 0`, `η ≠ 0` and `R` vanishes
-  to order `n` on `T`, then there are `r` with `n ≤ r < q ^ 2` and `t₀ ∈ T` such that `R`
-  vanishes to order `r` on `T` and `R⁽ʳ⁾(t₀) ≠ 0`.
+* {forward}`TauCeti.exists_gelfond_auxiliary_algebraic`: algebraic integers $`\eta_{ab}`, not all
+  zero, with $`\operatorname{house}(\eta_{ab}) \le c^n n^{(n + 1) / 2}`, such that $`y_k(t) = 0` for
+  $`k < n` and $`1 \le t \le m`.
+* {forward}`RingHom.exists_gelfond_auxiliary`: the same coefficients make $`R` vanish to order $`n`
+  at $`1, \ldots, m`.
+* {forward}`TauCeti.exists_gelfond_value_ne_zero`: for $`\eta \ne 0` and a nonempty finite set
+  $`T \subseteq \mathbb{N}`, there are $`r < q^2` and $`t_0 \in T` with $`y_k(t) = 0` for all
+  $`k < r` and $`t \in T`, and $`y_r(t_0) \ne 0`.
+* {forward}`RingHom.iteratedDeriv_gelfond_auxiliary_natCast`:
+  $`R^{(k)}(t) = \lambda^k \sigma(y_k(t))`.
+* {forward}`RingHom.exists_iteratedDeriv_gelfond_auxiliary_ne_zero`: if $`\lambda \ne 0`,
+  $`\eta \ne 0` and $`R` vanishes to order $`n` on $`T`, then there are $`r` with $`n \le r < q^2`
+  and $`t_0 \in T` such that $`R` vanishes to order $`r` on $`T` and $`R^{(r)}(t_0) \ne 0`.
 
 ## References
 
-* M. Karatarakis and F. Wiedijk, *A formalization of the Gelfond–Schneider theorem*,
+* M. Karatarakis and F. Wiedijk, _A formalization of the Gelfond–Schneider theorem_,
   arXiv:2603.24823 (2026), §3.
-* K. Soundararajan (notes by I. Petrow), *Transcendental number theory*, Stanford Math 249A
+* K. Soundararajan (notes by I. Petrow), _Transcendental number theory_, Stanford Math 249A
   course notes (2011).
 -/
 
@@ -80,12 +91,12 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [CharZero K]
 
-/-- **The first nonvanishing derivative of Gelfond's auxiliary function, algebraic form.** Let
-`K` be a field of characteristic zero, let `α, γ ∈ K` be nonzero and `β ∈ K` irrational, and let
-`η : Fin q → Fin q → K` be nonzero. Put
-`y_k(t) = ∑_{a, b} η_{ab} ((a + 1) + (b + 1) β) ^ k α ^ ((a + 1) t) γ ^ ((b + 1) t)`. Then for every
-nonempty finite set `T` of natural numbers there are `r < q ^ 2` and `t₀ ∈ T` such that
-`y_k(t) = 0` for all `k < r` and `t ∈ T`, and `y_r(t₀) ≠ 0`. -/
+/-- *The first nonvanishing derivative of Gelfond's auxiliary function, algebraic form.* Let
+{lean}`K` be a field of characteristic zero, let $`\alpha, \gamma \in K` be nonzero and
+$`\beta \in K` irrational, and let {lean}`η : Fin q → Fin q → K` be nonzero. Put
+$`y_k(t) = \sum_{a, b} \eta_{ab} ((a + 1) + (b + 1) \beta)^k \alpha^{(a + 1) t} \gamma^{(b + 1) t}`.
+Then for every nonempty finite set {lean}`T` of natural numbers there are $`r < q^2` and
+$`t_0 \in T` such that $`y_k(t) = 0` for all $`k < r` and $`t \in T`, and $`y_r(t_0) \ne 0`. -/
 theorem exists_gelfond_value_ne_zero {α β γ : K} (hα : α ≠ 0) (hγ : γ ≠ 0)
     (hβ : ∀ r : ℚ, (r : K) ≠ β) {q : ℕ} {η : Fin q → Fin q → K} (hη : η ≠ 0) {T : Finset ℕ}
     (hT : T.Nonempty) :
@@ -131,15 +142,15 @@ open Module NumberField
 
 open scoped Matrix
 
-/-- The exponent bound behind Gelfond's constants: if `q ^ 2 = 2 m n` and `n ≤ r`, then
-`2 q m ≤ 4 m ^ 2 r`, because `q ≤ q ^ 2 = 2 m n`. -/
+/-- The exponent bound behind Gelfond's constants: if $`q^2 = 2 m n` and $`n \le r`, then
+$`2 q m \le 4 m^2 r`, because $`q \le q^2 = 2 m n`. -/
 theorem gelfond_two_mul_mul_le {m n q r : ℕ} (hq : q * q = 2 * m * n) (hnr : n ≤ r) :
     2 * q * m ≤ 4 * m ^ 2 * r := by
   have : q ≤ 2 * m * n := hq ▸ Nat.le_mul_self q
   nlinarith
 
-/-- The power bound behind Gelfond's constants: if `q ^ 2 = 2 m n` with `m ≥ 1` and `k ≤ 2 j`, then
-`q ^ k = (2 m n) ^ (k / 2) ≤ (2 m) ^ j n ^ (k / 2)`. -/
+/-- The power bound behind Gelfond's constants: if $`q^2 = 2 m n` with $`m \ge 1` and $`k \le 2 j`,
+then $`q^k = (2 m n)^{k / 2} \le (2 m)^j n^{k / 2}`. -/
 theorem gelfond_natCast_pow_le {m n q k j : ℕ} (hm : 1 ≤ m) (hq : q * q = 2 * m * n)
     (hkj : k ≤ 2 * j) : (q : ℝ) ^ k ≤ (2 * m) ^ j * (n : ℝ) ^ ((k : ℝ) / 2) := by
   have hm' : (1 : ℝ) ≤ m := by exact_mod_cast hm
@@ -159,8 +170,8 @@ theorem gelfond_natCast_pow_le {m n q k j : ℕ} (hm : 1 ≤ m) (hq : q * q = 2 
         Real.rpow_le_rpow_of_exponent_le (by linarith) hkj'
     _ = (2 * m) ^ j := Real.rpow_natCast _ _
 
-/-- The index bound for the terms of Gelfond's values: for `a, b < q`, `t ≤ m` and `k ≤ K₀`, the
-exponent `k + (a + 1) t + (b + 1) t` is at most `K₀ + 2 q m`. -/
+/-- The index bound for the terms of Gelfond's values: for $`a, b < q`, $`t \le m` and $`k \le K_0`,
+the exponent {lean}`k + ((a : ℕ) + 1) * t + ((b : ℕ) + 1) * t` is at most $`K_0 + 2 q m`. -/
 theorem gelfond_index_le {q m t k K₀ : ℕ} (a b : Fin q) (ht : t ≤ m) (hk : k ≤ K₀) :
     k + ((a : ℕ) + 1) * t + ((b : ℕ) + 1) * t ≤ K₀ + 2 * q * m := by
   have h₁ : ((a : ℕ) + 1) * t ≤ q * m := Nat.mul_le_mul a.is_lt ht
@@ -168,10 +179,10 @@ theorem gelfond_index_le {q m t k K₀ : ℕ} (a b : Fin q) (ht : t ≤ m) (hk :
   rw [mul_assoc, two_mul]
   omega
 
-/-- The coefficient bound of Gelfond's auxiliary function: if `q ^ 2 = 2 m n` with `m, n ≥ 1`
-and `C ≥ 1`, then the bound `C q ^ 2 A` of Siegel's lemma, for entries of house at most
-`A = q ^ (n - 1) H ^ (n - 1 + 2 q m)`, is at most `c ^ n n ^ ((n + 1) / 2)` with
-`c = C (2 m) H ^ (1 + 4 m ^ 2)`. -/
+/-- The coefficient bound of Gelfond's auxiliary function: if $`q^2 = 2 m n` with $`m, n \ge 1`
+and $`C \ge 1`, then the bound $`C q^2 A` of Siegel's lemma, for entries of house at most
+$`A = q^{n - 1} H^{n - 1 + 2 q m}`, is at most $`c^n n^{(n + 1) / 2}` with
+$`c = C (2 m) H^{1 + 4 m^2}`. -/
 private theorem gelfond_siegel_bound_le {C H : ℝ} {m n q : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n)
     (hq : q * q = 2 * m * n) (hC : 1 ≤ C) (hH : 1 ≤ H) :
     C * ((q * q : ℕ) : ℝ) * ((q : ℝ) ^ (n - 1) * H ^ (n - 1 + 2 * q * m)) ≤
@@ -197,12 +208,13 @@ private theorem gelfond_siegel_bound_le {C H : ℝ} {m n q : ℕ} (hm : 1 ≤ m)
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Gelfond's auxiliary function, algebraic form** (Karatarakis–Wiedijk, §3). Let `K` be a
-number field, `α, β, γ ∈ K` and `m ≥ 1`. There is `c ≥ 1` such that for all positive integers `n`
-and `q` with `q ^ 2 = 2 m n` there are algebraic integers `η_{ab} ∈ 𝓞 K`, `a, b < q`, not all
-zero, with `house η_{ab} ≤ c ^ n n ^ ((n + 1) / 2)`, such that
-`y_k(t) = ∑_{a, b} η_{ab} ((a + 1) + (b + 1) β) ^ k α ^ ((a + 1) t) γ ^ ((b + 1) t)` vanishes for
-all `k < n` and `1 ≤ t ≤ m`. -/
+/-- *Gelfond's auxiliary function, algebraic form* (Karatarakis–Wiedijk, §3). Let {lean}`K` be a
+number field, $`\alpha, \beta, \gamma \in K` and $`m \ge 1`. There is $`c \ge 1` such that for all
+positive integers $`n` and $`q` with $`q^2 = 2 m n` there are algebraic integers
+$`\eta_{ab} \in \mathcal{O} K`, $`a, b < q`, not all zero, with
+$`\operatorname{house}(\eta_{ab}) \le c^n n^{(n + 1) / 2}`, such that
+$`y_k(t) = \sum_{a, b} \eta_{ab} ((a + 1) + (b + 1) \beta)^k \alpha^{(a + 1) t} \gamma^{(b + 1) t}`
+vanishes for all $`k < n` and $`1 \le t \le m`. -/
 theorem exists_gelfond_auxiliary_algebraic (α β γ : K) {m : ℕ} (hm : 1 ≤ m) :
     ∃ c : ℝ, 1 ≤ c ∧ ∀ n q : ℕ, 1 ≤ n → q ^ 2 = 2 * m * n →
       ∃ η : Fin q → Fin q → 𝓞 K, η ≠ 0 ∧
@@ -268,10 +280,12 @@ end TauCeti
 
 namespace RingHom
 
-/-- If `σ α = exp λ` and `σ γ = exp (σ β λ)`, then the `k`-th derivative of Gelfond's auxiliary
-function `R(z) = ∑_{a, b} σ η_{ab} exp (((a + 1) + (b + 1) σ β) λ z)` at a natural number `t` is
-`λ ^ k` times the image under `σ` of
-`y_k(t) = ∑_{a, b} η_{ab} ((a + 1) + (b + 1) β) ^ k α ^ ((a + 1) t) γ ^ ((b + 1) t)`. -/
+/-- If $`\sigma(\alpha) = \exp(\lambda)` and $`\sigma(\gamma) = \exp(\sigma(\beta) \lambda)`, then
+the {lean}`k`-th derivative of Gelfond's auxiliary function
+$`R(z) = \sum_{a, b} \sigma(\eta_{ab}) \exp(((a + 1) + (b + 1) \sigma(\beta)) \lambda z)` at a
+natural number {lean}`t` is $`\lambda^k` times the image under {lean}`σ` of
+$`y_k(t) = \sum_{a, b} \eta_{ab} ((a + 1) + (b + 1) \beta)^k \alpha^{(a + 1) t} \gamma^{(b + 1) t}`.
+-/
 theorem iteratedDeriv_gelfond_auxiliary_natCast {R : Type*} [Ring R] (σ : R →+* ℂ) {l : ℂ}
     {α β γ : R} (hα : σ α = Complex.exp l) (hγ : σ γ = Complex.exp (σ β * l)) {q : ℕ}
     (η : Fin q → Fin q → R) (k t : ℕ) :
@@ -296,12 +310,13 @@ theorem iteratedDeriv_gelfond_auxiliary_natCast {R : Type*} [Ring R] (σ : R →
   rw [mul_comm ((t : ℂ) * l), mul_comm (t : ℂ) l, ← mul_assoc _ l]
   ring
 
-/-- **The first nonvanishing derivative of Gelfond's auxiliary function.** Let `K` be a field with
-an embedding `σ : K →+* ℂ`, let `λ ≠ 0`, and let `β ∈ K` be irrational. Let `η : Fin q → Fin q → K`
-be nonzero, and suppose that
-`R(z) = ∑_{a, b} σ η_{ab} exp (((a + 1) + (b + 1) σ β) λ z)` vanishes to order `n` at every point
-of a nonempty finite set `T` of natural numbers. Then there are `r` with `n ≤ r < q ^ 2` and
-`t₀ ∈ T` such that `R` vanishes to order `r` at every point of `T` and `R⁽ʳ⁾(t₀) ≠ 0`. -/
+/-- *The first nonvanishing derivative of Gelfond's auxiliary function.* Let {lean}`K` be a field
+with an embedding {lean}`σ : K →+* ℂ`, let $`\lambda \ne 0`, and let $`\beta \in K` be irrational.
+Let {lean}`η : Fin q → Fin q → K` be nonzero, and suppose that
+$`R(z) = \sum_{a, b} \sigma(\eta_{ab}) \exp(((a + 1) + (b + 1) \sigma(\beta)) \lambda z)` vanishes
+to order {lean}`n` at every point of a nonempty finite set {lean}`T` of natural numbers. Then there
+are $`r` with $`n \le r < q^2` and $`t_0 \in T` such that $`R` vanishes to order $`r` at every point
+of {lean}`T` and $`R^{(r)}(t_0) \ne 0`. -/
 theorem exists_iteratedDeriv_gelfond_auxiliary_ne_zero {K : Type*} [Field K] (σ : K →+* ℂ)
     {l : ℂ} (hl : l ≠ 0) {β : K} (hβ : ∀ r : ℚ, (r : K) ≠ β) {q : ℕ}
     {η : Fin q → Fin q → K} (hη : η ≠ 0) {T : Finset ℕ} (hT : T.Nonempty) {n : ℕ}
@@ -335,13 +350,14 @@ theorem exists_iteratedDeriv_gelfond_auxiliary_ne_zero {K : Type*} [Field K] (σ
   exact hr' (hn r h t₀ ht₀)
 
 open NumberField in
-/-- **Gelfond's auxiliary function** (Karatarakis–Wiedijk, §3). Let `K` be a number field with an
-embedding `σ : K →+* ℂ`, let `λ ∈ ℂ` and `α, β, γ ∈ K` with `σ α = exp λ` and
-`σ γ = exp (σ β λ)`, and let `m ≥ 1`. There is `c ≥ 1` such that for all positive integers `n` and
-`q` with `q ^ 2 = 2 m n` there are algebraic integers `η_{ab} ∈ 𝓞 K`, `a, b < q`, not all zero,
-with `house η_{ab} ≤ c ^ n n ^ ((n + 1) / 2)`, such that
-`R(z) = ∑_{a, b} σ η_{ab} exp (((a + 1) + (b + 1) σ β) λ z)` vanishes to order `n` at each of the
-points `1, …, m`. -/
+/-- *Gelfond's auxiliary function* (Karatarakis–Wiedijk, §3). Let {lean}`K` be a number field with
+an embedding {lean}`σ : K →+* ℂ`, let $`\lambda \in \mathbb{C}` and $`\alpha, \beta, \gamma \in K`
+with $`\sigma(\alpha) = \exp(\lambda)` and $`\sigma(\gamma) = \exp(\sigma(\beta) \lambda)`, and let
+$`m \ge 1`. There is $`c \ge 1` such that for all positive integers $`n` and $`q` with
+$`q^2 = 2 m n` there are algebraic integers $`\eta_{ab} \in \mathcal{O} K`, $`a, b < q`, not all
+zero, with $`\operatorname{house}(\eta_{ab}) \le c^n n^{(n + 1) / 2}`, such that
+$`R(z) = \sum_{a, b} \sigma(\eta_{ab}) \exp(((a + 1) + (b + 1) \sigma(\beta)) \lambda z)` vanishes
+to order $`n` at each of the points $`1, \ldots, m`. -/
 theorem exists_gelfond_auxiliary {K : Type*} [Field K] [NumberField K] (σ : K →+* ℂ) {l : ℂ}
     {α β γ : K} (hα : σ α = Complex.exp l) (hγ : σ γ = Complex.exp (σ β * l)) {m : ℕ}
     (hm : 1 ≤ m) :

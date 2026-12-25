@@ -6,48 +6,55 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discrete Poincaré inequality from a cochain projection
 
-Let `d : V₀ → V₁` be a linear map out of an inner product space, the differential of one
+Let $`d : V_0 \to V_1` be a linear map out of an inner product space, the differential of one
 segment of a Hilbert complex with the graph norm on its domain, and suppose that it satisfies a
-**Poincaré inequality** `‖z‖ ≤ c_P ‖d z‖` on the orthogonal complement of its kernel. A
-discretization takes subspaces `V_h⁰ ≤ V₀` and `V_h¹ ≤ V₁` with `d V_h⁰ ⊆ V_h¹`, and a
-**cochain projection**: a bounded operator `π₀` with values in `V_h⁰` and a map `π₁` fixing
-`V_h¹`, which commute with the differential, `d ∘ π₀ = π₁ ∘ d`. For finite element spaces of
-differential forms these are the bounded commuting projections onto the Lagrange, Nédélec and
-Raviart–Thomas spaces, and `d` is the gradient, curl or divergence.
+*Poincaré inequality* $`\|z\| \le c_P \|d z\|` on the orthogonal complement of its kernel. A
+discretization takes subspaces $`V_h^0 \le V_0` and $`V_h^1 \le V_1` with
+$`d V_h^0 \subseteq V_h^1`, and a *cochain projection*: a bounded operator $`\pi_0` with values in
+$`V_h^0` and a map $`\pi_1` fixing $`V_h^1`, which commute with the differential,
+$`d \circ \pi_0 = \pi_1 \circ d`. For finite element spaces of differential forms these are the
+bounded commuting projections onto the Lagrange, Nédélec and Raviart–Thomas spaces, and $`d` is the
+gradient, curl or divergence.
 
 This file shows that the cochain projection transfers the Poincaré inequality to the subspaces,
-with the constant multiplied by `‖π₀‖`. Such a constant is uniform in the mesh as soon as the
+with the constant multiplied by $`\|\pi_0\|`. Such a constant is uniform in the mesh as soon as the
 projections are uniformly bounded, which is how the stability of mixed finite element methods
 (the discrete inf-sup condition) is derived from the continuous Poincaré inequality.
 
 ## Main results
 
-* `TauCeti.exists_mem_apply_eq_and_norm_le_of_cochainProjection`: **discrete lifting**. Every
-  `q ∈ V_h¹` in the range of `d` is `d v` for some `v ∈ V_h⁰` with `‖v‖ ≤ c_P ‖π₀‖ ‖q‖`.
-* `TauCeti.norm_le_of_cochainProjection`: **the discrete Poincaré inequality**.
-  `‖v‖ ≤ c_P ‖π₀‖ ‖d v‖` for every `v ∈ V_h⁰` orthogonal to the discrete kernel
-  `ker d ⊓ V_h⁰`.
-* `TauCeti.infSup_flip_restrict_of_cochainProjection`: **the discrete inf-sup condition**. Over
-  `ℝ`, if `V_h¹ ≤ range d`, the bilinear form `b(v, q) = ⟪d v, q⟫` satisfies
-  `(c_P ‖π₀‖)⁻¹ ‖q‖ ≤ ‖b(·, q)|_{V_h⁰}‖` for `q ∈ V_h¹`, the hypothesis on `b` in the error
-  bounds `TauCeti.norm_sub_le_of_isDiscreteMixedSolution` for mixed Galerkin methods. Applied
-  to the divergence on `H(div)`, with Raviart–Thomas and piecewise polynomial spaces and bounded
-  commuting projections onto them, it gives the discrete inf-sup condition of the mixed method
-  for a diffusion problem.
+* {forward}`TauCeti.exists_mem_apply_eq_and_norm_le_of_cochainProjection`: *discrete lifting*. Every
+  $`q \in V_h^1` in the range of $`d` is $`d v` for some $`v \in V_h^0` with
+  $`\|v\| \le c_P \|\pi_0\| \|q\|`.
+* {forward}`TauCeti.norm_le_of_cochainProjection`: *the discrete Poincaré inequality*.
+  $`\|v\| \le c_P \|\pi_0\| \|d v\|` for every $`v \in V_h^0` orthogonal to the discrete kernel
+  $`\ker d \sqcap V_h^0`.
+* {forward}`TauCeti.infSup_flip_restrict_of_cochainProjection`: *the discrete inf-sup condition*.
+  Over $`\mathbb{R}`, if $`V_h^1 \le \operatorname{range} d`, the bilinear form
+  $`b(v, q) = \langle d v, q \rangle` satisfies
+  $`(c_P \|\pi_0\|)^{-1} \|q\| \le \|b(\cdot, q)|_{V_h^0}\|` for $`q \in V_h^1`, the hypothesis on
+  $`b` in the error bounds
+  {name (scope := "TauCeti.NumericalAnalysis.Galerkin.Mixed.Basic")}`TauCeti.norm_sub_le_of_isDiscreteMixedSolution`
+  for mixed Galerkin methods. Applied to the divergence on $`H(\operatorname{div})`, with
+  Raviart–Thomas and piecewise polynomial spaces and bounded commuting projections onto them, it
+  gives the discrete inf-sup condition of the mixed method for a diffusion problem.
 
-None of these statements needs `V_h⁰` or `V_h¹` to be closed or finite-dimensional, nor `π₁`
-to be linear or bounded: it enters only through its fixing `V_h¹` and the commuting relation
-on the range of `d`.
+None of these statements needs $`V_h^0` or $`V_h^1` to be closed or finite-dimensional, nor $`\pi_1`
+to be linear or bounded: it enters only through its fixing $`V_h^1` and the commuting relation
+on the range of $`d`.
 
 ## References
 
-* D. N. Arnold, *Finite Element Exterior Calculus*, CBMS-NSF Regional Conference Series in
+* D. N. Arnold, _Finite Element Exterior Calculus_, CBMS-NSF Regional Conference Series in
   Applied Mathematics 93, SIAM, 2018: Theorem 5.3 (the discrete Poincaré inequality).
-* A. Ern and J.-L. Guermond, *Finite Elements I: Approximation and Interpolation*, Springer,
+* A. Ern and J.-L. Guermond, _Finite Elements I: Approximation and Interpolation_, Springer,
   2021: Theorem 23.12 (bounded commuting projections onto finite element spaces).
 * A. Ern and J.-L. Guermond, *Finite Elements II: Galerkin Approximation, Elliptic and Mixed
   PDEs*, Springer, 2021: Lemma 51.10 (the discrete inf-sup condition for Raviart–Thomas
@@ -65,10 +72,10 @@ variable {𝕜 V₀ V₁ : Type*} [RCLike 𝕜] [NormedAddCommGroup V₀] [Inner
   [(LinearMap.ker d).HasOrthogonalProjection] {Vh₀ : Submodule 𝕜 V₀} {Vh₁ : Submodule 𝕜 V₁}
   {π₀ : V₀ →L[𝕜] V₀} {π₁ : V₁ → V₁} {cP : ℝ}
 
-/-- **Discrete lifting.** Let `d` satisfy the Poincaré inequality `‖z‖ ≤ c_P ‖d z‖` on
-`(ker d)ᗮ`, and let `π₀` take values in `V_h⁰`, `π₁` fix `V_h¹`, and `d ∘ π₀ = π₁ ∘ d`. Then
-every `q ∈ V_h¹` in the range of `d` is `d v` for some `v ∈ V_h⁰` with
-`‖v‖ ≤ c_P ‖π₀‖ ‖q‖`. -/
+/-- *Discrete lifting.* Let {lean}`d` satisfy the Poincaré inequality $`\|z\| \le c_P \|d z\|` on
+{lean}`(LinearMap.ker d)ᗮ`, and let {lean}`π₀` take values in $`V_h^0`, {lean}`π₁` fix $`V_h^1`, and
+$`d \circ \pi_0 = \pi_1 \circ d`. Then every $`q \in V_h^1` in the range of {lean}`d` is $`d v` for
+some $`v \in V_h^0` with $`\|v\| \le c_P \|\pi_0\| \|q\|`. -/
 theorem exists_mem_apply_eq_and_norm_le_of_cochainProjection
     (hP : ∀ z ∈ (LinearMap.ker d)ᗮ, ‖z‖ ≤ cP * ‖d z‖) (hπ₀ : ∀ v, π₀ v ∈ Vh₀)
     (hπ₁ : ∀ w ∈ Vh₁, π₁ w = w) (hcomm : ∀ v, d (π₀ v) = π₁ (d v)) {q : V₁} (hq : q ∈ Vh₁)
@@ -87,10 +94,11 @@ theorem exists_mem_apply_eq_and_norm_le_of_cochainProjection
       exact hP z ((LinearMap.ker d).sub_starProjection_mem_orthogonal w)
     _ = cP * ‖π₀‖ * ‖d w‖ := by rw [hdz]; ring
 
-/-- **The discrete Poincaré inequality.** Let `d` satisfy the Poincaré inequality
-`‖z‖ ≤ c_P ‖d z‖` on `(ker d)ᗮ`, let `d V_h⁰ ⊆ V_h¹`, and let `π₀` take values in `V_h⁰`, `π₁`
-fix `V_h¹`, and `d ∘ π₀ = π₁ ∘ d`. Then `‖v‖ ≤ c_P ‖π₀‖ ‖d v‖` for every `v ∈ V_h⁰` orthogonal
-to the discrete kernel `ker d ⊓ V_h⁰`. -/
+/-- *The discrete Poincaré inequality.* Let {lean}`d` satisfy the Poincaré inequality
+$`\|z\| \le c_P \|d z\|` on {lean}`(LinearMap.ker d)ᗮ`, let $`d V_h^0 \subseteq V_h^1`, and let
+{lean}`π₀` take values in $`V_h^0`, {lean}`π₁` fix $`V_h^1`, and $`d \circ \pi_0 = \pi_1 \circ d`.
+Then $`\|v\| \le c_P \|\pi_0\| \|d v\|` for every $`v \in V_h^0` orthogonal to the discrete kernel
+$`\ker d \sqcap V_h^0`. -/
 theorem norm_le_of_cochainProjection (hP : ∀ z ∈ (LinearMap.ker d)ᗮ, ‖z‖ ≤ cP * ‖d z‖)
     (hd : Vh₀.map d ≤ Vh₁) (hπ₀ : ∀ v, π₀ v ∈ Vh₀) (hπ₁ : ∀ w ∈ Vh₁, π₁ w = w)
     (hcomm : ∀ v, d (π₀ v) = π₁ (d v)) {v : V₀} (hv : v ∈ Vh₀)
@@ -114,11 +122,12 @@ variable {V₀ V₁ : Type*} [NormedAddCommGroup V₀] [InnerProductSpace ℝ V�
   [(LinearMap.ker d).HasOrthogonalProjection] {Vh₀ : Submodule ℝ V₀} {Vh₁ : Submodule ℝ V₁}
   {π₀ : V₀ →L[ℝ] V₀} {π₁ : V₁ → V₁} {cP : ℝ}
 
-/-- **The discrete inf-sup condition from a cochain projection.** Let `B` bundle the bilinear
-form `b(v, q) = ⟪d v, q⟫`, let `d` satisfy the Poincaré inequality `‖z‖ ≤ c_P ‖d z‖` on
-`(ker d)ᗮ`, and let `π₀` take values in `V_h⁰`, `π₁` fix `V_h¹`, and `d ∘ π₀ = π₁ ∘ d`. If every
-member of `V_h¹` lies in the range of `d`, then `b` satisfies the discrete inf-sup condition on
-`V_h⁰ × V_h¹` with constant `(c_P ‖π₀‖)⁻¹`. -/
+/-- *The discrete inf-sup condition from a cochain projection.* Let {lean}`B` bundle the bilinear
+form $`b(v, q) = \langle d v, q \rangle`, let {lean}`d` satisfy the Poincaré inequality
+$`\|z\| \le c_P \|d z\|` on {lean}`(LinearMap.ker d)ᗮ`, and let {lean}`π₀` take values in $`V_h^0`,
+{lean}`π₁` fix $`V_h^1`, and $`d \circ \pi_0 = \pi_1 \circ d`. If every member of $`V_h^1` lies in
+the range of {lean}`d`, then $`b` satisfies the discrete inf-sup condition on $`V_h^0 \times V_h^1`
+with constant $`(c_P \|\pi_0\|)^{-1}`. -/
 theorem infSup_flip_restrict_of_cochainProjection {B : V₀ →L[ℝ] StrongDual ℝ V₁}
     (hB : ∀ v q, B v q = ⟪d v, q⟫_ℝ) (hP : ∀ z ∈ (LinearMap.ker d)ᗮ, ‖z‖ ≤ cP * ‖d z‖)
     (hπ₀ : ∀ v, π₀ v ∈ Vh₀) (hπ₁ : ∀ w ∈ Vh₁, π₁ w = w) (hcomm : ∀ v, d (π₀ v) = π₁ (d v))

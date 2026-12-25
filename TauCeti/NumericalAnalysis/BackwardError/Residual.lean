@@ -11,46 +11,53 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TauCeti.Data.Fin.PartialProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Backward error of a residual evaluated in any order
 
-A residual `c - ∑ aᵢ bᵢ` is the inner operation of forward and back substitution and of the
-Doolittle formulas for the entries of the LU and Cholesky factors. In floating-point arithmetic
-it is computed by rounding the `k` products `aᵢ bᵢ` and adding the `k + 1` terms
-`c, -∘(a₀ b₀), …, -∘(a_(k-1) b_(k-1))` on an arbitrary summation tree, so that `c` may enter
-the sum at any point. Whatever the tree, the computed `y` is the exact residual of slightly
-perturbed products, up to a factor on `y` itself: `y (1 + θ₀) = c - ∑ aᵢ bᵢ (1 + θᵢ)` with every
-`|θ| ≤ γ_k`. Dividing by a pivot `d` costs one more rounding.
+A residual $`c - \sum a_i b_i` is the inner operation of forward and back substitution and of the
+Doolittle formulas for the entries of the LU and Cholesky factors. In floating-point arithmetic it
+is computed by rounding the $`k` products $`a_i b_i` and adding the $`k + 1` terms
+$`c, -\circ(a_0 b_0), \ldots, -\circ(a_{k-1} b_{k-1})` on an arbitrary summation tree, so that $`c`
+may enter the sum at any point. Whatever the tree, the computed $`y` is the exact residual of
+slightly perturbed products, up to a factor on $`y` itself:
+$`y (1 + \theta_0) = c - \sum a_i b_i (1 + \theta_i)` with every $`|\theta| \le \gamma_k`. Dividing
+by a pivot $`d` costs one more rounding.
 
-Moving the rounding factors of `c` onto `y` cancels those that `c` shares with a product on their
-paths to the root (`FreeAddMagma.exists_roundedEval_mul_eq_sum_map_leaves_mul`). This leaves at
-most `k` factors on each term, one fewer than the `k + 1` that a product can carry in the plain
+Moving the rounding factors of $`c` onto $`y` cancels those that $`c` shares with a product on their
+paths to the root ({name}`FreeAddMagma.exists_roundedEval_mul_eq_sum_map_leaves_mul`). This leaves
+at most $`k` factors on each term, one fewer than the $`k + 1` that a product can carry in the plain
 backward error of the sum.
 
 ## Main definitions
 
-* `TauCeti.residualTerms rnd c a b`: the terms `c, -∘(a₀ b₀), …` of a residual.
-* `TauCeti.IsComputedResidual rnd u c a b y`: `y` is a computed value of `c - ∑ aᵢ bᵢ` under the
-  standard model, with the additions in any order.
-* `TauCeti.IsComputedResidualQuotient rnd u c a b d y`: `y` is a computed value of
-  `(c - ∑ aᵢ bᵢ) / d`.
+* {forward}`TauCeti.residualTerms` applied to $`\operatorname{rnd}`, $`c`, $`a`, $`b` (written rnd c
+  a b): the terms $`c, -\circ(a_0 b_0), \ldots` of a residual.
+* {forward}`TauCeti.IsComputedResidual` applied to $`\operatorname{rnd}`, $`u`, $`c`, $`a`, $`b`,
+  $`y` (written rnd u c a b y): $`y` is a computed value of $`c - \sum a_i b_i` under the standard
+  model, with the additions in any order.
+* {forward}`TauCeti.IsComputedResidualQuotient` applied to $`\operatorname{rnd}`, $`u`, $`c`, $`a`,
+  $`b`, $`d`, $`y` (written rnd u c a b d y): $`y` is a computed value of $`(c - \sum a_i b_i) / d`.
 
 ## Main results
 
-* `TauCeti.IsComputedResidual.exists_eq`: for `k u < 1`,
-  `y (1 + θ₀) = c - ∑ aᵢ bᵢ (1 + θᵢ)` with all `|θ| ≤ γ_k`.
-* `TauCeti.IsComputedResidualQuotient.exists_eq`: for `(k + 1) u < 1` and `d ≠ 0`,
-  `d y (1 + θ₀) = c - ∑ aᵢ bᵢ (1 + θᵢ)` with all `|θ| ≤ γ_(k+1)`.
-* `TauCeti.abs_sum_add_sub_le`: from `y (1 + θ₀) = c - ∑ aᵢ bᵢ (1 + θᵢ)` with all `|θ| ≤ g`,
-  the residual bound `|∑ aᵢ bᵢ + y - c| ≤ g (∑ |aᵢ| |bᵢ| + |y|)`.
-* `TauCeti.abs_sum_mul_sub_le`: the same bound when `y` is the last product `aₖ bₖ` of a sum
-  whose products vanish beyond `k`, `|∑ aᵢ bᵢ - c| ≤ g ∑ |aᵢ| |bᵢ|`.
+* {forward}`TauCeti.IsComputedResidual.exists_eq`: for $`k u < 1`,
+  $`y (1 + \theta_0) = c - \sum a_i b_i (1 + \theta_i)` with all $`|\theta| \le \gamma_k`.
+* {forward}`TauCeti.IsComputedResidualQuotient.exists_eq`: for $`(k + 1) u < 1` and $`d \ne 0`,
+  $`d y (1 + \theta_0) = c - \sum a_i b_i (1 + \theta_i)` with all $`|\theta| \le \gamma_{k+1}`.
+* {forward}`TauCeti.abs_sum_add_sub_le`: from $`y (1 + \theta_0) = c - \sum a_i b_i (1 + \theta_i)`
+  with all $`|\theta| \le g`, the residual bound
+  $`|\sum a_i b_i + y - c| \le g (\sum |a_i| |b_i| + |y|)`.
+* {forward}`TauCeti.abs_sum_mul_sub_le`: the same bound when $`y` is the last product $`a_k b_k` of
+  a sum whose products vanish beyond $`k`, $`|\sum a_i b_i - c| \le g \sum |a_i| |b_i|`.
 
 ## References
 
-* N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, 1st ed., SIAM, 1996,
-  Lemma 8.4, p. 154 (stated there with `k - 1` products).
+* N. J. Higham, _Accuracy and Stability of Numerical Algorithms_, 1st ed., SIAM, 1996,
+  Lemma 8.4, p. 154 (stated there with $`k - 1` products).
 -/
 
 public section
@@ -61,12 +68,12 @@ namespace TauCeti
 
 open FreeAddMagma
 
-/-- The terms `c, -∘(a₀ b₀), …, -∘(a_(k-1) b_(k-1))` of a residual `c - ∑ aᵢ bᵢ` whose
-products are rounded by `rnd`. -/
+/-- The terms $`c, -\circ(a_0 b_0), \ldots, -\circ(a_{k-1} b_{k-1})` of a residual
+$`c - \sum a_i b_i` whose products are rounded by {lean}`rnd`. -/
 def residualTerms (rnd : ℝ → ℝ) (c : ℝ) {k : ℕ} (a b : Fin k → ℝ) : Fin (k + 1) → ℝ :=
   Fin.cons c fun i ↦ -rnd (a i * b i)
 
-/-- The first residual term is `c`. -/
+/-- The first residual term is {lean}`c`. -/
 @[simp]
 theorem residualTerms_zero (rnd : ℝ → ℝ) (c : ℝ) {k : ℕ} (a b : Fin k → ℝ) :
     residualTerms rnd c a b 0 = c := (rfl)
@@ -76,9 +83,10 @@ theorem residualTerms_zero (rnd : ℝ → ℝ) (c : ℝ) {k : ℕ} (a b : Fin k 
 theorem residualTerms_succ (rnd : ℝ → ℝ) (c : ℝ) {k : ℕ} (a b : Fin k → ℝ) (i : Fin k) :
     residualTerms rnd c a b i.succ = -rnd (a i * b i) := (rfl)
 
-/-- `y` is a computed value of the residual `c - ∑ aᵢ bᵢ`: the products are rounded, and the
-`k + 1` terms `residualTerms rnd c a b` are added on a summation tree that uses each of them
-once, under the standard model with unit roundoff `u` at every multiplication and addition. -/
+/-- {lean}`y` is a computed value of the residual $`c - \sum a_i b_i`: the products are rounded, and
+the $`k + 1` terms {lean}`residualTerms rnd c a b` are added on a summation tree that uses each of
+them once, under the standard model with unit roundoff {lean}`u` at every multiplication and
+addition. -/
 def IsComputedResidual (rnd : ℝ → ℝ) (u : ℝ) {k : ℕ} (c : ℝ) (a b : Fin k → ℝ) (y : ℝ) :
     Prop :=
   ∃ t : FreeAddMagma (Fin (k + 1)), t.leaves.Perm (List.finRange (k + 1)) ∧
@@ -86,7 +94,7 @@ def IsComputedResidual (rnd : ℝ → ℝ) (u : ℝ) {k : ℕ} (c : ℝ) (a b : 
     t.HasStableEvaluation rnd (residualTerms rnd c a b) u ∧
     y = t.roundedEval rnd (residualTerms rnd c a b)
 
-/-- Unfolding `IsComputedResidual`. -/
+/-- Unfolding {name}`IsComputedResidual`. -/
 theorem isComputedResidual_iff {rnd : ℝ → ℝ} {u c y : ℝ} {k : ℕ} {a b : Fin k → ℝ} :
     IsComputedResidual rnd u c a b y ↔
       ∃ t : FreeAddMagma (Fin (k + 1)), t.leaves.Perm (List.finRange (k + 1)) ∧
@@ -95,19 +103,19 @@ theorem isComputedResidual_iff {rnd : ℝ → ℝ} {u c y : ℝ} {k : ℕ} {a b 
         y = t.roundedEval rnd (residualTerms rnd c a b) :=
   Iff.rfl
 
-/-- `y` is a computed value of `(c - ∑ aᵢ bᵢ) / d`: a computed residual divided by `d` with one
-more rounding under the standard model. -/
+/-- {lean}`y` is a computed value of $`(c - \sum a_i b_i) / d`: a computed residual divided by
+{lean}`d` with one more rounding under the standard model. -/
 def IsComputedResidualQuotient (rnd : ℝ → ℝ) (u : ℝ) {k : ℕ} (c : ℝ) (a b : Fin k → ℝ)
     (d y : ℝ) : Prop :=
   ∃ s, IsComputedResidual rnd u c a b s ∧ HasRelativeError u (s / d) y
 
-/-- Unfolding `IsComputedResidualQuotient`. -/
+/-- Unfolding {name}`IsComputedResidualQuotient`. -/
 theorem isComputedResidualQuotient_iff {rnd : ℝ → ℝ} {u c d y : ℝ} {k : ℕ} {a b : Fin k → ℝ} :
     IsComputedResidualQuotient rnd u c a b d y ↔
       ∃ s, IsComputedResidual rnd u c a b s ∧ HasRelativeError u (s / d) y :=
   Iff.rfl
 
-/-- Exact arithmetic computes the residual, for every `0 ≤ u`. -/
+/-- Exact arithmetic computes the residual, for every $`0 \le u`. -/
 theorem isComputedResidual_id {u : ℝ} (hu : 0 ≤ u) (c : ℝ) {k : ℕ} (a b : Fin k → ℝ) :
     IsComputedResidual id u c a b (c - ∑ i, a i * b i) := by
   refine ⟨leftComb k, by simp, fun i ↦ hasRelativeError_self hu, hasStableEvaluation_id _ _ hu,
@@ -115,9 +123,10 @@ theorem isComputedResidual_id {u : ℝ} (hu : 0 ≤ u) (c : ℝ) {k : ℕ} (a b 
   rw [roundedEval_id, leaves_leftComb, ← Fin.sum_univ_def, Fin.sum_univ_succ]
   simp [sub_eq_add_neg]
 
-/-- **Backward error of a residual.** If `k u < 1`, a computed residual `y` of
-`c - ∑_(i<k) aᵢ bᵢ`, with the additions in any order, satisfies
-`y (1 + θ₀) = c - ∑ aᵢ bᵢ (1 + θᵢ)` with `|θ₀| ≤ γ_k` and every `|θᵢ| ≤ γ_k`. -/
+/-- *Backward error of a residual.* If $`k u < 1`, a computed residual {lean}`y` of
+$`c - \sum_{i<k} a_i b_i`, with the additions in any order, satisfies
+$`y (1 + \theta_0) = c - \sum a_i b_i (1 + \theta_i)` with $`|\theta_0| \le \gamma_k` and every
+$`|\theta_i| \le \gamma_k`. -/
 theorem IsComputedResidual.exists_eq {rnd : ℝ → ℝ} {u c y : ℝ} {k : ℕ} {a b : Fin k → ℝ}
     (h : IsComputedResidual rnd u c a b y) (hk : (k : ℝ) * u < 1) :
     ∃ (θ₀ : ℝ) (θ : Fin k → ℝ), |θ₀| ≤ roundingGamma u k ∧ (∀ i, |θ i| ≤ roundingGamma u k) ∧
@@ -143,9 +152,10 @@ theorem IsComputedResidual.exists_eq {rnd : ℝ → ℝ} {u c y : ℝ} {k : ℕ}
     congr 1
     exact Finset.sum_congr rfl fun i _ ↦ by ring
 
-/-- **Backward error of a residual quotient.** If `(k + 1) u < 1` and `d ≠ 0`, a computed
-quotient `y` of `(c - ∑_(i<k) aᵢ bᵢ) / d`, with the additions in any order, satisfies
-`d y (1 + θ₀) = c - ∑ aᵢ bᵢ (1 + θᵢ)` with `|θ₀| ≤ γ_(k+1)` and every `|θᵢ| ≤ γ_(k+1)`. -/
+/-- *Backward error of a residual quotient.* If $`(k + 1) u < 1` and $`d \ne 0`, a computed quotient
+{lean}`y` of $`(c - \sum_{i<k} a_i b_i) / d`, with the additions in any order, satisfies
+$`d y (1 + \theta_0) = c - \sum a_i b_i (1 + \theta_i)` with $`|\theta_0| \le \gamma_{k+1}` and
+every $`|\theta_i| \le \gamma_{k+1}`. -/
 theorem IsComputedResidualQuotient.exists_eq {rnd : ℝ → ℝ} {u c d y : ℝ} {k : ℕ}
     {a b : Fin k → ℝ} (h : IsComputedResidualQuotient rnd u c a b d y) (hd : d ≠ 0)
     (hk : ((k + 1 : ℕ) : ℝ) * u < 1) :
@@ -163,8 +173,8 @@ theorem IsComputedResidualQuotient.exists_eq {rnd : ℝ → ℝ} {u c d y : ℝ}
   rw [← heq, add_sub_cancel]
   field_simp
 
-/-- If `y (1 + θ₀) = c - ∑ aₚ bₚ (1 + θₚ)` with all `|θ| ≤ g`, then
-`|∑ aₚ bₚ + y - c| ≤ g (∑ |aₚ| |bₚ| + |y|)`. -/
+/-- If $`y (1 + \theta_0) = c - \sum a_p b_p (1 + \theta_p)` with all $`|\theta| \le g`, then
+$`|\sum a_p b_p + y - c| \le g (\sum |a_p| |b_p| + |y|)`. -/
 theorem abs_sum_add_sub_le {ι : Type*} [Fintype ι] {a b θ : ι → ℝ} {c y θ₀ g : ℝ}
     (hθ₀ : |θ₀| ≤ g) (hθ : ∀ p, |θ p| ≤ g)
     (heq : y * (1 + θ₀) = c - ∑ p, a p * b p * (1 + θ p)) :
@@ -182,9 +192,9 @@ theorem abs_sum_add_sub_le {ι : Type*} [Fintype ι] {a b θ : ι → ℝ} {c y 
   rw [abs_mul, mul_comm]
   exact mul_le_mul_of_nonneg_right hθ₀ (abs_nonneg _)
 
-/-- If the products `aₚ bₚ` vanish for `p > k` and
-`aₖ bₖ (1 + θ₀) = c - ∑_{p<k} aₚ bₚ (1 + θₚ)` with all `|θ| ≤ g`, then
-`|∑ aₚ bₚ - c| ≤ g ∑ |aₚ| |bₚ|`. -/
+/-- If the products $`a_p b_p` vanish for $`p > k` and
+$`a_k b_k (1 + \theta_0) = c - \sum_{p<k} a_p b_p (1 + \theta_p)` with all $`|\theta| \le g`, then
+$`|\sum a_p b_p - c| \le g \sum |a_p| |b_p|`. -/
 theorem abs_sum_mul_sub_le {n : ℕ} (k : Fin n) {a b : Fin n → ℝ} {θ : Fin k → ℝ}
     {c θ₀ g : ℝ} (hab : ∀ p, k < p → a p * b p = 0) (hθ₀ : |θ₀| ≤ g) (hθ : ∀ p, |θ p| ≤ g)
     (heq : a k * b k * (1 + θ₀) =

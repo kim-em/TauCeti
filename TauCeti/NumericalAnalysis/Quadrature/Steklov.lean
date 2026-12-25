@@ -10,32 +10,36 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.Topology.ContinuousMap.Weierstrass
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.NumericalAnalysis.Quadrature.Weights
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Steklov's theorem on the convergence of positive quadrature rules
 
-A quadrature rule for a finite measure `μ` replaces `∫ t, f t ∂μ` by a finite sum
-`∑ i, w i • f (x i)` with weights `w i` and nodes `x i`. This file proves that a family of rules
-with eventually nonnegative weights converges for every continuous function on `[a, b]` as soon as
-it converges on a dense set of continuous functions, in particular as soon as it converges on, or is
-eventually exact on, every polynomial (R. Kress, *Linear Integral Equations*, 3rd ed., Applied
-Mathematical Sciences 82, Springer, 2014, Corollary 12.5, p. 222).
+A quadrature rule for a finite measure $`\mu` replaces $`\int f(t)\,d\mu(t)` by a finite sum
+$`\sum_i w(i) \cdot f(x(i))` with weights $`w(i)` and nodes $`x(i)`. This file proves that a family
+of rules with eventually nonnegative weights converges for every continuous function on $`[a, b]` as
+soon as it converges on a dense set of continuous functions, in particular as soon as it converges
+on, or is eventually exact on, every polynomial (R. Kress, _Linear Integral Equations_, 3rd ed.,
+Applied Mathematical Sciences 82, Springer, 2014, Corollary 12.5, p. 222).
 
-The rules are indexed by an arbitrary type `ι` with a filter `l`, and the nodes of the rule `n` by
-an arbitrary finite type `κ n`.
+The rules are indexed by an arbitrary type $`\iota` with a filter $`l`, and the nodes of the rule
+$`n` by an arbitrary finite type $`\kappa n`.
 
 ## Main results
 
-* `TauCeti.norm_sum_smul_sub_integral_le`: the error of a rule on `f` is bounded by its error on
-  `g` plus `(∑ i, |w i| + μ.real univ) * ε` when `‖f - g‖ ≤ ε` on a set that contains the nodes
-  and carries `μ`.
-* `TauCeti.tendsto_sum_smul_of_forall_exists_approx`: rules with bounded sums `∑ i, |w i|`
-  converge on every function that is uniformly approximated by functions on which they converge.
-* `TauCeti.tendsto_sum_iff_of_nonneg`: Steklov's theorem. Rules with eventually nonnegative
-  weights and nodes eventually in `[a, b]` converge for every continuous function on `[a, b]` if and
-  only if they converge on a dense subset of `C(Set.Icc a b, ℝ)`.
-* `TauCeti.tendsto_sum_of_nonneg_of_tendsto_polynomial`,
-  `TauCeti.tendsto_sum_of_nonneg_of_exact`: the polynomial forms.
+* {forward}`TauCeti.norm_sum_smul_sub_integral_le`: the error of a rule on $`f` is bounded by its
+  error on $`g` plus $`\left(\sum_i |w(i)| + \mu(\operatorname{univ})\right) \cdot \varepsilon` when
+  $`\|f - g\| \le \varepsilon` on a set that contains the nodes and carries $`\mu`.
+* {forward}`TauCeti.tendsto_sum_smul_of_forall_exists_approx`: rules with bounded sums
+  $`\sum_i |w(i)|` converge on every function that is uniformly approximated by functions on which
+  they converge.
+* {forward}`TauCeti.tendsto_sum_iff_of_nonneg`: Steklov's theorem. Rules with eventually nonnegative
+  weights and nodes eventually in $`[a, b]` converge for every continuous function on $`[a, b]` if
+  and only if they converge on a dense subset of $`C([a, b], \mathbb{R})`.
+* {forward}`TauCeti.tendsto_sum_of_nonneg_of_tendsto_polynomial`,
+  {forward}`TauCeti.tendsto_sum_of_nonneg_of_exact`: the polynomial forms.
 -/
 
 public section
@@ -49,9 +53,9 @@ section General
 variable {X E : Type*} [MeasurableSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E]
   {μ : Measure X} [IsFiniteMeasure μ] {K : Set X}
 
-/-- The error of a quadrature rule on `f` is at most its error on `g` plus
-`(∑ i, |w i| + μ.real univ) * ε`, when `‖f t - g t‖ ≤ ε` on a set `K` that contains the nodes and
-carries the measure. -/
+/-- The error of a quadrature rule on {lean}`f` is at most its error on {lean}`g` plus
+{lean}`(∑ i, |w i| + μ.real univ) * ε`, when $`\|f t - g t\| \le \varepsilon` on a set {lean}`K`
+that contains the nodes and carries the measure. -/
 theorem norm_sum_smul_sub_integral_le {κ : Type*} [Fintype κ] {w : κ → ℝ} {x : κ → X}
     (hμ : ∀ᵐ t ∂μ, t ∈ K) (hx : ∀ i, x i ∈ K) {f g : X → E} (hf : Integrable f μ)
     (hg : Integrable g μ) {ε : ℝ} (hfg : ∀ t ∈ K, ‖f t - g t‖ ≤ ε) :
@@ -76,9 +80,9 @@ theorem norm_sum_smul_sub_integral_le {κ : Type*} [Fintype κ] {w : κ → ℝ}
 variable {ι : Type*} {l : Filter ι} {κ : ι → Type*} [∀ n, Fintype (κ n)]
   {w : ∀ n, κ n → ℝ} {x : ∀ n, κ n → X}
 
-/-- Quadrature rules whose nodes eventually lie in a set `K` carrying the measure, and whose sums
-`∑ i, |w n i|` are bounded, converge on every function `f` that can be approximated on `K` to
-within every `ε > 0` by an integrable function on which they converge. -/
+/-- Quadrature rules whose nodes eventually lie in a set {lean}`K` carrying the measure, and whose
+sums $`\sum_i |w(n, i)|` are bounded, converge on every function {lean}`f` that can be approximated
+on {lean}`K` to within every $`\varepsilon > 0` by an integrable function on which they converge. -/
 theorem tendsto_sum_smul_of_forall_exists_approx (hμ : ∀ᵐ t ∂μ, t ∈ K)
     (hx : ∀ᶠ n in l, ∀ i, x n i ∈ K) (hw : IsBoundedUnder (· ≤ ·) l fun n ↦ ∑ i, |w n i|)
     {f : X → E}
@@ -109,10 +113,11 @@ section Interval
 variable {μ : Measure ℝ} [IsFiniteMeasure μ] {a b : ℝ} {ι : Type*} {l : Filter ι}
   {κ : ι → Type*} [∀ n, Fintype (κ n)] {w x : ∀ n, κ n → ℝ}
 
-/-- **Steklov's theorem.** Let `μ` be a finite measure carried by `[a, b]`. Quadrature rules with
-eventually nonnegative weights and nodes eventually in `[a, b]` converge to `∫ t, f t ∂μ` for every
-function `f` continuous on `[a, b]` if and only if they converge on a dense subset `D` of
-`C(Set.Icc a b, ℝ)`, whose elements enter through `Set.IccExtend`. -/
+/-- *Steklov's theorem.* Let {lean}`μ` be a finite measure carried by $`[a, b]`. Quadrature rules
+with eventually nonnegative weights and nodes eventually in $`[a, b]` converge to
+$`\int f(t)\,d\mu(t)` for every function $`f` continuous on $`[a, b]` if and only if they converge
+on a dense subset {lean}`D` of {lean}`C(Set.Icc a b, ℝ)`, whose elements enter through
+{name}`Set.IccExtend`. -/
 theorem tendsto_sum_iff_of_nonneg (hab : a ≤ b) (hμ : ∀ᵐ t ∂μ, t ∈ Icc a b)
     (hx : ∀ᶠ n in l, ∀ i, x n i ∈ Icc a b) (hw : ∀ᶠ n in l, ∀ i, 0 ≤ w n i) {D : Set C(Icc a b, ℝ)}
     (hD : Dense D) :
@@ -142,8 +147,8 @@ theorem tendsto_sum_iff_of_nonneg (hab : a ≤ b) (hμ : ∀ᵐ t ∂μ, t ∈ I
   rw [IccExtend_of_mem hab _ ht, ← dist_eq_norm]
   exact (ContinuousMap.dist_apply_le_dist ⟨t, ht⟩).trans hg.le
 
-/-- Quadrature rules with eventually nonnegative weights and nodes eventually in `[a, b]` that
-converge on every polynomial converge for every function continuous on `[a, b]`. -/
+/-- Quadrature rules with eventually nonnegative weights and nodes eventually in $`[a, b]` that
+converge on every polynomial converge for every function continuous on $`[a, b]`. -/
 theorem tendsto_sum_of_nonneg_of_tendsto_polynomial (hμ : ∀ᵐ t ∂μ, t ∈ Icc a b)
     (hx : ∀ᶠ n in l, ∀ i, x n i ∈ Icc a b) (hw : ∀ᶠ n in l, ∀ i, 0 ≤ w n i)
     (hp : ∀ p : ℝ[X], Tendsto (fun n ↦ ∑ i, w n i * p.eval (x n i)) l (𝓝 (∫ t, p.eval t ∂μ)))
@@ -162,8 +167,8 @@ theorem tendsto_sum_of_nonneg_of_tendsto_polynomial (hμ : ∀ᵐ t ∂μ, t ∈
   rw [Real.norm_eq_abs, abs_sub_comm]
   exact (hpf t ht).le
 
-/-- Quadrature rules with eventually nonnegative weights and nodes eventually in `[a, b]` that are
-eventually exact on every polynomial converge for every function continuous on `[a, b]`. -/
+/-- Quadrature rules with eventually nonnegative weights and nodes eventually in $`[a, b]` that are
+eventually exact on every polynomial converge for every function continuous on $`[a, b]`. -/
 theorem tendsto_sum_of_nonneg_of_exact (hμ : ∀ᵐ t ∂μ, t ∈ Icc a b)
     (hx : ∀ᶠ n in l, ∀ i, x n i ∈ Icc a b) (hw : ∀ᶠ n in l, ∀ i, 0 ≤ w n i)
     (hexact : ∀ p : ℝ[X], ∀ᶠ n in l, ∫ t, p.eval t ∂μ = ∑ i, w n i * p.eval (x n i))

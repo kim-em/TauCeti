@@ -8,20 +8,24 @@ module
 public import Mathlib.Analysis.Normed.Ring.Basic
 public import TauCeti.NumberTheory.ThetaLift.UpOperator
 
+set_option doc.verso true
+
 /-!
 # Gauge bound for a combination of glued theta-lift chains
 
 On ramified input, the gauge bound for a combination of glued chains follows from a bound on
-the corresponding combination of direct chains after a power of `Up` and a bound on the common
-scalar. In the level-prime application, the direct bound comes from the jointly invariant class
-sum, not from operator bounds on the individual lifts. A coefficient map permits the scalar
-bound to use a prime-adic norm even when the lifts are defined over a different field.
+the corresponding combination of direct chains after a power of $`\operatorname{Up}` and a bound on
+the common scalar. In the level-prime application, the direct bound comes from the jointly
+invariant class sum, not from operator bounds on the individual lifts. A coefficient map permits
+the scalar bound to use a prime-adic norm even when the lifts are defined over a different field.
 
-This step follows `New.Data.gaugeLe_compositeLift_at_N` and uses the scalar from
-`New.Data.doubleLiftChain_gluedDoubleLiftDatum_eq_smul_chain` in
-[lsernau/grh-lean, `New/UpperBound/Divisibility/ValuationAtLevel.lean`][short-proof].
+This step follows [New.Data.gaugeLe\_compositeLift\_at\_N][ValuationAtLevel-516] and uses the
+scalar from [New.Data.doubleLiftChain\_gluedDoubleLiftDatum\_eq\_smul\_chain][ValuationAtLevel-410]
+in [lsernau/grh-lean, New/UpperBound/Divisibility/ValuationAtLevel.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/ValuationAtLevel.lean
+[ValuationAtLevel-516]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/ValuationAtLevel.lean#L516
+[ValuationAtLevel-410]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/ValuationAtLevel.lean#L410
 -/
 
 public section
@@ -31,10 +35,11 @@ open scoped NNReal
 
 namespace TauCeti.ThetaLift
 
-/-- On ramified input, a bound `B` on the gauge of a weighted sum of direct chains after `Up ^ p`
-gives a bound `C * B` on the analogous sum of glued chains. The chains share a scalar whose norm
-after `ι` is bounded by `C`. The terminal gauge must grow under multiplication by `c` by at most
-`‖ι c‖₊`. Only the sum of direct chains needs to satisfy the gauge bound. -/
+/-- On ramified input, a bound {lean}`B` on the gauge of a weighted sum of direct chains after
+$`\operatorname{Up}^p` gives a bound $`C \cdot B` on the analogous sum of glued chains. The chains
+share a scalar whose norm after {lean}`ι` is bounded by {lean}`C`. The terminal gauge must grow
+under multiplication by $`c` by at most {lean}`∀ c : k, ‖ι c‖₊ = ‖ι c‖₊`. Only the sum of direct
+chains needs to satisfy the gauge bound. -/
 theorem gauge_sum_gluedChain_le
     {k A F K P 𝔽 X : Type*} [CommRing k] [CommRing A] [CommRing F] [Algebra A F]
     [SeminormedRing K] [Field 𝔽] [Fintype P] [DecidableEq P] [Fintype 𝔽] [DecidableEq 𝔽]

@@ -8,42 +8,50 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Block
 public import TauCeti.NumericalAnalysis.BackwardError.Residual
 import TauCeti.LinearAlgebra.Matrix.AbsoluteValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Backward error of LU factorization
 
-`IsRoundedLU` models Doolittle's formulas for an `m × n` matrix `A`, `n ≤ m`, with separately
-rounded products and inner sums in any order. If the pivots used as divisors are nonzero,
-`0 ≤ u` and `n u < 1`, the computed factors satisfy `|L̂ Û - A| ≤ γₙ |L̂| |Û|` entrywise.
-For Gaussian elimination with row pivoting, the bound applies when the factors satisfy
-`IsRoundedLU` for the row-permuted matrix.
-Each entry of `L̂ Û - A` is the error of one computed residual (`IsComputedResidual`) or residual
-quotient (`IsComputedResidualQuotient`).
+{forward (full := TauCeti.IsRoundedLU)}`IsRoundedLU` models Doolittle's formulas for an
+$`m \times n` matrix $`A`, $`n \le m`, with separately rounded products and inner sums in any order.
+If the pivots used as divisors are nonzero, $`0 \le u` and $`n u < 1`, the computed factors satisfy
+$`|\hat{L} \hat{U} - A| \le \gamma_n |\hat{L}| |\hat{U}|` entrywise. For Gaussian elimination with
+row pivoting, the bound applies when the factors satisfy
+{forward (full := TauCeti.IsRoundedLU)}`IsRoundedLU` for the row-permuted matrix. Each entry of
+$`\hat{L} \hat{U} - A` is the error of one computed residual
+({forward_lean (ns := TauCeti.IsRoundedLU)}`IsComputedResidual`) or residual quotient
+({forward_lean (ns := TauCeti.IsRoundedLU)}`IsComputedResidualQuotient`).
 
 ## Main definitions
 
-* `TauCeti.IsRoundedLU rnd u hnm A L U`: `L`, `U` are computed LU factors of `A`.
+* {forward}`TauCeti.IsRoundedLU` applied to $`rnd`, $`u`, $`hnm`, $`A`, $`L`, $`U`: $`L`, $`U` are
+  computed LU factors of $`A`.
 
 ## Main results
 
-* `TauCeti.IsRoundedLU.abs_residual_le`: `|L̂ Û - A| ≤ γₙ |L̂| |Û|` if the pivots used as divisors
-  are nonzero and `n u < 1`.
-* `TauCeti.exists_backwardError_of_factors`: **composition of backward errors**, if
-  `|L U - A| ≤ α |L| |U|`, `(L + ΔL) y = b` with `|ΔL| ≤ β |L|` and `(U + ΔU) x = y` with
-  `|ΔU| ≤ γ |U|`, then `(A + ΔA) x = b` with `|ΔA| ≤ (α + β + γ + β γ) |L| |U|`.
-* `TauCeti.IsRoundedLU.abs_mul_abs_le`: for nonnegative factors, nonzero pivots used as divisors
-  and `n u < 1/2`, `|L̂| |Û| ≤ |A| / (1 - γₙ)`.
+* {forward}`TauCeti.IsRoundedLU.abs_residual_le`:
+  $`|\hat{L} \hat{U} - A| \le \gamma_n |\hat{L}| |\hat{U}|` if the pivots used as divisors are
+  nonzero and $`n u < 1`.
+* {forward}`TauCeti.exists_backwardError_of_factors`: *composition of backward errors*, if
+  $`|L U - A| \le \alpha |L| |U|`, $`(L + \Delta L) y = b` with $`|\Delta L| \le \beta |L|` and
+  $`(U + \Delta U) x = y` with $`|\Delta U| \le \gamma |U|`, then $`(A + \Delta A) x = b` with
+  $`|\Delta A| \le (\alpha + \beta + \gamma + \beta \gamma) |L| |U|`.
+* {forward}`TauCeti.IsRoundedLU.abs_mul_abs_le`: for nonnegative factors, nonzero pivots used as
+  divisors and $`n u < 1/2`, $`|\hat{L}| |\hat{U}| \le |A| / (1 - \gamma_n)`.
 
 ## References
 
-* N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, 1st ed., SIAM, 1996,
+* N. J. Higham, _Accuracy and Stability of Numerical Algorithms_, 1st ed., SIAM, 1996,
   Theorem 9.3, p. 175 (the residual bound), proof of Theorem 9.4, p. 175 (the composition), and
   (9.8), p. 176 (nonnegative factors).
-* J. W. Demmel, *Applied Numerical Linear Algebra*, SIAM, 1997, § 2.4.2, pp. 46–48.
+* J. W. Demmel, _Applied Numerical Linear Algebra_, SIAM, 1997, § 2.4.2, pp. 46–48.
 
-The residual bound has the shape of `IsRoundedElimination.abs_residual_le` in
-`NASC/DirectMethods/BackwardError.lean` of B. Braams, `lean-NASC`
-(<https://github.com/bjbraams/lean-NASC>), which treats a fixed summation order.
+The residual bound has the shape of the source's residual bound for rounded elimination in
+the file NASC/DirectMethods/BackwardError.lean of B. Braams, lean-NASC
+({url}`https://github.com/bjbraams/lean-NASC`), which treats a fixed summation order.
 -/
 
 public section
@@ -54,10 +62,11 @@ namespace TauCeti
 
 open Matrix
 
-/-- `L`, `U` are computed LU factors of the `m × n` matrix `A`, `n ≤ m`, by Doolittle's
-formulas with the inner sums in any order: `L` is unit lower trapezoidal, `U` upper triangular,
-`uᵢⱼ` (`i ≤ j`) a computed residual `aᵢⱼ - ∑_{p<i} lᵢₚ uₚⱼ`, and `lᵢⱼ` (`j < i`) a computed
-residual quotient `(aᵢⱼ - ∑_{p<j} lᵢₚ uₚⱼ) / uⱼⱼ`. -/
+/-- {lean}`L`, {lean}`U` are computed LU factors of the $`m \times n` matrix {lean}`A`, $`n \le m`,
+by Doolittle's formulas with the inner sums in any order: {lean}`L` is unit lower trapezoidal,
+{lean}`U` upper triangular, $`u_{ij}` ($`i \le j`) a computed residual
+$`a_{ij} - \sum_{p<i} l_{ip} u_{pj}`, and $`l_{ij}` ($`j < i`) a computed residual quotient
+$`(a_{ij} - \sum_{p<j} l_{ip} u_{pj}) / u_{jj}`. -/
 def IsRoundedLU (rnd : ℝ → ℝ) (u : ℝ) {m n : ℕ} (hnm : n ≤ m) (A L : Matrix (Fin m) (Fin n) ℝ)
     (U : Matrix (Fin n) (Fin n) ℝ) : Prop :=
   (∀ (i : Fin m) (j : Fin n), (i : ℕ) < j → L i j = 0) ∧
@@ -82,8 +91,8 @@ theorem isRoundedLU_iff {rnd : ℝ → ℝ} {u : ℝ} {m n : ℕ} {hnm : n ≤ m
           (fun p : Fin j ↦ L i (Fin.castLE j.isLt.le p)) (fun p ↦ U (Fin.castLE j.isLt.le p) j)
           (U j j) (L i j) := Iff.rfl
 
-/-- **Backward error of LU factorization.** If the pivots used as divisors are nonzero and
-`n u < 1`, computed LU factors satisfy `|L̂ Û - A| ≤ γₙ |L̂| |Û|` entrywise. -/
+/-- *Backward error of LU factorization.* If the pivots used as divisors are nonzero and $`n u < 1`,
+computed LU factors satisfy $`|\hat{L} \hat{U} - A| \le \gamma_n |\hat{L}| |\hat{U}|` entrywise. -/
 theorem IsRoundedLU.abs_residual_le {rnd : ℝ → ℝ} {u : ℝ} {m n : ℕ} {hnm : n ≤ m}
     {A L : Matrix (Fin m) (Fin n) ℝ} {U : Matrix (Fin n) (Fin n) ℝ}
     (h : IsRoundedLU rnd u hnm A L U) (hpiv : ∀ (i : Fin m) (j : Fin n), (j : ℕ) < i → U j j ≠ 0)
@@ -113,9 +122,10 @@ theorem IsRoundedLU.abs_residual_le {rnd : ℝ → ℝ} {u : ℝ} {m n : ℕ} {h
     · rw [hU hp, mul_zero]
     · rwa [mul_comm (L i j)]
 
-/-- **Composition of backward errors.** If `|L U - A| ≤ α |L| |U|`, `(L + ΔL) y = b` with
-`|ΔL| ≤ β |L|`, and `(U + ΔU) x = y` with `|ΔU| ≤ γ |U|`, then `(A + ΔA) x = b` with
-`|ΔA| ≤ (α + β + γ + β γ) |L| |U|`. -/
+/-- *Composition of backward errors.* If $`|L U - A| \le \alpha |L| |U|`, $`(L + \Delta L) y = b`
+with $`|\Delta L| \le \beta |L|`, and $`(U + \Delta U) x = y` with $`|\Delta U| \le \gamma |U|`,
+then $`(A + \Delta A) x = b` with
+$`|\Delta A| \le (\alpha + \beta + \gamma + \beta \gamma) |L| |U|`. -/
 theorem exists_backwardError_of_factors {l m o : Type*} [Fintype m] [Fintype o]
     {A : Matrix l o ℝ} {L ΔL : Matrix l m ℝ} {U ΔU : Matrix m o ℝ} {b : l → ℝ} {y : m → ℝ}
     {x : o → ℝ} {α β γ : ℝ}
@@ -145,8 +155,8 @@ theorem exists_backwardError_of_factors {l m o : Type*} [Fintype m] [Fintype o]
       ((ΔL * ΔU) i j), abs_add_le ((L * U) i j - A i j + (L * ΔU) i j) ((ΔL * U) i j),
       abs_add_le ((L * U) i j - A i j) ((L * ΔU) i j)]
 
-/-- **Nonnegative factors.** If computed LU factors are nonnegative, the pivots used as divisors
-are nonzero and `n u < 1/2`, then `|L̂| |Û| ≤ |A| / (1 - γₙ)` entrywise. -/
+/-- *Nonnegative factors.* If computed LU factors are nonnegative, the pivots used as divisors
+are nonzero and $`n u < 1/2`, then $`|\hat{L}| |\hat{U}| \le |A| / (1 - \gamma_n)` entrywise. -/
 theorem IsRoundedLU.abs_mul_abs_le {rnd : ℝ → ℝ} {u : ℝ} {m n : ℕ} {hnm : n ≤ m}
     {A L : Matrix (Fin m) (Fin n) ℝ} {U : Matrix (Fin n) (Fin n) ℝ}
     (h : IsRoundedLU rnd u hnm A L U) (hpiv : ∀ (i : Fin m) (j : Fin n), (j : ℕ) < i → U j j ≠ 0)

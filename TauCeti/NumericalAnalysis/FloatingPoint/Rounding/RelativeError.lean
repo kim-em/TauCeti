@@ -10,52 +10,66 @@ public import TauCeti.NumericalAnalysis.FloatingPoint.Rounding.Error
 public import TauCeti.NumericalAnalysis.FloatingPoint.Spacing
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative error of rounding
 
-Let `F` be a floating-point format of radix `β` and precision `p`, with least positive number
-`α = F.spacing`, least positive normal number `β ^ emin = F.minNormal` and largest number
-`Ω = F.maxFinite`, and let `u = F.unitRoundoff mode` be the unit roundoff, `β ^ (1 - p) / 2` for
-rounding to nearest and `β ^ (1 - p)` for the directed roundings. This file bounds the error of
-a rounding function `rnd` of `F`, in any of the four modes.
+Let $`F` be a floating-point format of radix $`\beta` and precision $`p`, with least positive number
+$`\alpha` = {name}`TauCeti.FloatingPointFormat.spacing` of $`F`, least positive normal number
+$`\beta^{\mathit{emin}}` = {name}`TauCeti.FloatingPointFormat.minNormal` of $`F` and largest number
+$`\Omega` = {name}`TauCeti.FloatingPointFormat.maxFinite` of $`F`, and let $`u` =
+{name}`TauCeti.FloatingPointFormat.unitRoundoff` of $`F` and the rounding mode $`\mathit{mode}` be
+the unit roundoff, $`\beta^{1 - p} / 2` for rounding to nearest and $`\beta^{1 - p}` for the
+directed roundings. This file bounds the error of a rounding function $`\operatorname{rnd}` of $`F`,
+in any of the four modes.
 
-A real `x` with `|x| ≤ Ω` that is not a number of the format lies strictly between two adjacent
-numbers `l < x < r`, and `rnd x` is one of them, a nearest one for rounding to nearest. On the
-normal range the gap `r - l` is at most `β ^ (1 - p)` times the smaller of `|l|` and `|r|`, and
-below the normal range it is at most `α`. The error bounds follow from these two gap estimates.
+A real $`x` with $`|x| \le \Omega` that is not a number of the format lies strictly between two
+adjacent numbers $`l < x < r`, and $`\operatorname{rnd}(x)` is one of them, a nearest one for
+rounding to nearest. On the normal range the gap $`r - l` is at most $`\beta^{1 - p}` times the
+smaller of $`|l|` and $`|r|`, and below the normal range it is at most $`\alpha`. The error bounds
+follow from these two gap estimates.
 
 ## Main results
 
-* `TauCeti.FloatingPointFormat.IsRounding.relativeError`: on the normal range the rounded value
-  `y` of `x` is finite, `y = x (1 + δ)` with `|δ| < u`, `x = y (1 + ε)` with `|ε| ≤ u`, and
-  `y = x (1 + δ)` with `|δ| ≤ u / (1 + u)` for rounding to nearest.
-* `TauCeti.FloatingPointFormat.IsRoundToNearest.relativeError_one_add`: if `emin < p` and
-  `0 ≤ emax`, every round-to-nearest function has relative error exactly `u / (1 + u)` at
-  `1 + u`; for `emin ≤ 0` this is the midpoint of the adjacent numbers `1` and `1 + 2 u`.
-* `TauCeti.FloatingPointFormat.IsRounding.abs_sub_of_abs_lt_minNormal`: for `|x| < β ^ emin` the
-  absolute error is at most `α / 2` for rounding to nearest and less than `α` for a directed
-  rounding.
-* `TauCeti.FloatingPointFormat.IsRounding.exists_relative_add_absolute`: for `|x| ≤ Ω`,
-  `rnd x = x (1 + ε) + η` with `|ε| ≤ u`, `|η| ≤ β ^ emin u` and `ε η = 0`.
-* `TauCeti.FloatingPointFormat.IsRounding.up_sub_down_le`: on the normal range and on the format,
-  the directed roundings are finite and `RU z - RD z ≤ 2 u |z|` with `u = β ^ (1 - p) / 2`.
+* {forward}`TauCeti.FloatingPointFormat.IsRounding.relativeError`: on the normal range the rounded
+  value $`y` of $`x` is finite, $`y = x (1 + \delta)` with $`|\delta| < u`,
+  $`x = y (1 + \varepsilon)` with $`|\varepsilon| \le u`, and $`y = x (1 + \delta)` with
+  $`|\delta| \le u / (1 + u)` for rounding to nearest.
+* {forward}`TauCeti.FloatingPointFormat.IsRoundToNearest.relativeError_one_add`: if
+  {forward_lean (ns := TauCeti.FloatingPointFormat.IsRoundToNearest)}`emin < p` and
+  {forward_lean (ns := TauCeti.FloatingPointFormat.IsRoundToNearest)}`0 ≤ emax`, every
+  round-to-nearest function has relative error exactly $`u / (1 + u)` at $`1 + u`; for
+  {forward_lean (ns := TauCeti.FloatingPointFormat.IsRoundToNearest)}`emin ≤ 0` this is the midpoint
+  of the adjacent numbers $`1` and $`1 + 2 u`.
+* {forward}`TauCeti.FloatingPointFormat.IsRounding.abs_sub_of_abs_lt_minNormal`: for
+  $`|x| < \beta^{\mathit{emin}}` the absolute error is at most $`\alpha / 2` for rounding to nearest
+  and less than $`\alpha` for a directed rounding.
+* {forward}`TauCeti.FloatingPointFormat.IsRounding.exists_relative_add_absolute`: for
+  $`|x| \le \Omega`, $`\operatorname{rnd}(x) = x(1 + \varepsilon) + \eta` with
+  $`|\varepsilon| \le u`, $`|\eta| \le \beta^{\mathit{emin}} u` and $`\varepsilon \eta = 0`.
+* {forward}`TauCeti.FloatingPointFormat.IsRounding.up_sub_down_le`: on the normal range and on the
+  format, the directed roundings are finite and
+  $`\operatorname{RU}(z) - \operatorname{RD}(z) \le 2 u |z|` with $`u = \beta^{1 - p} / 2`.
 
 ## References
 
 * J.-M. Muller, N. Brunie, F. de Dinechin, C.-P. Jeannerod, M. Joldes, V. Lefèvre, G. Melquiond,
-  N. Revol and S. Torres, *Handbook of Floating-Point Arithmetic*, 2nd ed., Birkhäuser, 2018,
+  N. Revol and S. Torres, _Handbook of Floating-Point Arithmetic_, 2nd ed., Birkhäuser, 2018,
   Theorems 2.2 and 2.3, pp. 26–27, and (2.4), (2.5) and (2.7), pp. 28–29; §12.4.1, p. 469 (the
   gap between the directed roundings).
-* N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, SIAM, 1996, Theorems 2.2 and
+* N. J. Higham, _Accuracy and Stability of Numerical Algorithms_, SIAM, 1996, Theorems 2.2 and
   2.3, pp. 42–43.
 * S. M. Rump, Verification methods: rigorous results using floating-point arithmetic,
-  *Acta Numerica* 19 (2010), 287–449, (2.3), p. 302.
+  _Acta Numerica_ 19 (2010), 287–449, (2.3), p. 302.
 
-The bounds on the normal range, with the sharp bound for rounding to nearest, are adapted from
-`abs_sub_div_le_of_le_bracket_midpoint`, `relative_rounding_bounds` and
-`IsRounding.exists_eq_mul_one_add` of B. Braams, `lean-NASC`, file
-`NASC/FloatingPoint/Basic.lean` (<https://github.com/bjbraams/lean-NASC>).
+The bounds on the normal range, with the sharp bound for rounding to nearest, are adapted from the
+source's bracket-midpoint lemma on the relative error, its relative rounding bounds and its lemma
+writing a rounded value as the value times one plus a small error of B. Braams,
+[bjbraams/lean-NASC](https://github.com/bjbraams/lean-NASC), file NASC/FloatingPoint/Basic.lean
+({url}`https://github.com/bjbraams/lean-NASC`).
 -/
 
 public section
@@ -81,9 +95,10 @@ theorem IsRoundToNearest.abs_sub_le_value_one_emax {rnd : ℝ → ℝ} (h : F.Is
   have := exponent_le_emax_of_abs_le_maxFinite hx0 hx
   exact zpow_le_zpow_right₀ F.one_le_radix (by omega)
 
-/-- The error of a value `y ∈ {l, r}` assigned to a point `l < x < r`, a nearest one for
-rounding to nearest, when `r - l ≤ β ^ (1 - p) m`: it is at most `u m`, strictly less for a
-directed rounding, and for rounding to nearest `(1 + u) |y - x| ≤ u (m + min (x - l) (r - x))`. -/
+/-- The error of a value $`y \in \{l, r\}` assigned to a point $`l < x < r`, a nearest one for
+rounding to nearest, when $`r - l \le \beta^{1 - p} m`: it is at most $`u m`, strictly less for a
+directed rounding, and for rounding to nearest $`(1 + u) |y - x| \le u (m + \min (x - l) (r - x))`.
+-/
 private theorem abs_sub_le_unitRoundoff_mul {l r y m : ℝ} (hlx : l < x) (hxr : x < r)
     (hy : y = l ∨ y = r) (hN : mode = .nearest → |y - x| ≤ x - l ∧ |y - x| ≤ r - x)
     (hgap : r - l ≤ (F.radix : ℝ) ^ (1 - (F.precision : ℤ)) * m) :
@@ -108,9 +123,10 @@ private theorem abs_sub_le_unitRoundoff_mul {l r y m : ℝ} (hlx : l < x) (hxr :
         linarith
     exact ⟨hlt.le, fun _ => hlt, fun h => absurd h hmode⟩
 
-/-- **Relative error of rounding on the normal range.** For `x` in the normal range the rounded
-value `y` is finite, `y = x (1 + δ)` with `|δ| < u`, `x = y (1 + ε)` with `|ε| ≤ u`, and for
-rounding to nearest, with any tie rule, `y = x (1 + δ)` with `|δ| ≤ u / (1 + u)`. -/
+/-- *Relative error of rounding on the normal range.* For {lean}`x` in the normal range the rounded
+value $`y` is finite, $`y = x (1 + \delta)` with $`|\delta| < u`, $`x = y (1 + \varepsilon)` with
+$`|\varepsilon| \le u`, and for rounding to nearest, with any tie rule, $`y = x (1 + \delta)` with
+$`|\delta| \le u / (1 + u)`. -/
 theorem IsRounding.relativeError (h : F.IsRounding mode rnd) (hx : x ∈ F.normalRange) :
     ∃ y : ℝ, rnd x = y ∧
       (∃ δ : ℝ, |δ| < F.unitRoundoff mode ∧ y = x * (1 + δ)) ∧
@@ -142,10 +158,11 @@ theorem IsRounding.relativeError (h : F.IsRounding mode rnd) (hx : x ∈ F.norma
       mul_comm]
     exact (hsharp hmode).trans (mul_le_mul_of_nonneg_left hmx hu.le)
 
-/-- **The bound `u / (1 + u)` is attained at `1 + u`.** If `emin < p` and `0 ≤ emax`, so that
-`1` is a number of the format, every round-to-nearest function has relative error exactly
-`u / (1 + u)` at `1 + u`, where `u` is the unit roundoff of rounding to nearest. For `emin ≤ 0`
-the point `1 + u` is the midpoint of the adjacent numbers `1` and `1 + 2 u`. -/
+/-- *The bound $`u / (1 + u)` is attained at $`1 + u`.* If {forward_lean}`emin < p` and
+{lean}`0 ≤ emax`, so that $`1` is a number of the format, every round-to-nearest function has
+relative error exactly $`u / (1 + u)` at $`1 + u`, where $`u` is the unit roundoff of rounding to
+nearest. For {lean}`emin ≤ 0` the point $`1 + u` is the midpoint of the adjacent numbers $`1` and
+$`1 + 2 u`. -/
 theorem IsRoundToNearest.relativeError_one_add {rnd : ℝ → ℝ} (h : F.IsRoundToNearest rnd)
     (h₀ : F.emin < F.precision) (h₁ : 0 ≤ F.emax) :
     |rnd (1 + F.unitRoundoff .nearest) - (1 + F.unitRoundoff .nearest)| /
@@ -169,8 +186,10 @@ theorem IsRoundToNearest.relativeError_one_add {rnd : ℝ → ℝ} (h : F.IsRoun
     rw [abs_of_nonneg (by linarith)]
     linarith [hle.2]
 
-/-- **Absolute error below the normal range.** For `|x| < β ^ emin` the rounded value `y` is
-finite, `|y - x| ≤ α / 2` for rounding to nearest and `|y - x| < α` for a directed rounding. -/
+/-- *Absolute error below the normal range.* For $`|x| < \beta^{\mathit{emin}}` the rounded value
+$`y` is finite, $`|y - x| \le \alpha / 2` for rounding to nearest and $`|y - x| < \alpha` for a
+directed rounding.
+-/
 theorem IsRounding.abs_sub_of_abs_lt_minNormal (h : F.IsRounding mode rnd)
     (hx : |x| < F.minNormal) :
     ∃ y : ℝ, rnd x = y ∧ (mode = .nearest → |y - x| ≤ F.spacing / 2) ∧
@@ -192,9 +211,9 @@ theorem IsRounding.abs_sub_of_abs_lt_minNormal (h : F.IsRounding mode rnd)
   · simpa only [mul_comm _ F.minNormal, F.minNormal_mul_unitRoundoff_of_ne_nearest hmode]
       using hlt hmode
 
-/-- **Relative-plus-absolute model.** For `|x| ≤ Ω` the rounded value `y` is finite and
-`y = x (1 + ε) + η` with `|ε| ≤ u`, `|η| ≤ β ^ emin u` and `ε η = 0`: the error is relative on
-the normal range and absolute below it. -/
+/-- *Relative-plus-absolute model.* For $`|x| \le \Omega` the rounded value $`y` is finite and
+$`y = x (1 + \varepsilon) + \eta` with $`|\varepsilon| \le u`, $`|\eta| \le \beta^{\mathit{emin}} u`
+and $`\varepsilon \eta = 0`: the error is relative on the normal range and absolute below it. -/
 theorem IsRounding.exists_relative_add_absolute (h : F.IsRounding mode rnd)
     (hx : |x| ≤ F.maxFinite) :
     ∃ y ε η : ℝ, rnd x = y ∧ y = x * (1 + ε) + η ∧ |ε| ≤ F.unitRoundoff mode ∧
@@ -213,10 +232,11 @@ theorem IsRounding.exists_relative_add_absolute (h : F.IsRounding mode rnd)
     · rw [F.minNormal_mul_unitRoundoff_of_ne_nearest hmode]
       exact (h2 hmode).le
 
-/-- **The gap between the directed roundings.** For `z` in the normal range or in the format,
-`RD z` and `RU z` are finite and `RU z - RD z ≤ 2 u |z|`, where `u = β ^ (1 - p) / 2` is the unit
-roundoff of rounding to nearest. Below the normal range no such relative bound holds: there the
-numbers of the format are evenly spaced by `α`, so the gap does not shrink with `|z|`. -/
+/-- *The gap between the directed roundings.* For {lean}`z` in the normal range or in the format,
+$`\operatorname{RD}(z)` and $`\operatorname{RU}(z)` are finite and
+$`\operatorname{RU}(z) - \operatorname{RD}(z) \le 2 u |z|`, where $`u = \beta^{1 - p} / 2` is the
+unit roundoff of rounding to nearest. Below the normal range no such relative bound holds: there the
+numbers of the format are evenly spaced by $`\alpha`, so the gap does not shrink with $`|z|`. -/
 theorem IsRounding.up_sub_down_le {rd ru : ℝ → EReal} (hd : F.IsRounding .down rd)
     (hu : F.IsRounding .up ru) {z : ℝ} (hz : z ∈ F.normalRange ∪ F.numbers) :
     ∃ a b : ℝ, rd z = a ∧ ru z = b ∧ b - a ≤ 2 * F.unitRoundoff .nearest * |z| := by

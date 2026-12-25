@@ -12,6 +12,9 @@ public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Data.Int.Log
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite floating-point formats
@@ -22,24 +25,29 @@ can denote the same number. This file proves finiteness, symmetry, the common su
 and the extremal numbers. These properties supply the finite ordered set on which rounding is
 defined and the lattice used to prove exactness of small sums.
 
-The convention is that the exponent of a normal number in a binade is the exponent of its
-leading digit. Thus a significand `M` at exponent `e` denotes `M * β ^ (e - p + 1)`.
-Using the binade bounds for `Int.log`, `isLeast_exponent` identifies the least
-valid exponent of a nonzero format number, and `abs_integralSignificand_lt_iff`
-characterizes subnormal magnitudes by a bound on the canonical significand.
-The quantum `quantum x = β ^ (exponent x - p + 1)` is the unit in the last place of the
-canonical representation: a number is its integral significand times its quantum, and the
-quantum of a nonzero `x` with `|x| < minNormal` is the subnormal spacing. On a binade
-`[β ^ e, β ^ (e + 1))` with `emin ≤ e`, the quantum is `β ^ (e - p + 1)`. Negating a number
-negates its integral significand, and the least positive number has integral significand `1`.
-The IEEE 754 formats `binary32` and `binary64` are instances.
+The convention is that the exponent of a normal number in a binade is the exponent of its leading
+digit. Thus a significand $`M` at exponent $`e` denotes $`M \cdot \beta^{e - p + 1}`. Using the
+binade bounds for {name}`Int.log`,
+{forward (full := TauCeti.FloatingPointFormat.isLeast_exponent)}`isLeast_exponent` identifies the
+least valid exponent of a nonzero format number, and
+{forward (full := TauCeti.FloatingPointFormat.abs_integralSignificand_lt_iff)}`abs_integralSignificand_lt_iff`
+characterizes subnormal magnitudes by a bound on the canonical significand. The quantum
+$`\operatorname{quantum}(x) = \beta^{\operatorname{exponent}(x) - p + 1}` is the unit in the last
+place of the canonical representation: a number is its integral significand times its quantum, and
+the quantum of a nonzero $`x` with $`|x| < \operatorname{minNormal}` is the subnormal spacing. On a
+binade $`[\beta^e, \beta^{e + 1})` with
+{forward_lean (ns := TauCeti.FloatingPointFormat)}`emin ≤ e`, the quantum is $`\beta^{e - p + 1}`.
+Negating a number negates its integral significand, and the least positive number has integral
+significand $`1`. The IEEE 754 formats
+{forward (full := TauCeti.FloatingPointFormat.binary32)}`binary32` and
+{forward (full := TauCeti.FloatingPointFormat.binary64)}`binary64` are instances.
 
 ## References
 
-* J.-M. Muller et al., *Handbook of Floating-Point Arithmetic*, 2nd ed., §2.1.1–2.1.2,
+* J.-M. Muller et al., _Handbook of Floating-Point Arithmetic_, 2nd ed., §2.1.1–2.1.2,
   pp. 16–19 (formats, subnormal numbers, and extremal values).
-* N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, 1996, §2.1, pp. 40–41.
-  His exponent convention uses significands in `[1/β, 1)` instead.
+* N. J. Higham, _Accuracy and Stability of Numerical Algorithms_, 1996, §2.1, pp. 40–41.
+  His exponent convention uses significands in $`[1/\beta, 1)` instead.
 * J.-M. Muller et al., op. cit., p. 18 and Table 3.1, p. 49 (the binary32 and binary64
   parameters).
 -/
@@ -71,7 +79,7 @@ variable (F : FloatingPointFormat)
 noncomputable def value (M e : ℤ) : ℝ :=
   (M : ℝ) * (F.radix : ℝ) ^ (e - (F.precision : ℤ) + 1)
 
-/-- A valid representation has a significand of fewer than `β ^ p` in magnitude and an
+/-- A valid representation has a significand of fewer than $`\beta^p` in magnitude and an
 exponent in the format's range. No normalization is required. -/
 def Valid (M e : ℤ) : Prop :=
   |M| < (F.radix : ℤ) ^ F.precision ∧ F.emin ≤ e ∧ e ≤ F.emax
@@ -321,7 +329,7 @@ theorem minNormal_eq_mul_spacing :
   have := F.two_le_precision
   omega
 
-/-- The least normal number times `β ^ (1 - p)` is the subnormal spacing. -/
+/-- The least normal number times $`\beta^{1 - p}` is the subnormal spacing. -/
 theorem minNormal_mul_radix_zpow :
     F.minNormal * (F.radix : ℝ) ^ (1 - (F.precision : ℤ)) = F.spacing := by
   rw [minNormal_def, spacing_def, ← zpow_add₀ F.radix_pos.ne']
@@ -372,13 +380,13 @@ theorem maxFinite_eq : F.maxFinite =
   rw [htop, hspacing]
 
 variable {F} in
-/-- The largest finite number is below `β ^ (emax + 1)`. -/
+/-- The largest finite number is below $`\beta^{\operatorname{emax} + 1}`. -/
 theorem maxFinite_lt_radix_zpow_emax_add_one :
     F.maxFinite < (F.radix : ℝ) ^ (F.emax + 1) := by
   rw [maxFinite_eq, zpow_add_one₀ F.radix_pos.ne', mul_comm _ (F.radix : ℝ)]
   exact mul_lt_mul_of_pos_right (sub_lt_self _ (zpow_pos F.radix_pos _)) (zpow_pos F.radix_pos _)
 
-/-- If `0 ≤ emax`, the largest finite number exceeds `1`. -/
+/-- If {lean}`0 ≤ emax`, the largest finite number exceeds $`1`. -/
 theorem one_lt_maxFinite (h : 0 ≤ F.emax) : 1 < F.maxFinite := by
   have hb : (F.radix : ℝ) ^ (1 - (F.precision : ℤ)) < 1 :=
     zpow_lt_one_of_neg₀ F.one_lt_radix (by have := F.two_le_precision; omega)
@@ -393,27 +401,28 @@ theorem minNormal_mem_normalRange : F.minNormal ∈ F.normalRange := by
   simpa only [mem_normalRange_iff, abs_of_pos F.minNormal_pos, le_refl, true_and] using
     F.abs_le_maxFinite F.minNormal_mem_numbers
 
-/-- The binade exponent of `|x|`, clamped below at `F.emin`. At zero this is
-`max F.emin 0`, which need not be a valid exponent. -/
+/-- The binade exponent of $`|x|`, clamped below at {lean}`F.emin`. At zero this is
+{lean}`max F.emin 0`, which need not be a valid exponent. -/
 noncomputable def exponent (x : ℝ) : ℤ :=
   max F.emin (Int.log F.radix |x|)
 
-/-- The **quantum** `β ^ (exponent x - p + 1)` of `x`: the radix power used by `F.value` at
-`F.exponent x`, the unit in the last place of the canonical representation. -/
+/-- The *quantum* $`\beta^{\operatorname{exponent}(x) - p + 1}` of {lean}`x`: the radix power used
+by {lean}`F.value` at {lean}`F.exponent x`, the unit in the last place of the canonical
+representation. -/
 noncomputable def quantum (x : ℝ) : ℝ :=
   (F.radix : ℝ) ^ (F.exponent x - (F.precision : ℤ) + 1)
 
-/-- The integer floor of `x / quantum x`. For format numbers the quotient is already
-integral. -/
+/-- The integer floor of $`x / \operatorname{quantum}(x)`. For format numbers the quotient is
+already integral. -/
 noncomputable def integralSignificand (x : ℝ) : ℤ :=
   ⌊x / F.quantum x⌋
 
-/-- The canonical exponent is the larger of `F.emin` and the radix logarithm of `|x|`. -/
+/-- The canonical exponent is the larger of {lean}`F.emin` and the radix logarithm of $`|x|`. -/
 theorem exponent_def (x : ℝ) :
     F.exponent x = max F.emin (Int.log F.radix |x|) := (rfl)
 
 variable {F} in
-/-- A nonzero real number that does not overflow has exponent at most `emax`. -/
+/-- A nonzero real number that does not overflow has exponent at most {name}`emax`. -/
 theorem exponent_le_emax_of_abs_le_maxFinite {x : ℝ} (hx0 : x ≠ 0) (hx : |x| ≤ F.maxFinite) :
     F.exponent x ≤ F.emax := by
   have := (Int.lt_zpow_iff_log_lt F.one_lt_radix_nat (abs_pos.2 hx0)).1
@@ -435,7 +444,7 @@ theorem log_le_exponent (x : ℝ) : Int.log F.radix |x| ≤ F.exponent x := by
 theorem quantum_def (x : ℝ) :
     F.quantum x = (F.radix : ℝ) ^ (F.exponent x - (F.precision : ℤ) + 1) := (rfl)
 
-/-- The integral significand is the floor of `x / quantum x`. -/
+/-- The integral significand is the floor of $`x / \operatorname{quantum}(x)`. -/
 theorem integralSignificand_def (x : ℝ) : F.integralSignificand x = ⌊x / F.quantum x⌋ := (rfl)
 
 /-- Negation preserves the canonical exponent because it preserves magnitude. -/
@@ -490,19 +499,19 @@ theorem quantum_mono {x y : ℝ} (hx : x ≠ 0) (h : |x| ≤ |y|) : F.quantum x 
   rw [quantum_def, quantum_def]
   exact zpow_le_zpow_right₀ F.one_le_radix (by omega)
 
-/-- The exponent at zero is the larger of `F.emin` and zero. -/
+/-- The exponent at zero is the larger of {lean}`F.emin` and zero. -/
 @[simp] theorem exponent_zero : F.exponent 0 = max F.emin 0 := by
   rw [F.exponent_def, abs_zero, Int.log_zero_right]
 
-/-- The exponent of `1` is `max emin 0`. -/
+/-- The exponent of $`1` is {lean}`max emin 0`. -/
 @[simp] theorem exponent_one : F.exponent 1 = max F.emin 0 := by
   rw [exponent_def, abs_one, Int.log_one_right]
 
-/-- The canonical integral significand of `0` is `0`, regardless of its exponent. -/
+/-- The canonical integral significand of $`0` is $`0`, regardless of its exponent. -/
 @[simp] theorem integralSignificand_zero : F.integralSignificand 0 = 0 := by
   rw [F.integralSignificand_def, zero_div, Int.floor_zero]
 
-/-- Every real `x` has magnitude below `β ^ p · quantum x`. -/
+/-- Every real {lean}`x` has magnitude below $`\beta^p \cdot \operatorname{quantum}(x)`. -/
 theorem abs_lt_radix_pow_mul_quantum (x : ℝ) :
     |x| < (F.radix : ℝ) ^ F.precision * F.quantum x := by
   have hlog := F.log_le_exponent x
@@ -514,7 +523,7 @@ theorem abs_lt_radix_pow_mul_quantum (x : ℝ) :
         congr 1
         ring
 
-/-- The integral significand of every real `x` is less than `β ^ p`. -/
+/-- The integral significand of every real {lean}`x` is less than $`\beta^p`. -/
 theorem integralSignificand_add_one_le (x : ℝ) :
     F.integralSignificand x + 1 ≤ (F.radix : ℤ) ^ F.precision := by
   rw [Int.add_one_le_iff, F.integralSignificand_def, Int.floor_lt, div_lt_iff₀ (F.quantum_pos x),
@@ -522,7 +531,7 @@ theorem integralSignificand_add_one_le (x : ℝ) :
   exact (le_abs_self x).trans_lt (F.abs_lt_radix_pow_mul_quantum x)
 
 variable {F} in
-/-- The exponent of a nonzero product is at most `max emin (e₁ + e₂ + 1)`. -/
+/-- The exponent of a nonzero product is at most {forward_lean}`max emin (e₁ + e₂ + 1)`. -/
 theorem exponent_mul_le {x₁ x₂ : ℝ} (hx0 : x₁ * x₂ ≠ 0) :
     F.exponent (x₁ * x₂) ≤ max F.emin (F.exponent x₁ + F.exponent x₂ + 1) := by
   have hlt : |x₁ * x₂| < (F.radix : ℝ) ^ (F.exponent x₁ + F.exponent x₂ + 2) := by
@@ -539,12 +548,12 @@ theorem exponent_mul_le {x₁ x₂ : ℝ} (hx0 : x₁ * x₂ ≠ 0) :
   rw [exponent_def]
   exact max_le_max le_rfl (by omega)
 
-/-- A significand at the canonical exponent of `x` has value `M * quantum x`. -/
+/-- A significand at the canonical exponent of {lean}`x` has value {forward_lean}`M * quantum x`. -/
 theorem value_exponent (M : ℤ) (x : ℝ) : F.value M (F.exponent x) = M * F.quantum x := by
   rw [F.value_def, F.quantum_def]
 
-/-- A radix-power bound on the magnitude of `F.value M e` is equivalent to the corresponding
-radix-power bound on `|M|`. Use `simp↓` so this fires before `abs_value`. -/
+/-- A radix-power bound on the magnitude of {lean}`F.value M e` is equivalent to the corresponding
+radix-power bound on $`|M|`. Use {attr}`simp↓` so this fires before {name}`abs_value`. -/
 @[simp↓] theorem abs_value_lt_radix_zpow_iff (M e : ℤ) (n : ℕ) :
     |F.value M e| < (F.radix : ℝ) ^ (e - (F.precision : ℤ) + 1 + (n : ℤ)) ↔
       |M| < (F.radix : ℤ) ^ n := by
@@ -554,7 +563,7 @@ radix-power bound on `|M|`. Use `simp↓` so this fires before `abs_value`. -/
   rw [F.abs_value, F.value_def, hpow, mul_lt_mul_iff_left₀ (zpow_pos F.radix_pos _)]
   rw [← Int.cast_natCast F.radix, ← Int.cast_pow, Int.cast_lt]
 
-/-- A nonzero representation with an in-range significand and exponent at least `F.emin`
+/-- A nonzero representation with an in-range significand and exponent at least {lean}`F.emin`
 has exponent at least its canonical exponent. -/
 theorem exponent_value_le {M e : ℤ} (hM : |M| < (F.radix : ℤ) ^ F.precision)
     (he : F.emin ≤ e) (h0 : F.value M e ≠ 0) : F.exponent (F.value M e) ≤ e := by
@@ -568,8 +577,8 @@ theorem exponent_value_le {M e : ℤ} (hM : |M| < (F.radix : ℤ) ^ F.precision)
   rw [F.exponent_def]
   exact max_le he (by omega)
 
-/-- Multiplying an integral significand by `F.radix ^ n` has the same effect on `F.value`
-as increasing the exponent by `n`. -/
+/-- Multiplying an integral significand by {lean}`F.radix ^ n` has the same effect on
+{lean}`F.value` as increasing the exponent by {lean}`n`. -/
 theorem value_mul_radix_pow (M e : ℤ) (n : ℕ) :
     F.value (M * (F.radix : ℤ) ^ n) e = F.value M (e + (n : ℤ)) := by
   have hadd : e + (n : ℤ) - (F.precision : ℤ) + 1 =
@@ -582,8 +591,8 @@ section
 
 variable {F}
 
-/-- An integral multiple `m * quantum x` with `|m| ≤ β ^ p` of the quantum of a real `x` with
-exponent at most `emax` is a number of the format, unless it overflows. -/
+/-- An integral multiple {forward_lean}`m * quantum x` with $`|m| \le \beta^p` of the quantum of a
+real {lean}`x` with exponent at most {name}`emax` is a number of the format, unless it overflows. -/
 theorem intCast_mul_quantum_mem_numbers_or_maxFinite_lt {x : ℝ} (hx : F.exponent x ≤ F.emax)
     {m : ℤ} (hm : |m| ≤ (F.radix : ℤ) ^ F.precision) :
     (m : ℝ) * F.quantum x ∈ F.numbers ∨ F.maxFinite < |(m : ℝ) * F.quantum x| := by
@@ -605,8 +614,8 @@ theorem intCast_mul_quantum_mem_numbers_or_maxFinite_lt {x : ℝ} (hx : F.expone
   · rw [he]
     exact .inr maxFinite_lt_radix_zpow_emax_add_one
 
-/-- A real `x` with `|x| ≤ Ω` that is an integral multiple of `β ^ (k - p + 1)` but not a number
-of the format has exponent at least `k`. -/
+/-- A real {lean}`x` with $`|x| \le \Omega` that is an integral multiple of $`\beta^{k - p + 1}` but
+not a number of the format has exponent at least {lean}`k`. -/
 theorem le_exponent_of_eq_intCast_mul_radix_zpow {x : ℝ} (hx : |x| ≤ F.maxFinite)
     (hxn : x ∉ F.numbers) {M k : ℤ} (hxM : x = M * (F.radix : ℝ) ^ (k - F.precision + 1)) :
     k ≤ F.exponent x := by
@@ -626,7 +635,8 @@ theorem le_exponent_of_eq_intCast_mul_radix_zpow {x : ℝ} (hx : |x| ≤ F.maxFi
 
 end
 
-/-- For every `x ∈ F.numbers`, the canonical significand and exponent represent `x` exactly. -/
+/-- For every {lean}`x ∈ F.numbers`, the canonical significand and exponent represent {lean}`x`
+exactly. -/
 theorem value_integralSignificand {x : ℝ} (hx : x ∈ F.numbers) :
     F.value (F.integralSignificand x) (F.exponent x) = x := by
   by_cases h0 : x = 0
@@ -646,7 +656,8 @@ theorem value_integralSignificand {x : ℝ} (hx : x ∈ F.numbers) :
     rw [F.integralSignificand_def, hscaled, Int.floor_intCast]
   rw [hsig, hrepr]
 
-/-- For nonzero `x ∈ F.numbers`, the canonical significand and exponent satisfy `F.Valid`. -/
+/-- For nonzero {lean}`x ∈ F.numbers`, the canonical significand and exponent satisfy
+{lean}`F.Valid`. -/
 theorem valid_integralSignificand {x : ℝ} (hx : x ∈ F.numbers) (h0 : x ≠ 0) :
     F.Valid (F.integralSignificand x) (F.exponent x) := by
   have hlog := F.log_le_exponent x
@@ -673,7 +684,7 @@ theorem integralSignificand_mul_quantum {x : ℝ} (hx : x ∈ F.numbers) :
 
 variable {F} in
 /-- The product of two numbers is the product of their integral significands times
-`β ^ (e₁ + e₂ - 2p + 2)`. -/
+$`\beta^{e_1 + e_2 - 2p + 2}`. -/
 theorem mul_eq_intCast_mul_radix_zpow {x₁ x₂ : ℝ} (h₁ : x₁ ∈ F.numbers) (h₂ : x₂ ∈ F.numbers) :
     x₁ * x₂ = ((F.integralSignificand x₁ * F.integralSignificand x₂ : ℤ) : ℝ) *
       (F.radix : ℝ) ^ (F.exponent x₁ + F.exponent x₂ - 2 * F.precision + 2) := by
@@ -698,8 +709,8 @@ significand. -/
     rw [Int.cast_neg, ← mul_right_cancel_iff_of_pos (F.quantum_pos x), h₁, neg_mul, h₂]
   exact_mod_cast h
 
-/-- For nonzero `x ∈ F.numbers`, `F.exponent x` is the least exponent of a valid
-representation of `x`. -/
+/-- For nonzero {lean}`x ∈ F.numbers`, {lean}`F.exponent x` is the least exponent of a valid
+representation of {lean}`x`. -/
 theorem isLeast_exponent {x : ℝ} (hx : x ∈ F.numbers) (h0 : x ≠ 0) :
     IsLeast {e | ∃ M, F.Valid M e ∧ F.value M e = x} (F.exponent x) := by
   refine ⟨⟨F.integralSignificand x, F.valid_integralSignificand hx h0,
@@ -707,7 +718,7 @@ theorem isLeast_exponent {x : ℝ} (hx : x ∈ F.numbers) (h0 : x ≠ 0) :
   rintro e ⟨M, hv, hrepr⟩
   exact hrepr ▸ F.exponent_value_le hv.1 hv.2.1 (hrepr.symm ▸ h0)
 
-/-- A nonzero `x` below the normal magnitude has canonical exponent `F.emin`. -/
+/-- A nonzero {lean}`x` below the normal magnitude has canonical exponent {lean}`F.emin`. -/
 theorem exponent_eq_emin_of_abs_lt_minNormal {x : ℝ} (h0 : x ≠ 0)
     (hx : |x| < F.minNormal) : F.exponent x = F.emin := by
   rw [F.minNormal_def] at hx
@@ -715,12 +726,12 @@ theorem exponent_eq_emin_of_abs_lt_minNormal {x : ℝ} (h0 : x ≠ 0)
     (Int.lt_zpow_iff_log_lt F.one_lt_radix_nat (abs_pos.mpr h0)).1 hx
   rw [F.exponent_def, max_eq_left hlt.le]
 
-/-- A nonzero `x` below the normal magnitude has the subnormal spacing as its quantum. -/
+/-- A nonzero {lean}`x` below the normal magnitude has the subnormal spacing as its quantum. -/
 theorem quantum_eq_spacing_of_abs_lt_minNormal {x : ℝ} (h0 : x ≠ 0) (hx : |x| < F.minNormal) :
     F.quantum x = F.spacing := by
   rw [F.quantum_def, F.exponent_eq_emin_of_abs_lt_minNormal h0 hx, F.spacing_def]
 
-/-- The spacing, the least positive number, has integral significand `1`. -/
+/-- The spacing, the least positive number, has integral significand $`1`. -/
 @[simp] theorem integralSignificand_spacing : F.integralSignificand F.spacing = 1 := by
   have h := F.integralSignificand_mul_quantum F.spacing_mem_numbers
   rw [F.quantum_eq_spacing_of_abs_lt_minNormal F.spacing_pos.ne'
@@ -729,7 +740,8 @@ theorem quantum_eq_spacing_of_abs_lt_minNormal {x : ℝ} (h0 : x ≠ 0) (hx : |x
   exact_mod_cast h
 
 variable {F} in
-/-- In a binade `[β ^ e, β ^ (e + 1))` with `emin ≤ e`, the quantum is `β ^ (e - p + 1)`. -/
+/-- In a binade $`[\beta^e, \beta^{e + 1})` with {lean}`emin ≤ e`, the quantum is
+$`\beta^{e - p + 1}`. -/
 theorem quantum_eq_of_mem_Ico {e : ℤ} (he : F.emin ≤ e) {x : ℝ}
     (hx : |x| ∈ Set.Ico ((F.radix : ℝ) ^ e) ((F.radix : ℝ) ^ (e + 1))) :
     F.quantum x = (F.radix : ℝ) ^ (e - (F.precision : ℤ) + 1) := by
@@ -739,8 +751,8 @@ theorem quantum_eq_of_mem_Ico {e : ℤ} (he : F.emin ≤ e) {x : ℝ}
       ((Int.zpow_le_iff_le_log F.one_lt_radix_nat h0).1 hx.1)
   rw [quantum_def, exponent_def, hlog, max_eq_right he]
 
-/-- If `emin < p` and `0 ≤ emax`, the number `1` belongs to the format, with the exponent
-`max emin 0`: it is subnormal when `0 < emin`. -/
+/-- If {forward_lean}`emin < p` and {lean}`0 ≤ emax`, the number $`1` belongs to the format, with
+the exponent {lean}`max emin 0`: it is subnormal when {lean}`0 < emin`. -/
 theorem one_mem_numbers (h₀ : F.emin < F.precision) (h₁ : 0 ≤ F.emax) :
     (1 : ℝ) ∈ F.numbers := by
   obtain ⟨n, hn⟩ : ∃ n : ℕ, (n : ℤ) = F.precision - 1 - max F.emin 0 :=
@@ -754,13 +766,15 @@ theorem one_mem_numbers (h₀ : F.emin < F.precision) (h₁ : 0 ≤ F.emax) :
     convert zpow_zero (F.radix : ℝ) using 2
     ring
 
-/-- The quantum of `1` is `β ^ (max emin 0 - p + 1)`; it is `β ^ (1 - p)` when `emin ≤ 0`. -/
+/-- The quantum of $`1` is $`\beta^{\max(\operatorname{emin}, 0) - p + 1}`; it is $`\beta^{1 - p}`
+when {lean}`emin ≤ 0`.
+-/
 theorem quantum_one :
     F.quantum 1 = (F.radix : ℝ) ^ (max F.emin 0 - (F.precision : ℤ) + 1) := by
   rw [quantum_def, exponent_one]
 
-/-- Among `F.numbers`, the magnitudes below `F.minNormal` (including zero) are exactly those
-whose canonical significands have magnitude below `F.radix ^ (F.precision - 1)`. -/
+/-- Among {lean}`F.numbers`, the magnitudes below {lean}`F.minNormal` (including zero) are exactly
+those whose canonical significands have magnitude below {lean}`F.radix ^ (F.precision - 1)`. -/
 @[simp] theorem abs_integralSignificand_lt_iff {x : ℝ} (hx : x ∈ F.numbers) :
     |F.integralSignificand x| < (F.radix : ℤ) ^ (F.precision - 1) ↔
       |x| < F.minNormal := by
@@ -790,11 +804,12 @@ whose canonical significands have magnitude below `F.radix ^ (F.precision - 1)`.
     rw [F.exponent_eq_emin_of_abs_lt_minNormal h0 h]
     exact h
 
-/-- The IEEE 754 binary32 format: radix `2`, precision `24`, exponents from `-126` to `127`. -/
+/-- The IEEE 754 binary32 format: radix $`2`, precision $`24`, exponents from $`-126` to $`127`. -/
 def binary32 : FloatingPointFormat :=
   ⟨2, 24, -126, 127, le_rfl, by norm_num, by norm_num⟩
 
-/-- The IEEE 754 binary64 format: radix `2`, precision `53`, exponents from `-1022` to `1023`. -/
+/-- The IEEE 754 binary64 format: radix $`2`, precision $`53`, exponents from $`-1022` to $`1023`.
+-/
 def binary64 : FloatingPointFormat :=
   ⟨2, 53, -1022, 1023, le_rfl, by norm_num, by norm_num⟩
 
@@ -810,11 +825,11 @@ def binary64 : FloatingPointFormat :=
 @[simp, inherit_doc binary64_radix] theorem binary64_emin : binary64.emin = -1022 := (rfl)
 @[simp, inherit_doc binary64_radix] theorem binary64_emax : binary64.emax = 1023 := (rfl)
 
-/-- The least positive subnormal number of binary64 is `2 ^ (-1074)`. -/
+/-- The least positive subnormal number of binary64 is $`2^{-1074}`. -/
 theorem binary64_spacing : binary64.spacing = 2 ^ (-1074 : ℤ) := by
   norm_num [spacing_def]
 
-/-- The least positive subnormal number of binary32 is `2 ^ (-149)`. -/
+/-- The least positive subnormal number of binary32 is $`2^{-149}`. -/
 theorem binary32_spacing : binary32.spacing = 2 ^ (-149 : ℤ) := by
   norm_num [spacing_def]
 

@@ -9,61 +9,70 @@ public import TauCeti.NumberTheory.Transcendental.EFunction.Basic
 import TauCeti.Analysis.Analytic.OfScalars
 import TauCeti.NumberTheory.LcmUpto
 import Mathlib.Order.Filter.AtTopBot.Floor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Siegel's G-functions
 
 Siegel introduced G-functions alongside E-functions in 1929 to study Diophantine approximation and
 linear/algebraic relations among values at algebraic points of locally analytic solutions to linear
-differential equations with rational function coefficients over `algebraicClosure ℚ ℂ` — including
-algebraic functions, logarithms, polylogarithms, Gauss hypergeometric series, and periods of
-algebraic families of varieties (later developed by Galochkin, Bombieri, Chudnovsky, and André).
+differential equations with rational function coefficients over {lean}`algebraicClosure ℚ ℂ` —
+including algebraic functions, logarithms, polylogarithms, Gauss hypergeometric series, and periods
+of algebraic families of varieties (later developed by Galochkin, Bombieri, Chudnovsky, and André).
 
-A formal power series `∑ aₙ Xⁿ` defines a *G-function* (`TauCeti.IsGFunction a`) when its
-coefficient sequence `a : ℕ → ℂ` satisfies the same arithmetic growth conditions as an E-function
-together with D-finiteness of the ordinary generating series `PowerSeries.mk a` over
-`algebraicClosure ℚ ℂ`:
+A formal power series $`\sum a_n X^n` defines a _G-function_ ({forward_lean}`TauCeti.IsGFunction a`)
+when its coefficient sequence $`a : \mathbb{N} \to \mathbb{C}` satisfies the same arithmetic growth
+conditions as an E-function together with D-finiteness of the ordinary generating series
+{forward_lean}`PowerSeries.mk a` over {lean}`algebraicClosure ℚ ℂ`:
 
-1. Every `aₙ` is algebraic over `ℚ`.
-2. `PowerSeries.mk a` is D-finite over `algebraicClosure ℚ ℂ`.
-3. Every Galois conjugate of `aₙ` has modulus at most `C ^ (n + 1)` for some `C > 0`.
-4. Positive integers `dₙ ≤ D ^ (n + 1)` clear the denominators of `a₀, …, aₙ` simultaneously.
+1. Every $`a_n` is algebraic over $`\mathbb{Q}`.
+2. {forward_lean}`PowerSeries.mk a` is D-finite over {lean}`algebraicClosure ℚ ℂ`.
+3. Every Galois conjugate of $`a_n` has modulus at most $`C^{n + 1}` for some $`C > 0`.
+4. Positive integers $`d_n \le D^{n + 1}` clear the denominators of $`a_0, \ldots, a_n`
+   simultaneously.
 
-Because formal Borel division `aₙ ↦ aₙ / n!` preserves and reflects D-finiteness
-(`TauCeti.isDFinite_ePowerSeries_iff`), a sequence `a` defines a G-function if and only if it
-defines an E-function (`TauCeti.isGFunction_iff_isEFunction`). Consequently all coefficients of a
-G-function lie in a common number field, while the geometric modulus bound `‖aₙ‖ ≤ C ^ (n + 1)`
-implies that `PowerSeries.mk a` has convergence radius at least `C⁻¹`
-(`PowerSeries.inv_le_radius_of_norm_coeff_le_mul_pow`), hence positive radius
-(`TauCeti.IsGFunction.radius_pos`), and represents an analytic function on a disc around `0`.
-G-functions are closed under addition, scalar multiplication, shifts
-(`TauCeti.IsGFunction.shift`, `TauCeti.IsGFunction.comp_add_right`), rescaling, Galois conjugation,
-formal differentiation, and Cauchy convolution (`TauCeti.IsGFunction.sum_antidiagonal_mul`).
+Because formal Borel division $`a_n \mapsto a_n / n!` preserves and reflects D-finiteness
+({name}`TauCeti.isDFinite_ePowerSeries_iff`), a sequence $`a` defines a G-function if and only if it
+defines an E-function ({forward}`TauCeti.isGFunction_iff_isEFunction`). Consequently all
+coefficients of a G-function lie in a common number field, while the geometric modulus bound
+$`\|a_n\| \le C^{n + 1}` implies that {forward_lean}`PowerSeries.mk a` has convergence radius at
+least $`C^{-1}` ({name}`PowerSeries.inv_le_radius_of_norm_coeff_le_mul_pow`), hence positive radius
+({forward}`TauCeti.IsGFunction.radius_pos`), and represents an analytic function on a disc around
+$`0`. G-functions are closed under addition, scalar multiplication, shifts
+({forward}`TauCeti.IsGFunction.shift`, {forward}`TauCeti.IsGFunction.comp_add_right`), rescaling,
+Galois conjugation, formal differentiation, and Cauchy convolution
+({forward}`TauCeti.IsGFunction.sum_antidiagonal_mul`).
 
 ## Main definitions
 
-* `TauCeti.IsGFunction a`: Siegel's G-function predicate on a coefficient sequence `a : ℕ → ℂ`.
+* {forward_lean}`TauCeti.IsGFunction a`: Siegel's G-function predicate on a coefficient sequence
+  $`a : \mathbb{N} \to \mathbb{C}`.
 
 ## Main results
 
-* `TauCeti.isGFunction_iff_isEFunction`: `IsGFunction a ↔ IsEFunction a` (Borel transform).
-* `TauCeti.IsGFunction.exists_numberField`: all coefficients lie in a single number field.
-* `TauCeti.IsGFunction.radius_pos`, `TauCeti.IsGFunction.hasFPowerSeriesOnBall`,
-  `TauCeti.IsGFunction.exists_hasFPowerSeriesOnBall`, `TauCeti.IsGFunction.exists_summable`:
-  positive convergence radius and analyticity around `0`.
-* `TauCeti.IsGFunction.add`, `TauCeti.IsGFunction.comp_add_right`,
-  `TauCeti.IsGFunction.sum_antidiagonal_mul`, `TauCeti.IsGFunction.derivative`: closure under sums,
-  shifts, Cauchy products, and formal differentiation.
-* `TauCeti.isGFunction_const_one`, `TauCeti.isGFunction_one_div_natCast`,
-  `TauCeti.not_isGFunction_one_div_factorial`: `1 / (1 - z)` and `-log (1 - z)` are G-functions
-  (the latter via Chebyshev's bound on `lcm {1, …, n}`), whereas `exp z = ∑ zⁿ / n!` is not.
+* {forward}`TauCeti.isGFunction_iff_isEFunction`:
+  {forward_lean (ns := TauCeti.IsGFunction)}`IsGFunction a ↔ IsEFunction a` (Borel transform).
+* {forward}`TauCeti.IsGFunction.exists_numberField`: all coefficients lie in a single number field.
+* {forward}`TauCeti.IsGFunction.radius_pos`, {forward}`TauCeti.IsGFunction.hasFPowerSeriesOnBall`,
+  {forward}`TauCeti.IsGFunction.exists_hasFPowerSeriesOnBall`,
+  {forward}`TauCeti.IsGFunction.exists_summable`: positive convergence radius and analyticity around
+  $`0`.
+* {forward}`TauCeti.IsGFunction.add`, {forward}`TauCeti.IsGFunction.comp_add_right`,
+  {forward}`TauCeti.IsGFunction.sum_antidiagonal_mul`, {forward}`TauCeti.IsGFunction.derivative`:
+  closure under sums, shifts, Cauchy products, and formal differentiation.
+* {forward}`TauCeti.isGFunction_const_one`, {forward}`TauCeti.isGFunction_one_div_natCast`,
+  {forward}`TauCeti.not_isGFunction_one_div_factorial`: $`1 / (1 - z)` and $`-\log (1 - z)` are
+  G-functions (the latter via Chebyshev's bound on $`\operatorname{lcm}\{1, \ldots, n\}`), whereas
+  $`\exp(z) = \sum z^n / n!` is not.
 
 ## References
 
-* C. L. Siegel, *Über einige Anwendungen diophantischer Approximationen*, Abh. Preuß. Akad. Wiss.,
+* C. L. Siegel, _Über einige Anwendungen diophantischer Approximationen_, Abh. Preuß. Akad. Wiss.,
   Phys.-Math. Kl. 1929, Nr. 1.
-* F. Beukers, *E-functions and G-functions*, lecture notes, Arizona Winter School, 2008, §4.1.
-* S. Fischler and T. Rivoal, *On Siegel's problem for E-functions*, Math. Z. **301** (2022),
+* F. Beukers, _E-functions and G-functions_, lecture notes, Arizona Winter School, 2008, §4.1.
+* S. Fischler and T. Rivoal, _On Siegel's problem for E-functions_, Math. Z. *301* (2022),
   1429–1453 (arXiv:1910.06817), Definition 1.
 -/
 
@@ -76,27 +85,29 @@ namespace TauCeti
 
 /-! ### Siegel's G-functions and the Borel transform equivalence -/
 
-/-- A sequence `a : ℕ → ℂ` defines a *G-function* `∑ aₙ zⁿ` when its terms are algebraic over `ℚ`,
-`PowerSeries.mk a` is D-finite over `algebraicClosure ℚ ℂ`, the Galois conjugates of `aₙ` are
-bounded by `C ^ (n + 1)`, and positive integers `dₙ ≤ D ^ (n + 1)` clear the denominators of
-`a₀, …, aₙ` simultaneously. -/
+/-- A sequence $`a : \mathbb{N} \to \mathbb{C}` defines a _G-function_ $`\sum a_n z^n` when its
+terms are algebraic over $`\mathbb{Q}`, {lean}`PowerSeries.mk a` is D-finite over
+{lean}`algebraicClosure ℚ ℂ`, the Galois conjugates of $`a_n` are bounded by $`C^{n + 1}`, and
+positive integers $`d_n \le D^{n + 1}` clear the denominators of $`a_0, \ldots, a_n` simultaneously.
+-/
 structure IsGFunction (a : ℕ → ℂ) : Prop where
-  /-- Every Taylor coefficient `aₙ` is algebraic over `ℚ`. -/
+  /-- Every Taylor coefficient $`a_n` is algebraic over $`\mathbb{Q}`. -/
   isAlgebraic : ∀ n, IsAlgebraic ℚ (a n)
-  /-- The ordinary generating series `PowerSeries.mk a = ∑ aₙ Xⁿ` satisfies a nonzero linear
-  differential equation with polynomial coefficients over `algebraicClosure ℚ ℂ`. -/
+  /-- The ordinary generating series {lean}`PowerSeries.mk a`, $`\sum_n a_n X^n`, satisfies a
+  nonzero linear differential equation with polynomial coefficients over
+  {lean}`algebraicClosure ℚ ℂ`. -/
   isDFinite : PowerSeries.IsDFinite (algebraicClosure ℚ ℂ) (PowerSeries.mk a)
-  /-- Geometric house bound: every complex root of `minpoly ℚ (aₙ)` has modulus at most
-  `C ^ (n + 1)` for a uniform constant `C > 0` (using exponent `n + 1` so `n = 0` is included
-  without an extra multiplicative factor). -/
+  /-- Geometric house bound: every complex root of $`\operatorname{minpoly}(\mathbb{Q}, a_n)` has
+  modulus at most $`C^{n + 1}` for a uniform constant $`C > 0` (using exponent $`n + 1` so $`n = 0`
+  is included without an extra multiplicative factor). -/
   size_le : ∃ C : ℝ, 0 < C ∧ ∀ n, ∀ z ∈ (minpoly ℚ (a n)).aroots ℂ, ‖z‖ ≤ C ^ (n + 1)
-  /-- Geometric common-denominator bound: positive integers `dₙ ≤ D ^ (n + 1)` make `dₙ * aₘ`
-  an algebraic integer simultaneously for all `m ≤ n`. -/
+  /-- Geometric common-denominator bound: positive integers $`d_n \le D^{n + 1}` make
+  $`d_n \cdot a_m` an algebraic integer simultaneously for all $`m \le n`. -/
   den_le : ∃ D : ℝ, 0 < D ∧ ∃ d : ℕ → ℕ,
     ∀ n, 1 ≤ d n ∧ (d n : ℝ) ≤ D ^ (n + 1) ∧ ∀ m ≤ n, IsIntegral ℤ ((d n : ℂ) * a m)
 
-/-- **Borel transform equivalence.** A sequence `a` defines a G-function `∑ aₙ zⁿ` if and only if
-it defines an E-function `∑ aₙ zⁿ / n!`. -/
+/-- *Borel transform equivalence.* A sequence {lean}`a` defines a G-function $`\sum a_n z^n` if and
+only if it defines an E-function $`\sum a_n z^n / n!`. -/
 theorem isGFunction_iff_isEFunction {a : ℕ → ℂ} :
     IsGFunction a ↔ IsEFunction a :=
   ⟨fun ⟨h1, h2, h3, h4⟩ ↦ ⟨h1, (isDFinite_ePowerSeries_iff a).mpr h2, h3, h4⟩,
@@ -117,7 +128,7 @@ theorem exists_house_le {a : ℕ → ℂ} (ha : IsGFunction a) :
     ∃ C : ℝ, 0 < C ∧ ∀ n, house (a n) ≤ C ^ (n + 1) :=
   ha.isEFunction.exists_house_le
 
-/-- Construct `IsGFunction a` using a geometric bound on `TauCeti.house (a n)`. -/
+/-- Construct {lean}`IsGFunction a` using a geometric bound on {name}`TauCeti.house` of $`a(n)`. -/
 theorem of_house_le {a : ℕ → ℂ} (halg : ∀ n, IsAlgebraic ℚ (a n))
     (hdf : PowerSeries.IsDFinite (algebraicClosure ℚ ℂ) (PowerSeries.mk a))
     (hhouse : ∃ C : ℝ, 0 < C ∧ ∀ n, house (a n) ≤ C ^ (n + 1))
@@ -126,12 +137,12 @@ theorem of_house_le {a : ℕ → ℂ} (halg : ∀ n, IsAlgebraic ℚ (a n))
     IsGFunction a :=
   (IsEFunction.of_house_le halg ((isDFinite_ePowerSeries_iff a).mpr hdf) hhouse hden).isGFunction
 
-/-- The complex moduli `‖a n‖` of a G-function grow at most geometrically. -/
+/-- The complex moduli $`\|a n\|` of a G-function grow at most geometrically. -/
 theorem exists_norm_le {a : ℕ → ℂ} (ha : IsGFunction a) :
     ∃ C : ℝ, 0 < C ∧ ∀ n, ‖a n‖ ≤ C ^ (n + 1) :=
   ha.isEFunction.exists_norm_le
 
-/-- All coefficients of a G-function lie in a single number field inside `ℂ`. -/
+/-- All coefficients of a G-function lie in a single number field inside $`\mathbb{C}`. -/
 theorem exists_numberField {a : ℕ → ℂ} (ha : IsGFunction a) :
     ∃ (K : IntermediateField ℚ ℂ) (_ : NumberField K), ∀ n, a n ∈ K :=
   ha.isEFunction.exists_numberField
@@ -146,8 +157,8 @@ theorem radius_pos {a : ℕ → ℂ} (ha : IsGFunction a) :
     PowerSeries.inv_le_radius_of_norm_coeff_le_mul_pow (B := C) (C := Real.toNNReal C) fun n ↦ by
       simpa [Real.coe_toNNReal C hC.le, pow_succ'] using hnorm n
 
-/-- A G-function represents the analytic sum `z ↦ ∑' n, a n * z ^ n` on the open ball of radius
-`(PowerSeries.mk a).radius` around `0`. -/
+/-- A G-function represents the analytic sum {lean}`fun z : ℂ ↦ ∑' n, a n * z ^ n` on the open ball
+of radius {lean}`(PowerSeries.mk a).radius` around $`0`. -/
 theorem hasFPowerSeriesOnBall {a : ℕ → ℂ} (ha : IsGFunction a) :
     HasFPowerSeriesOnBall (fun z ↦ ∑' n, a n * z ^ n)
       (FormalMultilinearSeries.ofScalars ℂ a) 0 (PowerSeries.mk a).radius := by
@@ -155,16 +166,16 @@ theorem hasFPowerSeriesOnBall {a : ℕ → ℂ} (ha : IsGFunction a) :
     simpa using (PowerSeries.radius_eq_radius_ofScalars ℂ (PowerSeries.mk a)).symm
   exact hasFPowerSeriesOnBall_tsum_mul_pow a ha.radius_pos hrad.ge
 
-/-- Every G-function has a finite positive radius `r : ℝ≥0` on which `∑ aₙ zⁿ` is its convergent
-power series around `0`. -/
+/-- Every G-function has a finite positive radius $`r : \mathbb{R}\ge0` on which $`\sum a_n z^n` is
+its convergent power series around $`0`. -/
 theorem exists_hasFPowerSeriesOnBall {a : ℕ → ℂ} (ha : IsGFunction a) :
     ∃ r : ℝ≥0, 0 < r ∧ HasFPowerSeriesOnBall (fun z ↦ ∑' n, a n * z ^ n)
       (FormalMultilinearSeries.ofScalars ℂ a) 0 r := by
   obtain ⟨r, hr, hrad⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp ha.radius_pos
   exact ⟨r, by simpa using hr, ha.hasFPowerSeriesOnBall.mono hr hrad.le⟩
 
-/-- The series `∑ aₙ zⁿ` of a G-function is summable on a disc `{z : ℂ | ‖z‖ < r}` of positive
-radius `r > 0`. -/
+/-- The series $`\sum a_n z^n` of a G-function is summable on a disc
+{forward_lean}`{z : ℂ | ‖z‖ < r}` of positive radius $`r > 0`. -/
 theorem exists_summable {a : ℕ → ℂ} (ha : IsGFunction a) :
     ∃ r : ℝ, 0 < r ∧ ∀ z : ℂ, ‖z‖ < r → Summable fun n : ℕ ↦ a n * z ^ n := by
   obtain ⟨r, hr, hp⟩ := ha.exists_hasFPowerSeriesOnBall
@@ -175,7 +186,7 @@ theorem exists_summable {a : ℕ → ℂ} (ha : IsGFunction a) :
   simpa [FormalMultilinearSeries.ofScalars_apply_eq, smul_eq_mul, mul_comm] using
     (hp.hasSum hmem).summable
 
-/-- The analytic sum `z ↦ ∑' n, a n * z ^ n` of a G-function is analytic at `0`. -/
+/-- The analytic sum {lean}`fun z : ℂ ↦ ∑' n, a n * z ^ n` of a G-function is analytic at $`0`. -/
 theorem analyticAt_zero {a : ℕ → ℂ} (ha : IsGFunction a) :
     AnalyticAt ℂ (fun z ↦ ∑' n, a n * z ^ n) 0 :=
   ha.hasFPowerSeriesOnBall.analyticAt
@@ -189,17 +200,18 @@ end IsGFunction
 theorem isGFunction_zero : IsGFunction 0 :=
   isEFunction_zero.isGFunction
 
-/-- Any sequence supported at a single index `k` with an algebraic value `c` is a G-function. -/
+/-- Any sequence supported at a single index {lean}`k` with an algebraic value {lean}`c` is a
+G-function. -/
 theorem isGFunction_single (k : ℕ) {c : ℂ} (hc : IsAlgebraic ℚ c) :
     IsGFunction (Pi.single k c) :=
   (isEFunction_single k hc).isGFunction
 
-/-- The constant-one sequence `aₙ = 1` (representing `1 / (1 - z)`) is a G-function. -/
+/-- The constant-one sequence $`a_n = 1` (representing $`1 / (1 - z)`) is a G-function. -/
 @[simp]
 theorem isGFunction_const_one : IsGFunction (fun _ ↦ 1) :=
   isEFunction_const_one.isGFunction
 
-/-- The geometric sequence `n ↦ α ^ n` is a G-function for algebraic `α`. -/
+/-- The geometric sequence $`n \mapsto \alpha^n` is a G-function for algebraic {lean}`α`. -/
 theorem isGFunction_pow {α : ℂ} (hα : IsAlgebraic ℚ α) : IsGFunction (α ^ ·) :=
   (isEFunction_pow hα).isGFunction
 
@@ -224,22 +236,24 @@ protected theorem smul {c : ℂ} (hc : IsAlgebraic ℚ c) {a : ℕ → ℂ} (ha 
     IsGFunction (c • a) :=
   (ha.isEFunction.smul hc).isGFunction
 
-/-- Shifting the coefficient sequence (`aₙ ↦ a_{n + 1}`) preserves G-functions. -/
+/-- Shifting the coefficient sequence ($`a_n \mapsto a_{n + 1}`) preserves G-functions. -/
 protected theorem shift {a : ℕ → ℂ} (ha : IsGFunction a) :
     IsGFunction fun n ↦ a (n + 1) :=
   ha.isEFunction.shift.isGFunction
 
-/-- Shifting the coefficient sequence by `m` (`aₙ ↦ a_{n + m}`) preserves G-functions. -/
+/-- Shifting the coefficient sequence by {lean}`m` ($`a_n \mapsto a_{n + m}`) preserves G-functions.
+-/
 protected theorem comp_add_right {a : ℕ → ℂ} (ha : IsGFunction a) (m : ℕ) :
     IsGFunction fun n ↦ a (n + m) :=
   (ha.isEFunction.comp_add_right m).isGFunction
 
-/-- Rescaling by an algebraic number `α` (`aₙ ↦ αⁿ aₙ`) preserves G-functions. -/
+/-- Rescaling by an algebraic number {lean}`α` ($`a_n \mapsto \alpha^n a_n`) preserves G-functions.
+-/
 protected theorem rescale {α : ℂ} (hα : IsAlgebraic ℚ α) {a : ℕ → ℂ} (ha : IsGFunction a) :
     IsGFunction fun n ↦ α ^ n * a n :=
   (ha.isEFunction.rescale hα).isGFunction
 
-/-- Applying a ring endomorphism of `ℂ` coefficientwise preserves G-functions. -/
+/-- Applying a ring endomorphism of $`\mathbb{C}` coefficientwise preserves G-functions. -/
 protected theorem comp_ringHom {a : ℕ → ℂ} (ha : IsGFunction a) (σ : ℂ →+* ℂ) :
     IsGFunction (σ ∘ a) :=
   (ha.isEFunction.comp_ringHom σ).isGFunction
@@ -277,7 +291,7 @@ private theorem house_sum_antidiagonal_mul_le {a b : ℕ → ℂ} {C₁ C₂ : �
         exact mul_le_mul hn2 (pow_le_pow_right₀ hB1 (by omega))
           (by positivity) (by positivity)
 
-/-- **Cauchy products of G-functions are G-functions.** -/
+/-- *Cauchy products of G-functions are G-functions.* -/
 protected theorem sum_antidiagonal_mul {a b : ℕ → ℂ} (ha : IsGFunction a) (hb : IsGFunction b) :
     IsGFunction fun n ↦ ∑ ij ∈ Finset.antidiagonal n, a ij.1 * b ij.2 := by
   obtain ⟨C₁, hC₁, hha⟩ := ha.exists_house_le
@@ -309,7 +323,7 @@ protected theorem sum_antidiagonal_mul {a b : ℕ → ℂ} (ha : IsGFunction a) 
     rw [h1]
     exact ((hd₁ n).2.2 ij.1 (by omega)).mul ((hd₂ n).2.2 ij.2 (by omega))
 
-/-- Formal differentiation (`aₙ ↦ (n + 1) a_{n + 1}`) preserves G-functions. -/
+/-- Formal differentiation ($`a_n \mapsto (n + 1) a_{n + 1}`) preserves G-functions. -/
 protected theorem derivative {a : ℕ → ℂ} (ha : IsGFunction a) :
     IsGFunction fun n ↦ (n + 1 : ℂ) * a (n + 1) := by
   have hb : IsGFunction fun n ↦ a (n + 1) := ha.shift
@@ -342,8 +356,8 @@ end IsGFunction
 
 /-! ### Concrete examples and non-examples of G-functions -/
 
-/-- The logarithmic coefficient sequence `n ↦ 1 / (n : ℂ)` (representing
-`-log (1 - z) = ∑_{n ≥ 1} zⁿ / n`, with `0` at `n = 0`) is a G-function. -/
+/-- The logarithmic coefficient sequence $`n \mapsto 1 / (n : \mathbb{C})` (representing
+$`-\log (1 - z) = \sum_{n \ge 1} z^n / n`, with $`0` at $`n = 0`) is a G-function. -/
 theorem isGFunction_one_div_natCast : IsGFunction fun n : ℕ ↦ 1 / (n : ℂ) := by
   have hrat (n : ℕ) : (1 / (n : ℂ)) = ((1 / (n : ℚ) : ℚ) : ℂ) := by push_cast; rfl
   have halg (n : ℕ) : IsAlgebraic ℚ (1 / (n : ℂ)) := by
@@ -380,8 +394,8 @@ theorem isGFunction_one_div_natCast : IsGFunction fun n : ℕ ↦ 1 / (n : ℂ) 
         rw [hval]
         exact isIntegral_natCast q
 
-/-- The reciprocal-factorial sequence `n ↦ 1 / (n! : ℂ)` (the Taylor coefficients of `Complex.exp`)
-is not a G-function. -/
+/-- The reciprocal-factorial sequence $`n \mapsto 1 / (n! : \mathbb{C})` (the Taylor coefficients of
+{name}`Complex.exp`) is not a G-function. -/
 theorem not_isGFunction_one_div_factorial : ¬IsGFunction fun n ↦ 1 / (n.factorial : ℂ) := by
   intro ha
   obtain ⟨D, _, d, hd⟩ := ha.den_le

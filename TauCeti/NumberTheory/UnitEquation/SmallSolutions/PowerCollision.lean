@@ -15,6 +15,8 @@ import TauCeti.NumberTheory.Height.Matrix
 import TauCeti.NumberTheory.Height.PowerVanishing
 import TauCeti.NumberTheory.UnitEquation.SmallSolutions.DeterminantCutoff
 
+set_option doc.verso true
+
 /-!
 # Powered permutation products of small-height singular matrices
 
@@ -24,10 +26,10 @@ hyperplane are singular, so the collision applies to arrays of small-height poin
 hyperplane. Taking the permutation products as the variables makes the determinant relation
 linear. Their affine height is bounded by the sum of the scalar heights of the matrix entries.
 
-This is the determinant step of Bombieri and Zannier, *Algebraic points on subvarieties of
-G_m^n*, International Mathematics Research Notices 1995, Theorem 1. The quantitative small-point
-application is Evertse, Schlickewei and Schmidt, *Linear equations in variables which lie in a
-multiplicative group*, Annals of Mathematics 155 (2002), Proposition 11.1.
+This is the determinant step of Bombieri and Zannier, _Algebraic points on subvarieties of
+$`\mathbb{G}_m^n`_, International Mathematics Research Notices 1995, Theorem 1. The quantitative
+small-point application is Evertse, Schlickewei and Schmidt, *Linear equations in variables which
+lie in a multiplicative group*, Annals of Mathematics 155 (2002), Proposition 11.1.
 -/
 
 open Finset Height MvPolynomial TauCeti
@@ -37,8 +39,8 @@ namespace Matrix
 variable {ι F : Type*} [Fintype ι] [Field F] [CharZero F]
 
 /-- For a singular square matrix with nonzero algebraic entries of sufficiently small total
-scalar height, two distinct permutations give products with equal `N!`-th powers. The threshold
-depends on the matrix size and the factorial cutoff `N`. -/
+scalar height, two distinct permutations give products with equal $`N!`-th powers. The threshold
+depends on the matrix size and the factorial cutoff {lean}`N`. -/
 public theorem exists_ne_perm_prod_pow_eq_of_small_height_det_eq_zero [DecidableEq ι]
     (A : Matrix ι ι F) (hA : ∀ i j, IsAlgebraic ℚ (A i j)) (hA₀ : ∀ i j, A i j ≠ 0)
     (hdet : A.det = 0) (N : ℕ)
@@ -102,8 +104,8 @@ namespace TauCeti
 open Real
 
 /-- A single factorial exponent gives a collision of powered permutation products for singular
-matrices of size at most `n + 1` with nonzero algebraic entries and row scalar-sum heights at
-most `exp ((4n)^(3n))⁻¹`. The same cutoff gives the product bound for the ratio-cover induction. -/
+matrices of size at most $`n + 1` with nonzero algebraic entries and row scalar-sum heights at most
+$`\exp ((4n)^{3n})^{-1}`. The same cutoff gives the product bound for the ratio-cover induction. -/
 public theorem exists_factorial_cutoff_for_small_height_perm_products {F : Type*} [Field F]
     [CharZero F] {n : ℕ} (hn : 0 < n) :
     ∃ N : ℕ, 0 < N ∧

@@ -7,66 +7,76 @@ module
 
 public import TauCeti.NumberTheory.Transcendental.Waldschmidt.Interpolation.Delta.Basic
 import TauCeti.Algebra.Polynomial.Lifts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The delta operators of Waldschmidt's interpolation matrix
 
 In the arithmetic estimate of Waldschmidt's interpolation determinant, the columns of iterated
-derivatives `∂^σ/∂z₀^σ`, `σ < N`, are replaced by the columns of the differential operators
-`δ_k(∂/∂z₀; σ)`, built from Baker's binomial polynomial `Δ(X; k) = (X + 1) ⋯ (X + k) / k!`:
-writing `σ = k q + r` with `0 ≤ r < k`,
+derivatives $`\partial^{\sigma}/\partial z_0^{\sigma}`, $`\sigma < N`, are replaced by the columns
+of the differential operators $`\delta_k(\partial/\partial z_0; \sigma)`, built from Baker's
+binomial polynomial $`\Delta(X; k) = (X + 1) \cdots (X + k) / k!`: writing $`\sigma = k q + r` with
+$`0 \le r < k`,
 
-`δ_k(X; σ) = Δ(X; k) ^ q Δ(X; r)`
+$`\delta_k(X; \sigma) = \Delta(X; k)^{q} \Delta(X; r)`
 
-(`TauCeti.waldschmidtDeltaOperator k σ`; in the proof `k` is the parameter `S₀♯`). These
-polynomials have degree `σ`, so they form a polynomial sequence
-(`TauCeti.waldschmidtDeltaSequence`), and the columns of the operators `δ_k(∂/∂z₀; σ)`, `σ < N`,
-span the same space as the columns of the iterated derivatives
-(`TauCeti.span_image_waldschmidtOperatorEntry_waldschmidtDeltaOperator`); the interpolation
+({forward_lean}`TauCeti.waldschmidtDeltaOperator k σ`; in the proof $`k` is the parameter
+$`S_0^{\sharp}`). These polynomials have degree $`\sigma`, so they form a polynomial sequence
+({forward}`TauCeti.waldschmidtDeltaSequence`), and the columns of the operators
+$`\delta_k(\partial/\partial z_0; \sigma)`, $`\sigma < N`, span the same space as the columns of the
+iterated derivatives
+({forward}`TauCeti.span_image_waldschmidtOperatorEntry_waldschmidtDeltaOperator`); the interpolation
 matrix keeps its rank.
 
 The point of the change of basis is arithmetic. By the Leibniz formula
-`TauCeti.waldschmidtOperatorEntry_eq_sum_hasseDeriv`, the entries of the operator `P(∂/∂z₀)` on
-the auxiliary function with exponent `t` involve the numbers `P^{[κ]}(t)`, the Hasse derivatives
-of `P` at the integer `t`. For the iterated derivatives these are the binomial numbers
-`(σ choose κ) t^(σ - κ)`, as large as `|t| ^ σ`, whereas for `δ_k(X; σ)` the exponent `σ` is
-replaced by the quotient `q = σ / k`: if `|x| ≤ n` then
-`|δ_k^{[κ]}(x; σ)| ≤ 2 ^ (q (n + k + 1) + (n + r + 1))`
-(`TauCeti.abs_eval_hasseDeriv_waldschmidtDeltaOperator_le`). The price is a denominator: if
-`L` is an integer divisible by each of `1, …, k`, then `L ^ κ δ_k^{[κ]}(x; σ)` is an integer for
-every integer `x` (`TauCeti.pow_mul_eval_hasseDeriv_waldschmidtDeltaOperator_mem_range_intCast`).
-These give common denominators of the interpolation matrices with delta-operator columns, both
-with rows of polynomials with integral coefficients
-(`Subring.pow_mul_waldschmidtInterpolationMatrix_waldschmidtDeltaOperator_mem`) and with Baker's
-delta rows `∏ᵢ Δ(q zᵢ; τᵢ)` of the homogeneous rational case
-(`Subring.pow_mul_waldschmidtInterpolationMatrix_waldschmidtDelta_waldschmidtDeltaOperator_mem`).
+{name}`TauCeti.waldschmidtOperatorEntry_eq_sum_hasseDeriv`, the entries of the operator
+$`P(\partial/\partial z_0)` on the auxiliary function with exponent $`t` involve the numbers
+$`P^{[\kappa]}(t)`, the Hasse derivatives of $`P` at the integer $`t`. For the iterated derivatives
+these are the binomial numbers $`\binom{\sigma}{\kappa} t^{\sigma - \kappa}`, as large as
+$`|t|^{\sigma}`, whereas for $`\delta_k(X; \sigma)` the exponent $`\sigma` is replaced by the
+quotient $`q = \sigma / k`: if $`|x| \le n` then
+$`|\delta_k^{[\kappa]}(x; \sigma)| \le 2^{q (n + k + 1) + (n + r + 1)}`
+({forward}`TauCeti.abs_eval_hasseDeriv_waldschmidtDeltaOperator_le`). The price is a denominator: if
+$`L` is an integer divisible by each of $`1, \ldots, k`, then
+$`L^{\kappa} \delta_k^{[\kappa]}(x; \sigma)` is an integer for every integer $`x`
+({forward}`TauCeti.pow_mul_eval_hasseDeriv_waldschmidtDeltaOperator_mem_range_intCast`). These give
+common denominators of the interpolation matrices with delta-operator columns, both with rows of
+polynomials with integral coefficients
+({forward}`Subring.pow_mul_waldschmidtInterpolationMatrix_waldschmidtDeltaOperator_mem`) and with
+Baker's delta rows $`\prod_i \Delta(q z_i; \tau_i)` of the homogeneous rational case
+({forward}`Subring.pow_mul_waldschmidtInterpolationMatrix_waldschmidtDelta_waldschmidtDeltaOperator_mem`).
 
 ## Main definitions
 
-* `TauCeti.waldschmidtDeltaOperator k σ`: the polynomial `δ_k(X; σ) = Δ(X; k) ^ q Δ(X; r)`.
-* `TauCeti.waldschmidtDeltaSequence K k`: the polynomials `δ_k(X; σ)` as a polynomial sequence
-  over a field `K` of characteristic zero.
+* {forward_lean}`TauCeti.waldschmidtDeltaOperator k σ`: the polynomial
+  $`\delta_k(X; \sigma) = \Delta(X; k)^{q} \Delta(X; r)`.
+* {forward}`TauCeti.waldschmidtDeltaSequence` applied to $`K` and $`k`: the polynomials
+  $`\delta_k(X; \sigma)` as a polynomial sequence over a field $`K` of characteristic zero.
 
 ## Main results
 
-* `TauCeti.natDegree_waldschmidtDeltaOperator`: `δ_k(X; σ)` has degree `σ`.
-* `TauCeti.span_image_waldschmidtOperatorEntry_waldschmidtDeltaOperator`: the columns of the
-  operators `δ_k(∂/∂z₀; σ)`, `σ < N`, span the same space as those of the iterated derivatives.
-* `TauCeti.pow_mul_eval_hasseDeriv_waldschmidtDeltaOperator_mem_range_intCast`: the denominator
-  bound `L ^ κ δ_k^{[κ]}(x; σ) ∈ ℤ` for integral `x`.
-* `TauCeti.abs_eval_hasseDeriv_waldschmidtDeltaOperator_le`: the size bound.
-* `TauCeti.abs_eval_intCast_hasseDeriv_waldschmidtDeltaOperator_le` and
-  `TauCeti.norm_eval_intCast_hasseDeriv_waldschmidtDeltaOperator_le`: the size bound at integers
-  `t` with `|t| ≤ N`.
-* `Subring.pow_mul_waldschmidtInterpolationMatrix_waldschmidtDeltaOperator_mem` and
-  `Subring.pow_mul_waldschmidtInterpolationMatrix_waldschmidtDelta_waldschmidtDeltaOperator_mem`:
+* {forward}`TauCeti.natDegree_waldschmidtDeltaOperator`: $`\delta_k(X; \sigma)` has degree
+  $`\sigma`.
+* {forward}`TauCeti.span_image_waldschmidtOperatorEntry_waldschmidtDeltaOperator`: the columns of
+  the operators $`\delta_k(\partial/\partial z_0; \sigma)`, $`\sigma < N`, span the same space as
+  those of the iterated derivatives.
+* {forward}`TauCeti.pow_mul_eval_hasseDeriv_waldschmidtDeltaOperator_mem_range_intCast`: the
+  denominator bound $`L^{\kappa} \delta_k^{[\kappa]}(x; \sigma) \in \mathbb{Z}` for integral $`x`.
+* {forward}`TauCeti.abs_eval_hasseDeriv_waldschmidtDeltaOperator_le`: the size bound.
+* {forward}`TauCeti.abs_eval_intCast_hasseDeriv_waldschmidtDeltaOperator_le` and
+  {forward}`TauCeti.norm_eval_intCast_hasseDeriv_waldschmidtDeltaOperator_le`: the size bound at
+  integers $`t` with $`|t| \le N`.
+* {forward}`Subring.pow_mul_waldschmidtInterpolationMatrix_waldschmidtDeltaOperator_mem` and
+  {forward}`Subring.pow_mul_waldschmidtInterpolationMatrix_waldschmidtDelta_waldschmidtDeltaOperator_mem`:
   common denominators of the interpolation matrices with delta-operator columns.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Springer (2000),
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Springer (2000),
   §§9.2.1, 9.3.2.
-* A. Baker, *A sharpening of the bounds for linear forms in logarithms*, Acta Arith. **21**
+* A. Baker, _A sharpening of the bounds for linear forms in logarithms_, Acta Arith. *21*
   (1972), 117–129.
 -/
 
@@ -76,33 +86,36 @@ open Finset Polynomial
 
 namespace TauCeti
 
-/-- Waldschmidt's delta polynomial `δ_k(X; σ) = Δ(X; k) ^ q Δ(X; r)`, where `σ = k q + r` with
-`0 ≤ r < k` and `Δ(X; k) = (X + 1) ⋯ (X + k) / k!` is Baker's binomial polynomial. For `k = 0` it
-is `Δ(X; σ)`. Used as the differential operator `δ_k(∂/∂z₀; σ)`, it replaces the iterated
-derivative `∂^σ/∂z₀^σ` in the columns of the interpolation matrix. -/
+/-- Waldschmidt's delta polynomial $`\delta_k(X; \sigma) = \Delta(X; k)^{q} \Delta(X; r)`, where
+$`\sigma = k q + r` with $`0 \le r < k` and $`\Delta(X; k) = (X + 1) \cdots (X + k) / k!` is Baker's
+binomial polynomial. For $`k = 0` it is $`\Delta(X; \sigma)`. Used as the differential operator
+$`\delta_k(\partial/\partial z_0; \sigma)`, it replaces the iterated derivative
+$`\partial^{\sigma}/\partial z_0^{\sigma}` in the columns of the interpolation matrix. -/
 noncomputable def waldschmidtDeltaOperator (k σ : ℕ) : ℚ[X] :=
   Ring.multichoose (X + 1 : ℚ[X]) k ^ (σ / k) * Ring.multichoose (X + 1 : ℚ[X]) (σ % k)
 
-/-- The defining formula of `waldschmidtDeltaOperator k σ`. -/
+/-- The defining formula of {lean}`waldschmidtDeltaOperator k σ`. -/
 theorem waldschmidtDeltaOperator_def (k σ : ℕ) :
     waldschmidtDeltaOperator k σ =
       Ring.multichoose (X + 1 : ℚ[X]) k ^ (σ / k) * Ring.multichoose (X + 1 : ℚ[X]) (σ % k) :=
   (rfl)
 
-/-- Below the block length, `δ_k(X; σ)` is Baker's binomial polynomial `Δ(X; σ)`. -/
+/-- Below the block length, $`\delta_k(X; \sigma)` is Baker's binomial polynomial
+$`\Delta(X; \sigma)`. -/
 @[simp]
 theorem waldschmidtDeltaOperator_of_lt {k σ : ℕ} (h : σ < k) :
     waldschmidtDeltaOperator k σ = Ring.multichoose (X + 1 : ℚ[X]) σ := by
   rw [waldschmidtDeltaOperator_def, Nat.div_eq_of_lt h, Nat.mod_eq_of_lt h, pow_zero, one_mul]
 
-/-- `δ_k(X; 0) = 1`. -/
+/-- $`\delta_k(X; 0) = 1`. -/
 @[simp]
 theorem waldschmidtDeltaOperator_zero (k : ℕ) : waldschmidtDeltaOperator k 0 = 1 := by
   simp [waldschmidtDeltaOperator_def]
 
-/-- **The recursion of the delta polynomials.**
-`δ_k(X; σ + k) = Δ(X; k) δ_k(X; σ)`. For `k > 0`, together with
-`TauCeti.waldschmidtDeltaOperator_of_lt` this determines `δ_k(X; σ)` for all `σ`. -/
+/-- *The recursion of the delta polynomials.*
+$`\delta_k(X; \sigma + k) = \Delta(X; k) \, \delta_k(X; \sigma)`. For $`k > 0`, together with
+{name}`TauCeti.waldschmidtDeltaOperator_of_lt` this determines $`\delta_k(X; \sigma)` for all
+{lean}`σ`. -/
 theorem waldschmidtDeltaOperator_add (k σ : ℕ) :
     waldschmidtDeltaOperator k (σ + k) =
       Ring.multichoose (X + 1 : ℚ[X]) k * waldschmidtDeltaOperator k σ := by
@@ -112,7 +125,7 @@ theorem waldschmidtDeltaOperator_add (k σ : ℕ) :
     Nat.add_mod_right, pow_succ']
   ring
 
-/-- The delta polynomial `δ_k(X; σ)` has natural degree `σ`. -/
+/-- The delta polynomial $`\delta_k(X; \sigma)` has natural degree {lean}`σ`. -/
 @[simp]
 theorem natDegree_waldschmidtDeltaOperator (k σ : ℕ) :
     (waldschmidtDeltaOperator k σ).natDegree = σ := by
@@ -120,36 +133,38 @@ theorem natDegree_waldschmidtDeltaOperator (k σ : ℕ) :
     (multichoose_X_add_one_ne_zero _), natDegree_pow, natDegree_multichoose_X_add_one,
     natDegree_multichoose_X_add_one, mul_comm, Nat.div_add_mod]
 
-/-- The delta polynomial `δ_k(X; σ)` is nonzero. -/
+/-- The delta polynomial $`\delta_k(X; \sigma)` is nonzero. -/
 theorem waldschmidtDeltaOperator_ne_zero (k σ : ℕ) : waldschmidtDeltaOperator k σ ≠ 0 := by
   rw [waldschmidtDeltaOperator_def]
   exact mul_ne_zero (pow_ne_zero _ (multichoose_X_add_one_ne_zero k))
     (multichoose_X_add_one_ne_zero _)
 
-/-- The delta polynomial `δ_k(X; σ)` has degree `σ`. -/
+/-- The delta polynomial $`\delta_k(X; \sigma)` has degree {lean}`σ`. -/
 @[simp]
 theorem degree_waldschmidtDeltaOperator (k σ : ℕ) : (waldschmidtDeltaOperator k σ).degree = σ := by
   rw [degree_eq_natDegree (waldschmidtDeltaOperator_ne_zero k σ),
     natDegree_waldschmidtDeltaOperator]
 
-/-- The delta polynomials `δ_k(X; σ)`, mapped to `K[X]` for a field `K` of characteristic zero,
-form a polynomial sequence: `δ_k(X; σ)` has degree `σ`. -/
+/-- The delta polynomials $`\delta_k(X; \sigma)`, mapped to $`K[X]` for a field {lean}`K` of
+characteristic zero, form a polynomial sequence: $`\delta_k(X; \sigma)` has degree $`\sigma`. -/
 noncomputable def waldschmidtDeltaSequence (K : Type*) [Field K] [CharZero K] (k : ℕ) :
     Polynomial.Sequence K where
   elems' σ := (waldschmidtDeltaOperator k σ).map (algebraMap ℚ K)
   degree_eq' σ := by
     rw [degree_map_eq_of_injective (algebraMap ℚ K).injective, degree_waldschmidtDeltaOperator]
 
-/-- The `σ`-th term of `TauCeti.waldschmidtDeltaSequence K k` is `δ_k(X; σ)`. -/
+/-- The {lean}`σ`-th term of {lean}`TauCeti.waldschmidtDeltaSequence K k` is $`\delta_k(X; \sigma)`.
+-/
 @[simp]
 theorem waldschmidtDeltaSequence_apply (K : Type*) [Field K] [CharZero K] (k σ : ℕ) :
     waldschmidtDeltaSequence K k σ = (waldschmidtDeltaOperator k σ).map (algebraMap ℚ K) :=
   (rfl)
 
-/-- **Change of basis to the delta operators.** Fix a family of rows, the `r`-th built from the
-polynomial `F r` and the integer `t r`, and a grid point `s`. The columns of entries of the
-operators `δ_k(∂/∂z₀; σ)`, `σ < N`, span the same space as the columns of entries of the iterated
-derivatives `∂^σ/∂z₀^σ`, `σ < N`. -/
+/-- *Change of basis to the delta operators.* Fix a family of rows, the $`r`-th built from the
+polynomial $`F(r)` and the integer $`t(r)`, and a grid point {lean}`s`. The columns of entries of
+the operators $`\delta_k(\partial/\partial z_0; \sigma)`, $`\sigma < N`, span the same space as the
+columns of entries of the iterated derivatives $`\partial^{\sigma}/\partial z_0^{\sigma}`,
+$`\sigma < N`. -/
 theorem span_image_waldschmidtOperatorEntry_waldschmidtDeltaOperator {n : ℕ} {K : Type*}
     [Field K] [CharZero K] {ι : Type*} (α b : Fin (n + 1) → K)
     (F : ι → MvPolynomial (Fin (n + 1)) K) (t : ι → ℤ) (s : Fin (n + 1) → ℤ) (k N : ℕ) :
@@ -159,9 +174,10 @@ theorem span_image_waldschmidtOperatorEntry_waldschmidtDeltaOperator {n : ℕ} {
   simpa only [waldschmidtDeltaSequence_apply] using
     span_image_waldschmidtOperatorEntry_sequence α b F t s (waldschmidtDeltaSequence K k) N
 
-/-- **The denominator bound for the delta polynomials.** Let `k > 0` and let `L` be an integer
-divisible by each of `1, …, k`. Then for every integer `x` and every `κ`,
-`L ^ κ (1 / κ!) (d / dx) ^ κ δ_k(x; σ)` is an integer. -/
+/-- *The denominator bound for the delta polynomials.* Let $`k > 0` and let {lean}`L` be an integer
+divisible by each of $`1, \ldots, k`. Then for every integer {lean}`x` and every {lean}`κ`,
+$`L^{\kappa} \frac{1}{\kappa!} \left(\frac{d}{dx}\right)^{\kappa} \delta_k(x; \sigma)` is an
+integer. -/
 theorem pow_mul_eval_hasseDeriv_waldschmidtDeltaOperator_mem_range_intCast {k : ℕ} (hk : 0 < k)
     {L : ℤ} (hL : ∀ j ∈ Icc 1 k, (j : ℤ) ∣ L) (σ κ : ℕ) (x : ℤ) :
     (L : ℚ) ^ κ * (hasseDeriv κ (waldschmidtDeltaOperator k σ)).eval (x : ℚ) ∈
@@ -174,9 +190,10 @@ theorem pow_mul_eval_hasseDeriv_waldschmidtDeltaOperator_mem_range_intCast {k : 
   rw [mem_Icc] at hj ⊢
   exact ⟨hj.1, hj.2.trans (Nat.mod_lt σ hk).le⟩
 
-/-- **The size bound for the delta polynomials.** If `x` is rational with `|x| ≤ n`, then for
-`σ = k q + r` with `0 ≤ r < k` and every `κ`,
-`|(1 / κ!) (d / dx) ^ κ δ_k(x; σ)| ≤ 2 ^ (q (n + k + 1) + (n + r + 1))`. -/
+/-- *The size bound for the delta polynomials.* If {lean}`x` is rational with $`|x| \le n`, then for
+$`\sigma = k q + r` with $`0 \le r < k` and every {lean}`κ`,
+$`\left|\frac{1}{\kappa!} \left(\frac{d}{dx}\right)^{\kappa} \delta_k(x; \sigma)\right| \le 2^{q (n + k + 1) + (n + r + 1)}`.
+-/
 theorem abs_eval_hasseDeriv_waldschmidtDeltaOperator_le {x : ℚ} {n : ℕ} (hx : |x| ≤ n)
     (k σ κ : ℕ) :
     |(hasseDeriv κ (waldschmidtDeltaOperator k σ)).eval x| ≤
@@ -193,9 +210,11 @@ theorem abs_eval_hasseDeriv_waldschmidtDeltaOperator_le {x : ℚ} {n : ℕ} (hx 
   rw [← Rat.cast_le (K := ℝ)]
   simpa [← Rat.norm_cast_real, Real.norm_eq_abs] using h
 
-/-- **The size bound for the delta polynomials at integers.** If `t` is an integer with
-`|t| ≤ N`, then `|δ_k^{[κ]}(t; σ)| ≤ 2 ^ (σ / k (N + k + 1) + (N + σ % k + 1))`, with the natural
-quotient `σ / k` and remainder `σ % k` (which are `0` and `σ` when `k = 0`). -/
+/-- *The size bound for the delta polynomials at integers.* If {lean}`t` is an integer with
+$`|t| \le N`, then
+$`|\delta_k^{[\kappa]}(t; \sigma)| \le 2^{(\sigma / k) (N + k + 1) + (N + \sigma \% k + 1)}`, with
+the natural quotient $`\sigma / k` and remainder {lean}`σ % k` (which are $`0` and {lean}`σ` when
+$`k = 0`). -/
 theorem abs_eval_intCast_hasseDeriv_waldschmidtDeltaOperator_le {t : ℤ} {N : ℕ}
     (ht : t.natAbs ≤ N) (k σ κ : ℕ) :
     |(hasseDeriv κ (waldschmidtDeltaOperator k σ)).eval (t : ℚ)| ≤
@@ -204,8 +223,8 @@ theorem abs_eval_intCast_hasseDeriv_waldschmidtDeltaOperator_le {t : ℤ} {N : �
   rw [← Int.cast_abs, Int.abs_eq_natAbs]
   exact_mod_cast ht
 
-/-- The size bound `TauCeti.abs_eval_intCast_hasseDeriv_waldschmidtDeltaOperator_le` for the
-norm of `ℚ`, as used by coefficient-length estimates. -/
+/-- The size bound {name}`TauCeti.abs_eval_intCast_hasseDeriv_waldschmidtDeltaOperator_le` for the
+norm of $`\mathbb{Q}`, as used by coefficient-length estimates. -/
 theorem norm_eval_intCast_hasseDeriv_waldschmidtDeltaOperator_le {t : ℤ} {N : ℕ}
     (ht : t.natAbs ≤ N) (k σ κ : ℕ) :
     ‖(hasseDeriv κ (waldschmidtDeltaOperator k σ)).eval (t : ℚ)‖ ≤
@@ -221,12 +240,14 @@ open TauCeti
 
 variable {n : ℕ} {K : Type*} [Field K] [CharZero K] (A : Subring K)
 
-/-- **A common denominator of the interpolation matrix with delta-operator columns.** Let the
-rows have polynomials `F r` with coefficients in `A` and total degree at most `T` and exponents
-`|t r| ≤ T₁`, and let the columns be the operators `δ_k(∂/∂z₀; σ c)` at grid points with
-`|sⱼ| ≤ Sⱼ`. Let `k > 0` and let `L` be an integer divisible by each of `1, …, k`. If `d ∈ A` is a
-common denominator of the `βᵢ` and `aⱼ ∈ A` a common denominator of `αⱼ` and `αⱼ⁻¹`, then
-`L ^ T d ^ T ∏ⱼ aⱼ ^ (T₁ Sⱼ)` times every entry of the interpolation matrix lies in `A`. -/
+/-- *A common denominator of the interpolation matrix with delta-operator columns.* Let the rows
+have polynomials {lean}`F r` with coefficients in {lean}`A` and total degree at most {lean}`T` and
+exponents {lean}`|t r| ≤ T₁`, and let the columns be the operators
+$`\delta_k(\partial/\partial z_0; \sigma(c))` at grid points with $`|s_j| \le S_j`. Let $`k > 0` and
+let {lean}`L` be an integer divisible by each of $`1, \ldots, k`. If $`d \in A` is a common
+denominator of the $`\beta_i` and $`a_j \in A` a common denominator of $`\alpha_j` and
+$`\alpha_j^{-1}`, then $`L^{T} d^{T} \prod_j a_j^{T_1 S_j}` times every entry of the interpolation
+matrix lies in {lean}`A`. -/
 theorem pow_mul_waldschmidtInterpolationMatrix_waldschmidtDeltaOperator_mem {ι κ : Type*}
     {α a b : Fin (n + 1) → K} {F : ι → MvPolynomial (Fin (n + 1)) K} {t : ι → ℤ}
     {σ : κ → ℕ} {s : κ → Fin (n + 1) → ℤ} {T T₁ : ℕ} {S : Fin (n + 1) → ℕ} {d : K} {k : ℕ}
@@ -242,13 +263,15 @@ theorem pow_mul_waldschmidtInterpolationMatrix_waldschmidtDeltaOperator_mem {ι 
       (pow_mul_eval_hasseDeriv_waldschmidtDeltaOperator_mem_range_intCast hk hL (σ c) _ (t r))
       hκ) ha hα hα' r c
 
-/-- **A common denominator of the interpolation matrix with delta rows and delta-operator
-columns.** Let the rows be the delta polynomials `∏ᵢ Δ(q zᵢ; τᵢ)` with `τ₀ ≤ T` and exponents
-`|t| ≤ T₁`, and let the columns be the operators `δ_k(∂/∂z₀; σ c)` at grid points with
-`|sⱼ| ≤ Sⱼ`. Let `q βᵢ ∈ ℤ` for every coefficient `βᵢ`, let `L` be an integer divisible by each of
-`1, …, T`, let `k > 0` and let `L'` be an integer divisible by each of `1, …, k`. If `aⱼ ∈ A` is a
-common denominator of `αⱼ` and `αⱼ⁻¹`, then `L' ^ T L ^ T ∏ⱼ aⱼ ^ (T₁ Sⱼ)` times every entry of
-the interpolation matrix lies in `A`. -/
+/-- *A common denominator of the interpolation matrix with delta rows and delta-operator columns.*
+Let the rows be the delta polynomials $`\prod_i \Delta(q z_i; \tau_i)` with $`\tau_0 \le T` and
+exponents $`|t| \le T_1`, and let the columns be the operators
+$`\delta_k(\partial/\partial z_0; \sigma(c))` at grid points with $`|s_j| \le S_j`. Let
+$`q \beta_i \in \mathbb{Z}` for every coefficient $`\beta_i`, let {lean}`L` be an integer divisible
+by each of $`1, \ldots, T`, let $`k > 0` and let {lean}`L'` be an integer divisible by each of
+$`1, \ldots, k`. If $`a_j \in A` is a common denominator of $`\alpha_j` and $`\alpha_j^{-1}`, then
+$`{L'}^{T} L^{T} \prod_j a_j^{T_1 S_j}` times every entry of the interpolation matrix lies in
+{lean}`A`. -/
 theorem pow_mul_waldschmidtInterpolationMatrix_waldschmidtDelta_waldschmidtDeltaOperator_mem
     {ι κ : Type*} {α a b : Fin (n + 1) → K} {q : ℤ} {τ : ι → Fin (n + 1) →₀ ℕ} {t : ι → ℤ}
     {σ : κ → ℕ} {s : κ → Fin (n + 1) → ℤ} {T T₁ : ℕ} {S : Fin (n + 1) → ℕ} {L : ℤ} {k : ℕ}

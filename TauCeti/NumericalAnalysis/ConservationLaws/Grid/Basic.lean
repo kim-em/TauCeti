@@ -13,23 +13,26 @@ import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import TauCeti.Topology.Algebra.InfiniteSum.NatInt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grid variation
 
-`TauCeti.gridTV v` is the sum of the extended norms of consecutive jumps of a grid function.
-It is defined even when the total variation is infinite, and constant grid functions have
-zero variation.
+{forward}`TauCeti.gridTV` applied to $`v` is the sum of the extended norms of consecutive jumps of a
+grid function. It is defined even when the total variation is infinite, and constant grid functions
+have zero variation.
 
 ## Main results
 
-* `TauCeti.gridTV_neg`: `-v` has the variation of `v`.
-* `TauCeti.exists_tendsto_of_gridTV_ne_top`: a grid function of finite variation with values in
-  a complete space converges at `±∞`.
-* `TauCeti.gridTV_eq_of_monotone`: a monotone real grid function with limits `A` at `-∞` and
-  `B` at `+∞` has variation `B - A`.
-* `TauCeti.monotone_of_gridTV_le`: conversely, a real grid function with limits `A` at `-∞` and
-  `B` at `+∞` whose variation is at most `B - A` is monotone.
+* {forward}`TauCeti.gridTV_neg`: $`-v` has the variation of $`v`.
+* {forward}`TauCeti.exists_tendsto_of_gridTV_ne_top`: a grid function of finite variation with
+  values in a complete space converges at $`\pm\infty`.
+* {forward}`TauCeti.gridTV_eq_of_monotone`: a monotone real grid function with limits $`A` at
+  $`-\infty` and $`B` at $`+\infty` has variation $`B - A`.
+* {forward}`TauCeti.monotone_of_gridTV_le`: conversely, a real grid function with limits $`A` at
+  $`-\infty` and $`B` at $`+\infty` whose variation is at most $`B - A` is monotone.
 -/
 
 public section
@@ -41,10 +44,11 @@ namespace TauCeti
 
 variable {E : Type*} [SeminormedAddCommGroup E]
 
-/-- The total variation `∑ⱼ ‖v (j + 1) - v j‖` of a grid function, in `ℝ≥0∞`. -/
+/-- The total variation $`\sum_j \|v(j + 1) - v(j)\|` of a grid function, in
+$`\mathbb{R}\ge0\infty`. -/
 noncomputable def gridTV (v : ℤ → E) : ℝ≥0∞ := ∑' j, ‖v (j + 1) - v j‖ₑ
 
-/-- The defining formula of `gridTV`. -/
+/-- The defining formula of {name}`gridTV`. -/
 theorem gridTV_def (v : ℤ → E) : gridTV v = ∑' j, ‖v (j + 1) - v j‖ₑ :=
   (rfl)
 
@@ -53,12 +57,13 @@ theorem gridTV_def (v : ℤ → E) : gridTV v = ∑' j, ‖v (j + 1) - v j‖ₑ
 theorem gridTV_const (c : E) : gridTV (fun _ : ℤ ↦ c) = 0 := by
   simp [gridTV_def]
 
-/-- The variation of `-v` is the variation of `v`. -/
+/-- The variation of $`-v` is the variation of {lean}`v`. -/
 @[simp]
 theorem gridTV_neg (v : ℤ → E) : gridTV (-v) = gridTV v := by
   simp only [gridTV_def, Pi.neg_apply, ← neg_sub', eNorm_neg]
 
-/-- A grid function of finite variation with values in a complete space converges at `±∞`. -/
+/-- A grid function of finite variation with values in a complete space converges at $`\pm\infty`.
+-/
 theorem exists_tendsto_of_gridTV_ne_top [CompleteSpace E] {v : ℤ → E} (hv : gridTV v ≠ ⊤) :
     ∃ A B, Tendsto v atBot (𝓝 A) ∧ Tendsto v atTop (𝓝 B) := by
   rw [gridTV_def, tsum_eNorm_ne_top_iff_summable_norm] at hv
@@ -74,8 +79,8 @@ theorem exists_tendsto_of_gridTV_ne_top [CompleteSpace E] {v : ℤ → E} (hv : 
 
 section Real
 
-/-- The variation of a monotone real grid function with limits `A` at `-∞` and `B` at `+∞` is
-`B - A`. -/
+/-- The variation of a monotone real grid function with limits {lean}`A` at $`-\infty` and {lean}`B`
+at $`+\infty` is $`B - A`. -/
 theorem gridTV_eq_of_monotone {v : ℤ → ℝ} (hmono : Monotone v) {A B : ℝ}
     (hA : Tendsto v atBot (𝓝 A)) (hB : Tendsto v atTop (𝓝 B)) :
     gridTV v = ENNReal.ofReal (B - A) := by
@@ -99,8 +104,8 @@ theorem gridTV_eq_of_monotone {v : ℤ → ℝ} (hmono : Monotone v) {A B : ℝ}
     ENNReal.ofReal_tsum_of_nonneg hnn hs]
   simp only [Real.eNorm_eq_ofReal_abs, abs_of_nonneg (hnn _)]
 
-/-- A real grid function with limits `A` at `-∞` and `B` at `+∞` whose variation is at most
-`B - A` is monotone. -/
+/-- A real grid function with limits {lean}`A` at $`-\infty` and {lean}`B` at $`+\infty` whose
+variation is at most $`B - A` is monotone. -/
 theorem monotone_of_gridTV_le {w : ℤ → ℝ} {A B : ℝ} (hA : Tendsto w atBot (𝓝 A))
     (hB : Tendsto w atTop (𝓝 B)) (hT : gridTV w ≤ ENNReal.ofReal (B - A)) : Monotone w := by
   have he : Summable fun j ↦ |w (j + 1) - w j| := by

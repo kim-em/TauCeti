@@ -18,71 +18,76 @@ import TauCeti.Algebra.Polynomial.Splits
 import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 import Mathlib.LinearAlgebra.Semisimple
 import TauCeti.LinearAlgebra.Charpoly.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pure endomorphisms
 
-Let `V` be a finite-dimensional vector space over a field `K` of characteristic zero, `F` an
-endomorphism of `V`, `q` a real number and `n` an integer. Following Deligne, `F` is *pure of
-weight `n` relative to `q`* if every eigenvalue of `F`, that is every root of the characteristic
-polynomial of `F` in an algebraic closure of `K`, is a Weil `q`-number of weight `n`. For the
-geometric Frobenius acting on the `ℓ`-adic cohomology `Hⁱ` of a smooth projective variety over a
-finite field with `q` elements this is Deligne's purity theorem, with `n = i`.
+Let $`V` be a finite-dimensional vector space over a field $`K` of characteristic zero, $`F` an
+endomorphism of $`V`, $`q` a real number and $`n` an integer. Following Deligne, $`F` is *pure of
+weight $`n` relative to $`q`* if every eigenvalue of $`F`, that is every root of the characteristic
+polynomial of $`F` in an algebraic closure of $`K`, is a Weil $`q`-number of weight $`n`. For the
+geometric Frobenius acting on the $`\mathcal{l}`-adic cohomology $`H^i` of a smooth projective
+variety over a finite field with $`q` elements this is Deligne's purity theorem, with $`n = i`.
 
 Purity is a condition on the characteristic roots only: it does not see Jordan blocks, so a pure
 endomorphism need not be semisimple. Since Weil numbers are nonzero, a pure endomorphism is
 invertible. The zero space is pure of every weight. Because being a Weil number is preserved and
 reflected by field homomorphisms, purity can be tested in any algebraically closed field over
-`K`, and it is preserved and reflected by extension of scalars to any field over `K`.
+$`K`, and it is preserved and reflected by extension of scalars to any field over $`K`.
 
 The characteristic polynomial is multiplicative along an invariant subspace, with no invariant
-complement needed. So `F` is pure of weight `n` exactly when its restriction to an invariant
-subspace and the endomorphism induced on the quotient both are; more generally purity is
-preserved and reflected along short exact sequences, which need not split, and the pure
-endomorphisms of weight `n` are closed under subobjects, quotients, extensions and direct sums.
-Since the characteristic roots of `F ⊗ G` are the products of those of `F` and `G`, weights add
-under tensor products. Since the characteristic roots of `⋀ʳ F` are the products of the
-`r`-element sub-multisets of those of `F`, the `r`-th exterior power of a pure endomorphism of
-weight `n` is pure of weight `r * n`. The determinant of a pure endomorphism of weight `n` of a
-space of dimension `d` is a Weil number of weight `d * n`.
+complement needed. So $`F` is pure of weight $`n` exactly when its restriction to an invariant
+subspace and the endomorphism induced on the quotient both are; more generally purity is preserved
+and reflected along short exact sequences, which need not split, and the pure endomorphisms of
+weight $`n` are closed under subobjects, quotients, extensions and direct sums. Since the
+characteristic roots of $`F \otimes G` are the products of those of $`F` and $`G`, weights add under
+tensor products. Since the characteristic roots of $`\bigwedge^r F` are the products of the
+$`r`-element sub-multisets of those of $`F`, the $`r`-th exterior power of a pure endomorphism of
+weight $`n` is pure of weight $`r \cdot n`. The determinant of a pure endomorphism of weight $`n` of
+a space of dimension $`d` is a Weil number of weight $`d \cdot n`.
 
 ## Main definitions
 
-* `TauCeti.IsPure q n F`: `F` is pure of weight `n` relative to `q`.
+* {forward}`TauCeti.IsPure` $`q` $`n` $`F`: $`F` is pure of weight $`n` relative to $`q`.
 
 ## Main results
 
-* `TauCeti.isPure_iff_forall_mem_aroots`: purity may be tested on the characteristic roots in
-  any algebraically closed field over `K`.
-* `TauCeti.IsPure.isWeilNumber_of_mem_aroots`: every characteristic root of a pure endomorphism
-  in any field over `K` is a Weil number of its weight.
-* `TauCeti.IsPure.isWeilNumber_of_hasEigenvalue`: every eigenvalue in `K` of a pure endomorphism
-  is a Weil number of its weight.
-* `TauCeti.isPure_baseChange_iff`: purity is preserved and reflected by extension of scalars.
-* `TauCeti.isPure_conj_iff`: purity is invariant under conjugation by a linear equivalence.
-* `TauCeti.IsPure.isUnit`: a pure endomorphism is invertible.
-* `TauCeti.IsPure.unique`: a pure endomorphism of a nonzero space has a unique weight.
-* `TauCeti.IsPure.of_injective`, `TauCeti.IsPure.of_surjective`: purity passes to subobjects and
-  quotients.
-* `TauCeti.isPure_of_subsingleton`: every endomorphism of the zero space is pure of every weight.
-* `TauCeti.isPure_iff_of_exact`, `TauCeti.isPure_iff_restrict_and_mapQ`: purity along a short
-  exact sequence, and on an invariant subspace and its quotient.
-* `TauCeti.isPure_prodMap_iff`: a direct sum is pure exactly when both summands are.
-* `TauCeti.IsPure.tensorProduct`: a tensor product of pure endomorphisms of weights `n` and `m` is
-  pure of weight `n + m`.
-* `TauCeti.IsPure.exteriorPower`: the `r`-th exterior power of a pure endomorphism of weight `n`
-  is pure of weight `r * n`.
-* `TauCeti.IsPure.isWeilNumber_det`: the determinant of a pure endomorphism of weight `n` of a
-  space of dimension `d` is a Weil number of weight `d * n`.
+* {forward}`TauCeti.isPure_iff_forall_mem_aroots`: purity may be tested on the characteristic roots
+  in any algebraically closed field over $`K`.
+* {forward}`TauCeti.IsPure.isWeilNumber_of_mem_aroots`: every characteristic root of a pure
+  endomorphism in any field over $`K` is a Weil number of its weight.
+* {forward}`TauCeti.IsPure.isWeilNumber_of_hasEigenvalue`: every eigenvalue in $`K` of a pure
+  endomorphism is a Weil number of its weight.
+* {forward}`TauCeti.isPure_baseChange_iff`: purity is preserved and reflected by extension of
+  scalars.
+* {forward}`TauCeti.isPure_conj_iff`: purity is invariant under conjugation by a linear equivalence.
+* {forward}`TauCeti.IsPure.isUnit`: a pure endomorphism is invertible.
+* {forward}`TauCeti.IsPure.unique`: a pure endomorphism of a nonzero space has a unique weight.
+* {forward}`TauCeti.IsPure.of_injective`, {forward}`TauCeti.IsPure.of_surjective`: purity passes to
+  subobjects and quotients.
+* {forward}`TauCeti.isPure_of_subsingleton`: every endomorphism of the zero space is pure of every
+  weight.
+* {forward}`TauCeti.isPure_iff_of_exact`, {forward}`TauCeti.isPure_iff_restrict_and_mapQ`: purity
+  along a short exact sequence, and on an invariant subspace and its quotient.
+* {forward}`TauCeti.isPure_prodMap_iff`: a direct sum is pure exactly when both summands are.
+* {forward}`TauCeti.IsPure.tensorProduct`: a tensor product of pure endomorphisms of weights $`n`
+  and $`m` is pure of weight $`n + m`.
+* {forward}`TauCeti.IsPure.exteriorPower`: the $`r`-th exterior power of a pure endomorphism of
+  weight $`n` is pure of weight $`r \cdot n`.
+* {forward}`TauCeti.IsPure.isWeilNumber_det`: the determinant of a pure endomorphism of weight $`n`
+  of a space of dimension $`d` is a Weil number of weight $`d \cdot n`.
 
-The file closes with examples: a Jordan block `[[q, 1], [0, q]]` is pure of weight `2` without
-being semisimple, the matrix `[[0, -q], [1, 0]]` is pure of weight `1` although it has no
-eigenvalue in `ℚ`, and `diag(1, q)` is pure of no weight.
+The file closes with examples: a Jordan block $`[[q, 1], [0, q]]` is pure of weight $`2` without
+being semisimple, the matrix $`[[0, -q], [1, 0]]` is pure of weight $`1` although it has no
+eigenvalue in $`\mathbb{Q}`, and $`\operatorname{diag}(1, q)` is pure of no weight.
 
 ## References
 
-* P. Deligne, *La conjecture de Weil. I*, Publ. Math. IHÉS 43 (1974), §2, (2.6).
-* P. Deligne, *La conjecture de Weil. II*, Publ. Math. IHÉS 52 (1980), §1.2, (1.2.1),
+* P. Deligne, _La conjecture de Weil. I_, Publ. Math. IHÉS 43 (1974), §2, (2.6).
+* P. Deligne, _La conjecture de Weil. II_, Publ. Math. IHÉS 52 (1980), §1.2, (1.2.1),
   Variante (1.2.4) and Stabilités (1.2.5)(i)–(ii); §1.5, proof of (1.5.3).
 -/
 
@@ -95,22 +100,24 @@ namespace TauCeti
 variable {K V : Type*} [Field K] [Algebra ℚ K] [AddCommGroup V] [Module K V]
   [FiniteDimensional K V] {q : ℝ} {n m : ℤ} {F : End K V}
 
-/-- An endomorphism `F` of a finite-dimensional vector space over a field `K` of characteristic
-zero is *pure of weight `n` relative to `q`* if every root of its characteristic polynomial in an
-algebraic closure of `K` is a Weil `q`-number of weight `n`. See
-`TauCeti.isPure_iff_forall_mem_aroots` for the independence of the algebraic closure. -/
+/-- An endomorphism {lean}`F` of a finite-dimensional vector space over a field {lean}`K` of
+characteristic zero is _pure of weight {lean}`n` relative to {lean}`q`_ if every root of its
+characteristic polynomial in an algebraic closure of {lean}`K` is a Weil {lean}`q`-number of weight
+{lean}`n`. See {forward}`TauCeti.isPure_iff_forall_mem_aroots` for the independence of the algebraic
+closure. -/
 def IsPure (q : ℝ) (n : ℤ) (F : End K V) : Prop :=
   ∀ α ∈ F.charpoly.aroots (AlgebraicClosure K), IsWeilNumber q n α
 
-/-- Purity may be tested on the characteristic roots in any algebraically closed field `Ω`
-over `K`. -/
+/-- Purity may be tested on the characteristic roots in any algebraically closed field {lean}`Ω`
+over {lean}`K`. -/
 theorem isPure_iff_forall_mem_aroots (Ω : Type*) [Field Ω] [IsAlgClosed Ω] [Algebra K Ω]
     [Algebra ℚ Ω] : IsPure q n F ↔ ∀ α ∈ F.charpoly.aroots Ω, IsWeilNumber q n α := by
   rw [IsPure, ← (IsAlgClosed.splits _).map_aroots_algHom
     (IsAlgClosed.lift : AlgebraicClosure K →ₐ[K] Ω), Multiset.forall_mem_map_iff]
   simp only [isWeilNumber_map_iff]
 
-/-- Purity is preserved and reflected by extension of scalars to any field `L` over `K`. -/
+/-- Purity is preserved and reflected by extension of scalars to any field {lean}`L` over {lean}`K`.
+-/
 @[simp]
 theorem isPure_baseChange_iff (L : Type*) [Field L] [Algebra K L] [Algebra ℚ L] :
     IsPure q n (F.baseChange L) ↔ IsPure q n F := by
@@ -123,7 +130,7 @@ theorem isPure_conj_iff {W : Type*} [AddCommGroup W] [Module K W] [FiniteDimensi
     (e : V ≃ₗ[K] W) : IsPure q n (e.conj F) ↔ IsPure q n F := by
   rw [IsPure, IsPure, LinearEquiv.charpoly_conj]
 
-/-- Every endomorphism of the zero space is pure of every weight, relative to every `q`. -/
+/-- Every endomorphism of the zero space is pure of every weight, relative to every {lean}`q`. -/
 @[simp]
 theorem isPure_of_subsingleton [Subsingleton V] : IsPure q n F := by
   intro α hα
@@ -133,8 +140,8 @@ theorem isPure_of_subsingleton [Subsingleton V] : IsPure q n F := by
 
 namespace IsPure
 
-/-- Every root of the characteristic polynomial of a pure endomorphism in a field `L` over `K`
-is a Weil number of the weight of the endomorphism. -/
+/-- Every root of the characteristic polynomial of a pure endomorphism in a field {lean}`L` over
+{lean}`K` is a Weil number of the weight of the endomorphism. -/
 theorem isWeilNumber_of_mem_aroots {L : Type*} [Field L] [Algebra K L] [Algebra ℚ L]
     (h : IsPure q n F) {α : L} (hα : α ∈ F.charpoly.aroots L) : IsWeilNumber q n α := by
   rw [← isWeilNumber_map_iff (algebraMap L (AlgebraicClosure L))]
@@ -142,7 +149,7 @@ theorem isWeilNumber_of_mem_aroots {L : Type*} [Field L] [Algebra K L] [Algebra 
   rw [LinearMap.mem_aroots_charpoly_iff] at hα ⊢
   rw [aeval_algebraMap_apply, hα, map_zero]
 
-/-- Every eigenvalue in `K` of a pure endomorphism is a Weil number of its weight. -/
+/-- Every eigenvalue in {lean}`K` of a pure endomorphism is a Weil number of its weight. -/
 theorem isWeilNumber_of_hasEigenvalue (h : IsPure q n F) {α : K} (hα : F.HasEigenvalue α) :
     IsWeilNumber q n α :=
   h.isWeilNumber_of_mem_aroots <| by
@@ -172,48 +179,50 @@ section Extension
 variable {V₁ V₂ : Type*} [AddCommGroup V₁] [Module K V₁] [FiniteDimensional K V₁]
   [AddCommGroup V₂] [Module K V₂] [FiniteDimensional K V₂] {F₁ : End K V₁} {F₂ : End K V₂}
 
-/-- If the characteristic polynomial of `F₁` divides that of a pure endomorphism `F`, then `F₁` is
-pure of the same weight. -/
+/-- If the characteristic polynomial of {lean}`F₁` divides that of a pure endomorphism {lean}`F`,
+then {lean}`F₁` is pure of the same weight. -/
 theorem IsPure.of_charpoly_dvd (h : IsPure q n F) (hd : F₁.charpoly ∣ F.charpoly) :
     IsPure q n F₁ := fun α hα ↦
   h α <| Multiset.mem_of_le
     (roots.le_of_dvd (F.charpoly_monic.map _).ne_zero (Polynomial.map_dvd _ hd)) hα
 
-/-- If an injective linear map `i` carries `F₁` into a pure endomorphism `F`, then `F₁` is pure of
-the same weight. -/
+/-- If an injective linear map {lean}`i` carries {lean}`F₁` into a pure endomorphism {lean}`F`, then
+{lean}`F₁` is pure of the same weight. -/
 theorem IsPure.of_injective (h : IsPure q n F) {i : V₁ →ₗ[K] V} (hi : Function.Injective i)
     (hF : F ∘ₗ i = i ∘ₗ F₁) : IsPure q n F₁ :=
   h.of_charpoly_dvd (LinearMap.charpoly_dvd_of_injective_of_comp_eq_comp F₁ F i hi hF.symm)
 
-/-- If a surjective linear map `π` carries a pure endomorphism `F` onto `F₂`, then `F₂` is pure of
-the same weight. -/
+/-- If a surjective linear map {lean}`π` carries a pure endomorphism {lean}`F` onto {lean}`F₂`, then
+{lean}`F₂` is pure of the same weight. -/
 theorem IsPure.of_surjective (h : IsPure q n F) {π : V →ₗ[K] V₂} (hπ : Function.Surjective π)
     (hF : π ∘ₗ F = F₂ ∘ₗ π) : IsPure q n F₂ :=
   h.of_charpoly_dvd (LinearMap.charpoly_dvd_of_surjective_of_comp_eq_comp F₂ F π hπ hF)
 
-/-- If the characteristic polynomial of `F` is the product of those of `F₁` and `F₂`, then `F` is
-pure of weight `n` exactly when `F₁` and `F₂` both are: the characteristic roots of `F` are those
-of `F₁` together with those of `F₂`. -/
+/-- If the characteristic polynomial of {lean}`F` is the product of those of {lean}`F₁` and
+{lean}`F₂`, then {lean}`F` is pure of weight {lean}`n` exactly when {lean}`F₁` and {lean}`F₂` both
+are: the characteristic roots of {lean}`F` are those of {lean}`F₁` together with those of
+{lean}`F₂`. -/
 theorem isPure_iff_of_charpoly_eq_mul (h : F.charpoly = F₁.charpoly * F₂.charpoly) :
     IsPure q n F ↔ IsPure q n F₁ ∧ IsPure q n F₂ := by
   simp only [IsPure, h, aroots_mul (F₁.charpoly_monic.mul F₂.charpoly_monic).ne_zero,
     Multiset.mem_add, or_imp, forall_and]
 
-/-- **Purity along a short exact sequence.** Let `0 → V₁ --i--> V --π--> V₂ → 0` be exact, and
-let `F₁`, `F`, `F₂` be endomorphisms commuting with `i` and `π`. Then `F` is pure of weight `n`
-exactly when `F₁` and `F₂` both are. The sequence need not split. -/
+/-- *Purity along a short exact sequence.* Let $`0 \to V_1 --i-\to V --\pi-\to V_2 \to 0` be exact,
+and let {lean}`F₁`, {lean}`F`, {lean}`F₂` be endomorphisms commuting with {lean}`i` and {lean}`π`.
+Then {lean}`F` is pure of weight {lean}`n` exactly when {lean}`F₁` and {lean}`F₂` both are. The
+sequence need not split. -/
 theorem isPure_iff_of_exact {i : V₁ →ₗ[K] V} {π : V →ₗ[K] V₂} (hi : Function.Injective i)
     (hπ : Function.Surjective π) (hex : Function.Exact i π) (h₁ : F ∘ₗ i = i ∘ₗ F₁)
     (h₂ : π ∘ₗ F = F₂ ∘ₗ π) : IsPure q n F ↔ IsPure q n F₁ ∧ IsPure q n F₂ :=
   isPure_iff_of_charpoly_eq_mul (LinearMap.charpoly_eq_mul_of_exact hi hπ hex h₁ h₂)
 
-/-- An endomorphism is pure of weight `n` exactly when its restriction to an invariant subspace
-and the endomorphism it induces on the quotient both are. -/
+/-- An endomorphism is pure of weight {lean}`n` exactly when its restriction to an invariant
+subspace and the endomorphism it induces on the quotient both are. -/
 theorem isPure_iff_restrict_and_mapQ (W : Submodule K V) (hW : W ≤ W.comap F) :
     IsPure q n F ↔ IsPure q n (F.restrict hW) ∧ IsPure q n (W.mapQ W F hW) :=
   isPure_iff_of_charpoly_eq_mul (LinearMap.charpoly_eq_charpoly_restrict_mul_charpoly_mapQ W F hW)
 
-/-- A direct sum of endomorphisms is pure of weight `n` exactly when both summands are. -/
+/-- A direct sum of endomorphisms is pure of weight {lean}`n` exactly when both summands are. -/
 @[simp]
 theorem isPure_prodMap_iff : IsPure q n (F₁.prodMap F₂) ↔ IsPure q n F₁ ∧ IsPure q n F₂ :=
   isPure_iff_of_charpoly_eq_mul (LinearMap.charpoly_prodMap F₁ F₂)
@@ -222,8 +231,9 @@ end Extension
 
 /-! ### Tensor products -/
 
-/-- If `F` is pure of weight `n` and `G` of weight `m`, relative to the same `q`, then `F ⊗ G` is
-pure of weight `n + m`: its characteristic roots are the products of those of `F` and `G`. -/
+/-- If {lean}`F` is pure of weight {lean}`n` and {lean}`G` of weight {lean}`m`, relative to the same
+{lean}`q`, then $`F \otimes G` is pure of weight $`n + m`: its characteristic roots are the products
+of those of {lean}`F` and {lean}`G`. -/
 theorem IsPure.tensorProduct {W : Type*} [AddCommGroup W] [Module K W] [FiniteDimensional K W]
     {G : End K W} (hF : IsPure q n F) (hG : IsPure q m G) :
     IsPure q (n + m) (TensorProduct.map F G) := by
@@ -236,9 +246,10 @@ theorem IsPure.tensorProduct {W : Type*} [AddCommGroup W] [Module K W] [FiniteDi
 
 /-! ### Exterior powers -/
 
-/-- If `F` is pure of weight `n` relative to `q > 1`, then `⋀ʳ F` is pure of weight `r * n`: its
-characteristic roots are the products of the `r`-element sub-multisets of those of `F`. The
-hypothesis `1 < q` is only needed for `r = 0`, where the sole characteristic root is `1`. -/
+/-- If {lean}`F` is pure of weight {lean}`n` relative to $`q > 1`, then $`\bigwedge^r F` is pure of
+weight $`r \cdot n`: its characteristic roots are the products of the {lean}`r`-element
+sub-multisets of those of {lean}`F`. The hypothesis $`1 < q` is only needed for $`r = 0`, where the
+sole characteristic root is $`1`. -/
 theorem IsPure.exteriorPower (hF : IsPure q n F) (hq : 1 < q) (r : ℕ) :
     IsPure q (r * n) (exteriorPower.map r F) := by
   intro γ hγ
@@ -250,9 +261,10 @@ theorem IsPure.exteriorPower (hF : IsPure q n F) (hq : 1 < q) (r : ℕ) :
 
 /-! ### Determinants -/
 
-/-- If `F` is pure of weight `n` relative to `q > 1`, then its determinant is a Weil `q`-number of
-weight `dim V * n`, being the product of the `dim V` characteristic roots of `F`. The hypothesis
-`1 < q` is only needed for the zero space, where the determinant is `1`. -/
+/-- If {lean}`F` is pure of weight {lean}`n` relative to $`q > 1`, then its determinant is a Weil
+{lean}`q`-number of weight $`\dim V \cdot n`, being the product of the $`\dim V` characteristic
+roots of {lean}`F`. The hypothesis $`1 < q` is only needed for the zero space, where the determinant
+is $`1`. -/
 theorem IsPure.isWeilNumber_det (hF : IsPure q n F) (hq : 1 < q) :
     IsWeilNumber q (finrank K V * n) (LinearMap.det F) := by
   rw [← isWeilNumber_map_iff (algebraMap K (AlgebraicClosure K)),

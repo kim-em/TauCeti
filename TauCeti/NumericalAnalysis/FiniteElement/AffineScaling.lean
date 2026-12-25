@@ -16,41 +16,47 @@ import TauCeti.Analysis.Normed.Operator.BallBound
 import TauCeti.MeasureTheory.Function.Lp.Dilation
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine scaling between the reference simplex and a cell
 
-A cell of a simplicial mesh of `ℝⁿ` is an `n`-simplex `K` of `EuclideanSpace ℝ (Fin n)`. Its cell
-map `F_K x = J_K x + v₀` carries the reference simplex `K̂ = TauCeti.fullSimplex n` onto the closed
-cell. This file collects the facts with which estimates are transferred between `K̂` and `K`:
+A cell of a simplicial mesh of $`\mathbb{R}^n` is an $`n`-simplex $`K` of
+{forward_lean}`EuclideanSpace ℝ (Fin n)`. Its cell map $`F_K x = J_K x + v_0` carries the reference
+simplex $`\hat{K}` = {forward_lean}`TauCeti.fullSimplex n` onto the closed cell. This file collects
+the facts with which estimates are transferred between $`\hat{K}` and $`K`:
 
-* `Affine.Simplex.cellJacobian K`, the Jacobian `J_K`, the linear part of the cell map, as a
-  continuous linear equivalence of `ℝⁿ`, so that the cell map is `‖J_K‖`-Lipschitz
-  (`Affine.Simplex.lipschitzWith_cellMap`) and `‖J_K⁻¹‖`-antilipschitz
-  (`Affine.Simplex.antilipschitzWith_cellMap`);
-* the bounds `‖J_K‖ ≤ n h_K` (`Affine.Simplex.norm_cellJacobian_le`) and
-  `‖J_K⁻¹‖ ≤ 4 diam K̂ / ρ_K` (`Affine.Simplex.norm_cellJacobian_symm_le`), where `h_K` is the
-  diameter of the cell and `ρ_K` that of its inscribed ball, and the resulting two-sided bounds
-  `(ρ_K / (4 diam K̂))ⁿ ≤ |det J_K| ≤ (n h_K)ⁿ` on its determinant, and the growth bound
-  `μH[s](F_K t) ≤ (n h_K)ˢ μH[s](t)` for Hausdorff measures
-  (`Affine.Simplex.hausdorffMeasure_cellMap_image_le`);
-* the change of variables `‖g ∘ F_K‖_{Lᵖ(K̂)} = |det J_K|^(-1/p) ‖g‖_{Lᵖ(K)}` for every function
-  `g` (`Affine.Simplex.eLpNorm_comp_cellMap`), and its inverse form;
-* the comparison of iterated derivatives, `‖Dⁱ(v ∘ F_K)(x)‖ ≤ ‖J_K‖ⁱ ‖Dⁱ v (F_K x)‖` and
-  `‖Dⁱ v (F_K x)‖ ≤ ‖J_K⁻¹‖ⁱ ‖Dⁱ(v ∘ F_K)(x)‖`, for every function `v`.
+* {forward_lean}`Affine.Simplex.cellJacobian K`, the Jacobian $`J_K`, the linear part of the cell
+  map, as a continuous linear equivalence of $`\mathbb{R}^n`, so that the cell map is
+  $`\|J_K\|`-Lipschitz ({forward}`Affine.Simplex.lipschitzWith_cellMap`) and
+  $`\|J_K^{-1}\|`-antilipschitz ({forward}`Affine.Simplex.antilipschitzWith_cellMap`);
+* the bounds $`\|J_K\| \le n h_K` ({forward}`Affine.Simplex.norm_cellJacobian_le`) and
+  $`\|J_K^{-1}\| \le 4 \operatorname{diam} \hat{K} / \rho_K`
+  ({forward}`Affine.Simplex.norm_cellJacobian_symm_le`), where $`h_K` is the diameter of the cell
+  and $`\rho_K` that of its inscribed ball, and the resulting two-sided bounds
+  $`(\rho_K / (4 \operatorname{diam} \hat{K}))^n \le |\det J_K| \le (n h_K)^n` on its determinant,
+  and the growth bound $`\mu_H^{s}(F_K(t)) \le (n h_K)^s \, \mu_H^{s}(t)` for Hausdorff measures
+  ({forward}`Affine.Simplex.hausdorffMeasure_cellMap_image_le`);
+* the change of variables $`\|g \circ F_K\|_{L^p(\hat{K})} = |\det J_K|^{-1/p} \|g\|_{L^p(K)}` for
+  every function $`g` ({forward}`Affine.Simplex.eLpNorm_comp_cellMap`), and its inverse form;
+* the comparison of iterated derivatives,
+  $`\|D^i(v \circ F_K)(x)\| \le \|J_K\|^i \, \|D^i v(F_K(x))\|` and
+  $`\|D^i v(F_K(x))\| \le \|J_K^{-1}\|^i \, \|D^i(v \circ F_K)(x)\|`, for every function $`v`.
 
-Under shape regularity `h_K ≤ σ ρ_K` the Jacobian bounds give `‖J_K‖ ≲ h_K`, `‖J_K⁻¹‖ ≲ h_K⁻¹`
-and `|det J_K| ≈ h_Kⁿ`, with constants depending only on `n` and `σ`
-(`Affine.Simplex.norm_cellJacobian_symm_le_of_cellDiam_le`,
-`Affine.Simplex.cellDiam_pow_le_mul_abs_det_cellJacobian`,
-`Affine.Simplex.inv_abs_det_cellJacobian_le`). This is how local estimates
-on the reference simplex become estimates on a cell with explicit powers of `h_K`.
+Under shape regularity $`h_K \le \sigma \rho_K` the Jacobian bounds give $`\|J_K\| \lesssim h_K`,
+$`\|J_K^{-1}\| \lesssim h_K^{-1}` and $`|\det J_K| \approx h_K^n`, with constants depending only on
+$`n` and $`\sigma` ({forward}`Affine.Simplex.norm_cellJacobian_symm_le_of_cellDiam_le`,
+{forward}`Affine.Simplex.cellDiam_pow_le_mul_abs_det_cellJacobian`,
+{forward}`Affine.Simplex.inv_abs_det_cellJacobian_le`). This is how local estimates on the reference
+simplex become estimates on a cell with explicit powers of $`h_K`.
 
 ## References
 
-* A. Ern and J.-L. Guermond, *Finite Elements I: Approximation and Interpolation*, Springer,
+* A. Ern and J.-L. Guermond, _Finite Elements I: Approximation and Interpolation_, Springer,
   2021, Lemma 11.1 and Lemma 11.7.
-* P. G. Ciarlet, *The Finite Element Method for Elliptic Problems*, North-Holland, 1978,
+* P. G. Ciarlet, _The Finite Element Method for Elliptic Problems_, North-Holland, 1978,
   Theorem 3.1.2 and Theorem 3.1.3.
 -/
 
@@ -63,8 +69,9 @@ namespace Affine.Simplex
 
 variable {n : ℕ} (K : Simplex ℝ (EuclideanSpace ℝ (Fin n)) n)
 
-/-- The Jacobian `J_K` of an `n`-simplex `K` of `ℝⁿ`: the linear part of its cell map, which is
-bijective because the simplex spans the space, as a continuous linear equivalence. -/
+/-- The Jacobian $`J_K` of an {lean}`n`-simplex {lean}`K` of $`\mathbb{R}^n`: the linear part of its
+cell map, which is bijective because the simplex spans the space, as a continuous linear
+equivalence. -/
 noncomputable def cellJacobian : EuclideanSpace ℝ (Fin n) ≃L[ℝ] EuclideanSpace ℝ (Fin n) :=
   (LinearEquiv.ofBijective K.cellMap.linear <| K.cellMap.linear_bijective_iff.2 <|
     K.cellMap_bijective <| K.affineSpan_eq_top (finrank_euclideanSpace_fin)).toContinuousLinearEquiv
@@ -74,17 +81,17 @@ theorem cellJacobian_apply (x : EuclideanSpace ℝ (Fin n)) :
     K.cellJacobian x = K.cellMap.linear x := by
   simp [cellJacobian]
 
-/-- The cell map is the Jacobian followed by the translation by the vertex `v₀`. -/
+/-- The cell map is the Jacobian followed by the translation by the vertex $`v_0`. -/
 theorem cellMap_eq_cellJacobian_add (x : EuclideanSpace ℝ (Fin n)) :
     K.cellMap x = K.cellJacobian x + K.points 0 := by
   rw [cellJacobian_apply, cellMap_linear_apply, cellMap_apply, vadd_eq_add]
 
-/-- The inverse of the cell map is `y ↦ J_K⁻¹ (y - v₀)`. -/
+/-- The inverse of the cell map is $`y \mapsto J_K^{-1} (y - v_0)`. -/
 theorem cellMap_cellJacobian_symm_sub (y : EuclideanSpace ℝ (Fin n)) :
     K.cellMap (K.cellJacobian.symm (y - K.points 0)) = y := by
   rw [cellMap_eq_cellJacobian_add, ContinuousLinearEquiv.apply_symm_apply, sub_add_cancel]
 
-/-- The cell map is the Jacobian followed by the translation by the vertex `v₀`. -/
+/-- The cell map is the Jacobian followed by the translation by the vertex $`v_0`. -/
 theorem coe_cellMap_eq_comp :
     ⇑K.cellMap = (· + K.points 0) ∘ K.cellJacobian :=
   funext K.cellMap_eq_cellJacobian_add
@@ -97,14 +104,14 @@ theorem mapsTo_cellMap_cellOpen :
     (K.cellMap_bijective (K.affineSpan_eq_top finrank_euclideanSpace_fin)).surjective)
     |>.mapsTo_interior (K.cellMap_image_fullSimplex ▸ mapsTo_image _ _)
 
-/-- The cell map is `‖J_K‖`-Lipschitz. -/
+/-- The cell map is $`\|J_K\|`-Lipschitz. -/
 theorem lipschitzWith_cellMap :
     LipschitzWith ‖(K.cellJacobian : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n))‖₊
       K.cellMap :=
   LipschitzWith.of_dist_le_mul fun x y ↦ by
     simpa [cellMap_eq_cellJacobian_add] using K.cellJacobian.lipschitzWith.dist_le_mul x y
 
-/-- The cell map is `‖J_K⁻¹‖`-antilipschitz. -/
+/-- The cell map is $`\|J_K^{-1}\|`-antilipschitz. -/
 theorem antilipschitzWith_cellMap :
     AntilipschitzWith
       ‖(K.cellJacobian.symm : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n))‖₊
@@ -112,7 +119,7 @@ theorem antilipschitzWith_cellMap :
   AntilipschitzWith.of_le_mul_dist fun x y ↦ by
     simpa [cellMap_eq_cellJacobian_add] using K.cellJacobian.antilipschitzWith.le_mul_dist x y
 
-/-- A function is `Cᵏ` iff its composition with the cell map is. -/
+/-- A function is $`C^k` iff its composition with the cell map is. -/
 theorem contDiff_comp_cellMap_iff {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {v : EuclideanSpace ℝ (Fin n) → F} {k : WithTop ℕ∞} :
     ContDiff ℝ k (v ∘ K.cellMap) ↔ ContDiff ℝ k v := by
@@ -128,8 +135,8 @@ theorem contDiff_comp_cellMap_iff {F : Type*} [NormedAddCommGroup F] [NormedSpac
 theorem preimage_cellMap_closedInterior : K.cellMap ⁻¹' K.closedInterior = fullSimplex n := by
   rw [← K.cellMap_image_fullSimplex, K.cellMap_injective.preimage_image]
 
-/-- **Jacobian bound.** `‖J_K‖ ≤ n h_K`: the columns `vᵢ₊₁ - v₀` of the Jacobian are edges of the
-cell, of length at most its diameter. -/
+/-- *Jacobian bound.* $`\|J_K\| \le n h_K`: the columns $`v_{i+1} - v_0` of the Jacobian are edges
+of the cell, of length at most its diameter. -/
 theorem norm_cellJacobian_le :
     ‖(K.cellJacobian : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n))‖ ≤
       n * K.cellDiam := by
@@ -144,8 +151,8 @@ theorem norm_cellJacobian_le :
           (PiLp.norm_apply_le x i) (norm_nonneg _) K.cellDiam_nonneg
     _ = n * K.cellDiam * ‖x‖ := by simp [mul_assoc]
 
-/-- The cell map enlarges `s`-dimensional Hausdorff measure by at most `(n h_K) ^ s`, since it is
-`‖J_K‖`-Lipschitz with `‖J_K‖ ≤ n h_K`. -/
+/-- The cell map enlarges {lean}`s`-dimensional Hausdorff measure by at most $`(n h_K)^s`, since it
+is $`\|J_K\|`-Lipschitz with $`\|J_K\| \le n h_K`. -/
 theorem hausdorffMeasure_cellMap_image_le {s : ℝ} (hs : 0 ≤ s)
     (t : Set (EuclideanSpace ℝ (Fin n))) :
     μH[s] (K.cellMap '' t) ≤ ENNReal.ofReal ((n * K.cellDiam) ^ s) * μH[s] t := by
@@ -155,10 +162,11 @@ theorem hausdorffMeasure_cellMap_image_le {s : ℝ} (hs : 0 ≤ s)
   exact ENNReal.ofReal_le_ofReal (Real.rpow_le_rpow (by positivity)
     (by simpa using K.norm_cellJacobian_le) hs)
 
-/-- **Bound on the inverse Jacobian.** `‖J_K⁻¹‖ ≤ 4 diam K̂ / ρ_K`: the inverse of the cell map
-carries the closed inscribed ball of the cell, of radius `ρ_K / 2`, into the reference simplex
-`K̂`, whose points have norm at most `diam K̂`. Ciarlet's Theorem 3.1.3 has the constant `1` in
-place of `4`; only the scaling in `ρ_K` matters for the estimates transferred by the cell map. -/
+/-- *Bound on the inverse Jacobian.* $`\|J_K^{-1}\| \le 4 \operatorname{diam} \hat{K} / \rho_K`: the
+inverse of the cell map carries the closed inscribed ball of the cell, of radius $`\rho_K / 2`, into
+the reference simplex $`\hat{K}`, whose points have norm at most $`\operatorname{diam} \hat{K}`.
+Ciarlet's Theorem 3.1.3 has the constant $`1` in place of $`4`; only the scaling in $`\rho_K`
+matters for the estimates transferred by the cell map. -/
 theorem norm_cellJacobian_symm_le [NeZero n] :
     ‖(K.cellJacobian.symm : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n))‖ ≤
       4 * diam (fullSimplex n) / K.cellInball := by
@@ -185,7 +193,7 @@ theorem norm_cellJacobian_symm_le [NeZero n] :
   field_simp
   ring
 
-/-- **Determinant bound.** `|det J_K| ≤ (n h_K)ⁿ`. -/
+/-- *Determinant bound.* $`|\det J_K| \le (n h_K)^n`. -/
 theorem abs_det_cellJacobian_le :
     |(K.cellJacobian : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n)).det| ≤
       (n * K.cellDiam) ^ n := by
@@ -193,7 +201,7 @@ theorem abs_det_cellJacobian_le :
   rw [finrank_euclideanSpace_fin]
   exact pow_le_pow_left₀ (norm_nonneg _) K.norm_cellJacobian_le n
 
-/-- **Lower determinant bound.** `(ρ_K / (4 diam K̂))ⁿ ≤ |det J_K|`. -/
+/-- *Lower determinant bound.* $`(\rho_K / (4 \operatorname{diam} \hat{K}))^n \le |\det J_K|`. -/
 theorem div_pow_le_abs_det_cellJacobian [NeZero n] :
     (K.cellInball / (4 * diam (fullSimplex n))) ^ n ≤
       |(K.cellJacobian : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n)).det| := by
@@ -207,8 +215,8 @@ theorem abs_det_cellJacobian_pos :
     0 < |(K.cellJacobian : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n)).det| :=
   abs_pos.2 (LinearEquiv.isUnit_det' K.cellJacobian.toLinearEquiv).ne_zero
 
-/-- **Inverse Jacobian bound under shape regularity.** If `h_K ≤ σ ρ_K`, then
-`‖J_K⁻¹‖ ≤ 4 diam K̂ σ / h_K`. -/
+/-- *Inverse Jacobian bound under shape regularity.* If $`h_K \le \sigma \rho_K`, then
+$`\|J_K^{-1}\| \le 4 \operatorname{diam} \hat{K} \sigma / h_K`. -/
 theorem norm_cellJacobian_symm_le_of_cellDiam_le [NeZero n] {σ : ℝ}
     (hK : K.cellDiam ≤ σ * K.cellInball) :
     ‖(K.cellJacobian.symm : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n))‖ ≤
@@ -221,8 +229,8 @@ theorem norm_cellJacobian_symm_le_of_cellDiam_le [NeZero n] {σ : ℝ}
         mul_le_mul_of_nonneg_left hK (by positivity [diam_nonneg (s := fullSimplex n)])
     _ = 4 * diam (fullSimplex n) * σ * K.cellInball := by ring
 
-/-- **Lower determinant bound under shape regularity.** If `h_K ≤ σ ρ_K`, then
-`h_Kⁿ ≤ (4 diam K̂ σ)ⁿ |det J_K|`. -/
+/-- *Lower determinant bound under shape regularity.* If $`h_K \le \sigma \rho_K`, then
+$`h_K^n \le (4 \operatorname{diam} \hat{K} \sigma)^n |\det J_K|`. -/
 theorem cellDiam_pow_le_mul_abs_det_cellJacobian [NeZero n] {σ : ℝ}
     (hK : K.cellDiam ≤ σ * K.cellInball) :
     K.cellDiam ^ n ≤ (4 * diam (fullSimplex n) * σ) ^ n *
@@ -236,8 +244,8 @@ theorem cellDiam_pow_le_mul_abs_det_cellJacobian [NeZero n] {σ : ℝ}
     _ ≤ _ := mul_le_mul_of_nonneg_left K.div_pow_le_abs_det_cellJacobian
         (pow_nonneg (by positivity) n)
 
-/-- **Inverse determinant bound under shape regularity.** If `h_K ≤ σ ρ_K`, then
-`|det J_K|⁻¹ ≤ (4 diam K̂ σ)ⁿ / h_Kⁿ`. -/
+/-- *Inverse determinant bound under shape regularity.* If $`h_K \le \sigma \rho_K`, then
+$`|\det J_K|^{-1} \le (4 \operatorname{diam} \hat{K} \, \sigma)^n / h_K^n`. -/
 theorem inv_abs_det_cellJacobian_le [NeZero n] {σ : ℝ} (hK : K.cellDiam ≤ σ * K.cellInball) :
     |(K.cellJacobian : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n)).det|⁻¹ ≤
       (4 * diam (fullSimplex n) * σ) ^ n / K.cellDiam ^ n := by
@@ -247,9 +255,9 @@ theorem inv_abs_det_cellJacobian_le [NeZero n] {σ : ℝ} (hK : K.cellDiam ≤ �
     inv_div, div_le_iff₀' (pow_pos hc n)]
   exact K.cellDiam_pow_le_mul_abs_det_cellJacobian hK
 
-/-- On a shape-regular cell of dimension `m + 1`, the ratio of the upper facet scaling
-factor `‖J_K‖ ^ m` to the volume scaling factor `|det J_K|` is bounded by a constant
-depending on `m` and `σ` times the inverse cell diameter. -/
+/-- On a shape-regular cell of dimension $`m + 1`, the ratio of the upper facet scaling
+factor $`\|J_K\|^m` to the volume scaling factor $`|\det J_K|` is bounded by a constant
+depending on {lean}`m` and {lean}`σ` times the inverse cell diameter. -/
 theorem pow_norm_cellJacobian_mul_inv_abs_det_le {m : ℕ}
     (K : Simplex ℝ (EuclideanSpace ℝ (Fin (m + 1))) (m + 1)) {σ : ℝ}
     (hK : K.cellDiam ≤ σ * K.cellInball) :
@@ -266,9 +274,9 @@ theorem pow_norm_cellJacobian_mul_inv_abs_det_le {m : ℕ}
       rw [mul_pow, pow_succ K.cellDiam]
       field_simp [K.cellDiam_pos.ne']
 
-/-- **Change of variables on a cell.** For every function `g` on `ℝⁿ`, the `Lᵖ` seminorm of
-`g ∘ F_K` on the reference simplex is `|det J_K|^(-1/p)` times the `Lᵖ` seminorm of `g` on the
-closed cell. -/
+/-- *Change of variables on a cell.* For every function {lean}`g` on $`\mathbb{R}^n`, the $`L^p`
+seminorm of $`g \circ F_K` on the reference simplex is $`|\det J_K|^{-1/p}` times the $`L^p`
+seminorm of {lean}`g` on the closed cell. -/
 theorem eLpNorm_comp_cellMap {G : Type*} [TopologicalSpace G] [ContinuousENorm G]
     (g : EuclideanSpace ℝ (Fin n) → G) (p : ℝ≥0∞) :
     eLpNorm (g ∘ K.cellMap) p (volume.restrict (fullSimplex n)) =
@@ -282,9 +290,9 @@ theorem eLpNorm_comp_cellMap {G : Type*} [TopologicalSpace G] [ContinuousENorm G
     preimage_comp, Measure.eLpNorm_comp_continuousLinearEquiv_restrict_preimage, htr]
   simp only [ContinuousLinearMap.det, ContinuousLinearEquiv.toLinearMap_toContinuousLinearMap]
 
-/-- **Change of variables on a cell**, inverse form: for every function `g` on `ℝⁿ`, the `Lᵖ`
-seminorm of `g` on the closed cell is `|det J_K|^(1/p)` times the `Lᵖ` seminorm of `g ∘ F_K` on the
-reference simplex. -/
+/-- *Change of variables on a cell*, inverse form: for every function {lean}`g` on $`\mathbb{R}^n`,
+the $`L^p` seminorm of {lean}`g` on the closed cell is $`|\det J_K|^{1/p}` times the $`L^p` seminorm
+of $`g \circ F_K` on the reference simplex. -/
 theorem eLpNorm_restrict_closedInterior_eq {G : Type*} [TopologicalSpace G] [ContinuousENorm G]
     (g : EuclideanSpace ℝ (Fin n) → G) (p : ℝ≥0∞) :
     eLpNorm g p (volume.restrict K.closedInterior) =
@@ -302,13 +310,13 @@ theorem eLpNorm_restrict_closedInterior_eq {G : Type*} [TopologicalSpace G] [Con
     simp
   rw [eLpNorm_comp_cellMap, ← mul_assoc, h1, one_mul]
 
-/-- Composing with the cell map is translating by `v₀`, then composing with the Jacobian. -/
+/-- Composing with the cell map is translating by $`v_0`, then composing with the Jacobian. -/
 theorem comp_cellJacobian_eq_comp_cellMap {F : Type*} (v : EuclideanSpace ℝ (Fin n) → F) :
     (fun z ↦ v (z + K.points 0)) ∘ K.cellJacobian = v ∘ K.cellMap :=
   funext fun x ↦ by simp [cellMap_eq_cellJacobian_add]
 
-/-- The `i`-th derivative of `v ∘ F_K` at `x` is bounded by `‖J_K‖ⁱ` times the `i`-th derivative of
-`v` at `F_K x`. No differentiability of `v` is needed. -/
+/-- The {lean}`i`-th derivative of $`v \circ F_K` at {lean}`x` is bounded by $`\|J_K\|^i` times the
+{lean}`i`-th derivative of {lean}`v` at $`F_K x`. No differentiability of {lean}`v` is needed. -/
 theorem norm_iteratedFDeriv_comp_cellMap_le {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (v : EuclideanSpace ℝ (Fin n) → F) (x : EuclideanSpace ℝ (Fin n)) (i : ℕ) :
     ‖iteratedFDeriv ℝ i (v ∘ K.cellMap) x‖ ≤
@@ -318,8 +326,9 @@ theorem norm_iteratedFDeriv_comp_cellMap_le {F : Type*} [NormedAddCommGroup F] [
   rwa [K.comp_cellJacobian_eq_comp_cellMap, iteratedFDeriv_comp_add_right,
     ← cellMap_eq_cellJacobian_add] at h
 
-/-- The `i`-th derivative of `v` at `F_K x` is bounded by `‖J_K⁻¹‖ⁱ` times the `i`-th derivative of
-`v ∘ F_K` at `x`. No differentiability of `v` is needed. -/
+/-- The {lean}`i`-th derivative of {lean}`v` at $`F_K x` is bounded by $`\|J_K^{-1}\|^i` times the
+{lean}`i`-th derivative of $`v \circ F_K` at {lean}`x`. No differentiability of {lean}`v` is needed.
+-/
 theorem norm_iteratedFDeriv_le_pow_mul_norm_iteratedFDeriv_comp_cellMap
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (v : EuclideanSpace ℝ (Fin n) → F) (x : EuclideanSpace ℝ (Fin n)) (i : ℕ) :

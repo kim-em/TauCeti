@@ -11,46 +11,52 @@ import TauCeti.Analysis.Normed.Module.Dual.Reflexive.Basic
 import TauCeti.Analysis.Normed.Module.Dual.Reflexive.OfCoercive
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.NumericalAnalysis.Galerkin.WellPosedness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Babuška–Brezzi theorem
 
-Let `V` and `Q` be reflexive Banach spaces, and let `a` on `V × V` and `b` on `V × Q` be bounded
-bilinear forms, bundled as `A : V →L[𝕜] V⋆` and `B : V →L[𝕜] Q⋆`. The saddle-point problem
-`TauCeti.IsMixedSolution A B f g u p` asks for `a(u, v) + b(v, p) = f(v)` for all `v` and
-`b(u, q) = g(q)` for all `q`. The **Babuška–Brezzi theorem** says that it has a unique solution
-for all data `(f, g)` exactly when
+Let $`V` and $`Q` be reflexive Banach spaces, and let $`a` on $`V \times V` and $`b` on
+$`V \times Q` be bounded bilinear forms, bundled as $`A`, a continuous $`\Bbbk`-linear map from $`V`
+to $`V^\star` and $`B`, a continuous $`\Bbbk`-linear map from $`V` to $`Q^\star`. The saddle-point
+problem {name}`TauCeti.IsMixedSolution` for $`A, B, f, g, u, p` asks for $`a(u, v) + b(v, p) = f(v)`
+for all $`v` and $`b(u, q) = g(q)` for all $`q`. The *Babuška–Brezzi theorem* says that it has a
+unique solution for all data $`(f, g)` exactly when
 
-* `a` satisfies the two conditions of the Banach–Nečas–Babuška theorem on the kernel `ker B`:
-  an inf-sup condition `α ‖v‖ ≤ ‖a(v, ·)|_{ker B}‖` with `α > 0`, and `a(v, w) = 0` for all
-  `v ∈ ker B` forces `w = 0` for `w ∈ ker B`; and
-* `b` satisfies the inf-sup condition `β ‖q‖ ≤ ‖b(·, q)‖` with `β > 0`.
+* $`a` satisfies the two conditions of the Banach–Nečas–Babuška theorem on the kernel $`\ker B`: an
+  inf-sup condition $`\alpha \|v\| \le \|a(v, \cdot)|_{\ker B}\|` with $`\alpha > 0`, and
+  $`a(v, w) = 0` for all $`v \in \ker B` forces $`w = 0` for $`w \in \ker B`; and
+* $`b` satisfies the inf-sup condition $`\beta \|q\| \le \|b(\cdot, q)\|` with $`\beta > 0`.
 
-Coercivity of a real form `a` on `ker B` gives both kernel conditions and makes `ker B`
-reflexive, hence unique solvability under the inf-sup condition on `b` for any Banach space `V`.
+Coercivity of a real form $`a` on $`\ker B` gives both kernel conditions and makes $`\ker B`
+reflexive, hence unique solvability under the inf-sup condition on $`b` for any Banach space $`V`.
 
 The forward implication uses the open mapping theorem for the operator
-`(u, p) ↦ (a(u, ·) + b(·, p), b(u, ·))` of `V × Q` onto `V⋆ × Q⋆`, Hahn–Banach on `ker B`, and
-the closed-range theorem, which identifies the functionals vanishing on `ker B` with the
-`b(·, q)` (`ContinuousLinearMap.exists_flip_eq_of_isClosed_range`). The reverse implication needs
-only `V` complete, `ker B` reflexive and `Q` reflexive: it lifts `g` through `B`, which is onto
-because its transpose restricted to the reflexive `Q` is the bounded-below `B.flip`
-(`ContinuousLinearMap.surjective_of_norm_le_norm_comp`), solves on `ker B` by the
-Banach–Nečas–Babuška theorem (`ContinuousLinearMap.bijective_iff_infSup`), and recovers `p` from
-the closed-range theorem. In the coercive case `ker B` is reflexive by
-`ContinuousLinearMap.surjective_inclusionInDoubleDual_of_coercive`. For reflexive `V` and complete
-`Q`, the equivalence itself is `TauCeti.existsUnique_isMixedSolution_iff` in
-`TauCeti.NumericalAnalysis.Galerkin.SaddlePoint`; the two implications here trade the reflexivity
-of `V` for that of `Q`.
+$`(u, p) \mapsto (a(u, \cdot) + b(\cdot, p), b(u, \cdot))` of $`V \times Q` onto
+$`V^\star \times Q^\star`, Hahn–Banach on $`\ker B`, and the closed-range theorem, which identifies
+the functionals vanishing on $`\ker B` with the $`b(\cdot, q)`
+({name}`ContinuousLinearMap.exists_flip_eq_of_isClosed_range`). The reverse implication needs only
+$`V` complete, $`\ker B` reflexive and $`Q` reflexive: it lifts $`g` through $`B`, which is onto
+because its transpose restricted to the reflexive $`Q` is the bounded-below
+{name}`ContinuousLinearMap.flip` of $`B`
+({name}`ContinuousLinearMap.surjective_of_norm_le_norm_comp`), solves on $`\ker B` by the
+Banach–Nečas–Babuška theorem ({name}`ContinuousLinearMap.bijective_iff_infSup`), and recovers $`p`
+from the closed-range theorem. In the coercive case $`\ker B` is reflexive by
+{name}`ContinuousLinearMap.surjective_inclusionInDoubleDual_of_coercive`. For reflexive $`V` and
+complete $`Q`, the equivalence itself is {name}`TauCeti.existsUnique_isMixedSolution_iff` in
+{module}`TauCeti.NumericalAnalysis.Galerkin.SaddlePoint`; the two implications here trade the
+reflexivity of $`V` for that of $`Q`.
 
 ## Main statements
 
-* `TauCeti.infSup_of_forall_existsUnique_mixedSolution`: unique solvability for all data gives
-  the kernel conditions on `a` and the inf-sup condition on `b`.
-* `TauCeti.existsUnique_mixedSolution_of_infSup_ker`: the converse, for `V` complete,
-  `ker B` reflexive and `Q` reflexive.
-* `TauCeti.existsUnique_mixedSolution_of_infSup`: coercivity on `ker B` and the inf-sup
-  condition on `b` give unique solvability.
+* {forward}`TauCeti.infSup_of_forall_existsUnique_mixedSolution`: unique solvability for all data
+  gives the kernel conditions on $`a` and the inf-sup condition on $`b`.
+* {forward}`TauCeti.existsUnique_mixedSolution_of_infSup_ker`: the converse, for $`V` complete,
+  $`\ker B` reflexive and $`Q` reflexive.
+* {forward}`TauCeti.existsUnique_mixedSolution_of_infSup`: coercivity on $`\ker B` and the inf-sup
+  condition on $`b` give unique solvability.
 
 ## References
 
@@ -58,8 +64,9 @@ of `V` for that of `Q`.
   PDEs*, Springer, 2021: Theorem 49.13, p. 358.
 
 The reverse implication and the coercive case follow
-`NASC/Galerkin/VariationalAndMixed.lean` (`existsUnique_mixedSolution_of_infSup`) of the project
-https://github.com/bjbraams/lean-NASC.
+[NASC/Galerkin/VariationalAndMixed.lean](https://github.com/bjbraams/lean-NASC/blob/HEAD/NASC/Galerkin/VariationalAndMixed.lean)
+({forward (full := TauCeti.existsUnique_mixedSolution_of_infSup)}`existsUnique_mixedSolution_of_infSup`)
+of the project https://github.com/bjbraams/lean-NASC.
 -/
 
 public section
@@ -96,10 +103,10 @@ private theorem kernelForm_conditions_iff {α : ℝ} :
   simp only [kernelForm_apply_apply]
   simp only [kernelForm_apply]
 
-/-- **Necessity in the Babuška–Brezzi theorem.** Let `V` be a Banach space and `Q` a reflexive
-space. If the saddle-point problem has a unique solution for all data, then `a` satisfies
-the inf-sup condition on `ker B` with some `α > 0`, `a(v, w) = 0` for all `v ∈ ker B` forces
-`w = 0` on `ker B`, and `b` satisfies the inf-sup condition with some `β > 0`. -/
+/-- *Necessity in the Babuška–Brezzi theorem.* Let {lean}`V` be a Banach space and {lean}`Q` a
+reflexive space. If the saddle-point problem has a unique solution for all data, then $`a` satisfies
+the inf-sup condition on $`\ker B` with some $`\alpha > 0`, $`a(v, w) = 0` for all $`v \in \ker B`
+forces $`w = 0` on $`\ker B`, and $`b` satisfies the inf-sup condition with some $`\beta > 0`. -/
 theorem infSup_of_forall_existsUnique_mixedSolution [CompleteSpace V]
     (hQ : Surjective (inclusionInDoubleDual 𝕜 Q))
     (h : ∀ f g, ∃! up : V × Q, IsMixedSolution A B f g up.1 up.2) :
@@ -158,10 +165,10 @@ theorem infSup_of_forall_existsUnique_mixedSolution [CompleteSpace V]
     rw [inv_mul_le_iff₀ hC]
     rwa [hTq, Prod.norm_def, norm_zero, max_eq_left (norm_nonneg _)] at this
 
-/-- **Sufficiency in the Babuška–Brezzi theorem.** Let `V` be a Banach space whose closed
-subspace `ker B` is reflexive, and let `Q` be reflexive. If `a` satisfies the inf-sup condition
-with constant `α > 0` on `ker B`, `a(v, w) = 0` for all `v ∈ ker B` forces
-`w = 0` on `ker B`, and `b` satisfies the inf-sup condition with constant `β > 0`, then the
+/-- *Sufficiency in the Babuška–Brezzi theorem.* Let {lean}`V` be a Banach space whose closed
+subspace $`\ker B` is reflexive, and let {lean}`Q` be reflexive. If $`a` satisfies the inf-sup
+condition with constant $`\alpha > 0` on $`\ker B`, $`a(v, w) = 0` for all $`v \in \ker B` forces
+$`w = 0` on $`\ker B`, and $`b` satisfies the inf-sup condition with constant $`\beta > 0`, then the
 saddle-point problem has a unique solution for all data. -/
 theorem existsUnique_mixedSolution_of_infSup_ker [CompleteSpace V]
     (hK : Surjective (inclusionInDoubleDual 𝕜 B.ker))
@@ -209,10 +216,10 @@ theorem existsUnique_mixedSolution_of_infSup_ker [CompleteSpace V]
 
 end RCLike
 
-/-- **Coercivity on the kernel.** For a real Banach space `V` and a reflexive real space `Q`, if
-`α ‖v‖² ≤ a(v, v)` on `ker B` and `b` satisfies the inf-sup condition with constants `α, β > 0`,
-then the saddle-point problem has a unique solution for all data. Reflexivity of `V` is not
-needed: coercivity makes `ker B` reflexive. -/
+/-- *Coercivity on the kernel.* For a real Banach space {lean}`V` and a reflexive real space
+{lean}`Q`, if $`\alpha \|v\|^2 \le a(v, v)` on $`\ker B` and $`b` satisfies the inf-sup condition
+with constants $`\alpha, \beta > 0`, then the saddle-point problem has a unique solution for all
+data. Reflexivity of {lean}`V` is not needed: coercivity makes $`\ker B` reflexive. -/
 theorem existsUnique_mixedSolution_of_infSup {V Q : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] [CompleteSpace V] [NormedAddCommGroup Q] [NormedSpace ℝ Q]
     (hQ : Surjective (inclusionInDoubleDual ℝ Q))

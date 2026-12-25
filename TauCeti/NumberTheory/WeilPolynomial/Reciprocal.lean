@@ -11,38 +11,48 @@ public import TauCeti.NumberTheory.WeilPolynomial.Symmetric
 import TauCeti.Algebra.BigOperators.Multiset.DivStable
 import TauCeti.Algebra.Polynomial.Reverse
 import TauCeti.Algebra.Polynomial.Splits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reciprocal roots of symmetric Weil polynomials
 
-The functional equation `q ^ j * a_j = q ^ g * a_{2g - j}` of a `q`-symmetric polynomial
-`P = ∑ a_j T^j` of genus `g` (`TauCeti.IsWeilSymmetric`) says that `T ^ (2 g) * P(q / T)` is
-`q ^ g * P(T)`. The operation `P ↦ T ^ (2 g) * P(q / T)` acts on roots by `α ↦ q / α`, so the
-roots of a symmetric polynomial come in pairs `α`, `q / α`, counted with multiplicity. For the Weil
-polynomial of a curve over `𝔽_q` these are the pairs `α`, `conj α` of Frobenius eigenvalues.
+The functional equation $`q^j \cdot a_j = q^g \cdot a_{2g - j}` of a $`q`-symmetric polynomial
+$`P = \sum a_j T^j` of genus $`g` ({name}`TauCeti.IsWeilSymmetric`) says that
+$`T^{2 g} \cdot P(q / T)` is $`q^g \cdot P(T)`. The operation $`P \mapsto T^{2 g} \cdot P(q / T)`
+acts on roots by $`\alpha \mapsto q / \alpha`, so the roots of a symmetric polynomial come in pairs
+$`\alpha`, $`q / \alpha`, counted with multiplicity. For the Weil polynomial of a curve over
+$`\mathbb{F}_q` these are the pairs $`\alpha`, $`\operatorname{conj}(\alpha)` of Frobenius
+eigenvalues.
 
-The polynomial `T ^ (2 g) * P(q / T)` is `P.reverse.scaleRoots q`: Mathlib's reversal followed by
-rescaling of the roots. This presentation needs `P.coeff 0 ≠ 0`, so that `P.reverse` still has
-degree `2 g`; for `0 < q` this holds for every nonzero symmetric `P`. The same identity, evaluated
-at `T = x` with `x * y = q` in any commutative ring, is
-`TauCeti.IsWeilSymmetric.pow_mul_aeval_eq`.
+The polynomial $`T^{2 g} \cdot P(q / T)` is {name}`Polynomial.scaleRoots` applied to
+{name}`Polynomial.reverse` of $`P` and to $`q`: Mathlib's reversal followed by rescaling of the
+roots. This presentation needs $`\operatorname{coeff}(P, 0) \ne 0`, so that
+{name}`Polynomial.reverse` of $`P` still has degree $`2 g`; for $`0 < q` this holds for every
+nonzero symmetric $`P`. The same identity, evaluated at $`T = x` with $`x \cdot y = q` in any
+commutative ring, is {name}`TauCeti.IsWeilSymmetric.pow_mul_aeval_eq`.
 
 ## Main statements
 
-* `TauCeti.IsWeilSymmetric.reflect_comp_C_mul_X`: for `P` symmetric of genus `g`,
-  `(P(q T)).reflect (2 g) = q ^ g * P(T)`, with no hypothesis on `P.coeff 0`.
-* `TauCeti.isWeilSymmetric_iff_scaleRoots_reverse`: if `P.coeff 0 ≠ 0`, then `P` is `q`-symmetric
-  of genus `g` exactly when it has degree `2 g` and `P.reverse.scaleRoots q = C (q ^ g) * P`.
-* `TauCeti.IsWeilSymmetric.aroots_map_div`: over a field `K` in which `q` is nonzero, the root
-  multiset `P.aroots K` of a symmetric polynomial `P` is stable under `α ↦ q / α`.
-* `TauCeti.isWeilSymmetric_iff_aroots_map_div`: over an algebraically closed field of
-  characteristic zero and for `0 < q`, a polynomial `P` of degree `2 g` is `q`-symmetric of genus
-  `g` exactly when `P.coeff 0 = q ^ g * P.leadingCoeff` and `P.aroots K` is stable under
-  `α ↦ q / α`. For monic `P` the first condition says that the constant term is `q ^ g`.
+* {forward}`TauCeti.IsWeilSymmetric.reflect_comp_C_mul_X`: for $`P` symmetric of genus $`g`,
+  {name}`Polynomial.reflect` $`(2 g)` of $`P(q T)` equals $`q^g \cdot P(T)`, with no hypothesis on
+  {name (full := AddMonoidAlgebra.coeff)}`coeff` $`0` of $`P`.
+* {forward}`TauCeti.isWeilSymmetric_iff_scaleRoots_reverse`: if $`\operatorname{coeff}(P, 0) \ne 0`,
+  then $`P` is $`q`-symmetric of genus $`g` exactly when it has degree $`2 g` and
+  $`\operatorname{scaleRoots}(\operatorname{reverse}(P), q) = C(q^g) \cdot P`.
+* {forward}`TauCeti.IsWeilSymmetric.aroots_map_div`: over a field $`K` in which $`q` is nonzero, the
+  root multiset $`\operatorname{aroots}(P, K)` of a symmetric polynomial $`P` is stable under
+  $`\alpha \mapsto q / \alpha`.
+* {forward}`TauCeti.isWeilSymmetric_iff_aroots_map_div`: over an algebraically closed field of
+  characteristic zero and for $`0 < q`, a polynomial $`P` of degree $`2 g` is $`q`-symmetric of
+  genus $`g` exactly when $`\operatorname{coeff}(P, 0) = q^g \cdot \operatorname{leadingCoeff}(P)`
+  and {name}`Polynomial.aroots` of $`P` in $`K` is stable under $`\alpha \mapsto q / \alpha`. For
+  monic $`P` the first condition says that the constant term is $`q^g`.
 
 ## References
 
-* W. C. Waterhouse, *Abelian varieties over finite fields*, Ann. Sci. ÉNS (4) 2 (1969), 521–560,
+* W. C. Waterhouse, _Abelian varieties over finite fields_, Ann. Sci. ÉNS (4) 2 (1969), 521–560,
   Chapter 2, pp. 527–528.
 -/
 
@@ -54,10 +64,11 @@ open Polynomial
 
 variable {q g : ℕ} {P : ℤ[X]}
 
-/-- **The functional equation as a reflection.** For `P` symmetric of genus `g`, the reflection
-`(P(q T)).reflect (2 g)` is `q ^ g * P(T)`, that is, `T ^ (2 g) * P(q / T) = q ^ g * P(T)`. Unlike
-`P.reverse.scaleRoots q`, this form needs no hypothesis on `P.coeff 0`, and it commutes with
-reduction to a field even when the degree drops. -/
+/-- *The functional equation as a reflection.* For {lean}`P` symmetric of genus {lean}`g`, the
+reflection {name}`Polynomial.reflect` $`(2 g)` of $`P(q T)` is $`q^g \cdot P(T)`, that is,
+$`T^{2 g} \cdot P(q / T) = q^g \cdot P(T)`. Unlike {lean}`P.reverse.scaleRoots q`, this form needs
+no hypothesis on {lean}`P.coeff 0`, and it commutes with reduction to a field even when the degree
+drops. -/
 theorem IsWeilSymmetric.reflect_comp_C_mul_X (hP : IsWeilSymmetric q g P) :
     (P.comp (C (q : ℤ) * X)).reflect (2 * g) = C ((q : ℤ) ^ g) * P := by
   ext k
@@ -67,9 +78,10 @@ theorem IsWeilSymmetric.reflect_comp_C_mul_X (hP : IsWeilSymmetric q g P) :
   · rw [revAt_eq_self_of_lt hk, coeff_eq_zero_of_natDegree_lt (hP.natDegree_eq ▸ hk), zero_mul,
       mul_zero]
 
-/-- **The functional equation as a polynomial identity.** If `P.coeff 0 ≠ 0`, then `P` is
-`q`-symmetric of genus `g` exactly when it has degree `2 g` and
-`P.reverse.scaleRoots q = C (q ^ g) * P`, that is, `T ^ (2 g) * P(q / T) = q ^ g * P(T)`. -/
+/-- *The functional equation as a polynomial identity.* If {lean}`P.coeff 0 ≠ 0`, then {lean}`P` is
+{lean}`q`-symmetric of genus {lean}`g` exactly when it has degree $`2 g` and
+{lean}`P.reverse.scaleRoots (q : ℤ) = C ((q : ℤ) ^ g) * P`, that is,
+$`T^{2 g} \cdot P(q / T) = q^g \cdot P(T)`. -/
 theorem isWeilSymmetric_iff_scaleRoots_reverse (h0 : P.coeff 0 ≠ 0) :
     IsWeilSymmetric q g P ↔
       P.natDegree = 2 * g ∧ P.reverse.scaleRoots (q : ℤ) = C ((q : ℤ) ^ g) * P := by
@@ -83,9 +95,10 @@ theorem isWeilSymmetric_iff_scaleRoots_reverse (h0 : P.coeff 0 ≠ 0) :
       Nat.sub_sub_self hj] at hj'
     rw [mul_comm, hj']
 
-/-- **The roots of a symmetric polynomial come in pairs `α`, `q / α`.** Over a field `K` in which
-`q` is nonzero, the root multiset of a `q`-symmetric polynomial `P` in `K` is stable under
-`α ↦ q / α`, counted with multiplicity. The image of `P` in `K[X]` may drop degree, or vanish. -/
+/-- *The roots of a symmetric polynomial come in pairs $`\alpha`, $`q / \alpha`.* Over a field
+{lean}`K` in which {lean}`q` is nonzero, the root multiset of a {lean}`q`-symmetric polynomial
+{lean}`P` in {lean}`K` is stable under $`\alpha \mapsto q / \alpha`, counted with multiplicity. The
+image of {lean}`P` in $`K[X]` may drop degree, or vanish. -/
 theorem IsWeilSymmetric.aroots_map_div {K : Type*} [Field K] (hq : (q : K) ≠ 0)
     (hP : IsWeilSymmetric q g P) : (P.aroots K).map ((q : K) / ·) = P.aroots K := by
   classical
@@ -108,10 +121,10 @@ theorem IsWeilSymmetric.aroots_map_div {K : Type*} [Field K] (hq : (q : K) ≠ 0
   rw [Multiset.map_div_eq_self_iff hq]
   simpa only [aroots_def, count_roots] using hmult
 
-/-- **The reciprocal-root criterion for symmetry.** Over an algebraically closed field `K` of
-characteristic zero and for `0 < q`, a polynomial `P` of degree `2 g` is `q`-symmetric of genus
-`g` exactly when its constant term is `q ^ g` times its leading coefficient and its root multiset
-in `K` is stable under `α ↦ q / α`. -/
+/-- *The reciprocal-root criterion for symmetry.* Over an algebraically closed field {lean}`K` of
+characteristic zero and for $`0 < q`, a polynomial {lean}`P` of degree $`2 g` is {lean}`q`-symmetric
+of genus {lean}`g` exactly when its constant term is $`q^g` times its leading coefficient and its
+root multiset in {lean}`K` is stable under $`\alpha \mapsto q / \alpha`. -/
 theorem isWeilSymmetric_iff_aroots_map_div {K : Type*} [Field K] [IsAlgClosed K] [CharZero K]
     (hq : 0 < q) (hd : P.natDegree = 2 * g) :
     IsWeilSymmetric q g P ↔

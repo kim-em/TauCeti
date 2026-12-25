@@ -17,55 +17,59 @@ import Mathlib.Analysis.InnerProductSpace.LinearMap
 import TauCeti.Analysis.Convex.StrictConvexSpace
 import TauCeti.Analysis.Variational.DirectMethod
 import TauCeti.Analysis.Variational.FirstVariation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear-quadratic optimal control: optimal pairs and the optimality system
 
-Let `A : Y ≃L[ℝ] Z` be a continuous linear equivalence (the state operator), `B : U →L[ℝ] Z` the
-control operator, `Q : Y →L[ℝ] H` the observation operator, `q_d ∈ H` the desired observation,
-`g ∈ Z` the data and `α` the control cost weight. The linear-quadratic optimal control problem
-minimizes the cost
+Let $`A` (from $`Y` to $`Z`) be a continuous linear equivalence (the state operator), $`B` (a
+continuous $`\mathbb{R}`-linear map from $`U` to $`Z`) the control operator, $`Q` (a continuous
+$`\mathbb{R}`-linear map from $`Y` to $`H`) the observation operator, $`q_d \in H` the desired
+observation, $`g \in Z` the data and $`\alpha` the control cost weight. The linear-quadratic optimal
+control problem minimizes the cost
 
-`J(y, u) = ½ ‖Q y - q_d‖² + (α / 2) ‖u‖²`  (`TauCeti.lqCost`)
+$`J(y, u) = \frac{1}{2} \|Q(y) - q_d\|^2 + \frac{\alpha}{2} \|u\|^2`  ({forward}`TauCeti.lqCost`)
 
-over the feasible pairs `(y, u)` with `y ∈ Y_ad`, `u ∈ U_ad` and state equation `A y + B u = g`
-(`TauCeti.lqFeasible`). The state equation has, for each control `u`, the unique solution
-`S u = A⁻¹ (g - B u)` (`TauCeti.lqState`, an affine map), so a feasible pair is optimal exactly when
-its control minimizes the reduced cost `u ↦ J(S u, u)` over the controls `u ∈ U_ad` with
-`S u ∈ Y_ad` (`TauCeti.isMinOn_lqCost_iff`).
+over the feasible pairs $`(y, u)` with $`y \in Y_{ad}`, $`u \in U_{ad}` and state equation
+$`A(y) + B(u) = g` ({forward}`TauCeti.lqFeasible`). The state equation has, for each control $`u`,
+the unique solution $`S(u) = A^{-1}(g - B(u))` ({forward}`TauCeti.lqState`, an affine map), so a
+feasible pair is optimal exactly when its control minimizes the reduced cost $`u \mapsto J(S u, u)`
+over the controls $`u \in U_{ad}` with $`S(u) \in Y_{ad}` ({forward}`TauCeti.isMinOn_lqCost_iff`).
 
 ## Main results
 
-* `TauCeti.exists_isMinOn_lqCost`: if `U` is a reflexive real normed space (for instance a Hilbert
-  space), `α ≥ 0`, `U_ad` and `Y_ad` are convex and closed, `U_ad` is bounded when `α = 0`, and
-  some pair is feasible, then an optimal pair exists.
-* `TauCeti.eq_of_isMinOn_lqCost`: if `α > 0`, `U` is strictly convex (for instance a Hilbert space)
-  and `U_ad` and `Y_ad` are convex, there is at most one optimal pair.
+* {forward}`TauCeti.exists_isMinOn_lqCost`: if $`U` is a reflexive real normed space (for instance a
+  Hilbert space), $`\alpha \ge 0`, $`U_{ad}` and $`Y_{ad}` are convex and closed, $`U_{ad}` is
+  bounded when $`\alpha = 0`, and some pair is feasible, then an optimal pair exists.
+* {forward}`TauCeti.eq_of_isMinOn_lqCost`: if $`\alpha > 0`, $`U` is strictly convex (for instance a
+  Hilbert space) and $`U_{ad}` and $`Y_{ad}` are convex, there is at most one optimal pair.
 
-Existence is the direct method in the weak topology of the reflexive space `U`
-(`QuasiconvexOn.exists_isMinOn_of_isClosed`): the reduced cost is convex and continuous, and its
-sublevels are bounded either through the term `(α / 2) ‖u‖²` or through the boundedness of `U_ad`.
-Uniqueness comes from the strict convexity of the reduced cost when `α > 0`. Neither `H`, `Y` nor
-`Z` needs to be complete.
+Existence is the direct method in the weak topology of the reflexive space $`U`
+({name}`QuasiconvexOn.exists_isMinOn_of_isClosed`): the reduced cost is convex and continuous, and
+its sublevels are bounded either through the term $`\frac{\alpha}{2} \|u\|^2` or through the
+boundedness of $`U_{ad}`. Uniqueness comes from the strict convexity of the reduced cost when
+$`\alpha > 0`. Neither $`H`, $`Y` nor $`Z` needs to be complete.
 
-When `H` and `U` are inner product spaces and there are no state constraints (`Y_ad = Y`):
+When $`H` and $`U` are inner product spaces and there are no state constraints ($`Y_{ad} = Y`):
 
-* `TauCeti.lqCost_lqState_eq_add`: around a feasible pair `(y₀, u₀)` with an adjoint state `p`,
-  `p (A v) = -⟪Q y₀ - q_d, Q v⟫`, the cost is
-  `J(y₀, u₀) + (α ⟪u₀, u - u₀⟫ + p (B (u - u₀))) + ½ ‖Q (y - y₀)‖² + (α / 2) ‖u - u₀‖²`.
-* `TauCeti.exists_adjointState_of_isMinOn`: for convex `U_ad`, an optimal pair has the adjoint
-  state `p = -⟪Q y₀ - q_d, Q A⁻¹ ·⟫`, and the variational inequality
-  `0 ≤ α ⟪u₀, u - u₀⟫ + p (B (u - u₀))` holds on `U_ad`.
-* `TauCeti.isMinOn_of_adjointState`: for `α ≥ 0`, a feasible pair with an adjoint state satisfying
-  the variational inequality is optimal.
+* {forward}`TauCeti.lqCost_lqState_eq_add`: around a feasible pair $`(y_0, u_0)` with an adjoint
+  state $`p`, $`p(A(v)) = -\langle Q(y_0) - q_d, Q(v) \rangle`, the cost is
+  $`J(y_0, u_0) + (\alpha \langle u_0, u - u_0 \rangle + p(B(u - u_0))) + \frac{1}{2} \|Q(y - y_0)\|^2 + \frac{\alpha}{2} \|u - u_0\|^2`.
+* {forward}`TauCeti.exists_adjointState_of_isMinOn`: for convex $`U_{ad}`, an optimal pair has the
+  adjoint state $`p = -\langle Q(y_0) - q_d, Q(A^{-1}(\cdot)) \rangle`, and the variational
+  inequality $`0 \le \alpha \langle u_0, u - u_0 \rangle + p(B(u - u_0))` holds on $`U_{ad}`.
+* {forward}`TauCeti.isMinOn_of_adjointState`: for $`\alpha \ge 0`, a feasible pair with an adjoint
+  state satisfying the variational inequality is optimal.
 
-By the expansion, the cost along the segment from `u₀` to `u ∈ U_ad` is
-`J(y₀, u₀) + t V + t² R` with `V` the variational expression, so `V ≥ 0` at a minimum; for
-`α ≥ 0` the quadratic remainder is nonnegative, which gives sufficiency.
+By the expansion, the cost along the segment from $`u_0` to $`u \in U_{ad}` is
+$`J(y_0, u_0) + t V + t^2 R` with $`V` the variational expression, so $`V \ge 0` at a minimum; for
+$`\alpha \ge 0` the quadratic remainder is nonnegative, which gives sufficiency.
 
 ## References
 
-* M. Hinze, R. Pinnau, M. Ulbrich and S. Ulbrich, *Optimization with PDE Constraints*,
+* M. Hinze, R. Pinnau, M. Ulbrich and S. Ulbrich, _Optimization with PDE Constraints_,
   Mathematical Modelling: Theory and Applications 23, Springer, 2009: the problem (1.77), p. 52,
   and Assumption 1.42 and Theorem 1.43, p. 53; Theorem 1.46, p. 66, Theorem 1.48, p. 71, and
   Corollary 1.3, p. 73, for the optimality system.
@@ -85,9 +89,9 @@ variable {H U Y Z : Type*} [SeminormedAddCommGroup H] [NormedSpace ℝ H]
   [SeminormedAddCommGroup U] [SeminormedAddCommGroup Y] [NormedSpace ℝ Y]
   {Q : Y →L[ℝ] H} {qd : H} {α : ℝ}
 
-/-- The linear-quadratic cost `J(y, u) = ½ ‖Q y - q_d‖² + (α / 2) ‖u‖²` of a state `y` and a
-control `u`, for the observation operator `Q`, the desired observation `q_d` and the control cost
-weight `α`. -/
+/-- The linear-quadratic cost $`J(y, u) = \frac{1}{2} \|Q(y) - q_d\|^2 + \frac{\alpha}{2} \|u\|^2`
+of a state $`y` and a control $`u`, for the observation operator {lean}`Q`, the desired observation
+$`q_d` and the control cost weight {lean}`α`. -/
 def lqCost (Q : Y →L[ℝ] H) (qd : H) (α : ℝ) (x : Y × U) : ℝ :=
   ‖Q x.1 - qd‖ ^ 2 / 2 + α / 2 * ‖x.2‖ ^ 2
 
@@ -105,8 +109,9 @@ theorem continuous_lqCost : Continuous (lqCost (U := U) Q qd α) :=
 variable [NormedSpace ℝ U] [SeminormedAddCommGroup Z] [NormedSpace ℝ Z]
   {A : Y ≃L[ℝ] Z} {B : U →L[ℝ] Z} {g : Z} {Yad : Set Y} {Uad : Set U}
 
-/-- The feasible set `{(y, u) | y ∈ Y_ad, u ∈ U_ad, A y + B u = g}` of the linear-quadratic
-control problem with state operator `A`, control operator `B` and data `g`. -/
+/-- The feasible set $`\{(y, u) \mid y \in Y_{ad}, u \in U_{ad}, A(y) + B(u) = g\}` of the
+linear-quadratic control problem with state operator {lean}`A`, control operator {lean}`B` and data
+{lean}`g`. -/
 def lqFeasible (A : Y ≃L[ℝ] Z) (B : U →L[ℝ] Z) (g : Z) (Yad : Set Y) (Uad : Set U) :
     Set (Y × U) :=
   {x | x.1 ∈ Yad ∧ x.2 ∈ Uad ∧ A x.1 + B x.2 = g}
@@ -117,9 +122,9 @@ theorem mem_lqFeasible_iff {x : Y × U} :
     x ∈ lqFeasible A B g Yad Uad ↔ x.1 ∈ Yad ∧ x.2 ∈ Uad ∧ A x.1 + B x.2 = g :=
   Iff.rfl
 
-/-- The control-to-state map `u ↦ A⁻¹ (g - B u)` of the linear-quadratic control problem, a
-continuous affine map: `TauCeti.lqState_eq_iff` characterizes its value at `u` as the unique state
-`y` with `A y + B u = g`. -/
+/-- The control-to-state map $`u \mapsto A^{-1}(g - B(u))` of the linear-quadratic control problem,
+a continuous affine map: {forward}`TauCeti.lqState_eq_iff` characterizes its value at $`u` as the
+unique state $`y` with $`A(y) + B(u) = g`. -/
 def lqState (A : Y ≃L[ℝ] Z) (B : U →L[ℝ] Z) (g : Z) : U →ᴬ[ℝ] Y :=
   ContinuousAffineMap.const ℝ U (A.symm g) -
     (A.symm.toContinuousLinearMap.comp B).toContinuousAffineMap
@@ -130,13 +135,14 @@ theorem lqState_apply (u : U) : lqState A B g u = A.symm (g - B u) := by
   simp [lqState, ContinuousAffineMap.sub_apply, ContinuousAffineMap.coe_const,
     ContinuousLinearMap.coe_toContinuousAffineMap]
 
-/-- The state `lqState A B g u` is the unique solution `y` of the state equation `A y + B u = g`. -/
+/-- The state {lean}`lqState A B g u` is the unique solution {lean}`y` of the state equation
+{lean}`A y + B u = g`. -/
 theorem lqState_eq_iff {u : U} {y : Y} : lqState A B g u = y ↔ A y + B u = g := by
   rw [lqState_apply, ContinuousLinearEquiv.symm_apply_eq, sub_eq_iff_eq_add]
   exact eq_comm
 
-/-- A pair is feasible iff its control `u` is admissible, its state is `lqState A B g u`, and this
-state is admissible. -/
+/-- A pair is feasible iff its control $`u` is admissible, its state is {lean}`lqState A B g`
+applied to $`u`, and this state is admissible. -/
 theorem mem_lqFeasible_iff_lqState {x : Y × U} :
     x ∈ lqFeasible A B g Yad Uad ↔
       x.2 ∈ Uad ∧ lqState A B g x.2 ∈ Yad ∧ lqState A B g x.2 = x.1 := by
@@ -147,8 +153,9 @@ theorem mem_lqFeasible_iff_lqState {x : Y × U} :
   · rintro ⟨hu, hy, hA⟩
     exact ⟨(lqState_eq_iff.2 hA) ▸ hy, hu, hA⟩
 
-/-- **Reduction to the control.** A feasible pair `x` is optimal iff its control minimizes the
-reduced cost `u ↦ J(lqState A B g u, u)` over the admissible controls with admissible state. -/
+/-- *Reduction to the control.* A feasible pair {lean}`x` is optimal iff its control minimizes the
+reduced cost $`u \mapsto J(\operatorname{lqState}(A, B, g, u), u)` over the admissible controls with
+admissible state. -/
 theorem isMinOn_lqCost_iff {x : Y × U} (hx : x ∈ lqFeasible A B g Yad Uad) :
     IsMinOn (lqCost Q qd α) (lqFeasible A B g Yad Uad) x ↔
       IsMinOn (fun u ↦ lqCost Q qd α (lqState A B g u, u)) (Uad ∩ lqState A B g ⁻¹' Yad) x.2 := by
@@ -160,7 +167,8 @@ theorem isMinOn_lqCost_iff {x : Y × U} (hx : x ∈ lqFeasible A B g Yad Uad) :
   exact ⟨fun h v hv hyv ↦ h _ v hv hyv rfl, fun h y' v hv hyv hy' ↦ hy' ▸ h v hv hyv⟩
 
 variable (Q qd A B g) in
-/-- The tracking term `u ↦ ½ ‖Q (A⁻¹ (g - B u)) - q_d‖²` of the reduced cost is convex. -/
+/-- The tracking term $`u \mapsto \frac{1}{2} \|Q(A^{-1}(g - B(u))) - q_d\|^2` of the reduced cost
+is convex. -/
 private theorem convexOn_trackingTerm :
     ConvexOn ℝ univ fun u ↦ ‖Q (lqState A B g u) - qd‖ ^ 2 / 2 := by
   have h := (convexOn_mul_norm_sq_add (E := H) convex_univ zero_le_one 0).comp_affineMap
@@ -174,19 +182,20 @@ private theorem convexOn_trackingTerm :
   ring
 
 variable (Q qd A B g) in
-/-- For `α ≥ 0`, the reduced cost `u ↦ J(lqState A B g u, u)` is convex. -/
+/-- For $`\alpha \ge 0`, the reduced cost $`u \mapsto J(\operatorname{lqState}(A, B, g, u), u)` is
+convex. -/
 theorem convexOn_lqCost_lqState (hα : 0 ≤ α) :
     ConvexOn ℝ univ fun u ↦ lqCost Q qd α (lqState A B g u, u) :=
   ((convexOn_trackingTerm Q qd A B g).add (convexOn_mul_norm_sq_add convex_univ hα 0)).congr
     fun u _ ↦ by simp only [Pi.add_apply, add_zero, lqCost_def]
 
-/-- For convex `Y_ad` and `U_ad`, the admissible controls with admissible state form a convex
+/-- For convex $`Y_{ad}` and $`U_{ad}`, the admissible controls with admissible state form a convex
 set. -/
 theorem convex_inter_preimage_lqState (hYc : Convex ℝ Yad) (hUc : Convex ℝ Uad) :
     Convex ℝ (Uad ∩ lqState A B g ⁻¹' Yad) :=
   hUc.inter (hYc.affine_preimage (lqState A B g : U →ᵃ[ℝ] Y))
 
-/-- For closed `Y_ad` and `U_ad`, the admissible controls with admissible state form a closed
+/-- For closed $`Y_{ad}` and $`U_{ad}`, the admissible controls with admissible state form a closed
 set. -/
 theorem isClosed_inter_preimage_lqState (hYcl : IsClosed Yad) (hUcl : IsClosed Uad) :
     IsClosed (Uad ∩ lqState A B g ⁻¹' Yad) :=
@@ -203,17 +212,17 @@ variable {H U Y Z : Type*} [SeminormedAddCommGroup H] [NormedSpace ℝ H]
   {Yad : Set Y} {Uad : Set U}
 
 variable (Q qd A B g) in
-/-- For `α > 0` and a strictly convex control space `U`, the reduced cost
-`u ↦ J(lqState A B g u, u)` is strictly convex. -/
+/-- For $`\alpha > 0` and a strictly convex control space {lean}`U`, the reduced cost
+$`u \mapsto J(\operatorname{lqState}(A, B, g, u), u)` is strictly convex. -/
 theorem strictConvexOn_lqCost_lqState (hα : 0 < α) :
     StrictConvexOn ℝ univ fun u ↦ lqCost Q qd α (lqState A B g u, u) :=
   ((convexOn_trackingTerm Q qd A B g).add_strictConvexOn
     (strictConvexOn_mul_norm_sq_add convex_univ hα 0)).congr fun u _ ↦ by
       simp only [Pi.add_apply, add_zero, lqCost_def]
 
-/-- **Uniqueness of the optimal pair.** For `α > 0`, a strictly convex control space `U` and
-convex admissible sets `Y_ad` and `U_ad`, two optimal pairs of the linear-quadratic control problem
-coincide. -/
+/-- *Uniqueness of the optimal pair.* For $`\alpha > 0`, a strictly convex control space {lean}`U`
+and convex admissible sets $`Y_{ad}` and $`U_{ad}`, two optimal pairs of the linear-quadratic
+control problem coincide. -/
 theorem eq_of_isMinOn_lqCost (hα : 0 < α) (hYc : Convex ℝ Yad) (hUc : Convex ℝ Uad)
     {x x' : Y × U} (hx : x ∈ lqFeasible A B g Yad Uad) (hx' : x' ∈ lqFeasible A B g Yad Uad)
     (hmin : IsMinOn (lqCost Q qd α) (lqFeasible A B g Yad Uad) x)
@@ -236,10 +245,12 @@ variable {H U Y Z : Type*} [SeminormedAddCommGroup H] [NormedSpace ℝ H]
   {Q : Y →L[ℝ] H} {qd : H} {α : ℝ} {A : Y ≃L[ℝ] Z} {B : U →L[ℝ] Z} {g : Z}
   {Yad : Set Y} {Uad : Set U}
 
-/-- **Existence of an optimal pair.** For a reflexive real normed space `U` of controls (for
-instance a real Hilbert space, by `TauCeti.surjective_inclusionInDoubleDual_of_innerProductSpace`),
-`α ≥ 0`, convex closed admissible sets `Y_ad` and `U_ad` with `U_ad` bounded when `α = 0`, and a
-nonempty feasible set, the linear-quadratic control problem has an optimal pair. -/
+/-- *Existence of an optimal pair.* For a reflexive real normed space {lean}`U` of controls (for
+instance a real Hilbert space, by
+{name (scope := "TauCeti.Analysis.Convex.Uniform.Basic")}`TauCeti.surjective_inclusionInDoubleDual_of_innerProductSpace`),
+$`\alpha \ge 0`, convex closed admissible sets $`Y_{ad}` and $`U_{ad}` with $`U_{ad}` bounded when
+$`\alpha = 0`, and a nonempty feasible set, the linear-quadratic control problem has an optimal
+pair. -/
 theorem exists_isMinOn_lqCost (hU : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ U))
     (hα : 0 ≤ α) (hYc : Convex ℝ Yad) (hYcl : IsClosed Yad)
     (hUc : Convex ℝ Uad) (hUcl : IsClosed Uad) (hUb : α = 0 → IsBounded Uad)
@@ -285,10 +296,11 @@ variable {H U Y Z : Type*} [SeminormedAddCommGroup H] [InnerProductSpace ℝ H]
   {Q : Y →L[ℝ] H} {qd : H} {α : ℝ} {A : Y ≃L[ℝ] Z} {B : U →L[ℝ] Z} {g : Z}
   {Uad : Set U}
 
-/-- **Expansion of the cost around a feasible pair.** If `x = (y₀, u₀)` solves the state equation
-and `p` solves the adjoint equation `p (A v) = -⟪Q y₀ - q_d, Q v⟫`, then for every control `u`
-with state `y = lqState A B g u`,
-`J(y, u) = J(y₀, u₀) + (α ⟪u₀, u - u₀⟫ + p (B (u - u₀))) + ½ ‖Q (y - y₀)‖² + (α / 2) ‖u - u₀‖²`. -/
+/-- *Expansion of the cost around a feasible pair.* If $`x = (y_0, u_0)` solves the state equation
+and {lean}`p` solves the adjoint equation $`p(A(v)) = -\langle Q(y_0) - q_d, Q(v) \rangle`, then for
+every control {lean}`u` with state $`y = \operatorname{lqState}(A, B, g, u)`,
+$`J(y, u) = J(y_0, u_0) + (\alpha \langle u_0, u - u_0 \rangle + p(B(u - u_0))) + \frac{1}{2} \|Q(y - y_0)\|^2 + \frac{\alpha}{2} \|u - u_0\|^2`.
+-/
 theorem lqCost_lqState_eq_add {x : Y × U} (hx : A x.1 + B x.2 = g) {p : StrongDual ℝ Z}
     (hadj : ∀ v : Y, p (A v) = -⟪Q x.1 - qd, Q v⟫) (u : U) :
     lqCost Q qd α (lqState A B g u, u) =
@@ -310,10 +322,10 @@ theorem lqCost_lqState_eq_add {x : Y × U} (hx : A x.1 + B x.2 = g) {p : StrongD
   conv_lhs => rw [hu, norm_add_sq_real]
   ring
 
-/-- **Sufficiency of the optimality system.** For `α ≥ 0` and no state constraints, a feasible
-pair `(y₀, u₀)` with an adjoint state `p` (`p (A v) = -⟪Q y₀ - q_d, Q v⟫` for all `v`)
-satisfying the variational inequality `0 ≤ α ⟪u₀, u - u₀⟫ + p (B (u - u₀))` on `U_ad` is
-optimal. -/
+/-- *Sufficiency of the optimality system.* For $`\alpha \ge 0` and no state constraints, a feasible
+pair $`(y_0, u_0)` with an adjoint state {lean}`p` ($`p(A(v)) = -\langle Q(y_0) - q_d, Q(v) \rangle`
+for all $`v`) satisfying the variational inequality
+$`0 \le \alpha \langle u_0, u - u_0 \rangle + p(B(u - u_0))` on $`U_{ad}` is optimal. -/
 theorem isMinOn_of_adjointState (hα : 0 ≤ α) {x : Y × U}
     (hx : x ∈ lqFeasible A B g univ Uad) (p : StrongDual ℝ Z)
     (hadj : ∀ v : Y, p (A v) = -⟪Q x.1 - qd, Q v⟫)
@@ -326,10 +338,11 @@ theorem isMinOn_of_adjointState (hα : 0 ≤ α) {x : Y × U}
   have : 0 ≤ ‖Q (lqState A B g u - x.1)‖ ^ 2 / 2 + α / 2 * ‖u - x.2‖ ^ 2 := by positivity
   linarith
 
-/-- **The optimality system.** Without state constraints and with `U_ad` convex, an optimal pair
-`(y₀, u₀)` has an adjoint state `p ∈ Z'`, solving `p (A v) = -⟪Q y₀ - q_d, Q v⟫` for all `v`, that
-satisfies the variational inequality `0 ≤ α ⟪u₀, u - u₀⟫ + p (B (u - u₀))` for all `u ∈ U_ad`. The
-adjoint state is `p = -⟪Q y₀ - q_d, Q A⁻¹ ·⟫`. -/
+/-- *The optimality system.* Without state constraints and with $`U_{ad}` convex, an optimal pair
+$`(y_0, u_0)` has an adjoint state $`p \in Z'`, solving
+$`p(A(v)) = -\langle Q(y_0) - q_d, Q(v) \rangle` for all $`v`, that satisfies the variational
+inequality $`0 \le \alpha \langle u_0, u - u_0 \rangle + p(B(u - u_0))` for all $`u \in U_{ad}`. The
+adjoint state is $`p = -\langle Q(y_0) - q_d, Q(A^{-1}(\cdot)) \rangle`. -/
 theorem exists_adjointState_of_isMinOn (hUc : Convex ℝ Uad) {x : Y × U}
     (hx : x ∈ lqFeasible A B g univ Uad)
     (hmin : IsMinOn (lqCost Q qd α) (lqFeasible A B g univ Uad) x) :

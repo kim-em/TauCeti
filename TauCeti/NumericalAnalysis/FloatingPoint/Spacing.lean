@@ -6,62 +6,73 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumericalAnalysis.FloatingPoint.Format
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spacing of floating-point numbers
 
-This file computes the spacing of the numbers of a format of radix `β` and precision `p` with the
-quantum `TauCeti.FloatingPointFormat.quantum x = β ^ (exponent x - p + 1)`, the unit in the last
-place of the canonical representation. Write `α = TauCeti.FloatingPointFormat.spacing` for the
-least positive (subnormal) number and `Ω = TauCeti.FloatingPointFormat.maxFinite` for the
-largest finite number.
+This file computes the spacing of the numbers of a format of radix $`\beta` and precision $`p` with
+the quantum $`\operatorname{quantum}(x) = \beta^{\operatorname{exponent}(x) - p + 1}`, the unit in
+the last place of the canonical representation. Write
+{forward_lean}`α = TauCeti.FloatingPointFormat.spacing` for the least positive (subnormal) number
+and {forward_lean}`Ω = TauCeti.FloatingPointFormat.maxFinite` for the largest finite number.
 
-* The successor of a positive number `x < Ω` is `x + quantum x`: it is a number and no number lies
-  strictly between them. At the top of a binade, `x + quantum x` is the next radix power, which
-  is represented with the next exponent.
-* The numbers of magnitude in a binade `[β ^ e, β ^ (e + 1))` are the multiples of
-  `β ^ (e - p + 1)` there, and the numbers of magnitude below `β ^ emin` are the multiples of
-  the subnormal spacing `α`.
-* Adjacent numbers `x ≠ y` with `x` normal satisfy `β ^ (-p) |x| ≤ |y - x| ≤ β ^ (1 - p) |x|`.
+* The successor of a positive number $`x < \Omega` is $`x + \operatorname{quantum}(x)`: it is a
+  number and no number lies strictly between them. At the top of a binade,
+  $`x + \operatorname{quantum}(x)` is the next radix power, which is represented with the next
+  exponent.
+* The numbers of magnitude in a binade $`[\beta^e, \beta^{e + 1})` are the multiples of
+  $`\beta^{e - p + 1}` there, and the numbers of magnitude below $`\beta^{\mathrm{emin}}` are the
+  multiples of the subnormal spacing $`\alpha`.
+* Adjacent numbers $`x \ne y` with $`x` normal satisfy
+  $`\beta^{-p} |x| \le |y - x| \le \beta^{1 - p} |x|`.
 
 The proof of the successor uses that the canonical exponent grows with the magnitude, so that a
-number above `x` is an integral multiple of `quantum x`.
+number above $`x` is an integral multiple of
+{forward_lean (ns := TauCeti.FloatingPointFormat)}`quantum x`.
 
 ## Main results
 
-* `TauCeti.FloatingPointFormat.exists_int_mul_quantum`: a number whose exponent is at
-  least that of `x` is an integral multiple of `quantum x`.
-* `TauCeti.FloatingPointFormat.succ_eq_add_quantum`: the successor of a positive number below
-  `Ω` is `x + quantum x`; `TauCeti.FloatingPointFormat.eq_add_quantum_of_adjacent`: a positive
-  number and the next number above it differ by its quantum.
-* `TauCeti.FloatingPointFormat.mem_numbers_iff_of_abs_mem_Ico`,
-  `TauCeti.FloatingPointFormat.mem_numbers_iff_of_abs_lt_minNormal`: uniform spacing in a binade
-  and in the subnormal range.
-* `TauCeti.FloatingPointFormat.add_mem_numbers_of_abs_lt`: **Hauser's lemma**: a sum of two
+* {forward}`TauCeti.FloatingPointFormat.exists_int_mul_quantum`: a number whose exponent is at least
+  that of $`x` is an integral multiple of
+  {forward_lean (ns := TauCeti.FloatingPointFormat)}`quantum x`.
+* {forward}`TauCeti.FloatingPointFormat.succ_eq_add_quantum`: the successor of a positive number
+  below $`\Omega` is $`x + \operatorname{quantum}(x)`;
+  {forward}`TauCeti.FloatingPointFormat.eq_add_quantum_of_adjacent`: a positive number and the next
+  number above it differ by its quantum.
+* {forward}`TauCeti.FloatingPointFormat.mem_numbers_iff_of_abs_mem_Ico`,
+  {forward}`TauCeti.FloatingPointFormat.mem_numbers_iff_of_abs_lt_minNormal`: uniform spacing in a
+  binade and in the subnormal range.
+* {forward}`TauCeti.FloatingPointFormat.add_mem_numbers_of_abs_lt`: *Hauser's lemma*: a sum of two
   numbers is a number whenever its magnitude is below the least positive normal number.
-* `TauCeti.FloatingPointFormat.abs_sub_le_of_adjacent`: the relative spacing of adjacent
+* {forward}`TauCeti.FloatingPointFormat.abs_sub_le_of_adjacent`: the relative spacing of adjacent
   numbers, the first of them normal.
-* `TauCeti.FloatingPointFormat.sub_le_mul_min_abs_of_adjacent`,
-  `TauCeti.FloatingPointFormat.sub_le_spacing_of_adjacent`: the gap between the two neighbours of
-  a real `x`, at most `β ^ (1 - p)` times the smaller of their magnitudes when `|x| ≥ β ^ emin`,
-  and at most `α` when `|x| < β ^ emin`.
-* `TauCeti.FloatingPointFormat.integralSignificand_add_quantum_of_add_one_lt`,
-  `TauCeti.FloatingPointFormat.integralSignificand_add_quantum_of_add_one_eq`: the integral
-  significand of `x + quantum x` is one more than that of a positive `x` inside a binade, and
-  `β ^ (p - 1)` when `x` is at the top of a binade.
-* `TauCeti.FloatingPointFormat.even_integralSignificand_iff_of_adjacent`: adjacent numbers have
-  integral significands of opposite parity.
+* {forward}`TauCeti.FloatingPointFormat.sub_le_mul_min_abs_of_adjacent`,
+  {forward}`TauCeti.FloatingPointFormat.sub_le_spacing_of_adjacent`: the gap between the two
+  neighbours of a real $`x`, at most $`\beta^{1 - p}` times the smaller of their magnitudes when
+  $`|x| \ge \beta^{\mathrm{emin}}`, and at most $`\alpha` when $`|x| < \beta^{\mathrm{emin}}`.
+* {forward}`TauCeti.FloatingPointFormat.integralSignificand_add_quantum_of_add_one_lt`,
+  {forward}`TauCeti.FloatingPointFormat.integralSignificand_add_quantum_of_add_one_eq`: the integral
+  significand of $`x + \operatorname{quantum}(x)` is one more than that of a positive $`x` inside a
+  binade, and $`\beta^{p - 1}` when $`x` is at the top of a binade.
+* {forward}`TauCeti.FloatingPointFormat.even_integralSignificand_iff_of_adjacent`: adjacent numbers
+  have integral significands of opposite parity.
 
 ## References
 
-* J.-M. Muller et al., *Handbook of Floating-Point Arithmetic*, 2nd ed., §2.2.1, p. 23 (ties
+* J.-M. Muller et al., _Handbook of Floating-Point Arithmetic_, 2nd ed., §2.2.1, p. 23 (ties
   to even), proof of Theorem 2.2, pp. 26–27 (spacing), and Theorem 4.2, p. 102.
-* N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, 1996, Lemma 2.1, p. 41.
+* N. J. Higham, _Accuracy and Stability of Numerical Algorithms_, 1996, Lemma 2.1, p. 41.
 
-The successor follows the representation step of `value_succ_mem_numbers` in B. Braams,
-`lean-NASC`, file `NASC/FloatingPoint/Basic.lean` (<https://github.com/bjbraams/lean-NASC>).
-Hauser's lemma is adapted from `add_mem_numbers_of_abs_lt` of B. Braams, `lean-NASC`, file
-`NASC/FloatingPoint/Basic.lean` (<https://github.com/bjbraams/lean-NASC>).
+The successor follows the representation step of the source's lemma on the successor value in B.
+Braams, [bjbraams/lean-NASC](https://github.com/bjbraams/lean-NASC), file
+NASC/FloatingPoint/Basic.lean ({url}`https://github.com/bjbraams/lean-NASC`). Hauser's lemma is
+adapted from
+{forward (full := TauCeti.FloatingPointFormat.add_mem_numbers_of_abs_lt)}`add_mem_numbers_of_abs_lt`
+of B. Braams, [bjbraams/lean-NASC](https://github.com/bjbraams/lean-NASC), file
+NASC/FloatingPoint/Basic.lean ({url}`https://github.com/bjbraams/lean-NASC`).
 -/
 
 public section
@@ -72,8 +83,8 @@ namespace FloatingPointFormat
 
 variable {F : FloatingPointFormat}
 
-/-- A number whose canonical exponent is at least that of `x` is an integral multiple of
-`quantum x`. -/
+/-- A number whose canonical exponent is at least that of {lean}`x` is an integral multiple of
+{forward_lean}`quantum x`. -/
 theorem exists_int_mul_quantum {x y : ℝ} (hy : y ∈ F.numbers)
     (h : F.exponent x ≤ F.exponent y) : ∃ N : ℤ, y = N * F.quantum x := by
   obtain ⟨d, hd⟩ : ∃ d : ℕ, F.exponent y = F.exponent x + d :=
@@ -81,7 +92,7 @@ theorem exists_int_mul_quantum {x y : ℝ} (hy : y ∈ F.numbers)
   refine ⟨F.integralSignificand y * (F.radix : ℤ) ^ d, ?_⟩
   rw [← value_exponent, value_mul_radix_pow, ← hd, F.value_integralSignificand hy]
 
-/-- The quantum of a number of normal magnitude is at most `β ^ (1 - p) |x|`. -/
+/-- The quantum of a number of normal magnitude is at most $`\beta^{1 - p} |x|`. -/
 theorem quantum_le_mul_abs {x : ℝ} (hx : F.minNormal ≤ |x|) :
     F.quantum x ≤ (F.radix : ℝ) ^ (1 - (F.precision : ℤ)) * |x| := by
   have h0 : 0 < |x| := F.minNormal_pos.trans_le hx
@@ -96,8 +107,8 @@ theorem quantum_le_mul_abs {x : ℝ} (hx : F.minNormal ≤ |x|) :
   exact mul_le_mul_of_nonneg_left (Int.zpow_log_le_self F.one_lt_radix_nat h0)
     (zpow_pos F.radix_pos _).le
 
-/-- **Successor.** For a number `0 < x < maxFinite`, `x + quantum x` is a number, and it is at
-most every number above `x`. -/
+/-- *Successor.* For a number {lean}`0 < x ∧ x < F.maxFinite`, $`x + \operatorname{quantum}(x)` is a
+number, and it is at most every number above {lean}`x`. -/
 theorem succ_eq_add_quantum {x : ℝ} (hx : x ∈ F.numbers) (h₀ : 0 < x) (hΩ : x < F.maxFinite) :
     x + F.quantum x ∈ F.numbers ∧ ∀ y ∈ F.numbers, x < y → x + F.quantum x ≤ y := by
   set M := F.integralSignificand x
@@ -134,7 +145,8 @@ theorem succ_eq_add_quantum {x : ℝ} (hx : x ∈ F.numbers) (h₀ : 0 < x) (hΩ
       _ ≤ N * F.quantum x := mul_le_mul_of_nonneg_right
           (by exact_mod_cast Int.add_one_le_iff.2 hMN) (F.quantum_pos x).le
 
-/-- A positive number `x` and the next number `y` above it differ by the quantum of `x`. -/
+/-- A positive number {lean}`x` and the next number {lean}`y` above it differ by the quantum of
+{lean}`x`. -/
 theorem eq_add_quantum_of_adjacent {x y : ℝ} (hx : x ∈ F.numbers) (hy : y ∈ F.numbers)
     (hx0 : 0 < x) (hxy : x < y) (hadj : ∀ z ∈ F.numbers, ¬ (x < z ∧ z < y)) :
     y = x + F.quantum x := by
@@ -143,8 +155,8 @@ theorem eq_add_quantum_of_adjacent {x y : ℝ} (hx : x ∈ F.numbers) (hy : y �
   exact le_antisymm (not_lt.1 fun h => hadj _ hmem ⟨by linarith [F.quantum_pos x], h⟩)
     (hle y hy hxy)
 
-/-- **Uniform spacing in a binade.** For `emin ≤ e ≤ emax`, the numbers of magnitude in
-`[β ^ e, β ^ (e + 1))` are exactly the multiples of `β ^ (e - p + 1)` there. -/
+/-- *Uniform spacing in a binade.* For {lean}`F.emin ≤ e ∧ e ≤ F.emax`, the numbers of magnitude in
+$`[\beta^e, \beta^{e + 1})` are exactly the multiples of $`\beta^{e - p + 1}` there. -/
 theorem mem_numbers_iff_of_abs_mem_Ico {e : ℤ} (he : F.emin ≤ e) (he' : e ≤ F.emax) {x : ℝ}
     (hx : |x| ∈ Set.Ico ((F.radix : ℝ) ^ e) ((F.radix : ℝ) ^ (e + 1))) :
     x ∈ F.numbers ↔ ∃ M : ℤ, x = M * (F.radix : ℝ) ^ (e - (F.precision : ℤ) + 1) := by
@@ -157,8 +169,8 @@ theorem mem_numbers_iff_of_abs_mem_Ico {e : ℤ} (he : F.emin ≤ e) (he' : e �
     convert hx.2 using 2
     ring
 
-/-- **Uniform spacing of the subnormal numbers.** The numbers of magnitude below `β ^ emin` are
-exactly the multiples of `spacing` there. -/
+/-- *Uniform spacing of the subnormal numbers.* The numbers of magnitude below
+$`\beta^{\mathrm{emin}}` are exactly the multiples of {name}`spacing` there. -/
 theorem mem_numbers_iff_of_abs_lt_minNormal {x : ℝ} (hx : |x| < F.minNormal) :
     x ∈ F.numbers ↔ ∃ m : ℤ, x = m * F.spacing := by
   refine ⟨F.exists_int_mul_spacing, fun ⟨m, hm⟩ => ?_⟩
@@ -188,24 +200,24 @@ theorem mem_numbers_iff_exists_int_mul_quantum {x : ℝ} (hx : F.exponent x ≤ 
     ⟨Int.zpow_log_le_self F.one_lt_radix_nat (abs_pos.2 hx0),
       Int.lt_zpow_succ_log_self F.one_lt_radix_nat _⟩).2 ⟨m, hm⟩
 
-/-- **Hauser's lemma.** The sum of two numbers of the format is a number of the format when its
-magnitude is less than the least positive normal number `β ^ emin`. -/
+/-- *Hauser's lemma.* The sum of two numbers of the format is a number of the format when its
+magnitude is less than the least positive normal number $`\beta^{\mathrm{emin}}`. -/
 theorem add_mem_numbers_of_abs_lt {a b : ℝ} (ha : a ∈ F.numbers) (hb : b ∈ F.numbers)
     (h : |a + b| < F.minNormal) : a + b ∈ F.numbers := by
   obtain ⟨m, rfl⟩ := F.exists_int_mul_spacing ha
   obtain ⟨n, rfl⟩ := F.exists_int_mul_spacing hb
   exact (mem_numbers_iff_of_abs_lt_minNormal h).2 ⟨m + n, by push_cast; ring⟩
 
-/-- An integral multiple `m α` of the subnormal spacing with `|m| < β ^ p` is a number of the
-format. -/
+/-- An integral multiple $`m \alpha` of the subnormal spacing with $`|m| < \beta^p` is a number of
+the format. -/
 theorem intCast_mul_spacing_mem_numbers {m : ℤ} (hm : |m| < (F.radix : ℤ) ^ F.precision) :
     (m : ℝ) * F.spacing ∈ F.numbers := by
   have hv : F.value m F.emin = m * F.spacing := by rw [value_def, spacing_def]
   exact hv ▸ F.value_mem_numbers (F.valid_iff.2 ⟨hm, le_rfl, F.emin_lt_emax.le⟩)
 
-/-- **The gap below the normal range.** If no number lies strictly between `l` and `r`, and
-`l ≤ x ≤ r` for a real `x` of magnitude below `β ^ emin`, then `r - l` is at most the subnormal
-spacing. -/
+/-- *The gap below the normal range.* If no number lies strictly between {lean}`l` and {lean}`r`,
+and $`l \le x \le r` for a real {lean}`x` of magnitude below $`\beta^{\mathrm{emin}}`, then $`r - l`
+is at most the subnormal spacing. -/
 theorem sub_le_spacing_of_adjacent {l r x : ℝ} (hlx : l ≤ x) (hxr : x ≤ r)
     (hx : |x| < F.minNormal) (hadj : ∀ z ∈ F.numbers, ¬ (l < z ∧ z < r)) :
     r - l ≤ F.spacing := by
@@ -244,7 +256,7 @@ theorem sub_le_spacing_of_adjacent {l r x : ℝ} (hlx : l ≤ x) (hxr : x ≤ r)
     push_cast at h2 h3
     linarith
 
-/-- The positive case of `TauCeti.FloatingPointFormat.abs_sub_le_of_adjacent`. -/
+/-- The positive case of {forward}`TauCeti.FloatingPointFormat.abs_sub_le_of_adjacent`. -/
 private theorem abs_sub_le_of_adjacent_of_pos {x y : ℝ} (hx : x ∈ F.numbers)
     (hy : y ∈ F.numbers) (hxy : x ≠ y) (hxn : F.minNormal ≤ x)
     (hadj : ∀ z ∈ F.numbers, ¬ (min x y < z ∧ z < max x y)) :
@@ -284,9 +296,10 @@ private theorem abs_sub_le_of_adjacent_of_pos {x y : ℝ} (hx : x ∈ F.numbers)
     · rw [abs_of_pos hy0, abs_of_pos hx0]
       exact h.le
 
-/-- **Relative spacing of normal numbers.** Adjacent numbers `x ≠ y` with `x` normal satisfy
-`β ^ (-p) |x| ≤ |y - x| ≤ β ^ (1 - p) |x|`. The neighbour `y` need not be normal: a subnormal
-neighbour of a normal `x` is `x ∓ spacing` with `|x| = minNormal`. -/
+/-- *Relative spacing of normal numbers.* Adjacent numbers $`x \ne y` with {lean}`x` normal satisfy
+$`\beta^{-p} |x| \le |y - x| \le \beta^{1 - p} |x|`. The neighbour {lean}`y` need not be normal: a
+subnormal neighbour of a normal {lean}`x` is {lean}`x - F.spacing` or {lean}`x + F.spacing` with
+{forward_lean}`|x| = minNormal`. -/
 theorem abs_sub_le_of_adjacent {x y : ℝ} (hx : x ∈ F.numbers) (hy : y ∈ F.numbers) (hxy : x ≠ y)
     (hxn : F.minNormal ≤ |x|) (hadj : ∀ z ∈ F.numbers, ¬ (min x y < z ∧ z < max x y)) :
     (F.radix : ℝ) ^ (-(F.precision : ℤ)) * |x| ≤ |y - x| ∧
@@ -302,10 +315,10 @@ theorem abs_sub_le_of_adjacent {x y : ℝ} (hx : x ∈ F.numbers) (hy : y ∈ F.
           exact ⟨by linarith [hzb.2], by linarith [hzb.1]⟩)
     rwa [neg_sub_neg, abs_sub_comm] at h
 
-/-- **The gap on the normal range.** Let `l < r` be adjacent numbers and `l < x < r` for a real
-`x` of normal magnitude. Then the smaller of `|l|` and `|r|` is at least `β ^ emin`, its sum with
-the smaller of `x - l` and `r - x` is at most `|x|`, and `r - l` is at most `β ^ (1 - p)` times
-it. -/
+/-- *The gap on the normal range.* Let $`l < r` be adjacent numbers and $`l < x < r` for a real
+{lean}`x` of normal magnitude. Then the smaller of $`|l|` and $`|r|` is at least
+$`\beta^{\mathrm{emin}}`, its sum with the smaller of $`x - l` and $`r - x` is at most $`|x|`, and
+$`r - l` is at most $`\beta^{1 - p}` times it. -/
 theorem sub_le_mul_min_abs_of_adjacent {l r x : ℝ} (hl : l ∈ F.numbers) (hr : r ∈ F.numbers)
     (hlx : l < x) (hxr : x < r) (hx : F.minNormal ≤ |x|)
     (hadj : ∀ z ∈ F.numbers, ¬ (l < z ∧ z < r)) :
@@ -334,8 +347,8 @@ theorem sub_le_mul_min_abs_of_adjacent {l r x : ℝ} (hl : l ∈ F.numbers) (hr 
     rw [abs_of_neg hr0, abs_of_neg (hlr.trans hr0), min_eq_right (by linarith)]
     exact ⟨by linarith, by linarith [min_le_right (x - l) (r - x)], by linarith⟩
 
-/-- Inside a binade, the successor `l + quantum l` of a positive number `l` has integral
-significand one more than that of `l`. -/
+/-- Inside a binade, the successor $`l + \operatorname{quantum}(l)` of a positive number {lean}`l`
+has integral significand one more than that of {lean}`l`. -/
 theorem integralSignificand_add_quantum_of_add_one_lt {l : ℝ} (hl : l ∈ F.numbers)
     (hl0 : 0 < l)
     (hlt : F.integralSignificand l + 1 < (F.radix : ℤ) ^ F.precision) :
@@ -358,9 +371,9 @@ theorem integralSignificand_add_quantum_of_add_one_lt {l : ℝ} (hl : l ∈ F.nu
     (div_eq_iff hq.ne').2 (by rw [← value_exponent, hval])
   rw [integralSignificand_def, hq', hdiv, Int.floor_intCast]
 
-/-- At the top of a binade, where `l` has integral significand `β ^ p - 1`, the sum
-`l + quantum l` is `β ^ (e + 1)`, with integral significand `β ^ (p - 1)`. This sum is the
-successor of `l` in the format when `l < maxFinite`. -/
+/-- At the top of a binade, where {lean}`l` has integral significand $`\beta^p - 1`, the sum
+$`l + \operatorname{quantum}(l)` is $`\beta^{e + 1}`, with integral significand $`\beta^{p - 1}`.
+This sum is the successor of {lean}`l` in the format when {forward_lean}`l < maxFinite`. -/
 theorem integralSignificand_add_quantum_of_add_one_eq {l : ℝ} (hl : l ∈ F.numbers)
     (heq : F.integralSignificand l + 1 = (F.radix : ℤ) ^ F.precision) :
     F.integralSignificand (l + F.quantum l) = (F.radix : ℤ) ^ (F.precision - 1) := by
@@ -389,7 +402,7 @@ theorem integralSignificand_add_quantum_of_add_one_eq {l : ℝ} (hl : l ∈ F.nu
     omega
   rw [integralSignificand_def, hdiv, Int.floor_intCast]
 
-/-- Adjacent numbers `l < r` with `0 ≤ l` have integral significands of opposite parity. -/
+/-- Adjacent numbers $`l < r` with $`0 \le l` have integral significands of opposite parity. -/
 private theorem even_integralSignificand_iff_of_adjacent_of_nonneg {l r : ℝ}
     (hl : l ∈ F.numbers) (hr : r ∈ F.numbers) (hl0 : 0 ≤ l) (hlr : l < r)
     (hadj : ∀ z ∈ F.numbers, ¬ (l < z ∧ z < r)) :
@@ -409,7 +422,7 @@ private theorem even_integralSignificand_iff_of_adjacent_of_nonneg {l r : ℝ}
       Int.even_sub_one, not_iff_not, Int.even_pow, Int.even_pow]
     exact ⟨fun h ↦ ⟨h.1, by omega⟩, fun h ↦ ⟨h.1, by omega⟩⟩
 
-/-- **Parity of adjacent numbers.** Two distinct numbers of the format with no number strictly
+/-- *Parity of adjacent numbers.* Two distinct numbers of the format with no number strictly
 between them have integral significands of opposite parity. -/
 theorem even_integralSignificand_iff_of_adjacent {a b : ℝ} (ha : a ∈ F.numbers)
     (hb : b ∈ F.numbers) (hab : a ≠ b) (hadj : ∀ z ∈ F.numbers, z ∉ Set.uIoo a b) :

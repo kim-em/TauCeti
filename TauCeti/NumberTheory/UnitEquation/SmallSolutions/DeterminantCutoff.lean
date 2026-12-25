@@ -11,21 +11,23 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Data.Nat.Factorial.Basic
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 
+set_option doc.verso true
+
 /-!
 # A factorial cutoff for the small-height determinant method
 
-For an affine unit equation in `n` variables, the determinant method uses square
-matrices of augmented solution rows. For matrices of size `m`, the generic
-determinant has degree `m`, with at most `m!` monomials and coefficient length
-at most `m!`. A factorial cutoff `N` serves all sizes through `n + 1`: it
+For an affine unit equation in $`n` variables, the determinant method uses square
+matrices of augmented solution rows. For matrices of size $`m`, the generic
+determinant has degree $`m`, with at most $`m!` monomials and coefficient length
+at most $`m!`. A factorial cutoff $`N` serves all sizes through $`n + 1`: it
 allows the power-vanishing argument at the height threshold of Evertse,
 Schlickewei and Schmidt, and the product of the ensuing ratio-cover bounds
-`(m!)² N!` fits their cardinal bound.
+$`(m!)^2 N!` fits their cardinal bound.
 
 The height threshold and cardinal bound are those of *Linear equations in
 variables which lie in a multiplicative group*, Proposition 11.1. The use of
-determinants for small points follows Bombieri and Zannier, *Algebraic points
-on subvarieties of G_m^n*, Theorem 1.
+determinants for small points follows Bombieri and Zannier, _Algebraic points
+on subvarieties of $`\mathbb{G}_m^n`_, Theorem 1.
 -/
 
 public section
@@ -78,8 +80,8 @@ private theorem log_factorial_add_height_lt {m N : ℕ} {Q : ℝ}
   linarith [log_two_gt_d9]
 
 /-- A common positive factorial cutoff for the small-height determinant method in
-all matrix sizes up to `n + 1`. The first bound allows power-vanishing for `m`
-augmented rows of height at most `exp ((4n)^(3n))⁻¹` each. The second bounds the
+all matrix sizes up to $`n + 1`. The first bound allows power-vanishing for $`m`
+augmented rows of height at most $`\exp ((4n)^{3n})^{-1}` each. The second bounds the
 product of the coordinate-ratio cover sizes over the arities of the induction. -/
 theorem exists_factorial_cutoff_for_small_height_determinant {n : ℕ} (hn : 0 < n) :
     ∃ N : ℕ, 0 < N ∧

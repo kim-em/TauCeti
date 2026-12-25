@@ -8,31 +8,34 @@ module
 public import TauCeti.Analysis.OrthogonalPolynomials.GaussQuadrature
 public import TauCeti.Analysis.Polynomial.BestApproximation
 import TauCeti.NumericalAnalysis.Quadrature.Steklov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadrature errors and best polynomial approximation
 
-Let `μ` be a finite measure carried by `[a, b]`. A quadrature rule with nodes in `[a, b]` that is
-exact on the polynomials of degree at most `m` has, on every function `f` continuous on `[a, b]`,
-an error controlled by the error `E_m(f)` of best uniform approximation of `f` on `[a, b]` by
-polynomials of degree at most `m` (`TauCeti.bestApproxError`): subtracting a best approximation
-changes neither side of the rule's error, and the remainder is small at the nodes and almost
-everywhere. With nonnegative weights the constant is `2 μ(ℝ)`, whatever the number of nodes. The
-`n`-point Gauss rule, `n ≥ 1`, has positive weights and is exact up to degree `2 n - 1`, so its
-error is at most `2 μ(ℝ) E_{2n-1}(f)`.
+Let $`\mu` be a finite measure carried by $`[a, b]`. A quadrature rule with nodes in $`[a, b]` that
+is exact on the polynomials of degree at most $`m` has, on every function $`f` continuous on
+$`[a, b]`, an error controlled by the error $`E_m(f)` of best uniform approximation of $`f` on
+$`[a, b]` by polynomials of degree at most $`m` ({name}`TauCeti.bestApproxError`): subtracting a
+best approximation changes neither side of the rule's error, and the remainder is small at the nodes
+and almost everywhere. With nonnegative weights the constant is $`2 \mu(\mathbb{R})`, whatever the
+number of nodes. The $`n`-point Gauss rule, $`n \ge 1`, has positive weights and is exact up to
+degree $`2n - 1`, so its error is at most $`2 \mu(\mathbb{R}) E_{2n-1}(f)`.
 
 ## Main results
 
-* `TauCeti.abs_integral_sub_sum_le_bestApproxError`: a rule exact up to degree `m`, with weights
-  of any sign, has error at most `(∑ i, |w i| + μ(ℝ)) E_m(f)`.
-* `TauCeti.abs_integral_sub_sum_le_bestApproxError_of_nonneg`: for nonnegative weights the error is
-  at most `2 μ(ℝ) E_m(f)`.
-* `TauCeti.OrthogonalPolynomials.IsOrthogonalityMeasure.abs_integral_sub_gauss_le`: the error of
-  the `n`-point Gauss rule is at most `2 μ(ℝ) E_{2n-1}(f)`.
+* {forward}`TauCeti.abs_integral_sub_sum_le_bestApproxError`: a rule exact up to degree $`m`, with
+  weights of any sign, has error at most $`\left(\sum_i |w_i| + \mu(\mathbb{R})\right) E_m(f)`.
+* {forward}`TauCeti.abs_integral_sub_sum_le_bestApproxError_of_nonneg`: for nonnegative weights the
+  error is at most $`2 \mu(\mathbb{R}) E_m(f)`.
+* {forward}`TauCeti.OrthogonalPolynomials.IsOrthogonalityMeasure.abs_integral_sub_gauss_le`: the
+  error of the $`n`-point Gauss rule is at most $`2 \mu(\mathbb{R}) E_{2n-1}(f)`.
 
 ## References
 
-* W. Gautschi, *Numerical Analysis*, 2nd ed., Birkhäuser, 2012, §3.2.3(c), pp. 175–176.
+* W. Gautschi, _Numerical Analysis_, 2nd ed., Birkhäuser, 2012, §3.2.3(c), pp. 175–176.
 -/
 
 public section
@@ -46,10 +49,11 @@ section Rule
 variable {μ : Measure ℝ} [IsFiniteMeasure μ] {a b : ℝ} {m : ℕ} {κ : Type*} [Fintype κ]
   {w x : κ → ℝ} {f : ℝ → ℝ}
 
-/-- Let `μ` be a finite measure carried by `[a, b]`. A quadrature rule with nodes in `[a, b]` that
-integrates every polynomial of degree at most `m` exactly has error at most
-`(∑ i, |w i| + μ(ℝ)) E_m(f)` on every function `f` continuous on `[a, b]`, where `E_m(f)` is the
-error of best uniform approximation of `f` on `[a, b]` by polynomials of degree at most `m`. -/
+/-- Let {lean}`μ` be a finite measure carried by $`[a, b]`. A quadrature rule with nodes in
+$`[a, b]` that integrates every polynomial of degree at most {lean}`m` exactly has error at most
+$`\left(\sum_i |w_i| + \mu(\mathbb{R})\right) E_m(f)` on every function {lean}`f` continuous on
+$`[a, b]`, where $`E_m(f)` is the error of best uniform approximation of {lean}`f` on $`[a, b]` by
+polynomials of degree at most {lean}`m`. -/
 theorem abs_integral_sub_sum_le_bestApproxError (hμ : ∀ᵐ t ∂μ, t ∈ Icc a b)
     (hx : ∀ i, x i ∈ Icc a b)
     (hexact : ∀ q : ℝ[X], q.natDegree ≤ m → ∫ t, q.eval t ∂μ = ∑ i, w i * q.eval (x i))
@@ -71,10 +75,11 @@ theorem abs_integral_sub_sum_le_bestApproxError (hμ : ∀ᵐ t ∂μ, t ∈ Icc
   simpa only [smul_eq_mul, ← hexact p hp, sub_self, norm_zero, add_zero, Real.norm_eq_abs,
     abs_sub_comm (∑ i, w i * f (x i))] using h
 
-/-- Let `μ` be a finite measure carried by `[a, b]`. A quadrature rule with nonnegative weights and
-nodes in `[a, b]` that integrates every polynomial of degree at most `m` exactly has error at most
-`2 μ(ℝ) E_m(f)` on every function `f` continuous on `[a, b]`, where `E_m(f)` is the error of best
-uniform approximation of `f` on `[a, b]` by polynomials of degree at most `m`. -/
+/-- Let {lean}`μ` be a finite measure carried by $`[a, b]`. A quadrature rule with nonnegative
+weights and nodes in $`[a, b]` that integrates every polynomial of degree at most {lean}`m` exactly
+has error at most $`2 \mu(\mathbb{R}) E_m(f)` on every function {lean}`f` continuous on $`[a, b]`,
+where $`E_m(f)` is the error of best uniform approximation of {lean}`f` on $`[a, b]` by polynomials
+of degree at most {lean}`m`. -/
 theorem abs_integral_sub_sum_le_bestApproxError_of_nonneg (hμ : ∀ᵐ t ∂μ, t ∈ Icc a b)
     (hx : ∀ i, x i ∈ Icc a b) (hw : ∀ i, 0 ≤ w i)
     (hexact : ∀ q : ℝ[X], q.natDegree ≤ m → ∫ t, q.eval t ∂μ = ∑ i, w i * q.eval (x i))
@@ -87,10 +92,11 @@ theorem abs_integral_sub_sum_le_bestApproxError_of_nonneg (hμ : ∀ᵐ t ∂μ,
 
 end Rule
 
-/-- **The Gauss rule is near-best.** Let `μ` be an orthogonality measure carried by `[a, b]` and
-`n ≥ 1`. On every function `f` continuous on `[a, b]`, the error of the `n`-point Gauss rule of `μ`
-is at most `2 μ(ℝ) E_{2n-1}(f)`, where `E_{2n-1}(f)` is the error of best uniform approximation of
-`f` on `[a, b]` by polynomials of degree at most `2 n - 1`. -/
+/-- *The Gauss rule is near-best.* Let {lean}`μ` be an orthogonality measure carried by $`[a, b]`
+and $`n \ge 1`. On every function {lean}`f` continuous on $`[a, b]`, the error of the
+{lean}`n`-point Gauss rule of {lean}`μ` is at most $`2 \mu(\mathbb{R}) E_{2n-1}(f)`, where
+$`E_{2n-1}(f)` is the error of best uniform approximation of {lean}`f` on $`[a, b]` by polynomials
+of degree at most $`2n - 1`. -/
 theorem OrthogonalPolynomials.IsOrthogonalityMeasure.abs_integral_sub_gauss_le {μ : Measure ℝ}
     (hμ : IsOrthogonalityMeasure μ) {a b : ℝ} (hab : ∀ᵐ x ∂μ, x ∈ Icc a b) {n : ℕ} (hn : 1 ≤ n)
     {f : ℝ → ℝ} (hf : ContinuousOn f (Icc a b)) :

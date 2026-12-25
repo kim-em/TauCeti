@@ -6,22 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.ContinuousMap.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary densities extended by zero
 
-A density on a boundary `Γ` is a continuous real function `φ` on the subtype `Γ` of the ambient
-space `X`. Layer potentials integrate functions on the whole space against a measure carried by
-`Γ`, so we extend `φ` by `0` off `Γ`. Nothing is assumed on the subset `Γ` except that it is
-compact for the bound by the sup norm.
+A density on a boundary $`\Gamma` is a continuous real function $`\varphi` on the subtype $`\Gamma`
+of the ambient space $`X`. Layer potentials integrate functions on the whole space against a measure
+carried by $`\Gamma`, so we extend $`\varphi` by $`0` off $`\Gamma`. Nothing is assumed on the
+subset $`\Gamma` except that it is compact for the bound by the sup norm.
 
 ## Main definitions
 
-* `TauCeti.extendBoundary φ`: a continuous function `φ` on a subset `Γ`, extended by `0`.
+* {forward}`TauCeti.extendBoundary` φ: a continuous function $`\varphi` on a subset $`\Gamma`,
+  extended by $`0`.
 
 ## Main results
 
-* `TauCeti.abs_extendBoundary_le`: for compact `Γ` it is bounded by the sup norm of `φ`.
+* {forward}`TauCeti.abs_extendBoundary_le`: for compact $`\Gamma` it is bounded by the sup norm of
+  $`\varphi`.
 -/
 
 public section
@@ -32,11 +37,11 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X] {Γ : Set X}
 
-/-- A density `φ` on a boundary `Γ`, extended by `0` off `Γ`. -/
+/-- A density {lean}`φ` on a boundary {lean}`Γ`, extended by $`0` off {lean}`Γ`. -/
 def extendBoundary (φ : C(Γ, ℝ)) : X → ℝ :=
   Function.extend Subtype.val φ 0
 
-/-- The defining formula of `TauCeti.extendBoundary`. -/
+/-- The defining formula of {name}`TauCeti.extendBoundary`. -/
 theorem extendBoundary_def (φ : C(Γ, ℝ)) : extendBoundary φ = Function.extend Subtype.val φ 0 :=
   (rfl)
 

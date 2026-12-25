@@ -11,32 +11,39 @@ import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 import TauCeti.Analysis.Convex.BoundedOverlap
 import TauCeti.Analysis.Convex.Combination
 import TauCeti.Combinatorics.SimpleGraph.Walk.Growth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local consequences of shape regularity
 
-Let `M` be a simplicial mesh of dimension `d ≥ 1` whose cells satisfy `h_K ≤ σ ρ_K`, where `h_K`
-is the diameter of the cell `K` and `ρ_K` the diameter of its inscribed ball. This file proves
-the two local finiteness properties of such a mesh that turn estimates on single cells and on
-patches of cells into global estimates.
+Let $`M` be a simplicial mesh of dimension $`d \ge 1` whose cells satisfy $`h_K \le \sigma \rho_K`,
+where $`h_K` is the diameter of the cell $`K` and $`\rho_K` the diameter of its inscribed ball. This
+file proves the two local finiteness properties of such a mesh that turn estimates on single cells
+and on patches of cells into global estimates.
 
-* **Bounded overlap** (`TauCeti.SimplicialMesh.ncard_cells_meeting_le`): every point lies in at
-  most `⌊(1 + 2σ) ^ d⌋₊` closed cells. The bound depends only on `d` and `σ`, not on the mesh.
-* **Neighbouring cells** (`TauCeti.SimplicialMesh.cellDiam_le_pow_mul_cellDiam_of_inter_nonempty`):
-  if `d ≥ 2` and the mesh has connected stars, any two cells that meet have comparable diameters,
-  `h_K ≤ σ ^ (⌊(1 + 2σ) ^ d⌋₊ - 1) h_{K'}`. Two cells sharing a facet share an edge when
-  `d ≥ 2`, and every edge of `K` is at least `ρ_K` long, so `h_K ≤ σ h_{K'}`
-  (`TauCeti.SimplicialMesh.SharesFacet.cellDiam_le_mul_cellDiam`); a path of cells through a
-  common point visits each cell of its star at most once, which bounds its length by the overlap.
+* *Bounded overlap* ({forward}`TauCeti.SimplicialMesh.ncard_cells_meeting_le`): every point lies in
+  at most $`\lfloor(1 + 2\sigma)^d\rfloor_+` closed cells. The bound depends only on $`d` and
+  $`\sigma`, not on the mesh.
+* *Neighbouring cells*
+  ({forward}`TauCeti.SimplicialMesh.cellDiam_le_pow_mul_cellDiam_of_inter_nonempty`): if $`d \ge 2`
+  and the mesh has connected stars, any two cells that meet have comparable diameters,
+  $`h_K \le \sigma^{\lfloor(1 + 2\sigma)^d\rfloor_+ - 1} h_{K'}`. Two cells sharing a facet share an
+  edge when $`d \ge 2`, and every edge of $`K` is at least $`\rho_K` long, so
+  $`h_K \le \sigma h_{K'}` ({forward}`TauCeti.SimplicialMesh.SharesFacet.cellDiam_le_mul_cellDiam`);
+  a path of cells through a common point visits each cell of its star at most once, which bounds its
+  length by the overlap.
 
 In dimension one the comparison of neighbouring cells fails: every mesh of intervals satisfies
-`h_K = ρ_K`, while the adjacent cells `[0, 1]` and `[1, 1 + ε]` have diameters in ratio `1 / ε`.
-Without connected stars it fails in dimension two as well: two equilateral triangles of
-diameters `1` and `ε` meeting only at a common vertex form a mesh with `h_K ≤ √3 ρ_K`.
+$`h_K = \rho_K`, while the adjacent cells $`[0, 1]` and $`[1, 1 + \varepsilon]` have diameters in
+ratio $`1 / \varepsilon`. Without connected stars it fails in dimension two as well: two equilateral
+triangles of diameters $`1` and $`\varepsilon` meeting only at a common vertex form a mesh with
+$`h_K \le \sqrt{3} \rho_K`.
 
 ## References
 
-* A. Ern and J.-L. Guermond, *Finite Elements I: Approximation and Interpolation*, Springer,
+* A. Ern and J.-L. Guermond, _Finite Elements I: Approximation and Interpolation_, Springer,
   2021, Remark 11.5 (bounded number of cells containing a point) and Proposition 11.6
   (neighbouring cells of a shape-regular mesh have comparable diameters).
 -/
@@ -49,8 +56,9 @@ namespace TauCeti.SimplicialMesh
 
 variable {d : ℕ} [NeZero d] (M : SimplicialMesh d) {σ : ℝ}
 
-/-- **Bounded overlap.** If every cell of a mesh of dimension `d ≥ 1` satisfies `h_K ≤ σ ρ_K`,
-then every point lies in at most `⌊(1 + 2σ) ^ d⌋₊` closed cells. -/
+/-- *Bounded overlap.* If every cell of a mesh of dimension $`d \ge 1` satisfies
+$`h_K \le \sigma \rho_K`, then every point lies in at most $`\lfloor(1 + 2\sigma)^d\rfloor_+` closed
+cells. -/
 theorem ncard_cells_meeting_le (hσ : ∀ i, (M.cell i).cellDiam ≤ σ * (M.cell i).cellInball)
     (x : EuclideanSpace ℝ (Fin d)) :
     {i | x ∈ (M.cell i).closedInterior}.ncard ≤ ⌊(1 + 2 * σ) ^ d⌋₊ := by
@@ -80,8 +88,8 @@ theorem ncard_cells_meeting_le (hσ : ∀ i, (M.cell i).cellDiam ≤ σ * (M.cel
   rw [finrank_euclideanSpace_fin, ← ncard_eq_toFinset_card'] at h
   exact Nat.le_floor h
 
-/-- In a mesh of dimension `d ≥ 2`, if the cell `i` satisfies `h_K ≤ σ ρ_K` and shares a facet with
-the cell `j`, then `h_{K_i} ≤ σ h_{K_j}`. -/
+/-- In a mesh of dimension $`d \ge 2`, if the cell {lean}`i` satisfies $`h_K \le \sigma \rho_K` and
+shares a facet with the cell {lean}`j`, then $`h_{K_i} \le \sigma h_{K_j}`. -/
 theorem SharesFacet.cellDiam_le_mul_cellDiam {M : SimplicialMesh d} {i j : Fin M.numCells}
     (h : M.SharesFacet i j) (hd : 2 ≤ d)
     (hσ : (M.cell i).cellDiam ≤ σ * (M.cell i).cellInball) :
@@ -98,9 +106,9 @@ theorem SharesFacet.cellDiam_le_mul_cellDiam {M : SimplicialMesh d} {i j : Fin M
   exact (M.cell i).cellDiam_le_mul_cellDiam hσ (fun haa' ↦ hpq (congrArg _ haa'))
     (hb ▸ (M.cell j).point_mem_closedInterior b) (hb' ▸ (M.cell j).point_mem_closedInterior b')
 
-/-- **Neighbouring cells.** In a mesh of dimension `d ≥ 2` with connected stars whose cells
-satisfy `h_K ≤ σ ρ_K`, two cells that meet have comparable diameters:
-`h_{K_i} ≤ σ ^ (⌊(1 + 2σ) ^ d⌋₊ - 1) h_{K_j}`. -/
+/-- *Neighbouring cells.* In a mesh of dimension $`d \ge 2` with connected stars whose cells
+satisfy $`h_K \le \sigma \rho_K`, two cells that meet have comparable diameters:
+$`h_{K_i} \le \sigma^{\lfloor(1 + 2\sigma)^d\rfloor_+ - 1} h_{K_j}`. -/
 theorem cellDiam_le_pow_mul_cellDiam_of_inter_nonempty (hd : 2 ≤ d)
     (hσ : ∀ i, (M.cell i).cellDiam ≤ σ * (M.cell i).cellInball) (hM : M.HasConnectedStars)
     {i j : Fin M.numCells}

@@ -10,25 +10,28 @@ public import TauCeti.RingTheory.Derivation.FormalFlow
 import TauCeti.Algebra.MvPolynomial.Equiv
 import TauCeti.Algebra.MvPolynomial.PDeriv
 import TauCeti.LinearAlgebra.End.Aeval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directional multiplicities at Waldschmidt grid points
 
-On `𝔾ₐᵐ × 𝔾ₘ`, the direction used to differentiate the auxiliary polynomials
-is `∂/∂z₀ + Y ∂/∂Y`. We work in the polynomial ring of the ambient affine
-space: `none` denotes `Y` and `some i` denotes `zᵢ`. This vector field restricts
-to the torus because `D Y = Y`, and has the slice `z₀`.
+On $`\mathbb{G}_a^m \times \mathbb{G}_m`, the direction used to differentiate the auxiliary
+polynomials is $`\partial/\partial z_0 + Y \partial/\partial Y`. We work in the polynomial ring of
+the ambient affine space: {name}`none` denotes $`Y` and {forward_lean}`some i` denotes $`z_i`. This
+vector field restricts to the torus because $`D Y = Y`, and has the slice $`z_0`.
 
-At the points `(s · y, α^s)`, vanishing of the first `N` directional derivatives
-defines an ideal of colength `N`, which is primary for positive `N`.
+At the points $`(s \cdot y, \alpha^s)`, vanishing of the first $`N` directional derivatives
+defines an ideal of colength $`N`, which is primary for positive $`N`.
 For pairwise distinct grid points,
-the combined conditions have colength `∑ N(s)`, without a degree restriction
+the combined conditions have colength $`\sum N(s)`, without a degree restriction
 on the polynomial. These are the local multiplicities counted before bounding
 the degrees of the zero loci. No zero estimate or full-rank assertion is assumed.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*,
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_,
   Springer (2000), Chapter 5 and §9.2.3, Proposition 9.16.
 -/
 
@@ -43,26 +46,26 @@ section Direction
 
 variable {n : ℕ} {K : Type*} [CommSemiring K]
 
-/-- The invariant direction `(e₀, 1)` on the additive group times the torus,
-written on its ambient polynomial ring with torus coordinate `none`. -/
+/-- The invariant direction $`(e_0, 1)` on the additive group times the torus,
+written on its ambient polynomial ring with torus coordinate {name}`none`. -/
 noncomputable def waldschmidtDerivation :
     Derivation K (MvPolynomial (Option (Fin (n + 1))) K)
       (MvPolynomial (Option (Fin (n + 1))) K) :=
   pderiv (some 0) + (X none : MvPolynomial (Option (Fin (n + 1))) K) • pderiv none
 
-/-- The invariant direction differentiates additively in `z₀` and by the Euler operator
+/-- The invariant direction differentiates additively in $`z_0` and by the Euler operator
 in the torus coordinate. -/
 theorem waldschmidtDerivation_apply (F : MvPolynomial (Option (Fin (n + 1))) K) :
     waldschmidtDerivation F = pderiv (some 0) F + X none * pderiv none F := by
   simp [waldschmidtDerivation, smul_eq_mul]
 
-/-- The additive coordinate `z₀` is a slice for the invariant direction. -/
+/-- The additive coordinate $`z_0` is a slice for the invariant direction. -/
 @[simp]
 theorem waldschmidtDerivation_X_zero :
     waldschmidtDerivation (n := n) (K := K) (X (some 0)) = 1 := by
   simp [waldschmidtDerivation, pderiv_X]
 
-/-- The invariant direction differentiates the additive coordinates as `∂/∂z₀`. -/
+/-- The invariant direction differentiates the additive coordinates as $`\partial/\partial z_0`. -/
 theorem waldschmidtDerivation_X_some (i : Fin (n + 1)) :
     waldschmidtDerivation (n := n) (K := K) (X (some i)) = if i = 0 then 1 else 0 := by
   simp [waldschmidtDerivation_apply, pderiv_X, Pi.single_apply, eq_comm]
@@ -74,7 +77,7 @@ theorem waldschmidtDerivation_X_none :
   simp [waldschmidtDerivation, pderiv_X]
 
 /-- On polynomials independent of the torus coordinate, the invariant direction is
-partial differentiation in the additive coordinate `z₀`. -/
+partial differentiation in the additive coordinate $`z_0`. -/
 @[simp]
 theorem waldschmidtDerivation_rename (F : MvPolynomial (Fin (n + 1)) K) :
     waldschmidtDerivation (rename some F) = rename some (pderiv 0 F) := by
@@ -85,7 +88,7 @@ theorem waldschmidtDerivation_rename (F : MvPolynomial (Fin (n + 1)) K) :
     cases hi
   rw [waldschmidtDerivation_apply, pderiv_rename (Option.some_injective _), h, mul_zero, add_zero]
 
-/-- The coefficient of `Yᵏ` is differentiated by `∂/∂z₀ + k`. -/
+/-- The coefficient of $`Y^k` is differentiated by $`\partial/\partial z_0 + k`. -/
 theorem waldschmidtDerivation_rename_mul_pow (F : MvPolynomial (Fin (n + 1)) K) (k : ℕ) :
     waldschmidtDerivation (rename some F * X none ^ k) =
       rename some (pderiv 0 F + (k : K) • F) * X none ^ k := by
@@ -96,7 +99,7 @@ theorem waldschmidtDerivation_rename_mul_pow (F : MvPolynomial (Fin (n + 1)) K) 
   simp [Derivation.leibniz, hpow, Algebra.smul_def]
   ring
 
-/-- The invariant direction acts on the coefficient of `Yᵏ` as `∂/∂z₀ + k`. -/
+/-- The invariant direction acts on the coefficient of $`Y^k` as $`\partial/\partial z_0 + k`. -/
 @[simp]
 theorem coeff_optionEquivLeft_waldschmidtDerivation
     (F : MvPolynomial (Option (Fin (n + 1))) K) (k : ℕ) :
@@ -127,8 +130,8 @@ theorem totalDegree_coeff_optionEquivLeft_waldschmidtDerivation_le
   exact (totalDegree_add _ _).trans (max_le
     ((totalDegree_pderiv_le _ _).trans (Nat.sub_le _ _)) (totalDegree_smul_le _ _))
 
-/-- A polynomial differential operator on `G(z)Yᵏ` is the Taylor-shifted
-operator on `G`, times `Yᵏ`. -/
+/-- A polynomial differential operator on $`G(z)Y^k` is the Taylor-shifted
+operator on $`G`, times $`Y^k`. -/
 theorem aeval_waldschmidtDerivation_rename_mul_pow (F : MvPolynomial (Fin (n + 1)) K)
     (k : ℕ) (P : Polynomial K) :
     Polynomial.aeval (waldschmidtDerivation (n := n) (K := K)).toLinearMap P
@@ -152,10 +155,10 @@ end Direction
 
 variable {n : ℕ} {K : Type*} [Field K] [CharZero K]
 
-/-- Distinct Waldschmidt grid points impose exactly the sum of their directional jet lengths
-as independent linear conditions on the full polynomial ring. The hypothesis on differences
-is the injectivity condition for `s ↦ s · y`; it holds on `(S - S) ∩ V` under the corresponding
-condition on `(S - S)[2]`. -/
+/-- Distinct Waldschmidt grid points impose exactly the sum of their directional jet lengths as
+independent linear conditions on the full polynomial ring. The hypothesis on differences is the
+injectivity condition for $`s \mapsto s \cdot y`; it holds on $`(S - S) \cap V` under the
+corresponding condition on $`(S - S)[2]`. -/
 theorem finrank_quotient_iInf_ker_waldschmidtDerivation_curveJet
     (α : Fin (n + 1) → K) (b : Fin (n + 1) → K)
     {S : Set (Fin (n + 1) → ℤ)}

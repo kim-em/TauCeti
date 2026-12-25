@@ -11,62 +11,67 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Probability.Independence.Integration
 import TauCeti.Probability.BrownianMotion.Filtered
 import TauCeti.Probability.Moments.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean-square stability of the stochastic θ-method
 
-For the linear test equation `du = r u dt + σ u dW`, the stochastic θ-method (the θ-Euler–Maruyama
-method) with step `h`, driven by the increments `ΔB_n = B((n + 1) h) - B(n h)`, is
+For the linear test equation $`du = r u \, dt + \sigma u \, dW`, the stochastic θ-method (the
+θ-Euler–Maruyama method) with step $`h`, driven by the increments
+$`\Delta B_n = B((n + 1) h) - B(n h)`, is
 
-`(1 - θ r h) u_{n+1} = (1 + (1 - θ) r h + σ ΔB_n) u_n`,  `u_0 = x`.
+$`(1 - \theta r h) u_{n+1} = (1 + (1 - \theta) r h + \sigma \Delta B_n) u_n`,  $`u_0 = x`.
 
-The explicit Euler–Maruyama method is `θ = 0`, the drift-implicit (backward) method is `θ = 1`
-and the trapezoidal method is `θ = 1 / 2`. Since `ΔB_n` is independent of `u_n`, with mean `0`
-and second moment `h`, the second moments satisfy `E u_{n+1}² = R E u_n²` with the
-**mean-square amplification factor**
+The explicit Euler–Maruyama method is $`\theta = 0`, the drift-implicit (backward) method is
+$`\theta = 1` and the trapezoidal method is $`\theta = 1 / 2`. Since $`\Delta B_n` is independent of
+$`u_n`, with mean $`0` and second moment $`h`, the second moments satisfy $`E u_{n+1}^2 = R E u_n^2`
+with the *mean-square amplification factor*
 
-`R = ((1 + (1 - θ) r h)² + σ² h) / (1 - θ r h)²`
+$`R = ((1 + (1 - \theta) r h)^2 + \sigma^2 h) / (1 - \theta r h)^2`
 
-(`TauCeti.thetaAmplification`). Hence `E u_n² = Rⁿ x²`, and for `x ≠ 0` and `h > 0` the second
-moments tend to `0` if and only if `R < 1`, that is, if and only if
-`r + σ² / 2 + (1 - 2 θ) r² h / 2 < 0`. The equation itself is mean-square stable if and only if
-`r + σ² / 2 < 0`
-(`ProbabilityTheory.IsPreBrownianReal.tendsto_integral_sq_geometricBrownianMotion_iff`). The
-trapezoidal method `θ = 1 / 2` reproduces this condition for every step with `1 - r h / 2 ≠ 0`,
-every `θ ≥ 1 / 2` inherits it for every step, and the explicit method inherits it only under the
-step restriction `h < -2 (r + σ² / 2) / r²`.
+({name}`TauCeti.thetaAmplification`). Hence $`E u_n^2 = R^n x^2`, and for $`x \ne 0` and $`h > 0`
+the second moments tend to $`0` if and only if $`R < 1`, that is, if and only if
+$`r + \sigma^2 / 2 + (1 - 2 \theta) r^2 h / 2 < 0`. The equation itself is mean-square stable if and
+only if $`r + \sigma^2 / 2 < 0`
+({name (scope := "TauCeti.Probability.BrownianMotion.Geometric.Basic")}`ProbabilityTheory.IsPreBrownianReal.tendsto_integral_sq_geometricBrownianMotion_iff`).
+The trapezoidal method $`\theta = 1 / 2` reproduces this condition for every step with
+$`1 - r h / 2 \ne 0`, every $`\theta \ge 1 / 2` inherits it for every step, and the explicit method
+inherits it only under the step restriction $`h < -2 (r + \sigma^2 / 2) / r^2`.
 
-The second-moment identity uses only that the increments are independent with mean `0` and
-second moment `h`; it is proved in that generality and then specialised to the increments of a
+The second-moment identity uses only that the increments are independent with mean $`0` and
+second moment $`h`; it is proved in that generality and then specialised to the increments of a
 pre-Brownian motion.
 
-The amplification factor `TauCeti.thetaAmplification`, its stability criterion
-`TauCeti.thetaAmplification_lt_one_iff` and the second moments for a pre-Brownian motion relative
-to a filtration are in `TauCeti.Probability.SDE.ThetaMethod`. This file adds the limits of the
-second moments, the three regimes as separate statements, and the second-moment identity for
-arbitrary independent increments, specialised to pre-Brownian motions without a filtration.
+The amplification factor {name}`TauCeti.thetaAmplification`, its stability criterion
+{name}`TauCeti.thetaAmplification_lt_one_iff` and the second moments for a pre-Brownian motion
+relative to a filtration are in {module}`TauCeti.Probability.SDE.ThetaMethod`. This file adds the
+limits of the second moments, the three regimes as separate statements, and the second-moment
+identity for arbitrary independent increments, specialised to pre-Brownian motions without a
+filtration.
 
 ## Main results
 
-* `TauCeti.tendsto_thetaAmplification_pow_mul_iff`: for `x ≠ 0`, `Rⁿ x² → 0` if and only if
-  `r + σ² / 2 + (1 - 2 θ) r² h / 2 < 0`.
-* `TauCeti.thetaAmplification_zero_lt_one_iff`,
-  `TauCeti.thetaAmplification_lt_one_of_half_le` and
-  `TauCeti.thetaAmplification_half_lt_one_iff`: the explicit method, the methods with
-  `θ ≥ 1 / 2`, and the trapezoidal method.
-* `TauCeti.integral_sq_theta_eq_of_iIndepFun`: `E u_n² = Rⁿ x²` for independent increments with
-  mean `0` and second moment `h`.
-* `ProbabilityTheory.IsPreBrownianReal.integral_sq_theta_eq`: `E u_n² = Rⁿ x²` for Brownian
-  increments.
-* `ProbabilityTheory.IsPreBrownianReal.tendsto_integral_sq_theta_iff`: mean-square stability of
-  the θ-method driven by a Brownian motion.
+* {forward}`TauCeti.tendsto_thetaAmplification_pow_mul_iff`: for $`x \ne 0`, $`R^n x^2 \to 0` if and
+  only if $`r + \sigma^2 / 2 + (1 - 2 \theta) r^2 h / 2 < 0`.
+* {forward}`TauCeti.thetaAmplification_zero_lt_one_iff`,
+  {forward}`TauCeti.thetaAmplification_lt_one_of_half_le` and
+  {forward}`TauCeti.thetaAmplification_half_lt_one_iff`: the explicit method, the methods with
+  $`\theta \ge 1 / 2`, and the trapezoidal method.
+* {forward}`TauCeti.integral_sq_theta_eq_of_iIndepFun`: $`E u_n^2 = R^n x^2` for independent
+  increments with mean $`0` and second moment $`h`.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.integral_sq_theta_eq`: $`E u_n^2 = R^n x^2` for
+  Brownian increments.
+* {forward}`ProbabilityTheory.IsPreBrownianReal.tendsto_integral_sq_theta_iff`: mean-square
+  stability of the θ-method driven by a Brownian motion.
 
 ## References
 
-* G. J. Lord, C. E. Powell and T. Shardlow, *An Introduction to Computational Stochastic PDEs*,
+* G. J. Lord, C. E. Powell and T. Shardlow, _An Introduction to Computational Stochastic PDEs_,
   Cambridge University Press, 2014, Example 8.26, p. 335; (8.52) and Definition 8.27, p. 336;
   p. 337.
-* P. E. Kloeden and E. Platen, *Numerical Solution of Stochastic Differential Equations*,
+* P. E. Kloeden and E. Platen, _Numerical Solution of Stochastic Differential Equations_,
   Springer, 1992, §4.8, (8.10), p. 152, and §6.3, pp. 234–235.
 -/
 
@@ -81,8 +86,9 @@ namespace TauCeti
 
 variable {r σ θ h x : ℝ}
 
-/-- For `x ≠ 0`, a positive step `h` and `1 - θ r h ≠ 0`, the sequence `Rⁿ x²` of second moments
-of the θ-method tends to `0` if and only if `r + σ² / 2 + (1 - 2 θ) r² h / 2 < 0`. -/
+/-- For $`x \ne 0`, a positive step {lean}`h` and $`1 - \theta r h \ne 0`, the sequence $`R^n x^2`
+of second moments of the θ-method tends to $`0` if and only if
+$`r + \sigma^2 / 2 + (1 - 2 \theta) r^2 h / 2 < 0`. -/
 theorem tendsto_thetaAmplification_pow_mul_iff (hh : 0 < h) (hden : 1 - θ * r * h ≠ 0)
     (hx : x ≠ 0) :
     Tendsto (fun n : ℕ ↦ thetaAmplification r σ θ h ^ n * x ^ 2) atTop (𝓝 0) ↔
@@ -93,9 +99,9 @@ theorem tendsto_thetaAmplification_pow_mul_iff (hh : 0 < h) (hden : 1 - θ * r *
   rw [hmul, tendsto_pow_atTop_nhds_zero_iff, abs_of_nonneg (thetaAmplification_nonneg r σ θ hh.le),
     thetaAmplification_lt_one_iff hh hden]
 
-/-- **The explicit Euler–Maruyama method** (`θ = 0`) is mean-square stable if and only if
-`h < -2 (r + σ² / 2) / r²`. When `r + σ² / 2 < 0` this is a genuine step restriction; when
-`r = 0` both sides are false. -/
+/-- *The explicit Euler–Maruyama method* ($`\theta = 0`) is mean-square stable if and only if
+$`h < -2 (r + \sigma^2 / 2) / r^2`. When $`r + \sigma^2 / 2 < 0` this is a genuine step restriction;
+when $`r = 0` both sides are false. -/
 theorem thetaAmplification_zero_lt_one_iff (hh : 0 < h) :
     thetaAmplification r σ 0 h < 1 ↔ h < -2 * (r + σ ^ 2 / 2) / r ^ 2 := by
   rw [thetaAmplification_lt_one_iff hh (by simp)]
@@ -105,8 +111,8 @@ theorem thetaAmplification_zero_lt_one_iff (hh : 0 < h) :
   · rw [lt_div_iff₀ (by positivity)]
     constructor <;> intro H <;> linarith
 
-/-- **Methods with `θ ≥ 1 / 2`** are mean-square stable for every positive step whenever the
-equation is, that is, whenever `r + σ² / 2 < 0`. -/
+/-- *Methods with $`\theta \ge 1 / 2`* are mean-square stable for every positive step whenever the
+equation is, that is, whenever $`r + \sigma^2 / 2 < 0`. -/
 theorem thetaAmplification_lt_one_of_half_le (hθ : 1 / 2 ≤ θ) (hh : 0 < h)
     (hrσ : r + σ ^ 2 / 2 < 0) : thetaAmplification r σ θ h < 1 := by
   have hr : r < 0 := by nlinarith [sq_nonneg σ]
@@ -115,8 +121,8 @@ theorem thetaAmplification_lt_one_of_half_le (hθ : 1 / 2 ≤ θ) (hh : 0 < h)
   nlinarith [sq_nonneg r, mul_nonneg (mul_nonneg (by linarith : (0 : ℝ) ≤ 2 * θ - 1)
     (sq_nonneg r)) hh.le]
 
-/-- **The trapezoidal method** (`θ = 1 / 2`) is mean-square stable if and only if the equation
-is, that is, if and only if `r + σ² / 2 < 0`, provided `1 - r h / 2 ≠ 0`. -/
+/-- *The trapezoidal method* ($`\theta = 1 / 2`) is mean-square stable if and only if the equation
+is, that is, if and only if $`r + \sigma^2 / 2 < 0`, provided $`1 - r h / 2 \ne 0`. -/
 theorem thetaAmplification_half_lt_one_iff (hh : 0 < h) (hden : 1 - r * h / 2 ≠ 0) :
     thetaAmplification r σ (1 / 2) h < 1 ↔ r + σ ^ 2 / 2 < 0 := by
   rw [thetaAmplification_lt_one_iff hh (by convert hden using 1; ring)]
@@ -126,10 +132,11 @@ section SecondMoment
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
 
-/-- **Second moments of the θ-method.** Let `ξ` be independent square-integrable increments with
-mean `0` and second moment `h`, and let `U` satisfy
-`(1 - θ r h) U (n + 1) = (1 + (1 - θ) r h + σ ξ n) U n` with `U 0 = x` and `1 - θ r h ≠ 0`.
-Then `E (U n)² = Rⁿ x²`, with `R` the amplification factor `TauCeti.thetaAmplification`. -/
+/-- *Second moments of the θ-method.* Let {lean}`ξ` be independent square-integrable increments with
+mean $`0` and second moment {lean}`h`, and let {lean}`U` satisfy
+$`(1 - \theta r h) U (n + 1) = (1 + (1 - \theta) r h + \sigma \xi n) U n` with $`U(0) = x` and
+$`1 - \theta r h \ne 0`. Then $`E (U n)^2 = R^n x^2`, with $`R` the amplification factor
+{name}`TauCeti.thetaAmplification`. -/
 theorem integral_sq_theta_eq_of_iIndepFun {ξ : ℕ → Ω → ℝ} (hξ : iIndepFun ξ P)
     (hξL2 : ∀ n, MemLp (ξ n) 2 P) (hmean : ∀ n, ∫ ω, ξ n ω ∂P = 0)
     (hvar : ∀ n, ∫ ω, ξ n ω ^ 2 ∂P = h) (hden : 1 - θ * r * h ≠ 0) {U : ℕ → Ω → ℝ}
@@ -166,10 +173,10 @@ open TauCeti
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {B : ℝ≥0 → Ω → ℝ} {r σ θ x : ℝ}
 
-/-- **Second moments of the θ-method driven by a Brownian motion.** If
-`(1 - θ r h) U (n + 1) = (1 + (1 - θ) r h + σ (B ((n + 1) h) - B (n h))) U n` with `U 0 = x` and
-`1 - θ r h ≠ 0`, then `E (U n)² = Rⁿ x²`, with `R` the amplification factor
-`TauCeti.thetaAmplification`. -/
+/-- *Second moments of the θ-method driven by a Brownian motion.* If
+$`(1 - \theta r h) U(n + 1) = (1 + (1 - \theta) r h + \sigma (B((n + 1) h) - B(n h))) U(n)` with
+$`U(0) = x` and $`1 - \theta r h \ne 0`, then $`E (U n)^2 = R^n x^2`, with $`R` the amplification
+factor {name}`TauCeti.thetaAmplification`. -/
 theorem integral_sq_theta_eq (hB : IsPreBrownianReal B P) (h : ℝ≥0)
     (hden : 1 - θ * r * h ≠ 0) {U : ℕ → Ω → ℝ} (hinit : ∀ ω, U 0 ω = x)
     (hstep : ∀ n ω, (1 - θ * r * h) * U (n + 1) ω =
@@ -186,9 +193,9 @@ theorem integral_sq_theta_eq (hB : IsPreBrownianReal B P) (h : ℝ≥0)
     push_cast
     ring
 
-/-- **Mean-square stability of the θ-method driven by a Brownian motion.** For a positive step
-`h`, `x ≠ 0` and `1 - θ r h ≠ 0`, the second moments `E (U n)²` of the θ-method tend to `0` if and
-only if `r + σ² / 2 + (1 - 2 θ) r² h / 2 < 0`. -/
+/-- *Mean-square stability of the θ-method driven by a Brownian motion.* For a positive step
+{lean}`h`, $`x \ne 0` and $`1 - \theta r h \ne 0`, the second moments $`E (U n)^2` of the θ-method
+tend to $`0` if and only if $`r + \sigma^2 / 2 + (1 - 2 \theta) r^2 h / 2 < 0`. -/
 theorem tendsto_integral_sq_theta_iff (hB : IsPreBrownianReal B P) {h : ℝ≥0} (hh : 0 < h)
     (hx : x ≠ 0) (hden : 1 - θ * r * h ≠ 0) {U : ℕ → Ω → ℝ} (hinit : ∀ ω, U 0 ω = x)
     (hstep : ∀ n ω, (1 - θ * r * h) * U (n + 1) ω =

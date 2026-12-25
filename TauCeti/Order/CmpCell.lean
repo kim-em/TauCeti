@@ -12,35 +12,40 @@ public import Mathlib.Order.Monotone.Basic
 public import Mathlib.Order.Hom.Set
 public import TauCeti.Order.Compare
 public import TauCeti.Order.Sum.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cells of comparison patterns
 
-For a tuple `a : Fin n → M` of points of a linear order and a comparison pattern
-`σ : Fin n → Ordering`, the cell `TauCeti.cmpCell a σ` is the set of points `z` with
-`cmp (a i) z = σ i` for every `i`. Listing the distinct entries of `a` in increasing order, the
-cells are the open intervals between consecutive entries (including the two unbounded ones), the
-singletons of the entries, and empty sets.
+For a tuple {forward_lean}`(a : Fin n → M)` of points of a linear order and a comparison pattern
+{forward_lean}`(σ : Fin n → Ordering)`, the cell {forward}`TauCeti.cmpCell` of $`a` and $`\sigma`
+is the set of points $`z` with $`\operatorname{cmp}(a(i), z) = \sigma(i)` for every $`i`. Listing
+the distinct entries of $`a` in increasing order, the cells are the open intervals between
+consecutive entries (including the two unbounded ones), the singletons of the entries, and empty
+sets.
 
 ## Main definitions
 
-* `TauCeti.cmpCell a σ`: the points of a linear order whose comparisons with the entries of the
-  tuple `a` are prescribed by `σ`.
+* {forward}`TauCeti.cmpCell` of $`a` and $`\sigma`: the points of a linear order whose
+  comparisons with the entries of the tuple $`a` are prescribed by $`\sigma`.
 
 ## Main results
 
-* `TauCeti.mem_cmpCell_snoc`: the cells of an extended tuple are the cells of the original tuple
-  cut by the new point.
-* `TauCeti.cmpCell_snoc_elim0_of_gt`, `TauCeti.cmpCell_snoc_elim0_of_eq`,
-  `TauCeti.cmpCell_snoc_elim0_of_lt`: the cells of a single point `x` are `Set.Iio x`, `{x}` and
-  `Set.Ioi x`.
-* `StrictMono.mem_cmpCell_comp`: cells pull back along strictly monotone maps.
-* `TauCeti.cmpCell_snoc_snoc_of_ne`: off the cell of the new point, a cell of an extended tuple is
-  a whole cell of the original tuple or empty.
-* `TauCeti.cmpCellSnocOrderIso`: inside a cell of `a`, the cells of a point `p` are the cells of
-  `snoc a p`.
-* `TauCeti.cmpCellInlOrderIso`, `TauCeti.cmpCellInrOrderIso`: the cells of a point of `A ⊕ₗ B`
-  are ordered sums of a cell of that point in its summand and the other summand or `∅`.
+* {forward}`TauCeti.mem_cmpCell_snoc`: the cells of an extended tuple are the cells of the original
+  tuple cut by the new point.
+* {forward}`TauCeti.cmpCell_snoc_elim0_of_gt`, {forward}`TauCeti.cmpCell_snoc_elim0_of_eq`,
+  {forward}`TauCeti.cmpCell_snoc_elim0_of_lt`: the cells of a single point $`x` are {name}`Set.Iio`
+  of $`x`, {forward_lean}`({x} : Set M)` and {name}`Set.Ioi` of $`x`.
+* {forward}`StrictMono.mem_cmpCell_comp`: cells pull back along strictly monotone maps.
+* {forward}`TauCeti.cmpCell_snoc_snoc_of_ne`: off the cell of the new point, a cell of an extended
+  tuple is a whole cell of the original tuple or empty.
+* {forward}`TauCeti.cmpCellSnocOrderIso`: inside a cell of $`a`, the cells of a point $`p` are the
+  cells of $`\operatorname{snoc}(a, p)`.
+* {forward}`TauCeti.cmpCellInlOrderIso`, {forward}`TauCeti.cmpCellInrOrderIso`: the cells of a point
+  of {forward_lean}`A ⊕ₗ B` are ordered sums of a cell of that point in its summand and the other
+  summand or $`\emptyset`.
 -/
 
 public section
@@ -53,8 +58,8 @@ open Fin
 
 variable {M : Type w} {N : Type w'} [LinearOrder M] [LinearOrder N] {n : ℕ}
 
-/-- The cell of the comparison pattern `σ` for the tuple `a`: the points `z` with
-`cmp (a i) z = σ i` for every `i`. -/
+/-- The cell of the comparison pattern {lean}`σ` for the tuple {lean}`a`: the points $`z` with
+$`\operatorname{cmp}(a(i), z) = \sigma(i)` for every $`i`. -/
 def cmpCell (a : Fin n → M) (σ : Fin n → Ordering) : Set M :=
   {z | ∀ i, cmp (a i) z = σ i}
 
@@ -74,14 +79,14 @@ theorem mem_cmpCell_snoc {a : Fin n → M} {x z : M} {σ : Fin (n + 1) → Order
     z ∈ cmpCell (snoc a x) σ ↔ z ∈ cmpCell a (init σ) ∧ cmp x z = σ (last n) := by
   simp [forall_fin_succ', init]
 
-/-- The cells of a single point `x` are cut out by the comparison with `x`. -/
+/-- The cells of a single point {lean}`x` are cut out by the comparison with {lean}`x`. -/
 theorem mem_cmpCell_snoc_elim0 {x z : M} {τ : Fin 1 → Ordering} :
     z ∈ cmpCell (snoc (Fin.elim0 : Fin 0 → M) x) τ ↔ cmp x z = τ (last 0) := by
   rw [mem_cmpCell_snoc, cmpCell_fin_zero]
   exact and_iff_right (Set.mem_univ z)
 
-/-- Cells pull back along strictly monotone maps: `f z` lies in the cell of `f ∘ a` for `σ`
-exactly when `z` lies in the cell of `a` for `σ`. -/
+/-- Cells pull back along strictly monotone maps: {lean}`f z` lies in the cell of $`f \circ a` for
+{lean}`σ` exactly when {lean}`z` lies in the cell of {lean}`a` for {lean}`σ`. -/
 theorem _root_.StrictMono.mem_cmpCell_comp {f : M → N} (hf : StrictMono f) {a : Fin n → M}
     {σ : Fin n → Ordering} {z : M} : f z ∈ cmpCell (f ∘ a) σ ↔ z ∈ cmpCell a σ := by
   simp only [mem_cmpCell, Function.comp_apply, hf.cmp_map_eq]
@@ -93,19 +98,19 @@ theorem _root_.StrictMono.mem_cmpCell_snoc_elim0 {f : M → N} (hf : StrictMono 
       z ∈ cmpCell (snoc (Fin.elim0 : Fin 0 → M) x) τ := by
   rw [← hf.mem_cmpCell_comp, comp_snoc, Subsingleton.elim (f ∘ Fin.elim0) Fin.elim0]
 
-/-- The cell of a single point `x` below it is `Set.Iio x`. -/
+/-- The cell of a single point {lean}`x` below it is {lean}`Set.Iio x`. -/
 theorem cmpCell_snoc_elim0_of_gt {x : M} {τ : Fin 1 → Ordering} (h : τ (last 0) = .gt) :
     cmpCell (snoc (Fin.elim0 : Fin 0 → M) x) τ = Set.Iio x := by
   ext z
   rw [mem_cmpCell_snoc_elim0, h, cmp_eq_gt_iff, Set.mem_Iio]
 
-/-- The cell of a single point `x` at it is `{x}`. -/
+/-- The cell of a single point {lean}`x` at it is {forward_lean}`({x} : Set M)`. -/
 theorem cmpCell_snoc_elim0_of_eq {x : M} {τ : Fin 1 → Ordering} (h : τ (last 0) = .eq) :
     cmpCell (snoc (Fin.elim0 : Fin 0 → M) x) τ = {x} := by
   ext z
   rw [mem_cmpCell_snoc_elim0, h, cmp_eq_eq_iff, Set.mem_singleton_iff, eq_comm]
 
-/-- The cell of a single point `x` above it is `Set.Ioi x`. -/
+/-- The cell of a single point {lean}`x` above it is {lean}`Set.Ioi x`. -/
 theorem cmpCell_snoc_elim0_of_lt {x : M} {τ : Fin 1 → Ordering} (h : τ (last 0) = .lt) :
     cmpCell (snoc (Fin.elim0 : Fin 0 → M) x) τ = Set.Ioi x := by
   ext z
@@ -115,8 +120,8 @@ theorem cmpCell_snoc_elim0_of_lt {x : M} {τ : Fin 1 → Ordering} (h : τ (last
 theorem mem_cmpCell_cmp (a : Fin n → M) (x : M) : x ∈ cmpCell a (fun i => cmp (a i) x) :=
   fun _ => rfl
 
-/-- Off the cell of `x`, a cell of `snoc a x` is a whole cell of `a` or empty, according to a rule
-that only depends on the comparison patterns. -/
+/-- Off the cell of {lean}`x`, a cell of {forward_lean}`snoc a x` is a whole cell of {lean}`a` or
+empty, according to a rule that only depends on the comparison patterns. -/
 theorem cmpCell_snoc_snoc_of_ne {a : Fin n → M} {x : M} {σ₀ σ : Fin n → Ordering}
     {o : Ordering} {i : Fin n} (hx : x ∈ cmpCell a σ₀) (hi : σ i ≠ σ₀ i) :
     cmpCell (snoc a x) (snoc σ o) = if cmpOfNe (σ₀ i) (σ i) = o then cmpCell a σ else ∅ := by
@@ -128,7 +133,8 @@ theorem cmpCell_snoc_snoc_of_ne {a : Fin n → M} {x : M} {σ₀ σ : Fin n → 
   · exact ⟨And.left, fun hz => ⟨hz, (hcmp hz).trans h⟩⟩
   · exact iff_of_false (fun hz => h ((hcmp hz.1).symm.trans hz.2)) id
 
-/-- Inside the cell `cmpCell a σ`, the cells of a point `p` are the cells of `snoc a p`. -/
+/-- Inside the cell {lean}`cmpCell a σ`, the cells of a point {lean}`p` are the cells of
+{forward_lean}`snoc a p`. -/
 def cmpCellSnocOrderIso (a : Fin n → M) (σ : Fin n → Ordering) (p : cmpCell a σ)
     (τ : Fin 1 → Ordering) :
     cmpCell (snoc (Fin.elim0 : Fin 0 → cmpCell a σ) p) τ ≃o
@@ -144,14 +150,14 @@ def cmpCellSnocOrderIso (a : Fin n → M) (σ : Fin n → Ordering) (p : cmpCell
   right_inv _ := rfl
   map_rel_iff' := Iff.rfl
 
-/-- `cmpCellSnocOrderIso` does not change the underlying point. -/
+/-- {name}`cmpCellSnocOrderIso` does not change the underlying point. -/
 @[simp]
 theorem coe_cmpCellSnocOrderIso_apply (a : Fin n → M) (σ : Fin n → Ordering) (p : cmpCell a σ)
     (τ : Fin 1 → Ordering) (z : cmpCell (snoc (Fin.elim0 : Fin 0 → cmpCell a σ) p) τ) :
     (cmpCellSnocOrderIso a σ p τ z : M) = z.val.val :=
   (rfl)
 
-/-- The inverse of `cmpCellSnocOrderIso` does not change the underlying point. -/
+/-- The inverse of {name}`cmpCellSnocOrderIso` does not change the underlying point. -/
 @[simp]
 theorem coe_coe_cmpCellSnocOrderIso_symm_apply (a : Fin n → M) (σ : Fin n → Ordering)
     (p : cmpCell a σ) (τ : Fin 1 → Ordering) (z : cmpCell (snoc a (p : M)) (snoc σ (τ (last 0)))) :
@@ -162,8 +168,8 @@ section SumLex
 
 variable {A : Type*} {B : Type*} [LinearOrder A] [LinearOrder B]
 
-/-- The cells of a point of the left summand of `A ⊕ₗ B`: a cell of the point in `A`, followed by
-all of `B` or by nothing. -/
+/-- The cells of a point of the left summand of {lean}`A ⊕ₗ B`: a cell of the point in {lean}`A`,
+followed by all of {lean}`B` or by nothing. -/
 def cmpCellInlOrderIso (a : A) (τ : Fin 1 → Ordering) :
     cmpCell (snoc (Fin.elim0 : Fin 0 → A ⊕ₗ B) (toLex (Sum.inl a))) τ ≃o
       cmpCell (snoc (Fin.elim0 : Fin 0 → A) a) τ ⊕ₗ {_b : B | Ordering.lt = τ (last 0)} :=
@@ -174,8 +180,8 @@ def cmpCellInlOrderIso (a : A) (τ : Fin 1 → Ordering) :
     (Set.orderIsoOfEq {y | toLex (Sum.inr y) ∈ s} _ <| Set.ext fun y => by
       simp only [s, Set.mem_ofPred_eq, mem_cmpCell_snoc_elim0, (Sum.Lex.inl_lt_inr a y).cmp_eq_lt])
 
-/-- The cells of a point of the right summand of `A ⊕ₗ B`: all of `A` or nothing, followed by a
-cell of the point in `B`. -/
+/-- The cells of a point of the right summand of {lean}`A ⊕ₗ B`: all of {lean}`A` or nothing,
+followed by a cell of the point in {lean}`B`. -/
 def cmpCellInrOrderIso (b : B) (τ : Fin 1 → Ordering) :
     cmpCell (snoc (Fin.elim0 : Fin 0 → A ⊕ₗ B) (toLex (Sum.inr b))) τ ≃o
       {_a : A | Ordering.gt = τ (last 0)} ⊕ₗ cmpCell (snoc (Fin.elim0 : Fin 0 → B) b) τ :=
@@ -186,7 +192,7 @@ def cmpCellInrOrderIso (b : B) (τ : Fin 1 → Ordering) :
     (Set.orderIsoOfEq {y | toLex (Sum.inr y) ∈ s} _ <| Set.ext fun _ =>
       Sum.Lex.inr_strictMono.mem_cmpCell_snoc_elim0 (x := b))
 
-/-- `cmpCellInlOrderIso` sends a point of the left summand to the same point of `A`. -/
+/-- {name}`cmpCellInlOrderIso` sends a point of the left summand to the same point of {lean}`A`. -/
 @[simp]
 theorem cmpCellInlOrderIso_apply_inl (a x : A) (τ : Fin 1 → Ordering)
     (h : toLex (Sum.inl x) ∈ cmpCell (snoc (Fin.elim0 : Fin 0 → A ⊕ₗ B) (toLex (Sum.inl a))) τ) :
@@ -194,7 +200,7 @@ theorem cmpCellInlOrderIso_apply_inl (a x : A) (τ : Fin 1 → Ordering)
       toLex (Sum.inl ⟨x, Sum.Lex.inl_strictMono.mem_cmpCell_snoc_elim0.1 h⟩) :=
   by rw [cmpCellInlOrderIso, OrderIso.trans_apply, OrderIso.subtypeSumLex_apply_inl]; rfl
 
-/-- `cmpCellInlOrderIso` sends a point of the right summand to the same point of `B`. -/
+/-- {name}`cmpCellInlOrderIso` sends a point of the right summand to the same point of {lean}`B`. -/
 @[simp]
 theorem cmpCellInlOrderIso_apply_inr (a : A) (y : B) (τ : Fin 1 → Ordering)
     (h : toLex (Sum.inr y) ∈ cmpCell (snoc (Fin.elim0 : Fin 0 → A ⊕ₗ B) (toLex (Sum.inl a))) τ) :
@@ -203,7 +209,7 @@ theorem cmpCellInlOrderIso_apply_inr (a : A) (y : B) (τ : Fin 1 → Ordering)
         rwa [mem_cmpCell_snoc_elim0, (Sum.Lex.inl_lt_inr a y).cmp_eq_lt] at h⟩) :=
   by rw [cmpCellInlOrderIso, OrderIso.trans_apply, OrderIso.subtypeSumLex_apply_inr]; rfl
 
-/-- `cmpCellInrOrderIso` sends a point of the left summand to the same point of `A`. -/
+/-- {name}`cmpCellInrOrderIso` sends a point of the left summand to the same point of {lean}`A`. -/
 @[simp]
 theorem cmpCellInrOrderIso_apply_inl (b : B) (x : A) (τ : Fin 1 → Ordering)
     (h : toLex (Sum.inl x) ∈ cmpCell (snoc (Fin.elim0 : Fin 0 → A ⊕ₗ B) (toLex (Sum.inr b))) τ) :
@@ -212,7 +218,7 @@ theorem cmpCellInrOrderIso_apply_inl (b : B) (x : A) (τ : Fin 1 → Ordering)
         rwa [mem_cmpCell_snoc_elim0, (Sum.Lex.inl_lt_inr x b).cmp_eq_gt] at h⟩) :=
   by rw [cmpCellInrOrderIso, OrderIso.trans_apply, OrderIso.subtypeSumLex_apply_inl]; rfl
 
-/-- `cmpCellInrOrderIso` sends a point of the right summand to the same point of `B`. -/
+/-- {name}`cmpCellInrOrderIso` sends a point of the right summand to the same point of {lean}`B`. -/
 @[simp]
 theorem cmpCellInrOrderIso_apply_inr (b y : B) (τ : Fin 1 → Ordering)
     (h : toLex (Sum.inr y) ∈ cmpCell (snoc (Fin.elim0 : Fin 0 → A ⊕ₗ B) (toLex (Sum.inr b))) τ) :

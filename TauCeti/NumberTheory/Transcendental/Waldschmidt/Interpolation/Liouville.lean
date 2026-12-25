@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import TauCeti.NumberTheory.Transcendental.Waldschmidt.Interpolation.Data
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.EqOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Liouville reduction of a short rational coefficient relation
@@ -15,43 +18,48 @@ import TauCeti.Analysis.SpecialFunctions.Complex.Exp.EqOne
 In the rank argument of Waldschmidt's proof of his lower bound for linear forms in logarithms
 (W00 §9.2.3, §9.3.2), the normalized linear form is
 
-`Λ = β₀ + β₁ λ₁ + ⋯ + β_{m-1} λ_{m-1} - λₘ`,
+$`\Lambda = \beta_0 + \beta_1 \lambda_1 + \cdots + \beta_{m-1} \lambda_{m-1} - \lambda_m`,
 
-with coefficient vector `c = (β₁, …, β_{m-1}, -1)`. One excluded case of the zero estimate is
-`β₀ = 0` together with a nonzero integral vector `s` (a sum of differences of grid indices) on
-the line `ℂ c`. Such an `s` is a short rational coefficient relation: `sₘ ≠ 0` and
-`β_k = -s_k / sₘ`, so that
+with coefficient vector $`c = (\beta_1, \ldots, \beta_{m-1}, -1)`. One excluded case of the zero
+estimate is $`\beta_0 = 0` together with a nonzero integral vector $`s` (a sum of differences of
+grid indices) on the line $`\mathbb{C} c`. Such an $`s` is a short rational coefficient relation:
+$`s_m \ne 0` and $`\beta_k = -s_k / s_m`, so that
 
-`sₘ Λ = -(s₁ λ₁ + ⋯ + sₘ λₘ)`, i.e. `exp(-sₘ Λ) = α₁ ^ s₁ ⋯ αₘ ^ sₘ`,
+$`s_m \Lambda = -(s_1 \lambda_1 + \cdots + s_m \lambda_m)`, i.e.
+$`\exp(-s_m \Lambda) = \alpha_1^{s_1} \cdots \alpha_m^{s_m}`,
 
-where `αⱼ = exp λⱼ`. A lower bound `δ ≤ |α^s - 1|`, which Liouville's inequality
-`NumberField.exp_neg_le_norm_prod_zpow_sub_one_of_le` supplies when the `αⱼ` are algebraic and
-`α^s ≠ 1`, then bounds `|Λ|` from below; when `α^s = 1`, the number `sₘ Λ` is a nonzero multiple
-of `2πi` as soon as `Λ ≠ 0`. Either way `|Λ|` cannot be as small as the measure assumes, which
-rules the case out.
+where $`\alpha_j = \exp(\lambda_j)`. A lower bound $`\delta \le |\alpha^s - 1|`, which Liouville's
+inequality
+{name (scope := "TauCeti.NumberTheory.Height.FundamentalInequality")}`NumberField.exp_neg_le_norm_prod_zpow_sub_one_of_le`
+supplies when the $`\alpha_j` are algebraic and $`\alpha^s \ne 1`, then bounds $`|\Lambda|` from
+below; when $`\alpha^s = 1`, the number $`s_m \Lambda` is a nonzero multiple of $`2\pi i` as soon as
+$`\Lambda \ne 0`. Either way $`|\Lambda|` cannot be as small as the measure assumes, which rules the
+case out.
 
-Throughout, `m = n + 1`, with the indexing conventions of
-`TauCeti.NumberTheory.Transcendental.Waldschmidt.Interpolation.Data`.
+Throughout, $`m = n + 1`, with the indexing conventions of
+{module}`TauCeti.NumberTheory.Transcendental.Waldschmidt.Interpolation.Data`.
 
 ## Main results
 
-* `TauCeti.eq_neg_div_of_intCast_mem_span_snoc`: a nonzero integral vector on the line through
-  the coefficient vector has nonzero last coordinate `sₘ`, and `β_k = -s_k / sₘ`.
-* `TauCeti.intCast_mul_waldschmidtLinearForm_eq_neg_sum`,
-  `TauCeti.exp_neg_intCast_mul_waldschmidtLinearForm`: for such a relation with `β₀ = 0`,
-  `sₘ Λ = -(s₁ λ₁ + ⋯ + sₘ λₘ)` and `exp(-sₘ Λ) = α^s`.
-* `TauCeti.min_one_div_two_le_norm_intCast_mul_waldschmidtLinearForm`: a lower bound
-  `δ ≤ |α^s - 1|` gives `min 1 (δ / 2) ≤ |sₘ Λ|`.
-* `TauCeti.two_mul_pi_le_norm_intCast_mul_waldschmidtLinearForm`: if `α^s = 1` and `Λ ≠ 0`, then
-  `2π ≤ |sₘ Λ|`.
-* `TauCeti.min_one_div_two_le_norm_intCast_mul_waldschmidtLinearForm_of_ne_zero`: both cases
-  together, under `Λ ≠ 0`.
-* `TauCeti.min_one_div_two_le_norm_intCast_mul_waldschmidtLinearForm_of_mem_span`: the same bound
-  `min 1 (δ / 2) ≤ |sₘ| |Λ|`, starting from a nonzero integral vector on the line `ℂ c`.
+* {forward}`TauCeti.eq_neg_div_of_intCast_mem_span_snoc`: a nonzero integral vector on the line
+  through the coefficient vector has nonzero last coordinate $`s_m`, and $`\beta_k = -s_k / s_m`.
+* {forward}`TauCeti.intCast_mul_waldschmidtLinearForm_eq_neg_sum`,
+  {forward}`TauCeti.exp_neg_intCast_mul_waldschmidtLinearForm`: for such a relation with
+  $`\beta_0 = 0`, $`s_m \Lambda = -(s_1 \lambda_1 + \cdots + s_m \lambda_m)` and
+  $`\exp(-s_m \Lambda) = \alpha^s`.
+* {forward}`TauCeti.min_one_div_two_le_norm_intCast_mul_waldschmidtLinearForm`: a lower bound
+  $`\delta \le |\alpha^s - 1|` gives $`\min 1 (\delta / 2) \le |s_m \Lambda|`.
+* {forward}`TauCeti.two_mul_pi_le_norm_intCast_mul_waldschmidtLinearForm`: if $`\alpha^s = 1` and
+  $`\Lambda \ne 0`, then $`2\pi \le |s_m \Lambda|`.
+* {forward}`TauCeti.min_one_div_two_le_norm_intCast_mul_waldschmidtLinearForm_of_ne_zero`: both
+  cases together, under $`\Lambda \ne 0`.
+* {forward}`TauCeti.min_one_div_two_le_norm_intCast_mul_waldschmidtLinearForm_of_mem_span`: the same
+  bound $`\min 1 (\delta / 2) \le |s_m| |\Lambda|`, starting from a nonzero integral vector on the
+  line $`\mathbb{C} c`.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Springer (2000),
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Springer (2000),
   §9.2.3 and §9.3.2, Step 2.
 -/
 
@@ -63,9 +71,9 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- A nonzero integral vector `s` on the line through the coefficient vector
-`c = (β₁, …, β_{m-1}, -1)` is a short rational coefficient relation: its last coordinate `sₘ` is
-nonzero and `β_k = -s_k / sₘ` for `1 ≤ k < m`. -/
+/-- A nonzero integral vector {lean}`s` on the line through the coefficient vector
+$`c = (\beta_1, \ldots, \beta_{m-1}, -1)` is a short rational coefficient relation: its last
+coordinate $`s_m` is nonzero and $`\beta_k = -s_k / s_m` for $`1 \le k < m`. -/
 theorem eq_neg_div_of_intCast_mem_span_snoc {K : Type*} [Field K] [CharZero K]
     (b : Fin (n + 1) → K) {s : Fin (n + 1) → ℤ} (hs : s ≠ 0)
     (hmem : (fun i ↦ (s i : K)) ∈ K ∙ Fin.snoc (fun k : Fin n ↦ b k.succ) (-1)) :
@@ -81,9 +89,11 @@ theorem eq_neg_div_of_intCast_mem_span_snoc {K : Type*} [Field K] [CharZero K]
   rw [eq_div_iff (Int.cast_ne_zero.2 hlast), this]
   ring
 
-/-- A short rational coefficient relation turns the linear form into an integral one: if `β₀ = 0`
-and `β_k = -s_k / sₘ` for `1 ≤ k < m` (as `TauCeti.eq_neg_div_of_intCast_mem_span_snoc`
-provides), then `sₘ Λ = -(s₁ λ₁ + ⋯ + sₘ λₘ)`. -/
+/-- A short rational coefficient relation turns the linear form into an integral one: if
+$`\beta_0 = 0` and $`\beta_k = -s_k / s_m` for $`1 \le k < m` (as
+{name}`TauCeti.eq_neg_div_of_intCast_mem_span_snoc` provides), then
+$`s_m \Lambda = -(s_1 \lambda_1 + \cdots + s_m \lambda_m)`.
+-/
 theorem intCast_mul_waldschmidtLinearForm_eq_neg_sum (l b : Fin (n + 1) → ℂ)
     {s : Fin (n + 1) → ℤ} (hlast : s (Fin.last n) ≠ 0) (hb₀ : b 0 = 0)
     (hb : ∀ k : Fin n, b k.succ = -(s k.castSucc : ℂ) / s (Fin.last n)) :
@@ -95,9 +105,10 @@ theorem intCast_mul_waldschmidtLinearForm_eq_neg_sum (l b : Fin (n + 1) → ℂ)
   simp only [RingHom.id_apply, zero_add] at h
   rw [hb', h, neg_mul, neg_neg]
 
-/-- The exponential form of `TauCeti.intCast_mul_waldschmidtLinearForm_eq_neg_sum`: for a short
-rational coefficient relation with `β₀ = 0`, `exp(-sₘ Λ) = α₁ ^ s₁ ⋯ αₘ ^ sₘ` with
-`αⱼ = exp λⱼ`. So `Λ ≠ 0` as soon as `α^s ≠ 1`. -/
+/-- The exponential form of {name}`TauCeti.intCast_mul_waldschmidtLinearForm_eq_neg_sum`: for a
+short rational coefficient relation with $`\beta_0 = 0`,
+$`\exp(-s_m \Lambda) = \alpha_1^{s_1} \cdots \alpha_m^{s_m}` with $`\alpha_j = \exp(\lambda_j)`. So
+$`\Lambda \ne 0` as soon as $`\alpha^s \ne 1`. -/
 theorem exp_neg_intCast_mul_waldschmidtLinearForm (l b : Fin (n + 1) → ℂ)
     {s : Fin (n + 1) → ℤ} (hlast : s (Fin.last n) ≠ 0) (hb₀ : b 0 = 0)
     (hb : ∀ k : Fin n, b k.succ = -(s k.castSucc : ℂ) / s (Fin.last n)) :
@@ -105,11 +116,12 @@ theorem exp_neg_intCast_mul_waldschmidtLinearForm (l b : Fin (n + 1) → ℂ)
   rw [intCast_mul_waldschmidtLinearForm_eq_neg_sum l b hlast hb₀ hb, neg_neg, Complex.exp_sum]
   exact prod_congr rfl fun j _ ↦ Complex.exp_intCast_mul (s j) (l j)
 
-/-- A lower bound `δ ≤ |α^s - 1|` (for instance Liouville's inequality,
-`NumberField.exp_neg_le_norm_prod_zpow_sub_one_of_le`) bounds the linear form of a short rational
-coefficient relation with `β₀ = 0` from below: `min 1 (δ / 2) ≤ |sₘ Λ|`. This is because
-`exp(-sₘ Λ) = α^s` (`TauCeti.exp_neg_intCast_mul_waldschmidtLinearForm`) and
-`|exp z - 1| ≤ 2 |z|` for `|z| ≤ 1`. -/
+/-- A lower bound $`\delta \le |\alpha^s - 1|` (for instance Liouville's inequality,
+{name (scope := "TauCeti.NumberTheory.Height.FundamentalInequality")}`NumberField.exp_neg_le_norm_prod_zpow_sub_one_of_le`)
+bounds the linear form of a short rational coefficient relation with $`\beta_0 = 0` from below:
+$`\min 1 (\delta / 2) \le |s_m \Lambda|`. This is because $`\exp(-s_m \Lambda) = \alpha^s`
+({name}`TauCeti.exp_neg_intCast_mul_waldschmidtLinearForm`) and $`|\exp z - 1| \le 2 |z|` for
+$`|z| \le 1`. -/
 theorem min_one_div_two_le_norm_intCast_mul_waldschmidtLinearForm (l b : Fin (n + 1) → ℂ)
     {s : Fin (n + 1) → ℤ} (hlast : s (Fin.last n) ≠ 0) (hb₀ : b 0 = 0)
     (hb : ∀ k : Fin n, b k.succ = -(s k.castSucc : ℂ) / s (Fin.last n)) {δ : ℝ}
@@ -122,9 +134,10 @@ theorem min_one_div_two_le_norm_intCast_mul_waldschmidtLinearForm (l b : Fin (n 
     exact hδ.trans (Complex.norm_exp_sub_one_le ((norm_neg _).trans_le h))
   · exact min_le_of_left_le h.le
 
-/-- The case `α^s = 1` of the Liouville reduction: for a short rational coefficient relation with
-`β₀ = 0`, `α₁ ^ s₁ ⋯ αₘ ^ sₘ = 1` and `Λ ≠ 0`, the number `sₘ Λ` is a nonzero multiple of `2πi`
-(`TauCeti.exp_neg_intCast_mul_waldschmidtLinearForm`), so `2π ≤ |sₘ Λ|`. -/
+/-- The case $`\alpha^s = 1` of the Liouville reduction: for a short rational coefficient relation
+with $`\beta_0 = 0`, $`\alpha_1^{s_1} \cdots \alpha_m^{s_m} = 1` and $`\Lambda \ne 0`, the number
+$`s_m \Lambda` is a nonzero multiple of $`2\pi i`
+({name}`TauCeti.exp_neg_intCast_mul_waldschmidtLinearForm`), so $`2\pi \le |s_m \Lambda|`. -/
 theorem two_mul_pi_le_norm_intCast_mul_waldschmidtLinearForm (l b : Fin (n + 1) → ℂ)
     {s : Fin (n + 1) → ℤ} (hlast : s (Fin.last n) ≠ 0) (hb₀ : b 0 = 0)
     (hb : ∀ k : Fin n, b k.succ = -(s k.castSucc : ℂ) / s (Fin.last n))
@@ -135,10 +148,11 @@ theorem two_mul_pi_le_norm_intCast_mul_waldschmidtLinearForm (l b : Fin (n + 1) 
     ((exp_neg_intCast_mul_waldschmidtLinearForm l b hlast hb₀ hb).trans hα)
     (by rwa [norm_neg]))
 
-/-- The Liouville reduction of a short rational coefficient relation with `β₀ = 0`, both cases
-together: if `Λ ≠ 0` and `δ ≤ |α^s - 1|` whenever `α^s ≠ 1` (for instance by Liouville's
-inequality, `NumberField.exp_neg_le_norm_prod_zpow_sub_one_of_le`), then
-`min 1 (δ / 2) ≤ |sₘ Λ|`. -/
+/-- The Liouville reduction of a short rational coefficient relation with $`\beta_0 = 0`, both cases
+together: if $`\Lambda \ne 0` and $`\delta \le |\alpha^s - 1|` whenever $`\alpha^s \ne 1` (for
+instance by Liouville's inequality,
+{name (scope := "TauCeti.NumberTheory.Height.FundamentalInequality")}`NumberField.exp_neg_le_norm_prod_zpow_sub_one_of_le`),
+then $`\min 1 (\delta / 2) \le |s_m \Lambda|`. -/
 theorem min_one_div_two_le_norm_intCast_mul_waldschmidtLinearForm_of_ne_zero
     (l b : Fin (n + 1) → ℂ) {s : Fin (n + 1) → ℤ} (hlast : s (Fin.last n) ≠ 0) (hb₀ : b 0 = 0)
     (hb : ∀ k : Fin n, b k.succ = -(s k.castSucc : ℂ) / s (Fin.last n))
@@ -151,10 +165,11 @@ theorem min_one_div_two_le_norm_intCast_mul_waldschmidtLinearForm_of_ne_zero
     linarith [Real.two_le_pi]
   · exact min_one_div_two_le_norm_intCast_mul_waldschmidtLinearForm l b hlast hb₀ hb (hδ hα)
 
-/-- The Liouville reduction in the form the excluded case `β₀ = 0`, `(S - S)[2] ∩ ℂ c ≠ {0}`
-presents it: a nonzero integral vector `s` on the line through `c = (β₁, …, β_{m-1}, -1)` has
-`sₘ ≠ 0`, and if `Λ ≠ 0` and `δ ≤ |α^s - 1|` whenever `α^s ≠ 1`, then
-`min 1 (δ / 2) ≤ |sₘ| |Λ|`. -/
+/-- The Liouville reduction in the form the excluded case $`\beta_0 = 0`,
+$`(S - S)[2] \cap \mathbb{C} c \ne \{0\}` presents it: a nonzero integral vector {lean}`s` on the
+line through $`c = (\beta_1, \ldots, \beta_{m-1}, -1)` has $`s_m \ne 0`, and if $`\Lambda \ne 0` and
+$`\delta \le |\alpha^s - 1|` whenever $`\alpha^s \ne 1`, then
+$`\min 1 (\delta / 2) \le |s_m| |\Lambda|`. -/
 theorem min_one_div_two_le_norm_intCast_mul_waldschmidtLinearForm_of_mem_span
     (l b : Fin (n + 1) → ℂ) {s : Fin (n + 1) → ℤ} (hs : s ≠ 0)
     (hmem : (fun i ↦ (s i : ℂ)) ∈ ℂ ∙ Fin.snoc (fun k : Fin n ↦ b k.succ) (-1)) (hb₀ : b 0 = 0)

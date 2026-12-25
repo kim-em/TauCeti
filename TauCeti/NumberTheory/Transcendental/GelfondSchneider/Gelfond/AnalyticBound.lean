@@ -7,52 +7,58 @@ module
 
 public import TauCeti.Analysis.Complex.Schwarz
 public import TauCeti.NumberTheory.Transcendental.GelfondSchneider.Gelfond.Auxiliary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The analytic upper bound for the value of Gelfond's auxiliary function
 
-Let `λ, β ∈ ℂ`, let `m ≥ 1` and let `q ^ 2 ≤ 2 m n` (in the application `q ^ 2 = 2 m n`).
-Gelfond's auxiliary function is
+Let $`\lambda, \beta \in \mathbb{C}`, let $`m \ge 1` and let $`q^2 \le 2 m n` (in the application
+$`q^2 = 2 m n`). Gelfond's auxiliary function is
 
-`R(z) = ∑_{a, b = 1}^{q} η_{ab} exp ((a + b β) λ z)`,
+$`R(z) = \sum_{a, b = 1}^{q} \eta_{ab} \exp((a + b \beta) \lambda z)`,,
 
-whose coefficients are produced by Siegel's lemma with `|η_{ab}| ≤ c ^ n n ^ ((n + 1) / 2)`
-(`RingHom.exists_gelfond_auxiliary`). Suppose that `R` vanishes to order `r ≥ n` at each of the
-points `1, …, m`. This file proves that the derivative of order `r` at any of these points `t₀`
-is small:
+whose coefficients are produced by Siegel's lemma with $`|\eta_{ab}| \le c^n n^{(n + 1) / 2}`
+({name}`RingHom.exists_gelfond_auxiliary`). Suppose that $`R` vanishes to order $`r \ge n` at each
+of the points $`1, \ldots, m`. This file proves that the derivative of order $`r` at any of these
+points $`t_0` is small:
 
-`|R⁽ʳ⁾(t₀)| ≤ c₃ ^ r r ^ (((3 - m) r + 1) / 2)`
+$`|R^{(r)}(t_0)| \le c_3^r r^{((3 - m) r + 1) / 2}`
 
-for a constant `c₃` depending only on `λ`, `β`, `m` and `c`. This is the analytic half of the
-final contradiction in Gelfond's proof of the Gelfond–Schneider theorem: when `r` is the order of
-the first nonvanishing derivative (`RingHom.exists_iteratedDeriv_gelfond_auxiliary_ne_zero`), the
-value is `R⁽ʳ⁾(t₀) = λ ^ r σ ρ` for a nonzero algebraic number `ρ`, and Liouville's lower bound
-`|σ ρ| ≥ c₂ ^ (-r) r ^ (-(h - 1) (r + 1))` (`TauCeti.exists_one_le_pow_mul_norm_gelfond_value`)
-contradicts the upper bound below once `m = 2 h + 2` and `r` is large.
+for a constant $`c_3` depending only on $`\lambda`, $`\beta`, $`m` and $`c`. This is the analytic
+half of the final contradiction in Gelfond's proof of the Gelfond–Schneider theorem: when $`r` is
+the order of the first nonvanishing derivative
+({name}`RingHom.exists_iteratedDeriv_gelfond_auxiliary_ne_zero`), the value is
+$`R^{(r)}(t_0) = \lambda^r \sigma \rho` for a nonzero algebraic number $`\rho`, and Liouville's
+lower bound $`|\sigma \rho| \ge c_2^{-r} r^{-(h - 1) (r + 1)}`
+({name (scope := "TauCeti.NumberTheory.Transcendental.GelfondSchneider.Gelfond.Value")}`TauCeti.exists_one_le_pow_mul_norm_gelfond_value`)
+contradicts the upper bound below once $`m = 2 h + 2` and $`r` is large.
 
-**Proof.** Apply Schwarz's lemma for the first nonvanishing derivative
-(`TauCeti.norm_iteratedDeriv_le_mul_prod_div_pow`) on the disc of radius `T = 3 m √r` centred at
-`0`, with the `m` zeros `1, …, m` of order `r`. On the circle,
-`|R| ≤ q ^ 2 A exp (q (1 + |β|) |λ| T)`, where `A` bounds the coefficients; since `q √r ≤ 2 m r`
-this is `O(1) ^ r r ^ ((r + 1) / 2)`.
-The zero `t₀` contributes `r! / (T - t₀) ^ r ≤ r ^ r / √r ^ r`, and each of the other `m - 1`
-zeros a factor `(|t₀ - t| / (T - t)) ^ r ≤ √r ^ (-r)`. Altogether
-`|R⁽ʳ⁾(t₀)| ≤ O(1) ^ r r ^ (r + (r + 1) / 2 - m r / 2)`.
+*Proof.* Apply Schwarz's lemma for the first nonvanishing derivative
+({name}`TauCeti.norm_iteratedDeriv_le_mul_prod_div_pow`) on the disc of radius $`T = 3 m \sqrt{r}`
+centred at $`0`, with the $`m` zeros $`1, \ldots, m` of order $`r`. On the circle,
+$`|R| \le q^2 A \exp(q (1 + |\beta|) |\lambda| T)`, where $`A` bounds the coefficients; since
+$`q \sqrt{r} \le 2 m r` this is $`O(1)^r r^{(r + 1) / 2}`. The zero $`t_0` contributes
+$`r! / (T - t_0)^r \le r^r / \sqrt{r}^r`, and each of the other $`m - 1` zeros a factor
+$`(|t_0 - t| / (T - t))^r \le \sqrt{r}^{-r}`. Altogether
+$`|R^{(r)}(t_0)| \le O(1)^r r^{r + (r + 1) / 2 - m r / 2}`.
 
 ## Main results
 
-* `TauCeti.exists_norm_iteratedDeriv_gelfond_auxiliary_le`: the bound above for `R⁽ʳ⁾(t₀)`, with
-  complex coefficients `η_{ab}`.
-* `RingHom.exists_norm_gelfond_value_le`: the algebraic form. For a ring homomorphism `σ` to `ℂ`
-  with `σ α = exp λ`, `σ γ = exp (σ β λ)` and `λ ≠ 0`, if the values
-  `y_k(t) = ∑_{a, b} η_{ab} (a + b β) ^ k α ^ (a t) γ ^ (b t)` vanish for `k < r` and `1 ≤ t ≤ m`,
-  then `|σ y_r(t₀)| ≤ c₃ ^ r r ^ (((3 - m) r + 1) / 2)`.
+* {forward}`TauCeti.exists_norm_iteratedDeriv_gelfond_auxiliary_le`: the bound above for
+  $`R^{(r)}(t_0)`, with complex coefficients $`\eta_{ab}`.
+* {forward}`RingHom.exists_norm_gelfond_value_le`: the algebraic form. For a ring homomorphism
+  $`\sigma` to $`\mathbb{C}` with $`\sigma(\alpha) = \exp(\lambda)`,
+  $`\sigma(\gamma) = \exp(\sigma(\beta) \lambda)` and $`\lambda \ne 0`, if the values
+  $`y_k(t) = \sum_{a, b} \eta_{ab} (a + b \beta)^k \alpha^{a t} \gamma^{b t}` vanish for $`k < r`
+  and $`1 \le t \le m`, then $`|\sigma y_r(t_0)| \le c_3^r r^{((3 - m) r + 1) / 2}`.
 
 ## References
 
-* M. Karatarakis and F. Wiedijk, *A formalization of the Gelfond–Schneider theorem*,
+* M. Karatarakis and F. Wiedijk, _A formalization of the Gelfond–Schneider theorem_,
   arXiv:2603.24823 (2026), §3.
-* K. Soundararajan (notes by I. Petrow), *Transcendental number theory*, Stanford Math 249A
+* K. Soundararajan (notes by I. Petrow), _Transcendental number theory_, Stanford Math 249A
   course notes (2011).
 -/
 
@@ -62,8 +68,8 @@ open Finset Metric
 
 namespace TauCeti
 
-/-- The bound for Gelfond's auxiliary function on a disc: if `‖η_{ab}‖ ≤ A` and `‖w‖ ≤ T`, then
-`‖R w‖ ≤ q ^ 2 A exp (q (1 + ‖β‖) ‖λ‖ T)`. -/
+/-- The bound for Gelfond's auxiliary function on a disc: if $`\|\eta_{ab}\| \le A` and
+$`\|w\| \le T`, then $`\|R(w)\| \le q^2 A \exp(q (1 + \|\beta\|) \|\lambda\| T)`. -/
 private theorem norm_gelfond_auxiliary_le (l β : ℂ) {q : ℕ} {η : Fin q → Fin q → ℂ} {A T : ℝ}
     (hη : ∀ a b, ‖η a b‖ ≤ A) {w : ℂ} (hw : ‖w‖ ≤ T) :
     ‖∑ a, ∑ b, η a b * Complex.exp ((((a + 1 : ℕ) : ℂ) + (b + 1 : ℕ) * β) * l * w)‖ ≤
@@ -95,10 +101,10 @@ private theorem norm_gelfond_auxiliary_le (l β : ℂ) {q : ℕ} {η : Fin q →
         push_cast
         ring
 
-/-- On the disc of radius `3 m √r`, Gelfond's auxiliary function with
-`‖η_{ab}‖ ≤ c ^ n n ^ ((n + 1) / 2)`, `q ^ 2 ≤ 2 m n` and `1 ≤ n ≤ r` is bounded by
-`2 m r c' ^ r √r ^ (r + 1) E ^ r`, where `c' = max 1 |c|` and
-`E = exp ((1 + ‖β‖) ‖λ‖ 6 m ^ 2)`. -/
+/-- On the disc of radius $`3 m \sqrt{r}`, Gelfond's auxiliary function with
+$`\|\eta_{ab}\| \le c^n n^{(n + 1) / 2}`, $`q^2 \le 2 m n` and $`1 \le n \le r` is bounded by
+$`2 m r c'^r \sqrt{r}^{r + 1} E^r`, where $`c' = \max(1, |c|)` and
+$`E = \exp((1 + \|\beta\|) \|\lambda\| 6 m^2)`. -/
 private theorem norm_gelfond_auxiliary_le_sqrt (l β : ℂ) (c : ℝ) {m n q r : ℕ}
     {η : Fin q → Fin q → ℂ} (hm : 1 ≤ m) (hn : 1 ≤ n) (hq : q ^ 2 ≤ 2 * m * n) (hnr : n ≤ r)
     (hη : ∀ a b, ‖η a b‖ ≤ c ^ n * (n : ℝ) ^ (((n : ℝ) + 1) / 2)) {w : ℂ}
@@ -148,15 +154,15 @@ private theorem norm_gelfond_auxiliary_le_sqrt (l β : ℂ) (c : ℝ) {m n q r :
   refine (norm_gelfond_auxiliary_le l β (fun a b ↦ (hη a b).trans hA) hw).trans ?_
   gcongr
 
-/-- The natural numbers `1, …, m`, viewed in `ℂ`, have norm at most `m`. -/
+/-- The natural numbers $`1, \ldots, m`, viewed in $`\mathbb{C}`, have norm at most {lean}`m`. -/
 private theorem norm_le_of_mem_image_Icc {m : ℕ} {x : ℂ}
     (hx : x ∈ (Icc 1 m).image fun t : ℕ ↦ (t : ℂ)) : ‖x‖ ≤ m := by
   obtain ⟨t, ht, rfl⟩ := mem_image.mp hx
   rw [Complex.norm_natCast]
   exact_mod_cast (mem_Icc.mp ht).2
 
-/-- The zeros `1, …, m` other than `t₀` contribute a product of factors
-`(|t₀ - x| / (3 m S - |x|)) ^ r`, each at most `S⁻¹ ^ r` when `1 ≤ S`. -/
+/-- The zeros $`1, \ldots, m` other than {lean}`t₀` contribute a product of factors
+$`(|t_0 - x| / (3 m S - |x|))^r`, each at most $`{S^{-1}}^r` when $`1 \le S`. -/
 private theorem prod_erase_norm_sub_div_pow_le {m r t₀ : ℕ} {S : ℝ} (hS : 1 ≤ S)
     (ht₀ : t₀ ∈ Icc 1 m) :
     ∏ x ∈ ((Icc 1 m).image fun t : ℕ ↦ (t : ℂ)).erase (t₀ : ℂ),
@@ -193,11 +199,12 @@ private theorem prod_erase_norm_sub_div_pow_le {m r t₀ : ℕ} {S : ℝ} (hS : 
   refine (prod_le_prod₀ hnonneg hfactor).trans_eq ?_
   rw [prod_const, hcard, ← pow_mul]
 
-/-- Schwarz's lemma at the zeros `1, …, m`: if `f` is entire, bounded by `M` on the circle of
-radius `3 m √r`, and vanishes to order `r ≥ 1` at each of the points `1, …, m`, then
-`‖f⁽ʳ⁾(t₀)‖ √r ^ (m r) ≤ r! M` for every `1 ≤ t₀ ≤ m`. The zero `t₀` contributes the factor
-`r! / (3 m √r - t₀) ^ r ≤ r! / √r ^ r`, and each of the other `m - 1` zeros `t` a factor
-`(|t₀ - t| / (3 m √r - t)) ^ r ≤ √r ^ (-r)`. -/
+/-- Schwarz's lemma at the zeros $`1, \ldots, m`: if {lean}`f` is entire, bounded by {lean}`M` on
+the circle of radius $`3 m \sqrt{r}`, and vanishes to order $`r \ge 1` at each of the points
+$`1, \ldots, m`, then $`\|f^{(r)}(t_0)\| \sqrt{r}^{m r} \le r! M` for every $`1 \le t_0 \le m`. The
+zero {lean}`t₀` contributes the factor $`r! / (3 m \sqrt{r} - t_0)^r \le r! / \sqrt{r}^r`, and each
+of the other $`m - 1` zeros $`t` a factor $`(|t_0 - t| / (3 m \sqrt{r} - t))^r \le \sqrt{r}^{-r}`.
+-/
 private theorem norm_iteratedDeriv_mul_sqrt_pow_le {f : ℂ → ℂ} (hf : ∀ z, AnalyticAt ℂ f z)
     {m r t₀ : ℕ} {M : ℝ} (hr : 1 ≤ r)
     (hzero : ∀ k < r, ∀ t ∈ Icc 1 m, iteratedDeriv k f t = 0) (ht₀ : t₀ ∈ Icc 1 m)
@@ -243,9 +250,10 @@ private theorem norm_iteratedDeriv_mul_sqrt_pow_le {f : ℂ → ℂ} (hf : ∀ z
         rw [inv_pow]
         field_simp
 
-/-- The arithmetic of Gelfond's upper bound: if `D √r ^ (m r) ≤ r! 2 m r c' ^ r √r ^ (r + 1) E ^ r`
-with `m, r ≥ 1` and `c', E ≥ 1`, then `D ≤ (4 (m + 1) c' E) ^ r r ^ (((3 - m) r + 1) / 2)`, using
-`r! ≤ r ^ r = √r ^ (2 r)` and `2 m r ≤ (4 (m + 1)) ^ r`. -/
+/-- The arithmetic of Gelfond's upper bound: if
+$`D \sqrt{r}^{m r} \le r! 2 m r c'^r \sqrt{r}^{r + 1} E^r` with $`m, r \ge 1` and $`c', E \ge 1`,
+then $`D \le (4 (m + 1) c' E)^r r^{((3 - m) r + 1) / 2}`, using $`r! \le r^r = \sqrt{r}^{2 r}` and
+$`2 m r \le (4 (m + 1))^r`. -/
 private theorem le_pow_mul_rpow_of_mul_sqrt_pow_le {D c' E : ℝ} {m r : ℕ} (hm : 1 ≤ m)
     (hr : 1 ≤ r) (hD : D * √(r : ℝ) ^ (m * r) ≤
       r.factorial * (2 * m * r * (c' ^ r * √(r : ℝ) ^ (r + 1) * E ^ r)))
@@ -283,12 +291,13 @@ private theorem le_pow_mul_rpow_of_mul_sqrt_pow_le {D c' E : ℝ} {m r : ℕ} (h
   rw [hrpow, mul_div_assoc', le_div_iff₀ (by positivity)]
   exact hfinal
 
-/-- **The analytic upper bound for Gelfond's auxiliary function** (Karatarakis–Wiedijk, §3).
-Let `λ, β ∈ ℂ`, `m ∈ ℕ` and `c ∈ ℝ`. There is `c₃ ≥ 1` with the following property. Let `n ≥ 1`,
-`q ^ 2 ≤ 2 m n` and `r ≥ n`, let `η_{ab} ∈ ℂ`, `a, b < q`, satisfy
-`‖η_{ab}‖ ≤ c ^ n n ^ ((n + 1) / 2)`, and suppose that
-`R(z) = ∑_{a, b} η_{ab} exp (((a + 1) + (b + 1) β) λ z)` vanishes to order `r` at each of the
-points `1, …, m`. Then `‖R⁽ʳ⁾(t₀)‖ ≤ c₃ ^ r r ^ (((3 - m) r + 1) / 2)` for every `1 ≤ t₀ ≤ m`. -/
+/-- *The analytic upper bound for Gelfond's auxiliary function* (Karatarakis–Wiedijk, §3). Let
+$`\lambda, \beta \in \mathbb{C}`, $`m \in \mathbb{N}` and $`c \in \mathbb{R}`. There is $`c_3 \ge 1`
+with the following property. Let $`n \ge 1`, $`q^2 \le 2 m n` and $`r \ge n`, let
+$`\eta_{ab} \in \mathbb{C}`, $`a, b < q`, satisfy $`\|\eta_{ab}\| \le c^n n^{(n + 1) / 2}`, and
+suppose that $`R(z) = \sum_{a, b} \eta_{ab} \exp(((a + 1) + (b + 1) \beta) \lambda z)` vanishes to
+order $`r` at each of the points $`1, \ldots, m`. Then
+$`\|R^{(r)}(t_0)\| \le c_3^r r^{((3 - m) r + 1) / 2}` for every $`1 \le t_0 \le m`. -/
 theorem exists_norm_iteratedDeriv_gelfond_auxiliary_le (l β : ℂ) (m : ℕ) (c : ℝ) :
     ∃ c₃ : ℝ, 1 ≤ c₃ ∧ ∀ (n q r t₀ : ℕ) (η : Fin q → Fin q → ℂ), 1 ≤ n → q ^ 2 ≤ 2 * m * n →
       n ≤ r → t₀ ∈ Icc 1 m → (∀ a b, ‖η a b‖ ≤ c ^ n * (n : ℝ) ^ (((n : ℝ) + 1) / 2)) →
@@ -313,13 +322,16 @@ end TauCeti
 
 namespace RingHom
 
-/-- **The analytic upper bound for Gelfond's values** (Karatarakis–Wiedijk, §3). Let `R` be a
-ring with a ring homomorphism `σ : R →+* ℂ`, let `λ ≠ 0`, and let `α, β, γ ∈ R` with
-`σ α = exp λ` and `σ γ = exp (σ β λ)`. For `m ∈ ℕ` and `c ∈ ℝ` there is `c₃ ≥ 1` with the
-following property. Let `n ≥ 1`, `q ^ 2 ≤ 2 m n`, `r ≥ n` and `1 ≤ t₀ ≤ m`, and let
-`η_{ab} ∈ R`, `a, b < q`, satisfy `‖σ η_{ab}‖ ≤ c ^ n n ^ ((n + 1) / 2)`. If
-`y_k(t) = ∑_{a, b} η_{ab} ((a + 1) + (b + 1) β) ^ k α ^ ((a + 1) t) γ ^ ((b + 1) t)` vanishes for
-all `k < r` and `1 ≤ t ≤ m`, then `‖σ y_r(t₀)‖ ≤ c₃ ^ r r ^ (((3 - m) r + 1) / 2)`. -/
+/-- *The analytic upper bound for Gelfond's values* (Karatarakis–Wiedijk, §3). Let {lean}`R` be a
+ring with a ring homomorphism {lean}`σ : R →+* ℂ`, let $`\lambda \ne 0`, and let
+$`\alpha, \beta, \gamma \in R` with $`\sigma(\alpha) = \exp(\lambda)` and
+$`\sigma(\gamma) = \exp(\sigma(\beta) \lambda)`. For $`m \in \mathbb{N}` and $`c \in \mathbb{R}`
+there is $`c_3 \ge 1` with the following property. Let $`n \ge 1`, $`q^2 \le 2 m n`, $`r \ge n` and
+$`1 \le t_0 \le m`, and let $`\eta_{ab} \in R`, $`a, b < q`, satisfy
+$`\|\sigma \eta_{ab}\| \le c^n n^{(n + 1) / 2}`. If
+$`y_k(t) = \sum_{a, b} \eta_{ab} ((a + 1) + (b + 1) \beta)^k \alpha^{(a + 1) t} \gamma^{(b + 1) t}`
+vanishes for all $`k < r` and $`1 \le t \le m`, then
+$`\|\sigma y_r(t_0)\| \le c_3^r r^{((3 - m) r + 1) / 2}`. -/
 theorem exists_norm_gelfond_value_le {R : Type*} [Ring R] (σ : R →+* ℂ) {l : ℂ} (hl : l ≠ 0)
     {α β γ : R} (hα : σ α = Complex.exp l) (hγ : σ γ = Complex.exp (σ β * l)) (m : ℕ) (c : ℝ) :
     ∃ c₃ : ℝ, 1 ≤ c₃ ∧ ∀ (n q r t₀ : ℕ) (η : Fin q → Fin q → R), 1 ≤ n → q ^ 2 ≤ 2 * m * n →

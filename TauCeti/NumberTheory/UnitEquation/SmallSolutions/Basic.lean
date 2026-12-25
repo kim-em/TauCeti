@@ -8,27 +8,30 @@ module
 public import Mathlib.Data.ENat.Lattice
 public import Mathlib.Data.Set.Card.Arithmetic
 public import TauCeti.NumberTheory.UnitEquation.Nondegenerate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting nondegenerate solutions through a finite set of centres
 
-Let `B` be a finite set of tuples and `s` a set of tuples, over a semiring. Every solution `y` of
-`∑ aᵢ yᵢ = 1` of the form `y = b w` with `b ∈ B` and `w ∈ s` gives the solution `w` of the
-translated equation `∑ aᵢ bᵢ wᵢ = 1`, and it is nondegenerate exactly when `w` is
-(`TauCeti.isNondegenerateSolution_mul_iff`). Distinct solutions `y` with the same centre `b` come
-from distinct points `w`. So the nondegenerate solutions `y` number at most `|B|` times the
-supremum in `ℕ∞`, over `b ∈ B`, of the number of nondegenerate solutions `w ∈ s` of the
+Let $`B` be a finite set of tuples and $`s` a set of tuples, over a semiring. Every solution $`y` of
+$`\sum_i a_i y_i = 1` of the form $`y = b w` with $`b \in B` and $`w \in s` gives the solution $`w`
+of the translated equation $`\sum_i a_i b_i w_i = 1`, and it is nondegenerate exactly when $`w` is
+({name}`TauCeti.isNondegenerateSolution_mul_iff`). Distinct solutions $`y` with the same centre $`b`
+come from distinct points $`w`. So the nondegenerate solutions $`y` number at most $`|B|` times the
+supremum in {lean}`ℕ∞`, over $`b \in B`, of the number of nondegenerate solutions $`w \in s` of the
 translated equation.
 
-This is the counting step behind the small-height regime of the unit equation, where `B` is a
-packing of algebraic tuples from a finite-rank group and `s` is a sublevel set of a height; see
-`TauCeti.NumberTheory.UnitEquation.SmallSolutions.Algebraic`.
+This is the counting step behind the small-height regime of the unit equation, where $`B` is a
+packing of algebraic tuples from a finite-rank group and $`s` is a sublevel set of a height; see
+{module -checked}`TauCeti.NumberTheory.UnitEquation.SmallSolutions.Algebraic`.
 
 ## Main results
 
-* `TauCeti.encard_isNondegenerateSolution_le_card_mul`: the nondegenerate solutions `y = b w` with
-  `b ∈ B` and `w ∈ s` number at most `|B|` times the supremum over `b ∈ B` of the numbers of
-  nondegenerate solutions `w ∈ s` of `∑ aᵢ bᵢ wᵢ = 1`.
+* {forward}`TauCeti.encard_isNondegenerateSolution_le_card_mul`: the nondegenerate solutions
+  $`y = b w` with $`b \in B` and $`w \in s` number at most $`|B|` times the supremum over $`b \in B`
+  of the numbers of nondegenerate solutions $`w \in s` of $`\sum_i a_i b_i w_i = 1`.
 
 ## References
 
@@ -45,11 +48,12 @@ namespace TauCeti
 
 variable {R : Type*} [Semiring R] {ι : Type*} [Fintype ι]
 
-/-- **Counting solutions through centres.** Let `B` be a finite set of tuples and `s` a set of
-tuples. The nondegenerate solutions `y` of `∑ aᵢ yᵢ = 1` of the form `y = b w` with `b ∈ B` and
-`w ∈ s` number at most `|B|` times the supremum in `ℕ∞`, over `b ∈ B`, of the numbers of
-nondegenerate solutions `w ∈ s` of the translated equation `∑ aᵢ bᵢ wᵢ = 1`. For `B = ∅` the
-supremum is zero, and so is the left-hand side. -/
+/-- *Counting solutions through centres.* Let {lean}`B` be a finite set of tuples and {lean}`s` a
+set of tuples. The nondegenerate solutions $`y` of $`\sum_i a_i y_i = 1` of the form $`y = b w` with
+$`b \in B` and $`w \in s` number at most $`|B|` times the supremum in {lean}`ℕ∞`, over $`b \in B`,
+of the numbers of nondegenerate solutions $`w \in s` of the translated equation
+$`\sum_i a_i b_i w_i = 1`. For $`B = \emptyset` the supremum is zero, and so is the left-hand side.
+-/
 theorem encard_isNondegenerateSolution_le_card_mul (a : ι → R) (B : Finset (ι → R))
     (s : Set (ι → R)) :
     {y | IsNondegenerateSolution a y ∧ ∃ b ∈ B, ∃ w ∈ s, y = b * w}.encard ≤

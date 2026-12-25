@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Antichain
 public import Mathlib.Data.Finset.Pairwise
 
+set_option doc.verso true
+
 /-!
 # Decidable antichains on finite sets
 

@@ -11,60 +11,70 @@ public import TauCeti.NumberTheory.NumberField.SiegelsLemma
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 import TauCeti.NumberTheory.NumberField.House
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schneider's auxiliary function
 
-Let `K ⊂ ℂ` be a number field of degree `d`, given by an embedding `σ : K →+* ℂ`, let `λ ∈ ℂ` and
-let `α, β, γ ∈ K` with `σ α = exp λ` and `σ γ = exp (σ β λ)`. In Schneider's proof of the
-Gelfond–Schneider theorem the auxiliary function is the exponential polynomial
+Let $`K \subset \mathbb{C}` be a number field of degree $`d`, given by an embedding $`\sigma` (a
+ring homomorphism from $`K` to $`\mathbb{C}`), let $`\lambda \in \mathbb{C}` and let
+$`\alpha, \beta, \gamma \in K` with $`\sigma(\alpha) = \exp(\lambda)` and
+$`\sigma(\gamma) = \exp(\sigma(\beta) \lambda)`. In Schneider's proof of the Gelfond–Schneider
+theorem the auxiliary function is the exponential polynomial
 
-`F(z) = ∑_{i < D₁, j < D₂} a_{ij} z ^ i exp (j λ z)`,
+$`F(z) = \sum_{i < D_1, j < D_2} a_{ij} z^i \exp(j \lambda z)`,
 
-whose integer coefficients are chosen so that `F` vanishes at the points `u + v σ β` of the grid
-`1 ≤ u, v ≤ L`. Since `exp (j λ (u + v σ β)) = σ (α ^ (u j) γ ^ (v j))`
-(`RingHom.map_pow_mul_pow_eq_exp`), the value `F(u + v σ β)` is the image under `σ` of
+whose integer coefficients are chosen so that $`F` vanishes at the points $`u + v \sigma \beta` of
+the grid $`1 \le u, v \le L`. Since
+$`\exp(j \lambda (u + v \sigma(\beta))) = \sigma(\alpha^{u j} \gamma^{v j})`
+({forward}`RingHom.map_pow_mul_pow_eq_exp`), the value $`F(u + v \sigma \beta)` is the image under
+$`\sigma` of
 
-`y_{uv} = ∑_{i, j} a_{ij} (u + v β) ^ i α ^ (u j) γ ^ (v j) ∈ K`,
+$`y_{uv} = \sum_{i, j} a_{ij} (u + v \beta)^i \alpha^{u j} \gamma^{v j} \in K`,
 
-so the vanishing conditions are `L²` linear equations over `K` in the `D₁ D₂` integer unknowns
-`a_{ij}`. When `D₁ D₂ ≥ 2 d L²`, Siegel's lemma with rational integer unknowns
-(`NumberField.exists_ne_zero_int_vec_abs_le_of_house_le`) solves them with
-`|a_{ij}| ≤ exp (c (D₁ log L + D₂ L))`, where `c` depends only on `K`, `α`, `β` and `γ`. To apply
-it, each equation is multiplied by `m ^ (D₁ + 2 L D₂)` for a nonzero integer `m` such that
-`m α`, `m β` and `m γ` are algebraic integers.
+so the vanishing conditions are $`L^2` linear equations over $`K` in the $`D_1 D_2` integer unknowns
+$`a_{ij}`. When $`D_1 D_2 \ge 2 d L^2`, Siegel's lemma with rational integer unknowns
+({name}`NumberField.exists_ne_zero_int_vec_abs_le_of_house_le`) solves them with
+$`|a_{ij}| \le \exp (c (D_1 \log L + D_2 L))`, where $`c` depends only on $`K`, $`\alpha`, $`\beta`
+and $`\gamma`. To apply it, each equation is multiplied by $`m^{D_1 + 2 L D_2}` for a nonzero
+integer $`m` such that $`m \alpha`, $`m \beta` and $`m \gamma` are algebraic integers.
 
-Schneider's proof then evaluates `F` on the larger grid `u, v ≤ c L`. The values `y_{uv}` there
-have house `exp (O (D₁ log L + D₂ L))`, which is `exp (O (L ^ (3 / 2) log L))` for Schneider's
-parameters `L = 2 d M²`, `D₁ = (2 d)² M³`, `D₂ = 2 d M`, and `m ^ (D₁ + 2 c L D₂) y_{uv}` is an
-algebraic integer, where `m ^ (D₁ + 2 c L D₂) ≤ exp (O (L ^ (3 / 2)))`. These are the arithmetic
-inputs to Liouville's lower bound for a nonzero `σ y_{uv}`. The analytic upper bound for
-`|F(u + v σ β)|`, from the zero estimate for exponential polynomials and Schwarz's lemma with
-prescribed zeros, is not part of this file.
+Schneider's proof then evaluates $`F` on the larger grid $`u, v \le c L`. The values $`y_{uv}` there
+have house $`\exp(O(D_1 \log L + D_2 L))`, which is $`\exp (O (L^{3 / 2} \log L))` for Schneider's
+parameters $`L = 2 d M^2`, $`D_1 = (2 d)^2 M^3`, $`D_2 = 2 d M`, and $`m^{D_1 + 2 c L D_2} y_{uv}`
+is an algebraic integer, where $`m^{D_1 + 2 c L D_2} \le \exp (O (L^{3 / 2}))`. These are the
+arithmetic inputs to Liouville's lower bound for a nonzero $`\sigma y_{uv}`. The analytic upper
+bound for $`|F(u + v \sigma \beta)|`, from the zero estimate for exponential polynomials and
+Schwarz's lemma with prescribed zeros, is not part of this file.
 
 ## Main results
 
-* `TauCeti.exists_schneider_auxiliary_algebraic`: a nonzero integer coefficient matrix with the
-  bound above for which every `y_{uv}`, `1 ≤ u, v ≤ L`, vanishes in `K`.
-* `TauCeti.exists_intCast_pow_mul_schneider_term`: a common denominator `m` and house bounds for
-  the terms `(u + v β) ^ k α ^ (u j) γ ^ (v j)` of the values `y_{uv}` (and of Gelfond's `y_k(t)`).
-* `RingHom.map_pow_mul_pow_eq_exp`: `σ (α ^ (u j) γ ^ (v j)) = exp (j λ (u + v σ β))`.
-* `RingHom.map_schneider_value`: `σ y_{uv} = F(u + v σ β)`.
-* `RingHom.exists_schneider_auxiliary`: the auxiliary function `F` vanishes at the grid points
-  `u + v σ β`, `1 ≤ u, v ≤ L`.
-* `TauCeti.house_schneider_value_le`: an explicit bound for the house of `y_{uv}`, `u, v ≤ B`.
-* `TauCeti.isIntegral_intCast_pow_mul_schneider_value`: `m ^ (D₁ + 2 B D₂) y_{uv}` is an algebraic
-  integer for `u, v ≤ B` when `m α`, `m β` and `m γ` are.
-* `TauCeti.exists_house_schneider_value_le_exp`: on the grid `u, v ≤ c L`, the house of `y_{uv}`
-  is at most `exp (C (D₁ log L + D₂ L))`.
-* `TauCeti.exists_house_schneider_value_le_exp_rpow`,
-  `TauCeti.exists_abs_pow_schneider_exponent_le_exp_rpow`: for Schneider's parameters, the house of
-  `y_{uv}` is at most `exp (c₅ L ^ (3 / 2) log L)` and the denominator `m ^ (D₁ + 2 c L D₂)` is at
-  most `exp (c₆ L ^ (3 / 2))`.
+* {forward}`TauCeti.exists_schneider_auxiliary_algebraic`: a nonzero integer coefficient matrix with
+  the bound above for which every $`y_{uv}`, $`1 \le u, v \le L`, vanishes in $`K`.
+* {forward}`TauCeti.exists_intCast_pow_mul_schneider_term`: a common denominator $`m` and house
+  bounds for the terms $`(u + v \beta)^k \alpha^{u j} \gamma^{v j}` of the values $`y_{uv}` (and of
+  Gelfond's $`y_k(t)`).
+* {forward}`RingHom.map_pow_mul_pow_eq_exp`:
+  $`\sigma(\alpha^{u j} \gamma^{v j}) = \exp(j \lambda (u + v \sigma(\beta)))`.
+* {forward}`RingHom.map_schneider_value`: $`\sigma y_{uv} = F(u + v \sigma \beta)`.
+* {forward}`RingHom.exists_schneider_auxiliary`: the auxiliary function $`F` vanishes at the grid
+  points $`u + v \sigma \beta`, $`1 \le u, v \le L`.
+* {forward}`TauCeti.house_schneider_value_le`: an explicit bound for the house of $`y_{uv}`,
+  $`u, v \le B`.
+* {forward}`TauCeti.isIntegral_intCast_pow_mul_schneider_value`: $`m^{D_1 + 2 B D_2} y_{uv}` is an
+  algebraic integer for $`u, v \le B` when $`m \alpha`, $`m \beta` and $`m \gamma` are.
+* {forward}`TauCeti.exists_house_schneider_value_le_exp`: on the grid $`u, v \le c L`, the house of
+  $`y_{uv}` is at most $`\exp(C (D_1 \log L + D_2 L))`.
+* {forward}`TauCeti.exists_house_schneider_value_le_exp_rpow`,
+  {forward}`TauCeti.exists_abs_pow_schneider_exponent_le_exp_rpow`: for Schneider's parameters, the
+  house of $`y_{uv}` is at most $`\exp (c_5 L^{3 / 2} \log L)` and the denominator
+  $`m^{D_1 + 2 c L D_2}` is at most $`\exp (c_6 L^{3 / 2})`.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), ch. 4, §4.4, Lemmas 4.22
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), ch. 4, §4.4, Lemmas 4.22
   and 4.27.
 -/
 
@@ -74,9 +84,9 @@ open Finset Module NumberField
 
 namespace TauCeti
 
-/-- The coefficient bound of Schneider's auxiliary function: with `N = D₁ D₂` unknowns and
-entries of house at most `L ^ D₁ H ^ (D₁ + 2 L D₂)`, the quantity `3 N A` of Siegel's lemma is at
-most `exp ((4 + 2 log H) (D₁ log L + D₂ L))`. -/
+/-- The coefficient bound of Schneider's auxiliary function: with $`N = D_1 D_2` unknowns and
+entries of house at most $`L^D_1 H^{D_1 + 2 L D_2}`, the quantity $`3 N A` of Siegel's lemma is at
+most $`\exp ((4 + 2 \log H) (D_1 \log L + D_2 L))`. -/
 private theorem schneider_siegel_bound_le {L D₁ D₂ : ℕ} {H : ℝ} (hL : 3 ≤ L) (hD₁ : 1 ≤ D₁)
     (hD₂ : 1 ≤ D₂) (hH : 1 ≤ H) :
     3 * ((D₁ * D₂ : ℕ) : ℝ) * ((L : ℝ) ^ D₁ * H ^ (D₁ + 2 * L * D₂)) ≤
@@ -110,17 +120,17 @@ private theorem schneider_siegel_bound_le {L D₁ D₂ : ℕ} {H : ℝ} (hL : 3 
     mul_le_mul_of_nonneg_right h₁ hlogH
   nlinarith
 
-/-- Siegel's exponent `n / (N - n)` is at most `1` when `2 n ≤ N`, so for a base `B ≥ 1` the
-bound `B ^ (n / (N - n))` of Siegel's lemma is at most `B`. -/
+/-- Siegel's exponent $`n / (N - n)` is at most $`1` when $`2 n \le N`, so for a base $`B \ge 1` the
+bound $`B^{n / (N - n)}` of Siegel's lemma is at most {lean}`B`. -/
 private theorem rpow_div_sub_le_self {B n N : ℝ} (hB : 1 ≤ B) (hn : 0 ≤ n) (h : 2 * n ≤ N) :
     B ^ (n / (N - n)) ≤ B :=
   (Real.rpow_le_rpow_of_exponent_le hB (div_le_one_of_le₀ (by linarith) (by linarith))).trans_eq
     (Real.rpow_one B)
 
-/-- The coefficient bound of Siegel's lemma for Schneider's system: if `2 d L ^ 2 ≤ D₁ D₂`, then
-the bound `(3 N A) ^ (d M / (N - d M))` with `N = D₁ D₂` unknowns, `M = L ^ 2` equations and entries
-of house at most `A = L ^ D₁ H ^ (D₁ + 2 L D₂)` is at most `exp ((4 + 2 log H) (D₁ log L + D₂ L))`,
-since Siegel's exponent is at most `1`. -/
+/-- The coefficient bound of Siegel's lemma for Schneider's system: if $`2 d L^2 \le D_1 D_2`, then
+the bound $`(3 N A)^{d M / (N - d M)}` with $`N = D_1 D_2` unknowns, $`M = L^2` equations and
+entries of house at most $`A = L^D_1 H^{D_1 + 2 L D_2}` is at most
+$`\exp ((4 + 2 \log H) (D_1 \log L + D_2 L))`, since Siegel's exponent is at most $`1`. -/
 private theorem schneider_siegel_coeff_le {d L D₁ D₂ : ℕ} {H : ℝ} (hL : 3 ≤ L) (hD₁ : 1 ≤ D₁)
     (hD₂ : 1 ≤ D₂) (hH : 1 ≤ H) (hD : 2 * d * L ^ 2 ≤ D₁ * D₂) :
     (3 * (Fintype.card (Fin D₁ × Fin D₂) : ℝ) * ((L : ℝ) ^ D₁ * H ^ (D₁ + 2 * L * D₂))) ^
@@ -142,8 +152,9 @@ private theorem schneider_siegel_coeff_le {d L D₁ D₂ : ℕ} {H : ℝ} (hL : 
   push_cast at hbound
   exact (rpow_div_sub_le_self hbase (by positivity) h2).trans hbound
 
-/-- For `i < D₁`, `j < D₂` and `u, v ≤ B`, the total degree `i + u j + v j` of a term of
-Schneider's value `y_{uv}` in `u + v β`, `α` and `γ` is at most `D₁ + 2 B D₂`. -/
+/-- For $`i < D_1`, $`j < D_2` and $`u, v \le B`, the total degree $`i + u j + v j` of a term of
+Schneider's value $`y_{uv}` in $`u + v \beta`, $`\alpha` and $`\gamma` is at most $`D_1 + 2 B D_2`.
+-/
 private theorem schneider_exponent_le {D₁ D₂ B : ℕ} (i : Fin D₁) (j : Fin D₂) {u v : ℕ}
     (hu : u ≤ B) (hv : v ≤ B) : (i : ℕ) + u * j + v * j ≤ D₁ + 2 * B * D₂ := by
   have h₁ : u * (j : ℕ) ≤ B * D₂ := Nat.mul_le_mul hu j.is_lt.le
@@ -155,8 +166,8 @@ section CommRing
 
 variable {K : Type*} [CommRing K]
 
-/-- One term of Schneider's value `y_{uv}`, multiplied by `m ^ N` with `i + u j + v j ≤ N`, is an
-algebraic integer when `m α`, `m β` and `m γ` are. -/
+/-- One term of Schneider's value $`y_{uv}`, multiplied by $`m^N` with $`i + u j + v j \le N`, is an
+algebraic integer when $`m \alpha`, $`m \beta` and $`m \gamma` are. -/
 theorem isIntegral_intCast_pow_mul_schneider_term {m : ℤ} {α β γ : K}
     (hα : IsIntegral ℤ ((m : K) * α)) (hβ : IsIntegral ℤ ((m : K) * β))
     (hγ : IsIntegral ℤ ((m : K) * γ)) {i j u v N : ℕ} (h : i + u * j + v * j ≤ N) :
@@ -175,10 +186,10 @@ theorem isIntegral_intCast_pow_mul_schneider_term {m : ℤ} {α β γ : K}
   rw [key]
   exact (((isIntegral_intCast m).pow r).mul (hw.pow i)).mul ((hα.pow _).mul (hγ.pow _))
 
-/-- **Denominators of Schneider's values.** If `m α`, `m β` and `m γ` are algebraic integers,
-then for `u, v ≤ B` the multiple
-`m ^ (D₁ + 2 B D₂) ∑_{i, j} a_{ij} (u + v β) ^ i α ^ (u j) γ ^ (v j)` is an algebraic integer for
-all integers `a_{ij}`, `i < D₁`, `j < D₂`. -/
+/-- *Denominators of Schneider's values.* If $`m \alpha`, $`m \beta` and $`m \gamma` are algebraic
+integers, then for $`u, v \le B` the multiple
+$`m^{D_1 + 2 B D_2} \sum_{i, j} a_{ij} (u + v \beta)^i \alpha^{u j} \gamma^{v j}` is an algebraic
+integer for all integers $`a_{ij}`, $`i < D_1`, $`j < D_2`. -/
 theorem isIntegral_intCast_pow_mul_schneider_value {m : ℤ} {α β γ : K}
     (hα : IsIntegral ℤ ((m : K) * α)) (hβ : IsIntegral ℤ ((m : K) * β))
     (hγ : IsIntegral ℤ ((m : K) * γ)) {D₁ D₂ B : ℕ} (a : Fin D₁ → Fin D₂ → ℤ) {u v : ℕ}
@@ -199,9 +210,9 @@ end CommRing
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The house bound for an entry of Schneider's linear system: if `x`, `z`, `w` have house at
-most `H` and `y` has house at most `L H`, then for `i ≤ D` and `i + s + t ≤ n` the entry
-`x ^ (n - (i + s + t)) y ^ i z ^ s w ^ t` has house at most `L ^ D H ^ n`. -/
+/-- The house bound for an entry of Schneider's linear system: if {lean}`x`, {lean}`z`, {lean}`w`
+have house at most {lean}`H` and {lean}`y` has house at most {lean}`L * H`, then for $`i \le D` and
+$`i + s + t \le n` the entry $`x^{n - (i + s + t)} y^i z^s w^t` has house at most $`L^D H^n`. -/
 theorem house_schneider_entry_le {x y z w : K} {L H : ℝ} (hx : house x ≤ H)
     (hy : house y ≤ L * H) (hz : house z ≤ H) (hw : house w ≤ H) (hL : 1 ≤ L)
     {i s t n D : ℕ} (hi : i ≤ D) (hn : i + s + t ≤ n) :
@@ -217,9 +228,9 @@ theorem house_schneider_entry_le {x y z w : K} {L H : ℝ} (hx : house x ≤ H)
   ring
 
 /-- A common denominator for the terms of Schneider's and Gelfond's values: there are a nonzero
-integer `c₀` and `H ≥ 1` with `|c₀| ≤ H` such that for `u, v ≤ B` (`B ≥ 1`) and
-`k + u j + v j ≤ N` the multiple `c₀ ^ N ((u + v β) ^ k α ^ (u j) γ ^ (v j))` is an algebraic
-integer of house at most `B ^ k H ^ N`. -/
+integer $`c_0` and $`H \ge 1` with $`|c_0| \le H` such that for $`u, v \le B` ($`B \ge 1`) and
+$`k + u j + v j \le N` the multiple $`c_0^N ((u + v \beta)^k \alpha^{u j} \gamma^{v j})` is an
+algebraic integer of house at most $`B^k H^N`. -/
 theorem exists_intCast_pow_mul_schneider_term (α β γ : K) :
     ∃ c₀ : ℤ, c₀ ≠ 0 ∧ ∃ H : ℝ, 1 ≤ H ∧ |(c₀ : ℝ)| ≤ H ∧
       ∀ k u v j N B : ℕ, 1 ≤ B → u ≤ B → v ≤ B → k + u * j + v * j ≤ N →
@@ -268,11 +279,11 @@ theorem exists_intCast_pow_mul_schneider_term (α β γ : K) :
   simp only [mul_pow]
   ring
 
-/-- **Schneider's auxiliary function, algebraic form** (Evertse, Lemma 4.22). Let `K` be a number
-field of degree `d` and `α, β, γ ∈ K`. There is `c > 0` such that for all integers `L ≥ 3` and
-`D₁, D₂` with `D₁ D₂ ≥ 2 d L²` there are integers `a_{ij}`, `i < D₁`, `j < D₂`, not all zero,
-with `|a_{ij}| ≤ exp (c (D₁ log L + D₂ L))`, such that
-`∑_{i, j} a_{ij} (u + v β) ^ i α ^ (u j) γ ^ (v j) = 0` for all `1 ≤ u, v ≤ L`. -/
+/-- *Schneider's auxiliary function, algebraic form* (Evertse, Lemma 4.22). Let {lean}`K` be a
+number field of degree $`d` and $`\alpha, \beta, \gamma \in K`. There is $`c > 0` such that for all
+integers $`L \ge 3` and $`D_1, D_2` with $`D_1 D_2 \ge 2 d L^2` there are integers $`a_{ij}`,
+$`i < D_1`, $`j < D_2`, not all zero, with $`|a_{ij}| \le \exp (c (D_1 \log L + D_2 L))`, such that
+$`\sum_{i, j} a_{ij} (u + v \beta)^i \alpha^{u j} \gamma^{v j} = 0` for all $`1 \le u, v \le L`. -/
 theorem exists_schneider_auxiliary_algebraic (α β γ : K) :
     ∃ c : ℝ, 0 < c ∧ ∀ L D₁ D₂ : ℕ, 3 ≤ L → 2 * finrank ℚ K * L ^ 2 ≤ D₁ * D₂ →
       ∃ a : Fin D₁ → Fin D₂ → ℤ, a ≠ 0 ∧
@@ -325,18 +336,19 @@ theorem exists_schneider_auxiliary_algebraic (α β γ : K) :
     push_cast
     ring
 
-/-! ### Size and denominators of the values `y_{uv}`
+/-! ### Size and denominators of the values $`y_{uv}`
 
-Schneider's proof evaluates `F` at the points `u + v σ β` of a grid larger than the one on which
-it was made to vanish. The value there is the image under `σ` of
-`y_{uv} = ∑_{i, j} a_{ij} (u + v β) ^ i α ^ (u j) γ ^ (v j) ∈ K`, and the final contradiction
-plays an upper bound for `|σ y_{uv}|` against Liouville's lower bound, which needs the house and
-a denominator of `y_{uv}`. -/
+Schneider's proof evaluates $`F` at the points $`u + v \sigma \beta` of a grid larger than the one
+on which it was made to vanish. The value there is the image under $`\sigma` of
+$`y_{uv} = \sum_{i, j} a_{ij} (u + v \beta)^i \alpha^{u j} \gamma^{v j} \in K`, and the final
+contradiction plays an upper bound for $`|\sigma y_{uv}|` against Liouville's lower bound, which
+needs the house and a denominator of $`y_{uv}`. -/
 
-/-- **The house of Schneider's values.** If `α`, `β`, `γ` have house at most `H ≥ 1` and the
-integers `a_{ij}`, `i < D₁`, `j < D₂`, have absolute value at most `A`, then for `u, v ≤ B` with
-`B ≥ 1` the house of `∑_{i, j} a_{ij} (u + v β) ^ i α ^ (u j) γ ^ (v j)` is at most
-`D₁ D₂ A (2 B) ^ D₁ H ^ (D₁ + 2 B D₂)`. -/
+/-- *The house of Schneider's values.* If {lean}`α`, {lean}`β`, {lean}`γ` have house at most
+$`H \ge 1` and the integers $`a_{ij}`, $`i < D_1`, $`j < D_2`, have absolute value at most
+{lean}`A`, then for $`u, v \le B` with $`B \ge 1` the house of
+$`\sum_{i, j} a_{ij} (u + v \beta)^i \alpha^{u j} \gamma^{v j}` is at most
+$`D_1 D_2 A (2 B)^D_1 H^{D_1 + 2 B D_2}`. -/
 theorem house_schneider_value_le {α β γ : K} {H A : ℝ} (hH : 1 ≤ H) (hα : house α ≤ H)
     (hβ : house β ≤ H) (hγ : house γ ≤ H) {D₁ D₂ B : ℕ} (hB : 1 ≤ B)
     {a : Fin D₁ → Fin D₂ → ℤ} (ha : ∀ i j, |(a i j : ℝ)| ≤ A) {u v : ℕ} (hu : u ≤ B)
@@ -371,9 +383,10 @@ theorem house_schneider_value_le {α β γ : K} {H A : ℝ} (hH : 1 ≤ H) (hα 
   push_cast
   ring
 
-/-- The exponent comparison in `schneider_value_bound_le_exp`: the exponents of the four factors
-`D₁ D₂`, `exp (c₁ E)`, `(2 (c L + 1)) ^ D₁` and `H ^ (D₁ + 2 (c L + 1) D₂)` add up to at most
-`(3 + |c₁| + 2 log (2 c + 2) + (2 c + 2) log H) E`, where `E = D₁ log L + D₂ L`. -/
+/-- The exponent comparison in {forward}`TauCeti.schneider_value_bound_le_exp`: the exponents of the
+four factors $`D_1 D_2`, $`\exp(c_1(E))`, $`(2 (c L + 1))^D_1` and $`H^{D_1 + 2 (c L + 1) D_2}` add
+up to at most $`(3 + |c_1| + 2 \log (2 c + 2) + (2 c + 2) \log H) E`, where
+$`E = D_1 \log L + D_2 L`. -/
 private theorem schneider_exponent_add_le {c₁ H : ℝ} {c L D₁ D₂ : ℕ} (hH : 1 ≤ H) (hL : 2 ≤ L) :
     (D₁ : ℝ) + D₂ + c₁ * (D₁ * Real.log L + D₂ * L) +
         D₁ * Real.log (2 * ((c : ℝ) * L + 1)) +
@@ -410,9 +423,9 @@ private theorem schneider_exponent_add_le {c₁ H : ℝ} {c L D₁ D₂ : ℕ} (
     nlinarith
   nlinarith
 
-/-- The explicit bound of `house_schneider_value_le` with `A = exp (c₁ E)` and `B = c L + 1`,
-where `E = D₁ log L + D₂ L`, is at most `exp (C E)` for a constant `C` depending only on `c₁`, `c`
-and `H`, as soon as `L ≥ 2`. -/
+/-- The explicit bound of {name}`house_schneider_value_le` with $`A = \exp(c_1(E))` and
+$`B = c L + 1`, where $`E = D_1 \log L + D_2 L`, is at most $`\exp(C(E))` for a constant $`C`
+depending only on {lean}`c₁`, {lean}`c` and {lean}`H`, as soon as $`L \ge 2`. -/
 private theorem schneider_value_bound_le_exp {c₁ H : ℝ} {c L D₁ D₂ : ℕ} (hH : 1 ≤ H)
     (hL : 2 ≤ L) :
     (D₁ : ℝ) * D₂ * Real.exp (c₁ * (D₁ * Real.log L + D₂ * L)) * (2 * ((c : ℝ) * L + 1)) ^ D₁ *
@@ -446,10 +459,12 @@ private theorem schneider_value_bound_le_exp {c₁ H : ℝ} {c L D₁ D₂ : ℕ
         rw [Real.exp_le_exp]
         exact schneider_exponent_add_le hH hL
 
-/-- **Schneider's values on an extended grid.** Let `α, β, γ ∈ K`, `c₁ ∈ ℝ` and `c ∈ ℕ`. There
-is `C ≥ 0` such that for all integers `L ≥ 2`, `D₁` and `D₂`, all integers `a_{ij}`, `i < D₁`,
-`j < D₂`, with `|a_{ij}| ≤ exp (c₁ (D₁ log L + D₂ L))`, and all `u, v ≤ c L`, the house of
-`∑_{i, j} a_{ij} (u + v β) ^ i α ^ (u j) γ ^ (v j)` is at most `exp (C (D₁ log L + D₂ L))`. -/
+/-- *Schneider's values on an extended grid.* Let $`\alpha, \beta, \gamma \in K`,
+$`c_1 \in \mathbb{R}` and $`c \in \mathbb{N}`. There is $`C \ge 0` such that for all integers
+$`L \ge 2`, $`D_1` and $`D_2`, all integers $`a_{ij}`, $`i < D_1`, $`j < D_2`, with
+$`|a_{ij}| \le \exp (c_1 (D_1 \log L + D_2 L))`, and all $`u, v \le c L`, the house of
+$`\sum_{i, j} a_{ij} (u + v \beta)^i \alpha^{u j} \gamma^{v j}` is at most
+$`\exp(C (D_1 \log L + D_2 L))`. -/
 theorem exists_house_schneider_value_le_exp (α β γ : K) (c₁ : ℝ) (c : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ L D₁ D₂ : ℕ, 2 ≤ L → ∀ a : Fin D₁ → Fin D₂ → ℤ,
       (∀ i j, |(a i j : ℝ)| ≤ Real.exp (c₁ * (D₁ * Real.log L + D₂ * L))) →
@@ -472,8 +487,8 @@ theorem exists_house_schneider_value_le_exp (α β γ : K) (c₁ : ℝ) (c : ℕ
   push_cast
   exact schneider_value_bound_le_exp hH hL
 
-/-- The parameters `L = 2 d M ²`, `D₁ = (2 d) ² M ³` and `D₂ = 2 d M` of Schneider's proof satisfy
-`D₁ = √(2 d) L ^ (3 / 2)` and `D₂ L = √(2 d) L ^ (3 / 2)`. -/
+/-- The parameters $`L = 2 d M^2`, $`D_1 = (2 d)^2 M^3` and $`D_2 = 2 d M` of Schneider's proof
+satisfy $`D_1 = \sqrt{2 d} L^{3 / 2}` and $`D_2 L = \sqrt{2 d} L^{3 / 2}`. -/
 private theorem schneider_params {d M L D₁ D₂ : ℕ} (hL : L = 2 * d * M ^ 2)
     (hD₁ : D₁ = (2 * d) ^ 2 * M ^ 3) (hD₂ : D₂ = 2 * d * M) :
     (D₁ : ℝ) = √(2 * d) * (L : ℝ) ^ (3 / 2 : ℝ) ∧
@@ -491,15 +506,16 @@ private theorem schneider_params {d M L D₁ D₂ : ℕ} (hL : L = 2 * d * M ^ 2
   push_cast
   constructor <;> linear_combination (-(2 * (d : ℝ) * M ^ 3)) * hs
 
-/-- **The house of Schneider's values** (Evertse, Lemma 4.27(ii)). Let `K` be a number field of
-degree `d`, let `α, β, γ ∈ K`, `c₁ ∈ ℝ` and `c ∈ ℕ`. There is `c₅` such that, for every integer
-`M ≥ 1` with `L = 2 d M²`, `D₁ = (2 d)² M³` and `D₂ = 2 d M`, all integers `a_{ij}`, `i < D₁`,
-`j < D₂`, with `|a_{ij}| ≤ exp (c₁ (D₁ log L + D₂ L))` (the bound of
-`exists_schneider_auxiliary_algebraic`) and all `u, v ≤ c L`, the value
-`y_{uv} = ∑_{i, j} a_{ij} (u + v β) ^ i α ^ (u j) γ ^ (v j)` has house at most
-`exp (c₅ L ^ (3 / 2) log L)`. In particular `‖σ y_{uv}‖` satisfies the same bound for every
-embedding `σ : K →+* ℂ` (`NumberField.norm_embedding_le_house`). Evertse takes
-`c = 1 + ⌊√(2 d)⌋`. -/
+/-- *The house of Schneider's values* (Evertse, Lemma 4.27(ii)). Let {lean}`K` be a number field of
+degree $`d`, let $`\alpha, \beta, \gamma \in K`, $`c_1 \in \mathbb{R}` and $`c \in \mathbb{N}`.
+There is $`c_5` such that, for every integer $`M \ge 1` with $`L = 2 d M^2`, $`D_1 = (2 d)^2 M^3`
+and $`D_2 = 2 d M`, all integers $`a_{ij}`, $`i < D_1`, $`j < D_2`, with
+$`|a_{ij}| \le \exp (c_1 (D_1 \log L + D_2 L))` (the bound of
+{name}`exists_schneider_auxiliary_algebraic`) and all $`u, v \le c L`, the value
+$`y_{uv} = \sum_{i, j} a_{ij} (u + v \beta)^i \alpha^{u j} \gamma^{v j}` has house at most
+$`\exp (c_5 L^{3 / 2} \log L)`. In particular $`\|\sigma y_{uv}\|` satisfies the same bound for
+every embedding $`\sigma` (a ring homomorphism from $`K` to $`\mathbb{C}`)
+({name}`NumberField.norm_embedding_le_house`). Evertse takes $`c = 1 + \lfloor\sqrt{2 d}\rfloor`. -/
 theorem exists_house_schneider_value_le_exp_rpow (α β γ : K) (c₁ : ℝ) (c : ℕ) :
     ∃ c₅ : ℝ, ∀ M L D₁ D₂ : ℕ, 1 ≤ M → L = 2 * finrank ℚ K * M ^ 2 →
       D₁ = (2 * finrank ℚ K) ^ 2 * M ^ 3 → D₂ = 2 * finrank ℚ K * M →
@@ -525,11 +541,11 @@ theorem exists_house_schneider_value_le_exp_rpow (α β γ : K) (c₁ : ℝ) (c 
   -- `D₁ log L + D₂ L = √(2 d) L ^ (3 / 2) (log L + 1) ≤ 3 √(2 d) L ^ (3 / 2) log L`.
   nlinarith [mul_le_mul_of_nonneg_left hlogL (mul_nonneg hC hQ)]
 
-/-- **The size of the denominator of Schneider's values** (Evertse, Lemma 4.27). For
-`d, c ∈ ℕ` and `m ∈ ℝ` there is `c₆` such that, for `L = 2 d M²`, `D₁ = (2 d)² M³` and
-`D₂ = 2 d M`, the denominator `m ^ (D₁ + 2 c L D₂)` of the values `y_{uv}`, `u, v ≤ c L`
-(`isIntegral_intCast_pow_mul_schneider_value`), satisfies
-`|m| ^ (D₁ + 2 c L D₂) ≤ exp (c₆ L ^ (3 / 2))`. -/
+/-- *The size of the denominator of Schneider's values* (Evertse, Lemma 4.27). For
+$`d, c \in \mathbb{N}` and $`m \in \mathbb{R}` there is $`c_6` such that, for $`L = 2 d M^2`,
+$`D_1 = (2 d)^2 M^3` and $`D_2 = 2 d M`, the denominator $`m^{D_1 + 2 c L D_2}` of the values
+$`y_{uv}`, $`u, v \le c L` ({name}`isIntegral_intCast_pow_mul_schneider_value`), satisfies
+$`|m|^{D_1 + 2 c L D_2} \le \exp (c_6 L^{3 / 2})`. -/
 theorem exists_abs_pow_schneider_exponent_le_exp_rpow (d c : ℕ) (m : ℝ) :
     ∃ c₆ : ℝ, ∀ M L D₁ D₂ : ℕ, L = 2 * d * M ^ 2 → D₁ = (2 * d) ^ 2 * M ^ 3 →
       D₂ = 2 * d * M → |m| ^ (D₁ + 2 * (c * L) * D₂) ≤ Real.exp (c₆ * (L : ℝ) ^ (3 / 2 : ℝ)) := by
@@ -551,9 +567,9 @@ end TauCeti
 
 namespace RingHom
 
-/-- If `σ α = exp λ` and `σ γ = exp (σ β λ)`, then
-`σ (α ^ (u j) γ ^ (v j)) = exp (j λ (u + v σ β))`: the value of the exponential `exp (j λ z)` at
-`z = u + v σ β` lies in the image of `σ`. -/
+/-- If $`\sigma(\alpha) = \exp(\lambda)` and $`\sigma(\gamma) = \exp(\sigma(\beta) \lambda)`, then
+$`\sigma(\alpha^{u j} \gamma^{v j}) = \exp(j \lambda (u + v \sigma(\beta)))`: the value of the
+exponential $`\exp(j \lambda z)` at $`z = u + v \sigma \beta` lies in the image of {lean}`σ`. -/
 theorem map_pow_mul_pow_eq_exp {R : Type*} [Semiring R] (σ : R →+* ℂ) {l : ℂ} {α β γ : R}
     (hα : σ α = Complex.exp l) (hγ : σ γ = Complex.exp (σ β * l)) (u v j : ℕ) :
     σ (α ^ (u * j) * γ ^ (v * j)) = Complex.exp (j * l * (u + v * σ β)) := by
@@ -563,10 +579,11 @@ theorem map_pow_mul_pow_eq_exp {R : Type*} [Semiring R] (σ : R →+* ℂ) {l : 
   push_cast
   ring
 
-/-- If `σ α = exp λ` and `σ γ = exp (σ β λ)`, then `σ` maps Schneider's value
-`y_{uv} = ∑_{i, j} a_{ij} (u + v β) ^ i α ^ (u j) γ ^ (v j)` to the value
-`F(u + v σ β) = ∑_{i, j} a_{ij} (u + v σ β) ^ i exp (j λ (u + v σ β))` of the auxiliary
-function. -/
+/-- If $`\sigma(\alpha) = \exp(\lambda)` and $`\sigma(\gamma) = \exp(\sigma(\beta) \lambda)`, then
+{lean}`σ` maps Schneider's value
+$`y_{uv} = \sum_{i, j} a_{ij} (u + v \beta)^i \alpha^{u j} \gamma^{v j}` to the value
+$`F(u + v \sigma(\beta)) = \sum_{i, j} a_{ij} (u + v \sigma(\beta))^i \exp(j \lambda (u + v \sigma(\beta)))`
+of the auxiliary function. -/
 theorem map_schneider_value {R : Type*} [Ring R] (σ : R →+* ℂ) {l : ℂ} {α β γ : R}
     (hα : σ α = Complex.exp l) (hγ : σ γ = Complex.exp (σ β * l)) {D₁ D₂ : ℕ}
     (a : Fin D₁ → Fin D₂ → ℤ) (u v : ℕ) :
@@ -578,12 +595,14 @@ theorem map_schneider_value {R : Type*} [Ring R] (σ : R →+* ℂ) {l : ℂ} {�
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Schneider's auxiliary function** (Evertse, Lemma 4.22). Let `K` be a number field of degree
-`d` with an embedding `σ : K →+* ℂ`, let `λ ∈ ℂ` and `α, β, γ ∈ K` with `σ α = exp λ` and
-`σ γ = exp (σ β λ)`. There is `c > 0` such that for all integers `L ≥ 3` and `D₁, D₂` with
-`D₁ D₂ ≥ 2 d L²` there are integers `a_{ij}`, `i < D₁`, `j < D₂`, not all zero, with
-`|a_{ij}| ≤ exp (c (D₁ log L + D₂ L))`, such that
-`F(z) = ∑_{i, j} a_{ij} z ^ i exp (j λ z)` vanishes at `z = u + v σ β` for all `1 ≤ u, v ≤ L`. -/
+/-- *Schneider's auxiliary function* (Evertse, Lemma 4.22). Let {lean}`K` be a number field of
+degree $`d` with an embedding {lean}`σ : K →+* ℂ`, let $`\lambda \in \mathbb{C}` and
+$`\alpha, \beta, \gamma \in K` with $`\sigma(\alpha) = \exp(\lambda)` and
+$`\sigma(\gamma) = \exp(\sigma(\beta) \lambda)`. There is $`c > 0` such that for all integers
+$`L \ge 3` and $`D_1, D_2` with $`D_1 D_2 \ge 2 d L^2` there are integers $`a_{ij}`, $`i < D_1`,
+$`j < D_2`, not all zero, with $`|a_{ij}| \le \exp (c (D_1 \log L + D_2 L))`, such that
+$`F(z) = \sum_{i, j} a_{ij} z^i \exp(j \lambda z)` vanishes at $`z = u + v \sigma \beta` for all
+$`1 \le u, v \le L`. -/
 theorem exists_schneider_auxiliary (σ : K →+* ℂ) {l : ℂ} {α β γ : K} (hα : σ α = Complex.exp l)
     (hγ : σ γ = Complex.exp (σ β * l)) :
     ∃ c : ℝ, 0 < c ∧ ∀ L D₁ D₂ : ℕ, 3 ≤ L → 2 * finrank ℚ K * L ^ 2 ≤ D₁ * D₂ →

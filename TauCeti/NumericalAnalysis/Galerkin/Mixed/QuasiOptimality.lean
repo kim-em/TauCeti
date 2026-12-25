@@ -8,6 +8,9 @@ module
 public import TauCeti.NumericalAnalysis.Galerkin.Mixed.Basic
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 import TauCeti.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-optimality of mixed Galerkin methods
@@ -18,23 +21,25 @@ Uniform inf-sup constants give an error constant independent of these subspaces.
 
 ## Main results
 
-* `TauCeti.norm_sub_add_norm_sub_le_infDist`: with inf-sup constants `α_h, β_h > 0` and
-  reflexive `V_h`, the error `‖u - u_h‖ + ‖p - p_h‖` is bounded by explicit multiples of
-  `infDist u V_h` and `infDist p Q_h`.
-* `ContinuousLinearMap.exists_mixed_quasi_optimal_constant`: **uniform quasi-optimality**.
-  For constants
-  `α₀, β₀ > 0` there is `C` with `‖u - u_h‖ + ‖p - p_h‖ ≤ C (infDist u V_h + infDist p Q_h)` for
-  all reflexive (for instance finite-dimensional) `V_h` and all `Q_h` with inf-sup constants `α₀`
-  and `β₀`.
+* {forward}`TauCeti.norm_sub_add_norm_sub_le_infDist`: with inf-sup constants
+  $`\alpha_h, \beta_h > 0` and reflexive $`V_h`, the error $`\|u - u_h\| + \|p - p_h\|` is bounded
+  by explicit multiples of $`\operatorname{infDist}(u, V_h)` and $`\operatorname{infDist}(p, Q_h)`.
+* {forward}`ContinuousLinearMap.exists_mixed_quasi_optimal_constant`: *uniform quasi-optimality*.
+  For constants $`\alpha_0, \beta_0 > 0` there is $`C` with
+  $`\|u - u_h\| + \|p - p_h\| \le C \left(\operatorname{infDist}(u, V_h) + \operatorname{infDist}(p, Q_h)\right)`
+  for all reflexive (for instance finite-dimensional) $`V_h` and all $`Q_h` with inf-sup constants
+  $`\alpha_0` and $`\beta_0`.
 
 ## References
 
-* The proof strategy follows `exists_mixed_quasi_optimal_constant` in B. Braams, `lean-NASC`,
-  `NASC/Galerkin/VariationalAndMixed.lean`, <https://github.com/bjbraams/lean-NASC>, here built
+* The proof strategy follows
+  {forward (full := ContinuousLinearMap.exists_mixed_quasi_optimal_constant)}`exists_mixed_quasi_optimal_constant`
+  in B. Braams, [bjbraams/lean-NASC](https://github.com/bjbraams/lean-NASC), the file
+  NASC/Galerkin/VariationalAndMixed.lean, {url}`https://github.com/bjbraams/lean-NASC`, here built
   on Tau Ceti's error bounds and constraint correction.
 * A. Ern and J.-L. Guermond, *Finite Elements II: Galerkin Approximation, Elliptic and Mixed
   PDEs*, Springer, 2021: Lemmas 50.2 and 50.3 and Corollary 50.5.
-* D. Boffi, F. Brezzi and M. Fortin, *Mixed Finite Element Methods and Applications*,
+* D. Boffi, F. Brezzi and M. Fortin, _Mixed Finite Element Methods and Applications_,
   Springer, 2013, §5.2.
 -/
 
@@ -51,13 +56,12 @@ variable {𝕜 V Q : Type*} [RCLike 𝕜]
 
 namespace TauCeti
 
-/-- **Quasi-optimality of mixed Galerkin approximation.** Let `V_h` be reflexive (for instance
-finite-dimensional), let `a` satisfy the inf-sup condition with constant `α_h > 0` on the
-discrete kernel `K_h` and `b` the discrete inf-sup condition with constant `β_h > 0` on
-`V_h × Q_h`. If `(u, p)` solves the saddle-point problem and `(uh, ph)` the discrete problem with
-the same data, then
-`‖u - uh‖ + ‖p - ph‖ ≤ (1 + ‖A‖ / α_h) (1 + ‖A‖ / β_h) (1 + ‖B‖ / β_h) infDist u V_h
-  + (1 + ‖B‖ / α_h + ‖B‖ / β_h + (‖B‖ / α_h) (‖A‖ / β_h)) infDist p Q_h`.
+/-- *Quasi-optimality of mixed Galerkin approximation.* Let $`V_h` be reflexive (for instance
+finite-dimensional), let $`a` satisfy the inf-sup condition with constant $`\alpha_h > 0` on the
+discrete kernel $`K_h` and $`b` the discrete inf-sup condition with constant $`\beta_h > 0` on
+$`V_h \times Q_h`. If $`(u, p)` solves the saddle-point problem and {lean}`(uh, ph)` the discrete
+problem with the same data, then
+$`\|u - u_h\| + \|p - p_h\| \le \left(1 + \frac{\|A\|}{\alpha_h}\right) \left(1 + \frac{\|A\|}{\beta_h}\right) \left(1 + \frac{\|B\|}{\beta_h}\right) \operatorname{infDist}(u, V_h) + \left(1 + \frac{\|B\|}{\alpha_h} + \frac{\|B\|}{\beta_h} + \frac{\|B\|}{\alpha_h} \cdot \frac{\|A\|}{\beta_h}\right) \operatorname{infDist}(p, Q_h)`.
 Ern–Guermond II, Lemmas 50.2 and 50.3. -/
 theorem norm_sub_add_norm_sub_le_infDist (hVh : Surjective (inclusionInDoubleDual 𝕜 Vh))
     {αh βh : ℝ} (hαh : 0 < αh) (hβh : 0 < βh)
@@ -97,12 +101,13 @@ end TauCeti
 namespace ContinuousLinearMap
 
 variable (A B) in
-/-- **Quasi-optimality under uniform inf-sup constants.** For constants `α₀, β₀ > 0` there is
-`C ≥ 0` such that for every reflexive (for instance finite-dimensional) `V_h` and every `Q_h` on
-which `a` satisfies the inf-sup condition with constant `α₀` on the discrete kernel and `b` the
-discrete inf-sup condition with constant `β₀`, the Galerkin approximation `(uh, ph)` of a
-solution `(u, p)` satisfies
-`‖u - uh‖ + ‖p - ph‖ ≤ C (infDist u V_h + infDist p Q_h)`. Ern–Guermond II, Corollary 50.5. -/
+/-- *Quasi-optimality under uniform inf-sup constants.* For constants $`\alpha_0, \beta_0 > 0` there
+is $`C \ge 0` such that for every reflexive (for instance finite-dimensional) $`V_h` and every
+$`Q_h` on which $`a` satisfies the inf-sup condition with constant {lean}`α₀` on the discrete kernel
+and $`b` the discrete inf-sup condition with constant {lean}`β₀`, the Galerkin approximation
+$`(u_h, p_h)` of a solution $`(u, p)` satisfies
+$`\|u - u_h\| + \|p - p_h\| \le C \left(\operatorname{infDist}(u, V_h) + \operatorname{infDist}(p, Q_h)\right)`.
+Ern–Guermond II, Corollary 50.5. -/
 theorem exists_mixed_quasi_optimal_constant {α₀ β₀ : ℝ} (hα₀ : 0 < α₀) (hβ₀ : 0 < β₀) :
     ∃ C ≥ (0 : ℝ), ∀ (Vh : Submodule 𝕜 V) (Qh : Submodule 𝕜 Q),
       Surjective (inclusionInDoubleDual 𝕜 Vh) →

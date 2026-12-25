@@ -11,98 +11,114 @@ import TauCeti.Analysis.PDE.EnergyForm.Poincare
 import Mathlib.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.Analysis.Normed.Operator.Coercive
 import TauCeti.Analysis.PDE.EnergyForm.Garding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galerkin approximation of the Dirichlet problem
 
-For a divergence-form operator `L u = -∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u` with energy form
-`a(u, v) = TauCeti.PDE.energyFormH1 a b c u v` and a right-hand side `f ∈ L²(Ω)`, the weak
-Dirichlet problem asks for `u ∈ H¹₀(Ω)` with `a(u, v) = ∫_Ω f v` for all `v ∈ H¹₀(Ω)`
-(`TauCeti.PDE.IsWeakSolutionDirichlet`). Its *Galerkin approximation* in a subspace
-`V_h ⊆ H¹₀(Ω)` asks for `u_h ∈ V_h` with the same identity for the test functions `v ∈ V_h` only.
-For a finite-dimensional `V_h`, such as a Lagrange finite element space, this is a square linear
-system, and the conforming finite element method is the case where `V_h` is a space of continuous
-piecewise polynomials.
+For a divergence-form operator $`L u = -\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u`
+with energy form $`a(u, v)`, given by {name}`TauCeti.PDE.energyFormH1` applied to $`a`, $`b`, $`c`,
+$`u`, $`v` and a right-hand side $`f \in L^2(\Omega)`, the weak Dirichlet problem asks for
+$`u \in H^1_0(\Omega)` with $`a(u, v) = \int_{\Omega} f v` for all $`v \in H^1_0(\Omega)`
+({name}`TauCeti.PDE.IsWeakSolutionDirichlet`). Its _Galerkin approximation_ in a subspace
+$`V_h \subseteq H^1_0(\Omega)` asks for $`u_h \in V_h` with the same identity for the test functions
+$`v \in V_h` only. For a finite-dimensional $`V_h`, such as a Lagrange finite element space, this is
+a square linear system, and the conforming finite element method is the case where $`V_h` is a space
+of continuous piecewise polynomials.
 
 This file proves that the discrete problem is well posed, that its solution is quasi-optimal in
-the gradient seminorm, and that its error in `L²(Ω)` is controlled by duality:
+the gradient seminorm, and that its error in $`L^2(\Omega)` is controlled by duality:
 
 * for a uniformly elliptic principal part with no drift and a bounded nonnegative mass coefficient,
-  the Galerkin problem has exactly one solution in every finite-dimensional `V_h`, on any open
-  set `Ω` in dimension at least one. Injectivity is the whole argument: a `u_h ∈ V_h` with
-  `a(u_h, v) = 0` for all `v ∈ V_h` has `λ ‖∇u_h‖² ≤ a(u_h, u_h) = 0`, and an element of `H¹₀(Ω)`
-  with zero gradient vanishes (`TauCeti.W1p0.eq_zero_of_gradient_eq_zero`). No Poincaré inequality,
-  and hence no boundedness of `Ω`, is needed;
-* **Céa's lemma**: for `-div(a ∇u) = f`, the error satisfies
-  `‖∇(u - u_h)‖ ≤ (Λ / λ) ‖∇(u - v)‖` for every `v ∈ V_h`, where `λ` and `Λ` are the
-  ellipticity and boundedness constants of `a`. The form is coercive with constant `λ` and bounded
-  by `Λ` in the gradient seminorm, and the error is `a`-orthogonal to `V_h`;
-* **the Aubin–Nitsche duality estimate**: for `-div(a ∇u) = f` with `a` bounded by `Λ`, the error
-  in `L²(Ω)` is bounded by the error in the gradient seminorm times how well `V_h` approximates
-  the solutions of the adjoint problem `-div(aᵀ ∇z) = g`. If for every `g ∈ L²(Ω)` such a
-  solution `z` is within `δ ‖g‖` of `V_h` in the gradient seminorm, then
-  `‖u - u_h‖_{L²} ≤ Λ δ ‖∇(u - u_h)‖`. Under `H²` regularity of the adjoint problem with constant
-  `C_reg`, an approximation bound `ε |w|_{H²}` for the elements of `H²(Ω)` whose first-order part
-  lies in `H¹₀(Ω)` gives `δ = ε C_reg`. For Lagrange finite elements on shape-regular meshes `ε`
-  is of the order of the mesh size `h` (Brenner–Scott, Section 4.8), which is how the `L²` error
-  gains a power of `h` over the energy error.
+  the Galerkin problem has exactly one solution in every finite-dimensional $`V_h`, on any open set
+  $`\Omega` in dimension at least one. Injectivity is the whole argument: a $`u_h \in V_h` with
+  $`a(u_h, v) = 0` for all $`v \in V_h` has $`\lambda \|\nabla u_h\|^2 \le a(u_h, u_h) = 0`, and an
+  element of $`H^1_0(\Omega)` with zero gradient vanishes
+  ({name (scope := "TauCeti.Analysis.Sobolev.W1p.ConnectedComponents")}`TauCeti.W1p0.eq_zero_of_gradient_eq_zero`).
+  No Poincaré inequality, and hence no boundedness of $`\Omega`, is needed;
+* *Céa's lemma*: for $`-\operatorname{div}(a \nabla u) = f`, the error satisfies
+  $`\|\nabla(u - u_h)\| \le (\Lambda / \lambda) \|\nabla(u - v)\|` for every $`v \in V_h`, where
+  $`\lambda` and $`\Lambda` are the ellipticity and boundedness constants of $`a`. The form is
+  coercive with constant $`\lambda` and bounded by $`\Lambda` in the gradient seminorm, and the
+  error is $`a`-orthogonal to $`V_h`;
+* *the Aubin–Nitsche duality estimate*: for $`-\operatorname{div}(a \nabla u) = f` with $`a` bounded
+  by $`\Lambda`, the error in $`L^2(\Omega)` is bounded by the error in the gradient seminorm times
+  how well $`V_h` approximates the solutions of the adjoint problem
+  $`-\operatorname{div}(a^T \nabla z) = g`. If for every $`g \in L^2(\Omega)` such a solution $`z`
+  is within $`\delta \|g\|` of $`V_h` in the gradient seminorm, then
+  $`\|u - u_h\|_{L^2} \le \Lambda \delta \|\nabla(u - u_h)\|`. Under $`H^2` regularity of the
+  adjoint problem with constant $`C_{\mathrm{reg}}`, an approximation bound $`\varepsilon |w|_{H^2}`
+  for the elements of $`H^2(\Omega)` whose first-order part lies in $`H^1_0(\Omega)` gives
+  $`\delta = \varepsilon C_{\mathrm{reg}}`. For Lagrange finite elements on shape-regular meshes
+  $`\varepsilon` is of the order of the mesh size $`h` (Brenner–Scott, Section 4.8), which is how
+  the $`L^2` error gains a power of $`h` over the energy error.
 
 ## Main definitions and results
 
-* `TauCeti.IsGalerkinSolution a b c f V_h u_h`: `u_h` solves the Galerkin problem in `V_h`.
-* `TauCeti.isGalerkinSolution_top_iff`: in `V_h = H¹₀(Ω)` it is the weak Dirichlet problem.
-* `TauCeti.PDE.IsWeakSolutionDirichlet.isGalerkinSolution`: a weak solution lying in `V_h` solves
-  the Galerkin problem in `V_h`.
-* `TauCeti.IsGalerkinSolution.energyFormH1_sub_eq_zero`: Galerkin orthogonality,
-  `a(u - u_h, v) = 0` for `v ∈ V_h`.
-* `TauCeti.existsUnique_isGalerkinSolution_of_separatingLeft`: unique solvability in a
-  finite-dimensional `V_h` whenever the energy form separates `V_h` on the left, that is,
-  `a(w, ·) = 0` on `V_h` forces `w = 0` for `w ∈ V_h`.
-* `TauCeti.existsUnique_isGalerkinSolution`: unique solvability for a uniformly elliptic operator
-  with no drift and a bounded nonnegative mass coefficient.
-* `TauCeti.IsGalerkinSolution.eq_of_mem`: the Galerkin method reproduces a weak solution lying in
-  any `V_h`.
-* `TauCeti.norm_gradient_sub_le_div_mul_norm_gradient_sub`: Céa's lemma in the gradient
+* {forward}`TauCeti.IsGalerkinSolution` $`a`, $`b`, $`c`, $`f`, $`V_h`, $`u_h`: $`u_h` solves the
+  Galerkin problem in $`V_h`.
+* {forward}`TauCeti.isGalerkinSolution_top_iff`: in $`V_h = H^1_0(\Omega)` it is the weak Dirichlet
+  problem.
+* {forward}`TauCeti.PDE.IsWeakSolutionDirichlet.isGalerkinSolution`: a weak solution lying in $`V_h`
+  solves the Galerkin problem in $`V_h`.
+* {forward}`TauCeti.IsGalerkinSolution.energyFormH1_sub_eq_zero`: Galerkin orthogonality,
+  $`a(u - u_h, v) = 0` for $`v \in V_h`.
+* {forward}`TauCeti.existsUnique_isGalerkinSolution_of_separatingLeft`: unique solvability in a
+  finite-dimensional $`V_h` whenever the energy form separates $`V_h` on the left, that is,
+  $`a(w, \cdot) = 0` on $`V_h` forces $`w = 0` for $`w \in V_h`.
+* {forward}`TauCeti.existsUnique_isGalerkinSolution`: unique solvability for a uniformly elliptic
+  operator with no drift and a bounded nonnegative mass coefficient.
+* {forward}`TauCeti.IsGalerkinSolution.eq_of_mem`: the Galerkin method reproduces a weak solution
+  lying in any $`V_h`.
+* {forward}`TauCeti.norm_gradient_sub_le_div_mul_norm_gradient_sub`: Céa's lemma in the gradient
   seminorm.
-* `TauCeti.IsGalerkinSolution.energyFormH1_coe_sub_eq_zero`: Galerkin orthogonality of the error
-  `u - u_h` as an element of `H¹₀(Ω)`.
-* `TauCeti.PDE.IsWeakSolutionDirichlet.norm_value_sq_le_of_energyFormH1_eq_zero`: the duality
-  step, `‖e‖²_{L²} ≤ Λ ‖∇e‖ ‖∇(z - w)‖` for a solution `z` of the adjoint problem with data `e`
-  and every `w` with `a(e, w) = 0`.
-* `TauCeti.IsGalerkinSolution.norm_value_sub_sq_le`: the duality bound behind the Aubin–Nitsche
-  estimate, `‖u - u_h‖²_{L²} ≤ Λ ‖∇(u - u_h)‖ ‖∇(z - w)‖` for a solution `z` of the adjoint problem
-  with data `u - u_h` and every `w ∈ V_h`.
-* `TauCeti.norm_value_le_of_dualApproximation`: the Aubin–Nitsche estimate `‖e‖_{L²} ≤ Λ δ ‖∇e‖`
-  for every `e ∈ H¹₀(Ω)` with `a(e, w) = 0` for `w ∈ V_h`.
-* `TauCeti.IsGalerkinSolution.norm_value_sub_le_of_dualApproximation`: the Aubin–Nitsche estimate
-  `‖u - u_h‖_{L²} ≤ Λ δ ‖∇(u - u_h)‖`.
-* `TauCeti.HasAdjointH2Regularity`: `H²` regularity of the adjoint Dirichlet problem, with
-  `TauCeti.hasAdjointH2Regularity_iff` and monotonicity in the constant
-  (`TauCeti.HasAdjointH2Regularity.mono`).
-* `TauCeti.HasAdjointH2Regularity.norm_value_le`: the estimate for such an `e` under `H²`
-  regularity of the adjoint problem.
-* `TauCeti.IsGalerkinSolution.norm_value_sub_le_of_hasAdjointH2Regularity`: the Aubin–Nitsche
-  estimate under `H²` regularity of the adjoint problem.
+* {forward}`TauCeti.IsGalerkinSolution.energyFormH1_coe_sub_eq_zero`: Galerkin orthogonality of the
+  error $`u - u_h` as an element of $`H^1_0(\Omega)`.
+* {forward}`TauCeti.PDE.IsWeakSolutionDirichlet.norm_value_sq_le_of_energyFormH1_eq_zero`: the
+  duality step, $`\|e\|_{L^2}^2 \le \Lambda \|\nabla e\| \|\nabla(z - w)\|` for a solution $`z` of
+  the adjoint problem with data $`e` and every $`w` with $`a(e, w) = 0`.
+* {forward}`TauCeti.IsGalerkinSolution.norm_value_sub_sq_le`: the duality bound behind the
+  Aubin–Nitsche estimate, $`\|u - u_h\|_{L^2}^2 \le \Lambda \|\nabla(u - u_h)\| \|\nabla(z - w)\|`
+  for a solution $`z` of the adjoint problem with data $`u - u_h` and every $`w \in V_h`.
+* {forward}`TauCeti.norm_value_le_of_dualApproximation`: the Aubin–Nitsche estimate
+  $`\|e\|_{L^2} \le \Lambda \delta \|\nabla e\|` for every $`e \in H^1_0(\Omega)` with
+  $`a(e, w) = 0` for $`w \in V_h`.
+* {forward}`TauCeti.IsGalerkinSolution.norm_value_sub_le_of_dualApproximation`: the Aubin–Nitsche
+  estimate $`\|u - u_h\|_{L^2} \le \Lambda \delta \|\nabla(u - u_h)\|`.
+* {forward}`TauCeti.HasAdjointH2Regularity`: $`H^2` regularity of the adjoint Dirichlet problem,
+  with {forward}`TauCeti.hasAdjointH2Regularity_iff` and monotonicity in the constant
+  ({forward}`TauCeti.HasAdjointH2Regularity.mono`).
+* {forward}`TauCeti.HasAdjointH2Regularity.norm_value_le`: the estimate for such an $`e` under
+  $`H^2` regularity of the adjoint problem.
+* {forward}`TauCeti.IsGalerkinSolution.norm_value_sub_le_of_hasAdjointH2Regularity`: the
+  Aubin–Nitsche estimate under $`H^2` regularity of the adjoint problem.
 
 ## References
 
 * A. Ern and J.-L. Guermond, *Finite Elements II: Galerkin Approximation, Elliptic and Mixed
   PDEs*, Springer, 2021: Lemma 26.3, Theorem 32.2, and Lemma 32.11 with the smoothing property
   (32.18) for the duality estimate.
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer, 2008: (2.8.1), and (5.4.7)–(5.4.8) for the duality estimate.
-* J. Céa, *Approximation variationnelle des problèmes aux limites*, Ann. Inst. Fourier 14 (1964),
+* J. Céa, _Approximation variationnelle des problèmes aux limites_, Ann. Inst. Fourier 14 (1964),
   345–444.
 * J.-P. Aubin, *Behavior of the error of the approximate solutions of boundary value problems
   for linear elliptic operators by Galerkin's and finite difference methods*, Ann. Scuola Norm.
   Sup. Pisa (3) 21 (1967), 599–637.
-* J. Nitsche, *Ein Kriterium für die Quasi-Optimalität des Ritzschen Verfahrens*, Numer. Math. 11
+* J. Nitsche, _Ein Kriterium für die Quasi-Optimalität des Ritzschen Verfahrens_, Numer. Math. 11
   (1968), 346–348.
 * Prior formalization of the abstract duality argument:
-  [lean-NASC](https://github.com/bjbraams/lean-NASC), commit `8efdbf7`, `NASC/Galerkin.lean`,
-  `NASC.norm_weak_galerkinError_le_of_dualApproximation`; in Tau Ceti it is
-  `ContinuousLinearMap.norm_le_of_dualApproximation`. The proofs here were written independently
-  from the textbook arguments above.
+  [lean-NASC](https://github.com/bjbraams/lean-NASC), commit [8efdbf7][leanNASC-8efdbf7],
+  [NASC/Galerkin.lean][Galerkin],
+  [NASC.norm\_weak\_galerkinError\_le\_of\_dualApproximation][Galerkin-169]; in Tau Ceti it is
+  {name (scope := "TauCeti.NumericalAnalysis.Galerkin.AubinNitsche")}`ContinuousLinearMap.norm_le_of_dualApproximation`.
+  The proofs here were written independently from the textbook arguments above.
+
+[leanNASC-8efdbf7]: https://github.com/bjbraams/lean-NASC/tree/8efdbf7f67c0737f3a53a409e7c9b200b24c4896
+[Galerkin]: https://github.com/bjbraams/lean-NASC/blob/8efdbf7f67c0737f3a53a409e7c9b200b24c4896/NASC/Galerkin.lean
+[Galerkin-169]: https://github.com/bjbraams/lean-NASC/blob/8efdbf7f67c0737f3a53a409e7c9b200b24c4896/NASC/Galerkin.lean#L169
 -/
 
 public section
@@ -121,10 +137,12 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.Is
   {Vh : Submodule ℝ (W1p0 mu Omega 2)} {u uh uh' : W1p0 mu Omega 2}
 
 variable (a b c f Vh uh) in
-/-- **The Galerkin approximation of the Dirichlet problem** in a subspace `V_h ⊆ H¹₀(Ω)`:
-`u_h ∈ V_h` and `a(u_h, v) = ∫_Ω f v` for every `v ∈ V_h`, for the energy form `a` of the
-divergence-form operator `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u`. For `V_h = H¹₀(Ω)` this is the weak
-Dirichlet problem `TauCeti.PDE.IsWeakSolutionDirichlet` (`TauCeti.isGalerkinSolution_top_iff`). -/
+/-- *The Galerkin approximation of the Dirichlet problem* in a subspace
+$`V_h \subseteq H^1_0(\Omega)`: $`u_h \in V_h` and $`a(u_h, v) = \int_{\Omega} f v` for every
+$`v \in V_h`, for the energy form {lean}`a` of the divergence-form operator
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u`. For $`V_h = H^1_0(\Omega)` this is the
+weak Dirichlet problem {name}`TauCeti.PDE.IsWeakSolutionDirichlet`
+({forward}`TauCeti.isGalerkinSolution_top_iff`). -/
 structure IsGalerkinSolution : Prop where
   /-- The Galerkin solution lies in the trial space. -/
   mem : uh ∈ Vh
@@ -139,21 +157,22 @@ theorem isGalerkinSolution_iff :
         energyFormH1 a b c (uh : W1p mu Omega 2) (v : W1p mu Omega 2) = dirichletForcing f v :=
   ⟨fun h => ⟨h.mem, h.energyFormH1_eq⟩, fun h => ⟨h.1, h.2⟩⟩
 
-/-- **The Galerkin problem in the whole space is the weak Dirichlet problem.** -/
+/-- *The Galerkin problem in the whole space is the weak Dirichlet problem.* -/
 @[simp]
 theorem isGalerkinSolution_top_iff :
     IsGalerkinSolution a b c f ⊤ u ↔ IsWeakSolutionDirichlet a b c f u := by
   rw [isGalerkinSolution_iff, isWeakSolutionDirichlet_iff_inner]
   simp only [Submodule.mem_top, true_and, forall_const, dirichletForcing_apply]
 
-/-- A weak solution of the Dirichlet problem that lies in `V_h` solves the Galerkin problem in
-`V_h`. -/
+/-- A weak solution of the Dirichlet problem that lies in $`V_h` solves the Galerkin problem in
+$`V_h`. -/
 theorem PDE.IsWeakSolutionDirichlet.isGalerkinSolution
     (hu : IsWeakSolutionDirichlet a b c f u) (hmem : u ∈ Vh) : IsGalerkinSolution a b c f Vh u :=
   ⟨hmem, fun v _ => hu.energyFormH1_eq_dirichletForcing v⟩
 
-/-- **Galerkin orthogonality.** If `u` is the weak solution and `u_h` the Galerkin solution in
-`V_h`, the error `u - u_h` is `a`-orthogonal to `V_h`: `a(u - u_h, v) = 0` for every `v ∈ V_h`. -/
+/-- *Galerkin orthogonality.* If {lean}`u` is the weak solution and $`u_h` the Galerkin solution in
+$`V_h`, the error $`u - u_h` is {lean}`a`-orthogonal to $`V_h`: $`a(u - u_h, v) = 0` for every
+$`v \in V_h`. -/
 theorem IsGalerkinSolution.energyFormH1_sub_eq_zero
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (huh : IsGalerkinSolution a b c f Vh uh) (hu : IsWeakSolutionDirichlet a b c f u)
@@ -162,8 +181,8 @@ theorem IsGalerkinSolution.energyFormH1_sub_eq_zero
   rw [energyFormH1_sub_left hcoeff, hu.energyFormH1_eq_dirichletForcing v,
     huh.energyFormH1_eq v hv, sub_self]
 
-/-- **Uniqueness of the Galerkin solution.** If `a(w, v) = 0` for all `v ∈ V_h` forces `w = 0`
-for `w ∈ V_h`, the Galerkin problem in `V_h` has at most one solution. -/
+/-- *Uniqueness of the Galerkin solution.* If $`a(w, v) = 0` for all $`v \in V_h` forces $`w = 0`
+for $`w \in V_h`, the Galerkin problem in $`V_h` has at most one solution. -/
 theorem IsGalerkinSolution.unique
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hVh : ∀ w ∈ Vh, (∀ v ∈ Vh,
@@ -175,10 +194,10 @@ theorem IsGalerkinSolution.unique
       huh'.energyFormH1_eq v hv, sub_self]
   exact sub_eq_zero.1 hsub
 
-/-- **Existence and uniqueness of the Galerkin solution in a finite-dimensional space.** If `V_h`
-is finite-dimensional and the energy form separates `V_h` on the left, that is, `a(w, v) = 0` for
-all `v ∈ V_h` forces `w = 0` for `w ∈ V_h`, then for every `f ∈ L²(Ω)` the Galerkin problem in
-`V_h` has exactly one solution. -/
+/-- *Existence and uniqueness of the Galerkin solution in a finite-dimensional space.* If $`V_h` is
+finite-dimensional and the energy form separates $`V_h` on the left, that is, $`a(w, v) = 0` for all
+$`v \in V_h` forces $`w = 0` for $`w \in V_h`, then for every $`f \in L^2(\Omega)` the Galerkin
+problem in $`V_h` has exactly one solution. -/
 theorem existsUnique_isGalerkinSolution_of_separatingLeft [FiniteDimensional ℝ Vh]
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hVh : ∀ w ∈ Vh, (∀ v ∈ Vh,
@@ -212,12 +231,13 @@ section Elliptic
 
 variable [DecidableEq ι] {lam Lam gamma : ℝ}
 
-/-- **Existence and uniqueness of the Galerkin solution.** Let `a` be measurable and uniformly
-elliptic on `Ω` with constants `λ` and `Λ`, let the drift vanish on `Ω` and let the mass
-coefficient `c` be measurable, bounded and nonnegative on `Ω`. Then for every finite-dimensional
-`V_h ⊆ H¹₀(Ω)` and every `f ∈ L²(Ω)` the Galerkin problem in `V_h` has exactly one solution. The
-open set `Ω` is arbitrary, and the dimension is at least one: in dimension zero the gradient
-vanishes identically and uniqueness fails. Ern–Guermond II, Lemma 26.3. -/
+/-- *Existence and uniqueness of the Galerkin solution.* Let {lean}`a` be measurable and uniformly
+elliptic on $`\Omega` with constants $`\lambda` and $`\Lambda`, let the drift vanish on $`\Omega`
+and let the mass coefficient {lean}`c` be measurable, bounded and nonnegative on $`\Omega`. Then for
+every finite-dimensional $`V_h \subseteq H^1_0(\Omega)` and every $`f \in L^2(\Omega)` the Galerkin
+problem in $`V_h` has exactly one solution. The open set $`\Omega` is arbitrary, and the dimension
+is at least one: in dimension zero the gradient vanishes identically and uniqueness fails.
+Ern–Guermond II, Lemma 26.3. -/
 theorem existsUnique_isGalerkinSolution [Nonempty ι]
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -232,10 +252,10 @@ theorem existsUnique_isGalerkinSolution [Nonempty ι]
   exact existsUnique_isGalerkinSolution_of_separatingLeft hcoeff (fun w hw hw0 =>
     h.eq_zero_of_energyFormH1_self_eq_zero ha hc hb_zero hc_bound hc_nonneg (hw0 w hw)) f
 
-/-- **The Galerkin method reproduces a weak solution lying in the trial space.** Under the
-hypotheses of `TauCeti.existsUnique_isGalerkinSolution` on the coefficients, if the weak solution
-`u` lies in `V_h` then the Galerkin solution in `V_h` is `u`. The subspace `V_h` need not be
-finite-dimensional. -/
+/-- *The Galerkin method reproduces a weak solution lying in the trial space.* Under the hypotheses
+of {name}`TauCeti.existsUnique_isGalerkinSolution` on the coefficients, if the weak solution
+{lean}`u` lies in $`V_h` then the Galerkin solution in $`V_h` is {lean}`u`. The subspace $`V_h` need
+not be finite-dimensional. -/
 theorem IsGalerkinSolution.eq_of_mem [Nonempty ι]
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -250,17 +270,18 @@ theorem IsGalerkinSolution.eq_of_mem [Nonempty ι]
     h.eq_zero_of_energyFormH1_self_eq_zero ha hc hb_zero hc_bound hc_nonneg (hw0 w hw))
     (hu.isGalerkinSolution hmem)
 
-/-- **Céa's lemma in the gradient seminorm.** Let `a` be measurable and uniformly elliptic on `Ω`
-with constants `λ` and `Λ`, let `u ∈ H¹₀(Ω)` be the weak solution of `-div(a ∇u) = f` and `u_h`
-the Galerkin solution in a subspace `V_h`. Then for every `v ∈ V_h`,
+/-- *Céa's lemma in the gradient seminorm.* Let {lean}`a` be measurable and uniformly elliptic on
+$`\Omega` with constants $`\lambda` and $`\Lambda`, let $`u \in H^1_0(\Omega)` be the weak solution
+of $`-\operatorname{div}(a \nabla u) = f` and $`u_h` the Galerkin solution in a subspace $`V_h`.
+Then for every $`v \in V_h`,
 
-`‖∇(u - u_h)‖ ≤ (Λ / λ) ‖∇(u - v)‖`.
+$`\|\nabla(u - u_h)\| \le (\Lambda / \lambda) \|\nabla(u - v)\|`.
 
-Neither symmetry of `a` nor finite dimension of `V_h` is assumed. This is the abstract lemma
-`LinearMap.norm_map_sub_le_div_mul_norm_map_sub` with the error measured through the gradient:
-the form is coercive with constant `λ` in the gradient seminorm on any open `Ω`, bounded by `Λ`
-in it, and the error is `a`-orthogonal to `V_h`. Brenner–Scott (2.8.1); Ern–Guermond II,
-Theorem 32.2. -/
+Neither symmetry of {lean}`a` nor finite dimension of $`V_h` is assumed. This is the abstract lemma
+{name}`LinearMap.norm_map_sub_le_div_mul_norm_map_sub` with the error measured through the gradient:
+the form is coercive with constant $`\lambda` in the gradient seminorm on any open $`\Omega`,
+bounded by $`\Lambda` in it, and the error is {lean}`a`-orthogonal to $`V_h`. Brenner–Scott (2.8.1);
+Ern–Guermond II, Theorem 32.2. -/
 theorem norm_gradient_sub_le_div_mul_norm_gradient_sub
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -299,13 +320,15 @@ section Duality
 
 variable {Lam delta : ℝ}
 
-/-- **The duality step for an energy-orthogonal error.** Let the principal coefficient `a` satisfy
-`|ηᵀ a(x) ξ| ≤ Λ ‖η‖ ‖ξ‖` on `Ω`, let `e ∈ H¹₀(Ω)`, and let `z ∈ H¹₀(Ω)` be a weak solution of the
-adjoint problem `-div(aᵀ ∇z) = e`. Then for every `w ∈ H¹₀(Ω)` with `a(e, w) = 0`,
+/-- *The duality step for an energy-orthogonal error.* Let the principal coefficient {lean}`a`
+satisfy $`|\eta^T a(x) \xi| \le \Lambda \|\eta\| \|\xi\|` on $`\Omega`, let $`e \in H^1_0(\Omega)`,
+and let $`z \in H^1_0(\Omega)` be a weak solution of the adjoint problem
+$`-\operatorname{div}(a^T \nabla z) = e`. Then for every $`w \in H^1_0(\Omega)` with $`a(e, w) = 0`,
 
-`‖e‖²_{L²} ≤ Λ ‖∇e‖ ‖∇(z - w)‖`.
+$`\|e\|_{L^2}^2 \le \Lambda \|\nabla e\| \|\nabla(z - w)\|`.
 
-Here `e` is the error of a Galerkin method, and `a(e, w) = 0` for `w` in the trial space. -/
+Here {lean}`e` is the error of a Galerkin method, and $`a(e, w) = 0` for {lean}`w` in the trial
+space. -/
 theorem PDE.IsWeakSolutionDirichlet.norm_value_sq_le_of_energyFormH1_eq_zero (hLam : 0 ≤ Lam)
     (hcoeff : MemLp (fun x => energyIntegrand (a x)
       ((0 : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) x) ((0 : EuclideanSpace ℝ ι → ℝ) x)) ⊤
@@ -327,10 +350,11 @@ theorem PDE.IsWeakSolutionDirichlet.norm_value_sq_le_of_energyFormH1_eq_zero (hL
   exact (le_abs_self _).trans (abs_energyFormH1_zero_zero_le_of_bounds hLam
     (ae_restrict_of_forall_mem Omega.isOpen.measurableSet ha_bound) _ _)
 
-/-- **Galerkin orthogonality of the error in `H¹₀(Ω)`.** Let the principal coefficient `a` be
-measurable on `Ω` with `|ηᵀ a(x) ξ| ≤ Λ ‖η‖ ‖ξ‖` there, let `u ∈ H¹₀(Ω)` be a weak solution of
-`-div(a ∇u) = f` and `u_h` a Galerkin solution in a subspace `V_h`. Then the error `u - u_h`, as
-an element of `H¹₀(Ω)`, satisfies `a(u - u_h, w) = 0` for every `w ∈ V_h`. -/
+/-- *Galerkin orthogonality of the error in $`H^1_0(\Omega)`.* Let the principal coefficient
+{lean}`a` be measurable on $`\Omega` with $`|\eta^T a(x) \xi| \le \Lambda \|\eta\| \|\xi\|` there,
+let $`u \in H^1_0(\Omega)` be a weak solution of $`-\operatorname{div}(a \nabla u) = f` and $`u_h` a
+Galerkin solution in a subspace $`V_h`. Then the error $`u - u_h`, as an element of
+$`H^1_0(\Omega)`, satisfies $`a(u - u_h, w) = 0` for every $`w \in V_h`. -/
 theorem IsGalerkinSolution.energyFormH1_coe_sub_eq_zero
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
     (ha_bound : ∀ x ∈ (Omega : Set (EuclideanSpace ℝ ι)), ∀ eta xi : EuclideanSpace ℝ ι,
@@ -341,14 +365,15 @@ theorem IsGalerkinSolution.energyFormH1_coe_sub_eq_zero
   rw [Submodule.coe_sub]
   exact huh.energyFormH1_sub_eq_zero (memLp_energyIntegrand_zero_zero_of_abs_le ha ha_bound) hu hw
 
-/-- **The duality bound behind the Aubin–Nitsche estimate.** Let the principal coefficient `a` be
-measurable on `Ω` with `|ηᵀ a(x) ξ| ≤ Λ ‖η‖ ‖ξ‖` there, let `u ∈ H¹₀(Ω)` be a weak solution of
-`-div(a ∇u) = f` and `u_h` a Galerkin solution in a subspace `V_h`. Let `z ∈ H¹₀(Ω)` be a weak
-solution of the adjoint problem `-div(aᵀ ∇z) = u - u_h`. Then for every `w ∈ V_h`,
+/-- *The duality bound behind the Aubin–Nitsche estimate.* Let the principal coefficient {lean}`a`
+be measurable on $`\Omega` with $`|\eta^T a(x) \xi| \le \Lambda \|\eta\| \|\xi\|` there, let
+$`u \in H^1_0(\Omega)` be a weak solution of $`-\operatorname{div}(a \nabla u) = f` and $`u_h` a
+Galerkin solution in a subspace $`V_h`. Let $`z \in H^1_0(\Omega)` be a weak solution of the adjoint
+problem $`-\operatorname{div}(a^T \nabla z) = u - u_h`. Then for every $`w \in V_h`,
 
-`‖u - u_h‖²_{L²} ≤ Λ ‖∇(u - u_h)‖ ‖∇(z - w)‖`.
+$`\|u - u_h\|_{L^2}^2 \le \Lambda \|\nabla(u - u_h)\| \|\nabla(z - w)\|`.
 
-Neither ellipticity nor symmetry of `a` nor finite dimension of `V_h` is assumed. -/
+Neither ellipticity nor symmetry of {lean}`a` nor finite dimension of $`V_h` is assumed. -/
 theorem IsGalerkinSolution.norm_value_sub_sq_le (hLam : 0 ≤ Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
     (ha_bound : ∀ x ∈ (Omega : Set (EuclideanSpace ℝ ι)), ∀ eta xi : EuclideanSpace ℝ ι,
@@ -366,15 +391,18 @@ theorem IsGalerkinSolution.norm_value_sub_sq_le (hLam : 0 ≤ Lam)
     (memLp_energyIntegrand_zero_zero_of_abs_le ha ha_bound) ha_bound
     (huh.energyFormH1_coe_sub_eq_zero ha ha_bound hu w hw)
 
-/-- **The Aubin–Nitsche estimate for an energy-orthogonal error.** Let the principal coefficient
-`a` satisfy `|ηᵀ a(x) ξ| ≤ Λ ‖η‖ ‖ξ‖` on `Ω`, and let `e ∈ H¹₀(Ω)` satisfy `a(e, w) = 0` for every
-`w` in a subspace `V_h`. Suppose that the adjoint problem `-div(aᵀ ∇z) = e` has a weak solution
-`z ∈ H¹₀(Ω)` and some `w ∈ V_h` with `‖∇(z - w)‖ ≤ δ ‖e‖`. Then
+/-- *The Aubin–Nitsche estimate for an energy-orthogonal error.* Let the principal coefficient
+{lean}`a` satisfy $`|\eta^T a(x) \xi| \le \Lambda \|\eta\| \|\xi\|` on $`\Omega`, and let
+$`e \in H^1_0(\Omega)` satisfy $`a(e, w) = 0` for every $`w` in a subspace $`V_h`. Suppose that the
+adjoint problem $`-\operatorname{div}(a^T \nabla z) = e` has a weak solution $`z \in H^1_0(\Omega)`
+and some $`w \in V_h` with $`\|\nabla(z - w)\| \le \delta \|e\|`. Then
 
-`‖e‖_{L²} ≤ Λ δ ‖∇e‖`.
+$`\|e\|_{L^2} \le \Lambda \delta \|\nabla e\|`.
 
-This is the duality argument of `ContinuousLinearMap.norm_le_of_dualApproximation` with the
-error measured in the gradient seminorm, in which the energy form is bounded by `Λ`. -/
+This is the duality argument of
+{name (scope := "TauCeti.NumericalAnalysis.Galerkin.AubinNitsche")}`ContinuousLinearMap.norm_le_of_dualApproximation`
+with the error measured in the gradient seminorm, in which the energy form is bounded by $`\Lambda`.
+-/
 theorem norm_value_le_of_dualApproximation (hLam : 0 ≤ Lam)
     (hcoeff : MemLp (fun x => energyIntegrand (a x)
       ((0 : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) x) ((0 : EuclideanSpace ℝ ι → ℝ) x)) ⊤
@@ -405,17 +433,17 @@ theorem norm_value_le_of_dualApproximation (hLam : 0 ≤ Lam)
           (delta * ‖W1p.value (e : W1p mu Omega 2)‖)) := by gcongr
       _ = _ := by ring
 
-/-- **The Aubin–Nitsche estimate for the Dirichlet problem.** Let the principal coefficient `a`
-be measurable on `Ω` with `|ηᵀ a(x) ξ| ≤ Λ ‖η‖ ‖ξ‖` there, let `u ∈ H¹₀(Ω)` be a weak solution of
-`-div(a ∇u) = f` and `u_h` a Galerkin solution in a subspace `V_h`. Suppose that for every
-`g ∈ L²(Ω)` the adjoint problem `-div(aᵀ ∇z) = g` has a weak solution
-`z ∈ H¹₀(Ω)` and some `w ∈ V_h` with `‖∇(z - w)‖ ≤ δ ‖g‖`. Then
+/-- *The Aubin–Nitsche estimate for the Dirichlet problem.* Let the principal coefficient {lean}`a`
+be measurable on $`\Omega` with $`|\eta^T a(x) \xi| \le \Lambda \|\eta\| \|\xi\|` there, let
+$`u \in H^1_0(\Omega)` be a weak solution of $`-\operatorname{div}(a \nabla u) = f` and $`u_h` a
+Galerkin solution in a subspace $`V_h`. Suppose that for every $`g \in L^2(\Omega)` the adjoint
+problem $`-\operatorname{div}(a^T \nabla z) = g` has a weak solution $`z \in H^1_0(\Omega)` and some
+$`w \in V_h` with $`\|\nabla(z - w)\| \le \delta \|g\|`. Then
 
-`‖u - u_h‖_{L²} ≤ Λ δ ‖∇(u - u_h)‖`.
+$`\|u - u_h\|_{L^2} \le \Lambda \delta \|\nabla(u - u_h)\|`.
 
-This is `TauCeti.norm_value_le_of_dualApproximation` for the error `u - u_h`, which is orthogonal to
-`V_h` in the energy form.
-Brenner–Scott (5.4.8); Ern–Guermond II, Lemma 32.11. -/
+This is {name}`TauCeti.norm_value_le_of_dualApproximation` for the error $`u - u_h`, which is
+orthogonal to $`V_h` in the energy form. Brenner–Scott (5.4.8); Ern–Guermond II, Lemma 32.11. -/
 theorem IsGalerkinSolution.norm_value_sub_le_of_dualApproximation (hLam : 0 ≤ Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
     (ha_bound : ∀ x ∈ (Omega : Set (EuclideanSpace ℝ ι)), ∀ eta xi : EuclideanSpace ℝ ι,
@@ -432,21 +460,22 @@ theorem IsGalerkinSolution.norm_value_sub_le_of_dualApproximation (hLam : 0 ≤ 
     (huh.energyFormH1_coe_sub_eq_zero ha ha_bound hu) (hdual _)
 
 variable (mu Omega a) in
-/-- **`H²` regularity of the adjoint Dirichlet problem** with constant `C_reg`: for every
-`g ∈ L²(Ω)` the adjoint problem `-div(aᵀ ∇z) = g` has a weak solution `z ∈ H¹₀(Ω)` that is the
-first-order part of some `w ∈ H²(Ω)` with `|w|_{H²(Ω)} ≤ C_reg ‖g‖_{L²(Ω)}`, where `|·|_{H²(Ω)}`
-is the `L²` norm of the second weak derivative. For uniformly elliptic `a` with Lipschitz
-coefficients on a convex bounded domain this is a theorem of elliptic regularity, not proved in
-Tau Ceti; for the Laplacian it fails on nonconvex polygons such as the L-shaped domain. The
-Galerkin error analysis takes it as a hypothesis
-(`TauCeti.IsGalerkinSolution.norm_value_sub_le_of_hasAdjointH2Regularity`). -/
+/-- *$`H^2` regularity of the adjoint Dirichlet problem* with constant $`C_{\mathrm{reg}}`: for
+every $`g \in L^2(\Omega)` the adjoint problem $`-\operatorname{div}(a^T \nabla z) = g` has a weak
+solution $`z \in H^1_0(\Omega)` that is the first-order part of some $`w \in H^2(\Omega)` with
+$`|w|_{H^2(\Omega)} \le C_{\mathrm{reg}} \|g\|_{L^2(\Omega)}`, where $`|\cdot|_{H^2(\Omega)}` is the
+$`L^2` norm of the second weak derivative. For uniformly elliptic {lean}`a` with Lipschitz
+coefficients on a convex bounded domain this is a theorem of elliptic regularity, not proved in Tau
+Ceti; for the Laplacian it fails on nonconvex polygons such as the L-shaped domain. The Galerkin
+error analysis takes it as a hypothesis
+({forward}`TauCeti.IsGalerkinSolution.norm_value_sub_le_of_hasAdjointH2Regularity`). -/
 def HasAdjointH2Regularity (Creg : ℝ) : Prop :=
   ∀ g : Lp ℝ 2 (mu.restrict Omega), ∃ z : W1p0 mu Omega 2,
     IsWeakSolutionDirichlet (fun x => (a x)ᵀ) 0 0 g z ∧
       ∃ w : Wkp mu Omega 2 2, Wkp.firstOrder 1 w = (z : W1p mu Omega 2) ∧
         Wkp.seminorm 2 2 le_rfl w ≤ Creg * ‖g‖
 
-/-- `H²` regularity of the adjoint Dirichlet problem, written out. -/
+/-- $`H^2` regularity of the adjoint Dirichlet problem, written out. -/
 theorem hasAdjointH2Regularity_iff {Creg : ℝ} :
     HasAdjointH2Regularity mu Omega a Creg ↔
       ∀ g : Lp ℝ 2 (mu.restrict Omega), ∃ z : W1p0 mu Omega 2,
@@ -455,20 +484,22 @@ theorem hasAdjointH2Regularity_iff {Creg : ℝ} :
             Wkp.seminorm 2 2 le_rfl w ≤ Creg * ‖g‖ :=
   Iff.rfl
 
-/-- `H²` regularity of the adjoint problem with constant `C_reg` holds with every larger
-constant. -/
+/-- $`H^2` regularity of the adjoint problem with constant $`C_{\mathrm{reg}}` holds with every
+larger constant. -/
 theorem HasAdjointH2Regularity.mono {Creg Creg' : ℝ} (h : HasAdjointH2Regularity mu Omega a Creg)
     (hle : Creg ≤ Creg') : HasAdjointH2Regularity mu Omega a Creg' :=
   hasAdjointH2Regularity_iff.2 fun g => by
     obtain ⟨z, hz, w, hwz, hw⟩ := hasAdjointH2Regularity_iff.1 h g
     exact ⟨z, hz, w, hwz, hw.trans (mul_le_mul_of_nonneg_right hle (norm_nonneg g))⟩
 
-/-- **The Aubin–Nitsche estimate for an energy-orthogonal error under `H²` regularity of the adjoint
-problem.** Let the principal coefficient `a` satisfy `|ηᵀ a(x) ξ| ≤ Λ ‖η‖ ‖ξ‖` on `Ω`, let the
-adjoint problem have `H²` regularity with constant `C_reg`, and let `e ∈ H¹₀(Ω)` satisfy
-`a(e, w) = 0` for every `w` in a subspace `V_h`. Suppose that `ε ≥ 0` and that for every
-`w ∈ H²(Ω)` whose first-order part `z` lies in `H¹₀(Ω)` some `v ∈ V_h` has
-`‖∇(z - v)‖ ≤ ε |w|_{H²(Ω)}`. Then `‖e‖_{L²} ≤ Λ ε C_reg ‖∇e‖`. -/
+/-- *The Aubin–Nitsche estimate for an energy-orthogonal error under $`H^2` regularity of the
+adjoint problem.* Let the principal coefficient {lean}`a` satisfy
+$`|\eta^T a(x) \xi| \le \Lambda \|\eta\| \|\xi\|` on $`\Omega`, let the adjoint problem have $`H^2`
+regularity with constant $`C_{\mathrm{reg}}`, and let $`e \in H^1_0(\Omega)` satisfy $`a(e, w) = 0`
+for every $`w` in a subspace $`V_h`. Suppose that $`\varepsilon \ge 0` and that for every
+$`w \in H^2(\Omega)` whose first-order part $`z` lies in $`H^1_0(\Omega)` some $`v \in V_h` has
+$`\|\nabla(z - v)\| \le \varepsilon |w|_{H^2(\Omega)}`. Then
+$`\|e\|_{L^2} \le \Lambda \varepsilon C_{\mathrm{reg}} \|\nabla e\|`. -/
 theorem HasAdjointH2Regularity.norm_value_le {Creg eps : ℝ}
     (hreg : HasAdjointH2Regularity mu Omega a Creg) (hLam : 0 ≤ Lam)
     (hcoeff : MemLp (fun x => energyIntegrand (a x)
@@ -492,14 +523,16 @@ theorem HasAdjointH2Regularity.norm_value_le {Creg eps : ℝ}
   rw [mul_assoc]
   exact mul_le_mul_of_nonneg_left hw heps
 
-/-- **The Aubin–Nitsche estimate under `H²` regularity of the adjoint problem.** Let the principal
-coefficient `a` be measurable on `Ω` with `|ηᵀ a(x) ξ| ≤ Λ ‖η‖ ‖ξ‖` there, and let the adjoint
-problem have `H²` regularity with constant `C_reg`. Let `u ∈ H¹₀(Ω)` be a weak solution of
-`-div(a ∇u) = f` and `u_h` a Galerkin solution in a subspace `V_h`. Suppose that `ε ≥ 0` and that
-for every `w ∈ H²(Ω)` whose first-order part `z` lies in `H¹₀(Ω)` some `v ∈ V_h` has
-`‖∇(z - v)‖ ≤ ε |w|_{H²(Ω)}`. Then
+/-- *The Aubin–Nitsche estimate under $`H^2` regularity of the adjoint problem.* Let the principal
+coefficient {lean}`a` be measurable on $`\Omega` with
+$`|\eta^T a(x) \xi| \le \Lambda \|\eta\| \|\xi\|` there, and let the adjoint problem have $`H^2`
+regularity with constant $`C_{\mathrm{reg}}`. Let $`u \in H^1_0(\Omega)` be a weak solution of
+$`-\operatorname{div}(a \nabla u) = f` and $`u_h` a Galerkin solution in a subspace $`V_h`. Suppose
+that $`\varepsilon \ge 0` and that for every $`w \in H^2(\Omega)` whose first-order part $`z` lies
+in $`H^1_0(\Omega)` some $`v \in V_h` has $`\|\nabla(z - v)\| \le \varepsilon |w|_{H^2(\Omega)}`.
+Then
 
-`‖u - u_h‖_{L²} ≤ Λ ε C_reg ‖∇(u - u_h)‖`.
+$`\|u - u_h\|_{L^2} \le \Lambda \varepsilon C_{\mathrm{reg}} \|\nabla(u - u_h)\|`.
 
 Brenner–Scott (5.4.7)–(5.4.8); Ern–Guermond II, Lemma 32.11 with (32.18). -/
 theorem IsGalerkinSolution.norm_value_sub_le_of_hasAdjointH2Regularity (hLam : 0 ≤ Lam)

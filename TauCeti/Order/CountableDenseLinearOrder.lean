@@ -11,56 +11,60 @@ public import Mathlib.Order.CountableDenseLinearOrder
 public import TauCeti.Order.Hom.Basic
 public import TauCeti.Order.Hom.Set
 public import TauCeti.Order.Monotone.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cantor's isomorphism theorem for coloured dense linear orders and for increasing sequences
 
-Let `α` and `β` be countable nonempty linear orders without endpoints, coloured by maps
-`c : α → ι` and `d : β → ι` such that every colour class is dense: between any two points of
-`α` there is a point of each colour, and likewise in `β`. Then some order isomorphism
-`π : α ≃o β` preserves colours, `d ∘ π = c`.
+Let $`\alpha` and $`\beta` be countable nonempty linear orders without endpoints, coloured by maps
+$`c : \alpha \to \iota` and $`d : \beta \to \iota` such that every colour class is dense: between
+any two points of $`\alpha` there is a point of each colour, and likewise in $`\beta`. Then some
+order isomorphism $`\pi : \alpha \simeq o \beta` preserves colours, $`d \circ \pi = c`.
 
-This is the coloured form of Cantor's isomorphism theorem `Order.iso_of_countable_dense`, and the
-proof is the same back-and-forth argument through `Order.PartialIso` and the Rasiowa–Sikorski
-lemma `Order.idealOfCofinals`: a finite colour-preserving partial isomorphism extends to any new
-point, which the density of its colour class supplies in the gap that the order type of the point
-prescribes. Taking `α = β` and colours permuted by a bijection of `ι` gives automorphisms realising
-every permutation of a dense colouring; such automorphisms of `ℚ` move the vertices of a coded
-countable structure when it is unravelled into a coloured linear order.
+This is the coloured form of Cantor's isomorphism theorem {name}`Order.iso_of_countable_dense`, and
+the proof is the same back-and-forth argument through {name}`Order.PartialIso` and the
+Rasiowa–Sikorski lemma {name}`Order.idealOfCofinals`: a finite colour-preserving partial isomorphism
+extends to any new point, which the density of its colour class supplies in the gap that the order
+type of the point prescribes. Taking $`\alpha = \beta` and colours permuted by a bijection of
+$`\iota` gives automorphisms realising every permutation of a dense colouring; such automorphisms of
+$`\mathbb{Q}` move the vertices of a coded countable structure when it is unravelled into a coloured
+linear order.
 
 The second part classifies countable dense linear orders without endpoints carrying a strictly
-increasing sequence `c : ℕ → α`. Up to an order isomorphism carrying one sequence to the other,
-there are exactly three cases: `c` is unbounded, `c` is bounded with a least upper bound, or `c` is
-bounded without one. The sequence cuts the order into the open intervals between consecutive
-terms, the terms themselves, the least upper bound if there is one, and the remaining upper
-bounds. Corresponding pieces of two such orders are empty, singletons, or countable dense linear
-orders without endpoints, so they are isomorphic by Cantor's theorem, and the isomorphisms of the
-pieces glue (`OrderIso.ofPreimageEquiv`). This is the order-theoretic content of Ehrenfeucht's
-example of a complete theory with exactly three countable models.
+increasing sequence $`c : \mathbb{N} \to \alpha`. Up to an order isomorphism carrying one sequence
+to the other, there are exactly three cases: $`c` is unbounded, $`c` is bounded with a least upper
+bound, or $`c` is bounded without one. The sequence cuts the order into the open intervals between
+consecutive terms, the terms themselves, the least upper bound if there is one, and the remaining
+upper bounds. Corresponding pieces of two such orders are empty, singletons, or countable dense
+linear orders without endpoints, so they are isomorphic by Cantor's theorem, and the isomorphisms of
+the pieces glue ({name}`OrderIso.ofPreimageEquiv`). This is the order-theoretic content of
+Ehrenfeucht's example of a complete theory with exactly three countable models.
 
 ## Main results
 
-* `Order.exists_between_finsets_eq`: between two finite sets, one entirely below the other,
+* {forward}`Order.exists_between_finsets_eq`: between two finite sets, one entirely below the other,
   there is a point of any prescribed dense colour.
-* `Order.exists_orderIso_comp_eq_of_dense`: the coloured Cantor isomorphism theorem.
-* `Order.exists_orderIso_comp_eq_of_strictMono` and
-  `Order.exists_orderIso_comp_eq_iff_of_strictMono`: countable dense linear orders without
+* {forward}`Order.exists_orderIso_comp_eq_of_dense`: the coloured Cantor isomorphism theorem.
+* {forward}`Order.exists_orderIso_comp_eq_of_strictMono` and
+  {forward}`Order.exists_orderIso_comp_eq_iff_of_strictMono`: countable dense linear orders without
   endpoints with strictly increasing sequences are isomorphic by an order isomorphism carrying
   one sequence to the other exactly when the sequences are both bounded above or both unbounded,
   and both have a least upper bound or both do not.
-* `Set.OrdConnected.nonempty_orderIso`: Cantor's theorem for convex sets without endpoints in
-  countable dense linear orders.
+* {forward}`Set.OrdConnected.nonempty_orderIso`: Cantor's theorem for convex sets without endpoints
+  in countable dense linear orders.
 
 ## References
 
-* A. Montalbán, *Computable structure theory: within the arithmetic*, the coloured dense orders
+* A. Montalbán, _Computable structure theory: within the arithmetic_, the coloured dense orders
   in the proof of Lemma VI.18.
-* The construction follows `Order.iso_of_countable_dense` in
-  `Mathlib/Order/CountableDenseLinearOrder.lean`, by David Wärn.
-* R. L. Vaught, *Denumerable models of complete theories*, in Infinitistic Methods (1961),
+* The construction follows {name}`Order.iso_of_countable_dense` in
+  {module}`Mathlib.Order.CountableDenseLinearOrder`, by David Wärn.
+* R. L. Vaught, _Denumerable models of complete theories_, in Infinitistic Methods (1961),
   303–321, where Ehrenfeucht's example is given; the classification of increasing sequences is
   its order-theoretic core.
-* D. Marker, *Model Theory: An Introduction*, Graduate Texts in Mathematics 217, Springer, 2002,
+* D. Marker, _Model Theory: An Introduction_, Graduate Texts in Mathematics 217, Springer, 2002,
   Chapter 4, which presents Ehrenfeucht's example.
 -/
 
@@ -70,8 +74,8 @@ namespace Order
 
 variable {α β ι : Type*} [LinearOrder α] [LinearOrder β]
 
-/-- If every colour class of `c` is dense in a linear order without endpoints, then between two
-finite sets, the first entirely below the second, there is a point of any prescribed colour. -/
+/-- If every colour class of {lean}`c` is dense in a linear order without endpoints, then between
+two finite sets, the first entirely below the second, there is a point of any prescribed colour. -/
 theorem exists_between_finsets_eq [NoMinOrder α] [NoMaxOrder α] [Nonempty α] {c : α → ι}
     (hc : ∀ i ⦃a b : α⦄, a < b → ∃ x, a < x ∧ x < b ∧ c x = i) (lo hi : Finset α)
     (lo_lt_hi : ∀ x ∈ lo, ∀ y ∈ hi, x < y) (i : ι) :
@@ -87,7 +91,7 @@ namespace PartialIso
 
 /-- A colour-preserving finite partial isomorphism extends to any new point of a densely coloured
 target: the image lies in the gap prescribed by the domain and carries the colour of the point.
-This is the coloured form of `Order.PartialIso.exists_across`. -/
+This is the coloured form of {name}`Order.PartialIso.exists_across`. -/
 theorem exists_across_eq [NoMinOrder β] [NoMaxOrder β] [Nonempty β] {c : α → ι}
     {d : β → ι} (hd : ∀ i ⦃a b : β⦄, a < b → ∃ x, a < x ∧ x < b ∧ d x = i)
     (f : PartialIso α β) (hf : ∀ p ∈ f.val, d p.2 = c p.1) (a : α) :
@@ -109,7 +113,7 @@ theorem exists_across_eq [NoMinOrder β] [NoMaxOrder β] [Nonempty β] {c : α �
   · rw [(cmp_eq_gt_iff _ _).2 hap, (cmp_eq_gt_iff _ _).2
       (hbhi _ (Finset.mem_image_of_mem _ (Finset.mem_filter.2 ⟨hp, hap⟩)))]
 
-/-- Adding a pair `(a, b)` that is placed compatibly with every pair of a finite partial
+/-- Adding a pair $`(a, b)` that is placed compatibly with every pair of a finite partial
 isomorphism gives a finite partial isomorphism. -/
 def insert (f : PartialIso α β) (a : α) (b : β)
     (hab : ∀ p ∈ f.val, cmp p.1 a = cmp p.2 b) : PartialIso α β :=
@@ -134,12 +138,12 @@ theorem le_insert (f : PartialIso α β) (a : α) (b : β)
 
 end PartialIso
 
-/-- The finite partial isomorphisms from `α` to `β` sending each point to a point of the same
-colour. -/
+/-- The finite partial isomorphisms from {lean}`α` to {lean}`β` sending each point to a point of the
+same colour. -/
 private abbrev ColouredPartialIso (c : α → ι) (d : β → ι) :=
   {f : PartialIso α β // ∀ p ∈ f.val, d p.2 = c p.1}
 
-/-- The colour-preserving finite partial isomorphisms defined at `a`, a cofinal set. -/
+/-- The colour-preserving finite partial isomorphisms defined at {lean}`a`, a cofinal set. -/
 private def definedAtLeft [NoMinOrder β] [NoMaxOrder β] [Nonempty β] {c : α → ι} {d : β → ι}
     (hd : ∀ i ⦃a b : β⦄, a < b → ∃ x, a < x ∧ x < b ∧ d x = i) (a : α) :
     Cofinal (ColouredPartialIso c d) where
@@ -152,7 +156,8 @@ private def definedAtLeft [NoMinOrder β] [NoMaxOrder β] [Nonempty β] {c : α 
     rcases hp with rfl | hp
     exacts [hb, f.property p hp]
 
-/-- The colour-preserving finite partial isomorphisms with `b` in their image, a cofinal set. -/
+/-- The colour-preserving finite partial isomorphisms with {lean}`b` in their image, a cofinal set.
+-/
 private def definedAtRight [NoMinOrder α] [NoMaxOrder α] [Nonempty α] {c : α → ι} {d : β → ι}
     (hc : ∀ i ⦃a b : α⦄, a < b → ∃ x, a < x ∧ x < b ∧ c x = i) (b : β) :
     Cofinal (ColouredPartialIso c d) where
@@ -173,7 +178,7 @@ private def definedAtRight [NoMinOrder α] [NoMaxOrder α] [Nonempty α] {c : α
     rcases hp with rfl | hp
     exacts [ha.symm, f.property p hp]
 
-/-- **Cantor's isomorphism theorem for coloured orders.** Two countable nonempty linear orders
+/-- *Cantor's isomorphism theorem for coloured orders.* Two countable nonempty linear orders
 without endpoints, coloured so that every colour class is dense, are isomorphic by an order
 isomorphism preserving colours. -/
 theorem exists_orderIso_comp_eq_of_dense [Countable α] [NoMinOrder α] [NoMaxOrder α]
@@ -206,7 +211,7 @@ end Order
 
 /-! ### Order isomorphisms between pieces of linear orders -/
 
-/-- **Cantor's theorem for convex sets.** Two convex sets in countable dense linear orders, with no
+/-- *Cantor's theorem for convex sets.* Two convex sets in countable dense linear orders, with no
 least and no greatest element, both empty or both nonempty, are order isomorphic. -/
 theorem Set.OrdConnected.nonempty_orderIso {α β : Type*} [LinearOrder α] [LinearOrder β]
     [Countable α] [DenselyOrdered α] [Countable β] [DenselyOrdered β] {s : Set α} {t : Set β}
@@ -236,10 +241,11 @@ section Sequence
 variable {α β : Type*} [LinearOrder α] [LinearOrder β] {c : ℕ → α}
 
 open Classical in
-/-- The piece of the order cut out by the sequence `c` in which `a` lies, for strictly increasing
-`c`. The first component is `2 * n` on the open interval below `c n` and above the earlier terms,
-`2 * n + 1` at `c n` itself, and `⊤` on the upper bounds of the sequence; the second component
-singles out the upper bounds lying above another upper bound. -/
+/-- The piece of the order cut out by the sequence {lean}`c` in which {lean}`a` lies, for strictly
+increasing {lean}`c`. The first component is $`2 \cdot n` on the open interval below $`c(n)` and
+above the earlier terms, $`2 \cdot n + 1` at $`c(n)` itself, and {lean}`(⊤ : ℕ∞)` on the upper
+bounds of the sequence; the second component singles out the upper bounds lying above another upper
+bound. -/
 private noncomputable def seqPos (c : ℕ → α) (a : α) : ℕ∞ × Bool :=
   (if h : ∃ n, a ≤ c n then ((2 * Nat.find h + if a = c (Nat.find h) then 1 else 0 : ℕ) : ℕ∞)
     else ⊤, decide (∃ b ∈ upperBounds (Set.range c), b < a))
@@ -262,7 +268,7 @@ private theorem monotone_seqPos : Monotone (seqPos c) := by
 
 open Classical in
 /-- Every point is an upper bound of the sequence or lies below some term, the first one at
-index `n`; `seqPos` records which. -/
+index $`n`; {name}`seqPos` records which. -/
 private theorem seqPos_cases (hc : StrictMono c) (a : α) :
     (a ∈ upperBounds (Set.range c) ∧
       seqPos c a = (⊤, decide (∃ b ∈ upperBounds (Set.range c), b < a))) ∨
@@ -280,7 +286,7 @@ private theorem not_le_of_mem_upperBounds (hc : StrictMono c) {a : α}
     (ha : a ∈ upperBounds (Set.range c)) (n : ℕ) : ¬a ≤ c n :=
   not_le.2 (hc.forall_lt_iff_mem_upperBounds_range.2 ha n)
 
-/-- The fibre of `seqPos c` at `2 * n + 1` is the term `c n`. -/
+/-- The fibre of {lean}`seqPos c` at $`2 \cdot n + 1` is the term {lean}`c n`. -/
 private theorem preimage_seqPos_odd (hc : StrictMono c) (n : ℕ) :
     seqPos c ⁻¹' {(((2 * n + 1 : ℕ) : ℕ∞), false)} = {c n} := by
   ext a
@@ -300,8 +306,8 @@ private theorem preimage_seqPos_odd (hc : StrictMono c) (n : ℕ) :
         (hc.le_iff_le.1 h₁)
       simp
 
-/-- The fibre of `seqPos c` at `2 * n` is the open interval below `c n` and above the earlier
-terms. -/
+/-- The fibre of {lean}`seqPos c` at $`2 \cdot n` is the open interval below {lean}`c n` and above
+the earlier terms. -/
 private theorem preimage_seqPos_even (hc : StrictMono c) (n : ℕ) :
     seqPos c ⁻¹' {(((2 * n : ℕ) : ℕ∞), false)} = {a | a < c n ∧ ∀ m < n, c m < a} := by
   ext a
@@ -320,7 +326,9 @@ private theorem preimage_seqPos_even (hc : StrictMono c) (n : ℕ) :
         (not_lt.1 fun hnm => (h₄ m hnm).not_ge h₁)
       simp [h₃.ne]
 
-/-- The fibre of `seqPos c` at `(⊤, false)` is the set of least upper bounds of the sequence. -/
+/-- The fibre of {lean}`seqPos c` at {lean}`((⊤, false) : ℕ∞ × Bool)` is the set of least upper
+bounds of the sequence.
+-/
 private theorem preimage_seqPos_top_false (hc : StrictMono c) :
     seqPos c ⁻¹' {(⊤, false)} = {a | IsLUB (Set.range c) a} := by
   ext a
@@ -331,8 +339,8 @@ private theorem preimage_seqPos_top_false (hc : StrictMono c) :
   · simp only [Prod.mk.injEq, ENat.natCast_ne_top, false_and, false_iff]
     exact fun h' => not_le_of_mem_upperBounds hc h'.1 m h₁
 
-/-- The fibre of `seqPos c` at `(⊤, true)` is the set of upper bounds of the sequence lying above
-another upper bound. -/
+/-- The fibre of {lean}`seqPos c` at {lean}`((⊤, true) : ℕ∞ × Bool)` is the set of upper bounds of
+the sequence lying above another upper bound. -/
 private theorem preimage_seqPos_top_true (hc : StrictMono c) :
     seqPos c ⁻¹' {(⊤, true)} =
       {a | a ∈ upperBounds (Set.range c) ∧ ∃ b ∈ upperBounds (Set.range c), b < a} := by
@@ -343,19 +351,19 @@ private theorem preimage_seqPos_top_true (hc : StrictMono c) :
   · simp only [Prod.mk.injEq, ENat.natCast_ne_top, false_and, false_iff]
     exact fun h' => not_le_of_mem_upperBounds hc h'.1 m h₁
 
-/-- The fibres of `seqPos c` at `(m, true)` are empty. -/
+/-- The fibres of {lean}`seqPos c` at {lean}`(m, true)` are empty. -/
 private theorem preimage_seqPos_coe_true (hc : StrictMono c) (m : ℕ) :
     seqPos c ⁻¹' {((m : ℕ∞), true)} = ∅ := by
   ext a
   simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_empty_iff_false, iff_false]
   rcases seqPos_cases hc a with ⟨-, h⟩ | ⟨_, -, -, h⟩ <;> simp [h]
 
-/-- The interval below `c n` and above the earlier terms is convex. -/
+/-- The interval below {lean}`c n` and above the earlier terms is convex. -/
 private theorem ordConnected_even (n : ℕ) :
     Set.OrdConnected {a | a < c n ∧ ∀ m < n, c m < a} :=
   ⟨fun _ hx _ hy _ hz => ⟨hz.2.trans_lt hy.1, fun m hm => (hx.2 m hm).trans_le hz.1⟩⟩
 
-/-- Above the earlier terms and below a point `a` above them, there is another such point. -/
+/-- Above the earlier terms and below a point {lean}`a` above them, there is another such point. -/
 private theorem exists_lt_forall_lt [DenselyOrdered α] [NoMinOrder α] (hc : StrictMono c)
     {n : ℕ} {a : α} (ha : ∀ m < n, c m < a) : ∃ b < a, ∀ m < n, c m < b := by
   rcases n with _ | n
@@ -364,7 +372,7 @@ private theorem exists_lt_forall_lt [DenselyOrdered α] [NoMinOrder α] (hc : St
   · obtain ⟨b, h₁, h₂⟩ := exists_between (ha n n.lt_succ_self)
     exact ⟨b, h₂, fun m hm => (hc.monotone (Nat.lt_succ_iff.1 hm)).trans_lt h₁⟩
 
-/-- The interval below `c n` and above the earlier terms has no endpoints and is nonempty. -/
+/-- The interval below {lean}`c n` and above the earlier terms has no endpoints and is nonempty. -/
 private theorem even_noEndpoints [DenselyOrdered α] [NoMinOrder α] (hc : StrictMono c)
     (n : ℕ) : (∀ a ∈ {a | a < c n ∧ ∀ m < n, c m < a},
       (∃ b ∈ {a | a < c n ∧ ∀ m < n, c m < a}, b < a) ∧
@@ -403,8 +411,8 @@ private theorem top_true_noEndpoints [DenselyOrdered α] [NoMaxOrder α] :
   · obtain ⟨x, hbx⟩ := exists_gt b
     exact ⟨x, fun _ hd => (hb hd).trans hbx.le, b, hb, hbx⟩
 
-/-- The fibres of `seqPos c` and `seqPos d` are isomorphic when the two sequences are both
-bounded above or both unbounded, and both have a supremum or both do not. -/
+/-- The fibres of {lean}`seqPos c` and {lean}`seqPos d` are isomorphic when the two sequences are
+both bounded above or both unbounded, and both have a supremum or both do not. -/
 private theorem nonempty_orderIso_preimage_seqPos [Countable α] [DenselyOrdered α]
     [NoMinOrder α] [NoMaxOrder α] [Countable β] [DenselyOrdered β] [NoMinOrder β] [NoMaxOrder β]
     {d : ℕ → β} (hc : StrictMono c) (hd : StrictMono d)
@@ -441,10 +449,11 @@ private theorem nonempty_orderIso_preimage_seqPos [Countable α] [DenselyOrdered
       rw [preimage_seqPos_coe_true hc, preimage_seqPos_coe_true hd]
       exact ⟨OrderIso.ofIsEmpty _ _⟩
 
-/-- **Countable dense orders with an increasing sequence.** Let `α` and `β` be countable dense
-linear orders without endpoints, and `c : ℕ → α`, `d : ℕ → β` strictly increasing. If `c` and `d`
-are both bounded above or both unbounded, and both have a least upper bound or both do not, then
-some order isomorphism `α ≃o β` carries `c` to `d`. -/
+/-- *Countable dense orders with an increasing sequence.* Let {lean}`α` and {lean}`β` be countable
+dense linear orders without endpoints, and $`c : \mathbb{N} \to \alpha`, $`d : \mathbb{N} \to \beta`
+strictly increasing. If {lean}`c` and {lean}`d` are both bounded above or both unbounded, and both
+have a least upper bound or both do not, then some order isomorphism $`\alpha \simeq o \beta`
+carries {lean}`c` to {lean}`d`. -/
 theorem exists_orderIso_comp_eq_of_strictMono [Countable α] [DenselyOrdered α] [NoMinOrder α]
     [NoMaxOrder α] [Countable β] [DenselyOrdered β] [NoMinOrder β] [NoMaxOrder β] {d : ℕ → β}
     (hc : StrictMono c) (hd : StrictMono d)
@@ -462,10 +471,10 @@ theorem exists_orderIso_comp_eq_of_strictMono [Countable α] [DenselyOrdered α]
     (OrderIso.ofPreimageEquiv_map monotone_seqPos monotone_seqPos e (c n)).trans hcn
   rwa [preimage_seqPos_odd hd] at hfn
 
-/-- **Classification of countable dense orders with an increasing sequence.** Countable dense
-linear orders without endpoints, with strictly increasing sequences `c` and `d`, are isomorphic
-by an order isomorphism carrying `c` to `d` if and only if `c` and `d` are both bounded above or
-both unbounded, and both have a least upper bound or both do not. -/
+/-- *Classification of countable dense orders with an increasing sequence.* Countable dense linear
+orders without endpoints, with strictly increasing sequences {lean}`c` and {lean}`d`, are isomorphic
+by an order isomorphism carrying {lean}`c` to {lean}`d` if and only if {lean}`c` and {lean}`d` are
+both bounded above or both unbounded, and both have a least upper bound or both do not. -/
 theorem exists_orderIso_comp_eq_iff_of_strictMono [Countable α] [DenselyOrdered α]
     [NoMinOrder α] [NoMaxOrder α] [Countable β] [DenselyOrdered β] [NoMinOrder β] [NoMaxOrder β]
     {d : ℕ → β} (hc : StrictMono c) (hd : StrictMono d) :

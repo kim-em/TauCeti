@@ -17,45 +17,50 @@ import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import TauCeti.Algebra.Order.Floor.Digits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radical inverses, Halton and Hammersley points, nets and the van der Corput sequence
 
-The radical inverse `φ_b(i) = ∑ₖ aₖ b^{-k-1}` of `i = ∑ₖ aₖ b^k` mirrors the base-`b` digits of
-`i` at the radix point. It generates the classical low-discrepancy point sets of quasi-Monte Carlo
-integration: the van der Corput sequence `φ_b(0), φ_b(1), …`, the Halton sequence, whose
-coordinates are radical inverses in the bases of the first `s` primes, and the Hammersley point
-set. Their equidistribution is measured by `(t, m, s)`-nets and `(t, s)`-sequences, which put the
-expected number of points in every elementary box.
+The radical inverse $`\varphi_b(i) = \sum_k a_k b^{-k-1}` of $`i = \sum_k a_k b^k` mirrors the
+base-$`b` digits of $`i` at the radix point. It generates the classical low-discrepancy point sets
+of quasi-Monte Carlo integration: the van der Corput sequence $`\varphi_b(0), \varphi_b(1), \ldots`,
+the Halton sequence, whose coordinates are radical inverses in the bases of the first $`s` primes,
+and the Hammersley point set. Their equidistribution is measured by $`(t, m, s)`-nets and
+$`(t, s)`-sequences, which put the expected number of points in every elementary box.
 
 ## Main definitions
 
-* `TauCeti.radicalInverse b i`: the radical inverse of `i` in base `b`.
-* `TauCeti.halton s i`: the `i`-th point of the `s`-dimensional Halton sequence.
-* `TauCeti.hammersley s n`: the `s`-dimensional Hammersley point set with `n` points.
-* `TauCeti.elementaryBox b d a`: the elementary box `∏ⱼ [aⱼ b^{-dⱼ}, (aⱼ + 1) b^{-dⱼ})` in base `b`.
-* `TauCeti.IsNet b t m s P`: `P` is a `(t, m, s)`-net in base `b`.
-* `TauCeti.IsTSSequence b t s x`: `x` is a `(t, s)`-sequence in base `b`.
+* {forward_lean}`TauCeti.radicalInverse b i`: the radical inverse of $`i` in base $`b`.
+* {forward_lean}`TauCeti.halton s i`: the $`i`-th point of the $`s`-dimensional Halton sequence.
+* {forward_lean}`TauCeti.hammersley s n`: the $`s`-dimensional Hammersley point set with $`n`
+  points.
+* {forward_lean}`TauCeti.elementaryBox b d a`: the elementary box
+  $`\prod_j [a_j b^{-d_j}, (a_j + 1) b^{-d_j})` in base $`b`.
+* {forward_lean}`TauCeti.IsNet b t m s P`: $`P` is a $`(t, m, s)`-net in base $`b`.
+* {forward_lean}`TauCeti.IsTSSequence b t s x`: $`x` is a $`(t, s)`-sequence in base $`b`.
 
 ## Main results
 
-* `TauCeti.radicalInverse_eq_div`: `φ_b(n) = (n % b + φ_b(n / b)) / b`.
-* `TauCeti.radicalInverse_mem_Ico`: `φ_b(i) ∈ [0, 1)` for `b ≥ 2`.
-* `TauCeti.floor_pow_mul_radicalInverse_lt`: the index `⌊b ^ m φ_b(n)⌋` of the elementary interval
-  of length `b^{-m}` containing `φ_b(n)` is less than `b ^ m`.
-* `TauCeti.floor_pow_succ_mul_radicalInverse`: the digit recursion in floor form,
-  `⌊b ^ (m + 1) φ_b(n)⌋ = ⌊b ^ m φ_b(n / b)⌋ + b ^ m (n % b)`.
-* `TauCeti.mod_pow_eq_of_floor_pow_mul_radicalInverse_eq`: the elementary interval of length
-  `b^{-m}` containing `φ_b(n)` determines `n` modulo `b ^ m`.
-* `TauCeti.mem_elementaryBox_iff_floor_eq`: a point lies in an elementary box exactly when its
-  coordinates have the prescribed leading base-`b` digits.
-* `TauCeti.isNet_self`: any `b ^ m` points of `[0, 1)^s` form an `(m, m, s)`-net.
-* `TauCeti.isTSSequence_vanDerCorput`: the van der Corput sequence is a `(0, 1)`-sequence in
-  every base `b ≥ 2`.
+* {forward}`TauCeti.radicalInverse_eq_div`: $`\varphi_b(n) = (n \bmod b + \varphi_b(n / b)) / b`.
+* {forward}`TauCeti.radicalInverse_mem_Ico`: $`\varphi_b(i) \in [0, 1)` for $`b \ge 2`.
+* {forward}`TauCeti.floor_pow_mul_radicalInverse_lt`: the index $`\lfloor b^m \varphi_b(n)\rfloor`
+  of the elementary interval of length $`b^{-m}` containing $`\varphi_b(n)` is less than $`b^m`.
+* {forward}`TauCeti.floor_pow_succ_mul_radicalInverse`: the digit recursion in floor form,
+  $`\lfloor b^{m+1} \varphi_b(n) \rfloor = \lfloor b^m \varphi_b(n / b) \rfloor + b^m (n \bmod b)`.
+* {forward}`TauCeti.mod_pow_eq_of_floor_pow_mul_radicalInverse_eq`: the elementary interval of
+  length $`b^{-m}` containing $`\varphi_b(n)` determines $`n` modulo $`b^m`.
+* {forward}`TauCeti.mem_elementaryBox_iff_floor_eq`: a point lies in an elementary box exactly when
+  its coordinates have the prescribed leading base-$`b` digits.
+* {forward}`TauCeti.isNet_self`: any $`b^m` points of $`[0, 1)^s` form an $`(m, m, s)`-net.
+* {forward}`TauCeti.isTSSequence_vanDerCorput`: the van der Corput sequence is a $`(0, 1)`-sequence
+  in every base $`b \ge 2`.
 
 ## References
 
-* J. Dick, F. Y. Kuo, I. H. Sloan, *High-dimensional integration: the quasi-Monte Carlo way*,
+* J. Dick, F. Y. Kuo, I. H. Sloan, _High-dimensional integration: the quasi-Monte Carlo way_,
   Acta Numerica 22 (2013), 133–288, Definitions 2.2, 2.11, 2.12 and Examples 2.3–2.5.
 -/
 
@@ -67,8 +72,8 @@ open Set
 
 namespace TauCeti
 
-/-- The radical inverse `φ_b(i) = ∑ₖ aₖ b^{-k-1}` in base `b` of `i = ∑ₖ aₖ b^k`, with the
-digits `aₖ` of `Nat.digits`, least significant first. -/
+/-- The radical inverse $`\varphi_b(i) = \sum_k a_k b^{-k-1}` in base {lean}`b` of
+$`i = \sum_k a_k b^k`, with the digits $`a_k` of {name}`Nat.digits`, least significant first. -/
 def radicalInverse (b i : ℕ) : ℝ :=
   ∑ k : Fin (b.digits i).length, ((b.digits i).get k : ℝ) * ((b : ℝ)⁻¹) ^ (k.val + 1)
 
@@ -77,7 +82,7 @@ theorem radicalInverse_def (b i : ℕ) : radicalInverse b i =
     ∑ k : Fin (b.digits i).length, ((b.digits i).get k : ℝ) * ((b : ℝ)⁻¹) ^ (k.val + 1) :=
   (rfl)
 
-/-- The radical inverse is `b⁻¹` times the digits of `i` read in base `b⁻¹`. -/
+/-- The radical inverse is $`b^{-1}` times the digits of {lean}`i` read in base $`b^{-1}`. -/
 theorem radicalInverse_eq_ofDigits (b i : ℕ) :
     radicalInverse b i = (b : ℝ)⁻¹ * Nat.ofDigits ((b : ℝ)⁻¹) (b.digits i) := by
   rw [radicalInverse]
@@ -90,12 +95,13 @@ theorem radicalInverse_eq_ofDigits (b i : ℕ) :
     rw [Nat.ofDigits, mul_add, mul_left_comm, ← ih, Finset.mul_sum]
     refine congrArg₂ _ (by ring) (Finset.sum_congr rfl fun k _ => by ring)
 
-/-- The radical inverse of `0` is `0` in every base. -/
+/-- The radical inverse of $`0` is $`0` in every base. -/
 @[simp]
 theorem radicalInverse_zero_right (b : ℕ) : radicalInverse b 0 = 0 := by
   simp [radicalInverse]
 
-/-- The radical inverse peels off the last digit: `φ_b(n) = (n % b + φ_b(n / b)) / b`. -/
+/-- The radical inverse peels off the last digit:
+$`\varphi_b(n) = (n \bmod b + \varphi_b(n / b)) / b`. -/
 theorem radicalInverse_eq_div (b n : ℕ) :
     radicalInverse b n = ((n % b : ℕ) + radicalInverse b (n / b)) / b := by
   rcases n.eq_zero_or_pos with rfl | hn
@@ -111,7 +117,7 @@ theorem radicalInverse_eq_div (b n : ℕ) :
 theorem radicalInverse_nonneg (b i : ℕ) : 0 ≤ radicalInverse b i :=
   Finset.sum_nonneg fun _ _ => by positivity
 
-/-- The radical inverse in a base `b ≥ 2` is less than `1`. -/
+/-- The radical inverse in a base $`b \ge 2` is less than $`1`. -/
 theorem radicalInverse_lt_one {b : ℕ} (hb : 2 ≤ b) (i : ℕ) : radicalInverse b i < 1 := by
   induction i using Nat.strong_induction_on with
   | _ i ih =>
@@ -122,24 +128,25 @@ theorem radicalInverse_lt_one {b : ℕ} (hb : 2 ≤ b) (i : ℕ) : radicalInvers
     rw [radicalInverse_eq_div, div_lt_one hb']
     linarith [ih (i / b) (Nat.div_lt_self hi (by omega))]
 
-/-- The radical inverse in a base `b ≥ 2` lies in `[0, 1)`. -/
+/-- The radical inverse in a base $`b \ge 2` lies in $`[0, 1)`. -/
 theorem radicalInverse_mem_Ico {b : ℕ} (hb : 2 ≤ b) (i : ℕ) : radicalInverse b i ∈ Ico 0 1 :=
   ⟨radicalInverse_nonneg b i, radicalInverse_lt_one hb i⟩
 
-/-- The rescaled radical inverse `b ^ m φ_b(n)` is nonnegative. -/
+/-- The rescaled radical inverse $`b^m \varphi_b(n)` is nonnegative. -/
 theorem pow_mul_radicalInverse_nonneg (b m n : ℕ) : 0 ≤ (b : ℝ) ^ m * radicalInverse b n :=
   mul_nonneg (by positivity) (radicalInverse_nonneg b n)
 
-/-- In a base `b ≥ 2`, the index `⌊b ^ m φ_b(n)⌋` of the elementary interval of length `b^{-m}`
-that contains `φ_b(n)` is less than `b ^ m`. -/
+/-- In a base $`b \ge 2`, the index $`\lfloor b^m \varphi_b(n)\rfloor` of the elementary interval of
+length $`b^{-m}` that contains $`\varphi_b(n)` is less than $`b^m`. -/
 theorem floor_pow_mul_radicalInverse_lt {b : ℕ} (hb : 2 ≤ b) (m n : ℕ) :
     ⌊(b : ℝ) ^ m * radicalInverse b n⌋₊ < b ^ m := by
   rw [Nat.floor_lt (pow_mul_radicalInverse_nonneg b m n)]
   push_cast
   exact mul_lt_of_lt_one_right (by positivity) (radicalInverse_lt_one hb n)
 
-/-- The digit recursion in floor form: in a base `b ≥ 1`, the index of the elementary interval of
-length `b^{-(m+1)}` containing `φ_b(n)` is `⌊b ^ m φ_b(n / b)⌋ + b ^ m (n % b)`. -/
+/-- The digit recursion in floor form: in a base $`b \ge 1`, the index of the elementary interval of
+length $`b^{-(m+1)}` containing $`\varphi_b(n)` is
+$`\lfloor b^m \varphi_b(n / b) \rfloor + b^m (n \bmod b)`. -/
 theorem floor_pow_succ_mul_radicalInverse {b : ℕ} (hb : 0 < b) (m n : ℕ) :
     ⌊(b : ℝ) ^ (m + 1) * radicalInverse b n⌋₊ =
       ⌊(b : ℝ) ^ m * radicalInverse b (n / b)⌋₊ + b ^ m * (n % b) := by
@@ -151,8 +158,8 @@ theorem floor_pow_succ_mul_radicalInverse {b : ℕ} (hb : 0 < b) (m n : ℕ) :
   field_simp
   ring
 
-/-- In a base `b ≥ 1`, the elementary interval `[a b^{-m}, (a + 1) b^{-m})` that contains
-`φ_b(n)` determines `n` modulo `b ^ m`. -/
+/-- In a base $`b \ge 1`, the elementary interval $`[a b^{-m}, (a + 1) b^{-m})` that contains
+$`\varphi_b(n)` determines {lean}`n` modulo $`b^m`. -/
 theorem mod_pow_eq_of_floor_pow_mul_radicalInverse_eq {b : ℕ} (hb : 0 < b) {m n n' : ℕ}
     (h : ⌊(b : ℝ) ^ m * radicalInverse b n⌋₊ = ⌊(b : ℝ) ^ m * radicalInverse b n'⌋₊) :
     n % b ^ m = n' % b ^ m := by
@@ -172,8 +179,9 @@ theorem mod_pow_eq_of_floor_pow_mul_radicalInverse_eq {b : ℕ} (hb : 0 < b) {m 
     rw [hq, Nat.add_right_cancel_iff] at h
     rw [pow_succ', Nat.mod_mul, Nat.mod_mul, hq, ih h]
 
-/-- The Halton sequence in `s` dimensions: the `j`-th coordinate of its `i`-th point is the
-radical inverse of `i` in the base of the `j`-th prime (counted from `0`, so `2, 3, 5, …`). -/
+/-- The Halton sequence in {lean}`s` dimensions: the $`j`-th coordinate of its {lean}`i`-th point is
+the radical inverse of {lean}`i` in the base of the $`j`-th prime (counted from $`0`, so
+$`2, 3, 5, \ldots`). -/
 def halton (s i : ℕ) : Fin s → ℝ :=
   fun j ↦ radicalInverse (Nat.nth Nat.Prime j) i
 
@@ -183,30 +191,30 @@ theorem halton_apply (s i : ℕ) (j : Fin s) :
     halton s i j = radicalInverse (Nat.nth Nat.Prime j) i :=
   (rfl)
 
-/-- The points of the Halton sequence lie in `[0, 1)^s`. -/
+/-- The points of the Halton sequence lie in $`[0, 1)^s`. -/
 theorem halton_mem_Ico (s i : ℕ) (j : Fin s) : halton s i j ∈ Ico 0 1 :=
   radicalInverse_mem_Ico (Nat.prime_nth_prime j).two_le i
 
-/-- The Hammersley point set with `n` points in `s` dimensions: the `i`-th point has first
-coordinate `i / n` and, in coordinate `j ≥ 1`, the radical inverse of `i` in the base of the
-`(j - 1)`-th prime. -/
+/-- The Hammersley point set with {lean}`n` points in {lean}`s` dimensions: the $`i`-th point has
+first coordinate $`i / n` and, in coordinate $`j \ge 1`, the radical inverse of $`i` in the base of
+the $`(j - 1)`-th prime. -/
 def hammersley (s n : ℕ) : Fin n → Fin s → ℝ :=
   fun i j ↦ if j.val = 0 then (i : ℝ) / n else radicalInverse (Nat.nth Nat.Prime (j.val - 1)) i
 
-/-- The first coordinate of the `i`-th Hammersley point is `i / n`. -/
+/-- The first coordinate of the {lean}`i`-th Hammersley point is $`i / n`. -/
 @[simp]
 theorem hammersley_apply_of_val_eq_zero {s n : ℕ} (i : Fin n) {j : Fin s} (hj : j.val = 0) :
     hammersley s n i j = (i : ℝ) / n := by
   simp [hammersley, hj]
 
-/-- Coordinate `j ≥ 1` of the `i`-th Hammersley point is the radical inverse of `i` in the base
-of the `(j - 1)`-th prime. -/
+/-- Coordinate $`j \ge 1` of the {lean}`i`-th Hammersley point is the radical inverse of {lean}`i`
+in the base of the $`(j - 1)`-th prime. -/
 @[simp]
 theorem hammersley_apply_of_val_ne_zero {s n : ℕ} (i : Fin n) {j : Fin s} (hj : j.val ≠ 0) :
     hammersley s n i j = radicalInverse (Nat.nth Nat.Prime (j.val - 1)) i := by
   simp [hammersley, hj]
 
-/-- The Hammersley points lie in `[0, 1)^s`. -/
+/-- The Hammersley points lie in $`[0, 1)^s`. -/
 theorem hammersley_mem_Ico (s n : ℕ) (i : Fin n) (j : Fin s) : hammersley s n i j ∈ Ico 0 1 := by
   by_cases hj : j.val = 0
   · rw [hammersley_apply_of_val_eq_zero i hj]
@@ -215,8 +223,8 @@ theorem hammersley_mem_Ico (s n : ℕ) (i : Fin n) (j : Fin s) : hammersley s n 
   · rw [hammersley_apply_of_val_ne_zero i hj]
     exact radicalInverse_mem_Ico (Nat.prime_nth_prime _).two_le i
 
-/-- The elementary box `∏ⱼ [aⱼ b^{-dⱼ}, (aⱼ + 1) b^{-dⱼ})` in base `b` with depths `d` and
-indices `a`. -/
+/-- The elementary box $`\prod_j [a_j b^{-d_j}, (a_j + 1) b^{-d_j})` in base {lean}`b` with depths
+{lean}`d` and indices {lean}`a`. -/
 def elementaryBox {s : ℕ} (b : ℕ) (d a : Fin s → ℕ) : Set (Fin s → ℝ) :=
   Set.pi Set.univ fun j ↦ Ico ((a j : ℝ) / (b : ℝ) ^ d j) (((a j : ℝ) + 1) / (b : ℝ) ^ d j)
 
@@ -232,8 +240,9 @@ theorem mem_elementaryBox {s b : ℕ} {d a : Fin s → ℕ} {y : Fin s → ℝ} 
       ∀ j, y j ∈ Ico ((a j : ℝ) / (b : ℝ) ^ d j) (((a j : ℝ) + 1) / (b : ℝ) ^ d j) :=
   Set.mem_univ_pi
 
-/-- In a base `b ≥ 1`, a point lies in the elementary box with depths `d` and indices `a` exactly
-when each coordinate `yⱼ` is nonnegative and has first `dⱼ` base-`b` digits `⌊b^{dⱼ} yⱼ⌋₊ = aⱼ`. -/
+/-- In a base $`b \ge 1`, a point lies in the elementary box with depths {lean}`d` and indices
+{lean}`a` exactly when each coordinate $`y_j` is nonnegative and has first $`d_j` base-{lean}`b`
+digits $`\lfloor b^{d_j} y_j\rfloor_+ = a_j`. -/
 theorem mem_elementaryBox_iff_floor_eq {s b : ℕ} (hb : 0 < b) {d a : Fin s → ℕ}
     {y : Fin s → ℝ} :
     y ∈ elementaryBox b d a ↔ ∀ j, 0 ≤ y j ∧ ⌊(b : ℝ) ^ d j * y j⌋₊ = a j := by
@@ -245,23 +254,23 @@ theorem mem_elementaryBox_iff_floor_eq {s b : ℕ} (hb : 0 < b) {d a : Fin s →
 instance {s b : ℕ} (d a : Fin s → ℕ) : DecidablePred (· ∈ elementaryBox b d a) :=
   fun _ ↦ decidable_of_iff _ mem_elementaryBox.symm
 
-/-- A `(t, m, s)`-net in base `b`: `b ^ m` points of `[0, 1)^s` such that every elementary box
-`∏ⱼ [aⱼ b^{-dⱼ}, (aⱼ + 1) b^{-dⱼ})` with `∑ⱼ dⱼ = m - t` contains exactly `b ^ t` of them,
-counted with multiplicity. -/
+/-- A $`(t, m, s)`-net in base {lean}`b`: $`b^m` points of $`[0, 1)^s` such that every elementary
+box $`\prod_j [a_j b^{-d_j}, (a_j + 1) b^{-d_j})` with $`\sum_j d_j = m - t` contains exactly $`b^t`
+of them, counted with multiplicity. -/
 def IsNet (b t m s : ℕ) (P : Fin (b ^ m) → Fin s → ℝ) : Prop :=
   t ≤ m ∧ (∀ i j, P i j ∈ Ico (0 : ℝ) 1) ∧
     ∀ d : Fin s → ℕ, ∑ j, d j = m - t → ∀ a : Fin s → ℕ, (∀ j, a j < b ^ d j) →
       (Finset.univ.filter fun i ↦ P i ∈ elementaryBox b d a).card = b ^ t
 
-/-- The defining property of a `(t, m, s)`-net. -/
+/-- The defining property of a $`(t, m, s)`-net. -/
 theorem isNet_iff {b t m s : ℕ} {P : Fin (b ^ m) → Fin s → ℝ} :
     IsNet b t m s P ↔ t ≤ m ∧ (∀ i j, P i j ∈ Ico (0 : ℝ) 1) ∧
       ∀ d : Fin s → ℕ, ∑ j, d j = m - t → ∀ a : Fin s → ℕ, (∀ j, a j < b ^ d j) →
         (Finset.univ.filter fun i ↦ P i ∈ elementaryBox b d a).card = b ^ t :=
   (Iff.rfl)
 
-/-- Any `b ^ m` points of `[0, 1)^s` form an `(m, m, s)`-net in base `b`: the only elementary
-box of volume `1` is the cube. -/
+/-- Any $`b^m` points of $`[0, 1)^s` form an $`(m, m, s)`-net in base {lean}`b`: the only elementary
+box of volume $`1` is the cube. -/
 theorem isNet_self {b m s : ℕ} {P : Fin (b ^ m) → Fin s → ℝ} (hP : ∀ i j, P i j ∈ Ico 0 1) :
     IsNet b m m s P := by
   refine isNet_iff.mpr ⟨le_rfl, hP, fun d hd a ha => ?_⟩
@@ -271,9 +280,9 @@ theorem isNet_self {b m s : ℕ} {P : Fin (b ^ m) → Fin s → ℝ} (hP : ∀ i
   have ha0 (j : Fin s) : a j = 0 := by simpa [hd0 j] using ha j
   simp [hd0, ha0, hP]
 
-/-- A `(t, m, s)`-net in base `b ≥ 1` is a `(u, m, s)`-net for every `t ≤ u ≤ m`: an elementary
-box of volume `b^{u-m}` is the union of `b ^ (u - t)` elementary boxes of volume `b^{t-m}`, each
-containing `b ^ t` of the points. -/
+/-- A $`(t, m, s)`-net in base $`b \ge 1` is a $`(u, m, s)`-net for every $`t \le u \le m`: an
+elementary box of volume $`b^{u-m}` is the union of $`b^{u - t}` elementary boxes of volume
+$`b^{t-m}`, each containing $`b^t` of the points. -/
 theorem IsNet.mono {b t u m s : ℕ} {P : Fin (b ^ m) → Fin s → ℝ} (hb : 0 < b)
     (hP : IsNet b t m s P) (htu : t ≤ u) (hum : u ≤ m) : IsNet b u m s P := by
   induction u, htu using Nat.le_induction with
@@ -316,21 +325,22 @@ theorem IsNet.mono {b t u m s : ℕ} {P : Fin (b ^ m) → Fin s → ℝ} (hb : 0
       rw [and_right_comm, Nat.div_mod_unique hb]
       simp [Finset.mem_range.1 hc, add_comm c, eq_comm]
 
-/-- A `(t, s)`-sequence in base `b`: a sequence in `[0, 1)^s` each of whose blocks
-`x (ℓ b ^ m), …, x ((ℓ + 1) b ^ m - 1)` with `m > t` is a `(t, m, s)`-net in base `b`. -/
+/-- A $`(t, s)`-sequence in base {lean}`b`: a sequence in $`[0, 1)^s` each of whose blocks
+$`x(\ell b^m), \ldots, x((\ell + 1) b^m - 1)` with $`m > t` is a $`(t, m, s)`-net in base {lean}`b`.
+-/
 def IsTSSequence (b t s : ℕ) (x : ℕ → Fin s → ℝ) : Prop :=
   (∀ i j, x i j ∈ Ico (0 : ℝ) 1) ∧
     ∀ m, t < m → ∀ ℓ : ℕ, IsNet b t m s (fun i ↦ x (ℓ * b ^ m + i))
 
-/-- The defining property of a `(t, s)`-sequence. -/
+/-- The defining property of a $`(t, s)`-sequence. -/
 theorem isTSSequence_iff {b t s : ℕ} {x : ℕ → Fin s → ℝ} :
     IsTSSequence b t s x ↔ (∀ i j, x i j ∈ Ico (0 : ℝ) 1) ∧
       ∀ m, t < m → ∀ ℓ : ℕ, IsNet b t m s (fun i ↦ x (ℓ * b ^ m + i)) :=
   (Iff.rfl)
 
-/-- **The van der Corput sequence** `φ_b(0), φ_b(1), …` is a `(0, 1)`-sequence in every base
-`b ≥ 2`: each block of `b ^ m` consecutive indices starting at a multiple of `b ^ m` puts exactly
-one point in each interval `[a b^{-m}, (a + 1) b^{-m})`. -/
+/-- *The van der Corput sequence* $`\varphi_b(0), \varphi_b(1), \ldots` is a $`(0, 1)`-sequence in
+every base $`b \ge 2`: each block of $`b^m` consecutive indices starting at a multiple of $`b^m`
+puts exactly one point in each interval $`[a b^{-m}, (a + 1) b^{-m})`. -/
 theorem isTSSequence_vanDerCorput {b : ℕ} (hb : 2 ≤ b) :
     IsTSSequence b 0 1 (fun i _ ↦ radicalInverse b i) := by
   refine isTSSequence_iff.mpr ⟨fun i _ => radicalInverse_mem_Ico hb i, fun m _ ℓ =>

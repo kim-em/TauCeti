@@ -9,6 +9,8 @@ public import TauCeti.NumericalAnalysis.Galerkin.DirichletProblem
 public import TauCeti.NumericalAnalysis.FiniteElement.Lagrange.Conformity
 import TauCeti.NumericalAnalysis.FiniteElement.Lagrange.Approximation
 
+set_option doc.verso true
+
 /-!
 # Convergence of the conforming Lagrange Galerkin method
 
@@ -18,7 +20,7 @@ sizes tend to zero, at every positive polynomial degree.
 
 ## References
 
-* A. Ern and J.-L. Guermond, *Finite Elements II: Galerkin Approximation, Elliptic and Mixed PDEs*,
+* A. Ern and J.-L. Guermond, _Finite Elements II: Galerkin Approximation, Elliptic and Mixed PDEs_,
   Springer, 2021, Corollary 26.15.
 -/
 
@@ -31,7 +33,7 @@ namespace TauCeti
 
 open PDE
 
-/-- **Convergence in the energy seminorm.** For a uniformly elliptic, almost everywhere strongly
+/-- *Convergence in the energy seminorm.* For a uniformly elliptic, almost everywhere strongly
 measurable coefficient matrix of a pure divergence-form elliptic operator, the conforming
 Lagrange Galerkin solutions of positive degree on a shape-regular sequence of simplicial meshes
 with fixed open domain in positive dimension and vanishing mesh size converge to the weak

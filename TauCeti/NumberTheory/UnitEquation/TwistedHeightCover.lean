@@ -9,12 +9,16 @@ public import TauCeti.NumberTheory.UnitEquation.LargeSolutions
 
 import TauCeti.NumberTheory.NumberField.SUnits.LogarithmicCover
 
+set_option doc.verso true
+
 /-!
 # A finite family of twisted-height systems for large unit-equation solutions
 
-`exists_finset_forall_sum_abs_log_normAbs_sub_mul_le` bounds the number of logarithmic patterns
-needed for a finite-rank group of tuples of S-units. `exists_twistedHeight_le_of_log_pattern`
-chooses retained forms and weights for each pattern. `exists_centered_weights_twistedHeight_eq`
+{name (full := TauCeti.NumberField.SUnit.exists_finset_forall_sum_abs_log_normAbs_sub_mul_le)}`exists_finset_forall_sum_abs_log_normAbs_sub_mul_le`
+bounds the number of logarithmic patterns needed for a finite-rank group of tuples of S-units.
+{name (full := TauCeti.NumberField.SUnit.exists_twistedHeight_le_of_log_pattern)}`exists_twistedHeight_le_of_log_pattern`
+chooses retained forms and weights for each pattern.
+{name (full := TauCeti.exists_centered_weights_twistedHeight_eq)}`exists_centered_weights_twistedHeight_eq`
 subtracts the local means while preserving the twisted height. The resulting systems for the
 parametric Subspace Theorem work uniformly for large solutions with sufficiently small S-unit
 perturbations.
@@ -37,15 +41,15 @@ namespace TauCeti.NumberField.SUnit
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- For a group of `n`-tuples of S-units of rank at most `r`, at most `(1 + 8n²)^r` systems
-of retained forms and centered weights suffice for all large perturbed unit-equation solutions.
-For each system the forms are the coordinate forms outside `S` and the infinite places,
-and the weights there are zero. The weights sum to zero at each place and their local maxima
+/-- For a group of {lean}`n`-tuples of S-units of rank at most {lean}`r`, at most $`(1 + 8n^2)^r`
+systems of retained forms and centered weights suffice for all large perturbed unit-equation
+solutions. For each system the forms are the coordinate forms outside {lean}`S` and the infinite
+places, and the weights there are zero. The weights sum to zero at each place and their local maxima
 sum to at most one. The unperturbed tuple must have absolute affine logarithmic height
-`h > 4n log n`, and the perturbation must have absolute affine logarithmic height at most
-`n⁻¹ exp (-(5n)^(3n)) (1 + h)`. If their coordinatewise product sums to one, it has twisted
-height at most `Q ^ (-δ)` in one of the systems, with `Q = exp ((4n + 1) h) > n ^ (2 / δ)`
-and `δ = 1/(2n(4n + 1))`. -/
+$`h > 4n \log n`, and the perturbation must have absolute affine logarithmic height at most
+$`n^{-1} \exp (-(5n)^{3n}) (1 + h)`. If their coordinatewise product sums to one, it has twisted
+height at most $`Q^{-\delta}` in one of the systems, with $`Q = \exp ((4n + 1) h) > n^{2 / \delta}`
+and $`\delta = 1/(2n(4n + 1))`. -/
 theorem exists_finset_forall_twistedHeight_le_of_large_height
     (S : Finset (HeightOneSpectrum (𝓞 K))) {n r : ℕ} (hn : 2 ≤ n)
     {Γ : Subgroup (Fin n → (S : Set (HeightOneSpectrum (𝓞 K))).unit K)}

@@ -10,42 +10,49 @@ public import Mathlib.Algebra.Order.Pi
 public import Mathlib.Topology.Algebra.Ring.Real
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positivity of backward Euler and of Shu–Osher forms
 
-Let `F : ℝ → (ι → ℝ) → ι → ℝ` be a time-dependent vector field on `ι → ℝ` whose forward Euler
-steps preserve nonnegativity under a step restriction:
-`0 ≤ v + τ • F t v` whenever `0 ≤ t`, `0 ≤ v`, `0 ≤ τ` and `α * τ ≤ 1`. No sign is imposed on `α`;
-for `α ≤ 0` the restriction is void and the hypothesis forces `0 ≤ F t v` for `0 ≤ v`.
+Let $`F : \mathbb{R} \to (\iota \to \mathbb{R}) \to \iota \to \mathbb{R}` be a time-dependent vector
+field on $`\iota \to \mathbb{R}` whose forward Euler steps preserve nonnegativity under a step
+restriction: $`0 \le v + \tau \cdot F t v` whenever $`0 \le t`, $`0 \le v`, $`0 \le \tau` and
+$`\alpha \cdot \tau \le 1`. No sign is imposed on $`\alpha`; for $`\alpha \le 0` the restriction is
+void and the hypothesis forces $`0 \le F t v` for $`0 \le v`.
 
-* **Backward Euler** (`TauCeti.backwardEuler_nonneg`): if `G t τ v` solves the implicit equation
-  `u = v + τ • F t u` for `0 ≤ v` and depends continuously on `(τ, v)`, then `0 ≤ G t τ v` for
-  every step `τ ≥ 0`, without any step restriction and without uniqueness of the solution. The
-  proof is a continuation argument in `τ`: at a step where the solution is nonnegative, a vanishing
-  component `i` would give `0 = v i + τ * F t u i ≥ v i`, since a forward Euler step from `u` keeps
-  that component nonnegative; so for `v` with positive components the solution stays positive,
-  and the general case follows by continuity in `v`. The number of components must be finite:
-  the argument needs a uniform positive lower bound on the components near a positive solution.
-* **Explicit Shu–Osher forms** (`TauCeti.shuOsher_explicit_nonneg`): if every stage is a
-  combination `v i = ∑ j < i, (p i j • v j + (τ * q i j) • F (t + c j * τ) (v j))` with
-  nonnegative coefficients and `α * τ * q i j ≤ p i j`, every stage is nonnegative: each term is a
-  nonnegative multiple of a forward Euler step with admissible step `τ * q i j / p i j`. The
-  consistency condition `∑ j < i, p i j = 1` is not needed.
-* **Diagonally implicit Shu–Osher forms** (`TauCeti.shuOsher_nonneg`): with an additional
-  implicit term `(τ * qd i) • F (t + c i * τ) (v i)`, `qd i ≥ 0`, and a uniquely and continuously
-  solvable backward Euler equation, every stage is again nonnegative: the stage is the backward
-  Euler step with step `τ * qd i` from its explicit part.
+* *Backward Euler* ({forward}`TauCeti.backwardEuler_nonneg`): if $`G t \tau v` solves the implicit
+  equation $`u = v + \tau \cdot F t u` for $`0 \le v` and depends continuously on $`(\tau, v)`, then
+  $`0 \le G t \tau v` for every step $`\tau \ge 0`, without any step restriction and without
+  uniqueness of the solution. The proof is a continuation argument in $`\tau`: at a step where the
+  solution is nonnegative, a vanishing component $`i` would give
+  $`0 = v(i) + \tau \cdot F(t, u, i) \ge v(i)`, since a forward Euler step from $`u` keeps that
+  component nonnegative; so for $`v` with positive components the solution stays positive, and the
+  general case follows by continuity in $`v`. The number of components must be finite: the argument
+  needs a uniform positive lower bound on the components near a positive solution.
+* *Explicit Shu–Osher forms* ({forward}`TauCeti.shuOsher_explicit_nonneg`): if every stage is a
+  combination
+  $`v(i) = \sum_{j < i} \left(p(i, j) \cdot v(j) + (\tau \cdot q(i, j)) \cdot F(t + c(j) \cdot \tau, v(j))\right)`
+  with nonnegative coefficients and $`\alpha \cdot \tau \cdot q(i, j) \le p(i, j)`, every stage is
+  nonnegative: each term is a nonnegative multiple of a forward Euler step with admissible step
+  $`\tau \cdot q(i, j) / p(i, j)`. The consistency condition $`\sum_{j < i} p(i, j) = 1` is not
+  needed.
+* *Diagonally implicit Shu–Osher forms* ({forward}`TauCeti.shuOsher_nonneg`): with an additional
+  implicit term $`(\tau \cdot qd(i)) \cdot F(t + c(i) \cdot \tau, v(i))`, $`qd i \ge 0`, and a
+  uniquely and continuously solvable backward Euler equation, every stage is again nonnegative: the
+  stage is the backward Euler step with step $`\tau \cdot qd(i)` from its explicit part.
 
 ## Main results
 
-* `TauCeti.apply_nonneg_of_forwardEuler_of_eq_zero`: under the forward Euler hypothesis, the
-  field is nonnegative in every vanishing component of a nonnegative state.
-* `TauCeti.nonneg_of_forwardEuler_of_nonpos`: for `α ≤ 0`, the field is nonnegative at every
-  nonnegative state.
-* `TauCeti.backwardEuler_nonneg`: unconditional positivity of backward Euler.
-* `TauCeti.shuOsher_explicit_nonneg`: positivity of explicit Shu–Osher forms.
-* `TauCeti.shuOsher_nonneg`: positivity of diagonally implicit Shu–Osher forms.
+* {forward}`TauCeti.apply_nonneg_of_forwardEuler_of_eq_zero`: under the forward Euler hypothesis,
+  the field is nonnegative in every vanishing component of a nonnegative state.
+* {forward}`TauCeti.nonneg_of_forwardEuler_of_nonpos`: for $`\alpha \le 0`, the field is nonnegative
+  at every nonnegative state.
+* {forward}`TauCeti.backwardEuler_nonneg`: unconditional positivity of backward Euler.
+* {forward}`TauCeti.shuOsher_explicit_nonneg`: positivity of explicit Shu–Osher forms.
+* {forward}`TauCeti.shuOsher_nonneg`: positivity of diagonally implicit Shu–Osher forms.
 
 ## References
 
@@ -53,8 +60,9 @@ for `α ≤ 0` the restriction is void and the hypothesis forces `0 ≤ F t v` f
   Reaction Equations*, Springer, 2003: Section I.7.2, (7.14)–(7.15) and Lemma I.7.4, p. 123;
   Section II.4.2, (4.9)–(4.11) and Theorem II.4.6, pp. 189–190.
 * The explicit case is adapted from the lean-NASC project
-  (<https://github.com/bjbraams/lean-NASC>), file `NASC/FiniteDifferences/Stability.lean`,
-  theorem `NASC.shuOsher_nonneg`.
+  ({url}`https://github.com/bjbraams/lean-NASC`), file
+  [NASC/FiniteDifferences/Stability.lean](https://github.com/bjbraams/lean-NASC/blob/main/NASC/FiniteDifferences/Stability.lean),
+  theorem on nonnegativity of Shu–Osher forms.
 -/
 
 public section
@@ -65,8 +73,9 @@ namespace TauCeti
 
 variable {ι : Type*}
 
-/-- Under the forward Euler hypothesis, a nonnegative state `w` with a vanishing component `i`
-has `0 ≤ F t w i`: a forward Euler step from `w` keeps that component nonnegative. -/
+/-- Under the forward Euler hypothesis, a nonnegative state {lean}`w` with a vanishing component
+{lean}`i` has {lean}`0 ≤ F t w i`: a forward Euler step from {lean}`w` keeps that component
+nonnegative. -/
 theorem apply_nonneg_of_forwardEuler_of_eq_zero (F : ℝ → (ι → ℝ) → ι → ℝ) {α : ℝ}
     (hF : ∀ t v τ, 0 ≤ t → 0 ≤ v → 0 ≤ τ → α * τ ≤ 1 → 0 ≤ v + τ • F t v)
     {t : ℝ} (ht : 0 ≤ t) {w : ι → ℝ} (hw : 0 ≤ w) {i : ι} (hi : w i = 0) : 0 ≤ F t w i := by
@@ -78,8 +87,8 @@ theorem apply_nonneg_of_forwardEuler_of_eq_zero (F : ℝ → (ι → ℝ) → ι
   simp only [Pi.zero_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, hi, zero_add] at h
   exact nonneg_of_mul_nonneg_right h hε
 
-/-- Under the forward Euler hypothesis with `α ≤ 0`, the field is nonnegative at every
-nonnegative state: the steps `v + τ • F t v` stay nonnegative for every `τ ≥ 0`. -/
+/-- Under the forward Euler hypothesis with $`\alpha \le 0`, the field is nonnegative at every
+nonnegative state: the steps $`v + \tau \cdot F t v` stay nonnegative for every $`\tau \ge 0`. -/
 theorem nonneg_of_forwardEuler_of_nonpos (F : ℝ → (ι → ℝ) → ι → ℝ) {α : ℝ} (hα : α ≤ 0)
     (hF : ∀ t v τ, 0 ≤ t → 0 ≤ v → 0 ≤ τ → α * τ ≤ 1 → 0 ≤ v + τ • F t v)
     {t : ℝ} (ht : 0 ≤ t) {w : ι → ℝ} (hw : 0 ≤ w) : 0 ≤ F t w := by
@@ -131,10 +140,10 @@ private theorem backwardEuler_nonneg_of_pos [Finite ι] (F : ℝ → (ι → ℝ
     exact (hev.filter_mono (nhdsWithin_mono _
       (Ioo_subset_Icc_self.trans (Icc_subset_Icc_left hσ0)))).mono fun σ' h i ↦ (h i).le
 
-/-- **Unconditional positivity of backward Euler.** If forward Euler steps `v + τ • F t v`
-preserve nonnegativity for `0 ≤ t` and `α * τ ≤ 1`, and `G t τ v` is a solution of the implicit
-equation `u = v + τ • F t u` for `0 ≤ v`, depending continuously on `(τ, v)`, then `0 ≤ G t τ v`
-for all `τ ≥ 0` and `v ≥ 0`. -/
+/-- *Unconditional positivity of backward Euler.* If forward Euler steps {lean}`v + τ • F t v`
+preserve nonnegativity for $`0 \le t` and $`\alpha \cdot \tau \le 1`, and {lean}`G t τ v` is a
+solution of the implicit equation $`u = v + \tau \cdot F t u` for $`0 \le v`, depending continuously
+on $`(\tau, v)`, then {lean}`0 ≤ G t τ v` for all $`\tau \ge 0` and $`v \ge 0`. -/
 theorem backwardEuler_nonneg [Finite ι] (F : ℝ → (ι → ℝ) → ι → ℝ) {α : ℝ}
     (hF : ∀ t v τ, 0 ≤ t → 0 ≤ v → 0 ≤ τ → α * τ ≤ 1 → 0 ≤ v + τ • F t v)
     (G : ℝ → ℝ → (ι → ℝ) → ι → ℝ)
@@ -157,9 +166,10 @@ theorem backwardEuler_nonneg [Finite ι] (F : ℝ → (ι → ℝ) → ι → �
   exact backwardEuler_nonneg_of_pos F hF G hG hGc ht hτ fun i ↦
     add_pos_of_nonneg_of_pos (hv i) hδ
 
-/-- A Shu–Osher term `a • w + b • F t w` with `0 ≤ a`, `0 ≤ b` and `α * b ≤ a` is nonnegative at a
-nonnegative state `w`: it is `a` times a forward Euler step with step `b / a`, or, for `a = 0`,
-either zero or (when `α ≤ 0`) a nonnegative multiple of the nonnegative field. -/
+/-- A Shu–Osher term {lean}`a • w + b • F t w` with $`0 \le a`, $`0 \le b` and
+$`\alpha \cdot b \le a` is nonnegative at a nonnegative state {lean}`w`: it is {lean}`a` times a
+forward Euler step with step $`b / a`, or, for $`a = 0`, either zero or (when $`\alpha \le 0`) a
+nonnegative multiple of the nonnegative field. -/
 private theorem smul_add_smul_forwardEuler_nonneg (F : ℝ → (ι → ℝ) → ι → ℝ) {α : ℝ}
     (hF : ∀ t v τ, 0 ≤ t → 0 ≤ v → 0 ≤ τ → α * τ ≤ 1 → 0 ≤ v + τ • F t v)
     {t : ℝ} (ht : 0 ≤ t) {w : ι → ℝ} (hw : 0 ≤ w) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
@@ -190,11 +200,12 @@ private theorem shuOsher_sum_nonneg {s : ℕ} (F : ℝ → (ι → ℝ) → ι �
   exact smul_add_smul_forwardEuler_nonneg F hF (by nlinarith [hc j]) (hv j hji) hp
     (mul_nonneg hτ hq) (by rwa [← mul_assoc])
 
-/-- **Positivity of explicit Shu–Osher forms.** If forward Euler steps preserve nonnegativity for
-`0 ≤ t` and `α * τ ≤ 1`, the stages of an explicit Shu–Osher form
-`v i = ∑ j < i, (p i j • v j + (τ * q i j) • F (t + c j * τ) (v j))` with nonnegative stage
-offsets `c j`, nonnegative coefficients and `α * τ * q i j ≤ p i j` are all nonnegative when
-`v 0` is. The consistency condition `∑ j < i, p i j = 1` is not needed. -/
+/-- *Positivity of explicit Shu–Osher forms.* If forward Euler steps preserve nonnegativity for
+$`0 \le t` and $`\alpha \cdot \tau \le 1`, the stages of an explicit Shu–Osher form
+$`v(i) = \sum_{j < i} \left(p(i, j) \cdot v(j) + (\tau \cdot q(i, j)) \cdot F(t + c(j) \cdot \tau, v(j))\right)`
+with nonnegative stage offsets $`c(j)`, nonnegative coefficients and
+$`\alpha \cdot \tau \cdot q(i, j) \le p(i, j)` are all nonnegative when {lean}`v 0` is. The
+consistency condition $`\sum_{j < i} p(i, j) = 1` is not needed. -/
 theorem shuOsher_explicit_nonneg {s : ℕ} (F : ℝ → (ι → ℝ) → ι → ℝ) {α : ℝ}
     (hF : ∀ t v τ, 0 ≤ t → 0 ≤ v → 0 ≤ τ → α * τ ≤ 1 → 0 ≤ v + τ • F t v)
     (p q : Fin (s + 1) → Fin (s + 1) → ℝ) (c : Fin (s + 1) → ℝ) {t τ : ℝ} (ht : 0 ≤ t)
@@ -212,11 +223,12 @@ theorem shuOsher_explicit_nonneg {s : ℕ} (F : ℝ → (ι → ℝ) → ι → 
     · rw [hstage i hi]
       exact shuOsher_sum_nonneg F hF p q c ht hτ hc hpq v i ih
 
-/-- **Positivity of diagonally implicit Shu–Osher forms.** Under the hypotheses of
-`shuOsher_explicit_nonneg`, with an additional implicit term `(τ * qd i) • F (t + c i * τ) (v i)`,
-`0 ≤ qd i`, in each stage, and a backward Euler equation `u = v + τ • F t u` that has for `0 ≤ v`
-the unique solution `G t τ v`, depending continuously on `(τ, v)`, every stage is nonnegative:
-the stage is the backward Euler step with step `τ * qd i` from its explicit part. -/
+/-- *Positivity of diagonally implicit Shu–Osher forms.* Under the hypotheses of
+{name}`shuOsher_explicit_nonneg`, with an additional implicit term
+$`(\tau \cdot qd(i)) \cdot F(t + c(i) \cdot \tau, v(i))`, $`0 \le qd i`, in each stage, and a
+backward Euler equation $`u = v + \tau \cdot F t u` that has for $`0 \le v` the unique solution
+$`G t \tau v`, depending continuously on $`(\tau, v)`, every stage is nonnegative: the stage is the
+backward Euler step with step $`\tau \cdot qd(i)` from its explicit part. -/
 theorem shuOsher_nonneg [Finite ι] {s : ℕ} (F : ℝ → (ι → ℝ) → ι → ℝ) {α : ℝ}
     (hF : ∀ t v τ, 0 ≤ t → 0 ≤ v → 0 ≤ τ → α * τ ≤ 1 → 0 ≤ v + τ • F t v)
     (G : ℝ → ℝ → (ι → ℝ) → ι → ℝ)

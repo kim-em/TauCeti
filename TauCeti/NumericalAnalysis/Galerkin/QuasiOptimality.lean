@@ -11,45 +11,54 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Analysis.Real.Sqrt
 import TauCeti.Analysis.Normed.Operator.Coercive
 import TauCeti.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-optimality of Galerkin approximations
 
-Let `A : V →L[𝕜] StrongDual 𝕜 W` be a bounded bilinear form, `A v w = a(v, w)`, with exact
-solution `A u = ℓ`, and let `u_h` in a trial subspace `X ≤ V` solve the discrete problem
-`a(u_h, w) = ℓ(w)` for `w` in a test subspace `Y ≤ W`. The error `u - u_h` then satisfies
-*Galerkin orthogonality*, `a(u - u_h, w) = 0` for `w ∈ Y`. Quasi-optimality bounds the error by
-a constant times the best approximation error `Metric.infDist u X`, the distance from `u` to the
-trial space.
+Let $`A`, a continuous $`\Bbbk`-linear map from $`V` to the strong dual of $`W`, be a bounded
+bilinear form, $`A(v)(w) = a(v, w)`, with exact solution $`A u = \mathcal{l}`, and let $`u_h` in a
+trial subspace $`X \le V` solve the discrete problem $`a(u_h, w) = \mathcal{l}(w)` for $`w` in a
+test subspace $`Y \le W`. The error $`u - u_h` then satisfies _Galerkin orthogonality_,
+$`a(u - u_h, w) = 0` for $`w \in Y`. Quasi-optimality bounds the error by a constant times the best
+approximation error {name}`Metric.infDist` of $`u` and $`X`, the distance from $`u` to the trial
+space.
 
 ## Main results
 
-* `ContinuousLinearMap.norm_sub_le_of_le_norm_starProjection`: Babuška’s bound for an
+* {forward}`ContinuousLinearMap.norm_sub_le_of_le_norm_starProjection`: Babuška’s bound for an
   orthogonal Galerkin method on a real or complex inner product space.
-* `ContinuousLinearMap.galerkin_orthogonality`: the error is orthogonal to the test space.
-* `ContinuousLinearMap.norm_sub_le_of_infSup`: **Babuška's bound**. Under the discrete inf-sup
-  condition with constant `α > 0`, `‖u - u_h‖ ≤ (1 + ‖A‖ / α) * infDist u X`.
-* `ContinuousLinearMap.tendsto_of_infSup`: Galerkin approximations on subspaces with discrete
-  inf-sup constants bounded below converge whenever the best approximation errors tend to zero.
-* `ContinuousLinearMap.norm_sub_le_of_coercive`: **Céa's lemma**. For a coercive real form
-  `α ‖v‖ ^ 2 ≤ B v v` and `Y = X`, `‖u - u_h‖ ≤ ‖B‖ / α * infDist u X`.
-* `ContinuousLinearMap.apply_sub_sub_le_of_symm`: for a symmetric form that is nonnegative on
-  `X`, the Galerkin approximation minimises the energy `B (u - x) (u - x)` over `x ∈ X`.
-* `ContinuousLinearMap.norm_sub_le_of_coercive_of_symm`: for a symmetric coercive form the
-  constant improves to `√(‖B‖ / α)`.
+* {forward}`ContinuousLinearMap.galerkin_orthogonality`: the error is orthogonal to the test space.
+* {forward}`ContinuousLinearMap.norm_sub_le_of_infSup`: *Babuška's bound*. Under the discrete
+  inf-sup condition with constant $`\alpha > 0`,
+  $`\|u - u_h\| \le (1 + \|A\| / \alpha) \cdot \operatorname{infDist}(u, X)`.
+* {forward}`ContinuousLinearMap.tendsto_of_infSup`: Galerkin approximations on subspaces with
+  discrete inf-sup constants bounded below converge whenever the best approximation errors tend to
+  zero.
+* {forward}`ContinuousLinearMap.norm_sub_le_of_coercive`: *Céa's lemma*. For a coercive real form
+  $`\alpha \|v\|^2 \le B v v` and $`Y = X`,
+  $`\|u - u_h\| \le \|B\| / \alpha \cdot \operatorname{infDist}(u, X)`.
+* {forward}`ContinuousLinearMap.apply_sub_sub_le_of_symm`: for a symmetric form that is nonnegative
+  on $`X`, the Galerkin approximation minimises the energy $`B(u - x, u - x)` over $`x \in X`.
+* {forward}`ContinuousLinearMap.norm_sub_le_of_coercive_of_symm`: for a symmetric coercive form the
+  constant improves to $`\sqrt{\|B\| / \alpha}`.
 
-None of these results needs completeness or finite dimension: the existence of `u` and `u_h` is
-the business of `ContinuousLinearMap.bijective_iff_infSup` and
-`ContinuousLinearMap.bijective_restrict_iff`.
+None of these results needs completeness or finite dimension: the existence of $`u` and $`u_h` is
+the business of
+{name (scope := "TauCeti.NumericalAnalysis.Galerkin.WellPosedness")}`ContinuousLinearMap.bijective_iff_infSup`
+and
+{name (scope := "TauCeti.NumericalAnalysis.Galerkin.DiscreteInfSup")}`ContinuousLinearMap.bijective_restrict_iff`.
 
 ## References
 
 * A. Ern and J.-L. Guermond, *Finite Elements II: Galerkin Approximation, Elliptic and Mixed
   PDEs*, Springer, 2021: Lemma 26.12 (Galerkin orthogonality), Lemma 26.13 (Céa's lemma),
   Lemma 26.14 (Babuška's bound) and Corollary 26.15 (convergence).
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer, 2008, (2.8.1).
-* W. Han and K. Atkinson, *Theoretical Numerical Analysis*, 3rd ed., Springer, 2009,
+* W. Han and K. Atkinson, _Theoretical Numerical Analysis_, 3rd ed., Springer, 2009,
   Proposition 9.1.3 and Theorem 9.2.1.
 -/
 
@@ -64,18 +73,19 @@ section Field
 variable {𝕜 V W : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup V] [NormedSpace 𝕜 V] [SeminormedAddCommGroup W] [NormedSpace 𝕜 W]
 
-/-- **Galerkin orthogonality.** If `A u = ℓ` and `u_h` solves the discrete problem
-`A u_h w = ℓ w` for `w ∈ Y`, then the error is orthogonal to the test space:
-`A (u - u_h) w = 0` for `w ∈ Y`. -/
+/-- *Galerkin orthogonality.* If {lean}`A u = ℓ` and $`u_h` solves the discrete problem
+$`A u_h w = \mathcal{l} w` for $`w \in Y`, then the error is orthogonal to the test space:
+$`A (u - u_h) w = 0` for $`w \in Y`. -/
 theorem galerkin_orthogonality (A : V →L[𝕜] StrongDual 𝕜 W)
     (Y : Submodule 𝕜 W) {u uh : V} {ℓ : StrongDual 𝕜 W} (hu : A u = ℓ)
     (huh : ∀ w : Y, A uh w = ℓ w) : ∀ w : Y, A (u - uh) w = 0 := by
   intro w
   rw [map_sub, sub_apply, hu, huh, sub_self]
 
-/-- **Babuška's bound.** Under the discrete inf-sup condition
-`α ‖v‖ ≤ ‖(A v).comp Y.subtypeL‖` on `X` with `α > 0`, an approximation `u_h ∈ X` whose error is
-orthogonal to `Y` is quasi-optimal: `‖u - u_h‖ ≤ (1 + ‖A‖ / α) * infDist u X`. -/
+/-- *Babuška's bound.* Under the discrete inf-sup condition
+{lean}`∀ v : X, α * ‖v‖ ≤ ‖(A v).comp Y.subtypeL‖` on {lean}`X` with $`\alpha > 0`, an approximation
+$`u_h \in X` whose error is orthogonal to {lean}`Y` is quasi-optimal:
+$`\|u - u_h\| \le (1 + \|A\| / \alpha) \cdot \operatorname{infDist}(u, X)`. -/
 theorem norm_sub_le_of_infSup (A : V →L[𝕜] StrongDual 𝕜 W) (X : Submodule 𝕜 V)
     (Y : Submodule 𝕜 W) {α : ℝ} (hα : 0 < α)
     (hstab : ∀ v : X, α * ‖v‖ ≤ ‖(A v).comp Y.subtypeL‖) {u : V} {uh : X}
@@ -105,10 +115,10 @@ theorem norm_sub_le_of_infSup (A : V →L[𝕜] StrongDual 𝕜 W) (X : Submodul
     _ ≤ ‖u - x‖ + ‖A‖ / α * ‖u - x‖ := by grw [hd']
     _ = (1 + ‖A‖ / α) * dist u x := by rw [dist_eq_norm]; ring
 
-/-- **Convergence of Galerkin approximations.** Along a family of trial and test spaces
-`X i`, `Y i` with discrete inf-sup constants bounded below by `α > 0`, approximations
-`u_h i ∈ X i` with errors orthogonal to `Y i` converge to `u` along any filter on which the best
-approximation errors `infDist u (X i)` tend to zero. -/
+/-- *Convergence of Galerkin approximations.* Along a family of trial and test spaces $`X(i)`,
+$`Y(i)` with discrete inf-sup constants bounded below by $`\alpha > 0`, approximations
+$`u_h i \in X i` with errors orthogonal to $`Y(i)` converge to {lean}`u` along any filter on which
+the best approximation errors $`\operatorname{infDist}(u, X(i))` tend to zero. -/
 theorem tendsto_of_infSup {ι : Type*} {l : Filter ι} (A : V →L[𝕜] StrongDual 𝕜 W)
     (X : ι → Submodule 𝕜 V) (Y : ι → Submodule 𝕜 W) {α : ℝ} (hα : 0 < α)
     (hstab : ∀ i, ∀ v : X i, α * ‖v‖ ≤ ‖(A v).comp (Y i).subtypeL‖) {u : V}
@@ -127,10 +137,10 @@ section Real
 
 variable {V : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **Céa's lemma.** For a bounded real form with `α ‖v‖ ^ 2 ≤ B v v` and `α > 0`, an
-approximation `u_h ∈ X` whose error is orthogonal to `X` is quasi-optimal:
-`‖u - u_h‖ ≤ ‖B‖ / α * infDist u X`. The form comparing with a single `v ∈ X` is
-`LinearMap.norm_sub_le_div_mul_norm_sub`. -/
+/-- *Céa's lemma.* For a bounded real form with $`\alpha \|v\|^2 \le B v v` and $`\alpha > 0`, an
+approximation $`u_h \in X` whose error is orthogonal to {lean}`X` is quasi-optimal:
+$`\|u - u_h\| \le \|B\| / \alpha \cdot \operatorname{infDist}(u, X)`. The form comparing with a
+single $`v \in X` is {name}`LinearMap.norm_sub_le_div_mul_norm_sub`. -/
 theorem norm_sub_le_of_coercive (B : V →L[ℝ] StrongDual ℝ V) (X : Submodule ℝ V) {α : ℝ}
     (hα : 0 < α) (hB : ∀ v, α * ‖v‖ ^ 2 ≤ B v v) {u : V} {uh : X}
     (horth : ∀ w : X, B (u - uh) w = 0) :
@@ -144,9 +154,9 @@ theorem norm_sub_le_of_coercive (B : V →L[ℝ] StrongDual ℝ V) (X : Submodul
   · rw [toLinearMap₁₂_apply_apply_apply]
     exact (Real.le_norm_self _).trans (B.le_opNorm₂ v w)
 
-/-- **Energy minimisation of Galerkin approximations.** For a symmetric real form `B` with
-`0 ≤ B v v` for `v ∈ X`, an approximation `u_h ∈ X` whose error is orthogonal to `X` minimises
-the energy `B (u - x) (u - x)` over `x ∈ X`. -/
+/-- *Energy minimisation of Galerkin approximations.* For a symmetric real form {lean}`B` with
+$`0 \le B v v` for $`v \in X`, an approximation $`u_h \in X` whose error is orthogonal to {lean}`X`
+minimises the energy {lean}`B (u - x) (u - x)` over $`x \in X`. -/
 theorem apply_sub_sub_le_of_symm (B : V →L[ℝ] StrongDual ℝ V) (X : Submodule ℝ V)
     (hpos : ∀ v ∈ X, 0 ≤ B v v) (hsymm : ∀ v w, B v w = B w v) {u : V} {uh : X}
     (horth : ∀ w : X, B (u - uh) w = 0) {x : V} (hx : x ∈ X) :
@@ -161,9 +171,11 @@ theorem apply_sub_sub_le_of_symm (B : V →L[ℝ] StrongDual ℝ V) (X : Submodu
   simp only [map_add, add_apply, hed, hde]
   linarith [hpos d (X.sub_mem uh.property hx)]
 
-/-- **Céa's lemma for a symmetric form.** If moreover `B` is symmetric, the constant improves to
-`√(‖B‖ / α)`: `‖u - u_h‖ ≤ √(‖B‖ / α) * infDist u X`. In the energy seminorm `√(B v v)` the
-Galerkin approximation is the best approximation, `ContinuousLinearMap.apply_sub_sub_le_of_symm`. -/
+/-- *Céa's lemma for a symmetric form.* If moreover {lean}`B` is symmetric, the constant improves to
+$`\sqrt{\|B\| / \alpha}`:
+$`\|u - u_h\| \le \sqrt{\|B\| / \alpha} \cdot \operatorname{infDist}(u, X)`. In the energy seminorm
+$`\sqrt{B v v}` the Galerkin approximation is the best approximation,
+{name}`ContinuousLinearMap.apply_sub_sub_le_of_symm`. -/
 theorem norm_sub_le_of_coercive_of_symm (B : V →L[ℝ] StrongDual ℝ V) (X : Submodule ℝ V)
     {α : ℝ} (hα : 0 < α) (hB : ∀ v, α * ‖v‖ ^ 2 ≤ B v v) (hsymm : ∀ v w, B v w = B w v)
     {u : V} {uh : X} (horth : ∀ w : X, B (u - uh) w = 0) :
@@ -192,10 +204,10 @@ open scoped InnerProductSpace
 
 variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- **Babuška's bound for an orthogonal Galerkin method.** Let `B` satisfy the discrete inf-sup
-condition `γ ‖v‖ ≤ ‖P B v‖` on a subspace `X`, with `γ > 0` and `P` the orthogonal projection
-onto `X`. If `u_h ∈ X` and `P B (u - u_h) = 0`, then
-`‖u - u_h‖ ≤ (1 + ‖B‖ / γ) * infDist u X`. -/
+/-- *Babuška's bound for an orthogonal Galerkin method.* Let {lean}`B` satisfy the discrete inf-sup
+condition $`\gamma \|v\| \le \|P B v\|` on a subspace {lean}`X`, with $`\gamma > 0` and $`P` the
+orthogonal projection onto {lean}`X`. If $`u_h \in X` and $`P B (u - u_h) = 0`, then
+$`\|u - u_h\| \le (1 + \|B\| / \gamma) \cdot \operatorname{infDist}(u, X)`. -/
 theorem norm_sub_le_of_le_norm_starProjection (B : H →L[𝕜] H) (X : Submodule 𝕜 H)
     [X.HasOrthogonalProjection] {γ : ℝ} (hγ : 0 < γ)
     (hstab : ∀ v : X, γ * ‖(v : H)‖ ≤ ‖X.starProjection (B v)‖) {u : H} {uh : X}

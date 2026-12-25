@@ -16,29 +16,36 @@ import Mathlib.RingTheory.RootsOfUnity.Complex
 import TauCeti.FieldTheory.Minpoly.AddInv
 import TauCeti.NumberTheory.WeilPolynomial.Cyclotomic
 import TauCeti.NumberTheory.WeilPolynomial.RealWeil
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Kronecker's theorem for `2 cos(rπ)`
+# Kronecker's theorem for $`2 \cos(r\pi)`
 
-The numbers `2 cos(rπ)` with `r` rational are exactly the algebraic integers `β ∈ ℂ` all of whose
-conjugates, the complex roots of `minpoly ℤ β`, are real numbers in `[-2, 2]`.
+The numbers $`2 \cos(r\pi)` with $`r` rational are exactly the algebraic integers
+$`\beta \in \mathbb{C}` all of whose conjugates, the complex roots of
+$`\operatorname{minpoly}(\mathbb{Z}, \beta)`, are real numbers in $`[-2, 2]`.
 
 ## Main statements
 
-* `IsIntegral.exists_eq_two_mul_cos_of_forall_aroots`: if `β ∈ ℂ` is integral over `ℤ` and every
-  complex root of `minpoly ℤ β` is a real number in `[-2, 2]`, then `β = 2 cos(rπ)` for some
-  `r ∈ ℚ`. It rests on the Weil lift `TauCeti.weilLift` of `minpoly ℤ β`, a Weil `1`-polynomial
-  and so a product of cyclotomic polynomials.
-* `TauCeti.forall_aroots_minpoly_add_inv_of_pow_eq_one`: for a root of unity `ζ ∈ ℂ`, every
-  conjugate of `ζ + ζ⁻¹` is a real number in `[-2, 2]`. Each conjugate is `ω + ω⁻¹ = 2 Re ω` for
-  a conjugate `ω` of `ζ`, again a root of unity (`TauCeti.exists_mem_aroots_minpoly_eq_add_inv`).
-* `Rat.forall_aroots_minpoly_two_mul_cos`: the converse of Kronecker's theorem, every conjugate
-  of `2 cos(rπ) = e^{iπr} + e^{-iπr}`, `r ∈ ℚ`, is a real number in `[-2, 2]`.
-* `TauCeti.exists_eq_two_mul_cos_iff`: the two directions together.
+* {forward}`IsIntegral.exists_eq_two_mul_cos_of_forall_aroots`: if $`\beta \in \mathbb{C}` is
+  integral over $`\mathbb{Z}` and every complex root of $`\operatorname{minpoly}(\mathbb{Z}, \beta)`
+  is a real number in $`[-2, 2]`, then $`\beta = 2 \cos(r\pi)` for some $`r \in \mathbb{Q}`. It
+  rests on the Weil lift {name}`TauCeti.weilLift` of $`\operatorname{minpoly}(\mathbb{Z}, \beta)`, a
+  Weil $`1`-polynomial and so a product of cyclotomic polynomials.
+* {forward}`TauCeti.forall_aroots_minpoly_add_inv_of_pow_eq_one`: for a root of unity
+  $`\zeta \in \mathbb{C}`, every conjugate of $`\zeta + \zeta^{-1}` is a real number in $`[-2, 2]`.
+  Each conjugate is $`\omega + \omega^{-1} = 2 \operatorname{Re} \omega` for a conjugate $`\omega`
+  of $`\zeta`, again a root of unity ({name}`TauCeti.exists_mem_aroots_minpoly_eq_add_inv`).
+* {forward}`Rat.forall_aroots_minpoly_two_mul_cos`: the converse of Kronecker's theorem, every
+  conjugate of $`2 \cos(r\pi) = e^{i\pi r} + e^{-i\pi r}`, $`r \in \mathbb{Q}`, is a real number in
+  $`[-2, 2]`.
+* {forward}`TauCeti.exists_eq_two_mul_cos_iff`: the two directions together.
 
 ## References
 
-* V. V. Prasolov, *Polynomials*, Algorithms and Computation in Mathematics 11, Springer, 2004,
+* V. V. Prasolov, _Polynomials_, Algorithms and Computation in Mathematics 11, Springer, 2004,
   Example, p. 174, and Theorem 4.5.4(b), p. 175.
 -/
 
@@ -48,9 +55,9 @@ namespace IsIntegral
 
 open Polynomial TauCeti
 
-/-- **Kronecker's theorem for `2 cos(rπ)`** (Prasolov, Theorem 4.5.4(b), p. 175): an
-algebraic integer `β ∈ ℂ` whose conjugates are all real and lie in `[-2, 2]` is `2 cos(rπ)` for
-some `r ∈ ℚ`. -/
+/-- *Kronecker's theorem for $`2 \cos(r\pi)`* (Prasolov, Theorem 4.5.4(b), p. 175): an algebraic
+integer $`\beta \in \mathbb{C}` whose conjugates are all real and lie in $`[-2, 2]` is
+$`2 \cos(r\pi)` for some $`r \in \mathbb{Q}`. -/
 theorem exists_eq_two_mul_cos_of_forall_aroots {β : ℂ} (hβ : IsIntegral ℤ β)
     (h : ∀ z ∈ (minpoly ℤ β).aroots ℂ, z.im = 0 ∧ |z.re| ≤ 2) :
     ∃ r : ℚ, β = ((2 * Real.cos (r * Real.pi) : ℝ) : ℂ) := by
@@ -91,8 +98,8 @@ namespace TauCeti
 
 open Polynomial
 
-/-- For a root of unity `ζ ∈ ℂ`, every conjugate of `ζ + ζ⁻¹`, that is every complex root of its
-minimal polynomial over `ℤ`, is a real number in `[-2, 2]`. -/
+/-- For a root of unity $`\zeta \in \mathbb{C}`, every conjugate of $`\zeta + \zeta^{-1}`, that is
+every complex root of its minimal polynomial over $`\mathbb{Z}`, is a real number in $`[-2, 2]`. -/
 theorem forall_aroots_minpoly_add_inv_of_pow_eq_one {ζ : ℂ} {n : ℕ} (h : ζ ^ n = 1)
     (hn : n ≠ 0) : ∀ z ∈ (minpoly ℤ (ζ + ζ⁻¹)).aroots ℂ, z.im = 0 ∧ |z.re| ≤ 2 := by
   intro z hz
@@ -113,10 +120,10 @@ namespace Rat
 
 open Real
 
-/-- **The conjugates of `2 cos(rπ)`** (Prasolov, Example, p. 174): for `r ∈ ℚ`, every conjugate
-of `2 cos(rπ)`, that is every complex root of its minimal polynomial over `ℤ`, is real and lies in
-`[-2, 2]`. This is the converse of
-`IsIntegral.exists_eq_two_mul_cos_of_forall_aroots`. -/
+/-- *The conjugates of $`2 \cos(r\pi)`* (Prasolov, Example, p. 174): for $`r \in \mathbb{Q}`, every
+conjugate of $`2 \cos(r\pi)`, that is every complex root of its minimal polynomial over
+$`\mathbb{Z}`, is real and lies in $`[-2, 2]`. This is the converse of
+{name}`IsIntegral.exists_eq_two_mul_cos_of_forall_aroots`. -/
 theorem forall_aroots_minpoly_two_mul_cos (r : ℚ) :
     ∀ z ∈ (minpoly ℤ ((2 * Real.cos (r * Real.pi) : ℝ) : ℂ)).aroots ℂ,
       z.im = 0 ∧ |z.re| ≤ 2 := by
@@ -132,9 +139,9 @@ theorem forall_aroots_minpoly_two_mul_cos (r : ℚ) :
 
 end Rat
 
-/-- **The numbers `2 cos(rπ)`** (Prasolov, Example, p. 174, and Theorem 4.5.4(b), p. 175): a
-complex number is `2 cos(rπ)` for some `r ∈ ℚ` if and only if it is an algebraic integer all of
-whose conjugates are real and lie in `[-2, 2]`. -/
+/-- *The numbers $`2 \cos(r\pi)`* (Prasolov, Example, p. 174, and Theorem 4.5.4(b), p. 175): a
+complex number is $`2 \cos(r\pi)` for some $`r \in \mathbb{Q}` if and only if it is an algebraic
+integer all of whose conjugates are real and lie in $`[-2, 2]`. -/
 theorem TauCeti.exists_eq_two_mul_cos_iff {β : ℂ} :
     (∃ r : ℚ, β = ((2 * Real.cos (r * Real.pi) : ℝ) : ℂ)) ↔
       IsIntegral ℤ β ∧ ∀ z ∈ (minpoly ℤ β).aroots ℂ, z.im = 0 ∧ |z.re| ≤ 2 := by

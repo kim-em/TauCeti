@@ -9,42 +9,49 @@ public import TauCeti.NumberTheory.WeilPolynomial.Lift
 public import TauCeti.RingTheory.Polynomial.Dickson
 import Mathlib.Algebra.Polynomial.Roots
 import TauCeti.Algebra.BigOperators.Finset.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric Weil polynomials and the real Weil polynomial
 
-The Weil polynomial `P = ∑ a_j T^j` of a curve of genus `g` over `𝔽_q` has degree `2 g` and
-satisfies the functional equation `q ^ j * a_j = q ^ g * a_{2g - j}` for all `j ≤ 2 g`. This file
-defines this symmetry condition and the real Weil polynomial
-`h_P = C a_g + ∑_{i=1}^{g} C a_{g+i} * dickson 1 q i`, built from Mathlib's Dickson polynomials of
-the first kind with parameter `q`, and proves that `P(T) = T ^ g * h_P(T + q / T)` for `0 < q` and
-symmetric `P`.
+The Weil polynomial $`P = \sum a_j T^j` of a curve of genus $`g` over $`\mathbb{F}_q` has degree
+$`2 g` and satisfies the functional equation $`q^j \cdot a_j = q^g \cdot a_{2g - j}` for all
+$`j \le 2 g`. This file defines this symmetry condition and the real Weil polynomial
+$`h_P = C(a_g) + \sum_{i=1}^{g} C(a_{g+i}) \cdot \operatorname{dickson}(1, q, i)`, built from
+Mathlib's Dickson polynomials of the first kind with parameter $`q`, and proves that
+$`P(T) = T^g \cdot h_P(T + q / T)` for $`0 < q` and symmetric $`P`.
 
 ## Main definitions
 
-* `TauCeti.IsWeilSymmetric q g P`: `P` has degree `2 g` and
-  `q ^ j * P.coeff j = q ^ g * P.coeff (2 g - j)` for all `j ≤ 2 g`.
-* `TauCeti.realWeilPolynomial q g P`: the real Weil polynomial
-  `C (P.coeff g) + ∑ i ∈ Icc 1 g, C (P.coeff (g + i)) * dickson 1 q i`.
+* {forward_lean}`TauCeti.IsWeilSymmetric q g P`: $`P` has degree $`2 g` and
+  $`q^j \cdot \operatorname{coeff}(P, j) = q^g \cdot \operatorname{coeff}(P, 2 g - j)` for all
+  $`j \le 2 g`.
+* {forward_lean}`TauCeti.realWeilPolynomial q g P`: the real Weil polynomial
+  $`C(\operatorname{coeff}(P, g)) + \sum_{i \in \operatorname{Icc}(1, g)} C(\operatorname{coeff}(P, g + i)) \cdot \operatorname{dickson}(1, q, i)`.
 
 ## Main statements
 
-* `TauCeti.IsWeilSymmetric.coeff_zero_eq`: for symmetric `P`, `P.coeff 0 = q ^ g * leadingCoeff P`;
-  `TauCeti.IsWeilSymmetric.coeff_zero_of_monic`: a monic symmetric `P` has constant term `q ^ g`.
-* `TauCeti.IsWeilSymmetric.aeval_eq_pow_mul_aeval_add`: for `0 < q`, symmetric `P` and `x * y = q`
-  in a commutative ring, `P(x) = x ^ g * h_P(x + y)`.
-* `TauCeti.IsWeilSymmetric.pow_mul_aeval_eq`: for symmetric `P` and `x * y = q`,
-  `x ^ (2 g) * P(y) = q ^ g * P(x)`; for `0 < q` this is `P(T) = T ^ (2 g) * P(q / T) / q ^ g`.
-* `TauCeti.realWeilPolynomial_spec`: for `0 < q` and symmetric `P`, `P` is the Weil lift
-  `TauCeti.weilLift q g h_P`, the polynomial `T ^ g * h_P(T + q / T)` with the powers of `T`
-  cleared.
-* `TauCeti.monic_realWeilPolynomial`, `TauCeti.natDegree_realWeilPolynomial`: if the coefficient
-  of `X ^ (2 g)` in `P` is `1` (for instance, `P` is monic of degree `2 g`), then `h_P` is monic of
-  degree `g`.
+* {forward}`TauCeti.IsWeilSymmetric.coeff_zero_eq`: for symmetric $`P`,
+  $`\operatorname{coeff}(P, 0) = q^g \cdot \operatorname{leadingCoeff}(P)`;
+  {forward}`TauCeti.IsWeilSymmetric.coeff_zero_of_monic`: a monic symmetric $`P` has constant term
+  $`q^g`.
+* {forward}`TauCeti.IsWeilSymmetric.aeval_eq_pow_mul_aeval_add`: for $`0 < q`, symmetric $`P` and
+  $`x \cdot y = q` in a commutative ring, $`P(x) = x^g \cdot h_P(x + y)`.
+* {forward}`TauCeti.IsWeilSymmetric.pow_mul_aeval_eq`: for symmetric $`P` and $`x \cdot y = q`,
+  $`x^{2 g} \cdot P(y) = q^g \cdot P(x)`; for $`0 < q` this is
+  $`P(T) = T^{2 g} \cdot P(q / T) / q^g`.
+* {forward}`TauCeti.realWeilPolynomial_spec`: for $`0 < q` and symmetric $`P`, $`P` is the Weil lift
+  {name}`TauCeti.weilLift` applied to $`q`, $`g` and $`h_P`, the polynomial
+  $`T^g \cdot h_P(T + q / T)` with the powers of $`T` cleared.
+* {forward}`TauCeti.monic_realWeilPolynomial`, {forward}`TauCeti.natDegree_realWeilPolynomial`: if
+  the coefficient of $`X^{2 g}` in $`P` is $`1` (for instance, $`P` is monic of degree $`2 g`), then
+  $`h_P` is monic of degree $`g`.
 
 ## References
 
-* W. C. Waterhouse, *Abelian varieties over finite fields*, Ann. Sci. ÉNS (4) 2 (1969), 521–560,
+* W. C. Waterhouse, _Abelian varieties over finite fields_, Ann. Sci. ÉNS (4) 2 (1969), 521–560,
   Chapter 2, pp. 527–528.
 -/
 
@@ -54,54 +61,58 @@ namespace TauCeti
 
 open Polynomial Finset
 
-/-- A polynomial `P` over `ℤ` is **`q`-symmetric of genus `g`** if it has degree `2 g` and its
-coefficients satisfy the functional equation `q ^ j * P.coeff j = q ^ g * P.coeff (2 g - j)` for
-all `j ≤ 2 g`. The Weil polynomial of a curve of genus `g` over `𝔽_q` has this shape. -/
+/-- A polynomial {lean}`P` over $`\mathbb{Z}` is *{lean}`q`-symmetric of genus {lean}`g`* if it has
+degree $`2 g` and its coefficients satisfy the functional equation
+$`q^j \cdot \operatorname{coeff}(P, j) = q^g \cdot \operatorname{coeff}(P, 2 g - j)` for all
+$`j \le 2 g`. The Weil polynomial of a curve of genus {lean}`g` over $`\mathbb{F}_q` has this shape.
+-/
 def IsWeilSymmetric (q g : ℕ) (P : ℤ[X]) : Prop :=
   P.natDegree = 2 * g ∧ ∀ j ≤ 2 * g, (q : ℤ) ^ j * P.coeff j = (q : ℤ) ^ g * P.coeff (2 * g - j)
 
-/-- The **real Weil polynomial** `h_P = C a_g + ∑_{i=1}^{g} C a_{g+i} * dickson 1 q i` of a
-polynomial `P = ∑ a_j T^j`, where `dickson 1 q i` is the Dickson polynomial of the first kind with
-parameter `q`. For `P` symmetric of genus `g` and `0 < q`, it satisfies
-`P(T) = T ^ g * h_P(T + q / T)` (`IsWeilSymmetric.aeval_eq_pow_mul_aeval_add`,
-`realWeilPolynomial_spec`). -/
+/-- The *real Weil polynomial*
+$`h_P = C(a_g) + \sum_{i=1}^{g} C(a_{g+i}) \cdot \operatorname{dickson}(1, q, i)` of a polynomial
+$`P = \sum a_j T^j`, where $`\operatorname{dickson}(1, q, i)` is the Dickson polynomial of the first
+kind with parameter {lean}`q`. For {lean}`P` symmetric of genus {lean}`g` and $`0 < q`, it satisfies
+$`P(T) = T^g \cdot h_P(T + q / T)` ({forward}`IsWeilSymmetric.aeval_eq_pow_mul_aeval_add`,
+{forward}`realWeilPolynomial_spec`). -/
 noncomputable def realWeilPolynomial (q g : ℕ) (P : ℤ[X]) : ℤ[X] :=
   C (P.coeff g) + ∑ i ∈ Finset.Icc 1 g, C (P.coeff (g + i)) * dickson 1 (q : ℤ) i
 
 variable {q g : ℕ} {P : ℤ[X]}
 
-/-- The defining condition of `IsWeilSymmetric`. -/
+/-- The defining condition of {name}`IsWeilSymmetric`. -/
 theorem isWeilSymmetric_iff : IsWeilSymmetric q g P ↔ P.natDegree = 2 * g ∧
     ∀ j ≤ 2 * g, (q : ℤ) ^ j * P.coeff j = (q : ℤ) ^ g * P.coeff (2 * g - j) := by
   rw [IsWeilSymmetric]
 
-/-- The defining formula of `realWeilPolynomial`. -/
+/-- The defining formula of {name}`realWeilPolynomial`. -/
 theorem realWeilPolynomial_def (q g : ℕ) (P : ℤ[X]) : realWeilPolynomial q g P =
     C (P.coeff g) + ∑ i ∈ Finset.Icc 1 g, C (P.coeff (g + i)) * dickson 1 (q : ℤ) i := by
   rw [realWeilPolynomial]
 
-/-- A `q`-symmetric polynomial of genus `g` has degree `2 g`. -/
+/-- A {lean}`q`-symmetric polynomial of genus {lean}`g` has degree $`2 g`. -/
 theorem IsWeilSymmetric.natDegree_eq (hP : IsWeilSymmetric q g P) : P.natDegree = 2 * g :=
   (isWeilSymmetric_iff.1 hP).1
 
-/-- The functional equation `q ^ j * P.coeff j = q ^ g * P.coeff (2 g - j)` of a `q`-symmetric
-polynomial of genus `g`, for `j ≤ 2 g`. -/
+/-- The functional equation
+$`q^j \cdot \operatorname{coeff}(P, j) = q^g \cdot \operatorname{coeff}(P, 2 g - j)` of a
+{lean}`q`-symmetric polynomial of genus {lean}`g`, for $`j \le 2 g`. -/
 theorem IsWeilSymmetric.pow_mul_coeff (hP : IsWeilSymmetric q g P) {j : ℕ} (hj : j ≤ 2 * g) :
     (q : ℤ) ^ j * P.coeff j = (q : ℤ) ^ g * P.coeff (2 * g - j) :=
   (isWeilSymmetric_iff.1 hP).2 j hj
 
-/-- **The constant term of a symmetric polynomial** is `q ^ g` times its leading coefficient. -/
+/-- *The constant term of a symmetric polynomial* is $`q^g` times its leading coefficient. -/
 theorem IsWeilSymmetric.coeff_zero_eq (hP : IsWeilSymmetric q g P) :
     P.coeff 0 = (q : ℤ) ^ g * P.leadingCoeff := by
   simpa [leadingCoeff, hP.natDegree_eq] using hP.pow_mul_coeff (Nat.zero_le _)
 
-/-- **A monic symmetric polynomial has constant term `q ^ g`.** -/
+/-- *A monic symmetric polynomial has constant term $`q^g`.* -/
 theorem IsWeilSymmetric.coeff_zero_of_monic (hP : IsWeilSymmetric q g P) (hm : P.Monic) :
     P.coeff 0 = (q : ℤ) ^ g := by
   rw [hP.coeff_zero_eq, hm.leadingCoeff, mul_one]
 
-/-- For `0 < q`, the coefficients of a symmetric polynomial below the middle degree `g` are
-determined by those above it: `P.coeff (g - i) = q ^ i * P.coeff (g + i)` for `i ≤ g`. -/
+/-- For $`0 < q`, the coefficients of a symmetric polynomial below the middle degree {lean}`g` are
+determined by those above it: {lean}`P.coeff (g - i) = q ^ i * P.coeff (g + i)` for $`i \le g`. -/
 theorem IsWeilSymmetric.coeff_sub_eq (hq : 0 < q) (hP : IsWeilSymmetric q g P) {i : ℕ}
     (hi : i ≤ g) : P.coeff (g - i) = (q : ℤ) ^ i * P.coeff (g + i) := by
   have h := hP.pow_mul_coeff (j := g - i) (by omega)
@@ -109,7 +120,7 @@ theorem IsWeilSymmetric.coeff_sub_eq (hq : 0 < q) (hP : IsWeilSymmetric q g P) {
   rw [show 2 * g - (g - i) = g + i by omega, hpow, mul_assoc] at h
   exact mul_left_cancel₀ (pow_ne_zero _ (by exact_mod_cast hq.ne')) h
 
-/-- **The real Weil polynomial has degree at most `g`.** -/
+/-- *The real Weil polynomial has degree at most {lean}`g`.* -/
 theorem natDegree_realWeilPolynomial_le (q g : ℕ) (P : ℤ[X]) :
     (realWeilPolynomial q g P).natDegree ≤ g := by
   rw [realWeilPolynomial_def]
@@ -117,8 +128,8 @@ theorem natDegree_realWeilPolynomial_le (q g : ℕ) (P : ℤ[X]) :
     (natDegree_sum_le_of_forall_le _ _ fun i hi ↦ ?_)
   exact (natDegree_C_mul_le _ _).trans ((natDegree_dickson_le 1 _ i).trans (mem_Icc.1 hi).2)
 
-/-- **The coefficient of `X ^ g` in the real Weil polynomial** is `P.coeff (2 g)`, the leading
-coefficient of `P` when `P` has degree `2 g`. -/
+/-- *The coefficient of $`X^g` in the real Weil polynomial* is {lean}`P.coeff (2 * g)`, the leading
+coefficient of {lean}`P` when {lean}`P` has degree $`2 g`. -/
 @[simp]
 theorem coeff_realWeilPolynomial_self (q g : ℕ) (P : ℤ[X]) :
     (realWeilPolynomial q g P).coeff g = P.coeff (2 * g) := by
@@ -131,23 +142,24 @@ theorem coeff_realWeilPolynomial_self (q g : ℕ) (P : ℤ[X]) :
     rw [coeff_C_mul, coeff_eq_zero_of_natDegree_lt ((natDegree_dickson_le 1 _ i).trans_lt
       (lt_of_le_of_ne (mem_Icc.1 hi).2 hne)), mul_zero]
 
-/-- **The real Weil polynomial is monic** when the coefficient of `X ^ (2 g)` in `P` is `1`, for
-instance when `P` is monic of degree `2 g`. -/
+/-- *The real Weil polynomial is monic* when the coefficient of $`X^{2 g}` in {lean}`P` is $`1`, for
+instance when {lean}`P` is monic of degree $`2 g`. -/
 theorem monic_realWeilPolynomial (hP : P.coeff (2 * g) = 1) :
     (realWeilPolynomial q g P).Monic :=
   monic_of_natDegree_le_of_coeff_eq_one g (natDegree_realWeilPolynomial_le q g P)
     (by rw [coeff_realWeilPolynomial_self, hP])
 
-/-- **The real Weil polynomial has degree `g`** when the coefficient of `X ^ (2 g)` in `P` is
-nonzero, for instance when `P` has degree `2 g`. -/
+/-- *The real Weil polynomial has degree {lean}`g`* when the coefficient of $`X^{2 g}` in {lean}`P`
+is nonzero, for instance when {lean}`P` has degree $`2 g`. -/
 theorem natDegree_realWeilPolynomial (hP : P.coeff (2 * g) ≠ 0) :
     (realWeilPolynomial q g P).natDegree = g :=
   natDegree_eq_of_le_of_coeff_ne_zero (natDegree_realWeilPolynomial_le q g P)
     (by rwa [coeff_realWeilPolynomial_self])
 
-/-- **`P(x) = x ^ g * h_P(x + y)` when `x * y = q`**: for `0 < q` and a symmetric polynomial `P`,
-the value of `P` at `x` is `x ^ g` times the value of its real Weil polynomial at `x + y`, in any
-commutative ring. With `y = q / x` this is `P(T) = T ^ g * h_P(T + q / T)`. -/
+/-- *$`P(x) = x^g \cdot h_P(x + y)` when $`x \cdot y = q`*: for $`0 < q` and a symmetric polynomial
+{lean}`P`, the value of {lean}`P` at {lean}`x` is $`x^g` times the value of its real Weil polynomial
+at $`x + y`, in any commutative ring. With $`y = q / x` this is $`P(T) = T^g \cdot h_P(T + q / T)`.
+-/
 theorem IsWeilSymmetric.aeval_eq_pow_mul_aeval_add {A : Type*} [CommRing A] (hq : 0 < q)
     (hP : IsWeilSymmetric q g P) {x y : A} (hxy : x * y = q) :
     aeval x P = x ^ g * aeval (x + y) (realWeilPolynomial q g P) := by
@@ -182,9 +194,13 @@ theorem IsWeilSymmetric.aeval_eq_pow_mul_aeval_add {A : Type*} [CommRing A] (hq 
   rw [mul_add, mul_sum]
   ring
 
-/-- **The functional equation in evaluated form**: for a symmetric polynomial `P` of genus `g`
-and `x * y = q` in a commutative ring, `x ^ (2 g) * P(y) = q ^ g * P(x)`. With `y = q / x`, for
-instance `x = X` in `RatFunc ℚ`, this is `T ^ (2 g) * P(q / T) = q ^ g * P(T)`. -/
+/-- *The functional equation in evaluated form*: for a symmetric polynomial {lean}`P` of genus
+{lean}`g` and $`x \cdot y = q` in a commutative ring, $`x^{2 g} \cdot P(y) = q^g \cdot P(x)`. With
+$`y = q / x`, for instance $`x = X` in the rational function field $`\mathbb{Q}(X)`
+([RatFunc][RatFunc-docs]), this is $`T^{2 g} \cdot P(q / T) = q^g \cdot P(T)`.
+
+[RatFunc-docs]: https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/RatFunc/Defs.html#RatFunc
+-/
 theorem IsWeilSymmetric.pow_mul_aeval_eq {A : Type*} [CommRing A] (hP : IsWeilSymmetric q g P)
     {x y : A} (hxy : x * y = q) : x ^ (2 * g) * aeval y P = (q : A) ^ g * aeval x P := by
   rw [aeval_eq_sum_range, aeval_eq_sum_range, hP.natDegree_eq, mul_sum, mul_sum]
@@ -199,10 +215,10 @@ theorem IsWeilSymmetric.pow_mul_aeval_eq {A : Type*} [CommRing A] (hP : IsWeilSy
   simp only [zsmul_eq_mul]
   linear_combination ((P.coeff j : A) * x ^ (2 * g - j)) * hp + x ^ (2 * g - j) * hc
 
-/-- **The defining identity of the real Weil polynomial**, as a polynomial identity: for `0 < q`
-and `P` symmetric of genus `g`, `P` is the Weil lift
-`weilLift q g h_P = ∑ i ∈ range (g + 1), C (h_P.coeff i) * (X ^ 2 + C q) ^ i * X ^ (g - i)`,
-that is `P(T) = T ^ g * h_P(T + q / T)` with the powers of `T` cleared. -/
+/-- *The defining identity of the real Weil polynomial*, as a polynomial identity: for $`0 < q` and
+{lean}`P` symmetric of genus {lean}`g`, {lean}`P` is the Weil lift
+$`\operatorname{weilLift}(q, g, h_P) = \sum_{i \in \operatorname{range}(g + 1)} C(\operatorname{coeff}(h_P, i)) \cdot (X^2 + C(q))^i \cdot X^{g - i}`,
+that is $`P(T) = T^g \cdot h_P(T + q / T)` with the powers of $`T` cleared. -/
 theorem realWeilPolynomial_spec (hq : 0 < q) (hP : IsWeilSymmetric q g P) :
     P = weilLift (q : ℤ) g (realWeilPolynomial q g P) := by
   refine Polynomial.map_injective (algebraMap ℤ ℚ) (RingHom.injective_int _)

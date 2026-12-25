@@ -10,23 +10,25 @@ public import TauCeti.NumberTheory.Height.SInteger
 
 import TauCeti.NumberTheory.Height.Primitive
 
+set_option doc.verso true
+
 /-!
 # The approximation product of an S-unit solution
 
 For a tuple of S-units summing to one, use the coordinate forms and their sum at every infinite
 place and every finite place of S. This is a system in general position
-(`TauCeti.Module.Dual.isGeneralPosition_option_elim_sum_proj`). Its approximation product is exactly
-`H(x) ^ (-card ι - 1)`, the bound for applying the Subspace Theorem with excess exponent one.
-The S-unit product formula cancels the numerators. At every finite place outside `S`, each
-coordinate has absolute value one, so the product of the denominators over the chosen places is the
-corresponding power of the projective height.
+({name}`TauCeti.Module.Dual.isGeneralPosition_option_elim_sum_proj`). Its approximation product is
+exactly $`H(x)^{-\operatorname{card} \iota - 1}`, the bound for applying the Subspace Theorem with
+excess exponent one. The S-unit product formula cancels the numerators. At every finite place
+outside $`S`, each coordinate has absolute value one, so the product of the denominators over the
+chosen places is the corresponding power of the projective height.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Chapter 7, §7.4.
-* J.-H. Evertse, [*Diophantine Approximation*, Chapter 8], proof of Lemma 8.15.
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Chapter 7, §7.4.
+* J.-H. Evertse, [_Diophantine Approximation_, Chapter 8][Evertse-ch8], proof of Lemma 8.15.
 
-[*Diophantine Approximation*, Chapter 8]: https://pub.math.leidenuniv.nl/~evertsejh/dio19-8.pdf#page=16
+[Evertse-ch8]: https://pub.math.leidenuniv.nl/~evertsejh/dio19-8.pdf#page=16
 -/
 
 public section
@@ -40,8 +42,8 @@ open _root_.NumberField
 variable {K ι : Type*} [Field K] [NumberField K] [Fintype ι]
 
 /-- For S-units summing to one, the general approximation product of the coordinate forms and
-their sum, over all infinite places and the finite places in `S`, equals the projective height
-raised to `-card ι - 1`. -/
+their sum, over all infinite places and the finite places in {lean}`S`, equals the projective height
+raised to $`-\operatorname{card} \iota - 1`. -/
 theorem generalProd_eq_mulHeight_rpow_of_sum_unit_eq_one
     (S : Finset (HeightOneSpectrum (𝓞 K))) {x : ι → Kˣ}
     (hx : ∀ i, x i ∈ (S : Set (HeightOneSpectrum (𝓞 K))).unit K)

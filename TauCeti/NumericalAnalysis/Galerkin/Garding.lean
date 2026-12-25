@@ -18,42 +18,50 @@ import TauCeti.Analysis.Normed.Operator.Compact.HilbertAdjoint
 import TauCeti.NumericalAnalysis.Galerkin.DiscreteInfSup
 import TauCeti.NumericalAnalysis.Galerkin.QuasiOptimality
 import TauCeti.NumericalAnalysis.Galerkin.WellPosedness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galerkin methods under a Gårding inequality
 
-Let `A` be a coercive operator on a Hilbert space `H` over `ℝ` or `ℂ`, `re ⟪v, A v⟫ ≥ α ‖v‖²`
-with `α > 0`, let `T` be compact, and let `A + T` be injective. Then `A + T` is bijective. If
-`V n` are finite-dimensional subspaces with `dist(u, V n) → 0` for every `u`, then for all large
-`n` there is exactly one `uₙ ∈ V n` satisfying both the Galerkin equation
-`⟪w, (A + T) (u - uₙ)⟫ = 0` for all `w ∈ V n` and the bound
-`‖u - uₙ‖ ≤ C dist(u, V n)`, with `C` independent of `n` and `u`. The subspaces
-need not be nested, and "for all large `n`" cannot be replaced by "for all `n`".
+Let $`A` be a coercive operator on a Hilbert space $`H` over $`\mathbb{R}` or $`\mathbb{C}`,
+$`\operatorname{re} \langle v, A(v) \rangle \ge \alpha \|v\|^2` with $`\alpha > 0`, let $`T` be
+compact, and let $`A + T` be injective. Then $`A + T` is bijective. If $`V(n)` are
+finite-dimensional subspaces with $`\operatorname{dist}(u, V n) \to 0` for every $`u`, then for all
+large $`n` there is exactly one $`u_n \in V n` satisfying both the Galerkin equation
+$`\langle w, (A + T)(u - u_n) \rangle = 0` for all $`w \in V n` and the bound
+$`\|u - u_n\| \le C \operatorname{dist}(u, V n)`, with $`C` independent of $`n` and $`u`. The
+subspaces need not be nested, and "for all large $`n`" cannot be replaced by "for all $`n`".
 
-The proof gives a discrete inf-sup condition `γ ‖v‖ ≤ ‖Pₙ (A + T) v‖` for `v ∈ V n`, uniform in
-large `n`, where `Pₙ` is the orthogonal projection onto `V n`. With `B = A + T` and the operator
-`Θ = 1 - (T B⁻¹)†`, one has `⟪Θ v, B v⟫ = ⟪v, A v⟫`. The operator `(T B⁻¹)†` is compact and
-`Pₙ → 1` pointwise, so `‖(Pₙ - 1) (T B⁻¹)†‖ → 0`, and for `v ∈ V n` the vector `Pₙ Θ v ∈ V n`
-tests `B v` almost as well as `Θ v` does.
+The proof gives a discrete inf-sup condition $`\gamma \|v\| \le \|P_n (A + T) v\|` for $`v \in V n`,
+uniform in large $`n`, where $`P_n` is the orthogonal projection onto $`V(n)`. With $`B = A + T` and
+the operator $`\Theta = 1 - (T B^{-1})^\dagger`, one has
+$`\langle \Theta v, B v \rangle = \langle v, A v \rangle`. The operator $`(T B^{-1})^\dagger` is
+compact and $`P_n \to 1` pointwise, so $`\|(P_n - 1)(T B^{-1})^\dagger\| \to 0`, and for
+$`v \in V n` the vector $`P_n \Theta v \in V n` tests $`B v` almost as well as $`\Theta v` does.
 
 ## Main results
 
-* `TauCeti.exists_eventually_mul_norm_le_norm_starProjection_of_garding`: the uniform discrete
-  inf-sup condition for all large `n`.
-* `ContinuousLinearMap.eventually_galerkin_quasiOptimal_of_garding`: bijectivity, the uniform
-  discrete inf-sup condition, and a unique solution satisfying the quasi-optimal error bound.
+* {forward}`TauCeti.exists_eventually_mul_norm_le_norm_starProjection_of_garding`: the uniform
+  discrete inf-sup condition for all large $`n`.
+* {forward}`ContinuousLinearMap.eventually_galerkin_quasiOptimal_of_garding`: bijectivity, the
+  uniform discrete inf-sup condition, and a unique solution satisfying the quasi-optimal error
+  bound.
 
 ## References
 
-* S. A. Sauter, C. Schwab, *Boundary Element Methods*, Springer Series in Computational
+* S. A. Sauter, C. Schwab, _Boundary Element Methods_, Springer Series in Computational
   Mathematics 39, Springer, 2011, Theorem 4.2.9 and Remark 4.2.8, p. 229.
-* R. Kress, *Linear Integral Equations*, 3rd ed., Applied Mathematical Sciences 82, Springer,
+* R. Kress, _Linear Integral Equations_, 3rd ed., Applied Mathematical Sciences 82, Springer,
   2014, Theorem 13.7, p. 244.
 
-The statement follows B. Braams, `lean-NASC` (<https://github.com/bjbraams/lean-NASC>), file
-`NASC/BoundaryElements/LayerPotentials.lean` (`eventually_galerkin_wellPosed_compactPerturbation`),
-which treats `ℂ` with coercivity in modulus through the Galerkin projections of `A`. The proof
-here, through the adjoint of `T B⁻¹` and the orthogonal projections, is different, and adds the
+The statement follows B. Braams, [lean-NASC](https://github.com/bjbraams/lean-NASC)
+({url}`https://github.com/bjbraams/lean-NASC`), file
+[NASC/BoundaryElements/LayerPotentials.lean](https://github.com/bjbraams/lean-NASC/blob/main/NASC/BoundaryElements/LayerPotentials.lean)
+(its theorem on the eventual well-posedness of Galerkin methods for compact perturbations), which
+treats $`\mathbb{C}` with coercivity in modulus through the Galerkin projections of $`A`. The proof
+here, through the adjoint of $`T B^{-1}` and the orthogonal projections, is different, and adds the
 bijectivity and the discrete inf-sup condition.
 -/
 
@@ -68,10 +76,11 @@ namespace TauCeti
 
 variable [CompleteSpace H]
 
-/-- **The uniform discrete inf-sup condition under a Gårding inequality.** Let
-`re ⟪v, A v⟫ ≥ α ‖v‖²` with `α > 0`, let `T` be compact and `A + T` invertible, and let the
-orthogonal projections `Pₙ` onto subspaces `V n` converge pointwise to the identity. Then there
-is `γ > 0` with `γ ‖v‖ ≤ ‖Pₙ (A + T) v‖` for all `v ∈ V n` and all large `n`. -/
+/-- *The uniform discrete inf-sup condition under a Gårding inequality.* Let
+$`\operatorname{re} \langle v, A(v) \rangle \ge \alpha \|v\|^2` with $`\alpha > 0`, let {lean}`T` be
+compact and $`A + T` invertible, and let the orthogonal projections $`P_n` onto subspaces $`V(n)`
+converge pointwise to the identity. Then there is $`\gamma > 0` with
+$`\gamma \|v\| \le \|P_n (A + T) v\|` for all $`v \in V n` and all large $`n`. -/
 theorem exists_eventually_mul_norm_le_norm_starProjection_of_garding {A T : H →L[𝕜] H} {α : ℝ}
     (hα : 0 < α) (hA : ∀ v, α * ‖v‖ ^ 2 ≤ RCLike.re ⟪v, A v⟫_𝕜) (hT : IsCompactOperator T)
     (hB : (A + T).IsInvertible) (V : ℕ → Submodule 𝕜 H) [∀ n, (V n).HasOrthogonalProjection]
@@ -107,13 +116,14 @@ namespace ContinuousLinearMap
 
 variable [CompleteSpace H]
 
-/-- **Galerkin methods under a Gårding inequality.** Let `re ⟪v, A v⟫ ≥ α ‖v‖²` with `α > 0`,
-let `T` be compact and `A + T` injective, and let the finite-dimensional subspaces `V n`
-approximate every element: `infDist u (V n) → 0`. Then `A + T` is bijective, and there are
-`γ > 0` and `C` such that for all large `n` the discrete inf-sup condition
-`γ ‖v‖ ≤ ‖Pₙ (A + T) v‖` holds on `V n`, and for every `u` there is exactly one
-`u_h ∈ V n` satisfying both the Galerkin equation `⟪w, (A + T) (u - u_h)⟫ = 0` for all
-`w ∈ V n` and the bound `‖u - u_h‖ ≤ C * infDist u (V n)`. -/
+/-- *Galerkin methods under a Gårding inequality.* Let
+$`\operatorname{re} \langle v, A(v) \rangle \ge \alpha \|v\|^2` with $`\alpha > 0`, let {lean}`T` be
+compact and $`A + T` injective, and let the finite-dimensional subspaces $`V(n)` approximate every
+element: $`\operatorname{infDist}(u, V(n)) \to 0`. Then $`A + T` is bijective, and there are
+$`\gamma > 0` and $`C` such that for all large $`n` the discrete inf-sup condition
+$`\gamma \|v\| \le \|P_n (A + T) v\|` holds on $`V(n)`, and for every $`u` there is exactly one
+$`u_h \in V n` satisfying both the Galerkin equation $`\langle w, (A + T)(u - u_h) \rangle = 0` for
+all $`w \in V n` and the bound $`\|u - u_h\| \le C \operatorname{infDist}(u, V(n))`. -/
 theorem eventually_galerkin_quasiOptimal_of_garding (A T : H →L[𝕜] H) {α : ℝ} (hα : 0 < α)
     (hA : ∀ v, α * ‖v‖ ^ 2 ≤ RCLike.re ⟪v, A v⟫_𝕜) (hT : IsCompactOperator T)
     (hinj : Function.Injective (A + T)) (V : ℕ → Submodule 𝕜 H)

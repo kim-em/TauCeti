@@ -9,29 +9,34 @@ public import TauCeti.LinearAlgebra.Matrix.IrreduciblyDiagDominant
 public import TauCeti.NumericalAnalysis.FiniteDifference.FivePoint.Matrix
 import Mathlib.Combinatorics.SimpleGraph.Prod
 import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The five-point matrix is an M-matrix
 
-The five-point matrix `fivePointMatrix N` of `-Δ_h` on the `(N - 1)²` interior points of the unit
-square has diagonal entries `4 N²` and off-diagonal entries `-N²` between nearest neighbours. Its
-row sums are `N²` times the number of neighbours that are missing at the boundary, so every row is
-weakly diagonally dominant, and the rows of points next to the boundary strictly. The grid graph of
-the interior points is connected. Hence, for `N ≥ 2`, the matrix is irreducibly diagonally dominant
-and, by `Matrix.isUnit_and_inv_pos_of_isIrreduciblyDiagDominant`, a nonsingular M-matrix whose
-inverse has only positive entries.
+The five-point matrix {forward_lean (ns := TauCeti)}`fivePointMatrix N` of $`-\Delta_h` on the
+$`(N - 1)^2` interior points of the unit square has diagonal entries $`4 N^2` and off-diagonal
+entries $`-N^2` between nearest neighbours. Its row sums are $`N^2` times the number of neighbours
+that are missing at the boundary, so every row is weakly diagonally dominant, and the rows of points
+next to the boundary strictly. The grid graph of the interior points is connected. Hence, for
+$`N \ge 2`, the matrix is irreducibly diagonally dominant and, by
+{name}`Matrix.isUnit_and_inv_pos_of_isIrreduciblyDiagDominant`, a nonsingular M-matrix whose inverse
+has only positive entries.
 
-For `N ≤ 1` there are no interior points. The matrix is then empty and has no strictly dominant row.
+For $`N \le 1` there are no interior points. The matrix is then empty and has no strictly dominant
+row.
 
 ## Main results
 
-* `TauCeti.isIrreduciblyDiagDominant_fivePointMatrix_iff`: it is irreducibly diagonally dominant if
-  and only if `2 ≤ N`.
-* `TauCeti.inv_fivePointMatrix_apply_pos`: every inverse entry is positive.
+* {forward}`TauCeti.isIrreduciblyDiagDominant_fivePointMatrix_iff`: it is irreducibly diagonally
+  dominant if and only if $`2 \le N`.
+* {forward}`TauCeti.inv_fivePointMatrix_apply_pos`: every inverse entry is positive.
 
 ## References
 
-* W. Hackbusch, *Iterative Solution of Large Sparse Systems of Equations*, 2nd ed.,
+* W. Hackbusch, _Iterative Solution of Large Sparse Systems of Equations_, 2nd ed.,
   Applied Mathematical Sciences 95, Springer, 2016, Section 3.1 and Appendix C.
 -/
 
@@ -53,7 +58,7 @@ private theorem fivePointMatrix_apply_ne_zero {p q : Fin (N - 1) × Fin (N - 1)}
     tauto
 
 /-- The pattern of the five-point matrix is irreducible, because the grid graph of the interior
-points is connected. For `N ≤ 1` there are no interior points and this holds trivially. -/
+points is connected. For $`N \le 1` there are no interior points and this holds trivially. -/
 theorem isIrreducible_map_norm_fivePointMatrix (N : ℕ) :
     ((fivePointMatrix N).map norm).IsIrreducible := by
   refine (isIrreducible_iff_forall_transGen (by simp)).2 fun p q ↦ ?_
@@ -66,7 +71,7 @@ theorem isIrreducible_map_norm_fivePointMatrix (N : ℕ) :
   simpa using fivePointMatrix_apply_ne_zero hab
 
 /-- The five-point matrix is irreducibly diagonally dominant if and only if there is an interior
-grid point, that is, `2 ≤ N`. -/
+grid point, that is, $`2 \le N`. -/
 theorem isIrreduciblyDiagDominant_fivePointMatrix_iff :
     (fivePointMatrix N).IsIrreduciblyDiagDominant ↔ 2 ≤ N := by
   have hrow (p : Fin (N - 1) × Fin (N - 1)) :=
@@ -86,7 +91,7 @@ theorem isIrreduciblyDiagDominant_fivePointMatrix_iff :
     simp only [lt_self_iff_false, ite_false]
     split_ifs <;> norm_num
 
-/-- Every entry of the inverse of the five-point matrix is positive. (For `N ≤ 1` there are no
+/-- Every entry of the inverse of the five-point matrix is positive. (For $`N \le 1` there are no
 entries.) -/
 theorem inv_fivePointMatrix_apply_pos (p q : Fin (N - 1) × Fin (N - 1)) :
     0 < (fivePointMatrix N)⁻¹ p q := by

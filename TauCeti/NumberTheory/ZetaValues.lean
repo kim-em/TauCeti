@@ -9,55 +9,62 @@ public import Mathlib.NumberTheory.ZetaValues
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.Real.Pi.Bounds
 import TauCeti.NumberTheory.Bernoulli.Values
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bernoulli polynomials and Bernoulli functions
 
-Mathlib's `bernoulliFun` is the real-variable Bernoulli polynomial. This file records how it
-relates to the Bernoulli polynomial over `ℚ`, together with the sign, extremality, and uniform
-bounds of Bernoulli functions `B_k(x)` on `[0, 1]`, deduced from their cosine and complex Fourier
-series (`hasSum_one_div_nat_pow_mul_cos`, `hasSum_one_div_nat_pow_mul_fourier`, and
-`hasSum_zeta_nat`) and `TauCeti.neg_one_pow_mul_bernoulli_two_mul_pos`.
+Mathlib's {name}`bernoulliFun` is the real-variable Bernoulli polynomial. This file records how it
+relates to the Bernoulli polynomial over $`\mathbb{Q}`, together with the sign, extremality, and
+uniform bounds of Bernoulli functions $`B_k(x)` on $`[0, 1]`, deduced from their cosine and complex
+Fourier series ({name}`hasSum_one_div_nat_pow_mul_cos`, {name}`hasSum_one_div_nat_pow_mul_fourier`,
+and {name}`hasSum_zeta_nat`) and {name}`TauCeti.neg_one_pow_mul_bernoulli_two_mul_pos`.
 
 ## Main results
 
-* `TauCeti.bernoulliFun_ratCast`: `bernoulliFun` at a rational point is the Bernoulli polynomial
-  over `ℚ` evaluated there, mapped into `ℝ`.
-* `TauCeti.hasSum_one_sub_cos_div_nat_pow`: exact cosine Fourier series for `B_{2k} - B_{2k}(x)`
-  on `[0, 1]`.
-* `TauCeti.neg_one_pow_mul_bernoulli_sub_bernoulliFun_nonneg`: on `[0, 1]`,
-  `B_{2k} - B_{2k}(x)` has the sign `(-1)^(k+1)` of `B_{2k}` (or vanishes). This makes the
+* {forward}`TauCeti.bernoulliFun_ratCast`: {name}`bernoulliFun` at a rational point is the Bernoulli
+  polynomial over $`\mathbb{Q}` evaluated there, mapped into $`\mathbb{R}`.
+* {forward}`TauCeti.hasSum_one_sub_cos_div_nat_pow`: exact cosine Fourier series for
+  $`B_{2k} - B_{2k}(x)` on $`[0, 1]`.
+* {forward}`TauCeti.neg_one_pow_mul_bernoulli_sub_bernoulliFun_nonneg`: on $`[0, 1]`,
+  $`B_{2k} - B_{2k}(x)` has the sign $`(-1)^{k+1}` of $`B_{2k}` (or vanishes). This makes the
   remainder of the Euler–Maclaurin formula of even order a one-signed integral, so that for
   monotone derivatives the remainder is enclosed by the first neglected term.
-* `TauCeti.neg_one_pow_mul_bernoulli_sub_bernoulliFun_pos`:
-  `(-1) ^ (k + 1) * (B_{2k} - B_{2k}(x))` is strictly positive on `(0, 1)` for `k ≥ 1`.
-* `TauCeti.abs_bernoulliFun_even_le`: for all `k` and `x ∈ [0, 1]`, `|B_{2k}(x)| ≤ |B_{2k}|`.
-* `TauCeti.neg_one_pow_mul_bernoulli_sub_bernoulliFun_fract_nonneg`,
-  `TauCeti.abs_bernoulliFun_even_fract_le`: the corresponding periodic statements at `Int.fract u`.
-* `TauCeti.abs_bernoulliFun_le_mul_tsum`: for `2 ≤ k` and `x ∈ [0, 1]`,
-  `|B_k(x)| ≤ 2 · k! / (2π)^k · ∑_{n : ℕ} 1 / n^k`, the last sum being `ζ(k)`.
-* `TauCeti.abs_bernoulliFun_le_pi_sq_div_three_mul_factorial_div`: for every `k` and
-  `x ∈ [0, 1]`, `|B_k(x)| ≤ π² / 3 · k! / (2π)^k`; equality holds for `k = 2`, `x = 0`.
-* `TauCeti.abs_bernoulliFun_le_four_mul_factorial_div`: the weaker
-  `|B_k(x)| ≤ 4 · k! / (2π)^k`.
-* `TauCeti.abs_eval_bernoulli_le_four_mul_factorial_div`: the same bound for the Bernoulli
-  polynomial over `ℚ` at a rational point of `[0, 1]`.
-* `TauCeti.abs_eval_bernoulli_natCast_div_le_four_mul_factorial_div`: its specialisation to the
-  points `n / N` with `n ≤ N`.
+* {forward}`TauCeti.neg_one_pow_mul_bernoulli_sub_bernoulliFun_pos`:
+  $`(-1)^{k + 1} \cdot (B_{2k} - B_{2k}(x))` is strictly positive on $`(0, 1)` for $`k \ge 1`.
+* {forward}`TauCeti.abs_bernoulliFun_even_le`: for all $`k` and $`x \in [0, 1]`,
+  $`|B_{2k}(x)| \le |B_{2k}|`.
+* {forward}`TauCeti.neg_one_pow_mul_bernoulli_sub_bernoulliFun_fract_nonneg`,
+  {forward}`TauCeti.abs_bernoulliFun_even_fract_le`: the corresponding periodic statements at
+  {name}`Int.fract` $`u`.
+* {forward}`TauCeti.abs_bernoulliFun_le_mul_tsum`: for $`2 \le k` and $`x \in [0, 1]`,
+  $`|B_k(x)| \le 2 \cdot k! / (2\pi)^k \cdot \sum_{n : \mathbb{N}} 1 / n^k`, the last sum being
+  $`\zeta(k)`.
+* {forward}`TauCeti.abs_bernoulliFun_le_pi_sq_div_three_mul_factorial_div`: for every $`k` and
+  $`x \in [0, 1]`, $`|B_k(x)| \le \pi^2 / 3 \cdot k! / (2\pi)^k`; equality holds for $`k = 2`,
+  $`x = 0`.
+* {forward}`TauCeti.abs_bernoulliFun_le_four_mul_factorial_div`: the weaker
+  $`|B_k(x)| \le 4 \cdot k! / (2\pi)^k`.
+* {forward}`TauCeti.abs_eval_bernoulli_le_four_mul_factorial_div`: the same bound for the Bernoulli
+  polynomial over $`\mathbb{Q}` at a rational point of $`[0, 1]`.
+* {forward}`TauCeti.abs_eval_bernoulli_natCast_div_le_four_mul_factorial_div`: its specialisation to
+  the points $`n / N` with $`n \le N`.
 
-The sign follows from the Fourier series `hasSum_one_div_nat_pow_mul_cos`: up to the positive
-factor `(2π)^(2k) / (2 (2k)!)`, `(-1)^(k+1) (B_{2k} - B_{2k}(x))` is
-`∑_{n ≥ 1} (1 - cos (2π n x)) / n^(2k) ≥ 0`.
+The sign follows from the Fourier series {name}`hasSum_one_div_nat_pow_mul_cos`: up to the positive
+factor $`(2\pi)^{2k} / (2 (2k)!)`, $`(-1)^{k+1} (B_{2k} - B_{2k}(x))` is
+$`\sum_{n \ge 1} (1 - \cos(2\pi n x)) / n^{2k} \ge 0`.
 
-The uniform bounds follow from the Fourier series `hasSum_one_div_nat_pow_mul_fourier`:
-`-(2πi)^k / k! · B_k(x) = ∑_{n ≥ 1} n^(-k) (e(nx) + (-1)^k e(-nx))` for `k ≥ 2`, whose terms
-have norm at most `2 n^(-k)`, together with `ζ(k) ≤ ζ(2) = π² / 6`; the cases `k = 0, 1` are
-checked directly.
+The uniform bounds follow from the Fourier series {name}`hasSum_one_div_nat_pow_mul_fourier`:
+$`-(2\pi i)^k / k! \cdot B_k(x) = \sum_{n \ge 1} n^{-k} (e(nx) + (-1)^k e(-nx))` for $`k \ge 2`,
+whose terms have norm at most $`2 n^{-k}`, together with $`\zeta(k) \le \zeta(2) = \pi^2 / 6`; the
+cases $`k = 0, 1` are checked directly.
 
 ## References
 
-* The bound `|B_k(x)| ≤ 4 · k! / (2π)^k` on `[0, 1]` is the estimate used to bound generalized
-  Bernoulli numbers in the proof of `UpperTheory.V.Odd.PrimeBound` in
+* The bound $`|B_k(x)| \le 4 \cdot k! / (2\pi)^k` on $`[0, 1]` is the estimate used to bound
+  generalized Bernoulli numbers in the proof of the source's odd-case prime bound in
   https://github.com/leanprover-community/riemann-hypothesis, the source of the statement.
 * The Fourier series of Bernoulli polynomials: DLMF 24.8.1–24.8.2.
 -/
@@ -68,16 +75,16 @@ open scoped Nat Real
 
 namespace TauCeti
 
-/-- `bernoulliFun` at a rational point is the Bernoulli polynomial over `ℚ` evaluated there,
-mapped into `ℝ`. -/
+/-- {name}`bernoulliFun` at a rational point is the Bernoulli polynomial over $`\mathbb{Q}`
+evaluated there, mapped into $`\mathbb{R}`. -/
 theorem bernoulliFun_ratCast (k : ℕ) (x : ℚ) :
     bernoulliFun k (x : ℝ) = (((Polynomial.bernoulli k).eval x : ℚ) : ℝ) := by
   simp only [bernoulliFun, Polynomial.eval_map, ← map_ratCast (algebraMap ℚ ℝ),
     Polynomial.eval₂_at_apply]
   norm_cast
 
-/-- `bernoulliFun` at a real point, cast to `ℂ`, is the Bernoulli polynomial over `ℚ` mapped
-into `ℂ` and evaluated there. -/
+/-- {name}`bernoulliFun` at a real point, cast to $`\mathbb{C}`, is the Bernoulli polynomial over
+$`\mathbb{Q}` mapped into $`\mathbb{C}` and evaluated there. -/
 theorem ofReal_bernoulliFun (k : ℕ) (x : ℝ) :
     (bernoulliFun k x : ℂ) = ((Polynomial.bernoulli k).map (algebraMap ℚ ℂ)).eval (x : ℂ) := by
   have h := Polynomial.hom_eval₂ (Polynomial.bernoulli k) (algebraMap ℚ ℝ) Complex.ofRealHom x
@@ -104,9 +111,9 @@ private theorem hasSum_cos_div_nat_pow_bernoulliFun {k : ℕ} (hk : k ≠ 0) {x 
   rw [← bernoulliFun]
   ring
 
-/-- Exact cosine Fourier series for the Bernoulli endpoint difference `B_{2k} - B_{2k}(x)` on
-`[0, 1]`: for `k ≠ 0` and `x ∈ [0, 1]`,
-`∑' n : ℕ, (1 - cos (2π n x)) / n^{2k} = (-1)^{k+1} ((2π)^{2k} / (2 (2k)!)) (B_{2k} - B_{2k}(x))`.
+/-- Exact cosine Fourier series for the Bernoulli endpoint difference $`B_{2k} - B_{2k}(x)` on
+$`[0, 1]`: for $`k \ne 0` and $`x \in [0, 1]`,
+$`\sum_{n : \mathbb{N}} (1 - \cos(2\pi n x)) / n^{2k} = (-1)^{k+1} ((2\pi)^{2k} / (2 (2k)!)) (B_{2k} - B_{2k}(x))`.
 -/
 theorem hasSum_one_sub_cos_div_nat_pow {k : ℕ} (hk : k ≠ 0) {x : ℝ}
     (hx : x ∈ Set.Icc (0 : ℝ) 1) :
@@ -118,8 +125,8 @@ theorem hasSum_one_sub_cos_div_nat_pow {k : ℕ} (hk : k ≠ 0) {x : ℝ}
   · ext n; ring
   · ring
 
-/-- On `[0, 1]` the even Bernoulli polynomial lies on one side of its value at `0`:
-`(-1)^(k+1) (B_{2k} - B_{2k}(x)) ≥ 0`, so `B_{2k} - B_{2k}(x)` has the sign of `B_{2k}`. -/
+/-- On $`[0, 1]` the even Bernoulli polynomial lies on one side of its value at $`0`:
+$`(-1)^{k+1} (B_{2k} - B_{2k}(x)) \ge 0`, so $`B_{2k} - B_{2k}(x)` has the sign of $`B_{2k}`. -/
 theorem neg_one_pow_mul_bernoulli_sub_bernoulliFun_nonneg (k : ℕ) {x : ℝ}
     (hx : x ∈ Set.Icc (0 : ℝ) 1) :
     0 ≤ (-1) ^ (k + 1) * (bernoulli (2 * k) - bernoulliFun (2 * k) x) := by
@@ -140,8 +147,8 @@ theorem neg_one_pow_mul_bernoulli_sub_bernoulliFun_nonneg (k : ℕ) {x : ℝ}
   · simp only [mul_zero, Real.cos_zero, mul_one]
     exact mul_le_of_le_one_right (by positivity) (Real.cos_le_one _)
 
-/-- For `k ≥ 1` and `x ∈ (0, 1)`, the difference `B_{2k} - B_{2k}(x)` strictly has the sign of
-`B_{2k}`: `0 < (-1) ^ (k + 1) * (B_{2k} - B_{2k}(x))`. -/
+/-- For $`k \ge 1` and $`x \in (0, 1)`, the difference $`B_{2k} - B_{2k}(x)` strictly has the sign
+of $`B_{2k}`: $`0 < (-1)^{k + 1} \cdot (B_{2k} - B_{2k}(x))`. -/
 theorem neg_one_pow_mul_bernoulli_sub_bernoulliFun_pos {k : ℕ} (hk : k ≠ 0) {x : ℝ}
     (hx : x ∈ Set.Ioo (0 : ℝ) 1) :
     0 < (-1 : ℝ) ^ (k + 1) * ((bernoulli (2 * k) : ℝ) - bernoulliFun (2 * k) x) := by
@@ -162,8 +169,8 @@ theorem neg_one_pow_mul_bernoulli_sub_bernoulliFun_pos {k : ℕ} (hk : k ≠ 0) 
         ((-1 : ℝ) ^ (k + 1) * ((bernoulli (2 * k) : ℝ) - bernoulliFun (2 * k) x)))
     (by positivity)
 
-/-- On `[0, 1]`, the even Bernoulli polynomial attains its maximum modulus at the endpoints:
-`|B_{2k}(x)| ≤ |B_{2k}|`. -/
+/-- On $`[0, 1]`, the even Bernoulli polynomial attains its maximum modulus at the endpoints:
+$`|B_{2k}(x)| \le |B_{2k}|`. -/
 theorem abs_bernoulliFun_even_le (k : ℕ) {x : ℝ} (hx : x ∈ Set.Icc (0 : ℝ) 1) :
     |bernoulliFun (2 * k) x| ≤ |(bernoulli (2 * k) : ℝ)| := by
   rcases eq_or_ne k 0 with rfl | hk
@@ -188,22 +195,23 @@ theorem abs_bernoulliFun_even_le (k : ℕ) {x : ℝ} (hx : x ∈ Set.Icc (0 : �
       simpa [abs_mul] using abs_of_pos hpos
     exact le_of_mul_le_mul_left (by rw [habs]; linarith) hc
 
-/-- Periodic form of `neg_one_pow_mul_bernoulli_sub_bernoulliFun_nonneg`: for every `k : ℕ`
-and every real `u`, `0 ≤ (-1) ^ (k + 1) * (B_{2k} - B_{2k}({u}))`. -/
+/-- Periodic form of {name}`neg_one_pow_mul_bernoulli_sub_bernoulliFun_nonneg`: for every
+$`k : \mathbb{N}` and every real {lean}`u`, $`0 \le (-1)^{k + 1} \cdot (B_{2k} - B_{2k}(\{u\}))`. -/
 theorem neg_one_pow_mul_bernoulli_sub_bernoulliFun_fract_nonneg (k : ℕ) (u : ℝ) :
     0 ≤ (-1 : ℝ) ^ (k + 1) * ((bernoulli (2 * k) : ℝ) - bernoulliFun (2 * k) (Int.fract u)) :=
   neg_one_pow_mul_bernoulli_sub_bernoulliFun_nonneg k
     ⟨Int.fract_nonneg u, (Int.fract_lt_one u).le⟩
 
-/-- Periodic form of `abs_bernoulliFun_even_le`: for every `k : ℕ` and every real `u`,
-`|B_{2k}({u})| ≤ |B_{2k}|`. -/
+/-- Periodic form of {name}`abs_bernoulliFun_even_le`: for every $`k : \mathbb{N}` and every real
+{lean}`u`, $`|B_{2k}(\{u\})| \le |B_{2k}|`. -/
 theorem abs_bernoulliFun_even_fract_le (k : ℕ) (u : ℝ) :
     |bernoulliFun (2 * k) (Int.fract u)| ≤ |(bernoulli (2 * k) : ℝ)| :=
   abs_bernoulliFun_even_le k ⟨Int.fract_nonneg u, (Int.fract_lt_one u).le⟩
 
-/-- For `2 ≤ k` and `x ∈ [0, 1]`, `|B_k(x)| ≤ 2 · k! / (2π)^k · ∑_{n : ℕ} 1 / n^k`, i.e.
-`|B_k(x)| ≤ 2 · k! · ζ(k) / (2π)^k`. Everything is in `ℝ`, and the `n = 0` term of the sum is
-`1 / 0 = 0`. -/
+/-- For $`2 \le k` and $`x \in [0, 1]`,
+$`|B_k(x)| \le 2 \cdot k! / (2\pi)^k \cdot \sum_{n : \mathbb{N}} 1 / n^k`, i.e.
+$`|B_k(x)| \le 2 \cdot k! \cdot \zeta(k) / (2\pi)^k`. Everything is in $`\mathbb{R}`, and the
+$`n = 0` term of the sum is $`1 / 0 = 0`. -/
 theorem abs_bernoulliFun_le_mul_tsum {k : ℕ} (hk : 2 ≤ k) {x : ℝ} (hx : x ∈ Set.Icc (0 : ℝ) 1) :
     |bernoulliFun k x| ≤ 2 * k ! / (2 * π) ^ k * ∑' n : ℕ, 1 / (n : ℝ) ^ k := by
   have hS : HasSum (fun n : ℕ => 2 * (1 / (n : ℝ) ^ k)) (2 * ∑' n : ℕ, 1 / (n : ℝ) ^ k) :=
@@ -221,10 +229,10 @@ theorem abs_bernoulliFun_le_mul_tsum {k : ℕ} (hk : 2 ≤ k) {x : ℝ} (hx : x 
   rw [hn, ← le_div_iff₀ (by positivity)] at h
   exact h.trans_eq (by field_simp)
 
-/-- For every `k : ℕ` and `x ∈ [0, 1]`, `|B_k(x)| ≤ π² / 3 · k! / (2π)^k`, with `k!` cast to
-`ℝ`. For `2 ≤ k` this follows from `TauCeti.abs_bernoulliFun_le_mul_tsum` and
-`∑_{n : ℕ} 1 / n^k ≤ π² / 6`. The constant is attained at `k = 2`, `x = 0`, where both sides
-are `1 / 6`. -/
+/-- For every $`k : \mathbb{N}` and $`x \in [0, 1]`, $`|B_k(x)| \le \pi^2 / 3 \cdot k! / (2\pi)^k`,
+with $`k!` cast to $`\mathbb{R}`. For $`2 \le k` this follows from
+{name}`TauCeti.abs_bernoulliFun_le_mul_tsum` and $`\sum_{n : \mathbb{N}} 1 / n^k \le \pi^2 / 6`. The
+constant is attained at $`k = 2`, $`x = 0`, where both sides are $`1 / 6`. -/
 theorem abs_bernoulliFun_le_pi_sq_div_three_mul_factorial_div (k : ℕ) {x : ℝ}
     (hx : x ∈ Set.Icc (0 : ℝ) 1) : |bernoulliFun k x| ≤ π ^ 2 / 3 * k ! / (2 * π) ^ k := by
   obtain _ | _ | k := k
@@ -249,8 +257,9 @@ theorem abs_bernoulliFun_le_pi_sq_div_three_mul_factorial_div (k : ℕ) {x : ℝ
         ≤ 2 * (k + 2)! / (2 * π) ^ (k + 2) * (π ^ 2 / 6) := by gcongr
       _ = π ^ 2 / 3 * (k + 2)! / (2 * π) ^ (k + 2) := by ring
 
-/-- For every `k : ℕ` and `x ∈ [0, 1]`, `|B_k(x)| ≤ 4 · k! / (2π)^k`, with `k!` cast to `ℝ`:
-the bound `TauCeti.abs_bernoulliFun_le_pi_sq_div_three_mul_factorial_div` with `π² / 3 < 4`. -/
+/-- For every $`k : \mathbb{N}` and $`x \in [0, 1]`, $`|B_k(x)| \le 4 \cdot k! / (2\pi)^k`, with
+$`k!` cast to $`\mathbb{R}`: the bound
+{name}`TauCeti.abs_bernoulliFun_le_pi_sq_div_three_mul_factorial_div` with $`\pi^2 / 3 < 4`. -/
 theorem abs_bernoulliFun_le_four_mul_factorial_div (k : ℕ) {x : ℝ}
     (hx : x ∈ Set.Icc (0 : ℝ) 1) : |bernoulliFun k x| ≤ 4 * k ! / (2 * π) ^ k := by
   refine (abs_bernoulliFun_le_pi_sq_div_three_mul_factorial_div k hx).trans ?_
@@ -258,16 +267,18 @@ theorem abs_bernoulliFun_le_four_mul_factorial_div (k : ℕ) {x : ℝ}
   gcongr
   linarith
 
-/-- For every `k : ℕ` and rational `x ∈ [0, 1]`, the Bernoulli polynomial over `ℚ` satisfies
-`|B_k(x)| ≤ 4 · k! / (2π)^k`, with the value cast to `ℝ`. -/
+/-- For every $`k : \mathbb{N}` and rational $`x \in [0, 1]`, the Bernoulli polynomial over
+$`\mathbb{Q}` satisfies $`|B_k(x)| \le 4 \cdot k! / (2\pi)^k`, with the value cast to $`\mathbb{R}`.
+-/
 theorem abs_eval_bernoulli_le_four_mul_factorial_div (k : ℕ) {x : ℚ}
     (hx : x ∈ Set.Icc (0 : ℚ) 1) :
     |(((Polynomial.bernoulli k).eval x : ℚ) : ℝ)| ≤ 4 * k ! / (2 * π) ^ k := by
   rw [← bernoulliFun_ratCast]
   exact abs_bernoulliFun_le_four_mul_factorial_div k ⟨mod_cast hx.1, mod_cast hx.2⟩
 
-/-- **Uniform bound on Bernoulli polynomials at `n / N`.** For natural numbers `n ≤ N`,
-`|B_k(n / N)| ≤ 4 · k! / (2π)^k`. Only `n ≤ N` for `N ≠ 0` is needed, since `n / 0 = 0`. -/
+/-- *Uniform bound on Bernoulli polynomials at $`n / N`.* For natural numbers $`n \le N`,
+$`|B_k(n / N)| \le 4 \cdot k! / (2\pi)^k`. Only $`n \le N` for $`N \ne 0` is needed, since
+$`n / 0 = 0`. -/
 theorem abs_eval_bernoulli_natCast_div_le_four_mul_factorial_div (k : ℕ) {n N : ℕ}
     (h : N ≠ 0 → n ≤ N) :
     |(((Polynomial.bernoulli k).eval ((n : ℚ) / N) : ℚ) : ℝ)| ≤ 4 * k ! / (2 * π) ^ k := by

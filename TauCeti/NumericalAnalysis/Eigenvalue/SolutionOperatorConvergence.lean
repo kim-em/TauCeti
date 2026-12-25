@@ -9,44 +9,52 @@ public import TauCeti.Analysis.InnerProductSpace.Variational.CompactFormPair.Sol
 import TauCeti.NumericalAnalysis.Galerkin.QuasiOptimality
 import TauCeti.Analysis.Normed.Operator.Compact.StrongConvergence
 import TauCeti.Analysis.Normed.Operator.Dense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm convergence of discrete solution maps for coercive forms
 
-Let `P` be a real compact form pair, with compact injective inclusion `j : V → H` and bounded
-symmetric form `a` on `V`, which is coercive: `α ‖u‖² ≤ a(u, u)` with `α > 0`. Let `S₀` be its
-solution map on `V` and `Sᵢ` its solution maps on a family of subspaces `Lᵢ` of `V`
-(`TauCeti.CompactFormPair.IsSolutionMap`). The solution operators `T = j ∘ S₀` and `Tᵢ = j ∘ Sᵢ`
-on `H` are the objects whose spectra are compared in the spectral approximation of the
-variational eigenproblem: the nonzero eigenvalues of `T` are the reciprocals of the eigenvalues
-of the pair, and the nonzero eigenvalues of `Tᵢ` the reciprocals of the Ritz values on `Lᵢ`.
+Let $`P` be a real compact form pair, with compact injective inclusion $`j : V \to H` and bounded
+symmetric form $`a` on $`V`, which is coercive: $`\alpha \|u\|^2 \le a(u, u)` with $`\alpha > 0`.
+Let $`S_0` be its solution map on $`V` and $`S_i` its solution maps on a family of subspaces $`L_i`
+of $`V` ({name}`TauCeti.CompactFormPair.IsSolutionMap`). The solution operators $`T = j \circ S_0`
+and $`T_i = j \circ S_i` on $`H` are the objects whose spectra are compared in the spectral
+approximation of the variational eigenproblem: the nonzero eigenvalues of $`T` are the reciprocals
+of the eigenvalues of the pair, and the nonzero eigenvalues of $`T_i` the reciprocals of the Ritz
+values on $`L_i`.
 
-For Hilbert spaces, the solution maps converge in the operator norm of `H →L[ℝ] V` if and only
-if `Tᵢ f → T f` for every `f ∈ H`. The subspaces `Lᵢ` are arbitrary.
-For convergence in the operator norm on `H` under the weaker assumption of nonnegative energy,
-see `TauCeti.CompactFormPair.tendsto_norm_of_tendsto_apply` in
-`TauCeti.Analysis.InnerProductSpace.Variational.CompactFormPair.NormConvergence`.
+For Hilbert spaces, the solution maps converge in the operator norm of continuous
+$`\mathbb{R}`-linear maps from $`H` to $`V` if and only if $`T_i f \to T f` for every $`f \in H`.
+The subspaces $`L_i` are arbitrary. For convergence in the operator norm on $`H` under the weaker
+assumption of nonnegative energy, see
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Variational.CompactFormPair.NormConvergence")}`TauCeti.CompactFormPair.tendsto_norm_of_tendsto_apply`
+in
+{module -checked}`TauCeti.Analysis.InnerProductSpace.Variational.CompactFormPair.NormConvergence`.
 
 The argument runs as follows.
-* The energy of the error `S₀ f - Sᵢ f` is `⟪f, (T - Tᵢ) f⟫`, so `Tᵢ f → T f` in `H` gives
-  `Sᵢ f → S₀ f` in `V` (`TauCeti.CompactFormPair.tendsto_apply_of_tendsto_inclusion_apply`).
-* By Céa's lemma, `‖S₀ f - Sᵢ f‖ ≤ √(‖a‖ / α) dist(S₀ f, Lᵢ)`
-  (`TauCeti.CompactFormPair.norm_solutionMap_sub_le_infDist`). The distance to `Lᵢ` is the norm
-  of the orthogonal projection `Aᵢ` onto the orthogonal complement of the closure of `Lᵢ`.
-* The `Aᵢ` have norm at most `1` and tend to zero pointwise on the range of `S₀`, which is
-  dense, hence on all of `V`. Since `S₀ : H → V` is compact, `‖Aᵢ ∘ S₀‖ → 0`, and therefore
-  `‖S₀ - Sᵢ‖ → 0`.
+* The energy of the error $`S_0 f - S_i f` is $`\langle f, (T - T_i) f \rangle`, so $`T_i f \to T f`
+  in $`H` gives $`S_i f \to S_0 f` in $`V`
+  ({forward}`TauCeti.CompactFormPair.tendsto_apply_of_tendsto_inclusion_apply`).
+* By Céa's lemma, $`\|S_0 f - S_i f\| \le \sqrt{\|a\| / \alpha} \operatorname{dist}(S_0 f, L_i)`
+  ({forward}`TauCeti.CompactFormPair.norm_solutionMap_sub_le_infDist`). The distance to $`L_i` is
+  the norm of the orthogonal projection $`A_i` onto the orthogonal complement of the closure of
+  $`L_i`.
+* The $`A_i` have norm at most $`1` and tend to zero pointwise on the range of $`S_0`, which is
+  dense, hence on all of $`V`. Since $`S_0 : H \to V` is compact, $`\|A_i \circ S_0\| \to 0`, and
+  therefore $`\|S_0 - S_i\| \to 0`.
 
 ## Main results
 
-* `TauCeti.CompactFormPair.tendsto_iff_forall_tendsto_inclusion_apply`: `Sᵢ → S₀` in operator
-  norm if and only if `j (Sᵢ f) → j (S₀ f)` for every `f`.
+* {forward}`TauCeti.CompactFormPair.tendsto_iff_forall_tendsto_inclusion_apply`: $`S_i \to S_0` in
+  operator norm if and only if $`j(S_i f) \to j(S_0 f)` for every $`f`.
 
 ## References
 
-* D. Boffi, *Finite element approximation of eigenvalue problems*, Acta Numerica 19 (2010),
+* D. Boffi, _Finite element approximation of eigenvalue problems_, Acta Numerica 19 (2010),
   1–120, Proposition 7.6, pp. 50–51 (stated there with the hypothesis on the energy projections
-  instead of on the `Tᵢ`).
+  instead of on the $`T_i`).
 -/
 
 public section
@@ -61,9 +69,9 @@ namespace CompactFormPair
 variable {V H : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [NormedAddCommGroup H]
   [InnerProductSpace ℝ H]
 
-/-- **Céa's lemma for solution maps.** For a coercive pair, `α ‖u‖² ≤ a(u, u)` with `α > 0`,
-the solution map `S` on a subspace `L` is quasi-optimal:
-`‖S₀ f - S f‖ ≤ √(‖a‖ / α) * dist(S₀ f, L)`. -/
+/-- *Céa's lemma for solution maps.* For a coercive pair, $`\alpha \|u\|^2 \le a(u, u)` with
+$`\alpha > 0`, the solution map {lean}`S` on a subspace {lean}`L` is quasi-optimal:
+$`\|S_0 f - S f\| \le \sqrt{\|a\| / \alpha} \cdot \operatorname{dist}(S_0 f, L)`. -/
 theorem norm_solutionMap_sub_le_infDist (P : CompactFormPair ℝ V H) {α : ℝ} (hα : 0 < α)
     (hcoer : ∀ u, α * ‖u‖ ^ 2 ≤ P.energy u) {L : Submodule ℝ V} {S₀ S : H →L[ℝ] V}
     (h₀ : P.IsSolutionMap ⊤ S₀) (h : P.IsSolutionMap L S) (f : H) :
@@ -75,8 +83,8 @@ theorem norm_solutionMap_sub_le_infDist (P : CompactFormPair ℝ V H) {α : ℝ}
     (fun v w ↦ (P.hermitian v w).trans (star_trivial _)) (uh := ⟨S f, h.apply_mem f⟩)
     fun w ↦ P.form_solutionMap_sub_eq_zero h₀ h f w.property
 
-/-- For a coercive pair, if the solution operators converge at `f`, `j (Sᵢ f) → j (S₀ f)` in
-`H`, then the solution maps converge at `f` in `V`: `Sᵢ f → S₀ f`. -/
+/-- For a coercive pair, if the solution operators converge at {lean}`f`, $`j(S_i f) \to j(S_0 f)`
+in {lean}`H`, then the solution maps converge at {lean}`f` in {lean}`V`: $`S_i f \to S_0 f`. -/
 theorem tendsto_apply_of_tendsto_inclusion_apply (P : CompactFormPair ℝ V H) {α : ℝ}
     (hα : 0 < α) (hcoer : ∀ u, α * ‖u‖ ^ 2 ≤ P.energy u) {ι : Type*} {l : Filter ι}
     {L : ι → Submodule ℝ V} {S₀ : H →L[ℝ] V} {S : ι → H →L[ℝ] V} (h₀ : P.IsSolutionMap ⊤ S₀)
@@ -99,10 +107,10 @@ theorem tendsto_apply_of_tendsto_inclusion_apply (P : CompactFormPair ℝ V H) {
 
 variable [CompleteSpace V] [CompleteSpace H]
 
-/-- **Norm convergence of solution maps.** For a coercive pair on Hilbert spaces, the solution
-maps `Sᵢ` on arbitrary subspaces `Lᵢ` converge to the solution map `S₀` on `V` in the operator
-norm of `H →L[ℝ] V` if and only if the solution operators converge pointwise in `H`:
-`j (Sᵢ f) → j (S₀ f)` for every `f`. -/
+/-- *Norm convergence of solution maps.* For a coercive pair on Hilbert spaces, the solution maps
+$`S_i` on arbitrary subspaces $`L_i` converge to the solution map {lean}`S₀` on {lean}`V` in the
+operator norm of {lean}`H →L[ℝ] V` if and only if the solution operators converge pointwise in
+{lean}`H`: $`j(S_i f) \to j(S_0 f)` for every $`f`. -/
 theorem tendsto_iff_forall_tendsto_inclusion_apply (P : CompactFormPair ℝ V H) {α : ℝ}
     (hα : 0 < α) (hcoer : ∀ u, α * ‖u‖ ^ 2 ≤ P.energy u) {ι : Type*} {l : Filter ι}
     {L : ι → Submodule ℝ V} {S₀ : H →L[ℝ] V} {S : ι → H →L[ℝ] V} (h₀ : P.IsSolutionMap ⊤ S₀)

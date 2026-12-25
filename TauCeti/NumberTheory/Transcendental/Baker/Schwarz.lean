@@ -9,42 +9,48 @@ public import TauCeti.Analysis.Complex.DivByMonic
 public import TauCeti.NumberTheory.Transcendental.Baker.MDeriv
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.Analysis.Complex.Polydisc.Division
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schwarz's lemma for Cartesian products
 
-Let `E₁, …, Eₙ` be finite subsets of the closed disc of radius `r` in `ℂ`, each with at least `S₁`
-elements, and let `f : ℂⁿ → ℂ` be an entire function whose mixed partial derivatives `D^σ f`
-(`TauCeti.Baker.mDeriv`) of order `σᵢ < S₀` in each variable vanish on the grid `E₁ × ⋯ × Eₙ`.
-*Schwarz's lemma for Cartesian products* bounds `f` on the closed polydisc of radius `r` by its
-size on the closed polydisc of radius `R ≥ 18ⁿ r`:
+Let $`E_1, \ldots, E_n` be finite subsets of the closed disc of radius $`r` in $`\mathbb{C}`, each
+with at least $`S_1` elements, and let $`f : \mathbb{C}^n \to \mathbb{C}` be an entire function
+whose mixed partial derivatives $`D^{\sigma} f` ({name}`TauCeti.Baker.mDeriv`) of order
+$`\sigma_i < S_0` in each variable vanish on the grid $`E_1 \times \cdots \times E_n`. _Schwarz's
+lemma for Cartesian products_ bounds $`f` on the closed polydisc of radius $`r` by its size on the
+closed polydisc of radius $`R \ge 18^n r`:
 
-  `|f|_r ≤ (18ⁿ r / R) ^ (S₀ S₁) |f|_R`
+  $`|f|_r \le (18^n r / R)^{S_0 S_1} |f|_R`
 
-(`TauCeti.Baker.norm_le_pow_mul_of_mDeriv_eq_zero`). This is the extrapolation step of the
+({forward}`TauCeti.Baker.norm_le_pow_mul_of_mDeriv_eq_zero`). This is the extrapolation step of the
 transcendence method of Schneider, Lang and Baker in several variables: an auxiliary function
 that vanishes to high order on a large grid is very small on a polydisc.
 
-The bound comes from a division of `f` by one-variable polynomials. Let `P₁, …, Pₙ ∈ ℂ[X]` be
-monic with roots in the closed disc of radius `r`, with `5 r ≤ R`, and suppose that `D^σ f (ξ) = 0`
-whenever each `σᵢ` is less than the multiplicity of `ξᵢ` as a root of `Pᵢ`. Then
+The bound comes from a division of $`f` by one-variable polynomials. Let
+$`P_1, \ldots, P_n \in \mathbb{C}[X]` be monic with roots in the closed disc of radius $`r`, with
+$`5 r \le R`, and suppose that $`D^{\sigma} f (\xi) = 0` whenever each $`\sigma_i` is less than the
+multiplicity of $`\xi_i` as a root of $`P_i`. Then
 
-  `f z = ∑ᵢ Pᵢ(zᵢ) gᵢ(z)`, with `gᵢ` entire and `|gᵢ|_R ≤ 3 ^ (∑ⱼ deg Pⱼ) R ^ (-deg Pᵢ) |f|_R`
+  $`f(z) = \sum_i P_i(z_i) g_i(z)`, with $`g_i` entire and
+  $`|g_i|_R \le 3^{\sum_j \deg P_j} R^{-\deg P_i} |f|_R`
 
-(`TauCeti.Baker.exists_eq_sum_eval_mul_of_mDeriv_eq_zero`). This is the case of Waldschmidt's
-Lemma 4.8 in which the remainder `f₀` vanishes, with the constant `3 ^ (∑ⱼ deg Pⱼ)` in place of
-Waldschmidt's `9 ^ (n maxⱼ deg Pⱼ)`. It follows by dividing by `Pᵢ(zᵢ)` in one variable after
-another (`TauCeti.partialDivByMonic`): the remainder modulo `Pᵢ(zᵢ)` inherits the vanishing of `f`
-in the other variables, since derivatives in those variables commute with it
-(`TauCeti.Baker.mDeriv_partialModByMonic`) and its value at a point only depends on the
-derivatives of `f` in the `i`-th variable where the `i`-th coordinate is a root of `Pᵢ`
-(`TauCeti.partialModByMonic_apply_eq_zero`). For Schwarz's lemma, `Pᵢ = ∏_{ζ ∈ Eᵢ} (X - ζ) ^ S₀`
-is bounded by `(2 r) ^ (S₀ S₁)` on the disc of radius `r`, and `n 2 ^ p 3 ^ (n p) ≤ 18 ^ (n p)` for
-`p = S₀ S₁ ≥ 1`.
+({forward}`TauCeti.Baker.exists_eq_sum_eval_mul_of_mDeriv_eq_zero`). This is the case of
+Waldschmidt's Lemma 4.8 in which the remainder $`f_0` vanishes, with the constant
+$`3^{\sum_j \deg P_j}` in place of Waldschmidt's $`9^{n \max_j \deg P_j}`. It follows by dividing by
+$`P_i(z_i)` in one variable after another ({name}`TauCeti.partialDivByMonic`): the remainder modulo
+$`P_i(z_i)` inherits the vanishing of $`f` in the other variables, since derivatives in those
+variables commute with it ({forward}`TauCeti.Baker.mDeriv_partialModByMonic`) and its value at a
+point only depends on the derivatives of $`f` in the $`i`-th variable where the $`i`-th coordinate
+is a root of $`P_i` ({name}`TauCeti.partialModByMonic_apply_eq_zero`). For Schwarz's lemma,
+$`P_i = \prod_{\zeta \in E_i} (X - \zeta)^S_0` is bounded by $`(2 r)^{S_0 S_1}` on the disc of
+radius $`r`, and $`n 2^p 3^{n p} \le 18^{n p}` for $`p = S_0 S_1 \ge 1`.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Grundlehren der
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Grundlehren der
   mathematischen Wissenschaften 326, Springer, 2000, §4.3, Proposition 4.7 (p. 122), Lemma 4.8
   (pp. 123–126) and the proof of Proposition 4.7 (pp. 129–130).
 -/
@@ -57,8 +63,8 @@ namespace TauCeti.Baker
 
 variable {n : ℕ}
 
-/-- The mixed partial derivatives `D^σ` that do not differentiate in the `i`-th variable commute
-with the remainder modulo `P(zᵢ)` on entire functions. -/
+/-- The mixed partial derivatives $`D^{\sigma}` that do not differentiate in the {lean}`i`-th
+variable commute with the remainder modulo $`P(z_i)` on entire functions. -/
 theorem mDeriv_partialModByMonic {f : (Fin n → ℂ) → ℂ} (hf : Differentiable ℂ f) {i : Fin n}
     (P : ℂ[X]) {σ : Fin n → ℕ} (hσ : σ i = 0) :
     mDeriv σ (partialModByMonic i f P) = partialModByMonic i (mDeriv σ f) P := by
@@ -77,8 +83,9 @@ theorem mDeriv_partialModByMonic {f : (Fin n → ℂ) → ℂ} (hf : Differentia
 
 variable {P : Fin n → ℂ[X]} {r R : ℝ}
 
-/-- The division of `f` by `Pᵢ(zᵢ)` for the coordinates `i ∈ s`, one after another, when the
-derivatives `D^σ f` in these coordinates vanish to the orders prescribed by the roots of the `Pᵢ`.
+/-- The division of {lean}`f` by $`P_i(z_i)` for the coordinates $`i \in s`, one after another, when
+the derivatives $`D^{\sigma} f` in these coordinates vanish to the orders prescribed by the roots of
+the $`P_i`.
 -/
 private theorem exists_eq_sum_eval_mul_of_mDeriv_eq_zero_aux (hP : ∀ i, (P i).Monic)
     (hroots : ∀ i, ∀ ζ ∈ (P i).roots, ‖ζ‖ ≤ r) (hR : 0 < R) (hrR : 5 * r ≤ R)
@@ -137,11 +144,12 @@ private theorem exists_eq_sum_eval_mul_of_mDeriv_eq_zero_aux (hP : ∀ i, (P i).
         rw [hsum, pow_add]
         ring
 
-/-- **Division by polynomials in each variable** (Waldschmidt, Lemma 4.8, in the case of a zero
-remainder). Let `P₁, …, Pₙ ∈ ℂ[X]` be monic with roots in the closed disc of radius `r`, let
-`5 r ≤ R` with `R > 0`, and let `f : ℂⁿ → ℂ` be entire with `‖f‖ ≤ M` on the closed polydisc of
-radius `R`. If `D^σ f (ξ) = 0` whenever each `σᵢ` is less than the multiplicity of `ξᵢ` as a root
-of `Pᵢ`, then `f z = ∑ᵢ Pᵢ(zᵢ) gᵢ(z)` for entire `gᵢ` bounded by `3 ^ (∑ⱼ deg Pⱼ) R ^ (-deg Pᵢ) M`
+/-- *Division by polynomials in each variable* (Waldschmidt, Lemma 4.8, in the case of a zero
+remainder). Let $`P_1, \ldots, P_n \in \mathbb{C}[X]` be monic with roots in the closed disc of
+radius {lean}`r`, let $`5 r \le R` with $`R > 0`, and let $`f : \mathbb{C}^n \to \mathbb{C}` be
+entire with $`\|f\| \le M` on the closed polydisc of radius {lean}`R`. If $`D^{\sigma} f (\xi) = 0`
+whenever each $`\sigma_i` is less than the multiplicity of $`\xi_i` as a root of $`P_i`, then
+$`f(z) = \sum_i P_i(z_i) g_i(z)` for entire $`g_i` bounded by $`3^{\sum_j \deg P_j} R^{-\deg P_i} M`
 on that polydisc. -/
 theorem exists_eq_sum_eval_mul_of_mDeriv_eq_zero (hP : ∀ i, (P i).Monic)
     (hroots : ∀ i, ∀ ζ ∈ (P i).roots, ‖ζ‖ ≤ r) (hR : 0 < R) (hrR : 5 * r ≤ R)
@@ -156,7 +164,7 @@ theorem exists_eq_sum_eval_mul_of_mDeriv_eq_zero (hP : ∀ i, (P i).Monic)
     hf hM fun ξ σ _ hσ ↦ hvan ξ σ fun i ↦ hσ i (mem_univ i)
   exact ⟨g, hg, hfg, fun i ↦ hgle i (mem_univ i)⟩
 
-/-- The numerical inequality `n 2 ^ p 3 ^ (n p) ≤ 18 ^ (n p)` for `p ≥ 1` behind the constant of
+/-- The numerical inequality $`n 2^p 3^{n p} \le 18^{n p}` for $`p \ge 1` behind the constant of
 Schwarz's lemma for Cartesian products. -/
 private theorem mul_two_pow_mul_three_pow_le {p : ℕ} (hp : 0 < p) :
     n * 2 ^ p * 3 ^ (n * p) ≤ (18 ^ n) ^ p := by
@@ -169,8 +177,9 @@ private theorem mul_two_pow_mul_three_pow_le {p : ℕ} (hp : 0 < p) :
     _ = (18 ^ n) ^ p := by
       rw [← pow_mul, show (18 : ℕ) = 3 * 2 * 3 by norm_num, mul_pow, mul_pow]
 
-/-- The final estimate of Schwarz's lemma for Cartesian products: if `‖Qᵢ‖ ≤ (2 r) ^ p` and
-`‖Gᵢ‖ ≤ 3 ^ (n p) R ^ (-p) M` for `i < n`, with `p ≥ 1`, then `‖∑ᵢ Qᵢ Gᵢ‖ ≤ (18ⁿ r / R) ^ p M`. -/
+/-- The final estimate of Schwarz's lemma for Cartesian products: if $`\|Q_i\| \le (2 r)^p` and
+$`\|G_i\| \le 3^{n p} R^{-p} M` for $`i < n`, with $`p \ge 1`, then
+$`\|\sum_i Q_i G_i\| \le (18^n r / R)^p M`. -/
 private theorem norm_sum_mul_le {Q G : Fin n → ℂ} {p : ℕ} (hp : 0 < p) (hr : 0 ≤ r) (hR : 0 < R)
     {M : ℝ} (hM : 0 ≤ M) (hQ : ∀ i, ‖Q i‖ ≤ (2 * r) ^ p)
     (hG : ∀ i, ‖G i‖ ≤ 3 ^ (n * p) / R ^ p * M) :
@@ -190,12 +199,14 @@ private theorem norm_sum_mul_le {Q G : Fin n → ℂ} {p : ℕ} (hp : 0 < p) (hr
       push_cast
       rw [mul_div_assoc, mul_pow]
 
-/-- **Schwarz's lemma for Cartesian products** (Waldschmidt, Proposition 4.7). Let
-`E₁, …, Eₙ ⊆ ℂ` be finite sets with at least `S₁` elements each, all in the closed disc of radius
-`r`, and let `R > 0` with `18ⁿ r ≤ R`. Let `f : ℂⁿ → ℂ` be entire with `‖f‖ ≤ M` on the closed
-polydisc of radius `R`, and suppose `D^σ f (ξ) = 0` for every `ξ ∈ E₁ × ⋯ × Eₙ` and every
-multi-index `σ` with `σᵢ < S₀` for all `i`. Then `‖f z‖ ≤ (18ⁿ r / R) ^ (S₀ S₁) M` for every `z`
-in the closed polydisc of radius `r`. -/
+/-- *Schwarz's lemma for Cartesian products* (Waldschmidt, Proposition 4.7). Let
+$`E_1, \ldots, E_n \subseteq \mathbb{C}` be finite sets with at least {lean}`S₁` elements each, all
+in the closed disc of radius {lean}`r`, and let $`R > 0` with $`18^n r \le R`. Let
+$`f : \mathbb{C}^n \to \mathbb{C}` be entire with $`\|f\| \le M` on the closed polydisc of radius
+{lean}`R`, and suppose $`D^{\sigma} f (\xi) = 0` for every $`\xi \in E_1 \times \cdots \times E_n`
+and every multi-index $`\sigma` with $`\sigma_i < S_0` for all $`i`. Then
+$`\|f z\| \le (18^n r / R)^{S_0 S_1} M` for every {lean}`z` in the closed polydisc of radius
+{lean}`r`. -/
 theorem norm_le_pow_mul_of_mDeriv_eq_zero {f : (Fin n → ℂ) → ℂ} (hf : Differentiable ℂ f)
     {E : Fin n → Finset ℂ} {S₀ S₁ : ℕ} (hE : ∀ i, S₁ ≤ #(E i)) (hEr : ∀ i, ∀ ζ ∈ E i, ‖ζ‖ ≤ r)
     (hR : 0 < R) (hrR : 18 ^ n * r ≤ R) {M : ℝ} (hM : ∀ w : Fin n → ℂ, ‖w‖ ≤ R → ‖f w‖ ≤ M)

@@ -8,6 +8,8 @@ module
 public import TauCeti.NumericalAnalysis.FiniteElement.Lagrange.Conformity
 public import TauCeti.NumericalAnalysis.FiniteElement.Lagrange.FacetMoments
 
+set_option doc.verso true
+
 /-!
 # The averaged Lagrange projection
 
@@ -25,7 +27,7 @@ preserves the zero-boundary Sobolev subspace.
 
 ## References
 
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_,
   3rd ed., Springer, 2008, §4.8, (4.8.7)–(4.8.8).
 -/
 

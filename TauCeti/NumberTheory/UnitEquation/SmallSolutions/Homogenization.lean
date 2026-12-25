@@ -8,10 +8,12 @@ module
 public import TauCeti.NumberTheory.Height.ScalarSum
 public import TauCeti.NumberTheory.UnitEquation.Nondegenerate
 
+set_option doc.verso true
+
 /-!
 # Homogenizing small-height unit equations
 
-Adjoining the term `(-1) · 1` identifies the nondegenerate affine solutions with the
+Adjoining the term $`(-1) \cdot 1` identifies the nondegenerate affine solutions with the
 normalized homogeneous solutions at the same scalar-sum height cutoff. This transfers
 bounds for the normalized homogeneous locus to the affine solution count.
 -/
@@ -22,9 +24,9 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [CharZero K] {ι : Type*} [Fintype ι]
 
-/-- The nondegenerate solutions of `∑ i, a i * x i = 1` below a scalar-sum height cutoff
+/-- The nondegenerate solutions of $`\sum_i a(i) \cdot x(i) = 1` below a scalar-sum height cutoff
 are equinumerous with the nondegenerate homogeneous solutions obtained by adjoining the
-term `(-1) · 1`. Removing the coordinate at `none` preserves the height. -/
+term $`(-1) \cdot 1`. Removing the coordinate at {name}`none` preserves the height. -/
 theorem encard_isNondegenerateSolution_eq_homogeneous_option (a : ι → K) (H : ℝ) :
     {x : ι → K | IsNondegenerateSolution a x ∧ scalarSumHeight x < H}.encard =
       {y : Option ι → Kˣ | y none = 1 ∧

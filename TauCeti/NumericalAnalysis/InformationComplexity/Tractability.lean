@@ -9,44 +9,56 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Basic.Real.ENatENNReal
 public import Mathlib.Data.Set.Card
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tractability and the curse of dimensionality
 
-A multivariate problem has an information complexity `N d ε : ℕ∞`, the number of information
-operations needed for an error `ε` in dimension `d`; the value `⊤` means that no number suffices.
-Tractability describes how `N` grows as `d → ∞` and `ε → 0`. For all `d ≥ 1` and `ε ∈ (0, 1)`,
+A multivariate problem has an information complexity
+$`N(d, \varepsilon) \in \mathbb{N} \cup \{\infty\}`, the number of information operations needed for
+an error $`\varepsilon` in dimension $`d`; the value {lean}`(⊤ : ℕ∞)` means that no number suffices.
+Tractability describes how $`N` grows as $`d \to \infty` and $`\varepsilon \to 0`. For all
+$`d \ge 1` and $`\varepsilon \in (0, 1)`,
 
-* polynomial tractability is `N d ε ≤ C d ^ q ε ^ (-p)` for some `C, p, q ≥ 0`;
-* strong polynomial tractability is `N d ε ≤ C ε ^ (-p)` for some `C, p ≥ 0`;
-* weak tractability is `log (N d ε) / (ε⁻¹ + d) → 0` as `ε⁻¹ + d → ∞`.
+* polynomial tractability is $`N d \varepsilon \le C d^q \varepsilon^{-p}` for some
+  $`C, p, q \ge 0`;
+* strong polynomial tractability is $`N d \varepsilon \le C \varepsilon^{-p}` for some
+  $`C, p \ge 0`;
+* weak tractability is $`\log(N(d, \varepsilon)) / (\varepsilon^{-1} + d) \to 0` as
+  $`\varepsilon^{-1} + d \to \infty`.
 
-Weak tractability is stated without logarithms: for every `η > 0`, `N d ε ≤ exp (η (ε⁻¹ + d))` if
-`ε⁻¹ + d` is large. In this form a complexity that takes the value `⊤` for arbitrarily large
-`ε⁻¹ + d` is not weakly tractable. Strong polynomial tractability implies polynomial tractability,
-which implies weak tractability.
+Weak tractability is stated without logarithms: for every $`\eta > 0`,
+$`N d \varepsilon \le \exp (\eta (\varepsilon^{-1} + d))` if $`\varepsilon^{-1} + d` is large. In
+this form a complexity that takes the value {lean}`(⊤ : ℕ∞)` for arbitrarily large
+$`\varepsilon^{-1} + d` is not weakly tractable. Strong polynomial tractability implies polynomial
+tractability, which implies weak tractability.
 
-A problem whose complexity grows exponentially in `d` at a fixed `ε` is not weakly tractable: this
-is the curse of dimensionality. It occurs for tensor product problems with two eigenvalues at
-least `1`. For a sequence `λ` of eigenvalues of the one-dimensional problem, `tensorComplexity`
-counts the products of `d` eigenvalues that exceed `ε ^ 2`.
+A problem whose complexity grows exponentially in $`d` at a fixed $`\varepsilon` is not weakly
+tractable: this is the curse of dimensionality. It occurs for tensor product problems with two
+eigenvalues at least $`1`. For a sequence $`\lambda` of eigenvalues of the one-dimensional problem,
+{forward (full := TauCeti.tensorComplexity)}`tensorComplexity` counts the products of $`d`
+eigenvalues that exceed $`\varepsilon^2`.
 
 ## Main definitions
 
-* `TauCeti.IsPolynomiallyTractable`, `TauCeti.IsStronglyPolynomiallyTractable`,
-  `TauCeti.IsWeaklyTractable`: the three notions of tractability.
-* `TauCeti.tensorComplexity lam d ε`: the number of multi-indices `j : Fin d → ℕ` with
-  `ε ^ 2 < ∏ k, lam (j k)`.
+* {forward}`TauCeti.IsPolynomiallyTractable`, {forward}`TauCeti.IsStronglyPolynomiallyTractable`,
+  {forward}`TauCeti.IsWeaklyTractable`: the three notions of tractability.
+* {forward}`TauCeti.tensorComplexity` lam d ε: the number of multi-indices
+  {forward_lean}`(j : Fin d → ℕ)` with $`\varepsilon^2 < \prod_k \operatorname{lam}(j(k))`.
 
 ## Main results
 
-* `TauCeti.IsStronglyPolynomiallyTractable.isPolynomiallyTractable`,
-  `TauCeti.IsPolynomiallyTractable.isWeaklyTractable`: the implications between the notions.
-* `TauCeti.not_isWeaklyTractable_of_frequently_pow_le`: the curse of dimensionality.
-* `TauCeti.card_pow_le_tensorComplexity`: if `n` eigenvalues are at least `1`, then the tensor
-  complexity is at least `n ^ d` for `|ε| < 1`.
-* `TauCeti.two_pow_le_tensorComplexity`: if `lam 0` and `lam 1` are at least `1`, then the tensor
-  complexity is at least `2 ^ d` for `ε ∈ (0, 1)`, and it is not weakly tractable.
+* {forward}`TauCeti.IsStronglyPolynomiallyTractable.isPolynomiallyTractable`,
+  {forward}`TauCeti.IsPolynomiallyTractable.isWeaklyTractable`: the implications between the
+  notions.
+* {forward}`TauCeti.not_isWeaklyTractable_of_frequently_pow_le`: the curse of dimensionality.
+* {forward}`TauCeti.card_pow_le_tensorComplexity`: if $`n` eigenvalues are at least $`1`, then the
+  tensor complexity is at least $`n^d` for $`|\varepsilon| < 1`.
+* {forward}`TauCeti.two_pow_le_tensorComplexity`: if $`\operatorname{lam}(0)` and
+  $`\operatorname{lam}(1)` are at least $`1`, then the tensor complexity is at least $`2^d` for
+  $`\varepsilon \in (0, 1)`, and it is not weakly tractable.
 
 ## References
 
@@ -66,21 +78,24 @@ variable {N N' : ℕ → ℝ → ℕ∞}
 
 /-! ### Notions of tractability -/
 
-/-- **Polynomial tractability** of a complexity function `N`: `N d ε ≤ C d ^ q ε ^ (-p)` for all
-`d ≥ 1` and `ε ∈ (0, 1)`, with constants `C, p, q ≥ 0`. -/
+/-- *Polynomial tractability* of a complexity function {lean}`N`:
+$`N d \varepsilon \le C d^q \varepsilon^{-p}` for all $`d \ge 1` and $`\varepsilon \in (0, 1)`, with
+constants $`C, p, q \ge 0`. -/
 def IsPolynomiallyTractable (N : ℕ → ℝ → ℕ∞) : Prop :=
   ∃ C p q : ℝ, 0 ≤ C ∧ 0 ≤ p ∧ 0 ≤ q ∧ ∀ d : ℕ, 1 ≤ d → ∀ ε ∈ Ioo (0 : ℝ) 1,
     (N d ε : ℝ≥0∞) ≤ ENNReal.ofReal (C * (d : ℝ) ^ q * ε ^ (-p))
 
-/-- **Strong polynomial tractability** of a complexity function `N`: `N d ε ≤ C ε ^ (-p)` for all
-`d ≥ 1` and `ε ∈ (0, 1)`, with constants `C, p ≥ 0` that do not depend on the dimension. -/
+/-- *Strong polynomial tractability* of a complexity function {lean}`N`:
+$`N d \varepsilon \le C \varepsilon^{-p}` for all $`d \ge 1` and $`\varepsilon \in (0, 1)`, with
+constants $`C, p \ge 0` that do not depend on the dimension. -/
 def IsStronglyPolynomiallyTractable (N : ℕ → ℝ → ℕ∞) : Prop :=
   ∃ C p : ℝ, 0 ≤ C ∧ 0 ≤ p ∧ ∀ d : ℕ, 1 ≤ d → ∀ ε ∈ Ioo (0 : ℝ) 1,
     (N d ε : ℝ≥0∞) ≤ ENNReal.ofReal (C * ε ^ (-p))
 
-/-- **Weak tractability** of a complexity function `N`: `log (N d ε) / (ε⁻¹ + d) → 0` as
-`ε⁻¹ + d → ∞` with `d ≥ 1` and `ε ∈ (0, 1)`, stated as `N d ε ≤ exp (η (ε⁻¹ + d))` eventually, for
-every `η > 0`. -/
+/-- *Weak tractability* of a complexity function {lean}`N`:
+$`\log(N(d, \varepsilon)) / (\varepsilon^{-1} + d) \to 0` as $`\varepsilon^{-1} + d \to \infty` with
+$`d \ge 1` and $`\varepsilon \in (0, 1)`, stated as
+$`N d \varepsilon \le \exp (\eta (\varepsilon^{-1} + d))` eventually, for every $`\eta > 0`. -/
 def IsWeaklyTractable (N : ℕ → ℝ → ℕ∞) : Prop :=
   ∀ η > 0, ∃ M : ℝ, ∀ d : ℕ, 1 ≤ d → ∀ ε ∈ Ioo (0 : ℝ) 1, M ≤ ε⁻¹ + d →
     (N d ε : ℝ≥0∞) ≤ ENNReal.ofReal (Real.exp (η * (ε⁻¹ + d)))
@@ -157,8 +172,9 @@ theorem IsPolynomiallyTractable.isWeaklyTractable (hN : IsPolynomiallyTractable 
       simpa only [one_mul, Real.norm_eq_abs, Real.abs_exp] using
         (le_abs_self _).trans (hM _ hMd)
 
-/-- **The curse of dimensionality.** If, for a fixed `ε ∈ (0, 1)` and some `c > 1`, the complexity
-is at least `c ^ d` for infinitely many dimensions `d`, then it is not weakly tractable. -/
+/-- *The curse of dimensionality.* If, for a fixed $`\varepsilon \in (0, 1)` and some $`c > 1`, the
+complexity is at least $`c^d` for infinitely many dimensions $`d`, then it is not weakly tractable.
+-/
 theorem not_isWeaklyTractable_of_frequently_pow_le {c ε : ℝ} (hc : 1 < c) (hε : ε ∈ Ioo (0 : ℝ) 1)
     (h : ∃ᶠ d : ℕ in atTop, ENNReal.ofReal (c ^ d) ≤ N d ε) : ¬ IsWeaklyTractable N := by
   intro hN
@@ -177,24 +193,25 @@ theorem not_isWeaklyTractable_of_frequently_pow_le {c ε : ℝ} (hc : 1 < c) (h�
 
 /-! ### Tensor product problems -/
 
-/-- The complexity of a `d`-fold tensor product problem whose one-dimensional problem has the
-eigenvalues `lam`: the number of multi-indices `j : Fin d → ℕ` with `ε ^ 2 < ∏ k, lam (j k)`. It is
-`⊤` if there are infinitely many. -/
+/-- The complexity of a {lean}`d`-fold tensor product problem whose one-dimensional problem has the
+eigenvalues {lean}`lam`: the number of multi-indices {forward_lean}`(j : Fin d → ℕ)` with
+$`\varepsilon^2 < \prod_k \operatorname{lam}(j(k))`. It is {lean}`(⊤ : ℕ∞)` if there are infinitely
+many. -/
 noncomputable def tensorComplexity (lam : ℕ → ℝ) (d : ℕ) (ε : ℝ) : ℕ∞ :=
   {j : Fin d → ℕ | ε ^ 2 < ∏ k, lam (j k)}.encard
 
-/-- The defining formula of `tensorComplexity`. -/
+/-- The defining formula of {name}`tensorComplexity`. -/
 theorem tensorComplexity_def (lam : ℕ → ℝ) (d : ℕ) (ε : ℝ) :
     tensorComplexity lam d ε = {j : Fin d → ℕ | ε ^ 2 < ∏ k, lam (j k)}.encard :=
   (rfl)
 
-/-- In dimension `0` the only product is the empty one, equal to `1`. -/
+/-- In dimension $`0` the only product is the empty one, equal to $`1`. -/
 @[simp]
 theorem tensorComplexity_dim_zero (lam : ℕ → ℝ) (ε : ℝ) :
     tensorComplexity lam 0 ε = if ε ^ 2 < 1 then 1 else 0 := by
   split_ifs with h <;> simp [tensorComplexity_def, h]
 
-/-- In dimension `1` the tensor complexity counts the eigenvalues above `ε ^ 2`. -/
+/-- In dimension $`1` the tensor complexity counts the eigenvalues above $`\varepsilon^2`. -/
 theorem tensorComplexity_dim_one (lam : ℕ → ℝ) (ε : ℝ) :
     tensorComplexity lam 1 ε = {n : ℕ | ε ^ 2 < lam n}.encard := by
   rw [tensorComplexity_def, ← encard_preimage_of_bijective (Equiv.funUnique (Fin 1) ℕ).bijective]
@@ -202,15 +219,15 @@ theorem tensorComplexity_dim_one (lam : ℕ → ℝ) (ε : ℝ) :
   ext j
   simp
 
-/-- The tensor complexity decreases as the tolerance `ε ≥ 0` grows. -/
+/-- The tensor complexity decreases as the tolerance $`\varepsilon \ge 0` grows. -/
 theorem antitoneOn_tensorComplexity (lam : ℕ → ℝ) (d : ℕ) :
     AntitoneOn (tensorComplexity lam d) (Ici 0) := by
   intro ε hε ε' _ h
   rw [tensorComplexity_def, tensorComplexity_def]
   exact encard_le_encard fun j hj ↦ (pow_le_pow_left₀ hε h 2).trans_lt hj
 
-/-- If the eigenvalues with indices in a finite set `s` are at least `1`, then the tensor complexity
-in dimension `d` is at least `s.card ^ d` for `|ε| < 1`. -/
+/-- If the eigenvalues with indices in a finite set {lean}`s` are at least $`1`, then the tensor
+complexity in dimension {lean}`d` is at least {lean}`s.card ^ d` for $`|\varepsilon| < 1`. -/
 theorem card_pow_le_tensorComplexity {lam : ℕ → ℝ} {s : Finset ℕ} (hs : ∀ n ∈ s, 1 ≤ lam n)
     (d : ℕ) {ε : ℝ} (hε : |ε| < 1) : (s.card : ℕ∞) ^ d ≤ tensorComplexity lam d ε := by
   rw [tensorComplexity_def]
@@ -223,9 +240,9 @@ theorem card_pow_le_tensorComplexity {lam : ℕ → ℝ} {s : Finset ℕ} (hs : 
       exact (sq_lt_one_iff_abs_lt_one ε |>.2 hε).trans_le
         (Finset.one_le_prod₀ fun k _ ↦ hs _ (hj k))
 
-/-- **The curse of dimensionality for tensor products.** If the eigenvalues `lam 0` and `lam 1` are
-at least `1`, then the tensor complexity is at least `2 ^ d` for all `d` and `ε ∈ (0, 1)`, and it is
-not weakly tractable. -/
+/-- *The curse of dimensionality for tensor products.* If the eigenvalues {lean}`lam 0` and
+{lean}`lam 1` are at least $`1`, then the tensor complexity is at least $`2^d` for all $`d` and
+$`\varepsilon \in (0, 1)`, and it is not weakly tractable. -/
 theorem two_pow_le_tensorComplexity {lam : ℕ → ℝ} (h₀ : 1 ≤ lam 0) (h₁ : 1 ≤ lam 1) :
     (∀ d : ℕ, ∀ ε ∈ Ioo (0 : ℝ) 1, (2 ^ d : ℕ∞) ≤ tensorComplexity lam d ε) ∧
       ¬ IsWeaklyTractable (tensorComplexity lam) := by

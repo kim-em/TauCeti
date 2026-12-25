@@ -7,52 +7,65 @@ module
 
 public import TauCeti.NumericalAnalysis.FloatingPoint.Rounding.Basic
 public import TauCeti.NumericalAnalysis.FloatingPoint.Spacing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The error of a rounded product and 2MultFMA
 
-Let `x₁, x₂` be numbers of a floating-point format, with exponents `e₁, e₂` and integral
-significands `M₁, M₂`. Their product `x = x₁ x₂ = M₁ M₂ β ^ (e₁ + e₂ - 2p + 2)` is an integral
-multiple of `β ^ (k - p + 1)`, where `k = e₁ + e₂ - p + 1`. If `|x| ≤ Ω`, every rounding function
-returns a number `r` with `|x - r| < quantum x` and `exponent x ≤ exponent r`
-(`TauCeti.FloatingPointFormat.IsRounding.exists_eq_coe_abs_sub_lt_quantum`). If `x` is not a
-number, its exponent is at least `k`, so `r` is a multiple of `quantum x` and hence of
-`β ^ (k - p + 1)`, and `quantum x ≤ β ^ (k + 1)` because `|x| < β ^ (2p) β ^ (k - p + 1)`. So the
-error `x - r` is an integral multiple of `β ^ (k - p + 1)` of magnitude less than `β ^ (k + 1)`:
-it is a number of the format with exponent `k` as soon as `k ≥ emin`, which is the exponent
-condition `e₁ + e₂ ≥ emin + p - 1`. This holds in every rounding mode
-(`TauCeti.FloatingPointFormat.IsRounding.mul_sub_mem_numbers`).
+Let $`x_1, x_2` be numbers of a floating-point format, with exponents $`e_1, e_2` and integral
+significands $`M_1, M_2`. Their product $`x = x_1 x_2 = M_1 M_2 \beta^{e_1 + e_2 - 2p + 2}` is an
+integral multiple of $`\beta^{k - p + 1}`, where $`k = e_1 + e_2 - p + 1`. If $`|x| \le \Omega`,
+every rounding function returns a number $`r` with $`|x - r| < \operatorname{quantum}(x)` and
+{forward_lean (ns := TauCeti.FloatingPointFormat.IsRounding)}`exponent x ≤ exponent r`
+({name}`TauCeti.FloatingPointFormat.IsRounding.exists_eq_coe_abs_sub_lt_quantum`). If $`x` is not a
+number, its exponent is at least $`k`, so $`r` is a multiple of
+{forward_lean (ns := TauCeti.FloatingPointFormat.IsRounding)}`quantum x` and hence of
+$`\beta^{k - p + 1}`, and
+{forward_lean (ns := TauCeti.FloatingPointFormat.IsRounding)}`quantum x ≤ β ^ (k + 1)` because
+$`|x| < \beta^{2p} \beta^{k - p + 1}`. So the error $`x - r` is an integral multiple of
+$`\beta^{k - p + 1}` of magnitude less than $`\beta^{k + 1}`: it is a number of the format with
+exponent $`k` as soon as {forward_lean (ns := TauCeti.FloatingPointFormat.IsRounding)}`k ≥ emin`,
+which is the exponent condition
+{forward_lean (ns := TauCeti.FloatingPointFormat.IsRounding)}`e₁ + e₂ ≥ emin + p - 1`. This holds in
+every rounding mode ({forward}`TauCeti.FloatingPointFormat.IsRounding.mul_sub_mem_numbers`).
 
-2MultFMA computes `r₁ = RN(x₁ x₂)` and `r₂ = RN(x₁ x₂ - r₁)` with one fused multiply-add
-(`TauCeti.twoMultFMA`). Under the same hypotheses the error `x₁ x₂ - r₁` is a number, so it is
-not rounded, and `r₁ + r₂ = x₁ x₂` (`TauCeti.FloatingPointFormat.twoMultFMA_add`).
+2MultFMA computes $`r_1 = \operatorname{RN}(x_1 x_2)` and $`r_2 = \operatorname{RN}(x_1 x_2 - r_1)`
+with one fused multiply-add ({forward}`TauCeti.twoMultFMA`). Under the same hypotheses the error
+$`x_1 x_2 - r_1` is a number, so it is not rounded, and $`r_1 + r_2 = x_1 x_2`
+({forward}`TauCeti.FloatingPointFormat.twoMultFMA_add`).
 
 ## Main definitions
 
-* `TauCeti.twoMultFMA`: the 2MultFMA algorithm for a rounding function `rnd : ℝ → ℝ`.
+* {forward}`TauCeti.twoMultFMA`: the 2MultFMA algorithm for a rounding function
+  $`\operatorname{rnd} : \mathbb{R} \to \mathbb{R}`.
 
 ## Main results
 
-* `TauCeti.FloatingPointFormat.IsRounding.mul_sub_mem_numbers`: the error of a rounded product
-  is a number of the format, in every rounding mode, under the exponent condition.
-* `TauCeti.FloatingPointFormat.twoMultFMA_add`: 2MultFMA is an error-free transformation.
+* {forward}`TauCeti.FloatingPointFormat.IsRounding.mul_sub_mem_numbers`: the error of a rounded
+  product is a number of the format, in every rounding mode, under the exponent condition.
+* {forward}`TauCeti.FloatingPointFormat.twoMultFMA_add`: 2MultFMA is an error-free transformation.
 
 ## References
 
-* J.-M. Muller et al., *Handbook of Floating-Point Arithmetic*, 2nd ed., Birkhäuser, 2018,
+* J.-M. Muller et al., _Handbook of Floating-Point Arithmetic_, 2nd ed., Birkhäuser, 2018,
   (4.2), pp. 111–112, and Algorithm 4.8, p. 112.
 
 The statements of the product-error lemma and of the exactness of 2MultFMA are adapted from
-`mul_sub_round_mem_numbers` and `twoMultFMA_add` in B. Braams, `lean-NASC`, file
-`NASC/FloatingPoint/ErrorFree.lean` (<https://github.com/bjbraams/lean-NASC>), which treats
-rounding to nearest; the proof here covers every rounding mode.
+the source's product-error lemma and
+{forward (full := TauCeti.FloatingPointFormat.twoMultFMA_add)}`twoMultFMA_add` in B. Braams,
+lean-NASC, file NASC/FloatingPoint/ErrorFree.lean
+({url}`https://github.com/bjbraams/lean-NASC`), which treats rounding to nearest; the proof here
+covers every rounding mode.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- 2MultFMA: `r₁ = ∘(x₁ x₂)` and `r₂ = ∘(x₁ x₂ - r₁)` by one fused multiply-add. -/
+/-- 2MultFMA: $`r_1 = \circ(x_1 x_2)` and $`r_2 = \circ(x_1 x_2 - r_1)` by one fused multiply-add.
+-/
 def twoMultFMA (rnd : ℝ → ℝ) (x₁ x₂ : ℝ) : ℝ × ℝ :=
   let r := rnd (x₁ * x₂)
   (r, rnd (x₁ * x₂ - r))
@@ -76,9 +89,11 @@ namespace IsRounding
 
 variable {mode : RoundingMode} {rnd : ℝ → EReal}
 
-/-- **The error of a rounded product is a number.** In every rounding mode, if `x₁` and `x₂` are
-numbers of the format with `exponent x₁ + exponent x₂ ≥ emin + p - 1` and `|x₁ x₂| ≤ Ω`, the
-rounded product `r` is finite and `x₁ x₂ - r` is a number of the format. -/
+/-- *The error of a rounded product is a number.* In every rounding mode, if {lean}`x₁` and
+{lean}`x₂` are numbers of the format with
+$`\operatorname{exponent}(x_1) + \operatorname{exponent}(x_2) \ge \operatorname{emin} + p - 1` and
+$`|x_1 x_2| \le \Omega`, the rounded product $`r` is finite and $`x_1 x_2 - r` is a number of the
+format. -/
 theorem mul_sub_mem_numbers {x₁ x₂ : ℝ} (h : F.IsRounding mode rnd) (h₁ : x₁ ∈ F.numbers)
     (h₂ : x₂ ∈ F.numbers) (he : F.emin + (F.precision : ℤ) - 1 ≤ F.exponent x₁ + F.exponent x₂)
     (hΩ : |x₁ * x₂| ≤ F.maxFinite) :
@@ -126,9 +141,10 @@ theorem mul_sub_mem_numbers {x₁ x₂ : ℝ} (h : F.IsRounding mode rnd) (h₁ 
 
 end IsRounding
 
-/-- **2MultFMA is an error-free transformation.** With rounding to nearest, if `x₁` and `x₂` are
-numbers of the format with `exponent x₁ + exponent x₂ ≥ emin + p - 1` and `|x₁ x₂| ≤ Ω`, the two
-outputs of 2MultFMA add up to `x₁ x₂`. -/
+/-- *2MultFMA is an error-free transformation.* With rounding to nearest, if {lean}`x₁` and
+{lean}`x₂` are numbers of the format with
+$`\operatorname{exponent}(x_1) + \operatorname{exponent}(x_2) \ge \operatorname{emin} + p - 1` and
+$`|x_1 x_2| \le \Omega`, the two outputs of 2MultFMA add up to $`x_1 x_2`. -/
 theorem twoMultFMA_add {rnd : ℝ → ℝ} (h : F.IsRoundToNearest rnd) {x₁ x₂ : ℝ}
     (h₁ : x₁ ∈ F.numbers) (h₂ : x₂ ∈ F.numbers)
     (he : F.emin + (F.precision : ℤ) - 1 ≤ F.exponent x₁ + F.exponent x₂)

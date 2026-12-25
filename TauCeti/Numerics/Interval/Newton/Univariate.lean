@@ -9,46 +9,55 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Order.Interval.Basic
 
 import TauCeti.Analysis.Calculus.Deriv.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Univariate interval Newton test
 
-For a real function `f` continuous on a nonempty compact interval `X = [a, b]` that has at every
-point of `(a, b)` a derivative lying in a nonempty compact interval `D` avoiding `0`, and a base
-point `x ∈ X`, the univariate interval Newton image `{x - f x / d | d ∈ D}` satisfies:
-* every zero of `f` in `X` belongs to `{x - f x / d | d ∈ D}`;
-* if `{x - f x / d | d ∈ D} ⊆ X`, then `f` has a unique zero in `X`;
-* if `{x - f x / d | d ∈ D}` is disjoint from `X`, then `f` has no zero in `X`.
+For a real function $`f` continuous on a nonempty compact interval $`X = [a, b]` that has at every
+point of $`(a, b)` a derivative lying in a nonempty compact interval $`D` avoiding $`0`, and a base
+point $`x \in X`, the univariate interval Newton image $`\{x - f(x)/d \mid d \in D\}` satisfies:
+* every zero of $`f` in $`X` belongs to $`\{x - f(x)/d \mid d \in D\}`;
+* if $`\{x - f(x)/d \mid d \in D\} \subseteq X`, then $`f` has a unique zero in $`X`;
+* if $`\{x - f(x)/d \mid d \in D\}` is disjoint from $`X`, then $`f` has no zero in $`X`.
 
-Only continuity on `X` and interior differentiability on `(a, b)` are required, so degenerate point
-intervals `X = [a, a]` are covered as well.
+Only continuity on $`X` and interior differentiability on $`(a, b)` are required, so degenerate
+point intervals $`X = [a, a]` are covered as well.
 
 ## Main results
 
-* `NonemptyInterval.intervalNewton_univariate`: zero enclosure, existence and uniqueness under
-  inclusion in `X`, and zero exclusion under disjointness from `X`.
+* {forward}`NonemptyInterval.intervalNewton_univariate`: zero enclosure, existence and uniqueness
+  under inclusion in $`X`, and zero exclusion under disjointness from $`X`.
 
 ## References
 
-* Prior formalization: [lean-NASC](https://github.com/bjbraams/lean-NASC) by B. J. Braams,
-  commit `e3d2bb7`, `NASC/VerifiedComputation/Enclosures.lean`,
-  `NASC.zeros_subset_intervalNewton_and_existsUnique` (the first two conclusions, with derivatives
-  within `X` (`HasDerivWithinAt`) in `D` at every point of `X`). The proof here is adapted from it:
-  secant slopes in `D`, then the intermediate value theorem at the endpoints.
+* Prior formalization: [lean-NASC](https://github.com/bjbraams/lean-NASC) by B. J. Braams, commit
+  [e3d2bb7][leanNASC-e3d2bb7], [NASC/VerifiedComputation/Enclosures.lean][Enclosures],
+  [NASC.zeros\_subset\_intervalNewton\_and\_existsUnique][Enclosures-102] (the first two
+  conclusions, with derivatives within $`X` ({name}`HasDerivWithinAt`) in $`D` at every point of
+  $`X`). The proof here is adapted from it: secant slopes in $`D`, then the intermediate value
+  theorem at the endpoints.
 
-* S. M. Rump, *Verification methods: rigorous results using floating-point arithmetic*,
+* S. M. Rump, _Verification methods: rigorous results using floating-point arithmetic_,
   Acta Numerica 19 (2010), 287–449, Theorem 6.2, pp. 316–317.
+
+[leanNASC-e3d2bb7]: https://github.com/bjbraams/lean-NASC/tree/e3d2bb762f29fb8e5e385a4442b55f0983e73661
+[Enclosures]: https://github.com/bjbraams/lean-NASC/blob/e3d2bb762f29fb8e5e385a4442b55f0983e73661/NASC/VerifiedComputation/Enclosures.lean
+[Enclosures-102]: https://github.com/bjbraams/lean-NASC/blob/e3d2bb762f29fb8e5e385a4442b55f0983e73661/NASC/VerifiedComputation/Enclosures.lean#L102
 -/
 
 public section
 
 namespace NonemptyInterval
 
-/-- **Univariate interval Newton test.** Let `f : ℝ → ℝ` be continuous on a nonempty closed
-interval `X`, with a derivative in `D` at every point of the open interval `(X.fst, X.snd)`,
-`0 ∉ D`, and `x ∈ X`. With `N = (fun d ↦ x - f x / d) '' D`: every zero of `f` in `X` lies in
-`N`; if `N ⊆ X`, then `f` has a unique zero in `X`; and if `Disjoint N X`, then `f` has no zero in
-`X`. -/
+/-- *Univariate interval Newton test.* Let $`f : \mathbb{R} \to \mathbb{R}` be continuous on a
+nonempty closed interval {lean}`X`, with a derivative in {lean}`D` at every point of the open
+interval {lean}`(X.fst, X.snd)`, $`0 \notin D`, and $`x \in X`. With
+$`N = \{x - f(x)/d \mid d \in D\}`: every zero of {lean}`f` in {lean}`X` lies in $`N`; if
+$`N \subseteq X`, then {lean}`f` has a unique zero in {lean}`X`; and if $`N` and {lean}`X` are
+disjoint, then {lean}`f` has no zero in {lean}`X`. -/
 theorem intervalNewton_univariate {f : ℝ → ℝ} (X D : NonemptyInterval ℝ) {x : ℝ} (hx : x ∈ X)
     (hD : (0 : ℝ) ∉ D) (hf : ContinuousOn f X)
     (hderiv : ∀ y ∈ Set.Ioo X.fst X.snd, ∃ d ∈ D, HasDerivAt f d y) :

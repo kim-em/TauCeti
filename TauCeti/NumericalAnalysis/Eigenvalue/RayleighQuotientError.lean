@@ -7,34 +7,41 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Variational.CompactFormPair.Constructions
 public import TauCeti.Analysis.InnerProductSpace.Variational.Form.Eigenspace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Rayleigh quotient error is quadratic
 
-Let `P` be a compact form pair with inclusion `j : V → H`, form `a` and energy `q(v) = re a(v, v)`,
-and let `u` be a variational eigenvector, `a(u, w) = λ ⟪j u, j w⟫` for every `w`
-(`u ∈ P.formEigenspace λ`). For every `v ∈ V`
+Let $`P` be a compact form pair with inclusion $`j : V \to H`, form $`a` and energy
+$`q(v) = \operatorname{re} a(v, v)`, and let $`u` be a variational eigenvector,
+$`a(u, w) = \lambda \langle j u, j w \rangle` for every $`w` ($`u` lies in
+{name}`TauCeti.CompactFormPair.formEigenspace` of $`P` at $`\lambda`). For every $`v \in V`
 
-`q(v) - λ ‖j v‖² = q(v - u) - λ ‖j (v - u)‖²`
+$`q(v) - \lambda \|j v\|^2 = q(v - u) - \lambda \|j (v - u)\|^2`
 
-(`TauCeti.CompactFormPair.energy_sub_mul_norm_sq_eq_of_mem_formEigenspace`): the terms linear in
-`v - u` cancel because `u` is an eigenvector. For `‖j v‖ = 1` this reads
-`q(v) - λ = q(v - u) - λ ‖j (v - u)‖²` (`TauCeti.CompactFormPair.rayleigh_error_eq_quadratic`).
-With `v` a discrete eigenvector `u_h`, normalized in `H`, it is the identity
-`λ_h - λ = ‖u - u_h‖²_a - λ ‖u - u_h‖²_H` behind the double order of convergence of Galerkin
-eigenvalues: the eigenvalue error is of the order of the square of the eigenvector error.
+({forward}`TauCeti.CompactFormPair.energy_sub_mul_norm_sq_eq_of_mem_formEigenspace`): the terms
+linear in $`v - u` cancel because $`u` is an eigenvector. For $`\|j v\| = 1` this reads
+$`q(v) - \lambda = q(v - u) - \lambda \|j (v - u)\|^2`
+({forward}`TauCeti.CompactFormPair.rayleigh_error_eq_quadratic`). With $`v` a discrete eigenvector
+$`u_h`, normalized in $`H`, it is the identity
+$`\lambda_h - \lambda = \|u - u_h\|^2_a - \lambda \|u - u_h\|^2_H` behind the double order of
+convergence of Galerkin eigenvalues: the eigenvalue error is of the order of the square of the
+eigenvector error.
 
 Bounding both terms on the right gives the estimate
-`|q(v) - λ ‖j v‖²| ≤ (‖a‖ + |λ| ‖j‖²) ‖v - u‖²`
-(`TauCeti.CompactFormPair.abs_energy_sub_mul_norm_sq_le_of_mem_formEigenspace`), and dividing by
-`‖j v‖²` its form for the Rayleigh quotient `q(v) / ‖j v‖²`, whose min–max values are the
-eigenvalues (`TauCeti.CompactFormPair.abs_rayleigh_sub_le_of_mem_formEigenspace`).
+$`|q(v) - \lambda \|j v\|^2| \le (\|a\| + |\lambda| \|j\|^2) \|v - u\|^2`
+({forward}`TauCeti.CompactFormPair.abs_energy_sub_mul_norm_sq_le_of_mem_formEigenspace`), and
+dividing by $`\|j v\|^2` its form for the Rayleigh quotient $`q(v) / \|j v\|^2`, whose min–max
+values are the eigenvalues
+({forward}`TauCeti.CompactFormPair.abs_rayleigh_sub_le_of_mem_formEigenspace`).
 
 ## References
 
-* D. Boffi, *Finite element approximation of eigenvalue problems*, Acta Numerica 19 (2010),
+* D. Boffi, _Finite element approximation of eigenvalue problems_, Acta Numerica 19 (2010),
   1–120, the identity on p. 68.
-* I. Babuška and J. Osborn, *Eigenvalue problems*, in *Handbook of Numerical Analysis* II,
+* I. Babuška and J. Osborn, _Eigenvalue problems_, in _Handbook of Numerical Analysis_ II,
   North-Holland, 1991, 641–787, Lemma 9.1.
 -/
 
@@ -49,9 +56,9 @@ namespace CompactFormPair
 variable {𝕜 V H : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] {P : CompactFormPair 𝕜 V H} {lam : ℝ} {u : V}
 
-/-- **The eigenvalue defect of an approximate eigenvector is quadratic in its error.** If `u` is a
-variational eigenvector of eigenvalue `λ`, then `q(v) - λ ‖j v‖² = q(v - u) - λ ‖j (v - u)‖²` for
-every `v`. -/
+/-- *The eigenvalue defect of an approximate eigenvector is quadratic in its error.* If {lean}`u` is
+a variational eigenvector of eigenvalue $`\lambda`, then
+$`q(v) - \lambda \|j v\|^2 = q(v - u) - \lambda \|j (v - u)\|^2` for every {lean}`v`. -/
 theorem energy_sub_mul_norm_sq_eq_of_mem_formEigenspace (hu : u ∈ P.formEigenspace lam)
     (v : V) :
     P.energy v - lam * ‖P.inclusion v‖ ^ 2 =
@@ -61,15 +68,16 @@ theorem energy_sub_mul_norm_sq_eq_of_mem_formEigenspace (hu : u ∈ P.formEigens
   rw [energy_sub, map_sub, norm_sub_sq (𝕜 := 𝕜), hvu, energy_eq_of_mem_formEigenspace hu]
   ring
 
-/-- **The Rayleigh quotient error is quadratic.** If `u` is a variational eigenvector of
-eigenvalue `λ` and `‖j v‖ = 1`, then `q(v) - λ = q(v - u) - λ ‖j (v - u)‖²`. -/
+/-- *The Rayleigh quotient error is quadratic.* If {lean}`u` is a variational eigenvector of
+eigenvalue $`\lambda` and $`\|j v\| = 1`, then
+$`q(v) - \lambda = q(v - u) - \lambda \|j (v - u)\|^2`. -/
 theorem rayleigh_error_eq_quadratic (hu : u ∈ P.formEigenspace lam) {v : V}
     (hv : ‖P.inclusion v‖ = 1) :
     P.energy v - lam = P.energy (v - u) - lam * ‖P.inclusion (v - u)‖ ^ 2 := by
   simpa [hv] using energy_sub_mul_norm_sq_eq_of_mem_formEigenspace hu v
 
-/-- If `u` is a variational eigenvector of eigenvalue `λ`, then
-`|q(v) - λ ‖j v‖²| ≤ (‖a‖ + |λ| ‖j‖²) ‖v - u‖²` for every `v`. -/
+/-- If {lean}`u` is a variational eigenvector of eigenvalue $`\lambda`, then
+$`|q(v) - \lambda \|j v\|^2| \le (\|a\| + |\lambda| \|j\|^2) \|v - u\|^2` for every {lean}`v`. -/
 theorem abs_energy_sub_mul_norm_sq_le_of_mem_formEigenspace (hu : u ∈ P.formEigenspace lam)
     (v : V) :
     |P.energy v - lam * ‖P.inclusion v‖ ^ 2| ≤
@@ -87,9 +95,10 @@ theorem abs_energy_sub_mul_norm_sq_le_of_mem_formEigenspace (hu : u ∈ P.formEi
         exact P.abs_energy_le _
     _ = _ := by ring
 
-/-- **The Rayleigh quotient error is bounded by the squared error.** If `u` is a variational
-eigenvector of eigenvalue `λ`, then the Rayleigh quotient of every `v` with `j v ≠ 0` satisfies
-`|q(v) / ‖j v‖² - λ| ≤ (‖a‖ + |λ| ‖j‖²) ‖v - u‖² / ‖j v‖²`. -/
+/-- *The Rayleigh quotient error is bounded by the squared error.* If {lean}`u` is a variational
+eigenvector of eigenvalue $`\lambda`, then the Rayleigh quotient of every {lean}`v` with
+$`j v \ne 0` satisfies
+$`|q(v) / \|j v\|^2 - \lambda| \le (\|a\| + |\lambda| \|j\|^2) \|v - u\|^2 / \|j v\|^2`. -/
 theorem abs_rayleigh_sub_le_of_mem_formEigenspace (hu : u ∈ P.formEigenspace lam) {v : V}
     (hv : v ≠ 0) :
     |P.energy v / ‖P.inclusion v‖ ^ 2 - lam| ≤

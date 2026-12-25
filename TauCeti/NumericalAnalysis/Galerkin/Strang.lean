@@ -8,51 +8,62 @@ module
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import TauCeti.Analysis.Normed.Group.Basic
 public import TauCeti.Analysis.Normed.Operator.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Strang lemmas
 
-A Galerkin method is *perturbed* when the discrete problem uses a form or data that differ from
-the exact ones (numerical quadrature, approximate geometry), and *nonconforming* when the discrete
-trial space does not lie in the space of the exact solution (Crouzeix–Raviart elements,
-discontinuous Galerkin methods). The Strang lemmas bound the error of such methods by an
-approximation error plus a consistency error measuring how far the exact solution is from solving
-the discrete problem. Bilinear forms are bundled as `A : V →L[𝕜] StrongDual 𝕜 W`, so that
-`A v w = a(v, w)`, and stability is an inf-sup condition `α ‖v‖ ≤ ‖A_h v‖` with an explicit
-constant `α > 0`.
+A Galerkin method is _perturbed_ when the discrete problem uses a form or data that differ from the
+exact ones (numerical quadrature, approximate geometry), and _nonconforming_ when the discrete trial
+space does not lie in the space of the exact solution (Crouzeix–Raviart elements, discontinuous
+Galerkin methods). The Strang lemmas bound the error of such methods by an approximation error plus
+a consistency error measuring how far the exact solution is from solving the discrete problem.
+Bilinear forms are bundled as $`A`, a continuous $`\Bbbk`-linear map from $`V` to the strong dual of
+$`W`, so that $`A(v)(w) = a(v, w)`, and stability is an inf-sup condition
+$`\alpha \|v\| \le \|A_h v\|` with an explicit constant $`\alpha > 0`.
 
 ## Main results
 
-* `ContinuousLinearMap.norm_sub_le_strang_first`: the **first Strang lemma**. If `A u = ℓ`, and
-  `u_h ∈ X` solves a perturbed discrete problem `A_h u_h = ℓ_h` posed with a form
-  `A_h : X →L[𝕜] Y⋆` that is stable with constant `α`, then for every `v ∈ X`,
-  `‖u - u_h‖ ≤ (1 + ‖A‖ / α) ‖u - v‖ + ‖ℓ_h - ℓ|_Y + (A v)|_Y - A_h v‖ / α`.
-* `ContinuousLinearMap.norm_sub_le_strang_second`: the **second Strang lemma**. If the trial
-  space `X_h` is a subspace of a larger space `Z` containing `u`, and `A_h : Z →L[𝕜] W⋆` is stable
-  on `X_h`, then `A_h u_h = ℓ_h` gives
-  `‖u - u_h‖ ≤ (1 + ‖A_h‖ / α) * infDist u X_h + ‖ℓ_h - A_h u‖ / α`.
-* `Submodule.norm_sub_sq_le_strang_energy` and `Submodule.norm_sub_le_strang_energy`: **Strang's
-  lemma in the energy inner product**. In an inner product space, for every `u` and every `u_h`
-  in a subspace `X_h`,
-  `‖u - u_h‖ ^ 2 ≤ infDist u X_h ^ 2 + ‖⟪u - u_h, ·⟫|_{X_h}‖ ^ 2`, and hence
-  `‖u - u_h‖ ≤ infDist u X_h + ‖⟪u - u_h, ·⟫|_{X_h}‖`.
+* {forward}`ContinuousLinearMap.norm_sub_le_strang_first`: the *first Strang lemma*. If
+  $`A u = \mathcal{l}`, and $`u_h \in X` solves a perturbed discrete problem
+  $`A_h u_h = \mathcal{l}_h` posed with a form $`A_h`, a continuous $`\Bbbk`-linear map from $`X` to
+  $`Y^\star`, that is stable with constant $`\alpha`, then for every $`v \in X`,
+  $`\|u - u_h\| \le (1 + \|A\| / \alpha) \|u - v\| + \|\mathcal{l}_h - \mathcal{l}|_Y + (A v)|_Y - A_h v\| / \alpha`.
+* {forward}`ContinuousLinearMap.norm_sub_le_strang_second`: the *second Strang lemma*. If the trial
+  space $`X_h` is a subspace of a larger space $`Z` containing $`u`, and $`A_h`, a continuous
+  $`\Bbbk`-linear map from $`Z` to $`W^\star`, is stable on $`X_h`, then $`A_h u_h = \mathcal{l}_h`
+  gives
+  $`\|u - u_h\| \le (1 + \|A_h\| / \alpha) \cdot \operatorname{infDist}(u, X_h) + \|\mathcal{l}_h - A_h u\| / \alpha`.
+* {forward}`Submodule.norm_sub_sq_le_strang_energy` and
+  {forward}`Submodule.norm_sub_le_strang_energy`: *Strang's lemma in the energy inner product*. In
+  an inner product space, for every $`u` and every $`u_h` in a subspace $`X_h`,
+  $`\|u - u_h\|^2 \le \operatorname{infDist}(u, X_h)^2 + \|\langle u - u_h, \cdot\rangle|_{X_h}\|^2`,
+  and hence
+  $`\|u - u_h\| \le \operatorname{infDist}(u, X_h) + \|\langle u - u_h, \cdot\rangle|_{X_h}\|`.
 
 None of these results needs completeness or finite dimension.
 
 ## References
 
-* Prior formalization: [lean-NASC](https://github.com/bjbraams/lean-NASC), commit `8efdbf7`,
-  `NASC/Galerkin.lean`, `NASC.norm_galerkinError_le_strang` (first Strang lemma). The proofs here
+* Prior formalization: [lean-NASC](https://github.com/bjbraams/lean-NASC), commit
+  [8efdbf7][leanNASC-8efdbf7], [NASC/Galerkin.lean][Galerkin],
+  [NASC.norm\_galerkinError\_le\_strang][Galerkin-122] (first Strang lemma). The proofs here
   were written independently from the textbook arguments below.
 
 * A. Ern and J.-L. Guermond, *Finite Elements II: Galerkin Approximation, Elliptic and Mixed
   PDEs*, Springer, 2021: Lemma 27.12 (the first Strang lemma) and Lemma 27.15 (the second
   Strang lemma).
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer, 2008, (10.1.9) (Strang's lemma in the energy norm).
-* G. Strang, *Variational crimes in the finite element method*, in *The Mathematical Foundations
+* G. Strang, _Variational crimes in the finite element method_, in *The Mathematical Foundations
   of the Finite Element Method with Applications to Partial Differential Equations*, Academic
   Press, 1972, pp. 689–710.
+
+[leanNASC-8efdbf7]: https://github.com/bjbraams/lean-NASC/tree/8efdbf7f67c0737f3a53a409e7c9b200b24c4896
+[Galerkin]: https://github.com/bjbraams/lean-NASC/blob/8efdbf7f67c0737f3a53a409e7c9b200b24c4896/NASC/Galerkin.lean
+[Galerkin-122]: https://github.com/bjbraams/lean-NASC/blob/8efdbf7f67c0737f3a53a409e7c9b200b24c4896/NASC/Galerkin.lean#L122
 -/
 
 public section
@@ -65,11 +76,13 @@ namespace ContinuousLinearMap
 variable {𝕜 V W : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup V] [NormedSpace 𝕜 V] [SeminormedAddCommGroup W] [NormedSpace 𝕜 W]
 
-/-- **The first Strang lemma.** Let `A u = ℓ`, and let `u_h` in the trial space `X` solve the
-perturbed discrete problem `A_h u_h = ℓ_h`, posed with a form `A_h : X →L[𝕜] Y⋆` on a test space
-`Y` and stable with constant `α > 0`: `α ‖v‖ ≤ ‖A_h v‖` for `v ∈ X`. Then for every `v ∈ X`
-the error is bounded by an approximation error and a consistency error,
-`‖u - u_h‖ ≤ (1 + ‖A‖ / α) ‖u - v‖ + ‖ℓ_h - ℓ|_Y + (A v)|_Y - A_h v‖ / α`. -/
+/-- *The first Strang lemma.* Let {lean}`A u = ℓ`, and let $`u_h` in the trial space {lean}`X` solve
+the perturbed discrete problem $`A_h u_h = \mathcal{l}_h`, posed with a form $`A_h`, a continuous
+$`\Bbbk`-linear map from $`X` to $`Y^\star`, on a test space {lean}`Y` and stable with constant
+$`\alpha > 0`: $`\alpha \|v\| \le \|A_h v\|` for $`v \in X`. Then for every $`v \in X` the error is
+bounded by an approximation error and a consistency error,
+$`\|u - u_h\| \le (1 + \|A\| / \alpha) \|u - v\| + \|\mathcal{l}_h - \mathcal{l}|_Y + (A v)|_Y - A_h v\| / \alpha`.
+-/
 theorem norm_sub_le_strang_first (A : V →L[𝕜] StrongDual 𝕜 W) (X : Submodule 𝕜 V)
     (Y : Submodule 𝕜 W) (Ah : X →L[𝕜] StrongDual 𝕜 Y) {α : ℝ} (hα : 0 < α)
     (hstab : ∀ v : X, α * ‖v‖ ≤ ‖Ah v‖) {u : V} {uh : X} {ℓ : StrongDual 𝕜 W}
@@ -92,11 +105,12 @@ theorem norm_sub_le_strang_first (A : V →L[𝕜] StrongDual 𝕜 W) (X : Submo
       rw [hsplit]
       exact (norm_add_le _ _).trans (add_le_add_right hres _)
 
-/-- **The second Strang lemma.** Let the trial space `X_h` be a subspace of a normed space `Z`
-containing the exact solution `u`, and let `A_h : Z →L[𝕜] W⋆` be stable on `X_h` with constant
-`α > 0`: `α ‖v‖ ≤ ‖A_h v‖` for `v ∈ X_h`. If `u_h ∈ X_h` solves `A_h u_h = ℓ_h`, then
-`‖u - u_h‖ ≤ (1 + ‖A_h‖ / α) * infDist u X_h + ‖ℓ_h - A_h u‖ / α`. The last term is the
-consistency error: it vanishes when `u` solves the discrete equations. -/
+/-- *The second Strang lemma.* Let the trial space $`X_h` be a subspace of a normed space {lean}`Z`
+containing the exact solution {lean}`u`, and let $`A_h`, a continuous $`\Bbbk`-linear map from $`Z`
+to $`W^\star`, be stable on $`X_h` with constant $`\alpha > 0`: $`\alpha \|v\| \le \|A_h v\|` for
+$`v \in X_h`. If $`u_h \in X_h` solves $`A_h u_h = \mathcal{l}_h`, then
+$`\|u - u_h\| \le (1 + \|A_h\| / \alpha) \cdot \operatorname{infDist}(u, X_h) + \|\mathcal{l}_h - A_h u\| / \alpha`.
+The last term is the consistency error: it vanishes when {lean}`u` solves the discrete equations. -/
 theorem norm_sub_le_strang_second {Z : Type*} [SeminormedAddCommGroup Z] [NormedSpace 𝕜 Z]
     (Ah : Z →L[𝕜] StrongDual 𝕜 W) (Xh : Submodule 𝕜 Z) {α : ℝ} (hα : 0 < α)
     (hstab : ∀ v : Xh, α * ‖v‖ ≤ ‖Ah v‖) (u : Z) {uh : Xh} {ℓh : StrongDual 𝕜 W}
@@ -130,10 +144,11 @@ namespace Submodule
 
 variable {𝕜 Z : Type*} [RCLike 𝕜] [SeminormedAddCommGroup Z] [InnerProductSpace 𝕜 Z]
 
-/-- **Strang's lemma in the energy inner product**, squared form. In an inner product space, for
-every `u` and every `u_h` in a subspace `X_h`, the error is bounded by the best approximation
-error and the norm of the restriction of `⟪u - u_h, ·⟫` to `X_h`:
-`‖u - u_h‖ ^ 2 ≤ infDist u X_h ^ 2 + ‖⟪u - u_h, ·⟫|_{X_h}‖ ^ 2`. -/
+/-- *Strang's lemma in the energy inner product*, squared form. In an inner product space, for every
+{lean}`u` and every $`u_h` in a subspace $`X_h`, the error is bounded by the best approximation
+error and the norm of the restriction of $`\langle u - u_h, \cdot\rangle` to $`X_h`:
+$`\|u - u_h\|^2 \le \operatorname{infDist}(u, X_h)^2 + \|\langle u - u_h, \cdot\rangle|_{X_h}\|^2`.
+-/
 theorem norm_sub_sq_le_strang_energy (Xh : Submodule 𝕜 Z) (u : Z) (uh : Xh) :
     ‖u - uh‖ ^ 2 ≤
       infDist u (Xh : Set Z) ^ 2 + ‖(innerSL 𝕜 (u - uh)).comp Xh.subtypeL‖ ^ 2 := by
@@ -159,12 +174,13 @@ theorem norm_sub_sq_le_strang_energy (Xh : Submodule 𝕜 Z) (u : Z) (uh : Xh) :
   have := (Real.sqrt_le_left infDist_nonneg).1 hinf
   linarith
 
-/-- **Strang's lemma in the energy inner product.** In an inner product space, for every `u` and
-every `u_h` in a subspace `X_h`,
-`‖u - u_h‖ ≤ infDist u X_h + ‖⟪u - u_h, ·⟫|_{X_h}‖`. When the norm is the energy norm of a
-discrete symmetric coercive form `a_h`, and `u_h` solves the discrete equations with load
-`ℓ_h`, the restricted functional is the consistency residual `v ↦ a_h(u, v) - ℓ_h(v)`.
-See `Submodule.norm_sub_sq_le_strang_energy` for the sharper squared form. -/
+/-- *Strang's lemma in the energy inner product.* In an inner product space, for every {lean}`u` and
+every $`u_h` in a subspace $`X_h`,
+$`\|u - u_h\| \le \operatorname{infDist}(u, X_h) + \|\langle u - u_h, \cdot\rangle|_{X_h}\|`. When
+the norm is the energy norm of a discrete symmetric coercive form $`a_h`, and $`u_h` solves the
+discrete equations with load $`\mathcal{l}_h`, the restricted functional is the consistency residual
+$`v \mapsto a_h(u, v) - \mathcal{l}_h(v)`. See {name}`Submodule.norm_sub_sq_le_strang_energy` for
+the sharper squared form. -/
 theorem norm_sub_le_strang_energy (Xh : Submodule 𝕜 Z) (u : Z) (uh : Xh) :
     ‖u - uh‖ ≤ infDist u (Xh : Set Z) + ‖(innerSL 𝕜 (u - uh)).comp Xh.subtypeL‖ := by
   have h := Xh.norm_sub_sq_le_strang_energy u uh

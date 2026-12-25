@@ -9,40 +9,44 @@ public import TauCeti.NumberTheory.Transcendental.AlgebraicLogs
 
 import Mathlib.Analysis.Complex.IsIntegral
 import TauCeti.NumberTheory.Transcendental.GelfondSchneider.Gelfond.Theorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Consequences of the Gelfond–Schneider theorem
 
 This file derives the two classical corollaries of the Gelfond–Schneider theorem
-`TauCeti.transcendental_exp_mul`, which says that `exp (β λ)` is transcendental whenever `λ ≠ 0`,
-`exp λ` is algebraic and `β` is algebraic and irrational.
+{name}`TauCeti.transcendental_exp_mul`, which says that $`\exp(\beta \lambda)` is transcendental
+whenever $`\lambda \ne 0`, $`\exp(\lambda)` is algebraic and $`\beta` is algebraic and irrational.
 
-* Taking `λ = πi` and `β = -iα`: if `α` is algebraic and not a rational multiple of `i`, then
-  `exp (π α)` is transcendental. For `α = 1` this is the transcendence of Gelfond's constant
-  `e ^ π`.
-* Two logarithms of algebraic numbers that are linearly independent over `ℚ` are linearly
+* Taking $`\lambda = \pi i` and $`\beta = -i\alpha`: if $`\alpha` is algebraic and not a rational
+  multiple of $`i`, then $`\exp(\pi(\alpha))` is transcendental. For $`\alpha = 1` this is the
+  transcendence of Gelfond's constant $`e^{\pi}`.
+* Two logarithms of algebraic numbers that are linearly independent over $`\mathbb{Q}` are linearly
   independent over the algebraic numbers. This is the case of two logarithms of Baker's theorem.
 
-Here a logarithm of an algebraic number is an element of the `ℚ`-subspace
-`TauCeti.algebraicLogs` of complex numbers `λ` with `exp λ` algebraic; every branch of the
-logarithm is allowed.
+Here a logarithm of an algebraic number is an element of the $`\mathbb{Q}`-subspace
+{name}`TauCeti.algebraicLogs` of complex numbers $`\lambda` with $`\exp(\lambda)` algebraic; every
+branch of the logarithm is allowed.
 
 ## Main results
 
-* `TauCeti.transcendental_exp_pi_mul`: `exp (π α)` is transcendental for algebraic `α` that is not
-  a rational multiple of `i`.
-* `TauCeti.transcendental_exp_pi`: `e ^ π` is transcendental.
-* `TauCeti.mul_add_mul_ne_zero_of_linearIndependent`: if `λ₁, λ₂ ∈ 𝓛` are linearly independent
-  over `ℚ`, then `β₁ λ₁ + β₂ λ₂ ≠ 0` for algebraic `β₁, β₂`, not both zero.
-* `TauCeti.linearIndependent_integralClosure_iff_of_mem_algebraicLogs`: two elements of `𝓛` are
-  linearly independent over the algebraic numbers if and only if they are linearly independent
-  over `ℚ`.
+* {forward}`TauCeti.transcendental_exp_pi_mul`: $`\exp(\pi(\alpha))` is transcendental for algebraic
+  $`\alpha` that is not a rational multiple of $`i`.
+* {forward}`TauCeti.transcendental_exp_pi`: $`e^{\pi}` is transcendental.
+* {forward}`TauCeti.mul_add_mul_ne_zero_of_linearIndependent`: if
+  $`\lambda_1, \lambda_2 \in \mathcal{L}` are linearly independent over $`\mathbb{Q}`, then
+  $`\beta_1 \lambda_1 + \beta_2 \lambda_2 \ne 0` for algebraic $`\beta_1, \beta_2`, not both zero.
+* {forward}`TauCeti.linearIndependent_integralClosure_iff_of_mem_algebraicLogs`: two elements of
+  $`\mathcal{L}` are linearly independent over the algebraic numbers if and only if they are
+  linearly independent over $`\mathbb{Q}`.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), ch. 4, §4.3, Corollaries 4.17
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), ch. 4, §4.3, Corollaries 4.17
   and 4.18.
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Springer (2000),
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Springer (2000),
   §1.1, Theorem 1.4.
 -/
 
@@ -52,8 +56,8 @@ open Complex
 
 namespace TauCeti
 
-/-- **Transcendence of `exp (π α)`.** If `α` is an algebraic number that is not a rational
-multiple of `i`, then `exp (π α)` is transcendental. -/
+/-- *Transcendence of $`\exp(\pi(\alpha))`.* If {lean}`α` is an algebraic number that is not a
+rational multiple of $`i`, then $`\exp(\pi(\alpha))` is transcendental. -/
 theorem transcendental_exp_pi_mul {α : ℂ} (hα : IsAlgebraic ℚ α) (hαI : ∀ q : ℚ, α ≠ q * I) :
     Transcendental ℚ (exp (Real.pi * α)) := by
   -- Apply the Gelfond–Schneider theorem to `λ = πi` and `β = -iα`, so that `β λ = π α`.
@@ -65,13 +69,14 @@ theorem transcendental_exp_pi_mul {α : ℂ} (hα : IsAlgebraic ℚ α) (hαI : 
   simpa only [hexp] using
     transcendental_exp_mul hl (mem_algebraicLogs.1 pi_mul_I_mem_algebraicLogs) hβ hirr
 
-/-- **Gelfond's constant `e ^ π` is transcendental.** -/
+/-- *Gelfond's constant $`e^{\pi}` is transcendental.* -/
 theorem transcendental_exp_pi : Transcendental ℚ (Real.exp Real.pi) := by
   rw [← transcendental_algebraMap_iff (algebraMap ℝ ℂ).injective]
   simpa using transcendental_exp_pi_mul isAlgebraic_one fun q h ↦ by simpa using congrArg re h
 
-/-- **Gelfond–Schneider for two logarithms.** If `λ₁, λ₂ ∈ 𝓛` are linearly independent over `ℚ`,
-then `β₁ λ₁ + β₂ λ₂ ≠ 0` for all algebraic numbers `β₁, β₂` that are not both zero. -/
+/-- *Gelfond–Schneider for two logarithms.* If $`\lambda_1, \lambda_2 \in \mathcal{L}` are linearly
+independent over $`\mathbb{Q}`, then $`\beta_1 \lambda_1 + \beta_2 \lambda_2 \ne 0` for all
+algebraic numbers $`\beta_1, \beta_2` that are not both zero. -/
 theorem mul_add_mul_ne_zero_of_linearIndependent {l₁ l₂ β₁ β₂ : ℂ} (hl₁ : l₁ ∈ algebraicLogs)
     (hl₂ : l₂ ∈ algebraicLogs) (hl : LinearIndependent ℚ ![l₁, l₂]) (hβ₁ : IsAlgebraic ℚ β₁)
     (hβ₂ : IsAlgebraic ℚ β₂) (hβ : β₁ ≠ 0 ∨ β₂ ≠ 0) : β₁ * l₁ + β₂ * l₂ ≠ 0 := by
@@ -98,8 +103,9 @@ theorem mul_add_mul_ne_zero_of_linearIndependent {l₁ l₂ β₁ β₂ : ℂ} (
     rw [mem_algebraicLogs, hl₂β] at hl₂
     exact transcendental_exp_mul h₁ (mem_algebraicLogs.1 hl₁) hβalg (fun q ↦ (hq ⟨q, ·⟩)) hl₂
 
-/-- Two logarithms of algebraic numbers `λ₁, λ₂ ∈ 𝓛` are linearly independent over the algebraic
-numbers if and only if they are linearly independent over `ℚ`. -/
+/-- Two logarithms of algebraic numbers $`\lambda_1, \lambda_2 \in \mathcal{L}` are linearly
+independent over the algebraic numbers if and only if they are linearly independent over
+$`\mathbb{Q}`. -/
 theorem linearIndependent_integralClosure_iff_of_mem_algebraicLogs {l₁ l₂ : ℂ}
     (hl₁ : l₁ ∈ algebraicLogs) (hl₂ : l₂ ∈ algebraicLogs) :
     LinearIndependent (integralClosure ℚ ℂ) ![l₁, l₂] ↔ LinearIndependent ℚ ![l₁, l₂] := by

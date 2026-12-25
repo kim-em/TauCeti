@@ -10,45 +10,51 @@ public import TauCeti.NumericalAnalysis.FiniteElement.Lagrange.Space
 public import TauCeti.Analysis.Sobolev.W1p.Restriction
 import TauCeti.Analysis.Convex.Combination
 import TauCeti.Analysis.Convex.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev conformity of Lagrange finite element spaces
 
-A function of the Lagrange space `TauCeti.SimplicialMesh.lagrangeSpace` of a simplicial mesh is a
-polynomial on each closed cell, hence Lipschitz on each closed cell with a common constant. By the
-conformity of piecewise Lipschitz functions it is therefore, for every `1 ≤ p ≤ ∞`, the value of
-an element of `W^{1,p}` of the open mesh domain, whose weak gradient is its classical gradient,
-and, if it vanishes on the frontier of the mesh region and `p < ∞`, of an element of `W^{1,p}_0`.
-This is what makes the Lagrange spaces the discrete spaces of a conforming Galerkin method for
-second-order elliptic problems.
+A function of the Lagrange space {name}`TauCeti.SimplicialMesh.lagrangeSpace` of a simplicial mesh
+is a polynomial on each closed cell, hence Lipschitz on each closed cell with a common constant. By
+the conformity of piecewise Lipschitz functions it is therefore, for every $`1 \le p \le \infty`,
+the value of an element of $`W^{1,p}` of the open mesh domain, whose weak gradient is its classical
+gradient, and, if it vanishes on the frontier of the mesh region and $`p < \infty`, of an element of
+$`W^{1,p}_0`. This is what makes the Lagrange spaces the discrete spaces of a conforming Galerkin
+method for second-order elliptic problems.
 
-The Sobolev functions on an open set `Ω` represented by Lagrange functions form the submodule
-`TauCeti.SimplicialMesh.lagrangeSubmoduleW1p` of `W^{1,p}(Ω)`, and those of `W^{1,p}_0(Ω)` form
-`TauCeti.SimplicialMesh.lagrangeSubmoduleW1p0`. Both are finite-dimensional, so the Galerkin
-problem in them is a square linear system. Since a Lagrange function is determined by its values
-almost everywhere on the open mesh domain
-(`TauCeti.SimplicialMesh.eq_of_ae_eq_of_mem_lagrangeSpace`), its Sobolev version gives a linear
-equivalence between the Lagrange space and `lagrangeSubmoduleW1p`.
+The Sobolev functions on an open set $`\Omega` represented by Lagrange functions form the submodule
+{forward}`TauCeti.SimplicialMesh.lagrangeSubmoduleW1p` of $`W^{1,p}(\Omega)`, and those of
+$`W^{1,p}_0(\Omega)` form {forward}`TauCeti.SimplicialMesh.lagrangeSubmoduleW1p0`. Both are
+finite-dimensional, so the Galerkin problem in them is a square linear system. Since a Lagrange
+function is determined by its values almost everywhere on the open mesh domain
+({name}`TauCeti.SimplicialMesh.eq_of_ae_eq_of_mem_lagrangeSpace`), its Sobolev version gives a
+linear equivalence between the Lagrange space and
+{forward (full := TauCeti.SimplicialMesh.lagrangeSubmoduleW1p)}`lagrangeSubmoduleW1p`.
 
 ## Main results
 
-* `TauCeti.SimplicialMesh.exists_W1p_of_mem_lagrangeSpace`: a Lagrange function is the value of
-  an element of `W^{1,p}` of the open mesh domain, with its classical gradient as weak gradient.
-* `TauCeti.SimplicialMesh.exists_W1p0_of_mem_lagrangeSpace`: for `p < ∞`, a Lagrange function
-  vanishing on the frontier of the mesh region is the value of an element of `W^{1,p}_0`.
-* `TauCeti.SimplicialMesh.lagrangeSubmoduleW1p`, `TauCeti.SimplicialMesh.lagrangeSubmoduleW1p0`:
-  the Lagrange finite element functions in `W^{1,p}(Ω)` and in `W^{1,p}_0(Ω)`, both
-  finite-dimensional.
-* `TauCeti.SimplicialMesh.lagrangeEquivW1p`: the linear equivalence between the Lagrange space
-  and `lagrangeSubmoduleW1p` of the open mesh domain, so that at positive degree the dimension of
-  `lagrangeSubmoduleW1p` is the number of global nodes
-  (`TauCeti.SimplicialMesh.finrank_lagrangeSubmoduleW1p`).
+* {forward}`TauCeti.SimplicialMesh.exists_W1p_of_mem_lagrangeSpace`: a Lagrange function is the
+  value of an element of $`W^{1,p}` of the open mesh domain, with its classical gradient as weak
+  gradient.
+* {forward}`TauCeti.SimplicialMesh.exists_W1p0_of_mem_lagrangeSpace`: for $`p < \infty`, a Lagrange
+  function vanishing on the frontier of the mesh region is the value of an element of $`W^{1,p}_0`.
+* {forward}`TauCeti.SimplicialMesh.lagrangeSubmoduleW1p`,
+  {forward}`TauCeti.SimplicialMesh.lagrangeSubmoduleW1p0`: the Lagrange finite element functions in
+  $`W^{1,p}(\Omega)` and in $`W^{1,p}_0(\Omega)`, both finite-dimensional.
+* {forward}`TauCeti.SimplicialMesh.lagrangeEquivW1p`: the linear equivalence between the Lagrange
+  space and {forward (full := TauCeti.SimplicialMesh.lagrangeSubmoduleW1p)}`lagrangeSubmoduleW1p` of
+  the open mesh domain, so that at positive degree the dimension of
+  {forward (full := TauCeti.SimplicialMesh.lagrangeSubmoduleW1p)}`lagrangeSubmoduleW1p` is the
+  number of global nodes ({forward}`TauCeti.SimplicialMesh.finrank_lagrangeSubmoduleW1p`).
 
 ## References
 
-* A. Ern and J.-L. Guermond, *Finite Elements I: Approximation and Interpolation*, Springer,
+* A. Ern and J.-L. Guermond, _Finite Elements I: Approximation and Interpolation_, Springer,
   2021, Theorem 18.8.
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer, 2008, Section 3.3, (3.3.17).
 -/
 
@@ -74,8 +80,8 @@ theorem exists_lipschitzOnWith_of_mem_lagrangeSpace (hf : f ∈ M.lagrangeSpace 
 
 variable {Ω : Opens (EuclideanSpace ℝ (Fin d))} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Conformity of the Lagrange space in `W^{1,p}`.** A Lagrange function is the value of an
-element of `W^{1,p}` of the open mesh domain, for every `1 ≤ p ≤ ∞`, and its weak gradient is its
+/-- *Conformity of the Lagrange space in $`W^{1,p}`.* A Lagrange function is the value of an element
+of $`W^{1,p}` of the open mesh domain, for every $`1 \le p \le \infty`, and its weak gradient is its
 classical gradient almost everywhere. Ern–Guermond I, Theorem 18.8; Brenner–Scott (3.3.17). -/
 theorem exists_W1p_of_mem_lagrangeSpace (hf : f ∈ M.lagrangeSpace k) :
     ∃ u : W1p volume M.domainOpens p, W1p.value u =ᵐ[volume.restrict M.domainOpens] f ∧
@@ -83,9 +89,9 @@ theorem exists_W1p_of_mem_lagrangeSpace (hf : f ∈ M.lagrangeSpace k) :
   obtain ⟨K, hK⟩ := M.exists_lipschitzOnWith_of_mem_lagrangeSpace hf
   exact M.exists_W1p_of_lipschitzOnWith hK
 
-/-- **Conformity of the Lagrange space in `W^{1,p}_0`.** For `1 ≤ p < ∞`, a Lagrange function that
-vanishes on the frontier of the mesh region is the value of an element of `W^{1,p}_0` of the open
-mesh domain, and its weak gradient is its classical gradient almost everywhere. -/
+/-- *Conformity of the Lagrange space in $`W^{1,p}_0`.* For $`1 \le p < \infty`, a Lagrange function
+that vanishes on the frontier of the mesh region is the value of an element of $`W^{1,p}_0` of the
+open mesh domain, and its weak gradient is its classical gradient almost everywhere. -/
 theorem exists_W1p0_of_mem_lagrangeSpace (hp : p ≠ ∞) (hf : f ∈ M.lagrangeSpace k)
     (h0 : EqOn f 0 (frontier M.domain)) :
     ∃ u : W1p0 volume M.domainOpens p,
@@ -96,8 +102,9 @@ theorem exists_W1p0_of_mem_lagrangeSpace (hp : p ≠ ∞) (hf : f ∈ M.lagrange
 
 variable (k Ω p)
 
-/-- The Lagrange finite element functions in `W^{1,p}(Ω)`: the Sobolev functions on `Ω` whose
-value is almost everywhere on `Ω` a function of the Lagrange space of degree `k` of the mesh. -/
+/-- The Lagrange finite element functions in $`W^{1,p}(\Omega)`: the Sobolev functions on {lean}`Ω`
+whose value is almost everywhere on {lean}`Ω` a function of the Lagrange space of degree {lean}`k`
+of the mesh. -/
 def lagrangeSubmoduleW1p : Submodule ℝ (W1p volume Ω p) where
   carrier := {u | ∃ v ∈ M.lagrangeSpace k, W1p.value u =ᵐ[volume.restrict (Ω : Set _)] v}
   zero_mem' := ⟨0, zero_mem _, W1p.value_zero_ae⟩
@@ -108,30 +115,30 @@ def lagrangeSubmoduleW1p : Submodule ℝ (W1p volume Ω p) where
     rintro c u ⟨v, hv, huv⟩
     exact ⟨c • v, Submodule.smul_mem _ c hv, W1p.value_smul_ae_of_ae_eq c huv⟩
 
-/-- The Lagrange finite element functions in `W^{1,p}_0(Ω)`: the elements of `W^{1,p}_0(Ω)`
-lying in `TauCeti.SimplicialMesh.lagrangeSubmoduleW1p`. -/
+/-- The Lagrange finite element functions in $`W^{1,p}_0(\Omega)`: the elements of
+$`W^{1,p}_0(\Omega)` lying in {name}`TauCeti.SimplicialMesh.lagrangeSubmoduleW1p`. -/
 def lagrangeSubmoduleW1p0 : Submodule ℝ (W1p0 volume Ω p) :=
   (M.lagrangeSubmoduleW1p k Ω p).comap (W1p0 volume Ω p).subtype
 
 variable {k Ω p}
 
-/-- Membership in `lagrangeSubmoduleW1p`: the value is almost everywhere on `Ω` a Lagrange
-function. -/
+/-- Membership in {name}`lagrangeSubmoduleW1p`: the value is almost everywhere on {lean}`Ω` a
+Lagrange function. -/
 theorem mem_lagrangeSubmoduleW1p_iff {u : W1p volume Ω p} :
     u ∈ M.lagrangeSubmoduleW1p k Ω p ↔
       ∃ v ∈ M.lagrangeSpace k, W1p.value u =ᵐ[volume.restrict (Ω : Set _)] v :=
   Iff.rfl
 
-/-- Membership in `lagrangeSubmoduleW1p0`: the underlying element of `W^{1,p}(Ω)` lies in
-`lagrangeSubmoduleW1p`. -/
+/-- Membership in {name}`lagrangeSubmoduleW1p0`: the underlying element of $`W^{1,p}(\Omega)` lies
+in {name}`lagrangeSubmoduleW1p`. -/
 @[simp]
 theorem mem_lagrangeSubmoduleW1p0_iff {u : W1p0 volume Ω p} :
     u ∈ M.lagrangeSubmoduleW1p0 k Ω p ↔
       (u : W1p volume Ω p) ∈ M.lagrangeSubmoduleW1p k Ω p :=
   Iff.rfl
 
-/-- The Lagrange finite element functions in `W^{1,p}(Ω)` form a finite-dimensional space, for
-every open set `Ω`. -/
+/-- The Lagrange finite element functions in $`W^{1,p}(\Omega)` form a finite-dimensional space, for
+every open set {lean}`Ω`. -/
 instance finiteDimensional_lagrangeSubmoduleW1p :
     FiniteDimensional ℝ (M.lagrangeSubmoduleW1p k Ω p) := by
   -- The pairs `(v, u)` of a Lagrange function and a Sobolev function with value `v` on `Ω` form
@@ -154,8 +161,8 @@ instance finiteDimensional_lagrangeSubmoduleW1p :
   rintro u ⟨v, hv, huv⟩
   exact ⟨(⟨v, hv⟩, u), huv, rfl⟩
 
-/-- The Lagrange finite element functions in `W^{1,p}_0(Ω)` form a finite-dimensional space, for
-every open set `Ω`. -/
+/-- The Lagrange finite element functions in $`W^{1,p}_0(\Omega)` form a finite-dimensional space,
+for every open set {lean}`Ω`. -/
 instance finiteDimensional_lagrangeSubmoduleW1p0 :
     FiniteDimensional ℝ (M.lagrangeSubmoduleW1p0 k Ω p) :=
   FiniteDimensional.of_injective (V₂ := M.lagrangeSubmoduleW1p k Ω p)
@@ -164,9 +171,9 @@ instance finiteDimensional_lagrangeSubmoduleW1p0 :
     fun _ _ h => Subtype.ext (Subtype.ext (Subtype.ext_iff.mp h :))
 
 variable (p) in
-/-- The Sobolev version of a Lagrange function: an element of `W^{1,p}` of the open mesh domain
+/-- The Sobolev version of a Lagrange function: an element of $`W^{1,p}` of the open mesh domain
 whose value is almost everywhere the function; bundled as
-`TauCeti.SimplicialMesh.lagrangeEquivW1p`. -/
+{forward}`TauCeti.SimplicialMesh.lagrangeEquivW1p`. -/
 private def lagrangeW1p (v : M.lagrangeSpace k) : W1p volume M.domainOpens p :=
   (M.exists_W1p_of_mem_lagrangeSpace v.property).choose
 
@@ -179,8 +186,8 @@ private theorem gradient_lagrangeW1p_ae (v : M.lagrangeSpace k) :
   (M.exists_W1p_of_mem_lagrangeSpace v.property).choose_spec.2
 
 variable (k p) in
-/-- `TauCeti.SimplicialMesh.lagrangeW1p` as a linear map into `lagrangeSubmoduleW1p` of the open
-mesh domain. -/
+/-- {name}`TauCeti.SimplicialMesh.lagrangeW1p` as a linear map into {name}`lagrangeSubmoduleW1p` of
+the open mesh domain. -/
 private def lagrangeToW1p :
     M.lagrangeSpace k →ₗ[ℝ] M.lagrangeSubmoduleW1p k M.domainOpens p where
   toFun v := ⟨M.lagrangeW1p p v, v, v.property, M.value_lagrangeW1p_ae v⟩
@@ -189,8 +196,8 @@ private def lagrangeToW1p :
   map_smul' c v := Subtype.ext <| W1p.ext_value_ae <| (M.value_lagrangeW1p_ae (c • v)).trans
     (W1p.value_smul_ae_of_ae_eq c (M.value_lagrangeW1p_ae v)).symm
 
-/-- The underlying Sobolev function of `TauCeti.SimplicialMesh.lagrangeToW1p` is
-`TauCeti.SimplicialMesh.lagrangeW1p`. -/
+/-- The underlying Sobolev function of {name}`TauCeti.SimplicialMesh.lagrangeToW1p` is
+{name}`TauCeti.SimplicialMesh.lagrangeW1p`. -/
 private theorem coe_lagrangeToW1p (v : M.lagrangeSpace k) :
     (M.lagrangeToW1p k p v : W1p volume M.domainOpens p) = M.lagrangeW1p p v :=
   rfl
@@ -209,9 +216,9 @@ private theorem lagrangeToW1p_bijective : Function.Bijective (M.lagrangeToW1p k 
       Subtype.ext (W1p.ext_value_ae ((M.value_lagrangeW1p_ae ⟨v, hv⟩).trans huv.symm))⟩
 
 variable (k p) in
-/-- **The Sobolev version of a Lagrange function**, as a linear equivalence between the Lagrange
-space and the Lagrange finite element functions in `W^{1,p}` of the open mesh domain: it sends a
-Lagrange function `v` to the unique element of `W^{1,p}` whose value is almost everywhere `v`. -/
+/-- *The Sobolev version of a Lagrange function*, as a linear equivalence between the Lagrange
+space and the Lagrange finite element functions in $`W^{1,p}` of the open mesh domain: it sends a
+Lagrange function $`v` to the unique element of $`W^{1,p}` whose value is almost everywhere $`v`. -/
 def lagrangeEquivW1p : M.lagrangeSpace k ≃ₗ[ℝ] M.lagrangeSubmoduleW1p k M.domainOpens p :=
   LinearEquiv.ofBijective (M.lagrangeToW1p k p) M.lagrangeToW1p_bijective
 
@@ -231,8 +238,8 @@ theorem gradient_lagrangeEquivW1p_ae (v : M.lagrangeSpace k) :
   rw [lagrangeEquivW1p, LinearEquiv.ofBijective_apply, coe_lagrangeToW1p]
   exact M.gradient_lagrangeW1p_ae v
 
-/-- The Sobolev version of a Lagrange function `v` is the element of `W^{1,p}` of the open mesh
-domain whose value is almost everywhere `v`. -/
+/-- The Sobolev version of a Lagrange function {lean}`v` is the element of $`W^{1,p}` of the open
+mesh domain whose value is almost everywhere {lean}`v`. -/
 theorem coe_lagrangeEquivW1p_eq_iff (v : M.lagrangeSpace k) (u : W1p volume M.domainOpens p) :
     (M.lagrangeEquivW1p k p v : W1p volume M.domainOpens p) = u ↔
       W1p.value u =ᵐ[volume.restrict M.domainOpens] v := by
@@ -259,9 +266,9 @@ theorem value_restrictL_ae_cellPolynomial (v : M.lagrangeSpace k)
   exact ((M.eqOn_cellPolynomial k v i).mono (M.cell i).cellOpen_subset_closedInterior).aeEq_restrict
     ((M.cell i).cellOpen).isOpen.measurableSet
 
-/-- On each closed cell of a mesh, the value and weak gradient of a Sobolev Lagrange function
-on the open mesh domain agree almost everywhere with a polynomial of degree at most `k` and its
-classical gradient, respectively, for `1 ≤ p ≤ ∞`. -/
+/-- On each closed cell of a mesh, the value and weak gradient of a Sobolev Lagrange function on the
+open mesh domain agree almost everywhere with a polynomial of degree at most {lean}`k` and its
+classical gradient, respectively, for $`1 \le p \le \infty`. -/
 theorem exists_cellPolynomial_ae_eq_value_gradient
     {u : W1p volume M.domainOpens p} (hu : u ∈ M.lagrangeSubmoduleW1p k M.domainOpens p)
     (i : Fin M.numCells) :
@@ -283,8 +290,8 @@ theorem exists_cellPolynomial_ae_eq_value_gradient
     hg'.trans (ae_restrict_of_forall_mem isOpen_interior.measurableSet fun x hx => ?_)⟩
   exact (hvq.eventuallyEq_of_mem (mem_interior_iff_mem_nhds.mp hx)).gradient_eq
 
-/-- For `p < ∞`, the Sobolev version of a Lagrange function vanishing on the frontier of the mesh
-region lies in `W^{1,p}_0` of the open mesh domain. -/
+/-- For $`p < \infty`, the Sobolev version of a Lagrange function vanishing on the frontier of the
+mesh region lies in $`W^{1,p}_0` of the open mesh domain. -/
 theorem coe_lagrangeEquivW1p_mem_w1p0Submodule (hp : p ≠ ∞) (v : M.lagrangeSpace k)
     (h0 : EqOn (v : EuclideanSpace ℝ (Fin d) → ℝ) 0 (frontier M.domain)) :
     (M.lagrangeEquivW1p k p v : W1p volume M.domainOpens p) ∈
@@ -293,7 +300,7 @@ theorem coe_lagrangeEquivW1p_mem_w1p0Submodule (hp : p ≠ ∞) (v : M.lagrangeS
   rw [(M.coe_lagrangeEquivW1p_eq_iff v _).2 hu]
   exact u.property
 
-/-- At positive degree the dimension of the Lagrange finite element functions in `W^{1,p}` of the
+/-- At positive degree the dimension of the Lagrange finite element functions in $`W^{1,p}` of the
 open mesh domain is the number of distinct global nodes. -/
 theorem finrank_lagrangeSubmoduleW1p (hk : 0 < k) :
     Module.finrank ℝ (M.lagrangeSubmoduleW1p k M.domainOpens p) = Nat.card (M.globalNodes k) :=

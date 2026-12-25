@@ -7,45 +7,54 @@ module
 
 public import TauCeti.Analysis.PDE.Parabolic.Galerkin.Semidiscrete
 public import TauCeti.NumericalAnalysis.Parabolic.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Error of the spatially semidiscrete Galerkin method
 
-Let `u` be a strong solution of the abstract parabolic problem
-`⟪ι u', ι v⟫ + a(u, v) = ⟪f, ι v⟫` on nonnegative time (`TauCeti.PDE.IsStrongSolution`), and `uh`
-the semidiscrete solution in a finite-dimensional trial space `S`
-(`TauCeti.PDE.IsSemidiscreteSolution`). With `Ru t` and `Rdu t` the Ritz projections of `u t` and
-`u'(t)` onto `S`, the error is bounded by the initial error against the Ritz projection, the Ritz
-defect at time `t` and the integrated Ritz defect of `u'`:
+Let $`u` be a strong solution of the abstract parabolic problem
+$`\langle \iota(u'), \iota(v) \rangle + a(u, v) = \langle f, \iota(v) \rangle` on nonnegative time
+({name}`TauCeti.PDE.IsStrongSolution`), and $`\operatorname{uh}` the semidiscrete solution in a
+finite-dimensional trial space $`S` ({name}`TauCeti.PDE.IsSemidiscreteSolution`). With
+$`\operatorname{Ru}(t)` and $`\operatorname{Rdu}(t)` the Ritz projections of $`u(t)` and $`u'(t)`
+onto $`S`, the error is bounded by the initial error against the Ritz projection, the Ritz defect at
+time $`t` and the integrated Ritz defect of $`u'`:
 
-`‖ι (uh t - u t)‖ ≤ ‖ι (uh 0 - Ru 0)‖ + ‖ι (Ru t - u t)‖ + ∫₀ᵗ ‖ι (Rdu - u')‖`
+$`\|\iota(\operatorname{uh}(t) - u(t))\| \le \|\iota(\operatorname{uh}(0) - \operatorname{Ru}(0))\| + \|\iota(\operatorname{Ru}(t) - u(t))\| + \int_0^t \|\iota(\operatorname{Rdu} - u')\|`
 
-(`TauCeti.semidiscrete_error_le`). If moreover `λ ‖ι χ‖² ≤ a(χ, χ)` on `S`, the initial term
-carries the factor `e^{-λt}` and the integrand `e^{-λ(t - s)}`
-(`TauCeti.semidiscrete_error_le_exp`). The form `a` is not assumed symmetric. These bounds
+({forward}`TauCeti.semidiscrete_error_le`). If moreover
+$`\lambda \|\iota(\chi)\|^2 \le a(\chi, \chi)` on $`S`, the initial term carries the factor
+$`e^{-\lambda t}` and the integrand $`e^{-\lambda(t - s)}`
+({forward}`TauCeti.semidiscrete_error_le_exp`). The form $`a` is not assumed symmetric. These bounds
 reduce the error of the evolution problem to approximation properties of the Ritz projection.
 
 ## Main results
 
-* `TauCeti.PDE.IsStrongSolution.isSemidiscreteSolution_of_isRitzProjection`: the Ritz projection of
-  a strong solution solves the semidiscrete problem with forcing `f + ι (Rdu - u')`.
-* `TauCeti.semidiscrete_error_le_exp`, `TauCeti.semidiscrete_error_le`: the error bounds.
+* {forward}`TauCeti.PDE.IsStrongSolution.isSemidiscreteSolution_of_isRitzProjection`: the Ritz
+  projection of a strong solution solves the semidiscrete problem with forcing
+  $`f + \iota(\operatorname{Rdu} - u')`.
+* {forward}`TauCeti.semidiscrete_error_le_exp`, {forward}`TauCeti.semidiscrete_error_le`: the error
+  bounds.
 
 ## Proof route
 
-The error is split as `uh - u = θ + (Ru - u)` with `θ = uh - Ru`. The Ritz projection is a
-continuous linear map (`TauCeti.exists_continuousLinearMap_isRitzProjection`), so `Ru` is
-differentiable with derivative `Rdu` (`TauCeti.hasDerivWithinAt_of_isRitzProjection`), and
-Galerkin orthogonality `a(Ru - u, χ) = 0` makes `θ` a semidiscrete solution with forcing
-`-ι (Rdu - u')`. The stability bound of the semidiscrete problem,
-`TauCeti.PDE.IsSemidiscreteSolution.enorm_le_exp_mul_add_lintegral`, bounds `θ`.
+The error is split as $`\operatorname{uh} - u = \theta + (\operatorname{Ru} - u)` with
+$`\theta = \operatorname{uh} - \operatorname{Ru}`. The Ritz projection is a continuous linear map
+({name}`TauCeti.exists_continuousLinearMap_isRitzProjection`), so $`\operatorname{Ru}` is
+differentiable with derivative $`\operatorname{Rdu}`
+({name}`TauCeti.hasDerivWithinAt_of_isRitzProjection`), and Galerkin orthogonality
+$`a(\operatorname{Ru} - u, \chi) = 0` makes $`\theta` a semidiscrete solution with forcing
+$`-\iota(\operatorname{Rdu} - u')`. The stability bound of the semidiscrete problem,
+{name}`TauCeti.PDE.IsSemidiscreteSolution.enorm_le_exp_mul_add_lintegral`, bounds $`\theta`.
 
-All bounds are in `ℝ≥0∞`, with lower Lebesgue integrals, so they need no integrability or
-measurability of the Ritz defect.
+All bounds are in $`\mathbb{R}\ge0\infty`, with lower Lebesgue integrals, so they need no
+integrability or measurability of the Ritz defect.
 
 ## References
 
-* V. Thomée, *Galerkin Finite Element Methods for Parabolic Problems*, 2nd ed., Springer, 2006:
+* V. Thomée, _Galerkin Finite Element Methods for Parabolic Problems_, 2nd ed., Springer, 2006:
   the proof of Theorem 1.2, (1.23)–(1.29), pp. 8–9, and (1.30)–(1.31), pp. 9–10, for the decay.
 -/
 
@@ -63,8 +72,9 @@ namespace PDE
 
 variable {ι : V →L[ℝ] H} {A : V →L[ℝ] StrongDual ℝ V} {S : Submodule ℝ V} {f : ℝ → H}
 
-/-- The Ritz projections `Ru` of a strong solution `u` solve the semidiscrete problem with forcing
-`f + ι (Rdu - u')`, where `Rdu t` is the Ritz projection of `u'(t)`. -/
+/-- The Ritz projections {lean}`Ru` of a strong solution {lean}`u` solve the semidiscrete problem
+with forcing $`f + \iota(\operatorname{Rdu} - u')`, where $`\operatorname{Rdu}(t)` is the Ritz
+projection of $`u'(t)`. -/
 theorem IsStrongSolution.isSemidiscreteSolution_of_isRitzProjection [FiniteDimensional ℝ S]
     {u Ru Rdu : ℝ → V} (hu : IsStrongSolution ι A f (Ici 0) u)
     (hnd : ∀ r ∈ S, (∀ χ ∈ S, A r χ = 0) → r = 0)
@@ -86,11 +96,12 @@ open PDE
 variable {ι : V →L[ℝ] H} {A : V →L[ℝ] StrongDual ℝ V} {S : Submodule ℝ V} {f : ℝ → H}
   {u uh Ru Rdu : ℝ → V}
 
-/-- **Semidiscrete error bound with decay.** Let `a` be nondegenerate on the finite-dimensional
-trial space `S`, with `λ ‖ι χ‖² ≤ a(χ, χ)` there. For a strong solution `u`, a semidiscrete solution
-`uh`, and Ritz projections `Ru t` of `u t` and `Rdu t` of `u'(t)`, the error
-`‖ι (uh t - u t)‖` is at most
-`e^{-λt} ‖ι (uh 0 - Ru 0)‖ + ‖ι (Ru t - u t)‖ + ∫₀ᵗ e^{-λ(t - s)} ‖ι (Rdu - u')‖`. -/
+/-- *Semidiscrete error bound with decay.* Let $`a` be nondegenerate on the finite-dimensional trial
+space {lean}`S`, with $`\lambda \|\iota(\chi)\|^2 \le a(\chi, \chi)` there. For a strong solution
+{lean}`u`, a semidiscrete solution {lean}`uh`, and Ritz projections {lean}`Ru t` of {lean}`u t` and
+{lean}`Rdu t` of $`u'(t)`, the error {lean}`‖ι (uh t - u t)‖` is at most
+$`e^{-\lambda t} \|\iota(\operatorname{uh}(0) - \operatorname{Ru}(0))\| + \|\iota(\operatorname{Ru}(t) - u(t))\| + \int_0^t e^{-\lambda(t - s)} \|\iota(\operatorname{Rdu} - u')\|`.
+-/
 theorem semidiscrete_error_le_exp [FiniteDimensional ℝ S]
     (hnd : ∀ r ∈ S, (∀ χ ∈ S, A r χ = 0) → r = 0) {lam : ℝ}
     (hlam : ∀ χ ∈ S, lam * ‖ι χ‖ ^ 2 ≤ A χ χ) (hu : IsStrongSolution ι A f (Ici 0) u)
@@ -112,11 +123,11 @@ theorem semidiscrete_error_le_exp [FiniteDimensional ℝ S]
         rw [add_right_comm]
         gcongr
 
-/-- **Semidiscrete error bound.** Let `a` be nondegenerate and nonnegative on the
-finite-dimensional trial space `S`. For a strong solution `u`, a semidiscrete solution `uh`, and
-Ritz projections `Ru t` of `u t` and `Rdu t` of `u'(t)`,
-`‖ι (uh t - u t)‖ ≤ ‖ι (uh 0 - Ru 0)‖ + ‖ι (Ru t - u t)‖ + ∫₀ᵗ ‖ι (Rdu - u')‖`. Both hypotheses on
-`a` hold when `a(χ, χ) > 0` for `χ ∈ S \ {0}`. -/
+/-- *Semidiscrete error bound.* Let $`a` be nondegenerate and nonnegative on the finite-dimensional
+trial space {lean}`S`. For a strong solution {lean}`u`, a semidiscrete solution {lean}`uh`, and Ritz
+projections {lean}`Ru t` of {lean}`u t` and {lean}`Rdu t` of $`u'(t)`,
+$`\|\iota(\operatorname{uh}(t) - u(t))\| \le \|\iota(\operatorname{uh}(0) - \operatorname{Ru}(0))\| + \|\iota(\operatorname{Ru}(t) - u(t))\| + \int_0^t \|\iota(\operatorname{Rdu} - u')\|`.
+Both hypotheses on $`a` hold when $`a(\chi, \chi) > 0` for $`\chi \in S \setminus \{0\}`. -/
 theorem semidiscrete_error_le [FiniteDimensional ℝ S]
     (hnd : ∀ r ∈ S, (∀ χ ∈ S, A r χ = 0) → r = 0) (hnn : ∀ χ ∈ S, 0 ≤ A χ χ)
     (hu : IsStrongSolution ι A f (Ici 0) u) (huh : IsSemidiscreteSolution ι A S f uh)

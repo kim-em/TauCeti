@@ -11,50 +11,54 @@ public import TauCeti.Order.Dilworth.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import Mathlib.Data.Finset.Preimage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split-graph order matchings and Dilworth duality
 
-An order matching on a finite set `s` for a binary relation `r` (`Finset.IsOrderMatching`) is a
-finite set of `r`-related pairs in `s × s` whose left and right projections are injective,
-modeling matchings in the split bipartite graph of `(s, r)`. Its maximum cardinality is
-`Finset.orderMatchingNumber`.
+An order matching on a finite set $`s` for a binary relation $`r`
+({forward}`Finset.IsOrderMatching`) is a finite set of $`r`-related pairs in $`s \times s` whose
+left and right projections are injective, modeling matchings in the split bipartite graph of
+$`(s, r)`. Its maximum cardinality is {forward}`Finset.orderMatchingNumber`.
 
-Every nonempty finite `r`-chain admits an `r`-order matching of size `c.card - 1` by Rédei's
-edge-splitting induction (`IsChain.exists_isOrderMatching_card_add_one`), so pairwise-disjoint
-partitions into nonempty `r`-chains convert to `r`-order matchings with `E.card + C.card = s.card`
-(`Finset.exists_isOrderMatching_of_chainPartition`). Conversely, when `r` is a strict order
-(`[IsStrictOrder α r]`), every `r`-order matching `E` induces a partition of `s` into
-`s.card - E.card` nonempty `r`-chains (`Finset.IsOrderMatching.exists_chainPartition`). Combined
-with Dilworth's theorem, this yields the split-graph matching duality
-`s.orderMatchingNumber r + s.antichainWidth r = s.card`
-(`Finset.orderMatchingNumber_add_antichainWidth`), specializing in a partial order to
+Every nonempty finite $`r`-chain admits an $`r`-order matching of size `c.card - 1` by Rédei's
+edge-splitting induction ({forward}`IsChain.exists_isOrderMatching_card_add_one`), so
+pairwise-disjoint partitions into nonempty $`r`-chains convert to $`r`-order matchings with
+`E.card + C.card = s.card` ({forward}`Finset.exists_isOrderMatching_of_chainPartition`). Conversely,
+when $`r` is a strict order ({forward_lean}`[IsStrictOrder α r]`), every $`r`-order matching $`E`
+induces a partition of $`s` into `s.card - E.card` nonempty $`r`-chains
+({forward}`Finset.IsOrderMatching.exists_chainPartition`). Combined with Dilworth's theorem, this
+yields the split-graph matching duality `s.orderMatchingNumber r + s.antichainWidth r = s.card`
+({forward}`Finset.orderMatchingNumber_add_antichainWidth`), specializing in a partial order to
 `s.orderMatchingNumber (· < ·) + s.antichainWidth (· ≤ ·) = s.card`
-(`Finset.orderMatchingNumber_lt_add_antichainWidth_le`).
+({forward}`Finset.orderMatchingNumber_lt_add_antichainWidth_le`).
 
 ## Main definitions
 
-* `Finset.IsOrderMatching`: predicate for a finite set of `r`-related pairs in `s × s` whose
-  first and second projections are injective.
-* `Finset.orderMatchingNumber`: the maximum number of edges in an `r`-order matching on `s`.
+* {forward}`Finset.IsOrderMatching`: predicate for a finite set of $`r`-related pairs in
+  $`s \times s` whose first and second projections are injective.
+* {forward}`Finset.orderMatchingNumber`: the maximum number of edges in an $`r`-order matching on
+  $`s`.
 
 ## Main results
 
-* `IsChain.exists_isOrderMatching_card_add_one`: every nonempty finite `r`-chain admits an
-  `r`-order matching of size `c.card - 1` (Rédei's edge-splitting theorem).
-* `Finset.exists_isOrderMatching_of_chainPartition` and
-  `Finset.IsOrderMatching.exists_chainPartition`: conversion between pairwise-disjoint chain
-  partitions and order matchings with `E.card + C.card = s.card`.
-* `Finset.IsOrderMatching.card_add_card_le_of_isAntichain`: weak duality between order matchings
-  and antichains for a strict order.
-* `Finset.orderMatchingNumber_add_antichainWidth` and
-  `Finset.orderMatchingNumber_lt_add_antichainWidth_le`: split-graph matching duality for strict
-  orders and partial orders.
+* {forward}`IsChain.exists_isOrderMatching_card_add_one`: every nonempty finite $`r`-chain admits an
+  $`r`-order matching of size `c.card - 1` (Rédei's edge-splitting theorem).
+* {forward}`Finset.exists_isOrderMatching_of_chainPartition` and
+  {forward}`Finset.IsOrderMatching.exists_chainPartition`: conversion between pairwise-disjoint
+  chain partitions and order matchings with `E.card + C.card = s.card`.
+* {forward}`Finset.IsOrderMatching.card_add_card_le_of_isAntichain`: weak duality between order
+  matchings and antichains for a strict order.
+* {forward}`Finset.orderMatchingNumber_add_antichainWidth` and
+  {forward}`Finset.orderMatchingNumber_lt_add_antichainWidth_le`: split-graph matching duality for
+  strict orders and partial orders.
 
 ## References
 
-* L. Rédei, *Ein kombinatorischer Satz*, Acta Litt. Sci. Szeged **7** (1934), 39–43.
-* M. X. Goemans, *18.997 Topics in Combinatorial Optimization, Lecture 6* (MIT, 2004),
+* L. Rédei, _Ein kombinatorischer Satz_, Acta Litt. Sci. Szeged *7* (1934), 39–43.
+* M. X. Goemans, _18.997 Topics in Combinatorial Optimization, Lecture 6_ (MIT, 2004),
   Theorem 3 and split-poset matching duality.
 -/
 
@@ -68,22 +72,23 @@ section Basic
 
 variable {α : Type*}
 
-/-- An order matching on `s` for a binary relation `r` is a finite set of `r`-related pairs in
-`s × s` whose first and second projections are injective. In the split bipartite graph of `(s, r)`,
-each element appears at most once on the left and at most once on the right. -/
+/-- An order matching on {lean}`s` for a binary relation {lean}`r` is a finite set of
+{lean}`r`-related pairs in $`s \times s` whose first and second projections are injective. In the
+split bipartite graph of $`(s, r)`, each element appears at most once on the left and at most once
+on the right. -/
 structure IsOrderMatching (s : Finset α) (r : α → α → Prop) (E : Finset (α × α)) : Prop where
-  /-- Every edge in the matching has its left endpoint in `s`. -/
+  /-- Every edge in the matching has its left endpoint in {lean}`s`. -/
   fst_mem : ∀ ⦃e : α × α⦄, e ∈ E → e.1 ∈ s
-  /-- Every edge in the matching has its right endpoint in `s`. -/
+  /-- Every edge in the matching has its right endpoint in {lean}`s`. -/
   snd_mem : ∀ ⦃e : α × α⦄, e ∈ E → e.2 ∈ s
-  /-- Every edge in the matching is related by `r`. -/
+  /-- Every edge in the matching is related by {lean}`r`. -/
   rel : ∀ ⦃e : α × α⦄, e ∈ E → r e.1 e.2
   /-- Distinct edges in the matching have distinct left endpoints. -/
   injOn_fst : (E : Set (α × α)).InjOn Prod.fst
   /-- Distinct edges in the matching have distinct right endpoints. -/
   injOn_snd : (E : Set (α × α)).InjOn Prod.snd
 
-/-- Explicit characterization of an order matching on `s` for a binary relation `r`. -/
+/-- Explicit characterization of an order matching on {lean}`s` for a binary relation {lean}`r`. -/
 theorem isOrderMatching_iff {s : Finset α} {r : α → α → Prop} {E : Finset (α × α)} :
     s.IsOrderMatching r E ↔
       (∀ e ∈ E, e.1 ∈ s ∧ e.2 ∈ s ∧ r e.1 e.2) ∧
@@ -116,24 +121,24 @@ theorem IsOrderMatching.subset {s : Finset α} {r : α → α → Prop} {E E' : 
   ⟨fun _ he ↦ hE.fst_mem (h he), fun _ he ↦ hE.snd_mem (h he), fun _ he ↦ hE.rel (h he),
     hE.injOn_fst.mono (coe_subset.mpr h), hE.injOn_snd.mono (coe_subset.mpr h)⟩
 
-/-- An order matching on `s` remains an order matching on any superset of `s`. -/
+/-- An order matching on {lean}`s` remains an order matching on any superset of {lean}`s`. -/
 theorem IsOrderMatching.mono {s t : Finset α} {r : α → α → Prop} {E : Finset (α × α)}
     (hE : s.IsOrderMatching r E) (h : s ⊆ t) : t.IsOrderMatching r E :=
   ⟨fun _ he ↦ h (hE.fst_mem he), fun _ he ↦ h (hE.snd_mem he), hE.rel, hE.injOn_fst, hE.injOn_snd⟩
 
-/-- Every edge of an order matching on `s` lies in `s ×ˢ s`. -/
+/-- Every edge of an order matching on {lean}`s` lies in {lean}`s ×ˢ s`. -/
 theorem IsOrderMatching.subset_product {s : Finset α} {r : α → α → Prop} {E : Finset (α × α)}
     (hE : s.IsOrderMatching r E) : E ⊆ s ×ˢ s := fun _ he ↦
   mem_product.mpr ⟨hE.fst_mem he, hE.snd_mem he⟩
 
-/-- An order matching on `s` has at most `s.card` edges. -/
+/-- An order matching on {lean}`s` has at most {lean}`s.card` edges. -/
 theorem IsOrderMatching.card_le_card {s : Finset α} {r : α → α → Prop} {E : Finset (α × α)}
     (hE : s.IsOrderMatching r E) : E.card ≤ s.card :=
   Finset.card_le_card_of_injOn Prod.fst hE.fst_mem hE.injOn_fst
 
-/-- `insert (a, b) E` is an order matching on `s` for `r` if and only if `E` is an order matching
-on `s` for `r`, `a ∈ s`, `b ∈ s`, `r a b`, and no distinct edge in `E` has left endpoint `a` or
-right endpoint `b`. -/
+/-- {lean}`insert (a, b) E` is an order matching on {lean}`s` for {lean}`r` if and only if {lean}`E`
+is an order matching on {lean}`s` for {lean}`r`, $`a \in s`, $`b \in s`, {lean}`r a b`, and no
+distinct edge in {lean}`E` has left endpoint {lean}`a` or right endpoint {lean}`b`. -/
 theorem isOrderMatching_insert_iff [DecidableEq α] {s : Finset α} {r : α → α → Prop}
     {E : Finset (α × α)} {a b : α} :
     s.IsOrderMatching r (insert (a, b) E) ↔
@@ -191,26 +196,27 @@ theorem isOrderMatching_map_iff {β : Type*} {r : α → α → Prop} {r' : β �
   exact and_congr hedge (and_congr hfst hsnd)
 
 open scoped Classical in
-/-- The maximum number of edges in an `r`-order matching on `s`. -/
+/-- The maximum number of edges in an {lean}`r`-order matching on {lean}`s`. -/
 noncomputable def orderMatchingNumber (s : Finset α) (r : α → α → Prop) : ℕ :=
   ((s ×ˢ s).powerset.filter (s.IsOrderMatching r)).sup Finset.card
 
-/-- Every `r`-order matching on `s` has at most `s.orderMatchingNumber r` edges. -/
+/-- Every {lean}`r`-order matching on {lean}`s` has at most {lean}`s.orderMatchingNumber r` edges.
+-/
 theorem card_le_orderMatchingNumber {s : Finset α} {r : α → α → Prop} {E : Finset (α × α)}
     (hE : s.IsOrderMatching r E) : E.card ≤ s.orderMatchingNumber r := by
   classical
   exact Finset.le_sup (f := Finset.card)
     (mem_filter.mpr ⟨mem_powerset.mpr hE.subset_product, hE⟩)
 
-/-- `s.orderMatchingNumber r ≤ n` if and only if every `r`-order matching on `s` has at most `n`
-edges. -/
+/-- {lean}`s.orderMatchingNumber r ≤ n` if and only if every {lean}`r`-order matching on {lean}`s`
+has at most {lean}`n` edges. -/
 theorem orderMatchingNumber_le_iff {s : Finset α} {r : α → α → Prop} {n : ℕ} :
     s.orderMatchingNumber r ≤ n ↔ ∀ E, s.IsOrderMatching r E → E.card ≤ n := by
   classical
   simp only [orderMatchingNumber, Finset.sup_le_iff, mem_filter, mem_powerset, and_imp]
   exact ⟨fun h E hE ↦ h E hE.subset_product hE, fun h E _ hE ↦ h E hE⟩
 
-/-- Some `r`-order matching on `s` attains `s.orderMatchingNumber r`. -/
+/-- Some {lean}`r`-order matching on {lean}`s` attains {lean}`s.orderMatchingNumber r`. -/
 theorem exists_isOrderMatching_card_eq_orderMatchingNumber (s : Finset α) (r : α → α → Prop) :
     ∃ E, s.IsOrderMatching r E ∧ E.card = s.orderMatchingNumber r := by
   classical
@@ -219,16 +225,16 @@ theorem exists_isOrderMatching_card_eq_orderMatchingNumber (s : Finset α) (r : 
   obtain ⟨E, hE, hEq⟩ := Finset.exists_mem_eq_sup _ hne Finset.card
   exact ⟨E, (mem_filter.mp hE).2, hEq.symm⟩
 
-/-- `n ≤ s.orderMatchingNumber r` if and only if some `r`-order matching on `s` has at least `n`
-edges. -/
+/-- {lean}`n ≤ s.orderMatchingNumber r` if and only if some {lean}`r`-order matching on {lean}`s`
+has at least {lean}`n` edges. -/
 theorem le_orderMatchingNumber_iff {s : Finset α} {r : α → α → Prop} {n : ℕ} :
     n ≤ s.orderMatchingNumber r ↔ ∃ E, s.IsOrderMatching r E ∧ n ≤ E.card := by
   refine ⟨fun h ↦ ?_, fun ⟨_, hE, hn⟩ ↦ hn.trans (card_le_orderMatchingNumber hE)⟩
   obtain ⟨E, hE, hcard⟩ := s.exists_isOrderMatching_card_eq_orderMatchingNumber r
   exact ⟨E, hE, hcard.symm ▸ h⟩
 
-/-- The `r`-order matching number of `s` is zero if and only if no pair of elements in `s` is
-related by `r`. -/
+/-- The {lean}`r`-order matching number of {lean}`s` is zero if and only if no pair of elements in
+{lean}`s` is related by {lean}`r`. -/
 theorem orderMatchingNumber_eq_zero_iff {s : Finset α} {r : α → α → Prop} :
     s.orderMatchingNumber r = 0 ↔ ∀ a ∈ s, ∀ b ∈ s, ¬ r a b := by
   constructor
@@ -245,8 +251,8 @@ theorem orderMatchingNumber_eq_zero_iff {s : Finset α} {r : α → α → Prop}
       hno _ (hE.fst_mem he) _ (hE.snd_mem he) (hE.rel he)
     simp [hEempty]
 
-/-- The `r`-order matching number of `s` is positive if and only if `s` contains an `r`-related
-pair. -/
+/-- The {lean}`r`-order matching number of {lean}`s` is positive if and only if {lean}`s` contains
+an {lean}`r`-related pair. -/
 theorem orderMatchingNumber_pos_iff {s : Finset α} {r : α → α → Prop} :
     0 < s.orderMatchingNumber r ↔ ∃ a ∈ s, ∃ b ∈ s, r a b := by
   rw [Nat.pos_iff_ne_zero, ne_eq, orderMatchingNumber_eq_zero_iff]
@@ -264,12 +270,12 @@ theorem orderMatchingNumber_singleton (a : α) (r : α → α → Prop) [Std.Irr
   orderMatchingNumber_eq_zero_iff.mpr fun _ hx _ hy hr ↦
     irrefl a (mem_singleton.mp hx ▸ mem_singleton.mp hy ▸ hr)
 
-/-- The `r`-order matching number of `s` is at most the cardinality of `s`. -/
+/-- The {lean}`r`-order matching number of {lean}`s` is at most the cardinality of {lean}`s`. -/
 theorem orderMatchingNumber_le_card (s : Finset α) (r : α → α → Prop) :
     s.orderMatchingNumber r ≤ s.card :=
   orderMatchingNumber_le_iff.mpr fun _ hE ↦ hE.card_le_card
 
-/-- The `r`-order matching number is monotone under set inclusion. -/
+/-- The {lean}`r`-order matching number is monotone under set inclusion. -/
 theorem orderMatchingNumber_mono {s t : Finset α} {r : α → α → Prop} (h : s ⊆ t) :
     s.orderMatchingNumber r ≤ t.orderMatchingNumber r :=
   orderMatchingNumber_le_iff.mpr fun _ hE ↦ card_le_orderMatchingNumber (hE.mono h)
@@ -289,8 +295,8 @@ theorem orderMatchingNumber_map {β : Type*} {r : α → α → Prop} {r' : β �
     intro E hE
     simpa using card_le_orderMatchingNumber ((isOrderMatching_map_iff f).mpr hE)
 
-/-- In an irreflexive relation `r`, `s` has `r`-order matching number zero if and only if `s` is an
-`r`-antichain. -/
+/-- In an irreflexive relation {lean}`r`, {lean}`s` has {lean}`r`-order matching number zero if and
+only if {lean}`s` is an {lean}`r`-antichain. -/
 theorem orderMatchingNumber_eq_zero_iff_isAntichain {s : Finset α} {r : α → α → Prop}
     [Std.Irrefl r] : s.orderMatchingNumber r = 0 ↔ IsAntichain r (s : Set α) := by
   rw [orderMatchingNumber_eq_zero_iff]
@@ -303,9 +309,10 @@ end Finset
 
 section ChainMatchingBridge
 
-/-- In an `r`-order matching `E` on `t` with `E.card + 1 = t.card`, unmatched right endpoint `a`,
-and unmatched left endpoint `b`, any subset `B ⊆ t` containing `a` and omitting `b` has an edge of
-`E` leaving `B`. -/
+/-- In an {lean}`r`-order matching {lean}`E` on {lean}`t` with {lean}`E.card + 1 = t.card`,
+unmatched right endpoint {lean}`a`, and unmatched left endpoint {lean}`b`, any subset
+$`B \subseteq t` containing {lean}`a` and omitting {lean}`b` has an edge of {lean}`E` leaving
+{lean}`B`. -/
 private theorem exists_crossing_edge_of_isOrderMatching {α : Type*} {r : α → α → Prop}
     {t B : Finset α} {E : Finset (α × α)} {a b : α} (hE : t.IsOrderMatching r E)
     (hcard : E.card + 1 = t.card) (hbt : b ∈ t) (ha_in : ∀ e ∈ E, e.2 ≠ a)
@@ -332,16 +339,17 @@ private theorem exists_crossing_edge_of_isOrderMatching {α : Type*} {r : α →
   have hlt : (B.erase a).card < B.card := Finset.card_erase_lt_of_mem haB
   omega
 
-/-- A vertex outside `t` is neither a left nor a right endpoint of any edge in a matching on `t`. -/
+/-- A vertex outside {lean}`t` is neither a left nor a right endpoint of any edge in a matching on
+{lean}`t`. -/
 private theorem isOrderMatching_endpoints_ne_of_notMem {α : Type*} {r : α → α → Prop}
     {t : Finset α} {E : Finset (α × α)} {y : α}
     (hE : t.IsOrderMatching r E) (hyt : y ∉ t) :
     (∀ e ∈ E, e.1 ≠ y) ∧ (∀ e ∈ E, e.2 ≠ y) :=
   ⟨fun _ he h ↦ hyt (h ▸ hE.fst_mem he), fun _ he h ↦ hyt (h ▸ hE.snd_mem he)⟩
 
-/-- Inserting `(x, z)` into an `r`-order matching `E` on `t` when `x, z ∈ t`, `r x z`, and no edge
-of `E` uses `x` as a left endpoint or `z` as a right endpoint produces an `r`-order matching on `t`
-with one additional edge. -/
+/-- Inserting $`(x, z)` into an {lean}`r`-order matching {lean}`E` on {lean}`t` when $`x, z \in t`,
+{lean}`r x z`, and no edge of {lean}`E` uses {lean}`x` as a left endpoint or {lean}`z` as a right
+endpoint produces an {lean}`r`-order matching on {lean}`t` with one additional edge. -/
 private theorem isOrderMatching_insert_of_unused {α : Type*} {r : α → α → Prop} [DecidableEq α]
     {t : Finset α} {E : Finset (α × α)} {x z : α}
     (hE : t.IsOrderMatching r E) (hx : x ∈ t) (hz : z ∈ t) (hr : r x z)
@@ -351,9 +359,9 @@ private theorem isOrderMatching_insert_of_unused {α : Type*} {r : α → α →
       ⟨hE, hx, hz, hr, fun e he h ↦ (hleft e he h).elim, fun e he h ↦ (hright e he h).elim⟩,
     Finset.card_insert_of_notMem fun h ↦ hleft (x, z) h rfl⟩
 
-/-- Replacing an edge `(u, v) ∈ E` by `(u, y)` and `(y, v)` for a fresh vertex `y ∉ t` with
-`r u y` and `r y v` yields an `r`-order matching on `insert y t` with one additional edge and the
-same unmatched endpoints `a` and `b`. -/
+/-- Replacing an edge $`(u, v) \in E` by $`(u, y)` and $`(y, v)` for a fresh vertex $`y \notin t`
+with {lean}`r u y` and {lean}`r y v` yields an {lean}`r`-order matching on {lean}`insert y t` with
+one additional edge and the same unmatched endpoints {lean}`a` and {lean}`b`. -/
 private theorem isOrderMatching_split_edge {α : Type*} {r : α → α → Prop} [DecidableEq α]
     {t : Finset α} {E : Finset (α × α)} {y u v a b : α}
     (hE : t.IsOrderMatching r E) (hyt : y ∉ t) (huv : (u, v) ∈ E) (huy : r u y) (hyv : r y v)
@@ -387,8 +395,8 @@ private theorem isOrderMatching_split_edge {α : Type*} {r : α → α → Prop}
   rw [hcard2, hcard1, Finset.card_erase_of_mem huv]
   omega
 
-/-- Prepending an edge `(y, a)` from a fresh vertex `y ∉ t` to an unmatched right endpoint `a ∈ t`
-extends an `r`-order matching on `t` to `insert y t`. -/
+/-- Prepending an edge $`(y, a)` from a fresh vertex $`y \notin t` to an unmatched right endpoint
+$`a \in t` extends an {lean}`r`-order matching on {lean}`t` to {lean}`insert y t`. -/
 private theorem isOrderMatching_prepend_edge {α : Type*} {r : α → α → Prop} [DecidableEq α]
     {t : Finset α} {E : Finset (α × α)} {y a b : α}
     (hE : t.IsOrderMatching r E) (hyt : y ∉ t) (hat : a ∈ t) (hbt : b ∈ t) (hya : r y a)
@@ -403,8 +411,8 @@ private theorem isOrderMatching_prepend_edge {α : Type*} {r : α → α → Pro
     (Finset.forall_mem_insert _ _ _).mpr ⟨ne_of_mem_of_not_mem hat hyt, hE_snd⟩,
     (Finset.forall_mem_insert _ _ _).mpr ⟨(ne_of_mem_of_not_mem hbt hyt).symm, hb_out⟩⟩
 
-/-- Appending an edge `(b, y)` from an unmatched left endpoint `b ∈ t` to a fresh vertex `y ∉ t`
-extends an `r`-order matching on `t` to `insert y t`. -/
+/-- Appending an edge $`(b, y)` from an unmatched left endpoint $`b \in t` to a fresh vertex
+$`y \notin t` extends an {lean}`r`-order matching on {lean}`t` to {lean}`insert y t`. -/
 private theorem isOrderMatching_append_edge {α : Type*} {r : α → α → Prop} [DecidableEq α]
     {t : Finset α} {E : Finset (α × α)} {y a b : α}
     (hE : t.IsOrderMatching r E) (hyt : y ∉ t) (hat : a ∈ t) (hbt : b ∈ t) (hby : r b y)
@@ -419,8 +427,9 @@ private theorem isOrderMatching_append_edge {α : Type*} {r : α → α → Prop
     (Finset.forall_mem_insert _ _ _).mpr ⟨(ne_of_mem_of_not_mem hat hyt).symm, ha_in⟩,
     (Finset.forall_mem_insert _ _ _).mpr ⟨ne_of_mem_of_not_mem hbt hyt, hE_fst⟩⟩
 
-/-- A nonempty finite `r`-chain `c` (for any binary relation `r`, not necessarily transitive) admits
-an `r`-order matching on `c` with `c.card - 1` edges, proved by Rédei's edge-splitting induction. -/
+/-- A nonempty finite {lean}`r`-chain {lean}`c` (for any binary relation {lean}`r`, not necessarily
+transitive) admits an {lean}`r`-order matching on {lean}`c` with {lean}`c.card - 1` edges, proved by
+Rédei's edge-splitting induction. -/
 theorem IsChain.exists_isOrderMatching_card_add_one {α : Type*} {r : α → α → Prop} {c : Finset α}
     (hchain : IsChain r (c : Set α)) (hc : c.Nonempty) :
     ∃ E, c.IsOrderMatching r E ∧ E.card + 1 = c.card := by
@@ -463,8 +472,8 @@ theorem IsChain.exists_isOrderMatching_card_add_one {α : Type*} {r : α → α 
 
 namespace Finset
 
-/-- Every pairwise-disjoint partition `C` of `s` into nonempty `r`-chains yields an `r`-order
-matching `E` on `s` satisfying `E.card + C.card = s.card`. -/
+/-- Every pairwise-disjoint partition {lean}`C` of {lean}`s` into nonempty {lean}`r`-chains yields
+an {lean}`r`-order matching $`E` on {lean}`s` satisfying `E.card + C.card = s.card`. -/
 theorem exists_isOrderMatching_of_chainPartition {α : Type*} {r : α → α → Prop} [DecidableEq α]
     {s : Finset α} {C : Finset (Finset α)}
     (hC : ∀ c ∈ C, c.Nonempty ∧ IsChain r (c : Set α))
@@ -513,9 +522,9 @@ theorem exists_isOrderMatching_of_chainPartition {α : Type*} {r : α → α →
         simp [Finset.sum_add_distrib]
       _ = ∑ c ∈ C, (id c).card := Finset.sum_congr rfl fun c hc ↦ (hedge c hc).2
 
-/-- Endpoint invariants after merging `cₐ` and `c_b` along an edge `(a, b)` in a strict order `r`:
-every unmatched left endpoint remains strictly greatest in its chain, and every unmatched right
-endpoint remains strictly least in its chain. -/
+/-- Endpoint invariants after merging {lean}`cₐ` and {lean}`c_b` along an edge $`(a, b)` in a strict
+order {lean}`r`: every unmatched left endpoint remains strictly greatest in its chain, and every
+unmatched right endpoint remains strictly least in its chain. -/
 private theorem merge_strictChain_endpoints {α : Type*} {r : α → α → Prop} [IsStrictOrder α r]
     [DecidableEq α] {E : Finset (α × α)} {C : Finset (Finset α)} {a b : α} {cₐ c_b : Finset α}
     (hmax : ∀ c ∈ C, ∀ x ∈ c, (∀ e ∈ E, e.1 ≠ x) → ∀ u ∈ c, u ≠ x → r u x)
@@ -551,8 +560,9 @@ private theorem merge_strictChain_endpoints {α : Type*} {r : α → α → Prop
       · exact hcross x hxa v hvb'
     · exact hmin c (hRsub hcR) x hx hxE v hv hvx
 
-/-- Merging the chain ending at `a` and the chain starting at `b` along an edge `r a b` produces an
-`r`-chain whose strictly greatest and least elements stay unmatched. -/
+/-- Merging the chain ending at {lean}`a` and the chain starting at {lean}`b` along an edge
+{lean}`r a b` produces an {lean}`r`-chain whose strictly greatest and least elements stay unmatched.
+-/
 private theorem merge_strictChain_step {α : Type*} {r : α → α → Prop} [IsStrictOrder α r]
     [DecidableEq α] {s : Finset α} {E : Finset (α × α)} {C : Finset (Finset α)} {a b : α}
     {cₐ c_b : Finset α} (hab : r a b) (hC : ∀ c ∈ C, c.Nonempty ∧ IsChain r (c : Set α))
@@ -610,8 +620,9 @@ private theorem merge_strictChain_step {α : Type*} {r : α → α → Prop} [Is
     rw [card_insert_of_notMem hab_notMem, card_insert_of_notMem hunion_notMem]
     omega
 
-/-- Every `r`-order matching `E` on `s` in a strict order `r` yields a pairwise-disjoint partition
-`C` of `s` into nonempty `r`-chains satisfying `E.card + C.card = s.card`. -/
+/-- Every {lean}`r`-order matching {lean}`E` on {lean}`s` in a strict order {lean}`r` yields a
+pairwise-disjoint partition $`C` of {lean}`s` into nonempty {lean}`r`-chains satisfying
+`E.card + C.card = s.card`. -/
 theorem IsOrderMatching.exists_chainPartition {α : Type*} {r : α → α → Prop} [IsStrictOrder α r]
     [DecidableEq α] {s : Finset α} {E : Finset (α × α)} (hE : s.IsOrderMatching r E) :
     ∃ C : Finset (Finset α),
@@ -655,9 +666,9 @@ theorem IsOrderMatching.exists_chainPartition {α : Type*} {r : α → α → Pr
     have hb_in : ∀ e ∈ E', e.2 ≠ b := fun e he h ↦ henot (hsnd e he h ▸ he)
     exact merge_strictChain_step hab hC hdisj hcov hcard hmax hmin hcₐ ha ha_out hc_b hb hb_in
 
-/-- Weak duality between order matchings and antichains: in a strict order `r`,
-`E.card + A.card ≤ s.card` whenever `E` is an `r`-order matching on `s` and `A ⊆ s` is an
-`r`-antichain. -/
+/-- Weak duality between order matchings and antichains: in a strict order {lean}`r`,
+{lean}`E.card + A.card ≤ s.card` whenever {lean}`E` is an {lean}`r`-order matching on {lean}`s` and
+$`A \subseteq s` is an {lean}`r`-antichain. -/
 theorem IsOrderMatching.card_add_card_le_of_isAntichain {α : Type*} {r : α → α → Prop}
     [IsStrictOrder α r] {s A : Finset α} {E : Finset (α × α)}
     (hE : s.IsOrderMatching r E) (hAs : A ⊆ s) (hA : IsAntichain r (A : Set α)) :
@@ -669,9 +680,9 @@ theorem IsOrderMatching.card_add_card_le_of_isAntichain {α : Type*} {r : α →
       simpa [← hcov] using hAs ha
   omega
 
-/-- **Split-graph matching duality for finite strict orders.** On any finite subset `s` under a
-strict order `r`, the maximum size of an `r`-order matching plus the `r`-antichain width equals
-`s.card`. -/
+/-- *Split-graph matching duality for finite strict orders.* On any finite subset {lean}`s` under a
+strict order {lean}`r`, the maximum size of an {lean}`r`-order matching plus the {lean}`r`-antichain
+width equals {lean}`s.card`. -/
 theorem orderMatchingNumber_add_antichainWidth {α : Type*} (s : Finset α) (r : α → α → Prop)
     [IsStrictOrder α r] :
     s.orderMatchingNumber r + s.antichainWidth r = s.card := by
@@ -687,9 +698,9 @@ theorem orderMatchingNumber_add_antichainWidth {α : Type*} (s : Finset α) (r :
     have h2 : A.card ≤ s.antichainWidth r := card_le_antichainWidth hAs hA
     omega
 
-/-- **Split-graph matching duality for finite partial orders.** On any finite subset `s` of a
+/-- *Split-graph matching duality for finite partial orders.* On any finite subset {lean}`s` of a
 partial order, the maximum size of a `<`-order matching plus the `≤`-antichain width equals
-`s.card`. -/
+{lean}`s.card`. -/
 theorem orderMatchingNumber_lt_add_antichainWidth_le {α : Type*} [PartialOrder α] (s : Finset α) :
     s.orderMatchingNumber (· < ·) + s.antichainWidth (· ≤ ·) = s.card := by
   rw [← antichainWidth_lt_eq_le]

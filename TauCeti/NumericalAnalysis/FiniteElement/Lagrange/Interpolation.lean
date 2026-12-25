@@ -11,53 +11,57 @@ public import TauCeti.Analysis.Sobolev.Wkp.Polynomial
 public import TauCeti.NumericalAnalysis.FiniteElement.InverseEstimate
 public import TauCeti.NumericalAnalysis.FiniteElement.Lagrange.Space
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lagrange interpolation error on shape-regular cells
 
-Let `K` be a `d`-simplex of `ℝᵈ` with diameter `h_K` and inscribed-ball diameter `ρ_K`, and let
-`h_K ≤ σ ρ_K`. For `1 ≤ k`, `r ≤ k + 1`, `m ≤ r` and `d < r p` (or `p = 1` and `d ≤ r`), this
-file proves the local error estimate of Lagrange interpolation of degree `k`
-(`TauCeti.exists_lagrangeInterpolation_error_le`): if `u ∈ W^{r,p}(int K)` is represented by a
-function `f` continuous on the closed cell and `q` is the Lagrange interpolant of `f`, then
-`f - q` is represented by some `e ∈ W^{r,p}(int K)` with
+Let $`K` be a $`d`-simplex of $`\mathbb{R}^d` with diameter $`h_K` and inscribed-ball diameter
+$`\rho_K`, and let $`h_K \le \sigma \rho_K`. For $`1 \le k`, $`r \le k + 1`, $`m \le r` and
+$`d < r p` (or $`p = 1` and $`d \le r`), this file proves the local error estimate of Lagrange
+interpolation of degree $`k` ({forward}`TauCeti.exists_lagrangeInterpolation_error_le`): if
+$`u \in W^{r,p}(\operatorname{int} K)` is represented by a function $`f` continuous on the closed
+cell and $`q` is the Lagrange interpolant of $`f`, then $`f - q` is represented by some
+$`e \in W^{r,p}(\operatorname{int} K)` with
 
-`|e|_{m,p} ≤ C h_K ^ (r - m) |u|_{r,p}`,
+$`|e|_{m,p} \le C h_K^{r - m} |u|_{r,p}`,
 
-where `C` depends only on `d, k, r, m, p` and `σ`. On a mesh whose cells all satisfy
-`h_K ≤ σ ρ_K`, a function of the Lagrange space agreeing with `f` at the global nodes is the
-local interpolant on every cell, so the same bound holds cell by cell with one constant
-(`TauCeti.exists_globalInterpolation_error_le`). These are the interpolation estimates from
+where $`C` depends only on $`d, k, r, m, p` and $`\sigma`. On a mesh whose cells all satisfy
+$`h_K \le \sigma \rho_K`, a function of the Lagrange space agreeing with $`f` at the global nodes is
+the local interpolant on every cell, so the same bound holds cell by cell with one constant
+({forward}`TauCeti.exists_globalInterpolation_error_le`). These are the interpolation estimates from
 which convergence rates of the finite element method follow.
 
 The estimate is proved on the cell itself. The open cell is star-shaped with respect to its
-inscribed ball, of radius `ρ_K / 2`, so its chunkiness is at most `2σ`, and the Bramble–Hilbert
-lemma `TauCeti.Wkp.exists_bramble_hilbert` gives a polynomial `q_b` of degree `r - 1 ≤ k` with
-`|u - q_b|_{j,p} ≤ C h_K ^ (r - j) |u|_{r,p}`. Interpolation reproduces `q_b`, so the error is
-`(u - q_b) - (q - q_b)`. The pointwise bound for continuous representatives on the closure
-(`TauCeti.Wkp.exists_abs_le_sum_seminorm_of_mem_closure`) bounds the nodal values of
-`q - q_b` by `C h_K ^ (r - d/p) |u|_{r,p}`, and a polynomial with nodal values at most `B` has
-`|v|_{m,p} ≤ C h_K ^ (d/p - m) B` (`TauCeti.exists_seminorm_le_of_forall_abs_node_le`), by the
-bound `k ^ k` on the Lagrange basis functions (`Affine.Simplex.abs_lagrangeBasis_le`) and the
-local inverse estimate `TauCeti.exists_inverse_estimate` from `L^∞`.
+inscribed ball, of radius $`\rho_K / 2`, so its chunkiness is at most $`2\sigma`, and the
+Bramble–Hilbert lemma {name}`TauCeti.Wkp.exists_bramble_hilbert` gives a polynomial $`q_b` of degree
+$`r - 1 \le k` with $`|u - q_b|_{j,p} \le C h_K^{r - j} |u|_{r,p}`. Interpolation reproduces $`q_b`,
+so the error is $`(u - q_b) - (q - q_b)`. The pointwise bound for continuous representatives on the
+closure ({name}`TauCeti.Wkp.exists_abs_le_sum_seminorm_of_mem_closure`) bounds the nodal values of
+$`q - q_b` by $`C h_K^{r - d/p} |u|_{r,p}`, and a polynomial with nodal values at most $`B` has
+$`|v|_{m,p} \le C h_K^{d/p - m} B` ({forward}`TauCeti.exists_seminorm_le_of_forall_abs_node_le`), by
+the bound $`k^k` on the Lagrange basis functions ({name}`Affine.Simplex.abs_lagrangeBasis_le`) and
+the local inverse estimate {name}`TauCeti.exists_inverse_estimate` from $`L^{\infty}`.
 
 ## Main results
 
-* `TauCeti.exists_bramble_hilbert_of_cellDiam_le`: the Bramble–Hilbert lemma on shape-regular
-  cells, for every order up to the top one.
-* `TauCeti.exists_abs_le_sum_seminorm_of_mem_closedInterior`: a uniform bound for continuous
-  representatives on the closed shape-regular cell.
-* `TauCeti.exists_seminorm_le_of_forall_abs_node_le`: the Sobolev seminorms of a polynomial on a
-  shape-regular cell are bounded by its values at the Lagrange nodes.
-* `TauCeti.exists_lagrangeInterpolation_error_le`: the local interpolation error estimate.
-* `TauCeti.exists_globalInterpolation_error_le`: the interpolation error on a shape-regular mesh,
-  cell by cell.
+* {forward}`TauCeti.exists_bramble_hilbert_of_cellDiam_le`: the Bramble–Hilbert lemma on
+  shape-regular cells, for every order up to the top one.
+* {forward}`TauCeti.exists_abs_le_sum_seminorm_of_mem_closedInterior`: a uniform bound for
+  continuous representatives on the closed shape-regular cell.
+* {forward}`TauCeti.exists_seminorm_le_of_forall_abs_node_le`: the Sobolev seminorms of a polynomial
+  on a shape-regular cell are bounded by its values at the Lagrange nodes.
+* {forward}`TauCeti.exists_lagrangeInterpolation_error_le`: the local interpolation error estimate.
+* {forward}`TauCeti.exists_globalInterpolation_error_le`: the interpolation error on a shape-regular
+  mesh, cell by cell.
 
 ## References
 
-* A. Ern and J.-L. Guermond, *Finite Elements I: Approximation and Interpolation*, Springer,
+* A. Ern and J.-L. Guermond, _Finite Elements I: Approximation and Interpolation_, Springer,
   2021, Theorem 11.13 and Corollary 19.8.
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer, 2008, (4.4.20).
 -/
 
@@ -70,11 +74,12 @@ namespace TauCeti
 
 variable {d : ℕ} [NeZero d] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Stability of polynomials with bounded nodal values** on shape-regular cells. Let `m ≤ r`
-and `1 ≤ p ≤ ∞`. For every real `σ` there is `C ≥ 0` such that for every `d`-simplex `K`
-of `ℝᵈ` with `h_K ≤ σ ρ_K`, every `v ∈ W^{r,p}(int K)` represented by a polynomial `q` of degree
-at most `k` whose values at the Lagrange nodes of degree `k` are at most `B` in absolute value
-satisfies `|v|_{m,p} ≤ C h_K ^ (d/p - m) B`. -/
+/-- *Stability of polynomials with bounded nodal values* on shape-regular cells. Let $`m \le r` and
+$`1 \le p \le \infty`. For every real {lean}`σ` there is $`C \ge 0` such that for every
+{lean}`d`-simplex $`K` of $`\mathbb{R}^d` with $`h_K \le \sigma \rho_K`, every
+$`v \in W^{r,p}(\operatorname{int} K)` represented by a polynomial $`q` of degree at most {lean}`k`
+whose values at the Lagrange nodes of degree {lean}`k` are at most $`B` in absolute value satisfies
+$`|v|_{m,p} \le C h_K^{d/p - m} B`. -/
 theorem exists_seminorm_le_of_forall_abs_node_le (σ : ℝ) (k m : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ K : Simplex ℝ (EuclideanSpace ℝ (Fin d)) d,
       K.cellDiam ≤ σ * K.cellInball → ∀ {r : ℕ} (hm : m ≤ r) (v : Wkp volume K.cellOpen p r)
@@ -128,11 +133,12 @@ theorem exists_seminorm_le_of_forall_abs_node_le (σ : ℝ) (k m : ℕ) :
         rw [← ENNReal.ofReal_mul (by positivity)]
         ring_nf
 
-/-- **Uniform pointwise bound on the closed cell** for continuous representatives. Let
-`1 ≤ p ≤ ∞` and `d < r p`, or `p = 1` and `d ≤ r`. For every real `σ` there is `C ≥ 0` such that
-for every `d`-simplex `K` of `ℝᵈ` with `h_K ≤ σ ρ_K` and every `w ∈ W^{r,p}(int K)` represented
-by a function `g` continuous on the closed cell, every point `x` of the closed cell satisfies
-`|g x| ≤ C ∑_{j ≤ r} h_K ^ (j - d/p) |w|_{j,p}`. -/
+/-- *Uniform pointwise bound on the closed cell* for continuous representatives. Let
+$`1 \le p \le \infty` and $`d < r p`, or $`p = 1` and $`d \le r`. For every real {lean}`σ` there is
+$`C \ge 0` such that for every {lean}`d`-simplex $`K` of $`\mathbb{R}^d` with
+$`h_K \le \sigma \rho_K` and every $`w \in W^{r,p}(\operatorname{int} K)` represented by a function
+$`g` continuous on the closed cell, every point $`x` of the closed cell satisfies
+$`|g x| \le C \sum_{j \le r} h_K^{j - d/p} |w|_{j,p}`. -/
 theorem exists_abs_le_sum_seminorm_of_mem_closedInterior (σ : ℝ) (r : ℕ)
     (hsob : (d : ℝ≥0∞) < r * p ∨ (p = 1 ∧ d ≤ r)) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ K : Simplex ℝ (EuclideanSpace ℝ (Fin d)) d,
@@ -153,11 +159,12 @@ theorem exists_abs_le_sum_seminorm_of_mem_closedInterior (σ : ℝ) (r : ℕ)
     (K.diam_cellOpen_le_two_mul_inradius hK) w hg hw x hx
   rwa [K.diam_cellOpen (K.cellOpen_nonempty hspan), Fintype.card_fin] at h
 
-/-- **The Bramble–Hilbert lemma on shape-regular cells**, for every order up to the top one. Let
-`1 ≤ p ≤ ∞`. For every real `σ` and every `s` there is `C ≥ 0` such that for every `d`-simplex
-`K` of `ℝᵈ` with `h_K ≤ σ ρ_K` and every `u ∈ W^{s+1,p}(int K)`, some polynomial `q_b` of degree
-at most `s` makes `u - q_b` represented by some `w ∈ W^{s+1,p}(int K)` with
-`|w|_{j,p} ≤ C h_K ^ (s + 1 - j) |u|_{s+1,p}` for every `j ≤ s + 1`. -/
+/-- *The Bramble–Hilbert lemma on shape-regular cells*, for every order up to the top one. Let
+$`1 \le p \le \infty`. For every real {lean}`σ` and every {lean}`s` there is $`C \ge 0` such that
+for every {lean}`d`-simplex $`K` of $`\mathbb{R}^d` with $`h_K \le \sigma \rho_K` and every
+$`u \in W^{s+1,p}(\operatorname{int} K)`, some polynomial $`q_b` of degree at most {lean}`s` makes
+$`u - q_b` represented by some $`w \in W^{s+1,p}(\operatorname{int} K)` with
+$`|w|_{j,p} \le C h_K^{s + 1 - j} |u|_{s+1,p}` for every $`j \le s + 1`. -/
 theorem exists_bramble_hilbert_of_cellDiam_le (σ : ℝ) (s : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ K : Simplex ℝ (EuclideanSpace ℝ (Fin d)) d,
       K.cellDiam ≤ σ * K.cellInball → ∀ u : Wkp volume K.cellOpen p (s + 1),
@@ -175,8 +182,8 @@ theorem exists_bramble_hilbert_of_cellDiam_le (σ : ℝ) (s : ℕ) :
     (fun z hz ↦ K.convex_cellOpen.starConvex (K.ball_subset_cellOpen hspan hz))
     (K.diam_cellOpen_le_two_mul_inradius hK) u
 
-/-- Summing the diameter-weighted bounds `h ^ (j - a) c_j` with `c_j ≤ C h ^ (s + 1 - j) t` over
-`j ≤ s + 1` gives `(s + 2) C h ^ (s + 1 - a) t`. -/
+/-- Summing the diameter-weighted bounds $`h^{j - a} c_j` with $`c_j \le C h^{s + 1 - j} t` over
+$`j \le s + 1` gives $`(s + 2) C h^{s + 1 - a} t`. -/
 private theorem sum_rpow_mul_le {h C t a : ℝ} (hh : 0 < h) {s : ℕ} {c : Fin (s + 2) → ℝ}
     (hc : ∀ j : Fin (s + 2), c j ≤ C * h ^ (s + 1 - (j : ℕ)) * t) :
     ∑ j : Fin (s + 2), h ^ ((j : ℝ) - a) * c j ≤ (s + 2) * C * h ^ ((s + 1 : ℝ) - a) * t := by
@@ -192,12 +199,13 @@ private theorem sum_rpow_mul_le {h C t a : ℝ} (hh : 0 < h) {s : ℕ} {c : Fin 
       push_cast
       ring
 
-/-- **Local interpolation error** of Lagrange interpolation on shape-regular cells. Let `1 ≤ k`,
-`r ≤ k + 1`, `m ≤ r`, `1 ≤ p ≤ ∞`, and let `d < r p`, or `p = 1` and `d ≤ r`. For every real `σ`
-there is `C ≥ 0` such that for every `d`-simplex `K` of `ℝᵈ` with `h_K ≤ σ ρ_K`, every
-`u ∈ W^{r,p}(int K)` represented by a function `f` continuous on the closed cell, and every
-Lagrange interpolant `q` of degree `k` of `f` on `K`, the error `f - q` is represented by some
-`e ∈ W^{r,p}(int K)` with `|e|_{m,p} ≤ C h_K ^ (r - m) |u|_{r,p}`. -/
+/-- *Local interpolation error* of Lagrange interpolation on shape-regular cells. Let $`1 \le k`,
+$`r \le k + 1`, $`m \le r`, $`1 \le p \le \infty`, and let $`d < r p`, or $`p = 1` and $`d \le r`.
+For every real {lean}`σ` there is $`C \ge 0` such that for every {lean}`d`-simplex $`K` of
+$`\mathbb{R}^d` with $`h_K \le \sigma \rho_K`, every $`u \in W^{r,p}(\operatorname{int} K)`
+represented by a function $`f` continuous on the closed cell, and every Lagrange interpolant $`q` of
+degree {lean}`k` of $`f` on $`K`, the error $`f - q` is represented by some
+$`e \in W^{r,p}(\operatorname{int} K)` with $`|e|_{m,p} \le C h_K^{r - m} |u|_{r,p}`. -/
 theorem exists_lagrangeInterpolation_error_le (σ : ℝ) {k r m : ℕ} (hk : 1 ≤ k) (hrk : r ≤ k + 1)
     (hm : m ≤ r) (hsob : (d : ℝ≥0∞) < r * p ∨ (p = 1 ∧ d ≤ r)) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ K : Simplex ℝ (EuclideanSpace ℝ (Fin d)) d,
@@ -261,14 +269,14 @@ theorem exists_lagrangeInterpolation_error_le (σ : ℝ) {k r m : ℕ} (hk : 1 �
         rw [← hpow]
         ring
 
-/-- **Global interpolation error** of Lagrange interpolation on shape-regular meshes, cell by
-cell. Under the hypotheses of `TauCeti.exists_lagrangeInterpolation_error_le`, there is `C ≥ 0`
-such that for every mesh whose cells satisfy `h_K ≤ σ ρ_K`, every `u ∈ W^{r,p}` of the open mesh
-domain represented by a function `f` continuous on the mesh region, and every `v` in the Lagrange
-space of degree `k` agreeing with `f` at the global nodes, the restriction of `f - v` to each open
-cell `K` is represented by some `e ∈ W^{r,p}(int K)` with
-`|e|_{m,p} ≤ C h_K ^ (r - m) |u|_{r,p,K}`. The error is stated cell by cell because a continuous
-piecewise polynomial is in general not in `W^{2,p}` of the mesh domain. -/
+/-- *Global interpolation error* of Lagrange interpolation on shape-regular meshes, cell by cell.
+Under the hypotheses of {name}`TauCeti.exists_lagrangeInterpolation_error_le`, there is $`C \ge 0`
+such that for every mesh whose cells satisfy $`h_K \le \sigma \rho_K`, every $`u \in W^{r,p}` of the
+open mesh domain represented by a function $`f` continuous on the mesh region, and every $`v` in the
+Lagrange space of degree {lean}`k` agreeing with $`f` at the global nodes, the restriction of
+$`f - v` to each open cell $`K` is represented by some $`e \in W^{r,p}(\operatorname{int} K)` with
+$`|e|_{m,p} \le C h_K^{r - m} |u|_{r,p,K}`. The error is stated cell by cell because a continuous
+piecewise polynomial is in general not in $`W^{2,p}` of the mesh domain. -/
 theorem exists_globalInterpolation_error_le (σ : ℝ) {k r m : ℕ} (hk : 1 ≤ k)
     (hrk : r ≤ k + 1) (hm : m ≤ r) (hsob : (d : ℝ≥0∞) < r * p ∨ (p = 1 ∧ d ≤ r)) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ M : SimplicialMesh d,

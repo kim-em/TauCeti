@@ -10,65 +10,69 @@ import Mathlib.Analysis.Analytic.Uniqueness
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import TauCeti.Analysis.Complex.ExpPolynomial.Growth
 import TauCeti.NumberTheory.Transcendental.Baker.TaylorCoeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The extrapolation step of the Schneider–Lang criterion
 
-This file carries out steps 5 and 6 of Waldschmidt's direct proof of the criterion of Schneider
-and Lang on `ℂ^d₀ × (ℂˣ)^d₁`: the upper bound for the first coefficient of the auxiliary function
-that does not vanish on the grid, and the comparison with Liouville's lower bound which ends the
-argument.
+This file carries out steps 5 and 6 of Waldschmidt's direct proof of the criterion of Schneider and
+Lang on $`\mathbb{C}^d_0 \times (\mathbb{C}^x)^d_1`: the upper bound for the first coefficient of
+the auxiliary function that does not vanish on the grid, and the comparison with Liouville's lower
+bound which ends the argument.
 
-Let `y₁, …, yₙ` be a basis of `ℂⁿ`, quantified by a constant `B` with `‖z‖ ≤ B ‖∑ⱼ zⱼ yⱼ‖`.
-If an entire function `F ≠ 0` has `D^σ F(s y) = 0` at the grid points `s y = ∑ⱼ sⱼ yⱼ` with all
-`sⱼ < S₁`, for every `σ` of total degree `‖σ‖ < S₀`, then some `D^σ F(s y)` on the grid with
-`‖σ‖ ≥ S₀` does not vanish, while every derivative on the grid of smaller total degree does.
-Schwarz's lemma for Cartesian products, applied to `z ↦ F (∑ⱼ zⱼ yⱼ)` on the grid
-`{0, …, S₁ - 1}ⁿ` with the radii `r = S₁ + B` and `R = 18ⁿ E r`, and Cauchy's inequality on the
-polydisc of radius `1` about `s y` bound this first nonvanishing derivative by
-`σ! E ^ (-⌊‖σ‖ / n⌋ S₁)` times the maximum of `|F|` on the polydisc of radius
-`18ⁿ E (S₁ + B) ∑ⱼ ‖yⱼ‖`, for every `E ≥ 1`
-(`TauCeti.SchneiderLang.exists_mDeriv_ne_zero_norm_le`).
+Let $`y_1, \ldots, y_n` be a basis of $`\mathbb{C}^n`, quantified by a constant $`B` with
+$`\|z\| \le B \|\sum_j z_j y_j\|`. If an entire function $`F \ne 0` has $`D^{\sigma} F(s y) = 0` at
+the grid points $`s y = \sum_j s_j y_j` with all $`s_j < S_1`, for every $`\sigma` of total degree
+$`\|\sigma\| < S_0`, then some $`D^{\sigma} F(s y)` on the grid with $`\|\sigma\| \ge S_0` does not
+vanish, while every derivative on the grid of smaller total degree does. Schwarz's lemma for
+Cartesian products, applied to $`z \mapsto F(\sum_j z_j y_j)` on the grid
+$`\{0, \ldots, S_1 - 1\}^n` with the radii $`r = S_1 + B` and $`R = 18^n E r`, and Cauchy's
+inequality on the polydisc of radius $`1` about $`s y` bound this first nonvanishing derivative by
+$`\sigma! E^{-\lfloor\|\sigma\| / n\rfloor S_1}` times the maximum of $`|F|` on the polydisc of
+radius $`18^n E (S_1 + B) \sum_j \|y_j\|`, for every $`E \ge 1`
+({forward}`TauCeti.SchneiderLang.exists_mDeriv_ne_zero_norm_le`).
 
-Waldschmidt measures the order of vanishing by `max_v σ_v`, and applies Schwarz's lemma after the
-change of variables `z ↦ ∑ⱼ zⱼ yⱼ` to the same order in each coordinate. A linear change of
-variables does not preserve vanishing to a given order in each coordinate, only in each total
-degree, so the order is measured here by the total degree `‖σ‖`, and the order in each
-coordinate that Schwarz's lemma receives is `⌊‖σ‖ / n⌋`.
+Waldschmidt measures the order of vanishing by $`\max_v \sigma_v`, and applies Schwarz's lemma after
+the change of variables $`z \mapsto \sum_j z_j y_j` to the same order in each coordinate. A linear
+change of variables does not preserve vanishing to a given order in each coordinate, only in each
+total degree, so the order is measured here by the total degree $`\|\sigma\|`, and the order in each
+coordinate that Schwarz's lemma receives is $`\lfloor\|\sigma\| / n\rfloor`.
 
 Together with the auxiliary function and its first vanishing
-(`TauCeti.SchneiderLang.exists_ne_zero_int_mDeriv_eq_zero`) this proves that Waldschmidt's
-conditions (4.15), (4.17) and (4.18) on the parameters, with the constants and the bounds
-`E ≥ e` and `L ≥ 6 ^ (2n + 2) n ^ (2n) c₁` of that step, together with a comparison condition
-replacing his (4.19), are incompatible with Liouville's lower bound (4.14)
-(`TauCeti.SchneiderLang.false_of_le_log_norm_mDeriv`). The comparison condition is not one of
-Waldschmidt's conditions: it asks directly that, for every possible first nonvanishing order
-`M ≥ S₀`, some radius parameter `E' ≥ 1` make Liouville's lower bound exceed the upper bound of
-step 5, which is the inequality that (4.19) is meant to ensure. Meeting it is left to the choice
-of the parameters. In particular, if the coordinates of the `xᵢ`, the
-first `d₀` coordinates of the `yⱼ` and the numbers `exp (xᵢ · yⱼ)` all lie in a number field,
-then there is a constant `c₁ ≥ 1` for which no choice of the parameters satisfies all the
-hypotheses of `TauCeti.SchneiderLang.false_of_le_log_norm_mDeriv` for the auxiliary family of the
-criterion: the relations between the constants `c₂, c₃, c₄, c₇, c₈` and `c₁`, `E ≥ e`, the lower
-bound `L ≥ 6 ^ (2n + 2) n ^ (2n) c₁` on the number `L` of members of the family, the definitions
-of `U` and `N`, the conditions (4.15), (4.17) and (4.18), and the comparison condition
-(`TauCeti.SchneiderLang.exists_forall_false_auxiliaryExponent`).
+({name}`TauCeti.SchneiderLang.exists_ne_zero_int_mDeriv_eq_zero`) this proves that Waldschmidt's
+conditions (4.15), (4.17) and (4.18) on the parameters, with the constants and the bounds $`E \ge e`
+and $`L \ge 6^{2n + 2} n^{2n} c_1` of that step, together with a comparison condition replacing his
+(4.19), are incompatible with Liouville's lower bound (4.14)
+({forward}`TauCeti.SchneiderLang.false_of_le_log_norm_mDeriv`). The comparison condition is not one
+of Waldschmidt's conditions: it asks directly that, for every possible first nonvanishing order
+$`M \ge S_0`, some radius parameter $`E' \ge 1` make Liouville's lower bound exceed the upper bound
+of step 5, which is the inequality that (4.19) is meant to ensure. Meeting it is left to the choice
+of the parameters. In particular, if the coordinates of the $`x_i`, the first $`d_0` coordinates of
+the $`y_j` and the numbers $`\exp (x_i \cdot y_j)` all lie in a number field, then there is a
+constant $`c_1 \ge 1` for which no choice of the parameters satisfies all the hypotheses of
+{forward}`TauCeti.SchneiderLang.false_of_le_log_norm_mDeriv` for the auxiliary family of the
+criterion: the relations between the constants $`c_2, c_3, c_4, c_7, c_8` and $`c_1`, $`E \ge e`,
+the lower bound $`L \ge 6^{2n + 2} n^{2n} c_1` on the number $`L` of members of the family, the
+definitions of $`U` and $`N`, the conditions (4.15), (4.17) and (4.18), and the comparison condition
+({forward}`TauCeti.SchneiderLang.exists_forall_false_auxiliaryExponent`).
 
 ## Main results
 
-* `TauCeti.SchneiderLang.exists_mDeriv_ne_zero_norm_le`: the upper bound for the first
+* {forward}`TauCeti.SchneiderLang.exists_mDeriv_ne_zero_norm_le`: the upper bound for the first
   nonvanishing derivative on the grid (Waldschmidt, §4.6, step 5).
-* `TauCeti.SchneiderLang.false_of_le_log_norm_mDeriv`: Waldschmidt's conditions (4.15), (4.17)
-  and (4.18), together with the comparison condition in place of (4.19), are incompatible with
-  Liouville's lower bound (§4.6, step 6).
-* `TauCeti.SchneiderLang.exists_forall_false_auxiliaryExponent`: for data in a number field, there
-  is a Liouville constant `c₁` for which no parameters satisfy all the hypotheses of
-  `TauCeti.SchneiderLang.false_of_le_log_norm_mDeriv`, including the relations between the
-  constants, `E ≥ e` and the lower bound on `L`.
+* {forward}`TauCeti.SchneiderLang.false_of_le_log_norm_mDeriv`: Waldschmidt's conditions (4.15),
+  (4.17) and (4.18), together with the comparison condition in place of (4.19), are incompatible
+  with Liouville's lower bound (§4.6, step 6).
+* {forward}`TauCeti.SchneiderLang.exists_forall_false_auxiliaryExponent`: for data in a number
+  field, there is a Liouville constant $`c_1` for which no parameters satisfy all the hypotheses of
+  {forward}`TauCeti.SchneiderLang.false_of_le_log_norm_mDeriv`, including the relations between the
+  constants, $`E \ge e` and the lower bound on $`L`.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Grundlehren der
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Grundlehren der
   mathematischen Wissenschaften 326, Springer, 2000, §4.3, Proposition 4.7, and §4.6, steps 5
   and 6, pp. 140–141.
 -/
@@ -80,7 +84,8 @@ open TauCeti.Baker
 
 namespace TauCeti.SchneiderLang
 
-/-- A constant `B` with `‖z‖ ≤ B ‖∑ⱼ zⱼ yⱼ‖` for all `z ∈ ℂⁿ` is nonnegative when `n > 0`. -/
+/-- A constant {lean}`B` with $`\|z\| \le B \|\sum_j z_j y_j\|` for all $`z \in \mathbb{C}^n` is
+nonnegative when $`n > 0`. -/
 private theorem nonneg_of_forall_norm_le_mul_norm_sum {n : ℕ} (hn : 0 < n)
     {y : Fin n → Fin n → ℂ} {B : ℝ} (hB : ∀ z : Fin n → ℂ, ‖z‖ ≤ B * ‖∑ j, z j • y j‖) :
     0 ≤ B := by
@@ -91,9 +96,9 @@ private theorem nonneg_of_forall_norm_le_mul_norm_sum {n : ℕ} (hn : 0 < n)
     simp
   nlinarith [norm_nonneg (∑ j, (fun _ : Fin n ↦ (1 : ℂ)) j • y j)]
 
-/-- An entire function `F ≠ 0` on `ℂⁿ` has a derivative `D^σ F(s y)` at a grid point
-`s y = ∑ⱼ sⱼ yⱼ` with all `sⱼ < S₁` that does not vanish, while every derivative on the grid of
-smaller total degree does. -/
+/-- An entire function $`F \ne 0` on $`\mathbb{C}^n` has a derivative $`D^{\sigma} F(s y)` at a grid
+point $`s y = \sum_j s_j y_j` with all $`s_j < S_1` that does not vanish, while every derivative on
+the grid of smaller total degree does. -/
 private theorem exists_mDeriv_ne_zero_forall_lt {n : ℕ} {F : (Fin n → ℂ) → ℂ}
     (hF : Differentiable ℂ F) (hF0 : F ≠ 0) (y : Fin n → Fin n → ℂ) {S₁ : ℕ} (hS₁ : 0 < S₁) :
     ∃ σ s : Fin n → ℕ, (∀ j, s j < S₁) ∧ mDeriv σ F (∑ j, (s j : ℂ) • y j) ≠ 0 ∧
@@ -116,9 +121,9 @@ private theorem exists_mDeriv_ne_zero_forall_lt {n : ℕ} {F : (Fin n → ℂ) �
   by_contra h
   exact Nat.find_min hex (hσm ▸ hα) ⟨α, t, rfl, ht, h⟩
 
-/-- If `‖z‖ ≤ B ‖∑ⱼ zⱼ yⱼ‖` for all `z ∈ ℂⁿ`, then the polydisc of radius `1` about a grid point
-`s y = ∑ⱼ sⱼ yⱼ` with all `sⱼ ≤ S₁` is the image under `z ↦ ∑ⱼ zⱼ yⱼ` of points of the closed
-polydisc of radius `S₁ + B`. -/
+/-- If $`\|z\| \le B \|\sum_j z_j y_j\|` for all $`z \in \mathbb{C}^n`, then the polydisc of radius
+$`1` about a grid point $`s y = \sum_j s_j y_j` with all $`s_j \le S_1` is the image under
+$`z \mapsto \sum_j z_j y_j` of points of the closed polydisc of radius $`S_1 + B`. -/
 private theorem ball_subset_image_closedBall {n : ℕ} {y : Fin n → Fin n → ℂ} {B : ℝ}
     (hB : ∀ z : Fin n → ℂ, ‖z‖ ≤ B * ‖∑ j, z j • y j‖) (hB0 : 0 ≤ B) {S₁ : ℕ}
     {s : Fin n → ℕ} (hs : ∀ j, s j ≤ S₁) :
@@ -145,10 +150,11 @@ private theorem ball_subset_image_closedBall {n : ℕ} {y : Fin n → Fin n → 
       nlinarith [norm_nonneg (w - ∑ j, (s j : ℂ) • y j)]
   · simp only [Pi.add_apply, add_smul, sum_add_distrib, hz, add_sub_cancel]
 
-/-- The extrapolated bound for a derivative `D^σ F(s y)` on the grid `sⱼ < S₁` below which every
-derivative on the grid of smaller total degree vanishes: `|D^σ F(s y)| ≤ σ! E ^ (-⌊‖σ‖ / n⌋ S₁) M`
-for every `E ≥ 1` and every bound `M` for `|F|` on the closed polydisc of radius
-`18ⁿ E (S₁ + B) ∑ⱼ ‖yⱼ‖`. -/
+/-- The extrapolated bound for a derivative $`D^{\sigma} F(s y)` on the grid $`s_j < S_1` below
+which every derivative on the grid of smaller total degree vanishes:
+$`|D^{\sigma} F(s y)| \le \sigma! E^{-\lfloor\|\sigma\| / n\rfloor S_1} M` for every $`E \ge 1` and
+every bound {lean}`M` for $`|F|` on the closed polydisc of radius
+$`18^n E (S_1 + B) \sum_j \|y_j\|`. -/
 private theorem norm_mDeriv_le_of_forall_lt {n : ℕ} {F : (Fin n → ℂ) → ℂ}
     (hF : Differentiable ℂ F) {y : Fin n → Fin n → ℂ} {B : ℝ}
     (hB : ∀ z : Fin n → ℂ, ‖z‖ ≤ B * ‖∑ j, z j • y j‖) (hB0 : 0 ≤ B) {S₁ : ℕ} (hS₁ : 0 < S₁)
@@ -199,14 +205,16 @@ private theorem norm_mDeriv_le_of_forall_lt {n : ℕ} {F : (Fin n → ℂ) → �
   simp only [Complex.norm_natCast]
   exact mul_le_mul_of_nonneg_left hc (by positivity)
 
-/-- **The upper bound for the first nonvanishing derivative on the grid** (Waldschmidt, §4.6,
-step 5). Let `F : ℂⁿ → ℂ` be entire and not identically zero, and let `y₁, …, yₙ ∈ ℂⁿ` satisfy
-`‖z‖ ≤ B ‖∑ⱼ zⱼ yⱼ‖` for all `z`, so that they form a basis of `ℂⁿ`. Suppose that `S₁ ≥ 1` and that
-`D^σ F(s y) = 0` at every grid point `s y = ∑ⱼ sⱼ yⱼ` with all `sⱼ < S₁`, for every `σ` of total
-degree `‖σ‖ < S₀`. Then there are `σ` of total degree `‖σ‖ ≥ S₀` and a grid point `s y` with
-`D^σ F(s y) ≠ 0`, such that every derivative on the grid of smaller total degree vanishes and,
-for every `E ≥ 1` and every bound `M` for `|F|` on the closed polydisc of radius
-`18ⁿ E (S₁ + B) ∑ⱼ ‖yⱼ‖`, `|D^σ F(s y)| ≤ σ! E ^ (-⌊‖σ‖ / n⌋ S₁) M`. -/
+/-- *The upper bound for the first nonvanishing derivative on the grid* (Waldschmidt, §4.6, step 5).
+Let $`F : \mathbb{C}^n \to \mathbb{C}` be entire and not identically zero, and let
+$`y_1, \ldots, y_n \in \mathbb{C}^n` satisfy $`\|z\| \le B \|\sum_j z_j y_j\|` for all $`z`, so that
+they form a basis of $`\mathbb{C}^n`. Suppose that $`S_1 \ge 1` and that $`D^{\sigma} F(s y) = 0` at
+every grid point $`s y = \sum_j s_j y_j` with all $`s_j < S_1`, for every $`\sigma` of total degree
+$`\|\sigma\| < S_0`. Then there are $`\sigma` of total degree $`\|\sigma\| \ge S_0` and a grid point
+$`s y` with $`D^{\sigma} F(s y) \ne 0`, such that every derivative on the grid of smaller total
+degree vanishes and, for every $`E \ge 1` and every bound $`M` for $`|F|` on the closed polydisc of
+radius $`18^n E (S_1 + B) \sum_j \|y_j\|`,
+$`|D^{\sigma} F(s y)| \le \sigma! E^{-\lfloor\|\sigma\| / n\rfloor S_1} M`. -/
 theorem exists_mDeriv_ne_zero_norm_le {n : ℕ} {F : (Fin n → ℂ) → ℂ} (hF : Differentiable ℂ F)
     (hF0 : F ≠ 0) {y : Fin n → Fin n → ℂ} {B : ℝ}
     (hB : ∀ z : Fin n → ℂ, ‖z‖ ≤ B * ‖∑ j, z j • y j‖) {S₀ S₁ : ℕ} (hS₁ : 0 < S₁)
@@ -234,20 +242,21 @@ theorem exists_mDeriv_ne_zero_norm_le {n : ℕ} {F : (Fin n → ℂ) → ℂ} (h
   exact norm_mDeriv_le_of_forall_lt hF hB (nonneg_of_forall_norm_le_mul_norm_sum hn hB) hS₁ hs
     hmin hE hM
 
-/-- **The conclusion of the argument** (Waldschmidt, §4.6, step 6). Take the family of exponential
-monomials `z ^ {τ_λ} exp ((t_λ x) · z)` and the parameters of
-`TauCeti.SchneiderLang.exists_ne_zero_int_mDeriv_eq_zero`, subject to Waldschmidt's conditions
+/-- *The conclusion of the argument* (Waldschmidt, §4.6, step 6). Take the family of exponential
+monomials $`z^{\tau_\lambda} \exp((t_\lambda x) \cdot z)` and the parameters of
+{name}`TauCeti.SchneiderLang.exists_ne_zero_int_mDeriv_eq_zero`, subject to Waldschmidt's conditions
 (4.15), (4.17) and (4.18), and suppose that Liouville's lower bound (4.14) holds with the constant
-`c₁` for every nonzero derivative `D^σ F_p(s y)` on the grid `sⱼ < S₁` of every combination `F_p`
-with integer coefficients `|p_λ| ≤ e ^ N`; write `L = |Λ|` for the number of members of the
-family. Let `y₁, …, yₙ` satisfy `‖z‖ ≤ B ‖∑ⱼ zⱼ yⱼ‖`. In place
-of Waldschmidt's (4.19), the comparison condition `hcomp` asks directly that for every possible
-first nonvanishing order `M ≥ S₀` there be `E' ≥ 1` for which Liouville's lower bound exceeds the
-upper bound of `TauCeti.SchneiderLang.exists_mDeriv_ne_zero_norm_le`, with `σ! ≤ M ^ M` and with
-the bound `L e ^ N (1 + R') ^ (d₀ T₀) e ^ (T₁ (∑ᵢ ∑_v ‖x_{i,v}‖) R')` for `|F_p|` on the polydisc
-of radius `R' = 18ⁿ E' (S₁ + B) ∑ⱼ ‖yⱼ‖`:
-`c₁ (N + M log T₁ + T₀ log (S₁ + M) + T₁ S₁) + M log M + log L + N + d₀ T₀ log (1 + R') +
-T₁ (∑ᵢ ∑_v ‖x_{i,v}‖) R' < ⌊M / n⌋ S₁ log E'`. These conditions cannot all hold. -/
+{lean}`c₁` for every nonzero derivative $`D^{\sigma} F_p(s y)` on the grid $`s_j < S_1` of every
+combination $`F_p` with integer coefficients $`|p_\lambda| \le e^N`; write $`L = |\Lambda|` for the
+number of members of the family. Let $`y_1, \ldots, y_n` satisfy $`\|z\| \le B \|\sum_j z_j y_j\|`.
+In place of Waldschmidt's (4.19), the comparison condition {lean}`hcomp` asks directly that for
+every possible first nonvanishing order $`M \ge S_0` there be $`E' \ge 1` for which Liouville's
+lower bound exceeds the upper bound of {name}`TauCeti.SchneiderLang.exists_mDeriv_ne_zero_norm_le`,
+with $`\sigma! \le M^M` and with the bound
+$`L e^N (1 + R')^{d_0 T_0} e^{T_1 (\sum_i \sum_v \|x_{i,v}\|) R'}` for $`|F_p|` on the polydisc of
+radius $`R' = 18^n E' (S_1 + B) \sum_j \|y_j\|`:
+$`c_1 (N + M \log T_1 + T_0 \log (S_1 + M) + T_1 S_1) + M \log M + \log L + N + d_0 T_0 \log (1 + R') + T_1 (\sum_i \sum_v \|x_{i,v}\|) R' < \lfloor M / n \rfloor S_1 \log E'`.
+These conditions cannot all hold. -/
 theorem false_of_le_log_norm_mDeriv {n d₀ d₁ : ℕ} {Λ : Type*} [Fintype Λ]
     {τ : Λ → Fin n → ℕ} {t : Λ → Fin d₁ → ℕ} (hτt : Function.Injective fun a ↦ (τ a, t a))
     {x : Fin d₁ → Fin n → ℂ} (hx : LinearIndependent ℚ x) {y : Fin n → Fin n → ℂ} {B : ℝ}
@@ -325,18 +334,20 @@ theorem false_of_le_log_norm_mDeriv {n d₀ d₁ : ℕ} {Λ : Type*} [Fintype Λ
     Real.log_pow, Real.log_inv, hlogM] at hupper
   linarith
 
-/-- **The conditions of step 6 cannot hold for algebraic data** (Waldschmidt, §4.6). Let
-`x₁, …, x_{d₁} ∈ ℂⁿ` be `ℚ`-linearly independent, and let `y₁, …, yₙ ∈ ℂⁿ` satisfy
-`‖z‖ ≤ B ‖∑ⱼ zⱼ yⱼ‖`. Suppose that the coordinates of the `xᵢ`, the first `d₀` coordinates of the
-`yⱼ` and the numbers `exp (xᵢ · yⱼ)` are the images of elements of a number field under `φ`. Then
-there is `c₁ ≥ 1` such that no parameters `T₀`, `T₁ ≥ 2`, `S₀`, `S₁ ≥ 2` and
-`c₂, c₃, c₄, c₇, c₈, E, U, N` satisfy all the hypotheses of
-`TauCeti.SchneiderLang.false_of_le_log_norm_mDeriv` for the auxiliary family of the criterion,
-indexed by `(Fin d₀ → Fin (T₀ + 1)) × (Fin d₁ → Fin (T₁ + 1))`, with
-`L = (T₀ + 1) ^ d₀ (T₁ + 1) ^ d₁` members. These hypotheses are: `c₂ ≥ ∑ⱼ ‖yⱼ‖ + 2`,
-`c₄ = 1 / (2 c₁)`, `c₃ = c₄ ^ (1 / n) 6 ^ (-1 - 1 / n)`, `c₇ ≥ (2 c₁ / c₃) (n + 1 + log (n + 1))`,
-`c₈ ≥ 2 n c₃`, `E ≥ e`, `L ≥ 6 ^ (2n + 2) n ^ (2n) c₁`, Waldschmidt's conditions (4.15), (4.17)
-and (4.18), `U = c₃ L ^ (1 / n) log E`, `N = c₄ U`, and the comparison condition. -/
+/-- *The conditions of step 6 cannot hold for algebraic data* (Waldschmidt, §4.6). Let
+$`x_1, \ldots, x_{d_1} \in \mathbb{C}^n` be $`\mathbb{Q}`-linearly independent, and let
+$`y_1, \ldots, y_n \in \mathbb{C}^n` satisfy $`\|z\| \le B \|\sum_j z_j y_j\|`. Suppose that the
+coordinates of the $`x_i`, the first {lean}`d₀` coordinates of the $`y_j` and the numbers
+$`\exp (x_i \cdot y_j)` are the images of elements of a number field under {lean}`φ`. Then there is
+$`c_1 \ge 1` such that no parameters $`T_0`, $`T_1 \ge 2`, $`S_0`, $`S_1 \ge 2` and
+$`c_2, c_3, c_4, c_7, c_8, E, U, N` satisfy all the hypotheses of
+{name}`TauCeti.SchneiderLang.false_of_le_log_norm_mDeriv` for the auxiliary family of the criterion,
+indexed by {forward_lean}`(Fin d₀ → Fin (T₀ + 1)) × (Fin d₁ → Fin (T₁ + 1))`, with
+$`L = (T_0 + 1)^d_0 (T_1 + 1)^d_1` members. These hypotheses are: $`c_2 \ge \sum_j \|y_j\| + 2`,
+$`c_4 = 1 / (2 c_1)`, $`c_3 = c_4^{1 / n} 6^{-1 - 1 / n}`,
+$`c_7 \ge (2 c_1 / c_3) (n + 1 + \log (n + 1))`, $`c_8 \ge 2 n c_3`, $`E \ge e`,
+$`L \ge 6^{2n + 2} n^{2n} c_1`, Waldschmidt's conditions (4.15), (4.17) and (4.18),
+$`U = c_3 L^{1 / n} \log E`, $`N = c_4 U`, and the comparison condition. -/
 theorem exists_forall_false_auxiliaryExponent {K : Type*} [Field K] [NumberField K]
     (φ : K →+* ℂ) {n d₀ d₁ : ℕ} (h : d₀ ≤ n) {x : Fin d₁ → Fin n → ℂ}
     (hx : LinearIndependent ℚ x) {xK : Fin d₁ → Fin n → K} (hxK : ∀ i v, φ (xK i v) = x i v)

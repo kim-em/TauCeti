@@ -9,74 +9,81 @@ public import TauCeti.Analysis.MvPolynomial.PolynomialSpace
 public import TauCeti.NumericalAnalysis.FiniteElement.CiarletElement
 public import TauCeti.NumericalAnalysis.FiniteElement.Lagrange.Nodes
 import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lagrange finite element
 
-The Lagrange element of degree `k` on a simplex `K` with vertices `v₀, …, v_d` in
-`EuclideanSpace ℝ ι` is the finite element in the sense of Ciarlet whose shape functions are the
-polynomial functions of total degree at most `k` and whose degrees of freedom are the evaluations
-at the Lagrange nodes `a_α = ∑ᵢ (αᵢ / k) vᵢ`, for the multi-indices `α` of length `d + 1` and sum
-`k`.
+The Lagrange element of degree $`k` on a simplex $`K` with vertices $`v_0, \ldots, v_d` in
+{forward_lean}`EuclideanSpace ℝ ι` is the finite element in the sense of Ciarlet whose shape
+functions are the polynomial functions of total degree at most $`k` and whose degrees of freedom are
+the evaluations at the Lagrange nodes $`a_{\alpha} = \sum_i \frac{\alpha_i}{k} v_i`, for the
+multi-indices $`\alpha` of length $`d + 1` and sum $`k`.
 
-The results below assume that `K` spans `EuclideanSpace ℝ ι`, which holds for every `d`-simplex
-in `EuclideanSpace ℝ (Fin d)` (`Affine.Simplex.affineSpan_eq_top`). The Lagrange basis function
-of the node `a_α` is, in the barycentric coordinates `λᵢ` of `K`,
-`θ_α = ∏ᵢ ∏_{0 ≤ j < αᵢ} (k λᵢ - j) / (αᵢ - j)`.
-It is a polynomial function of degree at most `k`, equal to `1` at `a_α` and to `0` at every
-other node: at the node `a_β` the factor `j = βᵢ` vanishes as soon as `βᵢ < αᵢ`, and two distinct
-multi-indices of the same degree always differ in this way at some entry. The number of nodes
-`(k + d).choose d` is the dimension of the shape functions, so the element is unisolvent for every
-degree `k`, including `k = 0`, where the single node is the origin and the shape functions are the
-constants.
+The results below assume that $`K` spans {forward_lean}`EuclideanSpace ℝ ι`, which holds for every
+$`d`-simplex in {forward_lean}`EuclideanSpace ℝ (Fin d)` ({name}`Affine.Simplex.affineSpan_eq_top`).
+The Lagrange basis function of the node $`a_{\alpha}` is, in the barycentric coordinates
+$`\lambda_i` of $`K`,
+$`\theta_{\alpha} = \prod_i \prod_{0 \le j < \alpha_i} \frac{k \lambda_i - j}{\alpha_i - j}`. It is
+a polynomial function of degree at most $`k`, equal to $`1` at $`a_{\alpha}` and to $`0` at every
+other node: at the node $`a_{\beta}` the factor $`j = \beta_i` vanishes as soon as
+$`\beta_i < \alpha_i`, and two distinct multi-indices of the same degree always differ in this way
+at some entry. The number of nodes $`\binom{k + d}{d}` is the dimension of the shape functions, so
+the element is unisolvent for every degree $`k`, including $`k = 0`, where the single node is the
+origin and the shape functions are the constants.
 
-Moreover `θ_α` vanishes wherever `λᵢ = 0` for an `i` with `αᵢ ≠ 0`. Writing a shape function in
-this basis shows that a shape function vanishing at the nodes whose multi-index vanishes outside
-a face vanishes on the whole affine span of that face. For `0 < k` these are exactly the nodes
-lying on that face (`Affine.Simplex.node_mem_closedInterior_face_iff`), which is what makes the
-Lagrange elements of positive degree on adjacent cells of a conforming mesh glue into continuous
-functions. At `k = 0` the single multi-index vanishes outside every face, but its node is the
-origin, so the hypothesis is not a geometric condition on the face; it then forces the shape
-function to vanish.
+Moreover $`\theta_{\alpha}` vanishes wherever $`\lambda_i = 0` for an $`i` with $`\alpha_i \ne 0`.
+Writing a shape function in this basis shows that a shape function vanishing at the nodes whose
+multi-index vanishes outside a face vanishes on the whole affine span of that face. For $`0 < k`
+these are exactly the nodes lying on that face
+({name}`Affine.Simplex.node_mem_closedInterior_face_iff`), which is what makes the Lagrange elements
+of positive degree on adjacent cells of a conforming mesh glue into continuous functions. At
+$`k = 0` the single multi-index vanishes outside every face, but its node is the origin, so the
+hypothesis is not a geometric condition on the face; it then forces the shape function to vanish.
 
 For positive degree, Lagrange interpolation commutes with injective affine maps of a
-finite-dimensional `EuclideanSpace ℝ ι`: the nodes of the image simplex are the images of the
-nodes (`Affine.Simplex.node_map`), and polynomial functions of degree at most `k` are preserved
-and reflected by precomposition with an injective affine self-map
-(`TauCeti.comp_affineMap_mem_polynomialsDegLE_iff_of_injective`). This is the affine equivalence
-that transfers interpolation estimates from a reference simplex to every simplex. At degree zero
-the single node is the origin for every simplex and the statement fails, for instance for a
-translation.
+finite-dimensional {forward_lean}`EuclideanSpace ℝ ι`: the nodes of the image simplex are the images
+of the nodes ({name}`Affine.Simplex.node_map`), and polynomial functions of degree at most $`k` are
+preserved and reflected by precomposition with an injective affine self-map
+({name}`TauCeti.comp_affineMap_mem_polynomialsDegLE_iff_of_injective`). This is the affine
+equivalence that transfers interpolation estimates from a reference simplex to every simplex. At
+degree zero the single node is the origin for every simplex and the statement fails, for instance
+for a translation.
 
 ## Main definitions
 
-* `Affine.Simplex.lagrangeElement K k`: the Lagrange element of degree `k` on `K`.
-* `Affine.Simplex.IsLagrangeInterpolant K k f q`: `q` is a polynomial function of degree at most
-  `k` agreeing with `f` at the nodes of degree `k` of `K`.
-* `Affine.Simplex.lagrangeBasis K hK k α`: the Lagrange basis function `θ_α` above.
+* {forward_lean}`Affine.Simplex.lagrangeElement K k`: the Lagrange element of degree $`k` on $`K`.
+* {forward_lean}`Affine.Simplex.IsLagrangeInterpolant K k f q`: $`q` is a polynomial function of
+  degree at most $`k` agreeing with $`f` at the nodes of degree $`k` of $`K`.
+* {forward}`Affine.Simplex.lagrangeBasis`: the Lagrange basis function $`\theta_{\alpha}` above, of
+  degree $`k` on a simplex $`K` whose vertices span the space.
 
 ## Main results
 
-* `Affine.Simplex.isUnisolvent_lagrangeElement`: the Lagrange element on a spanning simplex is
-  unisolvent, for every degree.
-* `Affine.Simplex.coe_shapeFunction_lagrangeElement`: its nodal basis is `θ_α`.
-* `Affine.Simplex.existsUnique_isLagrangeInterpolant`: every function has exactly one Lagrange
-  interpolant of degree `k`, namely `∑_α f(a_α) θ_α`.
-* `Affine.Simplex.eqOn_zero_of_face`: a polynomial function of degree at most `k` vanishing at
-  the nodes whose multi-index vanishes outside a face vanishes on the affine span of that face;
-  for `0 < k` these are the nodes lying on that face.
-* `Affine.Simplex.isLagrangeInterpolant_map_iff`: for `0 < k` and an injective affine map `A`,
-  `q` interpolates `f` on `K.map A hA` iff `q ∘ A` interpolates `f ∘ A` on `K`.
+* {forward}`Affine.Simplex.isUnisolvent_lagrangeElement`: the Lagrange element on a spanning simplex
+  is unisolvent, for every degree.
+* {forward}`Affine.Simplex.coe_shapeFunction_lagrangeElement`: its nodal basis is
+  $`\theta_{\alpha}`.
+* {forward}`Affine.Simplex.existsUnique_isLagrangeInterpolant`: every function has exactly one
+  Lagrange interpolant of degree $`k`, namely $`\sum_{\alpha} f(a_{\alpha}) \theta_{\alpha}`.
+* {forward}`Affine.Simplex.eqOn_zero_of_face`: a polynomial function of degree at most $`k`
+  vanishing at the nodes whose multi-index vanishes outside a face vanishes on the affine span of
+  that face; for $`0 < k` these are the nodes lying on that face.
+* {forward}`Affine.Simplex.isLagrangeInterpolant_map_iff`: for $`0 < k` and an injective affine map
+  $`A`, $`q` interpolates $`f` on {name}`Affine.Simplex.map` of $`K` along $`A` (injective by hA)
+  iff $`q \circ A` interpolates $`f \circ A` on $`K`.
 
 ## References
 
-* A. Ern and J.-L. Guermond, *Finite Elements I: Approximation and Interpolation*, Springer,
+* A. Ern and J.-L. Guermond, _Finite Elements I: Approximation and Interpolation_, Springer,
   2021: Proposition 7.12 (unisolvence) and Lemma 7.13 (face unisolvence).
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer, 2008: Section 3.1 and Lemma 3.1.10; Section 3.4 and (3.4.4) (affine equivalence of
   Lagrange interpolation).
-* P. G. Ciarlet, *The Finite Element Method for Elliptic Problems*, North-Holland, 1978,
-  Section 2.2, where the Lagrange basis functions of the degree-`k` simplex are written as
+* P. G. Ciarlet, _The Finite Element Method for Elliptic Problems_, North-Holland, 1978,
+  Section 2.2, where the Lagrange basis functions of the degree-$`k` simplex are written as
   products of affine functions of the barycentric coordinates.
 -/
 
@@ -92,9 +99,9 @@ variable {ι : Type*} {d k : ℕ} (K : Simplex ℝ (EuclideanSpace ℝ ι) d)
 
 section Element
 
-/-- The Lagrange element of degree `k` on the simplex `K`: the shape functions are the polynomial
-functions of total degree at most `k`, and the degrees of freedom are the evaluations at the
-Lagrange nodes of degree `k`, defined on all functions. -/
+/-- The Lagrange element of degree {lean}`k` on the simplex {lean}`K`: the shape functions are the
+polynomial functions of total degree at most {lean}`k`, and the degrees of freedom are the
+evaluations at the Lagrange nodes of degree {lean}`k`, defined on all functions. -/
 def lagrangeElement (k : ℕ) :
     CiarletElement ℝ (EuclideanSpace ℝ ι → ℝ) (LatticeIndex d k) where
   P := polynomialsDegLE ι k
@@ -116,8 +123,9 @@ theorem lagrangeElement_dof_apply (α : LatticeIndex d k) (f : (K.lagrangeElemen
     (K.lagrangeElement k).dof α f = (f : EuclideanSpace ℝ ι → ℝ) (K.node k α) :=
   (rfl)
 
-/-- `q` is a Lagrange interpolant of degree `k` of `f` on `K`: a polynomial function of total
-degree at most `k` that agrees with `f` at the Lagrange nodes of degree `k`. -/
+/-- {lean}`q` is a Lagrange interpolant of degree {lean}`k` of {lean}`f` on {lean}`K`: a polynomial
+function of total degree at most {lean}`k` that agrees with {lean}`f` at the Lagrange nodes of
+degree {lean}`k`. -/
 def IsLagrangeInterpolant (k : ℕ) (f q : EuclideanSpace ℝ ι → ℝ) : Prop :=
   q ∈ polynomialsDegLE ι k ∧ ∀ α : LatticeIndex d k, q (K.node k α) = f (K.node k α)
 
@@ -132,10 +140,12 @@ section Basis
 
 variable (hK : affineSpan ℝ (Set.range K.points) = ⊤)
 
-/-- The Lagrange basis function of the node indexed by `α`: in the barycentric coordinates `λᵢ`
-of `K`, `θ_α = ∏ᵢ ∏_{0 ≤ j < αᵢ} (k λᵢ - j) / (αᵢ - j)`. It is a polynomial function of degree at
-most `k` (`Affine.Simplex.lagrangeBasis_mem_polynomialsDegLE`), equal to `1` at the node `α` and
-to `0` at the other nodes (`Affine.Simplex.lagrangeBasis_node`). -/
+/-- The Lagrange basis function of the node indexed by {lean}`α`: in the barycentric coordinates
+$`\lambda_i` of {lean}`K`,
+$`\theta_{\alpha} = \prod_i \prod_{0 \le j < \alpha_i} \frac{k \lambda_i - j}{\alpha_i - j}`. It is
+a polynomial function of degree at most {lean}`k`
+({forward}`Affine.Simplex.lagrangeBasis_mem_polynomialsDegLE`), equal to $`1` at the node {lean}`α`
+and to $`0` at the other nodes ({forward}`Affine.Simplex.lagrangeBasis_node`). -/
 def lagrangeBasis (k : ℕ) (α : LatticeIndex d k) : EuclideanSpace ℝ ι → ℝ :=
   fun x ↦ ∏ i, ∏ j ∈ range (α.val i),
     ((k : ℝ) * (K.affineBasis hK).coord i x - j) / ((α.val i : ℝ) - j)
@@ -145,7 +155,8 @@ theorem lagrangeBasis_apply (α : LatticeIndex d k) (x : EuclideanSpace ℝ ι) 
       ((k : ℝ) * (K.affineBasis hK).coord i x - j) / ((α.val i : ℝ) - j) :=
   (rfl)
 
-/-- A Lagrange basis function of degree `k` is a polynomial function of degree at most `k`. -/
+/-- A Lagrange basis function of degree {lean}`k` is a polynomial function of degree at most
+{lean}`k`. -/
 theorem lagrangeBasis_mem_polynomialsDegLE [Finite ι] (α : LatticeIndex d k) :
     K.lagrangeBasis hK k α ∈ polynomialsDegLE ι k := by
   -- Each factor is an affine function of `x`, hence of degree at most one.
@@ -167,7 +178,7 @@ theorem lagrangeBasis_mem_polynomialsDegLE [Finite ι] (α : LatticeIndex d k) :
   ext x
   simp [lagrangeBasis_apply, Finset.prod_apply]
 
-/-- The Lagrange basis function of a node equals `1` at that node. -/
+/-- The Lagrange basis function of a node equals $`1` at that node. -/
 @[simp]
 theorem lagrangeBasis_node_self (α : LatticeIndex d k) :
     K.lagrangeBasis hK k α (K.node k α) = 1 := by
@@ -189,16 +200,16 @@ theorem lagrangeBasis_node_of_ne {α β : LatticeIndex d k} (h : β ≠ α) :
   refine prod_eq_zero (mem_univ i) (prod_eq_zero (mem_range.mpr hi) ?_)
   rw [K.coord_affineBasis_node hK hk, mul_div_cancel₀ _ (by positivity), sub_self, zero_div]
 
-/-- The values of the Lagrange basis function of `α` at the nodes are those of the indicator of
-`α`. -/
+/-- The values of the Lagrange basis function of {lean}`α` at the nodes are those of the indicator
+of {lean}`α`. -/
 theorem lagrangeBasis_node [DecidableEq (LatticeIndex d k)] (α β : LatticeIndex d k) :
     K.lagrangeBasis hK k α (K.node k β) = (Pi.single α (1 : ℝ) : LatticeIndex d k → ℝ) β := by
   rcases eq_or_ne β α with rfl | h
   · simp
   · simp [K.lagrangeBasis_node_of_ne hK h, h]
 
-/-- The Lagrange basis function of `α` vanishes wherever the barycentric coordinate `λᵢ` vanishes
-for an index `i` with `αᵢ ≠ 0`. -/
+/-- The Lagrange basis function of {lean}`α` vanishes wherever the barycentric coordinate
+$`\lambda_i` vanishes for an index {lean}`i` with $`\alpha_i \ne 0`. -/
 theorem lagrangeBasis_eq_zero_of_coord_eq_zero {α : LatticeIndex d k} {i : Fin (d + 1)}
     (hα : α.val i ≠ 0) {x : EuclideanSpace ℝ ι} (hx : (K.affineBasis hK).coord i x = 0) :
     K.lagrangeBasis hK k α x = 0 := by
@@ -206,9 +217,9 @@ theorem lagrangeBasis_eq_zero_of_coord_eq_zero {α : LatticeIndex d k} {i : Fin 
   exact prod_eq_zero (mem_univ i)
     (prod_eq_zero (mem_range.mpr (Nat.pos_of_ne_zero hα)) (by simp [hx]))
 
-/-- On the closed simplex every Lagrange basis function of degree `k` is bounded by `k ^ k` in
-absolute value: each of its `k` factors `(k λᵢ - j) / (αᵢ - j)` lies in `[-k, k]`, because the
-barycentric coordinates `λᵢ` lie in `[0, 1]`. -/
+/-- On the closed simplex every Lagrange basis function of degree {lean}`k` is bounded by $`k^k` in
+absolute value: each of its {lean}`k` factors $`\frac{k \lambda_i - j}{\alpha_i - j}` lies in
+$`[-k, k]`, because the barycentric coordinates $`\lambda_i` lie in $`[0, 1]`. -/
 theorem abs_lagrangeBasis_le (α : LatticeIndex d k) {x : EuclideanSpace ℝ ι}
     (hx : x ∈ K.closedInterior) : |K.lagrangeBasis hK k α x| ≤ (k : ℝ) ^ k := by
   have hc (i : Fin (d + 1)) : (K.affineBasis hK).coord i x ∈ Set.Icc (0 : ℝ) 1 := by
@@ -230,30 +241,31 @@ theorem abs_lagrangeBasis_le (α : LatticeIndex d k) {x : EuclideanSpace ℝ ι}
         constructor <;> nlinarith [j.cast_nonneg (α := ℝ)]
     _ = (k : ℝ) ^ k := by simp [prod_pow_eq_pow_sum, α.sum_eq]
 
-/-- A combination of Lagrange basis functions of degree `k` is a polynomial function of degree at
-most `k`. -/
+/-- A combination of Lagrange basis functions of degree {lean}`k` is a polynomial function of degree
+at most {lean}`k`. -/
 theorem sum_smul_lagrangeBasis_mem_polynomialsDegLE [Finite ι] (c : LatticeIndex d k → ℝ) :
     ∑ α, c α • K.lagrangeBasis hK k α ∈ polynomialsDegLE ι k :=
   sum_mem fun α _ ↦ Submodule.smul_mem _ _ (K.lagrangeBasis_mem_polynomialsDegLE hK α)
 
-/-- The combination `∑_α c_α θ_α` of the Lagrange basis functions takes the value `c_β` at the
-node `a_β`. -/
+/-- The combination $`\sum_{\alpha} c_{\alpha} \theta_{\alpha}` of the Lagrange basis functions
+takes the value $`c_{\beta}` at the node $`a_{\beta}`. -/
 theorem sum_smul_lagrangeBasis_node (c : LatticeIndex d k → ℝ) (β : LatticeIndex d k) :
     (∑ α, c α • K.lagrangeBasis hK k α) (K.node k β) = c β := by
   rw [Finset.sum_apply, Finset.sum_eq_single β (fun α _ hα ↦ by
     simp [K.lagrangeBasis_node_of_ne hK hα.symm]) (by simp)]
   simp
 
-/-- The combination `∑_α f(a_α) θ_α` of the Lagrange basis functions is a Lagrange interpolant
-of `f`. -/
+/-- The combination $`\sum_{\alpha} f(a_{\alpha}) \theta_{\alpha}` of the Lagrange basis functions
+is a Lagrange interpolant of {lean}`f`. -/
 theorem isLagrangeInterpolant_sum_smul_lagrangeBasis [Finite ι] (f : EuclideanSpace ℝ ι → ℝ) :
     K.IsLagrangeInterpolant k f (∑ α, f (K.node k α) • K.lagrangeBasis hK k α) :=
   ⟨K.sum_smul_lagrangeBasis_mem_polynomialsDegLE hK _, K.sum_smul_lagrangeBasis_node hK _⟩
 
 include hK in
-/-- **Unisolvence of the Lagrange element**: on a simplex spanning `EuclideanSpace ℝ ι`, a
-polynomial function of degree at most `k` is determined by its values at the Lagrange nodes of
-degree `k`, and these values can be prescribed arbitrarily. This holds for every degree `k`. -/
+/-- *Unisolvence of the Lagrange element*: on a simplex spanning {lean}`EuclideanSpace ℝ ι`, a
+polynomial function of degree at most {lean}`k` is determined by its values at the Lagrange nodes of
+degree {lean}`k`, and these values can be prescribed arbitrarily. This holds for every degree
+{lean}`k`. -/
 theorem isUnisolvent_lagrangeElement [Finite ι] : (K.lagrangeElement k).IsUnisolvent := by
   have := Fintype.ofFinite ι
   have : FiniteDimensional ℝ (K.lagrangeElement k).P := by
@@ -281,8 +293,8 @@ theorem coe_shapeFunction_lagrangeElement [Finite ι] (h : (K.lagrangeElement k)
   rw [hθ]
 
 include hK in
-/-- Two polynomial functions of degree at most `k` that agree at the Lagrange nodes of degree `k`
-of a spanning simplex are equal. -/
+/-- Two polynomial functions of degree at most {lean}`k` that agree at the Lagrange nodes of degree
+{lean}`k` of a spanning simplex are equal. -/
 theorem eq_of_forall_node_eq [Finite ι] {p q : EuclideanSpace ℝ ι → ℝ}
     (hp : p ∈ polynomialsDegLE ι k) (hq : q ∈ polynomialsDegLE ι k)
     (h : ∀ α : LatticeIndex d k, p (K.node k α) = q (K.node k α)) : p = q := by
@@ -292,8 +304,8 @@ theorem eq_of_forall_node_eq [Finite ι] {p q : EuclideanSpace ℝ ι → ℝ}
   exact congrArg Subtype.val hpq
 
 include hK in
-/-- **Existence and uniqueness of the Lagrange interpolant**: on a spanning simplex, every
-function `f` has exactly one Lagrange interpolant of degree `k`, for every degree `k`. -/
+/-- *Existence and uniqueness of the Lagrange interpolant*: on a spanning simplex, every function
+{lean}`f` has exactly one Lagrange interpolant of degree {lean}`k`, for every degree {lean}`k`. -/
 theorem existsUnique_isLagrangeInterpolant [Finite ι] (f : EuclideanSpace ℝ ι → ℝ) :
     ∃! q, K.IsLagrangeInterpolant k f q :=
   ⟨_, K.isLagrangeInterpolant_sum_smul_lagrangeBasis hK f, fun q hq ↦
@@ -301,25 +313,26 @@ theorem existsUnique_isLagrangeInterpolant [Finite ι] (f : EuclideanSpace ℝ �
       fun α ↦ by rw [hq.2, K.sum_smul_lagrangeBasis_node]⟩
 
 variable {K} in
-/-- Every Lagrange interpolant of `f` on a spanning simplex is `∑_α f(a_α) θ_α`. -/
+/-- Every Lagrange interpolant of {lean}`f` on a spanning simplex is
+$`\sum_{\alpha} f(a_{\alpha}) \theta_{\alpha}`. -/
 theorem IsLagrangeInterpolant.eq_sum_smul_lagrangeBasis [Finite ι] {f q : EuclideanSpace ℝ ι → ℝ}
     (hq : K.IsLagrangeInterpolant k f q) :
     q = ∑ α, f (K.node k α) • K.lagrangeBasis hK k α :=
   (K.existsUnique_isLagrangeInterpolant hK f).unique hq
     (K.isLagrangeInterpolant_sum_smul_lagrangeBasis hK f)
 
-/-- A polynomial function of degree at most `k` is the combination `∑_α q(a_α) θ_α` of the
-Lagrange basis functions. -/
+/-- A polynomial function of degree at most {lean}`k` is the combination
+$`\sum_{\alpha} q(a_{\alpha}) \theta_{\alpha}` of the Lagrange basis functions. -/
 theorem sum_smul_lagrangeBasis_eq [Finite ι] {q : EuclideanSpace ℝ ι → ℝ}
     (hq : q ∈ polynomialsDegLE ι k) : ∑ α, q (K.node k α) • K.lagrangeBasis hK k α = q :=
   (IsLagrangeInterpolant.eq_sum_smul_lagrangeBasis hK ⟨hq, fun _ ↦ rfl⟩).symm
 
 include hK in
-/-- **Face unisolvence**: a polynomial function of degree at most `k` that vanishes at the
-Lagrange nodes of degree `k` whose multi-index vanishes outside a face of a spanning simplex
-vanishes on the whole affine span of that face. For `0 < k` these are exactly the nodes lying on
-the face (`Affine.Simplex.node_mem_closedInterior_face_iff`); at `k = 0` the hypothesis covers
-the single node, the origin, whatever the face. -/
+/-- *Face unisolvence*: a polynomial function of degree at most {lean}`k` that vanishes at the
+Lagrange nodes of degree {lean}`k` whose multi-index vanishes outside a face of a spanning simplex
+vanishes on the whole affine span of that face. For $`0 < k` these are exactly the nodes lying on
+the face ({name}`Affine.Simplex.node_mem_closedInterior_face_iff`); at $`k = 0` the hypothesis
+covers the single node, the origin, whatever the face. -/
 theorem eqOn_zero_of_face [Finite ι] {q : EuclideanSpace ℝ ι → ℝ} (hq : q ∈ polynomialsDegLE ι k)
     {fs : Finset (Fin (d + 1))} {m : ℕ} (h : #fs = m + 1)
     (hnode : ∀ α : LatticeIndex d k, (∀ i ∉ fs, α.val i = 0) → q (K.node k α) = 0) :
@@ -334,7 +347,7 @@ theorem eqOn_zero_of_face [Finite ι] {q : EuclideanSpace ℝ ι → ℝ} (hq : 
     simp [K.lagrangeBasis_eq_zero_of_coord_eq_zero hK hαi (hx i hi)]
 
 include hK in
-/-- At positive degree, two polynomial functions of degree at most `k` agreeing at all nodes
+/-- At positive degree, two polynomial functions of degree at most {lean}`k` agreeing at all nodes
 in the convex hull of a subset of the vertices of a spanning simplex agree on that hull. -/
 theorem eqOn_convexHull_of_eqOn_nodes [Finite ι] (hk : 0 < k)
     {p q : EuclideanSpace ℝ ι → ℝ} (hp : p ∈ polynomialsDegLE ι k)
@@ -359,10 +372,10 @@ end Basis
 
 section AffineEquivalence
 
-/-- **Affine equivalence of Lagrange interpolation**: for a positive degree `k` and an injective
-affine map `A` of `EuclideanSpace ℝ ι` with `ι` finite, `q` is a Lagrange interpolant of degree `k`
-of `f` on the image simplex `K.map A hA` iff `q ∘ A` is a Lagrange interpolant of degree `k` of
-`f ∘ A` on `K`. -/
+/-- *Affine equivalence of Lagrange interpolation*: for a positive degree {lean}`k` and an injective
+affine map {lean}`A` of {lean}`EuclideanSpace ℝ ι` with {lean}`ι` finite, {lean}`q` is a Lagrange
+interpolant of degree {lean}`k` of {lean}`f` on the image simplex {lean}`K.map A hA` iff
+$`q \circ A` is a Lagrange interpolant of degree {lean}`k` of $`f \circ A` on {lean}`K`. -/
 theorem isLagrangeInterpolant_map_iff [Finite ι] (hk : 0 < k)
     (A : EuclideanSpace ℝ ι →ᵃ[ℝ] EuclideanSpace ℝ ι) (hA : Function.Injective A)
     (f q : EuclideanSpace ℝ ι → ℝ) :

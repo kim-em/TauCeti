@@ -13,43 +13,51 @@ public import TauCeti.Analysis.Normed.Ring.StableSequence
 import Mathlib.Algebra.Order.Star.Real
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
 import TauCeti.LinearAlgebra.Matrix.Kronecker.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The five-point matrix
 
-The five-point matrix `fivePointMatrix N` is the matrix of `-Δ_h` on the `(N - 1)²` interior
-points of the unit square with mesh `h = 1 / N` and zero boundary values: the Kronecker sum
-`N² (T ⊗ 1 + 1 ⊗ T)` with `T = tridiag(-1, 2, -1)` of order `N - 1`. The grid sines
-`gridSine N (j, k)`, the products `2h sin ((j + 1) π x) sin ((k + 1) π y)` at the interior points,
-form an orthonormal eigenbasis, with eigenvalues `4 h⁻² (sin² ((j + 1) π h / 2) +
-sin² ((k + 1) π h / 2))`. For `N ≥ 2` the matrix is positive definite, its spectral norm is the
-largest eigenvalue `8 h⁻² cos² (π h / 2)`, the spectral norm of its inverse is the reciprocal of
-the smallest eigenvalue `8 h⁻² sin² (π h / 2)`, and its spectral condition number is
-`cot² (π h / 2)`.
+The five-point matrix {forward_lean (ns := TauCeti)}`fivePointMatrix N` is the matrix of
+$`-\Delta_h` on the $`(N - 1)^2` interior points of the unit square with mesh $`h = 1 / N` and zero
+boundary values: the Kronecker sum $`N^2 (T \otimes 1 + 1 \otimes T)` with
+$`T = \operatorname{tridiag}(-1, 2, -1)` of order $`N - 1`. The grid sines
+{forward_lean (ns := TauCeti)}`gridSine N (j, k)`, the products
+$`2h \sin ((j + 1) \pi x) \sin ((k + 1) \pi y)` at the interior points, form an orthonormal
+eigenbasis, with eigenvalues $`4 h^{-2} (\sin^2 ((j + 1) \pi h / 2) + \sin^2 ((k + 1) \pi h / 2))`.
+For $`N \ge 2` the matrix is positive definite, its spectral norm is the largest eigenvalue
+$`8 h^{-2} \cos^2 (\pi h / 2)`, the spectral norm of its inverse is the reciprocal of the smallest
+eigenvalue $`8 h^{-2} \sin^2 (\pi h / 2)`, and its spectral condition number is
+$`\cot^2 (\pi h / 2)`.
 
-The norms come from the factorization `A = V D Vᵀ`, where the orthogonal matrix `V` has the grid
-sines as columns and `D` is the diagonal matrix of eigenvalues: the spectral norm is invariant
+The norms come from the factorization $`A = V D V^T`, where the orthogonal matrix $`V` has the grid
+sines as columns and $`D` is the diagonal matrix of eigenvalues: the spectral norm is invariant
 under orthogonal factors, and the norm of a diagonal matrix is the largest absolute value of its
 entries.
 
 ## Main definitions
 
-* `TauCeti.fivePointMatrix N`: the five-point matrix `N² (T ⊗ 1 + 1 ⊗ T)`.
-* `TauCeti.gridSine N (j, k)`: the grid sine `2h sin ((j + 1) π x) sin ((k + 1) π y)`.
+* {forward_lean}`TauCeti.fivePointMatrix N`: the five-point matrix
+  $`N^2 (T \otimes 1 + 1 \otimes T)`.
+* {forward_lean}`TauCeti.gridSine N (j, k)`: the grid sine
+  $`2h \sin ((j + 1) \pi x) \sin ((k + 1) \pi y)`.
 
 ## Main results
 
-* `TauCeti.fivePointMatrix_apply`: the entries of `fivePointMatrix N`: `4 N²` on the diagonal,
-  `-N²` between nearest neighbours, and `0` elsewhere.
-* `TauCeti.fivePointMatrix_mulVec_gridSine`: the grid sines are orthonormal eigenvectors.
-* `TauCeti.fivePointMatrix_posDef_and_norm`: positive definiteness, the spectral norms of the
-  matrix and its inverse, and the condition number `cot² (π h / 2)`.
+* {forward}`TauCeti.fivePointMatrix_apply`: the entries of
+  {forward_lean (ns := TauCeti)}`fivePointMatrix N`: $`4 N^2` on the diagonal, $`-N^2` between
+  nearest neighbours, and $`0` elsewhere.
+* {forward}`TauCeti.fivePointMatrix_mulVec_gridSine`: the grid sines are orthonormal eigenvectors.
+* {forward}`TauCeti.fivePointMatrix_posDef_and_norm`: positive definiteness, the spectral norms of
+  the matrix and its inverse, and the condition number $`\cot^2 (\pi h / 2)`.
 
 ## References
 
-* W. Hackbusch, *Iterative Solution of Large Sparse Systems of Equations*, 2nd ed.,
+* W. Hackbusch, _Iterative Solution of Large Sparse Systems of Equations_, 2nd ed.,
   Applied Mathematical Sciences 95, Springer, 2016, Theorem 3.1, pp. 35-36, and Lemma 3.2, p. 36.
-* A. Iserles, *A First Course in the Numerical Analysis of Differential Equations*, 2nd ed.,
+* A. Iserles, _A First Course in the Numerical Analysis of Differential Equations_, 2nd ed.,
   Cambridge University Press, 2008, Lemma 8.1, p. 151.
 -/
 
@@ -61,22 +69,23 @@ open Matrix Real
 
 namespace TauCeti
 
-/-- The matrix of `-Δ_h` on the `(N - 1)²` interior points of the unit square with mesh
-`h = 1 / N` and zero boundary values: `N² (T ⊗ 1 + 1 ⊗ T)` with `T = tridiag(-1, 2, -1)`. -/
+/-- The matrix of $`-\Delta_h` on the $`(N - 1)^2` interior points of the unit square with mesh
+$`h = 1 / N` and zero boundary values: $`N^2 (T \otimes 1 + 1 \otimes T)` with
+$`T = \operatorname{tridiag}(-1, 2, -1)`. -/
 def fivePointMatrix (N : ℕ) :
     Matrix (Fin (N - 1) × Fin (N - 1)) (Fin (N - 1) × Fin (N - 1)) ℝ :=
   ((N : ℝ) ^ 2) • (kronecker (tridiagonalToeplitz (N - 1) 2 (-1)) 1 +
     kronecker 1 (tridiagonalToeplitz (N - 1) 2 (-1)))
 
-/-- The defining formula of `TauCeti.fivePointMatrix`. -/
+/-- The defining formula of {name}`TauCeti.fivePointMatrix`. -/
 theorem fivePointMatrix_def (N : ℕ) :
     fivePointMatrix N = ((N : ℝ) ^ 2) • (kronecker (tridiagonalToeplitz (N - 1) 2 (-1)) 1 +
       kronecker 1 (tridiagonalToeplitz (N - 1) 2 (-1))) :=
   (rfl)
 
-/-- The entries of the five-point matrix: `4 N²` on the diagonal, `-N²` between nearest neighbours
-on the grid (points with one coordinate equal and the other differing by `1`), and `0` between
-all other points. -/
+/-- The entries of the five-point matrix: $`4 N^2` on the diagonal, $`-N^2` between nearest
+neighbours on the grid (points with one coordinate equal and the other differing by $`1`), and $`0`
+between all other points. -/
 theorem fivePointMatrix_apply (N : ℕ) (p q : Fin (N - 1) × Fin (N - 1)) :
     fivePointMatrix N p q = if p = q then 4 * (N : ℝ) ^ 2 else
       if p.1 = q.1 ∧ (p.2.val + 1 = q.2.val ∨ q.2.val + 1 = p.2.val) ∨
@@ -90,7 +99,7 @@ theorem fivePointMatrix_apply (N : ℕ) (p q : Fin (N - 1) × Fin (N - 1)) :
   · simp [h₁, h₂]
   · simp [h₁, h₂]
 
-/-- The diagonal entries of the five-point matrix are `4 N²`. -/
+/-- The diagonal entries of the five-point matrix are $`4 N^2`. -/
 @[simp]
 theorem fivePointMatrix_apply_self (N : ℕ) (p : Fin (N - 1) × Fin (N - 1)) :
     fivePointMatrix N p p = 4 * (N : ℝ) ^ 2 := by
@@ -108,8 +117,8 @@ theorem fivePointMatrix_apply_nonpos {N : ℕ} {p q : Fin (N - 1) × Fin (N - 1)
   rw [fivePointMatrix_apply, ite_eq_right hpq]
   split_ifs <;> simp
 
-/-- The row sums of the five-point matrix: `4 N²`, less `N²` for each of the four neighbours that
-is an interior point. -/
+/-- The row sums of the five-point matrix: $`4 N^2`, less $`N^2` for each of the four neighbours
+that is an interior point. -/
 theorem sum_fivePointMatrix_apply (N : ℕ) (p : Fin (N - 1) × Fin (N - 1)) :
     ∑ q, fivePointMatrix N p q = (N : ℝ) ^ 2 *
       ((2 + (if 0 < p.1.val then -1 else 0) + if p.1.val + 1 < N - 1 then -1 else 0) +
@@ -131,36 +140,36 @@ theorem sum_fivePointMatrix_apply_nonneg (N : ℕ) (p : Fin (N - 1) × Fin (N - 
   refine mul_nonneg (sq_nonneg _) ?_
   split_ifs <;> norm_num
 
-/-- The grid sine `2h sin ((j + 1) π x) sin ((k + 1) π y)` at the interior points
-`(x, y) = ((p + 1) h, (q + 1) h)` of the unit square, `h = 1 / N`, indexed from `0`. -/
+/-- The grid sine $`2h \sin ((j + 1) \pi x) \sin ((k + 1) \pi y)` at the interior points
+$`(x, y) = ((p + 1) h, (q + 1) h)` of the unit square, $`h = 1 / N`, indexed from $`0`. -/
 def gridSine (N : ℕ) (jk : Fin (N - 1) × Fin (N - 1)) : Fin (N - 1) × Fin (N - 1) → ℝ :=
   fun pq ↦ 2 / N * sin (π * ((jk.1 : ℝ) + 1) * ((pq.1 : ℝ) + 1) / N) *
     sin (π * ((jk.2 : ℝ) + 1) * ((pq.2 : ℝ) + 1) / N)
 
-/-- The defining formula of `TauCeti.gridSine`. -/
+/-- The defining formula of {name}`TauCeti.gridSine`. -/
 theorem gridSine_apply (N : ℕ) (jk pq : Fin (N - 1) × Fin (N - 1)) :
     gridSine N jk pq = 2 / N * sin (π * ((jk.1 : ℝ) + 1) * ((pq.1 : ℝ) + 1) / N) *
       sin (π * ((jk.2 : ℝ) + 1) * ((pq.2 : ℝ) + 1) / N) :=
   (rfl)
 
-/-- With an index `j : Fin (N - 1)` at hand, `N - 1 + 1 = N` in `ℝ`. -/
+/-- With an index {lean}`j : Fin (N - 1)` at hand, $`N - 1 + 1 = N` in $`\mathbb{R}`. -/
 private theorem cast_sub_one_add_one {N : ℕ} (j : Fin (N - 1)) : (((N - 1 : ℕ) : ℝ) + 1) = N := by
   have : 1 ≤ N := by have := j.isLt; omega
   rw [Nat.cast_sub this, Nat.cast_one, sub_add_cancel]
 
-/-- The grid sine is `2h` times the product of two discrete sine vectors. -/
+/-- The grid sine is $`2h` times the product of two discrete sine vectors. -/
 theorem gridSine_eq (N : ℕ) (jk pq : Fin (N - 1) × Fin (N - 1)) :
     gridSine N jk pq = 2 / N * sineVector (N - 1) jk.1 pq.1 * sineVector (N - 1) jk.2 pq.2 := by
   rw [gridSine_apply, sineVector_apply, sineVector_apply, cast_sub_one_add_one jk.1]
 
-/-- The eigenvalue of the five-point matrix at the grid sine `gridSine N (j, k)`. -/
+/-- The eigenvalue of the five-point matrix at the grid sine {forward_lean}`gridSine N (j, k)`. -/
 private def fivePointEigenvalue (N : ℕ) (jk : Fin (N - 1) × Fin (N - 1)) : ℝ :=
   4 * (N : ℝ) ^ 2 * (sin (π * ((jk.1 : ℝ) + 1) / (2 * N)) ^ 2 +
     sin (π * ((jk.2 : ℝ) + 1) / (2 * N)) ^ 2)
 
-/-- **The eigenpairs of the five-point matrix** (Hackbusch, Theorem 3.1): the grid sines form an
-orthonormal family of eigenvectors, with eigenvalues `4h⁻² (sin² ((j + 1) π h / 2) +
-sin² ((k + 1) π h / 2))`. -/
+/-- *The eigenpairs of the five-point matrix* (Hackbusch, Theorem 3.1): the grid sines form an
+orthonormal family of eigenvectors, with eigenvalues
+$`4h^{-2} (\sin^2 ((j + 1) \pi h / 2) + \sin^2 ((k + 1) \pi h / 2))`. -/
 theorem fivePointMatrix_mulVec_gridSine (N : ℕ) (jk : Fin (N - 1) × Fin (N - 1)) :
     fivePointMatrix N *ᵥ gridSine N jk =
         (4 * (N : ℝ) ^ 2 * (sin (π * ((jk.1 : ℝ) + 1) / (2 * N)) ^ 2 +
@@ -209,7 +218,7 @@ private def gridSineMatrix (N : ℕ) :
     Matrix (Fin (N - 1) × Fin (N - 1)) (Fin (N - 1) × Fin (N - 1)) ℝ :=
   of fun pq jk ↦ gridSine N jk pq
 
-/-- The grid sines are orthonormal: `Vᵀ V = 1`. -/
+/-- The grid sines are orthonormal: $`V^T V = 1`. -/
 private theorem transpose_gridSineMatrix_mul (N : ℕ) :
     (gridSineMatrix N)ᵀ * gridSineMatrix N = 1 := by
   ext jk jk'
@@ -217,12 +226,12 @@ private theorem transpose_gridSineMatrix_mul (N : ℕ) :
     dotProduct]
   simp only [transpose_apply, gridSineMatrix, of_apply]
 
-/-- The grid sines form an orthonormal basis: `V Vᵀ = 1`. -/
+/-- The grid sines form an orthonormal basis: $`V V^T = 1`. -/
 private theorem gridSineMatrix_mul_transpose (N : ℕ) :
     gridSineMatrix N * (gridSineMatrix N)ᵀ = 1 :=
   mul_eq_one_comm.1 (transpose_gridSineMatrix_mul N)
 
-/-- The grid sines diagonalize the five-point matrix: `A = V D Vᵀ`. -/
+/-- The grid sines diagonalize the five-point matrix: $`A = V D V^T`. -/
 private theorem fivePointMatrix_eq (N : ℕ) :
     fivePointMatrix N =
       gridSineMatrix N * diagonal (fivePointEigenvalue N) * (gridSineMatrix N)ᵀ := by
@@ -252,8 +261,8 @@ private theorem norm_gridSineMatrix_mul_mul (N : ℕ)
   rw [star_eq_conjTranspose, conjTranspose_eq_transpose_of_trivial] at hU'
   rw [CStarRing.norm_mul_mem_unitary _ hU', CStarRing.norm_mem_unitary_mul _ hU]
 
-/-- The spectral norm of `V diag(e) Vᵀ`, for a nonnegative vector `e` with largest entry `c`,
-is `c`. -/
+/-- The spectral norm of $`V \operatorname{diag}(e) V^T`, for a nonnegative vector {lean}`e` with
+largest entry {lean}`c`, is {lean}`c`. -/
 private theorem norm_gridSineMatrix_mul_diagonal_mul {N : ℕ}
     {e : Fin (N - 1) × Fin (N - 1) → ℝ} {c : ℝ} (he : ∀ jk, 0 ≤ e jk)
     (hc : IsGreatest (Set.range e) c) :
@@ -265,15 +274,16 @@ private theorem norm_gridSineMatrix_mul_diagonal_mul {N : ℕ}
   rintro _ ⟨jk, rfl⟩
   exact (Real.norm_of_nonneg (he jk)).trans_le (hle ⟨jk, rfl⟩)
 
-/-- The sines `sin ((j + 1) π / (2N))` lie between `sin (π / (2N))` and `cos (π / (2N))`. -/
+/-- The sines $`\sin ((j + 1) \pi / (2N))` lie between $`\sin (\pi / (2N))` and
+$`\cos (\pi / (2N))`. -/
 private theorem sin_mem_Icc {N : ℕ} (j : Fin (N - 1)) :
     sin (π * ((j : ℝ) + 1) / (2 * N)) ∈ Set.Icc (sin (π / (2 * N))) (cos (π / (2 * N))) := by
   refine sin_pi_mul_div_two_mul_mem_Icc (by simp) ?_
   have hj : ((j : ℕ) : ℝ) + 1 ≤ (N - 1 : ℕ) := by exact_mod_cast Nat.succ_le_of_lt j.isLt
   linarith [cast_sub_one_add_one j]
 
-/-- The eigenvalues of the five-point matrix lie between `8h⁻² sin² (π h / 2) > 0` and
-`8h⁻² cos² (π h / 2)`. -/
+/-- The eigenvalues of the five-point matrix lie between $`8h^{-2} \sin^2 (\pi h / 2) > 0` and
+$`8h^{-2} \cos^2 (\pi h / 2)`. -/
 private theorem fivePointEigenvalue_mem_Icc {N : ℕ} (jk : Fin (N - 1) × Fin (N - 1)) :
     0 < 8 * (N : ℝ) ^ 2 * sin (π / (2 * N)) ^ 2 ∧
       8 * (N : ℝ) ^ 2 * sin (π / (2 * N)) ^ 2 ≤ fivePointEigenvalue N jk ∧
@@ -293,7 +303,8 @@ private theorem fivePointEigenvalue_mem_Icc {N : ℕ} (jk : Fin (N - 1) × Fin (
   · nlinarith [mul_le_mul_of_nonneg_left (add_le_add ha hb) hN.le]
   · nlinarith [mul_le_mul_of_nonneg_left (add_le_add hc hd) hN.le]
 
-/-- The largest eigenvalue `8h⁻² cos² (π h / 2)` of the five-point matrix, at `(N - 2, N - 2)`. -/
+/-- The largest eigenvalue $`8h^{-2} \cos^2 (\pi h / 2)` of the five-point matrix, at
+$`(N - 2, N - 2)`. -/
 private theorem fivePointEigenvalue_last {N : ℕ} (hN : 2 ≤ N) :
     fivePointEigenvalue N (⟨N - 2, by omega⟩, ⟨N - 2, by omega⟩) =
       8 * (N : ℝ) ^ 2 * cos (π / (2 * N)) ^ 2 := by
@@ -305,10 +316,10 @@ private theorem fivePointEigenvalue_last {N : ℕ} (hN : 2 ≤ N) :
   simp only [fivePointEigenvalue, h, sin_pi_div_two_sub]
   ring
 
-/-- **Extreme eigenvalues and conditioning of the five-point matrix** (Hackbusch, Lemma 3.2): for
-`N ≥ 2` the five-point matrix is positive definite, its spectral norm is `8h⁻² cos² (π h / 2)`,
-the spectral norm of its inverse is `h² / (8 sin² (π h / 2))`, and its spectral condition number
-is `cot² (π h / 2)`. -/
+/-- *Extreme eigenvalues and conditioning of the five-point matrix* (Hackbusch, Lemma 3.2): for
+$`N \ge 2` the five-point matrix is positive definite, its spectral norm is
+$`8h^{-2} \cos^2 (\pi h / 2)`, the spectral norm of its inverse is $`h^2 / (8 \sin^2 (\pi h / 2))`,
+and its spectral condition number is $`\cot^2 (\pi h / 2)`. -/
 theorem fivePointMatrix_posDef_and_norm (N : ℕ) (hN : 2 ≤ N) :
     (fivePointMatrix N).PosDef ∧
       ‖fivePointMatrix N‖ = 8 * (N : ℝ) ^ 2 * cos (π / (2 * N)) ^ 2 ∧

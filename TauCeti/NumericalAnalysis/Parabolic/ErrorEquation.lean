@@ -15,20 +15,22 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.Calculus.Deriv.Measurable
 import TauCeti.Analysis.InnerProductSpace.Young
 
+set_option doc.verso true
+
 /-!
 # Smoothing estimate for the parabolic error equation
 
-For a symmetric positive semidefinite operator `T` on a real inner product space, the equation
-`T e' + e = ρ` with `T (e 0) = 0` controls the pointwise error by the forcing and its
-time-weighted derivative. No invertibility of `T` or differentiability at time zero is required.
+For a symmetric positive semidefinite operator $`T` on a real inner product space, the equation
+$`T e' + e = \rho` with $`T(e(0)) = 0` controls the pointwise error by the forcing and its
+time-weighted derivative. No invertibility of $`T` or differentiability at time zero is required.
 This is useful for estimating Galerkin errors with nonsmooth initial data.
 
-The energy argument uses the shifted weight `s - a` on `[a, t]`, with `a > 0`, and then passes
-to `a = 0`. This avoids requiring a boundary value or continuity of the defect `ρ` at zero.
+The energy argument uses the shifted weight $`s - a` on $`[a, t]`, with $`a > 0`, and then passes
+to $`a = 0`. This avoids requiring a boundary value or continuity of the defect $`\rho` at zero.
 
 ## References
 
-* V. Thomée, *Galerkin Finite Element Methods for Parabolic Problems*, 2nd ed., Springer, 2006,
+* V. Thomée, _Galerkin Finite Element Methods for Parabolic Problems_, 2nd ed., Springer, 2006,
   Lemma 3.3, p. 41 (the time-weighted energy argument).
 -/
 
@@ -43,7 +45,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   {T : H →L[ℝ] H} {e ρ : ℝ → H}
 
 /-- Differential identity for the shifted energy of two differentiable curves satisfying
-the error equation at a time `s`, for a symmetric operator `T`. -/
+the error equation at a time {lean}`s`, for a symmetric operator {lean}`T`. -/
 private theorem hasDerivAt_errorEnergy (hT : (T : H →ₗ[ℝ] H).IsSymmetric)
     {a s : ℝ} {e' ρ' : H} (he : HasDerivAt e e' s) (hρ : HasDerivAt ρ ρ' s)
     (heq : T e' + e s = ρ s) :
@@ -78,8 +80,8 @@ private theorem errorEnergy_deriv_le {a s : ℝ} (ha : 0 ≤ a) (has : a ≤ s)
   nlinarith [mul_nonneg hw hTpos, hcross]
 
 /-- For a symmetric positive semidefinite operator and differentiable error and defect satisfying
-the error equation at positive times, the shifted energy on `[a,t]` with `0 < a ≤ t` increases
-by at most the integral of an integrable majorant of `s² ‖ρ' (s)‖²`. -/
+the error equation at positive times, the shifted energy on $`[a,t]` with $`0 < a \le t` increases
+by at most the integral of an integrable majorant of $`s^2 \|\rho'(s)\|^2`. -/
 private theorem errorEnergy_sub_le_integral (hT : (T : H →ₗ[ℝ] H).IsSymmetric)
     (hTpos : ∀ x, 0 ≤ ⟪T x, x⟫_ℝ) {a t : ℝ} (ha : 0 < a) (hat : a ≤ t)
     (hed : ∀ s, 0 < s → DifferentiableAt ℝ e s)
@@ -105,8 +107,9 @@ private theorem errorEnergy_sub_le_integral (hT : (T : H →ₗ[ℝ] H).IsSymmet
 
 /-- For the parabolic error equation with a symmetric positive semidefinite operator, right
 continuity of the error at zero, differentiability of the error and defect at positive times, and
-`T (e 0) = 0`, the time-weighted squared error at positive `t` is bounded by `4t ‖ρ(t)‖²` plus
-twice the integral over `(0,t]` of any integrable function majorizing `s² ‖ρ'(s)‖²` on `(0,t)`. -/
+{lean}`T (e 0) = 0`, the time-weighted squared error at positive {lean}`t` is bounded by
+$`4t \|\rho(t)\|^2` plus twice the integral over $`(0,t]` of any integrable function majorizing
+$`s^2 \|\rho'(s)\|^2` on $`(0,t)`. -/
 theorem mul_norm_sq_le_of_errorEquation (hT : (T : H →ₗ[ℝ] H).IsSymmetric)
     (hTpos : ∀ x, 0 ≤ ⟪T x, x⟫_ℝ) (he : ContinuousWithinAt e (Ici 0) 0)
     (hed : ∀ s, 0 < s → DifferentiableAt ℝ e s)
@@ -144,10 +147,11 @@ theorem mul_norm_sq_le_of_errorEquation (hT : (T : H →ₗ[ℝ] H).IsSymmetric)
   simp only [RCLike.re_to_real] at hcross
   nlinarith [mul_le_mul_of_nonneg_left hcross ht.le]
 
-/-- Smoothing estimate for the parabolic error equation `T e' + e = ρ` at positive times,
-where `T` is symmetric positive semidefinite, `e` is continuous on nonnegative times, both
-`e` and `ρ` are differentiable at positive times, and `T (e 0) = 0`. The bound at `t > 0`
-uses the lower Lebesgue integral, so no integrability assumption on the forcing is needed. -/
+/-- Smoothing estimate for the parabolic error equation $`T e' + e = \rho` at positive times, where
+{lean}`T` is symmetric positive semidefinite, {lean}`e` is continuous on nonnegative times, both
+{lean}`e` and {lean}`ρ` are differentiable at positive times, and {lean}`T (e 0) = 0`. The bound at
+$`t > 0` uses the lower Lebesgue integral, so no integrability assumption on the forcing is needed.
+-/
 theorem norm_sq_le_of_errorEquation (T : H →L[ℝ] H) (hT : (T : H →ₗ[ℝ] H).IsSymmetric)
     (hTpos : ∀ x, 0 ≤ ⟪T x, x⟫_ℝ) (he : ContinuousOn e (Ici 0))
     (hed : ∀ s, 0 < s → DifferentiableAt ℝ e s)

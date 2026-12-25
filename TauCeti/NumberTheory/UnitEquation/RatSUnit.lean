@@ -9,51 +9,56 @@ public import TauCeti.NumberTheory.NumberField.SUnits.Rat.Structure
 
 import TauCeti.Analysis.SpecialFunctions.Log.AddMulLog
 import TauCeti.Data.Rat.AbcTriple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The rational `S`-unit equation
+# The rational $`S`-unit equation
 
-Let `S` be a finite set of primes and `U_S` the rational `S`-units. This file describes the
-solutions `(x, y) ∈ U_S × U_S` of the `S`-unit equation `x + y = 1` as coprime triples of integers,
-and bounds their `p`-adic valuations, assuming a `p`-adic lower bound for linear forms in
-logarithms.
+Let $`S` be a finite set of primes and $`U_S` the rational $`S`-units. This file describes the
+solutions $`(x, y) \in U_S \times U_S` of the $`S`-unit equation $`x + y = 1` as coprime triples of
+integers, and bounds their $`p`-adic valuations, assuming a $`p`-adic lower bound for linear forms
+in logarithms.
 
-Writing `x = u / w` in lowest terms with `w > 0`, the equation forces `y = v / w` with
-`v = w - u`, so `u + v = w` with `u` and `v` coprime (hence `u`, `v` and `w` pairwise coprime), and
-`x` and `y` are `S`-units exactly when `|u|`, `|v|` and `w` have all their prime factors in `S`.
-Conversely every such triple gives a solution, so the solutions are in bijection with the triples
-(`TauCeti.bijOn_num_num_den_of_add_eq_one`). At every prime `p` the larger of `|v_p(x)|` and
-`|v_p(y)|` is the largest of `v_p(u)`, `v_p(v)` and `v_p(w)`
-(`padicValRat.max_natAbs_eq_of_add_eq_one`), so bounds for the valuations of the solutions are
+Writing $`x = u / w` in lowest terms with $`w > 0`, the equation forces $`y = v / w` with
+$`v = w - u`, so $`u + v = w` with $`u` and $`v` coprime (hence $`u`, $`v` and $`w` pairwise
+coprime), and $`x` and $`y` are $`S`-units exactly when $`|u|`, $`|v|` and $`w` have all their prime
+factors in $`S`. Conversely every such triple gives a solution, so the solutions are in bijection
+with the triples ({forward}`TauCeti.bijOn_num_num_den_of_add_eq_one`). At every prime $`p` the
+larger of $`|v_p(x)|` and $`|v_p(y)|` is the largest of $`v_p(u)`, $`v_p(v)` and $`v_p(w)`
+({name}`padicValRat.max_natAbs_eq_of_add_eq_one`), so bounds for the valuations of the solutions are
 bounds for the valuations of the triples.
 
-The lower bound is the hypothesis that there is `C ≥ 0` such that for every `p ∈ S`, every sign
-`ε` and every exponent vector `b : S → ℤ` with `b p = 0`, the `p`-adic unit
-`z = ε ∏_{q ∈ S} q ^ b q` satisfies
-`|z - 1|_p ≥ (e · max(1, max_q |b q|)) ^ (-C)` unless `z = 1`.
-Yu's theorem supplies such a constant `C`.
+The lower bound is the hypothesis that there is $`C \ge 0` such that for every $`p \in S`, every
+sign $`\varepsilon` and every exponent vector $`b : S \to \mathbb{Z}` with $`b(p) = 0`, the
+$`p`-adic unit $`z = \varepsilon \prod_{q \in S} q^b q` satisfies
+$`|z - 1|_p \ge (e \cdot \max(1, \max_q |b q|))^{-C}` unless $`z = 1`. Yu's theorem supplies such a
+constant $`C`.
 
 Under this hypothesis every solution satisfies
-`|v_p(x)|, |v_p(y)| ≤ max(1, (2C / log 2) log(2C / log 2))` for every prime `p`
-(`TauCeti.abs_padicValRat_le_of_add_eq_one`). For an explicit constant `C`, this places the
-solutions in an explicit finite box of rational `S`-units.
+$`|v_p(x)|, |v_p(y)| \le \max(1, (2C / \log 2) \log(2C / \log 2))` for every prime $`p`
+({forward}`TauCeti.abs_padicValRat_le_of_add_eq_one`). For an explicit constant $`C`, this places
+the solutions in an explicit finite box of rational $`S`-units.
 
-The proof follows Evertse. Let `N` be the largest of the `|v_q(x)|` and `|v_q(y)|` for `q ∈ S`,
-attained at the prime `p`. By the ultrametric inequality applied to `x + y = 1`, one of `y`,
-`x` and `-x / y` is a `p`-adic unit `z` whose exponents are bounded by `N` and which satisfies
-`|z - 1|_p = p ^ (-N)`. The lower bound then gives `N log p ≤ C (1 + log N)`.
+The proof follows Evertse. Let $`N` be the largest of the $`|v_q(x)|` and $`|v_q(y)|` for
+$`q \in S`, attained at the prime $`p`. By the ultrametric inequality applied to $`x + y = 1`, one
+of $`y`, $`x` and $`-x / y` is a $`p`-adic unit $`z` whose exponents are bounded by $`N` and which
+satisfies $`|z - 1|_p = p^{-N}`. The lower bound then gives $`N \log p \le C (1 + \log N)`.
 
 ## Main results
 
-* `TauCeti.bijOn_num_num_den_of_add_eq_one`: `(x, y) ↦ (num x, num y, den x)` is a bijection from
-  the solutions of `x + y = 1` in rational `S`-units onto the triples `(u, v, w)` of integers with
-  `u + v = w`, `w > 0`, `u` and `v` coprime, and `|u|`, `|v|`, `w` composed of primes of `S`.
-* `TauCeti.abs_padicValRat_le_of_add_eq_one`: the explicit bound for the valuations of the
-  solutions of `x + y = 1` in rational `S`-units.
+* {forward}`TauCeti.bijOn_num_num_den_of_add_eq_one`:
+  $`(x, y) \mapsto (\operatorname{num}(x), \operatorname{num}(y), \operatorname{den}(x))` is a
+  bijection from the solutions of $`x + y = 1` in rational $`S`-units onto the triples $`(u, v, w)`
+  of integers with $`u + v = w`, $`w > 0`, $`u` and $`v` coprime, and $`|u|`, $`|v|`, $`w` composed
+  of primes of $`S`.
+* {forward}`TauCeti.abs_padicValRat_le_of_add_eq_one`: the explicit bound for the valuations of the
+  solutions of $`x + y = 1` in rational $`S`-units.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes for the Leiden/Mastermath course,
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes for the Leiden/Mastermath course,
   2019 edition, Chapter 5, Theorem 5.17 and its proof, pp. 101–102.
 -/
 
@@ -67,12 +72,14 @@ variable {S : Finset ℕ}
 
 /-! ### Solutions as coprime triples -/
 
-/-- **Solutions of the rational `S`-unit equation as coprime triples** (Evertse, Theorem 5.17).
-For a finite set `S` of natural numbers, `(x, y) ↦ (num x, num y, den x)` is a bijection from the
-pairs `(x, y)` of rational `S`-units with `x + y = 1` onto the triples `(u, v, w)` of integers with
-`u + v = w`, `w > 0`, `u` and `v` coprime, and `|u|`, `|v|` and `w` having all their prime factors
-in `S`. The inverse sends `(u, v, w)` to `(u / w, v / w)`. Since `u + v = w`, coprimality of `u`
-and `v` makes `u`, `v` and `w` pairwise coprime. -/
+/-- *Solutions of the rational {lean}`S`-unit equation as coprime triples* (Evertse, Theorem 5.17).
+For a finite set {lean}`S` of natural numbers,
+$`(x, y) \mapsto (\operatorname{num}(x), \operatorname{num}(y), \operatorname{den}(x))` is a
+bijection from the pairs $`(x, y)` of rational {lean}`S`-units with $`x + y = 1` onto the triples
+$`(u, v, w)` of integers with $`u + v = w`, $`w > 0`, $`u` and $`v` coprime, and $`|u|`, $`|v|` and
+$`w` having all their prime factors in {lean}`S`. The inverse sends $`(u, v, w)` to
+$`(u / w, v / w)`. Since $`u + v = w`, coprimality of $`u` and $`v` makes $`u`, $`v` and $`w`
+pairwise coprime. -/
 theorem bijOn_num_num_den_of_add_eq_one :
     Set.BijOn (fun p : ℚˣ × ℚˣ ↦ ((p.1 : ℚ).num, (p.2 : ℚ).num, ((p.1 : ℚ).den : ℤ)))
       {p | p.1 ∈ Set.unit {v : HeightOneSpectrum (𝓞 ℚ) | (primesEquiv v : ℕ) ∈ S} ℚ ∧
@@ -124,8 +131,9 @@ theorem bijOn_num_num_den_of_add_eq_one :
 
 /-! ### The exponent bound -/
 
-/-- The lower bound for an `S`-unit `z ≠ 1` with `v_p(z) = 0` and all exponents bounded by `N`,
-obtained by writing `z` as a signed product of powers of the primes of `S`. -/
+/-- The lower bound for an {lean}`S`-unit $`z \ne 1` with $`v_p(z) = 0` and all exponents bounded by
+{lean}`N`, obtained by writing {lean}`z` as a signed product of powers of the primes of {lean}`S`.
+-/
 private theorem rpow_neg_le_padicNorm_sub_one (hS : ∀ p ∈ S, p.Prime) {C : ℝ} (hC : 0 ≤ C)
     (hLB : ∀ p : S, ∀ (ε : ℤˣ) (b : S → ℤ), b p = 0 →
       (ε : ℚ) * ∏ q : S, ((q : ℕ) : ℚ) ^ b q ≠ 1 →
@@ -146,8 +154,9 @@ private theorem rpow_neg_le_padicNorm_sub_one (hS : ∀ p ∈ S, p.Prime) {C : �
   gcongr
   exact Finset.sup_le fun q _ ↦ hb q ▸ hN q q.property
 
-/-- The key step: if `N` bounds all valuations of `x` and `y` at the primes of `S` and is
-attained by `|v_p(x)|` with `N ≠ 0`, then `(e · max(1, N)) ^ (-C) ≤ p ^ (-N)`. -/
+/-- The key step: if {lean}`N` bounds all valuations of {lean}`x` and {lean}`y` at the primes of
+{lean}`S` and is attained by $`|v_p(x)|` with $`N \ne 0`, then
+$`(e \cdot \max(1, N))^{-C} \le p^{-N}`. -/
 private theorem rpow_neg_le_zpow_neg (hS : ∀ p ∈ S, p.Prime) {C : ℝ} (hC : 0 ≤ C)
     (hLB : ∀ p : S, ∀ (ε : ℤˣ) (b : S → ℤ), b p = 0 →
       (ε : ℚ) * ∏ q : S, ((q : ℕ) : ℚ) ^ b q ≠ 1 →
@@ -211,12 +220,13 @@ private theorem rpow_neg_le_zpow_neg (hS : ∀ p ∈ S, p.Prime) {C : ℝ} (hC :
     rwa [hsub, padicNorm.neg, padicNorm.eq_zpow_of_ne_zero hx0, hvN, Rat.cast_zpow,
       Rat.cast_natCast] at h
 
-/-- **The exponent bound for the rational `S`-unit equation** (Evertse, Theorem 5.17). Let `S` be
-a finite set of primes and `C ≥ 0` a constant such that for every `p ∈ S`, every sign `ε` and every
-`b : S → ℤ` with `b p = 0` and `z = ε ∏_{q ∈ S} q ^ b q ≠ 1`,
-`|z - 1|_p ≥ (e · max(1, max_q |b q|)) ^ (-C)`. If `x` and `y` are rational `S`-units with
-`x + y = 1`, then `|v_p(x)| ≤ max(1, (2C / log 2) log(2C / log 2))` for every prime `p`. The
-same bound holds for `y`, by symmetry. -/
+/-- *The exponent bound for the rational {lean}`S`-unit equation* (Evertse, Theorem 5.17). Let
+{lean}`S` be a finite set of primes and $`C \ge 0` a constant such that for every $`p \in S`, every
+sign $`\varepsilon` and every $`b : S \to \mathbb{Z}` with $`b(p) = 0` and
+$`z = \varepsilon \prod_{q \in S} q^b q \ne 1`,
+$`|z - 1|_p \ge (e \cdot \max(1, \max_q |b q|))^{-C}`. If {lean}`x` and {lean}`y` are rational
+{lean}`S`-units with $`x + y = 1`, then $`|v_p(x)| \le \max(1, (2C / \log 2) \log(2C / \log 2))` for
+every prime {lean}`p`. The same bound holds for {lean}`y`, by symmetry. -/
 theorem abs_padicValRat_le_of_add_eq_one (hS : ∀ p ∈ S, p.Prime) {C : ℝ} (hC : 0 ≤ C)
     (hLB : ∀ p : S, ∀ (ε : ℤˣ) (b : S → ℤ), b p = 0 →
       (ε : ℚ) * ∏ q : S, ((q : ℕ) : ℚ) ^ b q ≠ 1 →

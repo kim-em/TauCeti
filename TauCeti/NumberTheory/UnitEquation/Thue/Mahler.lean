@@ -24,40 +24,46 @@ import TauCeti.NumberTheory.NumberField.SUnits.Rat.Structure
 import TauCeti.NumberTheory.UnitEquation.TwoVariables
 import TauCeti.RingTheory.DedekindDomain.Ideal.Basic
 import TauCeti.RingTheory.DedekindDomain.SelmerGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Thue–Mahler equations via unit equations in finitely generated groups
 
-Let `g ∈ ℤ[X]` have three distinct roots `θ₀, θ₁, θ₂` in the ring of integers of a number
-field `K`, let `G` be its homogenization, `m ≠ 0` an integer and `S` a finite set of primes. The
-**Thue–Mahler equation** asks for the coprime integers `x, y` with
+Let $`g \in \mathbb{Z}[X]` have three distinct roots $`\theta_0, \theta_1, \theta_2` in the ring of
+integers of a number field $`K`, let $`G` be its homogenization, $`m \ne 0` an integer and $`S` a
+finite set of primes. The *Thue–Mahler equation* asks for the coprime integers $`x, y` with
 
-  `G(x, y) = m p₁ ^ z₁ ⋯ pₛ ^ zₛ`,  `pᵢ ∈ S`, `zᵢ ≥ 0`,
+  $`G(x, y) = m p_1^{z_1} \cdots p_s^{z_s}`,  $`p_i \in S`, $`z_i \ge 0`,
 
-that is, `G(x, y) = m k` with `k ∈ Nat.factoredNumbers S`. This file reduces it to finitely many
-unit equations `a X + b Y = 1` in a finitely generated subgroup `Γ` of `Kˣ`, following Evertse's
-reduction of Thue equations to unit equations, with the units of `𝓞 K` replaced by `Γ`.
+that is, $`G(x, y) = m k` with {forward_lean}`k ∈ Nat.factoredNumbers S`. This file reduces it to
+finitely many unit equations $`a X + b Y = 1` in a finitely generated subgroup $`\Gamma` of $`K^x`,
+following Evertse's reduction of Thue equations to unit equations, with the units of
+$`\mathcal{O} K` replaced by $`\Gamma`.
 
-Let `P` be a finite set of primes of `𝓞 K` containing every prime above `S`. Each linear factor
-`x - θᵢ y` divides `G(x, y)`, so away from `P` it divides `m`. Suppose that every nonzero
-`β ∈ 𝓞 K` dividing `m` away from `P` is `μ γ` with `μ` in a set `M` and `γ ∈ Γ`; for finite `M`
-and finitely generated `Γ` such a pair is supplied by
-`TauCeti.NumberField.exists_finset_subgroup_forall_eq_mul`. Then `x - θᵢ y = μᵢ γᵢ`, and Siegel's
-identity (`TauCeti.siegel_identity`) shows that `(γ₀ / γ₂, γ₁ / γ₂) ∈ Γ²` solves
+Let $`P` be a finite set of primes of $`\mathcal{O} K` containing every prime above $`S`. Each
+linear factor $`x - \theta_i y` divides $`G(x, y)`, so away from $`P` it divides $`m`. Suppose that
+every nonzero $`\beta \in \mathcal{O} K` dividing $`m` away from $`P` is $`\mu \gamma` with $`\mu`
+in a set $`M` and $`\gamma \in \Gamma`; for finite $`M` and finitely generated $`\Gamma` such a pair
+is supplied by {name}`TauCeti.NumberField.exists_finset_subgroup_forall_eq_mul`. Then
+$`x - \theta_i y = \mu_i \gamma_i`, and Siegel's identity ({name}`TauCeti.siegel_identity`) shows
+that $`(\gamma_0 / \gamma_2, \gamma_1 / \gamma_2) \in \Gamma^2` solves
 
-  `(θ₁ - θ₂) / (θ₁ - θ₀) · μ₀ / μ₂ · X + (θ₂ - θ₀) / (θ₁ - θ₀) · μ₁ / μ₂ · Y = 1`.
+  $`(\theta_1 - \theta_2) / (\theta_1 - \theta_0) \cdot \mu_0 / \mu_2 \cdot X + (\theta_2 - \theta_0) / (\theta_1 - \theta_0) \cdot \mu_1 / \mu_2 \cdot Y = 1`.
 
-Conversely `t = μ₀ / μ₂ · γ₀ / γ₂ = (x - θ₀ y) / (x - θ₂ y)` determines `x / y`, and for coprime
-`x, y` the height of `x / y` is `log max(|x|, |y|)`. Hence:
+Conversely $`t = \mu_0 / \mu_2 \cdot \gamma_0 / \gamma_2 = (x - \theta_0 y) / (x - \theta_2 y)`
+determines $`x / y`, and for coprime $`x, y` the height of $`x / y` is $`\log \max(|x|, |y|)`.
+Hence:
 
-* a bound `B` for the heights of the solutions `X` of these unit equations bounds the solutions
-  of the Thue–Mahler equation explicitly,
-  `max(|x|, |y|) ≤ exp ((2 (2 A + B) + h(θ₀) + h(θ₂)) / [K : ℚ] + 2 log 2)`, where `A` bounds the
-  heights of the elements of `M` and the heights are taken over `K`;
-* if these finitely many unit equations have finitely many solutions in `Γ²`, the Thue–Mahler
+* a bound $`B` for the heights of the solutions $`X` of these unit equations bounds the solutions of
+  the Thue–Mahler equation explicitly,
+  $`\max(|x|, |y|) \le \exp ((2 (2 A + B) + h(\theta_0) + h(\theta_2)) / [K : \mathbb{Q}] + 2 \log 2)`,
+  where $`A` bounds the heights of the elements of $`M` and the heights are taken over $`K`;
+* if these finitely many unit equations have finitely many solutions in $`\Gamma^2`, the Thue–Mahler
   equation has finitely many coprime solutions; in particular this holds as soon as every unit
-  equation `a X + b Y = 1` with `a, b ≠ 0` has finitely many solutions in each finitely generated
-  subgroup of `Kˣ`, which is Győry's theorem.
+  equation $`a X + b Y = 1` with $`a, b \ne 0` has finitely many solutions in each finitely
+  generated subgroup of $`K^x`, which is Győry's theorem.
 
 For squarefree binary forms of degree at least three, we also prove Mahler's theorem
 unconditionally. In the splitting field of the dehomogenization, each linear factor takes
@@ -67,25 +73,26 @@ then recovers the exponents.
 
 ## Main results
 
-* `TauCeti.NumberField.exists_mul_add_mul_eq_one_of_forall_intValuation_le`: if each `x - θᵢ y`
-  divides `m` away from `P`, the quotients `γᵢ / γ₂` solve one of the unit equations above.
-* `TauCeti.NumberField.exists_mul_add_mul_eq_one_of_eval_homogenize_eq_mul`: the same for an
-  integer solution of the Thue–Mahler equation.
-* `TauCeti.NumberField.max_abs_le_of_eval_homogenize_eq_mul`: the explicit bound above.
-* `TauCeti.NumberField.finite_setOf_isCoprime_eval_homogenize_eq_mul`: finiteness of the coprime
-  solutions, given finiteness of the solutions of the finitely many unit equations.
-* `TauCeti.NumberField.finite_setOf_isCoprime_eval_homogenize_eq_mul_of_forall_finite`:
+* {forward}`TauCeti.NumberField.exists_mul_add_mul_eq_one_of_forall_intValuation_le`: if each
+  $`x - \theta_i y` divides $`m` away from $`P`, the quotients $`\gamma_i / \gamma_2` solve one of
+  the unit equations above.
+* {forward}`TauCeti.NumberField.exists_mul_add_mul_eq_one_of_eval_homogenize_eq_mul`: the same for
+  an integer solution of the Thue–Mahler equation.
+* {forward}`TauCeti.NumberField.max_abs_le_of_eval_homogenize_eq_mul`: the explicit bound above.
+* {forward}`TauCeti.NumberField.finite_setOf_isCoprime_eval_homogenize_eq_mul`: finiteness of the
+  coprime solutions, given finiteness of the solutions of the finitely many unit equations.
+* {forward}`TauCeti.NumberField.finite_setOf_isCoprime_eval_homogenize_eq_mul_of_forall_finite`:
   finiteness of the coprime solutions, given finiteness of the solutions of all unit equations in
-  finitely generated subgroups of `Kˣ`.
-* `MvPolynomial.finite_thueMahler`: finiteness for squarefree integral binary forms of degree
-  at least three, including the integer exponent vectors.
+  finitely generated subgroups of $`K^x`.
+* {forward}`MvPolynomial.finite_thueMahler`: finiteness for squarefree integral binary forms of
+  degree at least three, including the integer exponent vectors.
 
 ## References
 
-* [J.-H. Evertse, *Diophantine Approximation*, lecture notes, Leiden/Mastermath, 2019],
+* \[J.-H. Evertse, _Diophantine Approximation_, lecture notes, Leiden/Mastermath, 2019\],
   Chapter 5, Theorems 5.13 and 5.18, and Chapter 8, Theorem 8.10.
-* N. Tzanakis and B. M. M. de Weger, *How to explicitly solve a Thue–Mahler equation*,
-  Compositio Math. **84** (1992), 223–288, §§1, 5–6.
+* N. Tzanakis and B. M. M. de Weger, _How to explicitly solve a Thue–Mahler equation_,
+  Compositio Math. *84* (1992), 223–288, §§1, 5–6.
 -/
 
 public section
@@ -97,13 +104,16 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Reduction to unit equations in a finitely generated group** (Evertse, proofs of
-Theorems 5.13 and 5.18). Let `P` be a set of primes of `𝓞 K`, `m ∈ 𝓞 K`, and suppose that every
-nonzero `β ∈ 𝓞 K` dividing `m` away from `P` is `μ * γ` with `μ ∈ M` and `γ ∈ Γ`. Let
-`θ : Fin 3 → 𝓞 K` with `θ 1 ≠ θ 0` and `x, y ∈ 𝓞 K` such that each `x - θ i * y` is nonzero and
-divides `m` away from `P`. Then `x - θ i * y = μ i * γ i` with nonzero `μ i ∈ M` and `γ i ∈ Γ`,
-and `γ 0 / γ 2`, `γ 1 / γ 2` solve the unit equation `a X + b Y = 1` with
-`a = (θ 1 - θ 2) / (θ 1 - θ 0) · μ 0 / μ 2` and `b = (θ 2 - θ 0) / (θ 1 - θ 0) · μ 1 / μ 2`. -/
+/-- *Reduction to unit equations in a finitely generated group* (Evertse, proofs of Theorems 5.13
+and 5.18). Let {lean}`P` be a set of primes of {lean}`𝓞 K`, $`m \in \mathcal{O} K`, and suppose that
+every nonzero $`\beta \in \mathcal{O} K` dividing {lean}`m` away from {lean}`P` is
+$`\mu \cdot \gamma` with $`\mu \in M` and $`\gamma \in \Gamma`. Let {lean}`θ : Fin 3 → 𝓞 K` with
+{lean}`θ 1 ≠ θ 0` and $`x, y \in \mathcal{O} K` such that each $`x - \theta(i) \cdot y` is nonzero
+and divides {lean}`m` away from {lean}`P`. Then $`x - \theta(i) \cdot y = \mu(i) \cdot \gamma(i)`
+with nonzero $`\mu i \in M` and $`\gamma i \in \Gamma`, and $`\gamma 0 / \gamma 2`,
+$`\gamma 1 / \gamma 2` solve the unit equation $`a X + b Y = 1` with
+$`a = (\theta 1 - \theta 2) / (\theta 1 - \theta 0) \cdot \mu 0 / \mu 2` and
+$`b = (\theta 2 - \theta 0) / (\theta 1 - \theta 0) \cdot \mu 1 / \mu 2`. -/
 theorem exists_mul_add_mul_eq_one_of_forall_intValuation_le
     {P : Set (HeightOneSpectrum (𝓞 K))} {m : 𝓞 K} {M : Set (𝓞 K)} {Γ : Subgroup Kˣ}
     (hMΓ : ∀ β : 𝓞 K, β ≠ 0 → (∀ v ∉ P, v.intValuation m ≤ v.intValuation β) →
@@ -128,15 +138,18 @@ theorem exists_mul_add_mul_eq_one_of_forall_intValuation_le
   rw [Units.val_div_eq_div_val, Units.val_div_eq_div_val, ← h]
   ring
 
-/-- **Thue–Mahler equations reduce to unit equations** (Evertse, proofs of Theorems 5.13 and
-5.18). Let `g ∈ ℤ[X]` have roots `θ 0, θ 1, θ 2 ∈ 𝓞 K` with `θ 1 ≠ θ 0`, let `n ≥ natDegree g`
-and let `G` be the homogenization of `g` of degree `n`. Let `S` be a finite set of natural
-numbers and `P` a set of primes of `𝓞 K` containing every prime above a prime of `S`, let
-`m ≠ 0`, and suppose that every nonzero `β ∈ 𝓞 K` dividing `m` away from `P` is `μ * γ` with
-`μ ∈ M` and `γ ∈ Γ`. If `x, y ∈ ℤ` satisfy `G(x, y) = m * k` with `k` a product of primes of `S`,
-then `x - θ i * y = μ i * γ i` with nonzero `μ i ∈ M` and `γ i ∈ Γ`, and `γ 0 / γ 2`,
-`γ 1 / γ 2` solve the unit equation `a X + b Y = 1` with
-`a = (θ 1 - θ 2) / (θ 1 - θ 0) · μ 0 / μ 2` and `b = (θ 2 - θ 0) / (θ 1 - θ 0) · μ 1 / μ 2`. -/
+/-- *Thue–Mahler equations reduce to unit equations* (Evertse, proofs of Theorems 5.13 and 5.18).
+Let $`g \in \mathbb{Z}[X]` have roots $`\theta 0, \theta 1, \theta 2 \in \mathcal{O} K` with
+{lean}`θ 1 ≠ θ 0`, let $`n \ge \operatorname{natDegree}(g)` and let $`G` be the homogenization of
+{lean}`g` of degree {lean}`n`. Let {lean}`S` be a finite set of natural numbers and {lean}`P` a set
+of primes of {lean}`𝓞 K` containing every prime above a prime of {lean}`S`, let $`m \ne 0`, and
+suppose that every nonzero $`\beta \in \mathcal{O} K` dividing {lean}`m` away from {lean}`P` is
+$`\mu \cdot \gamma` with $`\mu \in M` and $`\gamma \in \Gamma`. If $`x, y \in \mathbb{Z}` satisfy
+$`G(x, y) = m \cdot k` with {lean}`k` a product of primes of {lean}`S`, then
+$`x - \theta(i) \cdot y = \mu(i) \cdot \gamma(i)` with nonzero $`\mu i \in M` and
+$`\gamma i \in \Gamma`, and $`\gamma 0 / \gamma 2`, $`\gamma 1 / \gamma 2` solve the unit equation
+$`a X + b Y = 1` with $`a = (\theta 1 - \theta 2) / (\theta 1 - \theta 0) \cdot \mu 0 / \mu 2` and
+$`b = (\theta 2 - \theta 0) / (\theta 1 - \theta 0) \cdot \mu 1 / \mu 2`. -/
 theorem exists_mul_add_mul_eq_one_of_eval_homogenize_eq_mul
     {S : Finset ℕ} {P : Set (HeightOneSpectrum (𝓞 K))}
     (hP : ∀ v ∉ P, ∀ p ∈ S, p.Prime → (p : 𝓞 K) ∉ v.asIdeal) {m : ℤ} (hm : m ≠ 0)
@@ -186,16 +199,16 @@ theorem exists_mul_add_mul_eq_one_of_eval_homogenize_eq_mul
     _ ≤ v.intValuation ((x : 𝓞 K) - θ i * y) :=
         mul_le_of_le_one_right' (v.intValuation_le_one c)
 
-/-- **An explicit bound for the solutions of a Thue–Mahler equation** (Evertse, proofs of
-Theorems 5.13 and 5.18). In the setting of `exists_mul_add_mul_eq_one_of_eval_homogenize_eq_mul`,
-assume also `θ 0 ≠ θ 2`, that every element of `M` has logarithmic height at most `A`, and that
-every solution `(X, Y) ∈ Γ²` of each unit equation `a X + b Y = 1` given there, with `μ` a triple
-of nonzero elements of `M`, has `h(X) ≤ B`. Then every coprime solution of the Thue–Mahler
-equation `G(x, y) = m * k` satisfies
+/-- *An explicit bound for the solutions of a Thue–Mahler equation* (Evertse, proofs of Theorems
+5.13 and 5.18). In the setting of {name}`exists_mul_add_mul_eq_one_of_eval_homogenize_eq_mul`,
+assume also {lean}`θ 0 ≠ θ 2`, that every element of {lean}`M` has logarithmic height at most
+{lean}`A`, and that every solution $`(X, Y) \in \Gamma^2` of each unit equation $`a X + b Y = 1`
+given there, with $`\mu` a triple of nonzero elements of {lean}`M`, has $`h(X) \le B`. Then every
+coprime solution of the Thue–Mahler equation $`G(x, y) = m \cdot k` satisfies
 
-`max(|x|, |y|) ≤ exp ((2 (2 A + B) + h(θ 0) + h(θ 2)) / [K : ℚ] + 2 log 2)`,
+$`\max(|x|, |y|) \le \exp ((2 (2 A + B) + h(\theta 0) + h(\theta 2)) / [K : \mathbb{Q}] + 2 \log 2)`,
 
-where `h` is the logarithmic height over `K`. -/
+where $`h` is the logarithmic height over {lean}`K`. -/
 theorem max_abs_le_of_eval_homogenize_eq_mul
     {S : Finset ℕ} {P : Set (HeightOneSpectrum (𝓞 K))}
     (hP : ∀ v ∉ P, ∀ p ∈ S, p.Prime → (p : 𝓞 K) ∉ v.asIdeal) {m : ℤ} (hm : m ≠ 0)
@@ -255,13 +268,13 @@ theorem max_abs_le_of_eval_homogenize_eq_mul
     ← logHeight₁_eq_log_mulHeight₁]
   exact Real.exp_le_exp.mpr hlog
 
-/-- **Finiteness of the solutions of a Thue–Mahler equation, given finiteness for unit
-equations** (Evertse, proofs of Theorems 5.13 and 5.18). In the setting of
-`exists_mul_add_mul_eq_one_of_eval_homogenize_eq_mul`, assume also `θ 0 ≠ θ 2` and that `M` is
-finite. If each of the finitely many unit equations `a X + b Y = 1` given there, with `μ` a triple
-of nonzero elements of `M`, has finitely many solutions `(X, Y) ∈ Γ²`, then the Thue–Mahler
-equation `G(x, y) = m * k`, with `k` a product of primes of `S`, has only finitely many coprime
-integer solutions `(x, y)`. -/
+/-- *Finiteness of the solutions of a Thue–Mahler equation, given finiteness for unit equations*
+(Evertse, proofs of Theorems 5.13 and 5.18). In the setting of
+{name}`exists_mul_add_mul_eq_one_of_eval_homogenize_eq_mul`, assume also {lean}`θ 0 ≠ θ 2` and that
+{lean}`M` is finite. If each of the finitely many unit equations $`a X + b Y = 1` given there, with
+$`\mu` a triple of nonzero elements of {lean}`M`, has finitely many solutions
+$`(X, Y) \in \Gamma^2`, then the Thue–Mahler equation $`G(x, y) = m \cdot k`, with $`k` a product of
+primes of {lean}`S`, has only finitely many coprime integer solutions $`(x, y)`. -/
 theorem finite_setOf_isCoprime_eval_homogenize_eq_mul
     {S : Finset ℕ} {P : Set (HeightOneSpectrum (𝓞 K))}
     (hP : ∀ v ∉ P, ∀ p ∈ S, p.Prime → (p : 𝓞 K) ∉ v.asIdeal) {m : ℤ} (hm : m ≠ 0)
@@ -300,12 +313,14 @@ theorem finite_setOf_isCoprime_eval_homogenize_eq_mul
   have hy : |y| ≤ R := by exact_mod_cast (le_max_right _ _).trans h
   exact ⟨abs_le.mp hx, abs_le.mp hy⟩
 
-/-- **Finiteness of the solutions of a Thue–Mahler equation from Győry's theorem.** Suppose that
-for every finitely generated subgroup `Γ` of `Kˣ` and all `a, b ≠ 0` the unit equation
-`a X + b Y = 1` has finitely many solutions in `Γ²`. Let `g ∈ ℤ[X]` have three distinct roots
-`θ 0, θ 1, θ 2 ∈ 𝓞 K`, let `n ≥ natDegree g`, `G` the homogenization of `g` of degree `n`,
-`S` a finite set of natural numbers and `m ≠ 0`. Then the Thue–Mahler equation `G(x, y) = m * k`,
-with `k` a product of primes of `S`, has only finitely many coprime integer solutions `(x, y)`. -/
+/-- *Finiteness of the solutions of a Thue–Mahler equation from Győry's theorem.* Suppose that for
+every finitely generated subgroup $`\Gamma` of $`K^x` and all $`a, b \ne 0` the unit equation
+$`a X + b Y = 1` has finitely many solutions in $`\Gamma^2`. Let $`g \in \mathbb{Z}[X]` have three
+distinct roots $`\theta 0, \theta 1, \theta 2 \in \mathcal{O} K`, let
+$`n \ge \operatorname{natDegree}(g)`, $`G` the homogenization of {lean}`g` of degree {lean}`n`,
+{lean}`S` a finite set of natural numbers and $`m \ne 0`. Then the Thue–Mahler equation
+$`G(x, y) = m \cdot k`, with $`k` a product of primes of {lean}`S`, has only finitely many coprime
+integer solutions $`(x, y)`. -/
 theorem finite_setOf_isCoprime_eval_homogenize_eq_mul_of_forall_finite
     (hfin : ∀ Γ : Subgroup Kˣ, Γ.FG → ∀ a b : K, a ≠ 0 → b ≠ 0 →
       {XY : Kˣ × Kˣ | XY.1 ∈ Γ ∧ XY.2 ∈ Γ ∧ a * XY.1 + b * XY.2 = 1}.Finite)
@@ -411,7 +426,7 @@ end TauCeti.NumberField
 
 namespace MvPolynomial
 
-/-- **Mahler's theorem on Thue–Mahler equations.** For an integral binary form of degree
+/-- *Mahler's theorem on Thue–Mahler equations.* For an integral binary form of degree
 at least three that is squarefree over the rationals, there are only finitely many primitive
 pairs with absolute value of the form equal to a product of powers of the given primes.
 The integer exponents are included in the solution. For an empty prime set this gives

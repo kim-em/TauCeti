@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.Trace.Simplex
 public import TauCeti.NumericalAnalysis.FiniteElement.Lagrange.Moments
 
+set_option doc.verso true
+
 /-!
 # Sobolev facet moments for averaged Lagrange interpolation
 
@@ -20,7 +22,7 @@ values on any containing domain whose frontier includes the facet.
 
 ## References
 
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_,
   3rd ed., Springer, 2008, §4.8, (4.8.7)–(4.8.8).
 -/
 

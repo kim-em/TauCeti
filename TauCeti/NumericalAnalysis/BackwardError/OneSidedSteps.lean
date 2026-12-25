@@ -8,33 +8,35 @@ module
 public import TauCeti.Analysis.Matrix.EuclideanLin
 public import TauCeti.Analysis.Matrix.Frobenius
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Backward stability of sequences of one-sided unitary steps
 
 Householder and Givens QR factorizations apply a sequence of one-sided steps
-`B_(k+1) = P_k B_k + E_k` with unitary (real orthogonal) `P_k`, where `E_k` is the error made by
-the computed step. These errors are naturally bounded column by column: a reflector or a rotation
-is applied to each column separately. If every column of `E_k` has Euclidean norm at most `η`
-times that of the same column of `B_k`, then the final matrix is an exact unitary transformation
-`Q (B_0 + ΔA)`, `Q = P_(r-1) ⋯ P_0`, of a perturbation each of whose columns has norm at most
-`(1 + η)^r - 1` times that of the same column of `B_0`. Summing over the columns gives the same
-bound in the Frobenius norm (`open scoped Matrix.Norms.Frobenius`).
+$`B_{k+1} = P_k B_k + E_k` with unitary (real orthogonal) $`P_k`, where $`E_k` is the error made by
+the computed step. These errors are naturally bounded column by column: a reflector or a rotation is
+applied to each column separately. If every column of $`E_k` has Euclidean norm at most $`\eta`
+times that of the same column of $`B_k`, then the final matrix is an exact unitary transformation
+$`Q (B_0 + \Delta A)`, $`Q = P_{r-1} \cdots P_0`, of a perturbation each of whose columns has norm
+at most $`(1 + \eta)^r - 1` times that of the same column of $`B_0`. Summing over the columns gives
+the same bound in the Frobenius norm ({syntax command}`open scoped Matrix.Norms.Frobenius`).
 
 ## Main results
 
-* `TauCeti.exists_eq_prod_mul_of_column_steps`: accumulation of one-sided unitary steps, with
-  columnwise and Frobenius bounds on the backward error.
+* {forward}`TauCeti.exists_eq_prod_mul_of_column_steps`: accumulation of one-sided unitary steps,
+  with columnwise and Frobenius bounds on the backward error.
 
 ## References
 
-* N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, 1st ed., SIAM, 1996,
+* N. J. Higham, _Accuracy and Stability of Numerical Algorithms_, 1st ed., SIAM, 1996,
   Lemma 18.3, p. 367.
-* J. W. Demmel, *Applied Numerical Linear Algebra*, SIAM, 1997, Theorem 3.5, p. 124.
-* Related prior formalizations in [lean-NASC](https://github.com/bjbraams/lean-NASC)
-  (Apache 2.0), not ported: the accumulation of one-sided orthogonal steps in the Frobenius norm,
-  `NASC.exists_frobenius_norm_mul_sub_le_of_orthogonal_step`, and its case of exact Householder
-  steps, `NASC.exists_orthogonal_mul_of_householder_step_bound` (`NASC/DirectMethods`).
+* J. W. Demmel, _Applied Numerical Linear Algebra_, SIAM, 1997, Theorem 3.5, p. 124.
+* Related prior formalizations in [lean-NASC](https://github.com/bjbraams/lean-NASC) (Apache 2.0),
+  not ported: the accumulation of one-sided orthogonal steps in the Frobenius norm, and its case of
+  exact Householder steps (both in the lean-NASC directory NASC/DirectMethods).
 -/
 
 public section
@@ -47,7 +49,7 @@ namespace TauCeti
 variable {𝕜 m n : Type*} [RCLike 𝕜] [Fintype m] [DecidableEq m] [Fintype n]
 
 omit [Fintype n] in
-/-- The columnwise part of `exists_eq_prod_mul_of_column_steps`, proved by induction on the
+/-- The columnwise part of {forward}`exists_eq_prod_mul_of_column_steps`, proved by induction on the
 number of steps. -/
 private theorem exists_eq_prod_mul_of_column_steps_col {r : ℕ} {η : ℝ}
     (P : Fin r → Matrix m m 𝕜) (hP : ∀ k, (P k)ᴴ * P k = 1)
@@ -101,12 +103,13 @@ private theorem exists_eq_prod_mul_of_column_steps_col {r : ℕ} {η : ℝ}
     rw [col_add, Pi.add_apply, WithLp.toLp_add, pow_succ]
     linarith [hΔ j]
 
-/-- **Accumulation of one-sided unitary steps.** Let `B_(k+1) = P_k B_k + E_k` for `k < r`, with
-`P_kᴴ P_k = 1` and every column of `E_k` of Euclidean norm at most `η` times that of the same
-column of `B_k`. Then `B_r = Q (B_0 + ΔA)` with `Q = P_(r-1) ⋯ P_0`, where every column of `ΔA`
-has Euclidean norm at most `((1 + η)^r - 1)` times that of the same column of `B_0`, and
-`‖ΔA‖ ≤ ((1 + η)^r - 1) ‖B_0‖` in the Frobenius norm. No sign condition on `η` is needed: for
-`η < 0` and `r > 0` the hypotheses force `B_0 = 0`. -/
+/-- *Accumulation of one-sided unitary steps.* Let $`B_{k+1} = P_k B_k + E_k` for $`k < r`, with
+$`P_k^{\mathsf{H}} P_k = 1` and every column of $`E_k` of Euclidean norm at most {lean}`η` times
+that of the same column of $`B_k`. Then $`B_r = Q (B_0 + \Delta A)` with $`Q = P_{r-1} \cdots P_0`,
+where every column of $`\Delta A` has Euclidean norm at most $`((1 + \eta)^r - 1)` times that of the
+same column of $`B_0`, and $`\|\Delta A\| \le ((1 + \eta)^r - 1) \|B_0\|` in the Frobenius norm. No
+sign condition on {lean}`η` is needed: for $`\eta < 0` and $`r > 0` the hypotheses force $`B_0 = 0`.
+-/
 theorem exists_eq_prod_mul_of_column_steps {r : ℕ} {η : ℝ}
     (P : Fin r → Matrix m m 𝕜) (hP : ∀ k, (P k)ᴴ * P k = 1)
     (B : Fin (r + 1) → Matrix m n 𝕜) (E : Fin r → Matrix m n 𝕜)

@@ -10,38 +10,44 @@ public import TauCeti.NumberTheory.UnitEquation.Nondegenerate
 
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic.FieldSimp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zeros of simple exponential sums as unit-equation solutions
 
-Let `α₁, …, αₖ` be units of a field `K` and let `g₁, …, gₖ ∈ K`. When `K` has characteristic
-zero, the Skolem–Mahler–Lech theorem for the simple exponential sum `m ↦ ∑ gᵢ αᵢ ^ m`, with `g`
-not identically zero and no quotient `αᵢ / αⱼ` (`i ≠ j`) a root of unity, says that it has only
-finitely many zeros; this fails in positive characteristic. Its classical proof reduces each zero
-to a nondegenerate solution of a unit equation; this file proves that reduction over any field,
-with no hypothesis on `α` or `g` beyond `g ≠ 0`.
+Let $`\alpha_1, \ldots, \alpha_k` be units of a field $`K` and let $`g_1, \ldots, g_k \in K`. When
+$`K` has characteristic zero, the Skolem–Mahler–Lech theorem for the simple exponential sum
+$`m \mapsto \sum_i g_i \alpha_i^m`, with $`g` not identically zero and no quotient
+$`\alpha_i / \alpha_j` ($`i \ne j`) a root of unity, says that it has only finitely many zeros; this
+fails in positive characteristic. Its classical proof reduces each zero to a nondegenerate solution
+of a unit equation; this file proves that reduction over any field, with no hypothesis on $`\alpha`
+or $`g` beyond $`g \ne 0`.
 
-At a zero `m`, choose `i₀` with `g_{i₀} ≠ 0` and divide by `-g_{i₀} α_{i₀} ^ m`: the unknowns
-`(αᵢ / α_{i₀}) ^ m`, for `i ≠ i₀`, solve the unit equation with coefficients `-gᵢ / g_{i₀}`.
-Removing a maximal vanishing subsum
-(`TauCeti.exists_sum_eq_zero_and_isNondegenerateSolution_compl`) leaves a nondegenerate solution
-over a set `J` of indices.
+At a zero $`m`, choose $`i_0` with $`g_{i_0} \ne 0` and divide by $`-g_{i_0} \alpha_{i_0}^m`: the
+unknowns $`(\alpha_i / \alpha_{i_0})^m`, for $`i \ne i_0`, solve the unit equation with coefficients
+$`-g_i / g_{i_0}`. Removing a maximal vanishing subsum
+({name}`TauCeti.exists_sum_eq_zero_and_isNondegenerateSolution_compl`) leaves a nondegenerate
+solution over a set $`J` of indices.
 
 The finiteness of nondegenerate solutions of unit equations in a finitely generated subgroup of
-`Kˣ` in characteristic zero (Evertse–Schlickewei–Schmidt) is not proved here. Once it is
-available, it bounds the solutions for each of the finitely many choices of `i₀` and `J`, and
-for `j ∈ J` the coordinate `(αⱼ / α_{i₀}) ^ m` determines `m` when `αⱼ / α_{i₀}` has infinite
-order (`injective_zpow_iff_not_isOfFinOrder`).
+$`K^x` in characteristic zero (Evertse–Schlickewei–Schmidt) is not proved here. Once it is
+available, it bounds the solutions for each of the finitely many choices of $`i_0` and $`J`, and for
+$`j \in J` the coordinate $`(\alpha_j / \alpha_{i_0})^m` determines $`m` when
+$`\alpha_j / \alpha_{i_0}` has infinite order
+({name (scope := "Mathlib.GroupTheory.OrderOfElement")}`injective_zpow_iff_not_isOfFinOrder`).
 
 ## Main results
 
-* `TauCeti.exists_isNondegenerateSolution_of_sum_mul_zpow_eq_zero`: every integer zero `m` of
-  `∑ gᵢ αᵢ ^ m` gives a nondegenerate solution `((αᵢ / α_{i₀}) ^ m)_{i ∈ J}` of the unit equation
-  with coefficients `-gᵢ / g_{i₀}`, for some `i₀` and some set `J` of indices other than `i₀`.
+* {forward}`TauCeti.exists_isNondegenerateSolution_of_sum_mul_zpow_eq_zero`: every integer zero $`m`
+  of $`\sum_i g_i \alpha_i^m` gives a nondegenerate solution
+  $`((\alpha_i / \alpha_{i_0})^m)_{i \in J}` of the unit equation with coefficients
+  $`-g_i / g_{i_0}`, for some $`i_0` and some set $`J` of indices other than $`i_0`.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), Chapter 8, §8.4,
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), Chapter 8, §8.4,
   Theorem 8.18 and its proof.
 * J.-H. Evertse, H. P. Schlickewei, W. M. Schmidt, *Linear equations in variables which lie in a
   multiplicative group*, Ann. of Math. 155 (2002), 807–836.
@@ -55,14 +61,14 @@ namespace TauCeti
 
 variable {K ι : Type*} [Field K] [Fintype ι]
 
-/-- **Zeros of simple exponential sums as unit-equation solutions.** If `∑ gᵢ αᵢ ^ m = 0` for
-units `αᵢ` of a field and `g ≠ 0`, then for some index `i₀` and some set `J` of indices other
-than `i₀`, the unknowns `(αᵢ / α_{i₀}) ^ m`, `i ∈ J`, form a nondegenerate solution of the unit
-equation `∑_{i ∈ J} (-gᵢ / g_{i₀}) xᵢ = 1`.
+/-- *Zeros of simple exponential sums as unit-equation solutions.* If $`\sum_i g_i \alpha_i^m = 0`
+for units $`\alpha_i` of a field and $`g \ne 0`, then for some index $`i_0` and some set $`J` of
+indices other than $`i_0`, the unknowns $`(\alpha_i / \alpha_{i_0})^m`, $`i \in J`, form a
+nondegenerate solution of the unit equation $`\sum_{i \in J} (-g_i / g_{i_0}) x_i = 1`.
 
-A nondegenerate solution has nonzero terms and sums to `1`, so necessarily `g_{i₀} ≠ 0`, `J` is
-nonempty and `gᵢ ≠ 0` for `i ∈ J`. This is the reduction in the proof of the Skolem–Mahler–Lech
-theorem for simple exponential sums. -/
+A nondegenerate solution has nonzero terms and sums to $`1`, so necessarily $`g_{i_0} \ne 0`, $`J`
+is nonempty and $`g_i \ne 0` for $`i \in J`. This is the reduction in the proof of the
+Skolem–Mahler–Lech theorem for simple exponential sums. -/
 theorem exists_isNondegenerateSolution_of_sum_mul_zpow_eq_zero {α : ι → Kˣ} {g : ι → K}
     (hg : g ≠ 0) {m : ℤ} (hm : ∑ i, g i * (α i : K) ^ m = 0) :
     ∃ (i₀ : ι) (J : Finset {i // i ≠ i₀}), IsNondegenerateSolution

@@ -9,29 +9,32 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 public import Mathlib.Topology.Instances.ZMultiples
 import TauCeti.Data.Int.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Gaussian integers as a lattice in `ℂ`
+# The Gaussian integers as a lattice in $`\mathbb{C}`
 
-The Gaussian integers `ℤ[i]`, embedded in `ℂ` by `GaussianInt.toComplex`, form a lattice: their
-image is discrete, in the strong sense that only finitely many Gaussian integers lie in any compact
-subset of `ℂ`, and it is cocompact, since every complex number differs from a Gaussian integer by an
-element of the half-open unit square `[0, 1) × [0, 1)`.
+The Gaussian integers $`\mathbb{Z}[i]`, embedded in $`\mathbb{C}` by {name}`GaussianInt.toComplex`,
+form a lattice: their image is discrete, in the strong sense that only finitely many Gaussian
+integers lie in any compact subset of $`\mathbb{C}`, and it is cocompact, since every complex number
+differs from a Gaussian integer by an element of the half-open unit square $`[0, 1) \times [0, 1)`.
 
 These are the two inputs needed to show that a group built from Gaussian integers acts properly
 discontinuously and cocompactly on a complex vector space, as for the Iwasawa manifold.
 
-Quantitatively, the points `h g` of the Gaussian lattice of mesh `h` in a closed disc of radius `R`
-number at most `(2 R / h + 3)²`, which bounds the lattices used to round complex numbers.
+Quantitatively, the points $`h g` of the Gaussian lattice of mesh $`h` in a closed disc of radius
+$`R` number at most $`(2 R / h + 3)^2`, which bounds the lattices used to round complex numbers.
 
 ## Main results
 
-* `GaussianInt.tendsto_toComplex_cofinite_cocompact`: the embedding `GaussianInt → ℂ` tends to
-  infinity along the cofinite filter.
-* `GaussianInt.exists_sub_mem_reProdIm_Ico`: every complex number differs from a Gaussian integer
-  by an element of the half-open unit square.
-* `GaussianInt.exists_finset_card_le_of_norm_le`: the points of the Gaussian lattice of mesh `h`
-  in the closed disc of radius `R` lie in a set of at most `(2 R / h + 3)²` points.
+* {forward}`GaussianInt.tendsto_toComplex_cofinite_cocompact`: the embedding {lean}`GaussianInt → ℂ`
+  tends to infinity along the cofinite filter.
+* {forward}`GaussianInt.exists_sub_mem_reProdIm_Ico`: every complex number differs from a Gaussian
+  integer by an element of the half-open unit square.
+* {forward}`GaussianInt.exists_finset_card_le_of_norm_le`: the points of the Gaussian lattice of
+  mesh $`h` in the closed disc of radius $`R` lie in a set of at most $`(2 R / h + 3)^2` points.
 -/
 
 public section
@@ -41,9 +44,9 @@ open scoped Finset
 
 namespace GaussianInt
 
-/-- The Gaussian integers are discrete in `ℂ`: the embedding `GaussianInt → ℂ` tends to infinity
-along the cofinite filter, so only finitely many Gaussian integers lie in a compact subset of
-`ℂ`. -/
+/-- The Gaussian integers are discrete in $`\mathbb{C}`: the embedding {lean}`GaussianInt → ℂ` tends
+to infinity along the cofinite filter, so only finitely many Gaussian integers lie in a compact
+subset of $`\mathbb{C}`. -/
 theorem tendsto_toComplex_cofinite_cocompact :
     Tendsto ((↑) : GaussianInt → ℂ) cofinite (cocompact ℂ) := by
   have hcast : Tendsto (Prod.map ((↑) : ℤ → ℝ) ((↑) : ℤ → ℝ)) cofinite (cocompact (ℝ × ℝ)) := by
@@ -57,7 +60,7 @@ theorem tendsto_toComplex_cofinite_cocompact :
   exact Prod.ext (intCast_re z).symm (intCast_im z).symm
 
 /-- Every complex number differs from a Gaussian integer by an element of the half-open unit square
-`[0, 1) × [0, 1)`. -/
+$`[0, 1) \times [0, 1)`. -/
 theorem exists_sub_mem_reProdIm_Ico (w : ℂ) :
     ∃ g : GaussianInt, w - g ∈ Ico (0 : ℝ) 1 ×ℂ Ico 0 1 := by
   refine ⟨⟨⌊w.re⌋, ⌊w.im⌋⟩, ?_⟩
@@ -65,8 +68,8 @@ theorem exists_sub_mem_reProdIm_Ico (w : ℂ) :
     Int.self_sub_floor, mem_Ico]
   exact ⟨⟨Int.fract_nonneg _, Int.fract_lt_one _⟩, Int.fract_nonneg _, Int.fract_lt_one _⟩
 
-/-- The points `h g` of the Gaussian lattice of mesh `h ≥ 0` in the closed disc of radius `R` lie in
-a set of at most `(2 R / h + 3)²` complex numbers. -/
+/-- The points $`h g` of the Gaussian lattice of mesh $`h \ge 0` in the closed disc of radius
+{lean}`R` lie in a set of at most $`(2 R / h + 3)^2` complex numbers. -/
 theorem exists_finset_card_le_of_norm_le {h : ℝ} (hh : 0 ≤ h) (R : ℝ) :
     ∃ G : Finset ℂ, (∀ g : GaussianInt, ‖h * (g : ℂ)‖ ≤ R → h * (g : ℂ) ∈ G) ∧
       (#G : ℝ) ≤ (2 * (R / h) + 3) ^ 2 := by

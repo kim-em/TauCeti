@@ -7,64 +7,72 @@ module
 
 public import TauCeti.NumberTheory.Transcendental.Waldschmidt.Interpolation.Delta.Operator
 public import TauCeti.NumberTheory.Transcendental.Waldschmidt.Interpolation.EntryPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The size of the delta-row entries of Waldschmidt's interpolation matrix
 
-In the homogeneous rational case of Waldschmidt's lower bound for linear forms in logarithms,
-the linear form is `a₁ λ₁ + ⋯ + aₘ λₘ` with integers `aⱼ`, `aₘ ≠ 0`, so the normalized
-coefficients `β₀ = 0`, `βⱼ = -aⱼ / aₘ` are rational, and the rows of the interpolation matrix are
-Baker's delta polynomials `∏ᵢ Δ(q zᵢ; τᵢ)` with `q = aₘ`
-(`TauCeti.waldschmidtDelta`), `Δ(X; k) = (X + 1) ⋯ (X + k) / k!`. At rational coefficients `b`,
-an entry is a rational number times the exponential factor `α₁^(t s₁) ⋯ αₘ^(t sₘ)`
-(`TauCeti.waldschmidtOperatorEntry_map_algebraMap` and `TauCeti.map_waldschmidtDelta`):
-the rational number is the value at `b` of `TauCeti.waldschmidtEntryPolynomial`.
-Liouville's inequality
-for a nonzero minor of the matrix then needs the denominators of these rational numbers, given by
-`Subring.mul_waldschmidtOperatorEntry_waldschmidtDelta_mem`, and their absolute values, which this
-file bounds.
+In the homogeneous rational case of Waldschmidt's lower bound for linear forms in logarithms, the
+linear form is $`a_1 \lambda_1 + \cdots + a_m \lambda_m` with integers $`a_j`, $`a_m \ne 0`, so the
+normalized coefficients $`\beta_0 = 0`, $`\beta_j = -a_j / a_m` are rational, and the rows of the
+interpolation matrix are Baker's delta polynomials $`\prod_i \Delta(q z_i; \tau_i)` with $`q = a_m`
+({name}`TauCeti.waldschmidtDelta`), $`\Delta(X; k) = (X + 1) \cdots (X + k) / k!`. At rational
+coefficients $`b`, an entry is a rational number times the exponential factor
+$`\alpha_1^{t s_1} \cdots \alpha_m^{t s_m}` ({name}`TauCeti.waldschmidtOperatorEntry_map_algebraMap`
+and {name}`TauCeti.map_waldschmidtDelta`): the rational number is the value at $`b` of
+{name}`TauCeti.waldschmidtEntryPolynomial`. Liouville's inequality for a nonzero minor of the matrix
+then needs the denominators of these rational numbers, given by
+{name}`Subring.mul_waldschmidtOperatorEntry_waldschmidtDelta_mem`, and their absolute values, which
+this file bounds.
 
-By the formula `TauCeti.waldschmidtOperatorEntry_prod_aeval_X` for separated rows, the rational
-factor of the entry of the operator `P(∂/∂z₀)` at the grid point `x = s · y` is
+By the formula {name}`TauCeti.waldschmidtOperatorEntry_prod_aeval_X` for separated rows, the
+rational factor of the entry of the operator $`P(\partial/\partial z_0)` at the grid point
+$`x = s \cdot y` is
 
-`(∑ₖ k! P^{[k]}(t) q ^ k Δ^{[k]}(q x₀; τ₀)) Δ(q x₁; τ₁) ⋯ Δ(q x_{m-1}; τ_{m-1})`,
+$`\left(\sum_k k! P^{[k]}(t) q^k \Delta^{[k]}(q x_0; \tau_0)\right) \Delta(q x_1; \tau_1) \cdots \Delta(q x_{m-1}; \tau_{m-1})`,
 
-where `^{[k]}` denotes the `k`-th Hasse derivative and the factor `q ^ k` comes from the rescaling
-`z₀ ↦ q z₀` (`Polynomial.eval_hasseDeriv_comp_C_mul_X`). If `|q xᵢ| ≤ Nᵢ`, Baker's size bound
-`TauCeti.abs_eval_hasseDeriv_multichoose_X_add_one_pow_le` bounds each value of `Δ` and of its
-Hasse derivatives by `2 ^ (Nᵢ + τᵢ + 1)`, and the factorial-weighted sum `∑_{k ≤ τ₀} k! |q| ^ k`
-is at most `(1 + τ₀ |q|) ^ τ₀` (`Nat.sum_range_factorial_mul_pow_le`). In the homogeneous rational
-case `q x₀ = 0` and `q xⱼ = aₘ sⱼ - aⱼ sₘ`
-(`TauCeti.mul_waldschmidtPoint_waldschmidtNormalize_zero` and
-`TauCeti.mul_waldschmidtPoint_waldschmidtNormalize_succ`), so `|sⱼ| ≤ Sⱼ` allows
-`N₀ = 0` and `Nⱼ = |aₘ| Sⱼ + |aⱼ| Sₘ`
-(`TauCeti.abs_intCast_mul_waldschmidtPoint_waldschmidtNormalize_le`). For the delta-operator
-columns `δ_k(∂/∂z₀; σ)` and `|t| ≤ T₁`, the Hasse derivatives of the operator are bounded by
-`TauCeti.abs_eval_intCast_hasseDeriv_waldschmidtDeltaOperator_le`. All the integer grid, derivative,
-degree and denominator parameters are kept separate.
+where $`{}^{[k]}` denotes the $`k`-th Hasse derivative and the factor $`q^k` comes from the
+rescaling $`z_0 \mapsto q z_0`
+({name (scope := "TauCeti.Algebra.Polynomial.Taylor")}`Polynomial.eval_hasseDeriv_comp_C_mul_X`). If
+$`|q x_i| \le N_i`, Baker's size bound
+{name}`TauCeti.abs_eval_hasseDeriv_multichoose_X_add_one_pow_le` bounds each value of $`\Delta` and
+of its Hasse derivatives by $`2^{N_i + \tau_i + 1}`, and the factorial-weighted sum
+$`\sum_{k \le \tau_0} k! |q|^k` is at most $`(1 + \tau_0 |q|)^{\tau}_0`
+({name (scope := "TauCeti.Data.Nat.Choose.Bounds")}`Nat.sum_range_factorial_mul_pow_le`). In the
+homogeneous rational case $`q x_0 = 0` and $`q x_j = a_m s_j - a_j s_m`
+({name}`TauCeti.mul_waldschmidtPoint_waldschmidtNormalize_zero` and
+{name}`TauCeti.mul_waldschmidtPoint_waldschmidtNormalize_succ`), so $`|s_j| \le S_j` allows
+$`N_0 = 0` and $`N_j = |a_m| S_j + |a_j| S_m`
+({forward}`TauCeti.abs_intCast_mul_waldschmidtPoint_waldschmidtNormalize_le`). For the
+delta-operator columns $`\delta_k(\partial/\partial z_0; \sigma)` and $`|t| \le T_1`, the Hasse
+derivatives of the operator are bounded by
+{name}`TauCeti.abs_eval_intCast_hasseDeriv_waldschmidtDeltaOperator_le`. All the integer grid,
+derivative, degree and denominator parameters are kept separate.
 
 ## Main results
 
-* `TauCeti.abs_intCast_mul_waldschmidtPoint_waldschmidtNormalize_le`: the bounds `Nᵢ` on the
-  grid coordinates for integer coefficients.
-* `TauCeti.abs_eval_waldschmidtEntryPolynomial_waldschmidtDelta_le`: if
-  `|P^{[k]}(t)| ≤ H` for `k ≤ τ₀` and `|q xᵢ| ≤ Nᵢ`, this rational number has absolute value at
-  most `H (1 + τ₀ |q|) ^ τ₀ 2 ^ (∑ᵢ (Nᵢ + τᵢ + 1))`.
-* `TauCeti.abs_eval_waldschmidtEntryPolynomial_waldschmidtDelta_waldschmidtDeltaOperator_le`: the
-  same with `H = 2 ^ (⌊σ / k⌋ (T₁ + k + 1) + (T₁ + (σ mod k) + 1))` for the delta-operator
-  columns.
+* {forward}`TauCeti.abs_intCast_mul_waldschmidtPoint_waldschmidtNormalize_le`: the bounds $`N_i` on
+  the grid coordinates for integer coefficients.
+* {forward}`TauCeti.abs_eval_waldschmidtEntryPolynomial_waldschmidtDelta_le`: if
+  $`|P^{[k]}(t)| \le H` for $`k \le \tau_0` and $`|q x_i| \le N_i`, this rational number has
+  absolute value at most $`H (1 + \tau_0 |q|)^{\tau_0} 2^{\sum_i (N_i + \tau_i + 1)}`.
+* {forward}`TauCeti.abs_eval_waldschmidtEntryPolynomial_waldschmidtDelta_waldschmidtDeltaOperator_le`:
+  the same with $`H = 2^{\lfloor \sigma / k \rfloor (T_1 + k + 1) + (T_1 + (\sigma \bmod k) + 1)}`
+  for the delta-operator columns.
 
-* `TauCeti.l1Norm_waldschmidtDelta_le`: the coefficient-length bound for the delta rows.
-* `TauCeti.l1Norm_waldschmidtEntryPolynomial_waldschmidtDelta_le`: a parameter-only bound
+* {forward}`TauCeti.l1Norm_waldschmidtDelta_le`: the coefficient-length bound for the delta rows.
+* {forward}`TauCeti.l1Norm_waldschmidtEntryPolynomial_waldschmidtDelta_le`: a parameter-only bound
   on the coefficient length of the entry polynomial in the normalized coefficients.
-* `TauCeti.l1Norm_waldschmidtEntryPolynomial_waldschmidtDelta_waldschmidtDeltaOperator_le`:
-  the coefficient-length bound with the explicit delta-operator bound substituted for `H`.
+* {forward}`TauCeti.l1Norm_waldschmidtEntryPolynomial_waldschmidtDelta_waldschmidtDeltaOperator_le`:
+  the coefficient-length bound with the explicit delta-operator bound substituted for $`H`.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Springer (2000),
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Springer (2000),
   §9.2.1, Lemma 9.11, and §9.3.2.
-* A. Baker, *A sharpening of the bounds for linear forms in logarithms*, Acta Arith. **21**
+* A. Baker, _A sharpening of the bounds for linear forms in logarithms_, Acta Arith. *21*
   (1972), 117–129.
 -/
 
@@ -76,11 +84,12 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- **The grid in the rational case.** Let the linear form `a₀ + a₁ λ₁ + ⋯ + aₘ λₘ` have
-integer coefficients with `aₘ ≠ 0`, normalized to the coefficients `β₀ = -a₀ / aₘ`,
-`βⱼ = -aⱼ / aₘ`, and let `|sⱼ| ≤ Sⱼ`. Then the coordinates of `aₘ (s · y)` are bounded by
-`|a₀| Sₘ` for `z₀` and by `|aₘ| Sⱼ + |aⱼ| Sₘ` for `zⱼ`, so `q = aₘ` and these bounds are admissible
-in `TauCeti.abs_eval_waldschmidtEntryPolynomial_waldschmidtDelta_le`. -/
+/-- *The grid in the rational case.* Let the linear form
+$`a_0 + a_1 \lambda_1 + \cdots + a_m \lambda_m` have integer coefficients with $`a_m \ne 0`,
+normalized to the coefficients $`\beta_0 = -a_0 / a_m`, $`\beta_j = -a_j / a_m`, and let
+$`|s_j| \le S_j`. Then the coordinates of $`a_m (s \cdot y)` are bounded by $`|a_0| S_m` for $`z_0`
+and by $`|a_m| S_j + |a_j| S_m` for $`z_j`, so $`q = a_m` and these bounds are admissible in
+{forward}`TauCeti.abs_eval_waldschmidtEntryPolynomial_waldschmidtDelta_le`. -/
 theorem abs_intCast_mul_waldschmidtPoint_waldschmidtNormalize_le (a₀ : ℤ) {a : Fin (n + 1) → ℤ}
     (ha : a (Fin.last n) ≠ 0) {s : Fin (n + 1) → ℤ} {S : Fin (n + 1) → ℕ}
     (hs : ∀ j, (s j).natAbs ≤ S j) (i : Fin (n + 1)) :
@@ -111,11 +120,12 @@ theorem abs_intCast_mul_waldschmidtPoint_waldschmidtNormalize_le (a₀ : ℤ) {a
       gcongr
       exact hs' _
 
-/-- **The size of the delta-row entries.** Let the coefficients `b` be rational, let `q` be an
-integer with `|q xᵢ| ≤ Nᵢ` for the coordinates of the grid point `x = s · y`, and let the
-operator `P` satisfy `|P^{[k]}(t)| ≤ H` for its Hasse derivatives of order `k ≤ τ₀`. Then the
-rational factor of the entry of `P(∂/∂z₀)` on the delta row `∏ᵢ Δ(q zᵢ; τᵢ)` has absolute value
-at most `H (1 + τ₀ |q|) ^ τ₀ 2 ^ (∑ᵢ (Nᵢ + τᵢ + 1))`. -/
+/-- *The size of the delta-row entries.* Let the coefficients {lean}`b` be rational, let {lean}`q`
+be an integer with $`|q x_i| \le N_i` for the coordinates of the grid point $`x = s \cdot y`, and
+let the operator {lean}`P` satisfy $`|P^{[k]}(t)| \le H` for its Hasse derivatives of order
+$`k \le \tau_0`. Then the rational factor of the entry of $`P(\partial/\partial z_0)` on the delta
+row $`\prod_i \Delta(q z_i; \tau_i)` has absolute value at most
+$`H (1 + \tau_0 |q|)^{\tau_0} 2^{\sum_i (N_i + \tau_i + 1)}`. -/
 theorem abs_eval_waldschmidtEntryPolynomial_waldschmidtDelta_le {b : Fin (n + 1) → ℚ} {t : ℤ}
     {s : Fin (n + 1) → ℤ} {q : ℤ} {N : Fin (n + 1) → ℕ}
     (hx : ∀ i, |(q : ℚ) * waldschmidtPoint b s i| ≤ N i) {τ : Fin (n + 1) →₀ ℕ}
@@ -142,8 +152,8 @@ theorem abs_eval_waldschmidtEntryPolynomial_waldschmidtDelta_le {b : Fin (n + 1)
       (hx 0) hP
   exact mul_le_mul h0 (hprod.trans_eq (prod_pow_eq_pow_sum _ _ _)) (abs_nonneg _) (by positivity)
 
-/-- **The coefficient length of the delta rows.** The product `∏ᵢ Δ(q Xᵢ; τᵢ)` has length at
-most `∏ᵢ (τᵢ + 1) max(1, ‖q‖) ^ τᵢ`. -/
+/-- *The coefficient length of the delta rows.* The product $`\prod_i \Delta(q X_i; \tau_i)` has
+length at most $`\prod_i (\tau_i + 1) \max(1, \|q\|)^{\tau_i}`. -/
 theorem l1Norm_waldschmidtDelta_le (q : ℤ) (τ : Fin (n + 1) →₀ ℕ) :
     (waldschmidtDelta (K := ℚ) q τ).l1Norm ≤
       ∏ i, ((τ i + 1 : ℝ) * max 1 ‖(q : ℚ)‖ ^ τ i) := by
@@ -158,10 +168,11 @@ theorem l1Norm_waldschmidtDelta_le (q : ℤ) (τ : Fin (n + 1) →₀ ℕ) :
     Polynomial.l1Norm_monomial]
   exact mul_le_mul_of_nonneg_right hΔ (by positivity)
 
-/-- **The coefficient length of the delta-row entries.** If `|sⱼ| ≤ S` and the Hasse derivatives
-of `P` at `t` have norm at most `H`, then the entry polynomial in the normalized coefficients has
-length at most `H ∏ᵢ ((τᵢ + 1) max(1, ‖q‖) ^ τᵢ) (|τ| + 2 S + 1) ^ |τ|`.
-This bound depends only on the grid, row degrees, rescaling, and operator bound. -/
+/-- *The coefficient length of the delta-row entries.* If $`|s_j| \le S` and the Hasse derivatives
+of {lean}`P` at {lean}`t` have norm at most {lean}`H`, then the entry polynomial in the normalized
+coefficients has length at most
+$`H \prod_i \left((\tau_i + 1) \max(1, \|q\|)^{\tau_i}\right) (|\tau| + 2 S + 1)^{|\tau|}`. This
+bound depends only on the grid, row degrees, rescaling, and operator bound. -/
 theorem l1Norm_waldschmidtEntryPolynomial_waldschmidtDelta_le {t : ℤ} {P : Polynomial ℚ} {H : ℝ}
     (hP : ∀ k, ‖(Polynomial.hasseDeriv k P).eval (t : ℚ)‖ ≤ H)
     {s : Fin (n + 1) → ℤ} {S : ℕ} (hs : ∀ j, (s j).natAbs ≤ S)
@@ -204,8 +215,8 @@ theorem l1Norm_waldschmidtEntryPolynomial_waldschmidtDelta_le {t : ℤ} {P : Pol
   exact (sum_le_sum fun μ hμ ↦ mul_le_mul_of_nonneg_left (hweight μ hμ) (norm_nonneg _)).trans
     (by rw [← sum_mul, ← l1Norm_def]; gcongr; exact l1Norm_waldschmidtDelta_le q τ)
 
-/-- **The coefficient length of delta rows with delta-operator columns.** If `|sⱼ| ≤ S` and
-`|t| ≤ T₁`, the coefficient length of the entry polynomial is bounded solely by the grid,
+/-- *The coefficient length of delta rows with delta-operator columns.* If $`|s_j| \le S` and
+$`|t| \le T_1`, the coefficient length of the entry polynomial is bounded solely by the grid,
 row degrees, rescaling, and delta-operator parameters. -/
 theorem l1Norm_waldschmidtEntryPolynomial_waldschmidtDelta_waldschmidtDeltaOperator_le
     {t : ℤ} {T₁ : ℕ} (ht : t.natAbs ≤ T₁) {s : Fin (n + 1) → ℤ} {S : ℕ}
@@ -217,13 +228,14 @@ theorem l1Norm_waldschmidtEntryPolynomial_waldschmidtDelta_waldschmidtDeltaOpera
   l1Norm_waldschmidtEntryPolynomial_waldschmidtDelta_le
     (norm_eval_intCast_hasseDeriv_waldschmidtDeltaOperator_le ht k σ) hs q τ
 
-/-- **The size of the delta-row entries with delta-operator columns.** Let the coefficients `b`
-be rational, let `q` be an integer with `|q xᵢ| ≤ Nᵢ` for the coordinates of the grid point
-`x = s · y`, and let `|t| ≤ T₁`. Let `p = σ / k` and `r = σ % k` be the natural quotient and
-remainder, so `σ = k p + r` with `r < k` when `k > 0`, and `p = 0`, `r = σ` when `k = 0`. Then the
-rational factor of the entry of the operator `δ_k(∂/∂z₀; σ)` on the delta row `∏ᵢ Δ(q zᵢ; τᵢ)` has
+/-- *The size of the delta-row entries with delta-operator columns.* Let the coefficients {lean}`b`
+be rational, let {lean}`q` be an integer with $`|q x_i| \le N_i` for the coordinates of the grid
+point $`x = s \cdot y`, and let $`|t| \le T_1`. Let $`p = \sigma / k` and $`r` = {lean}`σ % k` be
+the natural quotient and remainder, so $`\sigma = k p + r` with $`r < k` when $`k > 0`, and
+$`p = 0`, $`r = \sigma` when $`k = 0`. Then the rational factor of the entry of the operator
+$`\delta_k(\partial/\partial z_0; \sigma)` on the delta row $`\prod_i \Delta(q z_i; \tau_i)` has
 absolute value at most
-`2 ^ (p (T₁ + k + 1) + (T₁ + r + 1)) (1 + τ₀ |q|) ^ τ₀ 2 ^ (∑ᵢ (Nᵢ + τᵢ + 1))`. -/
+$`2^{p (T_1 + k + 1) + (T_1 + r + 1)} (1 + \tau_0 |q|)^{\tau_0} 2^{\sum_i (N_i + \tau_i + 1)}`. -/
 theorem abs_eval_waldschmidtEntryPolynomial_waldschmidtDelta_waldschmidtDeltaOperator_le
     {b : Fin (n + 1) → ℚ} {t : ℤ} {s : Fin (n + 1) → ℤ} {q : ℤ} {N : Fin (n + 1) → ℕ}
     (hx : ∀ i, |(q : ℚ) * waldschmidtPoint b s i| ≤ N i) {T₁ : ℕ} (ht : t.natAbs ≤ T₁)

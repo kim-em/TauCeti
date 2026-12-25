@@ -11,39 +11,43 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Data.Int.Interval
 import Mathlib.Data.Nat.Prime.Int
 import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weil quartics and ordinary Weil quartics
 
-The Frobenius polynomial of an abelian surface over a finite field with `q` elements is a Weil
-`q`-polynomial of the form `X⁴ + a X³ + b X² + q a X + q²`, which we write
-`TauCeti.symmetricQuartic q a b`. This file characterizes when such a quartic is a Weil
-polynomial by integer inequalities in `a`, `b` and `q`
-(`TauCeti.isWeilPolynomial_symmetricQuartic_iff`): its complex roots all have absolute value
-`√q` if and only if
+The Frobenius polynomial of an abelian surface over a finite field with $`q` elements is a Weil
+$`q`-polynomial of the form $`X^4 + a X^3 + b X^2 + q a X + q^2`, which we write
+{forward_lean}`TauCeti.symmetricQuartic q a b`. This file characterizes when such a quartic is a
+Weil polynomial by integer inequalities in $`a`, $`b` and $`q`
+({forward}`TauCeti.isWeilPolynomial_symmetricQuartic_iff`): its complex roots all have absolute
+value $`\sqrt{q}` if and only if
 
-* `a² ≤ 16 q`,
-* `4 (b - 2 q) ≤ a²`,
-* `0 ≤ b + 2 q` and `4 q a² ≤ (b + 2 q)²`,
+* $`a^2 \le 16 q`,
+* $`4 (b - 2 q) \le a^2`,
+* $`0 \le b + 2 q` and $`4 q a^2 \le (b + 2 q)^2`,
 
-that is, `|a| ≤ 4 √q` and `2 |a| √q - 2 q ≤ b ≤ a² / 4 + 2 q`. The proof writes the quartic as
-`X² g(X + q / X)` with `g = T² + a T + (b - 2 q)`, and a root `z` has absolute value `√q` exactly
-when `z + q / z` is a real number in `[-2 √q, 2 √q]`.
+that is, $`|a| \le 4 \sqrt{q}` and $`2 |a| \sqrt{q} - 2 q \le b \le a^2 / 4 + 2 q`. The proof writes
+the quartic as $`X^2 g(X + q / X)` with $`g = T^2 + a T + (b - 2 q)`, and a root $`z` has absolute
+value $`\sqrt{q}` exactly when $`z + q / z` is a real number in $`[-2 \sqrt{q}, 2 \sqrt{q}]`.
 
-For a prime `p`, `TauCeti.IsOrdinaryWeilQuartic p a b` adds the ordinarity condition `p ∤ b` (the
-`p`-rank is two). Replacing `a` by `-a` substitutes `-X` for `X` (`TauCeti.symmetricQuartic_neg`),
-which is the effect of an unramified quadratic twist on Frobenius polynomials, and preserves
-the Weil property (`TauCeti.isWeilPolynomial_symmetricQuartic_neg_iff`) and ordinarity
-(`TauCeti.isOrdinaryWeilQuartic_neg_iff`). We show that there are only finitely many
-Weil quartics for fixed `q`, that the product of the Weil polynomials `X² - t X + p` of two
-ordinary elliptic curves is an ordinary Weil quartic, and we list the sixteen ordinary Weil
-quartics for `p = 2` (`TauCeti.setOf_isOrdinaryWeilQuartic_two`) and count the forty for `p = 3`.
+For a prime $`p`, {forward_lean}`TauCeti.IsOrdinaryWeilQuartic p a b` adds the ordinarity condition
+$`p \nmid b` (the $`p`-rank is two). Replacing $`a` by $`-a` substitutes $`-X` for $`X`
+({forward}`TauCeti.symmetricQuartic_neg`), which is the effect of an unramified quadratic twist on
+Frobenius polynomials, and preserves the Weil property
+({forward}`TauCeti.isWeilPolynomial_symmetricQuartic_neg_iff`) and ordinarity
+({forward}`TauCeti.isOrdinaryWeilQuartic_neg_iff`). We show that there are only finitely many Weil
+quartics for fixed $`q`, that the product of the Weil polynomials $`X^2 - t X + p` of two ordinary
+elliptic curves is an ordinary Weil quartic, and we list the sixteen ordinary Weil quartics for
+$`p = 2` ({forward}`TauCeti.setOf_isOrdinaryWeilQuartic_two`) and count the forty for $`p = 3`.
 
 ## References
 
-* H.-G. Rück, *Abelian surfaces and Jacobian varieties over finite fields*, Compositio Math. 76
+* H.-G. Rück, _Abelian surfaces and Jacobian varieties over finite fields_, Compositio Math. 76
   (1990), Lemma 3.1.
-* G. Boxer, F. Calegari, T. Gee, V. Pilloni, *Modularity theorems for abelian surfaces*,
+* G. Boxer, F. Calegari, T. Gee, V. Pilloni, _Modularity theorems for abelian surfaces_,
   Definition 9.2.4 and Table 9.2.5.
 -/
 
@@ -53,12 +57,13 @@ namespace TauCeti
 
 open Polynomial ComplexConjugate
 
-/-- The monic `q`-symmetric quartic `X⁴ + a X³ + b X² + q a X + q²` over `ℤ`. Every Weil
-`q`-polynomial of an abelian surface over a field with `q` elements has this form. -/
+/-- The monic {lean}`q`-symmetric quartic $`X^4 + a X^3 + b X^2 + q a X + q^2` over $`\mathbb{Z}`.
+Every Weil {lean}`q`-polynomial of an abelian surface over a field with {lean}`q` elements has this
+form. -/
 noncomputable def symmetricQuartic (q : ℕ) (a b : ℤ) : ℤ[X] :=
   X ^ 4 + C a * X ^ 3 + C b * X ^ 2 + C (q * a) * X + C ((q : ℤ) ^ 2)
 
-/-- The defining formula of `symmetricQuartic`. -/
+/-- The defining formula of {name}`symmetricQuartic`. -/
 theorem symmetricQuartic_def (q : ℕ) (a b : ℤ) :
     symmetricQuartic q a b =
       X ^ 4 + C a * X ^ 3 + C b * X ^ 2 + C (q * a) * X + C ((q : ℤ) ^ 2) := by
@@ -91,14 +96,15 @@ theorem natDegree_symmetricQuartic (q : ℕ) (a b : ℤ) : (symmetricQuartic q a
   rw [symmetricQuartic]
   compute_degree!
 
-/-- The quartic is `X² g(X + q / X)` for `g = T² + a T + (b - 2 q)`, written without division. -/
+/-- The quartic is $`X^2 g(X + q / X)` for $`g = T^2 + a T + (b - 2 q)`, written without division.
+-/
 theorem symmetricQuartic_eq_add (q : ℕ) (a b : ℤ) :
     symmetricQuartic q a b =
       (X ^ 2 + C (q : ℤ)) ^ 2 + C a * X * (X ^ 2 + C (q : ℤ)) + C (b - 2 * q) * X ^ 2 := by
   simp only [symmetricQuartic, map_sub, map_mul, map_pow, map_natCast, map_ofNat]
   ring
 
-/-- The quartic satisfies `x⁴ Q(q / x) = q² Q(x)` at every nonzero `x` of a field. -/
+/-- The quartic satisfies $`x^4 Q(q / x) = q^2 Q(x)` at every nonzero {lean}`x` of a field. -/
 theorem pow_four_mul_aeval_div_symmetricQuartic {K : Type*} [Field K] (q : ℕ) (a b : ℤ) {x : K}
     (hx : x ≠ 0) :
     x ^ 4 * aeval ((q : K) / x) (symmetricQuartic q a b) =
@@ -107,24 +113,24 @@ theorem pow_four_mul_aeval_div_symmetricQuartic {K : Type*} [Field K] (q : ℕ) 
   field_simp
   ring
 
-/-- The product of the quadratics `X² - t₁ X + q` and `X² - t₂ X + q` is the symmetric quartic
-with `a = -(t₁ + t₂)` and `b = t₁ t₂ + 2 q`. -/
+/-- The product of the quadratics $`X^2 - t_1 X + q` and $`X^2 - t_2 X + q` is the symmetric quartic
+with $`a = -(t_1 + t_2)` and $`b = t_1 t_2 + 2 q`. -/
 theorem mul_eq_symmetricQuartic (q : ℕ) (t₁ t₂ : ℤ) :
     (X ^ 2 - C t₁ * X + C (q : ℤ)) * (X ^ 2 - C t₂ * X + C (q : ℤ)) =
       symmetricQuartic q (-(t₁ + t₂)) (t₁ * t₂ + 2 * q) := by
   simp only [symmetricQuartic, map_add, map_neg, map_mul, map_pow, map_natCast, map_ofNat]
   ring
 
-/-- Replacing `a` by `-a` substitutes `-X` for `X`: this is the effect on Frobenius polynomials of
-the twist by the unramified quadratic character. -/
+/-- Replacing {lean}`a` by $`-a` substitutes $`-X` for {name}`X`: this is the effect on Frobenius
+polynomials of the twist by the unramified quadratic character. -/
 theorem symmetricQuartic_neg (q : ℕ) (a b : ℤ) :
     symmetricQuartic q (-a) b = (symmetricQuartic q a b).comp (-X) := by
   simp only [symmetricQuartic, add_comp, mul_comp, X_pow_comp, X_comp, C_comp, map_neg, map_mul,
     map_natCast, natCast_comp]
   ring
 
-/-- A real root `u` of a monic real quadratic `T² + a T + c` lies in `[-2 s, 2 s]` when
-`|a| ≤ 4 s` and the quadratic is nonnegative at `± 2 s`. -/
+/-- A real root {lean}`u` of a monic real quadratic $`T^2 + a T + c` lies in $`[-2 s, 2 s]` when
+$`|a| \le 4 s` and the quadratic is nonnegative at $`\pm 2 s`. -/
 private lemma sq_le_of_quadratic {u a c s : ℝ} (hu : u ^ 2 + a * u + c = 0)
     (ha : a ^ 2 ≤ 4 * (2 * s) ^ 2) (hs : 0 ≤ s) (hpos : 0 ≤ (2 * s) ^ 2 + a * (2 * s) + c)
     (hneg : 0 ≤ (2 * s) ^ 2 - a * (2 * s) + c) : u ^ 2 ≤ (2 * s) ^ 2 := by
@@ -138,15 +144,16 @@ private lemma sq_le_of_quadratic {u a c s : ℝ} (hu : u ^ 2 + a * u + c = 0)
   · by_contra! h
     nlinarith
 
-/-- If `z² - t z + q = 0`, the quartic at `z` is `z² g(t)` with `g = T² + a T + (b - 2 q)`. -/
+/-- If $`z^2 - t z + q = 0`, the quartic at {lean}`z` is $`z^2 g(t)` with
+$`g = T^2 + a T + (b - 2 q)`. -/
 private lemma aeval_symmetricQuartic_eq_mul {q : ℕ} {a b : ℤ} {z t : ℂ}
     (hz : z ^ 2 - t * z + q = 0) :
     aeval z (symmetricQuartic q a b) = z ^ 2 * (t ^ 2 + a * t + (b - 2 * q)) := by
   rw [aeval_symmetricQuartic]
   linear_combination (z ^ 2 + t * z + q + a * z) * hz
 
-/-- For a Weil quartic, every complex root `t` of `T² + a T + (b - 2 q)` is a real number with
-`t² ≤ 4 q`. -/
+/-- For a Weil quartic, every complex root {lean}`t` of $`T^2 + a T + (b - 2 q)` is a real number
+with $`t^2 \le 4 q`. -/
 private lemma exists_real_of_isWeilPolynomial {q : ℕ} {a b : ℤ}
     (h : IsWeilPolynomial q (symmetricQuartic q a b)) {t : ℂ}
     (ht : t ^ 2 + a * t + (b - 2 * q) = 0) : ∃ u : ℝ, t = u ∧ u ^ 2 ≤ 4 * q := by
@@ -158,7 +165,7 @@ private lemma exists_real_of_isWeilPolynomial {q : ℕ} {a b : ℤ}
     (Real.abs_le_two_mul_sqrt_iff (Nat.cast_nonneg q)).1 hre⟩
 
 /-- The coefficients of a Weil quartic satisfy the integer inequalities of
-`isWeilPolynomial_symmetricQuartic_iff`. -/
+{forward}`isWeilPolynomial_symmetricQuartic_iff`. -/
 private lemma conditions_of_isWeilPolynomial {q : ℕ} {a b : ℤ}
     (h : IsWeilPolynomial q (symmetricQuartic q a b)) :
     a ^ 2 ≤ 16 * q ∧ 4 * (b - 2 * q) ≤ a ^ 2 ∧ 0 ≤ b + 2 * q ∧
@@ -184,8 +191,8 @@ private lemma conditions_of_isWeilPolynomial {q : ℕ} {a b : ℤ}
   exact ⟨by exact_mod_cast key₁, by exact_mod_cast key₂, by exact_mod_cast key₃,
     by exact_mod_cast key₄⟩
 
-/-- Under the integer inequalities of `isWeilPolynomial_symmetricQuartic_iff`, every complex
-root of the quartic has absolute value `√q`. -/
+/-- Under the integer inequalities of {forward}`isWeilPolynomial_symmetricQuartic_iff`, every
+complex root of the quartic has absolute value $`\sqrt{q}`. -/
 private lemma norm_eq_sqrt_of_conditions {q : ℕ} {a b : ℤ} (h₁ : a ^ 2 ≤ 16 * q)
     (h₂ : 4 * (b - 2 * q) ≤ a ^ 2) (h₃ : 0 ≤ b + 2 * q) (h₄ : 4 * q * a ^ 2 ≤ (b + 2 * q) ^ 2)
     {z : ℂ} (hz : aeval z (symmetricQuartic q a b) = 0) : ‖z‖ = √q := by
@@ -229,9 +236,10 @@ private lemma norm_eq_sqrt_of_conditions {q : ℕ} {a b : ℤ} (h₁ : a ^ 2 ≤
     (by rw [h2s]; linarith) (by rw [h2s]; linarith)
   exact norm_eq_sqrt_of_sq_sub_mul_add_eq_zero (by rw [h2s] at hu'; linarith) hzt
 
-/-- **Weil quartics.** For every `q`, the symmetric quartic `X⁴ + a X³ + b X² + q a X + q²` is a
-Weil `q`-polynomial if and only if `a² ≤ 16 q`, `4 (b - 2 q) ≤ a²`, `0 ≤ b + 2 q` and
-`4 q a² ≤ (b + 2 q)²`; that is, `|a| ≤ 4 √q` and `2 |a| √q - 2 q ≤ b ≤ a² / 4 + 2 q`. -/
+/-- *Weil quartics.* For every {lean}`q`, the symmetric quartic $`X^4 + a X^3 + b X^2 + q a X + q^2`
+is a Weil {lean}`q`-polynomial if and only if $`a^2 \le 16 q`, $`4 (b - 2 q) \le a^2`,
+$`0 \le b + 2 q` and $`4 q a^2 \le (b + 2 q)^2`; that is, $`|a| \le 4 \sqrt{q}` and
+$`2 |a| \sqrt{q} - 2 q \le b \le a^2 / 4 + 2 q`. -/
 theorem isWeilPolynomial_symmetricQuartic_iff {q : ℕ} {a b : ℤ} :
     IsWeilPolynomial q (symmetricQuartic q a b) ↔
       a ^ 2 ≤ 16 * q ∧ 4 * (b - 2 * q) ≤ a ^ 2 ∧ 0 ≤ b + 2 * q ∧
@@ -239,22 +247,22 @@ theorem isWeilPolynomial_symmetricQuartic_iff {q : ℕ} {a b : ℤ} :
   ⟨conditions_of_isWeilPolynomial, fun ⟨h₁, h₂, h₃, h₄⟩ ↦ ⟨monic_symmetricQuartic q a b,
     fun _ hz ↦ norm_eq_sqrt_of_conditions h₁ h₂ h₃ h₄ (mem_aroots.mp hz).2⟩⟩
 
-/-- The Weil quartics are stable under `a ↦ -a`, the twist by the unramified quadratic character
-(see `symmetricQuartic_neg`). -/
+/-- The Weil quartics are stable under $`a \mapsto -a`, the twist by the unramified quadratic
+character (see {name}`symmetricQuartic_neg`). -/
 @[simp]
 theorem isWeilPolynomial_symmetricQuartic_neg_iff {q : ℕ} {a b : ℤ} :
     IsWeilPolynomial q (symmetricQuartic q (-a) b) ↔
       IsWeilPolynomial q (symmetricQuartic q a b) := by
   simp only [isWeilPolynomial_symmetricQuartic_iff, neg_sq]
 
-/-- The coefficient `b` of a Weil quartic satisfies `|b| ≤ 6 q`. -/
+/-- The coefficient {lean}`b` of a Weil quartic satisfies $`|b| \le 6 q`. -/
 theorem abs_le_of_isWeilPolynomial_symmetricQuartic {q : ℕ} {a b : ℤ}
     (h : IsWeilPolynomial q (symmetricQuartic q a b)) : |b| ≤ 6 * q := by
   obtain ⟨h₁, h₂, h₃, -⟩ := isWeilPolynomial_symmetricQuartic_iff.mp h
   rw [abs_le]
   constructor <;> linarith
 
-/-- The coefficients of a Weil quartic lie in the box `|a| ≤ 4 q`, `|b| ≤ 6 q`. -/
+/-- The coefficients of a Weil quartic lie in the box $`|a| \le 4 q`, $`|b| \le 6 q`. -/
 private lemma mem_box_of_isWeilPolynomial {q : ℕ} {a b : ℤ}
     (h : IsWeilPolynomial q (symmetricQuartic q a b)) :
     (a, b) ∈ Finset.Icc (-(4 * q : ℤ)) (4 * q) ×ˢ Finset.Icc (-(6 * q : ℤ)) (6 * q) := by
@@ -265,13 +273,14 @@ private lemma mem_box_of_isWeilPolynomial {q : ℕ} {a b : ℤ}
   simp only [Finset.mem_product, Finset.mem_Icc, ← abs_le]
   exact ⟨ha', hb⟩
 
-/-- For every `q` there are only finitely many Weil quartics `X⁴ + a X³ + b X² + q a X + q²`. -/
+/-- For every {lean}`q` there are only finitely many Weil quartics
+$`X^4 + a X^3 + b X^2 + q a X + q^2`. -/
 theorem finite_setOf_isWeilPolynomial_symmetricQuartic (q : ℕ) :
     {x : ℤ × ℤ | IsWeilPolynomial q (symmetricQuartic q x.1 x.2)}.Finite :=
   (Finset.finite_toSet _).subset fun _ hx ↦ mem_box_of_isWeilPolynomial hx
 
-/-- The product `(X² - t₁ X + q) (X² - t₂ X + q)` (see `mul_eq_symmetricQuartic`) is a Weil
-`q`-polynomial if and only if `t₁² ≤ 4 q` and `t₂² ≤ 4 q`. -/
+/-- The product $`(X^2 - t_1 X + q) (X^2 - t_2 X + q)` (see {name}`mul_eq_symmetricQuartic`) is a
+Weil {lean}`q`-polynomial if and only if $`t_1^2 \le 4 q` and $`t_2^2 \le 4 q`. -/
 theorem isWeilPolynomial_symmetricQuartic_neg_add_iff {q : ℕ} {t₁ t₂ : ℤ} :
     IsWeilPolynomial q (symmetricQuartic q (-(t₁ + t₂)) (t₁ * t₂ + 2 * q)) ↔
       t₁ ^ 2 ≤ 4 * q ∧ t₂ ^ 2 ≤ 4 * q := by
@@ -303,16 +312,17 @@ theorem isWeilPolynomial_symmetricQuartic_neg_add_iff {q : ℕ} {t₁ t₂ : ℤ
       by nlinarith [sq_nonneg (t₁ + t₂)], ?_⟩
     nlinarith [mul_nonneg (sub_nonneg.mpr h₁) (sub_nonneg.mpr h₂)]
 
-/-- For a prime `p`, `IsOrdinaryWeilQuartic p a b` says that `X⁴ + a X³ + b X² + p a X + p²` is an
-ordinary Weil `p`-polynomial: its complex roots have absolute value `√p` and `p ∤ b`, so that its
-`p`-rank is two. By the Honda–Tate theorem, which this file does not formalize, these are the
-Frobenius polynomials of the isogeny classes of ordinary abelian surfaces over `𝔽_p`. -/
+/-- For a prime {lean}`p`, {lean}`IsOrdinaryWeilQuartic p a b` says that
+$`X^4 + a X^3 + b X^2 + p a X + p^2` is an ordinary Weil {lean}`p`-polynomial: its complex roots
+have absolute value $`\sqrt{p}` and $`p \nmid b`, so that its {lean}`p`-rank is two. By the
+Honda–Tate theorem, which this file does not formalize, these are the Frobenius polynomials of the
+isogeny classes of ordinary abelian surfaces over $`\mathbb{F}_p`. -/
 structure IsOrdinaryWeilQuartic (p : ℕ) (a b : ℤ) : Prop where
-  /-- The characteristic `p` is prime. -/
+  /-- The characteristic {lean}`p` is prime. -/
   prime : p.Prime
-  /-- The quartic is a Weil `p`-polynomial. -/
+  /-- The quartic is a Weil {lean}`p`-polynomial. -/
   isWeilPolynomial : IsWeilPolynomial p (symmetricQuartic p a b)
-  /-- The middle coefficient is prime to `p`. -/
+  /-- The middle coefficient is prime to {lean}`p`. -/
   not_dvd : ¬ (p : ℤ) ∣ b
 
 /-- Ordinary Weil quartics are characterized by integer inequalities in their coefficients. -/
@@ -327,17 +337,18 @@ theorem isOrdinaryWeilQuartic_iff {p : ℕ} {a b : ℤ} :
   · rintro ⟨hp, h₁, h₂, h₃, h₄, hb⟩
     exact ⟨hp, isWeilPolynomial_symmetricQuartic_iff.mpr ⟨h₁, h₂, h₃, h₄⟩, hb⟩
 
-/-- The ordinary Weil quartics are stable under `a ↦ -a`, the twist by the unramified quadratic
-character (see `symmetricQuartic_neg`). -/
+/-- The ordinary Weil quartics are stable under $`a \mapsto -a`, the twist by the unramified
+quadratic character (see {name}`symmetricQuartic_neg`). -/
 @[simp]
 theorem isOrdinaryWeilQuartic_neg_iff {p : ℕ} {a b : ℤ} :
     IsOrdinaryWeilQuartic p (-a) b ↔ IsOrdinaryWeilQuartic p a b :=
   ⟨fun ⟨hp, hW, hb⟩ ↦ ⟨hp, isWeilPolynomial_symmetricQuartic_neg_iff.mp hW, hb⟩,
     fun ⟨hp, hW, hb⟩ ↦ ⟨hp, isWeilPolynomial_symmetricQuartic_neg_iff.mpr hW, hb⟩⟩
 
-/-- The product `(X² - t₁ X + p) (X² - t₂ X + p)` of the Weil polynomials of two elliptic curves
-over `𝔽_p`, of traces `t₁` and `t₂`, is an ordinary Weil quartic if and only if both curves are
-ordinary, that is, `t₁² ≤ 4 p`, `t₂² ≤ 4 p` and `p` divides neither trace. -/
+/-- The product $`(X^2 - t_1 X + p) (X^2 - t_2 X + p)` of the Weil polynomials of two elliptic
+curves over $`\mathbb{F}_p`, of traces {lean}`t₁` and {lean}`t₂`, is an ordinary Weil quartic if and
+only if both curves are ordinary, that is, $`t_1^2 \le 4 p`, $`t_2^2 \le 4 p` and {lean}`p` divides
+neither trace. -/
 theorem isOrdinaryWeilQuartic_neg_add_iff {p : ℕ} (hp : p.Prime) {t₁ t₂ : ℤ} :
     IsOrdinaryWeilQuartic p (-(t₁ + t₂)) (t₁ * t₂ + 2 * p) ↔
       (t₁ ^ 2 ≤ 4 * p ∧ ¬ (p : ℤ) ∣ t₁) ∧ (t₂ ^ 2 ≤ 4 * p ∧ ¬ (p : ℤ) ∣ t₂) := by
@@ -354,8 +365,8 @@ theorem isOrdinaryWeilQuartic_neg_add_iff {p : ℕ} (hp : p.Prime) {t₁ t₂ : 
     exact ⟨hp, isWeilPolynomial_symmetricQuartic_neg_add_iff.mpr ⟨h₁, h₂⟩,
       by rw [hdvd]; tauto⟩
 
-/-- The ordinary Weil quartics for a prime `p` form the subset of the box `|a| ≤ 4 p`, `|b| ≤ 6 p`
-cut out by the integer conditions of `isOrdinaryWeilQuartic_iff`. -/
+/-- The ordinary Weil quartics for a prime {lean}`p` form the subset of the box $`|a| \le 4 p`,
+$`|b| \le 6 p` cut out by the integer conditions of {name}`isOrdinaryWeilQuartic_iff`. -/
 private lemma setOf_isOrdinaryWeilQuartic_eq_filter {p : ℕ} (hp : p.Prime) :
     {x : ℤ × ℤ | IsOrdinaryWeilQuartic p x.1 x.2} =
       ↑((Finset.Icc (-(4 * p : ℤ)) (4 * p) ×ˢ Finset.Icc (-(6 * p : ℤ)) (6 * p)).filter
@@ -369,11 +380,12 @@ private lemma setOf_isOrdinaryWeilQuartic_eq_filter {p : ℕ} (hp : p.Prime) :
       ⟨h₁, h₂, h₃, h₄⟩), h₁, h₂, h₃, h₄, h₅⟩
   · exact fun h ↦ h.2
 
-/-- **The sixteen ordinary Weil quartics at `2`.** The ordinary Weil `2`-quartics
-`X⁴ + a X³ + b X² + 2 a X + 4` are exactly those with `(a, b)` one of the sixteen listed pairs.
-Up to `a ↦ -a`, they are `X⁴ - X² + 4`, `X⁴ ∓ 3 X³ + 5 X² ∓ 6 X + 4`, `X⁴ + X² + 4`,
-`(X² ∓ X + 2)²`, `X⁴ ± X³ - X² ± 2 X + 4`, `X⁴ - 3 X² + 4`, `(X² + X + 2) (X² - X + 2)`,
-`X⁴ ± X³ + X² ± 2 X + 4`, `X⁴ ∓ 2 X³ + 3 X² ∓ 4 X + 4` and `X⁴ ± X³ + 3 X² ± 2 X + 4`. -/
+/-- *The sixteen ordinary Weil quartics at $`2`.* The ordinary Weil $`2`-quartics
+$`X^4 + a X^3 + b X^2 + 2 a X + 4` are exactly those with $`(a, b)` one of the sixteen listed pairs.
+Up to $`a \mapsto -a`, they are $`X^4 - X^2 + 4`, $`X^4 \mp 3 X^3 + 5 X^2 \mp 6 X + 4`,
+$`X^4 + X^2 + 4`, $`(X^2 \mp X + 2)^2`, $`X^4 \pm X^3 - X^2 \pm 2 X + 4`, $`X^4 - 3 X^2 + 4`,
+$`(X^2 + X + 2) (X^2 - X + 2)`, $`X^4 \pm X^3 + X^2 \pm 2 X + 4`,
+$`X^4 \mp 2 X^3 + 3 X^2 \mp 4 X + 4` and $`X^4 \pm X^3 + 3 X^2 \pm 2 X + 4`. -/
 theorem setOf_isOrdinaryWeilQuartic_two :
     {x : ℤ × ℤ | IsOrdinaryWeilQuartic 2 x.1 x.2} =
       {(0, -1), (3, 5), (-3, 5), (0, 1), (2, 5), (-2, 5), (1, -1), (-1, -1), (0, -3), (0, 3),
@@ -384,7 +396,7 @@ theorem setOf_isOrdinaryWeilQuartic_two :
   -- `Decidable` instance through `Finset.Icc` on `ℤ`.
   decide +kernel
 
-/-- There are exactly sixteen ordinary Weil quartics at `2`. -/
+/-- There are exactly sixteen ordinary Weil quartics at $`2`. -/
 theorem ncard_setOf_isOrdinaryWeilQuartic_two :
     {x : ℤ × ℤ | IsOrdinaryWeilQuartic 2 x.1 x.2}.ncard = 16 := by
   rw [setOf_isOrdinaryWeilQuartic_eq_filter Nat.prime_two, Set.ncard_coe_finset]
@@ -392,7 +404,7 @@ theorem ncard_setOf_isOrdinaryWeilQuartic_two :
   -- `Decidable` instance through `Finset.Icc` on `ℤ`.
   decide +kernel
 
-/-- There are exactly forty ordinary Weil quartics at `3`. -/
+/-- There are exactly forty ordinary Weil quartics at $`3`. -/
 theorem ncard_setOf_isOrdinaryWeilQuartic_three :
     {x : ℤ × ℤ | IsOrdinaryWeilQuartic 3 x.1 x.2}.ncard = 40 := by
   rw [setOf_isOrdinaryWeilQuartic_eq_filter Nat.prime_three, Set.ncard_coe_finset]

@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Order.Compare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparisons determined by other comparisons
 
-Two pairs of points of linear orders compare in the same way under `cmp` as soon as `≤` agrees on
-them in both directions: `TauCeti.cmp_eq_cmp_of_le_iff_le`. This is the converse of Mathlib's
-`le_iff_le_of_cmp_eq_cmp`.
+Two pairs of points of linear orders compare in the same way under {name}`cmp` as soon as
+{name}`LE.le` agrees on them in both directions: {forward}`TauCeti.cmp_eq_cmp_of_le_iff_le`. This is
+the converse of Mathlib's {name}`le_iff_le_of_cmp_eq_cmp`.
 
-If two points `x` and `z` compare differently with a third point `w`, then the comparison of `x`
-with `z` is determined by the two comparisons with `w`: `TauCeti.cmp_eq_cmpOfNe`, where the rule
-is the function `TauCeti.cmpOfNe` on `Ordering`.
+If two points $`x` and $`z` compare differently with a third point $`w`, then the comparison of $`x`
+with $`z` is determined by the two comparisons with $`w`: {forward}`TauCeti.cmp_eq_cmpOfNe`, where
+the rule is the function {forward}`TauCeti.cmpOfNe` on {name}`Ordering`.
 -/
 
 public section
@@ -25,21 +28,22 @@ namespace TauCeti
 
 variable {α β : Type*} [LinearOrder α] [LinearOrder β]
 
-/-- Two pairs of points of linear orders compare in the same way when `≤` agrees in both
-directions; the converse of `le_iff_le_of_cmp_eq_cmp`. -/
+/-- Two pairs of points of linear orders compare in the same way when {name}`LE.le` agrees in both
+directions; the converse of {name}`le_iff_le_of_cmp_eq_cmp`. -/
 theorem cmp_eq_cmp_of_le_iff_le {x y : α} {x' y' : β} (h₁ : x ≤ y ↔ x' ≤ y')
     (h₂ : y ≤ x ↔ y' ≤ x') : cmp x y = cmp x' y' := by
   cases h : cmp x' y' <;> grind [cmp_eq_lt_iff, cmp_eq_eq_iff, cmp_eq_gt_iff]
 
-/-- The comparison of `x` with `z` when `x` and `z` compare with a third point `w` as `s₀` and
-`s`, with `s ≠ s₀` (see `TauCeti.cmp_eq_cmpOfNe`). Its value at `s = s₀` is the junk value `.eq`.
+/-- The comparison of $`x` with $`z` when $`x` and $`z` compare with a third point $`w` as $`s_0`
+and $`s`, with $`s \ne s_0` (see {forward}`TauCeti.cmp_eq_cmpOfNe`). Its value at $`s = s_0` is the
+junk value {name}`Ordering.eq`.
 -/
 def cmpOfNe : Ordering → Ordering → Ordering
   | .lt, .eq | .lt, .gt | .eq, .gt => .gt
   | .eq, .lt | .gt, .lt | .gt, .eq => .lt
   | _, _ => .eq
 
-/-! The values of `cmpOfNe` off the diagonal. -/
+/-! The values of {forward}`cmpOfNe` off the diagonal. -/
 
 @[simp] theorem cmpOfNe_lt_eq : cmpOfNe .lt .eq = .gt := (rfl)
 @[simp] theorem cmpOfNe_lt_gt : cmpOfNe .lt .gt = .gt := (rfl)
@@ -48,8 +52,8 @@ def cmpOfNe : Ordering → Ordering → Ordering
 @[simp] theorem cmpOfNe_gt_lt : cmpOfNe .gt .lt = .lt := (rfl)
 @[simp] theorem cmpOfNe_gt_eq : cmpOfNe .gt .eq = .lt := (rfl)
 
-/-- If `x` and `z` compare differently with `w`, their own comparison is determined by these two
-comparisons. -/
+/-- If {lean}`x` and {lean}`z` compare differently with {lean}`w`, their own comparison is
+determined by these two comparisons. -/
 theorem cmp_eq_cmpOfNe {w x z : α} (h : cmp w z ≠ cmp w x) :
     cmp x z = cmpOfNe (cmp w x) (cmp w z) := by
   cases hwx : cmp w x <;> cases hwz : cmp w z <;>

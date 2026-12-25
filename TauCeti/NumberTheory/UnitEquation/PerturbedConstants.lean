@@ -7,34 +7,42 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 public import TauCeti.NumberTheory.Height.ScalarSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The explicit constants of the perturbed unit equation
 
 Evertse, Schlickewei and Schmidt bound the number of proper subspaces containing the solutions
-`y = x z` of `y₁ + ⋯ + yₙ = 1`, where `x` lies in a group of rank `r` and the perturbation `z`
-satisfies `h_aff(z) ≤ n⁻¹ exp(-(5n)^(3n)) (1 + h_aff(x))`. Their proof splits the solutions at
-`h_aff(x) = 4 n log n`, and writes `q₀ = exp((4n)^(3n))` for the constant of the small-height
-hyperplane theorem. This file proves the explicit numerical steps of that argument.
+$`y = x z` of $`y_1 + \cdots + y_n = 1`, where $`x` lies in a group of rank $`r` and the
+perturbation $`z` satisfies
+$`h_{\operatorname{aff}}(z) \le n^{-1} \exp(-(5n)^{3n}) (1 + h_{\operatorname{aff}}(x))`. Their
+proof splits the solutions at $`h_{\operatorname{aff}}(x) = 4 n \log n`, and writes
+$`q_0 = \exp((4n)^{3n})` for the constant of the small-height hyperplane theorem. This file proves
+the explicit numerical steps of that argument.
 
-* `TauCeti.scalarSumHeight_lt_of_absoluteLogHeightAff_le`: in the small-height regime
-  `h_aff(x) ≤ 4 n log n`, the perturbation has scalar-sum height `h_s(z) < 1 / (2 q₀)`.
-* `TauCeti.scalarSumHeight_mul_lt_of_absoluteLogHeightAff_le`: hence if `w = x b⁻¹` has
-  `h_s(w) < 1 / (2 q₀)` for a packing centre `b`, then `y b⁻¹ = w z` has `h_s(w z) < 1 / q₀`,
-  which is the hypothesis of the small-height hyperplane theorem for `∑ bᵢ (yᵢ / bᵢ) = 1`.
-* `TauCeti.rpow_lt_exp_of_large_height`: in the large-height regime `h > 4 n log n`, the
-  twisted-height parameter `Q = exp ((4n + 1) h)` exceeds `n ^ (2 / δ)`.
-* `TauCeti.parametric_bound_mul_pattern_count_bound_le` compares the numerical bound from
+* {forward}`TauCeti.scalarSumHeight_lt_of_absoluteLogHeightAff_le`: in the small-height regime
+  $`h_{\operatorname{aff}}(x) \le 4 n \log n`, the perturbation has scalar-sum height
+  $`h_s(z) < 1 / (2 q_0)`.
+* {forward}`TauCeti.scalarSumHeight_mul_lt_of_absoluteLogHeightAff_le`: hence if $`w = x b^{-1}` has
+  $`h_s(w) < 1 / (2 q_0)` for a packing centre $`b`, then $`y b^{-1} = w z` has
+  $`h_s(w z) < 1 / q_0`, which is the hypothesis of the small-height hyperplane theorem for
+  $`\sum_i b_i (y_i / b_i) = 1`.
+* {forward}`TauCeti.rpow_lt_exp_of_large_height`: in the large-height regime $`h > 4 n \log n`, the
+  twisted-height parameter $`Q = \exp((4n + 1)(h))` exceeds $`n^{2 / \delta}`.
+* {forward}`TauCeti.parametric_bound_mul_pattern_count_bound_le` compares the numerical bound from
   Evertse–Ferretti for normalized coordinate-or-sum systems, multiplied by an upper bound
   on the number of logarithmic patterns, with the large-solution budget of Evertse,
   Schlickewei and Schmidt.
-* `TauCeti.two_pow_mul_pow_add_two_pow_add_exp_mul_pow_lt_exp`: for `n ≥ 2`, the large-solution
-  bound `2^(2(n+9)²) (8n² + 2n)^(n+4+r)`, the `2ⁿ` subsum hyperplanes of the degenerate solutions
-  and the small-solution bound `q₀ (16 n³ q₀)^r` add up to less than `exp((5n)^(3n) (r + 1))`.
+* {forward}`TauCeti.two_pow_mul_pow_add_two_pow_add_exp_mul_pow_lt_exp`: for $`n \ge 2`, the
+  large-solution bound $`2^{2(n+9)^2} (8n^2 + 2n)^{n+4+r}`, the $`2^n` subsum hyperplanes of the
+  degenerate solutions and the small-solution bound $`q_0 (16 n^3 q_0)^r` add up to less than
+  $`\exp((5n)^{3n} (r + 1))`.
 
-The real inequality behind the first item, `TauCeti.exp_neg_mul_one_add_mul_log_lt_inv`, is where
-the exponent `5n` of the perturbation budget is needed: with `4n` in its place the left side
-exceeds `1 / q₀` as soon as `n ≥ 2`.
+The real inequality behind the first item, {forward}`TauCeti.exp_neg_mul_one_add_mul_log_lt_inv`, is
+where the exponent $`5n` of the perturbation budget is needed: with $`4n` in its place the left side
+exceeds $`1 / q_0` as soon as $`n \ge 2`.
 
 ## References
 
@@ -51,13 +59,13 @@ open Real
 
 namespace TauCeti
 
-/-- `(5n)^(3n) = (5/4)^(3n) (4n)^(3n)`. -/
+/-- $`(5n)^{3n} = (5/4)^{3n} (4n)^{3n}`. -/
 private lemma five_mul_pow_eq (n : ℕ) :
     (5 * n : ℝ) ^ (3 * n) = (5 / 4 : ℝ) ^ (3 * n) * (4 * n : ℝ) ^ (3 * n) := by
   rw [← mul_pow]
   ring_nf
 
-/-- For `1 ≤ n` and `k ≤ n`, `(5n)^(3n) - (4n)^(3n) ≥ ((5/4)^(3k) - 1) (4n)^(3k)`. -/
+/-- For $`1 \le n` and $`k \le n`, $`(5n)^{3n} - (4n)^{3n} \ge ((5/4)^{3k} - 1) (4n)^{3k}`. -/
 private lemma sub_one_mul_pow_le_five_mul_pow_sub {k n : ℕ} (hn : 1 ≤ n) (hk : k ≤ n) :
     ((5 / 4 : ℝ) ^ (3 * k) - 1) * (4 * n : ℝ) ^ (3 * k) ≤
       (5 * n : ℝ) ^ (3 * n) - (4 * n : ℝ) ^ (3 * n) := by
@@ -68,7 +76,7 @@ private lemma sub_one_mul_pow_le_five_mul_pow_sub {k n : ℕ} (hn : 1 ≤ n) (hk
     (pow_le_pow_right₀ (by linarith) (by omega)) (by positivity)
     (sub_nonneg.2 (one_le_pow₀ (by norm_num)))
 
-/-- For `n ≥ 2`, `(5n)^(3n) ≥ (4n)^(3n) + 4096 n⁶`. -/
+/-- For $`n \ge 2`, $`(5n)^{3n} \ge (4n)^{3n} + 4096 n^6`. -/
 private lemma four_mul_pow_add_le_five_mul_pow {n : ℕ} (hn : 2 ≤ n) :
     (4 * n : ℝ) ^ (3 * n) + 4096 * (n : ℝ) ^ 6 ≤ (5 * n : ℝ) ^ (3 * n) := by
   have h := sub_one_mul_pow_le_five_mul_pow_sub (k := 2) (by omega) hn
@@ -77,8 +85,9 @@ private lemma four_mul_pow_add_le_five_mul_pow {n : ℕ} (hn : 2 ≤ n) :
   rw [hc] at h
   nlinarith [pow_nonneg (Nat.cast_nonneg n : (0 : ℝ) ≤ n) 6]
 
-/-- For `n ≥ 1`, the perturbation budget `exp(-(5n)^(3n)) (1 + 4 n log n)` is less than
-`1 / (2 q₀)` with `q₀ = exp((4n)^(3n))`. It fails for `n = 0`, where the left side is `e⁻¹`. -/
+/-- For $`n \ge 1`, the perturbation budget $`\exp(-(5n)^{3n}) (1 + 4 n \log n)` is less than
+$`1 / (2 q_0)` with $`q_0 = \exp((4n)^{3n})`. It fails for $`n = 0`, where the left side is
+$`e^{-1}`. -/
 theorem exp_neg_mul_one_add_mul_log_lt_inv {n : ℕ} (hn : 1 ≤ n) :
     exp (-((5 * n : ℝ) ^ (3 * n))) * (1 + 4 * n * log n) <
       (2 * exp ((4 * n : ℝ) ^ (3 * n)))⁻¹ := by
@@ -107,9 +116,10 @@ theorem exp_neg_mul_one_add_mul_log_lt_inv {n : ℕ} (hn : 1 ≤ n) :
 
 variable {F : Type*} [Field F] [CharZero F]
 
-/-- In the small-height regime `h_aff(x) ≤ 4 n log n`, a perturbation `z` within the budget
-`h_aff(z) ≤ n⁻¹ exp(-(5n)^(3n)) (1 + h_aff(x))` has scalar-sum height less than `1 / (2 q₀)`,
-where `q₀ = exp((4n)^(3n))`. -/
+/-- In the small-height regime $`h_{\operatorname{aff}}(x) \le 4 n \log n`, a perturbation {lean}`z`
+within the budget
+$`h_{\operatorname{aff}}(z) \le n^{-1} \exp(-(5n)^{3n}) (1 + h_{\operatorname{aff}}(x))` has
+scalar-sum height less than $`1 / (2 q_0)`, where $`q_0 = \exp((4n)^{3n})`. -/
 theorem scalarSumHeight_lt_of_absoluteLogHeightAff_le {n : ℕ} {x z : Fin n → F}
     (hz : ∀ i, IsAlgebraic ℚ (z i)) (hx : absoluteLogHeightAff x ≤ 4 * n * log n)
     (hzx : absoluteLogHeightAff z ≤
@@ -129,10 +139,12 @@ theorem scalarSumHeight_lt_of_absoluteLogHeightAff_le {n : ℕ} {x z : Fin n →
         gcongr
     _ < (2 * exp ((4 * n : ℝ) ^ (3 * n)))⁻¹ := exp_neg_mul_one_add_mul_log_lt_inv hn
 
-/-- In the small-height regime `h_aff(x) ≤ 4 n log n`, if `w` has scalar-sum height less than
-`1 / (2 q₀)`, with `q₀ = exp((4n)^(3n))`, and `z` is within the perturbation budget
-`h_aff(z) ≤ n⁻¹ exp(-(5n)^(3n)) (1 + h_aff(x))`, then `w z` has scalar-sum height less than
-`1 / q₀`. With `w = x b⁻¹` for a packing centre `b` and `y = x z`, this bounds `h_s(y b⁻¹)`. -/
+/-- In the small-height regime $`h_{\operatorname{aff}}(x) \le 4 n \log n`, if {lean}`w` has
+scalar-sum height less than $`1 / (2 q_0)`, with $`q_0 = \exp((4n)^{3n})`, and {lean}`z` is within
+the perturbation budget
+$`h_{\operatorname{aff}}(z) \le n^{-1} \exp(-(5n)^{3n}) (1 + h_{\operatorname{aff}}(x))`, then
+{lean}`w * z` has scalar-sum height less than $`1 / q_0`. With $`w = x b^{-1}` for a packing centre
+$`b` and $`y = x z`, this bounds $`h_s(y b^{-1})`. -/
 theorem scalarSumHeight_mul_lt_of_absoluteLogHeightAff_le {n : ℕ} {w x z : Fin n → F}
     (hw : ∀ i, IsAlgebraic ℚ (w i)) (hz : ∀ i, IsAlgebraic ℚ (z i))
     (hwq : scalarSumHeight w < (2 * exp ((4 * n : ℝ) ^ (3 * n)))⁻¹)
@@ -148,8 +160,8 @@ theorem scalarSumHeight_mul_lt_of_absoluteLogHeightAff_le {n : ℕ} {w x z : Fin
   rw [h2]
   exact (scalarSumHeight_mul_le w z hw hz).trans_lt (add_lt_add hwq hzq)
 
-/-- The large-height cutoff `h > 4 n log n` gives the parametric cover threshold `Q > n ^ (2 / δ)`
-for `Q = exp ((4n + 1) h)` and `δ = 1 / (2n (4n + 1))`. -/
+/-- The large-height cutoff $`h > 4 n \log n` gives the parametric cover threshold
+$`Q > n^{2 / \delta}` for $`Q = \exp((4n + 1)(h))` and $`\delta = 1 / (2n (4n + 1))`. -/
 theorem rpow_lt_exp_of_large_height {n : ℕ} (hn : 0 < n) {h : ℝ}
     (hh : 4 * n * log n < h) :
     (n : ℝ) ^ ((2 : ℝ) / (1 / (2 * n * (4 * n + 1)))) < exp ((4 * n + 1) * h) := by
@@ -163,8 +175,8 @@ theorem rpow_lt_exp_of_large_height {n : ℕ} (hn : 0 < n) {h : ℝ}
   nlinarith only [mul_lt_mul_of_pos_left hh hp]
 
 /-- The numerical expression from Evertse–Ferretti, Theorem 1.1, evaluated at
-`δ⁻¹ = 2n(4n + 1)`, is at most `2^(2(n+9)²)`. It gives a per-system subspace bound
-for `n ≥ 2` under the theorem's normalization and coordinate-or-sum hypotheses. -/
+$`\delta^{-1} = 2n(4n + 1)`, is at most $`2^{2(n+9)^2}`. It gives a per-system subspace bound
+for $`n \ge 2` under the theorem's normalization and coordinate-or-sum hypotheses. -/
 private theorem parametric_bound_le_two_pow {n : ℕ} :
     let D := 2 * (n : ℝ) * (4 * n + 1)
     (10 : ℝ) ^ 6 * 2 ^ (2 * n) * (n : ℝ) ^ 10 * D ^ 3 * log (6 * n * D) ^ 2 ≤
@@ -200,13 +212,14 @@ private theorem parametric_bound_le_two_pow {n : ℕ} :
       omega
     _ ≤ _ := pow_le_pow_right₀ one_le_two (by nlinarith)
 
-/-- The numerical expression from Evertse–Ferretti, Theorem 1.1, at `δ⁻¹ = 2n(4n + 1)`,
-times `(1 + 8n²)^r`, is at most the large-solution cover bound of Evertse, Schlickewei and
-Schmidt. For `n ≥ 2`, the expression bounds the number of subspaces per system under
-the normalization and coordinate-or-sum hypotheses of Theorem 1.1. The choice of `δ` comes
-from `TauCeti.NumberField.SUnit.exists_twistedHeight_le_of_log_pattern`, and the upper bound
-on the number of patterns comes from
-`TauCeti.NumberField.SUnit.exists_finset_forall_sum_abs_log_normAbs_sub_mul_le`. -/
+/-- The numerical expression from Evertse–Ferretti, Theorem 1.1, at $`\delta^{-1} = 2n(4n + 1)`,
+times $`(1 + 8n^2)^r`, is at most the large-solution cover bound of Evertse, Schlickewei and
+Schmidt. For $`n \ge 2`, the expression bounds the number of subspaces per system under the
+normalization and coordinate-or-sum hypotheses of Theorem 1.1. The choice of $`\delta` comes from
+{name (scope := "TauCeti.NumberTheory.UnitEquation.LargeSolutions")}`TauCeti.NumberField.SUnit.exists_twistedHeight_le_of_log_pattern`,
+and the upper bound on the number of patterns comes from
+{name (scope := "TauCeti.NumberTheory.NumberField.SUnits.LogarithmicCover")}`TauCeti.NumberField.SUnit.exists_finset_forall_sum_abs_log_normAbs_sub_mul_le`.
+-/
 theorem parametric_bound_mul_pattern_count_bound_le {n : ℕ} (r : ℕ) :
     let D := 2 * (n : ℝ) * (4 * n + 1)
     (10 : ℝ) ^ 6 * 2 ^ (2 * n) * (n : ℝ) ^ 10 * D ^ 3 * log (6 * n * D) ^ 2 *
@@ -222,10 +235,10 @@ theorem parametric_bound_mul_pattern_count_bound_le {n : ℕ} (r : ℕ) :
     _ ≤ (8 * n ^ 2 + 2 * n : ℝ) ^ r := pow_le_pow_left₀ (by positivity) (by linarith) _
     _ ≤ _ := pow_le_pow_right₀ hbase (by omega)
 
-/-- For `n ≥ 2` and `r ≥ 0`, the large-solution bound `2^(2(n+9)²) (8n² + 2n)^(n+4+r)`, the
-number `2ⁿ` of subsum hyperplanes and the small-solution bound `q₀ (16 n³ q₀)^r`, with
-`q₀ = exp((4n)^(3n))`, add up to less than `exp((5n)^(3n) (r + 1))`. For `n = 1` and `r = 0`
-the first term alone exceeds `exp(125)`. -/
+/-- For $`n \ge 2` and $`r \ge 0`, the large-solution bound $`2^{2(n+9)^2} (8n^2 + 2n)^{n+4+r}`, the
+number $`2^n` of subsum hyperplanes and the small-solution bound $`q_0 (16 n^3 q_0)^r`, with
+$`q_0 = \exp((4n)^{3n})`, add up to less than $`\exp((5n)^{3n} (r + 1))`. For $`n = 1` and $`r = 0`
+the first term alone exceeds $`\exp(125)`. -/
 theorem two_pow_mul_pow_add_two_pow_add_exp_mul_pow_lt_exp {n : ℕ} (hn : 2 ≤ n) (r : ℕ) :
     (2 : ℝ) ^ (2 * (n + 9) ^ 2) * (8 * n ^ 2 + 2 * n : ℝ) ^ (n + 4 + r) + 2 ^ n +
         exp ((4 * n : ℝ) ^ (3 * n)) * (16 * n ^ 3 * exp ((4 * n : ℝ) ^ (3 * n))) ^ r <
@@ -280,7 +293,8 @@ theorem two_pow_mul_pow_add_two_pow_add_exp_mul_pow_lt_exp {n : ℕ} (hn : 2 ≤
     nlinarith [exp_pos M]
   linarith
 
-/-! With `4n` in place of `5n`, the perturbation budget exceeds `1 / q₀` for every `n ≥ 2`. -/
+/-! With $`4n` in place of $`5n`, the perturbation budget exceeds $`1 / q_0` for every $`n \ge 2`.
+-/
 
 example {n : ℕ} (hn : 2 ≤ n) :
     (exp ((4 * n : ℝ) ^ (3 * n)))⁻¹ < exp (-((4 * n : ℝ) ^ (3 * n))) * (1 + 4 * n * log n) := by

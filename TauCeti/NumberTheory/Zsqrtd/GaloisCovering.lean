@@ -10,44 +10,57 @@ public import TauCeti.AlgebraicGeometry.GroupAction.GaloisCovering
 public import TauCeti.AlgebraicGeometry.Morphisms.RamificationLocus
 public import TauCeti.NumberTheory.Zsqrtd.Basic
 
+set_option doc.verso true
+
 /-!
-# `Spec ℤ√d → Spec ℤ` is a Galois covering that is not étale
+# $`\operatorname{Spec}\mathbb{Z}[\sqrt{d}] \to \operatorname{Spec}\mathbb{Z}`: Galois but not étale
 
-Conjugation `a + b√d ↦ a - b√d` makes the group `ℤˣ = {±1}` of order two act on `Spec ℤ√d` over
-`Spec ℤ`. For `d ≠ 0` the projection `Spec ℤ√d → Spec ℤ` is a Galois covering with this group in
-the pointwise sense of `TauCeti.SchemeAction.IsGaloisCovering`: a point of `Spec ℤ√d` with values
-in a field `k` of characteristic zero is a square root of `d` in `k`, two square roots of `d`
-agree up to sign, and the two signs give different points as `d ≠ 0`. The projection is finite,
-hence proper, and surjective, since `ℤ√d` is free of rank two over `ℤ`.
+Conjugation $`a + b\sqrt{d} \mapsto a - b\sqrt{d}` makes the group $`\mathbb{Z}^\times = \{\pm 1\}`
+of order two act on $`\operatorname{Spec} \mathbb{Z}[\sqrt{d}]` over
+$`\operatorname{Spec} \mathbb{Z}`. For $`d \neq 0` the projection
+$`\operatorname{Spec} \mathbb{Z}[\sqrt{d}] \to \operatorname{Spec} \mathbb{Z}` is a Galois covering
+with this group in the pointwise sense of {name}`TauCeti.SchemeAction.IsGaloisCovering`: a point of
+$`\operatorname{Spec} \mathbb{Z}[\sqrt{d}]` with values in a field $`k` of characteristic zero is a
+square root of $`d` in $`k`, two square roots of $`d` agree up to sign, and the two signs give
+different points as $`d \neq 0`. The projection is finite, hence proper, and surjective, since
+$`\mathbb{Z}[\sqrt{d}]` is free of rank two over $`\mathbb{Z}`.
 
-It is ramified at every point above `2`, for every `d`: `x ↦ x.im` modulo `2` is a derivation
-`ℤ√d → ℤ√d ⧸ (2)` over `ℤ` sending `√d` to `1`, so every prime containing `2` lies in the
-ramification locus (for `ℤ[i] = ℤ√(-1)`, `2 = -i (1 + i)²`). In particular the Kähler differentials
-are nonzero, `ℤ√d` is not formally unramified over `ℤ`, and the projection is not étale. So being
-a Galois covering in this sense is strictly weaker than being a finite étale Galois covering.
+It is ramified at every point above $`2`, for every $`d`: {name}`Zsqrtd.im` modulo $`2` is a
+derivation $`\mathbb{Z}[\sqrt{d}] \to \mathbb{Z}[\sqrt{d}]/(2)` over $`\mathbb{Z}` sending
+$`\sqrt{d}` to $`1`, so every prime containing $`2` lies in the ramification locus (for
+$`\mathbb{Z}[i] = \mathbb{Z}[\sqrt{-1}]`, $`2 = -i(1 + i)^2`). In particular the Kähler
+differentials are nonzero, $`\mathbb{Z}[\sqrt{d}]` is not formally unramified over $`\mathbb{Z}`,
+and the projection is not étale. So being a Galois covering in this sense is strictly weaker than
+being a finite étale Galois covering.
 
 ## Main definitions
 
-* `Zsqrtd.conjAction d`: the action of `ℤˣ` on `Spec ℤ√d` in which `-1` acts by conjugation.
-* `Zsqrtd.imDerivation d`: the derivation `x ↦ x.im` modulo `2`.
+* {forward_lean}`Zsqrtd.conjAction d`: the action of {lean}`ℤˣ` on
+  $`\operatorname{Spec} \mathbb{Z}[\sqrt{d}]` in which $`-1` acts by conjugation.
+* {forward_lean}`Zsqrtd.imDerivation d`: the derivation {name}`Zsqrtd.im` modulo $`2`.
 
 ## Main results
 
-* `Zsqrtd.zeroLocus_two_subset_ramificationLocus`: `Spec ℤ√d → Spec ℤ` is ramified at every
-  point above `2`.
-* `Zsqrtd.nontrivial_kaehlerDifferential`, `Zsqrtd.not_formallyUnramified`: `ℤ√d` is not formally
-  unramified over `ℤ`.
-* `Zsqrtd.isFinite_specAlgebraMap`: `Spec ℤ√d → Spec ℤ` is finite, so proper.
-* `Zsqrtd.isGaloisCovering_conjAction`: for `d ≠ 0`, `Spec ℤ√d → Spec ℤ` is a Galois covering
-  with the group `ℤˣ` acting through `Zsqrtd.conjAction`.
-* `Zsqrtd.not_etale_specAlgebraMap`: `Spec ℤ√d → Spec ℤ` is not étale.
+* {forward}`Zsqrtd.zeroLocus_two_subset_ramificationLocus`:
+  $`\operatorname{Spec} \mathbb{Z}[\sqrt{d}] \to \operatorname{Spec} \mathbb{Z}` is ramified at
+  every point above $`2`.
+* {forward}`Zsqrtd.nontrivial_kaehlerDifferential`, {forward}`Zsqrtd.not_formallyUnramified`:
+  $`\mathbb{Z}[\sqrt{d}]` is not formally unramified over $`\mathbb{Z}`.
+* {forward}`Zsqrtd.isFinite_specAlgebraMap`:
+  $`\operatorname{Spec} \mathbb{Z}[\sqrt{d}] \to \operatorname{Spec} \mathbb{Z}` is finite, so
+  proper.
+* {forward}`Zsqrtd.isGaloisCovering_conjAction`: for $`d \neq 0`,
+  $`\operatorname{Spec} \mathbb{Z}[\sqrt{d}] \to \operatorname{Spec} \mathbb{Z}` is a Galois
+  covering with the group {lean}`ℤˣ` acting through {forward}`Zsqrtd.conjAction`.
+* {forward}`Zsqrtd.not_etale_specAlgebraMap`:
+  $`\operatorname{Spec} \mathbb{Z}[\sqrt{d}] \to \operatorname{Spec} \mathbb{Z}` is not étale.
 
 ## References
 
-* [ShortProof]: the folder `grh` of https://github.com/lsernau/grh-lean at commit
+* ShortProof: the folder grh of https://github.com/lsernau/grh-lean at commit
   72fead102f663d5c7a407964a13dc0cf9d977207, as cited by the References of
-  `TauCeti.AlgebraicGeometry.GroupAction.GaloisCovering`, the module of
-  `TauCeti.SchemeAction.IsGaloisCovering`.
+  {module}`TauCeti.AlgebraicGeometry.GroupAction.GaloisCovering`, the module of
+  {name}`TauCeti.SchemeAction.IsGaloisCovering`.
 -/
 
 public section
@@ -58,8 +71,10 @@ namespace Zsqrtd
 
 variable {d : ℤ}
 
-/-- The derivation `x ↦ x.im` modulo `2`, from `ℤ√d` to `ℤ√d ⧸ (2)` over `ℤ`. It is a derivation
-because `x * y.im + y * x.im - (x * y).im = 2 x.im y.im √d`. -/
+/-- The derivation {lean}`fun (x : ℤ√d) ↦ x.im` modulo $`2`, from $`\mathbb{Z}\sqrt{d}` to
+$`\mathbb{Z}\sqrt{d} / (2)` over $`\mathbb{Z}`. It is a derivation because
+$`x \cdot \operatorname{im}(y) + y \cdot \operatorname{im}(x) - \operatorname{im}(x y) = 2 \operatorname{im}(x) \operatorname{im}(y) \sqrt{d}`.
+-/
 noncomputable def imDerivation (d : ℤ) : Derivation ℤ (ℤ√d) (ℤ√d ⧸ Ideal.span {(2 : ℤ√d)}) :=
   Derivation.mk'
     { toFun x := Ideal.Quotient.mk _ x.im
@@ -74,8 +89,8 @@ noncomputable def imDerivation (d : ℤ) : Derivation ℤ (ℤ√d) (ℤ√d ⧸
 theorem imDerivation_apply (x : ℤ√d) : imDerivation d x = Ideal.Quotient.mk _ (x.im : ℤ√d) := by
   simp [imDerivation]
 
-/-- **`Spec ℤ√d → Spec ℤ` is ramified at every point above `2`**: the zero locus of `2` lies in the
-ramification locus. -/
+/-- *$`\operatorname{Spec} \mathbb{Z}\sqrt{d} \to \operatorname{Spec} \mathbb{Z}` is ramified at
+every point above $`2`*: the zero locus of $`2` lies in the ramification locus. -/
 theorem zeroLocus_two_subset_ramificationLocus :
     PrimeSpectrum.zeroLocus {2} ⊆ (Spec.algebraMap ℤ (ℤ√d)).ramificationLocus := by
   have hsupp : Module.support (ℤ√d) (ℤ√d ⧸ Ideal.span {(2 : ℤ√d)}) =
@@ -91,8 +106,8 @@ theorem zeroLocus_two_subset_ramificationLocus :
     Submodule.smul_mem _ x (Submodule.subset_span ⟨sqrtd, h1⟩ :
       (1 : ℤ√d ⧸ Ideal.span {(2 : ℤ√d)}) ∈ Submodule.span (ℤ√d) (Set.range (imDerivation d)))
 
-/-- The Kähler differentials of `ℤ√d` over `ℤ` are nonzero: `Zsqrtd.imDerivation` is a nonzero
-derivation. -/
+/-- The Kähler differentials of $`\mathbb{Z}\sqrt{d}` over $`\mathbb{Z}` are nonzero:
+{name}`Zsqrtd.imDerivation` is a nonzero derivation. -/
 instance nontrivial_kaehlerDifferential : Nontrivial Ω[ℤ√d⁄ℤ] := by
   rw [← not_subsingleton_iff_nontrivial]
   intro h
@@ -104,12 +119,12 @@ instance nontrivial_kaehlerDifferential : Nontrivial Ω[ℤ√d⁄ℤ] := by
     Ideal.Quotient.nontrivial_iff.2 span_two_ne_top
   simp at hD
 
-/-- `ℤ√d` is not formally unramified over `ℤ`. -/
+/-- $`\mathbb{Z}\sqrt{d}` is not formally unramified over $`\mathbb{Z}`. -/
 theorem not_formallyUnramified (d : ℤ) : ¬Algebra.FormallyUnramified ℤ (ℤ√d) := fun h ↦
   not_subsingleton _ h.subsingleton_kaehlerDifferential
 
-/-- The action of `ℤˣ = {±1}` on `Spec ℤ√d` in which `-1` acts by conjugation
-`a + b√d ↦ a - b√d`. -/
+/-- The action of $`\mathbb{Z}^\times = \{\pm 1\}` on $`\operatorname{Spec} \mathbb{Z}\sqrt{d}` in
+which $`-1` acts by conjugation $`a + b\sqrt{d} \mapsto a - b\sqrt{d}`. -/
 noncomputable def conjAction (d : ℤ) : ℤˣ →* Aut (Spec (.of (ℤ√d))) where
   toFun u :=
     if u = 1 then 1 else .of (Scheme.Spec.mapIso (starRingAut (R := ℤ√d)).toCommRingCatIso.op)
@@ -124,26 +139,29 @@ noncomputable def conjAction (d : ℤ) : ℤˣ →* Aut (Spec (.of (ℤ√d))) w
     ext1; ext1
     simp [← Spec.map_comp, ← Spec.map_id, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_id]
 
-/-- `-1` acts on `Spec ℤ√d` by the spectrum of conjugation. -/
+/-- $`-1` acts on $`\operatorname{Spec} \mathbb{Z}\sqrt{d}` by the spectrum of conjugation. -/
 @[simp]
 theorem conjAction_neg_one_asIso_hom (d : ℤ) :
     (conjAction d (-1)).asIso.hom = Spec.map (CommRingCat.ofHom (starRingEnd (ℤ√d))) := by
   simp [conjAction]
 
-/-- `Spec ℤ√d → Spec ℤ` is finite, as `ℤ√d` is free of rank two over `ℤ`; in particular it is
-proper. -/
+/-- $`\operatorname{Spec} \mathbb{Z}\sqrt{d} \to \operatorname{Spec} \mathbb{Z}` is finite, as
+$`\mathbb{Z}\sqrt{d}` is free of rank two over $`\mathbb{Z}`; in particular it is proper. -/
 instance isFinite_specAlgebraMap : IsFinite (Spec.algebraMap ℤ (ℤ√d)) := by
   rw [IsFinite.SpecMap_iff, CommRingCat.hom_ofHom, RingHom.finite_algebraMap]
   infer_instance
 
-/-- The point `Spec φ` moved by `-1` is the spectrum of `φ` composed with conjugation. -/
+/-- The point $`\operatorname{Spec} \varphi` moved by $`-1` is the spectrum of {lean}`φ` composed
+with conjugation. -/
 theorem specMap_comp_conjAction_neg_one {k : CommRingCat} (φ : CommRingCat.of (ℤ√d) ⟶ k) :
     Spec.map φ ≫ (conjAction d (-1)).asIso.hom =
       Spec.map (CommRingCat.ofHom (φ.hom.comp (starRingEnd (ℤ√d)))) := by
   simp [← Spec.map_comp, CommRingCat.ofHom_comp]
 
-/-- **`Spec ℤ√d → Spec ℤ` is a Galois covering.** For `d ≠ 0`, the projection
-`Spec ℤ√d → Spec ℤ` is a Galois covering with the group `ℤˣ`, acting by `Zsqrtd.conjAction`. -/
+/-- *$`\operatorname{Spec} \mathbb{Z}\sqrt{d} \to \operatorname{Spec} \mathbb{Z}` is a Galois
+covering.* For $`d \ne 0`, the projection
+$`\operatorname{Spec} \mathbb{Z}\sqrt{d} \to \operatorname{Spec} \mathbb{Z}` is a Galois covering
+with the group $`\mathbb{Z}^x`, acting by {name}`Zsqrtd.conjAction`. -/
 theorem isGaloisCovering_conjAction (hd : d ≠ 0) :
     TauCeti.SchemeAction.IsGaloisCovering (Spec.algebraMap ℤ (ℤ√d)) (conjAction d) where
   comp_eq u := by
@@ -173,7 +191,8 @@ theorem isGaloisCovering_conjAction (hd : d ≠ 0) :
         exact (hφ (hψ.trans hu.symm)).elim
       · rfl
 
-/-- **`Spec ℤ√d → Spec ℤ` is not étale**: `ℤ√d` is not formally unramified over `ℤ`. -/
+/-- *$`\operatorname{Spec} \mathbb{Z}\sqrt{d} \to \operatorname{Spec} \mathbb{Z}` is not étale*:
+$`\mathbb{Z}\sqrt{d}` is not formally unramified over $`\mathbb{Z}`. -/
 theorem not_etale_specAlgebraMap (d : ℤ) : ¬Etale (Spec.algebraMap ℤ (ℤ√d)) := by
   rw [HasRingHomProperty.Spec_iff (P := @Etale), CommRingCat.hom_ofHom, RingHom.etale_algebraMap]
   exact fun h ↦ not_subsingleton _ h.formallyEtale.subsingleton_kaehlerDifferential

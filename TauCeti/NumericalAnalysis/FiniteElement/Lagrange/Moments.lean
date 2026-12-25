@@ -14,6 +14,8 @@ import TauCeti.Analysis.Convex.Measure
 import TauCeti.Analysis.Convex.Combination
 public import Mathlib.Geometry.Euclidean.Volume.Measure
 
+set_option doc.verso true
+
 /-!
 # Polynomial evaluation by moments on simplices
 
@@ -26,7 +28,7 @@ and zero-dimensional simplices.
 
 ## References
 
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_,
   3rd ed., Springer, 2008, Section 4.8, (4.8.7)–(4.8.8).
 -/
 

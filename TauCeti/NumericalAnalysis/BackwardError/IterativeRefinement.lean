@@ -14,52 +14,58 @@ import TauCeti.Analysis.SpecificLimits.Normed
 import TauCeti.Data.Matrix.Mul
 import TauCeti.LinearAlgebra.Matrix.AbsoluteValue
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterative refinement for linear systems
 
-The predicate `TauCeti.IsRefinementStep` models one step `x ↦ x'` for `A x = b` by real
-witnesses: a residual `s`, a rounded residual `r`, and a correction `d`. For unit-roundoff
-parameters `ū` and `u`, they satisfy componentwise residual and update error bounds and an
-exact perturbed solve `(A + ΔA) d = r`. No floating-point format or rounding operator is fixed.
-The solver enters only through the perturbation `ΔA`.
+The predicate {forward}`TauCeti.IsRefinementStep` models one step $`x \mapsto x'` for $`A x = b` by
+real witnesses: a residual $`s`, a rounded residual $`r`, and a correction $`d`. For unit-roundoff
+parameters {forward_lean}`ū` and $`u`, they satisfy componentwise residual and update error bounds
+and an exact perturbed solve $`(A + \Delta A) d = r`. No floating-point format or rounding operator
+is fixed. The solver enters only through the perturbation $`\Delta A`.
 
-If `A` is invertible, `A x* = b`, `0 ≤ u`, and `θ = ‖A⁻¹ ΔA‖∞ < 1`, then `A + ΔA` is
-invertible, the matrix `F` with `(A + ΔA)⁻¹ = (I + F) A⁻¹` has `‖F‖∞ ≤ θ / (1 - θ)`, and
-a step satisfies the entrywise bound `|x' - x*| ≤ G |x - x*| + g`, with
+If $`A` is invertible, $`A x^* = b`, $`0 \le u`, and $`\theta = \|A^{-1} \Delta A\|_\infty < 1`,
+then $`A + \Delta A` is invertible, the matrix $`F` with $`(A + \Delta A)^{-1} = (I + F) A^{-1}` has
+$`\|F\|\infty \le \theta / (1 - \theta)`, and a step satisfies the entrywise bound
+$`|x' - x^*| \le G |x - x^*| + g`, with
 
-* `G = (1 + u) |F| + 2u I + (1 + u) (u + (1 + u) γ) (I + |F|) |A⁻¹| |A|`,
-* `g = 2 (1 + u)² γ (I + |F|) |A⁻¹| |A| |x*| + u |x*|`,
+* $`G = (1 + u) |F| + 2u I + (1 + u) (u + (1 + u) \gamma) (I + |F|) |A^{-1}| |A|`,
+* $`g = 2 (1 + u)^2 \gamma (I + |F|) |A^{-1}| |A| |x^*| + u |x^*|`,
 
-where `γ = roundingGamma ū (n + 1) = (n + 1) ū / (1 - (n + 1) ū)` and `|·|` is taken
-entrywise. For a sequence eventually satisfying the step predicate, `A x* = b`,
-`0 ≤ u`, `‖Gᵢ‖∞ ≤ q < 1`, and `‖gᵢ‖∞ ≤ c` imply
-`limsup ‖xᵢ - x*‖∞ ≤ c / (1 - q)`, the limiting accuracy of iterative refinement.
+where {forward_lean (ns := TauCeti)}`γ = roundingGamma ū (n + 1)`, that is
+$`\gamma = (n + 1) \bar u / (1 - (n + 1) \bar u)`, and $`|\cdot|` is taken entrywise. For a sequence
+eventually satisfying the step predicate, $`A x^* = b`, $`0 \le u`, $`\|G_i\|\infty \le q < 1`, and
+$`\|g_i\|\infty \le c` imply $`\limsup \|x_i - x\cdot\|\infty \le c / (1 - q)`, the limiting
+accuracy of iterative refinement.
 
-All matrix norms are `L∞` operator norms (`open scoped Matrix.Norms.Operator`).
+All matrix norms are $`L^\infty` operator norms
+({syntax command}`open scoped Matrix.Norms.Operator`).
 
 ## Main definitions
 
-* `TauCeti.refinementF`, `TauCeti.refinementG`, `TauCeti.refinementg`: the matrices `F`, `G`
-  and the vector `g`.
-* `TauCeti.IsRefinementStep`: one step of iterative refinement.
+* {forward}`TauCeti.refinementF`, {forward}`TauCeti.refinementG`, {forward}`TauCeti.refinementg`:
+  the matrices $`F`, $`G` and the vector $`g`.
+* {forward}`TauCeti.IsRefinementStep`: one step of iterative refinement.
 
 ## Main results
 
-* `TauCeti.IsRefinementStep.abs_sub_le`: one step of iterative refinement.
-* `TauCeti.limsup_norm_sub_le_of_isRefinementStep`: the limiting accuracy.
+* {forward}`TauCeti.IsRefinementStep.abs_sub_le`: one step of iterative refinement.
+* {forward}`TauCeti.limsup_norm_sub_le_of_isRefinementStep`: the limiting accuracy.
 
-The limiting-accuracy proof uses `TauCeti.limsup_norm_le_of_refinement_bound` from
-`TauCeti.Analysis.SpecificLimits.Normed`.
-The limit of an affine error recursion follows `limsup_norm_le_of_refinement_bound` in
-B. Braams, `lean-NASC`,
-<https://github.com/bjbraams/lean-NASC>, file `NASC/DirectMethods/QR.lean`.
+The limiting-accuracy proof uses {name}`TauCeti.limsup_norm_le_of_refinement_bound` from
+{module}`TauCeti.Analysis.SpecificLimits.Normed`. The limit of an affine error recursion follows
+{name (full := TauCeti.limsup_norm_le_of_refinement_bound)}`limsup_norm_le_of_refinement_bound` in
+B. Braams, [lean-NASC](https://github.com/bjbraams/lean-NASC),
+{url}`https://github.com/bjbraams/lean-NASC`, file NASC/DirectMethods/QR.lean.
 
 ## References
 
-* N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, 2nd ed., SIAM, 2002,
+* N. J. Higham, _Accuracy and Stability of Numerical Algorithms_, 2nd ed., SIAM, 2002,
   §11.1, (11.1)–(11.4), pp. 232–233.
-* J. W. Demmel, *Applied Numerical Linear Algebra*, SIAM, 1997, Theorems 2.7–2.8, pp. 60–62.
+* J. W. Demmel, _Applied Numerical Linear Algebra_, SIAM, 1997, Theorems 2.7–2.8, pp. 60–62.
 -/
 
 public section
@@ -73,8 +79,8 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- The matrix `F = (A + ΔA)⁻¹ A - I`. For invertible `A`, it satisfies
-`(A + ΔA)⁻¹ = (I + F) A⁻¹` (see `TauCeti.refinementF_eq_iff`). -/
+/-- The matrix $`F = (A + \Delta A)^{-1} A - I`. For invertible {lean}`A`, it satisfies
+$`(A + \Delta A)^{-1} = (I + F) A^{-1}` (see {forward}`TauCeti.refinementF_eq_iff`). -/
 noncomputable def refinementF (A ΔA : Matrix (Fin n) (Fin n) ℝ) : Matrix (Fin n) (Fin n) ℝ :=
   (A + ΔA)⁻¹ * A - 1
 
@@ -82,8 +88,8 @@ theorem refinementF_def (A ΔA : Matrix (Fin n) (Fin n) ℝ) :
     refinementF A ΔA = (A + ΔA)⁻¹ * A - 1 := by
   rfl
 
-/-- For invertible `A`, `F = refinementF A ΔA` is the unique matrix with
-`(A + ΔA)⁻¹ = (I + F) A⁻¹`. -/
+/-- For invertible {lean}`A`, {lean}`F = refinementF A ΔA` is the unique matrix with
+$`(A + \Delta A)^{-1} = (I + F) A^{-1}`. -/
 theorem refinementF_eq_iff {A : Matrix (Fin n) (Fin n) ℝ} (hA : IsUnit A)
     (ΔA F : Matrix (Fin n) (Fin n) ℝ) :
     refinementF A ΔA = F ↔ (A + ΔA)⁻¹ = (1 + F) * A⁻¹ := by
@@ -92,9 +98,9 @@ theorem refinementF_eq_iff {A : Matrix (Fin n) (Fin n) ℝ} (hA : IsUnit A)
     mul_inv_eq_iff_eq_mul_of_invertible]
   simp only [add_comm, eq_comm]
 
-/-- The matrix `G` of the one-step error bound `|x' - x*| ≤ G |x - x*| + g`,
-`G = (1 + u)|F| + 2u I + (1 + u)(u + (1 + u) γ) (I + |F|) |A⁻¹| |A|`, where
-`γ = roundingGamma ū (n + 1)`. -/
+/-- The matrix $`G` of the one-step error bound $`|x' - x^*| \le G |x - x^*| + g`,
+$`G = (1 + u)|F| + 2u I + (1 + u)(u + (1 + u) \gamma) (I + |F|) |A^{-1}| |A|`, where
+{forward_lean}`γ = roundingGamma ū (n + 1)`. -/
 noncomputable def refinementG (A ΔA : Matrix (Fin n) (Fin n) ℝ) (u ū : ℝ) :
     Matrix (Fin n) (Fin n) ℝ :=
   (1 + u) • (refinementF A ΔA).map abs + (2 * u) • (1 : Matrix (Fin n) (Fin n) ℝ) +
@@ -108,9 +114,9 @@ theorem refinementG_def (A ΔA : Matrix (Fin n) (Fin n) ℝ) (u ū : ℝ) :
           ((1 + (refinementF A ΔA).map abs) * (A⁻¹.map abs * A.map abs)) := by
   rfl
 
-/-- The constant term `g = 2 (1 + u)² γ (I + |F|) |A⁻¹| |A| |x| + u |x|` of the one-step error
-bound `|x' - x*| ≤ G |x - x*| + g`, where `γ = roundingGamma ū (n + 1)` and `x` plays the role
-of `x*`. -/
+/-- The constant term $`g = 2 (1 + u)^2 \gamma (I + |F|) |A^{-1}| |A| |x| + u |x|` of the one-step
+error bound $`|x' - x^*| \le G |x - x^*| + g`, where {forward_lean}`γ = roundingGamma ū (n + 1)` and
+{lean}`x` plays the role of $`x^*`. -/
 noncomputable def refinementg (A ΔA : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) (u ū : ℝ) :
     Fin n → ℝ :=
   (2 * (1 + u) ^ 2 * roundingGamma ū (n + 1)) •
@@ -122,13 +128,14 @@ theorem refinementg_def (A ΔA : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ)
         (((1 + (refinementF A ΔA).map abs) * (A⁻¹.map abs * A.map abs)) *ᵥ |x|) + u • |x| := by
   rfl
 
-/-- The matrix `(I + |F|) |A⁻¹| |A|` in `G` and `g` is entrywise nonnegative. -/
+/-- The matrix $`(I + |F|) |A^{-1}| |A|` in $`G` and $`g` is entrywise nonnegative. -/
 private theorem one_add_map_abs_refinementF_mul_nonneg (A ΔA : Matrix (Fin n) (Fin n) ℝ)
     (i j : Fin n) : 0 ≤ ((1 + (refinementF A ΔA).map abs) * (A⁻¹.map abs * A.map abs)) i j :=
   mul_apply_nonneg (one_add_map_abs_nonneg _)
     (mul_apply_nonneg (fun _ _ ↦ abs_nonneg _) fun _ _ ↦ abs_nonneg _) i j
 
-/-- The nonnegative terms of `G` dominate `|F|`, including when the inverse of `A` vanishes. -/
+/-- The nonnegative terms of $`G` dominate $`|F|`, including when the inverse of {lean}`A` vanishes.
+-/
 private theorem abs_refinementF_apply_le_refinementG {A ΔA : Matrix (Fin n) (Fin n) ℝ}
     {u ū : ℝ} (hu : 0 ≤ u) (hγ : 0 ≤ roundingGamma ū (n + 1) ∨ A⁻¹ = 0)
     (i j : Fin n) : |refinementF A ΔA i j| ≤ refinementG A ΔA u ū i j := by
@@ -143,22 +150,24 @@ private theorem abs_refinementF_apply_le_refinementG {A ΔA : Matrix (Fin n) (Fi
       Matrix.zero_apply, mul_zero, add_zero]
     nlinarith [abs_nonneg (refinementF A ΔA i j), mul_nonneg hu hI]
 
-/-- `G` is entrywise nonnegative when `u ≥ 0` and `γ = roundingGamma ū (n + 1) ≥ 0`. -/
+/-- $`G` is entrywise nonnegative when $`u \ge 0` and $`\gamma =` {lean}`roundingGamma ū (n + 1)`
+$`\ge 0`. -/
 theorem refinementG_nonneg (A ΔA : Matrix (Fin n) (Fin n) ℝ) {u ū : ℝ} (hu : 0 ≤ u)
     (hγ : 0 ≤ roundingGamma ū (n + 1)) (i j : Fin n) : 0 ≤ refinementG A ΔA u ū i j :=
   (abs_nonneg _).trans (abs_refinementF_apply_le_refinementG hu (Or.inl hγ) i j)
 
-/-- `g` is entrywise nonnegative when `u ≥ 0` and `γ = roundingGamma ū (n + 1) ≥ 0`. -/
+/-- $`g` is entrywise nonnegative when $`u \ge 0` and $`\gamma =` {lean}`roundingGamma ū (n + 1)`
+$`\ge 0`. -/
 theorem refinementg_nonneg (A ΔA : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) {u ū : ℝ}
     (hu : 0 ≤ u) (hγ : 0 ≤ roundingGamma ū (n + 1)) : 0 ≤ refinementg A ΔA x u ū := by
   rw [refinementg_def]
   have := mulVec_nonneg (one_add_map_abs_refinementF_mul_nonneg A ΔA) (abs_nonneg x)
   positivity
 
-/-- A model of one refinement step `x ↦ x'` for `A x = b`, with unit-roundoff parameters
-`ū` and `u`. Real witnesses `s`, `r`, and `d` satisfy the componentwise residual and update
-error bounds and the exact perturbed solve `(A + ΔA) d = r`. The predicate specifies no
-floating-point format or rounding operator. -/
+/-- A model of one refinement step $`x \mapsto x'` for $`A x = b`, with unit-roundoff parameters
+{lean}`ū` and {lean}`u`. Real witnesses $`s`, $`r`, and $`d` satisfy the componentwise residual and
+update error bounds and the exact perturbed solve $`(A + \Delta A) d = r`. The predicate specifies
+no floating-point format or rounding operator. -/
 def IsRefinementStep (A : Matrix (Fin n) (Fin n) ℝ) (b : Fin n → ℝ) (u ū : ℝ)
     (ΔA : Matrix (Fin n) (Fin n) ℝ) (x x' : Fin n → ℝ) : Prop :=
   ∃ s r d : Fin n → ℝ,
@@ -174,12 +183,14 @@ theorem isRefinementStep_iff {A : Matrix (Fin n) (Fin n) ℝ} {b : Fin n → ℝ
       ∀ i, |x' i - (x i + d i)| ≤ u * |x i + d i| := by
   rfl
 
-/-- For invertible `A` and an exact solver (`ΔA = 0`), the perturbation matrix `F` vanishes. -/
+/-- For invertible {lean}`A` and an exact solver ($`\Delta A = 0`), the perturbation matrix $`F`
+vanishes.
+-/
 @[simp] theorem refinementF_zero {A : Matrix (Fin n) (Fin n) ℝ} (hA : IsUnit A) :
     refinementF A 0 = 0 := by
   simp [refinementF_def, nonsing_inv_mul _ ((isUnit_iff_isUnit_det _).mp hA)]
 
-/-- In exact arithmetic, `G` is the entrywise absolute value of `F`. -/
+/-- In exact arithmetic, $`G` is the entrywise absolute value of $`F`. -/
 @[simp] theorem refinementG_zero_zero (A ΔA : Matrix (Fin n) (Fin n) ℝ) :
     refinementG A ΔA 0 0 = (refinementF A ΔA).map abs := by
   simp [refinementG_def, roundingGamma_def]
@@ -194,7 +205,7 @@ theorem isRefinementStep_iff {A : Matrix (Fin n) (Fin n) ℝ} {b : Fin n → ℝ
     refinementg A ΔA 0 u ū = 0 := by
   simp [refinementg_def]
 
-/-- For invertible `A`, in exact arithmetic with an exact solver, a refinement step returns
+/-- For invertible {lean}`A`, in exact arithmetic with an exact solver, a refinement step returns
 the exact solution. -/
 @[simp] theorem isRefinementStep_zero_zero_zero_iff {A : Matrix (Fin n) (Fin n) ℝ}
     (hA : IsUnit A) (b x x' : Fin n → ℝ) :
@@ -217,7 +228,8 @@ the exact solution. -/
     · intro i
       simp
 
-/-- The error `r - (b - A x)` of the rounded residual of a refinement step, when `γ ≥ 0`. -/
+/-- The error {lean}`r - (b - A *ᵥ x)` of the rounded residual of a refinement step, when
+$`\gamma \ge 0`. -/
 private theorem abs_sub_residual_le {A : Matrix (Fin n) (Fin n) ℝ} {b x xs s r : Fin n → ℝ}
     {u γ : ℝ} (hxs : A *ᵥ xs = b) (hu : 0 ≤ u) (hγ : 0 ≤ γ)
     (hs : ∀ i, |s i - (b - A *ᵥ x) i| ≤ γ * (|b i| + (A.map abs *ᵥ |x|) i))
@@ -245,8 +257,8 @@ private theorem abs_sub_residual_le {A : Matrix (Fin n) (Fin n) ℝ} {b x xs s r
   simp only [Pi.sub_apply] at hW hS hAe h₁ h₂
   linarith [hr j, mul_le_mul_of_nonneg_left hS hu, mul_le_mul_of_nonneg_left hAe hu]
 
-/-- The error identity `x + d - x* = -F (x - x*) + (I + F) A⁻¹ (r - (b - A x))` of a correction
-`(A + ΔA) d = r`. -/
+/-- The error identity $`x + d - x^* = -F (x - x^*) + (I + F) A^{-1} (r - (b - A x))` of a
+correction $`(A + \Delta A) d = r`. -/
 private theorem add_sub_eq_of_mulVec_eq {A ΔA : Matrix (Fin n) (Fin n) ℝ} {b x xs r d : Fin n → ℝ}
     (hA : IsUnit A) (hAΔ : IsUnit (A + ΔA)) (hxs : A *ᵥ xs = b) (hd : (A + ΔA) *ᵥ d = r) :
     x + d - xs = -(refinementF A ΔA *ᵥ (x - xs)) +
@@ -264,7 +276,8 @@ private theorem add_sub_eq_of_mulVec_eq {A ΔA : Matrix (Fin n) (Fin n) ℝ} {b 
          simp only [mulVec_sub, add_mulVec, one_mulVec]
          abel
 
-/-- A residual bound with a negative factor `γ` forces `b = 0` and `x = 0`, for invertible `A`. -/
+/-- A residual bound with a negative factor {lean}`γ` forces $`b = 0` and $`x = 0`, for invertible
+{lean}`A`. -/
 private theorem eq_zero_and_eq_zero_of_neg {A : Matrix (Fin n) (Fin n) ℝ} {b x s : Fin n → ℝ}
     {γ : ℝ} (hA : IsUnit A) (hγ : γ < 0)
     (hs : ∀ i, |s i - (b - A *ᵥ x) i| ≤ γ * (|b i| + (A.map abs *ᵥ |x|) i)) : b = 0 ∧ x = 0 := by
@@ -320,7 +333,7 @@ private theorem abs_sub_le_of_step_witnesses {A ΔA : Matrix (Fin n) (Fin n) ℝ
     mul_nonneg hu (abs_nonneg (x i - xs i))]
 
 /-- The entrywise error bound for a refinement step, assuming both the original and perturbed
-matrices are invertible, `A x* = b`, and `u ≥ 0`. -/
+matrices are invertible, $`A x^* = b`, and $`u \ge 0`. -/
 theorem IsRefinementStep.abs_sub_le_of_isUnit {A ΔA : Matrix (Fin n) (Fin n) ℝ}
     {b x x' xs : Fin n → ℝ} {u ū : ℝ} (h : IsRefinementStep A b u ū ΔA x x')
     (hA : IsUnit A) (hAΔ : IsUnit (A + ΔA)) (hxs : A *ᵥ xs = b) (hu : 0 ≤ u) :
@@ -328,9 +341,10 @@ theorem IsRefinementStep.abs_sub_le_of_isUnit {A ΔA : Matrix (Fin n) (Fin n) �
   obtain ⟨s, r, d, hs, hr, hd, hx'⟩ := isRefinementStep_iff.mp h
   exact abs_sub_le_of_step_witnesses hA hAΔ hxs hu hs hr hd hx'
 
-/-- **One step of iterative refinement.** If `A` is invertible, `A x* = b`, `0 ≤ u` and
-`θ = ‖A⁻¹ ΔA‖∞ < 1`, then `A + ΔA` is invertible, `‖F‖∞ ≤ θ / (1 - θ)`, and the error of a
-refinement step satisfies the entrywise bound `|x' - x*| ≤ G |x - x*| + g`. -/
+/-- *One step of iterative refinement.* If {lean}`A` is invertible, $`A x^* = b`, $`0 \le u` and
+$`\theta = \|A^{-1} \Delta A\|_\infty < 1`, then {lean}`A + ΔA` is invertible,
+$`\|F\|\infty \le \theta / (1 - \theta)`, and the error of a refinement step satisfies the entrywise
+bound $`|x' - x^*| \le G |x - x^*| + g`. -/
 theorem IsRefinementStep.abs_sub_le {A ΔA : Matrix (Fin n) (Fin n) ℝ} {b x x' xs : Fin n → ℝ}
     {u ū : ℝ} (h : IsRefinementStep A b u ū ΔA x x') (hA : IsUnit A) (hxs : A *ᵥ xs = b)
     (hu : 0 ≤ u) (hθ : ‖A⁻¹ * ΔA‖ < 1) :
@@ -348,8 +362,8 @@ theorem IsRefinementStep.abs_sub_le {A ΔA : Matrix (Fin n) (Fin n) ℝ} {b x x'
 
 /-! ### Limiting accuracy -/
 
-/-- The nonnegative terms of `G` dominate `|F|`. This also holds for arbitrary `γ` if the
-inverse of `A` vanishes, since then the term involving `γ` vanishes. -/
+/-- The nonnegative terms of $`G` dominate $`|F|`. This also holds for arbitrary $`\gamma` if the
+inverse of {lean}`A` vanishes, since then the term involving $`\gamma` vanishes. -/
 private theorem norm_refinementF_le_norm_refinementG {A ΔA : Matrix (Fin n) (Fin n) ℝ}
     {u ū : ℝ} (hu : 0 ≤ u) (hγ : 0 ≤ roundingGamma ū (n + 1) ∨ A⁻¹ = 0) :
     ‖refinementF A ΔA‖ ≤ ‖refinementG A ΔA u ū‖ := by
@@ -358,7 +372,7 @@ private theorem norm_refinementF_le_norm_refinementG {A ΔA : Matrix (Fin n) (Fi
     (abs_refinementF_apply_le_refinementG hu hγ i j).trans (le_abs_self _)).trans
     (sum_norm_le_linfty_opNorm (refinementG A ΔA u ū) i)
 
-/-- A small `F` makes `(A + ΔA)⁻¹ A = I + F` a unit, so both matrices are invertible. -/
+/-- A small $`F` makes $`(A + \Delta A)^{-1} A = I + F` a unit, so both matrices are invertible. -/
 private theorem isUnit_and_isUnit_of_norm_refinementF_lt_one {A ΔA : Matrix (Fin n) (Fin n) ℝ}
     (hF : ‖refinementF A ΔA‖ < 1) : IsUnit A ∧ IsUnit (A + ΔA) := by
   have hunit : IsUnit ((A + ΔA)⁻¹ * A) := by
@@ -367,10 +381,9 @@ private theorem isUnit_and_isUnit_of_norm_refinementF_lt_one {A ΔA : Matrix (Fi
   have h := IsUnit.mul_iff.mp hunit
   exact ⟨h.2, isUnit_nonsing_inv_iff.mp h.1⟩
 
-/-- **Limiting accuracy of iterative refinement.** For a sequence eventually satisfying the
-refinement-step predicate with
-`A x* = b` and `u ≥ 0`, if eventually `‖Gᵢ‖∞ ≤ q < 1` and `‖gᵢ‖∞ ≤ c`, then
-`limsup ‖xᵢ - x*‖∞ ≤ c / (1 - q)`. -/
+/-- *Limiting accuracy of iterative refinement.* For a sequence eventually satisfying the
+refinement-step predicate with $`A x^* = b` and $`u \ge 0`, if eventually $`\|G_i\|\infty \le q < 1`
+and $`\|g_i\|\infty \le c`, then $`\limsup \|x_i - x\cdot\|\infty \le c / (1 - q)`. -/
 theorem limsup_norm_sub_le_of_isRefinementStep {A : Matrix (Fin n) (Fin n) ℝ}
     {b xs : Fin n → ℝ} {u ū q c : ℝ} (x : ℕ → Fin n → ℝ) (ΔA : ℕ → Matrix (Fin n) (Fin n) ℝ)
     (h : ∀ᶠ i in atTop, IsRefinementStep A b u ū (ΔA i) (x i) (x (i + 1)))

@@ -8,48 +8,60 @@ module
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.LinearAlgebra.Matrix.Block
 public import TauCeti.NumericalAnalysis.BackwardError.Residual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Backward error of Cholesky factorization
 
-The Cholesky factorization `A = Rᵀ R` of a symmetric positive-definite matrix computes
-the upper triangular factor `R` column by column. For `i < j`,
-`rᵢⱼ = (aᵢⱼ - ∑_{p<i} rₚᵢ rₚⱼ) / rᵢᵢ`, and
-`rⱼⱼ = √(aⱼⱼ - ∑_{p<j} rₚⱼ²)`. In floating-point arithmetic each residual is a computed residual
-in the sense of `TauCeti.IsComputedResidual` (rounded products, additions in any order), each
-quotient one more rounding, and each square root a rounding of the exact square root of a
-positive computed residual (`TauCeti.IsRoundedCholesky`).
+The Cholesky factorization $`A = R^T R` of a symmetric positive-definite matrix computes the upper
+triangular factor $`R` column by column. For $`i < j`,
+$`r_{ij} = (a_{ij} - \sum_{p<i} r_{pi} r_{pj}) / r_{ii}`, and
+$`r_{jj} = \sqrt{a_{jj} - \sum_{p<j} r_{pj}^2}`. In floating-point arithmetic each residual is a
+computed residual in the sense of {name}`TauCeti.IsComputedResidual` (rounded products, additions in
+any order), each quotient one more rounding, and each square root a rounding of the exact square
+root of a positive computed residual ({forward}`TauCeti.IsRoundedCholesky`).
 
-For symmetric `A` and `(n + 1) u < 1`, the computed factor is the exact factor of a nearby
-matrix for any summation order. The bound is `|R̂ᵀ R̂ - A| ≤ γ_(n+1) |R̂ᵀ| |R̂|` entrywise
-(`TauCeti.IsRoundedCholesky.abs_residual_le`). For `i < j` the formula for `rᵢⱼ` is the residual
-quotient `rᵢᵢ rᵢⱼ (1 + η) = aᵢⱼ - ∑_{p<i} rₚᵢ rₚⱼ (1 + θₚ)` with `|η|, |θₚ| ≤ γ_(i+1)`
-(`TauCeti.IsComputedResidualQuotient.exists_eq`). For `i = j`, the residual
-`s (1 + η) = aⱼⱼ - ∑_{p<j} rₚⱼ² (1 + θₚ)` with `|η|, |θₚ| ≤ γ_j` and `rⱼⱼ = √s (1 + δ)` give
-`aⱼⱼ = rⱼⱼ² (1 + η) (1 + δ)⁻² + ∑_{p<j} rₚⱼ² (1 + θₚ)`, whose factor on `rⱼⱼ²` is within
-`γ_(j+2) ≤ γ_(n+1)` of `1`. The entries below the diagonal follow by symmetry.
+For symmetric $`A` and $`(n + 1) u < 1`, the computed factor is the exact factor of a nearby matrix
+for any summation order. The bound is
+$`|\hat{R}^T \hat{R} - A| \le \gamma_{n+1} |\hat{R}^T| |\hat{R}|` entrywise
+({forward}`TauCeti.IsRoundedCholesky.abs_residual_le`). For $`i < j` the formula for $`r_{ij}` is
+the residual quotient $`r_{ii} r_{ij} (1 + \eta) = a_{ij} - \sum_{p<i} r_{pi} r_{pj} (1 + \theta_p)`
+with $`|\eta|, |\theta_p| \le \gamma_{i+1}` ({name}`TauCeti.IsComputedResidualQuotient.exists_eq`).
+For $`i = j`, the residual $`s (1 + \eta) = a_{jj} - \sum_{p<j} r_{pj}^2 (1 + \theta_p)` with
+$`|\eta|, |\theta_p| \le \gamma_j` and $`r_{jj} = \sqrt{s} (1 + \delta)` give
+$`a_{jj} = r_{jj}^2 (1 + \eta) (1 + \delta)^{-2} + \sum_{p<j} r_{pj}^2 (1 + \theta_p)`, whose factor
+on $`r_{jj}^2` is within $`\gamma_{j+2} \le \gamma_{n+1}` of $`1`. The entries below the diagonal
+follow by symmetry.
 
 ## Main definitions
 
-* `TauCeti.IsRoundedCholeskyUpTo rnd u A R k`: the entries of `R` on and above the diagonal in the
-  columns `j < k`, and strictly above the diagonal in column `k`, are computed Cholesky entries.
-* `TauCeti.IsRoundedCholesky rnd u A R`: `R` is a computed Cholesky factor of `A`.
+* {forward}`TauCeti.IsRoundedCholeskyUpTo` applied to rnd, $`u`, $`A`, $`R` and $`k`: the entries of
+  $`R` on and above the diagonal in the columns $`j < k`, and strictly above the diagonal in column
+  $`k`, are computed Cholesky entries.
+* {forward}`TauCeti.IsRoundedCholesky` applied to rnd, $`u`, $`A` and $`R`: $`R` is a computed
+  Cholesky factor of $`A`.
 
 ## Main results
 
-* `TauCeti.IsRoundedCholeskyUpTo.diag_pos`: computed diagonal entries are positive for `u < 1`.
-* `TauCeti.IsRoundedCholesky.abs_residual_le`: **backward error of Cholesky factorization**,
-  for symmetric `A` and `(n + 1) u < 1`, `|R̂ᵀ R̂ - A| ≤ γ_(n+1) |R̂ᵀ| |R̂|`.
+* {forward}`TauCeti.IsRoundedCholeskyUpTo.diag_pos`: computed diagonal entries are positive for
+  $`u < 1`.
+* {forward}`TauCeti.IsRoundedCholesky.abs_residual_le`: *backward error of Cholesky factorization*,
+  for symmetric $`A` and $`(n + 1) u < 1`,
+  $`|\hat{R}^T \hat{R} - A| \le \gamma_{n+1} |\hat{R}^T| |\hat{R}|`.
 
 ## References
 
-* N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, 1st ed., SIAM, 1996,
+* N. J. Higham, _Accuracy and Stability of Numerical Algorithms_, 1st ed., SIAM, 1996,
   Theorem 10.3, equation (10.5), p. 206.
 
-The definition of a rounded Cholesky factor and the statement of its backward error are adapted
-from `IsRoundedCholesky` and `IsRoundedCholesky.abs_residual_le` in B. Braams, `lean-NASC`, file
-`NASC/DirectMethods/BackwardError.lean` (<https://github.com/bjbraams/lean-NASC>), which fixes the
-summation order; here the inner sums are computed residuals in any order.
+The definition of a rounded Cholesky factor and the statement of its backward error are adapted from
+{forward (full := TauCeti.IsRoundedCholesky)}`IsRoundedCholesky` and
+{forward (full := TauCeti.IsRoundedCholesky.abs_residual_le)}`IsRoundedCholesky.abs_residual_le` in
+B. Braams, [lean-NASC](https://github.com/bjbraams/lean-NASC), file
+NASC/DirectMethods/BackwardError.lean ({url}`https://github.com/bjbraams/lean-NASC`), which fixes
+the summation order; here the inner sums are computed residuals in any order.
 -/
 
 public section
@@ -62,11 +74,12 @@ open Matrix
 
 variable {n : ℕ}
 
-/-- The entries of `R` on and above the diagonal in the columns `j < k`, and strictly above the
-diagonal in column `k`, are computed by the Cholesky formulas with inner sums in any order: `rᵢⱼ`
-(`i < j`) is a computed residual quotient `(aᵢⱼ - ∑_{p<i} rₚᵢ rₚⱼ) / rᵢᵢ`, and `rⱼⱼ` is a rounded
-square root of a positive computed residual `aⱼⱼ - ∑_{p<j} rₚⱼ²`. Nothing is required of the
-entries below the diagonal. -/
+/-- The entries of {lean}`R` on and above the diagonal in the columns $`j < k`, and strictly above
+the diagonal in column {lean}`k`, are computed by the Cholesky formulas with inner sums in any
+order: $`r_{ij}` ($`i < j`) is a computed residual quotient
+$`(a_{ij} - \sum_{p<i} r_{pi} r_{pj}) / r_{ii}`, and $`r_{jj}` is a rounded square root of a
+positive computed residual $`a_{jj} - \sum_{p<j} r_{pj}^2`. Nothing is required of the entries below
+the diagonal. -/
 def IsRoundedCholeskyUpTo (rnd : ℝ → ℝ) (u : ℝ) {n : ℕ} (A R : Matrix (Fin n) (Fin n) ℝ)
     (k : ℕ) : Prop :=
   (∀ i j : Fin n, i < j → (j : ℕ) ≤ k → IsComputedResidualQuotient rnd u (A i j)
@@ -76,7 +89,7 @@ def IsRoundedCholeskyUpTo (rnd : ℝ → ℝ) (u : ℝ) {n : ℕ} (A R : Matrix 
       (fun p : Fin j ↦ R (Fin.castLE j.isLt.le p) j) (fun p ↦ R (Fin.castLE j.isLt.le p) j) s ∧
       0 < s ∧ HasRelativeError u (Real.sqrt s) (R j j)
 
-/-- Unfolding `IsRoundedCholeskyUpTo`. -/
+/-- Unfolding {name}`IsRoundedCholeskyUpTo`. -/
 theorem isRoundedCholeskyUpTo_iff {rnd : ℝ → ℝ} {u : ℝ} {A R : Matrix (Fin n) (Fin n) ℝ}
     {k : ℕ} :
     IsRoundedCholeskyUpTo rnd u A R k ↔
@@ -89,12 +102,12 @@ theorem isRoundedCholeskyUpTo_iff {rnd : ℝ → ℝ} {u : ℝ} {A R : Matrix (F
           0 < s ∧ HasRelativeError u (Real.sqrt s) (R j j) :=
   Iff.rfl
 
-/-- `R` is a computed Cholesky factor of `A`: upper triangular, all columns computed, every
-square root of a positive argument. -/
+/-- {lean}`R` is a computed Cholesky factor of {lean}`A`: upper triangular, all columns computed,
+every square root of a positive argument. -/
 def IsRoundedCholesky (rnd : ℝ → ℝ) (u : ℝ) {n : ℕ} (A R : Matrix (Fin n) (Fin n) ℝ) : Prop :=
   R.IsUpperTriangular ∧ IsRoundedCholeskyUpTo rnd u A R n
 
-/-- Unfolding `IsRoundedCholesky`. -/
+/-- Unfolding {name}`IsRoundedCholesky`. -/
 theorem isRoundedCholesky_iff {rnd : ℝ → ℝ} {u : ℝ} {A R : Matrix (Fin n) (Fin n) ℝ} :
     IsRoundedCholesky rnd u A R ↔ R.IsUpperTriangular ∧ IsRoundedCholeskyUpTo rnd u A R n :=
   Iff.rfl
@@ -111,7 +124,7 @@ theorem isRoundedCholeskyUpTo_zero : IsRoundedCholeskyUpTo rnd u A R 0 := by
   · intro j hj
     omega
 
-/-- Each step computes the pivot in column `k` and the strict upper part of column `k + 1`,
+/-- Each step computes the pivot in column {lean}`k` and the strict upper part of column $`k + 1`,
 when those columns exist. -/
 theorem isRoundedCholeskyUpTo_succ_iff :
     IsRoundedCholeskyUpTo rnd u A R (k + 1) ↔ IsRoundedCholeskyUpTo rnd u A R k ∧
@@ -140,7 +153,7 @@ theorem isRoundedCholeskyUpTo_succ_iff :
 
 namespace IsRoundedCholeskyUpTo
 
-/-- Each pivot already computed is positive when `u < 1`. -/
+/-- Each pivot already computed is positive when $`u < 1`. -/
 theorem diag_pos (h : IsRoundedCholeskyUpTo rnd u A R k) (hu : u < 1) {i : Fin n}
     (hi : (i : ℕ) < k) : 0 < R i i := by
   obtain ⟨s, -, hs, herr⟩ := (isRoundedCholeskyUpTo_iff.mp h).2 i hi
@@ -148,9 +161,9 @@ theorem diag_pos (h : IsRoundedCholeskyUpTo rnd u A R k) (hu : u < 1) {i : Fin n
   rw [hR]
   exact mul_pos (Real.sqrt_pos.2 hs) (by linarith [(abs_le.1 hδ).1])
 
-/-- The backward error bound holds on and above the diagonal through column `k`, excluding
-the pivot in column `k`, provided `(n + 1) u < 1` and column `i` of `R` vanishes below the
-diagonal. -/
+/-- The backward error bound holds on and above the diagonal through column {lean}`k`, excluding the
+pivot in column {lean}`k`, provided $`(n + 1) u < 1` and column {lean}`i` of {lean}`R` vanishes
+below the diagonal. -/
 theorem abs_residual_le_of_le (h : IsRoundedCholeskyUpTo rnd u A R k)
     (hn : ((n + 1 : ℕ) : ℝ) * u < 1) {i j : Fin n} (hT : ∀ p, i < p → R p i = 0) (hij : i ≤ j)
     (hi : (i : ℕ) < k) (hj : (j : ℕ) ≤ k) :
@@ -194,9 +207,9 @@ theorem abs_residual_le_of_le (h : IsRoundedCholeskyUpTo rnd u A R k)
 
 end IsRoundedCholeskyUpTo
 
-/-- **Backward error of Cholesky factorization.** For a symmetric `A` and `(n + 1) u < 1`, a
-computed Cholesky factor `R̂`, with the inner sums in any order, satisfies
-`|R̂ᵀ R̂ - A| ≤ γ_(n+1) |R̂ᵀ| |R̂|` entrywise. -/
+/-- *Backward error of Cholesky factorization.* For a symmetric {lean}`A` and $`(n + 1) u < 1`, a
+computed Cholesky factor $`\hat{R}`, with the inner sums in any order, satisfies
+$`|\hat{R}^T \hat{R} - A| \le \gamma_{n+1} |\hat{R}^T| |\hat{R}|` entrywise. -/
 theorem IsRoundedCholesky.abs_residual_le (h : IsRoundedCholesky rnd u A R) (hA : A.IsSymm)
     (hn : ((n + 1 : ℕ) : ℝ) * u < 1) :
     ∀ i j, |(Rᵀ * R) i j - A i j| ≤ roundingGamma u (n + 1) * (Rᵀ.map abs * R.map abs) i j := by

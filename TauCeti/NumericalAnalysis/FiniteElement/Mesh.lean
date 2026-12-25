@@ -17,6 +17,8 @@ public import Mathlib.Geometry.Euclidean.Incenter.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 
+set_option doc.verso true
+
 /-!
 # Conforming simplicial meshes
 
@@ -37,9 +39,9 @@ this fails in dimension zero, where repeated cells would be counted more than on
 
 ## References
 
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_,
   3rd ed., Section 3.3, (3.3.11).
-* A. Ern and J.-L. Guermond, *Finite Elements I*, Definitions 8.11, 11.2 and 22.20.
+* A. Ern and J.-L. Guermond, _Finite Elements I_, Definitions 8.11, 11.2 and 22.20.
 -/
 
 public section
@@ -68,7 +70,7 @@ namespace SimplicialMesh
 
 variable {d : ℕ} (M : SimplicialMesh d)
 
-/-- Finite set of vertices of cell `i`. -/
+/-- Finite set of vertices of cell {lean}`i`. -/
 noncomputable def cellVertices (i : Fin M.numCells) : Finset (EuclideanSpace ℝ (Fin d)) :=
   Finset.univ.map ⟨(M.cell i).points, (M.cell i).independent.injective⟩
 
@@ -185,7 +187,7 @@ theorem frontier_interior_domain : frontier (interior M.domain) = frontier M.dom
   rw [M.coe_domainOpens] at h
   simp only [frontier, h, interior_interior, M.isClosed_domain.closure_eq]
 
-/-- Every face of the underlying complex with exactly `d` vertices is a facet of some cell
+/-- Every face of the underlying complex with exactly {lean}`d` vertices is a facet of some cell
 of a positive-dimensional mesh. -/
 theorem exists_eq_range_faceOpposite_points_of_mem_faces [NeZero d]
     {s : Finset (EuclideanSpace ℝ (Fin d))} (hs : s ∈ M.toSimplicialComplex.faces)
@@ -255,7 +257,7 @@ theorem exists_diam_eq_meshSize [Nonempty (Fin M.numCells)] :
   rw [meshSize]
   exact exists_eq_ciSup_of_finite
 
-/-- Two cells share a facet if their common vertex set has exactly `d` elements. -/
+/-- Two cells share a facet if their common vertex set has exactly {lean}`d` elements. -/
 def SharesFacet (i j : Fin M.numCells) : Prop :=
   (range (M.cell i).points ∩ range (M.cell j).points).ncard = d
 
@@ -312,7 +314,7 @@ theorem hasConnectedStars_of_subsingleton [Subsingleton (Fin M.numCells)] :
 
 end SimplicialMesh
 
-/-- A family of meshes is shape regular if every closed-cell diameter is at most `σ` times
+/-- A family of meshes is shape regular if every closed-cell diameter is at most {lean}`σ` times
 the diameter of its inscribed ball. -/
 def IsShapeRegular {d : ℕ} [NeZero d] (T : ℕ → SimplicialMesh d) (σ : ℝ) : Prop :=
   ∀ n i, Metric.diam ((T n).cell i).closedInterior ≤ σ * (2 * ((T n).cell i).inradius)
@@ -328,7 +330,7 @@ theorem IsShapeRegular.mono {d : ℕ} [NeZero d] {T : ℕ → SimplicialMesh d} 
   exact (h n i).trans (mul_le_mul_of_nonneg_right hle (mul_nonneg (by norm_num)
     ((T n).cell i).inradius_pos.le))
 
-/-- A family of meshes is quasi-uniform if the mesh size is at most `τ` times the diameter
+/-- A family of meshes is quasi-uniform if the mesh size is at most {lean}`τ` times the diameter
 of each cell. -/
 def IsQuasiUniform {d : ℕ} (T : ℕ → SimplicialMesh d) (τ : ℝ) : Prop :=
   ∀ n i, (T n).meshSize ≤ τ * Metric.diam ((T n).cell i).closedInterior

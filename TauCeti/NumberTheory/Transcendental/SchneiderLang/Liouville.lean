@@ -13,56 +13,61 @@ import TauCeti.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.Data.Nat.Choose.Bounds
 import TauCeti.NumberTheory.Height.Evaluation
 import TauCeti.NumberTheory.Height.FundamentalInequality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Liouville's lower bound for the derivatives of Schneider–Lang auxiliary functions
 
-Let `x₁, …, x_{d₁} ∈ ℂⁿ` and `y₁, …, yₙ ∈ ℂⁿ`, and consider an integer combination
+Let $`x_1, \ldots, x_{d_1} \in \mathbb{C}^n` and $`y_1, \ldots, y_n \in \mathbb{C}^n`, and consider
+an integer combination
 
-`F(z) = ∑_λ p_λ z^{τ_λ} exp((t_λ x) · z)`,  `t_λ x = ∑ᵢ t_{λ,i} xᵢ`,
+$`F(z) = \sum_\lambda p_\lambda z^{\tau_\lambda} \exp((t_\lambda x) \cdot z)`,
+$`t_\lambda x = \sum_i t_{\lambda,i} x_i`,
 
-of exponential monomials with natural exponents `τ_λ ∈ ℕⁿ` and natural frequency multipliers
-`t_λ ∈ ℕ^{d₁}`. Suppose that the coordinates of the `xᵢ`, the numbers `exp(xᵢ · yⱼ)`, and the
-coordinates `y_{j,v}` in every direction `v` in which some `τ_λ` is nonzero, are the images of
-elements of a number field `K` under an embedding `φ : K →+* ℂ`. By the Leibniz rule
-(`TauCeti.Baker.mDeriv_monomial_mul_exp`) the mixed partial derivative `D^σ F` at a point
-`s y = ∑ⱼ sⱼ yⱼ` with `s ∈ ℕⁿ` is the image under `φ` of the value at these algebraic numbers of
-an integer polynomial
+of exponential monomials with natural exponents $`\tau_\lambda \in \mathbb{N}^n` and natural
+frequency multipliers $`t_\lambda \in \mathbb{N}^{d_1}`. Suppose that the coordinates of the $`x_i`,
+the numbers $`\exp(x_i \cdot y_j)`, and the coordinates $`y_{j,v}` in every direction $`v` in which
+some $`\tau_\lambda` is nonzero, are the images of elements of a number field $`K` under an
+embedding $`\varphi`, a ring homomorphism from $`K` to $`\mathbb{C}`. By the Leibniz rule
+({name}`TauCeti.Baker.mDeriv_monomial_mul_exp`) the mixed partial derivative $`D^{\sigma} F` at a
+point $`s y = \sum_j s_j y_j` with $`s \in \mathbb{N}^n` is the image under $`\varphi` of the value
+at these algebraic numbers of an integer polynomial
 
-`∑_λ p_λ ∏_v (∑_k C(σ_v, k) τ_{λ,v} ⋯ (τ_{λ,v} - k + 1) (s y)_v ^ (τ_{λ,v} - k)
-  (t_λ x)_v ^ (σ_v - k)) ∏_{i,j} exp(xᵢ · yⱼ) ^ (t_{λ,i} sⱼ)`.
+$`\sum_\lambda p_\lambda \prod_v \left(\sum_k C(\sigma_v, k) \tau_{\lambda,v} \cdots (\tau_{\lambda,v} - k + 1) (s y)_v^{\tau_{\lambda,v} - k} (t_\lambda x)_v^{\sigma_v - k}\right) \prod_{i,j} \exp(x_i \cdot y_j)^{t_{\lambda,i} s_j}`.
 
-Its partial degrees are at most `‖σ‖ = ∑_v σ_v` in the coordinates of the `xᵢ`, at most `D` in
-the coordinates of the `yⱼ` when every `‖τ_λ‖ ≤ D`, and at most `T S` in the `exp(xᵢ · yⱼ)` when
-every `t_{λ,i} ≤ T` and `sⱼ ≤ S`. Its length is at most
-`(∑_λ |p_λ|) (1 + d₁ T) ^ ‖σ‖ (1 + n S + ‖σ‖) ^ D`
-(`Nat.sum_range_choose_mul_descFactorial_mul_pow_mul_pow_le`). The height bound for values of
-integer polynomials (`Height.logHeight₁_aeval_le`) and Liouville's inequality at the place of
-`φ` then bound a nonzero `D^σ F(s y)` from below
-(`TauCeti.SchneiderLang.le_log_norm_mDeriv`).
+Its partial degrees are at most $`\|\sigma\| = \sum_v \sigma_v` in the coordinates of the $`x_i`, at
+most $`D` in the coordinates of the $`y_j` when every $`\|\tau_\lambda\| \le D`, and at most $`T S`
+in the $`\exp(x_i \cdot y_j)` when every $`t_{\lambda,i} \le T` and $`s_j \le S`. Its length is at
+most $`\left(\sum_\lambda |p_\lambda|\right) (1 + d_1 T)^{\|\sigma\|} (1 + n S + \|\sigma\|)^D`
+({name}`Nat.sum_range_choose_mul_descFactorial_mul_pow_mul_pow_le`). The height bound for values of
+integer polynomials ({name}`Height.logHeight₁_aeval_le`) and Liouville's inequality at the place of
+$`\varphi` then bound a nonzero $`D^{\sigma} F(s y)` from below
+({forward}`TauCeti.SchneiderLang.le_log_norm_mDeriv`).
 
-For the auxiliary functions of the Schneider–Lang criterion, with `τ_λ` bounded coordinatewise
-by `T₀`, `t_λ` by `T₁ ≥ 2`, at most `(T₀ + 1) ^ n (T₁ + 1) ^ d₁` terms, coefficients
-`|p_λ| ≤ e ^ N` and grid points with `sⱼ < S₁`, this becomes Waldschmidt's estimate (4.14):
-there is a constant `c₁ ≥ 1` depending only on the fixed data such that every nonzero
-`D^σ F(s y)` satisfies
+For the auxiliary functions of the Schneider–Lang criterion, with $`\tau_\lambda` bounded
+coordinatewise by $`T_0`, $`t_\lambda` by $`T_1 \ge 2`, at most $`(T_0 + 1)^n (T_1 + 1)^d_1` terms,
+coefficients $`|p_\lambda| \le e^N` and grid points with $`s_j < S_1`, this becomes Waldschmidt's
+estimate (4.14): there is a constant $`c_1 \ge 1` depending only on the fixed data such that every
+nonzero $`D^{\sigma} F(s y)` satisfies
 
-`log |D^σ F(s y)| ≥ -c₁ (N + ‖σ‖ log T₁ + T₀ log (S₁ + ‖σ‖) + T₁ S₁)`
+$`\log |D^{\sigma} F(s y)| \ge -c_1 (N + \|\sigma\| \log T_1 + T_0 \log (S_1 + \|\sigma\|) + T_1 S_1)`
 
-(`TauCeti.SchneiderLang.exists_le_log_norm_mDeriv`). It is the arithmetic input of the proof:
-compared with an analytic upper bound, it forces the derivatives of the auxiliary function to
+({forward}`TauCeti.SchneiderLang.exists_le_log_norm_mDeriv`). It is the arithmetic input of the
+proof: compared with an analytic upper bound, it forces the derivatives of the auxiliary function to
 vanish on a grid.
 
 ## Main results
 
-* `TauCeti.SchneiderLang.le_log_norm_mDeriv`: the explicit lower bound.
-* `TauCeti.SchneiderLang.exists_le_log_norm_mDeriv`: Waldschmidt's form (4.14), with a constant
-  `c₁` uniform in `T₀`, `T₁`, `S₁`, `N`, the coefficients, the derivative order and the grid
-  point.
+* {forward}`TauCeti.SchneiderLang.le_log_norm_mDeriv`: the explicit lower bound.
+* {forward}`TauCeti.SchneiderLang.exists_le_log_norm_mDeriv`: Waldschmidt's form (4.14), with a
+  constant $`c_1` uniform in $`T_0`, $`T_1`, $`S_1`, $`N`, the coefficients, the derivative order
+  and the grid point.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Grundlehren 326,
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Grundlehren 326,
   Springer (2000), §4.4, Lemma 4.9, and §4.6, the estimate (4.14).
 -/
 
@@ -114,40 +119,42 @@ private theorem mDeriv_sum_mul_prod_pow_mul_cexp_eq (x : Fin d₁ → Fin n → 
 
 /-! ### The integer polynomial -/
 
-/-- The variables of the integer polynomial: the coordinates `x i v` of the generators, the
-coordinates `y j v` of the grid directions, and the values `exp (x i · y j)`. -/
+/-- The variables of the integer polynomial: the coordinates $`x(i, v)` of the generators, the
+coordinates $`y(j, v)` of the grid directions, and the values $`\exp(x(i) \cdot y(j))`. -/
 private abbrev Var (d₁ n : ℕ) := (Fin d₁ × Fin n) ⊕ (Fin n × Fin n) ⊕ (Fin d₁ × Fin n)
 
-/-- The coordinate `v` of the frequency `∑ i, t i • x i`. -/
+/-- The coordinate {lean}`v` of the frequency $`\sum_i t(i) \cdot x(i)`. -/
 private noncomputable def wPoly (t : Fin d₁ → ℕ) (v : Fin n) : MvPolynomial (Var d₁ n) ℤ :=
   ∑ i, C (t i : ℤ) * X (.inl (i, v))
 
-/-- The coordinate `v` of the grid point `∑ j, s j • y j`. -/
+/-- The coordinate {lean}`v` of the grid point $`\sum_j s(j) \cdot y(j)`. -/
 private noncomputable def zPoly (d₁ : ℕ) (s : Fin n → ℕ) (v : Fin n) :
     MvPolynomial (Var d₁ n) ℤ :=
   ∑ j, C (s j : ℤ) * X (.inr (.inl (j, v)))
 
-/-- The exponential factor `∏ i, ∏ j, exp (x i · y j) ^ (t i * s j)`. -/
+/-- The exponential factor $`\prod_i \prod_j \exp(x(i) \cdot y(j))^{t(i) s(j)}`. -/
 private noncomputable def aPoly (t : Fin d₁ → ℕ) (s : Fin n → ℕ) : MvPolynomial (Var d₁ n) ℤ :=
   ∏ i, ∏ j, X (.inr (.inr (i, j))) ^ (t i * s j)
 
-/-- The polynomial factor of the Leibniz expansion of `D^σ (z ^ τ exp ((t x) · z))`. -/
+/-- The polynomial factor of the Leibniz expansion of $`D^{\sigma} (z^{\tau} \exp ((t x) \cdot z))`.
+-/
 private noncomputable def gPoly (σ τ s : Fin n → ℕ) (t : Fin d₁ → ℕ) :
     MvPolynomial (Var d₁ n) ℤ :=
   ∏ v, ∑ k ∈ range (σ v + 1), C ((σ v).choose k * (τ v).descFactorial k : ℤ) *
     zPoly d₁ s v ^ (τ v - k) * wPoly t v ^ (σ v - k)
 
-/-- The integer polynomial whose value is `D^σ F (s y)`. -/
+/-- The integer polynomial whose value is $`D^{\sigma} F(s y)`. -/
 private noncomputable def valuePoly (τ : Λ → Fin n → ℕ) (t : Λ → Fin d₁ → ℕ) (p : Λ → ℤ)
     (σ s : Fin n → ℕ) : MvPolynomial (Var d₁ n) ℤ :=
   ∑ a, C (p a) * (gPoly σ (τ a) s (t a) * aPoly (t a) s)
 
-/-- The point of `K` at which `valuePoly` is evaluated. -/
+/-- The point of {lean}`K` at which {name}`valuePoly` is evaluated. -/
 private def varPoint {K : Type*} (xK : Fin d₁ → Fin n → K) (yK : Fin n → Fin n → K)
     (αK : Fin d₁ → Fin n → K) : Var d₁ n → K :=
   Sum.elim (fun q ↦ xK q.1 q.2) (Sum.elim (fun q ↦ yK q.1 q.2) (fun q ↦ αK q.1 q.2))
 
-/-- Under `φ`, the value of `valuePoly` is the Leibniz expansion of `D^σ F (s y)`. -/
+/-- Under {lean}`φ`, the value of {name}`valuePoly` is the Leibniz expansion of
+$`D^{\sigma} F(s y)`. -/
 private theorem map_aeval_valuePoly {K : Type*} [Field K] (φ : K →+* ℂ)
     {x : Fin d₁ → Fin n → ℂ} {xK : Fin d₁ → Fin n → K} (hx : ∀ i v, φ (xK i v) = x i v)
     {y : Fin n → Fin n → ℂ} {yK : Fin n → Fin n → K} {αK : Fin d₁ → Fin n → K}
@@ -189,8 +196,9 @@ private theorem degreeOf_aPoly_le (t : Fin d₁ → ℕ) (s : Fin n → ℕ) (q 
   rw [degreeOf_X]
   split_ifs <;> simp
 
-/-- The partial degrees of `valuePoly`: at most `‖σ‖` in the coordinates of the generators, `D`
-in the coordinates of the grid directions, and `T S` in the exponential values. -/
+/-- The partial degrees of {name}`valuePoly`: at most $`\|\sigma\|` in the coordinates of the
+generators, {lean}`D` in the coordinates of the grid directions, and $`T S` in the exponential
+values. -/
 private theorem degreeOf_valuePoly_le {τ : Λ → Fin n → ℕ} {t : Λ → Fin d₁ → ℕ} (p : Λ → ℤ)
     {D T S : ℕ} (hτ : ∀ a, ∑ v, τ a v ≤ D) (ht : ∀ a i, t a i ≤ T) (σ : Fin n → ℕ)
     {s : Fin n → ℕ} (hs : ∀ j, s j ≤ S) (q : Var d₁ n) :
@@ -248,7 +256,7 @@ private theorem l1Norm_gPoly_le (σ τ s : Fin n → ℕ) (t : Fin d₁ → ℕ)
   · rw [l1Norm_C, norm_mul, Int.norm_natCast, Int.norm_natCast]
   · exact (l1Norm_pow_le _ _).trans (by gcongr; exact l1Norm_nonneg _)
 
-/-- The length of `valuePoly`. -/
+/-- The length of {name}`valuePoly`. -/
 private theorem l1Norm_valuePoly_le {τ : Λ → Fin n → ℕ} {t : Λ → Fin d₁ → ℕ} (p : Λ → ℤ)
     {D T S : ℕ} (hτ : ∀ a, ∑ v, τ a v ≤ D) (ht : ∀ a i, t a i ≤ T) (σ : Fin n → ℕ)
     {s : Fin n → ℕ} (hs : ∀ j, s j ≤ S) :
@@ -288,17 +296,18 @@ private theorem l1Norm_valuePoly_le {τ : Λ → Fin n → ℕ} {t : Λ → Fin 
 
 /-! ### Liouville's lower bound -/
 
-/-- **Liouville's lower bound for derivatives of exponential polynomials at grid points.** Let
-`F(z) = ∑_λ p_λ z^{τ_λ} exp((∑ᵢ t_{λ,i} xᵢ) · z)` with integers `p_λ`, and suppose that
-`φ (xK i v) = x i v`, `φ (αK i j) = exp (xᵢ · yⱼ)`, and `φ (yK j v) = y j v` in every direction
-`v` in which some exponent `τ_{λ,v}` is nonzero, for an embedding `φ` of a number field `K`.
-If `∑_v τ_{λ,v} ≤ D`, `t_{λ,i} ≤ T` and `sⱼ ≤ S`, then a nonzero value of `D^σ F` at
-`s y = ∑ⱼ sⱼ yⱼ` satisfies `log |D^σ F(s y)| ≥ -B`, where
+/-- *Liouville's lower bound for derivatives of exponential polynomials at grid points.* Let
+$`F(z) = \sum_\lambda p_\lambda z^{\tau_\lambda} \exp\left(\left(\sum_i t_{\lambda,i} x_i\right) \cdot z\right)`
+with integers $`p_\lambda`, and suppose that $`\varphi(\operatorname{xK}(i, v)) = x(i, v)`,
+$`\varphi(\operatorname{\alpha K}(i, j)) = \exp(x_i \cdot y_j)`, and
+$`\varphi(\operatorname{yK}(j, v)) = y(j, v)` in every direction $`v` in which some exponent
+$`\tau_{\lambda,v}` is nonzero, for an embedding {lean}`φ` of a number field {lean}`K`. If
+$`\sum_v \tau_{\lambda,v} \le D`, $`t_{\lambda,i} \le T` and $`s_j \le S`, then a nonzero value of
+$`D^{\sigma} F` at $`s y = \sum_j s_j y_j` satisfies $`\log |D^{\sigma} F(s y)| \ge -B`, where
 
-`B = [K : ℚ] (log ∑_λ |p_λ| + ‖σ‖ log (1 + d₁ T) + D log (1 + n S + ‖σ‖))
-  + ‖σ‖ ∑_{i,v} h(x_{i,v}) + D ∑_{j,v} h(y_{j,v}) + T S ∑_{i,j} h(α_{i,j})`
+$`B = [K : \mathbb{Q}] \left(\log \sum_\lambda |p_\lambda| + \|\sigma\| \log(1 + d_1 T) + D \log(1 + n S + \|\sigma\|)\right) + \|\sigma\| \sum_{i,v} h(x_{i,v}) + D \sum_{j,v} h(y_{j,v}) + T S \sum_{i,j} h(\alpha_{i,j})`
 
-and `h` is the logarithmic height relative to `K`. -/
+and $`h` is the logarithmic height relative to {lean}`K`. -/
 theorem le_log_norm_mDeriv {K : Type*} [Field K] [NumberField K] (φ : K →+* ℂ)
     {x : Fin d₁ → Fin n → ℂ} {xK : Fin d₁ → Fin n → K} (hx : ∀ i v, φ (xK i v) = x i v)
     {y : Fin n → Fin n → ℂ} {yK : Fin n → Fin n → K} {αK : Fin d₁ → Fin n → K}
@@ -363,8 +372,9 @@ theorem le_log_norm_mDeriv {K : Type*} [Field K] [NumberField K] (φ : K →+* �
   have := mul_le_mul_of_nonneg_left hlog (Nat.cast_nonneg (α := ℝ) (Module.finrank ℚ K))
   linarith
 
-/-- With `σ = 0` and `s = 0` the value `D^σ F(s y) = F(0)` is the integer `∑_{τ_λ = 0} p_λ`, so its
-logarithm is nonnegative (or the junk value `log 0 = 0`). -/
+/-- With $`\sigma = 0` and $`s = 0` the value $`D^{\sigma} F(s y) = F(0)` is the integer
+$`\sum_{\tau_\lambda = 0} p_\lambda`, so its logarithm is nonnegative (or the junk value
+$`\log 0 = 0`). -/
 private theorem log_norm_mDeriv_zero_nonneg (x : Fin d₁ → Fin n → ℂ) (y : Fin n → Fin n → ℂ)
     (τ : Λ → Fin n → ℕ) (t : Λ → Fin d₁ → ℕ) (p : Λ → ℤ) :
     0 ≤ Real.log ‖mDeriv 0 (fun z ↦ ∑ a, (p a : ℂ) * ((∏ v, z v ^ τ a v) *
@@ -381,8 +391,8 @@ private theorem log_norm_mDeriv_zero_nonneg (x : Fin d₁ → Fin n → ℂ) (y 
   rw [h, Complex.norm_intCast, Real.log_abs]
   exact Real.log_intCast_nonneg _
 
-/-- The logarithm of the total size of at most `(T₀ + 1) ^ n (T₁ + 1) ^ d₁` integer coefficients
-of size at most `e ^ N`, not all zero, is at most `N + n T₀ + d₁ T₁`. -/
+/-- The logarithm of the total size of at most $`(T_0 + 1)^n (T_1 + 1)^d_1` integer coefficients
+of size at most $`e^N`, not all zero, is at most $`N + n T_0 + d_1 T_1`. -/
 private theorem log_sum_abs_le_of_card_le (p : Λ → ℤ) {N : ℝ} (hp : ∀ a, |(p a : ℝ)| ≤ Real.exp N)
     {a₀ : Λ} (ha₀ : p a₀ ≠ 0) {T₀ T₁ : ℕ} (hcard : Fintype.card Λ ≤ (T₀ + 1) ^ n * (T₁ + 1) ^ d₁) :
     Real.log (∑ a, |(p a : ℝ)|) ≤ N + n * T₀ + d₁ * T₁ := by
@@ -421,8 +431,8 @@ private theorem exists_ne_zero_of_mDeriv_ne_zero {x : Fin d₁ → Fin n → ℂ
     simp [hp0]
   exact h0 (by rw [hF, mDeriv_zero_fun, Pi.zero_apply])
 
-/-- A grid point `s` with `sⱼ < S₁` and a derivative order `σ`, not both zero, force `S₁ ≥ 1` and
-`S₁ + ‖σ‖ ≥ 2`. -/
+/-- A grid point {lean}`s` with $`s_j < S_1` and a derivative order {lean}`σ`, not both zero, force
+$`S_1 \ge 1` and $`S_1 + \|\sigma\| \ge 2`. -/
 private theorem one_le_and_two_le_add_sum {σ s : Fin n → ℕ} {S₁ : ℕ} (hσs : ¬(σ = 0 ∧ s = 0))
     (hs : ∀ j, s j < S₁) : 1 ≤ S₁ ∧ 2 ≤ S₁ + ∑ v, σ v := by
   by_cases hs0 : s = 0
@@ -438,9 +448,10 @@ private theorem one_le_and_two_le_add_sum {σ s : Fin n → ℕ} {S₁ : ℕ} (h
     have h2 := hs j
     omega
 
-/-- The arithmetic step of `exists_le_log_norm_mDeriv`: after inserting the bounds `P`, `L₁`, `L₂`
-for the three logarithms of `le_log_norm_mDeriv`, every term is absorbed into one of `N`,
-`σ u`, `T₀ w` and `T₁ S`, using `u, w ≥ ℓ > 0` and `S ≥ 1`. -/
+/-- The arithmetic step of {forward}`exists_le_log_norm_mDeriv`: after inserting the bounds
+{lean}`P`, {lean}`L₁`, {lean}`L₂` for the three logarithms of {name}`le_log_norm_mDeriv`, every term
+is absorbed into one of {lean}`N`, $`\sigma u`, $`T_0 w` and $`T_1 S`, using
+$`u, w \ge \mathcal{l} > 0` and $`S \ge 1`. -/
 private theorem le_const_mul_of_log_le {A X Y Z ℓ ld ln n d N σ T₀ T₁ S S' P L₁ L₂ u w : ℝ}
     (hA : 0 ≤ A) (hX : 0 ≤ X) (hY : 0 ≤ Y) (hZ : 0 ≤ Z) (hℓ : 0 < ℓ) (hld : 0 ≤ ld)
     (hln : 0 ≤ ln) (hn : 0 ≤ n) (hd : 0 ≤ d) (hN : 0 ≤ N) (hσ : 0 ≤ σ) (hT₀ : 0 ≤ T₀)
@@ -479,15 +490,19 @@ private theorem le_const_mul_of_log_le {A X Y Z ℓ ld ln n d N σ T₀ T₁ S S
     (A * n + (A * n + A * n * ln + n * Y) / ℓ)) (mul_nonneg hT₁ (zero_le_one.trans hS))
   linarith [e1, e2, g1, g2, g3, k1, k2, k3, k4]
 
-/-- **Waldschmidt's Liouville estimate (4.14)** for the auxiliary functions of the
-Schneider–Lang criterion. Fix an embedding `φ` of a number field `K`, generators `x i` with
-coordinates `φ (xK i v)`, grid directions `y j`, and `αK` with `φ (αK i j) = exp (xᵢ · yⱼ)`.
-There is a constant `c₁ ≥ 1`, depending only on these data, with the following property. Let
-`F(z) = ∑_λ p_λ z^{τ_λ} exp((∑ᵢ t_{λ,i} xᵢ) · z)` have at most `(T₀ + 1) ^ n (T₁ + 1) ^ d₁` terms,
-with `τ_{λ,v} ≤ T₀`, `y j v = φ (yK j v)` whenever some `τ_{λ,v} ≠ 0`, `t_{λ,i} ≤ T₁` for some
-`T₁ ≥ 2`, and integer coefficients `|p_λ| ≤ e ^ N`. Then for every `σ ∈ ℕⁿ` and every `s ∈ ℕⁿ`
-with all `sⱼ < S₁`, a nonzero `D^σ F(s y)` satisfies
-`log |D^σ F(s y)| ≥ -c₁ (N + ‖σ‖ log T₁ + T₀ log (S₁ + ‖σ‖) + T₁ S₁)`. -/
+/-- *Waldschmidt's Liouville estimate (4.14)* for the auxiliary functions of the Schneider–Lang
+criterion. Fix an embedding {lean}`φ` of a number field {lean}`K`, generators $`x(i)` with
+coordinates $`\varphi(\operatorname{xK}(i, v))`, grid directions $`y(j)`, and {lean}`αK` with
+$`\varphi(\operatorname{\alpha K}(i, j)) = \exp(x_i \cdot y_j)`. There is a constant $`c_1 \ge 1`,
+depending only on these data, with the following property. Let
+$`F(z) = \sum_\lambda p_\lambda z^{\tau_\lambda} \exp\left(\left(\sum_i t_{\lambda,i} x_i\right) \cdot z\right)`
+have at most $`(T_0 + 1)^n (T_1 + 1)^d_1` terms, with $`\tau_{\lambda,v} \le T_0`,
+$`y(j, v) = \varphi(\operatorname{yK}(j, v))` whenever some $`\tau_{\lambda,v} \ne 0`,
+$`t_{\lambda,i} \le T_1` for some $`T_1 \ge 2`, and integer coefficients $`|p_\lambda| \le e^N`.
+Then for every $`\sigma \in \mathbb{N}^n` and every $`s \in \mathbb{N}^n` with all $`s_j < S_1`, a
+nonzero $`D^{\sigma} F(s y)` satisfies
+$`\log |D^{\sigma} F(s y)| \ge -c_1 (N + \|\sigma\| \log T_1 + T_0 \log (S_1 + \|\sigma\|) + T_1 S_1)`.
+-/
 theorem exists_le_log_norm_mDeriv {K : Type*} [Field K] [NumberField K] (φ : K →+* ℂ)
     {x : Fin d₁ → Fin n → ℂ} {xK : Fin d₁ → Fin n → K} (hx : ∀ i v, φ (xK i v) = x i v)
     {y : Fin n → Fin n → ℂ} (yK : Fin n → Fin n → K) {αK : Fin d₁ → Fin n → K}

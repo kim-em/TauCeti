@@ -8,31 +8,37 @@ module
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Algebra.Polynomial.Monic
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weil lift of a polynomial
 
-For a polynomial `h = ∑ a_i T^i` and a natural number `g ≥ deg h`, the Weil lift
-`weilLift q g h = ∑_{i ≤ g} a_i (X ^ 2 + q) ^ i X ^ (g - i)` is the polynomial
-`P(T) = T ^ g * h(T + q / T)` with the powers of `T` cleared. It reverses the passage from a
-symmetric polynomial `P` to its real Weil polynomial `TauCeti.realWeilPolynomial`
-(`TauCeti.realWeilPolynomial_spec`).
+For a polynomial $`h = \sum a_i T^i` and a natural number $`g \ge \deg h`, the Weil lift
+$`\operatorname{weilLift}(q, g, h) = \sum_{i \le g} a_i (X^2 + q)^i X^{g - i}` is the polynomial
+$`P(T) = T^g \cdot h(T + q / T)` with the powers of $`T` cleared. It reverses the passage from a
+symmetric polynomial $`P` to its real Weil polynomial
+{name (scope := "TauCeti.NumberTheory.WeilPolynomial.Symmetric")}`TauCeti.realWeilPolynomial`
+({name (scope := "TauCeti.NumberTheory.WeilPolynomial.Symmetric")}`TauCeti.realWeilPolynomial_spec`).
 
 ## Main definitions
 
-* `TauCeti.weilLift q g h`: the polynomial `∑_{i ≤ g} a_i (X ^ 2 + q) ^ i X ^ (g - i)`.
+* {forward}`TauCeti.weilLift` $`q, g, h`: the polynomial
+  $`\sum_{i \le g} a_i (X^2 + q)^i X^{g - i}`.
 
 ## Main statements
 
-* `TauCeti.aeval_weilLift`: if `deg h ≤ g` and `x * y = q`, then the value of the Weil lift at `x`
-  is `x ^ g * h(x + y)`.
-* `TauCeti.monic_weilLift`: if the coefficient of `X ^ g` in `h` is `1`, the Weil lift is monic.
-* `TauCeti.coeff_zero_weilLift`: the constant term of the Weil lift is `q ^ g` times the
-  coefficient of `X ^ g` in `h`.
+* {forward}`TauCeti.aeval_weilLift`: if $`\deg h \le g` and $`x \cdot y = q`, then the value of the
+  Weil lift at $`x` is $`x^g \cdot h(x + y)`.
+* {forward}`TauCeti.monic_weilLift`: if the coefficient of $`X^g` in $`h` is $`1`, the Weil lift is
+  monic.
+* {forward}`TauCeti.coeff_zero_weilLift`: the constant term of the Weil lift is $`q^g` times the
+  coefficient of $`X^g` in $`h`.
 
 ## References
 
-* W. C. Waterhouse, *Abelian varieties over finite fields*, Ann. Sci. ÉNS (4) 2 (1969), 521–560,
+* W. C. Waterhouse, _Abelian varieties over finite fields_, Ann. Sci. ÉNS (4) 2 (1969), 521–560,
   Chapter 2, pp. 527–528.
 -/
 
@@ -44,19 +50,19 @@ open Polynomial Finset
 
 variable {R : Type*} [CommSemiring R]
 
-/-- The **Weil lift** `∑_{i ≤ g} a_i (X ^ 2 + q) ^ i X ^ (g - i)` of a polynomial
-`h = ∑ a_i T^i`. For `deg h ≤ g` it is `T ^ g * h(T + q / T)` with the powers of `T` cleared
-(`aeval_weilLift`). -/
+/-- The *Weil lift* $`\sum_{i \le g} a_i (X^2 + q)^i X^{g - i}` of a polynomial $`h = \sum a_i T^i`.
+For $`\deg h \le g` it is $`T^g \cdot h(T + q / T)` with the powers of $`T` cleared
+({forward}`aeval_weilLift`). -/
 noncomputable def weilLift (q : R) (g : ℕ) (h : R[X]) : R[X] :=
   ∑ i ∈ range (g + 1), C (h.coeff i) * (X ^ 2 + C q) ^ i * X ^ (g - i)
 
-/-- The defining formula of `weilLift`. -/
+/-- The defining formula of {name}`weilLift`. -/
 theorem weilLift_def (q : R) (g : ℕ) (h : R[X]) :
     weilLift q g h = ∑ i ∈ range (g + 1), C (h.coeff i) * (X ^ 2 + C q) ^ i * X ^ (g - i) := by
   rw [weilLift]
 
-/-- **The Weil lift at `x` is `x ^ g * h(x + y)` when `x * y = q`**, for `deg h ≤ g`, in any
-commutative `R`-algebra. -/
+/-- *The Weil lift at {lean}`x` is $`x^g \cdot h(x + y)` when $`x \cdot y = q`*, for
+$`\deg h \le g`, in any commutative {lean}`R`-algebra. -/
 theorem aeval_weilLift {A : Type*} [CommSemiring A] [Algebra R A] {q : R} {g : ℕ} {h : R[X]}
     (hg : h.natDegree ≤ g) {x y : A} (hxy : x * y = algebraMap R A q) :
     aeval x (weilLift q g h) = x ^ g * aeval (x + y) h := by
@@ -67,7 +73,7 @@ theorem aeval_weilLift {A : Type*} [CommSemiring A] [Algebra R A] {q : R} {g : �
   rw [← hxy, pow_two x, ← mul_add, mul_pow, ← pow_sub_mul_pow x hi]
   ring
 
-/-- **The constant term of the Weil lift** is `q ^ g` times the coefficient of `X ^ g` in `h`. -/
+/-- *The constant term of the Weil lift* is $`q^g` times the coefficient of $`X^g` in {lean}`h`. -/
 @[simp]
 theorem coeff_zero_weilLift (q : R) (g : ℕ) (h : R[X]) :
     (weilLift q g h).coeff 0 = q ^ g * h.coeff g := by
@@ -79,8 +85,8 @@ theorem coeff_zero_weilLift (q : R) (g : ℕ) (h : R[X]) :
       omega
     simp [hgi]
 
-/-- **The Weil lift is monic** when the coefficient of `X ^ g` in `h` is `1`, for instance when
-`h` is monic of degree `g`. -/
+/-- *The Weil lift is monic* when the coefficient of $`X^g` in {lean}`h` is $`1`, for instance when
+{lean}`h` is monic of degree {lean}`g`. -/
 theorem monic_weilLift {q : R} {g : ℕ} {h : R[X]} (hh : h.coeff g = 1) :
     (weilLift q g h).Monic := by
   nontriviality R

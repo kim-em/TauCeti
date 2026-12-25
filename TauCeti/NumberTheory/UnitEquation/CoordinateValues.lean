@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.UnitEquation.Nondegenerate
 
 import Mathlib.Data.Set.Finite.Lattice
 
+set_option doc.verso true
+
 /-!
 # Finite sets of coordinate values in unit equations
 
@@ -20,7 +22,7 @@ induction on arity for the unit equation.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press,
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press,
   2006, Corollary 7.4.3.
 -/
 
@@ -32,9 +34,9 @@ namespace TauCeti
 
 variable {K ι : Type*} [Semiring K] [Nontrivial K] [Fintype ι] {Γ : Set Kˣ} {a : ι → K}
 
-/-- If the nondegenerate solutions of each subsystem avoiding a prescribed set `Z` of zero
+/-- If the nondegenerate solutions of each subsystem avoiding a prescribed set {lean}`Z` of zero
 coefficients are finite, some indexed coordinate of every solution belongs to a fixed finite
-set. The coordinates lie in the fixed set `Γ` of units. -/
+set. The coordinates lie in the fixed set {lean}`Γ` of units. -/
 theorem _root_.Finset.exists_finite_forall_exists_apply_mem_of_finite_restrict (Z : Finset ι)
     (hZ : ∀ j ∈ Z, a j = 0)
     (hfin : ∀ I : Finset ι, Disjoint I Z → {z : I → Kˣ | (∀ j, z j ∈ Γ) ∧
@@ -54,9 +56,9 @@ theorem _root_.Finset.exists_finite_forall_exists_apply_mem_of_finite_restrict (
   exact ⟨j, Set.mem_iUnion_of_mem ⟨Iᶜ, hIZ⟩ (Set.mem_iUnion_of_mem j
     ⟨fun k ↦ x k, ⟨fun k ↦ hxΓ k, hI⟩, rfl⟩)⟩
 
-/-- The coordinate-value step of Bombieri–Gubler, Corollary 7.4.3. If each restriction of
-`a` to a subset of the indices has finitely many nondegenerate solutions in `Γ`, there is a
-finite set containing some weighted term `a j * x j` of every solution in `Γ`. -/
+/-- The coordinate-value step of Bombieri–Gubler, Corollary 7.4.3. If each restriction of {lean}`a`
+to a subset of the indices has finitely many nondegenerate solutions in {lean}`Γ`, there is a finite
+set containing some weighted term $`a(j) \cdot x(j)` of every solution in {lean}`Γ`. -/
 theorem exists_finite_forall_exists_mul_mem_of_finite_restrict
     (hfin : ∀ I : Finset ι, {z : I → Kˣ | (∀ j, z j ∈ Γ) ∧
       IsNondegenerateSolution (fun j : I ↦ a j) (fun j ↦ (z j : K))}.Finite) :

@@ -11,18 +11,24 @@ public import TauCeti.NumberTheory.Transcendental.Lindemann.ExpSum
 
 import Mathlib.NumberTheory.Transcendental.Lindemann.Basic
 import Mathlib.RingTheory.Algebraic.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injectivity of the exponential evaluation over algebraic numbers
 
-Let `K` be a field algebraic over `ℚ` with an embedding into `ℂ` (an `Algebra K ℂ` structure).
-A formal exponential sum `x = ∑ δ_γ [γ] ∈ K[K]` evaluates to the complex number
-`expEval K x = ∑ δ_γ exp γ`.
+Let $`K` be a field algebraic over $`\mathbb{Q}` with an embedding into $`\mathbb{C}` (an
+{name}`Algebra` structure from $`K` to $`\mathbb{C}`). A formal exponential sum
+$`x = \sum \delta_\gamma [\gamma] \in K[K]`
+evaluates to the complex number $`\operatorname{expEval}(K, x) = \sum \delta_\gamma \exp(\gamma)`.
 
-* `linearIndependent_exp_algebraMap`: the exponentials of the elements of `K` are linearly
-  independent over `K`. This is the special case of Mathlib's `Complex.linearIndependent_exp`
-  with exponents and coefficients in `K`.
-* `expEval_injective`: the same statement as injectivity of `expEval K : K[K] →ₐ[K] ℂ`.
+* {forward (full := TauCeti.LindemannWeierstrass.linearIndependent_exp_algebraMap)}`linearIndependent_exp_algebraMap`:
+  the exponentials of the elements of $`K` are linearly independent over $`K`. This is the special
+  case of Mathlib's {name}`Complex.linearIndependent_exp` with exponents and coefficients in $`K`.
+* {forward (full := TauCeti.LindemannWeierstrass.expEval_injective)}`expEval_injective`: the same
+  statement as injectivity of $`\operatorname{expEval}(K)`, a $`K`-algebra homomorphism from $`K[K]`
+  to $`\mathbb{C}`.
 -/
 
 public section
@@ -31,10 +37,11 @@ namespace TauCeti.LindemannWeierstrass
 
 variable {K : Type*} [Field K] [CharZero K] [Algebra.IsAlgebraic ℚ K] [Algebra K ℂ]
 
-/-- **The Lindemann–Weierstrass theorem over a field of algebraic numbers**, linear independence
-form. Let `K` be an algebraic extension of `ℚ` embedded in `ℂ`. Then the exponentials of the
-elements of `K` are linearly independent over `K`. This is the special case of Mathlib's
-`Complex.linearIndependent_exp` with exponents and coefficients in `K`. -/
+/-- *The Lindemann–Weierstrass theorem over a field of algebraic numbers*, linear independence form.
+Let {lean}`K` be an algebraic extension of $`\mathbb{Q}` embedded in $`\mathbb{C}`. Then the
+exponentials of the elements of {lean}`K` are linearly independent over {lean}`K`. This is the
+special case of Mathlib's {name}`Complex.linearIndependent_exp` with exponents and coefficients in
+{lean}`K`. -/
 theorem linearIndependent_exp_algebraMap :
     LinearIndependent K fun γ : K ↦ Complex.exp (algebraMap K ℂ γ) := by
   have hint (c : K) : IsIntegral ℚ (algebraMap K ℂ c) :=
@@ -47,9 +54,10 @@ theorem linearIndependent_exp_algebraMap :
     (by simpa [Algebra.smul_def] using hg) i hi
   simpa [Subtype.ext_iff] using this
 
-/-- **The Lindemann–Weierstrass theorem over a field of algebraic numbers.** Let `K` be an
-algebraic extension of `ℚ` embedded in `ℂ`. Then the exponential evaluation
-`∑ δ_γ [γ] ↦ ∑ δ_γ exp γ` of formal sums in `K[K]` is injective. -/
+/-- *The Lindemann–Weierstrass theorem over a field of algebraic numbers.* Let {lean}`K` be an
+algebraic extension of $`\mathbb{Q}` embedded in $`\mathbb{C}`. Then the exponential evaluation
+$`\sum \delta_\gamma [\gamma] \mapsto \sum \delta_\gamma \exp(\gamma)` of formal sums in $`K[K]` is
+injective. -/
 theorem expEval_injective : Function.Injective (expEval K) := by
   intro x y hxy
   refine AddMonoidAlgebra.coeff_injective (linearIndependent_exp_algebraMap (K := K) ?_)

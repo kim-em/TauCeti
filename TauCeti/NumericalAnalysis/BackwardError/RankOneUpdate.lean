@@ -10,41 +10,49 @@ public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.UnitaryTransvection
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.Analysis.InnerProductSpace.Euclidean.Abs
 import TauCeti.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rounding errors in rank-one updates and reflectors
 
-The rank-one update `(I - a bᵀ) x = x - a (bᵀ x)` is the kernel of every Householder reflector.
-It is computed by a computed inner product `s ≈ bᵀ x`, in any order of the additions, followed
-by `yᵢ = ∘(xᵢ - ∘(aᵢ s))`. Under the standard model with unit roundoff `u` and `(m + 2) u < 1`
-the computed `y` satisfies `|y - (x - a bᵀ x)| ≤ γ_(m+2) (|x| + |a| |b|ᵀ |x|)` entrywise, and
-`‖y - (x - a bᵀ x)‖₂ ≤ γ_(m+2) (1 + ‖a‖₂ ‖b‖₂) ‖x‖₂`. Higham's Lemma 3.8 states these bounds
-with `γ_(m+3)`; counting the `m` roundings of the inner product and the two of
-`∘(xᵢ - ∘(aᵢ s))` gives `γ_(m+2)`, which implies them.
+The rank-one update $`(I - a b^T) x = x - a (b^T x)` is the kernel of every Householder reflector.
+It is computed by a computed inner product $`s \approx b^T x`, in any order of the additions,
+followed by $`y_i = \circ(x_i - \circ(a_i s))`. Under the standard model with unit roundoff $`u` and
+$`(m + 2) u < 1` the computed $`y` satisfies
+$`|y - (x - a b^T x)| \le \gamma_{m+2} (|x| + |a| |b|^T |x|)` entrywise, and
+$`\|y - (x - a b^T x)\|_2 \le \gamma_{m+2} (1 + \|a\|_2 \|b\|_2) \|x\|_2`. Higham's Lemma 3.8 states
+these bounds with $`\gamma_{m+3}`; counting the $`m` roundings of the inner product and the two of
+$`\circ(x_i - \circ(a_i s))` gives $`\gamma_{m+2}`, which implies them.
 
-A reflector `P = I - v vᵀ`, `vᵀ v = 2`, is applied in practice with a computed vector `v'`. If
-`|v' - v| ≤ η |v|` entrywise, applying `I - v' v'ᵀ` by a computed rank-one update gives
-`‖y - P x‖₂ ≤ K ‖x‖₂` with `K = 2 η (2 + η) + (1 + 2 (1 + η)²) γ_(m+2)`. The reflector is
-`Matrix.unitaryGroupOf.reflection` for the identity Gram matrix, so that `P` is orthogonal by
-construction. Applied to each column, this bounds the error of one step of Householder QR in the
-form that `TauCeti.exists_eq_prod_mul_of_column_steps` accumulates over the steps.
+A reflector $`P = I - v v^T`, $`v^T v = 2`, is applied in practice with a computed vector $`v'`. If
+$`|v' - v| \le \eta |v|` entrywise, applying $`I - v' v'^T` by a computed rank-one update gives
+$`\|y - P x\|_2 \le K \|x\|_2` with $`K = 2 \eta (2 + \eta) + (1 + 2 (1 + \eta)^2) \gamma_{m+2}`.
+The reflector is {name}`Matrix.unitaryGroupOf.reflection` for the identity Gram matrix, so that $`P`
+is orthogonal by construction. Applied to each column, this bounds the error of one step of
+Householder QR in the form that
+{name (scope := "TauCeti.NumericalAnalysis.BackwardError.OneSidedSteps")}`TauCeti.exists_eq_prod_mul_of_column_steps`
+accumulates over the steps.
 
 ## Main definitions
 
-* `TauCeti.IsComputedRankOneUpdate rnd u a b x y`: `y` is a computed value of `x - a (bᵀ x)`.
+* {forward}`TauCeti.IsComputedRankOneUpdate` applied to rnd, $`u`, $`a`, $`b`, $`x`, $`y`: $`y` is a
+  computed value of $`x - a (b^T x)`.
 
 ## Main results
 
-* `TauCeti.IsComputedRankOneUpdate.exists_eq`: `yᵢ = xᵢ (1 + δᵢ) - aᵢ ∑ⱼ bⱼ xⱼ (1 + θᵢⱼ)` with
-  `|δᵢ| ≤ u` and `|θᵢⱼ| ≤ γ_(m+2)`.
-* `TauCeti.IsComputedRankOneUpdate.abs_sub_le`: the entrywise forward error.
-* `TauCeti.IsComputedRankOneUpdate.norm_sub_le`: the forward error in the Euclidean norm.
-* `TauCeti.IsComputedRankOneUpdate.norm_sub_reflection_mulVec_le`: a reflector applied with a
-  computed vector.
+* {forward}`TauCeti.IsComputedRankOneUpdate.exists_eq`:
+  $`y_i = x_i (1 + \delta_i) - a_i \sum_j b_j x_j (1 + \theta_{ij})` with $`|\delta_i| \le u` and
+  $`|\theta_{ij}| \le \gamma_{m+2}`.
+* {forward}`TauCeti.IsComputedRankOneUpdate.abs_sub_le`: the entrywise forward error.
+* {forward}`TauCeti.IsComputedRankOneUpdate.norm_sub_le`: the forward error in the Euclidean norm.
+* {forward}`TauCeti.IsComputedRankOneUpdate.norm_sub_reflection_mulVec_le`: a reflector applied with
+  a computed vector.
 
 ## References
 
-* N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, 1st ed., SIAM, 1996,
+* N. J. Higham, _Accuracy and Stability of Numerical Algorithms_, 1st ed., SIAM, 1996,
   Lemma 3.8, p. 81, and Lemma 18.2 with (18.3), pp. 366–367.
 -/
 
@@ -56,16 +64,16 @@ namespace TauCeti
 
 variable {rnd : ℝ → ℝ} {u : ℝ} {m : ℕ}
 
-/-- `y` is a computed value of the rank-one update `(I - a bᵀ) x = x - a (bᵀ x)` under the
-standard model with unit roundoff `u`: a computed inner product `s` of `b` and `x`
-(`TauCeti.IsComputedDot`, additions in any order), then for each `i` the rounded product
-`∘(aᵢ s)` and the rounded difference `yᵢ = ∘(xᵢ - ∘(aᵢ s))`. -/
+/-- {lean}`y` is a computed value of the rank-one update $`(I - a b^T) x = x - a (b^T x)` under the
+standard model with unit roundoff {lean}`u`: a computed inner product $`s` of {lean}`b` and
+{lean}`x` ({name}`TauCeti.IsComputedDot`, additions in any order), then for each $`i` the rounded
+product $`\circ(a_i s)` and the rounded difference $`y_i = \circ(x_i - \circ(a_i s))`. -/
 def IsComputedRankOneUpdate (rnd : ℝ → ℝ) (u : ℝ) {m : ℕ} (a b x y : Fin m → ℝ) : Prop :=
   ∃ s, IsComputedDot rnd u b x s ∧
     ∀ i, HasRelativeError u (a i * s) (rnd (a i * s)) ∧
       HasRelativeError u (x i - rnd (a i * s)) (y i)
 
-/-- Unfolding `IsComputedRankOneUpdate`. -/
+/-- Unfolding {name}`IsComputedRankOneUpdate`. -/
 theorem isComputedRankOneUpdate_iff {a b x y : Fin m → ℝ} :
     IsComputedRankOneUpdate rnd u a b x y ↔ ∃ s, IsComputedDot rnd u b x s ∧
       ∀ i, HasRelativeError u (a i * s) (rnd (a i * s)) ∧
@@ -80,9 +88,10 @@ theorem nonneg (h : IsComputedRankOneUpdate rnd u a b x y) (i : Fin m) : 0 ≤ u
   obtain ⟨s, -, hs⟩ := h
   exact (hs i).1.nonneg
 
-/-- **Relative perturbation form of a computed rank-one update.** For `(m + 2) u < 1`,
-`yᵢ = xᵢ (1 + δᵢ) - aᵢ ∑ⱼ bⱼ xⱼ (1 + θᵢⱼ)` with `|δᵢ| ≤ u` and `|θᵢⱼ| ≤ γ_(m+2)`: the inner
-product contributes `γ_m`, and the product with `aᵢ` and the difference one rounding each. -/
+/-- *Relative perturbation form of a computed rank-one update.* For $`(m + 2) u < 1`,
+$`y_i = x_i (1 + \delta_i) - a_i \sum_j b_j x_j (1 + \theta_{ij})` with $`|\delta_i| \le u` and
+$`|\theta_{ij}| \le \gamma_{m+2}`: the inner product contributes $`\gamma_m`, and the product with
+$`a_i` and the difference one rounding each. -/
 theorem exists_eq (h : IsComputedRankOneUpdate rnd u a b x y)
     (hm : ((m + 2 : ℕ) : ℝ) * u < 1) :
     ∃ δ : Fin m → ℝ, ∃ θ : Fin m → Fin m → ℝ, (∀ i, |δ i| ≤ u) ∧
@@ -103,8 +112,8 @@ theorem exists_eq (h : IsComputedRankOneUpdate rnd u a b x y)
     simp only [add_sub_cancel, ← mul_assoc, ← Finset.sum_mul]
     ring
 
-/-- **Entrywise forward error of a computed rank-one update.** For `(m + 2) u < 1`,
-`|yᵢ - (xᵢ - aᵢ bᵀ x)| ≤ γ_(m+2) (|xᵢ| + |aᵢ| |b|ᵀ |x|)`. -/
+/-- *Entrywise forward error of a computed rank-one update.* For $`(m + 2) u < 1`,
+$`|y_i - (x_i - a_i b^T x)| \le \gamma_{m+2} (|x_i| + |a_i| |b|^T |x|)`. -/
 theorem abs_sub_le (h : IsComputedRankOneUpdate rnd u a b x y)
     (hm : ((m + 2 : ℕ) : ℝ) * u < 1) (i : Fin m) :
     |y i - (x i - a i * (b ⬝ᵥ x))| ≤
@@ -128,8 +137,8 @@ theorem abs_sub_le (h : IsComputedRankOneUpdate rnd u a b x y)
   exact add_le_add (mul_le_mul_of_nonneg_left ((hδ i).trans hγ) (abs_nonneg _))
     (mul_le_mul_of_nonneg_left hS (abs_nonneg _))
 
-/-- **Forward error of a computed rank-one update in the Euclidean norm.** For
-`(m + 2) u < 1`, `‖y - (x - (bᵀ x) a)‖₂ ≤ γ_(m+2) (1 + ‖a‖₂ ‖b‖₂) ‖x‖₂`. -/
+/-- *Forward error of a computed rank-one update in the Euclidean norm.* For
+$`(m + 2) u < 1`, $`\|y - (x - (b^T x) a)\|_2 \le \gamma_{m+2} (1 + \|a\|_2 \|b\|_2) \|x\|_2`. -/
 theorem norm_sub_le (h : IsComputedRankOneUpdate rnd u a b x y)
     (hm : ((m + 2 : ℕ) : ℝ) * u < 1) :
     ‖WithLp.toLp 2 (y - (x - (b ⬝ᵥ x) • a))‖ ≤
@@ -167,10 +176,10 @@ theorem norm_sub_le (h : IsComputedRankOneUpdate rnd u a b x y)
 
 end IsComputedRankOneUpdate
 
-/-- **A reflector applied with a computed vector.** Let `P = I - v vᵀ` be the reflector in `v`,
-normalised by `vᵀ v = 2`, and let `v'` satisfy `|v' - v| ≤ η |v|` entrywise. If `y` is a computed
-rank-one update `(I - v' v'ᵀ) x` and `(m + 2) u < 1`, then
-`‖y - P x‖₂ ≤ (2 η (2 + η) + (1 + 2 (1 + η)²) γ_(m+2)) ‖x‖₂`. -/
+/-- *A reflector applied with a computed vector.* Let $`P = I - v v^T` be the reflector in
+{lean}`v`, normalised by $`v^T v = 2`, and let {lean}`v'` satisfy $`|v' - v| \le \eta |v|`
+entrywise. If {lean}`y` is a computed rank-one update $`(I - v' v'^T) x` and $`(m + 2) u < 1`, then
+$`\|y - P x\|_2 \le (2 \eta (2 + \eta) + (1 + 2 (1 + \eta)^2) \gamma_{m+2}) \|x\|_2`. -/
 theorem IsComputedRankOneUpdate.norm_sub_reflection_mulVec_le {η : ℝ} {v v' x y : Fin m → ℝ}
     (h : IsComputedRankOneUpdate rnd u v' v' x y) (hv : v ⬝ᵥ v = 2)
     (hv' : ∀ i, |v' i - v i| ≤ η * |v i|) (hm : ((m + 2 : ℕ) : ℝ) * u < 1) :

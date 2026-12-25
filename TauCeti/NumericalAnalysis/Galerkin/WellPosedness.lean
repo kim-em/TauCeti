@@ -12,43 +12,50 @@ import TauCeti.Analysis.Normed.Module.Dual.Adjoint
 import TauCeti.Analysis.Normed.Module.Dual.Basic
 import TauCeti.Analysis.Normed.Module.Dual.Reflexive.Basic
 import TauCeti.Analysis.Normed.Module.Dual.Reflexive.OfCoercive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Well-posedness of linear problems: the Banach–Nečas–Babuška theorem
 
-A bounded bilinear form `a` on a pair of normed spaces `V × W` is bundled as
-`A : V →L[𝕜] StrongDual 𝕜 W`, so that `A v w = a(v, w)`. The linear problem with data
-`ℓ ∈ W⋆` asks for `u ∈ V` with `a(u, w) = ℓ(w)` for every `w`, that is `A u = ℓ`. It is
-well-posed for every `ℓ` exactly when `A` is bijective.
+A bounded bilinear form $`a` on a pair of normed spaces $`V \times W` is bundled as $`A`, a
+continuous $`\Bbbk`-linear map from $`V` to {name}`StrongDual` $`\Bbbk` $`W`, so that
+$`A(v)(w) = a(v, w)`. The linear problem with data $`\mathcal{l} \in W^\star` asks for $`u \in V`
+with $`a(u, w) = \mathcal{l}(w)` for every $`w`, that is $`A u = \mathcal{l}`. It is well-posed for
+every $`\mathcal{l}` exactly when $`A` is bijective.
 
-The *inf-sup condition* with constant `α > 0` is `α ‖v‖ ≤ ‖A v‖` for every `v`: since `‖A v‖` is
-the supremum of `|a(v, w)| / ‖w‖` over nonzero `w` when `W` is nontrivial, for
-nontrivial `V` and `W` this is `α ≤ inf_{v ≠ 0} sup_{w ≠ 0} |a(v, w)| / (‖v‖ ‖w‖)`.
-On a zero test space the functional norm is zero. Constants are kept explicit, so no
-infimum or supremum of a ratio appears in the statements.
+The _inf-sup condition_ with constant $`\alpha > 0` is $`\alpha \|v\| \le \|A v\|` for every $`v`:
+since $`\|A v\|` is the supremum of $`|a(v, w)| / \|w\|` over nonzero $`w` when $`W` is nontrivial,
+for nontrivial $`V` and $`W` this is
+$`\alpha \le \inf_{v \ne 0} \sup_{w \ne 0} |a(v, w)| / (\|v\| \|w\|)`. On a zero test space the
+functional norm is zero. Constants are kept explicit, so no infimum or supremum of a ratio appears
+in the statements.
 
 ## Main results
 
-* `ContinuousLinearMap.existsUnique_starProjection_apply_sub_eq_zero`: the discrete inf-sup
+* {forward}`ContinuousLinearMap.existsUnique_starProjection_apply_sub_eq_zero`: the discrete inf-sup
   condition gives unique solvability on a finite-dimensional orthogonal Galerkin space.
-* `ContinuousLinearMap.bijective_iff_infSup`: the **Banach–Nečas–Babuška theorem**. For `V`
-  complete and `W` reflexive, `A` is bijective if and only if it satisfies the inf-sup condition
-  with some `α > 0` and `a(v, w) = 0` for all `v` forces `w = 0`.
-* `ContinuousLinearMap.norm_le_of_infSup`: the a priori bound `‖u‖ ≤ ‖ℓ‖ / α` for a solution of
-  `A u = ℓ`.
-* `ContinuousLinearMap.infSup_of_coercive`: a coercive real form, `α ‖v‖ ^ 2 ≤ a(v, v)`, satisfies
-  both conditions of the theorem with the same constant `α`. The underlying estimate is
-  `ContinuousLinearMap.mul_norm_le_norm_of_mul_sq_le` from the dual-space library:
-  `α ‖v‖ ^ 2 ≤ f v` gives `α ‖v‖ ≤ ‖f‖`.
-* `ContinuousLinearMap.bijective_of_coercive`: the **Lax–Milgram lemma** on a real Banach
-  space. Unlike Mathlib's `IsCoercive.continuousLinearEquivOfBilin` it needs no inner product.
-  It uses `ContinuousLinearMap.surjective_inclusionInDoubleDual_of_coercive`, imported from
-  `TauCeti.Analysis.Normed.Module.Dual.Reflexive.OfCoercive`.
+* {forward}`ContinuousLinearMap.bijective_iff_infSup`: the *Banach–Nečas–Babuška theorem*. For $`V`
+  complete and $`W` reflexive, $`A` is bijective if and only if it satisfies the inf-sup condition
+  with some $`\alpha > 0` and $`a(v, w) = 0` for all $`v` forces $`w = 0`.
+* {forward}`ContinuousLinearMap.norm_le_of_infSup`: the a priori bound
+  $`\|u\| \le \|\mathcal{l}\| / \alpha` for a solution of $`A u = \mathcal{l}`.
+* {forward}`ContinuousLinearMap.infSup_of_coercive`: a coercive real form,
+  $`\alpha \|v\|^2 \le a(v, v)`, satisfies both conditions of the theorem with the same constant
+  $`\alpha`. The underlying estimate is {name}`ContinuousLinearMap.mul_norm_le_norm_of_mul_sq_le`
+  from the dual-space library: $`\alpha \|v\|^2 \le f v` gives $`\alpha \|v\| \le \|f\|`.
+* {forward}`ContinuousLinearMap.bijective_of_coercive`: the *Lax–Milgram lemma* on a real Banach
+  space. Unlike Mathlib's
+  {name (scope := "Mathlib.Analysis.InnerProductSpace.LaxMilgram")}`IsCoercive.continuousLinearEquivOfBilin`
+  it needs no inner product. It uses
+  {name}`ContinuousLinearMap.surjective_inclusionInDoubleDual_of_coercive`, imported from
+  {module}`TauCeti.Analysis.Normed.Module.Dual.Reflexive.OfCoercive`.
 
 The surjectivity half of the theorem combines two facts: the inf-sup condition on the complete
-space `V` makes the range of `A` closed, and the second condition with reflexivity of `W` makes
-the transpose of `A` injective, so the range is dense
-(`ContinuousLinearMap.injective_precomp_iff_denseRange`). The other half is the open mapping
+space $`V` makes the range of $`A` closed, and the second condition with reflexivity of $`W` makes
+the transpose of $`A` injective, so the range is dense
+({name}`ContinuousLinearMap.injective_precomp_iff_denseRange`). The other half is the open mapping
 theorem and Hahn–Banach.
 
 ## References
@@ -70,10 +77,11 @@ section RCLike
 variable {𝕜 V W : Type*} [RCLike 𝕜]
   [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedAddCommGroup W] [NormedSpace 𝕜 W]
 
-/-- **The Banach–Nečas–Babuška theorem.** Let `V` be a Banach space and `W` a reflexive space.
-A bounded bilinear form `A : V →L[𝕜] W⋆` is bijective onto `W⋆` if and only if it satisfies
-the inf-sup condition `α ‖v‖ ≤ ‖A v‖` with some `α > 0` and `A v w = 0` for every `v` forces
-`w = 0`. Reflexivity of `W` is used only for the reverse implication. -/
+/-- *The Banach–Nečas–Babuška theorem.* Let {lean}`V` be a Banach space and {lean}`W` a reflexive
+space. A bounded bilinear form {lean}`(A : V →L[𝕜] StrongDual 𝕜 W)` is bijective onto $`W^\star` if
+and only if it satisfies the inf-sup condition $`\alpha \|v\| \le \|A v\|` with some $`\alpha > 0`
+and $`A(v)(w) = 0` for every $`v` forces $`w = 0`. Reflexivity of {lean}`W` is used only for the
+reverse implication. -/
 theorem bijective_iff_infSup [CompleteSpace V] (A : V →L[𝕜] StrongDual 𝕜 W)
     (hW : Surjective (inclusionInDoubleDual 𝕜 W)) :
     Bijective A ↔ (∃ α > 0, ∀ v, α * ‖v‖ ≤ ‖A v‖) ∧ ∀ w, (∀ v, A v w = 0) → w = 0 := by
@@ -104,8 +112,8 @@ section Field
 variable {𝕜 V W : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup V] [NormedSpace 𝕜 V] [SeminormedAddCommGroup W] [NormedSpace 𝕜 W]
 
-/-- **A priori bound.** Under the inf-sup condition with constant `α > 0`, a solution of
-`A u = ℓ` satisfies `‖u‖ ≤ ‖ℓ‖ / α`. -/
+/-- *A priori bound.* Under the inf-sup condition with constant $`\alpha > 0`, a solution of
+{lean}`A u = ℓ` satisfies $`\|u\| \le \|\mathcal{l}\| / \alpha`. -/
 theorem norm_le_of_infSup (A : V →L[𝕜] StrongDual 𝕜 W) {α : ℝ} (hα : 0 < α)
     (hA : ∀ v, α * ‖v‖ ≤ ‖A v‖) {u : V} {ℓ : StrongDual 𝕜 W} (hu : A u = ℓ) :
     ‖u‖ ≤ ‖ℓ‖ / α := by
@@ -118,10 +126,10 @@ section Real
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **Coercive forms satisfy the inf-sup conditions.** A real form with
-`α ‖v‖ ^ 2 ≤ B v v` and `α > 0` satisfies the inf-sup condition with constant `α`, and
-`B v w = 0` for every `v` forces `w = 0`: these are the two conditions of
-`ContinuousLinearMap.bijective_iff_infSup`. -/
+/-- *Coercive forms satisfy the inf-sup conditions.* A real form with $`\alpha \|v\|^2 \le B v v`
+and $`\alpha > 0` satisfies the inf-sup condition with constant {lean}`α`, and $`B(v)(w) = 0` for
+every $`v` forces $`w = 0`: these are the two conditions of
+{name}`ContinuousLinearMap.bijective_iff_infSup`. -/
 theorem infSup_of_coercive (B : V →L[ℝ] StrongDual ℝ V) {α : ℝ} (hα : 0 < α)
     (hB : ∀ v, α * ‖v‖ ^ 2 ≤ B v v) :
     (∀ v, α * ‖v‖ ≤ ‖B v‖) ∧ ∀ w, (∀ v, B v w = 0) → w = 0 := by
@@ -131,9 +139,9 @@ theorem infSup_of_coercive (B : V →L[ℝ] StrongDual ℝ V) {α : ℝ} (hα : 
   exact norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 <|
     le_antisymm (nonpos_of_mul_nonpos_right h hα) (sq_nonneg _))
 
-/-- **The Lax–Milgram lemma.** On a real Banach space `V`, a bounded coercive form
-`α ‖v‖ ^ 2 ≤ B v v` with `α > 0` is a bijection `V → V⋆`: for every `ℓ ∈ V⋆` there is exactly
-one `u` with `B u v = ℓ v` for all `v`. -/
+/-- *The Lax–Milgram lemma.* On a real Banach space {lean}`V`, a bounded coercive form
+$`\alpha \|v\|^2 \le B v v` with $`\alpha > 0` is a bijection $`V \to V^\star`: for every
+$`\mathcal{l} \in V^\star` there is exactly one $`u` with $`B u v = \mathcal{l} v` for all $`v`. -/
 theorem bijective_of_coercive [CompleteSpace V] (B : V →L[ℝ] StrongDual ℝ V)
     {α : ℝ} (hα : 0 < α) (hB : ∀ v, α * ‖v‖ ^ 2 ≤ B v v) : Bijective B := by
   have h := B.infSup_of_coercive hα hB
@@ -148,10 +156,10 @@ open scoped InnerProductSpace
 
 variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- **Unique solvability of an orthogonal Galerkin method.** Let `B` satisfy the discrete
-inf-sup condition `γ ‖v‖ ≤ ‖P B v‖` on a finite-dimensional subspace `X`, with `γ > 0` and `P`
-the orthogonal projection onto `X`. Then for every `u` there is exactly one `u_h ∈ X` with
-`P B (u - u_h) = 0`. -/
+/-- *Unique solvability of an orthogonal Galerkin method.* Let {lean}`B` satisfy the discrete
+inf-sup condition $`\gamma \|v\| \le \|P B v\|` on a finite-dimensional subspace {lean}`X`, with
+$`\gamma > 0` and $`P` the orthogonal projection onto {lean}`X`. Then for every {lean}`u` there is
+exactly one $`u_h \in X` with $`P B (u - u_h) = 0`. -/
 theorem existsUnique_starProjection_apply_sub_eq_zero (B : H →L[𝕜] H) (X : Submodule 𝕜 H)
     [FiniteDimensional 𝕜 X] {γ : ℝ} (hγ : 0 < γ)
     (hstab : ∀ v : X, γ * ‖(v : H)‖ ≤ ‖X.starProjection (B v)‖) (u : H) :

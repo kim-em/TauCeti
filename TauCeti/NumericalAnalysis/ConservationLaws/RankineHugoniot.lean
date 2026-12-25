@@ -15,44 +15,50 @@ import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak solutions of conservation laws and the Rankine–Hugoniot condition
 
-For a flux `f : E → E` on a real Banach space of states, a *weak solution* of the conservation law
-`∂ₜu + ∂ₓf(u) = 0` on `(0, ∞) × ℝ` with initial datum `u₀` is a measurable, essentially bounded
-`u` such that
-`∫₀^∞ ∫ (∂ₜφ u + ∂ₓφ f(u)) dx dt + ∫ φ(0, x) u₀(x) dx = 0`
-for every `C¹` test function `φ` of compact support on `ℝ × ℝ`.
+For a flux $`f : E \to E` on a real Banach space of states, a _weak solution_ of the conservation
+law $`\partial_t u + \partial_x f(u) = 0` on $`(0, \infty) \times \mathbb{R}` with initial datum
+$`u_0` is a measurable, essentially bounded $`u` such that
+$`\int_0^\infty \int (\partial_t \varphi \, u + \partial_x \varphi \, f(u)) \, dx \, dt + \int \varphi(0, x) \, u_0(x) \, dx = 0`
+for every $`C^1` test function $`\varphi` of compact support on $`\mathbb{R} \times \mathbb{R}`.
 
-The single jump from the state `a` to the state `b` moving with speed `s`, the function equal to
-`a` on `x < s t` and to `b` on `x ≥ s t`, is a weak solution with the Riemann datum `a` on `x < 0`,
-`b` on `x ≥ 0`, exactly when the jump satisfies the *Rankine–Hugoniot condition*
-`f b - f a = s (b - a)`. After the shear `(t, x) ↦ (t, x + s t)`, which moves the interface to
-`x = 0`, the integral identity of the jump reduces to
-`(∫₀^∞ φ(t, s t) dt) • ((f a - f b) - s (a - b)) = 0`, by Fubini's theorem and the fundamental
-theorem of calculus on each half-line; a bump function makes the first factor positive.
+The single jump from the state $`a` to the state $`b` moving with speed $`s`, the function equal to
+$`a` on $`x < s t` and to $`b` on $`x \ge s t`, is a weak solution with the Riemann datum $`a` on
+$`x < 0`, $`b` on $`x \ge 0`, exactly when the jump satisfies the _Rankine–Hugoniot condition_
+$`f(b) - f(a) = s (b - a)`. After the shear $`(t, x) \mapsto (t, x + s t)`, which moves the
+interface to $`x = 0`, the integral identity of the jump reduces to
+$`\left(\int_0^\infty \varphi(t, s t) \, dt\right) \cdot ((f(a) - f(b)) - s (a - b)) = 0`, by
+Fubini's theorem and the fundamental theorem of calculus on each half-line; a bump function makes
+the first factor positive.
 
 ## Main declarations
 
-* `TauCeti.IsWeakConservationLaw f u₀ u`: `u` is a weak solution of `∂ₜu + ∂ₓf(u) = 0` with
-  datum `u₀`.
-* `TauCeti.riemannData a b`: the Riemann datum, `a` on `x < 0` and `b` on `x ≥ 0`.
+* {forward}`TauCeti.IsWeakConservationLaw` applied to $`f`, $`u_0` (written u₀) and $`u` (written f
+  u₀ u): $`u` is a weak solution of $`\partial_t u + \partial_x f(u) = 0` with datum $`u_0`.
+* {forward_lean}`TauCeti.riemannData a b`: the Riemann datum, $`a` on $`x < 0` and $`b` on
+  $`x \ge 0`.
 
 ## Main results
 
-* `TauCeti.isWeakConservationLaw_singleJump_iff`: the Rankine–Hugoniot condition.
-* `TauCeti.locallyIntegrable_riemannData`: the Riemann datum is locally integrable.
+* {forward}`TauCeti.isWeakConservationLaw_singleJump_iff`: the Rankine–Hugoniot condition.
+* {forward}`TauCeti.locallyIntegrable_riemannData`: the Riemann datum is locally integrable.
 
 ## References
 
 * E. Godlewski and P.-A. Raviart, *Numerical Approximation of Hyperbolic Systems of
   Conservation Laws*, 2nd ed., Springer, 2021, Chapter I, Theorem 4.1, p. 32.
 
-The proof of the Rankine–Hugoniot condition is adapted from B. Braams, `lean-NASC`
-(<https://github.com/bjbraams/lean-NASC>, `NASC/ConservationLaws/Basic.lean`,
-`isWeakConservationLaw_singleJump_iff` and its helper lemmas), whose definition of a weak solution
-asks local integrability of `u` and `f ∘ u` in place of measurability and essential boundedness.
+The proof of the Rankine–Hugoniot condition is adapted from B. Braams, lean-NASC
+({url}`https://github.com/bjbraams/lean-NASC`, file NASC/ConservationLaws/Basic.lean,
+{forward (full := TauCeti.isWeakConservationLaw_singleJump_iff)}`isWeakConservationLaw_singleJump_iff`
+and its helper lemmas), whose definition of a weak solution asks local integrability of $`u` and
+$`f \circ u` in place of measurability and essential boundedness.
 -/
 
 public section
@@ -67,20 +73,20 @@ section RiemannData
 
 variable {E : Type*}
 
-/-- The **Riemann datum** with left state `a` and right state `b`: `a` on `x < 0` and `b` on
-`x ≥ 0`. -/
+/-- The *Riemann datum* with left state {lean}`a` and right state {lean}`b`: {lean}`a` on $`x < 0`
+and {lean}`b` on $`x \ge 0`. -/
 def riemannData (a b : E) (x : ℝ) : E := if x < 0 then a else b
 
-/-- Unfolds `TauCeti.riemannData`. -/
+/-- Unfolds {name}`TauCeti.riemannData`. -/
 theorem riemannData_def (a b : E) (x : ℝ) : riemannData a b x = if x < 0 then a else b :=
   (rfl)
 
-/-- On `x < 0` the Riemann datum is the left state. -/
+/-- On $`x < 0` the Riemann datum is the left state. -/
 @[simp]
 theorem riemannData_of_neg {a b : E} {x : ℝ} (hx : x < 0) : riemannData a b x = a := by
   simp [riemannData_def, hx]
 
-/-- On `x ≥ 0` the Riemann datum is the right state. -/
+/-- On $`x \ge 0` the Riemann datum is the right state. -/
 @[simp]
 theorem riemannData_of_nonneg {a b : E} {x : ℝ} (hx : 0 ≤ x) : riemannData a b x = b := by
   simp [riemannData_def, hx.not_gt]
@@ -94,11 +100,12 @@ end RiemannData
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A **weak solution** of the conservation law `∂ₜu + ∂ₓf(u) = 0` on `(0, ∞) × ℝ` with initial
-datum `u₀`: `u₀` is locally integrable, `u` is measurable and essentially bounded on
-`(0, ∞) × ℝ`, and
-`∫₀^∞ ∫ (∂ₜφ u + ∂ₓφ f(u)) dx dt + ∫ φ(0, x) u₀(x) dx = 0` for every `C¹` function `φ` of compact
-support on `ℝ × ℝ` (time first, then space). -/
+/-- A *weak solution* of the conservation law $`\partial_t u + \partial_x f(u) = 0` on
+$`(0, \infty) \times \mathbb{R}` with initial datum {lean}`u₀`: {lean}`u₀` is locally integrable,
+{lean}`u` is measurable and essentially bounded on $`(0, \infty) \times \mathbb{R}`, and
+$`\int_0^\infty \int (\partial_t \varphi \, u + \partial_x \varphi \, f(u)) \, dx \, dt + \int \varphi(0, x) \, u_0(x) \, dx = 0`
+for every $`C^1` function $`\varphi` of compact support on $`\mathbb{R} \times \mathbb{R}` (time
+first, then space). -/
 def IsWeakConservationLaw (f : E → E) (u₀ : ℝ → E) (u : ℝ → ℝ → E) : Prop :=
   LocallyIntegrable u₀ volume ∧
   AEStronglyMeasurable (Function.uncurry u) ((volume.restrict (Ioi 0)).prod volume) ∧
@@ -107,7 +114,7 @@ def IsWeakConservationLaw (f : E → E) (u₀ : ℝ → E) (u : ℝ → ℝ → 
     (∫ t in Ioi 0, ∫ x, (fderiv ℝ φ (t, x) (1, 0) • u t x + fderiv ℝ φ (t, x) (0, 1) • f (u t x)))
       + ∫ x, φ (0, x) • u₀ x = 0
 
-/-- Unfolds `TauCeti.IsWeakConservationLaw`. -/
+/-- Unfolds {name}`TauCeti.IsWeakConservationLaw`. -/
 theorem isWeakConservationLaw_iff {f : E → E} {u₀ : ℝ → E} {u : ℝ → ℝ → E} :
     IsWeakConservationLaw f u₀ u ↔
       LocallyIntegrable u₀ volume ∧
@@ -135,7 +142,8 @@ section Jump
 
 variable {φ : ℝ × ℝ → ℝ}
 
-/-- The shear `(t, x) ↦ (t, x + s t)`, which moves the line `x = 0` to the line `x = s t`. -/
+/-- The shear $`(t, x) \mapsto (t, x + s t)`, which moves the line $`x = 0` to the line $`x = s t`.
+-/
 private def shear (s : ℝ) : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ :=
   (ContinuousLinearEquiv.refl ℝ ℝ).skewProd (.refl ℝ ℝ) (s • ContinuousLinearMap.id ℝ ℝ)
 
@@ -144,8 +152,8 @@ private def shear (s : ℝ) : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ :=
 private theorem shear_apply (s : ℝ) (p : ℝ × ℝ) : shear s p = (p.1, p.2 + s * p.1) := by
   simp [shear]
 
-/-- A step `x ↦ g x • (l or r)`, against an integrable weight `g` on the half-plane `t > 0`, is
-integrable; here `g` is a partial derivative of a test function. -/
+/-- A step $`x \mapsto g x \cdot (l or r)`, against an integrable weight $`g` on the half-plane
+$`t > 0`, is integrable; here $`g` is a partial derivative of a test function. -/
 private theorem integrable_fderiv_smul_step (hφ : ContDiff ℝ 1 φ) (hφs : HasCompactSupport φ)
     (v : ℝ × ℝ) (l r : E) :
     Integrable (fun p : ℝ × ℝ ↦ fderiv ℝ φ p v • (if p.2 < 0 then l else r))
@@ -160,7 +168,7 @@ private theorem integrable_fderiv_smul_step (hφ : ContDiff ℝ 1 φ) (hφs : Ha
   by_cases hp : p.2 < 0 <;> simp [hp]
 
 /-- The time derivative of the stationary jump cancels the initial term. (Without completeness
-of `E` both sides are the junk value `0`.) -/
+of {lean}`E` both sides are the junk value $`0`.) -/
 private theorem integral_stationaryJump_time (hφ : ContDiff ℝ 1 φ)
     (hφs : HasCompactSupport φ) (l r : E) :
     (∫ t in Ioi 0, ∫ x, fderiv ℝ φ (t, x) (1, 0) • (if x < 0 then l else r)) =
@@ -175,8 +183,8 @@ private theorem integral_stationaryJump_time (hφ : ContDiff ℝ 1 φ)
   have htime : ContDiff ℝ 1 (fun t ↦ φ (t, x)) := hφ.comp (contDiff_prodMk_left x)
   rw [(hφs.comp_prodMk_left x).integral_Ioi_deriv_eq htime 0, neg_smul]
 
-/-- The space derivative of the stationary jump pairs the jump `l - r` with the trace of the
-test function on `x = 0`. -/
+/-- The space derivative of the stationary jump pairs the jump $`l - r` with the trace of the
+test function on $`x = 0`. -/
 private theorem integral_stationaryJump_space [CompleteSpace E] (hφ : ContDiff ℝ 1 φ)
     (hφs : HasCompactSupport φ) (l r : E) :
     (∫ t in Ioi 0, ∫ x, fderiv ℝ φ (t, x) (0, 1) • (if x < 0 then l else r)) =
@@ -207,7 +215,7 @@ private theorem integral_stationaryJump_space [CompleteSpace E] (hφ : ContDiff 
   module
 
 /-- In the sheared coordinates the time derivative is the material derivative
-`∂ₜφ + s ∂ₓφ`, and the space derivative is unchanged. -/
+$`\partial_t \varphi + s \, \partial_x \varphi`, and the space derivative is unchanged. -/
 private theorem fderiv_comp_shear (s t x : ℝ) :
     fderiv ℝ (φ ∘ shear s) (t, x) (1, 0) = fderiv ℝ φ (t, x + s * t) (1, 0) +
       s * fderiv ℝ φ (t, x + s * t) (0, 1) ∧
@@ -217,9 +225,9 @@ private theorem fderiv_comp_shear (s t x : ℝ) :
   rw [show ((1 : ℝ), s) = ((1 : ℝ), (0 : ℝ)) + s • ((0 : ℝ), (1 : ℝ)) by ext <;> simp, map_add,
     map_smul, smul_eq_mul]
 
-/-- The weak residual of the jump from `l` to `r` with speed `s`, with fluxes `fl` and `fr` on the
-two sides, is the Rankine–Hugoniot defect `(fl - fr) - s • (l - r)` times the integral of the
-test function along the interface. -/
+/-- The weak residual of the jump from {lean}`l` to {lean}`r` with speed {lean}`s`, with fluxes
+{lean}`fl` and {lean}`fr` on the two sides, is the Rankine–Hugoniot defect
+$`(fl - fr) - s \cdot (l - r)` times the integral of the test function along the interface. -/
 private theorem integral_jump_eq [CompleteSpace E] (hφ : ContDiff ℝ 1 φ)
     (hφs : HasCompactSupport φ) (l r fl fr : E) (s : ℝ) :
     (∫ t in Ioi 0, ∫ x, (fderiv ℝ φ (t, x) (1, 0) • (if x < s * t then l else r) +
@@ -253,7 +261,7 @@ private theorem integral_jump_eq [CompleteSpace E] (hφ : ContDiff ℝ 1 φ)
   simp only [h₀, hs, smul_sub]
   abel
 
-/-- There is a test function with positive integral along the line `x = s t`, `t > 0`. -/
+/-- There is a test function with positive integral along the line $`x = s t`, $`t > 0`. -/
 private theorem exists_integral_jump_pos (s : ℝ) :
     ∃ φ : ℝ × ℝ → ℝ, ContDiff ℝ 1 φ ∧ HasCompactSupport φ ∧
       0 < ∫ t in Ioi 0, φ (t, s * t) := by
@@ -280,10 +288,10 @@ private theorem exists_integral_jump_pos (s : ℝ) :
 
 end Jump
 
-/-- **The Rankine–Hugoniot condition.** The single jump from the state `a` to the state `b` with
-speed `s`, equal to `a` on `x < s t` and to `b` on `x ≥ s t`, is a weak solution of
-`∂ₜu + ∂ₓf(u) = 0` with the Riemann datum `riemannData a b` exactly when
-`f b - f a = s • (b - a)`. -/
+/-- *The Rankine–Hugoniot condition.* The single jump from the state {lean}`a` to the state
+{lean}`b` with speed {lean}`s`, equal to {lean}`a` on $`x < s t` and to {lean}`b` on $`x \ge s t`,
+is a weak solution of $`\partial_t u + \partial_x f(u) = 0` with the Riemann datum
+{lean}`riemannData a b` exactly when {lean}`f b - f a = s • (b - a)`. -/
 theorem isWeakConservationLaw_singleJump_iff [CompleteSpace E] (f : E → E) (a b : E) (s : ℝ) :
     IsWeakConservationLaw f (riemannData a b) (fun t x => if x < s * t then a else b) ↔
       f b - f a = s • (b - a) := by

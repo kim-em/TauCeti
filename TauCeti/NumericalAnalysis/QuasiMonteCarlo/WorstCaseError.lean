@@ -13,39 +13,44 @@ public import TauCeti.Analysis.PositiveDefinite.Kernel.Kolmogorov
 public import TauCeti.NumericalAnalysis.QuasiMonteCarlo.WeightedKernel
 import TauCeti.Analysis.InnerProductSpace.Reproducing
 import TauCeti.Analysis.InnerProductSpace.UnitVector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The worst-case error of a quasi-Monte Carlo rule
 
-For points `t₀, …, t_{n-1}` of the unit cube `[0, 1]^s`, the equal-weight rule
-`Qₙ(f) = n⁻¹ ∑ᵢ f(tᵢ)` approximates the integral `I(f) = ∫ f` over the cube. In a reproducing
-kernel Hilbert space `H` of real functions on the cube, its worst-case error is
-`e(P) = sup_{‖f‖ ≤ 1} |I(f) - Qₙ(f)|` and the initial error is `e₀ = sup_{‖f‖ ≤ 1} |I(f)|`, both
-in `ℝ≥0∞`.
+For points $`t_0, \ldots, t_{n-1}` of the unit cube $`[0, 1]^s`, the equal-weight rule
+$`Q_n(f) = n^{-1} \sum_i f(t_i)` approximates the integral $`I(f) = \int f` over the cube. In a
+reproducing kernel Hilbert space $`H` of real functions on the cube, its worst-case error is
+$`e(P) = \sup_{\|f\| \le 1} |I(f) - Q_n(f)|` and the initial error is
+$`e_0 = \sup_{\|f\| \le 1} |I(f)|`, both in $`\mathbb{R}\ge0\infty`.
 
-If the kernel vectors `x ↦ K(·, x)` are Bochner integrable, for instance if the kernel is
-continuous, the error functional `I - Qₙ` is represented by
-`g = ∫ K(·, x) dx - n⁻¹ ∑ᵢ K(·, tᵢ)`, so `e(P) = ‖g‖`, and expanding `‖g‖²` with the reproducing
-property gives
-`e(P)² = ∫∫ K - (2/n) ∑ᵢ ∫ K(tᵢ, y) dy + n⁻² ∑ᵢ ∑ₗ K(tᵢ, tₗ)` and `e₀² = ∫∫ K`.
-For `n = 0` the rule is `0` and the first formula reduces to the second.
+If the kernel vectors $`x \mapsto K(\cdot, x)` are Bochner integrable, for instance if the kernel is
+continuous, the error functional $`I - Q_n` is represented by
+$`g = \int K(\cdot, x) \, dx - n^{-1} \sum_i K(\cdot, t_i)`, so $`e(P) = \|g\|`, and expanding
+$`\|g\|^2` with the reproducing property gives
+$`e(P)^2 = \int\int K - (2/n) \sum_i \int K(t_i, y) \, dy + n^{-2} \sum_i \sum_l K(t_i, t_l)` and
+$`e_0^2 = \int\int K`. For $`n = 0` the rule is $`0` and the first formula reduces to the second.
 
 ## Main definitions
 
-* `TauCeti.qmcRule P f`: the equal-weight rule `n⁻¹ ∑ᵢ f(P i)`.
-* `TauCeti.worstCaseError H P`: the worst-case error of the rule on `P` in `H`.
-* `TauCeti.initialIntegrationError H`: the initial error of integration in `H`.
+* {forward_lean}`TauCeti.qmcRule P f`: the equal-weight rule $`n^{-1} \sum_i f(P(i))`.
+* {forward}`TauCeti.worstCaseError` applied to $`H` and $`P`: the worst-case error of the rule on
+  $`P` in $`H`.
+* {forward}`TauCeti.initialIntegrationError` applied to $`H`: the initial error of integration in
+  $`H`.
 
 ## Main results
 
-* `TauCeti.worstCaseError_sq_eq_of_integrable`: the squared worst-case error formula, for a
+* {forward}`TauCeti.worstCaseError_sq_eq_of_integrable`: the squared worst-case error formula, for a
   space whose kernel vectors are Bochner integrable.
-* `TauCeti.worstCaseError_sq_eq`: the formulas for `e(P)²` and `e₀²` for a jointly continuous
-  scalar kernel `k`.
+* {forward}`TauCeti.worstCaseError_sq_eq`: the formulas for $`e(P)^2` and $`e_0^2` for a jointly
+  continuous scalar kernel $`k`.
 
 ## References
 
-* J. Dick, F. Y. Kuo and I. H. Sloan, *High-dimensional integration: the quasi-Monte Carlo way*,
+* J. Dick, F. Y. Kuo and I. H. Sloan, _High-dimensional integration: the quasi-Monte Carlo way_,
   Acta Numerica 22 (2013), 133–288, Definition 3.4 and Theorem 3.5, (3.9)–(3.10), p. 169.
 -/
 
@@ -58,16 +63,17 @@ namespace TauCeti
 
 variable {s n : ℕ}
 
-/-- The equal-weight rule `Qₙ(f) = n⁻¹ ∑ᵢ f(P i)` on the points `P i`; it is `0` for `n = 0`. -/
+/-- The equal-weight rule $`Q_n(f) = n^{-1} \sum_i f(P(i))` on the points $`P(i)`; it is $`0` for
+$`n = 0`. -/
 noncomputable def qmcRule {X : Type*} (P : Fin n → X) (f : X → ℝ) : ℝ :=
   (∑ i, f (P i)) / n
 
-/-- The defining formula of `qmcRule`. -/
+/-- The defining formula of {name}`qmcRule`. -/
 theorem qmcRule_def {X : Type*} (P : Fin n → X) (f : X → ℝ) :
     qmcRule P f = (∑ i, f (P i)) / n :=
   (rfl)
 
-/-- The rule on no points is `0`. -/
+/-- The rule on no points is $`0`. -/
 @[simp]
 theorem qmcRule_fin_zero {X : Type*} (P : Fin 0 → X) (f : X → ℝ) : qmcRule P f = 0 := by
   simp [qmcRule_def]
@@ -102,26 +108,27 @@ theorem qmcRule_const {X : Type*} (P : Fin n → X) (c : ℝ) (hn : 0 < n) :
     qmcRule P (fun _ ↦ c) = c := by
   simp [qmcRule_def, Nat.ne_of_gt hn]
 
-/-- The worst-case error `sup_{‖f‖ ≤ 1} |I(f) - Qₙ(f)|` of the equal-weight rule on the points
-`P i` of the unit cube, for the functions of the unit ball of a reproducing kernel Hilbert space
-`H`, in `ℝ≥0∞`. -/
+/-- The worst-case error $`\sup_{\|f\| \le 1} |I(f) - Q_n(f)|` of the equal-weight rule on the
+points $`P(i)` of the unit cube, for the functions of the unit ball of a reproducing kernel Hilbert
+space {lean}`H`, in $`\mathbb{R}\ge0\infty`. -/
 noncomputable def worstCaseError (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [RKHS ℝ H (Cube s) ℝ] (P : Fin n → Cube s) : ℝ≥0∞ :=
   ⨆ (f : H) (_ : ‖f‖ ≤ 1), ‖(∫ x, f x) - qmcRule P f‖ₑ
 
-/-- The defining formula of `worstCaseError`. -/
+/-- The defining formula of {name}`worstCaseError`. -/
 theorem worstCaseError_def (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [RKHS ℝ H (Cube s) ℝ] (P : Fin n → Cube s) :
     worstCaseError H P = ⨆ (f : H) (_ : ‖f‖ ≤ 1), ‖(∫ x, f x) - qmcRule P f‖ₑ :=
   (rfl)
 
-/-- The initial error `sup_{‖f‖ ≤ 1} |I(f)|` of integration over the unit cube, for the functions
-of the unit ball of a reproducing kernel Hilbert space `H`, in `ℝ≥0∞`. -/
+/-- The initial error $`\sup_{\|f\| \le 1} |I(f)|` of integration over the unit cube, for the
+functions of the unit ball of a reproducing kernel Hilbert space {lean}`H`, in
+$`\mathbb{R}\ge0\infty`. -/
 noncomputable def initialIntegrationError (H : Type*) [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [RKHS ℝ H (Cube s) ℝ] : ℝ≥0∞ :=
   ⨆ (f : H) (_ : ‖f‖ ≤ 1), ‖∫ x, f x‖ₑ
 
-/-- The defining formula of `initialIntegrationError`. -/
+/-- The defining formula of {name}`initialIntegrationError`. -/
 theorem initialIntegrationError_def (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [RKHS ℝ H (Cube s) ℝ] :
     initialIntegrationError H = ⨆ (f : H) (_ : ‖f‖ ≤ 1), ‖∫ x, f x‖ₑ :=
@@ -192,10 +199,10 @@ theorem worstCaseError_eq_enorm_integral_kerFun_sub (H : Type*) [NormedAddCommGr
     RKHS.inner_integral_kerFun hint, qmcRule_def, div_eq_inv_mul]
   simp
 
-/-- **The squared worst-case error.** In a reproducing kernel Hilbert space `H` of real functions
-on the unit cube whose kernel vectors `x ↦ K(·, x)` are Bochner integrable,
-`e(P)² = ∫∫ K - (2/n) ∑ᵢ ∫ K(P i, y) dy + n⁻² ∑ᵢ ∑ₗ K(P i, P l)`. For `n = 0` both sums vanish
-and the right side is the squared initial error `∫∫ K`. -/
+/-- *The squared worst-case error.* In a reproducing kernel Hilbert space {lean}`H` of real
+functions on the unit cube whose kernel vectors $`x \mapsto K(\cdot, x)` are Bochner integrable,
+$`e(P)^2 = \int\int K - (2/n) \sum_i \int K(P(i), y) \, dy + n^{-2} \sum_i \sum_l K(P(i), P(l))`.
+For $`n = 0` both sums vanish and the right side is the squared initial error $`\int\int K`. -/
 theorem worstCaseError_sq_eq_of_integrable (H : Type*) [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [CompleteSpace H] [RKHS ℝ H (Cube s) ℝ]
     (hint : Integrable fun x : Cube s ↦ RKHS.kerFun H x (1 : ℝ)) (P : Fin n → Cube s) :
@@ -225,9 +232,10 @@ theorem worstCaseError_sq_eq_of_integrable (H : Type*) [NormedAddCommGroup H]
   rw [worstCaseError_eq_enorm_integral_kerFun_sub H hint P, ← ofReal_norm,
     ← ENNReal.ofReal_pow (norm_nonneg _), hnorm]
 
-/-- **The squared worst-case and initial errors** for a jointly continuous scalar kernel `k`: in a
-reproducing kernel Hilbert space of real functions on the unit cube with kernel `k`,
-`e(P)² = ∫∫ k - (2/n) ∑ᵢ ∫ k(P i, y) dy + n⁻² ∑ᵢ ∑ₗ k(P i, P l)` and `e₀² = ∫∫ k`. -/
+/-- *The squared worst-case and initial errors* for a jointly continuous scalar kernel {lean}`k`: in
+a reproducing kernel Hilbert space of real functions on the unit cube with kernel {lean}`k`,
+$`e(P)^2 = \int\int k - (2/n) \sum_i \int k(P(i), y) \, dy + n^{-2} \sum_i \sum_l k(P(i), P(l))` and
+$`e_0^2 = \int\int k`. -/
 theorem worstCaseError_sq_eq (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [CompleteSpace H] [RKHS ℝ H (Cube s) ℝ] (k : Cube s → Cube s → ℝ)
     (hk : Continuous fun p : Cube s × Cube s ↦ k p.1 p.2)

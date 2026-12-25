@@ -12,15 +12,18 @@ import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
 import TauCeti.NumberTheory.NumberField.SUnits.Height
 import TauCeti.NumberTheory.UnitEquation.PerturbedConstants
 
+set_option doc.verso true
+
 /-!
 # Twisted heights of large unit-equation solutions
 
-Start with the coordinate forms and the sum form. For a fixed local logarithmic pattern, omit one
-of these forms at each place. The resulting system has determinant one. If a coordinate form is
-omitted, the sum form takes its row. At finite places outside `S` the forms are the
-coordinate forms and the weights are zero. A large perturbed unit-equation solution following the
-pattern satisfies the twisted-height inequality for this system at the parameter
-`Q = exp ((4n + 1) h_aff(x))`. The same lower bound on `h_aff(x)` ensures `Q > n ^ (2 / δ)`.
+Start with the coordinate forms and the sum form. For a fixed local logarithmic pattern, omit one of
+these forms at each place. The resulting system has determinant one. If a coordinate form is
+omitted, the sum form takes its row. At finite places outside $`S` the forms are the coordinate
+forms and the weights are zero. A large perturbed unit-equation solution following the pattern
+satisfies the twisted-height inequality for this system at the parameter
+$`Q = \exp((4n + 1) h_{\operatorname{aff}}(x))`. The same lower bound on
+$`h_{\operatorname{aff}}(x)` ensures $`Q > n^{2 / \delta}`.
 
 ## References
 
@@ -38,9 +41,9 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- The `n` forms retained after omitting the form indexed by `j` from the sum form (index zero)
-and the coordinate forms (successor indices). If a coordinate form is omitted, the sum form is
-placed in its row. -/
+/-- The {lean}`n` forms retained after omitting the form indexed by {lean}`j` from the sum form
+(index zero) and the coordinate forms (successor indices). If a coordinate form is omitted, the sum
+form is placed in its row. -/
 def unitEquationForms (R : Type*) [Zero R] [One R] (j : Fin (n + 1)) : Matrix (Fin n) (Fin n) R :=
   Fin.cases 1 (fun k ↦ (1 : Matrix (Fin n) (Fin n) R).updateRow k 1) j
 
@@ -54,7 +57,7 @@ theorem unitEquationForms_succ (R : Type*) [Zero R] [One R] (k : Fin n) :
     unitEquationForms R k.succ = (1 : Matrix (Fin n) (Fin n) R).updateRow k 1 := by
   simp [unitEquationForms]
 
-/-- The retained forms have determinant one in the order given by `unitEquationForms`. -/
+/-- The retained forms have determinant one in the order given by {name}`unitEquationForms`. -/
 @[simp]
 theorem det_unitEquationForms (R : Type*) [CommRing R] (j : Fin (n + 1)) :
     (unitEquationForms R j).det = 1 := by
@@ -78,8 +81,8 @@ private theorem retainedFormIndex_val (j : Fin (n + 1)) (i : Fin n) :
     (retainedFormIndex j i).val = Equiv.swap 0 j i.succ := by
   simp [retainedFormIndex, finSuccAboveEquiv_apply]
 
-/-- The row indexed by `i` represents the form at the successor index `i.succ`, with indices
-zero and `j` exchanged so that the row never represents the omitted form. -/
+/-- The row indexed by {lean}`i` represents the form at the successor index {lean}`i.succ`, with
+indices zero and {lean}`j` exchanged so that the row never represents the omitted form. -/
 theorem unitEquationForms_apply (R : Type*) [Zero R] [One R] (j : Fin (n + 1)) (i : Fin n) :
     unitEquationForms R j i =
       Fin.cons (α := fun _ ↦ Fin n → R) 1 (fun k ↦ Pi.single k 1) (Equiv.swap 0 j i.succ) := by
@@ -93,7 +96,7 @@ theorem unitEquationForms_apply (R : Type*) [Zero R] [One R] (j : Fin (n + 1)) (
         Fin.cons_succ]
       exact funext fun _ ↦ Matrix.one_eq_pi_single
 
-/-- All retained systems in dimension `n` draw their rows from one family of at most `n + 1`
+/-- All retained systems in dimension {lean}`n` draw their rows from one family of at most $`n + 1`
 forms. -/
 theorem exists_finset_mem_unitEquationForms (R : Type*) [Zero R] [One R] :
     ∃ A : Finset (Fin n → R), A.card ≤ n + 1 ∧ ∀ j i, unitEquationForms R j i ∈ A := by
@@ -149,13 +152,13 @@ private theorem twistedHeight_unitEquationForms_eq_prod
     simp only [twistedLocalHeight_def, hval, hone, hc, Pi.zero_apply, neg_zero, rpow_zero,
       mul_one, ciSup_const]
 
-/-- For a balanced logarithmic pattern of total absolute sum at most `2n`, there is a single
-choice of retained forms and centered weights that works for every large perturbed solution
-following the pattern. The weights vanish outside `S` and the infinite places and have total
-sum zero and total absolute sum at most one. If `y = x z` has sum one, the logarithms of `x`
-follow the pattern within total error `h_aff(x)/(2n)`, and the perturbation is within the
-stated height budget, then `H_{L,c,Q}(y) ≤ Q ^ (-δ)` with `Q > n ^ (2/δ)`. Here
-`δ = 1 / (2n(4n + 1))` and `Q = exp ((4n + 1) h_aff(x))`. -/
+/-- For a balanced logarithmic pattern of total absolute sum at most $`2n`, there is a single choice
+of retained forms and centered weights that works for every large perturbed solution following the
+pattern. The weights vanish outside {lean}`S` and the infinite places and have total sum zero and
+total absolute sum at most one. If $`y = x z` has sum one, the logarithms of $`x` follow the pattern
+within total error $`h_{\operatorname{aff}}(x)/(2n)`, and the perturbation is within the stated
+height budget, then $`H_{L,c,Q}(y) \le Q^{-\delta}` with $`Q > n^{2/\delta}`. Here
+$`\delta = 1 / (2n(4n + 1))` and $`Q = \exp((4n + 1) h_{\operatorname{aff}}(x))`. -/
 theorem exists_twistedHeight_le_of_log_pattern (hn : 2 ≤ n)
     (m : Fin n → (S ⊕ InfinitePlace K) → ℝ) (hm : ∑ i, ∑ v, m i v = 0)
     (hmabs : (∑ i, ∑ v, |m i v|) ≤ 2 * n) :

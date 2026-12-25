@@ -12,15 +12,18 @@ import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Matrix.Dual
 import TauCeti.NumberTheory.UnitEquation.CoordinateValues
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of nondegenerate unit equation solutions from subspace covers
 
-Let `Γ` be a set of units of a field `K`. If nondegenerate solutions of each
-linear unit equation with at least two unknowns in `Γ` lie in finitely many proper linear
+Let $`\Gamma` be a set of units of a field $`K`. If nondegenerate solutions of each
+linear unit equation with at least two unknowns in $`\Gamma` lie in finitely many proper linear
 subspaces, then each equation has only finitely many nondegenerate solutions
-(`TauCeti.finite_setOf_isNondegenerateSolution_of_subspaceCover`). The set `Γ` can in
-particular consist of the `S`-units of a number field.
+({forward}`TauCeti.finite_setOf_isNondegenerateSolution_of_subspaceCover`). The set $`\Gamma` can in
+particular consist of the $`S`-units of a number field.
 
 On each subspace, a linear relation eliminates one coefficient of the equation. A nondegenerate
 subsum of the resulting equation restricts some coordinate to finitely many values by induction.
@@ -28,7 +31,7 @@ Fixing such a coordinate gives another nondegenerate equation in fewer unknowns.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press,
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press,
   2006, proof of Theorem 7.4.2 and Corollary 7.4.3.
 -/
 
@@ -106,10 +109,10 @@ private theorem exists_finite_forall_exists_apply_mem_of_mem_submodule
     simp only [b, sub_mul, sum_sub_distrib, mul_assoc, ← mul_sum, hxa, hxc, mul_zero, sub_zero]
   exact hmem x hxΓ hxb
 
-/-- **Qualitative reduction from subspace covers to finiteness.** Fix a set `Γ` of units of `K`.
-Suppose that in each dimension at least two, the nondegenerate solutions of every linear unit
-equation in `Γ` lie in a finite union of proper linear subspaces. Then the set of nondegenerate
-solutions of every linear unit equation in `Γ` is finite. -/
+/-- *Qualitative reduction from subspace covers to finiteness.* Fix a set {lean}`Γ` of units of
+{lean}`K`. Suppose that in each dimension at least two, the nondegenerate solutions of every linear
+unit equation in {lean}`Γ` lie in a finite union of proper linear subspaces. Then the set of
+nondegenerate solutions of every linear unit equation in {lean}`Γ` is finite. -/
 theorem finite_setOf_isNondegenerateSolution_of_subspaceCover (Γ : Set Kˣ)
     (hcover : ∀ (κ : Type u) [Fintype κ] [Nontrivial κ] (b : κ → K),
       ∃ T : Finset (Submodule K (κ → K)), (∀ W ∈ T, W ≠ ⊤) ∧

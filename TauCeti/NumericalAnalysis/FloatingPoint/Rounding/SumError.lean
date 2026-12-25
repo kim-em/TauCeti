@@ -6,28 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumericalAnalysis.FloatingPoint.Sterbenz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The error of a rounded sum
 
-For two numbers of a format, the residual `a + b - rnd (a + b)` of rounding to nearest
-is itself a number. This makes it possible to recover the error in a second floating-point
-word. The result allows gradual underflow and arbitrary tie breaking. It even holds beyond
-the finite range for the nearest-point convention, which saturates at the endpoints.
+For two numbers of a format, the residual $`a + b - \operatorname{rnd}(a + b)` of rounding to
+nearest is itself a number. This makes it possible to recover the error in a second floating-point
+word. The result allows gradual underflow and arbitrary tie breaking. It even holds beyond the
+finite range for the nearest-point convention, which saturates at the endpoints.
 
 The key is to compare exponents. An inexact sum must move to a higher exponent than the
 smaller operand exponent, unless rounding saturates. A nonzero residual is no larger in
 magnitude than either operand, so all three terms are integer multiples of its quantum.
 
 If subtracting a summand from the rounded sum is inexact,
-`IsRoundToNearest.exponents_of_round_add_sub_not_mem_numbers` bounds its exponent
-relative to the other summand and both rounded outputs.
+{forward (full := TauCeti.FloatingPointFormat.IsRoundToNearest.exponents_of_round_add_sub_not_mem_numbers)}`IsRoundToNearest.exponents_of_round_add_sub_not_mem_numbers`
+bounds its exponent relative to the other summand and both rounded outputs.
 
 ## References
 
-* J.-M. Muller et al., *Handbook of Floating-Point Arithmetic*, 2nd ed., 2018,
+* J.-M. Muller et al., _Handbook of Floating-Point Arithmetic_, 2nd ed., 2018,
   §4.3, pp. 103–107.
-* S. M. Rump, *Verification methods: rigorous results using floating-point arithmetic*,
+* S. M. Rump, _Verification methods: rigorous results using floating-point arithmetic_,
   Acta Numerica 19 (2010), (3.1), p. 304.
 -/
 
@@ -57,8 +60,8 @@ theorem abs_sub_add_le_min (h : F.IsRoundToNearest rnd) (ha : a ∈ F.numbers)
   · simpa only [abs_sub_comm b, add_sub_cancel_right] using h.abs_sub_le (a + b) hb
   · simpa only [abs_sub_comm a, add_sub_cancel_left] using h.abs_sub_le (a + b) ha
 
-/-- **The error of a rounded sum is representable.** Any tie rule is allowed. Outside the
-finite range this uses saturation, as specified by `IsRoundToNearest`. -/
+/-- *The error of a rounded sum is representable.* Any tie rule is allowed. Outside the
+finite range this uses saturation, as specified by {name}`IsRoundToNearest`. -/
 theorem add_sub_mem_numbers (h : F.IsRoundToNearest rnd) (ha : a ∈ F.numbers)
     (hb : b ∈ F.numbers) : a + b - rnd (a + b) ∈ F.numbers := by
   by_cases hs : a + b ∈ F.numbers

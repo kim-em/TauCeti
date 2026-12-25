@@ -16,57 +16,61 @@ import Mathlib.Tactic.ComputeDegree
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Topology.Algebra.Polynomial
 import Mathlib.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weil numbers and the complex embeddings of a coefficient field
 
-A Weil `q`-number of weight `n` is sent to a complex number of absolute value `q ^ (n / 2)` by
-every field embedding into `ℂ`, so it is `ι`-pure of weight `n` for every `ι`. This file compares
-that all-embeddings condition with the conditions one can test on a polynomial over a coefficient
-field.
+A Weil $`q`-number of weight $`n` is sent to a complex number of absolute value $`q^{n / 2}` by
+every field embedding into $`\mathbb{C}`, so it is $`\iota`-pure of weight $`n` for every $`\iota`.
+This file compares that all-embeddings condition with the conditions one can test on a polynomial
+over a coefficient field.
 
-Let `E` be a field algebraic over `ℚ`, such as a number field, `P ∈ E[X]` and `1 < q`; think of
-`P` as the characteristic polynomial of a Frobenius element, or as the Hecke polynomial of an
-eigenform over its coefficient field. Every root of `P` in an algebraically closed field is a Weil
-`q`-number of weight `n` if and only if, for every field embedding `σ : E → ℂ`, every complex root
-of `σ(P)` has absolute value `q ^ (n / 2)`. This is the form in which purity of a Frobenius
-polynomial over a coefficient field is usually verified and used: one embedding at a time, with
-roots counted in `ℂ`. When `P` has rational coefficients there is only one embedding of `ℚ`, and
-it is enough to test all complex roots of `P` itself.
+Let $`E` be a field algebraic over $`\mathbb{Q}`, such as a number field, $`P \in E[X]` and
+$`1 < q`; think of $`P` as the characteristic polynomial of a Frobenius element, or as the Hecke
+polynomial of an eigenform over its coefficient field. Every root of $`P` in an algebraically closed
+field is a Weil $`q`-number of weight $`n` if and only if, for every field embedding
+$`\sigma : E \to \mathbb{C}`, every complex root of $`\sigma(P)` has absolute value $`q^{n / 2}`.
+This is the form in which purity of a Frobenius polynomial over a coefficient field is usually
+verified and used: one embedding at a time, with roots counted in $`\mathbb{C}`. When $`P` has
+rational coefficients there is only one embedding of $`\mathbb{Q}`, and it is enough to test all
+complex roots of $`P` itself.
 
 Testing a single root under a single embedding is a weaker condition. The polynomial
-`X⁴ - X³ - X² - X + 1` is irreducible over `ℚ`, and its complex roots are a pair of conjugates on
-the unit circle and a pair of reciprocal positive reals, one of them greater than `1`; it is the
-product of `X² - tX + 1` over the two roots `t` of `t² - t - 3`. A root on
-the unit circle is `ι`-pure of weight `0` for the identity embedding of `ℂ`, but it is not a Weil
-number of any weight. In `ℚ[X] / (X⁴ - X³ - X² - X + 1)`, the class of `X` is `ι`-pure of weight
-`0` for the embedding sending it to the unit circle and not for the one sending it to the real
-root greater than `1`. These checks close the file.
+$`X^4 - X^3 - X^2 - X + 1` is irreducible over $`\mathbb{Q}`, and its complex roots are a pair of
+conjugates on the unit circle and a pair of reciprocal positive reals, one of them greater than
+$`1`; it is the product of $`X^2 - tX + 1` over the two roots $`t` of $`t^2 - t - 3`. A root on the
+unit circle is $`\iota`-pure of weight $`0` for the identity embedding of $`\mathbb{C}`, but it is
+not a Weil number of any weight. In $`\mathbb{Q}[X] / (X^4 - X^3 - X^2 - X + 1)`, the class of $`X`
+is $`\iota`-pure of weight $`0` for the embedding sending it to the unit circle and not for the one
+sending it to the real root greater than $`1`. These checks close the file.
 
 ## Main results
 
-* `TauCeti.IsWeilNumber.isIotaPure`: a Weil `q`-number of weight `n` is `ι`-pure of weight `n`
-  for every field embedding `ι` into `ℂ`.
-* `TauCeti.isWeilNumber_iff_forall_mem_roots_map_minpoly`: an element integral over a field `E`
-  algebraic over `ℚ` is a Weil `q`-number of weight `n` if and only if `1 < q` and, for every
-  embedding `σ : E → ℂ`, every complex root of `σ` applied to its minimal polynomial over `E` has
-  absolute value `q ^ (n / 2)`.
-* `TauCeti.IsWeilNumber.of_aeval_eq_zero_of_forall_roots_map`: for `1 < q`, a root of a nonzero
-  polynomial over `E` whose images under all embeddings `σ : E → ℂ` have all their roots of
-  absolute value `q ^ (n / 2)` is a Weil `q`-number of weight `n`.
-* `TauCeti.forall_isWeilNumber_mem_aroots_iff`: for `1 < q`, every root of `P ∈ E[X]` in an
-  algebraically closed field is a Weil `q`-number of weight `n` if and only if, for every
-  `σ : E → ℂ`, every complex root of `σ(P)` has absolute value `q ^ (n / 2)`.
-* `TauCeti.forall_isWeilNumber_mem_aroots_iff_of_rat`: for `1 < q` and a rational polynomial it
-  suffices to test its complex roots.
-* `TauCeti.irreducible_X_pow_four_sub_X_pow_three_sub_X_sq_sub_X_add_one` and
-  `TauCeti.not_isWeilNumber_of_aeval_X_pow_four_sub_X_pow_three_sub_X_sq_sub_X_add_one_eq_zero`:
-  the quartic above is irreducible over `ℚ`, and none of its roots, in any field of
+* {forward}`TauCeti.IsWeilNumber.isIotaPure`: a Weil $`q`-number of weight $`n` is $`\iota`-pure of
+  weight $`n` for every field embedding $`\iota` into $`\mathbb{C}`.
+* {forward}`TauCeti.isWeilNumber_iff_forall_mem_roots_map_minpoly`: an element integral over a field
+  $`E` algebraic over $`\mathbb{Q}` is a Weil $`q`-number of weight $`n` if and only if $`1 < q`
+  and, for every embedding $`\sigma : E \to \mathbb{C}`, every complex root of $`\sigma` applied to
+  its minimal polynomial over $`E` has absolute value $`q^{n / 2}`.
+* {forward}`TauCeti.IsWeilNumber.of_aeval_eq_zero_of_forall_roots_map`: for $`1 < q`, a root of a
+  nonzero polynomial over $`E` whose images under all embeddings $`\sigma : E \to \mathbb{C}` have
+  all their roots of absolute value $`q^{n / 2}` is a Weil $`q`-number of weight $`n`.
+* {forward}`TauCeti.forall_isWeilNumber_mem_aroots_iff`: for $`1 < q`, every root of $`P \in E[X]`
+  in an algebraically closed field is a Weil $`q`-number of weight $`n` if and only if, for every
+  $`\sigma : E \to \mathbb{C}`, every complex root of $`\sigma(P)` has absolute value $`q^{n / 2}`.
+* {forward}`TauCeti.forall_isWeilNumber_mem_aroots_iff_of_rat`: for $`1 < q` and a rational
+  polynomial it suffices to test its complex roots.
+* {forward}`TauCeti.irreducible_X_pow_four_sub_X_pow_three_sub_X_sq_sub_X_add_one` and
+  {forward}`TauCeti.not_isWeilNumber_of_aeval_X_pow_four_sub_X_pow_three_sub_X_sq_sub_X_add_one_eq_zero`:
+  the quartic above is irreducible over $`\mathbb{Q}`, and none of its roots, in any field of
   characteristic zero, is a Weil number.
 
 ## References
 
-* P. Deligne, *La conjecture de Weil. II*, Publ. Math. IHÉS 52 (1980), §1.2, (1.2.6).
+* P. Deligne, _La conjecture de Weil. II_, Publ. Math. IHÉS 52 (1980), §1.2, (1.2.6).
 -/
 
 public section
@@ -77,8 +81,8 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [Algebra ℚ K] {q : ℝ} {n : ℤ}
 
-/-- A Weil `q`-number of weight `n` is `ι`-pure of weight `n` for every field embedding `ι` into
-`ℂ`. -/
+/-- A Weil {lean}`q`-number of weight {lean}`n` is {lean}`ι`-pure of weight {lean}`n` for every
+field embedding {lean}`ι` into $`\mathbb{C}`. -/
 theorem IsWeilNumber.isIotaPure {α : K} (h : IsWeilNumber q n α) (ι : K →+* ℂ) :
     IsIotaPure ι q n α :=
   (isIotaPure_iff_norm_apply_eq h.pos h.one_lt.ne').mpr (h.norm_apply_eq ι)
@@ -90,10 +94,11 @@ section CoefficientField
 variable {E L : Type*} [Field E] [Algebra ℚ E] [Algebra.IsAlgebraic ℚ E]
   [Field L] [Algebra ℚ L] [Algebra E L]
 
-/-- Let `E` be a field algebraic over `ℚ`. An element `α` integral over `E` is a Weil `q`-number
-of weight `n` if and only if `1 < q` and, for every field embedding `σ : E → ℂ`, every complex root
-of the image under `σ` of the minimal polynomial of `α` over `E` has absolute value
-`q ^ (n / 2)`. For `E = ℚ` this is the definition of a Weil number. -/
+/-- Let {lean}`E` be a field algebraic over $`\mathbb{Q}`. An element {lean}`α` integral over
+{lean}`E` is a Weil {lean}`q`-number of weight {lean}`n` if and only if $`1 < q` and, for every
+field embedding $`\sigma : E \to \mathbb{C}`, every complex root of the image under $`\sigma` of the
+minimal polynomial of {lean}`α` over {lean}`E` has absolute value $`q^{n / 2}`. For
+$`E = \mathbb{Q}` this is the definition of a Weil number. -/
 theorem isWeilNumber_iff_forall_mem_roots_map_minpoly {α : L} (hα : IsIntegral E α) :
     IsWeilNumber q n α ↔ 1 < q ∧
       ∀ σ : E →+* ℂ, ∀ z ∈ ((minpoly E α).map σ).roots, ‖z‖ = q ^ ((n : ℝ) / 2) := by
@@ -112,10 +117,10 @@ theorem isWeilNumber_iff_forall_mem_roots_map_minpoly {α : L} (hα : IsIntegral
   · rw [mem_roots_map (minpoly.ne_zero hα), ← hom_eval₂, ← aeval_def, AdjoinRoot.aeval_eq,
       AdjoinRoot.mk_self, map_zero]
 
-/-- Let `E` be a field algebraic over `ℚ`, `P ∈ E[X]` nonzero and `1 < q`. If, for every field
-embedding `σ : E → ℂ`, every complex root of `σ(P)` has absolute value `q ^ (n / 2)`, then every
-root of `P` in a field over `E` is a Weil `q`-number of weight `n`. The polynomial need not be
-irreducible. -/
+/-- Let {lean}`E` be a field algebraic over $`\mathbb{Q}`, $`P \in E[X]` nonzero and $`1 < q`. If,
+for every field embedding $`\sigma : E \to \mathbb{C}`, every complex root of $`\sigma(P)` has
+absolute value $`q^{n / 2}`, then every root of {lean}`P` in a field over {lean}`E` is a Weil
+{lean}`q`-number of weight {lean}`n`. The polynomial need not be irreducible. -/
 theorem IsWeilNumber.of_aeval_eq_zero_of_forall_roots_map {P : E[X]} (hq : 1 < q) (hP : P ≠ 0)
     {α : L} (hα : aeval α P = 0)
     (hroots : ∀ σ : E →+* ℂ, ∀ z ∈ (P.map σ).roots, ‖z‖ = q ^ ((n : ℝ) / 2)) :
@@ -125,10 +130,10 @@ theorem IsWeilNumber.of_aeval_eq_zero_of_forall_roots_map {P : E[X]} (hq : 1 < q
   exact Multiset.mem_of_le (roots.le_of_dvd (Polynomial.map_ne_zero hP)
     (Polynomial.map_dvd σ (minpoly.dvd E α hα))) hz
 
-/-- Let `E` be a field algebraic over `ℚ`, `P ∈ E[X]`, `L` an algebraically closed field over `E`
-and `1 < q`. Every root of `P` in `L` is a Weil `q`-number of weight `n` if and only if, for
-every field embedding `σ : E → ℂ`, every complex root of `σ(P)` has absolute value
-`q ^ (n / 2)`. -/
+/-- Let {lean}`E` be a field algebraic over $`\mathbb{Q}`, $`P \in E[X]`, {lean}`L` an algebraically
+closed field over {lean}`E` and $`1 < q`. Every root of {lean}`P` in {lean}`L` is a Weil
+{lean}`q`-number of weight {lean}`n` if and only if, for every field embedding
+$`\sigma : E \to \mathbb{C}`, every complex root of $`\sigma(P)` has absolute value $`q^{n / 2}`. -/
 theorem forall_isWeilNumber_mem_aroots_iff [IsAlgClosed L] (hq : 1 < q) (P : E[X]) :
     (∀ α ∈ P.aroots L, IsWeilNumber q n α) ↔
       ∀ σ : E →+* ℂ, ∀ z ∈ (P.map σ).roots, ‖z‖ = q ^ ((n : ℝ) / 2) := by
@@ -152,9 +157,10 @@ theorem forall_isWeilNumber_mem_aroots_iff [IsAlgClosed L] (hq : 1 < q) (P : E[X
   rw [← hmin]
   exact (mem_roots_map (minpoly.ne_zero hzint)).mpr (minpoly.aeval E z)
 
-/-- Let `1 < q`. Every root of a rational polynomial `P` in an algebraically closed field of
-characteristic zero is a Weil `q`-number of weight `n` if and only if every complex root of `P`
-has absolute value `q ^ (n / 2)`: for a rational polynomial, testing one embedding suffices. -/
+/-- Let $`1 < q`. Every root of a rational polynomial {lean}`P` in an algebraically closed field of
+characteristic zero is a Weil {lean}`q`-number of weight {lean}`n` if and only if every complex root
+of {lean}`P` has absolute value $`q^{n / 2}`: for a rational polynomial, testing one embedding
+suffices. -/
 theorem forall_isWeilNumber_mem_aroots_iff_of_rat [IsAlgClosed K] (hq : 1 < q) (P : ℚ[X]) :
     (∀ α ∈ P.aroots K, IsWeilNumber q n α) ↔ ∀ z ∈ P.aroots ℂ, ‖z‖ = q ^ ((n : ℝ) / 2) := by
   rw [forall_isWeilNumber_mem_aroots_iff hq P]
@@ -164,8 +170,9 @@ end CoefficientField
 
 /-! ### A root on the unit circle need not be a Weil number -/
 
-/-- `X⁴ - X³ - X² - X + 1` is irreducible over `ℚ`: modulo `2` it is the fifth cyclotomic
-polynomial, which is irreducible over `ZMod 2` because `2` has order `4` modulo `5`. -/
+/-- $`X^4 - X^3 - X^2 - X + 1` is irreducible over $`\mathbb{Q}`: modulo $`2` it is the fifth
+cyclotomic polynomial, which is irreducible over {lean}`ZMod 2` because $`2` has order $`4` modulo
+$`5`. -/
 theorem irreducible_X_pow_four_sub_X_pow_three_sub_X_sq_sub_X_add_one :
     Irreducible (X ^ 4 - X ^ 3 - X ^ 2 - X + 1 : ℚ[X]) := by
   have : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
@@ -187,9 +194,9 @@ theorem irreducible_X_pow_four_sub_X_pow_three_sub_X_sq_sub_X_add_one :
     (Monic.irreducible_of_irreducible_map (Int.castRingHom (ZMod 2)) _ hmonic (hmod ▸ hirr))
   simpa using this
 
-/-- The quartic `X⁴ - X³ - X² - X + 1` has a complex root on the unit circle: if
-`4c² - 2c - 3 = 0` with `-1 < c < 0`, then `c + i √(1 - c²)` is a root of `X² - 2cX + 1`, which
-divides the quartic. -/
+/-- The quartic $`X^4 - X^3 - X^2 - X + 1` has a complex root on the unit circle: if
+$`4c^2 - 2c - 3 = 0` with $`-1 < c < 0`, then $`c + i \sqrt{1 - c^2}` is a root of $`X^2 - 2cX + 1`,
+which divides the quartic. -/
 private theorem exists_root_norm_eq_one :
     ∃ z : ℂ, z ^ 4 - z ^ 3 - z ^ 2 - z + 1 = 0 ∧ ‖z‖ = 1 := by
   have hcont : ContinuousOn (fun c : ℝ ↦ 4 * c ^ 2 - 2 * c - 3) (Set.Icc (-1) (-1 / 2)) := by
@@ -208,8 +215,8 @@ private theorem exists_root_norm_eq_one :
   · linear_combination (z ^ 2 - (1 - 2 * c) * z + 1) * hz + z ^ 2 * hc0'
   · rw [Complex.norm_add_mul_I, Real.sq_sqrt hc2, add_sub_cancel, Real.sqrt_one]
 
-/-- The quartic `X⁴ - X³ - X² - X + 1` has a real root greater than `1`, since it is negative at
-`1` and positive at `2`. -/
+/-- The quartic $`X^4 - X^3 - X^2 - X + 1` has a real root greater than $`1`, since it is negative
+at $`1` and positive at $`2`. -/
 private theorem exists_root_one_lt :
     ∃ r : ℝ, 1 < r ∧ r ^ 4 - r ^ 3 - r ^ 2 - r + 1 = 0 := by
   have hcont : ContinuousOn (fun r : ℝ ↦ r ^ 4 - r ^ 3 - r ^ 2 - r + 1) (Set.Icc 1 2) := by
@@ -218,9 +225,9 @@ private theorem exists_root_one_lt :
     (show (0 : ℝ) ∈ Set.Ioo _ _ by norm_num)
   exact ⟨r, hr.1, hr0⟩
 
-/-- No root of the irreducible quartic `X⁴ - X³ - X² - X + 1`, in any field of characteristic
-zero, is a Weil number: among its complex conjugates are a number of absolute value `1` and a
-real number greater than `1`. -/
+/-- No root of the irreducible quartic $`X^4 - X^3 - X^2 - X + 1`, in any field of characteristic
+zero, is a Weil number: among its complex conjugates are a number of absolute value $`1` and a
+real number greater than $`1`. -/
 theorem not_isWeilNumber_of_aeval_X_pow_four_sub_X_pow_three_sub_X_sq_sub_X_add_one_eq_zero
     {α : K} (hα : aeval α (X ^ 4 - X ^ 3 - X ^ 2 - X + 1 : ℚ[X]) = 0) : ¬IsWeilNumber q n α := by
   intro h

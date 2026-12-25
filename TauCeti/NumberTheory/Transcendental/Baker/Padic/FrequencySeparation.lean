@@ -10,19 +10,21 @@ public import TauCeti.NumberTheory.Padics.Exp.Disc
 import Mathlib.Analysis.Normed.Algebra.Ultra
 import TauCeti.Analysis.Normed.Group.Ultra
 
+set_option doc.verso true
+
 /-!
 # Separation of frequencies in a p-adic exponential polynomial
 
-For points `x i` of the exponential disc, consider the frequencies `∑ i, t i • x i` with
-integer coordinates between zero and `D`. If the exponentials come from elements of a number
+For points $`x(i)` of the exponential disc, consider the frequencies $`\sum_i t(i) \cdot x(i)` with
+integer coordinates between zero and $`D`. If the exponentials come from elements of a number
 field with a common denominator and a house bound, Liouville's inequality gives an explicit
 lower bound on the distance between distinct frequencies. This bound controls the denominators
 in Hermite interpolation at the frequencies of Baker's auxiliary function.
 
 ## References
 
-* A. Baker, *Transcendental Number Theory*, Chapter 2.
-* B. Rousseau, *Théorème de Baker–Brumer sur les unités d'un corps de nombres algébriques*,
+* A. Baker, _Transcendental Number Theory_, Chapter 2.
+* B. Rousseau, _Théorème de Baker–Brumer sur les unités d'un corps de nombres algébriques_,
   Séminaire de théorie des nombres de Bordeaux (1968–1969), exposé 11.
 -/
 
@@ -30,11 +32,13 @@ public section
 
 open Finset NormedSpace TauCeti
 
-/-- **Frequency separation.** Let `x i` lie in the exponential disc and let `exp (x i) = σ (α i)`,
-where the `δ * α i` are algebraic integers of house at most `G ≥ δ > 0` in a number field `K`.
-The sums with distinct exponent vectors in `{0,…,D}^ι` are separated by at least
-`((2 * G ^ (card ι * D)) ^ [K : ℚ])⁻¹`. Independence over `ℕ` expresses injectivity of the sums
-with natural coefficients. For rationally independent points use `hli.restrict_scalars' ℕ`. -/
+/-- *Frequency separation.* Let $`x(i)` lie in the exponential disc and let
+$`\exp(x(i)) = \sigma(\alpha(i))`, where the $`\delta \cdot \alpha(i)` are algebraic integers of
+house at most $`G \ge \delta > 0` in a number field {lean}`K`. The sums with distinct exponent
+vectors in $`\{0,\dots,D\}^\iota` are separated by at least
+$`\left(\left(2 \cdot G^{\operatorname{card}(\iota) \cdot D}\right)^{[K : \mathbb{Q}]}\right)^{-1}`.
+Independence over $`\mathbb{N}` expresses injectivity of the sums with natural coefficients. For
+rationally independent points use {lean}`hli.restrict_scalars' ℕ`. -/
 theorem LinearIndependent.inv_pow_le_norm_sub_sum_nsmul
     {p : ℕ} [Fact p.Prime] {L : Type*} [NormedField L] [NormedAlgebra ℚ_[p] L] [CompleteSpace L]
     {ι : Type*} [Fintype ι] {x : ι → L} (hli : LinearIndependent ℕ x)

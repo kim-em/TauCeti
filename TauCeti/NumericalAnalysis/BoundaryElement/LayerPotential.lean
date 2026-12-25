@@ -12,57 +12,66 @@ import TauCeti.Analysis.InnerProductSpace.Harmonic.Basic
 import TauCeti.MeasureTheory.Integral.DistRpow
 import TauCeti.MeasureTheory.Integral.Kernel.Potential
 import TauCeti.MeasureTheory.Measure.Typeclasses.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The layer potentials of the Laplace equation
 
-Let `Φ = TauCeti.laplaceFundamentalSolution F` be the fundamental solution of the negative
-Laplacian on a real inner product space `F` of dimension `m = 2` (the plane) or `m = 3` (space),
-and `G = TauCeti.divergenceKernel volume` the field `z / (ω ‖z‖^m)`, `ω` the area of the unit
-sphere, so that `∇Φ = -G`. This file defines the double-layer kernel
+Let $`\Phi` = {name}`TauCeti.laplaceFundamentalSolution` applied to $`F` be the fundamental solution
+of the negative Laplacian on a real inner product space $`F` of dimension $`m = 2` (the plane) or
+$`m = 3` (space), and $`G` = {name}`TauCeti.divergenceKernel` applied to
+{name}`MeasureTheory.volume` the field $`z / (\omega \|z\|^m)`, $`\omega` the area of the unit
+sphere, so that $`\nabla\Phi = -G`. This file defines the double-layer kernel
 
-`∂Φ(x - y)/∂ν(y) = ⟪ν y, G (x - y)⟫ = ⟪ν y, x - y⟫ / (ω ‖x - y‖^m)`,
+$`\frac{\partial\Phi(x - y)}{\partial\nu(y)} = \langle \nu(y), G(x - y)\rangle = \frac{\langle \nu(y), x - y\rangle}{\omega \|x - y\|^m}`,
 
-the derivative of `Φ(x - y)` at the source point `y` in the direction of a vector field `ν` (the
-normal of a surface), and the single- and double-layer potentials of a density `φ` against a
-measure `σ` (the surface measure of a boundary):
+the derivative of $`\Phi(x - y)` at the source point $`y` in the direction of a vector field $`\nu`
+(the normal of a surface), and the single- and double-layer potentials of a density $`\varphi`
+against a measure $`\sigma` (the surface measure of a boundary):
 
-`S φ x = ∫ Φ(x - y) φ y dσ(y)`, `D φ x = ∫ ∂Φ(x - y)/∂ν(y) φ y dσ(y)`.
+$`S\varphi(x) = \int \Phi(x - y) \varphi(y) \, d\sigma(y)`,
+$`D\varphi(x) = \int \frac{\partial\Phi(x - y)}{\partial\nu(y)} \varphi(y) \, d\sigma(y)`.
 
-The kernels vanish at coincident points (`log 0 = 0` and `0⁻¹ = 0`). The main results are that
-both potentials are harmonic off every compact set carrying `σ`, and that the single-layer
+The kernels vanish at coincident points ($`\log 0 = 0` and $`0^{-1} = 0`). The main results are that
+both potentials are harmonic off every compact set carrying $`\sigma`, and that the single-layer
 potential is continuous on the whole space, across the carrier as well, when the balls of radius
-`r` centred on the carrier have mass at most `C rᵅ` with `α > m - 2` and the density is bounded.
-The surface measure of a bounded `C²` boundary satisfies this growth bound with `α = m - 1`.
-These are the starting point of the jump relations and of the boundary integral equations of
-potential theory, where `σ` is the surface measure of a bounded boundary.
+$`r` centred on the carrier have mass at most $`C r^{\alpha}` with $`\alpha > m - 2` and the density
+is bounded. The surface measure of a bounded $`C^2` boundary satisfies this growth bound with
+$`\alpha = m - 1`. These are the starting point of the jump relations and of the boundary integral
+equations of potential theory, where $`\sigma` is the surface measure of a bounded boundary.
 
-The continuity is proved by truncating `Φ` at radius `δ` to the continuous kernel
-`Φ_δ(z) = Φ(z')` with `‖z'‖ = max ‖z‖ δ`. By the growth bound the `L¹(σ)` distance between
-`Φ(x - ·)` and `Φ_δ(x - ·)` is `O(δ^(α - s))` uniformly in `x`, for any `m - 2 < s < α`, so `S φ`
-is a uniform limit of continuous potentials.
+The continuity is proved by truncating $`\Phi` at radius $`\delta` to the continuous kernel
+$`\Phi_{\delta}(z) = \Phi(z')` with $`\|z'\| = \max \|z\| \delta`. By the growth bound the
+$`L^1(\sigma)` distance between $`\Phi(x - \cdot)` and $`\Phi_{\delta}(x - \cdot)` is
+$`O(\delta^{\alpha - s})` uniformly in $`x`, for any $`m - 2 < s < \alpha`, so $`S \varphi` is a
+uniform limit of continuous potentials.
 
 ## Main declarations
 
-* `TauCeti.doubleLayerKernel`: the double-layer kernel;
-  `TauCeti.doubleLayerKernel_eq_inner_div`: its explicit form, and
-  `TauCeti.doubleLayerKernel_eq_fderiv`: it is the derivative of `Φ(x - ·)` at the source point.
-* `TauCeti.singleLayerPotential`, `TauCeti.doubleLayerPotential`: the layer potentials, and
-  `TauCeti.adjointDoubleLayer`: the adjoint double-layer operator, with the transposed kernel.
-* `TauCeti.harmonicOnNhd_singleLayerPotential`, `TauCeti.harmonicOnNhd_doubleLayerPotential`:
-  the potentials are harmonic off a compact set carrying the measure.
-* `TauCeti.integrable_laplaceFundamentalSolution_sub_mul`: under a growth bound on the measure
-  the single-layer integrand is integrable at every point, including points of the carrier.
-* `TauCeti.continuous_singleLayerPotential`: under the same bound the single-layer potential is
-  continuous on the whole space.
+* {forward}`TauCeti.doubleLayerKernel`: the double-layer kernel;
+  {forward}`TauCeti.doubleLayerKernel_eq_inner_div`: its explicit form, and
+  {forward}`TauCeti.doubleLayerKernel_eq_fderiv`: it is the derivative of $`\Phi(x - \cdot)` at the
+  source point.
+* {forward}`TauCeti.singleLayerPotential`, {forward}`TauCeti.doubleLayerPotential`: the layer
+  potentials, and {forward}`TauCeti.adjointDoubleLayer`: the adjoint double-layer operator, with the
+  transposed kernel.
+* {forward}`TauCeti.harmonicOnNhd_singleLayerPotential`,
+  {forward}`TauCeti.harmonicOnNhd_doubleLayerPotential`: the potentials are harmonic off a compact
+  set carrying the measure.
+* {forward}`TauCeti.integrable_laplaceFundamentalSolution_sub_mul`: under a growth bound on the
+  measure the single-layer integrand is integrable at every point, including points of the carrier.
+* {forward}`TauCeti.continuous_singleLayerPotential`: under the same bound the single-layer
+  potential is continuous on the whole space.
 
 ## References
 
-* R. Kress, *Linear Integral Equations*, 3rd ed., Springer, 2014: Definition 6.14 and the remark
+* R. Kress, _Linear Integral Equations_, 3rd ed., Springer, 2014: Definition 6.14 and the remark
   after it (the potentials are harmonic off the boundary), Theorem 6.15 (continuity of the
   single-layer potential), Theorem 6.19 (the jump relation of the normal derivative of the
   single-layer potential, the purpose of the adjoint double-layer operator).
-* S. A. Sauter and C. Schwab, *Boundary Element Methods*, Springer, 2011, (3.4)–(3.5).
+* S. A. Sauter and C. Schwab, _Boundary Element Methods_, Springer, 2011, (3.4)–(3.5).
 -/
 
 public section
@@ -82,14 +91,16 @@ section DoubleLayerKernel
 
 variable [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
 
-/-- **The double-layer kernel** `∂Φ(x - y)/∂ν(y) = ⟪ν y, G (x - y)⟫`, with
-`G = TauCeti.divergenceKernel volume`; explicitly `⟪ν y, x - y⟫ / (ω ‖x - y‖^m)`
-(`TauCeti.doubleLayerKernel_eq_inner_div`), the dipole in the direction `ν y` evaluated at
-`x - y`. In the plane and in space it is the derivative of the fundamental solution `Φ(x - ·)` at
-the source point `y` in the direction `ν y` (`TauCeti.doubleLayerKernel_eq_fderiv`). For `ν` the
-outer normal of a surface it is the kernel of the double-layer potential; exchanging `x` and `y`
-gives the kernel of its adjoint, with the normal taken at the target point. It vanishes at
-coincident points. -/
+/-- *The double-layer kernel*
+$`\frac{\partial\Phi(x - y)}{\partial\nu(y)} = \langle \nu(y), G(x - y)\rangle`, with $`G` =
+{name}`TauCeti.divergenceKernel` applied to {name}`MeasureTheory.volume`; explicitly
+$`\langle \nu(y), x - y\rangle / (\omega \|x - y\|^m)`
+({forward}`TauCeti.doubleLayerKernel_eq_inner_div`), the dipole in the direction {lean}`ν y`
+evaluated at $`x - y`. In the plane and in space it is the derivative of the fundamental solution
+$`\Phi(x - \cdot)` at the source point {lean}`y` in the direction {lean}`ν y`
+({forward}`TauCeti.doubleLayerKernel_eq_fderiv`). For {lean}`ν` the outer normal of a surface it is
+the kernel of the double-layer potential; exchanging {lean}`x` and {lean}`y` gives the kernel of its
+adjoint, with the normal taken at the target point. It vanishes at coincident points. -/
 def doubleLayerKernel (ν : F → F) (x y : F) : ℝ :=
   ⟪ν y, divergenceKernel volume (x - y)⟫
 
@@ -97,9 +108,9 @@ theorem doubleLayerKernel_def (ν : F → F) (x y : F) :
     doubleLayerKernel ν x y = ⟪ν y, divergenceKernel volume (x - y)⟫ := by
   rw [doubleLayerKernel]
 
-/-- **The explicit double-layer kernel** `⟪ν y, x - y⟫ / (ω ‖x - y‖^m)`, where `ω` is the area of
-the unit sphere: `2π` in the plane and `4π` in space (`TauCeti.roundSphereVolume_one`,
-`TauCeti.roundSphereVolume_two`). -/
+/-- *The explicit double-layer kernel* $`\langle \nu(y), x - y\rangle / (\omega \|x - y\|^m)`, where
+$`\omega` is the area of the unit sphere: $`2\pi` in the plane and $`4\pi` in space
+({name}`TauCeti.roundSphereVolume_one`, {name}`TauCeti.roundSphereVolume_two`). -/
 theorem doubleLayerKernel_eq_inner_div [Nontrivial F] (ν : F → F) (x y : F) :
     doubleLayerKernel ν x y =
       ⟪ν y, x - y⟫ / (roundSphereVolume (finrank ℝ F - 1) * ‖x - y‖ ^ finrank ℝ F) := by
@@ -107,13 +118,14 @@ theorem doubleLayerKernel_eq_inner_div [Nontrivial F] (ν : F → F) (x y : F) :
   simp [inner_smul_right, Real.rpow_neg (norm_nonneg _), div_eq_mul_inv]
   ring
 
-/-- The double-layer kernel takes the junk value `0` at coincident points. -/
+/-- The double-layer kernel takes the junk value $`0` at coincident points. -/
 @[simp]
 theorem doubleLayerKernel_self (ν : F → F) (x : F) : doubleLayerKernel ν x x = 0 := by
   simp [doubleLayerKernel]
 
-/-- **The double-layer kernel is the normal derivative of the fundamental solution at the source
-point**: `∂Φ(x - y)/∂ν(y)` is the derivative of `Φ(x - ·)` at `y` in the direction `ν y`. -/
+/-- *The double-layer kernel is the normal derivative of the fundamental solution at the source
+point*: $`\partial\Phi(x - y)/\partial\nu(y)` is the derivative of $`\Phi(x - \cdot)` at {lean}`y`
+in the direction {lean}`ν y`. -/
 theorem doubleLayerKernel_eq_fderiv (hF : finrank ℝ F = 2 ∨ finrank ℝ F = 3) (ν : F → F)
     {x y : F} (hxy : x ≠ y) :
     doubleLayerKernel ν x y =
@@ -124,13 +136,15 @@ theorem doubleLayerKernel_eq_fderiv (hF : finrank ℝ F = 2 ∨ finrank ℝ F = 
   rw [h.fderiv, doubleLayerKernel]
   simp [real_inner_comm (ν y)]
 
-/-- The double-layer kernel `∂Φ(x - y)/∂ν(y)` is the dipole in the fixed direction `ν y`,
-evaluated at `x - y`. -/
+/-- The double-layer kernel $`\partial\Phi(x - y)/\partial\nu(y)` is the dipole in the fixed
+direction {lean}`ν y`, evaluated at $`x - y`. -/
 private theorem doubleLayerKernel_eq_const_sub (ν : F → F) (x y : F) :
     doubleLayerKernel ν x y = doubleLayerKernel (fun _ ↦ ν y) (x - y) 0 := by
   simp only [doubleLayerKernel, sub_zero]
 
-/-- For a fixed direction `n`, the dipole `z ↦ ⟪n, z⟫ / (ω ‖z‖^m)` is harmonic off the origin. -/
+/-- For a fixed direction {lean}`n`, the dipole $`z \mapsto \langle n, z\rangle / (\omega \|z\|^m)`
+is harmonic off the origin.
+-/
 private theorem harmonicAt_doubleLayerKernel_const (n : F) {z : F} (hz : z ≠ 0) :
     HarmonicAt (fun z ↦ doubleLayerKernel (fun _ ↦ n) z 0) z := by
   have h := (harmonicAt_inner_mul_norm_rpow_neg_finrank n hz).const_smul
@@ -141,7 +155,7 @@ private theorem harmonicAt_doubleLayerKernel_const (n : F) {z : F} (hz : z ≠ 0
     inner_smul_right, inner_smul_right]
   ring
 
-/-- **The double-layer kernel is harmonic in the target point** off the source point, in every
+/-- *The double-layer kernel is harmonic in the target point* off the source point, in every
 dimension. -/
 theorem harmonicOnNhd_doubleLayerKernel (ν : F → F) (y : F) :
     HarmonicOnNhd (fun x ↦ doubleLayerKernel ν x y) {y}ᶜ := by
@@ -152,9 +166,10 @@ theorem harmonicOnNhd_doubleLayerKernel (ν : F → F) (y : F) :
   ext w
   exact doubleLayerKernel_eq_const_sub ν w y
 
-/-- **The double-layer potential** `D φ x = ∫ ∂Φ(x - y)/∂ν(y) φ y dσ(y)` of a density `φ`
-against a measure `σ`, for a vector field `ν`, typically the outer normal of a boundary carrying
-the surface measure `σ` (Kress, Definition 6.14). -/
+/-- *The double-layer potential*
+$`D\varphi(x) = \int \frac{\partial\Phi(x - y)}{\partial\nu(y)} \varphi(y) \, d\sigma(y)` of a
+density {lean}`φ` against a measure {lean}`σ`, for a vector field {lean}`ν`, typically the outer
+normal of a boundary carrying the surface measure {lean}`σ` (Kress, Definition 6.14). -/
 def doubleLayerPotential (σ : Measure F) (ν : F → F) (φ : F → ℝ) (x : F) : ℝ :=
   ∫ y, doubleLayerKernel ν x y * φ y ∂σ
 
@@ -162,16 +177,18 @@ theorem doubleLayerPotential_def (σ : Measure F) (ν : F → F) (φ : F → ℝ
     doubleLayerPotential σ ν φ x = ∫ y, doubleLayerKernel ν x y * φ y ∂σ := by
   rw [doubleLayerPotential]
 
-/-- **The adjoint double-layer operator** `φ ↦ ∫ ∂Φ(x - y)/∂ν(x) φ y dσ(y)`, the double-layer
-kernel with the two points exchanged, so that the normal is taken at the target point `x`. Its
-kernel is the transpose of the kernel of `TauCeti.doubleLayerPotential`, of which it is the formal
-adjoint. Kress's operator `K'` has an additional factor `2`, so this operator is `K' / 2`.
+/-- *The adjoint double-layer operator*
+$`\varphi \mapsto \int \frac{\partial\Phi(x - y)}{\partial\nu(x)} \varphi(y) \, d\sigma(y)`, the
+double-layer kernel with the two points exchanged, so that the normal is taken at the target point
+{lean}`x`. Its kernel is the transpose of the kernel of {name}`TauCeti.doubleLayerPotential`, of
+which it is the formal adjoint. Kress's operator $`K'` has an additional factor $`2`, so this
+operator is $`K' / 2`.
 
-It is meant for the surface measure `σ` and the outer unit normal `ν` of a compact `C²` boundary.
-In that setting Kress, Theorem 6.19, shows that the normal derivative of the single-layer
-potential of a continuous density `φ` has the limits `adjointDoubleLayer σ ν φ - φ / 2` from the
-outside and `adjointDoubleLayer σ ν φ + φ / 2` from the inside. This jump relation is not proved
-here. -/
+It is meant for the surface measure {lean}`σ` and the outer unit normal {lean}`ν` of a compact
+$`C^2` boundary. In that setting Kress, Theorem 6.19, shows that the normal derivative of the
+single-layer potential of a continuous density {lean}`φ` has the limits
+{lean}`adjointDoubleLayer σ ν φ - φ / 2` from the outside and
+{lean}`adjointDoubleLayer σ ν φ + φ / 2` from the inside. This jump relation is not proved here. -/
 def adjointDoubleLayer (σ : Measure F) (ν : F → F) (φ : F → ℝ) (x : F) : ℝ :=
   ∫ y, doubleLayerKernel ν y x * φ y ∂σ
 
@@ -183,8 +200,9 @@ end DoubleLayerKernel
 
 /-! ### The single-layer potential -/
 
-/-- **The single-layer potential** `S φ x = ∫ Φ(x - y) φ y dσ(y)` of a density `φ` against a
-measure `σ`, typically the surface measure of a boundary (Kress, Definition 6.14). -/
+/-- *The single-layer potential* $`S\varphi(x) = \int \Phi(x - y) \varphi(y) \, d\sigma(y)` of a
+density {lean}`φ` against a measure {lean}`σ`, typically the surface measure of a boundary (Kress,
+Definition 6.14). -/
 def singleLayerPotential [MeasurableSpace F] (σ : Measure F) (φ : F → ℝ) (x : F) : ℝ :=
   ∫ y, laplaceFundamentalSolution F (x - y) * φ y ∂σ
 
@@ -198,17 +216,20 @@ section Harmonic
 
 variable [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] {σ : Measure F} {K : Set F}
 
-/-- **The single-layer potential is harmonic off the boundary** in the plane and in space: for a
-measure `σ` carried by a compact set `K` and an integrable density `φ`, the potential `S φ` is
-harmonic on the complement of `K` (Kress, the remark after Definition 6.14). -/
+/-- *The single-layer potential is harmonic off the boundary* in the plane and in space: for a
+measure {lean}`σ` carried by a compact set {lean}`K` and an integrable density {lean}`φ`, the
+potential $`S \varphi` is harmonic on the complement of {lean}`K` (Kress, the remark after
+Definition 6.14). -/
 theorem harmonicOnNhd_singleLayerPotential (hF : finrank ℝ F = 2 ∨ finrank ℝ F = 3)
     (hK : IsCompact K) (hσ : σ Kᶜ = 0) {φ : F → ℝ} (hφ : Integrable φ σ) :
     HarmonicOnNhd (singleLayerPotential σ φ) Kᶜ :=
   harmonicOnNhd_integral_comp_sub_mul (fun _ hz ↦ harmonicAt_laplaceFundamentalSolution hF hz)
     hK hσ hφ
 
-/-- The double-layer kernel against a density, expanded in an orthonormal basis `b` into dipoles
-in the fixed directions `b i`: `∂Φ(x - y)/∂ν(y) φ y = ∑ᵢ ∂Φ(x - y)/∂bᵢ ⟪b i, φ y • ν y⟫`. -/
+/-- The double-layer kernel against a density, expanded in an orthonormal basis {lean}`b` into
+dipoles in the fixed directions $`b(i)`:
+$`\frac{\partial\Phi(x - y)}{\partial\nu(y)} \varphi(y) = \sum_i \frac{\partial\Phi(x - y)}{\partial b_i} \langle b(i), \varphi(y) \cdot \nu(y)\rangle`.
+-/
 private theorem doubleLayerKernel_mul_eq_sum {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ F)
     (ν : F → F) (φ : F → ℝ) (x y : F) :
     doubleLayerKernel ν x y * φ y =
@@ -219,10 +240,10 @@ private theorem doubleLayerKernel_mul_eq_sum {ι : Type*} [Fintype ι] (b : Orth
   rw [real_inner_comm (ν y) (b i)]
   ring
 
-/-- **The double-layer potential is harmonic off the boundary**: for a measure `σ` carried by a
-compact set `K`, a density `φ` and a vector field `ν` with `φ • ν` integrable, the potential
-`D φ` is harmonic on the complement of `K` (Kress, the remark after Definition 6.14). This holds
-in every dimension. -/
+/-- *The double-layer potential is harmonic off the boundary*: for a measure {lean}`σ` carried by a
+compact set {lean}`K`, a density {lean}`φ` and a vector field {lean}`ν` with $`\varphi \cdot \nu`
+integrable, the potential $`D \varphi` is harmonic on the complement of {lean}`K` (Kress, the remark
+after Definition 6.14). This holds in every dimension. -/
 theorem harmonicOnNhd_doubleLayerPotential (hK : IsCompact K) (hσ : σ Kᶜ = 0) {φ : F → ℝ}
     {ν : F → F} (hφν : Integrable (fun y ↦ φ y • ν y) σ) :
     HarmonicOnNhd (doubleLayerPotential σ ν φ) Kᶜ := by
@@ -259,7 +280,8 @@ open Filter
 open scoped Topology
 
 variable (F) in
-/-- The radial profile of the fundamental solution, `Φ z = laplaceProfile F ‖z‖`. -/
+/-- The radial profile of the fundamental solution, $`\Phi(z)` = {name}`laplaceProfile` applied to
+$`F` and $`\|z\|`. -/
 private def laplaceProfile (r : ℝ) : ℝ :=
   if finrank ℝ F = 2 then -(2 * π)⁻¹ * Real.log r else (4 * π * r)⁻¹
 
@@ -274,8 +296,8 @@ private theorem continuousOn_laplaceProfile : ContinuousOn (laplaceProfile F) (I
   · exact (continuousOn_const.mul continuousOn_id).inv₀ fun r (hr : 0 < r) ↦
       mul_ne_zero (by positivity) hr.ne'
 
-/-- Near the pole the profile of the fundamental solution is at most a multiple of `r ^ (-s)`
-for every `s > m - 2`. -/
+/-- Near the pole the profile of the fundamental solution is at most a multiple of $`r^{-s}`
+for every $`s > m - 2`. -/
 private theorem exists_abs_laplaceProfile_le (hF : finrank ℝ F = 2 ∨ finrank ℝ F = 3) {s : ℝ}
     (hs : (finrank ℝ F : ℝ) - 2 < s) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ r, 0 < r → r ≤ 1 → |laplaceProfile F r| ≤ A * r ^ (-s) := by
@@ -286,8 +308,9 @@ private theorem exists_abs_laplaceProfile_le (hF : finrank ℝ F = 2 ∨ finrank
   rw [← laplaceFundamentalSolution_eq_laplaceProfile]
   exact hΦ z hr1
 
-/-- The fundamental solution truncated at radius `δ`, `Φ_δ z = ψ (max ‖z‖ δ)` for the radial
-profile `ψ`: for `δ > 0` it is continuous and it agrees with `Φ` off the ball of radius `δ`. -/
+/-- The fundamental solution truncated at radius {lean}`δ`,
+$`\Phi_{\delta} z = \psi (\max \|z\| \delta)` for the radial profile $`\psi`: for $`\delta > 0` it
+is continuous and it agrees with $`\Phi` off the ball of radius {lean}`δ`. -/
 private def truncatedLaplace (δ : ℝ) (z : F) : ℝ := laplaceProfile F (max ‖z‖ δ)
 
 private theorem continuous_truncatedLaplace {δ : ℝ} (hδ : 0 < δ) :
@@ -297,10 +320,11 @@ private theorem continuous_truncatedLaplace {δ : ℝ} (hδ : 0 < δ) :
 variable [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] {σ : Measure F} {K : Set F}
 
 omit [FiniteDimensional ℝ F] in
-/-- **The truncation error is uniformly small.** If the balls of radius at most `ρ` have mass at
-most `C rᵅ` and the profile is at most `A r^(-s)` near the pole, `0 ≤ s < α`, then for every
-`0 < δ ≤ min ρ 1` the kernels `Φ` and `Φ_δ` differ by at most `C A (c + 1) δ^(α - s)` in
-`L¹(σ)` with pole at any point, where `c = 2^s / (1 - 2^(s - α))`. -/
+/-- *The truncation error is uniformly small.* If the balls of radius at most {lean}`ρ` have mass at
+most $`C r^{\alpha}` and the profile is at most $`A r^{-s}` near the pole, $`0 \le s < \alpha`, then
+for every $`0 < \delta \le \min \rho 1` the kernels $`\Phi` and $`\Phi_{\delta}` differ by at most
+$`C A (c + 1) \delta^{\alpha - s}` in $`L^1(\sigma)` with pole at any point, where
+$`c = 2^s / (1 - 2^{s - \alpha})`. -/
 private theorem lintegral_enorm_sub_truncatedLaplace_le {C : ℝ≥0∞} {A s α ρ δ : ℝ}
     (hA : 0 ≤ A) (hprof : ∀ r, 0 < r → r ≤ 1 → |laplaceProfile F r| ≤ A * r ^ (-s))
     (hs : 0 ≤ s) (hsα : s < α)
@@ -358,10 +382,10 @@ private theorem lintegral_enorm_sub_truncatedLaplace_le {C : ℝ≥0∞} {A s α
           hsum]
 
 omit [FiniteDimensional ℝ F] in
-/-- **The truncated kernels approximate the fundamental solution uniformly** against a bounded
-density and a measure with a growth bound of order `α > m - 2` on its balls centred in a compact
-carrier: for every `ε > 0` and all small `δ > 0`, the `L¹(σ)` truncation error is below `ε` with
-pole at every point. -/
+/-- *The truncated kernels approximate the fundamental solution uniformly* against a bounded density
+and a measure with a growth bound of order $`\alpha > m - 2` on its balls centred in a compact
+carrier: for every $`\varepsilon > 0` and all small $`\delta > 0`, the $`L^1(\sigma)` truncation
+error is below {lean}`ε` with pole at every point. -/
 private theorem eventually_lintegral_enorm_sub_truncatedLaplace_mul_lt
     (hF : finrank ℝ F = 2 ∨ finrank ℝ F = 3) (hσ : σ Kᶜ = 0) {C : ℝ≥0} {α R : ℝ}
     (hα : (finrank ℝ F : ℝ) - 2 < α) (hR : 0 < R)
@@ -435,11 +459,12 @@ private theorem continuous_integral_truncatedLaplace_mul (hK : IsCompact K) (hσ
   rw [norm_mul]
   exact mul_le_mul hxy hy (norm_nonneg _) ((norm_nonneg _).trans hxy)
 
-/-- **The single-layer integrand is integrable at every point**, on the boundary as well as off
-it: for a bounded density `φ` and a measure `σ` carried by a compact set `K` whose balls centred
-in `K` of radius `0 < r ≤ R` have mass at most `C rᵅ`, with `α > m - 2`, the function
-`y ↦ Φ(x - y) φ y` is `σ`-integrable for every `x`, in the plane and in space. The surface
-measure of a `C²` boundary satisfies the growth bound with `α = m - 1` (Kress, Theorem 6.15). -/
+/-- *The single-layer integrand is integrable at every point*, on the boundary as well as off it:
+for a bounded density {lean}`φ` and a measure {lean}`σ` carried by a compact set {lean}`K` whose
+balls centred in {lean}`K` of radius $`0 < r \le R` have mass at most $`C r^{\alpha}`, with
+$`\alpha > m - 2`, the function $`y \mapsto \Phi(x - y) \varphi y` is {lean}`σ`-integrable for every
+{lean}`x`, in the plane and in space. The surface measure of a $`C^2` boundary satisfies the growth
+bound with $`\alpha = m - 1` (Kress, Theorem 6.15). -/
 theorem integrable_laplaceFundamentalSolution_sub_mul (hF : finrank ℝ F = 2 ∨ finrank ℝ F = 3)
     (hK : IsCompact K) (hσ : σ Kᶜ = 0) {C : ℝ≥0} {α R : ℝ} (hα : (finrank ℝ F : ℝ) - 2 < α)
     (hR : 0 < R)
@@ -458,11 +483,13 @@ theorem integrable_laplaceFundamentalSolution_sub_mul (hF : finrank ℝ F = 2 �
   simp only [Pi.add_apply]
   ring
 
-/-- **The single-layer potential is continuous on the whole space**, across its carrier as well
-as off it, in the plane and in space: for a bounded density `φ` and a measure `σ` carried by a
-compact set `K` whose balls centred in `K` of radius `0 < r ≤ R` have mass at most `C rᵅ`, with
-`α > m - 2`, the potential `S φ` is continuous. The surface measure of a `C²` boundary satisfies
-the growth bound with `α = m - 1`, and this is Kress, Theorem 6.15. -/
+/-- *The single-layer potential is continuous on the whole space*, across its carrier as well as off
+it, in the plane and in space: for a bounded density {lean}`φ` and a measure {lean}`σ` carried by a
+compact set {lean}`K` whose balls centred in {lean}`K` of radius $`0 < r \le R` have mass at most
+$`C r^{\alpha}`, with $`\alpha > m - 2`, the potential $`S \varphi` is continuous. The surface
+measure of a $`C^2` boundary satisfies the growth bound with $`\alpha = m - 1`, and this is Kress,
+Theorem 6.15.
+-/
 theorem continuous_singleLayerPotential (hF : finrank ℝ F = 2 ∨ finrank ℝ F = 3)
     (hK : IsCompact K) (hσ : σ Kᶜ = 0) {C : ℝ≥0} {α R : ℝ} (hα : (finrank ℝ F : ℝ) - 2 < α)
     (hR : 0 < R)

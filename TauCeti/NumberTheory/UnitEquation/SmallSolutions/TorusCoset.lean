@@ -12,6 +12,8 @@ public import TauCeti.NumberTheory.UnitEquation.Nondegenerate
 import Mathlib.LinearAlgebra.LinearIndependent.Basic
 import TauCeti.Algebra.BigOperators.Ring.Finset
 
+set_option doc.verso true
+
 /-!
 # Subgroup cosets in unit-equation hyperplanes
 
@@ -25,8 +27,8 @@ the bound on the number of nondegenerate points.
 
 ## References
 
-* W. M. Schmidt, *Heights of points on subvarieties of `𝔾ₘⁿ`*, in Number Theory (Paris, 1993–1994),
-  London Math. Soc. Lecture Note Ser. 235, Cambridge Univ. Press, 1996, Theorem 4.
+* W. M. Schmidt, _Heights of points on subvarieties of $`\mathbb{G}_m^n`_, in Number Theory (Paris,
+  1993–1994), London Math. Soc. Lecture Note Ser. 235, Cambridge Univ. Press, 1996, Theorem 4.
 * J.-H. Evertse, H. P. Schlickewei, W. M. Schmidt, *Linear equations in variables which lie in a
   multiplicative group*, Ann. of Math. 155 (2002), 807–836, Proposition 11.1.
 -/
@@ -41,7 +43,7 @@ namespace TauCeti
 variable {R ι : Type*} [CommRing R] [IsDomain R] [Fintype ι]
 variable {a : ι → R} {x : ι → Rˣ} {H : Subgroup (ι → Rˣ)}
 
-/-- If a coset of a nontrivial subgroup is contained in `∑ aᵢ yᵢ = 1`, some nonempty subsum
+/-- If a coset of a nontrivial subgroup is contained in $`\sum_i a_i y_i = 1`, some nonempty subsum
 vanishes everywhere on the coset. -/
 theorem exists_subsum_eq_zero_of_coset_subset_unitEquation (hH : H ≠ ⊥)
     (h : x • (H : Set (ι → Rˣ)) ⊆ {y | ∑ i, a i * (y i : R) = 1}) :
@@ -89,7 +91,7 @@ theorem IsNondegenerateSolution.subgroup_eq_bot_of_mem_coset {y : ι → Rˣ}
   obtain ⟨I, hI, hzero⟩ := exists_subsum_eq_zero_of_coset_subset_unitEquation hH h
   exact hnd.subsum_ne_zero hI (hzero y hy)
 
-/-- When `R` has a unit other than `1`, a solution in the torus is nondegenerate exactly when
+/-- When {lean}`R` has a unit other than $`1`, a solution in the torus is nondegenerate exactly when
 every subgroup coset through it and contained in the unit-equation hyperplane is a singleton. -/
 theorem isNondegenerateSolution_iff_forall_subgroup_eq_bot [Nontrivial Rˣ]
     (hx : ∑ i, a i * (x i : R) = 1) :

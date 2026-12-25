@@ -15,27 +15,30 @@ import TauCeti.LinearAlgebra.AffineSpace.Simplex.AffineBasis
 import TauCeti.Topology.Algebra.Affine.Segment
 import TauCeti.Topology.Frontier
 import Mathlib.LinearAlgebra.AffineSpace.Simplex.Centroid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary facets of a simplicial mesh
 
-A facet of a cell of a conforming simplicial mesh of `ℝᵈ`, `d ≥ 1`, is a *boundary facet*
-(`TauCeti.SimplicialMesh.IsBoundaryFacet`) if no other cell has all of its vertices. This file
-proves that the frontier of the mesh region is exactly the union of the closed boundary facets
-(`TauCeti.SimplicialMesh.frontier_domain_eq_iUnion`).
+A facet of a cell of a conforming simplicial mesh of $`\mathbb{R}^d`, $`d \ge 1`, is a _boundary
+facet_ ({forward}`TauCeti.SimplicialMesh.IsBoundaryFacet`) if no other cell has all of its vertices.
+This file proves that the frontier of the mesh region is exactly the union of the closed boundary
+facets ({forward}`TauCeti.SimplicialMesh.frontier_domain_eq_iUnion`).
 
 That a closed boundary facet lies in the frontier
-(`TauCeti.SimplicialMesh.IsBoundaryFacet.closedInterior_subset_frontier`) is local: by
-conformity, a cell containing a point of the relative interior of a facet has all vertices of
-that facet, so near such a point of a boundary facet the mesh region is the single cell, and the
-point is on its boundary. The converse
-(`TauCeti.SimplicialMesh.exists_isBoundaryFacet_of_mem_frontier`) is global. A cell sharing a facet
-with another lies, near a point of the relative interior of that facet, on the other side of the
-facet's hyperplane, so such a point is an interior point of the mesh region. If a frontier point
+({forward}`TauCeti.SimplicialMesh.IsBoundaryFacet.closedInterior_subset_frontier`) is local: by
+conformity, a cell containing a point of the relative interior of a facet has all vertices of that
+facet, so near such a point of a boundary facet the mesh region is the single cell, and the point is
+on its boundary. The converse
+({forward}`TauCeti.SimplicialMesh.exists_isBoundaryFacet_of_mem_frontier`) is global. A cell sharing
+a facet with another lies, near a point of the relative interior of that facet, on the other side of
+the facet's hyperplane, so such a point is an interior point of the mesh region. If a frontier point
 avoided every closed boundary facet, a segment from a nearby point outside the region to a nearby
 interior point would enter the region at a frontier point; choosing the segment to avoid the faces
-of codimension two, that entry point lies in the relative interior of a facet of some cell, which
-is either a boundary facet or a shared one, and neither is possible.
+of codimension two, that entry point lies in the relative interior of a facet of some cell, which is
+either a boundary facet or a shared one, and neither is possible.
 
 The frontier of the mesh region is where zero boundary values of the discrete spaces of a
 conforming Galerkin method are imposed. Its description by boundary facets lets them be imposed
@@ -44,9 +47,9 @@ a cell.
 
 ## References
 
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer, 2008, Section 3.3, (3.3.11).
-* A. Ern and J.-L. Guermond, *Finite Elements I: Approximation and Interpolation*, Springer,
+* A. Ern and J.-L. Guermond, _Finite Elements I: Approximation and Interpolation_, Springer,
   2021, Definition 8.11.
 -/
 
@@ -62,12 +65,12 @@ variable {d : ℕ} (M : SimplicialMesh d)
 
 /-! ### Barycentric coordinates of the cells -/
 
-/-- The vertices of each cell of a mesh of `ℝᵈ` span it. -/
+/-- The vertices of each cell of a mesh of $`\mathbb{R}^d` span it. -/
 private theorem affineSpan_cell_eq_top (i : Fin M.numCells) :
     affineSpan ℝ (range (M.cell i).points) = ⊤ :=
   (M.cell i).affineSpan_eq_top finrank_euclideanSpace_fin
 
-/-- The barycentric coordinates of the cell `i`. -/
+/-- The barycentric coordinates of the cell {lean}`i`. -/
 private noncomputable abbrev bc (i : Fin M.numCells) :
     AffineBasis (Fin (d + 1)) ℝ (EuclideanSpace ℝ (Fin d)) :=
   (M.cell i).affineBasis (M.affineSpan_cell_eq_top i)
@@ -130,8 +133,8 @@ private theorem mem_cell_of_coord {i : Fin M.numCells} {j : Fin (d + 1)}
 
 variable [NeZero d]
 
-/-- The facet of the cell `i` opposite its vertex `j` is a *boundary facet* if no other cell of
-the mesh has all of its vertices. -/
+/-- The facet of the cell {lean}`i` opposite its vertex {lean}`j` is a _boundary facet_ if no other
+cell of the mesh has all of its vertices. -/
 def IsBoundaryFacet (i : Fin M.numCells) (j : Fin (d + 1)) : Prop :=
   ∀ i', i' ≠ i → ¬range ((M.cell i).faceOpposite j).points ⊆ range (M.cell i').points
 
@@ -177,9 +180,9 @@ private theorem mem_frontier_of_isBoundaryFacet {i : Fin M.numCells} {j : Fin (d
     interior_maximal hsub (isOpen_interior.inter hC.isOpen_compl) ⟨hint, hwC⟩
   exact (M.mem_interior_cell_iff.mp hwint j).ne' hwj
 
-/-- If a point of the relative interior of the facet of the cell `i` opposite `j` lies in another
-cell `i'`, then `i'` lies in the half-space where the `j`-th coordinate of `i` is nonpositive:
-otherwise the interiors of the two cells would meet near that point. -/
+/-- If a point of the relative interior of the facet of the cell {lean}`i` opposite {lean}`j` lies
+in another cell {lean}`i'`, then {lean}`i'` lies in the half-space where the {lean}`j`-th coordinate
+of {lean}`i` is nonpositive: otherwise the interiors of the two cells would meet near that point. -/
 private theorem coord_nonpos_of_mem_cell {i i' : Fin M.numCells} {j : Fin (d + 1)}
     (hi : i' ≠ i) {w : EuclideanSpace ℝ (Fin d)} (hwj : (M.bc i).coord j w = 0)
     (hw : ∀ l, l ≠ j → 0 < (M.bc i).coord l w) (hwi' : w ∈ (M.cell i').closedInterior)
@@ -215,8 +218,8 @@ private theorem coord_nonpos_of_mem_cell {i i' : Fin M.numCells} {j : Fin (d + 1
   rw [(M.cell i').interior_closedInterior (M.affineSpan_cell_eq_top i')] at hr'
   exact disjoint_left.mp (M.disjoint_interior hi) hr' hr
 
-/-- A point of the relative interior of a facet that the cell `i` shares with another cell is an
-interior point of the mesh region: the other cell lies on the other side of the facet. -/
+/-- A point of the relative interior of a facet that the cell {lean}`i` shares with another cell is
+an interior point of the mesh region: the other cell lies on the other side of the facet. -/
 private theorem mem_interior_domain_of_shared {i i' : Fin M.numCells} {j : Fin (d + 1)}
     (hi : i' ≠ i) (hF : range ((M.cell i).faceOpposite j).points ⊆ range (M.cell i').points)
     {w : EuclideanSpace ℝ (Fin d)} (hwj : (M.bc i).coord j w = 0)
@@ -308,8 +311,8 @@ private def ridgeSet : Set (EuclideanSpace ℝ (Fin d)) :=
   {y | ∃ i, y ∈ (M.cell i).closedInterior ∧
     ∃ l l', l ≠ l' ∧ (M.bc i).coord l y = 0 ∧ (M.bc i).coord l' y = 0}
 
-/-- For any point `y` outside the mesh region and any nonempty open set `U`, some segment from `y`
-to a point of `U` avoids the faces of codimension two of the cells. -/
+/-- For any point {lean}`y` outside the mesh region and any nonempty open set {lean}`U`, some
+segment from {lean}`y` to a point of {lean}`U` avoids the faces of codimension two of the cells. -/
 private theorem exists_lineMap_notMem_ridgeSet {y : EuclideanSpace ℝ (Fin d)}
     (hy : y ∉ M.domain) {U : Set (EuclideanSpace ℝ (Fin d))} (hU : IsOpen U)
     (hne : U.Nonempty) :
@@ -410,7 +413,7 @@ theorem exists_isBoundaryFacet_of_mem_frontier {x : EuclideanSpace ℝ (Fin d)}
     obtain ⟨i', hi', hF⟩ := hb
     exact hwint (M.mem_interior_domain_of_shared hi' hF hwj hw)
 
-/-- **The frontier of a mesh.** The frontier of the mesh region is the union of the closed
+/-- *The frontier of a mesh.* The frontier of the mesh region is the union of the closed
 boundary facets. -/
 theorem frontier_domain_eq_iUnion :
     frontier M.domain =

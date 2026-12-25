@@ -12,6 +12,9 @@ public import Mathlib.Order.Preorder.Finite
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Order.Bounds.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extrema, injectivity and weights on finite chains
@@ -20,39 +23,43 @@ A chain need not have a greatest element, and a finite set need not have one eit
 chain always does: comparability upgrades a maximal element to a greatest one. Dually, a minimal
 element of a finite chain is least.
 
-For these extremum results (`IsChain.exists_isGreatest`, `IsChain.exists_isLeast` and
-`Finset.exists_max_image_of_forall_comparable`) the order is an arbitrary reflexive transitive `≤`
-rather than a `Preorder`, matching the level of `Set.Finite.exists_maximal` and
-`Set.Finite.exists_minimal`, so they also apply to a relation carrying no `Preorder` instance.
-Every preorder supplies both instances. `Finset.exists_forall_of_isChain` states the greatest
-element for a reflexive transitive relation `r` written as such, for relations that are not the
-`≤` of their type.
+For these extremum results ({forward}`IsChain.exists_isGreatest`, {forward}`IsChain.exists_isLeast`
+and {forward}`Finset.exists_max_image_of_forall_comparable`) the order is an arbitrary reflexive
+transitive $`\le` rather than a {name}`Preorder`, matching the level of
+{name}`Set.Finite.exists_maximal` and {name}`Set.Finite.exists_minimal`, so they also apply to a
+relation carrying no {name}`Preorder` instance. Every preorder supplies both instances.
+{forward}`Finset.exists_forall_of_isChain` states the greatest element for a reflexive transitive
+relation $`r` written as such, for relations that are not the $`\le` of their type.
 
 The file also records that a function strictly monotone on a chain is injective on it and reflects
 the order on it; these lemmas assume a partial order on the domain. Finally, monotone Boolean
 functions on a finite chain are compared by the number of elements where they are false.
 
-If a finite family meets each chain of a strict order in at most `k` points, weights `l x`
-and `u x` bound the number of its points on a chain strictly below and strictly above `x`,
-respectively. Together with the membership indicator at `x`, they sum to `k`.
+If a finite family meets each chain of a strict order in at most $`k` points, weights $`l(x)`
+and $`u(x)` bound the number of its points on a chain strictly below and strictly above $`x`,
+respectively. Together with the membership indicator at $`x`, they sum to $`k`.
 
 ## Main results
 
-* `IsChain.exists_isGreatest`: a nonempty finite chain has a greatest element.
-* `IsChain.exists_isLeast`: a nonempty finite chain has a least element.
-* `IsChain.decidableFinset`: being a chain for a decidable relation is decidable on finite sets.
-* `IsChain.exists_embedding_mem_iff_subset`: for each set `F` in a finite chain strictly above `I`,
-  choose a representative outside `I` that first appears at `F`.
-* `IsChain.injOn_of_strictMonoOn`: a strictly monotone function is injective on a chain.
-* `IsChain.le_iff_le_of_strictMonoOn`: a strictly monotone function reflects the order on a chain.
-* `IsChain.card_filter_eq_false_lt`: if the monotone Boolean function `f` is false and `g` is true
-  at some element of a finite chain, then `g` is false at fewer elements of the chain than `f`.
-* `Finset.exists_chain_weights` constructs the weights `l` and `u`. Along a step from `x` to `y`,
-  `l` increases by at least the indicator at `x` and `u` decreases by at least the indicator at `y`.
-* `Finset.exists_forall_of_isChain`: a nonempty finite set that is a chain for a reflexive
-  transitive relation `r` has an element above all its elements for `r`.
-* `Finset.exists_max_image_of_forall_comparable`: a nonempty finite set on which a function to a
-  reflexive transitive order takes pairwise comparable values has a point where the value is
+* {forward}`IsChain.exists_isGreatest`: a nonempty finite chain has a greatest element.
+* {forward}`IsChain.exists_isLeast`: a nonempty finite chain has a least element.
+* {forward}`IsChain.decidableFinset`: being a chain for a decidable relation is decidable on finite
+  sets.
+* {forward}`IsChain.exists_embedding_mem_iff_subset`: for each set $`F` in a finite chain strictly
+  above $`I`, choose a representative outside $`I` that first appears at $`F`.
+* {forward}`IsChain.injOn_of_strictMonoOn`: a strictly monotone function is injective on a chain.
+* {forward}`IsChain.le_iff_le_of_strictMonoOn`: a strictly monotone function reflects the order on a
+  chain.
+* {forward}`IsChain.card_filter_eq_false_lt`: if the monotone Boolean function $`f` is false and
+  $`g` is true at some element of a finite chain, then $`g` is false at fewer elements of the chain
+  than $`f`.
+* {forward}`Finset.exists_chain_weights` constructs the weights $`l` and $`u`. Along a step from
+  $`x` to $`y`, $`l` increases by at least the indicator at $`x` and $`u` decreases by at least the
+  indicator at $`y`.
+* {forward}`Finset.exists_forall_of_isChain`: a nonempty finite set that is a chain for a reflexive
+  transitive relation $`r` has an element above all its elements for $`r`.
+* {forward}`Finset.exists_max_image_of_forall_comparable`: a nonempty finite set on which a function
+  to a reflexive transitive order takes pairwise comparable values has a point where the value is
   greatest.
 -/
 
@@ -91,8 +98,8 @@ theorem IsChain.sSup_eq_bot_or_mem {α : Type*} [PartialOrder α] [OrderBot α] 
   exact Or.inr ha.1
 
 open Set Function in
-/-- Choose distinct representatives outside `I` for a finite chain strictly above `I`.
-The representative of `F` first appears at `F` in the chain. -/
+/-- Choose distinct representatives outside {lean}`I` for a finite chain strictly above {lean}`I`.
+The representative of $`F` first appears at $`F` in the chain. -/
 theorem IsChain.exists_embedding_mem_iff_subset {α : Type*} {C : Set (Set α)} {I : Set α}
     (hC : IsChain (· ⊆ ·) C) (hfin : C.Finite) (hI : ∀ F ∈ C, I ⊂ F) :
     ∃ p : C ↪ α, (∀ F, p F ∉ I) ∧ ∀ F G : C, p F ∈ G.val ↔ F.val ⊆ G.val := by
@@ -137,8 +144,9 @@ theorem IsChain.le_iff_le_of_strictMonoOn {α β : Type*} [PartialOrder α] [Pre
     · exact le_rfl
 
 open Finset in
-/-- On a finite chain `c`, if `f` is false and `g` is true at some element, then the monotone
-function `g` is false at fewer elements of `c` than the monotone function `f`. -/
+/-- On a finite chain {lean}`c`, if {lean}`f` is false and {lean}`g` is true at some element, then
+the monotone function {lean}`g` is false at fewer elements of {lean}`c` than the monotone function
+{lean}`f`. -/
 theorem IsChain.card_filter_eq_false_lt {α : Type*} [Preorder α] {c : Finset α}
     (hc : IsChain (· ≤ ·) (c : Set α)) {f g : α → Bool} (hf : Monotone f) (hg : Monotone g)
     {x : α} (hx : x ∈ c) (hfx : f x = false) (hgx : g x = true) :
@@ -153,9 +161,9 @@ theorem IsChain.card_filter_eq_false_lt {α : Type*} [Preorder α] {c : Finset �
 
 namespace Finset
 
-/-- If every chain in `s` for a strict order `r` has at most `k` elements, the membership
-indicator `w` extends to a sum `l + w + u = k` at every point. When `r x y` holds, `l`
-increases by at least `w x` and `u` decreases by at least `w y`. -/
+/-- If every chain in {lean}`s` for a strict order {lean}`r` has at most {lean}`k` elements, the
+membership indicator $`w` extends to a sum $`l + w + u = k` at every point. When $`r(x, y)` holds,
+$`l` increases by at least $`w(x)` and $`u` decreases by at least $`w(y)`. -/
 theorem exists_chain_weights {α : Type*} {r : α → α → Prop} [IsStrictOrder α r]
     {s : Finset α} [DecidablePred (· ∈ s)] {k : ℕ}
     (hs : ∀ t ⊆ s, IsChain r (t : Set α) → #t ≤ k) :
@@ -191,15 +199,15 @@ theorem exists_chain_weights {α : Type*} {r : α → α → Prop} [IsStrictOrde
   dsimp only [w] at *
   omega
 
-/-- A nonempty finite set that is a chain for a reflexive transitive relation `r` has an element
-`a` with `r b a` for all of its elements `b`. -/
+/-- A nonempty finite set that is a chain for a reflexive transitive relation {lean}`r` has an
+element $`a` with $`r(b, a)` for all of its elements $`b`. -/
 theorem exists_forall_of_isChain {α : Type*} {r : α → α → Prop} [Std.Refl r] [IsTrans α r]
     {s : Finset α} (hs : IsChain r (s : Set α)) (hne : s.Nonempty) : ∃ a ∈ s, ∀ b ∈ s, r b a :=
   letI : LE α := ⟨r⟩
   (hs.exists_isGreatest s.finite_toSet hne).imp fun _ ha => ⟨ha.1, fun _ hb => ha.2 hb⟩
 
-/-- On a nonempty finite set on which the values of `C` are pairwise comparable, some point has the
-greatest value. -/
+/-- On a nonempty finite set on which the values of {lean}`C` are pairwise comparable, some point
+has the greatest value. -/
 theorem exists_max_image_of_forall_comparable {α γ : Type*} [LE γ] [IsTrans γ (· ≤ ·)]
     [Std.Refl (· ≤ · : γ → γ → Prop)] (B : Finset α) (C : α → γ)
     (hC : ∀ a ∈ B, ∀ b ∈ B, C a ≤ C b ∨ C b ≤ C a) (hB : B.Nonempty) :

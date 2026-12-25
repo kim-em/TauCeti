@@ -16,20 +16,31 @@ import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Topology.UnitInterval
 import TauCeti.Data.Finset.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local and star discrepancy
 
-For an indexed point set, `localDiscrepancy` compares the fraction of points in the closed
-anchored box `Set.Icc 0 x` with its volume. The supremum of its absolute value over corners
-in the closed unit cube is `starDiscrepancy`. Since the count fraction and coordinate product
-both lie in the unit interval, `abs_localDiscrepancy_le_one` bounds the absolute local
-discrepancy and yields `starDiscrepancy_le_one`.
-In terms of the number `TauCeti.particleCount P S` of points of `P` in a set `S`, the local
-discrepancy is `localDiscrepancy_eq_particleCount_div_sub_prod`.
-In one dimension, `midpointRule` gives the sample points,
-`localDiscrepancy_midpointRule_eq` counts them using the natural floor,
-and `starDiscrepancy_midpointRule_eq` gives the exact discrepancy for a nonempty midpoint rule.
+For an indexed point set,
+{forward (full := TauCeti.NumericalAnalysis.localDiscrepancy)}`localDiscrepancy` compares the
+fraction of points in the closed anchored box {forward_lean}`Set.Icc 0 x` with its volume. The
+supremum of its absolute value over corners in the closed unit cube is
+{forward (full := TauCeti.NumericalAnalysis.starDiscrepancy)}`starDiscrepancy`. Since the count
+fraction and coordinate product both lie in the unit interval,
+{forward (full := TauCeti.NumericalAnalysis.abs_localDiscrepancy_le_one)}`abs_localDiscrepancy_le_one`
+bounds the absolute local discrepancy and yields
+{forward (full := TauCeti.NumericalAnalysis.starDiscrepancy_le_one)}`starDiscrepancy_le_one`. In
+terms of the number {name}`TauCeti.particleCount` $`P` $`S` of points of $`P` in a set $`S`, the
+local discrepancy is
+{forward (full := TauCeti.NumericalAnalysis.localDiscrepancy_eq_particleCount_div_sub_prod)}`localDiscrepancy_eq_particleCount_div_sub_prod`.
+In one dimension, {forward (full := TauCeti.NumericalAnalysis.midpointRule)}`midpointRule` gives the
+sample points,
+{forward (full := TauCeti.NumericalAnalysis.localDiscrepancy_midpointRule_eq)}`localDiscrepancy_midpointRule_eq`
+counts them using the natural floor, and
+{forward (full := TauCeti.NumericalAnalysis.starDiscrepancy_midpointRule_eq)}`starDiscrepancy_midpointRule_eq`
+gives the exact discrepancy for a nonempty midpoint rule.
 -/
 
 public section
@@ -41,30 +52,30 @@ namespace TauCeti.NumericalAnalysis
 variable {n s : ℕ}
 
 open Classical in
-/-- The signed difference between the fraction of indices of `P` in the closed box `Set.Icc 0 x`
-and the coordinate product of `x` (the box volume for a corner in the unit cube).
-Repeated points count with multiplicity, and the counting term is zero when `n = 0`. -/
+/-- The signed difference between the fraction of indices of {lean}`P` in the closed box
+{lean}`Set.Icc 0 x` and the coordinate product of {lean}`x` (the box volume for a corner in the unit
+cube). Repeated points count with multiplicity, and the counting term is zero when $`n = 0`. -/
 noncomputable def localDiscrepancy (P : Fin n → Fin s → ℝ) (x : Fin s → ℝ) : ℝ :=
   ((Finset.univ.filter fun i ↦ P i ∈ Set.Icc 0 x).card : ℝ) / n - ∏ j, x j
 
 open Classical in
-/-- The defining formula for `localDiscrepancy P x` as the fraction of indices in
-`Set.Icc 0 x` minus the coordinate product of `x`. This is not a simp rule: it would expand
-every occurrence of `localDiscrepancy` into a classical count. -/
+/-- The defining formula for {lean}`localDiscrepancy P x` as the fraction of indices in
+{lean}`Set.Icc 0 x` minus the coordinate product of {lean}`x`. This is not a simp rule: it would
+expand every occurrence of {name}`localDiscrepancy` into a classical count. -/
 theorem localDiscrepancy_eq_card_div_sub_prod (P : Fin n → Fin s → ℝ) (x : Fin s → ℝ) :
     localDiscrepancy P x =
       ((Finset.univ.filter fun i ↦ P i ∈ Set.Icc 0 x).card : ℝ) / n - ∏ j, x j :=
   (rfl)
 
-/-- The local discrepancy of `P` at `x` is the fraction of points of `P` in `Set.Icc 0 x`
-minus the coordinate product of `x`. -/
+/-- The local discrepancy of {lean}`P` at {lean}`x` is the fraction of points of {lean}`P` in
+{lean}`Set.Icc 0 x` minus the coordinate product of {lean}`x`. -/
 theorem localDiscrepancy_eq_particleCount_div_sub_prod (P : Fin n → Fin s → ℝ)
     (x : Fin s → ℝ) :
     localDiscrepancy P x = (particleCount P (Set.Icc 0 x) : ℝ) / n - ∏ j, x j := by
   classical
   rw [localDiscrepancy_eq_card_div_sub_prod, particleCount_def]
 
-/-- The absolute value of `localDiscrepancy P x` is at most `1` for every corner `x` in
+/-- The absolute value of {lean}`localDiscrepancy P x` is at most $`1` for every corner {lean}`x` in
  the closed unit cube, including for the empty sample. -/
 theorem abs_localDiscrepancy_le_one (P : Fin n → Fin s → ℝ)
     {x : Fin s → ℝ} (hx : x ∈ Set.Icc 0 1) : |localDiscrepancy P x| ≤ 1 := by
@@ -77,13 +88,13 @@ theorem abs_localDiscrepancy_le_one (P : Fin n → Fin s → ℝ)
     unitInterval.prod_mem fun j _ ↦ ⟨hx.1 j, hx.2 j⟩
   exact abs_sub_le_of_nonneg_of_le hcount.1 hcount.2 hvol.1 hvol.2
 
-/-- The supremum in `ℝ≥0∞` of the absolute local discrepancy of `P` over corners in the
-closed unit cube. See Dick–Kuo–Sloan, *High-dimensional integration: the quasi-Monte Carlo
-way*, (3.16). -/
+/-- The supremum in $`\mathbb{R}\ge0\infty` of the absolute local discrepancy of {lean}`P` over
+corners in the closed unit cube. See Dick–Kuo–Sloan, *High-dimensional integration: the quasi-Monte
+Carlo way*, (3.16). -/
 noncomputable def starDiscrepancy (P : Fin n → Fin s → ℝ) : ℝ≥0∞ :=
   ⨆ x ∈ Set.Icc (0 : Fin s → ℝ) 1, ENNReal.ofReal |localDiscrepancy P x|
 
-/-- The formula for `starDiscrepancy P` as a supremum over the closed unit cube. -/
+/-- The formula for {lean}`starDiscrepancy P` as a supremum over the closed unit cube. -/
 theorem starDiscrepancy_eq_iSup (P : Fin n → Fin s → ℝ) :
     starDiscrepancy P =
       ⨆ x ∈ Set.Icc (0 : Fin s → ℝ) 1, ENNReal.ofReal |localDiscrepancy P x| :=
@@ -104,7 +115,7 @@ theorem starDiscrepancy_le (P : Fin n → Fin s → ℝ) {c : ℝ≥0∞}
   rw [starDiscrepancy_eq_iSup]
   exact iSup_le fun x ↦ iSup_le (h x)
 
-/-- The star discrepancy of any indexed family of points is at most `1`. -/
+/-- The star discrepancy of any indexed family of points is at most $`1`. -/
 @[simp]
 theorem starDiscrepancy_le_one (P : Fin n → Fin s → ℝ) : starDiscrepancy P ≤ 1 := by
   exact starDiscrepancy_le P fun x hx ↦ ENNReal.ofReal_le_one.mpr
@@ -135,7 +146,7 @@ noncomputable def midpointRule (n : ℕ) : Fin n → Fin 1 → ℝ :=
     midpointRule n i j = (2 * (i.val : ℝ) + 1) / (2 * n) := by rfl
 
 /-- A midpoint of the one-dimensional rule lies in the closed anchored interval exactly when
-its index is below the natural floor cutoff. This is not a simp lemma because `Set.mem_Icc`
+its index is below the natural floor cutoff. This is not a simp lemma because {name}`Set.mem_Icc`
 already rewrites the left-hand side to inequalities. -/
 theorem midpointRule_apply_mem_Icc_iff {n : ℕ} {i : Fin n} {x : Fin 1 → ℝ} :
     midpointRule n i ∈ Set.Icc 0 x ↔
@@ -153,7 +164,7 @@ theorem midpointRule_apply_mem_Icc_iff {n : ℕ} {i : Fin n} {x : Fin 1 → ℝ}
   simpa only [Fin.eq_zero j] using hcut.mpr h
 
 /-- The local discrepancy of the one-dimensional midpoint rule is computed by counting
-midpoints in the closed interval up to `x 0` using the natural floor, capped at `n`. -/
+midpoints in the closed interval up to {lean}`x 0` using the natural floor, capped at {lean}`n`. -/
 theorem localDiscrepancy_midpointRule_eq (n : ℕ) (x : Fin 1 → ℝ) :
     localDiscrepancy (midpointRule n) x =
       ((min n ⌊(n : ℝ) * x 0 + 1 / 2⌋₊ : ℕ) : ℝ) / n - x 0 := by
@@ -161,8 +172,8 @@ theorem localDiscrepancy_midpointRule_eq (n : ℕ) (x : Fin 1 → ℝ) :
   simp only [localDiscrepancy_eq_card_div_sub_prod, midpointRule_apply_mem_Icc_iff,
     Fin.card_filter_val_lt, Fin.prod_univ_one]
 
-/-- The star discrepancy of the one-dimensional midpoint rule with `n > 0` points is
-`1 / (2 * n)`, attained at the first midpoint for closed anchored intervals. -/
+/-- The star discrepancy of the one-dimensional midpoint rule with $`n > 0` points is
+$`1 / (2 \cdot n)`, attained at the first midpoint for closed anchored intervals. -/
 theorem starDiscrepancy_midpointRule_eq {n : ℕ} (hn : 0 < n) :
     starDiscrepancy (midpointRule n) =
       ENNReal.ofReal (1 / (2 * n)) := by

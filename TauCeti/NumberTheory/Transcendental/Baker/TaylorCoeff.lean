@@ -10,47 +10,53 @@ public import TauCeti.NumberTheory.Transcendental.Baker.Schwarz
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import TauCeti.Analysis.Complex.PowerSeries.Polydisc
 import TauCeti.GroupTheory.Perm.FiberSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed partial derivatives, Taylor coefficients and Schwarz's lemma for Cartesian products
 
-For an entire function `f : ℂⁿ → ℂ`, the mixed partial derivative `D^σ f` of multi-order `σ`
-(`TauCeti.Baker.mDeriv`) and the multi-index Taylor coefficient of `f` at `x` of index `σ`
-(`TauCeti.mvTaylorCoeff`) differ by the factor `σ! = ∏ᵢ σᵢ!`:
+For an entire function $`f : \mathbb{C}^n \to \mathbb{C}`, the mixed partial derivative
+$`D^{\sigma} f` of multi-order $`\sigma` ({name}`TauCeti.Baker.mDeriv`) and the multi-index Taylor
+coefficient of $`f` at $`x` of index $`\sigma` ({name}`TauCeti.mvTaylorCoeff`) differ by the factor
+$`\sigma! = \prod_i \sigma_i!`:
 
-  `D^σ f (x) = σ! · mvTaylorCoeff f x σ`
+  $`D^{\sigma} f (x) = \sigma! \cdot \operatorname{mvTaylorCoeff}(f, x, \sigma)`
 
-(`TauCeti.Baker.mDeriv_apply_eq_prod_factorial_mul_mvTaylorCoeff`). This comes from the formula
-`D^σ f (x) = D^{‖σ‖} f (x) (e_{v₁}, …, e_{v_{‖σ‖}})` for any tuple `v` of coordinates in which each
-`i` appears `σᵢ` times (`TauCeti.Baker.mDeriv_apply_eq_iteratedFDeriv`), together with the
-corresponding formula for Taylor coefficients (`AnalyticAt.prod_factorial_smul_mvTaylorCoeff`).
-In particular `D^σ f (x)` and `mvTaylorCoeff f x σ` vanish together, and Cauchy's inequality
-gives `‖D^σ f (x)‖ ≤ σ! M ρ ^ (-‖σ‖)` when `‖f‖ ≤ M` on the polydisc of radius `ρ` about `x`
-(`TauCeti.Baker.norm_mDeriv_le`).
+({forward}`TauCeti.Baker.mDeriv_apply_eq_prod_factorial_mul_mvTaylorCoeff`). This comes from the
+formula $`D^{\sigma} f (x) = D^{\|\sigma\|} f (x) (e_{v_1}, \ldots, e_{v_{\|\sigma\|}})` for any
+tuple $`v` of coordinates in which each $`i` appears $`\sigma_i` times
+({forward}`TauCeti.Baker.mDeriv_apply_eq_iteratedFDeriv`), together with the corresponding formula
+for Taylor coefficients ({name}`AnalyticAt.prod_factorial_smul_mvTaylorCoeff`). In particular
+$`D^{\sigma} f (x)` and $`\operatorname{mvTaylorCoeff}(f, x, \sigma)` vanish together, and Cauchy's
+inequality gives $`\|D^{\sigma} f (x)\| \le \sigma! M \rho^{-\|\sigma\|}` when $`\|f\| \le M` on the
+polydisc of radius $`\rho` about $`x` ({forward}`TauCeti.Baker.norm_mDeriv_le`).
 
 This lets the vanishing conditions of the transcendence method of Schneider, Lang and Baker be
 stated in Taylor coefficients, where linear changes of variables and Cauchy's inequalities are
 available, and still be fed to Schwarz's lemma for Cartesian products, which is proved for mixed
-partial derivatives (`TauCeti.Baker.norm_le_pow_mul_of_mDeriv_eq_zero`). The results are:
+partial derivatives ({name}`TauCeti.Baker.norm_le_pow_mul_of_mDeriv_eq_zero`). The results are:
 
 * Schwarz's lemma for Cartesian products with its vanishing hypothesis on Taylor coefficients
-  (`TauCeti.Baker.norm_le_pow_mul_of_mvTaylorCoeff_eq_zero`);
-* the extrapolation step of the method after a linear change of variables `A`: if the Taylor
-  coefficients of an entire `G` of total degree `< m` vanish at the points `A ξ`, `ξ` in a grid
-  `E₁ × ⋯ × Eₙ` of sets with at least `S₁` points, then `G ∘ A` vanishes on the grid to order
-  `⌊m / n⌋` in each coordinate, and so `‖G (A z)‖ ≤ (18ⁿ r / R) ^ (⌊m / n⌋ S₁) M`
-  (`TauCeti.Baker.norm_comp_le_pow_mul_of_mvTaylorCoeff_eq_zero`). Vanishing is measured in total
-  degree because a linear change of variables preserves it in each total degree but not in each
-  coordinate;
-* with Cauchy's inequality, the resulting upper bound for every Taylor coefficient of `G` at a
-  point `x` around which a polydisc of radius `ρ` lies in `A` of the polydisc of radius `r`
-  (`TauCeti.Baker.norm_mvTaylorCoeff_le_of_mvTaylorCoeff_eq_zero`). In the method this bounds the
-  first Taylor coefficient of the auxiliary function that does not vanish on the grid, to be
-  compared with Liouville's inequality.
+  ({forward}`TauCeti.Baker.norm_le_pow_mul_of_mvTaylorCoeff_eq_zero`);
+* the extrapolation step of the method after a linear change of variables $`A`: if the Taylor
+  coefficients of an entire $`G` of total degree $`< m` vanish at the points $`A \xi`, $`\xi` in a
+  grid $`E_1 \times \cdots \times E_n` of sets with at least $`S_1` points, then $`G \circ A`
+  vanishes on the grid to order $`\lfloor m / n\rfloor` in each coordinate, and so
+  $`\|G (A z)\| \le (18^n r / R)^{\lfloor m / n\rfloor S_1} M`
+  ({forward}`TauCeti.Baker.norm_comp_le_pow_mul_of_mvTaylorCoeff_eq_zero`). Vanishing is measured in
+  total degree because a linear change of variables preserves it in each total degree but not in
+  each coordinate;
+* with Cauchy's inequality, the resulting upper bound for every Taylor coefficient of $`G` at a
+  point $`x` around which a polydisc of radius $`\rho` lies in $`A` of the polydisc of radius $`r`
+  ({forward}`TauCeti.Baker.norm_mvTaylorCoeff_le_of_mvTaylorCoeff_eq_zero`). In the method this
+  bounds the first Taylor coefficient of the auxiliary function that does not vanish on the grid, to
+  be compared with Liouville's inequality.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Grundlehren der
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Grundlehren der
   mathematischen Wissenschaften 326, Springer, 2000, §4.3, Proposition 4.7 (p. 122), and §4.6,
   step 5 (pp. 139–140).
 -/
@@ -65,9 +71,9 @@ variable {n : ℕ}
 
 /-! ### Mixed partial derivatives and Taylor coefficients -/
 
-/-- The mixed partial derivative `D^σ f (x)` of an entire function is its iterated Fréchet
-derivative of order `k = ‖σ‖` at `x`, applied to the basis vectors `e_{v j}`, for any tuple
-`v : Fin k → Fin n` in which each coordinate `i` appears `σ i` times. -/
+/-- The mixed partial derivative $`D^{\sigma} f (x)` of an entire function is its iterated Fréchet
+derivative of order $`k = \|\sigma\|` at {lean}`x`, applied to the basis vectors $`e_{v j}`, for any
+tuple {lean}`v : Fin k → Fin n` in which each coordinate $`i` appears $`\sigma i` times. -/
 theorem mDeriv_apply_eq_iteratedFDeriv {f : (Fin n → ℂ) → ℂ} (hf : Differentiable ℂ f) {k : ℕ}
     (v : Fin k → Fin n) {σ : Fin n → ℕ} (hv : ∀ i, #{j | v j = i} = σ i) (x : Fin n → ℂ) :
     mDeriv σ f x = iteratedFDeriv ℂ k f x fun j ↦ Pi.single (v j) 1 := by
@@ -91,8 +97,9 @@ theorem mDeriv_apply_eq_iteratedFDeriv {f : (Fin n → ℂ) → ℂ} (hf : Diffe
     rw [hσ, mDeriv_add_single hf, htail, (hd x).iteratedFDeriv_succ_apply_left', partialDeriv_def,
       Fin.tail_def]
 
-/-- For an entire function, the mixed partial derivative `D^σ f (x)` is `σ! = ∏ i, (σ i)!` times
-the Taylor coefficient of `f` at `x` of index `σ`. -/
+/-- For an entire function, the mixed partial derivative $`D^{\sigma} f (x)` is
+$`\sigma! = \prod_i (\sigma_i)!` times the Taylor coefficient of {lean}`f` at {lean}`x` of index
+{lean}`σ`. -/
 theorem mDeriv_apply_eq_prod_factorial_mul_mvTaylorCoeff {f : (Fin n → ℂ) → ℂ}
     (hf : Differentiable ℂ f) (σ : Fin n → ℕ) (x : Fin n → ℂ) :
     mDeriv σ f x = (∏ i, ((σ i).factorial : ℂ)) * mvTaylorCoeff f x σ := by
@@ -102,16 +109,17 @@ theorem mDeriv_apply_eq_prod_factorial_mul_mvTaylorCoeff {f : (Fin n → ℂ) �
   rw [mDeriv_apply_eq_iteratedFDeriv hf v hv, ← hfx.prod_factorial_smul_mvTaylorCoeff σ v hv,
     nsmul_eq_mul, Nat.cast_prod]
 
-/-- For an entire function, the mixed partial derivative `D^σ f (x)` vanishes if and only if the
-Taylor coefficient of `f` at `x` of index `σ` does. -/
+/-- For an entire function, the mixed partial derivative $`D^{\sigma} f (x)` vanishes if and only if
+the Taylor coefficient of {lean}`f` at {lean}`x` of index {lean}`σ` does. -/
 theorem mDeriv_apply_eq_zero_iff {f : (Fin n → ℂ) → ℂ} (hf : Differentiable ℂ f)
     (σ : Fin n → ℕ) (x : Fin n → ℂ) : mDeriv σ f x = 0 ↔ mvTaylorCoeff f x σ = 0 := by
   rw [mDeriv_apply_eq_prod_factorial_mul_mvTaylorCoeff hf, mul_eq_zero,
     or_iff_right (prod_ne_zero_iff.2 fun i _ ↦ Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _))]
 
-/-- **Cauchy's inequality for mixed partial derivatives.** If `f : ℂⁿ → ℂ` is entire and
-`‖f‖ ≤ M` on the open polydisc of radius `ρ > 0` about `x`, then
-`‖D^σ f (x)‖ ≤ σ! M ρ ^ (-‖σ‖)`, where `σ! = ∏ i, (σ i)!` and `‖σ‖ = ∑ i, σ i`. -/
+/-- *Cauchy's inequality for mixed partial derivatives.* If $`f : \mathbb{C}^n \to \mathbb{C}` is
+entire and $`\|f\| \le M` on the open polydisc of radius $`\rho > 0` about {lean}`x`, then
+$`\|D^{\sigma} f (x)\| \le \sigma! M \rho^{-\|\sigma\|}`, where $`\sigma! = \prod_i (\sigma_i)!` and
+$`\|\sigma\| = \sum_i \sigma_i`. -/
 theorem norm_mDeriv_le {f : (Fin n → ℂ) → ℂ} (hf : Differentiable ℂ f) {x : Fin n → ℂ}
     {ρ M : ℝ} (hρ : 0 < ρ) (hM : ∀ w ∈ ball x ρ, ‖f w‖ ≤ M) (σ : Fin n → ℕ) :
     ‖mDeriv σ f x‖ ≤ (∏ i, ((σ i).factorial : ℝ)) * (M * ρ⁻¹ ^ (∑ i, σ i)) := by
@@ -124,12 +132,14 @@ theorem norm_mDeriv_le {f : (Fin n → ℂ) → ℂ} (hf : Differentiable ℂ f)
 
 variable {r R : ℝ}
 
-/-- **Schwarz's lemma for Cartesian products**, with the vanishing on the grid stated for Taylor
-coefficients. Let `E₁, …, Eₙ ⊆ ℂ` be finite sets with at least `S₁` elements each, all in the
-closed disc of radius `r`, and let `R > 0` with `18ⁿ r ≤ R`. Let `f : ℂⁿ → ℂ` be entire with
-`‖f‖ ≤ M` on the closed polydisc of radius `R`, and suppose that the Taylor coefficients of `f` at
-every `ξ ∈ E₁ × ⋯ × Eₙ` of every index `κ` with `κᵢ < S₀` for all `i` vanish. Then
-`‖f z‖ ≤ (18ⁿ r / R) ^ (S₀ S₁) M` for every `z` in the closed polydisc of radius `r`. -/
+/-- *Schwarz's lemma for Cartesian products*, with the vanishing on the grid stated for Taylor
+coefficients. Let $`E_1, \ldots, E_n \subseteq \mathbb{C}` be finite sets with at least {lean}`S₁`
+elements each, all in the closed disc of radius {lean}`r`, and let $`R > 0` with $`18^n r \le R`.
+Let $`f : \mathbb{C}^n \to \mathbb{C}` be entire with $`\|f\| \le M` on the closed polydisc of
+radius {lean}`R`, and suppose that the Taylor coefficients of {lean}`f` at every
+$`\xi \in E_1 \times \cdots \times E_n` of every index $`\kappa` with $`\kappa_i < S_0` for all $`i`
+vanish. Then $`\|f z\| \le (18^n r / R)^{S_0 S_1} M` for every {lean}`z` in the closed polydisc of
+radius {lean}`r`. -/
 theorem norm_le_pow_mul_of_mvTaylorCoeff_eq_zero {f : (Fin n → ℂ) → ℂ} (hf : Differentiable ℂ f)
     {E : Fin n → Finset ℂ} {S₀ S₁ : ℕ} (hE : ∀ i, S₁ ≤ #(E i)) (hEr : ∀ i, ∀ ζ ∈ E i, ‖ζ‖ ≤ r)
     (hR : 0 < R) (hrR : 18 ^ n * r ≤ R) {M : ℝ} (hM : ∀ w : Fin n → ℂ, ‖w‖ ≤ R → ‖f w‖ ≤ M)
@@ -140,12 +150,14 @@ theorem norm_le_pow_mul_of_mvTaylorCoeff_eq_zero {f : (Fin n → ℂ) → ℂ} (
   norm_le_pow_mul_of_mDeriv_eq_zero hf hE hEr hR hrR hM
     (fun ξ hξ σ hσ ↦ (mDeriv_apply_eq_zero_iff hf σ ξ).2 (hvan ξ hξ σ hσ)) hz
 
-/-- **Extrapolation through a linear change of variables.** Let `A : ℂⁿ → ℂⁿ` be continuous
-linear, `G : ℂⁿ → ℂ` entire, and `E₁, …, Eₙ ⊆ ℂ` finite sets with at least `S₁` elements each,
-all in the closed disc of radius `r`, with `0 < R` and `18ⁿ r ≤ R`. Suppose `‖G (A w)‖ ≤ M` for
-`‖w‖ ≤ R`, and that for every `ξ ∈ E₁ × ⋯ × Eₙ` every Taylor coefficient of `G` at `A ξ` of total
-degree `< m` vanishes. Then `‖G (A z)‖ ≤ (18ⁿ r / R) ^ (⌊m / n⌋ S₁) M` for `‖z‖ ≤ r`: the
-function `G ∘ A` vanishes on the grid to order `⌊m / n⌋` in each coordinate. -/
+/-- *Extrapolation through a linear change of variables.* Let $`A : \mathbb{C}^n \to \mathbb{C}^n`
+be continuous linear, $`G : \mathbb{C}^n \to \mathbb{C}` entire, and
+$`E_1, \ldots, E_n \subseteq \mathbb{C}` finite sets with at least {lean}`S₁` elements each, all in
+the closed disc of radius {lean}`r`, with $`0 < R` and $`18^n r \le R`. Suppose $`\|G (A w)\| \le M`
+for $`\|w\| \le R`, and that for every $`\xi \in E_1 \times \cdots \times E_n` every Taylor
+coefficient of {lean}`G` at $`A \xi` of total degree $`< m` vanishes. Then
+$`\|G (A z)\| \le (18^n r / R)^{\lfloor m / n\rfloor S_1} M` for $`\|z\| \le r`: the function
+$`G \circ A` vanishes on the grid to order $`\lfloor m / n\rfloor` in each coordinate. -/
 theorem norm_comp_le_pow_mul_of_mvTaylorCoeff_eq_zero {G : (Fin n → ℂ) → ℂ}
     (hG : Differentiable ℂ G) (A : (Fin n → ℂ) →L[ℂ] (Fin n → ℂ)) {E : Fin n → Finset ℂ}
     {S₁ m : ℕ} (hE : ∀ i, S₁ ≤ #(E i)) (hEr : ∀ i, ∀ ζ ∈ E i, ‖ζ‖ ≤ r) (hR : 0 < R)
@@ -170,11 +182,13 @@ theorem norm_comp_le_pow_mul_of_mvTaylorCoeff_eq_zero {G : (Fin n → ℂ) → �
     (hG.differentiableOn.analyticAt_of_finiteDimensional Filter.univ_mem)
     (fun α hα ↦ hvan ξ hξ α (hα ▸ hκm)) κ rfl
 
-/-- **The extrapolated bound for Taylor coefficients.** Under the hypotheses of
-`TauCeti.Baker.norm_comp_le_pow_mul_of_mvTaylorCoeff_eq_zero`, let `x : ℂⁿ` and `ρ > 0` be such that
-the open polydisc of radius `ρ` about `x` lies in the image under `A` of the closed polydisc of
-radius `r`. Then every Taylor coefficient of `G` at `x` satisfies
-`‖mvTaylorCoeff G x α‖ ≤ (18ⁿ r / R) ^ (⌊m / n⌋ S₁) M ρ ^ (-‖α‖)`. -/
+/-- *The extrapolated bound for Taylor coefficients.* Under the hypotheses of
+{name}`TauCeti.Baker.norm_comp_le_pow_mul_of_mvTaylorCoeff_eq_zero`, let $`x : \mathbb{C}^n` and
+$`\rho > 0` be such that the open polydisc of radius {lean}`ρ` about {lean}`x` lies in the image
+under {lean}`A` of the closed polydisc of radius {lean}`r`. Then every Taylor coefficient of
+{lean}`G` at {lean}`x` satisfies
+$`\|\operatorname{mvTaylorCoeff}(G, x, \alpha)\| \le (18^n r / R)^{\lfloor m / n\rfloor S_1} M \rho^{-\|\alpha\|}`.
+-/
 theorem norm_mvTaylorCoeff_le_of_mvTaylorCoeff_eq_zero {G : (Fin n → ℂ) → ℂ}
     (hG : Differentiable ℂ G) (A : (Fin n → ℂ) →L[ℂ] (Fin n → ℂ)) {E : Fin n → Finset ℂ}
     {S₁ m : ℕ} (hE : ∀ i, S₁ ≤ #(E i)) (hEr : ∀ i, ∀ ζ ∈ E i, ‖ζ‖ ≤ r) (hR : 0 < R)

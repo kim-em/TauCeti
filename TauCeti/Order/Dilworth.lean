@@ -12,53 +12,56 @@ import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import Mathlib.Logic.Relation
 import Mathlib.Order.Preorder.Finite
 import TauCeti.Order.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dilworth's theorem for finite partial orders
 
-Every finite set `s` in a partial order can be partitioned into as many chains as the largest
-size of an antichain contained in `s`. This file proves both halves of this min-max statement.
+Every finite set $`s` in a partial order can be partitioned into as many chains as the largest
+size of an antichain contained in $`s`. This file proves both halves of this min-max statement.
 
 * Weak duality holds for an arbitrary relation: a chain meets an antichain in at most one point,
   so an antichain covered by finitely many chains has at most as many points as there are chains.
-* Dilworth's theorem: some antichain `A ⊆ s` and some finite partition of `s` into chains have the
-  same cardinality. By weak duality, `A` is then an antichain of maximum cardinality in `s`, and
-  the partition has the fewest parts among all partitions of `s` into chains.
+* Dilworth's theorem: some antichain $`A \subseteq s` and some finite partition of $`s` into chains
+  have the same cardinality. By weak duality, $`A` is then an antichain of maximum cardinality in
+  $`s`, and the partition has the fewest parts among all partitions of $`s` into chains.
 
-The chain partition is produced as the fibres of a colouring `f : α → ℕ` of `s` by the colours
-`0, …, #A - 1` whose fibres in `s` are chains. Such a colouring is built by Galvin's induction on
-`#s`, removing a maximal point.
+The chain partition is produced as the fibres of a colouring $`f : \alpha \to \mathbb{N}` of $`s` by
+the colours `0, …, #A - 1` whose fibres in $`s` are chains. Such a colouring is built by Galvin's
+induction on `#s`, removing a maximal point.
 
-Fulkerson's form of Dilworth's theorem replaces chain partitions by matchings in the split
-bipartite graph of a strict order `r` on `s`: a set `E` of pairs `(x, y)` with `r x y`, using each
-point of `s` at most once as a first coordinate and at most once as a second coordinate. Following
-the edges of `E` from a point gives a path, and the paths are chains; conversely, consecutive points
-of the chains of a partition form a matching. Hence the largest antichain and the largest matching
-have sizes adding up to `#s`.
+Fulkerson's form of Dilworth's theorem replaces chain partitions by matchings in the split bipartite
+graph of a strict order $`r` on $`s`: a set $`E` of pairs $`(x, y)` with `r x y`, using each point
+of $`s` at most once as a first coordinate and at most once as a second coordinate. Following the
+edges of $`E` from a point gives a path, and the paths are chains; conversely, consecutive points of
+the chains of a partition form a matching. Hence the largest antichain and the largest matching have
+sizes adding up to `#s`.
 
 ## Main definitions
 
-* `TauCeti.IsSplitMatching r s E`: `E` is a matching in the split bipartite graph of the relation
-  `r` on `s`.
+* {forward_lean}`TauCeti.IsSplitMatching r s E`: $`E` is a matching in the split bipartite graph of
+  the relation $`r` on $`s`.
 
 ## Main results
 
-* `IsAntichain.card_le_card_of_forall_isChain`: weak duality for arbitrary chain covers.
-* `IsAntichain.card_le_card_parts`: weak duality for finite partitions into chains.
-* `Finset.exists_isAntichain_card_eq_card_parts`: Dilworth's theorem for a finite set in a partial
-  order; taking `s = Finset.univ` gives it for a finite partial order.
-* `TauCeti.IsSplitMatching.card_add_card_le_card`: an antichain and a split-graph matching of a
-  strict order on `s` have at most `#s` elements and edges together.
-* `TauCeti.exists_isAntichain_isSplitMatching_card_add_card_eq`: some antichain and some
+* {forward}`IsAntichain.card_le_card_of_forall_isChain`: weak duality for arbitrary chain covers.
+* {forward}`IsAntichain.card_le_card_parts`: weak duality for finite partitions into chains.
+* {forward}`Finset.exists_isAntichain_card_eq_card_parts`: Dilworth's theorem for a finite set in a
+  partial order; taking `s = Finset.univ` gives it for a finite partial order.
+* {forward}`TauCeti.IsSplitMatching.card_add_card_le_card`: an antichain and a split-graph matching
+  of a strict order on $`s` have at most `#s` elements and edges together.
+* {forward}`TauCeti.exists_isAntichain_isSplitMatching_card_add_card_eq`: some antichain and some
   split-graph matching have exactly `#s` elements and edges together.
 
 ## References
 
-* R. P. Dilworth, *A decomposition theorem for partially ordered sets*, Ann. of Math. (2) 51
+* R. P. Dilworth, _A decomposition theorem for partially ordered sets_, Ann. of Math. (2) 51
   (1950), 161–166.
-* F. Galvin, *A proof of Dilworth's chain decomposition theorem*, Amer. Math. Monthly 101 (1994),
+* F. Galvin, _A proof of Dilworth's chain decomposition theorem_, Amer. Math. Monthly 101 (1994),
   no. 4, 352–353.
-* D. R. Fulkerson, *Note on Dilworth's decomposition theorem for partially ordered sets*, Proc.
+* D. R. Fulkerson, _Note on Dilworth's decomposition theorem for partially ordered sets_, Proc.
   Amer. Math. Soc. 7 (1956), 701–702.
 -/
 
@@ -72,7 +75,7 @@ variable {α : Type*}
 
 namespace IsAntichain
 
-/-- **Weak duality.** An antichain covered by a finite family of chains has at most as many points
+/-- *Weak duality.* An antichain covered by a finite family of chains has at most as many points
 as there are chains, since each chain meets the antichain in at most one point. -/
 theorem card_le_card_of_forall_isChain {r : α → α → Prop} {A : Finset α}
     {C : Finset (Finset α)} (hA : IsAntichain r (A : Set α))
@@ -80,8 +83,8 @@ theorem card_le_card_of_forall_isChain {r : α → α → Prop} {A : Finset α}
   refine card_le_card_of_forall_subsingleton (· ∈ ·) hAC fun c hc x hx y hy => ?_
   exact inter_subsingleton_of_isChain_of_isAntichain (hC c hc) hA ⟨hx.2, hx.1⟩ ⟨hy.2, hy.1⟩
 
-/-- **Weak duality** for partitions: an antichain contained in `s` has at most as many points as
-any finite partition of `s` into chains has parts. -/
+/-- *Weak duality* for partitions: an antichain contained in {lean}`s` has at most as many points as
+any finite partition of {lean}`s` into chains has parts. -/
 theorem card_le_card_parts [DecidableEq α] {r : α → α → Prop} {s A : Finset α}
     (hA : IsAntichain r (A : Set α)) (hAs : A ⊆ s) (P : Finpartition s)
     (hP : ∀ c ∈ P.parts, IsChain r (c : Set α)) : #A ≤ #P.parts :=
@@ -97,26 +100,27 @@ section ChainColouring
 
 variable [PartialOrder α]
 
-/-- A colouring `f` of `s` by the colours `0, …, k - 1` whose fibres in `s` are chains. -/
+/-- A colouring {lean}`f` of {lean}`s` by the colours $`0, \ldots, k - 1` whose fibres in {lean}`s`
+are chains. -/
 private structure IsChainColouring (s : Finset α) (k : ℕ) (f : α → ℕ) : Prop where
-  /-- Every point of `s` receives one of the colours `0, …, k - 1`. -/
+  /-- Every point of {lean}`s` receives one of the colours $`0, \ldots, k - 1`. -/
   lt : ∀ x ∈ s, f x < k
-  /-- Two points of `s` of the same colour are comparable. -/
+  /-- Two points of {lean}`s` of the same colour are comparable. -/
   le_or_le : ∀ x ∈ s, ∀ y ∈ s, f x = f y → x ≤ y ∨ y ≤ x
 
-/-- A chain colouring by `k` colours maps its domain into `range k`. -/
+/-- A chain colouring by {lean}`k` colours maps its domain into {lean}`range k`. -/
 private theorem IsChainColouring.mapsTo {s B : Finset α} {k : ℕ} {f : α → ℕ}
     (hf : IsChainColouring s k f) (hBs : B ⊆ s) : Set.MapsTo f B (range k) :=
   fun x hx => mem_range.2 (hf.lt x (hBs hx))
 
-/-- A chain colouring by `k` colours is also one by any larger number of colours. -/
+/-- A chain colouring by {lean}`k` colours is also one by any larger number of colours. -/
 private theorem IsChainColouring.mono {s : Finset α} {k l : ℕ} {f : α → ℕ}
     (hf : IsChainColouring s k f) (hkl : k ≤ l) : IsChainColouring s l f :=
   ⟨fun x hx => (hf.lt x hx).trans_le hkl, hf.le_or_le⟩
 
-/-- A chain colouring of `t` by `k` colours extends to a chain colouring of `s` by `k + 1` colours,
-giving the new colour `k` to the points of `s` outside `t`, provided these are pairwise
-comparable. -/
+/-- A chain colouring of {lean}`t` by {lean}`k` colours extends to a chain colouring of {lean}`s` by
+$`k + 1` colours, giving the new colour {lean}`k` to the points of {lean}`s` outside {lean}`t`,
+provided these are pairwise comparable. -/
 private theorem IsChainColouring.extend [DecidableEq α] {s t : Finset α} {k : ℕ} {g : α → ℕ}
     (hg : IsChainColouring t k g) (hst : ∀ x ∈ s, x ∉ t → ∀ y ∈ s, y ∉ t → x ≤ y ∨ y ≤ x) :
     IsChainColouring s (k + 1) fun x => if x ∈ t then g x else k := by
@@ -136,14 +140,15 @@ private theorem IsChainColouring.injOn {s B : Finset α} {k : ℕ} {f : α → �
     Set.InjOn f B := fun x hx y hy hxy =>
   (hf.le_or_le x (hBs hx) y (hBs hy) hxy).elim (hB.eq hx hy) fun h => (hB.eq hy hx h).symm
 
-/-- An antichain inside the domain of a chain colouring by `k` colours has at most `k` points. -/
+/-- An antichain inside the domain of a chain colouring by {lean}`k` colours has at most {lean}`k`
+points. -/
 private theorem IsChainColouring.card_le {s B : Finset α} {k : ℕ} {f : α → ℕ}
     (hf : IsChainColouring s k f) (hBs : B ⊆ s) (hB : IsAntichain (· ≤ ·) (B : Set α)) :
     #B ≤ k := by
   simpa using card_le_card_of_injOn f (hf.mapsTo hBs) (hf.injOn hBs hB)
 
-/-- An antichain of at least `k` points inside the domain of a chain colouring by `k` colours meets
-every colour. -/
+/-- An antichain of at least {lean}`k` points inside the domain of a chain colouring by {lean}`k`
+colours meets every colour. -/
 private theorem IsChainColouring.exists_mem_eq {s B : Finset α} {k : ℕ} {f : α → ℕ}
     (hf : IsChainColouring s k f) (hBs : B ⊆ s) (hB : IsAntichain (· ≤ ·) (B : Set α))
     (hkB : k ≤ #B) {i : ℕ} (hi : i < k) : ∃ b ∈ B, f b = i := by
@@ -151,10 +156,10 @@ private theorem IsChainColouring.exists_mem_eq {s B : Finset α} {k : ℕ} {f : 
     (by simpa using hkB) (mem_range.2 hi)
   exact ⟨b, hb, hbi⟩
 
-/-- **Galvin's antichain.** Given a chain colouring of `s` by `k` colours and an antichain of `k`
-points in `s`, choose in each colour the largest point lying on some antichain of `k` points in `s`.
-These points form an antichain of at least `k` points, each lying above every point of its colour
-that lies on an antichain of `k` points in `s`. -/
+/-- *Galvin's antichain.* Given a chain colouring of {lean}`s` by $`k` colours and an antichain of
+$`k` points in {lean}`s`, choose in each colour the largest point lying on some antichain of $`k`
+points in {lean}`s`. These points form an antichain of at least $`k` points, each lying above every
+point of its colour that lies on an antichain of $`k` points in {lean}`s`. -/
 private theorem IsChainColouring.exists_isAntichain_top {s A : Finset α} {f : α → ℕ}
     (hf : IsChainColouring s #A f) (hAs : A ⊆ s) (hA : IsAntichain (· ≤ ·) (A : Set α)) :
     ∃ X ⊆ s, IsAntichain (· ≤ ·) (X : Set α) ∧ #A ≤ #X ∧
@@ -200,8 +205,9 @@ the antichain has points. -/
 private abbrev HasDilworthColouring (s : Finset α) : Prop :=
   ∃ A ⊆ s, IsAntichain (· ≤ ·) (A : Set α) ∧ ∃ f, IsChainColouring s #A f
 
-/-- Galvin's first case: if no point of the top antichain `X` of `s.erase a` lies below the
-maximal point `a`, then `a` extends `X` to a larger antichain, and `a` receives a new colour. -/
+/-- Galvin's first case: if no point of the top antichain {lean}`X` of {lean}`s.erase a` lies below
+the maximal point {lean}`a`, then {lean}`a` extends {lean}`X` to a larger antichain, and {lean}`a`
+receives a new colour. -/
 private theorem hasDilworthColouring_of_forall_not_le [DecidableEq α] {s X : Finset α} {a : α}
     {k : ℕ} {f : α → ℕ} (ha : Maximal (· ∈ s) a) (hf : IsChainColouring (s.erase a) k f)
     (hXs : X ⊆ s.erase a) (hX : IsAntichain (· ≤ ·) (X : Set α)) (hkX : k ≤ #X)
@@ -218,10 +224,11 @@ private theorem hasDilworthColouring_of_forall_not_le [DecidableEq α] {s X : Fi
   · rw [card_insert_of_notMem haX]
     exact Nat.succ_le_succ hkX
 
-/-- Galvin's second case: if a point `x₀` of the top antichain of `s.erase a` lies below the
-maximal point `a`, then removing `a` and the points of the colour of `x₀` below `x₀` leaves a set
-`t` whose antichains have fewer than `#A` points. A colouring of `t` with fewer colours, together
-with one new colour for the removed chain, colours `s`. -/
+/-- Galvin's second case: if a point {lean}`x₀` of the top antichain of {lean}`s.erase a` lies below
+the maximal point {lean}`a`, then removing {lean}`a` and the points of the colour of {lean}`x₀`
+below {lean}`x₀` leaves a set $`t` whose antichains have fewer than {lean}`#A` points. A colouring
+of $`t` with fewer colours, together with one new colour for the removed chain, colours {lean}`s`.
+-/
 private theorem hasDilworthColouring_of_le [DecidableEq α] {s A : Finset α} {a x₀ : α}
     {f : α → ℕ} (ha : a ∈ s) (hAs : A ⊆ s.erase a) (hA : IsAntichain (· ≤ ·) (A : Set α))
     (hf : IsChainColouring (s.erase a) #A f) (hx₀ : x₀ ∈ s.erase a) (hx₀a : x₀ ≤ a)
@@ -274,8 +281,8 @@ end ChainColouring
 
 /-! ### Dilworth's theorem -/
 
-/-- **Dilworth's theorem.** A finite set `s` in a partial order contains an antichain `A` and has
-a finite partition into chains with exactly `#A` parts. -/
+/-- *Dilworth's theorem.* A finite set {lean}`s` in a partial order contains an antichain $`A` and
+has a finite partition into chains with exactly {forward_lean}`#A` parts. -/
 theorem exists_isAntichain_card_eq_card_parts [PartialOrder α] [DecidableEq α] (s : Finset α) :
     ∃ A ⊆ s, IsAntichain (· ≤ ·) (A : Set α) ∧ ∃ P : Finpartition s,
       (∀ c ∈ P.parts, IsChain (· ≤ ·) (c : Set α)) ∧ #A = #P.parts := by
@@ -303,15 +310,16 @@ namespace TauCeti
 
 open Finset
 
-/-- `E` is a matching in the split bipartite graph of the relation `r` on `s`: its edges are pairs
-`(x, y)` of points of `s` with `r x y`, and no two edges share a first coordinate or share a second
-coordinate. A point may occur once as a first coordinate and once as a second coordinate. Thus `E`
-is the edge set of a matching of the bipartite graph between two copies of `s` joining `x` in the
-first copy to `y` in the second when `r x y`, recorded directly by its oriented edges. -/
+/-- {lean}`E` is a matching in the split bipartite graph of the relation {lean}`r` on {lean}`s`: its
+edges are pairs $`(x, y)` of points of {lean}`s` with `r x y`, and no two edges share a first
+coordinate or share a second coordinate. A point may occur once as a first coordinate and once as a
+second coordinate. Thus {lean}`E` is the edge set of a matching of the bipartite graph between two
+copies of {lean}`s` joining $`x` in the first copy to $`y` in the second when `r x y`, recorded
+directly by its oriented edges. -/
 structure IsSplitMatching (r : α → α → Prop) (s : Finset α) (E : Finset (α × α)) : Prop where
-  /-- Both coordinates of every edge lie in `s`. -/
+  /-- Both coordinates of every edge lie in {lean}`s`. -/
   subset : E ⊆ s ×ˢ s
-  /-- Every edge `(x, y)` satisfies `r x y`. -/
+  /-- Every edge $`(x, y)` satisfies `r x y`. -/
   rel : ∀ e ∈ E, r e.1 e.2
   /-- No two edges share a first coordinate. -/
   injOn_fst : Set.InjOn Prod.fst (E : Set (α × α))
@@ -327,19 +335,19 @@ variable {r : α → α → Prop} {s A : Finset α} {E : Finset (α × α)}
 theorem empty (r : α → α → Prop) (s : Finset α) : IsSplitMatching r s ∅ :=
   ⟨empty_subset _, by simp, by simp, by simp⟩
 
-/-- The first coordinates of the edges of a split-graph matching on `s` lie in `s`. -/
+/-- The first coordinates of the edges of a split-graph matching on {lean}`s` lie in {lean}`s`. -/
 theorem image_fst_subset [DecidableEq α] (hE : IsSplitMatching r s E) : E.image Prod.fst ⊆ s :=
   fun x hx => by
     obtain ⟨e, he, rfl⟩ := mem_image.1 hx
     exact (mem_product.1 (hE.subset he)).1
 
-/-- A split-graph matching on `s` has at most `#s` edges. -/
+/-- A split-graph matching on {lean}`s` has at most {lean}`#s` edges. -/
 theorem card_le_card (hE : IsSplitMatching r s E) : #E ≤ #s := by
   classical
   exact card_image_of_injOn hE.injOn_fst ▸ Finset.card_le_card hE.image_fst_subset
 
-/-- Mapping a split-graph matching along an embedding `f` which sends related points to related
-points gives a split-graph matching on any finite set containing the image of `s`. -/
+/-- Mapping a split-graph matching along an embedding {lean}`f` which sends related points to
+related points gives a split-graph matching on any finite set containing the image of {lean}`s`. -/
 theorem map {β : Type*} {r' : β → β → Prop} {t : Finset β} (hE : IsSplitMatching r s E)
     (f : α ↪ β) (hf : ∀ ⦃x y⦄, r x y → r' (f x) (f y)) (hst : s.map f ⊆ t) :
     IsSplitMatching r' t (E.map (f.prodMap f)) := by
@@ -367,8 +375,8 @@ private theorem eq_or_rel_of_reflTransGen [IsTrans α r] (hE : IsSplitMatching r
   | tail _ hyz ih =>
     exact Or.inr (ih.elim (fun h => h ▸ hE.rel _ hyz) fun h => _root_.trans h (hE.rel _ hyz))
 
-/-- From every point of `s`, following the edges of a split-graph matching of a strict order ends
-at a point of `s` which is not the first coordinate of any edge. -/
+/-- From every point of {lean}`s`, following the edges of a split-graph matching of a strict order
+ends at a point of {lean}`s` which is not the first coordinate of any edge. -/
 private theorem exists_reflTransGen_forall_notMem [IsStrictOrder α r] (hE : IsSplitMatching r s E)
     {x : α} (hx : x ∈ s) : ∃ z ∈ s, (∀ y, (z, y) ∉ E) ∧
       Relation.ReflTransGen (fun x y => (x, y) ∈ E) x z := by
@@ -381,8 +389,8 @@ private theorem exists_reflTransGen_forall_notMem [IsStrictOrder α r] (hE : IsS
   exact hz.not_gt (y := y) (mem_filter.2 ⟨(mem_product.1 (hE.subset hzy)).2, hxz.tail hzy⟩)
     (hE.rel _ hzy)
 
-/-- **Weak duality for matchings.** An antichain in `s` and a matching in the split bipartite
-graph of a strict order on `s` have at most `#s` points and edges together. -/
+/-- *Weak duality for matchings.* An antichain in {lean}`s` and a matching in the split bipartite
+graph of a strict order on {lean}`s` have at most {lean}`#s` points and edges together. -/
 theorem card_add_card_le_card [IsStrictOrder α r] (hE : IsSplitMatching r s E)
     (hA : IsAntichain r (A : Set α)) (hAs : A ⊆ s) : #A + #E ≤ #s := by
   classical
@@ -428,7 +436,8 @@ section DecidableRel
 
 variable [DecidableRel r]
 
-/-- The edges joining each point of a part of `P` to its successor in that part for `r`. -/
+/-- The edges joining each point of a part of {lean}`P` to its successor in that part for {lean}`r`.
+-/
 private def succEdges (r : α → α → Prop) [DecidableRel r] (P : Finpartition s) :
     Finset (α × α) :=
   (s ×ˢ s).filter fun e => r e.1 e.2 ∧ e.2 ∈ P.part e.1 ∧ ∀ z ∈ P.part e.1, ¬(r e.1 z ∧ r z e.2)
@@ -499,9 +508,9 @@ private theorem card_filter_forall_not_rel [IsStrictOrder α r] {P : Finpartitio
 
 end DecidableRel
 
-/-- Joining each point of a part of a partition `P` of `s` into chains of a strict order `r` to its
-successor in that part gives a matching of the split bipartite graph of `r` on `s` with
-`#s - #P.parts` edges. -/
+/-- Joining each point of a part of a partition {lean}`P` of {lean}`s` into chains of a strict order
+{lean}`r` to its successor in that part gives a matching of the split bipartite graph of {lean}`r`
+on {lean}`s` with {lean}`#s - #P.parts` edges. -/
 theorem exists_isSplitMatching_card_add_card_parts_eq [IsStrictOrder α r] (P : Finpartition s)
     (hP : ∀ c ∈ P.parts, IsChain r (c : Set α)) :
     ∃ E, IsSplitMatching r s E ∧ #E + #P.parts = #s := by
@@ -518,10 +527,11 @@ namespace TauCeti
 
 open Finset
 
-/-- **Fulkerson's form of Dilworth's theorem.** For a strict order `r`, a finite set `s` contains an
-antichain `A` and carries a matching `E` of the split bipartite graph of `r` on `s` with
-`#A + #E = #s`. By `TauCeti.IsSplitMatching.card_add_card_le_card`, `A` is then a largest
-antichain and `E` a largest matching. -/
+/-- *Fulkerson's form of Dilworth's theorem.* For a strict order {lean}`r`, a finite set {lean}`s`
+contains an antichain $`A` and carries a matching $`E` of the split bipartite graph of {lean}`r` on
+{lean}`s` with {forward_lean}`#A + #E = #s`. By
+{name}`TauCeti.IsSplitMatching.card_add_card_le_card`, $`A` is then a largest antichain and $`E` a
+largest matching. -/
 theorem exists_isAntichain_isSplitMatching_card_add_card_eq (r : α → α → Prop)
     [IsStrictOrder α r] (s : Finset α) :
     ∃ A ⊆ s, IsAntichain r (A : Set α) ∧ ∃ E, IsSplitMatching r s E ∧ #A + #E = #s := by

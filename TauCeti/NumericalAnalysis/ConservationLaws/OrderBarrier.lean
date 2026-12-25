@@ -15,56 +15,67 @@ import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Algebra.BigOperators.Finset.WeightedVariance
 import TauCeti.Analysis.Calculus.FDeriv.Monotone
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order barriers for monotone and positive schemes
 
-**The Harten–Hyman–Lax theorem.** A conservative scheme with numerical flux `F` of stencil
-`(p, q)` and mesh ratio `μ` updates `v j` from the `p + q + 2` values `v (j - p - 1), …, v (j + q)`;
-`TauCeti.schemeMap p q F μ` is this update as a function of those values, with `v j` in slot
-`p + 1`. Let `hᵢ` be its partial derivatives at a constant state `u`. Then `∑ hᵢ = 1` and, for a
-flux consistent with `f`, `∑ (i - p - 1) hᵢ = -μ f'(u)`. The coefficient
-`TauCeti.hhlBeta p q F μ f u = ∑ (i - p - 1)² hᵢ - μ² f'(u)²` of the leading term of the one-step
-defect is therefore the variance of the offsets `i - p - 1` under the weights `hᵢ`. If the scheme
-is monotone near `u`, the weights are nonnegative, so `β(u) ≥ 0`, with equality exactly when a
-single weight is nonzero. If `β` vanishes on an interval, then `μ f'` is integer-valued there and
-`f` is affine with slope `k / μ` for an integer `k`; at each constant state of the interval, the
-linearization of the scheme is then a translation by an integer number of cells.
+*The Harten–Hyman–Lax theorem.* A conservative scheme with numerical flux $`F` of stencil $`(p, q)`
+and mesh ratio $`\mu` updates $`v(j)` from the $`p + q + 2` values
+$`v (j - p - 1), \ldots, v (j + q)`; {forward_lean}`TauCeti.schemeMap p q F μ` is this update as a
+function of those values, with $`v(j)` in slot $`p + 1`. Let $`h_i` be its partial derivatives at a
+constant state $`u`. Then $`\sum_i h_i = 1` and, for a flux consistent with $`f`,
+$`\sum_i (i - p - 1) h_i = -\mu f'(u)`. The coefficient
+$`\operatorname{hhlBeta}(p, q, F, \mu, f, u) = \sum_i (i - p - 1)^2 h_i - \mu^2 f'(u)^2` of the
+leading term of the one-step defect is therefore the variance of the offsets $`i - p - 1` under the
+weights $`h_i`. If the scheme is monotone near $`u`, the weights are nonnegative, so
+$`\beta(u) \ge 0`, with equality exactly when a single weight is nonzero. If $`\beta` vanishes on an
+interval, then $`\mu f'` is integer-valued there and $`f` is affine with slope $`k / \mu` for an
+integer $`k`; at each constant state of the interval, the linearization of the scheme is then a
+translation by an integer number of cells.
 
-**Godunov's barrier.** A semi-discretization `w_j' = (a / h) ∑ₖ γₖ w_{j+k}` of advection with
-`a γₖ ≥ 0` for `k ≠ 0` and `∑ₖ k γₖ = -1` has `|∑ₖ k² γₖ| ≥ 1`, so it is at most first-order
-accurate. A nonnegative stencil with moments `1`, `ν` and `ν ^ 2` is a unit mass at an integer
-`k` with `k = ν`. This applies in particular to linear schemes preserving monotonicity for data of
-finite total variation with values in a set containing at least two points.
+*Godunov's barrier.* A semi-discretization $`w_j' = (a / h) \sum_k \gamma_k w_{j+k}` of advection
+with $`a \gamma_k \ge 0` for $`k \ne 0` and $`\sum_k k \gamma_k = -1` has
+$`\left|\sum_k k^2 \gamma_k\right| \ge 1`, so it is at most first-order accurate. A nonnegative
+stencil with moments $`1`, $`\nu` and $`\nu^2` is a unit mass at an integer $`k` with $`k = \nu`.
+This applies in particular to linear schemes preserving monotonicity for data of finite total
+variation with values in a set containing at least two points.
 
 ## Main definitions
 
-* `TauCeti.schemeMap p q F μ`: the update as a function of the `p + q + 2` values of the stencil.
-* `TauCeti.hhlBeta p q F μ f u`: the Harten–Hyman–Lax coefficient.
+* {forward_lean}`TauCeti.schemeMap p q F μ`: the update as a function of the $`p + q + 2` values of
+  the stencil.
+* {forward_lean}`TauCeti.hhlBeta p q F μ f u`: the Harten–Hyman–Lax coefficient.
 
 ## Main results
 
-* `TauCeti.hhlBeta_nonneg`: for a consistent flux differentiable at the constant state `u` whose
-  scheme map is monotone on `I ^ (p + q + 2)`, with `u` interior to `I`, `β(u) ≥ 0`, and
-  `β(u) = 0` exactly when a single partial derivative `hᵢ` is nonzero; then `μ f'(u) = p + 1 - i`.
-* `TauCeti.affine_of_hhlBeta_eq_zero`: under the same hypotheses on an interval `J ⊆ I` and for
-  `μ ≠ 0`, if `β` vanishes on `J`, then `f` is affine on `J` with slope `k / μ`, `k` an integer.
-* `TauCeti.one_le_abs_sum_sq_mul`: Godunov's barrier for positive semi-discretizations.
-* `TauCeti.exists_int_eq_of_positive_stencil_secondMoment`: Godunov's barrier for nonnegative
-  stencils.
-* `TauCeti.exists_int_linearScheme_apply_eq_of_isMonotonicityPreservingOn`: Godunov's theorem
-  for linear schemes, using `TauCeti.exists_int_eq_of_positive_stencil_secondMoment`.
+* {forward}`TauCeti.hhlBeta_nonneg`: for a consistent flux differentiable at the constant state $`u`
+  whose scheme map is monotone on $`I^{p + q + 2}`, with $`u` interior to $`I`, $`\beta(u) \ge 0`,
+  and $`\beta(u) = 0` exactly when a single partial derivative $`h_i` is nonzero; then
+  $`\mu f'(u) = p + 1 - i`.
+* {forward}`TauCeti.affine_of_hhlBeta_eq_zero`: under the same hypotheses on an interval
+  $`J \subseteq I` and for $`\mu \ne 0`, if $`\beta` vanishes on $`J`, then $`f` is affine on $`J`
+  with slope $`k / \mu`, $`k` an integer.
+* {forward}`TauCeti.one_le_abs_sum_sq_mul`: Godunov's barrier for positive semi-discretizations.
+* {forward}`TauCeti.exists_int_eq_of_positive_stencil_secondMoment`: Godunov's barrier for
+  nonnegative stencils.
+* {forward}`TauCeti.exists_int_linearScheme_apply_eq_of_isMonotonicityPreservingOn`: Godunov's
+  theorem for linear schemes, using
+  {forward}`TauCeti.exists_int_eq_of_positive_stencil_secondMoment`.
 
 ## References
 
-* H. Holden and N. H. Risebro, *Front Tracking for Hyperbolic Conservation Laws*, 2nd ed.,
+* H. Holden and N. H. Risebro, _Front Tracking for Hyperbolic Conservation Laws_, 2nd ed.,
   Springer, 2015, (3.34)–(3.41), pp. 112–114, and Theorem 3.10, p. 115.
 * W. Hundsdorfer and J. G. Verwer, *Numerical Solution of Time-Dependent
   Advection-Diffusion-Reaction Equations*, Springer, 2003, Chapter I, (3.25)–(3.26), p. 59,
   (7.6), p. 118, and §I.7, p. 119.
-* The fully discrete barrier is adapted from `exists_int_eq_of_positive_stencil_secondMoment` in
-  `NASC/ConservationLaws/Basic.lean` of B. Braams, `lean-NASC`,
-  <https://github.com/bjbraams/lean-NASC>.
+* The fully discrete barrier is adapted from
+  {forward (full := TauCeti.exists_int_eq_of_positive_stencil_secondMoment)}`exists_int_eq_of_positive_stencil_secondMoment`
+  in NASC/ConservationLaws/Basic.lean of B. Braams,
+  [lean-NASC](https://github.com/bjbraams/lean-NASC), {url}`https://github.com/bjbraams/lean-NASC`.
 -/
 
 public section
@@ -79,20 +90,21 @@ section SchemeMap
 
 variable {p q : ℕ} {F : (Fin (p + q + 1) → ℝ) → ℝ} {μ : ℝ} {f : ℝ → ℝ}
 
-/-- The conservative scheme with numerical flux `F` of stencil `(p, q)` and mesh ratio `μ`, as a
-function of the `p + q + 2` values `v (j - p - 1), …, v (j + q)`; slot `p + 1` holds `v j`. -/
+/-- The conservative scheme with numerical flux {lean}`F` of stencil $`(p, q)` and mesh ratio
+{lean}`μ`, as a function of the $`p + q + 2` values $`v (j - p - 1), \ldots, v (j + q)`; slot
+$`p + 1` holds $`v(j)`. -/
 noncomputable def schemeMap (p q : ℕ) (F : (Fin (p + q + 1) → ℝ) → ℝ) (μ : ℝ)
     (α : Fin (p + q + 2) → ℝ) : ℝ :=
   α ⟨p + 1, by omega⟩ - μ * (F (fun i ↦ α i.succ) - F (fun i ↦ α i.castSucc))
 
-/-- The defining formula of `schemeMap`. -/
+/-- The defining formula of {name}`schemeMap`. -/
 theorem schemeMap_def (p q : ℕ) (F : (Fin (p + q + 1) → ℝ) → ℝ) (μ : ℝ)
     (α : Fin (p + q + 2) → ℝ) :
     schemeMap p q F μ α =
       α ⟨p + 1, by omega⟩ - μ * (F (fun i ↦ α i.succ) - F (fun i ↦ α i.castSucc)) :=
   (rfl)
 
-/-- The scheme map is the conservative update read off at `j` from the stencil values. -/
+/-- The scheme map is the conservative update read off at {lean}`j` from the stencil values. -/
 theorem schemeMap_eq_conservativeUpdate (p q : ℕ) (F : (Fin (p + q + 1) → ℝ) → ℝ) (μ : ℝ)
     (v : ℤ → ℝ) (j : ℤ) :
     schemeMap p q F μ (fun i ↦ v (j - (p + 1) + i)) = conservativeUpdate p q F μ v j := by
@@ -112,21 +124,24 @@ theorem schemeMap_const (p q : ℕ) (F : (Fin (p + q + 1) → ℝ) → ℝ) (μ 
     schemeMap p q F μ (fun _ ↦ u) = u := by
   simp [schemeMap_def]
 
-/-- The Harten–Hyman–Lax coefficient `β(u) = ∑ᵢ (i - p - 1)² ∂ᵢH(u, …, u) - μ² f'(u)²`, where `H`
-is the scheme map; it is the coefficient of the leading term of the one-step defect. -/
+/-- The Harten–Hyman–Lax coefficient
+$`\beta(u) = \sum_i (i - p - 1)^2 \partial_i H(u, \ldots, u) - \mu^2 f'(u)^2`, where $`H` is the
+scheme map; it is the coefficient of the leading term of the one-step defect. -/
 noncomputable def hhlBeta (p q : ℕ) (F : (Fin (p + q + 1) → ℝ) → ℝ) (μ : ℝ) (f : ℝ → ℝ)
     (u : ℝ) : ℝ :=
   (∑ i : Fin (p + q + 2), ((i : ℝ) - (p + 1)) ^ 2 *
     fderiv ℝ (schemeMap p q F μ) (fun _ ↦ u) (Pi.single i 1)) - μ ^ 2 * deriv f u ^ 2
 
-/-- The defining formula of `hhlBeta`. -/
+/-- The defining formula of {name}`hhlBeta`. -/
 theorem hhlBeta_def (p q : ℕ) (F : (Fin (p + q + 1) → ℝ) → ℝ) (μ : ℝ) (f : ℝ → ℝ) (u : ℝ) :
     hhlBeta p q F μ f u = (∑ i : Fin (p + q + 2), ((i : ℝ) - (p + 1)) ^ 2 *
       fderiv ℝ (schemeMap p q F μ) (fun _ ↦ u) (Pi.single i 1)) - μ ^ 2 * deriv f u ^ 2 :=
   (rfl)
 
-/-- The derivative of the scheme map at a state `α` at which `F` is differentiable at both
-flux arguments: `v ↦ v (p + 1) - μ (D₁ (v ∘ succ) - D₂ (v ∘ castSucc))`. -/
+/-- The derivative of the scheme map at a state {lean}`α` at which {lean}`F` is differentiable at
+both flux arguments:
+$`v \mapsto v(p + 1) - \mu (D_1(v \circ \operatorname{succ}) - D_2(v \circ \operatorname{castSucc}))`.
+-/
 theorem hasFDerivAt_schemeMap {α : Fin (p + q + 2) → ℝ} {D₁ D₂ : (Fin (p + q + 1) → ℝ) →L[ℝ] ℝ}
     (h₁ : HasFDerivAt F D₁ fun i ↦ α i.succ) (h₂ : HasFDerivAt F D₂ fun i ↦ α i.castSucc) :
     HasFDerivAt (schemeMap p q F μ)
@@ -136,8 +151,10 @@ theorem hasFDerivAt_schemeMap {α : Fin (p + q + 2) → ℝ} {D₁ D₂ : (Fin (
   (hasFDerivAt_apply _ α).sub (((h₁.comp α (Pi.compRightL ℝ _ Fin.succ).hasFDerivAt).sub
     (h₂.comp α (Pi.compRightL ℝ _ Fin.castSucc).hasFDerivAt)).const_smul μ)
 
-/-- The derivative of the scheme map at a constant state `u` at which `F` is differentiable:
-`v ↦ v (p + 1) - μ D (v ∘ succ - v ∘ castSucc)` with `D` the derivative of `F` at `(u, …, u)`. -/
+/-- The derivative of the scheme map at a constant state {lean}`u` at which {lean}`F` is
+differentiable:
+$`v \mapsto v(p + 1) - \mu D(v \circ \operatorname{succ} - v \circ \operatorname{castSucc})` with
+$`D` the derivative of {lean}`F` at $`(u, \ldots, u)`. -/
 theorem fderiv_schemeMap_const_apply {u : ℝ} (hF : DifferentiableAt ℝ F fun _ ↦ u)
     (v : Fin (p + q + 2) → ℝ) :
     fderiv ℝ (schemeMap p q F μ) (fun _ ↦ u) v =
@@ -145,9 +162,9 @@ theorem fderiv_schemeMap_const_apply {u : ℝ} (hF : DifferentiableAt ℝ F fun 
   rw [(hasFDerivAt_schemeMap (μ := μ) hF.hasFDerivAt hF.hasFDerivAt).fderiv]
   simp [← map_sub, Pi.sub_def]
 
-/-- If a numerical flux `F` consistent with `f` is differentiable at the constant state
-`(u, …, u)`, then `f` is differentiable at `u`, with derivative the derivative of `F` there in the
-direction `(1, …, 1)`. -/
+/-- If a numerical flux {lean}`F` consistent with {lean}`f` is differentiable at the constant state
+$`(u, \ldots, u)`, then {lean}`f` is differentiable at {lean}`u`, with derivative the derivative of
+{lean}`F` there in the direction $`(1, \ldots, 1)`. -/
 theorem IsConsistentFlux.hasDerivAt {ι : Type*} [Finite ι] {F : (ι → ℝ) → ℝ}
     (hcons : IsConsistentFlux F f) {u : ℝ} (hF : DifferentiableAt ℝ F fun _ ↦ u) :
     HasDerivAt f (fderiv ℝ F (fun _ ↦ u) fun _ ↦ 1) u := by
@@ -158,15 +175,15 @@ theorem IsConsistentFlux.hasDerivAt {ι : Type*} [Finite ι] {F : (ι → ℝ) �
   have heq : (F ∘ fun t ↦ fun _ ↦ t) = f := funext (isConsistentFlux_iff.1 hcons)
   rwa [heq] at h
 
-/-- At a constant state, the partial derivatives of the scheme map sum to `1`. -/
+/-- At a constant state, the partial derivatives of the scheme map sum to $`1`. -/
 theorem sum_fderiv_schemeMap_const {u : ℝ} (hF : DifferentiableAt ℝ F fun _ ↦ u) :
     ∑ i, fderiv ℝ (schemeMap p q F μ) (fun _ ↦ u) (Pi.single i 1) = 1 := by
   rw [← map_sum, Finset.univ_sum_single (fun _ ↦ (1 : ℝ)), fderiv_schemeMap_const_apply hF]
   simp only [sub_self, sub_eq_self, mul_eq_zero]
   exact Or.inr (map_zero _)
 
-/-- For a flux consistent with `f` and differentiable at the constant state `u`, the first moment
-of the partial derivatives of the scheme map about slot `p + 1` is `-μ f'(u)`. -/
+/-- For a flux consistent with {lean}`f` and differentiable at the constant state {lean}`u`, the
+first moment of the partial derivatives of the scheme map about slot $`p + 1` is $`-\mu f'(u)`. -/
 theorem sum_offset_mul_fderiv_schemeMap_const (hcons : IsConsistentFlux F f) {u : ℝ}
     (hF : DifferentiableAt ℝ F fun _ ↦ u) :
     ∑ i : Fin (p + q + 2), ((i : ℝ) - (p + 1)) *
@@ -189,10 +206,11 @@ theorem sum_offset_mul_fderiv_schemeMap_const (hcons : IsConsistentFlux F f) {u 
   rw [hone]
   ring
 
-/-- **Harten–Hyman–Lax, the coefficient.** Let `F` be a numerical flux consistent with `f`,
-differentiable at the constant state `(u, …, u)`, whose scheme map is monotone on `I ^ (p + q + 2)`,
-with `u` interior to `I`. Then `β(u) ≥ 0`, and `β(u) = 0` exactly when a single partial derivative
-`hᵢ` of the scheme map at `(u, …, u)` is nonzero; then `μ f'(u) = p + 1 - i`. -/
+/-- *Harten–Hyman–Lax, the coefficient.* Let {lean}`F` be a numerical flux consistent with
+{lean}`f`, differentiable at the constant state $`(u, \ldots, u)`, whose scheme map is monotone on
+$`I^{p + q + 2}`, with {lean}`u` interior to {lean}`I`. Then $`\beta(u) \ge 0`, and $`\beta(u) = 0`
+exactly when a single partial derivative $`h_i` of the scheme map at $`(u, \ldots, u)` is nonzero;
+then $`\mu f'(u) = p + 1 - i`. -/
 theorem hhlBeta_nonneg (hcons : IsConsistentFlux F f) {I : Set ℝ}
     (hmono : MonotoneOn (schemeMap p q F μ) (Set.pi univ fun _ ↦ I)) {u : ℝ}
     (hu : u ∈ interior I) (hF : DifferentiableAt ℝ F fun _ ↦ u) :
@@ -237,8 +255,9 @@ theorem hhlBeta_nonneg (hcons : IsConsistentFlux F f) {I : Set ℝ}
   · rintro ⟨i, hi, -⟩
     exact ⟨i, Finset.mem_univ i, fun j _ hj ↦ hi j hj⟩
 
-/-- Under the hypotheses of the translation case, `μ f'` takes one integer value `k` on the interior
-of the interval `J`: there it takes integer values, and it has the intermediate value property. -/
+/-- Under the hypotheses of the translation case, $`\mu f'` takes one integer value $`k` on the
+interior of the interval {lean}`J`: there it takes integer values, and it has the intermediate value
+property. -/
 private theorem integer_mul_deriv_const_of_hhlBeta_eq_zero (hcons : IsConsistentFlux F f)
     {I J : Set ℝ} (hmono : MonotoneOn (schemeMap p q F μ) (Set.pi univ fun _ ↦ I))
     (hJ : Convex ℝ J) (hJI : J ⊆ I) (hF : ∀ u ∈ interior J, DifferentiableAt ℝ F fun _ ↦ u)
@@ -265,10 +284,10 @@ private theorem integer_mul_deriv_const_of_hhlBeta_eq_zero (hcons : IsConsistent
   obtain ⟨k, hk⟩ := hint u₁ hu₁
   exact ⟨k, fun u hu ↦ (hsub ⟨u, hu, rfl⟩ ⟨u₁, hu₁, rfl⟩).trans hk⟩
 
-/-- **Harten–Hyman–Lax, the translation case.** Let `F` be a numerical flux consistent with `f`,
-differentiable at `(u, …, u)` for every `u` in an interval `J ⊆ I`, whose scheme map is monotone
-on `I ^ (p + q + 2)`, and let `μ ≠ 0`. If `β` vanishes on `J`, then `f` is affine on `J` with
-slope `k / μ` for an integer `k`. -/
+/-- *Harten–Hyman–Lax, the translation case.* Let {lean}`F` be a numerical flux consistent with
+{lean}`f`, differentiable at $`(u, \ldots, u)` for every $`u` in an interval $`J \subseteq I`, whose
+scheme map is monotone on $`I^{p + q + 2}`, and let $`\mu \ne 0`. If $`\beta` vanishes on {lean}`J`,
+then {lean}`f` is affine on {lean}`J` with slope $`k / \mu` for an integer $`k`. -/
 theorem affine_of_hhlBeta_eq_zero (hcons : IsConsistentFlux F f) {I J : Set ℝ}
     (hmono : MonotoneOn (schemeMap p q F μ) (Set.pi univ fun _ ↦ I)) (hμ : μ ≠ 0)
     (hJc : IsPreconnected J) (hJI : J ⊆ I) (hF : ∀ u ∈ J, DifferentiableAt ℝ F fun _ ↦ u)
@@ -304,10 +323,11 @@ section Godunov
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- **Godunov's barrier, semi-discrete.** For a semi-discretization `w_j' = (a / h) ∑ₖ γₖ w_{j+k}`
-of advection with `a ≠ 0`, positivity `a γₖ ≥ 0` for `k ≠ 0` and first-order consistency
-`∑ₖ k γₖ = -1`, the second moment satisfies `|∑ₖ k² γₖ| ≥ 1`; in particular the second-order
-condition `∑ₖ k² γₖ = 0` fails. -/
+/-- *Godunov's barrier, semi-discrete.* For a semi-discretization
+$`w_j' = (a / h) \sum_k \gamma_k w_{j+k}` of advection with $`a \ne 0`, positivity
+$`a \gamma_k \ge 0` for $`k \ne 0` and first-order consistency $`\sum_k k \gamma_k = -1`, the second
+moment satisfies $`\left|\sum_k k^2 \gamma_k\right| \ge 1`; in particular the second-order condition
+$`\sum_k k^2 \gamma_k = 0` fails. -/
 theorem one_le_abs_sum_sq_mul (s : Finset ℤ) (γ : ℤ → R) {a : R} (ha : a ≠ 0)
     (hpos : ∀ k ∈ s, k ≠ 0 → 0 ≤ a * γ k) (h1 : ∑ k ∈ s, (k : R) * γ k = -1) :
     1 ≤ |∑ k ∈ s, (k : R) ^ 2 * γ k| := by
@@ -332,9 +352,10 @@ theorem one_le_abs_sum_sq_mul (s : Finset ℤ) (γ : ℤ → R) {a : R} (ha : a 
     _ ≤ ∑ k ∈ s, (k : R) ^ 2 * |γ k| := Finset.sum_le_sum hle
     _ = |∑ k ∈ s, (k : R) ^ 2 * γ k| := habs.symm
 
-/-- **Godunov's barrier, fully discrete.** A nonnegative stencil `c` with the first three moments
-of the translation by `ν` cells, `∑ₖ cₖ = 1`, `∑ₖ k cₖ = ν` and `∑ₖ k² cₖ = ν²`, is that
-translation: `ν` is an integer and the stencil is a unit mass at `ν`. -/
+/-- *Godunov's barrier, fully discrete.* A nonnegative stencil {lean}`c` with the first three
+moments of the translation by {lean}`ν` cells, $`\sum_k c_k = 1`, $`\sum_k k c_k = \nu` and
+$`\sum_k k^2 c_k = \nu^2`, is that translation: {lean}`ν` is an integer and the stencil is a unit
+mass at {lean}`ν`. -/
 theorem exists_int_eq_of_positive_stencil_secondMoment (s : Finset ℤ) (c : ℤ → R) (ν : R)
     (hc : ∀ k ∈ s, 0 ≤ c k) (h0 : ∑ k ∈ s, c k = 1) (h1 : ∑ k ∈ s, (k : R) * c k = ν)
     (h2 : ∑ k ∈ s, (k : R) ^ 2 * c k = ν ^ 2) :
@@ -353,10 +374,10 @@ theorem exists_int_eq_of_positive_stencil_secondMoment (s : Finset ℤ) (c : ℤ
   obtain ⟨hck, hsum⟩ := Finset.eq_one_and_sum_mul_eq_of_sum_eq_one s h0 hk hother fun j ↦ (j : R)
   exact ⟨k, hk, hsum.symm.trans h1', hck, hother⟩
 
-/-- **Godunov's theorem.** Suppose a linear scheme preserves monotonicity for data of finite
-total variation with values in a set containing at least two points. If the moments of orders
-`0`, `1` and `2` are `1`, `ν` and `ν ^ 2`, then `ν` equals an integer `k` and the scheme translates
-the grid by `k` cells. -/
+/-- *Godunov's theorem.* Suppose a linear scheme preserves monotonicity for data of finite total
+variation with values in a set containing at least two points. If the moments of orders $`0`, $`1`
+and $`2` are $`1`, {lean}`ν` and $`\nu^2`, then {lean}`ν` equals an integer $`k` and the scheme
+translates the grid by $`k` cells. -/
 theorem exists_int_linearScheme_apply_eq_of_isMonotonicityPreservingOn {c : ℤ →₀ ℝ} {I : Set ℝ}
     (hI : I.Nontrivial) (h : IsMonotonicityPreservingOn (linearScheme c) I) {ν : ℝ}
     (h0 : (c.sum fun _ a ↦ a) = 1) (h1 : (c.sum fun k a ↦ (k : ℝ) * a) = ν)

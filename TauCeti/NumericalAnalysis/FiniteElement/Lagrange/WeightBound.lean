@@ -17,42 +17,48 @@ import TauCeti.Analysis.Sobolev.W1p.ContDiff
 import TauCeti.Data.ENNReal.Inv
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Measure.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scaled bounds for polynomial moments on shape-regular cells
 
-The Scott–Zhang degrees of freedom replace the value at a node `a` by a moment `∫_F g u` over a
-cell or facet `F` containing `a`, where the weight `g` is a polynomial of degree at most `k` that
-reproduces evaluation at `a` on such polynomials. Their stability, and with it the stability and
-approximation estimates of the Scott–Zhang operator, rests on the size of these moments on
+The Scott–Zhang degrees of freedom replace the value at a node $`a` by a moment $`\int_F g u` over a
+cell or facet $`F` containing $`a`, where the weight $`g` is a polynomial of degree at most $`k`
+that reproduces evaluation at $`a` on such polynomials. Their stability, and with it the stability
+and approximation estimates of the Scott–Zhang operator, rests on the size of these moments on
 shape-regular cells. This file proves it for every reproducing weight, without fixing a choice of
 weight:
 
-* `Affine.Simplex.exists_sq_le_mul_setIntegral_sq`: on a closed `m`-simplex, `q(x)² ≤ C ∫ q²` for
-  polynomials `q` of degree at most `k`, with `m`-dimensional Hausdorff measure;
-* `Affine.Simplex.exists_abs_le_div_pow_of_forall_setIntegral_mul_eq`: if `F = F_K(S)` is the image
-  of a fixed `m`-simplex `S` under the cell map of a cell with `h_K ≤ σ ρ_K`, a reproducing weight
-  satisfies `|g| ≤ C h_K⁻ᵐ` on `F`;
-* `Affine.Simplex.exists_abs_setIntegral_mul_le`: consequently
-  `|∫_F g w| ≤ C h_K^(-m/p) ‖w‖_{Lᵖ(F)}`;
-* `TauCeti.exists_abs_setIntegral_mul_facetTrace_le` and
-  `TauCeti.exists_abs_setIntegral_cellOpen_mul_le`: the facet moments of traces and the cell
-  moments are bounded by `C h_K^(-d/p) (‖u‖_{Lᵖ(K)} + h_K ‖∇u‖_{Lᵖ(K)})` in dimension `d`;
-* `TauCeti.SimplicialMesh.exists_abs_le_of_isScottZhangNodeFunctional`: hence every Scott–Zhang
-  nodal functional of a mesh with shape-regular cells obeys this bound on a cell containing its
-  node.
+* {forward}`Affine.Simplex.exists_sq_le_mul_setIntegral_sq`: on a closed $`m`-simplex,
+  $`q(x)^2 \le C \int q^2` for polynomials $`q` of degree at most $`k`, with $`m`-dimensional
+  Hausdorff measure;
+* {forward}`Affine.Simplex.exists_abs_le_div_pow_of_forall_setIntegral_mul_eq`: if $`F = F_K(S)` is
+  the image of a fixed $`m`-simplex $`S` under the cell map of a cell with $`h_K \le \sigma \rho_K`,
+  a reproducing weight satisfies $`|g| \le C h_K^{-m}` on $`F`;
+* {forward}`Affine.Simplex.exists_abs_setIntegral_mul_le`: consequently
+  $`|\int_F g w| \le C h_K^{-m/p} \|w\|_{L^p(F)}`;
+* {forward}`TauCeti.exists_abs_setIntegral_mul_facetTrace_le` and
+  {forward}`TauCeti.exists_abs_setIntegral_cellOpen_mul_le`: the facet moments of traces and the
+  cell moments are bounded by $`C h_K^{-d/p} (\|u\|_{L^p(K)} + h_K \|\nabla u\|_{L^p(K)})` in
+  dimension $`d`;
+* {forward}`TauCeti.SimplicialMesh.exists_abs_le_of_isScottZhangNodeFunctional`: hence every
+  Scott–Zhang nodal functional of a mesh with shape-regular cells obeys this bound on a cell
+  containing its node.
 
-The weight bound uses `g` itself as a test polynomial. Writing `ĝ = g ∘ F_K` and `M = max |ĝ|` on
-`S`, the reference estimate gives `M² ≤ C ∫_S ĝ²`, the cell map changes `∫ ĝ²` (the squared `L²`
-norm) by at most `‖J_K⁻¹‖ᵐ` because it is `‖J_K⁻¹‖`-antilipschitz, and reproduction gives
-`∫_F g² = g(a) / c ≤ M / c` for the measure `c μH[m]`. Hence `M ≤ C ‖J_K⁻¹‖ᵐ / c`, and
-`‖J_K⁻¹‖ ≲ h_K⁻¹` under shape regularity.
+The weight bound uses $`g` itself as a test polynomial. Writing $`\hat{g} = g \circ F_K` and
+$`M = \max |\hat{g}|` on $`S`, the reference estimate gives $`M^2 \le C \int_S \hat{g}^2`, the cell
+map changes $`\int \hat{g}^2` (the squared $`L^2` norm) by at most $`\|J_K^{-1}\|^m` because it is
+$`\|J_K^{-1}\|`-antilipschitz, and reproduction gives $`\int_F g^2 = g(a) / c \le M / c` for the
+measure $`c \, \mu_H^{m}`. Hence $`M \le C \|J_K^{-1}\|^m / c`, and
+$`\|J_K^{-1}\| \lesssim h_K^{-1}` under shape regularity.
 
 ## References
 
 * L. R. Scott and S. Zhang, *Finite element interpolation of nonsmooth functions satisfying
   boundary conditions*, Math. Comp. 54 (1990), 483–493.
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer, 2008, Section 4.8.
 -/
 
@@ -67,9 +73,9 @@ namespace Affine.Simplex
 
 variable {ι : Type*} [Fintype ι] {m : ℕ}
 
-/-- On a closed simplex of dimension `m`, the square of the value of a polynomial of degree at
-most `k` at any point is bounded by a constant multiple of its squared `L²` norm for
-`m`-dimensional Hausdorff measure. -/
+/-- On a closed simplex of dimension {lean}`m`, the square of the value of a polynomial of degree at
+most {lean}`k` at any point is bounded by a constant multiple of its squared $`L^2` norm for
+{lean}`m`-dimensional Hausdorff measure. -/
 theorem exists_sq_le_mul_setIntegral_sq (S : Simplex ℝ (EuclideanSpace ℝ ι) m) (k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ q ∈ polynomialsDegLE ι k, ∀ x ∈ S.closedInterior,
       q x ^ 2 ≤ C * ∫ y in S.closedInterior, q y ^ 2 ∂μH[(m : ℝ)] := by
@@ -112,8 +118,9 @@ theorem exists_sq_le_mul_setIntegral_sq (S : Simplex ℝ (EuclideanSpace ℝ ι)
     _ ≤ (C * ‖D ⟨q, hq⟩‖) ^ 2 := pow_le_pow_left₀ (abs_nonneg _) (h₁.trans h₃) 2
     _ = C ^ 2 * ∫ y in s, q y ^ 2 ∂μH[(m : ℝ)] := by rw [mul_pow, h₂]
 
-/-- Composition with the cell map enlarges the squared `L²` norm for `m`-dimensional Hausdorff
-measure by at most `‖J_K⁻¹‖ᵐ`: `∫_s (g ∘ F_K)² ≤ ‖J_K⁻¹‖ᵐ ∫_{F_K(s)} g²`. -/
+/-- Composition with the cell map enlarges the squared $`L^2` norm for {lean}`m`-dimensional
+Hausdorff measure by at most $`\|J_K^{-1}\|^m`:
+$`\int_s (g \circ F_K)^2 \le \|J_K^{-1}\|^m \int_{F_K(s)} g^2`. -/
 private theorem setIntegral_sq_comp_cellMap_le {d : ℕ} (K : Simplex ℝ (EuclideanSpace ℝ (Fin d)) d)
     (s : Set (EuclideanSpace ℝ (Fin d))) {g : EuclideanSpace ℝ (Fin d) → ℝ}
     (hT : MemLp g 2 (μH[(m : ℝ)].restrict (K.cellMap '' s))) :
@@ -132,10 +139,10 @@ private theorem setIntegral_sq_comp_cellMap_le {d : ℕ} (K : Simplex ℝ (Eucli
   rw [integral_smul_measure]
   simp
 
-/-- **The weight bound on one cell.** If `q(x)² ≤ C₀ ∫_S q²` on the `m`-simplex `S` for polynomials
-`q` of degree at most `k`, then every polynomial weight `g` of degree at most `k` reproducing
-evaluation at a point of `F_K(S)` for `c μH[m]` on `F_K(S)` satisfies `|g| ≤ C₀ c⁻¹ ‖J_K⁻¹‖ᵐ` on
-`F_K(S)`. -/
+/-- *The weight bound on one cell.* If $`q(x)^2 \le C_0 \int_S q^2` on the {lean}`m`-simplex
+{lean}`S` for polynomials $`q` of degree at most {lean}`k`, then every polynomial weight {lean}`g`
+of degree at most {lean}`k` reproducing evaluation at a point of $`F_K(S)` for $`c \, \mu_H^{m}` on
+$`F_K(S)` satisfies $`|g| \le C_0 c^{-1} \|J_K^{-1}\|^m` on $`F_K(S)`. -/
 private theorem abs_le_mul_norm_cellJacobian_symm_pow {d k : ℕ}
     (S : Simplex ℝ (EuclideanSpace ℝ (Fin d)) m) {C₀ : ℝ}
     (hS : ∀ q ∈ polynomialsDegLE (Fin d) k, ∀ x ∈ S.closedInterior,
@@ -194,13 +201,14 @@ private theorem abs_le_mul_norm_cellJacobian_symm_pow {d k : ℕ}
 
 variable {d : ℕ} [NeZero d]
 
-/-- **Scaling of reproducing weights.** Fix an `m`-simplex `S` of `ℝᵈ`, a degree `k`, a scalar
-`c` and `σ`. There is `C ≥ 0` such that for every `d`-simplex `K` of `ℝᵈ` with
-`h_K ≤ σ ρ_K`, every point `a` of the image `F_K(S)` of `S` under the cell map, and every
-polynomial weight `g` of degree at most `k` reproducing evaluation at `a` on polynomials of
-degree at most `k` for `c` times `m`-dimensional Hausdorff measure on `F_K(S)`, we have
-`|g x| ≤ C / h_Kᵐ` on `F_K(S)`. For `c = 0` no weight is reproducing. With `S` a face of the
-reference simplex, `F_K(S)` is the corresponding face of `K`. -/
+/-- *Scaling of reproducing weights.* Fix an {lean}`m`-simplex {lean}`S` of $`\mathbb{R}^d`, a
+degree {lean}`k`, a scalar {lean}`c` and {lean}`σ`. There is $`C \ge 0` such that for every
+{lean}`d`-simplex $`K` of $`\mathbb{R}^d` with $`h_K \le \sigma \rho_K`, every point $`a` of the
+image $`F_K(S)` of {lean}`S` under the cell map, and every polynomial weight $`g` of degree at most
+{lean}`k` reproducing evaluation at $`a` on polynomials of degree at most {lean}`k` for {lean}`c`
+times {lean}`m`-dimensional Hausdorff measure on $`F_K(S)`, we have $`|g x| \le C / h_K^m` on
+$`F_K(S)`. For $`c = 0` no weight is reproducing. With {lean}`S` a face of the reference simplex,
+$`F_K(S)` is the corresponding face of $`K`. -/
 theorem exists_abs_le_div_pow_of_forall_setIntegral_mul_eq
     (S : Simplex ℝ (EuclideanSpace ℝ (Fin d)) m) (k : ℕ) (c : ℝ≥0) (σ : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ K : Simplex ℝ (EuclideanSpace ℝ (Fin d)) d,
@@ -226,12 +234,14 @@ theorem exists_abs_le_div_pow_of_forall_setIntegral_mul_eq
     _ ≤ C₀ * (c : ℝ)⁻¹ * (b / K.cellDiam) ^ m := by gcongr
     _ = C₀ * (c : ℝ)⁻¹ * b ^ m / K.cellDiam ^ m := by rw [div_pow, mul_div_assoc]
 
-/-- **Scaling of polynomial moments.** Fix an `m`-simplex `S` of `ℝᵈ`, a degree `k`, a scalar
-`c`, an exponent `1 ≤ p ≤ ∞` and `σ`. There is `C ≥ 0` such that for every `d`-simplex `K` of
-`ℝᵈ` with `h_K ≤ σ ρ_K` and every polynomial weight `g` of degree at most `k` reproducing evaluation
-at a point of `F_K(S)` on polynomials of degree at most `k` for `ν = c μH[m]` on `F_K(S)`, the
-moment of every `w ∈ Lᵖ(ν, F_K(S))` satisfies
-`|∫_{F_K(S)} g w dν| ≤ C h_K^(-m/p) ‖w‖_{Lᵖ(ν, F_K(S))}`. -/
+/-- *Scaling of polynomial moments.* Fix an {lean}`m`-simplex {lean}`S` of $`\mathbb{R}^d`, a degree
+{lean}`k`, a scalar {lean}`c`, an exponent $`1 \le p \le \infty` and {lean}`σ`. There is $`C \ge 0`
+such that for every {lean}`d`-simplex $`K` of $`\mathbb{R}^d` with $`h_K \le \sigma \rho_K` and
+every polynomial weight $`g` of degree at most {lean}`k` reproducing evaluation at a point of
+$`F_K(S)` on polynomials of degree at most {lean}`k` for $`\nu = c \, \mu_H^{m}` on $`F_K(S)`, the
+moment of every $`w \in L^p(\nu, F_K(S))` satisfies
+$`|\int_{F_K(S)} g w \, d\nu| \le C h_K^{-m/p} \|w\|_{L^p(\nu, F_K(S))}`.
+-/
 theorem exists_abs_setIntegral_mul_le (S : Simplex ℝ (EuclideanSpace ℝ (Fin d)) m) (k : ℕ)
     (c : ℝ≥0) (p : ℝ≥0∞) [Fact (1 ≤ p)] (σ : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ K : Simplex ℝ (EuclideanSpace ℝ (Fin d)) d,
@@ -298,12 +308,13 @@ namespace TauCeti
 
 variable {n : ℕ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Scaled bound for facet moments of traces.** Let `1 ≤ p < ∞`, `k` and `σ` be given. There is
-`C ≥ 0` such that for every `(n + 1)`-simplex `K` of `ℝⁿ⁺¹` with `h_K ≤ σ ρ_K`, every facet `F` of
-`K`, and every polynomial weight `g` of degree at most `k` reproducing evaluation at a point of `F`
-on polynomials of degree at most `k` for the Euclidean-normalised `n`-dimensional Hausdorff measure
-`μHE[n]` on `F` (surface measure), the moment of the trace of every `u ∈ W^{1,p}(int K)` satisfies
-`|∫_F g u| ≤ C h_K^(-(n + 1)/p) (‖u‖_{Lᵖ} + h_K ‖∇u‖_{Lᵖ})`. -/
+/-- *Scaled bound for facet moments of traces.* Let $`1 \le p < \infty`, {lean}`k` and {lean}`σ` be
+given. There is $`C \ge 0` such that for every $`(n + 1)`-simplex $`K` of $`\mathbb{R}^{n+1}` with
+$`h_K \le \sigma \rho_K`, every facet $`F` of $`K`, and every polynomial weight $`g` of degree at
+most {lean}`k` reproducing evaluation at a point of $`F` on polynomials of degree at most {lean}`k`
+for the Euclidean-normalised {lean}`n`-dimensional Hausdorff measure $`\mu_{HE}^{n}` on $`F`
+(surface measure), the moment of the trace of every $`u \in W^{1,p}(\operatorname{int} K)` satisfies
+$`|\int_F g u| \le C h_K^{-(n + 1)/p} (\|u\|_{L^p} + h_K \|\nabla u\|_{L^p})`. -/
 theorem exists_abs_setIntegral_mul_facetTrace_le (hp : p ≠ ⊤) (k : ℕ) (σ : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ K : Simplex ℝ (EuclideanSpace ℝ (Fin (n + 1))) (n + 1),
       K.cellDiam ≤ σ * K.cellInball → ∀ (j : Fin (n + 2))
@@ -352,11 +363,12 @@ theorem exists_abs_setIntegral_mul_facetTrace_le (hp : p ≠ ⊤) (k : ℕ) (σ 
         ring
     _ ≤ _ := by gcongr
 
-/-- **Scaled bound for cell moments.** Let `1 ≤ p ≤ ∞`, `k` and `σ` be given and `d ≥ 1`. There is
-`C ≥ 0` such that for every `d`-simplex `K` of `ℝᵈ` with `h_K ≤ σ ρ_K` and every polynomial
-weight `g` of degree at most `k` reproducing evaluation at a point of `K` on polynomials of degree
-at most `k` for Lebesgue measure on `K`, the moment of every `v ∈ Lᵖ(int K)` satisfies
-`|∫_K g v| ≤ C h_K^(-d/p) ‖v‖_{Lᵖ}`. -/
+/-- *Scaled bound for cell moments.* Let $`1 \le p \le \infty`, {lean}`k` and {lean}`σ` be given and
+$`d \ge 1`. There is $`C \ge 0` such that for every {lean}`d`-simplex $`K` of $`\mathbb{R}^d` with
+$`h_K \le \sigma \rho_K` and every polynomial weight $`g` of degree at most {lean}`k` reproducing
+evaluation at a point of $`K` on polynomials of degree at most {lean}`k` for Lebesgue measure on
+$`K`, the moment of every $`v \in L^p(\operatorname{int} K)` satisfies
+$`|\int_K g v| \le C h_K^{-d/p} \|v\|_{L^p}`. -/
 theorem exists_abs_setIntegral_cellOpen_mul_le {d : ℕ} [NeZero d] (k : ℕ) (σ : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ K : Simplex ℝ (EuclideanSpace ℝ (Fin d)) d,
       K.cellDiam ≤ σ * K.cellInball →
@@ -394,10 +406,12 @@ private theorem exists_value_ae_eq_of_mem_polynomialsDegLE {d k : ℕ}
 
 namespace SimplicialMesh
 
-/-- **Stability of the Scott–Zhang degrees of freedom.** Let `1 ≤ p < ∞`, `k` and `σ` be given.
-There is `C ≥ 0` such that on every mesh of `ℝⁿ⁺¹` whose cells satisfy `h_K ≤ σ ρ_K`, every
-Scott–Zhang nodal functional `L` at a node `a` is controlled by a cell `K ∋ a` carrying its
-moment: `|L u| ≤ C h_K^(-(n + 1)/p) (‖u‖_{Lᵖ(K)} + h_K ‖∇u‖_{Lᵖ(K)})` for every `u ∈ W^{1,p}`. -/
+/-- *Stability of the Scott–Zhang degrees of freedom.* Let $`1 \le p < \infty`, {lean}`k` and
+{lean}`σ` be given. There is $`C \ge 0` such that on every mesh of $`\mathbb{R}^{n+1}` whose cells
+satisfy $`h_K \le \sigma \rho_K`, every Scott–Zhang nodal functional $`L` at a node $`a` is
+controlled by a cell $`K \ni a` carrying its moment:
+$`|L u| \le C h_K^{-(n + 1)/p} (\|u\|_{L^p(K)} + h_K \|\nabla u\|_{L^p(K)})` for every
+$`u \in W^{1,p}`. -/
 theorem exists_abs_le_of_isScottZhangNodeFunctional (hp : p ≠ ⊤) (k : ℕ) (σ : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ M : SimplicialMesh (n + 1),
       (∀ i, (M.cell i).cellDiam ≤ σ * (M.cell i).cellInball) →

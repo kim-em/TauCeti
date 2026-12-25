@@ -9,45 +9,53 @@ public import Mathlib.NumberTheory.NumberField.House
 public import TauCeti.NumberTheory.NumberField.Global.Places.Height
 import TauCeti.Analysis.SpecialFunctions.Log.AddMulLog
 import TauCeti.NumberTheory.NumberField.SUnits.Height
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An explicit exponent bound for unit equations in finitely generated groups
 
-Let `K` be a number field, `S` a finite set of finite places of `K`, and `γ j` nonzero elements
-of `K` with absolute value `1` at every finite place outside `S`. Let `a, b ≠ 0`. We bound the
-exponents of the solutions `x = ζₓ ∏ j, γ j ^ z j`, `y = ζ_y ∏ j, γ j ^ w j` (`ζₓ, ζ_y` roots of
-unity) of the unit equation `a x + b y = 1`, assuming:
+Let $`K` be a number field, $`S` a finite set of finite places of $`K`, and $`\gamma j` nonzero
+elements of $`K` with absolute value $`1` at every finite place outside $`S`. Let $`a, b \ne 0`. We
+bound the exponents of the solutions $`x = \zeta_x \prod_j (\gamma j)^{z j}`,
+$`y = \zeta_y \prod_j (\gamma j)^{w j}` ($`\zeta_x, \zeta_y` roots of unity) of the unit equation
+$`a x + b y = 1`, assuming:
 
-* an exponent–height bound `|z j| ≤ κ * logHeight₁ (ζ * ∏ i, γ i ^ z i)` for every root of unity
-  `ζ`, as supplied for multiplicatively independent `γ j` by
-  `TauCeti.NumberField.SUnit.exists_abs_le_mul_logHeight₁`;
+* an exponent–height bound
+  $`|z j| \le \kappa \cdot \operatorname{logHeight}_1\left(\zeta \prod_i (\gamma i)^{z i}\right)`
+  for every root of unity $`\zeta`, as supplied for multiplicatively independent $`\gamma j` by
+  {name (scope := "TauCeti.NumberTheory.NumberField.SUnits.ExponentHeight")}`TauCeti.NumberField.SUnit.exists_abs_le_mul_logHeight₁`;
 * lower bounds for linear forms in logarithms in their multiplicative form, at every complex
-  embedding `σ` and at every place `v ∈ S`: for some `C ≥ 0`, every `c ∈ {a, b}`, every root of
-  unity `ζ` and every `z` with `c ζ ∏ j, γ j ^ z j ≠ 1`,
-  `|σ (c ζ ∏ j, γ j ^ z j) - 1| ≥ (exp 1 * max(1, maxⱼ |z j|)) ^ (-C)`, and likewise for
-  `|c ζ ∏ j, γ j ^ z j - 1|_v`. Baker's theorem and Yu's theorem supply such a `C`.
+  embedding $`\sigma` and at every place $`v \in S`: for some $`C \ge 0`, every $`c \in \{a, b\}`,
+  every root of unity $`\zeta` and every $`z` with $`c \zeta \prod_j (\gamma j)^{z j} \ne 1`,
+  $`\left|\sigma\left(c \zeta \prod_j (\gamma j)^{z j}\right) - 1\right| \ge \left(\exp(1) \cdot \max(1, \max_j |z j|)\right)^{-C}`,
+  and likewise for $`\left|c \zeta \prod_j (\gamma j)^{z j} - 1\right|_v`. Baker's theorem and Yu's
+  theorem supply such a $`C`.
 
-With `s = #S + #{infinite places}`, `M` an upper bound for `house a`, `house b` and the
-`|a|_v, |b|_v` for `v ∈ S`, `A = 2 κ s (log M + C)` and `B₀ = 2 κ s C`, every solution satisfies
-`max(|z j|, |w j|) ≤ max(1, 2 A + 2 B₀ (log (2 B₀) - 1))`.
+With $`s = \#S + \#\{\text{infinite places}\}`, $`M` an upper bound for $`\operatorname{house}(a)`,
+$`\operatorname{house}(b)` and the $`|a|_v, |b|_v` for $`v \in S`, $`A = 2 \kappa s (\log M + C)`
+and $`B_0 = 2 \kappa s C`, every solution satisfies
+$`\max(|z j|, |w j|) \le \max(1, 2 A + 2 B_0 (\log (2 B_0) - 1))`.
 
-The proof follows Győry. By the product formula some place `v` among the places of `S` and the
-infinite places has `log ‖x‖_v ≤ -logHeight₁ x / s`, so `b y - 1 = -a x` is small at `v`, and the
-lower bound gives `logHeight₁ x ≤ 2 s (log M + C (1 + log N))`, where
-`N = max(1, maxⱼ max(|z j|, |w j|))`. The exponent–height bound turns this into
-`N ≤ A + B₀ log N`, which is solved for `N`.
+The proof follows Győry. By the product formula some place $`v` among the places of $`S` and the
+infinite places has $`\log \|x\|_v \le -\operatorname{logHeight}_1(x) / s`, so $`b y - 1 = -a x` is
+small at $`v`, and the lower bound gives
+$`\operatorname{logHeight}_1(x) \le 2 s (\log M + C (1 + \log N))`, where
+$`N = \max(1, \max_j \max(|z j|, |w j|))`. The exponent–height bound turns this into
+$`N \le A + B_0 \log N`, which is solved for $`N`.
 
 ## Main results
 
-* `TauCeti.NumberField.SUnit.max_abs_le_of_mul_add_mul_eq_one`: the exponent bound above.
+* {forward}`TauCeti.NumberField.SUnit.max_abs_le_of_mul_add_mul_eq_one`: the exponent bound above.
 
 ## References
 
 * K. Győry, *On the number of solutions of linear equations in units of an algebraic number
-  field*, Comment. Math. Helv. **54** (1979), 583–600.
-* Y. Bugeaud and K. Győry, *Bounds for the solutions of unit equations*, Acta Arith. **74**
+  field*, Comment. Math. Helv. *54* (1979), 583–600.
+* Y. Bugeaud and K. Győry, _Bounds for the solutions of unit equations_, Acta Arith. *74*
   (1996), 67–80, §§2–3.
-* [J.-H. Evertse, *Diophantine Approximation*, lecture notes, Leiden/Mastermath, 2019],
+* \[J.-H. Evertse, _Diophantine Approximation_, lecture notes, Leiden/Mastermath, 2019\],
   Chapter 5, Theorem 5.18 and its proof, pp. 102–103.
 -/
 
@@ -60,8 +68,8 @@ namespace TauCeti.NumberField.SUnit
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- If `q + δ x = 1` and `|q - 1|_v ≥ e > 0`, where `|δ|_v ≤ M`, then `log e ≤ log M + log |x|_v`,
-because `|q - 1|_v = |δ|_v |x|_v ≤ M |x|_v`. -/
+/-- If $`q + \delta x = 1` and $`|q - 1|_v \ge e > 0`, where $`|\delta|_v \le M`, then
+$`\log e \le \log M + \log |x|_v`, because $`|q - 1|_v = |\delta|_v |x|_v \le M |x|_v`. -/
 theorem log_le_add_log_adicAbv_of_add_mul_eq_one {x δ q : K} (hx0 : x ≠ 0) (hδ : δ ≠ 0)
     (v : HeightOneSpectrum (𝓞 K)) {M e : ℝ} (hδv : HeightOneSpectrum.adicAbv K v δ ≤ M)
     (he : 0 < e) (hq1 : q - 1 = -(δ * x)) (hqe : e ≤ HeightOneSpectrum.adicAbv K v (q - 1)) :
@@ -76,8 +84,9 @@ theorem log_le_add_log_adicAbv_of_add_mul_eq_one {x δ q : K} (hx0 : x ≠ 0) (h
   rw [← Real.log_mul hM.ne' hxv.ne']
   exact Real.log_le_log he key
 
-/-- If `q + δ x = 1` and `‖σ q - 1‖ ≥ e > 0` for an embedding `σ` of the infinite place `w`, where
-`w δ ≤ M`, then `log e ≤ log M + log (w x)`, because `‖σ q - 1‖ = w(δ) w(x) ≤ M w(x)`. -/
+/-- If $`q + \delta x = 1` and $`\|\sigma q - 1\| \ge e > 0` for an embedding $`\sigma` of the
+infinite place {lean}`w`, where {lean}`w δ ≤ M`, then $`\log e \le \log M + \log(w(x))`, because
+$`\|\sigma q - 1\| = w(\delta) w(x) \le M w(x)`. -/
 theorem log_le_add_log_infinitePlace_of_add_mul_eq_one {x δ q : K} (hx0 : x ≠ 0) (hδ : δ ≠ 0)
     (w : InfinitePlace K) {M e : ℝ} (hδw : w δ ≤ M) (he : 0 < e) (hq1 : q - 1 = -(δ * x))
     (hqe : e ≤ ‖w.embedding q - 1‖) : Real.log e ≤ Real.log M + Real.log (w x) := by
@@ -93,11 +102,12 @@ theorem log_le_add_log_infinitePlace_of_add_mul_eq_one {x δ q : K} (hx0 : x ≠
   rw [← Real.log_mul hM.ne' hxw.ne']
   exact Real.log_le_log he key
 
-/-- Let `q + δ x = 1`, where `x ≠ 0` has absolute value `1` at every finite place outside `S`
-and `δ ≠ 0` has house and absolute values at the places of `S` at most `M`. If
-`|σ q - 1|` and `|q - 1|_v` are at least `(exp 1 * N) ^ (-C)` for every complex embedding `σ`
-and every `v ∈ S` whenever `q ≠ 1`, then
-`logHeight₁ x ≤ 2 s (log M + C (1 + log N))`, where `s = #S + #{infinite places}`. -/
+/-- Let $`q + \delta x = 1`, where $`x \ne 0` has absolute value $`1` at every finite place outside
+{lean}`S` and $`\delta \ne 0` has house and absolute values at the places of {lean}`S` at most
+{lean}`M`. If $`|\sigma q - 1|` and $`|q - 1|_v` are at least $`(\exp 1 \cdot N)^{-C}` for every
+complex embedding $`\sigma` and every $`v \in S` whenever $`q \ne 1`, then
+$`\operatorname{logHeight}_1(x) \le 2 s (\log M + C (1 + \log N))`, where
+$`s = \#S + \#\{\text{infinite places}\}`. -/
 private theorem logHeight₁_le_of_add_mul_eq_one {S : Finset (HeightOneSpectrum (𝓞 K))}
     {x δ q : K} (hx0 : x ≠ 0) (hx : ∀ v ∉ S, HeightOneSpectrum.adicAbv K v x = 1)
     (hδ : δ ≠ 0) {M : ℝ} (hδM : house δ ≤ M)
@@ -157,8 +167,8 @@ private theorem logHeight₁_le_of_add_mul_eq_one {S : Finset (HeightOneSpectrum
     have : 0 ≤ logHeight₁ x / s := by positivity
     nlinarith
 
-/-- The lower bounds of `max_abs_le_of_mul_add_mul_eq_one`, with `max 1 (maxⱼ |z j|)` enlarged to
-`max 1 Bn` whenever the exponents are at most `Bn`. -/
+/-- The lower bounds of {forward}`max_abs_le_of_mul_add_mul_eq_one`, with $`\max 1 (\max_j |z j|)`
+enlarged to {lean}`max 1 Bn` whenever the exponents are at most {lean}`Bn`. -/
 private theorem lowerBounds_of_sup_le {ι : Type*} [Fintype ι]
     {S : Finset (HeightOneSpectrum (𝓞 K))} {γ : ι → K} {a b : K} {C : ℝ} (hC : 0 ≤ C)
     (hinf : ∀ σ : K →+* ℂ, ∀ c ∈ ({a, b} : Set K), ∀ ζ : K, IsOfFinOrder ζ → ∀ z : ι → ℤ,
@@ -186,18 +196,22 @@ private theorem lowerBounds_of_sup_le {ι : Type*} [Fintype ι]
   · rw [← mul_assoc] at h ⊢
     exact hle.trans (hfin v hv c hc ζ hζ z h)
 
-/-- **Exponent bound for unit equations in finitely generated groups** (Győry). Let `γ j` be
-nonzero elements of a number field `K` with absolute value `1` at every finite place outside a
-finite set `S`, and let `κ` bound exponents by heights:
-`|z j| ≤ κ * logHeight₁ (ζ * ∏ i, γ i ^ z i)` for every root of unity `ζ` and every `z`. Let
-`a, b ≠ 0`, let `M` bound `house a`, `house b` and `|a|_v`, `|b|_v` for `v ∈ S`, and let `C ≥ 0`
-be such that for every `c ∈ {a, b}`, every root of unity `ζ` and every `z` with
-`c ζ ∏ j, γ j ^ z j ≠ 1`, both `|σ (c ζ ∏ j, γ j ^ z j) - 1|` (for every complex embedding `σ`)
-and `|c ζ ∏ j, γ j ^ z j - 1|_v` (for every `v ∈ S`) are at least
-`(exp 1 * max(1, maxⱼ |z j|)) ^ (-C)`. If `a x + b y = 1` with `x = ζₓ ∏ j, γ j ^ zₓ j` and
-`y = ζ_y ∏ j, γ j ^ z_y j` for roots of unity `ζₓ, ζ_y`, then
-`max(|zₓ j|, |z_y j|) ≤ max(1, 2 A + 2 B₀ (log (2 B₀) - 1))` for every `j`, where
-`s = #S + #{infinite places}`, `A = 2 κ s (log M + C)` and `B₀ = 2 κ s C`. -/
+/-- *Exponent bound for unit equations in finitely generated groups* (Győry). Let {lean}`γ j` be
+nonzero elements of a number field {lean}`K` with absolute value $`1` at every finite place outside
+a finite set {lean}`S`, and let {lean}`κ` bound exponents by heights:
+$`|z j| \le \kappa \cdot \operatorname{logHeight}_1\left(\zeta \prod_i (\gamma i)^{z i}\right)` for
+every root of unity $`\zeta` and every $`z`. Let $`a, b \ne 0`, let {lean}`M` bound {lean}`house a`,
+{lean}`house b` and $`|a|_v`, $`|b|_v` for $`v \in S`, and let $`C \ge 0` be such that for every
+$`c \in \{a, b\}`, every root of unity $`\zeta` and every $`z` with
+$`c \zeta \prod_j (\gamma j)^{z j} \ne 1`, both
+$`\left|\sigma\left(c \zeta \prod_j (\gamma j)^{z j}\right) - 1\right|` (for every complex embedding
+$`\sigma`) and $`\left|c \zeta \prod_j (\gamma j)^{z j} - 1\right|_v` (for every $`v \in S`) are at
+least $`\left(\exp(1) \cdot \max(1, \max_j |z j|)\right)^{-C}`. If $`a x + b y = 1` with
+$`x = \zeta_x \prod_j (\gamma j)^{z_x j}` and $`y = \zeta_y \prod_j (\gamma j)^{z_y j}` for roots of
+unity $`\zeta_x, \zeta_y`, then
+$`\max(|z_x j|, |z_y j|) \le \max(1, 2 A + 2 B_0 (\log (2 B_0) - 1))` for every {lean}`j`, where
+$`s = \#S + \#\{\text{infinite places}\}`, $`A = 2 \kappa s (\log M + C)` and $`B_0 = 2 \kappa s C`.
+-/
 theorem max_abs_le_of_mul_add_mul_eq_one {ι : Type*} [Fintype ι]
     {S : Finset (HeightOneSpectrum (𝓞 K))} {γ : ι → K} (hγ0 : ∀ j, γ j ≠ 0)
     (hγS : ∀ j, ∀ v ∉ S, HeightOneSpectrum.adicAbv K v (γ j) = 1) {κ : ℝ}

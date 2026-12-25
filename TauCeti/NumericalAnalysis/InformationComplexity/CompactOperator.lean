@@ -8,32 +8,36 @@ module
 public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 public import TauCeti.NumericalAnalysis.InformationComplexity.MinimalError
 import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Attainment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Optimal algorithms for compact operators
 
-Let `S : H → K` be a compact operator from a real inner product space to a seminormed space, `F` the
-closed unit ball of `H`, and allow all continuous linear functionals as information. The minimal
-error `e(n)` is the approximation number `aₙ(S)` for every bounded `S`
-(`ContinuousLinearMap.minimalError_closedBall_eq_singularValue`). For compact `S` it is attained
-by a linear algorithm (`ContinuousLinearMap.exists_linear_algorithmError_eq_singularValue`), and
-the complexity is the least `n` with `aₙ(S) ≤ ε`, or `⊤` if no such `n` exists
-(`ContinuousLinearMap.informationComplexity_closedBall_eq`), with the zero-based approximation
-numbers of `ContinuousLinearMap.singularValue`.
+Let $`S : H \to K` be a compact operator from a real inner product space to a seminormed space, $`F`
+the closed unit ball of $`H`, and allow all continuous linear functionals as information. The
+minimal error $`e(n)` is the approximation number $`a_n(S)` for every bounded $`S`
+({name}`ContinuousLinearMap.minimalError_closedBall_eq_singularValue`). For compact $`S` it is
+attained by a linear algorithm
+({forward}`ContinuousLinearMap.exists_linear_algorithmError_eq_singularValue`), and the complexity
+is the least $`n` with $`a_n(S) \le \varepsilon`, or {lean}`(⊤ : ℕ∞)` if no such $`n` exists
+({forward}`ContinuousLinearMap.informationComplexity_closedBall_eq`), with the zero-based
+approximation numbers of {name}`ContinuousLinearMap.singularValue`.
 
-A compact `S` has a bounded linear approximation `R` of rank at most `n` with
-`‖S - R‖ = aₙ(S)` (`IsCompactOperator.exists_rank_le_nnnorm_sub_eq_singularValue`),
-and an operator of rank at most `n` gives an algorithm with `n` functionals and a continuous
-linear decoder whose error is at most `‖S - R‖`
-(`ContinuousLinearMap.exists_algorithmError_closedBall_le_nnnorm_sub`). Its error is also at least
-`e(n) = aₙ(S)`, so it equals `aₙ(S)`.
+A compact $`S` has a bounded linear approximation $`R` of rank at most $`n` with
+$`\|S - R\| = a_n(S)` ({name}`IsCompactOperator.exists_rank_le_nnnorm_sub_eq_singularValue`), and an
+operator of rank at most $`n` gives an algorithm with $`n` functionals and a continuous linear
+decoder whose error is at most $`\|S - R\|`
+({name}`ContinuousLinearMap.exists_algorithmError_closedBall_le_nnnorm_sub`). Its error is also at
+least $`e(n) = a_n(S)`, so it equals $`a_n(S)`.
 
 ## Main results
 
-* `ContinuousLinearMap.exists_linear_algorithmError_eq_singularValue`: a linear algorithm with
-  `n` functionals attains the error `aₙ(S)` on the unit ball.
-* `ContinuousLinearMap.informationComplexity_closedBall_eq`: the least `n` with
-  `aₙ(S) ≤ ε`, or `⊤` if there is none.
+* {forward}`ContinuousLinearMap.exists_linear_algorithmError_eq_singularValue`: a linear algorithm
+  with $`n` functionals attains the error $`a_n(S)` on the unit ball.
+* {forward}`ContinuousLinearMap.informationComplexity_closedBall_eq`: the least $`n` with
+  $`a_n(S) \le \varepsilon`, or {lean}`(⊤ : ℕ∞)` if there is none.
 
 ## References
 
@@ -54,9 +58,9 @@ namespace ContinuousLinearMap
 variable {H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   [SeminormedAddCommGroup K] [NormedSpace ℝ K]
 
-/-- **Optimal linear algorithm.** For a compact operator `S` from a real inner product space
-to a seminormed space, some algorithm with `n` continuous linear functionals and a
-continuous linear decoder has worst-case error `aₙ(S)` on the unit ball, the minimal error. -/
+/-- *Optimal linear algorithm.* For a compact operator {lean}`S` from a real inner product space
+to a seminormed space, some algorithm with {lean}`n` continuous linear functionals and a
+continuous linear decoder has worst-case error $`a_n(S)` on the unit ball, the minimal error. -/
 theorem exists_linear_algorithmError_eq_singularValue (S : H →L[ℝ] K)
     (hS : IsCompactOperator S) (n : ℕ) :
     ∃ (L : Fin n → StrongDual ℝ H) (Φ : (Fin n → ℝ) →L[ℝ] K),
@@ -67,9 +71,10 @@ theorem exists_linear_algorithmError_eq_singularValue (S : H →L[ℝ] K)
   rw [← minimalError_closedBall_eq_singularValue]
   exact minimalError_le_algorithmError (fun _ ↦ Set.mem_univ _) Φ
 
-/-- **Information complexity of a compact operator.** For a compact operator `S` from an inner
+/-- *Information complexity of a compact operator.* For a compact operator {lean}`S` from an inner
 product space to a seminormed space, on the unit ball and with all continuous linear functionals,
-`n(ε)` is the least `n` with `aₙ(S) ≤ ε`, and `⊤` if there is none. -/
+$`n(\varepsilon)` is the least $`n` with $`a_n(S) \le \varepsilon`, and {lean}`(⊤ : ℕ∞)` if there is
+none. -/
 theorem informationComplexity_closedBall_eq (S : H →L[ℝ] K) (hS : IsCompactOperator S)
     (ε : ℝ≥0∞) :
     informationComplexity S (closedBall 0 1) Set.univ ε =

@@ -11,77 +11,83 @@ public import TauCeti.NumberTheory.LocalField.Unramified.Character
 public import TauCeti.Topology.Algebra.Group.SmoothCharacter
 import TauCeti.Algebra.BigOperators.ZPow
 import TauCeti.RingTheory.Valuation.ZPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Numerically noncritical parameters of trianguline representations
 
-Let `K` be a finite extension of `ℚ_p` and `E` a coefficient field containing the images of the
-embeddings `τ : K → E`, that is, receiving `[K : ℚ_p]` embeddings of `K`. Newton and Thorne
-measure weights with the opposite sign to the weights `wt_τ` of `MonoidHom.weight`: the
-Newton–Thorne weight of a character `δ : Kˣ → Eˣ` at `τ` is `-wt_τ(δ)`, so that the cyclotomic
-character has weight `-1` and the algebraic character `∏_τ τ ^ (-k_τ)` has weights `k_τ`.
+Let $`K` be a finite extension of $`\mathbb{Q}_p` and $`E` a coefficient field containing the images
+of the embeddings $`\tau : K \to E`, that is, receiving $`[K : \mathbb{Q}_p]` embeddings of $`K`.
+Newton and Thorne measure weights with the opposite sign to the weights $`wt_{\tau}` of
+{name}`MonoidHom.weight`: the Newton–Thorne weight of a character $`\delta : K^x \to E^x` at $`\tau`
+is $`-wt_{\tau}(\delta)`, so that the cyclotomic character has weight $`-1` and the algebraic
+character $`\prod_{\tau} \tau^{-k_{\tau}}` has weights $`k_{\tau}`.
 
-An ordered tuple `δ = (δ_1, …, δ_n)` of continuous characters, whose Newton–Thorne weights
-`k_{τ,i} = -wt_τ(δ_i)` are integers strictly increasing in `i` for each `τ`, is **numerically
-noncritical** if for every embedding `τ` and every `1 ≤ i < n`
+An ordered tuple $`\delta = (\delta_1, \ldots, \delta_n)` of continuous characters, whose
+Newton–Thorne weights $`k_{\tau,i} = -wt_{\tau}(\delta_i)` are integers strictly increasing in $`i`
+for each $`\tau`, is *numerically noncritical* if for every embedding $`\tau` and every
+$`1 \le i < n`
 
-```text
+```
 v_p((δ_1 ⋯ δ_i)(p)) < k_{τ,i+1} - k_{τ,i},
 ```
 
-where `p` is the rational prime viewed in `Kˣ` and `v_p(p) = 1`
-(`TauCeti.IsNumericallyNoncriticalTriangulineParameter`). Newton and Thorne show that a de Rham
-representation with a full flag stable under its Weil–Deligne representation, of graded smooth
-characters `χ_i`, has the noncritical triangulation of parameter
-`δ_i = χ_i ∏_τ τ ^ (-k_{τ,i})` when this parameter is numerically noncritical.
+where $`p` is the rational prime viewed in $`K^x` and $`v_p(p) = 1`
+({forward}`TauCeti.IsNumericallyNoncriticalTriangulineParameter`). Newton and Thorne show that a de
+Rham representation with a full flag stable under its Weil–Deligne representation, of graded smooth
+characters $`\chi_i`, has the noncritical triangulation of parameter
+$`\delta_i = \chi_i \prod_{\tau} \tau^{-k_{\tau,i}}` when this parameter is numerically noncritical.
 
-Since every embedding fixes `p`, the value at `p` of `∏_τ τ ^ (-k_{τ,i})` is
-`p ^ (-∑_τ k_{τ,i})`, so numerical noncriticality of `δ_i = χ_i ∏_τ τ ^ (-k_{τ,i})` is the
-system of Weil–Deligne valuation inequalities of Newton and Thorne,
+Since every embedding fixes $`p`, the value at $`p` of $`\prod_{\tau} \tau^{-k_{\tau,i}}` is
+$`p^{-\sum_{\tau} k_{\tau,i}}`, so numerical noncriticality of
+$`\delta_i = \chi_i \prod_{\tau} \tau^{-k_{\tau,i}}` is the system of Weil–Deligne valuation
+inequalities of Newton and Thorne,
 
-```text
+```
 v_p((χ_1 ⋯ χ_i)(p)) < k_{τ,i+1} + ∑_{τ' ≠ τ} k_{τ',i} + ∑_{τ'} ∑_{j < i} k_{τ',j}
 ```
 
-(`TauCeti.isNumericallyNoncriticalTriangulineParameter_mul_algebraicCharacter_iff`). Over `ℚ_p`
-the pair `(μ_a, x ^ (-k))`, with `μ_a` unramified and `x` the identity character, is numerically
-noncritical exactly when `0 < k` and `v_p(a) < k`
-(`TauCeti.isNumericallyNoncriticalTriangulineParameter_unramifiedCharacter_pair_iff`): with
-weights `(0, 3)`, slope `2` passes and slope `3` fails.
+({forward}`TauCeti.isNumericallyNoncriticalTriangulineParameter_mul_algebraicCharacter_iff`). Over
+$`\mathbb{Q}_p` the pair $`(\mu_a, x^{-k})`, with $`\mu_a` unramified and $`x` the identity
+character, is numerically noncritical exactly when $`0 < k` and $`v_p(a) < k`
+({forward}`TauCeti.isNumericallyNoncriticalTriangulineParameter_unramifiedCharacter_pair_iff`): with
+weights $`(0, 3)`, slope $`2` passes and slope $`3` fails.
 
-The parameters are indexed by a linearly ordered type `ι` with finite initial segments, in practice
-`Fin n`; the adjacent pairs `(i, i + 1)` are the covering pairs `i ⋖ j`. The inequality
-`v_p(a) < m` is stated as the comparison `|p| ^ m < |a|` of valuations, which needs no
-normalization of the valuation of `E`.
+The parameters are indexed by a linearly ordered type $`\iota` with finite initial segments, in
+practice {forward_lean}`Fin n`; the adjacent pairs $`(i, i + 1)` are the covering pairs
+$`i \lessdot j`. The inequality $`v_p(a) < m` is stated as the comparison $`|p|^m < |a|` of
+valuations, which needs no normalization of the valuation of $`E`.
 
 ## Main definitions
 
-* `TauCeti.IsNumericallyNoncriticalTriangulineParameter p δ`: `E` receives `[K : ℚ_p]`
-  embeddings of `K`, and the tuple `δ` of continuous characters has integral, strictly increasing
-  Newton–Thorne weights and satisfies the prefix slope inequalities.
+* {forward}`TauCeti.IsNumericallyNoncriticalTriangulineParameter` applied to p and δ: $`E` receives
+  $`[K : \mathbb{Q}_p]` embeddings of $`K`, and the tuple $`\delta` of continuous characters has
+  integral, strictly increasing Newton–Thorne weights and satisfies the prefix slope inequalities.
 
 ## Main results
 
-* `TauCeti.IsNumericallyNoncriticalTriangulineParameter.continuous`,
-  `TauCeti.IsNumericallyNoncriticalTriangulineParameter.strictMono`,
-  `TauCeti.IsNumericallyNoncriticalTriangulineParameter.valuation_lt`: the conditions satisfied by
-  a numerically noncritical tuple with prescribed weights.
-* `TauCeti.isNumericallyNoncriticalTriangulineParameter_iff_of_weight_eq`: the condition for a
-  tuple with prescribed integral weights.
-* `TauCeti.isNumericallyNoncriticalTriangulineParameter_iff_of_subsingleton`: in rank at most one
-  only the number of embeddings, the continuity of the characters and the integrality of the
-  weights are tested.
-* `TauCeti.isNumericallyNoncriticalTriangulineParameter_mul_algebraicCharacter_iff`: the
-  condition for `δ_i = χ_i ∏_τ τ ^ (-k_{τ,i})` with smooth `χ_i` is the system of Weil–Deligne
-  valuation inequalities.
-* `TauCeti.isNumericallyNoncriticalTriangulineParameter_unramifiedCharacter_pair_iff`: the
-  condition for the pair `(μ_a, x ^ (-k))` over `ℚ_p`, with the examples
-  `TauCeti.isNumericallyNoncriticalTriangulineParameter_slope_two_weight_three` and
-  `TauCeti.not_isNumericallyNoncriticalTriangulineParameter_slope_three_weight_three`.
+* {forward}`TauCeti.IsNumericallyNoncriticalTriangulineParameter.continuous`,
+  {forward}`TauCeti.IsNumericallyNoncriticalTriangulineParameter.strictMono`,
+  {forward}`TauCeti.IsNumericallyNoncriticalTriangulineParameter.valuation_lt`: the conditions
+  satisfied by a numerically noncritical tuple with prescribed weights.
+* {forward}`TauCeti.isNumericallyNoncriticalTriangulineParameter_iff_of_weight_eq`: the condition
+  for a tuple with prescribed integral weights.
+* {forward}`TauCeti.isNumericallyNoncriticalTriangulineParameter_iff_of_subsingleton`: in rank at
+  most one only the number of embeddings, the continuity of the characters and the integrality of
+  the weights are tested.
+* {forward}`TauCeti.isNumericallyNoncriticalTriangulineParameter_mul_algebraicCharacter_iff`: the
+  condition for $`\delta_i = \chi_i \prod_{\tau} \tau^{-k_{\tau,i}}` with smooth $`\chi_i` is the
+  system of Weil–Deligne valuation inequalities.
+* {forward}`TauCeti.isNumericallyNoncriticalTriangulineParameter_unramifiedCharacter_pair_iff`: the
+  condition for the pair $`(\mu_a, x^{-k})` over $`\mathbb{Q}_p`, with the examples
+  {forward}`TauCeti.isNumericallyNoncriticalTriangulineParameter_slope_two_weight_three` and
+  {forward}`TauCeti.not_isNumericallyNoncriticalTriangulineParameter_slope_three_weight_three`.
 
 ## References
 
-* J. Newton and J. A. Thorne, *Symmetric power functoriality for holomorphic modular forms*,
+* J. Newton and J. A. Thorne, _Symmetric power functoriality for holomorphic modular forms_,
   Publ. Math. IHÉS 134 (2021), Lemma 2.8, Definition 2.9 and the reformulation following it.
 -/
 
@@ -100,14 +106,14 @@ variable (p : ℕ) [Fact p.Prime]
   [FinitePadicExtension E p]
   {ι : Type*} [LinearOrder ι] [LocallyFiniteOrderBot ι]
 
-/-- An ordered tuple `δ = (δ_i)` of characters `δ_i : Kˣ → Eˣ` is a **numerically noncritical
-parameter**, in the sense of Newton and Thorne, if `E` contains the images of all embeddings of
-`K` (there are `[K : ℚ_p]` embeddings `K → E`, so that the weights are defined by
-`MonoidHom.sum_weight_smul`), the `δ_i` are continuous, their Newton–Thorne
-weights `k_{τ,i} = -wt_τ(δ_i)` are integers strictly increasing in `i` for every embedding `τ`,
-and for every `τ` and every adjacent pair `i ⋖ j` of indices
-`v_p(∏_{l ≤ i} δ_l(p)) < k_{τ,j} - k_{τ,i}`, where `p` is the rational prime viewed in `Kˣ`. The
-inequality `v_p(a) < m` is written `|p| ^ m < |a|`. -/
+/-- An ordered tuple $`\delta = (\delta_i)` of characters $`\delta_i : K^x \to E^x` is a
+*numerically noncritical parameter*, in the sense of Newton and Thorne, if {lean}`E` contains the
+images of all embeddings of {lean}`K` (there are $`[K : \mathbb{Q}_p]` embeddings $`K \to E`, so
+that the weights are defined by {name}`MonoidHom.sum_weight_smul`), the $`\delta_i` are continuous,
+their Newton–Thorne weights $`k_{\tau,i} = -wt_{\tau}(\delta_i)` are integers strictly increasing in
+$`i` for every embedding $`\tau`, and for every $`\tau` and every adjacent pair $`i \lessdot j` of
+indices $`v_p(\prod_{l \le i} \delta_l(p)) < k_{\tau,j} - k_{\tau,i}`, where {lean}`p` is the
+rational prime viewed in $`K^x`. The inequality $`v_p(a) < m` is written $`|p|^m < |a|`. -/
 def IsNumericallyNoncriticalTriangulineParameter (δ : ι → Kˣ →* Eˣ) : Prop :=
   Nat.card (K →ₐ[ℚ_[p]] E) = Module.finrank ℚ_[p] K ∧ (∀ i, Continuous (δ i)) ∧
     ∃ k : ι → (K →ₐ[ℚ_[p]] E) → ℤ,
@@ -117,7 +123,7 @@ def IsNumericallyNoncriticalTriangulineParameter (δ : ι → Kˣ →* Eˣ) : Pr
 
 variable {p}
 
-/-- Unfolds `IsNumericallyNoncriticalTriangulineParameter`. -/
+/-- Unfolds {name}`IsNumericallyNoncriticalTriangulineParameter`. -/
 theorem isNumericallyNoncriticalTriangulineParameter_iff {δ : ι → Kˣ →* Eˣ} :
     IsNumericallyNoncriticalTriangulineParameter p δ ↔
       Nat.card (K →ₐ[ℚ_[p]] E) = Module.finrank ℚ_[p] K ∧ (∀ i, Continuous (δ i)) ∧
@@ -127,11 +133,12 @@ theorem isNumericallyNoncriticalTriangulineParameter_iff {δ : ι → Kˣ →* E
               valuation E (∏ l ∈ Finset.Iic i, (δ l (Units.mk0 (p : K) (NeZero.ne _)) : E)) :=
   Iff.rfl
 
-/-- **Numerical noncriticality with prescribed weights.** If the characters `δ_i` have
-Newton–Thorne weights `k_{τ,i}`, then `δ` is numerically noncritical exactly when `E` receives
-`[K : ℚ_p]` embeddings of `K`, the `δ_i` are continuous, the weights `k_{τ,i}` increase strictly
-in `i`, and `v_p(∏_{l ≤ i} δ_l(p)) < k_{τ,j} - k_{τ,i}` for every `τ` and every adjacent pair
-`i ⋖ j`. -/
+/-- *Numerical noncriticality with prescribed weights.* If the characters $`\delta_i` have
+Newton–Thorne weights $`k_{\tau,i}`, then {lean}`δ` is numerically noncritical exactly when
+{lean}`E` receives $`[K : \mathbb{Q}_p]` embeddings of {lean}`K`, the $`\delta_i` are continuous,
+the weights $`k_{\tau,i}` increase strictly in $`i`, and
+$`v_p(\prod_{l \le i} \delta_l(p)) < k_{\tau,j} - k_{\tau,i}` for every $`\tau` and every adjacent
+pair $`i \lessdot j`. -/
 theorem isNumericallyNoncriticalTriangulineParameter_iff_of_weight_eq {δ : ι → Kˣ →* Eˣ}
     {k : ι → (K →ₐ[ℚ_[p]] E) → ℤ} (hk : ∀ i, (δ i).weight p = fun τ ↦ -(k i τ : E)) :
     IsNumericallyNoncriticalTriangulineParameter p δ ↔
@@ -151,17 +158,17 @@ theorem IsNumericallyNoncriticalTriangulineParameter.continuous {δ : ι → Kˣ
     (h : IsNumericallyNoncriticalTriangulineParameter p δ) (i : ι) : Continuous (δ i) :=
   h.2.1 i
 
-/-- The Newton–Thorne weights `k_{τ,i}` of a numerically noncritical tuple increase strictly in
-`i`. -/
+/-- The Newton–Thorne weights $`k_{\tau,i}` of a numerically noncritical tuple increase strictly in
+$`i`. -/
 theorem IsNumericallyNoncriticalTriangulineParameter.strictMono {δ : ι → Kˣ →* Eˣ}
     (h : IsNumericallyNoncriticalTriangulineParameter p δ) {k : ι → (K →ₐ[ℚ_[p]] E) → ℤ}
     (hk : ∀ i, (δ i).weight p = fun τ ↦ -(k i τ : E)) (τ : K →ₐ[ℚ_[p]] E) :
     StrictMono fun i ↦ k i τ :=
   ((isNumericallyNoncriticalTriangulineParameter_iff_of_weight_eq hk).1 h).2.2.1 τ
 
-/-- **The slope inequality.** A numerically noncritical tuple of Newton–Thorne weights
-`k_{τ,i}` satisfies `v_p(∏_{l ≤ i} δ_l(p)) < k_{τ,j} - k_{τ,i}` for every `τ` and every adjacent
-pair `i ⋖ j`. -/
+/-- *The slope inequality.* A numerically noncritical tuple of Newton–Thorne weights $`k_{\tau,i}`
+satisfies $`v_p(\prod_{l \le i} \delta_l(p)) < k_{\tau,j} - k_{\tau,i}` for every {lean}`τ` and
+every adjacent pair {lean}`i ⋖ j`. -/
 theorem IsNumericallyNoncriticalTriangulineParameter.valuation_lt {δ : ι → Kˣ →* Eˣ}
     (h : IsNumericallyNoncriticalTriangulineParameter p δ) {k : ι → (K →ₐ[ℚ_[p]] E) → ℤ}
     (hk : ∀ i, (δ i).weight p = fun τ ↦ -(k i τ : E)) (τ : K →ₐ[ℚ_[p]] E) {i j : ι}
@@ -169,9 +176,9 @@ theorem IsNumericallyNoncriticalTriangulineParameter.valuation_lt {δ : ι → K
       valuation E (∏ l ∈ Finset.Iic i, (δ l (Units.mk0 (p : K) (NeZero.ne _)) : E)) :=
   ((isNumericallyNoncriticalTriangulineParameter_iff_of_weight_eq hk).1 h).2.2.2 τ hij
 
-/-- **Rank at most one.** A tuple indexed by a type with at most one element has no adjacent
-pairs, so it is numerically noncritical exactly when `E` receives `[K : ℚ_p]` embeddings of `K`
-and its characters are continuous with integral weights. -/
+/-- *Rank at most one.* A tuple indexed by a type with at most one element has no adjacent pairs, so
+it is numerically noncritical exactly when {lean}`E` receives $`[K : \mathbb{Q}_p]` embeddings of
+{lean}`K` and its characters are continuous with integral weights. -/
 theorem isNumericallyNoncriticalTriangulineParameter_iff_of_subsingleton [Subsingleton ι]
     {δ : ι → Kˣ →* Eˣ} :
     IsNumericallyNoncriticalTriangulineParameter p δ ↔
@@ -185,11 +192,14 @@ section WeilDeligne
 
 variable [Fintype (K →ₐ[ℚ_[p]] E)]
 
-/-- **Numerical noncriticality as Weil–Deligne valuation inequalities.** Suppose that `E` receives
-`[K : ℚ_p]` embeddings of `K`. Let `χ_i : Kˣ → Eˣ` be smooth characters and `k_{τ,i}` integers.
-The parameter `δ_i = χ_i ∏_τ τ ^ (-k_{τ,i})` is numerically noncritical exactly when the
-`k_{τ,i}` increase strictly in `i` for every `τ` and, for every `τ` and every adjacent pair `i ⋖ j`,
-`v_p(∏_{l ≤ i} χ_l(p)) < k_{τ,j} + ∑_{τ' ≠ τ} k_{τ',i} + ∑_{τ'} ∑_{l < i} k_{τ',l}`. -/
+/-- *Numerical noncriticality as Weil–Deligne valuation inequalities.* Suppose that {lean}`E`
+receives $`[K : \mathbb{Q}_p]` embeddings of {lean}`K`. Let $`\chi_i : K^x \to E^x` be smooth
+characters and $`k_{\tau,i}` integers. The parameter
+$`\delta_i = \chi_i \prod_{\tau} \tau^{-k_{\tau,i}}` is numerically noncritical exactly when the
+$`k_{\tau,i}` increase strictly in $`i` for every $`\tau` and, for every $`\tau` and every adjacent
+pair $`i \lessdot j`,
+$`v_p(\prod_{l \le i} \chi_l(p)) < k_{\tau,j} + \sum_{\tau' \ne \tau} k_{\tau',i} + \sum_{\tau'} \sum_{l < i} k_{\tau',l}`.
+-/
 theorem isNumericallyNoncriticalTriangulineParameter_mul_algebraicCharacter_iff
     [DecidableEq (K →ₐ[ℚ_[p]] E)] (hE : Fintype.card (K →ₐ[ℚ_[p]] E) = Module.finrank ℚ_[p] K)
     {χ : ι → Kˣ →* Eˣ} (hχ : ∀ i, IsSmoothCharacter (χ i)) (k : ι → (K →ₐ[ℚ_[p]] E) → ℤ) :
@@ -232,14 +242,14 @@ end WeilDeligne
 
 section Padic
 
-/-! ### Pairs over `ℚ_p`
+/-! ### Pairs over $`\mathbb{Q}_p`
 
-Over `K = ℚ_p`, the pair `(μ_a, x ^ (-k))` of an unramified character and a power of the identity
-character has Newton–Thorne weights `(0, k)`, and its single prefix slope is `v_p(a)`. -/
+Over $`K = \mathbb{Q}_p`, the pair $`(\mu_a, x^{-k})` of an unramified character and a power of the
+identity character has Newton–Thorne weights $`(0, k)`, and its single prefix slope is $`v_p(a)`. -/
 
-/-- **Numerically noncritical pairs over `ℚ_p`.** The pair `(μ_a, x ^ (-k))`, with `μ_a` the
-unramified character sending `p` to `a` and `x` the identity character of `ℚ_pˣ`, is numerically
-noncritical exactly when `0 < k` and `v_p(a) < k`. -/
+/-- *Numerically noncritical pairs over $`\mathbb{Q}_p`.* The pair $`(\mu_a, x^{-k})`, with $`\mu_a`
+the unramified character sending {lean}`p` to {lean}`a` and $`x` the identity character of
+$`\mathbb{Q}_p^x`, is numerically noncritical exactly when $`0 < k` and $`v_p(a) < k`. -/
 theorem isNumericallyNoncriticalTriangulineParameter_unramifiedCharacter_pair_iff (a : Eˣ)
     (k : ℤ) :
     IsNumericallyNoncriticalTriangulineParameter p
@@ -279,8 +289,8 @@ theorem isNumericallyNoncriticalTriangulineParameter_unramifiedCharacter_pair_if
     · fin_cases i <;> fin_cases j <;> simp at hij
       simpa [hμ, hIio] using h
 
-/-- Over `ℚ_p`, the pair `(μ_{p²}, x ^ (-3))`, of Newton–Thorne weights `(0, 3)` and prefix slope
-`2`, is numerically noncritical: `2 < 3 - 0`. -/
+/-- Over $`\mathbb{Q}_p`, the pair $`(\mu_{p^2}, x^{-3})`, of Newton–Thorne weights $`(0, 3)` and
+prefix slope $`2`, is numerically noncritical: $`2 < 3 - 0`. -/
 theorem isNumericallyNoncriticalTriangulineParameter_slope_two_weight_three :
     IsNumericallyNoncriticalTriangulineParameter p
       ![(unramifiedCharacter ℚ_[p] (padicPrimeUnit p ^ 2) : ℚ_[p]ˣ →* ℚ_[p]ˣ),
@@ -292,8 +302,8 @@ theorem isNumericallyNoncriticalTriangulineParameter_slope_two_weight_three :
   refine ⟨by norm_num, ?_⟩
   simpa using pow_lt_pow_right_of_lt_one₀ h0 h1 (by norm_num : 2 < 3)
 
-/-- Over `ℚ_p`, the pair `(μ_{p³}, x ^ (-3))`, of Newton–Thorne weights `(0, 3)` and prefix slope
-`3`, is not numerically noncritical: the inequality `3 < 3 - 0` is strict. -/
+/-- Over $`\mathbb{Q}_p`, the pair $`(\mu_{p^3}, x^{-3})`, of Newton–Thorne weights $`(0, 3)` and
+prefix slope $`3`, is not numerically noncritical: the inequality $`3 < 3 - 0` is strict. -/
 theorem not_isNumericallyNoncriticalTriangulineParameter_slope_three_weight_three :
     ¬IsNumericallyNoncriticalTriangulineParameter p
       ![(unramifiedCharacter ℚ_[p] (padicPrimeUnit p ^ 3) : ℚ_[p]ˣ →* ℚ_[p]ˣ),

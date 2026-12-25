@@ -10,39 +10,46 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.Normed.Module.RCLike.Basic
 import Mathlib.Analysis.Normed.Module.RCLike.Real
 import Mathlib.Order.Interval.Set.Infinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The interior cone condition
 
-In a real inner product space `E`, the truncated cone `cone x ξ θ r` with
-apex `x`, axis `ξ`, angle `θ` and radius `r` is the set of the points `x + t • y` with
-`t ∈ [0, r]`, `‖y‖ = 1` and `Real.cos θ ≤ ⟪y, ξ⟫_ℝ`. A set `Ω` satisfies the interior cone
-condition `InteriorConeCondition Ω θ r` if `θ ∈ (0, π / 2)`, `0 < r`, and each point of `Ω` is
-the apex of such a cone with a unit axis that lies in `Ω`. The interior cone condition is the
-domain hypothesis for local polynomial reproduction and the fill-distance error estimates
-(Wendland, Ch. 3 and 11).
+In a real inner product space $`E`, the truncated cone $`\operatorname{cone}(x, \xi, \theta, r)`
+with apex $`x`, axis $`\xi`, angle $`\theta` and radius $`r` is the set of the points
+$`x + t \cdot y` with $`t \in [0, r]`, $`\|y\| = 1` and
+$`\cos \theta \le \langle y, \xi \rangle_{\mathbb{R}}`. A set $`\Omega` satisfies the interior cone
+condition $`\operatorname{InteriorConeCondition}(\Omega, \theta, r)` if $`\theta \in (0, \pi / 2)`,
+$`0 < r`, and each point of $`\Omega` is the apex of such a cone with a unit axis that lies in
+$`\Omega`. The interior cone condition is the domain hypothesis for local polynomial reproduction
+and the fill-distance error estimates (Wendland, Ch. 3 and 11).
 
 ## Main definitions
 
-* `TauCeti.cone`: the truncated cone `C(x, ξ, θ, r)`.
-* `TauCeti.InteriorConeCondition`: the interior cone condition with angle `θ` and radius `r`.
+* {forward}`TauCeti.cone`: the truncated cone $`C(x, \xi, \theta, r)`.
+* {forward}`TauCeti.InteriorConeCondition`: the interior cone condition with angle $`\theta` and
+  radius $`r`.
 
 ## Main statements
 
-* `TauCeti.interiorConeCondition_closedBall`: in a nontrivial space, a closed ball of radius
-  `δ > 0` satisfies the interior cone condition with angle `π / 3` and radius `δ`.
-* `TauCeti.not_interiorConeCondition_ball`: an open ball of radius `δ` does not satisfy the
-  interior cone condition with radius `δ`.
-* `TauCeti.interiorConeCondition_ball`: in a nontrivial space, an open ball of radius `δ`
-  satisfies the interior cone condition with angle `π / 3` and each radius `r ∈ (0, δ)`.
-* `TauCeti.InteriorConeCondition.infinite`: a nonempty set that satisfies an interior cone
+* {forward}`TauCeti.interiorConeCondition_closedBall`: in a nontrivial space, a closed ball of
+  radius $`\delta > 0` satisfies the interior cone condition with angle $`\pi / 3` and radius
+  $`\delta`.
+* {forward}`TauCeti.not_interiorConeCondition_ball`: an open ball of radius $`\delta` does not
+  satisfy the interior cone condition with radius $`\delta`.
+* {forward}`TauCeti.interiorConeCondition_ball`: in a nontrivial space, an open ball of radius
+  $`\delta` satisfies the interior cone condition with angle $`\pi / 3` and each radius
+  $`r \in (0, \delta)`.
+* {forward}`TauCeti.InteriorConeCondition.infinite`: a nonempty set that satisfies an interior cone
   condition is infinite.
-* `TauCeti.interiorConeCondition_empty`: the empty set satisfies the interior cone condition
-  exactly for admissible parameters `θ ∈ (0, π / 2)`, `0 < r`.
+* {forward}`TauCeti.interiorConeCondition_empty`: the empty set satisfies the interior cone
+  condition exactly for admissible parameters $`\theta \in (0, \pi / 2)`, $`0 < r`.
 
 ## References
 
-* H. Wendland, *Scattered Data Approximation*, Cambridge Monographs on Applied and
+* H. Wendland, _Scattered Data Approximation_, Cambridge Monographs on Applied and
   Computational Mathematics 17, Cambridge University Press, 2004. Definition 3.6, p. 28, and
   Lemma 3.10, p. 31.
 -/
@@ -56,8 +63,10 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The truncated cone `C(x, ξ, θ, r) = {x + t • y : ‖y‖ = 1, cos θ ≤ ⟪y, ξ⟫, t ∈ [0, r]}` with
-apex `x`, axis `ξ`, angle `θ` and radius `r` (Wendland, Definition 3.6). -/
+/-- The truncated cone
+$`C(x, \xi, \theta, r) = \{x + t \cdot y : \|y\| = 1,\ \cos \theta \le \langle y, \xi \rangle,\ t \in [0, r]\}`
+with apex {lean}`x`, axis {lean}`ξ`, angle {lean}`θ` and radius {lean}`r` (Wendland, Definition
+3.6). -/
 def cone (x ξ : E) (θ r : ℝ) : Set E :=
   {z | ∃ t ∈ Icc 0 r, ∃ y : E, ‖y‖ = 1 ∧ Real.cos θ ≤ ⟪y, ξ⟫ ∧ z = x + t • y}
 
@@ -68,7 +77,7 @@ theorem mem_cone {x ξ z : E} {θ r : ℝ} :
       ∃ t ∈ Icc 0 r, ∃ y : E, ‖y‖ = 1 ∧ Real.cos θ ≤ ⟪y, ξ⟫ ∧ z = x + t • y :=
   Iff.rfl
 
-/-- The point at distance `t ∈ [0, r]` from the apex along a unit axis lies in the cone. -/
+/-- The point at distance $`t \in [0, r]` from the apex along a unit axis lies in the cone. -/
 theorem add_smul_mem_cone {x ξ : E} (hξ : ‖ξ‖ = 1) {θ r t : ℝ} (ht : t ∈ Icc 0 r) :
     x + t • ξ ∈ cone x ξ θ r := by
   refine mem_cone.2 ⟨t, ht, ξ, hξ, ?_, rfl⟩
@@ -86,15 +95,15 @@ theorem cone_subset_cone {x ξ : E} {θ θ' r r' : ℝ} (hθ : Real.cos θ' ≤ 
   obtain ⟨t, ⟨ht₀, htr⟩, y, hy, hcos, rfl⟩ := mem_cone.1 hz
   exact mem_cone.2 ⟨t, ⟨ht₀, htr.trans hr⟩, y, hy, hθ.trans hcos, rfl⟩
 
-/-- A cone of radius `r` lies in the closed ball of radius `r` around its apex. -/
+/-- A cone of radius {lean}`r` lies in the closed ball of radius {lean}`r` around its apex. -/
 theorem cone_subset_closedBall (x ξ : E) (θ r : ℝ) : cone x ξ θ r ⊆ Metric.closedBall x r := by
   intro z hz
   obtain ⟨t, ⟨ht₀, htr⟩, y, hy, -, rfl⟩ := mem_cone.1 hz
   rwa [Metric.mem_closedBall, dist_self_add_left, norm_smul, hy, mul_one, Real.norm_of_nonneg ht₀]
 
-/-- The set `Ω` satisfies an interior cone condition with angle `θ ∈ (0, π / 2)` and radius
-`r > 0`: each point of `Ω` is the apex of a cone with a unit axis, angle `θ` and radius `r` that
-lies in `Ω` (Wendland, Definition 3.6). -/
+/-- The set {lean}`Ω` satisfies an interior cone condition with angle $`\theta \in (0, \pi / 2)` and
+radius $`r > 0`: each point of {lean}`Ω` is the apex of a cone with a unit axis, angle {lean}`θ` and
+radius {lean}`r` that lies in {lean}`Ω` (Wendland, Definition 3.6). -/
 def InteriorConeCondition (Ω : Set E) (θ r : ℝ) : Prop :=
   0 < θ ∧ θ < Real.pi / 2 ∧ 0 < r ∧ ∀ x ∈ Ω, ∃ ξ : E, ‖ξ‖ = 1 ∧ cone x ξ θ r ⊆ Ω
 
@@ -133,8 +142,8 @@ theorem InteriorConeCondition.infinite {Ω : Set E} {θ r : ℝ} (h : InteriorCo
   rintro _ ⟨t, ht, rfl⟩
   exact hsub (add_smul_mem_cone hξ ht)
 
-/-- An open ball of radius `δ` does not satisfy an interior cone condition with radius `δ`:
-at the centre, each cone of radius `δ` reaches the boundary sphere. -/
+/-- An open ball of radius {lean}`δ` does not satisfy an interior cone condition with radius
+{lean}`δ`: at the centre, each cone of radius {lean}`δ` reaches the boundary sphere. -/
 theorem not_interiorConeCondition_ball (c : E) (θ δ : ℝ) :
     ¬ InteriorConeCondition (Metric.ball c δ) θ δ := by
   intro h
@@ -145,8 +154,8 @@ theorem not_interiorConeCondition_ball (c : E) (θ δ : ℝ) :
     at hmem
   exact lt_irrefl δ hmem
 
-/-- A closed ball of radius `δ > 0` in a nontrivial real inner product space satisfies the
-interior cone condition with angle `π / 3` and radius `δ` (Wendland, Lemma 3.10). -/
+/-- A closed ball of radius $`\delta > 0` in a nontrivial real inner product space satisfies the
+interior cone condition with angle $`\pi / 3` and radius {lean}`δ` (Wendland, Lemma 3.10). -/
 theorem interiorConeCondition_closedBall [Nontrivial E] (c : E) {δ : ℝ} (hδ : 0 < δ) :
     InteriorConeCondition (Metric.closedBall c δ) (Real.pi / 3) δ := by
   refine interiorConeCondition_iff.2 ⟨by positivity, by linarith [Real.pi_pos], hδ, fun x hx => ?_⟩
@@ -174,8 +183,8 @@ theorem interiorConeCondition_closedBall [Nontrivial E] (c : E) {δ : ℝ} (hδ 
   nlinarith [mul_nonneg (sub_nonneg.2 hx) (sub_nonneg.2 htδ), mul_nonneg ha (sub_nonneg.2 hx),
     mul_nonneg ht₀ (sub_nonneg.2 htδ), mul_nonneg (mul_nonneg ha ht₀) (sub_nonneg.2 hcos)]
 
-/-- An open ball of radius `δ` in a nontrivial real inner product space satisfies the
-interior cone condition with angle `π / 3` and each radius `r` with `0 < r < δ`. -/
+/-- An open ball of radius {lean}`δ` in a nontrivial real inner product space satisfies the
+interior cone condition with angle $`\pi / 3` and each radius {lean}`r` with $`0 < r < \delta`. -/
 theorem interiorConeCondition_ball [Nontrivial E] (c : E) {δ r : ℝ} (hr : 0 < r) (hrδ : r < δ) :
     InteriorConeCondition (Metric.ball c δ) (Real.pi / 3) r := by
   refine interiorConeCondition_iff.2

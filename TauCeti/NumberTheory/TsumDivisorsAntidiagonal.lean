@@ -8,36 +8,40 @@ module
 public import Mathlib.NumberTheory.TsumDivisorsAntidiagonal
 public import TauCeti.Topology.Algebra.InfiniteSum.Sigma
 import Mathlib.Analysis.RCLike.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regrouping a double series by the product of the indices
 
-A sum over pairs of positive integers `(c, m)` can be regrouped according to the product
-`n = c m`: the `n`-th group is the finite sum over `Nat.divisorsAntidiagonal n`. This is how a
-double series `∑_{c, m ≥ 1} a(c) b(m) q^{c m}`, such as the `q`-expansion of an Eisenstein
-series, becomes a power series `∑_n (∑_{c m = n} a(c) b(m)) q^n`.
+A sum over pairs of positive integers $`(c, m)` can be regrouped according to the product
+$`n = c m`: the $`n`-th group is the finite sum over {forward_lean}`Nat.divisorsAntidiagonal n`.
+This is how a double series $`\sum_{c, m \ge 1} a(c) b(m) q^{c m}`, such as the $`q`-expansion of an
+Eisenstein series, becomes a power series $`\sum_n (\sum_{c m = n} a(c) b(m)) q^n`.
 
-Mathlib's `tsum_prod_pow_eq_tsum_sigma` proves one instance of this regrouping, for the terms
-`m^k r^{c m}`; this file states the regrouping for an arbitrary summable family, through the
-same equivalence `sigmaAntidiagonalEquivProd`.
+Mathlib's {name}`tsum_prod_pow_eq_tsum_sigma` proves one instance of this regrouping, for the terms
+$`m^k r^{c m}`; this file states the regrouping for an arbitrary summable family, through the
+same equivalence {name}`sigmaAntidiagonalEquivProd`.
 
 ## Main results
 
-* `HasSum.sum_divisorsAntidiagonal`: regrouping a convergent double series by the product of
-  the indices.
-* `TauCeti.summable_mul_pow_mul`: for bounded `f` and `‖r‖ < 1`, the double series
-  `∑_{c, m ≥ 1} f(c, m) r^{c m}` is summable.
-* `TauCeti.hasSum_sum_divisors_mul_pow`: for bounded `g` and `‖r‖ < 1`, the Lambert-type series
-  `∑_{c, m ≥ 1} g(m) r^{c m}` is the power series `∑_n (∑_{m ∣ n} g(m)) rⁿ`.
+* {forward}`HasSum.sum_divisorsAntidiagonal`: regrouping a convergent double series by the product
+  of the indices.
+* {forward}`TauCeti.summable_mul_pow_mul`: for bounded $`f` and $`\|r\| < 1`, the double series
+  $`\sum_{c, m \ge 1} f(c, m) r^{c m}` is summable.
+* {forward}`TauCeti.hasSum_sum_divisors_mul_pow`: for bounded $`g` and $`\|r\| < 1`, the
+  Lambert-type series $`\sum_{c, m \ge 1} g(m) r^{c m}` is the power series
+  $`\sum_n (\sum_{m \mid n} g(m)) r^n`.
 -/
 
 public section
 
 variable {α : Type*} [AddCommMonoid α] [TopologicalSpace α]
 
-/-- **Regrouping a double series by the product of the indices.** If the family
-`(c, m) ↦ f c m` over pairs of positive integers sums to `a`, then so does the series over
-`n ≥ 1` of the finite sums `∑_{c m = n} f c m`. -/
+/-- *Regrouping a double series by the product of the indices.* If the family
+$`(c, m) \mapsto f c m` over pairs of positive integers sums to {lean}`a`, then so does the series
+over $`n \ge 1` of the finite sums $`\sum_{c m = n} f c m`. -/
 theorem HasSum.sum_divisorsAntidiagonal {f : ℕ → ℕ → α} {a : α}
     (hf : HasSum (fun p : ℕ+ × ℕ+ ↦ f p.1 p.2) a) :
     HasSum (fun n : ℕ+ ↦ ∑ x ∈ (n : ℕ).divisorsAntidiagonal, f x.1 x.2) a := by
@@ -48,8 +52,8 @@ theorem HasSum.sum_divisorsAntidiagonal {f : ℕ → ℕ → α} {a : α}
 
 namespace TauCeti
 
-/-- A family `f` over pairs of positive integers bounded by `C`, times `r^(c m)` with `‖r‖ < 1`
-in a complete seminormed ring, is summable. -/
+/-- A family {lean}`f` over pairs of positive integers bounded by {lean}`C`, times $`r^{c m}` with
+$`\|r\| < 1` in a complete seminormed ring, is summable. -/
 theorem summable_mul_pow_mul {K : Type*} [SeminormedRing K] [CompleteSpace K] {r : K}
     (hr : ‖r‖ < 1) {C : ℝ} {f : ℕ+ × ℕ+ → K} (hf : ∀ p, ‖f p‖ ≤ C) :
     Summable fun p : ℕ+ × ℕ+ ↦ f p * r ^ ((p.1 : ℕ) * p.2) :=
@@ -58,10 +62,10 @@ theorem summable_mul_pow_mul {K : Type*} [SeminormedRing K] [CompleteSpace K] {r
     (by simpa using (summable_prod_mul_pow 0 (r := ‖r‖) (by simpa using hr)).mul_left C)
     fun p ↦ norm_mul_le_of_le (hf p) (norm_pow_le' _ (mul_pos p.1.property p.2.property))
 
-/-- **Lambert-type series as power series.** For a bounded sequence `g` and `‖r‖ < 1` in a
-complete normed ring, the power series `∑_n (∑_{m ∣ n} g(m)) rⁿ` sums to the double series
-`∑_{c ≥ 1} ∑_{m ≥ 1} g(m) r^{c m}`. For instance `g(m) = m sᵐ` gives
-`∑_{c ≥ 1} r^c s / (1 - r^c s)²` when `‖s‖ ≤ 1` in a non-archimedean field. -/
+/-- *Lambert-type series as power series.* For a bounded sequence {lean}`g` and $`\|r\| < 1` in a
+complete normed ring, the power series $`\sum_n (\sum_{m \mid n} g(m)) r^n` sums to the double
+series $`\sum_{c \ge 1} \sum_{m \ge 1} g(m) r^{c m}`. For instance $`g(m) = m s^m` gives
+$`\sum_{c \ge 1} r^c s / (1 - r^c s)^2` when $`\|s\| \le 1` in a non-archimedean field. -/
 theorem hasSum_sum_divisors_mul_pow {K : Type*} [NormedRing K] [CompleteSpace K] {g : ℕ → K}
     {C : ℝ} (hg : ∀ m, ‖g m‖ ≤ C) {r : K} (hr : ‖r‖ < 1) :
     HasSum (fun n : ℕ ↦ (∑ m ∈ n.divisors, g m) * r ^ n)

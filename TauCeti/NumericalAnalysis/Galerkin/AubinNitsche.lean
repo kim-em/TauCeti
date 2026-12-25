@@ -7,27 +7,32 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import Mathlib.Analysis.Normed.Operator.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The abstract Aubin–Nitsche lemma
 
-A Galerkin error `e` is usually estimated in the norm of the space `V` on which the problem is
-posed, such as `H¹`. The duality argument of Aubin and Nitsche estimates it in a weaker norm,
-such as `L²`, given by a bounded map `J : V → H` into an inner product space. If every dual
-problem `a(v, z) = ⟪g, J v⟫` with data `g ∈ H` has a solution `z` that the trial space `X`
-approximates with infimum error at most `δ ‖g‖`, then Galerkin orthogonality of `e` to `X` gives
-`‖J e‖ ≤ ‖A‖ δ ‖e‖`. When dual regularity and approximation estimates give `δ ≤ C hˢ`
-for `s > 0` uniformly over the meshes, the weak-norm bound gains a factor `hˢ`.
+A Galerkin error $`e` is usually estimated in the norm of the space $`V` on which the problem is
+posed, such as $`H^1`. The duality argument of Aubin and Nitsche estimates it in a weaker norm, such
+as $`L^2`, given by a bounded map $`J : V \to H` into an inner product space. If every dual problem
+$`a(v, z) = \langle g, J v \rangle` with data $`g \in H` has a solution $`z` that the trial space
+$`X` approximates with infimum error at most $`\delta \|g\|`, then Galerkin orthogonality of $`e` to
+$`X` gives $`\|J e\| \le \|A\| \delta \|e\|`. When dual regularity and approximation estimates give
+$`\delta \le C h^s` for $`s > 0` uniformly over the meshes, the weak-norm bound gains a factor
+$`h^s`.
 
-The bilinear form is bundled as `A : V →L[𝕜] StrongDual 𝕜 V`, so that `A v w = a(v, w)`. Over
-`ℂ` the dual problem pairs `g` on the left of the inner product, so that `v ↦ ⟪g, J v⟫` is
-linear like `v ↦ a(v, z)`; over `ℝ` the order does not matter.
+The bilinear form is bundled as $`A`, a continuous $`\Bbbk`-linear map from $`V` to its strong dual
+({name}`StrongDual`), so that $`A(v)(w) = a(v, w)`. Over $`\mathbb{C}` the dual problem pairs $`g`
+on the left of the inner product, so that $`v \mapsto \langle g, J v \rangle` is linear like
+$`v \mapsto a(v, z)`; over $`\mathbb{R}` the order does not matter.
 
 ## Main results
 
-* `ContinuousLinearMap.norm_le_of_dualApproximation`: the **abstract Aubin–Nitsche lemma**.
-* `ContinuousLinearMap.norm_map_sub_starProjection_le`,
-  `ContinuousLinearMap.norm_map_sub_starProjection_le_sq_mul`: constructive bounds for
+* {forward}`ContinuousLinearMap.norm_le_of_dualApproximation`: the *abstract Aubin–Nitsche lemma*.
+* {forward}`ContinuousLinearMap.norm_map_sub_starProjection_le`,
+  {forward}`ContinuousLinearMap.norm_map_sub_starProjection_le_sq_mul`: constructive bounds for
   orthogonal projection with a nonnegative approximation constant.
 
 ## References
@@ -35,19 +40,24 @@ linear like `v ↦ a(v, z)`; over `ℝ` the order does not matter.
 * M. T. Nakao, M. Plum and Y. Watanabe, *Numerical Verification Methods and Computer-Assisted
   Proofs for Partial Differential Equations*, Springer, 2019, Lemma 1.1, p. 7.
 
-* Prior formalization: [lean-NASC](https://github.com/bjbraams/lean-NASC), commit `8efdbf7`,
-  `NASC/Galerkin.lean`, `NASC.norm_weak_galerkinError_le_of_dualApproximation`. The proof here
-  was written independently from the textbook arguments below.
+* Prior formalization: [lean-NASC](https://github.com/bjbraams/lean-NASC), commit
+  [8efdbf7][leanNASC-8efdbf7], [NASC/Galerkin.lean][Galerkin],
+  [NASC.norm\_weak\_galerkinError\_le\_of\_dualApproximation][Galerkin-169]. The proof here was
+  written independently from the textbook arguments below.
 
-* W. Han and K. Atkinson, *Theoretical Numerical Analysis: A Functional Analysis Framework*,
+* W. Han and K. Atkinson, _Theoretical Numerical Analysis: A Functional Analysis Framework_,
   3rd ed., Springer, 2009, Theorem 10.4.3.
 * A. Ern and J.-L. Guermond, *Finite Elements II: Galerkin Approximation, Elliptic and Mixed
   PDEs*, Springer, 2021, Lemma 32.10.
 * J.-P. Aubin, *Behavior of the error of the approximate solutions of boundary value problems
   for linear elliptic operators by Galerkin's and finite difference methods*, Ann. Scuola Norm.
   Sup. Pisa (3) 21 (1967), 599–637.
-* J. Nitsche, *Ein Kriterium für die Quasi-Optimalität des Ritzschen Verfahrens*, Numer. Math. 11
+* J. Nitsche, _Ein Kriterium für die Quasi-Optimalität des Ritzschen Verfahrens_, Numer. Math. 11
   (1968), 346–348.
+
+[leanNASC-8efdbf7]: https://github.com/bjbraams/lean-NASC/tree/8efdbf7f67c0737f3a53a409e7c9b200b24c4896
+[Galerkin]: https://github.com/bjbraams/lean-NASC/blob/8efdbf7f67c0737f3a53a409e7c9b200b24c4896/NASC/Galerkin.lean
+[Galerkin-169]: https://github.com/bjbraams/lean-NASC/blob/8efdbf7f67c0737f3a53a409e7c9b200b24c4896/NASC/Galerkin.lean#L169
 -/
 
 public section
@@ -59,12 +69,12 @@ namespace ContinuousLinearMap
 variable {𝕜 V H : Type*} [RCLike 𝕜] [SeminormedAddCommGroup V] [NormedSpace 𝕜 V]
   [SeminormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- **The abstract Aubin–Nitsche lemma.** Let `A : V →L[𝕜] V⋆` be a bounded bilinear form,
-`J : V →L[𝕜] H` a bounded map into an inner product space, and `e ∈ V` orthogonal to a trial
-space `X` in the sense that `A e v = 0` for `v ∈ X`. Suppose that for every `g ∈ H` the dual
-problem `A v z = ⟪g, J v⟫` for all `v` has a solution `z` with `Metric.infDist z X ≤ δ ‖g‖`.
-The infimum need not be attained. Then
-`‖J e‖ ≤ ‖A‖ δ ‖e‖`. -/
+/-- *The abstract Aubin–Nitsche lemma.* Let {lean}`(A : V →L[𝕜] StrongDual 𝕜 V)` be a bounded
+bilinear form, {lean}`J : V →L[𝕜] H` a bounded map into an inner product space, and $`e \in V`
+orthogonal to a trial space {lean}`X` in the sense that {lean}`∀ v : X, A e v = 0` for $`v \in X`.
+Suppose that for every $`g \in H` the dual problem $`A(v)(z) = \langle g, J v \rangle` for all $`v`
+has a solution $`z` with $`\operatorname{infDist}(z, X) \le \delta \|g\|`. The infimum need not be
+attained. Then $`\|J e\| \le \|A\| \delta \|e\|`. -/
 theorem norm_le_of_dualApproximation (A : V →L[𝕜] StrongDual 𝕜 V) (J : V →L[𝕜] H)
     (X : Submodule 𝕜 V) {e : V} (horth : ∀ v : X, A e v = 0) {δ : ℝ} (hδ : 0 ≤ δ)
     (hdual : ∀ g : H, ∃ z : V, (∀ v, A v z = ⟪g, J v⟫_𝕜) ∧ Metric.infDist z (X : Set V) ≤ δ * ‖g‖) :
@@ -99,10 +109,11 @@ section AubinNitsche
 variable {X Y : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [NormedAddCommGroup Y]
   [InnerProductSpace ℝ Y]
 
-/-- **Constructive Aubin–Nitsche bound.** Let `J : X → Y` be continuous linear between real inner
-product spaces, `A : D → Y` linear and onto with `⟪u, v⟫ = ⟪A u, J v⟫` for `u ∈ D`, `v ∈ X`, and
-let `P` be the orthogonal projection onto a subspace `V` with `‖v - P v‖ ≤ C ‖A v‖` on `D` and
-`C ≥ 0`. Then `‖J (v - P v)‖ ≤ C ‖v - P v‖` for every `v ∈ X`. -/
+/-- *Constructive Aubin–Nitsche bound.* Let $`J : X \to Y` be continuous linear between real inner
+product spaces, $`A : D \to Y` linear and onto with
+$`\langle u, v \rangle = \langle A u, J v \rangle` for $`u \in D`, $`v \in X`, and let $`P` be the
+orthogonal projection onto a subspace {lean}`V` with $`\|v - P v\| \le C \|A v\|` on {lean}`D` and
+$`C \ge 0`. Then $`\|J (v - P v)\| \le C \|v - P v\|` for every $`v \in X`. -/
 theorem norm_map_sub_starProjection_le (J : X →L[ℝ] Y) (D : Submodule ℝ X) (A : D →ₗ[ℝ] Y)
     (hA : Function.Surjective A) (hAJ : ∀ (u : D) (v : X), inner ℝ (u : X) v = inner ℝ (A u) (J v))
     (V : Submodule ℝ X) [V.HasOrthogonalProjection] {C : ℝ} (hC : 0 ≤ C)
@@ -122,9 +133,9 @@ theorem norm_map_sub_starProjection_le (J : X →L[ℝ] Y) (D : Submodule ℝ X)
       rw [dist_eq_norm]
       exact hP z
 
-/-- **Constructive Aubin–Nitsche bound, squared constant.** In the setting of
-`ContinuousLinearMap.norm_map_sub_starProjection_le`,
-`‖J (v - P v)‖ ≤ C² ‖A v‖` for every `v ∈ D`. -/
+/-- *Constructive Aubin–Nitsche bound, squared constant.* In the setting of
+{name}`ContinuousLinearMap.norm_map_sub_starProjection_le`,
+$`\|J (v - P v)\| \le C^2 \|A v\|` for every $`v \in D`. -/
 theorem norm_map_sub_starProjection_le_sq_mul (J : X →L[ℝ] Y) (D : Submodule ℝ X)
     (A : D →ₗ[ℝ] Y) (hA : Function.Surjective A)
     (hAJ : ∀ (u : D) (v : X), inner ℝ (u : X) v = inner ℝ (A u) (J v))

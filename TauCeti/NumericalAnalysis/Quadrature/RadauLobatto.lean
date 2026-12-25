@@ -9,50 +9,58 @@ public import TauCeti.Analysis.OrthogonalPolynomials.Zeros
 public import TauCeti.NumericalAnalysis.Quadrature.Interpolatory
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import TauCeti.Analysis.OrthogonalPolynomials.GaussQuadrature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gauss–Radau and Gauss–Lobatto rules
 
-Let `μ` be an orthogonality measure. The *Gauss–Radau rule* with `n + 1` nodes prescribes the node
-`a` at the left end of the support of `μ` and takes as the other `n` nodes the zeros of the `n`-th
-monic orthogonal polynomial of the *Radau measure* `|x − a| dμ(x)`. The *Gauss–Lobatto rule* with
-`n + 2` nodes prescribes both ends `a` and `b` and takes as the other `n` nodes the zeros of the
-`n`-th monic orthogonal polynomial of the *Lobatto measure* `|x − a| |x − b| dμ(x)`. Both rules
-have the interpolatory weights of their nodes (`TauCeti.interpWeight`).
+Let $`\mu` be an orthogonality measure. The _Gauss–Radau rule_ with $`n + 1` nodes prescribes the
+node $`a` at the left end of the support of $`\mu` and takes as the other $`n` nodes the zeros of
+the $`n`-th monic orthogonal polynomial of the _Radau measure_ $`|x - a| \, d\mu(x)`. The
+_Gauss–Lobatto rule_ with $`n + 2` nodes prescribes both ends $`a` and $`b` and takes as the other
+$`n` nodes the zeros of the $`n`-th monic orthogonal polynomial of the _Lobatto measure_
+$`|x - a| \, |x - b| \, d\mu(x)`. Both rules have the interpolatory weights of their nodes
+({name}`TauCeti.interpWeight`).
 
-If `μ` is concentrated on `[a, ∞)`, the Radau measure is `(x − a) dμ(x)`, the node polynomial of
-the Radau nodes is `(X − a) π_n(·; μ_a)`, and the orthogonality of `π_n(·; μ_a)` for `μ_a` says
-that this node polynomial is orthogonal for `μ` to every polynomial of degree less than `n`. By
-Jacobi's theorem the Radau rule is therefore exact in degree `2n`. In the same way, if `μ` is
-concentrated on `[a, b]`, the Lobatto measure is `(x − a)(b − x) dμ(x)` and the Lobatto rule is
-exact in degree `2n + 1`. All weights are positive: a Radau weight is the integral of the square
-of its Lagrange basis polynomial, which has degree `2n`; the Lobatto weight at a node `x_j` is
-`∫ q dμ / q(x_j)` for a polynomial `q` of degree at most `2n + 1` that is nonnegative on `[a, b]`,
-positive at `x_j` and zero at every other node, namely `(b − x) π_n²`, `(x − a) π_n²`, or
-`(x − a)(b − x) (π_n / (x − x_j))²`.
+If $`\mu` is concentrated on $`[a, \infty)`, the Radau measure is $`(x - a) \, d\mu(x)`, the node
+polynomial of the Radau nodes is $`(X - a) \, \pi_n(\cdot; \mu_a)`, and the orthogonality of
+$`\pi_n(\cdot; \mu_a)` for $`\mu_a` says that this node polynomial is orthogonal for $`\mu` to every
+polynomial of degree less than $`n`. By Jacobi's theorem the Radau rule is therefore exact in degree
+$`2n`. In the same way, if $`\mu` is concentrated on $`[a, b]`, the Lobatto measure is
+$`(x - a)(b - x) \, d\mu(x)` and the Lobatto rule is exact in degree $`2n + 1`. All weights are
+positive: a Radau weight is the integral of the square of its Lagrange basis polynomial, which has
+degree $`2n`; the Lobatto weight at a node $`x_j` is $`\int q \, d\mu / q(x_j)` for a polynomial
+$`q` of degree at most $`2n + 1` that is nonnegative on $`[a, b]`, positive at $`x_j` and zero at
+every other node, namely $`(b - x) \pi_n^2`, $`(x - a) \pi_n^2`, or
+$`(x - a)(b - x) (\pi_n / (x - x_j))^2`.
 
 ## Main definitions
 
-* `TauCeti.OrthogonalPolynomials.radauMeasure μ a`: the measure `|x − a| dμ(x)`.
-* `TauCeti.OrthogonalPolynomials.lobattoMeasure μ a b`: the measure `|x − a| |x − b| dμ(x)`.
-* `TauCeti.OrthogonalPolynomials.radauNode μ a n`: the `n + 1` Radau nodes, `a` followed by the
-  zeros of `monic (radauMeasure μ a) n`.
-* `TauCeti.OrthogonalPolynomials.lobattoNode μ a b n`: the `n + 2` Lobatto nodes, `a`, the zeros
-  of `monic (lobattoMeasure μ a b) n`, and `b`.
+* {forward_lean}`TauCeti.OrthogonalPolynomials.radauMeasure μ a`: the measure $`|x - a| \, d\mu(x)`.
+* {forward_lean}`TauCeti.OrthogonalPolynomials.lobattoMeasure μ a b`: the measure
+  $`|x - a| \, |x - b| \, d\mu(x)`.
+* {forward_lean}`TauCeti.OrthogonalPolynomials.radauNode μ a n`: the $`n + 1` Radau nodes, $`a`
+  followed by the zeros of
+  {forward_lean (ns := TauCeti.OrthogonalPolynomials)}`monic (radauMeasure μ a) n`.
+* {forward_lean}`TauCeti.OrthogonalPolynomials.lobattoNode μ a b n`: the $`n + 2` Lobatto nodes,
+  $`a`, the zeros of
+  {forward_lean (ns := TauCeti.OrthogonalPolynomials)}`monic (lobattoMeasure μ a b) n`, and $`b`.
 
 ## Main results
 
-* `TauCeti.OrthogonalPolynomials.radau_lobatto_spec`: for `μ` concentrated on `[a, b]`, both
-  measures are orthogonality measures, both families of nodes are distinct, and the interior
-  nodes lie in `(a, b)`.
-* `TauCeti.OrthogonalPolynomials.radau_exact`: the Radau rule is exact for every polynomial of
-  degree at most `2n`, and its weights are positive.
-* `TauCeti.OrthogonalPolynomials.lobatto_exact`: the Lobatto rule is exact for every polynomial
-  of degree at most `2n + 1`, and its weights are positive.
+* {forward}`TauCeti.OrthogonalPolynomials.radau_lobatto_spec`: for $`\mu` concentrated on $`[a, b]`,
+  both measures are orthogonality measures, both families of nodes are distinct, and the interior
+  nodes lie in $`(a, b)`.
+* {forward}`TauCeti.OrthogonalPolynomials.radau_exact`: the Radau rule is exact for every polynomial
+  of degree at most $`2n`, and its weights are positive.
+* {forward}`TauCeti.OrthogonalPolynomials.lobatto_exact`: the Lobatto rule is exact for every
+  polynomial of degree at most $`2n + 1`, and its weights are positive.
 
 ## References
 
-* W. Gautschi, *Orthogonal Polynomials: Computation and Approximation*, Oxford University Press,
+* W. Gautschi, _Orthogonal Polynomials: Computation and Approximation_, Oxford University Press,
   2004, §1.4.2, (1.4.21)–(1.4.22), pp. 25–26.
 -/
 
@@ -68,25 +76,26 @@ variable {μ : Measure ℝ} {a b : ℝ}
 
 /-! ### The Radau and Lobatto measures -/
 
-/-- The Radau measure `|x − a| dμ(x)`. -/
+/-- The Radau measure $`|x - a| \, d\mu(x)`. -/
 def radauMeasure (μ : Measure ℝ) (a : ℝ) : Measure ℝ :=
   μ.withDensity fun x ↦ ENNReal.ofReal |x - a|
 
-/-- The defining formula of `TauCeti.OrthogonalPolynomials.radauMeasure`. -/
+/-- The defining formula of {name}`TauCeti.OrthogonalPolynomials.radauMeasure`. -/
 theorem radauMeasure_def (μ : Measure ℝ) (a : ℝ) :
     radauMeasure μ a = μ.withDensity fun x ↦ ENNReal.ofReal |x - a| :=
   (rfl)
 
-/-- The Lobatto measure `|x − a| |x − b| dμ(x)`. -/
+/-- The Lobatto measure $`|x - a| \, |x - b| \, d\mu(x)`. -/
 def lobattoMeasure (μ : Measure ℝ) (a b : ℝ) : Measure ℝ :=
   μ.withDensity fun x ↦ ENNReal.ofReal (|x - a| * |x - b|)
 
-/-- The defining formula of `TauCeti.OrthogonalPolynomials.lobattoMeasure`. -/
+/-- The defining formula of {name}`TauCeti.OrthogonalPolynomials.lobattoMeasure`. -/
 theorem lobattoMeasure_def (μ : Measure ℝ) (a b : ℝ) :
     lobattoMeasure μ a b = μ.withDensity fun x ↦ ENNReal.ofReal (|x - a| * |x - b|) :=
   (rfl)
 
-/-- Integration against the Radau measure: `∫ f d(|x − a| μ) = ∫ |x − a| f(x) dμ(x)`. -/
+/-- Integration against the Radau measure:
+$`\int f \, d(|x - a| \mu) = \int |x - a| f(x) \, d\mu(x)`. -/
 theorem integral_radauMeasure (μ : Measure ℝ) (a : ℝ) (f : ℝ → ℝ) :
     ∫ x, f x ∂radauMeasure μ a = ∫ x, |x - a| * f x ∂μ := by
   rw [radauMeasure_def, integral_withDensity_eq_integral_toReal_smul (by fun_prop)
@@ -94,18 +103,18 @@ theorem integral_radauMeasure (μ : Measure ℝ) (a : ℝ) (f : ℝ → ℝ) :
   simp only [ENNReal.toReal_ofReal (abs_nonneg _), smul_eq_mul]
 
 /-- Integration against the Lobatto measure:
-`∫ f d(|x − a| |x − b| μ) = ∫ |x − a| |x − b| f(x) dμ(x)`. -/
+$`\int f \, d(|x - a| \, |x - b| \mu) = \int |x - a| \, |x - b| f(x) \, d\mu(x)`. -/
 theorem integral_lobattoMeasure (μ : Measure ℝ) (a b : ℝ) (f : ℝ → ℝ) :
     ∫ x, f x ∂lobattoMeasure μ a b = ∫ x, |x - a| * |x - b| * f x ∂μ := by
   rw [lobattoMeasure_def, integral_withDensity_eq_integral_toReal_smul (by fun_prop)
     (.of_forall fun _ ↦ ENNReal.ofReal_lt_top)]
   simp only [ENNReal.toReal_ofReal (mul_nonneg (abs_nonneg _) (abs_nonneg _)), smul_eq_mul]
 
-/-- The Radau measure is absolutely continuous with respect to `μ`. -/
+/-- The Radau measure is absolutely continuous with respect to {lean}`μ`. -/
 theorem radauMeasure_absolutelyContinuous (μ : Measure ℝ) (a : ℝ) : radauMeasure μ a ≪ μ :=
   withDensity_absolutelyContinuous _ _
 
-/-- The Lobatto measure is absolutely continuous with respect to `μ`. -/
+/-- The Lobatto measure is absolutely continuous with respect to {lean}`μ`. -/
 theorem lobattoMeasure_absolutelyContinuous (μ : Measure ℝ) (a b : ℝ) :
     lobattoMeasure μ a b ≪ μ :=
   withDensity_absolutelyContinuous _ _
@@ -121,8 +130,8 @@ theorem isOrthogonalityMeasure_lobattoMeasure (hμ : IsOrthogonalityMeasure μ) 
   simpa [lobattoMeasure_def, abs_mul] using
     hμ.withDensity_abs_eval (mul_ne_zero (X_sub_C_ne_zero a) (X_sub_C_ne_zero b))
 
-/-- If `μ` is concentrated on `[a, ∞)`, the pairing of the Radau measure is
-`⟨p, q⟩ = ∫ (x − a) p(x) q(x) dμ(x)`. -/
+/-- If {lean}`μ` is concentrated on $`[a, \infty)`, the pairing of the Radau measure is
+$`\langle p, q \rangle = \int (x - a) p(x) q(x) \, d\mu(x)`. -/
 theorem pairing_radauMeasure (ha : ∀ᵐ x ∂μ, a ≤ x) (p q : ℝ[X]) :
     pairing (radauMeasure μ a) p q = ∫ x, (x - a) * (p.eval x * q.eval x) ∂μ := by
   rw [pairing_def, integral_radauMeasure]
@@ -130,8 +139,8 @@ theorem pairing_radauMeasure (ha : ∀ᵐ x ∂μ, a ≤ x) (p q : ℝ[X]) :
   filter_upwards [ha] with x hx
   rw [abs_of_nonneg (sub_nonneg.2 hx)]
 
-/-- If `μ` is concentrated on `[a, b]`, the pairing of the Lobatto measure is
-`⟨p, q⟩ = ∫ (x − a)(b − x) p(x) q(x) dμ(x)`. -/
+/-- If {lean}`μ` is concentrated on $`[a, b]`, the pairing of the Lobatto measure is
+$`\langle p, q \rangle = \int (x - a)(b - x) p(x) q(x) \, d\mu(x)`. -/
 theorem pairing_lobattoMeasure (hab : ∀ᵐ x ∂μ, x ∈ Icc a b) (p q : ℝ[X]) :
     pairing (lobattoMeasure μ a b) p q = ∫ x, (x - a) * (b - x) * (p.eval x * q.eval x) ∂μ := by
   rw [pairing_def, integral_lobattoMeasure]
@@ -141,39 +150,39 @@ theorem pairing_lobattoMeasure (hab : ∀ᵐ x ∂μ, x ∈ Icc a b) (p q : ℝ[
 
 /-! ### The Radau and Lobatto nodes -/
 
-/-- The `n + 1` Radau nodes: `a`, followed by the zeros of the `n`-th monic orthogonal polynomial
-of the Radau measure `radauMeasure μ a`. -/
+/-- The $`n + 1` Radau nodes: {lean}`a`, followed by the zeros of the {lean}`n`-th monic orthogonal
+polynomial of the Radau measure {lean}`radauMeasure μ a`. -/
 def radauNode (μ : Measure ℝ) (a : ℝ) (n : ℕ) : Fin (n + 1) → ℝ :=
   Fin.cons a (zeros (radauMeasure μ a) n)
 
-/-- The first Radau node is `a`. -/
+/-- The first Radau node is {lean}`a`. -/
 @[simp]
 theorem radauNode_zero (μ : Measure ℝ) (a : ℝ) (n : ℕ) : radauNode μ a n 0 = a :=
   Fin.cons_zero _ _
 
-/-- The interior Radau nodes are the zeros of `π_n(·; μ_a)`. -/
+/-- The interior Radau nodes are the zeros of $`\pi_n(\cdot; \mu_a)`. -/
 @[simp]
 theorem radauNode_succ (μ : Measure ℝ) (a : ℝ) (n : ℕ) (i : Fin n) :
     radauNode μ a n i.succ = zeros (radauMeasure μ a) n i :=
   Fin.cons_succ _ _ _
 
-/-- The `n + 2` Lobatto nodes: `a`, the zeros of the `n`-th monic orthogonal polynomial of the
-Lobatto measure `lobattoMeasure μ a b`, and `b`. -/
+/-- The $`n + 2` Lobatto nodes: {lean}`a`, the zeros of the {lean}`n`-th monic orthogonal polynomial
+of the Lobatto measure {lean}`lobattoMeasure μ a b`, and {lean}`b`. -/
 def lobattoNode (μ : Measure ℝ) (a b : ℝ) (n : ℕ) : Fin (n + 2) → ℝ :=
   Fin.cons a (Fin.snoc (zeros (lobattoMeasure μ a b) n) b)
 
-/-- The first Lobatto node is `a`. -/
+/-- The first Lobatto node is {lean}`a`. -/
 @[simp]
 theorem lobattoNode_zero (μ : Measure ℝ) (a b : ℝ) (n : ℕ) : lobattoNode μ a b n 0 = a :=
   Fin.cons_zero _ _
 
-/-- The interior Lobatto nodes are the zeros of `π_n(·; μ_{a,b})`. -/
+/-- The interior Lobatto nodes are the zeros of $`\pi_n(\cdot; \mu_{a,b})`. -/
 @[simp]
 theorem lobattoNode_succ_castSucc (μ : Measure ℝ) (a b : ℝ) (n : ℕ) (i : Fin n) :
     lobattoNode μ a b n i.castSucc.succ = zeros (lobattoMeasure μ a b) n i := by
   rw [lobattoNode, Fin.cons_succ, Fin.snoc_castSucc]
 
-/-- The last Lobatto node is `b`. -/
+/-- The last Lobatto node is {lean}`b`. -/
 @[simp]
 theorem lobattoNode_last (μ : Measure ℝ) (a b : ℝ) (n : ℕ) :
     lobattoNode μ a b n (Fin.last (n + 1)) = b := by
@@ -188,33 +197,34 @@ private theorem sum_mul_eval_lobattoNode (w : Fin (n + 2) → ℝ) (q : ℝ[X]) 
   simp only [Fin.sum_univ_succ (n := n + 1), Fin.sum_univ_castSucc (n := n), Fin.succ_last,
     lobattoNode_zero, lobattoNode_last, lobattoNode_succ_castSucc, add_assoc]
 
-/-- If `μ` is concentrated on `[a, ∞)`, the interior Radau nodes are greater than `a`. -/
+/-- If {lean}`μ` is concentrated on $`[a, \infty)`, the interior Radau nodes are greater than
+{lean}`a`. -/
 theorem lt_zeros_radauMeasure (hμ : IsOrthogonalityMeasure μ) (ha : ∀ᵐ x ∂μ, a ≤ x) (n : ℕ)
     (i : Fin n) : a < zeros (radauMeasure μ a) n i :=
   (isOrthogonalityMeasure_radauMeasure hμ a).lt_zeros
     (radauMeasure_absolutelyContinuous μ a |>.ae_le ha) n i
 
-/-- If `μ` is concentrated on `[a, b]`, the interior Radau nodes lie in `(a, b)`. -/
+/-- If {lean}`μ` is concentrated on $`[a, b]`, the interior Radau nodes lie in $`(a, b)`. -/
 theorem zeros_radauMeasure_mem_Ioo (hμ : IsOrthogonalityMeasure μ)
     (hab : ∀ᵐ x ∂μ, x ∈ Icc a b) (n : ℕ) (i : Fin n) : zeros (radauMeasure μ a) n i ∈ Ioo a b :=
   (isOrthogonalityMeasure_radauMeasure hμ a).zeros_mem_Ioo
     (radauMeasure_absolutelyContinuous μ a |>.ae_le hab) n i
 
-/-- If `μ` is concentrated on `[a, b]`, the interior Lobatto nodes lie in `(a, b)`. -/
+/-- If {lean}`μ` is concentrated on $`[a, b]`, the interior Lobatto nodes lie in $`(a, b)`. -/
 theorem zeros_lobattoMeasure_mem_Ioo (hμ : IsOrthogonalityMeasure μ)
     (hab : ∀ᵐ x ∂μ, x ∈ Icc a b) (n : ℕ) (i : Fin n) :
     zeros (lobattoMeasure μ a b) n i ∈ Ioo a b :=
   (isOrthogonalityMeasure_lobattoMeasure hμ a b).zeros_mem_Ioo
     (lobattoMeasure_absolutelyContinuous μ a b |>.ae_le hab) n i
 
-/-- If `μ` is concentrated on `[a, ∞)`, the Radau nodes are distinct. -/
+/-- If {lean}`μ` is concentrated on $`[a, \infty)`, the Radau nodes are distinct. -/
 theorem radauNode_injective (hμ : IsOrthogonalityMeasure μ) (ha : ∀ᵐ x ∂μ, a ≤ x) (n : ℕ) :
     Function.Injective (radauNode μ a n) :=
   Fin.cons_injective_of_injective
     (fun ⟨i, hi⟩ ↦ (lt_zeros_radauMeasure hμ ha n i).ne' hi)
     ((isOrthogonalityMeasure_radauMeasure hμ a).zeros_injective n)
 
-/-- If `μ` is concentrated on `[a, b]`, the Lobatto nodes are distinct. -/
+/-- If {lean}`μ` is concentrated on $`[a, b]`, the Lobatto nodes are distinct. -/
 theorem lobattoNode_injective (hμ : IsOrthogonalityMeasure μ) (hab : ∀ᵐ x ∂μ, x ∈ Icc a b)
     (n : ℕ) : Function.Injective (lobattoNode μ a b n) := by
   -- `a < b`, since the zero of `π_1` lies strictly between them
@@ -230,14 +240,14 @@ theorem lobattoNode_injective (hμ : IsOrthogonalityMeasure μ) (hab : ∀ᵐ x 
 
 /-! ### Exactness -/
 
-/-- The node polynomial of the Radau nodes is `(X − a) π_n(·; μ_a)`. -/
+/-- The node polynomial of the Radau nodes is $`(X - a) \, \pi_n(\cdot; \mu_a)`. -/
 theorem nodal_radauNode (hμ : IsOrthogonalityMeasure μ) (a : ℝ) (n : ℕ) :
     Lagrange.nodal univ (radauNode μ a n) = (X - C a) * monic (radauMeasure μ a) n := by
   rw [(isOrthogonalityMeasure_radauMeasure hμ a).monic_eq_prod_zeros, Lagrange.nodal,
     Fin.prod_univ_succ, radauNode_zero]
   simp only [radauNode_succ]
 
-/-- The node polynomial of the Lobatto nodes is `(X − a) (X − b) π_n(·; μ_{a,b})`. -/
+/-- The node polynomial of the Lobatto nodes is $`(X - a) (X - b) \, \pi_n(\cdot; \mu_{a,b})`. -/
 theorem nodal_lobattoNode (hμ : IsOrthogonalityMeasure μ) (a b : ℝ) (n : ℕ) :
     Lagrange.nodal univ (lobattoNode μ a b n) =
       (X - C a) * (X - C b) * monic (lobattoMeasure μ a b) n := by
@@ -246,8 +256,9 @@ theorem nodal_lobattoNode (hμ : IsOrthogonalityMeasure μ) (a b : ℝ) (n : ℕ
   simp only [lobattoNode_succ_castSucc]
   ring
 
-/-- **Exactness of the Radau rule** (Gautschi, (1.4.21)). If `μ` is concentrated on `[a, ∞)`, the
-`(n + 1)`-point Radau rule integrates every polynomial of degree at most `2n` exactly. -/
+/-- *Exactness of the Radau rule* (Gautschi, (1.4.21)). If {lean}`μ` is concentrated on
+$`[a, \infty)`, the $`(n + 1)`-point Radau rule integrates every polynomial of degree at most $`2n`
+exactly. -/
 theorem integral_eval_eq_sum_interpWeight_radauNode_mul (hμ : IsOrthogonalityMeasure μ)
     (ha : ∀ᵐ x ∂μ, a ≤ x) {n : ℕ} {q : ℝ[X]} (hq : q.natDegree ≤ 2 * n) :
     ∫ x, q.eval x ∂μ =
@@ -260,8 +271,8 @@ theorem integral_eval_eq_sum_interpWeight_radauNode_mul (hμ : IsOrthogonalityMe
   rw [← pairing_radauMeasure ha]
   exact pairing_monic_eq_zero (isOrthogonalityMeasure_radauMeasure hμ a).integrable_pow hs
 
-/-- **Exactness of the Lobatto rule** (Gautschi, (1.4.22)). If `μ` is concentrated on `[a, b]`,
-the `(n + 2)`-point Lobatto rule integrates every polynomial of degree at most `2n + 1`
+/-- *Exactness of the Lobatto rule* (Gautschi, (1.4.22)). If {lean}`μ` is concentrated on $`[a, b]`,
+the $`(n + 2)`-point Lobatto rule integrates every polynomial of degree at most $`2n + 1`
 exactly. -/
 theorem integral_eval_eq_sum_interpWeight_lobattoNode_mul (hμ : IsOrthogonalityMeasure μ)
     (hab : ∀ᵐ x ∂μ, x ∈ Icc a b) {n : ℕ} {q : ℝ[X]} (hq : q.natDegree ≤ 2 * n + 1) :
@@ -280,15 +291,15 @@ theorem integral_eval_eq_sum_interpWeight_lobattoNode_mul (hμ : IsOrthogonality
 
 /-! ### Positivity of the weights -/
 
-/-- If `μ` is concentrated on `[a, ∞)`, every Radau weight is positive. -/
+/-- If {lean}`μ` is concentrated on $`[a, \infty)`, every Radau weight is positive. -/
 theorem interpWeight_radauNode_pos (hμ : IsOrthogonalityMeasure μ) (ha : ∀ᵐ x ∂μ, a ≤ x)
     (n : ℕ) (i : Fin (n + 1)) : 0 < interpWeight μ (radauNode μ a n) i :=
   interpWeight_pos (radauNode_injective hμ ha n)
     (fun p hp _ ↦ by simpa only [pairing_def] using hμ.pairing_self_pos hp)
     (fun _ hq ↦ integral_eval_eq_sum_interpWeight_radauNode_mul hμ ha (by simpa using hq)) i
 
-/-- A test polynomial of degree at most `2n + 1` with positive integral, on which the Lobatto rule
-reduces to `w_j c` with `c > 0`, shows that the Lobatto weight `w_j` is positive. -/
+/-- A test polynomial of degree at most $`2n + 1` with positive integral, on which the Lobatto rule
+reduces to $`w_j c` with $`c > 0`, shows that the Lobatto weight $`w_j` is positive. -/
 private theorem interpWeight_lobattoNode_pos_of_sum_eq (hμ : IsOrthogonalityMeasure μ)
     (hab : ∀ᵐ x ∂μ, x ∈ Icc a b) {n : ℕ} {j : Fin (n + 2)} (q : ℝ[X])
     (hq : q.natDegree ≤ 2 * n + 1) (hpos : 0 < ∫ x, q.eval x ∂μ) {c : ℝ} (hc : 0 < c)
@@ -298,7 +309,7 @@ private theorem interpWeight_lobattoNode_pos_of_sum_eq (hμ : IsOrthogonalityMea
   rw [integral_eval_eq_sum_interpWeight_lobattoNode_mul hμ hab hq, hsum] at hpos
   exact (pos_iff_pos_of_mul_pos hpos).2 hc
 
-/-- The Lobatto weight at `a` is positive, by the test polynomial `(b − x) π_n²`. -/
+/-- The Lobatto weight at {lean}`a` is positive, by the test polynomial $`(b - x) \pi_n^2`. -/
 private theorem interpWeight_lobattoNode_zero_pos (hμ : IsOrthogonalityMeasure μ)
     (hab : ∀ᵐ x ∂μ, x ∈ Icc a b) (n : ℕ) : 0 < interpWeight μ (lobattoNode μ a b n) 0 := by
   have hab' := hμ.zeros_mem_Ioo hab 1 0
@@ -322,7 +333,7 @@ private theorem interpWeight_lobattoNode_zero_pos (hμ : IsOrthogonalityMeasure 
   · rw [sum_mul_eval_lobattoNode]
     simp [π, hμab.eval_monic_zeros]
 
-/-- The Lobatto weight at `b` is positive, by the test polynomial `(x − a) π_n²`. -/
+/-- The Lobatto weight at {lean}`b` is positive, by the test polynomial $`(x - a) \pi_n^2`. -/
 private theorem interpWeight_lobattoNode_last_pos (hμ : IsOrthogonalityMeasure μ)
     (hab : ∀ᵐ x ∂μ, x ∈ Icc a b) (n : ℕ) :
     0 < interpWeight μ (lobattoNode μ a b n) (Fin.last (n + 1)) := by
@@ -345,8 +356,8 @@ private theorem interpWeight_lobattoNode_last_pos (hμ : IsOrthogonalityMeasure 
   · rw [sum_mul_eval_lobattoNode]
     simp [π, hμab.eval_monic_zeros]
 
-/-- The Lobatto weight at the interior node `x_i` is positive, by the test polynomial
-`(x − a)(b − x) (π_n / (x − x_i))²`. -/
+/-- The Lobatto weight at the interior node $`x_i` is positive, by the test polynomial
+$`(x - a)(b - x) (\pi_n / (x - x_i))^2`. -/
 private theorem interpWeight_lobattoNode_succ_castSucc_pos (hμ : IsOrthogonalityMeasure μ)
     (hab : ∀ᵐ x ∂μ, x ∈ Icc a b) (n : ℕ) (i : Fin n) :
     0 < interpWeight μ (lobattoNode μ a b n) i.castSucc.succ := by
@@ -372,7 +383,7 @@ private theorem interpWeight_lobattoNode_succ_castSucc_pos (hμ : IsOrthogonalit
       simp [ρ, z, hμab.eval_monic_divByMonic_zeros_of_ne n hki]) (by simp)]
     simp [z]
 
-/-- If `μ` is concentrated on `[a, b]`, every Lobatto weight is positive. -/
+/-- If {lean}`μ` is concentrated on $`[a, b]`, every Lobatto weight is positive. -/
 theorem interpWeight_lobattoNode_pos (hμ : IsOrthogonalityMeasure μ)
     (hab : ∀ᵐ x ∂μ, x ∈ Icc a b) (n : ℕ) (j : Fin (n + 2)) :
     0 < interpWeight μ (lobattoNode μ a b n) j := by
@@ -385,9 +396,9 @@ theorem interpWeight_lobattoNode_pos (hμ : IsOrthogonalityMeasure μ)
 
 /-! ### The headline statements -/
 
-/-- **Well-posedness of the Radau and Lobatto rules.** For an orthogonality measure concentrated
-on `[a, b]`, the Radau and Lobatto measures are orthogonality measures, the Radau and Lobatto
-nodes are distinct, and the interior nodes lie in `(a, b)`. -/
+/-- *Well-posedness of the Radau and Lobatto rules.* For an orthogonality measure concentrated
+on $`[a, b]`, the Radau and Lobatto measures are orthogonality measures, the Radau and Lobatto
+nodes are distinct, and the interior nodes lie in $`(a, b)`. -/
 theorem radau_lobatto_spec (hμ : IsOrthogonalityMeasure μ) (hab : ∀ᵐ x ∂μ, x ∈ Icc a b) :
     IsOrthogonalityMeasure (radauMeasure μ a) ∧ IsOrthogonalityMeasure (lobattoMeasure μ a b) ∧
       ∀ n, Function.Injective (radauNode μ a n) ∧ Function.Injective (lobattoNode μ a b n) ∧
@@ -397,9 +408,9 @@ theorem radau_lobatto_spec (hμ : IsOrthogonalityMeasure μ) (hab : ∀ᵐ x ∂
     fun n ↦ ⟨radauNode_injective hμ (hab.mono fun _ hx ↦ hx.1) n, lobattoNode_injective hμ hab n,
       zeros_radauMeasure_mem_Ioo hμ hab n, zeros_lobattoMeasure_mem_Ioo hμ hab n⟩⟩
 
-/-- **The Radau rule** (Gautschi, (1.4.21) and p. 26). For an orthogonality measure concentrated
-on `[a, ∞)`, the `(n + 1)`-point Radau rule is exact for every polynomial of degree at most `2n`,
-and its weights are positive. -/
+/-- *The Radau rule* (Gautschi, (1.4.21) and p. 26). For an orthogonality measure concentrated on
+$`[a, \infty)`, the $`(n + 1)`-point Radau rule is exact for every polynomial of degree at most
+$`2n`, and its weights are positive. -/
 theorem radau_exact (hμ : IsOrthogonalityMeasure μ) (ha : ∀ᵐ x ∂μ, a ≤ x) (n : ℕ) :
     (∀ q : ℝ[X], q.natDegree ≤ 2 * n →
       ∫ t, q.eval t ∂μ =
@@ -408,9 +419,9 @@ theorem radau_exact (hμ : IsOrthogonalityMeasure μ) (ha : ∀ᵐ x ∂μ, a �
   ⟨fun _ hq ↦ integral_eval_eq_sum_interpWeight_radauNode_mul hμ ha hq,
     interpWeight_radauNode_pos hμ ha n⟩
 
-/-- **The Lobatto rule** (Gautschi, (1.4.22) and p. 26). For an orthogonality measure
-concentrated on `[a, b]`, the `(n + 2)`-point Lobatto rule is exact for every polynomial of degree
-at most `2n + 1`, and its weights are positive. -/
+/-- *The Lobatto rule* (Gautschi, (1.4.22) and p. 26). For an orthogonality measure
+concentrated on $`[a, b]`, the $`(n + 2)`-point Lobatto rule is exact for every polynomial of degree
+at most $`2n + 1`, and its weights are positive. -/
 theorem lobatto_exact (hμ : IsOrthogonalityMeasure μ) (hab : ∀ᵐ x ∂μ, x ∈ Icc a b) (n : ℕ) :
     (∀ q : ℝ[X], q.natDegree ≤ 2 * n + 1 →
       ∫ t, q.eval t ∂μ =

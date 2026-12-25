@@ -15,48 +15,52 @@ import Mathlib.NumberTheory.Transcendental.Lindemann.Basic
 import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 import Mathlib.RingTheory.Localization.Integral
 import TauCeti.FieldTheory.IntermediateField.Adjoin.AlgebraicIndependent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schanuel's conjecture
 
-**Schanuel's conjecture** asserts that if the complex numbers `x₁, …, xₙ` are linearly
-independent over `ℚ`, then the field `ℚ(x₁, …, xₙ, exp x₁, …, exp xₙ)` has transcendence degree
-at least `n` over `ℚ`. It is open, and is recorded here as the proposition
-`TauCeti.SchanuelConjecture`; its consequences take it as an explicit hypothesis.
+*Schanuel's conjecture* asserts that if the complex numbers $`x_1, \ldots, x_n` are linearly
+independent over $`\mathbb{Q}`, then the field
+$`\mathbb{Q}(x_1, \ldots, x_n, \exp x_1, \ldots, \exp x_n)` has transcendence degree at least $`n`
+over $`\mathbb{Q}`. It is open, and is recorded here as the proposition
+{forward}`TauCeti.SchanuelConjecture`; its consequences take it as an explicit hypothesis.
 
 Two special cases are theorems.
 
-* For `n = 1` it says that `z` or `exp z` is transcendental for every `z ≠ 0`, which follows
+* For $`n = 1` it says that $`z` or $`\exp z` is transcendental for every $`z \ne 0`, which follows
   from the Hermite–Lindemann theorem.
-* For algebraic `xᵢ` it says that the `exp xᵢ` are algebraically independent, which is the
+* For algebraic $`x_i` it says that the $`\exp x_i` are algebraically independent, which is the
   Lindemann–Weierstrass theorem in its algebraic independence form.
 
-Assuming the conjecture, `e` and `π` are algebraically independent: apply it to the
-`ℚ`-independent pair `(1, π i)`, for which `exp (π i) = -1`. More generally, logarithms of
-algebraic numbers that are linearly independent over `ℚ` are algebraically independent, since
-their exponentials are algebraic.
+Assuming the conjecture, $`e` and $`\pi` are algebraically independent: apply it to the
+$`\mathbb{Q}`-independent pair $`(1, \pi i)`, for which $`\exp(\pi(i)) = -1`. More generally,
+logarithms of algebraic numbers that are linearly independent over $`\mathbb{Q}` are algebraically
+independent, since their exponentials are algebraic.
 
 ## Main definitions
 
-* `TauCeti.SchanuelConjecture`: Schanuel's conjecture, as a proposition.
+* {forward}`TauCeti.SchanuelConjecture`: Schanuel's conjecture, as a proposition.
 
 ## Main results
 
-* `TauCeti.SchanuelConjecture.natCard_le_trdeg`: the conjecture for families indexed by an
+* {forward}`TauCeti.SchanuelConjecture.natCard_le_trdeg`: the conjecture for families indexed by an
   arbitrary type.
-* `TauCeti.one_le_trdeg_adjoin_exp`: the case `n = 1`, unconditionally.
-* `TauCeti.natCard_le_trdeg_adjoin_exp_of_isAlgebraic`: the case of algebraic numbers,
+* {forward}`TauCeti.one_le_trdeg_adjoin_exp`: the case $`n = 1`, unconditionally.
+* {forward}`TauCeti.natCard_le_trdeg_adjoin_exp_of_isAlgebraic`: the case of algebraic numbers,
   unconditionally.
-* `TauCeti.SchanuelConjecture.algebraicIndependent_exp_one_pi`: the conjecture implies that `e`
-  and `π` are algebraically independent over `ℚ`.
-* `TauCeti.SchanuelConjecture.algebraicIndependent_of_mem_algebraicLogs`: the conjecture implies
-  that `ℚ`-linearly independent logarithms of algebraic numbers are algebraically independent
-  over `ℚ`.
+* {forward}`TauCeti.SchanuelConjecture.algebraicIndependent_exp_one_pi`: the conjecture implies that
+  $`e` and $`\pi` are algebraically independent over $`\mathbb{Q}`.
+* {forward}`TauCeti.SchanuelConjecture.algebraicIndependent_of_mem_algebraicLogs`: the conjecture
+  implies that $`\mathbb{Q}`-linearly independent logarithms of algebraic numbers are algebraically
+  independent over $`\mathbb{Q}`.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), ch. 4, §4.3.
-* S. Lang, *Introduction to Transcendental Numbers*, Addison-Wesley (1966), where the
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), ch. 4, §4.3.
+* S. Lang, _Introduction to Transcendental Numbers_, Addison-Wesley (1966), where the
   conjecture is attributed to Schanuel.
 -/
 
@@ -67,9 +71,10 @@ open scoped IntermediateField
 
 namespace TauCeti
 
-/-- **Schanuel's conjecture**: if `x₁, …, xₙ ∈ ℂ` are linearly independent over `ℚ`, then the
-field `ℚ(x₁, …, xₙ, exp x₁, …, exp xₙ)` has transcendence degree at least `n` over `ℚ`. This is
-an open problem; it is recorded as a proposition to be used as an explicit hypothesis. -/
+/-- *Schanuel's conjecture*: if $`x_1, \ldots, x_n \in \mathbb{C}` are linearly independent over
+$`\mathbb{Q}`, then the field $`\mathbb{Q}(x_1, \ldots, x_n, \exp x_1, \ldots, \exp x_n)` has
+transcendence degree at least $`n` over $`\mathbb{Q}`. This is an open problem; it is recorded as a
+proposition to be used as an explicit hypothesis. -/
 def SchanuelConjecture : Prop :=
   ∀ (n : ℕ) (x : Fin n → ℂ), LinearIndependent ℚ x →
     (n : Cardinal) ≤ Algebra.trdeg ℚ (adjoin ℚ (range x ∪ range fun i ↦ exp (x i)))
@@ -80,9 +85,9 @@ theorem schanuelConjecture_def :
       (n : Cardinal) ≤ Algebra.trdeg ℚ (adjoin ℚ (range x ∪ range fun i ↦ exp (x i))) :=
   Iff.rfl
 
-/-- Schanuel's conjecture for a family indexed by an arbitrary type: if `x : ι → ℂ` is linearly
-independent over `ℚ`, then `ℚ(x, exp x)` has transcendence degree at least `Nat.card ι`. For
-infinite `ι` the bound is `0`. -/
+/-- Schanuel's conjecture for a family indexed by an arbitrary type: if $`x : \iota \to \mathbb{C}`
+is linearly independent over $`\mathbb{Q}`, then $`\mathbb{Q}(x, \exp x)` has transcendence degree
+at least {lean}`Nat.card ι`. For infinite {lean}`ι` the bound is $`0`. -/
 theorem SchanuelConjecture.natCard_le_trdeg (h : SchanuelConjecture) {ι : Type*} {x : ι → ℂ}
     (hx : LinearIndependent ℚ x) :
     (Nat.card ι : Cardinal) ≤ Algebra.trdeg ℚ (adjoin ℚ (range x ∪ range fun i ↦ exp (x i))) := by
@@ -96,9 +101,9 @@ theorem SchanuelConjecture.natCard_le_trdeg (h : SchanuelConjecture) {ι : Type*
     convert h (Nat.card ι) (x ∘ e) (hx.comp e e.injective) using 5 <;> rw [h₁, h₂]
   · simp [Nat.card_eq_zero_of_infinite]
 
-/-- The case `n = 1` of Schanuel's conjecture holds: for `z ≠ 0`, the field `ℚ(z, exp z)` has
-transcendence degree at least `1`, since `z` or `exp z` is transcendental by the
-Hermite–Lindemann theorem. -/
+/-- The case $`n = 1` of Schanuel's conjecture holds: for $`z \ne 0`, the field
+$`\mathbb{Q}(z, \exp z)` has transcendence degree at least $`1`, since {lean}`z` or {lean}`exp z` is
+transcendental by the Hermite–Lindemann theorem. -/
 theorem one_le_trdeg_adjoin_exp {z : ℂ} (hz : z ≠ 0) : 1 ≤ Algebra.trdeg ℚ ℚ⟮z, exp z⟯ := by
   obtain ⟨w, hw, hwt⟩ : ∃ w ∈ ({z, exp z} : Set ℂ), Transcendental ℚ w := by
     by_cases hz' : IsAlgebraic ℚ z
@@ -110,9 +115,10 @@ theorem one_le_trdeg_adjoin_exp {z : ℂ} (hz : z ≠ 0) : 1 ≤ Algebra.trdeg �
       hwt ((isAlgebraic_algHom_iff (ℚ⟮z, exp z⟯).val Subtype.val_injective).2 hw')⟩⟩
   exact Cardinal.one_le_iff_pos.2 (trdeg_pos ℚ _)
 
-/-- Schanuel's conjecture holds for algebraic numbers: if algebraic `x : ι → ℂ` is linearly
-independent over `ℚ`, then `ℚ(x, exp x)` has transcendence degree at least `Nat.card ι`. Indeed
-the `exp xᵢ` are algebraically independent, by the Lindemann–Weierstrass theorem. -/
+/-- Schanuel's conjecture holds for algebraic numbers: if algebraic $`x : \iota \to \mathbb{C}` is
+linearly independent over $`\mathbb{Q}`, then $`\mathbb{Q}(x, \exp x)` has transcendence degree at
+least {lean}`Nat.card ι`. Indeed the $`\exp x_i` are algebraically independent, by the
+Lindemann–Weierstrass theorem. -/
 theorem natCard_le_trdeg_adjoin_exp_of_isAlgebraic {ι : Type*} {x : ι → ℂ}
     (hx : LinearIndependent ℚ x) (halg : ∀ i, IsAlgebraic ℚ (x i)) :
     (Nat.card ι : Cardinal) ≤ Algebra.trdeg ℚ (adjoin ℚ (range x ∪ range fun i ↦ exp (x i))) := by
@@ -128,7 +134,8 @@ theorem natCard_le_trdeg_adjoin_exp_of_isAlgebraic {ι : Type*} {x : ι → ℂ}
   rw [union_comm]
   exact (natCard_le_trdeg_adjoin_union_iff (by rintro _ ⟨i, rfl⟩; exact halg i)).2 hexp
 
-/-- Schanuel's conjecture implies that `e` and `π` are algebraically independent over `ℚ`. -/
+/-- Schanuel's conjecture implies that $`e` and $`\pi` are algebraically independent over
+$`\mathbb{Q}`. -/
 theorem SchanuelConjecture.algebraicIndependent_exp_one_pi (h : SchanuelConjecture) :
     AlgebraicIndependent ℚ ![exp 1, (Real.pi : ℂ)] := by
   -- Apply the conjecture to the pair `(1, π i)`, which is linearly independent over `ℚ`.
@@ -157,8 +164,8 @@ theorem SchanuelConjecture.algebraicIndependent_exp_one_pi (h : SchanuelConjectu
   exact (isIntegral_I ℚ).isAlgebraic
 
 /-- Schanuel's conjecture implies that every family of logarithms of algebraic numbers, with any
-choice of branches, that is linearly independent over `ℚ` is algebraically independent over
-`ℚ`. -/
+choice of branches, that is linearly independent over $`\mathbb{Q}` is algebraically independent
+over $`\mathbb{Q}`. -/
 theorem SchanuelConjecture.algebraicIndependent_of_mem_algebraicLogs (h : SchanuelConjecture)
     {ι : Type*} {l : ι → ℂ} (hl : ∀ i, l i ∈ algebraicLogs) (hind : LinearIndependent ℚ l) :
     AlgebraicIndependent ℚ l := by

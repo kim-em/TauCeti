@@ -13,22 +13,25 @@ import Mathlib.Data.Nat.Prime.Infinite
 import TauCeti.Analysis.Analytic.IsolatedZeros
 import TauCeti.Data.ZMod.Periodic
 import TauCeti.Topology.Algebra.Order.UniformGrid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Amplification factors on periodic grids
 
-For continuous periodic symbols `a` and `b` of a two-level difference scheme, the amplification
-factor at frequency `θ` is `a θ / b θ`. A grid is regular when none of its frequencies
-is a zero of `b`. Only regular grids enter the sampled power bound below. On a singular
-grid the convention of assigning the zero matrix to the inverse makes all positive powers
-of the step matrix zero.
+For continuous periodic symbols $`a` and $`b` of a two-level difference scheme, the amplification
+factor at frequency $`\theta` is $`a \theta / b \theta`. A grid is regular when none of its
+frequencies is a zero of $`b`. Only regular grids enter the sampled power bound below. On a singular
+grid the convention of assigning the zero matrix to the inverse makes all positive powers of the
+step matrix zero.
 
-`TauCeti.exists_forall_norm_sampled_div_pow_le_iff` gives the scalar von Neumann criterion.
+{forward}`TauCeti.exists_forall_norm_sampled_div_pow_le_iff` gives the scalar von Neumann criterion.
 If the implicit symbol is nonzero at zero and has only finitely many zeros per period,
-a uniform power bound on regular grids forces `‖a θ‖ ≤ ‖b θ‖` everywhere, including
+a uniform power bound on regular grids forces $`\|a \theta\| \le \|b \theta\|` everywhere, including
 the exceptional frequencies. Conversely the inequality gives the bound with constant one.
 
-`TauCeti.exists_forall_norm_sampled_heatStepSymbol_div_pow_le_iff` gives the sharp mesh
+{forward}`TauCeti.exists_forall_norm_sampled_heatStepSymbol_div_pow_le_iff` gives the sharp mesh
 ratio restriction for the weighted heat scheme. Negative weights are allowed, so the
 implicit symbol may have zeros.
 
@@ -37,7 +40,7 @@ implicit symbol may have zeros.
 * L. N. Trefethen, *Finite Difference and Spectral Methods for Ordinary and Partial
   Differential Equations* (1996), §4.4, Theorem 4.8 and Examples 4.4.2–4.4.3.
   Here the coefficients are fixed and the powers range over all natural numbers.
-* I-L. Chern, *Finite Difference Methods for Solving Differential Equations* (2018),
+* I-L. Chern, _Finite Difference Methods for Solving Differential Equations_ (2018),
   Theorem 2.2 and the explicit heat scheme on p. 30.
 -/
 
@@ -47,7 +50,7 @@ open Filter Set Real
 
 namespace TauCeti
 
-/-- **Scalar von Neumann criterion.** The powers of the supremum norm of the sampled
+/-- *Scalar von Neumann criterion.* The powers of the supremum norm of the sampled
 quotient are uniformly bounded on all regular grids exactly when the numerator is
 dominated by the denominator throughout the period. -/
 theorem exists_forall_norm_sampled_div_pow_le_iff {R : Type*} [Field R] [LinearOrder R]
@@ -82,12 +85,13 @@ theorem exists_forall_norm_sampled_div_pow_le_iff {R : Type*} [Field R] [LinearO
     rwa [norm_div, div_le_one (norm_pos_iff.mpr (hreg k))] at hk
   · exact fun h ↦ ⟨1, fun N _ _ ↦ norm_sampled_div_pow_le_one h (fun k : ZMod N ↦ T * k.val / N)⟩
 
-/-- Symbol of one explicit heat step with signed mesh ratio `r`. In the weighted scheme
-the explicit and implicit stencils use `r = (1 - w) * μ` and `r = -w * μ`, respectively. -/
+/-- Symbol of one explicit heat step with signed mesh ratio {lean}`r`. In the weighted scheme the
+explicit and implicit stencils use $`r = (1 - w) \cdot \mu` and $`r = -w \cdot \mu`, respectively.
+-/
 noncomputable def heatStepSymbol (r θ : ℝ) : ℂ :=
   ↑(1 + r * (2 * cos θ - 2) : ℝ)
 
-/-- The second difference contributes the multiplier `2 cos θ - 2`. -/
+/-- The second difference contributes the multiplier $`2 \cos \theta - 2`. -/
 theorem heatStepSymbol_def (r θ : ℝ) :
     heatStepSymbol r θ = ↑(1 + r * (2 * cos θ - 2) : ℝ) := (rfl)
 
@@ -99,7 +103,7 @@ theorem heatStepSymbol_def (r θ : ℝ) :
 @[simp] theorem heatStepSymbol_apply_zero (r : ℝ) : heatStepSymbol r 0 = 1 := by
   simp [heatStepSymbol_def]
 
-/-- The heat step symbol has period `2π` in frequency. -/
+/-- The heat step symbol has period $`2\pi` in frequency. -/
 theorem heatStepSymbol_periodic (r : ℝ) : Function.Periodic (heatStepSymbol r) (2 * π) :=
   fun θ ↦ by rw [heatStepSymbol_def, heatStepSymbol_def, cos_periodic θ]
 
@@ -113,9 +117,9 @@ theorem analyticOnNhd_heatStepSymbol (r : ℝ) : AnalyticOnNhd ℝ (heatStepSymb
   simpa only [Function.comp_def, Complex.ofRealCLM_apply] using
     (Complex.ofRealCLM.analyticAt _).comp h
 
-/-- **Weighted heat scheme.** The norm comparison at all frequencies is equivalent
-to the mesh ratio condition `2 * (1 - 2 * w) * μ ≤ 1`, with no upper limit on `μ` for
-weights at least one half. -/
+/-- *Weighted heat scheme.* The norm comparison at all frequencies is equivalent to the mesh ratio
+condition $`2 \cdot (1 - 2 \cdot w) \cdot \mu \le 1`, with no upper limit on {lean}`μ` for weights
+at least one half. -/
 theorem forall_norm_heatStepSymbol_le_iff (w : ℝ) {μ : ℝ} (hμ : 0 ≤ μ) :
     (∀ θ, ‖heatStepSymbol ((1 - w) * μ) θ‖ ≤ ‖heatStepSymbol (-w * μ) θ‖) ↔
       2 * (1 - 2 * w) * μ ≤ 1 := by
@@ -136,7 +140,7 @@ theorem forall_norm_heatStepSymbol_le_iff (w : ℝ) {μ : ℝ} (hμ : 0 ≤ μ) 
     · linarith only [mul_le_mul_of_nonneg_right h hc, neg_one_le_cos θ]
     · linarith only [mul_nonneg hμ hc]
 
-/-- **Sharp power bound for the sampled weighted heat amplification factor.**
+/-- *Sharp power bound for the sampled weighted heat amplification factor.*
 The threshold holds for all real weights, even when some grids are singular and
 therefore excluded from the sampled quotient. -/
 theorem exists_forall_norm_sampled_heatStepSymbol_div_pow_le_iff (w : ℝ) {μ : ℝ} (hμ : 0 ≤ μ) :

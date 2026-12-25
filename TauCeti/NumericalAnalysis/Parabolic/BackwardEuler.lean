@@ -10,46 +10,54 @@ public import TauCeti.NumericalAnalysis.Parabolic.Projection
 public import TauCeti.NumericalAnalysis.Parabolic.ThetaScheme
 import TauCeti.Analysis.ODE.Gronwall.InnerDeriv
 import TauCeti.MeasureTheory.Integral.Lebesgue.OrdConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Error of the backward Euler Galerkin method
 
-Let `u` be a strong solution of the abstract parabolic problem
-`⟪ι u', ι v⟫ + a(u, v) = ⟪f, ι v⟫` on nonnegative time (`TauCeti.PDE.IsStrongSolution`), and let
-`U` solve the backward Euler method in a finite-dimensional trial space `S` with step `k ≥ 0`,
-the θ-scheme with `θ = 1` and forcing `f((n + 1) k)` (`TauCeti.IsThetaSchemeSolution`). With
-`Ru t` and `Rdu t` the Ritz projections of `u t` and `u'(t)` onto `S`, and `u2` the second time
-derivative of `ι ∘ u`, the error at the time `n k` is bounded by
+Let $`u` be a strong solution of the abstract parabolic problem
+$`\langle \iota u', \iota v \rangle + a(u, v) = \langle f, \iota v \rangle` on nonnegative time
+({name}`TauCeti.PDE.IsStrongSolution`), and let $`U` solve the backward Euler method in a
+finite-dimensional trial space $`S` with step $`k \ge 0`, the θ-scheme with $`\theta = 1` and
+forcing $`f((n + 1) k)` ({name}`TauCeti.IsThetaSchemeSolution`). With $`\operatorname{Ru}(t)` and
+$`\operatorname{Rdu}(t)` the Ritz projections of $`u(t)` and $`u'(t)` onto $`S`, and $`u_2` the
+second time derivative of $`\iota \circ u`, the error at the time $`n k` is bounded by
 
-`‖ι (U n - u(nk))‖ ≤ ‖ι (U 0 - Ru 0)‖ + ‖ι (Ru(nk) - u(nk))‖ + ∫₀^{nk} ‖ι (Rdu - u')‖`
-`  + k ∫₀^{nk} ‖u2‖`
+$`\|\iota (U(n) - u(nk))\| \le \|\iota (U(0) - \operatorname{Ru}(0))\| + \|\iota (\operatorname{Ru}(nk) - u(nk))\| + \int_0^{nk} \|\iota (\operatorname{Rdu} - u')\|`
+$`+ k \int_0^{nk} \|u_2\|`
 
-(`TauCeti.backwardEuler_error_le`). The form `a` is not assumed symmetric.
+({forward}`TauCeti.backwardEuler_error_le`). The form $`a` is not assumed symmetric.
 
 ## Main results
 
-* `TauCeti.PDE.IsStrongSolution.isThetaSchemeSolution_one_of_isRitzProjection`: the Ritz
-  projections of a strong solution at the times `n k` solve the backward Euler method with a
+* {forward}`TauCeti.PDE.IsStrongSolution.isThetaSchemeSolution_one_of_isRitzProjection`: the Ritz
+  projections of a strong solution at the times $`n k` solve the backward Euler method with a
   perturbed forcing.
-* `TauCeti.backwardEuler_error_le`: the error bound.
+* {forward}`TauCeti.backwardEuler_error_le`: the error bound.
 
 ## Proof route
 
-As for the semidiscrete method (`TauCeti.semidiscrete_error_le`), the error is split as
-`U n - u(nk) = θ n + (Ru(nk) - u(nk))` with `θ n = U n - Ru(nk)`. By Galerkin orthogonality and
-the equation at `t = (n + 1) k`, `θ` solves the backward Euler method with forcing `-k⁻¹ ω n`,
-where `ω n = ι (Ru((n + 1)k) - Ru(nk)) - k ι u'((n + 1)k)`. The defect splits as the increment of
-`ι (Ru - u)` over `[nk, (n + 1)k]`, bounded by `∫ ‖ι (Rdu - u')‖`, and the Taylor remainder
-`ι u((n + 1)k) - ι u(nk) - k ι u'((n + 1)k)`, the increment of
-`ψ s = ι u s - ι u(nk) - (s - nk) ι u'(s)`, whose derivative is `-(s - nk) u2 s`, bounded by
-`k ∫ ‖u2‖`. Both increments are bounded with `TauCeti.enorm_sub_le_lintegral_of_hasDerivWithinAt`
-(which comes from `TauCeti.enorm_le_enorm_add_lintegral_of_inner_deriv_right_le` through a
-norming functional), so all bounds are in `ℝ≥0∞`, with lower Lebesgue integrals, and need no
-integrability of `Rdu - u'` or `u2`.
+As for the semidiscrete method
+({name (scope := "TauCeti.NumericalAnalysis.Parabolic.SemidiscreteError")}`TauCeti.semidiscrete_error_le`),
+the error is split as $`U(n) - u(nk) = \theta(n) + (\operatorname{Ru}(nk) - u(nk))` with
+$`\theta(n) = U(n) - \operatorname{Ru}(nk)`. By Galerkin orthogonality and the equation at
+$`t = (n + 1) k`, $`\theta` solves the backward Euler method with forcing $`-k^{-1} \omega n`, where
+$`\omega(n) = \iota (\operatorname{Ru}((n + 1)k) - \operatorname{Ru}(nk)) - k \iota u'((n + 1)k)`.
+The defect splits as the increment of $`\iota (\operatorname{Ru} - u)` over $`[nk, (n + 1)k]`,
+bounded by $`\int \|\iota (\operatorname{Rdu} - u')\|`, and the Taylor remainder
+$`\iota u((n + 1)k) - \iota u(nk) - k \iota u'((n + 1)k)`, the increment of
+$`\psi s = \iota u s - \iota u(nk) - (s - nk) \iota u'(s)`, whose derivative is $`-(s - nk) u_2(s)`,
+bounded by $`k \int \|u_2\|`. Both increments are bounded with
+{name}`TauCeti.enorm_sub_le_lintegral_of_hasDerivWithinAt` (which comes from
+{name}`TauCeti.enorm_le_enorm_add_lintegral_of_inner_deriv_right_le` through a norming functional),
+so all bounds are in $`\mathbb{R}\ge0\infty`, with lower Lebesgue integrals, and need no
+integrability of $`\operatorname{Rdu} - u'` or $`u_2`.
 
 ## References
 
-* V. Thomée, *Galerkin Finite Element Methods for Parabolic Problems*, 2nd ed., Springer, 2006:
+* V. Thomée, _Galerkin Finite Element Methods for Parabolic Problems_, 2nd ed., Springer, 2006:
   Theorem 1.5 and its proof, (1.49)–(1.52), p. 15.
 -/
 
@@ -66,8 +74,9 @@ variable {V H : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V]
   [SeminormedAddCommGroup H] [InnerProductSpace ℝ H]
   {ι : V →L[ℝ] H} {A : V →L[ℝ] StrongDual ℝ V} {S : Submodule ℝ V} {k : ℝ}
 
-/-- The Ritz projections `Ru (n k)` of a strong solution `u` at the times `n k` solve the backward
-Euler method with forcing `f((n + 1) k) + k⁻¹ (ι (Ru((n + 1) k) - Ru(n k)) - k ι u'((n + 1) k))`.
+/-- The Ritz projections $`\operatorname{Ru}(n k)` of a strong solution {lean}`u` at the times
+$`n k` solve the backward Euler method with forcing
+$`f((n + 1) k) + k^{-1} (\iota (\operatorname{Ru}((n + 1) k) - \operatorname{Ru}(n k)) - k \iota u'((n + 1) k))`.
 -/
 theorem IsStrongSolution.isThetaSchemeSolution_one_of_isRitzProjection {f : ℝ → H}
     {u Ru : ℝ → V} (hu : IsStrongSolution ι A f (Ici 0) u) (hk : 0 ≤ k)
@@ -96,8 +105,8 @@ variable {V H : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   {ι : V →L[ℝ] H} {A : V →L[ℝ] StrongDual ℝ V} {S : Submodule ℝ V} {k : ℝ}
 
-/-- The defect of the Ritz projections in one backward Euler step from `a` to `a + k` is
-bounded by the integrated Ritz defect of `u'` and `k` times the integral of `‖u2‖`. -/
+/-- The defect of the Ritz projections in one backward Euler step from {lean}`a` to $`a + k` is
+bounded by the integrated Ritz defect of $`u'` and {lean}`k` times the integral of $`\|u_2\|`. -/
 private theorem enorm_defect_le [FiniteDimensional ℝ S]
     (hnd : ∀ r ∈ S, (∀ χ ∈ S, A r χ = 0) → r = 0) {u Ru Rdu : ℝ → V}
     {u2 : ℝ → H} (hu : DifferentiableOn ℝ u (Ici 0))
@@ -151,12 +160,14 @@ private theorem enorm_defect_le [FiniteDimensional ℝ S]
     _ ≤ _ := eNorm_add_le _ _
     _ ≤ _ := add_le_add hρ (hψ.trans hψle)
 
-/-- **Backward Euler error bound.** Let `a` be nondegenerate and nonnegative on the
-finite-dimensional trial space `S`, and `k ≥ 0`. For a strong solution `u` whose derivative has
-`ι`-derivative `u2` on nonnegative time, a solution `U` of the backward Euler method with
-forcing `f((n + 1) k)`, and Ritz projections `Ru t` of `u t` and `Rdu t` of `u'(t)`,
-`‖ι (U n - u(nk))‖ ≤ ‖ι (U 0 - Ru 0)‖ + ‖ι (Ru(nk) - u(nk))‖ + ∫₀^{nk} ‖ι (Rdu - u')‖`
-`+ k ∫₀^{nk} ‖u2‖`. Both hypotheses on `a` hold when `a(χ, χ) > 0` for `χ ∈ S \ {0}`. -/
+/-- *Backward Euler error bound.* Let $`a` be nondegenerate and nonnegative on the
+finite-dimensional trial space {lean}`S`, and $`k \ge 0`. For a strong solution {lean}`u` whose
+derivative has {lean}`ι`-derivative {lean}`u2` on nonnegative time, a solution {lean}`U` of the
+backward Euler method with forcing $`f((n + 1) k)`, and Ritz projections $`\operatorname{Ru}(t)` of
+$`u(t)` and $`\operatorname{Rdu}(t)` of $`u'(t)`,
+$`\|\iota (U(n) - u(nk))\| \le \|\iota (U(0) - \operatorname{Ru}(0))\| + \|\iota (\operatorname{Ru}(nk) - u(nk))\| + \int_0^{nk} \|\iota (\operatorname{Rdu} - u')\|`
+$`+ k \int_0^{nk} \|u_2\|`. Both hypotheses on $`a` hold when $`a(\chi, \chi) > 0` for
+$`\chi \in S \setminus \{0\}`. -/
 theorem backwardEuler_error_le [FiniteDimensional ℝ S]
     (hnd : ∀ r ∈ S, (∀ χ ∈ S, A r χ = 0) → r = 0) (hnn : ∀ χ ∈ S, 0 ≤ A χ χ) (hk : 0 ≤ k)
     {f : ℝ → H} {u Ru Rdu : ℝ → V} {U : ℕ → V} {u2 : ℝ → H}

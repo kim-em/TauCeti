@@ -15,26 +15,31 @@ import TauCeti.Analysis.Complex.ExpPolynomial.TaylorCoeff
 import TauCeti.LinearAlgebra.LinearIndependent.Rat
 import TauCeti.NumberTheory.Transcendental.AuxiliaryFunction
 
+set_option doc.verso true
+
 /-!
 # The Schneider–Lang auxiliary family
 
 The auxiliary functions for the Schneider–Lang criterion on
-`ℂ^d₀ × (ℂˣ)^d₁` have polynomial factors in the first `d₀` coordinates and frequencies
-that are bounded natural combinations of a given family of `d₁` vectors. Their growth bound
-keeps track of the common cutoff for both exponents and frequencies. When the bounded
-frequencies are distinct, every nonzero coefficient vector gives a nonzero Taylor coefficient
-at the origin. Rational linear independence of the generators ensures this distinctness. For
-an arbitrary finite family, whatever the bounds on its exponents and multipliers, the
-corresponding statement is `TauCeti.sum_mul_prod_pow_mul_cexp_ne_zero`: a nonzero complex
-combination of exponential monomials with distinct exponent–multiplier pairs and
-`ℚ`-linearly independent generators is not identically zero.
+$`\mathbb{C}^d_0 \times (\mathbb{C}^x)^d_1` have polynomial factors in the first $`d_0` coordinates
+and frequencies that are bounded natural combinations of a given family of $`d_1` vectors. Their
+growth bound keeps track of the common cutoff for both exponents and frequencies. When the bounded
+frequencies are distinct, every nonzero coefficient vector gives a nonzero Taylor coefficient at the
+origin. Rational linear independence of the generators ensures this distinctness. For an arbitrary
+finite family, whatever the bounds on its exponents and multipliers, the corresponding statement is
+{name}`TauCeti.sum_mul_prod_pow_mul_cexp_ne_zero`: a nonzero complex combination of exponential
+monomials with distinct exponent–multiplier pairs and $`\mathbb{Q}`-linearly independent generators
+is not identically zero.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Grundlehren 326,
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Grundlehren 326,
   Springer, 2000, §4.6.
-* M. Karatarakis, `mkaratarakis/mathlib4`, branch `baker`, commit `1d51891b5b`,
-  `Mathlib/NumberTheory/Transcendental/Baker/Criterion.lean` (Apache 2.0), for the auxiliary family.
+* M. Karatarakis, [mkaratarakis/mathlib4](https://github.com/mkaratarakis/mathlib4), branch
+  [baker](https://github.com/mkaratarakis/mathlib4/tree/baker), commit
+  [1d51891b5b](https://github.com/mkaratarakis/mathlib4/commit/1d51891b5b),
+  [Mathlib/NumberTheory/Transcendental/Baker/Criterion.lean](https://github.com/mkaratarakis/mathlib4/blob/1d51891b5b/Mathlib/NumberTheory/Transcendental/Baker/Criterion.lean)
+  (Apache 2.0), for the auxiliary family.
 -/
 
 public section
@@ -46,7 +51,7 @@ namespace TauCeti.SchneiderLang
 
 variable {n d₀ d₁ T : ℕ}
 
-/-- The monomial exponents and frequency multipliers of an auxiliary term, all at most `T`. -/
+/-- The monomial exponents and frequency multipliers of an auxiliary term, all at most {lean}`T`. -/
 abbrev AuxiliaryIndex (d₀ d₁ T : ℕ) :=
   (Fin d₀ → Fin (T + 1)) × (Fin d₁ → Fin (T + 1))
 
@@ -55,7 +60,7 @@ theorem card_auxiliaryIndex (d₀ d₁ T : ℕ) :
     Fintype.card (AuxiliaryIndex d₀ d₁ T) = (T + 1) ^ (d₀ + d₁) := by
   simp [AuxiliaryIndex, pow_add]
 
-/-- The monomial exponents in the first `d₀` coordinates, extended by zero in the others. -/
+/-- The monomial exponents in the first {lean}`d₀` coordinates, extended by zero in the others. -/
 noncomputable def auxiliaryExponent (h : d₀ ≤ n) (τ : Fin d₀ → Fin (T + 1)) : Fin n → ℕ :=
   Function.extend (Fin.castLEEmb h) (fun j ↦ (τ j : ℕ)) 0
 
@@ -78,7 +83,7 @@ theorem auxiliaryExponent_apply (h : d₀ ≤ n) (τ : Fin d₀ → Fin (T + 1))
     rw [dite_eq_left hv, ← auxiliaryExponent_castLE h τ, hcast]
   · rw [dite_eq_right hv, auxiliaryExponent_eq_zero_of_le h τ (Nat.le_of_not_gt hv)]
 
-/-- In the first `d₀` coordinates the auxiliary exponent agrees with the original exponent. -/
+/-- In the first {lean}`d₀` coordinates the auxiliary exponent agrees with the original exponent. -/
 @[simp]
 theorem auxiliaryExponent_of_lt (h : d₀ ≤ n) (τ : Fin d₀ → Fin (T + 1)) {v : Fin n}
     (hv : (v : ℕ) < d₀) : auxiliaryExponent h τ v = τ ⟨v, hv⟩ := by
@@ -96,14 +101,14 @@ theorem sum_auxiliaryExponent (h : d₀ ≤ n) (τ : Fin d₀ → Fin (T + 1)) :
     ∑ v, auxiliaryExponent h τ v = ∑ j, (τ j : ℕ) :=
   sum_extend_zero_of_injective _ (Fin.castLEEmb h).injective (fun _ ↦ mem_univ _)
 
-/-- The degree of an auxiliary monomial is at most `d₀ * T`. -/
+/-- The degree of an auxiliary monomial is at most $`d_0 \cdot T`. -/
 theorem sum_auxiliaryExponent_le (h : d₀ ≤ n) (τ : Fin d₀ → Fin (T + 1)) :
     ∑ v, auxiliaryExponent h τ v ≤ d₀ * T := by
   rw [sum_auxiliaryExponent]
   simpa [nsmul_eq_mul] using
     (sum_le_card_nsmul univ (fun j ↦ (τ j : ℕ)) T fun j _ ↦ Nat.lt_succ_iff.1 (τ j).isLt)
 
-/-- The frequency vector with multipliers `t`, namely `∑ i, t i • x i`. -/
+/-- The frequency vector with multipliers {lean}`t`, namely {lean}`∑ i, (t i : ℕ) • x i`. -/
 noncomputable def auxiliaryFrequency (x : Fin d₁ → Fin n → ℂ) (t : Fin d₁ → Fin (T + 1)) :
     Fin n → ℂ :=
   ∑ i, (t i : ℕ) • x i
@@ -170,8 +175,8 @@ theorem mvTaylorCoeff_auxiliaryFunction (h : d₀ ≤ n) (x : Fin d₁ → Fin n
     mvTaylorCoeff_sum_mul_prod_pow_mul_cexp univ p
       (fun a ↦ auxiliaryExponent h a.1) (fun a ↦ auxiliaryFrequency x a.2) ξ σ
 
-/-- The growth bound on the polydisc of radius `ρ`, with coefficient norms at most `exp N`
-and sum of the generator coordinate norms at most `A`. -/
+/-- The growth bound on the polydisc of radius {lean}`ρ`, with coefficient norms at most $`\exp N`
+and sum of the generator coordinate norms at most {lean}`A`. -/
 noncomputable def auxiliaryGrowth (d₀ d₁ T : ℕ) (N A ρ : ℝ) : ℝ :=
   ((T : ℝ) + 1) ^ (d₀ + d₁) * Real.exp N * (1 + ρ) ^ (d₀ * T) *
     Real.exp (T * A * ρ)
@@ -216,7 +221,7 @@ theorem sum_norm_auxiliaryFrequency_le (x : Fin d₁ → Fin n → ℂ)
   simpa only [auxiliaryFrequency_apply] using
     sum_norm_sum_natCast_mul_le x fun i ↦ Nat.lt_succ_iff.1 (t i).isLt
 
-/-- The auxiliary family on a closed polydisc is bounded by `auxiliaryGrowth`. -/
+/-- The auxiliary family on a closed polydisc is bounded by {name}`auxiliaryGrowth`. -/
 theorem norm_auxiliaryFunction_le (h : d₀ ≤ n) (x : Fin d₁ → Fin n → ℂ)
     (p : AuxiliaryIndex d₀ d₁ T → ℂ) {N ρ : ℝ} (hp : ‖p‖ ≤ Real.exp N)
     {z : Fin n → ℂ} (hz : ‖z‖ ≤ ρ) :
@@ -266,7 +271,7 @@ theorem exists_mvTaylorCoeff_auxiliaryFunction_ne_zero (h : d₀ ≤ n)
   exact hz
 
 /-- Waldschmidt's small-value construction applied to the Schneider–Lang auxiliary family.
-The growth bound with `N = 0` controls the sum of the bounds for the individual terms. -/
+The growth bound with $`N = 0` controls the sum of the bounds for the individual terms. -/
 theorem exists_ne_zero_int_norm_auxiliaryFunction_le (h : d₀ ≤ n) (hn : 0 < n)
     (x : Fin d₁ → Fin n → ℂ) {R : ℝ≥0} {N U V r : ℝ}
     (hU : auxiliaryGrowth d₀ d₁ T 0 (∑ i, ∑ v, ‖x i v‖) R ≤ Real.exp U)

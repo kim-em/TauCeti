@@ -7,12 +7,16 @@ module
 
 public import Mathlib.Analysis.Polynomial.MahlerMeasure
 public import TauCeti.NumberTheory.WeilPolynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mahler measure of a Weil polynomial
 
-All complex roots of a Weil `q`-polynomial have modulus `√q`, so its Mahler measure is
-`max 1 (√q) ^ n`, where `n` is its degree (`TauCeti.IsWeilPolynomial.mahlerMeasure_map`).
+All complex roots of a Weil $`q`-polynomial have modulus $`\sqrt{q}`, so its Mahler measure is
+$`\max 1 (\sqrt{q})^n`, where $`n` is its degree
+({forward}`TauCeti.IsWeilPolynomial.mahlerMeasure_map`).
 -/
 
 public section
@@ -21,7 +25,7 @@ namespace TauCeti
 
 open Polynomial
 
-/-- The Mahler measure of a Weil `q`-polynomial of degree `n` is `max 1 (√q) ^ n`. -/
+/-- The Mahler measure of a Weil {lean}`q`-polynomial of degree $`n` is $`\max 1 (\sqrt{q})^n`. -/
 theorem IsWeilPolynomial.mahlerMeasure_map {q : ℕ} {P : ℤ[X]} (hP : IsWeilPolynomial q P) :
     (P.map (Int.castRingHom ℂ)).mahlerMeasure = max 1 (Real.sqrt q) ^ P.natDegree := by
   rw [mahlerMeasure_eq_leadingCoeff_mul_prod_roots, (hP.monic.map _).leadingCoeff,

@@ -15,40 +15,44 @@ import TauCeti.Data.ZMod.Count
 import TauCeti.NumberTheory.Height.FiniteOrder
 import TauCeti.NumberTheory.Height.NumberField
 import TauCeti.NumberTheory.LcmUpto
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integer coefficients of Yu's auxiliary function
 
-Yu's `p`-adic estimate for linear forms in logarithms starts, like Baker's method, from an
-auxiliary function with rational integer coefficients `p(λ, d)` that vanishes to high order on a
-grid. This file constructs these coefficients (Yu 1990, Lemma 2.1):
-`TauCeti.Yu.exists_auxiliaryCoefficients` gives integers `p(λ, d)`, not all zero and of explicitly
-bounded size, such that
+Yu's $`p`-adic estimate for linear forms in logarithms starts, like Baker's method, from an
+auxiliary function with rational integer coefficients $`p(\lambda, d)` that vanishes to high order
+on a grid. This file constructs these coefficients (Yu 1990, Lemma 2.1):
+{forward}`TauCeti.Yu.exists_auxiliaryCoefficients` gives integers $`p(\lambda, d)`, not all zero and
+of explicitly bounded size, such that
 
-`∑_λ ∑_d p(λ, d) ξ_d Λ₀(s, τ) ∏ j, (α j ^ N ζ ^ r j) ^ (λ j s) = 0`
+$`\sum_\lambda \sum_d p(\lambda, d) \xi_d \Lambda_0(s, \tau) \prod_j (\alpha_j^N \zeta^{r_j})^{\lambda_j s} = 0`
 
-for every grid point `s` and every order `τ` with `|τ| ≤ T`. Here `ξ_d` runs over `[K : ℚ]`
-monomials in the `α j` and a root of unity `α₀`, `Λ₀(s, τ)` is a product of Baker's binomial
-polynomials and their divided derivatives, and `ζ` is a root of unity of a field `E ⊇ K` with
-`ζ ^ G₀ = α₀ ^ a`.
+for every grid point $`s` and every order $`\tau` with $`|\tau| \le T`. Here $`\xi_d` runs over
+$`[K : \mathbb{Q}]` monomials in the $`\alpha j` and a root of unity $`\alpha_0`,
+$`\Lambda_0(s, \tau)` is a product of Baker's binomial polynomials and their divided derivatives,
+and $`\zeta` is a root of unity of a field $`E \supseteq K` with $`\zeta^G_0 = \alpha_0^a`.
 
-The roots of unity `ζ ^ (s ∑ j, r j λ j)` separate the unknowns into classes according to
-`∑ j, r j λ j` modulo `G₀`. On the class `∑ j, r j λ j ≡ 0 (mod G₀)` they are powers of `α₀`, so the
-equations restricted to it lie in `K`, and the class contains at least
-`G₀⁻¹ (L₋₁ + 1) (L₀ + 1) ∏ j, (L j + 1 - G₀)` exponent vectors
-(`TauCeti.prod_sub_le_mul_card_filter_sum_mul_modEq`). Multiplying `Λ₀(s, τ)` by
-`lcm(1, …, L₋₁ + 1) ^ τ₀` makes it an integer, bounded through Yu's size bounds for Baker's
-polynomials (`TauCeti.norm_aeval_hasseDeriv_multichoose_X_add_one_pow_le` and
-`TauCeti.prod_norm_aeval_multichoose_X_add_one_le`). Yu's Siegel lemma
-`TauCeti.exists_ne_zero_int_sum_aeval_mul_eq_zero_abs_le` then solves the system on that class.
+The roots of unity $`\zeta^{s \sum_j r_j \lambda_j}` separate the unknowns into classes according to
+$`\sum_j r_j \lambda_j` modulo $`G_0`. On the class $`\sum_j r_j \lambda_j \equiv 0 \pmod{G_0}` they
+are powers of $`\alpha_0`, so the equations restricted to it lie in $`K`, and the class contains at
+least $`G_0^{-1} (L_{-1} + 1) (L_0 + 1) \prod_j (L_j + 1 - G_0)` exponent vectors
+({name}`TauCeti.prod_sub_le_mul_card_filter_sum_mul_modEq`). Multiplying $`\Lambda_0(s, \tau)` by
+$`\operatorname{lcm}(1, \ldots, L_{-1} + 1)^{\tau_0}` makes it an integer, bounded through Yu's size
+bounds for Baker's polynomials ({name}`TauCeti.norm_aeval_hasseDeriv_multichoose_X_add_one_pow_le`
+and {name}`TauCeti.prod_norm_aeval_multichoose_X_add_one_le`). Yu's Siegel lemma
+{name}`TauCeti.exists_ne_zero_int_sum_aeval_mul_eq_zero_abs_le` then solves the system on that
+class.
 
 ## Main results
 
-* `TauCeti.Yu.exists_auxiliaryCoefficients`: Yu's Lemma 2.1.
+* {forward}`TauCeti.Yu.exists_auxiliaryCoefficients`: Yu's Lemma 2.1.
 
 ## References
 
-* K. Yu, *Linear forms in p-adic logarithms. II*, Compositio Math. 74 (1990), 15–113, §2.3,
+* K. Yu, _Linear forms in p-adic logarithms. II_, Compositio Math. 74 (1990), 15–113, §2.3,
   Lemma 2.1 and its proof, with the notation of §§2.1–2.2.
 -/
 
@@ -62,7 +66,7 @@ section Coefficients
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The constant `(n - 1) A` of Yu's coefficient bound is nonnegative. -/
+/-- The constant $`(n - 1) A` of Yu's coefficient bound is nonnegative. -/
 private theorem card_mul_nonneg {b : Option ι → ℤ} {L : Option ι → ℕ} {A : ℝ}
     (hA : ∀ j : ι, |(b none : ℝ)| * L (some j) + |(b (some j) : ℝ)| * L none ≤ A) :
     0 ≤ (Fintype.card ι : ℝ) * A := by
@@ -71,7 +75,7 @@ private theorem card_mul_nonneg {b : Option ι → ℤ} {L : Option ι → ℕ} 
   · exact mul_nonneg (Nat.cast_nonneg _)
       ((add_nonneg (by positivity) (by positivity)).trans (hA j))
 
-/-- The factor `e (2 + S / (L₋₁ + 1))` of Yu's coefficient bound is at least `1`. -/
+/-- The factor $`e (2 + S / (L_{-1} + 1))` of Yu's coefficient bound is at least $`1`. -/
 private theorem one_le_exp_one_mul_two_add_div (S L₁ : ℕ) :
     1 ≤ Real.exp 1 * (2 + S / (L₁ + 1)) :=
   one_le_mul_of_one_le_of_one_le (Real.one_le_exp zero_le_one)
@@ -83,7 +87,8 @@ values. -/
 private theorem ratCast_eval (P : ℚ[X]) (x : ℚ) : ((P.eval x : ℚ) : ℝ) = aeval (x : ℝ) P := by
   rw [← eq_ratCast (algebraMap ℚ ℝ) x, aeval_algebraMap_apply_eq_algebraMap_eval, eq_ratCast]
 
-/-- Yu's bound for the first factor `Δ(s + λ₋₁; L₋₁ + 1, λ₀ + 1, τ₀)` of `Λ₀(s, τ)`. -/
+/-- Yu's bound for the first factor $`\Delta(s + \lambda_{-1}; L_{-1} + 1, \lambda_0 + 1, \tau_0)`
+of $`\Lambda_0(s, \tau)`. -/
 private theorem abs_eval_hasseDeriv_le {L₁ L₀ l₁ l₀ s S : ℕ} (hl₁ : l₁ ≤ L₁) (hl₀ : l₀ ≤ L₀)
     (hs : s ≤ S) (m : ℕ) :
     |(((hasseDeriv m (Ring.multichoose (X + 1 : ℚ[X]) (L₁ + 1) ^ (l₀ + 1))).eval
@@ -103,8 +108,9 @@ private theorem abs_eval_hasseDeriv_le {L₁ L₀ l₁ l₀ s S : ℕ} (hl₁ : 
   rw [add_mul, div_mul_cancel₀ _ hL.ne']
   linarith
 
-/-- Yu's bound for the product `∏ j, Δ(b_n λ j - b j λ_n; τ j)` in `Λ₀(s, τ)`, at total order
-`∑ j, τ j ≤ T - τ₀`, combined with the factor `Θ ^ τ₀` of the denominators. -/
+/-- Yu's bound for the product $`\prod_j \Delta(b_n \lambda_j - b_j \lambda_n; \tau_j)` in
+$`\Lambda_0(s, \tau)`, at total order $`\sum_j \tau_j \le T - \tau_0`, combined with the factor
+$`\Theta^{\tau}_0` of the denominators. -/
 private theorem mul_prod_abs_le (b : Option ι → ℤ) {L l : Option ι → ℕ} (hl : ∀ j, l j ≤ L j)
     {A : ℝ} (hA : ∀ j : ι, |(b none : ℝ)| * L (some j) + |(b (some j) : ℝ)| * L none ≤ A)
     {Θ : ℝ} (hΘe : Real.exp 1 ≤ Θ) {T : ℕ} {τ : Option ι → ℕ} (hτ : ∑ o, τ o ≤ T) :
@@ -137,9 +143,10 @@ private theorem mul_prod_abs_le (b : Option ι → ℤ) {L l : Option ι → ℕ
         rw [← mul_assoc, ← pow_add,
           Nat.add_sub_cancel' ((Fintype.sum_option τ ▸ le_self_add).trans hτ)]
 
-/-- The value at the integer point `s` of the factor `Λ₀(s, τ)` of Yu's auxiliary function,
-multiplied by `lcm(1, …, L₋₁ + 1) ^ τ₀`, is an integer of absolute value at most
-`Θ ^ T (e (2 + S / (L₋₁ + 1))) ^ ((L₋₁ + 1) (L₀ + 1)) (1 + (n - 1) A / T) ^ T`. -/
+/-- The value at the integer point {lean}`s` of the factor $`\Lambda_0(s, \tau)` of Yu's auxiliary
+function, multiplied by $`\operatorname{lcm}(1, \ldots, L_{-1} + 1)^{\tau_0}`, is an integer of
+absolute value at most
+$`\Theta^T (e (2 + S / (L_{-1} + 1)))^{(L_{-1} + 1) (L_0 + 1)} (1 + (n - 1) A / T)^T`. -/
 private theorem exists_intCast_eq_lcmUpto_pow_mul_and_abs_le (b : Option ι → ℤ) {L₁ L₀ : ℕ}
     {L : Option ι → ℕ} {A : ℝ}
     (hA : ∀ j : ι, |(b none : ℝ)| * L (some j) + |(b (some j) : ℝ)| * L none ≤ A)
@@ -191,7 +198,8 @@ private theorem exists_intCast_eq_lcmUpto_pow_mul_and_abs_le (b : Option ι → 
     _ = _ := by ring
 
 /-- Yu's coefficient bound
-`Θ ^ T (e (2 + S / (L₋₁ + 1))) ^ ((L₋₁ + 1) (L₀ + 1)) (1 + (n - 1) A / T) ^ T` is at least `1`. -/
+$`\Theta^T (e (2 + S / (L_{-1} + 1)))^{(L_{-1} + 1) (L_0 + 1)} (1 + (n - 1) A / T)^T` is at least
+$`1`. -/
 private theorem one_le_coefficientBound {b : Option ι → ℤ} {L : Option ι → ℕ} {A : ℝ}
     (hA : ∀ j : ι, |(b none : ℝ)| * L (some j) + |(b (some j) : ℝ)| * L none ≤ A) {Θ : ℝ}
     (hΘe : Real.exp 1 ≤ Θ) (S T L₁ L₀ : ℕ) :
@@ -202,7 +210,7 @@ private theorem one_le_coefficientBound {b : Option ι → ℤ} {L : Option ι �
       (one_le_pow₀ (one_le_exp_one_mul_two_add_div S L₁)))
     (one_le_pow₀ (le_add_of_nonneg_right (div_nonneg (card_mul_nonneg hA) (Nat.cast_nonneg _))))
 
-/-- Yu's row bound `X₀ = n C exp (∑ j, w j V j)` is at least `1`. -/
+/-- Yu's row bound $`X_0 = n C \exp(\sum_j w_j V_j)` is at least $`1`. -/
 private theorem one_le_rowBound {K : Type*} [Field K] [NumberField K] {n : ℕ} (hn : 0 < n)
     {C : ℝ} (hC : 1 ≤ C) {α : Option ι → K} {V : Option ι → ℝ}
     (hV : ∀ j, absLogHeight₁ (α j) ≤ V j) (w : Option ι → ℕ) :
@@ -211,7 +219,7 @@ private theorem one_le_rowBound {K : Type*} [Field K] [NumberField K] {n : ℕ} 
     (Real.one_le_exp (sum_nonneg fun j _ ↦
       mul_nonneg (Nat.cast_nonneg _) ((zero_le_absLogHeight₁ _).trans (hV j))))
 
-/-- The sum of the lengths of a family of monomials with coefficients bounded by `C`. -/
+/-- The sum of the lengths of a family of monomials with coefficients bounded by {name}`C`. -/
 private theorem sum_sum_abs_coeff_monomial_le {σ U : Type*} [Fintype U] (m : U → σ →₀ ℕ)
     (c : U → ℤ) {C : ℝ} (hc : ∀ i, |(c i : ℝ)| ≤ C) :
     ∑ i, ∑ t ∈ (MvPolynomial.monomial (m i) (c i)).support,
@@ -220,9 +228,10 @@ private theorem sum_sum_abs_coeff_monomial_le {σ U : Type*} [Fintype U] (m : U 
     Int.norm_eq_abs]
   simpa using sum_le_sum fun i (_ : i ∈ univ) ↦ hc i
 
-/-- The exponent vector of the monomial of the unknown `p(λ, d)` in the equation at `s`: the
-exponent of `α₀` absorbs the root of unity `ζ ^ (s ∑ j, r j λ j) = (α₀ ^ a) ^ (s κ)`, where
-`∑ j, r j λ j = G₀ κ`, and that of `α j` is `N λ j s + k j`. -/
+/-- The exponent vector of the monomial of the unknown $`p(\lambda, d)` in the equation at
+{lean}`s`: the exponent of $`\alpha_0` absorbs the root of unity
+$`\zeta^{s \sum_j r_j \lambda_j} = (\alpha_0^a)^{s \kappa}`, where
+$`\sum_j r_j \lambda_j = G_0 \kappa`, and that of $`\alpha j` is $`N \lambda_j s + k_j`. -/
 private def exponent (e₀ : ℕ) (k : Option ι → ℕ) (a G₀ N : ℕ) (r l : Option ι → ℕ) (s : ℕ) :
     Option (Option ι) → ℕ :=
   fun o ↦ o.elim (e₀ + a * ((∑ j, r j * l j) / G₀) * s) fun j ↦ N * l j * s + k j
@@ -248,7 +257,7 @@ private theorem degreeOf_monomial_exponent_le {e₀ E₀ : ℕ} (he₀ : e₀ �
           Nat.add_le_add (Nat.mul_le_mul (Nat.mul_le_mul_left _ (hl j)) hs) (hk j)
       _ = N * S * L j + M := by ring
 
-/-- The heights in Yu's row bound: the root of unity `α₀` has height one. -/
+/-- The heights in Yu's row bound: the root of unity {lean}`α₀` has height one. -/
 private theorem prod_absMulHeight₁_pow_le {K : Type*} [Field K] [NumberField K] {α₀ : K}
     (hα₀ : IsOfFinOrder α₀) (α : Option ι → K) {V : Option ι → ℝ}
     (hV : ∀ j, absLogHeight₁ (α j) ≤ V j) (N₀ : ℕ) (n : Option ι → ℕ) :
@@ -265,15 +274,15 @@ private theorem prod_absMulHeight₁_pow_le {K : Type*} [Field K] [NumberField K
   rw [absLogHeight₁, Real.log_le_iff_le_exp (zero_lt_one.trans_le (one_le_absMulHeight₁ _))] at h
   exact pow_le_pow_left₀ (zero_le_one.trans (one_le_absMulHeight₁ _)) h _
 
-/-- The exponent `D m / (D n - D m)` of Yu's Siegel lemma, for `m` equations and `n` unknowns in
-each of `D` coordinates, is at most `1 / (c₀ - 1)` when `c₀ m ≤ n`. -/
+/-- The exponent $`D m / (D n - D m)` of Yu's Siegel lemma, for {lean}`m` equations and {lean}`n`
+unknowns in each of {lean}`D` coordinates, is at most $`1 / (c_0 - 1)` when $`c_0 m \le n`. -/
 private theorem div_sub_le_inv_sub_one {D m n c₀ : ℝ} (hD : 0 < D) (hc₀ : 1 < c₀)
     (hmn : m < n) (h : c₀ * m ≤ n) : D * m / (n * D - D * m) ≤ (c₀ - 1)⁻¹ := by
   rw [div_le_iff₀ (by nlinarith), inv_mul_eq_div, le_div_iff₀ (sub_pos.2 hc₀)]
   nlinarith
 
-/-- On the class `∑ j, r j λ j ≡ 0 (mod G₀)`, where `ζ ^ G₀ = α₀ ^ a`, the roots of unity in the
-coefficients of Yu's system combine into a power of `α₀`. -/
+/-- On the class $`\sum_j r_j \lambda_j \equiv 0 \pmod{G_0}`, where $`\zeta^G_0 = \alpha_0^a`, the
+roots of unity in the coefficients of Yu's system combine into a power of {lean}`α₀`. -/
 private theorem prod_pow_mul_pow_eq {F : Type*} [CommMonoid F] (x : Option ι → F) {ζ α₀ : F}
     {N a G₀ : ℕ} (hζ : ζ ^ G₀ = α₀ ^ a) (r l : Option ι → ℕ) (s : ℕ)
     (hdvd : G₀ ∣ ∑ j, r j * l j) :
@@ -287,8 +296,8 @@ private theorem prod_pow_mul_pow_eq {F : Type*} [CommMonoid F] (x : Option ι �
       exact sum_congr rfl fun j _ ↦ by ring, pow_mul, hζ, ← pow_mul, mul_assoc]
   · exact prod_congr rfl fun j _ ↦ by rw [mul_assoc]
 
-/-- A coefficient of Yu's system over `E` is `v⁻¹` times the value of the corresponding monomial
-of the system over `K`, when its integer coefficient is `v Λ`. -/
+/-- A coefficient of Yu's system over {lean}`E` is $`v^{-1}` times the value of the corresponding
+monomial of the system over {lean}`K`, when its integer coefficient is $`v \Lambda`. -/
 private theorem coefficient_eq {K E : Type*} [Field K] [Field E] [Algebra K E] {α₀ : K}
     (α : Option ι → K) {ζ : E} {a G₀ : ℕ} (hζ : ζ ^ G₀ = algebraMap K E α₀ ^ a) (N : ℕ)
     (r l : Option ι → ℕ) (hdvd : G₀ ∣ ∑ j, r j * l j) (e₀ : ℕ) (k : Option ι → ℕ) (s : ℕ)
@@ -313,14 +322,16 @@ section System
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The exponent vectors `λ = (λ₋₁, λ₀, (λ j) j)` in the box `[0, L₋₁] × [0, L₀] × ∏ j, [0, L j]`
-with `∑ j, r j λ j ≡ 0 (mod G₀)`: the unknowns on which Yu's system is defined over `K`. -/
+/-- The exponent vectors $`\lambda = (\lambda_{-1}, \lambda_0, (\lambda_j)_j)` in the box
+$`[0, L_{-1}] \times [0, L_0] \times \prod_j [0, L_j]` with
+$`\sum_j r_j \lambda_j \equiv 0 \pmod{G_0}`: the unknowns on which Yu's system is defined over $`K`.
+-/
 private def unknowns (G₀ : ℕ) (r : Option ι → ℕ) (L₁ L₀ : ℕ) (L : Option ι → ℕ) :
     Finset (ℕ × ℕ × (Option ι → ℕ)) :=
   range (L₁ + 1) ×ˢ range (L₀ + 1) ×ˢ
     {x ∈ Fintype.piFinset fun j ↦ range (L j + 1) | ∑ j, (r j : ℤ) * x j ≡ 0 [ZMOD G₀]}
 
-/-- The orders `τ ∈ ℕ ^ Option ι` with `∑ o, τ o ≤ T`. -/
+/-- The orders $`\tau \in \mathbb{N}^{\operatorname{Option} \iota}` with $`\sum_o \tau_o \le T`. -/
 private def orders (T : ℕ) : Finset (Option ι → ℕ) :=
   {τ ∈ Fintype.piFinset fun _ ↦ range (T + 1) | ∑ o, τ o ≤ T}
 
@@ -342,7 +353,7 @@ private theorem mem_orders {T : ℕ} {τ : Option ι → ℕ} : τ ∈ orders T 
   simp only [orders, mem_filter, Fintype.mem_piFinset, mem_range, and_iff_right_iff_imp]
   exact fun h o ↦ Nat.lt_succ_of_le ((single_le_sum (fun o _ ↦ Nat.zero_le _) (mem_univ o)).trans h)
 
-/-- There are `(T + n).choose n` orders, where `n = #(Option ι)`. -/
+/-- There are $`\binom{T + n}{n}` orders, where $`n = \#(\operatorname{Option} \iota)`. -/
 private theorem card_orders (T : ℕ) :
     #(orders (ι := ι) T) = (T + (Fintype.card ι + 1)).choose (Fintype.card ι + 1) := by
   rw [← Fintype.card_option, ← ncard_setOf_sum_le, ← Set.ncard_coe_finset]
@@ -350,7 +361,7 @@ private theorem card_orders (T : ℕ) :
   ext τ
   exact mem_orders
 
-/-- Under Yu's condition (2.32), the unknowns outnumber the equations by the factor `c₀`. -/
+/-- Under Yu's condition (2.32), the unknowns outnumber the equations by the factor {lean}`c₀`. -/
 private theorem mul_card_le_card_unknowns {G₀ : ℕ} (hG₀ : 0 < G₀) (r : Option ι → ℕ)
     {L₁ L₀ : ℕ} {L : Option ι → ℕ} {𝒮 : Finset ℕ} {T : ℕ} {c₀ : ℝ}
     (hcount : c₀ * G₀ * #𝒮 * (T + (Fintype.card ι + 1)).choose (Fintype.card ι + 1) ≤
@@ -372,7 +383,7 @@ private theorem mul_card_le_card_unknowns {G₀ : ℕ} (hG₀ : 0 < G₀) (r : O
     _ ≤ ((G₀ * #(unknowns G₀ r L₁ L₀ L) : ℕ) : ℝ) := Nat.cast_le.2 hcard
     _ = G₀ * #(unknowns G₀ r L₁ L₀ L) := Nat.cast_mul _ _
 
-/-- The unknowns lie in the box `[0, L₋₁] × [0, L₀] × ∏ j, [0, L j]`. -/
+/-- The unknowns lie in the box $`[0, L_{-1}] \times [0, L_0] \times \prod_j [0, L_j]`. -/
 private theorem card_unknowns_le (G₀ : ℕ) (r : Option ι → ℕ) (L₁ L₀ : ℕ) (L : Option ι → ℕ) :
     #(unknowns G₀ r L₁ L₀ L) ≤ (L₁ + 1) * (L₀ + 1) * ∏ j, (L j + 1) := by
   simp only [unknowns, card_product, card_range, ← mul_assoc]
@@ -381,7 +392,7 @@ private theorem card_unknowns_le (G₀ : ℕ) (r : Option ι → ℕ) (L₁ L₀
   rw [Fintype.card_piFinset]
   simp
 
-/-- Under Yu's condition (2.32) with `c₀ > 1` there are more unknowns than equations. -/
+/-- Under Yu's condition (2.32) with $`c_0 > 1` there are more unknowns than equations. -/
 private theorem card_lt_card_unknowns {G₀ : ℕ} (hG₀ : 0 < G₀) (r : Option ι → ℕ)
     {L₁ L₀ : ℕ} {L : Option ι → ℕ} {𝒮 : Finset ℕ} {T : ℕ} {c₀ : ℝ} (hc₀ : 1 < c₀)
     (hcount : c₀ * G₀ * #𝒮 * (T + (Fintype.card ι + 1)).choose (Fintype.card ι + 1) ≤
@@ -393,7 +404,8 @@ private theorem card_lt_card_unknowns {G₀ : ℕ} (hG₀ : 0 < G₀) (r : Optio
   · exact_mod_cast (lt_mul_of_one_lt_left (Nat.cast_pos.2 h) hc₀).trans_le
       (mul_card_le_card_unknowns hG₀ r hcount)
 
-/-- A choice of the integer coefficients `lcm(1, …, L₋₁ + 1) ^ τ₀ Λ₀(s, τ)` of Yu's system on the
+/-- A choice of the integer coefficients
+$`\operatorname{lcm}(1, \ldots, L_{-1} + 1)^{\tau_0} \Lambda_0(s, \tau)` of Yu's system on the
 unknowns, the grid and the orders, with Yu's bound. -/
 private theorem exists_coefficients (b : Option ι → ℤ) {G₀ : ℕ} (r : Option ι → ℕ) {L₁ L₀ : ℕ}
     {L : Option ι → ℕ} {A : ℝ}
@@ -418,10 +430,11 @@ private theorem exists_coefficients (b : Option ι → ℤ) {G₀ : ℕ} (r : Op
   exact (exists_intCast_eq_lcmUpto_pow_mul_and_abs_le b hA hΘ hΘe (mem_unknowns hl).1
     (mem_unknowns hl).2.1 (mem_unknowns hl).2.2.1 (hS s hs) (mem_orders.1 hτ)).choose_spec
 
-/-- The Siegel step of Yu's construction: the system over `K` in the unknowns
-`(λ, d) ∈ unknowns × J`, whose coefficient in the equation `(s, τ)` is the monomial of exponent
-`exponent` with an integer coefficient `c(λ, s, τ)` bounded by `C ≥ 1`, has a nonzero integer
-solution of size at most `X₀ ^ (1 / (c₀ - 1))` under Yu's condition (2.32). -/
+/-- The Siegel step of Yu's construction: the system over {lean}`K` in the unknowns
+$`(\lambda, d) \in` {name}`unknowns` $`\times J`, whose coefficient in the equation $`(s, \tau)` is
+the monomial of exponent {name}`exponent` with an integer coefficient $`c(\lambda, s, \tau)` bounded
+by $`C \ge 1`, has a nonzero integer solution of size at most $`X_0^{1 / (c_0 - 1)}` under Yu's
+condition (2.32). -/
 private theorem exists_ne_zero_sum_aeval_monomial_mul_eq_zero {K J : Type*} [Field K]
     [NumberField K] [Fintype J] (hJ : Fintype.card J = finrank ℚ K) {α₀ : K}
     (hα₀ : IsOfFinOrder α₀) (α : Option ι → K) {V : Option ι → ℝ}
@@ -486,41 +499,50 @@ private theorem exists_ne_zero_sum_aeval_monomial_mul_eq_zero {K J : Type*} [Fie
 
 variable {K E J : Type*} [Field K] [NumberField K] [Field E] [Algebra K E] [Fintype J]
 
-/-- **Yu's auxiliary construction** (Yu 1990, Lemma 2.1). Let `K` be a number field of degree `D`
-and `E ⊇ K` a field (in Yu's application, a completion of `K` at a prime above `p`). The index
-`none : Option ι` plays the role of Yu's distinguished index `n` and `ι` that of `1, …, n - 1`.
+/-- *Yu's auxiliary construction* (Yu 1990, Lemma 2.1). Let {lean}`K` be a number field of degree
+$`D` and $`E \supseteq K` a field (in Yu's application, a completion of {lean}`K` at a prime above
+$`p`). The index {lean}`none : Option ι` plays the role of Yu's distinguished index $`n` and
+{lean}`ι` that of $`1, \ldots, n - 1`.
 
-* `α₀ ∈ K` is a root of unity and `α j ∈ K` has absolute logarithmic height at most `V j`.
-* `ξ_d = α₀ ^ e₀ d ∏ j, α j ^ k d j`, `d ∈ J`, are `#J = D` monomials with `k d j ≤ M`; Yu fixes a
-  basis of `K` over `ℚ` of this shape (his (2.52)), with `M = D`.
-* `ζ ∈ E` satisfies `ζ ^ G₀ = α₀ ^ a`, `G₁ ∣ G₀`, the `r j` are natural numbers and `N` is Yu's
-  `p ^ κ`.
-* The unknowns `p(λ, d)` are indexed by `d ∈ J` and by `λ = (λ₋₁, λ₀, (λ j) j)` with
-  `0 ≤ λ₋₁ ≤ L₋₁`, `0 ≤ λ₀ ≤ L₀`, `0 ≤ λ j ≤ L j` and `∑ j, r j λ j ≡ 0 (mod G₁)`: Yu's ranges
-  (2.53) and (2.54).
-* The equations are indexed by the points `s` of a finite set `𝒮 ⊆ [0, S]` (for Yu, the
-  `1 ≤ s ≤ S` prime to `q`) and the `τ ∈ ℕ ^ Option ι` with `∑ o, τ o ≤ T`, where `τ none` is Yu's
-  `τ₀`.
+* $`\alpha_0 \in K` is a root of unity and $`\alpha j \in K` has absolute logarithmic height at most
+  $`V_j`.
+* $`\xi_d = \alpha_0^{e_0(d)} \prod_j \alpha_j^{k(d, j)}`, $`d \in J`, are {forward_lean}`#J = D`
+  monomials with $`k d j \le M`; Yu fixes a basis of {lean}`K` over $`\mathbb{Q}` of this shape (his
+  (2.52)), with $`M = D`.
+* $`\zeta \in E` satisfies $`\zeta^G_0 = \alpha_0^a`, $`G_1 \mid G_0`, the $`r_j` are natural
+  numbers and {lean}`N` is Yu's $`p^{\kappa}`.
+* The unknowns $`p(\lambda, d)` are indexed by $`d \in J` and by
+  $`\lambda = (\lambda_{-1}, \lambda_0, (\lambda_j)_j)` with $`0 \le \lambda_{-1} \le L_{-1}`,
+  $`0 \le \lambda_0 \le L_0`, $`0 \le \lambda_j \le L_j` and
+  $`\sum_j r_j \lambda_j \equiv 0 \pmod{G_1}`: Yu's ranges (2.53) and (2.54).
+* The equations are indexed by the points $`s` of a finite set $`\mathcal{S} \subseteq [0, S]` (for
+  Yu, the $`1 \le s \le S` prime to $`q`) and the
+  $`\tau \in \mathbb{N}^{\operatorname{Option} \iota}` with $`\sum_o \tau_o \le T`, where
+  $`\tau(\operatorname{none})` is Yu's $`\tau_0`.
 
-The coefficient of `p(λ, d)` in the equation `(s, τ)` is
-`ξ_d Λ₀(s, τ) ∏ j, (α j ^ N ζ ^ r j) ^ (λ j s)`, with
-`Λ₀(s, τ) = Δ(s + λ₋₁; L₋₁ + 1, λ₀ + 1, τ₀) ∏_{j ∈ ι} Δ(b_n λ j - b j λ_n; τ j)` a product of
-Baker's binomial polynomials, where `b j ∈ ℤ`, `b_n = b none` and `λ_n = λ none`. Suppose that
-`c₀ > 1` and that Yu's counting condition (2.32) holds:
+The coefficient of $`p(\lambda, d)` in the equation $`(s, \tau)` is
+$`\xi_d \Lambda_0(s, \tau) \prod_j (\alpha_j^N \zeta^{r_j})^{\lambda_j s}`, with
+$`\Lambda_0(s, \tau) = \Delta(s + \lambda_{-1}; L_{-1} + 1, \lambda_0 + 1, \tau_0) \prod_{j \in \iota} \Delta(b_n \lambda_j - b_j \lambda_n; \tau_j)`
+a product of Baker's binomial polynomials, where $`b j \in \mathbb{Z}`, $`b_n =` {lean}`b none` and
+$`\lambda_n = \lambda(\operatorname{none})`. Suppose that $`c_0 > 1` and that Yu's counting
+condition (2.32) holds:
 
-`c₀ G₀ #𝒮 (T + n choose n) ≤ (L₋₁ + 1) (L₀ + 1) ∏ j, (L j + 1 - G₀)`,
+$`c_0 G_0 \#\mathcal{S} \binom{T + n}{n} \le (L_{-1} + 1) (L_0 + 1) \prod_j (L_j + 1 - G_0)`,
 
-where `n = #(Option ι)` and the differences are truncated at zero. Let `A ≥ |b_n| L j + |b j| L_n`
-for every `j ∈ ι`, and `Θ ≥ max (lcm(1, …, L₋₁ + 1), e)`. Then there are rational integers
-`p(λ, d)`, not all zero, with `|p(λ, d)| ≤ X₀ ^ (1 / (c₀ - 1))`, where
+where $`n = \#(\operatorname{Option} \iota)` and the differences are truncated at zero. Let
+$`A \ge |b_n| L j + |b j| L_n` for every $`j \in \iota`, and
+$`\Theta \ge \max(\operatorname{lcm}(1, \ldots, L_{-1} + 1), e)`. Then there are rational integers
+$`p(\lambda, d)`, not all zero, with $`|p(\lambda, d)| \le X_0^{1 / (c_0 - 1)}`, where
 
-`X₀ = D (L₋₁ + 1) (L₀ + 1) ∏ j, (L j + 1) Θ ^ T (e (2 + S / (L₋₁ + 1))) ^ ((L₋₁ + 1) (L₀ + 1))`
-`  (1 + (n - 1) A / T) ^ T exp (∑ j, (N S L j + M) V j)`,
+$`X_0 = D (L_{-1} + 1) (L_0 + 1) \prod_j (L_j + 1) \Theta^T (e (2 + S / (L_{-1} + 1)))^{(L_{-1} + 1) (L_0 + 1)}`
+$`(1 + (n - 1) A / T)^T \exp(\sum_j (N S L_j + M) V_j)`,
 
-such that `∑_λ ∑_d p(λ, d) ξ_d Λ₀(s, τ) ∏ j, (α j ^ N ζ ^ r j) ^ (λ j s) = 0` in `E` for every
-equation `(s, τ)`. Yu's bound `X₀` in (2.31) is at least this one for `Θ = 3 ^ (L₋₁ + 1)`,
-`A = B_n L₁ + B' L_n` and `M = D`, since `∑ j, D V j ≤ n D max_j V j`; the inequality
-`lcm(1, …, k) ≤ 3 ^ k` that this choice of `Θ` needs is Yu's (1.13). -/
+such that
+$`\sum_\lambda \sum_d p(\lambda, d) \xi_d \Lambda_0(s, \tau) \prod_j (\alpha_j^N \zeta^{r_j})^{\lambda_j s} = 0`
+in {lean}`E` for every equation $`(s, \tau)`. Yu's bound $`X_0` in (2.31) is at least this one for
+$`\Theta = 3^{L_{-1} + 1}`, $`A = B_n L_1 + B' L_n` and $`M = D`, since
+$`\sum_j D V_j \le n D \max_j V_j`; the inequality $`\operatorname{lcm}(1, \ldots, k) \le 3^k` that
+this choice of {lean}`Θ` needs is Yu's (1.13). -/
 theorem exists_auxiliaryCoefficients (hJ : Fintype.card J = finrank ℚ K) {α₀ : K}
     (hα₀ : IsOfFinOrder α₀) (α : Option ι → K) {V : Option ι → ℝ}
     (hV : ∀ j, absLogHeight₁ (α j) ≤ V j) (e₀ : J → ℕ) (k : J → Option ι → ℕ) {M : ℕ}

@@ -10,35 +10,45 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import TauCeti.Analysis.Complex.Polynomial.Conjugation
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius angles and the angle rank
 
-The *Frobenius angles* of a polynomial `P ∈ ℤ[X]` are the numbers `arg z / π` for the complex
-roots `z` of `P` with `0 ≤ im z`, counted with multiplicity (`TauCeti.frobeniusAngles`). Each lies
-in `[0, 1]`. A pair of non-real conjugate roots contributes one angle in `(0, 1)`, while a real
-root contributes `0` or `1` with its full multiplicity, so that
-`2 * card (frobeniusAngles P) = natDegree P + m`, where `m` is the number of real roots
-(`TauCeti.card_frobeniusAngles`). This is the convention under which the LMFDB stores the angles of
-an isogeny class of abelian varieties over a finite field: `(T - 2) ^ 2` has angles `[0, 0]`.
+The _Frobenius angles_ of a polynomial $`P \in \mathbb{Z}[X]` are the numbers $`\arg z / \pi` for
+the complex roots $`z` of $`P` with $`0 \le im z`, counted with multiplicity
+({forward}`TauCeti.frobeniusAngles`). Each lies in $`[0, 1]`. A pair of non-real conjugate roots
+contributes one angle in $`(0, 1)`, while a real root contributes $`0` or $`1` with its full
+multiplicity, so that
+$`2 \cdot \operatorname{card}(\operatorname{frobeniusAngles}(P)) = \operatorname{natDegree}(P) + m`,
+where $`m` is the number of real roots ({forward}`TauCeti.card_frobeniusAngles`). This is the
+convention under which the LMFDB stores the angles of an isogeny class of abelian varieties over a
+finite field: $`(T - 2)^2` has angles $`[0, 0]`.
 
-The Weil `2`-polynomial `X ^ 2 - 2 X + 2`, with roots `1 ± i`, has the single angle `1 / 4`
-(`TauCeti.frobeniusAngles_X_sq_sub_C_two_mul_X_add_C_two`).
+The Weil $`2`-polynomial $`X^2 - 2 X + 2`, with roots $`1 \pm i`, has the single angle $`1 / 4`
+({forward}`TauCeti.frobeniusAngles_X_sq_sub_C_two_mul_X_add_C_two`).
 
-For a Weil `q`-polynomial the angles and `q` determine the complex roots,
-`√q * exp (± π θ i)` (`TauCeti.IsWeilPolynomial.aroots_eq_map_frobeniusAngles_add`), and hence the
-polynomial itself (`TauCeti.IsWeilPolynomial.eq_of_frobeniusAngles_eq`).
+For a Weil $`q`-polynomial the angles and $`q` determine the complex roots,
+$`\sqrt{q} \cdot \exp(\pm \pi(\theta, i))`
+({forward}`TauCeti.IsWeilPolynomial.aroots_eq_map_frobeniusAngles_add`), and hence the polynomial
+itself ({forward}`TauCeti.IsWeilPolynomial.eq_of_frobeniusAngles_eq`).
 
-The *angle rank* (`TauCeti.angleRank`) is `dim_ℚ span_ℚ ({1} ∪ {θ_i}) - 1`. It vanishes exactly
-when every angle is rational (`TauCeti.angleRank_eq_zero_iff_forall_eq_ratCast`), it is at most
-half the degree (`TauCeti.two_mul_angleRank_le_natDegree`), and it is subadditive on products
-(`TauCeti.angleRank_mul_le`).
+The _angle rank_ ({forward}`TauCeti.angleRank`) is
+$`\dim_{\mathbb{Q}} \operatorname{span}_{\mathbb{Q}}(\{1\} \cup \{\theta_i\}) - 1`. It vanishes
+exactly when every angle is rational ({forward}`TauCeti.angleRank_eq_zero_iff_forall_eq_ratCast`),
+it is at most half the degree ({forward}`TauCeti.two_mul_angleRank_le_natDegree`), and it is
+subadditive on products ({forward}`TauCeti.angleRank_mul_le`).
 
 ## References
 
-* W. C. Waterhouse, *Abelian varieties over finite fields*, Ann. Sci. École Norm. Sup. (4) 2
+* W. C. Waterhouse, _Abelian varieties over finite fields_, Ann. Sci. École Norm. Sup. (4) 2
   (1969), Chapter 2.
-* The LMFDB knowls `av.fq.frobenius_angles` and `av.fq.angle_rank`.
+* The LMFDB knowls [av.fq.frobenius\_angles][knowl-angles] and [av.fq.angle\_rank][knowl-rank].
+
+[knowl-angles]: https://www.lmfdb.org/knowledge/show/av.fq.frobenius_angles
+[knowl-rank]: https://www.lmfdb.org/knowledge/show/av.fq.angle_rank
 -/
 
 public section
@@ -47,21 +57,21 @@ namespace TauCeti
 
 open Polynomial ComplexConjugate Complex
 
-/-- The Frobenius angles of `P ∈ ℤ[X]`: the multiset of the numbers `arg z / π`, where `z` runs
-over the complex roots of `P` with `0 ≤ im z`, counted with multiplicity. A pair of non-real
-conjugate roots gives a single angle in `(0, 1)`, and a real root gives the angle `0` (if it is
-nonnegative) or `1` (if it is negative) with its full multiplicity; for instance `(X - 2) ^ 2` has
-angles `[0, 0]`. -/
+/-- The Frobenius angles of $`P \in \mathbb{Z}[X]`: the multiset of the numbers $`\arg z / \pi`,
+where $`z` runs over the complex roots of {lean}`P` with $`0 \le im z`, counted with multiplicity. A
+pair of non-real conjugate roots gives a single angle in $`(0, 1)`, and a real root gives the angle
+$`0` (if it is nonnegative) or $`1` (if it is negative) with its full multiplicity; for instance
+$`(X - 2)^2` has angles $`[0, 0]`. -/
 noncomputable def frobeniusAngles (P : ℤ[X]) : Multiset ℝ :=
   ((P.aroots ℂ).filter fun z => 0 ≤ z.im).map fun z => arg z / Real.pi
 
-/-- The defining formula of `frobeniusAngles`. -/
+/-- The defining formula of {name}`frobeniusAngles`. -/
 theorem frobeniusAngles_def (P : ℤ[X]) :
     frobeniusAngles P = ((P.aroots ℂ).filter fun z => 0 ≤ z.im).map fun z => arg z / Real.pi := by
   rw [frobeniusAngles]
 
-/-- The Frobenius angles are the numbers `arg z / π` for the complex roots `z` of `P` with
-`0 ≤ im z`. -/
+/-- The Frobenius angles are the numbers $`\arg z / \pi` for the complex roots $`z` of {lean}`P`
+with $`0 \le im z`. -/
 theorem mem_frobeniusAngles {P : ℤ[X]} {θ : ℝ} :
     θ ∈ frobeniusAngles P ↔ ∃ z ∈ P.aroots ℂ, 0 ≤ z.im ∧ arg z / Real.pi = θ := by
   simp [frobeniusAngles_def, and_assoc]
@@ -75,18 +85,19 @@ theorem frobeniusAngles_zero : frobeniusAngles 0 = 0 := by
 theorem frobeniusAngles_C (a : ℤ) : frobeniusAngles (C a) = 0 := by
   simp [frobeniusAngles_def]
 
-/-- A constant polynomial, written as the cast of an integer (the `simp` normal form of `C a`), has
-no Frobenius angles. -/
+/-- A constant polynomial, written as the cast of an integer (the {tactic}`simp` normal form of
+{lean}`C a`), has no Frobenius angles. -/
 @[simp]
 theorem frobeniusAngles_intCast (a : ℤ) : frobeniusAngles (a : ℤ[X]) = 0 := by
   rw [← eq_intCast C, frobeniusAngles_C]
 
-/-- The polynomial `1` has no Frobenius angles. -/
+/-- The polynomial $`1` has no Frobenius angles. -/
 @[simp]
 theorem frobeniusAngles_one : frobeniusAngles 1 = 0 := by
   simpa using frobeniusAngles_C 1
 
-/-- The Frobenius angle of the linear polynomial `X - a` is `0` if `0 ≤ a` and `1` otherwise. -/
+/-- The Frobenius angle of the linear polynomial $`X - a` is $`0` if $`0 \le a` and $`1` otherwise.
+-/
 theorem frobeniusAngles_X_sub_C (a : ℤ) :
     frobeniusAngles (X - C a) = {if 0 ≤ a then 0 else 1} := by
   have ha : ((a : ℂ)).im = 0 := by simp
@@ -98,8 +109,8 @@ theorem frobeniusAngles_X_sub_C (a : ℤ) :
   · rw [← ofReal_intCast, arg_ofReal_of_neg (by exact_mod_cast not_le.mp h),
       div_self Real.pi_ne_zero]
 
-/-- The Weil `2`-polynomial `X ^ 2 - 2 X + 2`, with roots `1 ± i`, has the single Frobenius angle
-`1 / 4`. (Dividing the argument by `2 π` instead of `π` would give `1 / 8`.) -/
+/-- The Weil $`2`-polynomial $`X^2 - 2 X + 2`, with roots $`1 \pm i`, has the single Frobenius angle
+$`1 / 4`. (Dividing the argument by $`2 \pi` instead of $`\pi` would give $`1 / 8`.) -/
 theorem frobeniusAngles_X_sq_sub_C_two_mul_X_add_C_two :
     frobeniusAngles (X ^ 2 - C 2 * X + C 2) = {1 / 4} := by
   have hfac : (X ^ 2 - C 2 * X + C 2 : ℤ[X]).map (algebraMap ℤ ℂ) =
@@ -133,16 +144,16 @@ theorem frobeniusAngles_mul {P Q : ℤ[X]} (h : P * Q ≠ 0) :
   rw [frobeniusAngles_def, aroots_mul (by simpa [Polynomial.map_mul] using h),
     Multiset.filter_add, Multiset.map_add, frobeniusAngles_def, frobeniusAngles_def]
 
-/-- Every Frobenius angle lies in `[0, 1]`. -/
+/-- Every Frobenius angle lies in $`[0, 1]`. -/
 theorem mem_Icc_of_mem_frobeniusAngles {P : ℤ[X]} {θ : ℝ} (hθ : θ ∈ frobeniusAngles P) :
     θ ∈ Set.Icc (0 : ℝ) 1 := by
   obtain ⟨z, -, hz, rfl⟩ := mem_frobeniusAngles.mp hθ
   exact ⟨div_nonneg (arg_nonneg_iff.mpr hz) Real.pi_pos.le,
     (div_le_one Real.pi_pos).mpr (arg_le_pi z)⟩
 
-/-- The number of Frobenius angles of `P` is half the sum of the degree of `P` and the number of its
-real roots, counted with multiplicity: the non-real roots pair off under complex conjugation, and
-each real root contributes one angle. -/
+/-- The number of Frobenius angles of {lean}`P` is half the sum of the degree of {lean}`P` and the
+number of its real roots, counted with multiplicity: the non-real roots pair off under complex
+conjugation, and each real root contributes one angle. -/
 theorem card_frobeniusAngles (P : ℤ[X]) :
     2 * Multiset.card (frobeniusAngles P) =
       P.natDegree + Multiset.card ((P.aroots ℂ).filter fun z => z.im = 0) := by
@@ -153,7 +164,7 @@ theorem card_frobeniusAngles (P : ℤ[X]) :
     Multiset.card_add]
   omega
 
-/-- A complex root in the closed upper half-plane has angle in `(0, 1)` exactly when it is not
+/-- A complex root in the closed upper half-plane has angle in $`(0, 1)` exactly when it is not
 real. -/
 private theorem arg_div_pi_mem_Ioo_iff {z : ℂ} (hz : 0 ≤ z.im) :
     (0 < arg z / Real.pi ∧ arg z / Real.pi < 1) ↔ 0 < z.im := by
@@ -168,9 +179,9 @@ private theorem arg_div_pi_mem_Ioo_iff {z : ℂ} (hz : 0 ≤ z.im) :
     exact ⟨(arg_nonneg_iff.mpr hz).lt_of_ne fun h => him.ne' (arg_eq_zero_iff.mp h.symm).2,
       arg_lt_pi_iff.mpr (Or.inr him.ne')⟩
 
-/-- The complex roots of a Weil `q`-polynomial are determined by `q` and its Frobenius angles:
-an angle `θ` gives the root `√q * exp (π θ i)`, and, when `0 < θ < 1`, also its complex conjugate
-`√q * exp (-π θ i)`. -/
+/-- The complex roots of a Weil {lean}`q`-polynomial are determined by {lean}`q` and its Frobenius
+angles: an angle $`\theta` gives the root $`\sqrt{q} \cdot \exp(\pi(\theta, i))`, and, when
+$`0 < \theta < 1`, also its complex conjugate $`\sqrt{q} \cdot \exp(-\pi(\theta, i))`. -/
 theorem IsWeilPolynomial.aroots_eq_map_frobeniusAngles_add {q : ℕ} {P : ℤ[X]}
     (hP : IsWeilPolynomial q P) :
     P.aroots ℂ =
@@ -206,7 +217,7 @@ theorem IsWeilPolynomial.aroots_eq_map_frobeniusAngles_add {q : ℕ} {P : ℤ[X]
   congr 1
   exact Multiset.map_congr rfl fun z hz => (hconj z (Multiset.mem_of_mem_filter hz)).symm
 
-/-- A Weil `q`-polynomial is determined by `q` and its Frobenius angles. -/
+/-- A Weil {lean}`q`-polynomial is determined by {lean}`q` and its Frobenius angles. -/
 theorem IsWeilPolynomial.eq_of_frobeniusAngles_eq {q : ℕ} {P Q : ℤ[X]}
     (hP : IsWeilPolynomial q P) (hQ : IsWeilPolynomial q Q)
     (h : frobeniusAngles P = frobeniusAngles Q) : P = Q := by
@@ -221,20 +232,20 @@ theorem IsWeilPolynomial.eq_of_frobeniusAngles_eq {q : ℕ} {P Q : ℤ[X]}
   · exact (IsAlgClosed.dvd_iff_roots_le_roots hQm.ne_zero hPm.ne_zero).mpr
       (by rw [← aroots_def, ← aroots_def, hroots])
 
-/-- A real number has angle `0` or `1`. -/
+/-- A real number has angle $`0` or $`1`. -/
 private theorem arg_div_pi_eq_zero_or_eq_one {z : ℂ} (hz : z.im = 0) :
     arg z / Real.pi = 0 ∨ arg z / Real.pi = 1 := by
   rcases le_or_gt 0 z.re with hre | hre
   · exact Or.inl (by rw [arg_eq_zero_iff.mpr ⟨hre, hz⟩, zero_div])
   · exact Or.inr (by rw [arg_eq_pi_iff.mpr ⟨hre, hz⟩, div_self Real.pi_ne_zero])
 
-/-- The angle rank of `P ∈ ℤ[X]`: the dimension of the `ℚ`-span of `1` and the Frobenius angles of
-`P`, minus one: the largest number of Frobenius angles that are linearly independent over `ℚ`
-modulo `ℚ`. -/
+/-- The angle rank of $`P \in \mathbb{Z}[X]`: the dimension of the $`\mathbb{Q}`-span of $`1` and
+the Frobenius angles of {lean}`P`, minus one: the largest number of Frobenius angles that are
+linearly independent over $`\mathbb{Q}` modulo $`\mathbb{Q}`. -/
 noncomputable def angleRank (P : ℤ[X]) : ℕ :=
   Module.finrank ℚ (Submodule.span ℚ (insert (1 : ℝ) {θ | θ ∈ frobeniusAngles P})) - 1
 
-/-- The defining formula of `angleRank`. -/
+/-- The defining formula of {name}`angleRank`. -/
 theorem angleRank_def (P : ℤ[X]) :
     angleRank P =
       Module.finrank ℚ (Submodule.span ℚ (insert (1 : ℝ) {θ | θ ∈ frobeniusAngles P})) - 1 := by
@@ -280,14 +291,14 @@ theorem angleRank_eq_zero_iff_forall_eq_ratCast {P : ℤ[X]} :
 theorem angleRank_zero : angleRank 0 = 0 :=
   angleRank_eq_zero_iff_forall_eq_ratCast.mpr (by simp)
 
-/-- The polynomial `1`, with no Frobenius angles, has angle rank zero. -/
+/-- The polynomial $`1`, with no Frobenius angles, has angle rank zero. -/
 @[simp]
 theorem angleRank_one : angleRank 1 = 0 :=
   angleRank_eq_zero_iff_forall_eq_ratCast.mpr (by simp)
 
-/-- The angle rank of `P` is at most half its degree: only the angles of the non-real roots, one
-for each conjugate pair, can contribute. In particular a polynomial of degree `2 g` has angle rank
-at most `g`. -/
+/-- The angle rank of {lean}`P` is at most half its degree: only the angles of the non-real roots,
+one for each conjugate pair, can contribute. In particular a polynomial of degree $`2 g` has angle
+rank at most $`g`. -/
 theorem two_mul_angleRank_le_natDegree (P : ℤ[X]) : 2 * angleRank P ≤ P.natDegree := by
   have hdeg := natDegree_eq_two_mul_card_filter_im_pos_add_card_filter_im_eq_zero
     (P.map (algebraMap ℤ ℝ))

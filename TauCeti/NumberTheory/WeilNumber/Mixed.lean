@@ -13,63 +13,71 @@ import TauCeti.LinearAlgebra.Charpoly.Aeval.Basic
 import TauCeti.LinearAlgebra.Charpoly.Inverse
 import TauCeti.LinearAlgebra.Charpoly.Quotient
 import TauCeti.Data.Multiset.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed endomorphisms and their weight multisets
 
-Let `V` be a finite-dimensional vector space over a field `K` of characteristic zero and `F` an
-endomorphism of `V`. Following Deligne, `F` is *mixed* relative to a real number `q` if every
-eigenvalue of `F`, that is every root of its characteristic polynomial in an algebraic closure of
-`K`, is a Weil `q`-number of some integer weight (`TauCeti.IsMixed`). Then `V` is the direct sum
-of the pure parts `TauCeti.weightPart q n F` (`TauCeti.isInternal_weightPart`), so this is
-the linear form of Deligne's mixedness: a successive extension of pure pieces. For a Frobenius
-element of a Weil-group representation it is the condition that the representation is
-*geometric*.
+Let $`V` be a finite-dimensional vector space over a field $`K` of characteristic zero and $`F` an
+endomorphism of $`V`. Following Deligne, $`F` is _mixed_ relative to a real number $`q` if every
+eigenvalue of $`F`, that is every root of its characteristic polynomial in an algebraic closure of
+$`K`, is a Weil $`q`-number of some integer weight ({forward}`TauCeti.IsMixed`). Then $`V` is the
+direct sum of the pure parts {name}`TauCeti.weightPart` of $`q`, $`n` and $`F`
+({name}`TauCeti.isInternal_weightPart`), so this is the linear form of Deligne's mixedness: a
+successive extension of pure pieces. For a Frobenius element of a Weil-group representation it is
+the condition that the representation is _geometric_.
 
-The *weight multiset* `TauCeti.weightMultiset q F` lists the weights
-`TauCeti.weilWeight q α` of the eigenvalues `α` of `F` with algebraic multiplicity. For mixed `F`
-the multiplicity of `n` is the dimension of the weight-`n` part, `F` is pure of weight `n` exactly
-when its weight multiset is constant equal to `n`, and the weights behave as expected under the
-linear operations:
+The _weight multiset_ {forward}`TauCeti.weightMultiset` of $`q` and $`F` lists the weights
+$`\operatorname{weilWeight}(q, \alpha)` ({name}`TauCeti.weilWeight`) of the eigenvalues $`\alpha`
+of $`F` with algebraic multiplicity. For mixed $`F` the multiplicity of $`n` is the dimension of
+the weight-$`n` part, $`F` is pure of weight $`n` exactly when its weight multiset is constant
+equal to $`n`, and the weights behave as expected under the linear operations:
 
 * the weights of a direct sum, or of an extension, are those of the two pieces together, with
   multiplicity;
-* the weights of `F ⊗ G` are the sums of a weight of `F` and a weight of `G`;
+* the weights of $`F \otimes G` are the sums of a weight of $`F` and a weight of $`G`;
 * the weights of an inverse (in particular of the contragredient action) are the negatives;
-* the weights of `F ^ r` relative to `q ^ r` are those of `F` relative to `q`, for `r ≠ 0` and
-  `0 ≤ q`.
+* the weights of $`F^r` relative to $`q^r` are those of $`F` relative to $`q`, for $`r \ne 0` and
+  $`0 \le q`.
 
-The last two hold for every endomorphism, mixed or not, because an element is a Weil number
-exactly when its inverse is, and, for `r ≠ 0` and `0 ≤ q`, exactly when its `r`-th power is a Weil
-`q ^ r`-number.
+The last two hold for every endomorphism, mixed or not, because an element is a Weil number exactly
+when its inverse is, and, for $`r \ne 0` and $`0 \le q`, exactly when its $`r`-th power is a Weil
+$`q^r`-number.
 
 ## Main definitions
 
-* `TauCeti.IsMixed q F`: every eigenvalue of `F` is a Weil `q`-number of some integer weight.
-* `TauCeti.weightMultiset q F`: the weights of the eigenvalues of `F`, with multiplicity.
+* {forward}`TauCeti.IsMixed` of $`q` and $`F`: every eigenvalue of $`F` is a Weil $`q`-number of
+  some integer weight.
+* {forward}`TauCeti.weightMultiset` of $`q` and $`F`: the weights of the eigenvalues of $`F`, with
+  multiplicity.
 
 ## Main results
 
-* `TauCeti.isMixed_iff_forall_mem_aroots`, `TauCeti.weightMultiset_eq_map_aroots`: both may be
-  computed in any algebraically closed field over `K`.
-* `TauCeti.count_weightMultiset`: for mixed `F`, the multiplicity of `n` in the weight multiset is
-  the dimension of the weight-`n` part.
-* `TauCeti.isPure_iff_isMixed_and_weightMultiset_eq`: purity of weight `n` is mixedness with
-  constant weight multiset `n`.
-* `TauCeti.isMixed_prodMap_iff`, `TauCeti.weightMultiset_prodMap`: direct sums.
-* `TauCeti.IsMixed.tensorProduct`, `TauCeti.weightMultiset_tensorProduct`: tensor products.
-* `TauCeti.isMixed_iff_of_mul_eq_one`, `TauCeti.weightMultiset_of_mul_eq_one`: inverses.
-* `TauCeti.isMixed_pow_iff`, `TauCeti.weightMultiset_pow`: powers, with `q` replaced by `q ^ r`.
+* {forward}`TauCeti.isMixed_iff_forall_mem_aroots`, {forward}`TauCeti.weightMultiset_eq_map_aroots`:
+  both may be computed in any algebraically closed field over $`K`.
+* {forward}`TauCeti.count_weightMultiset`: for mixed $`F`, the multiplicity of $`n` in the weight
+  multiset is the dimension of the weight-$`n` part.
+* {forward}`TauCeti.isPure_iff_isMixed_and_weightMultiset_eq`: purity of weight $`n` is mixedness
+  with constant weight multiset $`n`.
+* {forward}`TauCeti.isMixed_prodMap_iff`, {forward}`TauCeti.weightMultiset_prodMap`: direct sums.
+* {forward}`TauCeti.IsMixed.tensorProduct`, {forward}`TauCeti.weightMultiset_tensorProduct`: tensor
+  products.
+* {forward}`TauCeti.isMixed_iff_of_mul_eq_one`, {forward}`TauCeti.weightMultiset_of_mul_eq_one`:
+  inverses.
+* {forward}`TauCeti.isMixed_pow_iff`, {forward}`TauCeti.weightMultiset_pow`: powers, with $`q`
+  replaced by $`q^r`.
 
-The file closes with the examples: multiplication by `2` on `ℚ` is mixed of weight multiset `{1}`
-relative to `4`, multiplication by `3` is not mixed relative to `4`, and neither is their direct
-sum.
+The file closes with the examples: multiplication by $`2` on $`\mathbb{Q}` is mixed of weight
+multiset {lean}`({1} : Multiset ℤ)` relative to $`4`, multiplication by $`3` is not mixed relative
+to $`4`, and neither is their direct sum.
 
 ## References
 
-* P. Deligne, *La conjecture de Weil. II*, Publ. Math. IHÉS 52 (1980), §1.2, (1.2.1)–(1.2.2) and
+* P. Deligne, _La conjecture de Weil. II_, Publ. Math. IHÉS 52 (1980), §1.2, (1.2.1)–(1.2.2) and
   Stabilités (1.2.5).
-* D. Ciubotaru, M. Harris, *Geometric local parameters and the purity of discrete series*,
+* D. Ciubotaru, M. Harris, _Geometric local parameters and the purity of discrete series_,
   §2.3, Definition 2.5.
 -/
 
@@ -84,23 +92,23 @@ namespace TauCeti
 variable {K V : Type*} [Field K] [Algebra ℚ K] [AddCommGroup V] [Module K V]
   [FiniteDimensional K V] {q : ℝ} {n : ℤ} {F : End K V}
 
-/-- An endomorphism `F` of a finite-dimensional vector space over a field `K` of characteristic
-zero is *mixed* relative to `q` if every root of its characteristic polynomial in an algebraic
-closure of `K` is a Weil `q`-number of some integer weight. See
-`TauCeti.isMixed_iff_forall_mem_aroots` for the independence of the algebraic closure. -/
+/-- An endomorphism {lean}`F` of a finite-dimensional vector space over a field {lean}`K` of
+characteristic zero is _mixed_ relative to {lean}`q` if every root of its characteristic polynomial
+in an algebraic closure of {lean}`K` is a Weil {lean}`q`-number of some integer weight. See
+{forward}`TauCeti.isMixed_iff_forall_mem_aroots` for the independence of the algebraic closure. -/
 def IsMixed (q : ℝ) (F : End K V) : Prop :=
   ∀ α ∈ F.charpoly.aroots (AlgebraicClosure K), ∃ n : ℤ, IsWeilNumber q n α
 
-/-- Mixedness may be tested on the characteristic roots in any algebraically closed field `Ω`
-over `K`. -/
+/-- Mixedness may be tested on the characteristic roots in any algebraically closed field {lean}`Ω`
+over {lean}`K`. -/
 theorem isMixed_iff_forall_mem_aroots (Ω : Type*) [Field Ω] [IsAlgClosed Ω] [Algebra K Ω]
     [Algebra ℚ Ω] : IsMixed q F ↔ ∀ α ∈ F.charpoly.aroots Ω, ∃ n : ℤ, IsWeilNumber q n α := by
   rw [IsMixed, ← (IsAlgClosed.splits _).map_aroots_algHom
     (IsAlgClosed.lift : AlgebraicClosure K →ₐ[K] Ω), Multiset.forall_mem_map_iff]
   simp only [isWeilNumber_map_iff]
 
-/-- Every root of the characteristic polynomial of a mixed endomorphism in a field `L` over `K` is
-a Weil `q`-number of some integer weight. -/
+/-- Every root of the characteristic polynomial of a mixed endomorphism in a field {lean}`L` over
+{lean}`K` is a Weil {lean}`q`-number of some integer weight. -/
 theorem IsMixed.exists_isWeilNumber_of_mem_aroots {L : Type*} [Field L] [Algebra K L]
     [Algebra ℚ L] (h : IsMixed q F) {α : L} (hα : α ∈ F.charpoly.aroots L) :
     ∃ n : ℤ, IsWeilNumber q n α := by
@@ -109,7 +117,7 @@ theorem IsMixed.exists_isWeilNumber_of_mem_aroots {L : Type*} [Field L] [Algebra
   rw [LinearMap.mem_aroots_charpoly_iff] at hα ⊢
   rw [aeval_algebraMap_apply, hα, map_zero]
 
-/-- An endomorphism of a nonzero space can only be mixed relative to `q > 1`. -/
+/-- An endomorphism of a nonzero space can only be mixed relative to $`q > 1`. -/
 theorem IsMixed.one_lt [Nontrivial V] (h : IsMixed q F) : 1 < q := by
   obtain ⟨α, hα⟩ := Multiset.card_pos_iff_exists_mem.mp
     ((F.card_aroots_charpoly (AlgebraicClosure K)).symm ▸ finrank_pos)
@@ -120,12 +128,13 @@ theorem IsMixed.one_lt [Nontrivial V] (h : IsMixed q F) : 1 < q := by
 theorem IsPure.isMixed (h : IsPure q n F) : IsMixed q F := fun _ hα ↦
   ⟨n, h.isWeilNumber_of_mem_aroots hα⟩
 
-/-- Every endomorphism of the zero space is mixed, relative to every `q`. -/
+/-- Every endomorphism of the zero space is mixed, relative to every {lean}`q`. -/
 @[simp]
 theorem isMixed_of_subsingleton [Subsingleton V] : IsMixed q F :=
   (isPure_of_subsingleton (n := 0)).isMixed
 
-/-- Mixedness is preserved and reflected by extension of scalars to any field `L` over `K`. -/
+/-- Mixedness is preserved and reflected by extension of scalars to any field {lean}`L` over
+{lean}`K`. -/
 @[simp]
 theorem isMixed_baseChange_iff (L : Type*) [Field L] [Algebra K L] [Algebra ℚ L] :
     IsMixed q (F.baseChange L) ↔ IsMixed q F := by
@@ -145,35 +154,36 @@ section Extension
 variable {V₁ V₂ : Type*} [AddCommGroup V₁] [Module K V₁] [FiniteDimensional K V₁]
   [AddCommGroup V₂] [Module K V₂] [FiniteDimensional K V₂] {F₁ : End K V₁} {F₂ : End K V₂}
 
-/-- If the characteristic polynomial of `F₁` divides that of a mixed endomorphism `F`, then `F₁` is
-mixed. -/
+/-- If the characteristic polynomial of {lean}`F₁` divides that of a mixed endomorphism {lean}`F`,
+then {lean}`F₁` is mixed. -/
 theorem IsMixed.of_charpoly_dvd (h : IsMixed q F) (hd : F₁.charpoly ∣ F.charpoly) :
     IsMixed q F₁ := fun α hα ↦
   h α <| Multiset.mem_of_le
     (roots.le_of_dvd (F.charpoly_monic.map _).ne_zero (Polynomial.map_dvd _ hd)) hα
 
-/-- If an injective linear map `i` carries `F₁` into a mixed endomorphism `F`, then `F₁` is
-mixed. -/
+/-- If an injective linear map {lean}`i` carries {lean}`F₁` into a mixed endomorphism {lean}`F`,
+then {lean}`F₁` is mixed. -/
 theorem IsMixed.of_injective (h : IsMixed q F) {i : V₁ →ₗ[K] V} (hi : Function.Injective i)
     (hF : F ∘ₗ i = i ∘ₗ F₁) : IsMixed q F₁ :=
   h.of_charpoly_dvd (LinearMap.charpoly_dvd_of_injective_of_comp_eq_comp F₁ F i hi hF.symm)
 
-/-- If a surjective linear map `π` carries a mixed endomorphism `F` onto `F₂`, then `F₂` is
-mixed. -/
+/-- If a surjective linear map {lean}`π` carries a mixed endomorphism {lean}`F` onto {lean}`F₂`,
+then {lean}`F₂` is mixed. -/
 theorem IsMixed.of_surjective (h : IsMixed q F) {π : V →ₗ[K] V₂} (hπ : Function.Surjective π)
     (hF : π ∘ₗ F = F₂ ∘ₗ π) : IsMixed q F₂ :=
   h.of_charpoly_dvd (LinearMap.charpoly_dvd_of_surjective_of_comp_eq_comp F₂ F π hπ hF)
 
-/-- If the characteristic polynomial of `F` is the product of those of `F₁` and `F₂`, then `F` is
-mixed exactly when `F₁` and `F₂` both are. -/
+/-- If the characteristic polynomial of {lean}`F` is the product of those of {lean}`F₁` and
+{lean}`F₂`, then {lean}`F` is mixed exactly when {lean}`F₁` and {lean}`F₂` both are. -/
 theorem isMixed_iff_of_charpoly_eq_mul (h : F.charpoly = F₁.charpoly * F₂.charpoly) :
     IsMixed q F ↔ IsMixed q F₁ ∧ IsMixed q F₂ := by
   simp only [IsMixed, h, aroots_mul (F₁.charpoly_monic.mul F₂.charpoly_monic).ne_zero,
     Multiset.mem_add, or_imp, forall_and]
 
-/-- **Mixedness along a short exact sequence.** Let `0 → V₁ --i--> V --π--> V₂ → 0` be exact, and
-let `F₁`, `F`, `F₂` be endomorphisms commuting with `i` and `π`. Then `F` is mixed exactly when `F₁`
-and `F₂` both are. The sequence need not split. -/
+/-- *Mixedness along a short exact sequence.* Let $`0 \to V_1 --i-\to V --\pi-\to V_2 \to 0` be
+exact, and let {lean}`F₁`, {lean}`F`, {lean}`F₂` be endomorphisms commuting with {lean}`i` and
+{lean}`π`. Then {lean}`F` is mixed exactly when {lean}`F₁` and {lean}`F₂` both are. The sequence
+need not split. -/
 theorem isMixed_iff_of_exact {i : V₁ →ₗ[K] V} {π : V →ₗ[K] V₂} (hi : Function.Injective i)
     (hπ : Function.Surjective π) (hex : Function.Exact i π) (h₁ : F ∘ₗ i = i ∘ₗ F₁)
     (h₂ : π ∘ₗ F = F₂ ∘ₗ π) : IsMixed q F ↔ IsMixed q F₁ ∧ IsMixed q F₂ :=
@@ -202,14 +212,14 @@ theorem IsMixed.tensorProduct {W : Type*} [AddCommGroup W] [Module K W] [FiniteD
   obtain ⟨m, hm⟩ := hG β hαβ.2
   exact ⟨n + m, hn.mul hm⟩
 
-/-- If `G * F = 1`, then `G` is mixed exactly when `F` is: the characteristic roots of `G` are the
-inverses of those of `F`. -/
+/-- If $`G \cdot F = 1`, then {lean}`G` is mixed exactly when {lean}`F` is: the characteristic roots
+of {lean}`G` are the inverses of those of {lean}`F`. -/
 theorem isMixed_iff_of_mul_eq_one {G : End K V} (h : G * F = 1) : IsMixed q G ↔ IsMixed q F := by
   rw [IsMixed, IsMixed, LinearMap.aroots_charpoly_of_mul_eq_one h, Multiset.forall_mem_map_iff]
   refine forall₂_congr fun α _ ↦ ⟨fun ⟨n, hn⟩ ↦ ⟨-n, ?_⟩, fun ⟨n, hn⟩ ↦ ⟨-n, hn.inv⟩⟩
   rwa [← isWeilNumber_inv_iff]
 
-/-- Every power of a mixed endomorphism is mixed, relative to the same `q`. -/
+/-- Every power of a mixed endomorphism is mixed, relative to the same {lean}`q`. -/
 theorem IsMixed.pow (h : IsMixed q F) (r : ℕ) : IsMixed q (F ^ r) := by
   intro γ hγ
   rw [LinearMap.aroots_charpoly_pow F (IsAlgClosed.splits _), Multiset.mem_map] at hγ
@@ -217,8 +227,8 @@ theorem IsMixed.pow (h : IsMixed q F) (r : ℕ) : IsMixed q (F ^ r) := by
   obtain ⟨n, hn⟩ := h α hα
   exact ⟨r * n, hn.pow r⟩
 
-/-- For `r ≠ 0` and `0 ≤ q`, `F ^ r` is mixed relative to `q ^ r` exactly when `F` is mixed
-relative to `q`. -/
+/-- For $`r \ne 0` and $`0 \le q`, $`F^r` is mixed relative to $`q^r` exactly when {lean}`F` is
+mixed relative to {lean}`q`. -/
 theorem isMixed_pow_iff {r : ℕ} (hr : r ≠ 0) (hq : 0 ≤ q) :
     IsMixed (q ^ r) (F ^ r) ↔ IsMixed q F := by
   rw [IsMixed, IsMixed, LinearMap.aroots_charpoly_pow F (IsAlgClosed.splits _),
@@ -227,10 +237,11 @@ theorem isMixed_pow_iff {r : ℕ} (hr : r ≠ 0) (hq : 0 ≤ q) :
 
 /-! ### The weight multiset -/
 
-/-- The *weight multiset* of an endomorphism `F` relative to `q`: the weights
-`TauCeti.weilWeight q α` of the roots `α` of the characteristic polynomial of `F` in an algebraic
-closure of `K`, counted with algebraic multiplicity. It is meaningful for mixed `F`
-(`TauCeti.IsMixed`); a root that is not a Weil `q`-number contributes `0`. -/
+/-- The _weight multiset_ of an endomorphism {lean}`F` relative to {lean}`q`: the weights
+$`\operatorname{weilWeight}(q, \alpha)` ({name}`TauCeti.weilWeight`) of the roots $`\alpha` of the
+characteristic polynomial of {lean}`F` in an algebraic closure of {lean}`K`, counted with algebraic
+multiplicity. It is meaningful for mixed {lean}`F` ({name}`TauCeti.IsMixed`); a root that is not a
+Weil {lean}`q`-number contributes $`0`. -/
 noncomputable def weightMultiset (q : ℝ) (F : End K V) : Multiset ℤ :=
   (F.charpoly.aroots (AlgebraicClosure K)).map (weilWeight q)
 
@@ -239,7 +250,7 @@ theorem weightMultiset_def :
   (rfl)
 
 /-- The weight multiset may be computed from the characteristic roots in any algebraically closed
-field `Ω` over `K`. -/
+field {lean}`Ω` over {lean}`K`. -/
 theorem weightMultiset_eq_map_aroots (Ω : Type*) [Field Ω] [IsAlgClosed Ω] [Algebra K Ω]
     [Algebra ℚ Ω] : weightMultiset q F = (F.charpoly.aroots Ω).map (weilWeight q) := by
   rw [weightMultiset_def, ← (IsAlgClosed.splits _).map_aroots_algHom
@@ -251,23 +262,23 @@ theorem weightMultiset_eq_map_aroots (Ω : Type*) [Field Ω] [IsAlgClosed Ω] [A
 theorem card_weightMultiset : Multiset.card (weightMultiset q F) = finrank K V := by
   rw [weightMultiset_def, Multiset.card_map, F.card_aroots_charpoly]
 
-/-- Relative to `q ≤ 1` the weight multiset is `0` repeated `dim V` times. -/
+/-- Relative to $`q \le 1` the weight multiset is $`0` repeated $`\dim V` times. -/
 theorem weightMultiset_of_le_one (hq : q ≤ 1) :
     weightMultiset q F = Multiset.replicate (finrank K V) 0 := by
   rw [← card_weightMultiset (q := q) (F := F), weightMultiset_def, Multiset.card_map,
     ← Multiset.map_const']
   exact Multiset.map_congr rfl fun α _ ↦ weilWeight_of_le_one hq α
 
-/-- For a mixed endomorphism, `n` occurs in the weight multiset exactly when some characteristic
-root is a Weil `q`-number of weight `n`. -/
+/-- For a mixed endomorphism, {lean}`n` occurs in the weight multiset exactly when some
+characteristic root is a Weil {lean}`q`-number of weight {lean}`n`. -/
 theorem IsMixed.mem_weightMultiset_iff (h : IsMixed q F) :
     n ∈ weightMultiset q F ↔
       ∃ α ∈ F.charpoly.aroots (AlgebraicClosure K), IsWeilNumber q n α := by
   rw [weightMultiset_def, Multiset.mem_map]
   exact exists_congr fun α ↦ and_congr_right fun hα ↦ (isWeilNumber_iff_weilWeight_eq (h α hα)).symm
 
-/-- For a mixed endomorphism `F`, the multiplicity of `n` in the weight multiset is the dimension
-of the weight-`n` part of `F`. -/
+/-- For a mixed endomorphism {lean}`F`, the multiplicity of {lean}`n` in the weight multiset is the
+dimension of the weight-{lean}`n` part of {lean}`F`. -/
 theorem count_weightMultiset (h : IsMixed q F) (n : ℤ) :
     (weightMultiset q F).count n = finrank K (weightPart q n F) := by
   classical
@@ -275,7 +286,8 @@ theorem count_weightMultiset (h : IsMixed q F) (n : ℤ) :
   exact Multiset.countP_congr rfl fun α hα ↦
     propext (eq_comm.trans (isWeilNumber_iff_weilWeight_eq (h α hα)).symm)
 
-/-- The weight multiset of an endomorphism pure of weight `n` is `n` repeated `dim V` times. -/
+/-- The weight multiset of an endomorphism pure of weight {lean}`n` is {lean}`n` repeated $`\dim V`
+times. -/
 theorem IsPure.weightMultiset_eq (h : IsPure q n F) :
     weightMultiset q F = Multiset.replicate (finrank K V) n := by
   rw [Multiset.eq_replicate, card_weightMultiset]
@@ -283,8 +295,8 @@ theorem IsPure.weightMultiset_eq (h : IsPure q n F) :
   obtain ⟨α, hα, hm⟩ := h.isMixed.mem_weightMultiset_iff.mp hm
   exact hm.unique (h.isWeilNumber_of_mem_aroots hα)
 
-/-- An endomorphism is pure of weight `n` exactly when it is mixed with weight multiset `n`
-repeated `dim V` times. -/
+/-- An endomorphism is pure of weight {lean}`n` exactly when it is mixed with weight multiset
+{lean}`n` repeated $`\dim V` times. -/
 theorem isPure_iff_isMixed_and_weightMultiset_eq :
     IsPure q n F ↔ IsMixed q F ∧ weightMultiset q F = Multiset.replicate (finrank K V) n := by
   refine ⟨fun h ↦ ⟨h.isMixed, h.weightMultiset_eq⟩, fun ⟨hF, hw⟩ ↦
@@ -313,8 +325,9 @@ section Extension
 variable {V₁ V₂ : Type*} [AddCommGroup V₁] [Module K V₁] [FiniteDimensional K V₁]
   [AddCommGroup V₂] [Module K V₂] [FiniteDimensional K V₂] {F₁ : End K V₁} {F₂ : End K V₂}
 
-/-- If the characteristic polynomial of `F` is the product of those of `F₁` and `F₂`, then the
-weight multiset of `F` is the sum of those of `F₁` and `F₂`. -/
+/-- If the characteristic polynomial of {lean}`F` is the product of those of {lean}`F₁` and
+{lean}`F₂`, then the weight multiset of {lean}`F` is the sum of those of {lean}`F₁` and {lean}`F₂`.
+-/
 theorem weightMultiset_of_charpoly_eq_mul (h : F.charpoly = F₁.charpoly * F₂.charpoly) :
     weightMultiset q F = weightMultiset q F₁ + weightMultiset q F₂ := by
   rw [weightMultiset_def, h, aroots_mul (F₁.charpoly_monic.mul F₂.charpoly_monic).ne_zero,
@@ -349,17 +362,17 @@ theorem weightMultiset_tensorProduct {W : Type*} [AddCommGroup W] [Module K W]
   rw [Multiset.mem_product] at hx
   exact weilWeight_mul (hF _ hx.1) (hG _ hx.2)
 
-/-- If `G * F = 1`, then the weight multiset of `G` consists of the negatives of the weights of
-`F`. No mixedness is needed. -/
+/-- If $`G \cdot F = 1`, then the weight multiset of {lean}`G` consists of the negatives of the
+weights of {lean}`F`. No mixedness is needed. -/
 theorem weightMultiset_of_mul_eq_one {G : End K V} (h : G * F = 1) :
     weightMultiset q G = (weightMultiset q F).map Neg.neg := by
   rw [weightMultiset_def, LinearMap.aroots_charpoly_of_mul_eq_one h, weightMultiset_def,
     Multiset.map_map, Multiset.map_map]
   exact Multiset.map_congr rfl fun α _ ↦ weilWeight_inv α
 
-/-- For `r ≠ 0` and `0 ≤ q`, the weight multiset of `F ^ r` relative to `q ^ r` is that of `F`
-relative to `q`: passing to the extension of degree `r` of a finite field does not change the
-weights. No mixedness is needed. -/
+/-- For $`r \ne 0` and $`0 \le q`, the weight multiset of $`F^r` relative to $`q^r` is that of
+{lean}`F` relative to {lean}`q`: passing to the extension of degree {lean}`r` of a finite field does
+not change the weights. No mixedness is needed. -/
 theorem weightMultiset_pow {r : ℕ} (hr : r ≠ 0) (hq : 0 ≤ q) :
     weightMultiset (q ^ r) (F ^ r) = weightMultiset q F := by
   rw [weightMultiset_def, LinearMap.aroots_charpoly_pow F (IsAlgClosed.splits _),
@@ -370,7 +383,7 @@ theorem weightMultiset_pow {r : ℕ} (hr : r ≠ 0) (hq : 0 ≤ q) :
 
 section Examples
 
-/-- `2` is a Weil `4`-number of weight `1`. -/
+/-- $`2` is a Weil $`4`-number of weight $`1`. -/
 private theorem isWeilNumber_four_one_two : IsWeilNumber 4 1 (2 : ℚ) := by
   refine IsWeilNumber.of_aeval_eq_zero (P := X - C 2) (by norm_num) (X_sub_C_ne_zero 2)
     (by simp) fun z hz ↦ ?_
@@ -380,7 +393,7 @@ private theorem isWeilNumber_four_one_two : IsWeilNumber 4 1 (2 : ℚ) := by
   rw [map_ofNat, Complex.norm_ofNat, h4, ← Real.rpow_mul (by norm_num)]
   norm_num
 
-/-- `3` is not a Weil `4`-number of any weight: `3 ≠ 2 ^ n`. -/
+/-- $`3` is not a Weil $`4`-number of any weight: $`3 \ne 2^n`. -/
 private theorem not_isWeilNumber_four_three (n : ℤ) : ¬IsWeilNumber 4 n (3 : ℚ) := by
   intro h
   have h3 := h.norm_apply_eq (Rat.castHom ℂ)
@@ -396,7 +409,7 @@ private theorem not_isWeilNumber_four_three (n : ℤ) : ¬IsWeilNumber 4 n (3 : 
     norm_num at this
     linarith
 
-/-- The characteristic polynomial of multiplication by `c` on the line `ℚ`. -/
+/-- The characteristic polynomial of multiplication by {lean}`c` on the line $`\mathbb{Q}`. -/
 private theorem charpoly_lsmul (c : ℚ) : (c • LinearMap.id : End ℚ ℚ).charpoly = X - C c := by
   rw [← LinearMap.charpoly_toMatrix _ (Basis.singleton Unit ℚ), map_smul, LinearMap.toMatrix_id,
     Matrix.smul_one_eq_diagonal, Matrix.charpoly_diagonal, Fintype.prod_unique]

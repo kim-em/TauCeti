@@ -9,25 +9,28 @@ public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 public import TauCeti.NumberTheory.WeilPolynomial.Basic
 import Mathlib.NumberTheory.MahlerMeasure
 import TauCeti.NumberTheory.WeilPolynomial.MahlerMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weil `1`-polynomials are products of cyclotomic polynomials
+# Weil $`1`-polynomials are products of cyclotomic polynomials
 
-A Weil `1`-polynomial is a monic integer polynomial all of whose complex roots lie on the unit
+A Weil $`1`-polynomial is a monic integer polynomial all of whose complex roots lie on the unit
 circle. Kronecker's theorem says that such a polynomial is a product of cyclotomic polynomials:
 its roots are algebraic integers all of whose conjugates have absolute value one, hence roots of
 unity. This file proves the classification
-`TauCeti.isWeilPolynomial_one_iff_exists_eq_prod_cyclotomic`.
+{forward}`TauCeti.isWeilPolynomial_one_iff_exists_eq_prod_cyclotomic`.
 
 The proof reduces to Mathlib's form of Kronecker's theorem for the Mahler measure,
-`Polynomial.cyclotomic_dvd_of_mahlerMeasure_eq_one`: a Weil `1`-polynomial has Mahler measure one
-(`TauCeti.IsWeilPolynomial.mahlerMeasure_map`) and constant term `±1`
-(`TauCeti.IsWeilPolynomial.coeff_zero_sq`), so it is divisible by a cyclotomic polynomial, and the
-quotient is again a Weil `1`-polynomial.
+{name}`Polynomial.cyclotomic_dvd_of_mahlerMeasure_eq_one`: a Weil $`1`-polynomial has Mahler measure
+one ({name}`TauCeti.IsWeilPolynomial.mahlerMeasure_map`) and constant term $`\pm1`
+({name}`TauCeti.IsWeilPolynomial.coeff_zero_sq`), so it is divisible by a cyclotomic polynomial, and
+the quotient is again a Weil $`1`-polynomial.
 
 ## References
 
-* L. Kronecker, *Zwei Sätze über Gleichungen mit ganzzahligen Coefficienten*, J. Reine Angew.
+* L. Kronecker, _Zwei Sätze über Gleichungen mit ganzzahligen Coefficienten_, J. Reine Angew.
   Math. 53 (1857), 173–175.
 -/
 
@@ -37,7 +40,7 @@ namespace TauCeti
 
 open Polynomial
 
-/-- Every cyclotomic polynomial is a Weil `1`-polynomial: its roots are roots of unity. -/
+/-- Every cyclotomic polynomial is a Weil $`1`-polynomial: its roots are roots of unity. -/
 theorem isWeilPolynomial_cyclotomic (n : ℕ) : IsWeilPolynomial 1 (cyclotomic n ℤ) := by
   refine ⟨cyclotomic.monic n ℤ, fun z hz ↦ ?_⟩
   rcases eq_or_ne n 0 with rfl | hn
@@ -46,13 +49,13 @@ theorem isWeilPolynomial_cyclotomic (n : ℕ) : IsWeilPolynomial 1 (cyclotomic n
   rw [aroots_def, map_cyclotomic, mem_roots (cyclotomic_ne_zero n ℂ), isRoot_cyclotomic_iff] at hz
   rw [hz.norm'_eq_one hn, Nat.cast_one, Real.sqrt_one]
 
-/-- A product of cyclotomic polynomials is a Weil `1`-polynomial. -/
+/-- A product of cyclotomic polynomials is a Weil $`1`-polynomial. -/
 theorem isWeilPolynomial_multiset_prod_cyclotomic (s : Multiset ℕ) :
     IsWeilPolynomial 1 (s.map (cyclotomic · ℤ)).prod :=
   isWeilPolynomial_multiset_prod <| by simpa using fun n _ ↦ isWeilPolynomial_cyclotomic n
 
-/-- **Kronecker's theorem**: a Weil `1`-polynomial is a product of cyclotomic polynomials
-`cyclotomic n ℤ` with `0 < n`. -/
+/-- *Kronecker's theorem*: a Weil $`1`-polynomial is a product of cyclotomic polynomials
+{forward_lean}`cyclotomic n ℤ` with $`0 < n`. -/
 theorem IsWeilPolynomial.exists_eq_prod_cyclotomic {P : ℤ[X]} (hP : IsWeilPolynomial 1 P) :
     ∃ s : Multiset ℕ, (∀ n ∈ s, 0 < n) ∧ P = (s.map (cyclotomic · ℤ)).prod := by
   induction hd : P.natDegree using Nat.strong_induction_on generalizing P with
@@ -78,7 +81,7 @@ theorem IsWeilPolynomial.exists_eq_prod_cyclotomic {P : ℤ[X]} (hP : IsWeilPoly
   refine ⟨n ::ₘ s, ?_, by simp⟩
   simpa [Multiset.forall_mem_cons] using ⟨hn, hs⟩
 
-/-- **Kronecker's theorem**: the Weil `1`-polynomials, that is the monic integer polynomials all
+/-- *Kronecker's theorem*: the Weil $`1`-polynomials, that is the monic integer polynomials all
 of whose complex roots lie on the unit circle, are exactly the products of cyclotomic
 polynomials. -/
 theorem isWeilPolynomial_one_iff_exists_eq_prod_cyclotomic {P : ℤ[X]} :

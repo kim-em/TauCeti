@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.DedekindDomain.SInteger
 import TauCeti.Algebra.Order.BigOperators.Sum.PosPart
 import TauCeti.NumberTheory.NumberField.SUnits.Height
 
+set_option doc.verso true
+
 /-!
 # Centered local weights for large solutions of a unit equation
 
@@ -38,7 +40,7 @@ section Centering
 
 variable {V : Type*} [Fintype V] [Nonempty V] {n : ℕ}
 
-/-- For `1 ≤ n`, some index of `Fin (n + 1)` differs from any given one. -/
+/-- For $`1 \le n`, some index of {lean}`Fin (n + 1)` differs from any given one. -/
 private theorem nonempty_subtype_ne (hn : 1 ≤ n) (a : Fin (n + 1)) : Nonempty {i // i ≠ a} :=
   ⟨⟨a.succAbove ⟨0, hn⟩, a.succAbove_ne _⟩⟩
 
@@ -212,7 +214,7 @@ private theorem perturbation_budget_le {n : ℕ} (hn : 2 ≤ n) {h : ℝ}
     _ ≤ (1 / 16) * (1 + h) := mul_le_mul_of_nonneg_right he (by positivity)
     _ ≤ h / 8 := by linarith
 
-/-- **The weighted height bound for a large logarithmic pattern.** For a balanced pattern m with
+/-- *The weighted height bound for a large logarithmic pattern.* For a balanced pattern m with
 total absolute sum at most 2n, choose an index j(v) attaining the maximum of (0,m) at each
 place. There are weights on the n remaining indices at each place whose total sum over all
 places and indices is zero and whose total absolute sum is at most one. Both choices depend

@@ -6,12 +6,15 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Order.CompleteLattice.MulticoequalizerDiagram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bicartesian squares in distributive lattices
 
-In a distributive lattice, meeting each corner of a bicartesian square (`Lattice.BicartSq`) with a
-fixed element gives a bicartesian square again (`Lattice.BicartSq.inf_left`).
+In a distributive lattice, meeting each corner of a bicartesian square ({name}`Lattice.BicartSq`)
+with a fixed element gives a bicartesian square again ({forward}`Lattice.BicartSq.inf_left`).
 -/
 
 public section
@@ -20,7 +23,7 @@ namespace Lattice.BicartSq
 
 variable {T : Type*} [DistribLattice T] {x₁ x₂ x₃ x₄ : T}
 
-/-- In a distributive lattice, meeting each corner of a bicartesian square with `y` gives a
+/-- In a distributive lattice, meeting each corner of a bicartesian square with {lean}`y` gives a
 bicartesian square. -/
 theorem inf_left (sq : BicartSq x₁ x₂ x₃ x₄) (y : T) :
     BicartSq (y ⊓ x₁) (y ⊓ x₂) (y ⊓ x₃) (y ⊓ x₄) where

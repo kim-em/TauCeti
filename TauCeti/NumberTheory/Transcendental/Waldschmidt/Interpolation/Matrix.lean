@@ -10,50 +10,55 @@ public import TauCeti.NumberTheory.Transcendental.Waldschmidt.Interpolation.Data
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.Algebra.MvPolynomial.PDeriv
 import TauCeti.RingTheory.MvPolynomial.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The interpolation matrix of Waldschmidt's linear forms estimate
 
 Waldschmidt's interpolation matrix has a row for each auxiliary function
-`F(z) exp(t (z₀ + λ₁ z₁ + ⋯ + λ_{m-1} z_{m-1}))`, with `F` a polynomial of total degree at most
-`T₀` and `|t| ≤ T₁`, and a column for each differential operator `P(∂/∂z₀)` and grid point `s · y`;
-its entries are the coefficient-field factors `TauCeti.waldschmidtOperatorEntry`. With the
-monomials `z^τ` as the polynomials `F` there are `L_m = (T₀ + m choose m) (2 T₁ + 1)` rows, the
-first factor being the dimension `TauCeti.finrank_restrictTotalDegree` of the polynomials of total
-degree at most `T₀` in `m` variables.
+$`F(z) \exp(t (z_0 + \lambda_1 z_1 + \cdots + \lambda_{m-1} z_{m-1}))`, with $`F` a polynomial of
+total degree at most $`T_0` and $`|t| \le T_1`, and a column for each differential operator
+$`P(\partial/\partial z_0)` and grid point $`s \cdot y`; its entries are the coefficient-field
+factors {name}`TauCeti.waldschmidtOperatorEntry`. With the monomials $`z^{\tau}` as the polynomials
+$`F` there are $`L_m = \binom{T_0 + m}{m} (2 T_1 + 1)` rows, the first factor being the dimension
+{name}`TauCeti.finrank_restrictTotalDegree` of the polynomials of total degree at most $`T_0` in
+$`m` variables.
 
-In the rank argument of the proof, the grid points are confined to a subspace: one takes the
-columns with `s` in a subspace `V ⊆ Kᵐ` of dimension `d` containing the coefficient vector
-`(β₁, …, β_{m-1}, -1)` of the normalized linear form. The grid points `s · y`, `s ∈ V`, together
-with the direction `e₀` of the derivatives then span a subspace `W` of dimension exactly `d`
-(`TauCeti.finrank_map_waldschmidtPointMap_sup`).
-The restriction to `W` of a polynomial of total degree at most `T₀` is a polynomial of total
-degree at most `T₀` in `d` coordinates, and `∂/∂z₀` is a derivative along `W`, so each row of the
-matrix on these columns is determined by such a restricted polynomial and by `t`. Hence these
+In the rank argument of the proof, the grid points are confined to a subspace: one takes the columns
+with $`s` in a subspace $`V \subseteq K^m` of dimension $`d` containing the coefficient vector
+$`(\beta_1, \ldots, \beta_{m-1}, -1)` of the normalized linear form. The grid points $`s \cdot y`,
+$`s \in V`, together with the direction $`e_0` of the derivatives then span a subspace $`W` of
+dimension exactly $`d` ({name}`TauCeti.finrank_map_waldschmidtPointMap_sup`). The restriction to
+$`W` of a polynomial of total degree at most $`T_0` is a polynomial of total degree at most $`T_0`
+in $`d` coordinates, and $`\partial/\partial z_0` is a derivative along $`W`, so each row of the
+matrix on these columns is determined by such a restricted polynomial and by $`t`. Hence these
 columns span a space of dimension at most
 
-`L_d = (T₀ + d choose d) (2 T₁ + 1)`
+$`L_d = \binom{T_0 + d}{d} (2 T_1 + 1)`
 
-when `|t| ≤ T₁`. This file proves only this upper bound on the rank, for arbitrary families of
-rows and columns. That the bound `L_d` is attained, for the monomial rows and under the additional
+when $`|t| \le T_1`. This file proves only this upper bound on the rank, for arbitrary families of
+rows and columns. That the bound $`L_d` is attained, for the monomial rows and under the additional
 hypotheses of Waldschmidt's zero estimate, is a separate result not proved here.
 
 ## Main definitions
 
-* `TauCeti.waldschmidtInterpolationMatrix α b F t P s`: the matrix of entries
-  `waldschmidtOperatorEntry α b (t r) (s c) (F r) (P c)`.
+* $`\operatorname{waldschmidtInterpolationMatrix}(\alpha, b, F, t, P, s)`: the matrix of entries
+  $`\operatorname{waldschmidtOperatorEntry}(\alpha, b, t(r), s(c), F(r), P(c))`.
 
 ## Main results
 
-* `TauCeti.rank_waldschmidtInterpolationMatrix_le_of_mem`: if the grid points and `e₀` lie in a
-  subspace `W`, the rank is at most `(T₀ + dim W choose dim W) · #{t}`.
-* `TauCeti.rank_waldschmidtInterpolationMatrix_le`: if the column indices `s` lie in a subspace
-  `V` containing the coefficient vector, the rank is at most `(T₀ + dim V choose dim V) · #{t}`,
-  that is, at most `L_d` with `d = dim V` when `|t| ≤ T₁`.
+* {forward}`TauCeti.rank_waldschmidtInterpolationMatrix_le_of_mem`: if the grid points and $`e_0`
+  lie in a subspace $`W`, the rank is at most $`\binom{T_0 + \dim W}{\dim W} \cdot \#\{t\}`.
+* {forward}`TauCeti.rank_waldschmidtInterpolationMatrix_le`: if the column indices $`s` lie in a
+  subspace $`V` containing the coefficient vector, the rank is at most
+  $`\binom{T_0 + \dim V}{\dim V} \cdot \#\{t\}`, that is, at most $`L_d` with $`d = \dim V` when
+  $`|t| \le T_1`.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Springer (2000),
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Springer (2000),
   §§9.2.1, 9.2.3.
 -/
 
@@ -65,10 +70,11 @@ namespace TauCeti
 
 variable {n : ℕ} {K : Type*} [Field K]
 
-/-- Waldschmidt's interpolation matrix: the row `r` is the auxiliary function with polynomial
-`F r` and exponent `t r`, the column `c` is the differential operator `(P c)(∂/∂z₀)` at the grid
-point `s c · y`, and the entry is the coefficient-field factor
-`TauCeti.waldschmidtOperatorEntry α b (t r) (s c) (F r) (P c)`. -/
+/-- Waldschmidt's interpolation matrix: the row $`r` is the auxiliary function with polynomial
+$`F(r)` and exponent $`t(r)`, the column $`c` is the differential operator
+$`(P c)(\partial/\partial z_0)` at the grid point $`s c \cdot y`, and the entry is the
+coefficient-field factor
+$`\operatorname{waldschmidtOperatorEntry}(\alpha, b, t(r), s(c), F(r), P(c))`. -/
 noncomputable def waldschmidtInterpolationMatrix {ι κ : Type*} (α b : Fin (n + 1) → K)
     (F : ι → MvPolynomial (Fin (n + 1)) K) (t : ι → ℤ) (P : κ → Polynomial K)
     (s : κ → Fin (n + 1) → ℤ) : Matrix ι κ K :=
@@ -82,9 +88,10 @@ theorem waldschmidtInterpolationMatrix_apply {ι κ : Type*} (α b : Fin (n + 1)
       waldschmidtOperatorEntry α b (t r) (s c) (F r) (P c) :=
   (rfl)
 
-/-- On columns whose grid points lie in a subspace `W` containing `e₀`, the row of the interpolation
-matrix with polynomial `F` and exponent `t'` is the image under a linear map `Φ t'` of the
-restriction of `F` to `W`, a polynomial of total degree at most `T₀` in `dim W` coordinates. -/
+/-- On columns whose grid points lie in a subspace {lean}`W` containing $`e_0`, the row of the
+interpolation matrix with polynomial {lean}`F` and exponent $`t'` is the image under a linear map
+$`\Phi t'` of the restriction of {lean}`F` to {lean}`W`, a polynomial of total degree at most
+{lean}`T₀` in $`\dim W` coordinates. -/
 private theorem exists_row_waldschmidtInterpolationMatrix_mem_map {ι κ : Type*}
     (α b : Fin (n + 1) → K) {F : ι → MvPolynomial (Fin (n + 1)) K} (t : ι → ℤ)
     (P : κ → Polynomial K) {s : κ → Fin (n + 1) → ℤ} {T₀ : ℕ}
@@ -144,12 +151,13 @@ private theorem exists_row_waldschmidtInterpolationMatrix_mem_map {ι κ : Type*
   ext c
   simp [waldschmidtOperatorEntry_eq_sum_hasseDeriv, pow_apply_eq_iterate, hDk, heval, mul_comm]
 
-/-- **Rank of the interpolation matrix on a subspace.** Let the polynomials `F r` have total degree
-at most `T₀` and the exponents `t r` lie in a finite set `T`. If the grid points `s c · y` of the
-columns lie in a subspace `W ⊆ Kᵐ` containing the direction `e₀` of the derivatives, then the
-interpolation matrix has rank at most `(T₀ + dim W choose dim W) · #T`: each row is determined by
-`t r` and by the restriction of `F r` to `W`, a polynomial of total degree at most `T₀` in
-`dim W` coordinates. -/
+/-- *Rank of the interpolation matrix on a subspace.* Let the polynomials $`F(r)` have total degree
+at most {lean}`T₀` and the exponents $`t(r)` lie in a finite set {lean}`T`. If the grid points
+$`s c \cdot y` of the columns lie in a subspace $`W \subseteq K^m` containing the direction $`e_0`
+of the derivatives, then the interpolation matrix has rank at most
+$`\binom{T_0 + \dim W}{\dim W} \cdot \# T`: each row is determined by $`t(r)` and by the restriction
+of $`F(r)` to {lean}`W`, a polynomial of total degree at most {lean}`T₀` in $`\dim W` coordinates.
+-/
 theorem rank_waldschmidtInterpolationMatrix_le_of_mem {ι κ : Type*} [Finite ι] [Finite κ]
     (α b : Fin (n + 1) → K) {F : ι → MvPolynomial (Fin (n + 1)) K} {t : ι → ℤ}
     (P : κ → Polynomial K) {s : κ → Fin (n + 1) → ℤ} {T₀ : ℕ} {T : Finset ℤ}
@@ -184,12 +192,12 @@ theorem rank_waldschmidtInterpolationMatrix_le_of_mem {ι κ : Type*} [Finite ι
   rw [← Matrix.finrank_span_range_row]
   exact (Submodule.finrank_mono hle).trans (hsup T)
 
-/-- **Rank of the interpolation matrix on a residual subspace.** Let the polynomials `F r` have
-total degree at most `T₀` and the exponents `t r` lie in a finite set `T`. If the column indices
-`s c` lie in a subspace `V ⊆ Kᵐ` containing the coefficient vector `(β₁, …, β_{m-1}, -1)` of the
-normalized linear form, then the interpolation matrix has rank at most
-`(T₀ + d choose d) · #T` with `d = dim V`; for `T = [-T₁, T₁]` this is
-`L_d = (T₀ + d choose d) (2 T₁ + 1)`. -/
+/-- *Rank of the interpolation matrix on a residual subspace.* Let the polynomials $`F(r)` have
+total degree at most {lean}`T₀` and the exponents $`t(r)` lie in a finite set {lean}`T`. If the
+column indices $`s(c)` lie in a subspace $`V \subseteq K^m` containing the coefficient vector
+$`(\beta_1, \ldots, \beta_{m-1}, -1)` of the normalized linear form, then the interpolation matrix
+has rank at most $`\binom{T_0 + d}{d} \cdot \# T` with $`d = \dim V`; for $`T = [-T_1, T_1]` this is
+$`L_d = \binom{T_0 + d}{d} (2 T_1 + 1)`. -/
 theorem rank_waldschmidtInterpolationMatrix_le {ι κ : Type*} [Finite ι] [Finite κ]
     (α b : Fin (n + 1) → K) {F : ι → MvPolynomial (Fin (n + 1)) K} {t : ι → ℤ}
     (P : κ → Polynomial K) {s : κ → Fin (n + 1) → ℤ} {T₀ : ℕ} {T : Finset ℤ}
